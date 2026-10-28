@@ -131,6 +131,7 @@ export default {
     downloadFull() {
       gtagEvent("full_download", GTAG_PDF, 3);
       this.download(true);
+      console.log("downloadFull: Initiating full download");
     },
     onCreateOrder() {
       gtagEvent("created", GTAG_PAYMENT, 0);
@@ -138,10 +139,12 @@ export default {
     onApprove() {
       gtagEvent("approved", GTAG_PAYMENT, 10);
       this.downloadFull();
+      console.log("payent success");
       this.showDownloadPopup = false;
     },
     onError() {},
     async download(full = false) {
+      console.log(`download: Download started, full download: ${full}`);
       if (process.browser) {
         this.isLoading = true;
         this.progress = 0;
@@ -159,7 +162,7 @@ export default {
 
         const chat = objectToDictionary(this.chat); // remove functions
         chat.funFacts = await this.chat.getFunFacts(); // set funfacts beforehand instead of using function call
-
+        console.log(`download: Posted message to worker, isSample: ${full}`);
         worker.postMessage({
           // pass all data to service worker
           chat: chat,
