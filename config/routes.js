@@ -23,6 +23,7 @@ export const localizedPages = [
   "tools/ai-chat-analyzer",
   "tools/court-evidence",
   "tools/inactivity",
+  "tools/always-texting-first",
   "tools/proof-of-relationship",
   "tools/message-counter",
   "tools/word-counter",
