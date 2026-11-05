@@ -27,6 +27,7 @@ export const localizedPages = [
   "tools/message-counter",
   "tools/word-counter",
   "tools/chat-heatmap",
+  "tools/what-to-reply",
   "what-brandon-thinks-alternative",
   "whatsapp-to-pdf",
   "wrapped",
