@@ -25,6 +25,7 @@ export const localizedPages = [
   "tools/inactivity",
   "tools/proof-of-relationship",
   "tools/message-counter",
+  "tools/losing-interest",
   "tools/word-counter",
   "tools/chat-heatmap",
   "what-brandon-thinks-alternative",
