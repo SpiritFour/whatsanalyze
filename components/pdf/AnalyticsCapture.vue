@@ -74,36 +74,13 @@
 
         <div data-pdf-card="words">
           <ChartsCard :title="$t('wordCloud')">
-            <template v-if="liveClouds">
-              <img
-                v-if="cloudPictures.words"
-                class="pdf-capture__cloud h-[320px]"
-                :src="cloudPictures.words"
-                alt=""
-              />
-              <div v-else class="h-[320px]"></div>
-            </template>
-            <ChartsWordCloud v-else :chartdata="chat" quick class="h-[320px]" />
+            <ChartsWordCloud :chartdata="chat" class="h-[320px]" />
           </ChartsCard>
         </div>
 
         <div data-pdf-card="emojis">
           <ChartsCard title="Emojis">
-            <template v-if="liveClouds">
-              <img
-                v-if="cloudPictures.emojis"
-                class="pdf-capture__cloud h-[260px]"
-                :src="cloudPictures.emojis"
-                alt=""
-              />
-              <div v-else class="h-[260px]"></div>
-            </template>
-            <ChartsEmojiCloud
-              v-else
-              :chartdata="chat"
-              quick
-              class="h-[260px]"
-            />
+            <ChartsEmojiCloud :chartdata="chat" class="h-[260px]" />
           </ChartsCard>
         </div>
       </div>
@@ -112,118 +89,30 @@
 </template>
 
 <script setup>
-import { markRaw, nextTick, shallowRef } from "vue";
+import { nextTick, markRaw, shallowRef } from "vue";
 import html2canvas from "html2canvas";
-import {
-  SVG_CHART_CLASS,
-  applySvgChartSnapshots,
-  snapshotSvgCharts,
-} from "~/utils/svgImage";
 
 /**
- * capture({ chat, background }) renders the cards, waits for them to settle,
- * and returns one JPEG per row: [{ dataUrl, width, height }]. `background`
- * fills around the cards' rounded corners, so it should be the PDF page's
- * colour. An empty list means the capture failed; the PDF then falls back to
- * its own analysis pages (utils/pdf/chatAnalysis.ts).
+ * capture({ chat, background }) draws the cards, waits for them to settle,
+ * and returns one JPEG per card or row: [{ dataUrl, width, height }].
+ * `background` fills around the cards' rounded corners, so it should be the
+ * PDF page's colour. An empty list means the capture failed; the PDF then
+ * falls back to its own analysis pages (utils/pdf/chatAnalysis.ts).
+ *
+ * Every chart here draws on a canvas (Chart.js, and the clouds through
+ * CloudCanvas), which html2canvas copies as it is.
  */
 
-const props = defineProps({
-  /**
-   * Where the page already shows the clouds, laid out ({ words, emojis }:
-   * selectors of their cards): the analyzer. Their pictures are used then,
-   * instead of laying the same clouds out again, which took seconds there.
-   */
-  liveClouds: { type: Object, default: null },
-});
-
 const chat = shallowRef(null);
-const cloudPictures = shallowRef({ words: "", emojis: "" });
-
-/** The page's own clouds, as amCharts exports them. */
-async function pictureLiveClouds() {
-  const live = (selector) =>
-    document.querySelector(`${selector} .${SVG_CHART_CLASS}`);
-  // A visitor can click before the page's own clouds have finished.
-  await settledClouds(() =>
-    [live(props.liveClouds.words), live(props.liveClouds.emojis)].filter(
-      Boolean,
-    ),
-  );
-  const picture = async (selector) => {
-    const cloud = live(selector);
-    try {
-      return (await cloud?.exportChartImage?.()) || "";
-    } catch {
-      return "";
-    }
-  };
-  cloudPictures.value = {
-    words: await picture(props.liveClouds.words),
-    emojis: await picture(props.liveClouds.emojis),
-  };
-  await nextTick();
-  await Promise.all(
-    Array.from(root.value?.querySelectorAll(".pdf-capture__cloud") || []).map(
-      (image) => image.decode?.().catch(() => undefined),
-    ),
-  );
-}
 const root = shallowRef(null);
 
 /** Chart.js animates for 500 ms (utils/chartTheme.js); give it room. */
 const CHART_SETTLE_MS = 900;
-/** amCharts loads on demand and lays its clouds out over many frames. */
-const CLOUD_TIMEOUT_MS = 15000;
-/** A cloud whose drawing has not changed for this long is finished. */
-const STABLE_MS = 500;
-/** Its data arrives a moment after it mounts: never call it done sooner. */
-const MIN_CLOUD_MS = 600;
-const POLL_MS = 100;
 /** 2× on a ~1000 px wide layout: sharp on paper, a few hundred kB a row. */
 const SCALE = 2;
 const QUALITY = 0.85;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/**
- * Until every cloud has stopped changing. amCharts places a cloud's words
- * over many frames and then fades them in; its "arranged" event does not
- * always come (an empty cloud never says it is done), and waiting for it
- * cost up to 20 s a PDF. A drawing that has not changed for STABLE_MS is
- * finished, words or no words.
- */
-async function cloudsReady(element) {
-  await settledClouds(() =>
-    Array.from(element.querySelectorAll(`.${SVG_CHART_CLASS}`)),
-  );
-}
-
-/** Until the clouds `clouds()` returns have all stopped changing. */
-async function settledClouds(clouds) {
-  const started = Date.now();
-  let last = "";
-  let stableSince = Date.now();
-  while (Date.now() - started < CLOUD_TIMEOUT_MS) {
-    const all = clouds();
-    // amCharts loads on demand: first the clouds have to exist.
-    const loaded = all.every(
-      (cloud) => typeof cloud.exportChartImage === "function",
-    );
-    const drawing = all.map((cloud) => cloud.innerHTML).join("|");
-    if (drawing !== last) {
-      last = drawing;
-      stableSince = Date.now();
-    } else if (
-      loaded &&
-      Date.now() - stableSince >= STABLE_MS &&
-      Date.now() - started >= MIN_CLOUD_MS
-    ) {
-      return;
-    }
-    await wait(POLL_MS);
-  }
-}
 
 /**
  * The rows to cut out, in page order: every [data-pdf-card], and every card
@@ -255,7 +144,6 @@ function cardsIn(page) {
  */
 async function captureAll(element, background) {
   const page = element.querySelector(".pdf-capture__page");
-  const snapshots = await snapshotSvgCharts(page);
   const canvas = await html2canvas(page, {
     scale: SCALE,
     logging: false,
@@ -267,12 +155,6 @@ async function captureAll(element, background) {
         page.contains(node) ||
         node.ownerDocument.head.contains(node)
       ),
-    onclone: (clonedDoc) => {
-      applySvgChartSnapshots(
-        clonedDoc.querySelector(".pdf-capture__page"),
-        snapshots,
-      );
-    },
   });
 
   const origin = page.getBoundingClientRect();
@@ -307,7 +189,7 @@ async function captureAll(element, background) {
   return images;
 }
 
-/** The chat the cards were last drawn for, and when they finished. */
+/** The chat the cards were last drawn for, and when they settled. */
 let drawnFor = null;
 let settled = null;
 
@@ -317,19 +199,18 @@ function draw(source) {
   drawnFor = source;
   chat.value = source ? markRaw(source) : null;
   if (!source) return (settled = null);
-  const attempt = (settled = (async () => {
+  settled = (async () => {
     await nextTick();
     await wait(CHART_SETTLE_MS);
-    if (root.value) await cloudsReady(root.value);
-  })());
-  return attempt;
+  })();
+  return settled;
 }
 
 /**
- * Drawing the cards takes seconds (the clouds place their words one by
- * one), so a page can start it ahead of time with `warm(chat)`: the tool
- * when a chat is loaded, the analyzer when its download comes into view.
- * capture() then only takes the picture. Without a warm-up it draws first.
+ * Drawing the cards takes a moment (Chart.js animates them in), so a page
+ * can start it ahead of time with `warm(chat)`: the tool when a chat is
+ * loaded, the analyzer when its download comes into view. capture() then
+ * only takes the picture. Without a warm-up it draws first.
  */
 function warm(source) {
   void draw(source);
@@ -340,7 +221,6 @@ async function capture({ chat: source, background = "#ffffff" }) {
   try {
     await draw(source);
     if (!root.value) return [];
-    if (props.liveClouds) await pictureLiveClouds();
     return await captureAll(root.value, background);
   } catch (error) {
     console.error("Could not capture the analysis for the PDF", error);
@@ -376,12 +256,6 @@ defineExpose({ capture, warm });
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-
-.pdf-capture__cloud {
-  display: block;
-  width: 100%;
-  object-fit: contain;
 }
 
 .pdf-capture__row {

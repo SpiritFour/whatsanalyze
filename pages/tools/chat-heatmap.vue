@@ -248,8 +248,9 @@ import { ref, computed } from "vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatMessage, ChatAttachment } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { weekdayNames } from "~/utils/chartLabels";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const localePath = useLocalePath();
 
 function onBottomCtaClick() {
@@ -285,19 +286,10 @@ function onReset() {
   analysis.value = null;
 }
 
-const dayNames = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
-
 const peakDayName = computed(() => {
   if (!analysis.value) return "N/A";
-  return dayNames[analysis.value.peakDayIndex] || "N/A";
+  // In the page's language (utils/chartLabels.js), Sunday first like the index.
+  return weekdayNames(locale.value)[analysis.value.peakDayIndex] || "N/A";
 });
 
 /**

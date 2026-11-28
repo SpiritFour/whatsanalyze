@@ -37,7 +37,6 @@
     "*.{js,css,md,vue}": "prettier --write"
   },
   "dependencies": {
-    "@amcharts/amcharts4": "^4.10.40",
     "@expo-google-fonts/courier-prime": "0.4.1",
     "@expo-google-fonts/lora": "0.4.2",
     "@expo-google-fonts/nunito": "0.4.2",

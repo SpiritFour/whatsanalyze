@@ -3036,7 +3036,7 @@ export const messages = {
     tabItemAndroid6:
       "<span>Tippe jetzt in der Teilen-Ansicht auf <b>WhatsAnalyze</b>. Hast du Schritt 1 übersprungen, schick die Datei per <b>E-Mail</b> an dich selbst oder speichere sie in <b>Google Drive</b>.</span>",
     selectFile: "Datei über obige Box auswählen.",
-    messages: "Messages",
+    messages: "Nachrichten",
     totalWords: "Total words:",
     mostUsedEmojie: "Meist verwendete Emojis:",
     longestMessage: "Längste Nachricht:",

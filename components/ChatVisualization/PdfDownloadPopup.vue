@@ -387,11 +387,7 @@
       </div>
     </div>
     <!-- The analysis page's charts, drawn off screen for the PDF. -->
-    <PdfAnalyticsCapture
-      v-if="!court && !chatView"
-      ref="analyticsCapture"
-      :live-clouds="{ words: '#wordcloud', emojis: '#emojicloud' }"
-    />
+    <PdfAnalyticsCapture v-if="!court && !chatView" ref="analyticsCapture" />
   </div>
 </template>
 

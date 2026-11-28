@@ -142,23 +142,29 @@ Both include the analysis pages after the cover: the analyzer's own cards
 (Chart.js timeline, donut, hourly bars and radars, text stats, highlights,
 fun facts, word and emoji clouds). `components/pdf/AnalyticsCapture.vue`
 renders them off screen with the same components, only while a PDF is made,
-and captures them with html2canvas in one pass (the clouds through amCharts'
-own exporter, `utils/svgImage`), cut into one JPEG per row. That pass leaves
-everything outside the cards out of html2canvas's copy of the document; a
-capture per card copied the analyzer's whole chat each time and took a
-second per card on a long one. The tool captures the messages its filters
-keep. On the page the rows are scaled to the page width, never taller than a
-page, around them the page colour.
+and captures them with html2canvas in one pass, cut into one JPEG per card
+or row. Every chart there draws on a canvas, which html2canvas copies as it
+is. That pass leaves everything outside the cards out of html2canvas's copy
+of the document; a capture per card copied the analyzer's whole chat each
+time and took a second per card on a long one. The tool captures the
+messages its filters keep. On the page the rows are scaled to the page
+width, never taller than a page, around them the page colour.
 
-Drawing the cards takes seconds, mostly the two clouds (amCharts places
-their words one by one), so it happens ahead of time: the tool warms the
-capture up 1.5 s after the chat or its filters change, the analyzer once its
-download section is near the screen (`warm()`). A click then only takes the
-picture. The analyzer does not draw its clouds a second time: it uses
-pictures of the ones on its page (`liveClouds`). A cloud counts as finished
-once its drawing has not changed for half a second; amCharts' own
-"arranged" event does not always come (an empty cloud never sends it), and
-waiting for it cost up to 20 s a PDF.
+The word and emoji clouds are our own (`utils/wordCloud.js` lays them out,
+`components/charts/CloudCanvas.vue` draws them): the most frequent word in
+the middle, the others along a spiral to the first free spot, sized by
+frequency, some on end. Synchronous and without animation, so there is
+nothing to wait for; they replaced amCharts, whose SVG clouds html2canvas
+could not copy and whose arrangement took seconds and did not always say
+when it was done.
+
+Chart.js still animates its charts in for half a second, so the capture is
+warmed up ahead of time: the tool 1.5 s after the chat or its filters
+change, the analyzer once its download section is near the screen
+(`warm()`). A click then only takes the picture.
+
+Weekday, month and hour names under the charts come from the browser's
+`Intl` in the page's language (`utils/chartLabels.js`).
 
 If the capture yields nothing, `chatAnalysis.ts` draws its own analysis pages
 as vector boxes instead (headline numbers, per person, over time, by hour and
