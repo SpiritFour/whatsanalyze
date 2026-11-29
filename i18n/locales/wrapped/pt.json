@@ -316,6 +316,7 @@
     },
     "sample": "Ver um Wrapped de exemplo",
     "sampleFailed": "Não foi possível carregar o exemplo. Tenta outra vez.",
+    "openFailed": "Não foi possível abrir esta conversa. Tenta outra vez ou exporta-a sem multimédia.",
     "wrapping": "A embrulhar o teu ano…"
   },
   "exportGuide": {

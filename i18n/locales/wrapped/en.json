@@ -316,6 +316,7 @@
     },
     "sample": "Watch a sample Wrapped",
     "sampleFailed": "The sample didn't load. Please try again.",
+    "openFailed": "This chat couldn't be opened. Try again, or export it without media.",
     "wrapping": "Wrapping your year…"
   },
   "exportGuide": {

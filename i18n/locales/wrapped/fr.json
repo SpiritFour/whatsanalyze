@@ -316,6 +316,7 @@
     },
     "sample": "Voir un Wrapped d'exemple",
     "sampleFailed": "L'exemple n'a pas pu être chargé. Réessaie.",
+    "openFailed": "Impossible d'ouvrir cette discussion. Réessaie, ou exporte-la sans médias.",
     "wrapping": "On emballe ton année…"
   },
   "exportGuide": {
