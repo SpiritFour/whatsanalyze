@@ -157,6 +157,67 @@ test.describe("the analyzer", () => {
       .toBeGreaterThan(300);
   });
 
+  // #556: a long chat took seconds to lay out after "Done!", with nothing but
+  // a white section on screen. A placeholder holds the space until then.
+  test("holds the results' place until they are on screen", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+
+    await expect(page.locator("#download-graphs")).toBeVisible();
+    await expect(page.getByTestId("results-loading")).toHaveCount(0);
+  });
+
+  // #556: the summary image froze iOS Safari, then never arrived.
+  test("creates the results image and downloads it", async ({ page }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+
+    const download = page.waitForEvent("download");
+    await page
+      .locator('#download-graphs button[aria-haspopup="dialog"]')
+      .first()
+      .click();
+    await expect(page.getByTestId("image-loading")).toBeVisible();
+
+    expect((await download).suggestedFilename()).toMatch(
+      /^whatsanalyze\.com-results-.*\.png$/,
+    );
+    await expect(page.getByTestId("image-preview")).toBeVisible();
+    await expect(page.getByTestId("image-loading")).toHaveCount(0);
+  });
+
+  test.describe("on an iPhone", () => {
+    test.use({
+      userAgent:
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+
+    // iOS only delivers a download started from a tap, and the render
+    // outlasts the tap that started it: the image waits for a second one.
+    test("saves the results image from a tap of its own", async ({ page }) => {
+      await page.goto("/");
+      await analyzeChat(page);
+
+      let early = false;
+      page.on("download", () => (early = true));
+      await page
+        .locator('#download-graphs button[aria-haspopup="dialog"]')
+        .first()
+        .click();
+      await expect(page.getByTestId("image-preview")).toBeVisible();
+      expect(early).toBe(false);
+
+      const download = page.waitForEvent("download");
+      await page.getByTestId("image-save").click();
+      expect((await download).suggestedFilename()).toMatch(/\.png$/);
+    });
+  });
+
   test("counts the same messages everywhere it shows a count", async ({
     page,
   }) => {

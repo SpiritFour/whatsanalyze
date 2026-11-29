@@ -53,12 +53,24 @@
       theme="light"
       :reveal="false"
     >
+      <!-- A long chat takes seconds to lay out after the box already says
+           "Done!", and this section used to sit white the whole time. -->
+      <div
+        v-if="preparing"
+        class="home-results-loading"
+        role="status"
+        data-testid="results-loading"
+      >
+        <span class="home-results-loading__spinner" aria-hidden="true"></span>
+        <span>{{ $t("preparingAnalysis") }}</span>
+      </div>
       <LazyChartsResults
         ref="results"
         :attachments="attachments"
         :chat="chat"
         :source="source"
         :is-valid-subscription="isSubscriptionValid"
+        @rendered="preparing = false"
       />
     </LandingSection>
 
@@ -154,6 +166,7 @@ import {
   clearChatSession,
 } from "~/utils/chatSession";
 import { scrollToSettled } from "~/utils/scroll";
+import { nextPaint } from "~/utils/nextPaint";
 import { useLibrary } from "~/composables/useLibrary";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 
@@ -192,6 +205,8 @@ export default {
       attachments: undefined,
       source: undefined,
       loading: false,
+      // A chat is on its way to the results, which are not on screen yet.
+      preparing: false,
       // The chat this tab had open is back on screen, or there was none.
       restored: false,
       pdfExampleImage,
@@ -268,8 +283,7 @@ export default {
       sharedChat.value.messages &&
       sharedChat.value.messages.length > 0
     ) {
-      this.isShowingChats = true;
-      this.newMessages({
+      await this.showChat({
         messages: sharedChat.value.messages,
         attachments: sharedChat.value.attachments || [],
         sample: sharedChat.value.sample,
@@ -282,8 +296,7 @@ export default {
       const savedSession = loadChatSession();
       if (savedSession && savedSession.messages?.length > 0) {
         try {
-          this.isShowingChats = true;
-          this.newMessages({
+          await this.showChat({
             messages: savedSession.messages,
             attachments: savedSession.attachments || [],
             source: savedSession.source || null,
@@ -315,8 +328,7 @@ export default {
       const saved = await this.library.restoreActive();
       if (!saved) return false;
       try {
-        this.isShowingChats = true;
-        this.newMessages(saved);
+        await this.showChat(saved);
         return true;
       } catch (err) {
         console.error("Could not restore the saved chat:", err);
@@ -327,9 +339,7 @@ export default {
     },
     /** A saved chat opened from "Your chats": straight to its results. */
     openSaved(saved) {
-      this.isShowingChats = true;
-      this.newMessages(saved);
-      this.$nextTick(() => scrollToSettled("#results", { offset: 80 }));
+      void this.showChat(saved, { scroll: true });
     },
     /**
      * A chat that was just dropped on the page. The results render ~700px
@@ -337,8 +347,26 @@ export default {
      * the post-payment return already scrolls, and this makes the two agree.
      */
     uploadedMessages(chatObject) {
-      this.newMessages(chatObject);
-      this.$nextTick(() => scrollToSettled("#results", { offset: 80 }));
+      void this.showChat(chatObject, { scroll: true });
+    },
+    /**
+     * Puts a chat on screen: the placeholder first, painted, then the work.
+     * Building the Chat and its charts holds the page for seconds on a long
+     * chat, and nothing painted before it is seen until it is done.
+     */
+    async showChat(chatObject, { scroll = false } = {}) {
+      this.isShowingChats = true;
+      this.preparing = true;
+      if (scroll) {
+        this.$nextTick(() => scrollToSettled("#results", { offset: 80 }));
+      }
+      await nextPaint();
+      try {
+        if (!this.newMessages(chatObject)) this.preparing = false;
+      } catch (error) {
+        this.preparing = false;
+        throw error;
+      }
     },
     newMessages(chatObject) {
       // we only update with default chat object if chat_ is undefined
@@ -354,13 +382,44 @@ export default {
           this.chat.numPersonsInChat > 2,
         );
         saveChatSession(chatObject);
+        return true;
       }
+      return false;
     },
   },
 };
 </script>
 
 <style lang="scss" scoped>
+.home-results-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 50vh;
+  font-weight: 600;
+  color: $wa-ink-muted;
+}
+
+.home-results-loading__spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid rgba(33, 166, 141, 0.2);
+  border-top-color: #21a68d;
+  // A transform animation runs off the main thread, so it keeps turning
+  // while the charts are being built.
+  animation: home-results-spin 0.8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes home-results-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .home-upload {
   max-width: 640px;
   margin: 0 auto;

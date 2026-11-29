@@ -187,6 +187,7 @@
 
 <script>
 import { scrollToSettled } from "~/utils/scroll";
+import { nextPaint } from "~/utils/nextPaint";
 import { analyticsTools } from "~/composables/useAnalytics";
 
 export default {
@@ -201,7 +202,26 @@ export default {
      */
     shared: { type: Boolean, default: false },
   },
+  /**
+   * "rendered": the charts for this chat are on screen. A long chat takes
+   * seconds to lay out, and the page shows a placeholder until this.
+   */
+  emits: ["rendered"],
+  watch: {
+    chat() {
+      this.announceRendered();
+    },
+  },
+  mounted() {
+    this.announceRendered();
+  },
   methods: {
+    announceRendered() {
+      this.$nextTick(async () => {
+        await nextPaint();
+        this.$emit("rendered");
+      });
+    },
     scrollToAiCard() {
       analyticsTools.ctaClick("results", "ai");
       scrollToSettled("#ask-ai", { offset: 80 });

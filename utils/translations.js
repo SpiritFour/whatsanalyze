@@ -714,6 +714,10 @@ export const messages = {
       "Analyze your chat, reveal unknown facts and surprise your friends with insights into year long conversation.",
     donateWithPaypal: "Donate with PayPal",
     didWeMake: "Your image is being created",
+    imageReady: "Your image is ready",
+    saveImage: "Save image",
+    imageFailed: "The image could not be created. Please try again.",
+    preparingAnalysis: "Preparing your analysis…",
     buyUsCoffee:
       "WhatsAnalyze is free to use. If it helped you, a donation keeps it running.",
     getResults:
@@ -2994,6 +2998,11 @@ export const messages = {
       "Analysiere deinen Chat, decken unbekannte Fakten auf und überraschen deine Freunde mit Einblicken in deine Kommunikation.",
     donateWithPaypal: "Mit PayPal spenden",
     didWeMake: "Dein Bild wird erstellt",
+    imageReady: "Dein Bild ist fertig",
+    saveImage: "Bild speichern",
+    imageFailed:
+      "Das Bild konnte nicht erstellt werden. Bitte versuche es erneut.",
+    preparingAnalysis: "Deine Analyse wird vorbereitet…",
     buyUsCoffee:
       "WhatsAnalyze ist kostenlos. Wenn es dir geholfen hat, hält eine Spende es am Laufen.",
     getResults:
@@ -5257,6 +5266,10 @@ export const messages = {
       "Analiza tu chat, desvela datos desconocidos y sorprende a tus amigos con las perspectivas de la conversación de todo el año",
     donateWithPaypal: "Donar con PayPal",
     didWeMake: "Estamos creando tu imagen",
+    imageReady: "Tu imagen está lista",
+    saveImage: "Guardar imagen",
+    imageFailed: "No se pudo crear la imagen. Inténtalo de nuevo.",
+    preparingAnalysis: "Preparando tu análisis…",
     buyUsCoffee:
       "WhatsAnalyze es gratuito. Si te ha ayudado, una donación lo mantiene en marcha.",
     getResults:
@@ -7256,6 +7269,10 @@ export const messages = {
       "Analise seu bate-papo, revele fatos desconhecidos e surpreenda seus amigos com insights sobre conversas de um ano inteiro",
     donateWithPaypal: "Doar com PayPal",
     didWeMake: "A sua imagem está a ser criada",
+    imageReady: "A sua imagem está pronta",
+    saveImage: "Guardar imagem",
+    imageFailed: "Não foi possível criar a imagem. Tente novamente.",
+    preparingAnalysis: "A preparar a sua análise…",
     buyUsCoffee:
       "O WhatsAnalyze é gratuito. Se ajudou você, uma doação o mantém funcionando.",
     getResults:
@@ -9527,6 +9544,10 @@ export const messages = {
       "Analysez votre chat, révélez des faits inconnus et surprenez vos amis en leur donnant un aperçu d'une conversation d'un an.",
     donateWithPaypal: "Faire un don avec PayPal",
     didWeMake: "Votre image est en cours de création",
+    imageReady: "Votre image est prête",
+    saveImage: "Enregistrer l'image",
+    imageFailed: "L'image n'a pas pu être créée. Veuillez réessayer.",
+    preparingAnalysis: "Préparation de votre analyse…",
     buyUsCoffee:
       "WhatsAnalyze est gratuit. S'il vous a aidé, un don le fait vivre.",
     getResults:
@@ -11803,6 +11824,10 @@ export const messages = {
       "Analizza la tua chat, rivela fatti sconosciuti e sorprendi i tuoi amici con intuizioni su anni di conversazioni.",
     donateWithPaypal: "Dona con PayPal",
     didWeMake: "Stiamo creando la tua immagine",
+    imageReady: "La tua immagine è pronta",
+    saveImage: "Salva immagine",
+    imageFailed: "Non è stato possibile creare l'immagine. Riprova.",
+    preparingAnalysis: "Stiamo preparando la tua analisi…",
     buyUsCoffee:
       "WhatsAnalyze è gratuito. Se ti è stato utile, una donazione lo tiene in vita.",
     getResults:
