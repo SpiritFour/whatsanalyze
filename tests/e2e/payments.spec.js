@@ -310,7 +310,12 @@ test.describe("starting a subscription", () => {
       .getByRole("button", { name: /Download full chat PDF/i })
       .first()
       .click();
-    await page.getByRole("link", { name: /Open Subscription Page/i }).click();
+    // The subscription leads the dialog: its first month costs less than
+    // the one PDF.
+    const subscribe = page.locator("[data-pdf-subscribe]");
+    await expect(subscribe).toHaveText("Subscribe Now");
+    await expect(page.getByText("€4.99", { exact: true })).toBeVisible();
+    await subscribe.click();
 
     await page.waitForURL(/\/subscribe\/?\?from=(\/|%2F)$/);
   });

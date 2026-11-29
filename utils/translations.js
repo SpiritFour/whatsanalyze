@@ -914,14 +914,16 @@ export const messages = {
     downloadFreePreviewPDF: "Download <b>free preview</b> PDF",
     downloadFullChatPDF: "Download <b>full chat</b> PDF",
     popupTitle: "Unlock the full PDF",
-    popupSubtitle:
-      "One-time payment for this chat. No account, no subscription.",
+    popupSubtitle: "Subscribe for every chat, or pay once for this one.",
     popupInfo:
       "Secure checkout with Stripe. The PDF downloads as soon as the payment is confirmed.",
     downloadNow: "Download now",
-    subscriptionHint:
-      "Need PDFs of more chats? A subscription covers all of them.",
-    openSubscriptionPage: "Open <span>Subscription Page</span>",
+    bestValue: "Best value",
+    popupFirstMonth: "first month",
+    popupSubscriptionPerk:
+      "Full PDFs of all your chats, plus every analysis unlocked.",
+    popupSubscriptionTerms: "Then {price}/month. Cancel anytime.",
+    popupOneTimePerk: "This chat only. No account, no subscription.",
     closeButton: "Close",
     pricingTitle: "Choose Your Plan",
     pricingSubtitle: "Select a plan that fits your needs.",
@@ -3206,12 +3208,16 @@ export const messages = {
     downloadFreePreviewPDF: "Kostenlose <b>PDF-Vorschau</b> herunterladen",
     downloadFullChatPDF: "<b>Vollständiges</b> Chat-PDF herunterladen",
     popupTitle: "Vollständiges PDF freischalten",
-    popupSubtitle: "Einmalzahlung für diesen Chat. Kein Konto, kein Abo.",
+    popupSubtitle: "Mit dem Abo für jeden Chat, oder einmal für diesen.",
     popupInfo:
       "Sichere Zahlung über Stripe. Das PDF wird heruntergeladen, sobald die Zahlung bestätigt ist.",
     downloadNow: "Jetzt herunterladen",
-    subscriptionHint: "PDFs für mehrere Chats? Ein Abo deckt alle ab.",
-    openSubscriptionPage: "<span>Aboseite</span> öffnen",
+    bestValue: "Bester Preis",
+    popupFirstMonth: "im ersten Monat",
+    popupSubscriptionPerk:
+      "Vollständige PDFs all deiner Chats, dazu jede Analyse freigeschaltet.",
+    popupSubscriptionTerms: "Danach {price}/Monat. Jederzeit kündbar.",
+    popupOneTimePerk: "Nur dieser Chat. Kein Konto, kein Abo.",
     closeButton: "Schließen",
     pricingTitle: "Wählen Sie Ihren Plan",
     pricingSubtitle:
@@ -5472,13 +5478,16 @@ export const messages = {
     downloadFreePreviewPDF: "Descargar <b>vista previa gratuita</b> del PDF",
     downloadFullChatPDF: "Descargar <b>PDF completo</b> del chat",
     popupTitle: "Desbloquea el PDF completo",
-    popupSubtitle: "Pago único para este chat. Sin cuenta ni suscripción.",
+    popupSubtitle: "Suscríbete para todos tus chats, o paga una vez por este.",
     popupInfo:
       "Pago seguro con Stripe. El PDF se descarga en cuanto se confirma el pago.",
     downloadNow: "Descargar ahora",
-    subscriptionHint:
-      "¿Necesitas PDFs de más chats? Una suscripción los cubre todos.",
-    openSubscriptionPage: "Abrir <span>página de suscripción</span>",
+    bestValue: "Mejor precio",
+    popupFirstMonth: "primer mes",
+    popupSubscriptionPerk:
+      "PDFs completos de todos tus chats y todos los análisis desbloqueados.",
+    popupSubscriptionTerms: "Después {price}/mes. Cancela cuando quieras.",
+    popupOneTimePerk: "Solo este chat. Sin cuenta ni suscripción.",
     closeButton: "Cerrar",
     pricingTitle: "Elige tu plan",
     pricingSubtitle: "Selecciona un plan que se adapte a tus necesidades.",
@@ -7479,14 +7488,16 @@ export const messages = {
     downloadFreePreviewPDF: "Baixar <b>prévia gratuita</b> do PDF",
     downloadFullChatPDF: "Baixar <b>PDF completo</b> do chat",
     popupTitle: "Desbloqueie o PDF completo",
-    popupSubtitle:
-      "Pagamento único para esta conversa. Sem conta, sem assinatura.",
+    popupSubtitle: "Assine para todas as conversas, ou pague uma vez por esta.",
     popupInfo:
       "Pagamento seguro com Stripe. O PDF é baixado assim que o pagamento for confirmado.",
     downloadNow: "Baixar agora",
-    subscriptionHint:
-      "Precisa de PDFs de mais conversas? Uma assinatura cobre todas.",
-    openSubscriptionPage: "Abrir <span>página de assinatura</span>",
+    bestValue: "Melhor preço",
+    popupFirstMonth: "primeiro mês",
+    popupSubscriptionPerk:
+      "PDFs completos de todas as suas conversas e todas as análises desbloqueadas.",
+    popupSubscriptionTerms: "Depois {price}/mês. Cancele quando quiser.",
+    popupOneTimePerk: "Só esta conversa. Sem conta, sem assinatura.",
     closeButton: "Fechar",
     pricingTitle: "Escolha o Seu Plano",
     pricingSubtitle: "Selecione um plano que atenda às suas necessidades.",
@@ -9756,13 +9767,16 @@ export const messages = {
     downloadFullChatPDF: "Télécharger le <b>PDF complet</b> de la conversation",
     popupTitle: "Débloquer le PDF complet",
     popupSubtitle:
-      "Paiement unique pour cette discussion. Sans compte ni abonnement.",
+      "Abonnez-vous pour toutes vos discussions, ou payez une fois pour celle-ci.",
     popupInfo:
       "Paiement sécurisé avec Stripe. Le PDF se télécharge dès que le paiement est confirmé.",
     downloadNow: "Télécharger maintenant",
-    subscriptionHint:
-      "Besoin de PDF pour d'autres discussions ? Un abonnement les couvre toutes.",
-    openSubscriptionPage: "Ouvrir la <span>page d’abonnement</span>",
+    bestValue: "Meilleur prix",
+    popupFirstMonth: "premier mois",
+    popupSubscriptionPerk:
+      "Les PDF complets de toutes vos discussions, et toutes les analyses débloquées.",
+    popupSubscriptionTerms: "Puis {price}/mois. Résiliable à tout moment.",
+    popupOneTimePerk: "Cette discussion uniquement. Sans compte ni abonnement.",
     closeButton: "Fermer",
     pricingTitle: "Choisissez votre plan",
     pricingSubtitle: "Choisissez un plan adapté à vos besoins.",
@@ -12028,14 +12042,16 @@ export const messages = {
     downloadFreePreviewPDF: "Scarica <b>anteprima gratuita</b> PDF",
     downloadFullChatPDF: "Scarica <b>l'intera chat</b> in PDF",
     popupTitle: "Sblocca il PDF completo",
-    popupSubtitle:
-      "Pagamento unico per questa chat. Nessun account, nessun abbonamento.",
+    popupSubtitle: "Abbonati per tutte le chat, o paga una volta per questa.",
     popupInfo:
       "Pagamento sicuro con Stripe. Il PDF si scarica non appena il pagamento è confermato.",
     downloadNow: "Scarica ora",
-    subscriptionHint:
-      "Ti servono PDF di altre chat? Un abbonamento le copre tutte.",
-    openSubscriptionPage: "Apri la <span>pagina di abbonamento</span>",
+    bestValue: "Miglior prezzo",
+    popupFirstMonth: "primo mese",
+    popupSubscriptionPerk:
+      "PDF completi di tutte le tue chat, e ogni analisi sbloccata.",
+    popupSubscriptionTerms: "Poi {price}/mese. Disdici quando vuoi.",
+    popupOneTimePerk: "Solo questa chat. Nessun account, nessun abbonamento.",
     closeButton: "Chiudi",
     pricingTitle: "Scegli il tuo piano",
     pricingSubtitle: "Seleziona un piano adatto alle tue esigenze.",

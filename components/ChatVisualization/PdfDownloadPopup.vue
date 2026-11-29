@@ -211,47 +211,83 @@
                   <span v-html="$t('downloadNow')"></span>
                 </UiButton>
 
-                <!-- Payment section if the full PDF is not unlocked yet -->
+                <!-- Payment section if the full PDF is not unlocked yet. The
+                     subscription comes first: its first month costs less than
+                     the one PDF, and it covers every chat. -->
                 <template v-else>
-                  <div
-                    class="mt-6 flex items-baseline justify-between gap-4 border-0 border-y border-solid border-[rgba(29,29,31,0.08)] py-4"
-                  >
-                    <span class="text-sm font-semibold text-wa-ink">
-                      {{ $t("oneTimeTitle") }}
-                    </span>
-                    <span class="whitespace-nowrap">
-                      <s class="mr-2 text-sm text-wa-ink-faint">{{
-                        oneTimeListPrice
-                      }}</s>
-                      <strong class="text-2xl text-wa-ink">{{
-                        oneTimePrice
-                      }}</strong>
-                    </span>
+                  <div class="plan-option plan-option--featured mt-6">
+                    <span class="plan-option__badge">{{
+                      $t("bestValue")
+                    }}</span>
+                    <div class="flex items-baseline justify-between gap-4">
+                      <span class="text-sm font-semibold text-wa-ink">
+                        {{ $t("subscriptionTitle") }}
+                      </span>
+                      <span class="whitespace-nowrap text-right">
+                        <strong class="text-2xl text-wa-ink">{{
+                          introPrice
+                        }}</strong>
+                        <span class="block text-xs text-wa-ink-faint">
+                          {{ $t("popupFirstMonth") }}
+                        </span>
+                      </span>
+                    </div>
+                    <p class="m-0 mt-2 text-sm leading-relaxed text-wa-ink">
+                      {{ $t("popupSubscriptionPerk") }}
+                    </p>
+                    <p class="m-0 mt-1 text-xs text-wa-ink-muted">
+                      {{
+                        $t("popupSubscriptionTerms", {
+                          price: subscriptionPrice,
+                        })
+                      }}
+                    </p>
+                    <UiButton
+                      :to="subscribeLink"
+                      size="lg"
+                      class="mt-4"
+                      block
+                      data-pdf-subscribe
+                      @click="analyticsEcommerce.pricingCtaClick('pdf_popup')"
+                    >
+                      {{ $t("chooseSubscription") }}
+                    </UiButton>
                   </div>
 
-                  <UiButton
-                    size="lg"
-                    class="mt-5"
-                    block
-                    :loading="isOneTimeLoading"
-                    @click="payOneTimeStripe"
-                  >
-                    <IconCard v-if="!isOneTimeLoading" />
-                    <span>{{ $t("chooseOneTime") }} ({{ oneTimePrice }})</span>
-                  </UiButton>
+                  <div class="plan-option mt-4">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <span class="text-sm font-semibold text-wa-ink">
+                        {{ $t("oneTimeTitle") }}
+                      </span>
+                      <span class="whitespace-nowrap">
+                        <s class="mr-2 text-sm text-wa-ink-faint">{{
+                          oneTimeListPrice
+                        }}</s>
+                        <strong class="text-xl text-wa-ink">{{
+                          oneTimePrice
+                        }}</strong>
+                      </span>
+                    </div>
+                    <p class="m-0 mt-2 text-sm text-wa-ink-muted">
+                      {{ $t("popupOneTimePerk") }}
+                    </p>
+                    <UiButton
+                      variant="secondary"
+                      class="mt-4"
+                      block
+                      :loading="isOneTimeLoading"
+                      @click="payOneTimeStripe"
+                    >
+                      <IconCard v-if="!isOneTimeLoading" />
+                      <span
+                        >{{ $t("chooseOneTime") }} ({{ oneTimePrice }})</span
+                      >
+                    </UiButton>
+                  </div>
                   <p
                     class="m-0 mt-3 text-center text-xs text-wa-ink-faint"
                     v-html="$t('popupInfo')"
                   ></p>
-
-                  <div
-                    class="mt-6 flex flex-wrap items-center justify-between gap-3 border-0 border-t border-solid border-[rgba(29,29,31,0.08)] pt-5 text-sm text-wa-ink-muted"
-                  >
-                    <span v-html="$t('subscriptionHint')"></span>
-                    <UiButton :to="subscribeLink" variant="secondary" size="sm">
-                      <span v-html="$t('openSubscriptionPage')"></span>
-                    </UiButton>
-                  </div>
                 </template>
               </div>
             </v-card>
@@ -334,7 +370,7 @@
         </div>
 
         <!-- One-time -->
-        <div class="pricing-card pricing-card--featured">
+        <div class="pricing-card">
           <div>
             <p class="pricing-card__title">{{ $t("oneTimeTitle") }}</p>
             <p class="pricing-card__text">
@@ -343,6 +379,7 @@
           </div>
           <div>
             <UiButton
+              variant="secondary"
               block
               @click="
                 showDownloadPopup = true;
@@ -360,8 +397,12 @@
           </div>
         </div>
 
-        <!-- Subscription -->
-        <div class="pricing-card">
+        <!-- Subscription: the one we push, as its first month is the cheapest
+             way to the full PDF. First on phones, where the cards stack. -->
+        <div
+          class="pricing-card pricing-card--featured order-first md:order-none"
+        >
+          <span class="pricing-card__ribbon">{{ $t("bestValue") }}</span>
           <div>
             <p class="pricing-card__title">{{ $t("subscriptionTitle") }}</p>
             <p class="pricing-card__text">
@@ -374,7 +415,7 @@
             </p>
           </div>
           <div>
-            <SubscribeBtn />
+            <SubscribeBtn variant="primary" source="pdf_pricing_card" />
             <p class="pricing-card__price">
               {{ $t("subscriptionPriceFirstMonth", { price: introPrice }) }}
             </p>
@@ -461,6 +502,7 @@ export default {
       sharedChat: useSharedChat(),
       baseUrl: useRuntimeConfig().public.baseUrl,
       pdfExampleImage,
+      analyticsEcommerce,
     };
   },
   data() {
@@ -870,10 +912,47 @@ export default {
   background: $wa-surface-white;
 }
 
-/* The one we actually sell. */
+/* The one we want sold: the subscription, cheaper in its first month. */
 .pricing-card--featured {
+  position: relative;
   border-color: $wa-accent;
   box-shadow: 0 10px 30px rgba(33, 166, 141, 0.12);
+}
+
+.pricing-card__ribbon,
+.plan-option__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: $wa-accent;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The choices in the unlock dialog. */
+.plan-option {
+  position: relative;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid $wa-border;
+  border-radius: $wa-radius-lg;
+}
+
+.plan-option--featured {
+  padding-top: 1.4rem;
+  border: 2px solid $wa-accent;
+  background: rgba(33, 166, 141, 0.04);
+}
+
+.plan-option__badge {
+  left: 1.25rem;
+  transform: translateY(-50%);
 }
 
 .pricing-card__title {
