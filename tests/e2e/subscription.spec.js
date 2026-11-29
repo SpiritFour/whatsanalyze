@@ -308,3 +308,42 @@ test.describe("verifying a legacy PayPal subscription", () => {
     ).toBeVisible();
   });
 });
+
+// #557: a subscriber could not tell from the header that Pro was on, least of
+// all on a phone, where the subscription link sits behind the menu.
+test.describe("the header", () => {
+  // Runs in the page, so it takes the day count as its argument.
+  const persist = () => (days) => {
+    localStorage.setItem(
+      "subscription",
+      JSON.stringify({
+        subscription: {
+          email: "subscriber@example.com",
+          subscriptionId: "sub_test_subscriber",
+          expiresAt: new Date(Date.now() + days * 86400000).toISOString(),
+        },
+        isVerified: true,
+      }),
+    );
+  };
+
+  test("shows an active subscription @mobile", async ({ page }) => {
+    await page.addInitScript(persist(), 30);
+    await page.goto("/");
+
+    await expect(page.getByTestId("header-subscription-active")).toBeVisible();
+  });
+
+  test("shows nothing without one @mobile", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".site-header")).toBeVisible();
+    await expect(page.getByTestId("header-subscription-active")).toHaveCount(0);
+  });
+
+  test("shows nothing once it has expired", async ({ page }) => {
+    await page.addInitScript(persist(), -1);
+    await page.goto("/");
+    await expect(page.locator(".site-header")).toBeVisible();
+    await expect(page.getByTestId("header-subscription-active")).toHaveCount(0);
+  });
+});

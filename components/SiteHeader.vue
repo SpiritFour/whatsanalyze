@@ -24,11 +24,13 @@
 
       <div class="site-header__actions">
         <nav class="site-header__nav site-header__nav--support">
+          <!-- An active subscription has its own pill below. -->
           <NuxtLink
-            v-for="link in supportLinks"
+            v-for="link in supportLinks.filter((l) => !l.active)"
             :key="link.to"
             :to="link.to"
             class="site-header__link"
+            :class="{ 'site-header__link--active': link.active }"
           >
             <v-icon v-if="link.icon" size="16">{{ link.icon }}</v-icon>
             {{ link.label }}
@@ -38,6 +40,21 @@
              away on every page (docs/saved-chats.md, "Safety"). Only for a
              visitor who has some, so only ever in the browser. -->
         <ClientOnly>
+          <!-- A subscriber sees at a glance, on every width, that Pro is on.
+               The state lives in localStorage, so only in the browser. -->
+          <NuxtLink
+            v-if="hasActiveSubscription"
+            :to="localePath('/subscribe')"
+            class="site-header__pro"
+            data-testid="header-subscription-active"
+            :aria-label="$t('nav.subscriptionActive')"
+            :title="$t('nav.subscriptionActive')"
+          >
+            <v-icon size="18">mdi-check-decagram</v-icon>
+            <span class="site-header__pro-label">{{
+              $t("nav.subscriptionActive")
+            }}</span>
+          </NuxtLink>
           <button
             v-if="savedChats.length"
             type="button"
@@ -78,6 +95,7 @@
         :key="link.to"
         :to="link.to"
         class="site-header__mobile-link site-header__mobile-link--support"
+        :class="{ 'site-header__mobile-link--active': link.active }"
       >
         <v-icon v-if="link.icon" size="18">{{ link.icon }}</v-icon>
         {{ link.label }}
@@ -87,7 +105,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
@@ -96,7 +114,16 @@ import { useLibrary } from "~/composables/useLibrary";
 const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
-const { isVerified } = storeToRefs(useSubscriptionStore());
+const { isSubscriptionValid } = storeToRefs(useSubscriptionStore());
+// Read after mount only: the persisted subscription is restored in the
+// browser, and rendering it on the server would mismatch on hydration.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+const hasActiveSubscription = computed(
+  () => mounted.value && isSubscriptionValid.value,
+);
 const {
   chats: savedChats,
   panel: libraryPanel,
@@ -176,10 +203,13 @@ const supportLinks = computed(() => {
       // /subscribe serves both products. Wrapped used to link at a page of
       // its own that did nothing but redirect here.
       to: localePath("/subscribe"),
-      label: t("nav.subscription"),
-      icon: isVerified.value
-        ? "mdi-check-circle-outline"
+      label: hasActiveSubscription.value
+        ? t("nav.subscriptionActive")
+        : t("nav.subscription"),
+      icon: hasActiveSubscription.value
+        ? "mdi-check-decagram"
         : "mdi-information-outline",
+      active: hasActiveSubscription.value,
     },
     {
       // The main site keeps its privacy statement inside the imprint page.
@@ -304,6 +334,43 @@ watch(
   &--product {
     color: $wa-ink-invert;
   }
+
+  &--active,
+  &--active:hover {
+    color: $c-green-accent;
+  }
+}
+
+/* Shown only to a subscriber: a green "Pro active" pill. */
+.site-header__pro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 32px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid $c-green-accent;
+  color: $c-green-accent;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    background: $wa-surface-dark-raised;
+  }
+
+  /* Phones keep just the badge, so the wordmark still fits. */
+  @media (max-width: 420px) {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+
+    .site-header__pro-label {
+      display: none;
+    }
+  }
 }
 
 .site-header__nav--support .site-header__link {
@@ -386,6 +453,10 @@ watch(
     font-size: 0.9rem;
     font-weight: 500;
     color: $wa-ink-invert-faint;
+  }
+
+  &--active {
+    color: $c-green-accent;
   }
 }
 </style>

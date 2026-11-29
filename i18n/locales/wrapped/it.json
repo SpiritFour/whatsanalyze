@@ -27,6 +27,7 @@
   "nav": {
     "mainApp": "Home WhatsAnalyze",
     "subscription": "Abbonamento Pro",
+    "subscriptionActive": "Pro attivo",
     "privacy": "Privacy",
     "exportGuide": "Come esportare",
     "appTitle": "WhatsApp Wrapped",
