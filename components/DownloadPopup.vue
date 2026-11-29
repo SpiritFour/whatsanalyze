@@ -103,6 +103,7 @@ import html2canvas from "html2canvas";
 import { downloadBase64File } from "~/utils/utils";
 import { scrollTo } from "~/utils/scroll";
 import { applySvgChartSnapshots, snapshotSvgCharts } from "~/utils/svgImage";
+import { composeSummary, measureSummary } from "~/utils/summaryLayout";
 import { analyticsChat, analyticsSite } from "~/composables/useAnalytics";
 
 export default {
@@ -158,12 +159,18 @@ export default {
 
           let normalHeight = target.clientHeight;
 
+          // On a phone the cards are one long column; they are re-packed
+          // into columns afterwards so the image is not a thin strip.
+          const repack = window.matchMedia("(max-width: 767px)").matches;
+          const scale = Math.min(window.devicePixelRatio || 1, 2);
+          let summary = null;
+
           //wordcloud
           const renderedCanvas = await html2canvas(target, {
             scrollX: 0,
             scrollY: -window.scrollY,
             height: normalHeight + additionalHeight + negativeHeight,
-            scale: Math.min(window.devicePixelRatio || 1, 2),
+            scale,
             logging: false,
             useCORS: true,
             backgroundColor: "#ffffff",
@@ -182,18 +189,33 @@ export default {
                 clonedDoc.querySelector("#download-graphs"),
                 svgSnapshots,
               );
+              if (repack) {
+                summary = measureSummary(
+                  clonedDoc.querySelector("#download-graphs"),
+                );
+              }
               return clonedDoc;
             },
           });
 
           if (this._unmounted) return;
 
+          let image = renderedCanvas;
+          if (summary) {
+            try {
+              image = composeSummary(renderedCanvas, summary, scale);
+            } catch (err) {
+              // The straight capture is still a usable picture.
+              console.error("Could not re-pack the summary image", err);
+            }
+          }
+
           let names = (this.chat?.messagesPerPerson || [])
             .slice(0, 2)
             .map((person) => person.name)
             .join("-");
           downloadBase64File(
-            renderedCanvas,
+            image,
             "whatsanalyze.com-results-" + names + ".png",
           );
         } catch (err) {
