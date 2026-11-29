@@ -317,6 +317,7 @@
     },
     "sample": "Guarda un Wrapped di esempio",
     "sampleFailed": "Impossibile caricare l'esempio. Riprova.",
+    "openFailed": "Impossibile aprire questa chat. Riprova oppure esportala senza media.",
     "wrapping": "Stiamo impacchettando il tuo anno…"
   },
   "exportGuide": {

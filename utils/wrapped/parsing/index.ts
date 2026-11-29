@@ -22,6 +22,7 @@ import { getEmojiOverTime } from "~/utils/wrapped/parsing/analyzer/emojiOverTime
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { isSystemMessage } from "~/utils/systemMessages";
 import { getHighlights } from "~/utils/wrapped/highlights";
+import { readZipChatText } from "~/utils/zipChatText";
 
 export interface ParserResult {
   getMostUsedEmojis: EmojiAnalysis;
@@ -90,7 +91,11 @@ class Parser {
   }
 
   private async readFile(file: File): Promise<string> {
-    if (file.name.endsWith(".zip")) {
+    if (file.name.toLowerCase().endsWith(".zip")) {
+      // Only the chat's own entry: an export with media is gigabytes, too
+      // big to load whole on a phone.
+      const text = await readZipChatText(file);
+      if (text !== null) return text;
       const arrayBuffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuffer);
       // iOS names the chat _chat.txt. Any other .txt in the archive can be an
@@ -108,7 +113,11 @@ class Parser {
         }
       }
     }
-    if (file.type === "text/plain") {
+    // Some phones hand over a .txt with no type at all.
+    if (
+      file.type === "text/plain" ||
+      file.name.toLowerCase().endsWith(".txt")
+    ) {
       return await file.text();
     }
     throw new Error("Unsupported file type");
@@ -139,7 +148,8 @@ class Parser {
     // use messages from the latest year present in the chat so slides render
     const years = nonIgnored.map((msg) => msg.date.getFullYear());
     if (years.length > 0) {
-      const latestYear = Math.max(...years);
+      // Not Math.max(...years): spread, a long chat overflows the stack.
+      const latestYear = years.reduce((a, b) => (b > a ? b : a));
       return nonIgnored.filter((msg) => msg.date.getFullYear() === latestYear);
     }
 
