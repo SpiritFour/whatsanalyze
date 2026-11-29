@@ -8,6 +8,7 @@
 import { Radar } from "vue-chartjs";
 import "~/utils/chartSetup";
 import { Chat } from "~/utils/transformChatData";
+import { chartLabels } from "~/utils/chartLabels";
 import { updateAlpha } from "~/utils/colors";
 import { radarOptions } from "~/utils/chartTheme";
 
@@ -50,6 +51,7 @@ export default {
       deep: true,
       immediate: true,
     },
+    "$i18n.locale": "updateGraph",
   },
   methods: {
     /** Overlapping webs: the fill has to stay see-through, the outline does not. */
@@ -72,7 +74,11 @@ export default {
         weekly: "getWeeklyData",
       };
       const data = await this.chartdata[loaders[this.dataGrouping]]();
-      this.graphData = this.softenFill(data);
+      // Weekday, month and hour names in the page's language.
+      this.graphData = this.softenFill({
+        ...data,
+        labels: chartLabels(this.dataGrouping, this.$i18n.locale),
+      });
     },
   },
 };

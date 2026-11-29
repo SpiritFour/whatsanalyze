@@ -52,7 +52,6 @@
 import { downloadBase64File } from "~/utils/utils";
 import html2canvas from "html2canvas";
 import { analyticsChat } from "~/composables/useAnalytics";
-import { SVG_CHART_CLASS, chartToCanvas } from "~/utils/svgImage";
 export default {
   name: "Share",
   props: {
@@ -190,9 +189,8 @@ export default {
       return canvas;
     },
     /**
-     * The word and emoji clouds are amCharts SVG, not a canvas. html2canvas
-     * never settles on them — it used to leave the share button spinning for
-     * good — so they are rasterised directly instead.
+     * A chart's picture: its canvas where it draws on one (Chart.js, the
+     * clouds), else the card captured with html2canvas.
      */
     async getCanvas(chartName) {
       const root =
@@ -202,18 +200,6 @@ export default {
 
       if (rawCanvas && rawCanvas.width > 0 && rawCanvas.height > 0) {
         return this.createBrandedChartCanvas(rawCanvas, title, this.subtitle);
-      }
-
-      const svgChart = root?.querySelector?.(`.${SVG_CHART_CLASS}`);
-      if (svgChart) {
-        const chartCanvas = await chartToCanvas(svgChart);
-        if (chartCanvas) {
-          return this.createBrandedChartCanvas(
-            chartCanvas,
-            title,
-            this.subtitle,
-          );
-        }
       }
 
       // Fallback for non-canvas elements

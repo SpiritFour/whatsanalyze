@@ -102,7 +102,6 @@
 import html2canvas from "html2canvas";
 import { downloadBase64File } from "~/utils/utils";
 import { scrollTo } from "~/utils/scroll";
-import { applySvgChartSnapshots, snapshotSvgCharts } from "~/utils/svgImage";
 import { analyticsChat, analyticsSite } from "~/composables/useAnalytics";
 
 export default {
@@ -134,16 +133,9 @@ export default {
       this._downloadTimer = setTimeout(async () => {
         this._downloadTimer = null;
         try {
-          const graphs = document.querySelector("#download-graphs");
-          // The user can navigate away during the 250ms delay or while
-          // snapshotSvgCharts() is running, unmounting #download-graphs.
-          if (this._unmounted || !graphs) return;
-
-          // Taken before the capture: html2canvas cannot draw the SVG clouds,
-          // and inside onclone there is no room to wait for anything.
-          const svgSnapshots = await snapshotSvgCharts(graphs);
-
           const target = document.querySelector("#download-graphs");
+          // The user can navigate away during the 250ms delay, unmounting
+          // #download-graphs.
           if (this._unmounted || !target) return;
 
           let additionalHeight = 0;
@@ -178,10 +170,6 @@ export default {
                 ".only-visible-to-html2canvas",
               );
               nonVisibleStuff.forEach((y) => (y.style.display = "block"));
-              applySvgChartSnapshots(
-                clonedDoc.querySelector("#download-graphs"),
-                svgSnapshots,
-              );
               return clonedDoc;
             },
           });
