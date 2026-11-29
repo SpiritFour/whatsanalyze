@@ -141,6 +141,8 @@ test.describe("saved chats", () => {
     await expect(
       page.locator("#download-graphs").getByText("536", { exact: true }),
     ).toBeVisible();
+    // The save finishes just after the charts are painted.
+    await expect(status(page)).toContainText("Saved on this device");
 
     await page.reload();
     await expect(yourChats(page)).toContainText("Jane Doe");

@@ -42,12 +42,47 @@
 
           <div class="px-7 py-7 text-left">
             <h3 class="m-0 pr-8 text-xl font-bold text-wa-ink">
-              {{ $t("didWeMake") }}
+              {{ imageUrl ? $t("imageReady") : $t("didWeMake") }}
             </h3>
-            <p class="m-0 mt-1 text-sm text-wa-ink-muted">
+            <p v-if="!imageUrl" class="m-0 mt-1 text-sm text-wa-ink-muted">
               {{ $t("getResults") }}
             </p>
-            <div v-if="loading" class="loading mt-4" />
+
+            <!-- Rendering. A CSS transform animation, so it keeps turning
+                 while html2canvas holds the page. -->
+            <div
+              v-if="loading"
+              class="mt-6 flex justify-center"
+              role="status"
+              data-testid="image-loading"
+            >
+              <span class="download-popup__spinner" aria-hidden="true" />
+              <span class="sr-only">{{ $t("didWeMake") }}</span>
+            </div>
+
+            <p
+              v-else-if="failed"
+              class="m-0 mt-4 text-sm font-semibold text-[#cf4a30]"
+              role="alert"
+            >
+              {{ $t("imageFailed") }}
+            </p>
+
+            <!-- Ready. Saving is a tap of its own: iOS only downloads or
+                 opens the share sheet from a tap, and the render outlasts the
+                 one that started it. The preview can be long-pressed too. -->
+            <div v-else-if="imageUrl" class="mt-4 flex flex-col gap-4">
+              <img
+                :src="imageUrl"
+                alt=""
+                class="download-popup__preview"
+                data-testid="image-preview"
+              />
+              <UiButton size="lg" data-testid="image-save" @click="save">
+                <IconDownload />
+                {{ $t("saveImage") }}
+              </UiButton>
+            </div>
 
             <!-- Optional: the image is free, a donation is a thank-you. -->
             <div
@@ -100,9 +135,15 @@
 
 <script>
 import html2canvas from "html2canvas";
-import { downloadBase64File } from "~/utils/utils";
 import { scrollTo } from "~/utils/scroll";
 import { analyticsChat, analyticsSite } from "~/composables/useAnalytics";
+import {
+  canvasToPngBlob,
+  downloadBlob,
+  isIos,
+  safeCanvasScale,
+  saveImage,
+} from "~/utils/image/encodePng";
 
 export default {
   name: "DownloadPopup",
@@ -115,8 +156,27 @@ export default {
     return {
       dialog: false,
       loading: false,
+      failed: false,
+      // The finished image, kept so "Save image" can hand it over again.
+      imageBlob: null,
+      imageUrl: "",
       suffix: this.isSimple ? "-top" : "",
     };
+  },
+  computed: {
+    fileName() {
+      const names = (this.chat?.messagesPerPerson || [])
+        .slice(0, 2)
+        .map((person) => person.name)
+        .join("-");
+      return "whatsanalyze.com-results-" + names + ".png";
+    },
+  },
+  watch: {
+    // An image of the previous chat must not be offered for the next one.
+    chat() {
+      this.clearImage();
+    },
   },
   beforeUnmount() {
     this._unmounted = true;
@@ -124,17 +184,27 @@ export default {
       clearTimeout(this._downloadTimer);
       this._downloadTimer = null;
     }
+    this.clearImage();
   },
   methods: {
+    clearImage() {
+      if (this.imageUrl) URL.revokeObjectURL(this.imageUrl);
+      this.imageUrl = "";
+      this.imageBlob = null;
+    },
     download: function () {
       if (this.loading) return;
+      this.clearImage();
+      this.failed = false;
       this.loading = true;
       analyticsChat.download("chart_image", "graphs");
+      // Long enough for the dialog and its spinner to be painted before
+      // html2canvas takes the page.
       this._downloadTimer = setTimeout(async () => {
         this._downloadTimer = null;
         try {
           const target = document.querySelector("#download-graphs");
-          // The user can navigate away during the 250ms delay, unmounting
+          // The user can navigate away during the delay, unmounting
           // #download-graphs.
           if (this._unmounted || !target) return;
 
@@ -148,14 +218,19 @@ export default {
             .querySelectorAll("[remove-height-in-html2-canvas]")
             .forEach((a) => (negativeHeight -= a.clientHeight));
 
-          let normalHeight = target.clientHeight;
+          const height =
+            target.clientHeight + additionalHeight + negativeHeight;
 
-          //wordcloud
           const renderedCanvas = await html2canvas(target, {
             scrollX: 0,
             scrollY: -window.scrollY,
-            height: normalHeight + additionalHeight + negativeHeight,
-            scale: Math.min(window.devicePixelRatio || 1, 2),
+            height,
+            // Under iOS's canvas size limit, past which the image is blank.
+            scale: safeCanvasScale(
+              target.clientWidth,
+              height,
+              Math.min(window.devicePixelRatio || 1, 2),
+            ),
             logging: false,
             useCORS: true,
             backgroundColor: "#ffffff",
@@ -176,20 +251,29 @@ export default {
 
           if (this._unmounted) return;
 
-          let names = (this.chat?.messagesPerPerson || [])
-            .slice(0, 2)
-            .map((person) => person.name)
-            .join("-");
-          downloadBase64File(
-            renderedCanvas,
-            "whatsanalyze.com-results-" + names + ".png",
-          );
+          // PNG encoding happens in a Web Worker (utils/image/encodePng).
+          const blob = await canvasToPngBlob(renderedCanvas);
+          // Let go of the canvas memory now; iOS counts it against the page.
+          renderedCanvas.width = renderedCanvas.height = 0;
+          if (this._unmounted) return;
+
+          this.imageBlob = blob;
+          this.imageUrl = URL.createObjectURL(blob);
+
+          // Elsewhere the file just arrives. iOS needs the tap on "Save
+          // image": a download started this long after the click shows its
+          // prompt and then never delivers the file.
+          if (!isIos()) downloadBlob(blob, this.fileName);
         } catch (err) {
           console.error("Failed to render download canvas", err);
+          this.failed = true;
         } finally {
           this.loading = false;
         }
-      }, 250);
+      }, 400);
+    },
+    save() {
+      if (this.imageBlob) void saveImage(this.imageBlob, this.fileName);
     },
     donate() {
       this.paypalButtonPressed();
@@ -205,3 +289,32 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.download-popup__spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid rgba(33, 166, 141, 0.2);
+  border-top-color: #21a68d;
+  animation: download-popup-spin 0.8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes download-popup-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.download-popup__preview {
+  display: block;
+  width: 100%;
+  max-height: 45vh;
+  object-fit: contain;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  background: #f5f5f7;
+}
+</style>
