@@ -62,6 +62,7 @@ export default [
         useState: "readonly",
         useOneTimePurchase: "readonly",
         restoreOneTimePurchase: "readonly",
+        usePurchaseDelivery: "readonly",
         persistOneTimePurchase: "readonly",
         rememberOneTimeCheckoutChat: "readonly",
         unlocksChat: "readonly",

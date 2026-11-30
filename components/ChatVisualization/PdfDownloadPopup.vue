@@ -497,6 +497,7 @@ export default {
   setup() {
     return {
       oneTimePurchase: useOneTimePurchase(),
+      purchaseDelivery: usePurchaseDelivery(),
       subscribeLink: useSubscribeLink(),
       localePath: useLocalePath(),
       sharedChat: useSharedChat(),
@@ -614,6 +615,15 @@ export default {
     },
   },
   watch: {
+    // The buyer's status card says what this one does.
+    statusText(status) {
+      if (this.purchaseDelivery?.stage !== "building") return;
+      this.purchaseDelivery = { ...this.purchaseDelivery, status };
+    },
+    progress(progress) {
+      if (this.purchaseDelivery?.stage !== "building") return;
+      this.purchaseDelivery = { ...this.purchaseDelivery, progress };
+    },
     oneTimePurchase() {
       this.downloadPurchasedPdf();
     },
@@ -658,7 +668,20 @@ export default {
       // Stripe drops the buyer back at the top of a long page. Bring them down
       // to the download section, where the PDF they paid for is being built.
       this.$nextTick(() => scrollToSettled("#payButton", { offset: 100 }));
-      this.$nextTick(() => this.downloadFull());
+      this.$nextTick(async () => {
+        this.purchaseDelivery = {
+          stage: "building",
+          status: this.$t("pdfStatusPreparing"),
+          progress: 0,
+        };
+        const delivered = await this.downloadFull();
+        // the page went away meanwhile: nothing was delivered, nor did it fail
+        if (this.isUnmounted) {
+          this.purchaseDelivery = null;
+          return;
+        }
+        this.purchaseDelivery = { stage: delivered ? "ready" : "failed" };
+      });
     },
     /** Someone reached for the paid PDF: the pricing card is what they see. */
     trackFullPdfInterest(source) {
@@ -668,10 +691,11 @@ export default {
       this.downloadSample();
       analyticsChat.download("pdf_sample");
     },
+    /** Resolves to whether the PDF was made and handed to the browser. */
     downloadFull() {
       analyticsChat.download(this.fullFileType);
-      this.download(false);
       this.showDownloadPopup = false;
+      return this.download(false);
     },
     async payOneTimeStripe() {
       if (this.isOneTimeLoading) return;
@@ -765,10 +789,10 @@ export default {
       }
     },
     async download(isSample = false) {
-      if (this.isLoading) return;
+      if (this.isLoading) return false;
       this.pdfFileType = isSample ? "pdf_sample" : this.fullFileType;
       const blob = await this.buildPdf(isSample, isSample ? "sample" : "full");
-      if (!blob) return;
+      if (!blob) return false;
       FileSaver.saveAs(blob, this.fileName);
       // file_download fires when the build starts; this proves it finished
       analyticsChat.pdfGenerated(
@@ -783,6 +807,7 @@ export default {
             }
           : undefined,
       );
+      return true;
     },
     /**
      * Prints the PDF the download would give: the whole chat with full

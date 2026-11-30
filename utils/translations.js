@@ -852,6 +852,14 @@ export const messages = {
     pdfStatusCharts: "Drawing your charts…",
     pdfStatusPreparing: "Getting your messages and photos ready…",
     pdfStatusPages: "Laying out the pages… {percent}%",
+    purchaseConfirming: "Payment received — confirming your purchase…",
+    purchaseBuilding: "Thank you! Creating your PDF…",
+    purchaseReady: "Your PDF is ready",
+    purchaseReadyHint:
+      "It has been saved to your device. You can download it again with “Download now”.",
+    purchaseFailed:
+      "Your payment went through, but the PDF could not be created",
+    purchaseFailedHint: "Tap “Download now” to try again.",
     pdfPrintReadyHint: "Your PDF is ready: tap again to print or share it.",
     pdfAssembling:
       "Putting the pages together… this can take a few seconds for a long chat.",
@@ -3143,6 +3151,15 @@ export const messages = {
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
     pdfStatusPreparing: "Nachrichten und Fotos werden vorbereitet …",
     pdfStatusPages: "Seiten werden gesetzt … {percent} %",
+    purchaseConfirming: "Zahlung erhalten – dein Kauf wird bestätigt …",
+    purchaseBuilding: "Danke! Dein PDF wird erstellt …",
+    purchaseReady: "Dein PDF ist fertig",
+    purchaseReadyHint:
+      "Es wurde auf deinem Gerät gespeichert. Mit „Jetzt herunterladen“ kannst du es erneut laden.",
+    purchaseFailed:
+      "Deine Zahlung ist eingegangen, aber das PDF konnte nicht erstellt werden",
+    purchaseFailedHint:
+      "Tippe auf „Jetzt herunterladen“, um es erneut zu versuchen.",
     pdfPrintReadyHint:
       "Dein PDF ist fertig: tippe noch einmal, um es zu drucken oder zu teilen.",
     pdfAssembling:
@@ -5415,6 +5432,13 @@ export const messages = {
     pdfStatusCharts: "Dibujando tus gráficos…",
     pdfStatusPreparing: "Preparando tus mensajes y fotos…",
     pdfStatusPages: "Maquetando las páginas… {percent} %",
+    purchaseConfirming: "Pago recibido: confirmando tu compra…",
+    purchaseBuilding: "¡Gracias! Creando tu PDF…",
+    purchaseReady: "Tu PDF está listo",
+    purchaseReadyHint:
+      "Se ha guardado en tu dispositivo. Puedes volver a descargarlo con «Descargar ahora».",
+    purchaseFailed: "Tu pago se ha realizado, pero no se pudo crear el PDF",
+    purchaseFailedHint: "Pulsa «Descargar ahora» para intentarlo de nuevo.",
     pdfPrintReadyHint:
       "Tu PDF está listo: toca de nuevo para imprimirlo o compartirlo.",
     pdfAssembling:
@@ -7424,6 +7448,14 @@ export const messages = {
     pdfStatusCharts: "A desenhar os teus gráficos…",
     pdfStatusPreparing: "A preparar as tuas mensagens e fotos…",
     pdfStatusPages: "A paginar… {percent} %",
+    purchaseConfirming: "Pagamento recebido — confirmando sua compra…",
+    purchaseBuilding: "Obrigado! Criando seu PDF…",
+    purchaseReady: "Seu PDF está pronto",
+    purchaseReadyHint:
+      "Ele foi salvo no seu dispositivo. Você pode baixá-lo de novo com “Baixar agora”.",
+    purchaseFailed:
+      "Seu pagamento foi concluído, mas não foi possível criar o PDF",
+    purchaseFailedHint: "Toque em “Baixar agora” para tentar de novo.",
     pdfPrintReadyHint:
       "O teu PDF está pronto: toca outra vez para o imprimir ou partilhar.",
     pdfAssembling:
@@ -9702,6 +9734,13 @@ export const messages = {
     pdfStatusCharts: "Dessin de vos graphiques…",
     pdfStatusPreparing: "Préparation de vos messages et photos…",
     pdfStatusPages: "Mise en page… {percent} %",
+    purchaseConfirming: "Paiement reçu — confirmation de ton achat…",
+    purchaseBuilding: "Merci ! Création de ton PDF…",
+    purchaseReady: "Ton PDF est prêt",
+    purchaseReadyHint:
+      "Il a été enregistré sur ton appareil. Tu peux le télécharger à nouveau avec « Télécharger maintenant ».",
+    purchaseFailed: "Ton paiement est passé, mais le PDF n’a pas pu être créé",
+    purchaseFailedHint: "Appuie sur « Télécharger maintenant » pour réessayer.",
     pdfPrintReadyHint:
       "Votre PDF est prêt : touchez à nouveau pour l'imprimer ou le partager.",
     pdfAssembling:
@@ -11978,6 +12017,15 @@ export const messages = {
     pdfStatusCharts: "Disegno dei tuoi grafici…",
     pdfStatusPreparing: "Preparazione di messaggi e foto…",
     pdfStatusPages: "Impaginazione… {percent} %",
+    purchaseConfirming:
+      "Pagamento ricevuto: stiamo confermando il tuo acquisto…",
+    purchaseBuilding: "Grazie! Stiamo creando il tuo PDF…",
+    purchaseReady: "Il tuo PDF è pronto",
+    purchaseReadyHint:
+      "È stato salvato sul tuo dispositivo. Puoi scaricarlo di nuovo con «Scarica ora».",
+    purchaseFailed:
+      "Il pagamento è andato a buon fine, ma non è stato possibile creare il PDF",
+    purchaseFailedHint: "Tocca «Scarica ora» per riprovare.",
     pdfPrintReadyHint:
       "Il tuo PDF è pronto: tocca di nuovo per stamparlo o condividerlo.",
     pdfAssembling:

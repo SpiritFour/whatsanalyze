@@ -108,8 +108,16 @@ test.describe("buying the full PDF once", () => {
     const downloadPromise = page.waitForEvent("download");
     await returnFromCheckout(page, "cs_test_paid");
 
+    // While the payment is confirmed and the PDF built, a card on screen says
+    // so: without it the buyer stares at the top of the page until the file
+    // suddenly appears.
+    const status = page.locator("[data-purchase-status]");
+    await expect(status).toBeInViewport();
+
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+    await expect(status).toHaveAttribute("data-stage", "ready");
+    await expect(status).toContainText("Your PDF is ready");
 
     // Stripe drops the buyer at the top of a long page — they should be looking
     // at the download section they paid for, not at the hero.

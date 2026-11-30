@@ -90,3 +90,24 @@ export const unlocksChat = (
   if (!purchase?.chatFingerprint || !fingerprint) return false;
   return purchase.chatFingerprint === fingerprint;
 };
+
+export interface PurchaseDelivery {
+  /**
+   * confirming: back from Checkout, asking Stripe whether it was paid.
+   * building: paid, the PDF is being made. ready / failed: how that ended.
+   */
+  stage: "confirming" | "building" | "ready" | "failed";
+  /** What the PDF build is doing right now, as PdfDownloadPopup says it. */
+  status?: string;
+  /** Percent of the pages laid out, 0 while that has not started. */
+  progress?: number;
+}
+
+/**
+ * Where the buyer's PDF is between the redirect back from Checkout and the
+ * file landing on their device. Confirming the payment and building a long
+ * chat take seconds each, and the page they come back to is scrolled to the
+ * top, so OneTimePurchaseReturn shows this in a card that stays on screen.
+ */
+export const usePurchaseDelivery = () =>
+  useState<PurchaseDelivery | null>("purchase_delivery", () => null);
