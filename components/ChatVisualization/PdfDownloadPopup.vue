@@ -248,7 +248,7 @@
                       class="mt-4"
                       block
                       data-pdf-subscribe
-                      @click="analyticsEcommerce.pricingCtaClick('pdf_popup')"
+                      @click="subscribeForPdf"
                     >
                       {{ $t("chooseSubscription") }}
                     </UiButton>
@@ -642,6 +642,10 @@ export default {
     hasFullAccess() {
       this.releasePrint();
     },
+    // The subscription is checked after the page is up, and may come later.
+    isValidSubscription() {
+      this.downloadPurchasedPdf();
+    },
   },
   mounted() {
     this.downloadPurchasedPdf();
@@ -654,17 +658,26 @@ export default {
   },
   methods: {
     /**
-     * Start the download the buyer just paid for. The flag is cleared first so
-     * that later navigations within the session do not download it again.
+     * Start the download the buyer just paid for, with a single payment or a
+     * subscription taken out from this chat's paywall. Either is cleared first
+     * so that later navigations within the session do not download it again.
      */
     downloadPurchasedPdf() {
       const purchase = useOneTimePurchase();
-      if (!purchase.value?.pendingDownload) return;
+      const fingerprint = this.currentChatFingerprint;
       // Only deliver into the chat that was paid for. If a different one is on
       // screen the purchase stays pending until that chat is uploaded again.
-      if (!unlocksChat(purchase.value, this.currentChatFingerprint)) return;
+      const bought =
+        purchase.value?.pendingDownload &&
+        unlocksChat(purchase.value, fingerprint);
+      // Subscribed from this chat's paywall: the PDF is what they came for.
+      const subscribed =
+        !bought && this.isValidSubscription && takeSubscribedPdf(fingerprint);
+      if (!bought && !subscribed) return;
 
-      purchase.value = { ...purchase.value, pendingDownload: false };
+      if (bought) {
+        purchase.value = { ...purchase.value, pendingDownload: false };
+      }
       // Stripe drops the buyer back at the top of a long page. Bring them down
       // to the download section, where the PDF they paid for is being built.
       this.$nextTick(() => scrollToSettled("#payButton", { offset: 100 }));
@@ -682,6 +695,11 @@ export default {
         }
         this.purchaseDelivery = { stage: delivered ? "ready" : "failed" };
       });
+    },
+    /** Back subscribed, they get this chat's PDF made for them. */
+    subscribeForPdf() {
+      analyticsEcommerce.pricingCtaClick("pdf_popup");
+      rememberSubscribeForPdf(this.currentChatFingerprint);
     },
     /** Someone reached for the paid PDF: the pricing card is what they see. */
     trackFullPdfInterest(source) {

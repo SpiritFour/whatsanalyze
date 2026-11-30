@@ -64,8 +64,14 @@
 
         <p v-if="portalError" class="error-banner">{{ portalError }}</p>
 
-        <p v-if="redirecting" class="success-banner">
-          {{ $t("subscribePage.returning") }}
+        <p v-if="redirecting" class="success-banner" data-sub-returning>
+          {{
+            $t(
+              returningToPdf
+                ? "subscribePage.returningToPdf"
+                : "subscribePage.returning",
+            )
+          }}
         </p>
 
         <div class="actions-row">
@@ -353,6 +359,8 @@ export default {
       /** The page the visitor came to subscribe from, to send them back to. */
       origin: "",
       redirecting: false,
+      /** …to the chat whose PDF they subscribed for, which gets made there. */
+      returningToPdf: false,
     };
   },
   computed: {
@@ -582,6 +590,7 @@ export default {
           // Just paid: take them back to what they wanted to unlock, after a
           // moment on the confirmation so they see it worked.
           if (afterCheckout && this.origin) {
+            this.returningToPdf = confirmSubscribeForPdf();
             this.redirecting = true;
             const origin = this.origin;
             forgetOrigin();

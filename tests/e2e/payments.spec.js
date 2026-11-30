@@ -7,6 +7,7 @@
 const {
   EXAMPLE_CHAT,
   STRIPE_CHECKOUT,
+  activeSubscription,
   analyzeChat,
   expect,
   gaEvents,
@@ -326,6 +327,76 @@ test.describe("starting a subscription", () => {
     await subscribe.click();
 
     await page.waitForURL(/\/subscribe\/?\?from=(\/|%2F)$/);
+  });
+
+  test("makes the PDF for someone who subscribed from its paywall", async ({
+    page,
+  }) => {
+    await stubStripeCheckout(page);
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      subscription: "sub_from_pdf",
+      customer_details: { email: "buyer@example.com" },
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+
+    await page.goto("/");
+    await analyzeChat(page);
+    await page
+      .getByRole("button", { name: /Download full chat PDF/i })
+      .first()
+      .click();
+    await page.locator("[data-pdf-subscribe]").click();
+    await page.waitForURL(/\/subscribe\/?\?from=(\/|%2F)$/);
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    await page.waitForURL(STRIPE_CHECKOUT);
+
+    // Stripe sends subscribers to /subscribe, which sends them on to the chat.
+    const downloadPromise = page.waitForEvent("download");
+    await page.goto("/subscribe?session_id=cs_test_sub&from=%2F");
+    await expect(page.locator("[data-sub-returning]")).toContainText(
+      "make your PDF",
+    );
+
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("#payButton")).toBeInViewport();
+    const status = page.locator("[data-purchase-status]");
+    await expect(status).toHaveAttribute("data-stage", "ready");
+    await expect(status).toBeInViewport();
+  });
+
+  test("makes no PDF for someone who subscribed from elsewhere", async ({
+    page,
+  }) => {
+    await stubStripeCheckout(page);
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      subscription: "sub_from_results",
+      customer_details: { email: "buyer@example.com" },
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    const downloads = [];
+    page.on("download", (download) => downloads.push(download));
+
+    await page.goto("/");
+    await analyzeChat(page);
+    await page.getByRole("link", { name: "Subscribe Now" }).click();
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    await page.waitForURL(STRIPE_CHECKOUT);
+
+    await page.goto("/subscribe?session_id=cs_test_sub&from=%2F");
+    await expect(page).toHaveURL(/\/$/);
+    // Unlocked, but theirs to click: they did not come for the PDF.
+    await expect(
+      page.getByRole("button", { name: /^Download now$/i }),
+    ).toBeVisible();
+    await page.waitForTimeout(1500);
+    expect(downloads).toHaveLength(0);
+    await expect(page.locator("[data-purchase-status]")).toHaveCount(0);
   });
 
   test("sends a subscriber from /subscribe to Stripe checkout", async ({

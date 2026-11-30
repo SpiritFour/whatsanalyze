@@ -111,3 +111,70 @@ export interface PurchaseDelivery {
  */
 export const usePurchaseDelivery = () =>
   useState<PurchaseDelivery | null>("purchase_delivery", () => null);
+
+const SUBSCRIBE_KEY = "whatsanalyze_pdf_after_subscribe";
+/** Long enough for a checkout, short enough not to surprise anyone later. */
+const SUBSCRIBE_NOTE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+
+interface SubscribeForPdfNote {
+  chatFingerprint: string;
+  /** Set by /subscribe once the new subscription checked out as active. */
+  paid?: boolean;
+  at: number;
+}
+
+const readSubscribeNote = (): SubscribeForPdfNote | null => {
+  if (typeof window === "undefined") return null;
+  try {
+    const note = JSON.parse(
+      sessionStorage.getItem(SUBSCRIBE_KEY) || "null",
+    ) as SubscribeForPdfNote | null;
+    if (!note?.chatFingerprint) return null;
+    if (Date.now() - note.at > SUBSCRIBE_NOTE_MAX_AGE_MS) return null;
+    return note;
+  } catch {
+    return null;
+  }
+};
+
+const writeSubscribeNote = (note: SubscribeForPdfNote | null) => {
+  if (typeof window === "undefined") return;
+  try {
+    if (note) sessionStorage.setItem(SUBSCRIBE_KEY, JSON.stringify(note));
+    else sessionStorage.removeItem(SUBSCRIBE_KEY);
+  } catch {
+    // No storage: they get the download button, just not the delivery.
+  }
+};
+
+/**
+ * The PDF paywall's "Subscribe" was clicked for this chat. Like a one-time
+ * purchase, the visitor came for this chat's PDF: once they are back with a
+ * subscription, PdfDownloadPopup makes it for them (takeSubscribedPdf).
+ */
+export const rememberSubscribeForPdf = (chatFingerprint: string | null) => {
+  if (!chatFingerprint) return;
+  writeSubscribeNote({ chatFingerprint, at: Date.now() });
+};
+
+/**
+ * /subscribe confirmed a fresh checkout. Marks the note paid, so only a real
+ * subscription started from the PDF paywall delivers a PDF — not a visitor who
+ * clicked "Subscribe", turned back and logged into an old one later. Returns
+ * whether they are on their way back to a PDF.
+ */
+export const confirmSubscribeForPdf = (): boolean => {
+  const note = readSubscribeNote();
+  if (!note) return false;
+  writeSubscribeNote({ ...note, paid: true });
+  return true;
+};
+
+/** Is a PDF of this chat owed to a new subscriber? Hands it out once. */
+export const takeSubscribedPdf = (chatFingerprint: string | null): boolean => {
+  const note = readSubscribeNote();
+  if (!note?.paid || !chatFingerprint) return false;
+  if (note.chatFingerprint !== chatFingerprint) return false;
+  writeSubscribeNote(null);
+  return true;
+};
