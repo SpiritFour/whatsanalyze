@@ -112,6 +112,152 @@
           {{ $t("pdfMediaMissing", { missing: media.total - media.found }) }}
         </p>
 
+        <!-- Voice messages as text (Pro): offered wherever the chat has
+             voice messages with their audio, with its own progress, as it
+             can take minutes. See utils/transcribe/voiceTranscripts.ts. -->
+        <section
+          v-if="!court && voiceNotes.length"
+          class="voice-card mx-auto mt-6 max-w-[560px] text-left"
+          data-voice-transcripts
+        >
+          <div class="flex items-start gap-3">
+            <span class="voice-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                <path
+                  d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <h3 class="m-0 text-base font-bold text-wa-ink">
+                {{ $t("voiceTranscript.title") }}
+                <span class="voice-card__pro">{{
+                  $t("pdfTool.design.pro")
+                }}</span>
+              </h3>
+              <p class="m-0 mt-1 text-sm leading-relaxed text-wa-ink-muted">
+                {{ $t("voiceTranscript.count", { count: voiceNotes.length }) }}
+                {{ $t("voiceTranscript.description") }}
+              </p>
+
+              <!-- Working: the model's download, then message by message. -->
+              <div
+                v-if="voiceRun"
+                class="mt-3"
+                role="status"
+                aria-live="polite"
+                data-voice-progress
+              >
+                <p class="m-0 text-sm text-wa-ink">{{ voiceStatusText }}</p>
+                <div
+                  class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(29,29,31,0.08)]"
+                  role="progressbar"
+                  :aria-valuenow="Math.round(voiceRun.percent)"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div
+                    class="h-full rounded-full bg-wa-accent transition-all"
+                    :style="{ width: voiceRun.percent + '%' }"
+                  ></div>
+                </div>
+                <p class="m-0 mt-2 text-xs text-wa-ink-faint">
+                  {{ $t("voiceTranscript.keepOpen") }}
+                </p>
+                <UiButton
+                  variant="secondary"
+                  size="sm"
+                  class="mt-3"
+                  data-voice-stop
+                  @click="stopVoice"
+                >
+                  {{ $t("voiceTranscript.stop") }}
+                </UiButton>
+              </div>
+
+              <template v-else>
+                <p
+                  v-if="voiceTranscribedCount"
+                  class="m-0 mt-3 text-sm font-semibold text-wa-accent"
+                  data-voice-done
+                >
+                  ✓
+                  {{
+                    $t("voiceTranscript.done", {
+                      count: voiceTranscribedCount,
+                      total: voiceNotes.length,
+                    })
+                  }}
+                </p>
+                <p
+                  v-if="voiceResult && voiceResult.failed"
+                  class="m-0 mt-1 text-xs text-wa-ink-muted"
+                >
+                  {{
+                    $t("voiceTranscript.failed", { count: voiceResult.failed })
+                  }}
+                </p>
+                <p v-if="voiceError" class="m-0 mt-2 text-sm text-[#b42318]">
+                  {{ $t("voiceTranscript.error") }}
+                </p>
+
+                <div
+                  v-if="voicePending"
+                  class="mt-3 flex flex-wrap items-center gap-3"
+                >
+                  <label
+                    v-if="hasFullAccess"
+                    class="flex items-center gap-2 text-sm text-wa-ink-muted"
+                  >
+                    {{ $t("voiceTranscript.language") }}
+                    <select
+                      v-model="voiceLanguage"
+                      class="voice-card__select"
+                      name="voice-language"
+                    >
+                      <option
+                        v-for="option in voiceLanguages"
+                        :key="option.value"
+                        :value="option.value"
+                      >
+                        {{ option.label }}
+                      </option>
+                    </select>
+                  </label>
+                  <UiButton
+                    v-if="hasFullAccess"
+                    size="sm"
+                    :disabled="busy"
+                    data-voice-start
+                    @click="transcribeVoice"
+                  >
+                    {{ $t("voiceTranscript.start", { count: voicePending }) }}
+                  </UiButton>
+                  <UiButton
+                    v-else
+                    size="sm"
+                    variant="secondary"
+                    data-voice-unlock
+                    @click="unlockVoice"
+                  >
+                    {{ $t("voiceTranscript.unlock") }}
+                  </UiButton>
+                </div>
+                <p
+                  v-if="voicePending && !voiceModelDownloaded"
+                  class="m-0 mt-2 text-xs text-wa-ink-faint"
+                >
+                  {{
+                    $t("voiceTranscript.downloadNote", {
+                      size: voiceDownloadMb,
+                    })
+                  }}
+                </p>
+              </template>
+            </div>
+          </div>
+        </section>
+
         <!-- Building the PDF takes a while on a long chat: say which step it
              is on, with a real percentage while the pages are laid out. -->
         <div
@@ -158,9 +304,9 @@
                 size="lg"
                 v-bind="activatorProps"
                 :loading="job === 'full'"
-                :disabled="isLoading"
+                :disabled="busy"
                 data-pdf-download
-                @click="downloadFull"
+                @click="requestFullDownload"
               >
                 <span v-html="$t('downloadNow')"></span>
               </UiButton>
@@ -205,8 +351,8 @@
                   class="mt-6"
                   block
                   :loading="job === 'full'"
-                  :disabled="isLoading"
-                  @click="downloadFull"
+                  :disabled="busy"
+                  @click="requestFullDownload"
                 >
                   <span v-html="$t('downloadNow')"></span>
                 </UiButton>
@@ -303,7 +449,7 @@
             data-pdf-print
             :class="{ 'pdf-print--ready': printReady }"
             :loading="job === 'print'"
-            :disabled="isLoading && job !== 'print'"
+            :disabled="(isLoading && job !== 'print') || !!voiceRun"
             @click="printPdf"
           >
             <svg
@@ -337,6 +483,65 @@
       </div>
     </div>
 
+    <!-- Asked once, on the way to a full PDF of a chat with voice messages
+         that have no transcript yet. -->
+    <v-dialog v-model="showVoicePrompt" width="480">
+      <v-card class="wa-scope rounded-token-lg" data-voice-prompt>
+        <div class="px-7 pb-7 pt-7 text-left">
+          <h3 class="m-0 text-xl font-bold text-wa-ink">
+            {{ $t("voiceTranscript.promptTitle") }}
+            <span class="voice-card__pro">{{ $t("pdfTool.design.pro") }}</span>
+          </h3>
+          <p class="m-0 mt-3 text-sm leading-relaxed text-wa-ink">
+            {{ $t("voiceTranscript.promptBody", { count: voicePending }) }}
+          </p>
+          <p class="m-0 mt-2 text-sm leading-relaxed text-wa-ink-muted">
+            {{ voiceEstimateText }}
+          </p>
+          <p
+            v-if="!voiceModelDownloaded"
+            class="m-0 mt-2 text-xs text-wa-ink-faint"
+          >
+            {{ $t("voiceTranscript.downloadNote", { size: voiceDownloadMb }) }}
+          </p>
+          <label class="mt-4 flex items-center gap-2 text-sm text-wa-ink-muted">
+            {{ $t("voiceTranscript.language") }}
+            <select
+              v-model="voiceLanguage"
+              class="voice-card__select"
+              name="voice-prompt-language"
+            >
+              <option
+                v-for="option in voiceLanguages"
+                :key="option.value"
+                :value="option.value"
+              >
+                {{ option.label }}
+              </option>
+            </select>
+          </label>
+          <UiButton
+            size="lg"
+            class="mt-6"
+            block
+            data-voice-prompt-yes
+            @click="answerVoicePrompt(true)"
+          >
+            {{ $t("voiceTranscript.promptYes") }}
+          </UiButton>
+          <UiButton
+            variant="secondary"
+            class="mt-3"
+            block
+            data-voice-prompt-no
+            @click="answerVoicePrompt(false)"
+          >
+            {{ $t("voiceTranscript.promptNo") }}
+          </UiButton>
+        </div>
+      </v-card>
+    </v-dialog>
+
     <!-- Pricing Section -->
     <div v-if="!hasFullAccess" class="mt-12">
       <h3 class="m-0 text-xl font-bold text-wa-ink md:text-2xl">
@@ -358,7 +563,7 @@
               variant="secondary"
               block
               :loading="job === 'sample'"
-              :disabled="isLoading"
+              :disabled="busy"
               data-pdf-sample
               @click="handleFreePdfClick"
             >
@@ -465,6 +670,17 @@ import { isPremiumDesign } from "~/utils/pdf/chatDesign";
 import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
 import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
+import {
+  TRANSCRIPTION_DOWNLOAD_MB,
+  isStopped,
+  isTranscriptionModelDownloaded,
+  stopTranscribing,
+  transcribeVoiceNotes,
+  transcriptsFor,
+  voiceNotesIn,
+} from "~/utils/transcribe/voiceTranscripts";
+import { voiceDuration } from "~/utils/pdf/voiceNote";
+import { getAttachmentBytes } from "~/utils/attachments";
 import { defaultPaper } from "~/utils/pdf/paperDefault";
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import PdfAnalyticsCapture from "~/components/pdf/AnalyticsCapture.vue";
@@ -523,6 +739,20 @@ export default {
       // The export outlives a navigation away from the page; don't trigger a
       // download from a component that is already gone.
       isUnmounted: false,
+      // Voice messages as text: a Whisper code, or "auto" to detect it
+      voiceLanguage: "auto",
+      // while transcribing: { phase, percent, done, total, secondsLeft }
+      voiceRun: null,
+      // the last run's { transcribed, failed }
+      voiceResult: null,
+      voiceError: false,
+      showVoicePrompt: false,
+      // the answer to the prompt, for this visit: true, false or null
+      voiceChoice: null,
+      // seconds of audio still to transcribe, once counted for the prompt
+      voiceSeconds: null,
+      voiceModelDownloaded: false,
+      voiceDownloadMb: TRANSCRIPTION_DOWNLOAD_MB,
     };
   },
   computed: {
@@ -584,6 +814,81 @@ export default {
       return [1, 2, 3, 4].map((index) =>
         this.$t(`pdfStyleCourtFeature${index}`),
       );
+    },
+    /** Anything that makes a PDF or transcribes is running. */
+    busy() {
+      return this.isLoading || !!this.voiceRun;
+    },
+    /**
+     * The messages the PDF is made of (the tool's filters, or the
+     * analyzer's default), for which voice messages to offer.
+     */
+    voiceNotes() {
+      if (this.court || !import.meta.client) return [];
+      const chat = toRaw(this.chat);
+      const participants = Object.keys(chat.personColorMap || {});
+      const options = this.chatView?.options || {
+        ...normalizeChatViewOptions(null, this.ego),
+      };
+      return voiceNotesIn(
+        filterChatMessages(chat.chatObject || [], options, participants),
+        toRaw(this.attachments),
+      );
+    },
+    voiceTranscripts() {
+      return transcriptsFor(this.currentChatFingerprint);
+    },
+    voiceTranscribedCount() {
+      const done = this.voiceTranscripts;
+      return this.voiceNotes.filter((note) => note.fileName in done).length;
+    },
+    voicePending() {
+      return this.voiceNotes.length - this.voiceTranscribedCount;
+    },
+    voiceLanguages() {
+      // Whisper's codes, each named in its own language
+      return [
+        { value: "auto", label: this.$t("voiceTranscript.auto") },
+        { value: "en", label: "English" },
+        { value: "es", label: "Español" },
+        { value: "de", label: "Deutsch" },
+        { value: "fr", label: "Français" },
+        { value: "it", label: "Italiano" },
+        { value: "pt", label: "Português" },
+      ];
+    },
+    voiceStatusText() {
+      const run = this.voiceRun;
+      if (!run) return "";
+      if (run.phase === "download") {
+        return run.percent >= 100
+          ? this.$t("voiceTranscript.starting")
+          : this.$t("voiceTranscript.downloading", {
+              percent: Math.round(run.percent),
+            });
+      }
+      const step = this.$t("voiceTranscript.progress", {
+        done: Math.min(run.done + 1, run.total),
+        total: run.total,
+      });
+      const left =
+        run.secondsLeft === null
+          ? this.$t("voiceTranscript.estimating")
+          : this.$t("voiceTranscript.timeLeft", {
+              time: this.voiceDurationText(run.secondsLeft),
+            });
+      return `${step} · ${left}`;
+    },
+    /** "About 6 min of audio; usually about 2 min to write out." */
+    voiceEstimateText() {
+      if (this.voiceSeconds === null)
+        return this.$t("voiceTranscript.counting");
+      return this.$t("voiceTranscript.estimate", {
+        audio: this.voiceDurationText(this.voiceSeconds),
+        // About half of real time or less on a laptop's CPU (Whisper base,
+        // 8 bit); phones take longer, and the progress says so.
+        time: this.voiceDurationText(Math.max(10, this.voiceSeconds * 0.5)),
+      });
     },
     /** What a full download is reported as. */
     fullFileType() {
@@ -648,11 +953,13 @@ export default {
     },
   },
   mounted() {
+    this.voiceModelDownloaded = isTranscriptionModelDownloaded();
     this.downloadPurchasedPdf();
     this.warmAnalyticsWhenNear();
   },
   beforeUnmount() {
     this.isUnmounted = true;
+    if (this.voiceRun) stopTranscribing();
     this.warmObserver?.disconnect();
     this.releasePrint();
   },
@@ -708,6 +1015,95 @@ export default {
     handleFreePdfClick() {
       this.downloadSample();
       analyticsChat.download("pdf_sample");
+    },
+    /**
+     * The full PDF, from its buttons: a chat with voice messages that have
+     * no transcript yet asks first whether to write them out (once a visit).
+     */
+    requestFullDownload() {
+      if (this.voicePending && this.voiceChoice === null) {
+        this.showDownloadPopup = false;
+        this.showVoicePrompt = true;
+        this.countVoiceSeconds();
+        return Promise.resolve(false);
+      }
+      return this.downloadFull();
+    },
+    async answerVoicePrompt(transcribe) {
+      this.showVoicePrompt = false;
+      this.voiceChoice = transcribe;
+      if (transcribe) {
+        // Stopped or failed: no PDF without asking, they are right here.
+        const finished = await this.transcribeVoice();
+        if (!finished || this.isUnmounted) return;
+      }
+      await this.downloadFull();
+    },
+    /** How much audio is left to transcribe, for the prompt's estimate. */
+    async countVoiceSeconds() {
+      if (this.voiceSeconds !== null) return;
+      const done = this.voiceTranscripts;
+      const attachments = toRaw(this.attachments);
+      let seconds = 0;
+      for (const note of this.voiceNotes) {
+        if (note.fileName in done) continue;
+        const bytes = await getAttachmentBytes(
+          note.fileName,
+          attachments,
+        ).catch(() => undefined);
+        seconds += (await voiceDuration(bytes, note.fileName)) || 10;
+      }
+      this.voiceSeconds = seconds;
+    },
+    /** Without Pro: the paywall, where the option is part of what they get. */
+    unlockVoice() {
+      this.trackFullPdfInterest("pdf_voice_transcript");
+      this.showDownloadPopup = true;
+    },
+    /** Resolves to whether every voice message was gone through. */
+    async transcribeVoice() {
+      if (!this.hasFullAccess) {
+        this.unlockVoice();
+        return false;
+      }
+      if (this.voiceRun) return false;
+      this.voiceError = false;
+      this.voiceResult = null;
+      this.voiceRun = { phase: "download", percent: 0 };
+      try {
+        this.voiceResult = await transcribeVoiceNotes({
+          notes: this.voiceNotes,
+          attachments: toRaw(this.attachments),
+          fingerprint: this.currentChatFingerprint,
+          language: this.voiceLanguage === "auto" ? null : this.voiceLanguage,
+          onProgress: (progress) => {
+            if (!this.isUnmounted) this.voiceRun = progress;
+          },
+        });
+        this.voiceModelDownloaded = true;
+        this.voiceSeconds = null;
+        return true;
+      } catch (error) {
+        if (!isStopped(error)) {
+          this.voiceError = true;
+          console.error("Voice transcription failed", error);
+          this.$sentry?.captureException(error);
+        }
+        return false;
+      } finally {
+        this.voiceRun = null;
+      }
+    },
+    stopVoice() {
+      stopTranscribing();
+    },
+    /** "45 s", "3 min" */
+    voiceDurationText(seconds) {
+      return seconds < 60
+        ? this.$t("voiceTranscript.seconds", { count: Math.round(seconds) })
+        : this.$t("voiceTranscript.minutes", {
+            count: Math.round(seconds / 60),
+          });
     },
     /** Resolves to whether the PDF was made and handed to the browser. */
     downloadFull() {
@@ -786,6 +1182,10 @@ export default {
               isSample,
               onProgress,
               analytics,
+              // Pro: the voice messages written out, where they were
+              transcripts: this.hasFullAccess
+                ? { ...this.voiceTranscripts }
+                : {},
             })
           : await renderCourtPdf({
               chat,
@@ -943,6 +1343,46 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.voice-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 14px;
+  background: #fafafa;
+}
+
+.voice-card__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgba(33, 166, 141, 0.12);
+  color: #21a68d;
+}
+
+.voice-card__pro {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.voice-card__select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(29, 29, 31, 0.2);
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
 .pricing-card {
   display: flex;
   flex-direction: column;

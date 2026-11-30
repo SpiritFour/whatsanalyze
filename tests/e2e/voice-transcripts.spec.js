@@ -1,0 +1,157 @@
+/**
+ * Voice messages as text in the chat PDF (Pro). The speech model is a 77 MB
+ * download that has no place in CI, so its worker is swapped for one that
+ * answers the same messages; everything around it is real: the card, the
+ * prompt, decoding the Opus file on the page, the progress, the preview and
+ * the PDF. utils/transcribe/voiceTranscripts.ts has the model itself.
+ */
+const fs = require("node:fs");
+const path = require("node:path");
+const JSZip = require("jszip");
+const {
+  activeSubscription,
+  expect,
+  stubCallable,
+  test,
+} = require("./fixtures");
+
+const TONE = fs.readFileSync(path.join(__dirname, "../fixtures/tone.opus"));
+
+/** Says how many samples it was sent: 16 000 for a second at 16 kHz. */
+const FAKE_WORKER = `
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+self.onmessage = async ({ data }) => {
+  if (data.type === "load") {
+    for (const loaded of [25, 50, 100]) {
+      self.postMessage({ type: "download", loaded, total: 100 });
+      await wait(150);
+    }
+    self.postMessage({ type: "ready" });
+  } else if (data.type === "transcribe") {
+    await wait(300);
+    self.postMessage({
+      type: "result",
+      id: data.id,
+      text: "Heard " + data.audio.length + " samples",
+      language: data.language || "en",
+    });
+  }
+};`;
+
+const fakeModel = (page) =>
+  page.route(/voice\.worker-[^/]*\.js$/, (route) =>
+    route.fulfill({ contentType: "text/javascript", body: FAKE_WORKER }),
+  );
+
+const voiceChat = async () => {
+  const zip = new JSZip();
+  zip.file(
+    "_chat.txt",
+    [
+      "[28.11.26, 15:18:02] Tom Weber: Hast du kurz Zeit?",
+      "[28.11.26, 15:20:54] Mara Brandl: ‎<Anhang: 00000008-AUDIO-2026-11-28-15-20-54.opus>",
+      "[28.11.26, 15:21:30] Tom Weber: ‎<Anhang: 00000009-AUDIO-2026-11-28-15-21-30.opus>",
+    ].join("\n"),
+  );
+  zip.file("00000008-AUDIO-2026-11-28-15-20-54.opus", TONE);
+  zip.file("00000009-AUDIO-2026-11-28-15-21-30.opus", TONE);
+  return {
+    name: "voice.zip",
+    mimeType: "application/zip",
+    buffer: await zip.generateAsync({ type: "nodebuffer" }),
+  };
+};
+
+const openTool = async (page) => {
+  await page.goto("/tools/whatsapp-to-pdf");
+  await page
+    .locator("#dropzone-slot input[type=file]")
+    .setInputFiles(await voiceChat());
+  await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+  // Charts have nothing to do with this; they only slow the PDF down.
+  await page.locator('[data-controls="content"]').click();
+  await page.locator('input[name="chat-analysis"]').uncheck();
+};
+
+const subscribe = async (page) => {
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await page.goto("/subscribe?email=test@example.com&token=sub_test123");
+  await expect(
+    page.getByRole("heading", { name: /your subscription is active/i }),
+  ).toBeVisible();
+};
+
+test.describe("voice messages as text", () => {
+  test("are offered as Pro, and lead to the paywall", async ({ page }) => {
+    await openTool(page);
+    const card = page.locator("[data-voice-transcripts]");
+    await expect(card).toContainText("2 voice messages");
+    await expect(card).toContainText("Pro");
+    await expect(card.locator("[data-voice-start]")).toHaveCount(0);
+
+    await card.locator("[data-voice-unlock]").click();
+    await expect(page.locator("[data-pdf-subscribe]")).toBeVisible();
+  });
+
+  test("are asked about, transcribed with progress, and printed", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await fakeModel(page);
+    await subscribe(page);
+    await openTool(page);
+
+    await page.getByRole("button", { name: "Download now" }).click();
+    const prompt = page.locator("[data-voice-prompt]");
+    await expect(prompt).toContainText("2 voice messages");
+    // the length of the audio, measured from the files
+    await expect(prompt).toContainText("2 s of audio");
+
+    const downloadPromise = page.waitForEvent("download");
+    await prompt.locator("[data-voice-prompt-yes]").click();
+
+    const progress = page.locator("[data-voice-progress]");
+    await expect(progress).toContainText(
+      /Downloading the speech model|Starting/,
+    );
+    await expect(progress).toContainText(/Transcribing voice message \d of 2/);
+    await expect(progress.getByRole("progressbar")).toBeVisible();
+
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/\.pdf$/);
+    await expect(page.locator("[data-voice-done]")).toContainText(
+      "2 of 2 voice messages transcribed",
+    );
+
+    // Decoded on the page at 16 kHz: a second of audio is 16 000 samples,
+    // give or take the codec's padding.
+    const transcripts = page.locator(".chat-preview .cv-voice-transcript");
+    await expect(transcripts).toHaveCount(2);
+    await expect(transcripts.first()).toHaveText(/^Heard 1[56]\d{3} samples$/);
+
+    // Done once: the next download does not ask again.
+    const again = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download now" }).click();
+    await again;
+    await expect(prompt).toHaveCount(0);
+  });
+
+  test("can be left out", async ({ page }) => {
+    test.setTimeout(120_000);
+    await fakeModel(page);
+    await subscribe(page);
+    await openTool(page);
+
+    const downloadPromise = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download now" }).click();
+    await page.locator("[data-voice-prompt-no]").click();
+    await downloadPromise;
+
+    await expect(page.locator("[data-voice-progress]")).toHaveCount(0);
+    await expect(
+      page.locator(".chat-preview .cv-voice-transcript"),
+    ).toHaveCount(0);
+    // Still there to do later, from the card.
+    await expect(page.locator("[data-voice-start]")).toBeVisible();
+  });
+});

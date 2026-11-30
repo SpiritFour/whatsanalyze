@@ -851,6 +851,41 @@ export const messages = {
     pdfCustomizeLink: "Customise this PDF: styles, fonts, cover and more →",
     pdfMadeLocally: "Made on this device: your chat is never uploaded.",
     pdfStatusCharts: "Drawing your charts…",
+    voiceTranscript: {
+      title: "Voice messages as text",
+      count: "This chat has {count} voice messages.",
+      description:
+        "Write out what was said under each one in your PDF. Transcribed on this device in English, Spanish, German and many more languages: nothing is uploaded.",
+      downloadNote:
+        "The first time, this downloads a speech model of about {size} MB, which your browser keeps.",
+      language: "Language",
+      auto: "Detect automatically",
+      start: "Transcribe {count} voice messages",
+      unlock: "Unlock with Pro",
+      stop: "Stop",
+      downloading: "Downloading the speech model… {percent}%",
+      starting: "Starting the speech model…",
+      progress: "Transcribing voice message {done} of {total}",
+      estimating: "working out the time left…",
+      timeLeft: "about {time} left",
+      keepOpen:
+        "Runs on this device. Keep this tab open; what is done is kept if you stop.",
+      done: "{count} of {total} voice messages transcribed: they are in your PDF.",
+      failed:
+        "{count} could not be played in this browser and stay voice messages.",
+      error:
+        "The transcription stopped unexpectedly. Try again, or download the PDF without it.",
+      promptTitle: "Include voice messages as text?",
+      promptBody:
+        "{count} voice messages have no transcript yet. They can be transcribed on this device, and what was said printed under each one.",
+      promptYes: "Transcribe, then download",
+      promptNo: "Download without",
+      counting: "Measuring the voice messages…",
+      estimate:
+        "{audio} of audio: usually about {time} on a computer, longer on a phone. You will see how far it is.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Getting your messages and photos ready…",
     pdfStatusPages: "Laying out the pages… {percent}%",
     purchaseConfirming: "Payment received — confirming your purchase…",
@@ -3152,6 +3187,41 @@ export const messages = {
     pdfMadeLocally:
       "Auf diesem Gerät erstellt: dein Chat wird nie hochgeladen.",
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
+    voiceTranscript: {
+      title: "Sprachnachrichten als Text",
+      count: "Dieser Chat hat {count} Sprachnachrichten.",
+      description:
+        "Schreibe im PDF unter jede, was gesagt wurde. Transkribiert auf diesem Gerät, auf Deutsch, Englisch, Spanisch und vielen weiteren Sprachen: nichts wird hochgeladen.",
+      downloadNote:
+        "Beim ersten Mal wird ein Sprachmodell von etwa {size} MB geladen, das dein Browser behält.",
+      language: "Sprache",
+      auto: "Automatisch erkennen",
+      start: "{count} Sprachnachrichten transkribieren",
+      unlock: "Mit Pro freischalten",
+      stop: "Stopp",
+      downloading: "Sprachmodell wird geladen … {percent} %",
+      starting: "Sprachmodell wird gestartet …",
+      progress: "Sprachnachricht {done} von {total} wird transkribiert",
+      estimating: "Restzeit wird berechnet …",
+      timeLeft: "noch etwa {time}",
+      keepOpen:
+        "Läuft auf diesem Gerät. Lass diesen Tab offen; Fertiges bleibt erhalten, wenn du stoppst.",
+      done: "{count} von {total} Sprachnachrichten transkribiert: Sie sind in deinem PDF.",
+      failed:
+        "{count} konnten in diesem Browser nicht abgespielt werden und bleiben Sprachnachrichten.",
+      error:
+        "Die Transkription wurde unerwartet beendet. Versuche es erneut oder lade das PDF ohne sie.",
+      promptTitle: "Sprachnachrichten als Text aufnehmen?",
+      promptBody:
+        "{count} Sprachnachrichten haben noch keine Abschrift. Sie können auf diesem Gerät transkribiert werden, und unter jeder steht dann, was gesagt wurde.",
+      promptYes: "Transkribieren, dann herunterladen",
+      promptNo: "Ohne herunterladen",
+      counting: "Sprachnachrichten werden gemessen …",
+      estimate:
+        "{audio} Audio: meist etwa {time} am Computer, auf dem Handy länger. Du siehst, wie weit es ist.",
+      seconds: "{count} Sek.",
+      minutes: "{count} Min.",
+    },
     pdfStatusPreparing: "Nachrichten und Fotos werden vorbereitet …",
     pdfStatusPages: "Seiten werden gesetzt … {percent} %",
     purchaseConfirming: "Zahlung erhalten – dein Kauf wird bestätigt …",
@@ -5434,6 +5504,41 @@ export const messages = {
     pdfCustomizeLink: "Personaliza este PDF: estilos, fuentes, portada y más →",
     pdfMadeLocally: "Creado en este dispositivo: tu chat nunca se sube.",
     pdfStatusCharts: "Dibujando tus gráficos…",
+    voiceTranscript: {
+      title: "Notas de voz como texto",
+      count: "Este chat tiene {count} notas de voz.",
+      description:
+        "Escribe en tu PDF lo que se dijo debajo de cada una. Se transcriben en este dispositivo, en español, inglés, alemán y muchos idiomas más: no se sube nada.",
+      downloadNote:
+        "La primera vez se descarga un modelo de voz de unos {size} MB, que tu navegador guarda.",
+      language: "Idioma",
+      auto: "Detectar automáticamente",
+      start: "Transcribir {count} notas de voz",
+      unlock: "Desbloquear con Pro",
+      stop: "Detener",
+      downloading: "Descargando el modelo de voz… {percent} %",
+      starting: "Iniciando el modelo de voz…",
+      progress: "Transcribiendo la nota de voz {done} de {total}",
+      estimating: "calculando el tiempo restante…",
+      timeLeft: "quedan unos {time}",
+      keepOpen:
+        "Se ejecuta en este dispositivo. Deja esta pestaña abierta; lo hecho se guarda si te detienes.",
+      done: "{count} de {total} notas de voz transcritas: están en tu PDF.",
+      failed:
+        "{count} no se pudieron reproducir en este navegador y quedan como notas de voz.",
+      error:
+        "La transcripción se detuvo inesperadamente. Vuelve a intentarlo o descarga el PDF sin ella.",
+      promptTitle: "¿Incluir las notas de voz como texto?",
+      promptBody:
+        "{count} notas de voz aún no tienen transcripción. Se pueden transcribir en este dispositivo e imprimir lo que se dijo debajo de cada una.",
+      promptYes: "Transcribir y descargar",
+      promptNo: "Descargar sin ellas",
+      counting: "Midiendo las notas de voz…",
+      estimate:
+        "{audio} de audio: normalmente unos {time} en un ordenador, más en un móvil. Verás cuánto falta.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Preparando tus mensajes y fotos…",
     pdfStatusPages: "Maquetando las páginas… {percent} %",
     purchaseConfirming: "Pago recibido: confirmando tu compra…",
@@ -7451,6 +7556,41 @@ export const messages = {
     pdfMadeLocally:
       "Criado neste dispositivo: a tua conversa nunca é carregada.",
     pdfStatusCharts: "A desenhar os teus gráficos…",
+    voiceTranscript: {
+      title: "Mensagens de voz como texto",
+      count: "Esta conversa tem {count} mensagens de voz.",
+      description:
+        "Escreve no teu PDF o que foi dito por baixo de cada uma. Transcritas neste dispositivo, em português, inglês, espanhol, alemão e muitas outras línguas: nada é enviado.",
+      downloadNote:
+        "Da primeira vez é descarregado um modelo de voz de cerca de {size} MB, que o teu navegador guarda.",
+      language: "Língua",
+      auto: "Detetar automaticamente",
+      start: "Transcrever {count} mensagens de voz",
+      unlock: "Desbloquear com Pro",
+      stop: "Parar",
+      downloading: "A descarregar o modelo de voz… {percent}%",
+      starting: "A iniciar o modelo de voz…",
+      progress: "A transcrever a mensagem de voz {done} de {total}",
+      estimating: "a calcular o tempo restante…",
+      timeLeft: "faltam cerca de {time}",
+      keepOpen:
+        "Corre neste dispositivo. Mantém este separador aberto; o que estiver feito fica guardado se parares.",
+      done: "{count} de {total} mensagens de voz transcritas: estão no teu PDF.",
+      failed:
+        "{count} não puderam ser reproduzidas neste navegador e ficam como mensagens de voz.",
+      error:
+        "A transcrição parou inesperadamente. Tenta de novo ou descarrega o PDF sem ela.",
+      promptTitle: "Incluir as mensagens de voz como texto?",
+      promptBody:
+        "{count} mensagens de voz ainda não têm transcrição. Podem ser transcritas neste dispositivo, com o que foi dito impresso por baixo de cada uma.",
+      promptYes: "Transcrever e descarregar",
+      promptNo: "Descarregar sem elas",
+      counting: "A medir as mensagens de voz…",
+      estimate:
+        "{audio} de áudio: normalmente cerca de {time} num computador, mais num telemóvel. Vais ver quanto falta.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "A preparar as tuas mensagens e fotos…",
     pdfStatusPages: "A paginar… {percent} %",
     purchaseConfirming: "Pagamento recebido — confirmando sua compra…",
@@ -9738,6 +9878,41 @@ export const messages = {
     pdfMadeLocally:
       "Créé sur cet appareil : votre discussion n'est jamais envoyée.",
     pdfStatusCharts: "Dessin de vos graphiques…",
+    voiceTranscript: {
+      title: "Messages vocaux en texte",
+      count: "Cette discussion contient {count} messages vocaux.",
+      description:
+        "Écrivez dans votre PDF ce qui a été dit sous chacun d’eux. Transcrits sur cet appareil, en français, anglais, espagnol, allemand et bien d’autres langues : rien n’est envoyé.",
+      downloadNote:
+        "La première fois, un modèle vocal d’environ {size} Mo est téléchargé et conservé par votre navigateur.",
+      language: "Langue",
+      auto: "Détection automatique",
+      start: "Transcrire {count} messages vocaux",
+      unlock: "Débloquer avec Pro",
+      stop: "Arrêter",
+      downloading: "Téléchargement du modèle vocal… {percent} %",
+      starting: "Démarrage du modèle vocal…",
+      progress: "Transcription du message vocal {done} sur {total}",
+      estimating: "calcul du temps restant…",
+      timeLeft: "encore environ {time}",
+      keepOpen:
+        "Fonctionne sur cet appareil. Gardez cet onglet ouvert ; ce qui est fait est conservé si vous arrêtez.",
+      done: "{count} messages vocaux sur {total} transcrits : ils sont dans votre PDF.",
+      failed:
+        "{count} n’ont pas pu être lus dans ce navigateur et restent des messages vocaux.",
+      error:
+        "La transcription s’est arrêtée de façon inattendue. Réessayez, ou téléchargez le PDF sans elle.",
+      promptTitle: "Inclure les messages vocaux en texte ?",
+      promptBody:
+        "{count} messages vocaux n’ont pas encore de transcription. Ils peuvent être transcrits sur cet appareil, avec ce qui a été dit imprimé sous chacun.",
+      promptYes: "Transcrire, puis télécharger",
+      promptNo: "Télécharger sans",
+      counting: "Mesure des messages vocaux…",
+      estimate:
+        "{audio} d’audio : en général environ {time} sur un ordinateur, plus sur un téléphone. Vous verrez où ça en est.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Préparation de vos messages et photos…",
     pdfStatusPages: "Mise en page… {percent} %",
     purchaseConfirming: "Paiement reçu — confirmation de ton achat…",
@@ -12023,6 +12198,41 @@ export const messages = {
     pdfMadeLocally:
       "Creato su questo dispositivo: la tua chat non viene mai caricata.",
     pdfStatusCharts: "Disegno dei tuoi grafici…",
+    voiceTranscript: {
+      title: "Messaggi vocali come testo",
+      count: "Questa chat ha {count} messaggi vocali.",
+      description:
+        "Scrivi nel tuo PDF ciò che è stato detto sotto ciascuno. Trascritti su questo dispositivo, in italiano, inglese, spagnolo, tedesco e molte altre lingue: non viene caricato nulla.",
+      downloadNote:
+        "La prima volta viene scaricato un modello vocale di circa {size} MB, che il browser conserva.",
+      language: "Lingua",
+      auto: "Rileva automaticamente",
+      start: "Trascrivi {count} messaggi vocali",
+      unlock: "Sblocca con Pro",
+      stop: "Interrompi",
+      downloading: "Download del modello vocale… {percent}%",
+      starting: "Avvio del modello vocale…",
+      progress: "Trascrizione del messaggio vocale {done} di {total}",
+      estimating: "calcolo del tempo rimanente…",
+      timeLeft: "circa {time} rimanenti",
+      keepOpen:
+        "Funziona su questo dispositivo. Tieni aperta questa scheda; ciò che è fatto resta se interrompi.",
+      done: "{count} di {total} messaggi vocali trascritti: sono nel tuo PDF.",
+      failed:
+        "{count} non si sono potuti riprodurre in questo browser e restano messaggi vocali.",
+      error:
+        "La trascrizione si è interrotta inaspettatamente. Riprova, o scarica il PDF senza.",
+      promptTitle: "Includere i messaggi vocali come testo?",
+      promptBody:
+        "{count} messaggi vocali non hanno ancora una trascrizione. Si possono trascrivere su questo dispositivo, stampando ciò che è stato detto sotto ciascuno.",
+      promptYes: "Trascrivi, poi scarica",
+      promptNo: "Scarica senza",
+      counting: "Misurazione dei messaggi vocali…",
+      estimate:
+        "{audio} di audio: di solito circa {time} su un computer, di più su un telefono. Vedrai a che punto è.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Preparazione di messaggi e foto…",
     pdfStatusPages: "Impaginazione… {percent} %",
     purchaseConfirming:

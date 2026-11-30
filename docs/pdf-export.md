@@ -257,6 +257,46 @@ a buyer back from Stripe gets the PDF they configured.
 Only paint the emitter can reproduce is allowed here too: the styles are solid
 colours and uniform corner radii, without bubble tails or shadows.
 
+### Voice messages as text (Pro)
+
+A chat with voice messages whose audio is in the export gets a card in the
+download section: the voice messages can be transcribed and what was said
+printed under each one, in a quote line inside the bubble (`voiceHtml` in
+`chatView.ts`). Everyone sees the card; without full access its button
+opens the paywall. With full access, the first full download of such a chat
+asks once whether to transcribe first (`requestFullDownload` in
+`PdfDownloadPopup.vue`); the purchase-delivery path after checkout does not
+ask, it uses what is already there.
+
+It all runs on the device (`utils/transcribe/`):
+
+- **Model.** Whisper base, 8-bit (`onnx-community/whisper-base`, encoder and
+  decoder `q8`): a 77 MB download from Hugging Face once, then the browser's
+  cache. It runs on the CPU (ONNX Runtime wasm, no GPU needed) and speaks
+  English, Spanish, German and ~95 more. Measured on phone-quality German
+  and Spanish clips, it was about twice as fast as Whisper small for a
+  modest loss, and clearly better than tiny. In the browser (wasm, one
+  thread: GitHub Pages cannot send the headers for more) it takes up to
+  about half the audio's length on a laptop, more on a phone.
+- **Language.** transformers.js' Whisper does not detect the language (it
+  assumes English), so the worker encodes the first 30 s once, asks the
+  decoder for the language token (`pickLanguage`), and reuses that encoding
+  for the transcript of a message that fits one window; longer ones go
+  through the pipeline in 30 s chunks. The user can also pick the language.
+- **Audio.** The page decodes the file with `OfflineAudioContext` at 16 kHz
+  (workers have no audio decoding) and transfers the samples to the worker
+  (`voice.worker.ts`). A file the browser cannot decode (old Safari and Ogg
+  Opus) is counted as failed and stays a voice message.
+- **Progress.** The model's download in percent, then "voice message *n* of
+  *m*" with a percentage and a time left that go by seconds of audio, not by
+  count. Stop ends the worker; what is done is kept.
+- **Kept for the tab.** Transcripts are stored by chat fingerprint in
+  `sessionStorage`, so the tool's preview, a second download and a print
+  reuse them. They are only passed to the PDF with full access.
+
+ONNX Runtime's wasm (26 MB) is served from this site next to the worker,
+not from a CDN, and both are left out of the service worker's precache.
+
 ## Cost
 
 Roughly 2 ms per message on a desktop browser — 5,000 messages export in about
