@@ -457,14 +457,8 @@ export function composeReading({
     if (highlights.length === 3) break;
   }
 
-  // Picked by its markers; called heated only if the model read it so too.
-  const heated = slices.find(
-    (s) =>
-      s.kind === "heated" &&
-      ["tense", "sad", undefined].includes(described[s.id]?.tone ?? undefined),
-  );
   const seen = new Set();
-  const dyn = dynamics(facts, { heated }, lang)
+  const dyn = dynamics(facts, { heated: heatedSlice(slices, described) }, lang)
     .filter((x) => !seen.has(x.group) && seen.add(x.group))
     .slice(0, 4)
     .map(({ title, description }) => ({ title, description }));
@@ -490,13 +484,20 @@ export function composeReading({
   };
 }
 
-/** Facts for a question, in words, as the answer may use them. */
-export function factsFor(preset, facts, slices, lang) {
-  const dyn = dynamics(
-    facts,
-    { heated: slices.find((s) => s.kind === "heated") },
-    lang,
+/**
+ * The slice picked as the most heated, if the model read it so too: by its
+ * markers alone, a long cheerful day in a busy group qualified.
+ */
+export const heatedSlice = (slices, described = {}) =>
+  slices.find(
+    (s) =>
+      s.kind === "heated" &&
+      [undefined, "tense", "sad"].includes(described[s.id]?.tone ?? undefined),
   );
+
+/** Facts for a question, in words, as the answer may use them. */
+export function factsFor(preset, facts, slices, lang, described = {}) {
+  const dyn = dynamics(facts, { heated: heatedSlice(slices, described) }, lang);
   const by = (groups) =>
     dyn.filter((x) => groups.includes(x.group)).map((x) => x.description);
   const pick = {

@@ -125,7 +125,7 @@ export async function readChat({
   if (question) {
     onProgress({ done, total, step: "answer" });
     const preset = ask?.preset ?? null;
-    const factLines = factsFor(preset, facts, slices, lang);
+    const factLines = factsFor(preset, facts, slices, lang, described);
     const topics = slices.map((s) => described[s.id]?.topic).filter(Boolean);
     const slice = sliceFor(preset, slices, question);
     const source = [
