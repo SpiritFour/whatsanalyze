@@ -356,6 +356,22 @@ export function telling(slice) {
   );
 }
 
+/** Share of the shorter text's longer words the other also has. */
+function overlap(a, b) {
+  const words = (x) =>
+    new Set(
+      String(x)
+        .toLowerCase()
+        .match(/\p{L}{4,}/gu) ?? [],
+    );
+  const A = words(a);
+  const B = words(b);
+  if (!A.size || !B.size) return 0;
+  let shared = 0;
+  for (const w of A) if (B.has(w)) shared += 1;
+  return shared / Math.min(A.size, B.size);
+}
+
 const hash = (text) =>
   [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -386,16 +402,26 @@ export function composeReading({
       (fallback && fallback.charAt(0).toUpperCase() + fallback.slice(1));
     if (!title) continue;
     const key = title.toLowerCase();
-    if (topics.some((x) => x.title.toLowerCase() === key)) continue;
+    const description =
+      d?.about ??
+      fill(t.topicFallback, {
+        n: slice.lines.length,
+        date: dateLabel(slice.day, lang),
+      });
+    // Two slices about the same thing make one topic.
+    if (
+      topics.some(
+        (x) =>
+          x.title.toLowerCase() === key ||
+          (d?.about && overlap(x.description, description) >= 0.6),
+      )
+    ) {
+      continue;
+    }
     topics.push({
       raw: d?.raw ?? fallback,
       title,
-      description:
-        d?.about ??
-        fill(t.topicFallback, {
-          n: slice.lines.length,
-          date: dateLabel(slice.day, lang),
-        }),
+      description,
     });
   }
 
@@ -419,6 +445,7 @@ export function composeReading({
     const n = described[slice.id]?.moment;
     const line = slice.lines.find((l) => l.n === n) ?? telling(slice);
     if (!line || slice.kind === "recent") continue;
+    if (highlights.some((h) => h.includes(line.x))) continue;
     highlights.push(
       fill(t.highlight, {
         date: dateLabel(slice.day, lang),
@@ -429,7 +456,12 @@ export function composeReading({
     if (highlights.length === 3) break;
   }
 
-  const heated = slices.find((s) => s.kind === "heated");
+  // Picked by its markers; called heated only if the model read it so too.
+  const heated = slices.find(
+    (s) =>
+      s.kind === "heated" &&
+      ["tense", "sad", undefined].includes(described[s.id]?.tone ?? undefined),
+  );
   const seen = new Set();
   const dyn = dynamics(facts, { heated }, lang)
     .filter((x) => !seen.has(x.group) && seen.add(x.group))

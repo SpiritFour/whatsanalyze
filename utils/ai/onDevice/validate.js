@@ -28,6 +28,10 @@ const EMPTY_TOPICS = new Set(
   ),
 );
 
+/** Labels for a mood or a kind of message rather than what it's about. */
+const NOT_A_SUBJECT =
+  /^(?:an? |the |ein(?:e|en)? |die |der |das |un[ae]? |le |la |o |a )?(?:funny|lustige?|divertid[oa]|drôle|engraçad[oa])\b|greeting|humou?r|\bjokes?\b|banter|catching up|small ?talk|begrüßung|\bwitze\b|\bspaß\b|saludo|broma|salutation|blague|saluto|scherz/i;
+
 /**
  * Problems with a piece of model prose, or [] if it may be shown.
  *
@@ -108,7 +112,9 @@ export function checkSlice(answer, slice, lang) {
     maxWords: 5,
   });
   if (/Person [A-Z]/.test(topic)) topicIssues.push("person_as_topic");
-  if (EMPTY_TOPICS.has(norm(topic))) topicIssues.push("empty_topic");
+  if (EMPTY_TOPICS.has(norm(topic)) || NOT_A_SUBJECT.test(topic)) {
+    topicIssues.push("empty_topic");
+  }
   if (topic.length > 48) topicIssues.push("too_long");
   if (topicIssues.length) {
     issues.push(...topicIssues.map((i) => `topic:${i}`));
