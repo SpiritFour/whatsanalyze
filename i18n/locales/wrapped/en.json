@@ -53,7 +53,7 @@
         "tagline": "{year} WhatsApp Wrapped is here",
         "headline": "Your Chat, Told Like a Story",
         "descriptionMobile": "Turn a WhatsApp export into a story you tap through: who texts more, your texting age, your chat's roles and a card for your status. Your messages never leave the browser.",
-        "descriptionDesktop": "Turn a WhatsApp export into a story you tap through, like your own private year in review. Guess who texts more, find out your texting age and who the night owl is, then post the card to your status. Everything is worked out on your device; your messages never leave your browser.",
+        "descriptionDesktop": "Turn a WhatsApp export into a story you tap through: your chat, wrapped, like your own private year in review. Guess who texts more, find out your texting age and who the night owl is, then post the card to your status. Everything is worked out on your device; your messages never leave your browser.",
         "highlights": [
           "Private by design",
           "Share cards for your status",
@@ -721,9 +721,42 @@
   "wrappedAbout": "About Us",
   "wrappedAboutPoints": "<p>We are a group of friends with a shared passion for technology and curiosity about human communication. After years of intense WhatsApp usage, we wanted to understand how our conversations and relationships changed over time.</p><p>As computer scientists we wanted more than raw statistics—we wanted a tool that unites privacy and curiosity. That idea became WhatsAnalyze: a fully local, privacy-first solution that delivers meaningful insights without sharing personal information.</p><p>A tool by users, for users—transparent, secure, and crafted with care.</p>",
   "wrappedSeo": {
-    "title": "WhatsApp Wrapped {year} - Your Year in Review",
-    "description": "Your WhatsApp Wrapped {year}, free: who texts more, your texting age, chat roles, streaks and top emoji as a story with share cards. Runs in your browser.",
+    "title": "WhatsApp Wrapped {year} - Your Chat's Year in Review",
+    "description": "Your free WhatsApp Wrapped {year}: a chat recap you tap through. Who texts more, your texting age, roles, streaks and top emoji, with cards to share. Runs in your browser.",
     "resultsTitle": "Your WhatsApp Wrapped Story",
-    "resultsDescription": "View your personalized WhatsApp Wrapped year in review story."
+    "resultsDescription": "View your personalized WhatsApp Wrapped year in review story.",
+    "h1": "WhatsApp Wrapped {year}"
+  },
+  "wrappedFaq": {
+    "title": "WhatsApp Wrapped questions",
+    "items": [
+      {
+        "q": "Is there an official WhatsApp Wrapped?",
+        "a": "No. WhatsApp doesn't make a year in review or a chat wrapped of its own. WhatsAnalyze builds yours from a chat you export: its messages, emoji, reply times and streaks, as a story you tap through."
+      },
+      {
+        "q": "How do I get my WhatsApp Wrapped on iPhone or Android?",
+        "a": "In WhatsApp, open the chat and choose Export chat (on iPhone, tap the chat's name; on Android, tap ⋮ and then More). Pick Without media. Then open whatsanalyze.com/wrapped in your phone's browser and choose the file (.zip or .txt). There's no app to install, and it works the same on iPhone and Android."
+      },
+      {
+        "q": "Is WhatsApp Wrapped free?",
+        "a": "Yes. The whole story and the cards to share are free, with no account. Pro adds AI readings of a chat if you want more."
+      },
+      {
+        "q": "Is it safe? Who can read my chat?",
+        "a": "Your chat is read in your browser and never uploaded. Only if you send someone a story link is the story stored, encrypted, and the key travels in the link itself, so only people with the link can open it."
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "Your year on WhatsApp",
+    "title": "WhatsApp Wrapped {year}",
+    "text": "Your chat's year as a story you tap through: who texts more, your texting age, the roles in your chat and a card for your status. Free, and it runs in your browser.",
+    "cta": "Make your WhatsApp Wrapped {year}"
+  },
+  "wrappedAi": {
+    "button": "Read our year with AI",
+    "note": "A free preview, the full reading with Pro.",
+    "question": "How was our {year}? The highlights, the turning points, and how we changed over the year."
   }
 }
