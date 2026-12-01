@@ -78,6 +78,9 @@ const MOBILE = (f16: boolean): LocalModel => ({
   small: true,
 });
 
+/** Both models by the devices they're for: the eval harness picks one. */
+export const LOCAL_MODELS = { desktop: DESKTOP, mobile: MOBILE };
+
 /**
  * Where an on-device analysis is. `elapsed` is seconds into that phase;
  * `retry` is set while an interrupted download waits to pick up again.
