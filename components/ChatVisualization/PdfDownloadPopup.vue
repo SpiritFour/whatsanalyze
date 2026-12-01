@@ -1147,6 +1147,12 @@ export default {
       this.voiceError = false;
       this.voiceResult = null;
       this.voiceRun = { phase: "download", percent: 0 };
+      const startedAt = performance.now();
+      analyticsTools.voiceTranscribe("started", {
+        count: this.voicePending,
+        modelCached: this.voiceModelDownloaded,
+        language: this.voiceLanguage,
+      });
       try {
         this.voiceResult = await transcribeVoiceNotes({
           notes: this.voiceNotes,
@@ -1159,9 +1165,23 @@ export default {
         });
         this.voiceModelDownloaded = true;
         this.voiceSeconds = null;
+        analyticsTools.voiceTranscribe("finished", {
+          transcribed: this.voiceResult.transcribed,
+          failed: this.voiceResult.failed,
+          durationMs: performance.now() - startedAt,
+        });
         return true;
       } catch (error) {
-        if (!isStopped(error)) {
+        const durationMs = performance.now() - startedAt;
+        const phase = this.voiceRun?.phase;
+        if (isStopped(error)) {
+          analyticsTools.voiceTranscribe("stopped", { durationMs, phase });
+        } else {
+          analyticsTools.voiceTranscribe("failed", {
+            durationMs,
+            phase,
+            reason: String(error?.message || error),
+          });
           this.voiceError = true;
           console.error("Voice transcription failed", error);
           this.$sentry?.captureException(error);
