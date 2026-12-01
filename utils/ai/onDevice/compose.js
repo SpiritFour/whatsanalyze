@@ -419,7 +419,8 @@ export function composeReading({
       continue;
     }
     topics.push({
-      raw: d?.raw ?? fallback,
+      // German capitalizes nouns, which is what a keyword nearly always is.
+      raw: d?.raw ?? (lang === "de" ? title : fallback),
       title,
       description,
     });
@@ -429,7 +430,7 @@ export function composeReading({
   const tone = dominantTone(tones) ?? toneFromFacts(facts);
 
   const summaryTopics = topics.slice(0, 3).map((x) => x.raw);
-  const summary = summaryTopics.length
+  const opening = summaryTopics.length
     ? fill(people.length === 2 ? t.summary2 : t.summaryGroup, {
         p: people[0]?.alias,
         q: people[1]?.alias,
@@ -468,10 +469,14 @@ export function composeReading({
     .slice(0, 4)
     .map(({ title, description }) => ({ title, description }));
 
+  // The strongest counted finding closes the summary: what the chat is
+  // about, its tone, and the one thing the numbers say most clearly.
+  const summary = [opening, dyn[0]?.description].filter(Boolean).join(" ");
+
   return {
     answer,
     summary,
-    vibe: t.vibe[tone][hash(summary) % t.vibe[tone].length],
+    vibe: t.vibe[tone][hash(opening) % t.vibe[tone].length],
     topics: topics
       .slice(0, 5)
       .map(({ title, description }) => ({ title, description })),
