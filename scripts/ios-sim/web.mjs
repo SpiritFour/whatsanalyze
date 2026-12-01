@@ -1,0 +1,583 @@
+#!/usr/bin/env node
+/**
+ * The website in the iOS Simulator's real Safari: serves the site over http,
+ * boots (or reuses) a simulator, opens the page, takes screenshots, and runs
+ * the checks for what only iOS Safari gets wrong. See docs/ios-validation.md.
+ *
+ *   pnpm ios:web                         # serve dist/, run every check
+ *   pnpm ios:web --checks pdf-print      # one check (comma-separated list)
+ *   pnpm ios:web --checks none --open /wrapped/   # just open a page, screenshot
+ *   pnpm ios:web --serve dev             # nuxt dev --no-https instead of dist/
+ *   pnpm ios:web --base-url https://…web.app      # a deployed preview
+ *
+ * Options: --device <name|udid> (or IOS_SIM_DEVICE), --port <n> (4380),
+ * --out <dir> (test-results/ios-sim/<time>), --big-chat-messages <n>
+ * (40000), --memory-budget-mb <n> (1500).
+ *
+ * Exit code 1 if any check fails. Every check writes screenshots and a line
+ * to report.md in the output folder: look at them, the native sheets are
+ * only in the screenshots.
+ */
+import { spawn } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import {
+  boot,
+  enableRemoteAutomation,
+  openSafari,
+  pickDevice,
+  portInUse,
+  screenshot,
+  simctl,
+  sleep,
+  startSafaridriver,
+  waitForHttp,
+  webContentMemory,
+} from "./lib.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const CHECKS = ["pdf-print", "pdf-download", "share", "big-chat", "ai-start"];
+
+const { values: opts } = parseArgs({
+  options: {
+    "base-url": { type: "string" },
+    serve: { type: "string", default: "dist" },
+    port: { type: "string", default: process.env.IOS_SIM_PORT || "4380" },
+    device: { type: "string", default: process.env.IOS_SIM_DEVICE },
+    checks: { type: "string", default: CHECKS.join(",") },
+    open: { type: "string", default: "/" },
+    out: { type: "string" },
+    "big-chat-messages": { type: "string", default: "40000" },
+    "memory-budget-mb": { type: "string", default: "1500" },
+  },
+});
+
+const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+const OUT = resolve(opts.out || join(ROOT, "test-results/ios-sim", stamp));
+mkdirSync(OUT, { recursive: true });
+const log = (...args) => console.log("[ios-sim]", ...args);
+const fixture = (name) =>
+  readFileSync(join(ROOT, "tests/fixtures", name), "utf8");
+
+// --- the site --------------------------------------------------------------
+
+/** Serves the site unless --base-url points somewhere; returns its URL. */
+async function serveSite() {
+  if (opts["base-url"]) return opts["base-url"].replace(/\/$/, "");
+  const port = Number(opts.port);
+  const base = `http://localhost:${port}`;
+  if (await portInUse(port)) {
+    const page = await fetch(base)
+      .then((r) => r.text())
+      .catch(() => "");
+    if (!/WhatsAnalyze/.test(page)) {
+      throw new Error(`Port ${port} is taken by something else; pass --port.`);
+    }
+    log(`reusing the site already on ${base}`);
+    return base;
+  }
+  let command;
+  if (opts.serve === "dev") {
+    // Safari in the simulator takes http, not the repo's self-signed https.
+    command = `NUXT_ENV_LOCAL=1 npx nuxt dev --no-https --port ${port}`;
+  } else {
+    if (!existsSync(join(ROOT, "dist/index.html"))) {
+      throw new Error(
+        "No dist/ yet: run `pnpm build:e2e` first, or --serve dev.",
+      );
+    }
+    command = `npx serve dist --listen ${port} --no-port-switching`;
+  }
+  log(`serving: ${command}`);
+  const child = spawn("sh", ["-c", command], { cwd: ROOT, stdio: "ignore" });
+  process.on("exit", () => child.kill());
+  await waitForHttp(base, opts.serve === "dev" ? 180_000 : 30_000);
+  return base;
+}
+
+// --- page helpers ----------------------------------------------------------
+
+/** Polls `fn` until it returns something truthy; returns that. */
+async function waitFor(fn, timeoutMs, what) {
+  const until = Date.now() + timeoutMs;
+  let last;
+  while (Date.now() < until) {
+    try {
+      last = await fn();
+      if (last) return last;
+    } catch (error) {
+      // The page is gone (a crashed tab) rather than slow.
+      if (/no such window|session/i.test(error.webdriver || "")) throw error;
+    }
+    await sleep(500);
+  }
+  throw new Error(`Timed out after ${timeoutMs / 1000}s waiting for ${what}`);
+}
+
+/**
+ * Records what the page hands to the OS, and lets it through: the share
+ * sheet still opens, so the screenshot shows what a visitor gets.
+ */
+const RECORDER = `
+  if (window.__wa) return;
+  window.__wa = { errors: [], shared: [], opened: [] };
+  addEventListener("error", (e) => __wa.errors.push(String(e.message)));
+  addEventListener("unhandledrejection", (e) =>
+    __wa.errors.push(String((e.reason && e.reason.message) || e.reason)));
+  if (navigator.share) {
+    const share = navigator.share.bind(navigator);
+    navigator.share = (data) => {
+      const call = {
+        files: Array.from((data && data.files) || []).map((f) =>
+          ({ name: f.name, type: f.type, size: f.size })),
+        url: data && data.url,
+      };
+      __wa.shared.push(call);
+      return share(data).then(
+        (v) => { call.result = "shared"; return v; },
+        (e) => { call.result = e.name; throw e; });
+    };
+  }
+  const open = window.open.bind(window);
+  window.open = (...args) => { __wa.opened.push(String(args[0])); return open(...args); };
+`;
+
+async function openPage(safari, base, path) {
+  await safari.go(base + path);
+  // English, whatever the simulator's language: the checks read labels.
+  const reload = await safari.run(`
+    if (localStorage.getItem("i18n_redirected") === "en") return false;
+    localStorage.setItem("i18n_redirected", "en"); return true;`);
+  if (reload) await safari.go(base + path);
+  await waitFor(
+    () =>
+      safari.run(`return document.documentElement.dataset.hydrated === "true"`),
+    60_000,
+    "the page to hydrate",
+  );
+  await safari.run(RECORDER);
+}
+
+/** A file picked into `selector`, the way the native picker would hand it over. */
+const upload = (safari, selector, text, name) =>
+  safari.run(
+    `const [selector, text, name] = arguments;
+     const input = document.querySelector(selector);
+     if (!input) throw new Error("no file input " + selector);
+     const files = new DataTransfer();
+     files.items.add(new File([text], name, { type: "text/plain" }));
+     input.files = files.files;
+     input.dispatchEvent(new Event("change", { bubbles: true }));`,
+    selector,
+    text,
+    name,
+  );
+
+async function tap(safari, selector) {
+  await safari.run(
+    `document.querySelector(arguments[0]).scrollIntoView({ block: "center" })`,
+    selector,
+  );
+  await sleep(300);
+  await safari.click(await safari.css(selector));
+}
+
+const recorded = (safari) => safari.run(`return window.__wa`);
+
+/** Every tab's URL; a stray about:blank is the bug #554 fixed. */
+async function tabs(safari) {
+  const handles = await safari.handles();
+  const urls = [];
+  for (const handle of handles) {
+    await safari.switchTo(handle);
+    urls.push(await safari.url());
+  }
+  await safari.switchTo(handles[0]);
+  return urls;
+}
+
+const resultsShown = (safari) =>
+  safari.run(`const r = document.querySelector("#results");
+              return !!r && r.innerText.includes("Chat Timeline");`);
+
+// --- the checks ------------------------------------------------------------
+
+const CHAT = () => fixture("chat_example.txt");
+
+const checks = {
+  /** #554: the first tap makes the PDF, the second opens the share sheet. */
+  async "pdf-print"({ safari, base, shot }) {
+    await openPage(safari, base, "/tools/whatsapp-to-pdf/");
+    await upload(
+      safari,
+      'input[type="file"]',
+      CHAT(),
+      "WhatsApp Chat with Jane Doe.txt",
+    );
+    await waitFor(
+      () => safari.run(`return !!document.querySelector("[data-pdf-print]")`),
+      90_000,
+      "the Print button",
+    );
+    await shot("loaded");
+    await tap(safari, "[data-pdf-print]");
+    const started = Date.now();
+    await waitFor(
+      () =>
+        safari.run(
+          `return /Open PDF to print/.test(document.querySelector("[data-pdf-print]").textContent)`,
+        ),
+      240_000,
+      '"Open PDF to print"',
+    );
+    const madeIn = ((Date.now() - started) / 1000).toFixed(1);
+    await shot("ready");
+    const before = await tabs(safari);
+    const early = (await recorded(safari)).opened;
+
+    await tap(safari, "[data-pdf-print]");
+    const call = await waitFor(
+      async () => {
+        const wa = await recorded(safari);
+        return wa.shared[0] || (wa.opened[0] && { opened: wa.opened[0] });
+      },
+      15_000,
+      "the share sheet or a PDF tab",
+    ).catch(() => null);
+    await sleep(2500);
+    await shot("second-tap");
+    const after = await tabs(safari);
+
+    const problems = [];
+    if (before.length !== 1 || early.length) {
+      problems.push(
+        `a tab opened before the PDF was ready: ${before.join(", ")}`,
+      );
+    }
+    if (after.some((url) => url === "about:blank")) {
+      problems.push(
+        `about:blank tab after the second tap: ${after.join(", ")}`,
+      );
+    }
+    if (!call) problems.push("the second tap did nothing");
+    else if (call.opened) {
+      problems.push(
+        `opened ${call.opened} in a tab instead of the share sheet`,
+      );
+    } else if (call.files[0]?.type !== "application/pdf") {
+      problems.push(`shared ${JSON.stringify(call.files)} instead of a PDF`);
+    }
+    return {
+      ok: problems.length === 0,
+      notes: [
+        `PDF made in ${madeIn}s`,
+        call?.files
+          ? `shared ${call.files.map((f) => `${f.name} (${f.type}, ${Math.round(f.size / 1024)} kB)`).join(", ")}`
+          : "",
+        ...problems,
+      ],
+    };
+  },
+
+  /** The download button: a file, no blank tab, no error. */
+  async "pdf-download"({ safari, base, shot }) {
+    await openPage(safari, base, "/tools/whatsapp-to-pdf/");
+    await upload(
+      safari,
+      'input[type="file"]',
+      CHAT(),
+      "WhatsApp Chat with Jane Doe.txt",
+    );
+    await waitFor(
+      () =>
+        safari.run(`return !!document.querySelector("[data-pdf-download]")`),
+      90_000,
+      "the Download button",
+    );
+    await tap(safari, "[data-pdf-download]");
+    await waitFor(
+      () =>
+        safari.run(
+          `const b = document.querySelector("[data-pdf-download]");
+         return b && b.getAttribute("aria-busy") !== "true" && !b.disabled;`,
+        ),
+      240_000,
+      "the PDF to be made",
+    );
+    await sleep(3000);
+    await shot("after-download");
+    const urls = await tabs(safari);
+    const problems = urls.filter((url) => url === "about:blank").length
+      ? [`about:blank tab: ${urls.join(", ")}`]
+      : [];
+    return {
+      ok: problems.length === 0,
+      notes: [
+        `tabs: ${urls.join(", ")}`,
+        "look at the screenshot for the download prompt",
+        ...problems,
+      ],
+    };
+  },
+
+  /** A results card's share button opens the share sheet with an image. */
+  async share({ safari, base, shot }) {
+    await openPage(safari, base, "/");
+    await upload(
+      safari,
+      "#uploadmytextfile",
+      CHAT(),
+      "WhatsApp Chat with Jane Doe.txt",
+    );
+    await waitFor(() => resultsShown(safari), 120_000, "the analysis");
+    await waitFor(
+      () =>
+        safari.run(
+          `return !!document.querySelector('#results button[aria-label="Share"]')`,
+        ),
+      30_000,
+      "a Share button",
+    );
+    await shot("results");
+    await tap(safari, '#results button[aria-label="Share"]');
+    const call = await waitFor(
+      async () => (await recorded(safari)).shared[0],
+      30_000,
+      "the share sheet",
+    ).catch(() => null);
+    await sleep(2500);
+    await shot("share-sheet");
+    const image = call?.files.find((f) => /^image\//.test(f.type));
+    return {
+      ok: !!image,
+      notes: [
+        call
+          ? `shared ${JSON.stringify(call.files)}`
+          : "navigator.share was never called",
+      ],
+    };
+  },
+
+  /** A big export: the analysis appears and the tab stays within budget. */
+  async "big-chat"({ safari, base, shot, device }) {
+    const count = Number(opts["big-chat-messages"]);
+    const budget = Number(opts["memory-budget-mb"]);
+    await openPage(safari, base, "/");
+    let peak = { maxMb: 0, totalMb: 0 };
+    const sampler = setInterval(() => {
+      const now = webContentMemory(device.udid);
+      if (now.maxMb > peak.maxMb) peak = now;
+    }, 1000);
+    const started = Date.now();
+    let error;
+    try {
+      await upload(
+        safari,
+        "#uploadmytextfile",
+        bigChat(count),
+        "WhatsApp Chat with Big Group.txt",
+      );
+      await waitFor(() => resultsShown(safari), 600_000, "the analysis");
+    } catch (e) {
+      error = e;
+    } finally {
+      clearInterval(sampler);
+    }
+    const seconds = ((Date.now() - started) / 1000).toFixed(1);
+    await shot("results");
+    const notes = [
+      `${count} messages: analysis ${error ? "did not appear" : `shown after ${seconds}s`}`,
+      `peak web content memory ${peak.maxMb} MB (all web processes ${peak.totalMb} MB), budget ${budget} MB`,
+    ];
+    if (error) notes.push(String(error.message));
+    return {
+      ok: !error && peak.maxMb <= budget,
+      notes,
+      metrics: { seconds: +seconds, ...peak },
+    };
+  },
+
+  /**
+   * The on-device AI gets going, or says why it can't. The download (0.7 GB)
+   * is stopped as soon as it starts.
+   */
+  async "ai-start"({ safari, base, shot }) {
+    await openPage(safari, base, "/tools/ai-chat-analyzer/");
+    await upload(
+      safari,
+      "input.hidden-file-input",
+      CHAT(),
+      "WhatsApp Chat with Jane Doe.txt",
+    );
+    await waitFor(
+      () =>
+        safari.run(`return !!document.querySelector("#ai-choose .mode-card")`),
+      60_000,
+      "the AI choices",
+    );
+    const gpu = await safari.runAsync(`
+      const done = arguments[arguments.length - 1];
+      if (!navigator.gpu) return done("no navigator.gpu");
+      navigator.gpu.requestAdapter().then(
+        (a) => done(a ? "adapter: " + JSON.stringify({
+          vendor: a.info && a.info.vendor, f16: a.features.has("shader-f16"),
+          maxBufferSize: a.limits.maxBufferSize }) : "no adapter"),
+        (e) => done("requestAdapter failed: " + e.message));`);
+    const button = await safari
+      .xpath(`//button[contains(normalize-space(.), "Analyze on this device")]`)
+      .catch(() => null);
+    const localCard = () =>
+      safari.run(`const cards = document.querySelectorAll("#ai-choose .mode-card");
+                  return cards[cards.length - 1].innerText;`);
+    const before = await localCard();
+    await shot("choices");
+    if (!button) {
+      return {
+        ok: /not|can't|cannot|unavailable/i.test(before),
+        notes: [
+          gpu,
+          "no on-device button; the card says:",
+          before.slice(0, 300),
+        ],
+      };
+    }
+    await safari.run(`arguments[0].scrollIntoView({ block: "center" })`, {
+      "element-6066-11e4-a52e-4f735466cecf": button,
+    });
+    await safari.click(button);
+    const state = await waitFor(
+      () =>
+        safari.run(`
+        const running = localStorage.getItem("whatsanalyze_ai_running");
+        const text = document.body.innerText;
+        if (running) return "loading: " + running;
+        if (/ran out of memory|isn't available|can't run|failed/i.test(text)) return "error shown";
+        return "";`),
+      45_000,
+      "the on-device AI to start",
+    ).catch((e) => `nothing happened (${e.message})`);
+    await sleep(2000);
+    await shot("started");
+    const errors = (await recorded(safari)).errors;
+    // Stop the model download.
+    await safari.go("about:blank");
+    return {
+      ok: state.startsWith("loading") && errors.length === 0,
+      notes: [gpu, state, ...errors.map((e) => `page error: ${e}`)],
+    };
+  },
+};
+
+/** A made-up group export with `count` messages, the same every run. */
+function bigChat(count) {
+  const names = ["Alex", "Sam", "Jordan", "Robin", "Kim", "Charlie"];
+  const words =
+    "ok yes no maybe tonight tomorrow pizza train late sorry haha love it see you soon where are we going what time call me later sounds good 😂 ❤️ 👍 🎉".split(
+      " ",
+    );
+  let seed = 42;
+  const random = (n) => (seed = (seed * 1103515245 + 12345) % 2 ** 31) % n;
+  const lines = [];
+  let time = Date.UTC(2023, 0, 1, 8, 0);
+  for (let i = 0; i < count; i++) {
+    time += (1 + random(90)) * 60_000;
+    const d = new Date(time);
+    const text = Array.from(
+      { length: 2 + random(12) },
+      () => words[random(words.length)],
+    ).join(" ");
+    lines.push(
+      `${d.getUTCMonth() + 1}/${d.getUTCDate()}/${String(d.getUTCFullYear()).slice(2)}, ` +
+        `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} - ` +
+        `${names[random(names.length)]}: ${text}`,
+    );
+  }
+  return lines.join("\n");
+}
+
+// --- main ------------------------------------------------------------------
+
+const base = await serveSite();
+const device = await pickDevice(opts.device);
+log(
+  `device: ${device.name} (${device.runtime.split(".").pop()}) ${device.udid}`,
+);
+await boot(device);
+await enableRemoteAutomation(device.udid);
+
+await simctl("openurl", device.udid, base + opts.open);
+await sleep(4000);
+await screenshot(device.udid, join(OUT, "00-opened.png"));
+log(`opened ${base + opts.open} → ${join(OUT, "00-opened.png")}`);
+
+const wanted =
+  opts.checks === "none" ? [] : opts.checks.split(",").map((c) => c.trim());
+const unknown = wanted.filter((c) => !checks[c]);
+if (unknown.length)
+  throw new Error(
+    `Unknown check(s): ${unknown.join(", ")}. Known: ${CHECKS.join(", ")}`,
+  );
+
+const results = [];
+if (wanted.length) {
+  const driver = await startSafaridriver();
+  try {
+    for (const [index, name] of wanted.entries()) {
+      log(`check ${name}…`);
+      const shots = [];
+      const shot = async (label) => {
+        const file = join(
+          OUT,
+          `${String(index + 1).padStart(2, "0")}-${name}-${label}.png`,
+        );
+        await screenshot(device.udid, file);
+        shots.push(file);
+      };
+      let safari;
+      let result;
+      try {
+        safari = await openSafari(driver.base, device.udid);
+        await safari.timeouts(120_000);
+        result = await checks[name]({ safari, base, shot, device });
+      } catch (error) {
+        await shot("failure").catch(() => {});
+        result = { ok: false, notes: [String(error.message)] };
+      } finally {
+        await safari?.close();
+        // A share sheet or download prompt left open would sit over the next check.
+        await simctl("terminate", device.udid, "com.apple.mobilesafari").catch(
+          () => {},
+        );
+      }
+      result.notes = result.notes.filter(Boolean);
+      results.push({ name, ...result, screenshots: shots });
+      log(`${result.ok ? "PASS" : "FAIL"} ${name}: ${result.notes.join("; ")}`);
+    }
+  } finally {
+    driver.stop();
+  }
+}
+
+const report = [
+  `# iOS Simulator checks`,
+  ``,
+  `- Site: ${base}`,
+  `- Device: ${device.name}, ${device.runtime.split(".").pop()} (${device.udid})`,
+  `- When: ${new Date().toISOString()}`,
+  ``,
+  ...results.flatMap((r) => [
+    `## ${r.ok ? "✅" : "❌"} ${r.name}`,
+    ...r.notes.map((n) => `- ${n}`),
+    ...r.screenshots.map((s) => `- screenshot: ${s.replace(OUT + "/", "")}`),
+    ``,
+  ]),
+].join("\n");
+writeFileSync(join(OUT, "report.md"), report);
+writeFileSync(
+  join(OUT, "report.json"),
+  JSON.stringify({ base, device, results }, null, 2),
+);
+log(`report: ${join(OUT, "report.md")}`);
+process.exit(results.every((r) => r.ok) ? 0 : 1);
