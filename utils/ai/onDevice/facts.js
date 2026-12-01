@@ -106,7 +106,8 @@ export function chatFacts(messages, aliases) {
     p.words += wordCount(m.x);
     const emoji = m.x.match(EMOJI) ?? [];
     p.emoji += emoji.length;
-    for (const e of emoji) p.emojiCounts.set(e, (p.emojiCounts.get(e) ?? 0) + 1);
+    for (const e of emoji)
+      p.emojiCounts.set(e, (p.emojiCounts.get(e) ?? 0) + 1);
     if (MARKERS.question.test(m.x)) p.questions += 1;
     if (MARKERS.laugh.test(m.x)) p.laugh += 1;
     if (MARKERS.warm.test(m.x)) p.warm += 1;
@@ -137,7 +138,8 @@ export function chatFacts(messages, aliases) {
       avgWords: p.words / p.messages,
       emojiRate: p.emoji / p.messages,
       topEmoji:
-        [...p.emojiCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
+        [...p.emojiCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ??
+        null,
       questionRate: p.questions / p.messages,
       laughRate: p.laugh / p.messages,
       laughs: p.laugh,

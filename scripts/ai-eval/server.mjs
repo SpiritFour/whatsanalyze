@@ -147,7 +147,8 @@ export async function startServer(options = {}) {
         return res.end(PAGE);
       }
       if (url.pathname === "/harness.js" || url.pathname === "/llm.worker.ts") {
-        const name = url.pathname === "/harness.js" ? "harness.js" : "worker.js";
+        const name =
+          url.pathname === "/harness.js" ? "harness.js" : "worker.js";
         res.writeHead(200, {
           "content-type": "text/javascript; charset=utf-8",
           "cache-control": "no-store",
@@ -162,7 +163,11 @@ export async function startServer(options = {}) {
         return json(
           res,
           200,
-          listChats(chatDirs).map(({ id, file, bytes }) => ({ id, file, bytes })),
+          listChats(chatDirs).map(({ id, file, bytes }) => ({
+            id,
+            file,
+            bytes,
+          })),
         );
       }
       if (url.pathname === "/api/chat") {
@@ -190,7 +195,8 @@ export async function startServer(options = {}) {
           settle(queue, job, {
             ok: false,
             error: "page_lost",
-            detail: "The page came back without a result: crashed, reloaded or killed.",
+            detail:
+              "The page came back without a result: crashed, reloaded or killed.",
           });
         }
         const job = queue.jobs.find((j) => j.state === "queued");
@@ -218,7 +224,8 @@ export async function startServer(options = {}) {
       if (url.pathname === "/api/timeout" && req.method === "POST") {
         const { queue: name, error } = JSON.parse(await readBody(req));
         const queue = queues.get(name);
-        for (const job of queue?.jobs.filter((j) => j.state === "running") ?? []) {
+        for (const job of queue?.jobs.filter((j) => j.state === "running") ??
+          []) {
           settle(queue, job, { ok: false, error: error ?? "timeout" });
         }
         return json(res, 200, { ok: true });

@@ -108,15 +108,22 @@ function askFor(job, digest, anonymize) {
 async function run(job) {
   const t0 = performance.now();
   const device = await gpu();
-  const blob = await (await fetch(`/api/chat?id=${encodeURIComponent(job.chat)}`)).blob();
-  const parsed = await parseChatFile(new File([blob], job.file ?? `${job.chat}.txt`));
+  const blob = await (
+    await fetch(`/api/chat?id=${encodeURIComponent(job.chat)}`)
+  ).blob();
+  const parsed = await parseChatFile(
+    new File([blob], job.file ?? `${job.chat}.txt`),
+  );
   const model = LOCAL_MODELS[job.model](device.f16 !== false);
   const { digest, anonymize, messages } = buildDigest(
     parsed.messages,
     localTranscriptChars(model),
   );
   // Everything the model could have quoted, anonymized as it saw it.
-  const { digest: whole } = buildDigest(parsed.messages, Number.MAX_SAFE_INTEGER);
+  const { digest: whole } = buildDigest(
+    parsed.messages,
+    Number.MAX_SAFE_INTEGER,
+  );
   const lines = whole.transcript.split("\n");
   const chatLanguage = detectLanguage(
     lines
@@ -163,7 +170,8 @@ async function run(job) {
         if (p.phase === "download" && p.progress >= 1 && loadedAt === null) {
           loadedAt = performance.now();
         }
-        if (p.phase !== "download") progress.push({ ...p, at: performance.now() - t0 });
+        if (p.phase !== "download")
+          progress.push({ ...p, at: performance.now() - t0 });
       },
       // Older pipelines take (…, ask) and ignore the rest.
       ask && { ...ask, preset: job.preset },
@@ -189,7 +197,10 @@ async function run(job) {
     seconds: (end - t0) / 1000,
     loadSeconds: loadedAt === null ? null : (loadedAt - t0) / 1000,
     runSeconds: loadedAt === null ? null : (end - loadedAt) / 1000,
-    calls: calls.map(({ start, ...call }) => ({ ...call, at: (start - t0) / 1000 })),
+    calls: calls.map(({ start, ...call }) => ({
+      ...call,
+      at: (start - t0) / 1000,
+    })),
     progress,
   });
   return result;
@@ -197,10 +208,14 @@ async function run(job) {
 
 async function main() {
   if (!queue) {
-    status("Open with ?queue=<name> once jobs are queued (see scripts/ai-eval/README.md).");
+    status(
+      "Open with ?queue=<name> once jobs are queued (see scripts/ai-eval/README.md).",
+    );
     return;
   }
-  const next = await (await fetch(`/api/next?queue=${encodeURIComponent(queue)}`)).json();
+  const next = await (
+    await fetch(`/api/next?queue=${encodeURIComponent(queue)}`)
+  ).json();
   if (next.done || !next.job) {
     status("done");
     document.title = "AI eval: done";

@@ -45,7 +45,10 @@ const pct = (x) => Math.round(x * 100);
 /** Roles, from the trait each person stands out on most: no two alike. */
 const TRAITS = [
   ["starter", (p) => p.startShare],
-  ["fast", (p) => (p.replyMedianMs ? 1 / Math.max(p.replyMedianMs, 20_000) : 0)],
+  [
+    "fast",
+    (p) => (p.replyMedianMs ? 1 / Math.max(p.replyMedianMs, 20_000) : 0),
+  ],
   ["storyteller", (p) => p.avgWords],
   ["curious", (p) => p.questionRate],
   ["emoji", (p) => p.emojiRate],
@@ -66,7 +69,11 @@ export function roles(people) {
         ? others.reduce((s, o) => s + value(o), 0) / others.length
         : 0;
       if (mine <= 0) continue;
-      candidates.push({ alias: p.alias, key, ratio: mine / Math.max(theirs, 1e-9) });
+      candidates.push({
+        alias: p.alias,
+        key,
+        ratio: mine / Math.max(theirs, 1e-9),
+      });
     }
   }
   candidates.sort((a, b) => b.ratio - a.ratio);
@@ -79,7 +86,10 @@ export function roles(people) {
   }
   for (const p of people) {
     if (!out.has(p.alias)) {
-      out.set(p.alias, people.length > 2 && p.share < 0.5 / people.length ? "quiet" : "steady");
+      out.set(
+        p.alias,
+        people.length > 2 && p.share < 0.5 / people.length ? "quiet" : "steady",
+      );
     }
   }
   return out;
@@ -88,8 +98,13 @@ export function roles(people) {
 export function styleSentence(p, lang) {
   const s = (T[lang] ?? T.en).style;
   const words = Math.max(1, Math.round(p.avgWords));
-  const parts = [fill(s[p.avgWords < 6 ? "short" : p.avgWords < 14 ? "medium" : "long"], { words })];
-  if (p.emojiRate >= 0.12 && p.topEmoji) parts.push(fill(s.emojiOften, { emoji: p.topEmoji }));
+  const parts = [
+    fill(s[p.avgWords < 6 ? "short" : p.avgWords < 14 ? "medium" : "long"], {
+      words,
+    }),
+  ];
+  if (p.emojiRate >= 0.12 && p.topEmoji)
+    parts.push(fill(s.emojiOften, { emoji: p.topEmoji }));
   else if (p.emojiRate < 0.03) parts.push(s.emojiRare);
   if (p.questionRate >= 0.15) parts.push(s.questions);
   else if (p.burstRate >= 0.25) parts.push(s.bursts);
@@ -115,22 +130,64 @@ export function dynamics(facts, { heated } = {}, lang) {
       const starter = a.startShare >= b.startShare ? a : b;
       const other = starter === a ? b : a;
       const share = pct(starter.startShare);
-      const values = { p: starter.alias, q: other.alias, pct: share, rest: 100 - share };
-      if (share <= 55) add("starts", 0.3, d.startsTitle, fill(d.startsEven, values));
-      else add("starts", Math.min(1, (share - 50) / 30), d.startsTitle, fill(d.starts2, values));
+      const values = {
+        p: starter.alias,
+        q: other.alias,
+        pct: share,
+        rest: 100 - share,
+      };
+      if (share <= 55)
+        add("starts", 0.3, d.startsTitle, fill(d.startsEven, values));
+      else
+        add(
+          "starts",
+          Math.min(1, (share - 50) / 30),
+          d.startsTitle,
+          fill(d.starts2, values),
+        );
     } else {
-      const starter = [...people].sort((x, y) => y.startShare - x.startShare)[0];
-      add("starts", Math.min(1, starter.startShare * 1.5), d.startsTitle, fill(d.startsGroup, { p: starter.alias, pct: pct(starter.startShare) }));
+      const starter = [...people].sort(
+        (x, y) => y.startShare - x.startShare,
+      )[0];
+      add(
+        "starts",
+        Math.min(1, starter.startShare * 1.5),
+        d.startsTitle,
+        fill(d.startsGroup, { p: starter.alias, pct: pct(starter.startShare) }),
+      );
     }
   }
 
-  if (two && a.replyMedianMs && b.replyMedianMs && a.replies >= 10 && b.replies >= 10) {
+  if (
+    two &&
+    a.replyMedianMs &&
+    b.replyMedianMs &&
+    a.replies >= 10 &&
+    b.replies >= 10
+  ) {
     const [fast, slow] = a.replyMedianMs <= b.replyMedianMs ? [a, b] : [b, a];
     const ratio = slow.replyMedianMs / Math.max(fast.replyMedianMs, 20_000);
     if (ratio >= 2 && slow.replyMedianMs >= 2 * MIN) {
-      add("reply", Math.min(1, Math.log2(ratio) / 3), d.replyTitle, fill(d.reply2, { p: fast.alias, q: slow.alias, t1: duration(fast.replyMedianMs, lang), t2: duration(slow.replyMedianMs, lang) }));
+      add(
+        "reply",
+        Math.min(1, Math.log2(ratio) / 3),
+        d.replyTitle,
+        fill(d.reply2, {
+          p: fast.alias,
+          q: slow.alias,
+          t1: duration(fast.replyMedianMs, lang),
+          t2: duration(slow.replyMedianMs, lang),
+        }),
+      );
     } else {
-      add("reply", 0.2, d.replyTitle, fill(d.replyEven, { t1: duration(Math.max(a.replyMedianMs, b.replyMedianMs), lang) }));
+      add(
+        "reply",
+        0.2,
+        d.replyTitle,
+        fill(d.replyEven, {
+          t1: duration(Math.max(a.replyMedianMs, b.replyMedianMs), lang),
+        }),
+      );
     }
   }
 
@@ -146,49 +203,109 @@ export function dynamics(facts, { heated } = {}, lang) {
       }
     }
     if (best) {
-      add("shift", best.strength, d.shiftTitle, fill(best.ratio > 1 ? d.shiftSlower : d.shiftFaster, { p: best.p.alias, t1: duration(best.p.replyEarlyMs, lang), t2: duration(best.p.replyLateMs, lang) }));
+      add(
+        "shift",
+        best.strength,
+        d.shiftTitle,
+        fill(best.ratio > 1 ? d.shiftSlower : d.shiftFaster, {
+          p: best.p.alias,
+          t1: duration(best.p.replyEarlyMs, lang),
+          t2: duration(best.p.replyLateMs, lang),
+        }),
+      );
     }
   }
 
   if (two) {
     if (a.share >= 0.6) {
-      add("balance", Math.min(1, (a.share - 0.5) * 2.5), d.balanceTitle, fill(d.balance, { p: a.alias, pct: pct(a.share) }));
+      add(
+        "balance",
+        Math.min(1, (a.share - 0.5) * 2.5),
+        d.balanceTitle,
+        fill(d.balance, { p: a.alias, pct: pct(a.share) }),
+      );
     }
     const [long, short] = a.avgWords >= b.avgWords ? [a, b] : [b, a];
     const ratio = long.avgWords / Math.max(short.avgWords, 1);
     if (ratio >= 1.8) {
-      add("length", Math.min(1, (ratio - 1) / 3), d.balanceTitle, fill(d.balanceLength, { p: long.alias, q: short.alias, ratio: ratio.toFixed(1).replace(/\.0$/, "") }));
+      add(
+        "length",
+        Math.min(1, (ratio - 1) / 3),
+        d.balanceTitle,
+        fill(d.balanceLength, {
+          p: long.alias,
+          q: short.alias,
+          ratio: ratio.toFixed(1).replace(/\.0$/, ""),
+        }),
+      );
     }
   }
 
   if (facts.spanDays >= 270 && facts.perWeek >= 3) {
     const ratio = facts.recentPerWeek / facts.perWeek;
-    const values = { recent: Math.round(facts.recentPerWeek), avg: Math.round(facts.perWeek) };
+    const values = {
+      recent: Math.round(facts.recentPerWeek),
+      avg: Math.round(facts.perWeek),
+    };
     if (ratio <= 0.5) add("trend", 0.6, d.trendTitle, fill(d.quieter, values));
-    else if (ratio >= 1.8) add("trend", 0.5, d.trendTitle, fill(d.busier, values));
+    else if (ratio >= 1.8)
+      add("trend", 0.5, d.trendTitle, fill(d.busier, values));
   }
 
   const days = facts.silence ? Math.floor(facts.silence.ms / 864e5) : 0;
   if (days >= 14) {
-    add("silence", Math.min(1, days / 90) * 0.6, d.silenceTitle, fill(d.silence, { days, date: dateLabel(facts.silence.from, lang), p: facts.silence.brokenBy }));
+    add(
+      "silence",
+      Math.min(1, days / 90) * 0.6,
+      d.silenceTitle,
+      fill(d.silence, {
+        days,
+        date: dateLabel(facts.silence.from, lang),
+        p: facts.silence.brokenBy,
+      }),
+    );
   }
 
   if (heated) {
-    add("heated", 0.65, d.heatedTitle, fill(d.heated, { date: dateLabel(heated.day, lang), n: heated.conversation.messages, dur: duration(Math.max(heated.conversation.ms, MIN), lang) }));
+    add(
+      "heated",
+      0.65,
+      d.heatedTitle,
+      fill(d.heated, {
+        date: dateLabel(heated.day, lang),
+        n: heated.conversation.messages,
+        dur: duration(Math.max(heated.conversation.ms, MIN), lang),
+      }),
+    );
   }
 
   if (facts.laughRate >= 0.08 && a) {
     const laugher = [...people].sort((x, y) => y.laughs - x.laughs)[0];
-    add("laugh", Math.min(0.8, facts.laughRate * 3), d.laughTitle, fill(d.laugh, { pct: pct(facts.laughRate), p: laugher.alias }));
+    add(
+      "laugh",
+      Math.min(0.8, facts.laughRate * 3),
+      d.laughTitle,
+      fill(d.laugh, { pct: pct(facts.laughRate), p: laugher.alias }),
+    );
   }
 
   const warmest = [...people].sort((x, y) => y.warmRate - x.warmRate)[0];
   if (warmest && warmest.warmRate >= 0.06) {
-    add("warm", Math.min(0.8, warmest.warmRate * 4), d.warmTitle, fill(d.warm, { p: warmest.alias, pct: pct(warmest.warmRate) }));
+    add(
+      "warm",
+      Math.min(0.8, warmest.warmRate * 4),
+      d.warmTitle,
+      fill(d.warm, { p: warmest.alias, pct: pct(warmest.warmRate) }),
+    );
   }
 
   if (facts.nightRate >= 0.15) {
-    add("night", 0.4, d.nightTitle, fill(d.night, { pct: pct(facts.nightRate) }));
+    add(
+      "night",
+      0.4,
+      d.nightTitle,
+      fill(d.night, { pct: pct(facts.nightRate) }),
+    );
   }
 
   return out.sort((x, y) => y.strength - x.strength);
@@ -197,11 +314,13 @@ export function dynamics(facts, { heated } = {}, lang) {
 /** The tone most slices share; a fight alone doesn't make a chat tense. */
 export function dominantTone(tones) {
   const counts = new Map();
-  for (const t of tones.filter(Boolean)) counts.set(t, (counts.get(t) ?? 0) + 1);
+  for (const t of tones.filter(Boolean))
+    counts.set(t, (counts.get(t) ?? 0) + 1);
   const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   if (!ranked.length) return null;
   const top = ranked[0];
-  if (top[0] === "tense" && ranked[1] && ranked[1][1] >= top[1] - 1) return ranked[1][0];
+  if (top[0] === "tense" && ranked[1] && ranked[1][1] >= top[1] - 1)
+    return ranked[1][0];
   return top[0];
 }
 
@@ -219,9 +338,17 @@ export function toneFromFacts(facts) {
  * of a fight). Quoted as written, so it can't be made up either.
  */
 export function telling(slice) {
-  const marker = { warm: MARKERS.warm, funny: MARKERS.laugh, heated: MARKERS.tense }[slice.kind];
+  const marker = {
+    warm: MARKERS.warm,
+    funny: MARKERS.laugh,
+    heated: MARKERS.tense,
+  }[slice.kind];
   if (!marker) return null;
-  const words = (x) => x.replace(/\p{Extended_Pictographic}/gu, "").trim().split(/\s+/).length;
+  const words = (x) =>
+    x
+      .replace(/\p{Extended_Pictographic}/gu, "")
+      .trim()
+      .split(/\s+/).length;
   return (
     slice.lines
       .filter((l) => marker.test(l.x) && words(l.x) >= 4)
@@ -229,7 +356,8 @@ export function telling(slice) {
   );
 }
 
-const hash = (text) => [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const hash = (text) =>
+  [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /**
  * The whole reading.
@@ -239,27 +367,42 @@ const hash = (text) => [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt
  *   described: Record<string, ReturnType<import("./validate.js").checkSlice> | undefined>,
  *   lang: string, answer?: string }} input
  */
-export function composeReading({ facts, slices, described, lang, answer = "" }) {
+export function composeReading({
+  facts,
+  slices,
+  described,
+  lang,
+  answer = "",
+}) {
   const t = T[lang] ?? T.en;
   const people = facts.people.slice(0, 8);
 
   const topics = [];
   for (const slice of slices) {
     const d = described[slice.id];
-    const title = d?.topic ?? (slice.keywords.length ? slice.keywords.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(", ") : null);
+    const fallback = slice.keywords[0] ?? null;
+    const title =
+      d?.topic ??
+      (fallback && fallback.charAt(0).toUpperCase() + fallback.slice(1));
     if (!title) continue;
     const key = title.toLowerCase();
     if (topics.some((x) => x.title.toLowerCase() === key)) continue;
     topics.push({
+      raw: d?.raw ?? fallback,
       title,
-      description: d?.about ?? fill(t.topicFallback, { n: slice.lines.length, date: dateLabel(slice.day, lang) }),
+      description:
+        d?.about ??
+        fill(t.topicFallback, {
+          n: slice.lines.length,
+          date: dateLabel(slice.day, lang),
+        }),
     });
   }
 
   const tones = slices.map((s) => described[s.id]?.tone);
   const tone = dominantTone(tones) ?? toneFromFacts(facts);
 
-  const summaryTopics = topics.slice(0, 3).map((x) => x.title);
+  const summaryTopics = topics.slice(0, 3).map((x) => x.raw);
   const summary = summaryTopics.length
     ? fill(people.length === 2 ? t.summary2 : t.summaryGroup, {
         p: people[0]?.alias,
@@ -276,7 +419,13 @@ export function composeReading({ facts, slices, described, lang, answer = "" }) 
     const n = described[slice.id]?.moment;
     const line = slice.lines.find((l) => l.n === n) ?? telling(slice);
     if (!line || slice.kind === "recent") continue;
-    highlights.push(fill(t.highlight, { date: dateLabel(slice.day, lang), p: line.a, quote: line.x }));
+    highlights.push(
+      fill(t.highlight, {
+        date: dateLabel(slice.day, lang),
+        p: line.a,
+        quote: line.x,
+      }),
+    );
     if (highlights.length === 3) break;
   }
 
@@ -291,7 +440,9 @@ export function composeReading({ facts, slices, described, lang, answer = "" }) 
     answer,
     summary,
     vibe: t.vibe[tone][hash(summary) % t.vibe[tone].length],
-    topics: topics.slice(0, 5),
+    topics: topics
+      .slice(0, 5)
+      .map(({ title, description }) => ({ title, description })),
     people: people.map((p) => ({
       name: p.alias,
       role: t.role[roleOf.get(p.alias)],
@@ -304,8 +455,13 @@ export function composeReading({ facts, slices, described, lang, answer = "" }) 
 
 /** Facts for a question, in words, as the answer may use them. */
 export function factsFor(preset, facts, slices, lang) {
-  const dyn = dynamics(facts, { heated: slices.find((s) => s.kind === "heated") }, lang);
-  const by = (groups) => dyn.filter((x) => groups.includes(x.group)).map((x) => x.description);
+  const dyn = dynamics(
+    facts,
+    { heated: slices.find((s) => s.kind === "heated") },
+    lang,
+  );
+  const by = (groups) =>
+    dyn.filter((x) => groups.includes(x.group)).map((x) => x.description);
   const pick = {
     into: ["reply", "starts", "warm", "shift", "trend"],
     arguments: ["heated", "length", "balance", "starts"],
@@ -320,25 +476,49 @@ export function factsFor(preset, facts, slices, lang) {
 
 /** The slice a question is best answered from. */
 export function sliceFor(preset, slices, question = "") {
-  const kind = { into: "warm", arguments: "heated", worried: "heated", gift: "warm", effort: "recent", better: "heated" }[preset];
+  const kind = {
+    into: "warm",
+    arguments: "heated",
+    worried: "heated",
+    gift: "warm",
+    effort: "recent",
+    better: "heated",
+  }[preset];
   const byKind = slices.find((s) => s.kind === kind);
   if (byKind) return byKind;
-  const words = new Set(String(question).toLowerCase().match(/\p{L}{4,}/gu) ?? []);
+  const words = new Set(
+    String(question)
+      .toLowerCase()
+      .match(/\p{L}{4,}/gu) ?? [],
+  );
   let best = null;
   for (const s of slices) {
-    const hits = s.lines.reduce((n, l) => n + (l.x.toLowerCase().match(/\p{L}{4,}/gu) ?? []).filter((w) => words.has(w)).length, 0);
+    const hits = s.lines.reduce(
+      (n, l) =>
+        n +
+        (l.x.toLowerCase().match(/\p{L}{4,}/gu) ?? []).filter((w) =>
+          words.has(w),
+        ).length,
+      0,
+    );
     if (hits && (!best || hits > best.hits)) best = { s, hits };
   }
   return best?.s ?? slices.find((s) => s.kind === "recent") ?? slices[0];
 }
 
-/** The answer when the model's didn't pass: facts in words, said plainly. */
-export function templateAnswer(preset, facts, topics, lang) {
+/**
+ * The answer: what the question is about, the counted facts that bear on
+ * it, and the model's note on the excerpt if it passed; otherwise a line
+ * saying where this answer comes from.
+ */
+export function composeAnswer(preset, facts, topics, note, lang) {
   const a = (T[lang] ?? T.en).answer;
-  const intro = a.intro[preset] ?? a.intro.custom;
+  const intro = note
+    ? (a.intro[preset] ?? a.intro.customNote)
+    : (a.intro[preset] ?? a.intro.custom);
   const body =
     preset === "gift" && topics.length
       ? [fill(a.giftHint, { topics: listOf(topics.slice(0, 3), lang) })]
       : facts;
-  return [intro, ...body, a.outro].join(" ");
+  return [intro, ...body, note ?? a.outro].join(" ");
 }

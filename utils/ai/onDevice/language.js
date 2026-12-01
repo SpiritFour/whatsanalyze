@@ -60,7 +60,9 @@ export function languageVotes(text) {
  * @returns {string | null}
  */
 export function detectLanguage(text, minVotes = 2) {
-  const ranked = Object.entries(languageVotes(text)).sort((a, b) => b[1] - a[1]);
+  const ranked = Object.entries(languageVotes(text)).sort(
+    (a, b) => b[1] - a[1],
+  );
   const [best, second] = ranked;
   if (best[1] < minVotes || second[1] === best[1]) return null;
   return best[0];

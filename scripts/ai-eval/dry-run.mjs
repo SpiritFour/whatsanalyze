@@ -7,7 +7,7 @@
  * usage: node scripts/ai-eval/dry-run.mjs <chat.txt|.zip> [lang] [preset]
  */
 import { readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { esbuild, tildePlugin } from "./server.mjs";
 
@@ -45,9 +45,13 @@ const out = await mod.readChat({
   ask: preset ? { preset, question: `(${preset})` } : undefined,
   complete: async () => "{}",
 });
-console.log(`${messages.length} messages, ${out.slices.length} slices, ${Date.now() - t0} ms`);
+console.log(
+  `${messages.length} messages, ${out.slices.length} slices, ${Date.now() - t0} ms`,
+);
 for (const s of out.slices) {
-  console.log(`\n[${s.kind}] ${new Date(s.day).toISOString().slice(0, 10)} · ${s.lines.length} msgs · keywords ${s.keywords.join(", ")} · conversation ${s.conversation.messages} msgs`);
+  console.log(
+    `\n[${s.kind}] ${new Date(s.day).toISOString().slice(0, 10)} · ${s.lines.length} msgs · keywords ${s.keywords.join(", ")} · conversation ${s.conversation.messages} msgs`,
+  );
   console.log(mod.sliceText(s).slice(0, 400));
 }
 console.log(`\n${JSON.stringify(out.insights, null, 1)}`);

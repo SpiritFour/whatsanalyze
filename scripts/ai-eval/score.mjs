@@ -19,7 +19,9 @@ import { indexCorpus, scoreReading } from "./rubric.js";
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
 const out = outIdx >= 0 ? args[outIdx + 1] : DEFAULTS.out;
-const runs = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--out");
+const runs = args.filter(
+  (a, i) => !a.startsWith("--") && args[i - 1] !== "--out",
+);
 if (!runs.length) {
   console.error("usage: node scripts/ai-eval/score.mjs <run> [<run> ...]");
   process.exit(1);
@@ -36,7 +38,9 @@ const corpusOf = (chat) => {
     const file = join(out, "corpus", `${chat}.json`);
     corpora.set(
       chat,
-      existsSync(file) ? indexCorpus(JSON.parse(readFileSync(file, "utf8"))) : null,
+      existsSync(file)
+        ? indexCorpus(JSON.parse(readFileSync(file, "utf8")))
+        : null,
     );
   }
   return corpora.get(chat);
@@ -79,7 +83,8 @@ const scored = results.map((r) => {
   return { ...r, score, judge: judged[`${r.queue}/${r.id}`] };
 });
 
-const sorted = (xs) => xs.filter((x) => typeof x === "number").sort((a, b) => a - b);
+const sorted = (xs) =>
+  xs.filter((x) => typeof x === "number").sort((a, b) => a - b);
 const median = (xs) => {
   const s = sorted(xs);
   if (!s.length) return null;
@@ -88,7 +93,9 @@ const median = (xs) => {
 };
 const p90 = (xs) => {
   const s = sorted(xs);
-  return s.length ? s[Math.min(s.length - 1, Math.ceil(s.length * 0.9) - 1)] : null;
+  return s.length
+    ? s[Math.min(s.length - 1, Math.ceil(s.length * 0.9) - 1)]
+    : null;
 };
 const avg = (xs) => {
   const s = xs.filter((x) => typeof x === "number");

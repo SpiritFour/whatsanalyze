@@ -9,7 +9,14 @@
  */
 
 /** The tones a slice can be classified as: the model picks one, by key. */
-export const TONES = ["warm", "playful", "practical", "supportive", "tense", "sad"];
+export const TONES = [
+  "warm",
+  "playful",
+  "practical",
+  "supportive",
+  "tense",
+  "sad",
+];
 
 export const T = {
   en: {
@@ -76,7 +83,8 @@ export const T = {
       busier:
         "The chat is busier than ever: about {recent} messages a week in the last three months, {avg} on average.",
       silenceTitle: "The longest silence",
-      silence: "{days} days without a message (from {date}), until {p} wrote again.",
+      silence:
+        "{days} days without a message (from {date}), until {p} wrote again.",
       nightTitle: "Night owls",
       night: "{pct}% of the messages are sent between 11 pm and 4 am.",
       heatedTitle: "When it gets heated",
@@ -86,7 +94,8 @@ export const T = {
       warmTitle: "Affection",
       warm: "{p} shows the most affection: hearts or sweet words in {pct}% of their messages.",
     },
-    summary2: "{p} and {q} talk most about {topics}. The tone is mostly {tone}.",
+    summary2:
+      "{p} and {q} talk most about {topics}. The tone is mostly {tone}.",
     summaryGroup:
       "This group of {n} talks most about {topics}. The tone is mostly {tone}.",
     topicFallback: "{n} messages about it on {date}.",
@@ -100,10 +109,12 @@ export const T = {
         gift: "The chat gives a few hints:",
         effort: "By the numbers:",
         better: "What the chat shows about how you talk:",
+        customNote: "Here is what the chat shows:",
         custom:
           "The on-device AI couldn't answer this reliably, so here is what the numbers say:",
       },
-      giftHint: "They talk most about {topics}; a gift around that is a safe start.",
+      giftHint:
+        "They talk most about {topics}; a gift around that is a safe start.",
       outro:
         "This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
     },
@@ -178,13 +189,16 @@ export const T = {
       nightTitle: "Nachteulen",
       night: "{pct} % der Nachrichten werden zwischen 23 und 4 Uhr geschickt.",
       heatedTitle: "Wenn es hitzig wird",
-      heated: "Der hitzigste Austausch war am {date}: {n} Nachrichten in {dur}.",
+      heated:
+        "Der hitzigste Austausch war am {date}: {n} Nachrichten in {dur}.",
       laughTitle: "Gemeinsam lachen",
-      laugh: "{pct} % der Nachrichten lachen (haha, 😂), die meisten davon von {p}.",
+      laugh:
+        "{pct} % der Nachrichten lachen (haha, 😂), die meisten davon von {p}.",
       warmTitle: "Zuneigung",
       warm: "{p} zeigt die meiste Zuneigung: Herzen oder liebe Worte in {pct} % der Nachrichten.",
     },
-    summary2: "{p} und {q} reden am meisten über {topics}. Der Ton ist meist {tone}.",
+    summary2:
+      "{p} und {q} reden am meisten über {topics}. Der Ton ist meist {tone}.",
     summaryGroup:
       "Diese Gruppe aus {n} Leuten redet am meisten über {topics}. Der Ton ist meist {tone}.",
     topicFallback: "{n} Nachrichten dazu am {date}.",
@@ -202,6 +216,7 @@ export const T = {
         gift: "Der Chat gibt ein paar Hinweise:",
         effort: "In Zahlen:",
         better: "Das zeigt der Chat darüber, wie ihr miteinander redet:",
+        customNote: "Das zeigt der Chat:",
         custom:
           "Die KI auf deinem Gerät konnte das nicht verlässlich beantworten. Das sagen die Zahlen:",
       },
@@ -281,13 +296,15 @@ export const T = {
       nightTitle: "Búhos nocturnos",
       night: "El {pct} % de los mensajes se envía entre las 23 y las 4 h.",
       heatedTitle: "Cuando se calienta",
-      heated: "El intercambio más intenso fue el {date}: {n} mensajes en {dur}.",
+      heated:
+        "El intercambio más intenso fue el {date}: {n} mensajes en {dur}.",
       laughTitle: "Reír juntos",
       laugh: "El {pct} % de los mensajes ríe (jaja, 😂), la mayoría de {p}.",
       warmTitle: "Cariño",
       warm: "{p} muestra más cariño: corazones o palabras dulces en el {pct} % de sus mensajes.",
     },
-    summary2: "{p} y {q} hablan sobre todo de {topics}. El tono es mayormente {tone}.",
+    summary2:
+      "{p} y {q} hablan sobre todo de {topics}. El tono es mayormente {tone}.",
     summaryGroup:
       "Este grupo de {n} habla sobre todo de {topics}. El tono es mayormente {tone}.",
     topicFallback: "{n} mensajes sobre esto el {date}.",
@@ -296,11 +313,13 @@ export const T = {
     answer: {
       intro: {
         into: "Por cómo os escribís, esto es lo que destaca:",
-        arguments: "Quién argumenta mejor no se puede contar, cómo discutís sí:",
+        arguments:
+          "Quién argumenta mejor no se puede contar, cómo discutís sí:",
         worried: "Esto es lo que muestra el propio chat:",
         gift: "El chat da algunas pistas:",
         effort: "En números:",
         better: "Esto muestra el chat sobre cómo habláis:",
+        customNote: "Esto es lo que muestra el chat:",
         custom:
           "La IA de tu dispositivo no pudo responder a esto con fiabilidad; esto dicen los números:",
       },
@@ -380,18 +399,23 @@ export const T = {
       nightTitle: "Oiseaux de nuit",
       night: "{pct} % des messages sont envoyés entre 23 h et 4 h.",
       heatedTitle: "Quand ça chauffe",
-      heated: "L'échange le plus vif a eu lieu le {date} : {n} messages en {dur}.",
+      heated:
+        "L'échange le plus vif a eu lieu le {date} : {n} messages en {dur}.",
       laughTitle: "Rire ensemble",
       laugh: "{pct} % des messages rient (haha, 😂), surtout ceux de {p}.",
       warmTitle: "Tendresse",
       warm: "{p} montre le plus de tendresse : des cœurs ou des mots doux dans {pct} % de ses messages.",
     },
-    summary2: "{p} et {q} parlent surtout de {topics}. Le ton est surtout {tone}.",
+    summary2:
+      "{p} et {q} parlent surtout de {topics}. Le ton est surtout {tone}.",
     summaryGroup:
       "Ce groupe de {n} parle surtout de {topics}. Le ton est surtout {tone}.",
     topicFallback: "{n} messages à ce sujet le {date}.",
     highlight: "{date}, {p} : « {quote} »",
-    unit: { min: ["une minute", "{n} minutes"], h: ["une heure", "{n} heures"] },
+    unit: {
+      min: ["une minute", "{n} minutes"],
+      h: ["une heure", "{n} heures"],
+    },
     answer: {
       intro: {
         into: "Vu votre façon de vous écrire, voici ce qui ressort :",
@@ -401,6 +425,7 @@ export const T = {
         gift: "La conversation donne quelques indices :",
         effort: "En chiffres :",
         better: "Ce que la conversation montre de votre façon de communiquer :",
+        customNote: "Voici ce que montre la conversation :",
         custom:
           "L'IA de votre appareil n'a pas pu répondre de façon fiable ; voici ce que disent les chiffres :",
       },
@@ -454,7 +479,8 @@ export const T = {
     dyn: {
       startsTitle: "Quem escreve primeiro",
       starts2: "{p} começa {pct}% das conversas, {q} {rest}%.",
-      startsEven: "Começar as conversas é quase dividido: {p} {pct}%, {q} {rest}%.",
+      startsEven:
+        "Começar as conversas é quase dividido: {p} {pct}%, {q} {rest}%.",
       startsGroup: "{p} começa mais conversas do que ninguém ({pct}%).",
       replyTitle: "Velocidade de resposta",
       reply2: "{p} costuma responder em {t1}, {q} em {t2}.",
@@ -485,7 +511,8 @@ export const T = {
       warmTitle: "Carinho",
       warm: "{p} mostra mais carinho: corações ou palavras doces em {pct}% das mensagens.",
     },
-    summary2: "{p} e {q} falam sobretudo de {topics}. O tom é sobretudo {tone}.",
+    summary2:
+      "{p} e {q} falam sobretudo de {topics}. O tom é sobretudo {tone}.",
     summaryGroup:
       "Este grupo de {n} fala sobretudo de {topics}. O tom é sobretudo {tone}.",
     topicFallback: "{n} mensagens sobre isto em {date}.",
@@ -494,15 +521,18 @@ export const T = {
     answer: {
       intro: {
         into: "Pela forma como escrevem um ao outro, isto destaca-se:",
-        arguments: "Quem argumenta melhor não se conta, mas a forma como discutem sim:",
+        arguments:
+          "Quem argumenta melhor não se conta, mas a forma como discutem sim:",
         worried: "Isto é o que a própria conversa mostra:",
         gift: "A conversa dá algumas pistas:",
         effort: "Em números:",
         better: "O que a conversa mostra sobre a forma como falam:",
+        customNote: "Isto é o que a conversa mostra:",
         custom:
           "A IA do teu dispositivo não conseguiu responder a isto com segurança; isto é o que dizem os números:",
       },
-      giftHint: "Falam sobretudo de {topics}; um presente nessa linha é um bom começo.",
+      giftHint:
+        "Falam sobretudo de {topics}; um presente nessa linha é um bom começo.",
       outro:
         "Isto vem de contar toda a conversa e ler alguns excertos no teu dispositivo; a análise na nuvem lê muito mais.",
     },
@@ -572,17 +602,20 @@ export const T = {
       busier:
         "La chat è più attiva che mai: circa {recent} messaggi a settimana negli ultimi tre mesi, {avg} in media.",
       silenceTitle: "Il silenzio più lungo",
-      silence: "{days} giorni senza messaggi (dal {date}), finché {p} non ha riscritto.",
+      silence:
+        "{days} giorni senza messaggi (dal {date}), finché {p} non ha riscritto.",
       nightTitle: "Nottambuli",
       night: "Il {pct}% dei messaggi viene mandato tra le 23 e le 4.",
       heatedTitle: "Quando si scalda",
       heated: "Lo scambio più acceso è stato il {date}: {n} messaggi in {dur}.",
       laughTitle: "Ridere insieme",
-      laugh: "Il {pct}% dei messaggi ride (haha, 😂), soprattutto quelli di {p}.",
+      laugh:
+        "Il {pct}% dei messaggi ride (haha, 😂), soprattutto quelli di {p}.",
       warmTitle: "Affetto",
       warm: "{p} mostra più affetto: cuori o parole dolci nel {pct}% dei suoi messaggi.",
     },
-    summary2: "{p} e {q} parlano soprattutto di {topics}. Il tono è per lo più {tone}.",
+    summary2:
+      "{p} e {q} parlano soprattutto di {topics}. Il tono è per lo più {tone}.",
     summaryGroup:
       "Questo gruppo di {n} parla soprattutto di {topics}. Il tono è per lo più {tone}.",
     topicFallback: "{n} messaggi su questo il {date}.",
@@ -596,6 +629,7 @@ export const T = {
         gift: "La chat dà qualche indizio:",
         effort: "In numeri:",
         better: "Cosa mostra la chat su come comunicate:",
+        customNote: "Ecco cosa mostra la chat:",
         custom:
           "L'IA del tuo dispositivo non ha potuto rispondere in modo affidabile; ecco cosa dicono i numeri:",
       },
@@ -610,5 +644,7 @@ export const T = {
 /** Fill {placeholders}; a missing value leaves its placeholder for tests to catch. */
 export const fill = (template, values) =>
   template.replace(/\{(\w+)\}/g, (match, key) =>
-    values[key] === undefined || values[key] === null ? match : String(values[key]),
+    values[key] === undefined || values[key] === null
+      ? match
+      : String(values[key]),
   );

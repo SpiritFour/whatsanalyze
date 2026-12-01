@@ -23,8 +23,9 @@ const QUOTED = /["“”„«»]([^"“”„«»\n]{3,240})["“”«»]/g;
 
 /** Topics that fit every chat, in the six languages: no topic at all. */
 const EMPTY_TOPICS = new Set(
-  "chat conversation conversations talk talking messages message everyday life daily life various topics small talk unterhaltung gespräch gespräche nachrichten alltag smalltalk verschiedenes conversación charla mensajes vida diaria conversation discussion messages quotidien conversa mensagens dia a dia conversazione chiacchiere messaggi quotidianità"
-    .split(" "),
+  "chat conversation conversations talk talking messages message everyday life daily life various topics small talk unterhaltung gespräch gespräche nachrichten alltag smalltalk verschiedenes conversación charla mensajes vida diaria conversation discussion messages quotidien conversa mensagens dia a dia conversazione chiacchiere messaggi quotidianità".split(
+    " ",
+  ),
 );
 
 /**
@@ -35,7 +36,10 @@ const EMPTY_TOPICS = new Set(
  *   minWords?: number, maxWords?: number }} context
  *   `source`: everything the model was shown; what the text may draw on.
  */
-export function proseIssues(text, { lang, source, aliases, minWords = 1, maxWords = 40 }) {
+export function proseIssues(
+  text,
+  { lang, source, aliases, minWords = 1, maxWords = 40 },
+) {
   const issues = [];
   const s = String(text ?? "").trim();
   const words = s.split(/\s+/).filter(Boolean).length;
@@ -50,13 +54,17 @@ export function proseIssues(text, { lang, source, aliases, minWords = 1, maxWord
   }
   const haystack = ` ${norm(source)} `;
   for (const m of s.matchAll(QUOTED)) {
-    if (!haystack.includes(` ${norm(m[1])} `) && !haystack.includes(norm(m[1]))) {
+    if (
+      !haystack.includes(` ${norm(m[1])} `) &&
+      !haystack.includes(norm(m[1]))
+    ) {
       issues.push("quote_not_in_source");
     }
   }
   for (const word of s.match(/\p{Lu}\p{Ll}+/gu) ?? []) {
     const w = word.toLowerCase();
-    if (FIRST_NAMES.has(w) && !haystack.includes(` ${w} `)) issues.push("invented_name");
+    if (FIRST_NAMES.has(w) && !haystack.includes(` ${w} `))
+      issues.push("invented_name");
   }
   // Numbers come from code: one the source doesn't have was made up.
   for (const n of s.replace(PLACEHOLDER, "").match(/\d+(?:[.,:]\d+)*/g) ?? []) {
@@ -76,24 +84,52 @@ export function proseIssues(text, { lang, source, aliases, minWords = 1, maxWord
  */
 export function checkSlice(answer, slice, lang) {
   const issues = [];
-  if (!answer) return { topic: null, about: null, tone: null, moment: null, issues: ["unparsed"] };
+  if (!answer) {
+    return {
+      topic: null,
+      raw: null,
+      about: null,
+      tone: null,
+      moment: null,
+      issues: ["unparsed"],
+    };
+  }
   const source = slice.lines.map((l) => `${l.a}: ${l.x}`).join("\n");
   const aliases = [...new Set(slice.lines.map((l) => l.a))];
 
-  let topic = typeof answer.topic === "string" ? answer.topic.trim().replace(/[.!]+$/, "") : "";
-  const topicIssues = proseIssues(topic, { lang, source, aliases, maxWords: 5 });
+  let topic =
+    typeof answer.topic === "string"
+      ? answer.topic.trim().replace(/[.!]+$/, "")
+      : "";
+  const topicIssues = proseIssues(topic, {
+    lang,
+    source,
+    aliases,
+    maxWords: 5,
+  });
   if (/Person [A-Z]/.test(topic)) topicIssues.push("person_as_topic");
   if (EMPTY_TOPICS.has(norm(topic))) topicIssues.push("empty_topic");
   if (topic.length > 48) topicIssues.push("too_long");
   if (topicIssues.length) {
     issues.push(...topicIssues.map((i) => `topic:${i}`));
     topic = null;
-  } else {
-    topic = topic.charAt(0).toUpperCase() + topic.slice(1);
   }
+  // As written for running text ("travel plans"); capitalized as a title.
+  const raw = topic;
+  if (topic) topic = topic.charAt(0).toUpperCase() + topic.slice(1);
 
   let about = typeof answer.about === "string" ? answer.about.trim() : "";
-  const aboutIssues = proseIssues(about, { lang, source, aliases, minWords: 4, maxWords: 30 });
+  const aboutIssues = proseIssues(about, {
+    lang,
+    source,
+    aliases,
+    minWords: 4,
+    maxWords: 28,
+  });
+  // Who did what is where a small model goes wrong: the sentence says what
+  // happens, and the highlight (quoted, with its author) says who.
+  if (/\b(?:Person|Persona|Personne|Pessoa)\s+[A-Z]{1,2}\b/.test(about))
+    aboutIssues.push("names_person");
   if (aboutIssues.length) {
     issues.push(...aboutIssues.map((i) => `about:${i}`));
     about = null;
@@ -107,24 +143,34 @@ export function checkSlice(answer, slice, lang) {
   let moment = Number.isInteger(answer.moment) ? answer.moment : null;
   const line = slice.lines.find((l) => l.n === moment);
   // A highlight has to say something: "ok" or one emoji is no moment.
-  if (!line || line.x.replace(/\p{Extended_Pictographic}/gu, "").trim().split(/\s+/).length < 3) {
+  if (
+    !line ||
+    line.x
+      .replace(/\p{Extended_Pictographic}/gu, "")
+      .trim()
+      .split(/\s+/).length < 3
+  ) {
     issues.push("moment:invalid");
     moment = null;
   }
-  return { topic, about, tone, moment, issues };
+  return { topic, raw, about, tone, moment, issues };
 }
 
 /**
- * The answer to the reader's question, or null with the reasons.
+ * The model's note on the reader's question, or null with the reasons.
  *
  * @param {Record<string, unknown> | null} parsed
  * @param {{ lang: string, source: string, aliases: string[] }} context
  */
-export function checkAnswer(parsed, context) {
-  const text = typeof parsed?.answer === "string" ? parsed.answer.trim() : "";
-  const issues = proseIssues(text, { ...context, minWords: 15, maxWords: 140 });
-  const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => s.length > 2).length;
-  if (sentences < 2 || sentences > 7) issues.push("sentences");
-  if (/\bas an ai\b|\blanguage model\b|\bals ki\b/i.test(text)) issues.push("meta");
-  return { answer: issues.length ? null : text, issues: [...new Set(issues)] };
+export function checkNote(parsed, context) {
+  const text = typeof parsed?.note === "string" ? parsed.note.trim() : "";
+  const issues = proseIssues(text, { ...context, minWords: 6, maxWords: 55 });
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .filter((s) => s.length > 2).length;
+  if (sentences > 2) issues.push("sentences");
+  if (/\d/.test(text.replace(/\bPerson [A-Z]+\b/g, ""))) issues.push("number");
+  if (/\bas an ai\b|\blanguage model\b|\bals ki\b/i.test(text))
+    issues.push("meta");
+  return { note: issues.length ? null : text, issues: [...new Set(issues)] };
 }

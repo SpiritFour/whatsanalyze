@@ -40,7 +40,7 @@ export function describeSlice(slice, lang) {
     system: [
       "You read one short excerpt of a WhatsApp chat and fill in four fields about it. Answer only with JSON.",
       `"topic": what they talk about, 1 to 4 words in ${language}: a subject, plan or event from the excerpt. Never a person.`,
-      `"about": one sentence in ${language}, at most 20 words, on what happens in the excerpt.`,
+      `"about": one short sentence in ${language}, at most 15 words, on what happens in the excerpt. Say what happens, not who does it: no names or placeholders.`,
       `"tone": the overall tone, exactly one of: ${TONES.join(", ")}.`,
       '"moment": the number of the single most memorable message: funny, touching or telling.',
       `Refer to people only as ${people.join(", ")}, exactly as written. Use only what is in the excerpt: no names, dates or numbers it doesn't contain.`,
@@ -62,7 +62,10 @@ export function describeSlice(slice, lang) {
 }
 
 /**
- * The reader's question → { answer }.
+ * The reader's question → { note }: one or two sentences on what the
+ * excerpt adds. The verdict itself is the counted facts (compose.js); a
+ * 2B model asked to weigh them wrote "Person A only replied twice" about
+ * a chat where they started most conversations.
  *
  * @param {{ question: string, me?: string, lang: string, facts: string[],
  *   topics: string[], slice?: ReturnType<import("./slices.js").pickSlices>[number] }} input
@@ -72,24 +75,26 @@ export function answerQuestion({ question, me, lang, facts, topics, slice }) {
   return {
     name: "answer",
     system: [
-      "You answer one question about a WhatsApp chat for someone who took part in it. Answer only with JSON.",
-      `"answer": 3 to 4 sentences in ${language}: direct, honest and kind. Base it only on the facts and the excerpt given. Don't add numbers, dates or names that aren't there. If they don't settle the question, say so.`,
+      "You help answer one question about a WhatsApp chat for someone who took part in it. The counted facts are already given to the reader. Answer only with JSON.",
+      `"note": 1 or 2 sentences in ${language} on what the excerpt shows that bears on the question: something said or done in it. Kind and honest. No numbers, no dates, and nothing that isn't in the excerpt.`,
       'Refer to people only by their placeholder ("Person A", "Person B", ...), exactly as written.',
-      ...(me ? [`The reader is ${me}. Address them as "you" in ${language}.`] : []),
+      ...(me
+        ? [`The reader is ${me}. Address them as "you" in ${language}.`]
+        : []),
     ].join("\n"),
     prompt: [
       `Question: ${question}`,
-      `Facts counted over the whole chat:\n${facts.map((f) => `- ${f}`).join("\n")}`,
+      `Facts the reader already gets:\n${facts.map((f) => `- ${f}`).join("\n")}`,
       ...(topics.length ? [`What they talk about: ${topics.join("; ")}`] : []),
       ...(slice ? [`Excerpt:\n${sliceText(slice)}`] : []),
     ].join("\n\n"),
     schema: {
       type: "object",
-      properties: { answer: { type: "string" } },
-      required: ["answer"],
+      properties: { note: { type: "string" } },
+      required: ["note"],
     },
-    maxTokens: 260,
-    temperature: 0.4,
+    maxTokens: 120,
+    temperature: 0.3,
   };
 }
 
@@ -109,7 +114,9 @@ export function parseAnswer(raw) {
   if (start < 0 || end <= start) return null;
   try {
     const value = JSON.parse(text.slice(start, end + 1));
-    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+    return value && typeof value === "object" && !Array.isArray(value)
+      ? value
+      : null;
   } catch {
     return null;
   }

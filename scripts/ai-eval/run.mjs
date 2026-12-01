@@ -27,7 +27,10 @@ const arg = (name, fallback) => {
 };
 const flag = (name) => process.argv.includes(`--${name}`);
 
-const name = arg("name", `run-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}`);
+const name = arg(
+  "name",
+  `run-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}`,
+);
 const models = arg("models", "desktop").split(",");
 const presets = arg("presets", "none").split(",");
 const lang = arg("lang", "auto");
@@ -40,7 +43,9 @@ const port = Number(arg("port", DEFAULTS.port));
 const commit = (() => {
   try {
     const sha = execSync("git rev-parse --short HEAD").toString().trim();
-    const dirty = execSync("git status --porcelain -- utils functions/src scripts/ai-eval")
+    const dirty = execSync(
+      "git status --porcelain -- utils functions/src scripts/ai-eval",
+    )
       .toString()
       .trim();
     return dirty ? `${sha}+dirty` : sha;
@@ -87,7 +92,10 @@ const context = await chromium.launchPersistentContext(profile, {
   channel: "chrome",
   headless: !flag("headed"),
   viewport: { width: 900, height: 900 },
-  args: ["--disable-renderer-backgrounding", "--disable-background-timer-throttling"],
+  args: [
+    "--disable-renderer-backgrounding",
+    "--disable-background-timer-throttling",
+  ],
 });
 
 let page;
@@ -99,7 +107,8 @@ const open = async () => {
     open();
   });
   page.on("console", (msg) => {
-    if (msg.type() === "error") console.log(`  [console] ${msg.text().slice(0, 300)}`);
+    if (msg.type() === "error")
+      console.log(`  [console] ${msg.text().slice(0, 300)}`);
   });
   await page.goto(`${base}/?queue=${encodeURIComponent(name)}`);
 };

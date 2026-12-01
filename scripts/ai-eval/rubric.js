@@ -95,7 +95,9 @@ const QUOTE = /["“”„«»]([^"“”„«»\n]{4,240})["“”«»]/g;
 export const quotesIn = (text) =>
   [...String(text).matchAll(QUOTE)]
     .map((m) => m[1].trim())
-    .filter((q) => normalize(q).split(" ").length >= 2 || normalize(q).length >= 8);
+    .filter(
+      (q) => normalize(q).split(" ").length >= 2 || normalize(q).length >= 8,
+    );
 
 /** Is a quote really in the chat (case, punctuation and emoji aside)? */
 export function isGroundedQuote(quote, index) {
@@ -116,23 +118,78 @@ export function inventedNames(text, index) {
 
 /** Placeholders the chat doesn't have ("Person F" in a chat of two). */
 export function unknownAliases(text, index) {
-  return [...String(text).matchAll(/\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g)]
+  return [
+    ...String(text).matchAll(
+      /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g,
+    ),
+  ]
     .map((m) => `Person ${m[1]}`)
     .filter((alias) => !index.aliases.has(alias));
 }
 
 const MONTHS = {
-  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7,
-  august: 8, september: 9, october: 10, november: 11, december: 12,
-  januar: 1, februar: 2, märz: 3, mai: 5, juni: 6, juli: 7, oktober: 10,
-  dezember: 12, enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5,
-  junio: 6, julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11,
-  diciembre: 12, janvier: 1, février: 2, mars: 3, avril: 4, juin: 6,
-  juillet: 7, août: 8, septembre: 9, octobre: 10, novembre: 11,
-  décembre: 12, gennaio: 1, febbraio: 2, aprile: 4, maggio: 5, giugno: 6,
-  luglio: 7, settembre: 9, ottobre: 10, dicembre: 12, janeiro: 1,
-  fevereiro: 2, março: 3, maio: 5, junho: 6, julho: 7, setembro: 9,
-  outubro: 10, novembro: 11, dezembro: 12,
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12,
+  januar: 1,
+  februar: 2,
+  märz: 3,
+  mai: 5,
+  juni: 6,
+  juli: 7,
+  oktober: 10,
+  dezember: 12,
+  enero: 1,
+  febrero: 2,
+  marzo: 3,
+  abril: 4,
+  mayo: 5,
+  junio: 6,
+  julio: 7,
+  agosto: 8,
+  septiembre: 9,
+  octubre: 10,
+  noviembre: 11,
+  diciembre: 12,
+  janvier: 1,
+  février: 2,
+  mars: 3,
+  avril: 4,
+  juin: 6,
+  juillet: 7,
+  août: 8,
+  septembre: 9,
+  octobre: 10,
+  novembre: 11,
+  décembre: 12,
+  gennaio: 1,
+  febbraio: 2,
+  aprile: 4,
+  maggio: 5,
+  giugno: 6,
+  luglio: 7,
+  settembre: 9,
+  ottobre: 10,
+  dicembre: 12,
+  janeiro: 1,
+  fevereiro: 2,
+  março: 3,
+  maio: 5,
+  junho: 6,
+  julho: 7,
+  setembro: 9,
+  outubro: 10,
+  novembro: 11,
+  dezembro: 12,
 };
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -165,14 +222,34 @@ export function wrongDates(text, index) {
 
 /** Phrases that fit any chat: a reading made of them says nothing. */
 const GENERIC = [
-  "strong bond", "deep connection", "close bond", "close relationship",
-  "communicate openly", "open communication", "mutual respect",
-  "support each other", "supportive of each other", "healthy relationship",
-  "share a lot", "share their thoughts", "various topics", "different topics",
-  "a variety of", "everyday life", "daily life", "keep each other updated",
-  "enge bindung", "starke bindung", "tiefe verbindung", "enge beziehung",
-  "offen kommunizieren", "offene kommunikation", "gegenseitigen respekt",
-  "unterstützen sich gegenseitig", "verschiedene themen", "alltag",
+  "strong bond",
+  "deep connection",
+  "close bond",
+  "close relationship",
+  "communicate openly",
+  "open communication",
+  "mutual respect",
+  "support each other",
+  "supportive of each other",
+  "healthy relationship",
+  "share a lot",
+  "share their thoughts",
+  "various topics",
+  "different topics",
+  "a variety of",
+  "everyday life",
+  "daily life",
+  "keep each other updated",
+  "enge bindung",
+  "starke bindung",
+  "tiefe verbindung",
+  "enge beziehung",
+  "offen kommunizieren",
+  "offene kommunikation",
+  "gegenseitigen respekt",
+  "unterstützen sich gegenseitig",
+  "verschiedene themen",
+  "alltag",
   "halten sich auf dem laufenden",
 ];
 
@@ -192,7 +269,12 @@ export function isSpecific(text, index) {
     .some((w) => isDistinctive(w, index));
 }
 
-const words = (text) => new Set(normalize(text).split(" ").filter((w) => w.length > 3));
+const words = (text) =>
+  new Set(
+    normalize(text)
+      .split(" ")
+      .filter((w) => w.length > 3),
+  );
 const overlap = (a, b) => {
   const A = words(a);
   const B = words(b);
@@ -236,31 +318,70 @@ export function scoreReading(insights, index, { lang, asked, participants }) {
   const all = readingTexts(insights);
   const joined = all.map((t) => t.text).join("\n");
   check(format, !!insights.summary?.trim(), "format: no summary");
-  check(format, sentences(insights.summary) <= 4 && (insights.summary ?? "").length <= 700, "format: summary too long");
-  const vibeWords = (insights.vibe ?? "").trim().split(/\s+/).filter(Boolean).length;
+  check(
+    format,
+    sentences(insights.summary) <= 4 && (insights.summary ?? "").length <= 700,
+    "format: summary too long",
+  );
+  const vibeWords = (insights.vibe ?? "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   check(format, vibeWords >= 1 && vibeWords <= 6, "format: vibe not 1-6 words");
-  check(format, (insights.topics?.length ?? 0) >= 2, "format: fewer than 2 topics");
-  check(format, (insights.dynamics?.length ?? 0) >= 2, "format: fewer than 2 dynamics");
-  check(format, (insights.highlights?.length ?? 0) >= 1, "format: no highlight");
+  check(
+    format,
+    (insights.topics?.length ?? 0) >= 2,
+    "format: fewer than 2 topics",
+  );
+  check(
+    format,
+    (insights.dynamics?.length ?? 0) >= 2,
+    "format: fewer than 2 dynamics",
+  );
+  check(
+    format,
+    (insights.highlights?.length ?? 0) >= 1,
+    "format: no highlight",
+  );
   const expectedPeople = Math.min(participants, 8);
   const people = insights.people ?? [];
-  check(format, people.length >= Math.min(expectedPeople, 2) && people.length <= 8, "format: people missing");
+  check(
+    format,
+    people.length >= Math.min(expectedPeople, 2) && people.length <= 8,
+    "format: people missing",
+  );
   check(
     format,
     new Set(people.map((p) => p.name)).size === people.length &&
       people.every((p) => index.aliases.has(p.name)),
     "format: people not named by their placeholders",
   );
-  check(format, !/<\/?think>|```|^\s*[{[]|"\w+"\s*:/m.test(joined), "format: leftover markup or JSON");
-  check(format, !/\[(phone|email|link|iban)\]/i.test(joined), "format: privacy blanks repeated");
+  check(
+    format,
+    !/<\/?think>|```|^\s*[{[]|"\w+"\s*:/m.test(joined),
+    "format: leftover markup or JSON",
+  );
+  check(
+    format,
+    !/\[(phone|email|link|iban)\]/i.test(joined),
+    "format: privacy blanks repeated",
+  );
   if (asked) {
-    check(format, sentences(insights.answer) >= 2, "format: question not answered");
+    check(
+      format,
+      sentences(insights.answer) >= 2,
+      "format: question not answered",
+    );
   }
 
   const grounding = [];
   for (const { field, text } of all) {
     for (const q of quotesIn(text)) {
-      check(grounding, isGroundedQuote(q, index), `grounding: quote not in chat (${field}): "${q.slice(0, 60)}"`);
+      check(
+        grounding,
+        isGroundedQuote(q, index),
+        `grounding: quote not in chat (${field}): "${q.slice(0, 60)}"`,
+      );
     }
     for (const name of inventedNames(text, index)) {
       check(grounding, false, `grounding: invented name (${field}): ${name}`);
@@ -269,7 +390,11 @@ export function scoreReading(insights, index, { lang, asked, participants }) {
       check(grounding, false, `grounding: no such person (${field}): ${alias}`);
     }
     for (const date of wrongDates(text, index)) {
-      check(grounding, false, `grounding: date not in chat (${field}): ${date}`);
+      check(
+        grounding,
+        false,
+        `grounding: date not in chat (${field}): ${date}`,
+      );
     }
   }
   // Grounding is about what was claimed: nothing wrong is a pass.
@@ -279,7 +404,11 @@ export function scoreReading(insights, index, { lang, asked, participants }) {
   for (const { field, text } of all) {
     if (field === "vibe") continue;
     const prose = text.replace(QUOTE, " ");
-    check(language, isInLanguage(prose, lang), `language: not ${lang} (${field}): ${prose.slice(0, 60)}`);
+    check(
+      language,
+      isInLanguage(prose, lang),
+      `language: not ${lang} (${field}): ${prose.slice(0, 60)}`,
+    );
   }
   if (!language.length) language.push(false);
 
@@ -310,7 +439,8 @@ export function scoreReading(insights, index, { lang, asked, participants }) {
   return {
     ...scores,
     quality:
-      (scores.format + scores.grounding + scores.language + scores.usefulness) / 4,
+      (scores.format + scores.grounding + scores.language + scores.usefulness) /
+      4,
     issues,
   };
 }

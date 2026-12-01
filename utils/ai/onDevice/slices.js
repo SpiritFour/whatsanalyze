@@ -21,19 +21,28 @@ export const SLICE_LIMITS = {
 };
 
 /** Why a slice was picked, in the order they are worth reading. */
-export const SLICE_KINDS = ["heated", "warm", "funny", "longest", "recent", "era"];
+export const SLICE_KINDS = [
+  "heated",
+  "warm",
+  "funny",
+  "longest",
+  "recent",
+  "era",
+];
 
 /** Words that say nothing about a subject, for a slice's keywords. */
 const COMMON = new Set(
-  `the and you that this with have for are was but not just what they there them then than your yours about would could should will can cant can't dont don't im i'm its it's yes yeah yea okay haha like know think good really also some when where want going gonna wanna been were here very much more time today tomorrow tonight now well still back only even make made need come came get got see ill one two first last sure thing things maybe actually i'll ive i've youre you're thats that's und ich nicht das die der ist du es zu mit auf ein eine einen einem sich auch wie aber noch mal schon wir sie hab habe bin bist was wenn dann doch ja jetzt nur oder mir dich dir mich gut heute morgen gerade weil kann einfach okay oki ganz dass sind war hast hat wird würde kannst muss echt wieder halt eben gleich bitte danke sehr viel mehr alles nichts immer nie hier dort los machen mach geht gehen kommt kommen haben schön glaube vielleicht los el los las que por con para una pero como más muy está estoy también eso esta este bien hoy ahora hay porque todo nada pues jaja les est je tu il elle nous vous pas une des du pour dans avec mais c'est ça oui très bien aussi suis mon ma tes ton qui sur gli che per con sono sei anche molto questo quello bene oggi adesso perché tutto noi lui lei della nel non um uma com para em do da dos das mas você eu também muito está estou isso aqui agora então tudo bem nós ele ela kkkk`.split(
+  `the and you that this with have for are was but not just what they there them then than your yours about would could should will can cant can't dont don't im i'm its it's yes yeah yea okay haha like know think good really also some when where want going gonna wanna been were here very much more time today tomorrow tonight now well still back only even make made need come came get got see ill one two first last sure thing things maybe actually wirklich eigentlich nochmal genau i'll ive i've youre you're thats that's und ich nicht das die der ist du es zu mit auf ein eine einen einem sich auch wie aber noch mal schon wir sie hab habe bin bist was wenn dann doch ja jetzt nur oder mir dich dir mich gut heute morgen gerade weil kann einfach okay oki ganz dass sind war hast hat wird würde kannst muss echt wieder halt eben gleich bitte danke sehr viel mehr alles nichts immer nie hier dort los machen mach geht gehen kommt kommen haben schön glaube vielleicht los el los las que por con para una pero como más muy está estoy también eso esta este bien hoy ahora hay porque todo nada pues jaja les est je tu il elle nous vous pas une des du pour dans avec mais c'est ça oui très bien aussi suis mon ma tes ton qui sur gli che per con sono sei anche molto questo quello bene oggi adesso perché tutto noi lui lei della nel non um uma com para em do da dos das mas você eu também muito está estou isso aqui agora então tudo bem nós ele ela kkkk`.split(
     /\s+/,
   ),
 );
 
 const tokens = (text) =>
-  (String(text).toLowerCase().match(/\p{L}[\p{L}'-]{3,}/gu) ?? []).filter(
-    (w) => !COMMON.has(w) && w !== "person",
-  );
+  (
+    String(text)
+      .toLowerCase()
+      .match(/\p{L}[\p{L}'-]{3,}/gu) ?? []
+  ).filter((w) => !COMMON.has(w) && w !== "person");
 
 /** How strongly a run of messages shows one kind, per message. */
 function density(messages, start, end, kind) {
@@ -75,7 +84,10 @@ function bestWindow(messages, start, end, size, kind) {
 
 /** The middle of a conversation, where the exchange is in full swing. */
 const middle = (conv, size) => {
-  const start = Math.max(conv.start, Math.floor((conv.start + conv.end - size) / 2));
+  const start = Math.max(
+    conv.start,
+    Math.floor((conv.start + conv.end - size) / 2),
+  );
   return { start, end: Math.min(conv.end, start + size) };
 };
 
@@ -90,7 +102,8 @@ const MIN_DENSITY = { heated: 0.12, warm: 0.12, funny: 0.15 };
  */
 export function pickSlices(messages, limits) {
   const convs = conversations(messages).filter((c) => c.end - c.start >= 6);
-  if (!convs.length && messages.length) convs.push({ start: 0, end: messages.length });
+  if (!convs.length && messages.length)
+    convs.push({ start: 0, end: messages.length });
   const size = limits.messages;
   const picked = [];
   const taken = (c) => picked.some((p) => p.conv === c);
@@ -110,7 +123,11 @@ export function pickSlices(messages, limits) {
       if (!best || score > best.score) best = { conv, ...w, score };
     }
     if (best && best.score >= MIN_DENSITY[kind]) {
-      take(kind, best.conv, { start: best.start, end: best.end, score: best.score });
+      take(kind, best.conv, {
+        start: best.start,
+        end: best.end,
+        score: best.score,
+      });
     }
   }
 
@@ -118,10 +135,18 @@ export function pickSlices(messages, limits) {
     .filter((c) => !taken(c))
     .sort((a, b) => b.end - b.start - (a.end - a.start))[0];
   if (longest) {
-    take("longest", longest, { ...middle(longest, size), score: longest.end - longest.start });
+    take("longest", longest, {
+      ...middle(longest, size),
+      score: longest.end - longest.start,
+    });
   }
 
-  const recent = [...convs].reverse().find((c) => !taken(c));
+  // The latest exchange of a few messages, even if shorter than the rest:
+  // "lately" is about when, not how long.
+  const recent = conversations(messages)
+    .filter((c) => c.end - c.start >= 4)
+    .reverse()
+    .find((c) => !picked.some((p) => p.start < c.end && c.start < p.end));
   if (recent) {
     take("recent", recent, {
       start: Math.max(recent.start, recent.end - size),
@@ -137,7 +162,11 @@ export function pickSlices(messages, limits) {
   const last = messages[messages.length - 1]?.t ?? 0;
   if (last - first > 180 * 864e5) {
     const n = limits.slices;
-    const stretch = (i) => Math.min(n - 1, Math.floor(((messages[i].t - first) / (last - first + 1)) * n));
+    const stretch = (i) =>
+      Math.min(
+        n - 1,
+        Math.floor(((messages[i].t - first) / (last - first + 1)) * n),
+      );
     const covered = new Set(picked.map((p) => stretch(p.start)));
     const busiest = new Map();
     for (const c of convs) {
@@ -146,7 +175,9 @@ export function pickSlices(messages, limits) {
       const best = busiest.get(k);
       if (!best || c.end - c.start > best.end - best.start) busiest.set(k, c);
     }
-    const eras = [...busiest.values()].sort((a, b) => b.end - b.start - (a.end - a.start));
+    const eras = [...busiest.values()].sort(
+      (a, b) => b.end - b.start - (a.end - a.start),
+    );
     for (const conv of eras.slice(0, Math.max(0, n - picked.length))) {
       take("era", conv, { ...middle(conv, size), score: 0 });
     }
@@ -179,7 +210,8 @@ function toSlice(messages, picked, limits, k) {
   }
   const counts = new Map();
   for (const line of lines) {
-    for (const w of new Set(tokens(line.x))) counts.set(w, (counts.get(w) ?? 0) + 1);
+    for (const w of new Set(tokens(line.x)))
+      counts.set(w, (counts.get(w) ?? 0) + 1);
   }
   const keywords = [...counts.entries()]
     .filter(([, c]) => c >= 2)

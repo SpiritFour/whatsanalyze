@@ -19,12 +19,12 @@
 import { chatFacts } from "./facts.js";
 import { SLICE_LIMITS, pickSlices, sliceText } from "./slices.js";
 import { answerQuestion, describeSlice, parseAnswer } from "./tasks.js";
-import { checkAnswer, checkSlice } from "./validate.js";
+import { checkNote, checkSlice } from "./validate.js";
 import {
   composeReading,
   factsFor,
   sliceFor,
-  templateAnswer,
+  composeAnswer,
 } from "./compose.js";
 
 /** Bumped when a change makes saved steps meaningless. */
@@ -42,7 +42,8 @@ export function runKey(messages, lang, ask) {
   const last = messages[messages.length - 1]?.t ?? 0;
   const text = `${PIPELINE_VERSION}|${messages.length}|${first}|${last}|${lang}|${ask?.preset ?? ""}|${ask?.question ?? ""}|${ask?.me ?? ""}`;
   let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
+  for (let i = 0; i < text.length; i++)
+    h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
   return h.toString(36);
 }
 
@@ -76,7 +77,10 @@ export async function readChat({
   const log = [];
 
   const facts = chatFacts(messages, aliases);
-  const slices = pickSlices(messages, SLICE_LIMITS[device] ?? SLICE_LIMITS.desktop);
+  const slices = pickSlices(
+    messages,
+    SLICE_LIMITS[device] ?? SLICE_LIMITS.desktop,
+  );
   const question = ask?.question?.trim();
   const total = slices.length + (question ? 1 : 0);
   let done = 0;
@@ -106,8 +110,10 @@ export async function readChat({
   const described = {};
   for (const slice of slices) {
     onProgress({ done, total, step: slice.kind });
-    described[slice.id] = await run(slice.id, describeSlice(slice, lang), (answer) =>
-      checkSlice(answer, slice, lang),
+    described[slice.id] = await run(
+      slice.id,
+      describeSlice(slice, lang),
+      (answer) => checkSlice(answer, slice, lang),
     );
     done += 1;
   }
@@ -119,13 +125,30 @@ export async function readChat({
     const factLines = factsFor(preset, facts, slices, lang);
     const topics = slices.map((s) => described[s.id]?.topic).filter(Boolean);
     const slice = sliceFor(preset, slices, question);
-    const source = [factLines.join("\n"), topics.join("\n"), slice ? sliceText(slice) : ""].join("\n");
+    const source = [
+      factLines.join("\n"),
+      topics.join("\n"),
+      slice ? sliceText(slice) : "",
+    ].join("\n");
     const checked = await run(
       "answer",
-      answerQuestion({ question, me: ask?.me, lang, facts: factLines, topics, slice }),
-      (parsed) => checkAnswer(parsed, { lang, source, aliases }),
+      answerQuestion({
+        question,
+        me: ask?.me,
+        lang,
+        facts: factLines,
+        topics,
+        slice,
+      }),
+      (parsed) => checkNote(parsed, { lang, source, aliases }),
     );
-    answer = checked.answer ?? templateAnswer(preset ?? "custom", factLines, topics, lang);
+    answer = composeAnswer(
+      preset ?? "custom",
+      factLines,
+      topics,
+      checked.note,
+      lang,
+    );
     done += 1;
   }
   onProgress({ done, total, step: "write" });
@@ -140,4 +163,6 @@ export async function readChat({
 
 /** Errors that mean the model is gone, not that one answer was bad. */
 const isFatal = (error) =>
-  /stopped|device|disposed|lost|mapAsync|out of memory|OOM|abort/i.test(String(error?.message ?? error));
+  /stopped|device|disposed|lost|mapAsync|out of memory|OOM|abort/i.test(
+    String(error?.message ?? error),
+  );

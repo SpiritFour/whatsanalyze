@@ -1,0 +1,338 @@
+import { chatFacts, conversations } from "./facts";
+import { detectLanguage, isInLanguage } from "./language";
+import { SLICE_LIMITS, pickSlices } from "./slices";
+import { checkNote, checkSlice } from "./validate";
+import { composeReading, duration } from "./compose";
+import { parseAnswer } from "./tasks";
+import { readChat, runKey } from "./pipeline";
+import { T } from "./templates";
+
+const MIN = 60 * 1000;
+const DAY = 24 * 60 * MIN;
+const START = new Date(2025, 0, 6, 9, 0).getTime();
+
+/**
+ * A made-up chat between two: friendly every few days for a year, one
+ * fight in May, a warm evening in March, a long silence in the autumn.
+ */
+function chat() {
+  const out = [];
+  const say = (t, a, x) => out.push({ t, a, x });
+  for (let d = 0; d < 360; d += 3) {
+    if (d > 250 && d < 290) continue; // five weeks of silence
+    const t = START + d * DAY;
+    say(t, "Person A", "Good morning! How did you sleep?");
+    say(t + 4 * MIN, "Person B", "ok, long day ahead");
+    say(t + 5 * MIN, "Person A", "Want to get pizza tonight?");
+    say(t + 30 * MIN, "Person B", "maybe, I'll text you later");
+    say(t + 32 * MIN, "Person A", "Sure, the place near the station");
+    say(t + 40 * MIN, "Person B", "deal");
+  }
+  const fight = START + 130 * DAY + 20 * 60 * MIN;
+  [
+    ["Person A", "Why did you forget the concert tickets again?"],
+    ["Person B", "I'm sorry, work was crazy today"],
+    ["Person A", "You always say that when you forget something"],
+    ["Person B", "That's not fair, I have a lot going on"],
+    ["Person A", "And I don't? I was looking forward to it so much"],
+    ["Person B", "I'll check if there are tickets left"],
+    ["Person B", "Sold out. I'm really sorry"],
+    ["Person A", "Whatever. I'm just disappointed"],
+    ["Person B", "Can I come over tomorrow?"],
+    ["Person A", "Fine. Bring chocolate"],
+  ].forEach(([a, x], i) => say(fight + i * 2 * MIN, a, x));
+  const warm = START + 70 * DAY + 21 * 60 * MIN;
+  [
+    ["Person B", "I booked two tickets to Lisbon for your birthday"],
+    ["Person A", "NO WAY. I love you ❤️"],
+    ["Person B", "love you too ❤️"],
+    ["Person A", "you are the best, I can't believe it 🥰"],
+    ["Person B", "miss you already ❤️"],
+    ["Person A", "miss you more 😘"],
+    ["Person B", "sleep well ❤️"],
+    ["Person A", "you too, can't wait for Lisbon 🥰"],
+    ["Person B", "❤️❤️ sweet dreams"],
+    ["Person A", "love you, goodnight 😘"],
+  ].forEach(([a, x], i) => say(warm + i * MIN, a, x));
+  return out.sort((x, y) => x.t - y.t);
+}
+
+const ALIASES = ["Person A", "Person B"];
+
+describe("language", () => {
+  it("tells the site's languages apart and passes short texts", () => {
+    expect(detectLanguage("Ich habe heute keine Zeit, aber morgen gerne")).toBe(
+      "de",
+    );
+    expect(detectLanguage("I don't have time today but tomorrow is fine")).toBe(
+      "en",
+    );
+    expect(detectLanguage("ok 👍")).toBeNull();
+    expect(isInLanguage("They plan a trip and argue about it", "de")).toBe(
+      false,
+    );
+    expect(isInLanguage("Pizza", "de")).toBe(true);
+  });
+});
+
+describe("facts", () => {
+  const messages = chat();
+  const facts = chatFacts(messages, ALIASES);
+
+  it("counts who starts conversations and how fast each answers", () => {
+    const a = facts.people.find((p) => p.alias === "Person A");
+    const b = facts.people.find((p) => p.alias === "Person B");
+    expect(a.startShare).toBeGreaterThan(0.9);
+    expect(b.replyMedianMs).toBeGreaterThan(a.replyMedianMs);
+  });
+
+  it("finds the longest silence and who broke it", () => {
+    expect(facts.silence.ms).toBeGreaterThan(30 * DAY);
+    expect(facts.silence.brokenBy).toBe("Person A");
+  });
+
+  it("splits conversations at three-hour pauses", () => {
+    const convs = conversations(messages);
+    for (const c of convs) {
+      for (let i = c.start + 1; i < c.end; i++) {
+        expect(messages[i].t - messages[i - 1].t).toBeLessThan(3 * 60 * MIN);
+      }
+    }
+  });
+});
+
+describe("slices", () => {
+  const messages = chat();
+  const slices = pickSlices(messages, SLICE_LIMITS.desktop);
+
+  it("reads the fight and the warm evening, each from one conversation", () => {
+    const heated = slices.find((s) => s.kind === "heated");
+    const warm = slices.find((s) => s.kind === "warm");
+    expect(heated.lines.map((l) => l.x).join(" ")).toMatch(/concert tickets/);
+    expect(warm.lines.map((l) => l.x).join(" ")).toMatch(/Lisbon/);
+    for (const s of slices) {
+      const times = s.lines.map((l) => messages[l.i].t);
+      expect(Math.max(...times) - Math.min(...times)).toBeLessThan(DAY);
+    }
+  });
+
+  it("ends with the latest exchange and stays within its limits", () => {
+    const recent = slices.find((s) => s.kind === "recent");
+    expect(recent.lines.at(-1).i).toBe(messages.length - 1);
+    expect(slices.length).toBeLessThanOrEqual(SLICE_LIMITS.desktop.slices);
+    for (const s of slices) {
+      expect(s.lines.length).toBeLessThanOrEqual(SLICE_LIMITS.desktop.messages);
+    }
+  });
+});
+
+describe("validate", () => {
+  const slice = pickSlices(chat(), SLICE_LIMITS.desktop).find(
+    (s) => s.kind === "heated",
+  );
+
+  it("keeps slots that pass", () => {
+    const out = checkSlice(
+      {
+        topic: "concert tickets",
+        about:
+          "A forgotten ticket purchase turns into an argument and an apology.",
+        tone: "tense",
+        moment: 3,
+      },
+      slice,
+      "en",
+    );
+    expect(out).toMatchObject({
+      topic: "Concert tickets",
+      raw: "concert tickets",
+      tone: "tense",
+      moment: 3,
+    });
+    expect(out.about).toMatch(/apology\.$/);
+  });
+
+  it("drops each bad slot on its own", () => {
+    const out = checkSlice(
+      {
+        topic: "Person A",
+        about: "Sarah and Person C fight about 300 euros on 12 May.",
+        tone: "angry",
+        moment: 99,
+      },
+      slice,
+      "en",
+    );
+    expect(out).toMatchObject({
+      topic: null,
+      about: null,
+      tone: null,
+      moment: null,
+    });
+    expect(out.issues).toEqual(
+      expect.arrayContaining([
+        "topic:person_as_topic",
+        "about:invented_name",
+        "about:unknown_person",
+        "about:invented_number",
+        "tone:invalid",
+        "moment:invalid",
+      ]),
+    );
+  });
+
+  it("drops a sentence in the wrong language", () => {
+    const out = checkSlice(
+      {
+        topic: "Konzertkarten",
+        about: "They argue because the tickets were forgotten again.",
+        tone: "tense",
+        moment: 1,
+      },
+      slice,
+      "de",
+    );
+    expect(out.about).toBeNull();
+    expect(out.issues).toContain("about:language");
+    expect(out.topic).toBe("Konzertkarten");
+  });
+
+  it("checks the note on a question", () => {
+    const source = "Person A: Why did you forget the concert tickets again?";
+    expect(
+      checkNote(
+        { note: "Person A is hurt that the tickets were forgotten again." },
+        { lang: "en", source, aliases: ALIASES },
+      ).note,
+    ).toBeTruthy();
+    expect(
+      checkNote(
+        { note: "Person A only replied 2 times." },
+        { lang: "en", source, aliases: ALIASES },
+      ).note,
+    ).toBeNull();
+  });
+});
+
+describe("compose", () => {
+  const messages = chat();
+  const facts = chatFacts(messages, ALIASES);
+  const slices = pickSlices(messages, SLICE_LIMITS.desktop);
+
+  it.each(Object.keys(T))(
+    "fills every template in %s, even with no model output",
+    (lang) => {
+      const reading = composeReading({ facts, slices, described: {}, lang });
+      const text = JSON.stringify(reading);
+      expect(text).not.toMatch(/\{\w+\}/);
+      expect(reading.people.map((p) => p.name)).toEqual(ALIASES);
+      expect(reading.dynamics.length).toBeGreaterThanOrEqual(2);
+      expect(reading.highlights.length).toBeGreaterThanOrEqual(1);
+      for (const h of reading.highlights) {
+        const quote = h.match(/[“„«] ?(.+?) ?[”“»]$/)[1];
+        expect(messages.some((m) => m.x === quote)).toBe(true);
+      }
+    },
+  );
+
+  it("says waits the way people do", () => {
+    expect(duration(40 * 1000, "en")).toBe("a minute");
+    expect(duration(12 * MIN, "en")).toBe("12 minutes");
+    expect(duration(70 * MIN, "de")).toBe("einer Stunde");
+  });
+});
+
+describe("parseAnswer", () => {
+  it("reads JSON behind a think block or a fence, and nothing else", () => {
+    expect(parseAnswer('<think></think>{"a":1}')).toEqual({ a: 1 });
+    expect(parseAnswer('```json\n{"a":1}\n```')).toEqual({ a: 1 });
+    expect(parseAnswer("no json")).toBeNull();
+    expect(parseAnswer('{"a":')).toBeNull();
+  });
+});
+
+describe("readChat", () => {
+  const messages = chat();
+  const good = async (task) =>
+    task.name === "slice"
+      ? JSON.stringify({
+          topic: "plans",
+          about: "They make plans for the evening and settle on a place.",
+          tone: "playful",
+          moment: 1,
+        })
+      : JSON.stringify({
+          note: "Person B apologises and offers to come over the next day.",
+        });
+
+  it("uses what the model filled in, and counts the rest", async () => {
+    const out = await readChat({
+      messages,
+      aliases: ALIASES,
+      lang: "en",
+      complete: good,
+    });
+    expect(out.insights.topics[0]).toEqual({
+      title: "Plans",
+      description: "They make plans for the evening and settle on a place.",
+    });
+    expect(out.insights.vibe).toBeTruthy();
+    expect(out.log.every((e) => e.issues.length === 0)).toBe(true);
+  });
+
+  it("still writes a reading when every model step fails", async () => {
+    const out = await readChat({
+      messages,
+      aliases: ALIASES,
+      lang: "de",
+      ask: { preset: "effort", question: "Wer gibt sich mehr Mühe?" },
+      complete: async () => {
+        throw new Error("Model answered nonsense");
+      },
+    });
+    expect(out.insights.summary).toMatch(/Person A und Person B/);
+    expect(out.insights.answer).toMatch(/^In Zahlen:/);
+  });
+
+  it("gives up when the model itself is gone", async () => {
+    await expect(
+      readChat({
+        messages,
+        aliases: ALIASES,
+        lang: "en",
+        complete: async () => {
+          throw new Error("Device was lost");
+        },
+      }),
+    ).rejects.toThrow("Device was lost");
+  });
+
+  it("resumes from saved steps without asking again", async () => {
+    let saved = null;
+    let calls = 0;
+    const counting = async (task) => {
+      calls += 1;
+      return good(task);
+    };
+    await readChat({
+      messages,
+      aliases: ALIASES,
+      lang: "en",
+      complete: counting,
+      onSave: (s) => {
+        saved = s;
+      },
+    });
+    const first = calls;
+    await readChat({
+      messages,
+      aliases: ALIASES,
+      lang: "en",
+      complete: counting,
+      saved,
+    });
+    expect(calls).toBe(first);
+    // A different question is a different run.
+    expect(runKey(messages, "en", { question: "x" })).not.toBe(saved.key);
+  });
+});

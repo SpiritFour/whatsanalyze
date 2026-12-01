@@ -409,8 +409,12 @@ const readSteps = () => {
 /** The digest's transcript as messages, for a caller that has no others. */
 const fromTranscript = (transcript: string): ChatLine[] =>
   transcript.split("\n").flatMap((line) => {
-    const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) (Person [A-Z]+): (.*)$/.exec(line);
-    return m ? [{ t: new Date(`${m[1]}T${m[2]}`).getTime(), a: m[3], x: m[4] }] : [];
+    const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) (Person [A-Z]+): (.*)$/.exec(
+      line,
+    );
+    return m
+      ? [{ t: new Date(`${m[1]}T${m[2]}`).getTime(), a: m[3], x: m[4] }]
+      : [];
   });
 
 /**
