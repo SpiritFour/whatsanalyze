@@ -38,11 +38,14 @@ export const PIPELINE_VERSION = 1;
  *   didn't fit) only drops that step's slots.
  */
 
-/** A short, stable key for a run: which chat, language and question. */
-export function runKey(messages, lang, ask) {
+/**
+ * A short, stable key for a run: which chat, language, question and slice
+ * sizes. A computer that drops to the phone model reads other slices.
+ */
+export function runKey(messages, lang, ask, device = "desktop") {
   const first = messages[0]?.t ?? 0;
   const last = messages[messages.length - 1]?.t ?? 0;
-  const text = `${PIPELINE_VERSION}|${messages.length}|${first}|${last}|${lang}|${ask?.preset ?? ""}|${ask?.question ?? ""}|${ask?.me ?? ""}`;
+  const text = `${PIPELINE_VERSION}|${messages.length}|${first}|${last}|${lang}|${ask?.preset ?? ""}|${ask?.question ?? ""}|${ask?.me ?? ""}|${device}`;
   let h = 2166136261;
   for (let i = 0; i < text.length; i++)
     h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
@@ -74,7 +77,7 @@ export async function readChat({
   onSave = () => {},
 }) {
   if (!messages.length) throw new Error("no_messages");
-  const key = runKey(messages, lang, ask);
+  const key = runKey(messages, lang, ask, device);
   const steps = saved?.key === key ? { ...saved.steps } : {};
   const log = [];
 
@@ -129,6 +132,7 @@ export async function readChat({
     const topics = slices.map((s) => described[s.id]?.topic).filter(Boolean);
     const slice = sliceFor(preset, slices, question);
     const source = [
+      question,
       factLines.join("\n"),
       topics.join("\n"),
       slice ? sliceText(slice) : "",
