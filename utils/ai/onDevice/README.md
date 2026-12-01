@@ -94,9 +94,10 @@ Every number, date, share, reply time and quote in the reading comes from
 code, and every quote is a message quoted verbatim with its author and day.
 The model can't make one up.
 
-A model call that throws counts as a fallback for its slot, unless the error
-says the model is gone (lost GPU device, killed worker, out of memory); then
-`readChat` throws and the page offers the cloud.
+A model call that throws fails the run (the model didn't load, the GPU was
+lost), so the page can say why and offer the cloud, unless the error carries
+`recoverable: true`, which the browser sets for a prompt over the context.
+Then only that step's slots fall back.
 
 ## Resuming
 

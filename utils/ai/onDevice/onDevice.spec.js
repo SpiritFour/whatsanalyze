@@ -287,14 +287,16 @@ describe("readChat", () => {
       lang: "de",
       ask: { preset: "effort", question: "Wer gibt sich mehr Mühe?" },
       complete: async () => {
-        throw new Error("Model answered nonsense");
+        throw Object.assign(new Error("Prompt too long"), {
+          recoverable: true,
+        });
       },
     });
     expect(out.insights.summary).toMatch(/Person A und Person B/);
     expect(out.insights.answer).toMatch(/^In Zahlen:/);
   });
 
-  it("gives up when the model itself is gone", async () => {
+  it("fails the run when the model itself fails", async () => {
     await expect(
       readChat({
         messages,

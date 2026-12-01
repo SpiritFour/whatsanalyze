@@ -471,7 +471,14 @@ export async function analyzeLocally(
             ...thinkingOff(model),
           },
           onLoad,
-        );
+        ).catch((error) => {
+          // A prompt over the context costs that step its slots, not the
+          // reading; anything else (download, GPU) fails the run.
+          if (isContextOverflow(String(error?.message))) {
+            error.recoverable = true;
+          }
+          throw error;
+        });
         return reply.content;
       }),
     onProgress: ({ done, total, step: at }) => {

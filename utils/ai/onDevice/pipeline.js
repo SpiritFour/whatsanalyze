@@ -34,6 +34,8 @@ export const PIPELINE_VERSION = 1;
  * @typedef {{ name: string, system: string, prompt: string,
  *   schema: object, maxTokens: number, temperature: number }} ModelTask
  * @typedef {(task: ModelTask) => Promise<string>} Complete
+ *   Throws to fail the run; an error with `recoverable: true` (the prompt
+ *   didn't fit) only drops that step's slots.
  */
 
 /** A short, stable key for a run: which chat, language and question. */
@@ -95,9 +97,10 @@ export async function readChat({
     try {
       raw = await complete(task);
     } catch (e) {
-      // A step the model couldn't do is a fallback, not a failed reading,
-      // unless the model itself is gone (lost GPU, killed worker).
-      if (isFatal(e)) throw e;
+      // Only an answer the model couldn't give (the prompt didn't fit, say)
+      // falls back to the template. A model that didn't load or lost its
+      // GPU fails the run, so the page can say why and offer the cloud.
+      if (!e?.recoverable) throw e;
       error = String(e?.message ?? e);
     }
     const result = check(parseAnswer(raw));
@@ -160,9 +163,3 @@ export async function readChat({
     log,
   };
 }
-
-/** Errors that mean the model is gone, not that one answer was bad. */
-const isFatal = (error) =>
-  /stopped|device|disposed|lost|mapAsync|out of memory|OOM|abort/i.test(
-    String(error?.message ?? error),
-  );
