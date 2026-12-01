@@ -852,6 +852,8 @@ export const messages = {
     pdfMadeLocally: "Made on this device: your chat is never uploaded.",
     pdfStatusCharts: "Drawing your charts…",
     voiceTranscript: {
+      needsMedia:
+        "Their audio is not loaded: this chat was restored without its media. Drop the export (.zip with media) again to transcribe them.",
       title: "Voice messages as text",
       count: "This chat has {count} voice messages.",
       description:
@@ -3188,6 +3190,8 @@ export const messages = {
       "Auf diesem Gerät erstellt: dein Chat wird nie hochgeladen.",
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
     voiceTranscript: {
+      needsMedia:
+        "Ihr Audio ist nicht geladen: Dieser Chat wurde ohne Medien wiederhergestellt. Lege den Export (.zip mit Medien) erneut ab, um sie zu transkribieren.",
       title: "Sprachnachrichten als Text",
       count: "Dieser Chat hat {count} Sprachnachrichten.",
       description:
@@ -5505,6 +5509,8 @@ export const messages = {
     pdfMadeLocally: "Creado en este dispositivo: tu chat nunca se sube.",
     pdfStatusCharts: "Dibujando tus gráficos…",
     voiceTranscript: {
+      needsMedia:
+        "Su audio no está cargado: este chat se restauró sin sus archivos. Vuelve a soltar la exportación (.zip con archivos) para transcribirlas.",
       title: "Notas de voz como texto",
       count: "Este chat tiene {count} notas de voz.",
       description:
@@ -7557,6 +7563,8 @@ export const messages = {
       "Criado neste dispositivo: a tua conversa nunca é carregada.",
     pdfStatusCharts: "A desenhar os teus gráficos…",
     voiceTranscript: {
+      needsMedia:
+        "O áudio não está carregado: esta conversa foi restaurada sem os ficheiros. Volta a largar a exportação (.zip com ficheiros) para as transcrever.",
       title: "Mensagens de voz como texto",
       count: "Esta conversa tem {count} mensagens de voz.",
       description:
@@ -9879,6 +9887,8 @@ export const messages = {
       "Créé sur cet appareil : votre discussion n'est jamais envoyée.",
     pdfStatusCharts: "Dessin de vos graphiques…",
     voiceTranscript: {
+      needsMedia:
+        "Leur audio n’est pas chargé : cette discussion a été restaurée sans ses médias. Déposez à nouveau l’export (.zip avec médias) pour les transcrire.",
       title: "Messages vocaux en texte",
       count: "Cette discussion contient {count} messages vocaux.",
       description:
@@ -12199,6 +12209,8 @@ export const messages = {
       "Creato su questo dispositivo: la tua chat non viene mai caricata.",
     pdfStatusCharts: "Disegno dei tuoi grafici…",
     voiceTranscript: {
+      needsMedia:
+        "Il loro audio non è caricato: questa chat è stata ripristinata senza i media. Trascina di nuovo l’esportazione (.zip con media) per trascriverli.",
       title: "Messaggi vocali come testo",
       count: "Questa chat ha {count} messaggi vocali.",
       description:

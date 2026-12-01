@@ -116,7 +116,7 @@
              voice messages with their audio, with its own progress, as it
              can take minutes. See utils/transcribe/voiceTranscripts.ts. -->
         <section
-          v-if="!court && voiceNotes.length"
+          v-if="!court && voiceMessageCount"
           class="voice-card mx-auto mt-6 max-w-[560px] text-left"
           data-voice-transcripts
         >
@@ -136,7 +136,7 @@
                 }}</span>
               </h3>
               <p class="m-0 mt-1 text-sm leading-relaxed text-wa-ink-muted">
-                {{ $t("voiceTranscript.count", { count: voiceNotes.length }) }}
+                {{ $t("voiceTranscript.count", { count: voiceMessageCount }) }}
                 {{ $t("voiceTranscript.description") }}
               </p>
 
@@ -174,6 +174,16 @@
                   {{ $t("voiceTranscript.stop") }}
                 </UiButton>
               </div>
+
+              <!-- The chat without its audio (restored after a page load
+                   from a copy without media): nothing to transcribe yet. -->
+              <p
+                v-else-if="!voiceNotes.length"
+                class="m-0 mt-3 text-sm text-wa-ink"
+                data-voice-needs-media
+              >
+                {{ $t("voiceTranscript.needsMedia") }}
+              </p>
 
               <template v-else>
                 <p
@@ -672,6 +682,7 @@ import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
 import {
   TRANSCRIPTION_DOWNLOAD_MB,
+  countVoiceMessages,
   isStopped,
   isTranscriptionModelDownloaded,
   stopTranscribing,
@@ -819,21 +830,27 @@ export default {
     busy() {
       return this.isLoading || !!this.voiceRun;
     },
+    /** The voice messages whose audio is in the upload: what can be done. */
+    voiceNotes() {
+      if (this.court || !import.meta.client) return [];
+      return voiceNotesIn(this.voiceMessages, toRaw(this.attachments));
+    },
     /**
      * The messages the PDF is made of (the tool's filters, or the
      * analyzer's default), for which voice messages to offer.
      */
-    voiceNotes() {
-      if (this.court || !import.meta.client) return [];
+    voiceMessages() {
       const chat = toRaw(this.chat);
       const participants = Object.keys(chat.personColorMap || {});
       const options = this.chatView?.options || {
         ...normalizeChatViewOptions(null, this.ego),
       };
-      return voiceNotesIn(
-        filterChatMessages(chat.chatObject || [], options, participants),
-        toRaw(this.attachments),
-      );
+      return filterChatMessages(chat.chatObject || [], options, participants);
+    },
+    /** Voice messages in the PDF's messages, with their audio or not. */
+    voiceMessageCount() {
+      if (this.court || !import.meta.client) return 0;
+      return countVoiceMessages(this.voiceMessages);
     },
     voiceTranscripts() {
       return transcriptsFor(this.currentChatFingerprint);

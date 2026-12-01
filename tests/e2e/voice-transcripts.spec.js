@@ -11,6 +11,7 @@ const JSZip = require("jszip");
 const {
   activeSubscription,
   expect,
+  expectAnalysis,
   stubCallable,
   test,
 } = require("./fixtures");
@@ -153,5 +154,42 @@ test.describe("voice messages as text", () => {
     ).toHaveCount(0);
     // Still there to do later, from the card.
     await expect(page.locator("[data-voice-start]")).toBeVisible();
+  });
+
+  test("come back with the chat after a page load", async ({ page }) => {
+    // Dropped on the analyzer, then the tool opened by its address: the
+    // export kept for the tab brings the audio and photos back.
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles(await voiceChat());
+    await expectAnalysis(page);
+    await expect(page.locator("[data-voice-transcripts]")).toBeVisible();
+
+    await page.goto("/tools/whatsapp-to-pdf");
+    await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+    const card = page.locator("[data-voice-transcripts]");
+    await expect(card.locator("[data-voice-unlock]")).toBeVisible();
+    await expect(page.locator(".chat-pdf__note")).toHaveCount(0);
+    await expect(
+      page.locator(".chat-preview .cv-voice-meta").first(),
+    ).toContainText("0:01");
+  });
+
+  test("say how to bring the audio back", async ({ page }) => {
+    await openTool(page);
+    // The kept export gone (another device's limits, a blocked store): the
+    // chat comes back as text only.
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const request = indexedDB.deleteDatabase("whatsanalyze_upload");
+          request.onsuccess = request.onerror = request.onblocked = resolve;
+        }),
+    );
+    await page.reload();
+    await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+    const card = page.locator("[data-voice-transcripts]");
+    await expect(card).toContainText("2 voice messages");
+    await expect(card.locator("[data-voice-needs-media]")).toBeVisible();
+    await expect(card.locator("[data-voice-unlock]")).toHaveCount(0);
   });
 });

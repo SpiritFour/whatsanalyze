@@ -58,6 +58,16 @@ const hasFile = (fileName: string, attachments: AttachmentSource[]) =>
       file.name.endsWith(fileName) && (file.zipEntry || file.decompressedData),
   );
 
+/** How many voice messages the chat has, with their audio or without. */
+export function countVoiceMessages(messages: any[]): number {
+  const names = new Set<string>();
+  for (const message of messages) {
+    const fileName = message?.attachment?.fileName;
+    if (isVoiceFile(fileName)) names.add(fileName);
+  }
+  return names.size;
+}
+
 /** The chat's voice messages whose audio is in the upload, once each. */
 export function voiceNotesIn(
   messages: any[],
