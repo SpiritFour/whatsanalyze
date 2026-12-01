@@ -51,9 +51,10 @@ test("Wrapped's year question is filled in and sent", async ({ page }) => {
 
   await page.goto("/tools/ai-chat-analyzer/?ask=year&source=wrapped");
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
-  await expect(page.locator("textarea.ask__input")).toHaveValue(
-    /^How was our 20\d\d\?/,
-  );
+  // The question's own box; the background box below shares the class.
+  await expect(
+    page.getByPlaceholder("e.g. Why do our conversations always die out?"),
+  ).toHaveValue(/^How was our 20\d\d\?/);
 
   await page.getByRole("button", { name: "Get my free AI preview" }).click();
   await expect(page.locator(".report-answer")).toContainText("mostly happened");
