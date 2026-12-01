@@ -135,6 +135,11 @@
           <strong>{{ $t("subscribePage.fromAiTitle") }}</strong>
           <span>{{ $t("subscribePage.fromAiText") }}</span>
         </div>
+        <!-- Here from a PDF paywall: the PDF is made once they are back. -->
+        <div v-else-if="fromPdf" class="from-ai" data-testid="from-pdf">
+          <strong>{{ $t("subscribePage.fromPdfTitle") }}</strong>
+          <span>{{ $t("subscribePage.fromPdfText") }}</span>
+        </div>
 
         <!-- Pricing / Plan Tier Card -->
         <div class="apple-card highlight-card">
@@ -361,6 +366,8 @@ export default {
       redirecting: false,
       /** …to the chat whose PDF they subscribed for, which gets made there. */
       returningToPdf: false,
+      /** Sent here by a PDF paywall, whose PDF waits for them. */
+      fromPdf: false,
     };
   },
   computed: {
@@ -465,6 +472,8 @@ export default {
     ) {
       await this.autoVerifyFromParams();
     }
+
+    this.fromPdf = !this.returningFromCheckout && waitingSubscribeForPdf();
 
     if (this.$route.query.canceled) {
       analyticsEcommerce.checkoutCancelled("subscribe_page");
@@ -590,7 +599,7 @@ export default {
           // Just paid: take them back to what they wanted to unlock, after a
           // moment on the confirmation so they see it worked.
           if (afterCheckout && this.origin) {
-            this.returningToPdf = confirmSubscribeForPdf();
+            this.returningToPdf = confirmSubscribeForPdf(this.origin);
             this.redirecting = true;
             const origin = this.origin;
             forgetOrigin();
