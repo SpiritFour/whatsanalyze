@@ -441,7 +441,7 @@ test.describe("the WhatsApp to PDF tool", () => {
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
     });
 
-    test("makes the PDF first, then opens it on a second tap", async ({
+    test("makes the PDF first, then opens it on a second tap @ios", async ({
       page,
     }) => {
       test.setTimeout(180_000);
@@ -451,20 +451,28 @@ test.describe("the WhatsApp to PDF tool", () => {
       // No blank tab while the PDF is made: the tap only prepares it.
       await expect(print).toHaveText("Open PDF to print", { timeout: 60_000 });
 
-      // The second tap is a fresh one, so the PDF opens straight away (here
-      // in a tab: this browser has no share sheet for files). Headless
-      // Chromium shows no URL for a PDF tab, so the call itself is checked.
+      // The second tap is a fresh one, so the PDF is handed over straight
+      // away: to the share sheet where the browser can share files (WebKit,
+      // as on an iPhone), else in a tab (Chromium). Headless browsers show
+      // neither, so the calls themselves are checked.
       await page.evaluate(() => {
-        window.__opened = [];
+        window.__handedOver = [];
         window.open = (url) => {
-          window.__opened.push(String(url));
+          window.__handedOver.push(`tab ${String(url).slice(0, 5)}`);
           return null;
         };
+        if (navigator.share) {
+          navigator.share = async (data) => {
+            window.__handedOver.push(`share ${data.files[0].type}`);
+          };
+        }
       });
       await print.click();
       await expect
-        .poll(() => page.evaluate(() => window.__opened))
-        .toEqual([expect.stringMatching(/^blob:/)]);
+        .poll(() => page.evaluate(() => window.__handedOver))
+        .toEqual([
+          expect.stringMatching(/^(tab blob:|share application\/pdf)$/),
+        ]);
 
       // A change to the design makes it stale: the next tap prepares anew.
       await openControls(page, "content");

@@ -124,6 +124,11 @@ const RECORDER = `
   if (window.__wa) return;
   window.__wa = { errors: [], shared: [], opened: [] };
   addEventListener("error", (e) => __wa.errors.push(String(e.message)));
+  __wa.clicks = [];
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("button, a") || e.target;
+    __wa.clicks.push((target.textContent || target.tagName).trim().slice(0, 40));
+  }, true);
   const consoleError = console.error.bind(console);
   console.error = (...args) => {
     __wa.errors.push(args.map((a) => String((a && a.message) || a)).join(" "));
@@ -432,35 +437,36 @@ const checks = {
           vendor: a.info && a.info.vendor, f16: a.features.has("shader-f16"),
           maxBufferSize: a.limits.maxBufferSize }) : "no adapter"),
         (e) => done("requestAdapter failed: " + e.message));`);
-    const button = await safari
-      .xpath(`//button[contains(normalize-space(.), "Analyze on this device")]`)
-      .catch(() => null);
-    const localCard = () =>
-      safari.run(`const cards = document.querySelectorAll("#ai-choose .mode-card");
-                  return cards[cards.length - 1].innerText;`);
-    const before = await localCard();
+    // The on-device card is the last one; its own button starts it. Its
+    // label differs between phone and computer, so it isn't matched by text.
+    const LOCAL = "#ai-choose .mode-card:last-of-type";
+    await sleep(1500); // the cards re-render once the device check is in
+    const card = await safari.run(
+      `const card = document.querySelector(arguments[0]);
+       const button = card && card.querySelector(".mode-card__btn");
+       const note = card && card.querySelector(".mode-card__note");
+       if (button) button.scrollIntoView({ block: "center" });
+       return { text: card ? card.innerText : "",
+                button: button ? button.innerText.trim() : null,
+                disabled: !!(button && button.disabled),
+                note: note ? note.innerText.trim() : null };`,
+      LOCAL,
+    );
     await shot("choices");
-    if (!button) {
+    const noGpu = !/^adapter/.test(gpu);
+    if (!card.button || card.disabled) {
+      // Fine only where there is no GPU to use, and the card says why.
       return {
-        ok: /not|can't|cannot|unavailable/i.test(before),
+        ok: noGpu && !!card.note,
         notes: [
           gpu,
-          "no on-device button; the card says:",
-          before.slice(0, 300),
+          `on-device button ${card.button ? `"${card.button}" disabled` : "missing"}`,
+          `card note: ${card.note || "(none)"}`,
         ],
       };
     }
-    // Found again after scrolling: the cards re-render once the device
-    // check is in, and an element found before that is stale.
-    const LOCAL_BUTTON = `//button[contains(normalize-space(.), "Analyze on this device")]`;
-    await sleep(1500);
-    await safari.run(
-      `document.evaluate(arguments[0], document, null, 9, null)
-         .singleNodeValue.scrollIntoView({ block: "center" })`,
-      LOCAL_BUTTON,
-    );
     await sleep(500);
-    await safari.click(await safari.xpath(LOCAL_BUTTON));
+    await safari.click(await safari.css(`${LOCAL} .mode-card__btn`));
     const state = await waitFor(
       () =>
         safari.run(`
@@ -477,9 +483,15 @@ const checks = {
     const errors = (await recorded(safari)).errors;
     // Stop the model download.
     await safari.go("about:blank");
+    // Without a GPU adapter, the honest outcome is an error that says so.
+    const ok = noGpu ? state === "error shown" : state.startsWith("loading");
     return {
-      ok: state.startsWith("loading") && errors.length === 0,
-      notes: [gpu, state, ...errors.map((e) => `page error: ${e}`)],
+      ok: ok && errors.length === 0,
+      notes: [
+        gpu,
+        `tapped "${card.button}": ${state}`,
+        ...errors.map((e) => `page error: ${e}`),
+      ],
     };
   },
 };
@@ -563,7 +575,18 @@ if (wanted.length) {
         result = await checks[name]({ safari, base, shot, device });
       } catch (error) {
         await shot("failure").catch(() => {});
-        result = { ok: false, notes: [String(error.message)] };
+        // What the page saw: the taps that reached it, and its errors.
+        const wa = await safari
+          ?.run(`return window.__wa || null`)
+          .catch(() => null);
+        result = {
+          ok: false,
+          notes: [
+            String(error.message),
+            wa && `clicks the page got: ${JSON.stringify(wa.clicks)}`,
+            ...(wa?.errors || []).map((e) => `page error: ${e}`),
+          ],
+        };
       } finally {
         await safari?.close();
         // A share sheet or download prompt left open would sit over the next check.
