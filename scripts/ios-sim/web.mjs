@@ -124,6 +124,11 @@ const RECORDER = `
   if (window.__wa) return;
   window.__wa = { errors: [], shared: [], opened: [] };
   addEventListener("error", (e) => __wa.errors.push(String(e.message)));
+  const consoleError = console.error.bind(console);
+  console.error = (...args) => {
+    __wa.errors.push(args.map((a) => String((a && a.message) || a)).join(" "));
+    consoleError(...args);
+  };
   addEventListener("unhandledrejection", (e) =>
     __wa.errors.push(String((e.reason && e.reason.message) || e.reason)));
   if (navigator.share) {
@@ -350,12 +355,14 @@ const checks = {
     await sleep(2500);
     await shot("share-sheet");
     const image = call?.files.find((f) => /^image\//.test(f.type));
+    const { errors } = await recorded(safari);
     return {
       ok: !!image,
       notes: [
         call
           ? `shared ${JSON.stringify(call.files)}`
           : "navigator.share was never called",
+        ...errors.map((e) => `page error: ${e}`),
       ],
     };
   },
@@ -443,10 +450,17 @@ const checks = {
         ],
       };
     }
-    await safari.run(`arguments[0].scrollIntoView({ block: "center" })`, {
-      "element-6066-11e4-a52e-4f735466cecf": button,
-    });
-    await safari.click(button);
+    // Found again after scrolling: the cards re-render once the device
+    // check is in, and an element found before that is stale.
+    const LOCAL_BUTTON = `//button[contains(normalize-space(.), "Analyze on this device")]`;
+    await sleep(1500);
+    await safari.run(
+      `document.evaluate(arguments[0], document, null, 9, null)
+         .singleNodeValue.scrollIntoView({ block: "center" })`,
+      LOCAL_BUTTON,
+    );
+    await sleep(500);
+    await safari.click(await safari.xpath(LOCAL_BUTTON));
     const state = await waitFor(
       () =>
         safari.run(`
@@ -538,6 +552,12 @@ if (wanted.length) {
       let safari;
       let result;
       try {
+        // A fresh Safari each time, so the automation tab is the one in
+        // front: a background tab is throttled, and the screenshots would
+        // show some other tab.
+        await simctl("terminate", device.udid, "com.apple.mobilesafari").catch(
+          () => {},
+        );
         safari = await openSafari(driver.base, device.udid);
         await safari.timeouts(120_000);
         result = await checks[name]({ safari, base, shot, device });
