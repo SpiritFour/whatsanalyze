@@ -113,32 +113,40 @@ export function pickSlices(messages, limits) {
   // hearts in a six-message goodnight says less than a real conversation.
   const substantial = convs.filter((c) => c.end - c.start >= 10);
   const pool = substantial.length >= 3 ? substantial : convs;
+  // Over a long chat, the reading should span its years: of two similar
+  // exchanges the more recent wins, and one from a month already read
+  // counts for less. `spread` is 1 for a chat of a year or more.
+  const first = messages[0]?.t ?? 0;
+  const last = messages[messages.length - 1]?.t ?? 0;
+  const spread = Math.min(1, (last - first) / (365 * 864e5));
+  // "Nearby": within a stretch of a twelfth of the chat, at least 3 months.
+  const near = Math.max(90 * 864e5, (last - first) / (2 * limits.slices));
+  const weigh = (conv, score) => {
+    const t = messages[conv.start].t;
+    const recency = last > first ? (t - first) / (last - first) : 1;
+    const nearby = picked.some((p) => Math.abs(messages[p.start].t - t) < near);
+    return (
+      score * (1 + 0.3 * spread * recency) * (nearby ? 1 - 0.3 * spread : 1)
+    );
+  };
+
   for (const kind of ["heated", "warm", "funny"]) {
     let best = null;
     for (const conv of pool) {
       if (taken(conv)) continue;
       const w = bestWindow(messages, conv.start, conv.end, size, kind);
       // A burst in 30 messages beats one in 6.
-      const score = w.score * Math.min(1, (w.end - w.start) / 12);
-      if (!best || score > best.score) best = { conv, ...w, score };
+      const density = w.score * Math.min(1, (w.end - w.start) / 12);
+      const score = weigh(conv, density);
+      if (!best || score > best.score) best = { conv, ...w, score, density };
     }
-    if (best && best.score >= MIN_DENSITY[kind]) {
+    if (best && best.density >= MIN_DENSITY[kind]) {
       take(kind, best.conv, {
         start: best.start,
         end: best.end,
         score: best.score,
       });
     }
-  }
-
-  const longest = convs
-    .filter((c) => !taken(c))
-    .sort((a, b) => b.end - b.start - (a.end - a.start))[0];
-  if (longest) {
-    take("longest", longest, {
-      ...middle(longest, size),
-      score: longest.end - longest.start,
-    });
   }
 
   // The latest exchange of a few messages, even if shorter than the rest:
@@ -155,11 +163,20 @@ export function pickSlices(messages, limits) {
     });
   }
 
+  const longest = convs
+    .filter((c) => !taken(c))
+    .map((c) => ({ c, score: weigh(c, c.end - c.start) }))
+    .sort((a, b) => b.score - a.score)[0]?.c;
+  if (longest) {
+    take("longest", longest, {
+      ...middle(longest, size),
+      score: longest.end - longest.start,
+    });
+  }
+
   // A long chat: cut its time into as many stretches as there are slices,
   // and read the busiest conversation of each stretch nothing came from yet,
   // so the reading isn't only about one season.
-  const first = messages[0]?.t ?? 0;
-  const last = messages[messages.length - 1]?.t ?? 0;
   if (last - first > 180 * 864e5) {
     const n = limits.slices;
     const stretch = (i) =>
