@@ -1,7 +1,7 @@
 import { chatFacts, conversations } from "./facts";
 import { detectLanguage, isInLanguage } from "./language";
 import { SLICE_LIMITS, pickSlices } from "./slices";
-import { checkNote, checkSlice } from "./validate";
+import { checkNote, checkSlice, misattributed } from "./validate";
 import { composeReading, duration } from "./compose";
 import { parseAnswer } from "./tasks";
 import { readChat, runKey } from "./pipeline";
@@ -195,6 +195,22 @@ describe("validate", () => {
     expect(out.about).toBeNull();
     expect(out.issues).toContain("about:language");
     expect(out.topic).toBe("Konzertkarten");
+  });
+
+  it("drops a sentence that gives someone else's words to a person", () => {
+    // In the fight, Person B forgot the tickets and Person A is disappointed.
+    expect(
+      misattributed(
+        "Person B checks if tickets are left and apologises.",
+        slice,
+      ),
+    ).toBe(false);
+    expect(
+      misattributed("Person A apologises because work was crazy.", slice),
+    ).toBe(true);
+    expect(
+      misattributed("They argue about forgotten concert tickets.", slice),
+    ).toBe(false);
   });
 
   it("checks the note on a question", () => {

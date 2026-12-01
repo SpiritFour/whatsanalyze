@@ -8,7 +8,6 @@
 import { isInLanguage } from "./language.js";
 import { FIRST_NAMES } from "./names.js";
 import { TONES } from "./templates.js";
-import { ABOUT_EXAMPLE } from "./tasks.js";
 
 const norm = (text) =>
   String(text ?? "")
@@ -78,6 +77,56 @@ export function proseIssues(
   return [...new Set(issues)];
 }
 
+/** Words that say who did something, not what: no evidence either way. */
+const VERBS = new Set(
+  "says said asks asked tells told writes wrote replies replied answers answered suggests suggested mentions mentioned sends sent shares shared agrees agreed wants wanted thinks thought feels felt then also that they them with about their sagt fragt schreibt antwortet schlägt erzählt meint findet möchte will dann auch dass über ihre sich dice pregunta escribe responde propone dit demande écrit répond propose dice chiede scrive risponde propone diz pergunta escreve responde sugere".split(
+    " ",
+  ),
+);
+const stems = (text) =>
+  (
+    String(text)
+      .toLowerCase()
+      .match(/\p{L}{4,}/gu) ?? []
+  )
+    .filter((w) => !VERBS.has(w))
+    .map((w) => w.slice(0, 5));
+
+/**
+ * Does a "Person X does …" clause point at what someone else wrote? Its
+ * content words are looked up in X's messages and in everyone else's; a
+ * clause only the others' messages match was given to the wrong person.
+ */
+export function misattributed(sentence, slice) {
+  for (const m of String(sentence).matchAll(
+    /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b([^.,;:!?]*)/g,
+  )) {
+    const alias = `Person ${m[1]}`;
+    const clause = stems(m[2].split(/\b(?:and|und|y|et|e)\b/)[0]).slice(0, 6);
+    if (!clause.length) continue;
+    const own = new Set(
+      stems(
+        slice.lines
+          .filter((l) => l.a === alias)
+          .map((l) => l.x)
+          .join(" "),
+      ),
+    );
+    const other = new Set(
+      stems(
+        slice.lines
+          .filter((l) => l.a !== alias)
+          .map((l) => l.x)
+          .join(" "),
+      ),
+    );
+    const mine = clause.filter((w) => own.has(w)).length;
+    const theirs = clause.filter((w) => other.has(w) && !own.has(w)).length;
+    if (theirs > 0 && mine === 0) return true;
+  }
+  return false;
+}
+
 /**
  * A slice description, slot by slot: each is the value to use or null.
  *
@@ -110,13 +159,13 @@ export function checkSlice(answer, slice, lang) {
     lang,
     source,
     aliases,
-    maxWords: 5,
+    maxWords: 6,
   });
   if (/Person [A-Z]/.test(topic)) topicIssues.push("person_as_topic");
   if (EMPTY_TOPICS.has(norm(topic)) || NOT_A_SUBJECT.test(topic)) {
     topicIssues.push("empty_topic");
   }
-  if (topic.length > 48) topicIssues.push("too_long");
+  if (topic.length > 56) topicIssues.push("too_long");
   if (topicIssues.length) {
     issues.push(...topicIssues.map((i) => `topic:${i}`));
     topic = null;
@@ -135,15 +184,9 @@ export function checkSlice(answer, slice, lang) {
   });
   // Who did what is where a small model goes wrong: the sentence says what
   // happens, and the highlight (quoted, with its author) says who.
-  const example = norm(ABOUT_EXAMPLE[lang] ?? ABOUT_EXAMPLE.en);
-  if (
-    norm(about) === example ||
-    norm(about).includes(norm(example.split(" ").slice(1, 4).join(" ")))
-  ) {
-    aboutIssues.push("copied_example");
-  }
-  if (/\b(?:Person|Persona|Personne|Pessoa)\s+[A-Z]{1,2}\b/.test(about))
-    aboutIssues.push("names_person");
+  // Who did what is where a small model goes wrong ("Person A cancels"
+  // when Person B did): each "Person X …" must be about X's own messages.
+  if (misattributed(about, slice)) aboutIssues.push("misattributed");
   if (aboutIssues.length) {
     issues.push(...aboutIssues.map((i) => `about:${i}`));
     about = null;
