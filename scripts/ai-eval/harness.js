@@ -111,7 +111,7 @@ async function run(job) {
   const blob = await (await fetch(`/api/chat?id=${encodeURIComponent(job.chat)}`)).blob();
   const parsed = await parseChatFile(new File([blob], job.file ?? `${job.chat}.txt`));
   const model = LOCAL_MODELS[job.model](device.f16 !== false);
-  const { digest, anonymize } = buildDigest(
+  const { digest, anonymize, messages } = buildDigest(
     parsed.messages,
     localTranscriptChars(model),
   );
@@ -165,11 +165,14 @@ async function run(job) {
         }
         if (p.phase !== "download") progress.push({ ...p, at: performance.now() - t0 });
       },
-      ask,
+      // Older pipelines take (…, ask) and ignore the rest.
+      ask && { ...ask, preset: job.preset },
+      messages,
     );
     Object.assign(result, {
       ok: true,
       insights: out.insights,
+      log: out.log ?? null,
       parts: out.parts.length,
       read: out.parts.reduce((sum, part) => sum + countLines(part), 0),
     });

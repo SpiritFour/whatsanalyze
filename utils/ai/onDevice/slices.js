@@ -25,13 +25,13 @@ export const SLICE_KINDS = ["heated", "warm", "funny", "longest", "recent", "era
 
 /** Words that say nothing about a subject, for a slice's keywords. */
 const COMMON = new Set(
-  `the and you that this with have for are was but not just what they there them then than your yours about would could should will can cant can't dont don't im i'm its it's yes yeah yea okay haha like know think good really also some when where want going gonna wanna been were here very much more time today tomorrow tonight now well still back only even make made need come came get got see ill i'll ive i've youre you're thats that's und ich nicht das die der ist du es zu mit auf ein eine einen einem sich auch wie aber noch mal schon wir sie hab habe bin bist was wenn dann doch ja jetzt nur oder mir dich dir mich gut heute morgen gerade weil kann einfach okay oki ganz dass sind war hast hat wird würde kannst muss echt wieder halt eben gleich bitte danke sehr viel mehr alles nichts immer nie hier dort los machen mach geht gehen kommt kommen haben schön glaube vielleicht los el los las que por con para una pero como más muy está estoy también eso esta este bien hoy ahora hay porque todo nada pues jaja les est je tu il elle nous vous pas une des du pour dans avec mais c'est ça oui très bien aussi suis mon ma tes ton qui sur gli che per con sono sei anche molto questo quello bene oggi adesso perché tutto noi lui lei della nel non um uma com para em do da dos das mas você eu também muito está estou isso aqui agora então tudo bem nós ele ela kkkk`.split(
+  `the and you that this with have for are was but not just what they there them then than your yours about would could should will can cant can't dont don't im i'm its it's yes yeah yea okay haha like know think good really also some when where want going gonna wanna been were here very much more time today tomorrow tonight now well still back only even make made need come came get got see ill one two first last sure thing things maybe actually i'll ive i've youre you're thats that's und ich nicht das die der ist du es zu mit auf ein eine einen einem sich auch wie aber noch mal schon wir sie hab habe bin bist was wenn dann doch ja jetzt nur oder mir dich dir mich gut heute morgen gerade weil kann einfach okay oki ganz dass sind war hast hat wird würde kannst muss echt wieder halt eben gleich bitte danke sehr viel mehr alles nichts immer nie hier dort los machen mach geht gehen kommt kommen haben schön glaube vielleicht los el los las que por con para una pero como más muy está estoy también eso esta este bien hoy ahora hay porque todo nada pues jaja les est je tu il elle nous vous pas une des du pour dans avec mais c'est ça oui très bien aussi suis mon ma tes ton qui sur gli che per con sono sei anche molto questo quello bene oggi adesso perché tutto noi lui lei della nel non um uma com para em do da dos das mas você eu também muito está estou isso aqui agora então tudo bem nós ele ela kkkk`.split(
     /\s+/,
   ),
 );
 
 const tokens = (text) =>
-  (String(text).toLowerCase().match(/\p{L}[\p{L}'-]{2,}/gu) ?? []).filter(
+  (String(text).toLowerCase().match(/\p{L}[\p{L}'-]{3,}/gu) ?? []).filter(
     (w) => !COMMON.has(w) && w !== "person",
   );
 
@@ -96,9 +96,13 @@ export function pickSlices(messages, limits) {
   const taken = (c) => picked.some((p) => p.conv === c);
   const take = (kind, conv, window) => picked.push({ kind, conv, ...window });
 
+  // Ten messages or more, where a chat has such exchanges: a burst of
+  // hearts in a six-message goodnight says less than a real conversation.
+  const substantial = convs.filter((c) => c.end - c.start >= 10);
+  const pool = substantial.length >= 3 ? substantial : convs;
   for (const kind of ["heated", "warm", "funny"]) {
     let best = null;
-    for (const conv of convs) {
+    for (const conv of pool) {
       if (taken(conv)) continue;
       const w = bestWindow(messages, conv.start, conv.end, size, kind);
       // A burst in 30 messages beats one in 6.
@@ -126,21 +130,25 @@ export function pickSlices(messages, limits) {
     });
   }
 
-  // A long chat: the busiest conversation of each stretch of time that
-  // nothing picked so far comes from.
+  // A long chat: cut its time into as many stretches as there are slices,
+  // and read the busiest conversation of each stretch nothing came from yet,
+  // so the reading isn't only about one season.
   const first = messages[0]?.t ?? 0;
   const last = messages[messages.length - 1]?.t ?? 0;
-  const stretches = Math.max(0, limits.slices - picked.length);
-  if (stretches && last - first > 180 * 864e5) {
-    for (let k = 0; k < stretches; k++) {
-      const from = first + ((last - first) * k) / stretches;
-      const to = first + ((last - first) * (k + 1)) / stretches;
-      const inStretch = (i) => messages[i].t >= from && messages[i].t < to;
-      if (picked.some((p) => inStretch(p.start))) continue;
-      const busiest = convs
-        .filter((c) => inStretch(c.start) && !taken(c))
-        .sort((a, b) => b.end - b.start - (a.end - a.start))[0];
-      if (busiest) take("era", busiest, { ...middle(busiest, size), score: 0 });
+  if (last - first > 180 * 864e5) {
+    const n = limits.slices;
+    const stretch = (i) => Math.min(n - 1, Math.floor(((messages[i].t - first) / (last - first + 1)) * n));
+    const covered = new Set(picked.map((p) => stretch(p.start)));
+    const busiest = new Map();
+    for (const c of convs) {
+      const k = stretch(c.start);
+      if (covered.has(k) || taken(c)) continue;
+      const best = busiest.get(k);
+      if (!best || c.end - c.start > best.end - best.start) busiest.set(k, c);
+    }
+    const eras = [...busiest.values()].sort((a, b) => b.end - b.start - (a.end - a.start));
+    for (const conv of eras.slice(0, Math.max(0, n - picked.length))) {
+      take("era", conv, { ...middle(conv, size), score: 0 });
     }
   }
 
@@ -176,7 +184,7 @@ function toSlice(messages, picked, limits, k) {
   const keywords = [...counts.entries()]
     .filter(([, c]) => c >= 2)
     .sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)
-    .slice(0, 3)
+    .slice(0, 2)
     .map(([w]) => w);
   return {
     id: `s${k + 1}`,

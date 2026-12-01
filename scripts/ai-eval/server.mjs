@@ -38,12 +38,12 @@ export const DEFAULTS = {
 };
 
 /** esbuild comes with nuxt; borrowed rather than added as a dependency. */
-const esbuild = createRequire(
+export const esbuild = createRequire(
   createRequire(import.meta.url).resolve("nuxt/package.json"),
 )("esbuild");
 
 /** `~/x` is the repository root, as in Nuxt. */
-const tildePlugin = {
+export const tildePlugin = {
   name: "tilde",
   setup(build) {
     build.onResolve({ filter: /^~\// }, (args) =>

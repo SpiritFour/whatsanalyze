@@ -1,0 +1,130 @@
+/**
+ * Every slot the model fills is checked before it reaches the reading: in
+ * the language asked for, the right size, naming only people who are there,
+ * and claiming nothing (a quote, a name, a number) its source doesn't hold.
+ * A slot that fails is dropped and compose.js uses its template instead;
+ * the reason goes into the run's log so the eval can count it.
+ */
+import { isInLanguage } from "./language.js";
+import { FIRST_NAMES } from "./names.js";
+import { TONES } from "./templates.js";
+
+const norm = (text) =>
+  String(text ?? "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[’`´]/g, "'")
+    .replace(/[^\p{L}\p{N}'\s]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const PLACEHOLDER = /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g;
+const QUOTED = /["“”„«»]([^"“”„«»\n]{3,240})["“”«»]/g;
+
+/** Topics that fit every chat, in the six languages: no topic at all. */
+const EMPTY_TOPICS = new Set(
+  "chat conversation conversations talk talking messages message everyday life daily life various topics small talk unterhaltung gespräch gespräche nachrichten alltag smalltalk verschiedenes conversación charla mensajes vida diaria conversation discussion messages quotidien conversa mensagens dia a dia conversazione chiacchiere messaggi quotidianità"
+    .split(" "),
+);
+
+/**
+ * Problems with a piece of model prose, or [] if it may be shown.
+ *
+ * @param {string} text
+ * @param {{ lang: string, source: string, aliases: string[],
+ *   minWords?: number, maxWords?: number }} context
+ *   `source`: everything the model was shown; what the text may draw on.
+ */
+export function proseIssues(text, { lang, source, aliases, minWords = 1, maxWords = 40 }) {
+  const issues = [];
+  const s = String(text ?? "").trim();
+  const words = s.split(/\s+/).filter(Boolean).length;
+  if (!s) return ["empty"];
+  if (words < minWords) issues.push("too_short");
+  if (words > maxWords) issues.push("too_long");
+  if (!isInLanguage(s.replace(QUOTED, " "), lang)) issues.push("language");
+  if (/[{}<>]|```|\\n/.test(s)) issues.push("markup");
+  const known = new Set(aliases);
+  for (const m of s.matchAll(PLACEHOLDER)) {
+    if (!known.has(`Person ${m[1]}`)) issues.push("unknown_person");
+  }
+  const haystack = ` ${norm(source)} `;
+  for (const m of s.matchAll(QUOTED)) {
+    if (!haystack.includes(` ${norm(m[1])} `) && !haystack.includes(norm(m[1]))) {
+      issues.push("quote_not_in_source");
+    }
+  }
+  for (const word of s.match(/\p{Lu}\p{Ll}+/gu) ?? []) {
+    const w = word.toLowerCase();
+    if (FIRST_NAMES.has(w) && !haystack.includes(` ${w} `)) issues.push("invented_name");
+  }
+  // Numbers come from code: one the source doesn't have was made up.
+  for (const n of s.replace(PLACEHOLDER, "").match(/\d+(?:[.,:]\d+)*/g) ?? []) {
+    if (!String(source).includes(n)) issues.push("invented_number");
+  }
+  return [...new Set(issues)];
+}
+
+/**
+ * A slice description, slot by slot: each is the value to use or null.
+ *
+ * @param {Record<string, unknown> | null} answer parsed model output
+ * @param {{ lines: { n: number, a: string, x: string }[] }} slice
+ * @param {string} lang
+ * @returns {{ topic: string | null, about: string | null, tone: string | null,
+ *   moment: number | null, issues: string[] }}
+ */
+export function checkSlice(answer, slice, lang) {
+  const issues = [];
+  if (!answer) return { topic: null, about: null, tone: null, moment: null, issues: ["unparsed"] };
+  const source = slice.lines.map((l) => `${l.a}: ${l.x}`).join("\n");
+  const aliases = [...new Set(slice.lines.map((l) => l.a))];
+
+  let topic = typeof answer.topic === "string" ? answer.topic.trim().replace(/[.!]+$/, "") : "";
+  const topicIssues = proseIssues(topic, { lang, source, aliases, maxWords: 5 });
+  if (/Person [A-Z]/.test(topic)) topicIssues.push("person_as_topic");
+  if (EMPTY_TOPICS.has(norm(topic))) topicIssues.push("empty_topic");
+  if (topic.length > 48) topicIssues.push("too_long");
+  if (topicIssues.length) {
+    issues.push(...topicIssues.map((i) => `topic:${i}`));
+    topic = null;
+  } else {
+    topic = topic.charAt(0).toUpperCase() + topic.slice(1);
+  }
+
+  let about = typeof answer.about === "string" ? answer.about.trim() : "";
+  const aboutIssues = proseIssues(about, { lang, source, aliases, minWords: 4, maxWords: 30 });
+  if (aboutIssues.length) {
+    issues.push(...aboutIssues.map((i) => `about:${i}`));
+    about = null;
+  } else if (!/[.!?…]$/.test(about)) {
+    about = `${about}.`;
+  }
+
+  const tone = TONES.includes(answer.tone) ? answer.tone : null;
+  if (!tone) issues.push("tone:invalid");
+
+  let moment = Number.isInteger(answer.moment) ? answer.moment : null;
+  const line = slice.lines.find((l) => l.n === moment);
+  // A highlight has to say something: "ok" or one emoji is no moment.
+  if (!line || line.x.replace(/\p{Extended_Pictographic}/gu, "").trim().split(/\s+/).length < 3) {
+    issues.push("moment:invalid");
+    moment = null;
+  }
+  return { topic, about, tone, moment, issues };
+}
+
+/**
+ * The answer to the reader's question, or null with the reasons.
+ *
+ * @param {Record<string, unknown> | null} parsed
+ * @param {{ lang: string, source: string, aliases: string[] }} context
+ */
+export function checkAnswer(parsed, context) {
+  const text = typeof parsed?.answer === "string" ? parsed.answer.trim() : "";
+  const issues = proseIssues(text, { ...context, minWords: 15, maxWords: 140 });
+  const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => s.length > 2).length;
+  if (sentences < 2 || sentences > 7) issues.push("sentences");
+  if (/\bas an ai\b|\blanguage model\b|\bals ki\b/i.test(text)) issues.push("meta");
+  return { answer: issues.length ? null : text, issues: [...new Set(issues)] };
+}

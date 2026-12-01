@@ -74,6 +74,7 @@ const newPerson = (alias) => ({
   laugh: 0,
   warm: 0,
   plan: 0,
+  sorry: 0,
   night: 0,
   starts: 0,
   replies: [],
@@ -110,6 +111,7 @@ export function chatFacts(messages, aliases) {
     if (MARKERS.laugh.test(m.x)) p.laugh += 1;
     if (MARKERS.warm.test(m.x)) p.warm += 1;
     if (MARKERS.plan.test(m.x)) p.plan += 1;
+    if (MARKERS.sorry.test(m.x)) p.sorry += 1;
     const hour = new Date(m.t).getHours();
     if (hour >= 23 || hour < 4) p.night += 1;
     if (i > 0) {
@@ -141,6 +143,7 @@ export function chatFacts(messages, aliases) {
       laughs: p.laugh,
       warmRate: p.warm / p.messages,
       planRate: p.plan / p.messages,
+      sorryRate: p.sorry / p.messages,
       nightRate: p.night / p.messages,
       burstRate: p.bursts / p.messages,
       starts: p.starts,
