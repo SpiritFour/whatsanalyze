@@ -166,7 +166,9 @@ export async function waitForHttp(url, timeoutMs = 60_000) {
     try {
       const response = await fetch(url);
       if (response.ok) return;
-    } catch {}
+    } catch {
+      // not listening yet
+    }
     await sleep(500);
   }
   throw new Error(`${url} did not answer within ${timeoutMs / 1000}s`);
