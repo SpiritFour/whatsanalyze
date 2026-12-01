@@ -77,6 +77,10 @@ export function proseIssues(
   return [...new Set(issues)];
 }
 
+/** I, we and you, in the six languages: a message retold, not described. */
+const FIRST_PERSON =
+  /(?:^|[^\p{L}])(?:i|i'm|i'll|i've|my|me|we|our|you|your|ich|mir|mich|mein\w*|wir|uns|du|dich|dir|yo|mi|me|nosotros|tú|je|j'|moi|nous|tu|io|noi|eu|nós|você)(?=[^\p{L}']|$)/iu;
+
 /** Words that say who did something, not what: no evidence either way. */
 const VERBS = new Set(
   "says said asks asked tells told writes wrote replies replied answers answered suggests suggested mentions mentioned sends sent shares shared agrees agreed wants wanted thinks thought feels felt then also that they them with about their sagt fragt schreibt antwortet schlägt erzählt meint findet möchte will dann auch dass über ihre sich dice pregunta escribe responde propone dit demande écrit répond propose dice chiede scrive risponde propone diz pergunta escreve responde sugere".split(
@@ -187,6 +191,8 @@ export function checkSlice(answer, slice, lang) {
   // Who did what is where a small model goes wrong ("Person A cancels"
   // when Person B did): each "Person X …" must be about X's own messages.
   if (misattributed(about, slice)) aboutIssues.push("misattributed");
+  // "I forgot to help Max" is a message retold, not a description of one.
+  if (FIRST_PERSON.test(about)) aboutIssues.push("first_person");
   if (aboutIssues.length) {
     issues.push(...aboutIssues.map((i) => `about:${i}`));
     about = null;

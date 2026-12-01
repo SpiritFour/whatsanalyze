@@ -213,6 +213,21 @@ describe("validate", () => {
     ).toBe(false);
   });
 
+  it("drops a message retold in the first person", () => {
+    const out = checkSlice(
+      {
+        topic: "tickets",
+        about: "I forgot the tickets again, sorry.",
+        tone: "tense",
+        moment: 2,
+      },
+      slice,
+      "en",
+    );
+    expect(out.about).toBeNull();
+    expect(out.issues).toContain("about:first_person");
+  });
+
   it("checks the note on a question", () => {
     const source = "Person A: Why did you forget the concert tickets again?";
     expect(

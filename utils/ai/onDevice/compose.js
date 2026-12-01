@@ -426,8 +426,16 @@ export function composeReading({
     });
   }
 
-  const tones = slices.map((s) => described[s.id]?.tone);
-  const tone = dominantTone(tones) ?? toneFromFacts(facts);
+  // The heated excerpt was picked for its friction: it says nothing about
+  // the chat's usual tone. And a whole chat is only tense or heavy if its
+  // messages say so too: the 1B model reads "tense" into nearly anything.
+  const tones = slices
+    .filter((s) => s.kind !== "heated")
+    .map((s) => described[s.id]?.tone);
+  let tone = dominantTone(tones) ?? toneFromFacts(facts);
+  if ((tone === "tense" || tone === "sad") && (facts.tenseRate ?? 0) < 0.03) {
+    tone = toneFromFacts(facts);
+  }
 
   const summaryTopics = topics.slice(0, 3).map((x) => x.raw);
   const opening = summaryTopics.length

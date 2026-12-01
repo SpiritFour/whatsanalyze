@@ -31,6 +31,11 @@ node scripts/ai-eval/score.mjs before after
 - `--lang auto`: the chat's own language (default), or one of en/de/es/fr/pt/it.
 - `--only id,id`, `--timeout 900`, `--headed`, `--port 4390`.
 
+`replay.mjs <run> --chats …` re-runs a finished run's readings with the
+current code but the model answers recorded in that run: a change to the
+checks or the composition is re-scored in seconds, without a GPU (a change
+to the prompts or the slices needs a real run).
+
 `dry-run.mjs <chat> [lang] [preset]` prints the slices and the reading the
 templates make with no model at all, in well under a second.
 

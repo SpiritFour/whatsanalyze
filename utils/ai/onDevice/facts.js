@@ -178,6 +178,8 @@ export function chatFacts(messages, aliases) {
   let recent = 0;
   for (let i = n - 1; i >= 0 && messages[i].t >= recentFrom; i--) recent += 1;
   const laughs = list.reduce((s, p) => s + p.laughs, 0);
+  let tense = 0;
+  for (const m of messages) if (MARKERS.tense.test(m.x)) tense += 1;
 
   return {
     messages: n,
@@ -192,5 +194,6 @@ export function chatFacts(messages, aliases) {
     nightRate:
       list.reduce((s, p) => s + p.nightRate * p.messages, 0) / Math.max(1, n),
     laughRate: laughs / Math.max(1, n),
+    tenseRate: tense / Math.max(1, n),
   };
 }
