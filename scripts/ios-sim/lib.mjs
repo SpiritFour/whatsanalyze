@@ -6,6 +6,8 @@
 import { execFile, execFileSync, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import net from "node:net";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { basename, join } from "node:path";
 
 const run = promisify(execFile);
 
@@ -91,6 +93,30 @@ export async function enableRemoteAutomation(udid) {
     );
   }
   await simctl("terminate", udid, "com.apple.mobilesafari").catch(() => {});
+}
+
+/**
+ * Puts files in Files > On My iPhone, so the real file picker (Safari's
+ * "Choose File", the app's importer) can pick them. Returns the folder.
+ */
+export async function stageFiles(udid, files) {
+  const groups = await simctl(
+    "get_app_container",
+    udid,
+    "com.apple.DocumentsApp",
+    "groups",
+  );
+  const line = groups
+    .split("\n")
+    .find((l) => l.startsWith("group.com.apple.FileProvider.LocalStorage"));
+  if (!line)
+    throw new Error(
+      "Files has no local storage on this simulator yet: open Files once.",
+    );
+  const folder = join(line.split("\t")[1].trim(), "File Provider Storage");
+  mkdirSync(folder, { recursive: true });
+  for (const file of files) copyFileSync(file, join(folder, basename(file)));
+  return folder;
 }
 
 /** The whole screen, native sheets included (WebDriver sees only the page). */
@@ -203,9 +229,9 @@ export async function openSafari(driverBase, udid) {
     } catch (error) {
       if (attempt >= 3) {
         error.message +=
-          "\nSafari in this simulator doesn't accept automation. iOS 27 ignores" +
-          " the defaults key: turn on Settings > Apps > Safari > Advanced >" +
-          " Remote Automation once, or pass --device with an iOS 26 simulator.";
+          "\nSafari in this simulator doesn't accept WebDriver. iOS 27" +
+          " simulators have no Remote Automation switch; pass --device with" +
+          " an iOS 26 simulator (docs/ios-validation.md).";
         throw error;
       }
       await simctl("terminate", udid, "com.apple.mobilesafari").catch(() => {});
@@ -219,6 +245,7 @@ export async function openSafari(driverBase, udid) {
     );
 
   return {
+    sessionPath: s,
     capabilities: created.capabilities,
     go: (url) => call("POST", `${s}/url`, { url }),
     url: () => call("GET", `${s}/url`),

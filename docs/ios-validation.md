@@ -15,9 +15,10 @@ anyone picks up a phone.
   [whatsanalyze-ios](https://github.com/SpiritFour/whatsanalyze-ios) cloned
   next to this repo (`../whatsanalyze-ios`). Keep both out of iCloud-synced
   folders: iCloud evicts files and builds stall.
-- **iOS 27 simulators only:** turn on Settings > Apps > Safari > Advanced >
-  Remote Automation once in that simulator. iOS 26 simulators get it from
-  the script. Without it Safari refuses WebDriver, and the script says so.
+- For the scripted checks, an **iOS 26 simulator** (Xcode > Settings >
+  Components). Safari in iOS 27 simulators doesn't accept WebDriver: it has
+  no Remote Automation switch. Pass `--device "iPhone 17 Pro"` (or set
+  `IOS_SIM_DEVICE`). Use iOS 27 for the tapped flows below.
 
 ## The website in Simulator Safari
 
@@ -27,25 +28,40 @@ pnpm ios:web          # or: make ios-web
 ```
 
 This serves `dist/` over http on port 4380, boots a simulator (or reuses a
-booted one), opens the site with `xcrun simctl openurl`, and runs these
-checks in the real Safari through `safaridriver`:
+booted one), opens the site with `xcrun simctl openurl`, and runs checks in
+the real Safari through `safaridriver`. Each check writes screenshots of the
+whole screen, native sheets included, plus a `report.md`, to
+`test-results/ios-sim/<time>/`. **Look at the screenshots.** A check can pass
+while the page looks wrong.
 
-| Check | What it proves |
-|---|---|
-| `pdf-print` | In the PDF tool, the first tap on Print makes the PDF and turns the button into "Open PDF to print". The second tap opens the share sheet with the PDF. No tab opens early, and no about:blank tab is left (#554). |
-| `pdf-download` | Download makes the PDF and leaves no blank tab. The screenshot shows iOS's download prompt. |
-| `share` | A results card's share button opens the share sheet with an image. |
-| `big-chat` | A 40,000-message chat is analysed, and the tab's memory stays under 1500 MB. |
-| `ai-start` | The on-device AI finds a GPU and starts loading the model, or says why it can't. The download is stopped right after it starts. |
+| Check | What it proves | How |
+|---|---|---|
+| `big-chat` | A 40,000-message chat is analysed, and the tab's memory stays under 1500 MB. | scripted |
+| `ai-start` | The on-device AI starts, or says why it can't. In the simulator, WebGPU has no adapter, so the card must say so. | scripted |
+| `pdf-print` | In the PDF tool, the first tap on Print makes the PDF and the button says "Open PDF to print". The second tap opens the share sheet with the PDF. No tab opens early, and no about:blank tab is left (#554). | tapped |
+| `pdf-download` | Download makes the PDF and leaves no blank tab. | tapped |
+| `share` | A results card's share button opens the share sheet with an image. | tapped |
 
-Each check writes screenshots of the whole screen, share sheets included, to
-`test-results/ios-sim/<time>/`, with a `report.md`. **Look at the
-screenshots.** A check can pass while the page looks wrong.
+**The tapped flows need real taps.** The share sheet only opens on a real
+user gesture. safaridriver loads pages and runs scripts in Simulator Safari,
+but its taps never complete there. A WebDriver session also blocks taps from
+outside. So these checks report **blocked** when scripted. Walk through
+them with the iOS Simulator tool instead (Claude does this itself):
+
+```bash
+pnpm ios:web --checks none --stage-fixtures --open /tools/whatsapp-to-pdf/
+```
+
+`--stage-fixtures` copies `tests/fixtures/*.txt` to Files > On My iPhone.
+Then tap: Make my PDF > Select Chat File > Browse > `chat_example` > scroll
+to Print > tap > wait for "Open PDF to print" > tap. The share sheet must
+show the PDF, and its Print must open a print preview of every page. Take a
+screenshot of each step (`xcrun simctl io booted screenshot <file>`).
 
 Options:
 
 ```bash
-pnpm ios:web --checks pdf-print,share    # some checks
+pnpm ios:web --checks big-chat           # some checks
 pnpm ios:web --checks none --open /wrapped/   # just open a page and screenshot it
 pnpm ios:web --serve dev                 # nuxt dev (http) instead of dist/
 pnpm ios:web --base-url https://whatsanalyze-80665--pr564-….web.app   # a PR preview
@@ -60,9 +76,8 @@ Limits:
   a budget instead. A pass is a good sign, not a guarantee.
 - WebGPU in the simulator runs on the Mac's GPU, so `ai-start` shows that
   the start works, not how fast the model runs on a phone.
-- Checks pick the chat file from a script, not through the native file
-  picker. To test the picker itself, tap through it with the iOS Simulator
-  tool.
+- The scripted checks put the chat in from a script, not through the native
+  file picker. The tapped flows above go through the real picker.
 
 The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
 every PR into `dev`. Run the simulator checks before merging anything that

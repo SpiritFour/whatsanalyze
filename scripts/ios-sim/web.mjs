@@ -31,6 +31,7 @@ import {
   portInUse,
   screenshot,
   simctl,
+  stageFiles,
   sleep,
   startSafaridriver,
   waitForHttp,
@@ -51,6 +52,7 @@ const { values: opts } = parseArgs({
     out: { type: "string" },
     "big-chat-messages": { type: "string", default: "40000" },
     "memory-budget-mb": { type: "string", default: "1500" },
+    "stage-fixtures": { type: "boolean", default: false },
   },
 });
 
@@ -185,13 +187,42 @@ const upload = (safari, selector, text, name) =>
     name,
   );
 
+/**
+ * A tap iOS completes. WebDriver taps where the element is: one still
+ * scrolling, or under Safari's floating toolbar at the bottom, gets only
+ * touchstart, and no click ever follows. So scroll it to the middle at
+ * once and wait until it stands still.
+ */
 async function tap(safari, selector) {
-  await safari.run(
-    `document.querySelector(arguments[0]).scrollIntoView({ block: "center" })`,
-    selector,
+  let last = "";
+  for (let i = 0; i < 20; i++) {
+    const where = await safari.run(
+      `const el = document.querySelector(arguments[0]);
+       el.scrollIntoView({ block: "center", behavior: "instant" });
+       const r = el.getBoundingClientRect();
+       return Math.round(r.top) + "," + Math.round(r.left);`,
+      selector,
+    );
+    if (where === last) break;
+    last = where;
+    await sleep(250);
+  }
+  const before = (await recorded(safari)).clicks.length;
+  await safari.click(await safari.css(selector)).catch(() => {});
+  const arrived = () =>
+    recorded(safari).then((wa) => wa.clicks.length > before);
+  if (await waitFor(arrived, 3000, "").catch(() => false)) return;
+
+  // safaridriver's taps don't reach Simulator Safari here, and a WebDriver
+  // session blocks real taps too. The share sheet needs a real tap, so this
+  // flow is left to the iOS Simulator tool (docs/ios-validation.md).
+  const error = new Error(
+    `the tap on ${selector} never reached the page: WebDriver can't tap in ` +
+      "this simulator. Check it with --checks none --stage-fixtures and the " +
+      "iOS Simulator tool",
   );
-  await sleep(300);
-  await safari.click(await safari.css(selector));
+  error.blocked = true;
+  throw error;
 }
 
 const recorded = (safari) => safari.run(`return window.__wa`);
@@ -445,7 +476,7 @@ const checks = {
       `const card = document.querySelector(arguments[0]);
        const button = card && card.querySelector(".mode-card__btn");
        const note = card && card.querySelector(".mode-card__note");
-       if (button) button.scrollIntoView({ block: "center" });
+       if (button) button.scrollIntoView({ block: "center", behavior: "instant" });
        return { text: card ? card.innerText : "",
                 button: button ? button.innerText.trim() : null,
                 disabled: !!(button && button.disabled),
@@ -533,6 +564,13 @@ log(
 await boot(device);
 await enableRemoteAutomation(device.udid);
 
+if (opts["stage-fixtures"]) {
+  const folder = await stageFiles(device.udid, [
+    join(ROOT, "tests/fixtures/chat_example.txt"),
+    join(ROOT, "tests/fixtures/wrapped_group_ios.txt"),
+  ]);
+  log(`fixtures in Files > On My iPhone (${folder})`);
+}
 await simctl("openurl", device.udid, base + opts.open);
 await sleep(4000);
 await screenshot(device.udid, join(OUT, "00-opened.png"));
@@ -581,6 +619,7 @@ if (wanted.length) {
           .catch(() => null);
         result = {
           ok: false,
+          blocked: !!error.blocked,
           notes: [
             String(error.message),
             wa && `clicks the page got: ${JSON.stringify(wa.clicks)}`,
@@ -596,7 +635,9 @@ if (wanted.length) {
       }
       result.notes = result.notes.filter(Boolean);
       results.push({ name, ...result, screenshots: shots });
-      log(`${result.ok ? "PASS" : "FAIL"} ${name}: ${result.notes.join("; ")}`);
+      log(
+        `${result.ok ? "PASS" : result.blocked ? "BLOCKED" : "FAIL"} ${name}: ${result.notes.join("; ")}`,
+      );
     }
   } finally {
     driver.stop();
@@ -611,7 +652,7 @@ const report = [
   `- When: ${new Date().toISOString()}`,
   ``,
   ...results.flatMap((r) => [
-    `## ${r.ok ? "✅" : "❌"} ${r.name}`,
+    `## ${r.ok ? "✅" : r.blocked ? "⚠️ blocked:" : "❌"} ${r.name}`,
     ...r.notes.map((n) => `- ${n}`),
     ...r.screenshots.map((s) => `- screenshot: ${s.replace(OUT + "/", "")}`),
     ``,
