@@ -17,6 +17,20 @@
 import { TONES } from "./templates.js";
 import { sliceText } from "./slices.js";
 
+/**
+ * How an excerpt's sentence should sound, in each language. A 2B model
+ * ignored "name nobody" every time it was only told; an example of the
+ * style is what it follows. validate.js drops a copy of it.
+ */
+export const ABOUT_EXAMPLE = {
+  en: "They plan a weekend trip and argue about the budget.",
+  de: "Sie planen einen Wochenendausflug und streiten über das Budget.",
+  es: "Planean un viaje de fin de semana y discuten por el presupuesto.",
+  fr: "Ils préparent un week-end et se disputent sur le budget.",
+  pt: "Planeiam uma viagem de fim de semana e discutem o orçamento.",
+  it: "Organizzano un weekend fuori e discutono del budget.",
+};
+
 export const LANGUAGE_NAMES = {
   en: "English",
   de: "German",
@@ -40,7 +54,7 @@ export function describeSlice(slice, lang) {
     system: [
       "You read one short excerpt of a WhatsApp chat and fill in four fields about it. Answer only with JSON.",
       `"topic": what they talk about, 1 to 4 words in ${language}: a subject, plan or event from the excerpt. Never a person.`,
-      `"about": one short sentence in ${language}, at most 15 words, on what happens in the excerpt. Say what happens, not who does it: no names or placeholders.`,
+      `"about": what happens, in one short sentence in ${language} of at most 15 words that names nobody, like: "${ABOUT_EXAMPLE[lang] ?? ABOUT_EXAMPLE.en}"`,
       `"tone": the overall tone, exactly one of: ${TONES.join(", ")}.`,
       '"moment": the number of the single most memorable message: funny, touching or telling.',
       `Refer to people only as ${people.join(", ")}, exactly as written. Use only what is in the excerpt: no names, dates or numbers it doesn't contain.`,

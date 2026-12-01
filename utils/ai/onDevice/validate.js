@@ -8,6 +8,7 @@
 import { isInLanguage } from "./language.js";
 import { FIRST_NAMES } from "./names.js";
 import { TONES } from "./templates.js";
+import { ABOUT_EXAMPLE } from "./tasks.js";
 
 const norm = (text) =>
   String(text ?? "")
@@ -134,6 +135,13 @@ export function checkSlice(answer, slice, lang) {
   });
   // Who did what is where a small model goes wrong: the sentence says what
   // happens, and the highlight (quoted, with its author) says who.
+  const example = norm(ABOUT_EXAMPLE[lang] ?? ABOUT_EXAMPLE.en);
+  if (
+    norm(about) === example ||
+    norm(about).includes(norm(example.split(" ").slice(1, 4).join(" ")))
+  ) {
+    aboutIssues.push("copied_example");
+  }
   if (/\b(?:Person|Persona|Personne|Pessoa)\s+[A-Z]{1,2}\b/.test(about))
     aboutIssues.push("names_person");
   if (aboutIssues.length) {
