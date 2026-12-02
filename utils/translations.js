@@ -865,6 +865,9 @@ export const messages = {
       "Your payment went through, but the PDF could not be created",
     purchaseFailedHint: "Tap “Download now” to try again.",
     pdfPrintReadyHint: "Your PDF is ready: tap again to print or share it.",
+    pdfSaveOpen: "Save PDF",
+    pdfSaveReadyHint: "Your PDF is ready: tap again, then “Save to Files”.",
+    purchaseReadyTapHint: "Tap “Save PDF”, then “Save to Files”.",
     pdfAssembling:
       "Putting the pages together… this can take a few seconds for a long chat.",
     waitingForPDF:
@@ -3172,6 +3175,11 @@ export const messages = {
       "Tippe auf „Jetzt herunterladen“, um es erneut zu versuchen.",
     pdfPrintReadyHint:
       "Dein PDF ist fertig: tippe noch einmal, um es zu drucken oder zu teilen.",
+    pdfSaveOpen: "PDF speichern",
+    pdfSaveReadyHint:
+      "Dein PDF ist fertig: tippe noch einmal, dann auf „In Dateien sichern“.",
+    purchaseReadyTapHint:
+      "Tippe auf „PDF speichern“, dann auf „In Dateien sichern“.",
     pdfAssembling:
       "Die Seiten werden zusammengesetzt … bei einem langen Chat kann das ein paar Sekunden dauern.",
     waitingForPDF:
@@ -5456,6 +5464,10 @@ export const messages = {
     purchaseFailedHint: "Pulsa «Descargar ahora» para intentarlo de nuevo.",
     pdfPrintReadyHint:
       "Tu PDF está listo: toca de nuevo para imprimirlo o compartirlo.",
+    pdfSaveOpen: "Guardar PDF",
+    pdfSaveReadyHint:
+      "Tu PDF está listo: toca de nuevo y luego «Guardar en Archivos».",
+    purchaseReadyTapHint: "Pulsa «Guardar PDF» y luego «Guardar en Archivos».",
     pdfAssembling:
       "Juntando las páginas… en un chat largo puede tardar unos segundos.",
     waitingForPDF:
@@ -7478,6 +7490,11 @@ export const messages = {
     purchaseFailedHint: "Toque em “Baixar agora” para tentar de novo.",
     pdfPrintReadyHint:
       "O teu PDF está pronto: toca outra vez para o imprimir ou partilhar.",
+    pdfSaveOpen: "Salvar PDF",
+    pdfSaveReadyHint:
+      "Seu PDF está pronto: toque de novo e depois em “Salvar em Arquivos”.",
+    purchaseReadyTapHint:
+      "Toque em “Salvar PDF” e depois em “Salvar em Arquivos”.",
     pdfAssembling:
       "A juntar as páginas… numa conversa longa pode demorar alguns segundos.",
     waitingForPDF:
@@ -9768,6 +9785,11 @@ export const messages = {
     purchaseFailedHint: "Appuie sur « Télécharger maintenant » pour réessayer.",
     pdfPrintReadyHint:
       "Votre PDF est prêt : touchez à nouveau pour l'imprimer ou le partager.",
+    pdfSaveOpen: "Enregistrer le PDF",
+    pdfSaveReadyHint:
+      "Ton PDF est prêt : touche à nouveau, puis « Enregistrer dans Fichiers ».",
+    purchaseReadyTapHint:
+      "Touche « Enregistrer le PDF », puis « Enregistrer dans Fichiers ».",
     pdfAssembling:
       "Assemblage des pages… pour une longue discussion, cela peut prendre quelques secondes.",
     waitingForPDF:
@@ -12059,6 +12081,10 @@ export const messages = {
     purchaseFailedHint: "Tocca «Scarica ora» per riprovare.",
     pdfPrintReadyHint:
       "Il tuo PDF è pronto: tocca di nuovo per stamparlo o condividerlo.",
+    pdfSaveOpen: "Salva il PDF",
+    pdfSaveReadyHint:
+      "Il tuo PDF è pronto: tocca di nuovo, poi «Salva su File».",
+    purchaseReadyTapHint: "Tocca «Salva il PDF», poi «Salva su File».",
     pdfAssembling:
       "Unione delle pagine… per una chat lunga può richiedere qualche secondo.",
     waitingForPDF:
