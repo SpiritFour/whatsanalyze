@@ -1,10 +1,12 @@
 <template>
   <div class="landing-page">
-    <!-- After the restore below: until then no chat is on screen, and a
-         buyer's "upload it again" would flash up for a chat that is saved. -->
+    <!-- Mounted at once, so a buyer back from checkout sees their payment
+         being confirmed while the tab's chat is still being put back. Until
+         then no chat is on screen, and "upload it again" would flash up for
+         a chat that is saved. -->
     <OneTimePurchaseReturn
-      v-if="restored"
       :chat="chat"
+      :chat-pending="!restored"
       checkout-source="home_pdf"
     />
 
