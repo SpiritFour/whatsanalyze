@@ -313,6 +313,9 @@ export const messages = {
       fromAiTitle: "Your reading is waiting for you",
       fromAiText:
         "Subscribe and you go straight back to it, and the full report is made right away.",
+      fromPdfTitle: "Your PDF is waiting for you",
+      fromPdfText:
+        "Subscribe and you go straight back to your chat, and its full PDF is made right away.",
       aiReadingTitle: "The full AI reading",
       aiReadingText:
         "Every person's profile and all the patterns, topics and moments the free preview keeps back. For every chat you bring.",
@@ -970,8 +973,9 @@ export const messages = {
     bestValue: "Best value",
     popupFirstMonth: "first month",
     popupSubscriptionPerk:
-      "Full PDFs of all your chats, plus every analysis unlocked.",
+      "The full AI reading and the AI coach for every chat, plus full PDFs of all of them.",
     popupSubscriptionTerms: "Then {price}/month. Cancel anytime.",
+    popupSubscriptionMore: "See everything Pro includes",
     popupOneTimePerk: "This chat only. No account, no subscription.",
     closeButton: "Close",
     pricingTitle: "Choose Your Plan",
@@ -985,7 +989,7 @@ export const messages = {
     chooseOneTime: "Buy Now",
     subscriptionTitle: "Monthly Subscription",
     subscriptionDescription:
-      "Access unlimited results and updates every month. First month for {price}, then {monthlyPrice} per month.",
+      "The full AI reading and coach for every chat, plus unlimited full PDFs. First month {price}, then {monthlyPrice} per month.",
     subscriptionPriceFirstMonth: "{price} First Month",
     subscriptionPriceAfter: "{price}/month",
     chooseSubscription: "Subscribe Now",
@@ -2644,6 +2648,9 @@ export const messages = {
       fromAiTitle: "Deine Auswertung wartet auf dich",
       fromAiText:
         "Schließ das Abo ab, und du landest direkt wieder dort – der vollständige Bericht wird sofort erstellt.",
+      fromPdfTitle: "Dein PDF wartet auf dich",
+      fromPdfText:
+        "Schließ das Abo ab, und du landest direkt wieder bei deinem Chat – sein vollständiges PDF wird sofort erstellt.",
       aiReadingTitle: "Die vollständige KI-Auswertung",
       aiReadingText:
         "Das Profil jeder Person und alle Muster, Themen und Momente, die die kostenlose Vorschau zurückhält. Für jeden Chat, den du mitbringst.",
@@ -3312,11 +3319,12 @@ export const messages = {
     popupInfo:
       "Sichere Zahlung über Stripe. Das PDF wird heruntergeladen, sobald die Zahlung bestätigt ist.",
     downloadNow: "Jetzt herunterladen",
-    bestValue: "Bester Preis",
+    bestValue: "Empfohlen",
     popupFirstMonth: "im ersten Monat",
     popupSubscriptionPerk:
-      "Vollständige PDFs all deiner Chats, dazu jede Analyse freigeschaltet.",
+      "Die vollständige KI-Auswertung und der KI-Coach für jeden Chat, dazu vollständige PDFs von allen.",
     popupSubscriptionTerms: "Danach {price}/Monat. Jederzeit kündbar.",
+    popupSubscriptionMore: "Alles ansehen, was Pro enthält",
     popupOneTimePerk: "Nur dieser Chat. Kein Konto, kein Abo.",
     closeButton: "Schließen",
     pricingTitle: "Wählen Sie Ihren Plan",
@@ -3332,7 +3340,7 @@ export const messages = {
     chooseOneTime: "Jetzt kaufen",
     subscriptionTitle: "Monatliches Abonnement",
     subscriptionDescription:
-      "Greifen Sie jeden Monat auf unbegrenzte Ergebnisse und Updates zu. Der erste Monat kostet {price}, danach {monthlyPrice} pro Monat.",
+      "Die vollständige KI-Auswertung und der KI-Coach für jeden Chat, dazu unbegrenzt vollständige PDFs. Der erste Monat kostet {price}, danach {monthlyPrice} pro Monat.",
     subscriptionPriceFirstMonth: "{price} im ersten Monat",
     subscriptionPriceAfter: "{price}/Monat",
     chooseSubscription: "Jetzt abonnieren",
@@ -4979,6 +4987,9 @@ export const messages = {
       fromAiTitle: "Tu lectura te está esperando",
       fromAiText:
         "Suscríbete y vuelves directamente a ella, y el informe completo se crea al momento.",
+      fromPdfTitle: "Tu PDF te está esperando",
+      fromPdfText:
+        "Suscríbete y vuelves directamente a tu chat, y su PDF completo se crea al momento.",
       aiReadingTitle: "La lectura completa de la IA",
       aiReadingText:
         "El perfil de cada persona y todos los patrones, temas y momentos que la vista previa gratuita se guarda. Para cada chat que traigas.",
@@ -5630,11 +5641,12 @@ export const messages = {
     popupInfo:
       "Pago seguro con Stripe. El PDF se descarga en cuanto se confirma el pago.",
     downloadNow: "Descargar ahora",
-    bestValue: "Mejor precio",
+    bestValue: "Recomendado",
     popupFirstMonth: "primer mes",
     popupSubscriptionPerk:
-      "PDFs completos de todos tus chats y todos los análisis desbloqueados.",
+      "La lectura completa de la IA y el coach de IA para cada chat, y PDFs completos de todos.",
     popupSubscriptionTerms: "Después {price}/mes. Cancela cuando quieras.",
+    popupSubscriptionMore: "Ver todo lo que incluye Pro",
     popupOneTimePerk: "Solo este chat. Sin cuenta ni suscripción.",
     closeButton: "Cerrar",
     pricingTitle: "Elige tu plan",
@@ -5649,7 +5661,7 @@ export const messages = {
     chooseOneTime: "Comprar ahora",
     subscriptionTitle: "Suscripción Mensual",
     subscriptionDescription:
-      "Accede a resultados ilimitados y actualizaciones cada mes. El primer mes por {price}, luego {monthlyPrice} al mes.",
+      "La lectura completa de la IA y el coach para cada chat, y PDFs completos ilimitados. El primer mes por {price}, luego {monthlyPrice} al mes.",
     subscriptionPriceFirstMonth: "{price} Primer Mes",
     subscriptionPriceAfter: "{price}/mes",
     chooseSubscription: "Suscríbete ahora",
@@ -7293,6 +7305,9 @@ export const messages = {
       fromAiTitle: "Sua leitura está esperando por você",
       fromAiText:
         "Assine e você volta direto para ela, e o relatório completo é feito na hora.",
+      fromPdfTitle: "Seu PDF está esperando por você",
+      fromPdfText:
+        "Assine e você volta direto para a sua conversa, e o PDF completo é feito na hora.",
       aiReadingTitle: "A leitura completa da IA",
       aiReadingText:
         "O perfil de cada pessoa e todos os padrões, assuntos e momentos que a prévia gratuita guarda. Para cada conversa que você trouxer.",
@@ -7689,11 +7704,12 @@ export const messages = {
     popupInfo:
       "Pagamento seguro com Stripe. O PDF é baixado assim que o pagamento for confirmado.",
     downloadNow: "Baixar agora",
-    bestValue: "Melhor preço",
+    bestValue: "Recomendado",
     popupFirstMonth: "primeiro mês",
     popupSubscriptionPerk:
-      "PDFs completos de todas as suas conversas e todas as análises desbloqueadas.",
+      "A leitura completa da IA e o coach de IA para cada conversa, e PDFs completos de todas.",
     popupSubscriptionTerms: "Depois {price}/mês. Cancele quando quiser.",
+    popupSubscriptionMore: "Ver tudo o que o Pro inclui",
     popupOneTimePerk: "Só esta conversa. Sem conta, sem assinatura.",
     closeButton: "Fechar",
     pricingTitle: "Escolha o Seu Plano",
@@ -7708,7 +7724,7 @@ export const messages = {
     chooseOneTime: "Comprar Agora",
     subscriptionTitle: "Assinatura Mensal",
     subscriptionDescription:
-      "Acesse resultados ilimitados e atualizações todos os meses. Primeiro mês por {price}, depois {monthlyPrice} por mês.",
+      "A leitura completa da IA e o coach para cada conversa, e PDFs completos ilimitados. Primeiro mês por {price}, depois {monthlyPrice} por mês.",
     subscriptionPriceFirstMonth: "{price} Primeiro Mês",
     subscriptionPriceAfter: "{price}/mês",
     chooseSubscription: "Assinar Agora",
@@ -9616,6 +9632,9 @@ export const messages = {
       fromAiTitle: "Votre lecture vous attend",
       fromAiText:
         "Abonnez-vous et vous y revenez directement : le rapport complet est créé aussitôt.",
+      fromPdfTitle: "Votre PDF vous attend",
+      fromPdfText:
+        "Abonnez-vous et vous revenez directement à votre discussion : son PDF complet est créé aussitôt.",
       aiReadingTitle: "La lecture complète de l'IA",
       aiReadingText:
         "Le profil de chaque personne et tous les schémas, sujets et moments que l'aperçu gratuit garde pour lui. Pour chaque conversation que vous apportez.",
@@ -10016,11 +10035,12 @@ export const messages = {
     popupInfo:
       "Paiement sécurisé avec Stripe. Le PDF se télécharge dès que le paiement est confirmé.",
     downloadNow: "Télécharger maintenant",
-    bestValue: "Meilleur prix",
+    bestValue: "Recommandé",
     popupFirstMonth: "premier mois",
     popupSubscriptionPerk:
-      "Les PDF complets de toutes vos discussions, et toutes les analyses débloquées.",
+      "La lecture complète de l'IA et le coach IA pour chaque discussion, et les PDF complets de toutes.",
     popupSubscriptionTerms: "Puis {price}/mois. Résiliable à tout moment.",
+    popupSubscriptionMore: "Voir tout ce que Pro comprend",
     popupOneTimePerk: "Cette discussion uniquement. Sans compte ni abonnement.",
     closeButton: "Fermer",
     pricingTitle: "Choisissez votre plan",
@@ -10034,7 +10054,7 @@ export const messages = {
     chooseOneTime: "Acheter maintenant",
     subscriptionTitle: "Abonnement Mensuel",
     subscriptionDescription:
-      "Accédez à des résultats illimités et des mises à jour chaque mois. Premier mois à {price}, puis {monthlyPrice} par mois.",
+      "La lecture complète de l'IA et le coach pour chaque discussion, et des PDF complets illimités. Premier mois à {price}, puis {monthlyPrice} par mois.",
     subscriptionPriceFirstMonth: "{price} Premier Mois",
     subscriptionPriceAfter: "{price}/mois",
     chooseSubscription: "Abonnez-vous maintenant",
@@ -11949,6 +11969,9 @@ export const messages = {
       fromAiTitle: "La tua lettura ti aspetta",
       fromAiText:
         "Abbonati e torni subito lì: il report completo viene creato all'istante.",
+      fromPdfTitle: "Il tuo PDF ti aspetta",
+      fromPdfText:
+        "Abbonati e torni subito alla tua chat: il PDF completo viene creato all'istante.",
       aiReadingTitle: "La lettura completa dell'IA",
       aiReadingText:
         "Il profilo di ogni persona e tutti gli schemi, gli argomenti e i momenti che l'anteprima gratuita tiene per sé. Per ogni chat che porti.",
@@ -12342,11 +12365,12 @@ export const messages = {
     popupInfo:
       "Pagamento sicuro con Stripe. Il PDF si scarica non appena il pagamento è confermato.",
     downloadNow: "Scarica ora",
-    bestValue: "Miglior prezzo",
+    bestValue: "Consigliato",
     popupFirstMonth: "primo mese",
     popupSubscriptionPerk:
-      "PDF completi di tutte le tue chat, e ogni analisi sbloccata.",
+      "La lettura completa dell'IA e il coach IA per ogni chat, e i PDF completi di tutte.",
     popupSubscriptionTerms: "Poi {price}/mese. Disdici quando vuoi.",
+    popupSubscriptionMore: "Scopri tutto ciò che include Pro",
     popupOneTimePerk: "Solo questa chat. Nessun account, nessun abbonamento.",
     closeButton: "Chiudi",
     pricingTitle: "Scegli il tuo piano",
@@ -12361,7 +12385,7 @@ export const messages = {
     chooseOneTime: "Acquista ora",
     subscriptionTitle: "Abbonamento mensile",
     subscriptionDescription:
-      "Accedi a risultati illimitati e aggiornamenti ogni mese. Primo mese a {price}, poi {monthlyPrice} al mese.",
+      "La lettura completa dell'IA e il coach per ogni chat, e PDF completi illimitati. Primo mese a {price}, poi {monthlyPrice} al mese.",
     subscriptionPriceFirstMonth: "{price} Primo mese",
     subscriptionPriceAfter: "{price}/mese",
     chooseSubscription: "Abbonati ora",

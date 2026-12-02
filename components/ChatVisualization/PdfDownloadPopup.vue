@@ -398,16 +398,29 @@
                         })
                       }}
                     </p>
+                    <!-- Straight to Stripe, like the one-time payment: one tap,
+                         not a detour through /subscribe. -->
                     <UiButton
-                      :to="subscribeLink"
                       size="lg"
                       class="mt-4"
                       block
                       data-pdf-subscribe
-                      @click="subscribeForPdf"
+                      :loading="isSubscriptionLoading"
+                      @click="paySubscriptionStripe"
                     >
                       {{ $t("chooseSubscription") }}
                     </UiButton>
+                    <!-- What Pro is, the AI first, for whoever wants to read
+                         before paying. The PDF is still made when they are
+                         back subscribed. -->
+                    <NuxtLink
+                      :to="subscribeLink"
+                      class="mt-3 block text-center text-xs font-semibold text-wa-accent no-underline hover:underline"
+                      data-pdf-subscribe-more
+                      @click="subscribeForPdf('pdf_popup_more')"
+                    >
+                      {{ $t("popupSubscriptionMore") }}
+                    </NuxtLink>
                   </div>
 
                   <div class="plan-option mt-4">
@@ -630,7 +643,11 @@
             </p>
           </div>
           <div>
-            <SubscribeBtn variant="primary" source="pdf_pricing_card" />
+            <SubscribeBtn
+              variant="primary"
+              source="pdf_pricing_card"
+              @click="subscribeForPdf()"
+            />
             <p class="pricing-card__price">
               {{ $t("subscriptionPriceFirstMonth", { price: introPrice }) }}
             </p>
@@ -657,8 +674,12 @@ import {
   analyticsEcommerce,
   analyticsTools,
   ITEM_FULL_PDF,
+  ITEM_PRO_SUBSCRIPTION,
 } from "~/composables/useAnalytics";
-import { fetchOneTimeCheckoutUrl } from "~/utils/subscription";
+import {
+  fetchOneTimeCheckoutUrl,
+  fetchSubscriptionCheckoutUrl,
+} from "~/utils/subscription";
 import {
   INTRO_PRICE,
   ONE_TIME_DISCOUNT_PERCENT,
@@ -741,6 +762,7 @@ export default {
       showDownloadPopup: false,
       isLoading: false,
       isOneTimeLoading: false,
+      isSubscriptionLoading: false,
       discountPercent: ONE_TIME_DISCOUNT_PERCENT,
       progress: 0,
       pdfFileType: null,
@@ -1084,14 +1106,52 @@ export default {
       }
       this.purchaseDelivery = { stage: delivered ? "ready" : "failed" };
     },
-    /** Back subscribed, they get this chat's PDF made for them. */
-    subscribeForPdf() {
-      analyticsEcommerce.pricingCtaClick("pdf_popup");
-      rememberSubscribeForPdf(this.currentChatFingerprint);
+    /**
+     * Back subscribed, they get this chat's PDF made for them, whichever way
+     * they went from here: the dialog, its link to /subscribe or the pricing
+     * card (whose button records its own click).
+     */
+    subscribeForPdf(source) {
+      if (source) analyticsEcommerce.pricingCtaClick(source);
+      rememberSubscribeForPdf(this.currentChatFingerprint, this.$route.path);
     },
-    /** Someone reached for the paid PDF: the pricing card is what they see. */
+    /**
+     * The dialog's subscription goes to Stripe at once. Stripe returns to
+     * /subscribe, which confirms it and sends them back here for the PDF.
+     */
+    async paySubscriptionStripe() {
+      if (this.isSubscriptionLoading) return;
+      this.subscribeForPdf("pdf_popup");
+      analyticsEcommerce.beginCheckout({
+        checkoutType: "subscription",
+        source: "pdf_download_popup",
+        sourcePage: this.$route.path,
+      });
+      this.isSubscriptionLoading = true;
+      try {
+        const returnPath = `${window.location.origin}${this.localePath(
+          "/subscribe",
+        )}`;
+        const from = encodeURIComponent(this.$route.path);
+        const url = await fetchSubscriptionCheckoutUrl({
+          successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}&from=${from}`,
+          cancelUrl: window.location.href,
+        });
+        if (!url) throw new Error("No checkout URL returned");
+        window.location.assign(url);
+      } catch (err) {
+        console.error("Error creating subscription Stripe checkout:", err);
+        alert(this.$t("subscribePage.errorCheckout"));
+        this.isSubscriptionLoading = false;
+      }
+    },
+    /**
+     * Someone reached for the paid PDF. The dialog leads with the
+     * subscription, so both products are on view.
+     */
     trackFullPdfInterest(source) {
       analyticsEcommerce.viewItem(source, ITEM_FULL_PDF);
+      analyticsEcommerce.viewItem(source, ITEM_PRO_SUBSCRIPTION);
     },
     handleFreePdfClick() {
       this.downloadSample();
@@ -1153,6 +1213,12 @@ export default {
       this.voiceError = false;
       this.voiceResult = null;
       this.voiceRun = { phase: "download", percent: 0 };
+      const startedAt = performance.now();
+      analyticsTools.voiceTranscribe("started", {
+        count: this.voicePending,
+        modelCached: this.voiceModelDownloaded,
+        language: this.voiceLanguage,
+      });
       try {
         this.voiceResult = await transcribeVoiceNotes({
           notes: this.voiceNotes,
@@ -1165,9 +1231,23 @@ export default {
         });
         this.voiceModelDownloaded = true;
         this.voiceSeconds = null;
+        analyticsTools.voiceTranscribe("finished", {
+          transcribed: this.voiceResult.transcribed,
+          failed: this.voiceResult.failed,
+          durationMs: performance.now() - startedAt,
+        });
         return true;
       } catch (error) {
-        if (!isStopped(error)) {
+        const durationMs = performance.now() - startedAt;
+        const phase = this.voiceRun?.phase;
+        if (isStopped(error)) {
+          analyticsTools.voiceTranscribe("stopped", { durationMs, phase });
+        } else {
+          analyticsTools.voiceTranscribe("failed", {
+            durationMs,
+            phase,
+            reason: String(error?.message || error),
+          });
           this.voiceError = true;
           console.error("Voice transcription failed", error);
           this.$sentry?.captureException(error);
@@ -1199,6 +1279,7 @@ export default {
       analyticsEcommerce.beginCheckout({
         checkoutType: "one_time",
         source: "pdf_download_popup",
+        sourcePage: this.$route.path,
       });
       this.isOneTimeLoading = true;
       try {

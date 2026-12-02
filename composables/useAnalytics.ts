@@ -310,6 +310,39 @@ export const analyticsTools = {
   pdfProNote(where: "panel" | "download") {
     trackEvent("pdf_pro_note_shown", { where });
   },
+  /**
+   * Voice messages written out on the device for the chat PDF (Pro): how
+   * many, how long it took and where a run stopped. Never what was said.
+   * The model runs on the visitor's CPU, so this is how we see whether it
+   * works on phones.
+   */
+  voiceTranscribe(
+    outcome: "started" | "finished" | "stopped" | "failed",
+    details: {
+      count?: number;
+      transcribed?: number;
+      failed?: number;
+      durationMs?: number;
+      modelCached?: boolean;
+      language?: string;
+      phase?: string;
+      reason?: string;
+    } = {},
+  ) {
+    trackEvent(`voice_transcribe_${outcome}`, {
+      voice_count: details.count,
+      transcribed: details.transcribed,
+      failed: details.failed,
+      duration_ms:
+        details.durationMs === undefined
+          ? undefined
+          : Math.round(details.durationMs),
+      model_cached: details.modelCached,
+      voice_language: details.language,
+      phase: details.phase,
+      reason: details.reason?.slice(0, 100),
+    });
+  },
   /** The Print button printed the PDF, the free preview or the whole chat. */
   pdfPrint(full: boolean) {
     trackEvent("pdf_print", { full });

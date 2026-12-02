@@ -121,6 +121,8 @@ const SUBSCRIBE_NOTE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 
 interface SubscribeForPdfNote {
   chatFingerprint: string;
+  /** The page the PDF paywall was on, which /subscribe sends them back to. */
+  origin?: string;
   /** Set by /subscribe once the new subscription checked out as active. */
   paid?: boolean;
   at: number;
@@ -155,9 +157,22 @@ const writeSubscribeNote = (note: SubscribeForPdfNote | null) => {
  * purchase, the visitor came for this chat's PDF: once they are back with a
  * subscription, PdfDownloadPopup makes it for them (takeSubscribedPdf).
  */
-export const rememberSubscribeForPdf = (chatFingerprint: string | null) => {
+export const rememberSubscribeForPdf = (
+  chatFingerprint: string | null,
+  origin?: string,
+) => {
   if (!chatFingerprint) return;
-  writeSubscribeNote({ chatFingerprint, at: Date.now() });
+  writeSubscribeNote({ chatFingerprint, origin, at: Date.now() });
+};
+
+/** Paths compared without their trailing slash: "/de/" and "/de" agree. */
+const samePath = (a: string, b: string) =>
+  a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
+
+/** Did this tab come to /subscribe from a PDF paywall, not paid yet? */
+export const waitingSubscribeForPdf = (): boolean => {
+  const note = readSubscribeNote();
+  return Boolean(note && !note.paid);
 };
 
 /**
@@ -166,9 +181,15 @@ export const rememberSubscribeForPdf = (chatFingerprint: string | null) => {
  * clicked "Subscribe", turned back and logged into an old one later. Returns
  * whether they are on their way back to a PDF.
  */
-export const confirmSubscribeForPdf = (): boolean => {
+export const confirmSubscribeForPdf = (origin?: string): boolean => {
   const note = readSubscribeNote();
   if (!note) return false;
+  // Subscribed on the way back to another page (say the AI analyzer, after
+  // turning back from the PDF): no PDF is owed, and none is promised.
+  if (note.origin && origin && !samePath(note.origin, origin)) {
+    writeSubscribeNote(null);
+    return false;
+  }
   writeSubscribeNote({ ...note, paid: true });
   return true;
 };
