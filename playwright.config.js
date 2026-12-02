@@ -29,6 +29,15 @@ module.exports = defineConfig({
       use: { ...devices["Pixel 5"] },
       grep: /@mobile/,
     },
+    // WebKit with an iPhone's screen, touch and user agent: the engine iOS
+    // Safari runs on, for the tests about what iOS does differently (tagged
+    // @ios). It is still not iOS: share sheets, downloads, memory and WebGPU
+    // need the real Safari in the simulator (docs/ios-validation.md).
+    {
+      name: "iphone-webkit",
+      use: { ...devices["iPhone 15"] },
+      grep: /@ios/,
+    },
   ],
   webServer: {
     // The site is a static SPA, so serve the build rather than `nuxt dev`.

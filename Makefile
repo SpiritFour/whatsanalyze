@@ -19,3 +19,8 @@ functions-local:
 
 deploy-functions:
 	firebase deploy --only functions
+
+# The website in the iOS Simulator's Safari (docs/ios-validation.md).
+# Build first (pnpm build:e2e), or ARGS="--serve dev".
+ios-web:
+	pnpm ios:web $(ARGS)

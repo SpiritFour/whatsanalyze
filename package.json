@@ -20,6 +20,7 @@
     "build:e2e": "NUXT_ENV_LOCAL=1 nuxt generate",
     "serve:e2e": "serve dist --listen 4173 --no-port-switching",
     "test:generated": "node scripts/verify-generated-site.js",
+    "ios:web": "node scripts/ios-sim/web.mjs",
     "local": "NUXT_ENV_LOCAL=1 nuxt generate && NUXT_ENV_LOCAL=1 nuxt preview",
     "ci-dev-build": "NUXT_ENV_LOCAL=1 nuxt generate",
     "deploy": "nuxt generate && push-dir --dir=dist --branch=gh-pages --cleanup",
