@@ -26,8 +26,10 @@ import { analyticsTools } from "~/composables/useAnalytics";
 
 const props = defineProps<{ messages: unknown[]; attachments?: unknown[] }>();
 
-// Presets that work without knowing who "I" is come first.
-const PRESETS = ["effort", "better", "into", "custom"] as const;
+// In the order people pick them on the AI page (GA4 since 2026-11-07:
+// into 1,911 runs, effort 887, worried 601, better 296). "into" and
+// "worried" need to know who "I" is; the AI page asks that first.
+const PRESETS = ["into", "effort", "worried", "better", "custom"] as const;
 
 const { t } = useI18n();
 const localePath = useLocalePath();
