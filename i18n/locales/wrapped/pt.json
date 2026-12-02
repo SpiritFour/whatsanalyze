@@ -50,15 +50,15 @@
       "subtitle": "A história das tuas relações, contada através dos teus dados de chat do WhatsApp",
       "usedBy": "Utilizado por milhares de pessoas.",
       "english": {
-        "tagline": "Chegou o WhatsApp Wrapped {year}",
-        "headline": "O seu chat, contado como uma história",
-        "descriptionMobile": "Transforma uma exportação do WhatsApp numa história para ir tocando: quem escreve mais, a vossa idade a escrever, os papéis da conversa e um cartão para o teu estado. As tuas mensagens nunca saem do navegador.",
-        "descriptionDesktop": "Transforma uma exportação do WhatsApp numa história para ir tocando, como a tua própria retrospetiva privada do ano. Adivinha quem escreve mais, descobre a vossa idade a escrever e quem é a coruja, e publica o cartão no teu estado. Tudo é calculado no teu dispositivo; as tuas mensagens nunca saem do navegador.",
+        "tagline": "Chegou a Retrospectiva do WhatsApp {year}",
+        "headline": "Seu chat, contado como uma história",
+        "descriptionMobile": "Transforme uma exportação do WhatsApp em stories para ir passando: quem manda mais mensagem, a idade de vocês no chat, os papéis da conversa e um card para o seu status. Suas mensagens nunca saem do navegador.",
+        "descriptionDesktop": "Transforme uma exportação do WhatsApp em stories para ir passando, como a sua própria retrospectiva do ano, só que privada. Adivinhe quem manda mais mensagem, descubra a idade de vocês no chat e quem é a coruja da noite, e poste o card no seu status. É o Zap Wrapped de vocês, de graça: tudo é calculado no seu aparelho e suas mensagens nunca saem do navegador.",
         "highlights": [
-          "Privado por conceção",
-          "Cartões para o teu estado",
-          "Links de partilha encriptados",
-          "Salvo só no seu dispositivo"
+          "Privado por design",
+          "Cards para o seu status",
+          "Links de compartilhamento criptografados",
+          "Salvo só no seu aparelho"
         ]
       }
     },
@@ -721,9 +721,42 @@
   "wrappedAbout": "Sobre nós",
   "wrappedAboutPoints": "<p>Somos um grupo de amigos com uma paixão partilhada pela tecnologia e curiosidade sobre a comunicação humana. Depois de anos de uso intenso do WhatsApp, quisemos compreender como as nossas conversas e relações mudaram ao longo do tempo.</p><p>Enquanto informáticos, queríamos mais do que estatísticas brutas — queríamos uma ferramenta que unisse privacidade e curiosidade. Assim nasceu o WhatsAnalyze: uma solução totalmente local, com a privacidade primeiro, que fornece insights relevantes sem partilhar informações pessoais.</p><p>Uma ferramenta feita por utilizadores, para utilizadores — transparente, segura e criada com cuidado.</p>",
   "wrappedSeo": {
-    "title": "WhatsApp Wrapped {year} - O teu ano em resumo",
-    "description": "O teu WhatsApp Wrapped {year}, grátis: quem escreve mais, idade a escrever, papéis, sequências e emojis top numa história com cartões para partilhar. No teu navegador.",
+    "title": "Retrospectiva do WhatsApp {year} - WhatsApp Wrapped grátis",
+    "description": "Sua Retrospectiva do WhatsApp {year}, grátis: quem manda mais mensagem, a idade de vocês no chat, os papéis, as sequências e os emojis favoritos, em stories para compartilhar. Roda no seu navegador.",
     "resultsTitle": "A tua história do WhatsApp Wrapped",
-    "resultsDescription": "Vê o teu resumo do ano personalizado do WhatsApp Wrapped."
+    "resultsDescription": "Vê o teu resumo do ano personalizado do WhatsApp Wrapped.",
+    "h1": "Retrospectiva do WhatsApp {year}"
+  },
+  "wrappedFaq": {
+    "title": "Perguntas sobre a Retrospectiva do WhatsApp",
+    "items": [
+      {
+        "q": "Existe uma Retrospectiva oficial do WhatsApp?",
+        "a": "Não. O WhatsApp não faz uma retrospectiva própria. O WhatsAnalyze monta a sua a partir de uma conversa exportada: mensagens, emojis, tempo de resposta e sequências, em stories para ir passando."
+      },
+      {
+        "q": "Como fazer a Retrospectiva do WhatsApp no iPhone ou no Android?",
+        "a": "No WhatsApp, abra a conversa e escolha Exportar conversa (no iPhone, toque no nome da conversa; no Android, toque em ⋮ e depois em Mais). Escolha Sem mídia. Depois abra whatsanalyze.com/pt/wrapped no navegador do celular e escolha o arquivo (.zip ou .txt). Não precisa instalar app, e funciona igual no iPhone e no Android."
+      },
+      {
+        "q": "A Retrospectiva do WhatsApp é grátis?",
+        "a": "Sim. Os stories inteiros e os cards para compartilhar são grátis, sem cadastro. O Pro acrescenta leituras da conversa com IA, se você quiser mais."
+      },
+      {
+        "q": "É seguro? Quem pode ler a minha conversa?",
+        "a": "Sua conversa é lida no seu navegador e nunca é enviada. Só se você mandar para alguém o link da sua história, ela fica guardada, criptografada, e a chave vai no próprio link: só quem tem o link consegue abrir."
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "Seu ano no WhatsApp",
+    "title": "Retrospectiva do WhatsApp {year}",
+    "text": "O ano da sua conversa em stories para ir passando: quem manda mais mensagem, a idade de vocês no chat, os papéis da conversa e um card para o seu status. Grátis, e roda no seu navegador.",
+    "cta": "Fazer minha Retrospectiva {year}"
+  },
+  "wrappedAi": {
+    "button": "Ler o nosso ano com IA",
+    "note": "Prévia grátis, a leitura completa com o Pro.",
+    "question": "Como foi o nosso {year}? Os destaques, as viradas e como a gente mudou ao longo do ano."
   }
 }

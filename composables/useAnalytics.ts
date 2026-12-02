@@ -26,9 +26,9 @@ declare global {
 /**
  * Where an AI analysis was asked for: the AI tool page, the analyzer's
  * results, the cloud offered after the on-device AI couldn't run, or a
- * reading someone sent (pages/s.vue).
+ * reading someone sent (pages/s.vue), or the last slide of a Wrapped story.
  */
-export type AiSource = "tool" | "results" | "fallback" | "shared";
+export type AiSource = "tool" | "results" | "fallback" | "shared" | "wrapped";
 
 export interface EventParams {
   [key: string]: string | number | boolean | null | undefined;
@@ -479,6 +479,7 @@ export const analyticsTools = {
       | "hero_dropzone"
       | "sample"
       | "pdf_tool"
+      | "wrapped"
       | "other",
   ) {
     trackEvent("tool_cta_click", {

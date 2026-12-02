@@ -724,6 +724,39 @@
     "title": "WhatsApp Wrapped {year} - Votre année en résumé",
     "description": "Votre WhatsApp Wrapped {year}, gratuit : qui écrit le plus, âge de texto, rôles, séries et emojis préférés dans une story avec cartes à partager. Dans votre navigateur.",
     "resultsTitle": "Votre story WhatsApp Wrapped",
-    "resultsDescription": "Découvrez votre rétrospective annuelle personnalisée WhatsApp Wrapped."
+    "resultsDescription": "Découvrez votre rétrospective annuelle personnalisée WhatsApp Wrapped.",
+    "h1": "WhatsApp Wrapped {year}"
+  },
+  "wrappedFaq": {
+    "title": "Questions sur WhatsApp Wrapped",
+    "items": [
+      {
+        "q": "Existe-t-il un WhatsApp Wrapped officiel ?",
+        "a": "Non. WhatsApp ne fait pas son propre bilan de l'année. WhatsAnalyze crée le vôtre à partir d'une discussion exportée : messages, emojis, temps de réponse et séries, en story à faire défiler."
+      },
+      {
+        "q": "Comment obtenir mon WhatsApp Wrapped sur iPhone ou Android ?",
+        "a": "Dans WhatsApp, ouvrez la discussion et choisissez Exporter la discussion (sur iPhone, touchez le nom de la discussion ; sur Android, touchez ⋮ puis Plus). Choisissez Sans médias. Ouvrez ensuite whatsanalyze.com/fr/wrapped dans le navigateur du téléphone et choisissez le fichier (.zip ou .txt). Aucune app à installer, et cela marche de la même façon sur iPhone et Android."
+      },
+      {
+        "q": "WhatsApp Wrapped est-il gratuit ?",
+        "a": "Oui. Toute la story et les cartes à partager sont gratuites, sans compte. Pro ajoute des lectures de la discussion par l'IA, si vous voulez aller plus loin."
+      },
+      {
+        "q": "Est-ce sûr ? Qui peut lire ma discussion ?",
+        "a": "Votre discussion est lue dans votre navigateur et n'est jamais envoyée. Si vous envoyez à quelqu'un le lien de votre story, seule la story est enregistrée, chiffrée, et la clé voyage dans le lien lui-même : seuls ceux qui ont le lien peuvent l'ouvrir."
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "Votre année sur WhatsApp",
+    "title": "WhatsApp Wrapped {year}",
+    "text": "L'année de votre discussion en story à faire défiler : qui écrit le plus, votre âge de texto, les rôles dans la discussion et une carte pour votre statut. Gratuit, et tout se passe dans votre navigateur.",
+    "cta": "Créer mon WhatsApp Wrapped {year}"
+  },
+  "wrappedAi": {
+    "button": "Lire notre année avec l'IA",
+    "note": "Aperçu gratuit, la lecture complète avec Pro.",
+    "question": "Comment s'est passée notre année {year} ? Les temps forts, les tournants et comment nous avons changé au fil de l'année."
   }
 }

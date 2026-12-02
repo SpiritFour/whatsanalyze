@@ -4,17 +4,19 @@
     <div class="card card--flush container w-full h-full">
       <div class="flex flex-col gap-8">
         <div>
-          <div
-            class="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-4"
+          <!-- What people search for ("WhatsApp Wrapped 2026", in Brazil
+               "Retrospectiva do WhatsApp 2026") is the heading; the line
+               that used to be it says what the story is. -->
+          <h1
+            class="text-4xl md:text-6xl font-extrabold mb-3 tracking-tight text-green-400"
           >
-            <span
-              class="uppercase tracking-widest text-green-400 font-semibold"
-              >{{ heroCopy.tagline }}</span
-            >
-          </div>
-          <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
-            {{ heroCopy.headline }}
+            {{ t("wrappedSeo.h1", seoYear) }}
           </h1>
+          <p
+            class="text-2xl md:text-4xl font-extrabold mb-4 tracking-tight text-white"
+          >
+            {{ heroCopy.headline }}
+          </p>
           <p
             v-if="heroDescriptionMobile"
             class="text-lg text-gray-300 mb-6 lg:hidden"
@@ -187,6 +189,26 @@
     </div>
   </section>
 
+  <!-- What Google's "People also ask" raises for "whatsapp wrapped": whether
+       it's official, how on iPhone or Android, free, safe. -->
+  <section id="faq" class="container card">
+    <h2 class="text-3xl md:text-5xl font-extrabold mb-10 text-center">
+      {{ t("wrappedFaq.title") }}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article
+        v-for="item in faqItems"
+        :key="item.q"
+        class="rounded-2xl border border-gray-800 p-6 bg-gray-900/40"
+      >
+        <h3 class="text-xl font-semibold mb-3 text-white">{{ item.q }}</h3>
+        <p class="text-sm md:text-base leading-relaxed text-gray-400">
+          {{ item.a }}
+        </p>
+      </article>
+    </div>
+  </section>
+
   <section id="about" class="container bg-gradient card">
     <WrappedAbout />
   </section>
@@ -282,6 +304,37 @@ const featureList = computed<FeatureCard[]>(() => {
   const list = tm("home.features") as FeatureCard[];
   return Array.isArray(list) ? list : [];
 });
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+const faqItems = computed<FaqItem[]>(() => {
+  const list = tm("wrappedFaq.items") as FaqItem[];
+  return Array.isArray(list) ? list : [];
+});
+
+// The same questions as structured data, for search engines and AI answers.
+useHead(() => ({
+  script: faqItems.value.length
+    ? [
+        {
+          type: "application/ld+json",
+          key: "wrapped-faq",
+          innerHTML: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqItems.value.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          }),
+        },
+      ]
+    : [],
+}));
 
 const shareHighlights = computed<SimpleCard[]>(() => {
   const list = tm("home.share.cards") as SimpleCard[];

@@ -149,7 +149,7 @@
     </button>
 
     <!-- After the story, never in front of it: the way on to the AI. -->
-    <WrappedAskAiTeaser v-if="!isSample" />
+    <WrappedAskAiTeaser v-if="!isSample" :own="isOwn" />
   </WrappedStoryContainer>
 </template>
 

@@ -724,6 +724,39 @@
     "title": "WhatsApp Wrapped {year} - Dein Jahresrückblick",
     "description": "Dein WhatsApp Wrapped {year}, kostenlos: wer mehr schreibt, euer Texting-Alter, Chat-Rollen, Serien und Top-Emojis als Story mit Karten zum Teilen. Läuft im Browser.",
     "resultsTitle": "Deine WhatsApp-Wrapped-Story",
-    "resultsDescription": "Sieh dir deinen persönlichen WhatsApp-Wrapped-Jahresrückblick an."
+    "resultsDescription": "Sieh dir deinen persönlichen WhatsApp-Wrapped-Jahresrückblick an.",
+    "h1": "WhatsApp Wrapped {year}: dein Chat-Jahresrückblick"
+  },
+  "wrappedFaq": {
+    "title": "Fragen zu WhatsApp Wrapped",
+    "items": [
+      {
+        "q": "Gibt es ein offizielles WhatsApp Wrapped?",
+        "a": "Nein. WhatsApp macht selbst keinen Jahresrückblick. WhatsAnalyze erstellt deinen aus einem exportierten Chat: Nachrichten, Emojis, Antwortzeiten und Serien, als Story zum Durchtippen."
+      },
+      {
+        "q": "Wie bekomme ich WhatsApp Wrapped auf iPhone oder Android?",
+        "a": "Öffne in WhatsApp den Chat und wähle „Chat exportieren“ (iPhone: auf den Chatnamen tippen; Android: auf ⋮ und dann „Mehr“ tippen). Wähle „Ohne Medien“. Öffne dann whatsanalyze.com/de/wrapped im Browser deines Handys und wähle die Datei (.zip oder .txt). Du brauchst keine App, und es klappt auf iPhone und Android gleich."
+      },
+      {
+        "q": "Ist WhatsApp Wrapped kostenlos?",
+        "a": "Ja. Die ganze Story und die Karten zum Teilen sind kostenlos, ohne Konto. Mit Pro kommen KI-Auswertungen eines Chats dazu, wenn du mehr willst."
+      },
+      {
+        "q": "Ist das sicher? Wer kann meinen Chat lesen?",
+        "a": "Dein Chat wird in deinem Browser gelesen und nie hochgeladen. Nur wenn du jemandem einen Story-Link schickst, wird die Story verschlüsselt gespeichert. Der Schlüssel steckt im Link selbst, also kann sie nur öffnen, wer den Link hat."
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "Dein WhatsApp-Jahr",
+    "title": "WhatsApp Wrapped {year}",
+    "text": "Euer Chat-Jahr als Story zum Durchtippen: wer mehr schreibt, euer Texting-Alter, die Rollen im Chat und eine Karte für deinen Status. Kostenlos und direkt im Browser.",
+    "cta": "Dein WhatsApp Wrapped {year} erstellen"
+  },
+  "wrappedAi": {
+    "button": "Unser Jahr mit KI auswerten",
+    "note": "Kostenlose Vorschau, die ganze Auswertung mit Pro.",
+    "question": "Wie war unser {year}? Die Höhepunkte, die Wendepunkte und wie wir uns im Lauf des Jahres verändert haben."
   }
 }

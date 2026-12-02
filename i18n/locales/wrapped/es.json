@@ -724,6 +724,39 @@
     "title": "WhatsApp Wrapped {year} - Tu año en resumen",
     "description": "Tu WhatsApp Wrapped {year}, gratis: quién escribe más, edad al escribir, papeles del chat, rachas y emojis top en una historia con tarjetas para compartir. En tu navegador.",
     "resultsTitle": "Tu historia de WhatsApp Wrapped",
-    "resultsDescription": "Mira tu resumen del año personalizado de WhatsApp Wrapped."
+    "resultsDescription": "Mira tu resumen del año personalizado de WhatsApp Wrapped.",
+    "h1": "WhatsApp Wrapped {year}"
+  },
+  "wrappedFaq": {
+    "title": "Preguntas sobre WhatsApp Wrapped",
+    "items": [
+      {
+        "q": "¿Existe un WhatsApp Wrapped oficial?",
+        "a": "No. WhatsApp no hace su propio resumen del año. WhatsAnalyze crea el tuyo a partir de un chat exportado: mensajes, emojis, tiempos de respuesta y rachas, como una historia para ir pasando."
+      },
+      {
+        "q": "¿Cómo consigo mi WhatsApp Wrapped en iPhone o Android?",
+        "a": "En WhatsApp, abre el chat y elige Exportar chat (en iPhone, toca el nombre del chat; en Android, toca ⋮ y luego Más). Elige Sin archivos. Después abre whatsanalyze.com/es/wrapped en el navegador del móvil y elige el archivo (.zip o .txt). No hace falta instalar ninguna app y funciona igual en iPhone y Android."
+      },
+      {
+        "q": "¿WhatsApp Wrapped es gratis?",
+        "a": "Sí. La historia completa y las tarjetas para compartir son gratis, sin cuenta. Pro añade lecturas con IA de un chat, si quieres más."
+      },
+      {
+        "q": "¿Es seguro? ¿Quién puede leer mi chat?",
+        "a": "Tu chat se lee en tu navegador y nunca se sube. Solo si envías a alguien el enlace de tu historia, la historia se guarda cifrada y la clave va en el propio enlace: solo quien tenga el enlace puede abrirla."
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "Tu año en WhatsApp",
+    "title": "WhatsApp Wrapped {year}",
+    "text": "El año de tu chat como una historia para ir pasando: quién escribe más, vuestra edad al escribir, los roles del chat y una tarjeta para tu estado. Gratis y en tu navegador.",
+    "cta": "Crea tu WhatsApp Wrapped {year}"
+  },
+  "wrappedAi": {
+    "button": "Lee nuestro año con IA",
+    "note": "Vista previa gratis, la lectura completa con Pro.",
+    "question": "¿Cómo fue nuestro {year}? Los mejores momentos, los giros y cómo cambiamos a lo largo del año."
   }
 }
