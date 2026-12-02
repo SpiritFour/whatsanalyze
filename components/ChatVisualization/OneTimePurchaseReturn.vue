@@ -146,7 +146,9 @@ export default {
       if (this.delivery.stage === "ready") {
         // iPhone and iPad: nothing is saved until they tap "Save PDF"
         return this.$t(
-          this.delivery.tapToSave ? "purchaseReadyTapHint" : "purchaseReadyHint",
+          this.delivery.tapToSave
+            ? "purchaseReadyTapHint"
+            : "purchaseReadyHint",
         );
       }
       if (this.delivery.stage === "failed") {
