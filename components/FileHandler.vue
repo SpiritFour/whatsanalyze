@@ -86,6 +86,7 @@ import {
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import { clearUpload, saveUpload } from "~/utils/uploadStore";
 
 export default {
   name: "FileHandler",
@@ -162,6 +163,11 @@ export default {
         void this.library.keep(chatObject, {
           source: shared ? "share_target" : this.source,
         });
+        // The export itself, kept for the tab like the tools keep theirs:
+        // the chat PDF tool opened by a full page load (a link, a reload)
+        // finds its photos and voice messages there. Several shared files
+        // are no one export, so nothing is kept for them.
+        void (multiple ? clearUpload() : saveUpload(files[0]));
         this.updateMessages(chatObject);
       } catch (error) {
         console.error("Chat parsing failed", error);

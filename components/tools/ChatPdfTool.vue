@@ -451,6 +451,7 @@ import {
   saveDesignImage,
 } from "~/utils/pdf/designStore";
 import { getAttachmentBytes } from "~/utils/attachments";
+import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import logo from "~/assets/whatsanalyze-logo-green-PWA.png";
 import { pdfFontFaceCss } from "~/utils/pdf/fonts";
 import { charactersOf, fontsFor } from "~/utils/pdf/chatFonts";
@@ -488,11 +489,23 @@ const participants = computed(() =>
   Object.keys(chat.value?.personColorMap || {}),
 );
 
+const fingerprint = computed(() =>
+  chat.value ? chatFingerprint(toRaw(chat.value)) : "",
+);
+
 const hasFullAccess = computed(
   () =>
     !!chat.value &&
     (isSubscriptionValid.value ||
-      unlocksChat(oneTimePurchase.value, chatFingerprint(toRaw(chat.value)))),
+      unlocksChat(oneTimePurchase.value, fingerprint.value)),
+);
+
+// Voice messages written out in the download section (Pro): the preview
+// shows them as the PDF will.
+const voiceTranscripts = computed(() =>
+  fingerprint.value && hasFullAccess.value
+    ? transcriptsFor(fingerprint.value)
+    : {},
 );
 
 // A chat restored from the browser session keeps its attachments' names but
@@ -722,12 +735,17 @@ async function prepare(count) {
     filteredMessages.value.slice(0, count),
     toRaw(attachments.value),
     participants.value,
-    { showMedia: options.showMedia },
+    { showMedia: options.showMedia, transcripts: voiceTranscripts.value },
   );
 }
 
 watch(
-  () => [chat.value, options.showMedia, filteredMessages.value],
+  () => [
+    chat.value,
+    options.showMedia,
+    filteredMessages.value,
+    voiceTranscripts.value,
+  ],
   async () => {
     if (!chat.value) return;
     previewMessages.value = markRaw(await prepare(CHAT_SAMPLE_COUNT));

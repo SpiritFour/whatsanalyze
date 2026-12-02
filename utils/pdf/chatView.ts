@@ -46,8 +46,15 @@ export interface ChatViewMessage {
   date: Date | string;
   isSystem: boolean;
   media?: { dataUrl: string; format: string } | null;
-  /** A voice message: its length in seconds where the export has the file. */
-  voice?: { duration: number | null; seed: string } | null;
+  /**
+   * A voice message: its length in seconds where the export has the file,
+   * and what was said, where it was transcribed (Pro, utils/transcribe).
+   */
+  voice?: {
+    duration: number | null;
+    seed: string;
+    transcript?: string;
+  } | null;
 }
 
 export interface ChatViewLabels {
@@ -102,7 +109,14 @@ export async function prepareChatMessages(
   messages: any[],
   attachments: AttachmentSource[],
   participants: string[],
-  { showMedia }: { showMedia: boolean },
+  {
+    showMedia,
+    transcripts = {},
+  }: {
+    showMedia: boolean;
+    /** Voice message transcripts by file name, where made (Pro). */
+    transcripts?: Record<string, string>;
+  },
 ): Promise<ChatViewMessage[]> {
   const known = new Set(participants);
   const prepared: ChatViewMessage[] = [];
@@ -129,6 +143,7 @@ export async function prepareChatMessages(
       voice = {
         duration: await voiceDuration(bytes, fileName),
         seed: fileName,
+        transcript: transcripts[fileName] || undefined,
       };
       if (isAttachmentLine(text, fileName)) text = "";
     } else if (showMedia && fileName) {
@@ -422,7 +437,13 @@ function voiceHtml(
           ${showTime ? `<span>${words(timeLabel(message.date, doc.locale))}</span>` : ""}
         </div>
       </div>
-    </div>`;
+    </div>${
+      voice.transcript
+        ? `<div class="cv-voice-transcript" style="border-color:${ink}">${wrapWords(
+            messageToHtml(voice.transcript, sprite),
+          )}</div>`
+        : ""
+    }`;
 }
 
 /** The whole chat view: header, day separators, bubbles, preview notice. */
@@ -675,6 +696,13 @@ img.cv-voice-face { display: block; }
 .cv-voice-meta {
   display: flex; justify-content: space-between;
   font-size: ${tiny}px; padding-top: 3px;
+}
+/* What was said, under the player: a quote line in the bubble's own ink. */
+.cv-voice-transcript {
+  max-width: 100%; box-sizing: border-box;
+  margin: 6px 0 2px 4px; padding: 0 0 0 9px;
+  border-left: 2px solid;
+  white-space: pre-wrap; overflow-wrap: anywhere;
 }
 
 .cv-notice {

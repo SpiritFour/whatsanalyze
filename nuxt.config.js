@@ -345,7 +345,14 @@ export default defineNuxtConfig({
       // The on-device AI model's runtime (WebLLM, 6 MB). Only fetched by the
       // AI page once a visitor picks on-device analysis, and too big to make
       // every visitor's service worker download it up front.
-      globIgnores: ["**/llm.worker-*.js"],
+      // The same for the voice transcription's runtime (transformers.js and
+      // ONNX Runtime's 26 MB wasm), fetched only when a Pro PDF transcribes
+      // voice messages.
+      globIgnores: [
+        "**/llm.worker-*.js",
+        "**/voice.worker-*.js",
+        "**/ort-wasm-*.wasm",
+      ],
       // Every URL on the site ends in a slash (see i18n.trailingSlash), and
       // every page is prerendered to page/index.html. Workbox resolves page/
       // to page/index.html on its own (directoryIndex), so precache the files

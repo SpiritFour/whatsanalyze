@@ -169,8 +169,10 @@ test.describe("saved chats", () => {
 
     // Forget everything, which starts the page over with nothing saved.
     await panel.getByRole("button", { name: "Forget everything" }).click();
+    // The reloaded page's load, not the one this page already had.
+    const reloaded = page.waitForEvent("load");
     await panel.getByRole("button", { name: "Forget everything" }).click();
-    await page.waitForLoadState("load");
+    await reloaded;
     await page.waitForFunction(
       () => document.documentElement.dataset.hydrated === "true",
     );
