@@ -1043,6 +1043,11 @@ export default {
       this.releasePrint();
       this.releaseSave();
     },
+    // New voice transcripts: a PDF made before them would leave them out.
+    voiceTranscribedCount() {
+      this.releasePrint();
+      this.releaseSave();
+    },
     // The subscription is checked after the page is up, and may come later.
     isValidSubscription() {
       this.downloadPurchasedPdf();
