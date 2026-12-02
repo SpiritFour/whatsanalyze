@@ -39,7 +39,7 @@ while the page looks wrong.
 | `big-chat` | A 40,000-message chat is analysed, and the tab's memory stays under 1500 MB. | scripted |
 | `ai-start` | The on-device AI starts, or says why it can't. In the simulator, WebGPU has no adapter, so the card must say so. | scripted |
 | `pdf-print` | In the PDF tool, the first tap on Print makes the PDF and the button says "Open PDF to print". The second tap opens the share sheet with the PDF. No tab opens early, and no about:blank tab is left (#554). | tapped |
-| `pdf-download` | Download makes the PDF and leaves no blank tab. | tapped |
+| `pdf-download` | In the PDF tool, the first tap on the free preview's Download makes the PDF and the button says "Save PDF". The second tap opens the share sheet with the PDF, and its Save to Files puts the PDF in Files (#570). A one-tap download fails: Safari on an iPhone shows the PDF in place of the page and saves nothing. | tapped |
 | `share` | A results card's share button opens the share sheet with an image. | tapped |
 
 **The tapped flows need real taps.** The share sheet only opens on a real
@@ -53,10 +53,23 @@ pnpm ios:web --checks none --stage-fixtures --open /tools/whatsapp-to-pdf/
 ```
 
 `--stage-fixtures` copies `tests/fixtures/*.txt` to Files > On My iPhone.
-Then tap: Make my PDF > Select Chat File > Browse > `chat_example` > scroll
-to Print > tap > wait for "Open PDF to print" > tap. The share sheet must
-show the PDF, and its Print must open a print preview of every page. Take a
+Then tap: Make my PDF > Select Chat File > Browse > `chat_example`. Take a
 screenshot of each step (`xcrun simctl io booted screenshot <file>`).
+
+- **Print:** scroll to Print > tap > wait for "Open PDF to print" > tap.
+  The share sheet must show the PDF, and its Print must open a print
+  preview of every page.
+- **Download:** scroll to the free preview's Download > tap > wait for
+  "Save PDF" > tap. The share sheet must show the PDF (about 1.5 MB for
+  `chat_example`). Tap Save to Files > Downloads > Save. The page must stay
+  where it was, and the PDF must land in Files > On My iPhone > Downloads.
+  To check from the Mac, list the simulator's Files folder (empty Downloads
+  before you start, so an old file can't pass):
+
+  ```bash
+  ls "$(xcrun simctl get_app_container booted com.apple.DocumentsApp groups \
+    | awk '/LocalStorage/ {print $2}')/File Provider Storage/Downloads"
+  ```
 
 Options:
 

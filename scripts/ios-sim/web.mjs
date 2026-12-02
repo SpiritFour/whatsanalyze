@@ -322,8 +322,16 @@ const checks = {
     };
   },
 
-  /** The download button: a file, no blank tab, no error. */
+  /**
+   * The free preview's Download button, the one every visitor has. On an
+   * iPhone a downloaded PDF isn't saved: Safari shows it in place of the
+   * page. So the first tap makes the PDF and the button turns into "Save
+   * PDF"; the second hands it to the share sheet, whose "Save to Files" only
+   * a real tap can reach (#570). A build from before #570 downloads on the
+   * first tap; that is reported as the failure it is on a phone.
+   */
   async "pdf-download"({ safari, base, shot }) {
+    const button = "[data-pdf-sample]";
     await openPage(safari, base, "/tools/whatsapp-to-pdf/");
     await upload(
       safari,
@@ -332,33 +340,105 @@ const checks = {
       "WhatsApp Chat with Jane Doe.txt",
     );
     await waitFor(
-      () =>
-        safari.run(`return !!document.querySelector("[data-pdf-download]")`),
+      () => safari.run(`return !!document.querySelector(arguments[0])`, button),
       90_000,
-      "the Download button",
+      "the free preview's Download button",
     );
-    await tap(safari, "[data-pdf-download]");
-    await waitFor(
-      () =>
-        safari.run(
-          `const b = document.querySelector("[data-pdf-download]");
-         return b && b.getAttribute("aria-busy") !== "true" && !b.disabled;`,
-        ),
+    await shot("loaded");
+    const page = await safari.url();
+    await tap(safari, button);
+
+    // Made: the button says "Save PDF", or (before #570) Safari has left the
+    // page for the PDF, or the button is idle again after being busy.
+    const started = Date.now();
+    let sawBusy = false;
+    const made = await waitFor(
+      async () => {
+        const url = await safari.url();
+        if (url !== page) return { left: url };
+        const state = await safari.run(
+          `const b = document.querySelector(arguments[0]);
+           return {
+             busy: !b || b.disabled || b.getAttribute("aria-busy") === "true",
+             ready: !!document.querySelector("[data-pdf-save-hint]"),
+             label: b ? b.textContent.trim() : "",
+           };`,
+          button,
+        );
+        if (state.busy) sawBusy = true;
+        else if (state.ready || sawBusy) return state;
+        return null;
+      },
       240_000,
       "the PDF to be made",
     );
-    await sleep(3000);
-    await shot("after-download");
-    const urls = await tabs(safari);
-    const problems = urls.filter((url) => url === "about:blank").length
-      ? [`about:blank tab: ${urls.join(", ")}`]
-      : [];
+    const madeIn = ((Date.now() - started) / 1000).toFixed(1);
+    await shot("made");
+
+    if (made.left) {
+      return {
+        ok: false,
+        notes: [
+          `the PDF replaced the page (${made.left}) and was not saved: ` +
+            "Safari on an iPhone shows a downloaded PDF instead of saving it (#570)",
+        ],
+      };
+    }
+    if (!made.ready) {
+      return {
+        ok: false,
+        notes: [
+          `PDF made in ${madeIn}s, but the button offers no "Save PDF" step ` +
+            `(it says "${made.label}"): a one-tap download, which Safari on ` +
+            "an iPhone does not save (#570)",
+        ],
+      };
+    }
+
+    const notes = [`PDF made in ${madeIn}s; the button says "${made.label}"`];
+    try {
+      await tap(safari, button);
+    } catch (error) {
+      if (!error.blocked) throw error;
+      return { ok: false, blocked: true, notes: [...notes, error.message] };
+    }
+    const call = await waitFor(
+      async () => {
+        const wa = await recorded(safari);
+        return wa.shared[0] || (wa.opened[0] && { opened: wa.opened[0] });
+      },
+      15_000,
+      "the share sheet or a PDF tab",
+    ).catch(() => null);
+    await sleep(2500);
+    await shot("second-tap");
+
+    if (!call)
+      return { ok: false, notes: [...notes, "the second tap did nothing"] };
+    if (call.opened) {
+      return {
+        ok: false,
+        notes: [
+          ...notes,
+          `opened ${call.opened} in a tab, not the share sheet`,
+        ],
+      };
+    }
+    if (call.files[0]?.type !== "application/pdf") {
+      return {
+        ok: false,
+        notes: [...notes, `shared ${JSON.stringify(call.files)}, not a PDF`],
+      };
+    }
+    // The page did its part. Saving is the share sheet's "Save to Files",
+    // which only a real tap reaches.
     return {
-      ok: problems.length === 0,
+      ok: false,
+      blocked: true,
       notes: [
-        `tabs: ${urls.join(", ")}`,
-        "look at the screenshot for the download prompt",
-        ...problems,
+        ...notes,
+        `shared ${call.files.map((f) => `${f.name} (${Math.round(f.size / 1024)} kB)`).join(", ")}`,
+        '"Save to Files" on the share sheet needs a real tap; check that the PDF lands in Files > Downloads',
       ],
     };
   },
