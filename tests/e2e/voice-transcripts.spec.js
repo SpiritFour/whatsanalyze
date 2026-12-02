@@ -237,9 +237,8 @@ test.describe("voice messages as text", () => {
 
       await openTool(page);
       await page.locator("[data-voice-unlock]").click();
+      // Straight to Stripe from the dialog.
       await page.locator("[data-pdf-subscribe]").click();
-      await page.waitForURL(/\/subscribe\/?\?from=/);
-      await page.getByRole("button", { name: "Subscribe Now" }).click();
       await page.waitForURL(STRIPE_CHECKOUT);
 
       // A full page load back: the chat, photos and audio come back from
