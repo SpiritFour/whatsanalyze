@@ -248,11 +248,8 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     await analyzeChat(page);
 
-    // The top button next to "Download Results" scrolls down to the AI card
-    const topAiButton = page.getByRole("button", { name: "Ask AI" });
-    await expect(topAiButton).toBeVisible();
-    await topAiButton.click();
-    await expect(page.locator("#ask-ai")).toBeInViewport();
+    // The AI card sits right under the results title
+    await expect(page.locator("#ask-ai")).toBeVisible();
 
     await page
       .getByRole("link", { name: "Who puts more effort into this chat?" })
@@ -260,6 +257,31 @@ test.describe("the analyzer", () => {
 
     await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     // The chat is already there and the question already picked.
+    await expect(page.locator("#ai-choose")).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: "Who puts more effort into this chat?",
+      }),
+    ).toHaveClass(/chip--on/);
+  });
+
+  test("opens a lens on the results and asks the AI from it", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+
+    const lens = page.getByRole("button", { name: "Always texting first?" });
+    await lens.click();
+    await expect(lens).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#lens-texting_first")).toContainText(
+      "conversations",
+    );
+
+    await page
+      .getByRole("link", { name: "Ask who puts in more effort" })
+      .click();
+    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expect(
       page.getByRole("button", {

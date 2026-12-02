@@ -13,20 +13,21 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3" data-html2canvas-ignore>
-          <UiButton
-            v-if="!shared && chat?.chatObject"
-            variant="secondary"
-            size="lg"
-            remove-height-in-html2-canvas
-            @click="scrollToAiCard"
-          >
-            <v-icon size="20" color="#21a68d">mdi-creation-outline</v-icon>
-            {{ $t("askAiCard.button") }}
-          </UiButton>
-
           <DownloadPopup :chat="chat" is-simple remove-height-in-html2-canvas />
         </div>
       </div>
+
+      <!-- Right under the title: 85% of the subscription checkouts with a
+           known origin start on the AI page, and this card is the way there
+           from here. It used to sit under every chart, behind a scroll
+           button. -->
+      <LazyAiAskAiCard
+        v-if="!shared && chat?.chatObject"
+        :messages="chat.chatObject"
+        :attachments="attachments"
+        data-html2canvas-ignore
+        remove-height-in-html2-canvas
+      />
 
       <ChartsCard :title="$t('chatTimeline')" :subtitle="$t('messagesPerDay')">
         <Share
@@ -43,6 +44,15 @@
       <ChartsTextStats :chat="chat" />
 
       <HighlightsSection :chat="chat" :exclude="['overview']" />
+
+      <!-- The situation pages' answers, worked out from this chat. -->
+      <LazyChartsResultsLenses
+        v-if="!shared && chat?.chatObject"
+        :messages="chat.chatObject"
+        :attachments="attachments"
+        data-html2canvas-ignore
+        remove-height-in-html2-canvas
+      />
 
       <ChartsCard title="Fun Facts">
         <Share id="fun-facts" title="Fun Facts">
@@ -136,14 +146,6 @@
         </Share>
       </ChartsCard>
 
-      <LazyAiAskAiCard
-        v-if="!shared && chat?.chatObject"
-        :messages="chat.chatObject"
-        :attachments="attachments"
-        data-html2canvas-ignore
-        remove-height-in-html2-canvas
-      />
-
       <DownloadPopup
         :chat="chat"
         :hide-pdf-link="shared"
@@ -186,9 +188,7 @@
 </template>
 
 <script>
-import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
-import { analyticsTools } from "~/composables/useAnalytics";
 
 export default {
   props: {
@@ -221,10 +221,6 @@ export default {
         await nextPaint();
         this.$emit("rendered");
       });
-    },
-    scrollToAiCard() {
-      analyticsTools.ctaClick("results", "ai");
-      scrollToSettled("#ask-ai", { offset: 80 });
     },
   },
 };
