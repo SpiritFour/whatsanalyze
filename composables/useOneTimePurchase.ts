@@ -94,9 +94,12 @@ export const unlocksChat = (
 export interface PurchaseDelivery {
   /**
    * confirming: back from Checkout, asking Stripe whether it was paid.
-   * building: paid, the PDF is being made. ready / failed: how that ended.
+   * building: paid, the PDF is being made (its voice messages transcribed
+   * first, where asked for). media: paid for with voice messages as text,
+   * but the chat came back without its audio; waiting for the export to be
+   * dropped again. ready / failed: how that ended.
    */
-  stage: "confirming" | "building" | "ready" | "failed";
+  stage: "confirming" | "building" | "media" | "ready" | "failed";
   /** What the PDF build is doing right now, as PdfDownloadPopup says it. */
   status?: string;
   /** Percent of the pages laid out, 0 while that has not started. */
@@ -168,6 +171,16 @@ export const confirmSubscribeForPdf = (): boolean => {
   if (!note) return false;
   writeSubscribeNote({ ...note, paid: true });
   return true;
+};
+
+/** Is a PDF of this chat owed to a new subscriber? Without handing it out. */
+export const subscribedPdfOwed = (chatFingerprint: string | null): boolean => {
+  const note = readSubscribeNote();
+  return (
+    !!note?.paid &&
+    !!chatFingerprint &&
+    note.chatFingerprint === chatFingerprint
+  );
 };
 
 /** Is a PDF of this chat owed to a new subscriber? Hands it out once. */

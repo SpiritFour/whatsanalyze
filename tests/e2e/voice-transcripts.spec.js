@@ -9,9 +9,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 const JSZip = require("jszip");
 const {
+  STRIPE_CHECKOUT,
   activeSubscription,
   expect,
   expectAnalysis,
+  paidSession,
+  stubStripeCheckout,
   stubCallable,
   test,
 } = require("./fixtures");
@@ -191,5 +194,119 @@ test.describe("voice messages as text", () => {
     await expect(card).toContainText("2 voice messages");
     await expect(card.locator("[data-voice-needs-media]")).toBeVisible();
     await expect(card.locator("[data-voice-unlock]")).toHaveCount(0);
+  });
+
+  test.describe("asked for before checkout", () => {
+    /** The kept export gone, as where the browser refuses to keep it. */
+    const dropKeptExport = (page) =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const request = indexedDB.deleteDatabase("whatsanalyze_upload");
+            request.onsuccess = request.onerror = request.onblocked = resolve;
+          }),
+      );
+
+    const expectTranscribedPdf = async (page, downloadPromise) => {
+      const progress = page.locator("[data-voice-progress]");
+      await expect(progress).toContainText(/Transcribing voice message/);
+      const download = await downloadPromise;
+      expect(download.suggestedFilename()).toMatch(/\.pdf$/);
+      await expect(page.locator("[data-voice-done]")).toContainText(
+        "2 of 2 voice messages transcribed",
+      );
+      await expect(page.locator("[data-purchase-status]")).toHaveAttribute(
+        "data-stage",
+        "ready",
+      );
+    };
+
+    test("transcribes, then makes the PDF, for a new subscriber", async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await fakeModel(page);
+      await stubStripeCheckout(page);
+      await stubCallable(page, "getCheckoutSession", {
+        mode: "subscription",
+        payment_status: "paid",
+        subscription: "sub_from_voice",
+        customer_details: { email: "buyer@example.com" },
+      });
+      await stubCallable(page, "verifySubscription", activeSubscription());
+
+      await openTool(page);
+      await page.locator("[data-voice-unlock]").click();
+      await page.locator("[data-pdf-subscribe]").click();
+      await page.waitForURL(/\/subscribe\/?\?from=/);
+      await page.getByRole("button", { name: "Subscribe Now" }).click();
+      await page.waitForURL(STRIPE_CHECKOUT);
+
+      // A full page load back: the chat, photos and audio come back from
+      // what the tab kept, and the transcripts go into the PDF.
+      const downloadPromise = page.waitForEvent("download");
+      await page.goto(
+        "/subscribe?session_id=cs_test_sub&from=%2Ftools%2Fwhatsapp-to-pdf%2F",
+      );
+      await page.waitForURL(/\/tools\/whatsapp-to-pdf\/?$/);
+      await expectTranscribedPdf(page, downloadPromise);
+      await expect(
+        page.locator(".chat-preview .cv-voice-transcript"),
+      ).toHaveCount(2);
+    });
+
+    test("transcribes, then makes the PDF, for a single purchase", async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await fakeModel(page);
+      await stubStripeCheckout(page);
+      await stubCallable(page, "getCheckoutSession", paidSession);
+
+      // On the analyzer, which also has to get the audio back after Stripe.
+      await page.goto("/");
+      await page.locator("#uploadmytextfile").setInputFiles(await voiceChat());
+      await expectAnalysis(page);
+      await page.locator("[data-voice-unlock]").click();
+      await page.getByRole("button", { name: "Buy Now" }).click();
+      await page.waitForURL(STRIPE_CHECKOUT);
+
+      const downloadPromise = page.waitForEvent("download");
+      await page.goto("/?session_id=cs_test_paid&payment_success=true");
+      await expectTranscribedPdf(page, downloadPromise);
+    });
+
+    test("waits for the export when the audio did not come back", async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await fakeModel(page);
+      await stubStripeCheckout(page);
+      await stubCallable(page, "getCheckoutSession", paidSession);
+      const downloads = [];
+      page.on("download", (download) => downloads.push(download));
+
+      await openTool(page);
+      await page.locator("[data-voice-unlock]").click();
+      await page.getByRole("button", { name: "Buy Now" }).click();
+      await page.waitForURL(STRIPE_CHECKOUT);
+      await page.goto("/");
+      await dropKeptExport(page);
+
+      await page.goto(
+        "/tools/whatsapp-to-pdf?session_id=cs_test_paid&payment_success=true",
+      );
+      const status = page.locator("[data-purchase-status]");
+      await expect(status).toHaveAttribute("data-stage", "media");
+      await expect(status).toContainText("Drop the export");
+      await expect(page.locator("[data-voice-needs-media]")).toBeVisible();
+      expect(downloads).toHaveLength(0);
+
+      const downloadPromise = page.waitForEvent("download");
+      await page
+        .locator("#dropzone-slot input[type=file]")
+        .setInputFiles(await voiceChat());
+      await expectTranscribedPdf(page, downloadPromise);
+    });
   });
 });

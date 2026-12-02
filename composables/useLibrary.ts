@@ -699,6 +699,9 @@ export function useLibrary() {
     await (await library()).forgetAll();
     clearActive();
     forgetAllTabCopies();
+    // The kept export is a whole file: gone before the page reloads, not
+    // left to a write the reload may cut off.
+    await clearUpload();
     chats.value = [];
     settings.value = { autoForget: false };
     post({ type: "cleared" });

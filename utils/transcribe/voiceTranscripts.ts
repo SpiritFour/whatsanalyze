@@ -126,6 +126,49 @@ function saveTranscript(fingerprint: string, fileName: string, text: string) {
   }
 }
 
+// ----- asked for before checkout ---------------------------------------------
+
+const INTENT_KEY = "whatsanalyze_voice_after_checkout";
+/** As long as the PDF paywall's own note (useOneTimePurchase). */
+const INTENT_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+
+/**
+ * "Unlock with Pro" on the voice card: the visitor wants the voice messages
+ * written out in the PDF they are about to pay for. Checkout is a full page
+ * load, so it is written down for the tab, and read when the paid PDF is
+ * made (PdfDownloadPopup.deliverPurchase).
+ */
+export function rememberVoiceIntent(fingerprint: string) {
+  try {
+    sessionStorage.setItem(
+      INTENT_KEY,
+      JSON.stringify({ fingerprint, at: Date.now() }),
+    );
+  } catch {
+    // Without storage they are asked again once back.
+  }
+}
+
+export function hasVoiceIntent(fingerprint: string): boolean {
+  try {
+    const note = JSON.parse(sessionStorage.getItem(INTENT_KEY) || "null");
+    return (
+      note?.fingerprint === fingerprint &&
+      Date.now() - note.at < INTENT_MAX_AGE_MS
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function clearVoiceIntent() {
+  try {
+    sessionStorage.removeItem(INTENT_KEY);
+  } catch {
+    // nothing kept, nothing to clear
+  }
+}
+
 // ----- the model's download -------------------------------------------------
 
 const DOWNLOADED_KEY = "whatsanalyze_voice_model";

@@ -290,6 +290,16 @@ It all runs on the device (`utils/transcribe/`):
 - **Progress.** The model's download in percent, then "voice message *n* of
   *m*" with a percentage and a time left that go by seconds of audio, not by
   count. Stop ends the worker; what is done is kept.
+- **Through checkout.** "Unlock with Pro" on the card notes for the tab
+  that the voice messages are wanted (`rememberVoiceIntent`). Checkout is a
+  full page load in the same tab; back with a subscription or a single
+  purchase, the chat and its media come back from the export kept for the
+  tab (the home page keeps it too, like the tools), the voice messages are
+  transcribed with the usual progress (also in the status card), and the PDF
+  is made after (`deliverPurchase`). If the audio did not come back (the
+  browser refused to keep the export), the status card asks for the export
+  to be dropped again and the delivery continues once it is. Paid for
+  without asking for it, a chat with voice messages gets the prompt first.
 - **Kept for the tab.** Transcripts are stored by chat fingerprint in
   `sessionStorage`, so the tool's preview, a second download and a print
   reuse them. They are only passed to the PDF with full access.

@@ -684,7 +684,10 @@ import {
   TRANSCRIPTION_DOWNLOAD_MB,
   countVoiceMessages,
   isStopped,
+  clearVoiceIntent,
+  hasVoiceIntent,
   isTranscriptionModelDownloaded,
+  rememberVoiceIntent,
   stopTranscribing,
   transcribeVoiceNotes,
   transcriptsFor,
@@ -949,6 +952,22 @@ export default {
     oneTimePurchase() {
       this.downloadPurchasedPdf();
     },
+    // While a paid PDF waits on its voice messages, the status card says
+    // how far the transcription is.
+    voiceStatusText(status) {
+      if (this.purchaseDelivery?.stage !== "building" || !status) return;
+      this.purchaseDelivery = { ...this.purchaseDelivery, status };
+    },
+    "voiceRun.percent"(progress) {
+      if (this.purchaseDelivery?.stage !== "building") return;
+      this.purchaseDelivery = { ...this.purchaseDelivery, progress };
+    },
+    // The export dropped again for a paid PDF that waits on its audio.
+    "voiceNotes.length"(count) {
+      if (count && this.purchaseDelivery?.stage === "media") {
+        this.downloadPurchasedPdf();
+      }
+    },
     // The buyer was told to upload the paid chat again — deliver it the moment
     // they do, without making them hunt for the button.
     currentChatFingerprint() {
@@ -996,29 +1015,74 @@ export default {
         unlocksChat(purchase.value, fingerprint);
       // Subscribed from this chat's paywall: the PDF is what they came for.
       const subscribed =
-        !bought && this.isValidSubscription && takeSubscribedPdf(fingerprint);
+        !bought && this.isValidSubscription && subscribedPdfOwed(fingerprint);
       if (!bought && !subscribed) return;
 
-      if (bought) {
-        purchase.value = { ...purchase.value, pendingDownload: false };
-      }
       // Stripe drops the buyer back at the top of a long page. Bring them down
       // to the download section, where the PDF they paid for is being built.
       this.$nextTick(() => scrollToSettled("#payButton", { offset: 100 }));
-      this.$nextTick(async () => {
+
+      // Paid for with the voice messages as text, but the chat came back
+      // without its audio: wait for the export to be dropped again (the
+      // voiceNotes watcher comes back here), rather than hand over a PDF
+      // without what they asked for.
+      const wantsVoice = hasVoiceIntent(fingerprint);
+      if (wantsVoice && this.voiceMessageCount && !this.voiceNotes.length) {
+        this.purchaseDelivery = { stage: "media" };
+        return;
+      }
+
+      if (bought) {
+        purchase.value = { ...purchase.value, pendingDownload: false };
+      } else {
+        takeSubscribedPdf(fingerprint);
+      }
+      this.$nextTick(() => this.deliverPurchase(wantsVoice));
+    },
+    /**
+     * The paid PDF: its voice messages transcribed first, with progress in
+     * the voice card and the status card, where they were asked for. Paid
+     * for without saying, a chat with voice messages asks, as for anyone
+     * with access.
+     */
+    async deliverPurchase(wantsVoice) {
+      clearVoiceIntent();
+      if (!wantsVoice && this.voicePending && this.voiceChoice === null) {
+        this.purchaseDelivery = null;
+        this.showVoicePrompt = true;
+        this.countVoiceSeconds();
+        return;
+      }
+      this.purchaseDelivery = {
+        stage: "building",
+        status: this.$t("pdfStatusPreparing"),
+        progress: 0,
+      };
+      if (wantsVoice && this.voicePending) {
+        this.voiceChoice = true;
+        this.$nextTick(() =>
+          scrollToSettled("[data-voice-transcripts]", { offset: 100 }),
+        );
+        // Stopped or failed part way: the PDF they paid for still comes,
+        // with what was transcribed.
+        await this.transcribeVoice();
+        if (this.isUnmounted) {
+          this.purchaseDelivery = null;
+          return;
+        }
         this.purchaseDelivery = {
           stage: "building",
           status: this.$t("pdfStatusPreparing"),
           progress: 0,
         };
-        const delivered = await this.downloadFull();
-        // the page went away meanwhile: nothing was delivered, nor did it fail
-        if (this.isUnmounted) {
-          this.purchaseDelivery = null;
-          return;
-        }
-        this.purchaseDelivery = { stage: delivered ? "ready" : "failed" };
-      });
+      }
+      const delivered = await this.downloadFull();
+      // the page went away meanwhile: nothing was delivered, nor did it fail
+      if (this.isUnmounted) {
+        this.purchaseDelivery = null;
+        return;
+      }
+      this.purchaseDelivery = { stage: delivered ? "ready" : "failed" };
     },
     /** Back subscribed, they get this chat's PDF made for them. */
     subscribeForPdf() {
@@ -1075,6 +1139,8 @@ export default {
     /** Without Pro: the paywall, where the option is part of what they get. */
     unlockVoice() {
       this.trackFullPdfInterest("pdf_voice_transcript");
+      // Back from checkout, the PDF they paid for is made with them.
+      rememberVoiceIntent(this.currentChatFingerprint);
       this.showDownloadPopup = true;
     },
     /** Resolves to whether every voice message was gone through. */

@@ -132,6 +132,7 @@ export default {
         {
           confirming: "purchaseConfirming",
           building: "purchaseBuilding",
+          media: "purchaseNeedsMedia",
           ready: "purchaseReady",
           failed: "purchaseFailed",
         }[this.delivery.stage],
@@ -139,6 +140,9 @@ export default {
     },
     detail() {
       if (this.delivery.stage === "building") return this.delivery.status;
+      if (this.delivery.stage === "media") {
+        return this.$t("purchaseNeedsMediaHint");
+      }
       if (this.delivery.stage === "ready") return this.$t("purchaseReadyHint");
       if (this.delivery.stage === "failed") {
         return this.$t("purchaseFailedHint");

@@ -892,6 +892,9 @@ export const messages = {
     pdfStatusPages: "Laying out the pages… {percent}%",
     purchaseConfirming: "Payment received — confirming your purchase…",
     purchaseBuilding: "Thank you! Creating your PDF…",
+    purchaseNeedsMedia: "Paid. One more step for your voice messages",
+    purchaseNeedsMediaHint:
+      "This chat came back without its audio. Drop the export (.zip with media) again: the voice messages are written out and your PDF is made right after.",
     purchaseReady: "Your PDF is ready",
     purchaseReadyHint:
       "It has been saved to your device. You can download it again with “Download now”.",
@@ -3230,6 +3233,9 @@ export const messages = {
     pdfStatusPages: "Seiten werden gesetzt … {percent} %",
     purchaseConfirming: "Zahlung erhalten – dein Kauf wird bestätigt …",
     purchaseBuilding: "Danke! Dein PDF wird erstellt …",
+    purchaseNeedsMedia: "Bezahlt. Noch ein Schritt für deine Sprachnachrichten",
+    purchaseNeedsMediaHint:
+      "Dieser Chat kam ohne sein Audio zurück. Lege den Export (.zip mit Medien) erneut ab: Die Sprachnachrichten werden transkribiert und dein PDF gleich danach erstellt.",
     purchaseReady: "Dein PDF ist fertig",
     purchaseReadyHint:
       "Es wurde auf deinem Gerät gespeichert. Mit „Jetzt herunterladen“ kannst du es erneut laden.",
@@ -5549,6 +5555,9 @@ export const messages = {
     pdfStatusPages: "Maquetando las páginas… {percent} %",
     purchaseConfirming: "Pago recibido: confirmando tu compra…",
     purchaseBuilding: "¡Gracias! Creando tu PDF…",
+    purchaseNeedsMedia: "Pagado. Un paso más para tus notas de voz",
+    purchaseNeedsMediaHint:
+      "Este chat volvió sin su audio. Vuelve a soltar la exportación (.zip con archivos): se transcriben las notas de voz y tu PDF se crea justo después.",
     purchaseReady: "Tu PDF está listo",
     purchaseReadyHint:
       "Se ha guardado en tu dispositivo. Puedes volver a descargarlo con «Descargar ahora».",
@@ -7603,6 +7612,9 @@ export const messages = {
     pdfStatusPages: "A paginar… {percent} %",
     purchaseConfirming: "Pagamento recebido — confirmando sua compra…",
     purchaseBuilding: "Obrigado! Criando seu PDF…",
+    purchaseNeedsMedia: "Pago. Mais um passo para as tuas mensagens de voz",
+    purchaseNeedsMediaHint:
+      "Esta conversa voltou sem o áudio. Volta a largar a exportação (.zip com ficheiros): as mensagens de voz são transcritas e o teu PDF é criado logo a seguir.",
     purchaseReady: "Seu PDF está pronto",
     purchaseReadyHint:
       "Ele foi salvo no seu dispositivo. Você pode baixá-lo de novo com “Baixar agora”.",
@@ -9927,6 +9939,9 @@ export const messages = {
     pdfStatusPages: "Mise en page… {percent} %",
     purchaseConfirming: "Paiement reçu — confirmation de ton achat…",
     purchaseBuilding: "Merci ! Création de ton PDF…",
+    purchaseNeedsMedia: "Payé. Encore une étape pour vos messages vocaux",
+    purchaseNeedsMediaHint:
+      "Cette discussion est revenue sans son audio. Déposez à nouveau l’export (.zip avec médias) : les messages vocaux sont transcrits et votre PDF est créé juste après.",
     purchaseReady: "Ton PDF est prêt",
     purchaseReadyHint:
       "Il a été enregistré sur ton appareil. Tu peux le télécharger à nouveau avec « Télécharger maintenant ».",
@@ -12250,6 +12265,9 @@ export const messages = {
     purchaseConfirming:
       "Pagamento ricevuto: stiamo confermando il tuo acquisto…",
     purchaseBuilding: "Grazie! Stiamo creando il tuo PDF…",
+    purchaseNeedsMedia: "Pagato. Ancora un passo per i tuoi messaggi vocali",
+    purchaseNeedsMediaHint:
+      "Questa chat è tornata senza il suo audio. Trascina di nuovo l’esportazione (.zip con media): i messaggi vocali vengono trascritti e il tuo PDF viene creato subito dopo.",
     purchaseReady: "Il tuo PDF è pronto",
     purchaseReadyHint:
       "È stato salvato sul tuo dispositivo. Puoi scaricarlo di nuovo con «Scarica ora».",

@@ -170,6 +170,8 @@ import {
 import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useLibrary } from "~/composables/useLibrary";
+import { parseChatFile } from "~/composables/useChatTool";
+import { loadUpload } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 
 export default {
@@ -298,12 +300,14 @@ export default {
       const savedSession = loadChatSession();
       if (savedSession && savedSession.messages?.length > 0) {
         try {
-          await this.showChat({
-            messages: savedSession.messages,
-            attachments: savedSession.attachments || [],
-            source: savedSession.source || null,
-            sample: savedSession.sample,
-          });
+          await this.showChat(
+            await this.withKeptMedia({
+              messages: savedSession.messages,
+              attachments: savedSession.attachments || [],
+              source: savedSession.source || null,
+              sample: savedSession.sample,
+            }),
+          );
           void this.library.adopt(savedSession.messages);
         } catch (err) {
           // A chat we cannot rebuild must not take the whole page down with
@@ -325,12 +329,33 @@ export default {
   },
   methods: {
     Chat,
+    /**
+     * A chat restored after a full page load (a reload, the way back from
+     * Stripe) has its messages but not its photos and voice messages. The
+     * export kept for the tab (FileHandler) has them, if it is this chat's.
+     */
+    async withKeptMedia(restored) {
+      const kept = await loadUpload();
+      if (!kept) return restored;
+      const sources = restored.chat?.sources ?? [restored.source];
+      const same = sources.some(
+        (source) => source?.name === kept.name && source?.size === kept.size,
+      );
+      if (!same) return restored;
+      try {
+        const { attachments } = await parseChatFile(kept);
+        return { ...restored, attachments };
+      } catch (err) {
+        console.warn("Could not read the kept export:", err);
+        return restored;
+      }
+    },
     /** The saved chat this tab had open, back on screen. */
     async restoreSaved() {
       const saved = await this.library.restoreActive();
       if (!saved) return false;
       try {
-        await this.showChat(saved);
+        await this.showChat(await this.withKeptMedia(saved));
         return true;
       } catch (err) {
         console.error("Could not restore the saved chat:", err);
