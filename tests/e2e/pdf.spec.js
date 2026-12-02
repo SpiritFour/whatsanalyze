@@ -471,6 +471,45 @@ test.describe("the WhatsApp to PDF tool", () => {
       await page.locator('input[name="chat-analysis"]').uncheck();
       await expect(print).toHaveText("Print");
     });
+
+    test("makes the PDF first, then hands it to the share sheet to save @ios", async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
+      await openTool(page);
+      const downloads = [];
+      page.on("download", (download) => downloads.push(download));
+
+      // Safari on an iPhone shows a downloaded PDF in place of the page and
+      // saves nothing, so the tap only makes it.
+      const save = page.locator("[data-pdf-sample]");
+      await save.click();
+      await expect(save).toHaveText("Save PDF", { timeout: 60_000 });
+      await expect(page.locator("[data-pdf-save-hint]")).toContainText(
+        "Save to Files",
+      );
+
+      // The second tap is a fresh one, so the share sheet opens, with "Save
+      // to Files". Stubbed: no browser here has one for files.
+      await page.evaluate(() => {
+        window.__shared = [];
+        navigator.canShare = () => true;
+        navigator.share = async ({ files }) => {
+          window.__shared.push(...files.map((f) => `${f.type} ${f.name}`));
+        };
+      });
+      await save.click();
+      await expect
+        .poll(() => page.evaluate(() => window.__shared))
+        .toEqual([expect.stringMatching(/^application\/pdf .+\.pdf$/)]);
+      expect(downloads).toEqual([]);
+
+      // A change to the design makes it stale: the next tap makes it anew.
+      await openControls(page, "content");
+      await page.locator('input[name="chat-analysis"]').uncheck();
+      await expect(save).toHaveText("Download free preview PDF");
+      await expect(page.locator("[data-pdf-save-hint]")).toHaveCount(0);
+    });
   });
 
   test("prints only the chat with the browser's own print", async ({

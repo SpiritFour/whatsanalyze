@@ -57,7 +57,11 @@ export function printInFrame(url: string): void {
   document.body.appendChild(frame);
 }
 
-/** Hands a PDF made earlier over, on a fresh tap (see above). */
+/**
+ * Hands a PDF made earlier over, on a fresh tap (see above). Saving on
+ * iPhone and iPad goes this way too: the share sheet has "Save to Files",
+ * while a download only opens the PDF in Safari's viewer.
+ */
 export async function openPreparedPdf(
   blob: Blob,
   url: string,

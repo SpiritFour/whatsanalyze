@@ -133,6 +133,52 @@ test.describe("buying the full PDF once", () => {
     await expect(page.getByText("Choose Your Plan")).toHaveCount(0);
   });
 
+  test.describe("on an iPhone", () => {
+    test.use({
+      userAgent:
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+    });
+
+    test("makes the paid PDF on the way back, then saves it on a tap @ios", async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
+      await stubCallable(page, "getCheckoutSession", paidSession);
+      await stubStripeCheckout(page);
+      await page.goto("/");
+      await analyzeChat(page);
+      await startOneTimeCheckout(page);
+
+      const downloads = [];
+      page.on("download", (download) => downloads.push(download));
+      await returnFromCheckout(page, "cs_test_paid");
+
+      // A download there would only open the PDF in place of the page, so
+      // the card says how to save it instead of claiming it was saved.
+      const status = page.locator("[data-purchase-status]");
+      await expect(status).toHaveAttribute("data-stage", "ready", {
+        timeout: 120_000,
+      });
+      await expect(status).toContainText("Tap “Save PDF”");
+      const save = page.locator("[data-pdf-download]");
+      await expect(save).toHaveText("Save PDF");
+      expect(downloads).toEqual([]);
+
+      await page.evaluate(() => {
+        window.__shared = [];
+        navigator.canShare = () => true;
+        navigator.share = async ({ files }) => {
+          window.__shared.push(...files.map((f) => `${f.type} ${f.name}`));
+        };
+      });
+      await save.click();
+      await expect
+        .poll(() => page.evaluate(() => window.__shared))
+        .toEqual([expect.stringMatching(/^application\/pdf .+\.pdf$/)]);
+      expect(downloads).toEqual([]);
+    });
+  });
+
   test("brings a buyer on the court evidence page back there with the court PDF", async ({
     page,
   }) => {
