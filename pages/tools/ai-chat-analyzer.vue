@@ -1156,7 +1156,12 @@ async function run(mode: Mode, via?: "fallback") {
   );
 
   try {
-    const { digest, names, anonymize } = buildDigest(
+    const {
+      digest,
+      names,
+      anonymize,
+      messages: anonymized,
+    } = buildDigest(
       messages.value,
       preview
         ? PREVIEW_TRANSCRIPT_CHARS
@@ -1187,7 +1192,9 @@ async function run(mode: Mode, via?: "fallback") {
         (p) => {
           progress.value = p;
         },
-        ask,
+        // The preset picks which counts and excerpt answer it.
+        ask && { ...ask, preset: askedPreset.value },
+        anonymized,
       );
       result = local.insights;
       locked.value = null;
