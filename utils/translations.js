@@ -297,6 +297,7 @@ export const messages = {
       openAnalyzer: "Open Chat Analyzer",
       continueBack: "Continue where you left off",
       returning: "You're all set — taking you back…",
+      returningToPdf: "You're all set — taking you back to make your PDF…",
       openWrapped: "Open WhatsApp Wrapped",
       managePortal: "Manage Subscription",
       openingPortal: "Opening...",
@@ -312,6 +313,9 @@ export const messages = {
       fromAiTitle: "Your reading is waiting for you",
       fromAiText:
         "Subscribe and you go straight back to it, and the full report is made right away.",
+      fromPdfTitle: "Your PDF is waiting for you",
+      fromPdfText:
+        "Subscribe and you go straight back to your chat, and its full PDF is made right away.",
       aiReadingTitle: "The full AI reading",
       aiReadingText:
         "Every person's profile and all the patterns, topics and moments the free preview keeps back. For every chat you bring.",
@@ -852,6 +856,14 @@ export const messages = {
     pdfStatusCharts: "Drawing your charts…",
     pdfStatusPreparing: "Getting your messages and photos ready…",
     pdfStatusPages: "Laying out the pages… {percent}%",
+    purchaseConfirming: "Payment received — confirming your purchase…",
+    purchaseBuilding: "Thank you! Creating your PDF…",
+    purchaseReady: "Your PDF is ready",
+    purchaseReadyHint:
+      "It has been saved to your device. You can download it again with “Download now”.",
+    purchaseFailed:
+      "Your payment went through, but the PDF could not be created",
+    purchaseFailedHint: "Tap “Download now” to try again.",
     pdfPrintReadyHint: "Your PDF is ready: tap again to print or share it.",
     pdfAssembling:
       "Putting the pages together… this can take a few seconds for a long chat.",
@@ -914,14 +926,17 @@ export const messages = {
     downloadFreePreviewPDF: "Download <b>free preview</b> PDF",
     downloadFullChatPDF: "Download <b>full chat</b> PDF",
     popupTitle: "Unlock the full PDF",
-    popupSubtitle:
-      "One-time payment for this chat. No account, no subscription.",
+    popupSubtitle: "Subscribe for every chat, or pay once for this one.",
     popupInfo:
       "Secure checkout with Stripe. The PDF downloads as soon as the payment is confirmed.",
     downloadNow: "Download now",
-    subscriptionHint:
-      "Need PDFs of more chats? A subscription covers all of them.",
-    openSubscriptionPage: "Open <span>Subscription Page</span>",
+    bestValue: "Best value",
+    popupFirstMonth: "first month",
+    popupSubscriptionPerk:
+      "The full AI reading and the AI coach for every chat, plus full PDFs of all of them.",
+    popupSubscriptionTerms: "Then {price}/month. Cancel anytime.",
+    popupSubscriptionMore: "See everything Pro includes",
+    popupOneTimePerk: "This chat only. No account, no subscription.",
     closeButton: "Close",
     pricingTitle: "Choose Your Plan",
     pricingSubtitle: "Select a plan that fits your needs.",
@@ -934,7 +949,7 @@ export const messages = {
     chooseOneTime: "Buy Now",
     subscriptionTitle: "Monthly Subscription",
     subscriptionDescription:
-      "Access unlimited results and updates every month. First month for {price}, then {monthlyPrice} per month.",
+      "The full AI reading and coach for every chat, plus unlimited full PDFs. First month {price}, then {monthlyPrice} per month.",
     subscriptionPriceFirstMonth: "{price} First Month",
     subscriptionPriceAfter: "{price}/month",
     chooseSubscription: "Subscribe Now",
@@ -2576,6 +2591,8 @@ export const messages = {
       openAnalyzer: "Chat-Analyse öffnen",
       continueBack: "Weiter, wo du warst",
       returning: "Alles bereit – du wirst zurückgebracht …",
+      returningToPdf:
+        "Alles bereit – wir bringen dich zurück und erstellen dein PDF …",
       openWrapped: "WhatsApp Wrapped öffnen",
       managePortal: "Abo verwalten",
       openingPortal: "Wird geöffnet …",
@@ -2591,6 +2608,9 @@ export const messages = {
       fromAiTitle: "Deine Auswertung wartet auf dich",
       fromAiText:
         "Schließ das Abo ab, und du landest direkt wieder dort – der vollständige Bericht wird sofort erstellt.",
+      fromPdfTitle: "Dein PDF wartet auf dich",
+      fromPdfText:
+        "Schließ das Abo ab, und du landest direkt wieder bei deinem Chat – sein vollständiges PDF wird sofort erstellt.",
       aiReadingTitle: "Die vollständige KI-Auswertung",
       aiReadingText:
         "Das Profil jeder Person und alle Muster, Themen und Momente, die die kostenlose Vorschau zurückhält. Für jeden Chat, den du mitbringst.",
@@ -3141,6 +3161,15 @@ export const messages = {
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
     pdfStatusPreparing: "Nachrichten und Fotos werden vorbereitet …",
     pdfStatusPages: "Seiten werden gesetzt … {percent} %",
+    purchaseConfirming: "Zahlung erhalten – dein Kauf wird bestätigt …",
+    purchaseBuilding: "Danke! Dein PDF wird erstellt …",
+    purchaseReady: "Dein PDF ist fertig",
+    purchaseReadyHint:
+      "Es wurde auf deinem Gerät gespeichert. Mit „Jetzt herunterladen“ kannst du es erneut laden.",
+    purchaseFailed:
+      "Deine Zahlung ist eingegangen, aber das PDF konnte nicht erstellt werden",
+    purchaseFailedHint:
+      "Tippe auf „Jetzt herunterladen“, um es erneut zu versuchen.",
     pdfPrintReadyHint:
       "Dein PDF ist fertig: tippe noch einmal, um es zu drucken oder zu teilen.",
     pdfAssembling:
@@ -3206,12 +3235,17 @@ export const messages = {
     downloadFreePreviewPDF: "Kostenlose <b>PDF-Vorschau</b> herunterladen",
     downloadFullChatPDF: "<b>Vollständiges</b> Chat-PDF herunterladen",
     popupTitle: "Vollständiges PDF freischalten",
-    popupSubtitle: "Einmalzahlung für diesen Chat. Kein Konto, kein Abo.",
+    popupSubtitle: "Mit dem Abo für jeden Chat, oder einmal für diesen.",
     popupInfo:
       "Sichere Zahlung über Stripe. Das PDF wird heruntergeladen, sobald die Zahlung bestätigt ist.",
     downloadNow: "Jetzt herunterladen",
-    subscriptionHint: "PDFs für mehrere Chats? Ein Abo deckt alle ab.",
-    openSubscriptionPage: "<span>Aboseite</span> öffnen",
+    bestValue: "Empfohlen",
+    popupFirstMonth: "im ersten Monat",
+    popupSubscriptionPerk:
+      "Die vollständige KI-Auswertung und der KI-Coach für jeden Chat, dazu vollständige PDFs von allen.",
+    popupSubscriptionTerms: "Danach {price}/Monat. Jederzeit kündbar.",
+    popupSubscriptionMore: "Alles ansehen, was Pro enthält",
+    popupOneTimePerk: "Nur dieser Chat. Kein Konto, kein Abo.",
     closeButton: "Schließen",
     pricingTitle: "Wählen Sie Ihren Plan",
     pricingSubtitle:
@@ -3226,7 +3260,7 @@ export const messages = {
     chooseOneTime: "Jetzt kaufen",
     subscriptionTitle: "Monatliches Abonnement",
     subscriptionDescription:
-      "Greifen Sie jeden Monat auf unbegrenzte Ergebnisse und Updates zu. Der erste Monat kostet {price}, danach {monthlyPrice} pro Monat.",
+      "Die vollständige KI-Auswertung und der KI-Coach für jeden Chat, dazu unbegrenzt vollständige PDFs. Der erste Monat kostet {price}, danach {monthlyPrice} pro Monat.",
     subscriptionPriceFirstMonth: "{price} im ersten Monat",
     subscriptionPriceAfter: "{price}/Monat",
     chooseSubscription: "Jetzt abonnieren",
@@ -4857,6 +4891,7 @@ export const messages = {
       openAnalyzer: "Abrir el analizador de chats",
       continueBack: "Volver a donde estabas",
       returning: "Todo listo: te llevamos de vuelta…",
+      returningToPdf: "Todo listo: te llevamos de vuelta para crear tu PDF…",
       openWrapped: "Abrir WhatsApp Wrapped",
       managePortal: "Gestionar suscripción",
       openingPortal: "Abriendo…",
@@ -4872,6 +4907,9 @@ export const messages = {
       fromAiTitle: "Tu lectura te está esperando",
       fromAiText:
         "Suscríbete y vuelves directamente a ella, y el informe completo se crea al momento.",
+      fromPdfTitle: "Tu PDF te está esperando",
+      fromPdfText:
+        "Suscríbete y vuelves directamente a tu chat, y su PDF completo se crea al momento.",
       aiReadingTitle: "La lectura completa de la IA",
       aiReadingText:
         "El perfil de cada persona y todos los patrones, temas y momentos que la vista previa gratuita se guarda. Para cada chat que traigas.",
@@ -5409,6 +5447,13 @@ export const messages = {
     pdfStatusCharts: "Dibujando tus gráficos…",
     pdfStatusPreparing: "Preparando tus mensajes y fotos…",
     pdfStatusPages: "Maquetando las páginas… {percent} %",
+    purchaseConfirming: "Pago recibido: confirmando tu compra…",
+    purchaseBuilding: "¡Gracias! Creando tu PDF…",
+    purchaseReady: "Tu PDF está listo",
+    purchaseReadyHint:
+      "Se ha guardado en tu dispositivo. Puedes volver a descargarlo con «Descargar ahora».",
+    purchaseFailed: "Tu pago se ha realizado, pero no se pudo crear el PDF",
+    purchaseFailedHint: "Pulsa «Descargar ahora» para intentarlo de nuevo.",
     pdfPrintReadyHint:
       "Tu PDF está listo: toca de nuevo para imprimirlo o compartirlo.",
     pdfAssembling:
@@ -5472,13 +5517,17 @@ export const messages = {
     downloadFreePreviewPDF: "Descargar <b>vista previa gratuita</b> del PDF",
     downloadFullChatPDF: "Descargar <b>PDF completo</b> del chat",
     popupTitle: "Desbloquea el PDF completo",
-    popupSubtitle: "Pago único para este chat. Sin cuenta ni suscripción.",
+    popupSubtitle: "Suscríbete para todos tus chats, o paga una vez por este.",
     popupInfo:
       "Pago seguro con Stripe. El PDF se descarga en cuanto se confirma el pago.",
     downloadNow: "Descargar ahora",
-    subscriptionHint:
-      "¿Necesitas PDFs de más chats? Una suscripción los cubre todos.",
-    openSubscriptionPage: "Abrir <span>página de suscripción</span>",
+    bestValue: "Recomendado",
+    popupFirstMonth: "primer mes",
+    popupSubscriptionPerk:
+      "La lectura completa de la IA y el coach de IA para cada chat, y PDFs completos de todos.",
+    popupSubscriptionTerms: "Después {price}/mes. Cancela cuando quieras.",
+    popupSubscriptionMore: "Ver todo lo que incluye Pro",
+    popupOneTimePerk: "Solo este chat. Sin cuenta ni suscripción.",
     closeButton: "Cerrar",
     pricingTitle: "Elige tu plan",
     pricingSubtitle: "Selecciona un plan que se adapte a tus necesidades.",
@@ -5492,7 +5541,7 @@ export const messages = {
     chooseOneTime: "Comprar ahora",
     subscriptionTitle: "Suscripción Mensual",
     subscriptionDescription:
-      "Accede a resultados ilimitados y actualizaciones cada mes. El primer mes por {price}, luego {monthlyPrice} al mes.",
+      "La lectura completa de la IA y el coach para cada chat, y PDFs completos ilimitados. El primer mes por {price}, luego {monthlyPrice} al mes.",
     subscriptionPriceFirstMonth: "{price} Primer Mes",
     subscriptionPriceAfter: "{price}/mes",
     chooseSubscription: "Suscríbete ahora",
@@ -7120,6 +7169,7 @@ export const messages = {
       openAnalyzer: "Abrir o analisador de conversas",
       continueBack: "Voltar onde estava",
       returning: "Tudo pronto — a levá-lo de volta…",
+      returningToPdf: "Tudo pronto — levando você de volta para criar seu PDF…",
       openWrapped: "Abrir o WhatsApp Wrapped",
       managePortal: "Gerenciar assinatura",
       openingPortal: "Abrindo…",
@@ -7135,6 +7185,9 @@ export const messages = {
       fromAiTitle: "Sua leitura está esperando por você",
       fromAiText:
         "Assine e você volta direto para ela, e o relatório completo é feito na hora.",
+      fromPdfTitle: "Seu PDF está esperando por você",
+      fromPdfText:
+        "Assine e você volta direto para a sua conversa, e o PDF completo é feito na hora.",
       aiReadingTitle: "A leitura completa da IA",
       aiReadingText:
         "O perfil de cada pessoa e todos os padrões, assuntos e momentos que a prévia gratuita guarda. Para cada conversa que você trouxer.",
@@ -7415,6 +7468,14 @@ export const messages = {
     pdfStatusCharts: "A desenhar os teus gráficos…",
     pdfStatusPreparing: "A preparar as tuas mensagens e fotos…",
     pdfStatusPages: "A paginar… {percent} %",
+    purchaseConfirming: "Pagamento recebido — confirmando sua compra…",
+    purchaseBuilding: "Obrigado! Criando seu PDF…",
+    purchaseReady: "Seu PDF está pronto",
+    purchaseReadyHint:
+      "Ele foi salvo no seu dispositivo. Você pode baixá-lo de novo com “Baixar agora”.",
+    purchaseFailed:
+      "Seu pagamento foi concluído, mas não foi possível criar o PDF",
+    purchaseFailedHint: "Toque em “Baixar agora” para tentar de novo.",
     pdfPrintReadyHint:
       "O teu PDF está pronto: toca outra vez para o imprimir ou partilhar.",
     pdfAssembling:
@@ -7479,14 +7540,17 @@ export const messages = {
     downloadFreePreviewPDF: "Baixar <b>prévia gratuita</b> do PDF",
     downloadFullChatPDF: "Baixar <b>PDF completo</b> do chat",
     popupTitle: "Desbloqueie o PDF completo",
-    popupSubtitle:
-      "Pagamento único para esta conversa. Sem conta, sem assinatura.",
+    popupSubtitle: "Assine para todas as conversas, ou pague uma vez por esta.",
     popupInfo:
       "Pagamento seguro com Stripe. O PDF é baixado assim que o pagamento for confirmado.",
     downloadNow: "Baixar agora",
-    subscriptionHint:
-      "Precisa de PDFs de mais conversas? Uma assinatura cobre todas.",
-    openSubscriptionPage: "Abrir <span>página de assinatura</span>",
+    bestValue: "Recomendado",
+    popupFirstMonth: "primeiro mês",
+    popupSubscriptionPerk:
+      "A leitura completa da IA e o coach de IA para cada conversa, e PDFs completos de todas.",
+    popupSubscriptionTerms: "Depois {price}/mês. Cancele quando quiser.",
+    popupSubscriptionMore: "Ver tudo o que o Pro inclui",
+    popupOneTimePerk: "Só esta conversa. Sem conta, sem assinatura.",
     closeButton: "Fechar",
     pricingTitle: "Escolha o Seu Plano",
     pricingSubtitle: "Selecione um plano que atenda às suas necessidades.",
@@ -7500,7 +7564,7 @@ export const messages = {
     chooseOneTime: "Comprar Agora",
     subscriptionTitle: "Assinatura Mensal",
     subscriptionDescription:
-      "Acesse resultados ilimitados e atualizações todos os meses. Primeiro mês por {price}, depois {monthlyPrice} por mês.",
+      "A leitura completa da IA e o coach para cada conversa, e PDFs completos ilimitados. Primeiro mês por {price}, depois {monthlyPrice} por mês.",
     subscriptionPriceFirstMonth: "{price} Primeiro Mês",
     subscriptionPriceAfter: "{price}/mês",
     chooseSubscription: "Assinar Agora",
@@ -9392,6 +9456,7 @@ export const messages = {
       openAnalyzer: "Ouvrir l'analyseur de conversations",
       continueBack: "Reprendre là où vous étiez",
       returning: "C'est prêt — retour à votre page…",
+      returningToPdf: "C'est prêt — retour à votre page pour créer votre PDF…",
       openWrapped: "Ouvrir WhatsApp Wrapped",
       managePortal: "Gérer l'abonnement",
       openingPortal: "Ouverture…",
@@ -9407,6 +9472,9 @@ export const messages = {
       fromAiTitle: "Votre lecture vous attend",
       fromAiText:
         "Abonnez-vous et vous y revenez directement : le rapport complet est créé aussitôt.",
+      fromPdfTitle: "Votre PDF vous attend",
+      fromPdfText:
+        "Abonnez-vous et vous revenez directement à votre discussion : son PDF complet est créé aussitôt.",
       aiReadingTitle: "La lecture complète de l'IA",
       aiReadingText:
         "Le profil de chaque personne et tous les schémas, sujets et moments que l'aperçu gratuit garde pour lui. Pour chaque conversation que vous apportez.",
@@ -9691,6 +9759,13 @@ export const messages = {
     pdfStatusCharts: "Dessin de vos graphiques…",
     pdfStatusPreparing: "Préparation de vos messages et photos…",
     pdfStatusPages: "Mise en page… {percent} %",
+    purchaseConfirming: "Paiement reçu — confirmation de ton achat…",
+    purchaseBuilding: "Merci ! Création de ton PDF…",
+    purchaseReady: "Ton PDF est prêt",
+    purchaseReadyHint:
+      "Il a été enregistré sur ton appareil. Tu peux le télécharger à nouveau avec « Télécharger maintenant ».",
+    purchaseFailed: "Ton paiement est passé, mais le PDF n’a pas pu être créé",
+    purchaseFailedHint: "Appuie sur « Télécharger maintenant » pour réessayer.",
     pdfPrintReadyHint:
       "Votre PDF est prêt : touchez à nouveau pour l'imprimer ou le partager.",
     pdfAssembling:
@@ -9756,13 +9831,17 @@ export const messages = {
     downloadFullChatPDF: "Télécharger le <b>PDF complet</b> de la conversation",
     popupTitle: "Débloquer le PDF complet",
     popupSubtitle:
-      "Paiement unique pour cette discussion. Sans compte ni abonnement.",
+      "Abonnez-vous pour toutes vos discussions, ou payez une fois pour celle-ci.",
     popupInfo:
       "Paiement sécurisé avec Stripe. Le PDF se télécharge dès que le paiement est confirmé.",
     downloadNow: "Télécharger maintenant",
-    subscriptionHint:
-      "Besoin de PDF pour d'autres discussions ? Un abonnement les couvre toutes.",
-    openSubscriptionPage: "Ouvrir la <span>page d’abonnement</span>",
+    bestValue: "Recommandé",
+    popupFirstMonth: "premier mois",
+    popupSubscriptionPerk:
+      "La lecture complète de l'IA et le coach IA pour chaque discussion, et les PDF complets de toutes.",
+    popupSubscriptionTerms: "Puis {price}/mois. Résiliable à tout moment.",
+    popupSubscriptionMore: "Voir tout ce que Pro comprend",
+    popupOneTimePerk: "Cette discussion uniquement. Sans compte ni abonnement.",
     closeButton: "Fermer",
     pricingTitle: "Choisissez votre plan",
     pricingSubtitle: "Choisissez un plan adapté à vos besoins.",
@@ -9775,7 +9854,7 @@ export const messages = {
     chooseOneTime: "Acheter maintenant",
     subscriptionTitle: "Abonnement Mensuel",
     subscriptionDescription:
-      "Accédez à des résultats illimités et des mises à jour chaque mois. Premier mois à {price}, puis {monthlyPrice} par mois.",
+      "La lecture complète de l'IA et le coach pour chaque discussion, et des PDF complets illimités. Premier mois à {price}, puis {monthlyPrice} par mois.",
     subscriptionPriceFirstMonth: "{price} Premier Mois",
     subscriptionPriceAfter: "{price}/mois",
     chooseSubscription: "Abonnez-vous maintenant",
@@ -11673,6 +11752,8 @@ export const messages = {
       openAnalyzer: "Apri l'analizzatore di chat",
       continueBack: "Torna dove eri",
       returning: "Tutto pronto: ti riportiamo indietro…",
+      returningToPdf:
+        "Tutto pronto: ti riportiamo indietro per creare il tuo PDF…",
       openWrapped: "Apri WhatsApp Wrapped",
       managePortal: "Gestisci abbonamento",
       openingPortal: "Apertura…",
@@ -11688,6 +11769,9 @@ export const messages = {
       fromAiTitle: "La tua lettura ti aspetta",
       fromAiText:
         "Abbonati e torni subito lì: il report completo viene creato all'istante.",
+      fromPdfTitle: "Il tuo PDF ti aspetta",
+      fromPdfText:
+        "Abbonati e torni subito alla tua chat: il PDF completo viene creato all'istante.",
       aiReadingTitle: "La lettura completa dell'IA",
       aiReadingText:
         "Il profilo di ogni persona e tutti gli schemi, gli argomenti e i momenti che l'anteprima gratuita tiene per sé. Per ogni chat che porti.",
@@ -11964,6 +12048,15 @@ export const messages = {
     pdfStatusCharts: "Disegno dei tuoi grafici…",
     pdfStatusPreparing: "Preparazione di messaggi e foto…",
     pdfStatusPages: "Impaginazione… {percent} %",
+    purchaseConfirming:
+      "Pagamento ricevuto: stiamo confermando il tuo acquisto…",
+    purchaseBuilding: "Grazie! Stiamo creando il tuo PDF…",
+    purchaseReady: "Il tuo PDF è pronto",
+    purchaseReadyHint:
+      "È stato salvato sul tuo dispositivo. Puoi scaricarlo di nuovo con «Scarica ora».",
+    purchaseFailed:
+      "Il pagamento è andato a buon fine, ma non è stato possibile creare il PDF",
+    purchaseFailedHint: "Tocca «Scarica ora» per riprovare.",
     pdfPrintReadyHint:
       "Il tuo PDF è pronto: tocca di nuovo per stamparlo o condividerlo.",
     pdfAssembling:
@@ -12028,14 +12121,17 @@ export const messages = {
     downloadFreePreviewPDF: "Scarica <b>anteprima gratuita</b> PDF",
     downloadFullChatPDF: "Scarica <b>l'intera chat</b> in PDF",
     popupTitle: "Sblocca il PDF completo",
-    popupSubtitle:
-      "Pagamento unico per questa chat. Nessun account, nessun abbonamento.",
+    popupSubtitle: "Abbonati per tutte le chat, o paga una volta per questa.",
     popupInfo:
       "Pagamento sicuro con Stripe. Il PDF si scarica non appena il pagamento è confermato.",
     downloadNow: "Scarica ora",
-    subscriptionHint:
-      "Ti servono PDF di altre chat? Un abbonamento le copre tutte.",
-    openSubscriptionPage: "Apri la <span>pagina di abbonamento</span>",
+    bestValue: "Consigliato",
+    popupFirstMonth: "primo mese",
+    popupSubscriptionPerk:
+      "La lettura completa dell'IA e il coach IA per ogni chat, e i PDF completi di tutte.",
+    popupSubscriptionTerms: "Poi {price}/mese. Disdici quando vuoi.",
+    popupSubscriptionMore: "Scopri tutto ciò che include Pro",
+    popupOneTimePerk: "Solo questa chat. Nessun account, nessun abbonamento.",
     closeButton: "Chiudi",
     pricingTitle: "Scegli il tuo piano",
     pricingSubtitle: "Seleziona un piano adatto alle tue esigenze.",
@@ -12049,7 +12145,7 @@ export const messages = {
     chooseOneTime: "Acquista ora",
     subscriptionTitle: "Abbonamento mensile",
     subscriptionDescription:
-      "Accedi a risultati illimitati e aggiornamenti ogni mese. Primo mese a {price}, poi {monthlyPrice} al mese.",
+      "La lettura completa dell'IA e il coach per ogni chat, e PDF completi illimitati. Primo mese a {price}, poi {monthlyPrice} al mese.",
     subscriptionPriceFirstMonth: "{price} Primo mese",
     subscriptionPriceAfter: "{price}/mese",
     chooseSubscription: "Abbonati ora",
