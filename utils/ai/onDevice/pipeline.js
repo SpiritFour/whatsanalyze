@@ -87,7 +87,7 @@ export async function readChat({
     SLICE_LIMITS[device] ?? SLICE_LIMITS.desktop,
   );
   const question = ask?.question?.trim();
-  const total = slices.length + (question ? 1 : 0);
+  const total = slices.length + (question && !ask?.preset ? 1 : 0);
   let done = 0;
 
   const run = async (id, task, check) => {
@@ -137,18 +137,23 @@ export async function readChat({
       topics.join("\n"),
       slice ? sliceText(slice) : "",
     ].join("\n");
-    const checked = await run(
-      "answer",
-      answerQuestion({
-        question,
-        me: ask?.me,
-        lang,
-        facts: factLines,
-        topics,
-        slice,
-      }),
-      (parsed) => checkNote(parsed, { lang, source, aliases }),
-    );
+    // A preset question is answered by the counts alone: the model's note
+    // on one excerpt read as nonsense or leaned against them too often on
+    // real chats. A question of the reader's own gets the note.
+    const checked = preset
+      ? { note: null }
+      : await run(
+          "answer",
+          answerQuestion({
+            question,
+            me: ask?.me,
+            lang,
+            facts: factLines,
+            topics,
+            slice,
+          }),
+          (parsed) => checkNote(parsed, { lang, source, aliases }),
+        );
     answer = composeAnswer(
       preset ?? "custom",
       factLines,

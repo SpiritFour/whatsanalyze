@@ -41,6 +41,15 @@ const listOf = (items, lang) => {
 };
 
 const pct = (x) => Math.round(x * 100);
+const number = (x, lang) => {
+  try {
+    return new Intl.NumberFormat(lang, {
+      maximumFractionDigits: x < 10 ? 1 : 0,
+    }).format(x);
+  } catch {
+    return String(Math.round(x));
+  }
+};
 
 /** Roles, from the trait each person stands out on most: no two alike. */
 const TRAITS = [
@@ -58,6 +67,25 @@ const TRAITS = [
   ["warm", (p) => p.warmRate],
   ["planner", (p) => p.planRate],
 ];
+
+/**
+ * A role has to show in the person's own numbers, not only beside the
+ * others': "the affectionate one" with hearts in 1% of their messages read
+ * as a joke.
+ */
+const MIN_TRAIT = {
+  starter: (p) => p.startShare >= 0.55,
+  fast: (p) => p.replyMedianMs !== null && p.replyMedianMs <= 10 * 60 * 1000,
+  storyteller: (p) => p.avgWords >= 12,
+  curious: (p) => p.questionRate >= 0.12,
+  emoji: (p) => p.emojiRate >= 0.25,
+  laugher: (p) => p.laughRate >= 0.08,
+  night: (p) => p.nightRate >= 0.1,
+  burst: (p) => p.burstRate >= 0.2,
+  warm: (p) => p.warmRate >= 0.05,
+  planner: (p) => p.planRate >= 0.08,
+};
+const enoughFor = (key, p) => !!p && (MIN_TRAIT[key]?.(p) ?? true);
 
 export function roles(people) {
   const candidates = [];
@@ -81,6 +109,13 @@ export function roles(people) {
   const used = new Set();
   for (const c of candidates) {
     if (out.has(c.alias) || used.has(c.key) || c.ratio < 1.2) continue;
+    if (
+      !enoughFor(
+        c.key,
+        people.find((p) => p.alias === c.alias),
+      )
+    )
+      continue;
     out.set(c.alias, c.key);
     used.add(c.key);
   }
@@ -95,7 +130,7 @@ export function roles(people) {
   return out;
 }
 
-export function styleSentence(p, lang) {
+export function styleSentence(p, lang, role, group = false) {
   const s = (T[lang] ?? T.en).style;
   const words = Math.max(1, Math.round(p.avgWords));
   const parts = [
@@ -103,12 +138,30 @@ export function styleSentence(p, lang) {
       words,
     }),
   ];
-  if (p.emojiRate >= 0.12 && p.topEmoji)
+  // The evidence for their role, so the role is never a label alone and two
+  // people's lines differ.
+  const evidence = {
+    starter: () => fill(s.evStarter, { pct: pct(p.startShare) }),
+    fast: () =>
+      p.replyMedianMs && fill(s.evFast, { t: duration(p.replyMedianMs, lang) }),
+    curious: () => fill(s.evCurious, { pct: pct(p.questionRate) }),
+    emoji: () =>
+      p.topEmoji &&
+      fill(s.evEmoji, {
+        pct: pct(Math.min(1, p.emojiRate)),
+        emoji: p.topEmoji,
+      }),
+    laugher: () => fill(s.evLaugher, { pct: pct(p.laughRate) }),
+    night: () => fill(s.evNight, { pct: pct(p.nightRate) }),
+    burst: () => s.bursts,
+    warm: () => fill(s.evWarm, { pct: pct(p.warmRate) }),
+    planner: () => fill(s.evPlanner, { pct: pct(p.planRate) }),
+  }[role]?.();
+  if (evidence) parts.push(evidence);
+  else if (p.emojiRate >= 0.12 && p.topEmoji) {
     parts.push(fill(s.emojiOften, { emoji: p.topEmoji }));
-  else if (p.emojiRate < 0.03) parts.push(s.emojiRare);
-  if (p.questionRate >= 0.15) parts.push(s.questions);
-  else if (p.burstRate >= 0.25) parts.push(s.bursts);
-  else if (p.nightRate >= 0.15) parts.push(s.night);
+  } else if (p.emojiRate < 0.03) parts.push(s.emojiRare);
+  if (group) parts.push(fill(s.share, { pct: Math.max(1, pct(p.share)) }));
   return `${parts.join(", ")}.`;
 }
 
@@ -121,6 +174,11 @@ export function dynamics(facts, { heated } = {}, lang) {
   const people = facts.people;
   const [a, b] = people;
   const two = people.length === 2;
+  // A share of someone's messages means little below a few dozen of them:
+  // in a big group, 1 heart in 3 messages made someone "the most affectionate".
+  const enough = people.filter(
+    (p) => p.messages >= Math.max(20, facts.messages * 0.01),
+  );
   const out = [];
   const add = (group, strength, title, description) =>
     out.push({ group, strength, title, description });
@@ -244,8 +302,9 @@ export function dynamics(facts, { heated } = {}, lang) {
   if (facts.spanDays >= 270 && facts.perWeek >= 3) {
     const ratio = facts.recentPerWeek / facts.perWeek;
     const values = {
-      recent: Math.round(facts.recentPerWeek),
-      avg: Math.round(facts.perWeek),
+      // "About 0 messages a week" read as broken: below ten, one decimal.
+      recent: number(facts.recentPerWeek, lang),
+      avg: number(facts.perWeek, lang),
     };
     if (ratio <= 0.5) add("trend", 0.6, d.trendTitle, fill(d.quieter, values));
     else if (ratio >= 1.8)
@@ -280,7 +339,7 @@ export function dynamics(facts, { heated } = {}, lang) {
   }
 
   if (facts.laughRate >= 0.08 && a) {
-    const laugher = [...people].sort((x, y) => y.laughs - x.laughs)[0];
+    const laugher = [...enough].sort((x, y) => y.laughs - x.laughs)[0];
     add(
       "laugh",
       Math.min(0.8, facts.laughRate * 3),
@@ -289,7 +348,7 @@ export function dynamics(facts, { heated } = {}, lang) {
     );
   }
 
-  const warmest = [...people].sort((x, y) => y.warmRate - x.warmRate)[0];
+  const warmest = [...enough].sort((x, y) => y.warmRate - x.warmRate)[0];
   if (warmest && warmest.warmRate >= 0.06) {
     add(
       "warm",
@@ -344,14 +403,11 @@ export function telling(slice) {
     heated: MARKERS.tense,
   }[slice.kind];
   if (!marker) return null;
-  const words = (x) =>
-    x
-      .replace(/\p{Extended_Pictographic}/gu, "")
-      .trim()
-      .split(/\s+/).length;
+  // Real words only: an emoji's variation selector is not one.
+  const words = (x) => (x.match(/[\p{L}\p{N}]+/gu) ?? []).length;
   return (
     slice.lines
-      .filter((l) => marker.test(l.x) && words(l.x) >= 4)
+      .filter((l) => marker.test(l.x) && !BLANKED.test(l.x) && words(l.x) >= 4)
       .sort((a, b) => b.x.length - a.x.length)[0] ?? null
   );
 }
@@ -371,6 +427,10 @@ function overlap(a, b) {
   for (const w of A) if (B.has(w)) shared += 1;
   return shared / Math.min(A.size, B.size);
 }
+
+/** A message with a link or number blanked out quotes badly. */
+const BLANKED =
+  /\[(?:phone|email|link|iban)\]|^(?:voice|video) call\b|^(?:sprach|video)anruf\b|^missed (?:voice|video) call|\bomitted\b|weggelassen|ausgeschlossen/i;
 
 const hash = (text) =>
   [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -453,7 +513,7 @@ export function composeReading({
   for (const slice of slices) {
     const n = described[slice.id]?.moment;
     const line = slice.lines.find((l) => l.n === n) ?? telling(slice);
-    if (!line || slice.kind === "recent") continue;
+    if (!line || slice.kind === "recent" || BLANKED.test(line.x)) continue;
     if (highlights.some((h) => h.includes(line.x))) continue;
     highlights.push(
       fill(t.highlight, {
@@ -485,7 +545,7 @@ export function composeReading({
     people: people.map((p) => ({
       name: p.alias,
       role: t.role[roleOf.get(p.alias)],
-      style: styleSentence(p, lang),
+      style: styleSentence(p, lang, roleOf.get(p.alias), people.length > 2),
     })),
     dynamics: dyn,
     highlights,

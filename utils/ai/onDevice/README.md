@@ -24,7 +24,7 @@ JavaScriptCore inside an iOS app. The model is a function you pass in.
 | 2. Slices | `slices.js` | messages | up to 6 (desktop) or 4 (phone) excerpts of ≤30 (24) messages and ≤2,400 (1,800) characters, each from **one conversation** (no pause of 3 h): `heated`, `warm`, `funny`, `longest`, `recent`, then `era` (one per stretch of time not yet covered) |
 | 3. Describe | `tasks.js` `describeSlice` | one slice | `{ topic, about, tone, moment }` |
 | 4. Check | `validate.js` `checkSlice` | the model's JSON | each slot kept or dropped, with reasons |
-| 5. Question | `tasks.js` `answerQuestion` | question, counted facts, one slice | `{ note }`, checked by `checkNote` |
+| 5. Question | `tasks.js` `answerQuestion` | a question of the reader's own, counted facts, one slice | `{ note }`, checked by `checkNote`. The page's preset questions are answered by the counted facts alone: on real chats the note read as nonsense or leaned against them too often |
 | 6. Compose | `compose.js` | facts, slices, checked slots | the reading (`ChatInsights` in `functions/src/ai/insights.ts`) |
 
 `pipeline.js` `readChat` runs them in order.

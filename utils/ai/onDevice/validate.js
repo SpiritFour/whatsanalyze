@@ -8,6 +8,7 @@
 import { isInLanguage } from "./language.js";
 import { FIRST_NAMES } from "./names.js";
 import { TONES } from "./templates.js";
+import { COMMON, FILLER } from "./slices.js";
 
 const norm = (text) =>
   String(text ?? "")
@@ -169,6 +170,18 @@ export function checkSlice(answer, slice, lang) {
   if (EMPTY_TOPICS.has(norm(topic)) || NOT_A_SUBJECT.test(topic)) {
     topicIssues.push("empty_topic");
   }
+  // A filler word ("Natürlich", "Same") or a message's own words ("Kurz
+  // telefonieren?", "Mega Event 🤯") is no subject.
+  const topicWords = norm(topic).split(" ").filter(Boolean);
+  if (
+    /[?!]|\p{Extended_Pictographic}/u.test(topic) ||
+    (topicWords.length === 1 &&
+      (COMMON.has(topicWords[0]) ||
+        FILLER.has(topicWords[0]) ||
+        topicWords[0].length < 4))
+  ) {
+    topicIssues.push("not_a_topic");
+  }
   if (topic.length > 56) topicIssues.push("too_long");
   if (topicIssues.length) {
     issues.push(...topicIssues.map((i) => `topic:${i}`));
@@ -184,13 +197,22 @@ export function checkSlice(answer, slice, lang) {
     source,
     aliases,
     minWords: 4,
-    maxWords: 28,
+    maxWords: 32,
   });
   // Who did what is where a small model goes wrong: the sentence says what
   // happens, and the highlight (quoted, with its author) says who.
   // Who did what is where a small model goes wrong ("Person A cancels"
   // when Person B did): each "Person X …" must be about X's own messages.
   if (misattributed(about, slice)) aboutIssues.push("misattributed");
+  // A message copied ("Meet at Davos Platz.") describes nothing.
+  const copy = norm(about);
+  if (
+    /\bperson [a-z]{1,2}:/i.test(about) ||
+    (copy.split(" ").length >= 3 &&
+      slice.lines.some((l) => norm(l.x).includes(copy)))
+  ) {
+    aboutIssues.push("copied_message");
+  }
   // "I forgot to help Max" is a message retold, not a description of one.
   if (FIRST_PERSON.test(about)) aboutIssues.push("first_person");
   if (aboutIssues.length) {
@@ -206,13 +228,7 @@ export function checkSlice(answer, slice, lang) {
   let moment = Number.isInteger(answer.moment) ? answer.moment : null;
   const line = slice.lines.find((l) => l.n === moment);
   // A highlight has to say something: "ok" or one emoji is no moment.
-  if (
-    !line ||
-    line.x
-      .replace(/\p{Extended_Pictographic}/gu, "")
-      .trim()
-      .split(/\s+/).length < 3
-  ) {
+  if (!line || (line.x.match(/[\p{L}\p{N}]+/gu) ?? []).length < 4) {
     issues.push("moment:invalid");
     moment = null;
   }

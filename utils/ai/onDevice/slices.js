@@ -31,18 +31,29 @@ export const SLICE_KINDS = [
 ];
 
 /** Words that say nothing about a subject, for a slice's keywords. */
-const COMMON = new Set(
+export const COMMON = new Set(
   `the and you that this with have for are was but not just what they there them then than your yours about would could should will can cant can't dont don't im i'm its it's yes yeah yea okay haha like know think good really also some when where want going gonna wanna been were here very much more time today tomorrow tonight now well still back only even make made need come came get got see ill one two first last sure thing things maybe actually wirklich eigentlich nochmal genau i'll ive i've youre you're thats that's und ich nicht das die der ist du es zu mit auf ein eine einen einem sich auch wie aber noch mal schon wir sie hab habe bin bist was wenn dann doch ja jetzt nur oder mir dich dir mich gut heute morgen gerade weil kann einfach okay oki ganz dass sind war hast hat wird würde kannst muss echt wieder halt eben gleich bitte danke sehr viel mehr alles nichts immer nie hier dort los machen mach geht gehen kommt kommen haben schön glaube vielleicht los el los las que por con para una pero como más muy está estoy también eso esta este bien hoy ahora hay porque todo nada pues jaja les est je tu il elle nous vous pas une des du pour dans avec mais c'est ça oui très bien aussi suis mon ma tes ton qui sur gli che per con sono sei anche molto questo quello bene oggi adesso perché tutto noi lui lei della nel non um uma com para em do da dos das mas você eu também muito está estou isso aqui agora então tudo bem nós ele ela kkkk`.split(
     /\s+/,
   ),
 );
 
+/** One-word non-topics small models offer, beyond the common words. */
+export const FILLER = new Set(
+  "natürlich guten another same little document überall richtig voice omitted image video audio sticker media medien ausgeschlossen weggelassen nachricht nachrichten message messages thanks danke dankeschön sorry okay alles nothing something everything thing things stuff sache sachen".split(
+    " ",
+  ),
+);
+
+/** Lines that say nothing about a subject: calls, media, blanked links. */
+const NOISE =
+  /^(?:voice|video|missed voice|missed video) call\b|^(?:sprach|video)anruf\b|\bomitted\b|weggelassen|ausgeschlossen|\[(?:phone|email|link|iban)\]/i;
+
 const tokens = (text) =>
   (
     String(text)
       .toLowerCase()
-      .match(/\p{L}[\p{L}'-]{3,}/gu) ?? []
-  ).filter((w) => !COMMON.has(w) && w !== "person");
+      .match(/\p{L}[\p{L}'-]{4,}/gu) ?? []
+  ).filter((w) => !COMMON.has(w) && !FILLER.has(w) && w !== "person");
 
 /** How strongly a run of messages shows one kind, per message. */
 function density(messages, start, end, kind) {
@@ -227,6 +238,7 @@ function toSlice(messages, picked, limits, k) {
   }
   const counts = new Map();
   for (const line of lines) {
+    if (NOISE.test(line.x)) continue;
     for (const w of new Set(tokens(line.x)))
       counts.set(w, (counts.get(w) ?? 0) + 1);
   }

@@ -60,7 +60,11 @@ export function indexCorpus(corpus) {
     lastYear: Math.max(...years),
     counts,
     total,
-    aliases: new Set(corpus.participants.map((p) => p.alias)),
+    // Every sender, not just the 50 most active the digest lists.
+    aliases: new Set([
+      ...corpus.participants.map((p) => p.alias),
+      ...corpus.lines.map((l) => LINE.exec(l)?.[3]).filter(Boolean),
+    ]),
   };
 }
 
@@ -422,7 +426,12 @@ export function scoreReading(insights, index, { lang, asked, participants }) {
   const generic = items.filter((t) =>
     GENERIC.some((g) => normalize(t).includes(g)),
   ).length;
-  const repeated = repeats(items);
+  // Style lines share their frame by design ("Writes short messages, …");
+  // only identical ones repeat. Everything else must not say the same twice.
+  const styles = people.map((p) => p.style).filter(Boolean);
+  const repeated =
+    repeats(items.filter((t) => !styles.includes(t))) +
+    (styles.length - new Set(styles).size);
   if (generic) issues.push(`usefulness: ${generic} generic item(s)`);
   if (repeated) issues.push(`usefulness: ${repeated} repeated pair(s)`);
   const usefulness = items.length
