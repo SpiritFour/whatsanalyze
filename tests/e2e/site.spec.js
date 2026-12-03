@@ -659,6 +659,27 @@ test.describe("wrapped", () => {
     await expect(
       page.getByText("Your Chat, Told Like a Story", { exact: false }),
     ).toBeVisible();
+    // The search term is the heading, and the FAQ answers what people ask.
+    await expect(page.locator("h1")).toHaveText(/^WhatsApp Wrapped 20\d\d$/);
+    await expect(
+      page.getByRole("heading", { name: "Is WhatsApp Wrapped free?" }),
+    ).toBeVisible();
+  });
+
+  test("titles the Portuguese page for Brazil's search", async ({ page }) => {
+    await page.goto("/pt/wrapped/");
+    await expect(page).toHaveTitle(/^Retrospectiva do WhatsApp 20\d\d/);
+    await expect(page.locator("h1")).toHaveText(
+      /^Retrospectiva do WhatsApp 20\d\d$/,
+    );
+  });
+
+  test("the home page links to Wrapped for the season", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("home-wrapped")).toHaveAttribute(
+      "href",
+      /\/wrapped\/?$/,
+    );
   });
 
   test("renders the story carousel on /wrapped/results", async ({ page }) => {
@@ -680,6 +701,12 @@ test.describe("wrapped", () => {
       const box = await story.boundingBox();
       await page.mouse.click(box.x + box.width - 10, box.y + box.height / 2);
     }
+
+    // The way on to Pro: the AI page, asked about this chat's year.
+    await expect(page.getByTestId("ai-year")).toHaveAttribute(
+      "href",
+      /\/tools\/ai-chat-analyzer\/?\?ask=year&source=wrapped$/,
+    );
 
     // Near the left edge, where a "previous slide" overlay used to sit. A
     // locator click, which waits for the button to finish sliding in: the
