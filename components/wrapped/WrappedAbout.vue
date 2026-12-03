@@ -109,7 +109,7 @@ const persons: Person[] = [
   },
   {
     image: "/img/us/Adrian_WA.jpg",
-    name: "Adrian Thiesen",
+    name: "Adrian Ruef",
     tagline: "Building AI-driven products that users love",
     description: ["Information Systems BSc", "The Product Enthusiast"],
   },
