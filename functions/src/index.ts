@@ -24,3 +24,10 @@ export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 export { sendWrappedReminders } from "./wrappedReminders";
 
 export { analyzeChatAi, coachChatAi, getAiAllowance } from "./ai/analyzeChatAi";
+
+// The iOS app: Pro from the website, unlocked by email code (app/unlock.ts).
+export {
+  requestAppUnlockCode,
+  verifyAppUnlockCode,
+  refreshAppEntitlement,
+} from "./app/unlock";
