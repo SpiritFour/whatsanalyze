@@ -76,6 +76,17 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // The cloud AI's counts and the iOS app's unlock (pending email codes,
+    // hashed, and rate limits): Cloud Functions only, through the Admin SDK.
+    // Spelled out because a readable appUnlockCodes would hand out the
+    // hashes to guess codes against.
+    match /appUnlockCodes/{id} {
+      allow read, write: if false;
+    }
+    match /appUnlockLimits/{id} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
