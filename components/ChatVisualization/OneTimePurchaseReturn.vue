@@ -1,13 +1,82 @@
 <template>
-  <div v-if="paymentError || showReuploadHint" class="purchase-notice">
-    <v-alert v-if="paymentError" density="compact" type="warning">
-      We could not confirm your payment. If you were charged, please contact us
-      and we will sort it out.
-    </v-alert>
-    <v-alert v-else density="compact" type="success">
-      Your full chat PDF is paid for. Upload the chat again to download it — it
-      never left your device, so we cannot restore it for you.
-    </v-alert>
+  <div>
+    <div v-if="paymentError || showReuploadHint" class="purchase-notice">
+      <v-alert v-if="paymentError" density="compact" type="warning">
+        We could not confirm your payment. If you were charged, please contact
+        us and we will sort it out.
+      </v-alert>
+      <v-alert v-else density="compact" type="success">
+        Your full chat PDF is paid for. Upload the chat again to download it —
+        it never left your device, so we cannot restore it for you.
+      </v-alert>
+    </div>
+
+    <!-- Fixed to the screen, not the page: the buyer lands wherever Stripe
+         drops them and the PDF is built further down. -->
+    <ClientOnly>
+      <Teleport to="body">
+        <Transition name="purchase-status">
+          <div
+            v-if="delivery"
+            class="wa-scope purchase-status"
+            role="status"
+            aria-live="polite"
+            data-purchase-status
+            :data-stage="delivery.stage"
+          >
+            <div class="purchase-status__row">
+              <span
+                v-if="isWorking"
+                class="purchase-status__spinner"
+                aria-hidden="true"
+              ></span>
+              <span
+                v-else
+                class="purchase-status__icon"
+                :class="
+                  delivery.stage === 'failed' && 'purchase-status__icon--failed'
+                "
+                aria-hidden="true"
+                >{{ delivery.stage === "ready" ? "✓" : "!" }}</span
+              >
+              <div class="purchase-status__text">
+                <p class="purchase-status__title">{{ title }}</p>
+                <p v-if="detail" class="purchase-status__detail">
+                  {{ detail }}
+                </p>
+              </div>
+              <button
+                v-if="!isWorking"
+                type="button"
+                class="purchase-status__close"
+                :aria-label="$t('closeButton')"
+                @click="delivery = null"
+              >
+                ✕
+              </button>
+            </div>
+            <div
+              v-if="delivery.stage === 'building'"
+              class="purchase-status__bar"
+              role="progressbar"
+              :aria-valuenow="Math.round(delivery.progress || 0)"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                class="purchase-status__fill"
+                :class="
+                  !delivery.progress && 'purchase-status__fill--indeterminate'
+                "
+                :style="
+                  delivery.progress ? { width: delivery.progress + '%' } : {}
+                "
+              ></div>
+            </div>
+          </div>
+        </Transition>
+      </Teleport>
+    </ClientOnly>
   </div>
 </template>
 
@@ -16,11 +85,14 @@ import { toRaw } from "vue";
 import { httpsCallable } from "firebase/functions";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
 import { chatFingerprint } from "~/utils/chatFingerprint";
+import { scrollToSettled } from "~/utils/scroll";
 
 /**
  * Stripe sends a one-time buyer back to the page they paid on. This confirms
  * the session really was paid and unlocks the full PDF; PdfDownloadPopup then
- * downloads it on its own once the chat it was bought for is on screen.
+ * downloads it on its own once the chat it was bought for is on screen. From
+ * the moment they are back until the file is on their device, a card on
+ * screen says what is happening (usePurchaseDelivery).
  */
 export default {
   name: "OneTimePurchaseReturn",
@@ -29,9 +101,14 @@ export default {
     chat: { type: Object, default: null },
     // analytics label of the page the purchase was made on
     checkoutSource: { type: String, required: true },
+    // the page is still putting the tab's chat back on screen
+    chatPending: { type: Boolean, default: false },
   },
   setup() {
-    return { oneTimePurchase: useOneTimePurchase() };
+    return {
+      oneTimePurchase: useOneTimePurchase(),
+      delivery: usePurchaseDelivery(),
+    };
   },
   data() {
     return { paymentError: false };
@@ -42,14 +119,67 @@ export default {
       // on screen: it is gone (tab closed, too large to keep in
       // sessionStorage) or a different chat was uploaded since.
       return (
+        !this.chatPending &&
         Boolean(this.oneTimePurchase) &&
         !unlocksChat(this.oneTimePurchase, chatFingerprint(toRaw(this.chat)))
       );
+    },
+    isWorking() {
+      return ["confirming", "building"].includes(this.delivery?.stage);
+    },
+    title() {
+      return this.$t(
+        {
+          confirming: "purchaseConfirming",
+          building: "purchaseBuilding",
+          ready: "purchaseReady",
+          failed: "purchaseFailed",
+        }[this.delivery.stage],
+      );
+    },
+    detail() {
+      if (this.delivery.stage === "building") return this.delivery.status;
+      if (this.delivery.stage === "ready") {
+        // iPhone and iPad: nothing is saved until they tap "Save PDF"
+        return this.$t(
+          this.delivery.tapToSave
+            ? "purchaseReadyTapHint"
+            : "purchaseReadyHint",
+        );
+      }
+      if (this.delivery.stage === "failed") {
+        return this.$t("purchaseFailedHint");
+      }
+      return null;
+    },
+  },
+  watch: {
+    // Nothing to build here until the paid chat is uploaded again, which the
+    // hint above asks for: the card would only spin.
+    showReuploadHint(show) {
+      if (show && this.delivery?.stage === "confirming") this.delivery = null;
+    },
+    // The tab's chat is back on screen while the payment is still being
+    // confirmed: go to where its PDF will be made.
+    chatPending(pending) {
+      if (pending || !this.chat || this.delivery?.stage !== "confirming") {
+        return;
+      }
+      this.$nextTick(() => scrollToSettled("#payButton", { offset: 100 }));
+    },
+    "delivery.stage"(stage) {
+      clearTimeout(this.dismissTimer);
+      if (stage === "ready") {
+        this.dismissTimer = setTimeout(() => (this.delivery = null), 12000);
+      }
     },
   },
   mounted() {
     this.oneTimePurchase = restoreOneTimePurchase();
     this.confirmOneTimePayment();
+  },
+  beforeUnmount() {
+    clearTimeout(this.dismissTimer);
   },
   methods: {
     async confirmOneTimePayment() {
@@ -65,6 +195,13 @@ export default {
       delete query.session_id;
       this.$router.replace({ query });
 
+      this.delivery = { stage: "confirming" };
+      // Stripe drops the buyer at the top of the page: take them to the
+      // download section while the payment is being confirmed.
+      if (this.chat) {
+        this.$nextTick(() => scrollToSettled("#payButton", { offset: 100 }));
+      }
+
       try {
         const getCheckoutSession = httpsCallable(
           this.$functions,
@@ -78,6 +215,7 @@ export default {
             "Checkout session is not paid:",
             session?.payment_status,
           );
+          this.delivery = null;
           return;
         }
 
@@ -86,9 +224,11 @@ export default {
         // the sales this page never does: ad blockers, and buyers who close the
         // tab before it loads.
         this.oneTimePurchase = persistOneTimePurchase(sessionId);
+        if (this.showReuploadHint) this.delivery = null;
       } catch (err) {
         console.error("Could not confirm the one-time payment:", err);
         this.paymentError = true;
+        this.delivery = null;
       }
     },
   },
@@ -100,5 +240,142 @@ export default {
   padding: 1rem 1.5rem 0;
   max-width: $wa-shell-width;
   margin: 0 auto;
+}
+
+.purchase-status {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 3000;
+  width: min(420px, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  padding: 1rem 1.1rem;
+  border: 1px solid $wa-border;
+  border-radius: $wa-radius-lg;
+  background: $wa-surface-white;
+  box-shadow: 0 12px 36px rgba(29, 29, 31, 0.18);
+  text-align: left;
+}
+
+.purchase-status__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.purchase-status__spinner,
+.purchase-status__icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+}
+
+.purchase-status__spinner {
+  border: 3px solid rgba(29, 29, 31, 0.12);
+  border-top-color: $wa-accent;
+  animation: purchase-spin 0.8s linear infinite;
+}
+
+.purchase-status__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $wa-accent;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.purchase-status__icon--failed {
+  background: #d97706;
+}
+
+.purchase-status__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.purchase-status__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $wa-ink;
+}
+
+.purchase-status__detail {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: $wa-ink-muted;
+}
+
+.purchase-status__close {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  color: $wa-ink-faint;
+
+  &:hover {
+    background: rgba(29, 29, 31, 0.06);
+    color: $wa-ink;
+  }
+}
+
+.purchase-status__bar {
+  height: 6px;
+  margin-top: 0.8rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(29, 29, 31, 0.08);
+}
+
+.purchase-status__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: $wa-accent;
+  transition: width 0.3s ease;
+}
+
+.purchase-status__fill--indeterminate {
+  width: 35%;
+  animation: purchase-slide 1.2s ease-in-out infinite;
+}
+
+.purchase-status-enter-active,
+.purchase-status-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.purchase-status-enter-from,
+.purchase-status-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+}
+
+@keyframes purchase-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes purchase-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .purchase-status__spinner,
+  .purchase-status__fill--indeterminate {
+    animation-duration: 3s;
+  }
 }
 </style>

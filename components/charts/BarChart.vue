@@ -8,6 +8,7 @@
 import { Bar } from "vue-chartjs";
 import "~/utils/chartSetup";
 import { Chat } from "~/utils/transformChatData";
+import { chartLabels } from "~/utils/chartLabels";
 import { barOptions } from "~/utils/chartTheme";
 
 export default {
@@ -57,6 +58,7 @@ export default {
       deep: true,
       immediate: true,
     },
+    "$i18n.locale": "updateGraph",
   },
   methods: {
     async updateGraph() {
@@ -65,7 +67,12 @@ export default {
         daily: "getDailyData",
         weekly: "getWeeklyData",
       };
-      this.graphData = await this.chartdata[loaders[this.dataGrouping]]();
+      const data = await this.chartdata[loaders[this.dataGrouping]]();
+      // Weekday, month and hour names in the page's language.
+      this.graphData = {
+        ...data,
+        labels: chartLabels(this.dataGrouping, this.$i18n.locale),
+      };
     },
   },
 };

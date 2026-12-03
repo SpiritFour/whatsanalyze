@@ -1,121 +1,66 @@
 <template>
-  <div ref="chartdiv" class="js-svg-chart"></div>
+  <div class="emoji-cloud">
+    <CloudCanvas
+      :words="words"
+      :min-font="26"
+      :max-font="110"
+      :font-family="fontFamily"
+      :font-weight="400"
+      title="Emojis"
+    />
+  </div>
 </template>
 
 <script>
-import { Chat } from "~/utils/transformChatData";
 import { onlyEmoji } from "emoji-aware";
+import CloudCanvas from "~/components/charts/CloudCanvas.vue";
+import { Chat } from "~/utils/transformChatData";
+
+/**
+ * The emoji people use most, sized by how often (CloudCanvas). Bigger than
+ * the word cloud on purpose: most chats use a couple of dozen emoji at
+ * most, and small they sat as a huddle in the middle of an empty card.
+ */
+
+// Currency amounts ("24,95€") and bare currency signs both come back from
+// onlyEmoji as if they were emoji. They are not.
+const CURRENCY =
+  /^(?:€|\$|R\$|₹)$|(?:€|\$|R\$|₹)?\d+[,.]?\d*(?:€|\$|R\$|₹)?|[!?]|^\.$/;
 
 export default {
   name: "EmojiCloud",
+  components: { CloudCanvas },
   props: {
-    chartdata: new Chat(),
-    minWordLength: {
-      type: Number,
-      default: 0,
-    },
-    minFontSize: {
-      type: Number,
-      default: 6,
-    },
-    randomness: {
-      type: Number,
-      default: 0.1,
-    },
+    chartdata: { type: Object, default: () => new Chat() },
   },
   data() {
     return {
-      chart: null,
-      series: null,
+      words: [],
+      fontFamily:
+        '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif',
     };
   },
   watch: {
-    chartdata: {
-      handler() {
-        this.updateGraph();
-      },
-      deep: true,
-    },
-  },
-  async mounted() {
-    let { am4core, am4themes_animated, am4plugins_wordCloud } =
-      await this.$am4core();
-    // The component can unmount while $am4core() is loading (fast nav, tab
-    // switch), which clears $refs.chartdiv before we get here.
-    if (!this.$refs.chartdiv) return;
-    am4core.useTheme(am4themes_animated);
-    // Not onlyShowOnViewport: a cloud that has never been scrolled past does
-    // not exist yet, and came out as an empty box in the downloaded summary
-    // image of someone who hit the button at the top of the page.
-    am4core.options.onlyShowOnViewport = false;
-
-    this.chart = am4core.create(
-      this.$refs.chartdiv,
-      am4plugins_wordCloud.WordCloud,
-    );
-    this.series = this.chart.series.push(
-      new am4plugins_wordCloud.WordCloudSeries(),
-    );
-    this.series.dataFields.word = "word";
-    this.series.dataFields.value = "freq";
-    this.series.labels.template.tooltipText = "[bold]{freq}[/] x {word}";
-    this.series.accuracy = 5;
-    // Dynamic font scaling based on frequency. Bigger than the word cloud on
-    // purpose: most chats use a couple of dozen emoji at most, and at the old
-    // sizes they sat as a small huddle in the middle of an empty card.
-    this.series.minFontSize = 26;
-    this.series.maxFontSize = 110;
-    this.series.minWordLength = 0;
-    this.updateGraph();
-
-    // amCharts renders to SVG, which neither html2canvas nor a hand-rolled
-    // canvas raster can be trusted with in every browser. Its own exporter
-    // can, so the share button and the summary capture ask the element for a
-    // picture instead of reading its DOM.
-    this.$refs.chartdiv.exportChartImage = () =>
-      this.chart.exporting.getImage("png");
-  },
-  beforeUnmount: function () {
-    if (this.$refs.chartdiv) delete this.$refs.chartdiv.exportChartImage;
-    // amCharts now loads on demand, so an unmount can beat the mount.
-    this.chart?.dispose();
+    // deep: regrouping participants (GroupOthers) changes the chat in place
+    chartdata: { handler: "load", immediate: true, deep: true },
   },
   methods: {
-    updateGraph() {
-      this.chartdata.getEmojiCloudData().then((words) => {
-        // Currency amounts ("24,95€") and bare currency signs both come back
-        // from onlyEmoji as if they were emoji. They are not.
-        const filterPattern =
-          /^(?:€|\$|R\$|₹)$|(?:€|\$|R\$|₹)?\d+[,.]?\d*(?:€|\$|R\$|₹)?|[!?]|^\.$/;
-
-        const wordData = words.filter((wordObj) => {
-          // Check if the word matches the currency pattern
-          const isCurrency = filterPattern.test(wordObj.word);
-
-          // Remove words that are currencies or entirely emojis
-          return !isCurrency && onlyEmoji(wordObj.word).length > 0;
-        });
-
-        // chartdata can change (triggering this via the watcher) before
-        // mounted()'s await on $am4core() has assigned this.series, or after
-        // the component has unmounted.
-        if (!this.series) return;
-
-        // Assign the filtered data
-        this.series.data = wordData;
-      });
+    async load() {
+      const chat = this.chartdata;
+      const words = await chat.getEmojiCloudData();
+      if (chat !== this.chartdata) return;
+      this.words = words
+        .filter(
+          ({ word }) => !CURRENCY.test(word) && onlyEmoji(word).length > 0,
+        )
+        .map(({ word, freq }) => ({ text: word, value: freq }));
     },
   },
 };
 </script>
 
 <style scoped>
-/*
- * The chart draws into whatever box this div has. Its height normally comes
- * from a utility class on the tag, but a cloud with no height at all renders
- * nothing at all, so it carries its own floor.
- */
-.js-svg-chart {
+.emoji-cloud {
   width: 100%;
   min-height: 260px;
 }

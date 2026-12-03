@@ -12,9 +12,12 @@
         :style="{ '--i': index * 2 + 2 }"
       >
         <p class="words__name">{{ person.short }}</p>
+        <p class="words__count story-big">{{ fmt(person.words3[0].count) }}×</p>
         <p class="words__top story-big">{{ person.words3[0].word }}</p>
-        <div class="flex flex-wrap justify-center gap-1.5">
-          <span class="story-chip">×{{ fmt(person.words3[0].count) }}</span>
+        <div
+          v-if="person.words3.length > 1"
+          class="flex flex-wrap justify-center gap-1.5"
+        >
           <span
             v-for="entry in person.words3.slice(1)"
             :key="entry.word"
@@ -53,8 +56,15 @@ const speakers = computed(() =>
   color: var(--s-accent);
 }
 
+.words__count {
+  margin: 0.1rem 0 0;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--s-accent);
+}
+
 .words__top {
-  margin: 0.15rem 0 0.5rem;
+  margin: 0 0 0.5rem;
   font-size: 2rem;
   line-height: 1.05;
   overflow-wrap: anywhere;

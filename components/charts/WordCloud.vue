@@ -1,112 +1,61 @@
 <template>
-  <div ref="chartdiv" class="js-svg-chart"></div>
+  <div class="word-cloud">
+    <CloudCanvas
+      :words="words"
+      :min-font="10"
+      :max-font="60"
+      :font-family="fontFamily"
+      :colors="['#8fd8c8', '#0f6b5a']"
+      :rotate-every="5"
+      :title="$t('wordCloud')"
+    />
+  </div>
 </template>
 
 <script>
-import { Chat } from "~/utils/transformChatData";
 import { withoutEmoji } from "emoji-aware";
-
+import CloudCanvas from "~/components/charts/CloudCanvas.vue";
+import { Chat } from "~/utils/transformChatData";
 import { chartFontFamily } from "~/utils/chartTheme";
 
+/**
+ * The words people use most, sized by how often (CloudCanvas). The more
+ * often a word is used, the deeper the teal: the colour repeats what the
+ * size already says instead of handing out random hues.
+ *
+ * No stopword prop: the filtering happens in Chat.getAllWords, shared with
+ * the word counter tool.
+ */
 export default {
   name: "WordCloud",
-  // No stopword prop: the filtering happens in Chat.getAllWords, shared with
-  // the word counter tool. The prop this used to declare defaulted to German
-  // stopwords, was never read by anything, and read like the component filtered
-  // its own words while it showed whatever it was handed.
+  components: { CloudCanvas },
   props: {
-    chartdata: new Chat(),
+    chartdata: { type: Object, default: () => new Chat() },
   },
   data() {
-    return {
-      chart: null,
-      series: null,
-    };
+    return { words: [], fontFamily: chartFontFamily };
   },
   watch: {
-    chartdata: {
-      handler() {
-        this.updateGraph();
-      },
-      deep: true,
-    },
-  },
-  async mounted() {
-    let { am4core, am4themes_animated, am4plugins_wordCloud } =
-      await this.$am4core();
-    // The component can unmount while $am4core() is loading (fast nav, tab
-    // switch), which clears $refs.chartdiv before we get here.
-    if (!this.$refs.chartdiv) return;
-    am4core.useTheme(am4themes_animated);
-    // Not onlyShowOnViewport: a cloud that has never been scrolled past does
-    // not exist yet, and came out as an empty box in the downloaded summary
-    // image of someone who hit the button at the top of the page.
-    am4core.options.onlyShowOnViewport = false;
-
-    this.chart = am4core.create(
-      this.$refs.chartdiv,
-      am4plugins_wordCloud.WordCloud,
-    );
-    this.series = this.chart.series.push(
-      new am4plugins_wordCloud.WordCloudSeries(),
-    );
-    this.series.dataFields.word = "word";
-    this.series.dataFields.value = "freq";
-    this.series.labels.template.tooltipText = "[bold]{freq}[/] x {word}";
-    this.series.labels.template.fontFamily = chartFontFamily;
-    this.series.accuracy = 4;
-    this.series.minFontSize = 10;
-    this.series.maxFontSize = 60;
-    // The more often a word is used, the deeper the teal: the colour repeats
-    // what the size already says instead of handing out eight random hues.
-    this.series.heatRules.push({
-      target: this.series.labels.template,
-      property: "fill",
-      min: am4core.color("#8fd8c8"),
-      max: am4core.color("#0f6b5a"),
-      dataField: "value",
-    });
-    this.updateGraph();
-
-    // amCharts renders to SVG, which neither html2canvas nor a hand-rolled
-    // canvas raster can be trusted with in every browser. Its own exporter
-    // can, so the share button and the summary capture ask the element for a
-    // picture instead of reading its DOM.
-    this.$refs.chartdiv.exportChartImage = () =>
-      this.chart.exporting.getImage("png");
-  },
-  beforeUnmount: function () {
-    if (this.$refs.chartdiv) delete this.$refs.chartdiv.exportChartImage;
-    // amCharts now loads on demand, so an unmount can beat the mount.
-    this.chart?.dispose();
+    // deep: regrouping participants (GroupOthers) changes the chat in place
+    chartdata: { handler: "load", immediate: true, deep: true },
   },
   methods: {
-    updateGraph() {
-      this.chartdata.getAllWords().then((words) => {
-        const wordData = words.filter((wordObj) => {
-          // Remove Emojis
-          return withoutEmoji(wordObj.word).length > 0;
-        });
-
-        // chartdata can change (triggering this via the watcher) before
-        // mounted()'s await on $am4core() has assigned this.series, or after
-        // the component has unmounted.
-        if (!this.series) return;
-
-        this.series.data = wordData;
-      });
+    async load() {
+      const chat = this.chartdata;
+      const words = await chat.getAllWords();
+      // Another chat arrived meanwhile: its own load() fills the cloud.
+      if (chat !== this.chartdata) return;
+      this.words = words
+        .filter(({ word }) => withoutEmoji(word).length > 0)
+        .map(({ word, freq }) => ({ text: word, value: freq }));
     },
   },
 };
 </script>
 
 <style scoped>
-/*
- * The chart draws into whatever box this div has. Its height normally comes
- * from a utility class on the tag, but a cloud with no height at all renders
- * nothing at all, so it carries its own floor.
- */
-.js-svg-chart {
+/* A cloud with no height at all draws nothing: it carries its own floor. */
+.word-cloud {
   width: 100%;
   min-height: 320px;
 }

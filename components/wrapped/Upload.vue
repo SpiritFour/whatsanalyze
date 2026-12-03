@@ -53,6 +53,9 @@
     <p v-if="sampleFailed" class="text-sm text-rose-300" role="alert">
       {{ $t("upload.sampleFailed") }}
     </p>
+    <p v-if="openFailed" class="text-sm text-rose-300" role="alert">
+      {{ $t("upload.openFailed") }}
+    </p>
   </div>
 
   <!-- A chat saved on this device: its Wrapped without a new upload -->
@@ -86,12 +89,14 @@ import { useStatsStore } from "~/stores/wrapped/stats";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useUploadAccessStore } from "~/stores/wrapped/uploadAccessStore";
 import { analyticsChat, analyticsWrapped } from "~/composables/useAnalytics";
-import { parseChatFile } from "~/composables/useChatTool";
+import { isZipFile, parseChatFile } from "~/composables/useChatTool";
+import { readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 const localePath = useLocalePath();
+const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;
 const library = useLibrary();
 
 const statsStore = useStatsStore();
@@ -100,6 +105,8 @@ const uploadAccessStore = useUploadAccessStore();
 
 const { result, isLoading, isSample } = storeToRefs(statsStore);
 const sampleFailed = ref(false);
+/** An upload or saved chat that didn't open: said, not just logged. */
+const openFailed = ref(false);
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
 const showPaywall = ref(false);
 
@@ -130,6 +137,7 @@ const handleFile = async (e: Event): Promise<void> => {
   analyticsChat.uploadStarted(fileType, "picker");
 
   statsStore.$reset();
+  openFailed.value = false;
   isLoading.value = true;
 
   try {
@@ -151,6 +159,7 @@ const handleFile = async (e: Event): Promise<void> => {
     if (result.value) void keepUpload(file);
   } catch (err) {
     console.error("Failed to process chat upload:", err);
+    openFailed.value = true;
   } finally {
     isLoading.value = false;
     input.value = "";
@@ -164,6 +173,7 @@ const handleFile = async (e: Event): Promise<void> => {
  */
 async function openSample() {
   sampleFailed.value = false;
+  openFailed.value = false;
   statsStore.$reset();
   isLoading.value = true;
   analyticsWrapped.sampleOpened();
@@ -192,7 +202,7 @@ async function openSample() {
  */
 async function keepUpload(file: File) {
   try {
-    const parsed = await parseChatFile(file);
+    const parsed = await parseChatFile(await readableForLibrary(file));
     const id = await library.keep(parsed, { source: "wrapped" });
     // Unwrapped for this year: opening it again is no new free analysis.
     if (id) await library.markWrapped(id, getTargetYear());
@@ -200,6 +210,15 @@ async function keepUpload(file: File) {
   } catch (err) {
     console.warn("Could not keep the Wrapped upload:", err);
   }
+}
+
+/**
+ * A zip big with media is saved from its chat text alone: the library's
+ * reader loads an archive whole, which a phone cannot do for gigabytes.
+ */
+async function readableForLibrary(file: File): Promise<File | string> {
+  if (!isZipFile(file) || file.size < WHOLE_ZIP_LIMIT) return file;
+  return (await readZipChatText(file)) ?? file;
 }
 
 /**
@@ -222,18 +241,20 @@ async function openSaved(id: string) {
   }
 
   statsStore.$reset();
+  openFailed.value = false;
   isLoading.value = true;
   try {
     const opened = await library.open(id, { source: "wrapped" });
-    if (!opened) return;
+    if (!opened) throw new Error("saved_chat_unreadable");
     result.value = (await sendMessages(opened.messages)) ?? undefined;
-    if (!result.value) return;
+    if (!result.value) throw new Error("saved_chat_empty");
     if (isFreeUpload) uploadAccessStore.markFreeUploadUsed();
     await library.markWrapped(id, year);
     void library.setLastTool(id, "/wrapped/");
     navigateTo({ path: localePath("/wrapped/results") });
   } catch (err) {
     console.error("Failed to open the saved chat:", err);
+    openFailed.value = true;
   } finally {
     isLoading.value = false;
   }

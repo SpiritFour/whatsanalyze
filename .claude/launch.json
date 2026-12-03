@@ -1,0 +1,38 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "built-site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        "dist",
+        "--listen",
+        "4300",
+        "--no-port-switching"
+      ],
+      "port": 4300
+    },
+    {
+      "name": "ios-sim-site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        "dist",
+        "--listen",
+        "4380",
+        "--no-port-switching"
+      ],
+      "port": 4380
+    },
+    {
+      "name": "ios-sim-dev",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "NUXT_ENV_LOCAL=1 npx nuxt dev --no-https --port 4381"
+      ],
+      "port": 4381
+    }
+  ]
+}

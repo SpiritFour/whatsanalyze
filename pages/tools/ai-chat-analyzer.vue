@@ -490,6 +490,7 @@ import {
 } from "~/utils/ai/digest";
 import { participantMessages } from "~/utils/utils";
 import { AI_QUESTIONS } from "~/utils/ai/questions";
+import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import {
   canSendReading,
   takeSentOpened,
@@ -642,11 +643,21 @@ onMounted(() => {
     coach,
     try: attempt,
   } = router.currentRoute.value.query;
-  // "shared": from a reading someone sent them (pages/s.vue)
-  if (from === "results" || from === "shared") source = from;
+  // "shared": from a reading someone sent them (pages/s.vue); "wrapped":
+  // from the last slide of the visitor's own Wrapped story
+  if (from === "results" || from === "shared" || from === "wrapped") {
+    source = from;
+  }
   coachFirst.value = coach === "reply";
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
+  }
+  // ?ask=year, from Wrapped: their year, asked in their words they can
+  // still change. A typed question rather than a preset, since the sample
+  // chat has readings for the presets only (static/sample/ai/).
+  if (!question.value && ask === "year") {
+    question.value = "custom";
+    customQuestion.value = t("wrappedAi.question", { year: getTargetYear() });
   }
   // ?try=sample, from a sent reading's "Try the sample first"
   if (attempt === "sample") dropzone.value?.loadSample();
@@ -1145,7 +1156,13 @@ async function run(mode: Mode, via?: "fallback") {
   );
 
   try {
-    const { digest, names, anonymize } = buildDigest(
+    const {
+      digest,
+      names,
+      anonymize,
+      messages: anonymized,
+      counts,
+    } = buildDigest(
       messages.value,
       preview
         ? PREVIEW_TRANSCRIPT_CHARS
@@ -1176,7 +1193,11 @@ async function run(mode: Mode, via?: "fallback") {
         (p) => {
           progress.value = p;
         },
-        ask,
+        // The preset picks which counts and excerpt answer it.
+        ask && { ...ask, preset: askedPreset.value },
+        anonymized,
+        // So the reading's numbers match the results page's.
+        counts,
       );
       result = local.insights;
       locked.value = null;
