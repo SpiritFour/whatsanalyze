@@ -1127,6 +1127,13 @@ export const messages = {
       messagesRestored: "{count} messages • no new upload needed",
       dismiss: "Dismiss",
     },
+    // components/ChatChooser.vue: an export holding several chats (Signal's).
+    chatChooser: {
+      title: "Which chat?",
+      intro:
+        "This export holds several chats. Pick the one to open — it stays on this device.",
+      messages: "{count} messages",
+    },
     library: {
       saved: "Saved on this device",
       dontKeep: "Don't keep",
@@ -3419,6 +3426,12 @@ export const messages = {
       messagesRestored: "{count} Nachrichten • kein neuer Upload nötig",
       dismiss: "Schließen",
     },
+    chatChooser: {
+      title: "Welcher Chat?",
+      intro:
+        "Dieser Export enthält mehrere Chats. Wähle den, den du öffnen willst – er bleibt auf diesem Gerät.",
+      messages: "{count} Nachrichten",
+    },
     library: {
       saved: "Auf diesem Gerät gespeichert",
       dontKeep: "Nicht behalten",
@@ -5707,6 +5720,12 @@ export const messages = {
       messagesRestored: "{count} mensajes • sin volver a subirlo",
       dismiss: "Cerrar",
     },
+    chatChooser: {
+      title: "¿Qué chat?",
+      intro:
+        "Esta exportación contiene varios chats. Elige el que quieres abrir: se queda en este dispositivo.",
+      messages: "{count} mensajes",
+    },
     library: {
       saved: "Guardado en este dispositivo",
       dontKeep: "No guardar",
@@ -7738,6 +7757,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} mensagens • analisadas em {time} ms",
       messagesRestored: "{count} mensagens • sem novo carregamento",
       dismiss: "Fechar",
+    },
+    chatChooser: {
+      title: "Qual conversa?",
+      intro:
+        "Esta exportação tem várias conversas. Escolha a que quer abrir — ela fica neste dispositivo.",
+      messages: "{count} mensagens",
     },
     library: {
       saved: "Guardado neste dispositivo",
@@ -10038,6 +10063,12 @@ export const messages = {
       messagesRestored: "{count} messages • sans nouvel import",
       dismiss: "Fermer",
     },
+    chatChooser: {
+      title: "Quelle discussion ?",
+      intro:
+        "Cet export contient plusieurs discussions. Choisissez celle à ouvrir : elle reste sur cet appareil.",
+      messages: "{count} messages",
+    },
     library: {
       saved: "Enregistré sur cet appareil",
       dontKeep: "Ne pas garder",
@@ -12334,6 +12365,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} messaggi • analizzati in {time} ms",
       messagesRestored: "{count} messaggi • senza nuovo caricamento",
       dismiss: "Chiudi",
+    },
+    chatChooser: {
+      title: "Quale chat?",
+      intro:
+        "Questa esportazione contiene più chat. Scegli quella da aprire: resta su questo dispositivo.",
+      messages: "{count} messaggi",
     },
     library: {
       saved: "Salvata su questo dispositivo",

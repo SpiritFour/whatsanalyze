@@ -31,7 +31,7 @@
       </div>
       <input
         id="dropzone-file"
-        accept=".txt,.zip"
+        accept=".txt,.zip,.jsonl"
         class="hidden"
         type="file"
         @change="handleFile"
@@ -89,7 +89,13 @@ import { useStatsStore } from "~/stores/wrapped/stats";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useUploadAccessStore } from "~/stores/wrapped/uploadAccessStore";
 import { analyticsChat, analyticsWrapped } from "~/composables/useAnalytics";
-import { isZipFile, parseChatFile } from "~/composables/useChatTool";
+import {
+  isSignalUpload,
+  isZipFile,
+  NO_CHAT_CHOSEN,
+  parseChatFile,
+  type ParsedChat,
+} from "~/composables/useChatTool";
 import { readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
@@ -141,7 +147,14 @@ const handleFile = async (e: Event): Promise<void> => {
   isLoading.value = true;
 
   try {
-    result.value = (await sendFile(file)) ?? undefined;
+    // Signal's export holds every chat on the phone: which one is asked
+    // here, on the page, and only that chat's messages go to the worker.
+    const signal = (await isSignalUpload(file))
+      ? await parseChatFile(await readableForLibrary(file))
+      : null;
+    result.value =
+      (signal ? await sendMessages(signal.messages) : await sendFile(file)) ??
+      undefined;
 
     if (result.value) {
       const count = result.value.getWordUsage.totalMessagesCount ?? 0;
@@ -156,8 +169,10 @@ const handleFile = async (e: Event): Promise<void> => {
     navigateTo({
       path: localePath("/wrapped/results"),
     });
-    if (result.value) void keepUpload(file);
+    if (result.value) void keepUpload(signal ?? file);
   } catch (err) {
+    // Closing the "which chat?" dialog is no failure.
+    if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
     openFailed.value = true;
   } finally {
@@ -200,9 +215,12 @@ async function openSample() {
  * from Wrapped's own parser; what is saved is the chat as every other page
  * reads it, so it opens in all of them.
  */
-async function keepUpload(file: File) {
+async function keepUpload(upload: File | ParsedChat) {
   try {
-    const parsed = await parseChatFile(await readableForLibrary(file));
+    const parsed =
+      upload instanceof File
+        ? await parseChatFile(await readableForLibrary(upload))
+        : upload;
     const id = await library.keep(parsed, { source: "wrapped" });
     // Unwrapped for this year: opening it again is no new free analysis.
     if (id) await library.markWrapped(id, getTargetYear());

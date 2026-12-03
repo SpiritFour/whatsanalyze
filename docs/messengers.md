@@ -1,0 +1,160 @@
+# Messengers beyond WhatsApp
+
+Which other apps give people a file the site could open, what that file looks
+like, and what supporting each one would take. Researched December 2026.
+Signal is supported on this branch; the others are candidates. Signal's format
+was checked against its source code, Telegram's against its published schema;
+the rest comes from help pages and third-party tools, so get a real (made-up)
+export of each before writing its parser.
+
+Everything below keeps the site's one rule: the export is read in the
+browser and never uploaded.
+
+## How support is wired
+
+`parseChatFile` / `parseSharedFiles` in `composables/useChatTool.ts` stay the
+only way into the site. A new messenger is:
+
+1. a parser in `utils/messengers/<app>.js` that turns the export into the
+   messages whatsapp-chat-parser gives (`{ date, author, message,
+attachment?: { fileName } }`), with media, deletions and edits written the
+   way a WhatsApp export writes them, so `utils/wrapped/patterns.js` and every
+   chart read them unchanged (see the top of `utils/messengers/signal.js`);
+2. a check that recognises the export from its content (`isSignalExport`),
+   called in `parseChatText` before falling back to WhatsApp;
+3. the file name it comes in added to the zip/loose-file pickers and the
+   inputs' `accept` lists;
+4. when the export holds several chats, `chooseChat` from
+   `composables/useChatChooser.ts`, which asks through
+   `components/ChatChooser.vue` (mounted by `SiteHeader`).
+
+Tests run on made-up fixtures in `tests/fixtures/<app>/`. Never a real chat.
+
+## Signal (supported)
+
+- **Where:** Settings → Chats → Export chat history. Android since 8.7 (April
+  2026); iOS has "Export chats" with the same output. All chats at once, with
+  or without media. Disappearing and view-once messages are left out.
+- **What:** a folder `metadata.json`, `main.jsonl`, `files/ab/<sha256>.<ext>`.
+  `main.jsonl` is Signal's backup format (`Backup.proto` in
+  signalapp/libsignal) as protobuf JSON, one frame per line: a `BackupInfo`
+  line (`version`, `backupTimeMs`), then `account`, `recipient`, `chat`,
+  `chatItem`, … Sources: `LocalArchiver.exportPlaintext` in Signal-Android,
+  `BackupJsonExporter` in libsignal.
+- **How people get it to us:** on a phone the folder has to be zipped (Files
+  app → compress) or `main.jsonl` picked on its own (no media then). On a
+  computer the folder's files can be dropped together.
+- **Not yet:** reactions, quotes and calls are read by nobody yet, though the
+  export has them (`standardMessage.reactions`, `quote`, `updateMessage.
+individualCall`). Long messages keep only the `text.body` part; the rest
+  is in a `longText` attachment.
+- **Older routes**, for people on old versions: signal-export / sigexport
+  (Signal Desktop → Markdown/HTML), sigtop (Desktop → text/JSON),
+  signalbackup-tools (Android `.backup` → HTML/CSV). Not worth a parser each;
+  the official export replaces them.
+
+## Telegram: recommended next
+
+- **Where:** Telegram Desktop only. A chat's ⋮ → Export chat history, format
+  "Machine-readable JSON". One chat, optionally with media in folders beside
+  it.
+- **What:** `result.json`, one chat object: `name`, `type`
+  (`personal_chat`, `private_group`, …), `messages: [{ id, type: "message" |
+"service", date, date_unixtime, from, from_id, text, text_entities,
+media_type, file, photo, sticker_emoji, edited, reply_to_message_id,
+reactions }]`. `text` is a string or an array of strings and entity
+  objects; `text_entities` is always the array form. `media_type` is one of
+  `sticker`, `animation`, `voice_message`, `video_message`, `video_file`,
+  `audio_file`; photos have `photo` instead. Media paths are relative to
+  `result.json`. Schema: core.telegram.org/import-export.
+- **Effort:** small. One chat per file (no chooser), clean JSON, documented
+  schema. `date` is local wall-clock time like WhatsApp's.
+- **Catch:** desktop only. Mobile users can't export, so the guide page has
+  to say so. The HTML export (`messages.html`) is the default and the one
+  people will try first: detect it and point them to JSON.
+
+## Facebook Messenger and Instagram DMs
+
+- **Where:** Accounts Center → Your information and permissions → Export
+  your information → Messages, format JSON. It takes up to days, and arrives
+  as a zip. End-to-end encrypted Messenger chats (the default for 1:1 chats
+  since 2024) are **not** in it. They come from Messenger's Privacy & safety
+  → End-to-end encrypted chats → Message storage → Download secure storage
+  data, on a computer only.
+- **What:** one folder per thread
+  (`your_facebook_activity/messages/inbox/<name>_<id>/message_1.json`, more
+  as `message_2.json`… for long threads; Instagram's lives under
+  `your_instagram_activity/messages/inbox/`). Each file has `participants:
+[{ name }]`, `title`, `messages: [{ sender_name, timestamp_ms, content,
+photos, videos, audio_files, gifs, sticker, share, reactions,
+is_unsent }]`, newest first.
+- **Catch:** text is mojibake: UTF-8 bytes escaped as if each were a
+  Latin-1 character (`"RadosÅ\u0082aw"` for "Radosław"). Every string
+  needs `decodeURIComponent(escape(s))` or the TextDecoder equivalent. The
+  zip holds every thread, so it needs the chooser. A full account export is
+  gigabytes, so it has to be read through `utils/zipChatText.ts`'s streaming
+  reader rather than JSZip.
+- **Effort:** medium. Same parser for both apps. Worth it for reach, but the
+  E2EE gap means many recent 1:1 Messenger chats won't be in the export, and
+  that needs explaining.
+
+## LINE
+
+- **Where:** in a chat, ≡ → Settings → Export chat history. One chat, text
+  only, `.txt`.
+- **What:** a header (`[LINE] Chat history with Emma`, `Saved on:
+2026/12/03 10:00`), then days as `2026/03/14(Sat)` lines followed by
+  `HH:MM<TAB>Name<TAB>Text`. Media lines read `[Photo]`, `[Sticker]`,
+  `[Video]`. The header, date format and those words follow the phone's
+  language.
+- **Effort:** small to medium. Big in Japan, Taiwan and Thailand, which the
+  site doesn't speak yet. Needs fixtures from each language's export before
+  writing the patterns.
+
+## KakaoTalk
+
+- **Where:** chat room settings → Export messages. Text only (`.txt`, by
+  email or saved), or with media as a zip.
+- **What:** like LINE, a header and timestamped lines, but the layout differs
+  between Android, iOS, Windows and macOS and between Korean and English.
+  The `kakaotalk-msg-preprocessor` project documents four variants.
+- **Effort:** medium, mostly in collecting the variants. Only worth it with a
+  Korean version of the site.
+
+## Threema
+
+- **Where:** in a chat, ⋮ → Export chat. An encrypted zip (a password the
+  user sets) with `messages.txt` and optionally the media.
+- **What:** localised human-readable lines, no published spec.
+- **Catch:** the zip is AES-encrypted. JSZip can't open it, and the user
+  would have to type their password into the site. Small audience (strong in
+  Switzerland and Germany, which the site does speak).
+- **Effort:** medium; needs a zip decryption library. Low priority.
+
+## No usable export
+
+- **WeChat:** no export at all. Only chat migration between phones, or a
+  backup to the desktop app that's encrypted. Tools that read it decrypt the
+  local database (`EnMicroMsg.db`), which we can't ask people to do.
+- **iMessage:** no export on iPhone. On a Mac the chats sit in
+  `~/Library/Messages/chat.db` (SQLite); tools like imessage-exporter turn it
+  into text or HTML. A path for enthusiasts at most.
+- **Viber:** sources disagree on whether the old "email message history" (a
+  zipped CSV per chat, text only) is still in the app; check a current
+  version before planning anything. A GDPR request gets your data, slowly.
+- **Discord:** the data package has only the messages *you* sent, one side
+  of every conversation. Not a chat.
+- **Snapchat:** "My Data" has `chat_history.json`, but only the chats that
+  were saved, since snaps and unsaved chats vanish. Thin for analysis.
+- **Microsoft Teams, Slack, Google Chat:** work tools. Exports exist (Slack's
+  workspace export, Google Takeout) but are an admin's job and off-topic for
+  the site.
+
+## Suggested order
+
+1. **Signal**: done.
+2. **Telegram**: smallest step, documented format, one chat per file.
+3. **Messenger + Instagram**: biggest audience, one parser for both, but
+   needs the mojibake fix, the chooser, a streaming read and a clear note
+   about encrypted chats.
+4. **LINE**, **KakaoTalk**: when the site gets those languages.

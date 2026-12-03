@@ -1,0 +1,54 @@
+import { reactive } from "vue";
+
+/**
+ * Which chat to open, asked when an export holds more than one. Signal
+ * exports every chat on the phone at once (utils/messengers/signal.js);
+ * WhatsApp's export is always one chat and never asks.
+ *
+ * One dialog for the whole site (components/ChatChooser.vue, mounted by
+ * SiteHeader), so every upload surface that goes through parseChatFile asks
+ * the same way. Module state rather than useState: parseChatFile runs after
+ * awaits, outside any component's setup.
+ */
+export interface ChooserChat {
+  id: string;
+  title: string;
+  isGroup: boolean;
+  messages: { date: Date; author: string | null }[];
+}
+
+interface ChooserState {
+  /** Set by the dialog when it mounts; without it nobody is there to ask. */
+  mounted: boolean;
+  chats: ChooserChat[] | null;
+  resolve: ((_chat: ChooserChat | null) => void) | null;
+}
+
+export const chatChooser = reactive<ChooserState>({
+  mounted: false,
+  chats: null,
+  resolve: null,
+});
+
+/**
+ * The chat the person picks, or null when they close the dialog. One chat
+ * opens without asking, and so does the biggest when no dialog is mounted
+ * (a test, the share target before the page has rendered).
+ */
+export function chooseChat<T extends ChooserChat>(
+  chats: T[],
+): Promise<T | null> {
+  if (chats.length <= 1 || !chatChooser.mounted) {
+    return Promise.resolve(chats[0] ?? null);
+  }
+  // A second export dropped while the first still asks replaces the question.
+  chatChooser.resolve?.(null);
+  return new Promise((resolve) => {
+    chatChooser.chats = chats;
+    chatChooser.resolve = (chat) => {
+      chatChooser.chats = null;
+      chatChooser.resolve = null;
+      resolve(chat as T | null);
+    };
+  });
+}

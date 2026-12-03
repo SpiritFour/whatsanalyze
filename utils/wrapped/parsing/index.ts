@@ -23,6 +23,7 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { isSystemMessage } from "~/utils/systemMessages";
 import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
+import { isSignalExport, parseSignalExport } from "~/utils/messengers/signal";
 
 export interface ParserResult {
   getMostUsedEmojis: EmojiAnalysis;
@@ -57,9 +58,14 @@ class Parser {
 
   async run(file: File): Promise<ParserResult> {
     const textData = await this.readFile(file);
-    const messages = await whatsapp.parseString(textData, {
-      parseAttachments: true,
-    });
+    // Signal's export holds every chat. Wrapped's upload asks which one on
+    // the page and sends its messages instead (components/wrapped/Upload.vue);
+    // a file that reaches the worker anyway opens the biggest.
+    const messages = isSignalExport(textData)
+      ? ((parseSignalExport(textData)[0]?.messages ?? []) as Message[])
+      : await whatsapp.parseString(textData, {
+          parseAttachments: true,
+        });
     return this.analyze(messages);
   }
 
@@ -114,10 +120,7 @@ class Parser {
       }
     }
     // Some phones hand over a .txt with no type at all.
-    if (
-      file.type === "text/plain" ||
-      file.name.toLowerCase().endsWith(".txt")
-    ) {
+    if (file.type === "text/plain" || /\.(?:txt|jsonl)$/i.test(file.name)) {
       return await file.text();
     }
     throw new Error("Unsupported file type");

@@ -35,7 +35,7 @@
       <input
         ref="fileInput"
         type="file"
-        accept=".txt,.zip"
+        accept=".txt,.zip,.jsonl"
         class="hidden-file-input"
         @change="onFileSelected"
       />
@@ -146,6 +146,7 @@ import {
 } from "~/utils/chatSession";
 import { clearUpload, loadUpload, saveUpload } from "~/utils/uploadStore";
 import {
+  NO_CHAT_CHOSEN,
   parseChatFile,
   useSharedChat,
   type ParsedChat,
@@ -271,6 +272,8 @@ async function processInput(
 
   try {
     const parsed = await parseChatFile(fileOrText);
+    // Signal's export names the chat that was picked from it.
+    if (parsed.sourceName) fileName = parsed.sourceName;
     showChat(parsed, fileName, {
       sample,
       // Saved on this device by default, the sample never. Started before
@@ -312,6 +315,8 @@ async function processInput(
       parseDurationMs.value,
     );
   } catch (err) {
+    // Closing the "which chat?" dialog is no failure.
+    if (err instanceof Error && err.message === NO_CHAT_CHOSEN) return;
     const msg =
       err instanceof Error
         ? err.message
@@ -335,7 +340,7 @@ function showChat(
 ) {
   if (!messages || messages.length === 0) {
     throw new Error(
-      "No messages found. Please ensure this is a valid WhatsApp chat export (.txt or .zip).",
+      "No messages found. Please ensure this is a valid WhatsApp chat export (.txt or .zip) or Signal export (main.jsonl).",
     );
   }
 

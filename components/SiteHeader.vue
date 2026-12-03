@@ -66,6 +66,8 @@
             <v-icon size="20">mdi-shield-lock-outline</v-icon>
           </button>
           <LazyLibraryPanel v-if="libraryPanel.open" />
+          <!-- "Which chat?" for an export holding several (Signal's). -->
+          <ChatChooser />
         </ClientOnly>
         <LanguageSwitcher />
         <button
