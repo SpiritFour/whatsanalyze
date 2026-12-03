@@ -1,4 +1,5 @@
 import { participantMessages } from "~/utils/utils";
+import { analyzeInactivity } from "~/utils/inactivity";
 
 /**
  * Reduce a chat to what an AI analysis is allowed to see.
@@ -73,9 +74,14 @@ const day = (d) => stamp(d).slice(0, 10);
  * @param {import("~/composables/useChatTool").ChatMessage[]} messages
  * @param {number} maxChars transcript budget
  * @returns {{ digest: import("~/functions/src/ai/insights").ChatDigest,
- *   names: Record<string, string>, anonymize: (text: string) => string }}
+ *   names: Record<string, string>, anonymize: (text: string) => string,
+ *   messages: { t: number, a: string, x: string }[] }}
  *   `names` maps placeholder → real name, to undo the renaming in the
- *   answer; `anonymize` applies the same renaming to any other text.
+ *   answer; `anonymize` applies the same renaming to any other text;
+ *   `messages` is every message as the model may see it, which stays on
+ *   the device (the on-device reading counts over all of them); `counts`
+ *   is who starts conversations and the average reply, as the results
+ *   page counts them (see sharedCounts).
  */
 export function buildDigest(messages, maxChars) {
   const spoken = participantMessages(messages);
@@ -136,12 +142,17 @@ export function buildDigest(messages, maxChars) {
   };
 
   const lines = [];
+  // The same messages as data, for the on-device pipeline
+  // (utils/ai/onDevice): time, placeholder and the scrubbed text.
+  const anonymized = [];
   for (const m of spoken) {
     const text = String(m.message ?? "")
       .replace(/\u200e/g, "")
       .trim();
     if (!text || m.attachment || MEDIA_PLACEHOLDER.test(text)) continue;
-    lines.push(`${stamp(m.date)} ${aliasOf.get(m.author)}: ${scrub(text)}`);
+    const x = scrub(text);
+    lines.push(`${stamp(m.date)} ${aliasOf.get(m.author)}: ${x}`);
+    anonymized.push({ t: m.date.getTime(), a: aliasOf.get(m.author), x });
   }
   if (!lines.length) throw new Error("no_messages");
 
@@ -160,7 +171,32 @@ export function buildDigest(messages, maxChars) {
     },
     names,
     anonymize,
+    messages: anonymized,
+    counts: sharedCounts(messages, aliasOf),
   };
+}
+
+/**
+ * Who starts conversations and how long replies take, counted exactly as
+ * the results page's lenses count them (utils/inactivity.js: a new
+ * conversation after 6 hours of quiet, media included), by placeholder.
+ * The on-device reading states these numbers, so it can never disagree
+ * with the page one click away.
+ */
+function sharedCounts(messages, aliasOf) {
+  const inactivity = analyzeInactivity(messages);
+  if (!inactivity) return null;
+  const people = {};
+  for (const p of inactivity.participants) {
+    const alias = aliasOf.get(p.name);
+    if (!alias) continue;
+    people[alias] = {
+      starts: p.conversationStartersCount,
+      startPct: p.conversationStartersPct,
+      avgReplyMs: p.avgResponseTimeMs || null,
+    };
+  }
+  return { conversations: inactivity.conversationInitiations.total, people };
 }
 
 /**

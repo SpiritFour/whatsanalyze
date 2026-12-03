@@ -46,6 +46,9 @@ self.onmessage = async ({ data }: MessageEvent) => {
       type: "done",
       content: reply.choices[0]?.message?.content ?? "",
       finish: reply.choices[0]?.finish_reason,
+      // Token counts and speeds: what the eval harness (scripts/ai-eval)
+      // times each step by.
+      usage: reply.usage,
     });
   } catch (error: any) {
     const message = String(error?.message ?? error);
