@@ -12,26 +12,43 @@
       <v-container>
         <div class="impressum">
           <!-- The imprint and the privacy policy are the legally binding
-               German originals (§ 5 TMG, DSGVO); only the terms of service
+               German originals (§ 5 DDG, DSGVO); only the terms of service
                are in English. Say so, rather than leaving an English reader
                wondering why the page switched language. -->
           <p class="impressum__lang-note">{{ $t("impressumLanguageNote") }}</p>
-          <p>Angaben gemäß § 5 TMG</p>
+          <p>Angaben gemäß § 5 DDG</p>
           <p>
-            Sebastian Fellner <br />
-            Stiglmaierplatz 2<br />
-            80333 München <br />
+            WhatsAnalyze GbR<br />
+            c/o Spirit Four<br />
+            Bavariafilmplatz 7, Gebäude 49<br />
+            82031 Grünwald<br />
           </p>
           <p>
-            <strong>Vertreten durch: </strong><br />
-            Sebastian Fellner<br />
+            <strong>Vertreten durch die Gesellschafter:</strong><br />
+            Moritz Wolf, Sebastian Fellner, Paul Kehnel, Adrian Ruef<br />
           </p>
+          <!-- § 5 Abs. 1 Nr. 2 DDG asks for a second fast, direct way to
+               reach us besides e-mail. The site's "Write us" form (the
+               FeedbackDialog behind the floating tab) is that channel, so the
+               imprint opens it directly. -->
           <p>
             <strong>Kontakt:</strong> <br />
             E-Mail:
             <a href="mailto:info@whatsanalyze.com">info@whatsanalyze.com</a
             ><br />
+            Kontaktformular:
+            <button
+              type="button"
+              class="impressum__contact-link"
+              @click="contactDialog = true"
+            >
+              Nachricht schreiben</button
+            ><br />
           </p>
+          <LazyFeedbackDialog
+            v-if="contactDialog"
+            @close="contactDialog = false"
+          />
           <p>
             <strong>Haftungsausschluss: </strong><br /><br /><strong
               >Haftung für Inhalte</strong
@@ -39,8 +56,8 @@
             Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für
             die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können
             wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir
-            gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den
-            allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir
+            gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+            allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir
             als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
             gespeicherte fremde Informationen zu überwachen oder nach Umständen
             zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
@@ -441,7 +458,16 @@
             Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der
             EU-Datenschutzgrundverordnung (DSGVO), ist:
           </p>
-          <p>Sebastian Fellner</p>
+          <p>
+            WhatsAnalyze GbR<br />
+            c/o Spirit Four<br />
+            Bavariafilmplatz 7, Gebäude 49<br />
+            82031 Grünwald<br />
+            Vertreten durch die Gesellschafter: Moritz Wolf, Sebastian Fellner,
+            Paul Kehnel, Adrian Ruef<br />
+            E-Mail:
+            <a href="mailto:info@whatsanalyze.com">info@whatsanalyze.com</a>
+          </p>
           <h2>Ihre Betroffenenrechte</h2>
           <p>
             Unter den angegebenen Kontaktdaten unseres Datenschutzbeauftragten
@@ -1298,6 +1324,9 @@ export default {
   setup() {
     return { localePath: useLocalePath() };
   },
+  data() {
+    return { contactDialog: false };
+  },
 };
 </script>
 
@@ -1345,6 +1374,16 @@ export default {
 
   :deep(a) {
     color: $wa-accent-dark;
+  }
+
+  .impressum__contact-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: $wa-accent-dark;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
 
   .impressum__lang-note {
