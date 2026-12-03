@@ -318,7 +318,11 @@
                 data-pdf-download
                 @click="requestFullDownload"
               >
-                <span v-html="$t('downloadNow')"></span>
+                <span
+                  v-html="
+                    saveReady === 'full' ? $t('pdfSaveOpen') : $t('downloadNow')
+                  "
+                ></span>
               </UiButton>
               <UiButton
                 v-else
@@ -364,7 +368,13 @@
                   :disabled="busy"
                   @click="requestFullDownload"
                 >
-                  <span v-html="$t('downloadNow')"></span>
+                  <span
+                    v-html="
+                      saveReady === 'full'
+                        ? $t('pdfSaveOpen')
+                        : $t('downloadNow')
+                    "
+                  ></span>
                 </UiButton>
 
                 <!-- Payment section if the full PDF is not unlocked yet. The
@@ -462,6 +472,13 @@
             </v-card>
           </v-dialog>
         </div>
+        <p
+          v-if="saveReady === 'full'"
+          class="m-0 mt-2 text-center text-xs text-wa-ink-faint"
+          data-pdf-save-hint
+        >
+          {{ $t("pdfSaveReadyHint") }}
+        </p>
 
         <!-- Printing: the same PDF, to paper. Under the download on every
              page that offers the chat PDF; see utils/pdf/printPdf.ts. -->
@@ -591,8 +608,21 @@
               @click="handleFreePdfClick"
             >
               <IconDownload v-if="job !== 'sample'" />
-              <span v-html="$t('downloadFreePreviewPDF')"></span>
+              <span
+                v-html="
+                  saveReady === 'sample'
+                    ? $t('pdfSaveOpen')
+                    : $t('downloadFreePreviewPDF')
+                "
+              ></span>
             </UiButton>
+            <p
+              v-if="saveReady === 'sample'"
+              class="m-0 mt-2 text-xs text-wa-ink-faint"
+              data-pdf-save-hint
+            >
+              {{ $t("pdfSaveReadyHint") }}
+            </p>
             <p class="pricing-card__price">{{ freePrice }}</p>
           </div>
         </div>
@@ -692,6 +722,7 @@ import { chatFingerprint } from "~/utils/chatFingerprint";
 import { scrollToSettled } from "~/utils/scroll";
 import { renderChatViewPdf, renderCourtPdf } from "~/utils/pdf";
 import {
+  isIOS,
   openPreparedPdf,
   opensPdfInTab,
   printInFrame,
@@ -772,6 +803,9 @@ export default {
       phase: null,
       // Safari and iOS: a PDF made for printing, opened on the next tap
       printReady: false,
+      // iPhone and iPad: the button ("full" or "sample") whose PDF is made
+      // and handed to the share sheet on its next tap
+      saveReady: null,
       // The export outlives a navigation away from the page; don't trigger a
       // download from a component that is already gone.
       isUnmounted: false,
@@ -995,15 +1029,24 @@ export default {
     currentChatFingerprint() {
       this.downloadPurchasedPdf();
     },
-    // Another chat, design or access: a PDF made for printing is stale.
+    // Another chat, design or access: a PDF made for printing or saving is
+    // stale.
     chat() {
       this.releasePrint();
+      this.releaseSave();
     },
     chatView() {
       this.releasePrint();
+      this.releaseSave();
     },
     hasFullAccess() {
       this.releasePrint();
+      this.releaseSave();
+    },
+    // New voice transcripts: a PDF made before them would leave them out.
+    voiceTranscribedCount() {
+      this.releasePrint();
+      this.releaseSave();
     },
     // The subscription is checked after the page is up, and may come later.
     isValidSubscription() {
@@ -1020,6 +1063,7 @@ export default {
     if (this.voiceRun) stopTranscribing();
     this.warmObserver?.disconnect();
     this.releasePrint();
+    this.releaseSave();
   },
   methods: {
     /**
@@ -1104,7 +1148,11 @@ export default {
         this.purchaseDelivery = null;
         return;
       }
-      this.purchaseDelivery = { stage: delivered ? "ready" : "failed" };
+      this.purchaseDelivery = {
+        stage: delivered ? "ready" : "failed",
+        // iPhone and iPad: made, but saved only by a tap of their own
+        tapToSave: delivered && this.saveReady === "full",
+      };
     },
     /**
      * Back subscribed, they get this chat's PDF made for them, whichever way
@@ -1154,8 +1202,10 @@ export default {
       analyticsEcommerce.viewItem(source, ITEM_PRO_SUBSCRIPTION);
     },
     handleFreePdfClick() {
+      // a second tap on iPhone hands over the PDF, it starts no new one
+      const handOver = this.saveReady === "sample";
       this.downloadSample();
-      analyticsChat.download("pdf_sample");
+      if (!handOver) analyticsChat.download("pdf_sample");
     },
     /**
      * The full PDF, from its buttons: a chat with voice messages that have
@@ -1270,7 +1320,7 @@ export default {
     },
     /** Resolves to whether the PDF was made and handed to the browser. */
     downloadFull() {
-      analyticsChat.download(this.fullFileType);
+      if (this.saveReady !== "full") analyticsChat.download(this.fullFileType);
       this.showDownloadPopup = false;
       return this.download(false);
     },
@@ -1370,12 +1420,34 @@ export default {
         this.progress = 0;
       }
     },
-    async download(isSample = false) {
+    /**
+     * Makes the PDF and saves it. `button` is the one tapped, "full" or
+     * "sample" (which gives the whole chat too with ?free).
+     *
+     * On iPhone and iPad a downloaded PDF is not saved: Safari shows it in
+     * its viewer, in place of the page. The share sheet has "Save to Files",
+     * but opens only from a fresh tap, and the one that started the PDF is
+     * used up by the time it is made. So there the first tap makes it and
+     * the next one hands it over, as printing does (utils/pdf/printPdf.ts).
+     */
+    async download(isSample = false, button = isSample ? "sample" : "full") {
+      if (this.saveReady === button && this.saveBlob) {
+        // Straight from the tap: anything awaited first loses it.
+        await openPreparedPdf(this.saveBlob, this.saveUrl, this.fileName);
+        return true;
+      }
       if (this.isLoading) return false;
       this.pdfFileType = isSample ? "pdf_sample" : this.fullFileType;
-      const blob = await this.buildPdf(isSample, isSample ? "sample" : "full");
+      const blob = await this.buildPdf(isSample, button);
       if (!blob) return false;
-      FileSaver.saveAs(blob, this.fileName);
+      if (isIOS()) {
+        this.releaseSave();
+        this.saveBlob = blob;
+        this.saveUrl = URL.createObjectURL(blob);
+        this.saveReady = button;
+      } else {
+        FileSaver.saveAs(blob, this.fileName);
+      }
       // file_download fires when the build starts; this proves it finished
       analyticsChat.pdfGenerated(
         this.pdfFileType,
@@ -1422,6 +1494,13 @@ export default {
       this.printUrl = null;
       this.printBlob = null;
       this.printReady = false;
+    },
+    /** A PDF made for saving earlier, no longer what would be saved. */
+    releaseSave() {
+      if (this.saveUrl) URL.revokeObjectURL(this.saveUrl);
+      this.saveUrl = null;
+      this.saveBlob = null;
+      this.saveReady = null;
     },
     /**
      * The analyzer's PDF: the WhatsApp to PDF tool's document in its default
@@ -1496,7 +1575,7 @@ export default {
     },
     downloadSample() {
       const query = (this.$route && this.$route.query) || {};
-      this.download(!("free" in query));
+      this.download(!("free" in query), "sample");
     },
     pdfErrorHandler(error) {
       console.error("PDF generation failed", error);

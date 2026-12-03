@@ -248,11 +248,8 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     await analyzeChat(page);
 
-    // The top button next to "Download Results" scrolls down to the AI card
-    const topAiButton = page.getByRole("button", { name: "Ask AI" });
-    await expect(topAiButton).toBeVisible();
-    await topAiButton.click();
-    await expect(page.locator("#ask-ai")).toBeInViewport();
+    // The AI card sits right under the results title
+    await expect(page.locator("#ask-ai")).toBeVisible();
 
     await page
       .getByRole("link", { name: "Who puts more effort into this chat?" })
@@ -260,6 +257,31 @@ test.describe("the analyzer", () => {
 
     await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     // The chat is already there and the question already picked.
+    await expect(page.locator("#ai-choose")).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: "Who puts more effort into this chat?",
+      }),
+    ).toHaveClass(/chip--on/);
+  });
+
+  test("opens a lens on the results and asks the AI from it", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+
+    const lens = page.getByRole("button", { name: "Always texting first?" });
+    await lens.click();
+    await expect(lens).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#lens-texting_first")).toContainText(
+      "conversations",
+    );
+
+    await page
+      .getByRole("link", { name: "Ask who puts in more effort" })
+      .click();
+    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expect(
       page.getByRole("button", {
@@ -637,6 +659,27 @@ test.describe("wrapped", () => {
     await expect(
       page.getByText("Your Chat, Told Like a Story", { exact: false }),
     ).toBeVisible();
+    // The search term is the heading, and the FAQ answers what people ask.
+    await expect(page.locator("h1")).toHaveText(/^WhatsApp Wrapped 20\d\d$/);
+    await expect(
+      page.getByRole("heading", { name: "Is WhatsApp Wrapped free?" }),
+    ).toBeVisible();
+  });
+
+  test("titles the Portuguese page for Brazil's search", async ({ page }) => {
+    await page.goto("/pt/wrapped/");
+    await expect(page).toHaveTitle(/^Retrospectiva do WhatsApp 20\d\d/);
+    await expect(page.locator("h1")).toHaveText(
+      /^Retrospectiva do WhatsApp 20\d\d$/,
+    );
+  });
+
+  test("the home page links to Wrapped for the season", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("home-wrapped")).toHaveAttribute(
+      "href",
+      /\/wrapped\/?$/,
+    );
   });
 
   test("renders the story carousel on /wrapped/results", async ({ page }) => {
@@ -658,6 +701,12 @@ test.describe("wrapped", () => {
       const box = await story.boundingBox();
       await page.mouse.click(box.x + box.width - 10, box.y + box.height / 2);
     }
+
+    // The way on to Pro: the AI page, asked about this chat's year.
+    await expect(page.getByTestId("ai-year")).toHaveAttribute(
+      "href",
+      /\/tools\/ai-chat-analyzer\/?\?ask=year&source=wrapped$/,
+    );
 
     // Near the left edge, where a "previous slide" overlay used to sit. A
     // locator click, which waits for the button to finish sliding in: the

@@ -86,6 +86,25 @@
         <LazyChartsExampleGraphs class="home-preview" />
       </LandingSection>
 
+      <!-- Wrapped season (WRAPPED_HOME_PROMO in config/wrapped.js) -->
+      <LandingSection
+        v-if="wrappedPromo"
+        theme="dark"
+        :eyebrow="$t('wrappedPromo.eyebrow')"
+        :title="$t('wrappedPromo.title', { year: wrappedYear })"
+        :text="$t('wrappedPromo.text')"
+      >
+        <p class="home-wrapped__action">
+          <LandingButton
+            :to="localePath('/wrapped')"
+            data-testid="home-wrapped"
+            @click="trackWrappedPromo"
+          >
+            {{ $t("wrappedPromo.cta", { year: wrappedYear }) }}
+          </LandingButton>
+        </p>
+      </LandingSection>
+
       <!--      PDF -->
       <LandingSection
         theme="white"
@@ -159,7 +178,11 @@
 import { markRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
-import { analyticsChat, trackEvent } from "~/composables/useAnalytics";
+import {
+  analyticsChat,
+  analyticsTools,
+  trackEvent,
+} from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { storeToRefs } from "pinia";
 import {
@@ -173,6 +196,8 @@ import { useLibrary } from "~/composables/useLibrary";
 import { parseChatFile } from "~/composables/useChatTool";
 import { loadUpload } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
+import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
+import { getTargetYear } from "~/utils/wrapped/dateUtils";
 
 export default {
   components: { OneTimePurchaseReturn },
@@ -194,6 +219,9 @@ export default {
       locale,
       localePath,
       allTools,
+      wrappedPromo: WRAPPED_HOME_PROMO,
+      wrappedYear: getTargetYear(),
+      trackWrappedPromo: () => analyticsTools.ctaClick("home", "wrapped"),
       library: useLibrary(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
         .isSubscriptionValid,
@@ -514,18 +542,9 @@ export default {
   margin-top: clamp(2.2rem, 5vw, 3.6rem);
 }
 
-.home-wrapped {
-  margin-top: clamp(2.2rem, 5vw, 3.6rem);
-  padding: clamp(2rem, 5vw, 3rem) 1.5rem;
-  border-radius: $wa-radius-xl;
-  background: linear-gradient(135deg, #4527a0 0%, #1f7a6b 100%);
-  color: $wa-ink-invert;
-}
-
-.home-wrapped__tagline {
-  margin-bottom: 1.6rem;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  font-weight: 600;
+.home-wrapped__action {
+  margin-top: 2rem;
+  text-align: center;
 }
 
 .home-pdf__image {

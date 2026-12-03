@@ -3,13 +3,13 @@ export const messages = {
     // The document title is the one piece of every page that was never
     // localised: /de/ and /fr/ shipped English titles into Google's index.
     seo: {
-      homeTitle: "WhatsAnalyze - The WhatsApp Chat Analyzer",
+      homeTitle: "WhatsApp Chat Analyzer with AI – Free Stats – WhatsAnalyze",
       homeDescription:
-        "Most Popular WhatsApp Analyzer. Reveal chat statistics and export your chat as a PDF without uploading your data.",
+        "Free WhatsApp chat statistics, made in your browser: who writes most, when you talk, your words and emojis. Then ask the AI about it or save it as a PDF.",
       exportGuideTitle:
-        "How to Export a WhatsApp Chat: iPhone, Android, Web & PDF",
+        "How to Export a WhatsApp Chat on iPhone or Android – Step by Step",
       exportGuideDescription:
-        "Step by step: export any WhatsApp chat or group on iPhone, Android, WhatsApp Web, Windows or Mac, with or without media. Then turn it into a PDF or stats.",
+        "Export any WhatsApp chat or group in a few taps on iPhone, Android, WhatsApp Web, Windows or Mac, with or without media. Then see its stats or make a PDF.",
       pdfGuideTitle: "Export WhatsApp Chat to PDF – with Photos, Free Preview",
       pdfGuideDescription:
         "Turn an exported WhatsApp chat into a PDF with every message, the photos and chat statistics. Made in your browser, nothing uploaded. Free preview.",
@@ -905,6 +905,9 @@ export const messages = {
       "Your payment went through, but the PDF could not be created",
     purchaseFailedHint: "Tap “Download now” to try again.",
     pdfPrintReadyHint: "Your PDF is ready: tap again to print or share it.",
+    pdfSaveOpen: "Save PDF",
+    pdfSaveReadyHint: "Your PDF is ready: tap again, then “Save to Files”.",
+    purchaseReadyTapHint: "Tap “Save PDF”, then “Save to Files”.",
     pdfAssembling:
       "Putting the pages together… this can take a few seconds for a long chat.",
     waitingForPDF:
@@ -1231,7 +1234,11 @@ export const messages = {
     askAiCard: {
       title: "Ask AI about this chat",
       text: "Go beyond the numbers: let AI read this chat and answer your question. It's anonymized on your device first, with no new upload.",
-      button: "Ask AI",
+    },
+    // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+    resultsLenses: {
+      title: "Look closer",
+      text: "Answered from when each message was sent, counted on your device.",
     },
     toolsAi: {
       // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
@@ -1315,9 +1322,9 @@ export const messages = {
       dataContinue: "Download anyway",
       dataCancel: "Wait for Wi-Fi",
       seoTitle:
-        "Private AI WhatsApp Chat Analyzer – Free, On Your Device – WhatsAnalyze",
+        "AI WhatsApp Chat Analyzer – Relationship Reading, Free Preview",
       seoDescription:
-        "Private AI chat analysis that never leaves your device: a free AI runs in your browser and reads your WhatsApp chat — personalities, relationship dynamics, recurring topics, best moments. No upload, no account. Cloud AI with anonymized excerpts for deeper insights.",
+        "Let AI read your WhatsApp chat: are they into you, who puts in more effort, what keeps coming up? Anonymized on your device first. Free preview.",
       ogTitle: "AI WhatsApp Chat Analyzer",
       ogDescription:
         "Let AI read your WhatsApp chat and tell you who is who, how you interact and what you talk about — privately on your device or in the cloud.",
@@ -2334,9 +2341,10 @@ export const messages = {
     // The document title is the one piece of every page that was never
     // localised: /de/ and /fr/ shipped English titles into Google's index.
     seo: {
-      homeTitle: "WhatsAnalyze - Die WhatsApp-Chat-Analyse",
+      homeTitle:
+        "WhatsApp Chat Analyse mit KI – Statistik gratis – WhatsAnalyze",
       homeDescription:
-        "Die beliebteste WhatsApp-Analyse. Entdecke deine Chat-Statistiken und exportiere deinen Chat als PDF, ohne deine Daten hochzuladen.",
+        "Kostenlose WhatsApp-Statistik direkt im Browser: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Dann die KI fragen oder als PDF speichern.",
       exportGuideTitle:
         "WhatsApp-Chat exportieren: iPhone, Android, PC, Web & PDF",
       exportGuideDescription:
@@ -3252,6 +3260,11 @@ export const messages = {
       "Tippe auf „Jetzt herunterladen“, um es erneut zu versuchen.",
     pdfPrintReadyHint:
       "Dein PDF ist fertig: tippe noch einmal, um es zu drucken oder zu teilen.",
+    pdfSaveOpen: "PDF speichern",
+    pdfSaveReadyHint:
+      "Dein PDF ist fertig: tippe noch einmal, dann auf „In Dateien sichern“.",
+    purchaseReadyTapHint:
+      "Tippe auf „PDF speichern“, dann auf „In Dateien sichern“.",
     pdfAssembling:
       "Die Seiten werden zusammengesetzt … bei einem langen Chat kann das ein paar Sekunden dauern.",
     waitingForPDF:
@@ -3553,7 +3566,11 @@ export const messages = {
     askAiCard: {
       title: "Frag die KI zu diesem Chat",
       text: "Mehr als Zahlen: Lass die KI diesen Chat lesen und deine Frage beantworten. Er wird vorher auf deinem Gerät anonymisiert, ohne neuen Upload.",
-      button: "Frag die KI",
+    },
+    // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+    resultsLenses: {
+      title: "Genauer hinsehen",
+      text: "Beantwortet aus den Sendezeiten der Nachrichten, gezählt auf deinem Gerät.",
     },
     toolsAi: {
       // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
@@ -3638,10 +3655,9 @@ export const messages = {
         "Wir können nicht erkennen, ob du im WLAN bist. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – über mobile Daten kann das dein Datenvolumen aufbrauchen oder extra kosten.",
       dataContinue: "Trotzdem laden",
       dataCancel: "Auf WLAN warten",
-      seoTitle:
-        "Private KI WhatsApp Chat Analyse – Kostenlos auf deinem Gerät – WhatsAnalyze",
+      seoTitle: "KI WhatsApp Chat Analyse – Beziehung verstehen, gratis testen",
       seoDescription:
-        "Private KI-Chat-Analyse, die dein Gerät nie verlässt: Eine kostenlose KI läuft in deinem Browser und liest deinen WhatsApp-Chat – Persönlichkeiten, Beziehungsdynamik, wiederkehrende Themen, beste Momente. Kein Upload, kein Konto. Cloud-KI mit anonymisierten Auszügen für tiefere Einblicke.",
+        "Lass die KI euren WhatsApp-Chat lesen: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
       ogTitle: "KI WhatsApp Chat Analyse",
       ogDescription:
         "Lass die KI deinen WhatsApp-Chat lesen und dir sagen, wer wer ist, wie ihr miteinander umgeht und worüber ihr redet – privat auf deinem Gerät oder in der Cloud.",
@@ -5576,6 +5592,10 @@ export const messages = {
     purchaseFailedHint: "Pulsa «Descargar ahora» para intentarlo de nuevo.",
     pdfPrintReadyHint:
       "Tu PDF está listo: toca de nuevo para imprimirlo o compartirlo.",
+    pdfSaveOpen: "Guardar PDF",
+    pdfSaveReadyHint:
+      "Tu PDF está listo: toca de nuevo y luego «Guardar en Archivos».",
+    purchaseReadyTapHint: "Pulsa «Guardar PDF» y luego «Guardar en Archivos».",
     pdfAssembling:
       "Juntando las páginas… en un chat largo puede tardar unos segundos.",
     waitingForPDF:
@@ -5875,7 +5895,11 @@ export const messages = {
     askAiCard: {
       title: "Pregúntale a la IA sobre este chat",
       text: "Más allá de los números: deja que la IA lea este chat y responda tu pregunta. Primero se anonimiza en tu dispositivo, sin volver a subirlo.",
-      button: "Preguntar a la IA",
+    },
+    // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+    resultsLenses: {
+      title: "Míralo más de cerca",
+      text: "Respondido a partir de la hora de cada mensaje, contado en tu dispositivo.",
     },
     toolsAi: {
       // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
@@ -5962,10 +5986,9 @@ export const messages = {
         "No podemos saber si estás conectado a una red wifi. La IA en tu dispositivo necesita una descarga única de unos {gb} GB; con datos móviles puede agotar tu tarifa o costarte dinero.",
       dataContinue: "Descargar de todos modos",
       dataCancel: "Esperar a tener wifi",
-      seoTitle:
-        "Analizador de chats de WhatsApp con IA privada – Gratis en tu dispositivo – WhatsAnalyze",
+      seoTitle: "Analizador de WhatsApp con IA – Tu relación, prueba gratis",
       seoDescription:
-        "Análisis de chats con IA privada que nunca sale de tu dispositivo: una IA gratis funciona en tu navegador y lee tu chat de WhatsApp (personalidades, dinámica de la relación, temas recurrentes, mejores momentos). Sin subir nada, sin cuenta. IA en la nube con extractos anonimizados para ir más a fondo.",
+        "Deja que la IA lea tu chat de WhatsApp: ¿le gustas?, ¿quién se esfuerza más?, ¿qué se repite? Primero se anonimiza en tu dispositivo. Prueba gratis.",
       ogTitle: "Analizador de chats de WhatsApp con IA",
       ogDescription:
         "Deja que la IA lea tu chat de WhatsApp y te diga quién es quién, cómo os relacionáis y de qué habláis — en privado en tu dispositivo o en la nube.",
@@ -7638,6 +7661,11 @@ export const messages = {
     purchaseFailedHint: "Toque em “Baixar agora” para tentar de novo.",
     pdfPrintReadyHint:
       "O teu PDF está pronto: toca outra vez para o imprimir ou partilhar.",
+    pdfSaveOpen: "Salvar PDF",
+    pdfSaveReadyHint:
+      "Seu PDF está pronto: toque de novo e depois em “Salvar em Arquivos”.",
+    purchaseReadyTapHint:
+      "Toque em “Salvar PDF” e depois em “Salvar em Arquivos”.",
     pdfAssembling:
       "A juntar as páginas… numa conversa longa pode demorar alguns segundos.",
     waitingForPDF:
@@ -7939,7 +7967,11 @@ export const messages = {
     askAiCard: {
       title: "Pergunte à IA sobre esta conversa",
       text: "Para além dos números: deixe a IA ler esta conversa e responder à sua pergunta. Primeiro é anonimizada no seu dispositivo, sem novo envio.",
-      button: "Perguntar à IA",
+    },
+    // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+    resultsLenses: {
+      title: "Olhe mais de perto",
+      text: "Respondido a partir da hora de cada mensagem, contado no seu dispositivo.",
     },
     toolsAi: {
       // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
@@ -8024,10 +8056,9 @@ export const messages = {
         "Não conseguimos saber se está ligado a uma rede Wi-Fi. A IA no dispositivo precisa de uma transferência única de cerca de {gb} GB; com dados móveis pode esgotar o seu plano ou ter custos extra.",
       dataContinue: "Transferir na mesma",
       dataCancel: "Esperar pelo Wi-Fi",
-      seoTitle:
-        "Analisador de conversas do WhatsApp com IA privada – Grátis no seu dispositivo – WhatsAnalyze",
+      seoTitle: "Analisador de WhatsApp com IA – A sua relação, teste grátis",
       seoDescription:
-        "Análise de conversas com IA privada que nunca sai do seu dispositivo: uma IA grátis corre no seu navegador e lê a sua conversa do WhatsApp (personalidades, dinâmica da relação, temas recorrentes, melhores momentos). Sem envio, sem conta. IA na nuvem com excertos anonimizados para ir mais fundo.",
+        "Deixe a IA ler a sua conversa do WhatsApp: a outra pessoa gosta de si, quem se esforça mais, o que se repete? Primeiro é anonimizada no seu dispositivo. Teste grátis.",
       ogTitle: "Analisador de conversas do WhatsApp com IA",
       ogDescription:
         "Deixe a IA ler a sua conversa do WhatsApp e dizer-lhe quem é quem, como interagem e sobre o que falam — em privado no seu dispositivo ou na nuvem.",
@@ -9968,6 +9999,11 @@ export const messages = {
     purchaseFailedHint: "Appuie sur « Télécharger maintenant » pour réessayer.",
     pdfPrintReadyHint:
       "Votre PDF est prêt : touchez à nouveau pour l'imprimer ou le partager.",
+    pdfSaveOpen: "Enregistrer le PDF",
+    pdfSaveReadyHint:
+      "Ton PDF est prêt : touche à nouveau, puis « Enregistrer dans Fichiers ».",
+    purchaseReadyTapHint:
+      "Touche « Enregistrer le PDF », puis « Enregistrer dans Fichiers ».",
     pdfAssembling:
       "Assemblage des pages… pour une longue discussion, cela peut prendre quelques secondes.",
     waitingForPDF:
@@ -10269,7 +10305,11 @@ export const messages = {
     askAiCard: {
       title: "Interrogez l'IA sur cette conversation",
       text: "Au-delà des chiffres : laissez l'IA lire cette conversation et répondre à votre question. Elle est d'abord anonymisée sur votre appareil, sans nouvel envoi.",
-      button: "Demander à l'IA",
+    },
+    // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+    resultsLenses: {
+      title: "Regardez de plus près",
+      text: "Calculé à partir de l'heure d'envoi de chaque message, sur votre appareil.",
     },
     toolsAi: {
       // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
@@ -10357,10 +10397,9 @@ export const messages = {
         "Nous ne pouvons pas savoir si vous êtes en Wi-Fi. L'IA sur l'appareil nécessite un téléchargement unique d'environ {gb} Go ; en données mobiles, cela peut épuiser votre forfait ou entraîner des frais.",
       dataContinue: "Télécharger quand même",
       dataCancel: "Attendre le Wi-Fi",
-      seoTitle:
-        "Analyse de conversation WhatsApp par IA privée – Gratuite sur votre appareil – WhatsAnalyze",
+      seoTitle: "Analyse WhatsApp par IA – Votre relation, essai gratuit",
       seoDescription:
-        "Analyse de conversation par IA privée qui ne quitte jamais votre appareil : une IA gratuite tourne dans votre navigateur et lit votre conversation WhatsApp (personnalités, dynamique de la relation, sujets récurrents, meilleurs moments). Aucun envoi, aucun compte. IA cloud avec extraits anonymisés pour aller plus loin.",
+        "Laissez l'IA lire votre conversation WhatsApp : lui plaisez-vous, qui fait le plus d'efforts, qu'est-ce qui revient ? Anonymisée sur votre appareil. Essai gratuit.",
       ogTitle: "Analyse de conversation WhatsApp par IA",
       ogDescription:
         "Laissez l'IA lire votre conversation WhatsApp et vous dire qui est qui, comment vous échangez et de quoi vous parlez — en privé sur votre appareil ou dans le cloud.",
@@ -12299,6 +12338,10 @@ export const messages = {
     purchaseFailedHint: "Tocca «Scarica ora» per riprovare.",
     pdfPrintReadyHint:
       "Il tuo PDF è pronto: tocca di nuovo per stamparlo o condividerlo.",
+    pdfSaveOpen: "Salva il PDF",
+    pdfSaveReadyHint:
+      "Il tuo PDF è pronto: tocca di nuovo, poi «Salva su File».",
+    purchaseReadyTapHint: "Tocca «Salva il PDF», poi «Salva su File».",
     pdfAssembling:
       "Unione delle pagine… per una chat lunga può richiedere qualche secondo.",
     waitingForPDF:
@@ -12599,7 +12642,11 @@ export const messages = {
     askAiCard: {
       title: "Chiedi all'IA di questa chat",
       text: "Oltre i numeri: lascia che l'IA legga questa chat e risponda alla tua domanda. Prima viene anonimizzata sul tuo dispositivo, senza un nuovo caricamento.",
-      button: "Chiedi all'IA",
+    },
+    // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+    resultsLenses: {
+      title: "Guarda più da vicino",
+      text: "Calcolato dall'ora di invio di ogni messaggio, sul tuo dispositivo.",
     },
     toolsAi: {
       // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
@@ -12686,10 +12733,9 @@ export const messages = {
         "Non possiamo sapere se sei connesso al Wi-Fi. L'IA sul dispositivo richiede un download una tantum di circa {gb} GB: con i dati mobili può esaurire il tuo piano o costare extra.",
       dataContinue: "Scarica comunque",
       dataCancel: "Aspetta il Wi-Fi",
-      seoTitle:
-        "Analisi chat WhatsApp con IA privata – Gratis sul tuo dispositivo – WhatsAnalyze",
+      seoTitle: "Analisi chat WhatsApp con IA – La tua relazione, prova gratis",
       seoDescription:
-        "Analisi chat con IA privata che non lascia mai il tuo dispositivo: un'IA gratuita gira nel browser e legge la tua chat WhatsApp (personalità, dinamiche della relazione, argomenti ricorrenti, momenti migliori). Nessun caricamento, nessun account. IA nel cloud con estratti anonimizzati per andare più a fondo.",
+        "Lascia che l'IA legga la tua chat WhatsApp: gli piaci, chi si impegna di più, cosa si ripete? Prima viene anonimizzata sul tuo dispositivo. Prova gratis.",
       ogTitle: "Analisi chat WhatsApp con IA",
       ogDescription:
         "Lascia che l'IA legga la tua chat WhatsApp e ti dica chi è chi, come interagite e di cosa parlate — in privato sul tuo dispositivo o nel cloud.",

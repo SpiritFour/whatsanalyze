@@ -1,5 +1,9 @@
 <template>
-  <section class="wa-scope grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- Kept as one block when the summary image is re-packed on a phone. -->
+  <section
+    class="wa-scope grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+    data-summary-keep-together
+  >
     <div
       v-for="stat in stats"
       :key="stat.label"

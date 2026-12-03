@@ -104,6 +104,11 @@ export interface PurchaseDelivery {
   status?: string;
   /** Percent of the pages laid out, 0 while that has not started. */
   progress?: number;
+  /**
+   * Ready, but not saved yet: on iPhone and iPad the PDF goes to the share
+   * sheet on a tap of "Save PDF" (PdfDownloadPopup's `download`).
+   */
+  tapToSave?: boolean;
 }
 
 /**

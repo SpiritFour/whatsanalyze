@@ -144,6 +144,7 @@ import {
   safeCanvasScale,
   saveImage,
 } from "~/utils/image/encodePng";
+import { composeSummary, measureSummary } from "~/utils/summaryLayout";
 
 export default {
   name: "DownloadPopup",
@@ -221,16 +222,22 @@ export default {
           const height =
             target.clientHeight + additionalHeight + negativeHeight;
 
+          // On a phone the cards are one long column; they are re-packed
+          // into columns afterwards so the image is not a thin strip.
+          const repack = window.matchMedia("(max-width: 767px)").matches;
+          const scale = safeCanvasScale(
+            target.clientWidth,
+            height,
+            Math.min(window.devicePixelRatio || 1, 2),
+          );
+          let summary = null;
+
           const renderedCanvas = await html2canvas(target, {
             scrollX: 0,
             scrollY: -window.scrollY,
             height,
             // Under iOS's canvas size limit, past which the image is blank.
-            scale: safeCanvasScale(
-              target.clientWidth,
-              height,
-              Math.min(window.devicePixelRatio || 1, 2),
-            ),
+            scale,
             logging: false,
             useCORS: true,
             backgroundColor: "#ffffff",
@@ -245,16 +252,34 @@ export default {
                 ".only-visible-to-html2canvas",
               );
               nonVisibleStuff.forEach((y) => (y.style.display = "block"));
+              if (repack) {
+                summary = measureSummary(
+                  clonedDoc.querySelector("#download-graphs"),
+                );
+              }
               return clonedDoc;
             },
           });
 
           if (this._unmounted) return;
 
-          // PNG encoding happens in a Web Worker (utils/image/encodePng).
-          const blob = await canvasToPngBlob(renderedCanvas);
+          let image = renderedCanvas;
+          if (summary) {
+            try {
+              image = composeSummary(renderedCanvas, summary, scale);
+            } catch (err) {
+              // The straight capture is still a usable picture.
+              console.error("Could not re-pack the summary image", err);
+            }
+          }
           // Let go of the canvas memory now; iOS counts it against the page.
-          renderedCanvas.width = renderedCanvas.height = 0;
+          if (image !== renderedCanvas) {
+            renderedCanvas.width = renderedCanvas.height = 0;
+          }
+
+          // PNG encoding happens in a Web Worker (utils/image/encodePng).
+          const blob = await canvasToPngBlob(image);
+          image.width = image.height = 0;
           if (this._unmounted) return;
 
           this.imageBlob = blob;
