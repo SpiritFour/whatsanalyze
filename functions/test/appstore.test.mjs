@@ -24,9 +24,16 @@ const DAY = 24 * 60 * 60 * 1000;
 let chain;
 before(() => {
   const dir = mkdtempSync(join(tmpdir(), "wa-appstore-"));
-  execFileSync("sh", [new URL("./fixtures/appstore/make-chain.sh", import.meta.url).pathname, dir], {
-    stdio: "ignore",
-  });
+  execFileSync(
+    "sh",
+    [
+      new URL("./fixtures/appstore/make-chain.sh", import.meta.url).pathname,
+      dir,
+    ],
+    {
+      stdio: "ignore",
+    },
+  );
   const read = (name) => readFileSync(join(dir, name));
   chain = {
     root: read("root.pem"),
@@ -38,7 +45,8 @@ before(() => {
   };
 });
 
-const b64url = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+const b64url = (value) =>
+  Buffer.from(JSON.stringify(value)).toString("base64url");
 
 /** A StoreKit-style signed transaction, signed with the test leaf. */
 function signedTransaction(overrides = {}, { x5c = chain.x5c } = {}) {
@@ -84,8 +92,14 @@ test("the bundled root is Apple Root CA - G3, by its published fingerprint", () 
 });
 
 test("an active monthly or yearly Pro transaction counts as Pro", async () => {
-  for (const productId of ["com.whatsanalyze.pro.month", "com.whatsanalyze.pro.yearly"]) {
-    const check = await checkProTransaction(signedTransaction({ productId }), config());
+  for (const productId of [
+    "com.whatsanalyze.pro.month",
+    "com.whatsanalyze.pro.yearly",
+  ]) {
+    const check = await checkProTransaction(
+      signedTransaction({ productId }),
+      config(),
+    );
     assert.equal(check.ok, true, JSON.stringify(check));
     assert.equal(check.pro.originalTransactionId, "2000000111");
     assert.equal(check.pro.productId, productId);
@@ -116,18 +130,28 @@ test("a payload changed after signing is refused", async () => {
     productId: "com.whatsanalyze.pro.yearly",
     expiresDate: Date.now() + 365 * DAY,
   });
-  const check = await checkProTransaction(`${head}.${forged}.${signature}`, config());
+  const check = await checkProTransaction(
+    `${head}.${forged}.${signature}`,
+    config(),
+  );
   assert.deepEqual(check, { ok: false, reason: "unverified" });
 });
 
 test("another app's transaction is refused", async () => {
-  const check = await checkProTransaction(signedTransaction({ bundleId: "com.example.other" }), config());
+  const check = await checkProTransaction(
+    signedTransaction({ bundleId: "com.example.other" }),
+    config(),
+  );
   assert.deepEqual(check, { ok: false, reason: "wrong_app" });
 });
 
 test("a chat PDF purchase is not Pro", async () => {
   const check = await checkProTransaction(
-    signedTransaction({ productId: "com.whatsanalyze.pdf.chat", type: "Consumable", expiresDate: undefined }),
+    signedTransaction({
+      productId: "com.whatsanalyze.pdf.chat",
+      type: "Consumable",
+      expiresDate: undefined,
+    }),
     config(),
   );
   assert.deepEqual(check, { ok: false, reason: "not_pro" });
@@ -135,32 +159,63 @@ test("a chat PDF purchase is not Pro", async () => {
 
 test("an expired or refunded subscription is not Pro", async () => {
   assert.deepEqual(
-    await checkProTransaction(signedTransaction({ expiresDate: Date.now() - 1000 }), config()),
+    await checkProTransaction(
+      signedTransaction({ expiresDate: Date.now() - 1000 }),
+      config(),
+    ),
     { ok: false, reason: "expired" },
   );
   assert.deepEqual(
-    await checkProTransaction(signedTransaction({ revocationDate: Date.now() - 1000, revocationReason: 0 }), config()),
+    await checkProTransaction(
+      signedTransaction({
+        revocationDate: Date.now() - 1000,
+        revocationReason: 0,
+      }),
+      config(),
+    ),
     { ok: false, reason: "revoked" },
   );
 });
 
 test("environments: sandbox on request, Xcode only where allowed, production needs the app's Apple ID", async () => {
-  assert.deepEqual(await checkProTransaction(signedTransaction(), config({ allowSandbox: false })), {
+  assert.deepEqual(
+    await checkProTransaction(
+      signedTransaction(),
+      config({ allowSandbox: false }),
+    ),
+    {
+      ok: false,
+      reason: "environment",
+    },
+  );
+  // Xcode's StoreKit testing isn't signed by Apple: refused unless allowed.
+  const xcode = signedTransaction({ environment: "Xcode" }, { x5c: [] });
+  assert.deepEqual(await checkProTransaction(xcode, config()), {
     ok: false,
     reason: "environment",
   });
-  // Xcode's StoreKit testing isn't signed by Apple: refused unless allowed.
-  const xcode = signedTransaction({ environment: "Xcode" }, { x5c: [] });
-  assert.deepEqual(await checkProTransaction(xcode, config()), { ok: false, reason: "environment" });
-  assert.equal((await checkProTransaction(xcode, config({ allowXcode: true }))).ok, true);
-  // Production without APPSTORE_APP_APPLE_ID can't be verified.
-  assert.deepEqual(await checkProTransaction(signedTransaction({ environment: "Production" }), config()), {
-    ok: false,
-    reason: "not_configured",
-  });
   assert.equal(
-    (await checkProTransaction(signedTransaction({ environment: "Production" }), config({ appAppleId: 1234567890 })))
-      .ok,
+    (await checkProTransaction(xcode, config({ allowXcode: true }))).ok,
+    true,
+  );
+  // Production without APPSTORE_APP_APPLE_ID can't be verified.
+  assert.deepEqual(
+    await checkProTransaction(
+      signedTransaction({ environment: "Production" }),
+      config(),
+    ),
+    {
+      ok: false,
+      reason: "not_configured",
+    },
+  );
+  assert.equal(
+    (
+      await checkProTransaction(
+        signedTransaction({ environment: "Production" }),
+        config({ appAppleId: 1234567890 }),
+      )
+    ).ok,
     true,
   );
 });
@@ -176,18 +231,30 @@ test("garbage is malformed, never a crash", async () => {
 test("proFromTransaction wants ids and an expiry", () => {
   const now = new Date();
   assert.deepEqual(
-    proFromTransaction({ productId: "com.whatsanalyze.pro.month", expiresDate: now.getTime() + DAY }, now),
+    proFromTransaction(
+      {
+        productId: "com.whatsanalyze.pro.month",
+        expiresDate: now.getTime() + DAY,
+      },
+      now,
+    ),
     { ok: false, reason: "malformed" },
   );
 });
 
 test("the Server API's status: active and grace period are Pro, the rest isn't", () => {
   const response = (status) => ({
-    data: [{ subscriptionGroupIdentifier: "21000001", lastTransactions: [{ originalTransactionId: "1", status }] }],
+    data: [
+      {
+        subscriptionGroupIdentifier: "21000001",
+        lastTransactions: [{ originalTransactionId: "1", status }],
+      },
+    ],
   });
   assert.equal(activeInStatuses(response(1), "1"), true);
   assert.equal(activeInStatuses(response(4), "1"), true);
-  for (const status of [2, 3, 5]) assert.equal(activeInStatuses(response(status), "1"), false);
+  for (const status of [2, 3, 5])
+    assert.equal(activeInStatuses(response(status), "1"), false);
   assert.equal(activeInStatuses(response(1), "2"), null);
   assert.equal(activeInStatuses({}, "1"), null);
 });

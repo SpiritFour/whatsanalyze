@@ -55,7 +55,9 @@ function key(secret: string, purpose: string): Buffer {
   if (!secret || secret.length < 32) {
     throw new Error("APP_ENTITLEMENT_SECRET must be at least 32 characters");
   }
-  return createHmac("sha256", secret).update(`whatsanalyze:${purpose}`).digest();
+  return createHmac("sha256", secret)
+    .update(`whatsanalyze:${purpose}`)
+    .digest();
 }
 
 export const normalizeEmail = (email: string): string =>
@@ -174,4 +176,3 @@ export const opaqueId = (secret: string, ...parts: string[]): string =>
 
 /** A code typed with spaces or a dash ("123 456") still counts. */
 export const cleanCode = (code: string): string => code.replace(/[\s-]/g, "");
-

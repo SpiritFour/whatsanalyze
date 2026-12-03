@@ -70,7 +70,10 @@ export async function lookupActiveSubscriptionByEmail(
   const forms = [...new Set([trimmed, trimmed.toLowerCase()])];
   const subscriptions = db.collection("subscriptions");
   const [byLower, byTyped] = await Promise.all([
-    subscriptions.where("emailLower", "==", trimmed.toLowerCase()).limit(20).get(),
+    subscriptions
+      .where("emailLower", "==", trimmed.toLowerCase())
+      .limit(20)
+      .get(),
     subscriptions.where("email", "in", forms).limit(20).get(),
   ]);
   const now = new Date();

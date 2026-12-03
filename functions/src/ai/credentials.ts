@@ -82,7 +82,8 @@ export function appStoreConfig(): AppStoreConfig {
   const appAppleId = Number(appStoreAppAppleId.value());
   return {
     bundleId: appStoreBundleId.value(),
-    appAppleId: Number.isFinite(appAppleId) && appAppleId > 0 ? appAppleId : undefined,
+    appAppleId:
+      Number.isFinite(appAppleId) && appAppleId > 0 ? appAppleId : undefined,
     rootCertificates: [Buffer.from(APPLE_ROOT_CA_G3)],
     allowSandbox: true,
     allowXcode: appStoreAllowXcode.value(),
@@ -91,7 +92,10 @@ export function appStoreConfig(): AppStoreConfig {
 }
 
 /** The Server API's answer per subscription, kept a few minutes per instance. */
-const statusCache = new Map<string, { active: boolean | null; until: number }>();
+const statusCache = new Map<
+  string,
+  { active: boolean | null; until: number }
+>();
 const STATUS_CACHE_MS = 10 * 60 * 1000;
 
 async function serverApiSaysActive(
@@ -102,7 +106,10 @@ async function serverApiSaysActive(
   const issuerId = appStoreIssuerId.value();
   const privateKey = appStorePrivateKey.value();
   if (!keyId || !issuerId || !privateKey.includes("PRIVATE KEY")) return null;
-  if (environment !== Environment.PRODUCTION && environment !== Environment.SANDBOX) {
+  if (
+    environment !== Environment.PRODUCTION &&
+    environment !== Environment.SANDBOX
+  ) {
     return null;
   }
   const cacheKey = `${environment}:${originalTransactionId}`;
@@ -149,7 +156,9 @@ async function appStoreCaller(jws: string): Promise<Caller> {
     );
   }
   const { originalTransactionId, environment } = check.pro;
-  if ((await serverApiSaysActive(originalTransactionId, environment)) === false) {
+  if (
+    (await serverApiSaysActive(originalTransactionId, environment)) === false
+  ) {
     logger.warn("App Store subscription no longer active", { environment });
     throw new HttpsError("permission-denied", "not_subscribed");
   }
@@ -157,7 +166,11 @@ async function appStoreCaller(jws: string): Promise<Caller> {
 }
 
 async function entitlementCaller(token: string): Promise<Caller> {
-  const check = verifyEntitlement(appEntitlementSecret.value(), token, new Date());
+  const check = verifyEntitlement(
+    appEntitlementSecret.value(),
+    token,
+    new Date(),
+  );
   if (check.status === "expired") {
     // The app refreshes it (refreshAppEntitlement) and tries again.
     throw new HttpsError("permission-denied", "entitlement_expired");
@@ -185,6 +198,7 @@ export async function resolveCaller(
   const result = PAYPAL_SUBSCRIPTION_ID.test(subscriptionId)
     ? await lookupPaypalSubscription(subscriptionId)
     : await lookupSubscription(email, subscriptionId);
-  if (!result.isValid) throw new HttpsError("permission-denied", "not_subscribed");
+  if (!result.isValid)
+    throw new HttpsError("permission-denied", "not_subscribed");
   return { kind: "web", allowanceId: subscriptionId };
 }

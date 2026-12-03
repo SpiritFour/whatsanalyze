@@ -78,7 +78,9 @@ export function peekEnvironment(jws: string): string | null {
   if (parts.length !== 3) return null;
   try {
     const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString());
-    return typeof payload?.environment === "string" ? payload.environment : null;
+    return typeof payload?.environment === "string"
+      ? payload.environment
+      : null;
   } catch {
     return null;
   }

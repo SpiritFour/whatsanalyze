@@ -1,4 +1,8 @@
-import { HttpsError, onCall, type CallableRequest } from "firebase-functions/https";
+import {
+  HttpsError,
+  onCall,
+  type CallableRequest,
+} from "firebase-functions/https";
 import { defineInt } from "firebase-functions/params";
 import * as logger from "firebase-functions/logger";
 import { z } from "zod";
@@ -93,7 +97,10 @@ const today = () => new Date().toISOString().slice(0, 10);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const ipOf = (request: CallableRequest) =>
-  clientIp(request.rawRequest.headers["x-forwarded-for"], request.rawRequest.ip);
+  clientIp(
+    request.rawRequest.headers["x-forwarded-for"],
+    request.rawRequest.ip,
+  );
 
 /**
  * Counts one against a limit within a window; false once the limit is
@@ -171,9 +178,7 @@ export const requestAppUnlockCode = onCall(
 
     if (allowed) {
       try {
-        const active = await lookupActiveSubscriptionByEmail(
-          parsed.data.email,
-        );
+        const active = await lookupActiveSubscriptionByEmail(parsed.data.email);
         if (active) {
           const code = newCode();
           const expiresAt = new Date(Date.now() + CODE_LIFETIME_MS);
@@ -191,7 +196,9 @@ export const requestAppUnlockCode = onCall(
             to: parsed.data.email,
             message: unlockCodeMessage(code, parsed.data.language),
           });
-          logger.info("✉️ App unlock code queued", { id: emailId.slice(0, 10) });
+          logger.info("✉️ App unlock code queued", {
+            id: emailId.slice(0, 10),
+          });
         } else {
           logger.info("App unlock code asked for without a subscription", {
             id: emailId.slice(0, 10),
@@ -199,12 +206,15 @@ export const requestAppUnlockCode = onCall(
         }
       } catch (error: any) {
         // Said nowhere but the logs: the answer must stay the same.
-        logger.error("App unlock code request failed", { error: error.message });
+        logger.error("App unlock code request failed", {
+          error: error.message,
+        });
       }
     }
 
     await sleep(Math.max(0, MIN_REQUEST_MS - (Date.now() - startedAt)));
-    if (!allowed) throw new HttpsError("resource-exhausted", "too_many_requests");
+    if (!allowed)
+      throw new HttpsError("resource-exhausted", "too_many_requests");
     // The app says: "If this email has Pro, a code is on its way."
     return { sent: true };
   },
@@ -215,7 +225,8 @@ export const verifyAppUnlockCode = onCall(
   async (request) => {
     const startedAt = Date.now();
     const parsed = verifySchema.safeParse(request.data);
-    if (!parsed.success) throw new HttpsError("invalid-argument", "invalid_code");
+    if (!parsed.success)
+      throw new HttpsError("invalid-argument", "invalid_code");
     const secret = appEntitlementSecret.value();
     const email = normalizeEmail(parsed.data.email);
     const code = cleanCode(parsed.data.code);
@@ -229,8 +240,10 @@ export const verifyAppUnlockCode = onCall(
         windowMs: DAY_MS,
       },
     ]);
-    if (!allowed) throw new HttpsError("resource-exhausted", "too_many_requests");
-    if (!/^\d{6}$/.test(code)) throw new HttpsError("invalid-argument", "invalid_code");
+    if (!allowed)
+      throw new HttpsError("resource-exhausted", "too_many_requests");
+    if (!/^\d{6}$/.test(code))
+      throw new HttpsError("invalid-argument", "invalid_code");
 
     const ref = db.collection("appUnlockCodes").doc(emailId);
     const matched = await db.runTransaction(async (tx) => {
@@ -264,7 +277,12 @@ export const verifyAppUnlockCode = onCall(
     });
     const typed = parsed.data.email.trim();
     return {
-      token: signEntitlement(secret, { email: typed, sid: active.subscriptionId }, now, expiresAt),
+      token: signEntitlement(
+        secret,
+        { email: typed, sid: active.subscriptionId },
+        now,
+        expiresAt,
+      ),
       expiresAt: expiresAt.toISOString(),
       email: typed,
     };
@@ -275,7 +293,8 @@ export const refreshAppEntitlement = onCall(
   { cors: true, secrets: [appEntitlementSecret] },
   async (request) => {
     const parsed = refreshSchema.safeParse(request.data);
-    if (!parsed.success) throw new HttpsError("invalid-argument", "invalid_token");
+    if (!parsed.success)
+      throw new HttpsError("invalid-argument", "invalid_token");
     const secret = appEntitlementSecret.value();
     const allowed = await withinLimits([
       {
@@ -285,7 +304,8 @@ export const refreshAppEntitlement = onCall(
         windowMs: DAY_MS,
       },
     ]);
-    if (!allowed) throw new HttpsError("resource-exhausted", "too_many_requests");
+    if (!allowed)
+      throw new HttpsError("resource-exhausted", "too_many_requests");
 
     const now = new Date();
     const check = verifyEntitlement(secret, parsed.data.token, now);
@@ -301,7 +321,12 @@ export const refreshAppEntitlement = onCall(
     if (!active) throw new HttpsError("permission-denied", "not_subscribed");
     const expiresAt = tokenExpiry(now, active.expiresAt);
     return {
-      token: signEntitlement(secret, { email, sid: active.subscriptionId }, now, expiresAt),
+      token: signEntitlement(
+        secret,
+        { email, sid: active.subscriptionId },
+        now,
+        expiresAt,
+      ),
       expiresAt: expiresAt.toISOString(),
       email,
     };
