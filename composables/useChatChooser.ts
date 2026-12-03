@@ -1,4 +1,4 @@
-import { reactive } from "vue";
+import { markRaw, reactive } from "vue";
 
 /**
  * Which chat to open, asked when an export holds more than one. Signal
@@ -44,11 +44,15 @@ export function chooseChat<T extends ChooserChat>(
   // A second export dropped while the first still asks replaces the question.
   chatChooser.resolve?.(null);
   return new Promise((resolve) => {
-    chatChooser.chats = chats;
-    chatChooser.resolve = (chat) => {
+    // markRaw: the dialog only lists them, and a deep proxy over every
+    // message would cost the time it takes to wrap them.
+    chatChooser.chats = chats.map((chat) => markRaw(chat));
+    chatChooser.resolve = (picked) => {
       chatChooser.chats = null;
       chatChooser.resolve = null;
-      resolve(chat as T | null);
+      // The caller's own object, never the reactive state's proxy of it: a
+      // proxy can't be posted to a worker or stored in IndexedDB.
+      resolve(chats.find((chat) => chat.id === picked?.id) ?? null);
     };
   });
 }
