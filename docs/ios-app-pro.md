@@ -97,8 +97,12 @@ where `APPSTORE_ALLOW_XCODE=true` (the dev project).
 | `refreshAppEntitlement` | `{ token }` | a new `{ token, expiresAt, email }`, or `not_subscribed` / `entitlement_expired` |
 
 - A code is sent only if the Firestore mirror has a paid-up Stripe
-  subscription for the address (`lookupActiveSubscriptionByEmail`, the
-  address as typed and lower-cased). The answer and its timing are the same
+  subscription for the address (`lookupActiveSubscriptionByEmail`). Stripe
+  keeps the address as typed at checkout, so the webhook now also writes
+  `emailLower` and the look-up matches it in any case. A subscription not
+  renewed since this change has no `emailLower` yet and is found only by the
+  address typed exactly as at checkout, or all lower-case; every monthly
+  renewal rewrites the document, so this is gone within a month. The answer and its timing are the same
   either way, and a wrong code takes as long whether or not one was sent,
   so neither step tells who is a customer.
 - Codes last 15 minutes, allow 5 guesses, work once, and a new one replaces
