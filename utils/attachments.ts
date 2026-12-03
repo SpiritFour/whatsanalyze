@@ -1,4 +1,5 @@
 import * as JSZip from "jszip";
+import { findsAttachment } from "~/utils/messengers";
 
 // eslint's no-unused-vars doesn't understand TS enum members (the config only
 // wires up @typescript-eslint/parser, not its lint rules) — these are used
@@ -126,8 +127,9 @@ export async function getAttachmentBytes(
   // but there is the case that the images are in the "zip" folder, so we need
   // to be sure to find em
 
+  // The same lookup the importer tests make (tests/importers).
   const data = attachments.filter((file) =>
-    RegExp(".*" + fileName).test(file.name),
+    findsAttachment(fileName, [file.name]),
   );
 
   if (data.length === 0) return undefined;

@@ -1,0 +1,49 @@
+{"version":"1","backupTimeMs":"1773140400000","currentAppVersion":"Signal Android 8.7.0","firstAppVersion":"Signal Android 6.40.0"}
+{"account":{"profileKey":"AAAA","givenName":"Leo","familyName":"Brandt","accountSettings":{"readReceipts":true,"typingIndicators":true}}}
+{"recipient":{"id":"1","self":{}}}
+{"recipient":{"id":"2","contact":{"aci":"AAAAAAAAAAAAAAAAAAAAAA==","profileGivenName":"Emma","profileFamilyName":"K.","systemGivenName":"Emma","systemFamilyName":"Kessler","profileSharing":true}}}
+{"recipient":{"id":"3","contact":{"profileGivenName":"Noah","profileFamilyName":"Weber"}}}
+{"recipient":{"id":"4","contact":{"profileGivenName":"Maria","systemGivenName":"Maria","systemFamilyName":"Roth","nickname":{"given":"Mia","family":"Roth"}}}}
+{"recipient":{"id":"5","contact":{"e164":"4915550199"}}}
+{"recipient":{"id":"6","group":{"masterKey":"AAAA","whitelisted":true,"snapshot":{"title":{"title":"Hiking crew"},"version":7}}}}
+{"recipient":{"id":"7","releaseNotes":{}}}
+{"recipient":{"id":"8","distributionList":{"distributionId":"AAAA","distributionList":{"name":"My story","privacyMode":"ALL"}}}}
+{"recipient":{"id":"9","contact":{"profileGivenName":"Ben"}}}
+{"chat":{"id":"1","recipientId":"2","pinnedOrder":1}}
+{"chat":{"id":"2","recipientId":"6"}}
+{"chat":{"id":"3","recipientId":"1"}}
+{"chat":{"id":"4","recipientId":"5","archived":true}}
+{"chat":{"id":"5","recipientId":"7"}}
+{"chat":{"id":"6","recipientId":"9"}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352005000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Good morning ☀️"}}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352070000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"Morning! Coffee later?"}}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352120000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Yes!\nUsual place, 10:30?\nAnd bring the book 📚"},"reactions":[{"emoji":"👍","authorId":"1","sentTimestamp":"1772352150000"}]}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352210000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"Look what I found"},"attachments":[{"pointer":{"contentType":"image/jpeg","locatorInfo":{"plaintextHash":"6kLqbFHo6unXN6XpnonrxmE3XFNBA1RLNeWvJSnfRdw=","size":5},"fileName":"IMG_0042.jpg","width":800,"height":600},"wasDownloaded":true}]}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352240000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"attachments":[{"pointer":{"contentType":"video/mp4","locatorInfo":{"plaintextHash":"TwBJ1fdIplL3bBnll0MuLLzCprQQj7CdGEbnsl6uLfE=","size":12}},"wasDownloaded":true}]}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352300000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"attachments":[{"pointer":{"contentType":"audio/aac","locatorInfo":{"plaintextHash":"B2MKatipqtSMsCOElzcpukOJi45LCII5Q7E5rzYmWyo=","size":18},"audioDurationSeconds":4.5},"flag":"VOICE_MESSAGE","wasDownloaded":true}]}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352330000","incoming":{"dateReceived":"0","read":true},"stickerMessage":{"sticker":{"packId":"AAAA","packKey":"AAAA","stickerId":3,"emoji":"😂","data":{"contentType":"image/webp","locatorInfo":{"plaintextHash":"TUWVqCLjyukIXYX9iCNn3sWxfk9KVQ2lInayKbMHcFQ=","size":16}}}}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352360000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"attachments":[{"pointer":{"contentType":"video/mp4","locatorInfo":{"plaintextHash":"rit3o2ZGUDQ6lFDPXNaAATgqdd3rgHNEJXQUfZUqI9Y=","size":18}},"flag":"GIF"}]}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352420000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"attachments":[{"pointer":{"contentType":"application/pdf","locatorInfo":{"plaintextHash":"O9LSYgHaMNVUEV7rWm+XhVg0/hiqMtD53VV/N8Gy/nA=","size":25},"fileName":"Ticket.pdf"},"wasDownloaded":true}]}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352480000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"contactMessage":{"contact":{"name":{"givenName":"Noah","familyName":"Weber"},"number":[{"value":"+49 30 5550100","type":"MOBILE"}]}}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352540000","incoming":{"dateReceived":"0","read":true},"remoteDeletedMessage":{}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352660000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"See you at 10:30"}},"revisions":[{"chatId":"1","authorId":"1","dateSent":"1772352630000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"See you at 10:00"}}}]}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352570000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Can't wait"}}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352720000","incoming":{"dateReceived":"0","read":true},"viewOnceMessage":{}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352780000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"Next week? https://example.com/trails"},"linkPreview":[{"url":"https://example.com/trails","title":"Trails"}],"quote":{"targetSentTimestamp":"1772352120000","authorId":"2","text":{"body":"Yes!"},"type":"NORMAL"}}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352840000","incoming":{"dateReceived":"0","read":true},"directStoryReplyMessage":{"textReply":{"text":{"body":"Nice view!"}}}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772352900000","incoming":{"dateReceived":"0","read":true},"directionless":{},"updateMessage":{"simpleUpdate":{"type":"IDENTITY_UPDATE"}}}}
+{"chatItem":{"chatId":"1","authorId":"1","dateSent":"1772352960000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"updateMessage":{"individualCall":{"type":"VIDEO_CALL","direction":"OUTGOING","state":"ACCEPTED","startedCallTimestamp":"1772352960000"}}}}
+{"chatItem":{"chatId":"1","authorId":"2","dateSent":"1772484300000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"haha that was fun 😂"}}}}
+{"chatItem":{"chatId":"2","authorId":"6","dateSent":"1772730000000","incoming":{"dateReceived":"0","read":true},"directionless":{},"updateMessage":{"groupChange":{"updates":[{"groupCreationUpdate":{"updaterAci":"AAAA"}}]}}}}
+{"chatItem":{"chatId":"2","authorId":"4","dateSent":"1772730060000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Who is in for Saturday? 🥾"}}}}
+{"chatItem":{"chatId":"2","authorId":"3","dateSent":"1772730120000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Me!"}}}}
+{"chatItem":{"chatId":"2","authorId":"1","dateSent":"1772730150000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"Count me in"}}}}
+{"chatItem":{"chatId":"2","authorId":"2","dateSent":"1772730180000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Same 🙋‍♀️"}}}}
+{"chatItem":{"chatId":"2","authorId":"4","dateSent":"1772730240000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"attachments":[{"pointer":{"contentType":"image/jpeg","locatorInfo":{"plaintextHash":"pxELKuyR2Wqm+ZFwXSTC5bukMiiQFdwl5zbquUoBiVg=","size":5}},"wasDownloaded":true}]}}}
+{"chatItem":{"chatId":"2","authorId":"1","dateSent":"1772730300000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"poll":{"question":"Which trail?","options":[{"option":"North ridge","votes":[{"voterId":"3","voteCount":1}]},{"option":"Lake loop"}]}}}
+{"chatItem":{"chatId":"2","authorId":"3","dateSent":"1772730360000","incoming":{"dateReceived":"0","read":true},"adminDeletedMessage":{"adminId":"4"}}}
+{"chatItem":{"chatId":"2","authorId":"2","dateSent":"1772780100000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"running late, sorry!"}}}}
+{"chatItem":{"chatId":"3","authorId":"1","dateSent":"1772521200000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"Buy rope"}}}}
+{"chatItem":{"chatId":"4","authorId":"5","dateSent":"1772622000000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Hi, is this Leo? Got your number from Mia"}}}}
+{"chatItem":{"chatId":"4","authorId":"1","dateSent":"1772622300000","outgoing":{"sendStatus":[{"recipientId":"2","timestamp":"0","read":{}}]},"standardMessage":{"text":{"body":"Yes, hi!"}}}}
+{"chatItem":{"chatId":"5","authorId":"7","dateSent":"1772348400000","incoming":{"dateReceived":"0","read":true},"standardMessage":{"text":{"body":"Welcome to Signal"}}}}

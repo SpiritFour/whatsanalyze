@@ -1,0 +1,48 @@
+{
+  "description": "Android, US English (12h, month first, two-digit year), two people, exported without media: <Media omitted>, which says nothing about the kind, and times around midnight.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Emma Kessler", "Leo Brandt"],
+        "messages": 8,
+        "systemMessages": 1,
+        "byAuthor": {
+          "Emma Kessler": 4,
+          "Leo Brandt": 4
+        },
+        "first": "2026-03-09 08:15:00",
+        "last": "2026-03-10 00:01:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 2,
+          "links": 0,
+          "deleted": 1,
+          "edited": 1
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Emma Kessler",
+          "message": "<Media omitted>"
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "Lunch at 1? <This message was edited>"
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "night!"
+        }
+      ]
+    }
+  ]
+}

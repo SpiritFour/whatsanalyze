@@ -1,8 +1,12 @@
-import { parseString } from "whatsapp-chat-parser";
 import JSZip from "jszip";
-import { markSystemMessages } from "~/utils/systemMessages";
 import { sha256Hex } from "~/utils/courtEvidence";
-import { isSignalExport, parseSignalExport } from "~/utils/messengers/signal";
+import {
+  importChatText,
+  importFiles,
+  importZip,
+  NO_CHAT_CHOSEN,
+  SIGNAL_FILE,
+} from "~/utils/messengers";
 import { listZipEntryNames } from "~/utils/zipChatText";
 import { chooseChat } from "~/composables/useChatChooser";
 export interface ChatMessage {
@@ -115,8 +119,7 @@ export interface ParsedChat {
 
 export type Messenger = "whatsapp" | "signal";
 
-/** Thrown when someone closes the "which chat?" dialog without picking. */
-export const NO_CHAT_CHOSEN = "no_chat_chosen";
+export { NO_CHAT_CHOSEN };
 
 export interface ChatSource {
   name: string;
@@ -148,88 +151,25 @@ async function fingerprint(
   }
 }
 
-/** Names a file the way WhatsApp names its chat export. */
-const CHAT_FILE = /.*(?:chat|whatsapp).*\.txt$/i;
-
 /**
- * Turn the text of an export into messages.
- *
- * Everything the rest of the site assumes about a message is applied here, so
- * there is one answer to what a parsed chat looks like no matter which upload
- * surface produced it:
- *
- * - authors are trimmed. WhatsApp exports a contact's name exactly as it is
- *   stored, so one saved as "John Doe " keeps that trailing space into every
- *   quote, label and file name built from it;
- * - system messages are marked, so the encryption notice is not read as the
- *   first thing a participant said;
- * - `absolute_id` records the original order, which transformChatData sorts
- *   back to after grouping.
+ * The shape the importer (utils/messengers) returns. Everything about what a
+ * chat is lives there, in plain JS, so tests/importers runs the same code.
  */
-interface ParsedText {
+interface Imported {
   messages: ChatMessage[];
   messenger: Messenger;
   title?: string;
 }
 
-async function parseChatText(
-  text: string,
-  fileIndex?: Map<string, string>,
-): Promise<ParsedText> {
-  let messenger: Messenger = "whatsapp";
-  let title: string | undefined;
-  let messages: ChatMessage[];
+/** The importer's chat as a ParsedChat's fields. */
+const fromImport = (imported: Imported) => ({
+  messages: imported.messages,
+  messenger: imported.messenger,
+  ...(imported.title ? { sourceName: imported.title } : {}),
+});
 
-  if (isSignalExport(text)) {
-    // Every chat on the phone: the person picks one.
-    const chats = parseSignalExport(text, { fileIndex });
-    if (!chats.length) throw new Error("no_messages");
-    const chat = await chooseChat(chats);
-    if (!chat) throw new Error(NO_CHAT_CHOSEN);
-    messenger = "signal";
-    title = chat.title;
-    messages = chat.messages as ChatMessage[];
-  } else {
-    messages = (await parseString(text, {
-      parseAttachments: true,
-    })) as ChatMessage[];
-  }
-
-  markSystemMessages(messages);
-
-  return {
-    messenger,
-    title,
-    messages: messages.map((message, index) => ({
-      ...message,
-      author:
-        typeof message.author === "string"
-          ? message.author.trim()
-          : message.author,
-      absolute_id: index,
-    })),
-  };
-}
-
-/** Signal's export names its chat file this, in a folder of its own. */
-const SIGNAL_FILE = /(?:^|\/)main\.jsonl$/i;
-const isChatFileName = (name: string) =>
-  name.toLowerCase().endsWith(".txt") || SIGNAL_FILE.test(name);
-
-/**
- * Signal names each media file after its SHA-256 (`files/ab/<hash>.jpg`);
- * the chat refers to it by that hash. Maps hash to the name the chat view
- * looks the file up by.
- */
-function signalFileIndex(names: string[]): Map<string, string> {
-  const index = new Map<string, string>();
-  for (const name of names) {
-    const base = name.split("/").pop() ?? name;
-    const match = /^([0-9a-f]{64})(?:\.[a-z0-9]+)?$/i.exec(base);
-    if (match) index.set(match[1].toLowerCase(), base);
-  }
-  return index;
-}
+/** Asks which chat to open when an export holds several (Signal's). */
+const importOptions = { chooseChat };
 
 /**
  * Is this upload Signal's export: its main.jsonl, or the folder zipped up?
@@ -250,34 +190,6 @@ export async function isSignalUpload(file: File): Promise<boolean> {
 export const isZipFile = (file: File): boolean =>
   /^application\/(?:x-)?zip(?:-compressed)?$/.test(file.type) ||
   file.name.toLowerCase().endsWith(".zip");
-
-/**
- * The chat export inside an archive. `_chat.txt` is what iOS writes; other
- * exports vary, so fall back to the shortest chat-shaped name — a longer one
- * is usually a copy like "WhatsApp Chat with Bob (2).txt".
- */
-async function findChatFileInZip(zip: JSZip): Promise<string> {
-  // Signal's export, zipped up as the folder it is.
-  const signal = zip.file(SIGNAL_FILE);
-  if (signal.length) return signal[0].async("string");
-
-  const direct = zip.file("_chat.txt");
-  if (direct) return direct.async("string");
-
-  const candidates = zip
-    .file(CHAT_FILE)
-    .sort((a, b) => a.name.length - b.name.length);
-  if (candidates.length) return candidates[0].async("string");
-
-  // Some exports name the file after the contact alone. Any .txt beats
-  // failing outright.
-  const anyText = Object.values(zip.files).find(
-    (f) => !f.dir && f.name.toLowerCase().endsWith(".txt"),
-  );
-  if (anyText) return anyText.async("string");
-
-  throw new Error("No chat export found inside this ZIP archive.");
-}
 
 /**
  * Parse a chat export: the raw text, a .txt file, or the .zip WhatsApp
@@ -301,23 +213,21 @@ export async function parseChatFile(
     source,
     durationMs: Math.round(performance.now() - startTime),
   });
-  const withText = (parsed: ParsedText, chat: ParsedChat): ParsedChat => ({
-    ...chat,
-    messenger: parsed.messenger,
-    ...(parsed.title ? { sourceName: parsed.title } : {}),
-  });
 
   if (typeof fileOrText === "string") {
-    const parsed = await parseChatText(fileOrText);
-    return withText(parsed, done(parsed.messages));
+    const imported = await importChatText(fileOrText, importOptions);
+    return { ...done(imported.messages), ...fromImport(imported) };
   }
 
   if (!isZipFile(fileOrText)) {
-    const parsed = await parseChatText(await fileOrText.text());
-    return withText(
-      parsed,
-      done(parsed.messages, [], await fingerprint(fileOrText)),
+    const imported = await importChatText(
+      await fileOrText.text(),
+      importOptions,
     );
+    return {
+      ...done(imported.messages, [], await fingerprint(fileOrText)),
+      ...fromImport(imported),
+    };
   }
 
   const arrayBuffer = await fileOrText.arrayBuffer();
@@ -328,30 +238,19 @@ export async function parseChatFile(
   }
 
   const zip = await JSZip.loadAsync(arrayBuffer);
-  const media = Object.values(zip.files).filter(
-    (f) =>
-      !f.dir &&
-      !isChatFileName(f.name) &&
-      // Signal's export notes, beside its main.jsonl.
-      !/(?:^|\/)metadata\.json$/.test(f.name),
+  const imported = await importZip(zip, importOptions);
+  const attachments: ChatAttachment[] = imported.media.map(
+    (f: JSZip.JSZipObject) => ({ name: f.name, zipEntry: f }),
   );
-  const parsed = await parseChatText(
-    await findChatFileInZip(zip),
-    signalFileIndex(media.map((f) => f.name)),
-  );
-  const attachments: ChatAttachment[] = media.map((f) => ({
-    name: f.name,
-    zipEntry: f,
-  }));
 
-  return withText(
-    parsed,
-    done(
-      parsed.messages,
+  return {
+    ...done(
+      imported.messages,
       attachments,
       await fingerprint(fileOrText, arrayBuffer),
     ),
-  );
+    ...fromImport(imported),
+  };
 }
 
 /**
@@ -365,37 +264,21 @@ export async function parseSharedFiles(
   const startTime = performance.now();
   const files = Array.from(fileList);
 
-  const chatFile =
-    files.find((file) => SIGNAL_FILE.test(file.name)) ||
-    files.find((file) => CHAT_FILE.test(file.name)) ||
-    files.find((file) => file.name.toLowerCase().endsWith(".txt"));
-  if (!chatFile) {
-    throw new Error("no_chat_file");
-  }
-
-  const others = files.filter(
-    (file) => file !== chatFile && file.name !== "metadata.json",
-  );
-  const parsed = await parseChatText(
-    await chatFile.text(),
-    signalFileIndex(others.map((file) => file.name)),
-  );
+  const imported = await importFiles(files, importOptions);
 
   // Every non-chat file becomes an attachment. These are already decompressed,
   // which is the only way they differ from the ones inside a zip.
   const attachments: ChatAttachment[] = await Promise.all(
-    others.map(async (file) => ({
+    (imported.media as File[]).map(async (file) => ({
       name: file.name,
       decompressedData: new Uint8Array(await file.arrayBuffer()),
     })),
   );
 
   return {
-    messages: parsed.messages,
+    ...fromImport(imported),
     attachments,
-    source: await fingerprint(chatFile),
-    messenger: parsed.messenger,
-    ...(parsed.title ? { sourceName: parsed.title } : {}),
+    source: await fingerprint(imported.chatFile as File),
     durationMs: Math.round(performance.now() - startTime),
   };
 }

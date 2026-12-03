@@ -5,28 +5,33 @@
  */
 const fs = require("fs");
 const path = require("path");
-const crypto = require("crypto");
 const JSZip = require("jszip");
 const { expect, expectAnalysis, test } = require("./fixtures");
 
-const MAIN_JSONL = fs.readFileSync(
-  path.join(__dirname, "../fixtures/signal/main.jsonl"),
+// The export the importer suite checks (tests/fixtures/importers/signal).
+const EXPORT = path.join(
+  __dirname,
+  "../fixtures/importers/signal/android-all-chats/export",
 );
-// The photo Emma sent, under the name Signal gives it: its SHA-256.
-const PHOTO_HASH = crypto.createHash("sha256").update("photo").digest("hex");
+const filesOf = (dir, prefix = "") =>
+  fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory()
+        ? filesOf(path.join(dir, entry.name), `${prefix}${entry.name}/`)
+        : [`${prefix}${entry.name}`],
+    );
+const MAIN_JSONL = fs.readFileSync(path.join(EXPORT, "main.jsonl"));
 
 /** The export folder, zipped the way a phone's Files app does it. */
 async function signalZip() {
   const zip = new JSZip();
-  const folder = zip.folder("signal-export-2026-03-15");
-  folder.file("metadata.json", '{"version":1}');
-  folder.file("main.jsonl", MAIN_JSONL);
-  folder.file(
-    `files/${PHOTO_HASH.slice(0, 2)}/${PHOTO_HASH}.jpg`,
-    Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
-  );
+  const folder = zip.folder("signal-export-2026-03-10");
+  for (const name of filesOf(EXPORT)) {
+    folder.file(name, fs.readFileSync(path.join(EXPORT, name)));
+  }
   return {
-    name: "signal-export-2026-03-15.zip",
+    name: "signal-export-2026-03-10.zip",
     mimeType: "application/zip",
     buffer: await zip.generateAsync({ type: "nodebuffer" }),
   };
@@ -44,7 +49,7 @@ test.describe("a Signal export", () => {
     // Signal's own announcements are nobody's chat.
     await expect(dialog.getByRole("button", { name: /Signal/ })).toHaveCount(0);
     await expect(
-      dialog.getByRole("button", { name: /Emma Kessler.*8 messages/ }),
+      dialog.getByRole("button", { name: /Emma Kessler.*17 messages/ }),
     ).toBeVisible();
     await dialog.getByRole("button", { name: /Hiking crew/ }).click();
 
@@ -62,8 +67,9 @@ test.describe("a Signal export", () => {
       .getByRole("button", { name: /Emma Kessler/ })
       .click();
 
-    // The photo is in the zip; the voice note and the sticker are not.
-    await expect(page.getByText("1 of 3 media files included")).toBeVisible();
+    // Photo, video, voice note, sticker and PDF came along; the GIF was
+    // never downloaded.
+    await expect(page.getByText("5 of 6 media files included")).toBeVisible();
   });
 
   test("closing the question opens nothing and says nothing", async ({

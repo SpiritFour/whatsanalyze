@@ -24,6 +24,7 @@ import { isSystemMessage } from "~/utils/systemMessages";
 import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
 import { isSignalExport, parseSignalExport } from "~/utils/messengers/signal";
+import { pickChatFile } from "~/utils/messengers";
 
 export interface ParserResult {
   getMostUsedEmojis: EmojiAnalysis;
@@ -104,20 +105,10 @@ class Parser {
       if (text !== null) return text;
       const arrayBuffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuffer);
-      // iOS names the chat _chat.txt. Any other .txt in the archive can be an
-      // attachment, even another chat's export sent in this one.
-      const chat = zip.file("_chat.txt");
-      if (chat) return await chat.async("text");
-      for (const fileName of Object.keys(zip.files)) {
-        const entry = zip.files[fileName];
-        if (
-          !entry.dir &&
-          fileName.endsWith(".txt") &&
-          !fileName.includes("__MACOSX/")
-        ) {
-          return await entry.async("text");
-        }
-      }
+      // Picked as everywhere else: an attachment can be a .txt too, even
+      // another chat's export sent in this one.
+      const chat = pickChatFile(Object.keys(zip.files));
+      if (chat) return await zip.file(chat)!.async("text");
     }
     // Some phones hand over a .txt with no type at all.
     if (file.type === "text/plain" || /\.(?:txt|jsonl)$/i.test(file.name)) {
