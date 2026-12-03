@@ -88,8 +88,13 @@ const newPerson = (alias) => ({
  *
  * @param {{ t: number, a: string, x: string }[]} messages oldest first
  * @param {string[]} aliases participants, most active first
+ * @param {{ conversations: number, people: Record<string, { starts: number,
+ *   startPct: number, avgReplyMs: number | null }> } | null} [counts]
+ *   conversation starts and average replies as the host app already shows
+ *   them (the web's results page: utils/ai/digest.js sharedCounts). Given,
+ *   they replace this file's own count, so the two never disagree.
  */
-export function chatFacts(messages, aliases) {
+export function chatFacts(messages, aliases, counts = null) {
   const n = messages.length;
   const convs = conversations(messages);
   const people = new Map(aliases.map((alias) => [alias, newPerson(alias)]));
@@ -148,8 +153,15 @@ export function chatFacts(messages, aliases) {
       sorryRate: p.sorry / p.messages,
       nightRate: p.night / p.messages,
       burstRate: p.bursts / p.messages,
-      starts: p.starts,
-      startShare: convs.length ? p.starts / convs.length : 0,
+      starts: counts?.people?.[p.alias]?.starts ?? p.starts,
+      startShare: counts?.people?.[p.alias]
+        ? counts.people[p.alias].starts / Math.max(1, counts.conversations)
+        : convs.length
+          ? p.starts / convs.length
+          : 0,
+      /** As the host shows it, rounded the same way; else from startShare. */
+      startPct: counts?.people?.[p.alias]?.startPct ?? null,
+      avgReplyMs: counts?.people?.[p.alias]?.avgReplyMs ?? null,
       replyMedianMs: median(p.replies),
       replyEarlyMs: median(p.repliesEarly),
       replyLateMs: median(p.repliesLate),
@@ -186,7 +198,7 @@ export function chatFacts(messages, aliases) {
     first,
     last,
     spanDays,
-    conversations: convs.length,
+    conversations: counts?.conversations ?? convs.length,
     people: list,
     silence,
     perWeek: (n / spanDays) * 7,

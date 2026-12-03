@@ -115,7 +115,7 @@ async function run(job) {
     new File([blob], job.file ?? `${job.chat}.txt`),
   );
   const model = LOCAL_MODELS[job.model](device.f16 !== false);
-  const { digest, anonymize, messages } = buildDigest(
+  const { digest, anonymize, messages, counts } = buildDigest(
     parsed.messages,
     localTranscriptChars(model),
   );
@@ -176,6 +176,7 @@ async function run(job) {
       // Older pipelines take (…, ask) and ignore the rest.
       ask && { ...ask, preset: job.preset },
       messages,
+      counts,
     );
     Object.assign(result, {
       ok: true,

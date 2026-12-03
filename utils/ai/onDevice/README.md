@@ -42,9 +42,17 @@ readChat({
   onProgress, // ({ done, total, step }) => void
   saved,      // what onSave last got, to resume
   onSave,     // (state) => void, after every model step
+  counts,     // optional { conversations, people: { [alias]: { starts, startPct, avgReplyMs } } }:
+              // starts and average replies as the host app already shows them
 })
 // → { insights, slices, facts, log }
 ```
+
+`counts` keeps the reading in step with the rest of the app: the web passes
+the results page's own counts (`utils/inactivity.js`, a new conversation after
+6 hours of quiet, media included), so "starts 61% of the conversations" is
+the number the page shows one click away. Reply times stay the typical
+(median) reply, said as such when the page's average reads far longer.
 
 Messages come from `buildDigest` (`utils/ai/digest.js`), which already
 renames people to placeholders, blanks phone numbers, emails, links and

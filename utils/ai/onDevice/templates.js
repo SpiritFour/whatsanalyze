@@ -60,7 +60,7 @@ export const T = {
       bursts: "sends several messages in a row",
       night: "often writes late at night",
       evStarter: "starts {pct}% of the conversations",
-      evFast: "usually answers within {t}",
+      evFast: "typically answers within {t}",
       evCurious: "asks a question in {pct}% of their messages",
       evEmoji: "uses emoji in {pct}% of their messages, most often {emoji}",
       evLaugher: "laughs in {pct}% of their messages",
@@ -76,13 +76,15 @@ export const T = {
         "Starting conversations is shared almost evenly: {p} {pct}%, {q} {rest}%.",
       startsGroup: "{p} starts the most conversations ({pct}%).",
       replyTitle: "Reply speed",
-      reply2: "{p} usually answers within {t1}, {q} within {t2}.",
-      replyEven: "Both usually answer within {t1}.",
+      reply2: "{p} typically answers within {t1}, {q} within {t2}.",
+      replyEven: "Both typically answer within {t1}.",
+      replyNote:
+        "That's the typical reply; the average is longer, since some replies come hours later.",
       shiftTitle: "Then and now",
       shiftSlower:
-        "{p} answers slower than at the start: usually within {t2} now, {t1} early on.",
+        "{p} answers slower than at the start: typically within {t2} now, {t1} early on.",
       shiftFaster:
-        "{p} answers faster than at the start: usually within {t2} now, {t1} early on.",
+        "{p} answers faster than at the start: typically within {t2} now, {t1} early on.",
       balanceTitle: "Who writes more",
       balance: "{p} sends {pct}% of the messages.",
       balanceLength: "{p}'s messages are about {ratio} times as long as {q}'s.",
@@ -187,6 +189,8 @@ export const T = {
       replyTitle: "Antworttempo",
       reply2: "{p} antwortet meist innerhalb von {t1}, {q} innerhalb von {t2}.",
       replyEven: "Beide antworten meist innerhalb von {t1}.",
+      replyNote:
+        "Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen.",
       shiftTitle: "Damals und heute",
       shiftSlower:
         "{p} antwortet langsamer als am Anfang: heute meist innerhalb von {t2}, anfangs von {t1}.",
@@ -303,6 +307,8 @@ export const T = {
       replyTitle: "Velocidad de respuesta",
       reply2: "{p} suele responder en {t1}, {q} en {t2}.",
       replyEven: "Los dos suelen responder en {t1}.",
+      replyNote:
+        "Es la respuesta típica; la media es más larga porque algunas respuestas llegan horas después.",
       shiftTitle: "Antes y ahora",
       shiftSlower:
         "{p} responde más despacio que al principio: ahora suele tardar {t2}, al principio {t1}.",
@@ -416,6 +422,8 @@ export const T = {
       replyTitle: "Vitesse de réponse",
       reply2: "{p} répond en général en {t1}, {q} en {t2}.",
       replyEven: "Les deux répondent en général en {t1}.",
+      replyNote:
+        "C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard.",
       shiftTitle: "Avant et maintenant",
       shiftSlower:
         "{p} répond plus lentement qu'au début : en général en {t2} maintenant, en {t1} au début.",
@@ -531,6 +539,8 @@ export const T = {
       replyTitle: "Velocidade de resposta",
       reply2: "{p} costuma responder em {t1}, {q} em {t2}.",
       replyEven: "Os dois costumam responder em {t1}.",
+      replyNote:
+        "É o tempo típico; a média é maior porque algumas respostas chegam horas depois.",
       shiftTitle: "Antes e agora",
       shiftSlower:
         "{p} responde mais devagar do que no início: agora costuma levar {t2}, no início {t1}.",
@@ -642,6 +652,8 @@ export const T = {
       replyTitle: "Velocità di risposta",
       reply2: "{p} di solito risponde entro {t1}, {q} entro {t2}.",
       replyEven: "Entrambi di solito rispondono entro {t1}.",
+      replyNote:
+        "È il tempo tipico; la media è più lunga perché alcune risposte arrivano ore dopo.",
       shiftTitle: "Allora e adesso",
       shiftSlower:
         "{p} risponde più lentamente che all'inizio: di solito entro {t2} adesso, entro {t1} all'inizio.",

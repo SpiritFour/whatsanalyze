@@ -63,7 +63,10 @@ export function runKey(messages, lang, ask, device = "desktop") {
  *   onProgress?: (p: { done: number, total: number, step: string }) => void,
  *   saved?: { key: string, steps: Record<string, unknown> } | null,
  *   onSave?: (state: { key: string, steps: Record<string, unknown> }) => void,
+ *   counts?: object | null,
  * }} input
+ *   `counts`: conversation starts and average replies as the host app
+ *   already shows them (see chatFacts), so the reading states the same.
  */
 export async function readChat({
   messages,
@@ -75,13 +78,14 @@ export async function readChat({
   onProgress = () => {},
   saved = null,
   onSave = () => {},
+  counts = null,
 }) {
   if (!messages.length) throw new Error("no_messages");
   const key = runKey(messages, lang, ask, device);
   const steps = saved?.key === key ? { ...saved.steps } : {};
   const log = [];
 
-  const facts = chatFacts(messages, aliases);
+  const facts = chatFacts(messages, aliases, counts);
   const slices = pickSlices(
     messages,
     SLICE_LIMITS[device] ?? SLICE_LIMITS.desktop,

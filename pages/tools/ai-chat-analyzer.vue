@@ -1150,6 +1150,7 @@ async function run(mode: Mode, via?: "fallback") {
       names,
       anonymize,
       messages: anonymized,
+      counts,
     } = buildDigest(
       messages.value,
       preview
@@ -1184,6 +1185,8 @@ async function run(mode: Mode, via?: "fallback") {
         // The preset picks which counts and excerpt answer it.
         ask && { ...ask, preset: askedPreset.value },
         anonymized,
+        // So the reading's numbers match the results page's.
+        counts,
       );
       result = local.insights;
       locked.value = null;

@@ -2,7 +2,9 @@ import { chatFacts, conversations } from "./facts";
 import { detectLanguage, isInLanguage } from "./language";
 import { SLICE_LIMITS, pickSlices } from "./slices";
 import { checkNote, checkSlice, misattributed } from "./validate";
-import { composeReading, duration } from "./compose";
+import { composeReading, duration, styleSentence } from "./compose";
+import { buildDigest } from "../digest";
+import { analyzeInactivity } from "../../inactivity";
 import { parseAnswer } from "./tasks";
 import { readChat, runKey } from "./pipeline";
 import { T } from "./templates";
@@ -367,5 +369,97 @@ describe("readChat", () => {
     expect(calls).toBe(first);
     // A different question is a different run.
     expect(runKey(messages, "en", { question: "x" })).not.toBe(saved.key);
+  });
+});
+
+describe("agreeing with the results page", () => {
+  it("labels a length by the number it shows", () => {
+    const base = {
+      emojiRate: 0.05,
+      questionRate: 0,
+      burstRate: 0,
+      nightRate: 0,
+    };
+    const john = styleSentence({ ...base, avgWords: 5.6 }, "en");
+    const jane = styleSentence({ ...base, avgWords: 6.4 }, "en");
+    expect(john).toMatch(/^Writes medium-length messages \(about 6 words\)/);
+    expect(jane).toMatch(/^Writes medium-length messages \(about 6 words\)/);
+    expect(styleSentence({ ...base, avgWords: 5.4 }, "en")).toMatch(
+      /^Writes short messages \(about 5 words\)/,
+    );
+  });
+
+  /**
+   * Two people over 40 days. Jane opens most mornings; John opens some
+   * evenings 4 hours after the last message (a new conversation by the
+   * pipeline's own 3-hour rule, not by the page's 6 hours), and once with a
+   * photo (media, which the page counts and the model never sees).
+   */
+  function rawChat() {
+    const out = [];
+    const at = (day, h, m = 0) => new Date(2025, 0, 1 + day, h, m);
+    const say = (date, author, message) => out.push({ date, author, message });
+    for (let d = 0; d < 40; d++) {
+      const opener = d % 3 === 0 ? "John" : "Jane";
+      const other = opener === "John" ? "Jane" : "John";
+      say(at(d, 9), opener, "Good morning, how did you sleep?");
+      say(at(d, 9, 1), other, "ok, long day ahead of me");
+      say(at(d, 9, 2), opener, "Lunch later?");
+      say(at(d, 9, 30), other, "sure, at noon");
+      say(at(d, 13, 30), "John", "back at my desk, that was nice");
+      say(at(d, 13, 32), "Jane", "it was, see you tonight");
+    }
+    say(at(40, 9), "John", "<Media omitted>");
+    say(at(40, 9, 5), "Jane", "haha what a view");
+    return out;
+  }
+
+  it("states the conversation starts and their shares exactly as the lens does", async () => {
+    const raw = rawChat();
+    const lens = analyzeInactivity(raw);
+    const { digest, names, messages, counts } = buildDigest(raw, 48_000);
+    const out = await readChat({
+      messages,
+      aliases: digest.participants.map((p) => p.alias),
+      lang: "en",
+      counts,
+      complete: async () => "{}",
+    });
+    const starts = out.insights.dynamics.find(
+      (d) => d.title === "Who reaches out first",
+    );
+    const alias = (name) => Object.keys(names).find((a) => names[a] === name);
+    for (const p of lens.participants) {
+      expect(starts.description).toContain(`${p.conversationStartersPct}%`);
+    }
+    const jane = lens.participants.find((p) => p.name === "Jane");
+    expect(starts.description).toMatch(
+      new RegExp(`^${alias("Jane")} starts ${jane.conversationStartersPct}%`),
+    );
+    // Without the shared counts, the pipeline's own 3-hour rule says otherwise.
+    const own = await readChat({
+      messages,
+      aliases: digest.participants.map((p) => p.alias),
+      lang: "en",
+      complete: async () => "{}",
+    });
+    expect(
+      own.insights.dynamics.find((d) => d.title === "Who reaches out first")
+        .description,
+    ).not.toBe(starts.description);
+  });
+
+  it("says a reply time is the typical one when the average reads far longer", async () => {
+    const raw = rawChat();
+    const { digest, messages, counts } = buildDigest(raw, 48_000);
+    const out = await readChat({
+      messages,
+      aliases: digest.participants.map((p) => p.alias),
+      lang: "en",
+      counts,
+      complete: async () => "{}",
+    });
+    const reply = out.insights.dynamics.find((d) => d.title === "Reply speed");
+    expect(reply.description).toMatch(/typical reply; the average is longer/);
   });
 });

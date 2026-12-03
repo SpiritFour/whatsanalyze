@@ -36,13 +36,14 @@ const raw = readFileSync(file);
 const parsed = await mod.parseChatFile(
   file.endsWith(".zip") ? new File([raw], "chat.zip") : raw.toString("utf8"),
 );
-const { digest, messages } = mod.buildDigest(parsed.messages, 48_000);
+const { digest, messages, counts } = mod.buildDigest(parsed.messages, 48_000);
 const t0 = Date.now();
 const out = await mod.readChat({
   messages,
   aliases: digest.participants.map((p) => p.alias),
   lang,
   ask: preset ? { preset, question: `(${preset})` } : undefined,
+  counts,
   complete: async () => "{}",
 });
 console.log(

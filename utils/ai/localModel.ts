@@ -432,6 +432,8 @@ export async function analyzeLocally(
   onProgress: (_progress: AiProgress) => void,
   ask?: AiAsk & { preset?: string | null },
   messages?: ChatLine[],
+  /** Starts and average replies as the results page counts them (buildDigest). */
+  counts?: object | null,
 ): Promise<{ insights: ChatInsights; parts: string[]; log: unknown[] }> {
   // The first call also loads the model (a download, the first time). Report
   // that as such, and start the clock for the reading estimate once it's done.
@@ -493,6 +495,7 @@ export async function analyzeLocally(
             };
       onProgress(current);
     },
+    counts,
     saved: readSteps(),
     onSave: (state) => storage.set(STEPS_KEY, JSON.stringify(state)),
   });

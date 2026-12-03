@@ -60,7 +60,7 @@ for (const line of readFileSync(
       ? new File([raw], chat.file)
       : raw.toString("utf8"),
   );
-  const { digest, messages } = mod.buildDigest(parsed.messages, 48_000);
+  const { digest, messages, counts } = mod.buildDigest(parsed.messages, 48_000);
   const answers = r.log.map((e) => e.raw ?? "");
   let i = 0;
   const result = await mod.readChat({
@@ -69,6 +69,7 @@ for (const line of readFileSync(
     lang: r.lang,
     ask: r.ask?.question ? { ...r.ask, preset: r.preset } : undefined,
     device: /Llama/.test(r.model) ? "mobile" : "desktop",
+    counts,
     complete: async () => answers[i++] ?? "",
   });
   replayed.push({

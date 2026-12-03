@@ -41,6 +41,8 @@ const listOf = (items, lang) => {
 };
 
 const pct = (x) => Math.round(x * 100);
+/** A person's share of conversation starts, as the results page shows it. */
+const startPct = (p) => p.startPct ?? pct(p.startShare);
 const number = (x, lang) => {
   try {
     return new Intl.NumberFormat(lang, {
@@ -134,14 +136,16 @@ export function styleSentence(p, lang, role, group = false) {
   const s = (T[lang] ?? T.en).style;
   const words = Math.max(1, Math.round(p.avgWords));
   const parts = [
-    fill(s[p.avgWords < 6 ? "short" : p.avgWords < 14 ? "medium" : "long"], {
+    // The label follows the number shown: 5.6 and 6.4 words both read
+    // "about 6", so they can't be "short" and "medium".
+    fill(s[words < 6 ? "short" : words < 14 ? "medium" : "long"], {
       words,
     }),
   ];
   // The evidence for their role, so the role is never a label alone and two
   // people's lines differ.
   const evidence = {
-    starter: () => fill(s.evStarter, { pct: pct(p.startShare) }),
+    starter: () => fill(s.evStarter, { pct: startPct(p) }),
     fast: () =>
       p.replyMedianMs && fill(s.evFast, { t: duration(p.replyMedianMs, lang) }),
     curious: () => fill(s.evCurious, { pct: pct(p.questionRate) }),
@@ -187,12 +191,12 @@ export function dynamics(facts, { heated } = {}, lang) {
     if (two) {
       const starter = a.startShare >= b.startShare ? a : b;
       const other = starter === a ? b : a;
-      const share = pct(starter.startShare);
+      const share = startPct(starter);
       const values = {
         p: starter.alias,
         q: other.alias,
         pct: share,
-        rest: 100 - share,
+        rest: other.startPct ?? 100 - share,
       };
       if (share <= 55)
         add("starts", 0.3, d.startsTitle, fill(d.startsEven, values));
@@ -211,11 +215,18 @@ export function dynamics(facts, { heated } = {}, lang) {
         "starts",
         Math.min(1, starter.startShare * 1.5),
         d.startsTitle,
-        fill(d.startsGroup, { p: starter.alias, pct: pct(starter.startShare) }),
+        fill(d.startsGroup, { p: starter.alias, pct: startPct(starter) }),
       );
     }
   }
 
+  // The results page shows the average reply, which a few replies hours
+  // later stretch far past the typical one: say which this is.
+  const averageDiffers = people.some(
+    (p) =>
+      p.avgReplyMs && p.replyMedianMs && p.avgReplyMs >= 3 * p.replyMedianMs,
+  );
+  const replyNote = averageDiffers ? ` ${d.replyNote}` : "";
   if (
     two &&
     a.replyMedianMs &&
@@ -235,7 +246,7 @@ export function dynamics(facts, { heated } = {}, lang) {
           q: slow.alias,
           t1: duration(fast.replyMedianMs, lang),
           t2: duration(slow.replyMedianMs, lang),
-        }),
+        }) + replyNote,
       );
     } else {
       add(
@@ -244,7 +255,7 @@ export function dynamics(facts, { heated } = {}, lang) {
         d.replyTitle,
         fill(d.replyEven, {
           t1: duration(Math.max(a.replyMedianMs, b.replyMedianMs), lang),
-        }),
+        }) + replyNote,
       );
     }
   }
