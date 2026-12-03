@@ -139,7 +139,14 @@ export default {
     },
     detail() {
       if (this.delivery.stage === "building") return this.delivery.status;
-      if (this.delivery.stage === "ready") return this.$t("purchaseReadyHint");
+      if (this.delivery.stage === "ready") {
+        // iPhone and iPad: nothing is saved until they tap "Save PDF"
+        return this.$t(
+          this.delivery.tapToSave
+            ? "purchaseReadyTapHint"
+            : "purchaseReadyHint",
+        );
+      }
       if (this.delivery.stage === "failed") {
         return this.$t("purchaseFailedHint");
       }
