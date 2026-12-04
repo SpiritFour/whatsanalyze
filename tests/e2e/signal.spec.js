@@ -58,7 +58,9 @@ test.describe("a Signal export", () => {
     await expect(page.getByText("Noah").first()).toBeVisible();
   });
 
-  test("finds the media that came along, by its hash", async ({ page }) => {
+  test("includes both files from one Signal message in court evidence", async ({
+    page,
+  }) => {
     await page.goto("/tools/court-evidence");
     await page
       .locator("#dropzone-slot input[type=file]")
@@ -67,8 +69,8 @@ test.describe("a Signal export", () => {
       .getByRole("button", { name: /Emma Kessler/ })
       .click();
 
-    // Photo, video, voice note, sticker and PDF came along; the GIF was
-    // never downloaded.
+    // The photo and video share one message. The other included files are
+    // the voice note, sticker and PDF. The GIF was never downloaded.
     await expect(page.getByText("5 of 6 media files included")).toBeVisible();
   });
 
