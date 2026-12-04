@@ -322,25 +322,31 @@
   },
   "exportGuide": {
     "title": "Come esportare la tua chat WhatsApp?",
+    "subtitle": "Ci vuole circa un minuto. Scegli il tuo telefono e segui i passaggi.",
+    "systemLabel": "Il tuo telefono",
     "ios": "iOS",
     "android": "Android",
     "iosSteps": [
       "Apri WhatsApp e vai alla chat che vuoi esportare",
       "Tocca il nome della chat in alto",
-      "Scorri e tocca \"Esporta chat\"",
-      "Scegli \"Senza media\" o \"Con media\"",
-      "Seleziona come condividere il file (Email, iCloud Drive, ecc.)",
-      "Seleziona il file e segui le istruzioni per esportare",
-      "Condividi il file .txt esportato con WhatsApp Wrapped"
+      "Scorri verso il basso e tocca \"Esporta chat\"",
+      "Scegli \"Senza media\": il file è più piccolo e si carica più in fretta",
+      "Tocca \"Salva su File\"",
+      "Scegli una posizione come \"Sul mio iPhone\" e tocca \"Salva\"",
+      "Torna qui, tocca il riquadro di caricamento e scegli il file"
     ],
     "androidSteps": [
-      "Apri WhatsApp e tieni premuta la chat che vuoi esportare",
-      "Tocca l’icona con tre puntini",
-      "Seleziona \"Altro\" > \"Esporta chat\"",
-      "Scegli \"Senza media\" o \"Con media\"",
-      "Seleziona come condividere il file",
-      "Condividi il file .txt esportato con WhatsApp Wrapped"
+      "Apri la chat che vuoi esportare e tocca ⋮ in alto a destra",
+      "Tocca \"Altro\"",
+      "Tocca \"Esporta chat\"",
+      "Scegli \"Senza media\"",
+      "Salva il file, ad esempio su Drive, e caricalo qui"
     ],
+    "step": "Passo {current} di {total}",
+    "back": "Indietro",
+    "next": "Avanti",
+    "upload": "Carica la tua chat",
+    "screenshotAlt": "Passo {step} su {system}",
     "info": {
       "title": "Gestisci gli export pesanti dal computer",
       "description": "WhatsAnalyze elabora tutto localmente nel browser, quindi file TXT o ZIP molto grandi possono rallentare il telefono. Per un processo più fluido invia prima il file esportato al computer ed esegui l’analisi da lì."

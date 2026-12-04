@@ -666,6 +666,37 @@ test.describe("wrapped", () => {
     ).toBeVisible();
   });
 
+  test("walks the export guide to the upload", async ({ page }) => {
+    await page.goto("/wrapped/");
+    const guide = page.locator("#guide");
+    // Phones get their own copy of the controls under the open step.
+    const nav = guide.locator(".md\\:block");
+    const back = nav.getByRole("button", { name: "Back" });
+    const next = nav.getByRole("button", { name: "Next" });
+    const screenshot = guide.locator("img[alt^='Step']:visible");
+
+    // Back on the first step used to send the guide to step 0 - 1, which
+    // threw and blanked the whole section.
+    await expect(back).toBeDisabled();
+    await expect(nav).toContainText("Step 1 of 7");
+    await next.click();
+    await next.click();
+    await back.click();
+    await expect(nav).toContainText("Step 2 of 7");
+    await expect(screenshot).toHaveAttribute("src", /iOS\/Frame2\.png$/);
+
+    await guide.getByRole("button", { name: /upload box/ }).click();
+    await expect(nav).toContainText("Step 7 of 7");
+    await expect(
+      nav.getByRole("link", { name: /Upload your chat/ }),
+    ).toHaveAttribute("href", "#top");
+
+    await guide.getByRole("tab", { name: "Android" }).click();
+    await expect(guide.getByRole("listitem")).toHaveCount(5);
+    await expect(nav).toContainText("Step 1 of 5");
+    await expect(screenshot).toHaveAttribute("src", /Android\/2\.png$/);
+  });
+
   test("titles the Portuguese page for Brazil's search", async ({ page }) => {
     await page.goto("/pt/wrapped/");
     await expect(page).toHaveTitle(/^Retrospectiva do WhatsApp 20\d\d/);
