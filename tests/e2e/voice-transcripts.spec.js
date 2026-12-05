@@ -20,6 +20,10 @@ const {
 } = require("./fixtures");
 
 const TONE = fs.readFileSync(path.join(__dirname, "../fixtures/tone.opus"));
+const SIGNAL_EXPORT = path.join(
+  __dirname,
+  "../fixtures/importers/signal/android-all-chats/export",
+);
 
 /** Says how many samples it was sent: 16 000 for a second at 16 kHz. */
 const FAKE_WORKER = `
@@ -65,6 +69,45 @@ const voiceChat = async () => {
     buffer: await zip.generateAsync({ type: "nodebuffer" }),
   };
 };
+
+async function signalVoiceChat() {
+  const zip = new JSZip();
+  const tone = fs.readFileSync(path.join(__dirname, "../fixtures/tone.aac"));
+  const hash = Buffer.alloc(32, 1);
+  const fileName = hash.toString("hex");
+  const lines = fs
+    .readFileSync(path.join(SIGNAL_EXPORT, "main.jsonl"), "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => {
+      const row = JSON.parse(line);
+      const files = row.chatItem?.standardMessage?.attachments;
+      const voiceIndex =
+        files?.findIndex(({ flag }) => flag === "VOICE_MESSAGE") ?? -1;
+      if (voiceIndex >= 0) {
+        const [voice] = files.splice(voiceIndex, 1);
+        voice.pointer.locatorInfo = {
+          plaintextHash: hash.toString("base64"),
+          size: tone.length,
+        };
+        files.push(
+          {
+            pointer: { fileName: "first.pdf", contentType: "application/pdf" },
+          },
+          voice,
+        );
+        return JSON.stringify(row);
+      }
+      return line;
+    });
+  zip.file("main.jsonl", lines.join("\n"));
+  zip.file(`files/01/${fileName}`, tone);
+  return {
+    name: "signal-voice.zip",
+    mimeType: "application/zip",
+    buffer: await zip.generateAsync({ type: "nodebuffer" }),
+  };
+}
 
 const openTool = async (page) => {
   await page.goto("/tools/whatsapp-to-pdf");
@@ -138,6 +181,31 @@ test.describe("voice messages as text", () => {
     await page.getByRole("button", { name: "Download now" }).click();
     await again;
     await expect(prompt).toHaveCount(0);
+  });
+
+  test("decodes a Signal AAC voice note after another attachment", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await fakeModel(page);
+    await subscribe(page);
+    await page.goto("/tools/whatsapp-to-pdf");
+    await page
+      .locator("#dropzone-slot input[type=file]")
+      .setInputFiles(await signalVoiceChat());
+    await page
+      .getByRole("dialog", { name: "Which chat?" })
+      .getByRole("button", { name: /Emma Kessler/ })
+      .click();
+    await expect(page.locator(".chat-preview .cv-voice")).toHaveCount(1);
+    const card = page.locator("[data-voice-transcripts]");
+    await card.locator("[data-voice-start]").click();
+    await expect(page.locator("[data-voice-done]")).toContainText(
+      "1 of 1 voice messages transcribed",
+    );
+    await expect(page.locator(".chat-preview .cv-voice-transcript")).toHaveText(
+      /^Heard 1[567]\d{3} samples$/,
+    );
   });
 
   test("can be left out", async ({ page }) => {

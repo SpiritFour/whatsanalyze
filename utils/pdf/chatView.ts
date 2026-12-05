@@ -10,7 +10,7 @@ import type { ChatAnalysisLabels } from "~/utils/pdf/chatAnalysis";
 import { getAttachment, getAttachmentBytes } from "~/utils/attachments";
 import {
   formatDuration,
-  isVoiceFile,
+  isVoiceAttachment,
   voiceDuration,
   voiceIcon,
   waveform,
@@ -89,7 +89,11 @@ type Context = "screen" | "pdf";
 /** Messages whose text is only the "file attached" line of a shown photo. */
 function isAttachmentLine(text: string, fileName: string): boolean {
   const trimmed = text.trim();
-  return trimmed.includes(fileName) && trimmed.length <= fileName.length + 24;
+  return (
+    !trimmed.includes("\n") &&
+    trimmed.includes(fileName) &&
+    trimmed.length <= fileName.length + 24
+  );
 }
 
 async function toDataUrl(data: Uint8Array, mimeType: string): Promise<string> {
@@ -104,7 +108,7 @@ async function toDataUrl(data: Uint8Array, mimeType: string): Promise<string> {
 
 /**
  * The chat's messages as the view needs them, with photos read from the
- * export. Audio, video and missing files keep their "file attached" line.
+ * export and voice bubbles prepared for both the HTML preview and PDF.
  */
 export async function prepareChatMessages(
   messages: any[],
@@ -145,7 +149,7 @@ export async function prepareChatMessages(
     let voice: ChatViewMessage["voice"] = null;
     // A voice message is part of the conversation, photos on or off: drawn
     // as WhatsApp draws it instead of as its file name.
-    if (isVoiceFile(fileName)) {
+    if (isVoiceAttachment(fileName, text)) {
       let bytes: Uint8Array | undefined;
       try {
         bytes = await getAttachmentBytes(fileName, attachments);

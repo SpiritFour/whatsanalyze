@@ -60,7 +60,11 @@
           <Attachment
             v-for="(file, index) in messageAttachments(data)"
             :key="index"
-            :attachment-promise="_getAttachment(file.fileName)"
+            :file-name="file.fileName"
+            :attachments="attachments || []"
+            :voice="
+              isVoiceAttachment(file.fileName, file.label ?? data.message)
+            "
           >
           </Attachment>
           <div
@@ -93,9 +97,9 @@
 </template>
 
 <script>
+import { isVoiceAttachment } from "~/utils/pdf/voiceNote";
 import { messageAttachments } from "~/utils/messageAttachments";
 import { getDateString } from "~/utils/utils";
-import { getAttachment } from "~/utils/attachments.ts";
 import { analyticsChat } from "~/composables/useAnalytics";
 
 export default {
@@ -110,6 +114,7 @@ export default {
   },
   methods: {
     messageAttachments,
+    isVoiceAttachment,
     escapeHtml(text) {
       return text
         .replace(/&/g, "&amp;")
@@ -169,9 +174,6 @@ export default {
       this.$emit("setEgo", name);
       this.selectedEgo = name;
       analyticsChat.participantChanged();
-    },
-    async _getAttachment(fileName) {
-      return await getAttachment(fileName, this.attachments);
     },
     _getDateString(date) {
       return getDateString(date, true, this.$i18n.locale);

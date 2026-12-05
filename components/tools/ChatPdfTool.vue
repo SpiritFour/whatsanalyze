@@ -743,13 +743,19 @@ async function prepare(count) {
 watch(
   () => [
     chat.value,
+    attachments.value,
     options.showMedia,
     filteredMessages.value,
     voiceTranscripts.value,
   ],
-  async () => {
+  async (_inputs, _oldInputs, onCleanup) => {
     if (!chat.value) return;
-    previewMessages.value = markRaw(await prepare(CHAT_SAMPLE_COUNT));
+    let stale = false;
+    onCleanup(() => {
+      stale = true;
+    });
+    const messages = await prepare(CHAT_SAMPLE_COUNT);
+    if (!stale) previewMessages.value = markRaw(messages);
   },
 );
 

@@ -1,7 +1,9 @@
 import { ref } from "vue";
 import { getAttachmentBytes } from "~/utils/attachments";
 import type { AttachmentSource } from "~/utils/attachments";
-import { isVoiceFile, voiceDuration } from "~/utils/pdf/voiceNote";
+import { messageAttachments } from "~/utils/messageAttachments";
+import { findsAttachment } from "~/utils/messengers";
+import { isVoiceAttachment, voiceDuration } from "~/utils/pdf/voiceNote";
 import {
   SAMPLE_RATE,
   downmix,
@@ -55,17 +57,24 @@ export interface VoiceNote {
 const hasFile = (fileName: string, attachments: AttachmentSource[]) =>
   attachments.some(
     (file) =>
-      file.name.endsWith(fileName) && (file.zipEntry || file.decompressedData),
+      findsAttachment(fileName, [file.name]) &&
+      (file.zipEntry || file.decompressedData),
   );
+
+function voiceFileNames(messages: any[]): Set<string> {
+  const names = new Set<string>();
+  for (const message of messages) {
+    for (const file of messageAttachments(message)) {
+      if (isVoiceAttachment(file.fileName, file.label ?? message.message))
+        names.add(file.fileName);
+    }
+  }
+  return names;
+}
 
 /** How many voice messages the chat has, with their audio or without. */
 export function countVoiceMessages(messages: any[]): number {
-  const names = new Set<string>();
-  for (const message of messages) {
-    const fileName = message?.attachment?.fileName;
-    if (isVoiceFile(fileName)) names.add(fileName);
-  }
-  return names.size;
+  return voiceFileNames(messages).size;
 }
 
 /** The chat's voice messages whose audio is in the upload, once each. */
@@ -73,15 +82,9 @@ export function voiceNotesIn(
   messages: any[],
   attachments: AttachmentSource[],
 ): VoiceNote[] {
-  const seen = new Set<string>();
-  const notes: VoiceNote[] = [];
-  for (const message of messages) {
-    const fileName = message?.attachment?.fileName;
-    if (!isVoiceFile(fileName) || seen.has(fileName)) continue;
-    seen.add(fileName);
-    if (hasFile(fileName, attachments)) notes.push({ fileName });
-  }
-  return notes;
+  return Array.from(voiceFileNames(messages))
+    .filter((fileName) => hasFile(fileName, attachments))
+    .map((fileName) => ({ fileName }));
 }
 
 // ----- the transcripts, kept for the tab ------------------------------------
