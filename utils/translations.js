@@ -16,9 +16,27 @@ export const messages = {
       signalTitle: "WhatsAnalyze - How to switch from WhatsApp to Signal",
       signalDescription:
         "Switch from WhatsApp to Signal, transfer group chats, and create backups.",
+      signalGuideTitle:
+        "How to Export a Signal Chat on iPhone or Android – Step by Step",
+      signalGuideDescription:
+        "Signal can export your chats now. How to do it on iPhone and Android, with or without media, and how to open the export for stats, an AI reading or a PDF.",
+      signalAnalyzerTitle:
+        "Signal Chat Analyzer – Free Stats, AI and PDF – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Open your Signal chat export: who writes most, when you talk, your words and emojis. Ask the AI about it or make a PDF. Made in your browser, nothing uploaded.",
     },
     // Not `exportGuide`: Wrapped's messages have a block of that name, and
     // i18n/i18n.config.js spreads them over these, which replaced this one.
+    // The Signal export guide and analyzer (components/landing/SignalPage.vue).
+    signalPages: {
+      navAnalyzer: "Signal chat analyzer",
+      dropTitle: "Drop your Signal export here",
+      checkedNote: "Steps last updated on {date}",
+      nextTitle: "Then pick what you want to see",
+      nextText:
+        "Drop the zipped export folder, or just its main.jsonl. It is read in your browser, not uploaded. Then pick what you want to see.",
+      ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
+    },
     exportGuidePage: {
       heroCta: "Already exported? Open your chat",
       checkedNote: "Steps checked against WhatsApp's Help Center on {date}",
@@ -1087,6 +1105,13 @@ export const messages = {
         "Turn your draft into a calmer, clearer reply that still sounds like you.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analyze your {messenger} in Seconds",
+      heroMessenger: "{messenger} Chat",
+      worksWith: "Works with",
+      howToExport: "How to export a {messenger} chat",
       wrappedButton: "See Your Story",
       wrappedNav: "Wrapped — Chat as a Story",
       heroEyebrow: "WhatsApp Chat Analyzer",
@@ -1114,7 +1139,7 @@ export const messages = {
       aiCloud: "CLOUD AI: ANONYMIZED ONLY",
       aiTraining: "NOT USED FOR TRAINING",
       dropTitle: "Drop your WhatsApp chat export here",
-      dropSubtitle: "Accepts exported .txt or .zip chat files",
+      dropSubtitle: "Accepts WhatsApp .txt or .zip exports and Signal exports",
       selectFile: "Select Chat File",
       trySample: "Try With Sample Chat",
       sampleFailed:
@@ -2322,6 +2347,24 @@ export const messages = {
       signalTitle: "WhatsAnalyze - Von WhatsApp zu Signal wechseln",
       signalDescription:
         "Wechsle von WhatsApp zu Signal, übertrage Gruppenchats und erstelle Backups.",
+      signalGuideTitle:
+        "Signal-Chat exportieren auf iPhone und Android – Schritt für Schritt",
+      signalGuideDescription:
+        "Signal kann deine Chats jetzt exportieren. So geht es auf iPhone und Android, mit oder ohne Medien, und so öffnest du den Export für Statistiken, KI oder PDF.",
+      signalAnalyzerTitle:
+        "Signal-Chat-Analyse – Statistiken, KI und PDF kostenlos – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Öffne deinen Signal-Export: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Frag die KI oder mach ein PDF. Im Browser, nichts wird hochgeladen.",
+    },
+    signalPages: {
+      navAnalyzer: "Signal-Chat-Analyse",
+      dropTitle: "Zieh deinen Signal-Export hierher",
+      checkedNote: "Schritte zuletzt aktualisiert am {date}",
+      nextTitle: "Dann such dir aus, was du sehen willst",
+      nextText:
+        "Zieh den gezippten Export-Ordner hierher, oder nur seine main.jsonl. Sie wird in deinem Browser gelesen, nicht hochgeladen. Dann such dir aus, was du sehen willst.",
+      ctaNote:
+        "Im Browser gelesen · .zip oder main.jsonl · Statistiken kostenlos",
     },
     exportGuidePage: {
       heroCta: "Schon exportiert? Chat hier öffnen",
@@ -3386,6 +3429,13 @@ export const messages = {
         "Mach aus deinem Entwurf eine ruhigere, klarere Antwort, die trotzdem nach dir klingt.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analysiere deinen {messenger} in Sekunden",
+      heroMessenger: "{messenger}-Chat",
+      worksWith: "Funktioniert mit",
+      howToExport: "So exportierst du einen {messenger}-Chat",
       wrappedButton: "Zeig mir meine Story",
       wrappedNav: "Wrapped — Chat als Story",
       heroEyebrow: "WhatsApp Chat-Analyse",
@@ -3413,7 +3463,7 @@ export const messages = {
       aiCloud: "CLOUD-KI: NUR ANONYMISIERT",
       aiTraining: "NICHT FÜRS TRAINING GENUTZT",
       dropTitle: "Ziehe deinen WhatsApp-Chat-Export hierher",
-      dropSubtitle: ".txt- oder .zip",
+      dropSubtitle: "WhatsApp als .txt oder .zip, und Signal-Exporte",
       selectFile: "Chat-Datei auswählen",
       trySample: "Mit Beispiel-Chat testen",
       sampleFailed:
@@ -5680,6 +5730,13 @@ export const messages = {
         "Convierte tu borrador en una respuesta más tranquila y clara que siga sonando a ti.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analiza tu {messenger} en segundos",
+      heroMessenger: "chat de {messenger}",
+      worksWith: "Funciona con",
+      howToExport: "Cómo exportar un chat de {messenger}",
       wrappedButton: "Ver tu historia",
       wrappedNav: "Wrapped — Tu chat como historia",
       heroEyebrow: "Analizador de chats de WhatsApp",
@@ -5707,7 +5764,8 @@ export const messages = {
       aiCloud: "IA EN LA NUBE: SOLO ANONIMIZADO",
       aiTraining: "NO SE USA PARA ENTRENAR",
       dropTitle: "Arrastra aquí tu exportación de WhatsApp",
-      dropSubtitle: "Acepta archivos de chat exportados en .txt o .zip",
+      dropSubtitle:
+        "Acepta exportaciones de WhatsApp en .txt o .zip y de Signal",
       selectFile: "Seleccionar archivo de chat",
       trySample: "Probar con chat de ejemplo",
       sampleFailed:
@@ -7718,6 +7776,13 @@ export const messages = {
         "Transforme o seu rascunho numa resposta mais calma e clara, nas suas próprias palavras.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analise seu {messenger} em segundos",
+      heroMessenger: "bate-papo do {messenger}",
+      worksWith: "Funciona com",
+      howToExport: "Como exportar uma conversa do {messenger}",
       wrappedButton: "Ver a sua história",
       wrappedNav: "Wrapped — A conversa como história",
       heroEyebrow: "Analisador de conversas do WhatsApp",
@@ -7745,7 +7810,8 @@ export const messages = {
       aiCloud: "IA NA NUVEM: SÓ ANONIMIZADO",
       aiTraining: "NÃO USADO PARA TREINO",
       dropTitle: "Arraste sua exportação do WhatsApp aqui",
-      dropSubtitle: "Aceita arquivos de chat em .txt ou .zip",
+      dropSubtitle:
+        "Aceita exportações do WhatsApp em .txt ou .zip e do Signal",
       selectFile: "Selecionar arquivo de conversa",
       trySample: "Testar com conversa de exemplo",
       sampleFailed:
@@ -10023,6 +10089,13 @@ export const messages = {
         "Transformez votre brouillon en une réponse plus calme et plus claire, qui vous ressemble.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analysez votre {messenger} en quelques secondes",
+      heroMessenger: "chat {messenger}",
+      worksWith: "Fonctionne avec",
+      howToExport: "Comment exporter une discussion {messenger}",
       wrappedButton: "Voir votre story",
       wrappedNav: "Wrapped — Le chat en story",
       heroEyebrow: "Analyseur de chat WhatsApp",
@@ -10050,7 +10123,7 @@ export const messages = {
       aiCloud: "IA CLOUD : ANONYMISÉ UNIQUEMENT",
       aiTraining: "NON UTILISÉ POUR L’ENTRAÎNEMENT",
       dropTitle: "Glissez votre export de chat WhatsApp ici",
-      dropSubtitle: "Prend en charge les fichiers de chat en .txt ou .zip",
+      dropSubtitle: "Exports WhatsApp en .txt ou .zip, et exports Signal",
       selectFile: "Sélectionner le fichier",
       trySample: "Essayer avec un exemple",
       sampleFailed:
@@ -12327,6 +12400,13 @@ export const messages = {
         "Trasforma la tua bozza in una risposta più calma e chiara, che suoni ancora come te.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analizza la tua {messenger} in pochi secondi",
+      heroMessenger: "chat {messenger}",
+      worksWith: "Funziona con",
+      howToExport: "Come esportare una chat {messenger}",
       wrappedButton: "Guarda la tua storia",
       wrappedNav: "Wrapped — La chat come storia",
       heroEyebrow: "Analizzatore di chat WhatsApp",
@@ -12354,7 +12434,8 @@ export const messages = {
       aiCloud: "IA CLOUD: SOLO ANONIMIZZATO",
       aiTraining: "NON USATO PER L’ADDESTRAMENTO",
       dropTitle: "Trascina qui l'esportazione della tua chat WhatsApp",
-      dropSubtitle: "Accetta file di chat esportati in .txt o .zip",
+      dropSubtitle:
+        "Accetta esportazioni WhatsApp in .txt o .zip ed esportazioni Signal",
       selectFile: "Seleziona file di chat",
       trySample: "Prova con chat di esempio",
       sampleFailed:

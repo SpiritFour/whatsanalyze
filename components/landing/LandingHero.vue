@@ -39,7 +39,14 @@
            hero. -->
       <div class="landing-hero__copy">
         <p v-if="eyebrow" class="landing-hero__eyebrow">{{ eyebrow }}</p>
-        <h1 class="landing-hero__title" v-html="renderedTitle"></h1>
+        <!-- A page with a live title (the home page's rotating app name)
+             gives it as the slot; `title` is still its text for the props
+             that need one. -->
+        <h1 v-if="$slots.title" class="landing-hero__title">
+          <slot name="title" />
+        </h1>
+        <h1 v-else class="landing-hero__title" v-html="renderedTitle"></h1>
+        <slot name="after-title" />
         <p v-if="subtitle" class="landing-hero__subtitle">{{ subtitle }}</p>
         <div v-if="ctaText" class="landing-hero__actions">
           <LandingButton :to="ctaTo" @click="$emit('click')">{{

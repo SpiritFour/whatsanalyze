@@ -84,3 +84,7 @@ importer says: a fixture that records a bug keeps it.
    GIF, document, contact, deleted and edited messages, a group, and a file
    missing from the export.
 3. Write `expected.json` and run `pnpm test tests/importers`.
+4. Add it to `utils/messengers/supported.js`: the home page then names it in
+   its title and shows its logo, linking to its export guide
+   (`/how-to-export-your-<app>-chat`, a page like
+   `pages/how-to-export-your-signal-chat.vue`).

@@ -50,7 +50,9 @@
           <v-icon size="32" color="#21a68d">mdi-tray-arrow-down</v-icon>
         </div>
 
-        <h3 class="dropzone-title">{{ t("toolDropzone.dropTitle") }}</h3>
+        <h3 class="dropzone-title">
+          {{ dropTitle || t("toolDropzone.dropTitle") }}
+        </h3>
         <p class="dropzone-subtitle">{{ t("toolDropzone.dropSubtitle") }}</p>
 
         <div class="action-buttons" @click.stop>
@@ -172,10 +174,14 @@ interface Props {
     | "court"
     | "export_guide"
     | "pdf";
+  // Replaces "Drop your WhatsApp chat export here" on a page about
+  // another app.
+  dropTitle?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
+  dropTitle: "",
 });
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
