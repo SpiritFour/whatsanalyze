@@ -27,9 +27,9 @@ Alles, was WhatsAnalyze mit einem WhatsApp-Chat macht, geht auch mit einem Signa
 
 ## [So funktioniert's]{#how}
 
-1. **Exportiere deine Chats in Signal**: Einstellungen › Chats › Chat-Verlauf exportieren auf Android, Chats exportieren auf dem iPhone. Die [Export-Anleitung](/de/how-to-export-your-signal-chat/) zeigt jeden Schritt.
-2. **Öffne den Export hier**: die ZIP-Datei des Export-Ordners oder nur die `main.jsonl` darin.
-3. **Wähle den Chat**: Signal exportiert alle Chats auf einmal, deshalb listet WhatsAnalyze sie auf, die größten zuerst, und öffnet den, den du wählst.
+1. **Exportiere deine Chats in Signal**: Öffne Einstellungen › Chats und wähle die Exportfunktion. Die [Export-Anleitung](/de/how-to-export-your-signal-chat/) zeigt die Schritte für iPhone, Android und Desktop.
+2. **Öffne den Export auf diesem Gerät**: Verwende `main.jsonl` für Text oder eine lokale ZIP-Datei, wenn du auch Medien brauchst. Beide können alle exportierten Unterhaltungen enthalten. Teile weder die Originaldatei noch das vollständige ZIP-Archiv.
+3. **Wähle den Chat**: WhatsAnalyze analysiert die gewählte Unterhaltung. Andere Chats werden dadurch nicht aus dem Originalarchiv entfernt.
 
 ## [Privat von Anfang an]{#privacy}
 
@@ -46,9 +46,9 @@ Gruppenänderungen, Anrufe und Hinweise zur Sicherheitsnummer bleiben draußen, 
 
 ## [Fragen]{#faq}
 
-**Kann Signal Desktop Chats exportieren?** Nein, nur die Apps für iPhone und Android. Exportiere auf dem Handy und kopier die Datei auf den Computer, wenn du willst.
+**Kann Signal Desktop Chats exportieren?** Ja. Öffne in einer aktuellen Version Einstellungen › Chats › Chat-Verlauf exportieren.
 
-**Mein Android-Handy hat keinen Export.** Signal schaltet ihn auf Android noch nach und nach frei. Aktualisiere Signal und schau in ein paar Tagen wieder nach.
+**Kann ich nur einen Chat exportieren?** Mit Signals Exportfunktion geht das nicht. Behalte den Originalexport für dich. Wenn du nur die ausgewählte Unterhaltung teilen willst, erstelle stattdessen ein [Chat-PDF](/de/tools/whatsapp-to-pdf/).
 
 **Ist das kostenlos?** Die Statistiken ja, und auch die KI auf deinem Gerät. Das vollständige PDF ist nach einer kostenlosen Vorschau ein einmaliger Kauf.
 

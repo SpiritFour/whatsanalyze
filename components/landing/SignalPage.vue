@@ -14,6 +14,9 @@
         id="dropzone-slot"
         class="signal-page__hero-drop"
       >
+        <p class="signal-page__privacy-note">
+          {{ t("signalPages.nextText") }}
+        </p>
         <ToolDropzone
           tool-type="export_guide"
           :drop-title="t('signalPages.dropTitle')"
@@ -198,6 +201,10 @@ export default {
 .signal-page__hero-drop {
   max-width: 40rem;
   margin: 0 auto;
+}
+
+.signal-page__privacy-note {
+  margin-bottom: 0.75rem;
 }
 
 .signal-page__dropzone {

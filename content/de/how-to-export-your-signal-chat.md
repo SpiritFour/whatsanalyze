@@ -3,7 +3,9 @@ title: "Signal-Chat exportieren"
 description: "Signal kann deine Chats auf iPhone und Android als Datei speichern, mit oder ohne Fotos. So geht's Schritt für Schritt, und so öffnest du den Export gleich hier."
 ---
 
-Seit 2026 kann Signal deinen Chatverlauf exportieren: alle Einzelchats und Gruppen auf deinem Handy in einem Ordner, auf Wunsch mit Fotos, Videos und Sprachnachrichten. So geht es auf jedem Handy, und so öffnest du den Export danach.
+Signal exportiert alle exportierbaren Chats auf dem Gerät auf einmal, mit oder ohne Medien. Einzelne Chats lassen sich in Signal nicht separat exportieren.
+
+**Bevor du etwas als ZIP packst oder teilst:** Der Export ist unverschlüsselt. Die Datei `main.jsonl` kann Nachrichten aus mehreren Unterhaltungen enthalten, auch wenn du ohne Medien exportiert hast. Weder das Komprimieren des Ordners noch das Entfernen von `files/` entfernt die anderen Chats. Wenn du eine ZIP-Datei mit nur einem Chat brauchst, packe nur eine bereits gefilterte und geprüfte Kopie samt den Medien dieses Chats. Weder Signal noch WhatsAnalyze erstellen diese ZIP-Datei für dich. Teile das Archiv nicht, wenn du den Inhalt nicht prüfen kannst.
 
 ## [Auf dem iPhone]{#iphone}
 
@@ -14,7 +16,7 @@ Seit 2026 kann Signal deinen Chatverlauf exportieren: alle Einzelchats und Grupp
 5. Wähle einen Ordner in der Dateien-App (zum Beispiel **Auf meinem iPhone**) und bestätige ihn.
 6. Wenn Signal meldet, dass der Export fertig ist, öffne ihn in der Dateien-App.
 
-Du hast jetzt einen Ordner namens `signal-export-` mit dem Datum dahinter. Um ihn hier zu öffnen, halte ihn in der Dateien-App gedrückt und tippe auf **Komprimieren**: Das macht eine ZIP-Datei daraus, die WhatsAnalyze direkt öffnet.
+Du hast jetzt einen Ordner namens `signal-export-` mit dem Datum dahinter. Behalte ihn auf deinem Gerät und öffne den gewünschten Chat wie unten beschrieben.
 
 ## [Auf Android]{#android}
 
@@ -25,22 +27,22 @@ Du hast jetzt einen Ordner namens `signal-export-` mit dem Datum dahinter. Um ih
 5. Tippe auf **Ordner wählen**, such einen Ordner aus (zum Beispiel **Downloads**) und erlaube Signal, ihn zu nutzen.
 6. Warte, bis der Export fertig ist.
 
-Signal legt einen Ordner namens `signal-export-` mit dem Datum dahinter an. Pack ihn in deinem Dateimanager als ZIP (gedrückt halten › **Komprimieren**), oder öffne nur die Datei `main.jsonl` darin, wenn dir der Text reicht.
-
-Signal schaltet den Export auf Android nach und nach frei. Wenn **Chat-Verlauf exportieren** noch nicht in deinen Einstellungen steht, aktualisiere Signal im Play Store und schau in ein paar Tagen wieder nach.
+Signal legt einen Ordner namens `signal-export-` mit dem Datum dahinter an. Wenn **Chat-Verlauf exportieren** fehlt, aktualisiere Signal im Play Store.
 
 ## Am Computer
 
-Signal Desktop kann keine Chats exportieren. Exportiere auf dem Handy und kopier den Ordner oder die ZIP-Datei auf den Computer, wenn du ihn dort öffnen willst.
+Öffne in Signal Desktop **Einstellungen › Chats › Chat-Verlauf exportieren**. Wähle, ob du Medien einschließen möchtest, und speichere den Export in einem lokalen Ordner. Er enthält die Chats, die auf diesem Computer verfügbar sind.
 
 ## [Den Export hier öffnen]{#open}
 
-Zieh die ZIP-Datei des Ordners oder nur seine `main.jsonl` in das Feld unten. Signal exportiert alle Chats auf einmal, deshalb fragt WhatsAnalyze, welchen du öffnen willst: Einzelchats und Gruppen, die größten zuerst.
+Für die Analyse auf diesem Gerät öffnest du `main.jsonl` im Feld unten. Wenn du Medien einbeziehen willst, kannst du stattdessen eine lokale ZIP-Datei öffnen. Erstelle sie über **Komprimieren** in der Dateien-App oder im Dateimanager. Wenn du den gesamten Ordner komprimierst, teile die ZIP-Datei nicht: Sie enthält weiterhin alle exportierten Chats.
+
+Wenn der Export mehrere Chats enthält, wähle den Chat für die Analyse aus. Die Auswahl beschränkt die Analyse, ändert aber die Originaldatei nicht. Wenn du nur dieses Gespräch teilen willst, erstelle aus dem ausgewählten Chat ein [Chat-PDF](/de/tools/whatsapp-to-pdf/), statt den Signal-Export zu teilen.
 
 - **Mit der ZIP-Datei** kommen Fotos, Videos, Sprachnachrichten und Sticker mit, sodass ein PDF sie zeigen und das Beweis-PDF jede Datei mit einem Fingerabdruck versehen kann.
 - **Mit der main.jsonl allein** bekommst du alles andere: die Statistiken, die KI-Auswertung und ein PDF des Textes.
 
-Der Export wird in deinem Browser gelesen. Nichts wird hochgeladen.
+Der Originalexport wird in deinem Browser gelesen und nicht hochgeladen. Wenn du die Cloud-KI wählst, wird ein anonymisierter Auszug aus dem ausgewählten Chat gesendet.
 
 ## Was im Export steckt
 
@@ -52,7 +54,7 @@ Der Export ist eine Kopie, kein Backup: Signal kann ihn nicht wieder einlesen. U
 
 ## Wenn es nicht klappt
 
-- **In den Einstellungen gibt es keinen Export**: Aktualisiere Signal. Auf Android wird er noch freigeschaltet.
+- **In den Einstellungen gibt es keinen Export**: Aktualisiere Signal und schau erneut unter **Einstellungen › Chats** nach.
 - **WhatsAnalyze findet keinen Chat**: Zieh die ZIP-Datei des ganzen Ordners oder die `main.jsonl` darin hierher, nicht die `metadata.json` oder ein einzelnes Foto.
 - **Ein Chat fehlt in der Liste**: Chats ohne Nachrichten, Signals eigene Mitteilungen und Storys werden nicht angeboten.
 - **Einige Fotos fehlen**: Signal exportiert nur Medien, die auf dein Handy geladen wurden. Öffne den Chat, lass die Fotos laden und exportiere noch einmal.

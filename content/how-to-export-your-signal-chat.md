@@ -3,7 +3,9 @@ title: "How to export a Signal chat"
 description: "Signal can save your chats as a file on iPhone and Android, with or without photos. Here is how, step by step, and how to open the export right here."
 ---
 
-Since 2026, Signal can export your chat history: every one-on-one chat and group on your phone, in one folder, with the photos, videos and voice notes if you want them. Here is how on each phone, and how to open the export afterwards.
+Signal exports all eligible chats on the device at once, with or without media. It does not offer a one-chat export.
+
+**Before you zip or share anything:** The export is unencrypted. Its `main.jsonl` can contain messages from multiple conversations, even if you exported without media. Zipping the folder or removing `files/` does not remove the other chats. If you need a ZIP that contains only one chat, zip only a copy you have already filtered and verified, including only that chat’s media. Signal and WhatsAnalyze do not create that one-chat ZIP for you. If you can’t verify the contents, don’t share the archive.
 
 ## [On iPhone]{#iphone}
 
@@ -14,7 +16,7 @@ Since 2026, Signal can export your chat history: every one-on-one chat and group
 5. Tap **Choose Folder**, pick a place in the Files app (for example **On My iPhone**) and confirm it.
 6. When Signal says **Chat Export Complete**, tap **View in Files**.
 
-You now have a folder called `signal-export-` followed by the date. To open it here, keep your finger on the folder in the Files app and tap **Compress**: that makes a ZIP of it, which WhatsAnalyze opens as it is.
+You now have a folder called `signal-export-` followed by the date. Keep it on your device and follow the steps below to open a chat.
 
 ## [On Android]{#android}
 
@@ -25,22 +27,22 @@ You now have a folder called `signal-export-` followed by the date. To open it h
 5. Tap **Choose folder**, pick a folder (for example **Downloads**) and allow Signal to use it.
 6. Wait for **Chat export complete**.
 
-Signal writes a folder called `signal-export-` followed by the date. Zip it in your file manager (long press › **Compress**), or open just the `main.jsonl` file inside it if you only need the text.
-
-Signal is rolling the export out on Android. If **Export chat history** isn't in your settings yet, update Signal from the Play Store and check again in a few days.
+Signal writes a folder called `signal-export-` followed by the date. If **Export chat history** is missing, update Signal from the Play Store.
 
 ## On a computer
 
-Signal Desktop can't export chats. Export on your phone, then move the folder or ZIP to your computer if you want to open it there.
+In Signal Desktop, go to **Settings › Chats › Export chat history**. Choose whether to include media and save the export to a local folder. It includes the chats available on that computer.
 
 ## [Open the export here]{#open}
 
-Drop the ZIP of the folder, or just its `main.jsonl`, into the box below. Signal exports every chat at once, so WhatsAnalyze asks which one you want to open: one-on-one chats and groups, biggest first.
+For analysis on this device, open `main.jsonl` in the box below. To include media, you can open a local ZIP instead. To make one, use **Compress** in your Files app or file manager. If you zip the full folder, keep the ZIP private: it still holds all the exported chats.
+
+When the export has several chats, select the one you want to analyze. That choice limits the analysis, not what’s in the original file. If you want to share just that conversation, make a [chat PDF](/tools/whatsapp-to-pdf/) from the selected chat instead of sharing the Signal export.
 
 - **With the ZIP** the photos, videos, voice notes and stickers come along, so a PDF can show them and the court evidence PDF can fingerprint each one.
 - **With main.jsonl alone** you get everything else: the statistics, the AI reading and a PDF of the text.
 
-The export is read in your browser. Nothing is uploaded.
+The original export is read in your browser, not uploaded. If you choose cloud AI, an anonymized excerpt of the selected chat is sent.
 
 ## What's in the export
 
@@ -52,7 +54,7 @@ It is a copy, not a backup: Signal can't import it again. To move Signal to a ne
 
 ## Troubleshooting
 
-- **There is no export in the settings**: update Signal. On Android it is still rolling out.
+- **There is no export in the settings**: update Signal and check **Settings › Chats** again.
 - **WhatsAnalyze says it found no chat**: drop the ZIP of the whole folder, or the `main.jsonl` inside it, not `metadata.json` or a single photo.
 - **A chat is missing from the list**: chats with no messages, Signal's own announcements and stories aren't offered.
 - **Some photos are missing**: Signal only exports media that was downloaded to your phone. Open the chat, let the photos load, then export again.

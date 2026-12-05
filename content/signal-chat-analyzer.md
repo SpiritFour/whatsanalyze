@@ -27,9 +27,9 @@ Everything WhatsAnalyze does with a WhatsApp chat works with a Signal chat:
 
 ## [How it works]{#how}
 
-1. **Export your chats in Signal**: Settings › Chats › Export chat history on Android, Export Chats on iPhone. The [export guide](/how-to-export-your-signal-chat/) shows every step.
-2. **Open the export here**: the ZIP of the export folder, or just the `main.jsonl` inside it.
-3. **Pick the chat**: Signal exports every chat at once, so WhatsAnalyze lists them, biggest first, and opens the one you choose.
+1. **Export your chats in Signal**: go to Settings › Chats and choose the export option. The [export guide](/how-to-export-your-signal-chat/) shows the steps for iPhone, Android and Desktop.
+2. **Open the export on this device**: use `main.jsonl` for text or a local ZIP if you also need media. Both can contain all exported conversations. Don’t share the original file or the full ZIP.
+3. **Pick the chat**: WhatsAnalyze analyzes the conversation you choose. It does not remove other chats from the original archive.
 
 ## [Private by design]{#privacy}
 
@@ -46,9 +46,9 @@ Group changes, calls and safety number notices are left out, as WhatsApp's expor
 
 ## [Questions]{#faq}
 
-**Can Signal Desktop export chats?** No, only the iPhone and Android apps can. Export on your phone and move the file to your computer if you like.
+**Can Signal Desktop export chats?** Yes. In an up-to-date version, open Settings › Chats › Export chat history.
 
-**My Android phone has no export.** Signal is still rolling it out on Android. Update Signal and check again in a few days.
+**Can I export just one chat?** Signal’s built-in export can’t do that. Keep the original private. To share just the selected conversation, make a [chat PDF](/tools/whatsapp-to-pdf/) instead.
 
 **Is it free?** The statistics are, and so is the AI on your device. The full PDF is a one-time purchase after a free preview.
 

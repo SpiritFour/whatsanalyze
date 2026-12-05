@@ -34,7 +34,7 @@ export const messages = {
       checkedNote: "Steps last updated on {date}",
       nextTitle: "Then pick what you want to see",
       nextText:
-        "Drop the zipped export folder, or just its main.jsonl. It is read in your browser, not uploaded. Then pick what you want to see.",
+        "Signal exports all chats together. Open the file in your browser and pick one chat to analyze. Keep the original main.jsonl or ZIP private: picking a chat does not remove the others.",
       ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
     },
     exportGuidePage: {
@@ -2362,7 +2362,7 @@ export const messages = {
       checkedNote: "Schritte zuletzt aktualisiert am {date}",
       nextTitle: "Dann such dir aus, was du sehen willst",
       nextText:
-        "Zieh den gezippten Export-Ordner hierher, oder nur seine main.jsonl. Sie wird in deinem Browser gelesen, nicht hochgeladen. Dann such dir aus, was du sehen willst.",
+        "Signal exportiert alle Chats zusammen. Öffne die Datei im Browser und wähle einen Chat für die Analyse. Teile die ursprüngliche main.jsonl oder ZIP-Datei nicht: Die Auswahl entfernt keine anderen Chats.",
       ctaNote:
         "Im Browser gelesen · .zip oder main.jsonl · Statistiken kostenlos",
     },
