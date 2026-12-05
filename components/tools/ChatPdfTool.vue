@@ -450,6 +450,7 @@ import {
   loadDesignImage,
   saveDesignImage,
 } from "~/utils/pdf/designStore";
+import { messageAttachments } from "~/utils/messageAttachments";
 import { getAttachmentBytes } from "~/utils/attachments";
 import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import logo from "~/assets/whatsanalyze-logo-green-PWA.png";
@@ -1009,8 +1010,8 @@ async function collectChatImages() {
   chatImages.value = [];
   const found = [];
   const seen = new Set();
-  for (const message of chat.value?.chatObject || []) {
-    const fileName = message.attachment?.fileName;
+  const files = (chat.value?.chatObject || []).flatMap(messageAttachments);
+  for (const { fileName } of files) {
     if (!fileName || seen.has(fileName) || !/\.(jpe?g|png)$/i.test(fileName)) {
       continue;
     }

@@ -23,6 +23,8 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { isSystemMessage } from "~/utils/systemMessages";
 import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
+import { isSignalExport } from "~/utils/messengers/signal";
+import { pickChatFile } from "~/utils/messengers";
 
 export interface ParserResult {
   getMostUsedEmojis: EmojiAnalysis;
@@ -57,6 +59,8 @@ class Parser {
 
   async run(file: File): Promise<ParserResult> {
     const textData = await this.readFile(file);
+    // Wrapped selects Signal chats on the page and sends messages instead.
+    if (isSignalExport(textData)) throw new Error("signal_chat_not_selected");
     const messages = await whatsapp.parseString(textData, {
       parseAttachments: true,
     });
@@ -98,26 +102,13 @@ class Parser {
       if (text !== null) return text;
       const arrayBuffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuffer);
-      // iOS names the chat _chat.txt. Any other .txt in the archive can be an
-      // attachment, even another chat's export sent in this one.
-      const chat = zip.file("_chat.txt");
-      if (chat) return await chat.async("text");
-      for (const fileName of Object.keys(zip.files)) {
-        const entry = zip.files[fileName];
-        if (
-          !entry.dir &&
-          fileName.endsWith(".txt") &&
-          !fileName.includes("__MACOSX/")
-        ) {
-          return await entry.async("text");
-        }
-      }
+      // Picked as everywhere else: an attachment can be a .txt too, even
+      // another chat's export sent in this one.
+      const chat = pickChatFile(Object.keys(zip.files));
+      if (chat) return await zip.file(chat)!.async("text");
     }
     // Some phones hand over a .txt with no type at all.
-    if (
-      file.type === "text/plain" ||
-      file.name.toLowerCase().endsWith(".txt")
-    ) {
+    if (file.type === "text/plain" || /\.(?:txt|jsonl)$/i.test(file.name)) {
       return await file.text();
     }
     throw new Error("Unsupported file type");

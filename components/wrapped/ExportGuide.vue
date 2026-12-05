@@ -1,318 +1,291 @@
 <template>
-  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div
+    class="export-guide mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 text-gray-950 md:grid-cols-2 md:gap-12 md:px-6 md:py-4"
+  >
     <div>
-      <h2 class="text-3xl md:text-4xl font-bold mb-4">
-        {{ $t("exportGuide.title").split("WhatsApp")[0] }}<i>WhatsApp</i
-        >{{ $t("exportGuide.title").split("WhatsApp")[1] }}
+      <h2
+        class="mb-3 text-3xl font-extrabold leading-tight tracking-tight md:text-4xl"
+      >
+        <template v-if="titleParts">
+          {{ titleParts[0] }}<i>WhatsApp</i>{{ titleParts[1] }}
+        </template>
+        <template v-else>{{ title }}</template>
       </h2>
-      <p class="mb-4">
-        In depth guide to export your WhatsApp Chat data from your Android or
-        iOS phone.
+      <p class="mb-6 text-base text-gray-950/75 md:text-lg">
+        {{ t("exportGuide.subtitle") }}
       </p>
 
-      <div>
+      <div
+        role="tablist"
+        :aria-label="t('exportGuide.systemLabel')"
+        class="mb-5 inline-flex rounded-full bg-gray-950 p-1 shadow-lg shadow-gray-950/20"
+      >
         <button
-          :class="{
-            'bg-green-600': selectedSystem === 'iOS',
-          }"
-          class="inline-block mt-4 bg-black px-5 py-2 rounded-full rounded-r-none font-semibold hover:bg-green-800 transition-colors"
-          @click="changeSystemTo('iOS')"
+          v-for="system in SYSTEMS"
+          :id="`export-guide-tab-${system}`"
+          :key="system"
+          role="tab"
+          type="button"
+          :aria-selected="selectedSystem === system"
+          aria-controls="export-guide-steps"
+          :tabindex="selectedSystem === system ? 0 : -1"
+          :class="
+            selectedSystem === system
+              ? 'bg-white text-gray-950'
+              : 'text-white/75 hover:text-white'
+          "
+          class="rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          @click="changeSystemTo(system)"
+          @keydown.left.prevent="switchSystemByKey"
+          @keydown.right.prevent="switchSystemByKey"
         >
-          {{ $t("exportGuide.ios") }}
-        </button>
-        <button
-          :class="{
-            'bg-green-600': selectedSystem === 'Android',
-          }"
-          class="inline-block mt-4 bg-black px-5 py-2 rounded-full rounded-l-none font-semibold hover:bg-green-800 transition-colors"
-          @click="changeSystemTo('Android')"
-        >
-          {{ $t("exportGuide.android") }}
+          {{
+            system === "iOS" ? t("exportGuide.ios") : t("exportGuide.android")
+          }}
         </button>
       </div>
-
-      <ol class="mt-4">
-        <li
-          v-for="(instruction, idx) in instructions[selectedSystem]"
-          :key="`${selectedSystem}-${idx}`"
-          :class="{
-            'bg-gradient-red': selectedStep === idx,
-            'font-bold': selectedStep === idx,
-          }"
-          class="p-2 rounded-xl cursor-pointer"
-          @mouseover="selectedStep = idx"
-          @click="selectedStep = idx"
-        >
-          <div class="flex items-center">
-            <span
-              class="w-8 h-8 border-2 text-center rounded-full inline-block mr-2"
-            >
-              {{ idx + 1 }}
-            </span>
-            <div>
-              {{ instruction.text }}
-            </div>
-          </div>
-          <div v-if="isMobile && selectedStep === idx" class="mb-2 mt-4 pl-10">
-            <div class="relative max-w-[320px]" :style="frameWrapperStyle">
-              <span
-                aria-hidden="true"
-                class="absolute z-20 text-4xl drop-shadow pointer-events-none animate-bounce"
-                :style="pointerStyle(instruction.pointer)"
-              >
-                👇
-              </span>
-              <img
-                :src="`/img/instructions/frame${selectedSystem}.png`"
-                :alt="`${selectedSystem} frame overlay`"
-                class="pointer-events-none absolute inset-0 z-10 w-full select-none"
-              />
-              <img
-                :src="instruction.img"
-                :alt="`Step ${idx + 1} screenshot for ${selectedSystem}`"
-                class="relative z-0 w-full rounded-2xl shadow-lg"
-                :style="screenStyle(selectedSystem)"
-              />
-            </div>
-          </div>
-        </li>
-      </ol>
 
       <div
-        v-if="shouldShowMobileInfo"
-        class="mt-6 rounded-2xl border border-green-200 bg-green-50/80 p-4 text-sm leading-relaxed text-green-900 dark:border-green-600/50 dark:bg-green-900/10 dark:text-green-50/90"
+        id="export-guide-steps"
+        role="tabpanel"
+        :aria-labelledby="`export-guide-tab-${selectedSystem}`"
       >
-        <p class="mb-1 text-base font-semibold">
-          {{ infoContent.title }}
-        </p>
-        <p>
-          {{ infoContent.description }}
-        </p>
+        <ol class="space-y-1">
+          <li
+            v-for="(step, idx) in steps"
+            :id="`export-guide-step-${idx}`"
+            :key="`${selectedSystem}-${idx}`"
+            :class="
+              idx === selectedStep
+                ? 'bg-white/45 shadow-sm'
+                : 'hover:bg-white/20'
+            "
+            class="rounded-2xl transition-colors"
+          >
+            <button
+              type="button"
+              :aria-current="idx === selectedStep ? 'step' : undefined"
+              :class="{ 'font-semibold': idx === selectedStep }"
+              class="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-gray-950"
+              @click="goTo(idx)"
+            >
+              <span
+                :class="
+                  idx === selectedStep
+                    ? 'bg-gray-950 text-white'
+                    : 'border-2 border-gray-950/35'
+                "
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums"
+              >
+                {{ idx + 1 }}
+              </span>
+              <span>{{ step.text }}</span>
+            </button>
+
+            <!-- Phones: the screenshot opens under its step, with the way on
+               right below it, so nobody has to scroll to the arrows. -->
+            <div v-if="idx === selectedStep" class="px-3 pb-4 pt-1 md:hidden">
+              <div class="mx-auto max-w-[260px]">
+                <WrappedExportGuidePhone
+                  :system="selectedSystem"
+                  :src="step.img"
+                  :alt="screenshotAlt"
+                  :pointer="step.pointer"
+                />
+              </div>
+              <div class="mt-4">
+                <ExportGuideNav />
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
 
-      <div class="font-bold text-xl flex justify-between mx-auto w-20 my-8">
-        <ArrowLeftCircleIcon
-          class="w-8 h-8 hover:text-green-600 cursor-pointer hover:bg-white rounded-full"
-          @click="decrementIdx()"
-        />
-        <ArrowRightCircleIcon
-          class="w-8 h-8 hover:text-green-600 cursor-pointer hover:bg-white rounded-full"
-          @click="incrementIdx()"
-        />
+      <div
+        class="mt-6 rounded-2xl bg-white/60 p-4 text-sm leading-relaxed text-gray-900 md:hidden"
+      >
+        <p class="mb-1 text-base font-semibold">
+          {{ t("exportGuide.info.title") }}
+        </p>
+        <p>{{ t("exportGuide.info.description") }}</p>
+      </div>
+
+      <div class="mt-6 hidden md:block">
+        <ExportGuideNav />
       </div>
     </div>
-    <div v-if="!isMobile" class="flex items-center justify-center">
-      <div class="relative max-w-[350px]" :style="frameWrapperStyle">
-        <span
-          aria-hidden="true"
-          class="absolute z-20 text-5xl drop-shadow pointer-events-none animate-bounce"
-          :style="pointerStyle(activeInstructions.pointer)"
-        >
-          👇
-        </span>
-        <img
-          :src="`/img/instructions/frame${selectedSystem}.png`"
-          :alt="`${selectedSystem} frame overlay`"
-          class="pointer-events-none absolute inset-0 z-10 w-full select-none"
-        />
-        <img
-          :src="activeInstructions.img"
-          :alt="`Step ${selectedStep + 1} screenshot for ${selectedSystem}`"
-          class="relative z-0 w-full rounded-2xl shadow-lg"
-          :style="screenStyle(selectedSystem)"
+
+    <div class="hidden justify-center md:flex">
+      <div class="w-full max-w-[320px]">
+        <WrappedExportGuidePhone
+          :system="selectedSystem"
+          :src="activeStep.img"
+          :alt="screenshotAlt"
+          :pointer="activeStep.pointer"
         />
       </div>
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import {
-  ArrowLeftCircleIcon,
-  ArrowRightCircleIcon,
-} from "@heroicons/vue/24/solid";
-import type { CSSProperties } from "vue";
+  computed,
+  defineComponent,
+  h,
+  nextTick,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
+import { useI18n } from "#imports";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+} from "@heroicons/vue/20/solid";
+import {
+  GUIDE_SCREENS,
+  GUIDE_SYSTEMS,
+  type GuideSystem,
+} from "~/utils/wrapped/exportGuide";
 
-type System = "iOS" | "Android";
-type PointerStyle = CSSProperties | null;
+const { t } = useI18n();
 
-export default {
-  components: {
-    ArrowRightCircleIcon,
-    ArrowLeftCircleIcon,
+const SYSTEMS = GUIDE_SYSTEMS;
+
+const selectedSystem = ref<GuideSystem>("iOS");
+const selectedStep = ref(0);
+
+const title = computed(() => t("exportGuide.title"));
+// "WhatsApp" is set in italics; a translation without it renders plain.
+const titleParts = computed(() => {
+  const parts = title.value.split("WhatsApp");
+  return parts.length === 2 ? parts : null;
+});
+
+const steps = computed(() => {
+  const key =
+    selectedSystem.value === "iOS"
+      ? "exportGuide.iosSteps"
+      : "exportGuide.androidSteps";
+  return GUIDE_SCREENS[selectedSystem.value].map((screen, idx) => ({
+    ...screen,
+    text: t(`${key}.${idx}`),
+  }));
+});
+
+const activeStep = computed(() => steps.value[selectedStep.value]);
+const isFirst = computed(() => selectedStep.value === 0);
+const isLast = computed(() => selectedStep.value === steps.value.length - 1);
+
+const screenshotAlt = computed(() =>
+  t("exportGuide.screenshotAlt", {
+    step: selectedStep.value + 1,
+    system: selectedSystem.value,
+  }),
+);
+
+function changeSystemTo(system: GuideSystem) {
+  if (system === selectedSystem.value) return;
+  selectedSystem.value = system;
+  selectedStep.value = 0;
+}
+
+// Arrow keys move between the two tabs, as in any tablist.
+function switchSystemByKey() {
+  const other = selectedSystem.value === "iOS" ? "Android" : "iOS";
+  changeSystemTo(other);
+  nextTick(() => document.getElementById(`export-guide-tab-${other}`)?.focus());
+}
+
+function goTo(idx: number) {
+  selectedStep.value = Math.min(Math.max(idx, 0), steps.value.length - 1);
+  // On a phone the open step moves as the steps above it close: keep it in
+  // view. On a desktop the list does not move, so this does nothing.
+  nextTick(() =>
+    document
+      .getElementById(`export-guide-step-${selectedStep.value}`)
+      ?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+  );
+}
+
+// Fetch the next screenshot ahead, so "Next" never shows a blank phone.
+watch(
+  [selectedSystem, selectedStep],
+  () => {
+    if (!import.meta.client) return;
+    const next = steps.value[selectedStep.value + 1];
+    if (next) new Image().src = next.img;
   },
-  data() {
-    return {
-      selectedSystem: "iOS" as "iOS" | "Android",
-      selectedStep: 0,
-      isMobile: false,
-      mobileQuery: null as MediaQueryList | null,
-      // Adjust these coordinates to move the 👇 overlay for specific steps.
-      pointerLayouts: {
-        iOS: [
-          { top: "20%", left: "20%" },
-          { top: "3%" },
-          { top: "77%", left: "20%" },
-          { top: "83%", left: "40%" },
-          { top: "45%", left: "53%" },
-          { top: "40%", left: "20%" },
-          { top: "60%" },
-        ] as PointerStyle[],
-        Android: [
-          { top: "50%", left: "70%" },
-          { top: "7%", left: "80%" },
-          { top: "32%" },
-          { top: "22%" },
-          { top: "45%", left: "20%" },
-          { top: "75%", left: "10%" },
-        ] as PointerStyle[],
-      } as Record<System, PointerStyle[]>,
-      screenStyles: {
-        iOS: {
-          width: "88%",
-          marginTop: "5.3%",
-        },
-        Android: {
-          width: "100%",
-          marginTop: "0%",
-        },
-      } as Record<System, CSSProperties | undefined>,
-      screenStylesMobile: {
-        iOS: {
-          width: "88%",
-          transform: "translateY(2.8%)",
-        },
-        Android: undefined,
-      } as Record<System, CSSProperties | undefined>,
-    };
+  { immediate: true },
+);
+
+onMounted(() => {
+  // Open the guide for the phone the visitor is holding. After mount, so the
+  // prerendered page and the first client render agree.
+  if (/android/i.test(navigator.userAgent)) changeSystemTo("Android");
+});
+
+const navButton =
+  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950";
+
+// Back · Step x of n · Next — and on the last step, the way to the upload.
+// Rendered twice (under the open step on phones, under the list on
+// desktops), so it is a small local component rather than a copy.
+const ExportGuideNav = defineComponent({
+  setup() {
+    return () =>
+      h("div", { class: "flex items-center justify-between gap-3" }, [
+        h(
+          "button",
+          {
+            type: "button",
+            class: `${navButton} bg-gray-950/10 text-gray-950 enabled:hover:bg-gray-950/20 disabled:opacity-40`,
+            disabled: isFirst.value,
+            onClick: () => goTo(selectedStep.value - 1),
+          },
+          [
+            h(ArrowLeftIcon, { class: "h-4 w-4", "aria-hidden": "true" }),
+            t("exportGuide.back"),
+          ],
+        ),
+        h(
+          "span",
+          {
+            class: "text-sm font-semibold tabular-nums text-gray-950/70",
+            "aria-live": "polite",
+          },
+          t("exportGuide.step", {
+            current: selectedStep.value + 1,
+            total: steps.value.length,
+          }),
+        ),
+        isLast.value
+          ? h(
+              "a",
+              {
+                href: "#top",
+                class: `${navButton} bg-gray-950 text-white no-underline hover:bg-gray-800`,
+              },
+              [
+                t("exportGuide.upload"),
+                h(ArrowUpIcon, { class: "h-4 w-4", "aria-hidden": "true" }),
+              ],
+            )
+          : h(
+              "button",
+              {
+                type: "button",
+                class: `${navButton} bg-gray-950 text-white hover:bg-gray-800`,
+                onClick: () => goTo(selectedStep.value + 1),
+              },
+              [
+                t("exportGuide.next"),
+                h(ArrowRightIcon, { class: "h-4 w-4", "aria-hidden": "true" }),
+              ],
+            ),
+      ]);
   },
-  computed: {
-    activeInstructions() {
-      return this.instructions[this.selectedSystem][this.selectedStep];
-    },
-    shouldShowMobileInfo() {
-      return this.isMobile;
-    },
-    infoContent() {
-      return {
-        title: this.$t("exportGuide.info.title") as string,
-        description: this.$t("exportGuide.info.description") as string,
-      };
-    },
-    frameWrapperStyle(): CSSProperties {
-      return {
-        width: "100%",
-        aspectRatio: "854 / 1716",
-      };
-    },
-    instructions() {
-      // iOS: 7 steps, Android: 6 steps
-      const iosSteps = Array.from({ length: 7 }, (_, idx) => ({
-        text: this.$t(`exportGuide.iosSteps.${idx}`) as string,
-        img: `/img/instructions/iOS/Frame${idx + 1}.png`,
-        pointer: this.pointerLayouts.iOS[idx],
-      }));
-
-      const androidSteps = Array.from({ length: 6 }, (_, idx) => ({
-        text: this.$t(`exportGuide.androidSteps.${idx}`) as string,
-        img: `/img/instructions/Android/${idx + 1}.png`,
-        pointer: this.pointerLayouts.Android[idx],
-      }));
-
-      return {
-        iOS: iosSteps,
-        Android: androidSteps,
-      };
-    },
-  },
-  mounted() {
-    this.registerBreakpointListener();
-  },
-  beforeUnmount() {
-    this.unregisterBreakpointListener();
-  },
-  methods: {
-    changeSystemTo(system: System) {
-      this.selectedStep = 0;
-      this.selectedSystem = system;
-    },
-    decrementIdx(): void {
-      this.selectedStep = Math.min(this.selectedStep - 1, 0);
-    },
-    incrementIdx(): void {
-      this.selectedStep = Math.min(
-        this.selectedStep + 1,
-        this.instructions[this.selectedSystem].length - 1,
-      );
-    },
-    handleBreakpointChange(event: MediaQueryListEvent) {
-      this.isMobile = event.matches;
-    },
-    registerBreakpointListener() {
-      if (typeof window === "undefined") {
-        return;
-      }
-      this.mobileQuery = window.matchMedia("(max-width: 767px)");
-      this.isMobile = this.mobileQuery.matches;
-      if (this.mobileQuery.addEventListener) {
-        this.mobileQuery.addEventListener(
-          "change",
-          this.handleBreakpointChange,
-        );
-      } else {
-        this.mobileQuery.addListener(this.handleBreakpointChange);
-      }
-    },
-    unregisterBreakpointListener() {
-      if (!this.mobileQuery) {
-        return;
-      }
-      if (this.mobileQuery.removeEventListener) {
-        this.mobileQuery.removeEventListener(
-          "change",
-          this.handleBreakpointChange,
-        );
-      } else {
-        this.mobileQuery.removeListener(this.handleBreakpointChange);
-      }
-    },
-    pointerStyle(pointerOverrides?: PointerStyle) {
-      const baseStyle: CSSProperties = {
-        top: "1rem",
-        left: "50%",
-        transform: "translate(-50%, 0)",
-      };
-
-      if (!pointerOverrides) {
-        return baseStyle;
-      }
-
-      return {
-        ...baseStyle,
-        ...pointerOverrides,
-      };
-    },
-    screenStyle(system: System) {
-      const baseStyle: CSSProperties = {
-        display: "block",
-        marginLeft: "auto",
-        marginRight: "auto",
-      };
-
-      const desktopStyle = this.screenStyles[system];
-      const mobileStyle = this.screenStylesMobile[system];
-      const style =
-        this.isMobile && mobileStyle !== undefined ? mobileStyle : desktopStyle;
-
-      if (!style) {
-        return baseStyle;
-      }
-
-      return {
-        ...baseStyle,
-        ...style,
-      };
-    },
-  },
-};
+});
 </script>

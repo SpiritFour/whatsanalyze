@@ -1,3 +1,4 @@
+import { messageAttachments } from "~/utils/messageAttachments";
 import { contrast, resolveStyle, textOn } from "~/utils/pdf/chatDesign";
 import { allChatFontFaceCss, chatFontFamily } from "~/utils/pdf/chatFonts";
 import { messageToHtml } from "~/utils/pdf/emoji";
@@ -121,7 +122,18 @@ export async function prepareChatMessages(
   const known = new Set(participants);
   const prepared: ChatViewMessage[] = [];
 
-  for (const message of messages) {
+  // A photo per preview bubble, without changing the source message count.
+  const viewMessages = messages.flatMap((message) => [
+    message,
+    ...messageAttachments(message)
+      .slice(1)
+      .map((attachment) => ({
+        ...message,
+        attachment,
+        message: attachment.label || `<attached: ${attachment.fileName}>`,
+      })),
+  ]);
+  for (const message of viewMessages) {
     const isSystem =
       !message.author ||
       message.author.toLowerCase() === "system" ||

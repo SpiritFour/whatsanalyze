@@ -81,6 +81,13 @@
   border-color: #e5e7eb;
 }
 
+/* Preflight's list reset. Without it every <ol>/<ul> under /wrapped showed
+   the browser's own "1." numbers and bullets next to the markers the
+   components draw themselves (the export guide's numbered circles). */
+:where(.wrapped-scope) :where(ol, ul, menu) {
+  list-style: none;
+}
+
 /* Explicit filter blur class to guarantee smooth blur on gradient circles */
 .wrapped-scope .blur-3xl {
   filter: blur(64px) !important;

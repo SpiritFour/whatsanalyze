@@ -1,0 +1,49 @@
+{
+  "description": "iPhone, German (dd.mm.yy), a group, exported without media: every '… weggelassen' line, both German deletion notices and the German edit mark.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Leo Brandt", "Mia Roth", "Noah Weber"],
+        "messages": 12,
+        "systemMessages": 1,
+        "byAuthor": {
+          "Mia Roth": 4,
+          "Noah Weber": 5,
+          "Leo Brandt": 3
+        },
+        "first": "2026-03-05 18:00:00",
+        "last": "2026-03-06 07:55:00",
+        "stuff": {
+          "photo": 1,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 1,
+          "document": 0,
+          "contact": 1,
+          "other": 0,
+          "links": 0,
+          "deleted": 2,
+          "edited": 1
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Mia Roth",
+          "message": "‎Bild weggelassen"
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "‎Du hast diese Nachricht gelöscht."
+        },
+        {
+          "author": "Noah Weber",
+          "message": "Bin spät dran, sorry!"
+        }
+      ]
+    }
+  ]
+}

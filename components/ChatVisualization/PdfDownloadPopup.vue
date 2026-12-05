@@ -697,6 +697,7 @@
 <script>
 // file-saver is CJS: the named import resolves to undefined when Nitro
 // renders this component on the server, which 500s the whole prerender.
+import { messageAttachments } from "~/utils/messageAttachments";
 import FileSaver from "file-saver";
 import { toRaw } from "vue";
 import {
@@ -869,7 +870,8 @@ export default {
     media() {
       const names = new Set(
         (toRaw(this.chat).chatObject || [])
-          .map((message) => message.attachment?.fileName)
+          .flatMap(messageAttachments)
+          .map(({ fileName }) => fileName)
           .filter(Boolean),
       );
       const found = [...names].filter((name) =>

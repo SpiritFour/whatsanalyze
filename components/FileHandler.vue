@@ -19,7 +19,7 @@
         ref="fileInput"
         multiple
         type="file"
-        accept=".txt, .zip"
+        accept=".txt, .zip, .jsonl"
         @change="requestUploadFile"
       />
 
@@ -82,6 +82,7 @@
 import { analyticsChat } from "~/composables/useAnalytics";
 import {
   isZipFile,
+  NO_CHAT_CHOSEN,
   parseChatFile,
   parseSharedFiles,
 } from "~/composables/useChatTool";
@@ -170,6 +171,11 @@ export default {
         void (multiple ? clearUpload() : saveUpload(files[0]));
         this.updateMessages(chatObject);
       } catch (error) {
+        // Closing the "which chat?" dialog is no failure.
+        if (error?.message === NO_CHAT_CHOSEN) {
+          this.processing = false;
+          return;
+        }
         console.error("Chat parsing failed", error);
         this.showErrorMessage(error?.message);
       }

@@ -322,25 +322,31 @@
   },
   "exportGuide": {
     "title": "Wie exportierst du deinen WhatsApp-Chat?",
+    "subtitle": "Dauert etwa eine Minute. Wähle dein Handy und folge den Schritten.",
+    "systemLabel": "Dein Handy",
     "ios": "iOS",
     "android": "Android",
     "iosSteps": [
-      "Öffne WhatsApp und gehe in den gewünschten Chat",
+      "Öffne WhatsApp und gehe in den Chat, den du exportieren möchtest",
       "Tippe oben auf den Chat-Namen",
       "Scrolle nach unten und tippe auf „Chat exportieren“",
-      "Wähle „Ohne Medien“ oder „Mit Medien“",
-      "Wähle, wie du die Datei teilen möchtest (E-Mail, iCloud Drive, etc.)",
-      "Folge den Anweisungen zum Exportieren",
-      "Teile die exportierte .txt-Datei mit WhatsApp Wrapped"
+      "Wähle „Ohne Medien“: Die Datei ist kleiner und lädt schneller",
+      "Tippe auf „In Dateien sichern“",
+      "Wähle einen Ort wie „Auf meinem iPhone“ und tippe auf „Sichern“",
+      "Komm hierher zurück, tippe auf das Upload-Feld und wähle die Datei aus"
     ],
     "androidSteps": [
-      "Öffne WhatsApp und halte den gewünschten Chat gedrückt",
-      "Tippe auf das Drei-Punkte-Menü",
-      "Wähle „Mehr“ > „Chat exportieren“",
-      "Wähle „Ohne Medien“ oder „Mit Medien“",
-      "Wähle, wie du die Datei teilen möchtest",
-      "Teile die exportierte .txt-Datei mit WhatsApp Wrapped"
+      "Öffne den Chat, den du exportieren möchtest, und tippe oben rechts auf ⋮",
+      "Tippe auf „Mehr“",
+      "Tippe auf „Chat exportieren“",
+      "Wähle „Ohne Medien“",
+      "Speichere die Datei, z. B. in Drive, und lade sie dann hier hoch"
     ],
+    "step": "Schritt {current} von {total}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "upload": "Chat hochladen",
+    "screenshotAlt": "Schritt {step} auf {system}",
     "info": {
       "title": "Große Exporte besser am Computer bearbeiten",
       "description": "WhatsAnalyze verarbeitet alles lokal in deinem Browser, daher können riesige TXT- oder ZIP-Exporte Smartphones ausbremsen. Für eine flüssigere Analyse schicke die exportierte Datei zuerst an deinen Computer und starte sie dort."

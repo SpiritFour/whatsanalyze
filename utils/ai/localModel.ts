@@ -1,19 +1,11 @@
-import { z } from "zod";
 import * as Sentry from "@sentry/nuxt";
 import { isContextOverflow, localErrorCause } from "~/utils/ai/localErrors";
 import { checkLocalDevice } from "~/utils/ai/localCheck";
+import { namePeopleByAlias, withoutThinking } from "~/utils/ai/localReport";
+import { readChat } from "~/utils/ai/onDevice/pipeline";
+import { sliceText } from "~/utils/ai/onDevice/slices";
 import {
-  namePeopleByAlias,
-  readLocalReport,
-  withoutThinking,
-} from "~/utils/ai/localReport";
-import { splitParts } from "~/utils/ai/digest";
-import {
-  buildAnswerPrompt,
   buildCoachPrompt,
-  buildNotesPrompt,
-  buildPrompt,
-  insightsSchema,
   type AiAsk,
   type AiLanguage,
   type ChatDigest,
@@ -22,18 +14,29 @@ import {
   type CoachTurn,
 } from "~/functions/src/ai/insights";
 
+/** One message as the on-device pipeline reads it (buildDigest's `messages`). */
+type ChatLine = { t: number; a: string; x: string };
+/** One short model call of the pipeline (utils/ai/onDevice/tasks.js). */
+interface ModelTask {
+  name: string;
+  system: string;
+  prompt: string;
+  schema: object;
+  maxTokens: number;
+  temperature: number;
+}
+
 /**
  * The private half of the AI chat analysis: a small open model downloaded
  * once into the browser cache and run on the device's GPU through WebLLM.
  * Nothing leaves the device; the price is a one-time download and a model far
  * less perceptive than the cloud one.
  *
- * Same prompt and schema as the cloud (functions/src/ai/insights.ts). The
- * models' context is 4k tokens — a few hundred messages — so a longer sample
- * is read in parts: the model takes short notes on each, then writes the
- * report from the notes. The schema is spelled out in the prompt because a
- * model this size needs telling what each field is for; the grammar alone
- * only keeps the JSON valid.
+ * The reading is not the cloud's prompt made smaller: a 1-2B model asked
+ * for a whole report linked moments years apart, invented people and cut
+ * its JSON off. Here it only describes a few short excerpts the code picked
+ * (utils/ai/onDevice), and everything with a number is counted in code. The
+ * coach still uses the cloud's prompt on a short excerpt (coachLocally).
  */
 
 export interface LocalModel {
@@ -77,6 +80,9 @@ const MOBILE = (f16: boolean): LocalModel => ({
   qwen: false,
   small: true,
 });
+
+/** Both models by the devices they're for: the eval harness picks one. */
+export const LOCAL_MODELS = { desktop: DESKTOP, mobile: MOBILE };
 
 /**
  * Where an on-device analysis is. `elapsed` is seconds into that phase;
@@ -389,22 +395,50 @@ async function step<T>(
   }
 }
 
+/** A run's finished steps, kept until the reading is done (see readChat). */
+const STEPS_KEY = "whatsanalyze_ai_steps";
+
+const readSteps = () => {
+  try {
+    return JSON.parse(storage.get(STEPS_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+};
+
+/** The digest's transcript as messages, for a caller that has no others. */
+const fromTranscript = (transcript: string): ChatLine[] =>
+  transcript.split("\n").flatMap((line) => {
+    const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) (Person [A-Z]+): (.*)$/.exec(
+      line,
+    );
+    return m
+      ? [{ t: new Date(`${m[1]}T${m[2]}`).getTime(), a: m[3], x: m[4] }]
+      : [];
+  });
+
+/**
+ * The on-device reading (utils/ai/onDevice/README.md): the numbers are
+ * counted in code over every message, and the model only describes a few
+ * short excerpts and, if asked, answers the question, each in one short
+ * call held to a JSON schema. Every slot it fills is checked and has a
+ * template to fall back on, so a weak answer costs a sentence, not the
+ * reading. Finished steps are kept, so a run the phone cut short resumes.
+ */
 export async function analyzeLocally(
   model: LocalModel,
   digest: ChatDigest,
   language: AiLanguage,
   onProgress: (_progress: AiProgress) => void,
-  ask?: AiAsk,
-): Promise<{ insights: ChatInsights; parts: string[] }> {
-  // Line boundaries can leave one part over; the oldest goes, not the latest.
-  const parts = splitParts(digest.transcript, model.partChars).slice(
-    -model.maxParts,
-  );
-
+  ask?: AiAsk & { preset?: string | null },
+  messages?: ChatLine[],
+  /** Starts and average replies as the results page counts them (buildDigest). */
+  counts?: object | null,
+): Promise<{ insights: ChatInsights; parts: string[]; log: unknown[] }> {
   // The first call also loads the model (a download, the first time). Report
   // that as such, and start the clock for the reading estimate once it's done.
   let readStart = performance.now();
-  let current: AiProgress = { phase: "write", total: parts.length };
+  let current: AiProgress = { phase: "read", done: 0, total: 1, elapsed: 0 };
   const onLoad = (p: AiProgress) => {
     onProgress(p);
     if (p.phase === "download" && p.progress >= 1) {
@@ -412,136 +446,67 @@ export async function analyzeLocally(
       onProgress(current);
     }
   };
+  const aliases = digest.participants.map((p) => p.alias);
 
-  // A short chat is analyzed straight from the transcript. Up to half a
-  // part: with the schema in the same prompt, a full part left the report
-  // a few hundred tokens, and in German or Spanish it was cut off mid-list.
-  let notes: string[] | undefined;
-  if (parts.length > 1 || parts[0].length > model.partChars / 2) {
-    notes = [];
-    for (const [i, part] of parts.entries()) {
-      current = {
-        phase: "read",
-        done: i,
-        total: parts.length,
-        elapsed: (performance.now() - readStart) / 1000,
-      };
-      onProgress(current);
-      const note = await step(() =>
-        fitted((cut) => {
-          const { system, prompt } = buildNotesPrompt(
-            digest,
-            cut(part),
-            i,
-            parts.length,
-            ask,
-          );
-          return complete(
-            model,
-            "read",
-            {
-              messages: [
-                { role: "system", content: system },
-                { role: "user", content: prompt },
-              ],
-              max_tokens: 180,
-              temperature: 0.3,
-              frequency_penalty: 0.4,
-              ...thinkingOff(model),
-            },
-            onLoad,
-          );
-        }),
-      );
-      notes.push(note.content.trim());
-    }
-  }
-  current = { phase: "write", total: parts.length };
-  onProgress(current);
-
-  const schema = JSON.stringify(z.toJSONSchema(insightsSchema));
-  // Shortened only if the context can't hold it: notes never get that long.
-  const shortened = (cut: (_text: string) => string) => ({
-    ...digest,
-    transcript: cut(digest.transcript),
-  });
-  // The report without the answer: the question gets its own call below.
-  const insights = await step(async () => {
-    const { content, finish } = await fitted((cut) => {
-      const { system, prompt } = buildPrompt(
-        shortened(cut),
-        language,
-        notes,
-        // Who they are and the background, without the question.
-        ask ? { me: ask.me, background: ask.background } : undefined,
-      );
-      return complete(
-        model,
-        "write",
-        {
-          messages: [
-            {
-              role: "system",
-              content: `${system}\nAnswer with JSON matching this schema:\n${schema}`,
-            },
-            { role: "user", content: prompt },
-          ],
-          response_format: { type: "json_object", schema },
-          // A report in German or Spanish runs to ~1,000 tokens, which is
-          // where this used to cut it off. Past what the context has left,
-          // WebLLM stops on its own; readLocalReport keeps what's complete.
-          max_tokens: 1600,
-          temperature: 0.6,
-          // The first phone report said "travel plans" once per person, three
-          // times over. Penalising repeats is cheap and helps a 1B model most.
-          frequency_penalty: 0.5,
-          presence_penalty: 0.3,
-          ...thinkingOff(model),
-        },
-        onLoad,
-      );
-    });
-    const parsed = insightsSchema.safeParse(readLocalReport(content));
-    if (!parsed.success) {
-      throw Object.assign(new Error("local_invalid"), {
-        finish,
-        chars: content.length,
-      });
-    }
-    return namePeopleByAlias(
-      parsed.data,
-      digest.participants.map((p) => p.alias),
-    );
-  }, true);
-
-  if (ask?.question) {
-    const reply = await step(() =>
-      fitted((cut) => {
-        const answer = buildAnswerPrompt(shortened(cut), language, notes, {
-          ...ask,
-          question: ask.question!,
-        });
-        return complete(
+  const result = await readChat({
+    messages: messages?.length ? messages : fromTranscript(digest.transcript),
+    aliases,
+    lang: language,
+    ask,
+    device: model.small ? "mobile" : "desktop",
+    complete: (task: ModelTask) =>
+      step(async () => {
+        const reply = await complete(
           model,
-          "write",
+          "read",
           {
             messages: [
-              { role: "system", content: answer.system },
-              { role: "user", content: answer.prompt },
+              { role: "system", content: task.system },
+              { role: "user", content: task.prompt },
             ],
-            max_tokens: 300,
-            temperature: 0.5,
-            frequency_penalty: 0.5,
+            response_format: {
+              type: "json_object",
+              schema: JSON.stringify(task.schema),
+            },
+            max_tokens: task.maxTokens,
+            temperature: task.temperature,
             ...thinkingOff(model),
           },
           onLoad,
-        );
+        ).catch((error) => {
+          // A prompt over the context costs that step its slots, not the
+          // reading; anything else (download, GPU) fails the run.
+          if (isContextOverflow(String(error?.message))) {
+            error.recoverable = true;
+          }
+          throw error;
+        });
+        return reply.content;
       }),
-    );
-    insights.answer = reply.content;
-  }
+    onProgress: ({ done, total, step: at }) => {
+      current =
+        at === "write"
+          ? { phase: "write", total }
+          : {
+              phase: "read",
+              done,
+              total,
+              elapsed: (performance.now() - readStart) / 1000,
+            };
+      onProgress(current);
+    },
+    counts,
+    saved: readSteps(),
+    onSave: (state) => storage.set(STEPS_KEY, JSON.stringify(state)),
+  });
+  storage.set(STEPS_KEY, null);
 
-  return { insights, parts };
+  return {
+    insights: namePeopleByAlias(result.insights, aliases),
+    parts: result.slices.map(sliceText),
+    // What each step answered and why a slot fell back: for the eval.
+    log: result.log,
+  };
 }
 
 /**

@@ -241,6 +241,10 @@ async function persistCustomer(customer: Customer) {
   // can we do also just an update of fields? so existing fields are not overwritten?
   await db.collection("subscriptions").doc(customer.id).set({
     email: customer.email,
+    // For looking a subscriber up by the address however they type it (the
+    // iOS app's unlock, lookupActiveSubscriptionByEmail). Every renewal
+    // rewrites this document, so older ones get it within a month.
+    emailLower: customer.email.trim().toLowerCase(),
     subscriptionId: customer.subscriptionId,
     customerId: customer.id,
     customerName: customer.name,

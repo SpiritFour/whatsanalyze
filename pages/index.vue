@@ -14,6 +14,20 @@
       :title="$t('analyzeInSeconds')"
       :subtitle="$t('homeLanding.heroSubtitle')"
     >
+      <template #title>
+        <i18n-t keypath="homeLanding.heroTitle" tag="span" scope="global">
+          <template #messenger>
+            <MessengerWord
+              :names="messengerNames"
+              :colors="messengers.map((app) => app.color)"
+              :index="activeMessenger"
+            />
+          </template>
+        </i18n-t>
+      </template>
+      <template #after-title>
+        <MessengerLogos :active="activeMessenger" />
+      </template>
       <div id="dropzone-slot" class="home-upload">
         <p class="home-upload__specs">
           <span class="home-upload__dot"></span>
@@ -178,6 +192,9 @@
 import { markRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
+import MessengerLogos from "~/components/landing/MessengerLogos.vue";
+import MessengerWord from "~/components/landing/MessengerWord.vue";
+import { useMessengerRotation } from "~/composables/useMessengerRotation";
 import {
   analyticsChat,
   analyticsTools,
@@ -200,7 +217,7 @@ import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 
 export default {
-  components: { OneTimePurchaseReturn },
+  components: { OneTimePurchaseReturn, MessengerLogos, MessengerWord },
   setup() {
     const { locale, t } = useI18n();
 
@@ -215,7 +232,16 @@ export default {
 
     const localePath = useLocalePath();
     const { allTools } = useToolsNav();
+    const { active: activeMessenger, messengers } = useMessengerRotation();
+    const messengerNames = computed(() =>
+      messengers.map((app) =>
+        t("homeLanding.heroMessenger", { messenger: app.name }),
+      ),
+    );
     return {
+      activeMessenger,
+      messengers,
+      messengerNames,
       locale,
       localePath,
       allTools,

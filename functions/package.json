@@ -24,6 +24,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.72",
     "@ai-sdk/openai": "^4.0.84",
+    "@apple/app-store-server-library": "^3.1.0",
     "ai": "^7.0.128",
     "firebase-admin": "^14.4.0",
     "firebase-functions": "^7.4.0",
