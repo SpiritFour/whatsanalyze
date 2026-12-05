@@ -363,6 +363,13 @@ test.describe("voice messages as text", () => {
       const downloadPromise = page.waitForEvent("download");
       await page.goto("/?session_id=cs_test_paid&payment_success=true");
       await expectTranscribedPdf(page, downloadPromise);
+      const transcripts = page.locator("#chat [data-chat-voice-transcript]");
+      await expect(transcripts).toHaveCount(2);
+      await expect(transcripts.first()).toHaveText(
+        /^Heard 1[56]\d{3} samples$/,
+      );
+      await page.reload();
+      await expect(transcripts).toHaveCount(2);
     });
 
     test("waits for the export when the audio did not come back", async ({

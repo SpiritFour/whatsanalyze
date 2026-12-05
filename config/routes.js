@@ -34,6 +34,7 @@ export const localizedPages = [
   "tools/chat-heatmap",
   "tools/what-to-reply",
   "tools/whatsapp-to-pdf",
+  "tools/voice-message-transcription",
   "what-brandon-thinks-alternative",
   "wrapped",
   "wrapped/results",

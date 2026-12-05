@@ -57,16 +57,25 @@
             <v-img contain width="100%" />
           </div>
 
-          <Attachment
+          <template
             v-for="(file, index) in messageAttachments(data)"
             :key="index"
-            :file-name="file.fileName"
-            :attachments="attachments || []"
-            :voice="
-              isVoiceAttachment(file.fileName, file.label ?? data.message)
-            "
           >
-          </Attachment>
+            <Attachment
+              :file-name="file.fileName"
+              :attachments="attachments || []"
+              :voice="
+                isVoiceAttachment(file.fileName, file.label ?? data.message)
+              "
+            />
+            <p
+              v-if="voiceTranscripts[file.fileName]"
+              class="voice-transcript"
+              data-chat-voice-transcript
+            >
+              {{ voiceTranscripts[file.fileName] }}
+            </p>
+          </template>
           <div
             v-if="!data.attachment || (data.message || '').includes('\n')"
             class="text-white message"
@@ -97,6 +106,8 @@
 </template>
 
 <script>
+import { chatFingerprint } from "~/utils/chatFingerprint";
+import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import { isVoiceAttachment } from "~/utils/pdf/voiceNote";
 import { messageAttachments } from "~/utils/messageAttachments";
 import { getDateString } from "~/utils/utils";
@@ -111,6 +122,12 @@ export default {
       selectedEgo: "",
       offset: 20,
     };
+  },
+  computed: {
+    voiceTranscripts() {
+      const fingerprint = chatFingerprint(this.chat);
+      return fingerprint ? transcriptsFor(fingerprint) : {};
+    },
   },
   methods: {
     messageAttachments,
@@ -188,6 +205,14 @@ export default {
 </script>
 
 <style scoped>
+.voice-transcript {
+  margin-top: 0.4rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid currentColor;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .scroll-stop {
   scroll-snap-align: start;
 }

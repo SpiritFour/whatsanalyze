@@ -32,6 +32,9 @@
       <NuxtLink :to="localePath('/how-to-export-your-whatsapp-chat')">
         {{ t("pdfPage.guideLink") }} →
       </NuxtLink>
+      <NuxtLink :to="localePath('/tools/voice-message-transcription')">
+        {{ t("voicePage.pdfLink") }} →
+      </NuxtLink>
       <NuxtLink :to="analysisPath" @click="trackAnalysis">
         {{ t("pdfPage.analysisLink") }} →
       </NuxtLink>
@@ -130,8 +133,8 @@ export default {
       ]),
     );
 
-    const contents = computed(() =>
-      [1, 2, 3].map((i) => ({
+    const contents = computed(() => [
+      ...[1, 2, 3].map((i) => ({
         icon: [
           "mdi-message-text-outline",
           "mdi-chart-box-outline",
@@ -140,7 +143,12 @@ export default {
         title: t(`pdfPage.card${i}Title`),
         text: t(`pdfPage.card${i}Text`),
       })),
-    );
+      {
+        icon: "mdi-message-text-outline",
+        title: t("voicePage.pdfLink"),
+        text: t("voicePage.description"),
+      },
+    ]);
 
     const steps = computed(() =>
       [1, 2, 3].map((i) => ({

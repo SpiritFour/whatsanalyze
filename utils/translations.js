@@ -872,6 +872,33 @@ export const messages = {
     pdfCustomizeLink: "Customise this PDF: styles, fonts, cover and more →",
     pdfMadeLocally: "Made on this device: your chat is never uploaded.",
     pdfStatusCharts: "Drawing your charts…",
+    voicePage: {
+      title: "Transcribe WhatsApp and Signal voice messages",
+      description:
+        "Turn WhatsApp and Signal voice notes into text with Pro. Read each transcript in the chat preview and include it in your chat PDF.",
+      pdfLink: "Voice message transcription",
+      cta: "Open the chat PDF tool",
+      stepsTitle: "How to transcribe voice messages",
+      privacyTitle: "Transcription on your device",
+      privacy:
+        "Your audio is processed in your browser and stays on this device. Choose a spoken language or let the model detect it.",
+      courtNote:
+        "The court evidence PDF indexes original attachments. Use the standard chat PDF to include voice transcripts in the conversation.",
+      steps: {
+        export: {
+          title: "Export with audio",
+          text: "Upload a WhatsApp export with media or a Signal export ZIP containing the audio files. For Signal, pick the conversation you want.",
+        },
+        transcribe: {
+          title: "Transcribe with Pro",
+          text: "Open Voice messages as text and start transcription. Keep the tab open while your browser processes the audio.",
+        },
+        review: {
+          title: "Read and save",
+          text: "Check the text under each voice note in the chat preview, then download the chat PDF with the transcripts included.",
+        },
+      },
+    },
     voiceTranscript: {
       needsMedia:
         "Their audio is not loaded: this chat was restored without its media. Drop the export (.zip with media) again to transcribe them.",
@@ -3257,6 +3284,33 @@ export const messages = {
     pdfMadeLocally:
       "Auf diesem Gerät erstellt: dein Chat wird nie hochgeladen.",
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
+    voicePage: {
+      title: "Sprachnachrichten aus WhatsApp und Signal transkribieren",
+      description:
+        "Wandle Sprachnachrichten aus WhatsApp und Signal mit Pro in Text um. Lies die Transkripte in der Chatvorschau und speichere sie im Chat-PDF.",
+      pdfLink: "Sprachnachrichten transkribieren",
+      cta: "Chat-PDF-Tool öffnen",
+      stepsTitle: "So transkribierst du Sprachnachrichten",
+      privacyTitle: "Transkription auf deinem Gerät",
+      privacy:
+        "Dein Browser verarbeitet die Audiodateien lokal. Wähle die gesprochene Sprache oder lass sie automatisch erkennen.",
+      courtNote:
+        "Das Beweis-PDF führt die Originalanhänge auf. Für Transkripte im Gespräch verwende das normale Chat-PDF.",
+      steps: {
+        export: {
+          title: "Mit Audiodateien exportieren",
+          text: "Lade einen WhatsApp-Export mit Medien oder eine Signal-ZIP mit Audiodateien hoch. Wähle bei Signal den gewünschten Chat.",
+        },
+        transcribe: {
+          title: "Mit Pro transkribieren",
+          text: "Öffne den Bereich für Sprachnachrichten und starte die Transkription. Lass den Tab dabei geöffnet.",
+        },
+        review: {
+          title: "Lesen und speichern",
+          text: "Prüfe den Text unter den Sprachnachrichten in der Vorschau und lade das Chat-PDF mit den Transkripten herunter.",
+        },
+      },
+    },
     voiceTranscript: {
       needsMedia:
         "Ihr Audio ist nicht geladen: Dieser Chat wurde ohne Medien wiederhergestellt. Lege den Export (.zip mit Medien) erneut ab, um sie zu transkribieren.",
@@ -5604,6 +5658,33 @@ export const messages = {
     pdfCustomizeLink: "Personaliza este PDF: estilos, fuentes, portada y más →",
     pdfMadeLocally: "Creado en este dispositivo: tu chat nunca se sube.",
     pdfStatusCharts: "Dibujando tus gráficos…",
+    voicePage: {
+      title: "Transcribe mensajes de voz de WhatsApp y Signal",
+      description:
+        "Convierte en texto las notas de voz de WhatsApp y Signal con Pro. Lee cada transcripción en la vista previa e inclúyela en el PDF del chat.",
+      pdfLink: "Transcripción de mensajes de voz",
+      cta: "Abrir la herramienta de PDF",
+      stepsTitle: "Cómo transcribir mensajes de voz",
+      privacyTitle: "Transcripción en tu dispositivo",
+      privacy:
+        "El navegador procesa el audio en tu dispositivo. Elige el idioma hablado o deja que el modelo lo detecte.",
+      courtNote:
+        "El PDF de pruebas enumera los archivos originales. Usa el PDF de chat estándar para incluir las transcripciones en la conversación.",
+      steps: {
+        export: {
+          title: "Exporta el chat con audio",
+          text: "Sube una exportación de WhatsApp con archivos multimedia o un ZIP de Signal con los audios. En Signal, elige la conversación.",
+        },
+        transcribe: {
+          title: "Transcribe con Pro",
+          text: "Abre la sección de mensajes de voz e inicia la transcripción. Mantén la pestaña abierta durante el proceso.",
+        },
+        review: {
+          title: "Lee y guarda",
+          text: "Revisa el texto debajo de cada nota de voz en la vista previa y descarga el PDF del chat con las transcripciones.",
+        },
+      },
+    },
     voiceTranscript: {
       needsMedia:
         "Su audio no está cargado: este chat se restauró sin sus archivos. Vuelve a soltar la exportación (.zip con archivos) para transcribirlas.",
@@ -7686,6 +7767,33 @@ export const messages = {
     pdfMadeLocally:
       "Criado neste dispositivo: a tua conversa nunca é carregada.",
     pdfStatusCharts: "A desenhar os teus gráficos…",
+    voicePage: {
+      title: "Transcreve mensagens de voz do WhatsApp e do Signal",
+      description:
+        "Converte mensagens de voz do WhatsApp e do Signal em texto com o Pro. Lê cada transcrição na pré-visualização e inclui-a no PDF da conversa.",
+      pdfLink: "Transcrição de mensagens de voz",
+      cta: "Abrir a ferramenta de PDF",
+      stepsTitle: "Como transcrever mensagens de voz",
+      privacyTitle: "Transcrição no teu dispositivo",
+      privacy:
+        "O navegador processa o áudio no teu dispositivo. Escolhe o idioma falado ou deixa o modelo detetá-lo.",
+      courtNote:
+        "O PDF de provas lista os anexos originais. Usa o PDF normal da conversa para incluir as transcrições.",
+      steps: {
+        export: {
+          title: "Exporta com áudio",
+          text: "Carrega uma exportação do WhatsApp com multimédia ou um ZIP do Signal com os ficheiros de áudio. No Signal, escolhe a conversa.",
+        },
+        transcribe: {
+          title: "Transcreve com o Pro",
+          text: "Abre a secção de mensagens de voz e inicia a transcrição. Mantém o separador aberto durante o processamento.",
+        },
+        review: {
+          title: "Lê e guarda",
+          text: "Revê o texto sob cada mensagem na pré-visualização e descarrega o PDF da conversa com as transcrições.",
+        },
+      },
+    },
     voiceTranscript: {
       needsMedia:
         "O áudio não está carregado: esta conversa foi restaurada sem os ficheiros. Volta a largar a exportação (.zip com ficheiros) para as transcrever.",
@@ -10039,6 +10147,33 @@ export const messages = {
     pdfMadeLocally:
       "Créé sur cet appareil : votre discussion n'est jamais envoyée.",
     pdfStatusCharts: "Dessin de vos graphiques…",
+    voicePage: {
+      title: "Transcrire les messages vocaux de WhatsApp et Signal",
+      description:
+        "Convertis les messages vocaux de WhatsApp et Signal en texte avec Pro. Lis les transcriptions dans l’aperçu et ajoute-les au PDF de la conversation.",
+      pdfLink: "Transcription des messages vocaux",
+      cta: "Ouvrir l’outil PDF",
+      stepsTitle: "Comment transcrire les messages vocaux",
+      privacyTitle: "Transcription sur ton appareil",
+      privacy:
+        "Ton navigateur traite l’audio sur ton appareil. Choisis la langue parlée ou laisse le modèle la détecter.",
+      courtNote:
+        "Le PDF de preuves répertorie les pièces jointes d’origine. Utilise le PDF standard de la conversation pour y inclure les transcriptions.",
+      steps: {
+        export: {
+          title: "Exporter avec les fichiers audio",
+          text: "Importe une exportation WhatsApp avec les médias ou un ZIP Signal contenant les fichiers audio. Pour Signal, choisis la conversation.",
+        },
+        transcribe: {
+          title: "Transcrire avec Pro",
+          text: "Ouvre la section des messages vocaux et lance la transcription. Garde l’onglet ouvert pendant le traitement.",
+        },
+        review: {
+          title: "Lire et enregistrer",
+          text: "Vérifie le texte sous chaque message vocal dans l’aperçu, puis télécharge le PDF avec les transcriptions.",
+        },
+      },
+    },
     voiceTranscript: {
       needsMedia:
         "Leur audio n’est pas chargé : cette discussion a été restaurée sans ses médias. Déposez à nouveau l’export (.zip avec médias) pour les transcrire.",
@@ -12389,6 +12524,33 @@ export const messages = {
     pdfMadeLocally:
       "Creato su questo dispositivo: la tua chat non viene mai caricata.",
     pdfStatusCharts: "Disegno dei tuoi grafici…",
+    voicePage: {
+      title: "Trascrivi i messaggi vocali di WhatsApp e Signal",
+      description:
+        "Converti in testo i messaggi vocali di WhatsApp e Signal con Pro. Leggi le trascrizioni nell’anteprima e includile nel PDF della chat.",
+      pdfLink: "Trascrizione dei messaggi vocali",
+      cta: "Apri lo strumento PDF",
+      stepsTitle: "Come trascrivere i messaggi vocali",
+      privacyTitle: "Trascrizione sul tuo dispositivo",
+      privacy:
+        "Il browser elabora l’audio sul tuo dispositivo. Scegli la lingua parlata o lascia che il modello la rilevi.",
+      courtNote:
+        "Il PDF per uso legale elenca gli allegati originali. Usa il PDF standard della chat per includere le trascrizioni nella conversazione.",
+      steps: {
+        export: {
+          title: "Esporta con l’audio",
+          text: "Carica un’esportazione WhatsApp con i file multimediali o uno ZIP di Signal con l’audio. Per Signal, scegli la conversazione.",
+        },
+        transcribe: {
+          title: "Trascrivi con Pro",
+          text: "Apri la sezione dei messaggi vocali e avvia la trascrizione. Tieni aperta la scheda durante l’elaborazione.",
+        },
+        review: {
+          title: "Leggi e salva",
+          text: "Controlla il testo sotto ogni messaggio vocale nell’anteprima e scarica il PDF della chat con le trascrizioni.",
+        },
+      },
+    },
     voiceTranscript: {
       needsMedia:
         "Il loro audio non è caricato: questa chat è stata ripristinata senza i media. Trascina di nuovo l’esportazione (.zip con media) per trascriverli.",
