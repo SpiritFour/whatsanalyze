@@ -1,3 +1,4 @@
+import { messageAttachments } from "../messageAttachments";
 import { SYSTEM_AUTHOR } from "~/utils/systemMessages";
 
 /**
@@ -88,7 +89,7 @@ export function summarize(messages) {
   let participantMessages = 0;
 
   for (const message of messages) {
-    if (message.attachment?.fileName) attachments++;
+    attachments += messageAttachments(message).length;
     if (message.author === SYSTEM_AUTHOR) continue;
     const time = timeOf(message.date);
     if (!Number.isFinite(time)) continue;

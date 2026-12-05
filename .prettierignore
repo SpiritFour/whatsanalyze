@@ -15,3 +15,5 @@ static/sw.js
 node_modules
 functions/lib
 nuxt.config.js
+# Exports exactly as the apps write them (tests/fixtures/importers)
+tests/fixtures/importers/*/*/export

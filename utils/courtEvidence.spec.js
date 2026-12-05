@@ -233,3 +233,30 @@ describe("formatFileSize", () => {
     expect(formatFileSize(NaN)).toBe("—");
   });
 });
+
+it("indexes each album file under one transcript line", () => {
+  const msg = {
+    ...message(
+      "Emma",
+      "Look what I found",
+      new Date("2026-03-01T12:00:00Z"),
+      "photo.jpg",
+    ),
+    additionalAttachments: [
+      {
+        fileName: "video.mp4",
+        label: "<attached: video.mp4>\nA video caption",
+      },
+    ],
+  };
+  const { rows, exhibits, stats } = buildTranscript([msg], ["Emma"]);
+  expect(stats.total).toBe(1);
+  expect(
+    exhibits.map(({ fileName, lineNumber }) => [fileName, lineNumber]),
+  ).toEqual([
+    ["photo.jpg", 1],
+    ["video.mp4", 1],
+  ]);
+  expect(rows[0].exhibit).toBe("A-01, A-02");
+  expect(rows[0].text).toContain("A video caption");
+});

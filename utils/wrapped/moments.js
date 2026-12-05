@@ -1,3 +1,4 @@
+import { messageAttachments } from "../messageAttachments";
 import {
   LAUGH,
   LINK,
@@ -110,9 +111,19 @@ export function getMoments(sorted) {
 
     // What was sent besides words.
     if (media) {
-      const kind = mediaKind(message);
-      stuff[kind] += 1;
-      if (kind === "voice") who.voice += 1;
+      const rest = messageAttachments(message).slice(1);
+      const files = [
+        message,
+        ...rest.map((attachment) => ({
+          attachment,
+          message: attachment.label,
+        })),
+      ];
+      for (const file of files) {
+        const kind = mediaKind(file);
+        stuff[kind] += 1;
+        if (kind === "voice") who.voice += 1;
+      }
     } else if (deleted) {
       stuff.deleted += 1;
       who.deleted += 1;

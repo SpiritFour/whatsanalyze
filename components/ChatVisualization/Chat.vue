@@ -58,12 +58,13 @@
           </div>
 
           <Attachment
-            v-if="data.attachment"
-            :attachment-promise="_getAttachment(data.attachment.fileName)"
+            v-for="(file, index) in messageAttachments(data)"
+            :key="index"
+            :attachment-promise="_getAttachment(file.fileName)"
           >
           </Attachment>
           <div
-            v-else
+            v-if="!data.attachment || (data.message || '').includes('\n')"
             class="text-white message"
             v-html="parseMessage(data.message)"
           ></div>
@@ -92,6 +93,7 @@
 </template>
 
 <script>
+import { messageAttachments } from "~/utils/messageAttachments";
 import { getDateString } from "~/utils/utils";
 import { getAttachment } from "~/utils/attachments.ts";
 import { analyticsChat } from "~/composables/useAnalytics";
@@ -107,6 +109,7 @@ export default {
     };
   },
   methods: {
+    messageAttachments,
     escapeHtml(text) {
       return text
         .replace(/&/g, "&amp;")
