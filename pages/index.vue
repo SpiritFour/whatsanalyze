@@ -189,7 +189,7 @@
 </template>
 
 <script>
-import { markRaw } from "vue";
+import { markRaw, toRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import MessengerLogos from "~/components/landing/MessengerLogos.vue";
@@ -428,8 +428,13 @@ export default {
       }
     },
     /** A saved chat opened from "Your chats": straight to its results. */
-    openSaved(saved) {
-      void this.showChat(saved, { scroll: true });
+    async openSaved(saved) {
+      await this.showChat(saved, { scroll: true });
+      const restored = await this.withKeptMedia(saved);
+      // A different chat may have opened while the archive was being read.
+      if (this.messages === toRaw(saved.messages)) {
+        this.attachments = restored.attachments;
+      }
     },
     /**
      * A chat that was just dropped on the page. The results render ~700px

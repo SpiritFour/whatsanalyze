@@ -54,7 +54,7 @@ const MIME_TYPES: Record<string, string> = {
   amr: "audio/amr",
 };
 
-function getMimeType(fileName: string): MimeTypeData {
+export function getAttachmentMimeType(fileName: string): MimeTypeData {
   const mimeTypeEnding =
     /\.([a-z0-9]+)$/i.exec(fileName)?.[1].toLowerCase() || "";
   const mimeType = Object.hasOwn(MIME_TYPES, mimeTypeEnding)
@@ -82,7 +82,7 @@ async function renderAttachment(
   // if the attachmentData is null (because we were not able to find the file)
   // we set the mimetype to the same format as an unknown file
   const mimeTypeData: MimeTypeData = attachmentData
-    ? getMimeType(fileName)
+    ? getAttachmentMimeType(fileName)
     : {
         mimeTypeGroup: MimeTypeGroup.other,
         mimeTypeEnding: fileName.split(".").pop() || "",

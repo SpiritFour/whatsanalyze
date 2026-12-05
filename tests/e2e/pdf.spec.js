@@ -199,6 +199,49 @@ test.describe("the PDF export", () => {
   });
 });
 
+test("renders uploaded photos and voice notes in the analyzer chat @ios", async ({
+  page,
+}) => {
+  const imageExport = await zipChatWithImage();
+  const zip = await JSZip.loadAsync(imageExport.buffer);
+  const chat = zip.file("_chat.txt");
+  zip.file(
+    "_chat.txt",
+    (await chat.async("string")) +
+      "\n1/2/21, 09:04 - John Doe: PTT-20210102-WA0001.opus (file attached)" +
+      "\n1/2/21, 09:05 - Jane Doe: IMG-missing.png (file attached)",
+  );
+  zip.file(
+    "PTT-20210102-WA0001.opus",
+    await fs.readFile(path.resolve(__dirname, "../fixtures/tone.opus")),
+  );
+  const file = {
+    ...imageExport,
+    buffer: await zip.generateAsync({
+      type: "nodebuffer",
+      compression: "DEFLATE",
+    }),
+  };
+  await page.goto("/");
+  await analyzeChat(page, file);
+  const chatWindow = page.locator("#chat");
+  const photo = chatWindow.locator('img[alt="IMG-0001.png"]');
+  await expect(photo).toBeVisible();
+  await expect
+    .poll(() => photo.evaluate((image) => image.naturalWidth))
+    .toBe(24);
+  const voice = chatWindow.locator('audio[title="PTT-20210102-WA0001.opus"]');
+  await expect(voice).toBeVisible();
+  await expect(chatWindow.getByText("IMG-missing.png")).toBeVisible();
+
+  const initialPhoto = await photo.getAttribute("src");
+  await page.locator(".library-chats__open").click();
+  await expect(photo).not.toHaveAttribute("src", initialPhoto);
+  await expect(photo).toBeVisible();
+  await expect(voice).toBeVisible();
+  await expect(chatWindow.getByText("IMG-missing.png")).toBeVisible();
+});
+
 test.describe("the analyzer's PDF", () => {
   const pages = (pdf) =>
     pdf.toString("latin1").match(/\/Type \/Page\b/g)?.length ?? 0;
