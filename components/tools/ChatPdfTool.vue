@@ -313,7 +313,7 @@
               :class="{ 'is-selected': previewTab === 'chat' }"
               @click="setPreviewTab('chat')"
             >
-              {{ t("pdfTool.previewLabel", { count: previewCount }) }}
+              {{ t("pdfTool.previewRegion") }}
             </button>
             <button
               id="cv-ptab-cover"
@@ -332,16 +332,60 @@
           <p v-if="isEmpty" class="chat-pdf__empty" data-empty role="status">
             {{ t("pdfTool.empty") }}
           </p>
-          <ChatPreview
+          <div
             v-show="previewTab === 'chat' && !isEmpty"
             id="cv-ppanel-chat"
             role="tabpanel"
             aria-labelledby="cv-ptab-chat"
-            :label="t('pdfTool.previewRegion')"
-            :html="previewHtml"
-            :css="previewCss"
-            :background="wallpaperUrl"
-          />
+          >
+            <div v-if="previewPages > 1" class="chat-pdf__preview-nav">
+              <p class="chat-pdf__preview-label" role="status">
+                {{
+                  t("pdfTool.previewRange", {
+                    start: previewStart + 1,
+                    end: previewEnd,
+                    total: filteredMessages.length,
+                  })
+                }}
+              </p>
+              <div class="chat-pdf__preview-actions">
+                <UiButton
+                  v-if="firstMediaPage >= 0 && firstMediaPage !== previewPage"
+                  size="sm"
+                  variant="secondary"
+                  data-preview-media
+                  @click="previewPage = firstMediaPage"
+                >
+                  {{ t("pdfTool.previewMedia") }}
+                </UiButton>
+                <UiButton
+                  size="sm"
+                  variant="secondary"
+                  :disabled="previewPage === 0"
+                  data-preview-prev
+                  @click="previewPage--"
+                >
+                  {{ t("pdfTool.previewPrevious") }}
+                </UiButton>
+                <UiButton
+                  size="sm"
+                  variant="secondary"
+                  :disabled="previewPage >= previewPages - 1"
+                  data-preview-next
+                  @click="previewPage++"
+                >
+                  {{ t("pdfTool.previewNext") }}
+                </UiButton>
+              </div>
+            </div>
+            <ChatPreview
+              :key="previewPage"
+              :label="t('pdfTool.previewRegion')"
+              :html="previewHtml"
+              :css="previewCss"
+              :background="wallpaperUrl"
+            />
+          </div>
           <CoverPreview
             v-if="previewTab === 'cover'"
             id="cv-ppanel-cover"
@@ -450,6 +494,7 @@ import {
   loadDesignImage,
   saveDesignImage,
 } from "~/utils/pdf/designStore";
+import { isVoiceAttachment } from "~/utils/pdf/voiceNote";
 import { messageAttachments } from "~/utils/messageAttachments";
 import { getAttachmentBytes } from "~/utils/attachments";
 import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
@@ -714,8 +759,46 @@ const chatView = computed(() => ({
   currentAssets,
 }));
 
-// ----- preview: the free sample's messages, in the chosen look
+// Keep the HTML preview bounded without hiding later messages in long chats.
+const previewPage = ref(0);
 const previewMessages = shallowRef([]);
+const previewStart = computed(() => previewPage.value * CHAT_SAMPLE_COUNT);
+const previewEnd = computed(() =>
+  Math.min(
+    previewStart.value + CHAT_SAMPLE_COUNT,
+    filteredMessages.value.length,
+  ),
+);
+const previewPages = computed(() =>
+  Math.ceil(filteredMessages.value.length / CHAT_SAMPLE_COUNT),
+);
+
+const firstMediaPage = computed(() => {
+  if (previewPages.value < 2) return -1;
+  const photoNames = new Set();
+  if (options.showMedia) {
+    for (const file of attachments.value) {
+      if (!file.zipEntry && !file.decompressedData) continue;
+      photoNames.add(file.name);
+      photoNames.add(file.name.split("/").pop());
+    }
+  }
+  const index = filteredMessages.value.findIndex((message) =>
+    messageAttachments(message).some(
+      ({ fileName, label }) =>
+        isVoiceAttachment(fileName, label ?? message.message) ||
+        (/\.(jpe?g|png)$/i.test(fileName) && photoNames.has(fileName)),
+    ),
+  );
+  return Math.floor(index / CHAT_SAMPLE_COUNT);
+});
+
+watch(filteredMessages, () => {
+  previewPage.value = 0;
+});
+watch(previewPage, () => {
+  previewMessages.value = [];
+});
 
 // Emoji as the PDF draws them (Twemoji artwork), not as this device's emoji
 // font: fetched once, in one request, only for a chat that has emoji.
@@ -729,23 +812,13 @@ watch(chat, async (current) => {
   if (!anyEmoji(texts)) return;
   emojiSprite.value = markRaw(await loadEmojiSprite());
 });
-const previewCount = computed(() => previewMessages.value.length);
-
-async function prepare(count) {
-  return await prepareChatMessages(
-    filteredMessages.value.slice(0, count),
-    toRaw(attachments.value),
-    participants.value,
-    { showMedia: options.showMedia, transcripts: voiceTranscripts.value },
-  );
-}
-
 watch(
   () => [
     chat.value,
     attachments.value,
     options.showMedia,
     filteredMessages.value,
+    previewPage.value,
     voiceTranscripts.value,
   ],
   async (_inputs, _oldInputs, onCleanup) => {
@@ -754,7 +827,12 @@ watch(
     onCleanup(() => {
       stale = true;
     });
-    const messages = await prepare(CHAT_SAMPLE_COUNT);
+    const messages = await prepareChatMessages(
+      filteredMessages.value.slice(previewStart.value, previewEnd.value),
+      toRaw(attachments.value),
+      participants.value,
+      { showMedia: options.showMedia, transcripts: voiceTranscripts.value },
+    );
     if (!stale) previewMessages.value = markRaw(messages);
   },
 );
@@ -764,7 +842,10 @@ function documentHtml(messages, design = options) {
   return chatViewHtml(
     {
       title: chatTitle.value,
-      labels: labels(messages.length, total),
+      labels: {
+        ...labels(previewEnd.value - previewStart.value, total),
+        notice: "",
+      },
       messages,
       colors: chat.value?.personColorMap || {},
       locale: locale.value,
@@ -1737,8 +1818,21 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
+.chat-pdf__preview-nav,
+.chat-pdf__preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-pdf__preview-nav {
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
 .chat-pdf__preview-label {
-  margin: 0 0 0.6rem;
+  margin: 0;
   font-size: 0.85rem;
   color: $wa-ink-muted;
   text-align: left;

@@ -158,7 +158,10 @@ export const messages = {
       printHint:
         "Prints the free preview (first 100 messages), exactly as in the PDF.",
       printHintFull: "Prints the whole chat, exactly as in the PDF.",
-      previewLabel: "Preview · first {count} messages",
+      previewRange: "Messages {start}–{end} of {total}",
+      previewMedia: "First photo or voice note",
+      previewPrevious: "Previous",
+      previewNext: "Next",
       subtitle: "{count} messages · {from} – {to}",
       previewNotice:
         "Preview: {shown} of {total} messages. The full PDF has them all.",
@@ -2557,7 +2560,10 @@ export const messages = {
       printHint:
         "Druckt die kostenlose Vorschau (erste 100 Nachrichten), genau wie im PDF.",
       printHintFull: "Druckt den ganzen Chat, genau wie im PDF.",
-      previewLabel: "Vorschau · erste {count} Nachrichten",
+      previewRange: "Nachrichten {start}–{end} von {total}",
+      previewMedia: "Erstes Foto oder erste Sprachnachricht",
+      previewPrevious: "Zurück",
+      previewNext: "Weiter",
       subtitle: "{count} Nachrichten · {from} – {to}",
       previewNotice:
         "Vorschau: {shown} von {total} Nachrichten. Das vollständige PDF enthält alle.",
@@ -4945,7 +4951,10 @@ export const messages = {
       printHint:
         "Imprime la vista previa gratuita (primeros 100 mensajes), igual que en el PDF.",
       printHintFull: "Imprime todo el chat, igual que en el PDF.",
-      previewLabel: "Vista previa · primeros {count} mensajes",
+      previewRange: "Mensajes {start}–{end} de {total}",
+      previewMedia: "Primera foto o nota de voz",
+      previewPrevious: "Anterior",
+      previewNext: "Siguiente",
       subtitle: "{count} mensajes · {from} – {to}",
       previewNotice:
         "Vista previa: {shown} de {total} mensajes. El PDF completo los incluye todos.",
@@ -7311,7 +7320,10 @@ export const messages = {
       printHint:
         "Imprime a pré-visualização gratuita (primeiras 100 mensagens), tal como no PDF.",
       printHintFull: "Imprime a conversa inteira, tal como no PDF.",
-      previewLabel: "Pré-visualização · primeiras {count} mensagens",
+      previewRange: "Mensagens {start}–{end} de {total}",
+      previewMedia: "Primeira foto ou mensagem de voz",
+      previewPrevious: "Anterior",
+      previewNext: "Seguinte",
       subtitle: "{count} mensagens · {from} – {to}",
       previewNotice:
         "Pré-visualização: {shown} de {total} mensagens. O PDF completo tem todas.",
@@ -9686,7 +9698,10 @@ export const messages = {
         "Imprime l'aperçu gratuit (100 premiers messages), exactement comme dans le PDF.",
       printHintFull:
         "Imprime toute la discussion, exactement comme dans le PDF.",
-      previewLabel: "Aperçu · {count} premiers messages",
+      previewRange: "Messages {start}–{end} sur {total}",
+      previewMedia: "Première photo ou premier message vocal",
+      previewPrevious: "Précédent",
+      previewNext: "Suivant",
       subtitle: "{count} messages · {from} – {to}",
       previewNotice:
         "Aperçu : {shown} messages sur {total}. Le PDF complet les contient tous.",
@@ -12071,7 +12086,10 @@ export const messages = {
       printHint:
         "Stampa l'anteprima gratuita (primi 100 messaggi), esattamente come nel PDF.",
       printHintFull: "Stampa tutta la chat, esattamente come nel PDF.",
-      previewLabel: "Anteprima · primi {count} messaggi",
+      previewRange: "Messaggi {start}–{end} di {total}",
+      previewMedia: "Prima foto o primo messaggio vocale",
+      previewPrevious: "Indietro",
+      previewNext: "Avanti",
       subtitle: "{count} messaggi · {from} – {to}",
       previewNotice:
         "Anteprima: {shown} di {total} messaggi. Il PDF completo li contiene tutti.",
