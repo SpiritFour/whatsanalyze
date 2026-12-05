@@ -211,7 +211,7 @@ import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useLibrary } from "~/composables/useLibrary";
 import { parseChatFile } from "~/composables/useChatTool";
-import { loadUpload } from "~/utils/uploadStore";
+import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
@@ -390,14 +390,23 @@ export default {
      */
     async withKeptMedia(restored) {
       const kept = await loadUpload();
-      if (!kept) return restored;
+      if (kept?.selection) {
+        const attachments = mediaForSelection(
+          kept.selection,
+          restored.messages,
+          restored.source,
+        );
+        return attachments ? { ...restored, attachments } : restored;
+      }
+      const file = kept?.file;
+      if (!file) return restored;
       const sources = restored.chat?.sources ?? [restored.source];
       const same = sources.some(
-        (source) => source?.name === kept.name && source?.size === kept.size,
+        (source) => source?.name === file.name && source?.size === file.size,
       );
       if (!same) return restored;
       try {
-        const { attachments } = await parseChatFile(kept);
+        const { attachments } = await parseChatFile(file);
         return { ...restored, attachments };
       } catch (err) {
         console.warn("Could not read the kept export:", err);

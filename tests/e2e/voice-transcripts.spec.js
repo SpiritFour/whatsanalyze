@@ -208,6 +208,28 @@ test.describe("voice messages as text", () => {
     );
   });
 
+  test("restores Signal voice audio in the analyzer after a reload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .locator("#uploadmytextfile")
+      .setInputFiles(await signalVoiceChat());
+    await page
+      .getByRole("dialog", { name: "Which chat?" })
+      .getByRole("button", { name: /Emma Kessler/ })
+      .click();
+    await expectAnalysis(page);
+    const player = page.locator("#chat audio");
+    await expect(player).toHaveCount(1);
+    await page.reload();
+    await expect(player).toHaveCount(1);
+    await expect
+      .poll(() => player.evaluate((audio) => audio.duration))
+      .toBeGreaterThan(0);
+    await expect(page.locator("[data-voice-needs-media]")).toHaveCount(0);
+  });
+
   test("can be left out", async ({ page }) => {
     test.setTimeout(120_000);
     await fakeModel(page);
