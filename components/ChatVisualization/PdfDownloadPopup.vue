@@ -211,6 +211,17 @@
                   {{ $t("voiceTranscript.error") }}
                 </p>
 
+                <p
+                  v-if="voicePending && !voiceModelDownloaded"
+                  class="m-0 mt-2 text-xs text-wa-ink-faint"
+                >
+                  {{
+                    $t("voiceTranscript.downloadNote", {
+                      size: voiceDownloadMb,
+                    })
+                  }}
+                </p>
+
                 <div
                   v-if="voicePending"
                   class="mt-3 flex flex-wrap items-center gap-3"
@@ -253,16 +264,6 @@
                     {{ $t("voiceTranscript.unlock") }}
                   </UiButton>
                 </div>
-                <p
-                  v-if="voicePending && !voiceModelDownloaded"
-                  class="m-0 mt-2 text-xs text-wa-ink-faint"
-                >
-                  {{
-                    $t("voiceTranscript.downloadNote", {
-                      size: voiceDownloadMb,
-                    })
-                  }}
-                </p>
               </template>
             </div>
           </div>
@@ -736,6 +737,7 @@ import { filterChatMessages } from "~/utils/pdf/chatView";
 import {
   TRANSCRIPTION_DOWNLOAD_MB,
   countVoiceMessages,
+  getVoiceTranscript,
   isStopped,
   clearVoiceIntent,
   hasVoiceIntent,
@@ -918,7 +920,9 @@ export default {
     },
     voiceTranscribedCount() {
       const done = this.voiceTranscripts;
-      return this.voiceNotes.filter((note) => note.fileName in done).length;
+      return this.voiceNotes.filter((note) =>
+        getVoiceTranscript(done, note.fileName),
+      ).length;
     },
     voicePending() {
       return this.voiceNotes.length - this.voiceTranscribedCount;
@@ -1029,6 +1033,12 @@ export default {
     // The buyer was told to upload the paid chat again — deliver it the moment
     // they do, without making them hunt for the button.
     currentChatFingerprint() {
+      if (this.voiceRun) this.stopVoice();
+      this.voiceChoice = null;
+      this.voiceSeconds = null;
+      this.voiceResult = null;
+      this.voiceError = false;
+      this.showVoicePrompt = false;
       this.downloadPurchasedPdf();
     },
     // Another chat, design or access: a PDF made for printing or saving is
@@ -1114,6 +1124,7 @@ export default {
      * with access.
      */
     async deliverPurchase(wantsVoice) {
+      const fingerprint = this.currentChatFingerprint;
       clearVoiceIntent();
       if (!wantsVoice && this.voicePending && this.voiceChoice === null) {
         this.purchaseDelivery = null;
@@ -1134,7 +1145,7 @@ export default {
         // Stopped or failed part way: the PDF they paid for still comes,
         // with what was transcribed.
         await this.transcribeVoice();
-        if (this.isUnmounted) {
+        if (this.isUnmounted || fingerprint !== this.currentChatFingerprint) {
           this.purchaseDelivery = null;
           return;
         }
@@ -1225,28 +1236,37 @@ export default {
     async answerVoicePrompt(transcribe) {
       this.showVoicePrompt = false;
       this.voiceChoice = transcribe;
+      const fingerprint = this.currentChatFingerprint;
       if (transcribe) {
         // Stopped or failed: no PDF without asking, they are right here.
         const finished = await this.transcribeVoice();
-        if (!finished || this.isUnmounted) return;
+        if (
+          !finished ||
+          this.isUnmounted ||
+          fingerprint !== this.currentChatFingerprint
+        )
+          return;
       }
       await this.downloadFull();
     },
     /** How much audio is left to transcribe, for the prompt's estimate. */
     async countVoiceSeconds() {
       if (this.voiceSeconds !== null) return;
+      const fingerprint = this.currentChatFingerprint;
       const done = this.voiceTranscripts;
       const attachments = toRaw(this.attachments);
       let seconds = 0;
       for (const note of this.voiceNotes) {
-        if (note.fileName in done) continue;
+        if (getVoiceTranscript(done, note.fileName)) continue;
         const bytes = await getAttachmentBytes(
           note.fileName,
           attachments,
         ).catch(() => undefined);
         seconds += (await voiceDuration(bytes, note.fileName)) || 10;
       }
-      this.voiceSeconds = seconds;
+      if (fingerprint === this.currentChatFingerprint) {
+        this.voiceSeconds = seconds;
+      }
     },
     /** Without Pro: the paywall, where the option is part of what they get. */
     unlockVoice() {
@@ -1281,7 +1301,6 @@ export default {
             if (!this.isUnmounted) this.voiceRun = progress;
           },
         });
-        this.voiceModelDownloaded = true;
         this.voiceSeconds = null;
         analyticsTools.voiceTranscribe("finished", {
           transcribed: this.voiceResult.transcribed,
@@ -1306,10 +1325,12 @@ export default {
         }
         return false;
       } finally {
+        this.voiceModelDownloaded = isTranscriptionModelDownloaded();
         this.voiceRun = null;
       }
     },
     stopVoice() {
+      this.voiceSeconds = null;
       stopTranscribing();
     },
     /** "45 s", "3 min" */

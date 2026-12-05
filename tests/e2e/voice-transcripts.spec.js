@@ -133,6 +133,7 @@ test.describe("voice messages as text", () => {
     await openTool(page);
     const card = page.locator("[data-voice-transcripts]");
     await expect(card).toContainText("2 voice messages");
+    await expect(card).toContainText("77 MB");
     await expect(card).toContainText("Pro");
     await expect(card.locator("[data-voice-start]")).toHaveCount(0);
 
@@ -151,6 +152,7 @@ test.describe("voice messages as text", () => {
     await page.getByRole("button", { name: "Download now" }).click();
     const prompt = page.locator("[data-voice-prompt]");
     await expect(prompt).toContainText("2 voice messages");
+    await expect(prompt).toContainText("77 MB");
     // the length of the audio, measured from the files
     await expect(prompt).toContainText("2 s of audio");
 
@@ -181,6 +183,62 @@ test.describe("voice messages as text", () => {
     await page.getByRole("button", { name: "Download now" }).click();
     await again;
     await expect(prompt).toHaveCount(0);
+  });
+
+  test("restarts a crashed worker and retries an empty result", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const BrowserWorker = window.Worker;
+      let crashed = false;
+      window.Worker = class extends BrowserWorker {
+        constructor(url, options) {
+          if (!crashed && /voice\.worker-[^/]*\.js$/.test(String(url))) {
+            crashed = true;
+            const brokenWorker = URL.createObjectURL(
+              new Blob(
+                ['throw new Error("Simulated worker startup failure");'],
+                {
+                  type: "text/javascript",
+                },
+              ),
+            );
+            super(brokenWorker, options);
+            return;
+          }
+          super(url, options);
+        }
+      };
+    });
+    const retryWorker =
+      "let requests = 0;\n" +
+      FAKE_WORKER.replace(
+        'text: "Heard " + data.audio.length + " samples",',
+        'text: requests++ === 0 ? "   " : "Heard " + data.audio.length + " samples",',
+      );
+    await page.route(/voice\.worker-[^/]*\.js$/, (route) =>
+      route.fulfill({ contentType: "text/javascript", body: retryWorker }),
+    );
+    await subscribe(page);
+    await openTool(page);
+    const card = page.locator("[data-voice-transcripts]");
+    const start = card.locator("[data-voice-start]");
+    await start.click();
+    await expect(card).toContainText("The transcription stopped unexpectedly");
+    await expect(card).toContainText("77 MB");
+
+    await start.click();
+    await expect(card).toContainText("1 of 2 voice messages transcribed");
+    await expect(card).toContainText("1 without a transcript");
+    await expect(
+      page.locator(".chat-preview .cv-voice-transcript"),
+    ).toHaveCount(1);
+
+    await start.click();
+    await expect(card).toContainText("2 of 2 voice messages transcribed");
+    await expect(
+      page.locator(".chat-preview .cv-voice-transcript"),
+    ).toHaveCount(2);
   });
 
   test("decodes a Signal AAC voice note after another attachment", async ({

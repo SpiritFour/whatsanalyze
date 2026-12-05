@@ -95,7 +95,10 @@ type Store = Record<string, Record<string, string>>;
 
 function readStore(): Store {
   try {
-    return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}");
+    const value = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}");
+    return value && typeof value === "object" && !Array.isArray(value)
+      ? value
+      : {};
   } catch {
     return {};
   }
@@ -113,7 +116,21 @@ function loaded(): Store {
 
 /** The transcripts of this chat, by voice file name. */
 export function transcriptsFor(fingerprint: string): Record<string, string> {
-  return loaded()[fingerprint] ?? {};
+  const transcripts = loaded();
+  return Object.hasOwn(transcripts, fingerprint)
+    ? (transcripts[fingerprint] ?? {})
+    : {};
+}
+
+/** Ignore empty results cached by earlier versions and inherited properties. */
+export function getVoiceTranscript(
+  transcripts: Record<string, string>,
+  fileName: string,
+): string | undefined {
+  const text = Object.hasOwn(transcripts, fileName)
+    ? transcripts[fileName]
+    : undefined;
+  return typeof text === "string" ? text.trim() || undefined : undefined;
 }
 
 function saveTranscript(fingerprint: string, fileName: string, text: string) {
@@ -233,12 +250,23 @@ interface Pending {
 const pending = new Map<number | "load", Pending>();
 let onDownload: ((_percent: number) => void) | null = null;
 
+class VoiceWorkerFailure extends Error {}
+
+function closeWorker(error: Error) {
+  worker?.terminate();
+  worker = null;
+  for (const waiting of pending.values()) waiting.reject(error);
+  pending.clear();
+}
+
 function startWorker(): Worker {
   if (worker) return worker;
-  worker = new Worker(new URL("./voice.worker.ts", import.meta.url), {
+  const active = new Worker(new URL("./voice.worker.ts", import.meta.url), {
     type: "module",
   });
-  worker.onmessage = ({ data }) => {
+  worker = active;
+  active.onmessage = ({ data }) => {
+    if (worker !== active) return;
     if (data.type === "download") {
       onDownload?.(data.total ? (data.loaded / data.total) * 100 : 0);
       return;
@@ -251,29 +279,36 @@ function startWorker(): Worker {
     if (data.type === "error") waiting.reject(new Error(data.message));
     else waiting.resolve(data);
   };
-  worker.onerror = (event) => {
-    const error = new Error(event.message || "worker_failed");
-    for (const waiting of pending.values()) waiting.reject(error);
-    pending.clear();
+  active.onerror = (event) => {
+    event.preventDefault();
+    if (worker === active) {
+      closeWorker(new VoiceWorkerFailure(event.message || "worker_failed"));
+    }
   };
-  return worker;
+  active.onmessageerror = () => {
+    if (worker === active) {
+      closeWorker(new VoiceWorkerFailure("worker_message_failed"));
+    }
+  };
+  return active;
 }
 
 function ask<T>(key: number | "load", message: any, transfer: any[] = []) {
   const w = startWorker();
   return new Promise<T>((resolve, reject) => {
     pending.set(key, { resolve, reject });
-    w.postMessage(message, transfer);
+    try {
+      w.postMessage(message, transfer);
+    } catch {
+      closeWorker(new VoiceWorkerFailure("worker_message_failed"));
+    }
   });
 }
 
 /** Stop a run: the worker goes, with the model's memory. */
 export function stopTranscribing() {
-  worker?.terminate();
-  worker = null;
   const error = new Error("stopped");
-  for (const waiting of pending.values()) waiting.reject(error);
-  pending.clear();
+  closeWorker(error);
   stopRun?.(error);
 }
 
@@ -301,9 +336,10 @@ export async function transcribeVoiceNotes({
   onProgress?: (_progress: TranscriptionProgress) => void;
 }): Promise<TranscriptionResult> {
   const done = transcriptsFor(fingerprint);
-  const todo = notes.filter((note) => !(note.fileName in done));
+  const todo = notes.filter((note) => !getVoiceTranscript(done, note.fileName));
   const result: TranscriptionResult = { transcribed: 0, failed: 0 };
   if (!todo.length) return result;
+  if (stopRun) throw new Error("transcription_already_running");
 
   const stopped = new Promise<never>((_, reject) => (stopRun = reject));
   stopped.catch(() => {});
@@ -315,6 +351,7 @@ export async function transcribeVoiceNotes({
     await race(ask("load", { type: "load" }));
     onDownload = null;
     markDownloaded();
+    onProgress?.({ phase: "download", percent: 100 });
 
     // How long each is, for a percentage and a time left that go by the
     // audio rather than by the count: one long message is many short ones.
@@ -325,7 +362,7 @@ export async function transcribeVoiceNotes({
       );
     for (const note of todo) {
       const bytes = await race(bytesOf(note));
-      lengths.push((await voiceDuration(bytes, note.fileName)) || 10);
+      lengths.push((await race(voiceDuration(bytes, note.fileName))) || 10);
     }
     const totalAudio = lengths.reduce((sum, length) => sum + length, 0);
 
@@ -359,10 +396,16 @@ export async function transcribeVoiceNotes({
             [audio.buffer],
           ),
         );
-        saveTranscript(fingerprint, note.fileName, text);
-        result.transcribed++;
+        const transcript = text.trim();
+        if (transcript) {
+          saveTranscript(fingerprint, note.fileName, transcript);
+          result.transcribed++;
+        } else {
+          result.failed++;
+        }
       } catch (error) {
-        if (isStopped(error)) throw error;
+        if (isStopped(error) || error instanceof VoiceWorkerFailure)
+          throw error;
         console.error("Could not transcribe", note.fileName, error);
         result.failed++;
       }

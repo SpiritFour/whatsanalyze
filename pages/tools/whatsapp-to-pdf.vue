@@ -83,6 +83,7 @@
 </template>
 
 <script>
+import { TRANSCRIPTION_DOWNLOAD_MB } from "~/utils/transcribe/voiceTranscripts";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import ChatPdfTool from "~/components/tools/ChatPdfTool.vue";
@@ -146,7 +147,12 @@ export default {
       {
         icon: "mdi-message-text-outline",
         title: t("voicePage.pdfLink"),
-        text: t("voicePage.description"),
+        text: [
+          t("voicePage.description"),
+          t("voiceTranscript.downloadNote", {
+            size: TRANSCRIPTION_DOWNLOAD_MB,
+          }),
+        ].join(" "),
       },
     ]);
 

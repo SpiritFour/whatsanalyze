@@ -907,7 +907,7 @@ export const messages = {
       description:
         "Write out what was said under each one in your PDF. Transcribed on this device in English, Spanish, German and many more languages: nothing is uploaded.",
       downloadNote:
-        "The first time, this downloads a speech model of about {size} MB, which your browser keeps.",
+        "The first transcription downloads a speech model of about {size} MB. Your browser can reuse the download.",
       language: "Language",
       auto: "Detect automatically",
       start: "Transcribe {count} voice messages",
@@ -922,7 +922,7 @@ export const messages = {
         "Runs on this device. Keep this tab open; what is done is kept if you stop.",
       done: "{count} of {total} voice messages transcribed: they are in your PDF.",
       failed:
-        "{count} could not be played in this browser and stay voice messages.",
+        "{count} without a transcript. You can retry or download the PDF with those voice notes as they are.",
       error:
         "The transcription stopped unexpectedly. Try again, or download the PDF without it.",
       promptTitle: "Include voice messages as text?",
@@ -3319,7 +3319,7 @@ export const messages = {
       description:
         "Schreibe im PDF unter jede, was gesagt wurde. Transkribiert auf diesem Gerät, auf Deutsch, Englisch, Spanisch und vielen weiteren Sprachen: nichts wird hochgeladen.",
       downloadNote:
-        "Beim ersten Mal wird ein Sprachmodell von etwa {size} MB geladen, das dein Browser behält.",
+        "Bei der ersten Transkription wird ein Sprachmodell von etwa {size} MB geladen. Dein Browser kann es wiederverwenden.",
       language: "Sprache",
       auto: "Automatisch erkennen",
       start: "{count} Sprachnachrichten transkribieren",
@@ -3334,7 +3334,7 @@ export const messages = {
         "Läuft auf diesem Gerät. Lass diesen Tab offen; Fertiges bleibt erhalten, wenn du stoppst.",
       done: "{count} von {total} Sprachnachrichten transkribiert: Sie sind in deinem PDF.",
       failed:
-        "{count} konnten in diesem Browser nicht abgespielt werden und bleiben Sprachnachrichten.",
+        "{count} Sprachnachrichten ergaben kein Transkript. Du kannst es erneut versuchen oder sie als Audio im Chat behalten.",
       error:
         "Die Transkription wurde unerwartet beendet. Versuche es erneut oder lade das PDF ohne sie.",
       promptTitle: "Sprachnachrichten als Text aufnehmen?",
@@ -5693,7 +5693,7 @@ export const messages = {
       description:
         "Escribe en tu PDF lo que se dijo debajo de cada una. Se transcriben en este dispositivo, en español, inglés, alemán y muchos idiomas más: no se sube nada.",
       downloadNote:
-        "La primera vez se descarga un modelo de voz de unos {size} MB, que tu navegador guarda.",
+        "La primera transcripción descarga un modelo de voz de unos {size} MB. Tu navegador puede reutilizarlo.",
       language: "Idioma",
       auto: "Detectar automáticamente",
       start: "Transcribir {count} notas de voz",
@@ -5708,7 +5708,7 @@ export const messages = {
         "Se ejecuta en este dispositivo. Deja esta pestaña abierta; lo hecho se guarda si te detienes.",
       done: "{count} de {total} notas de voz transcritas: están en tu PDF.",
       failed:
-        "{count} no se pudieron reproducir en este navegador y quedan como notas de voz.",
+        "{count} notas de voz quedaron sin transcripción. Puedes reintentarlo o conservarlas como audio en el chat.",
       error:
         "La transcripción se detuvo inesperadamente. Vuelve a intentarlo o descarga el PDF sin ella.",
       promptTitle: "¿Incluir las notas de voz como texto?",
@@ -7802,7 +7802,7 @@ export const messages = {
       description:
         "Escreve no teu PDF o que foi dito por baixo de cada uma. Transcritas neste dispositivo, em português, inglês, espanhol, alemão e muitas outras línguas: nada é enviado.",
       downloadNote:
-        "Da primeira vez é descarregado um modelo de voz de cerca de {size} MB, que o teu navegador guarda.",
+        "A primeira transcrição descarrega um modelo de voz de cerca de {size} MB. O teu navegador pode reutilizá-lo.",
       language: "Língua",
       auto: "Detetar automaticamente",
       start: "Transcrever {count} mensagens de voz",
@@ -7817,7 +7817,7 @@ export const messages = {
         "Corre neste dispositivo. Mantém este separador aberto; o que estiver feito fica guardado se parares.",
       done: "{count} de {total} mensagens de voz transcritas: estão no teu PDF.",
       failed:
-        "{count} não puderam ser reproduzidas neste navegador e ficam como mensagens de voz.",
+        "{count} mensagens de voz ficaram sem transcrição. Podes tentar novamente ou mantê-las como áudio na conversa.",
       error:
         "A transcrição parou inesperadamente. Tenta de novo ou descarrega o PDF sem ela.",
       promptTitle: "Incluir as mensagens de voz como texto?",
@@ -10182,7 +10182,7 @@ export const messages = {
       description:
         "Écrivez dans votre PDF ce qui a été dit sous chacun d’eux. Transcrits sur cet appareil, en français, anglais, espagnol, allemand et bien d’autres langues : rien n’est envoyé.",
       downloadNote:
-        "La première fois, un modèle vocal d’environ {size} Mo est téléchargé et conservé par votre navigateur.",
+        "La première transcription télécharge un modèle vocal d’environ {size} Mo. Votre navigateur peut le réutiliser.",
       language: "Langue",
       auto: "Détection automatique",
       start: "Transcrire {count} messages vocaux",
@@ -10197,7 +10197,7 @@ export const messages = {
         "Fonctionne sur cet appareil. Gardez cet onglet ouvert ; ce qui est fait est conservé si vous arrêtez.",
       done: "{count} messages vocaux sur {total} transcrits : ils sont dans votre PDF.",
       failed:
-        "{count} n’ont pas pu être lus dans ce navigateur et restent des messages vocaux.",
+        "{count} messages vocaux n’ont donné aucune transcription. Vous pouvez réessayer ou conserver l’audio dans la conversation.",
       error:
         "La transcription s’est arrêtée de façon inattendue. Réessayez, ou téléchargez le PDF sans elle.",
       promptTitle: "Inclure les messages vocaux en texte ?",
@@ -12559,7 +12559,7 @@ export const messages = {
       description:
         "Scrivi nel tuo PDF ciò che è stato detto sotto ciascuno. Trascritti su questo dispositivo, in italiano, inglese, spagnolo, tedesco e molte altre lingue: non viene caricato nulla.",
       downloadNote:
-        "La prima volta viene scaricato un modello vocale di circa {size} MB, che il browser conserva.",
+        "La prima trascrizione scarica un modello vocale di circa {size} MB. Il browser può riutilizzarlo.",
       language: "Lingua",
       auto: "Rileva automaticamente",
       start: "Trascrivi {count} messaggi vocali",
@@ -12574,7 +12574,7 @@ export const messages = {
         "Funziona su questo dispositivo. Tieni aperta questa scheda; ciò che è fatto resta se interrompi.",
       done: "{count} di {total} messaggi vocali trascritti: sono nel tuo PDF.",
       failed:
-        "{count} non si sono potuti riprodurre in questo browser e restano messaggi vocali.",
+        "{count} messaggi vocali non hanno prodotto una trascrizione. Puoi riprovare o conservarli come audio nella chat.",
       error:
         "La trascrizione si è interrotta inaspettatamente. Riprova, o scarica il PDF senza.",
       promptTitle: "Includere i messaggi vocali come testo?",
