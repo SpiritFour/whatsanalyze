@@ -93,6 +93,11 @@ export interface RenderChatViewPdfOptions {
    * Without them the PDF draws its own analysis pages instead.
    */
   analytics?: AnalyticsImage[];
+  /**
+   * Voice message transcripts by file name (utils/transcribe), printed
+   * under each voice message. Only passed with Pro access.
+   */
+  transcripts?: Record<string, string>;
 }
 
 export async function renderChatViewPdf(
@@ -109,6 +114,7 @@ export async function renderChatViewPdf(
     onProgress,
     assets = {},
     analytics = [],
+    transcripts = {},
   } = input;
   // May fall back to the default font below; never mutates the caller's.
   let options = requested;
@@ -213,7 +219,7 @@ export async function renderChatViewPdf(
         batch,
         attachments,
         participants,
-        { showMedia: options.showMedia },
+        { showMedia: options.showMedia, transcripts },
       );
       const isFirst = start === 0;
       const isLast = start + batch.length >= messages.length;

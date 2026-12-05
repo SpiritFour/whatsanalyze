@@ -1,8 +1,17 @@
 <template>
   <div>
     <div v-if="attachment" class="media-style">
+      <audio
+        v-if="audioSrc"
+        controls
+        :src="audioSrc"
+        preload="metadata"
+        :title="attachment.fileName"
+      />
       <img
-        v-if="attachment.mimeTypeData.mimeTypeGroup === MimeTypeGroup.image"
+        v-else-if="
+          attachment.mimeTypeData.mimeTypeGroup === MimeTypeGroup.image
+        "
         :src="attachment.src"
         :title="attachment.fileName"
         :alt="attachment.fileName"
@@ -19,14 +28,6 @@
           :type="attachment.mimeTypeData.mimeType"
         />
       </video>
-      <audio
-        v-else-if="
-          attachment.mimeTypeData.mimeTypeGroup === MimeTypeGroup.audio
-        "
-        controls
-        :src="attachment.src"
-        :title="attachment.fileName"
-      />
       <v-row v-else align="center" class="rando-file-container">
         <v-col class="ma-0 pa-0 pr-3" style="position: relative" cols="2">
           <v-row justify="center">
@@ -56,14 +57,13 @@
 </template>
 
 <script>
-import { MimeTypeGroup } from "~/utils/attachments";
+import { getAttachment, MimeTypeGroup } from "~/utils/attachments";
 export default {
   name: "Attachment",
   props: {
-    attachmentPromise: {
-      type: Promise,
-      default: undefined,
-    },
+    fileName: { type: String, required: true },
+    attachments: { type: Array, required: true },
+    voice: { type: Boolean, default: false },
   },
   data() {
     return {
@@ -71,11 +71,51 @@ export default {
       MimeTypeGroup,
     };
   },
-  async fetch() {
-    let attachment = await this.attachmentPromise;
-    // transform uint8array to url
-    attachment.src = URL.createObjectURL(new Blob([attachment.src.buffer]));
-    this.attachment = attachment;
+  computed: {
+    source() {
+      return [this.fileName, this.attachments];
+    },
+    audioSrc() {
+      const group = this.attachment?.mimeTypeData.mimeTypeGroup;
+      return this.voice || group === MimeTypeGroup.audio
+        ? this.attachment?.src
+        : undefined;
+    },
+  },
+  mounted() {
+    this.$watch("source", this.loadAttachment, { immediate: true });
+  },
+  beforeUnmount() {
+    this.clearAttachment();
+  },
+  methods: {
+    clearAttachment() {
+      if (this.attachment?.src) URL.revokeObjectURL(this.attachment.src);
+      this.attachment = undefined;
+    },
+    async loadAttachment([fileName, attachments], _oldSource, onCleanup) {
+      this.clearAttachment();
+      let cancelled = false;
+      onCleanup(() => {
+        cancelled = true;
+      });
+      try {
+        const attachment = await getAttachment(fileName, attachments);
+        if (cancelled) return;
+        this.attachment = {
+          ...attachment,
+          src: attachment.src
+            ? URL.createObjectURL(
+                new Blob([attachment.src], {
+                  type: attachment.mimeTypeData.mimeType,
+                }),
+              )
+            : undefined,
+        };
+      } catch (error) {
+        console.error("Could not read attachment", fileName, error);
+      }
+    },
   },
 };
 </script>

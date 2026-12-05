@@ -67,6 +67,7 @@ export default [
         confirmSubscribeForPdf: "readonly",
         waitingSubscribeForPdf: "readonly",
         takeSubscribedPdf: "readonly",
+        subscribedPdfOwed: "readonly",
         persistOneTimePurchase: "readonly",
         rememberOneTimeCheckoutChat: "readonly",
         unlocksChat: "readonly",

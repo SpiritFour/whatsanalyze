@@ -28,6 +28,7 @@ const expectedFiles = [
   "signal-chat-analyzer/index.html",
   "impressum/index.html",
   "tools/whatsapp-to-pdf/index.html",
+  "tools/voice-message-transcription/index.html",
   // the old address, kept as a redirect stub
   "whatsapp-to-pdf/index.html",
   "de/tools/index.html",
