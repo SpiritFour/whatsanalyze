@@ -10,6 +10,8 @@
  * stored in some other way); callers then fall back to JSZip.
  */
 
+import { pickChatFile } from "~/utils/messengers";
+
 const EOCD = 0x06054b50;
 const ZIP64_LOCATOR = 0x07064b50;
 const ZIP64_EOCD = 0x06064b50;
@@ -17,8 +19,6 @@ const CENTRAL_ENTRY = 0x02014b50;
 const LOCAL_ENTRY = 0x04034b50;
 const MAX_U16 = 0xffff;
 const MAX_U32 = 0xffffffff;
-
-const CHAT_FILE = /.*(?:chat|whatsapp).*\.txt$/i;
 
 interface Entry {
   name: string;
@@ -115,23 +115,16 @@ async function listEntries(file: Blob): Promise<Entry[] | null> {
   return entries;
 }
 
-/**
- * The export's chat, picked as everywhere else on the site
- * (composables/useChatTool.ts): iOS's `_chat.txt`, else the shortest
- * chat-shaped name, else any .txt.
- */
+/** The export's chat, picked as everywhere else (utils/messengers). */
 function pickChat(entries: Entry[]): Entry | undefined {
-  const files = entries.filter(
-    (e) => !e.name.endsWith("/") && !e.name.includes("__MACOSX/"),
-  );
-  const baseName = (name: string) => name.split("/").pop() ?? name;
-  return (
-    files.find((e) => baseName(e.name) === "_chat.txt") ??
-    files
-      .filter((e) => CHAT_FILE.test(baseName(e.name)))
-      .sort((a, b) => a.name.length - b.name.length)[0] ??
-    files.find((e) => e.name.toLowerCase().endsWith(".txt"))
-  );
+  const name = pickChatFile(entries.map((e) => e.name));
+  return entries.find((e) => e.name === name);
+}
+
+/** The names of the files in a zip, read from its directory alone. */
+export async function listZipEntryNames(file: Blob): Promise<string[] | null> {
+  const entries = await listEntries(file);
+  return entries ? entries.map((e) => e.name) : null;
 }
 
 export async function readZipChatText(file: Blob): Promise<string | null> {

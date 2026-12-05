@@ -29,14 +29,8 @@ function serveShareTarget(event, wait = true) {
       const client = await self.clients.get(
         event.resultingClientId || event.clientId,
       );
-      console.log("client in wait until", client);
       const data = await dataPromise;
-      console.log("data in wait until", data);
-      data.forEach((b, c) => {
-        console.log(b, c);
-      });
       const file = data.getAll("file");
-      console.log("files in wait until", file);
       client.postMessage({ file });
     })(),
   );
@@ -59,11 +53,6 @@ function nextMessage(dataVal) {
 }
 
 self.addEventListener("message", (event) => {
-  console.log("log all messages");
-  console.log(event);
-  if (event.data === "SHARE_READY") {
-    console.log("yuhu ready");
-  }
   const resolvers = nextMessageResolveMap.get(event.data);
   console.log("here are the resolvers", resolvers);
   if (!resolvers) return;

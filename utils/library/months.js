@@ -1,3 +1,4 @@
+import { messageAttachments } from "../messageAttachments";
 import { gzip, ungzip } from "pako";
 
 /**
@@ -38,9 +39,13 @@ export function toStored(message, index) {
     message: message.message,
     absolute_id: message.absolute_id ?? index,
   };
-  if (message.attachment?.fileName) {
-    stored.attachment = { fileName: message.attachment.fileName };
-  }
+  const [first, ...rest] = messageAttachments(message);
+  if (first) stored.attachment = { fileName: first.fileName };
+  if (rest.length)
+    stored.additionalAttachments = rest.map(({ fileName, label }) => ({
+      fileName,
+      label,
+    }));
   return stored;
 }
 

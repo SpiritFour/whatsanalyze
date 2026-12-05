@@ -1,4 +1,5 @@
 module.exports = {
+  globalSetup: "<rootDir>/tests/jest.globalSetup.js",
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/$1",
     "^~/(.*)$": "<rootDir>/$1",

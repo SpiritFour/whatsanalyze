@@ -24,6 +24,8 @@ const expectedFiles = [
   "tools/what-to-reply/index.html",
   "switch-from-whatsapp-to-signal/index.html",
   "how-to-export-your-whatsapp-chat/index.html",
+  "how-to-export-your-signal-chat/index.html",
+  "signal-chat-analyzer/index.html",
   "impressum/index.html",
   "tools/whatsapp-to-pdf/index.html",
   // the old address, kept as a redirect stub
@@ -41,6 +43,8 @@ const expectedFiles = [
   "de/tools/what-to-reply/index.html",
   "de/switch-from-whatsapp-to-signal/index.html",
   "de/how-to-export-your-whatsapp-chat/index.html",
+  "de/how-to-export-your-signal-chat/index.html",
+  "de/signal-chat-analyzer/index.html",
   "de/about/index.html",
   "de/impressum/index.html",
   "de/subscribe/index.html",

@@ -1,0 +1,20 @@
+[01/03/2026, 09:00:00] Emma Kessler: ‎Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+[01/03/2026, 09:00:05] Emma Kessler: Good morning ☀️
+[01/03/2026, 09:01:10] Leo Brandt: Morning! Coffee later?
+[01/03/2026, 09:02:00] Emma Kessler: Yes!
+Usual place, 10:30?
+And bring the book 📚
+[01/03/2026, 09:03:30] Leo Brandt: ‎<attached: 00000005-PHOTO-2026-03-01-09-03-30.jpg>
+[01/03/2026, 09:04:00] Emma Kessler: ‎<attached: 00000006-VIDEO-2026-03-01-09-04-00.mp4>
+[01/03/2026, 09:05:00] Leo Brandt: ‎<attached: 00000007-AUDIO-2026-03-01-09-05-00.opus>
+[01/03/2026, 09:05:30] Emma Kessler: ‎<attached: 00000008-STICKER-2026-03-01-09-05-30.webp>
+[01/03/2026, 09:06:00] Leo Brandt: ‎<attached: 00000009-GIF-2026-03-01-09-06-00.mp4>
+[01/03/2026, 09:07:00] Emma Kessler: ‎<attached: 00000010-Ticket.pdf>
+[01/03/2026, 09:08:00] Leo Brandt: ‎<attached: 00000011-Noah Weber.vcf>
+[01/03/2026, 09:09:00] Emma Kessler: ‎This message was deleted.
+[01/03/2026, 09:10:00] Leo Brandt: ‎You deleted this message.
+[01/03/2026, 09:11:00] Emma Kessler: See you at 10:30 ‎<This message was edited>
+[01/03/2026, 09:12:00] Leo Brandt: ‎Location: https://maps.google.com/?q=52.520008,13.404954
+[01/03/2026, 09:12:30] Emma Kessler: ‎Missed voice call
+[01/03/2026, 09:13:00] Emma Kessler: ‎<attached: 00000012-PHOTO-2026-03-01-09-13-00.jpg>
+[02/03/2026, 21:45:00] Leo Brandt: haha that was fun 😂

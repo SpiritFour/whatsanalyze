@@ -106,6 +106,14 @@ const guides = computed(() => [
     label: t("pageNameExport"),
   },
   {
+    to: localePath("/how-to-export-your-signal-chat"),
+    label: t("homeLanding.howToExport", { messenger: "Signal" }),
+  },
+  {
+    to: localePath("/signal-chat-analyzer"),
+    label: t("signalPages.navAnalyzer"),
+  },
+  {
     to: localePath("/switch-from-whatsapp-to-signal"),
     label: t("pageNameSignal"),
   },

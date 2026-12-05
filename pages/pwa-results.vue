@@ -75,7 +75,7 @@ export default {
               // eslint-disable-next-line no-prototype-builtins
               if (_this.$route.query.hasOwnProperty("receiving-file-share")) {
                 let files = m.data.file;
-                // currently only the first file, but ultimately we want to pass all files
+                // The handler accepts one ZIP or the export and its loose files.
                 _this.$refs.filehandler.processFileList(files, true);
               }
             });

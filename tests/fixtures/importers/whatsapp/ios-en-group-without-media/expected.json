@@ -1,0 +1,49 @@
+{
+  "description": "iPhone, English, a group of three, exported without media: every '… omitted' line iOS writes, including a document's 'name • pages document omitted', a poll, an edit and a deletion. The encryption notice is attributed to the group, as iOS does.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Leo Brandt", "Mia Roth", "Noah Weber"],
+        "messages": 14,
+        "systemMessages": 1,
+        "byAuthor": {
+          "Mia Roth": 5,
+          "Noah Weber": 5,
+          "Leo Brandt": 4
+        },
+        "first": "2026-03-05 18:00:00",
+        "last": "2026-03-06 07:55:00",
+        "stuff": {
+          "photo": 1,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 1,
+          "document": 1,
+          "contact": 1,
+          "other": 0,
+          "links": 0,
+          "deleted": 1,
+          "edited": 1
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Mia Roth",
+          "message": "Trail map.pdf • ‎2 pages ‎document omitted"
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "POLL:\nWhich trail?\nOPTION: North ridge (2 votes)\nOPTION: Lake loop (1 vote)"
+        },
+        {
+          "author": "Noah Weber",
+          "message": "running late, sorry!"
+        }
+      ]
+    }
+  ]
+}

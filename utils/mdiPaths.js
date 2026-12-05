@@ -10,6 +10,7 @@
 import {
   mdiAccountClockOutline,
   mdiAccountMultipleOutline,
+  mdiAccountOutline,
   mdiAlertCircleOutline,
   mdiArrowRight,
   mdiBookOpenPageVariantOutline,
@@ -98,6 +99,7 @@ export const mdiPaths = {
   "mdi-cloud-outline": mdiCloudOutline,
   "mdi-account-clock-outline": mdiAccountClockOutline,
   "mdi-account-multiple-outline": mdiAccountMultipleOutline,
+  "mdi-account-outline": mdiAccountOutline,
   "mdi-alert-circle-outline": mdiAlertCircleOutline,
   "mdi-arrow-right": mdiArrowRight,
   "mdi-book-open-page-variant-outline": mdiBookOpenPageVariantOutline,
