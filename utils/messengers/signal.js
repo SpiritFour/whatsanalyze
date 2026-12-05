@@ -18,7 +18,8 @@
  * way a WhatsApp export writes the same thing, so every chart, counter and
  * pattern in utils/wrapped/patterns.js reads them unchanged:
  *
- * - media: "<attached: name>" plus `attachment.fileName`, like iOS;
+ * - media: one row per attachment with "<attached: name>" and
+ *   `attachment.fileName`, like iOS;
  * - a deleted message: "This message was deleted";
  * - an edited one: the last version, ending in "<This message was edited>".
  */
@@ -142,11 +143,14 @@ const EDITED = "<This message was edited>";
 const DELETED = "This message was deleted";
 
 /**
- * One chat item as the site's message, or null for the things a WhatsApp
+ * One chat item as the site's message rows, or none for things a WhatsApp
  * export has no line for either (group changes, safety number changes,
  * payments, badges).
  */
-function toMessage(item, author, fileIndex) {
+function toMessages(item, author, fileIndex) {
+  const date = new Date(Number(item.dateSent));
+  if (Number.isNaN(date.getTime())) return [];
+
   // An edited message keeps its earlier versions in `revisions`; the item
   // itself is the latest one.
   const edited = Array.isArray(item.revisions) && item.revisions.length > 0;
@@ -158,15 +162,22 @@ function toMessage(item, author, fileIndex) {
   if (item.standardMessage) {
     const standard = item.standardMessage;
     const body = standard.text?.body || "";
-    const first = (standard.attachments || []).find((a) => a?.pointer);
-    if (first) {
-      const name = attachmentName(first.pointer, fileIndex);
-      attachment = { fileName: name };
-      const caption = body || first.pointer.caption || "";
-      message = attachedLine(name, FLAG_WORD[first.flag]);
-      if (caption) message += `\n${caption}`;
-      message = withEdit(message);
-    } else if (body) {
+    const attachments = (standard.attachments || []).filter((a) => a?.pointer);
+    if (attachments.length) {
+      return attachments.map(({ pointer, flag }, index) => {
+        const fileName = attachmentName(pointer, fileIndex);
+        const caption = (index === 0 && body) || pointer.caption;
+        const line = attachedLine(fileName, FLAG_WORD[flag]);
+        const text = caption ? `${line}\n${caption}` : line;
+        return {
+          date,
+          author,
+          message: index === 0 ? withEdit(text) : text,
+          attachment: { fileName },
+        };
+      });
+    }
+    if (body) {
       message = withEdit(body);
     } else if (standard.linkPreview?.length) {
       message = standard.linkPreview[0].url || null;
@@ -197,13 +208,11 @@ function toMessage(item, author, fileIndex) {
     message = reply.textReply?.text?.body || reply.emoji || null;
   }
 
-  if (message === null) return null;
-  const date = new Date(Number(item.dateSent));
-  if (Number.isNaN(date.getTime())) return null;
+  if (message === null) return [];
 
   return attachment
-    ? { date, author, message, attachment }
-    : { date, author, message };
+    ? [{ date, author, message, attachment }]
+    : [{ date, author, message }];
 }
 
 /**
@@ -265,10 +274,10 @@ export function parseSignalExport(text, options = {}) {
   const byChat = new Map();
   for (const item of items) {
     const chatId = String(item.chatId);
-    const message = toMessage(item, nameOf(item.authorId), fileIndex);
-    if (!message) continue;
+    const messages = toMessages(item, nameOf(item.authorId), fileIndex);
+    if (!messages.length) continue;
     if (!byChat.has(chatId)) byChat.set(chatId, []);
-    byChat.get(chatId).push(message);
+    byChat.get(chatId).push(...messages);
   }
 
   const result = [];

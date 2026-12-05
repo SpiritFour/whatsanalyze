@@ -113,6 +113,54 @@ describe("parseSignalExport", () => {
     ).toBe(true);
   });
 
+  it("preserves every attachment in message order with the shared caption once", () => {
+    const dateSent = "1772000000000";
+    const text = exportOf(
+      { chat: { id: "1", recipientId: "1" } },
+      {
+        chatItem: {
+          chatId: "1",
+          authorId: "1",
+          dateSent,
+          outgoing: {},
+          revisions: [{}],
+          standardMessage: {
+            text: { body: "Shared caption" },
+            attachments: [
+              { pointer: { fileName: "photo.jpg" } },
+              {},
+              { flag: "VOICE_MESSAGE", pointer: { fileName: "audio.aac" } },
+              { pointer: { fileName: "map.png", caption: "Map caption" } },
+            ],
+          },
+        },
+      },
+    );
+    const [chat] = parseSignalExport(text);
+    const date = new Date(Number(dateSent));
+    expect(chat.messages).toEqual([
+      {
+        date,
+        author: "Leo",
+        message:
+          "<attached: photo.jpg>\nShared caption <This message was edited>",
+        attachment: { fileName: "photo.jpg" },
+      },
+      {
+        date,
+        author: "Leo",
+        message: "<attached: voice audio.aac>",
+        attachment: { fileName: "audio.aac" },
+      },
+      {
+        date,
+        author: "Leo",
+        message: "<attached: map.png>\nMap caption",
+        attachment: { fileName: "map.png" },
+      },
+    ]);
+  });
+
   it("skips lines it cannot read instead of failing the chat", () => {
     const broken = fixture.replace(
       '{"chat":{"id":"2"',

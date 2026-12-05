@@ -174,12 +174,6 @@ leo1(at(1, 9, 3, 30), {
         }),
         wasDownloaded: true,
       },
-    ],
-  },
-});
-emma(at(1, 9, 4), {
-  standardMessage: {
-    attachments: [
       { pointer: pointer("video", "video/mp4"), wasDownloaded: true },
     ],
   },
