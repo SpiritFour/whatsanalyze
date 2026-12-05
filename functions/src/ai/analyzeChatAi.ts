@@ -12,11 +12,8 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
-import { lookupSubscription } from "../stripe/verifySubscription";
-import {
-  lookupPaypalSubscription,
-  paypalSecret,
-} from "../paypal/verifyPaypalSubscription";
+import { paypalSecret } from "../paypal/verifyPaypalSubscription";
+import { appCredentialSecrets, resolveCaller } from "./credentials";
 import {
   AI_LANGUAGES,
   CLOUD_TRANSCRIPT_CHARS,
@@ -35,6 +32,8 @@ import { clientIp, toPreview } from "./preview";
 /**
  * The cloud half of the AI chat analysis: the full report for subscribers,
  * and a short free preview (preview.ts) for everyone else, limited per IP.
+ * Subscribers are the website's, and the iOS app's: App Store Pro, or Pro
+ * from the website unlocked in the app by email code (credentials.ts).
  *
  * Provider-agnostic on purpose. `AI_MODEL` names the model as
  * "<provider>:<model id>" and `AI_API_KEY` is that provider's key, so moving
@@ -48,7 +47,8 @@ import { clientIp, toPreview } from "./preview";
  *
  * The browser never sends the raw chat, only the digest built in
  * utils/ai/digest.js: excerpts with names, numbers, emails and links already
- * replaced. Nothing here stores it.
+ * replaced. The iOS app runs the same code (its WebEmbed copy). Nothing here
+ * stores it.
  */
 
 const aiModel = defineString("AI_MODEL", { default: "openai:gpt-6-luna" });
@@ -88,12 +88,26 @@ const aiFreeCoachDailyLimit = defineInt("AI_FREE_COACH_DAILY_LIMIT", {
   default: 600,
 });
 /**
+ * The iOS app's free previews and coach replies, counted like the website's
+ * (per IP and across everyone, per UTC day) but apart from them, so the
+ * app's can be tuned or turned off without touching the site's, and a rush
+ * from one never uses up the other's.
+ */
+const aiAppPreviewPerIp = defineInt("AI_APP_PREVIEW_PER_IP", { default: 2 });
+const aiAppPreviewDailyLimit = defineInt("AI_APP_PREVIEW_DAILY_LIMIT", {
+  default: 200,
+});
+const aiAppFreeCoachPerIp = defineInt("AI_APP_FREE_COACH_PER_IP", {
+  default: 3,
+});
+const aiAppFreeCoachDailyLimit = defineInt("AI_APP_FREE_COACH_DAILY_LIMIT", {
+  default: 600,
+});
+/**
  * Output, reasoning included. A normal report at low effort is a few
  * thousand tokens; this stops a chat crafted to make the model write on.
  */
 const MAX_OUTPUT_TOKENS = 8_000;
-
-const PAYPAL_SUBSCRIPTION_ID = /^I-[A-Z0-9]+$/i;
 
 /**
  * Firebase's callable SDK sends an `undefined` field as `null`, so an omitted
@@ -115,10 +129,21 @@ const languageSchema = z.enum(
   Object.keys(AI_LANGUAGES) as [keyof typeof AI_LANGUAGES],
 );
 
+/**
+ * Who is asking (credentials.ts). All missing means a free preview. The iOS
+ * app sends one of the app credentials, and `client: "ios"` so its free uses
+ * are counted apart.
+ */
+const credentialFields = {
+  email: optional(z.string().min(1).max(320)),
+  subscriptionId: optional(z.string().min(1).max(200)),
+  appStoreTransaction: optional(z.string().min(1).max(16_000)),
+  appEntitlement: optional(z.string().min(1).max(2048)),
+  client: optional(z.enum(["web", "ios"])),
+};
+
 const requestSchema = z.object({
-  // Both missing means a free preview.
-  email: z.string().min(1).optional(),
-  subscriptionId: z.string().min(1).optional(),
+  ...credentialFields,
   language: languageSchema,
   digest: digestSchema,
   ask: optional(
@@ -145,16 +170,10 @@ function languageModel(spec: string, apiKey: string): LanguageModel {
   }
 }
 
-async function isSubscriber(email: string, subscriptionId: string) {
-  const result = PAYPAL_SUBSCRIPTION_ID.test(subscriptionId)
-    ? await lookupPaypalSubscription(subscriptionId)
-    : await lookupSubscription(email, subscriptionId);
-  return result.isValid;
-}
-
 const today = () => new Date().toISOString().slice(0, 10);
-const usageRef = (subscriptionId: string) =>
-  db.collection("aiUsage").doc(subscriptionId);
+/** A Pro caller's daily count: their subscription's, or `appstore_<id>`. */
+const usageRef = (allowanceId: string) =>
+  db.collection("aiUsage").doc(allowanceId);
 const usedToday = (data: DocumentData | undefined) =>
   data?.day === today() ? (data?.count ?? 0) : 0;
 
@@ -210,6 +229,18 @@ const FREE_USES = {
     daily: aiFreeCoachDailyLimit,
     cap: "AI_FREE_COACH_DAILY_LIMIT",
   },
+  appPreview: {
+    collection: "aiAppPreviewUsage",
+    perIp: aiAppPreviewPerIp,
+    daily: aiAppPreviewDailyLimit,
+    cap: "AI_APP_PREVIEW_DAILY_LIMIT",
+  },
+  appCoach: {
+    collection: "aiAppFreeCoachUsage",
+    perIp: aiAppFreeCoachPerIp,
+    daily: aiAppFreeCoachDailyLimit,
+    cap: "AI_APP_FREE_COACH_DAILY_LIMIT",
+  },
 };
 
 /**
@@ -252,24 +283,24 @@ async function takeFree(
   });
 }
 
-const credentialsSchema = z.object({
-  email: z.string().min(1),
-  subscriptionId: z.string().min(1),
-});
+const credentialsSchema = z.object(credentialFields);
 
-/** How many cloud analyses a subscriber has left today, for the page to show. */
+/**
+ * How many cloud analyses a subscriber has left today, for the page (or the
+ * app) to show.
+ */
 export const getAiAllowance = onCall(
-  { cors: true, secrets: [paypalSecret] },
+  { cors: true, secrets: [paypalSecret, ...appCredentialSecrets] },
   async (request) => {
     const parsed = credentialsSchema.safeParse(request.data);
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed request");
     }
-    const { email, subscriptionId } = parsed.data;
-    if (!(await isSubscriber(email, subscriptionId))) {
+    const caller = await resolveCaller(parsed.data);
+    if (caller.kind === "preview") {
       throw new HttpsError("permission-denied", "not_subscribed");
     }
-    const used = usedToday((await usageRef(subscriptionId).get()).data());
+    const used = usedToday((await usageRef(caller.allowanceId).get()).data());
     const limit = aiDailyLimit.value();
     return { remaining: Math.max(0, limit - used), limit };
   },
@@ -279,8 +310,8 @@ export const getAiAllowance = onCall(
  * Take one from today's allowance or throw what the page shows for it.
  * Shared by the report and every coach turn: both cost a model call.
  */
-async function spendAllowance(subscriptionId: string): Promise<number> {
-  const remaining = await takeFromAllowance(subscriptionId);
+async function spendAllowance(allowanceId: string): Promise<number> {
+  const remaining = await takeFromAllowance(allowanceId);
   if (remaining === null) {
     throw new HttpsError("resource-exhausted", "daily_limit");
   }
@@ -296,7 +327,7 @@ async function spendAllowance(subscriptionId: string): Promise<number> {
 export const analyzeChatAi = onCall(
   {
     cors: true,
-    secrets: [aiApiKey, paypalSecret],
+    secrets: [aiApiKey, paypalSecret, ...appCredentialSecrets],
     // ~12 s typically; the headroom is for a slow provider or a higher effort.
     timeoutSeconds: 300,
     // Several visitors waiting on a model at once is normal here, and each
@@ -308,23 +339,28 @@ export const analyzeChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed analysis request");
     }
-    const { email, subscriptionId, language, digest, ask } = parsed.data;
-    const preview = !email || !subscriptionId;
+    const { language, digest, ask, client } = parsed.data;
+    const caller = await resolveCaller(parsed.data);
+    const preview = caller.kind === "preview";
     // The page already sends this much; this holds for a client that doesn't.
     if (preview) {
       digest.transcript = digest.transcript.slice(-PREVIEW_TRANSCRIPT_CHARS);
     }
 
     let remaining: number | null = null;
-    if (preview) {
+    if (caller.kind === "preview") {
       const raw = request.rawRequest;
       const { taken, visitor } = await takeFree(
-        "preview",
+        client === "ios" ? "appPreview" : "preview",
         clientIp(raw.headers["x-forwarded-for"], raw.ip),
       );
       if (taken === "global") {
         logger.error("AI preview daily limit reached", {
-          limit: aiPreviewDailyLimit.value(),
+          limit: (client === "ios"
+            ? aiAppPreviewDailyLimit
+            : aiPreviewDailyLimit
+          ).value(),
+          client,
           visitor,
         });
         // Not "preview_used": this visitor may not have had one yet.
@@ -334,10 +370,7 @@ export const analyzeChatAi = onCall(
         throw new HttpsError("resource-exhausted", "preview_used");
       }
     } else {
-      if (!(await isSubscriber(email, subscriptionId))) {
-        throw new HttpsError("permission-denied", "not_subscribed");
-      }
-      remaining = await spendAllowance(subscriptionId);
+      remaining = await spendAllowance(caller.allowanceId);
     }
 
     const startedAt = Date.now();
@@ -363,6 +396,7 @@ export const analyzeChatAi = onCall(
       logger.info("AI analysis done", {
         model: aiModel.value(),
         preview,
+        caller: caller.kind,
         durationMs: Date.now() - startedAt,
         effort: aiReasoningEffort.value(),
         inputTokens: usage.inputTokens,
@@ -386,9 +420,8 @@ export const analyzeChatAi = onCall(
 );
 
 const coachRequestSchema = z.object({
-  // Both missing means a free reply after a free preview.
-  email: z.string().min(1).optional(),
-  subscriptionId: z.string().min(1).optional(),
+  // All missing means a free reply after a free preview.
+  ...credentialFields,
   language: languageSchema,
   digest: digestSchema,
   kind: z.enum(["ask", "reply"]),
@@ -418,7 +451,7 @@ const coachRequestSchema = z.object({
 export const coachChatAi = onCall(
   {
     cors: true,
-    secrets: [aiApiKey, paypalSecret],
+    secrets: [aiApiKey, paypalSecret, ...appCredentialSecrets],
     timeoutSeconds: 120,
     maxInstances: 3,
   },
@@ -427,31 +460,26 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const {
-      email,
-      subscriptionId,
-      language,
-      digest,
-      kind,
-      me,
-      context,
-      background,
-    } = parsed.data;
-    const free = !email || !subscriptionId;
+    const { language, digest, kind, me, context, background, client } =
+      parsed.data;
+    const caller = await resolveCaller(parsed.data);
+    const free = caller.kind === "preview";
 
     let remaining: number;
     let limit: number;
-    if (free) {
+    if (caller.kind === "preview") {
       // A free reply reads what a free preview reads, no more.
       digest.transcript = digest.transcript.slice(-PREVIEW_TRANSCRIPT_CHARS);
       const raw = request.rawRequest;
+      const kindOfUse = client === "ios" ? "appCoach" : "coach";
       const { taken, left, visitor } = await takeFree(
-        "coach",
+        kindOfUse,
         clientIp(raw.headers["x-forwarded-for"], raw.ip),
       );
       if (taken === "global") {
         logger.error("AI free coach daily limit reached", {
-          limit: aiFreeCoachDailyLimit.value(),
+          limit: FREE_USES[kindOfUse].daily.value(),
+          client,
           visitor,
         });
         throw new HttpsError("resource-exhausted", "preview_cap");
@@ -460,12 +488,9 @@ export const coachChatAi = onCall(
         throw new HttpsError("resource-exhausted", "coach_free_used");
       }
       remaining = left;
-      limit = aiFreeCoachPerIp.value();
+      limit = FREE_USES[kindOfUse].perIp.value();
     } else {
-      if (!(await isSubscriber(email, subscriptionId))) {
-        throw new HttpsError("permission-denied", "not_subscribed");
-      }
-      remaining = await spendAllowance(subscriptionId);
+      remaining = await spendAllowance(caller.allowanceId);
       limit = aiDailyLimit.value();
     }
 
@@ -493,6 +518,7 @@ export const coachChatAi = onCall(
         model: aiModel.value(),
         kind,
         free,
+        caller: caller.kind,
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,

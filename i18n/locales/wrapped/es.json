@@ -322,25 +322,31 @@
   },
   "exportGuide": {
     "title": "¿Cómo exportar tu chat de WhatsApp?",
+    "subtitle": "Tarda un minuto. Elige tu teléfono y sigue los pasos.",
+    "systemLabel": "Tu teléfono",
     "ios": "iOS",
     "android": "Android",
     "iosSteps": [
       "Abre WhatsApp y ve al chat que quieres exportar",
       "Toca el nombre del chat en la parte superior",
-      "Desplázate y toca \"Exportar chat\"",
-      "Elige \"Sin archivos\" o \"Con archivos\" (medios)",
-      "Selecciona cómo quieres compartir el archivo (Email, iCloud Drive, etc.)",
-      "Selecciona tu archivo y sigue los pasos para exportar",
-      "Comparte el archivo .txt exportado con WhatsApp Wrapped"
+      "Desplázate hacia abajo y toca \"Exportar chat\"",
+      "Elige \"Sin archivos\": el archivo es más pequeño y carga más rápido",
+      "Toca \"Guardar en Archivos\"",
+      "Elige una ubicación como \"En mi iPhone\" y toca \"Guardar\"",
+      "Vuelve aquí, toca el cuadro de carga y elige el archivo"
     ],
     "androidSteps": [
-      "Abre WhatsApp y mantén pulsado el chat que quieres exportar",
-      "Toca el icono de tres puntos",
-      "Selecciona \"Más\" > \"Exportar chat\"",
-      "Elige \"Sin archivos\" o \"Con archivos\" (medios)",
-      "Selecciona cómo quieres compartir el archivo",
-      "Comparte el archivo .txt exportado con WhatsApp Wrapped"
+      "Abre el chat que quieres exportar y toca ⋮ arriba a la derecha",
+      "Toca \"Más\"",
+      "Toca \"Exportar chat\"",
+      "Elige \"Sin archivos\"",
+      "Guarda el archivo, por ejemplo en Drive, y súbelo aquí"
     ],
+    "step": "Paso {current} de {total}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "upload": "Sube tu chat",
+    "screenshotAlt": "Paso {step} en {system}",
     "info": {
       "title": "Gestiona los archivos grandes en tu computadora",
       "description": "WhatsAnalyze procesa todo localmente en tu navegador, así que los TXT o ZIP muy grandes pueden volver lento el teléfono. Para un análisis más fluido, envía primero el archivo exportado a tu computadora y ejecútalo allí."

@@ -322,25 +322,31 @@
   },
   "exportGuide": {
     "title": "How to export your WhatsApp chat?",
+    "subtitle": "It takes about a minute. Pick your phone and follow the steps.",
+    "systemLabel": "Your phone",
     "ios": "iOS",
     "android": "Android",
     "iosSteps": [
       "Open WhatsApp and go to the chat you want to export",
-      "Tap on the chat name at the top",
-      "Scroll down and tap \"Export Chat\"",
-      "Choose \"Without Media\" or \"Including Media\"",
-      "Select how you want to share the file (Email, iCloud Drive, etc.)",
-      "Select your file and follow the prompts to export",
-      "Share the exported .txt file with WhatsApp Wrapped"
+      "Tap the chat name at the top",
+      "Scroll down and tap \"Export chat\"",
+      "Choose \"Without media\": the file is smaller and loads faster",
+      "Tap \"Save to Files\"",
+      "Pick a place like \"On My iPhone\" and tap \"Save\"",
+      "Come back here, tap the upload box and pick the file"
     ],
     "androidSteps": [
-      "Open WhatsApp and long-press on the chat you want to export",
-      "Tap the three-dot menu icon",
-      "Select \"More\" > \"Export Chat\"",
-      "Choose \"Without Media\" or \"Including Media\"",
-      "Select how you want to share the file",
-      "Share the exported .txt file with WhatsApp Wrapped"
+      "Open the chat you want to export and tap ⋮ at the top right",
+      "Tap \"More\"",
+      "Tap \"Export chat\"",
+      "Choose \"Without media\"",
+      "Save the file, for example to Drive, then upload it here"
     ],
+    "step": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "upload": "Upload your chat",
+    "screenshotAlt": "Step {step} on {system}",
     "info": {
       "title": "Handle large exports on a computer",
       "description": "WhatsAnalyze processes everything locally in your browser, so huge TXT or ZIP exports can slow down phones. For smoother processing, send the exported file to your computer first and run the analysis there."

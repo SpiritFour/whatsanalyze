@@ -83,7 +83,7 @@ export default {
         },
         {
           image: adrianImage,
-          name: "Adrian Thiesen",
+          name: "Adrian Ruef",
           description: ["Information Systems BSc", "The Product Enthusiast"],
         },
         {

@@ -33,6 +33,8 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
+| `analyzeChatAi`, `coachChatAi`, `getAiAllowance` | the cloud AI, for the site and the iOS app (website login, App Store Pro, or the app's web entitlement token) |
+| `requestAppUnlockCode`, `verifyAppUnlockCode`, `refreshAppEntitlement` | the iOS app's "Already Pro on the web?": email code → entitlement token, see `docs/ios-app-pro.md` |
 
 Config is per project in `functions/.env.whatsanalyze-80665` and
 `functions/.env.whatsanalyze-wrapped`. Secrets (`STRIPE_SECRET_KEY`,
@@ -53,6 +55,8 @@ pnpm deploy-functions:dev     # or :prod
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
 | `mail` | `functions/src/mail.ts` | queue for the `firebase/firestore-send-email` extension |
 | `mailTemplates` | `functions/scripts/initializeTemplates.ts` | one `subscription-confirmation` document |
+| `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
+| `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
 No composite indexes, no field overrides, no Auth users.
 

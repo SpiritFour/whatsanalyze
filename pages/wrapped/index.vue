@@ -117,7 +117,7 @@
     </div>
   </section>
 
-  <section id="guide" class="container bg-gradient card">
+  <section id="guide" class="container bg-gradient card scroll-mt-24 my-8">
     <WrappedExportGuide />
   </section>
 
@@ -159,7 +159,7 @@
       </p>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-6">
+    <div class="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
       <article
         v-for="share in shareHighlights"
         :key="share.title"

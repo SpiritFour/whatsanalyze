@@ -322,25 +322,31 @@
   },
   "exportGuide": {
     "title": "Comment exporter votre chat WhatsApp ?",
+    "subtitle": "Cela prend environ une minute. Choisissez votre téléphone et suivez les étapes.",
+    "systemLabel": "Votre téléphone",
     "ios": "iOS",
     "android": "Android",
     "iosSteps": [
-      "Ouvrez WhatsApp et allez dans le chat à exporter",
-      "Touchez le nom du chat en haut",
-      "Faites défiler et touchez « Exporter le chat »",
-      "Choisissez « Sans médias » ou « Avec médias »",
-      "Sélectionnez comment partager le fichier (e-mail, iCloud Drive, etc.)",
-      "Sélectionnez votre fichier et suivez les étapes d’export",
-      "Partagez le fichier .txt exporté avec WhatsApp Wrapped"
+      "Ouvrez WhatsApp et allez dans la discussion à exporter",
+      "Touchez le nom de la discussion en haut",
+      "Faites défiler vers le bas et touchez « Exporter la discussion »",
+      "Choisissez « Sans médias » : le fichier est plus léger et se charge plus vite",
+      "Touchez « Enregistrer dans Fichiers »",
+      "Choisissez un emplacement comme « Sur mon iPhone » et touchez « Enregistrer »",
+      "Revenez ici, touchez la zone d’import et choisissez le fichier"
     ],
     "androidSteps": [
-      "Ouvrez WhatsApp et maintenez appuyé sur le chat à exporter",
-      "Touchez l’icône à trois points",
-      "Sélectionnez « Plus » > « Exporter le chat »",
-      "Choisissez « Sans médias » ou « Avec médias »",
-      "Sélectionnez comment partager le fichier",
-      "Partagez le fichier .txt exporté avec WhatsApp Wrapped"
+      "Ouvrez la discussion à exporter et touchez ⋮ en haut à droite",
+      "Touchez « Plus »",
+      "Touchez « Exporter la discussion »",
+      "Choisissez « Sans médias »",
+      "Enregistrez le fichier, par exemple dans Drive, puis importez-le ici"
     ],
+    "step": "Étape {current} sur {total}",
+    "back": "Retour",
+    "next": "Suivant",
+    "upload": "Importer votre chat",
+    "screenshotAlt": "Étape {step} sur {system}",
     "info": {
       "title": "Traitez les exports volumineux sur un ordinateur",
       "description": "WhatsAnalyze fonctionne localement dans votre navigateur, ce qui peut ralentir le téléphone avec de gros fichiers TXT ou ZIP. Pour une analyse plus fluide, transférez d’abord l’export sur votre ordinateur puis lancez-y le traitement."

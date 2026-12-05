@@ -55,6 +55,40 @@ export async function lookupSubscription(
   };
 }
 
+/**
+ * The paid-up Stripe subscription for an email, if there is one: the one
+ * paid furthest ahead. For the iOS app's unlock (app/unlock.ts), which knows
+ * only the email, typed in whatever case. Stripe keeps the address as the
+ * customer typed it at checkout: `emailLower` (written by the webhook since
+ * the app's unlock) matches any case; documents not renewed since then are
+ * found by the address as typed now, or lower-cased.
+ */
+export async function lookupActiveSubscriptionByEmail(
+  email: string,
+): Promise<{ subscriptionId: string; expiresAt: Date } | null> {
+  const trimmed = email.trim();
+  const forms = [...new Set([trimmed, trimmed.toLowerCase()])];
+  const subscriptions = db.collection("subscriptions");
+  const [byLower, byTyped] = await Promise.all([
+    subscriptions
+      .where("emailLower", "==", trimmed.toLowerCase())
+      .limit(20)
+      .get(),
+    subscriptions.where("email", "in", forms).limit(20).get(),
+  ]);
+  const now = new Date();
+  let best: { subscriptionId: string; expiresAt: Date } | null = null;
+  for (const doc of [...byLower.docs, ...byTyped.docs]) {
+    const data = doc.data();
+    const expiresAt: Date | undefined = data.expiresAt?.toDate?.();
+    if (!expiresAt || expiresAt <= now || !data.subscriptionId) continue;
+    if (!best || expiresAt > best.expiresAt) {
+      best = { subscriptionId: data.subscriptionId, expiresAt };
+    }
+  }
+  return best;
+}
+
 // this is our "login" function
 // todo we should use customerId and email isntead of subscriptionId
 export const verifySubscription = onCall({ cors: true }, async (request) => {
