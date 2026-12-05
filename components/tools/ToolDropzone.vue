@@ -146,10 +146,17 @@ import {
   loadChatSession,
   saveChatSession,
 } from "~/utils/chatSession";
-import { clearUpload, loadUpload, saveUpload } from "~/utils/uploadStore";
+import {
+  clearUpload,
+  loadUpload,
+  mediaForSelection,
+  saveSelectedMedia,
+  saveUpload,
+} from "~/utils/uploadStore";
 import {
   NO_CHAT_CHOSEN,
   parseChatFile,
+  parseSharedFiles,
   useSharedChat,
   type ParsedChat,
   type ChatMessage,
@@ -265,7 +272,7 @@ function onDragLeave() {
 let visitorChose = false;
 
 async function processInput(
-  fileOrText: File | string,
+  fileOrText: File | File[] | string,
   fileName = "WhatsApp Chat",
   // false when re-reading the export kept for this tab, which is no new upload
   track = true,
@@ -277,7 +284,22 @@ async function processInput(
   notice.value = null;
 
   try {
-    const parsed = await parseChatFile(fileOrText);
+    const parsed = Array.isArray(fileOrText)
+      ? await parseSharedFiles(fileOrText)
+      : await parseChatFile(fileOrText);
+    if (keepsUpload) {
+      if (parsed.messenger === "signal") {
+        await saveSelectedMedia(
+          parsed.messages,
+          parsed.attachments,
+          parsed.source,
+        );
+      } else if (fileOrText instanceof File) {
+        await saveUpload(fileOrText);
+      } else {
+        await clearUpload();
+      }
+    }
     // Signal's export names the chat that was picked from it.
     if (parsed.sourceName) fileName = parsed.sourceName;
     showChat(parsed, fileName, {
@@ -306,14 +328,6 @@ async function processInput(
     saveChatSession(
       sample ? { ...parsed, sample, sourceName: fileName } : parsed,
     );
-    // The court PDF hashes every attachment and the chat PDF shows the
-    // photos, so their pages keep the export itself too; the sample chat
-    // replaces whatever was kept.
-    if (keepsUpload) {
-      void (typeof fileOrText === "string"
-        ? clearUpload()
-        : saveUpload(fileOrText));
-    }
     if (!track) return;
     analyticsTools.analyzed(
       props.toolType,
@@ -337,7 +351,7 @@ async function processInput(
 
 /** Analyze a parsed chat for this tool and hand it to the page. */
 function showChat(
-  { messages, attachments, durationMs, source }: ParsedChat,
+  { messages, attachments, durationMs, source, messenger }: ParsedChat,
   fileName: string,
   {
     sample = false,
@@ -391,6 +405,7 @@ function showChat(
     attachments,
     sourceName: fileName,
     source,
+    messenger,
     ...(sample ? { sample } : {}),
   };
 
@@ -421,28 +436,50 @@ onMounted(async () => {
     source?: ChatSource | null;
     sourceName?: string | null;
     sample?: boolean;
+    messenger?: ParsedChat["messenger"];
     chat?: OpenedChat["chat"];
   } | null = sharedChat.value?.messages?.length
     ? sharedChat.value
     : ((await library.restoreActive()) ?? loadChatSession());
   if (visitorChose) return;
 
-  // After a full page load the restored chat has the messages but not the
-  // media. The export kept for this tab has both, if it is that chat's
-  // export (not one since uploaded somewhere else).
-  if (keepsUpload && restored !== sharedChat.value) {
+  // A live Signal chat passed from a different tool may still have media.
+  if (
+    keepsUpload &&
+    restored?.messenger === "signal" &&
+    restored === sharedChat.value
+  ) {
+    await saveSelectedMedia(
+      restored.messages,
+      restored.attachments as ChatAttachment[],
+      restored.source ?? undefined,
+    );
+    if (visitorChose) return;
+  }
+
+  // Restore Signal's selected media, not an export that needs another picker.
+  let restoredMedia: ChatAttachment[] | undefined;
+  if (keepsUpload && (restored !== sharedChat.value || !restored)) {
     const kept = await loadUpload();
     if (visitorChose) return;
     const sources = restored?.chat?.sources ?? [restored?.source];
+    if (kept?.selection && restored) {
+      restoredMedia = mediaForSelection(
+        kept.selection,
+        restored.messages,
+        restored.source,
+      );
+    }
+    const file = kept?.file;
     if (
-      kept &&
+      file &&
       (!restored ||
         sources.some(
           (source) =>
-            !source || (source.name === kept.name && source.size === kept.size),
+            !source || (source.name === file.name && source.size === file.size),
         ))
     ) {
-      await processInput(kept, kept.name, false);
+      await processInput(file, file.name, false);
       return;
     }
   }
@@ -452,9 +489,11 @@ onMounted(async () => {
     showChat(
       {
         messages: restored.messages,
-        attachments: (restored.attachments ?? []) as ChatAttachment[],
+        attachments:
+          restoredMedia ?? ((restored.attachments ?? []) as ChatAttachment[]),
         durationMs: 0,
         source: restored.source ?? undefined,
+        messenger: restored.messenger ?? (restoredMedia ? "signal" : undefined),
       },
       restored.sourceName ?? restored.source?.name ?? "WhatsApp Chat",
       { sample: !!restored.sample },
@@ -517,7 +556,12 @@ async function onDrop(event: DragEvent) {
   isDragging.value = false;
   if (!event.dataTransfer?.files || event.dataTransfer.files.length === 0)
     return;
-  const file = event.dataTransfer.files[0];
+  const files = Array.from(event.dataTransfer.files);
+  const file = files[0];
+  if (files.length > 1) {
+    analyticsTools.fileUploaded(props.toolType, "txt", "drop");
+    return processInput(files, file.name);
+  }
   if (library.isBackupFile(file)) return restoreBackup(file);
   const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
   analyticsTools.fileUploaded(props.toolType, fileType, "drop");

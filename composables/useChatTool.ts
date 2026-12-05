@@ -16,6 +16,7 @@ export interface ChatMessage {
   attachment?: {
     fileName: string;
   };
+  additionalAttachments?: { fileName: string; label?: string }[];
   /** Position in the export, so grouping can be undone. */
   absolute_id?: number;
 }
@@ -85,6 +86,7 @@ export interface SharedChatState {
   attachments: ChatAttachment[];
   sourceName?: string;
   source?: ChatSource;
+  messenger?: Messenger;
   /** The sample chat, which is never saved on the device. */
   sample?: boolean;
 }
@@ -264,6 +266,7 @@ export async function parseSharedFiles(
   const startTime = performance.now();
   const files = Array.from(fileList);
 
+  if (files.length === 1) return parseChatFile(files[0]);
   const imported = await importFiles(files, importOptions);
 
   // Every non-chat file becomes an attachment. These are already decompressed,

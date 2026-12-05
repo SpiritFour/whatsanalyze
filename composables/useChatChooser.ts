@@ -32,13 +32,13 @@ export const chatChooser = reactive<ChooserState>({
 
 /**
  * The chat the person picks, or null when they close the dialog. One chat
- * opens without asking, and so does the biggest when no dialog is mounted
- * (a test, the share target before the page has rendered).
+ * opens without asking. With multiple chats, wait for the dialog if an
+ * import arrives before hydration (for example through the share target).
  */
 export function chooseChat<T extends ChooserChat>(
   chats: T[],
 ): Promise<T | null> {
-  if (chats.length <= 1 || !chatChooser.mounted) {
+  if (chats.length <= 1) {
     return Promise.resolve(chats[0] ?? null);
   }
   // A second export dropped while the first still asks replaces the question.

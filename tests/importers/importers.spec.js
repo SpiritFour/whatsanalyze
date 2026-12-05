@@ -29,6 +29,7 @@ import {
   importZip,
   pickChatFile,
 } from "../../utils/messengers";
+import { messageAttachments } from "../../utils/messageAttachments";
 import { SYSTEM_AUTHOR } from "../../utils/systemMessages";
 import { getHighlights } from "../../utils/wrapped/highlights";
 import { analyzeMessages } from "../../utils/messageCounter";
@@ -145,7 +146,7 @@ function summarize(imported, withMedia) {
       m.author === SYSTEM_AUTHOR ? { ...m, author: null } : m,
     ),
   );
-  const withAttachment = people.filter((m) => m.attachment);
+  const withAttachment = people.flatMap(messageAttachments);
 
   return {
     messenger: imported.messenger,
@@ -161,7 +162,7 @@ function summarize(imported, withMedia) {
     attachments: withAttachment.length,
     attachmentsFound: withMedia
       ? withAttachment.filter((m) =>
-          findsAttachment(m.attachment.fileName, imported.mediaNames),
+          findsAttachment(m.fileName, imported.mediaNames),
         ).length
       : 0,
   };
@@ -204,6 +205,20 @@ describe.each(cases)("$name", (fixture) => {
           messenger: expected.messenger,
           attachmentsFound: shape.withMedia ? summary.attachmentsFound : 0,
         });
+      });
+
+      it("keeps only media referenced by the selected Signal chat", async () => {
+        if (expected.messenger !== "signal" || !shape.withMedia) return;
+        const { messages, mediaNames } = await open();
+        const referenced = messages
+          .flatMap(messageAttachments)
+          .map(({ fileName }) => fileName);
+        expect(mediaNames).toHaveLength(summary.attachmentsFound);
+        expect(
+          mediaNames.every((name) =>
+            referenced.some((fileName) => findsAttachment(fileName, [name])),
+          ),
+        ).toBe(true);
       });
 
       it("keeps messages word for word", async () => {

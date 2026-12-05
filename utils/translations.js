@@ -23,7 +23,7 @@ export const messages = {
       signalAnalyzerTitle:
         "Signal Chat Analyzer – Free Stats, AI and PDF – WhatsAnalyze",
       signalAnalyzerDescription:
-        "Open your Signal chat export: who writes most, when you talk, your words and emojis. Ask the AI about it or make a PDF. Made in your browser, nothing uploaded.",
+        "Open your Signal chat export: who writes most, when you talk, your words and emojis. Ask the AI about it or make a PDF. Your export stays on your device; cloud AI is optional.",
     },
     // Not `exportGuide`: Wrapped's messages have a block of that name, and
     // i18n/i18n.config.js spreads them over these, which replaced this one.
@@ -2354,7 +2354,7 @@ export const messages = {
       signalAnalyzerTitle:
         "Signal-Chat-Analyse – Statistiken, KI und PDF kostenlos – WhatsAnalyze",
       signalAnalyzerDescription:
-        "Öffne deinen Signal-Export: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Frag die KI oder mach ein PDF. Im Browser, nichts wird hochgeladen.",
+        "Öffne deinen Signal-Export: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Frag die KI oder mach ein PDF. Dein Export bleibt auf dem Gerät; Cloud-KI ist optional.",
     },
     signalPages: {
       navAnalyzer: "Signal-Chat-Analyse",

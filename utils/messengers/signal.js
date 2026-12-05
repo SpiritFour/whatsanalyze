@@ -1,6 +1,6 @@
 /**
- * Signal's chat export (Settings → Chats → Export chat history, Android and
- * iOS since April 2026). Signal writes a folder, not a chat:
+ * Signal's chat history export on Android, iOS, and Desktop writes a
+ * folder, not a chat:
  *
  *   metadata.json
  *   main.jsonl         one JSON object per line
@@ -18,8 +18,8 @@
  * way a WhatsApp export writes the same thing, so every chart, counter and
  * pattern in utils/wrapped/patterns.js reads them unchanged:
  *
- * - media: one row per attachment with "<attached: name>" and
- *   `attachment.fileName`, like iOS;
+ * - media: one row per message, with "<attached: name>" and a reference
+ *   to each file, even when the message is an album;
  * - a deleted message: "This message was deleted";
  * - an edited one: the last version, ending in "<This message was edited>".
  */
@@ -163,19 +163,41 @@ function toMessages(item, author, fileIndex) {
     const standard = item.standardMessage;
     const body = standard.text?.body || "";
     const attachments = (standard.attachments || []).filter((a) => a?.pointer);
-    if (attachments.length) {
-      return attachments.map(({ pointer, flag }, index) => {
-        const fileName = attachmentName(pointer, fileIndex);
-        const caption = (index === 0 && body) || pointer.caption;
-        const line = attachedLine(fileName, FLAG_WORD[flag]);
-        const text = caption ? `${line}\n${caption}` : line;
-        return {
+    const files = attachments.map(({ pointer, flag }, index) => {
+      const fileName = attachmentName(pointer, fileIndex);
+      const label = attachedLine(fileName, FLAG_WORD[flag]);
+      return {
+        fileName,
+        label:
+          index && pointer.caption ? `${label}\n${pointer.caption}` : label,
+      };
+    });
+    const caption = body || attachments[0]?.pointer.caption || "";
+    const prefix = files[0]?.label || "";
+    const text = [prefix, caption].filter(Boolean).join("\n");
+    if (standard.longText || files.length) {
+      return [
+        {
           date,
           author,
-          message: index === 0 ? withEdit(text) : text,
-          attachment: { fileName },
-        };
-      });
+          message: withEdit(text),
+          ...(files.length
+            ? { attachment: { fileName: files[0].fileName } }
+            : {}),
+          ...(files.length > 1
+            ? { additionalAttachments: files.slice(1) }
+            : {}),
+          ...(standard.longText
+            ? {
+                signalLongText: {
+                  fileName: attachmentName(standard.longText, fileIndex),
+                  prefix,
+                  edited,
+                },
+              }
+            : {}),
+        },
+      ];
     }
     if (body) {
       message = withEdit(body);
@@ -247,6 +269,7 @@ export function parseSignalExport(text, options = {}) {
       // A line Signal wrote that we can't read costs that line, not the chat.
       continue;
     }
+    if (!frame || typeof frame !== "object") continue;
     if (frame.account) {
       accountName = [frame.account.givenName, frame.account.familyName]
         .filter(Boolean)
@@ -303,4 +326,32 @@ export function parseSignalExport(text, options = {}) {
   }
 
   return result.sort((a, b) => b.messages.length - a.messages.length);
+}
+
+/** The long-text file contains the full body, not just the missing suffix. */
+export async function resolveSignalLongText(messages, readText) {
+  const resolved = [];
+  for (const message of messages) {
+    const { signalLongText, ...row } = message;
+    if (signalLongText) {
+      const { fileName, prefix, edited } = signalLongText;
+      let fullText;
+      try {
+        fullText = await readText?.(fileName);
+      } catch {
+        // Keep the inline prefix, but never present it as complete.
+      }
+      const editMark = edited ? ` ${EDITED}` : "";
+      const body = editMark
+        ? row.message.slice(0, -editMark.length)
+        : row.message;
+      row.message = (fullText || "").trim()
+        ? [prefix, fullText].filter(Boolean).join("\n") + editMark
+        : [body, "[Signal: full message text unavailable]"]
+            .filter(Boolean)
+            .join("\n") + editMark;
+    }
+    resolved.push(row);
+  }
+  return resolved;
 }

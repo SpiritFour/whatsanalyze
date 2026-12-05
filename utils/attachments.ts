@@ -123,25 +123,20 @@ export async function getAttachmentBytes(
   fileName: string,
   attachments: AttachmentSource[],
 ): Promise<Uint8Array | undefined> {
-  // potentially this finds files that are a false match
-  // but there is the case that the images are in the "zip" folder, so we need
-  // to be sure to find em
-
-  // The same lookup the importer tests make (tests/importers).
-  const data = attachments.filter((file) =>
+  // The archive can contain a folder prefix; match the basename exactly.
+  const data = attachments.find((file) =>
     findsAttachment(fileName, [file.name]),
   );
-
-  if (data.length === 0) return undefined;
+  if (!data) return undefined;
 
   // `async` reads both deflated and stored entries through JSZip's own
   // decompressor, rather than a hand-rolled pako inflate over its private
   // `_data.compressedContent` — which threw "invalid block type" on media
   // WhatsApp stores uncompressed, and "invalid distance too far back" on
   // some iOS-generated zips even after that case was special-cased.
-  return data[0].zipEntry
-    ? await data[0].zipEntry.async("uint8array")
-    : data[0].decompressedData;
+  return data.zipEntry
+    ? await data.zipEntry.async("uint8array")
+    : data.decompressedData;
 }
 
 // gets attachment mimeType, src, and filename from attachments

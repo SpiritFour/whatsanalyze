@@ -3,6 +3,8 @@
     <label
       class="bg-whatsapp flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer hover:bg-gray-900 bg-gray-950 border-2 border-dashed hover:border-solid border-white hover:border-green-500 hover:text-green-600 p-2 text-center"
       for="dropzone-file"
+      @dragover.prevent
+      @drop.prevent="handleDrop"
     >
       <div class="flex flex-col items-center justify-center pt-5 pb-6">
         <svg
@@ -94,6 +96,7 @@ import {
   isZipFile,
   NO_CHAT_CHOSEN,
   parseChatFile,
+  parseSharedFiles,
   type ParsedChat,
 } from "~/composables/useChatTool";
 import { readZipChatText } from "~/utils/zipChatText";
@@ -124,9 +127,19 @@ watch(isSubscriptionValid, (isValid) => {
 
 const handleFile = async (e: Event): Promise<void> => {
   const input = e.target as HTMLInputElement;
-  if (!input.files || !input.files.length) return;
-  const file = input.files[0];
+  try {
+    await openFiles(Array.from(input.files ?? []), "picker");
+  } finally {
+    input.value = "";
+  }
+};
 
+const handleDrop = (e: DragEvent) =>
+  openFiles(Array.from(e.dataTransfer?.files ?? []), "drop");
+
+async function openFiles(files: File[], method: "picker" | "drop") {
+  const file = files[0];
+  if (!file || isLoading.value) return;
   const isFreeUpload = !isSubscriptionValid.value;
   if (
     WRAPPED_PAYWALL_ENABLED &&
@@ -135,12 +148,11 @@ const handleFile = async (e: Event): Promise<void> => {
   ) {
     showPaywall.value = true;
     analyticsWrapped.paywallViewed("upload_gate");
-    input.value = "";
     return;
   }
 
   const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsChat.uploadStarted(fileType, "picker");
+  analyticsChat.uploadStarted(fileType, method);
 
   statsStore.$reset();
   openFailed.value = false;
@@ -149,11 +161,14 @@ const handleFile = async (e: Event): Promise<void> => {
   try {
     // Signal's export holds every chat on the phone: which one is asked
     // here, on the page, and only that chat's messages go to the worker.
-    const signal = (await isSignalUpload(file))
-      ? await parseChatFile(await readableForLibrary(file))
-      : null;
+    const parsed =
+      files.length > 1
+        ? await parseSharedFiles(files)
+        : (await isSignalUpload(file))
+          ? await parseChatFile(await readableForLibrary(file))
+          : null;
     result.value =
-      (signal ? await sendMessages(signal.messages) : await sendFile(file)) ??
+      (parsed ? await sendMessages(parsed.messages) : await sendFile(file)) ??
       undefined;
 
     if (result.value) {
@@ -169,7 +184,7 @@ const handleFile = async (e: Event): Promise<void> => {
     navigateTo({
       path: localePath("/wrapped/results"),
     });
-    if (result.value) void keepUpload(signal ?? file);
+    if (result.value) void keepUpload(parsed ?? file);
   } catch (err) {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
@@ -177,9 +192,8 @@ const handleFile = async (e: Event): Promise<void> => {
     openFailed.value = true;
   } finally {
     isLoading.value = false;
-    input.value = "";
   }
-};
+}
 
 /**
  * The sample chat's story (Emma and Leo, made up from start to finish). It

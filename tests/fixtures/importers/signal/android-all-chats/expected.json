@@ -14,11 +14,11 @@
         "title": "Emma Kessler",
         "isGroup": false,
         "participants": ["Emma Kessler", "Leo Brandt"],
-        "messages": 17,
+        "messages": 16,
         "systemMessages": 0,
         "byAuthor": {
           "Emma Kessler": 9,
-          "Leo Brandt": 8
+          "Leo Brandt": 7
         },
         "first": "2026-03-01 09:00:05",
         "last": "2026-03-02 21:45:00",
@@ -48,13 +48,6 @@
           "message": "<attached: ea42ea6c51e8eae9d737a5e99e89ebc661375c534103544b35e5af2529df45dc.jpg>\nLook what I found",
           "attachment": {
             "fileName": "ea42ea6c51e8eae9d737a5e99e89ebc661375c534103544b35e5af2529df45dc.jpg"
-          }
-        },
-        {
-          "author": "Leo Brandt",
-          "message": "<attached: 4f0049d5f748a652f76c19e597432e2cbcc2a6b4108fb09d1846e7b25eae2df1.mp4>",
-          "attachment": {
-            "fileName": "4f0049d5f748a652f76c19e597432e2cbcc2a6b4108fb09d1846e7b25eae2df1.mp4"
           }
         },
         {

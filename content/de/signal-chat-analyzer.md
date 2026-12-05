@@ -1,6 +1,6 @@
 ---
 title: "Signal-Chat-Analyse"
-description: "Öffne deinen Signal-Export und sieh, wer am meisten schreibt, wann ihr schreibt, eure Lieblingswörter und Emojis. Frag die KI oder mach ein PDF. Kostenlos, und nichts verlässt deinen Browser."
+description: "Öffne deinen Signal-Export und sieh, wer am meisten schreibt, wann ihr schreibt, eure Lieblingswörter und Emojis. Frag die KI oder mach ein PDF. Statistiken kostenlos und direkt im Browser. Cloud-KI ist optional."
 ---
 
 WhatsAnalyze hat mit WhatsApp angefangen. Seit Signal deine Chats exportieren kann, öffnet es auch die: dieselben Statistiken, dieselbe KI-Auswertung, dieselben PDFs, für jeden Einzelchat und jede Gruppe auf deinem Handy.
@@ -39,7 +39,7 @@ Du nutzt Signal, damit deine Nachrichten dir gehören. WhatsAnalyze ändert dara
 
 - Einzelchats, Gruppen und Notiz an mich.
 - Text, Fotos, Videos, Sprachnachrichten, Sticker, GIFs, Dateien und geteilte Kontakte, mit ihren Bildunterschriften.
-- Bearbeitete Nachrichten (die letzte Fassung, als bearbeitet markiert), gelöschte Nachrichten, Einmal-Ansicht-Nachrichten und Umfragen.
+- Bearbeitete Nachrichten (die letzte Fassung, als bearbeitet markiert), Hinweise auf gelöschte Nachrichten und Umfragefragen. Abgelaufene und nicht exportierte Inhalte fehlen. Bei längeren Nachrichten wird fehlender Text markiert.
 - Die Fotos und Dateien selbst, wenn der Export Medien enthält. Signal benennt sie nach ihrem Fingerabdruck, und WhatsAnalyze ordnet jede ihrer Nachricht zu.
 
 Gruppenänderungen, Anrufe und Hinweise zur Sicherheitsnummer bleiben draußen, so wie WhatsApps Export sie auch weglässt. Reaktionen fließen noch nicht in die Statistiken ein.

@@ -53,14 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-} from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { chatChooser, type ChooserChat } from "~/composables/useChatChooser";
 
 const { t, locale } = useI18n();
@@ -71,11 +64,7 @@ function pick(chat: ChooserChat | null) {
   chatChooser.resolve?.(chat);
 }
 
-watch(chats, async (open) => {
-  if (!open) return;
-  await nextTick();
-  sheet.value?.focus();
-});
+watch(sheet, (panel) => panel?.focus(), { flush: "post" });
 
 onMounted(() => {
   chatChooser.mounted = true;
@@ -83,8 +72,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   chatChooser.mounted = false;
-  // Nobody is left to answer: open the biggest rather than hang the upload.
-  if (chatChooser.chats) pick(chatChooser.chats[0] ?? null);
+  // Leaving the page is cancellation, not consent to open another chat.
+  if (chatChooser.chats) pick(null);
 });
 </script>
 

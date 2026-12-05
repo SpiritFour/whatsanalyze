@@ -5,6 +5,8 @@
  */
 import fs from "fs";
 import path from "path";
+import JSZip from "jszip";
+import { importChatText, importFiles, importZip } from ".";
 import { base64ToHex, isSignalExport, parseSignalExport } from "./signal";
 
 const fixture = fs.readFileSync(
@@ -145,18 +147,10 @@ describe("parseSignalExport", () => {
         message:
           "<attached: photo.jpg>\nShared caption <This message was edited>",
         attachment: { fileName: "photo.jpg" },
-      },
-      {
-        date,
-        author: "Leo",
-        message: "<attached: voice audio.aac>",
-        attachment: { fileName: "audio.aac" },
-      },
-      {
-        date,
-        author: "Leo",
-        message: "<attached: map.png>\nMap caption",
-        attachment: { fileName: "map.png" },
+        additionalAttachments: [
+          { fileName: "audio.aac", label: "<attached: voice audio.aac>" },
+          { fileName: "map.png", label: "<attached: map.png>\nMap caption" },
+        ],
       },
     ]);
   });
@@ -178,5 +172,57 @@ describe("base64ToHex", () => {
     expect(base64ToHex("3q2+7w==")).toBe("deadbeef");
     expect(base64ToHex("3q2-7w==")).toBe("deadbeef");
     expect(base64ToHex("")).toBe("");
+  });
+});
+
+describe("Signal long messages", () => {
+  const fileName = `${"0".repeat(64)}.txt`;
+  const fullText = "The message in full.\nWith another line.";
+  const text = exportOf(
+    { chat: { id: "1", recipientId: "1" } },
+    {
+      chatItem: {
+        chatId: "1",
+        authorId: "1",
+        dateSent: "1772000000000",
+        revisions: [{}],
+        standardMessage: {
+          text: { body: "The message" },
+          longText: {
+            contentType: "text/x-signal-plain",
+            locatorInfo: { plaintextHash: Buffer.alloc(32).toString("base64") },
+          },
+        },
+      },
+    },
+  );
+  it("loads the full body from a folder ZIP and does not expose it as an unrelated document", async () => {
+    const zip = new JSZip();
+    zip.file("signal-export/main.jsonl", text);
+    zip.file(`signal-export/files/00/${fileName}`, fullText);
+    const imported = await importZip(zip);
+    expect(imported.messages[0].message).toBe(
+      fullText + " <This message was edited>",
+    );
+    expect(imported.media).toEqual([]);
+  });
+  it("reads long text from loose files too", async () => {
+    const files = [
+      { name: "main.jsonl", text: async () => text },
+      { name: fileName, text: async () => fullText },
+    ];
+    const imported = await importFiles(files);
+    expect(imported.messages[0].message).toBe(
+      fullText + " <This message was edited>",
+    );
+  });
+  it("explicitly labels the missing text when given only main.jsonl", async () => {
+    const imported = await importChatText(text);
+    expect(imported.messages[0].message).toBe(
+      "The message\n[Signal: full message text unavailable] <This message was edited>",
+    );
+  });
+  it("does not silently select any chat from a multi-chat export", async () => {
+    await expect(importChatText(fixture)).rejects.toThrow("no_chat_chosen");
   });
 });

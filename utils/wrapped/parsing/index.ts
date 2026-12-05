@@ -23,7 +23,7 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { isSystemMessage } from "~/utils/systemMessages";
 import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
-import { isSignalExport, parseSignalExport } from "~/utils/messengers/signal";
+import { isSignalExport } from "~/utils/messengers/signal";
 import { pickChatFile } from "~/utils/messengers";
 
 export interface ParserResult {
@@ -59,14 +59,11 @@ class Parser {
 
   async run(file: File): Promise<ParserResult> {
     const textData = await this.readFile(file);
-    // Signal's export holds every chat. Wrapped's upload asks which one on
-    // the page and sends its messages instead (components/wrapped/Upload.vue);
-    // a file that reaches the worker anyway opens the biggest.
-    const messages = isSignalExport(textData)
-      ? ((parseSignalExport(textData)[0]?.messages ?? []) as Message[])
-      : await whatsapp.parseString(textData, {
-          parseAttachments: true,
-        });
+    // Wrapped selects Signal chats on the page and sends messages instead.
+    if (isSignalExport(textData)) throw new Error("signal_chat_not_selected");
+    const messages = await whatsapp.parseString(textData, {
+      parseAttachments: true,
+    });
     return this.analyze(messages);
   }
 

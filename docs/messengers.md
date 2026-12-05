@@ -46,8 +46,8 @@ Tests run on made-up fixtures in `tests/fixtures/<app>/`. Never a real chat.
   computer the folder's files can be dropped together.
 - **Not yet:** reactions, quotes and calls are read by nobody yet, though the
   export has them (`standardMessage.reactions`, `quote`, `updateMessage.
-individualCall`). Long messages keep only the `text.body` part; the rest
-  is in a `longText` attachment.
+individualCall`). Long messages use the full body from `longText` when the
+  file is present, and explicitly mark missing full text otherwise.
 - **Older routes**, for people on old versions: signal-export / sigexport
   (Signal Desktop → Markdown/HTML), sigtop (Desktop → text/JSON),
   signalbackup-tools (Android `.backup` → HTML/CSV). Not worth a parser each;

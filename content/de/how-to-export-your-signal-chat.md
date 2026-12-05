@@ -42,11 +42,11 @@ Wenn der Export mehrere Chats enthält, wähle den Chat für die Analyse aus. Di
 - **Mit der ZIP-Datei** kommen Fotos, Videos, Sprachnachrichten und Sticker mit, sodass ein PDF sie zeigen und das Beweis-PDF jede Datei mit einem Fingerabdruck versehen kann.
 - **Mit der main.jsonl allein** bekommst du alles andere: die Statistiken, die KI-Auswertung und ein PDF des Textes.
 
-Der Originalexport wird in deinem Browser gelesen und nicht hochgeladen. Wenn du die Cloud-KI wählst, wird ein anonymisierter Auszug aus dem ausgewählten Chat gesendet.
+Der Originalexport wird in deinem Browser gelesen und nicht hochgeladen. Für die Rückkehr zum PDF nach einem Neuladen speichert der Browser nur den ausgewählten Chat, die zugehörigen Medien und den Fingerabdruck des Originals. Wenn du die Cloud-KI wählst, wird ein anonymisierter Auszug aus dem ausgewählten Chat gesendet.
 
 ## Was im Export steckt
 
-- `main.jsonl`: jeder Chat, jede Nachricht, wer sie geschrieben hat und wann genau, jeweils eine Zeile.
+- `main.jsonl`: die exportierten Chats mit Nachrichten, Absendern und Zeitstempeln. Nicht alle Inhalte werden exportiert; abgelaufene Nachrichten fehlen beispielsweise.
 - `metadata.json`: wann und wie der Export gemacht wurde.
 - `files/`: die Medien, wenn du mit Medien exportiert hast. Signal benennt jede Datei nach ihrem Fingerabdruck, nicht nach ihrem ursprünglichen Namen.
 

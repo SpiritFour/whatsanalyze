@@ -42,11 +42,11 @@ When the export has several chats, select the one you want to analyze. That choi
 - **With the ZIP** the photos, videos, voice notes and stickers come along, so a PDF can show them and the court evidence PDF can fingerprint each one.
 - **With main.jsonl alone** you get everything else: the statistics, the AI reading and a PDF of the text.
 
-The original export is read in your browser, not uploaded. If you choose cloud AI, an anonymized excerpt of the selected chat is sent.
+The original export is read in your browser, not uploaded. To restore a PDF after a reload, your browser keeps only the selected chat, its media and the original file’s fingerprint. If you choose cloud AI, an anonymized excerpt of the selected chat is sent.
 
 ## What's in the export
 
-- `main.jsonl`: every chat, every message, its sender and the exact time, one line each.
+- `main.jsonl`: the chats Signal exported, with messages, senders and timestamps. Some content, such as expired messages, is not included.
 - `metadata.json`: when and how the export was made.
 - `files/`: the media, if you exported with it. Signal names each file after its fingerprint, not its original name.
 

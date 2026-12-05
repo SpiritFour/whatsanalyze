@@ -40,7 +40,9 @@ async function signalZip() {
 const chooser = (page) => page.getByRole("dialog", { name: "Which chat?" });
 
 test.describe("a Signal export", () => {
-  test("asks which chat to open on the home page", async ({ page }) => {
+  test("asks which chat to open on the home page @mobile @ios", async ({
+    page,
+  }) => {
     await page.goto("/");
     await page.locator("#uploadmytextfile").setInputFiles(await signalZip());
 
@@ -49,7 +51,7 @@ test.describe("a Signal export", () => {
     // Signal's own announcements are nobody's chat.
     await expect(dialog.getByRole("button", { name: /Signal/ })).toHaveCount(0);
     await expect(
-      dialog.getByRole("button", { name: /Emma Kessler.*17 messages/ }),
+      dialog.getByRole("button", { name: /Emma Kessler.*16 messages/ }),
     ).toBeVisible();
     await dialog.getByRole("button", { name: /Hiking crew/ }).click();
 
@@ -72,6 +74,40 @@ test.describe("a Signal export", () => {
     // The photo and video share one message. The other included files are
     // the voice note, sticker and PDF. The GIF was never downloaded.
     await expect(page.getByText("5 of 6 media files included")).toBeVisible();
+
+    // The tab only keeps media for the selection. Verify the cached bytes,
+    // then reload and ensure the exhibits return without another picker.
+    const cached = await page.evaluate(
+      () =>
+        new Promise((resolve, reject) => {
+          const db = indexedDB.open("whatsanalyze_upload");
+          db.onerror = () => reject(db.error);
+          db.onsuccess = () => {
+            const request = db.result
+              .transaction("files")
+              .objectStore("files")
+              .get("export");
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+              const { file, selection } = request.result ?? {};
+              db.result.close();
+              resolve({
+                hasArchive: !!file,
+                count: selection?.attachments.length,
+                fingerprint: selection?.source.sha256,
+              });
+            };
+          };
+        }),
+    );
+    expect(cached).toEqual({
+      hasArchive: false,
+      count: 5,
+      fingerprint: expect.stringMatching(/^[a-f0-9]{64}$/),
+    });
+    await page.reload();
+    await expect(page.getByText("5 of 6 media files included")).toBeVisible();
+    await expect(chooser(page)).toHaveCount(0);
   });
 
   test("closing the question opens nothing and says nothing", async ({

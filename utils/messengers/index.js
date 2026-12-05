@@ -14,7 +14,12 @@
  */
 import { parseString } from "whatsapp-chat-parser";
 import { markSystemMessages } from "../systemMessages";
-import { isSignalExport, parseSignalExport } from "./signal";
+import {
+  isSignalExport,
+  parseSignalExport,
+  resolveSignalLongText,
+} from "./signal";
+import { messageAttachments } from "../messageAttachments";
 
 /** Thrown when someone closes the "which chat?" dialog without picking. */
 export const NO_CHAT_CHOSEN = "no_chat_chosen";
@@ -85,7 +90,7 @@ export function mediaFileIndex(names) {
   return index;
 }
 
-const firstChat = async (chats) => chats[0] ?? null;
+const onlyChat = async (chats) => (chats.length === 1 ? chats[0] : null);
 
 /**
  * Turn the text of an export into one chat's messages.
@@ -106,13 +111,14 @@ const firstChat = async (chats) => chats[0] ?? null;
  *
  * @param {string} text
  * @param {{ fileIndex?: Map<string, string>,
+ *   readMediaText?: (name: string) => Promise<string> | undefined,
  *   chooseChat?: (chats: Array<{id: string, title: string, isGroup: boolean,
  *   messages: object[]}>) => Promise<object | null> }} [options]
  *   chooseChat picks one chat from an export holding several (Signal's); the
- *   default takes the biggest.
+ *   default opens only a single-chat export.
  */
 export async function importChatText(text, options = {}) {
-  const { fileIndex, chooseChat = firstChat } = options;
+  const { fileIndex, chooseChat = onlyChat, readMediaText } = options;
   const messenger = detectMessenger(text);
   let title;
   let isGroup;
@@ -125,7 +131,7 @@ export async function importChatText(text, options = {}) {
     if (!chat) throw new Error(NO_CHAT_CHOSEN);
     title = chat.title;
     isGroup = chat.isGroup;
-    messages = chat.messages;
+    messages = await resolveSignalLongText(chat.messages, readMediaText);
   } else {
     messages = await parseString(text, { parseAttachments: true });
   }
@@ -152,6 +158,18 @@ export async function importChatText(text, options = {}) {
   };
 }
 
+/** Signal media is named by its hash. Only pass through exact references
+ * from the selected chat, never the other chats' archive entries. */
+function selectedMedia(chat, media) {
+  if (chat.messenger !== "signal") return media;
+  const names = new Set(
+    chat.messages
+      .flatMap(messageAttachments)
+      .map((attachment) => attachment.fileName),
+  );
+  return media.filter((file) => names.has(baseName(file.name)));
+}
+
 /**
  * An export packed in a zip: WhatsApp's with media, or Signal's folder
  * zipped up.
@@ -174,8 +192,10 @@ export async function importZip(zip, options = {}) {
   const chat = await importChatText(await zip.file(chatFile).async("string"), {
     ...options,
     fileIndex: mediaFileIndex(media.map((f) => f.name)),
+    readMediaText: (name) =>
+      media.find((file) => baseName(file.name) === name)?.async("string"),
   });
-  return { ...chat, chatFile, media };
+  return { ...chat, chatFile, media: selectedMedia(chat, media) };
 }
 
 /**
@@ -196,8 +216,10 @@ export async function importFiles(files, options = {}) {
   const chat = await importChatText(await chatFile.text(), {
     ...options,
     fileIndex: mediaFileIndex(media.map((file) => file.name)),
+    readMediaText: (name) =>
+      media.find((file) => baseName(file.name) === name)?.text(),
   });
-  return { ...chat, chatFile, media };
+  return { ...chat, chatFile, media: selectedMedia(chat, media) };
 }
 
 /**
@@ -206,6 +228,7 @@ export async function importFiles(files, options = {}) {
  * getAttachmentBytes), so a test can say which media the site will show.
  */
 export function findsAttachment(fileName, mediaNames) {
-  const pattern = RegExp(".*" + fileName);
-  return mediaNames.some((name) => pattern.test(name));
+  return mediaNames.some(
+    (name) => baseName(name) === fileName || name === fileName,
+  );
 }
