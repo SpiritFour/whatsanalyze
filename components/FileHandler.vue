@@ -19,7 +19,7 @@
         ref="fileInput"
         multiple
         type="file"
-        accept=".txt, .zip, .jsonl"
+        accept=".txt, .zip, .jsonl, .json, .html"
         @change="requestUploadFile"
       />
 
@@ -69,7 +69,7 @@
       <p
         v-if="wrongFile"
         class="file-handler__error"
-        v-html="$t('fileWrong')"
+        v-html="$t(telegramHtml ? 'telegramJsonRequired' : 'fileWrong')"
       ></p>
       <p v-if="notice" class="file-handler__notice" role="status">
         {{ notice }}
@@ -83,6 +83,7 @@ import { analyticsChat } from "~/composables/useAnalytics";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
+  TELEGRAM_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
 } from "~/composables/useChatTool";
@@ -107,6 +108,7 @@ export default {
     return {
       isDragging: false,
       wrongFile: false,
+      telegramHtml: false,
       processing: false,
       isSuccess: false,
       // A line about something other than a chat: a restored backup.
@@ -141,6 +143,7 @@ export default {
       this.processing = true;
       this.isSuccess = false;
       this.wrongFile = false;
+      this.telegramHtml = false;
       this.notice = "";
 
       if (!files.length) return this.showErrorMessage("_undefined_shared_file");
@@ -169,11 +172,12 @@ export default {
           source: shared ? "share_target" : this.source,
         });
         // Keep the media available when the tab returns from checkout.
-        if (chatObject.messenger === "signal") {
+        if (chatObject.messenger && chatObject.messenger !== "whatsapp") {
           await saveSelectedMedia(
             chatObject.messages,
             chatObject.attachments,
             chatObject.source,
+            chatObject.messenger,
           );
         } else if (multiple) {
           await clearUpload();
@@ -222,6 +226,7 @@ export default {
 
     showErrorMessage(text = undefined) {
       this.wrongFile = true;
+      this.telegramHtml = text === TELEGRAM_JSON_REQUIRED;
       this.processing = false;
       this.isSuccess = false;
       const errorCode = text ? String(text).replace(/\s+/g, "_") : "unknown";

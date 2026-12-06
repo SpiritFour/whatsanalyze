@@ -2,7 +2,7 @@
 
 Which other apps give people a file the site could open, what that file looks
 like, and what supporting each one would take. Researched December 2026.
-Signal is supported on this branch; the others are candidates. Signal's format
+Signal and Telegram are supported. The other apps are candidates. Signal's format
 was checked against its source code, Telegram's against its published schema;
 the rest comes from help pages and third-party tools, so get a real (made-up)
 export of each before writing its parser.
@@ -53,7 +53,7 @@ individualCall`). Long messages use the full body from `longText` when the
   signalbackup-tools (Android `.backup` → HTML/CSV). Not worth a parser each;
   the official export replaces them.
 
-## Telegram: recommended next
+## Telegram (supported)
 
 - **Where:** Telegram Desktop only. A chat's ⋮ → Export chat history, format
   "Machine-readable JSON". One chat, optionally with media in folders beside
@@ -67,11 +67,16 @@ reactions }]`. `text` is a string or an array of strings and entity
   `sticker`, `animation`, `voice_message`, `video_message`, `video_file`,
   `audio_file`; photos have `photo` instead. Media paths are relative to
   `result.json`. Schema: core.telegram.org/import-export.
-- **Effort:** small. One chat per file (no chooser), clean JSON, documented
-  schema. `date` is local wall-clock time like WhatsApp's.
-- **Catch:** desktop only. Mobile users can't export, so the guide page has
-  to say so. The HTML export (`messages.html`) is the default and the one
-  people will try first: detect it and point them to JSON.
+- **Account export:** Settings → Advanced → Export Telegram data produces
+  `chats.list`. The importer asks which conversation to open when several
+  are present and keeps media only from the chosen chat. Unix timestamps
+  take precedence over local wall-clock dates when both are supplied.
+- **Media:** ZIP the original folder to preserve relative attachment paths.
+  The standalone JSON works for statistics. Voice files can be transcribed
+  when the browser decodes their audio format.
+- **Limits:** use Telegram Desktop and select machine-readable JSON. HTML
+  exports show instructions for exporting again. Telegram can include only
+  the exporting user's messages in public groups and channels.
 
 ## Facebook Messenger and Instagram DMs
 
@@ -153,7 +158,7 @@ is_unsent }]`, newest first.
 ## Suggested order
 
 1. **Signal**: done.
-2. **Telegram**: smallest step, documented format, one chat per file.
+2. **Telegram**: done.
 3. **Messenger + Instagram**: biggest audience, one parser for both, but
    needs the mojibake fix, the chooser, a streaming read and a clear note
    about encrypted chats.

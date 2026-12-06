@@ -132,7 +132,7 @@ export async function readZipChatText(file: Blob): Promise<string | null> {
   const entries = await listEntries(file);
   if (!entries) return null;
   const chat = pickChat(entries);
-  if (!chat) throw new Error("No WhatsApp chat .txt file found in the ZIP.");
+  if (!chat) throw new Error("No chat export found in the ZIP.");
   if (chat.method !== 0 && chat.method !== 8) return null;
 
   const local = await bytesOf(file, chat.localOffset, chat.localOffset + 30);

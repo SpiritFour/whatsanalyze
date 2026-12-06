@@ -6,6 +6,9 @@ import {
   importZip,
   NO_CHAT_CHOSEN,
   SIGNAL_FILE,
+  TELEGRAM_FILE,
+  TELEGRAM_HTML,
+  TELEGRAM_JSON_REQUIRED,
 } from "~/utils/messengers";
 import { listZipEntryNames } from "~/utils/zipChatText";
 import { chooseChat } from "~/composables/useChatChooser";
@@ -119,7 +122,8 @@ export interface ParsedChat {
   sourceName?: string;
 }
 
-export type Messenger = "whatsapp" | "signal";
+export type Messenger = "whatsapp" | "signal" | "telegram";
+export { TELEGRAM_JSON_REQUIRED };
 
 export { NO_CHAT_CHOSEN };
 
@@ -188,6 +192,26 @@ export async function isSignalUpload(file: File): Promise<boolean> {
   }
 }
 
+/** Wrapped selects conversations on the page before sending them to its worker. */
+export async function isStructuredChatUpload(file: File): Promise<boolean> {
+  if (/\.jsonl?$/i.test(file.name) || TELEGRAM_HTML.test(file.name))
+    return true;
+  if (!isZipFile(file)) return false;
+  try {
+    const names = await listZipEntryNames(file);
+    return Boolean(
+      names?.some(
+        (name) =>
+          SIGNAL_FILE.test(name) ||
+          TELEGRAM_FILE.test(name) ||
+          TELEGRAM_HTML.test(name),
+      ),
+    );
+  } catch {
+    return false;
+  }
+}
+
 /** Is this a zip, by either of the two things a browser will tell us? */
 export const isZipFile = (file: File): boolean =>
   /^application\/(?:x-)?zip(?:-compressed)?$/.test(file.type) ||
@@ -241,8 +265,15 @@ export async function parseChatFile(
 
   const zip = await JSZip.loadAsync(arrayBuffer);
   const imported = await importZip(zip, importOptions);
+  const prefix =
+    imported.messenger === "telegram"
+      ? imported.chatFile.lastIndexOf("/") + 1
+      : 0;
   const attachments: ChatAttachment[] = imported.media.map(
-    (f: JSZip.JSZipObject) => ({ name: f.name, zipEntry: f }),
+    (file: JSZip.JSZipObject) => ({
+      name: file.name.slice(prefix),
+      zipEntry: file,
+    }),
   );
 
   return {
@@ -268,12 +299,16 @@ export async function parseSharedFiles(
 
   if (files.length === 1) return parseChatFile(files[0]);
   const imported = await importFiles(files, importOptions);
+  const chatFile = imported.chatFile as File;
+  const archivePath = chatFile.webkitRelativePath || chatFile.name;
+  const prefix =
+    imported.messenger === "telegram" ? archivePath.lastIndexOf("/") + 1 : 0;
 
   // Every non-chat file becomes an attachment. These are already decompressed,
   // which is the only way they differ from the ones inside a zip.
   const attachments: ChatAttachment[] = await Promise.all(
     (imported.media as File[]).map(async (file) => ({
-      name: file.name,
+      name: (file.webkitRelativePath || file.name).slice(prefix),
       decompressedData: new Uint8Array(await file.arrayBuffer()),
     })),
   );
@@ -281,7 +316,7 @@ export async function parseSharedFiles(
   return {
     ...fromImport(imported),
     attachments,
-    source: await fingerprint(imported.chatFile as File),
+    source: await fingerprint(chatFile),
     durationMs: Math.round(performance.now() - startTime),
   };
 }

@@ -19,6 +19,7 @@ import {
   parseSignalExport,
   resolveSignalLongText,
 } from "./signal";
+import { readTelegramExport, parseTelegramExport } from "./telegram";
 import { messageAttachments } from "../messageAttachments";
 
 /** Thrown when someone closes the "which chat?" dialog without picking. */
@@ -26,6 +27,9 @@ export const NO_CHAT_CHOSEN = "no_chat_chosen";
 
 /** Signal's export names its chat file this, in a folder of its own. */
 export const SIGNAL_FILE = /(?:^|\/)main\.jsonl$/i;
+export const TELEGRAM_FILE = /(?:^|\/)result\.json$/i;
+export const TELEGRAM_JSON_REQUIRED = "telegram_json_required";
+export const TELEGRAM_HTML = /(?:^|\/)(?:messages\d*|export_results)\.html$/i;
 /** Names a file the way WhatsApp names its chat export. */
 export const WHATSAPP_CHAT_FILE = /.*(?:chat|whatsapp).*\.txt$/i;
 /** Signal's notes on the export, beside its main.jsonl: not media. */
@@ -33,32 +37,39 @@ const EXPORT_NOTES = /(?:^|\/)metadata\.json$/i;
 
 const baseName = (name) => String(name).split("/").pop() ?? name;
 
-/**
- * Which app wrote this text.
- * @returns {"signal" | "whatsapp"}
- */
-export function detectMessenger(text) {
-  return isSignalExport(text) ? "signal" : "whatsapp";
+function recognizeExport(text) {
+  if (isSignalExport(text)) return { messenger: "signal" };
+  const telegram = readTelegramExport(text);
+  return telegram
+    ? { messenger: "telegram", telegram }
+    : { messenger: "whatsapp" };
 }
 
-/**
- * The chat file among an export's files: Signal's main.jsonl, iOS's
- * `_chat.txt`, else the shortest chat-shaped name (a longer one is usually a
- * copy like "WhatsApp Chat with Bob (2).txt"), else any .txt.
- *
- * @param {string[]} names
- * @returns {string | undefined}
- */
+/** Which supported app wrote this export. */
+export function detectMessenger(text) {
+  return recognizeExport(text).messenger;
+}
+
+/** Pick the export log ahead of nested media files with similar names. */
 export function pickChatFile(names) {
   const files = names.filter(
     (name) => !name.endsWith("/") && !name.includes("__MACOSX/"),
   );
+  const shortest = (match) =>
+    files.filter(match).sort((a, b) => a.length - b.length)[0];
+  const whatsapp =
+    shortest((name) => baseName(name) === "_chat.txt") ??
+    shortest((name) => WHATSAPP_CHAT_FILE.test(baseName(name)));
+  const telegram = shortest((name) => TELEGRAM_FILE.test(name));
+  const depth = (name) => name.split("/").length;
+  const primary =
+    telegram && (!whatsapp || depth(telegram) < depth(whatsapp))
+      ? telegram
+      : whatsapp;
   return (
     files.find((name) => SIGNAL_FILE.test(name)) ??
-    files.find((name) => baseName(name) === "_chat.txt") ??
-    files
-      .filter((name) => WHATSAPP_CHAT_FILE.test(baseName(name)))
-      .sort((a, b) => a.length - b.length)[0] ??
+    primary ??
+    files.find((name) => TELEGRAM_HTML.test(name)) ??
     files.find((name) => name.toLowerCase().endsWith(".txt"))
   );
 }
@@ -114,29 +125,36 @@ const onlyChat = async (chats) => (chats.length === 1 ? chats[0] : null);
  *   readMediaText?: (name: string) => Promise<string> | undefined,
  *   chooseChat?: (chats: Array<{id: string, title: string, isGroup: boolean,
  *   messages: object[]}>) => Promise<object | null> }} [options]
- *   chooseChat picks one chat from an export holding several (Signal's); the
+ *   chooseChat picks one chat from an export holding several. The
  *   default opens only a single-chat export.
  */
 export async function importChatText(text, options = {}) {
   const { fileIndex, chooseChat = onlyChat, readMediaText } = options;
-  const messenger = detectMessenger(text);
+  const { messenger, telegram } = recognizeExport(text);
   let title;
   let isGroup;
   let messages;
 
-  if (messenger === "signal") {
-    const chats = parseSignalExport(text, { fileIndex });
+  if (messenger !== "whatsapp") {
+    const chats = telegram
+      ? parseTelegramExport(telegram)
+      : parseSignalExport(text, { fileIndex });
     if (!chats.length) throw new Error("no_messages");
-    const chat = await chooseChat(chats);
+    const chat =
+      telegram && chats.length === 1 ? chats[0] : await chooseChat(chats);
     if (!chat) throw new Error(NO_CHAT_CHOSEN);
     title = chat.title;
     isGroup = chat.isGroup;
-    messages = await resolveSignalLongText(chat.messages, readMediaText);
+    messages = telegram
+      ? chat.messages
+      : await resolveSignalLongText(chat.messages, readMediaText);
   } else {
+    if (/^\s*(?:<!doctype html|<html\b)/i.test(text))
+      throw new Error(TELEGRAM_JSON_REQUIRED);
     messages = await parseString(text, { parseAttachments: true });
   }
 
-  markSystemMessages(messages);
+  if (!telegram) markSystemMessages(messages);
 
   return {
     messenger,
@@ -158,16 +176,24 @@ export async function importChatText(text, options = {}) {
   };
 }
 
-/** Signal media is named by its hash. Only pass through exact references
- * from the selected chat, never the other chats' archive entries. */
-function selectedMedia(chat, media) {
-  if (chat.messenger !== "signal") return media;
+/** Pass through only attachments referenced by the selected conversation. */
+function selectedMedia(chat, media, chatFile) {
+  if (chat.messenger === "whatsapp") return media;
   const names = new Set(
     chat.messages
       .flatMap(messageAttachments)
       .map((attachment) => attachment.fileName),
   );
-  return media.filter((file) => names.has(baseName(file.name)));
+  if (chat.messenger === "signal") {
+    return media.filter((file) => names.has(baseName(file.name)));
+  }
+  const directory = chatFile.slice(0, chatFile.lastIndexOf("/") + 1);
+  return media.filter((file) => {
+    const path = file.webkitRelativePath || file.name;
+    return (
+      path.startsWith(directory) && names.has(path.slice(directory.length))
+    );
+  });
 }
 
 /**
@@ -186,6 +212,7 @@ export async function importZip(zip, options = {}) {
   if (!chatFile) {
     throw new Error("No chat export found inside this ZIP archive.");
   }
+  if (TELEGRAM_HTML.test(chatFile)) throw new Error(TELEGRAM_JSON_REQUIRED);
   const media = Object.values(zip.files).filter(
     (f) => !f.dir && isMediaFile(f.name, chatFile),
   );
@@ -195,7 +222,7 @@ export async function importZip(zip, options = {}) {
     readMediaText: (name) =>
       media.find((file) => baseName(file.name) === name)?.async("string"),
   });
-  return { ...chat, chatFile, media: selectedMedia(chat, media) };
+  return { ...chat, chatFile, media: selectedMedia(chat, media, chatFile) };
 }
 
 /**
@@ -207,9 +234,14 @@ export async function importZip(zip, options = {}) {
  * @returns the chat, plus `chatFile` and `media`: the other files
  */
 export async function importFiles(files, options = {}) {
-  const chatName = pickChatFile(files.map((file) => file.name));
-  const chatFile = files.find((file) => file.name === chatName);
+  const chatName = pickChatFile(
+    files.map((file) => file.webkitRelativePath || file.name),
+  );
+  const chatFile = files.find(
+    (file) => (file.webkitRelativePath || file.name) === chatName,
+  );
   if (!chatFile) throw new Error("no_chat_file");
+  if (TELEGRAM_HTML.test(chatName)) throw new Error(TELEGRAM_JSON_REQUIRED);
   const media = files.filter(
     (file) => file !== chatFile && isMediaFile(file.name, chatFile.name),
   );
@@ -219,7 +251,7 @@ export async function importFiles(files, options = {}) {
     readMediaText: (name) =>
       media.find((file) => baseName(file.name) === name)?.text(),
   });
-  return { ...chat, chatFile, media: selectedMedia(chat, media) };
+  return { ...chat, chatFile, media: selectedMedia(chat, media, chatName) };
 }
 
 /**
@@ -229,6 +261,6 @@ export async function importFiles(files, options = {}) {
  */
 export function findsAttachment(fileName, mediaNames) {
   return mediaNames.some(
-    (name) => baseName(name) === fileName || name === fileName,
+    (name) => name === fileName || name.endsWith(`/${fileName}`),
   );
 }

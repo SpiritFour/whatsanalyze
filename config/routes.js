@@ -19,6 +19,7 @@ export const localizedPages = [
   "impressum",
   "pwa-results",
   "signal-chat-analyzer",
+  "telegram-chat-analyzer",
   "subscribe",
   "switch-from-whatsapp-to-signal",
   "tools",

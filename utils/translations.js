@@ -1202,6 +1202,8 @@ export const messages = {
       aboutEyebrow: "Who We Are",
       ctaTitle: "Ready to See Your Own Chat?",
     },
+    telegramJsonRequired:
+      "Choose Machine-readable JSON in Telegram Desktop and upload result.json or the zipped export folder.",
     toolDropzone: {
       localEngine: "LOCAL CLIENT ENGINE",
       zeroCloud: "ZERO CLOUD TRANSMISSION",
@@ -1209,7 +1211,8 @@ export const messages = {
       aiCloud: "CLOUD AI: ANONYMIZED ONLY",
       aiTraining: "NOT USED FOR TRAINING",
       dropTitle: "Drop your WhatsApp chat export here",
-      dropSubtitle: "Accepts WhatsApp .txt or .zip exports and Signal exports",
+      dropSubtitle:
+        "WhatsApp, Signal and Telegram exports (.txt, .jsonl, .json or .zip)",
       selectFile: "Select Chat File",
       trySample: "Try With Sample Chat",
       sampleFailed:
@@ -3596,6 +3599,8 @@ export const messages = {
       aboutEyebrow: "Wer wir sind",
       ctaTitle: "Bereit für deinen eigenen Chat?",
     },
+    telegramJsonRequired:
+      "Wähle in Telegram Desktop maschinenlesbares JSON und lade result.json oder den gezippten Exportordner hoch.",
     toolDropzone: {
       localEngine: "LOKAL IM BROWSER",
       zeroCloud: "KEINE CLOUD-ÜBERTRAGUNG",
@@ -3603,7 +3608,8 @@ export const messages = {
       aiCloud: "CLOUD-KI: NUR ANONYMISIERT",
       aiTraining: "NICHT FÜRS TRAINING GENUTZT",
       dropTitle: "Ziehe deinen WhatsApp-Chat-Export hierher",
-      dropSubtitle: "WhatsApp als .txt oder .zip, und Signal-Exporte",
+      dropSubtitle:
+        "Exporte aus WhatsApp, Signal und Telegram (.txt, .jsonl, .json oder .zip)",
       selectFile: "Chat-Datei auswählen",
       trySample: "Mit Beispiel-Chat testen",
       sampleFailed:
@@ -5967,6 +5973,8 @@ export const messages = {
       aboutEyebrow: "Quiénes somos",
       ctaTitle: "¿Listo para ver tu propio chat?",
     },
+    telegramJsonRequired:
+      "Elige el formato JSON en Telegram Desktop y sube result.json o la carpeta de exportación comprimida.",
     toolDropzone: {
       localEngine: "MOTOR LOCAL EN NAVEGADOR",
       zeroCloud: "SIN TRANSMISIÓN A LA NUBE",
@@ -5975,7 +5983,7 @@ export const messages = {
       aiTraining: "NO SE USA PARA ENTRENAR",
       dropTitle: "Arrastra aquí tu exportación de WhatsApp",
       dropSubtitle:
-        "Acepta exportaciones de WhatsApp en .txt o .zip y de Signal",
+        "Exportaciones de WhatsApp, Signal y Telegram (.txt, .jsonl, .json o .zip)",
       selectFile: "Seleccionar archivo de chat",
       trySample: "Probar con chat de ejemplo",
       sampleFailed:
@@ -8083,6 +8091,8 @@ export const messages = {
       aboutEyebrow: "Quem somos",
       ctaTitle: "Pronto para ver a sua própria conversa?",
     },
+    telegramJsonRequired:
+      "Escolhe o formato JSON no Telegram Desktop e carrega result.json ou a pasta de exportação em ZIP.",
     toolDropzone: {
       localEngine: "MOTOR LOCAL NO NAVEGADOR",
       zeroCloud: "SEM TRANSMISSÃO PARA NUVEM",
@@ -8091,7 +8101,7 @@ export const messages = {
       aiTraining: "NÃO USADO PARA TREINO",
       dropTitle: "Arraste sua exportação do WhatsApp aqui",
       dropSubtitle:
-        "Aceita exportações do WhatsApp em .txt ou .zip e do Signal",
+        "Exportações do WhatsApp, Signal e Telegram (.txt, .jsonl, .json ou .zip)",
       selectFile: "Selecionar arquivo de conversa",
       trySample: "Testar com conversa de exemplo",
       sampleFailed:
@@ -10466,6 +10476,8 @@ export const messages = {
       aboutEyebrow: "Qui nous sommes",
       ctaTitle: "Prêt à découvrir votre conversation ?",
     },
+    telegramJsonRequired:
+      "Choisis le format JSON dans Telegram Desktop et importe result.json ou le dossier d’exportation compressé.",
     toolDropzone: {
       localEngine: "MOTEUR LOCAL DU NAVIGATEUR",
       zeroCloud: "AUCUNE TRANSMISSION CLOUD",
@@ -10473,7 +10485,8 @@ export const messages = {
       aiCloud: "IA CLOUD : ANONYMISÉ UNIQUEMENT",
       aiTraining: "NON UTILISÉ POUR L’ENTRAÎNEMENT",
       dropTitle: "Glissez votre export de chat WhatsApp ici",
-      dropSubtitle: "Exports WhatsApp en .txt ou .zip, et exports Signal",
+      dropSubtitle:
+        "Exports WhatsApp, Signal et Telegram (.txt, .jsonl, .json ou .zip)",
       selectFile: "Sélectionner le fichier",
       trySample: "Essayer avec un exemple",
       sampleFailed:
@@ -12847,6 +12860,8 @@ export const messages = {
       aboutEyebrow: "Chi siamo",
       ctaTitle: "Pronto a vedere la tua chat?",
     },
+    telegramJsonRequired:
+      "Scegli il formato JSON in Telegram Desktop e carica result.json o la cartella di esportazione in ZIP.",
     toolDropzone: {
       localEngine: "MOTORE LOCALE NEL BROWSER",
       zeroCloud: "NESSUN INVIO AL CLOUD",
@@ -12855,7 +12870,7 @@ export const messages = {
       aiTraining: "NON USATO PER L’ADDESTRAMENTO",
       dropTitle: "Trascina qui l'esportazione della tua chat WhatsApp",
       dropSubtitle:
-        "Accetta esportazioni WhatsApp in .txt o .zip ed esportazioni Signal",
+        "Esportazioni di WhatsApp, Signal e Telegram (.txt, .jsonl, .json o .zip)",
       selectFile: "Seleziona file di chat",
       trySample: "Prova con chat di esempio",
       sampleFailed:

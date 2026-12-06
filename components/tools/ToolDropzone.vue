@@ -35,7 +35,7 @@
       <input
         ref="fileInput"
         type="file"
-        accept=".txt,.zip,.jsonl"
+        accept=".txt,.zip,.jsonl,.json,.html"
         class="hidden-file-input"
         @change="onFileSelected"
       />
@@ -155,6 +155,7 @@ import {
 } from "~/utils/uploadStore";
 import {
   NO_CHAT_CHOSEN,
+  TELEGRAM_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
   useSharedChat,
@@ -288,11 +289,12 @@ async function processInput(
       ? await parseSharedFiles(fileOrText)
       : await parseChatFile(fileOrText);
     if (keepsUpload) {
-      if (parsed.messenger === "signal") {
+      if (parsed.messenger && parsed.messenger !== "whatsapp") {
         await saveSelectedMedia(
           parsed.messages,
           parsed.attachments,
           parsed.source,
+          parsed.messenger,
         );
       } else if (fileOrText instanceof File) {
         await saveUpload(fileOrText);
@@ -341,7 +343,8 @@ async function processInput(
       err instanceof Error
         ? err.message
         : "Failed to parse WhatsApp chat export.";
-    errorMessage.value = msg;
+    errorMessage.value =
+      msg === TELEGRAM_JSON_REQUIRED ? t("telegramJsonRequired") : msg;
     analyticsTools.error(props.toolType, msg);
   } finally {
     loading.value = false;
@@ -360,7 +363,7 @@ function showChat(
 ) {
   if (!messages || messages.length === 0) {
     throw new Error(
-      "No messages found. Please ensure this is a valid WhatsApp chat export (.txt or .zip) or Signal export (main.jsonl).",
+      "No messages found. Please ensure this is a valid WhatsApp chat export (.txt or .zip), Signal export (main.jsonl), or Telegram Desktop JSON export (result.json).",
     );
   }
 
@@ -443,22 +446,25 @@ onMounted(async () => {
     : ((await library.restoreActive()) ?? loadChatSession());
   if (visitorChose) return;
 
-  // A live Signal chat passed from a different tool may still have media.
+  // A live selected chat passed from a different tool may still have media.
   if (
     keepsUpload &&
-    restored?.messenger === "signal" &&
+    restored?.messenger &&
+    restored.messenger !== "whatsapp" &&
     restored === sharedChat.value
   ) {
     await saveSelectedMedia(
       restored.messages,
       restored.attachments as ChatAttachment[],
       restored.source ?? undefined,
+      restored.messenger,
     );
     if (visitorChose) return;
   }
 
-  // Restore Signal's selected media, not an export that needs another picker.
+  // Restore the conversation's selected media without opening the picker.
   let restoredMedia: ChatAttachment[] | undefined;
+  let mediaMessenger: ParsedChat["messenger"];
   if (keepsUpload && (restored !== sharedChat.value || !restored)) {
     const kept = await loadUpload();
     if (visitorChose) return;
@@ -469,6 +475,7 @@ onMounted(async () => {
         restored.messages,
         restored.source,
       );
+      if (restoredMedia) mediaMessenger = kept.selection.messenger ?? "signal";
     }
     const file = kept?.file;
     if (
@@ -493,7 +500,7 @@ onMounted(async () => {
           restoredMedia ?? ((restored.attachments ?? []) as ChatAttachment[]),
         durationMs: 0,
         source: restored.source ?? undefined,
-        messenger: restored.messenger ?? (restoredMedia ? "signal" : undefined),
+        messenger: restored.messenger ?? mediaMessenger,
       },
       restored.sourceName ?? restored.source?.name ?? "WhatsApp Chat",
       { sample: !!restored.sample },

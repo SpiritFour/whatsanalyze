@@ -114,6 +114,10 @@ const guides = computed(() => [
     label: t("signalPages.navAnalyzer"),
   },
   {
+    to: localePath("/telegram-chat-analyzer"),
+    label: t("homeLanding.howToExport", { messenger: "Telegram" }),
+  },
+  {
     to: localePath("/switch-from-whatsapp-to-signal"),
     label: t("pageNameSignal"),
   },

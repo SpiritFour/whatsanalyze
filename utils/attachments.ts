@@ -124,9 +124,9 @@ export async function getAttachmentBytes(
   attachments: AttachmentSource[],
 ): Promise<Uint8Array | undefined> {
   // The archive can contain a folder prefix; match the basename exactly.
-  const data = attachments.find((file) =>
-    findsAttachment(fileName, [file.name]),
-  );
+  const data =
+    attachments.find((file) => file.name === fileName) ??
+    attachments.find((file) => findsAttachment(fileName, [file.name]));
   if (!data) return undefined;
 
   // `async` reads both deflated and stored entries through JSZip's own
