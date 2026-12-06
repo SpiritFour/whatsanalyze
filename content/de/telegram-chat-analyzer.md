@@ -13,6 +13,12 @@ Der Telegram Chat Analyzer zeigt, wer am meisten schreibt, wann ein Chat besonde
 
 Ein Kontoexport ist unter **Einstellungen → Erweitert → Telegram-Daten exportieren** möglich. Enthält er mehrere Chats, wählst du einen aus. Behalte die ursprüngliche Datei privat.
 
+## Telegram-Sprachnachrichten abspielen und transkribieren
+
+Wähle beim Export **Sprachnachrichten** aus. Zippe den gesamten Exportordner mit `result.json` und den Medien-Unterordnern wie `voice_messages/`. Die JSON-Datei enthält die Verweise auf die Audiodateien. Die Dateien selbst, meist im Format `.ogg`, müssen im ZIP enthalten sein. Du kannst sie dann im Chat Analyzer abspielen.
+
+Wähle im [Chat-PDF-Tool](/de/tools/whatsapp-to-pdf/) **Sprachnachrichten als Text**. Die Transkription läuft mit Pro im Browser und lädt beim ersten Mal ein Sprachmodell von etwa 77 MB. Der Text erscheint unter der Sprachnachricht in der Chatvorschau und im heruntergeladenen PDF. Im selben Tab bleibt er nach einem Neuladen verfügbar. Mehr dazu im [Transkriptionsleitfaden](/de/tools/voice-message-transcription/).
+
 ## Telegram-Chat als PDF speichern
 
-Mit dem [Chat-PDF-Tool](/de/tools/whatsapp-to-pdf/) lässt sich ein Chat mit seinen verfügbaren Fotos speichern. [Sprachnachrichten lassen sich transkribieren](/de/tools/voice-message-transcription/), wenn die Audiodateien enthalten sind. Für `messages.html` wiederhole den Export im JSON-Format. Bei öffentlichen Gruppen und Kanälen kann Telegram nur deine eigenen Nachrichten exportieren.
+Mit dem [Chat-PDF-Tool](/de/tools/whatsapp-to-pdf/) lässt sich ein Chat mit seinen verfügbaren Fotos speichern. Für `messages.html` wiederhole den Export im JSON-Format. Bei öffentlichen Gruppen und Kanälen kann Telegram nur deine eigenen Nachrichten exportieren.

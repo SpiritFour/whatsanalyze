@@ -13,6 +13,12 @@ El analizador muestra quién escribe más, cuándo hay más actividad y qué pal
 
 Para exportar varios chats, usa **Ajustes → Avanzados → Exportar datos de Telegram**. Podrás elegir una conversación. Mantén privado el archivo original.
 
+## Reproducir y transcribir notas de voz de Telegram
+
+Selecciona **Notas de voz** al exportar. Comprime toda la carpeta con `result.json` y las subcarpetas de archivos, como `voice_messages/`. El JSON contiene las referencias. El ZIP debe incluir los archivos de audio, habitualmente `.ogg`, para reproducirlos en el analizador.
+
+En la [herramienta PDF](/es/tools/whatsapp-to-pdf/), abre **Notas de voz como texto**. La transcripción requiere Pro y se ejecuta en el navegador. El primer uso descarga un modelo de unos 77 MB. El texto aparece debajo de cada nota en la vista previa y en el PDF descargado. Sigue disponible si recargas la misma pestaña. Consulta la [guía de transcripción](/es/tools/voice-message-transcription/).
+
 ## Guardar un chat de Telegram en PDF
 
-La [herramienta PDF](/es/tools/whatsapp-to-pdf/) incluye las fotos disponibles y admite [transcripción de notas de voz](/es/tools/voice-message-transcription/) si incluyes el audio. Si exportaste `messages.html`, repite la exportación con JSON. En grupos y canales públicos, Telegram puede exportar solo tus propios mensajes.
+La [herramienta PDF](/es/tools/whatsapp-to-pdf/) incluye las fotos disponibles. Si exportaste `messages.html`, repite la exportación con JSON. En grupos y canales públicos, Telegram puede exportar solo tus propios mensajes.

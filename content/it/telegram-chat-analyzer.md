@@ -13,6 +13,12 @@ L’analizzatore mostra chi scrive di più, quando la chat è più attiva e qual
 
 Per esportare più chat, usa **Impostazioni → Avanzate → Esporta dati Telegram**. Potrai scegliere la conversazione. Tieni privato il file originale.
 
+## Riprodurre e trascrivere i messaggi vocali di Telegram
+
+Seleziona **Messaggi vocali** durante l’esportazione. Comprimi tutta la cartella con `result.json` e le sottocartelle dei media, come `voice_messages/`. Il JSON contiene i riferimenti. Per ascoltare i messaggi nell’analizzatore, lo ZIP deve contenere i file audio, di solito in formato `.ogg`.
+
+Nello [strumento PDF](/it/tools/whatsapp-to-pdf/) apri **Messaggi vocali come testo**. La trascrizione richiede Pro e avviene nel browser. Al primo utilizzo viene scaricato un modello di circa 77 MB. Il testo appare sotto ogni messaggio vocale nell’anteprima e nel PDF scaricato. Rimane disponibile dopo aver ricaricato la stessa scheda. Consulta la [guida alla trascrizione](/it/tools/voice-message-transcription/).
+
 ## Salvare una chat di Telegram in PDF
 
-Lo [strumento PDF](/it/tools/whatsapp-to-pdf/) include le foto disponibili e permette di [trascrivere i messaggi vocali](/it/tools/voice-message-transcription/) se includi l’audio. Se hai ottenuto `messages.html`, ripeti l’esportazione in JSON. Per gruppi e canali pubblici, l’esportazione può contenere solo i tuoi messaggi.
+Lo [strumento PDF](/it/tools/whatsapp-to-pdf/) include le foto disponibili. Se hai ottenuto `messages.html`, ripeti l’esportazione in JSON. Per gruppi e canali pubblici, l’esportazione può contenere solo i tuoi messaggi.

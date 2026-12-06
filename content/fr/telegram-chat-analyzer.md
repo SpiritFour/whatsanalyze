@@ -13,6 +13,12 @@ L’analyseur montre qui écrit le plus, quand la discussion est active et quels
 
 Tu peux exporter plusieurs discussions via **Paramètres → Avancé → Exporter les données Telegram**. Tu pourras choisir une conversation. Garde le fichier d’origine privé.
 
+## Écouter et transcrire les messages vocaux Telegram
+
+Sélectionne **Messages vocaux** lors de l’exportation. Compresse le dossier complet avec `result.json` et ses sous-dossiers, dont `voice_messages/`. Le JSON contient les références. Pour écouter les messages dans l’analyseur, le ZIP doit contenir les fichiers audio, généralement des `.ogg`.
+
+Dans [l’outil PDF](/fr/tools/whatsapp-to-pdf/), ouvre **Messages vocaux en texte**. La transcription nécessite Pro et s’exécute dans ton navigateur. Au premier lancement, le navigateur télécharge un modèle d’environ 77 Mo. Le texte s’affiche sous chaque message vocal dans l’aperçu et dans le PDF téléchargé. Il reste disponible si tu recharges le même onglet. Consulte le [guide de transcription](/fr/tools/voice-message-transcription/).
+
 ## Enregistrer un chat Telegram en PDF
 
-[L’outil PDF](/fr/tools/whatsapp-to-pdf/) inclut les photos disponibles. Tu peux aussi [transcrire les messages vocaux](/fr/tools/voice-message-transcription/) si l’audio est dans le ZIP. Si le fichier s’appelle `messages.html`, recommence en choisissant JSON. Dans certains groupes et canaux publics, Telegram peut exporter seulement tes messages.
+[L’outil PDF](/fr/tools/whatsapp-to-pdf/) inclut les photos disponibles. Si le fichier s’appelle `messages.html`, recommence en choisissant JSON. Dans certains groupes et canaux publics, Telegram peut exporter seulement tes messages.
