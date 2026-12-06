@@ -1,106 +1,108 @@
 <template>
-  <div>
-    <div v-if="attachment" class="media-style">
-      <img
-        v-if="attachment.mimeTypeData.mimeTypeGroup === MimeTypeGroup.image"
-        :src="attachment.src"
-        :title="attachment.fileName"
-        :alt="attachment.fileName"
-      />
-      <video
-        v-else-if="
-          attachment.mimeTypeData.mimeTypeGroup === MimeTypeGroup.video
-        "
-        controls
-        :title="attachment.fileName"
-      >
-        <source
-          :src="attachment.src"
-          :type="attachment.mimeTypeData.mimeType"
-        />
-      </video>
-      <audio
-        v-else-if="
-          attachment.mimeTypeData.mimeTypeGroup === MimeTypeGroup.audio
-        "
-        controls
-        :src="attachment.src"
-        :title="attachment.fileName"
-      />
-      <v-row v-else align="center" class="rando-file-container">
-        <v-col class="ma-0 pa-0 pr-3" style="position: relative" cols="2">
-          <v-row justify="center">
-            <v-icon class="ma-0 pa-0" size="30" color="grey" start>
-              mdi-file
-            </v-icon>
-          </v-row>
-          <div class="center" style="font-size: xx-small">
-            {{ attachment.mimeTypeData.mimeTypeEnding }}
-          </div>
-        </v-col>
-        <v-col class="ma-auto pl-0 pr-2 py-1" align="left" cols="10">
-          <div
-            class="caption"
-            style="
-              white-space: nowrap;
-              overflow: hidden;
-              text-overflow: ellipsis;
-            "
-          >
-            {{ attachment.fileName }}
-          </div>
-        </v-col>
-      </v-row>
+  <div class="media-style">
+    <audio
+      v-if="src && isAudio"
+      controls
+      :src="src"
+      preload="metadata"
+      :title="fileName"
+      @error="clearSource"
+    />
+    <img
+      v-else-if="src && mime.mimeTypeGroup === MimeTypeGroup.image"
+      :src="src"
+      :title="fileName"
+      :alt="fileName"
+      @error="clearSource"
+    />
+    <video
+      v-else-if="src && mime.mimeTypeGroup === MimeTypeGroup.video"
+      controls
+      :src="src"
+      :title="fileName"
+      @error="clearSource"
+    />
+    <div v-else class="attachment-file text-white">
+      <v-icon size="20" aria-hidden="true">mdi-file</v-icon>
+      <span>{{ fileName }}</span>
     </div>
   </div>
 </template>
 
 <script>
-import { MimeTypeGroup } from "~/utils/attachments";
+import { toRaw } from "vue";
+import {
+  getAttachmentBytes,
+  getAttachmentMimeType,
+  MimeTypeGroup,
+} from "~/utils/attachments";
+
 export default {
   name: "Attachment",
   props: {
-    attachmentPromise: {
-      type: Promise,
-      default: undefined,
-    },
+    fileName: { type: String, required: true },
+    attachments: { type: Array, required: true },
+    voice: { type: Boolean, default: false },
   },
   data() {
-    return {
-      attachment: undefined,
-      MimeTypeGroup,
-    };
+    return { src: undefined, MimeTypeGroup };
   },
-  async fetch() {
-    let attachment = await this.attachmentPromise;
-    // transform uint8array to url
-    attachment.src = URL.createObjectURL(new Blob([attachment.src.buffer]));
-    this.attachment = attachment;
+  computed: {
+    source() {
+      return [this.fileName, this.attachments];
+    },
+    mime() {
+      return getAttachmentMimeType(this.fileName);
+    },
+    isAudio() {
+      return this.voice || this.mime.mimeTypeGroup === MimeTypeGroup.audio;
+    },
+  },
+  mounted() {
+    this.$watch("source", this.loadSource, { immediate: true });
+  },
+  beforeUnmount() {
+    this.clearSource();
+  },
+  methods: {
+    clearSource() {
+      if (this.src) URL.revokeObjectURL(this.src);
+      this.src = undefined;
+    },
+    async loadSource([fileName, attachments], _oldSource, onCleanup) {
+      this.clearSource();
+      let cancelled = false;
+      onCleanup(() => {
+        cancelled = true;
+      });
+      try {
+        const bytes = await getAttachmentBytes(fileName, toRaw(attachments));
+        if (cancelled || !bytes?.length) return;
+        this.src = URL.createObjectURL(
+          new Blob([bytes], { type: this.mime.mimeType }),
+        );
+      } catch (error) {
+        console.error("Could not read attachment", fileName, error);
+      }
+    },
   },
 };
 </script>
 
-<style>
-.media-style img,
-video,
-audio,
-a {
+<style scoped>
+.media-style :is(img, video, audio) {
+  display: block;
   max-width: 100%;
   max-height: 50vh;
 }
 
-.center {
-  position: absolute;
-  top: 0;
-  left: -10px;
-  bottom: 0;
-  right: 0;
-}
-
-.rando-file-container {
-  margin: 0;
-  padding: 2px 0 2px 10px;
+.attachment-file {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.4rem;
   border-radius: 5px;
   background-color: rgba(0, 0, 0, 0.2);
+  overflow-wrap: anywhere;
 }
 </style>

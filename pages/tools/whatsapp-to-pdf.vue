@@ -32,6 +32,9 @@
       <NuxtLink :to="localePath('/how-to-export-your-whatsapp-chat')">
         {{ t("pdfPage.guideLink") }} →
       </NuxtLink>
+      <NuxtLink :to="localePath('/tools/voice-message-transcription')">
+        {{ t("voicePage.pdfLink") }} →
+      </NuxtLink>
       <NuxtLink :to="analysisPath" @click="trackAnalysis">
         {{ t("pdfPage.analysisLink") }} →
       </NuxtLink>
@@ -80,6 +83,7 @@
 </template>
 
 <script>
+import { TRANSCRIPTION_DOWNLOAD_MB } from "~/utils/transcribe/voiceTranscripts";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import ChatPdfTool from "~/components/tools/ChatPdfTool.vue";
@@ -130,8 +134,8 @@ export default {
       ]),
     );
 
-    const contents = computed(() =>
-      [1, 2, 3].map((i) => ({
+    const contents = computed(() => [
+      ...[1, 2, 3].map((i) => ({
         icon: [
           "mdi-message-text-outline",
           "mdi-chart-box-outline",
@@ -140,7 +144,17 @@ export default {
         title: t(`pdfPage.card${i}Title`),
         text: t(`pdfPage.card${i}Text`),
       })),
-    );
+      {
+        icon: "mdi-message-text-outline",
+        title: t("voicePage.pdfLink"),
+        text: [
+          t("voicePage.description"),
+          t("voiceTranscript.downloadNote", {
+            size: TRANSCRIPTION_DOWNLOAD_MB,
+          }),
+        ].join(" "),
+      },
+    ]);
 
     const steps = computed(() =>
       [1, 2, 3].map((i) => ({

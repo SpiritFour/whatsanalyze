@@ -35,43 +35,43 @@ export interface AttachmentSource {
   decompressedData?: Uint8Array;
 }
 
-function getMimeType(fileName: string): MimeTypeData {
-  function _internal() {
-    if (/\.jpe?g$/.test(fileName) || fileName.endsWith(".png")) {
-      return {
-        mimeTypeGroup: MimeTypeGroup.image,
-        renderInPDF: true,
-      };
-    }
-    if (
-      fileName.endsWith(".gif") ||
-      fileName.endsWith(".webp") ||
-      fileName.endsWith(".svg")
-    ) {
-      return { mimeTypeGroup: MimeTypeGroup.image, renderInPDF: false };
-    }
+const MIME_TYPES: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  gif: "image/gif",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  mp3: "audio/mpeg",
+  m4a: "audio/mp4",
+  aac: "audio/aac",
+  opus: "audio/ogg",
+  ogg: "audio/ogg",
+  oga: "audio/ogg",
+  wav: "audio/wav",
+  amr: "audio/amr",
+};
 
-    if (fileName.endsWith(".mp4") || fileName.endsWith(".webm")) {
-      return { mimeTypeGroup: MimeTypeGroup.audio, renderInPDF: false };
-    }
-    if (
-      fileName.endsWith(".mp3") ||
-      fileName.endsWith(".m4a") ||
-      fileName.endsWith(".opus") ||
-      fileName.endsWith(".wav")
-    ) {
-      return { mimeTypeGroup: MimeTypeGroup.audio, renderInPDF: false };
-    }
-    // unknown file
-    return { mimeTypeGroup: MimeTypeGroup.other, renderInPDF: false };
-  }
-
-  const internalData = _internal();
-  const mimeTypeEnding = fileName.split(".").pop() || "";
+export function getAttachmentMimeType(fileName: string): MimeTypeData {
+  const mimeTypeEnding =
+    /\.([a-z0-9]+)$/i.exec(fileName)?.[1].toLowerCase() || "";
+  const mimeType = Object.hasOwn(MIME_TYPES, mimeTypeEnding)
+    ? MIME_TYPES[mimeTypeEnding]
+    : "application/octet-stream";
+  const mimeTypeGroup = mimeType.startsWith("image/")
+    ? MimeTypeGroup.image
+    : mimeType.startsWith("video/")
+      ? MimeTypeGroup.video
+      : mimeType.startsWith("audio/")
+        ? MimeTypeGroup.audio
+        : MimeTypeGroup.other;
   return {
     mimeTypeEnding,
-    ...internalData,
-    mimeType: internalData.mimeTypeGroup + "/" + mimeTypeEnding,
+    mimeTypeGroup,
+    mimeType,
+    renderInPDF: /^(jpe?g|png)$/.test(mimeTypeEnding),
   };
 }
 
@@ -82,7 +82,7 @@ async function renderAttachment(
   // if the attachmentData is null (because we were not able to find the file)
   // we set the mimetype to the same format as an unknown file
   const mimeTypeData: MimeTypeData = attachmentData
-    ? getMimeType(fileName)
+    ? getAttachmentMimeType(fileName)
     : {
         mimeTypeGroup: MimeTypeGroup.other,
         mimeTypeEnding: fileName.split(".").pop() || "",

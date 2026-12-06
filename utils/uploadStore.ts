@@ -37,7 +37,15 @@ type KeptUpload =
       file?: undefined;
       selection: SelectedMedia;
     };
-type StoredUpload = KeptUpload & { token: string };
+interface StoredArchive {
+  bytes: ArrayBuffer;
+  name: string;
+  type: string;
+  lastModified: number;
+}
+type StoredUpload = (KeptUpload | { archive: StoredArchive }) & {
+  token: string;
+};
 
 const open = (): Promise<IDBDatabase> =>
   new Promise((resolve, reject) => {
@@ -67,9 +75,25 @@ const run = async <T>(
 async function save(kept: KeptUpload): Promise<void> {
   try {
     const token = crypto.randomUUID();
-    await run("readwrite", (store) =>
-      store.put({ token, ...kept } satisfies StoredUpload, KEY),
-    );
+    const put = (upload: StoredUpload) =>
+      run("readwrite", (store) => store.put(upload, KEY));
+    try {
+      await put({ token, ...kept });
+    } catch (error) {
+      // Some WebKit file pickers cannot persist their File directly.
+      const file = kept.file;
+      if (!file || (error as DOMException)?.name !== "UnknownError")
+        throw error;
+      await put({
+        token,
+        archive: {
+          bytes: await file.arrayBuffer(),
+          name: file.name,
+          type: file.type,
+          lastModified: file.lastModified,
+        },
+      });
+    }
     sessionStorage.setItem(SESSION_KEY, token);
   } catch (err) {
     // The chat still works if storage is refused; media may need re-import.
@@ -136,6 +160,10 @@ export async function loadUpload(): Promise<KeptUpload | null> {
     if (stored.token !== sessionStorage.getItem(SESSION_KEY)) {
       await clearUpload();
       return null;
+    }
+    if ("archive" in stored) {
+      const { bytes, name, type, lastModified } = stored.archive;
+      return { file: new File([bytes], name, { type, lastModified }) };
     }
     if (stored.file && (await isSignalUpload(stored.file))) {
       // Remove an all-chat archive left by an older build.

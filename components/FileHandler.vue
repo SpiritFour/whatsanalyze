@@ -87,6 +87,11 @@ import {
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import {
+  clearUpload,
+  saveSelectedMedia,
+  saveUpload,
+} from "~/utils/uploadStore";
 
 export default {
   name: "FileHandler",
@@ -163,6 +168,18 @@ export default {
         void this.library.keep(chatObject, {
           source: shared ? "share_target" : this.source,
         });
+        // Keep the media available when the tab returns from checkout.
+        if (chatObject.messenger === "signal") {
+          await saveSelectedMedia(
+            chatObject.messages,
+            chatObject.attachments,
+            chatObject.source,
+          );
+        } else if (multiple) {
+          await clearUpload();
+        } else {
+          await saveUpload(files[0]);
+        }
         this.updateMessages(chatObject);
       } catch (error) {
         // Closing the "which chat?" dialog is no failure.

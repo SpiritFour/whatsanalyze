@@ -4,6 +4,7 @@
  * text rather than a picture of text, and emoji are colour artwork.
  */
 const fs = require("node:fs/promises");
+const path = require("node:path");
 const zlib = require("node:zlib");
 const JSZip = require("jszip");
 const {
@@ -196,6 +197,49 @@ test.describe("the PDF export", () => {
     expect(raw).toMatch(/\/Width 24[\s/]/);
     expect(raw).toMatch(/\/Height 24[\s/]/);
   });
+});
+
+test("renders uploaded photos and voice notes in the analyzer chat @ios", async ({
+  page,
+}) => {
+  const imageExport = await zipChatWithImage();
+  const zip = await JSZip.loadAsync(imageExport.buffer);
+  const chat = zip.file("_chat.txt");
+  zip.file(
+    "_chat.txt",
+    (await chat.async("string")) +
+      "\n1/2/21, 09:04 - John Doe: PTT-20210102-WA0001.opus (file attached)" +
+      "\n1/2/21, 09:05 - Jane Doe: IMG-missing.png (file attached)",
+  );
+  zip.file(
+    "PTT-20210102-WA0001.opus",
+    await fs.readFile(path.resolve(__dirname, "../fixtures/tone.opus")),
+  );
+  const file = {
+    ...imageExport,
+    buffer: await zip.generateAsync({
+      type: "nodebuffer",
+      compression: "DEFLATE",
+    }),
+  };
+  await page.goto("/");
+  await analyzeChat(page, file);
+  const chatWindow = page.locator("#chat");
+  const photo = chatWindow.locator('img[alt="IMG-0001.png"]');
+  await expect(photo).toBeVisible();
+  await expect
+    .poll(() => photo.evaluate((image) => image.naturalWidth))
+    .toBe(24);
+  const voice = chatWindow.locator('audio[title="PTT-20210102-WA0001.opus"]');
+  await expect(voice).toBeVisible();
+  await expect(chatWindow.getByText("IMG-missing.png")).toBeVisible();
+
+  const initialPhoto = await photo.getAttribute("src");
+  await page.locator(".library-chats__open").click();
+  await expect(photo).not.toHaveAttribute("src", initialPhoto);
+  await expect(photo).toBeVisible();
+  await expect(voice).toBeVisible();
+  await expect(chatWindow.getByText("IMG-missing.png")).toBeVisible();
 });
 
 test.describe("the analyzer's PDF", () => {
@@ -732,6 +776,53 @@ test.describe("the WhatsApp to PDF tool", () => {
     await expect(voice.locator(".cv-voice-meta")).toContainText("0:03");
     // The file name is not printed as text any more.
     await expect(page.locator(".chat-preview")).not.toContainText("Anhang");
+  });
+
+  test("shows photos and voice notes beyond the first preview page", async ({
+    page,
+  }) => {
+    const zip = new JSZip();
+    zip.file(
+      "_chat.txt",
+      [
+        ...Array.from(
+          { length: 100 },
+          (_, i) =>
+            `[28.11.26, 10:${String(Math.floor(i / 60)).padStart(2, "0")}:${String(i % 60).padStart(2, "0")}] ${i % 2 ? "Tom" : "Mara"}: Message ${i + 1}`,
+        ),
+        "[28.11.26, 11:00:00] Tom: ‎<Anhang: IMG-0001.png>",
+        "[28.11.26, 11:01:00] Mara: ‎<Anhang: 00000008-AUDIO-2026-11-28-11-01-00.opus>",
+      ].join("\n"),
+    );
+    zip.file("IMG-0001.png", Buffer.from(PNG_BASE64, "base64"));
+    zip.file(
+      "00000008-AUDIO-2026-11-28-11-01-00.opus",
+      await fs.readFile(path.resolve(__dirname, "../fixtures/tone.opus")),
+    );
+    await openTool(page, {
+      name: "media-later.zip",
+      mimeType: "application/zip",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+
+    const preview = page.locator(".chat-preview");
+    const photo = preview.locator(".cv-media img");
+    const voice = preview.locator(".cv-voice");
+    await expect(preview.locator(".cv-msg")).toHaveCount(100);
+    await expect(photo).toHaveCount(0);
+    await expect(voice).toHaveCount(0);
+
+    await page.locator("[data-preview-media]").click();
+    await expect(page.getByText("Messages 101–102 of 102")).toBeVisible();
+    await expect(photo).toBeVisible();
+    await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBe(24);
+    await expect(voice).toBeVisible();
+    await expect(voice.locator(".cv-voice-meta")).toContainText("0:01");
+
+    await page.locator("[data-preview-prev]").click();
+    await expect(preview.locator(".cv-msg")).toHaveCount(100);
+    await page.locator("[data-preview-next]").click();
+    await expect(voice).toBeVisible();
   });
 
   test("picks the last month without typing a date", async ({ page }) => {

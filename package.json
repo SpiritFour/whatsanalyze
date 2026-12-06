@@ -42,6 +42,7 @@
     "@expo-google-fonts/lora": "0.4.2",
     "@expo-google-fonts/nunito": "0.4.2",
     "@heroicons/vue": "^2.2.0",
+    "@huggingface/transformers": "4.3.2",
     "@mdi/js": "^7.4.47",
     "@mlc-ai/web-llm": "0.2.85",
     "@nuxt/content": "3.16.1",
