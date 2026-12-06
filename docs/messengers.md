@@ -2,7 +2,7 @@
 
 Which other apps give people a file the site could open, what that file looks
 like, and what supporting each one would take. Researched December 2026.
-Signal and Telegram are supported. The other apps are candidates. Signal's format
+Signal, Telegram and Facebook Messenger are supported. The other apps are candidates. Signal's format
 was checked against its source code, Telegram's against its published schema;
 the rest comes from help pages and third-party tools, so get a real (made-up)
 export of each before writing its parser.
@@ -78,30 +78,19 @@ reactions }]`. `text` is a string or an array of strings and entity
   exports show instructions for exporting again. Telegram can include only
   the exporting user's messages in public groups and channels.
 
-## Facebook Messenger and Instagram DMs
+## Facebook Messenger (supported)
 
-- **Where:** Accounts Center → Your information and permissions → Export
-  your information → Messages, format JSON. It takes up to days, and arrives
-  as a zip. End-to-end encrypted Messenger chats (the default for 1:1 chats
-  since 2024) are **not** in it. They come from Messenger's Privacy & safety
-  → End-to-end encrypted chats → Message storage → Download secure storage
-  data, on a computer only.
-- **What:** one folder per thread
-  (`your_facebook_activity/messages/inbox/<name>_<id>/message_1.json`, more
-  as `message_2.json`… for long threads; Instagram's lives under
-  `your_instagram_activity/messages/inbox/`). Each file has `participants:
-[{ name }]`, `title`, `messages: [{ sender_name, timestamp_ms, content,
-photos, videos, audio_files, gifs, sticker, share, reactions,
-is_unsent }]`, newest first.
-- **Catch:** text is mojibake: UTF-8 bytes escaped as if each were a
-  Latin-1 character (`"RadosÅ\u0082aw"` for "Radosław"). Every string
-  needs `decodeURIComponent(escape(s))` or the TextDecoder equivalent. The
-  zip holds every thread, so it needs the chooser. A full account export is
-  gigabytes, so it has to be read through `utils/zipChatText.ts`'s streaming
-  reader rather than JSZip.
-- **Effort:** medium. Same parser for both apps. Worth it for reach, but the
-  E2EE gap means many recent 1:1 Messenger chats won't be in the export, and
-  that needs explaining.
+- **Accounts Center:** export Messages as JSON. The importer groups numbered
+  shards by conversation, repairs Meta's byte-escaped Unicode, and sorts
+  messages oldest first.
+- **Secure storage:** request a separate readable download for end-to-end
+  encrypted messages in Messenger. The parser also accepts the camelCase
+  conversation format. Import uses JSON already exported by Messenger.
+- **ZIP and media:** read chat files from ZIP slices, then open the selected
+  conversation and its referenced local media. Audio in MP4 containers uses
+  the voice player and on-device transcription when the browser can decode it.
+- **Limits:** import each export separately. HTML needs re-exporting as JSON.
+  Instagram account archives remain a separate integration.
 
 ## LINE
 
@@ -159,7 +148,5 @@ is_unsent }]`, newest first.
 
 1. **Signal**: done.
 2. **Telegram**: done.
-3. **Messenger + Instagram**: biggest audience, one parser for both, but
-   needs the mojibake fix, the chooser, a streaming read and a clear note
-   about encrypted chats.
+3. **Facebook Messenger**: done. Instagram remains next.
 4. **LINE**, **KakaoTalk**: when the site gets those languages.

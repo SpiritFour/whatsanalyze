@@ -20,6 +20,14 @@ import {
   resolveSignalLongText,
 } from "./signal";
 import { readTelegramExport, parseTelegramExport } from "./telegram";
+import {
+  FACEBOOK_HTML,
+  FACEBOOK_JSON_REQUIRED,
+  facebookTitle,
+  readFacebookExport,
+  parseFacebookShards,
+} from "./facebook";
+import { facebookExportFiles, importFacebookFiles } from "./facebookArchive";
 import { messageAttachments } from "../messageAttachments";
 
 /** Thrown when someone closes the "which chat?" dialog without picking. */
@@ -29,6 +37,7 @@ export const NO_CHAT_CHOSEN = "no_chat_chosen";
 export const SIGNAL_FILE = /(?:^|\/)main\.jsonl$/i;
 export const TELEGRAM_FILE = /(?:^|\/)result\.json$/i;
 export const TELEGRAM_JSON_REQUIRED = "telegram_json_required";
+export { FACEBOOK_JSON_REQUIRED };
 export const TELEGRAM_HTML = /(?:^|\/)(?:messages\d*|export_results)\.html$/i;
 /** Names a file the way WhatsApp names its chat export. */
 export const WHATSAPP_CHAT_FILE = /.*(?:chat|whatsapp).*\.txt$/i;
@@ -39,6 +48,8 @@ const baseName = (name) => String(name).split("/").pop() ?? name;
 
 function recognizeExport(text) {
   if (isSignalExport(text)) return { messenger: "signal" };
+  const facebook = readFacebookExport(text);
+  if (facebook) return { messenger: "facebook-messenger", facebook };
   const telegram = readTelegramExport(text);
   return telegram
     ? { messenger: "telegram", telegram }
@@ -130,12 +141,16 @@ const onlyChat = async (chats) => (chats.length === 1 ? chats[0] : null);
  */
 export async function importChatText(text, options = {}) {
   const { fileIndex, chooseChat = onlyChat, readMediaText } = options;
-  const { messenger, telegram } = recognizeExport(text);
+  const { messenger, telegram, facebook } = recognizeExport(text);
   let title;
   let isGroup;
   let messages;
 
-  if (messenger !== "whatsapp") {
+  if (facebook) {
+    title = facebookTitle(facebook);
+    isGroup = facebook.participants.length > 2;
+    messages = parseFacebookShards([facebook]);
+  } else if (messenger !== "whatsapp") {
     const chats = telegram
       ? parseTelegramExport(telegram)
       : parseSignalExport(text, { fileIndex });
@@ -154,7 +169,7 @@ export async function importChatText(text, options = {}) {
     messages = await parseString(text, { parseAttachments: true });
   }
 
-  if (!telegram) markSystemMessages(messages);
+  if (!telegram && !facebook) markSystemMessages(messages);
 
   return {
     messenger,
@@ -174,6 +189,32 @@ export async function importChatText(text, options = {}) {
       absolute_id: index,
     })),
   };
+}
+
+export async function importFacebookArchive(files, options = {}) {
+  const chat = await importFacebookFiles(
+    files,
+    options.chooseChat ?? onlyChat,
+    NO_CHAT_CHOSEN,
+  );
+  if (!chat) return null;
+  const { messages, ...details } = chat;
+  return {
+    ...details,
+    messages: messages.map((message, absolute_id) => ({
+      ...message,
+      absolute_id,
+    })),
+  };
+}
+
+/** Meta uses numbered shards for Accounts Center and may use named JSON files for secure storage. */
+export function mightBeFacebookArchive(names) {
+  return (
+    facebookExportFiles(names).length > 0 ||
+    names.some((name) => FACEBOOK_HTML.test(name)) ||
+    (!pickChatFile(names) && names.some((name) => /\.json$/i.test(name)))
+  );
 }
 
 /** Pass through only attachments referenced by the selected conversation. */
@@ -208,6 +249,23 @@ export async function importZip(zip, options = {}) {
   const names = Object.values(zip.files)
     .filter((f) => !f.dir)
     .map((f) => f.name);
+  if (mightBeFacebookArchive(names)) {
+    const facebook = await importFacebookArchive(
+      names.map((name) => ({
+        name,
+        entry: zip.file(name),
+        text: () => zip.file(name).async("string"),
+      })),
+      options,
+    );
+    if (facebook) {
+      return {
+        ...facebook,
+        chatFile: facebook.chatFile.name,
+        media: facebook.selectedMedia.map(({ file }) => file.entry),
+      };
+    }
+  }
   const chatFile = pickChatFile(names);
   if (!chatFile) {
     throw new Error("No chat export found inside this ZIP archive.");
@@ -234,9 +292,16 @@ export async function importZip(zip, options = {}) {
  * @returns the chat, plus `chatFile` and `media`: the other files
  */
 export async function importFiles(files, options = {}) {
-  const chatName = pickChatFile(
-    files.map((file) => file.webkitRelativePath || file.name),
-  );
+  const names = files.map((file) => file.webkitRelativePath || file.name);
+  if (mightBeFacebookArchive(names)) {
+    const facebook = await importFacebookArchive(files, options);
+    if (facebook)
+      return {
+        ...facebook,
+        media: facebook.selectedMedia.map(({ file }) => file),
+      };
+  }
+  const chatName = pickChatFile(names);
   const chatFile = files.find(
     (file) => (file.webkitRelativePath || file.name) === chatName,
   );

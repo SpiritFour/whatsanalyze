@@ -1,4 +1,3 @@
-import * as JSZip from "jszip";
 import { findsAttachment } from "~/utils/messengers";
 
 // eslint's no-unused-vars doesn't understand TS enum members (the config only
@@ -30,7 +29,7 @@ export interface Attachment {
 export interface AttachmentSource {
   name: string;
   // The JSZip entry itself, so media is only decompressed once it is rendered.
-  zipEntry?: JSZip.JSZipObject;
+  zipEntry?: { async: (_format: "uint8array") => Promise<Uint8Array> };
   // Set instead of `zipEntry` when a plain list of files was uploaded.
   decompressedData?: Uint8Array;
 }

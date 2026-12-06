@@ -4,13 +4,16 @@ import {
   importChatText,
   importFiles,
   importZip,
+  importFacebookArchive,
+  mightBeFacebookArchive,
+  FACEBOOK_JSON_REQUIRED,
   NO_CHAT_CHOSEN,
   SIGNAL_FILE,
   TELEGRAM_FILE,
   TELEGRAM_HTML,
   TELEGRAM_JSON_REQUIRED,
 } from "~/utils/messengers";
-import { listZipEntryNames } from "~/utils/zipChatText";
+import { listZipEntryNames, openZipEntries } from "~/utils/zipChatText";
 import { chooseChat } from "~/composables/useChatChooser";
 export interface ChatMessage {
   date: Date;
@@ -79,7 +82,7 @@ export interface ChatInactivityAnalysis {
 export interface ChatAttachment {
   name: string;
   // The JSZip entry itself, so media is only decompressed once it is rendered.
-  zipEntry?: JSZip.JSZipObject;
+  zipEntry?: { async: (_format: "uint8array") => Promise<Uint8Array> };
   // Set instead of `zipEntry` when a plain list of files was uploaded.
   decompressedData?: Uint8Array;
 }
@@ -122,8 +125,9 @@ export interface ParsedChat {
   sourceName?: string;
 }
 
-export type Messenger = "whatsapp" | "signal" | "telegram";
-export { TELEGRAM_JSON_REQUIRED };
+export type Messenger =
+  "whatsapp" | "signal" | "telegram" | "facebook-messenger";
+export { TELEGRAM_JSON_REQUIRED, FACEBOOK_JSON_REQUIRED };
 
 export { NO_CHAT_CHOSEN };
 
@@ -154,6 +158,34 @@ async function fingerprint(
     // it must never stop someone from analysing their chat.
     console.warn("Could not fingerprint the uploaded file:", err);
     return { name: file.name, size: file.size, sha256: null };
+  }
+}
+
+/** Hash the original archive incrementally for large Messenger exports. */
+async function fingerprintArchive(file: File): Promise<ChatSource> {
+  const source = { name: file.name, size: file.size, sha256: null };
+  try {
+    const { sha256 } = await import("@noble/hashes/sha2.js");
+    const hash = sha256.create();
+    const chunks = file.stream().getReader();
+    try {
+      for (;;) {
+        const { value, done } = await chunks.read();
+        if (done) break;
+        hash.update(value);
+      }
+    } finally {
+      chunks.releaseLock();
+    }
+    return {
+      ...source,
+      sha256: Array.from(hash.digest(), (byte) =>
+        byte.toString(16).padStart(2, "0"),
+      ).join(""),
+    };
+  } catch (error) {
+    console.warn("Could not fingerprint the exported archive:", error);
+    return source;
   }
 }
 
@@ -200,12 +232,14 @@ export async function isStructuredChatUpload(file: File): Promise<boolean> {
   try {
     const names = await listZipEntryNames(file);
     return Boolean(
-      names?.some(
-        (name) =>
-          SIGNAL_FILE.test(name) ||
-          TELEGRAM_FILE.test(name) ||
-          TELEGRAM_HTML.test(name),
-      ),
+      names &&
+      (mightBeFacebookArchive(names) ||
+        names.some(
+          (name) =>
+            SIGNAL_FILE.test(name) ||
+            TELEGRAM_FILE.test(name) ||
+            TELEGRAM_HTML.test(name),
+        )),
     );
   } catch {
     return false;
@@ -246,6 +280,8 @@ export async function parseChatFile(
   }
 
   if (!isZipFile(fileOrText)) {
+    if (/^message_\d+\.html$/i.test(fileOrText.name))
+      throw new Error(FACEBOOK_JSON_REQUIRED);
     const imported = await importChatText(
       await fileOrText.text(),
       importOptions,
@@ -254,6 +290,27 @@ export async function parseChatFile(
       ...done(imported.messages, [], await fingerprint(fileOrText)),
       ...fromImport(imported),
     };
+  }
+
+  const entries = await openZipEntries(fileOrText).catch(() => null);
+  if (entries && mightBeFacebookArchive(entries.map(({ name }) => name))) {
+    const imported = await importFacebookArchive(entries, importOptions);
+    if (imported) {
+      const attachments: ChatAttachment[] = imported.selectedMedia.map(
+        ({ file, name }) => ({
+          name,
+          zipEntry: { async: file.read },
+        }),
+      );
+      return {
+        ...done(
+          imported.messages,
+          attachments,
+          await fingerprintArchive(fileOrText),
+        ),
+        ...fromImport(imported),
+      };
+    }
   }
 
   const arrayBuffer = await fileOrText.arrayBuffer();
@@ -271,7 +328,9 @@ export async function parseChatFile(
       : 0;
   const attachments: ChatAttachment[] = imported.media.map(
     (file: JSZip.JSZipObject) => ({
-      name: file.name.slice(prefix),
+      name:
+        imported.selectedMedia?.find(({ file: media }) => media.entry === file)
+          ?.name ?? file.name.slice(prefix),
       zipEntry: file,
     }),
   );
@@ -304,11 +363,12 @@ export async function parseSharedFiles(
   const prefix =
     imported.messenger === "telegram" ? archivePath.lastIndexOf("/") + 1 : 0;
 
-  // Every non-chat file becomes an attachment. These are already decompressed,
-  // which is the only way they differ from the ones inside a zip.
+  // Loose attachments are already decompressed by the browser.
   const attachments: ChatAttachment[] = await Promise.all(
     (imported.media as File[]).map(async (file) => ({
-      name: (file.webkitRelativePath || file.name).slice(prefix),
+      name:
+        imported.selectedMedia?.find(({ file: media }) => media === file)
+          ?.name ?? (file.webkitRelativePath || file.name).slice(prefix),
       decompressedData: new Uint8Array(await file.arrayBuffer()),
     })),
   );
@@ -316,7 +376,11 @@ export async function parseSharedFiles(
   return {
     ...fromImport(imported),
     attachments,
-    source: await fingerprint(chatFile),
+    // A single part's hash cannot verify a conversation assembled from shards.
+    source:
+      "shardCount" in imported && imported.shardCount > 1
+        ? undefined
+        : await fingerprint(chatFile),
     durationMs: Math.round(performance.now() - startTime),
   };
 }

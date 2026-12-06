@@ -10,6 +10,9 @@
 
     <LandingSection theme="light" :title="t('voicePage.stepsTitle')">
       <LandingSteps :steps="steps" />
+      <NuxtLink :to="localePath('/facebook-messenger-chat-analyzer')">
+        {{ t("homeLanding.howToExport", { messenger: "Messenger" }) }} →
+      </NuxtLink>
     </LandingSection>
 
     <LandingSection

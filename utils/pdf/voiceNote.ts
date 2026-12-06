@@ -14,7 +14,7 @@ export function isVoiceFile(fileName: string | undefined): boolean {
   return !!fileName && AUDIO.test(fileName);
 }
 
-/** Signal marks voice notes in the attachment line, even without an extension. */
+/** Some exporters mark voice notes in the attachment line, even without an extension. */
 export function isVoiceAttachment(
   fileName: string | undefined,
   message = "",
@@ -90,7 +90,7 @@ function mediaDuration(
   if (typeof document === "undefined") return Promise.resolve(null);
   const ending = fileName.split(".").pop()?.toLowerCase() || "";
   const type =
-    ending === "m4a"
+    ending === "m4a" || ending === "mp4"
       ? "audio/mp4"
       : ending === "mp3"
         ? "audio/mpeg"

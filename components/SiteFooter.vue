@@ -118,6 +118,10 @@ const guides = computed(() => [
     label: t("homeLanding.howToExport", { messenger: "Telegram" }),
   },
   {
+    to: localePath("/facebook-messenger-chat-analyzer"),
+    label: t("homeLanding.howToExport", { messenger: "Messenger" }),
+  },
+  {
     to: localePath("/switch-from-whatsapp-to-signal"),
     label: t("pageNameSignal"),
   },

@@ -69,7 +69,7 @@
       <p
         v-if="wrongFile"
         class="file-handler__error"
-        v-html="$t(telegramHtml ? 'telegramJsonRequired' : 'fileWrong')"
+        v-html="$t(fileErrorKey)"
       ></p>
       <p v-if="notice" class="file-handler__notice" role="status">
         {{ notice }}
@@ -84,6 +84,7 @@ import {
   isZipFile,
   NO_CHAT_CHOSEN,
   TELEGRAM_JSON_REQUIRED,
+  FACEBOOK_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
 } from "~/composables/useChatTool";
@@ -108,7 +109,7 @@ export default {
     return {
       isDragging: false,
       wrongFile: false,
-      telegramHtml: false,
+      fileErrorKey: "fileWrong",
       processing: false,
       isSuccess: false,
       // A line about something other than a chat: a restored backup.
@@ -143,7 +144,7 @@ export default {
       this.processing = true;
       this.isSuccess = false;
       this.wrongFile = false;
-      this.telegramHtml = false;
+      this.fileErrorKey = "fileWrong";
       this.notice = "";
 
       if (!files.length) return this.showErrorMessage("_undefined_shared_file");
@@ -226,7 +227,12 @@ export default {
 
     showErrorMessage(text = undefined) {
       this.wrongFile = true;
-      this.telegramHtml = text === TELEGRAM_JSON_REQUIRED;
+      this.fileErrorKey =
+        text === FACEBOOK_JSON_REQUIRED
+          ? "facebookJsonRequired"
+          : text === TELEGRAM_JSON_REQUIRED
+            ? "telegramJsonRequired"
+            : "fileWrong";
       this.processing = false;
       this.isSuccess = false;
       const errorCode = text ? String(text).replace(/\s+/g, "_") : "unknown";

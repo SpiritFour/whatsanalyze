@@ -876,9 +876,9 @@ export const messages = {
     pdfMadeLocally: "Made on this device: your chat is never uploaded.",
     pdfStatusCharts: "Drawing your charts…",
     voicePage: {
-      title: "Transcribe WhatsApp and Signal voice messages",
+      title: "Transcribe chat voice messages",
       description:
-        "Turn WhatsApp and Signal voice notes into text with Pro. Read each transcript in the chat preview and include it in your chat PDF.",
+        "Transcribe voice notes from WhatsApp, Signal, Telegram and Facebook Messenger with Pro. Read the transcripts in the chat preview and save them in your PDF.",
       pdfLink: "Voice message transcription",
       cta: "Open the chat PDF tool",
       stepsTitle: "How to transcribe voice messages",
@@ -890,7 +890,7 @@ export const messages = {
       steps: {
         export: {
           title: "Export with audio",
-          text: "Upload a WhatsApp export with media or a Signal export ZIP containing the audio files. For Signal, pick the conversation you want.",
+          text: "Upload the export ZIP with its audio files. If the export contains multiple conversations, choose the chat you want.",
         },
         transcribe: {
           title: "Transcribe with Pro",
@@ -1202,6 +1202,8 @@ export const messages = {
       aboutEyebrow: "Who We Are",
       ctaTitle: "Ready to See Your Own Chat?",
     },
+    facebookJsonRequired:
+      "In Facebook or Messenger, select JSON when requesting your export, then open the JSON file or ZIP.",
     telegramJsonRequired:
       "Choose Machine-readable JSON in Telegram Desktop and upload result.json or the zipped export folder.",
     toolDropzone: {
@@ -1211,8 +1213,7 @@ export const messages = {
       aiCloud: "CLOUD AI: ANONYMIZED ONLY",
       aiTraining: "NOT USED FOR TRAINING",
       dropTitle: "Drop your WhatsApp chat export here",
-      dropSubtitle:
-        "WhatsApp, Signal and Telegram exports (.txt, .jsonl, .json or .zip)",
+      dropSubtitle: "WhatsApp, Signal, Telegram and Facebook Messenger exports",
       selectFile: "Select Chat File",
       trySample: "Try With Sample Chat",
       sampleFailed:
@@ -3294,9 +3295,9 @@ export const messages = {
       "Auf diesem Gerät erstellt: dein Chat wird nie hochgeladen.",
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
     voicePage: {
-      title: "Sprachnachrichten aus WhatsApp und Signal transkribieren",
+      title: "Sprachnachrichten aus Chats transkribieren",
       description:
-        "Wandle Sprachnachrichten aus WhatsApp und Signal mit Pro in Text um. Lies die Transkripte in der Chatvorschau und speichere sie im Chat-PDF.",
+        "Transkribiere Sprachnachrichten aus WhatsApp, Signal, Telegram und Facebook Messenger mit Pro. Lies die Transkripte in der Chatvorschau und speichere sie im PDF.",
       pdfLink: "Sprachnachrichten transkribieren",
       cta: "Chat-PDF-Tool öffnen",
       stepsTitle: "So transkribierst du Sprachnachrichten",
@@ -3308,7 +3309,7 @@ export const messages = {
       steps: {
         export: {
           title: "Mit Audiodateien exportieren",
-          text: "Lade einen WhatsApp-Export mit Medien oder eine Signal-ZIP mit Audiodateien hoch. Wähle bei Signal den gewünschten Chat.",
+          text: "Lade die Export-ZIP mit ihren Audiodateien hoch. Wenn der Export mehrere Unterhaltungen enthält, wähle den gewünschten Chat.",
         },
         transcribe: {
           title: "Mit Pro transkribieren",
@@ -3599,6 +3600,8 @@ export const messages = {
       aboutEyebrow: "Wer wir sind",
       ctaTitle: "Bereit für deinen eigenen Chat?",
     },
+    facebookJsonRequired:
+      "Wähle für deinen Export aus Facebook oder Messenger das JSON-Format und öffne die JSON- oder ZIP-Datei.",
     telegramJsonRequired:
       "Wähle in Telegram Desktop maschinenlesbares JSON und lade result.json oder den gezippten Exportordner hoch.",
     toolDropzone: {
@@ -3609,7 +3612,7 @@ export const messages = {
       aiTraining: "NICHT FÜRS TRAINING GENUTZT",
       dropTitle: "Ziehe deinen WhatsApp-Chat-Export hierher",
       dropSubtitle:
-        "Exporte aus WhatsApp, Signal und Telegram (.txt, .jsonl, .json oder .zip)",
+        "Exporte aus WhatsApp, Signal, Telegram und Facebook Messenger",
       selectFile: "Chat-Datei auswählen",
       trySample: "Mit Beispiel-Chat testen",
       sampleFailed:
@@ -5674,9 +5677,9 @@ export const messages = {
     pdfMadeLocally: "Creado en este dispositivo: tu chat nunca se sube.",
     pdfStatusCharts: "Dibujando tus gráficos…",
     voicePage: {
-      title: "Transcribe mensajes de voz de WhatsApp y Signal",
+      title: "Transcribe mensajes de voz de tus chats",
       description:
-        "Convierte en texto las notas de voz de WhatsApp y Signal con Pro. Lee cada transcripción en la vista previa e inclúyela en el PDF del chat.",
+        "Transcribe notas de voz de WhatsApp, Signal, Telegram y Facebook Messenger con Pro. Lee las transcripciones en la vista previa y guárdalas en el PDF.",
       pdfLink: "Transcripción de mensajes de voz",
       cta: "Abrir la herramienta de PDF",
       stepsTitle: "Cómo transcribir mensajes de voz",
@@ -5688,7 +5691,7 @@ export const messages = {
       steps: {
         export: {
           title: "Exporta el chat con audio",
-          text: "Sube una exportación de WhatsApp con archivos multimedia o un ZIP de Signal con los audios. En Signal, elige la conversación.",
+          text: "Sube el ZIP de la exportación con sus archivos de audio. Si contiene varias conversaciones, elige el chat que quieras.",
         },
         transcribe: {
           title: "Transcribe con Pro",
@@ -5973,6 +5976,8 @@ export const messages = {
       aboutEyebrow: "Quiénes somos",
       ctaTitle: "¿Listo para ver tu propio chat?",
     },
+    facebookJsonRequired:
+      "Selecciona JSON al solicitar la exportación en Facebook o Messenger y abre el archivo JSON o ZIP.",
     telegramJsonRequired:
       "Elige el formato JSON en Telegram Desktop y sube result.json o la carpeta de exportación comprimida.",
     toolDropzone: {
@@ -5983,7 +5988,7 @@ export const messages = {
       aiTraining: "NO SE USA PARA ENTRENAR",
       dropTitle: "Arrastra aquí tu exportación de WhatsApp",
       dropSubtitle:
-        "Exportaciones de WhatsApp, Signal y Telegram (.txt, .jsonl, .json o .zip)",
+        "Exportaciones de WhatsApp, Signal, Telegram y Facebook Messenger",
       selectFile: "Seleccionar archivo de chat",
       trySample: "Probar con chat de ejemplo",
       sampleFailed:
@@ -7788,9 +7793,9 @@ export const messages = {
       "Criado neste dispositivo: a tua conversa nunca é carregada.",
     pdfStatusCharts: "A desenhar os teus gráficos…",
     voicePage: {
-      title: "Transcreve mensagens de voz do WhatsApp e do Signal",
+      title: "Transcreve mensagens de voz das tuas conversas",
       description:
-        "Converte mensagens de voz do WhatsApp e do Signal em texto com o Pro. Lê cada transcrição na pré-visualização e inclui-a no PDF da conversa.",
+        "Transcreve mensagens de voz do WhatsApp, Signal, Telegram e Facebook Messenger com o Pro. Lê as transcrições na pré-visualização e guarda-as no PDF.",
       pdfLink: "Transcrição de mensagens de voz",
       cta: "Abrir a ferramenta de PDF",
       stepsTitle: "Como transcrever mensagens de voz",
@@ -7802,7 +7807,7 @@ export const messages = {
       steps: {
         export: {
           title: "Exporta com áudio",
-          text: "Carrega uma exportação do WhatsApp com multimédia ou um ZIP do Signal com os ficheiros de áudio. No Signal, escolhe a conversa.",
+          text: "Carrega o ZIP da exportação com os ficheiros de áudio. Se incluir várias conversas, escolhe a que pretendes.",
         },
         transcribe: {
           title: "Transcreve com o Pro",
@@ -8091,6 +8096,8 @@ export const messages = {
       aboutEyebrow: "Quem somos",
       ctaTitle: "Pronto para ver a sua própria conversa?",
     },
+    facebookJsonRequired:
+      "Seleciona JSON ao pedir a exportação no Facebook ou Messenger e abre o ficheiro JSON ou ZIP.",
     telegramJsonRequired:
       "Escolhe o formato JSON no Telegram Desktop e carrega result.json ou a pasta de exportação em ZIP.",
     toolDropzone: {
@@ -8101,7 +8108,7 @@ export const messages = {
       aiTraining: "NÃO USADO PARA TREINO",
       dropTitle: "Arraste sua exportação do WhatsApp aqui",
       dropSubtitle:
-        "Exportações do WhatsApp, Signal e Telegram (.txt, .jsonl, .json ou .zip)",
+        "Exportações do WhatsApp, Signal, Telegram e Facebook Messenger",
       selectFile: "Selecionar arquivo de conversa",
       trySample: "Testar com conversa de exemplo",
       sampleFailed:
@@ -10173,9 +10180,9 @@ export const messages = {
       "Créé sur cet appareil : votre discussion n'est jamais envoyée.",
     pdfStatusCharts: "Dessin de vos graphiques…",
     voicePage: {
-      title: "Transcrire les messages vocaux de WhatsApp et Signal",
+      title: "Transcrire les messages vocaux de tes conversations",
       description:
-        "Convertis les messages vocaux de WhatsApp et Signal en texte avec Pro. Lis les transcriptions dans l’aperçu et ajoute-les au PDF de la conversation.",
+        "Transcris les messages vocaux de WhatsApp, Signal, Telegram et Facebook Messenger avec Pro. Lis les transcriptions dans l’aperçu et enregistre-les dans le PDF.",
       pdfLink: "Transcription des messages vocaux",
       cta: "Ouvrir l’outil PDF",
       stepsTitle: "Comment transcrire les messages vocaux",
@@ -10187,7 +10194,7 @@ export const messages = {
       steps: {
         export: {
           title: "Exporter avec les fichiers audio",
-          text: "Importe une exportation WhatsApp avec les médias ou un ZIP Signal contenant les fichiers audio. Pour Signal, choisis la conversation.",
+          text: "Importe le ZIP de l’exportation avec ses fichiers audio. S’il contient plusieurs conversations, choisis celle qui t’intéresse.",
         },
         transcribe: {
           title: "Transcrire avec Pro",
@@ -10476,6 +10483,8 @@ export const messages = {
       aboutEyebrow: "Qui nous sommes",
       ctaTitle: "Prêt à découvrir votre conversation ?",
     },
+    facebookJsonRequired:
+      "Choisis JSON lors de l’export depuis Facebook ou Messenger, puis ouvre le fichier JSON ou ZIP.",
     telegramJsonRequired:
       "Choisis le format JSON dans Telegram Desktop et importe result.json ou le dossier d’exportation compressé.",
     toolDropzone: {
@@ -10485,8 +10494,7 @@ export const messages = {
       aiCloud: "IA CLOUD : ANONYMISÉ UNIQUEMENT",
       aiTraining: "NON UTILISÉ POUR L’ENTRAÎNEMENT",
       dropTitle: "Glissez votre export de chat WhatsApp ici",
-      dropSubtitle:
-        "Exports WhatsApp, Signal et Telegram (.txt, .jsonl, .json ou .zip)",
+      dropSubtitle: "Exports WhatsApp, Signal, Telegram et Facebook Messenger",
       selectFile: "Sélectionner le fichier",
       trySample: "Essayer avec un exemple",
       sampleFailed:
@@ -12556,9 +12564,9 @@ export const messages = {
       "Creato su questo dispositivo: la tua chat non viene mai caricata.",
     pdfStatusCharts: "Disegno dei tuoi grafici…",
     voicePage: {
-      title: "Trascrivi i messaggi vocali di WhatsApp e Signal",
+      title: "Trascrivi i messaggi vocali delle tue chat",
       description:
-        "Converti in testo i messaggi vocali di WhatsApp e Signal con Pro. Leggi le trascrizioni nell’anteprima e includile nel PDF della chat.",
+        "Trascrivi i messaggi vocali di WhatsApp, Signal, Telegram e Facebook Messenger con Pro. Leggi le trascrizioni nell’anteprima e salvale nel PDF.",
       pdfLink: "Trascrizione dei messaggi vocali",
       cta: "Apri lo strumento PDF",
       stepsTitle: "Come trascrivere i messaggi vocali",
@@ -12570,7 +12578,7 @@ export const messages = {
       steps: {
         export: {
           title: "Esporta con l’audio",
-          text: "Carica un’esportazione WhatsApp con i file multimediali o uno ZIP di Signal con l’audio. Per Signal, scegli la conversazione.",
+          text: "Carica lo ZIP dell’esportazione con i file audio. Se contiene più conversazioni, scegli quella che ti interessa.",
         },
         transcribe: {
           title: "Trascrivi con Pro",
@@ -12860,6 +12868,8 @@ export const messages = {
       aboutEyebrow: "Chi siamo",
       ctaTitle: "Pronto a vedere la tua chat?",
     },
+    facebookJsonRequired:
+      "Scegli JSON quando richiedi l’esportazione da Facebook o Messenger, poi apri il file JSON o ZIP.",
     telegramJsonRequired:
       "Scegli il formato JSON in Telegram Desktop e carica result.json o la cartella di esportazione in ZIP.",
     toolDropzone: {
@@ -12870,7 +12880,7 @@ export const messages = {
       aiTraining: "NON USATO PER L’ADDESTRAMENTO",
       dropTitle: "Trascina qui l'esportazione della tua chat WhatsApp",
       dropSubtitle:
-        "Esportazioni di WhatsApp, Signal e Telegram (.txt, .jsonl, .json o .zip)",
+        "Esportazioni di WhatsApp, Signal, Telegram e Facebook Messenger",
       selectFile: "Seleziona file di chat",
       trySample: "Prova con chat di esempio",
       sampleFailed:

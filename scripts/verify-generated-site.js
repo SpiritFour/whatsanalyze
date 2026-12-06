@@ -27,6 +27,7 @@ const expectedFiles = [
   "how-to-export-your-signal-chat/index.html",
   "signal-chat-analyzer/index.html",
   "telegram-chat-analyzer/index.html",
+  "facebook-messenger-chat-analyzer/index.html",
   "impressum/index.html",
   "tools/whatsapp-to-pdf/index.html",
   "tools/voice-message-transcription/index.html",
