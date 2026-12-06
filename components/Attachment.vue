@@ -22,7 +22,7 @@
       :title="fileName"
       @error="clearSource"
     />
-    <div v-else class="attachment-file">
+    <div v-else class="attachment-file text-white">
       <v-icon size="20" aria-hidden="true">mdi-file</v-icon>
       <span>{{ fileName }}</span>
     </div>

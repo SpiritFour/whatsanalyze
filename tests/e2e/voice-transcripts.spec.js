@@ -423,6 +423,13 @@ test.describe("voice messages as text", () => {
       await expectTranscribedPdf(page, downloadPromise);
       const transcripts = page.locator("#chat [data-chat-voice-transcript]");
       await expect(transcripts).toHaveCount(2);
+      for (const transcript of await transcripts.all()) {
+        await expect(transcript).toHaveCSS("color", "rgb(255, 255, 255)");
+        await expect(transcript).toHaveCSS(
+          "border-left-color",
+          "rgb(255, 255, 255)",
+        );
+      }
       await expect(transcripts.first()).toHaveText(
         /^Heard 1[56]\d{3} samples$/,
       );

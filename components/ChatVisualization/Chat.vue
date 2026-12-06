@@ -70,7 +70,7 @@
             />
             <p
               v-if="voiceTranscripts[file.fileName]"
-              class="voice-transcript"
+              class="voice-transcript text-white"
               data-chat-voice-transcript
             >
               {{ voiceTranscripts[file.fileName] }}
