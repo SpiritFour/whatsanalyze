@@ -69,6 +69,11 @@ the Kleinunternehmer limit and the foreign VAT thresholds. The terms mention
 transferring existing subscriptions, but the docs give no way to do it. If
 that volume matters, ask Stripe support. Otherwise let them run out.
 
+**Countries Stripe doesn't cover for tax.** These include Brazil, Colombia,
+Chile, Argentina, Peru, Ecuador, Venezuela and Pakistan. Stripe still acts as
+merchant of record there, but the tax stays with the GbR. See
+`docs/stripe-market-pricing.md`.
+
 **The iOS app.** It sells through the App Store and is out of scope.
 
 ## Manual steps in the Stripe Dashboard (Adrian)
@@ -126,6 +131,13 @@ Do these in **test mode first**, then in live mode, before 01.01.2027.
    - The webhook writes `subscriptions/<customer>`, the confirmation mail
      arrives, and "Manage Subscription" opens the Customer Portal.
    - The receipt comes from Link and says "Sold through Link".
+   - The test prices (`price_…74KJ57kF2w…`) belong to a different Stripe
+     account than the live ones (`price_…L4rDqbYflo…`). Activate Managed
+     Payments in that test account too.
+   - Without deploying anything, `functions/scripts/check-managed-payments.sh`
+     creates the same sessions in test mode through the Stripe CLI (`stripe
+     login` first). It prints whether Stripe accepts the coupon and what each
+     session would charge, including tax.
 8. **Go-live.** Set `STRIPE_MANAGED_PAYMENTS=2027-01-01T00:00:00+01:00` in
    `functions/.env.whatsanalyze-80665` and run `pnpm deploy-functions:prod`
    in December.
