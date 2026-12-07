@@ -378,11 +378,17 @@ export const analyticsTools = {
     trackEvent("tool_sample_loaded", { tool_name: toolName });
   },
 
-  analyzed(toolName: string, messageCount: number, durationMs?: number) {
+  analyzed(
+    toolName: string,
+    messageCount: number,
+    durationMs?: number,
+    messenger?: string,
+  ) {
     trackEvent("tool_analyzed", {
       tool_name: toolName,
       message_count: messageCount,
       duration_ms: durationMs ? Math.round(durationMs) : undefined,
+      messenger,
     });
   },
 
@@ -542,15 +548,21 @@ export const analyticsChat = {
     });
   },
 
+  /**
+   * `messenger`: the app the export came from (whatsapp, signal, telegram,
+   * facebook-messenger, instagram), from utils/messengers chatMessenger.
+   */
   parsedSuccess(
     messageCount: number,
     participantCount?: number,
     durationMs?: number,
+    messenger?: string,
   ) {
     trackEvent("file_parsed_success", {
       message_count: messageCount,
       participant_count: participantCount,
       duration_ms: durationMs ? Math.round(durationMs) : undefined,
+      messenger,
     });
   },
 
@@ -560,10 +572,22 @@ export const analyticsChat = {
     });
   },
 
-  chatAnalyzed(participantCount: number, isGroup: boolean) {
+  chatAnalyzed(participantCount: number, isGroup: boolean, messenger?: string) {
     trackEvent("chat_analyzed", {
       chat_type: isGroup ? "group" : "pair",
       participant_count: participantCount,
+      messenger,
+    });
+  },
+
+  /** A messenger picked in the "works with" row of an analyzer page. */
+  messengerSelected(messenger: string) {
+    trackEvent("select_messenger", {
+      messenger,
+      source_page:
+        typeof window !== "undefined"
+          ? cleanPath(window.location.pathname)
+          : undefined,
     });
   },
 

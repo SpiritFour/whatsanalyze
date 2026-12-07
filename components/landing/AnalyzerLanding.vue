@@ -58,7 +58,7 @@
         </i18n-t>
       </template>
       <template #after-title>
-        <MessengerLogos v-model="activeMessenger" />
+        <MessengerLogos v-model="pickedMessenger" />
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
         <p class="home-upload__specs">
@@ -287,6 +287,7 @@ import MessengerWord from "~/components/landing/MessengerWord.vue";
 import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import {
+  chatMessenger,
   getSupportedMessenger,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
@@ -331,6 +332,15 @@ export default {
 
     const localePath = useLocalePath();
     const { activeMessenger, landingMessenger } = useAnalyzerMessenger();
+    // The "works with" row: each pick is counted, to see whether visitors
+    // look for the other apps.
+    const pickedMessenger = computed({
+      get: () => activeMessenger.value,
+      set: (id) => {
+        if (id !== activeMessenger.value) analyticsChat.messengerSelected(id);
+        activeMessenger.value = id;
+      },
+    });
     const selectedMessenger = computed(() =>
       getSupportedMessenger(activeMessenger.value),
     );
@@ -384,6 +394,7 @@ export default {
     });
     return {
       activeMessenger,
+      pickedMessenger,
       activeMessengerIndex,
       selectedMessenger,
       showArticle,
@@ -640,6 +651,7 @@ export default {
           analyticsChat.chatAnalyzed(
             this.chat.numPersonsInChat,
             this.chat.numPersonsInChat > 2,
+            chatMessenger(chatObject),
           );
         }
         saveChatSession(chatObject);
@@ -897,6 +909,63 @@ export default {
     &:hover {
       text-decoration: underline;
     }
+  }
+}
+
+// On a phone the upload and sample buttons sat below the first screen: on a
+// 375×812 screen "Select Chat File" ended at 814px, while iOS Safari shows
+// about 640px. The room comes from the padding, the subtitle (which moves
+// under the upload box), the privacy line and the box's icon; the "works
+// with" row keeps its size.
+@media (max-width: 599px) {
+  .home-landing {
+    :deep(.landing-hero) {
+      padding-top: 1.75rem;
+    }
+
+    :deep(.landing-hero__title) {
+      font-size: 1.9rem;
+    }
+
+    // The copy's children join the hero's own column, so the subtitle can
+    // follow the upload box while it stays first in the page's text.
+    :deep(.landing-hero__inner) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    :deep(.landing-hero__copy) {
+      display: contents;
+    }
+
+    :deep(.landing-hero__visual) {
+      order: 1;
+      margin-top: 1.1rem;
+    }
+
+    :deep(.landing-hero__subtitle) {
+      order: 2;
+      margin-top: 1.25rem;
+      font-size: 1rem;
+    }
+
+    :deep(.file-handler__bubble) {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 0.6rem;
+    }
+
+    :deep(.file-handler__actions) {
+      margin-top: 1.1rem;
+    }
+  }
+
+  .home-upload__specs {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
 }
 </style>

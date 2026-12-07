@@ -114,6 +114,7 @@ import {
   type ParsedChat,
 } from "~/composables/useChatTool";
 import { mightBeMetaArchive } from "~/utils/messengers";
+import { chatMessenger } from "~/utils/messengers/supported";
 import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
@@ -189,7 +190,12 @@ async function openFiles(files: File[], method: "picker" | "drop") {
 
     if (result.value) {
       const count = result.value.getWordUsage.totalMessagesCount ?? 0;
-      analyticsChat.parsedSuccess(count);
+      analyticsChat.parsedSuccess(
+        count,
+        undefined,
+        undefined,
+        chatMessenger(parsed),
+      );
     }
 
     // Recorded with the gate off too, so switching it back on counts today.

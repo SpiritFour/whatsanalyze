@@ -108,6 +108,7 @@ import {
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import { chatMessenger } from "~/utils/messengers/supported";
 import {
   clearUpload,
   saveSelectedMedia,
@@ -267,6 +268,7 @@ export default {
         // knows this too, but it does not exist yet at this point.
         new Set(chatObject.messages?.map((message) => message.author)).size,
         chatObject.durationMs,
+        chatMessenger(chatObject),
       );
     },
 

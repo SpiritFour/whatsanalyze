@@ -1186,7 +1186,7 @@ export const messages = {
       wrappedNav: "Wrapped — Chat as a Story",
       heroEyebrow: "WhatsApp Chat Analyzer",
       heroSubtitle:
-        "Drop your chat export below and see who talks most, when you write and what you write about. Everything is read in your browser — nothing is uploaded.",
+        "Drop in your chat export and see who talks most, when you write and what you write about. Everything is read in your browser — nothing is uploaded.",
       resultsEyebrow: "Your Chat",
       resultsTitle: "Your Analysis",
       sampleResultsTitle: "Sample chat analysis",
@@ -5965,7 +5965,7 @@ export const messages = {
       wrappedNav: "Wrapped — Tu chat como historia",
       heroEyebrow: "Analizador de chats de WhatsApp",
       heroSubtitle:
-        "Sube tu chat exportado aquí abajo y descubre quién habla más, cuándo escribís y de qué. Todo se lee en tu navegador: no se sube nada.",
+        "Sube tu chat exportado y descubre quién habla más, cuándo escribís y de qué. Todo se lee en tu navegador: no se sube nada.",
       resultsEyebrow: "Tu chat",
       resultsTitle: "Tu análisis",
       sampleResultsTitle: "Análisis del chat de ejemplo",
@@ -8087,7 +8087,7 @@ export const messages = {
       wrappedNav: "Wrapped — A conversa como história",
       heroEyebrow: "Analisador de conversas do WhatsApp",
       heroSubtitle:
-        "Envie a exportação da sua conversa abaixo e veja quem fala mais, quando escrevem e sobre o quê. Tudo é lido no seu navegador — nada é enviado.",
+        "Envie a exportação da sua conversa e veja quem fala mais, quando escrevem e sobre o quê. Tudo é lido no seu navegador — nada é enviado.",
       resultsEyebrow: "A sua conversa",
       resultsTitle: "A sua análise",
       sampleResultsTitle: "Análise da conversa de exemplo",
@@ -10476,7 +10476,7 @@ export const messages = {
       wrappedNav: "Wrapped — Le chat en story",
       heroEyebrow: "Analyseur de chat WhatsApp",
       heroSubtitle:
-        "Déposez votre export de conversation ci-dessous et voyez qui écrit le plus, à quelle heure et à quel sujet. Tout est lu dans votre navigateur : rien n'est envoyé.",
+        "Déposez votre export de conversation et voyez qui écrit le plus, à quelle heure et à quel sujet. Tout est lu dans votre navigateur : rien n'est envoyé.",
       resultsEyebrow: "Votre conversation",
       resultsTitle: "Votre analyse",
       sampleResultsTitle: "Analyse de la conversation d’exemple",
@@ -12864,7 +12864,7 @@ export const messages = {
       wrappedNav: "Wrapped — La chat come storia",
       heroEyebrow: "Analizzatore di chat WhatsApp",
       heroSubtitle:
-        "Carica qui sotto l'esportazione della tua chat e scopri chi scrive di più, quando scrivete e di cosa. Tutto viene letto nel tuo browser: niente viene caricato.",
+        "Carica l'esportazione della tua chat e scopri chi scrive di più, quando scrivete e di cosa. Tutto viene letto nel tuo browser: niente viene caricato.",
       resultsEyebrow: "La tua chat",
       resultsTitle: "La tua analisi",
       sampleResultsTitle: "Analisi della chat di esempio",
