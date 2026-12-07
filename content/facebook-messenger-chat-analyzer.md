@@ -3,28 +3,30 @@ title: "Facebook Messenger Chat Analyzer"
 description: "Analyze a Facebook Messenger JSON or ZIP export in your browser. See chat activity, play voice messages, and save the conversation and transcripts as a PDF."
 ---
 
-Find out who writes most, when your Messenger chat is most active, and which words and emoji appear most often. Open a Messenger export to analyze it on your device.
+This guide covers chats from Facebook Messenger. The standard export starts in Facebook's Accounts Center. For encrypted messages that are missing from that export, use Messenger's separate secure storage download below.
 
-## Export Messenger chats from Accounts Center
+## Export Facebook Messenger chats as JSON
 
-1. Open **Accounts Center → Your information and permissions → Export your information**. Some accounts show **Download your information**.
-2. Choose your Facebook profile, export to your device, and select **Messages**. Choose the date range you want and set **Format** to **JSON**.
-3. Open the downloaded ZIP in the [analyzer](#dropzone-slot) and choose a conversation. A single conversation may be split across files such as `message_1.json` and `message_2.json`. Keep the ZIP or select all parts of that conversation to read the entire export.
+1. In Facebook, open [Accounts Center](https://accountscenter.facebook.com/info_and_permissions/) → **Your information and permissions → Export your information**. Some accounts show **Download your information**.
+2. Choose your **Facebook profile**, then **Export to device**. Select **Messages**, choose a date range and set the format to **JSON**.
+3. When the export is ready, download the ZIP. Open it in the [Facebook Messenger analyzer](#dropzone-slot) and choose a conversation. For text-only analysis, you can also select all the numbered JSON files for that chat together, such as `message_1.json` and `message_2.json`.
 
-[Meta’s Facebook export instructions](https://www.facebook.com/help/212802592074644)
+In the downloaded ZIP, look for JSON files. If you see files such as `message_1.html`, request the export again in JSON.
+
+[Facebook Help Center instructions for exporting your information](https://www.facebook.com/help/212802592074644)
 
 ## Download end-to-end encrypted Messenger chats
 
-If recent messages are missing from the Accounts Center export, try Messenger’s separate **message storage** download on a computer. In Messenger, go to **Privacy & safety → End-to-end encrypted chats → Message storage** and look for **Download message storage data**. Availability depends on your account and secure storage settings. If you have a format choice, select **JSON**. Enter any secure-storage PIN only in Messenger.
+If a conversation or recent messages are missing, use a computer to open [Messenger on Facebook](https://www.facebook.com/messages/). In Messenger, go to **Settings → Privacy & safety → End-to-end encrypted chats → Message storage** and look for the option to download your secure storage data. Availability depends on your account and secure storage settings. If prompted, enter your secure storage PIN in Messenger.
 
-Open the readable JSON or ZIP in WhatsAnalyze. Import each download separately. If the download contains HTML files such as `message_1.html`, request the JSON version.
+Open each download separately in WhatsAnalyze. It can open the readable JSON, including JSON in a ZIP. If Messenger offers a format choice, choose **JSON**.
 
-[Meta’s instructions for encrypted chats](https://www.facebook.com/help/messenger-app/677912386869109)
+[Messenger Help Center instructions for downloading encrypted chat history](https://www.facebook.com/help/messenger-app/677912386869109)
 
 ## Include and transcribe Messenger audio
 
 Upload the original ZIP with its media folders. If you rezip an extracted export, preserve the filenames and folder paths. A standalone JSON file contains attachment references and text. The audio player needs the audio files, which Messenger sometimes saves as audio-only `.mp4` files.
 
-You can play supported recordings in the analyzer. In the [chat PDF tool](/tools/whatsapp-to-pdf/), use **Voice messages as text** with Pro. The first run downloads a speech model of about 77 MB and processes audio in your browser. Completed transcripts appear below the voice notes in the HTML preview and the downloaded PDF. You can also open the conversation in [Wrapped](/wrapped/).
+You can play supported recordings in the analyzer. In the [chat PDF tool](/tools/whatsapp-to-pdf/), use **Voice messages as text** with Pro. The first run downloads a speech model of about 77 MB and processes audio in your browser. Completed transcripts appear below the voice notes in the HTML preview and the downloaded PDF. You can also open the conversation in [Wrapped](/wrapped/?messenger=facebook-messenger).
 
 [Voice transcription guide](/tools/voice-message-transcription/)

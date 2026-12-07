@@ -7,11 +7,10 @@ Descubre quién escribe más, cuándo es más activo el chat y qué palabras y e
 
 ## Exporta tus mensajes de Instagram en JSON
 
-1. En Instagram, abre **Centro de cuentas → Tu información y permisos → Exportar tu información**.
-2. Selecciona tu **perfil de Instagram**, elige exportar al dispositivo e incluye **Mensajes**. Selecciona el periodo y el formato **JSON**.
-3. Abre el ZIP en el [analizador](#dropzone-slot) y elige una conversación. Los chats largos pueden estar repartidos en varios archivos como `message_1.json`.
-
-[Instrucciones de ayuda de Instagram](https://help.instagram.com/181231772500920)
+1. En Instagram, abre tu perfil, toca **☰** y abre el **Centro de cuentas**. También puedes [abrir el Centro de cuentas de Instagram en el navegador](https://accountscenter.instagram.com/info_and_permissions/).
+2. Ve a **Tu información y permisos → Exportar tu información**. Elige tu **perfil de Instagram** y la opción de exportar al dispositivo.
+3. Selecciona **Mensajes**, el intervalo de fechas y el formato **JSON**. Descarga el ZIP cuando Instagram lo tenga listo.
+4. Abre el ZIP en el [analizador de Instagram](#dropzone-slot) y elige una conversación. Para analizar solo el texto, puedes abrir juntos todos los JSON numerados de ese chat, como `message_1.json` y `message_2.json`.
 
 ## Incluye y transcribe las notas de voz
 

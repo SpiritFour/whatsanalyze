@@ -79,12 +79,13 @@ reactions }]`. `text` is a string or an array of strings and entity
 
 ## Facebook Messenger (supported)
 
-- **Accounts Center:** export Messages as JSON. The importer groups numbered
-  shards by conversation, repairs Meta's byte-escaped Unicode, and sorts
-  messages oldest first.
-- **Secure storage:** request a separate readable download for end-to-end
-  encrypted messages in Messenger. The parser also accepts the camelCase
-  conversation format. Import uses JSON already exported by Messenger.
+- **Accounts Center in Facebook:** select the Facebook profile and export
+  Messages as JSON. The importer groups numbered files by conversation,
+  repairs Meta's byte-escaped Unicode, and sorts messages oldest first.
+- **Secure storage in Messenger:** if messages are missing from the standard
+  export, use Messenger's own settings on a computer to download encrypted
+  chat history. The importer reads JSON already exported by Messenger,
+  including the camelCase conversation format.
 - **ZIP and media:** read chat files from ZIP slices, then open the selected
   conversation and its referenced local media. Audio in MP4 containers uses
   the voice player and on-device transcription when the browser can decode it.
@@ -93,9 +94,9 @@ reactions }]`. `text` is a string or an array of strings and entity
 
 ## Instagram DMs (supported)
 
-- **Where:** Accounts Center → Your information and permissions → Export
-  your information. Select the Instagram profile, export to device, choose
-  Messages and select JSON.
+- **Where:** in Instagram, open Accounts Center → Your information and
+  permissions → Export your information. Select the Instagram profile,
+  export to device, choose Messages and select JSON.
 - **What:** numbered conversation files under
   `your_instagram_activity/messages/inbox/<thread>/`, using the same
   schema as Facebook Messenger's Accounts Center export.

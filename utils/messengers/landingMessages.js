@@ -28,7 +28,7 @@ export const messengerLandingMessages = {
         "Open result.json for text, or zip the full export folder with its media and open the ZIP.",
       ],
       meta: [
-        "In Accounts Center, open Your information and permissions → Export your information.",
+        "Open Accounts Center in {messenger}, then choose Your information and permissions → Export your information.",
         "Select your {messenger} profile, export to your device, and choose Messages. Set the date range and choose JSON.",
         "Open the downloaded ZIP and choose a conversation. Keep the ZIP and its folders to include photos and audio.",
       ],
@@ -63,7 +63,7 @@ export const messengerLandingMessages = {
         "Öffne result.json für den Text oder packe den gesamten Exportordner mit den Medien als ZIP.",
       ],
       meta: [
-        "Öffne in der Kontenübersicht Deine Informationen und Berechtigungen → Deine Informationen exportieren.",
+        "Öffne die Kontenübersicht in {messenger} und wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren.",
         "Wähle dein {messenger}-Profil, den Export auf dein Gerät und Nachrichten. Lege den Zeitraum fest und wähle JSON.",
         "Öffne die heruntergeladene ZIP und wähle einen Chat. Behalte die ZIP mit ihren Ordnern für Fotos und Audiodateien.",
       ],
@@ -98,7 +98,7 @@ export const messengerLandingMessages = {
         "Abre result.json para el texto o comprime en ZIP toda la carpeta de exportación con sus archivos multimedia.",
       ],
       meta: [
-        "En el Centro de cuentas, abre Tu información y permisos → Exportar tu información.",
+        "Abre el Centro de cuentas en {messenger} y elige Tu información y permisos → Exportar tu información.",
         "Selecciona tu perfil de {messenger}, exporta al dispositivo e incluye Mensajes. Elige el periodo y el formato JSON.",
         "Abre el ZIP descargado y elige una conversación. Conserva el ZIP con sus carpetas para incluir fotos y audio.",
       ],
@@ -133,7 +133,7 @@ export const messengerLandingMessages = {
         "Ouvrez result.json pour le texte, ou compressez en ZIP le dossier complet avec les médias.",
       ],
       meta: [
-        "Dans l’Espace Comptes, ouvrez Vos informations et autorisations → Exporter vos informations.",
+        "Ouvrez l’Espace Comptes dans {messenger}, puis Vos informations et autorisations → Exporter vos informations.",
         "Sélectionnez votre profil {messenger}, exportez sur votre appareil et choisissez Messages, les dates et le format JSON.",
         "Ouvrez le ZIP téléchargé et choisissez une conversation. Conservez le ZIP et ses dossiers pour les photos et l’audio.",
       ],
@@ -168,7 +168,7 @@ export const messengerLandingMessages = {
         "Apri result.json per il testo oppure comprimi in ZIP l’intera cartella di esportazione con i media.",
       ],
       meta: [
-        "Nel Centro gestione account, apri Le tue informazioni e autorizzazioni → Esporta le tue informazioni.",
+        "Apri il Centro gestione account in {messenger}, quindi Le tue informazioni e autorizzazioni → Esporta le tue informazioni.",
         "Seleziona il profilo {messenger}, scegli di esportare sul dispositivo e includi Messaggi. Imposta le date e scegli JSON.",
         "Apri lo ZIP scaricato e scegli una conversazione. Conserva lo ZIP e le sue cartelle per includere foto e audio.",
       ],
@@ -203,7 +203,7 @@ export const messengerLandingMessages = {
         "Abra result.json para o texto ou compacte em ZIP a pasta completa da exportação com os arquivos de mídia.",
       ],
       meta: [
-        "Na Central de Contas, abra Suas informações e permissões → Exportar suas informações.",
+        "Abra a Central de Contas no {messenger} e escolha Suas informações e permissões → Exportar suas informações.",
         "Escolha seu perfil do {messenger}, exporte para seu dispositivo e inclua Mensagens. Escolha o período e o formato JSON.",
         "Abra o ZIP baixado e escolha uma conversa. Mantenha o ZIP com suas pastas para incluir fotos e áudio.",
       ],

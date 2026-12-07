@@ -13,6 +13,8 @@ L’analizzatore mostra chi scrive di più, quando la chat è più attiva e qual
 
 Per esportare più chat, usa **Impostazioni → Avanzate → Esporta dati Telegram**. Potrai scegliere la conversazione. Tieni privato il file originale.
 
+[Istruzioni di Telegram per esportare le chat](https://telegram.org/blog/export-and-more)
+
 ## Riprodurre e trascrivere i messaggi vocali di Telegram
 
 Seleziona **Messaggi vocali** durante l’esportazione. Comprimi tutta la cartella con `result.json` e le sottocartelle dei media, come `voice_messages/`. Il JSON contiene i riferimenti. Per ascoltare i messaggi nell’analizzatore, lo ZIP deve contenere i file audio, di solito in formato `.ogg`.

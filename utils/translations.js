@@ -75,7 +75,7 @@ export const messages = {
       exampleAlt: "Pages of a PDF made from an example WhatsApp chat",
       uploadTitle: "Drop your export, get the PDF",
       uploadText:
-        "Open the .zip or .txt file WhatsApp gave you. It is read in your browser, not uploaded.",
+        "Open a chat export from WhatsApp, Signal, Telegram, Facebook Messenger or Instagram. The PDF is made in your browser.",
       guideLink: "No export yet? How to export a WhatsApp chat",
       contentsEyebrow: "What's inside",
       contentsTitle: "Your chat, the way you know it",
@@ -2482,7 +2482,7 @@ export const messages = {
       exampleAlt: "Seiten eines PDFs aus einem Beispiel-WhatsApp-Chat",
       uploadTitle: "Export hineinziehen, PDF bekommen",
       uploadText:
-        "Öffne die .zip- oder .txt-Datei, die WhatsApp erstellt hat. Sie wird in deinem Browser gelesen, nicht hochgeladen.",
+        "Öffne einen Chat-Export aus WhatsApp, Signal, Telegram, Facebook Messenger oder Instagram. Das PDF wird in deinem Browser erstellt.",
       guideLink: "Noch kein Export? So exportierst du einen WhatsApp-Chat",
       contentsEyebrow: "Was drinsteht",
       contentsTitle: "Dein Chat, wie du ihn kennst",
@@ -4877,7 +4877,7 @@ export const messages = {
         "Páginas de un PDF creado a partir de un chat de WhatsApp de ejemplo",
       uploadTitle: "Suelta tu exportación y obtén el PDF",
       uploadText:
-        "Abre el archivo .zip o .txt que te dio WhatsApp. Se lee en tu navegador, no se sube.",
+        "Abre una exportación de WhatsApp, Signal, Telegram, Facebook Messenger o Instagram. El PDF se crea en tu navegador.",
       guideLink:
         "¿Aún no tienes la exportación? Cómo exportar un chat de WhatsApp",
       contentsEyebrow: "Qué incluye",
@@ -7251,7 +7251,7 @@ export const messages = {
         "Páginas de um PDF criado a partir de uma conversa de exemplo do WhatsApp",
       uploadTitle: "Solte sua exportação e receba o PDF",
       uploadText:
-        "Abra o arquivo .zip ou .txt que o WhatsApp criou. Ele é lido no seu navegador, não é enviado.",
+        "Abra uma exportação do WhatsApp, Signal, Telegram, Facebook Messenger ou Instagram. O PDF é criado no seu navegador.",
       guideLink: "Ainda não exportou? Como exportar uma conversa do WhatsApp",
       contentsEyebrow: "O que tem dentro",
       contentsTitle: "A sua conversa, como a conhece",
@@ -9630,7 +9630,7 @@ export const messages = {
         "Pages d'un PDF créé à partir d'une discussion WhatsApp d'exemple",
       uploadTitle: "Déposez votre export, obtenez le PDF",
       uploadText:
-        "Ouvrez le fichier .zip ou .txt créé par WhatsApp. Il est lu dans votre navigateur, pas envoyé.",
+        "Ouvrez un export de WhatsApp, Signal, Telegram, Facebook Messenger ou Instagram. Le PDF est créé dans votre navigateur.",
       guideLink:
         "Pas encore d'export ? Comment exporter une discussion WhatsApp",
       contentsEyebrow: "Ce qu'il contient",
@@ -12024,7 +12024,7 @@ export const messages = {
       exampleAlt: "Pagine di un PDF creato da una chat WhatsApp di esempio",
       uploadTitle: "Trascina l'esportazione, ottieni il PDF",
       uploadText:
-        "Apri il file .zip o .txt creato da WhatsApp. Viene letto nel tuo browser, non caricato.",
+        "Apri un’esportazione da WhatsApp, Signal, Telegram, Facebook Messenger o Instagram. Il PDF viene creato nel browser.",
       guideLink:
         "Non hai ancora l'esportazione? Come esportare una chat WhatsApp",
       contentsEyebrow: "Cosa contiene",

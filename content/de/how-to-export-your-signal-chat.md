@@ -44,6 +44,8 @@ Wenn der Export mehrere Chats enthält, wähle den Chat für die Analyse aus. Di
 
 Der Originalexport wird in deinem Browser gelesen und nicht hochgeladen. Für die Rückkehr zum PDF nach einem Neuladen speichert der Browser nur den ausgewählten Chat, die zugehörigen Medien und den Fingerabdruck des Originals. Wenn du die Cloud-KI wählst, wird ein anonymisierter Auszug aus dem ausgewählten Chat gesendet.
 
+Wenn Sprachnachrichten als Text im PDF erscheinen sollen, exportiere mit Medien und packe den gesamten Exportordner als ZIP. Wähle mit Pro im Chat-PDF-Tool **Sprachnachrichten als Text**. Beim ersten Mal lädt der Browser ein Modell von etwa 77 MB und transkribiert die Aufnahmen lokal. [Anleitung zur Transkription](/de/tools/voice-message-transcription/)
+
 ## Was im Export steckt
 
 - `main.jsonl`: die exportierten Chats mit Nachrichten, Absendern und Zeitstempeln. Nicht alle Inhalte werden exportiert; abgelaufene Nachrichten fehlen beispielsweise.

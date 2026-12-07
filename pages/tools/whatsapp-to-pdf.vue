@@ -36,7 +36,8 @@
         {{ t("voicePage.pdfLink") }} →
       </NuxtLink>
       <NuxtLink :to="localePath('/facebook-messenger-chat-analyzer')">
-        {{ t("homeLanding.howToExport", { messenger: "Messenger" }) }} →
+        {{ t("homeLanding.howToExport", { messenger: "Facebook Messenger" }) }}
+        →
       </NuxtLink>
       <NuxtLink :to="localePath('/instagram-chat-analyzer')">
         {{ t("homeLanding.howToExport", { messenger: "Instagram" }) }} →

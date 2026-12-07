@@ -7,11 +7,10 @@ See who sends the most messages, when your Instagram DMs are most active, and wh
 
 ## Export your Instagram DMs as JSON
 
-1. In Instagram, open **Accounts Center → Your information and permissions → Export your information**. Some accounts show **Download your information**.
-2. Select your **Instagram profile**, choose **Export to device**, and include **Messages**. Set the date range and choose **JSON** as the format.
-3. Open the downloaded ZIP in the [analyzer](#dropzone-slot) and choose a conversation. Long chats may span `message_1.json`, `message_2.json` and other numbered parts. Open the ZIP to include all parts, or select those JSON files together for text-only analysis.
-
-[Instagram Help Center instructions for downloading your information](https://help.instagram.com/181231772500920)
+1. In Instagram, open your profile, tap **☰** and open **Accounts Center**. You can also [open Instagram Accounts Center in your browser](https://accountscenter.instagram.com/info_and_permissions/).
+2. Go to **Your information and permissions → Export your information**, then choose your **Instagram profile** and **Export to device**. Some accounts show **Download your information**.
+3. Select **Messages**, choose the date range and set the format to **JSON**. When Instagram has prepared the export, download the ZIP.
+4. Open the ZIP in the [Instagram analyzer](#dropzone-slot) and choose a conversation. For text only, you can select all the numbered JSON files for that chat together, such as `message_1.json` and `message_2.json`.
 
 ## Include and transcribe Instagram voice messages
 

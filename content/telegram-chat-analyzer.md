@@ -13,6 +13,8 @@ Telegram Chat Analyzer reads a chat exported from Telegram Desktop. It shows who
 
 For an account export, choose **Settings → Advanced → Export Telegram data**, include the chats you want, and use the same JSON format. WhatsAnalyze asks which conversation to open when the export contains several. Keep that original file private because it still contains the other conversations.
 
+[Telegram’s instructions for exporting chats](https://telegram.org/blog/export-and-more)
+
 ## Play and transcribe Telegram voice messages
 
 Play included voice notes in the analyzer chat window. Telegram Desktop commonly exports them as `.ogg` files. The JSON records where those files belong, so the ZIP needs to contain the audio itself.
@@ -23,6 +25,6 @@ To turn voice notes into text, open the [chat PDF tool](/tools/whatsapp-to-pdf/)
 
 - Compare message counts, activity over time, words, and emoji in the analyzer.
 - Open the [chat PDF tool](/tools/whatsapp-to-pdf/) to preview and save the selected conversation.
-- Use [Wrapped](/wrapped/) to look back at your year in the conversation.
+- Use [Wrapped](/wrapped/?messenger=telegram) to look back at your year in the conversation.
 
 The export feature is in Telegram Desktop. HTML exports such as `messages.html` need to be exported again as JSON. Telegram may limit exports from public groups and channels to messages you sent, which limits the statistics to those messages.

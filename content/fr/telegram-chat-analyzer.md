@@ -13,6 +13,8 @@ L’analyseur montre qui écrit le plus, quand la discussion est active et quels
 
 Tu peux exporter plusieurs discussions via **Paramètres → Avancé → Exporter les données Telegram**. Tu pourras choisir une conversation. Garde le fichier d’origine privé.
 
+[Instructions de Telegram pour exporter les discussions](https://telegram.org/blog/export-and-more)
+
 ## Écouter et transcrire les messages vocaux Telegram
 
 Sélectionne **Messages vocaux** lors de l’exportation. Compresse le dossier complet avec `result.json` et ses sous-dossiers, dont `voice_messages/`. Le JSON contient les références. Pour écouter les messages dans l’analyseur, le ZIP doit contenir les fichiers audio, généralement des `.ogg`.

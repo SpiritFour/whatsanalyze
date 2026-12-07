@@ -13,6 +13,8 @@ El analizador muestra quién escribe más, cuándo hay más actividad y qué pal
 
 Para exportar varios chats, usa **Ajustes → Avanzados → Exportar datos de Telegram**. Podrás elegir una conversación. Mantén privado el archivo original.
 
+[Instrucciones de Telegram para exportar chats](https://telegram.org/blog/export-and-more)
+
 ## Reproducir y transcribir notas de voz de Telegram
 
 Selecciona **Notas de voz** al exportar. Comprime toda la carpeta con `result.json` y las subcarpetas de archivos, como `voice_messages/`. El JSON contiene las referencias. El ZIP debe incluir los archivos de audio, habitualmente `.ogg`, para reproducirlos en el analizador.

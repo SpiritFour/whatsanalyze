@@ -119,7 +119,7 @@ const guides = computed(() => [
   },
   {
     to: localePath("/facebook-messenger-chat-analyzer"),
-    label: t("homeLanding.howToExport", { messenger: "Messenger" }),
+    label: t("homeLanding.howToExport", { messenger: "Facebook Messenger" }),
   },
   {
     to: localePath("/instagram-chat-analyzer"),

@@ -7,11 +7,10 @@ Vê quem escreve mais, quando a conversa é mais ativa e que palavras e emojis a
 
 ## Exporta as mensagens do Instagram em JSON
 
-1. No Instagram, abre **Centro de Contas → As tuas informações e permissões → Exportar as tuas informações**.
-2. Escolhe o teu **perfil do Instagram**, exporta para o dispositivo e inclui **Mensagens**. Seleciona o intervalo de datas e o formato **JSON**.
-3. Abre o ZIP no [analisador](#dropzone-slot) e escolhe uma conversa. Uma conversa longa pode estar dividida em vários ficheiros como `message_1.json`.
-
-[Instruções do Centro de Ajuda do Instagram](https://help.instagram.com/181231772500920)
+1. No Instagram, abre o teu perfil, toca em **☰** e abre o **Centro de Contas**. Também podes [abrir o Centro de Contas do Instagram no navegador](https://accountscenter.instagram.com/info_and_permissions/).
+2. Vai a **As tuas informações e permissões → Exportar as tuas informações**. Escolhe o teu **perfil do Instagram** e a opção de exportar para o dispositivo.
+3. Seleciona **Mensagens**, o intervalo de datas e o formato **JSON**. Descarrega o ZIP quando o Instagram o tiver preparado.
+4. Abre o ZIP no [analisador do Instagram](#dropzone-slot) e escolhe uma conversa. Para analisar só o texto, podes abrir em conjunto os ficheiros JSON numerados da conversa, como `message_1.json` e `message_2.json`.
 
 ## Inclui e transcreve mensagens de voz
 

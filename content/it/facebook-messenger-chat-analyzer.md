@@ -3,17 +3,25 @@ title: "Analizzatore delle chat di Facebook Messenger"
 description: "Analizza una chat di Facebook Messenger in JSON o ZIP. Esplora l’attività, ascolta i vocali e salva le trascrizioni in PDF."
 ---
 
-## Esportare le chat di Messenger in JSON
+Questa guida riguarda le chat di Facebook Messenger. L’esportazione standard si richiede dal Centro gestione account di Facebook. Per i messaggi con crittografia che mancano dall’esportazione c’è un download a parte nell’archiviazione sicura di Messenger.
 
-Nel **Centro gestione account**, apri **Le tue informazioni e autorizzazioni → Esporta le tue informazioni**. Scegli il profilo Facebook, **Messaggi**, il periodo e **JSON**. Apri lo ZIP nell’[analizzatore](#dropzone-slot) e scegli la conversazione. Mantieni tutte le parti numerate, come `message_1.json` e `message_2.json`.
+## Esportare le chat di Facebook Messenger in JSON
 
-[Meta](https://www.facebook.com/help/212802592074644)
+1. In Facebook, apri il [Centro gestione account](https://accountscenter.facebook.com/info_and_permissions/) → **Le tue informazioni e autorizzazioni → Esporta le tue informazioni**.
+2. Scegli il tuo **profilo Facebook** e l’esportazione sul dispositivo. Seleziona **Messaggi**, l’intervallo di date e il formato **JSON**.
+3. Scarica lo ZIP quando è pronto, aprilo nell’[analizzatore di Facebook Messenger](#dropzone-slot) e scegli una chat. Per analizzare solo il testo, puoi aprire insieme tutti i file JSON numerati di quella chat, come `message_1.json` e `message_2.json`.
 
-## Scaricare le chat con crittografia end-to-end
+Verifica che lo ZIP contenga file JSON. Se trovi file come `message_1.html`, richiedi di nuovo l’esportazione in formato JSON.
 
-Se mancano i messaggi recenti, apri Messenger sul computer. In **Privacy e sicurezza → Chat con crittografia end-to-end → Archiviazione dei messaggi**, cerca il download dell’archivio. Scegli JSON se è disponibile. Inserisci il PIN di archiviazione solo in Messenger. Apri ogni esportazione separatamente.
+[Assistenza Facebook per esportare le tue informazioni](https://www.facebook.com/help/212802592074644)
 
-[Meta](https://www.facebook.com/help/messenger-app/677912386869109)
+## Scaricare le chat di Messenger con crittografia end-to-end
+
+Se mancano messaggi o chat, apri [Messenger su Facebook dal computer](https://www.facebook.com/messages/). Vai a **Impostazioni → Privacy e sicurezza → Chat con crittografia end-to-end → Archiviazione dei messaggi** e cerca il download dell’archiviazione sicura. Se viene richiesto un PIN, inseriscilo in Messenger.
+
+Apri ogni download separatamente in WhatsAnalyze. Se Messenger offre la scelta del formato, seleziona **JSON**.
+
+[Assistenza Messenger per scaricare le chat con crittografia](https://www.facebook.com/help/messenger-app/677912386869109)
 
 ## Ascoltare e trascrivere i messaggi vocali
 

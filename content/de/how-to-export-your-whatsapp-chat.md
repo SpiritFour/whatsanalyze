@@ -58,6 +58,8 @@ WhatsApp selbst kann kein PDF erstellen. [Öffne deinen Export hier](#dropzone-s
 
 Beide entstehen in deinem Browser: Dein Chat wird nicht hochgeladen.
 
+Exportiere mit Medien und behalte die Original-ZIP, um Sprachnachrichten abzuspielen oder zu transkribieren. Wähle mit Pro im Chat-PDF-Tool **Sprachnachrichten als Text**. Beim ersten Mal lädt der Browser ein Sprachmodell von etwa 77 MB. Er transkribiert die Aufnahmen lokal und zeigt den Text in der Vorschau und im PDF. [Anleitung zur Transkription von Sprachnachrichten](/de/tools/voice-message-transcription/)
+
 ## Wenn etwas nicht klappt
 
 - **„Chat exportieren“ fehlt**: Aktualisiere WhatsApp. Auf dem iPhone steht es ganz unten in der Kontakt- oder Gruppeninfo, auf Android unter ⋮ › **Mehr**.

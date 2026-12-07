@@ -3,17 +3,25 @@ title: "Analizador de chats de Facebook Messenger"
 description: "Analiza un chat de Facebook Messenger desde JSON o ZIP. Consulta la actividad, escucha notas de voz y guarda las transcripciones en PDF."
 ---
 
-## Exportar chats de Messenger en JSON
+Esta guía explica cómo exportar chats de Facebook Messenger. La exportación habitual se solicita desde el Centro de cuentas de Facebook. Si faltan mensajes cifrados, Messenger ofrece una descarga aparte desde su almacenamiento seguro.
 
-En el **Centro de cuentas**, abre **Tu información y permisos → Exportar tu información**. Elige tu perfil de Facebook, **Mensajes**, el intervalo y **JSON**. Abre el ZIP en el [analizador](#dropzone-slot) y elige una conversación. Conserva todas sus partes numeradas, como `message_1.json` y `message_2.json`.
+## Exportar chats de Facebook Messenger en JSON
 
-[Meta](https://www.facebook.com/help/212802592074644)
+1. En Facebook, abre el [Centro de cuentas](https://accountscenter.facebook.com/info_and_permissions/) → **Tu información y permisos → Exportar tu información**.
+2. Elige tu **perfil de Facebook** y la opción de exportar al dispositivo. Selecciona **Mensajes**, el intervalo de fechas y el formato **JSON**.
+3. Descarga el ZIP cuando esté listo. Ábrelo en el [analizador de Facebook Messenger](#dropzone-slot) y elige una conversación. Para analizar solo el texto, puedes abrir juntos todos los JSON numerados de ese chat, como `message_1.json` y `message_2.json`.
 
-## Descargar mensajes con cifrado de extremo a extremo
+Comprueba que el ZIP tenga archivos JSON. Si contiene archivos como `message_1.html`, vuelve a solicitar la exportación en JSON.
 
-Si faltan mensajes recientes, abre Messenger en un ordenador. En **Privacidad y seguridad → Chats cifrados de extremo a extremo → Almacenamiento de mensajes**, busca la descarga del almacenamiento. Si puedes elegir formato, selecciona JSON. Introduce el PIN del almacenamiento solo en Messenger. Abre cada exportación por separado.
+[Ayuda de Facebook para exportar tu información](https://www.facebook.com/help/212802592074644)
 
-[Meta](https://www.facebook.com/help/messenger-app/677912386869109)
+## Descargar chats cifrados de extremo a extremo en Messenger
+
+Si faltan mensajes o conversaciones, abre [Messenger en Facebook desde un ordenador](https://www.facebook.com/messages/). Ve a **Configuración → Privacidad y seguridad → Chats cifrados de extremo a extremo → Almacenamiento de mensajes** y busca la opción para descargar los datos del almacenamiento seguro. Si se te pide el PIN, introdúcelo en Messenger.
+
+Abre cada descarga por separado en WhatsAnalyze. Si Messenger te permite elegir el formato, selecciona **JSON**.
+
+[Ayuda de Messenger para descargar tus chats cifrados](https://www.facebook.com/help/messenger-app/677912386869109)
 
 ## Reproducir y transcribir notas de voz
 
