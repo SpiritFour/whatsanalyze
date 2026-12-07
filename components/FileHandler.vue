@@ -1,19 +1,15 @@
 <template>
   <div
     class="file-handler"
+    :class="{
+      'is-dragging': isDragging,
+      'has-file': isSuccess && !processing && !wrongFile && !isDragging,
+    }"
     @dragover.prevent="dragOver"
     @dragleave.prevent="dragLeave"
     @drop.prevent="drop($event)"
   >
-    <label
-      for="uploadmytextfile"
-      class="file-handler__drop"
-      :class="{
-        'is-dragging': isDragging,
-        'is-loading': processing,
-        'has-file': isSuccess && !processing && !wrongFile && !isDragging,
-      }"
-    >
+    <label for="uploadmytextfile" class="file-handler__drop">
       <input
         id="uploadmytextfile"
         ref="fileInput"
@@ -24,9 +20,20 @@
       />
 
       <!-- Parsing -->
-      <div v-if="processing" class="file-handler__state">
+      <div
+        v-if="processing || sampleRequest"
+        class="file-handler__state"
+        role="status"
+      >
         <span class="file-handler__spinner"></span>
-        <span class="file-handler__title" v-html="$t('fileProcessing')"></span>
+        <span v-if="sampleRequest" class="file-handler__title">{{
+          $t("preparingAnalysis")
+        }}</span>
+        <span
+          v-else
+          class="file-handler__title"
+          v-html="$t('fileProcessing')"
+        ></span>
       </div>
 
       <!-- Dragging over the box -->
@@ -60,36 +67,46 @@
         <span class="file-handler__subtitle">
           <slot name="subtitle">{{ $t("toolDropzone.dropSubtitle") }}</slot>
         </span>
-        <span class="file-handler__button">
-          <v-icon size="18">mdi-file-upload-outline</v-icon>
-          {{ $t("toolDropzone.selectFile") }}
-        </span>
       </div>
-
-      <p
-        v-if="wrongFile"
-        class="file-handler__error"
-        v-html="$t(fileErrorKey)"
-      ></p>
-      <p v-if="notice" class="file-handler__notice" role="status">
-        {{ notice }}
-      </p>
     </label>
-    <div v-if="offerSample && !isSuccess" class="file-handler__sample">
+    <div
+      v-if="
+        !processing &&
+        !sampleRequest &&
+        !isDragging &&
+        (!isSuccess || wrongFile)
+      "
+      class="file-handler__actions"
+    >
       <button
         type="button"
-        :disabled="processing || !!sampleRequest"
-        :aria-busy="!!sampleRequest"
+        class="file-handler__button"
+        @click="$refs.fileInput?.click()"
+      >
+        <v-icon size="18">mdi-file-upload-outline</v-icon>
+        {{ $t("toolDropzone.selectFile") }}
+      </button>
+      <button
+        v-if="offerSample"
+        type="button"
+        class="file-handler__sample"
         @click="loadSample"
       >
-        {{
-          $t(sampleRequest ? "preparingAnalysis" : "homeLanding.analyzeSample")
-        }}
+        <v-icon size="18">mdi-play-circle-outline</v-icon>
+        {{ $t("toolDropzone.trySample") }}
       </button>
-      <p v-if="sampleFailed" role="alert">
-        {{ $t("toolDropzone.sampleFailed") }}
-      </p>
     </div>
+    <p v-if="sampleFailed" class="file-handler__error" role="alert">
+      {{ $t("toolDropzone.sampleFailed") }}
+    </p>
+    <p
+      v-if="wrongFile"
+      class="file-handler__error"
+      v-html="$t(fileErrorKey)"
+    ></p>
+    <p v-if="notice" class="file-handler__notice" role="status">
+      {{ notice }}
+    </p>
   </div>
 </template>
 
@@ -326,39 +343,7 @@ export default {
 // share target and the tool pages.
 .file-handler {
   width: 100%;
-}
-
-.file-handler__sample {
-  margin-top: 0.5rem;
-  text-align: center;
-  font-size: 0.9rem;
-  color: $wa-ink-invert-muted;
-
-  button {
-    min-height: 2.5rem;
-    padding: 0 0.75rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-
-    &:hover,
-    &:focus-visible {
-      color: $wa-ink-invert;
-    }
-
-    &:disabled {
-      cursor: wait;
-    }
-  }
-
-  p {
-    color: $wa-ink-invert;
-  }
-}
-
-.file-handler__drop {
   position: relative;
-  display: block;
-  cursor: pointer;
   background: $wa-surface-white;
   color: $wa-ink;
   border: 2px dashed $wa-border;
@@ -368,7 +353,8 @@ export default {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: $wa-shadow-lg;
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     border-color: $wa-accent;
   }
 
@@ -384,6 +370,11 @@ export default {
     border-color: #bbf7d0;
     background: #f0fdf4;
   }
+}
+
+.file-handler__drop {
+  display: block;
+  cursor: pointer;
 }
 
 input[type="file"] {
@@ -421,26 +412,55 @@ input[type="file"] {
   color: $wa-ink-muted;
 }
 
-.file-handler__button {
+.file-handler__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.8rem;
+}
+
+.file-handler__button,
+.file-handler__sample {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  margin-top: 1.8rem;
-  padding: 0.8em 1.8em;
   border-radius: $wa-radius-pill;
-  background: $wa-accent;
-  color: $wa-surface-white;
   font-size: 0.95rem;
   font-weight: 600;
+  cursor: pointer;
+}
+
+.file-handler__button {
+  padding: 0.8em 1.8em;
+  background: $wa-accent;
+  color: $wa-surface-white;
   box-shadow: $wa-shadow-accent;
   transition:
     background 0.2s ease,
     transform 0.2s ease;
+  &:hover,
+  &:focus-visible {
+    background: $wa-accent-light;
+    transform: translateY(-1px);
+  }
 }
 
-.file-handler__drop:hover .file-handler__button {
-  background: $wa-accent-light;
-  transform: translateY(-1px);
+.file-handler__sample {
+  padding: 0.8em 1.6em;
+  border: 1px solid $wa-border;
+  background: $wa-surface-light;
+  color: $wa-ink;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #e5e5ea;
+    border-color: rgba(29, 29, 31, 0.2);
+  }
 }
 
 .file-handler__loaded {

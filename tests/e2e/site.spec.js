@@ -36,7 +36,13 @@ test.describe("the analyzer", () => {
       times: 1,
     });
     await page.goto("/");
-    const sample = page.getByRole("button", { name: "Analyze sample chat" });
+    const card = page.locator("#dropzone-slot .file-handler");
+    const sample = card.getByRole("button", { name: "Try With Sample Chat" });
+    await expect(
+      card.getByRole("button", { name: "Select Chat File" }),
+    ).toBeVisible();
+    const fileChoosers = [];
+    page.on("filechooser", (chooser) => fileChoosers.push(chooser));
     await sample.click();
     await expect(page.getByRole("alert")).toContainText(
       "Couldn't load the sample chat",
@@ -45,6 +51,7 @@ test.describe("the analyzer", () => {
     await sample.click();
     await expectAnalysis(page);
     await expect(page.getByText("Sample chat analysis")).toBeVisible();
+    expect(fileChoosers).toHaveLength(0);
     await expect(
       page.getByRole("button", { name: "Saved on this device" }),
     ).toHaveCount(0);
@@ -204,7 +211,14 @@ test.describe("the analyzer", () => {
     page.on("request", (request) => requests.push(request));
 
     await page.goto("/");
-    await analyzeChat(page);
+    const [chooser] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      page
+        .locator("#dropzone-slot")
+        .getByRole("button", { name: "Select Chat File" })
+        .click(),
+    ]);
+    await chooser.setFiles(EXAMPLE_CHAT);
     await expect(
       page.getByText("Messages per Day", { exact: true }),
     ).toBeVisible();
