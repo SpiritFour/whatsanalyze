@@ -75,11 +75,26 @@
         {{ notice }}
       </p>
     </label>
+    <div v-if="offerSample && !isSuccess" class="file-handler__sample">
+      <button
+        type="button"
+        :disabled="processing || !!sampleRequest"
+        :aria-busy="!!sampleRequest"
+        @click="loadSample"
+      >
+        {{
+          $t(sampleRequest ? "preparingAnalysis" : "homeLanding.analyzeSample")
+        }}
+      </button>
+      <p v-if="sampleFailed" role="alert">
+        {{ $t("toolDropzone.sampleFailed") }}
+      </p>
+    </div>
   </div>
 </template>
 
 <script>
-import { analyticsChat } from "~/composables/useAnalytics";
+import { analyticsChat, analyticsTools } from "~/composables/useAnalytics";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
@@ -89,6 +104,7 @@ import {
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import {
   clearUpload,
   saveSelectedMedia,
@@ -100,6 +116,7 @@ export default {
   props: {
     // Where the upload happened, for analytics: "home", "pwa".
     source: { type: String, default: "home" },
+    offerSample: { type: Boolean, default: false },
   },
   emits: ["new_messages", "hide_explanation"],
   setup() {
@@ -112,6 +129,8 @@ export default {
       fileErrorKey: "fileWrong",
       processing: false,
       isSuccess: false,
+      sampleRequest: null,
+      sampleFailed: false,
       // A line about something other than a chat: a restored backup.
       notice: "",
     };
@@ -130,7 +149,40 @@ export default {
       this.processFileList(input.files);
     }
   },
+  beforeUnmount() {
+    this.sampleRequest?.abort();
+  },
   methods: {
+    async loadSample() {
+      const request = new AbortController();
+      this.sampleRequest = request;
+      this.sampleFailed = false;
+      analyticsTools.sampleLoaded(this.source);
+      try {
+        const response = await fetch(SAMPLE_CHAT_URL, {
+          signal: request.signal,
+        });
+        if (!response.ok) throw new Error(`sample_http_${response.status}`);
+        const chat = await parseChatFile(await response.text());
+        if (!chat.messages.length) throw new Error("sample_empty");
+        if (request.signal.aborted || !this.offerSample) return;
+
+        await clearUpload();
+        if (request.signal.aborted || !this.offerSample) return;
+        this.library.clearActive();
+        this.updateMessages({
+          ...chat,
+          sample: true,
+          sourceName: SAMPLE_CHAT_NAME,
+        });
+      } catch (error) {
+        if (request.signal.aborted) return;
+        this.sampleFailed = true;
+        analyticsTools.error(this.source, error?.message || "sample_failed");
+      } finally {
+        if (this.sampleRequest === request) this.sampleRequest = null;
+      }
+    },
     /**
      * Parsing happens in composables/useChatTool, which is also what the
      * /tools pages use — one answer to what a WhatsApp export contains,
@@ -140,6 +192,9 @@ export default {
       const files = Array.from(fileList || []);
       const wasDragged = this.isDragging;
 
+      this.sampleRequest?.abort();
+      this.sampleRequest = null;
+      this.sampleFailed = false;
       this.isDragging = false;
       this.processing = true;
       this.isSuccess = false;
@@ -202,6 +257,7 @@ export default {
       this.$emit("hide_explanation", true);
       this.processing = false;
       this.isSuccess = true;
+      if (chatObject.sample) return;
       analyticsChat.parsedSuccess(
         chatObject.messages?.length || 0,
         // Participants, counted off the parsed messages. The transformed chat
@@ -270,6 +326,33 @@ export default {
 // share target and the tool pages.
 .file-handler {
   width: 100%;
+}
+
+.file-handler__sample {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: $wa-ink-invert-muted;
+
+  button {
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover,
+    &:focus-visible {
+      color: $wa-ink-invert;
+    }
+
+    &:disabled {
+      cursor: wait;
+    }
+  }
+
+  p {
+    color: $wa-ink-invert;
+  }
 }
 
 .file-handler__drop {

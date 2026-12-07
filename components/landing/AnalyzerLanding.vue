@@ -70,6 +70,7 @@
         </ClientOnly>
 
         <FileHandler
+          :offer-sample="!isShowingChats"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
         >
@@ -120,6 +121,7 @@
         :attachments="attachments"
         :chat="chat"
         :source="source"
+        :sample="isSample"
         :is-valid-subscription="isSubscriptionValid"
         @rendered="preparing = false"
       />
@@ -486,6 +488,7 @@ export default {
         messages: sharedChat.value.messages,
         attachments: sharedChat.value.attachments || [],
         sample: sharedChat.value.sample,
+        sourceName: sharedChat.value.sourceName,
       });
       void this.library.adopt(sharedChat.value.messages);
       this.$nextTick(() => {
@@ -501,6 +504,7 @@ export default {
               attachments: savedSession.attachments || [],
               source: savedSession.source || null,
               sample: savedSession.sample,
+              sourceName: savedSession.sourceName,
             }),
           );
           void this.library.adopt(savedSession.messages);
@@ -613,10 +617,12 @@ export default {
         this.attachments = chatObject.attachments;
         this.source = chatObject.source || null;
         this.chat = new Chat(chatObject.messages);
-        analyticsChat.chatAnalyzed(
-          this.chat.numPersonsInChat,
-          this.chat.numPersonsInChat > 2,
-        );
+        if (!this.isSample) {
+          analyticsChat.chatAnalyzed(
+            this.chat.numPersonsInChat,
+            this.chat.numPersonsInChat > 2,
+          );
+        }
         saveChatSession(chatObject);
         return true;
       }
@@ -812,9 +818,9 @@ export default {
 .home-analyzer-link {
   --messenger-text: var(--messenger-brand);
   display: inline-block;
-  margin-top: 0.75rem;
+  margin-top: 0.3rem;
   color: $wa-ink-invert-muted;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   text-underline-offset: 0.2em;
 }
 </style>

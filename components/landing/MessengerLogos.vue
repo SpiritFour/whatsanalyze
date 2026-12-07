@@ -43,22 +43,22 @@ defineEmits(["update:modelValue"]);
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem 0.9rem;
-  margin-top: 1.4rem;
+  gap: 0.15rem 0.5rem;
+  margin-top: 0.65rem;
 }
 
 .messenger-logos__label {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(245, 245, 247, 0.5);
+  color: $wa-ink-invert-faint;
 }
 
 .messenger-logos__list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.125rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -67,13 +67,14 @@ defineEmits(["update:modelValue"]);
 .messenger-logos__badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.8rem 0.35rem 0.55rem;
-  border: 1px solid rgba(245, 245, 247, 0.14);
+  gap: 0.25rem;
+  min-height: 2rem;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
-  color: rgba(245, 245, 247, 0.78);
-  font-size: 0.85rem;
+  color: $wa-ink-invert-muted;
+  font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -93,16 +94,14 @@ defineEmits(["update:modelValue"]);
   }
 
   &[aria-pressed="true"] {
-    border-color: var(--brand);
-    background-color: color-mix(in srgb, var(--brand) 18%, transparent);
+    border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+    background-color: color-mix(in srgb, var(--brand) 8%, transparent);
     color: var(--brand);
-    font-weight: 700;
   }
 }
 
 .messenger-logos__logo {
-  width: 1.15rem;
-  height: 1.15rem;
-  color: var(--brand);
+  width: 0.78rem;
+  height: 0.78rem;
 }
 </style>

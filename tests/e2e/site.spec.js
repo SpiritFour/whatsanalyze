@@ -29,6 +29,35 @@ test.describe("the analyzer", () => {
     await expect(page.locator("#uploadmytextfile")).toBeAttached();
   });
 
+  test("analyzes the sample chat from the landing page and opens its AI demo", async ({
+    page,
+  }) => {
+    await page.route("**/sample/chat.txt", (route) => route.abort(), {
+      times: 1,
+    });
+    await page.goto("/");
+    const sample = page.getByRole("button", { name: "Analyze sample chat" });
+    await sample.click();
+    await expect(page.getByRole("alert")).toContainText(
+      "Couldn't load the sample chat",
+    );
+
+    await sample.click();
+    await expectAnalysis(page);
+    await expect(page.getByText("Sample chat analysis")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Saved on this device" }),
+    ).toHaveCount(0);
+
+    await page.reload();
+    await expect(page.getByText("Sample chat analysis")).toBeVisible();
+    await page.locator("#ask-ai").getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/\?ask=/);
+    await expect(
+      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+    ).toBeVisible();
+  });
+
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
     hasTouch,
     page,

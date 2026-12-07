@@ -1189,6 +1189,8 @@ export const messages = {
         "Drop your chat export below and see who talks most, when you write and what you write about. Everything is read in your browser — nothing is uploaded.",
       resultsEyebrow: "Your Chat",
       resultsTitle: "Your Analysis",
+      analyzeSample: "Analyze sample chat",
+      sampleResultsTitle: "Sample chat analysis",
       previewEyebrow: "What You Get",
       previewTitle: "Charts That Tell the Story of Your Chat",
       previewText:
@@ -3588,6 +3590,8 @@ export const messages = {
         "Wer schreibt am meisten? Wann, wann und wie oft? Speichere das Ergebnis oder sogar den ganzen Chat als PDF.",
       resultsEyebrow: "Dein Chat",
       resultsTitle: "Deine Analyse",
+      analyzeSample: "Beispiel-Chat analysieren",
+      sampleResultsTitle: "Analyse des Beispiel-Chats",
       previewEyebrow: "Das bekommst du",
       previewTitle: "Analysiere deine Chats",
       previewText:
@@ -5964,6 +5968,8 @@ export const messages = {
         "Sube tu chat exportado aquí abajo y descubre quién habla más, cuándo escribís y de qué. Todo se lee en tu navegador: no se sube nada.",
       resultsEyebrow: "Tu chat",
       resultsTitle: "Tu análisis",
+      analyzeSample: "Analizar un chat de ejemplo",
+      sampleResultsTitle: "Análisis del chat de ejemplo",
       previewEyebrow: "Esto es lo que obtienes",
       previewTitle: "Gráficos que cuentan la historia de tu chat",
       previewText:
@@ -8084,6 +8090,8 @@ export const messages = {
         "Envie a exportação da sua conversa abaixo e veja quem fala mais, quando escrevem e sobre o quê. Tudo é lido no seu navegador — nada é enviado.",
       resultsEyebrow: "A sua conversa",
       resultsTitle: "A sua análise",
+      analyzeSample: "Analisar uma conversa de exemplo",
+      sampleResultsTitle: "Análise da conversa de exemplo",
       previewEyebrow: "O que você recebe",
       previewTitle: "Gráficos que contam a história da sua conversa",
       previewText:
@@ -10471,6 +10479,8 @@ export const messages = {
         "Déposez votre export de conversation ci-dessous et voyez qui écrit le plus, à quelle heure et à quel sujet. Tout est lu dans votre navigateur : rien n'est envoyé.",
       resultsEyebrow: "Votre conversation",
       resultsTitle: "Votre analyse",
+      analyzeSample: "Analyser une conversation d’exemple",
+      sampleResultsTitle: "Analyse de la conversation d’exemple",
       previewEyebrow: "Ce que vous obtenez",
       previewTitle: "Des graphiques qui racontent votre conversation",
       previewText:
@@ -12857,6 +12867,8 @@ export const messages = {
         "Carica qui sotto l'esportazione della tua chat e scopri chi scrive di più, quando scrivete e di cosa. Tutto viene letto nel tuo browser: niente viene caricato.",
       resultsEyebrow: "La tua chat",
       resultsTitle: "La tua analisi",
+      analyzeSample: "Analizza una chat di esempio",
+      sampleResultsTitle: "Analisi della chat di esempio",
       previewEyebrow: "Cosa ottieni",
       previewTitle: "Grafici che raccontano la storia della tua chat",
       previewText:
