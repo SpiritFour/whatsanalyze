@@ -117,3 +117,40 @@ test("points numbered HTML exports to Messenger's JSON option", async () => {
     FACEBOOK_JSON_REQUIRED,
   );
 });
+
+test("recognizes a named secure-storage JSON log alongside text and JSON attachments", async () => {
+  const zip = new JSZip();
+  zip.file(
+    "Weekend chat.json",
+    JSON.stringify({
+      threadName: "Weekends",
+      participants: ["Renée", "Jo"],
+      messages: [
+        {
+          senderName: "Renée",
+          timestamp: 1764590400000,
+          media: [{ uri: "media/notes.txt" }, { uri: "media/message_1.json" }],
+        },
+      ],
+    }),
+  );
+  zip.file("media/notes.txt", "Meeting notes");
+  zip.file("media/message_1.json", "{}");
+
+  const parsed = await importZip(zip);
+  expect(parsed.messenger).toBe("facebook-messenger");
+  expect(parsed.media.map(({ name }) => name)).toEqual([
+    "media/notes.txt",
+    "media/message_1.json",
+  ]);
+});
+
+test("keeps a WhatsApp import when a document has a Messenger HTML filename", async () => {
+  const zip = new JSZip();
+  zip.file("_chat.txt", "12/1/25, 12:00 - Jo: Hello");
+  zip.file("message_1.html", "<html></html>");
+
+  const parsed = await importZip(zip);
+  expect(parsed.messenger).toBe("whatsapp");
+  expect(parsed.messages).toHaveLength(1);
+});

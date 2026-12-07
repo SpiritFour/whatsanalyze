@@ -4,6 +4,7 @@ const JSZip = require("jszip");
 const { test, expect } = require("./fixtures");
 
 const note = "chats/chat_01/voice_messages/note.ogg";
+const audio = "chats/chat_01/files/music.ogg";
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGO4o2FDFcQwatCoQaMGjRo0atCoQQNvEAC/R9AfJCCrhAAAAABJRU5ErkJggg==",
   "base64",
@@ -33,10 +34,14 @@ async function telegramZip() {
             type: "private_supergroup",
             messages: [
               message("Mia", 1764590400, { text: "Meet at noon" }),
-              message("Noah", 1764590460, { photo }),
+              message("Noah", 1764590460, { photo, text: "The route map" }),
               message("Mia", 1764590520, {
                 file: note,
                 media_type: "voice_message",
+              }),
+              message("Noah", 1764590580, {
+                file: audio,
+                media_type: "audio_file",
               }),
             ],
           },
@@ -57,10 +62,9 @@ async function telegramZip() {
   );
   zip.file(photo, png);
   zip.file(otherPhoto, "other chat attachment");
-  zip.file(
-    note,
-    fs.readFileSync(path.join(__dirname, "../fixtures/tone.opus")),
-  );
+  const tone = fs.readFileSync(path.join(__dirname, "../fixtures/tone.opus"));
+  zip.file(note, tone);
+  zip.file(audio, tone);
   return {
     name: "telegram.zip",
     mimeType: "application/zip",
@@ -120,6 +124,9 @@ test("imports only the selected Telegram chat and restores its PDF preview media
   await expect(preview).toContainText("Meet at noon");
   await expect(preview).not.toContainText("Private other chat");
   await expect(preview.locator(".cv-media img")).toHaveCount(1);
+  await expect(preview).toContainText("The route map");
+  await expect(preview).not.toContainText("photos/trail.png");
+  await expect(preview.locator(".cv-voice")).toHaveCount(1);
   await expect(preview.locator(".cv-voice-meta")).toContainText("0:01");
 
   const paths = await page.evaluate(
@@ -144,7 +151,7 @@ test("imports only the selected Telegram chat and restores its PDF preview media
         };
       }),
   );
-  expect(paths).toEqual(["chats/chat_01/photos/trail.png", note]);
+  expect(paths).toEqual(["chats/chat_01/photos/trail.png", note, audio]);
 
   await page.reload();
   await expect(preview.locator(".cv-media img")).toHaveCount(1);

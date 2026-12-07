@@ -6,6 +6,7 @@ import {
   importZip,
   importFacebookArchive,
   mightBeFacebookArchive,
+  FACEBOOK_HTML,
   FACEBOOK_JSON_REQUIRED,
   NO_CHAT_CHOSEN,
   SIGNAL_FILE,
@@ -226,7 +227,11 @@ export async function isSignalUpload(file: File): Promise<boolean> {
 
 /** Wrapped selects conversations on the page before sending them to its worker. */
 export async function isStructuredChatUpload(file: File): Promise<boolean> {
-  if (/\.jsonl?$/i.test(file.name) || TELEGRAM_HTML.test(file.name))
+  if (
+    /\.jsonl?$/i.test(file.name) ||
+    FACEBOOK_HTML.test(file.name) ||
+    TELEGRAM_HTML.test(file.name)
+  )
     return true;
   if (!isZipFile(file)) return false;
   try {
@@ -280,7 +285,7 @@ export async function parseChatFile(
   }
 
   if (!isZipFile(fileOrText)) {
-    if (/^message_\d+\.html$/i.test(fileOrText.name))
+    if (FACEBOOK_HTML.test(fileOrText.name))
       throw new Error(FACEBOOK_JSON_REQUIRED);
     const imported = await importChatText(
       await fileOrText.text(),

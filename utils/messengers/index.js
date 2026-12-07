@@ -27,7 +27,11 @@ import {
   readFacebookExport,
   parseFacebookShards,
 } from "./facebook";
-import { facebookExportFiles, importFacebookFiles } from "./facebookArchive";
+import {
+  facebookExportFiles,
+  importFacebookFiles,
+  isFacebookJsonCandidate,
+} from "./facebookArchive";
 import { messageAttachments } from "../messageAttachments";
 
 /** Thrown when someone closes the "which chat?" dialog without picking. */
@@ -37,7 +41,7 @@ export const NO_CHAT_CHOSEN = "no_chat_chosen";
 export const SIGNAL_FILE = /(?:^|\/)main\.jsonl$/i;
 export const TELEGRAM_FILE = /(?:^|\/)result\.json$/i;
 export const TELEGRAM_JSON_REQUIRED = "telegram_json_required";
-export { FACEBOOK_JSON_REQUIRED };
+export { FACEBOOK_HTML, FACEBOOK_JSON_REQUIRED };
 export const TELEGRAM_HTML = /(?:^|\/)(?:messages\d*|export_results)\.html$/i;
 /** Names a file the way WhatsApp names its chat export. */
 export const WHATSAPP_CHAT_FILE = /.*(?:chat|whatsapp).*\.txt$/i;
@@ -61,11 +65,7 @@ export function detectMessenger(text) {
   return recognizeExport(text).messenger;
 }
 
-/** Pick the export log ahead of nested media files with similar names. */
-export function pickChatFile(names) {
-  const files = names.filter(
-    (name) => !name.endsWith("/") && !name.includes("__MACOSX/"),
-  );
+function pickNamedChatFile(files) {
   const shortest = (match) =>
     files.filter(match).sort((a, b) => a.length - b.length)[0];
   const whatsapp =
@@ -77,9 +77,16 @@ export function pickChatFile(names) {
     telegram && (!whatsapp || depth(telegram) < depth(whatsapp))
       ? telegram
       : whatsapp;
+  return files.find((name) => SIGNAL_FILE.test(name)) ?? primary;
+}
+
+/** Pick the export log ahead of nested media files with similar names. */
+export function pickChatFile(names) {
+  const files = names.filter(
+    (name) => !name.endsWith("/") && !name.includes("__MACOSX/"),
+  );
   return (
-    files.find((name) => SIGNAL_FILE.test(name)) ??
-    primary ??
+    pickNamedChatFile(files) ??
     files.find((name) => TELEGRAM_HTML.test(name)) ??
     files.find((name) => name.toLowerCase().endsWith(".txt"))
   );
@@ -197,7 +204,15 @@ export async function importFacebookArchive(files, options = {}) {
     options.chooseChat ?? onlyChat,
     NO_CHAT_CHOSEN,
   );
-  if (!chat) return null;
+  if (!chat) {
+    const names = files.map((file) => file.webkitRelativePath || file.name);
+    if (
+      names.some((name) => FACEBOOK_HTML.test(name)) &&
+      !pickNamedChatFile(names)
+    )
+      throw new Error(FACEBOOK_JSON_REQUIRED);
+    return null;
+  }
   const { messages, ...details } = chat;
   return {
     ...details,
@@ -213,7 +228,7 @@ export function mightBeFacebookArchive(names) {
   return (
     facebookExportFiles(names).length > 0 ||
     names.some((name) => FACEBOOK_HTML.test(name)) ||
-    (!pickChatFile(names) && names.some((name) => /\.json$/i.test(name)))
+    (!pickNamedChatFile(names) && names.some(isFacebookJsonCandidate))
   );
 }
 

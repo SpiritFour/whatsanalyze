@@ -21,6 +21,7 @@ export function isVoiceAttachment(
 ): fileName is string {
   return (
     !!fileName &&
+    !message.startsWith(`<attached: audio ${fileName}>`) &&
     (isVoiceFile(fileName) ||
       message.startsWith(`<attached: voice ${fileName}>`))
   );

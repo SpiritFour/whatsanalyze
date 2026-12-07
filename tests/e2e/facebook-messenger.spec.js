@@ -97,6 +97,18 @@ test("the Facebook Messenger guide points HTML users to the JSON export", async 
   await expect(
     page.getByText(/select JSON when requesting your export/),
   ).toBeVisible();
+
+  await page.goto("/wrapped/");
+  await page.locator("#dropzone-file").setInputFiles({
+    name: "message_1.html",
+    mimeType: "text/html",
+    buffer: Buffer.from("<!doctype html>"),
+  });
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({ hasText: /select JSON when requesting your export/ }),
+  ).toBeVisible();
 });
 
 test("plays and transcribes MP4 voice audio from the chosen Messenger chat", async ({
@@ -126,6 +138,8 @@ test("plays and transcribes MP4 voice audio from the chosen Messenger chat", asy
   await expect(analyzer).toContainText("First message");
   await expect(analyzer).toContainText("Renée");
   await expect(analyzer).not.toContainText("Other private conversation");
+  await expect(analyzer).toContainText("See you soon");
+  await expect(analyzer).not.toContainText("photos/photo.png");
   await expect
     .poll(() =>
       analyzer

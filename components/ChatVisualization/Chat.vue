@@ -79,7 +79,14 @@
           <div
             v-if="!data.attachment || (data.message || '').includes('\n')"
             class="text-white message"
-            v-html="parseMessage(data.message)"
+            v-html="
+              parseMessage(
+                withoutAttachmentMarker(
+                  data.message,
+                  data.attachment?.fileName,
+                ),
+              )
+            "
           ></div>
 
           <div
@@ -109,7 +116,10 @@
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import { isVoiceAttachment } from "~/utils/pdf/voiceNote";
-import { messageAttachments } from "~/utils/messageAttachments";
+import {
+  messageAttachments,
+  withoutAttachmentMarker,
+} from "~/utils/messageAttachments";
 import { getDateString } from "~/utils/utils";
 import { analyticsChat } from "~/composables/useAnalytics";
 
@@ -132,6 +142,7 @@ export default {
   methods: {
     messageAttachments,
     isVoiceAttachment,
+    withoutAttachmentMarker,
     escapeHtml(text) {
       return text
         .replace(/&/g, "&amp;")

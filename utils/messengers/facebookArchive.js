@@ -1,6 +1,4 @@
 import {
-  FACEBOOK_HTML,
-  FACEBOOK_JSON_REQUIRED,
   FACEBOOK_THREAD_FILE,
   facebookMediaPath,
   facebookTitle,
@@ -14,11 +12,18 @@ const folderOf = (path) => path.slice(0, path.lastIndexOf("/") + 1);
 const shardNumber = (path) =>
   Number(/message_(\d+)\.json$/i.exec(path)?.[1] ?? 0);
 
+export function isFacebookJsonCandidate(name) {
+  return (
+    /\.json$/i.test(name) &&
+    !name.includes("__MACOSX/") &&
+    !/(?:^|\/)your_instagram_activity\//i.test(name)
+  );
+}
+
 export function facebookExportFiles(names) {
   return names.filter(
     (name) =>
-      !name.includes("__MACOSX/") &&
-      !/(?:^|\/)your_instagram_activity\//i.test(name) &&
+      isFacebookJsonCandidate(name) &&
       (FACEBOOK_THREAD_FILE.test(name) ||
         /(?:^|\/)messages\.json$/i.test(name)),
   );
@@ -57,47 +62,45 @@ function mediaForChat(files, messages, folder) {
  */
 export async function importFacebookFiles(files, chooseChat, noChatChosen) {
   const byPath = new Map(files.map((file) => [filePath(file), file]));
-  const knownLogs = facebookExportFiles([...byPath.keys()]);
-  const logs = knownLogs.length
-    ? knownLogs
-    : [...byPath.keys()].filter(
-        (path) =>
-          /\.json$/i.test(path) &&
-          !/(?:^|\/)your_instagram_activity\//i.test(path),
-      );
+  const paths = [...byPath.keys()];
+  const knownLogs = new Set(facebookExportFiles(paths));
   const chats = new Map();
-  for (const path of logs) {
-    const file = byPath.get(path);
-    const thread = readFacebookExport(await file.text());
-    if (!thread) continue;
-    const folder = folderOf(path);
-    // Some operating systems discard the folder paths when picking files.
-    // Meta's thread_path can still identify numbered parts of the same chat.
-    const threadPath = facebookMediaPath(
-      thread.thread_path ?? thread.threadPath,
-    );
-    const id = FACEBOOK_THREAD_FILE.test(path)
-      ? folder || threadPath || path
-      : path;
-    const chat = chats.get(id) ?? {
-      id,
-      title: facebookTitle(thread),
-      isGroup: thread.participants.length > 2,
-      messageCount: 0,
-      messages: [],
-      folder,
-      shards: [],
-    };
-    chat.messageCount += thread.messages.length;
-    chat.shards.push({ file, number: shardNumber(path) });
-    chats.set(id, chat);
-  }
-  if (!chats.size) {
-    if ([...byPath.keys()].some((path) => FACEBOOK_HTML.test(path))) {
-      throw new Error(FACEBOOK_JSON_REQUIRED);
+  async function readLogs(logs) {
+    for (const path of logs) {
+      const file = byPath.get(path);
+      const thread = readFacebookExport(await file.text());
+      if (!thread) continue;
+      const folder = folderOf(path);
+      // Some file pickers discard folder paths. Meta's thread_path can
+      // still identify numbered parts of the same chat.
+      const threadPath = facebookMediaPath(
+        thread.thread_path ?? thread.threadPath,
+      );
+      const id = FACEBOOK_THREAD_FILE.test(path)
+        ? folder || threadPath || path
+        : path;
+      const chat = chats.get(id) ?? {
+        id,
+        title: facebookTitle(thread),
+        isGroup: thread.participants.length > 2,
+        messageCount: 0,
+        messages: [],
+        folder,
+        shards: [],
+      };
+      chat.messageCount += thread.messages.length;
+      chat.shards.push({ file, number: shardNumber(path) });
+      chats.set(id, chat);
     }
-    return null;
   }
+  await readLogs(knownLogs);
+  if (!chats.size)
+    await readLogs(
+      paths.filter(
+        (path) => !knownLogs.has(path) && isFacebookJsonCandidate(path),
+      ),
+    );
+  if (!chats.size) return null;
   const picked = await chooseChat([...chats.values()]);
   if (!picked) throw new Error(noChatChosen);
   const shards = [];

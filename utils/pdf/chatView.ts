@@ -1,4 +1,7 @@
-import { messageAttachments } from "~/utils/messageAttachments";
+import {
+  messageAttachments,
+  withoutAttachmentMarker,
+} from "~/utils/messageAttachments";
 import { contrast, resolveStyle, textOn } from "~/utils/pdf/chatDesign";
 import { allChatFontFaceCss, chatFontFamily } from "~/utils/pdf/chatFonts";
 import { messageToHtml } from "~/utils/pdf/emoji";
@@ -161,7 +164,9 @@ export async function prepareChatMessages(
         seed: fileName,
         transcript: transcripts[fileName] || undefined,
       };
-      if (isAttachmentLine(text, fileName)) text = "";
+      text = isAttachmentLine(text, fileName)
+        ? ""
+        : withoutAttachmentMarker(text, fileName);
     } else if (showMedia && fileName) {
       try {
         const attachment = await getAttachment(fileName, attachments);
@@ -175,7 +180,9 @@ export async function prepareChatMessages(
             ),
             format: isPng ? "PNG" : "JPEG",
           };
-          if (isAttachmentLine(text, fileName)) text = "";
+          text = isAttachmentLine(text, fileName)
+            ? ""
+            : withoutAttachmentMarker(text, fileName);
         }
       } catch (error) {
         console.error("Could not read an attachment for the chat view", error);
