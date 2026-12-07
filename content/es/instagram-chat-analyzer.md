@@ -10,7 +10,10 @@ Descubre quién escribe más, cuándo es más activo el chat y qué palabras y e
 1. En Instagram, abre tu perfil, toca **☰** y abre el **Centro de cuentas**. También puedes [abrir el Centro de cuentas de Instagram en el navegador](https://accountscenter.instagram.com/info_and_permissions/).
 2. Ve a **Tu información y permisos → Exportar tu información**. Elige tu **perfil de Instagram** y la opción de exportar al dispositivo.
 3. Selecciona **Mensajes**, el intervalo de fechas y el formato **JSON**. Descarga el ZIP cuando Instagram lo tenga listo.
-4. Abre el ZIP en el [analizador de Instagram](#dropzone-slot) y elige una conversación. Para analizar solo el texto, puedes abrir juntos todos los JSON numerados de ese chat, como `message_1.json` y `message_2.json`.
+
+## [Abre tu exportación]{#open}
+
+Abre el ZIP en el [analizador de Instagram](#dropzone-slot) y elige una conversación. Para analizar solo el texto, puedes abrir juntos todos los JSON numerados de ese chat, como `message_1.json` y `message_2.json`.
 
 ## Incluye y transcribe las notas de voz
 

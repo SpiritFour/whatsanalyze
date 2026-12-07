@@ -33,6 +33,14 @@
       :subtitle="
         showArticle ? landingDescription : $t('homeLanding.heroSubtitle')
       "
+      :cta-text="
+        showArticle
+          ? $t('messengerLanding.guideLink', {
+              messenger: selectedMessenger.name,
+            })
+          : ''
+      "
+      :cta-to="exportGuideLink"
     >
       <template #title>
         <span v-if="showArticle"
@@ -134,13 +142,13 @@
       />
     </LandingSection>
 
-    <template v-else>
-      <div v-if="showArticle" id="detailed-guide">
-        <slot name="article" />
-      </div>
+    <div v-if="showArticle" id="detailed-guide" class="home-detailed-guide">
+      <slot name="article" />
+    </div>
 
+    <template v-if="!isShowingChats">
       <LandingSection
-        v-else
+        v-if="!showArticle"
         theme="light"
         :title="$t('homeLanding.previewTitle')"
         :text="$t('homeLanding.previewText')"
@@ -204,6 +212,9 @@
       </LandingSection>
 
       <LandingSection
+        v-if="
+          !showArticle || selectedMessenger.guide !== selectedMessenger.analyzer
+        "
         id="export-guide"
         theme="light"
         :eyebrow="$t('toolsHub.sectionStepsEyebrow')"
@@ -290,6 +301,7 @@ import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue"
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import {
   getSupportedMessenger,
+  messengerGuideLocation,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -378,11 +390,10 @@ export default {
       localePath(wrappedLandingLocation(selectedMessenger.value.id)),
     );
     const exportGuideLink = computed(() => {
-      const { guide, analyzer } = selectedMessenger.value;
-      if (guide !== analyzer) return localePath(guide);
-      return showArticle.value
+      const { guide, analyzer, id } = selectedMessenger.value;
+      return showArticle.value && guide === analyzer
         ? "#detailed-guide"
-        : localePath({ path: analyzer, hash: "#detailed-guide" });
+        : localePath(messengerGuideLocation(id));
     });
     return {
       activeMessenger,
@@ -904,6 +915,10 @@ export default {
   font-size: 1.05rem;
   line-height: 1.7;
   color: $wa-ink-muted;
+}
+
+.home-detailed-guide {
+  scroll-margin-top: 5rem;
 }
 
 .home-guide-link {

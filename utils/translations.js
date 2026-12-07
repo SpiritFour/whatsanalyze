@@ -4839,6 +4839,23 @@ export const messages = {
       signalTitle: "WhatsAnalyze - Cómo pasar de WhatsApp a Signal",
       signalDescription:
         "Pasa de WhatsApp a Signal, transfiere chats de grupo y crea copias de seguridad.",
+      signalGuideTitle: "Cómo exportar un chat de Signal en iPhone o Android",
+      signalGuideDescription:
+        "Exporta tus chats de Signal con o sin archivos multimedia y abre el archivo para ver estadísticas, usar la IA o crear un PDF.",
+      signalAnalyzerTitle:
+        "Analizador de chats de Signal – Estadísticas, IA y PDF – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Abre tu exportación de Signal. Consulta la actividad, las palabras y los emojis, haz una pregunta a la IA o crea un PDF.",
+    },
+    signalPages: {
+      navAnalyzer: "Analizador de chats de Signal",
+      dropTitle: "Arrastra tu exportación de Signal aquí",
+      checkedNote: "Pasos actualizados el {date}",
+      nextTitle: "Abre tu exportación y elige un chat",
+      nextText:
+        "Signal exporta todos los chats disponibles. Abre el archivo en el navegador y elige uno. Guarda el main.jsonl o el ZIP original en privado: elegir un chat no elimina los demás.",
+      ctaNote:
+        "Se lee en tu navegador · ZIP o main.jsonl · Estadísticas gratis",
     },
     exportGuidePage: {
       heroCta: "¿Ya lo exportaste? Abre tu chat",
@@ -7215,6 +7232,23 @@ export const messages = {
       signalTitle: "WhatsAnalyze - Como mudar do WhatsApp para o Signal",
       signalDescription:
         "Muda do WhatsApp para o Signal, transfere conversas de grupo e cria cópias de segurança.",
+      signalGuideTitle:
+        "Como exportar uma conversa do Signal no iPhone ou Android",
+      signalGuideDescription:
+        "Exporta as conversas do Signal com ou sem multimédia e abre o ficheiro para ver estatísticas, usar a IA ou criar um PDF.",
+      signalAnalyzerTitle:
+        "Analisador de conversas do Signal – Estatísticas, IA e PDF – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Abre a exportação do Signal. Vê a atividade, as palavras e os emojis, faz uma pergunta à IA ou cria um PDF.",
+    },
+    signalPages: {
+      navAnalyzer: "Analisador de conversas do Signal",
+      dropTitle: "Arrasta para aqui a exportação do Signal",
+      checkedNote: "Passos atualizados a {date}",
+      nextTitle: "Abre a exportação e escolhe uma conversa",
+      nextText:
+        "O Signal exporta todas as conversas disponíveis. Abre o ficheiro no navegador e escolhe uma. Mantém o main.jsonl ou o ZIP original privado: a escolha não elimina as outras conversas.",
+      ctaNote: "Lido no navegador · ZIP ou main.jsonl · Estatísticas grátis",
     },
     exportGuidePage: {
       heroCta: "Já exportou? Abra sua conversa",
@@ -9595,6 +9629,24 @@ export const messages = {
       signalTitle: "WhatsAnalyze - Comment passer de WhatsApp à Signal",
       signalDescription:
         "Passez de WhatsApp à Signal, transférez vos groupes et créez des sauvegardes.",
+      signalGuideTitle:
+        "Exporter une conversation Signal sur iPhone ou Android",
+      signalGuideDescription:
+        "Exporte tes conversations Signal avec ou sans médias, puis ouvre le fichier pour voir les statistiques, utiliser l’IA ou créer un PDF.",
+      signalAnalyzerTitle:
+        "Analyseur de conversations Signal – Statistiques, IA et PDF – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Ouvre ton export Signal. Consulte l’activité, les mots et les émojis, pose une question à l’IA ou crée un PDF.",
+    },
+    signalPages: {
+      navAnalyzer: "Analyseur de conversations Signal",
+      dropTitle: "Glisse ton export Signal ici",
+      checkedNote: "Étapes mises à jour le {date}",
+      nextTitle: "Ouvre ton export et choisis une conversation",
+      nextText:
+        "Signal exporte toutes les conversations disponibles. Ouvre le fichier dans ton navigateur et choisis une conversation. Garde le main.jsonl ou le ZIP original privé : le choix ne retire pas les autres conversations.",
+      ctaNote:
+        "Lecture dans ton navigateur · ZIP ou main.jsonl · Statistiques gratuites",
     },
     exportGuidePage: {
       heroCta: "Déjà exporté ? Ouvrez votre discussion",
@@ -11993,6 +12045,22 @@ export const messages = {
       signalTitle: "WhatsAnalyze - Come passare da WhatsApp a Signal",
       signalDescription:
         "Passa da WhatsApp a Signal, trasferisci le chat di gruppo e crea backup.",
+      signalGuideTitle: "Come esportare una chat di Signal su iPhone o Android",
+      signalGuideDescription:
+        "Esporta le chat di Signal con o senza file multimediali, poi apri il file per vedere le statistiche, usare l’IA o creare un PDF.",
+      signalAnalyzerTitle:
+        "Analizzatore di chat di Signal – Statistiche, IA e PDF – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Apri l’esportazione di Signal. Consulta attività, parole ed emoji, fai una domanda all’IA o crea un PDF.",
+    },
+    signalPages: {
+      navAnalyzer: "Analizzatore di chat di Signal",
+      dropTitle: "Trascina qui l’esportazione di Signal",
+      checkedNote: "Passaggi aggiornati il {date}",
+      nextTitle: "Apri l’esportazione e scegli una chat",
+      nextText:
+        "Signal esporta tutte le chat disponibili. Apri il file nel browser e scegli una chat. Tieni privato il main.jsonl o lo ZIP originale: la scelta non elimina le altre chat.",
+      ctaNote: "Lettura nel browser · ZIP o main.jsonl · Statistiche gratuite",
     },
     exportGuidePage: {
       heroCta: "Già esportata? Apri la tua chat",

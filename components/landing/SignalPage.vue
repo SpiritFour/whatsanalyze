@@ -20,6 +20,7 @@
         <ToolDropzone
           tool-type="export_guide"
           :drop-title="t('signalPages.dropTitle')"
+          drop-subtitle="main.jsonl / .zip"
           @analyzed="chatReady = true"
         />
       </div>
@@ -49,6 +50,7 @@
         <ToolDropzone
           tool-type="export_guide"
           :drop-title="t('signalPages.dropTitle')"
+          drop-subtitle="main.jsonl / .zip"
           @analyzed="chatReady = true"
         />
       </div>

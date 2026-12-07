@@ -9,7 +9,11 @@ Questa guida riguarda le chat di Facebook Messenger. L’esportazione standard s
 
 1. In Facebook, apri il [Centro gestione account](https://accountscenter.facebook.com/info_and_permissions/) → **Le tue informazioni e autorizzazioni → Esporta le tue informazioni**.
 2. Scegli il tuo **profilo Facebook** e l’esportazione sul dispositivo. Seleziona **Messaggi**, l’intervallo di date e il formato **JSON**.
-3. Scarica lo ZIP quando è pronto, aprilo nell’[analizzatore di Facebook Messenger](#dropzone-slot) e scegli una chat. Per analizzare solo il testo, puoi aprire insieme tutti i file JSON numerati di quella chat, come `message_1.json` e `message_2.json`.
+3. Scarica lo ZIP quando è pronto.
+
+## [Apri l’esportazione]{#open}
+
+Apri lo ZIP nell’[analizzatore di Facebook Messenger](#dropzone-slot) e scegli una chat. Per analizzare solo il testo, puoi aprire insieme tutti i file JSON numerati di quella chat, come `message_1.json` e `message_2.json`.
 
 Verifica che lo ZIP contenga file JSON. Se trovi file come `message_1.html`, richiedi di nuovo l’esportazione in formato JSON.
 

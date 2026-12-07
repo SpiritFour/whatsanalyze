@@ -9,7 +9,10 @@ El analizador muestra quién escribe más, cuándo hay más actividad y qué pal
 
 1. Abre el chat en **Telegram Desktop** y elige **⋮ → Exportar historial del chat**.
 2. Selecciona **JSON legible por máquina**. Incluye fotos y notas de voz si quieres usarlas en WhatsAnalyze.
-3. Abre **`result.json`** en el [analizador](#dropzone-slot). Para conservar los archivos multimedia, comprime la carpeta completa con sus subcarpetas y abre el ZIP.
+
+## [Abre tu exportación]{#open}
+
+Abre **`result.json`** en el [analizador](#dropzone-slot). Para conservar los archivos multimedia, comprime la carpeta completa con sus subcarpetas y abre el ZIP.
 
 Para exportar varios chats, usa **Ajustes → Avanzados → Exportar datos de Telegram**. Podrás elegir una conversación. Mantén privado el archivo original.
 

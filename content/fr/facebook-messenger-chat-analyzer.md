@@ -9,7 +9,11 @@ Ce guide concerne les discussions Facebook Messenger. L’export habituel se dem
 
 1. Dans Facebook, ouvre l’[Espace Comptes](https://accountscenter.facebook.com/info_and_permissions/) → **Vos informations et autorisations → Exporter vos informations**.
 2. Choisis ton **profil Facebook** et l’export sur ton appareil. Sélectionne **Messages**, la période et le format **JSON**.
-3. Télécharge le ZIP lorsqu’il est prêt. Ouvre-le dans [l’analyseur Facebook Messenger](#dropzone-slot) et choisis une discussion. Pour analyser le texte seul, ouvre ensemble tous les fichiers JSON numérotés de la discussion, comme `message_1.json` et `message_2.json`.
+3. Télécharge le ZIP lorsqu’il est prêt.
+
+## [Ouvre ton export]{#open}
+
+Ouvre le ZIP dans [l’analyseur Facebook Messenger](#dropzone-slot) et choisis une discussion. Pour analyser le texte seul, ouvre ensemble tous les fichiers JSON numérotés de la discussion, comme `message_1.json` et `message_2.json`.
 
 Vérifie que le ZIP contient des fichiers JSON. Si tu vois des fichiers comme `message_1.html`, demande un nouvel export au format JSON.
 

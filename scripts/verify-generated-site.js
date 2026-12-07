@@ -141,6 +141,16 @@ for (const app of SUPPORTED_MESSENGERS) {
         html.includes('id="detailed-guide"'),
         `Missing export guide on ${urlPath}`,
       );
+      if (app.guide === app.analyzer) {
+        assert(
+          html.includes('id="open"'),
+          `Missing file selection instructions on ${urlPath}`,
+        );
+        assert(
+          !html.includes('id="export-guide"'),
+          `Repeated export instructions on ${urlPath}`,
+        );
+      }
     } else {
       for (const otherApp of SUPPORTED_MESSENGERS.filter(
         ({ id }) => id !== app.id,
@@ -152,6 +162,40 @@ for (const app of SUPPORTED_MESSENGERS) {
         );
       }
     }
+  }
+}
+
+const signalPaths = ["how-to-export-your-signal-chat", "signal-chat-analyzer"];
+for (const slug of signalPaths) {
+  const alternatePaths = localeCodes.map((locale) =>
+    locale === defaultLocale ? `/${slug}/` : `/${locale}/${slug}/`,
+  );
+  const titles = new Set();
+  for (const [index, urlPath] of alternatePaths.entries()) {
+    const html = fs.readFileSync(
+      path.join(distDirectory, urlPath.slice(1), "index.html"),
+      "utf8",
+    );
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const heading = html.match(/<h1(?:\s[^>]*)?>(.*?)<\/h1>/s)?.[1];
+    assert(
+      title && heading,
+      `Missing Signal page title or heading on ${urlPath}`,
+    );
+    assert(!titles.has(title), `Duplicate Signal title on ${urlPath}`);
+    titles.add(title);
+    assert(
+      sitemapUrlSet.has(new URL(urlPath, siteBaseUrl).href),
+      `Missing Signal page in sitemap: ${urlPath}`,
+    );
+    const localTool =
+      localeCodes[index] === defaultLocale
+        ? "/tools/"
+        : `/${localeCodes[index]}/tools/`;
+    assert(
+      html.includes(`href="${localTool}voice-message-transcription/"`),
+      `Wrong transcription guide link on ${urlPath}`,
+    );
   }
 }
 

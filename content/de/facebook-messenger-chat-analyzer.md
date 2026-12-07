@@ -9,7 +9,11 @@ Diese Anleitung gilt für Chats aus Facebook Messenger. Den regulären Export st
 
 1. Öffne in Facebook die [Kontenübersicht](https://accountscenter.facebook.com/info_and_permissions/) → **Deine Informationen und Berechtigungen → Deine Informationen exportieren**.
 2. Wähle dein **Facebook-Profil** und den Export auf dein Gerät. Wähle **Nachrichten**, den Zeitraum und das Format **JSON**.
-3. Lade die fertige ZIP-Datei herunter, öffne sie im [Facebook-Messenger-Analyzer](#dropzone-slot) und wähle eine Unterhaltung. Für eine reine Textanalyse kannst du alle nummerierten JSON-Dateien dieses Chats zusammen öffnen, etwa `message_1.json` und `message_2.json`.
+3. Lade die fertige ZIP-Datei herunter.
+
+## [Öffne deinen Export]{#open}
+
+Öffne die ZIP-Datei im [Facebook-Messenger-Analyzer](#dropzone-slot) und wähle eine Unterhaltung. Für eine reine Textanalyse kannst du alle nummerierten JSON-Dateien dieses Chats zusammen öffnen, etwa `message_1.json` und `message_2.json`.
 
 Prüfe, ob die ZIP-Datei JSON-Dateien enthält. Wenn du Dateien wie `message_1.html` siehst, fordere den Export erneut im JSON-Format an.
 

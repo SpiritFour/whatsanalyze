@@ -10,7 +10,10 @@ Découvre qui écrit le plus, quand la conversation est la plus active et quels 
 1. Dans Instagram, ouvre ton profil, touche **☰** et ouvre l’**Espace Comptes**. Tu peux aussi [ouvrir l’Espace Comptes d’Instagram dans ton navigateur](https://accountscenter.instagram.com/info_and_permissions/).
 2. Va dans **Vos informations et autorisations → Exporter vos informations**. Choisis ton **profil Instagram** et l’export sur ton appareil.
 3. Sélectionne **Messages**, la période et le format **JSON**. Télécharge le ZIP lorsqu’Instagram l’a préparé.
-4. Ouvre le ZIP dans [l’analyseur Instagram](#dropzone-slot) et choisis une discussion. Pour analyser le texte seul, ouvre ensemble tous les fichiers JSON numérotés de la discussion, comme `message_1.json` et `message_2.json`.
+
+## [Ouvre ton export]{#open}
+
+Ouvre le ZIP dans [l’analyseur Instagram](#dropzone-slot) et choisis une discussion. Pour analyser le texte seul, ouvre ensemble tous les fichiers JSON numérotés de la discussion, comme `message_1.json` et `message_2.json`.
 
 ## Inclure et transcrire les messages vocaux
 

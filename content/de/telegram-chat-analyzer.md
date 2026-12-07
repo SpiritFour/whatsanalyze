@@ -9,7 +9,10 @@ Der Telegram Chat Analyzer zeigt, wer am meisten schreibt, wann ein Chat besonde
 
 1. Öffne den Chat in **Telegram Desktop** am Computer und wähle **⋮ → Chatverlauf exportieren**.
 2. Wähle **Maschinenlesbares JSON**. Aktiviere Fotos und Sprachnachrichten, wenn du sie in WhatsAnalyze verwenden möchtest.
-3. Öffne **`result.json`** im [Chat Analyzer](#dropzone-slot). Für Medien zippe den gesamten Exportordner mit seinen Unterordnern und öffne die ZIP-Datei.
+
+## [Öffne deinen Export]{#open}
+
+Öffne **`result.json`** im [Chat Analyzer](#dropzone-slot). Für Medien zippe den gesamten Exportordner mit seinen Unterordnern und öffne die ZIP-Datei.
 
 Ein Kontoexport ist unter **Einstellungen → Erweitert → Telegram-Daten exportieren** möglich. Enthält er mehrere Chats, wählst du einen aus. Behalte die ursprüngliche Datei privat.
 

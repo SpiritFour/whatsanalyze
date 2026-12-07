@@ -9,7 +9,10 @@ Telegram Chat Analyzer reads a chat exported from Telegram Desktop. It shows who
 
 1. Open the conversation in **Telegram Desktop** on your computer. Choose **⋮ → Export chat history**.
 2. Under **Format**, choose **Machine-readable JSON**. Under **Media**, select **Voice messages**. Select **Photos** too if you want them in the chat or PDF. Export the chat.
-3. Zip the entire export folder, including **`result.json`** and its original media subfolders such as **`voice_messages/`**. Open the ZIP in the [chat analyzer](#dropzone-slot). For text statistics only, you can open `result.json` by itself.
+
+## [Open your export]{#open}
+
+Zip the entire export folder, including **`result.json`** and its original media subfolders such as **`voice_messages/`**. Open the ZIP in the [chat analyzer](#dropzone-slot). For text statistics only, you can open `result.json` by itself.
 
 For an account export, choose **Settings → Advanced → Export Telegram data**, include the chats you want, and use the same JSON format. WhatsAnalyze asks which conversation to open when the export contains several. Keep that original file private because it still contains the other conversations.
 

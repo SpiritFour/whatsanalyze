@@ -10,7 +10,10 @@ Vê quem escreve mais, quando a conversa é mais ativa e que palavras e emojis a
 1. No Instagram, abre o teu perfil, toca em **☰** e abre o **Centro de Contas**. Também podes [abrir o Centro de Contas do Instagram no navegador](https://accountscenter.instagram.com/info_and_permissions/).
 2. Vai a **As tuas informações e permissões → Exportar as tuas informações**. Escolhe o teu **perfil do Instagram** e a opção de exportar para o dispositivo.
 3. Seleciona **Mensagens**, o intervalo de datas e o formato **JSON**. Descarrega o ZIP quando o Instagram o tiver preparado.
-4. Abre o ZIP no [analisador do Instagram](#dropzone-slot) e escolhe uma conversa. Para analisar só o texto, podes abrir em conjunto os ficheiros JSON numerados da conversa, como `message_1.json` e `message_2.json`.
+
+## [Abre a exportação]{#open}
+
+Abre o ZIP no [analisador do Instagram](#dropzone-slot) e escolhe uma conversa. Para analisar só o texto, podes abrir em conjunto os ficheiros JSON numerados da conversa, como `message_1.json` e `message_2.json`.
 
 ## Inclui e transcreve mensagens de voz
 

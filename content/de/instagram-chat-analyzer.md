@@ -10,7 +10,10 @@ Sieh, wer am meisten schreibt, wann eure Unterhaltung am aktivsten ist und welch
 1. Öffne in Instagram dein Profil, tippe auf **☰** und öffne die **Kontenübersicht**. Du kannst die [Instagram-Kontenübersicht auch im Browser öffnen](https://accountscenter.instagram.com/info_and_permissions/).
 2. Gehe zu **Deine Informationen und Berechtigungen → Deine Informationen exportieren**. Wähle dein **Instagram-Profil** und den Export auf dein Gerät.
 3. Wähle **Nachrichten**, den Zeitraum und das Format **JSON**. Lade die ZIP-Datei herunter, sobald der Export fertig ist.
-4. Öffne die ZIP-Datei im [Instagram-Analyzer](#dropzone-slot) und wähle einen Chat. Für eine reine Textanalyse kannst du alle nummerierten JSON-Dateien dieses Chats zusammen öffnen, etwa `message_1.json` und `message_2.json`.
+
+## [Öffne deinen Export]{#open}
+
+Öffne die ZIP-Datei im [Instagram-Analyzer](#dropzone-slot) und wähle einen Chat. Für eine reine Textanalyse kannst du alle nummerierten JSON-Dateien dieses Chats zusammen öffnen, etwa `message_1.json` und `message_2.json`.
 
 ## Sprachnachrichten einbinden und transkribieren
 
