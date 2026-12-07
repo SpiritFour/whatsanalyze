@@ -1,4 +1,4 @@
-import type { ChatSource } from "~/composables/useChatTool";
+import type { ChatSource, Messenger } from "~/composables/useChatTool";
 
 const CHAT_SESSION_KEY = "whatsanalyze_active_chat";
 
@@ -8,8 +8,9 @@ export interface PersistedChatSession {
   source?: ChatSource | null;
   /** The sample chat, which is never offered to be saved on the device. */
   sample?: boolean;
-  /** What the dropzone calls it; kept for the sample only. */
+  /** What the dropzone calls this chat. */
   sourceName?: string;
+  messenger?: Messenger;
   updatedAt: number;
 }
 
@@ -19,6 +20,7 @@ export const saveChatSession = (chatObject: {
   source?: ChatSource | null;
   sample?: boolean;
   sourceName?: string;
+  messenger?: Messenger;
 }) => {
   if (typeof window === "undefined" || !chatObject?.messages?.length) return;
   try {
@@ -34,6 +36,7 @@ export const saveChatSession = (chatObject: {
       source: chatObject.source || null,
       ...(chatObject.sample ? { sample: true } : {}),
       ...(chatObject.sourceName ? { sourceName: chatObject.sourceName } : {}),
+      ...(chatObject.messenger ? { messenger: chatObject.messenger } : {}),
       updatedAt: Date.now(),
     };
     sessionStorage.setItem(CHAT_SESSION_KEY, JSON.stringify(session));

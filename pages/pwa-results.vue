@@ -20,7 +20,14 @@
         />
       </div>
     </LandingHero>
-    <ChartsResults ref="results" :chat="chat" :attachments="attachments" />
+    <ChartsResults
+      ref="results"
+      :chat="chat"
+      :attachments="attachments"
+      :source="source"
+      :source-name="sourceName"
+      :messenger="messenger"
+    />
   </div>
 </template>
 
@@ -46,6 +53,8 @@ export default {
       // The chat as parsed, for the saved-chat line under the box.
       messages: undefined,
       source: undefined,
+      sourceName: undefined,
+      messenger: undefined,
       attachments: undefined,
     };
   },
@@ -62,6 +71,8 @@ export default {
         // Raw: proxying every message of a long chat buys nothing.
         this.messages = markRaw(chatObject.messages);
         this.source = chatObject.source || null;
+        this.sourceName = chatObject.sourceName ?? this.source?.name;
+        this.messenger = chatObject.messenger;
         this.attachments = chatObject.attachments;
         this.chat = new Chat(chatObject.messages);
       }

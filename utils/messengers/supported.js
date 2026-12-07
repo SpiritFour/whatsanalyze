@@ -63,10 +63,19 @@ export function getSupportedMessenger(id) {
   );
 }
 
-export function wrappedLandingLocation(messenger, hash) {
+export function messengerQuery(messenger) {
+  const { id } = getSupportedMessenger(messenger);
+  return id === "whatsapp" ? undefined : { messenger: id };
+}
+
+export function messengerGuideLocation(messenger) {
+  const { analyzer, guide } = getSupportedMessenger(messenger);
   return {
-    path: "/wrapped",
-    query: messenger === "whatsapp" ? undefined : { messenger },
-    hash,
+    path: guide,
+    hash: guide === analyzer ? "#detailed-guide" : undefined,
   };
+}
+
+export function wrappedLandingLocation(messenger, hash) {
+  return { path: "/wrapped", query: messengerQuery(messenger), hash };
 }

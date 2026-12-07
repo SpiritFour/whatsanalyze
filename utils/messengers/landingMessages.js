@@ -1,5 +1,6 @@
 export const messengerLandingMessages = {
   en: {
+    aiTitle: "AI {messenger} Chat Analyzer",
     upload: "Drop your {messenger} chat export here",
     pdfTitle: "Save your {messenger} chat as a PDF",
     faqTitle: "FAQs about {messenger} chats",
@@ -34,6 +35,7 @@ export const messengerLandingMessages = {
     },
   },
   de: {
+    aiTitle: "KI-Chat-Analyse für {messenger}",
     upload: "Ziehe deinen {messenger}-Chat-Export hierher",
     pdfTitle: "Speichere deinen {messenger}-Chat als PDF",
     faqTitle: "FAQs zu {messenger}-Chats",
@@ -68,6 +70,7 @@ export const messengerLandingMessages = {
     },
   },
   es: {
+    aiTitle: "Analizador de chats de {messenger} con IA",
     upload: "Arrastra aquí tu exportación de {messenger}",
     pdfTitle: "Guarda tu chat de {messenger} en PDF",
     faqTitle: "Preguntas frecuentes sobre los chats de {messenger}",
@@ -102,6 +105,7 @@ export const messengerLandingMessages = {
     },
   },
   fr: {
+    aiTitle: "Analyse de conversations {messenger} avec l’IA",
     upload: "Déposez ici votre export de chat {messenger}",
     pdfTitle: "Enregistrez votre chat {messenger} en PDF",
     faqTitle: "FAQ sur les chats {messenger}",
@@ -136,6 +140,7 @@ export const messengerLandingMessages = {
     },
   },
   it: {
+    aiTitle: "Analisi delle chat di {messenger} con IA",
     upload: "Trascina qui l’esportazione della tua chat {messenger}",
     pdfTitle: "Salva la chat di {messenger} come PDF",
     faqTitle: "Domande frequenti sulle chat di {messenger}",
@@ -170,6 +175,7 @@ export const messengerLandingMessages = {
     },
   },
   pt: {
+    aiTitle: "Analisador de conversas do {messenger} com IA",
     upload: "Arraste a exportação da sua conversa do {messenger} para cá",
     pdfTitle: "Salve sua conversa do {messenger} em PDF",
     faqTitle: "Perguntas frequentes sobre conversas do {messenger}",

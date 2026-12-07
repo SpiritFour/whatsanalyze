@@ -78,13 +78,10 @@ import {
   type ChatInactivityAnalysis,
 } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
-import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
+import { messengerQuery } from "~/utils/messengers/supported";
+import type { SharedChatState } from "~/composables/useChatTool";
 
-const props = defineProps<{
-  messages: unknown[];
-  attachments?: unknown[];
-  sample?: boolean;
-}>();
+const props = defineProps<{ chatData: SharedChatState }>();
 
 type LensId = "texting_first" | "losing_interest";
 
@@ -122,7 +119,7 @@ function toggle(id: LensId) {
     return;
   }
   analysis.value ??= analyzeInactivity(
-    props.messages,
+    props.chatData.messages,
   ) as ChatInactivityAnalysis | null;
   open.value = id;
   analyticsTools.ctaClick(`lens_${id}`, "other");
@@ -158,17 +155,17 @@ const people = computed<TextingFirstPerson[]>(() =>
 const aiPath = computed(() =>
   localePath({
     path: "/tools/ai-chat-analyzer",
-    query: { ask: current.value.ask, source: "results" },
+    query: {
+      ask: current.value.ask,
+      source: "results",
+      ...messengerQuery(props.chatData.messenger),
+    },
   }),
 );
 
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {
-  sharedChat.value = {
-    messages: props.messages,
-    attachments: props.attachments ?? [],
-    ...(props.sample && { sample: true, sourceName: SAMPLE_CHAT_NAME }),
-  } as typeof sharedChat.value;
+  sharedChat.value = props.chatData;
   analyticsTools.ctaClick(`lens_${current.value.id}`, "ai");
 }
 </script>

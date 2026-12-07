@@ -170,7 +170,7 @@ export default {
           }),
     );
 
-    const { chatReady, nextSteps } = useNextStepCards();
+    const { chatReady, nextSteps } = useNextStepCards("signal");
     const breadcrumbs = computed(() => [
       { label: "WhatsAnalyze", to: localePath("/") },
       { label: title.value },

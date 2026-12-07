@@ -126,6 +126,8 @@
         :attachments="attachments"
         :chat="chat"
         :source="source"
+        :source-name="sourceName"
+        :messenger="chatMessenger"
         :sample="isSample"
         :is-valid-subscription="isSubscriptionValid"
         @rendered="preparing = false"
@@ -411,6 +413,8 @@ export default {
       isSample: false,
       attachments: undefined,
       source: undefined,
+      sourceName: undefined,
+      chatMessenger: undefined,
       loading: false,
       // A chat is on its way to the results, which are not on screen yet.
       preparing: false,
@@ -484,16 +488,21 @@ export default {
     // that isn't saved, e.g. where the browser refuses storage).
     const sharedChat = this.sharedChat;
     if (sharedChat?.messages?.length) {
-      await this.showChat({
-        messages: sharedChat.messages,
-        attachments: sharedChat.attachments || [],
-        sample: sharedChat.sample,
-        sourceName: sharedChat.sourceName,
-      });
+      const needsMedia =
+        sharedChat.attachments?.length &&
+        !sharedChat.attachments.some(
+          (attachment) => attachment.zipEntry || attachment.decompressedData,
+        );
+      await this.showChat(
+        needsMedia && !sharedChat.sample
+          ? await this.withKeptMedia(sharedChat)
+          : sharedChat,
+        { scroll: this.$route.hash === "#results" },
+      );
       if (!sharedChat.sample) void this.library.adopt(sharedChat.messages);
-      this.$nextTick(() => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      });
+      if (!this.$route.hash) {
+        this.$nextTick(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      }
     } else if (!(await this.restoreSaved())) {
       const savedSession = loadChatSession();
       if (savedSession && savedSession.messages?.length > 0) {
@@ -505,6 +514,7 @@ export default {
               source: savedSession.source || null,
               sample: savedSession.sample,
               sourceName: savedSession.sourceName,
+              messenger: savedSession.messenger,
             }),
           );
           if (!savedSession.sample)
@@ -541,6 +551,8 @@ export default {
       this.messages = undefined;
       this.attachments = undefined;
       this.source = undefined;
+      this.sourceName = undefined;
+      this.chatMessenger = undefined;
 
       await this.$nextTick();
       this.$refs.upload?.focus({ preventScroll: true });
@@ -559,7 +571,14 @@ export default {
           restored.messages,
           restored.source,
         );
-        return attachments ? { ...restored, attachments } : restored;
+        return attachments
+          ? {
+              ...restored,
+              attachments,
+              messenger:
+                restored.messenger ?? kept.selection.messenger ?? "signal",
+            }
+          : restored;
       }
       const file = kept?.file;
       if (!file) return restored;
@@ -635,6 +654,8 @@ export default {
         this.isSample = !!chatObject.sample;
         this.attachments = chatObject.attachments;
         this.source = chatObject.source || null;
+        this.sourceName = chatObject.sourceName ?? this.source?.name;
+        this.chatMessenger = chatObject.messenger ?? this.activeMessenger;
         this.chat = new Chat(chatObject.messages);
         if (!this.isSample) {
           analyticsChat.chatAnalyzed(

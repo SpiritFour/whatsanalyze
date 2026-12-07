@@ -53,7 +53,9 @@
         <h3 class="dropzone-title">
           {{ dropTitle || t("toolDropzone.dropTitle") }}
         </h3>
-        <p class="dropzone-subtitle">{{ t("toolDropzone.dropSubtitle") }}</p>
+        <p class="dropzone-subtitle">
+          {{ dropSubtitle || t("toolDropzone.dropSubtitle") }}
+        </p>
 
         <div class="action-buttons" @click.stop>
           <button type="button" class="btn-primary" @click="triggerFileDialog">
@@ -186,11 +188,13 @@ interface Props {
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
   dropTitle?: string;
+  dropSubtitle?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   dropTitle: "",
+  dropSubtitle: "",
 });
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
@@ -206,6 +210,7 @@ const emit = defineEmits<{
       messages: ChatMessage[];
       attachments: ChatAttachment[];
       source?: ChatSource;
+      messenger?: ParsedChat["messenger"];
       /** The sample chat, whose AI readings were made in advance. */
       sample?: boolean;
     },
@@ -422,6 +427,7 @@ function showChat(
     messages,
     attachments,
     source,
+    messenger,
     ...(sample ? { sample } : {}),
   });
 }
@@ -530,6 +536,7 @@ async function openSaved(id: string) {
         attachments: opened.attachments,
         durationMs: 0,
         source: opened.source ?? undefined,
+        messenger: opened.messenger,
       },
       opened.sourceName ?? opened.chat.title ?? "WhatsApp Chat",
     );
