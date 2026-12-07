@@ -107,6 +107,10 @@ reactions }]`. `text` is a string or an array of strings and entity
 
 ## LINE
 
+- **Audience:** widely used in Japan, Taiwan and Thailand for chats with
+  friends and family, work groups and following businesses.
+- **Localization priorities:** Japanese, Traditional Chinese for Taiwan and
+  Thai.
 - **Where:** in a chat, ≡ → Settings → Export chat history. One chat, text
   only, `.txt`.
 - **What:** a header (`[LINE] Chat history with Emma`, `Saved on:
@@ -114,19 +118,20 @@ reactions }]`. `text` is a string or an array of strings and entity
   `HH:MM<TAB>Name<TAB>Text`. Media lines read `[Photo]`, `[Sticker]`,
   `[Video]`. The header, date format and those words follow the phone's
   language.
-- **Effort:** small to medium. Big in Japan, Taiwan and Thailand, which the
-  site doesn't speak yet. Needs fixtures from each language's export before
-  writing the patterns.
+- **Effort:** small to medium. Collect export fixtures in each priority
+  language before writing the parser.
 
 ## KakaoTalk
 
+- **Audience:** used mainly in South Korea and by Korean communities abroad
+  for everyday chats with friends, family and coworkers.
+- **Localization priority:** Korean.
 - **Where:** chat room settings → Export messages. Text only (`.txt`, by
   email or saved), or with media as a zip.
 - **What:** like LINE, a header and timestamped lines, but the layout differs
   between Android, iOS, Windows and macOS and between Korean and English.
   The `kakaotalk-msg-preprocessor` project documents four variants.
-- **Effort:** medium, mostly in collecting the variants. Only worth it with a
-  Korean version of the site.
+- **Effort:** medium, mostly in collecting the export variants.
 
 ## Threema
 
@@ -162,4 +167,4 @@ reactions }]`. `text` is a string or an array of strings and entity
 1. **Signal**: done.
 2. **Telegram**: done.
 3. **Facebook Messenger** and **Instagram**: done.
-4. **LINE** and **KakaoTalk**: when the site gets those languages.
+4. **LINE** and **KakaoTalk** as the site adds their priority languages.
