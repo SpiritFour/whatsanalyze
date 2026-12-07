@@ -85,7 +85,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
 import { rememberLocalAiFailure } from "~/utils/library/device";
@@ -195,12 +195,19 @@ interface Turn {
 }
 const turns = ref<Turn[]>([]);
 
+let unmounted = false;
+onBeforeUnmount(() => {
+  unmounted = true;
+});
+
 // A saved chat keeps the conversation that goes with each reading, so it is
 // still here after a reload or on the next visit.
 const library = useLibrary();
 onMounted(async () => {
   const kept = await library.coachTurns(props.chat, props.summary);
-  if (kept?.length && !turns.value.length) turns.value = kept as Turn[];
+  if (!unmounted && kept?.length && !turns.value.length) {
+    turns.value = kept as Turn[];
+  }
 });
 const keepTurns = () =>
   void library.keepCoachTurns(props.chat, props.summary, turns.value);
@@ -330,27 +337,23 @@ async function send() {
     keepTurns();
     draft.value = "";
   } catch (err: any) {
+    const message = String(err?.message ?? "unknown");
+    // The page went mid-reply and stopped the model: abandoned, not failed.
+    if (unmounted || message === "stopped") return;
     const known = [
       "not_subscribed",
       "daily_limit",
       "coach_free_used",
       "preview_cap",
     ];
-    const code = callableErrorCode(err?.message);
+    const code = callableErrorCode(message);
     errorKey.value = known.includes(code) ? code : props.mode;
     if (code === "coach_free_used") freeLeft.value = 0;
-    analyticsTools.error(
-      "ai",
-      `coach_${props.mode}:${err?.message ?? "unknown"}`,
-    );
+    analyticsTools.error("ai", `coach_${props.mode}:${message}`);
     if (props.mode === "local") {
-      reportLocalFailure(
-        String(err?.message ?? "unknown"),
-        props.localModel?.id,
-        "coach",
-      );
+      reportLocalFailure(message, props.localModel?.id, "coach");
       rememberLocalAiFailure({
-        reason: localErrorKey(String(err?.message ?? "")),
+        reason: localErrorKey(message),
         model: props.localModel?.id,
         phase: "coach",
       });
