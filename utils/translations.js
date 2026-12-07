@@ -865,6 +865,17 @@ export const messages = {
     about: "About us",
     impressumLanguageNote:
       "The imprint and the privacy policy below are the legally binding German originals, as German law requires. The terms of service are in English.",
+    // The analytics banner (components/ConsentBanner.vue) and its footer link.
+    consent: {
+      title: "Analytics cookies",
+      text: "May we use Google Analytics to see how the site is used? It sets cookies and sends usage data to Google, also in the USA. Never what’s in your chats. Change it anytime under “Cookie settings” in the footer.",
+      policyLink: "Privacy policy",
+      accept: "Accept",
+      reject: "Reject",
+      settings: "Cookie settings",
+      currentGranted: "Currently: accepted.",
+      currentDenied: "Currently: rejected.",
+    },
     aboutPoints:
       "We are a group of <b>university friends</b>. We recently all left WhatsApp and wanted to analyze how our chats had evolved over the years. <br /> <br /> As <b>Computer Science students</b> we are paranoid and think we can do everything better, so we naturally wanted to build a solution ourselves, where <b>no personal data</b> is shared or made public.",
     exampleGraphSubtitle1:
@@ -3286,6 +3297,16 @@ export const messages = {
     about: "Über die Macher",
     impressumLanguageNote:
       "Impressum und Datenschutzerklärung sind die rechtlich verbindlichen deutschen Originale. Die Nutzungsbedingungen sind auf Englisch.",
+    consent: {
+      title: "Analyse-Cookies",
+      text: "Dürfen wir mit Google Analytics messen, wie die Seite genutzt wird? Das setzt Cookies und überträgt Nutzungsdaten an Google, auch in die USA. Nie Inhalte deiner Chats. Jederzeit änderbar unter „Datenschutz-Einstellungen“ ganz unten.",
+      policyLink: "Datenschutzerklärung",
+      accept: "Akzeptieren",
+      reject: "Ablehnen",
+      settings: "Datenschutz-Einstellungen",
+      currentGranted: "Aktuell: akzeptiert.",
+      currentDenied: "Aktuell: abgelehnt.",
+    },
     aboutPoints:
       "Wir sind eine Gruppe von <b>Universitätsfreunden</b>. Da wir vor kurzem alle WhatsApp verlassen haben, wollten wir analysieren, wie sich unsere Chats über die Jahre entwickelt haben. <br /> <br />Da <b>Informatikstudenten</b> paranoid sind und denken, dass sie alles besser können, wollten wir natürlich selbst eine Lösung bauen, bei der <b>keine persönlichen Daten</b> geteilt oder öffentlich gemacht werden.",
     exampleGraphSubtitle1:
@@ -5675,6 +5696,16 @@ export const messages = {
     about: "Sobre nosotras",
     impressumLanguageNote:
       "El aviso legal y la política de privacidad que siguen son los originales alemanes jurídicamente vinculantes, tal y como exige la ley alemana. Las condiciones de uso están en inglés.",
+    consent: {
+      title: "Cookies de análisis",
+      text: "¿Podemos usar Google Analytics para ver cómo se usa la web? Instala cookies y envía datos de uso a Google, también en EE. UU. Nunca el contenido de tus chats. Puedes cambiarlo en «Configuración de cookies», al pie de la página.",
+      policyLink: "Política de privacidad",
+      accept: "Aceptar",
+      reject: "Rechazar",
+      settings: "Configuración de cookies",
+      currentGranted: "Ahora: aceptadas.",
+      currentDenied: "Ahora: rechazadas.",
+    },
     aboutPoints:
       "Somos un grupo de <b>amigos de la universidad</b>. Como hace poco todos dejamos WhatsApp y queríamos analizar cómo evolucionaron los chats a lo largo de los años. <br /> <br /> Como <b>estudiantes de Informática</b> son paranoicos y piensan que pueden hacer todo mejor, naturalmente queríamos construir una solución nosotros mismos, donde <b>ningún dato personal</b> se comparta o se haga público.",
     pdfCustomizeTitle: "¿Quieres otro estilo?",
@@ -7787,6 +7818,16 @@ export const messages = {
     about: "Sobre nós",
     impressumLanguageNote:
       "O aviso legal e a política de privacidade abaixo são os originais alemães juridicamente vinculativos, conforme exige a lei alemã. Os termos de utilização estão em inglês.",
+    consent: {
+      title: "Cookies de análise",
+      text: "Podemos usar o Google Analytics para ver como o site é usado? Define cookies e envia dados de utilização à Google, também nos EUA. Nunca o conteúdo das conversas. Pode mudar isto em «Definições de cookies», no rodapé.",
+      policyLink: "Política de privacidade",
+      accept: "Aceitar",
+      reject: "Rejeitar",
+      settings: "Definições de cookies",
+      currentGranted: "Atualmente: aceites.",
+      currentDenied: "Atualmente: rejeitados.",
+    },
     aboutPoints:
       "Somos um grupo de <b>amigos da universidade</b>. Como recentemente todos deixamos o WhatsApp e queríamos analisar como nossos chats evoluíram ao longo dos anos. <br /> <br /> Como <b>estudantes de Ciência da Computação</b> somos paranóicos e achamos que podemos fazer tudo melhor, naturalmente queríamos construir uma solução própria, onde <b>nenhum dado pessoal</b> é compartilhado ou tornado público.",
     exampleGraphSubtitle1:
@@ -10177,6 +10218,16 @@ export const messages = {
     about: "A propos",
     impressumLanguageNote:
       "Les mentions légales et la politique de confidentialité ci-dessous sont les originaux allemands juridiquement contraignants, comme l'exige la loi allemande. Les conditions d'utilisation sont en anglais.",
+    consent: {
+      title: "Cookies de mesure d'audience",
+      text: "Pouvons-nous mesurer l'audience avec Google Analytics ? Il dépose des cookies et envoie des données d'utilisation à Google, aussi aux États-Unis. Jamais le contenu de vos discussions. Modifiable via « Paramètres des cookies », en bas de page.",
+      policyLink: "Politique de confidentialité",
+      accept: "Accepter",
+      reject: "Refuser",
+      settings: "Paramètres des cookies",
+      currentGranted: "Actuellement : acceptés.",
+      currentDenied: "Actuellement : refusés.",
+    },
     aboutPoints:
       "Nous sommes un groupe <b>d'amis d'université</b>. Nous avons récemment quitté WhatsApp et nous voulions analyser l'évolution de nos chats au fil des ans. <br /> <br /> Comme <b>les étudiants en informatique</b> sont paranoïaques et pensent qu'ils peuvent tout faire mieux, nous avons naturellement voulu construire une solution nous-mêmes, où <b>aucune donnée personnelle</b> n'est partagée ou rendue publique.",
     exampleGraphSubtitle1:
@@ -12563,6 +12614,16 @@ export const messages = {
     about: "Chi siamo",
     impressumLanguageNote:
       "L'informativa legale e la privacy policy qui sotto sono gli originali tedeschi giuridicamente vincolanti, come richiesto dalla legge tedesca. I termini di servizio sono in inglese.",
+    consent: {
+      title: "Cookie di analisi",
+      text: "Possiamo usare Google Analytics per capire come viene usato il sito? Imposta cookie e invia dati di utilizzo a Google, anche negli USA. Mai il contenuto delle tue chat. Puoi cambiare idea da «Impostazioni cookie», in fondo alla pagina.",
+      policyLink: "Informativa sulla privacy",
+      accept: "Accetta",
+      reject: "Rifiuta",
+      settings: "Impostazioni cookie",
+      currentGranted: "Attualmente: accettati.",
+      currentDenied: "Attualmente: rifiutati.",
+    },
     aboutPoints:
       "Siamo un gruppo di <b>amici universitari</b>. Di recente abbiamo tutti abbandonato WhatsApp e volevamo analizzare come si sono evolute le nostre chat nel corso degli anni. <br /> <br /> Essendo <b>studenti di Informatica</b> paranoici che pensano di poter fare tutto meglio, naturalmente abbiamo voluto costruire una soluzione noi stessi, dove <b>nessun dato personale</b> viene condiviso o reso pubblico.",
     exampleGraphSubtitle1:

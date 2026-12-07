@@ -26,8 +26,9 @@ export interface PurchaseEvent {
   item: { id: string; name: string };
   /**
    * The browser's GA identifiers, carried through Stripe metadata from the
-   * moment checkout started. Without them GA4 has no one to attribute the sale
-   * to and books it as a brand new direct user.
+   * moment checkout started. The browser only sends them once the visitor
+   * agreed to analytics (composables/useAnalytics.ts, getAnalyticsIds), so
+   * no client id means no consent, or GA blocked: the sale is not reported.
    */
   clientId?: string;
   sessionId?: string;
@@ -36,22 +37,24 @@ export interface PurchaseEvent {
 }
 
 /**
- * A stand-in for a buyer we cannot identify — no GA cookie, or a checkout
- * started before this was wired up. GA4 rejects an event without a client_id,
- * so the alternative to a synthetic one is losing the sale entirely. The
- * revenue is then right and the attribution is not: the purchase shows up as
- * its own direct user with no campaign behind it.
- */
-const syntheticClientId = () =>
-  `${Math.floor(Math.random() * 1e10)}.${Math.floor(Date.now() / 1000)}`;
-
-/**
  * Report a paid Stripe event to GA4 over the Measurement Protocol. This runs
  * where the money is confirmed rather than in the browser, so it also catches
- * the buyers an ad blocker hides, the ones who close the tab on the way back
- * from Stripe, and subscription renewals, which no browser ever witnesses.
+ * the buyers who close the tab on the way back from Stripe, and subscription
+ * renewals, which no browser ever witnesses.
+ *
+ * Only for a buyer who agreed to analytics, which is what a client id stands
+ * for. There used to be a made-up client id for everyone else, which sent the
+ * sales of people who had said no to Google all the same. Their revenue is in
+ * Stripe; GA4's revenue is now the consenting part of it.
  */
 export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
+  if (!event.clientId) {
+    logger.info("Purchase not reported to GA: no analytics consent", {
+      transactionId: event.transactionId,
+    });
+    return;
+  }
+
   const apiSecret = gaApiSecret.value();
   const measurementId = gaMeasurementId.value().trim();
 
@@ -94,7 +97,7 @@ export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
       {
         method: "POST",
         body: JSON.stringify({
-          client_id: event.clientId || syntheticClientId(),
+          client_id: event.clientId,
           events: [{ name: "purchase", params }],
         }),
       },
@@ -115,7 +118,6 @@ export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
       transactionId: event.transactionId,
       value,
       currency,
-      attributed: Boolean(event.clientId),
     });
   } catch (err) {
     // Analytics must never take down the webhook: Stripe would retry the

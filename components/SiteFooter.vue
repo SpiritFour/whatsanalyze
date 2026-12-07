@@ -60,6 +60,16 @@
             >
               {{ item.label }}
             </NuxtLink>
+            <!-- Where an analytics answer is changed or taken back: on every
+                 page, as easy to reach as the banner was. -->
+            <button
+              type="button"
+              class="site-footer__link site-footer__button"
+              data-testid="consent-settings"
+              @click="openSettings"
+            >
+              {{ $t("consent.settings") }}
+            </button>
           </div>
         </nav>
       </div>
@@ -95,10 +105,12 @@
 
 <script setup>
 import { computed } from "vue";
+import { useConsent } from "~/composables/useConsent";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
 const { allTools } = useToolsNav();
+const { openSettings } = useConsent();
 
 const guides = computed(() => [
   {
@@ -242,6 +254,16 @@ const company = computed(() => [
   &:hover {
     color: $wa-ink-invert;
   }
+}
+
+.site-footer__button {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .site-footer__notes {

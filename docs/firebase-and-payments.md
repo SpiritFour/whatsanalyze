@@ -78,9 +78,16 @@ in `stores/subscription.ts`, and the `PAYPAL_*` entries in both env files.
 One GA4 property, `G-XYC2EWGZZ3`. Wrapped's old standalone property was not
 carried over; its traffic is segmented on the `/wrapped` path prefix instead.
 
+Only with consent. A banner (`components/ConsentBanner.vue`) asks first;
+until the answer is yes, `plugins/google-analytics.client.ts` loads no
+gtag.js and `trackEvent` queues nothing, and the footer's "Cookie settings"
+brings the banner back. The answer is in localStorage (`utils/consent.js`).
+
 `purchase` is sent only from `stripeWebhook`, over the Measurement Protocol —
-it sees every paid cent plus the renewals no browser is around for, and GA4
-does not deduplicate by transaction id, so exactly one sender may exist. The
-browser sends `begin_checkout` and `checkout_completed`; see
-`composables/useAnalytics.ts`, which is the whole list of events the site
-sends.
+it sees the renewals no browser is around for, and GA4 does not deduplicate
+by transaction id, so exactly one sender may exist. It goes out only for a
+checkout that carried a GA client id, which the browser sends only with
+consent: no id, no event (there is no made-up id any more). GA4 revenue is
+therefore the consenting part of it; Stripe has all of it. The browser sends
+`begin_checkout` and `checkout_completed`; see `composables/useAnalytics.ts`,
+which is the whole list of events the site sends.

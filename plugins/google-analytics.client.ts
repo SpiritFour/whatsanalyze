@@ -1,39 +1,108 @@
+import { watch } from "vue";
 import { useScript } from "#imports";
+import { useConsent } from "~/composables/useConsent";
 import {
   contentGroupFor,
   GA_MEASUREMENT_ID,
   setContentGroup,
 } from "~/composables/useAnalytics";
+import {
+  CONSENT_DEFAULT,
+  GRANTED,
+  clearAnalyticsCookies,
+  consentUpdate,
+} from "~/utils/consent";
+
+/* eslint-disable no-unused-vars -- ambient type declaration, not a real binding */
+declare global {
+  interface Window {
+    /** Set by the e2e tests about consent, see below. */
+    __waAnalyticsTest?: boolean;
+  }
+}
+/* eslint-enable no-unused-vars */
 
 /**
- * Loads GA4 and tags page views and events with the product they belong to
- * (GA4 Content group: wrapped / tools / analyzer), so every report can be
- * split by it. The landing page's group rides on the one `config` that sends
- * its page_view; a later `config` call would reset it, which is why this
- * owns the bootstrap instead of @nuxt/scripts' registry.
+ * Loads GA4 once the visitor has agreed to it (components/ConsentBanner.vue),
+ * and tags page views and events with the product they belong to (GA4
+ * Content group: wrapped / tools / analyzer), so every report can be split by
+ * it. The landing page's group rides on the one `config` that sends its
+ * page_view; a later `config` call would reset it, which is why this owns the
+ * bootstrap instead of @nuxt/scripts' registry.
+ *
+ * Without a yes nothing of Google's is requested: no gtag.js, no cookie, no
+ * cookieless ping (which Consent Mode would send if gtag.js were loaded with
+ * analytics_storage denied). A no after a yes, from the footer's settings,
+ * cannot unload gtag.js, so it is switched off with GA's own opt-out flag and
+ * its cookies are removed.
  */
-export default defineNuxtPlugin(() => {
-  if (useRuntimeConfig().public.local) return;
+export default defineNuxtPlugin((nuxtApp) => {
+  const consent = useConsent();
+  consent.restore();
 
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () {
-    window.dataLayer?.push(arguments);
+  // Local builds (dev, the dev site, the e2e suite) never report to the live
+  // property. The e2e tests about consent set this flag to see what would be
+  // loaded, and answer gtag.js themselves.
+  if (useRuntimeConfig().public.local && !window.__waAnalyticsTest) return;
+
+  const disableFlag = `ga-disable-${GA_MEASUREMENT_ID}`;
+  let bootstrapped = false;
+
+  const bootstrap = () => {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer?.push(arguments);
+    };
+    // Consent Mode v2: the default has to be the first command gtag.js reads.
+    window.gtag("consent", "default", CONSENT_DEFAULT);
+    window.gtag("consent", "update", consentUpdate(GRANTED));
+    window.gtag("js", new Date());
+    const initialPath = contentGroupFor(window.location.pathname);
+    window.gtag("config", GA_MEASUREMENT_ID, {
+      content_group: initialPath,
+      clean_path: initialPath,
+    });
+
+    useScript(
+      `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
+      {
+        // A yes given on the banner comes after the app is ready, and then
+        // this loads straight away.
+        trigger: "onNuxtReady",
+      },
+    );
   };
-  window.gtag("js", new Date());
-  const initialPath = contentGroupFor(window.location.pathname);
-  window.gtag("config", GA_MEASUREMENT_ID, {
-    content_group: initialPath,
-    clean_path: initialPath,
-  });
 
-  useScript(
-    `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
-    {
-      trigger: "onNuxtReady",
-    },
-  );
+  const apply = (choice: string | null) => {
+    if (choice === GRANTED) {
+      (window as any)[disableFlag] = false;
+      if (bootstrapped) {
+        window.gtag?.("consent", "update", consentUpdate(GRANTED));
+      } else {
+        bootstrapped = true;
+        // From the banner's watcher, outside the plugin's own setup:
+        // useScript needs the Nuxt app.
+        nuxtApp.runWithContext(bootstrap);
+      }
+      return;
+    }
+
+    if (bootstrapped) {
+      window.gtag?.("consent", "update", consentUpdate(choice));
+      (window as any)[disableFlag] = true;
+    }
+    // Also for a returning visitor who said no: the _ga cookies of a visit
+    // from before this banner existed would otherwise stay.
+    if (choice !== null) clearAnalyticsCookies();
+  };
+
+  apply(consent.choice.value);
+  // Synchronously: an event tracked in the same tick as the yes must not
+  // reach the dataLayer ahead of the consent default.
+  watch(consent.choice, apply, { flush: "sync" });
 
   // Before the navigation commits, so the page_view that follows carries it.
+  // Without consent setContentGroup does nothing.
   useRouter().beforeResolve((to, from) => {
     if (to.path !== from.path) setContentGroup(to.path);
   });

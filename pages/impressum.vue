@@ -114,18 +114,9 @@
             </p>
             <h3>Datenschutz</h3>
             <p>
-              Die Nutzung unserer Webseite ist in der Regel ohne Angabe
-              personenbezogener Daten möglich. Soweit auf unseren Seiten
-              personenbezogene Daten (beispielsweise Name, Anschrift oder
-              eMail-Adressen) erhoben werden, erfolgt dies, soweit möglich,
-              stets auf freiwilliger Basis. Diese Daten werden ohne Ihre
-              ausdrückliche Zustimmung nicht an Dritte weitergegeben.
-            </p>
-            <p>
-              Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B.
-              bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen
-              kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch
-              Dritte ist nicht möglich.
+              Welche personenbezogenen Daten wir verarbeiten, wozu und auf
+              welcher Rechtsgrundlage, steht in unserer
+              <a href="#datenschutz">Datenschutzerklärung</a>.
             </p>
             <p>
               Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten
@@ -134,33 +125,6 @@
               ausdrücklich widersprochen. Die Betreiber der Seiten behalten sich
               ausdrücklich rechtliche Schritte im Falle der unverlangten
               Zusendung von Werbeinformationen, etwa durch Spam-Mails, vor.
-            </p>
-            <h3>Google Analytics</h3>
-            <p>
-              Diese Website benutzt Google Analytics, einen Webanalysedienst der
-              Google Inc. (''Google''). Google Analytics verwendet sog.
-              ''Cookies'', Textdateien, die auf Ihrem Computer gespeichert
-              werden und die eine Analyse der Benutzung der Website durch Sie
-              ermöglicht. Die durch den Cookie erzeugten Informationen über Ihre
-              Benutzung dieser Website (einschließlich Ihrer IP-Adresse) wird an
-              einen Server von Google in den USA übertragen und dort
-              gespeichert. Google wird diese Informationen benutzen, um Ihre
-              Nutzung der Website auszuwerten, um Reports über die
-              Websiteaktivitäten für die Websitebetreiber zusammenzustellen und
-              um weitere mit der Websitenutzung und der Internetnutzung
-              verbundene Dienstleistungen zu erbringen. Auch wird Google diese
-              Informationen gegebenenfalls an Dritte übertragen, sofern dies
-              gesetzlich vorgeschrieben oder soweit Dritte diese Daten im
-              Auftrag von Google verarbeiten. Google wird in keinem Fall Ihre
-              IP-Adresse mit anderen Daten der Google in Verbindung bringen. Sie
-              können die Installation der Cookies durch eine entsprechende
-              Einstellung Ihrer Browser Software verhindern; wir weisen Sie
-              jedoch darauf hin, dass Sie in diesem Fall gegebenenfalls nicht
-              sämtliche Funktionen dieser Website voll umfänglich nutzen können.
-              Durch die Nutzung dieser Website erklären Sie sich mit der
-              Bearbeitung der über Sie erhobenen Daten durch Google in der zuvor
-              beschriebenen Art und Weise und zu dem zuvor benannten Zweck
-              einverstanden.
             </p>
           </section>
           <section id="terms" class="impressum__section" lang="en">
@@ -200,17 +164,10 @@
             <h3>Cookies</h3>
 
             <p>
-              We employ the use of cookies. By accessing whatsanalyze.com, you
-              agreed to use cookies in agreement with the Whatsanalyze's Privacy
-              Policy.
-            </p>
-
-            <p>
-              Most interactive websites use cookies to let us retrieve the
-              user’s details for each visit. Cookies are used by our website to
-              enable the functionality of certain areas to make it easier for
-              people visiting our website. Some of our affiliate/advertising
-              partners may also use cookies.
+              We use cookies and similar browser storage as described in our
+              <a href="#datenschutz">Privacy Policy</a>. Analytics cookies are
+              only set if you agree to them, and you can change your choice at
+              any time under “Cookie settings” at the bottom of every page.
             </p>
 
             <h3>License</h3>
@@ -483,11 +440,17 @@
               loss or damage of any nature.
             </p>
           </section>
+          <!-- The privacy policy, rewritten in December 2026 from what the code
+               actually does (consent banner, Stripe, Firebase, the cloud AI,
+               Sentry …). Every service named here is in the code; sections
+               for services the site no longer uses are gone. Legally binding
+               text: changes need a legal review. -->
           <section id="datenschutz" class="impressum__section">
             <h2>Datenschutzerklärung</h2>
+            <p class="impressum__stand">Stand: Dezember 2026</p>
             <p>
-              Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der
-              EU-Datenschutzgrundverordnung (DSGVO), ist:
+              Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO)
+              ist:
             </p>
             <div class="impressum__card">
               <address class="impressum__address">
@@ -507,12 +470,43 @@
                     >info@whatsanalyze.com</a
                   >
                 </dd>
+                <dt>Datenschutz</dt>
+                <dd>
+                  <a href="mailto:privacy@whatsanalyze.com"
+                    >privacy@whatsanalyze.com</a
+                  >
+                </dd>
               </dl>
             </div>
-            <h3>Ihre Betroffenenrechte</h3>
+
+            <h3>Das Wichtigste in Kürze</h3>
+            <ul>
+              <li>
+                Chat-Exporte, die Sie öffnen, wertet die Website in Ihrem
+                Browser aus. Dafür werden sie nicht auf unsere Server
+                hochgeladen.
+              </li>
+              <li>
+                Inhalte aus Ihren Chats verlassen Ihr Gerät nur, wenn Sie eine
+                Funktion nutzen, die das braucht: die KI-Auswertung in der Cloud
+                (anonymisierte Auszüge) oder einen Teilen-Link (verschlüsselt).
+              </li>
+              <li>
+                Google Analytics läuft nur mit Ihrer Einwilligung. Sie können
+                Ihre Wahl jederzeit unter „Datenschutz-Einstellungen“ unten auf
+                jeder Seite ändern.
+              </li>
+              <li>
+                Für Zahlungen, die Cloud-KI, Teilen-Links, E-Mails und die
+                Fehlerüberwachung setzen wir die unten genannten Dienstleister
+                ein.
+              </li>
+            </ul>
+
+            <h3>Ihre Rechte</h3>
             <p>
-              Unter den angegebenen Kontaktdaten unseres Datenschutzbeauftragten
-              können Sie jederzeit folgende Rechte ausüben:
+              Unter den oben genannten Kontaktdaten können Sie jederzeit
+              folgende Rechte ausüben:
             </p>
             <ul>
               <li>
@@ -543,13 +537,16 @@
             </ul>
             <p>
               Sofern Sie uns eine Einwilligung erteilt haben, können Sie diese
-              jederzeit mit Wirkung für die Zukunft widerrufen.
+              jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3
+              DSGVO). Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf
+              bleibt davon unberührt.
             </p>
             <p>
               Sie können sich jederzeit mit einer Beschwerde an eine
               Aufsichtsbehörde wenden, z. B. an die zuständige Aufsichtsbehörde
-              des Bundeslands Ihres Wohnsitzes oder an die für uns als
-              verantwortliche Stelle zuständige Behörde.
+              des Bundeslands Ihres Wohnsitzes oder an die für uns zuständige
+              Behörde, das Bayerische Landesamt für Datenschutzaufsicht
+              (BayLDA), Promenade 18, 91522 Ansbach.
             </p>
             <p>
               Eine Liste der Aufsichtsbehörden (für den nichtöffentlichen
@@ -561,93 +558,68 @@
                 >https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html</a
               >.
             </p>
-            <h3>
-              Erfassung allgemeiner Informationen beim Besuch unserer Website
-            </h3>
+
+            <h3 id="hosting">Bereitstellung der Website und Server-Logfiles</h3>
             <h4>Art und Zweck der Verarbeitung:</h4>
             <p>
-              Wenn Sie auf unsere Website zugreifen, d.h., wenn Sie sich nicht
-              registrieren oder anderweitig Informationen übermitteln, werden
-              automatisch Informationen allgemeiner Natur erfasst. Diese
-              Informationen (Server-Logfiles) beinhalten etwa die Art des
-              Webbrowsers, das verwendete Betriebssystem, den Domainnamen Ihres
-              Internet-Service-Providers, Ihre IP-Adresse und ähnliches.
+              Die Website wird über GitHub Pages ausgeliefert, einen Dienst der
+              GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA
+              94107, USA. Beim Aufruf einer Seite übermittelt Ihr Browser
+              technisch notwendig Daten an die Server von GitHub, insbesondere
+              Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die
+              zuvor besuchte Seite (Referrer) sowie Angaben zu Browser und
+              Betriebssystem. GitHub verarbeitet diese Daten, um die Website
+              auszuliefern und um ihre Dienste abzusichern, und speichert sie
+              dafür in Server-Logfiles. Wir selbst haben keinen Zugriff auf
+              diese Logfiles.
             </p>
-            <p>Sie werden insbesondere zu folgenden Zwecken verarbeitet:</p>
-            <ul>
-              <li>
-                Sicherstellung eines problemlosen Verbindungsaufbaus der
-                Website,
-              </li>
-              <li>
-                Sicherstellung einer reibungslosen Nutzung unserer Website,
-              </li>
-              <li>Auswertung der Systemsicherheit und -stabilität sowie</li>
-              <li>zur Optimierung unserer Website.</li>
-            </ul>
             <p>
-              Wir verwenden Ihre Daten nicht, um Rückschlüsse auf Ihre Person zu
-              ziehen. Informationen dieser Art werden von uns ggfs. anonymisiert
-              statistisch ausgewertet, um unseren Internetauftritt und die
-              dahinterstehende Technik zu optimieren.
+              Schriften, Programmcode und Bilder der Website liefern wir selbst
+              über dieselbe Adresse aus. Wir binden keine Schriften von Google
+              Fonts oder Adobe Fonts und keine Karten oder Videos von Dritten
+              ein.
             </p>
-            <h4>Rechtsgrundlage und berechtigtes Interesse:</h4>
+            <h4>Rechtsgrundlage:</h4>
             <p>
-              Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf
-              Basis unseres berechtigten Interesses an der Verbesserung der
-              Stabilität und Funktionalität unserer Website.
-            </p>
-            <h4>Empfänger:</h4>
-            <p>
-              Empfänger der Daten sind ggf. technische Dienstleister, die für
-              den Betrieb und die Wartung unserer Webseite als
-              Auftragsverarbeiter tätig werden.
+              Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist es,
+              die Website zuverlässig und sicher auszuliefern.
             </p>
             <h4>Drittlandtransfer:</h4>
             <p>
-              Die erhobenen Daten werden ggfs. in folgende Drittländer
-              übertragen:
-            </p>
-            <p>USA</p>
-            <p>Folgende Datenschutzgarantien liegen vor:</p>
-            <p>
-              Angemessenheitsbeschluss EU-Kommission<br />Standard-Vertragsklauseln<br />Binding
-              Corporate Rules
+              GitHub verarbeitet die Daten auch in den USA. GitHub, Inc. ist
+              unter dem EU-US Data Privacy Framework zertifiziert; für die
+              Übermittlung gilt der Angemessenheitsbeschluss der EU-Kommission
+              vom 10. Juli 2023.
             </p>
             <h4>Speicherdauer:</h4>
             <p>
-              Die Daten werden gelöscht, sobald diese für den Zweck der Erhebung
-              nicht mehr erforderlich sind. Dies ist für die Daten, die der
-              Bereitstellung der Website dienen, grundsätzlich der Fall, wenn
-              die jeweilige Sitzung beendet ist.
+              Nach den Vorgaben von GitHub:
+              <a
+                href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+                rel="noopener nofollow"
+                target="_blank"
+                >https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a
+              >.
+            </p>
+
+            <h3 id="chats-im-browser">Auswertung Ihrer Chats im Browser</h3>
+            <p>
+              Wenn Sie einen Chat-Export öffnen (etwa von WhatsApp, Signal,
+              Telegram, Facebook Messenger oder Instagram), liest und wertet die
+              Website ihn mit JavaScript in Ihrem Browser aus. Statistiken,
+              Diagramme, „Wrapped“-Geschichten und PDF-Dateien entstehen auf
+              Ihrem Gerät, ebenso Abschriften von Sprachnachrichten, wenn Sie
+              diese Funktion nutzen. Der Chat wird dafür weder an uns noch an
+              Dritte übertragen. Solange der Tab geöffnet ist, hält der Browser
+              den Chat in seinem Speicher für diesen Tab, damit er beim Neuladen
+              der Seite nicht verloren geht.
             </p>
             <p>
-              Im Falle der Speicherung der Daten in Logfiles ist dies nach
-              spätestens 14 Tagen der Fall. Eine darüberhinausgehende
-              Speicherung ist möglich. In diesem Fall werden die IP-Adressen der
-              Nutzer anonymisiert, sodass eine Zuordnung des aufrufenden Clients
-              nicht mehr möglich ist.
+              Inhalte aus Ihrem Chat verlassen Ihr Gerät nur, wenn Sie die
+              KI-Auswertung in der Cloud oder einen Teilen-Link nutzen; beides
+              ist unten beschrieben.
             </p>
-            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
-            <p>
-              Die Bereitstellung der vorgenannten personenbezogenen Daten ist
-              weder gesetzlich noch vertraglich vorgeschrieben. Ohne die
-              IP-Adresse ist jedoch der Dienst und die Funktionsfähigkeit
-              unserer Website nicht gewährleistet. Zudem können einzelne Dienste
-              und Services nicht verfügbar oder eingeschränkt sein. Aus diesem
-              Grund ist ein Widerspruch ausgeschlossen.
-            </p>
-            <h4>Drittlandtransfer:</h4>
-            <p>
-              Die erhobenen Daten werden ggfs. in folgende Drittländer
-              übertragen:
-            </p>
-            <p>USA</p>
-            <p>Folgende Datenschutzgarantien liegen vor:</p>
-            <p>
-              Angemessenheitsbeschluss EU-Kommission<br />Standard-Vertragsklauseln<br />Binding
-              Corporate Rules
-            </p>
+
             <!-- Saved chats (docs/saved-chats.md). Drafted with the feature;
                legally binding text, so it needs a legal review. -->
             <h3 id="gespeicherte-chats">Gespeicherte Chats auf Ihrem Gerät</h3>
@@ -753,565 +725,537 @@
               vorgeschrieben. Ohne sie funktioniert die Website wie zuvor; der
               Chat bleibt dann nur geöffnet, bis Sie den Tab schließen.
             </p>
-            <h3>Technisch nicht notwendige Cookies</h3>
+            <h3 id="lokaler-speicher">
+              Weitere Angaben im Speicher Ihres Browsers
+            </h3>
             <p>
-              Des Weiteren setzen wir Cookies ein, um das Angebot auf unserer
-              Website besser auf die Interessen unserer Besucher abzustimmen
-              oder auf Basis statistischer Auswertungen allgemein zu verbessern.
+              Außerdem legt die Website einige Angaben im lokalen Speicher Ihres
+              Browsers (localStorage und sessionStorage) und ein Cookie ab:
             </p>
+            <ul>
+              <li>
+                Ihre Antwort auf die Frage nach Google Analytics, mit Zeitpunkt
+                (siehe unten),
+              </li>
+              <li>
+                das Cookie „i18n_redirected“ mit der gewählten Sprache, damit
+                Sie beim nächsten Besuch in Ihrer Sprache landen,
+              </li>
+              <li>
+                nach dem Abschluss eines Abos Ihre E-Mail-Adresse, die
+                Abo-Kennung und das Ablaufdatum, damit Sie angemeldet bleiben,
+              </li>
+              <li>
+                den Tag, an dem Sie die kostenlose Wrapped-Analyse zuletzt
+                genutzt haben,
+              </li>
+              <li>
+                ob ein KI-Modell bereits heruntergeladen wurde oder die
+                KI-Auswertung auf diesem Gerät fehlgeschlagen ist,
+              </li>
+              <li>
+                solange der Tab geöffnet ist, Zwischenstände wie eine
+                KI-Auswertung oder Abschriften von Sprachnachrichten des
+                geöffneten Chats.
+              </li>
+            </ul>
             <p>
-              Welche Anbieter Cookies setzen, entnehmen Sie bitte den unten
-              aufgeführten Informationen zu den eingesetzten Darstellungs-,
-              Tracking-, Remarketing- und Webanalyse-Technologien.
+              Heruntergeladene KI-Modelle legt der Browser in seinem Cache ab.
+              Diese Angaben werden nicht an uns übertragen; nur E-Mail-Adresse
+              und Abo-Kennung sendet die Website an unseren Server, wenn sie Ihr
+              Abo prüft (siehe „Zahlungen und Abonnements“).
             </p>
             <h4>Rechtsgrundlage:</h4>
             <p>
-              Rechtsgrundlage für diese Verarbeitungen ist jeweils Ihre
-              Einwilligung, Art. 6 Abs. 1 lit. a DSGVO.
+              Das Speichern und Auslesen ist unbedingt erforderlich, um die von
+              Ihnen gewünschten Funktionen bereitzustellen (§ 25 Abs. 2 Nr. 2
+              TDDDG). Soweit dabei personenbezogene Daten verarbeitet werden,
+              erfolgt dies zur Erfüllung des Vertrags (Art. 6 Abs. 1 lit. b
+              DSGVO, Abo-Anmeldung) oder auf Grundlage unseres berechtigten
+              Interesses, die Website bequem nutzbar zu machen (Art. 6 Abs. 1
+              lit. f DSGVO).
             </p>
-            <h4>Empfänger:</h4>
+            <h4>Speicherdauer und Löschung:</h4>
             <p>
-              Empfänger der Daten sind ggf. technische Dienstleister, die für
-              den Betrieb und die Wartung unserer Website als
-              Auftragsverarbeiter tätig werden.
+              Die Angaben bleiben gespeichert, bis Sie sie löschen. Das können
+              Sie jederzeit über die Einstellungen Ihres Browsers („Websitedaten
+              löschen“); die Abo-Anmeldung auch durch Abmelden auf der
+              Abo-Seite. Angaben im sessionStorage löscht der Browser, wenn Sie
+              den Tab schließen.
             </p>
-            <p>
-              Weitere Empfänger entnehmen Sie bitte den unten aufgeführten
-              Informationen zu den eingesetzten Darstellungs-, Tracking-,
-              Remarketing- und Webanalyse-Technologien.
-            </p>
-            <h4>Drittlandtransfer:</h4>
-            <p>
-              Informationen hierzu entnehmen Sie bitte aus den Auflistungen der
-              einzelnen Darstellungs-, Tracking-, Remarketing- und
-              Webanalyse-Anbietern.
-            </p>
-            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
-            <p>
-              Natürlich können Sie unsere Website grundsätzlich auch ohne
-              Cookies betrachten. Webbrowser sind regelmäßig so eingestellt,
-              dass sie Cookies akzeptieren. Im Allgemeinen können Sie die
-              Verwendung von Cookies jederzeit über die Einstellungen Ihres
-              Browsers deaktivieren (siehe Widerruf der Einwilligung).
-            </p>
-            <p>
-              Bitte beachten Sie, dass einzelne Funktionen unserer Website
-              möglicherweise nicht funktionieren, wenn Sie die Verwendung von
-              Cookies deaktiviert haben.
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Sie können Ihre Einwilligung jederzeit über unser
-              Cookie-Consent-Tool widerrufen.
-            </p>
-            <h4>Profiling:</h4>
-            <p>
-              Inwiefern wir das Verhalten von Websitebesuchern mit
-              pseudonymisierten Nutzerprofilen analysieren, entnehmen Sie bitte
-              den unten aufgeführten Informationen zu den eingesetzten
-              Darstellungs-, Tracking-, Remarketing- und
-              Webanalyse-Technologien.
-            </p>
-            <h3>Erbringung kostenpflichtiger Leistungen</h3>
+
+            <h3 id="google-analytics">
+              Webanalyse mit Google Analytics (nur mit Einwilligung)
+            </h3>
             <h4>Art und Zweck der Verarbeitung:</h4>
             <p>
-              Zur Erbringung kostenpflichtiger Leistungen werden von uns
-              zusätzliche Daten erfragt, wie z.B. Zahlungsangaben, um Ihre
-              Bestellung ausführen zu können.
+              Mit Ihrer Einwilligung nutzen wir Google Analytics 4, um zu
+              verstehen, wie unsere Website genutzt wird, welche Funktionen
+              gefragt sind und über welche Wege Besucher zu uns kommen, und um
+              die Website zu verbessern. Ohne Ihre Einwilligung lädt die Website
+              Google Analytics nicht: Ihr Browser stellt dann keine Verbindung
+              zu Google Analytics her, und es werden keine Analyse-Cookies
+              gesetzt.
             </p>
-            <h4>Rechtsgrundlage:</h4>
+            <p>Mit Ihrer Einwilligung werden verarbeitet:</p>
+            <ul>
+              <li>
+                die Cookies „_ga“ und „_ga_XYC2EWGZZ3“ mit zufälligen Kennungen
+                Ihres Browsers und Ihrer Sitzung,
+              </li>
+              <li>
+                die aufgerufenen Seiten, die zuvor besuchte Seite (Referrer),
+                Zeitpunkte und Dauer Ihres Besuchs,
+              </li>
+              <li>
+                Ereignisse auf der Website, etwa dass ein Chat geöffnet, eine
+                Auswertung erstellt, ein PDF heruntergeladen oder eine
+                KI-Auswertung gestartet wurde, mit Angaben wie der Zahl der
+                Nachrichten und Teilnehmer, dem Dateityp oder der Dauer – nie
+                Namen, Telefonnummern oder Inhalte Ihrer Chats und nie, was Sie
+                in Textfelder eingeben,
+              </li>
+              <li>
+                Angaben zu Gerät, Browser, Betriebssystem, Bildschirmgröße und
+                Sprache sowie Ihr ungefährer Standort, den Google aus Ihrer
+                IP-Adresse ableitet. Ihre IP-Adresse wird dafür an Google
+                übermittelt; nach Angaben von Google wird sie in Google
+                Analytics 4 nicht protokolliert oder gespeichert.
+              </li>
+            </ul>
             <p>
-              Die Verarbeitung der Daten, die für den Abschluss des Vertrages
-              erforderlich ist, basiert auf Art. 6 Abs. 1 lit. b DSGVO.
-            </p>
-            <h4>Empfänger:</h4>
-            <p>Empfänger der Daten sind ggf. Auftragsverarbeiter.</p>
-            <h4>Drittlandtransfer:</h4>
-            <p>
-              Die erhobenen Daten werden ggfs. in folgende Drittländer
-              übertragen:
-            </p>
-            <p>USA</p>
-            <p>Folgende Datenschutzgarantien liegen vor:</p>
-            <p>
-              Angemessenheitsbeschluss EU-Kommission<br />Standard-Vertragsklauseln<br />Binding
-              Corporate Rules
-            </p>
-            <h4>Speicherdauer:</h4>
-            <p>
-              Wir speichern diese Daten in unseren Systemen bis die gesetzlichen
-              Aufbewahrungsfristen abgelaufen sind. Diese betragen grundsätzlich
-              6 oder 10 Jahre aus Gründen der ordnungsmäßigen Buchführung und
-              steuerrechtlichen Anforderungen.
-            </p>
-            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
-            <p>
-              Die Bereitstellung Ihrer personenbezogenen Daten erfolgt
-              freiwillig. Ohne die Bereitstellung Ihrer personenbezogenen Daten
-              können wir Ihnen keinen Zugang auf unsere angebotenen Inhalte und
-              Leistungen gewähren.
-            </p>
-            <h3>Newsletter</h3>
-            <h4>Art und Zweck der Verarbeitung:</h4>
-            <p>
-              Für die Zustellung unseres Newsletters erheben wir
-              personenbezogene Daten, die über eine Eingabemaske an uns
-              übermittelt werden.
-            </p>
-            <p>
-              Für eine wirksame Registrierung benötigen wir eine valide
-              E-Mail-Adresse. Um zu überprüfen, dass eine Anmeldung tatsächlich
-              durch den Inhaber einer E-Mail-Adresse erfolgt, setzen wir das
-              „Double-Opt-in“-Verfahren ein. Hierzu protokollieren wir die
-              Anmeldung zum Newsletter, den Versand einer Bestätigungsmail und
-              den Eingang der hiermit angeforderten Antwort. Weitere Daten
-              werden nicht erhoben.
-            </p>
-            <h4>Rechtsgrundlage:</h4>
-            <p>
-              Auf Grundlage Ihrer ausdrücklich erteilten Einwilligung (Art. 6
-              Abs. 1 lit. a DSGVO), übersenden wir Ihnen regelmäßig unseren
-              Newsletter bzw. vergleichbare Informationen per E-Mail an Ihre
-              angegebene E-Mail-Adresse.
+              <strong>Käufe:</strong> Beginnen Sie mit erteilter Einwilligung
+              einen Kauf, übergeben wir die Analytics-Kennungen Ihres Browsers
+              (Client- und Sitzungs-ID) und die Seite, auf der Sie den Kauf
+              begonnen haben, an Stripe, wo sie beim Kauf hinterlegt werden.
+              Geht die Zahlung ein, meldet unser Server den Kauf mit
+              Transaktionsnummer, Produkt, Betrag und Währung unter diesen
+              Kennungen an Google Analytics, bei einem Abo auch jede
+              Verlängerung. Ohne Einwilligung übergeben wir keine Kennungen und
+              melden keinen Kauf an Google.
             </p>
             <p>
-              Die Einwilligung zur Speicherung Ihrer persönlichen Daten und
-              ihrer Nutzung für den Newsletterversand können Sie jederzeit mit
-              Wirkung für die Zukunft widerrufen. In jedem Newsletter findet
-              sich dazu ein entsprechender Link. Außerdem können Sie sich
-              jederzeit auch direkt auf dieser Website abmelden oder uns Ihren
-              Widerruf über die am Ende dieser Datenschutzhinweise angegebene
-              Kontaktmöglichkeit mitteilen.
+              Für Werbung nutzen wir Google Analytics nicht: Im
+              Einwilligungsmodus von Google (Consent Mode) sind die
+              Werbefunktionen (ad_storage, ad_user_data, ad_personalization)
+              stets abgeschaltet.
             </p>
-            <h4>Empfänger:</h4>
-            <p>Empfänger der Daten sind ggf. Auftragsverarbeiter.</p>
-            <h4>Drittlandtransfer:</h4>
+            <h4>Anbieter und Empfänger:</h4>
             <p>
-              Die erhobenen Daten werden ggfs. in folgende Drittländer
-              übertragen:
-            </p>
-            <p>USA</p>
-            <p>Folgende Datenschutzgarantien liegen vor:</p>
-            <p>
-              Angemessenheitsbeschluss EU-Kommission<br />Standard-Vertragsklauseln<br />Binding
-              Corporate Rules
-            </p>
-            <h4>Speicherdauer:</h4>
-            <p>
-              Die Daten werden in diesem Zusammenhang nur verarbeitet, solange
-              die entsprechende Einwilligung vorliegt. Danach werden sie
-              gelöscht.
-            </p>
-            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
-            <p>
-              Die Bereitstellung Ihrer personenbezogenen Daten erfolgt
-              freiwillig, allein auf Basis Ihrer Einwilligung. Ohne bestehende
-              Einwilligung können wir Ihnen unseren Newsletter leider nicht
-              zusenden.
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Die Einwilligung zur Speicherung Ihrer persönlichen Daten und
-              ihrer Nutzung für den Newsletterversand können Sie jederzeit mit
-              Wirkung für die Zukunft widerrufen. Die Abmeldung kann über den in
-              jeder E-Mail enthaltenen Link oder beim unten aufgeführten
-              Datenschutzbeauftragten bzw. der für den Datenschutz zuständigen
-              Person beantragt werden.
-            </p>
-            <h3>Kontaktformular</h3>
-            <h4>Art und Zweck der Verarbeitung:</h4>
-            <p>
-              Die von Ihnen eingegebenen Daten werden zum Zweck der
-              individuellen Kommunikation mit Ihnen gespeichert. Hierfür ist die
-              Angabe einer validen E-Mail-Adresse sowie Ihres Namens
-              erforderlich. Diese dient der Zuordnung der Anfrage und der
-              anschließenden Beantwortung derselben. Die Angabe weiterer Daten
-              ist optional.
-            </p>
-            <h4>Rechtsgrundlage:</h4>
-            <p>
-              Die Verarbeitung der in das Kontaktformular eingegebenen Daten
-              erfolgt auf der Grundlage eines berechtigten Interesses (Art. 6
-              Abs. 1 lit. f DSGVO).
-            </p>
-            <p>
-              Durch Bereitstellung des Kontaktformulars möchten wir Ihnen eine
-              unkomplizierte Kontaktaufnahme ermöglichen. Ihre gemachten Angaben
-              werden zum Zwecke der Bearbeitung der Anfrage sowie für mögliche
-              Anschlussfragen gespeichert.
-            </p>
-            <p>
-              Sofern Sie mit uns Kontakt aufnehmen, um ein Angebot zu erfragen,
-              erfolgt die Verarbeitung der in das Kontaktformular eingegebenen
-              Daten zur Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1
-              lit. b DSGVO).
-            </p>
-            <h4>Empfänger:</h4>
-            <p>Empfänger der Daten sind ggf. Auftragsverarbeiter.</p>
-            <h4>Drittlandtransfer:</h4>
-            <p>
-              Die erhobenen Daten werden ggfs. in folgende Drittländer
-              übertragen:
-            </p>
-            <p>USA</p>
-            <p>Folgende Datenschutzgarantien liegen vor:</p>
-            <p>
-              Angemessenheitsbeschluss EU-Kommission<br />Standard-Vertragsklauseln<br />Binding
-              Corporate Rules
-            </p>
-            <h4>Speicherdauer:</h4>
-            <p>
-              Daten werden spätestens 6 Monate nach Bearbeitung der Anfrage
-              gelöscht.
-            </p>
-            <p>
-              Sofern es zu einem Vertragsverhältnis kommt, unterliegen wir den
-              gesetzlichen Aufbewahrungsfristen nach HGB und löschen Ihre Daten
-              nach Ablauf dieser Fristen.
-            </p>
-            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
-            <p>
-              Die Bereitstellung Ihrer personenbezogenen Daten erfolgt
-              freiwillig. Wir können Ihre Anfrage jedoch nur bearbeiten, sofern
-              Sie uns Ihren Namen, Ihre E-Mail-Adresse und den Grund der Anfrage
-              mitteilen.
-            </p>
-            <h3>Verwendung von Google Analytics</h3>
-            <p>
-              Soweit Sie ihre Einwilligung gegeben haben, wird auf dieser
-              Website Google Analytics eingesetzt, ein Webanalysedienst der
-              Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043 USA
-              (nachfolgend: „Google“). Google Analytics verwendet sog.
-              „Cookies“, also Textdateien, die auf Ihrem Computer gespeichert
-              werden und die eine Analyse der Benutzung der Webseite durch Sie
-              ermöglichen. Die durch das Cookie erzeugten Informationen über
-              Ihre Benutzung dieser Webseite werden in der Regel an einen Server
-              von Google in den USA übertragen und dort gespeichert. Aufgrund
-              der Aktivierung der IP-Anonymisierung auf diesen Webseiten, wird
-              Ihre IP-Adresse von Google jedoch innerhalb von Mitgliedstaaten
-              der Europäischen Union oder in anderen Vertragsstaaten des
-              Abkommens über den Europäischen Wirtschaftsraum zuvor gekürzt. Nur
-              in Ausnahmefällen wird die volle IP-Adresse an einen Server von
-              Google in den USA übertragen und dort gekürzt. Die im Rahmen von
-              Google Analytics von Ihrem Browser übermittelte IP-Adresse wird
-              nicht mit anderen Daten von Google zusammengeführt.
-            </p>
-            <p>
-              Nähere Informationen zu Nutzungsbedingungen und Datenschutz finden
-              Sie unter
-              <a
-                href="https://www.google.com/analytics/terms/de.html und unter https://policies.google.com/?hl=de"
-                rel="noopener"
-                target="_blank"
-                >https://www.google.com/analytics/terms/de.html und unter
-                https://policies.google.com/?hl=de</a
-              >.
-            </p>
-            <p>
-              Im Auftrag des Betreibers dieser Website wird Google diese
-              Informationen benutzen, um Ihre Nutzung der Webseite auszuwerten,
-              um Reports über die Webseitenaktivitäten zusammenzustellen und um
-              weitere mit der Websitenutzung und der Internetnutzung verbundene
-              Dienstleistungen gegenüber dem Webseitenbetreiber zu erbringen.
-            </p>
-            <p>
-              Die von uns gesendeten und mit Cookies, Nutzerkennungen (z. B.
-              User-ID) oder Werbe-IDs verknüpften Daten werden nach 14 Monaten
-              automatisch gelöscht. Die Löschung von Daten, deren
-              Aufbewahrungsdauer erreicht ist, erfolgt automatisch einmal im
-              Monat.
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Sie können das Tracking durch Google Analytics auf unserer Website
-              unterbinden, indem Sie
-              <a
-                title="Google Analytics Opt-Out-Cookie setzen"
-                onClick="gaOptout();alert('Google Analytics wurde deaktiviert');"
-                href="#"
-                >diesen Link anklicken</a
-              >. Dabei wird ein Opt-out-Cookie auf Ihrem Gerät installiert.
-              Damit wird die Erfassung durch Google Analytics für diese Website
-              und für diesen Browser zukünftig verhindert, solange das Cookie in
-              Ihrem Browser installiert bleibt.
-            </p>
-            <p>
-              Sie können darüber hinaus die Speicherung der Cookies durch eine
-              entsprechende Einstellung Ihrer Browser-Software verhindern; wir
-              weisen Sie jedoch darauf hin, dass Sie in diesem Fall
-              gegebenenfalls nicht sämtliche Funktionen dieser Website
-              vollumfänglich werden nutzen können.
-            </p>
-            <p>
-              Sie können darüber hinaus die Erfassung der durch das Cookie
-              erzeugten und auf Ihre Nutzung der Webseite bezogenen Daten (inkl.
-              Ihrer IP-Adresse) an Google sowie die Verarbeitung dieser Daten
-              durch Google verhindern, indem sie das unter dem folgenden Link
-              verfügbare Browser-Plugin herunterladen und installieren:
-              <a
-                href="http://tools.google.com/dlpage/gaoptout?hl=de"
-                rel="noopener"
-                target="_blank"
-                >Browser Add On zur Deaktivierung von Google Analytics</a
-              >.
-            </p>
-            <h3>Verwendung von Scriptbibliotheken (Google Webfonts)</h3>
-            <p>
-              Um unsere Inhalte browserübergreifend korrekt und grafisch
-              ansprechend darzustellen, verwenden wir auf dieser Website „Google
-              Web Fonts“ der Google LLC (1600 Amphitheatre Parkway, Mountain
-              View, CA 94043, USA; nachfolgend „Google“) zur Darstellung von
-              Schriften.
-            </p>
-            <p>
-              Weitere Informationen zu Google Web Fonts finden Sie unter
-              <a
-                href="https://developers.google.com/fonts/faq"
-                rel="noopener nofollow"
-                target="_blank"
-                >https://developers.google.com/fonts/faq</a
-              >
-              und in der Datenschutzerklärung von Google:
-              <a
-                href="https://www.google.com/policies/privacy/"
-                rel="noopener nofollow"
-                target="_blank"
-                >https://www.google.com/policies/privacy/</a
-              >.
-            </p>
-            <h3>Verwendung von Typekit-Webschriftarten von Adobe Fonts</h3>
-            <p>
-              Wir setzen Typekit-Webschriftarten von Adobe Fonts zur visuellen
-              Gestaltung unserer Website ein. Adobe Fonts ist ein Dienst der
-              Adobe Systems Software Ireland Companies (4-6 Riverwalk, Citywest
-              Business Campus, Dublin 24, Republic of Ireland; nachfolgend
-              „Adobe“), der uns den Zugriff auf eine Schriftartenbibliothek
-              gewährt.
-            </p>
-            <p>
-              Zur Einbindung der von uns benutzten Schriftarten muss Ihr Browser
-              eine Verbindung zu einem Server von Adobe in den USA aufbauen und
-              die für unsere Website benötigte Schriftart herunterladen. Adobe
-              erhält hierdurch die Information, dass von Ihrer IP-Adresse unsere
-              Website aufgerufen wurde.
-            </p>
-            <p>
-              Weitere Informationen zu Adobe Fonts finden Sie in den
-              Datenschutzhinweisen von Adobe Fonts, die Sie hier abrufen können:
-              <a
-                href="https://www.adobe.com/de/privacy/policies/adobe-fonts.html"
-                rel="noopener nofollow"
-                target="_blank"
-                >https://www.adobe.com/de/privacy/policies/adobe-fonts.html</a
-              >
-            </p>
-            <p>
-              Wenn Ihr Browser Web Fonts nicht unterstützt, oder Sie Ihre
-              Einwilligung nicht erteilen, wird eine Standardschrift von Ihrem
-              Computer genutzt.
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Vom Anbieter wird derzeit keine Möglichkeit für einen einfachen
-              Opt-out oder ein Blockieren der Datenübertragung angeboten. Wenn
-              Sie eine Nachverfolgung Ihrer Aktivitäten auf unserer Website
-              verhindern wollen, widerrufen Sie bitte im Cookie-Consent-Tool
-              Ihre Einwilligung für die entsprechende Cookie-Kategorie oder alle
-              technisch nicht notwendigen Cookies und Datenübertragungen. In
-              diesem Fall können Sie unsere Website jedoch ggfs. nicht oder nur
-              eingeschränkt nutzen.
-            </p>
-            <h3>Verwendung von Google Maps</h3>
-            <p>
-              Auf dieser Website nutzen wir das Angebot von Google Maps. Google
-              Maps wird von Google LLC, 1600 Amphitheatre Parkway, Mountain
-              View, CA 94043, USA (nachfolgend „Google“) betrieben. Dadurch
-              können wir Ihnen interaktive Karten direkt in der Webseite
-              anzeigen und ermöglichen Ihnen die komfortable Nutzung der
-              Karten-Funktion.<br />Nähere Informationen über die
-              Datenverarbeitung durch Google können Sie den
-              Google-Datenschutzhinweisen entnehmen:
-              <a
-                href="https://policies.google.com/privacy"
-                rel="noopener nofollow"
-                target="_blank"
-                >https://policies.google.com/privacy</a
-              >. Dort können Sie im Datenschutzcenter auch Ihre persönlichen
-              Datenschutz-Einstellungen verändern.
-            </p>
-            <p>
-              Ausführliche Anleitungen zur Verwaltung der eigenen Daten im
-              Zusammenhang mit Google-Produkten finden Sie hier:
-              <a
-                href="https://www.dataliberation.org/"
-                rel="noopener nofollow"
-                target="_blank"
-                >https://www.dataliberation.org</a
-              >
-            </p>
-            <p>
-              Durch den Besuch der Website erhält Google Informationen, dass Sie
-              die entsprechende Unterseite unserer Webseite aufgerufen haben.
-              Dies erfolgt unabhängig davon, ob Google ein Nutzerkonto
-              bereitstellt, über das Sie eingeloggt sind, oder ob keine
-              Nutzerkonto besteht. Wenn Sie bei Google eingeloggt sind, werden
-              Ihre Daten direkt Ihrem Konto zugeordnet.
-            </p>
-            <p>
-              Wenn Sie die Zuordnung in Ihrem Profil bei Google nicht wünschen,
-              müssen Sie sich vor Aktivierung des Buttons bei Google ausloggen.
-              Google speichert Ihre Daten als Nutzungsprofile und nutzt sie für
-              Zwecke der Werbung, Marktforschung und/oder bedarfsgerechter
-              Gestaltung seiner Websites. Eine solche Auswertung erfolgt
-              insbesondere (selbst für nicht eingeloggte Nutzer) zur Erbringung
-              bedarfsgerechter Werbung und um andere Nutzer des sozialen
-              Netzwerks über Ihre Aktivitäten auf unserer Website zu
-              informieren. Ihnen steht ein Widerspruchsrecht zu gegen die
-              Bildung dieser Nutzerprofile, wobei Sie sich zur Ausübung dessen
-              an Google richten müssen.
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Vom Anbieter wird derzeit keine Möglichkeit für einen einfachen
-              Opt-out oder ein Blockieren der Datenübertragung angeboten. Wenn
-              Sie eine Nachverfolgung Ihrer Aktivitäten auf unserer Website
-              verhindern wollen, widerrufen Sie bitte im Cookie-Consent-Tool
-              Ihre Einwilligung für die entsprechende Cookie-Kategorie oder alle
-              technisch nicht notwendigen Cookies und Datenübertragungen. In
-              diesem Fall können Sie unsere Website jedoch ggfs. nicht oder nur
-              eingeschränkt nutzen.
-            </p>
-            <h3>Eingebettete YouTube-Videos</h3>
-            <p>
-              Auf unserer Website betten wir YouTube-Videos ein. Betreiber der
-              entsprechenden Plugins ist die YouTube, LLC, 901 Cherry Ave., San
-              Bruno, CA 94066, USA (nachfolgend „YouTube“). Die YouTube, LLC ist
-              einer Tochtergesellschaft der Google LLC, 1600 Amphitheatre Pkwy,
-              Mountain View, CA 94043, USA (nachfolgend „Google“). Wenn Sie eine
-              Seite mit dem YouTube-Plugin besuchen, wird eine Verbindung zu
-              Servern von YouTube hergestellt. Dabei wird YouTube mitgeteilt,
-              welche Seiten Sie besuchen. Wenn Sie in Ihrem YouTube-Account
-              eingeloggt sind, kann YouTube Ihr Surfverhalten Ihnen persönlich
-              zuzuordnen. Dies verhindern Sie, indem Sie sich vorher aus Ihrem
-              YouTube-Account ausloggen.
-            </p>
-            <p>
-              Wird ein YouTube-Video gestartet, setzt der Anbieter Cookies ein,
-              die Hinweise über das Nutzerverhalten sammeln.
-            </p>
-            <p>
-              Weitere Informationen zu Zweck und Umfang der Datenerhebung und
-              ihrer Verarbeitung durch YouTube erhalten Sie in den
-              Datenschutzerklärungen des Anbieters, Dort erhalten Sie auch
-              weitere Informationen zu Ihren diesbezüglichen Rechten und
-              Einstellungsmöglichkeiten zum Schutze Ihrer Privatsphäre (<a
-                href="https://policies.google.com/privacy"
-                >https://policies.google.com/privacy</a
-              >).
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Vom Anbieter wird derzeit keine Möglichkeit für einen einfachen
-              Opt-out oder ein Blockieren der Datenübertragung angeboten. Wenn
-              Sie eine Nachverfolgung Ihrer Aktivitäten auf unserer Website
-              verhindern wollen, widerrufen Sie bitte im Cookie-Consent-Tool
-              Ihre Einwilligung für die entsprechende Cookie-Kategorie oder alle
-              technisch nicht notwendigen Cookies und Datenübertragungen. In
-              diesem Fall können Sie unsere Website jedoch ggfs. nicht oder nur
-              eingeschränkt nutzen.
-            </p>
-            <h3>Google AdWords</h3>
-            <p>
-              Unsere Website nutzt das Google Conversion-Tracking.
-              Betreibergesellschaft der Dienste von Google AdWords ist die
+              Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
+              Irland, als unser Auftragsverarbeiter. Die Daten können an die
               Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043,
-              USA. Sind Sie über eine von Google geschaltete Anzeige auf unsere
-              Webseite gelangt, wird von Google Adwords ein Cookie auf Ihrem
-              Rechner gesetzt. Das Cookie für Conversion-Tracking wird gesetzt,
-              wenn ein Nutzer auf eine von Google geschaltete Anzeige klickt.
-            </p>
-            <p>
-              Besucht der Nutzer bestimmte Seiten unserer Website und das Cookie
-              ist noch nicht abgelaufen, können wir und Google erkennen, dass
-              der Nutzer auf die Anzeige geklickt hat und zu dieser Seite
-              weitergeleitet wurde. Jeder Google AdWords-Kunde erhält ein
-              anderes Cookie. Cookies können somit nicht über die Websites von
-              AdWords-Kunden nachverfolgt werden. Die mithilfe des
-              Conversion-Cookies eingeholten Informationen dienen dazu,
-              Conversion-Statistiken für AdWords-Kunden zu erstellen, die sich
-              für Conversion-Tracking entschieden haben. Die Kunden erfahren die
-              Gesamtanzahl der Nutzer, die auf ihre Anzeige geklickt haben und
-              zu einer mit einem Conversion-Tracking-Tag versehenen Seite
-              weitergeleitet wurden. Sie erhalten jedoch keine Informationen,
-              mit denen sich Nutzer persönlich identifizieren lassen.
-            </p>
-            <p>
-              Nähere Informationen über die Datenverarbeitung durch Google
-              können Sie den Google-Datenschutzhinweisen entnehmen:
+              USA, übermittelt werden. Weitere Informationen:
               <a
-                href="https://policies.google.com/privacy"
+                href="https://policies.google.com/privacy?hl=de"
                 rel="noopener nofollow"
                 target="_blank"
-                >https://policies.google.com/privacy</a
-              >. Dort können Sie im Datenschutzcenter auch Ihre persönlichen
-              Datenschutz-Einstellungen verändern.
-            </p>
-            <h4>Widerruf der Einwilligung:</h4>
-            <p>
-              Vom Anbieter wird derzeit keine Möglichkeit für einen einfachen
-              Opt-out oder ein Blockieren der Datenübertragung angeboten. Wenn
-              Sie eine Nachverfolgung Ihrer Aktivitäten auf unserer Website
-              verhindern wollen, widerrufen Sie bitte im Cookie-Consent-Tool
-              Ihre Einwilligung für die entsprechende Cookie-Kategorie oder alle
-              technisch nicht notwendigen Cookies und Datenübertragungen. In
-              diesem Fall können Sie unsere Website jedoch ggfs. nicht oder nur
-              eingeschränkt nutzen.
-            </p>
-            <h3>Einsatz von Google Remarketing</h3>
-            <p>
-              Diese Website verwendet die Remarketing-Funktion der Google Inc.
-              Betreibergesellschaft der Dienste von Google Remarketing ist die
-              Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043,
-              USA (nachfolgend „Google“).
-            </p>
-            <p>
-              Die Funktion dient dazu, Websitebesuchern innerhalb des
-              Google-Werbenetzwerks interessenbezogene Werbeanzeigen zu
-              präsentieren. Im Browser des Websitebesuchers wird ein sog.
-              „Cookie“ gespeichert, der es ermöglicht, den Besucher
-              wiederzuerkennen, wenn dieser Webseiten aufruft, die dem
-              Werbenetzwerk von Google angehören. Auf diesen Seiten können dem
-              Besucher Werbeanzeigen präsentiert werden, die sich auf Inhalte
-              beziehen, die der Besucher zuvor auf Webseiten aufgerufen hat, die
-              die Remarketing Funktion von Google verwenden.
-            </p>
-            <p>
-              Nähere Informationen über die Datenverarbeitung durch Google
-              können Sie den Google-Datenschutzhinweisen entnehmen:
+                >https://policies.google.com/privacy?hl=de</a
+              >
+              und
               <a
-                href="https://policies.google.com/privacy"
+                href="https://support.google.com/analytics/answer/6004245?hl=de"
                 rel="noopener nofollow"
                 target="_blank"
-                >https://policies.google.com/privacy</a
-              >. Dort können Sie im Datenschutzcenter auch Ihre persönlichen
-              Datenschutz-Einstellungen verändern.
+                >https://support.google.com/analytics/answer/6004245?hl=de</a
+              >.
             </p>
-            <h4>Widerruf der Einwilligung:</h4>
+            <h4>Rechtsgrundlage:</h4>
             <p>
-              Vom Anbieter wird derzeit keine Möglichkeit für einen einfachen
-              Opt-out oder ein Blockieren der Datenübertragung angeboten. Wenn
-              Sie eine Nachverfolgung Ihrer Aktivitäten auf unserer Website
-              verhindern wollen, widerrufen Sie bitte im Cookie-Consent-Tool
-              Ihre Einwilligung für die entsprechende Cookie-Kategorie oder alle
-              technisch nicht notwendigen Cookies und Datenübertragungen. In
-              diesem Fall können Sie unsere Website jedoch ggfs. nicht oder nur
-              eingeschränkt nutzen.
+              Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
             </p>
-            <h3>SSL-Verschlüsselung</h3>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              USA. Die Google LLC ist unter dem EU-US Data Privacy Framework
+              zertifiziert; für die Übermittlung gilt der
+              Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023.
+            </p>
+            <h4>Speicherdauer:</h4>
+            <p>
+              Daten auf Nutzer- und Ereignisebene löscht Google Analytics nach
+              14 Monaten automatisch. Die Cookies laufen nach bis zu zwei Jahren
+              ab, sofern Sie sie nicht vorher löschen oder Ihre Einwilligung
+              widerrufen.
+            </p>
+            <h4>Ihre Wahl und Widerruf der Einwilligung:</h4>
+            <p>
+              Beim ersten Besuch fragt ein Hinweis, ob Sie Google Analytics
+              zulassen. Ablehnen ist dort genauso einfach wie Zustimmen. Ihre
+              Antwort speichern wir mit Zeitpunkt im lokalen Speicher Ihres
+              Browsers, damit wir Sie nicht bei jedem Besuch erneut fragen; sie
+              wird nicht an uns übertragen (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs.
+              1 lit. f DSGVO).
+            </p>
+            <p>
+              Ihre Einwilligung können Sie jederzeit mit Wirkung für die Zukunft
+              widerrufen, über „Datenschutz-Einstellungen“ unten auf jeder Seite
+              oder hier:
+              <button
+                type="button"
+                class="impressum__contact-link"
+                data-testid="consent-settings-policy"
+                @click="openConsentSettings"
+              >
+                Datenschutz-Einstellungen öffnen</button
+              >. Wählen Sie dort „Ablehnen“, schaltet die Website Google
+              Analytics sofort ab und löscht die Analytics-Cookies in Ihrem
+              Browser.
+            </p>
+
+            <h3 id="zahlungen">Zahlungen und Abonnements (Stripe)</h3>
+            <h4>Art und Zweck der Verarbeitung:</h4>
+            <p>
+              Das Pro-Abo und den einmaligen Kauf des vollständigen Chat-PDFs
+              wickeln wir über Stripe ab. Zum Bezahlen leiten wir Sie auf eine
+              Bezahlseite von Stripe weiter (Stripe Checkout). Ihre
+              E-Mail-Adresse, Ihre Zahlungsdaten und gegebenenfalls Name und
+              Rechnungsadresse geben Sie dort direkt bei Stripe ein; Ihre
+              vollständigen Zahlungsdaten erhalten wir nicht.
+            </p>
+            <p>
+              Bei einem Abo erhalten wir von Stripe Ihre E-Mail-Adresse, Ihren
+              Namen, die Kunden- und Abo-Kennung von Stripe, den Zahlungsstatus
+              und den gezahlten Betrag. E-Mail-Adresse, Name, Kunden- und
+              Abo-Kennung sowie das Ablaufdatum speichern wir in unserer
+              Datenbank (Google Cloud Firestore, siehe unten), um Ihr Abo bei
+              der Anmeldung zu prüfen, und senden Ihnen eine Bestätigung per
+              E-Mail mit Ihrem Anmeldelink. Zum Anmelden sendet die Website Ihre
+              E-Mail-Adresse und Abo-Kennung an unseren Server, der sie mit
+              diesen Daten abgleicht. Ihr Abo können Sie im Kundenportal von
+              Stripe verwalten und kündigen.
+            </p>
+            <p>
+              Bei einem Einmalkauf speichern wir keine Daten in unserer
+              Datenbank: Nach der Rückkehr von Stripe fragt die Website dort nur
+              ab, ob die Zahlung eingegangen ist.
+            </p>
+            <h4>Anbieter:</h4>
+            <p>
+              Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand
+              Canal Dock, Dublin, D02 H210, Irland. Stripe verarbeitet die Daten
+              teils in unserem Auftrag und teils in eigener Verantwortung, etwa
+              zur Betrugsprävention und zur Erfüllung gesetzlicher Pflichten:
+              <a
+                href="https://stripe.com/de/privacy"
+                rel="noopener nofollow"
+                target="_blank"
+                >https://stripe.com/de/privacy</a
+              >.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Art. 6 Abs. 1 lit. b DSGVO (Vertragsschluss und -erfüllung); die
+              Aufbewahrung von Buchungsbelegen Art. 6 Abs. 1 lit. c DSGVO in
+              Verbindung mit § 147 AO und § 257 HGB.
+            </p>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              Stripe kann Daten an die Stripe, Inc. in den USA übermitteln.
+              Diese ist unter dem EU-US Data Privacy Framework zertifiziert.
+            </p>
+            <h4>Speicherdauer:</h4>
+            <p>
+              Die Abo-Daten speichern wir, solange Ihr Abo besteht und Sie sich
+              damit anmelden können. Buchungsbelege bewahren wir aufgrund
+              handels- und steuerrechtlicher Pflichten bis zu zehn Jahre auf.
+            </p>
+            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
+            <p>
+              Ohne diese Angaben können wir keinen Kauf und kein Abo mit Ihnen
+              abschließen.
+            </p>
+            <h4>Frühere Abos über PayPal:</h4>
+            <p>
+              Bis zum Wechsel zu Stripe wurden Abos über PayPal abgeschlossen.
+              Melden Sie sich mit einem solchen Abo an, fragt unser Server über
+              die Schnittstelle von PayPal ab, ob es noch aktiv ist, und erhält
+              dabei Status, Laufzeit, E-Mail-Adresse und Namen des Abonnenten.
+              In unserer Datenbank speichern wir diese Angaben nicht. Anbieter:
+              PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal,
+              L-2449 Luxemburg. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+            </p>
+            <h4>Spenden über PayPal:</h4>
+            <p>
+              Für eine freiwillige Spende bieten wir einen PayPal-Button an.
+              Erst wenn Sie darauf klicken, öffnet sich die Website von PayPal
+              in einem neuen Tab; vorher werden keine Daten an PayPal
+              übertragen. Was Sie dort eingeben, verarbeitet PayPal in eigener
+              Verantwortung:
+              <a
+                href="https://www.paypal.com/de/legalhub/privacy-full"
+                rel="noopener nofollow"
+                target="_blank"
+                >https://www.paypal.com/de/legalhub/privacy-full</a
+              >.
+            </p>
+
+            <h3 id="cloud-ki">
+              KI-Auswertung in der Cloud (OpenAI oder Anthropic)
+            </h3>
+            <h4>Art und Zweck der Verarbeitung:</h4>
+            <p>
+              Die KI-Auswertung eines Chats und den KI-Coach können Sie auf
+              Ihrem Gerät oder, wenn Sie es auswählen, in der Cloud ausführen.
+              Für die Cloud bereitet Ihr Browser den Chat zuerst auf Ihrem Gerät
+              auf: Er wählt Auszüge aus und kürzt lange Nachrichten, ersetzt die
+              Namen der Personen im Chat durch Platzhalter („Person A“, „Person
+              B“ …) und entfernt Telefonnummern, E-Mail-Adressen, Links und
+              IBANs. Vor dem Absenden können Sie sich genau ansehen, was
+              übertragen wird.
+            </p>
+            <p>
+              Übertragen werden diese anonymisierten Auszüge, die Zahl der
+              Nachrichten je Platzhalter, Zeitraum und Gesamtzahl der
+              Nachrichten, die gewählte Sprache, Ihre Frage an die KI und, falls
+              Sie ihn angeben, Ihr Hintergrund zum Chat; Frage, Hintergrund und
+              Nachrichten an den KI-Coach werden auf dieselbe Weise
+              anonymisiert. Die Auszüge können trotzdem Angaben enthalten, die
+              Rückschlüsse auf Personen zulassen, etwa Namen weiterer Personen,
+              Orte oder Ereignisse, die im Chat erwähnt werden.
+            </p>
+            <p>
+              Die Daten gehen an unsere Cloud Function bei Google Cloud (siehe
+              unten), die sie an den KI-Anbieter weiterleitet und dessen Antwort
+              an Ihren Browser zurückgibt. Erst dort setzt Ihr Browser die
+              echten Namen wieder ein. Wir speichern weder die Auszüge noch die
+              Antworten. Damit wir die Nutzung begrenzen können, zählen wir die
+              Auswertungen je Tag: bei Abonnenten unter ihrer Abo-Kennung, bei
+              der kostenlosen Vorschau unter einem Hashwert aus IP-Adresse und
+              Datum, der nach zwei Tagen gelöscht wird. Bei Abonnenten prüft
+              unser Server dazu E-Mail-Adresse und Abo-Kennung (bzw. den
+              Kaufbeleg aus der App); diese Angaben erhält der KI-Anbieter
+              nicht.
+            </p>
+            <h4>Empfänger:</h4>
+            <p>
+              Welchen KI-Anbieter wir nutzen, legen wir in unserer Konfiguration
+              fest; derzeit ist das OpenAI. Empfänger ist entweder die OpenAI,
+              L.L.C., 1455 3rd Street, San Francisco, CA 94158, USA, oder die
+              Anthropic, PBC, 548 Market Street, PMB 90375, San Francisco, CA
+              94104, USA, jeweils als unser Auftragsverarbeiter. Bei OpenAI
+              haben wir das Speichern der Anfragen zum späteren Abruf
+              abgeschaltet. Die Anbieter können Anfragen nach ihren Bedingungen
+              für API-Kunden dennoch für einen begrenzten Zeitraum aufbewahren,
+              etwa um Missbrauch zu erkennen; nach diesen Bedingungen verwenden
+              sie die Daten nicht zum Training ihrer Modelle.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Art. 6 Abs. 1 lit. b DSGVO: die Durchführung der von Ihnen
+              angeforderten Auswertung, bei Abonnenten als Teil des Vertrags.
+              Soweit die Auszüge Angaben über andere Personen im Chat enthalten,
+              Art. 6 Abs. 1 lit. f DSGVO: Ihr und unser berechtigtes Interesse
+              an der gewünschten Auswertung. Deren Interessen schützen wir,
+              indem Namen und Kontaktdaten vor dem Absenden ersetzt werden und
+              wir nichts davon speichern.
+            </p>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              USA. Die Übermittlung an den KI-Anbieter stützen wir auf die
+              Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
+              DSGVO).
+            </p>
+            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
+            <p>
+              Die Cloud-KI ist freiwillig. Auf Geräten, die es unterstützen,
+              läuft die KI-Auswertung auch ganz auf Ihrem Gerät, ohne dass
+              Inhalte übertragen werden.
+            </p>
+
+            <h3 id="ki-modelle">
+              Herunterladen der KI-Modelle (KI auf dem Gerät und
+              Sprachnachrichten)
+            </h3>
+            <p>
+              Für die KI-Auswertung auf Ihrem Gerät und für das Umwandeln von
+              Sprachnachrichten in Text lädt Ihr Browser beim ersten Mal ein
+              KI-Modell herunter: die Modelldateien von Hugging Face (Hugging
+              Face, Inc., 20 Jay Street, Suite 620, Brooklyn, NY 11201, USA) und
+              für die KI-Auswertung zusätzlich eine Programmbibliothek von
+              GitHub (GitHub, Inc., siehe oben). Dabei erhalten diese Anbieter
+              Ihre IP-Adresse, den Zeitpunkt, die angeforderte Datei und Angaben
+              zu Ihrem Browser. Ihr Chat wird dabei nicht übertragen; er wird
+              anschließend auf Ihrem Gerät ausgewertet. Der Browser speichert
+              die Modelle in seinem Cache.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Art. 6 Abs. 1 lit. b DSGVO (die von Ihnen gewünschte Funktion) und
+              Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse, große
+              Modelldateien nicht selbst ausliefern zu müssen).
+            </p>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              USA. GitHub, Inc. ist unter dem EU-US Data Privacy Framework
+              zertifiziert. Für Hugging Face gelten deren
+              Datenschutzbestimmungen:
+              <a
+                href="https://huggingface.co/privacy"
+                rel="noopener nofollow"
+                target="_blank"
+                >https://huggingface.co/privacy</a
+              >.
+            </p>
+
+            <h3 id="teilen-links">Teilen-Links</h3>
+            <p>
+              Wenn Sie eine Auswertung, eine Wrapped-Geschichte oder eine
+              KI-Auswertung per Link teilen, verschlüsselt Ihr Browser die
+              geteilten Inhalte (AES-GCM mit 256 Bit) und legt nur die
+              verschlüsselten Daten in unserer Datenbank (Google Cloud
+              Firestore) ab. Der Schlüssel steht ausschließlich im Link hinter
+              dem „#“, den Browser nicht an Server senden. Ohne den
+              vollständigen Link können weder wir noch Google die Inhalte lesen.
+              Wer den Link hat, kann sie öffnen; geben Sie ihn daher nur an
+              Personen weiter, die sie sehen sollen.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Art. 6 Abs. 1 lit. b DSGVO (die von Ihnen gewünschte Funktion).
+            </p>
+            <h4>Speicherdauer:</h4>
+            <p>
+              Die verschlüsselten Daten werden derzeit nicht automatisch
+              gelöscht. Weil wir sie ohne den Link niemandem zuordnen können,
+              nennen Sie uns zur Löschung bitte den Link.
+            </p>
+
+            <h3 id="firebase">Server und Datenbank (Google Firebase)</h3>
+            <p>
+              Für die Funktionen, die einen Server brauchen, nutzen wir die
+              Datenbank Cloud Firestore und Cloud Functions von Google Firebase
+              bzw. Google Cloud: die Prüfung von Abos und den Bezahlvorgang, die
+              Cloud-KI, Teilen-Links, das Kontaktformular und unsere E-Mails
+              sowie die Freischaltung in der iOS-App. Bei jeder dieser Anfragen
+              erhält Google auch Ihre IP-Adresse und technische Angaben zu Ihrem
+              Browser. Unsere Cloud Functions laufen in einem Rechenzentrum von
+              Google in den USA.
+            </p>
+            <h4>Anbieter:</h4>
+            <p>
+              Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
+              Irland, als unser Auftragsverarbeiter.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Die der jeweiligen Funktion (siehe die einzelnen Abschnitte); für
+              den Betrieb der Server Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              USA. Die Google LLC ist unter dem EU-US Data Privacy Framework
+              zertifiziert.
+            </p>
+
+            <h3 id="kontakt">Kontaktformular und E-Mails</h3>
+            <h4>Kontaktformular:</h4>
+            <p>
+              Über das Kontaktformular („Schreib uns“) senden Sie uns Ihren
+              Namen, Ihre E-Mail-Adresse, Ihre Nachricht, eine Bewertung und die
+              Sprache der Website. Diese Angaben legen wir in unserer Datenbank
+              ab; von dort werden sie per E-Mail an uns zugestellt. Wir
+              verwenden sie, um Ihre Anfrage zu beantworten, und speichern sie,
+              solange das dafür erforderlich ist. Rechtsgrundlage ist unser
+              berechtigtes Interesse, Ihre Anfrage zu beantworten (Art. 6 Abs. 1
+              lit. f DSGVO), bzw. Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage
+              einen Vertrag betrifft.
+            </p>
+            <h4>Erinnerung an die kostenlose Wrapped-Analyse:</h4>
+            <p>
+              Wenn Sie sich daran erinnern lassen, dass Ihre nächste kostenlose
+              Wrapped-Analyse verfügbar ist, speichern wir Ihre E-Mail-Adresse,
+              die Sprache und den Zeitpunkt, ab dem die Analyse wieder verfügbar
+              ist. Am Morgen darauf (8 Uhr deutscher Zeit) senden wir Ihnen
+              einmalig eine E-Mail und löschen den Eintrag. Rechtsgrundlage:
+              Art. 6 Abs. 1 lit. b DSGVO (Ihre Anfrage).
+            </p>
+            <h4>Versand:</h4>
+            <p>
+              Unsere E-Mails (Kontaktformular, Abo-Bestätigung, Erinnerung, Code
+              für die App-Freischaltung) versendet die Firebase-Erweiterung
+              „Trigger Email“ aus unserer Datenbank über unseren E-Mail-Server.
+            </p>
+
+            <h3 id="sentry">Fehlerüberwachung mit Sentry</h3>
+            <h4>Art und Zweck der Verarbeitung:</h4>
+            <p>
+              Um Fehler auf der Website zu erkennen und zu beheben, nutzen wir
+              den Dienst Sentry. Tritt in Ihrem Browser ein Fehler auf, werden
+              die Fehlermeldung mit technischem Ablauf (Stacktrace), die
+              aufgerufene Adresse (ohne die Schlüssel von Teilen-Links), Angaben
+              zu Browser, Betriebssystem und Gerät sowie der Zeitpunkt an Sentry
+              übermittelt; scheitert die KI auf Ihrem Gerät, auch Angaben zur
+              Grafikkarte. Außerdem misst Sentry die Ladezeiten der Seiten.
+              Dabei wird Ihre IP-Adresse übermittelt. Inhalte Ihrer Chats geben
+              wir nicht gezielt an Sentry weiter; wir können aber nicht
+              ausschließen, dass eine Fehlermeldung im Einzelfall Bruchstücke
+              der gerade verarbeiteten Daten enthält.
+            </p>
+            <p>
+              Nach einem Fehler kann ein Fenster erscheinen, in dem Sie uns
+              freiwillig beschreiben können, was passiert ist, und dabei Name
+              und E-Mail-Adresse angeben. Diese Angaben gehen ebenfalls an
+              Sentry.
+            </p>
+            <h4>Anbieter:</h4>
+            <p>
+              Functional Software, Inc. (Sentry), 45 Fremont Street, 8th Floor,
+              San Francisco, CA 94105, USA, als unser Auftragsverarbeiter:
+              <a
+                href="https://sentry.io/privacy/"
+                rel="noopener nofollow"
+                target="_blank"
+                >https://sentry.io/privacy/</a
+              >.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist eine
+              stabile, fehlerfreie Website.
+            </p>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              USA. Functional Software, Inc. ist unter dem EU-US Data Privacy
+              Framework zertifiziert.
+            </p>
+            <h4>Speicherdauer:</h4>
+            <p>
+              Sentry löscht die Fehlerdaten nach Ablauf der Speicherfrist
+              unseres Tarifs automatisch.
+            </p>
+
+            <h3 id="ios-app">WhatsAnalyze-App für iOS</h3>
+            <p>
+              Diese Datenschutzerklärung gilt auch für unsere iOS-App, soweit
+              sie unsere Server nutzt:
+            </p>
+            <ul>
+              <li>
+                Käufe im App Store wickelt Apple ab (Apple Distribution
+                International Ltd., Hollyhill Industrial Estate, Hollyhill,
+                Cork, Irland); Zahlungsdaten erhalten wir nicht. Für die
+                Cloud-KI sendet die App den von Apple signierten Kaufbeleg Ihres
+                Pro-Abos an unseren Server. Wir prüfen ihn und können bei Apple
+                den aktuellen Status des Abos abfragen. Die Auswertungen je Tag
+                zählen wir unter der ursprünglichen Transaktionsnummer.
+              </li>
+              <li>
+                Ein Abo von der Website schalten Sie in der App mit Ihrer
+                E-Mail-Adresse frei: Wir senden Ihnen einen sechsstelligen Code
+                per E-Mail. Den Code und die Zähler gegen Missbrauch speichern
+                wir nur als Hashwerte und mit Ablaufzeit. Nach Eingabe des Codes
+                erhält die App einen signierten Nachweis, der höchstens eine
+                Woche gilt und regelmäßig erneuert wird.
+              </li>
+              <li>Die Cloud-KI der App funktioniert wie oben beschrieben.</li>
+            </ul>
+            <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+
+            <h3>SSL-/TLS-Verschlüsselung</h3>
             <p>
               Um die Sicherheit Ihrer Daten bei der Übertragung zu schützen,
               verwenden wir dem aktuellen Stand der Technik entsprechende
-              Verschlüsselungsverfahren (z. B. SSL) über HTTPS.
+              Verschlüsselungsverfahren (TLS) über HTTPS.
             </p>
             <hr />
             <h3>Information über Ihr Widerspruchsrecht nach Art. 21 DSGVO</h3>
@@ -1334,6 +1278,13 @@
               von Rechtsansprüchen.
             </p>
             <h4>Empfänger eines Widerspruchs</h4>
+            <p>
+              Ihren Widerspruch richten Sie bitte formlos an
+              <a href="mailto:privacy@whatsanalyze.com"
+                >privacy@whatsanalyze.com</a
+              >
+              oder an die oben genannte Anschrift.
+            </p>
             <hr />
             <h3>Änderung unserer Datenschutzbestimmungen</h3>
             <p>
@@ -1343,14 +1294,13 @@
               umzusetzen, z.B. bei der Einführung neuer Services. Für Ihren
               erneuten Besuch gilt dann die neue Datenschutzerklärung.
             </p>
-            <h3>Fragen an den Datenschutzbeauftragten</h3>
+            <h3>Fragen zum Datenschutz</h3>
             <p>
               Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte
-              eine E-Mail oder wenden Sie sich direkt an die für den Datenschutz
-              verantwortliche Person in unserer Organisation:
+              eine E-Mail an
               <a href="mailto:privacy@whatsanalyze.com"
                 >privacy@whatsanalyze.com</a
-              >
+              >.
             </p>
           </section>
         </article>
@@ -1360,10 +1310,13 @@
 </template>
 
 <script>
+import { useConsent } from "~/composables/useConsent";
+
 export default {
   name: "Impressum",
   setup() {
-    return { localePath: useLocalePath() };
+    const { openSettings } = useConsent();
+    return { localePath: useLocalePath(), openConsentSettings: openSettings };
   },
   data() {
     return { contactDialog: false };
@@ -1408,6 +1361,8 @@ export default {
     line-height: 1.3;
     color: $wa-ink;
     margin: 2.25rem 0 0.6rem;
+    // The consent banner links to #google-analytics: land below the header.
+    scroll-margin-top: 5rem;
   }
 
   // The privacy policy's per-purpose labels ("Rechtsgrundlage:",
@@ -1474,6 +1429,11 @@ export default {
   padding: 0.9rem 1.2rem;
   margin: 0 0 1.5rem;
   font-size: 0.95rem;
+}
+
+.impressum .impressum__stand {
+  font-size: 0.9rem;
+  color: $wa-ink-faint;
 }
 
 .impressum__toc {
