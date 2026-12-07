@@ -1,0 +1,191 @@
+# Stripe Managed Payments
+
+From the WhatsAnalyze GbR's start on 01.01.2027, new web purchases are meant
+to go through [Stripe Managed Payments](https://docs.stripe.com/payments/managed-payments).
+There, Stripe sells "through Link" as merchant of record. Stripe calculates,
+collects and remits sales tax and VAT in 80+ countries and sends the customer
+the receipts and invoices. The GbR's own sales tax exposure abroad (EU OSS
+above €10,000, the UK, US states, Brazil) then falls away for new sales.
+
+This is not tax advice. The German treatment of the GbR's supply to Stripe
+(see "For the tax advisor") is for the tax advisor to confirm.
+
+## What changed in the code
+
+- `functions/src/stripe/checkoutParams.ts` (new): builds the Checkout Session
+  for both models and reads the switch. With Managed Payments on, it adds
+  `managed_payments: { enabled: true }`. Every session and subscription is
+  tagged with `metadata.sales_model` = `managed_payments` or `direct`.
+- `createCheckoutSession` uses it. Prices, the intro coupon, URLs and GA
+  metadata stay as before.
+- `stripeWebhook`:
+  - Fulfilment is unchanged. Subscriptions still unlock on
+    `invoice.payment_succeeded` (`subscription_create` / `subscription_cycle`).
+    One-time PDF purchases still unlock in the browser, after
+    `getCheckoutSession` reports `payment_status: "paid"`.
+  - One-time purchases are now also reported to GA4 on
+    `checkout.session.async_payment_succeeded`. Managed Payments offers more
+    local payment methods, and some of them settle after the redirect.
+  - GA4 revenue is net of the tax in the charge (`total_details.amount_tax`,
+    `total_taxes`). Under direct sales there is no tax line, so the numbers
+    are unchanged.
+- Tests: `functions/test/checkout.test.mjs`.
+
+The Stripe API version (`2026-08-26.dahlia`) is already newer than the
+`2025-03-31.basil` Managed Payments needs. No preview header is required.
+
+No Kleinunternehmer / § 19 UStG text is added anywhere. Under Managed
+Payments, Stripe/Link is the seller on the receipt, and the text must not go
+there. It belongs only in the fallback below.
+
+## The switch
+
+`STRIPE_MANAGED_PAYMENTS`, a functions param, set per project in
+`functions/.env.whatsanalyze-80665` (prod) and `functions/.env.whatsanalyze-wrapped`
+(dev):
+
+| Value | Effect |
+| --- | --- |
+| `off` (default, also when unset) | direct sales, as today |
+| `on` | every new checkout goes through Managed Payments |
+| `2027-01-01T00:00:00+01:00` | direct until that instant, Managed Payments after |
+
+Use the timestamp for go-live. Deploy the functions with it in December, and
+the switch happens at midnight on its own. A typo or any other value means
+`off`.
+
+To roll back, set `off` and run `pnpm deploy-functions:prod`. This affects only
+new checkouts. A subscription stays in the model it was sold under.
+
+## What the switch does not move
+
+**Existing subscriptions.** Stripe: "You can only enable Managed Payments for
+new subscriptions purchased through a Managed Payments Checkout Session.
+Existing subscriptions aren't eligible."
+([update-checkout](https://docs.stripe.com/payments/managed-payments/update-checkout)).
+Subscribers from before the switch keep renewing as direct sales by the account
+holder. From 01.01.2027 that is the GbR, so those renewals still count toward
+the Kleinunternehmer limit and the foreign VAT thresholds. The terms mention
+transferring existing subscriptions, but the docs give no way to do it. If
+that volume matters, ask Stripe support. Otherwise let them run out.
+
+**The iOS app.** It sells through the App Store and is out of scope.
+
+## Manual steps in the Stripe Dashboard (Adrian)
+
+Do these in **test mode first**, then in live mode, before 01.01.2027.
+
+1. **Business details → GbR.** Settings → Business → Account details / Public
+   details:
+   - Legal entity: partnership (GbR)
+   - Name: WhatsAnalyze GbR
+   - Address: c/o Spirit Four, Bavariafilmplatz 7, Gebäude 49, 82031 Grünwald
+   - Tax number: to follow, after the ELSTER registration
+   - Statement descriptor: under Managed Payments it shows as
+     `LINK.COM* <descriptor>`, so keep it short, e.g. `WHATSANALYZE`.
+   - Stripe will likely re-verify the representative and the owners. All
+     four partners hold 25 %, and each may have to be listed.
+2. **Activate Managed Payments**: Settings → Managed Payments (or the
+   [product page](https://stripe.com/managed-payments)). Stripe reviews
+   eligibility "by business type and region". Read and accept the
+   Managed Payments terms ([SSA service terms, section "Stripe Managed
+   Payments"](https://stripe.com/legal/ssa-service-terms)). Pay attention to
+   the self-billing clause (4.5) and its opt-out. See "For the tax advisor".
+3. **Product tax codes.** Every product sold needs an eligible tax code:
+   - Pro subscription: `txcd_10103000` (SaaS, personal use)
+   - Full PDF (one-time): `txcd_10103000` too, or ask the advisor whether
+     `txcd_10103100` (SaaS, electronic download, personal use) fits better
+   Products → each product → Tax code. These are the products behind the
+   prices in `nuxt.config.js` and `PRO_PRICE_ID` / `ONE_TIME_PRICE_ID`, live
+   and test.
+4. **Price tax behaviour → inclusive.** Stripe adds tax on top of a price
+   with no tax behaviour ("default is exclusive"). The site advertises
+   €4.99 / €9.99 and the PDF price as final prices. On each price, set
+   *Include tax in price* (`tax_behavior: inclusive`). This is a one-time
+   setting on a price that has none, so no new price ids are needed. If a
+   price already has `exclusive`, create a new inclusive price and update
+   the ids in `nuxt.config.js`, `PRO_PRICE_ID` / `ONE_TIME_PRICE_ID` and
+   `utils/pricing.ts`, as `common.ts` describes. Without this step, an EU
+   customer pays 19–27 % more than the site shows.
+5. **Managed Payments settings.** Refunds: Stripe approves eligible
+   customer refund requests automatically, and you can change that.
+   Disputes: Stripe responds for you. Klarna/Afterpay are off by default.
+6. **Invoice settings** (for countries Stripe does not cover for tax, where
+   the invoice shows your company): GbR name and address. Do not put the § 19
+   text in the default footer while Managed Payments is on, because it would
+   appear on Link-issued documents too. Ask the advisor first.
+7. **Test in test mode** (dev project, `STRIPE_MANAGED_PAYMENTS=on` in
+   `functions/.env.whatsanalyze-wrapped`, `pnpm deploy-functions:dev`):
+   - **Subscription with the intro coupon.** The Managed Payments docs
+     neither list `discounts` as supported nor as rejected. If Stripe
+     rejects the coupon, checkout fails with an error in the function log.
+     In that case you need another way to offer the €4.99 first month
+     before switching live. Do not just empty `INTRO_COUPON_ID`, because the
+     site would still advertise €4.99.
+   - The one-time PDF: pay, come back, and the download starts.
+   - The webhook writes `subscriptions/<customer>`, the confirmation mail
+     arrives, and "Manage Subscription" opens the Customer Portal.
+   - The receipt comes from Link and says "Sold through Link".
+8. **Go-live.** Set `STRIPE_MANAGED_PAYMENTS=2027-01-01T00:00:00+01:00` in
+   `functions/.env.whatsanalyze-80665` and run `pnpm deploy-functions:prod`
+   in December.
+
+Also check the legal pages (Impressum/AGB/Widerruf). For new purchases they
+should say the contract of sale is with Link/Stripe as merchant of record.
+This code change does not touch those texts.
+
+## Fees
+
+3.5 % per successful transaction, on top of the standard Stripe processing
+fees. There are no setup or monthly fees. Disputes cost €20 each.
+([stripe.com/managed-payments](https://stripe.com/managed-payments),
+[pricing](https://stripe.com/pricing)). In reports, the `fee` column includes
+the tax Stripe withheld. The `withheld_tax` and `fee_net_of_withheld_tax`
+columns split it out.
+
+## For the tax advisor
+
+Quoted from the Managed Payments terms
+([stripe.com/legal/ssa-service-terms](https://stripe.com/legal/ssa-service-terms),
+section "Stripe Managed Payments", last modified 28.09.2026):
+
+- Contracting party: "provided by Stripe's Affiliate, Sold through Link, LLC
+  ("SMP")". No separate EEA entity is named for Managed Payments. Card
+  acquiring in the EEA is done by Stripe Technology Europe, Limited.
+- "SMP is the merchant of record for Transactions". "SMP is not the seller of
+  record, SMP does not have or receive possession of the Product, and SMP will
+  not book the revenue". SMP may be treated as "an electronic interface
+  operator, marketplace operator, commissionaire, agent or deemed supplier".
+- Self-billing (4.5): "User agrees to a self-billing arrangement for User's
+  deemed provision of the Product to SMP … User must not issue its own
+  invoices to SMP". "User must provide SMP its Indirect Tax registration
+  number (e.g., VAT/GST number)". This can be opted out of in writing.
+- Tax inclusive (4.1(d)): "the amounts payable by SMP to the User for the
+  Product are inclusive of any Indirect Taxes that apply to the deemed supply".
+- 5(a): "Failure to provide SMP a valid VAT or GST identification number may
+  result in the assessment and applicability of Taxes".
+- Refunds and disputes (3.3, 3.4): Stripe may refund within 60 days. The
+  seller is liable for them, debited from the balance.
+
+Questions for the advisor:
+
+- How the deemed supply to Sold through Link, LLC (a US company) is treated
+  for a Kleinunternehmer, and whether it counts toward the § 19 limits.
+- Whether the GbR needs a USt-IdNr for the self-billing clause, or whether
+  it should opt out of self-billing and issue its own invoices with the § 19
+  note.
+- How the direct-sale renewals of pre-2027 subscribers are treated (see
+  above).
+
+## Fallback: direct sales
+
+If Managed Payments is not approved for the GbR, or is rolled back, leave
+the switch `off`. Then:
+
+- Turn on Stripe Tax in **monitoring only**: registrations and thresholds,
+  no tax calculation (`automatic_tax` stays off, as in the code today).
+- Add the Kleinunternehmer note to the invoice footer in the Dashboard
+  (Settings → Billing → Invoices → Default footer):
+  "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet."
+- Watch the €25,000 limit for the founding year and the €10,000 EU threshold
+  for cross-border sales.

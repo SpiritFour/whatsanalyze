@@ -3,12 +3,17 @@ import {
   ensureSameOrigin,
   getStripe,
   introCouponId,
+  managedPaymentsSetting,
   oneTimePriceId,
   proPriceId,
   stripeSecretKey,
   validateOrigin,
 } from "./common";
 import * as logger from "firebase-functions/logger";
+import {
+  buildCheckoutSessionParams,
+  managedPaymentsActive,
+} from "./checkoutParams";
 
 interface CreateCheckoutSessionRequest {
   priceId?: string;
@@ -100,29 +105,30 @@ export const createCheckoutSession = onCall(
       ensureSameOrigin(data.cancelUrl, origin, "cancelUrl") || defaultCancelUrl;
 
     const metadata = analyticsMetadata(data);
+    const managedPayments = managedPaymentsActive(
+      managedPaymentsSetting.value(),
+    );
 
     try {
-      const session = await stripe.checkout.sessions.create({
-        mode,
-        line_items: [
-          {
-            price,
-            quantity: 1,
-          },
-        ],
-        discounts: introCoupon ? [{ coupon: introCoupon }] : undefined,
-        success_url,
-        cancel_url,
-        metadata,
-        // Renewals arrive as invoices months later, long after the checkout
-        // session is gone, so the subscription has to carry its own copy.
-        subscription_data: mode === "subscription" ? { metadata } : undefined,
-      });
+      const session = await stripe.checkout.sessions.create(
+        buildCheckoutSessionParams({
+          mode,
+          price,
+          introCoupon,
+          successUrl: success_url,
+          cancelUrl: cancel_url,
+          metadata,
+          managedPayments,
+        }),
+      );
 
       // ❗ onCall cannot redirect → return the URL.
       return { url: session.url };
     } catch (error: any) {
-      logger.error("Error creating checkout session:", error);
+      logger.error("Error creating checkout session:", {
+        managedPayments,
+        error,
+      });
       throw new HttpsError("internal", error.message);
     }
   },
