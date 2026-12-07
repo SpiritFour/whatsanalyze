@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/nuxt";
 import { isContextOverflow, localErrorCause } from "~/utils/ai/localErrors";
+import { createWorkerRunner } from "~/utils/ai/localWorker";
 import { checkLocalDevice } from "~/utils/ai/localCheck";
 import { namePeopleByAlias, withoutThinking } from "~/utils/ai/localReport";
 import { readChat } from "~/utils/ai/onDevice/pipeline";
@@ -134,7 +135,13 @@ const storage = {
   },
 };
 
-let worker: Worker | null = null;
+const runner = createWorkerRunner(
+  () =>
+    new Worker(new URL("./llm.worker.ts", import.meta.url), {
+      type: "module",
+    }),
+  isContextOverflow,
+);
 
 const isMobile = () =>
   (navigator as any).userAgentData?.mobile ??
@@ -271,9 +278,6 @@ export function meteredConnection(): "cellular" | "unknown" | null {
   return isMobile() ? "unknown" : null;
 }
 
-/** The request in flight, so stopLocalModel can end it. */
-let stopPending: ((_error: Error) => void) | null = null;
-
 /** What the model wrote, and why it stopped ("length" means cut off). */
 interface Completion {
   content: string;
@@ -287,10 +291,6 @@ function complete(
   request: object,
   onProgress: (_progress: AiProgress) => void,
 ): Promise<Completion> {
-  worker ??= new Worker(new URL("./llm.worker.ts", import.meta.url), {
-    type: "module",
-  });
-  const w = worker;
   // Leaving the page normally is not a crash.
   const clearRunning = () => storage.set(RUNNING_KEY, null);
   const markRunning = (at: AiProgress["phase"] | "coach") =>
@@ -299,30 +299,26 @@ function complete(
   window.addEventListener("pagehide", clearRunning);
   let download = { progress: 0, elapsed: 0 };
 
-  return new Promise<Completion>((resolve, reject) => {
-    stopPending = reject;
-    w.onmessage = ({ data }) => {
-      if (data.type === "progress") {
-        download = { progress: data.progress, elapsed: data.elapsed };
+  return runner
+    .run(model.id, request, {
+      onProgress: (progress, elapsed) => {
+        download = { progress, elapsed };
         onProgress({ phase: "download", ...download });
-        markRunning(data.progress < 1 ? "download" : phase);
-        if (data.progress >= 1) storage.set(DOWNLOADED_KEY, model.id);
-      } else if (data.type === "retry") {
-        onProgress({ phase: "download", ...download, retry: data.attempt });
-      } else if (data.type === "done") {
-        resolve({
-          content: withoutThinking(data.content),
-          finish: data.finish,
-        });
-      } else reject(new Error(data.message));
-    };
-    w.onerror = (event) => reject(new Error(event.message));
-    w.postMessage({ model: model.id, request });
-  }).finally(() => {
-    stopPending = null;
-    clearRunning();
-    window.removeEventListener("pagehide", clearRunning);
-  });
+        markRunning(progress < 1 ? "download" : phase);
+        if (progress >= 1) storage.set(DOWNLOADED_KEY, model.id);
+      },
+      onRetry: (attempt) => {
+        onProgress({ phase: "download", ...download, retry: attempt });
+      },
+    })
+    .then(({ content, finish }) => ({
+      content: withoutThinking(content),
+      finish,
+    }))
+    .finally(() => {
+      clearRunning();
+      window.removeEventListener("pagehide", clearRunning);
+    });
 }
 
 /**
@@ -331,9 +327,7 @@ function complete(
  * "stopped", which is not a failure.
  */
 export function stopLocalModel() {
-  worker?.terminate();
-  worker = null;
-  stopPending?.(new Error("stopped"));
+  runner.stop();
 }
 
 const thinkingOff = (model: LocalModel) =>
