@@ -14,8 +14,12 @@
       class="landing-section__inner"
       :class="{ 'landing-reveal': pending, 'is-visible': visible }"
     >
-      <p v-if="eyebrow" class="landing-section__eyebrow">{{ eyebrow }}</p>
-      <h2 v-if="title" class="landing-section__title">{{ title }}</h2>
+      <p v-if="eyebrow || $slots.eyebrow" class="landing-section__eyebrow">
+        <slot name="eyebrow">{{ eyebrow }}</slot>
+      </p>
+      <h2 v-if="title || $slots.title" class="landing-section__title">
+        <slot name="title">{{ title }}</slot>
+      </h2>
       <p v-if="text" class="landing-section__text">{{ text }}</p>
       <slot />
     </div>

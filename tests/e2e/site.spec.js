@@ -29,43 +29,110 @@ test.describe("the analyzer", () => {
     await expect(page.locator("#uploadmytextfile")).toBeAttached();
   });
 
-  test("names each supported app in turn without moving the page", async ({
+  test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
+    hasTouch,
     page,
   }) => {
     await page.goto("/");
     const title = page.getByRole("heading", { level: 1 });
-    const below = page.getByRole("navigation", { name: "Works with" });
-    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
-    const before = [await title.boundingBox(), await below.boundingBox()];
-
-    await expect(title).toHaveText("Analyze your Signal Chat in Seconds", {
-      timeout: 8000,
+    const apps = page.getByRole("group", { name: "Works with" });
+    const whatsapp = apps.getByRole("button", {
+      name: "WhatsApp",
+      exact: true,
     });
-    // Let the new word settle in.
-    await page.waitForTimeout(800);
-    expect([await title.boundingBox(), await below.boundingBox()]).toEqual(
-      before,
+    const instagram = apps.getByRole("button", {
+      name: "Instagram",
+      exact: true,
+    });
+    await expect(instagram.locator("svg")).toBeVisible();
+    await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+
+    // The previous homepage switched the highlighted brand every 3.2 seconds.
+    await page.waitForTimeout(3500);
+    await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+
+    for (const [app, instructions, color] of [
+      ["Signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
+      ["Telegram", /Machine-readable JSON/, "rgb(83, 182, 230)"],
+      ["Messenger", /separate secure-storage download/, "rgb(77, 154, 255)"],
+      ["Instagram", /Select your Instagram profile/, "rgb(247, 119, 165)"],
+    ]) {
+      const button = apps.getByRole("button", { name: app, exact: true });
+      if (hasTouch) await button.tap();
+      else await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(apps.locator('[aria-pressed="true"]')).toHaveCount(1);
+      await expect(title).toHaveText(`Analyze your ${app} Chat in Seconds`);
+      await expect(title.locator(".messenger-word__current")).toHaveCSS(
+        "color",
+        color,
+      );
+      await expect(page.locator("#dropzone-slot")).toContainText(
+        `Drop your ${app} chat export here`,
+      );
+      await expect(page.locator("#export-guide")).toContainText(instructions);
+      await expect(
+        page.getByRole("heading", { name: `Save your ${app} chat as a PDF` }),
+      ).toBeAttached();
+      await expect(
+        page.getByRole("heading", { name: `FAQs about ${app} chats` }),
+      ).toBeAttached();
+      await expect(page.getByTestId("home-wrapped")).toContainText(
+        `${app} Wrapped`,
+      );
+      await expect(page).toHaveURL(/\/$/);
+    }
+
+    if (hasTouch) await whatsapp.tap();
+    else await whatsapp.click();
+    await expect(
+      page
+        .locator("#export-guide")
+        .getByRole("tab", { name: "Android", exact: true }),
+    ).toBeAttached();
+    await expect(page.getByTestId("home-wrapped")).toContainText(
+      "WhatsApp Wrapped",
     );
   });
 
-  test("links every supported app to its export guide", async ({ page }) => {
+  test("links the selected messenger to its export guide and Wrapped", async ({
+    page,
+  }) => {
     await page.goto("/");
-    const apps = page.getByRole("navigation", { name: "Works with" });
-    await expect(apps.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
-      "href",
-      /\/how-to-export-your-whatsapp-chat\/?$/,
-    );
-    await apps.getByRole("link", { name: "Signal" }).click();
-    await expect(page).toHaveURL(/\/how-to-export-your-signal-chat\/?$/);
+    const guide = page.locator("#export-guide");
     await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "How to export a Signal chat",
-      }),
+      guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
+    ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
+    await page
+      .getByRole("group", { name: "Works with" })
+      .getByRole("button", { name: "Signal", exact: true })
+      .click();
+    await expect(
+      guide.getByRole("link", { name: /Detailed Signal export guide/ }),
+    ).toHaveAttribute("href", /\/how-to-export-your-signal-chat\/?$/);
+
+    await page.getByTestId("home-wrapped").click();
+    await expect(page).toHaveURL(/\/wrapped\/?\?messenger=signal$/);
+    await expect(page).toHaveTitle(/^Signal Wrapped 20\d\d/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
     ).toBeVisible();
+    await expect(page.locator("#guide")).toContainText("main.jsonl");
+    await expect(page.locator("label[for='dropzone-file']")).toContainText(
+      "Drop your Signal chat export here",
+    );
+    await page.reload();
     await expect(
-      page.locator("#dropzone-slot input[type=file]"),
-    ).toBeAttached();
+      page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
+    ).toBeVisible();
+    await page.goto("/");
+    await expect(
+      page
+        .getByRole("group", { name: "Works with" })
+        .getByRole("button", { name: "WhatsApp", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 
   test("analyzes a chat without sending its contents anywhere", async ({

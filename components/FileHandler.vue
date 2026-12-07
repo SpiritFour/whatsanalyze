@@ -55,10 +55,10 @@
           <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
         </span>
         <span class="file-handler__title">
-          {{ $t("toolDropzone.dropTitle") }}
+          <slot name="title">{{ $t("toolDropzone.dropTitle") }}</slot>
         </span>
         <span class="file-handler__subtitle">
-          {{ $t("toolDropzone.dropSubtitle") }}
+          <slot name="subtitle">{{ $t("toolDropzone.dropSubtitle") }}</slot>
         </span>
         <span class="file-handler__button">
           <v-icon size="18">mdi-file-upload-outline</v-icon>

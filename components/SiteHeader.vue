@@ -112,10 +112,15 @@ import { storeToRefs } from "pinia";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useLibrary } from "~/composables/useLibrary";
+import {
+  getSupportedMessenger,
+  wrappedLandingLocation,
+} from "~/utils/messengers/supported";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
+const activeMessenger = useState("home-messenger", () => "whatsapp");
 const { isSubscriptionValid } = storeToRefs(useSubscriptionStore());
 // Read after mount only: the persisted subscription is restored in the
 // browser, and rendering it on the server would mismatch on hydration.
@@ -159,6 +164,9 @@ const atProductRoot = computed(
     route.path.replace(/\/$/, "") ===
     PRODUCT_ROOTS[currentProduct.value]().replace(/\/$/, ""),
 );
+const atHome = computed(
+  () => currentProduct.value === "analyzer" && atProductRoot.value,
+);
 
 const PRODUCT_ORDER = ["analyzer", "wrapped", "tools"];
 
@@ -174,7 +182,11 @@ const otherProducts = computed(() => {
       icon: "mdi-chart-box-outline",
     },
     wrapped: {
-      to: localePath("/wrapped"),
+      to: localePath(
+        wrappedLandingLocation(
+          atHome.value ? activeMessenger.value : "whatsapp",
+        ),
+      ),
       label: "Wrapped",
       icon: "mdi-star-four-points-outline",
     },
@@ -198,7 +210,9 @@ const otherProducts = computed(() => {
  */
 const supportLinks = computed(() => {
   const onWrapped = currentProduct.value === "wrapped";
-  const wrappedHome = localePath("/wrapped");
+  const messenger = getSupportedMessenger(
+    mounted.value ? route.query.messenger : undefined,
+  ).id;
 
   return [
     {
@@ -215,13 +229,17 @@ const supportLinks = computed(() => {
     },
     {
       // The main site keeps its privacy statement inside the imprint page.
-      to: onWrapped ? `${wrappedHome}#privacy` : localePath("/impressum"),
+      to: onWrapped
+        ? localePath(wrappedLandingLocation(messenger, "#privacy"))
+        : localePath("/impressum"),
       label: t("nav.privacy"),
     },
     {
       to: onWrapped
-        ? `${wrappedHome}#guide`
-        : localePath("/how-to-export-your-whatsapp-chat"),
+        ? localePath(wrappedLandingLocation(messenger, "#guide"))
+        : atHome.value && activeMessenger.value !== "whatsapp"
+          ? localePath(getSupportedMessenger(activeMessenger.value).guide)
+          : localePath("/how-to-export-your-whatsapp-chat"),
       label: t("nav.exportGuide"),
     },
   ];

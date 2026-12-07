@@ -1,5 +1,8 @@
 <template>
-  <div class="landing-page">
+  <div
+    class="landing-page home-landing"
+    :style="{ '--messenger-brand': selectedMessenger.color }"
+  >
     <!-- Mounted at once, so a buyer back from checkout sees their payment
          being confirmed while the tab's chat is still being put back. Until
          then no chat is on screen, and "upload it again" would flash up for
@@ -19,14 +22,14 @@
           <template #messenger>
             <MessengerWord
               :names="messengerNames"
-              :colors="messengers.map((app) => app.color)"
-              :index="activeMessenger"
+              :colors="messengerColors"
+              :index="activeMessengerIndex"
             />
           </template>
         </i18n-t>
       </template>
       <template #after-title>
-        <MessengerLogos :active="activeMessenger" />
+        <MessengerLogos v-model="activeMessenger" />
       </template>
       <div id="dropzone-slot" class="home-upload">
         <p class="home-upload__specs">
@@ -45,7 +48,15 @@
         <FileHandler
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
-        />
+        >
+          <template #title>
+            <MessengerLabel
+              label="messengerLanding.upload"
+              :name="selectedMessenger.name"
+            />
+          </template>
+          <template #subtitle>{{ selectedMessenger.formats }}</template>
+        </FileHandler>
 
         <LibraryStatus
           v-if="isShowingChats && messages"
@@ -104,17 +115,33 @@
       <LandingSection
         v-if="wrappedPromo"
         theme="dark"
-        :eyebrow="$t('wrappedPromo.eyebrow')"
-        :title="$t('wrappedPromo.title', { year: wrappedYear })"
         :text="$t('wrappedPromo.text')"
       >
+        <template #eyebrow>
+          <MessengerLabel
+            label="wrappedPromo.eyebrow"
+            :name="selectedMessenger.name"
+          />
+        </template>
+        <template #title>
+          <MessengerLabel
+            label="wrappedPromo.title"
+            :name="selectedMessenger.name"
+            :year="wrappedYear"
+          />
+        </template>
         <p class="home-wrapped__action">
           <LandingButton
-            :to="localePath('/wrapped')"
+            :to="wrappedLink"
+            class="home-wrapped__button"
             data-testid="home-wrapped"
             @click="trackWrappedPromo"
           >
-            {{ $t("wrappedPromo.cta", { year: wrappedYear }) }}
+            <MessengerLabel
+              label="wrappedPromo.cta"
+              :name="selectedMessenger.name"
+              :year="wrappedYear"
+            />
           </LandingButton>
         </p>
       </LandingSection>
@@ -123,27 +150,46 @@
       <LandingSection
         theme="white"
         :eyebrow="$t('homeLanding.pdfEyebrow')"
-        :title="$t('examplePDF')"
         :text="$t('homeLanding.pdfText')"
       >
+        <template #title>
+          <MessengerLabel
+            label="messengerLanding.pdfTitle"
+            :name="selectedMessenger.name"
+          />
+        </template>
         <img
           :src="pdfExampleImage"
-          alt="Example PDF generated from a WhatsApp chat export"
+          alt=""
           class="home-pdf__image"
           loading="lazy"
         />
       </LandingSection>
 
       <LandingSection
+        id="export-guide"
         theme="light"
         :eyebrow="$t('toolsHub.sectionStepsEyebrow')"
-        :title="$t('howToExportOn')"
       >
-        <ExportExplainer cta="toolDropzone.selectFile" />
+        <template #title>
+          <MessengerLabel
+            label="homeLanding.howToExport"
+            :name="selectedMessenger.name"
+          />
+        </template>
+        <ExportExplainer
+          v-if="selectedMessenger.id === 'whatsapp'"
+          cta="toolDropzone.selectFile"
+        />
+        <MessengerExportSteps v-else :messenger="selectedMessenger" />
 
         <p class="home-guide-link">
-          <NuxtLink :to="localePath('/how-to-export-your-whatsapp-chat')">
-            {{ $t("toolsHub.guideLink") }} →
+          <NuxtLink :to="localePath(selectedMessenger.guide)">
+            <MessengerLabel
+              label="messengerLanding.guideLink"
+              :name="selectedMessenger.name"
+            />
+            →
           </NuxtLink>
         </p>
       </LandingSection>
@@ -167,8 +213,13 @@
         id="faq"
         theme="white"
         :eyebrow="$t('homeLanding.faqEyebrow')"
-        :title="$t('faqWhatsapp')"
       >
+        <template #title>
+          <MessengerLabel
+            label="messengerLanding.faqTitle"
+            :name="selectedMessenger.name"
+          />
+        </template>
         <LandingFaq :items="faqItems" />
       </LandingSection>
 
@@ -189,12 +240,18 @@
 </template>
 
 <script>
-import { markRaw, toRaw } from "vue";
+import { markRaw, onBeforeUnmount, toRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import MessengerLogos from "~/components/landing/MessengerLogos.vue";
 import MessengerWord from "~/components/landing/MessengerWord.vue";
-import { useMessengerRotation } from "~/composables/useMessengerRotation";
+import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
+import MessengerLabel from "~/components/landing/MessengerLabel.vue";
+import {
+  getSupportedMessenger,
+  SUPPORTED_MESSENGERS,
+  wrappedLandingLocation,
+} from "~/utils/messengers/supported";
 import {
   analyticsChat,
   analyticsTools,
@@ -217,36 +274,59 @@ import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 
 export default {
-  components: { OneTimePurchaseReturn, MessengerLogos, MessengerWord },
+  components: {
+    OneTimePurchaseReturn,
+    MessengerLogos,
+    MessengerWord,
+    MessengerExportSteps,
+    MessengerLabel,
+  },
   setup() {
     const { locale, t } = useI18n();
 
+    const localePath = useLocalePath();
+    const { allTools } = useToolsNav();
+    const activeMessenger = useState("home-messenger", () => "whatsapp");
+    onBeforeUnmount(() => {
+      activeMessenger.value = "whatsapp";
+    });
+    const selectedMessenger = computed(() =>
+      getSupportedMessenger(activeMessenger.value),
+    );
+    const activeMessengerIndex = computed(() =>
+      SUPPORTED_MESSENGERS.indexOf(selectedMessenger.value),
+    );
+    const messengerNames = computed(() =>
+      SUPPORTED_MESSENGERS.map((app) =>
+        t("homeLanding.heroMessenger", { messenger: app.name }),
+      ),
+    );
     useSeoMeta({
-      title: () => t("seo.homeTitle"),
+      title: () =>
+        selectedMessenger.value.id === "whatsapp"
+          ? t("seo.homeTitle")
+          : `${t("homeLanding.heroTitle", { messenger: messengerNames.value[activeMessengerIndex.value] })} – WhatsAnalyze`,
       description: () => t("seo.homeDescription"),
       ogTitle: () => t("seo.homeTitle"),
       ogSiteName: () => t("seo.homeTitle"),
       ogDescription: () => t("seo.homeDescription"),
       ogUrl: "https://whatsanalyze.com",
     });
-
-    const localePath = useLocalePath();
-    const { allTools } = useToolsNav();
-    const { active: activeMessenger, messengers } = useMessengerRotation();
-    const messengerNames = computed(() =>
-      messengers.map((app) =>
-        t("homeLanding.heroMessenger", { messenger: app.name }),
-      ),
+    const wrappedLink = computed(() =>
+      localePath(wrappedLandingLocation(selectedMessenger.value.id)),
     );
     return {
       activeMessenger,
-      messengers,
+      activeMessengerIndex,
+      selectedMessenger,
       messengerNames,
+      messengerColors: SUPPORTED_MESSENGERS.map((app) => app.color),
       locale,
       localePath,
       allTools,
       wrappedPromo: WRAPPED_HOME_PROMO,
       wrappedYear: getTargetYear(),
+      wrappedLink,
       trackWrappedPromo: () => analyticsTools.ctaClick("home", "wrapped"),
       library: useLibrary(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
@@ -302,8 +382,21 @@ export default {
       ];
     },
     faqItems() {
+      const privacy = {
+        q: this.$t("privacyFAQTitle"),
+        a: this.$t("privacyFAQContent"),
+      };
+      if (this.selectedMessenger.id !== "whatsapp") {
+        return [
+          privacy,
+          {
+            q: this.$t("messengerLanding.mediaQuestion"),
+            a: this.$t("messengerLanding.mediaAnswer"),
+          },
+        ];
+      }
       return [
-        { q: this.$t("privacyFAQTitle"), a: this.$t("privacyFAQContent") },
+        privacy,
         { q: this.$t("howToExport"), a: this.$t("howToExportLong") },
         { q: this.$t("howToGroup"), a: this.$t("howToGroupLong") },
         { q: this.$t("howToArchiveiOS"), a: this.$t("howToArchiveiOSLong") },
@@ -486,6 +579,29 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.home-landing {
+  --messenger-text: color-mix(in srgb, var(--messenger-brand) 48%, #13232b);
+}
+
+.home-landing :deep(.landing-section--dark) {
+  --messenger-text: var(--messenger-brand);
+}
+
+#export-guide {
+  scroll-margin-top: 6rem;
+}
+
+.home-wrapped__button {
+  border: 1px solid color-mix(in srgb, var(--messenger-brand) 50%, transparent);
+  background: color-mix(in srgb, var(--messenger-brand) 12%, #0d1418);
+  box-shadow: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--messenger-brand) 20%, #0d1418);
+    box-shadow: none;
+  }
+}
+
 .home-results-loading {
   display: flex;
   flex-direction: column;
@@ -634,7 +750,7 @@ export default {
   text-align: center;
 
   a {
-    color: $wa-accent-dark;
+    color: var(--messenger-text);
     font-weight: 600;
     text-decoration: none;
 

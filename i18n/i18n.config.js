@@ -1,4 +1,5 @@
 import { messages } from "../utils/translations.js";
+import { messengerLandingMessages } from "../utils/messengers/landingMessages.js";
 import { wrappedMessages } from "../utils/wrapped/translations.js";
 import {
   de as vuetifyDe,
@@ -28,6 +29,7 @@ export default defineI18nConfig(() => ({
       {
         $vuetify: vuetifyMessages[locale],
         ...localeMessages,
+        messengerLanding: messengerLandingMessages[locale],
         ...(wrappedMessages[locale] || wrappedMessages.en),
       },
     ]),

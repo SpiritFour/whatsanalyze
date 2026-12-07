@@ -1,7 +1,8 @@
 <template>
   <div class="flex items-center justify-center w-full relative">
     <label
-      class="bg-whatsapp flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer hover:bg-gray-900 bg-gray-950 border-2 border-dashed hover:border-solid border-white hover:border-green-500 hover:text-green-600 p-2 text-center"
+      class="flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer hover:bg-gray-900 bg-gray-950 border-2 border-dashed hover:border-solid border-white hover:border-green-500 hover:text-green-600 p-2 text-center"
+      :class="{ 'bg-whatsapp': messenger.id === 'whatsapp' }"
       for="dropzone-file"
       @dragover.prevent
       @drop.prevent="handleDrop"
@@ -24,13 +25,20 @@
         </svg>
 
         <p class="text-gray-100">
-          {{ $t("upload.dragDrop") }}
+          <template v-if="messenger.id === 'whatsapp'">{{
+            $t("upload.dragDrop")
+          }}</template>
+          <MessengerLabel
+            v-else
+            label="messengerLanding.upload"
+            :name="messenger.name"
+          />
         </p>
         <p class="text-xs text-gray-400 my-2">
           {{ $t("upload.noServerUpload") }}
         </p>
         <p class="text-xs text-gray-400">
-          {{ $t("toolDropzone.dropSubtitle") }}
+          {{ messenger.formats }}
         </p>
       </div>
       <input
@@ -87,6 +95,8 @@
 
 <script lang="ts" setup>
 import { ref, watch } from "vue";
+import type { getSupportedMessenger } from "~/utils/messengers/supported";
+import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { storeToRefs } from "pinia";
 import { sendFile, sendMessages } from "~/assets/workers";
 import { useStatsStore } from "~/stores/wrapped/stats";
@@ -110,6 +120,7 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 const localePath = useLocalePath();
+defineProps<{ messenger: ReturnType<typeof getSupportedMessenger> }>();
 const { t } = useI18n();
 const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;
 const library = useLibrary();

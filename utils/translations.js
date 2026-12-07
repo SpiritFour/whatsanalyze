@@ -1176,12 +1176,12 @@ export const messages = {
     },
     homeLanding: {
       // The hero title; {messenger} is heroMessenger, a line of its own
-      // that names each supported app in turn
+      // that names the selected app
       // (components/landing/MessengerWord.vue).
       heroTitle: "Analyze your {messenger} in Seconds",
       heroMessenger: "{messenger} Chat",
       worksWith: "Works with",
-      howToExport: "How to export a {messenger} chat",
+      howToExport: "How to export your {messenger} chat",
       wrappedButton: "See Your Story",
       wrappedNav: "Wrapped — Chat as a Story",
       heroEyebrow: "WhatsApp Chat Analyzer",
