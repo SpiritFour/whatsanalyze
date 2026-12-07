@@ -98,12 +98,12 @@ import {
   isZipFile,
   NO_CHAT_CHOSEN,
   TELEGRAM_JSON_REQUIRED,
-  FACEBOOK_JSON_REQUIRED,
+  META_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
   type ParsedChat,
 } from "~/composables/useChatTool";
-import { mightBeFacebookArchive } from "~/utils/messengers";
+import { mightBeMetaArchive } from "~/utils/messengers";
 import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
@@ -195,8 +195,8 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
     openFailed.value = t(
-      (err as Error)?.message === FACEBOOK_JSON_REQUIRED
-        ? "facebookJsonRequired"
+      (err as Error)?.message === META_JSON_REQUIRED
+        ? "metaJsonRequired"
         : (err as Error)?.message === TELEGRAM_JSON_REQUIRED
           ? "telegramJsonRequired"
           : "upload.openFailed",
@@ -262,7 +262,7 @@ async function keepUpload(upload: File | ParsedChat) {
 async function readableForLibrary(file: File): Promise<File | string> {
   if (!isZipFile(file) || file.size < WHOLE_ZIP_LIMIT) return file;
   const names = await listZipEntryNames(file);
-  if (names && mightBeFacebookArchive(names)) return file;
+  if (names && mightBeMetaArchive(names)) return file;
   return (await readZipChatText(file)) ?? file;
 }
 

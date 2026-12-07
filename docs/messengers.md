@@ -2,10 +2,9 @@
 
 Which other apps give people a file the site could open, what that file looks
 like, and what supporting each one would take. Researched December 2026.
-Signal, Telegram and Facebook Messenger are supported. The other apps are candidates. Signal's format
-was checked against its source code, Telegram's against its published schema;
-the rest comes from help pages and third-party tools, so get a real (made-up)
-export of each before writing its parser.
+Signal, Telegram, Facebook Messenger and Instagram are supported. Signal's
+format was checked against its source code, Telegram's against its published
+schema, and Meta's against its documented export flow and sample file layouts.
 
 Everything below keeps the site's one rule: the export is read in the
 browser and never uploaded.
@@ -89,8 +88,22 @@ reactions }]`. `text` is a string or an array of strings and entity
 - **ZIP and media:** read chat files from ZIP slices, then open the selected
   conversation and its referenced local media. Audio in MP4 containers uses
   the voice player and on-device transcription when the browser can decode it.
-- **Limits:** import each export separately. HTML needs re-exporting as JSON.
-  Instagram account archives remain a separate integration.
+- **Limits:** import account and secure-storage exports separately. HTML needs
+  re-exporting as JSON.
+
+## Instagram DMs (supported)
+
+- **Where:** Accounts Center → Your information and permissions → Export
+  your information. Select the Instagram profile, export to device, choose
+  Messages and select JSON.
+- **What:** numbered conversation files under
+  `your_instagram_activity/messages/inbox/<thread>/`, using the same
+  schema as Facebook Messenger's Accounts Center export.
+- **Media:** keep the ZIP and its original media paths. The analyzer opens
+  media from the chosen conversation, and the PDF tool can transcribe
+  supported voice messages on-device.
+- **Limits:** standalone JSON contains messages and attachment references.
+  Instagram can only export messages and files still available in the account.
 
 ## LINE
 
@@ -148,5 +161,5 @@ reactions }]`. `text` is a string or an array of strings and entity
 
 1. **Signal**: done.
 2. **Telegram**: done.
-3. **Facebook Messenger**: done. Instagram remains next.
-4. **LINE**, **KakaoTalk**: when the site gets those languages.
+3. **Facebook Messenger** and **Instagram**: done.
+4. **LINE** and **KakaoTalk**: when the site gets those languages.

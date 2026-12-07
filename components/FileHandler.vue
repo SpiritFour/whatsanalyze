@@ -84,7 +84,7 @@ import {
   isZipFile,
   NO_CHAT_CHOSEN,
   TELEGRAM_JSON_REQUIRED,
-  FACEBOOK_JSON_REQUIRED,
+  META_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
 } from "~/composables/useChatTool";
@@ -228,8 +228,8 @@ export default {
     showErrorMessage(text = undefined) {
       this.wrongFile = true;
       this.fileErrorKey =
-        text === FACEBOOK_JSON_REQUIRED
-          ? "facebookJsonRequired"
+        text === META_JSON_REQUIRED
+          ? "metaJsonRequired"
           : text === TELEGRAM_JSON_REQUIRED
             ? "telegramJsonRequired"
             : "fileWrong";

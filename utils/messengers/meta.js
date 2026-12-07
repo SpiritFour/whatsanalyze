@@ -1,15 +1,15 @@
 import { SYSTEM_AUTHOR } from "../systemMessages";
 
-export const FACEBOOK_THREAD_FILE = /(?:^|\/)message_\d+\.json$/i;
-export const FACEBOOK_HTML = /(?:^|\/)message_\d+\.html$/i;
-export const FACEBOOK_JSON_REQUIRED = "facebook_json_required";
+export const META_THREAD_FILE = /(?:^|\/)message_\d+\.json$/i;
+export const META_HTML = /(?:^|\/)message_\d+\.html$/i;
+export const META_JSON_REQUIRED = "meta_json_required";
 
 const text = (value) => (typeof value === "string" ? value : "");
 const array = (value) => (Array.isArray(value) ? value : []);
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
 /** Repair Meta's byte-escaped exports while preserving already-correct Unicode. */
-export function facebookText(value) {
+export function decodeMetaText(value) {
   return text(value).replace(
     /[\xc2-\xdf][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xf4][\x80-\xbf]{3}/g,
     (run) => {
@@ -24,7 +24,7 @@ export function facebookText(value) {
   );
 }
 
-export function readFacebookExport(input) {
+export function readMetaExport(input) {
   const json = input.trimStart();
   if (!json.startsWith("{")) return null;
   try {
@@ -45,19 +45,19 @@ export function readFacebookExport(input) {
   }
 }
 
-export function facebookTitle(data) {
+export function metaTitle(data, messenger) {
   return (
-    facebookText(data.title || data.threadName).trim() ||
+    decodeMetaText(data.title || data.threadName).trim() ||
     data.participants
-      .map((person) => facebookText(person?.name ?? person).trim())
+      .map((person) => decodeMetaText(person?.name ?? person).trim())
       .filter(Boolean)
       .join(", ") ||
-    "Messenger chat"
+    (messenger === "instagram" ? "Instagram chat" : "Messenger chat")
   );
 }
 
 /** Local paths only. Remote shares stay text and are never fetched. */
-export function facebookMediaPath(value) {
+export function metaMediaPath(value) {
   const path = text(value).replace(/\\/g, "/").replace(/^\.\//, "");
   return path &&
     !path.includes(":") &&
@@ -88,14 +88,40 @@ function mediaLabel(item, fileName) {
   return "";
 }
 
-function attachmentsOf(row) {
+function mediaItems(row) {
   const fields = Object.entries(MEDIA_FIELDS).flatMap(([key, label]) =>
-    array(row[key]).map((item) => ({ item, label })),
+    array(row?.[key]).map((item) => ({ item, label })),
   );
-  if (row.sticker) fields.push({ item: row.sticker, label: "sticker" });
+  if (row?.sticker) fields.push({ item: row.sticker, label: "sticker" });
+  return fields;
+}
+
+function messengerFromPath(value) {
+  const path = metaMediaPath(value);
+  if (/(?:^|\/)your_instagram_activity\//i.test(path)) return "instagram";
+  if (/(?:^|\/)your_facebook_activity\//i.test(path))
+    return "facebook-messenger";
+}
+
+/** The formats overlap. Use export paths to identify Instagram. */
+export function metaMessenger(thread, path) {
+  const messenger =
+    messengerFromPath(path) ??
+    messengerFromPath(thread.thread_path ?? thread.threadPath);
+  if (messenger) return messenger;
+  for (const row of thread.messages) {
+    for (const { item } of mediaItems(row)) {
+      const fromMedia = messengerFromPath(item?.uri ?? item);
+      if (fromMedia) return fromMedia;
+    }
+  }
+  return "facebook-messenger";
+}
+
+function attachmentsOf(row) {
   const files = new Map();
-  for (const { item, label } of fields) {
-    const fileName = facebookMediaPath(item?.uri ?? item);
+  for (const { item, label } of mediaItems(row)) {
+    const fileName = metaMediaPath(item?.uri ?? item);
     if (!fileName || files.has(fileName)) continue;
     const kind = label || mediaLabel(item, fileName);
     files.set(fileName, {
@@ -117,12 +143,12 @@ function messageOf(row) {
   );
   if (Number.isNaN(date.getTime())) return null;
   const author =
-    facebookText(row.sender_name ?? row.senderName).trim() || SYSTEM_AUTHOR;
+    decodeMetaText(row.sender_name ?? row.senderName).trim() || SYSTEM_AUTHOR;
   if (row.is_unsent || row.isUnsent) {
     return { author, date, message: "This message was deleted" };
   }
   const [first, ...rest] = attachmentsOf(row);
-  const body = facebookText(row.content ?? row.text);
+  const body = decodeMetaText(row.content ?? row.text);
   const link = text(row.share?.link);
   const message = [
     first?.label,
@@ -142,7 +168,7 @@ function messageOf(row) {
 }
 
 /** The Accounts Center shards start with the newest messages. */
-export function parseFacebookShards(shards) {
+export function parseMetaShards(shards) {
   return shards
     .flatMap(({ messages }) =>
       messages.map(messageOf).filter(Boolean).reverse(),

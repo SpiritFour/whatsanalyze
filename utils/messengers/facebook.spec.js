@@ -1,6 +1,6 @@
 import JSZip from "jszip";
-import { importChatText, importFacebookArchive, importZip } from "./index";
-import { FACEBOOK_JSON_REQUIRED, facebookText } from "./facebook";
+import { importChatText, importMetaArchive, importZip } from "./index";
+import { META_JSON_REQUIRED, decodeMetaText } from "./meta";
 
 const row = (sender_name, timestamp_ms, extra) => ({
   sender_name,
@@ -17,7 +17,7 @@ const room = `${root}/weekend_1`;
 const voice = `${room}/audio/voice.mp4`;
 
 test("repairs byte-escaped Unicode and keeps intact Unicode", () => {
-  expect(facebookText("Renée RadosÅ\u0082aw ð\u009f\u0098\u0080 世界")).toBe(
+  expect(decodeMetaText("Renée RadosÅ\u0082aw ð\u009f\u0098\u0080 世界")).toBe(
     "Renée Radosław 😀 世界",
   );
 });
@@ -113,9 +113,7 @@ test("points numbered HTML exports to Messenger's JSON option", async () => {
       text: async () => "<html></html>",
     },
   ];
-  await expect(importFacebookArchive(files)).rejects.toThrow(
-    FACEBOOK_JSON_REQUIRED,
-  );
+  await expect(importMetaArchive(files)).rejects.toThrow(META_JSON_REQUIRED);
 });
 
 test("recognizes a named secure-storage JSON log alongside text and JSON attachments", async () => {

@@ -38,6 +38,9 @@
       <NuxtLink :to="localePath('/facebook-messenger-chat-analyzer')">
         {{ t("homeLanding.howToExport", { messenger: "Messenger" }) }} →
       </NuxtLink>
+      <NuxtLink :to="localePath('/instagram-chat-analyzer')">
+        {{ t("homeLanding.howToExport", { messenger: "Instagram" }) }} →
+      </NuxtLink>
       <NuxtLink :to="analysisPath" @click="trackAnalysis">
         {{ t("pdfPage.analysisLink") }} →
       </NuxtLink>

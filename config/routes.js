@@ -21,6 +21,7 @@ export const localizedPages = [
   "signal-chat-analyzer",
   "telegram-chat-analyzer",
   "facebook-messenger-chat-analyzer",
+  "instagram-chat-analyzer",
   "subscribe",
   "switch-from-whatsapp-to-signal",
   "tools",

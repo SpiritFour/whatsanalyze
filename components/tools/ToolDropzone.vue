@@ -156,7 +156,7 @@ import {
 import {
   NO_CHAT_CHOSEN,
   TELEGRAM_JSON_REQUIRED,
-  FACEBOOK_JSON_REQUIRED,
+  META_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
   useSharedChat,
@@ -345,8 +345,8 @@ async function processInput(
         ? err.message
         : "Failed to parse WhatsApp chat export.";
     errorMessage.value =
-      msg === FACEBOOK_JSON_REQUIRED
-        ? t("facebookJsonRequired")
+      msg === META_JSON_REQUIRED
+        ? t("metaJsonRequired")
         : msg === TELEGRAM_JSON_REQUIRED
           ? t("telegramJsonRequired")
           : msg;
@@ -368,7 +368,7 @@ function showChat(
 ) {
   if (!messages || messages.length === 0) {
     throw new Error(
-      "No messages found. Please ensure this is a valid WhatsApp chat export (.txt or .zip), Signal export (main.jsonl), Telegram Desktop JSON (result.json), or Facebook Messenger JSON or ZIP.",
+      "No messages found. Open a WhatsApp TXT or ZIP, Signal main.jsonl, Telegram Desktop result.json, or a Facebook Messenger or Instagram JSON or ZIP export.",
     );
   }
 

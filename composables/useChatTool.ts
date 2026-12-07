@@ -4,10 +4,10 @@ import {
   importChatText,
   importFiles,
   importZip,
-  importFacebookArchive,
-  mightBeFacebookArchive,
-  FACEBOOK_HTML,
-  FACEBOOK_JSON_REQUIRED,
+  importMetaArchive,
+  mightBeMetaArchive,
+  META_HTML,
+  META_JSON_REQUIRED,
   NO_CHAT_CHOSEN,
   SIGNAL_FILE,
   TELEGRAM_FILE,
@@ -127,8 +127,8 @@ export interface ParsedChat {
 }
 
 export type Messenger =
-  "whatsapp" | "signal" | "telegram" | "facebook-messenger";
-export { TELEGRAM_JSON_REQUIRED, FACEBOOK_JSON_REQUIRED };
+  "whatsapp" | "signal" | "telegram" | "facebook-messenger" | "instagram";
+export { TELEGRAM_JSON_REQUIRED, META_JSON_REQUIRED };
 
 export { NO_CHAT_CHOSEN };
 
@@ -162,7 +162,7 @@ async function fingerprint(
   }
 }
 
-/** Hash the original archive incrementally for large Messenger exports. */
+/** Hash the original archive incrementally for large Meta exports. */
 async function fingerprintArchive(file: File): Promise<ChatSource> {
   const source = { name: file.name, size: file.size, sha256: null };
   try {
@@ -229,7 +229,7 @@ export async function isSignalUpload(file: File): Promise<boolean> {
 export async function isStructuredChatUpload(file: File): Promise<boolean> {
   if (
     /\.jsonl?$/i.test(file.name) ||
-    FACEBOOK_HTML.test(file.name) ||
+    META_HTML.test(file.name) ||
     TELEGRAM_HTML.test(file.name)
   )
     return true;
@@ -238,7 +238,7 @@ export async function isStructuredChatUpload(file: File): Promise<boolean> {
     const names = await listZipEntryNames(file);
     return Boolean(
       names &&
-      (mightBeFacebookArchive(names) ||
+      (mightBeMetaArchive(names) ||
         names.some(
           (name) =>
             SIGNAL_FILE.test(name) ||
@@ -285,12 +285,11 @@ export async function parseChatFile(
   }
 
   if (!isZipFile(fileOrText)) {
-    if (FACEBOOK_HTML.test(fileOrText.name))
-      throw new Error(FACEBOOK_JSON_REQUIRED);
-    const imported = await importChatText(
-      await fileOrText.text(),
-      importOptions,
-    );
+    if (META_HTML.test(fileOrText.name)) throw new Error(META_JSON_REQUIRED);
+    const imported = await importChatText(await fileOrText.text(), {
+      ...importOptions,
+      sourcePath: fileOrText.webkitRelativePath || fileOrText.name,
+    });
     return {
       ...done(imported.messages, [], await fingerprint(fileOrText)),
       ...fromImport(imported),
@@ -298,8 +297,8 @@ export async function parseChatFile(
   }
 
   const entries = await openZipEntries(fileOrText).catch(() => null);
-  if (entries && mightBeFacebookArchive(entries.map(({ name }) => name))) {
-    const imported = await importFacebookArchive(entries, importOptions);
+  if (entries && mightBeMetaArchive(entries.map(({ name }) => name))) {
+    const imported = await importMetaArchive(entries, importOptions);
     if (imported) {
       const attachments: ChatAttachment[] = imported.selectedMedia.map(
         ({ file, name }) => ({

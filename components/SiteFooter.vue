@@ -122,6 +122,10 @@ const guides = computed(() => [
     label: t("homeLanding.howToExport", { messenger: "Messenger" }),
   },
   {
+    to: localePath("/instagram-chat-analyzer"),
+    label: t("homeLanding.howToExport", { messenger: "Instagram" }),
+  },
+  {
     to: localePath("/switch-from-whatsapp-to-signal"),
     label: t("pageNameSignal"),
   },
