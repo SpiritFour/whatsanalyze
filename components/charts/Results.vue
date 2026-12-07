@@ -9,7 +9,13 @@
            the right edge of the screen. -->
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="text-4xl font-bold">
-          {{ $t("homeLanding.resultsTitle") }}
+          {{
+            $t(
+              sample
+                ? "homeLanding.sampleResultsTitle"
+                : "homeLanding.resultsTitle",
+            )
+          }}
         </div>
 
         <div class="flex flex-wrap items-center gap-3" data-html2canvas-ignore>
@@ -25,6 +31,7 @@
         v-if="!shared && chat?.chatObject"
         :messages="chat.chatObject"
         :attachments="attachments"
+        :sample="sample"
         data-html2canvas-ignore
         remove-height-in-html2-canvas
       />
@@ -50,6 +57,7 @@
         v-if="!shared && chat?.chatObject"
         :messages="chat.chatObject"
         :attachments="attachments"
+        :sample="sample"
         data-html2canvas-ignore
         remove-height-in-html2-canvas
       />
@@ -195,6 +203,7 @@ export default {
     chat: { type: Object, default: null },
     attachments: { type: Array, default: () => [] },
     source: { type: Object, default: null },
+    sample: { type: Boolean, default: false },
     isValidSubscription: { type: Boolean, default: false },
     /**
      * This analysis came from a share link: charts only, with no messages

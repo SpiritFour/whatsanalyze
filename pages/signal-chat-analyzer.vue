@@ -1,18 +1,12 @@
 <template>
-  <SignalPage
-    path="/signal-chat-analyzer"
+  <MessengerAnalyzerPage
+    messenger="signal"
+    fallback-title="Signal Chat Analyzer"
     seo-key="signalAnalyzer"
-    analytics-name="signal_analyzer"
     checked="2026-12-05"
-    dropzone-in-hero
   />
 </template>
 
-<script>
-import SignalPage from "~/components/landing/SignalPage.vue";
-
-export default {
-  name: "SignalChatAnalyzer",
-  components: { SignalPage },
-};
+<script setup>
+import MessengerAnalyzerPage from "~/components/landing/MessengerAnalyzerPage.vue";
 </script>

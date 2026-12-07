@@ -44,6 +44,8 @@ When the export has several chats, select the one you want to analyze. That choi
 
 The original export is read in your browser, not uploaded. To restore a PDF after a reload, your browser keeps only the selected chat, its media and the original file’s fingerprint. If you choose cloud AI, an anonymized excerpt of the selected chat is sent.
 
+To include voice messages in the PDF as text, export with media and zip the complete Signal export folder. In the chat PDF tool, choose **Voice messages as text** with Pro. The first run downloads a model of about 77 MB, then your browser transcribes the audio locally. [Voice transcription guide](/tools/voice-message-transcription/)
+
 ## What's in the export
 
 - `main.jsonl`: the chats Signal exported, with messages, senders and timestamps. Some content, such as expired messages, is not included.

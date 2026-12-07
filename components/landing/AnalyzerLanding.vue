@@ -1,0 +1,902 @@
+<template>
+  <div
+    class="landing-page home-landing"
+    :style="{ '--messenger-brand': selectedMessenger.color }"
+  >
+    <!-- Mounted at once, so a buyer back from checkout sees their payment
+         being confirmed while the tab's chat is still being put back. Until
+         then no chat is on screen, and "upload it again" would flash up for
+         a chat that is saved. -->
+    <OneTimePurchaseReturn
+      :chat="chat"
+      :chat-pending="!restored"
+      checkout-source="home_pdf"
+    />
+
+    <div v-if="isSample" class="home-sample-bar" data-html2canvas-ignore>
+      <div class="home-sample-bar__inner">
+        <span class="home-sample-bar__label">{{
+          $t("homeLanding.sampleResultsTitle")
+        }}</span>
+        <button
+          type="button"
+          class="home-sample-bar__button"
+          @click="clearSample"
+        >
+          {{ $t("homeLanding.sampleOwnChat") }}
+        </button>
+      </div>
+    </div>
+
+    <LandingHero
+      :title="showArticle ? landingTitle : $t('analyzeInSeconds')"
+      :subtitle="
+        showArticle ? landingDescription : $t('homeLanding.heroSubtitle')
+      "
+    >
+      <template #title>
+        <span v-if="showArticle"
+          >{{ brandedTitle.before
+          }}<span :style="{ color: selectedMessenger.color }">{{
+            brandedTitle.name
+          }}</span
+          >{{ brandedTitle.after }}</span
+        >
+        <i18n-t
+          v-else
+          keypath="homeLanding.heroTitle"
+          tag="span"
+          scope="global"
+        >
+          <template #messenger>
+            <MessengerWord
+              :names="messengerNames"
+              :colors="messengerColors"
+              :index="activeMessengerIndex"
+            />
+          </template>
+        </i18n-t>
+      </template>
+      <template #after-title>
+        <MessengerLogos v-model="activeMessenger" />
+      </template>
+      <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
+        <p class="home-upload__specs">
+          <span class="home-upload__dot"></span>
+          <span class="mono-label">{{ $t("toolDropzone.localEngine") }}</span>
+          <span class="home-upload__sep">•</span>
+          <span class="mono-label">{{ $t("toolDropzone.private") }}</span>
+        </p>
+
+        <!-- A returning visitor's saved chats. Browser only: the prerendered
+             page is the same for everyone. -->
+        <ClientOnly>
+          <LazyLibraryChats @open="openSaved" />
+        </ClientOnly>
+
+        <FileHandler
+          :offer-sample="!isShowingChats"
+          @hide_explanation="isShowingChats = $event"
+          @new_messages="uploadedMessages"
+        >
+          <template #title>
+            <MessengerLabel
+              label="messengerLanding.upload"
+              :name="selectedMessenger.name"
+            />
+          </template>
+          <template #subtitle>{{ selectedMessenger.formats }}</template>
+        </FileHandler>
+
+        <LibraryStatus
+          v-if="isShowingChats && messages"
+          :messages="messages"
+          :source="source"
+          :sample="isSample"
+          surface="home"
+        />
+
+        <p v-if="isSubscriptionValid" class="home-upload__subscriber">
+          <v-icon size="18" color="#60d8bd">mdi-star-circle-outline</v-icon>
+          Thanks for supporting us. You can download unlimited PDF's for free.
+          <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
+        </p>
+      </div>
+    </LandingHero>
+
+    <LandingSection
+      v-if="isShowingChats"
+      id="results"
+      theme="light"
+      :reveal="false"
+    >
+      <!-- A long chat takes seconds to lay out after the box already says
+           "Done!", and this section used to sit white the whole time. -->
+      <div
+        v-if="preparing"
+        class="home-results-loading"
+        role="status"
+        data-testid="results-loading"
+      >
+        <span class="home-results-loading__spinner" aria-hidden="true"></span>
+        <span>{{ $t("preparingAnalysis") }}</span>
+      </div>
+      <LazyChartsResults
+        ref="results"
+        :attachments="attachments"
+        :chat="chat"
+        :source="source"
+        :sample="isSample"
+        :is-valid-subscription="isSubscriptionValid"
+        @rendered="preparing = false"
+      />
+    </LandingSection>
+
+    <template v-else>
+      <div v-if="showArticle" id="detailed-guide">
+        <slot name="article" />
+      </div>
+
+      <LandingSection
+        v-else
+        theme="light"
+        :title="$t('homeLanding.previewTitle')"
+        :text="$t('homeLanding.previewText')"
+      >
+        <LazyChartsExampleGraphs class="home-preview" />
+      </LandingSection>
+
+      <!-- Wrapped season (WRAPPED_HOME_PROMO in config/wrapped.js) -->
+      <LandingSection
+        v-if="wrappedPromo"
+        theme="dark"
+        :text="$t('wrappedPromo.text')"
+      >
+        <template #eyebrow>
+          <MessengerLabel
+            label="wrappedPromo.eyebrow"
+            :name="selectedMessenger.name"
+          />
+        </template>
+        <template #title>
+          <MessengerLabel
+            label="wrappedPromo.title"
+            :name="selectedMessenger.name"
+            :year="wrappedYear"
+          />
+        </template>
+        <p class="home-wrapped__action">
+          <LandingButton
+            :to="wrappedLink"
+            class="home-wrapped__button"
+            data-testid="home-wrapped"
+            @click="trackWrappedPromo"
+          >
+            <MessengerLabel
+              label="wrappedPromo.cta"
+              :name="selectedMessenger.name"
+              :year="wrappedYear"
+            />
+          </LandingButton>
+        </p>
+      </LandingSection>
+
+      <!--      PDF -->
+      <LandingSection
+        theme="white"
+        :eyebrow="$t('homeLanding.pdfEyebrow')"
+        :text="$t('homeLanding.pdfText')"
+      >
+        <template #title>
+          <MessengerLabel
+            label="messengerLanding.pdfTitle"
+            :name="selectedMessenger.name"
+          />
+        </template>
+        <img
+          :src="pdfExampleImage"
+          alt=""
+          class="home-pdf__image"
+          loading="lazy"
+        />
+      </LandingSection>
+
+      <LandingSection
+        id="export-guide"
+        theme="light"
+        :eyebrow="$t('toolsHub.sectionStepsEyebrow')"
+      >
+        <template #title>
+          <MessengerLabel
+            label="homeLanding.howToExport"
+            :name="selectedMessenger.name"
+          />
+        </template>
+        <ExportExplainer
+          v-if="selectedMessenger.id === 'whatsapp'"
+          cta="toolDropzone.selectFile"
+        />
+        <MessengerExportSteps v-else :messenger="selectedMessenger" />
+
+        <p class="home-guide-link">
+          <NuxtLink :to="exportGuideLink">
+            <MessengerLabel
+              label="messengerLanding.guideLink"
+              :name="selectedMessenger.name"
+            />
+            →
+          </NuxtLink>
+        </p>
+      </LandingSection>
+
+      <LandingSection
+        v-if="!showArticle"
+        theme="light"
+        :eyebrow="$t('home.press.eyebrow')"
+      >
+        <div class="home-press">
+          <a
+            v-for="site in pressQuotes"
+            :key="site.source"
+            :href="site.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img :src="site.logo" :alt="site.source" loading="lazy" />
+          </a>
+        </div>
+        <LandingQuotes :quotes="quotes" />
+      </LandingSection>
+
+      <LandingSection
+        id="faq"
+        theme="white"
+        :eyebrow="$t('homeLanding.faqEyebrow')"
+      >
+        <template #title>
+          <MessengerLabel
+            label="messengerLanding.faqTitle"
+            :name="selectedMessenger.name"
+          />
+        </template>
+        <LandingFaq :items="faqItems" />
+      </LandingSection>
+
+      <!-- The heading comes from the section here; on /about the page's own
+           hero carries it, so the component itself no longer ships one. -->
+      <LandingSection v-if="!showArticle" theme="light" :title="$t('about')">
+        <About />
+      </LandingSection>
+
+      <LandingCta
+        :title="$t('homeLanding.ctaTitle')"
+        :cta-text="$t('analyzeYourChat')"
+        cta-to="#dropzone-slot"
+        :disclaimer="$t('toolsHub.disclaimer')"
+      />
+    </template>
+  </div>
+</template>
+
+<script>
+import { markRaw, toRaw } from "vue";
+import { Chat } from "~/utils/transformChatData";
+import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
+import MessengerLogos from "~/components/landing/MessengerLogos.vue";
+import MessengerWord from "~/components/landing/MessengerWord.vue";
+import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
+import MessengerLabel from "~/components/landing/MessengerLabel.vue";
+import {
+  getSupportedMessenger,
+  SUPPORTED_MESSENGERS,
+  wrappedLandingLocation,
+} from "~/utils/messengers/supported";
+import {
+  analyticsChat,
+  analyticsTools,
+  trackEvent,
+} from "~/composables/useAnalytics";
+import { useSubscriptionStore } from "~/stores/subscription";
+import { storeToRefs } from "pinia";
+import {
+  saveChatSession,
+  loadChatSession,
+  clearChatSession,
+} from "~/utils/chatSession";
+import { scrollToSettled } from "~/utils/scroll";
+import { nextPaint } from "~/utils/nextPaint";
+import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
+import { useLibrary } from "~/composables/useLibrary";
+import { parseChatFile, useSharedChat } from "~/composables/useChatTool";
+import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
+import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
+import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
+import { getTargetYear } from "~/utils/wrapped/dateUtils";
+
+export default {
+  components: {
+    OneTimePurchaseReturn,
+    MessengerLogos,
+    MessengerWord,
+    MessengerExportSteps,
+    MessengerLabel,
+  },
+  props: {
+    landingTitle: { type: String, default: "" },
+    landingDescription: { type: String, default: "" },
+  },
+  setup(props) {
+    const { t } = useI18n();
+    const { baseUrl } = useRuntimeConfig().public;
+
+    const localePath = useLocalePath();
+    const { activeMessenger, landingMessenger } = useAnalyzerMessenger();
+    const selectedMessenger = computed(() =>
+      getSupportedMessenger(activeMessenger.value),
+    );
+    const showArticle = computed(() =>
+      Boolean(
+        props.landingTitle &&
+        activeMessenger.value === landingMessenger.value?.id,
+      ),
+    );
+    const brandedTitle = computed(() => {
+      const name = selectedMessenger.value.name;
+      const index = props.landingTitle.indexOf(name);
+      return index === -1
+        ? { before: props.landingTitle, name: "", after: "" }
+        : {
+            before: props.landingTitle.slice(0, index),
+            name,
+            after: props.landingTitle.slice(index + name.length),
+          };
+    });
+    const activeMessengerIndex = computed(() =>
+      SUPPORTED_MESSENGERS.indexOf(selectedMessenger.value),
+    );
+    const messengerNames = computed(() =>
+      SUPPORTED_MESSENGERS.map((app) =>
+        t("homeLanding.heroMessenger", { messenger: app.name }),
+      ),
+    );
+    if (!props.landingTitle) {
+      useSeoMeta({
+        title: () =>
+          selectedMessenger.value.id === "whatsapp"
+            ? t("seo.homeTitle")
+            : `${t("homeLanding.heroTitle", { messenger: messengerNames.value[activeMessengerIndex.value] })} – WhatsAnalyze`,
+        description: () => t("seo.homeDescription"),
+        ogTitle: () => t("seo.homeTitle"),
+        ogSiteName: "WhatsAnalyze",
+        ogDescription: () => t("seo.homeDescription"),
+        ogUrl: () => new URL(localePath("/"), baseUrl).href,
+      });
+    }
+    const wrappedLink = computed(() =>
+      localePath(wrappedLandingLocation(selectedMessenger.value.id)),
+    );
+    const exportGuideLink = computed(() => {
+      const { guide, analyzer } = selectedMessenger.value;
+      if (guide !== analyzer) return localePath(guide);
+      return showArticle.value
+        ? "#detailed-guide"
+        : localePath({ path: analyzer, hash: "#detailed-guide" });
+    });
+    return {
+      activeMessenger,
+      activeMessengerIndex,
+      selectedMessenger,
+      showArticle,
+      brandedTitle,
+      exportGuideLink,
+      messengerNames,
+      messengerColors: SUPPORTED_MESSENGERS.map((app) => app.color),
+      localePath,
+      wrappedPromo: WRAPPED_HOME_PROMO,
+      wrappedYear: getTargetYear(),
+      wrappedLink,
+      trackWrappedPromo: () => analyticsTools.ctaClick("home", "wrapped"),
+      library: useLibrary(),
+      sharedChat: useSharedChat(),
+      isSubscriptionValid: storeToRefs(useSubscriptionStore())
+        .isSubscriptionValid,
+    };
+  },
+  data() {
+    return {
+      isShowingChats: false,
+      chat: undefined,
+      // The chat as parsed, which the saved-chat line under the box needs.
+      messages: undefined,
+      isSample: false,
+      attachments: undefined,
+      source: undefined,
+      loading: false,
+      // A chat is on its way to the results, which are not on screen yet.
+      preparing: false,
+      // The chat this tab had open is back on screen, or there was none.
+      restored: false,
+      pdfExampleImage,
+      currentYear: new Date().getFullYear(),
+    };
+  },
+  computed: {
+    // The press quotes are translated and live with the Wrapped messages —
+    // the homepage shows the same three, rather than a German-only copy.
+    pressQuotes() {
+      const quotes = this.$tm("home.press.quotes");
+      return Array.isArray(quotes) ? quotes : [];
+    },
+    quotes() {
+      return [
+        ...this.pressQuotes.map((site) => ({
+          text: site.quote,
+          attribution: site.source,
+        })),
+      ];
+    },
+    faqItems() {
+      const privacy = {
+        q: this.$t("privacyFAQTitle"),
+        a: this.$t("privacyFAQContent"),
+      };
+      if (this.selectedMessenger.id !== "whatsapp") {
+        return [
+          privacy,
+          {
+            q: this.$t("messengerLanding.mediaQuestion"),
+            a: this.$t("messengerLanding.mediaAnswer"),
+          },
+        ];
+      }
+      return [
+        privacy,
+        { q: this.$t("howToExport"), a: this.$t("howToExportLong") },
+        { q: this.$t("howToGroup"), a: this.$t("howToGroupLong") },
+        { q: this.$t("howToArchiveiOS"), a: this.$t("howToArchiveiOSLong") },
+        {
+          q: this.$t("howToArchiveAndroid"),
+          a: this.$t("howToArchiveAndroidLong"),
+        },
+        { q: this.$t("howToBackupiOS"), a: this.$t("howToBackupiOSLong") },
+        {
+          q: this.$t("howToBackupAndroid"),
+          a: this.$t("howToBackupAndroidLong"),
+        },
+      ];
+    },
+  },
+  created() {
+    if (import.meta.client) {
+      const query = this.$route.query;
+      const ref = query.ref || query.affiliate || query.partner || query.source;
+      if (ref) {
+        trackEvent("campaign_referral", {
+          referrer_code: String(ref),
+          landing_page: this.$route.path,
+        });
+      }
+    }
+  },
+  async mounted() {
+    // The chat this visitor already has open: handed over in memory by a
+    // tool, then the tab's saved chat, then the copy kept for the tab (a chat
+    // that isn't saved, e.g. where the browser refuses storage).
+    const sharedChat = this.sharedChat;
+    if (sharedChat?.messages?.length) {
+      await this.showChat({
+        messages: sharedChat.messages,
+        attachments: sharedChat.attachments || [],
+        sample: sharedChat.sample,
+        sourceName: sharedChat.sourceName,
+      });
+      if (!sharedChat.sample) void this.library.adopt(sharedChat.messages);
+      this.$nextTick(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    } else if (!(await this.restoreSaved())) {
+      const savedSession = loadChatSession();
+      if (savedSession && savedSession.messages?.length > 0) {
+        try {
+          await this.showChat(
+            await this.withKeptMedia({
+              messages: savedSession.messages,
+              attachments: savedSession.attachments || [],
+              source: savedSession.source || null,
+              sample: savedSession.sample,
+              sourceName: savedSession.sourceName,
+            }),
+          );
+          if (!savedSession.sample)
+            void this.library.adopt(savedSession.messages);
+        } catch (err) {
+          // A chat we cannot rebuild must not take the whole page down with
+          // it — drop it and show the upload form instead.
+          console.error("Could not restore the previous chat:", err);
+          clearChatSession();
+          this.isShowingChats = false;
+          this.chat = undefined;
+        }
+      }
+    }
+
+    // Arriving from "Open Chat Analyzer" on the subscribe page: they came for
+    // their download, so take them to it rather than to the hero.
+    if (this.$route.hash === "#payButton" && this.isShowingChats) {
+      this.$nextTick(() => scrollToSettled("#payButton", { offset: 100 }));
+    }
+    this.restored = true;
+  },
+  methods: {
+    Chat,
+    async clearSample() {
+      if (!this.isSample) return;
+
+      if (this.sharedChat?.sample) this.sharedChat = null;
+      clearChatSession();
+      this.isShowingChats = false;
+      this.isSample = false;
+      this.preparing = false;
+      this.chat = undefined;
+      this.messages = undefined;
+      this.attachments = undefined;
+      this.source = undefined;
+
+      await this.$nextTick();
+      this.$refs.upload?.focus({ preventScroll: true });
+      scrollToSettled("#dropzone-slot", { offset: 80 });
+    },
+    /**
+     * A chat restored after a full page load (a reload, the way back from
+     * Stripe) has its messages but not its photos and voice messages. The
+     * export kept for the tab (FileHandler) has them, if it is this chat's.
+     */
+    async withKeptMedia(restored) {
+      const kept = await loadUpload();
+      if (kept?.selection) {
+        const attachments = mediaForSelection(
+          kept.selection,
+          restored.messages,
+          restored.source,
+        );
+        return attachments ? { ...restored, attachments } : restored;
+      }
+      const file = kept?.file;
+      if (!file) return restored;
+      const sources = restored.chat?.sources ?? [restored.source];
+      const same = sources.some(
+        (source) => source?.name === file.name && source?.size === file.size,
+      );
+      if (!same) return restored;
+      try {
+        const { attachments } = await parseChatFile(file);
+        return { ...restored, attachments };
+      } catch (err) {
+        console.warn("Could not read the kept export:", err);
+        return restored;
+      }
+    },
+    /** The saved chat this tab had open, back on screen. */
+    async restoreSaved() {
+      const saved = await this.library.restoreActive();
+      if (!saved) return false;
+      try {
+        await this.showChat(await this.withKeptMedia(saved));
+        return true;
+      } catch (err) {
+        console.error("Could not restore the saved chat:", err);
+        this.isShowingChats = false;
+        this.chat = undefined;
+        return false;
+      }
+    },
+    /** A saved chat opened from "Your chats": straight to its results. */
+    async openSaved(saved) {
+      await this.showChat(saved, { scroll: true });
+      const restored = await this.withKeptMedia(saved);
+      // A different chat may have opened while the archive was being read.
+      if (this.messages === toRaw(saved.messages)) {
+        this.attachments = restored.attachments;
+      }
+    },
+    /**
+     * A chat that was just dropped on the page. The results render ~700px
+     * below the hero, so without this the upload looks like it did nothing —
+     * the post-payment return already scrolls, and this makes the two agree.
+     */
+    uploadedMessages(chatObject) {
+      this.sharedChat = null;
+      void this.showChat(chatObject, { scroll: true });
+    },
+    /**
+     * Puts a chat on screen: the placeholder first, painted, then the work.
+     * Building the Chat and its charts holds the page for seconds on a long
+     * chat, and nothing painted before it is seen until it is done.
+     */
+    async showChat(chatObject, { scroll = false } = {}) {
+      this.isShowingChats = true;
+      this.preparing = true;
+      if (scroll) {
+        this.$nextTick(() => scrollToSettled("#results", { offset: 80 }));
+      }
+      await nextPaint();
+      try {
+        if (!this.newMessages(chatObject)) this.preparing = false;
+      } catch (error) {
+        this.preparing = false;
+        throw error;
+      }
+    },
+    newMessages(chatObject) {
+      // we only update with default chat object if chat_ is undefined
+      if (!chatObject.default || this.chat === undefined) {
+        // Raw: proxying every message of a long chat buys nothing.
+        this.messages = markRaw(chatObject.messages);
+        this.isSample = !!chatObject.sample;
+        this.attachments = chatObject.attachments;
+        this.source = chatObject.source || null;
+        this.chat = new Chat(chatObject.messages);
+        if (!this.isSample) {
+          analyticsChat.chatAnalyzed(
+            this.chat.numPersonsInChat,
+            this.chat.numPersonsInChat > 2,
+          );
+        }
+        saveChatSession(chatObject);
+        return true;
+      }
+      return false;
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.home-landing {
+  --messenger-text: color-mix(in srgb, var(--messenger-brand) 48%, #13232b);
+}
+
+.home-landing :deep(.landing-section--dark) {
+  --messenger-text: var(--messenger-brand);
+}
+
+.home-sample-bar {
+  position: fixed;
+  top: calc(var(--wa-header-height) + 1px);
+  inset-inline: 0;
+  z-index: 99;
+  border-bottom: 1px solid $wa-border;
+  background: $wa-surface-white;
+  color: $wa-ink;
+  box-shadow: $wa-shadow-sm;
+}
+
+.home-sample-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: $wa-shell-width;
+  padding: 0.4rem 1.5rem;
+  margin: 0 auto;
+}
+
+.home-sample-bar__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.home-sample-bar__button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: $wa-radius-pill;
+  background: $wa-accent-dark;
+  color: $wa-surface-white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: $wa-ink;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-sample-bar {
+    top: calc(max(var(--wa-header-height), 60px) + 0.5rem);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  .home-sample-bar__inner {
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .home-sample-bar__label {
+    display: none;
+  }
+
+  .home-sample-bar__button {
+    box-shadow: $wa-shadow-accent;
+    pointer-events: auto;
+  }
+}
+
+#export-guide,
+#detailed-guide {
+  scroll-margin-top: 6rem;
+}
+
+.home-wrapped__button {
+  border: 1px solid color-mix(in srgb, var(--messenger-brand) 50%, transparent);
+  background: color-mix(in srgb, var(--messenger-brand) 12%, #0d1418);
+  box-shadow: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--messenger-brand) 20%, #0d1418);
+    box-shadow: none;
+  }
+}
+
+.home-results-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 50vh;
+  font-weight: 600;
+  color: $wa-ink-muted;
+}
+
+.home-results-loading__spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid rgba(33, 166, 141, 0.2);
+  border-top-color: #21a68d;
+  // A transform animation runs off the main thread, so it keeps turning
+  // while the charts are being built.
+  animation: home-results-spin 0.8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes home-results-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.home-upload {
+  max-width: 640px;
+  margin: 0 auto;
+  scroll-margin-top: 6rem;
+}
+
+.home-upload__specs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  color: $wa-ink-invert-faint;
+}
+
+.home-upload__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $wa-accent;
+  box-shadow: 0 0 8px $wa-accent;
+  animation: home-upload-pulse 2s infinite ease-in-out;
+}
+
+@keyframes home-upload-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.home-upload__sep {
+  color: rgba(245, 245, 247, 0.3);
+}
+
+.home-upload__subscriber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: $wa-ink-invert-muted;
+
+  a {
+    color: $wa-accent-light;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.home-preview {
+  margin-top: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.home-wrapped__action {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.home-pdf__image {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin: clamp(2.2rem, 5vw, 3.6rem) auto 0;
+  border-radius: $wa-radius-xl;
+  border: 1px solid $wa-border;
+  box-shadow: $wa-shadow-md;
+}
+
+.home-pdf__action {
+  margin-top: 2.2rem;
+}
+
+.home-press {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+
+  img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.75;
+    transition:
+      filter 0.2s ease,
+      opacity 0.2s ease;
+  }
+}
+
+.home-about {
+  max-width: 44rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: $wa-ink-muted;
+}
+
+.home-guide-link {
+  margin-top: 2rem;
+  text-align: center;
+
+  a {
+    color: var(--messenger-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+</style>

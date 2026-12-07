@@ -755,10 +755,10 @@
     ]
   },
   "wrappedPromo": {
-    "eyebrow": "Seu ano no WhatsApp",
-    "title": "Retrospectiva do WhatsApp {year}",
+    "eyebrow": "Seu ano no {messenger}",
+    "title": "Retrospectiva do {messenger} {year}",
     "text": "O ano da sua conversa em stories para ir passando: quem manda mais mensagem, a idade de vocês no chat, os papéis da conversa e um card para o seu status. Grátis, e roda no seu navegador.",
-    "cta": "Fazer minha Retrospectiva {year}"
+    "cta": "Fazer minha Retrospectiva do {messenger} {year}"
   },
   "wrappedAi": {
     "button": "Ler o nosso ano com IA",

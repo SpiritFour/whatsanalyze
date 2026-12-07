@@ -29,43 +29,265 @@ test.describe("the analyzer", () => {
     await expect(page.locator("#uploadmytextfile")).toBeAttached();
   });
 
-  test("names each supported app in turn without moving the page", async ({
+  test("analyzes the sample chat from the landing page and opens its AI demo", async ({
+    page,
+  }) => {
+    await page.route("**/sample/chat.txt", (route) => route.abort(), {
+      times: 1,
+    });
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot .file-handler");
+    const sample = card.getByRole("button", { name: "Try With Sample Chat" });
+    await expect(
+      card.getByRole("button", { name: "Select Chat File" }),
+    ).toBeVisible();
+    const fileChoosers = [];
+    page.on("filechooser", (chooser) => fileChoosers.push(chooser));
+    await sample.click();
+    await expect(page.getByRole("alert")).toContainText(
+      "Couldn't load the sample chat",
+    );
+
+    await sample.click();
+    await expectAnalysis(page);
+    await expect(
+      page.locator("#results").getByText("Sample chat analysis"),
+    ).toBeVisible();
+    expect(fileChoosers).toHaveLength(0);
+    await expect(
+      page.getByRole("button", { name: "Saved on this device" }),
+    ).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Try with your chat" }).click();
+    await expect(sample).toBeVisible();
+    await sample.click();
+    await expectAnalysis(page);
+
+    await page.reload();
+    await expect(
+      page.locator("#results").getByText("Sample chat analysis"),
+    ).toBeVisible();
+    await page.locator("#ask-ai").getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/\?ask=/);
+    await expect(
+      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+    ).toBeVisible();
+  });
+
+  test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot");
+    const trySample = card.getByRole("button", {
+      name: "Try With Sample Chat",
+    });
+    await trySample.click();
+    await expectAnalysis(page);
+
+    // The AI demo hands the sample back in memory when returning to the analyzer.
+    await page.locator("#ask-ai").getByRole("link").first().click();
+    await expect(
+      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+    ).toBeVisible();
+    await page.locator(".site-header__brand").click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    await expectAnalysis(page);
+
+    const sampleBar = page.locator(".home-sample-bar");
+    const tryOwnChat = sampleBar.getByRole("button", {
+      name: "Try with your chat",
+    });
+    await expect(tryOwnChat).toBeVisible();
+    await expect(sampleBar).toHaveCSS("position", "fixed");
+    await expect(sampleBar).toHaveCSS(
+      "background-color",
+      page.viewportSize().width <= 767
+        ? "rgba(0, 0, 0, 0)"
+        : "rgb(255, 255, 255)",
+    );
+
+    const initialTop = (await tryOwnChat.boundingBox()).y;
+    const initialScroll = await page.evaluate(() => window.scrollY);
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event("wheel"));
+      window.scrollBy(0, 650);
+    });
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(initialScroll + 200);
+    await expect
+      .poll(async () => (await tryOwnChat.boundingBox()).y)
+      .toBeCloseTo(initialTop, 0);
+
+    await tryOwnChat.click();
+    await expect(card).toBeFocused();
+    await expect(
+      card.getByRole("button", { name: "Select Chat File" }),
+    ).toBeVisible();
+    await expect(trySample).toBeVisible();
+    await expect(page.locator("#results")).toHaveCount(0);
+
+    await page.reload();
+    await expect(trySample).toBeVisible();
+    await expect(page.locator("#results")).toHaveCount(0);
+    await analyzeChat(page);
+    await expect(tryOwnChat).toHaveCount(0);
+  });
+
+  test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
+    hasTouch,
     page,
   }) => {
     await page.goto("/");
     const title = page.getByRole("heading", { level: 1 });
-    const below = page.getByRole("navigation", { name: "Works with" });
-    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
-    const before = [await title.boundingBox(), await below.boundingBox()];
-
-    await expect(title).toHaveText("Analyze your Signal Chat in Seconds", {
-      timeout: 8000,
+    const apps = page.getByRole("group", { name: "Works with" });
+    const whatsapp = apps.getByRole("button", {
+      name: "WhatsApp",
+      exact: true,
     });
-    // Let the new word settle in.
-    await page.waitForTimeout(800);
-    expect([await title.boundingBox(), await below.boundingBox()]).toEqual(
-      before,
+    const instagram = apps.getByRole("button", {
+      name: "Instagram",
+      exact: true,
+    });
+    await expect(instagram.locator("svg")).toBeVisible();
+    await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+
+    // The previous homepage switched the highlighted brand every 3.2 seconds.
+    await page.waitForTimeout(3500);
+    await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+
+    for (const [app, id, instructions, color] of [
+      ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
+      ["Telegram", "telegram", /Machine-readable JSON/, "rgb(83, 182, 230)"],
+      [
+        "Messenger",
+        "facebook-messenger",
+        /separate secure-storage download/,
+        "rgb(77, 154, 255)",
+      ],
+      [
+        "Instagram",
+        "instagram",
+        /Select your Instagram profile/,
+        "rgb(247, 119, 165)",
+      ],
+    ]) {
+      const button = apps.getByRole("button", { name: app, exact: true });
+      if (hasTouch) await button.tap();
+      else await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(apps.locator('[aria-pressed="true"]')).toHaveCount(1);
+      await expect(title).toHaveText(`Analyze your ${app} Chat in Seconds`);
+      await expect(title.locator(".messenger-word__current")).toHaveCSS(
+        "color",
+        color,
+      );
+      await expect(page.locator("#dropzone-slot")).toContainText(
+        `Drop your ${app} chat export here`,
+      );
+      await expect(page.locator("#export-guide")).toContainText(instructions);
+      await expect(
+        page.getByRole("heading", { name: `Save your ${app} chat as a PDF` }),
+      ).toBeAttached();
+      await expect(
+        page.getByRole("heading", { name: `FAQs about ${app} chats` }),
+      ).toBeAttached();
+      await expect(page.getByTestId("home-wrapped")).toContainText(
+        `${app} Wrapped`,
+      );
+      await expect(page).toHaveURL(new RegExp(`/\\?messenger=${id}$`));
+      await expect(
+        page.getByRole("link", { name: /^Open the .+ analyzer$/ }),
+      ).toHaveCount(0);
+    }
+
+    if (hasTouch) await whatsapp.tap();
+    else await whatsapp.click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    await expect(
+      page
+        .locator("#export-guide")
+        .getByRole("tab", { name: "Android", exact: true }),
+    ).toBeAttached();
+    await expect(page.getByTestId("home-wrapped")).toContainText(
+      "WhatsApp Wrapped",
     );
   });
 
-  test("links every supported app to its export guide", async ({ page }) => {
+  test("links the selected messenger to its export guide and Wrapped", async ({
+    page,
+  }) => {
     await page.goto("/");
-    const apps = page.getByRole("navigation", { name: "Works with" });
-    await expect(apps.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
-      "href",
-      /\/how-to-export-your-whatsapp-chat\/?$/,
-    );
-    await apps.getByRole("link", { name: "Signal" }).click();
-    await expect(page).toHaveURL(/\/how-to-export-your-signal-chat\/?$/);
+    const guide = page.locator("#export-guide");
     await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "How to export a Signal chat",
-      }),
+      guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
+    ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
+    await page
+      .getByRole("group", { name: "Works with" })
+      .getByRole("button", { name: "Signal", exact: true })
+      .click();
+    await expect(
+      guide.getByRole("link", { name: /Detailed Signal export guide/ }),
+    ).toHaveAttribute("href", /\/how-to-export-your-signal-chat\/?$/);
+
+    await page.getByTestId("home-wrapped").click();
+    await expect(page).toHaveURL(/\/wrapped\/?\?messenger=signal$/);
+    await expect(page).toHaveTitle(/^Signal Wrapped 20\d\d/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
     ).toBeVisible();
+    await expect(page.locator("#guide")).toContainText("main.jsonl");
+    await expect(page.locator("label[for='dropzone-file']")).toContainText(
+      "Drop your Signal chat export here",
+    );
+    await page.reload();
     await expect(
-      page.locator("#dropzone-slot input[type=file]"),
-    ).toBeAttached();
+      page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
+    ).toBeVisible();
+    await page.goto("/");
+    await expect(
+      page
+        .getByRole("group", { name: "Works with" })
+        .getByRole("button", { name: "WhatsApp", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("updates the messenger URL without replacing the upload form", async ({
+    page,
+  }) => {
+    await page.goto("/signal-chat-analyzer/?ref=example");
+    const badge = (name) =>
+      page.getByRole("group", { name: "Works with" }).getByRole("button", {
+        name,
+        exact: true,
+      });
+    await expect(badge("Signal")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#detailed-guide")).toContainText("main.jsonl");
+    const input = page.locator("#uploadmytextfile");
+    await input.evaluate((element) =>
+      element.setAttribute("data-same-input", ""),
+    );
+
+    await badge("Telegram").click();
+    await expect(page).toHaveURL(
+      /\/signal-chat-analyzer\/\?ref=example&messenger=telegram$/,
+    );
+    await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
+    await expect(input).toHaveAttribute("data-same-input", "");
+    await expect(page.locator("#dropzone-slot")).toContainText(
+      "Drop your Telegram chat export here",
+    );
+
+    await page.reload();
+    await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
+    await badge("Signal").click();
+    await expect(page).toHaveURL(/\/signal-chat-analyzer\/\?ref=example$/);
+    await page.locator(".site-header__brand").click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    await expect(badge("WhatsApp")).toHaveAttribute("aria-pressed", "true");
   });
 
   test("analyzes a chat without sending its contents anywhere", async ({
@@ -75,7 +297,14 @@ test.describe("the analyzer", () => {
     page.on("request", (request) => requests.push(request));
 
     await page.goto("/");
-    await analyzeChat(page);
+    const [chooser] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      page
+        .locator("#dropzone-slot")
+        .getByRole("button", { name: "Select Chat File" })
+        .click(),
+    ]);
+    await chooser.setFiles(EXAMPLE_CHAT);
     await expect(
       page.getByText("Messages per Day", { exact: true }),
     ).toBeVisible();
@@ -86,6 +315,40 @@ test.describe("the analyzer", () => {
       return body.includes("Jane Doe") || body.includes("John Doe");
     });
     expect(leaked).toEqual([]);
+  });
+
+  test("keeps the full upload box available after loading a chat", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot");
+    const selectFile = card.getByRole("button", { name: "Select Chat File" });
+    await card.getByRole("button", { name: "Try With Sample Chat" }).click();
+    await expectAnalysis(page);
+    await expect(selectFile).toBeVisible();
+
+    await analyzeChat(page);
+    await expect(
+      page.locator("#results").getByText("Your Analysis", { exact: true }),
+    ).toBeVisible();
+    await expect(card).toContainText("Drop your WhatsApp chat export here");
+    await expect(selectFile).toBeVisible();
+
+    const [chooser] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      selectFile.click(),
+    ]);
+    await chooser.setFiles({
+      name: "replacement-chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        "[1/2/21, 09:00:00] Riley: This is the replacement chat.\n[1/2/21, 09:01:00] Morgan: I can see it too.",
+      ),
+    });
+    await expect(page.locator("#chat")).toContainText(
+      "This is the replacement chat.",
+    );
+    await expect(selectFile).toBeVisible();
   });
 
   // A .zip is what WhatsApp produces whenever the export includes media, so

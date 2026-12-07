@@ -40,7 +40,9 @@
               <span class="chat-chooser__muted">
                 {{
                   t("chatChooser.messages", {
-                    count: chat.messages.length.toLocaleString(locale),
+                    count: (
+                      chat.messageCount ?? chat.messages.length
+                    ).toLocaleString(locale),
                   })
                 }}
               </span>

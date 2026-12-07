@@ -755,10 +755,10 @@
     ]
   },
   "wrappedPromo": {
-    "eyebrow": "Il tuo anno su WhatsApp",
-    "title": "WhatsApp Wrapped {year}",
+    "eyebrow": "Il tuo anno su {messenger}",
+    "title": "{messenger} Wrapped {year}",
     "text": "L'anno della tua chat come una storia da sfogliare: chi scrive di più, la vostra età da chat, i ruoli nella chat e una card per il tuo stato. Gratis, e funziona nel browser.",
-    "cta": "Crea il tuo WhatsApp Wrapped {year}"
+    "cta": "Crea il tuo {messenger} Wrapped {year}"
   },
   "wrappedAi": {
     "button": "Leggi il nostro anno con l'IA",

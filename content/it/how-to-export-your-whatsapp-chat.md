@@ -58,6 +58,8 @@ WhatsApp non esporta in PDF. [Apri qui la tua esportazione](#dropzone-slot) e Wh
 
 Entrambi vengono creati nel tuo browser: la tua chat non viene caricata su nessun server.
 
+Per ascoltare o trascrivere i messaggi vocali, esporta con i file multimediali e conserva lo ZIP originale. Nello strumento PDF, scegli **Messaggi vocali come testo** con Pro. Al primo utilizzo il browser scarica un modello di circa 77 MB. La trascrizione avviene nel browser e compare nell’anteprima e nel PDF. [Guida alla trascrizione dei messaggi vocali](/it/tools/voice-message-transcription/)
+
 ## Se qualcosa non funziona
 
 - **Manca «Esporta chat»**: aggiorna WhatsApp. Su iPhone si trova in fondo alle info del contatto o del gruppo; su Android, sotto ⋮ › **Altro**.

@@ -23,8 +23,13 @@
 
 <script setup lang="ts">
 import { analyticsTools } from "~/composables/useAnalytics";
+import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
 
-const props = defineProps<{ messages: unknown[]; attachments?: unknown[] }>();
+const props = defineProps<{
+  messages: unknown[];
+  attachments?: unknown[];
+  sample?: boolean;
+}>();
 
 // In the order people pick them on the AI page (GA4 since 2026-11-07:
 // into 1,911 runs, effort 887, worried 601, better 296). "into" and
@@ -46,6 +51,7 @@ function handOver() {
   sharedChat.value = {
     messages: props.messages,
     attachments: props.attachments ?? [],
+    ...(props.sample && { sample: true, sourceName: SAMPLE_CHAT_NAME }),
   } as typeof sharedChat.value;
   analyticsTools.ctaClick("results", "ai");
 }

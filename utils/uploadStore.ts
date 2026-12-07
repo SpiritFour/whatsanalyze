@@ -2,6 +2,7 @@ import type {
   ChatAttachment,
   ChatMessage,
   ChatSource,
+  Messenger,
 } from "~/composables/useChatTool";
 import { isSignalUpload } from "~/composables/useChatTool";
 import { streamKey } from "~/utils/library/identity";
@@ -28,6 +29,7 @@ const SESSION_KEY = "whatsanalyze_upload_session";
 export interface SelectedMedia {
   source: ChatSource;
   stream: string;
+  messenger?: Exclude<Messenger, "whatsapp">;
   attachments: ChatAttachment[];
 }
 
@@ -107,6 +109,7 @@ export async function saveSelectedMedia(
   messages: ChatMessage[],
   attachments: ChatAttachment[],
   source: ChatSource | undefined,
+  messenger: Exclude<Messenger, "whatsapp">,
 ): Promise<void> {
   // Never restore media against an unidentified archive.
   if (!source?.sha256) return clearUpload();
@@ -115,7 +118,10 @@ export async function saveSelectedMedia(
   );
   const media: ChatAttachment[] = [];
   for (const file of attachments) {
-    const name = file.name.split("/").pop() || file.name;
+    let name = file.name;
+    while (!names.has(name) && name.includes("/")) {
+      name = name.slice(name.indexOf("/") + 1);
+    }
     if (!names.has(name)) continue;
     try {
       const bytes =
@@ -130,6 +136,7 @@ export async function saveSelectedMedia(
     selection: {
       source: { ...source },
       stream: streamKey(messages),
+      messenger,
       attachments: media,
     },
   });

@@ -58,6 +58,8 @@ WhatsApp ne sait pas exporter en PDF. [Ouvrez votre export ici](#dropzone-slot) 
 
 Les deux sont créés dans votre navigateur : votre discussion n'est pas envoyée sur un serveur.
 
+Pour écouter ou transcrire les messages vocaux, exportez avec les médias et gardez le ZIP d’origine. Dans l’outil PDF, choisissez la transcription des messages vocaux avec Pro. La première utilisation télécharge un modèle d’environ 77 Mo. Le navigateur transcrit les messages et affiche le texte dans l’aperçu et dans le PDF. [Guide de transcription des messages vocaux](/fr/tools/voice-message-transcription/)
+
 ## En cas de problème
 
 - **« Exporter la discussion » n'apparaît pas** : mettez WhatsApp à jour. Sur iPhone, l'option se trouve tout en bas des infos du contact ou du groupe ; sur Android, sous ⋮ › **Plus**.
