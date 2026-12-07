@@ -57,13 +57,27 @@
             <v-img contain width="100%" />
           </div>
 
-          <Attachment
-            v-if="data.attachment"
-            :attachment-promise="_getAttachment(data.attachment.fileName)"
+          <template
+            v-for="(file, index) in messageAttachments(data)"
+            :key="index"
           >
-          </Attachment>
+            <Attachment
+              :file-name="file.fileName"
+              :attachments="attachments || []"
+              :voice="
+                isVoiceAttachment(file.fileName, file.label ?? data.message)
+              "
+            />
+            <p
+              v-if="voiceTranscripts[file.fileName]"
+              class="voice-transcript text-white"
+              data-chat-voice-transcript
+            >
+              {{ voiceTranscripts[file.fileName] }}
+            </p>
+          </template>
           <div
-            v-else
+            v-if="!data.attachment || (data.message || '').includes('\n')"
             class="text-white message"
             v-html="parseMessage(data.message)"
           ></div>
@@ -92,8 +106,11 @@
 </template>
 
 <script>
+import { chatFingerprint } from "~/utils/chatFingerprint";
+import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
+import { isVoiceAttachment } from "~/utils/pdf/voiceNote";
+import { messageAttachments } from "~/utils/messageAttachments";
 import { getDateString } from "~/utils/utils";
-import { getAttachment } from "~/utils/attachments.ts";
 import { analyticsChat } from "~/composables/useAnalytics";
 
 export default {
@@ -106,7 +123,15 @@ export default {
       offset: 20,
     };
   },
+  computed: {
+    voiceTranscripts() {
+      const fingerprint = chatFingerprint(this.chat);
+      return fingerprint ? transcriptsFor(fingerprint) : {};
+    },
+  },
   methods: {
+    messageAttachments,
+    isVoiceAttachment,
     escapeHtml(text) {
       return text
         .replace(/&/g, "&amp;")
@@ -167,9 +192,6 @@ export default {
       this.selectedEgo = name;
       analyticsChat.participantChanged();
     },
-    async _getAttachment(fileName) {
-      return await getAttachment(fileName, this.attachments);
-    },
     _getDateString(date) {
       return getDateString(date, true, this.$i18n.locale);
     },
@@ -183,6 +205,14 @@ export default {
 </script>
 
 <style scoped>
+.voice-transcript {
+  margin-top: 0.4rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid currentColor;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .scroll-stop {
   scroll-snap-align: start;
 }

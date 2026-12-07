@@ -322,25 +322,31 @@
   },
   "exportGuide": {
     "title": "Como exportar o teu chat do WhatsApp?",
+    "subtitle": "Demora cerca de um minuto. Escolhe o teu telemóvel e segue os passos.",
+    "systemLabel": "O teu telemóvel",
     "ios": "iOS",
     "android": "Android",
     "iosSteps": [
-      "Abre o WhatsApp e vai ao chat que queres exportar",
-      "Toca no nome do chat no topo",
-      "Desce e toca em \"Exportar chat\"",
-      "Escolhe \"Sem multimédia\" ou \"Com multimédia\"",
-      "Seleciona como queres partilhar o ficheiro (E-mail, iCloud Drive, etc.)",
-      "Seleciona o ficheiro e segue os passos para exportar",
-      "Partilha o ficheiro .txt exportado com o WhatsApp Wrapped"
+      "Abre o WhatsApp e vai à conversa que queres exportar",
+      "Toca no nome da conversa no topo",
+      "Desce e toca em \"Exportar conversa\"",
+      "Escolhe \"Sem multimédia\": o ficheiro fica mais pequeno e carrega mais depressa",
+      "Toca em \"Guardar em Ficheiros\"",
+      "Escolhe um local como \"No meu iPhone\" e toca em \"Guardar\"",
+      "Volta aqui, toca na caixa de carregamento e escolhe o ficheiro"
     ],
     "androidSteps": [
-      "Abre o WhatsApp e mantém pressionado o chat que queres exportar",
-      "Toca no ícone de três pontos",
-      "Seleciona \"Mais\" > \"Exportar chat\"",
-      "Escolhe \"Sem multimédia\" ou \"Com multimédia\"",
-      "Seleciona como queres partilhar o ficheiro",
-      "Partilha o ficheiro .txt exportado com o WhatsApp Wrapped"
+      "Abre a conversa que queres exportar e toca em ⋮ no canto superior direito",
+      "Toca em \"Mais\"",
+      "Toca em \"Exportar conversa\"",
+      "Escolhe \"Sem multimédia\"",
+      "Guarda o ficheiro, por exemplo no Drive, e carrega-o aqui"
     ],
+    "step": "Passo {current} de {total}",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "upload": "Carrega o teu chat",
+    "screenshotAlt": "Passo {step} no {system}",
     "info": {
       "title": "Trata exports grandes no computador",
       "description": "O WhatsAnalyze processa tudo localmente no navegador, por isso ficheiros TXT ou ZIP enormes podem deixar o telemóvel lento. Para uma experiência mais suave, envia primeiro o ficheiro exportado para o computador e faz a análise por lá."

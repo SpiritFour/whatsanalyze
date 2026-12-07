@@ -16,9 +16,27 @@ export const messages = {
       signalTitle: "WhatsAnalyze - How to switch from WhatsApp to Signal",
       signalDescription:
         "Switch from WhatsApp to Signal, transfer group chats, and create backups.",
+      signalGuideTitle:
+        "How to Export a Signal Chat on iPhone or Android – Step by Step",
+      signalGuideDescription:
+        "Signal can export your chats now. How to do it on iPhone and Android, with or without media, and how to open the export for stats, an AI reading or a PDF.",
+      signalAnalyzerTitle:
+        "Signal Chat Analyzer – Free Stats, AI and PDF – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Open your Signal chat export: who writes most, when you talk, your words and emojis. Ask the AI about it or make a PDF. Your export stays on your device; cloud AI is optional.",
     },
     // Not `exportGuide`: Wrapped's messages have a block of that name, and
     // i18n/i18n.config.js spreads them over these, which replaced this one.
+    // The Signal export guide and analyzer (components/landing/SignalPage.vue).
+    signalPages: {
+      navAnalyzer: "Signal chat analyzer",
+      dropTitle: "Drop your Signal export here",
+      checkedNote: "Steps last updated on {date}",
+      nextTitle: "Then pick what you want to see",
+      nextText:
+        "Signal exports all chats together. Open the file in your browser and pick one chat to analyze. Keep the original main.jsonl or ZIP private: picking a chat does not remove the others.",
+      ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
+    },
     exportGuidePage: {
       heroCta: "Already exported? Open your chat",
       checkedNote: "Steps checked against WhatsApp's Help Center on {date}",
@@ -140,7 +158,10 @@ export const messages = {
       printHint:
         "Prints the free preview (first 100 messages), exactly as in the PDF.",
       printHintFull: "Prints the whole chat, exactly as in the PDF.",
-      previewLabel: "Preview · first {count} messages",
+      previewRange: "Messages {start}–{end} of {total}",
+      previewMedia: "First photo or voice note",
+      previewPrevious: "Previous",
+      previewNext: "Next",
       subtitle: "{count} messages · {from} – {to}",
       previewNotice:
         "Preview: {shown} of {total} messages. The full PDF has them all.",
@@ -854,10 +875,77 @@ export const messages = {
     pdfCustomizeLink: "Customise this PDF: styles, fonts, cover and more →",
     pdfMadeLocally: "Made on this device: your chat is never uploaded.",
     pdfStatusCharts: "Drawing your charts…",
+    voicePage: {
+      title: "Transcribe WhatsApp and Signal voice messages",
+      description:
+        "Turn WhatsApp and Signal voice notes into text with Pro. Read each transcript in the chat preview and include it in your chat PDF.",
+      pdfLink: "Voice message transcription",
+      cta: "Open the chat PDF tool",
+      stepsTitle: "How to transcribe voice messages",
+      privacyTitle: "Transcription on your device",
+      privacy:
+        "Your audio is processed in your browser and stays on this device. Choose a spoken language or let the model detect it.",
+      courtNote:
+        "The court evidence PDF indexes original attachments. Use the standard chat PDF to include voice transcripts in the conversation.",
+      steps: {
+        export: {
+          title: "Export with audio",
+          text: "Upload a WhatsApp export with media or a Signal export ZIP containing the audio files. For Signal, pick the conversation you want.",
+        },
+        transcribe: {
+          title: "Transcribe with Pro",
+          text: "Open Voice messages as text and start transcription. Keep the tab open while your browser processes the audio.",
+        },
+        review: {
+          title: "Read and save",
+          text: "Check the text under each voice note in the chat preview, then download the chat PDF with the transcripts included.",
+        },
+      },
+    },
+    voiceTranscript: {
+      needsMedia:
+        "Their audio is not loaded: this chat was restored without its media. Drop the export (.zip with media) again to transcribe them.",
+      title: "Voice messages as text",
+      count: "This chat has {count} voice messages.",
+      description:
+        "Write out what was said under each one in your PDF. Transcribed on this device in English, Spanish, German and many more languages: nothing is uploaded.",
+      downloadNote:
+        "The first transcription downloads a speech model of about {size} MB. Your browser can reuse the download.",
+      language: "Language",
+      auto: "Detect automatically",
+      start: "Transcribe {count} voice messages",
+      unlock: "Unlock with Pro",
+      stop: "Stop",
+      downloading: "Downloading the speech model… {percent}%",
+      starting: "Starting the speech model…",
+      progress: "Transcribing voice message {done} of {total}",
+      estimating: "working out the time left…",
+      timeLeft: "about {time} left",
+      keepOpen:
+        "Runs on this device. Keep this tab open; what is done is kept if you stop.",
+      done: "{count} of {total} voice messages transcribed: they are in your PDF.",
+      failed:
+        "{count} without a transcript. You can retry or download the PDF with those voice notes as they are.",
+      error:
+        "The transcription stopped unexpectedly. Try again, or download the PDF without it.",
+      promptTitle: "Include voice messages as text?",
+      promptBody:
+        "{count} voice messages have no transcript yet. They can be transcribed on this device, and what was said printed under each one.",
+      promptYes: "Transcribe, then download",
+      promptNo: "Download without",
+      counting: "Measuring the voice messages…",
+      estimate:
+        "{audio} of audio: usually about {time} on a computer, longer on a phone. You will see how far it is.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Getting your messages and photos ready…",
     pdfStatusPages: "Laying out the pages… {percent}%",
     purchaseConfirming: "Payment received — confirming your purchase…",
     purchaseBuilding: "Thank you! Creating your PDF…",
+    purchaseNeedsMedia: "Paid. One more step for your voice messages",
+    purchaseNeedsMediaHint:
+      "This chat came back without its audio. Drop the export (.zip with media) again: the voice messages are written out and your PDF is made right after.",
     purchaseReady: "Your PDF is ready",
     purchaseReadyHint:
       "It has been saved to your device. You can download it again with “Download now”.",
@@ -1087,6 +1175,13 @@ export const messages = {
         "Turn your draft into a calmer, clearer reply that still sounds like you.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analyze your {messenger} in Seconds",
+      heroMessenger: "{messenger} Chat",
+      worksWith: "Works with",
+      howToExport: "How to export a {messenger} chat",
       wrappedButton: "See Your Story",
       wrappedNav: "Wrapped — Chat as a Story",
       heroEyebrow: "WhatsApp Chat Analyzer",
@@ -1114,7 +1209,7 @@ export const messages = {
       aiCloud: "CLOUD AI: ANONYMIZED ONLY",
       aiTraining: "NOT USED FOR TRAINING",
       dropTitle: "Drop your WhatsApp chat export here",
-      dropSubtitle: "Accepts exported .txt or .zip chat files",
+      dropSubtitle: "Accepts WhatsApp .txt or .zip exports and Signal exports",
       selectFile: "Select Chat File",
       trySample: "Try With Sample Chat",
       sampleFailed:
@@ -1126,6 +1221,13 @@ export const messages = {
       messagesAnalyzedIn: "{count} messages • analyzed in {time}ms",
       messagesRestored: "{count} messages • no new upload needed",
       dismiss: "Dismiss",
+    },
+    // components/ChatChooser.vue: an export holding several chats (Signal's).
+    chatChooser: {
+      title: "Which chat?",
+      intro:
+        "This export holds several chats. Pick the one to open — it stays on this device.",
+      messages: "{count} messages",
     },
     library: {
       saved: "Saved on this device",
@@ -2315,6 +2417,24 @@ export const messages = {
       signalTitle: "WhatsAnalyze - Von WhatsApp zu Signal wechseln",
       signalDescription:
         "Wechsle von WhatsApp zu Signal, übertrage Gruppenchats und erstelle Backups.",
+      signalGuideTitle:
+        "Signal-Chat exportieren auf iPhone und Android – Schritt für Schritt",
+      signalGuideDescription:
+        "Signal kann deine Chats jetzt exportieren. So geht es auf iPhone und Android, mit oder ohne Medien, und so öffnest du den Export für Statistiken, KI oder PDF.",
+      signalAnalyzerTitle:
+        "Signal-Chat-Analyse – Statistiken, KI und PDF kostenlos – WhatsAnalyze",
+      signalAnalyzerDescription:
+        "Öffne deinen Signal-Export: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Frag die KI oder mach ein PDF. Dein Export bleibt auf dem Gerät; Cloud-KI ist optional.",
+    },
+    signalPages: {
+      navAnalyzer: "Signal-Chat-Analyse",
+      dropTitle: "Zieh deinen Signal-Export hierher",
+      checkedNote: "Schritte zuletzt aktualisiert am {date}",
+      nextTitle: "Dann such dir aus, was du sehen willst",
+      nextText:
+        "Signal exportiert alle Chats zusammen. Öffne die Datei im Browser und wähle einen Chat für die Analyse. Teile die ursprüngliche main.jsonl oder ZIP-Datei nicht: Die Auswahl entfernt keine anderen Chats.",
+      ctaNote:
+        "Im Browser gelesen · .zip oder main.jsonl · Statistiken kostenlos",
     },
     exportGuidePage: {
       heroCta: "Schon exportiert? Chat hier öffnen",
@@ -2440,7 +2560,10 @@ export const messages = {
       printHint:
         "Druckt die kostenlose Vorschau (erste 100 Nachrichten), genau wie im PDF.",
       printHintFull: "Druckt den ganzen Chat, genau wie im PDF.",
-      previewLabel: "Vorschau · erste {count} Nachrichten",
+      previewRange: "Nachrichten {start}–{end} von {total}",
+      previewMedia: "Erstes Foto oder erste Sprachnachricht",
+      previewPrevious: "Zurück",
+      previewNext: "Weiter",
       subtitle: "{count} Nachrichten · {from} – {to}",
       previewNotice:
         "Vorschau: {shown} von {total} Nachrichten. Das vollständige PDF enthält alle.",
@@ -3167,10 +3290,77 @@ export const messages = {
     pdfMadeLocally:
       "Auf diesem Gerät erstellt: dein Chat wird nie hochgeladen.",
     pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
+    voicePage: {
+      title: "Sprachnachrichten aus WhatsApp und Signal transkribieren",
+      description:
+        "Wandle Sprachnachrichten aus WhatsApp und Signal mit Pro in Text um. Lies die Transkripte in der Chatvorschau und speichere sie im Chat-PDF.",
+      pdfLink: "Sprachnachrichten transkribieren",
+      cta: "Chat-PDF-Tool öffnen",
+      stepsTitle: "So transkribierst du Sprachnachrichten",
+      privacyTitle: "Transkription auf deinem Gerät",
+      privacy:
+        "Dein Browser verarbeitet die Audiodateien lokal. Wähle die gesprochene Sprache oder lass sie automatisch erkennen.",
+      courtNote:
+        "Das Beweis-PDF führt die Originalanhänge auf. Für Transkripte im Gespräch verwende das normale Chat-PDF.",
+      steps: {
+        export: {
+          title: "Mit Audiodateien exportieren",
+          text: "Lade einen WhatsApp-Export mit Medien oder eine Signal-ZIP mit Audiodateien hoch. Wähle bei Signal den gewünschten Chat.",
+        },
+        transcribe: {
+          title: "Mit Pro transkribieren",
+          text: "Öffne den Bereich für Sprachnachrichten und starte die Transkription. Lass den Tab dabei geöffnet.",
+        },
+        review: {
+          title: "Lesen und speichern",
+          text: "Prüfe den Text unter den Sprachnachrichten in der Vorschau und lade das Chat-PDF mit den Transkripten herunter.",
+        },
+      },
+    },
+    voiceTranscript: {
+      needsMedia:
+        "Ihr Audio ist nicht geladen: Dieser Chat wurde ohne Medien wiederhergestellt. Lege den Export (.zip mit Medien) erneut ab, um sie zu transkribieren.",
+      title: "Sprachnachrichten als Text",
+      count: "Dieser Chat hat {count} Sprachnachrichten.",
+      description:
+        "Schreibe im PDF unter jede, was gesagt wurde. Transkribiert auf diesem Gerät, auf Deutsch, Englisch, Spanisch und vielen weiteren Sprachen: nichts wird hochgeladen.",
+      downloadNote:
+        "Bei der ersten Transkription wird ein Sprachmodell von etwa {size} MB geladen. Dein Browser kann es wiederverwenden.",
+      language: "Sprache",
+      auto: "Automatisch erkennen",
+      start: "{count} Sprachnachrichten transkribieren",
+      unlock: "Mit Pro freischalten",
+      stop: "Stopp",
+      downloading: "Sprachmodell wird geladen … {percent} %",
+      starting: "Sprachmodell wird gestartet …",
+      progress: "Sprachnachricht {done} von {total} wird transkribiert",
+      estimating: "Restzeit wird berechnet …",
+      timeLeft: "noch etwa {time}",
+      keepOpen:
+        "Läuft auf diesem Gerät. Lass diesen Tab offen; Fertiges bleibt erhalten, wenn du stoppst.",
+      done: "{count} von {total} Sprachnachrichten transkribiert: Sie sind in deinem PDF.",
+      failed:
+        "{count} Sprachnachrichten ergaben kein Transkript. Du kannst es erneut versuchen oder sie als Audio im Chat behalten.",
+      error:
+        "Die Transkription wurde unerwartet beendet. Versuche es erneut oder lade das PDF ohne sie.",
+      promptTitle: "Sprachnachrichten als Text aufnehmen?",
+      promptBody:
+        "{count} Sprachnachrichten haben noch keine Abschrift. Sie können auf diesem Gerät transkribiert werden, und unter jeder steht dann, was gesagt wurde.",
+      promptYes: "Transkribieren, dann herunterladen",
+      promptNo: "Ohne herunterladen",
+      counting: "Sprachnachrichten werden gemessen …",
+      estimate:
+        "{audio} Audio: meist etwa {time} am Computer, auf dem Handy länger. Du siehst, wie weit es ist.",
+      seconds: "{count} Sek.",
+      minutes: "{count} Min.",
+    },
     pdfStatusPreparing: "Nachrichten und Fotos werden vorbereitet …",
     pdfStatusPages: "Seiten werden gesetzt … {percent} %",
     purchaseConfirming: "Zahlung erhalten – dein Kauf wird bestätigt …",
     purchaseBuilding: "Danke! Dein PDF wird erstellt …",
+    purchaseNeedsMedia: "Bezahlt. Noch ein Schritt für deine Sprachnachrichten",
+    purchaseNeedsMediaHint:
+      "Dieser Chat kam ohne sein Audio zurück. Lege den Export (.zip mit Medien) erneut ab: Die Sprachnachrichten werden transkribiert und dein PDF gleich danach erstellt.",
     purchaseReady: "Dein PDF ist fertig",
     purchaseReadyHint:
       "Es wurde auf deinem Gerät gespeichert. Mit „Jetzt herunterladen“ kannst du es erneut laden.",
@@ -3379,6 +3569,13 @@ export const messages = {
         "Mach aus deinem Entwurf eine ruhigere, klarere Antwort, die trotzdem nach dir klingt.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analysiere deinen {messenger} in Sekunden",
+      heroMessenger: "{messenger}-Chat",
+      worksWith: "Funktioniert mit",
+      howToExport: "So exportierst du einen {messenger}-Chat",
       wrappedButton: "Zeig mir meine Story",
       wrappedNav: "Wrapped — Chat als Story",
       heroEyebrow: "WhatsApp Chat-Analyse",
@@ -3406,7 +3603,7 @@ export const messages = {
       aiCloud: "CLOUD-KI: NUR ANONYMISIERT",
       aiTraining: "NICHT FÜRS TRAINING GENUTZT",
       dropTitle: "Ziehe deinen WhatsApp-Chat-Export hierher",
-      dropSubtitle: ".txt- oder .zip",
+      dropSubtitle: "WhatsApp als .txt oder .zip, und Signal-Exporte",
       selectFile: "Chat-Datei auswählen",
       trySample: "Mit Beispiel-Chat testen",
       sampleFailed:
@@ -3418,6 +3615,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} Nachrichten • analysiert in {time} ms",
       messagesRestored: "{count} Nachrichten • kein neuer Upload nötig",
       dismiss: "Schließen",
+    },
+    chatChooser: {
+      title: "Welcher Chat?",
+      intro:
+        "Dieser Export enthält mehrere Chats. Wähle den, den du öffnen willst – er bleibt auf diesem Gerät.",
+      messages: "{count} Nachrichten",
     },
     library: {
       saved: "Auf diesem Gerät gespeichert",
@@ -4748,7 +4951,10 @@ export const messages = {
       printHint:
         "Imprime la vista previa gratuita (primeros 100 mensajes), igual que en el PDF.",
       printHintFull: "Imprime todo el chat, igual que en el PDF.",
-      previewLabel: "Vista previa · primeros {count} mensajes",
+      previewRange: "Mensajes {start}–{end} de {total}",
+      previewMedia: "Primera foto o nota de voz",
+      previewPrevious: "Anterior",
+      previewNext: "Siguiente",
       subtitle: "{count} mensajes · {from} – {to}",
       previewNotice:
         "Vista previa: {shown} de {total} mensajes. El PDF completo los incluye todos.",
@@ -5461,10 +5667,77 @@ export const messages = {
     pdfCustomizeLink: "Personaliza este PDF: estilos, fuentes, portada y más →",
     pdfMadeLocally: "Creado en este dispositivo: tu chat nunca se sube.",
     pdfStatusCharts: "Dibujando tus gráficos…",
+    voicePage: {
+      title: "Transcribe mensajes de voz de WhatsApp y Signal",
+      description:
+        "Convierte en texto las notas de voz de WhatsApp y Signal con Pro. Lee cada transcripción en la vista previa e inclúyela en el PDF del chat.",
+      pdfLink: "Transcripción de mensajes de voz",
+      cta: "Abrir la herramienta de PDF",
+      stepsTitle: "Cómo transcribir mensajes de voz",
+      privacyTitle: "Transcripción en tu dispositivo",
+      privacy:
+        "El navegador procesa el audio en tu dispositivo. Elige el idioma hablado o deja que el modelo lo detecte.",
+      courtNote:
+        "El PDF de pruebas enumera los archivos originales. Usa el PDF de chat estándar para incluir las transcripciones en la conversación.",
+      steps: {
+        export: {
+          title: "Exporta el chat con audio",
+          text: "Sube una exportación de WhatsApp con archivos multimedia o un ZIP de Signal con los audios. En Signal, elige la conversación.",
+        },
+        transcribe: {
+          title: "Transcribe con Pro",
+          text: "Abre la sección de mensajes de voz e inicia la transcripción. Mantén la pestaña abierta durante el proceso.",
+        },
+        review: {
+          title: "Lee y guarda",
+          text: "Revisa el texto debajo de cada nota de voz en la vista previa y descarga el PDF del chat con las transcripciones.",
+        },
+      },
+    },
+    voiceTranscript: {
+      needsMedia:
+        "Su audio no está cargado: este chat se restauró sin sus archivos. Vuelve a soltar la exportación (.zip con archivos) para transcribirlas.",
+      title: "Notas de voz como texto",
+      count: "Este chat tiene {count} notas de voz.",
+      description:
+        "Escribe en tu PDF lo que se dijo debajo de cada una. Se transcriben en este dispositivo, en español, inglés, alemán y muchos idiomas más: no se sube nada.",
+      downloadNote:
+        "La primera transcripción descarga un modelo de voz de unos {size} MB. Tu navegador puede reutilizarlo.",
+      language: "Idioma",
+      auto: "Detectar automáticamente",
+      start: "Transcribir {count} notas de voz",
+      unlock: "Desbloquear con Pro",
+      stop: "Detener",
+      downloading: "Descargando el modelo de voz… {percent} %",
+      starting: "Iniciando el modelo de voz…",
+      progress: "Transcribiendo la nota de voz {done} de {total}",
+      estimating: "calculando el tiempo restante…",
+      timeLeft: "quedan unos {time}",
+      keepOpen:
+        "Se ejecuta en este dispositivo. Deja esta pestaña abierta; lo hecho se guarda si te detienes.",
+      done: "{count} de {total} notas de voz transcritas: están en tu PDF.",
+      failed:
+        "{count} notas de voz quedaron sin transcripción. Puedes reintentarlo o conservarlas como audio en el chat.",
+      error:
+        "La transcripción se detuvo inesperadamente. Vuelve a intentarlo o descarga el PDF sin ella.",
+      promptTitle: "¿Incluir las notas de voz como texto?",
+      promptBody:
+        "{count} notas de voz aún no tienen transcripción. Se pueden transcribir en este dispositivo e imprimir lo que se dijo debajo de cada una.",
+      promptYes: "Transcribir y descargar",
+      promptNo: "Descargar sin ellas",
+      counting: "Midiendo las notas de voz…",
+      estimate:
+        "{audio} de audio: normalmente unos {time} en un ordenador, más en un móvil. Verás cuánto falta.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Preparando tus mensajes y fotos…",
     pdfStatusPages: "Maquetando las páginas… {percent} %",
     purchaseConfirming: "Pago recibido: confirmando tu compra…",
     purchaseBuilding: "¡Gracias! Creando tu PDF…",
+    purchaseNeedsMedia: "Pagado. Un paso más para tus notas de voz",
+    purchaseNeedsMediaHint:
+      "Este chat volvió sin su audio. Vuelve a soltar la exportación (.zip con archivos): se transcriben las notas de voz y tu PDF se crea justo después.",
     purchaseReady: "Tu PDF está listo",
     purchaseReadyHint:
       "Se ha guardado en tu dispositivo. Puedes volver a descargarlo con «Descargar ahora».",
@@ -5667,6 +5940,13 @@ export const messages = {
         "Convierte tu borrador en una respuesta más tranquila y clara que siga sonando a ti.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analiza tu {messenger} en segundos",
+      heroMessenger: "chat de {messenger}",
+      worksWith: "Funciona con",
+      howToExport: "Cómo exportar un chat de {messenger}",
       wrappedButton: "Ver tu historia",
       wrappedNav: "Wrapped — Tu chat como historia",
       heroEyebrow: "Analizador de chats de WhatsApp",
@@ -5694,7 +5974,8 @@ export const messages = {
       aiCloud: "IA EN LA NUBE: SOLO ANONIMIZADO",
       aiTraining: "NO SE USA PARA ENTRENAR",
       dropTitle: "Arrastra aquí tu exportación de WhatsApp",
-      dropSubtitle: "Acepta archivos de chat exportados en .txt o .zip",
+      dropSubtitle:
+        "Acepta exportaciones de WhatsApp en .txt o .zip y de Signal",
       selectFile: "Seleccionar archivo de chat",
       trySample: "Probar con chat de ejemplo",
       sampleFailed:
@@ -5706,6 +5987,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} mensajes • analizados en {time} ms",
       messagesRestored: "{count} mensajes • sin volver a subirlo",
       dismiss: "Cerrar",
+    },
+    chatChooser: {
+      title: "¿Qué chat?",
+      intro:
+        "Esta exportación contiene varios chats. Elige el que quieres abrir: se queda en este dispositivo.",
+      messages: "{count} mensajes",
     },
     library: {
       saved: "Guardado en este dispositivo",
@@ -7033,7 +7320,10 @@ export const messages = {
       printHint:
         "Imprime a pré-visualização gratuita (primeiras 100 mensagens), tal como no PDF.",
       printHintFull: "Imprime a conversa inteira, tal como no PDF.",
-      previewLabel: "Pré-visualização · primeiras {count} mensagens",
+      previewRange: "Mensagens {start}–{end} de {total}",
+      previewMedia: "Primeira foto ou mensagem de voz",
+      previewPrevious: "Anterior",
+      previewNext: "Seguinte",
       subtitle: "{count} mensagens · {from} – {to}",
       previewNotice:
         "Pré-visualização: {shown} de {total} mensagens. O PDF completo tem todas.",
@@ -7489,10 +7779,77 @@ export const messages = {
     pdfMadeLocally:
       "Criado neste dispositivo: a tua conversa nunca é carregada.",
     pdfStatusCharts: "A desenhar os teus gráficos…",
+    voicePage: {
+      title: "Transcreve mensagens de voz do WhatsApp e do Signal",
+      description:
+        "Converte mensagens de voz do WhatsApp e do Signal em texto com o Pro. Lê cada transcrição na pré-visualização e inclui-a no PDF da conversa.",
+      pdfLink: "Transcrição de mensagens de voz",
+      cta: "Abrir a ferramenta de PDF",
+      stepsTitle: "Como transcrever mensagens de voz",
+      privacyTitle: "Transcrição no teu dispositivo",
+      privacy:
+        "O navegador processa o áudio no teu dispositivo. Escolhe o idioma falado ou deixa o modelo detetá-lo.",
+      courtNote:
+        "O PDF de provas lista os anexos originais. Usa o PDF normal da conversa para incluir as transcrições.",
+      steps: {
+        export: {
+          title: "Exporta com áudio",
+          text: "Carrega uma exportação do WhatsApp com multimédia ou um ZIP do Signal com os ficheiros de áudio. No Signal, escolhe a conversa.",
+        },
+        transcribe: {
+          title: "Transcreve com o Pro",
+          text: "Abre a secção de mensagens de voz e inicia a transcrição. Mantém o separador aberto durante o processamento.",
+        },
+        review: {
+          title: "Lê e guarda",
+          text: "Revê o texto sob cada mensagem na pré-visualização e descarrega o PDF da conversa com as transcrições.",
+        },
+      },
+    },
+    voiceTranscript: {
+      needsMedia:
+        "O áudio não está carregado: esta conversa foi restaurada sem os ficheiros. Volta a largar a exportação (.zip com ficheiros) para as transcrever.",
+      title: "Mensagens de voz como texto",
+      count: "Esta conversa tem {count} mensagens de voz.",
+      description:
+        "Escreve no teu PDF o que foi dito por baixo de cada uma. Transcritas neste dispositivo, em português, inglês, espanhol, alemão e muitas outras línguas: nada é enviado.",
+      downloadNote:
+        "A primeira transcrição descarrega um modelo de voz de cerca de {size} MB. O teu navegador pode reutilizá-lo.",
+      language: "Língua",
+      auto: "Detetar automaticamente",
+      start: "Transcrever {count} mensagens de voz",
+      unlock: "Desbloquear com Pro",
+      stop: "Parar",
+      downloading: "A descarregar o modelo de voz… {percent}%",
+      starting: "A iniciar o modelo de voz…",
+      progress: "A transcrever a mensagem de voz {done} de {total}",
+      estimating: "a calcular o tempo restante…",
+      timeLeft: "faltam cerca de {time}",
+      keepOpen:
+        "Corre neste dispositivo. Mantém este separador aberto; o que estiver feito fica guardado se parares.",
+      done: "{count} de {total} mensagens de voz transcritas: estão no teu PDF.",
+      failed:
+        "{count} mensagens de voz ficaram sem transcrição. Podes tentar novamente ou mantê-las como áudio na conversa.",
+      error:
+        "A transcrição parou inesperadamente. Tenta de novo ou descarrega o PDF sem ela.",
+      promptTitle: "Incluir as mensagens de voz como texto?",
+      promptBody:
+        "{count} mensagens de voz ainda não têm transcrição. Podem ser transcritas neste dispositivo, com o que foi dito impresso por baixo de cada uma.",
+      promptYes: "Transcrever e descarregar",
+      promptNo: "Descarregar sem elas",
+      counting: "A medir as mensagens de voz…",
+      estimate:
+        "{audio} de áudio: normalmente cerca de {time} num computador, mais num telemóvel. Vais ver quanto falta.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "A preparar as tuas mensagens e fotos…",
     pdfStatusPages: "A paginar… {percent} %",
     purchaseConfirming: "Pagamento recebido — confirmando sua compra…",
     purchaseBuilding: "Obrigado! Criando seu PDF…",
+    purchaseNeedsMedia: "Pago. Mais um passo para as tuas mensagens de voz",
+    purchaseNeedsMediaHint:
+      "Esta conversa voltou sem o áudio. Volta a largar a exportação (.zip com ficheiros): as mensagens de voz são transcritas e o teu PDF é criado logo a seguir.",
     purchaseReady: "Seu PDF está pronto",
     purchaseReadyHint:
       "Ele foi salvo no seu dispositivo. Você pode baixá-lo de novo com “Baixar agora”.",
@@ -7699,6 +8056,13 @@ export const messages = {
         "Transforme o seu rascunho numa resposta mais calma e clara, nas suas próprias palavras.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analise seu {messenger} em segundos",
+      heroMessenger: "bate-papo do {messenger}",
+      worksWith: "Funciona com",
+      howToExport: "Como exportar uma conversa do {messenger}",
       wrappedButton: "Ver a sua história",
       wrappedNav: "Wrapped — A conversa como história",
       heroEyebrow: "Analisador de conversas do WhatsApp",
@@ -7726,7 +8090,8 @@ export const messages = {
       aiCloud: "IA NA NUVEM: SÓ ANONIMIZADO",
       aiTraining: "NÃO USADO PARA TREINO",
       dropTitle: "Arraste sua exportação do WhatsApp aqui",
-      dropSubtitle: "Aceita arquivos de chat em .txt ou .zip",
+      dropSubtitle:
+        "Aceita exportações do WhatsApp em .txt ou .zip e do Signal",
       selectFile: "Selecionar arquivo de conversa",
       trySample: "Testar com conversa de exemplo",
       sampleFailed:
@@ -7738,6 +8103,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} mensagens • analisadas em {time} ms",
       messagesRestored: "{count} mensagens • sem novo carregamento",
       dismiss: "Fechar",
+    },
+    chatChooser: {
+      title: "Qual conversa?",
+      intro:
+        "Esta exportação tem várias conversas. Escolha a que quer abrir — ela fica neste dispositivo.",
+      messages: "{count} mensagens",
     },
     library: {
       saved: "Guardado neste dispositivo",
@@ -9327,7 +9698,10 @@ export const messages = {
         "Imprime l'aperçu gratuit (100 premiers messages), exactement comme dans le PDF.",
       printHintFull:
         "Imprime toute la discussion, exactement comme dans le PDF.",
-      previewLabel: "Aperçu · {count} premiers messages",
+      previewRange: "Messages {start}–{end} sur {total}",
+      previewMedia: "Première photo ou premier message vocal",
+      previewPrevious: "Précédent",
+      previewNext: "Suivant",
       subtitle: "{count} messages · {from} – {to}",
       previewNotice:
         "Aperçu : {shown} messages sur {total}. Le PDF complet les contient tous.",
@@ -9788,10 +10162,77 @@ export const messages = {
     pdfMadeLocally:
       "Créé sur cet appareil : votre discussion n'est jamais envoyée.",
     pdfStatusCharts: "Dessin de vos graphiques…",
+    voicePage: {
+      title: "Transcrire les messages vocaux de WhatsApp et Signal",
+      description:
+        "Convertis les messages vocaux de WhatsApp et Signal en texte avec Pro. Lis les transcriptions dans l’aperçu et ajoute-les au PDF de la conversation.",
+      pdfLink: "Transcription des messages vocaux",
+      cta: "Ouvrir l’outil PDF",
+      stepsTitle: "Comment transcrire les messages vocaux",
+      privacyTitle: "Transcription sur ton appareil",
+      privacy:
+        "Ton navigateur traite l’audio sur ton appareil. Choisis la langue parlée ou laisse le modèle la détecter.",
+      courtNote:
+        "Le PDF de preuves répertorie les pièces jointes d’origine. Utilise le PDF standard de la conversation pour y inclure les transcriptions.",
+      steps: {
+        export: {
+          title: "Exporter avec les fichiers audio",
+          text: "Importe une exportation WhatsApp avec les médias ou un ZIP Signal contenant les fichiers audio. Pour Signal, choisis la conversation.",
+        },
+        transcribe: {
+          title: "Transcrire avec Pro",
+          text: "Ouvre la section des messages vocaux et lance la transcription. Garde l’onglet ouvert pendant le traitement.",
+        },
+        review: {
+          title: "Lire et enregistrer",
+          text: "Vérifie le texte sous chaque message vocal dans l’aperçu, puis télécharge le PDF avec les transcriptions.",
+        },
+      },
+    },
+    voiceTranscript: {
+      needsMedia:
+        "Leur audio n’est pas chargé : cette discussion a été restaurée sans ses médias. Déposez à nouveau l’export (.zip avec médias) pour les transcrire.",
+      title: "Messages vocaux en texte",
+      count: "Cette discussion contient {count} messages vocaux.",
+      description:
+        "Écrivez dans votre PDF ce qui a été dit sous chacun d’eux. Transcrits sur cet appareil, en français, anglais, espagnol, allemand et bien d’autres langues : rien n’est envoyé.",
+      downloadNote:
+        "La première transcription télécharge un modèle vocal d’environ {size} Mo. Votre navigateur peut le réutiliser.",
+      language: "Langue",
+      auto: "Détection automatique",
+      start: "Transcrire {count} messages vocaux",
+      unlock: "Débloquer avec Pro",
+      stop: "Arrêter",
+      downloading: "Téléchargement du modèle vocal… {percent} %",
+      starting: "Démarrage du modèle vocal…",
+      progress: "Transcription du message vocal {done} sur {total}",
+      estimating: "calcul du temps restant…",
+      timeLeft: "encore environ {time}",
+      keepOpen:
+        "Fonctionne sur cet appareil. Gardez cet onglet ouvert ; ce qui est fait est conservé si vous arrêtez.",
+      done: "{count} messages vocaux sur {total} transcrits : ils sont dans votre PDF.",
+      failed:
+        "{count} messages vocaux n’ont donné aucune transcription. Vous pouvez réessayer ou conserver l’audio dans la conversation.",
+      error:
+        "La transcription s’est arrêtée de façon inattendue. Réessayez, ou téléchargez le PDF sans elle.",
+      promptTitle: "Inclure les messages vocaux en texte ?",
+      promptBody:
+        "{count} messages vocaux n’ont pas encore de transcription. Ils peuvent être transcrits sur cet appareil, avec ce qui a été dit imprimé sous chacun.",
+      promptYes: "Transcrire, puis télécharger",
+      promptNo: "Télécharger sans",
+      counting: "Mesure des messages vocaux…",
+      estimate:
+        "{audio} d’audio : en général environ {time} sur un ordinateur, plus sur un téléphone. Vous verrez où ça en est.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Préparation de vos messages et photos…",
     pdfStatusPages: "Mise en page… {percent} %",
     purchaseConfirming: "Paiement reçu — confirmation de ton achat…",
     purchaseBuilding: "Merci ! Création de ton PDF…",
+    purchaseNeedsMedia: "Payé. Encore une étape pour vos messages vocaux",
+    purchaseNeedsMediaHint:
+      "Cette discussion est revenue sans son audio. Déposez à nouveau l’export (.zip avec médias) : les messages vocaux sont transcrits et votre PDF est créé juste après.",
     purchaseReady: "Ton PDF est prêt",
     purchaseReadyHint:
       "Il a été enregistré sur ton appareil. Tu peux le télécharger à nouveau avec « Télécharger maintenant ».",
@@ -9998,6 +10439,13 @@ export const messages = {
         "Transformez votre brouillon en une réponse plus calme et plus claire, qui vous ressemble.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analysez votre {messenger} en quelques secondes",
+      heroMessenger: "chat {messenger}",
+      worksWith: "Fonctionne avec",
+      howToExport: "Comment exporter une discussion {messenger}",
       wrappedButton: "Voir votre story",
       wrappedNav: "Wrapped — Le chat en story",
       heroEyebrow: "Analyseur de chat WhatsApp",
@@ -10025,7 +10473,7 @@ export const messages = {
       aiCloud: "IA CLOUD : ANONYMISÉ UNIQUEMENT",
       aiTraining: "NON UTILISÉ POUR L’ENTRAÎNEMENT",
       dropTitle: "Glissez votre export de chat WhatsApp ici",
-      dropSubtitle: "Prend en charge les fichiers de chat en .txt ou .zip",
+      dropSubtitle: "Exports WhatsApp en .txt ou .zip, et exports Signal",
       selectFile: "Sélectionner le fichier",
       trySample: "Essayer avec un exemple",
       sampleFailed:
@@ -10037,6 +10485,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} messages • analysés en {time} ms",
       messagesRestored: "{count} messages • sans nouvel import",
       dismiss: "Fermer",
+    },
+    chatChooser: {
+      title: "Quelle discussion ?",
+      intro:
+        "Cet export contient plusieurs discussions. Choisissez celle à ouvrir : elle reste sur cet appareil.",
+      messages: "{count} messages",
     },
     library: {
       saved: "Enregistré sur cet appareil",
@@ -11632,7 +12086,10 @@ export const messages = {
       printHint:
         "Stampa l'anteprima gratuita (primi 100 messaggi), esattamente come nel PDF.",
       printHintFull: "Stampa tutta la chat, esattamente come nel PDF.",
-      previewLabel: "Anteprima · primi {count} messaggi",
+      previewRange: "Messaggi {start}–{end} di {total}",
+      previewMedia: "Prima foto o primo messaggio vocale",
+      previewPrevious: "Indietro",
+      previewNext: "Avanti",
       subtitle: "{count} messaggi · {from} – {to}",
       previewNotice:
         "Anteprima: {shown} di {total} messaggi. Il PDF completo li contiene tutti.",
@@ -12085,11 +12542,78 @@ export const messages = {
     pdfMadeLocally:
       "Creato su questo dispositivo: la tua chat non viene mai caricata.",
     pdfStatusCharts: "Disegno dei tuoi grafici…",
+    voicePage: {
+      title: "Trascrivi i messaggi vocali di WhatsApp e Signal",
+      description:
+        "Converti in testo i messaggi vocali di WhatsApp e Signal con Pro. Leggi le trascrizioni nell’anteprima e includile nel PDF della chat.",
+      pdfLink: "Trascrizione dei messaggi vocali",
+      cta: "Apri lo strumento PDF",
+      stepsTitle: "Come trascrivere i messaggi vocali",
+      privacyTitle: "Trascrizione sul tuo dispositivo",
+      privacy:
+        "Il browser elabora l’audio sul tuo dispositivo. Scegli la lingua parlata o lascia che il modello la rilevi.",
+      courtNote:
+        "Il PDF per uso legale elenca gli allegati originali. Usa il PDF standard della chat per includere le trascrizioni nella conversazione.",
+      steps: {
+        export: {
+          title: "Esporta con l’audio",
+          text: "Carica un’esportazione WhatsApp con i file multimediali o uno ZIP di Signal con l’audio. Per Signal, scegli la conversazione.",
+        },
+        transcribe: {
+          title: "Trascrivi con Pro",
+          text: "Apri la sezione dei messaggi vocali e avvia la trascrizione. Tieni aperta la scheda durante l’elaborazione.",
+        },
+        review: {
+          title: "Leggi e salva",
+          text: "Controlla il testo sotto ogni messaggio vocale nell’anteprima e scarica il PDF della chat con le trascrizioni.",
+        },
+      },
+    },
+    voiceTranscript: {
+      needsMedia:
+        "Il loro audio non è caricato: questa chat è stata ripristinata senza i media. Trascina di nuovo l’esportazione (.zip con media) per trascriverli.",
+      title: "Messaggi vocali come testo",
+      count: "Questa chat ha {count} messaggi vocali.",
+      description:
+        "Scrivi nel tuo PDF ciò che è stato detto sotto ciascuno. Trascritti su questo dispositivo, in italiano, inglese, spagnolo, tedesco e molte altre lingue: non viene caricato nulla.",
+      downloadNote:
+        "La prima trascrizione scarica un modello vocale di circa {size} MB. Il browser può riutilizzarlo.",
+      language: "Lingua",
+      auto: "Rileva automaticamente",
+      start: "Trascrivi {count} messaggi vocali",
+      unlock: "Sblocca con Pro",
+      stop: "Interrompi",
+      downloading: "Download del modello vocale… {percent}%",
+      starting: "Avvio del modello vocale…",
+      progress: "Trascrizione del messaggio vocale {done} di {total}",
+      estimating: "calcolo del tempo rimanente…",
+      timeLeft: "circa {time} rimanenti",
+      keepOpen:
+        "Funziona su questo dispositivo. Tieni aperta questa scheda; ciò che è fatto resta se interrompi.",
+      done: "{count} di {total} messaggi vocali trascritti: sono nel tuo PDF.",
+      failed:
+        "{count} messaggi vocali non hanno prodotto una trascrizione. Puoi riprovare o conservarli come audio nella chat.",
+      error:
+        "La trascrizione si è interrotta inaspettatamente. Riprova, o scarica il PDF senza.",
+      promptTitle: "Includere i messaggi vocali come testo?",
+      promptBody:
+        "{count} messaggi vocali non hanno ancora una trascrizione. Si possono trascrivere su questo dispositivo, stampando ciò che è stato detto sotto ciascuno.",
+      promptYes: "Trascrivi, poi scarica",
+      promptNo: "Scarica senza",
+      counting: "Misurazione dei messaggi vocali…",
+      estimate:
+        "{audio} di audio: di solito circa {time} su un computer, di più su un telefono. Vedrai a che punto è.",
+      seconds: "{count} s",
+      minutes: "{count} min",
+    },
     pdfStatusPreparing: "Preparazione di messaggi e foto…",
     pdfStatusPages: "Impaginazione… {percent} %",
     purchaseConfirming:
       "Pagamento ricevuto: stiamo confermando il tuo acquisto…",
     purchaseBuilding: "Grazie! Stiamo creando il tuo PDF…",
+    purchaseNeedsMedia: "Pagato. Ancora un passo per i tuoi messaggi vocali",
+    purchaseNeedsMediaHint:
+      "Questa chat è tornata senza il suo audio. Trascina di nuovo l’esportazione (.zip con media): i messaggi vocali vengono trascritti e il tuo PDF viene creato subito dopo.",
     purchaseReady: "Il tuo PDF è pronto",
     purchaseReadyHint:
       "È stato salvato sul tuo dispositivo. Puoi scaricarlo di nuovo con «Scarica ora».",
@@ -12296,6 +12820,13 @@ export const messages = {
         "Trasforma la tua bozza in una risposta più calma e chiara, che suoni ancora come te.",
     },
     homeLanding: {
+      // The hero title; {messenger} is heroMessenger, a line of its own
+      // that names each supported app in turn
+      // (components/landing/MessengerWord.vue).
+      heroTitle: "Analizza la tua {messenger} in pochi secondi",
+      heroMessenger: "chat {messenger}",
+      worksWith: "Funziona con",
+      howToExport: "Come esportare una chat {messenger}",
       wrappedButton: "Guarda la tua storia",
       wrappedNav: "Wrapped — La chat come storia",
       heroEyebrow: "Analizzatore di chat WhatsApp",
@@ -12323,7 +12854,8 @@ export const messages = {
       aiCloud: "IA CLOUD: SOLO ANONIMIZZATO",
       aiTraining: "NON USATO PER L’ADDESTRAMENTO",
       dropTitle: "Trascina qui l'esportazione della tua chat WhatsApp",
-      dropSubtitle: "Accetta file di chat esportati in .txt o .zip",
+      dropSubtitle:
+        "Accetta esportazioni WhatsApp in .txt o .zip ed esportazioni Signal",
       selectFile: "Seleziona file di chat",
       trySample: "Prova con chat di esempio",
       sampleFailed:
@@ -12334,6 +12866,12 @@ export const messages = {
       messagesAnalyzedIn: "{count} messaggi • analizzati in {time} ms",
       messagesRestored: "{count} messaggi • senza nuovo caricamento",
       dismiss: "Chiudi",
+    },
+    chatChooser: {
+      title: "Quale chat?",
+      intro:
+        "Questa esportazione contiene più chat. Scegli quella da aprire: resta su questo dispositivo.",
+      messages: "{count} messaggi",
     },
     library: {
       saved: "Salvata su questo dispositivo",

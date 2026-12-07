@@ -21,9 +21,51 @@ test.describe("the analyzer", () => {
 
     await expect(page).toHaveTitle(/WhatsAnalyze/);
     await expect(
-      page.getByText("Analyze your WhatsApp Chat in Seconds", { exact: true }),
+      page.getByRole("heading", {
+        level: 1,
+        name: "Analyze your WhatsApp Chat in Seconds",
+      }),
     ).toBeVisible();
     await expect(page.locator("#uploadmytextfile")).toBeAttached();
+  });
+
+  test("names each supported app in turn without moving the page", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const title = page.getByRole("heading", { level: 1 });
+    const below = page.getByRole("navigation", { name: "Works with" });
+    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+    const before = [await title.boundingBox(), await below.boundingBox()];
+
+    await expect(title).toHaveText("Analyze your Signal Chat in Seconds", {
+      timeout: 8000,
+    });
+    // Let the new word settle in.
+    await page.waitForTimeout(800);
+    expect([await title.boundingBox(), await below.boundingBox()]).toEqual(
+      before,
+    );
+  });
+
+  test("links every supported app to its export guide", async ({ page }) => {
+    await page.goto("/");
+    const apps = page.getByRole("navigation", { name: "Works with" });
+    await expect(apps.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
+      "href",
+      /\/how-to-export-your-whatsapp-chat\/?$/,
+    );
+    await apps.getByRole("link", { name: "Signal" }).click();
+    await expect(page).toHaveURL(/\/how-to-export-your-signal-chat\/?$/);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "How to export a Signal chat",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.locator("#dropzone-slot input[type=file]"),
+    ).toBeAttached();
   });
 
   test("analyzes a chat without sending its contents anywhere", async ({
@@ -531,8 +573,9 @@ test.describe("the analyzer", () => {
 
     await expect(page).toHaveURL(/\/de\/?$/);
     await expect(
-      page.getByText("Analysiere dein WhatsApp Chat in Sekunden", {
-        exact: true,
+      page.getByRole("heading", {
+        level: 1,
+        name: /^Analysiere deinen (WhatsApp|Signal)-Chat in Sekunden$/,
       }),
     ).toBeVisible();
   });
@@ -664,6 +707,37 @@ test.describe("wrapped", () => {
     await expect(
       page.getByRole("heading", { name: "Is WhatsApp Wrapped free?" }),
     ).toBeVisible();
+  });
+
+  test("walks the export guide to the upload", async ({ page }) => {
+    await page.goto("/wrapped/");
+    const guide = page.locator("#guide");
+    // Phones get their own copy of the controls under the open step.
+    const nav = guide.locator(".md\\:block");
+    const back = nav.getByRole("button", { name: "Back" });
+    const next = nav.getByRole("button", { name: "Next" });
+    const screenshot = guide.locator("img[alt^='Step']:visible");
+
+    // Back on the first step used to send the guide to step 0 - 1, which
+    // threw and blanked the whole section.
+    await expect(back).toBeDisabled();
+    await expect(nav).toContainText("Step 1 of 7");
+    await next.click();
+    await next.click();
+    await back.click();
+    await expect(nav).toContainText("Step 2 of 7");
+    await expect(screenshot).toHaveAttribute("src", /iOS\/Frame2\.png$/);
+
+    await guide.getByRole("button", { name: /upload box/ }).click();
+    await expect(nav).toContainText("Step 7 of 7");
+    await expect(
+      nav.getByRole("link", { name: /Upload your chat/ }),
+    ).toHaveAttribute("href", "#top");
+
+    await guide.getByRole("tab", { name: "Android" }).click();
+    await expect(guide.getByRole("listitem")).toHaveCount(5);
+    await expect(nav).toContainText("Step 1 of 5");
+    await expect(screenshot).toHaveAttribute("src", /Android\/2\.png$/);
   });
 
   test("titles the Portuguese page for Brazil's search", async ({ page }) => {

@@ -1,9 +1,19 @@
+import type {
+  ChatAttachment,
+  ChatMessage,
+  ChatSource,
+} from "~/composables/useChatTool";
+import { isSignalUpload } from "~/composables/useChatTool";
+import { streamKey } from "~/utils/library/identity";
+import { messageAttachments } from "~/utils/messageAttachments";
+
 /**
  * The export a visitor dropped on a court evidence page, kept for the tab.
  *
  * sessionStorage only holds the messages, so a reload, and every return from
- * Stripe Checkout, used to lose the media the exhibit index hashes. The File
- * itself is kept in IndexedDB instead, which can hold hundreds of megabytes.
+ * Stripe Checkout, used to lose the media the exhibit index hashes. A
+ * WhatsApp file contains one conversation. A Signal export can contain many:
+ * cache only the selected conversation's media and original fingerprint.
  *
  * IndexedDB outlives the tab, sessionStorage does not: the file is stored
  * next to a token in sessionStorage, and a tab without that token (a new
@@ -15,10 +25,27 @@ const STORE = "files";
 const KEY = "export";
 const SESSION_KEY = "whatsanalyze_upload_session";
 
-interface StoredUpload {
-  token: string;
-  file: File;
+export interface SelectedMedia {
+  source: ChatSource;
+  stream: string;
+  attachments: ChatAttachment[];
 }
+
+type KeptUpload =
+  | { file: File; selection?: undefined }
+  | {
+      file?: undefined;
+      selection: SelectedMedia;
+    };
+interface StoredArchive {
+  bytes: ArrayBuffer;
+  name: string;
+  type: string;
+  lastModified: number;
+}
+type StoredUpload = (KeptUpload | { archive: StoredArchive }) & {
+  token: string;
+};
 
 const open = (): Promise<IDBDatabase> =>
   new Promise((resolve, reject) => {
@@ -45,21 +72,86 @@ const run = async <T>(
   }
 };
 
-export async function saveUpload(file: File): Promise<void> {
+async function save(kept: KeptUpload): Promise<void> {
   try {
     const token = crypto.randomUUID();
-    await run("readwrite", (store) =>
-      store.put({ token, file } satisfies StoredUpload, KEY),
-    );
+    const put = (upload: StoredUpload) =>
+      run("readwrite", (store) => store.put(upload, KEY));
+    try {
+      await put({ token, ...kept });
+    } catch (error) {
+      // Some WebKit file pickers cannot persist their File directly.
+      const file = kept.file;
+      if (!file || (error as DOMException)?.name !== "UnknownError")
+        throw error;
+      await put({
+        token,
+        archive: {
+          bytes: await file.arrayBuffer(),
+          name: file.name,
+          type: file.type,
+          lastModified: file.lastModified,
+        },
+      });
+    }
     sessionStorage.setItem(SESSION_KEY, token);
   } catch (err) {
-    // private mode or a full disk: the chat still works, the media just
-    // has to be dropped again after a reload
+    // The chat still works if storage is refused; media may need re-import.
     console.warn("Could not keep the upload for this tab:", err);
   }
 }
 
-export async function loadUpload(): Promise<File | null> {
+export const saveUpload = (file: File) => save({ file });
+
+export async function saveSelectedMedia(
+  messages: ChatMessage[],
+  attachments: ChatAttachment[],
+  source: ChatSource | undefined,
+): Promise<void> {
+  // Never restore media against an unidentified archive.
+  if (!source?.sha256) return clearUpload();
+  const names = new Set(
+    messages.flatMap(messageAttachments).map(({ fileName }) => fileName),
+  );
+  const media: ChatAttachment[] = [];
+  for (const file of attachments) {
+    const name = file.name.split("/").pop() || file.name;
+    if (!names.has(name)) continue;
+    try {
+      const bytes =
+        file.decompressedData ?? (await file.zipEntry?.async("uint8array"));
+      if (bytes) media.push({ name, decompressedData: bytes });
+    } catch {
+      // Unreadable files stay missing rather than breaking the import.
+    }
+  }
+  if (!media.length) return clearUpload();
+  await save({
+    selection: {
+      source: { ...source },
+      stream: streamKey(messages),
+      attachments: media,
+    },
+  });
+}
+
+export function mediaForSelection(
+  selection: SelectedMedia,
+  messages: ChatMessage[],
+  source?: ChatSource | null,
+): ChatAttachment[] | undefined {
+  if (
+    source?.sha256 !== selection.source.sha256 ||
+    streamKey(messages) !== selection.stream
+  )
+    return;
+  const names = new Set(
+    messages.flatMap(messageAttachments).map(({ fileName }) => fileName),
+  );
+  return selection.attachments.filter(({ name }) => names.has(name));
+}
+
+export async function loadUpload(): Promise<KeptUpload | null> {
   try {
     const stored = await run<StoredUpload | undefined>("readonly", (store) =>
       store.get(KEY),
@@ -69,7 +161,18 @@ export async function loadUpload(): Promise<File | null> {
       await clearUpload();
       return null;
     }
-    return stored.file;
+    if ("archive" in stored) {
+      const { bytes, name, type, lastModified } = stored.archive;
+      return { file: new File([bytes], name, { type, lastModified }) };
+    }
+    if (stored.file && (await isSignalUpload(stored.file))) {
+      // Remove an all-chat archive left by an older build.
+      await clearUpload();
+      return null;
+    }
+    return stored.selection
+      ? { selection: stored.selection }
+      : { file: stored.file };
   } catch (err) {
     console.warn("Could not read the kept upload:", err);
     return null;

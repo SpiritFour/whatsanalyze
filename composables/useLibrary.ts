@@ -1,3 +1,4 @@
+import { messageAttachments } from "~/utils/messageAttachments";
 import { computed } from "vue";
 import type {
   ChatAttachment,
@@ -175,8 +176,8 @@ function present(opened: {
     chat: opened.chat,
     messages: opened.messages,
     attachments: opened.messages
-      .filter((message) => message.attachment?.fileName)
-      .map((message) => ({ name: message.attachment!.fileName })),
+      .flatMap(messageAttachments)
+      .map((attachment) => ({ name: attachment.fileName })),
     source: latest
       ? {
           name: latest.name ?? "",
@@ -264,13 +265,19 @@ export function useLibrary() {
       sharedChat.value = null;
     }
     // The export the court pages keep for the tab (utils/uploadStore.ts).
-    void loadUpload().then((file) => {
-      const kept = forgotten.some((chat) =>
-        chat.sources?.some(
-          (s) => s.name === file?.name && s.size === file?.size,
-        ),
-      );
-      if (file && kept) return clearUpload();
+    void loadUpload().then((kept) => {
+      if (kept?.selection && gone.has(kept.selection.stream))
+        return clearUpload();
+      const file = kept?.file;
+      if (
+        file &&
+        forgotten.some((chat) =>
+          chat.sources?.some(
+            (source) => source.name === file.name && source.size === file.size,
+          ),
+        )
+      )
+        return clearUpload();
     });
   }
 
@@ -664,6 +671,7 @@ export function useLibrary() {
    * as an unsaved chat always has.
    */
   async function dontKeep(id: string, { source }: { source: string }) {
+    const chat = chatById(id);
     try {
       await (await library()).forgetChat(id);
     } catch (error) {
@@ -671,6 +679,10 @@ export function useLibrary() {
       return;
     }
     if (activeId.value === id) clearActive();
+    const kept = await loadUpload();
+    if (kept?.selection && kept.selection.stream === chat?.streamKey) {
+      await clearUpload();
+    }
     await refresh();
     post({ type: "forgotten", ids: [id] });
     analyticsLibrary.notKept("opt_out", source);
@@ -699,6 +711,9 @@ export function useLibrary() {
     await (await library()).forgetAll();
     clearActive();
     forgetAllTabCopies();
+    // The kept export is a whole file: gone before the page reloads, not
+    // left to a write the reload may cut off.
+    await clearUpload();
     chats.value = [];
     settings.value = { autoForget: false };
     post({ type: "cleared" });

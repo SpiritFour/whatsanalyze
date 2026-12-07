@@ -33,6 +33,18 @@
     </LandingSection>
 
     <LandingSection
+      theme="white"
+      :title="t('voicePage.pdfLink')"
+      :text="t('voicePage.courtNote')"
+    >
+      <p class="landing-page__guide-link">
+        <NuxtLink :to="transcriptionPath">
+          {{ t("voicePage.pdfLink") }} →
+        </NuxtLink>
+      </p>
+    </LandingSection>
+
+    <LandingSection
       theme="dark"
       :eyebrow="t('courtEvidence.casesEyebrow')"
       :title="t('courtEvidence.casesTitle')"
@@ -183,6 +195,7 @@ export default {
 
     return {
       t,
+      transcriptionPath: localePath("/tools/voice-message-transcription"),
       breadcrumbs,
       exportGuidePath: computed(() =>
         localePath("how-to-export-your-whatsapp-chat"),

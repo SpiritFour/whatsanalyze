@@ -1,0 +1,63 @@
+{
+  "description": "Android, English (24h, day first), a group, exported with media: the IMG/VID/PTT/STK files, a document and a contact card, a caption under a photo, group notices with no author, a location, and one photo whose file is missing.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Leo Brandt", "Mia Roth", "Noah Weber"],
+        "messages": 13,
+        "systemMessages": 5,
+        "byAuthor": {
+          "Mia Roth": 5,
+          "Noah Weber": 4,
+          "Leo Brandt": 4
+        },
+        "first": "2026-03-07 10:00:00",
+        "last": "2026-03-08 19:30:00",
+        "stuff": {
+          "photo": 2,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 0,
+          "document": 1,
+          "contact": 1,
+          "other": 0,
+          "links": 1,
+          "deleted": 2,
+          "edited": 1
+        },
+        "attachments": 7,
+        "attachmentsFound": 6
+      },
+      "samples": [
+        {
+          "author": "System",
+          "message": "Mia Roth created group \"Hiking crew\""
+        },
+        {
+          "author": "Noah Weber",
+          "message": "IMG-20260307-WA0001.jpg (file attached)\nView from the top",
+          "attachment": {
+            "fileName": "IMG-20260307-WA0001.jpg"
+          }
+        },
+        {
+          "author": "Mia Roth",
+          "message": "PTT-20260307-WA0003.opus (file attached)",
+          "attachment": {
+            "fileName": "PTT-20260307-WA0003.opus"
+          }
+        },
+        {
+          "author": "System",
+          "message": "Noah Weber left"
+        },
+        {
+          "author": "Mia Roth",
+          "message": "Great hike everyone!\nSee you next month"
+        }
+      ]
+    }
+  ]
+}

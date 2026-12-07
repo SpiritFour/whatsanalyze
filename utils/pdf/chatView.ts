@@ -1,3 +1,4 @@
+import { messageAttachments } from "~/utils/messageAttachments";
 import { contrast, resolveStyle, textOn } from "~/utils/pdf/chatDesign";
 import { allChatFontFaceCss, chatFontFamily } from "~/utils/pdf/chatFonts";
 import { messageToHtml } from "~/utils/pdf/emoji";
@@ -9,7 +10,7 @@ import type { ChatAnalysisLabels } from "~/utils/pdf/chatAnalysis";
 import { getAttachment, getAttachmentBytes } from "~/utils/attachments";
 import {
   formatDuration,
-  isVoiceFile,
+  isVoiceAttachment,
   voiceDuration,
   voiceIcon,
   waveform,
@@ -46,8 +47,15 @@ export interface ChatViewMessage {
   date: Date | string;
   isSystem: boolean;
   media?: { dataUrl: string; format: string } | null;
-  /** A voice message: its length in seconds where the export has the file. */
-  voice?: { duration: number | null; seed: string } | null;
+  /**
+   * A voice message: its length in seconds where the export has the file,
+   * and what was said, where it was transcribed (Pro, utils/transcribe).
+   */
+  voice?: {
+    duration: number | null;
+    seed: string;
+    transcript?: string;
+  } | null;
 }
 
 export interface ChatViewLabels {
@@ -81,7 +89,11 @@ type Context = "screen" | "pdf";
 /** Messages whose text is only the "file attached" line of a shown photo. */
 function isAttachmentLine(text: string, fileName: string): boolean {
   const trimmed = text.trim();
-  return trimmed.includes(fileName) && trimmed.length <= fileName.length + 24;
+  return (
+    !trimmed.includes("\n") &&
+    trimmed.includes(fileName) &&
+    trimmed.length <= fileName.length + 24
+  );
 }
 
 async function toDataUrl(data: Uint8Array, mimeType: string): Promise<string> {
@@ -96,18 +108,36 @@ async function toDataUrl(data: Uint8Array, mimeType: string): Promise<string> {
 
 /**
  * The chat's messages as the view needs them, with photos read from the
- * export. Audio, video and missing files keep their "file attached" line.
+ * export and voice bubbles prepared for both the HTML preview and PDF.
  */
 export async function prepareChatMessages(
   messages: any[],
   attachments: AttachmentSource[],
   participants: string[],
-  { showMedia }: { showMedia: boolean },
+  {
+    showMedia,
+    transcripts = {},
+  }: {
+    showMedia: boolean;
+    /** Voice message transcripts by file name, where made (Pro). */
+    transcripts?: Record<string, string>;
+  },
 ): Promise<ChatViewMessage[]> {
   const known = new Set(participants);
   const prepared: ChatViewMessage[] = [];
 
-  for (const message of messages) {
+  // A photo per preview bubble, without changing the source message count.
+  const viewMessages = messages.flatMap((message) => [
+    message,
+    ...messageAttachments(message)
+      .slice(1)
+      .map((attachment) => ({
+        ...message,
+        attachment,
+        message: attachment.label || `<attached: ${attachment.fileName}>`,
+      })),
+  ]);
+  for (const message of viewMessages) {
     const isSystem =
       !message.author ||
       message.author.toLowerCase() === "system" ||
@@ -119,7 +149,7 @@ export async function prepareChatMessages(
     let voice: ChatViewMessage["voice"] = null;
     // A voice message is part of the conversation, photos on or off: drawn
     // as WhatsApp draws it instead of as its file name.
-    if (isVoiceFile(fileName)) {
+    if (isVoiceAttachment(fileName, text)) {
       let bytes: Uint8Array | undefined;
       try {
         bytes = await getAttachmentBytes(fileName, attachments);
@@ -129,6 +159,7 @@ export async function prepareChatMessages(
       voice = {
         duration: await voiceDuration(bytes, fileName),
         seed: fileName,
+        transcript: transcripts[fileName] || undefined,
       };
       if (isAttachmentLine(text, fileName)) text = "";
     } else if (showMedia && fileName) {
@@ -422,7 +453,13 @@ function voiceHtml(
           ${showTime ? `<span>${words(timeLabel(message.date, doc.locale))}</span>` : ""}
         </div>
       </div>
-    </div>`;
+    </div>${
+      voice.transcript
+        ? `<div class="cv-voice-transcript" style="border-color:${ink}">${wrapWords(
+            messageToHtml(voice.transcript, sprite),
+          )}</div>`
+        : ""
+    }`;
 }
 
 /** The whole chat view: header, day separators, bubbles, preview notice. */
@@ -675,6 +712,13 @@ img.cv-voice-face { display: block; }
 .cv-voice-meta {
   display: flex; justify-content: space-between;
   font-size: ${tiny}px; padding-top: 3px;
+}
+/* What was said, under the player: a quote line in the bubble's own ink. */
+.cv-voice-transcript {
+  max-width: 100%; box-sizing: border-box;
+  margin: 6px 0 2px 4px; padding: 0 0 0 9px;
+  border-left: 2px solid;
+  white-space: pre-wrap; overflow-wrap: anywhere;
 }
 
 .cv-notice {

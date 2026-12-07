@@ -1,0 +1,62 @@
+{
+  "description": "iPhone, English (UK dates), two people, exported with media. Every kind of attachment iOS writes as <attached: …>, a deleted message from each side, an edit, a location, a missed call, a multi-line message, and one photo whose file is missing from the export.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Emma Kessler", "Leo Brandt"],
+        "messages": 17,
+        "systemMessages": 1,
+        "byAuthor": {
+          "Emma Kessler": 9,
+          "Leo Brandt": 8
+        },
+        "first": "2026-03-01 09:00:00",
+        "last": "2026-03-02 21:45:00",
+        "stuff": {
+          "photo": 2,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 1,
+          "document": 1,
+          "contact": 1,
+          "other": 0,
+          "links": 1,
+          "deleted": 2,
+          "edited": 1
+        },
+        "attachments": 8,
+        "attachmentsFound": 7
+      },
+      "samples": [
+        {
+          "author": "Emma Kessler",
+          "message": "Yes!\nUsual place, 10:30?\nAnd bring the book 📚"
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "‎<attached: 00000005-PHOTO-2026-03-01-09-03-30.jpg>",
+          "attachment": {
+            "fileName": "00000005-PHOTO-2026-03-01-09-03-30.jpg"
+          }
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "‎<attached: 00000011-Noah Weber.vcf>",
+          "attachment": {
+            "fileName": "00000011-Noah Weber.vcf"
+          }
+        },
+        {
+          "author": "Emma Kessler",
+          "message": "See you at 10:30 ‎<This message was edited>"
+        },
+        {
+          "author": "Leo Brandt",
+          "message": "haha that was fun 😂"
+        }
+      ]
+    }
+  ]
+}

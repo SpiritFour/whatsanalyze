@@ -19,7 +19,7 @@
         ref="fileInput"
         multiple
         type="file"
-        accept=".txt, .zip"
+        accept=".txt, .zip, .jsonl"
         @change="requestUploadFile"
       />
 
@@ -82,10 +82,16 @@
 import { analyticsChat } from "~/composables/useAnalytics";
 import {
   isZipFile,
+  NO_CHAT_CHOSEN,
   parseChatFile,
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import {
+  clearUpload,
+  saveSelectedMedia,
+  saveUpload,
+} from "~/utils/uploadStore";
 
 export default {
   name: "FileHandler",
@@ -162,8 +168,25 @@ export default {
         void this.library.keep(chatObject, {
           source: shared ? "share_target" : this.source,
         });
+        // Keep the media available when the tab returns from checkout.
+        if (chatObject.messenger === "signal") {
+          await saveSelectedMedia(
+            chatObject.messages,
+            chatObject.attachments,
+            chatObject.source,
+          );
+        } else if (multiple) {
+          await clearUpload();
+        } else {
+          await saveUpload(files[0]);
+        }
         this.updateMessages(chatObject);
       } catch (error) {
+        // Closing the "which chat?" dialog is no failure.
+        if (error?.message === NO_CHAT_CHOSEN) {
+          this.processing = false;
+          return;
+        }
         console.error("Chat parsing failed", error);
         this.showErrorMessage(error?.message);
       }

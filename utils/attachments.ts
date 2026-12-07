@@ -1,4 +1,5 @@
 import * as JSZip from "jszip";
+import { findsAttachment } from "~/utils/messengers";
 
 // eslint's no-unused-vars doesn't understand TS enum members (the config only
 // wires up @typescript-eslint/parser, not its lint rules) — these are used
@@ -34,43 +35,43 @@ export interface AttachmentSource {
   decompressedData?: Uint8Array;
 }
 
-function getMimeType(fileName: string): MimeTypeData {
-  function _internal() {
-    if (/\.jpe?g$/.test(fileName) || fileName.endsWith(".png")) {
-      return {
-        mimeTypeGroup: MimeTypeGroup.image,
-        renderInPDF: true,
-      };
-    }
-    if (
-      fileName.endsWith(".gif") ||
-      fileName.endsWith(".webp") ||
-      fileName.endsWith(".svg")
-    ) {
-      return { mimeTypeGroup: MimeTypeGroup.image, renderInPDF: false };
-    }
+const MIME_TYPES: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  gif: "image/gif",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  mp3: "audio/mpeg",
+  m4a: "audio/mp4",
+  aac: "audio/aac",
+  opus: "audio/ogg",
+  ogg: "audio/ogg",
+  oga: "audio/ogg",
+  wav: "audio/wav",
+  amr: "audio/amr",
+};
 
-    if (fileName.endsWith(".mp4") || fileName.endsWith(".webm")) {
-      return { mimeTypeGroup: MimeTypeGroup.audio, renderInPDF: false };
-    }
-    if (
-      fileName.endsWith(".mp3") ||
-      fileName.endsWith(".m4a") ||
-      fileName.endsWith(".opus") ||
-      fileName.endsWith(".wav")
-    ) {
-      return { mimeTypeGroup: MimeTypeGroup.audio, renderInPDF: false };
-    }
-    // unknown file
-    return { mimeTypeGroup: MimeTypeGroup.other, renderInPDF: false };
-  }
-
-  const internalData = _internal();
-  const mimeTypeEnding = fileName.split(".").pop() || "";
+export function getAttachmentMimeType(fileName: string): MimeTypeData {
+  const mimeTypeEnding =
+    /\.([a-z0-9]+)$/i.exec(fileName)?.[1].toLowerCase() || "";
+  const mimeType = Object.hasOwn(MIME_TYPES, mimeTypeEnding)
+    ? MIME_TYPES[mimeTypeEnding]
+    : "application/octet-stream";
+  const mimeTypeGroup = mimeType.startsWith("image/")
+    ? MimeTypeGroup.image
+    : mimeType.startsWith("video/")
+      ? MimeTypeGroup.video
+      : mimeType.startsWith("audio/")
+        ? MimeTypeGroup.audio
+        : MimeTypeGroup.other;
   return {
     mimeTypeEnding,
-    ...internalData,
-    mimeType: internalData.mimeTypeGroup + "/" + mimeTypeEnding,
+    mimeTypeGroup,
+    mimeType,
+    renderInPDF: /^(jpe?g|png)$/.test(mimeTypeEnding),
   };
 }
 
@@ -81,7 +82,7 @@ async function renderAttachment(
   // if the attachmentData is null (because we were not able to find the file)
   // we set the mimetype to the same format as an unknown file
   const mimeTypeData: MimeTypeData = attachmentData
-    ? getMimeType(fileName)
+    ? getAttachmentMimeType(fileName)
     : {
         mimeTypeGroup: MimeTypeGroup.other,
         mimeTypeEnding: fileName.split(".").pop() || "",
@@ -122,24 +123,20 @@ export async function getAttachmentBytes(
   fileName: string,
   attachments: AttachmentSource[],
 ): Promise<Uint8Array | undefined> {
-  // potentially this finds files that are a false match
-  // but there is the case that the images are in the "zip" folder, so we need
-  // to be sure to find em
-
-  const data = attachments.filter((file) =>
-    RegExp(".*" + fileName).test(file.name),
+  // The archive can contain a folder prefix; match the basename exactly.
+  const data = attachments.find((file) =>
+    findsAttachment(fileName, [file.name]),
   );
-
-  if (data.length === 0) return undefined;
+  if (!data) return undefined;
 
   // `async` reads both deflated and stored entries through JSZip's own
   // decompressor, rather than a hand-rolled pako inflate over its private
   // `_data.compressedContent` — which threw "invalid block type" on media
   // WhatsApp stores uncompressed, and "invalid distance too far back" on
   // some iOS-generated zips even after that case was special-cased.
-  return data[0].zipEntry
-    ? await data[0].zipEntry.async("uint8array")
-    : data[0].decompressedData;
+  return data.zipEntry
+    ? await data.zipEntry.async("uint8array")
+    : data.decompressedData;
 }
 
 // gets attachment mimeType, src, and filename from attachments

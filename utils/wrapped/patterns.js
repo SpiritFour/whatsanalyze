@@ -19,9 +19,10 @@ const LAUGH_ALL =
 // Android writes "<Media omitted>"; iOS writes the kind and the word alone
 // ("image omitted", "Bild weggelassen"), so that form has to be the whole
 // message or "I omitted it" would count as a photo. With media, iOS writes
-// "<attached: …>" and Android "… (file attached)".
+// "<attached: …>" and Android "… (file attached)". A document iOS left out
+// keeps its name and size first: "Trip.pdf • 2 pages document omitted".
 export const MEDIA_PLACEHOLDER =
-  /<attached: [^>]+>|<[^>]*(omitted|weggelassen|ausgeschlossen|omesso|omessi|omitido|omitida|omis|omise|oculto|oculta|ocultado|ocultada)[^>]*>|^\S+(?: \S+)? (omitted|weggelassen|omitido|omitida|omis|omise|omesso|omessa|ocultado|ocultada)$|\((file attached|datei angehängt|archivo adjunto|fichier joint|file allegato|arquivo anexado|ficheiro anexado)\)/i;
+  /<attached: [^>]+>|^\S.* • .*(document omitted|dokument weggelassen|documento omitido|document omis|documento omesso)$|<[^>]*(omitted|weggelassen|ausgeschlossen|omesso|omessi|omitido|omitida|omis|omise|oculto|oculta|ocultado|ocultada)[^>]*>|^\S+(?: \S+)? (omitted|weggelassen|omitido|omitida|omis|omise|omesso|omessa|ocultado|ocultada)$|\((file attached|datei angehängt|archivo adjunto|fichier joint|file allegato|arquivo anexado|ficheiro anexado)\)/i;
 
 export const isMedia = (message) =>
   Boolean(message.attachment) ||

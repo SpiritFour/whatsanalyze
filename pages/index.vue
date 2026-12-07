@@ -14,6 +14,20 @@
       :title="$t('analyzeInSeconds')"
       :subtitle="$t('homeLanding.heroSubtitle')"
     >
+      <template #title>
+        <i18n-t keypath="homeLanding.heroTitle" tag="span" scope="global">
+          <template #messenger>
+            <MessengerWord
+              :names="messengerNames"
+              :colors="messengers.map((app) => app.color)"
+              :index="activeMessenger"
+            />
+          </template>
+        </i18n-t>
+      </template>
+      <template #after-title>
+        <MessengerLogos :active="activeMessenger" />
+      </template>
       <div id="dropzone-slot" class="home-upload">
         <p class="home-upload__specs">
           <span class="home-upload__dot"></span>
@@ -175,9 +189,12 @@
 </template>
 
 <script>
-import { markRaw } from "vue";
+import { markRaw, toRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
+import MessengerLogos from "~/components/landing/MessengerLogos.vue";
+import MessengerWord from "~/components/landing/MessengerWord.vue";
+import { useMessengerRotation } from "~/composables/useMessengerRotation";
 import {
   analyticsChat,
   analyticsTools,
@@ -193,12 +210,14 @@ import {
 import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useLibrary } from "~/composables/useLibrary";
+import { parseChatFile } from "~/composables/useChatTool";
+import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 
 export default {
-  components: { OneTimePurchaseReturn },
+  components: { OneTimePurchaseReturn, MessengerLogos, MessengerWord },
   setup() {
     const { locale, t } = useI18n();
 
@@ -213,7 +232,16 @@ export default {
 
     const localePath = useLocalePath();
     const { allTools } = useToolsNav();
+    const { active: activeMessenger, messengers } = useMessengerRotation();
+    const messengerNames = computed(() =>
+      messengers.map((app) =>
+        t("homeLanding.heroMessenger", { messenger: app.name }),
+      ),
+    );
     return {
+      activeMessenger,
+      messengers,
+      messengerNames,
       locale,
       localePath,
       allTools,
@@ -326,12 +354,14 @@ export default {
       const savedSession = loadChatSession();
       if (savedSession && savedSession.messages?.length > 0) {
         try {
-          await this.showChat({
-            messages: savedSession.messages,
-            attachments: savedSession.attachments || [],
-            source: savedSession.source || null,
-            sample: savedSession.sample,
-          });
+          await this.showChat(
+            await this.withKeptMedia({
+              messages: savedSession.messages,
+              attachments: savedSession.attachments || [],
+              source: savedSession.source || null,
+              sample: savedSession.sample,
+            }),
+          );
           void this.library.adopt(savedSession.messages);
         } catch (err) {
           // A chat we cannot rebuild must not take the whole page down with
@@ -353,12 +383,42 @@ export default {
   },
   methods: {
     Chat,
+    /**
+     * A chat restored after a full page load (a reload, the way back from
+     * Stripe) has its messages but not its photos and voice messages. The
+     * export kept for the tab (FileHandler) has them, if it is this chat's.
+     */
+    async withKeptMedia(restored) {
+      const kept = await loadUpload();
+      if (kept?.selection) {
+        const attachments = mediaForSelection(
+          kept.selection,
+          restored.messages,
+          restored.source,
+        );
+        return attachments ? { ...restored, attachments } : restored;
+      }
+      const file = kept?.file;
+      if (!file) return restored;
+      const sources = restored.chat?.sources ?? [restored.source];
+      const same = sources.some(
+        (source) => source?.name === file.name && source?.size === file.size,
+      );
+      if (!same) return restored;
+      try {
+        const { attachments } = await parseChatFile(file);
+        return { ...restored, attachments };
+      } catch (err) {
+        console.warn("Could not read the kept export:", err);
+        return restored;
+      }
+    },
     /** The saved chat this tab had open, back on screen. */
     async restoreSaved() {
       const saved = await this.library.restoreActive();
       if (!saved) return false;
       try {
-        await this.showChat(saved);
+        await this.showChat(await this.withKeptMedia(saved));
         return true;
       } catch (err) {
         console.error("Could not restore the saved chat:", err);
@@ -368,8 +428,13 @@ export default {
       }
     },
     /** A saved chat opened from "Your chats": straight to its results. */
-    openSaved(saved) {
-      void this.showChat(saved, { scroll: true });
+    async openSaved(saved) {
+      await this.showChat(saved, { scroll: true });
+      const restored = await this.withKeptMedia(saved);
+      // A different chat may have opened while the archive was being read.
+      if (this.messages === toRaw(saved.messages)) {
+        this.attachments = restored.attachments;
+      }
     },
     /**
      * A chat that was just dropped on the page. The results render ~700px
