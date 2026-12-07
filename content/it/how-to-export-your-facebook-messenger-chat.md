@@ -1,6 +1,8 @@
 ---
-title: "Analizzatore delle chat di Facebook Messenger"
-description: "Analizza una chat di Facebook Messenger in JSON o ZIP. Esplora l’attività, ascolta i vocali e salva le trascrizioni in PDF."
+title: "Come esportare le chat di Facebook Messenger"
+description: "Scarica i messaggi di Facebook Messenger in formato JSON e apri il file per vedere le statistiche o creare un PDF."
+analyzerTitle: "Analizzatore delle chat di Facebook Messenger"
+analyzerDescription: "Analizza una chat di Facebook Messenger in JSON o ZIP. Esplora l’attività, ascolta i vocali e salva le trascrizioni in PDF."
 ---
 
 Questa guida riguarda le chat di Facebook Messenger. L’esportazione standard si richiede dal Centro gestione account di Facebook. Per i messaggi con crittografia che mancano dall’esportazione c’è un download a parte nell’archiviazione sicura di Messenger.

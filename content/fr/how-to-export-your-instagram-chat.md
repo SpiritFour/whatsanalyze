@@ -1,6 +1,8 @@
 ---
-title: "Analyseur de messages privés Instagram"
-description: "Analyse tes messages Instagram à partir d’un fichier JSON ou ZIP. Écoute les messages vocaux et enregistre leur transcription dans un PDF."
+title: "Comment exporter tes messages privés Instagram"
+description: "Télécharge tes messages Instagram au format JSON, puis ouvre ton export pour consulter les statistiques ou créer un PDF."
+analyzerTitle: "Analyseur de messages privés Instagram"
+analyzerDescription: "Analyse tes messages Instagram à partir d’un fichier JSON ou ZIP. Écoute les messages vocaux et enregistre leur transcription dans un PDF."
 ---
 
 Découvre qui écrit le plus, quand la conversation est la plus active et quels mots et emojis reviennent souvent. Le navigateur lit le fichier sur ton appareil.

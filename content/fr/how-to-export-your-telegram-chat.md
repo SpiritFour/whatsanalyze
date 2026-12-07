@@ -1,6 +1,8 @@
 ---
-title: "Analyseur de conversations Telegram"
-description: "Analyse une conversation Telegram Desktop depuis un export JSON. Consulte les messages, l’activité, les mots et les émojis, ou crée un PDF."
+title: "Comment exporter une discussion Telegram"
+description: "Télécharge tes messages Telegram au format JSON, puis ouvre ton export pour consulter les statistiques ou créer un PDF."
+analyzerTitle: "Analyseur de conversations Telegram"
+analyzerDescription: "Analyse une conversation Telegram Desktop depuis un export JSON. Consulte les messages, l’activité, les mots et les émojis, ou crée un PDF."
 ---
 
 L’analyseur montre qui écrit le plus, quand la discussion est active et quels mots et émojis reviennent le plus souvent. Le fichier est lu sur ton appareil.

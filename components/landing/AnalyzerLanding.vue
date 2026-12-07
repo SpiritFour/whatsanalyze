@@ -29,12 +29,12 @@
     </div>
 
     <LandingHero
-      :title="showArticle ? landingTitle : $t('analyzeInSeconds')"
+      :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
       :subtitle="
-        showArticle ? landingDescription : $t('homeLanding.heroSubtitle')
+        useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
       "
       :cta-text="
-        showArticle
+        useLandingCopy
           ? $t('messengerLanding.guideLink', {
               messenger: selectedMessenger.name,
             })
@@ -43,7 +43,7 @@
       :cta-to="exportGuideLink"
     >
       <template #title>
-        <span v-if="showArticle"
+        <span v-if="useLandingCopy"
           >{{ brandedTitle.before
           }}<span :style="{ color: selectedMessenger.color }">{{
             brandedTitle.name
@@ -142,13 +142,13 @@
       />
     </LandingSection>
 
-    <div v-if="showArticle" id="detailed-guide" class="home-detailed-guide">
+    <div v-if="useLandingCopy && $slots.article" id="detailed-guide">
       <slot name="article" />
     </div>
 
     <template v-if="!isShowingChats">
       <LandingSection
-        v-if="!showArticle"
+        v-if="!useLandingCopy"
         theme="light"
         :title="$t('homeLanding.previewTitle')"
         :text="$t('homeLanding.previewText')"
@@ -212,9 +212,6 @@
       </LandingSection>
 
       <LandingSection
-        v-if="
-          !showArticle || selectedMessenger.guide !== selectedMessenger.analyzer
-        "
         id="export-guide"
         theme="light"
         :eyebrow="$t('toolsHub.sectionStepsEyebrow')"
@@ -231,7 +228,10 @@
         />
         <MessengerExportSteps v-else :messenger="selectedMessenger" />
 
-        <p class="home-guide-link">
+        <p
+          :id="useLandingCopy && !$slots.article ? 'detailed-guide' : undefined"
+          class="home-guide-link"
+        >
           <NuxtLink :to="exportGuideLink">
             <MessengerLabel
               label="messengerLanding.guideLink"
@@ -243,7 +243,7 @@
       </LandingSection>
 
       <LandingSection
-        v-if="!showArticle"
+        v-if="!useLandingCopy"
         theme="light"
         :eyebrow="$t('home.press.eyebrow')"
       >
@@ -277,7 +277,7 @@
 
       <!-- The heading comes from the section here; on /about the page's own
            hero carries it, so the component itself no longer ships one. -->
-      <LandingSection v-if="!showArticle" theme="light" :title="$t('about')">
+      <LandingSection v-if="!useLandingCopy" theme="light" :title="$t('about')">
         <About />
       </LandingSection>
 
@@ -301,7 +301,6 @@ import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue"
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import {
   getSupportedMessenger,
-  messengerGuideLocation,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -348,7 +347,7 @@ export default {
     const selectedMessenger = computed(() =>
       getSupportedMessenger(activeMessenger.value),
     );
-    const showArticle = computed(() =>
+    const useLandingCopy = computed(() =>
       Boolean(
         props.landingTitle &&
         activeMessenger.value === landingMessenger.value?.id,
@@ -389,17 +388,14 @@ export default {
     const wrappedLink = computed(() =>
       localePath(wrappedLandingLocation(selectedMessenger.value.id)),
     );
-    const exportGuideLink = computed(() => {
-      const { guide, analyzer, id } = selectedMessenger.value;
-      return showArticle.value && guide === analyzer
-        ? "#detailed-guide"
-        : localePath(messengerGuideLocation(id));
-    });
+    const exportGuideLink = computed(() =>
+      localePath(selectedMessenger.value.guide),
+    );
     return {
       activeMessenger,
       activeMessengerIndex,
       selectedMessenger,
-      showArticle,
+      useLandingCopy,
       brandedTitle,
       exportGuideLink,
       messengerNames,
@@ -915,10 +911,6 @@ export default {
   font-size: 1.05rem;
   line-height: 1.7;
   color: $wa-ink-muted;
-}
-
-.home-detailed-guide {
-  scroll-margin-top: 5rem;
 }
 
 .home-guide-link {

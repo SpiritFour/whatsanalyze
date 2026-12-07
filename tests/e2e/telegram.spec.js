@@ -80,11 +80,6 @@ test("the Telegram landing page analyzes JSON exports directly", async ({
     page.getByRole("heading", { name: "Telegram Chat Analyzer", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", {
-      name: "How to export a Telegram chat as JSON",
-    }),
-  ).toBeVisible();
-  await expect(
     page.getByRole("button", { name: "Telegram", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#uploadmytextfile")).toBeAttached();
@@ -110,6 +105,26 @@ test("the Telegram landing page analyzes JSON exports directly", async ({
   });
   await expect(page.locator("#chat")).toContainText("Sunday works for me");
   await expect(page).toHaveURL(/\/telegram-chat-analyzer\/$/);
+
+  await page
+    .locator(".landing-hero")
+    .getByRole("link", { name: "Detailed Telegram export guide" })
+    .click();
+  await expect(page).toHaveURL("/how-to-export-your-telegram-chat/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "How to export a Telegram chat",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "How to export a Telegram chat as JSON",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Chat statistics/ }),
+  ).toHaveAttribute("href", "/telegram-chat-analyzer/#results");
 });
 
 test("imports only the selected Telegram chat and restores its PDF preview media", async ({

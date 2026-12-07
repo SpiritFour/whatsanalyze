@@ -1,6 +1,8 @@
 ---
-title: "Instagram DM Analyzer"
-description: "Analyze Instagram direct messages from an Accounts Center JSON or ZIP export. See chat activity, play voice notes, and save transcripts in a chat PDF."
+title: "How to export your Instagram DMs"
+description: "Download your Instagram messages as JSON and open the export to see your chat statistics or create a PDF."
+analyzerTitle: "Instagram DM Analyzer"
+analyzerDescription: "Analyze Instagram direct messages from an Accounts Center JSON or ZIP export. See chat activity, play voice notes, and save transcripts in a chat PDF."
 ---
 
 See who sends the most messages, when your Instagram DMs are most active, and which words and emoji you use most. WhatsAnalyze reads the export in your browser.

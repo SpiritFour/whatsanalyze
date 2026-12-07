@@ -114,15 +114,15 @@ const guides = computed(() => [
     label: t("signalPages.navAnalyzer"),
   },
   {
-    to: localePath("/telegram-chat-analyzer"),
+    to: localePath("/how-to-export-your-telegram-chat"),
     label: t("homeLanding.howToExport", { messenger: "Telegram" }),
   },
   {
-    to: localePath("/facebook-messenger-chat-analyzer"),
+    to: localePath("/how-to-export-your-facebook-messenger-chat"),
     label: t("homeLanding.howToExport", { messenger: "Facebook Messenger" }),
   },
   {
-    to: localePath("/instagram-chat-analyzer"),
+    to: localePath("/how-to-export-your-instagram-chat"),
     label: t("homeLanding.howToExport", { messenger: "Instagram" }),
   },
   {

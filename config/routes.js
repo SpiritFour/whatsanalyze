@@ -14,6 +14,9 @@ export const localeCodes = ["en", "de", "es", "fr", "pt", "it"];
 export const localizedPages = [
   "",
   "about",
+  "how-to-export-your-telegram-chat",
+  "how-to-export-your-facebook-messenger-chat",
+  "how-to-export-your-instagram-chat",
   "how-to-export-your-signal-chat",
   "how-to-export-your-whatsapp-chat",
   "impressum",

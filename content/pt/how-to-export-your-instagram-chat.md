@@ -1,6 +1,8 @@
 ---
-title: "Analisador de mensagens diretas do Instagram"
-description: "Analisa as mensagens do Instagram a partir de um ficheiro JSON ou ZIP. Ouve as mensagens de voz e guarda as transcrições em PDF."
+title: "Como exportar mensagens do Instagram"
+description: "Descarrega as tuas mensagens do Instagram em JSON e abre o ficheiro para ver as estatísticas ou criar um PDF."
+analyzerTitle: "Analisador de mensagens diretas do Instagram"
+analyzerDescription: "Analisa as mensagens do Instagram a partir de um ficheiro JSON ou ZIP. Ouve as mensagens de voz e guarda as transcrições em PDF."
 ---
 
 Vê quem escreve mais, quando a conversa é mais ativa e que palavras e emojis aparecem com mais frequência. O navegador lê o ficheiro no teu dispositivo.

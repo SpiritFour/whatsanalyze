@@ -82,38 +82,53 @@ const sitemapUrls = Array.from(
 const sitemapUrlSet = new Set(sitemapUrls);
 assert.equal(sitemapUrlSet.size, sitemapUrls.length, "Duplicate sitemap URLs");
 
-for (const app of SUPPORTED_MESSENGERS) {
-  const analyzerPath = app.analyzer === "/" ? "/" : `${app.analyzer}/`;
-  const alternatePaths = localeCodes.map((locale) =>
-    locale === defaultLocale ? analyzerPath : `/${locale}${analyzerPath}`,
+function localizedPaths(page) {
+  const pagePath = page === "/" ? page : page + "/";
+  return localeCodes.map((locale) =>
+    locale === defaultLocale ? pagePath : "/" + locale + pagePath,
   );
-  for (const urlPath of alternatePaths) {
-    const url = new URL(urlPath, siteBaseUrl).href;
-    assert(sitemapUrlSet.has(url), `Missing analyzer in sitemap: ${url}`);
-    const html = fs.readFileSync(
-      path.join(distDirectory, urlPath.slice(1), "index.html"),
-      "utf8",
+}
+
+function verifyLocalizedPage(urlPath, alternatePaths) {
+  const url = new URL(urlPath, siteBaseUrl).href;
+  assert(sitemapUrlSet.has(url), `Missing page in sitemap: ${url}`);
+  const html = fs.readFileSync(
+    path.join(distDirectory, urlPath.slice(1), "index.html"),
+    "utf8",
+  );
+  const links = html.match(/<link\b[^>]*>/g) ?? [];
+  const canonicals = links.filter((link) => link.includes('rel="canonical"'));
+  assert.equal(canonicals.length, 1, `Expected one canonical for ${urlPath}`);
+  assert.equal(
+    new URL(canonicals[0].match(/\bhref="([^"]+)"/)[1]).href,
+    url,
+    `Wrong canonical for ${urlPath}`,
+  );
+  for (const [index, locale] of localeCodes.entries()) {
+    const alternateUrl = new URL(alternatePaths[index], siteBaseUrl).href;
+    assert(
+      links.some(
+        (link) =>
+          link.includes('rel="alternate"') &&
+          link.includes(`hreflang="${locale}"`) &&
+          new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
+      ),
+      `Missing ${locale} alternate for ${urlPath}`,
     );
-    const links = html.match(/<link\b[^>]*>/g) ?? [];
-    const canonicals = links.filter((link) => link.includes('rel="canonical"'));
-    assert.equal(canonicals.length, 1, `Expected one canonical for ${urlPath}`);
-    assert.equal(
-      new URL(canonicals[0].match(/\bhref="([^"]+)"/)[1]).href,
-      url,
-      `Wrong canonical for ${urlPath}`,
-    );
-    for (const [index, locale] of localeCodes.entries()) {
-      const alternateUrl = new URL(alternatePaths[index], siteBaseUrl).href;
-      assert(
-        links.some(
-          (link) =>
-            link.includes('rel="alternate"') &&
-            link.includes(`hreflang="${locale}"`) &&
-            new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
-        ),
-        `Missing ${locale} alternate for ${urlPath}`,
-      );
-    }
+  }
+  assert.match(
+    html,
+    /<meta\b[^>]*name="description"[^>]*content="[^"]+"/,
+    `Missing description on ${urlPath}`,
+  );
+  return html;
+}
+
+for (const app of SUPPORTED_MESSENGERS) {
+  const analyzerPaths = localizedPaths(app.analyzer);
+  const guidePaths = localizedPaths(app.guide);
+  for (const [index, urlPath] of analyzerPaths.entries()) {
+    const html = verifyLocalizedPage(urlPath, analyzerPaths);
     const selectedBadges =
       html.match(
         /<button\b[^>]*messenger-logos__badge[^>]*aria-pressed="true"[^>]*>.*?<\/button>/gs,
@@ -131,38 +146,41 @@ for (const app of SUPPORTED_MESSENGERS) {
       html.includes('id="uploadmytextfile"'),
       `Missing uploader on ${urlPath}`,
     );
-    assert.match(
-      html,
-      /<meta\b[^>]*name="description"[^>]*content="[^"]+"/,
-      `Missing description on ${urlPath}`,
+
+    const guidePath = guidePaths[index];
+    const guide = verifyLocalizedPage(guidePath, guidePaths);
+    assert(
+      html.includes('href="' + guidePath + '"'),
+      "Missing guide link on " + urlPath,
     );
-    if (app.id !== "whatsapp") {
+    assert(
+      guide.includes('href="' + urlPath + '"'),
+      "Missing analyzer link on " + guidePath,
+    );
+    assert(
+      guide.includes('id="dropzone-slot"') && guide.includes("<article"),
+      "Missing guide instructions or upload on " + guidePath,
+    );
+    if (app.id !== "signal" && app.id !== "whatsapp") {
       assert(
-        html.includes('id="detailed-guide"'),
-        `Missing export guide on ${urlPath}`,
+        !html.includes("<article"),
+        "Export article still embedded on " + urlPath,
       );
-      if (app.guide === app.analyzer) {
-        assert(
-          html.includes('id="open"'),
-          `Missing file selection instructions on ${urlPath}`,
-        );
-        assert(
-          !html.includes('id="export-guide"'),
-          `Repeated export instructions on ${urlPath}`,
-        );
-      }
-    } else {
-      for (const otherApp of SUPPORTED_MESSENGERS.filter(
-        ({ id }) => id !== app.id,
-      )) {
-        const prefix = urlPath === "/" ? "" : urlPath.slice(0, -1);
-        assert(
-          html.includes(`href="${prefix}${otherApp.analyzer}/"`),
-          `Missing link to ${otherApp.name} from ${urlPath}`,
-        );
-      }
+      assert(
+        guide.includes('id="open"'),
+        "Missing file selection instructions on " + guidePath,
+      );
+      assert.notEqual(
+        titleOf(guide),
+        titleOf(html),
+        "Guide and analyzer must have distinct titles for " + urlPath,
+      );
     }
   }
+}
+
+function titleOf(html) {
+  return html.match(/<title>([^<]+)<\/title>/)?.[1];
 }
 
 const signalPaths = ["how-to-export-your-signal-chat", "signal-chat-analyzer"];
@@ -176,7 +194,7 @@ for (const slug of signalPaths) {
       path.join(distDirectory, urlPath.slice(1), "index.html"),
       "utf8",
     );
-    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const title = titleOf(html);
     const heading = html.match(/<h1(?:\s[^>]*)?>(.*?)<\/h1>/s)?.[1];
     assert(
       title && heading,
@@ -215,5 +233,5 @@ assert(
 );
 
 console.log(
-  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, and required PWA assets.`,
+  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages, their 30 export guide counterparts, and sitemap entries, and required PWA assets.`,
 );

@@ -115,7 +115,6 @@ import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
 import {
   getSupportedMessenger,
-  messengerGuideLocation,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -225,7 +224,7 @@ const otherProducts = computed(() => {
  */
 const supportLinks = computed(() => {
   const onWrapped = currentProduct.value === "wrapped";
-  const { id: messenger } = selectedMessenger.value;
+  const { id: messenger, guide } = selectedMessenger.value;
 
   return [
     {
@@ -250,7 +249,7 @@ const supportLinks = computed(() => {
     {
       to: onWrapped
         ? localePath(wrappedLandingLocation(messenger, "#guide"))
-        : localePath(messengerGuideLocation(messenger)),
+        : localePath(guide),
       label: t("nav.exportGuide"),
     },
   ];

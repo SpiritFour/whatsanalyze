@@ -1,6 +1,8 @@
 ---
-title: "Telegram Chat Analyzer"
-description: "Analyze a Telegram Desktop JSON export in your browser. See message counts, activity, words and emoji, or save a chat as a PDF with its photos."
+title: "How to export a Telegram chat"
+description: "Download your Telegram messages as JSON and open the export to see your chat statistics or create a PDF."
+analyzerTitle: "Telegram Chat Analyzer"
+analyzerDescription: "Analyze a Telegram Desktop JSON export in your browser. See message counts, activity, words and emoji, or save a chat as a PDF with its photos."
 ---
 
 Telegram Chat Analyzer reads a chat exported from Telegram Desktop. It shows who writes most, when the conversation is most active, and which words and emoji each person uses. The analyzer reads the export on your device.

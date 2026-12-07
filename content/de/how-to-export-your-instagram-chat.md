@@ -1,6 +1,8 @@
 ---
-title: "Instagram-DMs analysieren"
-description: "Analysiere Instagram-Direktnachrichten aus einem JSON- oder ZIP-Export. Höre Sprachnachrichten ab und speichere Transkripte im Chat-PDF."
+title: "So exportierst du deine Instagram-DMs"
+description: "Lade Nachrichten aus Instagram als JSON herunter und öffne den Export für Statistiken oder ein Chat-PDF."
+analyzerTitle: "Instagram-DMs analysieren"
+analyzerDescription: "Analysiere Instagram-Direktnachrichten aus einem JSON- oder ZIP-Export. Höre Sprachnachrichten ab und speichere Transkripte im Chat-PDF."
 ---
 
 Sieh, wer am meisten schreibt, wann eure Unterhaltung am aktivsten ist und welche Wörter und Emojis ihr oft verwendet. Die Datei bleibt auf deinem Gerät.

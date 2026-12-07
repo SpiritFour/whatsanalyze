@@ -150,7 +150,7 @@
       <MessengerExportSteps :messenger="messenger" />
       <p class="mt-6">
         <NuxtLink
-          :to="localePath(messengerGuideLocation(messenger.id))"
+          :to="localePath(messenger.guide)"
           class="underline underline-offset-4"
         >
           <MessengerLabel
@@ -272,10 +272,7 @@ import {
 } from "@heroicons/vue/24/solid";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
-import {
-  getSupportedMessenger,
-  messengerGuideLocation,
-} from "~/utils/messengers/supported";
+import { getSupportedMessenger } from "~/utils/messengers/supported";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
 

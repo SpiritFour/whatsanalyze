@@ -1,6 +1,8 @@
 ---
-title: "Analizador de chats de Telegram"
-description: "Analiza un chat de Telegram Desktop desde su archivo JSON. Consulta mensajes, actividad, palabras y emojis o guarda el chat en PDF."
+title: "Cómo exportar un chat de Telegram"
+description: "Descarga tus mensajes de Telegram en JSON y abre la exportación para ver las estadísticas o crear un PDF."
+analyzerTitle: "Analizador de chats de Telegram"
+analyzerDescription: "Analiza un chat de Telegram Desktop desde su archivo JSON. Consulta mensajes, actividad, palabras y emojis o guarda el chat en PDF."
 ---
 
 El analizador muestra quién escribe más, cuándo hay más actividad y qué palabras y emojis aparecen con frecuencia. El archivo se lee en tu dispositivo.

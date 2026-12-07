@@ -493,10 +493,7 @@ import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { ChatMessage, Messenger } from "~/composables/useChatTool";
-import {
-  getSupportedMessenger,
-  messengerGuideLocation,
-} from "~/utils/messengers/supported";
+import { getSupportedMessenger } from "~/utils/messengers/supported";
 import { analyticsTools, type AiSource } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import {
@@ -658,9 +655,7 @@ const messenger = computed(() =>
   ),
 );
 const isWhatsApp = computed(() => messenger.value.id === "whatsapp");
-const guidePath = computed(() =>
-  localePath(messengerGuideLocation(messenger.value.id)),
-);
+const guidePath = computed(() => localePath(messenger.value.guide));
 let source: AiSource = "tool";
 /**
  * ?coach=reply, from "What should I reply?": the reader came for reply help,

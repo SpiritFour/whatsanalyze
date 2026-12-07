@@ -27,12 +27,11 @@ export const messages = {
     },
     // Not `exportGuide`: Wrapped's messages have a block of that name, and
     // i18n/i18n.config.js spreads them over these, which replaced this one.
-    // The Signal export guide and analyzer (components/landing/SignalPage.vue).
+    // The Signal export guide and analyzer.
     signalPages: {
       navAnalyzer: "Signal chat analyzer",
       dropTitle: "Drop your Signal export here",
       checkedNote: "Steps last updated on {date}",
-      nextTitle: "Then pick what you want to see",
       nextText:
         "Signal exports all chats together. Open the file in your browser and pick one chat to analyze. Keep the original main.jsonl or ZIP private: picking a chat does not remove the others.",
       ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
@@ -2437,7 +2436,6 @@ export const messages = {
       navAnalyzer: "Signal-Chat-Analyse",
       dropTitle: "Zieh deinen Signal-Export hierher",
       checkedNote: "Schritte zuletzt aktualisiert am {date}",
-      nextTitle: "Dann such dir aus, was du sehen willst",
       nextText:
         "Signal exportiert alle Chats zusammen. Öffne die Datei im Browser und wähle einen Chat für die Analyse. Teile die ursprüngliche main.jsonl oder ZIP-Datei nicht: Die Auswahl entfernt keine anderen Chats.",
       ctaNote:
@@ -4851,7 +4849,6 @@ export const messages = {
       navAnalyzer: "Analizador de chats de Signal",
       dropTitle: "Arrastra tu exportación de Signal aquí",
       checkedNote: "Pasos actualizados el {date}",
-      nextTitle: "Abre tu exportación y elige un chat",
       nextText:
         "Signal exporta todos los chats disponibles. Abre el archivo en el navegador y elige uno. Guarda el main.jsonl o el ZIP original en privado: elegir un chat no elimina los demás.",
       ctaNote:
@@ -7245,7 +7242,6 @@ export const messages = {
       navAnalyzer: "Analisador de conversas do Signal",
       dropTitle: "Arrasta para aqui a exportação do Signal",
       checkedNote: "Passos atualizados a {date}",
-      nextTitle: "Abre a exportação e escolhe uma conversa",
       nextText:
         "O Signal exporta todas as conversas disponíveis. Abre o ficheiro no navegador e escolhe uma. Mantém o main.jsonl ou o ZIP original privado: a escolha não elimina as outras conversas.",
       ctaNote: "Lido no navegador · ZIP ou main.jsonl · Estatísticas grátis",
@@ -9642,7 +9638,6 @@ export const messages = {
       navAnalyzer: "Analyseur de conversations Signal",
       dropTitle: "Glisse ton export Signal ici",
       checkedNote: "Étapes mises à jour le {date}",
-      nextTitle: "Ouvre ton export et choisis une conversation",
       nextText:
         "Signal exporte toutes les conversations disponibles. Ouvre le fichier dans ton navigateur et choisis une conversation. Garde le main.jsonl ou le ZIP original privé : le choix ne retire pas les autres conversations.",
       ctaNote:
@@ -12057,7 +12052,6 @@ export const messages = {
       navAnalyzer: "Analizzatore di chat di Signal",
       dropTitle: "Trascina qui l’esportazione di Signal",
       checkedNote: "Passaggi aggiornati il {date}",
-      nextTitle: "Apri l’esportazione e scegli una chat",
       nextText:
         "Signal esporta tutte le chat disponibili. Apri il file nel browser e scegli una chat. Tieni privato il main.jsonl o lo ZIP originale: la scelta non elimina le altre chat.",
       ctaNote: "Lettura nel browser · ZIP o main.jsonl · Statistiche gratuite",

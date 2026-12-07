@@ -1,6 +1,8 @@
 ---
-title: "Analizzatore delle chat di Instagram"
-description: "Analizza i messaggi diretti di Instagram da un file JSON o ZIP. Ascolta i vocali e salva le trascrizioni nel PDF."
+title: "Come esportare i messaggi di Instagram"
+description: "Scarica i messaggi di Instagram in formato JSON e apri il file per vedere le statistiche o creare un PDF."
+analyzerTitle: "Analizzatore delle chat di Instagram"
+analyzerDescription: "Analizza i messaggi diretti di Instagram da un file JSON o ZIP. Ascolta i vocali e salva le trascrizioni nel PDF."
 ---
 
 Scopri chi scrive di più, quando la chat è più attiva e quali parole ed emoji ricorrono più spesso. Il browser legge il file sul tuo dispositivo.

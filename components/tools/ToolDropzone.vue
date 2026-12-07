@@ -35,6 +35,7 @@
       <input
         ref="fileInput"
         type="file"
+        :multiple="multiple"
         accept=".txt,.zip,.jsonl,.json,.html"
         class="hidden-file-input"
         @change="onFileSelected"
@@ -189,12 +190,14 @@ interface Props {
   // another app.
   dropTitle?: string;
   dropSubtitle?: string;
+  multiple?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   dropTitle: "",
   dropSubtitle: "",
+  multiple: false,
 });
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
@@ -437,7 +440,7 @@ function showChat(
 // selected once there is one.
 onMounted(async () => {
   if (fileInput.value?.files?.length) {
-    void handleFile(fileInput.value.files[0]);
+    void handleFiles(Array.from(fileInput.value.files), "picker");
     return;
   }
   // The chat this visitor already has open, so they don't have to upload it
@@ -562,29 +565,23 @@ async function restoreBackup(file: File) {
 async function onFileSelected(event: Event) {
   const target = event.target as HTMLInputElement;
   if (!target.files || target.files.length === 0) return;
-  await handleFile(target.files[0]);
+  await handleFiles(Array.from(target.files), "picker");
 }
 
-async function handleFile(file: File) {
+async function handleFiles(files: File[], method: "picker" | "drop") {
+  const file = files[0];
+  if (!file) return;
+  if (files.length === 1 && method === "drop" && library.isBackupFile(file)) {
+    return restoreBackup(file);
+  }
   const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsTools.fileUploaded(props.toolType, fileType, "picker");
-  await processInput(file, file.name);
+  analyticsTools.fileUploaded(props.toolType, fileType, method);
+  await processInput(files.length === 1 ? file : files, file.name);
 }
 
 async function onDrop(event: DragEvent) {
   isDragging.value = false;
-  if (!event.dataTransfer?.files || event.dataTransfer.files.length === 0)
-    return;
-  const files = Array.from(event.dataTransfer.files);
-  const file = files[0];
-  if (files.length > 1) {
-    analyticsTools.fileUploaded(props.toolType, "txt", "drop");
-    return processInput(files, file.name);
-  }
-  if (library.isBackupFile(file)) return restoreBackup(file);
-  const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsTools.fileUploaded(props.toolType, fileType, "drop");
-  await processInput(file, file.name);
+  await handleFiles(Array.from(event.dataTransfer?.files ?? []), "drop");
 }
 async function loadSampleChat() {
   loading.value = true;

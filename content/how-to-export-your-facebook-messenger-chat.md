@@ -1,6 +1,8 @@
 ---
-title: "Facebook Messenger Chat Analyzer"
-description: "Analyze a Facebook Messenger JSON or ZIP export in your browser. See chat activity, play voice messages, and save the conversation and transcripts as a PDF."
+title: "How to export Facebook Messenger chats"
+description: "Download your Facebook Messenger messages as JSON and open the export to see your chat statistics or create a PDF."
+analyzerTitle: "Facebook Messenger Chat Analyzer"
+analyzerDescription: "Analyze a Facebook Messenger JSON or ZIP export in your browser. See chat activity, play voice messages, and save the conversation and transcripts as a PDF."
 ---
 
 This guide covers chats from Facebook Messenger. The standard export starts in Facebook's Accounts Center. For encrypted messages that are missing from that export, use Messenger's separate secure storage download below.
