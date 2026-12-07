@@ -13,6 +13,21 @@
       checkout-source="home_pdf"
     />
 
+    <div v-if="isSample" class="home-sample-bar" data-html2canvas-ignore>
+      <div class="home-sample-bar__inner">
+        <span class="home-sample-bar__label">{{
+          $t("homeLanding.sampleResultsTitle")
+        }}</span>
+        <button
+          type="button"
+          class="home-sample-bar__button"
+          @click="clearSample"
+        >
+          {{ $t("homeLanding.sampleOwnChat") }}
+        </button>
+      </div>
+    </div>
+
     <LandingHero
       :title="showArticle ? landingTitle : $t('analyzeInSeconds')"
       :subtitle="
@@ -115,7 +130,6 @@
         :sample="isSample"
         :is-valid-subscription="isSubscriptionValid"
         @rendered="preparing = false"
-        @clear-sample="clearSample"
       />
     </LandingSection>
 
@@ -644,6 +658,72 @@ export default {
 
 .home-landing :deep(.landing-section--dark) {
   --messenger-text: var(--messenger-brand);
+}
+
+.home-sample-bar {
+  position: fixed;
+  top: calc(var(--wa-header-height) + 1px);
+  inset-inline: 0;
+  z-index: 99;
+  border-bottom: 1px solid $wa-border;
+  background: $wa-surface-white;
+  color: $wa-ink;
+  box-shadow: $wa-shadow-sm;
+}
+
+.home-sample-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: $wa-shell-width;
+  padding: 0.4rem 1.5rem;
+  margin: 0 auto;
+}
+
+.home-sample-bar__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.home-sample-bar__button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: $wa-radius-pill;
+  background: $wa-accent-dark;
+  color: $wa-surface-white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: $wa-ink;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-sample-bar {
+    top: calc(max(var(--wa-header-height), 60px) + 0.5rem);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  .home-sample-bar__inner {
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .home-sample-bar__label {
+    display: none;
+  }
+
+  .home-sample-bar__button {
+    box-shadow: $wa-shadow-accent;
+    pointer-events: auto;
+  }
 }
 
 #export-guide,

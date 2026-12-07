@@ -50,7 +50,9 @@ test.describe("the analyzer", () => {
 
     await sample.click();
     await expectAnalysis(page);
-    await expect(page.getByText("Sample chat analysis")).toBeVisible();
+    await expect(
+      page.locator("#results").getByText("Sample chat analysis"),
+    ).toBeVisible();
     expect(fileChoosers).toHaveLength(0);
     await expect(
       page.getByRole("button", { name: "Saved on this device" }),
@@ -62,7 +64,9 @@ test.describe("the analyzer", () => {
     await expectAnalysis(page);
 
     await page.reload();
-    await expect(page.getByText("Sample chat analysis")).toBeVisible();
+    await expect(
+      page.locator("#results").getByText("Sample chat analysis"),
+    ).toBeVisible();
     await page.locator("#ask-ai").getByRole("link").first().click();
     await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/\?ask=/);
     await expect(
@@ -70,7 +74,9 @@ test.describe("the analyzer", () => {
     ).toBeVisible();
   });
 
-  test("clears the sample and returns to the upload card", async ({ page }) => {
+  test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({
+    page,
+  }) => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
     const trySample = card.getByRole("button", {
@@ -88,8 +94,32 @@ test.describe("the analyzer", () => {
     await expect(page).toHaveURL(new URL("/", page.url()).href);
     await expectAnalysis(page);
 
-    const tryOwnChat = page.getByRole("button", { name: "Try with your chat" });
+    const sampleBar = page.locator(".home-sample-bar");
+    const tryOwnChat = sampleBar.getByRole("button", {
+      name: "Try with your chat",
+    });
     await expect(tryOwnChat).toBeVisible();
+    await expect(sampleBar).toHaveCSS("position", "fixed");
+    await expect(sampleBar).toHaveCSS(
+      "background-color",
+      page.viewportSize().width <= 767
+        ? "rgba(0, 0, 0, 0)"
+        : "rgb(255, 255, 255)",
+    );
+
+    const initialTop = (await tryOwnChat.boundingBox()).y;
+    const initialScroll = await page.evaluate(() => window.scrollY);
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event("wheel"));
+      window.scrollBy(0, 650);
+    });
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(initialScroll + 200);
+    await expect
+      .poll(async () => (await tryOwnChat.boundingBox()).y)
+      .toBeCloseTo(initialTop, 0);
+
     await tryOwnChat.click();
     await expect(card).toBeFocused();
     await expect(
