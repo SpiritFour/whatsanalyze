@@ -1,5 +1,9 @@
 <template>
-  <section id="top" class="relative overflow-hidden pb-0">
+  <section
+    id="top"
+    class="relative overflow-hidden pb-0"
+    :style="messengerStyle"
+  >
     <WrappedStylePolygon />
     <div class="card card--flush container w-full h-full">
       <div class="flex flex-col gap-8">
@@ -10,7 +14,15 @@
           <h1
             class="text-4xl md:text-6xl font-extrabold mb-3 tracking-tight text-green-400"
           >
-            {{ t("wrappedSeo.h1", seoYear) }}
+            <template v-if="isWhatsApp">{{
+              t("wrappedSeo.h1", seoYear)
+            }}</template>
+            <MessengerLabel
+              v-else
+              label="wrappedPromo.title"
+              :name="messenger.name"
+              :year="seoYear.year"
+            />
           </h1>
           <p
             class="text-2xl md:text-4xl font-extrabold mb-4 tracking-tight text-white"
@@ -40,7 +52,7 @@
           </div>
         </div>
         <div class="w-full">
-          <WrappedUpload />
+          <WrappedUpload :messenger="messenger" />
           <p class="text-sm text-center text-gray-500">
             {{ $t("home.hero.usedBy") }}
           </p>
@@ -89,10 +101,15 @@
     </div>
   </section>
 
-  <section class="relative container py-20">
+  <section class="relative container py-20" :style="messengerStyle">
     <div class="text-center mb-12">
       <h2 class="text-3xl md:text-5xl font-extrabold mb-8">
-        {{ $t("home.sections.whatIs") }}
+        <template v-if="isWhatsApp">{{ $t("home.sections.whatIs") }}</template>
+        <MessengerLabel
+          v-else
+          label="messengerLanding.wrappedAbout"
+          :name="messenger.name"
+        />
       </h2>
 
       <p class="text-lg md:text-xl text-green-400">
@@ -117,8 +134,33 @@
     </div>
   </section>
 
-  <section id="guide" class="container bg-gradient card scroll-mt-24 my-8">
-    <WrappedExportGuide />
+  <section
+    id="guide"
+    class="container bg-gradient card scroll-mt-24 my-8"
+    :style="messengerStyle"
+  >
+    <WrappedExportGuide v-if="isWhatsApp" />
+    <div v-else class="text-center">
+      <h2 class="text-3xl md:text-5xl font-extrabold">
+        <MessengerLabel
+          label="homeLanding.howToExport"
+          :name="messenger.name"
+        />
+      </h2>
+      <MessengerExportSteps :messenger="messenger" />
+      <p class="mt-6">
+        <NuxtLink
+          :to="localePath(messenger.guide)"
+          class="underline underline-offset-4"
+        >
+          <MessengerLabel
+            label="messengerLanding.guideLink"
+            :name="messenger.name"
+          />
+          →
+        </NuxtLink>
+      </p>
+    </div>
   </section>
 
   <section id="features" class="container card">
@@ -191,9 +233,14 @@
 
   <!-- What Google's "People also ask" raises for "whatsapp wrapped": whether
        it's official, how on iPhone or Android, free, safe. -->
-  <section id="faq" class="container card">
+  <section id="faq" class="container card" :style="messengerStyle">
     <h2 class="text-3xl md:text-5xl font-extrabold mb-10 text-center">
-      {{ t("wrappedFaq.title") }}
+      <template v-if="isWhatsApp">{{ t("wrappedFaq.title") }}</template>
+      <MessengerLabel
+        v-else
+        label="messengerLanding.faqTitle"
+        :name="messenger.name"
+      />
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <article
@@ -215,7 +262,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useI18n } from "#imports";
 import {
   ChatBubbleLeftIcon,
@@ -225,12 +272,30 @@ import {
 } from "@heroicons/vue/24/solid";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
+import { getSupportedMessenger } from "~/utils/messengers/supported";
+import MessengerLabel from "~/components/landing/MessengerLabel.vue";
+import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
 
 definePageMeta({
   layout: "wrapped",
 });
 
 const { t, tm } = useI18n();
+const route = useRoute();
+const localePath = useLocalePath();
+// Apply query strings after hydration. The static page is generated once,
+// with the default messenger.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+const messenger = computed(() =>
+  getSupportedMessenger(mounted.value ? route.query.messenger : undefined),
+);
+const isWhatsApp = computed(() => messenger.value.id === "whatsapp");
+const messengerStyle = computed(() => ({
+  "--messenger-text": messenger.value.color,
+}));
 // This page is the 301 target for /whatsapp-wrapped-year-review, so it is the
 // one absorbing the existing search traffic — and /de/wrapped and /fr/wrapped
 // were being indexed with an English title over fully localized body copy.
@@ -239,7 +304,10 @@ const { t, tm } = useI18n();
 // year flips over in November.
 const seoYear = { year: getTargetYear() };
 useSeoMeta({
-  title: () => t("wrappedSeo.title", seoYear),
+  title: () =>
+    isWhatsApp.value
+      ? t("wrappedSeo.title", seoYear)
+      : `${t("wrappedPromo.title", { ...seoYear, messenger: messenger.value.name })} – WhatsAnalyze`,
   description: () => t("wrappedSeo.description", seoYear),
   ogTitle: () => t("wrappedSeo.title", seoYear),
   ogDescription: () => t("wrappedSeo.description", seoYear),
@@ -287,13 +355,17 @@ const heroCopy = computed<HeroCopy>(() => {
   };
 });
 
-const heroDescriptionMobile = computed(() => {
-  return heroCopy.value?.descriptionMobile ?? heroCopy.value?.description;
-});
+const heroDescriptionMobile = computed(() =>
+  isWhatsApp.value
+    ? (heroCopy.value.descriptionMobile ?? heroCopy.value.description)
+    : t("wrappedPromo.text"),
+);
 
-const heroDescriptionDesktop = computed(() => {
-  return heroCopy.value?.descriptionDesktop ?? heroCopy.value?.description;
-});
+const heroDescriptionDesktop = computed(() =>
+  isWhatsApp.value
+    ? (heroCopy.value.descriptionDesktop ?? heroCopy.value.description)
+    : t("wrappedPromo.text"),
+);
 
 const pressQuotes = computed<PressQuote[]>(() => {
   const quotes = tm("home.press.quotes") as PressQuote[];
@@ -311,6 +383,15 @@ interface FaqItem {
 }
 
 const faqItems = computed<FaqItem[]>(() => {
+  if (!isWhatsApp.value) {
+    return [
+      { q: t("privacyFAQTitle"), a: t("privacyFAQContent") },
+      {
+        q: t("messengerLanding.mediaQuestion"),
+        a: t("messengerLanding.mediaAnswer"),
+      },
+    ];
+  }
   const list = tm("wrappedFaq.items") as FaqItem[];
   return Array.isArray(list) ? list : [];
 });

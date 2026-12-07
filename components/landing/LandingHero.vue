@@ -39,7 +39,7 @@
            hero. -->
       <div class="landing-hero__copy">
         <p v-if="eyebrow" class="landing-hero__eyebrow">{{ eyebrow }}</p>
-        <!-- A page with a live title (the home page's rotating app name)
+        <!-- A page with a live title (the home page's selected app name)
              gives it as the slot; `title` is still its text for the props
              that need one. -->
         <h1 v-if="$slots.title" class="landing-hero__title">

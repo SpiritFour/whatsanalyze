@@ -78,8 +78,13 @@ import {
   type ChatInactivityAnalysis,
 } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
 
-const props = defineProps<{ messages: unknown[]; attachments?: unknown[] }>();
+const props = defineProps<{
+  messages: unknown[];
+  attachments?: unknown[];
+  sample?: boolean;
+}>();
 
 type LensId = "texting_first" | "losing_interest";
 
@@ -162,6 +167,7 @@ function handOver() {
   sharedChat.value = {
     messages: props.messages,
     attachments: props.attachments ?? [],
+    ...(props.sample && { sample: true, sourceName: SAMPLE_CHAT_NAME }),
   } as typeof sharedChat.value;
   analyticsTools.ctaClick(`lens_${current.value.id}`, "ai");
 }

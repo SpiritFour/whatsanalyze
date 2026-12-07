@@ -1,7 +1,8 @@
 <template>
   <div class="flex items-center justify-center w-full relative">
     <label
-      class="bg-whatsapp flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer hover:bg-gray-900 bg-gray-950 border-2 border-dashed hover:border-solid border-white hover:border-green-500 hover:text-green-600 p-2 text-center"
+      class="flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer hover:bg-gray-900 bg-gray-950 border-2 border-dashed hover:border-solid border-white hover:border-green-500 hover:text-green-600 p-2 text-center"
+      :class="{ 'bg-whatsapp': messenger.id === 'whatsapp' }"
       for="dropzone-file"
       @dragover.prevent
       @drop.prevent="handleDrop"
@@ -24,16 +25,25 @@
         </svg>
 
         <p class="text-gray-100">
-          {{ $t("upload.dragDrop") }}
+          <template v-if="messenger.id === 'whatsapp'">{{
+            $t("upload.dragDrop")
+          }}</template>
+          <MessengerLabel
+            v-else
+            label="messengerLanding.upload"
+            :name="messenger.name"
+          />
         </p>
         <p class="text-xs text-gray-400 my-2">
           {{ $t("upload.noServerUpload") }}
         </p>
-        <p class="text-xs text-gray-400">{{ $t("upload.fileFormats") }}</p>
+        <p class="text-xs text-gray-400">
+          {{ messenger.formats }}
+        </p>
       </div>
       <input
         id="dropzone-file"
-        accept=".txt,.zip,.jsonl"
+        accept=".txt,.zip,.jsonl,.json,.html"
         class="hidden"
         type="file"
         @change="handleFile"
@@ -56,7 +66,7 @@
       {{ $t("upload.sampleFailed") }}
     </p>
     <p v-if="openFailed" class="text-sm text-rose-300" role="alert">
-      {{ $t("upload.openFailed") }}
+      {{ openFailed }}
     </p>
   </div>
 
@@ -85,6 +95,8 @@
 
 <script lang="ts" setup>
 import { ref, watch } from "vue";
+import type { getSupportedMessenger } from "~/utils/messengers/supported";
+import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { storeToRefs } from "pinia";
 import { sendFile, sendMessages } from "~/assets/workers";
 import { useStatsStore } from "~/stores/wrapped/stats";
@@ -92,19 +104,25 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import { useUploadAccessStore } from "~/stores/wrapped/uploadAccessStore";
 import { analyticsChat, analyticsWrapped } from "~/composables/useAnalytics";
 import {
-  isSignalUpload,
+  isStructuredChatUpload,
   isZipFile,
   NO_CHAT_CHOSEN,
+  TELEGRAM_JSON_REQUIRED,
+  META_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
   type ParsedChat,
 } from "~/composables/useChatTool";
-import { readZipChatText } from "~/utils/zipChatText";
+import { mightBeMetaArchive } from "~/utils/messengers";
+import { chatMessenger } from "~/utils/messengers/supported";
+import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 const localePath = useLocalePath();
+defineProps<{ messenger: ReturnType<typeof getSupportedMessenger> }>();
+const { t } = useI18n();
 const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;
 const library = useLibrary();
 
@@ -115,7 +133,7 @@ const uploadAccessStore = useUploadAccessStore();
 const { result, isLoading, isSample } = storeToRefs(statsStore);
 const sampleFailed = ref(false);
 /** An upload or saved chat that didn't open: said, not just logged. */
-const openFailed = ref(false);
+const openFailed = ref("");
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
 const showPaywall = ref(false);
 
@@ -155,16 +173,15 @@ async function openFiles(files: File[], method: "picker" | "drop") {
   analyticsChat.uploadStarted(fileType, method);
 
   statsStore.$reset();
-  openFailed.value = false;
+  openFailed.value = "";
   isLoading.value = true;
 
   try {
-    // Signal's export holds every chat on the phone: which one is asked
-    // here, on the page, and only that chat's messages go to the worker.
+    // Choose the conversation on the page before sending its messages to the worker.
     const parsed =
       files.length > 1
         ? await parseSharedFiles(files)
-        : (await isSignalUpload(file))
+        : (await isStructuredChatUpload(file))
           ? await parseChatFile(await readableForLibrary(file))
           : null;
     result.value =
@@ -173,7 +190,12 @@ async function openFiles(files: File[], method: "picker" | "drop") {
 
     if (result.value) {
       const count = result.value.getWordUsage.totalMessagesCount ?? 0;
-      analyticsChat.parsedSuccess(count);
+      analyticsChat.parsedSuccess(
+        count,
+        undefined,
+        undefined,
+        chatMessenger(parsed),
+      );
     }
 
     // Recorded with the gate off too, so switching it back on counts today.
@@ -189,7 +211,13 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
-    openFailed.value = true;
+    openFailed.value = t(
+      (err as Error)?.message === META_JSON_REQUIRED
+        ? "metaJsonRequired"
+        : (err as Error)?.message === TELEGRAM_JSON_REQUIRED
+          ? "telegramJsonRequired"
+          : "upload.openFailed",
+    );
   } finally {
     isLoading.value = false;
   }
@@ -202,7 +230,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
  */
 async function openSample() {
   sampleFailed.value = false;
-  openFailed.value = false;
+  openFailed.value = "";
   statsStore.$reset();
   isLoading.value = true;
   analyticsWrapped.sampleOpened();
@@ -250,6 +278,8 @@ async function keepUpload(upload: File | ParsedChat) {
  */
 async function readableForLibrary(file: File): Promise<File | string> {
   if (!isZipFile(file) || file.size < WHOLE_ZIP_LIMIT) return file;
+  const names = await listZipEntryNames(file);
+  if (names && mightBeMetaArchive(names)) return file;
   return (await readZipChatText(file)) ?? file;
 }
 
@@ -273,7 +303,7 @@ async function openSaved(id: string) {
   }
 
   statsStore.$reset();
-  openFailed.value = false;
+  openFailed.value = "";
   isLoading.value = true;
   try {
     const opened = await library.open(id, { source: "wrapped" });
@@ -286,7 +316,7 @@ async function openSaved(id: string) {
     navigateTo({ path: localePath("/wrapped/results") });
   } catch (err) {
     console.error("Failed to open the saved chat:", err);
-    openFailed.value = true;
+    openFailed.value = t("upload.openFailed");
   } finally {
     isLoading.value = false;
   }

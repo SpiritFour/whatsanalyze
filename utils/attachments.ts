@@ -1,4 +1,3 @@
-import * as JSZip from "jszip";
 import { findsAttachment } from "~/utils/messengers";
 
 // eslint's no-unused-vars doesn't understand TS enum members (the config only
@@ -30,7 +29,7 @@ export interface Attachment {
 export interface AttachmentSource {
   name: string;
   // The JSZip entry itself, so media is only decompressed once it is rendered.
-  zipEntry?: JSZip.JSZipObject;
+  zipEntry?: { async: (_format: "uint8array") => Promise<Uint8Array> };
   // Set instead of `zipEntry` when a plain list of files was uploaded.
   decompressedData?: Uint8Array;
 }
@@ -124,9 +123,9 @@ export async function getAttachmentBytes(
   attachments: AttachmentSource[],
 ): Promise<Uint8Array | undefined> {
   // The archive can contain a folder prefix; match the basename exactly.
-  const data = attachments.find((file) =>
-    findsAttachment(fileName, [file.name]),
-  );
+  const data =
+    attachments.find((file) => file.name === fileName) ??
+    attachments.find((file) => findsAttachment(fileName, [file.name]));
   if (!data) return undefined;
 
   // `async` reads both deflated and stored entries through JSZip's own

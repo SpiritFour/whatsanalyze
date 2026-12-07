@@ -14,6 +14,7 @@ export interface ChooserChat {
   id: string;
   title: string;
   isGroup: boolean;
+  messageCount?: number;
   messages: { date: Date; author: string | null }[];
 }
 

@@ -1,32 +1,36 @@
 <template>
   <div
     class="file-handler"
+    :class="{ 'is-dragging': isDragging }"
     @dragover.prevent="dragOver"
     @dragleave.prevent="dragLeave"
     @drop.prevent="drop($event)"
   >
-    <label
-      for="uploadmytextfile"
-      class="file-handler__drop"
-      :class="{
-        'is-dragging': isDragging,
-        'is-loading': processing,
-        'has-file': isSuccess && !processing && !wrongFile && !isDragging,
-      }"
-    >
+    <label for="uploadmytextfile" class="file-handler__drop">
       <input
         id="uploadmytextfile"
         ref="fileInput"
         multiple
         type="file"
-        accept=".txt, .zip, .jsonl"
+        accept=".txt, .zip, .jsonl, .json, .html"
         @change="requestUploadFile"
       />
 
       <!-- Parsing -->
-      <div v-if="processing" class="file-handler__state">
+      <div
+        v-if="processing || sampleRequest"
+        class="file-handler__state"
+        role="status"
+      >
         <span class="file-handler__spinner"></span>
-        <span class="file-handler__title" v-html="$t('fileProcessing')"></span>
+        <span v-if="sampleRequest" class="file-handler__title">{{
+          $t("preparingAnalysis")
+        }}</span>
+        <span
+          v-else
+          class="file-handler__title"
+          v-html="$t('fileProcessing')"
+        ></span>
       </div>
 
       <!-- Dragging over the box -->
@@ -37,56 +41,74 @@
         <span class="file-handler__title">{{ $t("fileDrop") }}</span>
       </div>
 
-      <!-- Chat parsed: the box shrinks to a confirmation bar -->
-      <div v-else-if="isSuccess && !wrongFile" class="file-handler__loaded">
-        <v-icon color="#21a68d">mdi-check-decagram</v-icon>
-        <span class="file-handler__loaded-text">
-          <span v-html="$t('fileDone')"></span>
-          <span class="file-handler__loaded-hint flex gap-1">
-            <span v-html="$t('fileSelect')"></span>
-            <span v-html="$t('fileAnother')"></span>
-          </span>
-        </span>
-      </div>
-
-      <!-- Idle, or the last file was not a chat export -->
+      <!-- Keep the uploader available after an analysis has loaded. -->
       <div v-else class="file-handler__state">
         <span class="file-handler__bubble">
           <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
         </span>
         <span class="file-handler__title">
-          {{ $t("toolDropzone.dropTitle") }}
+          <slot name="title">{{ $t("toolDropzone.dropTitle") }}</slot>
         </span>
         <span class="file-handler__subtitle">
-          {{ $t("toolDropzone.dropSubtitle") }}
-        </span>
-        <span class="file-handler__button">
-          <v-icon size="18">mdi-file-upload-outline</v-icon>
-          {{ $t("toolDropzone.selectFile") }}
+          <slot name="subtitle">{{ $t("toolDropzone.dropSubtitle") }}</slot>
         </span>
       </div>
-
-      <p
-        v-if="wrongFile"
-        class="file-handler__error"
-        v-html="$t('fileWrong')"
-      ></p>
-      <p v-if="notice" class="file-handler__notice" role="status">
-        {{ notice }}
-      </p>
     </label>
+    <div
+      v-if="!processing && !sampleRequest && !isDragging"
+      class="file-handler__actions"
+    >
+      <button
+        type="button"
+        class="file-handler__button"
+        @click="$refs.fileInput?.click()"
+      >
+        <v-icon size="18">mdi-file-upload-outline</v-icon>
+        {{ $t("toolDropzone.selectFile") }}
+      </button>
+      <button
+        v-if="offerSample"
+        type="button"
+        class="file-handler__sample"
+        @click="loadSample"
+      >
+        <v-icon size="18">mdi-play-circle-outline</v-icon>
+        {{ $t("toolDropzone.trySample") }}
+      </button>
+    </div>
+    <p v-if="sampleFailed" class="file-handler__error" role="alert">
+      {{ $t("toolDropzone.sampleFailed") }}
+    </p>
+    <p
+      v-if="wrongFile"
+      class="file-handler__error"
+      v-html="$t(fileErrorKey)"
+    ></p>
+    <p v-if="notice" class="file-handler__notice" role="status">
+      {{ notice }}
+    </p>
+    <p
+      v-if="isSuccess"
+      class="file-handler__notice"
+      role="status"
+      v-html="$t('fileDone')"
+    ></p>
   </div>
 </template>
 
 <script>
-import { analyticsChat } from "~/composables/useAnalytics";
+import { analyticsChat, analyticsTools } from "~/composables/useAnalytics";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
+  TELEGRAM_JSON_REQUIRED,
+  META_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import { chatMessenger } from "~/utils/messengers/supported";
 import {
   clearUpload,
   saveSelectedMedia,
@@ -98,6 +120,7 @@ export default {
   props: {
     // Where the upload happened, for analytics: "home", "pwa".
     source: { type: String, default: "home" },
+    offerSample: { type: Boolean, default: false },
   },
   emits: ["new_messages", "hide_explanation"],
   setup() {
@@ -107,8 +130,11 @@ export default {
     return {
       isDragging: false,
       wrongFile: false,
+      fileErrorKey: "fileWrong",
       processing: false,
       isSuccess: false,
+      sampleRequest: null,
+      sampleFailed: false,
       // A line about something other than a chat: a restored backup.
       notice: "",
     };
@@ -127,7 +153,40 @@ export default {
       this.processFileList(input.files);
     }
   },
+  beforeUnmount() {
+    this.sampleRequest?.abort();
+  },
   methods: {
+    async loadSample() {
+      const request = new AbortController();
+      this.sampleRequest = request;
+      this.sampleFailed = false;
+      analyticsTools.sampleLoaded(this.source);
+      try {
+        const response = await fetch(SAMPLE_CHAT_URL, {
+          signal: request.signal,
+        });
+        if (!response.ok) throw new Error(`sample_http_${response.status}`);
+        const chat = await parseChatFile(await response.text());
+        if (!chat.messages.length) throw new Error("sample_empty");
+        if (request.signal.aborted || !this.offerSample) return;
+
+        await clearUpload();
+        if (request.signal.aborted || !this.offerSample) return;
+        this.library.clearActive();
+        this.updateMessages({
+          ...chat,
+          sample: true,
+          sourceName: SAMPLE_CHAT_NAME,
+        });
+      } catch (error) {
+        if (request.signal.aborted) return;
+        this.sampleFailed = true;
+        analyticsTools.error(this.source, error?.message || "sample_failed");
+      } finally {
+        if (this.sampleRequest === request) this.sampleRequest = null;
+      }
+    },
     /**
      * Parsing happens in composables/useChatTool, which is also what the
      * /tools pages use — one answer to what a WhatsApp export contains,
@@ -137,10 +196,14 @@ export default {
       const files = Array.from(fileList || []);
       const wasDragged = this.isDragging;
 
+      this.sampleRequest?.abort();
+      this.sampleRequest = null;
+      this.sampleFailed = false;
       this.isDragging = false;
       this.processing = true;
       this.isSuccess = false;
       this.wrongFile = false;
+      this.fileErrorKey = "fileWrong";
       this.notice = "";
 
       if (!files.length) return this.showErrorMessage("_undefined_shared_file");
@@ -169,11 +232,12 @@ export default {
           source: shared ? "share_target" : this.source,
         });
         // Keep the media available when the tab returns from checkout.
-        if (chatObject.messenger === "signal") {
+        if (chatObject.messenger && chatObject.messenger !== "whatsapp") {
           await saveSelectedMedia(
             chatObject.messages,
             chatObject.attachments,
             chatObject.source,
+            chatObject.messenger,
           );
         } else if (multiple) {
           await clearUpload();
@@ -196,13 +260,15 @@ export default {
       this.$emit("new_messages", chatObject);
       this.$emit("hide_explanation", true);
       this.processing = false;
-      this.isSuccess = true;
+      this.isSuccess = !chatObject.sample;
+      if (chatObject.sample) return;
       analyticsChat.parsedSuccess(
         chatObject.messages?.length || 0,
         // Participants, counted off the parsed messages. The transformed chat
         // knows this too, but it does not exist yet at this point.
         new Set(chatObject.messages?.map((message) => message.author)).size,
         chatObject.durationMs,
+        chatMessenger(chatObject),
       );
     },
 
@@ -222,6 +288,12 @@ export default {
 
     showErrorMessage(text = undefined) {
       this.wrongFile = true;
+      this.fileErrorKey =
+        text === META_JSON_REQUIRED
+          ? "metaJsonRequired"
+          : text === TELEGRAM_JSON_REQUIRED
+            ? "telegramJsonRequired"
+            : "fileWrong";
       this.processing = false;
       this.isSuccess = false;
       const errorCode = text ? String(text).replace(/\s+/g, "_") : "unknown";
@@ -259,12 +331,7 @@ export default {
 // share target and the tool pages.
 .file-handler {
   width: 100%;
-}
-
-.file-handler__drop {
   position: relative;
-  display: block;
-  cursor: pointer;
   background: $wa-surface-white;
   color: $wa-ink;
   border: 2px dashed $wa-border;
@@ -274,7 +341,8 @@ export default {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: $wa-shadow-lg;
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     border-color: $wa-accent;
   }
 
@@ -283,13 +351,11 @@ export default {
     background: #f0fdf4;
     transform: scale(1.01);
   }
+}
 
-  &.has-file {
-    padding: 1.1rem 1.5rem;
-    border-style: solid;
-    border-color: #bbf7d0;
-    background: #f0fdf4;
-  }
+.file-handler__drop {
+  display: block;
+  cursor: pointer;
 }
 
 input[type="file"] {
@@ -327,50 +393,54 @@ input[type="file"] {
   color: $wa-ink-muted;
 }
 
-.file-handler__button {
+.file-handler__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.8rem;
+}
+
+.file-handler__button,
+.file-handler__sample {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  margin-top: 1.8rem;
-  padding: 0.8em 1.8em;
   border-radius: $wa-radius-pill;
-  background: $wa-accent;
-  color: $wa-surface-white;
   font-size: 0.95rem;
   font-weight: 600;
+  cursor: pointer;
+}
+
+.file-handler__button {
+  padding: 0.8em 1.8em;
+  background: $wa-accent;
+  color: $wa-surface-white;
   box-shadow: $wa-shadow-accent;
   transition:
     background 0.2s ease,
     transform 0.2s ease;
+  &:hover,
+  &:focus-visible {
+    background: $wa-accent-light;
+    transform: translateY(-1px);
+  }
 }
 
-.file-handler__drop:hover .file-handler__button {
-  background: $wa-accent-light;
-  transform: translateY(-1px);
-}
+.file-handler__sample {
+  padding: 0.8em 1.6em;
+  border: 1px solid $wa-border;
+  background: $wa-surface-light;
+  color: $wa-ink;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 
-.file-handler__loaded {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  text-align: left;
-}
-
-.file-handler__loaded-text {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.file-handler__loaded-hint {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: $wa-ink-muted;
-
-  :deep(strong) {
-    font-weight: 600;
+  &:hover,
+  &:focus-visible {
+    background: #e5e5ea;
+    border-color: rgba(29, 29, 31, 0.2);
   }
 }
 

@@ -58,6 +58,8 @@ WhatsApp no tiene exportación a PDF propia. [Abre tu exportación aquí](#dropz
 
 Los dos se crean en tu navegador: tu chat no se sube a ningún servidor.
 
+Para escuchar o transcribir notas de voz, exporta con archivos multimedia y conserva el ZIP original. En la herramienta PDF, elige **Notas de voz como texto** con Pro. El primer uso descarga un modelo de voz de unos 77 MB. La transcripción se realiza en tu navegador y aparece en la vista previa y en el PDF. [Guía de transcripción de notas de voz](/es/tools/voice-message-transcription/)
+
 ## Si algo no funciona
 
 - **No aparece «Exportar chat»**: actualiza WhatsApp. En iPhone está al final de la info del contacto o del grupo; en Android, en ⋮ › **Más**.

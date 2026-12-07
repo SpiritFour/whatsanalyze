@@ -44,7 +44,7 @@ export default {
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 50%;
-  background: $c-blue-accent;
+  background: var(--landing-step-accent, #{$c-blue-accent});
   color: #ffffff;
   font-weight: 700;
   margin-bottom: 1rem;

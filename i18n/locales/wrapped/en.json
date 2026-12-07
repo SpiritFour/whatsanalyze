@@ -755,10 +755,10 @@
     ]
   },
   "wrappedPromo": {
-    "eyebrow": "Your year on WhatsApp",
-    "title": "WhatsApp Wrapped {year}",
+    "eyebrow": "Your year on {messenger}",
+    "title": "{messenger} Wrapped {year}",
     "text": "Your chat's year as a story you tap through: who texts more, your texting age, the roles in your chat and a card for your status. Free, and it runs in your browser.",
-    "cta": "Make your WhatsApp Wrapped {year}"
+    "cta": "Make your {messenger} Wrapped {year}"
   },
   "wrappedAi": {
     "button": "Read our year with AI",

@@ -12,14 +12,9 @@
       :data-name="name"
       aria-hidden="true"
     ></span>
-    <Transition name="messenger-word">
-      <span
-        :key="names[index]"
-        class="messenger-word__current"
-        :style="{ color: colors[index] }"
-        >{{ names[index] }}</span
-      >
-    </Transition>
+    <span class="messenger-word__current" :style="{ color: colors[index] }">
+      {{ names[index] }}
+    </span>
   </span>
 </template>
 
@@ -56,33 +51,5 @@ export default {
 
 .messenger-word__current {
   display: inline-block;
-}
-
-.messenger-word-enter-active,
-.messenger-word-leave-active {
-  transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.45s ease;
-}
-
-.messenger-word-enter-from {
-  opacity: 0;
-  transform: translateY(0.45em) scale(0.96);
-  filter: blur(6px);
-}
-
-.messenger-word-leave-to {
-  opacity: 0;
-  transform: translateY(-0.45em) scale(0.96);
-  filter: blur(6px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .messenger-word-enter-from,
-  .messenger-word-leave-to {
-    transform: none;
-    filter: none;
-  }
 }
 </style>

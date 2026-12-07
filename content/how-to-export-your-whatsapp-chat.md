@@ -58,6 +58,8 @@ WhatsApp has no PDF export of its own. [Open your export here](#dropzone-slot) a
 
 Both are made in your browser: your chat isn't uploaded.
 
+To play or transcribe voice messages, export with media and keep the original ZIP. In the chat PDF tool, choose **Voice messages as text** with Pro. The first run downloads a speech model of about 77 MB. Transcription runs in your browser and appears under the voice notes in the preview and the PDF. [Voice transcription guide](/tools/voice-message-transcription/)
+
 ## Troubleshooting
 
 - **There is no "Export chat"**: update WhatsApp. On iPhone it is at the bottom of the contact or group info; on Android it is under ⋮ › **More**.

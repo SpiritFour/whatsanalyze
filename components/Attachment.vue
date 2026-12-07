@@ -79,7 +79,12 @@ export default {
         const bytes = await getAttachmentBytes(fileName, toRaw(attachments));
         if (cancelled || !bytes?.length) return;
         this.src = URL.createObjectURL(
-          new Blob([bytes], { type: this.mime.mimeType }),
+          new Blob([bytes], {
+            type:
+              this.isAudio && this.mime.mimeType === "video/mp4"
+                ? "audio/mp4"
+                : this.mime.mimeType,
+          }),
         );
       } catch (error) {
         console.error("Could not read attachment", fileName, error);

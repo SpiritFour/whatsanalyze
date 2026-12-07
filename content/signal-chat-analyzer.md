@@ -17,13 +17,15 @@ For a group, every member gets their own numbers.
 
 ## [More than statistics]{#tools}
 
-Everything WhatsAnalyze does with a WhatsApp chat works with a Signal chat:
+You can use these tools with a Signal export.
 
 - **[AI reading](/tools/ai-chat-analyzer/)**: ask a question about the chat, like who makes more effort or what you keep arguing about. On your device, or anonymized in the cloud.
 - **[Chat as PDF](/tools/whatsapp-to-pdf/)**: the whole conversation to print or keep, with the photos if your export has them.
 - **[Court evidence PDF](/tools/court-evidence/)**: numbered lines, exact timestamps and a SHA-256 fingerprint of the export and of every attachment.
 - **[Chat heatmap](/tools/chat-heatmap/)**, **[message counter](/tools/message-counter/)**, **[word counter](/tools/word-counter/)** and the other tools.
-- **[Wrapped](/wrapped/)**: your year in the chat, as a story to share.
+- **[Wrapped](/wrapped/?messenger=signal)**: your year in the chat, as a story to share.
+
+To transcribe voice messages, include media when exporting from Signal and open a ZIP of the whole export folder. See the [voice transcription guide](/tools/voice-message-transcription/) for how to generate transcripts in the chat PDF tool.
 
 ## [How it works]{#how}
 

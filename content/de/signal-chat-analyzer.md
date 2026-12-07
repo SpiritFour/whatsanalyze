@@ -17,13 +17,15 @@ In einer Gruppe bekommt jedes Mitglied seine eigenen Zahlen.
 
 ## [Mehr als Statistiken]{#tools}
 
-Alles, was WhatsAnalyze mit einem WhatsApp-Chat macht, geht auch mit einem Signal-Chat:
+Diese Werkzeuge kannst du mit einem Signal-Export verwenden.
 
 - **[KI-Auswertung](/de/tools/ai-chat-analyzer/)**: Stell eine Frage zum Chat, etwa wer sich mehr Mühe gibt oder worüber ihr immer wieder streitet. Auf deinem Gerät oder anonymisiert in der Cloud.
 - **[Chat als PDF](/de/tools/whatsapp-to-pdf/)**: das ganze Gespräch zum Drucken oder Aufheben, mit den Fotos, wenn dein Export sie enthält.
 - **[Beweis-PDF](/de/tools/court-evidence/)**: nummerierte Zeilen, genaue Zeitstempel und ein SHA-256-Fingerabdruck des Exports und jedes Anhangs.
 - **[Chat-Heatmap](/de/tools/chat-heatmap/)**, **[Nachrichtenzähler](/de/tools/message-counter/)**, **[Wortzähler](/de/tools/word-counter/)** und die anderen Tools.
-- **[Wrapped](/de/wrapped/)**: dein Jahr im Chat, als Story zum Teilen.
+- **[Wrapped](/de/wrapped/?messenger=signal)**: dein Jahr im Chat, als Story zum Teilen.
+
+Exportiere mit Medien und öffne eine ZIP-Datei des ganzen Exportordners, um Sprachnachrichten zu transkribieren. Wie du den Text im Chat-PDF-Tool erzeugst, steht in der [Anleitung zur Transkription](/de/tools/voice-message-transcription/).
 
 ## [So funktioniert's]{#how}
 
