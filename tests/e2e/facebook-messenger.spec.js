@@ -112,6 +112,7 @@ test("the Facebook Messenger guide points HTML users to the JSON export", async 
 });
 
 test("plays and transcribes MP4 voice audio from the chosen Messenger chat", async ({
+  hasTouch,
   page,
 }) => {
   await stubCallable(page, "verifySubscription", activeSubscription());
@@ -159,7 +160,10 @@ test("plays and transcribes MP4 voice audio from the chosen Messenger chat", asy
   await expect(page.getByRole("dialog", { name: "Which chat?" })).toHaveCount(
     0,
   );
-  await page.locator("[data-voice-start]").click();
+  const start = page.locator("[data-voice-start]");
+  await start.scrollIntoViewIfNeeded();
+  if (hasTouch) await start.tap();
+  else await start.click();
   const transcript = page.locator(".chat-preview .cv-voice-transcript");
   await expect(transcript).toHaveText(/^Heard 1[567]\d{3} samples$/);
   await page.reload();
