@@ -76,7 +76,6 @@
 
         <FileHandler
           :offer-sample="!isShowingChats"
-          :sample-active="isSample"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
         >
@@ -606,6 +605,7 @@ export default {
      * the post-payment return already scrolls, and this makes the two agree.
      */
     uploadedMessages(chatObject) {
+      this.sharedChat = null;
       void this.showChat(chatObject, { scroll: true });
     },
     /**

@@ -317,6 +317,40 @@ test.describe("the analyzer", () => {
     expect(leaked).toEqual([]);
   });
 
+  test("keeps the full upload box available after loading a chat", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot");
+    const selectFile = card.getByRole("button", { name: "Select Chat File" });
+    await card.getByRole("button", { name: "Try With Sample Chat" }).click();
+    await expectAnalysis(page);
+    await expect(selectFile).toBeVisible();
+
+    await analyzeChat(page);
+    await expect(
+      page.locator("#results").getByText("Your Analysis", { exact: true }),
+    ).toBeVisible();
+    await expect(card).toContainText("Drop your WhatsApp chat export here");
+    await expect(selectFile).toBeVisible();
+
+    const [chooser] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      selectFile.click(),
+    ]);
+    await chooser.setFiles({
+      name: "replacement-chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        "[1/2/21, 09:00:00] Riley: This is the replacement chat.\n[1/2/21, 09:01:00] Morgan: I can see it too.",
+      ),
+    });
+    await expect(page.locator("#chat")).toContainText(
+      "This is the replacement chat.",
+    );
+    await expect(selectFile).toBeVisible();
+  });
+
   // A .zip is what WhatsApp produces whenever the export includes media, so
   // it is at least as common as the .txt every other test here uses — and it
   // goes down a different branch of the parser, which nothing covered.

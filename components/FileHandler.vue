@@ -1,10 +1,7 @@
 <template>
   <div
     class="file-handler"
-    :class="{
-      'is-dragging': isDragging,
-      'has-file': hasChat && !processing && !wrongFile && !isDragging,
-    }"
+    :class="{ 'is-dragging': isDragging }"
     @dragover.prevent="dragOver"
     @dragleave.prevent="dragLeave"
     @drop.prevent="drop($event)"
@@ -44,19 +41,7 @@
         <span class="file-handler__title">{{ $t("fileDrop") }}</span>
       </div>
 
-      <!-- Chat parsed: the box shrinks to a confirmation bar -->
-      <div v-else-if="hasChat && !wrongFile" class="file-handler__loaded">
-        <v-icon color="#21a68d">mdi-check-decagram</v-icon>
-        <span class="file-handler__loaded-text">
-          <span v-html="$t('fileDone')"></span>
-          <span class="file-handler__loaded-hint flex gap-1">
-            <span v-html="$t('fileSelect')"></span>
-            <span v-html="$t('fileAnother')"></span>
-          </span>
-        </span>
-      </div>
-
-      <!-- Idle, or the last file was not a chat export -->
+      <!-- Keep the uploader available after an analysis has loaded. -->
       <div v-else class="file-handler__state">
         <span class="file-handler__bubble">
           <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
@@ -70,9 +55,7 @@
       </div>
     </label>
     <div
-      v-if="
-        !processing && !sampleRequest && !isDragging && (!hasChat || wrongFile)
-      "
+      v-if="!processing && !sampleRequest && !isDragging"
       class="file-handler__actions"
     >
       <button
@@ -104,6 +87,12 @@
     <p v-if="notice" class="file-handler__notice" role="status">
       {{ notice }}
     </p>
+    <p
+      v-if="isSuccess"
+      class="file-handler__notice"
+      role="status"
+      v-html="$t('fileDone')"
+    ></p>
   </div>
 </template>
 
@@ -131,7 +120,6 @@ export default {
     // Where the upload happened, for analytics: "home", "pwa".
     source: { type: String, default: "home" },
     offerSample: { type: Boolean, default: false },
-    sampleActive: { type: Boolean, default: false },
   },
   emits: ["new_messages", "hide_explanation"],
   setup() {
@@ -149,11 +137,6 @@ export default {
       // A line about something other than a chat: a restored backup.
       notice: "",
     };
-  },
-  computed: {
-    hasChat() {
-      return this.isSuccess || this.sampleActive;
-    },
   },
   mounted() {
     // The page is prerendered, so this input is on screen and clickable
@@ -366,13 +349,6 @@ export default {
     background: #f0fdf4;
     transform: scale(1.01);
   }
-
-  &.has-file {
-    padding: 1.1rem 1.5rem;
-    border-style: solid;
-    border-color: #bbf7d0;
-    background: #f0fdf4;
-  }
 }
 
 .file-handler__drop {
@@ -463,31 +439,6 @@ input[type="file"] {
   &:focus-visible {
     background: #e5e5ea;
     border-color: rgba(29, 29, 31, 0.2);
-  }
-}
-
-.file-handler__loaded {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  text-align: left;
-}
-
-.file-handler__loaded-text {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.file-handler__loaded-hint {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: $wa-ink-muted;
-
-  :deep(strong) {
-    font-weight: 600;
   }
 }
 
