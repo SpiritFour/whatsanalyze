@@ -6,6 +6,38 @@
   pull requests against `dev`, not `main`.
 - `main` is only updated by merging `dev` into it (release merges).
 
+## Guardrails
+
+Four people build this with different agents. These rules keep one agent
+from quietly undoing what another person decided. The reasons and the
+decisions themselves are in docs/decisions.md.
+
+- **Keep what you didn't mean to change.** Before opening a PR, compare what
+  a user could see and use before and after: buttons, sections, links, the
+  sample chat, GA4 events. List anything removed under "Removed or replaced"
+  in the PR. When you touch a feature that has no test, add one.
+- **Numbers before changing the money pages.** `/`, `/subscribe`, the
+  paywall and pricing texts, the PDF dialog and the AI analyzer earn the
+  revenue: `/` alone brings about three quarters of search clicks and almost
+  half of all checkouts. Before changing their order, wording, nudging or
+  prices, pull the current numbers (docs/agent-setup.md), write in the PR
+  what you expect to move, and let the owner review.
+- **Don't remove or rename GA4 events or their parameters.** Reports and the
+  release reviews depend on them. Add new ones instead.
+- **Decisions live in docs/decisions.md.** Don't reverse one in code. Raise
+  it in an issue or the PR. Record new product decisions there with the date
+  and who decided. Price changes need three of the four partners.
+- **Owners review, they don't block.** .github/CODEOWNERS asks the owner of
+  an area for a review. Merge once CI is green and nobody has objected.
+- **Production data is read-only for agents.** GA4, Search Console, Sentry,
+  Stripe live mode and the production Firebase project are for reading.
+  Writes go to Stripe test mode and the dev Firebase project. No refunds,
+  cancellations or price changes by an agent. Never paste customer emails,
+  chat text or payment details into issues, PRs or chats; aggregate numbers
+  only.
+- **Secrets stay out of the repo.** They live in GitHub secrets, Firebase
+  secrets and Bitwarden, never in `.mcp.json`, `.env` files or docs.
+
 ## Validating on iOS
 
 Anything that touches printing, PDF download, the share sheet, file import,

@@ -1,0 +1,45 @@
+# Who gets asked to review what. A heads-up, not a gate: branch protection
+# requires no reviews, so a PR can merge once CI is green and nobody objects.
+# See "Guardrails" in CLAUDE.md. The last matching pattern wins.
+#
+# Adrian-Thiesen: product, pricing, nudging, analytics, payments
+# mowolf:         design, PDF, messenger imports, iOS app (own repo)
+# fellnerse:      architecture, Cloud Functions, CI, Firebase, Sentry
+# PKehnel:        to be agreed
+
+# Architecture and infrastructure
+/functions/                                         @fellnerse
+/firebase.json                                      @fellnerse
+/firestore.rules                                    @fellnerse
+/.github/workflows/                                 @fellnerse
+/nuxt.config.js                                     @fellnerse
+/sentry.client.config.js                            @fellnerse
+
+# Design, PDF and messenger imports
+/assets/                                            @mowolf
+/components/pdf/                                    @mowolf
+/utils/pdf/                                         @mowolf
+/components/tools/ChatPdf*.vue                      @mowolf
+/utils/messengers/                                  @mowolf
+
+# Money, nudging and measurement
+/pages/index.vue                                    @Adrian-Thiesen
+/components/landing/AnalyzerLanding.vue             @Adrian-Thiesen
+/pages/subscribe.vue                                @Adrian-Thiesen
+/components/SubscribeBtn.vue                        @Adrian-Thiesen
+/components/ChatVisualization/PdfDownloadPopup.vue  @Adrian-Thiesen @mowolf
+/utils/pricing.ts                                   @Adrian-Thiesen
+/utils/subscription.ts                              @Adrian-Thiesen
+/stores/subscription.ts                             @Adrian-Thiesen
+/config/wrapped.js                                  @Adrian-Thiesen
+/components/ai/                                     @Adrian-Thiesen
+/utils/ai/                                          @Adrian-Thiesen
+/functions/src/ai/                                  @Adrian-Thiesen @fellnerse
+/functions/src/stripe/                              @Adrian-Thiesen @fellnerse
+/composables/useAnalytics.ts                        @Adrian-Thiesen
+/plugins/google-analytics.client.ts                 @Adrian-Thiesen
+
+# The rules every agent reads: everyone
+/CLAUDE.md                                          @Adrian-Thiesen @fellnerse @mowolf @PKehnel
+/docs/decisions.md                                  @Adrian-Thiesen @fellnerse @mowolf @PKehnel
+/.github/CODEOWNERS                                 @Adrian-Thiesen @fellnerse @mowolf @PKehnel
