@@ -5,7 +5,7 @@ description: "Analisa uma conversa do Facebook Messenger em JSON ou ZIP. Consult
 
 ## Exportar conversas do Messenger em JSON
 
-No **Centro de Contas**, abre **As tuas informações e permissões → Exportar as tuas informações**. Escolhe o perfil do Facebook, **Mensagens**, o intervalo e **JSON**. Abre o ZIP no [analisador](/pt/#dropzone-slot) e escolhe uma conversa. Mantém todos os ficheiros numerados, como `message_1.json` e `message_2.json`.
+No **Centro de Contas**, abre **As tuas informações e permissões → Exportar as tuas informações**. Escolhe o perfil do Facebook, **Mensagens**, o intervalo e **JSON**. Abre o ZIP no [analisador](#dropzone-slot) e escolhe uma conversa. Mantém todos os ficheiros numerados, como `message_1.json` e `message_2.json`.
 
 [Meta](https://www.facebook.com/help/212802592074644)
 

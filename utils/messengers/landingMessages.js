@@ -5,6 +5,7 @@ export const messengerLandingMessages = {
     faqTitle: "FAQs about {messenger} chats",
     guideLink: "Detailed {messenger} export guide",
     wrappedAbout: "What is {messenger} Wrapped?",
+    permalink: "Open the {messenger} analyzer",
     mediaQuestion: "How do I include photos and voice messages?",
     mediaAnswer:
       "Include media when you export. Open the ZIP with the original media folders so the analyzer can find the files.",
@@ -39,6 +40,7 @@ export const messengerLandingMessages = {
     faqTitle: "FAQs zu {messenger}-Chats",
     guideLink: "Ausführliche Exportanleitung für {messenger}",
     wrappedAbout: "Was ist {messenger} Wrapped?",
+    permalink: "{messenger}-Analyzer öffnen",
     mediaQuestion: "Wie füge ich Fotos und Sprachnachrichten hinzu?",
     mediaAnswer:
       "Exportiere den Chat mit Medien. Öffne die ZIP mit den ursprünglichen Medienordnern, damit der Analyzer die Dateien findet.",
@@ -73,6 +75,7 @@ export const messengerLandingMessages = {
     faqTitle: "Preguntas frecuentes sobre los chats de {messenger}",
     guideLink: "Guía detallada para exportar {messenger}",
     wrappedAbout: "¿Qué es {messenger} Wrapped?",
+    permalink: "Abrir el analizador de {messenger}",
     mediaQuestion: "¿Cómo incluyo fotos y notas de voz?",
     mediaAnswer:
       "Incluye los archivos multimedia al exportar. Abre el ZIP con sus carpetas originales para que el analizador encuentre los archivos.",
@@ -107,6 +110,7 @@ export const messengerLandingMessages = {
     faqTitle: "FAQ sur les chats {messenger}",
     guideLink: "Guide détaillé d’export {messenger}",
     wrappedAbout: "Qu’est-ce que {messenger} Wrapped ?",
+    permalink: "Ouvrir l’analyseur {messenger}",
     mediaQuestion: "Comment inclure les photos et les messages vocaux ?",
     mediaAnswer:
       "Incluez les médias dans l’export. Ouvrez le ZIP avec ses dossiers d’origine pour que l’analyseur retrouve les fichiers.",
@@ -141,6 +145,7 @@ export const messengerLandingMessages = {
     faqTitle: "Domande frequenti sulle chat di {messenger}",
     guideLink: "Guida completa all’esportazione di {messenger}",
     wrappedAbout: "Che cos’è {messenger} Wrapped?",
+    permalink: "Apri l’analizzatore di {messenger}",
     mediaQuestion: "Come includo foto e messaggi vocali?",
     mediaAnswer:
       "Includi i file multimediali durante l’esportazione. Apri lo ZIP con le cartelle originali per permettere all’analizzatore di trovare i file.",
@@ -175,6 +180,7 @@ export const messengerLandingMessages = {
     faqTitle: "Perguntas frequentes sobre conversas do {messenger}",
     guideLink: "Guia completo de exportação do {messenger}",
     wrappedAbout: "O que é a Retrospectiva do {messenger}?",
+    permalink: "Abrir o analisador do {messenger}",
     mediaQuestion: "Como incluir fotos e mensagens de voz?",
     mediaAnswer:
       "Inclua os arquivos de mídia ao exportar. Abra o ZIP com as pastas originais para que o analisador encontre os arquivos.",

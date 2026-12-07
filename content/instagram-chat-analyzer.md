@@ -9,7 +9,7 @@ See who sends the most messages, when your Instagram DMs are most active, and wh
 
 1. In Instagram, open **Accounts Center → Your information and permissions → Export your information**. Some accounts show **Download your information**.
 2. Select your **Instagram profile**, choose **Export to device**, and include **Messages**. Set the date range and choose **JSON** as the format.
-3. Open the downloaded ZIP in the [analyzer](/#dropzone-slot) and choose a conversation. Long chats may span `message_1.json`, `message_2.json` and other numbered parts. Open the ZIP to include all parts, or select those JSON files together for text-only analysis.
+3. Open the downloaded ZIP in the [analyzer](#dropzone-slot) and choose a conversation. Long chats may span `message_1.json`, `message_2.json` and other numbered parts. Open the ZIP to include all parts, or select those JSON files together for text-only analysis.
 
 [Instagram Help Center instructions for downloading your information](https://help.instagram.com/181231772500920)
 

@@ -9,7 +9,7 @@ Vê quem escreve mais, quando a conversa é mais ativa e que palavras e emojis a
 
 1. No Instagram, abre **Centro de Contas → As tuas informações e permissões → Exportar as tuas informações**.
 2. Escolhe o teu **perfil do Instagram**, exporta para o dispositivo e inclui **Mensagens**. Seleciona o intervalo de datas e o formato **JSON**.
-3. Abre o ZIP no [analisador](/pt/#dropzone-slot) e escolhe uma conversa. Uma conversa longa pode estar dividida em vários ficheiros como `message_1.json`.
+3. Abre o ZIP no [analisador](#dropzone-slot) e escolhe uma conversa. Uma conversa longa pode estar dividida em vários ficheiros como `message_1.json`.
 
 [Instruções do Centro de Ajuda do Instagram](https://help.instagram.com/181231772500920)
 

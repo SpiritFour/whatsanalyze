@@ -111,6 +111,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
+import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
 import {
   getSupportedMessenger,
@@ -120,7 +121,7 @@ import {
 const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
-const activeMessenger = useState("home-messenger", () => "whatsapp");
+const { activeMessenger, landingMessenger } = useAnalyzerMessenger();
 const { isSubscriptionValid } = storeToRefs(useSubscriptionStore());
 // Read after mount only: the persisted subscription is restored in the
 // browser, and rendering it on the server would mismatch on hydration.
@@ -161,11 +162,9 @@ const PRODUCT_ROOTS = {
  */
 const atProductRoot = computed(
   () =>
+    Boolean(landingMessenger.value) ||
     route.path.replace(/\/$/, "") ===
-    PRODUCT_ROOTS[currentProduct.value]().replace(/\/$/, ""),
-);
-const atHome = computed(
-  () => currentProduct.value === "analyzer" && atProductRoot.value,
+      PRODUCT_ROOTS[currentProduct.value]().replace(/\/$/, ""),
 );
 
 const PRODUCT_ORDER = ["analyzer", "wrapped", "tools"];
@@ -184,7 +183,7 @@ const otherProducts = computed(() => {
     wrapped: {
       to: localePath(
         wrappedLandingLocation(
-          atHome.value ? activeMessenger.value : "whatsapp",
+          landingMessenger.value ? activeMessenger.value : "whatsapp",
         ),
       ),
       label: "Wrapped",
@@ -213,6 +212,9 @@ const supportLinks = computed(() => {
   const messenger = getSupportedMessenger(
     mounted.value ? route.query.messenger : undefined,
   ).id;
+  const { analyzer, guide } = getSupportedMessenger(
+    landingMessenger.value ? activeMessenger.value : "whatsapp",
+  );
 
   return [
     {
@@ -237,9 +239,10 @@ const supportLinks = computed(() => {
     {
       to: onWrapped
         ? localePath(wrappedLandingLocation(messenger, "#guide"))
-        : atHome.value && activeMessenger.value !== "whatsapp"
-          ? localePath(getSupportedMessenger(activeMessenger.value).guide)
-          : localePath("/how-to-export-your-whatsapp-chat"),
+        : localePath({
+            path: guide,
+            hash: guide === analyzer ? "#detailed-guide" : undefined,
+          }),
       label: t("nav.exportGuide"),
     },
   ];

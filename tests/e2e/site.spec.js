@@ -135,6 +135,39 @@ test.describe("the analyzer", () => {
     ).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("opens a shareable messenger analyzer from the landing page", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const badge = (name) =>
+      page.getByRole("group", { name: "Works with" }).getByRole("button", {
+        name,
+        exact: true,
+      });
+    await badge("Signal").click();
+    const directLink = page.getByRole("link", {
+      name: "Open the Signal analyzer",
+    });
+    await expect(directLink).toHaveAttribute("href", "/signal-chat-analyzer/");
+    await directLink.click();
+    await expect(page).toHaveURL(/\/signal-chat-analyzer\/$/);
+    await expect(badge("Signal")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#detailed-guide")).toContainText("main.jsonl");
+    await expect(page.locator("#uploadmytextfile")).toBeAttached();
+
+    await badge("Telegram").click();
+    await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/\/signal-chat-analyzer\/$/);
+    await page
+      .getByRole("link", { name: "Open the Telegram analyzer" })
+      .click();
+    await expect(page).toHaveURL(/\/telegram-chat-analyzer\/$/);
+    await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
+    await page.locator(".site-header__brand").click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    await expect(badge("WhatsApp")).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("analyzes a chat without sending its contents anywhere", async ({
     page,
   }) => {

@@ -5,7 +5,7 @@ description: "Analysiere einen Facebook-Messenger-Chat aus JSON oder ZIP. Sieh d
 
 ## Messenger-Chats als JSON exportieren
 
-Öffne in der **Kontenübersicht** den Bereich **Deine Informationen und Berechtigungen → Deine Informationen exportieren**. Wähle dein Facebook-Profil, **Nachrichten**, den Zeitraum und **JSON**. Öffne die ZIP-Datei im [Chat Analyzer](/de/#dropzone-slot) und wähle eine Unterhaltung. Behalte alle nummerierten Dateien wie `message_1.json` und `message_2.json`.
+Öffne in der **Kontenübersicht** den Bereich **Deine Informationen und Berechtigungen → Deine Informationen exportieren**. Wähle dein Facebook-Profil, **Nachrichten**, den Zeitraum und **JSON**. Öffne die ZIP-Datei im [Chat Analyzer](#dropzone-slot) und wähle eine Unterhaltung. Behalte alle nummerierten Dateien wie `message_1.json` und `message_2.json`.
 
 [Meta](https://www.facebook.com/help/212802592074644)
 

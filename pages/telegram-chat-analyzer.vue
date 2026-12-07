@@ -1,10 +1,10 @@
 <template>
-  <MessengerGuide
-    route="/telegram-chat-analyzer"
+  <MessengerAnalyzerPage
+    messenger="telegram"
     fallback-title="Telegram Chat Analyzer"
   />
 </template>
 
 <script setup>
-import MessengerGuide from "~/components/landing/MessengerGuide.vue";
+import MessengerAnalyzerPage from "~/components/landing/MessengerAnalyzerPage.vue";
 </script>

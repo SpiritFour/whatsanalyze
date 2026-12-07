@@ -72,7 +72,7 @@ async function telegramZip() {
   };
 }
 
-test("the Telegram guide leads to the analyzer and explains JSON exports", async ({
+test("the Telegram landing page analyzes JSON exports directly", async ({
   page,
 }) => {
   await page.goto("/telegram-chat-analyzer/");
@@ -84,7 +84,9 @@ test("the Telegram guide leads to the analyzer and explains JSON exports", async
       name: "How to export a Telegram chat as JSON",
     }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Select Chat File" }).click();
+  await expect(
+    page.getByRole("button", { name: "Telegram", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#uploadmytextfile")).toBeAttached();
   await page.locator("#uploadmytextfile").setInputFiles({
     name: "messages.html",
@@ -107,6 +109,7 @@ test("the Telegram guide leads to the analyzer and explains JSON exports", async
     ),
   });
   await expect(page.locator("#chat")).toContainText("Sunday works for me");
+  await expect(page).toHaveURL(/\/telegram-chat-analyzer\/$/);
 });
 
 test("imports only the selected Telegram chat and restores its PDF preview media", async ({

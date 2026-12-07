@@ -9,7 +9,7 @@ Find out who writes most, when your Messenger chat is most active, and which wor
 
 1. Open **Accounts Center → Your information and permissions → Export your information**. Some accounts show **Download your information**.
 2. Choose your Facebook profile, export to your device, and select **Messages**. Choose the date range you want and set **Format** to **JSON**.
-3. Open the downloaded ZIP in the [analyzer](/#dropzone-slot) and choose a conversation. A single conversation may be split across files such as `message_1.json` and `message_2.json`. Keep the ZIP or select all parts of that conversation to read the entire export.
+3. Open the downloaded ZIP in the [analyzer](#dropzone-slot) and choose a conversation. A single conversation may be split across files such as `message_1.json` and `message_2.json`. Keep the ZIP or select all parts of that conversation to read the entire export.
 
 [Meta’s Facebook export instructions](https://www.facebook.com/help/212802592074644)
 

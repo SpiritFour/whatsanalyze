@@ -11,12 +11,14 @@ const {
 const messengers = [
   {
     key: "facebook-messenger",
+    badge: "Messenger",
     activity: "your_facebook_activity",
     title: "Facebook Messenger Chat Analyzer",
     audioHeading: "Include and transcribe Messenger audio",
   },
   {
     key: "instagram",
+    badge: "Instagram",
     activity: "your_instagram_activity",
     title: "Instagram DM Analyzer",
     audioHeading: "Include and transcribe Instagram voice messages",
@@ -87,8 +89,8 @@ async function messengerZip(activity) {
   };
 }
 
-for (const { key, activity, title, audioHeading } of messengers) {
-  test(`the ${key} guide points HTML users to the JSON export`, async ({
+for (const { key, badge, activity, title, audioHeading } of messengers) {
+  test(`the ${key} analyzer points HTML users to the JSON export`, async ({
     page,
   }) => {
     await page.goto(`/${key}-chat-analyzer/`);
@@ -103,7 +105,9 @@ for (const { key, activity, title, audioHeading } of messengers) {
         name: audioHeading,
       }),
     ).toBeVisible();
-    await page.getByRole("link", { name: "Select Chat File" }).click();
+    await expect(
+      page.getByRole("button", { name: badge, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
     await page.locator("#uploadmytextfile").setInputFiles({
       name: "message_1.html",
       mimeType: "text/html",
@@ -112,6 +116,7 @@ for (const { key, activity, title, audioHeading } of messengers) {
     await expect(
       page.getByText(/select JSON when requesting your export/),
     ).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/${key}-chat-analyzer/$`));
 
     await page.goto("/wrapped/");
     await page.locator("#dropzone-file").setInputFiles({
@@ -144,7 +149,7 @@ for (const { key, activity, title, audioHeading } of messengers) {
     await expect(
       page.getByRole("heading", { name: /your subscription is active/i }),
     ).toBeVisible();
-    await page.goto("/");
+    await page.goto(`/${key}-chat-analyzer/`);
     await page
       .locator("#uploadmytextfile")
       .setInputFiles(await messengerZip(activity));

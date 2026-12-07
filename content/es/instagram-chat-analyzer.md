@@ -9,7 +9,7 @@ Descubre quién escribe más, cuándo es más activo el chat y qué palabras y e
 
 1. En Instagram, abre **Centro de cuentas → Tu información y permisos → Exportar tu información**.
 2. Selecciona tu **perfil de Instagram**, elige exportar al dispositivo e incluye **Mensajes**. Selecciona el periodo y el formato **JSON**.
-3. Abre el ZIP en el [analizador](/es/#dropzone-slot) y elige una conversación. Los chats largos pueden estar repartidos en varios archivos como `message_1.json`.
+3. Abre el ZIP en el [analizador](#dropzone-slot) y elige una conversación. Los chats largos pueden estar repartidos en varios archivos como `message_1.json`.
 
 [Instrucciones de ayuda de Instagram](https://help.instagram.com/181231772500920)
 

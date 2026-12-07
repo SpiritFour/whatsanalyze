@@ -9,7 +9,7 @@ Scopri chi scrive di più, quando la chat è più attiva e quali parole ed emoji
 
 1. In Instagram, apri **Centro gestione account → Le tue informazioni e autorizzazioni → Esporta le tue informazioni**.
 2. Seleziona il tuo **profilo Instagram**, scegli di esportare sul dispositivo e includi **Messaggi**. Scegli l’intervallo di date e il formato **JSON**.
-3. Apri lo ZIP nell’[analizzatore](/it/#dropzone-slot) e scegli una chat. Le chat lunghe possono essere divise in più file come `message_1.json`.
+3. Apri lo ZIP nell’[analizzatore](#dropzone-slot) e scegli una chat. Le chat lunghe possono essere divise in più file come `message_1.json`.
 
 [Istruzioni del Centro assistenza di Instagram](https://help.instagram.com/181231772500920)
 

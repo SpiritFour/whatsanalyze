@@ -9,7 +9,7 @@ O analisador mostra quem escreve mais, quando a conversa está ativa e quais sã
 
 1. Abre a conversa no **Telegram Desktop** e escolhe **⋮ → Exportar histórico da conversa**.
 2. Seleciona **JSON legível por máquina** e inclui fotografias e mensagens de voz se as quiseres usar.
-3. Abre **`result.json`** no [analisador](/pt/#dropzone-slot). Para incluir ficheiros multimédia, comprime toda a pasta de exportação com as subpastas e abre o ZIP.
+3. Abre **`result.json`** no [analisador](#dropzone-slot). Para incluir ficheiros multimédia, comprime toda a pasta de exportação com as subpastas e abre o ZIP.
 
 Para exportar várias conversas, usa **Definições → Avançadas → Exportar dados do Telegram**. Podes escolher uma conversa. Mantém o ficheiro original privado.
 

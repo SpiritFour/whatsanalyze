@@ -9,7 +9,7 @@ L’analyseur montre qui écrit le plus, quand la discussion est active et quels
 
 1. Ouvre la discussion dans **Telegram Desktop**, puis **⋮ → Exporter l’historique de la discussion**.
 2. Choisis **JSON lisible par machine**. Ajoute les photos et messages vocaux si tu souhaites les utiliser dans WhatsAnalyze.
-3. Ouvre **`result.json`** dans [l’analyseur](/fr/#dropzone-slot). Pour inclure les médias, compresse le dossier d’exportation complet avec ses sous-dossiers et ouvre le ZIP.
+3. Ouvre **`result.json`** dans [l’analyseur](#dropzone-slot). Pour inclure les médias, compresse le dossier d’exportation complet avec ses sous-dossiers et ouvre le ZIP.
 
 Tu peux exporter plusieurs discussions via **Paramètres → Avancé → Exporter les données Telegram**. Tu pourras choisir une conversation. Garde le fichier d’origine privé.
 

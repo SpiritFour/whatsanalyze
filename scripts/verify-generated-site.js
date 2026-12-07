@@ -1,6 +1,12 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const {
+  defaultLocale,
+  localeCodes,
+  siteBaseUrl,
+} = require("../config/routes.js");
+const { SUPPORTED_MESSENGERS } = require("../utils/messengers/supported.js");
 
 const distDirectory = path.resolve(__dirname, "..", "dist");
 const expectedFiles = [
@@ -65,6 +71,90 @@ for (const relativePath of expectedFiles) {
   );
 }
 
+const sitemap = fs.readFileSync(
+  path.join(distDirectory, "sitemap.xml"),
+  "utf8",
+);
+const sitemapUrls = Array.from(
+  sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
+  ([, url]) => url,
+);
+const sitemapUrlSet = new Set(sitemapUrls);
+assert.equal(sitemapUrlSet.size, sitemapUrls.length, "Duplicate sitemap URLs");
+
+for (const app of SUPPORTED_MESSENGERS) {
+  const analyzerPath = app.analyzer === "/" ? "/" : `${app.analyzer}/`;
+  const alternatePaths = localeCodes.map((locale) =>
+    locale === defaultLocale ? analyzerPath : `/${locale}${analyzerPath}`,
+  );
+  for (const urlPath of alternatePaths) {
+    const url = new URL(urlPath, siteBaseUrl).href;
+    assert(sitemapUrlSet.has(url), `Missing analyzer in sitemap: ${url}`);
+    const html = fs.readFileSync(
+      path.join(distDirectory, urlPath.slice(1), "index.html"),
+      "utf8",
+    );
+    const links = html.match(/<link\b[^>]*>/g) ?? [];
+    const canonicals = links.filter((link) => link.includes('rel="canonical"'));
+    assert.equal(canonicals.length, 1, `Expected one canonical for ${urlPath}`);
+    assert.equal(
+      new URL(canonicals[0].match(/\bhref="([^"]+)"/)[1]).href,
+      url,
+      `Wrong canonical for ${urlPath}`,
+    );
+    for (const [index, locale] of localeCodes.entries()) {
+      const alternateUrl = new URL(alternatePaths[index], siteBaseUrl).href;
+      assert(
+        links.some(
+          (link) =>
+            link.includes('rel="alternate"') &&
+            link.includes(`hreflang="${locale}"`) &&
+            new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
+        ),
+        `Missing ${locale} alternate for ${urlPath}`,
+      );
+    }
+    const selectedBadges =
+      html.match(
+        /<button\b[^>]*messenger-logos__badge[^>]*aria-pressed="true"[^>]*>.*?<\/button>/gs,
+      ) ?? [];
+    assert.equal(
+      selectedBadges.length,
+      1,
+      `Expected one selected messenger on ${urlPath}`,
+    );
+    assert(
+      selectedBadges[0].includes(`>${app.name}</span>`),
+      `Wrong selected messenger on ${urlPath}`,
+    );
+    assert(
+      html.includes('id="uploadmytextfile"'),
+      `Missing uploader on ${urlPath}`,
+    );
+    assert.match(
+      html,
+      /<meta\b[^>]*name="description"[^>]*content="[^"]+"/,
+      `Missing description on ${urlPath}`,
+    );
+    if (app.id !== "whatsapp") {
+      assert(
+        html.includes('id="detailed-guide"'),
+        `Missing export guide on ${urlPath}`,
+      );
+    } else {
+      for (const otherApp of SUPPORTED_MESSENGERS.filter(
+        ({ id }) => id !== app.id,
+      )) {
+        const prefix = urlPath === "/" ? "" : urlPath.slice(0, -1);
+        assert(
+          html.includes(`href="${prefix}${otherApp.analyzer}/"`),
+          `Missing link to ${otherApp.name} from ${urlPath}`,
+        );
+      }
+    }
+  }
+}
+
 const generatedAssets = fs.readdirSync(path.join(distDirectory, "_nuxt"));
 assert(
   fs.existsSync(path.join(distDirectory, "manifest.webmanifest")) ||
@@ -80,4 +170,6 @@ assert(
   "Missing generated web worker",
 );
 
-console.log(`Verified ${expectedFiles.length} pages and required PWA assets.`);
+console.log(
+  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, and required PWA assets.`,
+);

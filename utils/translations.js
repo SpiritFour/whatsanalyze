@@ -5,7 +5,7 @@ export const messages = {
     seo: {
       homeTitle: "WhatsApp Chat Analyzer with AI – Free Stats – WhatsAnalyze",
       homeDescription:
-        "Free WhatsApp chat statistics, made in your browser: who writes most, when you talk, your words and emojis. Then ask the AI about it or save it as a PDF.",
+        "Analyze WhatsApp, Signal, Telegram, Facebook Messenger and Instagram chats in your browser. See free stats, play voice notes and export chat PDFs.",
       exportGuideTitle:
         "How to Export a WhatsApp Chat on iPhone or Android – Step by Step",
       exportGuideDescription:
@@ -2411,7 +2411,7 @@ export const messages = {
       homeTitle:
         "WhatsApp Chat Analyse mit KI – Statistik gratis – WhatsAnalyze",
       homeDescription:
-        "Kostenlose WhatsApp-Statistik direkt im Browser: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Dann die KI fragen oder als PDF speichern.",
+        "Analysiere Chats aus WhatsApp, Signal, Telegram, Facebook Messenger und Instagram im Browser. Sieh kostenlose Statistiken und speichere Chats als PDF.",
       exportGuideTitle:
         "WhatsApp-Chat exportieren: iPhone, Android, PC, Web & PDF",
       exportGuideDescription:
@@ -4825,7 +4825,7 @@ export const messages = {
     seo: {
       homeTitle: "WhatsAnalyze - El analizador de chats de WhatsApp",
       homeDescription:
-        "El analizador de WhatsApp más popular. Descubre las estadísticas de tus chats y exporta tu conversación en PDF sin subir tus datos.",
+        "Analiza chats de WhatsApp, Signal, Telegram, Facebook Messenger e Instagram en el navegador. Consulta estadísticas gratis y guarda tus chats en PDF.",
       exportGuideTitle: "Exportar chat de WhatsApp: iPhone, Android, Web y PDF",
       exportGuideDescription:
         "Paso a paso: exporta cualquier chat o grupo de WhatsApp en iPhone, Android, WhatsApp Web, Windows o Mac, con o sin archivos. Después, conviértelo en PDF o estadísticas.",
@@ -7198,7 +7198,7 @@ export const messages = {
     seo: {
       homeTitle: "WhatsAnalyze - O analisador de conversas do WhatsApp",
       homeDescription:
-        "O analisador de WhatsApp mais popular. Descobre as estatísticas das tuas conversas e exporta o teu chat em PDF sem carregar os teus dados.",
+        "Analisa conversas do WhatsApp, Signal, Telegram, Facebook Messenger e Instagram no navegador. Vê estatísticas gratuitas e guarda as conversas em PDF.",
       exportGuideTitle:
         "Exportar conversa do WhatsApp: iPhone, Android, Web e PDF",
       exportGuideDescription:
@@ -9576,7 +9576,7 @@ export const messages = {
     seo: {
       homeTitle: "WhatsAnalyze - L'analyseur de conversations WhatsApp",
       homeDescription:
-        "L'analyseur WhatsApp le plus populaire. Découvrez les statistiques de vos conversations et exportez votre chat en PDF sans envoyer vos données.",
+        "Analysez les chats WhatsApp, Signal, Telegram, Facebook Messenger et Instagram dans votre navigateur. Consultez les statistiques et exportez vos chats en PDF.",
       exportGuideTitle:
         "Exporter une discussion WhatsApp : iPhone, Android, Web, PDF",
       exportGuideDescription:
@@ -11972,7 +11972,7 @@ export const messages = {
     seo: {
       homeTitle: "WhatsAnalyze - L'analizzatore di chat WhatsApp",
       homeDescription:
-        "L'analizzatore WhatsApp più popolare. Scopri le statistiche delle tue chat ed esporta la conversazione in PDF senza caricare i tuoi dati.",
+        "Analizza le chat di WhatsApp, Signal, Telegram, Facebook Messenger e Instagram nel browser. Consulta le statistiche gratuite ed esporta le chat in PDF.",
       exportGuideTitle:
         "Esportare una chat WhatsApp: iPhone, Android, Web e PDF",
       exportGuideDescription:

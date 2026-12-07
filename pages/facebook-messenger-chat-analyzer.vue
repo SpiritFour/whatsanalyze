@@ -1,10 +1,10 @@
 <template>
-  <MessengerGuide
-    route="/facebook-messenger-chat-analyzer"
+  <MessengerAnalyzerPage
+    messenger="facebook-messenger"
     fallback-title="Facebook Messenger Chat Analyzer"
   />
 </template>
 
 <script setup>
-import MessengerGuide from "~/components/landing/MessengerGuide.vue";
+import MessengerAnalyzerPage from "~/components/landing/MessengerAnalyzerPage.vue";
 </script>

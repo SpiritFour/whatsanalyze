@@ -9,7 +9,7 @@ L’analizzatore mostra chi scrive di più, quando la chat è più attiva e qual
 
 1. Apri la conversazione in **Telegram Desktop** e scegli **⋮ → Esporta cronologia chat**.
 2. Scegli **JSON leggibile da computer** e includi foto e messaggi vocali se vuoi usarli.
-3. Apri **`result.json`** nell’[analizzatore](/it/#dropzone-slot). Per includere i file multimediali, comprimi tutta la cartella di esportazione con le sottocartelle e apri lo ZIP.
+3. Apri **`result.json`** nell’[analizzatore](#dropzone-slot). Per includere i file multimediali, comprimi tutta la cartella di esportazione con le sottocartelle e apri lo ZIP.
 
 Per esportare più chat, usa **Impostazioni → Avanzate → Esporta dati Telegram**. Potrai scegliere la conversazione. Tieni privato il file originale.
 
