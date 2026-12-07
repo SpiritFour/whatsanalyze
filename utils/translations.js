@@ -1190,6 +1190,7 @@ export const messages = {
       resultsEyebrow: "Your Chat",
       resultsTitle: "Your Analysis",
       sampleResultsTitle: "Sample chat analysis",
+      sampleOwnChat: "Try with your chat",
       previewEyebrow: "What You Get",
       previewTitle: "Charts That Tell the Story of Your Chat",
       previewText:
@@ -3590,6 +3591,7 @@ export const messages = {
       resultsEyebrow: "Dein Chat",
       resultsTitle: "Deine Analyse",
       sampleResultsTitle: "Analyse des Beispiel-Chats",
+      sampleOwnChat: "Mit deinem Chat ausprobieren",
       previewEyebrow: "Das bekommst du",
       previewTitle: "Analysiere deine Chats",
       previewText:
@@ -5967,6 +5969,7 @@ export const messages = {
       resultsEyebrow: "Tu chat",
       resultsTitle: "Tu análisis",
       sampleResultsTitle: "Análisis del chat de ejemplo",
+      sampleOwnChat: "Probar con tu chat",
       previewEyebrow: "Esto es lo que obtienes",
       previewTitle: "Gráficos que cuentan la historia de tu chat",
       previewText:
@@ -8088,6 +8091,7 @@ export const messages = {
       resultsEyebrow: "A sua conversa",
       resultsTitle: "A sua análise",
       sampleResultsTitle: "Análise da conversa de exemplo",
+      sampleOwnChat: "Experimentar com a tua conversa",
       previewEyebrow: "O que você recebe",
       previewTitle: "Gráficos que contam a história da sua conversa",
       previewText:
@@ -10476,6 +10480,7 @@ export const messages = {
       resultsEyebrow: "Votre conversation",
       resultsTitle: "Votre analyse",
       sampleResultsTitle: "Analyse de la conversation d’exemple",
+      sampleOwnChat: "Essayer avec votre conversation",
       previewEyebrow: "Ce que vous obtenez",
       previewTitle: "Des graphiques qui racontent votre conversation",
       previewText:
@@ -12863,6 +12868,7 @@ export const messages = {
       resultsEyebrow: "La tua chat",
       resultsTitle: "La tua analisi",
       sampleResultsTitle: "Analisi della chat di esempio",
+      sampleOwnChat: "Prova con la tua chat",
       previewEyebrow: "Cosa ottieni",
       previewTitle: "Grafici che raccontano la storia della tua chat",
       previewText:

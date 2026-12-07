@@ -3,7 +3,7 @@
     class="file-handler"
     :class="{
       'is-dragging': isDragging,
-      'has-file': isSuccess && !processing && !wrongFile && !isDragging,
+      'has-file': hasChat && !processing && !wrongFile && !isDragging,
     }"
     @dragover.prevent="dragOver"
     @dragleave.prevent="dragLeave"
@@ -45,7 +45,7 @@
       </div>
 
       <!-- Chat parsed: the box shrinks to a confirmation bar -->
-      <div v-else-if="isSuccess && !wrongFile" class="file-handler__loaded">
+      <div v-else-if="hasChat && !wrongFile" class="file-handler__loaded">
         <v-icon color="#21a68d">mdi-check-decagram</v-icon>
         <span class="file-handler__loaded-text">
           <span v-html="$t('fileDone')"></span>
@@ -71,10 +71,7 @@
     </label>
     <div
       v-if="
-        !processing &&
-        !sampleRequest &&
-        !isDragging &&
-        (!isSuccess || wrongFile)
+        !processing && !sampleRequest && !isDragging && (!hasChat || wrongFile)
       "
       class="file-handler__actions"
     >
@@ -134,6 +131,7 @@ export default {
     // Where the upload happened, for analytics: "home", "pwa".
     source: { type: String, default: "home" },
     offerSample: { type: Boolean, default: false },
+    sampleActive: { type: Boolean, default: false },
   },
   emits: ["new_messages", "hide_explanation"],
   setup() {
@@ -151,6 +149,11 @@ export default {
       // A line about something other than a chat: a restored backup.
       notice: "",
     };
+  },
+  computed: {
+    hasChat() {
+      return this.isSuccess || this.sampleActive;
+    },
   },
   mounted() {
     // The page is prerendered, so this input is on screen and clickable
@@ -273,7 +276,7 @@ export default {
       this.$emit("new_messages", chatObject);
       this.$emit("hide_explanation", true);
       this.processing = false;
-      this.isSuccess = true;
+      this.isSuccess = !chatObject.sample;
       if (chatObject.sample) return;
       analyticsChat.parsedSuccess(
         chatObject.messages?.length || 0,

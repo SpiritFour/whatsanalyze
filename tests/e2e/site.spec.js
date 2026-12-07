@@ -56,6 +56,11 @@ test.describe("the analyzer", () => {
       page.getByRole("button", { name: "Saved on this device" }),
     ).toHaveCount(0);
 
+    await page.getByRole("button", { name: "Try with your chat" }).click();
+    await expect(sample).toBeVisible();
+    await sample.click();
+    await expectAnalysis(page);
+
     await page.reload();
     await expect(page.getByText("Sample chat analysis")).toBeVisible();
     await page.locator("#ask-ai").getByRole("link").first().click();
@@ -63,6 +68,41 @@ test.describe("the analyzer", () => {
     await expect(
       page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
     ).toBeVisible();
+  });
+
+  test("clears the sample and returns to the upload card", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot");
+    const trySample = card.getByRole("button", {
+      name: "Try With Sample Chat",
+    });
+    await trySample.click();
+    await expectAnalysis(page);
+
+    // The AI demo hands the sample back in memory when returning to the analyzer.
+    await page.locator("#ask-ai").getByRole("link").first().click();
+    await expect(
+      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+    ).toBeVisible();
+    await page.locator(".site-header__brand").click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    await expectAnalysis(page);
+
+    const tryOwnChat = page.getByRole("button", { name: "Try with your chat" });
+    await expect(tryOwnChat).toBeVisible();
+    await tryOwnChat.click();
+    await expect(card).toBeFocused();
+    await expect(
+      card.getByRole("button", { name: "Select Chat File" }),
+    ).toBeVisible();
+    await expect(trySample).toBeVisible();
+    await expect(page.locator("#results")).toHaveCount(0);
+
+    await page.reload();
+    await expect(trySample).toBeVisible();
+    await expect(page.locator("#results")).toHaveCount(0);
+    await analyzeChat(page);
+    await expect(tryOwnChat).toHaveCount(0);
   });
 
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
@@ -89,11 +129,21 @@ test.describe("the analyzer", () => {
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
 
-    for (const [app, instructions, color] of [
-      ["Signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
-      ["Telegram", /Machine-readable JSON/, "rgb(83, 182, 230)"],
-      ["Messenger", /separate secure-storage download/, "rgb(77, 154, 255)"],
-      ["Instagram", /Select your Instagram profile/, "rgb(247, 119, 165)"],
+    for (const [app, id, instructions, color] of [
+      ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
+      ["Telegram", "telegram", /Machine-readable JSON/, "rgb(83, 182, 230)"],
+      [
+        "Messenger",
+        "facebook-messenger",
+        /separate secure-storage download/,
+        "rgb(77, 154, 255)",
+      ],
+      [
+        "Instagram",
+        "instagram",
+        /Select your Instagram profile/,
+        "rgb(247, 119, 165)",
+      ],
     ]) {
       const button = apps.getByRole("button", { name: app, exact: true });
       if (hasTouch) await button.tap();
@@ -118,11 +168,15 @@ test.describe("the analyzer", () => {
       await expect(page.getByTestId("home-wrapped")).toContainText(
         `${app} Wrapped`,
       );
-      await expect(page).toHaveURL(/\/$/);
+      await expect(page).toHaveURL(new RegExp(`/\\?messenger=${id}$`));
+      await expect(
+        page.getByRole("link", { name: /^Open the .+ analyzer$/ }),
+      ).toHaveCount(0);
     }
 
     if (hasTouch) await whatsapp.tap();
     else await whatsapp.click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
     await expect(
       page
         .locator("#export-guide")
@@ -171,34 +225,36 @@ test.describe("the analyzer", () => {
     ).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("opens a shareable messenger analyzer from the landing page", async ({
+  test("updates the messenger URL without replacing the upload form", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/signal-chat-analyzer/?ref=example");
     const badge = (name) =>
       page.getByRole("group", { name: "Works with" }).getByRole("button", {
         name,
         exact: true,
       });
-    await badge("Signal").click();
-    const directLink = page.getByRole("link", {
-      name: "Open the Signal analyzer",
-    });
-    await expect(directLink).toHaveAttribute("href", "/signal-chat-analyzer/");
-    await directLink.click();
-    await expect(page).toHaveURL(/\/signal-chat-analyzer\/$/);
     await expect(badge("Signal")).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#detailed-guide")).toContainText("main.jsonl");
-    await expect(page.locator("#uploadmytextfile")).toBeAttached();
+    const input = page.locator("#uploadmytextfile");
+    await input.evaluate((element) =>
+      element.setAttribute("data-same-input", ""),
+    );
 
     await badge("Telegram").click();
+    await expect(page).toHaveURL(
+      /\/signal-chat-analyzer\/\?ref=example&messenger=telegram$/,
+    );
     await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
-    await expect(page).toHaveURL(/\/signal-chat-analyzer\/$/);
-    await page
-      .getByRole("link", { name: "Open the Telegram analyzer" })
-      .click();
-    await expect(page).toHaveURL(/\/telegram-chat-analyzer\/$/);
+    await expect(input).toHaveAttribute("data-same-input", "");
+    await expect(page.locator("#dropzone-slot")).toContainText(
+      "Drop your Telegram chat export here",
+    );
+
+    await page.reload();
     await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
+    await badge("Signal").click();
+    await expect(page).toHaveURL(/\/signal-chat-analyzer\/\?ref=example$/);
     await page.locator(".site-header__brand").click();
     await expect(page).toHaveURL(new URL("/", page.url()).href);
     await expect(badge("WhatsApp")).toHaveAttribute("aria-pressed", "true");

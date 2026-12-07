@@ -44,18 +44,8 @@
       </template>
       <template #after-title>
         <MessengerLogos v-model="activeMessenger" />
-        <NuxtLink
-          v-if="!showArticle && selectedMessenger.id !== 'whatsapp'"
-          :to="localePath(selectedMessenger.analyzer)"
-          class="home-analyzer-link"
-        >
-          <MessengerLabel
-            label="messengerLanding.permalink"
-            :name="selectedMessenger.name"
-          />
-        </NuxtLink>
       </template>
-      <div id="dropzone-slot" class="home-upload">
+      <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
         <p class="home-upload__specs">
           <span class="home-upload__dot"></span>
           <span class="mono-label">{{ $t("toolDropzone.localEngine") }}</span>
@@ -71,6 +61,7 @@
 
         <FileHandler
           :offer-sample="!isShowingChats"
+          :sample-active="isSample"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
         >
@@ -124,6 +115,7 @@
         :sample="isSample"
         :is-valid-subscription="isSubscriptionValid"
         @rendered="preparing = false"
+        @clear-sample="clearSample"
       />
     </LandingSection>
 
@@ -274,7 +266,7 @@
 </template>
 
 <script>
-import { markRaw, onBeforeUnmount, toRaw } from "vue";
+import { markRaw, toRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import MessengerLogos from "~/components/landing/MessengerLogos.vue";
@@ -302,7 +294,7 @@ import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
-import { parseChatFile } from "~/composables/useChatTool";
+import { parseChatFile, useSharedChat } from "~/composables/useChatTool";
 import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
@@ -325,9 +317,7 @@ export default {
     const { baseUrl } = useRuntimeConfig().public;
 
     const localePath = useLocalePath();
-    const { activeMessenger, landingMessenger, resetSelection } =
-      useAnalyzerMessenger();
-    onBeforeUnmount(resetSelection);
+    const { activeMessenger, landingMessenger } = useAnalyzerMessenger();
     const selectedMessenger = computed(() =>
       getSupportedMessenger(activeMessenger.value),
     );
@@ -394,6 +384,7 @@ export default {
       wrappedLink,
       trackWrappedPromo: () => analyticsTools.ctaClick("home", "wrapped"),
       library: useLibrary(),
+      sharedChat: useSharedChat(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
         .isSubscriptionValid,
     };
@@ -478,19 +469,15 @@ export default {
     // The chat this visitor already has open: handed over in memory by a
     // tool, then the tab's saved chat, then the copy kept for the tab (a chat
     // that isn't saved, e.g. where the browser refuses storage).
-    const sharedChat = useSharedChat();
-    if (
-      sharedChat.value &&
-      sharedChat.value.messages &&
-      sharedChat.value.messages.length > 0
-    ) {
+    const sharedChat = this.sharedChat;
+    if (sharedChat?.messages?.length) {
       await this.showChat({
-        messages: sharedChat.value.messages,
-        attachments: sharedChat.value.attachments || [],
-        sample: sharedChat.value.sample,
-        sourceName: sharedChat.value.sourceName,
+        messages: sharedChat.messages,
+        attachments: sharedChat.attachments || [],
+        sample: sharedChat.sample,
+        sourceName: sharedChat.sourceName,
       });
-      void this.library.adopt(sharedChat.value.messages);
+      if (!sharedChat.sample) void this.library.adopt(sharedChat.messages);
       this.$nextTick(() => {
         window.scrollTo({ top: 0, behavior: "instant" });
       });
@@ -507,7 +494,8 @@ export default {
               sourceName: savedSession.sourceName,
             }),
           );
-          void this.library.adopt(savedSession.messages);
+          if (!savedSession.sample)
+            void this.library.adopt(savedSession.messages);
         } catch (err) {
           // A chat we cannot rebuild must not take the whole page down with
           // it — drop it and show the upload form instead.
@@ -528,6 +516,23 @@ export default {
   },
   methods: {
     Chat,
+    async clearSample() {
+      if (!this.isSample) return;
+
+      if (this.sharedChat?.sample) this.sharedChat = null;
+      clearChatSession();
+      this.isShowingChats = false;
+      this.isSample = false;
+      this.preparing = false;
+      this.chat = undefined;
+      this.messages = undefined;
+      this.attachments = undefined;
+      this.source = undefined;
+
+      await this.$nextTick();
+      this.$refs.upload?.focus({ preventScroll: true });
+      scrollToSettled("#dropzone-slot", { offset: 80 });
+    },
     /**
      * A chat restored after a full page load (a reload, the way back from
      * Stripe) has its messages but not its photos and voice messages. The
@@ -813,14 +818,5 @@ export default {
       text-decoration: underline;
     }
   }
-}
-
-.home-analyzer-link {
-  --messenger-text: var(--messenger-brand);
-  display: inline-block;
-  margin-top: 0.3rem;
-  color: $wa-ink-invert-muted;
-  font-size: 0.75rem;
-  text-underline-offset: 0.2em;
 }
 </style>

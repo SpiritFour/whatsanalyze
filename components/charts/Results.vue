@@ -19,6 +19,14 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3" data-html2canvas-ignore>
+          <button
+            v-if="sample"
+            type="button"
+            class="sample-own-chat"
+            @click="$emit('clear-sample')"
+          >
+            {{ $t("homeLanding.sampleOwnChat") }}
+          </button>
           <DownloadPopup :chat="chat" is-simple remove-height-in-html2-canvas />
         </div>
       </div>
@@ -215,7 +223,7 @@ export default {
    * "rendered": the charts for this chat are on screen. A long chat takes
    * seconds to lay out, and the page shows a placeholder until this.
    */
-  emits: ["rendered"],
+  emits: ["rendered", "clear-sample"],
   watch: {
     chat() {
       this.announceRendered();
@@ -234,6 +242,21 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.sample-own-chat {
+  padding: 0.65rem 1rem;
+  border: 1px solid $wa-accent-dark;
+  border-radius: $wa-radius-pill;
+  color: $wa-accent-dark;
+  font-weight: 600;
+
+  &:hover,
+  &:focus-visible {
+    background: $wa-accent-soft;
+  }
+}
+</style>
 
 <style>
 /* Tailwind is not loaded globally (see nuxt.config): the parts of the

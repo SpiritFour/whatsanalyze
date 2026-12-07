@@ -2,11 +2,13 @@ import { SUPPORTED_MESSENGERS } from "~/utils/messengers/supported";
 
 export function useAnalyzerMessenger() {
   const route = useRoute();
+  const router = useRouter();
   const localePath = useLocalePath();
-  const selection = useState<{ path: string; id: string } | null>(
-    "analyzer-messenger-selection",
-    () => null,
-  );
+  // Prerendering has no access to the visitor's query string.
+  const mounted = ref(false);
+  onMounted(() => {
+    mounted.value = true;
+  });
   const landingMessenger = computed(() =>
     SUPPORTED_MESSENGERS.find(
       (app) =>
@@ -15,19 +17,23 @@ export function useAnalyzerMessenger() {
     ),
   );
   const activeMessenger = computed({
-    get: () =>
-      (selection.value?.path === route.path ? selection.value.id : undefined) ??
-      landingMessenger.value?.id ??
-      "whatsapp",
+    get: () => {
+      const selected = mounted.value
+        ? SUPPORTED_MESSENGERS.find((app) => app.id === route.query.messenger)
+        : undefined;
+      return selected?.id ?? landingMessenger.value?.id ?? "whatsapp";
+    },
     set: (id) => {
-      selection.value = { path: route.path, id };
+      void router.replace({
+        path: route.path,
+        query: {
+          ...route.query,
+          messenger: id === landingMessenger.value?.id ? undefined : id,
+        },
+        hash: route.hash,
+      });
     },
   });
 
-  const landingPath = route.path;
-  function resetSelection() {
-    if (selection.value?.path === landingPath) selection.value = null;
-  }
-
-  return { activeMessenger, landingMessenger, resetSelection };
+  return { activeMessenger, landingMessenger };
 }
