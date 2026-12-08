@@ -27,6 +27,6 @@ description: "在瀏覽器中分析 Facebook Messenger 的 JSON 或 ZIP 匯出�
 
 請上傳包含媒體資料夾的原始 ZIP。如果你重新壓縮了已解壓的匯出檔，請保留檔名和資料夾路徑。單獨的 JSON 檔只包含附件參照和文字。語音播放器需要音訊檔，而 Messenger 有時會把語音儲存為僅含音訊的 `.mp4` 檔。
 
-在分析工具中可以播放支援的錄音。在 [聊天 PDF 工具](/zh-hant/tools/whatsapp-to-pdf/) 中，使用 Pro 方案的 **語音訊息轉文字** 功能。第一次執行時會下載約 77 MB 的語音辨識模型，並在你的瀏覽器中處理音訊。完成的逐字稿會顯示在 HTML 預覽和下載的 PDF 中，位於each語音訊息下方。你也可以在 [Wrapped](/zh-hant/wrapped/?messenger=facebook-messenger) 中回顧這個對話。
+在分析工具中可以播放支援的錄音。在 [聊天 PDF 工具](/zh-hant/tools/whatsapp-to-pdf/) 中，使用 Pro 方案的 **語音訊息轉文字** 功能。第一次執行時會下載約 77 MB 的語音辨識模型，並在你的瀏覽器中處理音訊。完成的逐字稿會顯示在 HTML 預覽和下載的 PDF 中，位於每則語音訊息下方。你也可以在 [Wrapped](/zh-hant/wrapped/?messenger=facebook-messenger) 中回顧這個對話。
 
 [語音轉錄指南](/zh-hant/tools/voice-message-transcription/)
