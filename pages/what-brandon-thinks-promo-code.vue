@@ -52,7 +52,11 @@
       :text="t('brandonPromo.optionsText')"
     >
       <LandingCards :items="options" />
-      <p class="source">{{ t("brandonPromo.source") }}</p>
+      <CompetitorSources
+        :lead="sourceLead"
+        :site="BRANDON_SITE"
+        :pages="['faq', 'referrals']"
+      />
     </LandingSection>
 
     <LandingSection theme="white" :title="t('brandonPromo.uploadTitle')">
@@ -103,15 +107,17 @@ import {
 } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
+import CompetitorSources from "~/components/landing/CompetitorSources.vue";
+import { BRANDON_CHECKED, BRANDON_SITE } from "~/config/competitors";
 import { scrollToDropzone } from "~/composables/useToolPage";
 
 // Each click on this page is told apart from the alternative page's.
 const TOOL = "brandon_promo";
 
 export default {
-  components: { ToolDropzone },
+  components: { ToolDropzone, CompetitorSources },
   setup() {
-    const { t, locale } = useI18n();
+    const { t, locale, localeProperties } = useI18n();
     const localePath = useLocalePath();
 
     // Every amount comes from utils/pricing.ts, so the voucher can never
@@ -174,6 +180,16 @@ export default {
 
     useToolSchema({ faqItems: faq });
 
+    // The same dated source line as the alternative page.
+    const sourceLead = computed(() =>
+      t("brandonAlt.sourceLead", {
+        date: new Intl.DateTimeFormat(localeProperties.value.language, {
+          dateStyle: "long",
+          timeZone: "UTC",
+        }).format(new Date(`${BRANDON_CHECKED}T00:00:00Z`)),
+      }),
+    );
+
     const acted = ref(false);
     const chatReady = ref(false);
 
@@ -189,6 +205,8 @@ export default {
       altPath,
       options,
       faq,
+      sourceLead,
+      BRANDON_SITE,
       acted,
       chatReady,
       trackSubscribe: () => analyticsTools.ctaClick(TOOL, "subscribe"),
@@ -347,12 +365,6 @@ $deal-cut: 14px;
 .upload__next {
   margin-top: 1.5rem;
   text-align: center;
-}
-
-.source {
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
-  opacity: 0.7;
 }
 
 .compare-link {

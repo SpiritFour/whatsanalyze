@@ -655,13 +655,11 @@ export const messages = {
       option4Title: "What Brandon Thinks' referral program",
       option4Text:
         "According to its FAQ, you get a free report for each friend who unlocks theirs.",
-      source:
-        "What Brandon Thinks details are taken from its public websites as of December 2026 and may have changed since.",
       uploadTitle: "Start with the free analysis",
       faqTitle: "Promo code questions",
       faq1Q: "Is there a What Brandon Thinks promo code?",
       faq1A:
-        "We didn't find a public code that works. Its own pricing page doesn't promise a discount, and the codes listed on coupon sites aren't verified. The ways to pay less that we could confirm are its free preview and its referral program, or a free alternative like WhatsAnalyze.",
+        "We didn't find a public code that works. We found none on its own site, and the codes listed on coupon sites aren't verified. The ways to pay less that we could confirm are its free preview and its referral program, or a free alternative like WhatsAnalyze.",
       faq2Q: "Do I need a code for the WhatsAnalyze discount?",
       faq2A:
         "No. Pro's first month is {intro} instead of {price}, and checkout applies it automatically. There's nothing to copy or enter.",
@@ -3198,13 +3196,11 @@ export const messages = {
       option4Title: "Das Empfehlungsprogramm von What Brandon Thinks",
       option4Text:
         "Laut der FAQ bekommst du für jede Person, die ihren Bericht freischaltet, einen kostenlosen Bericht.",
-      source:
-        "Angaben zu What Brandon Thinks stammen von dessen öffentlichen Websites, Stand Dezember 2026, und können sich geändert haben.",
       uploadTitle: "Starte mit der kostenlosen Analyse",
       faqTitle: "Fragen zum Gutscheincode",
       faq1Q: "Gibt es einen Gutscheincode für What Brandon Thinks?",
       faq1A:
-        "Wir haben keinen öffentlichen Code gefunden, der funktioniert. Die eigene Preisseite verspricht keinen Rabatt, und die Codes auf Gutscheinseiten sind nicht geprüft. Bestätigen konnten wir die kostenlose Vorschau und das Empfehlungsprogramm, oder eine kostenlose Alternative wie WhatsAnalyze.",
+        "Wir haben keinen öffentlichen Code gefunden, der funktioniert. Auf der eigenen Website haben wir keinen gefunden, und die Codes auf Gutscheinseiten sind nicht geprüft. Bestätigen konnten wir die kostenlose Vorschau und das Empfehlungsprogramm, oder eine kostenlose Alternative wie WhatsAnalyze.",
       faq2Q: "Brauche ich einen Code für den WhatsAnalyze-Rabatt?",
       faq2A:
         "Nein. Der erste Monat Pro kostet {intro} statt {price}, und der Rabatt wird beim Bezahlen automatisch abgezogen. Du musst nichts kopieren oder eingeben.",
@@ -5722,13 +5718,11 @@ export const messages = {
       option4Title: "El programa de referidos de What Brandon Thinks",
       option4Text:
         "Según sus preguntas frecuentes, recibes un informe gratis por cada amigo que desbloquee el suyo.",
-      source:
-        "Los datos de What Brandon Thinks proceden de sus webs públicas a diciembre de 2026 y pueden haber cambiado.",
       uploadTitle: "Empieza con el análisis gratuito",
       faqTitle: "Preguntas sobre códigos promocionales",
       faq1Q: "¿Hay un código promocional de What Brandon Thinks?",
       faq1A:
-        "No encontramos ningún código público que funcione. Su propia página de precios no promete descuentos, y los códigos de las webs de cupones no están verificados. Lo que sí pudimos confirmar es su vista previa gratuita y su programa de referidos, o una alternativa gratuita como WhatsAnalyze.",
+        "No encontramos ningún código público que funcione. En su propia web no encontramos ninguno, y los códigos de las webs de cupones no están verificados. Lo que sí pudimos confirmar es su vista previa gratuita y su programa de referidos, o una alternativa gratuita como WhatsAnalyze.",
       faq2Q: "¿Necesito un código para el descuento de WhatsAnalyze?",
       faq2A:
         "No. El primer mes de Pro cuesta {intro} en lugar de {price}, y se aplica automáticamente al pagar. No tienes que copiar ni introducir nada.",
