@@ -40,6 +40,6 @@ partners (GbR agreement, 2026-12-07).
 
 | Date | Decision | Who |
 | --- | --- | --- |
-| 2026-12-07 | Owners per area (see `.github/CODEOWNERS`) get asked to review; their review is a heads-up, not a gate. | Proposed by Adrian |
+| 2026-12-08 | No code owners. Any partner may change any part and merge it, as long as the PR states the reasoning and the numbers. | Adrian |
 | 2026-12-02 | Ideas and bugs go into GitHub issues, so they are in one place. | Moritz |
 | 2026-12-02 | No standing meetings. | Moritz |

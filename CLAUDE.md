@@ -20,15 +20,16 @@ decisions themselves are in docs/decisions.md.
   paywall and pricing texts, the PDF dialog and the AI analyzer earn the
   revenue: `/` alone brings about three quarters of search clicks and almost
   half of all checkouts. Before changing their order, wording, nudging or
-  prices, pull the current numbers (docs/agent-setup.md), write in the PR
-  what you expect to move, and let the owner review.
+  prices, pull the current numbers (docs/agent-setup.md) and write in the PR
+  what you expect to move and why.
 - **Don't remove or rename GA4 events or their parameters.** Reports and the
   release reviews depend on them. Add new ones instead.
 - **Decisions live in docs/decisions.md.** Don't reverse one in code. Raise
   it in an issue or the PR. Record new product decisions there with the date
   and who decided. Price changes need three of the four partners.
-- **Owners review, they don't block.** .github/CODEOWNERS asks the owner of
-  an area for a review. Merge once CI is green and nobody has objected.
+- **Anyone can decide, if the PR carries the case.** There are no code
+  owners: each of the four may change any part and merge it, once the PR
+  states the reasoning, the numbers where they matter, and what it removes.
 - **Production data is read-only for agents.** GA4, Search Console, Sentry,
   Stripe live mode and the production Firebase project are for reading.
   Writes go to Stripe test mode and the dev Firebase project. No refunds,
