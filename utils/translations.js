@@ -1583,8 +1583,6 @@ export const messages = {
         "Free preview: a few cloud replies a day. Pro gives you more.",
       coachNoteFreeLeft:
         "{n} free cloud replies left today. Pro gives you more.",
-      coachPickMe:
-        "Pick which one is you at the top, so the reply is written from your side.",
       sampleButton: "Show the AI reading",
       sampleNote:
         "Sample chat: its AI readings were made in advance, so this is free and your free preview stays for your own chat.",
@@ -1611,6 +1609,13 @@ export const messages = {
         "This sounds serious. You don't have to handle it alone.",
       coachSupportText:
         "If you or someone else is in danger, call your local emergency number now. For free, confidential support from a trained person, find a helpline in your country at findahelpline.com.",
+      coachWhoAmI: "Which one is you?",
+      coachPartOf: "I'm part of this chat",
+      coachGateHint:
+        "This is for chats you took part in yourself. Knowing which one is you lets the AI answer from your side.",
+      coachSupportTitle_minor: "This needs a trusted adult, not an AI.",
+      coachSupportText_minor:
+        "If someone under 18 gets romantic or sexual messages from an adult, or is asked to keep it secret, send photos or meet up, it is never their fault. Keep the messages, tell an adult you trust, and find a child helpline in your country at findahelpline.com. If anyone is in danger right now, call your local emergency number.",
       fullAnalyzer: "See all statistics and charts →",
       howEyebrow: "How it works",
       howTitle: "AI insights without handing over your chat",
@@ -4056,8 +4061,6 @@ export const messages = {
         "Kostenlose Vorschau: ein paar Cloud-Antworten pro Tag. Mit Pro bekommst du mehr.",
       coachNoteFreeLeft:
         "Heute noch {n} kostenlose Cloud-Antworten. Mit Pro bekommst du mehr.",
-      coachPickMe:
-        "Wähle oben aus, wer du bist, damit die Antwort aus deiner Sicht geschrieben wird.",
       sampleButton: "KI-Auswertung zeigen",
       sampleNote:
         "Beispiel-Chat: Seine KI-Auswertungen wurden vorab erstellt. Das ist kostenlos, und deine kostenlose Vorschau bleibt für deinen eigenen Chat.",
@@ -4083,6 +4086,14 @@ export const messages = {
       coachSupportTitle: "Das klingt ernst. Damit musst du nicht allein sein.",
       coachSupportText:
         "Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112). Kostenlose, vertrauliche Hilfe bekommst du z. B. bei der Telefonseelsorge (0800 111 0 111) oder über findahelpline.com für dein Land.",
+      coachWhoAmI: "Wer davon bist du?",
+      coachPartOf: "Ich bin Teil dieses Chats",
+      coachGateHint:
+        "Das ist für Chats, in denen du selbst schreibst. Wenn die KI weiß, wer du bist, antwortet sie aus deiner Sicht.",
+      coachSupportTitle_minor:
+        "Hier braucht es eine erwachsene Vertrauensperson, keine KI.",
+      coachSupportText_minor:
+        "Wenn jemand unter 18 von einer erwachsenen Person romantische oder sexuelle Nachrichten bekommt oder um Geheimhaltung, Fotos oder ein Treffen gebeten wird, ist das nie seine oder ihre Schuld. Heb die Nachrichten auf, sprich mit einer erwachsenen Person, der du vertraust, und ruf die Nummer gegen Kummer an (116 111, kostenlos und anonym). Ist gerade jemand in Gefahr, ruf die 110.",
       fullAnalyzer: "Alle Statistiken und Diagramme ansehen →",
       howEyebrow: "So funktioniert's",
       howTitle: "KI-Einblicke, ohne deinen Chat herzugeben",
@@ -6511,8 +6522,6 @@ export const messages = {
         "Vista previa gratis: unas pocas respuestas en la nube al día. Con Pro tienes más.",
       coachNoteFreeLeft:
         "Hoy te quedan {n} respuestas gratis en la nube. Con Pro tienes más.",
-      coachPickMe:
-        "Elige arriba quién eres, para que la respuesta se escriba desde tu lado.",
       sampleButton: "Ver el análisis de la IA",
       sampleNote:
         "Chat de ejemplo: sus análisis de IA se hicieron de antemano, así que es gratis y tu vista previa gratuita queda para tu propio chat.",
@@ -6538,6 +6547,14 @@ export const messages = {
       coachSupportTitle: "Esto suena serio. No tienes que afrontarlo solo/a.",
       coachSupportText:
         "Si tú u otra persona estáis en peligro, llama ahora al número de emergencias local (112 en Europa). Para apoyo gratuito y confidencial, busca una línea de ayuda de tu país en findahelpline.com (en España: 024).",
+      coachWhoAmI: "¿Quién eres tú en este chat?",
+      coachPartOf: "Formo parte de este chat",
+      coachGateHint:
+        "Esto es para chats en los que participas tú. Si la IA sabe quién eres, responde desde tu lado.",
+      coachSupportTitle_minor:
+        "Esto necesita a un adulto de confianza, no a una IA.",
+      coachSupportText_minor:
+        "Si alguien menor de 18 recibe mensajes románticos o sexuales de un adulto, o le piden que guarde el secreto, que envíe fotos o que quede en persona, nunca es su culpa. Guarda los mensajes, cuéntaselo a un adulto de confianza y llama a la Fundación ANAR (900 20 20 10, gratis y confidencial) o busca una línea de ayuda de tu país en findahelpline.com. Si alguien está en peligro ahora, llama al 112.",
       fullAnalyzer: "Ver todas las estadísticas y gráficos →",
       howEyebrow: "Cómo funciona",
       howTitle: "Análisis con IA sin entregar tu chat",
@@ -8645,8 +8662,6 @@ export const messages = {
         "Pré-visualização grátis: algumas respostas na nuvem por dia. Com o Pro, você recebe mais.",
       coachNoteFreeLeft:
         "Hoje restam {n} respostas grátis na nuvem. Com o Pro, você recebe mais.",
-      coachPickMe:
-        "Escolha lá em cima quem é você, para que a resposta seja escrita do seu lado.",
       sampleButton: "Ver a análise da IA",
       sampleNote:
         "Conversa de exemplo: as análises da IA foram feitas antecipadamente, por isso é grátis e a sua pré-visualização grátis fica para a sua própria conversa.",
@@ -8673,6 +8688,14 @@ export const messages = {
         "Isso parece sério. Você não precisa lidar com isso sozinho(a).",
       coachSupportText:
         "Se você ou outra pessoa estiver em perigo, ligue agora para o número de emergência local. Para apoio gratuito e confidencial, encontre uma linha de ajuda no seu país em findahelpline.com (no Brasil, CVV: 188).",
+      coachWhoAmI: "Qual deles é você?",
+      coachPartOf: "Eu faço parte desta conversa",
+      coachGateHint:
+        "Isto é para conversas das quais você participa. Sabendo quem você é, a IA responde do seu lado.",
+      coachSupportTitle_minor:
+        "Isso precisa de um adulto de confiança, não de uma IA.",
+      coachSupportText_minor:
+        "Se alguém com menos de 18 anos recebe mensagens românticas ou sexuais de um adulto, ou se pedem que guarde segredo, envie fotos ou marque um encontro, a culpa nunca é dessa pessoa. Guarde as mensagens, conte a um adulto de confiança e ligue para o Disque 100 (gratuito e anônimo) ou encontre uma linha de ajuda no seu país em findahelpline.com. Se alguém estiver em perigo agora, ligue 190.",
       fullAnalyzer: "Ver todas as estatísticas e gráficos →",
       howEyebrow: "Como funciona",
       howTitle: "Análise com IA sem entregar a sua conversa",
@@ -11114,8 +11137,6 @@ export const messages = {
         "Aperçu gratuit : quelques réponses cloud par jour. Avec Pro, tu en as plus.",
       coachNoteFreeLeft:
         "Encore {n} réponses cloud gratuites aujourd’hui. Avec Pro, tu en as plus.",
-      coachPickMe:
-        "Choisis en haut qui tu es, pour que la réponse soit écrite de ton point de vue.",
       sampleButton: "Voir l'analyse de l'IA",
       sampleNote:
         "Conversation d'exemple : ses analyses IA ont été faites à l'avance, c'est donc gratuit et votre aperçu gratuit reste pour votre propre conversation.",
@@ -11141,6 +11162,14 @@ export const messages = {
       coachSupportTitle: "Cela semble sérieux. Tu n'as pas à gérer ça seul·e.",
       coachSupportText:
         "Si toi ou quelqu'un d'autre êtes en danger, appelle tout de suite le numéro d'urgence local (112). Pour un soutien gratuit et confidentiel, trouve une ligne d'écoute dans ton pays sur findahelpline.com (en France : 3114).",
+      coachWhoAmI: "Qui es-tu dans ce chat ?",
+      coachPartOf: "Je fais partie de ce chat",
+      coachGateHint:
+        "C'est fait pour les chats auxquels tu participes. Si l'IA sait qui tu es, elle répond de ton point de vue.",
+      coachSupportTitle_minor:
+        "Ici, il faut un adulte de confiance, pas une IA.",
+      coachSupportText_minor:
+        "Si quelqu'un de moins de 18 ans reçoit des messages romantiques ou sexuels d'un adulte, ou qu'on lui demande de garder le secret, d'envoyer des photos ou de se voir, ce n'est jamais de sa faute. Garde les messages, parles-en à un adulte de confiance et appelle le 119 (gratuit, 24 h/24). Si quelqu'un est en danger maintenant, appelle le 17 ou le 112.",
       fullAnalyzer: "Voir toutes les statistiques et graphiques →",
       howEyebrow: "Comment ça marche",
       howTitle: "L'analyse par IA sans livrer votre conversation",
@@ -13573,8 +13602,6 @@ export const messages = {
         "Anteprima gratuita: qualche risposta cloud al giorno. Con Pro ne hai di più.",
       coachNoteFreeLeft:
         "Oggi ti restano {n} risposte cloud gratuite. Con Pro ne hai di più.",
-      coachPickMe:
-        "Scegli in alto chi sei, così la risposta viene scritta dal tuo punto di vista.",
       sampleButton: "Mostra l'analisi dell'IA",
       sampleNote:
         "Chat di esempio: le sue analisi IA sono state fatte in anticipo, quindi è gratis e la tua anteprima gratuita resta per la tua chat.",
@@ -13601,6 +13628,13 @@ export const messages = {
         "Sembra una cosa seria. Non devi affrontarla da solo/a.",
       coachSupportText:
         "Se tu o qualcun altro siete in pericolo, chiama subito il numero di emergenza locale (112). Per un supporto gratuito e riservato, trova una linea d'ascolto nel tuo paese su findahelpline.com (in Italia: Telefono Amico 02 2327 2327).",
+      coachWhoAmI: "Chi sei tu in questa chat?",
+      coachPartOf: "Faccio parte di questa chat",
+      coachGateHint:
+        "È pensato per le chat a cui partecipi tu. Se l'IA sa chi sei, risponde dal tuo punto di vista.",
+      coachSupportTitle_minor: "Qui serve un adulto di fiducia, non un'IA.",
+      coachSupportText_minor:
+        "Se qualcuno con meno di 18 anni riceve messaggi romantici o sessuali da un adulto, o gli viene chiesto di mantenere il segreto, mandare foto o incontrarsi, non è mai colpa sua. Conserva i messaggi, parlane con un adulto di fiducia e chiama Telefono Azzurro (19696, gratuito). Se qualcuno è in pericolo adesso, chiama il 112.",
       fullAnalyzer: "Vedi tutte le statistiche e i grafici →",
       howEyebrow: "Come funziona",
       howTitle: "Analisi con IA senza consegnare la tua chat",

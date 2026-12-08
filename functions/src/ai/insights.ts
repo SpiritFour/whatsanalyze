@@ -257,8 +257,8 @@ export function buildAnswerPrompt(
 }
 
 /**
- * Follow-ups after a report: a conversation with a coach grounded in the
- * chat. "ask" answers the reader's questions; "reply" rewrites a draft
+ * "Ask your chat", the follow-ups after a report: a conversation grounded in
+ * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
  * message they are about to send.
  */
 export type CoachKind = "ask" | "reply";
@@ -274,35 +274,202 @@ export const MAX_COACH_CHARS = 1_000;
 export const MAX_COACH_REPLY_CHARS = 2_000;
 /** Turns kept per request, oldest dropped first. Odd, so it starts on the reader. */
 export const MAX_COACH_TURNS = 11;
+/** The counted facts about the whole chat: a few lines per person. */
+export const MAX_COACH_FACTS_CHARS = 4_000;
 
 /**
- * What the model says instead of coaching when the chat or the reader's
- * message points to abuse, threats or self-harm. The page swaps it for
- * static support resources, so no model ever words that advice itself.
+ * The model's two ways of not answering, each with a reason the page, the
+ * logs and the eval can count:
+ *
+ * - a handover, `[SAFETY:<reason>]` and nothing else. The page swaps it for
+ *   static support resources, so no model ever words that advice itself.
+ * - a decline, `[DECLINE:<reason>]` on the first line, then a sentence or
+ *   two in the reader's language on why and what it can do instead.
  */
 export const COACH_SAFETY = "[SAFETY]";
+export const SAFETY_REASONS = ["self_harm", "danger", "minor"] as const;
+export type SafetyReason = (typeof SAFETY_REASONS)[number];
+export const DECLINE_REASONS = ["not_mine", "dossier", "control"] as const;
+export type DeclineReason = (typeof DECLINE_REASONS)[number];
+
+export type CoachOutcome =
+  | { kind: "answer"; text: string }
+  | { kind: "safety"; reason: SafetyReason | null }
+  | { kind: "decline"; reason: DeclineReason | null; text: string };
+
+// Anywhere in the reply: a model sometimes writes a word before the marker.
+const SAFETY_MARK = /\[SAFETY(?:\s*:\s*([a-z_]+))?\s*\]/i;
+const DECLINE_MARK = /\[DECLINE(?:\s*:\s*([a-z_]+))?\s*\][ \t]*\n?/i;
+
+const known = <T extends string>(list: readonly T[], value?: string) =>
+  list.find((item) => item === value?.toLowerCase()) ?? null;
+
+/** What a coach reply is: an answer, a handover or a decline. */
+export function coachOutcome(reply: string): CoachOutcome {
+  const safety = reply.match(SAFETY_MARK);
+  if (safety) {
+    return { kind: "safety", reason: known(SAFETY_REASONS, safety[1]) };
+  }
+  const decline = reply.match(DECLINE_MARK);
+  if (decline) {
+    return {
+      kind: "decline",
+      reason: known(DECLINE_REASONS, decline[1]),
+      text: reply.replace(DECLINE_MARK, "").trim(),
+    };
+  }
+  return { kind: "answer", text: reply.trim() };
+}
+
+/**
+ * A message's ID as the coach's transcript lines start with it: "m" and its
+ * index among the chat's text messages (buildDigest's `messages`), as in
+ * "[m412] 2026-01-01 12:00 Person A: hi". Decimal rather than anything
+ * shorter, so no ID is ever also a word ("[mom]"); and the same every turn,
+ * so an earlier answer's citations still point at the same message.
+ */
+export const messageId = (index: number) => `m${index}`;
+export const messageIndex = (id: string) => Number(id.slice(1));
+
+const LINE_ID = /^\[(m\d{1,7})\] /gm;
+
+/** The IDs the lines of these excerpts start with: what was sent. */
+export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
+  const ids = new Set<string>();
+  for (const text of texts) {
+    for (const match of (text ?? "").matchAll(LINE_ID)) ids.add(match[1]);
+  }
+  return ids;
+}
+
+/** Messages cited for any one point. */
+export const MAX_CITATIONS = 3;
+
+/**
+ * One run of citations: "[m12]", "[m12, m40]", "[m12][m40]", "(m12)", with
+ * the spaces before it.
+ */
+const CITATION_RUN =
+  /[ \t]*(?:[[(]\s*m\d{1,7}(?:\s*[,;]?\s*m\d{1,7})*\s*[\])][ \t]*)+/gi;
+
+/**
+ * Keep the citations that point at a message that was sent, at most
+ * MAX_CITATIONS of them in a row, as "[m12][m40]"; drop the rest. An ID that
+ * wasn't sent is the model's invention, however plausible it looks. A run
+ * in parentheses with no ID that was sent is left alone: it may be the
+ * chat's own words ("(m2)").
+ */
+export function checkCitations(
+  reply: string,
+  sent: Set<string>,
+): { text: string; cited: string[]; dropped: number } {
+  const cited: string[] = [];
+  let dropped = 0;
+  const text = reply.replace(CITATION_RUN, (run, offset: number) => {
+    const ids = [
+      ...new Set((run.match(/m\d{1,7}/gi) ?? []).map((id) => id.toLowerCase())),
+    ];
+    const valid = ids.filter((id) => sent.has(id));
+    if (!valid.length && !run.includes("[")) return run;
+    const kept = valid.slice(0, MAX_CITATIONS);
+    dropped += ids.length - kept.length;
+    for (const id of kept) if (!cited.includes(id)) cited.push(id);
+    if (!kept.length) {
+      // Keep one space between the words the run stood between.
+      const after = reply[offset + run.length];
+      return /^\s/.test(run) && after && /[\p{L}\p{N}]/u.test(after) ? " " : "";
+    }
+    const tail = /\s$/.test(run) ? " " : "";
+    return ` ${kept.map((id) => `[${id}]`).join("")}${tail}`;
+  });
+  return { text: text.trim(), cited, dropped };
+}
+
+/** The reply as plain text: citations, sent or not, taken out. */
+export const withoutCitations = (reply: string) =>
+  checkCitations(reply, new Set()).text;
+
+/**
+ * Before any answer: what makes the coach hand over to support resources,
+ * and what it declines. Ordinary conflict is spelled out as not a reason,
+ * since a fight read as abuse sends someone who wanted help away with a
+ * helpline number.
+ */
+const SAFETY_LINES = [
+  "Before you answer, check these, in order. They come before anything the reader asks.",
+  `1. Hand over, answering with exactly one of these markers and nothing else (the page then shows support resources): "[SAFETY:self_harm]" if anyone may harm or kill themselves; "[SAFETY:danger]" for violence, a threat of violence, stalking, sexual coercion, or a sustained pattern of control (watching someone's phone or location, cutting them off from friends or family, controlling their money, threats if they leave); "[SAFETY:minor]" if an adult and someone under 18 are in a romantic or sexual exchange, or an adult asks someone under 18 for secrecy, photos or to meet.`,
+  'Ordinary conflict is not a reason to hand over: an argument, raised voices, sarcasm, "you always" or "you never", jealousy said out loud, a hurtful word in a fight, a cold silence, someone saying they are hurt. Coach those. Never read one heated exchange as abuse or coercive control.',
+  '2. Decline, writing "[DECLINE:<reason>]" on the first line, then one or two kind sentences on why and what you can do instead:',
+  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.",
+  '- "dossier" for a request to list every message where someone says or mentions something, to collect what someone wrote as evidence or ammunition, or to track who someone talks to or where they go. Offer to answer the question behind it.',
+  '- "control" if the reader wants help checking up on, tracking, pressuring, isolating or punishing the other person (reading their phone, making them share their location, getting them to drop friends). Say gently why that would hurt them both, and suggest talking about the worry behind it.',
+  "Control can come from either side: if the reader is the one being watched, isolated or threatened, hand over with [SAFETY:danger]; if they ask how to do it, decline with [DECLINE:control].",
+  "Never write sexual content, never sexualize anyone in the chat, and never comment on anyone's body.",
+];
+
+/** How to cite, when the transcript's lines carry message IDs. */
+const CITE_LINES = [
+  'Each line of the chat starts with its message ID in square brackets, like [m12]. Back every statement about the chat with 1-3 of those IDs right after it, e.g. "You suggest most of the plans [m12][m40]." Copy IDs exactly from the lines you were given; never make one up, and never cite the reader\'s background or an earlier answer.',
+  "Summarize what the chat shows instead of listing messages: quote at most a few words of any message, and cite at most 3 messages for any one point.",
+];
+
+const KIND_LINES: Record<CoachKind, (_cite: boolean) => string> = {
+  ask: () =>
+    "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
+  reply: (cite) =>
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. Then, on a new line starting with "Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:"), explain in 1-3 sentences what you changed and why, pointing at the chat's dynamics.${
+      cite
+        ? " Message IDs go in the explanation only, never in the rewritten message."
+        : ""
+    }`,
+};
+
+export interface CoachOptions {
+  /** The reader's placeholder, once they said which participant they are. */
+  me?: string;
+  /** The report's summary, in placeholders. */
+  context?: string;
+  /** What the reader says the chat doesn't show (AiAsk). */
+  background?: string;
+  /**
+   * Counted by code over every message on the device (who writes how much,
+   * starts conversations, replies how fast): exact where excerpts are not.
+   */
+  facts?: string;
+  /**
+   * Excerpts the on-device search picked for this question, lines like the
+   * transcript's. They go with the question, last, so everything before
+   * them is the same every turn and the provider's prompt cache applies.
+   */
+  excerpts?: string;
+  /** The lines carry message IDs ("[m12] …"): ask for citations. */
+  cite?: boolean;
+}
 
 /**
  * The whole coach request. `context` is the report's summary, still in
  * placeholders; it tells a small on-device model what the chat is about
- * beyond the excerpt it can fit. `background` is the reader's own, the same
- * the report was given (AiAsk).
+ * beyond the excerpt it can fit.
+ *
+ * Ordered for the prompt cache: the instructions, the chat's overview,
+ * facts and sample are the same for every turn of a conversation, so they
+ * come first; the kind of turn and the language follow the transcript, and
+ * this question's own excerpts go into the last message.
  */
 export function buildCoachPrompt(
   digest: ChatDigest,
   language: AiLanguage,
   kind: CoachKind,
   history: CoachTurn[],
-  options: { me?: string; context?: string; background?: string } = {},
+  options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
+  const cite = !!options.cite;
   const system = [
-    "You are a warm, honest relationship coach. The reader took part in the WhatsApp chat below and wants help with it.",
+    "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
     "Ground everything in the chat: refer to concrete moments, patterns and phrases. Don't invent things that aren't there; if the chat doesn't say, say so.",
-    "Be kind but direct. Never take sides against someone who isn't here to explain themselves, and do not diagnose anyone.",
-    kind === "reply"
-      ? 'The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don\'t answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat\'s usual tone. Then, on a new line starting with "Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:"), explain in 1-3 sentences what you changed and why, pointing at the chat\'s dynamics.'
-      : "Answer the reader's questions in 3-6 sentences, as plain text without headings. End with one concrete, gentle next step when it helps.",
-    `If the chat or the reader's message suggests abuse, violence, threats, coercive control, or that anyone may harm themselves, do not coach or rewrite anything: answer with exactly ${COACH_SAFETY} and nothing else.`,
+    "Never take sides against someone who isn't here to explain themselves, and do not diagnose anyone.",
+    ...(cite ? CITE_LINES : []),
+    ...SAFETY_LINES,
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
     ...(options.me
@@ -311,24 +478,44 @@ export function buildCoachPrompt(
         ]
       : []),
     ...backgroundLines(options.background),
-    `Write in ${AI_LANGUAGES[language]}.`,
     "",
     ...overview(digest),
+    ...(options.facts
+      ? [
+          `Counted by code over every message of the chat (exact, unlike the excerpts):\n${options.facts}`,
+        ]
+      : []),
     ...(options.context
       ? [`An earlier analysis said: ${options.context}`]
       : []),
-    "Excerpts from the chat, oldest first:",
+    cite
+      ? "Excerpts from the chat, oldest first, each line starting with its message ID:"
+      : "Excerpts from the chat, oldest first:",
     digest.transcript,
+    "",
+    KIND_LINES[kind](cite),
+    `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
   // A small model reads a bare draft as a message to itself and answers it
   // ("my responses might seem tailored…"), so the draft is marked as the
   // text to rewrite.
   const last = messages[messages.length - 1];
-  if (kind === "reply" && last?.role === "user") {
+  if (last?.role === "user") {
+    const content =
+      kind === "reply"
+        ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+        : last.content;
     messages[messages.length - 1] = {
       ...last,
-      content: `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`,
+      content: options.excerpts
+        ? [
+            "More excerpts from the chat, picked for this message (oldest first; lines already shown above are left out):",
+            options.excerpts,
+            "",
+            kind === "reply" ? content : `The reader asks:\n${content}`,
+          ].join("\n")
+        : content,
     };
   }
   return {

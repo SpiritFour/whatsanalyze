@@ -20,14 +20,18 @@ import {
   PREVIEW_TRANSCRIPT_CHARS,
   MAX_BACKGROUND_CHARS,
   MAX_COACH_CHARS,
+  MAX_COACH_FACTS_CHARS,
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
   buildPrompt,
+  checkCitations,
+  coachOutcome,
   insightsSchema,
+  sentMessageIds,
 } from "./insights";
-import { clientIp, toPreview } from "./preview";
+import { capToPreview, clientIp, toPreview } from "./preview";
 
 /**
  * The cloud half of the AI chat analysis: the full report for subscribers,
@@ -419,29 +423,42 @@ export const analyzeChatAi = onCall(
   },
 );
 
-const coachRequestSchema = z.object({
-  // All missing means a free reply after a free preview.
-  ...credentialFields,
-  language: languageSchema,
-  digest: digestSchema,
-  kind: z.enum(["ask", "reply"]),
-  me: optional(z.string().max(20)),
-  context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
-  background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+const coachRequestSchema = z
+  .object({
+    // All missing means a free reply after a free preview.
+    ...credentialFields,
+    language: languageSchema,
+    digest: digestSchema,
+    kind: z.enum(["ask", "reply"]),
+    me: optional(z.string().max(20)),
+    context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
+    background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+    // Counted on the device over every message (utils/ai/ask).
+    facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
+    // Picked for this question by the on-device search: within the same
+    // budget as the transcript, checked below.
+    excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
+    // The lines carry message IDs, and the answer cites them.
+    cite: optional(z.boolean()),
+    history: z
+      .array(
+        z.object({
+          role: z.enum(["user", "assistant"]),
+          content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+        }),
+      )
+      .min(1)
+      .max(MAX_COACH_TURNS)
+      .refine((turns) => {
+        const last = turns[turns.length - 1];
+        return last.role === "user" && last.content.length <= MAX_COACH_CHARS;
       }),
-    )
-    .min(1)
-    .max(MAX_COACH_TURNS)
-    .refine((turns) => {
-      const last = turns[turns.length - 1];
-      return last.role === "user" && last.content.length <= MAX_COACH_CHARS;
-    }),
-});
+  })
+  .refine(
+    ({ digest, excerpts }) =>
+      digest.transcript.length + (excerpts?.length ?? 0) <=
+      CLOUD_TRANSCRIPT_CHARS,
+  );
 
 /**
  * Follow-up questions and reply help after a report, one turn per call. The
@@ -460,16 +477,21 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const { language, digest, kind, me, context, background, client } =
+    const { language, digest, kind, me, context, background, facts, cite } =
       parsed.data;
+    const { client } = parsed.data;
+    let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
     const free = caller.kind === "preview";
 
     let remaining: number;
     let limit: number;
     if (caller.kind === "preview") {
-      // A free reply reads what a free preview reads, no more.
-      digest.transcript = digest.transcript.slice(-PREVIEW_TRANSCRIPT_CHARS);
+      ({ transcript: digest.transcript, excerpts } = capToPreview(
+        digest.transcript,
+        excerpts,
+        PREVIEW_TRANSCRIPT_CHARS,
+      ));
       const raw = request.rawRequest;
       const kindOfUse = client === "ios" ? "appCoach" : "coach";
       const { taken, left, visitor } = await takeFree(
@@ -501,7 +523,7 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background },
+        { me, context, background, facts, excerpts, cite },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),
@@ -510,10 +532,27 @@ export const coachChatAi = onCall(
         // A few paragraphs at most; the rest is reasoning headroom.
         maxOutputTokens: 4_000,
         providerOptions: {
-          openai: { reasoningEffort: aiReasoningEffort.value(), store: false },
+          openai: {
+            reasoningEffort: aiReasoningEffort.value(),
+            store: false,
+            // Every turn about one chat starts with the same system prompt
+            // (buildCoachPrompt): the same key sends them to the same cache.
+            // A hash of it, nothing readable.
+            promptCacheKey: createHash("sha256")
+              .update(system)
+              .digest("hex")
+              .slice(0, 32),
+          },
           anthropic: { effort: aiReasoningEffort.value() },
         },
       });
+      // What kind of answer it was, and how many cited IDs were never sent:
+      // counted, never the text, so how often the coach hands over or makes
+      // up a source can be watched.
+      const outcome = coachOutcome(text);
+      const checked = cite
+        ? checkCitations(text, sentMessageIds(digest.transcript, excerpts))
+        : { text, cited: [] as string[], dropped: 0 };
       logger.info("AI coach turn done", {
         model: aiModel.value(),
         kind,
@@ -521,9 +560,21 @@ export const coachChatAi = onCall(
         caller: caller.kind,
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,
+        cachedInputTokens: usage.inputTokenDetails?.cacheReadTokens,
         outputTokens: usage.outputTokens,
+        outcome: outcome.kind,
+        reason: outcome.kind === "answer" ? undefined : outcome.reason,
+        excerpts: !!excerpts,
+        cited: checked.cited.length,
+        droppedCitations: checked.dropped,
       });
-      return { reply: text, remaining, limit, free };
+      return {
+        reply: checked.text,
+        cited: checked.cited,
+        remaining,
+        limit,
+        free,
+      };
     } catch (error: any) {
       logger.error("AI coach turn failed", {
         model: aiModel.value(),
