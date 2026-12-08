@@ -146,7 +146,7 @@ export const createShareImage = onCall(
 
     const startedAt = Date.now();
     try {
-      const { image } = await generateImage({
+      const { image, usage } = await generateImage({
         model: createOpenAI({ apiKey: aiApiKey.value() }).image(
           aiImageModel.value(),
         ),
@@ -170,6 +170,9 @@ export const createShareImage = onCall(
         people: parsed.data.card.people.length,
         durationMs: Date.now() - startedAt,
         bytes: image.uint8Array.length,
+        // What OpenAI bills an image by: tokens in, image tokens out.
+        inputTokens: usage.inputTokens,
+        outputTokens: usage.outputTokens,
       });
       return {
         image: image.base64,
