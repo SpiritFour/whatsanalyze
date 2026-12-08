@@ -42,6 +42,12 @@ const flags = {
   pt: "🇵🇹",
   fr: "🇫🇷",
   it: "🇮🇹",
+  ja: "🇯🇵",
+  ko: "🇰🇷",
+  // Traditional Chinese, for Taiwan and Hong Kong alike: no single flag.
+  "zh-hant": "繁",
+  hi: "🇮🇳",
+  he: "🇮🇱",
 };
 
 // Only the wide header has room for the language name next to the flag.

@@ -8,6 +8,10 @@ import {
   fr as vuetifyFr,
   it as vuetifyIt,
   pt as vuetifyPt,
+  ja as vuetifyJa,
+  ko as vuetifyKo,
+  zhHant as vuetifyZhHant,
+  he as vuetifyHe,
 } from "vuetify/locale";
 
 const vuetifyMessages = {
@@ -17,6 +21,12 @@ const vuetifyMessages = {
   fr: vuetifyFr,
   it: vuetifyIt,
   pt: vuetifyPt,
+  ja: vuetifyJa,
+  ko: vuetifyKo,
+  "zh-hant": vuetifyZhHant,
+  he: vuetifyHe,
+  // Vuetify has no Hindi; its few built-in labels stay English.
+  hi: vuetifyEn,
 };
 
 export default defineI18nConfig(() => ({
@@ -29,7 +39,8 @@ export default defineI18nConfig(() => ({
       {
         $vuetify: vuetifyMessages[locale],
         ...localeMessages,
-        messengerLanding: messengerLandingMessages[locale],
+        messengerLanding:
+          messengerLandingMessages[locale] ?? messengerLandingMessages.en,
         ...(wrappedMessages[locale] || wrappedMessages.en),
       },
     ]),

@@ -8,7 +8,19 @@ export const siteBaseUrl = (
 
 export const defaultLocale = "en";
 
-export const localeCodes = ["en", "de", "es", "fr", "pt", "it"];
+export const localeCodes = [
+  "en",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "it",
+  "ja",
+  "ko",
+  "zh-hant",
+  "hi",
+  "he",
+];
 
 /** Every page, as a path relative to the locale root. "" is the home page. */
 export const localizedPages = [

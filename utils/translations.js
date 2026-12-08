@@ -1,3 +1,9 @@
+import ja from "./translations/ja.js";
+import ko from "./translations/ko.js";
+import zhHant from "./translations/zh-hant.js";
+import hi from "./translations/hi.js";
+import he from "./translations/he.js";
+
 export const messages = {
   en: {
     // The document title is the one piece of every page that was never
@@ -15292,4 +15298,9 @@ export const messages = {
     pageNameWords: "Contatore di parole e vocabolario WhatsApp",
     pageNameHeatmap: "Orari di punta e mappa termica 24h WhatsApp",
   },
+  ja,
+  ko,
+  "zh-hant": zhHant,
+  hi,
+  he,
 };

@@ -1,3 +1,9 @@
+import ja from "./landing/ja.js";
+import ko from "./landing/ko.js";
+import zhHant from "./landing/zh-hant.js";
+import hi from "./landing/hi.js";
+import he from "./landing/he.js";
+
 export const messengerLandingMessages = {
   en: {
     upload: "Drop your {messenger} chat export here",
@@ -263,4 +269,9 @@ export const messengerLandingMessages = {
       ],
     },
   },
+  ja,
+  ko,
+  "zh-hant": zhHant,
+  hi,
+  he,
 };

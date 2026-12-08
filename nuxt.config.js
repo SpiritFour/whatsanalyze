@@ -310,6 +310,12 @@ export default defineNuxtConfig({
       { code: "fr", language: "fr-FR", name: "Français" },
       { code: "pt", language: "pt-PT", name: "Português" },
       { code: "it", language: "it-IT", name: "Italiano" },
+      { code: "ja", language: "ja-JP", name: "日本語" },
+      { code: "ko", language: "ko-KR", name: "한국어" },
+      // Taiwan and Hong Kong read the same traditional characters.
+      { code: "zh-hant", language: "zh-Hant", name: "繁體中文" },
+      { code: "hi", language: "hi-IN", name: "हिन्दी" },
+      { code: "he", language: "he-IL", name: "עברית", dir: "rtl" },
     ],
     detectBrowserLanguage: {
       alwaysRedirect: false,
