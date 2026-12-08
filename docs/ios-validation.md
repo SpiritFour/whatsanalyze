@@ -41,6 +41,7 @@ while the page looks wrong.
 | `pdf-print` | In the PDF tool, the first tap on Print makes the PDF and the button says "Open PDF to print". The second tap opens the share sheet with the PDF. No tab opens early, and no about:blank tab is left (#554). | tapped |
 | `pdf-download` | In the PDF tool, the first tap on the free preview's Download makes the PDF and the button says "Save PDF". The second tap opens the share sheet with the PDF, and its Save to Files puts the PDF in Files (#570). A one-tap download fails: Safari on an iPhone shows the PDF in place of the page and saves nothing. | tapped |
 | `share` | A results card's share button opens the share sheet with an image. | tapped |
+| `voice` | Voice messages as text with the real speech model, as a Pro user: the card offers the download for this device (without WebGPU, the CPU's 77 MB), the transcription runs in Safari and the text is shown under each voice message. The voice messages are made up and spoken by macOS for each run. Not in the default run (a 77 MB download): `--checks voice`. | scripted |
 
 **The tapped flows need real taps.** The share sheet only opens on a real
 user gesture. safaridriver loads pages and runs scripts in Simulator Safari,
@@ -75,6 +76,8 @@ Options:
 
 ```bash
 pnpm ios:web --checks big-chat           # some checks
+pnpm ios:web --checks voice              # voice messages with the real model
+pnpm ios:web --checks voice --voice-model small   # with "More accurate"
 pnpm ios:web --checks none --open /wrapped/   # just open a page and screenshot it
 pnpm ios:web --serve dev                 # nuxt dev (http) instead of dist/
 pnpm ios:web --base-url https://whatsanalyze-80665--pr564-….web.app   # a PR preview

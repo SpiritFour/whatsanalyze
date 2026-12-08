@@ -6,6 +6,8 @@
  *
  *   pnpm ios:web                         # serve dist/, run every check
  *   pnpm ios:web --checks pdf-print      # one check (comma-separated list)
+ *   pnpm ios:web --checks voice          # voice notes with the real model (not in the default run: a 77 MB download)
+ *   pnpm ios:web --checks voice --voice-model small   # the same with "More accurate" (249 MB)
  *   pnpm ios:web --checks none --open /wrapped/   # just open a page, screenshot
  *   pnpm ios:web --serve dev             # nuxt dev --no-https instead of dist/
  *   pnpm ios:web --base-url https://…web.app      # a deployed preview
@@ -18,11 +20,12 @@
  * to report.md in the output folder: look at them, the native sheets are
  * only in the screenshots.
  */
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import JSZip from "jszip";
 import {
   boot,
   enableRemoteAutomation,
@@ -40,6 +43,8 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CHECKS = ["pdf-print", "pdf-download", "share", "big-chat", "ai-start"];
+/** Only when asked for: they download a model. */
+const EXTRA_CHECKS = ["voice"];
 
 const { values: opts } = parseArgs({
   options: {
@@ -53,6 +58,7 @@ const { values: opts } = parseArgs({
     "big-chat-messages": { type: "string", default: "40000" },
     "memory-budget-mb": { type: "string", default: "1500" },
     "stage-fixtures": { type: "boolean", default: false },
+    "voice-model": { type: "string", default: "base" },
   },
 });
 
@@ -605,7 +611,183 @@ const checks = {
       ],
     };
   },
+
+  /**
+   * Voice messages as text with the real model, as a Pro user would: the
+   * card offers the download for this device (the CPU's without WebGPU, as
+   * in the simulator), the transcription runs in Safari, and the text is
+   * shown under each voice message. The voice messages are made up and
+   * spoken by macOS for each run (voiceExport). Pro is set the way the
+   * subscription store keeps it, so no backend is asked.
+   */
+  async voice({ safari, base, shot }) {
+    const { zip, notes } = await voiceExport();
+    await openPage(safari, base, "/tools/whatsapp-to-pdf/");
+    await safari.run(
+      `localStorage.setItem("subscription", JSON.stringify({
+         subscription: { email: "ios-sim@example.com", subscriptionId: "sub_ios_sim",
+                         expiresAt: "2099-01-01T00:00:00.000Z" },
+         isVerified: true }));
+       // --voice-model small: "More accurate", as if picked on the card
+       localStorage.setItem("whatsanalyze_voice_model_choice", arguments[0]);`,
+      opts["voice-model"],
+    );
+    await openPage(safari, base, "/tools/whatsapp-to-pdf/");
+    await safari.run(
+      `const [selector, base64, name] = arguments;
+       const input = document.querySelector(selector);
+       const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+       const files = new DataTransfer();
+       files.items.add(new File([bytes], name, { type: "application/zip" }));
+       input.files = files.files;
+       input.dispatchEvent(new Event("change", { bubbles: true }));`,
+      "#dropzone-slot input[type=file]",
+      zip.toString("base64"),
+      "WhatsApp Chat - Voice.zip",
+    );
+    await waitFor(
+      () => safari.run(`return !!document.querySelector("[data-voice-start]")`),
+      90_000,
+      "the voice card's start button",
+    );
+    const gpu = await safari.runAsync(`
+      const done = arguments[arguments.length - 1];
+      if (!navigator.gpu) return done("no navigator.gpu");
+      navigator.gpu.requestAdapter().then(
+        (a) => done(a ? "adapter: " + (a.info && a.info.vendor) : "no adapter"),
+        (e) => done("requestAdapter failed: " + e.message));`);
+    await sleep(1000); // the card's sizes, once WebGPU has been asked
+    const card = await safari.run(`
+      const card = document.querySelector("[data-voice-transcripts]");
+      window.scrollTo(0, scrollY + card.getBoundingClientRect().top - 120);
+      return { text: card.innerText,
+               models: Array.from(card.querySelectorAll('select[name="voice-model"] option'),
+                                  (o) => o.textContent.trim()) };`);
+    await sleep(800); // still scrolling otherwise
+    await shot("card");
+
+    // A plain click: starting needs no gesture, unlike the share sheet.
+    await safari.run(`document.querySelector("[data-voice-start]").click()`);
+    const started = Date.now();
+    await waitFor(
+      () =>
+        safari.run(`return !!document.querySelector("[data-voice-progress]")`),
+      10_000,
+      "the transcription to start",
+    );
+    let lastShot = 0;
+    const outcome = await waitFor(
+      async () => {
+        if (Date.now() - lastShot > 60_000) {
+          lastShot = Date.now();
+          await shot(`progress-${Math.round((lastShot - started) / 1000)}s`);
+        }
+        return safari.run(`
+          const card = document.querySelector("[data-voice-transcripts]");
+          if (card.querySelector("[data-voice-progress]")) return "";
+          return card.innerText;`);
+      },
+      15 * 60_000,
+      "the transcription",
+    );
+    const seconds = ((Date.now() - started) / 1000).toFixed(0);
+    const result = await safari.run(`
+      const events = (window.dataLayer || []).map((c) => Array.from(c))
+        .filter(([command, name]) => command === "event" && /^voice_transcribe_/.test(name))
+        .map(([, name, p]) => name + " " + JSON.stringify({ model: p.voice_model,
+          device: p.voice_device, transcribed: p.transcribed, failed: p.failed,
+          reason: p.reason }));
+      // The tool's preview is drawn in a shadow root.
+      const roots = [document, ...Array.from(document.querySelectorAll("*"),
+        (el) => el.shadowRoot).filter(Boolean)];
+      const found = roots.flatMap((root) =>
+        Array.from(root.querySelectorAll(".cv-voice-transcript")));
+      const transcripts = found.map((t) => t.textContent.trim());
+      found[0]?.scrollIntoView({ block: "center", behavior: "instant" });
+      return { events, transcripts };`);
+    await sleep(500);
+    await shot("done");
+
+    const noGpu = !/^adapter/.test(gpu);
+    const finished = result.events.find((e) =>
+      e.startsWith("voice_transcribe_finished"),
+    );
+    const problems = [];
+    if (noGpu && !card.models[0]?.includes("(77 MB)")) {
+      problems.push(
+        `without WebGPU the card offers ${card.models.join(" / ")}, not the CPU's 77 MB`,
+      );
+    }
+    if (!finished) problems.push(`no voice_transcribe_finished: ${outcome}`);
+    else if (noGpu && !finished.includes('"device":"wasm"')) {
+      problems.push(`ran on ${finished}, not the CPU`);
+    } else if (!finished.includes(`"model":"${opts["voice-model"]}"`)) {
+      problems.push(`ran ${finished}, not ${opts["voice-model"]}`);
+    }
+    if (result.transcripts.length !== notes.length) {
+      problems.push(
+        `${result.transcripts.length} of ${notes.length} transcribed`,
+      );
+    }
+    return {
+      ok: problems.length === 0,
+      notes: [
+        gpu,
+        `models offered: ${card.models.join(" / ")}`,
+        `${notes.length} voice messages (${notes.map((n) => n.seconds).join(" s, ")} s) in ${seconds}s, from the tap (the model's download included, unless cached)`,
+        ...result.events,
+        ...result.transcripts.map(
+          (t, i) => `said: "${notes[i].text}" → wrote: "${t}"`,
+        ),
+        ...problems,
+      ],
+    };
+  },
 };
+
+/**
+ * A made-up WhatsApp export with two voice messages, spoken by macOS (`say`)
+ * and encoded as AAC (`afconvert`), the way an iPhone records them: nothing
+ * of a real person's, and nothing to keep in the repo.
+ */
+async function voiceExport() {
+  const notes = [
+    {
+      voice: "Anna",
+      file: "00000008-AUDIO-2026-11-28-15-20-54.m4a",
+      text: "Hallo Tom, ich bin gleich beim Bäcker. Brauchst du noch etwas für morgen früh?",
+    },
+    {
+      voice: "Thomas",
+      file: "00000009-AUDIO-2026-11-28-15-21-30.m4a",
+      text: "Salut, la réunion de jeudi est déplacée à vendredi matin, à neuf heures.",
+    },
+  ];
+  const zip = new JSZip();
+  zip.file(
+    "_chat.txt",
+    [
+      "[28.11.26, 15:18:02] Tom Weber: Hast du kurz Zeit?",
+      ...notes.map(
+        (note, i) =>
+          `[28.11.26, 15:2${i}:30] ${i ? "Tom Weber" : "Mara Brandl"}: ‎<Anhang: ${note.file}>`,
+      ),
+    ].join("\n"),
+  );
+  for (const note of notes) {
+    const aiff = join(OUT, note.file.replace(/\.m4a$/, ".aiff"));
+    const m4a = join(OUT, note.file);
+    execFileSync("say", ["-v", note.voice, "-o", aiff, note.text]);
+    execFileSync("afconvert", ["-f", "m4af", "-d", "aac", aiff, m4a]);
+    note.seconds = Number(
+      /estimated duration: ([\d.]+)/.exec(
+        execFileSync("afinfo", [m4a], { encoding: "utf8" }),
+      )?.[1] ?? 0,
+    ).toFixed(1);
+    zip.file(note.file, readFileSync(m4a));
+  }
+  return { zip: await zip.generateAsync({ type: "nodebuffer" }), notes };
+}
 
 /** A made-up group export with `count` messages, the same every run. */
 function bigChat(count) {
@@ -661,7 +843,7 @@ const wanted =
 const unknown = wanted.filter((c) => !checks[c]);
 if (unknown.length)
   throw new Error(
-    `Unknown check(s): ${unknown.join(", ")}. Known: ${CHECKS.join(", ")}`,
+    `Unknown check(s): ${unknown.join(", ")}. Known: ${[...CHECKS, ...EXTRA_CHECKS].join(", ")}`,
   );
 
 const results = [];
