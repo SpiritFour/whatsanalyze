@@ -33,6 +33,11 @@ export const ONE_TIME_DISCOUNT_PERCENT = Math.round(
   (1 - ONE_TIME_PRICE / ONE_TIME_LIST_PRICE) * 100,
 );
 
+/** How much the first month of Pro saves on the monthly price. */
+export const INTRO_DISCOUNT_PERCENT = Math.round(
+  (1 - INTRO_PRICE / SUBSCRIPTION_PRICE) * 100,
+);
+
 /**
  * One currency format for the whole site: the locale decides whether the
  * symbol leads or trails and whether cents are separated by a comma or a dot.

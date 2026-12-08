@@ -272,9 +272,20 @@ const activeSubscription = (overrides = {}) => ({
   ...overrides,
 });
 
-/** Wait until a parsed chat is actually painted on screen. */
+/**
+ * Wait until a parsed chat is actually painted on screen.
+ *
+ * Found by its heading, the way a visitor or a screen reader finds it. The
+ * PDF draws the same cards off screen, "Chat Timeline" included, hidden from
+ * assistive tech (components/pdf/AnalyticsCapture.vue). Once drawn ahead of
+ * time, when the download section came near the screen, they stay, also after
+ * another chat is uploaded, and a text match finds both copies. Two analyses
+ * on screen would still be two headings here.
+ */
 const expectAnalysis = async (page) => {
-  await expect(page.getByText("Chat Timeline", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Chat Timeline", exact: true }),
+  ).toBeVisible();
   // `toBeVisible` passes on a fully transparent element, so it says nothing
   // about whether the analysis was painted. A reveal animation that never
   // fires leaves the whole thing at opacity 0 and every assertion above
@@ -343,14 +354,32 @@ const otherChatFile = () => {
   };
 };
 
+/**
+ * The coach asks who the reader is and that the chat is theirs before the
+ * first question (components/ai/AiCoach.vue): answer both. `me` is one of
+ * EXAMPLE_CHAT's people; leave it out when the page already knows.
+ */
+const passCoachGate = async (coach, me = "Jane Doe") => {
+  if (me)
+    await coach
+      .locator(".coach__gate")
+      .getByRole("button", { name: me })
+      .click();
+  // Ticking it confirms the gate, which then goes: click, not check().
+  await coach.getByLabel("I'm part of this chat").click();
+  await coach.locator(".coach__gate").waitFor({ state: "detached" });
+};
+
 module.exports = {
   CONSENT_KEY,
   EXAMPLE_CHAT,
+  passCoachGate,
   expectAnalysis,
   zipExport,
   STRIPE_CHECKOUT,
   activeSubscription,
   analyzeChat,
+  blockThirdParty,
   expect,
   gaEvents,
   otherChatFile,

@@ -14,13 +14,10 @@
         <p v-if="!message" class="m-0 text-sm text-wa-ink-muted">
           {{ $t("cardText") }}
         </p>
-        <v-form
-          v-if="!message"
-          ref="form"
-          v-model="valid"
-          class="ma-3"
-          lazy-validation
-        >
+        <!-- Validated when Send is pressed. The button used to wait for the
+             form to report itself valid, which Vuetify 3 never does on its
+             own, so from the Nuxt 4 move (Sep 2026) no feedback came in. -->
+        <v-form v-if="!message" ref="form" class="ma-3">
           <v-text-field
             v-model="name"
             :rules="nameRules"
@@ -44,7 +41,7 @@
           />
 
           <v-row class="row-class">
-            <v-input :rules="starRules" :value="starValue">
+            <v-input :rules="starRules" :model-value="starValue">
               <v-rating
                 v-model="starValue"
                 bg-color="grey-lighten-2"
@@ -55,7 +52,7 @@
               />
             </v-input>
 
-            <UiButton :disabled="!valid" @click="validate"> Send </UiButton>
+            <UiButton :disabled="sending" @click="validate"> Send </UiButton>
           </v-row>
         </v-form>
         <p v-else class="m-0 text-sm text-wa-ink">{{ message }}</p>
@@ -70,7 +67,7 @@ export default {
   emits: ["close"],
   data() {
     return {
-      valid: true,
+      sending: false,
       name: "",
       nameRules: [(v) => !!v || this.$t("name")],
       email: "",
@@ -90,8 +87,8 @@ export default {
     },
     async validate() {
       const { valid } = await this.$refs.form.validate();
-      if (valid) {
-        this.valid = false;
+      if (valid && !this.sending) {
+        this.sending = true;
         const mail = {
           toUids: ["sebastian"],
           ccUids: ["adrian", "mo", "paul"],
@@ -109,9 +106,16 @@ export default {
             created: this.$firebase.serverTimestamp(),
           },
         };
-        this.$firebase.sendFeedback(mail).then(() => {
-          this.message = this.$t("messageReceived");
-        });
+        this.$firebase
+          .sendFeedback(mail)
+          .then(() => {
+            this.message = this.$t("messageReceived");
+          })
+          .catch((error) => {
+            // Let them try again rather than leave Send greyed out.
+            console.error("Feedback could not be sent", error);
+            this.sending = false;
+          });
       }
     },
   },

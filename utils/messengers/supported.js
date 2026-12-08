@@ -57,6 +57,14 @@ export const SUPPORTED_MESSENGERS = [
   },
 ];
 
+/**
+ * The app a parsed chat came from, as analytics reports it. WhatsApp exports
+ * read the classic way carry no `messenger`, so a missing one is WhatsApp.
+ */
+export function chatMessenger(chat) {
+  return chat?.messenger || "whatsapp";
+}
+
 export function getSupportedMessenger(id) {
   return (
     SUPPORTED_MESSENGERS.find((app) => app.id === id) ?? SUPPORTED_MESSENGERS[0]

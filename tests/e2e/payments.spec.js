@@ -666,6 +666,32 @@ test.describe("the subscribe page sells the AI", () => {
     });
   });
 
+  test("counts the way back from Stripe as a finished checkout, not a view", async ({
+    page,
+  }) => {
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      subscription: "sub_back",
+      customer_details: { email: "buyer@example.com" },
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+
+    await page.goto("/subscribe?session_id=cs_test_sub");
+    await expect
+      .poll(async () => (await gaEvents(page)).map((e) => e.name))
+      .toContain("checkout_completed");
+
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "checkout_completed").params,
+    ).toMatchObject({
+      checkout_type: "subscription",
+      source: "subscribe_page",
+    });
+    expect(events.map((e) => e.name)).not.toContain("view_item");
+  });
+
   test("says nothing about a reading to anyone else", async ({ page }) => {
     await page.goto("/subscribe?from=/wrapped/");
     await expect(page.locator(".feature-list strong").first()).toHaveText(

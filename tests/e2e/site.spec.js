@@ -694,7 +694,11 @@ test.describe("the analyzer", () => {
         "A close, friendly exchange discussing daily plans and shared interests.",
       ),
     ).toBeVisible();
-    await expect(page.getByText("Weekend plans")).toBeVisible();
+    // Exact: the coach also suggests asking about it ("What did we say
+    // about “Weekend plans”?").
+    await expect(
+      page.getByText("Weekend plans", { exact: true }),
+    ).toBeVisible();
 
     // Verify backend callable was sent the digest and the question
     expect(aiCalls.length).toBe(1);
@@ -1238,8 +1242,9 @@ test.describe("tools and footer", () => {
 
     await page.waitForURL(/.*#results/);
     await expect(page.locator("#results")).toBeVisible();
+    // By role: the PDF's off-screen copy of the card is hidden from it.
     await expect(
-      page.getByText("Chat Timeline", { exact: true }),
+      page.getByRole("heading", { name: "Chat Timeline", exact: true }),
     ).toBeVisible();
     // The upload hero stays on the page, so another chat can be dropped in
     // without leaving the results.

@@ -19,7 +19,8 @@ Sentry.init({
   dsn: "https://48bdeb273a134a8095aef20174fdadcb@o824314.ingest.sentry.io/5810773",
   enabled: !config.public.local,
   integrations: [Sentry.browserTracingIntegration()],
-  tracesSampleRate: 1,
+  // 100% exhausted the monthly span quota by mid-month (Dec 2026).
+  tracesSampleRate: 0.1,
   beforeSendTransaction: scrubEvent,
   beforeSend(rawEvent) {
     const event = scrubEvent(rawEvent);

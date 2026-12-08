@@ -72,8 +72,9 @@ test.describe("are they losing interest?", () => {
       .click();
 
     await page.waitForURL(/\/#results$/);
+    // By role: the PDF's off-screen copy of the card is hidden from it.
     await expect(
-      page.getByText("Chat Timeline", { exact: true }),
+      page.getByRole("heading", { name: "Chat Timeline", exact: true }),
     ).toBeVisible();
   });
 

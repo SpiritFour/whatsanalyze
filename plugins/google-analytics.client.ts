@@ -5,6 +5,7 @@ import {
   contentGroupFor,
   GA_MEASUREMENT_ID,
   setContentGroup,
+  setFirstLanding,
 } from "~/composables/useAnalytics";
 import {
   CONSENT_DEFAULT,
@@ -47,6 +48,10 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const disableFlag = `ga-disable-${GA_MEASUREMENT_ID}`;
   let bootstrapped = false;
+  // The page the visit started on, kept in memory only: a yes given a few
+  // pages later still records where the visitor landed, and nothing is
+  // stored on the device before that yes.
+  const landingPath = window.location.pathname;
 
   const bootstrap = () => {
     window.dataLayer = window.dataLayer || [];
@@ -57,6 +62,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     window.gtag("consent", "default", CONSENT_DEFAULT);
     window.gtag("consent", "update", consentUpdate(GRANTED));
     window.gtag("js", new Date());
+    setFirstLanding(landingPath);
     const initialPath = contentGroupFor(window.location.pathname);
     window.gtag("config", GA_MEASUREMENT_ID, {
       content_group: initialPath,
@@ -92,8 +98,16 @@ export default defineNuxtPlugin((nuxtApp) => {
       (window as any)[disableFlag] = true;
     }
     // Also for a returning visitor who said no: the _ga cookies of a visit
-    // from before this banner existed would otherwise stay.
-    if (choice !== null) clearAnalyticsCookies();
+    // from before this banner existed would otherwise stay, and so would the
+    // first landing page setFirstLanding keeps for analytics.
+    if (choice !== null) {
+      clearAnalyticsCookies();
+      try {
+        window.localStorage.removeItem("wa-first-landing");
+      } catch {
+        // Storage blocked: there is nothing kept to remove.
+      }
+    }
   };
 
   apply(consent.choice.value);

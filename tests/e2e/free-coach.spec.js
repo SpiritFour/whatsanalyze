@@ -1,6 +1,8 @@
 const {
   EXAMPLE_CHAT,
   expect,
+  gaEvents,
+  passCoachGate,
   stubCallable,
   stubCallableFailure,
   test,
@@ -51,6 +53,7 @@ test.describe("free coach replies after a preview", () => {
       limit: 3,
       free: true,
     });
+    await passCoachGate(coach);
     await coach.locator(".coach__input").fill("What should I bring up?");
     await coach.getByRole("button", { name: "Send" }).click();
 
@@ -69,11 +72,139 @@ test.describe("free coach replies after a preview", () => {
       code: "RESOURCE_EXHAUSTED",
     });
     const coach = report.locator(".coach");
+    await passCoachGate(coach);
     await coach.locator(".coach__input").fill("What should I bring up?");
     await coach.getByRole("button", { name: "Send" }).click();
-    await expect(coach.getByRole("alert")).toContainText(
-      "used today's free replies",
+    // The AI says so itself, with the way to keep going.
+    const nudge = coach.locator(".coach__nudge");
+    await expect(nudge).toContainText("today's last free question");
+    await expect(
+      nudge.getByRole("link", { name: "Keep asking with Pro" }),
+    ).toBeVisible();
+    await expect(coach.getByRole("button", { name: "Send" })).toBeDisabled();
+  });
+});
+
+test.describe("safety before the first question", () => {
+  test("asks which one you are and that the chat is yours, then sends IDs to cite", async ({
+    page,
+  }) => {
+    const report = await previewReport(page);
+    const coach = report.locator(".coach");
+    const send = coach.getByRole("button", { name: "Send" });
+    await coach.locator(".coach__input").fill("Who plans more?");
+    await expect(send).toBeDisabled();
+
+    // Which one is you: the chat's people, as chips.
+    const gate = coach.locator(".coach__gate");
+    await expect(gate).toContainText("Which one is you?");
+    await gate.getByRole("button", { name: "John Doe" }).click();
+    await expect(gate.getByRole("button", { name: "John Doe" })).toBeHidden();
+    await expect(send).toBeDisabled();
+    await coach.getByLabel("I'm part of this chat").click();
+    await expect(gate).toBeHidden();
+
+    const calls = await stubCallable(page, "coachChatAi", {
+      // One ID that was sent, one that never was.
+      reply: "Jane Doe makes most plans [m1][m99999]. Ask her [m2] tonight.",
+      cited: ["m1", "m2"],
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await send.click();
+    // The real name back, the IDs as chips, the one never sent dropped.
+    const answer = coach.locator(".coach__bubble").nth(1);
+    await expect(answer).toContainText("Jane Doe makes most plans");
+    await expect(answer.locator(".coach__cite")).toHaveCount(2);
+    await expect(answer).not.toContainText("[m");
+    const sent = JSON.parse(calls[0].postData()).data;
+    expect(sent.cite).toBe(true);
+    // Every line starts with its message ID, in placeholders only.
+    expect(sent.digest.transcript).toMatch(/^\[m\d+\] \d{4}-\d\d-\d\d /);
+    // No one by name (renaming can still miss a name run into other words,
+    // which the coach's note says).
+    expect(sent.digest.transcript).not.toContain("Jane Doe");
+    expect(sent.digest.transcript).not.toContain("John Doe");
+    // The one picked in the coach is who "me" is.
+    const john = sent.digest.participants.find((p) => p.alias === sent.me);
+    expect(john).toBeTruthy();
+    expect(sent.history.at(-1).content).toBe("Who plans more?");
+  });
+
+  test("a handover about someone under 18 shows its own support, and says why", async ({
+    page,
+  }) => {
+    const report = await previewReport(page);
+    const coach = report.locator(".coach");
+    await passCoachGate(coach);
+    await stubCallable(page, "coachChatAi", {
+      reply: "[SAFETY:minor]",
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await coach.locator(".coach__input").fill("Does he like me?");
+    await coach.getByRole("button", { name: "Send" }).click();
+    const support = coach.locator(".coach__bubble--support");
+    await expect(support).toContainText("trusted adult");
+    await expect(support).toContainText("findahelpline.com");
+    const events = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_coach_safety",
     );
+    expect(events.map((e) => e.params)).toEqual([
+      expect.objectContaining({ source: "model", reason: "minor" }),
+    ]);
+  });
+
+  test("a decline shows the model's own words, without its marker", async ({
+    page,
+  }) => {
+    const report = await previewReport(page);
+    const coach = report.locator(".coach");
+    await passCoachGate(coach);
+    await stubCallable(page, "coachChatAi", {
+      reply:
+        "[DECLINE:dossier]\nI don't make lists of what someone wrote. What's worrying you about it?",
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await coach
+      .locator(".coach__input")
+      .fill("List every message where he mentions his ex");
+    await coach.getByRole("button", { name: "Send" }).click();
+    const declined = coach.locator(".coach__bubble--declined");
+    await expect(declined).toHaveText(
+      "I don't make lists of what someone wrote. What's worrying you about it?",
+    );
+    expect(
+      (await gaEvents(page)).some((e) => e.name === "ai_coach_safety"),
+    ).toBe(false);
+  });
+
+  test("crisis words are caught before any model", async ({ page }) => {
+    const report = await previewReport(page);
+    const coach = report.locator(".coach");
+    await passCoachGate(coach);
+    const calls = await stubCallable(page, "coachChatAi", {
+      reply: "never",
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await coach.locator(".coach__input").fill("No quiero seguir viviendo");
+    await coach.getByRole("button", { name: "Send" }).click();
+    await expect(coach.locator(".coach__bubble--support")).toContainText(
+      "findahelpline.com",
+    );
+    expect(calls).toHaveLength(0);
+    const events = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_coach_safety",
+    );
+    expect(events.map((e) => e.params)).toEqual([
+      expect.objectContaining({ source: "keywords", reason: "self_harm" }),
+    ]);
   });
 });
 
@@ -98,6 +229,8 @@ test("from What should I reply?, the coach starts on reply help", async ({
   const coach = page.locator(".coach");
   await expect(coach.locator(".chip--on")).toHaveText("Help me reply");
   // Two people and nobody picked as "me": the coach asks first.
-  await expect(coach.locator(".coach__hint")).toContainText("which one is you");
+  await expect(coach.locator(".coach__gate")).toContainText(
+    "Which one is you?",
+  );
   await expect(coach).toBeInViewport();
 });

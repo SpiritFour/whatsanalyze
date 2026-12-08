@@ -23,15 +23,38 @@ const props = defineProps({
   background: { type: String, default: "" },
   /** Accessible name of the scrolling region. */
   label: { type: String, default: "" },
+  /**
+   * A message to show and mark, by its place among the bubbles (`.cv-msg`):
+   * where a citation of "Ask your chat" points.
+   */
+  focus: { type: Number, default: null },
 });
+
+const FOCUS_CSS = ".cv-msg.cv-focus .cv-bubble{box-shadow:0 0 0 3px #21a68d;}";
 
 const host = ref(null);
 let root = null;
 
 function render() {
   if (!root) return;
-  root.innerHTML = `<style>${props.css}</style><div class="cv-root">${props.html}</div>`;
+  root.innerHTML = `<style>${props.css}${FOCUS_CSS}</style><div class="cv-root">${props.html}</div>`;
   applyBackground();
+  showFocus();
+}
+
+function showFocus() {
+  if (props.focus === null || props.focus === undefined) return;
+  const target = root.querySelectorAll(".cv-msg")[props.focus];
+  if (!target) return;
+  target.classList.add("cv-focus");
+  // Within the preview's own scroll, not the page's, once it is laid out
+  // (it may have just opened in a dialog).
+  requestAnimationFrame(() => {
+    const box = host.value?.getBoundingClientRect();
+    if (!box) return;
+    const at = target.getBoundingClientRect();
+    host.value.scrollTop += at.top - box.top - box.height / 2 + at.height / 2;
+  });
 }
 
 // Set as a property rather than written into the CSS: a photo is megabytes
@@ -51,7 +74,7 @@ onMounted(() => {
   render();
 });
 
-watch(() => [props.html, props.css], render);
+watch(() => [props.html, props.css, props.focus], render);
 watch(() => props.background, applyBackground);
 </script>
 

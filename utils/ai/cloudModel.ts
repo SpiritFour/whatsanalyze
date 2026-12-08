@@ -5,6 +5,7 @@ import type {
   ChatDigest,
   ChatInsights,
   CoachKind,
+  CoachOptions,
   CoachTurn,
 } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
@@ -69,18 +70,28 @@ export async function coachInCloud(
     language: AiLanguage;
     kind: CoachKind;
     history: CoachTurn[];
-    me?: string;
-    context?: string;
-    background?: string;
-  },
-): Promise<{ reply: string; allowance: CloudAllowance; free: boolean }> {
+  } & CoachOptions,
+): Promise<{
+  reply: string;
+  /** The message IDs the reply cites, checked by the function. */
+  cited: string[];
+  allowance: CloudAllowance;
+  free: boolean;
+}> {
   const callable = httpsCallable<
     unknown,
-    { reply: string; remaining: number; limit: number; free?: boolean }
+    {
+      reply: string;
+      cited?: string[];
+      remaining: number;
+      limit: number;
+      free?: boolean;
+    }
   >(functions as any, "coachChatAi", { timeout: 120_000 });
   const { data } = await callable({ ...credentials, ...request });
   return {
     reply: data.reply,
+    cited: data.cited ?? [],
     allowance: { remaining: data.remaining, limit: data.limit },
     free: !!data.free,
   };
