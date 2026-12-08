@@ -15,6 +15,22 @@ export default {
     signalTitle: "WhatsAnalyze - Comment passer de WhatsApp à Signal",
     signalDescription:
       "Passez de WhatsApp à Signal, transférez vos groupes et créez des sauvegardes.",
+    signalGuideTitle: "Exporter une conversation Signal sur iPhone ou Android",
+    signalGuideDescription:
+      "Exporte tes conversations Signal avec ou sans médias, puis ouvre le fichier pour voir les statistiques, utiliser l’IA ou créer un PDF.",
+    signalAnalyzerTitle:
+      "Analyseur de conversations Signal – Statistiques, IA et PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Ouvre ton export Signal. Consulte l’activité, les mots et les émojis, pose une question à l’IA ou crée un PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analyseur de conversations Signal",
+    dropTitle: "Glisse ton export Signal ici",
+    checkedNote: "Étapes mises à jour le {date}",
+    nextText:
+      "Signal exporte toutes les conversations disponibles. Ouvre le fichier dans ton navigateur et choisis une conversation. Garde le main.jsonl ou le ZIP original privé : le choix ne retire pas les autres conversations.",
+    ctaNote:
+      "Lecture dans ton navigateur · ZIP ou main.jsonl · Statistiques gratuites",
   },
   exportGuidePage: {
     heroCta: "Déjà exporté ? Ouvrez votre discussion",
@@ -1437,8 +1453,7 @@ export default {
       "Enregistrez le fichier et déposez-le dans le cadre ci-dessus. Il est lu dans votre navigateur.",
     guideLink: "Guide d'export détaillé pour iPhone et Android",
     faqTitle: "Questions fréquentes",
-    faq1Q:
-      "Existe-t-il un analyseur de conversations WhatsApp par IA gratuit ?",
+    faq1Q: "Puis-je analyser une conversation avec l’IA gratuitement ?",
     faq1A:
       "Oui. L'IA dans le cloud vous offre un aperçu gratuit sans compte : le résumé, la réponse à votre question et un premier aperçu de chaque section. Le rapport complet dans le cloud fait partie de l'abonnement WhatsAnalyze. Le mode sur votre appareil est entièrement gratuit et sans compte : un petit modèle d'IA se télécharge une fois dans votre navigateur et analyse la conversation localement, sur les appareils capables de le faire tourner.",
     faq2Q: "Ma conversation est-elle envoyée quand j'utilise l'IA ?",

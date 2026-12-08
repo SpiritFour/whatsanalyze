@@ -29,13 +29,13 @@
     </div>
 
     <LandingHero
-      :title="showArticle ? landingTitle : $t('analyzeInSeconds')"
+      :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
       :subtitle="
-        showArticle ? landingDescription : $t('homeLanding.heroSubtitle')
+        useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
       "
     >
       <template #title>
-        <span v-if="showArticle"
+        <span v-if="useLandingCopy"
           >{{ brandedTitle.before
           }}<span :style="{ color: selectedMessenger.color }">{{
             brandedTitle.name
@@ -130,19 +130,21 @@
         :attachments="attachments"
         :chat="chat"
         :source="source"
+        :source-name="sourceName"
+        :messenger="chatMessenger"
         :sample="isSample"
         :is-valid-subscription="isSubscriptionValid"
         @rendered="preparing = false"
       />
     </LandingSection>
 
-    <template v-else>
-      <div v-if="showArticle" id="detailed-guide">
-        <slot name="article" />
-      </div>
+    <div v-if="useLandingCopy && $slots.article" id="detailed-guide">
+      <slot name="article" />
+    </div>
 
+    <template v-if="!isShowingChats">
       <LandingSection
-        v-else
+        v-if="!useLandingCopy"
         theme="light"
         :title="$t('homeLanding.previewTitle')"
         :text="$t('homeLanding.previewText')"
@@ -222,7 +224,10 @@
         />
         <MessengerExportSteps v-else :messenger="selectedMessenger" />
 
-        <p class="home-guide-link">
+        <p
+          :id="useLandingCopy && !$slots.article ? 'detailed-guide' : undefined"
+          class="home-guide-link"
+        >
           <NuxtLink :to="exportGuideLink">
             <MessengerLabel
               label="messengerLanding.guideLink"
@@ -234,7 +239,7 @@
       </LandingSection>
 
       <LandingSection
-        v-if="!showArticle"
+        v-if="!useLandingCopy"
         theme="light"
         :eyebrow="$t('home.press.eyebrow')"
       >
@@ -268,7 +273,7 @@
 
       <!-- The heading comes from the section here; on /about the page's own
            hero carries it, so the component itself no longer ships one. -->
-      <LandingSection v-if="!showArticle" theme="light" :title="$t('about')">
+      <LandingSection v-if="!useLandingCopy" theme="light" :title="$t('about')">
         <About />
       </LandingSection>
 
@@ -293,6 +298,7 @@ import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import {
   chatMessenger,
   getSupportedMessenger,
+  messengerGuideLocation,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -348,7 +354,7 @@ export default {
     const selectedMessenger = computed(() =>
       getSupportedMessenger(activeMessenger.value),
     );
-    const showArticle = computed(() =>
+    const useLandingCopy = computed(() =>
       Boolean(
         props.landingTitle &&
         activeMessenger.value === landingMessenger.value?.id,
@@ -389,19 +395,15 @@ export default {
     const wrappedLink = computed(() =>
       localePath(wrappedLandingLocation(selectedMessenger.value.id)),
     );
-    const exportGuideLink = computed(() => {
-      const { guide, analyzer } = selectedMessenger.value;
-      if (guide !== analyzer) return localePath(guide);
-      return showArticle.value
-        ? "#detailed-guide"
-        : localePath({ path: analyzer, hash: "#detailed-guide" });
-    });
+    const exportGuideLink = computed(() =>
+      localePath(messengerGuideLocation(selectedMessenger.value)),
+    );
     return {
       activeMessenger,
       pickedMessenger,
       activeMessengerIndex,
       selectedMessenger,
-      showArticle,
+      useLandingCopy,
       brandedTitle,
       exportGuideLink,
       messengerNames,
@@ -426,6 +428,8 @@ export default {
       isSample: false,
       attachments: undefined,
       source: undefined,
+      sourceName: undefined,
+      chatMessenger: undefined,
       loading: false,
       // A chat is on its way to the results, which are not on screen yet.
       preparing: false,
@@ -499,16 +503,21 @@ export default {
     // that isn't saved, e.g. where the browser refuses storage).
     const sharedChat = this.sharedChat;
     if (sharedChat?.messages?.length) {
-      await this.showChat({
-        messages: sharedChat.messages,
-        attachments: sharedChat.attachments || [],
-        sample: sharedChat.sample,
-        sourceName: sharedChat.sourceName,
-      });
+      const needsMedia =
+        sharedChat.attachments?.length &&
+        !sharedChat.attachments.some(
+          (attachment) => attachment.zipEntry || attachment.decompressedData,
+        );
+      await this.showChat(
+        needsMedia && !sharedChat.sample
+          ? await this.withKeptMedia(sharedChat)
+          : sharedChat,
+        { scroll: this.$route.hash === "#results" },
+      );
       if (!sharedChat.sample) void this.library.adopt(sharedChat.messages);
-      this.$nextTick(() => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      });
+      if (!this.$route.hash) {
+        this.$nextTick(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      }
     } else if (!(await this.restoreSaved())) {
       const savedSession = loadChatSession();
       if (savedSession && savedSession.messages?.length > 0) {
@@ -520,6 +529,7 @@ export default {
               source: savedSession.source || null,
               sample: savedSession.sample,
               sourceName: savedSession.sourceName,
+              messenger: savedSession.messenger,
             }),
           );
           if (!savedSession.sample)
@@ -556,6 +566,8 @@ export default {
       this.messages = undefined;
       this.attachments = undefined;
       this.source = undefined;
+      this.sourceName = undefined;
+      this.chatMessenger = undefined;
 
       await this.$nextTick();
       this.$refs.upload?.focus({ preventScroll: true });
@@ -574,7 +586,14 @@ export default {
           restored.messages,
           restored.source,
         );
-        return attachments ? { ...restored, attachments } : restored;
+        return attachments
+          ? {
+              ...restored,
+              attachments,
+              messenger:
+                restored.messenger ?? kept.selection.messenger ?? "signal",
+            }
+          : restored;
       }
       const file = kept?.file;
       if (!file) return restored;
@@ -650,6 +669,8 @@ export default {
         this.isSample = !!chatObject.sample;
         this.attachments = chatObject.attachments;
         this.source = chatObject.source || null;
+        this.sourceName = chatObject.sourceName ?? this.source?.name;
+        this.chatMessenger = chatObject.messenger ?? this.activeMessenger;
         this.chat = new Chat(chatObject.messages);
         if (!this.isSample) {
           analyticsChat.chatAnalyzed(

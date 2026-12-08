@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "{messenger} AI चैट विश्लेषक",
   upload: "अपनी {messenger} चैट का एक्सपोर्ट यहाँ डालें",
   pdfTitle: "अपनी {messenger} चैट PDF के रूप में सेव करें",
   faqTitle: "{messenger} चैट के बारे में अक्सर पूछे जाने वाले सवाल",

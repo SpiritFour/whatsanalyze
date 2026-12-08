@@ -14,6 +14,21 @@ export default {
     signalTitle: "WhatsAnalyze - Cómo pasar de WhatsApp a Signal",
     signalDescription:
       "Pasa de WhatsApp a Signal, transfiere chats de grupo y crea copias de seguridad.",
+    signalGuideTitle: "Cómo exportar un chat de Signal en iPhone o Android",
+    signalGuideDescription:
+      "Exporta tus chats de Signal con o sin archivos multimedia y abre el archivo para ver estadísticas, usar la IA o crear un PDF.",
+    signalAnalyzerTitle:
+      "Analizador de chats de Signal – Estadísticas, IA y PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Abre tu exportación de Signal. Consulta la actividad, las palabras y los emojis, haz una pregunta a la IA o crea un PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analizador de chats de Signal",
+    dropTitle: "Arrastra tu exportación de Signal aquí",
+    checkedNote: "Pasos actualizados el {date}",
+    nextText:
+      "Signal exporta todos los chats disponibles. Abre el archivo en el navegador y elige uno. Guarda el main.jsonl o el ZIP original en privado: elegir un chat no elimina los demás.",
+    ctaNote: "Se lee en tu navegador · ZIP o main.jsonl · Estadísticas gratis",
   },
   exportGuidePage: {
     heroCta: "¿Ya lo exportaste? Abre tu chat",
@@ -1787,7 +1802,7 @@ export default {
       "Guarda el archivo y arrástralo a la casilla de arriba. Se lee en tu navegador.",
     guideLink: "Guía detallada de exportación para iPhone y Android",
     faqTitle: "Preguntas frecuentes",
-    faq1Q: "¿Existe un analizador de chats de WhatsApp con IA gratis?",
+    faq1Q: "¿Puedo analizar un chat con IA gratis?",
     faq1A:
       "Sí. La IA en la nube te da una vista previa gratis sin cuenta: el resumen, la respuesta a tu pregunta y un primer vistazo a cada sección. El informe completo en la nube forma parte de la suscripción de WhatsAnalyze. El modo en tu dispositivo es totalmente gratis y no necesita cuenta: un pequeño modelo de IA se descarga una vez en tu navegador y analiza el chat localmente, en los dispositivos que pueden ejecutarlo.",
     faq2Q: "¿Se sube mi chat cuando uso la IA?",

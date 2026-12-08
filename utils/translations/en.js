@@ -26,7 +26,7 @@ export default {
   },
   // Not `exportGuide`: Wrapped's messages have a block of that name, and
   // i18n/i18n.config.js spreads them over these, which replaced this one.
-  // The Signal export guide and analyzer (components/landing/SignalPage.vue).
+  // The Signal export guide and analyzer.
   signalPages: {
     navAnalyzer: "Signal chat analyzer",
     dropTitle: "Drop your Signal export here",
@@ -1821,7 +1821,7 @@ export default {
       "Save the file and drop it into the box above. It is read in your browser.",
     guideLink: "Detailed export guide for iPhone and Android",
     faqTitle: "Frequently asked questions",
-    faq1Q: "Is there a free AI WhatsApp chat analyzer?",
+    faq1Q: "Can I analyze a chat with AI for free?",
     faq1A:
       "Yes. The cloud AI gives you a free preview without an account: the summary, the answer to your question and a first look at each section. The full cloud report is part of the WhatsAnalyze subscription. The on-device mode is free in full and needs no account: a small AI model downloads once into your browser and analyzes the chat locally, on devices that can run it.",
     faq2Q: "Is my chat uploaded when I use AI?",

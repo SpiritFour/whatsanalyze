@@ -1818,7 +1818,7 @@ export default {
       "Speichere die Datei und zieh sie in das Feld oben. Sie wird in deinem Browser gelesen.",
     guideLink: "Ausführliche Export-Anleitung für iPhone und Android",
     faqTitle: "Häufige Fragen",
-    faq1Q: "Gibt es eine kostenlose KI-Analyse für WhatsApp-Chats?",
+    faq1Q: "Kann ich einen Chat kostenlos mit KI analysieren?",
     faq1A:
       "Ja. Die Cloud-KI gibt dir eine kostenlose Vorschau ohne Konto: die Zusammenfassung, die Antwort auf deine Frage und einen ersten Blick auf jeden Abschnitt. Der vollständige Cloud-Bericht ist Teil des WhatsAnalyze-Abos. Der Modus auf deinem Gerät ist komplett kostenlos und braucht kein Konto: Ein kleines KI-Modell wird einmal in deinen Browser geladen und analysiert den Chat lokal, auf Geräten, die das schaffen.",
     faq2Q: "Wird mein Chat hochgeladen, wenn ich die KI nutze?",

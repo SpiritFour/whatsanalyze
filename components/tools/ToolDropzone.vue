@@ -35,6 +35,7 @@
       <input
         ref="fileInput"
         type="file"
+        :multiple="multiple"
         accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden-file-input"
         @change="onFileSelected"
@@ -53,7 +54,9 @@
         <h3 class="dropzone-title">
           {{ dropTitle || t("toolDropzone.dropTitle") }}
         </h3>
-        <p class="dropzone-subtitle">{{ t("toolDropzone.dropSubtitle") }}</p>
+        <p class="dropzone-subtitle">
+          {{ dropSubtitle || t("toolDropzone.dropSubtitle") }}
+        </p>
 
         <div class="action-buttons" @click.stop>
           <button type="button" class="btn-primary" @click="triggerFileDialog">
@@ -163,7 +166,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, shallowRef } from "vue";
+import { computed, ref, shallowRef } from "vue";
 import { analyticsSite, analyticsTools } from "~/composables/useAnalytics";
 
 const { t } = useI18n();
@@ -216,6 +219,8 @@ interface Props {
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
   dropTitle?: string;
+  dropSubtitle?: string;
+  multiple?: boolean;
   // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
   messenger?: string;
 }
@@ -223,6 +228,8 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   dropTitle: "",
+  dropSubtitle: "",
+  multiple: false,
   messenger: "whatsapp",
 });
 
@@ -239,6 +246,7 @@ const emit = defineEmits<{
       messages: ChatMessage[];
       attachments: ChatAttachment[];
       source?: ChatSource;
+      messenger?: ParsedChat["messenger"];
       /** The sample chat, whose AI readings were made in advance. */
       sample?: boolean;
     },
@@ -281,11 +289,11 @@ function noteShown(messages: ChatMessage[]) {
 }
 
 const helpOpen = ref(false);
-const helpMessenger = getSupportedMessenger(props.messenger);
+const helpMessenger = computed(() => getSupportedMessenger(props.messenger));
 
 function openHelp(trigger: "link" | "error") {
   helpOpen.value = true;
-  analyticsSite.exportHelp("open", helpMessenger.id, surface, trigger);
+  analyticsSite.exportHelp("open", helpMessenger.value.id, surface, trigger);
 }
 
 function pickFromHelp() {
@@ -469,6 +477,7 @@ function showChat(
     messages,
     attachments,
     source,
+    messenger,
     ...(sample ? { sample } : {}),
   });
 }
@@ -478,7 +487,7 @@ function showChat(
 // selected once there is one.
 onMounted(async () => {
   if (fileInput.value?.files?.length) {
-    void handleFile(fileInput.value.files[0]);
+    void handleFiles(Array.from(fileInput.value.files), "picker");
     return;
   }
   // The chat this visitor already has open, so they don't have to upload it
@@ -577,6 +586,7 @@ async function openSaved(id: string) {
         attachments: opened.attachments,
         durationMs: 0,
         source: opened.source ?? undefined,
+        messenger: opened.messenger,
       },
       opened.sourceName ?? opened.chat.title ?? "WhatsApp Chat",
     );
@@ -602,29 +612,23 @@ async function restoreBackup(file: File) {
 async function onFileSelected(event: Event) {
   const target = event.target as HTMLInputElement;
   if (!target.files || target.files.length === 0) return;
-  await handleFile(target.files[0]);
+  await handleFiles(Array.from(target.files), "picker");
 }
 
-async function handleFile(file: File) {
+async function handleFiles(files: File[], method: "picker" | "drop") {
+  const file = files[0];
+  if (!file) return;
+  if (files.length === 1 && method === "drop" && library.isBackupFile(file)) {
+    return restoreBackup(file);
+  }
   const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsTools.fileUploaded(props.toolType, fileType, "picker");
-  await processInput(file, file.name);
+  analyticsTools.fileUploaded(props.toolType, fileType, method);
+  await processInput(files.length === 1 ? file : files, file.name);
 }
 
 async function onDrop(event: DragEvent) {
   isDragging.value = false;
-  if (!event.dataTransfer?.files || event.dataTransfer.files.length === 0)
-    return;
-  const files = Array.from(event.dataTransfer.files);
-  const file = files[0];
-  if (files.length > 1) {
-    analyticsTools.fileUploaded(props.toolType, "txt", "drop");
-    return processInput(files, file.name);
-  }
-  if (library.isBackupFile(file)) return restoreBackup(file);
-  const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsTools.fileUploaded(props.toolType, fileType, "drop");
-  await processInput(file, file.name);
+  await handleFiles(Array.from(event.dataTransfer?.files ?? []), "drop");
 }
 async function loadSampleChat() {
   loading.value = true;

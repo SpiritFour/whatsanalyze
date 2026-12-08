@@ -14,6 +14,21 @@ export default {
     signalTitle: "WhatsAnalyze - Come passare da WhatsApp a Signal",
     signalDescription:
       "Passa da WhatsApp a Signal, trasferisci le chat di gruppo e crea backup.",
+    signalGuideTitle: "Come esportare una chat di Signal su iPhone o Android",
+    signalGuideDescription:
+      "Esporta le chat di Signal con o senza file multimediali, poi apri il file per vedere le statistiche, usare l’IA o creare un PDF.",
+    signalAnalyzerTitle:
+      "Analizzatore di chat di Signal – Statistiche, IA e PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Apri l’esportazione di Signal. Consulta attività, parole ed emoji, fai una domanda all’IA o crea un PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analizzatore di chat di Signal",
+    dropTitle: "Trascina qui l’esportazione di Signal",
+    checkedNote: "Passaggi aggiornati il {date}",
+    nextText:
+      "Signal esporta tutte le chat disponibili. Apri il file nel browser e scegli una chat. Tieni privato il main.jsonl o lo ZIP originale: la scelta non elimina le altre chat.",
+    ctaNote: "Lettura nel browser · ZIP o main.jsonl · Statistiche gratuite",
   },
   exportGuidePage: {
     heroCta: "Già esportata? Apri la tua chat",
@@ -1412,7 +1427,7 @@ export default {
       "Salva il file e trascinalo nel riquadro qui sopra. Viene letto nel tuo browser.",
     guideLink: "Guida dettagliata all'esportazione per iPhone e Android",
     faqTitle: "Domande frequenti",
-    faq1Q: "Esiste un'analisi gratuita delle chat WhatsApp con IA?",
+    faq1Q: "Posso analizzare una chat con l’IA gratuitamente?",
     faq1A:
       "Sì. L'IA nel cloud ti offre un'anteprima gratuita senza account: il riassunto, la risposta alla tua domanda e un primo sguardo a ogni sezione. Il report completo nel cloud è incluso nell'abbonamento WhatsAnalyze. La modalità sul dispositivo è completamente gratuita e senza account: un piccolo modello di IA viene scaricato una volta nel browser e analizza la chat in locale, sui dispositivi in grado di eseguirlo.",
     faq2Q: "La mia chat viene caricata quando uso l'IA?",

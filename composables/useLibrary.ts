@@ -5,6 +5,7 @@ import type {
   ChatMessage,
   ChatSource,
   SharedChatState,
+  Messenger,
 } from "~/composables/useChatTool";
 import {
   analyticsLibrary,
@@ -52,6 +53,7 @@ export interface SavedChat {
   version: number;
   /** From the export's name; null when that names nobody ("_chat.txt"). */
   title: string | null;
+  messenger?: Messenger;
   /** By how much each wrote, most first. */
   participants: string[];
   aliases: Record<string, string>;
@@ -89,6 +91,7 @@ export interface OpenedChat {
   source: ChatSource | null;
   /** What the page shows as the file's name. */
   sourceName: string | null;
+  messenger?: Messenger;
 }
 
 export interface SavedReading {
@@ -102,6 +105,7 @@ export interface KeepInput {
   messages: ChatMessage[];
   source?: ChatSource | null;
   sourceName?: string | null;
+  messenger?: Messenger;
   /** The sample chat is never kept. */
   sample?: boolean;
 }
@@ -186,6 +190,7 @@ function present(opened: {
         }
       : null,
     sourceName: latest?.name ?? opened.chat.title,
+    messenger: opened.chat.messenger,
   };
 }
 
@@ -440,6 +445,7 @@ export function useLibrary() {
           messages: chat.messages,
           source: chat.source ?? null,
           title: chat.sourceName ?? chat.source?.name ?? null,
+          messenger: chat.messenger,
         },
         { now: Date.now() },
       );
@@ -549,6 +555,7 @@ export function useLibrary() {
     attachments: opened.attachments,
     sourceName: opened.sourceName ?? undefined,
     source: opened.source ?? undefined,
+    messenger: opened.messenger,
   });
 
   // -- what a chat remembers -------------------------------------------------

@@ -123,6 +123,27 @@ test.describe("the export help in the upload box", () => {
     await expect(help).toBeHidden();
   });
 
+  for (const [path, messenger] of [
+    ["/how-to-export-your-signal-chat/", "Signal"],
+    ["/how-to-export-your-instagram-chat/", "Instagram"],
+    ["/tools/ai-chat-analyzer/?messenger=telegram", "Telegram"],
+  ]) {
+    test(`keeps the ${messenger} context for export help on ${path}`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await page
+        .locator("#dropzone-slot")
+        .getByRole("button", { name: "How do I get my chat file?" })
+        .click();
+      await expect(
+        page
+          .getByTestId("export-help")
+          .getByRole("heading", { name: `Get your ${messenger} chat file` }),
+      ).toBeVisible();
+    });
+  }
+
   test("is in the upload box of the tool pages too", async ({ page }) => {
     await page.goto("/tools/message-counter/");
     await page

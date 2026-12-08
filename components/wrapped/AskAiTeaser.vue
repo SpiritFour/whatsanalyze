@@ -33,6 +33,7 @@
 <script lang="ts" setup>
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { messengerQuery } from "~/utils/messengers/supported";
 import { analyticsTools } from "~/composables/useAnalytics";
 
 // AskAiCard, cut down to one line. Its preset chips do not fit under the share
@@ -45,10 +46,15 @@ const own = computed(() => props.own);
 
 const { t } = useI18n();
 const localePath = useLocalePath();
+const route = useRoute();
 const yearPath = computed(() =>
   localePath({
     path: "/tools/ai-chat-analyzer",
-    query: { ask: "year", source: "wrapped" },
+    query: {
+      ask: "year",
+      source: "wrapped",
+      ...messengerQuery(route.query.messenger),
+    },
   }),
 );
 </script>

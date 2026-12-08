@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "KI-Chat-Analyse für {messenger}",
   upload: "Ziehe deinen {messenger}-Chat-Export hierher",
   pdfTitle: "Speichere deinen {messenger}-Chat als PDF",
   faqTitle: "FAQs zu {messenger}-Chats",

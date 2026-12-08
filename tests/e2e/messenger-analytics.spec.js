@@ -73,26 +73,30 @@ test("picking a messenger in the works-with row is counted", async ({
 // The first screen of a phone, with the browser's bars showing, has to hold
 // both ways in: a visitor who never scrolls still sees the upload button and
 // the sample chat. 375×635 is a 5.4" iPhone's Safari.
-test("both upload buttons are on a phone's first screen @mobile @ios", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, "about phone screens");
-  for (const viewport of [page.viewportSize(), { width: 375, height: 635 }]) {
-    await page.setViewportSize(viewport);
-    await page.goto("/");
-    for (const name of ["Select Chat File", "Try With Sample Chat"]) {
-      const box = await page
-        .locator("#dropzone-slot")
-        .getByText(name, { exact: true })
-        .boundingBox();
-      expect(box, `${name} at ${viewport.width}×${viewport.height}`).not.toBe(
-        null,
-      );
-      expect(
-        box.y + box.height,
-        `${name} at ${viewport.width}×${viewport.height}`,
-      ).toBeLessThanOrEqual(viewport.height);
+for (const path of [
+  "/",
+  "/signal-chat-analyzer/",
+  "/instagram-chat-analyzer/",
+  "/facebook-messenger-chat-analyzer/",
+  "/telegram-chat-analyzer/",
+]) {
+  test(`both upload buttons are on a phone's first screen on ${path} @mobile @ios`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "about phone screens");
+    for (const viewport of [page.viewportSize(), { width: 375, height: 635 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      for (const name of ["Select Chat File", "Try With Sample Chat"]) {
+        const box = await page
+          .locator("#dropzone-slot")
+          .getByText(name, { exact: true })
+          .boundingBox();
+        const label = `${name} at ${viewport.width}×${viewport.height}`;
+        expect(box, label).not.toBe(null);
+        expect(box.y + box.height, label).toBeLessThanOrEqual(viewport.height);
+      }
     }
-  }
-});
+  });
+}

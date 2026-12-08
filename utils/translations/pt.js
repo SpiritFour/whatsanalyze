@@ -15,6 +15,22 @@ export default {
     signalTitle: "WhatsAnalyze - Como mudar do WhatsApp para o Signal",
     signalDescription:
       "Muda do WhatsApp para o Signal, transfere conversas de grupo e cria cópias de segurança.",
+    signalGuideTitle:
+      "Como exportar uma conversa do Signal no iPhone ou Android",
+    signalGuideDescription:
+      "Exporta as conversas do Signal com ou sem multimédia e abre o ficheiro para ver estatísticas, usar a IA ou criar um PDF.",
+    signalAnalyzerTitle:
+      "Analisador de conversas do Signal – Estatísticas, IA e PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Abre a exportação do Signal. Vê a atividade, as palavras e os emojis, faz uma pergunta à IA ou cria um PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analisador de conversas do Signal",
+    dropTitle: "Arrasta para aqui a exportação do Signal",
+    checkedNote: "Passos atualizados a {date}",
+    nextText:
+      "O Signal exporta todas as conversas disponíveis. Abre o ficheiro no navegador e escolhe uma. Mantém o main.jsonl ou o ZIP original privado: a escolha não elimina as outras conversas.",
+    ctaNote: "Lido no navegador · ZIP ou main.jsonl · Estatísticas grátis",
   },
   exportGuidePage: {
     heroCta: "Já exportou? Abra sua conversa",
@@ -1417,7 +1433,7 @@ export default {
       "Guarde o ficheiro e arraste-o para a caixa acima. É lido no seu navegador.",
     guideLink: "Guia de exportação detalhado para iPhone e Android",
     faqTitle: "Perguntas frequentes",
-    faq1Q: "Existe um analisador de conversas do WhatsApp com IA grátis?",
+    faq1Q: "Posso analisar uma conversa com IA gratuitamente?",
     faq1A:
       "Sim. A IA na nuvem dá-lhe uma pré-visualização grátis sem conta: o resumo, a resposta à sua pergunta e um primeiro olhar sobre cada secção. O relatório completo na nuvem faz parte da subscrição do WhatsAnalyze. O modo no seu dispositivo é totalmente grátis e não precisa de conta: um pequeno modelo de IA é transferido uma vez para o seu navegador e analisa a conversa localmente, nos dispositivos que o conseguem executar.",
     faq2Q: "A minha conversa é enviada quando uso a IA?",
