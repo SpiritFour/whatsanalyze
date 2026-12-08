@@ -15,6 +15,7 @@
         <ToolDropzone
           ref="dropzone"
           tool-type="ai"
+          :messenger="messenger.id"
           :drop-title="
             t('messengerLanding.upload', { messenger: messenger.name })
           "

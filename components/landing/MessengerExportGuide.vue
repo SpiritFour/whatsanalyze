@@ -21,6 +21,7 @@
       <div id="dropzone-slot" class="messenger-guide__dropzone">
         <ToolDropzone
           tool-type="export_guide"
+          :messenger="app.id"
           :drop-title="
             isSignal
               ? t('signalPages.dropTitle')
