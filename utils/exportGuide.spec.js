@@ -2,10 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { messages } from "./translations";
 
-// The export guide had 12–17k impressions a month at 0.3–0.5% CTR. Besides
-// the steps, people ask what "Export chat" is (about 5.5k impressions in 16
-// months, in English, Arabic and Hindi-English phrasings), why it is missing
-// on WhatsApp Web (about 4.3k), and whether the other person finds out.
+// Besides the steps, people ask what "Export chat" is (in English, Arabic
+// and Hindi-English phrasings), why it is missing on WhatsApp Web, and
+// whether the other person finds out.
 const GUIDES = {
   en: "",
   de: "de/",

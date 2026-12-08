@@ -1,7 +1,7 @@
 /**
  * The export guide as search engines see it: one canonical slash address
- * (most of its historic impressions sit on the old slash-less one), and the
- * short answers above the steps.
+ * (the slash-less one redirects to it), and the short answers above the
+ * steps.
  */
 const { expect, test } = require("./fixtures");
 
