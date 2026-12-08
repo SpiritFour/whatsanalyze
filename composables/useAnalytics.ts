@@ -286,6 +286,19 @@ export const analyticsEcommerce = {
 };
 
 /**
+ * A count as a coarse range for GA4 ("0", "1-3", "4-6", "7+"), so a
+ * dimension has a handful of values. `edges` are each range's upper end.
+ */
+export function countBucket(n: number, edges: number[]): string {
+  let low = 0;
+  for (const edge of edges) {
+    if (n <= edge) return low === edge ? String(edge) : `${low}-${edge}`;
+    low = edge + 1;
+  }
+  return `${low}+`;
+}
+
+/**
  * Where an AI analysis ran; "preview" is the free, shortened cloud run, and
  * "sample" the sample chat's reading, made in advance (utils/ai/sample.ts).
  */
@@ -313,8 +326,9 @@ export const analyticsTools = {
   /**
    * Voice messages written out on the device for the chat PDF (Pro): how
    * many, how long it took and where a run stopped. Never what was said.
-   * The model runs on the visitor's CPU, so this is how we see whether it
-   * works on phones.
+   * The model runs on the visitor's device, so this is how we see whether it
+   * works on phones: which model ("base", or "small" for "more accurate")
+   * and where its encoder ran ("webgpu", or "wasm" for the CPU).
    */
   voiceTranscribe(
     outcome: "started" | "finished" | "stopped" | "failed",
@@ -327,6 +341,8 @@ export const analyticsTools = {
       language?: string;
       phase?: string;
       reason?: string;
+      model?: string;
+      device?: string;
     } = {},
   ) {
     trackEvent(`voice_transcribe_${outcome}`, {
@@ -341,6 +357,8 @@ export const analyticsTools = {
       voice_language: details.language,
       phase: details.phase,
       reason: details.reason?.slice(0, 100),
+      voice_model: details.model,
+      voice_device: details.device,
     });
   },
   /** The Print button printed the PDF, the free preview or the whole chat. */
@@ -472,9 +490,51 @@ export const analyticsTools = {
     });
   },
 
-  /** The coach showed support resources instead of an answer. */
-  aiCoachSafety(source: "keywords" | "model") {
-    trackEvent("ai_coach_safety", { source });
+  /**
+   * The coach showed support resources instead of an answer. `source`: the
+   * keyword check on what the reader typed, or the model's handover.
+   * `reason`: self_harm, danger or minor, as the model gave it (the keyword
+   * check is self-harm only); "unknown" when it gave none.
+   */
+  aiCoachSafety(source: "keywords" | "model", reason?: string | null) {
+    trackEvent("ai_coach_safety", { source, reason: reason ?? "unknown" });
+  },
+
+  /**
+   * "Ask your chat": one of the suggested questions was picked. `suggestion`
+   * is its id ("into_1", "none_2", "topic"), never its text.
+   */
+  aiCoachSuggestionClick(mode: "local" | "cloud", suggestion: string) {
+    trackEvent("ai_coach_suggestion_click", { ai_mode: mode, suggestion });
+  },
+
+  /** A cited message was opened in the chat view. */
+  aiCoachCitationOpen(mode: "local" | "cloud") {
+    trackEvent("ai_coach_citation_open", { ai_mode: mode });
+  },
+
+  /**
+   * An answer came back (or a handover, or a decline). Counts in buckets,
+   * never the text: how much of the chat was read for it, how many messages
+   * it cites, and how many cited IDs were dropped as never sent. `scope`:
+   * global, specific, whole (the chat fit the budget) or local.
+   */
+  aiCoachAnswer(answer: {
+    mode: "local" | "cloud";
+    outcome: "answer" | "safety" | "decline";
+    scope: string;
+    read: number;
+    cited: number;
+    dropped: number;
+  }) {
+    trackEvent("ai_coach_answer", {
+      ai_mode: answer.mode,
+      outcome: answer.outcome,
+      question_scope: answer.scope,
+      messages_read: countBucket(answer.read, [0, 100, 500, 2000, 5000]),
+      messages_cited: countBucket(answer.cited, [0, 1, 3, 6]),
+      citations_dropped: countBucket(answer.dropped, [0, 1, 3]),
+    });
   },
 
   /*

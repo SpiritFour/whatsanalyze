@@ -39,6 +39,7 @@ export const localizedPages = [
   "tools/whatsapp-to-pdf",
   "tools/voice-message-transcription",
   "what-brandon-thinks-alternative",
+  "what-brandon-thinks-promo-code",
   "wrapped",
   "wrapped/results",
   "wrapped/subscription/success",

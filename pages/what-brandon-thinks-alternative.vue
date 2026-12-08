@@ -81,7 +81,73 @@
           </tbody>
         </table>
       </div>
-      <p class="compare__source">{{ t("brandonAlt.compareSource") }}</p>
+      <CompetitorSources
+        :lead="sourceLead"
+        :site="COMPETITOR_SITE"
+        :pages="['faq', 'membership', 'privacy', 'terms']"
+      />
+    </LandingSection>
+
+    <!-- What people ask about What Brandon Thinks besides its name: whether
+         it is safe, whether it is free, Ask Brandon, codes and the price.
+         Each answer is what What Brandon Thinks says on its own pages,
+         linked under it, next to what we say about us. -->
+    <LandingSection
+      id="safe"
+      theme="white"
+      :eyebrow="t('brandonAlt.safeEyebrow')"
+      :title="t('brandonAlt.safeTitle')"
+      :text="t('brandonAlt.safeText')"
+    >
+      <div class="sides">
+        <div v-for="side in safeSides" :key="side.title" class="side">
+          <h3 class="side__title">{{ side.title }}</h3>
+          <ul class="side__list">
+            <li v-for="line in side.lines" :key="line">{{ line }}</li>
+          </ul>
+        </div>
+      </div>
+      <CompetitorSources
+        :lead="sourceLead"
+        :site="COMPETITOR_SITE"
+        :pages="['privacy', 'faq']"
+      />
+    </LandingSection>
+
+    <LandingSection
+      id="price"
+      theme="light"
+      :eyebrow="t('brandonAlt.priceEyebrow')"
+      :title="t('brandonAlt.priceTitle')"
+    >
+      <LandingCards :items="priceCards" />
+      <CompetitorSources
+        :lead="sourceLead"
+        :site="COMPETITOR_SITE"
+        :pages="['faq', 'membership', 'ultimate', 'referrals', 'terms']"
+      />
+    </LandingSection>
+
+    <LandingSection
+      id="ask-brandon"
+      theme="white"
+      :eyebrow="t('brandonAlt.coachEyebrow')"
+      :title="t('brandonAlt.coachTitle')"
+      :text="t('brandonAlt.coachText')"
+    >
+      <div class="sides">
+        <div v-for="side in coachSides" :key="side.title" class="side">
+          <h3 class="side__title">{{ side.title }}</h3>
+          <ul class="side__list">
+            <li v-for="line in side.lines" :key="line">{{ line }}</li>
+          </ul>
+        </div>
+      </div>
+      <CompetitorSources
+        :lead="sourceLead"
+        :site="COMPETITOR_SITE"
+        :pages="['membership', 'faq']"
+      />
     </LandingSection>
 
     <LandingSection
@@ -114,11 +180,17 @@ import { analyticsTools } from "~/composables/useAnalytics";
 import AiReport from "~/components/ai/AiReport.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import { scrollToDropzone } from "~/composables/useToolPage";
+import CompetitorSources from "~/components/landing/CompetitorSources.vue";
+
+import {
+  BRANDON_CHECKED as COMPETITOR_CHECKED,
+  BRANDON_SITE as COMPETITOR_SITE,
+} from "~/config/competitors";
 
 export default {
-  components: { AiReport, ToolDropzone },
+  components: { AiReport, ToolDropzone, CompetitorSources },
   setup() {
-    const { t, locale } = useI18n();
+    const { t, locale, localeProperties } = useI18n();
     const localePath = useLocalePath();
 
     useSeoMeta({
@@ -129,7 +201,7 @@ export default {
     });
 
     const rows = computed(() =>
-      [1, 2, 3, 4, 5].map((i) => ({
+      [1, 2, 3, 4, 5, 6].map((i) => ({
         label: t(`brandonAlt.row${i}Label`),
         us: t(`brandonAlt.row${i}Us`, {
           price: formatPrice(SUBSCRIPTION_PRICE, locale.value),
@@ -176,6 +248,41 @@ export default {
 
     useToolSchema({ faqItems: faq });
 
+    const price = computed(() => formatPrice(SUBSCRIPTION_PRICE, locale.value));
+    const sourceLead = computed(() =>
+      t("brandonAlt.sourceLead", {
+        // UTC on both ends, or a reader west of Greenwich is told the day
+        // before.
+        date: new Intl.DateTimeFormat(localeProperties.value.language, {
+          dateStyle: "long",
+          timeZone: "UTC",
+        }).format(new Date(`${COMPETITOR_CHECKED}T00:00:00Z`)),
+      }),
+    );
+    const lines = (prefix, count) =>
+      Array.from({ length: count }, (_, i) =>
+        t(`brandonAlt.${prefix}${i + 1}`),
+      );
+    const safeSides = computed(() => [
+      { title: t("brandonAlt.safeThemTitle"), lines: lines("safeThem", 6) },
+      { title: t("brandonAlt.safeUsTitle"), lines: lines("safeUs", 4) },
+    ]);
+    const coachSides = computed(() => [
+      { title: t("brandonAlt.coachThemTitle"), lines: lines("coachThem", 3) },
+      { title: t("brandonAlt.coachUsTitle"), lines: lines("coachUs", 3) },
+    ]);
+    const priceCards = computed(() =>
+      [1, 2, 3].map((i) => ({
+        icon: [
+          "mdi-tag-outline",
+          "mdi-gift-outline",
+          "mdi-ticket-percent-outline",
+        ][i - 1],
+        title: t(`brandonAlt.priceCard${i}Title`),
+        text: t(`brandonAlt.priceCard${i}Text`, { price: price.value }),
+      })),
+    );
+
     const aiPath = computed(() => localePath("/tools/ai-chat-analyzer"));
     const trackCta = () =>
       analyticsTools.ctaClick("brandon_alternative", "other");
@@ -201,6 +308,11 @@ export default {
         analyticsTools.ctaClick("brandon_alternative", "scroll_to_dropzone");
       },
       rows,
+      COMPETITOR_SITE,
+      sourceLead,
+      safeSides,
+      coachSides,
+      priceCards,
       exampleReport,
       pillars,
       faq,
@@ -320,9 +432,41 @@ export default {
   text-align: center;
 }
 
-.compare__source {
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  opacity: 0.7;
+// Two columns side by side: what What Brandon Thinks says, what we do.
+.sides {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  text-align: left;
+
+  @media (min-width: 800px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.side {
+  padding: 1.4rem 1.5rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.03);
+
+  // Ours, as in the table above.
+  &:nth-child(2) {
+    background: rgba(33, 166, 141, 0.08);
+  }
+}
+
+.side__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.side__list {
+  margin: 0;
+  padding-left: 1.2rem;
+
+  li + li {
+    margin-top: 0.55rem;
+  }
 }
 </style>

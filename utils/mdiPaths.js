@@ -2,7 +2,7 @@
 //
 // Vuetify's `mdi` icon set is the Material Design webfont: 300 KB of
 // render-blocking CSS declaring all 7,462 icon classes, plus a 393 KB woff2,
-// for the 82 icons below. plugins/vuetify-icons.js swaps it for an SVG set
+// for the 88 icons below. plugins/vuetify-icons.js swaps it for an SVG set
 // that reads this map, so `<v-icon>mdi-...</v-icon>` keeps working unchanged.
 //
 // Adding an icon to a template means adding it here. scripts/check-mdi-icons.js
@@ -10,6 +10,7 @@
 import {
   mdiAccountClockOutline,
   mdiAccountMultipleOutline,
+  mdiAccountMultiplePlusOutline,
   mdiAccountOutline,
   mdiAlertCircleOutline,
   mdiArrowRight,
@@ -50,6 +51,7 @@ import {
   mdiFormatLineSpacing,
   mdiFormatListNumbered,
   mdiFormatQuoteOpen,
+  mdiGiftOutline,
   mdiGithub,
   mdiHeartHalfFull,
   mdiHeartOutline,
@@ -81,7 +83,9 @@ import {
   mdiStarFourPointsOutline,
   mdiStarShootingOutline,
   mdiSwapHorizontal,
+  mdiTagOutline,
   mdiTextBoxSearchOutline,
+  mdiTicketPercentOutline,
   mdiTimerSand,
   mdiTimerSandComplete,
   mdiToolboxOutline,
@@ -91,6 +95,7 @@ import {
   mdiCloudOutline,
   mdiCreationOutline,
   mdiMinusCircleOutline,
+  mdiEyeOutline,
 } from "@mdi/js";
 
 export const mdiPaths = {
@@ -99,6 +104,8 @@ export const mdiPaths = {
   "mdi-cloud-outline": mdiCloudOutline,
   "mdi-account-clock-outline": mdiAccountClockOutline,
   "mdi-account-multiple-outline": mdiAccountMultipleOutline,
+  "mdi-account-multiple-plus-outline": mdiAccountMultiplePlusOutline,
+  "mdi-eye-outline": mdiEyeOutline,
   "mdi-account-outline": mdiAccountOutline,
   "mdi-alert-circle-outline": mdiAlertCircleOutline,
   "mdi-arrow-right": mdiArrowRight,
@@ -139,6 +146,7 @@ export const mdiPaths = {
   "mdi-format-line-spacing": mdiFormatLineSpacing,
   "mdi-format-list-numbered": mdiFormatListNumbered,
   "mdi-format-quote-open": mdiFormatQuoteOpen,
+  "mdi-gift-outline": mdiGiftOutline,
   "mdi-github": mdiGithub,
   "mdi-heart-half-full": mdiHeartHalfFull,
   "mdi-heart-outline": mdiHeartOutline,
@@ -170,7 +178,9 @@ export const mdiPaths = {
   "mdi-star-four-points-outline": mdiStarFourPointsOutline,
   "mdi-star-shooting-outline": mdiStarShootingOutline,
   "mdi-swap-horizontal": mdiSwapHorizontal,
+  "mdi-tag-outline": mdiTagOutline,
   "mdi-text-box-search-outline": mdiTextBoxSearchOutline,
+  "mdi-ticket-percent-outline": mdiTicketPercentOutline,
   "mdi-timer-sand": mdiTimerSand,
   "mdi-timer-sand-complete": mdiTimerSandComplete,
   "mdi-toolbox-outline": mdiToolboxOutline,
