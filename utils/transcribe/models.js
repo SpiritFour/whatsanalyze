@@ -106,14 +106,15 @@ export async function detectVoiceDevice(gpu = globalThis.navigator?.gpu) {
 
 /**
  * About how many seconds of work a second of audio takes, by model and
- * device, as measured on a laptop for the PR that added WebGPU. Phones are
- * slower; the progress says so as it goes.
+ * device, as measured on a laptop (M1 Pro, Chrome, one CPU thread) for the
+ * PR that added WebGPU: base 0.45 on the CPU and 0.13–0.17 with WebGPU,
+ * small 1.7 and 0.43–0.46. Phones are slower; the progress says so.
  *
  * @param {VoiceModel} model
  * @param {VoiceDevice} device
  */
 export function workPerAudioSecond(model, device) {
   const gpu = device === "webgpu";
-  if (voiceModelOrDefault(model) === "small") return gpu ? 0.4 : 1.2;
+  if (voiceModelOrDefault(model) === "small") return gpu ? 0.45 : 1.7;
   return gpu ? 0.15 : 0.5;
 }
