@@ -1198,6 +1198,7 @@ export default {
     heroTitle: "幾秒鐘分析你的 {messenger}",
     heroMessenger: "{messenger} 聊天",
     worksWith: "支援",
+    moreMessengers: "顯示另外 {count} 個應用程式",
     howToExport: "如何匯出你的 {messenger} 聊天",
     wrappedButton: "查看你的故事",
     wrappedNav: "年度回顧 — 將聊天化為故事",

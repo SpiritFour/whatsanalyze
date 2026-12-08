@@ -685,6 +685,17 @@ export const analyticsChat = {
     });
   },
 
+  /** "+N" in the "works with" row, opening the apps it didn't show. */
+  messengersExpanded(hiddenCount: number) {
+    trackEvent("expand_messengers", {
+      hidden_count: hiddenCount,
+      source_page:
+        typeof window !== "undefined"
+          ? cleanPath(window.location.pathname)
+          : undefined,
+    });
+  },
+
   participantChanged() {
     trackEvent("select_participant", { action: "change_ego" });
   },

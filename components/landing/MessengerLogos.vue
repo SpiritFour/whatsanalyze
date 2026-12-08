@@ -8,7 +8,7 @@
       $t("homeLanding.worksWith")
     }}</span>
     <ul class="messenger-logos__list">
-      <li v-for="app in messengers" :key="app.id">
+      <li v-for="app in visible" :key="app.id">
         <button
           type="button"
           class="messenger-logos__badge"
@@ -26,15 +26,37 @@
           <span class="messenger-logos__name">{{ app.name }}</span>
         </button>
       </li>
+      <li v-if="hiddenCount > 0">
+        <button
+          type="button"
+          class="messenger-logos__badge messenger-logos__more"
+          data-testid="messengers-more"
+          aria-expanded="false"
+          :aria-label="$t('homeLanding.moreMessengers', { count: hiddenCount })"
+          @click="showAll"
+        >
+          +{{ hiddenCount }}
+        </button>
+      </li>
     </ul>
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, ref } from "vue";
-import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
+import { analyticsChat } from "~/composables/useAnalytics";
+import {
+  browserRegion,
+  messengersByUse,
+  shownMessengers,
+} from "~/utils/messengers/popularity";
 
-defineProps({ modelValue: { type: String, required: true } });
+const props = defineProps({
+  modelValue: { type: String, required: true },
+  // The app a messenger page is about (the Signal analyzer: "signal"),
+  // shown even when another app is picked.
+  pageMessenger: { type: String, default: null },
+});
 
 const { locale } = useI18n();
 // Known only in the browser: the prerendered page orders by language alone.
@@ -43,6 +65,24 @@ onMounted(() => {
   region.value = browserRegion(locale.value, navigator.languages);
 });
 const messengers = computed(() => messengersByUse(locale.value, region.value));
+// WhatsApp and the two apps most used where the visitor is; the rest behind
+// "+N" (utils/messengers/popularity.js has the data behind the order).
+const expanded = ref(false);
+const visible = computed(() =>
+  expanded.value
+    ? messengers.value
+    : shownMessengers(messengers.value, [
+        props.modelValue,
+        props.pageMessenger,
+      ]),
+);
+const hiddenCount = computed(
+  () => messengers.value.length - visible.value.length,
+);
+const showAll = () => {
+  analyticsChat.messengersExpanded(hiddenCount.value);
+  expanded.value = true;
+};
 defineEmits(["update:modelValue"]);
 </script>
 
@@ -107,6 +147,10 @@ defineEmits(["update:modelValue"]);
     background-color: color-mix(in srgb, var(--brand) 8%, transparent);
     color: var(--brand);
   }
+}
+
+.messenger-logos__more {
+  font-variant-numeric: tabular-nums;
 }
 
 .messenger-logos__logo {

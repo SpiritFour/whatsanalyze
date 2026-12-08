@@ -1295,6 +1295,7 @@ export default {
     heroTitle: "{messenger}を数秒で分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
+    moreMessengers: "ほかの{count}個のアプリを表示",
     howToExport: "{messenger} チャットのエクスポート方法",
     wrappedButton: "自分のストーリーを見る",
     wrappedNav: "Wrapped — ストーリーとしてのチャット",

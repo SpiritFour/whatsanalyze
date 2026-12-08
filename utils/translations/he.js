@@ -1241,6 +1241,7 @@ export default {
     heroTitle: "נתחו את ה-{messenger} שלכם בשניות",
     heroMessenger: "צ'אט {messenger}",
     worksWith: "עובד עם",
+    moreMessengers: "הצגת {count} אפליקציות נוספות",
     howToExport: "איך מייצאים את צ'אט ה-{messenger} שלכם",
     wrappedButton: "ראו את הסיפור שלכם",
     wrappedNav: "Wrapped — צ'אט כסיפור",
