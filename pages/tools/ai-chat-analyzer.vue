@@ -589,6 +589,7 @@ import {
   type LocalModel,
   type LocalUnavailable,
 } from "~/utils/ai/localModel";
+import { onDeviceLanguage, sampleLanguage } from "~/utils/ai/languages";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { rateWindow } from "~/utils/ai/loadProgress";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -809,6 +810,8 @@ const coverage = ref<{
 const reportQuestion = ref("");
 /** What it was asked, for whether it can be sent (utils/ai/sendReading.js). */
 const reportAsked = ref<AiReportData["asked"]>(null);
+/** The language it is written in, which can differ from the page's. */
+const reportLanguage = ref<AiLanguage | null>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
 // Back from subscribing with the preview still shown: get the full report.
@@ -836,6 +839,7 @@ const report = computed<AiReportData | null>(() =>
         insights: insights.value,
         question: reportQuestion.value,
         asked: reportAsked.value,
+        language: reportLanguage.value,
         ranOn: ranOn.value ?? "local",
         coverage: coverage.value,
         locked: locked.value,
@@ -862,6 +866,8 @@ const downloadGb = computed(() =>
   }),
 );
 
+// The cloud writes every language in AI_LANGUAGES; any other locale gets
+// English. On device, onDeviceLanguage narrows it further.
 const language = computed<AiLanguage>(() =>
   locale.value in AI_LANGUAGES ? (locale.value as AiLanguage) : "en",
 );
@@ -881,11 +887,13 @@ function findSampleReadings() {
   sampleReadings.value = null;
   const chat = messages.value;
   if (!isSample.value || !chat) return;
-  sampleLookup = loadSampleReadings(language.value).then((readings) => {
-    if (!readings || messages.value !== chat) return;
-    const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
-    if (matchesSample(readings, digest)) sampleReadings.value = readings;
-  });
+  sampleLookup = loadSampleReadings(sampleLanguage(language.value)).then(
+    (readings) => {
+      if (!readings || messages.value !== chat) return;
+      const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
+      if (matchesSample(readings, digest)) sampleReadings.value = readings;
+    },
+  );
 }
 watch(language, findSampleReadings);
 /** A question of the visitor's own: the sample has no reading for it. */
@@ -906,6 +914,7 @@ function showReport(r: AiReportData) {
   insights.value = r.insights;
   reportQuestion.value = r.question;
   reportAsked.value = r.asked ?? null;
+  reportLanguage.value = r.language ?? null;
   ranOn.value = r.ranOn;
   coverage.value = r.coverage ?? null;
   locked.value = r.locked ?? null;
@@ -1364,7 +1373,7 @@ async function run(mode: Mode, via?: "fallback") {
       const local = await analyzeLocally(
         localModel.value!,
         digest,
-        language.value,
+        onDeviceLanguage(language.value) as AiLanguage,
         onLocalProgress,
         // The preset picks which counts and excerpt answer it.
         ask && { ...ask, preset: askedPreset.value },
@@ -1388,6 +1397,10 @@ async function run(mode: Mode, via?: "fallback") {
       // Told who the reader is, the AI wrote to them as "you".
       toReader: !!ask?.me,
     };
+    reportLanguage.value =
+      mode === "cloud"
+        ? language.value
+        : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
     coverage.value = {
       total: digest.totalMessages,
@@ -1500,6 +1513,7 @@ async function showSampleReading(via?: "fallback") {
     // The sample's readings that need a "me" were written to that side
     toReader: !!presets.value.find((p) => p.id === question.value)?.needsMe,
   };
+  reportLanguage.value = sampleLanguage(language.value) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
   coverage.value = {
     total: digest.totalMessages,
@@ -1725,7 +1739,7 @@ useToolSchema({
 .mode-grid {
   display: grid;
   gap: 1.25rem;
-  text-align: left;
+  text-align: start;
 }
 
 .mode-card {
@@ -1841,7 +1855,7 @@ useToolSchema({
 
 .sent-preview {
   margin-top: 1.5rem;
-  text-align: left;
+  text-align: start;
 
   summary {
     cursor: pointer;
@@ -1903,7 +1917,7 @@ useToolSchema({
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    text-align: left;
+    text-align: start;
     background: #fff;
     border: 1px solid rgba(29, 29, 31, 0.12);
     border-radius: 16px;
@@ -2022,7 +2036,7 @@ useToolSchema({
 }
 
 .ask {
-  text-align: left;
+  text-align: start;
   background: #fff;
   border-radius: 20px;
   padding: clamp(1.2rem, 3vw, 1.6rem);
@@ -2098,7 +2112,7 @@ useToolSchema({
 }
 
 .report-wrap {
-  text-align: left;
+  text-align: start;
   display: grid;
   gap: 1.5rem;
 }

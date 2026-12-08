@@ -275,9 +275,11 @@ export function sample(lines, maxChars) {
 
 /**
  * Put the real names back wherever the model wrote a placeholder — including
- * where it translated "Person" into the language it was asked to answer in.
+ * where it translated "Person" into the language it was asked to answer in,
+ * then with or without a space ("人物A", "사람 A", "אדם A").
  */
-const PLACEHOLDER = /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g;
+const PLACEHOLDER =
+  /(?:\b(?:Person|Persona|Personne|Pessoa)\s+|(?:人物|パーソン|사람|인물|व्यक्ति|אדם) ?)([A-Z]{1,2})\b/g;
 
 export function restoreNames(insights, names) {
   const restore = (text) =>

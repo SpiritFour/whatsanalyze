@@ -90,7 +90,7 @@ const sampleLink = computed(() =>
 .sent {
   display: grid;
   gap: 1.5rem;
-  text-align: left;
+  text-align: start;
 }
 
 .sent__intro {

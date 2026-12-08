@@ -275,6 +275,38 @@ describe("restoreNames", () => {
       ),
     ).toEqual({ summary: "Ana y Luc, Ana, Person C" });
   });
+
+  test("puts names back in scripts that write no spaces, and in translations there", () => {
+    const names = { "Person A": "美咲", "Person B": "健太" };
+    expect(
+      restoreNames(
+        {
+          summary: "Person Aさんは計画担当で、Person Bは返信が遅い。",
+          vibe: "人物Aと人物Bの旅",
+          people: [{ name: "Person A", role: "計画係", style: "パーソンB" }],
+        },
+        names,
+      ),
+    ).toEqual({
+      summary: "美咲さんは計画担当で、健太は返信が遅い。",
+      vibe: "美咲と健太の旅",
+      people: [{ name: "美咲", role: "計画係", style: "健太" }],
+    });
+    expect(
+      restoreNames(
+        {
+          summary: "사람 A는 Person B에게 먼저 연락해요.",
+          vibe: "व्यक्ति A और Person B",
+          answer: "אדם A מתכננת, Person B משלם.",
+        },
+        { "Person A": "Noa", "Person B": "Yoni" },
+      ),
+    ).toEqual({
+      summary: "Noa는 Yoni에게 먼저 연락해요.",
+      vibe: "Noa और Yoni",
+      answer: "Noa מתכננת, Yoni משלם.",
+    });
+  });
 });
 
 describe("splitParts", () => {
