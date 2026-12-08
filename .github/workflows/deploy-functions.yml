@@ -85,3 +85,9 @@ jobs:
             --only functions,firestore:rules \
             --project "${{ inputs.project }}" \
             --non-interactive --force
+          # The share picture pages (share.whatsanalyze.com), a Hosting site
+          # of their own that hands /p/** to sharePicture: after the function.
+          npx -y firebase-tools@latest deploy --config firebase.share.json \
+            --only hosting:share \
+            --project "${{ inputs.project }}" \
+            --non-interactive
