@@ -134,6 +134,10 @@ const guides = computed(() => [
     to: localePath("/what-brandon-thinks-alternative"),
     label: t("brandonAlt.navLabel"),
   },
+  {
+    to: localePath("/what-brandon-thinks-promo-code"),
+    label: t("brandonPromo.navLabel"),
+  },
 ]);
 
 const company = computed(() => [

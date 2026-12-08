@@ -52,7 +52,7 @@ export const messages = {
       cardStatsTitle: "Chat statistics",
       cardStatsText:
         "Who writes the most, when you text, your top words and emojis. Free.",
-      cardAiTitle: "AI reading",
+      cardAiTitle: "AI chat analysis",
       cardAiText:
         "AI answers your question about the chat: who makes more effort, the vibe, recurring topics. On your device or anonymized in the cloud.",
       cardPdfTitle: "Chat as PDF",
@@ -616,6 +616,63 @@ export const messages = {
       disclaimer:
         "What Brandon Thinks is a trademark of its respective owner. WhatsAnalyze is not affiliated with or endorsed by it. AI analyses are for reflection, not professional advice.",
     },
+    brandonPromo: {
+      navLabel: "What Brandon Thinks promo code",
+      seoTitle:
+        "What Brandon Thinks Promo Code {year}: What Actually Works – WhatsAnalyze",
+      seoDescription:
+        "Looking for a What Brandon Thinks promo code? We found no working public code. Here's what does save money: a free AI chat analysis, and Pro for {intro} in the first month instead of {price}.",
+      heroTitle:
+        "Looking for a What Brandon Thinks promo code? Here's a better deal.",
+      heroSubtitle:
+        "We couldn't find a public What Brandon Thinks code that works, and the ones on coupon sites aren't verified. WhatsAnalyze reads your chat with AI for free, and Pro costs just {intro} for the first month.",
+      heroCta: "Or try the free AI analysis first",
+      heroNote:
+        "No code needed · No account · In free mode your chat never leaves your device",
+      dealLabel: "No code needed",
+      dealTitle: "First month of WhatsAnalyze Pro",
+      dealOff: "−{percent}%",
+      dealTerms:
+        "Then {price}/month, cancel anytime. Applied automatically at checkout.",
+      dealButton: "Get Pro for {intro}",
+      dealPdf:
+        "Just want the PDF? The full chat PDF is {pdf} instead of {pdfList}, once.",
+      optionsEyebrow: "Your options",
+      optionsTitle: "Ways to pay less, or nothing at all",
+      optionsText:
+        "No secret code required. These are the ways we could confirm, cheapest first.",
+      option1Title: "Free AI analysis on WhatsAnalyze",
+      option1Text:
+        "The vibe of your chat, who puts in the effort, your recurring topics. It runs in your browser: free, no account, no limit on chats.",
+      option2Title: "Pro for {intro} the first month",
+      option2Text:
+        "The deeper cloud AI analysis and unlimited PDF exports, {percent}% off your first month. Nothing to copy or enter.",
+      option2Link: "See Pro",
+      option1Link: "Try it free",
+      option3Title: "What Brandon Thinks' free preview",
+      option3Text:
+        "Its site shows part of your report before you pay. You don't need a code for that.",
+      option4Title: "What Brandon Thinks' referral program",
+      option4Text:
+        "According to its FAQ, you get a free report for each friend who unlocks theirs.",
+      uploadTitle: "Start with the free analysis",
+      faqTitle: "Promo code questions",
+      faq1Q: "Is there a What Brandon Thinks promo code?",
+      faq1A:
+        "We didn't find a public code that works. We found none on its own site, and the codes listed on coupon sites aren't verified. The ways to pay less that we could confirm are its free preview and its referral program, or a free alternative like WhatsAnalyze.",
+      faq2Q: "Do I need a code for the WhatsAnalyze discount?",
+      faq2A:
+        "No. Pro's first month is {intro} instead of {price}, and checkout applies it automatically. There's nothing to copy or enter.",
+      faq3Q: "What happens after the first month?",
+      faq3A:
+        "Pro renews at {price}/month. You can cancel anytime before it renews.",
+      faq4Q: "Is WhatsAnalyze free without Pro?",
+      faq4A:
+        "Yes. Chat statistics and the on-device AI analysis are free, with no account and no limit on how many chats you analyze. Pro adds the deeper cloud AI and unlimited PDF exports.",
+      compareLink: "Compare WhatsAnalyze and What Brandon Thinks side by side",
+      ctaTitle: "Skip the code hunt: Pro for {intro}",
+      ctaNote: "No code needed · Cancel anytime",
+    },
     relationshipProof: {
       seoTitle:
         "Prove Your Relationship with WhatsApp Chats – Visa & Immigration Evidence",
@@ -703,6 +760,10 @@ export const messages = {
     // The closing slide of /wrapped/results, leading on to the AI analyzer.
     wrappedAiTeaser: {
       text: "Pick a question, then add the same chat export on the next page.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Want more than numbers? The AI reads the same chat and tells you who puts in more effort, the vibe and what keeps coming up.",
+      landingLink: "AI WhatsApp chat analyzer",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -1456,10 +1517,9 @@ export const messages = {
         "We can't tell whether you're on Wi-Fi. The on-device AI needs a one-time download of about {gb} GB — on mobile data that can use up your data plan or cost extra.",
       dataContinue: "Download anyway",
       dataCancel: "Wait for Wi-Fi",
-      seoTitle:
-        "AI WhatsApp Chat Analyzer – Relationship Reading, Free Preview",
+      seoTitle: "AI WhatsApp Chat Analyzer – AI Chat Analysis, Free Preview",
       seoDescription:
-        "Let AI read your WhatsApp chat: are they into you, who puts in more effort, what keeps coming up? Anonymized on your device first. Free preview.",
+        "AI chat analysis for WhatsApp: are they into you, who puts in more effort, what keeps coming up? Anonymized on your device first. Free preview, no account.",
       ogTitle: "AI WhatsApp Chat Analyzer",
       ogDescription:
         "Let AI read your WhatsApp chat and tell you who is who, how you interact and what you talk about — privately on your device or in the cloud.",
@@ -1567,9 +1627,46 @@ export const messages = {
       reportDisclaimer:
         "AI can misread context and irony. Take this as a fun perspective, not a verdict.",
       tryCloud: "Compare with the cloud AI",
-      coachTitle: "Keep talking",
+      coachTitle: "Ask your chat",
       coachText:
-        "Ask anything about this chat, or paste a message you're about to send and get a calmer, clearer version.",
+        "Ask anything about this chat and see the messages each answer comes from. Or paste a message you're about to send and get a calmer, clearer version.",
+      coachSuggestions: "Try asking:",
+      coachRead: "Read {messages} messages from {conversations} conversations",
+      coachSeeSent: "see what was sent",
+      coachSentNote:
+        "Your question and these excerpts went to OpenAI to answer it. Names were replaced on your device first; renaming can miss nicknames or names written differently.",
+      coachSentQuestion: "Your question, as sent:",
+      coachSentExcerpts: "Excerpts picked for this question:",
+      coachSentSample: "The sample sent with every question:",
+      coachCite: "Open the message from {name}, {date}",
+      coachChatTitle: "In the chat",
+      coachClose: "Close",
+      coachNudgeTitle: "That was today's last free question",
+      coachNudgeText:
+        "Keep asking with Pro: more questions and readings every day, each one reading more of your chat.",
+      coachNudgeButton: "Keep asking with Pro",
+      suggest_none_1: "What do we talk about most?",
+      suggest_none_2: "What was our funniest moment?",
+      suggest_none_3: "How has our chat changed over time?",
+      suggest_into_1: "When did they seem most into me?",
+      suggest_into_2: "Have their replies changed lately?",
+      suggest_into_3: "What do they do when I go quiet?",
+      suggest_arguments_1: "How do our arguments usually start?",
+      suggest_arguments_2: "How do we make up after a fight?",
+      suggest_arguments_3: "What was our last argument about?",
+      suggest_worried_1: "What has changed in the last few weeks?",
+      suggest_worried_2: "Is there a pattern we should talk about?",
+      suggest_worried_3: "What do they seem to need from me?",
+      suggest_gift_1: "What have they said they love or want?",
+      suggest_gift_2: "Which places or plans got them excited?",
+      suggest_gift_3: "What small things make them happy?",
+      suggest_effort_1: "Who suggests plans more often?",
+      suggest_effort_2: "Who asks the other more questions?",
+      suggest_effort_3: "Did one of us start trying less at some point?",
+      suggest_better_1: "Where do we misunderstand each other?",
+      suggest_better_2: "What do we do well when we talk?",
+      suggest_better_3: "What could I say differently next time?",
+      suggest_topic: "What did we say about “{topic}”?",
       coach_ask: "Ask a question",
       coach_reply: "Help me reply",
       coachPlaceholder_ask: "e.g. Why do our arguments always escalate?",
@@ -1657,6 +1754,12 @@ export const messages = {
       faq5Q: "Why doesn't the on-device AI work on my phone?",
       faq5A:
         "It needs WebGPU and roughly 1 GB of free memory for the AI model. Recent iPhones (iOS 26 or later) and most recent Android phones with Chrome can run it; older devices can't, and closing other apps helps. The cloud AI works everywhere.",
+      faq7Q: "Can I analyze a WhatsApp chat with ChatGPT?",
+      faq7A:
+        "You can paste or upload an exported chat into ChatGPT or another chatbot, but it then receives the chat as it is: real names, phone numbers and all. WhatsAnalyze is made for this one job. Your browser replaces names, phone numbers, emails and links before any AI sees the chat, the cloud AI reads up to about 10,000 messages in one go, and the answer comes as a report on the vibe, each person's role, how you interact and what keeps coming up. Or keep it all on your device with the on-device AI.",
+      faq8Q: "How does AI chat analysis work?",
+      faq8A:
+        "Export the chat in WhatsApp (“Without media” is enough) and drop the .zip or .txt file here. Your browser reads the file and anonymizes it. Pick a question, such as whether they're into you or who puts in more effort, and choose where the AI runs: anonymized in the cloud, ready in about 30 seconds, or on your own device. The AI then reads the chat and writes a report: a summary, the vibe, each person's role, how you interact, your recurring topics and the answer to your question.",
       ctaTitle: "Ready to see your chat through the eyes of AI?",
       ctaButton: "Upload your chat",
       ctaNote: "Private by design · You choose where the AI runs",
@@ -2536,7 +2639,7 @@ export const messages = {
       cardStatsTitle: "Chat-Statistiken",
       cardStatsText:
         "Wer am meisten schreibt, wann ihr schreibt, eure häufigsten Wörter und Emojis. Kostenlos.",
-      cardAiTitle: "KI-Auswertung",
+      cardAiTitle: "KI-Chat-Analyse",
       cardAiText:
         "Die KI beantwortet deine Frage zum Chat: wer sich mehr Mühe gibt, die Stimmung, wiederkehrende Themen. Auf deinem Gerät oder anonymisiert in der Cloud.",
       cardPdfTitle: "Chat als PDF",
@@ -3110,6 +3213,63 @@ export const messages = {
       disclaimer:
         "What Brandon Thinks ist eine Marke des jeweiligen Inhabers. WhatsAnalyze ist damit weder verbunden noch wird es davon unterstützt. KI-Analysen dienen der Reflexion, nicht als professionelle Beratung.",
     },
+    brandonPromo: {
+      navLabel: "What Brandon Thinks Gutscheincode",
+      seoTitle:
+        "What Brandon Thinks Gutscheincode {year}: Was wirklich funktioniert – WhatsAnalyze",
+      seoDescription:
+        "Auf der Suche nach einem What Brandon Thinks Gutscheincode? Wir haben keinen funktionierenden öffentlichen Code gefunden. So sparst du wirklich: kostenlose KI-Chatanalyse und Pro im ersten Monat für {intro} statt {price}.",
+      heroTitle:
+        "Du suchst einen What Brandon Thinks Gutscheincode? Hier ist ein besseres Angebot.",
+      heroSubtitle:
+        "Wir haben keinen öffentlichen Code für What Brandon Thinks gefunden, der funktioniert, und die Codes auf Gutscheinseiten sind nicht geprüft. WhatsAnalyze liest deinen Chat kostenlos mit KI, und Pro kostet im ersten Monat nur {intro}.",
+      heroCta: "Oder erst die kostenlose KI-Analyse testen",
+      heroNote:
+        "Kein Code nötig · Kein Konto · Im kostenlosen Modus verlässt dein Chat nie dein Gerät",
+      dealLabel: "Kein Code nötig",
+      dealTitle: "Erster Monat WhatsAnalyze Pro",
+      dealOff: "−{percent} %",
+      dealTerms:
+        "Danach {price}/Monat, jederzeit kündbar. Wird beim Bezahlen automatisch abgezogen.",
+      dealButton: "Pro für {intro} holen",
+      dealPdf:
+        "Nur das PDF? Das komplette Chat-PDF kostet einmalig {pdf} statt {pdfList}.",
+      optionsEyebrow: "Deine Möglichkeiten",
+      optionsTitle: "Weniger zahlen, oder gar nichts",
+      optionsText:
+        "Kein geheimer Code nötig. Das sind die Wege, die wir bestätigen konnten, die günstigsten zuerst.",
+      option1Title: "Kostenlose KI-Analyse bei WhatsAnalyze",
+      option1Text:
+        "Die Stimmung eures Chats, wer sich mehr Mühe gibt, eure wiederkehrenden Themen. Läuft in deinem Browser: kostenlos, ohne Konto, ohne Limit.",
+      option2Title: "Pro für {intro} im ersten Monat",
+      option2Text:
+        "Die ausführliche Cloud-KI-Analyse und unbegrenzte PDF-Exporte, {percent} % günstiger im ersten Monat. Nichts zu kopieren oder einzugeben.",
+      option2Link: "Pro ansehen",
+      option1Link: "Kostenlos testen",
+      option3Title: "Die kostenlose Vorschau von What Brandon Thinks",
+      option3Text:
+        "Die Seite zeigt einen Teil deines Berichts, bevor du zahlst. Dafür brauchst du keinen Code.",
+      option4Title: "Das Empfehlungsprogramm von What Brandon Thinks",
+      option4Text:
+        "Laut der FAQ bekommst du für jede Person, die ihren Bericht freischaltet, einen kostenlosen Bericht.",
+      uploadTitle: "Starte mit der kostenlosen Analyse",
+      faqTitle: "Fragen zum Gutscheincode",
+      faq1Q: "Gibt es einen Gutscheincode für What Brandon Thinks?",
+      faq1A:
+        "Wir haben keinen öffentlichen Code gefunden, der funktioniert. Auf der eigenen Website haben wir keinen gefunden, und die Codes auf Gutscheinseiten sind nicht geprüft. Bestätigen konnten wir die kostenlose Vorschau und das Empfehlungsprogramm, oder eine kostenlose Alternative wie WhatsAnalyze.",
+      faq2Q: "Brauche ich einen Code für den WhatsAnalyze-Rabatt?",
+      faq2A:
+        "Nein. Der erste Monat Pro kostet {intro} statt {price}, und der Rabatt wird beim Bezahlen automatisch abgezogen. Du musst nichts kopieren oder eingeben.",
+      faq3Q: "Was passiert nach dem ersten Monat?",
+      faq3A:
+        "Pro verlängert sich für {price}/Monat. Du kannst jederzeit vor der Verlängerung kündigen.",
+      faq4Q: "Ist WhatsAnalyze ohne Pro kostenlos?",
+      faq4A:
+        "Ja. Chat-Statistiken und die KI-Analyse auf deinem Gerät sind kostenlos, ohne Konto und ohne Limit. Pro bringt die ausführliche Cloud-KI und unbegrenzte PDF-Exporte.",
+      compareLink: "WhatsAnalyze und What Brandon Thinks im direkten Vergleich",
+      ctaTitle: "Spar dir die Codesuche: Pro für {intro}",
+      ctaNote: "Kein Code nötig · Jederzeit kündbar",
+    },
     relationshipProof: {
       seoTitle:
         "Beziehung nachweisen mit WhatsApp-Chats – Beweise für Visum & Behörden",
@@ -3196,6 +3356,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Wähle eine Frage und lade auf der nächsten Seite denselben Chat-Export hoch.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Mehr als Zahlen? Die KI liest denselben Chat und sagt dir, wer sich mehr Mühe gibt, wie die Stimmung ist und was immer wieder Thema ist.",
+      landingLink: "WhatsApp Chat Analyse mit KI",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -3935,9 +4099,9 @@ export const messages = {
         "Wir können nicht erkennen, ob du im WLAN bist. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – über mobile Daten kann das dein Datenvolumen aufbrauchen oder extra kosten.",
       dataContinue: "Trotzdem laden",
       dataCancel: "Auf WLAN warten",
-      seoTitle: "KI WhatsApp Chat Analyse – Beziehung verstehen, gratis testen",
+      seoTitle: "WhatsApp Chat Analyse mit KI – Chat auswerten, gratis testen",
       seoDescription:
-        "Lass die KI euren WhatsApp-Chat lesen: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
+        "WhatsApp-Chat mit KI analysieren: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
       ogTitle: "KI WhatsApp Chat Analyse",
       ogDescription:
         "Lass die KI deinen WhatsApp-Chat lesen und dir sagen, wer wer ist, wie ihr miteinander umgeht und worüber ihr redet – privat auf deinem Gerät oder in der Cloud.",
@@ -4044,9 +4208,49 @@ export const messages = {
       reportDisclaimer:
         "KI kann Zusammenhänge und Ironie falsch verstehen. Nimm das als unterhaltsame Perspektive, nicht als Urteil.",
       tryCloud: "Mit der Cloud-KI vergleichen",
-      coachTitle: "Weiterreden",
+      coachTitle: "Frag deinen Chat",
       coachText:
-        "Frag alles zu diesem Chat oder füge eine Nachricht ein, die du senden willst, und erhalte eine ruhigere, klarere Version.",
+        "Frag alles zu diesem Chat und sieh die Nachrichten, auf denen jede Antwort beruht. Oder füge eine Nachricht ein, die du senden willst, und erhalte eine ruhigere, klarere Version.",
+      coachSuggestions: "Frag zum Beispiel:",
+      coachRead:
+        "{messages} Nachrichten aus {conversations} Gesprächen gelesen",
+      coachSeeSent: "sieh, was gesendet wurde",
+      coachSentNote:
+        "Deine Frage und diese Ausschnitte gingen an OpenAI, um sie zu beantworten. Namen wurden vorher auf deinem Gerät ersetzt; dabei können Spitznamen oder anders geschriebene Namen durchrutschen.",
+      coachSentQuestion: "Deine Frage, wie sie gesendet wurde:",
+      coachSentExcerpts: "Für diese Frage ausgewählte Ausschnitte:",
+      coachSentSample: "Die Stichprobe, die mit jeder Frage gesendet wird:",
+      coachCite: "Nachricht von {name} vom {date} öffnen",
+      coachChatTitle: "Im Chat",
+      coachClose: "Schließen",
+      coachNudgeTitle: "Das war heute deine letzte kostenlose Frage",
+      coachNudgeText:
+        "Frag mit Pro weiter: mehr Fragen und Auswertungen jeden Tag, und jede liest mehr von deinem Chat.",
+      coachNudgeButton: "Mit Pro weiterfragen",
+      suggest_none_1: "Worüber reden wir am meisten?",
+      suggest_none_2: "Was war unser lustigster Moment?",
+      suggest_none_3: "Wie hat sich unser Chat mit der Zeit verändert?",
+      suggest_into_1:
+        "Wann wirkte die andere Person am meisten an mir interessiert?",
+      suggest_into_2: "Antwortet die andere Person in letzter Zeit anders?",
+      suggest_into_3: "Was passiert, wenn ich mich mal nicht melde?",
+      suggest_arguments_1: "Wie fangen unsere Streits meistens an?",
+      suggest_arguments_2: "Wie vertragen wir uns nach einem Streit?",
+      suggest_arguments_3: "Worum ging es in unserem letzten Streit?",
+      suggest_worried_1: "Was hat sich in den letzten Wochen verändert?",
+      suggest_worried_2: "Gibt es ein Muster, über das wir reden sollten?",
+      suggest_worried_3: "Was scheint die andere Person von mir zu brauchen?",
+      suggest_gift_1: "Was hat sich die andere Person mal gewünscht?",
+      suggest_gift_2: "Für welche Orte oder Pläne hat sie sich begeistert?",
+      suggest_gift_3: "Über welche kleinen Dinge freut sie sich?",
+      suggest_effort_1: "Wer schlägt öfter Pläne vor?",
+      suggest_effort_2: "Wer stellt dem anderen mehr Fragen?",
+      suggest_effort_3:
+        "Hat sich einer von uns irgendwann weniger Mühe gegeben?",
+      suggest_better_1: "Wo verstehen wir uns falsch?",
+      suggest_better_2: "Was machen wir gut, wenn wir schreiben?",
+      suggest_better_3: "Was könnte ich nächstes Mal anders sagen?",
+      suggest_topic: "Was haben wir über „{topic}“ geschrieben?",
       coach_ask: "Frage stellen",
       coach_reply: "Hilf mir beim Antworten",
       coachPlaceholder_ask: "z. B. Warum eskalieren unsere Streits immer?",
@@ -4136,6 +4340,12 @@ export const messages = {
       faq5Q: "Warum läuft die KI auf meinem Handy nicht?",
       faq5A:
         "Sie braucht WebGPU und etwa 1 GB freien Speicher für das KI-Modell. Aktuelle iPhones (ab iOS 26) und die meisten neueren Android-Handys mit Chrome schaffen das, ältere Geräte nicht; andere Apps zu schließen hilft. Die Cloud-KI funktioniert überall.",
+      faq7Q: "Kann ich einen WhatsApp-Chat mit ChatGPT analysieren?",
+      faq7A:
+        "Du kannst einen exportierten Chat in ChatGPT oder einen anderen Chatbot kopieren oder hochladen. Der bekommt den Chat dann so, wie er ist: mit echten Namen, Telefonnummern und allem anderen. WhatsAnalyze ist genau für diese Aufgabe gemacht. Dein Browser ersetzt Namen, Telefonnummern, E-Mails und Links, bevor eine KI den Chat sieht, die Cloud-KI liest bis zu etwa 10.000 Nachrichten auf einmal, und die Antwort kommt als Bericht über die Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht und was immer wieder Thema ist. Oder alles bleibt auf deinem Gerät, mit der KI, die direkt dort läuft.",
+      faq8Q: "Wie funktioniert die KI-Chat-Analyse?",
+      faq8A:
+        "Exportiere den Chat in WhatsApp („Ohne Medien“ reicht) und zieh die .zip- oder .txt-Datei hierher. Dein Browser liest die Datei und anonymisiert sie. Wähle eine Frage, zum Beispiel ob die Person auf dich steht oder wer sich mehr Mühe gibt, und wo die KI läuft: anonymisiert in der Cloud, fertig in etwa 30 Sekunden, oder auf deinem eigenen Gerät. Die KI liest dann den Chat und schreibt einen Bericht: Zusammenfassung, Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und die Antwort auf deine Frage.",
       ctaTitle: "Bereit, deinen Chat mit den Augen der KI zu sehen?",
       ctaButton: "Chat hochladen",
       ctaNote: "Privat by Design · Du entscheidest, wo die KI läuft",
@@ -5011,7 +5221,7 @@ export const messages = {
       cardStatsTitle: "Estadísticas del chat",
       cardStatsText:
         "Quién escribe más, a qué horas, las palabras y emojis más usados. Gratis.",
-      cardAiTitle: "Lectura con IA",
+      cardAiTitle: "Análisis del chat con IA",
       cardAiText:
         "La IA responde a tu pregunta sobre el chat: quién se esfuerza más, el ambiente, los temas recurrentes. En tu dispositivo o anonimizado en la nube.",
       cardPdfTitle: "Chat en PDF",
@@ -5585,6 +5795,63 @@ export const messages = {
       disclaimer:
         "What Brandon Thinks es una marca de su respectivo titular. WhatsAnalyze no está afiliado ni respaldado por él. Los análisis con IA sirven para reflexionar, no son asesoramiento profesional.",
     },
+    brandonPromo: {
+      navLabel: "Código promocional de What Brandon Thinks",
+      seoTitle:
+        "Código promocional What Brandon Thinks {year}: lo que sí funciona – WhatsAnalyze",
+      seoDescription:
+        "¿Buscas un código promocional de What Brandon Thinks? No encontramos ningún código público que funcione. Lo que sí te ahorra dinero: un análisis de chat con IA gratis y Pro por {intro} el primer mes en lugar de {price}.",
+      heroTitle:
+        "¿Buscas un código promocional de What Brandon Thinks? Aquí tienes una oferta mejor.",
+      heroSubtitle:
+        "No encontramos ningún código público de What Brandon Thinks que funcione, y los de las webs de cupones no están verificados. WhatsAnalyze analiza tu chat con IA gratis, y Pro cuesta solo {intro} el primer mes.",
+      heroCta: "O prueba antes el análisis con IA gratis",
+      heroNote:
+        "Sin código · Sin cuenta · En el modo gratuito tu chat nunca sale de tu dispositivo",
+      dealLabel: "Sin código",
+      dealTitle: "Primer mes de WhatsAnalyze Pro",
+      dealOff: "−{percent} %",
+      dealTerms:
+        "Después {price}/mes, cancela cuando quieras. Se aplica automáticamente al pagar.",
+      dealButton: "Consigue Pro por {intro}",
+      dealPdf:
+        "¿Solo quieres el PDF? El PDF completo del chat cuesta {pdf} en lugar de {pdfList}, una sola vez.",
+      optionsEyebrow: "Tus opciones",
+      optionsTitle: "Formas de pagar menos, o nada",
+      optionsText:
+        "No hace falta ningún código secreto. Estas son las formas que pudimos confirmar, de la más barata a la más cara.",
+      option1Title: "Análisis con IA gratis en WhatsAnalyze",
+      option1Text:
+        "El ambiente de tu chat, quién se esfuerza más, vuestros temas recurrentes. Funciona en tu navegador: gratis, sin cuenta y sin límite de chats.",
+      option2Title: "Pro por {intro} el primer mes",
+      option2Text:
+        "El análisis con IA en la nube más completo y exportaciones PDF ilimitadas, con un {percent} % de descuento el primer mes. Nada que copiar ni introducir.",
+      option2Link: "Ver Pro",
+      option1Link: "Pruébalo gratis",
+      option3Title: "La vista previa gratuita de What Brandon Thinks",
+      option3Text:
+        "Su web muestra parte de tu informe antes de pagar. Para eso no necesitas ningún código.",
+      option4Title: "El programa de referidos de What Brandon Thinks",
+      option4Text:
+        "Según sus preguntas frecuentes, recibes un informe gratis por cada amigo que desbloquee el suyo.",
+      uploadTitle: "Empieza con el análisis gratuito",
+      faqTitle: "Preguntas sobre códigos promocionales",
+      faq1Q: "¿Hay un código promocional de What Brandon Thinks?",
+      faq1A:
+        "No encontramos ningún código público que funcione. En su propia web no encontramos ninguno, y los códigos de las webs de cupones no están verificados. Lo que sí pudimos confirmar es su vista previa gratuita y su programa de referidos, o una alternativa gratuita como WhatsAnalyze.",
+      faq2Q: "¿Necesito un código para el descuento de WhatsAnalyze?",
+      faq2A:
+        "No. El primer mes de Pro cuesta {intro} en lugar de {price}, y se aplica automáticamente al pagar. No tienes que copiar ni introducir nada.",
+      faq3Q: "¿Qué pasa después del primer mes?",
+      faq3A:
+        "Pro se renueva por {price}/mes. Puedes cancelarlo cuando quieras antes de la renovación.",
+      faq4Q: "¿WhatsAnalyze es gratis sin Pro?",
+      faq4A:
+        "Sí. Las estadísticas del chat y el análisis con IA en tu dispositivo son gratis, sin cuenta y sin límite de chats. Pro añade la IA en la nube más completa y exportaciones PDF ilimitadas.",
+      compareLink: "Compara WhatsAnalyze y What Brandon Thinks",
+      ctaTitle: "Olvídate de buscar códigos: Pro por {intro}",
+      ctaNote: "Sin código · Cancela cuando quieras",
+    },
     relationshipProof: {
       seoTitle:
         "Demuestra tu relación con chats de WhatsApp – Prueba para visados e inmigración",
@@ -5671,6 +5938,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Elige una pregunta y sube la misma exportación del chat en la página siguiente.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "¿Quieres más que números? La IA lee el mismo chat y te dice quién se esfuerza más, cuál es el ambiente y qué se repite.",
+      landingLink: "Analizador de chats de WhatsApp con IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -6395,9 +6666,9 @@ export const messages = {
         "No podemos saber si estás conectado a una red wifi. La IA en tu dispositivo necesita una descarga única de unos {gb} GB; con datos móviles puede agotar tu tarifa o costarte dinero.",
       dataContinue: "Descargar de todos modos",
       dataCancel: "Esperar a tener wifi",
-      seoTitle: "Analizador de WhatsApp con IA – Tu relación, prueba gratis",
+      seoTitle: "Analizador de chats de WhatsApp con IA – Pruébalo gratis",
       seoDescription:
-        "Deja que la IA lea tu chat de WhatsApp: ¿le gustas?, ¿quién se esfuerza más?, ¿qué se repite? Primero se anonimiza en tu dispositivo. Prueba gratis.",
+        "Analiza tu chat de WhatsApp con IA: ¿le gustas?, ¿quién se esfuerza más?, ¿qué se repite? Primero se anonimiza en tu dispositivo. Prueba gratis, sin cuenta.",
       ogTitle: "Analizador de chats de WhatsApp con IA",
       ogDescription:
         "Deja que la IA lea tu chat de WhatsApp y te diga quién es quién, cómo os relacionáis y de qué habláis — en privado en tu dispositivo o en la nube.",
@@ -6505,9 +6776,47 @@ export const messages = {
       reportDisclaimer:
         "La IA puede malinterpretar el contexto y la ironía. Tómalo como una perspectiva divertida, no como un veredicto.",
       tryCloud: "Comparar con la IA en la nube",
-      coachTitle: "Sigue hablando",
+      coachTitle: "Pregúntale a tu chat",
       coachText:
-        "Pregunta lo que quieras sobre este chat, o pega un mensaje que vas a enviar y recibe una versión más tranquila y clara.",
+        "Pregunta lo que quieras sobre este chat y mira los mensajes en los que se basa cada respuesta. O pega un mensaje que vas a enviar y recibe una versión más tranquila y clara.",
+      coachSuggestions: "Prueba a preguntar:",
+      coachRead: "Leídos {messages} mensajes de {conversations} conversaciones",
+      coachSeeSent: "ver lo que se envió",
+      coachSentNote:
+        "Tu pregunta y estos fragmentos se enviaron a OpenAI para responderla. Antes, los nombres se cambiaron en tu dispositivo; el cambio puede no detectar apodos o nombres escritos de otra forma.",
+      coachSentQuestion: "Tu pregunta, tal como se envió:",
+      coachSentExcerpts: "Fragmentos elegidos para esta pregunta:",
+      coachSentSample: "La muestra que se envía con cada pregunta:",
+      coachCite: "Abrir el mensaje de {name}, {date}",
+      coachChatTitle: "En el chat",
+      coachClose: "Cerrar",
+      coachNudgeTitle: "Esa fue tu última pregunta gratis de hoy",
+      coachNudgeText:
+        "Sigue preguntando con Pro: más preguntas y análisis cada día, y cada uno lee más de tu chat.",
+      coachNudgeButton: "Seguir preguntando con Pro",
+      suggest_none_1: "¿De qué hablamos más?",
+      suggest_none_2: "¿Cuál fue nuestro momento más divertido?",
+      suggest_none_3: "¿Cómo ha cambiado nuestro chat con el tiempo?",
+      suggest_into_1: "¿Cuándo pareció la otra persona más interesada en mí?",
+      suggest_into_2: "¿Han cambiado sus respuestas últimamente?",
+      suggest_into_3: "¿Qué hace cuando dejo de escribir?",
+      suggest_arguments_1: "¿Cómo suelen empezar nuestras discusiones?",
+      suggest_arguments_2: "¿Cómo hacemos las paces después de pelear?",
+      suggest_arguments_3: "¿Sobre qué fue nuestra última discusión?",
+      suggest_worried_1: "¿Qué ha cambiado en las últimas semanas?",
+      suggest_worried_2: "¿Hay algún patrón del que deberíamos hablar?",
+      suggest_worried_3: "¿Qué parece necesitar de mí la otra persona?",
+      suggest_gift_1: "¿Qué ha dicho que le encanta o que quiere?",
+      suggest_gift_2: "¿Con qué lugares o planes se ilusionó?",
+      suggest_gift_3: "¿Qué pequeñas cosas le hacen feliz?",
+      suggest_effort_1: "¿Quién propone planes más a menudo?",
+      suggest_effort_2: "¿Quién le hace más preguntas al otro?",
+      suggest_effort_3:
+        "¿Alguno de los dos empezó a esforzarse menos en algún momento?",
+      suggest_better_1: "¿Dónde nos malinterpretamos?",
+      suggest_better_2: "¿Qué hacemos bien cuando hablamos?",
+      suggest_better_3: "¿Qué podría decir de otra manera la próxima vez?",
+      suggest_topic: "¿Qué dijimos sobre «{topic}»?",
       coach_ask: "Hacer una pregunta",
       coach_reply: "Ayúdame a responder",
       coachPlaceholder_ask:
@@ -6597,6 +6906,12 @@ export const messages = {
       faq5Q: "¿Por qué la IA local no funciona en mi móvil?",
       faq5A:
         "Necesita WebGPU y alrededor de 1 GB de memoria libre para el modelo de IA. Los iPhone recientes (iOS 26 o posterior) y la mayoría de móviles Android recientes con Chrome pueden ejecutarla; los dispositivos antiguos no, y cerrar otras apps ayuda. La IA en la nube funciona en todas partes.",
+      faq7Q: "¿Puedo analizar un chat de WhatsApp con ChatGPT?",
+      faq7A:
+        "Puedes pegar o subir un chat exportado a ChatGPT u otro chatbot, pero entonces lo recibe tal cual: con nombres reales, números de teléfono y todo lo demás. WhatsAnalyze está hecho justo para esto. Tu navegador sustituye nombres, teléfonos, correos y enlaces antes de que ninguna IA vea el chat, la IA en la nube lee hasta unos 10.000 mensajes de una vez y la respuesta llega como un informe sobre el ambiente, el papel de cada persona, cómo os relacionáis y lo que se repite. O hazlo todo en tu dispositivo con la IA local.",
+      faq8Q: "¿Cómo funciona el análisis de chats con IA?",
+      faq8A:
+        "Exporta el chat en WhatsApp («Sin archivos» basta) y arrastra aquí el archivo .zip o .txt. Tu navegador lo lee y lo anonimiza. Elige una pregunta, por ejemplo si le gustas o quién se esfuerza más, y dónde se ejecuta la IA: anonimizada en la nube, lista en unos 30 segundos, o en tu propio dispositivo. Después la IA lee el chat y escribe un informe: un resumen, el ambiente, el papel de cada persona, cómo os relacionáis, vuestros temas recurrentes y la respuesta a tu pregunta.",
       ctaTitle: "¿Listo para ver tu chat con los ojos de la IA?",
       ctaButton: "Sube tu chat",
       ctaNote: "Privado por diseño · Tú eliges dónde se ejecuta la IA",
@@ -7466,7 +7781,7 @@ export const messages = {
       cardStatsTitle: "Estatísticas da conversa",
       cardStatsText:
         "Quem escreve mais, em que horários, as palavras e emojis mais usados. Grátis.",
-      cardAiTitle: "Leitura com IA",
+      cardAiTitle: "Análise da conversa com IA",
       cardAiText:
         "A IA responde sua pergunta sobre a conversa: quem se esforça mais, o clima, os assuntos recorrentes. No seu aparelho ou anonimizada na nuvem.",
       cardPdfTitle: "Conversa em PDF",
@@ -7804,6 +8119,10 @@ export const messages = {
     analyzeYourChat: "Começar",
     wrappedAiTeaser: {
       text: "Escolha uma pergunta e envie a mesma exportação da conversa na página seguinte.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Quer mais do que números? A IA lê a mesma conversa e diz-lhe quem se esforça mais, qual é o ambiente e o que se repete.",
+      landingLink: "Análise de conversas do WhatsApp com IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -8536,9 +8855,9 @@ export const messages = {
         "Não conseguimos saber se está ligado a uma rede Wi-Fi. A IA no dispositivo precisa de uma transferência única de cerca de {gb} GB; com dados móveis pode esgotar o seu plano ou ter custos extra.",
       dataContinue: "Transferir na mesma",
       dataCancel: "Esperar pelo Wi-Fi",
-      seoTitle: "Analisador de WhatsApp com IA – A sua relação, teste grátis",
+      seoTitle: "Análise de conversas do WhatsApp com IA – Teste grátis",
       seoDescription:
-        "Deixe a IA ler a sua conversa do WhatsApp: a outra pessoa gosta de si, quem se esforça mais, o que se repete? Primeiro é anonimizada no seu dispositivo. Teste grátis.",
+        "Uma IA que analisa a sua conversa do WhatsApp: a outra pessoa gosta de si, quem se esforça mais, o que se repete? Anonimizada primeiro no seu dispositivo. Teste grátis.",
       ogTitle: "Analisador de conversas do WhatsApp com IA",
       ogDescription:
         "Deixe a IA ler a sua conversa do WhatsApp e dizer-lhe quem é quem, como interagem e sobre o que falam — em privado no seu dispositivo ou na nuvem.",
@@ -8646,9 +8965,48 @@ export const messages = {
       reportDisclaimer:
         "A IA pode interpretar mal o contexto e a ironia. Veja isto como uma perspetiva divertida, não como um veredito.",
       tryCloud: "Comparar com a IA na nuvem",
-      coachTitle: "Continue a conversa",
+      coachTitle: "Pergunte ao seu chat",
       coachText:
-        "Pergunte o que quiser sobre este chat, ou cole uma mensagem que vai enviar e receba uma versão mais calma e clara.",
+        "Pergunte o que quiser sobre esta conversa e veja as mensagens em que cada resposta se baseia. Ou cole uma mensagem que você vai enviar e receba uma versão mais calma e clara.",
+      coachSuggestions: "Experimente perguntar:",
+      coachRead: "Lidas {messages} mensagens de {conversations} conversas",
+      coachSeeSent: "ver o que foi enviado",
+      coachSentNote:
+        "Sua pergunta e estes trechos foram enviados à OpenAI para respondê-la. Antes, os nomes foram trocados no seu dispositivo; a troca pode deixar passar apelidos ou nomes escritos de outro jeito.",
+      coachSentQuestion: "Sua pergunta, como foi enviada:",
+      coachSentExcerpts: "Trechos escolhidos para esta pergunta:",
+      coachSentSample: "A amostra enviada com cada pergunta:",
+      coachCite: "Abrir a mensagem de {name}, {date}",
+      coachChatTitle: "Na conversa",
+      coachClose: "Fechar",
+      coachNudgeTitle: "Essa foi sua última pergunta grátis de hoje",
+      coachNudgeText:
+        "Continue perguntando com o Pro: mais perguntas e análises todos os dias, cada uma lendo mais da sua conversa.",
+      coachNudgeButton: "Continuar perguntando com o Pro",
+      suggest_none_1: "Sobre o que mais conversamos?",
+      suggest_none_2: "Qual foi o nosso momento mais engraçado?",
+      suggest_none_3: "Como a nossa conversa mudou com o tempo?",
+      suggest_into_1: "Quando a outra pessoa pareceu mais interessada em mim?",
+      suggest_into_2: "As respostas dela mudaram ultimamente?",
+      suggest_into_3: "O que ela faz quando eu fico em silêncio?",
+      suggest_arguments_1: "Como nossas discussões costumam começar?",
+      suggest_arguments_2: "Como fazemos as pazes depois de uma briga?",
+      suggest_arguments_3: "Sobre o que foi nossa última discussão?",
+      suggest_worried_1: "O que mudou nas últimas semanas?",
+      suggest_worried_2:
+        "Existe algum padrão sobre o qual deveríamos conversar?",
+      suggest_worried_3: "Do que a outra pessoa parece precisar de mim?",
+      suggest_gift_1: "O que ela disse que ama ou quer?",
+      suggest_gift_2: "Quais lugares ou planos a deixaram animada?",
+      suggest_gift_3: "Que pequenas coisas a deixam feliz?",
+      suggest_effort_1: "Quem sugere planos com mais frequência?",
+      suggest_effort_2: "Quem faz mais perguntas ao outro?",
+      suggest_effort_3:
+        "Algum de nós começou a se esforçar menos em algum momento?",
+      suggest_better_1: "Onde a gente se entende mal?",
+      suggest_better_2: "O que fazemos bem quando conversamos?",
+      suggest_better_3: "O que eu poderia dizer de outro jeito da próxima vez?",
+      suggest_topic: "O que falamos sobre “{topic}”?",
       coach_ask: "Fazer uma pergunta",
       coach_reply: "Ajude-me a responder",
       coachPlaceholder_ask: "ex.: Por que nossas discussões sempre pioram?",
@@ -8738,6 +9096,12 @@ export const messages = {
       faq5Q: "Porque é que a IA local não funciona no meu telemóvel?",
       faq5A:
         "Precisa de WebGPU e de cerca de 1 GB de memória livre para o modelo de IA. iPhones recentes (iOS 26 ou posterior) e a maioria dos telemóveis Android recentes com Chrome conseguem; dispositivos mais antigos não, e fechar outras apps ajuda. A IA na nuvem funciona em todo o lado.",
+      faq7Q: "Posso analisar uma conversa do WhatsApp com o ChatGPT?",
+      faq7A:
+        "Pode colar ou carregar uma conversa exportada no ChatGPT ou noutro chatbot, mas ele recebe a conversa tal como está: com nomes reais, números de telefone e tudo o resto. O WhatsAnalyze é feito precisamente para isto. O seu navegador substitui nomes, números, e-mails e links antes de qualquer IA ver a conversa, a IA na nuvem lê até cerca de 10 000 mensagens de uma vez e a resposta chega como um relatório sobre o ambiente, o papel de cada pessoa, como interagem e o que se repete. Ou faça tudo no seu dispositivo com a IA local.",
+      faq8Q: "Como funciona a análise de conversas com IA?",
+      faq8A:
+        "Exporte a conversa no WhatsApp («Sem multimédia» chega) e arraste para aqui o ficheiro .zip ou .txt. O seu navegador lê o ficheiro e anonimiza-o. Escolha uma pergunta, por exemplo se a outra pessoa gosta de si ou quem se esforça mais, e onde a IA corre: anonimizada na nuvem, pronta em cerca de 30 segundos, ou no seu próprio dispositivo. A IA lê então a conversa e escreve um relatório: um resumo, o ambiente, o papel de cada pessoa, como interagem, os vossos temas recorrentes e a resposta à sua pergunta.",
       ctaTitle: "Pronto para ver a sua conversa pelos olhos da IA?",
       ctaButton: "Carregar a conversa",
       ctaNote: "Privado por conceção · Escolhe onde a IA corre",
@@ -9926,7 +10290,7 @@ export const messages = {
       cardStatsTitle: "Statistiques de la discussion",
       cardStatsText:
         "Qui écrit le plus, à quelles heures, les mots et emojis les plus utilisés. Gratuit.",
-      cardAiTitle: "Lecture par IA",
+      cardAiTitle: "Analyse de conversation par IA",
       cardAiText:
         "L'IA répond à votre question sur la discussion : qui fait le plus d'efforts, l'ambiance, les sujets récurrents. Sur votre appareil ou anonymisée dans le cloud.",
       cardPdfTitle: "Discussion en PDF",
@@ -10269,6 +10633,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Choisissez une question, puis ajoutez le même export de la conversation à la page suivante.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Envie de plus que des chiffres ? L'IA lit la même conversation et vous dit qui fait le plus d'efforts, quelle est l'ambiance et ce qui revient.",
+      landingLink: "Analyse de conversation WhatsApp par IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -11007,9 +11375,9 @@ export const messages = {
         "Nous ne pouvons pas savoir si vous êtes en Wi-Fi. L'IA sur l'appareil nécessite un téléchargement unique d'environ {gb} Go ; en données mobiles, cela peut épuiser votre forfait ou entraîner des frais.",
       dataContinue: "Télécharger quand même",
       dataCancel: "Attendre le Wi-Fi",
-      seoTitle: "Analyse WhatsApp par IA – Votre relation, essai gratuit",
+      seoTitle: "Analyse de conversation WhatsApp par IA – Essai gratuit",
       seoDescription:
-        "Laissez l'IA lire votre conversation WhatsApp : lui plaisez-vous, qui fait le plus d'efforts, qu'est-ce qui revient ? Anonymisée sur votre appareil. Essai gratuit.",
+        "Analysez votre conversation WhatsApp avec l'IA : lui plaisez-vous, qui fait le plus d'efforts, qu'est-ce qui revient ? Anonymisée sur votre appareil. Essai gratuit.",
       ogTitle: "Analyse de conversation WhatsApp par IA",
       ogDescription:
         "Laissez l'IA lire votre conversation WhatsApp et vous dire qui est qui, comment vous échangez et de quoi vous parlez — en privé sur votre appareil ou dans le cloud.",
@@ -11119,9 +11487,50 @@ export const messages = {
       reportDisclaimer:
         "L'IA peut mal interpréter le contexte et l'ironie. Voyez-y un regard amusant, pas un verdict.",
       tryCloud: "Comparer avec l'IA dans le cloud",
-      coachTitle: "Continuer la conversation",
+      coachTitle: "Demande à ton chat",
       coachText:
-        "Pose n'importe quelle question sur ce chat, ou colle un message que tu t'apprêtes à envoyer pour en obtenir une version plus calme et plus claire.",
+        "Pose n'importe quelle question sur ce chat et vois les messages sur lesquels repose chaque réponse. Ou colle un message que tu vas envoyer et obtiens une version plus calme et plus claire.",
+      coachSuggestions: "Essaie de demander :",
+      coachRead: "{messages} messages lus dans {conversations} conversations",
+      coachSeeSent: "voir ce qui a été envoyé",
+      coachSentNote:
+        "Ta question et ces extraits ont été envoyés à OpenAI pour y répondre. Les noms ont d'abord été remplacés sur ton appareil ; le remplacement peut manquer des surnoms ou des noms écrits autrement.",
+      coachSentQuestion: "Ta question, telle qu'elle a été envoyée :",
+      coachSentExcerpts: "Extraits choisis pour cette question :",
+      coachSentSample: "L'échantillon envoyé avec chaque question :",
+      coachCite: "Ouvrir le message de {name}, {date}",
+      coachChatTitle: "Dans le chat",
+      coachClose: "Fermer",
+      coachNudgeTitle: "C'était ta dernière question gratuite aujourd'hui",
+      coachNudgeText:
+        "Continue à poser tes questions avec Pro : plus de questions et d'analyses chaque jour, chacune lisant une plus grande partie de ton chat.",
+      coachNudgeButton: "Continuer avec Pro",
+      suggest_none_1: "De quoi parlons-nous le plus ?",
+      suggest_none_2: "Quel a été notre moment le plus drôle ?",
+      suggest_none_3: "Comment notre chat a-t-il changé avec le temps ?",
+      suggest_into_1:
+        "Quand l'autre personne a-t-elle semblé la plus intéressée par moi ?",
+      suggest_into_2: "Ses réponses ont-elles changé ces derniers temps ?",
+      suggest_into_3: "Que fait-elle quand je ne donne pas de nouvelles ?",
+      suggest_arguments_1: "Comment nos disputes commencent-elles d'habitude ?",
+      suggest_arguments_2: "Comment nous réconcilions-nous après une dispute ?",
+      suggest_arguments_3: "Sur quoi portait notre dernière dispute ?",
+      suggest_worried_1: "Qu'est-ce qui a changé ces dernières semaines ?",
+      suggest_worried_2: "Y a-t-il un schéma dont nous devrions parler ?",
+      suggest_worried_3:
+        "De quoi l'autre personne semble-t-elle avoir besoin de ma part ?",
+      suggest_gift_1: "Qu'a-t-elle dit aimer ou vouloir ?",
+      suggest_gift_2: "Quels lieux ou projets l'ont enthousiasmée ?",
+      suggest_gift_3: "Quelles petites choses la rendent heureuse ?",
+      suggest_effort_1: "Qui propose le plus souvent des projets ?",
+      suggest_effort_2: "Qui pose le plus de questions à l'autre ?",
+      suggest_effort_3:
+        "L'un de nous a-t-il commencé à faire moins d'efforts à un moment ?",
+      suggest_better_1: "Où est-ce qu'on se comprend mal ?",
+      suggest_better_2: "Qu'est-ce qu'on fait bien quand on se parle ?",
+      suggest_better_3:
+        "Qu'est-ce que je pourrais dire autrement la prochaine fois ?",
+      suggest_topic: "Qu'avons-nous dit à propos de « {topic} » ?",
       coach_ask: "Poser une question",
       coach_reply: "Aide-moi à répondre",
       coachPlaceholder_ask:
@@ -11214,6 +11623,12 @@ export const messages = {
         "Pourquoi l'IA locale ne fonctionne-t-elle pas sur mon téléphone ?",
       faq5A:
         "Elle a besoin de WebGPU et d'environ 1 Go de mémoire libre pour le modèle d'IA. Les iPhone récents (iOS 26 ou plus) et la plupart des téléphones Android récents avec Chrome en sont capables, les appareils plus anciens non ; fermer d'autres applications aide. L'IA dans le cloud fonctionne partout.",
+      faq7Q: "Puis-je analyser une conversation WhatsApp avec ChatGPT ?",
+      faq7A:
+        "Vous pouvez coller ou importer une conversation exportée dans ChatGPT ou un autre chatbot, mais il la reçoit alors telle quelle : avec les vrais noms, les numéros de téléphone et tout le reste. WhatsAnalyze est fait pour exactement cela. Votre navigateur remplace noms, numéros, e-mails et liens avant qu'une IA ne voie la conversation, l'IA dans le cloud lit jusqu'à environ 10 000 messages d'un coup, et la réponse arrive sous forme de rapport sur l'ambiance, le rôle de chacun, votre façon d'échanger et ce qui revient. Ou gardez tout sur votre appareil avec l'IA locale.",
+      faq8Q: "Comment fonctionne l'analyse de conversation par IA ?",
+      faq8A:
+        "Exportez la conversation dans WhatsApp (« Sans médias » suffit) et déposez ici le fichier .zip ou .txt. Votre navigateur le lit et l'anonymise. Choisissez une question, par exemple si vous lui plaisez ou qui fait le plus d'efforts, et où l'IA tourne : anonymisée dans le cloud, prête en 30 secondes environ, ou sur votre propre appareil. L'IA lit alors la conversation et rédige un rapport : un résumé, l'ambiance, le rôle de chacun, votre façon d'échanger, vos sujets récurrents et la réponse à votre question.",
       ctaTitle: "Prêt à voir votre conversation avec les yeux de l'IA ?",
       ctaButton: "Importer votre conversation",
       ctaNote: "Confidentiel par conception · Vous choisissez où tourne l'IA",
@@ -12405,7 +12820,7 @@ export const messages = {
       cardStatsTitle: "Statistiche della chat",
       cardStatsText:
         "Chi scrive di più, a che ore, le parole e le emoji più usate. Gratis.",
-      cardAiTitle: "Lettura con l'IA",
+      cardAiTitle: "Analisi della chat con IA",
       cardAiText:
         "L'IA risponde alla tua domanda sulla chat: chi si impegna di più, l'atmosfera, i temi ricorrenti. Sul tuo dispositivo o anonimizzata nel cloud.",
       cardPdfTitle: "Chat in PDF",
@@ -12743,6 +13158,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Scegli una domanda e carica la stessa esportazione della chat nella pagina successiva.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Vuoi più dei numeri? L'IA legge la stessa chat e ti dice chi si impegna di più, che atmosfera c'è e cosa si ripete.",
+      landingLink: "Analisi chat WhatsApp con IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -13474,9 +13893,9 @@ export const messages = {
         "Non possiamo sapere se sei connesso al Wi-Fi. L'IA sul dispositivo richiede un download una tantum di circa {gb} GB: con i dati mobili può esaurire il tuo piano o costare extra.",
       dataContinue: "Scarica comunque",
       dataCancel: "Aspetta il Wi-Fi",
-      seoTitle: "Analisi chat WhatsApp con IA – La tua relazione, prova gratis",
+      seoTitle: "Analisi chat WhatsApp con IA – Analizza la chat, prova gratis",
       seoDescription:
-        "Lascia che l'IA legga la tua chat WhatsApp: gli piaci, chi si impegna di più, cosa si ripete? Prima viene anonimizzata sul tuo dispositivo. Prova gratis.",
+        "Analizza la tua chat WhatsApp con l'IA: gli piaci, chi si impegna di più, cosa si ripete? Prima viene anonimizzata sul tuo dispositivo. Prova gratis, senza account.",
       ogTitle: "Analisi chat WhatsApp con IA",
       ogDescription:
         "Lascia che l'IA legga la tua chat WhatsApp e ti dica chi è chi, come interagite e di cosa parlate — in privato sul tuo dispositivo o nel cloud.",
@@ -13585,9 +14004,47 @@ export const messages = {
       reportDisclaimer:
         "L'IA può fraintendere contesto e ironia. Prendila come una prospettiva divertente, non come un verdetto.",
       tryCloud: "Confronta con l'IA nel cloud",
-      coachTitle: "Continua a parlare",
+      coachTitle: "Chiedi alla tua chat",
       coachText:
-        "Chiedi qualsiasi cosa su questa chat, oppure incolla un messaggio che stai per inviare e ricevi una versione più calma e chiara.",
+        "Chiedi qualsiasi cosa su questa chat e guarda i messaggi su cui si basa ogni risposta. Oppure incolla un messaggio che stai per inviare e ottieni una versione più calma e chiara.",
+      coachSuggestions: "Prova a chiedere:",
+      coachRead: "Letti {messages} messaggi da {conversations} conversazioni",
+      coachSeeSent: "vedi cosa è stato inviato",
+      coachSentNote:
+        "La tua domanda e questi estratti sono stati inviati a OpenAI per rispondere. Prima i nomi sono stati sostituiti sul tuo dispositivo; la sostituzione può non cogliere soprannomi o nomi scritti in altro modo.",
+      coachSentQuestion: "La tua domanda, così come è stata inviata:",
+      coachSentExcerpts: "Estratti scelti per questa domanda:",
+      coachSentSample: "Il campione inviato con ogni domanda:",
+      coachCite: "Apri il messaggio di {name}, {date}",
+      coachChatTitle: "Nella chat",
+      coachClose: "Chiudi",
+      coachNudgeTitle: "Era la tua ultima domanda gratuita di oggi",
+      coachNudgeText:
+        "Continua a chiedere con Pro: più domande e analisi ogni giorno, ognuna legge una parte più grande della tua chat.",
+      coachNudgeButton: "Continua a chiedere con Pro",
+      suggest_none_1: "Di cosa parliamo di più?",
+      suggest_none_2: "Qual è stato il nostro momento più divertente?",
+      suggest_none_3: "Com'è cambiata la nostra chat nel tempo?",
+      suggest_into_1: "Quando l'altra persona è sembrata più interessata a me?",
+      suggest_into_2: "Le sue risposte sono cambiate ultimamente?",
+      suggest_into_3: "Cosa fa quando non mi faccio sentire?",
+      suggest_arguments_1: "Come iniziano di solito le nostre discussioni?",
+      suggest_arguments_2: "Come facciamo pace dopo un litigio?",
+      suggest_arguments_3: "Su cosa era la nostra ultima discussione?",
+      suggest_worried_1: "Cosa è cambiato nelle ultime settimane?",
+      suggest_worried_2: "C'è uno schema di cui dovremmo parlare?",
+      suggest_worried_3: "Di cosa sembra avere bisogno da me l'altra persona?",
+      suggest_gift_1: "Cosa ha detto di amare o desiderare?",
+      suggest_gift_2: "Quali luoghi o progetti l'hanno entusiasmata?",
+      suggest_gift_3: "Quali piccole cose la rendono felice?",
+      suggest_effort_1: "Chi propone piani più spesso?",
+      suggest_effort_2: "Chi fa più domande all'altro?",
+      suggest_effort_3:
+        "Uno di noi a un certo punto ha iniziato a impegnarsi meno?",
+      suggest_better_1: "Dove ci fraintendiamo?",
+      suggest_better_2: "Cosa facciamo bene quando parliamo?",
+      suggest_better_3: "Cosa potrei dire in modo diverso la prossima volta?",
+      suggest_topic: "Cosa ci siamo detti su «{topic}»?",
       coach_ask: "Fai una domanda",
       coach_reply: "Aiutami a rispondere",
       coachPlaceholder_ask:
@@ -13677,6 +14134,12 @@ export const messages = {
       faq5Q: "Perché l'IA locale non funziona sul mio telefono?",
       faq5A:
         "Richiede WebGPU e circa 1 GB di memoria libera per il modello di IA. Gli iPhone recenti (iOS 26 o successivo) e la maggior parte degli Android recenti con Chrome ce la fanno, i dispositivi più vecchi no; chiudere altre app aiuta. L'IA nel cloud funziona ovunque.",
+      faq7Q: "Posso analizzare una chat WhatsApp con ChatGPT?",
+      faq7A:
+        "Puoi incollare o caricare una chat esportata in ChatGPT o in un altro chatbot, ma la riceve così com'è: con nomi veri, numeri di telefono e tutto il resto. WhatsAnalyze è fatto proprio per questo. Il browser sostituisce nomi, numeri, e-mail e link prima che un'IA veda la chat, l'IA nel cloud legge fino a circa 10.000 messaggi in una volta e la risposta arriva come un report sull'atmosfera, il ruolo di ciascuno, come interagite e cosa si ripete. Oppure tieni tutto sul dispositivo con l'IA locale.",
+      faq8Q: "Come funziona l'analisi delle chat con l'IA?",
+      faq8A:
+        "Esporta la chat in WhatsApp («Senza media» basta) e trascina qui il file .zip o .txt. Il browser lo legge e lo anonimizza. Scegli una domanda, per esempio se gli piaci o chi si impegna di più, e dove gira l'IA: anonimizzata nel cloud, pronta in circa 30 secondi, oppure sul tuo dispositivo. L'IA legge poi la chat e scrive un report: un riassunto, l'atmosfera, il ruolo di ciascuno, come interagite, gli argomenti ricorrenti e la risposta alla tua domanda.",
       ctaTitle: "Pronto a vedere la tua chat con gli occhi dell'IA?",
       ctaButton: "Carica la tua chat",
       ctaNote: "Privata per progettazione · Scegli tu dove gira l'IA",

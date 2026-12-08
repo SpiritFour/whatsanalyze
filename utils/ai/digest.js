@@ -80,7 +80,9 @@ const day = (d) => stamp(d).slice(0, 10);
  *   `names` maps placeholder → real name, to undo the renaming in the
  *   answer; `anonymize` applies the same renaming to any other text;
  *   `messages` is every message as the model may see it, which stays on
- *   the device (the on-device reading counts over all of them); `counts`
+ *   the device (the on-device reading counts over all of them); `sources`
+ *   is the chat message each of those came from, also only on the device;
+ *   `counts`
  *   is who starts conversations and the average reply, as the results
  *   page counts them (see sharedCounts).
  */
@@ -146,6 +148,9 @@ export function buildDigest(messages, maxChars) {
   // The same messages as data, for the on-device pipeline
   // (utils/ai/onDevice): time, placeholder and the scrubbed text.
   const anonymized = [];
+  // And the message each one came from, which stays on the device: where a
+  // citation of "m412" opens the chat (components/ai/AiCoach.vue).
+  const sources = [];
   for (const m of spoken) {
     const text = String(m.message ?? "")
       .replace(/\u200e/g, "")
@@ -154,6 +159,7 @@ export function buildDigest(messages, maxChars) {
     const x = scrub(text);
     lines.push(`${stamp(m.date)} ${aliasOf.get(m.author)}: ${x}`);
     anonymized.push({ t: m.date.getTime(), a: aliasOf.get(m.author), x });
+    sources.push(m);
   }
   if (!lines.length) throw new Error("no_messages");
 
@@ -173,6 +179,7 @@ export function buildDigest(messages, maxChars) {
     names,
     anonymize,
     messages: anonymized,
+    sources,
     counts: sharedCounts(messages, aliasOf),
   };
 }
