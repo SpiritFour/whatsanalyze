@@ -616,6 +616,63 @@ export const messages = {
       disclaimer:
         "What Brandon Thinks is a trademark of its respective owner. WhatsAnalyze is not affiliated with or endorsed by it. AI analyses are for reflection, not professional advice.",
     },
+    brandonPromo: {
+      navLabel: "What Brandon Thinks promo code",
+      seoTitle:
+        "What Brandon Thinks Promo Code {year}: What Actually Works – WhatsAnalyze",
+      seoDescription:
+        "Looking for a What Brandon Thinks promo code? We found no working public code. Here's what does save money: a free AI chat analysis, and Pro for {intro} in the first month instead of {price}.",
+      heroTitle:
+        "Looking for a What Brandon Thinks promo code? Here's a better deal.",
+      heroSubtitle:
+        "We couldn't find a public What Brandon Thinks code that works, and the ones on coupon sites aren't verified. WhatsAnalyze reads your chat with AI for free, and Pro costs just {intro} for the first month.",
+      heroCta: "Or try the free AI analysis first",
+      heroNote:
+        "No code needed · No account · In free mode your chat never leaves your device",
+      dealLabel: "No code needed",
+      dealTitle: "First month of WhatsAnalyze Pro",
+      dealOff: "−{percent}%",
+      dealTerms:
+        "Then {price}/month, cancel anytime. Applied automatically at checkout.",
+      dealButton: "Get Pro for {intro}",
+      dealPdf:
+        "Just want the PDF? The full chat PDF is {pdf} instead of {pdfList}, once.",
+      optionsEyebrow: "Your options",
+      optionsTitle: "Ways to pay less, or nothing at all",
+      optionsText:
+        "No secret code required. These are the ways we could confirm, cheapest first.",
+      option1Title: "Free AI analysis on WhatsAnalyze",
+      option1Text:
+        "The vibe of your chat, who puts in the effort, your recurring topics. It runs in your browser: free, no account, no limit on chats.",
+      option2Title: "Pro for {intro} the first month",
+      option2Text:
+        "The deeper cloud AI analysis and unlimited PDF exports, {percent}% off your first month. Nothing to copy or enter.",
+      option2Link: "See Pro",
+      option1Link: "Try it free",
+      option3Title: "What Brandon Thinks' free preview",
+      option3Text:
+        "Its site shows part of your report before you pay. You don't need a code for that.",
+      option4Title: "What Brandon Thinks' referral program",
+      option4Text:
+        "According to its FAQ, you get a free report for each friend who unlocks theirs.",
+      uploadTitle: "Start with the free analysis",
+      faqTitle: "Promo code questions",
+      faq1Q: "Is there a What Brandon Thinks promo code?",
+      faq1A:
+        "We didn't find a public code that works. We found none on its own site, and the codes listed on coupon sites aren't verified. The ways to pay less that we could confirm are its free preview and its referral program, or a free alternative like WhatsAnalyze.",
+      faq2Q: "Do I need a code for the WhatsAnalyze discount?",
+      faq2A:
+        "No. Pro's first month is {intro} instead of {price}, and checkout applies it automatically. There's nothing to copy or enter.",
+      faq3Q: "What happens after the first month?",
+      faq3A:
+        "Pro renews at {price}/month. You can cancel anytime before it renews.",
+      faq4Q: "Is WhatsAnalyze free without Pro?",
+      faq4A:
+        "Yes. Chat statistics and the on-device AI analysis are free, with no account and no limit on how many chats you analyze. Pro adds the deeper cloud AI and unlimited PDF exports.",
+      compareLink: "Compare WhatsAnalyze and What Brandon Thinks side by side",
+      ctaTitle: "Skip the code hunt: Pro for {intro}",
+      ctaNote: "No code needed · Cancel anytime",
+    },
     relationshipProof: {
       seoTitle:
         "Prove Your Relationship with WhatsApp Chats – Visa & Immigration Evidence",
@@ -3137,6 +3194,63 @@ export const messages = {
       disclaimer:
         "What Brandon Thinks ist eine Marke des jeweiligen Inhabers. WhatsAnalyze ist damit weder verbunden noch wird es davon unterstützt. KI-Analysen dienen der Reflexion, nicht als professionelle Beratung.",
     },
+    brandonPromo: {
+      navLabel: "What Brandon Thinks Gutscheincode",
+      seoTitle:
+        "What Brandon Thinks Gutscheincode {year}: Was wirklich funktioniert – WhatsAnalyze",
+      seoDescription:
+        "Auf der Suche nach einem What Brandon Thinks Gutscheincode? Wir haben keinen funktionierenden öffentlichen Code gefunden. So sparst du wirklich: kostenlose KI-Chatanalyse und Pro im ersten Monat für {intro} statt {price}.",
+      heroTitle:
+        "Du suchst einen What Brandon Thinks Gutscheincode? Hier ist ein besseres Angebot.",
+      heroSubtitle:
+        "Wir haben keinen öffentlichen Code für What Brandon Thinks gefunden, der funktioniert, und die Codes auf Gutscheinseiten sind nicht geprüft. WhatsAnalyze liest deinen Chat kostenlos mit KI, und Pro kostet im ersten Monat nur {intro}.",
+      heroCta: "Oder erst die kostenlose KI-Analyse testen",
+      heroNote:
+        "Kein Code nötig · Kein Konto · Im kostenlosen Modus verlässt dein Chat nie dein Gerät",
+      dealLabel: "Kein Code nötig",
+      dealTitle: "Erster Monat WhatsAnalyze Pro",
+      dealOff: "−{percent} %",
+      dealTerms:
+        "Danach {price}/Monat, jederzeit kündbar. Wird beim Bezahlen automatisch abgezogen.",
+      dealButton: "Pro für {intro} holen",
+      dealPdf:
+        "Nur das PDF? Das komplette Chat-PDF kostet einmalig {pdf} statt {pdfList}.",
+      optionsEyebrow: "Deine Möglichkeiten",
+      optionsTitle: "Weniger zahlen, oder gar nichts",
+      optionsText:
+        "Kein geheimer Code nötig. Das sind die Wege, die wir bestätigen konnten, die günstigsten zuerst.",
+      option1Title: "Kostenlose KI-Analyse bei WhatsAnalyze",
+      option1Text:
+        "Die Stimmung eures Chats, wer sich mehr Mühe gibt, eure wiederkehrenden Themen. Läuft in deinem Browser: kostenlos, ohne Konto, ohne Limit.",
+      option2Title: "Pro für {intro} im ersten Monat",
+      option2Text:
+        "Die ausführliche Cloud-KI-Analyse und unbegrenzte PDF-Exporte, {percent} % günstiger im ersten Monat. Nichts zu kopieren oder einzugeben.",
+      option2Link: "Pro ansehen",
+      option1Link: "Kostenlos testen",
+      option3Title: "Die kostenlose Vorschau von What Brandon Thinks",
+      option3Text:
+        "Die Seite zeigt einen Teil deines Berichts, bevor du zahlst. Dafür brauchst du keinen Code.",
+      option4Title: "Das Empfehlungsprogramm von What Brandon Thinks",
+      option4Text:
+        "Laut der FAQ bekommst du für jede Person, die ihren Bericht freischaltet, einen kostenlosen Bericht.",
+      uploadTitle: "Starte mit der kostenlosen Analyse",
+      faqTitle: "Fragen zum Gutscheincode",
+      faq1Q: "Gibt es einen Gutscheincode für What Brandon Thinks?",
+      faq1A:
+        "Wir haben keinen öffentlichen Code gefunden, der funktioniert. Auf der eigenen Website haben wir keinen gefunden, und die Codes auf Gutscheinseiten sind nicht geprüft. Bestätigen konnten wir die kostenlose Vorschau und das Empfehlungsprogramm, oder eine kostenlose Alternative wie WhatsAnalyze.",
+      faq2Q: "Brauche ich einen Code für den WhatsAnalyze-Rabatt?",
+      faq2A:
+        "Nein. Der erste Monat Pro kostet {intro} statt {price}, und der Rabatt wird beim Bezahlen automatisch abgezogen. Du musst nichts kopieren oder eingeben.",
+      faq3Q: "Was passiert nach dem ersten Monat?",
+      faq3A:
+        "Pro verlängert sich für {price}/Monat. Du kannst jederzeit vor der Verlängerung kündigen.",
+      faq4Q: "Ist WhatsAnalyze ohne Pro kostenlos?",
+      faq4A:
+        "Ja. Chat-Statistiken und die KI-Analyse auf deinem Gerät sind kostenlos, ohne Konto und ohne Limit. Pro bringt die ausführliche Cloud-KI und unbegrenzte PDF-Exporte.",
+      compareLink: "WhatsAnalyze und What Brandon Thinks im direkten Vergleich",
+      ctaTitle: "Spar dir die Codesuche: Pro für {intro}",
+      ctaNote: "Kein Code nötig · Jederzeit kündbar",
+    },
     relationshipProof: {
       seoTitle:
         "Beziehung nachweisen mit WhatsApp-Chats – Beweise für Visum & Behörden",
@@ -5641,6 +5755,63 @@ export const messages = {
       ctaNote: "Sin cuenta · Sin subir nada en el modo en el dispositivo",
       disclaimer:
         "What Brandon Thinks es una marca de su respectivo titular. WhatsAnalyze no está afiliado ni respaldado por él. Los análisis con IA sirven para reflexionar, no son asesoramiento profesional.",
+    },
+    brandonPromo: {
+      navLabel: "Código promocional de What Brandon Thinks",
+      seoTitle:
+        "Código promocional What Brandon Thinks {year}: lo que sí funciona – WhatsAnalyze",
+      seoDescription:
+        "¿Buscas un código promocional de What Brandon Thinks? No encontramos ningún código público que funcione. Lo que sí te ahorra dinero: un análisis de chat con IA gratis y Pro por {intro} el primer mes en lugar de {price}.",
+      heroTitle:
+        "¿Buscas un código promocional de What Brandon Thinks? Aquí tienes una oferta mejor.",
+      heroSubtitle:
+        "No encontramos ningún código público de What Brandon Thinks que funcione, y los de las webs de cupones no están verificados. WhatsAnalyze analiza tu chat con IA gratis, y Pro cuesta solo {intro} el primer mes.",
+      heroCta: "O prueba antes el análisis con IA gratis",
+      heroNote:
+        "Sin código · Sin cuenta · En el modo gratuito tu chat nunca sale de tu dispositivo",
+      dealLabel: "Sin código",
+      dealTitle: "Primer mes de WhatsAnalyze Pro",
+      dealOff: "−{percent} %",
+      dealTerms:
+        "Después {price}/mes, cancela cuando quieras. Se aplica automáticamente al pagar.",
+      dealButton: "Consigue Pro por {intro}",
+      dealPdf:
+        "¿Solo quieres el PDF? El PDF completo del chat cuesta {pdf} en lugar de {pdfList}, una sola vez.",
+      optionsEyebrow: "Tus opciones",
+      optionsTitle: "Formas de pagar menos, o nada",
+      optionsText:
+        "No hace falta ningún código secreto. Estas son las formas que pudimos confirmar, de la más barata a la más cara.",
+      option1Title: "Análisis con IA gratis en WhatsAnalyze",
+      option1Text:
+        "El ambiente de tu chat, quién se esfuerza más, vuestros temas recurrentes. Funciona en tu navegador: gratis, sin cuenta y sin límite de chats.",
+      option2Title: "Pro por {intro} el primer mes",
+      option2Text:
+        "El análisis con IA en la nube más completo y exportaciones PDF ilimitadas, con un {percent} % de descuento el primer mes. Nada que copiar ni introducir.",
+      option2Link: "Ver Pro",
+      option1Link: "Pruébalo gratis",
+      option3Title: "La vista previa gratuita de What Brandon Thinks",
+      option3Text:
+        "Su web muestra parte de tu informe antes de pagar. Para eso no necesitas ningún código.",
+      option4Title: "El programa de referidos de What Brandon Thinks",
+      option4Text:
+        "Según sus preguntas frecuentes, recibes un informe gratis por cada amigo que desbloquee el suyo.",
+      uploadTitle: "Empieza con el análisis gratuito",
+      faqTitle: "Preguntas sobre códigos promocionales",
+      faq1Q: "¿Hay un código promocional de What Brandon Thinks?",
+      faq1A:
+        "No encontramos ningún código público que funcione. En su propia web no encontramos ninguno, y los códigos de las webs de cupones no están verificados. Lo que sí pudimos confirmar es su vista previa gratuita y su programa de referidos, o una alternativa gratuita como WhatsAnalyze.",
+      faq2Q: "¿Necesito un código para el descuento de WhatsAnalyze?",
+      faq2A:
+        "No. El primer mes de Pro cuesta {intro} en lugar de {price}, y se aplica automáticamente al pagar. No tienes que copiar ni introducir nada.",
+      faq3Q: "¿Qué pasa después del primer mes?",
+      faq3A:
+        "Pro se renueva por {price}/mes. Puedes cancelarlo cuando quieras antes de la renovación.",
+      faq4Q: "¿WhatsAnalyze es gratis sin Pro?",
+      faq4A:
+        "Sí. Las estadísticas del chat y el análisis con IA en tu dispositivo son gratis, sin cuenta y sin límite de chats. Pro añade la IA en la nube más completa y exportaciones PDF ilimitadas.",
+      compareLink: "Compara WhatsAnalyze y What Brandon Thinks",
+      ctaTitle: "Olvídate de buscar códigos: Pro por {intro}",
+      ctaNote: "Sin código · Cancela cuando quieras",
     },
     relationshipProof: {
       seoTitle:
