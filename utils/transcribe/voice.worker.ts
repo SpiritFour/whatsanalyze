@@ -1,8 +1,8 @@
-// Transcribes voice messages off the main thread, on the CPU, with Whisper
-// base through transformers.js (utils/transcribe/voiceTranscripts.ts has
-// why this model). The page decodes the audio (it needs an AudioContext,
-// which workers lack) and sends 16 kHz mono samples; nothing leaves the
-// device but the request for the model's files.
+// Transcribes voice messages off the main thread with Whisper through
+// transformers.js (utils/transcribe/voiceTranscripts.ts has why this model,
+// models.js which files run where). The page decodes the audio (it needs an
+// AudioContext, which workers lack) and sends 16 kHz mono samples; nothing
+// leaves the device but the request for the model's files.
 import {
   Tensor,
   env,
@@ -10,41 +10,61 @@ import {
   type AutomaticSpeechRecognitionPipeline,
 } from "@huggingface/transformers";
 import { pickLanguage, SAMPLE_RATE } from "~/utils/transcribe/language";
+import { voicePlan, type VoicePlan } from "~/utils/transcribe/models";
 
-const MODEL = "onnx-community/whisper-base";
 /** One window of Whisper's: shorter audio needs no chunking. */
 const WINDOW = 30 * SAMPLE_RATE;
 
 // Weights only from Hugging Face (and the browser's cache after that).
 env.allowLocalModels = false;
 // ONNX Runtime's wasm from this site, as bundled next to this worker,
-// rather than from transformers.js' default CDN. Older Safari is pointed at
-// a different build by transformers.js; that one stays as it chose.
+// rather than from transformers.js' default CDN. That build also runs the
+// encoder on WebGPU. Older Safari is pointed at a different build by
+// transformers.js; that one stays as it chose.
 const onnxWasm = (env.backends.onnx as any)?.wasm;
 if (String(onnxWasm?.wasmPaths?.wasm ?? "").includes(".asyncify.")) {
   onnxWasm.wasmPaths = undefined;
 }
 
-let loading: Promise<AutomaticSpeechRecognitionPipeline> | null = null;
+/** The model in memory, or on its way, by its files. */
+let current: {
+  files: string;
+  ready: Promise<AutomaticSpeechRecognitionPipeline>;
+} | null = null;
 
-function load() {
-  loading ??= pipeline("automatic-speech-recognition", MODEL, {
-    // q8 both halves: 77 MB, and about twice as fast on a CPU as fp32,
-    // for a transcript that read nearly the same in our tests.
-    dtype: { encoder_model: "q8", decoder_model_merged: "q8" },
-    device: "wasm",
-    progress_callback: (info: any) => {
-      if (info.status === "progress_total") {
-        self.postMessage({
-          type: "download",
-          loaded: info.loaded,
-          total: info.total,
-        });
-      }
-    },
-  }) as Promise<AutomaticSpeechRecognitionPipeline>;
-  loading.catch(() => (loading = null));
-  return loading;
+const onProgress = (info: any) => {
+  if (info.status === "progress_total") {
+    self.postMessage({
+      type: "download",
+      loaded: info.loaded,
+      total: info.total,
+    });
+  }
+};
+
+/**
+ * The model as planned by the page (models.js). A plan that fails here is
+ * not retried in this worker: transformers.js queues every session it makes
+ * after the one before, so after a failed one each next one fails too. The
+ * page starts a new worker instead (on the CPU, if the GPU failed).
+ */
+function load(plan: VoicePlan): Promise<AutomaticSpeechRecognitionPipeline> {
+  if (current?.files === plan.files) return current.ready;
+  const previous = current;
+  const ready = (async () => {
+    // Another model than the one in memory: let that go first.
+    await previous?.ready.then((pipe) => pipe.dispose()).catch(() => {});
+    return (await pipeline("automatic-speech-recognition", plan.repo, {
+      ...(plan.options as any),
+      progress_callback: onProgress,
+    })) as AutomaticSpeechRecognitionPipeline;
+  })();
+  const loading = { files: plan.files, ready };
+  current = loading;
+  ready.catch(() => {
+    if (current === loading) current = null;
+  });
+  return ready;
 }
 
 /**
@@ -54,10 +74,10 @@ function load() {
  * of a message that fits one window.
  */
 async function transcribe(
+  pipe: AutomaticSpeechRecognitionPipeline,
   audio: Float32Array,
   language: string | null,
 ): Promise<{ text: string; language: string }> {
-  const pipe = await load();
   const { model, processor, tokenizer } = pipe as any;
   const config = model.generation_config;
 
@@ -98,8 +118,9 @@ async function transcribe(
 self.onmessage = async ({ data }: MessageEvent) => {
   if (data.type === "load") {
     try {
-      await load();
-      self.postMessage({ type: "ready" });
+      const plan = data.plan ?? voicePlan("base", "wasm");
+      await load(plan);
+      self.postMessage({ type: "ready", plan });
     } catch (error: any) {
       self.postMessage({
         type: "error",
@@ -110,7 +131,12 @@ self.onmessage = async ({ data }: MessageEvent) => {
   }
   if (data.type === "transcribe") {
     try {
-      const result = await transcribe(data.audio, data.language ?? null);
+      if (!current) throw new Error("model_not_loaded");
+      const result = await transcribe(
+        await current.ready,
+        data.audio,
+        data.language ?? null,
+      );
       self.postMessage({ type: "result", id: data.id, ...result });
     } catch (error: any) {
       self.postMessage({

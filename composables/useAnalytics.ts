@@ -313,8 +313,9 @@ export const analyticsTools = {
   /**
    * Voice messages written out on the device for the chat PDF (Pro): how
    * many, how long it took and where a run stopped. Never what was said.
-   * The model runs on the visitor's CPU, so this is how we see whether it
-   * works on phones.
+   * The model runs on the visitor's device, so this is how we see whether it
+   * works on phones: which model ("base", or "small" for "more accurate")
+   * and where its encoder ran ("webgpu", or "wasm" for the CPU).
    */
   voiceTranscribe(
     outcome: "started" | "finished" | "stopped" | "failed",
@@ -327,6 +328,8 @@ export const analyticsTools = {
       language?: string;
       phase?: string;
       reason?: string;
+      model?: string;
+      device?: string;
     } = {},
   ) {
     trackEvent(`voice_transcribe_${outcome}`, {
@@ -341,6 +344,8 @@ export const analyticsTools = {
       voice_language: details.language,
       phase: details.phase,
       reason: details.reason?.slice(0, 100),
+      voice_model: details.model,
+      voice_device: details.device,
     });
   },
   /** The Print button printed the PDF, the free preview or the whole chat. */
