@@ -225,6 +225,13 @@ export default defineNuxtConfig({
       stripePriceId: local
         ? "price_1UGehh74KJ57kF2woEzDq1UR"
         : "price_1UGedRL4rDqbYflomrrqwaYy",
+      // Where a share picture's page lives, so a link to a reading can show
+      // the picture as its preview (functions/src/ai/sharePicture.ts). The
+      // site itself is static and can't serve one per link. Empty: links go
+      // out without a preview.
+      sharePictureBase: local
+        ? "https://us-central1-whatsanalyze-wrapped.cloudfunctions.net/sharePicture"
+        : "",
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"
         : "price_1UEjQ4L4rDqbYflo33cJS7RR",

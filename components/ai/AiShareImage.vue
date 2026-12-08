@@ -59,7 +59,11 @@ import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
-import { shareImageInCloud, type CloudAllowance } from "~/utils/ai/cloudModel";
+import {
+  publishSharePictureInCloud,
+  shareImageInCloud,
+  type CloudAllowance,
+} from "~/utils/ai/cloudModel";
 import {
   captionShareImage,
   dataUrlToFile,
@@ -100,6 +104,9 @@ let link: string | null = null;
 let variant = 0;
 /** The style of the picture on screen, for its file name. */
 let style = "";
+/** Its funny line, for the link preview's description. */
+let caption: string | null = null;
+const { sharePictureBase } = useRuntimeConfig().public;
 
 onMounted(() => {
   canShareFiles.value =
@@ -129,6 +136,7 @@ async function create() {
     );
     variant += 1;
     style = result.style;
+    caption = result.caption;
     allowance.value = result.allowance;
     picture.value = await captionShareImage(
       `data:${result.mediaType};base64,${result.image}`,
@@ -151,6 +159,36 @@ async function create() {
   }
 }
 
+/**
+ * The link to the reading, with the picture in it. Where a picture page is
+ * set up, the link goes through it, so chats show the picture as the link's
+ * preview; the reading's key stays after the `#`, which no server sees.
+ */
+async function makeLink(url: string) {
+  const target = `${window.location.origin}${localePath("/s")}`;
+  const token = await storeSharedAnalysis({ ...props.report, image: url });
+  if (sharePictureBase) {
+    try {
+      const id = await publishSharePictureInCloud(
+        useNuxtApp().$functions,
+        props.credentials(),
+        {
+          image: url.slice(url.indexOf(",") + 1),
+          target,
+          title: props.report.insights.vibe,
+          caption,
+        },
+      );
+      return `${String(sharePictureBase).replace(/\/$/, "")}/p/${id}#${token}`;
+    } catch (error) {
+      // Still a working link, only without the preview.
+      console.warn("Could not publish the share picture", error);
+      Sentry.captureException(error);
+    }
+  }
+  return buildShareLinkUrl(window.location.origin, localePath("/s"), token);
+}
+
 async function share() {
   if (!picture.value || sharing.value) return;
   sharing.value = true;
@@ -160,13 +198,7 @@ async function share() {
       picture.value,
       style ? `whatsanalyze-chat-${style}.jpg` : "whatsanalyze-chat.jpg",
     );
-    if (!link) {
-      link = buildShareLinkUrl(
-        window.location.origin,
-        localePath("/s"),
-        await storeSharedAnalysis({ ...props.report, image: picture.value }),
-      );
-    }
+    if (!link) link = await makeLink(picture.value);
     const text = t("toolsAi.imageShareText", { link });
     if (canShareFiles.value) {
       await navigator.share({ files: [file], text });

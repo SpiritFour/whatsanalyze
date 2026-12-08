@@ -98,6 +98,28 @@ export async function coachInCloud(
   };
 }
 
+/**
+ * Make a finished share picture public for 30 days, so it can be the link's
+ * preview (functions/src/ai/sharePicture.ts): its id.
+ */
+export async function publishSharePictureInCloud(
+  functions: unknown,
+  credentials: Credentials,
+  request: {
+    image: string;
+    target: string;
+    title: string;
+    caption: string | null;
+  },
+): Promise<string> {
+  const callable = httpsCallable<unknown, { id: string }>(
+    functions as any,
+    "publishSharePicture",
+    { timeout: 60_000 },
+  );
+  return (await callable({ ...credentials, ...request })).data.id;
+}
+
 export async function getCloudAllowance(
   functions: unknown,
   credentials: Credentials,

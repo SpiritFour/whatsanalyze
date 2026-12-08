@@ -127,6 +127,12 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   expect(JSON.stringify(sent.card)).not.toMatch(/Jane|John/);
 
   // No share sheet with files here: a download, and the link copied.
+  // Made public for the link's preview: the finished picture and where the
+  // page sends people, never the reading.
+  const published = await stubCallable(page, "publishSharePicture", {
+    id: "AAAAAAAAAAAAAAAAAAAAAA",
+  });
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     card
@@ -134,6 +140,21 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       .click(),
   ]);
   expect(download.suggestedFilename()).toBe("whatsanalyze-chat-creatures.jpg");
+  expect(published).toHaveLength(1);
+  const sentPicture = published[0].postDataJSON().data;
+  expect(sentPicture.title).toBe("Travel buddies");
+  expect(sentPicture.caption).toBe(
+    "Twelve plans, zero trips, one lost passport.",
+  );
+  expect(sentPicture.target).toMatch(/\/s\/?$/);
+  // The JPEG itself, base64, without the data URL's prefix.
+  expect(sentPicture.image.startsWith("/9j/")).toBe(true);
+  expect(JSON.stringify(sentPicture)).not.toMatch(/Jane|John|Person A/);
+  await expect(card.getByText(/link to the reading is copied/)).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toMatch(
+    /https:\/\/us-central1-whatsanalyze-wrapped\.cloudfunctions\.net\/sharePicture\/p\/AAAAAAAAAAAAAAAAAAAAAA#[A-Za-z0-9_-]{80}$/,
+  );
   expect(docs.size).toBe(1);
   expect(JSON.stringify([...docs.values()])).not.toContain("Travel buddies");
 
