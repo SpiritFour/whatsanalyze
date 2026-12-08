@@ -13,6 +13,7 @@ const {
   activeSubscription,
   expect,
   expectAnalysis,
+  gaEvents,
   paidSession,
   stubStripeCheckout,
   stubCallable,
@@ -25,16 +26,21 @@ const SIGNAL_EXPORT = path.join(
   "../fixtures/importers/signal/android-all-chats/export",
 );
 
-/** Says how many samples it was sent: 16 000 for a second at 16 kHz. */
+/**
+ * Says how many samples it was sent: 16 000 for a second at 16 kHz. Like the
+ * real one, it answers "load" with the plan it runs (models.js).
+ */
 const FAKE_WORKER = `
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let plan = null;
 self.onmessage = async ({ data }) => {
   if (data.type === "load") {
+    plan = data.plan;
     for (const loaded of [25, 50, 100]) {
       self.postMessage({ type: "download", loaded, total: 100 });
       await wait(150);
     }
-    self.postMessage({ type: "ready" });
+    self.postMessage({ type: "ready", plan });
   } else if (data.type === "transcribe") {
     await wait(300);
     self.postMessage({
@@ -46,10 +52,27 @@ self.onmessage = async ({ data }) => {
   }
 };`;
 
-const fakeModel = (page) =>
+/** Also says which model wrote it, and on which device. */
+const PLAN_WORKER = FAKE_WORKER.replace(
+  'text: "Heard " + data.audio.length + " samples",',
+  'text: "Heard by " + plan.version + " on " + plan.device,',
+);
+
+const fakeModel = (page, body = FAKE_WORKER) =>
   page.route(/voice\.worker-[^/]*\.js$/, (route) =>
-    route.fulfill({ contentType: "text/javascript", body: FAKE_WORKER }),
+    route.fulfill({ contentType: "text/javascript", body }),
   );
+
+/** WebGPU with an adapter, as on a laptop or an iPhone with iOS 26. */
+const fakeGpu = (page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "gpu", {
+      configurable: true,
+      get: () => ({
+        requestAdapter: async () => ({ features: new Set(), info: {} }),
+      }),
+    });
+  });
 
 const voiceChat = async () => {
   const zip = new JSZip();
@@ -129,6 +152,16 @@ const subscribe = async (page) => {
 };
 
 test.describe("voice messages as text", () => {
+  // Without WebGPU, as in CI and the iOS Simulator: the CPU's download.
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, "gpu", {
+        configurable: true,
+        get: () => undefined,
+      });
+    }),
+  );
+
   test("are offered as Pro, and lead to the paywall", async ({ page }) => {
     await openTool(page);
     const card = page.locator("[data-voice-transcripts]");
@@ -239,6 +272,216 @@ test.describe("voice messages as text", () => {
     await expect(
       page.locator(".chat-preview .cv-voice-transcript"),
     ).toHaveCount(2);
+  });
+
+  test("run the encoder on WebGPU where there is a GPU", async ({ page }) => {
+    await fakeGpu(page);
+    await fakeModel(page, PLAN_WORKER);
+    await subscribe(page);
+    await openTool(page);
+    const card = page.locator("[data-voice-transcripts]");
+    // the GPU's files: a 4-bit encoder, smaller than the CPU's
+    await expect(card).toContainText("about 73 MB");
+    await expect(card.locator('select[name="voice-model"] option')).toHaveText([
+      "Standard (73 MB)",
+      "More accurate (223 MB)",
+    ]);
+
+    await card.locator("[data-voice-start]").click();
+    await expect(page.locator("[data-voice-done]")).toContainText(
+      "2 of 2 voice messages transcribed",
+    );
+    await expect(
+      page.locator(".chat-preview .cv-voice-transcript").first(),
+    ).toHaveText("Heard by whisper-base-q8 on webgpu");
+    const events = await gaEvents(page);
+    const started = events.find((e) => e.name === "voice_transcribe_started");
+    expect(started.params).toMatchObject({
+      voice_model: "base",
+      voice_device: "webgpu",
+      model_cached: false,
+    });
+    expect(
+      events.find((e) => e.name === "voice_transcribe_finished").params,
+    ).toMatchObject({ voice_model: "base", voice_device: "webgpu" });
+  });
+
+  test("start on the CPU when the GPU does not", async ({ page }) => {
+    await fakeGpu(page);
+    // As transformers.js does without an adapter after all: the load fails.
+    await fakeModel(
+      page,
+      PLAN_WORKER.replace(
+        "plan = data.plan;",
+        `plan = data.plan;
+        if (plan.device === "webgpu") {
+          self.postMessage({ type: "error", message: "Failed to get GPU adapter" });
+          return;
+        }`,
+      ),
+    );
+    await subscribe(page);
+    await openTool(page);
+    const card = page.locator("[data-voice-transcripts]");
+    await expect(card).toContainText("about 73 MB");
+    await card.locator("[data-voice-start]").click();
+    await expect(page.locator("[data-voice-done]")).toContainText("2 of 2");
+    await expect(
+      page.locator(".chat-preview .cv-voice-transcript").first(),
+    ).toHaveText("Heard by whisper-base-q8 on wasm");
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "voice_transcribe_started").params,
+    ).toMatchObject({ voice_device: "webgpu" });
+    expect(
+      events.find((e) => e.name === "voice_transcribe_finished").params,
+    ).toMatchObject({ voice_model: "base", voice_device: "wasm" });
+    // Only the CPU's files were downloaded, and are offered from now on.
+    expect(
+      await page.evaluate(() =>
+        localStorage.getItem("whatsanalyze_voice_model"),
+      ),
+    ).toBe("whisper-base-q8");
+    await expect(card.locator('select[name="voice-model"] option')).toHaveText([
+      "Standard (77 MB)",
+      "More accurate (249 MB)",
+    ]);
+  });
+
+  test("go on on the CPU when the GPU fails on a message", async ({ page }) => {
+    await fakeGpu(page);
+    await fakeModel(
+      page,
+      PLAN_WORKER.replace(
+        "await wait(300);",
+        `await wait(300);
+        if (plan.device === "webgpu") {
+          self.postMessage({ type: "error", id: data.id, message: "device lost" });
+          return;
+        }`,
+      ),
+    );
+    await subscribe(page);
+    await openTool(page);
+    await page.locator("[data-voice-start]").click();
+    // The message the GPU failed on is done again on the CPU, and the rest.
+    await expect(page.locator("[data-voice-done]")).toContainText(
+      "2 of 2 voice messages transcribed",
+    );
+    await expect(page.locator(".chat-preview .cv-voice-transcript")).toHaveText(
+      ["Heard by whisper-base-q8 on wasm", "Heard by whisper-base-q8 on wasm"],
+    );
+    expect(
+      (await gaEvents(page)).find((e) => e.name === "voice_transcribe_finished")
+        .params,
+    ).toMatchObject({ transcribed: 2, failed: 0, voice_device: "wasm" });
+  });
+
+  test("a message that fails does not fail the ones after it", async ({
+    page,
+  }) => {
+    // transformers.js fails every run in a worker after a failed one: the
+    // first worker fails all it is asked, the next ones work.
+    const brokenWorker = FAKE_WORKER.replace(
+      "await wait(300);",
+      `await wait(300);
+      self.postMessage({ type: "error", id: data.id, message: "run failed" });
+      return;`,
+    );
+    await page.addInitScript((body) => {
+      const BrowserWorker = window.Worker;
+      let first = true;
+      window.Worker = class extends BrowserWorker {
+        constructor(url, options) {
+          if (first && /voice\.worker-[^/]*\.js$/.test(String(url))) {
+            first = false;
+            const blob = new Blob([body], { type: "text/javascript" });
+            super(URL.createObjectURL(blob), options);
+            return;
+          }
+          super(url, options);
+        }
+      };
+    }, brokenWorker);
+    await fakeModel(page);
+    await subscribe(page);
+    await openTool(page);
+    const card = page.locator("[data-voice-transcripts]");
+    await card.locator("[data-voice-start]").click();
+    await expect(card).toContainText("1 of 2 voice messages transcribed");
+    await expect(card).toContainText("1 without a transcript");
+    await expect(
+      page.locator(".chat-preview .cv-voice-transcript"),
+    ).toHaveCount(1);
+  });
+
+  test("offer a more accurate model, whose transcripts are kept apart", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await fakeModel(page, PLAN_WORKER);
+    await subscribe(page);
+    await openTool(page);
+    const card = page.locator("[data-voice-transcripts]");
+    const model = card.locator('select[name="voice-model"]');
+    const suggestion = card.locator("[data-voice-suggest-accurate]");
+    const transcripts = page.locator(".chat-preview .cv-voice-transcript");
+    await expect(model.locator("option")).toHaveText([
+      "Standard (77 MB)",
+      "More accurate (249 MB)",
+    ]);
+    await expect(model).toHaveValue("base");
+
+    // Suggested for French, where base makes the most mistakes.
+    await expect(suggestion).toHaveCount(0);
+    await card.locator('select[name="voice-language"]').selectOption("fr");
+    await expect(suggestion).toBeVisible();
+
+    // Its size before anything is downloaded.
+    await model.selectOption("small");
+    await expect(suggestion).toHaveCount(0);
+    await expect(card).toContainText("about 249 MB");
+    await card.locator("[data-voice-start]").click();
+    await expect(page.locator("[data-voice-done]")).toContainText(
+      "2 of 2 voice messages transcribed",
+    );
+    await expect(transcripts.first()).toHaveText(
+      "Heard by whisper-small-q8 on wasm",
+    );
+    const started = (await gaEvents(page)).find(
+      (e) => e.name === "voice_transcribe_started",
+    );
+    expect(started.params).toMatchObject({
+      voice_model: "small",
+      voice_device: "wasm",
+      voice_language: "fr",
+    });
+
+    // Base has none of small's: they are not taken for its own. The size
+    // mentioned is base's now.
+    await model.selectOption("base");
+    await expect(transcripts).toHaveCount(0);
+    await expect(card.locator("[data-voice-start]")).toContainText(
+      "Transcribe 2 voice messages",
+    );
+    await expect(card).toContainText("about 77 MB");
+    await card.locator("[data-voice-start]").click();
+    await expect(transcripts.first()).toHaveText(
+      "Heard by whisper-base-q8 on wasm",
+    );
+
+    // Each model's are kept for the tab, and the choice for the browser.
+    await model.selectOption("small");
+    await expect(transcripts.first()).toHaveText(
+      "Heard by whisper-small-q8 on wasm",
+    );
+    await page.reload();
+    await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+    await expect(model).toHaveValue("small");
+    await expect(transcripts).toHaveCount(2);
+    await expect(transcripts.first()).toHaveText(
+      "Heard by whisper-small-q8 on wasm",
+    );
   });
 
   test("decodes a Signal AAC voice note after another attachment", async ({
