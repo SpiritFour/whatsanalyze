@@ -27,7 +27,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 
 | Function | What it does |
 | --- | --- |
-| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time |
+| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md` |
 | `getCheckoutSession` | reads back a session the browser just returned from |
 | `stripeWebhook` | the only writer of `subscriptions`; also mails and reports the purchase to GA4 |
 | `verifySubscription` | the "login": email + subscription id against the mirror |

@@ -4,6 +4,11 @@ import Stripe from "stripe";
 import * as logger from "firebase-functions/logger";
 import { getStripe, stripeSecretKey, stripeWebhookSecret } from "./common";
 import {
+  invoiceRevenueMinorUnits,
+  sessionRevenueMinorUnits,
+  soldThroughManagedPayments,
+} from "./checkoutParams";
+import {
   Customer,
   SubscriptionBilling,
   sendSubscriptionConfirmationEmail,
@@ -83,20 +88,27 @@ export const stripeWebhook = onRequest(
       }
     }
 
-    if (event.type === "checkout.session.completed") {
+    // A one-time purchase is reported once it is paid: at `completed` for a
+    // card, or at `async_payment_succeeded` for a method that settles later
+    // (`completed` fires for those too, unpaid). Managed Payments offers more
+    // local methods, so the second path matters more there.
+    if (
+      event.type === "checkout.session.completed" ||
+      event.type === "checkout.session.async_payment_succeeded"
+    ) {
       const session = event.data.object;
-      if (session.mode === "payment") {
-        logger.info("One time payment successfully!");
-        // `completed` fires for unpaid sessions too, e.g. a delayed bank debit.
-        if (session.payment_status === "paid") {
-          await reportPurchase({
-            transactionId: session.id,
-            amountMinorUnits: session.amount_total,
-            currency: session.currency,
-            item: ITEM_FULL_PDF,
-            metadata: session.metadata,
-          });
-        }
+      if (session.mode === "payment" && session.payment_status === "paid") {
+        logger.info("One time payment successfully!", {
+          event: event.type,
+          managedPayments: soldThroughManagedPayments(session),
+        });
+        await reportPurchase({
+          transactionId: session.id,
+          amountMinorUnits: sessionRevenueMinorUnits(session),
+          currency: session.currency,
+          item: ITEM_FULL_PDF,
+          metadata: session.metadata,
+        });
       }
     }
 
@@ -162,8 +174,9 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
   await reportPurchase({
     transactionId: invoice.id ?? null,
     // What the customer actually paid, so the intro month reports as the
-    // reduced price and the renewals as the full one.
-    amountMinorUnits: invoice.amount_paid,
+    // reduced price and the renewals as the full one, less any tax Stripe
+    // collected on it as merchant of record (Managed Payments).
+    amountMinorUnits: invoiceRevenueMinorUnits(invoice),
     currency: invoice.currency,
     item: ITEM_PRO_SUBSCRIPTION,
     metadata,
