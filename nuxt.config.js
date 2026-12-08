@@ -304,12 +304,18 @@ export default defineNuxtConfig({
     // form canonical everywhere instead of patching the symptom in one place.
     trailingSlash: true,
     locales: [
-      { code: "en", language: "en-US", name: "English" },
-      { code: "de", language: "de-DE", name: "Deutsch" },
-      { code: "es", language: "es-ES", name: "Español" },
-      { code: "fr", language: "fr-FR", name: "Français" },
-      { code: "pt", language: "pt-PT", name: "Português" },
-      { code: "it", language: "it-IT", name: "Italiano" },
+      { code: "en", language: "en-US", name: "English", file: "en.js" },
+      { code: "de", language: "de-DE", name: "Deutsch", file: "de.js" },
+      { code: "es", language: "es-ES", name: "Español", file: "es.js" },
+      { code: "fr", language: "fr-FR", name: "Français", file: "fr.js" },
+      { code: "pt", language: "pt-PT", name: "Português", file: "pt.js" },
+      { code: "it", language: "it-IT", name: "Italiano", file: "it.js" },
+      { code: "ja", language: "ja-JP", name: "日本語", file: "ja.js" },
+      { code: "ko", language: "ko-KR", name: "한국어", file: "ko.js" },
+      // Taiwan and Hong Kong read the same traditional characters.
+      { code: "zh-hant", language: "zh-Hant", name: "繁體中文", file: "zh-hant.js" },
+      { code: "hi", language: "hi-IN", name: "हिन्दी", file: "hi.js" },
+      { code: "he", language: "he-IL", name: "עברית", file: "he.js", dir: "rtl" },
     ],
     detectBrowserLanguage: {
       alwaysRedirect: false,

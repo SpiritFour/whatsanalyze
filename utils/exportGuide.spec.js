@@ -48,7 +48,8 @@ describe("the WhatsApp export guide", () => {
   it.each(Object.keys(messages))("has a snippet that fits in %s", (locale) => {
     const { exportGuideTitle, exportGuideDescription } = messages[locale].seo;
     expect(exportGuideTitle).toContain("WhatsApp");
-    expect(exportGuideTitle).toMatch(/Web/);
+    // "Web" as each language writes it.
+    expect(exportGuideTitle).toMatch(/Web|ウェブ|웹|網頁|वेब/);
     expect(exportGuideTitle).toMatch(/PDF/);
     expect(exportGuideTitle.length).toBeLessThanOrEqual(62);
     expect(exportGuideDescription).toContain("WhatsApp Web");
