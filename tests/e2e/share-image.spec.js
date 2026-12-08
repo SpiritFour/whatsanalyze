@@ -157,6 +157,15 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   expect(sentPicture.target).toMatch(/\/s\/?$/);
   // The JPEG itself, base64, without the data URL's prefix.
   expect(sentPicture.image.startsWith("/9j/")).toBe(true);
+  // A smaller copy for the preview: WhatsApp skips big preview images.
+  expect((sentPicture.image.length * 3) / 4).toBeLessThanOrEqual(150_000);
+  const previewSize = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/jpeg;base64,${b64}`;
+    await img.decode();
+    return [img.naturalWidth, img.naturalHeight];
+  }, sentPicture.image);
+  expect(previewSize).toEqual([720, 1080]);
   expect(JSON.stringify(sentPicture)).not.toMatch(/Jane|John|Person A/);
   await expect(card.getByText(/link to the reading is copied/)).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());

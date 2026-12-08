@@ -11,8 +11,12 @@
 /** 16 random bytes, base64url: unguessable, so only the link finds it. */
 export const PICTURE_ID = /^[A-Za-z0-9_-]{22}$/;
 
-/** The most a kept picture may be: what the browser makes (350 KB) and some. */
-export const MAX_PICTURE_BYTES = 400_000;
+/**
+ * The most a kept picture may be: the browser's preview copy (720x1080,
+ * 150 KB, utils/ai/shareImage.ts) and some. WhatsApp skips preview images
+ * much above 300 KB.
+ */
+export const MAX_PICTURE_BYTES = 250_000;
 
 /** How long a picture is kept before it is deleted. */
 export const PICTURE_DAYS = 30;
@@ -75,6 +79,17 @@ export function renderPicturePage({
   const d = escapeHtml(description);
   // JSON, then made safe for a <script>: no way out of the string.
   const go = JSON.stringify(target).replace(/</g, "\\u003c");
+  const image = escapeHtml(pictureUrl);
+  // None for a picture that is gone: an empty og:image only confuses previews.
+  const imageTags = pictureUrl
+    ? `<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${image}">
+`
+    : "";
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -86,17 +101,10 @@ export function renderPicturePage({
 <meta property="og:site_name" content="WhatsAnalyze">
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
-<meta property="og:image" content="${escapeHtml(pictureUrl)}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1620">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${escapeHtml(pictureUrl)}">
-<script>location.replace(${go} + location.hash);</script>
+${imageTags}<script>location.replace(${go} + location.hash);</script>
 </head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:2rem">
-<p><img src="${escapeHtml(pictureUrl)}" alt="${t}" width="270" height="405"></p>
-<p><a id="go" href="${escapeHtml(target)}">${t}</a></p>
+${pictureUrl ? `<p><img src="${escapeHtml(pictureUrl)}" alt="${t}" width="270" height="405"></p>\n` : ""}<p><a id="go" href="${escapeHtml(target)}">${t}</a></p>
 <script>document.getElementById("go").href = ${go} + location.hash;</script>
 </body>
 </html>`;

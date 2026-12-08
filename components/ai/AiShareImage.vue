@@ -80,6 +80,7 @@ import {
   captionShareImage,
   dataUrlToFile,
   imageCardFor,
+  previewCopy,
 } from "~/utils/ai/shareImage";
 import { buildShareLinkUrl } from "~/utils/social/shareLink";
 import { storeSharedAnalysis } from "~/utils/social/shareLinkStore";
@@ -209,7 +210,9 @@ async function makeLink(url: string) {
         useNuxtApp().$functions,
         props.credentials(),
         {
-          image: url.slice(url.indexOf(",") + 1),
+          image: await previewCopy(url).then((copy) =>
+            copy.slice(copy.indexOf(",") + 1),
+          ),
           target,
           title: props.report.insights.vibe,
           caption,

@@ -84,3 +84,15 @@ test("pictures are JPEGs, under an unguessable id", () => {
   assert.ok(!PICTURE_ID.test("../../etc/passwd"));
   assert.ok(!PICTURE_ID.test("short"));
 });
+
+test("a picture that is gone leaves no empty image tags", () => {
+  const html = renderPicturePage({
+    pictureUrl: "",
+    title: "WhatsAnalyze",
+    description: "",
+    target: "https://whatsanalyze.com/s/",
+  });
+  assert.doesNotMatch(html, /og:image/);
+  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /location\.replace/);
+});

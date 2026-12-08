@@ -206,6 +206,26 @@ export async function captionShareImage(
   return encodeWithin(canvas, PICTURE_MAX_BYTES);
 }
 
+/**
+ * The copy made public for the link's preview: smaller than the picture, as
+ * link previews show it small anyway and WhatsApp skips preview images much
+ * above 300 KB. The full picture stays inside the encrypted reading.
+ */
+export const PREVIEW_WIDTH = 720;
+export const PREVIEW_HEIGHT = 1080;
+export const PREVIEW_MAX_BYTES = 150_000;
+
+export async function previewCopy(picture: string): Promise<string> {
+  const image = await loadImage(picture);
+  const canvas = document.createElement("canvas");
+  canvas.width = PREVIEW_WIDTH;
+  canvas.height = PREVIEW_HEIGHT;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, 0, 0, PREVIEW_WIDTH, PREVIEW_HEIGHT);
+  return encodeWithin(canvas, PREVIEW_MAX_BYTES);
+}
+
 export async function dataUrlToFile(dataUrl: string, name: string) {
   const blob = await (await fetch(dataUrl)).blob();
   return new File([blob], name, { type: blob.type || "image/jpeg" });
