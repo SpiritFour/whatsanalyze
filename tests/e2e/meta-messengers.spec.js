@@ -154,7 +154,7 @@ for (const {
           }),
       ).toHaveAttribute("href", guide);
       await page
-        .locator(".landing-hero")
+        .locator("#export-guide")
         .getByRole("link", { name: /detailed .* export guide/i })
         .click();
       await expect(page).toHaveURL(guide);

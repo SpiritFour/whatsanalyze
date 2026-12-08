@@ -107,8 +107,8 @@ test("the Telegram landing page analyzes JSON exports directly", async ({
   await expect(page).toHaveURL(/\/telegram-chat-analyzer\/$/);
 
   await page
-    .locator(".landing-hero")
-    .getByRole("link", { name: "Detailed Telegram export guide" })
+    .locator("footer")
+    .getByRole("link", { name: "How to export your Telegram chat" })
     .click();
   await expect(page).toHaveURL("/how-to-export-your-telegram-chat/");
   await expect(

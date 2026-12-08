@@ -33,14 +33,6 @@
       :subtitle="
         useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
       "
-      :cta-text="
-        useLandingCopy
-          ? $t('messengerLanding.guideLink', {
-              messenger: selectedMessenger.name,
-            })
-          : ''
-      "
-      :cta-to="exportGuideLink"
     >
       <template #title>
         <span v-if="useLandingCopy"
