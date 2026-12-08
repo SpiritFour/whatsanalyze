@@ -1,6 +1,7 @@
 const {
   EXAMPLE_CHAT,
   expect,
+  gaEvents,
   stubCallable,
   stubCallableFailure,
   test,
@@ -167,7 +168,55 @@ const openWithChat = async (page) => {
 
 const cards = (page) => page.locator("#ai-choose .mode-card");
 
+/** On-device is private mode, one line under the cloud card: open it. */
+const privateMode = (page) =>
+  page.getByRole("button", { name: /^Private mode/ });
+const openPrivateMode = async (page) => {
+  await privateMode(page).click();
+  await expect(privateMode(page)).toHaveAttribute("aria-expanded", "true");
+};
+
 test.describe("AI chat analyzer: getting to a report", () => {
+  test("keeps on-device as private mode, one tap under the cloud @mobile", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    await openWithChat(page);
+
+    // The cloud preview is the way in; on-device is a line below it.
+    await expect(
+      page.getByRole("button", { name: "Get my free AI preview" }),
+    ).toBeVisible();
+    await expect(privateMode(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(privateMode(page)).toContainText(
+      /Runs on this device, about (0\.7|1\.1) GB download/,
+    );
+    await expect(
+      page.getByRole("button", { name: "Analyze on this device" }),
+    ).toBeHidden();
+
+    await openPrivateMode(page);
+    await expect(
+      page.getByRole("button", { name: "Analyze on this device" }),
+    ).toBeVisible();
+    await expect(cards(page).last()).toContainText(
+      "Nothing leaves your device",
+    );
+    expect(
+      (await gaEvents(page)).filter(
+        (e) =>
+          e.name === "tool_cta_click" && e.params.cta_type === "private_mode",
+      ),
+    ).toHaveLength(1);
+
+    // And closed again.
+    await privateMode(page).click();
+    await expect(
+      page.getByRole("button", { name: "Analyze on this device" }),
+    ).toBeHidden();
+  });
+
   test("points a GPU whose driver won't start straight to the cloud", async ({
     page,
   }) => {
@@ -177,6 +226,8 @@ test.describe("AI chat analyzer: getting to a report", () => {
     });
     await openWithChat(page);
 
+    await expect(privateMode(page)).toContainText("not available here");
+    await openPrivateMode(page);
     await expect(
       page.getByText("Your graphics driver wouldn't start the on-device AI."),
     ).toBeVisible();
@@ -190,6 +241,7 @@ test.describe("AI chat analyzer: getting to a report", () => {
     await freeStorage(page, 0.5 * GB);
     await openWithChat(page);
 
+    await openPrivateMode(page);
     await expect(
       page.getByText(
         "The on-device AI needs about 1.1 GB of free storage, and this device doesn't have that right now.",
@@ -212,8 +264,9 @@ test.describe("AI chat analyzer: getting to a report", () => {
     const aiCalls = await stubCallable(page, "analyzeChatAi", PREVIEW);
     await openWithChat(page);
 
-    // The cloud card comes first; on-device is the alternative below it.
+    // The cloud card comes first; on-device is private mode below it.
     const local = cards(page).last();
+    await openPrivateMode(page);
     await expect(local).toContainText(
       "A large one-time download: about 1.1 GB",
     );
@@ -248,6 +301,7 @@ test.describe("AI chat analyzer: getting to a report", () => {
 
     const progress = page.locator(".ai-progress");
     const requested = modelRequested(page);
+    await openPrivateMode(page);
     await page.getByRole("button", { name: "Analyze on this device" }).click();
     await requested;
     await expect(progress.locator(".ai-stages")).toHaveText(
@@ -320,6 +374,8 @@ test.describe("AI chat analyzer: getting to a report", () => {
 
     const progress = page.locator(".ai-progress");
     // Downloaded before: nothing to download, as far as the page knows.
+    await expect(privateMode(page)).toContainText("already downloaded");
+    await openPrivateMode(page);
     await expect(cards(page).last()).toContainText(
       "Already downloaded on this device",
     );
@@ -357,6 +413,7 @@ test.describe("AI chat analyzer: getting to a report", () => {
     const aiCalls = await stubCallable(page, "analyzeChatAi", PREVIEW);
     await openWithChat(page);
 
+    await openPrivateMode(page);
     await page.getByRole("button", { name: "Analyze on this device" }).click();
     await page
       .getByRole("button", { name: "Use the cloud AI instead" })

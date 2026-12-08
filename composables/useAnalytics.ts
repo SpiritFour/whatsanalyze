@@ -525,6 +525,7 @@ export const analyticsTools = {
       | "subscribe"
       | "ai"
       | "scroll_to_dropzone"
+      | "private_mode"
       | "hero_dropzone"
       | "sample"
       | "pdf_tool"

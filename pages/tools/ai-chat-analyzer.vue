@@ -101,191 +101,223 @@
       </div>
 
       <div class="mode-grid">
-        <div
-          v-for="mode in modes"
-          :key="mode.id"
-          class="mode-card"
-          :class="
-            mode.id === 'cloud' ? 'mode-card--featured' : 'mode-card--alt'
-          "
-        >
-          <div class="mode-card__head">
-            <v-icon size="28" :color="mode.color">{{ mode.icon }}</v-icon>
-            <div>
-              <h3 class="mode-card__title">{{ mode.title }}</h3>
-              <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
-            </div>
-          </div>
-          <ul class="mode-card__list">
-            <li v-for="pro in mode.pros" :key="pro">
-              <v-icon size="18" color="#21a68d"
-                >mdi-check-circle-outline</v-icon
-              >
-              {{ pro }}
-            </li>
-            <li v-for="con in mode.cons" :key="con" class="mode-card__con">
-              <v-icon size="18" color="#a0aec0"
-                >mdi-minus-circle-outline</v-icon
-              >
-              {{ con }}
-            </li>
-          </ul>
-
-          <p v-if="mode.unavailable" class="mode-card__note">
-            {{ mode.unavailable }}
-          </p>
+        <template v-for="mode in modes" :key="mode.id">
+          <!-- On-device is an opt-in: one line under the cloud card until
+             it is picked, running, or has something to say -->
           <button
-            v-else
+            v-if="mode.id === 'local'"
             type="button"
-            class="mode-card__btn"
-            :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
-            :disabled="
-              running !== null ||
-              askBlocked ||
-              (mode.id === 'local' && !localModel) ||
-              (mode.id === 'cloud' &&
-                (sampleReadings
-                  ? sampleNeedsOwnChat
-                  : allowance?.remaining === 0))
-            "
-            @click="mode.id === 'local' ? startLocal() : run(mode.id)"
+            class="private-mode__toggle"
+            :aria-expanded="privateShown"
+            aria-controls="ai-private-mode"
+            @click="togglePrivate"
           >
-            {{ mode.button }}
+            <v-icon size="22" color="#21a68d">mdi-cellphone-lock</v-icon>
+            <span class="private-mode__label">
+              <strong>{{ t("toolsAi.privateTitle") }}</strong>
+              <span>{{ privateSummary }}</span>
+            </span>
+            <v-icon
+              size="22"
+              class="private-mode__chevron"
+              :class="{ 'private-mode__chevron--open': privateShown }"
+              >mdi-chevron-down</v-icon
+            >
           </button>
-          <!-- The sample's readings were made in advance: free, and the
-               visitor's own free preview stays theirs -->
-          <p
-            v-if="mode.id === 'cloud' && sampleReadings"
-            class="mode-card__sample"
-          >
-            {{ t("toolsAi.sampleNote") }}
-          </p>
-          <!-- Not subscribed: the button above runs the free preview -->
-          <NuxtLink
-            v-if="mode.id === 'cloud' && !isSubscriptionValid && !cloudFallback"
-            :to="subscribeLink"
-            class="mode-card__link"
-            @click="analyticsTools.ctaClick('ai', 'subscribe')"
-          >
-            {{ t("toolsAi.cloudSubscribe") }}
-          </NuxtLink>
-          <!-- Right under the button that started it, not off-screen -->
-          <div v-if="running === mode.id" class="ai-progress" role="status">
-            <!-- On-device: which of its stages this is, so a download
-                 doesn't seem to start over when it is being prepared -->
-            <ol v-if="mode.id === 'local'" class="ai-stages mono-label">
-              <li
-                v-for="stage in localStages"
-                :key="stage.id"
-                class="ai-stages__item"
-                :class="`ai-stages__item--${stage.state}`"
-                :aria-current="stage.state === 'now' ? 'step' : undefined"
-              >
-                <v-icon v-if="stage.state === 'done'" size="14"
-                  >mdi-check</v-icon
-                >
-                {{ stage.label }}
-              </li>
-            </ol>
-            <v-progress-linear
-              :model-value="barValue ?? 0"
-              :indeterminate="barValue === undefined"
-              color="#21a68d"
-              rounded
-            />
-            <p>{{ progressText }}</p>
-            <!-- The sample's reading is already made: nothing to pause -->
-            <p v-if="!sampleReadings" class="ai-progress__eta">
-              {{ t("toolsAi.progressKeepOpen") }}
-            </p>
-            <p v-if="etaText" class="ai-progress__eta mono-label">
-              {{ etaText }}
-            </p>
-          </div>
-          <p
-            v-if="
-              errorKey &&
-              errorMode === mode.id &&
-              !(mode.id === 'cloud' && cloudFallback)
-            "
-            class="ai-error"
-            role="alert"
-          >
-            <v-icon size="18">mdi-alert-circle-outline</v-icon>
-            {{ t(`toolsAi.error_${errorKey}`) }}
-          </p>
-          <!-- No cloud run right now: not a dead end, the device can still -->
           <div
-            v-if="mode.id === 'cloud' && cloudFallback"
-            class="ai-fallback"
-            role="alert"
+            v-show="mode.id !== 'local' || privateShown"
+            :id="mode.id === 'local' ? 'ai-private-mode' : undefined"
+            class="mode-card"
+            :class="
+              mode.id === 'cloud' ? 'mode-card--featured' : 'mode-card--alt'
+            "
           >
-            <p class="ai-fallback__text">
-              <v-icon size="18" color="#b45309">mdi-information-outline</v-icon>
-              {{ t(cloudFallback) }}
-            </p>
-            <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
-            <div class="ai-fallback__actions">
-              <button
-                v-if="localModel"
-                type="button"
-                class="mode-card__btn"
-                :disabled="running !== null || askBlocked"
-                @click="startLocal"
-              >
-                {{ t("toolsAi.localButton") }}
-              </button>
-              <NuxtLink
-                v-if="!isSubscriptionValid"
-                :to="subscribeLink"
-                class="mode-card__link"
-                @click="analyticsTools.ctaClick('ai', 'subscribe')"
-              >
-                {{ t("toolsAi.cloudSubscribe") }}
-              </NuxtLink>
+            <div class="mode-card__head">
+              <v-icon size="28" :color="mode.color">{{ mode.icon }}</v-icon>
+              <div>
+                <h3 class="mode-card__title">{{ mode.title }}</h3>
+                <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
+              </div>
             </div>
-          </div>
-          <p v-if="mode.crashed" class="ai-error" role="alert">
-            <v-icon size="18">mdi-alert-circle-outline</v-icon>
-            {{ mode.crashed }}
-          </p>
-          <!-- On-device failed: the cloud is a click away, not a card away -->
-          <div v-if="mode.offerCloud" class="mode-card__fallback">
+            <ul class="mode-card__list">
+              <li v-for="pro in mode.pros" :key="pro">
+                <v-icon size="18" color="#21a68d"
+                  >mdi-check-circle-outline</v-icon
+                >
+                {{ pro }}
+              </li>
+              <li v-for="con in mode.cons" :key="con" class="mode-card__con">
+                <v-icon size="18" color="#a0aec0"
+                  >mdi-minus-circle-outline</v-icon
+                >
+                {{ con }}
+              </li>
+            </ul>
+
+            <p v-if="mode.unavailable" class="mode-card__note">
+              {{ mode.unavailable }}
+            </p>
             <button
+              v-else
               type="button"
               class="mode-card__btn"
-              :disabled="running !== null || askBlocked || cloudSpent"
-              @click="run('cloud', 'fallback')"
+              :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
+              :disabled="
+                running !== null ||
+                askBlocked ||
+                (mode.id === 'local' && !localModel) ||
+                (mode.id === 'cloud' &&
+                  (sampleReadings
+                    ? sampleNeedsOwnChat
+                    : allowance?.remaining === 0))
+              "
+              @click="mode.id === 'local' ? startLocal() : run(mode.id)"
             >
-              {{
-                isSubscriptionValid
-                  ? t("toolsAi.fallbackCloud")
-                  : t("toolsAi.fallbackPreview")
-              }}
+              {{ mode.button }}
             </button>
-            <p class="mode-card__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
-          </div>
-          <!-- Required by the Llama 3.2 licence wherever it is offered -->
-          <p
-            v-if="mode.id === 'local' && localModel?.id.startsWith('Llama')"
-            class="mode-card__fineprint"
-          >
-            Built with Llama
-          </p>
-          <!-- Today's allowance, so the limit is no surprise; none left is
+            <!-- The sample's readings were made in advance: free, and the
+               visitor's own free preview stays theirs -->
+            <p
+              v-if="mode.id === 'cloud' && sampleReadings"
+              class="mode-card__sample"
+            >
+              {{ t("toolsAi.sampleNote") }}
+            </p>
+            <!-- Not subscribed: the button above runs the free preview -->
+            <NuxtLink
+              v-if="
+                mode.id === 'cloud' && !isSubscriptionValid && !cloudFallback
+              "
+              :to="subscribeLink"
+              class="mode-card__link"
+              @click="analyticsTools.ctaClick('ai', 'subscribe')"
+            >
+              {{ t("toolsAi.cloudSubscribe") }}
+            </NuxtLink>
+            <!-- Right under the button that started it, not off-screen -->
+            <div v-if="running === mode.id" class="ai-progress" role="status">
+              <!-- On-device: which of its stages this is, so a download
+                 doesn't seem to start over when it is being prepared -->
+              <ol v-if="mode.id === 'local'" class="ai-stages mono-label">
+                <li
+                  v-for="stage in localStages"
+                  :key="stage.id"
+                  class="ai-stages__item"
+                  :class="`ai-stages__item--${stage.state}`"
+                  :aria-current="stage.state === 'now' ? 'step' : undefined"
+                >
+                  <v-icon v-if="stage.state === 'done'" size="14"
+                    >mdi-check</v-icon
+                  >
+                  {{ stage.label }}
+                </li>
+              </ol>
+              <v-progress-linear
+                :model-value="barValue ?? 0"
+                :indeterminate="barValue === undefined"
+                color="#21a68d"
+                rounded
+              />
+              <p>{{ progressText }}</p>
+              <!-- The sample's reading is already made: nothing to pause -->
+              <p v-if="!sampleReadings" class="ai-progress__eta">
+                {{ t("toolsAi.progressKeepOpen") }}
+              </p>
+              <p v-if="etaText" class="ai-progress__eta mono-label">
+                {{ etaText }}
+              </p>
+            </div>
+            <p
+              v-if="
+                errorKey &&
+                errorMode === mode.id &&
+                !(mode.id === 'cloud' && cloudFallback)
+              "
+              class="ai-error"
+              role="alert"
+            >
+              <v-icon size="18">mdi-alert-circle-outline</v-icon>
+              {{ t(`toolsAi.error_${errorKey}`) }}
+            </p>
+            <!-- No cloud run right now: not a dead end, the device can still -->
+            <div
+              v-if="mode.id === 'cloud' && cloudFallback"
+              class="ai-fallback"
+              role="alert"
+            >
+              <p class="ai-fallback__text">
+                <v-icon size="18" color="#b45309"
+                  >mdi-information-outline</v-icon
+                >
+                {{ t(cloudFallback) }}
+              </p>
+              <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
+              <div class="ai-fallback__actions">
+                <button
+                  v-if="localModel"
+                  type="button"
+                  class="mode-card__btn"
+                  :disabled="running !== null || askBlocked"
+                  @click="startLocal"
+                >
+                  {{ t("toolsAi.localButton") }}
+                </button>
+                <NuxtLink
+                  v-if="!isSubscriptionValid"
+                  :to="subscribeLink"
+                  class="mode-card__link"
+                  @click="analyticsTools.ctaClick('ai', 'subscribe')"
+                >
+                  {{ t("toolsAi.cloudSubscribe") }}
+                </NuxtLink>
+              </div>
+            </div>
+            <p v-if="mode.crashed" class="ai-error" role="alert">
+              <v-icon size="18">mdi-alert-circle-outline</v-icon>
+              {{ mode.crashed }}
+            </p>
+            <!-- On-device failed: the cloud is a click away, not a card away -->
+            <div v-if="mode.offerCloud" class="mode-card__fallback">
+              <button
+                type="button"
+                class="mode-card__btn"
+                :disabled="running !== null || askBlocked || cloudSpent"
+                @click="run('cloud', 'fallback')"
+              >
+                {{
+                  isSubscriptionValid
+                    ? t("toolsAi.fallbackCloud")
+                    : t("toolsAi.fallbackPreview")
+                }}
+              </button>
+              <p class="mode-card__fineprint">
+                {{ t("toolsAi.cloudConsent") }}
+              </p>
+            </div>
+            <!-- Required by the Llama 3.2 licence wherever it is offered -->
+            <p
+              v-if="mode.id === 'local' && localModel?.id.startsWith('Llama')"
+              class="mode-card__fineprint"
+            >
+              Built with Llama
+            </p>
+            <!-- Today's allowance, so the limit is no surprise; none left is
                the fallback above -->
-          <p
-            v-if="
-              mode.id === 'cloud' && isSubscriptionValid && allowance?.remaining
-            "
-            class="mode-card__allowance"
-          >
-            {{ t("toolsAi.cloudAllowance", allowance) }}
-          </p>
-          <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
-            {{ t("toolsAi.cloudConsent") }}
-          </p>
-        </div>
+            <p
+              v-if="
+                mode.id === 'cloud' &&
+                isSubscriptionValid &&
+                allowance?.remaining
+              "
+              class="mode-card__allowance"
+            >
+              {{ t("toolsAi.cloudAllowance", allowance) }}
+            </p>
+            <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
+              {{ t("toolsAi.cloudConsent") }}
+            </p>
+          </div>
+        </template>
       </div>
 
       <details class="sent-preview">
@@ -1455,6 +1487,39 @@ const offerCloud = computed(
 );
 
 /**
+ * Private mode, the on-device AI, is opt-in: one line under the cloud card,
+ * opened by a tap. Shown open while it runs, after it failed or crashed
+ * (where it offers the cloud instead), so nothing it says is hidden.
+ * Nov 7-30, 2026 (GA4): on-device finished 166 of 1,571 runs, 38% were
+ * abandoned; the free cloud preview finished 3,673 of 4,215.
+ */
+const privateOpen = ref(false);
+const privateShown = computed(
+  () =>
+    privateOpen.value ||
+    running.value === "local" ||
+    errorMode.value === "local" ||
+    localCrashed.value,
+);
+function togglePrivate() {
+  privateOpen.value = !privateShown.value;
+  if (privateOpen.value) analyticsTools.ctaClick("ai", "private_mode");
+  // A failure stays on screen until something else runs: closed means closed.
+  if (!privateOpen.value) {
+    if (errorMode.value === "local") errorMode.value = null;
+    localCrashed.value = false;
+  }
+}
+/** What private mode costs, on its line: the download, if any is left. */
+const privateSummary = computed(() =>
+  localUnavailable.value
+    ? t("toolsAi.privateUnavailable")
+    : modelDownloaded.value
+      ? t("toolsAi.privateDownloaded")
+      : t("toolsAi.privateDownload", { gb: downloadGb.value }),
+);
+
+/**
  * The anonymized cloud AI comes first, for everyone: subscribers get the full
  * report, everyone else the free preview. On-device only runs when picked:
  * it finished 8% of its runs, the preview 70% (GA4, November 2026).
@@ -1754,6 +1819,50 @@ useToolSchema({
     &--now {
       color: #1d1d1f;
       font-weight: 700;
+    }
+  }
+}
+
+.private-mode {
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid rgba(29, 29, 31, 0.12);
+    border-radius: 16px;
+    padding: 0.9rem 1.1rem;
+    color: #1d1d1f;
+
+    &:hover {
+      border-color: rgba(33, 166, 141, 0.5);
+    }
+
+    &[aria-expanded="true"] {
+      border-color: rgba(33, 166, 141, 0.5);
+    }
+  }
+
+  &__label {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.4rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    span {
+      color: rgba(29, 29, 31, 0.7);
+    }
+  }
+
+  &__chevron {
+    transition: transform 0.2s ease;
+
+    &--open {
+      transform: rotate(180deg);
     }
   }
 }

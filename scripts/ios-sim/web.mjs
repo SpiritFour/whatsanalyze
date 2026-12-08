@@ -550,8 +550,13 @@ const checks = {
         (e) => done("requestAdapter failed: " + e.message));`);
     // The on-device card is the last one; its own button starts it. Its
     // label differs between phone and computer, so it isn't matched by text.
+    // It sits behind the private-mode line under the cloud card: open that.
     const LOCAL = "#ai-choose .mode-card:last-of-type";
     await sleep(1500); // the cards re-render once the device check is in
+    await safari.run(`
+      const toggle = document.querySelector(".private-mode__toggle");
+      if (toggle && toggle.getAttribute("aria-expanded") !== "true") toggle.click();`);
+    await sleep(500);
     const card = await safari.run(
       `const card = document.querySelector(arguments[0]);
        const button = card && card.querySelector(".mode-card__btn");
