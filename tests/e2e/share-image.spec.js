@@ -170,7 +170,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await expect(card.getByText(/link to the reading is copied/)).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(
-    /https:\/\/us-central1-whatsanalyze-wrapped\.cloudfunctions\.net\/sharePicture\/p\/AAAAAAAAAAAAAAAAAAAAAA#[A-Za-z0-9_-]{80}$/,
+    /https:\/\/whatsanalyze-share-dev\.web\.app\/p\/AAAAAAAAAAAAAAAAAAAAAA#[A-Za-z0-9_-]{80}$/,
   );
   expect(docs.size).toBe(1);
   expect(JSON.stringify([...docs.values()])).not.toContain("Travel buddies");
