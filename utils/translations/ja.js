@@ -1292,7 +1292,7 @@ export default {
       "下書きを、より落ち着いて明確で、それでもあなたらしい返信に整えます。",
   },
   homeLanding: {
-    heroTitle: "{messenger} チャットを数秒で分析",
+    heroTitle: "{messenger}を数秒で分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
     howToExport: "{messenger} チャットのエクスポート方法",

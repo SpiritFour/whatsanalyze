@@ -186,5 +186,5 @@ reactions }]`. `text` is a string or an array of strings and entity
 1. **Signal**: done.
 2. **Telegram**: done.
 3. **Facebook Messenger** and **Instagram**: done.
-4. **LINE** and **KakaoTalk**: done. Next, translate the site into their
-   priority languages (Japanese, Traditional Chinese, Thai, Korean).
+4. **LINE** and **KakaoTalk**: done. The site speaks Japanese, Korean and
+   Traditional Chinese (with Hindi and Hebrew); Thai is still to come.
