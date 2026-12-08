@@ -135,6 +135,28 @@ test.describe("the analyzer", () => {
     await expect(tryOwnChat).toHaveCount(0);
   });
 
+  test("orders the messengers by how much they are used there", async ({
+    browser,
+  }) => {
+    const order = async (path, locale) => {
+      const context = await browser.newContext({ locale });
+      const page = await context.newPage();
+      await page.goto(path);
+      const names = page.locator(".messenger-logos__name");
+      await expect(names.first()).toHaveText("WhatsApp");
+      return { context, second: names.nth(1) };
+    };
+
+    const japan = await order("/ja/", "ja-JP");
+    await expect(japan.second).toHaveText("LINE");
+    await japan.context.close();
+
+    // Hong Kong reads Traditional Chinese, like Taiwan, but isn't on LINE.
+    const hongKong = await order("/zh-hant/", "zh-HK");
+    await expect(hongKong.second).toHaveText("Messenger");
+    await hongKong.context.close();
+  });
+
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
     hasTouch,
     page,
