@@ -1424,6 +1424,8 @@ export const messages = {
       localButton: "Analyze on this device",
       localUnsupported:
         "Your browser doesn't support WebGPU, which the on-device AI needs. Try the latest Chrome, Edge or Safari, or use the cloud AI.",
+      localUnsupportedDevice:
+        "This device can't run the on-device AI right now. The cloud AI works on any phone.",
       cloudTitle: "Anonymized cloud AI",
       cloudTag: "RECOMMENDED · BEST QUALITY",
       cloudTagPreview: "RECOMMENDED · FREE PREVIEW",
@@ -3829,6 +3831,8 @@ export const messages = {
       localButton: "Auf diesem Gerät analysieren",
       localUnsupported:
         "Dein Browser unterstützt kein WebGPU, das die KI auf dem Gerät braucht. Probier die neueste Version von Chrome, Edge oder Safari oder nutze die Cloud-KI.",
+      localUnsupportedDevice:
+        "Dieses Gerät kann die KI gerade nicht selbst ausführen. Die Cloud-KI läuft auf jedem Handy.",
       cloudTitle: "Anonymisierte Cloud-KI",
       cloudTag: "EMPFOHLEN · BESTE QUALITÄT",
       cloudTagPreview: "EMPFOHLEN · KOSTENLOSE VORSCHAU",
@@ -6213,6 +6217,8 @@ export const messages = {
       localButton: "Analizar en este dispositivo",
       localUnsupported:
         "Tu navegador no admite WebGPU, que la IA local necesita. Prueba la última versión de Chrome, Edge o Safari, o usa la IA en la nube.",
+      localUnsupportedDevice:
+        "Este dispositivo no puede ejecutar la IA en el dispositivo ahora mismo. La IA en la nube funciona en cualquier móvil.",
       cloudTitle: "IA en la nube anonimizada",
       cloudTag: "RECOMENDADO · MÁXIMA CALIDAD",
       cloudTagPreview: "RECOMENDADO · VISTA PREVIA GRATIS",
@@ -8337,6 +8343,8 @@ export const messages = {
       localButton: "Analisar neste dispositivo",
       localUnsupported:
         "O seu navegador não suporta WebGPU, que a IA local precisa. Experimente a versão mais recente do Chrome, Edge ou Safari, ou use a IA na nuvem.",
+      localUnsupportedDevice:
+        "Este dispositivo não consegue executar a IA no dispositivo neste momento. A IA na nuvem funciona em qualquer telemóvel.",
       cloudTitle: "IA na nuvem anonimizada",
       cloudTag: "RECOMENDADO · MELHOR QUALIDADE",
       cloudTagPreview: "RECOMENDADO · PRÉ-VISUALIZAÇÃO GRÁTIS",
@@ -10732,6 +10740,8 @@ export const messages = {
       localButton: "Analyser sur cet appareil",
       localUnsupported:
         "Votre navigateur ne prend pas en charge WebGPU, nécessaire à l'IA locale. Essayez la dernière version de Chrome, Edge ou Safari, ou utilisez l'IA dans le cloud.",
+      localUnsupportedDevice:
+        "Cet appareil ne peut pas exécuter l'IA sur l'appareil pour le moment. L'IA dans le cloud fonctionne sur n'importe quel téléphone.",
       cloudTitle: "IA cloud anonymisée",
       cloudTag: "RECOMMANDÉ · MEILLEURE QUALITÉ",
       cloudTagPreview: "RECOMMANDÉ · APERÇU GRATUIT",
@@ -13122,6 +13132,8 @@ export const messages = {
       localButton: "Analizza su questo dispositivo",
       localUnsupported:
         "Il tuo browser non supporta WebGPU, necessario per l'IA locale. Prova l'ultima versione di Chrome, Edge o Safari, oppure usa l'IA nel cloud.",
+      localUnsupportedDevice:
+        "Questo dispositivo non può eseguire l'IA sul dispositivo in questo momento. L'IA nel cloud funziona su qualsiasi smartphone.",
       cloudTitle: "IA nel cloud anonimizzata",
       cloudTag: "CONSIGLIATO · MASSIMA QUALITÀ",
       cloudTagPreview: "CONSIGLIATO · ANTEPRIMA GRATUITA",

@@ -14,6 +14,7 @@ import {
   retryDownload,
 } from "~/utils/ai/localErrors";
 import { selfHostedAppConfig } from "~/utils/ai/modelLibs";
+import { downloadModel, isHttpError } from "~/utils/ai/modelDownload";
 
 // The models' WebGPU libraries from this site rather than GitHub's raw
 // files, which rate-limit (utils/ai/modelLibs.js).
@@ -46,15 +47,47 @@ const online = () =>
     self.addEventListener("online", () => resolve(), { once: true });
   });
 
+/**
+ * The model's files into WebLLM's caches our own way first (byte progress,
+ * the largest shards first, Range pieces that survive a dropped connection:
+ * utils/ai/modelDownload.js), so that reload() finds them all cached. An
+ * answer a retry won't change leaves the rest to WebLLM's own download.
+ */
+async function download(model: string) {
+  const record = appConfig.model_list.find((r) => r.model_id === model);
+  if (!record) return;
+  const start = performance.now();
+  await downloadModel(record, {
+    onProgress: ({ loaded, total }) =>
+      self.postMessage({
+        type: "progress",
+        progress: total ? loaded / total : 0,
+        elapsed: (performance.now() - start) / 1000,
+        text: "Downloading",
+        loaded,
+        total,
+      }),
+  }).catch((error) => {
+    if (!isHttpError(error)) throw error;
+    console.warn("Downloading the model ourselves failed:", error);
+  });
+}
+
 // One engine for the worker's life: reload() unloads the previous model
 // before it loads. A fresh engine per attempt left the old one's GPU memory
 // to garbage collection, which a retry on a small GPU can't wait for.
 const load = (model: string) =>
-  retryDownload(() => engine.reload(model), {
-    wait: (ms) =>
-      online().then(() => new Promise((resolve) => setTimeout(resolve, ms))),
-    onRetry: (attempt) => self.postMessage({ type: "retry", attempt }),
-  });
+  retryDownload(
+    async () => {
+      await download(model);
+      await engine.reload(model);
+    },
+    {
+      wait: (ms) =>
+        online().then(() => new Promise((resolve) => setTimeout(resolve, ms))),
+      onRetry: (attempt) => self.postMessage({ type: "retry", attempt }),
+    },
+  );
 
 self.onmessage = async ({ data }: MessageEvent) => {
   const { model, request } = data;

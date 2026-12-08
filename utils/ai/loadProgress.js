@@ -14,14 +14,19 @@
  * So: "download" until the download pass is done, then "prepare" for
  * everything after, on its own clock and never moving backwards. The text
  * tells the passes apart; should WebLLM reword it, progress that falls back
- * still ends the download.
+ * still ends the download. Our own download (utils/ai/modelDownload.js)
+ * comes first and reports bytes; WebLLM then has nothing left to fetch,
+ * unless ours gave up, when its own "Fetching" pass is a download again.
  */
 
 /** WebLLM's words for the passes after the download. */
 const PREPARING = /^(Loading|Finish)/i;
+/** WebLLM's words for its own download. */
+const FETCHING = /^Fetching/i;
 
 /**
- * @typedef {{ phase: "download", progress: number, elapsed: number }
+ * @typedef {{ phase: "download", progress: number, elapsed: number,
+ *     loaded?: number, total?: number }
  *   | { phase: "prepare", progress: number, elapsed: number }} LoadProgress
  */
 
@@ -46,10 +51,15 @@ export function loadTracker(now = () => performance.now()) {
      * @param {number} progress 0..1 within WebLLM's current pass
      * @param {number} elapsed WebLLM's seconds since it started fetching
      * @param {string} [text] WebLLM's description of the pass
+     * @param {{ loaded: number, total: number }} [bytes] our download's
      * @returns {LoadProgress | null} null for a report that says nothing
      *   yet: the download's opening 0, which a cached model sends too
      */
-    update(progress, elapsed, text = "") {
+    update(progress, elapsed, text = "", bytes) {
+      if (stage === "prepare" && FETCHING.test(text)) {
+        stage = "download";
+        top = 0;
+      }
       if (stage === "download") {
         if (PREPARING.test(text) || progress < top) {
           startPreparing();
@@ -59,7 +69,9 @@ export function loadTracker(now = () => performance.now()) {
           return { phase: "prepare", progress: 0, elapsed: 0 };
         } else {
           top = progress;
-          return progress > 0 ? { phase: "download", progress, elapsed } : null;
+          return progress > 0 || bytes
+            ? { phase: "download", progress, elapsed, ...bytes }
+            : null;
         }
       }
       top = Math.max(top, Math.min(progress, 1));
@@ -78,6 +90,46 @@ export function loadTracker(now = () => performance.now()) {
 
     get stage() {
       return stage;
+    },
+  };
+}
+
+/**
+ * Time left for a download, from its speed over the last `windowSec`
+ * seconds. The average since the start went wrong both ways: a slow start
+ * (the small files, the first pieces) said 68 minutes for what took 19, and
+ * a resumed download, whose first report already counts the bytes from last
+ * time, looked many times faster than the line.
+ *
+ * @param {number} [windowSec]
+ */
+export function rateWindow(windowSec = 20) {
+  /** @type {{ t: number, loaded: number }[]} */
+  let samples = [];
+  return {
+    /** @param {number} t seconds @param {number} loaded bytes so far */
+    add(t, loaded) {
+      samples.push({ t, loaded });
+      while (samples.length > 2 && samples[1].t <= t - windowSec) {
+        samples.shift();
+      }
+    },
+    /**
+     * Seconds left until `total`, or null until there are 3 seconds of
+     * bytes to go by.
+     * @param {number} total
+     */
+    eta(total) {
+      if (samples.length < 2) return null;
+      const first = samples[0];
+      const last = samples[samples.length - 1];
+      const seconds = last.t - first.t;
+      const bytes = last.loaded - first.loaded;
+      if (seconds < 3 || bytes <= 0) return null;
+      return Math.max(0, total - last.loaded) / (bytes / seconds);
+    },
+    reset() {
+      samples = [];
     },
   };
 }

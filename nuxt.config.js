@@ -37,6 +37,13 @@ export default defineNuxtConfig({
     "build:manifest"(manifest) {
       for (const entry of Object.values(manifest)) {
         entry.prefetch = false;
+        // The model workers are only started once someone asks for them, but
+        // the manifest marks every worker for <link rel="modulepreload">: the
+        // AI page sent all its visitors WebLLM's worker (6.1 MB, 2.2 MB
+        // gzipped), and 36 pages the voice worker's.
+        if (/(^|\/)(llm|voice)\.worker-/.test(entry.file)) {
+          entry.preload = false;
+        }
       }
     },
     // The PDF exporter needs the whole Twemoji set as a single asset. Built

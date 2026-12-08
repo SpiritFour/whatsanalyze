@@ -170,6 +170,26 @@ assert(
   "Missing generated web worker",
 );
 
+// The model workers load only once someone asks for them: no page may
+// preload them for every visitor (WebLLM's alone is 2.2 MB gzipped).
+for (const locale of ["", ...localeCodes.filter((c) => c !== defaultLocale)]) {
+  const page = path.join(
+    distDirectory,
+    locale,
+    "tools/ai-chat-analyzer/index.html",
+  );
+  if (!fs.existsSync(page)) continue;
+  const html = fs.readFileSync(page, "utf8");
+  assert(
+    !/<link[^>]+modulepreload[^>]+(llm|voice)\.worker-/.test(html),
+    `${path.relative(distDirectory, page)} preloads a model worker`,
+  );
+}
+assert(
+  fs.existsSync(path.join(distDirectory, "tools/ai-chat-analyzer/index.html")),
+  "Missing tools/ai-chat-analyzer/index.html",
+);
+
 console.log(
   `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, and required PWA assets.`,
 );
