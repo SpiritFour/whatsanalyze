@@ -452,6 +452,9 @@ export default {
       "";
 
     let fromParams = Boolean(queryEmail || queryId);
+    // Back from Stripe, or a subscriber's verify link: not someone being
+    // shown the price, so no view_item, which would count them twice.
+    const arrivedWithLink = fromParams;
     if (queryEmail) this.email = queryEmail;
     if (queryId) this.subscriptionId = queryId;
 
@@ -477,7 +480,7 @@ export default {
 
     if (this.$route.query.canceled) {
       analyticsEcommerce.checkoutCancelled("subscribe_page");
-    } else {
+    } else if (!arrivedWithLink) {
       analyticsEcommerce.viewItem(
         "subscribe_page",
         ITEM_PRO_SUBSCRIPTION,
@@ -596,6 +599,14 @@ export default {
             );
         if (result.isValid) {
           this.successMessage = this.$t("subscribePage.verifySuccess");
+          // The funnel's last step in the browser, as on the Wrapped success
+          // page and the PDF's way back. The sale itself is the webhook's.
+          if (afterCheckout) {
+            analyticsEcommerce.checkoutCompleted(
+              "subscription",
+              "subscribe_page",
+            );
+          }
           // Just paid: take them back to what they wanted to unlock, after a
           // moment on the confirmation so they see it worked.
           if (afterCheckout && this.origin) {
