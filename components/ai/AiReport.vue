@@ -5,8 +5,8 @@
       class="report-image"
       :src="image"
       :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
-      width="1024"
-      height="1536"
+      width="1080"
+      height="1620"
     />
 
     <div v-if="insights.answer" class="report-card report-answer">

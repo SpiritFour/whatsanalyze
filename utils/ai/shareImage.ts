@@ -27,6 +27,7 @@ export function imageCardFor(insights: ChatInsights): ImageCard | null {
   if (!people.length || !insights.vibe) return null;
   return {
     vibe: cut(insights.vibe, 60),
+    summary: insights.summary ? cut(insights.summary, 600) : null,
     people,
     topics: insights.topics
       .slice(0, MAX_IMAGE_TOPICS)
@@ -69,29 +70,77 @@ function wrap(
   return lines;
 }
 
+/** The finished picture's size: portrait, what stories and share sheets show. */
+export const PICTURE_WIDTH = 1080;
+export const PICTURE_HEIGHT = 1620;
 /**
- * The finished picture: the illustration, the reading's vibe as a title over
- * its calm top, a small kicker above it, and the site's address at the foot.
- * A JPEG data URL, small enough to ride inside the share link.
+ * The most a finished picture may weigh. It rides inside the encrypted share
+ * link, whose whole document has to stay under a megabyte after base64 and
+ * encryption, and a picture this size still looks sharp on a phone.
+ */
+export const PICTURE_MAX_BYTES = 350_000;
+
+const FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+
+/** A data URL's size in bytes, without decoding it. */
+const dataUrlBytes = (url: string) =>
+  Math.floor(((url.length - url.indexOf(",") - 1) * 3) / 4);
+
+/** The lowest quality first that fits, from sharp down to good enough. */
+function encodeWithin(canvas: HTMLCanvasElement, maxBytes: number) {
+  let url = "";
+  for (const quality of [0.86, 0.8, 0.72, 0.64, 0.56, 0.48]) {
+    url = canvas.toDataURL("image/jpeg", quality);
+    if (dataUrlBytes(url) <= maxBytes) return url;
+  }
+  return url;
+}
+
+/**
+ * The finished picture: the illustration at a fixed size whatever the model
+ * sent, the reading's vibe as a title over its calm top, a small kicker above
+ * it, the funny line (if there is one) over its calm bottom, and the site's
+ * address at the foot. A JPEG data URL under PICTURE_MAX_BYTES.
  */
 export async function captionShareImage(
   illustration: string,
-  { title, kicker, footer }: { title: string; kicker: string; footer: string },
+  {
+    title,
+    kicker,
+    caption,
+    footer,
+  }: { title: string; kicker: string; caption?: string | null; footer: string },
 ): Promise<string> {
   const image = await loadImage(illustration);
   const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
+  canvas.width = PICTURE_WIDTH;
+  canvas.height = PICTURE_HEIGHT;
   const ctx = canvas.getContext("2d")!;
-  const { width, height } = canvas;
-  ctx.drawImage(image, 0, 0, width, height);
+  const width = PICTURE_WIDTH;
+  const height = PICTURE_HEIGHT;
+  // Cover: fill the frame, cropping evenly if the model sent another ratio.
+  const scale = Math.max(
+    width / image.naturalWidth,
+    height / image.naturalHeight,
+  );
+  const drawnWidth = image.naturalWidth * scale;
+  const drawnHeight = image.naturalHeight * scale;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(
+    image,
+    (width - drawnWidth) / 2,
+    (height - drawnHeight) / 2,
+    drawnWidth,
+    drawnHeight,
+  );
 
   const pad = Math.round(width * 0.07);
-  const shade = ctx.createLinearGradient(0, 0, 0, height * 0.36);
-  shade.addColorStop(0, "rgba(0, 0, 0, 0.62)");
-  shade.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, width, height * 0.36);
+  // Dark navy from the brand, fading into the picture, behind each text.
+  const top = ctx.createLinearGradient(0, 0, 0, height * 0.34);
+  top.addColorStop(0, "rgba(2, 46, 64, 0.78)");
+  top.addColorStop(1, "rgba(2, 46, 64, 0)");
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, width, height * 0.34);
 
   ctx.fillStyle = "#fff";
   ctx.textBaseline = "top";
@@ -99,23 +148,53 @@ export async function captionShareImage(
   ctx.shadowBlur = 12;
 
   const kickerSize = Math.round(width * 0.03);
-  ctx.font = `600 ${kickerSize}px system-ui, -apple-system, sans-serif`;
+  ctx.font = `700 ${kickerSize}px ${FONT}`;
+  ctx.fillStyle = "#b3f94f";
   ctx.fillText(kicker.toUpperCase(), pad, pad);
 
   const titleSize = Math.round(width * 0.085);
-  ctx.font = `800 ${titleSize}px system-ui, -apple-system, sans-serif`;
+  ctx.font = `800 ${titleSize}px ${FONT}`;
+  ctx.fillStyle = "#fff";
   wrap(ctx, title, width - 2 * pad, 2).forEach((line, i) =>
     ctx.fillText(line, pad, pad + kickerSize * 1.8 + i * titleSize * 1.12),
   );
 
-  const footerSize = Math.round(width * 0.028);
-  ctx.font = `600 ${footerSize}px system-ui, -apple-system, sans-serif`;
-  const footerWidth = ctx.measureText(footer).width + footerSize * 1.6;
+  const footerSize = Math.round(width * 0.026);
   const footerHeight = footerSize * 2;
+  const footerY = height - pad * 0.8 - footerHeight;
+
+  if (caption) {
+    const captionSize = Math.round(width * 0.05);
+    ctx.font = `700 ${captionSize}px ${FONT}`;
+    const lines = wrap(ctx, caption, width - 2 * pad, 3);
+    const lineHeight = captionSize * 1.22;
+    const blockTop = footerY - footerSize * 1.2 - lines.length * lineHeight;
+    const bottom = ctx.createLinearGradient(
+      0,
+      blockTop - height * 0.12,
+      0,
+      height,
+    );
+    bottom.addColorStop(0, "rgba(2, 46, 64, 0)");
+    bottom.addColorStop(0.45, "rgba(2, 46, 64, 0.72)");
+    bottom.addColorStop(1, "rgba(2, 46, 64, 0.9)");
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = bottom;
+    ctx.fillRect(0, blockTop - height * 0.12, width, height);
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    lines.forEach((line, i) =>
+      ctx.fillText(line, width / 2, blockTop + i * lineHeight),
+    );
+    ctx.textAlign = "left";
+  }
+
+  ctx.font = `600 ${footerSize}px ${FONT}`;
+  const footerWidth = ctx.measureText(footer).width + footerSize * 1.6;
   const footerX = (width - footerWidth) / 2;
-  const footerY = height - pad - footerHeight;
   ctx.shadowBlur = 0;
-  ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+  ctx.fillStyle = "#21a68d";
   ctx.beginPath();
   ctx.roundRect(footerX, footerY, footerWidth, footerHeight, footerHeight / 2);
   ctx.fill();
@@ -124,7 +203,7 @@ export async function captionShareImage(
   ctx.textAlign = "center";
   ctx.fillText(footer, width / 2, footerY + footerHeight / 2);
 
-  return canvas.toDataURL("image/jpeg", 0.82);
+  return encodeWithin(canvas, PICTURE_MAX_BYTES);
 }
 
 export async function dataUrlToFile(dataUrl: string, name: string) {

@@ -1,15 +1,29 @@
 import { HttpsError, onCall } from "firebase-functions/https";
 import { defineInt, defineString } from "firebase-functions/params";
 import * as logger from "firebase-functions/logger";
-import { generateImage } from "ai";
+import { generateImage, generateText, Output } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import { appCredentialSecrets, resolveCaller } from "./credentials";
-import { aiApiKey, aiModel, credentialFields } from "./analyzeChatAi";
-import { buildImagePrompt, imageCardSchema } from "./shareImagePrompt";
+import {
+  aiApiKey,
+  aiModel,
+  credentialFields,
+  languageModel,
+} from "./analyzeChatAi";
+import { AI_LANGUAGES } from "./insights";
+import {
+  buildCaptionPrompt,
+  buildImagePrompt,
+  captionLine,
+  captionSchema,
+  imageCardSchema,
+  imageStyle,
+  type ImageCard,
+} from "./shareImagePrompt";
 
 /**
  * The picture a Pro subscriber can make of their AI reading, to share it:
@@ -47,7 +61,38 @@ const SIZE = "1024x1536" as const;
 const requestSchema = z.object({
   ...credentialFields,
   card: imageCardSchema,
+  language: z.enum(Object.keys(AI_LANGUAGES) as [keyof typeof AI_LANGUAGES]),
+  /** Which picture of this reading it is: picks the style (shareImagePrompt.ts). */
+  variant: z.number().int().min(0).max(100).nullish(),
 });
+
+/**
+ * The funny line for the bottom of the picture, or null when the chat is
+ * serious or the line couldn't be written: the picture goes out without one
+ * rather than failing.
+ */
+async function writeCaption(
+  card: ImageCard,
+  language: keyof typeof AI_LANGUAGES,
+): Promise<string | null> {
+  try {
+    const { system, prompt } = buildCaptionPrompt(card, AI_LANGUAGES[language]);
+    const { output } = await generateText({
+      model: languageModel(aiModel.value(), aiApiKey.value()),
+      system,
+      prompt,
+      output: Output.object({ schema: captionSchema }),
+      maxOutputTokens: 2_000,
+      providerOptions: {
+        openai: { reasoningEffort: "low", store: false },
+      },
+    });
+    return captionLine(output);
+  } catch (error: any) {
+    logger.warn("Share picture caption failed", { error: error?.message });
+    return null;
+  }
+}
 
 const today = () => new Date().toISOString().slice(0, 10);
 const usedToday = (data: DocumentData | undefined) =>
@@ -144,13 +189,16 @@ export const createShareImage = onCall(
       throw new HttpsError("unavailable", "image_failed");
     }
 
+    const { card, language } = parsed.data;
+    const style = imageStyle(parsed.data.variant ?? 0);
     const startedAt = Date.now();
     try {
+      const captioned = writeCaption(card, language);
       const { image, usage } = await generateImage({
         model: createOpenAI({ apiKey: aiApiKey.value() }).image(
           aiImageModel.value(),
         ),
-        prompt: buildImagePrompt(parsed.data.card),
+        prompt: buildImagePrompt(card, style),
         size: SIZE,
         maxRetries: 1,
         providerOptions: {
@@ -163,11 +211,14 @@ export const createShareImage = onCall(
           },
         },
       });
+      const caption = await captioned;
       logger.info("AI share image done", {
         model: aiImageModel.value(),
+        style: style.id,
+        caption: caption !== null,
         quality: aiImageQuality.value(),
         caller: caller.kind,
-        people: parsed.data.card.people.length,
+        people: card.people.length,
         durationMs: Date.now() - startedAt,
         bytes: image.uint8Array.length,
         // What OpenAI bills an image by: tokens in, image tokens out.
@@ -177,6 +228,8 @@ export const createShareImage = onCall(
       return {
         image: image.base64,
         mediaType: image.mediaType ?? "image/jpeg",
+        caption,
+        style: style.id,
         remaining,
         limit: aiImageDailyLimit.value(),
       };

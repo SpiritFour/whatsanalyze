@@ -29,19 +29,25 @@ const insights = {
   highlights: ["Person B lost the passport"],
 };
 
-/** A plain portrait JPEG, as the image model sends one back. */
+/**
+ * A worst case of what the image model can send back: bigger than asked
+ * for, and full of noise, which JPEG can hardly compress.
+ */
 const illustration = (page) =>
   page.evaluate(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = 1024;
-    canvas.height = 1536;
+    canvas.width = 2048;
+    canvas.height = 3072;
     const ctx = canvas.getContext("2d");
-    const sky = ctx.createLinearGradient(0, 0, 0, 1536);
-    sky.addColorStop(0, "#7ec8e3");
-    sky.addColorStop(1, "#f6d365");
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 1024, 1536);
-    return canvas.toDataURL("image/jpeg", 0.7).split(",")[1];
+    const noise = ctx.createImageData(2048, 3072);
+    for (let i = 0; i < noise.data.length; i += 4) {
+      noise.data[i] = Math.random() * 255;
+      noise.data[i + 1] = Math.random() * 255;
+      noise.data[i + 2] = Math.random() * 255;
+      noise.data[i + 3] = 255;
+    }
+    ctx.putImageData(noise, 0, 0);
+    return canvas.toDataURL("image/jpeg", 0.95).split(",")[1];
   });
 
 test("a subscriber makes a picture of the reading and shares it with the link", async ({
@@ -77,6 +83,8 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   const calls = await stubCallable(page, "createShareImage", {
     image: await illustration(page),
     mediaType: "image/jpeg",
+    caption: "Twelve plans, zero trips, one lost passport.",
+    style: "creatures",
     remaining: 2,
     limit: 3,
   });
@@ -87,11 +95,28 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await expect(picture).toBeVisible();
   await expect(card.getByText("2 of 3 pictures left today")).toBeVisible();
 
+  // Whatever the model sent, the picture is the same size and light enough
+  // to ride inside the share link.
+  const { width, height, bytes } = await picture.evaluate(async (img) => {
+    const blob = await (await fetch(img.src)).blob();
+    return {
+      width: img.naturalWidth,
+      height: img.naturalHeight,
+      bytes: blob.size,
+    };
+  });
+  expect([width, height]).toEqual([1080, 1620]);
+  expect(bytes).toBeLessThanOrEqual(350_000);
+
   // Only placeholders and roles went to the cloud, never a name or the chat.
   expect(calls).toHaveLength(1);
   const sent = calls[0].postDataJSON().data;
+  expect(sent.language).toBe("en");
+  // The first picture of a reading: the first style.
+  expect(sent.variant).toBe(0);
   expect(sent.card).toEqual({
     vibe: "Travel buddies",
+    summary: "Person A and Person B plan trips.",
     people: [
       { alias: "Person A", role: "planner" },
       { alias: "Person B", role: "joker" },
@@ -108,7 +133,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       .getByRole("button", { name: "Download the picture and copy the link" })
       .click(),
   ]);
-  expect(download.suggestedFilename()).toBe("whatsanalyze-chat.jpg");
+  expect(download.suggestedFilename()).toBe("whatsanalyze-chat-creatures.jpg");
   expect(docs.size).toBe(1);
   expect(JSON.stringify([...docs.values()])).not.toContain("Travel buddies");
 

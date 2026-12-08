@@ -408,6 +408,7 @@
           :report="report"
           :placeholders="sharePlaceholders"
           :credentials="cloudCredentials"
+          :language="language"
           @created="(url) => (sharePicture = { shown: insights, url })"
         />
 

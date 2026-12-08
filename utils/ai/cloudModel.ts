@@ -118,16 +118,32 @@ export async function getCloudAllowance(
 export async function shareImageInCloud(
   functions: unknown,
   credentials: Credentials,
-  card: ImageCard,
-): Promise<{ image: string; mediaType: string; allowance: CloudAllowance }> {
+  request: { card: ImageCard; language: AiLanguage; variant: number },
+): Promise<{
+  image: string;
+  mediaType: string;
+  /** The funny line for the bottom, or null for a serious chat. */
+  caption: string | null;
+  style: string;
+  allowance: CloudAllowance;
+}> {
   const callable = httpsCallable<
     unknown,
-    { image: string; mediaType: string; remaining: number; limit: number }
+    {
+      image: string;
+      mediaType: string;
+      caption?: string | null;
+      style?: string;
+      remaining: number;
+      limit: number;
+    }
   >(functions as any, "createShareImage", { timeout: 180_000 });
-  const { data } = await callable({ ...credentials, card });
+  const { data } = await callable({ ...credentials, ...request });
   return {
     image: data.image,
     mediaType: data.mediaType,
+    caption: data.caption ?? null,
+    style: data.style ?? "",
     allowance: { remaining: data.remaining, limit: data.limit },
   };
 }

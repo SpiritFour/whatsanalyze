@@ -162,7 +162,7 @@ const requestSchema = z.object({
   ),
 });
 
-function languageModel(spec: string, apiKey: string): LanguageModel {
+export function languageModel(spec: string, apiKey: string): LanguageModel {
   const separator = spec.indexOf(":");
   const provider = spec.slice(0, separator);
   const modelId = spec.slice(separator + 1);

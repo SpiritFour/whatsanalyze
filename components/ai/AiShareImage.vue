@@ -17,8 +17,8 @@
         class="pic__image"
         :src="picture"
         :alt="t('toolsAi.imageAlt', { vibe: report.insights.vibe })"
-        width="1024"
-        height="1536"
+        width="1080"
+        height="1620"
       />
       <div class="pic__actions">
         <UiButton :loading="sharing" @click="share">
@@ -55,7 +55,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import * as Sentry from "@sentry/nuxt";
-import type { ChatInsights } from "~/functions/src/ai/insights";
+import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -80,6 +80,8 @@ const props = defineProps<{
   /** The same reading as the model wrote it, still in placeholders. */
   placeholders: ChatInsights;
   credentials: () => { email: string; subscriptionId: string };
+  /** The reader's language, for the funny line under the picture. */
+  language: AiLanguage;
 }>();
 const emit = defineEmits<{ created: [picture: string] }>();
 const { t } = useI18n();
@@ -94,6 +96,10 @@ const errorKey = ref<string | null>(null);
 const canShareFiles = ref(false);
 /** One link per picture: sharing twice doesn't store the reading twice. */
 let link: string | null = null;
+/** Pictures made of this reading: each next one is drawn in the next style. */
+let variant = 0;
+/** The style of the picture on screen, for its file name. */
+let style = "";
 
 onMounted(() => {
   canShareFiles.value =
@@ -119,14 +125,17 @@ async function create() {
     const result = await shareImageInCloud(
       useNuxtApp().$functions,
       props.credentials(),
-      card,
+      { card, language: props.language, variant },
     );
+    variant += 1;
+    style = result.style;
     allowance.value = result.allowance;
     picture.value = await captionShareImage(
       `data:${result.mediaType};base64,${result.image}`,
       {
         title: props.report.insights.vibe,
         kicker: t("toolsAi.imageKicker"),
+        caption: result.caption,
         footer: "whatsanalyze.com",
       },
     );
@@ -147,7 +156,10 @@ async function share() {
   sharing.value = true;
   errorKey.value = null;
   try {
-    const file = await dataUrlToFile(picture.value, "whatsanalyze-chat.jpg");
+    const file = await dataUrlToFile(
+      picture.value,
+      style ? `whatsanalyze-chat-${style}.jpg` : "whatsanalyze-chat.jpg",
+    );
     if (!link) {
       link = buildShareLinkUrl(
         window.location.origin,
