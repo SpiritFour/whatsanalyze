@@ -653,7 +653,7 @@ export const analyticsChat = {
 
   /**
    * `messenger`: the app the export came from (whatsapp, signal, telegram,
-   * facebook-messenger, instagram), from utils/messengers chatMessenger.
+   * facebook-messenger, instagram, line, kakaotalk), from utils/messengers chatMessenger.
    */
   parsedSuccess(
     messageCount: number,

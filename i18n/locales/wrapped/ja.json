@@ -1,0 +1,768 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラー",
+    "success": "完了",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "save": "保存",
+    "upload": "アップロード",
+    "download": "ダウンロード",
+    "export": "書き出し",
+    "share": "共有",
+    "yes": "はい",
+    "no": "いいえ",
+    "or": "または",
+    "menu": "メニュー"
+  },
+  "errorPage": {
+    "notFoundTitle": "このページは存在しません",
+    "notFoundText": "リンクが古いか、入力に誤りがあるようです。それ以外のコンテンツはそのままご覧いただけます。",
+    "genericTitle": "問題が発生しました",
+    "genericText": "このページの読み込みに失敗しました。再読み込みすると直ることが多いです。直らない場合は、下のリンクからお進みください。",
+    "reload": "ページを再読み込み",
+    "backHome": "チャット分析ツールに戻る",
+    "toWrapped": "WhatsApp Wrapped を開く"
+  },
+  "nav": {
+    "mainApp": "WhatsAnalyze ホーム",
+    "subscription": "Pro サブスクリプション",
+    "subscriptionActive": "Pro 利用中",
+    "privacy": "プライバシー",
+    "exportGuide": "書き出し方法",
+    "appTitle": "WhatsApp Wrapped",
+    "selectLanguage": "言語を選択"
+  },
+  "footer": {
+    "privacyFirst": "プライバシー最優先",
+    "privacyFirstDescription": "すべての処理はお使いのブラウザ内で行われるため、プライバシーが守られます。共有リンクを作成した場合も、保存されるのは暗号化されたデータだけです。",
+    "openSource": "オープンソース",
+    "openSourceDescription": "このプロジェクトはオープンソースで、コードはすべて GitHub で公開されています。ご自身の環境で実行して、動作を確かめていただけます。",
+    "checkOnGithub": "GitHub でコードを見る。",
+    "guides": "ガイド",
+    "company": "会社情報",
+    "madeBy": "ミュンヘンの友人たちが ❤ を込めて制作",
+    "copyright": "© 2026 WhatsApp Wrapped. 無断複製・転載を禁じます。"
+  },
+  "home": {
+    "hero": {
+      "title": "Wrapped - でも対象は ",
+      "subtitle": "あなたの人間関係の物語を、WhatsApp のチャットデータから紐解きます",
+      "usedBy": "数千人の方にご利用いただいています。",
+      "english": {
+        "tagline": "{year} WhatsApp Wrapped 登場",
+        "headline": "あなたのチャットを、物語として振り返る",
+        "descriptionMobile": "WhatsApp のエクスポートを、タップして読み進める物語に変えます。誰がよく話すか、あなたの文章の「年齢」、チャットでの役割、ステータスに載せられるカードまで。メッセージがブラウザの外に出ることはありません。",
+        "descriptionDesktop": "WhatsApp のエクスポートを、タップして読み進める物語に変えます。チャットを 1 年の振り返りとしてまとめ、あなただけのプライベートな一年を形にします。どちらが多く送っているかを当てたり、あなたの文章の「年齢」や深夜の常連を知ったりして、カードをステータスに投稿できます。すべて端末内で計算され、メッセージがブラウザの外に出ることはありません。",
+        "highlights": [
+          "プライバシーを最優先",
+          "ステータスに載せられるシェアカード",
+          "暗号化された共有リンク",
+          "端末内にだけ保存"
+        ]
+      }
+    },
+    "sections": {
+      "whatIs": "WhatsApp Wrapped とは",
+      "whatToExpect": "どんな内容ですか？",
+      "privacyFirst": "プライバシー最優先",
+      "whatIsSubheading": "あなたの人間関係を、さらに深く見つめます。",
+      "whatToExpectSubheading": "盛りだくさんです。",
+      "privacyFirstSubheading": "あなたのチャットが端末の外に出ることはありません。"
+    },
+    "press": {
+      "eyebrow": "掲載実績",
+      "title": "メディアとコミュニティからの評価",
+      "cta": "ブログを読む",
+      "quotes": [
+        {
+          "quote": "面白い豆知識と、わくわくする可視化",
+          "source": "Chip.de",
+          "href": "https://www.chip.de/downloads/webapp-WhatsAnalyze-WhatsApp-analysieren_183369368.html",
+          "logo": "/img/trust-logos/chip_logo.png"
+        },
+        {
+          "quote": "分析はブラウザの中だけで行われます",
+          "source": "Giga.de",
+          "href": "https://www.giga.de/news/ueberraschende-einblicke-whatsapp-chats-kostenlos-analysieren/",
+          "logo": "/img/trust-logos/giga_logo.png"
+        },
+        {
+          "quote": "いつ一番よくメッセージを送っているかが分かります",
+          "source": "Netzwelt.de",
+          "href": "https://www.netzwelt.de/news/187295-whatsapp-webseite-analysiert-chats-1803.html",
+          "logo": "/img/trust-logos/netzwelt.jpeg"
+        }
+      ]
+    },
+    "media": {
+      "eyebrow": "メディアギャラリー",
+      "title": "チャットを映画のようなスライドで振り返る",
+      "description": "一番活発だった日、夜更けの議論、忘れられない絵文字。その裏にあるストーリーを、タップしながら追体験できます。すべて端末内で描画されるので、生のチャットファイルを外に出さずにスクリーンショットを共有できます。",
+      "tagline": "数秒で共有の準備ができます",
+      "cards": [
+        {
+          "eyebrow": "ピークタイム",
+          "title": "一番にぎやかだった日のヒートマップ",
+          "description": "チャットが眠らなかった時間帯を確認できます。長く続いたメッセージのやり取り、ボイスメッセージの連投、深夜の書き込みをハイライトカードで紹介します。",
+          "stat": "7 秒で自動生成"
+        },
+        {
+          "eyebrow": "やり取りの流れ",
+          "title": "1 年間の会話を振り返る",
+          "description": "よく使った絵文字から、最も大きな反応を呼んだメッセージまで、チャットをストーリー形式のスライドで探索できます。プライベートなメッセージを見せることなく、瞬間やリズム、関係性を映し出します。",
+          "stat": "すべてブラウザ内で処理され、プライバシーも完全に守られます。"
+        },
+        {
+          "eyebrow": "ギャラリーの多彩さ",
+          "title": "共有しやすいストーリー形式",
+          "description": "縦長、正方形、デスクトップの 3 種類のキャンバスを一度に描画するので、Instagram、TikTok、ニュースレターにすぐ振り返りを投稿できます。",
+          "stat": "4 種類の最適化されたアスペクト比"
+        }
+      ]
+    },
+    "subscriptionAd": {
+      "eyebrow": "WhatsAnalyze Pro",
+      "headline": "ストーリー体験を、フルに楽しむ",
+      "description": "無料で始めることも、アップグレードして無制限のアップロード、プレミアムな書き出し、高速処理を利用することもできます。",
+      "free": {
+        "badge": "無料",
+        "headline": "自分のペースで試す",
+        "description": "WhatsAnalyze を試したい方や、1 回だけ振り返りを作りたい方にぴったりです。",
+        "priceSuffix": "/ 無期限",
+        "cta": "無料で始める",
+        "features": [
+          "共有ストーリーとリンクの閲覧は無制限",
+          "最初のチャット分析は無料",
+          "クレジットカードの登録は不要"
+        ]
+      },
+      "pro": {
+        "badge": "一番人気",
+        "label": "Pro",
+        "headline": "ストーリーを作る人とチームのために",
+        "description": "無制限のアップロード、プレミアムな書き出し、高速処理で、パワーユーザーをサポートします。",
+        "priceSuffix": "/ 月",
+        "introSuffix": "初月",
+        "followOn": "その後は {price} / 月",
+        "note": "いつでも解約できます・友だちと共有可能",
+        "loading": "Stripe に移動しています…",
+        "features": [
+          "チャットのアップロードとストーリー生成が無制限",
+          "優先処理と限定の先行機能",
+          "サブスクリプションを最大 3 人の友だちと共有",
+          "振り返りを美しく仕上げる PDF / HD 書き出し"
+        ]
+      },
+      "footnote": "Stripe による安全な決済・追加料金なし",
+      "errors": {
+        "checkoutLinkMissing": "決済リンクが見つかりません。もう一度お試しください。",
+        "general": "問題が発生しました。もう一度お試しください。"
+      }
+    },
+    "subscription": {
+      "manage": {
+        "title": "プランを管理",
+        "description": "Stripe のポータルで直接プランを管理できます。お支払い情報の更新も、必要なときのキャンセルも可能です。",
+        "button": "サブスクリプションを管理",
+        "buttonLoading": "Stripe ポータルを開いています...",
+        "missingDetails": "サブスクリプションの詳細が不足しています。もう一度ご確認ください。",
+        "portalError": "Stripe の請求ポータルを開けませんでした。もう一度お試しください。"
+      }
+    },
+    "celebration": {
+      "eyebrow": "振り返りの新しい楽しみ方",
+      "title": "あなたのプライベートなチャットの振り返りは、さらに賢くなっています",
+      "description": "変化していく気分から、一人ひとりに合わせたチャットの瞬間まで。WhatsAnalyze Wrapped は、Spotify の魅力的な体験を取り入れ、あなたの友情を形づくるメッセージのために作られています。",
+      "items": [
+        {
+          "badge": "新着",
+          "title": "チャットの進化タイムライン",
+          "description": "気分、テンポ、絵文字の使い方が月ごとにどう変わったかを追跡します。Spotify の Music Evolution のように、変化の段階を、今度はあなたの会話で確認できます。"
+        },
+        {
+          "badge": "定番の人気",
+          "title": "関係性のスポットライト",
+          "description": "最も長く続いたやり取りを、ストリークのような視点で明らかにします。会話を盛り上げ続けた人が誰か、そして友だち一人ひとりにとってどれほど熱心な「ファン」かも分かります。"
+        },
+        {
+          "badge": "ストーリーの魔法",
+          "title": "メッセージの進化",
+          "description": "各チャットの段階に合わせて、チャット、インサイト、瞬間をまとめたリストを生成します。どのカードも、書き出したデータの該当する瞬間にリンクしています。"
+        },
+        {
+          "badge": "クリップとカメオ",
+          "title": "あなたのストーリーを語るチャットのハイライト",
+          "description": "各振り返りは Instagram のストーリーのように構成されており、控えめなアニメーション、絵文字、滑らかな切り替えで、会話の履歴が生き生きと蘇ります。最も活発な時間帯、一番笑えたやり取り、最長の連続記録を、パーソナルで躍動感のある形でご覧いただけます。"
+        }
+      ]
+    },
+    "features": [
+      {
+        "title": "文章の年齢",
+        "description": "あなたは 19 歳のような文章を書いていますか、それとも、お父さんのような文章ですか？絵文字、句読点、メッセージの長さから判定します。ちょっとした遊びとしてお楽しみください。"
+      },
+      {
+        "title": "みんなに役割",
+        "description": "夜更かし派の「ナイトオウル」、返信の遅い「ゴースト」、連投が止まらない「ラピッドファイア」。チャットの全員が、自分で勝ち取った称号を受け取ります。"
+      },
+      {
+        "title": "見る前に予想",
+        "description": "どちらが多く送っている？どちらの返信が早い？まず予想してから数字を確認し、チャット相手に送って、相手が分かるかどうかを試せます。"
+      },
+      {
+        "title": "1 年の記録",
+        "description": "最長の連続やり取り、最長の沈黙、そしてチャットが一度も止まらなかった日。"
+      },
+      {
+        "title": "チャットの時計",
+        "description": "夜型か朝型か。チャットが最も盛り上がる時間と、深夜 0 時以降に送られたメッセージの割合を確認できます。"
+      },
+      {
+        "title": "言葉と絵文字",
+        "description": "絵文字の表彰台と、お互いが言わずにいられなかった言葉。"
+      }
+    ],
+    "ai": {
+      "eyebrow": "Wrapped に AI の魔法を",
+      "title": "チャットの今後の AI インサイト",
+      "description": "NotebookLM のようなプロンプトを試作しており、チャットの人物像、コミュニケーションのパターン、対立のサインを、端末内で安全に読み解く予定です。これらの計画中のツールは、オプトインするまで非公開のままで、生のテキストがブラウザの外に出ることはありません。",
+      "status": "ベータ版を計画中・英語版のウェイティングリストにもうすぐ参加可能",
+      "cards": [
+        {
+          "title": "AI ペルソナマップ",
+          "description": "参加者一人ひとりの性格タイプの案を作成し、トーン、テンポ、絵文字の癖が一年の中でどう変化してきたかを明らかにします。"
+        },
+        {
+          "title": "関係性インサイトコーチ",
+          "description": "お祝いの瞬間、摩擦の生じた場面、互いへの感謝の偏りを見つけ、より健全なコミュニケーションの習慣づくりを後押しします。"
+        },
+        {
+          "title": "対立解決のプロンプト",
+          "description": "意見の食い違いを要約し、共通点を浮かび上がらせ、フォローアップのメッセージを提案する、文脈に応じたプロンプトを受け取れます。生のチャットログを表示することはありません。"
+        }
+      ]
+    },
+    "share": {
+      "eyebrow": "どこでも Wrapped",
+      "title": "結果を非公開で共有",
+      "description": "Wrapped のビジュアルを、秘密のリンクでチャット相手に送れます。データはエンドツーエンドで暗号化されます。",
+      "cards": [
+        {
+          "title": "エンドツーエンド暗号化の共有リンク",
+          "description": "WhatsAnalyze Wrapped のリンクを送って、チャット相手にも一緒に楽しんでもらいましょう！"
+        },
+        {
+          "title": "ステータス用のカード",
+          "description": "WhatsApp のステータスや Instagram のストーリーにぴったりのサイズで、Wrapped を画像として保存できます。名前を表示するかどうかはご自身で決められます。"
+        }
+      ]
+    },
+    "globalTouchpoints": {
+      "eyebrow": "ここにも、あそこにも Wrapped",
+      "title": "友だち、ファン、キャンパスのために",
+      "cards": [
+        {
+          "title": "クリエイターとチーム",
+          "description": "インフルエンサー、ポッドキャスター、学生サークルが WhatsAnalyze を使い、最も熱心な支持者に光を当てた、パーソナルな Wrapped の投稿を届けています。"
+        },
+        {
+          "title": "キャンパスでのコラボレーション",
+          "description": "寮のロビーやハッカソンにも Wrapped を持ち込めます。匿名化された統計を表示するスポットライト画面を切り替えながら、生データはローカルのキオスクに残せます。"
+        },
+        {
+          "title": "オープンソースとコミュニティプロジェクト",
+          "description": "WhatsAnalyze は完全なオープンソースで、プライバシーを最優先にしています。誰でもフォークして拡張したり、新しいビジュアルテンプレートを考えたりできます。個人利用、キャンパスのプロジェクト、創作的な実験のいずれにも使え、データをサーバーに送ることは一切ありません。"
+        },
+        {
+          "title": "チャットマジック",
+          "description": "メッセージの進化によるストーリーマジック。各チャットの段階を映す、チャットのインサイト、面白いエピソード、印象的な瞬間のリストを生成し、どのカードも書き出したデータの該当する瞬間にリンクします。"
+        }
+      ]
+    },
+    "explanations": [
+      {
+        "title": "メッセージのインサイト",
+        "description": "メッセージの頻度、ピークタイム、コミュニケーションのパターンを分析します"
+      },
+      {
+        "title": "暗号化された共有",
+        "description": "データはエンドツーエンドで暗号化されます。プライバシーを心配せずに Wrapped の結果を共有できます"
+      },
+      {
+        "title": "共有カード",
+        "description": "WhatsApp のステータスや Instagram のストーリー向けの画像として Wrapped を保存できます"
+      }
+    ]
+  },
+  "upload": {
+    "dragDrop": "クリックしてアップロード、または WhatsApp のエクスポートファイルをドラッグ＆ドロップしてください。",
+    "noServerUpload": "データがサーバーに送信されることはありません。処理はすべてお使いの端末内で行われます。",
+    "fileFormats": "TXT または ZIP",
+    "loading": "読み込み中...",
+    "processingYourData": "データを処理しています...",
+    "selectChatFile": "WhatsApp のチャットファイルを選択",
+    "paywall": {
+      "title": "今日の無料分析は使い切りました",
+      "description": "無料の Wrapped 分析は 1 日 1 回までです。明日また戻ってきて次の分析を行うか、今すぐ登録して好きなだけチャットを分析してください。",
+      "secondary": "あとで",
+      "reminder": {
+        "title": "無料分析が再び使えるようになったらメールでお知らせ",
+        "placeholder": "you{'@'}example.com",
+        "cta": "リマインドを受け取る",
+        "success": "登録しました！次の無料分析の準備ができたら、明朝メールでお知らせします。",
+        "error": "うまくいきませんでした。アドレスを確認して、もう一度お試しください。",
+        "note": "メールは 1 通だけお送りし、その後メールアドレスは削除します。"
+      }
+    },
+    "sample": "サンプルの Wrapped を見る",
+    "sampleFailed": "サンプルを読み込めませんでした。もう一度お試しください。",
+    "openFailed": "このチャットを開けませんでした。もう一度お試しいただくか、メディアを含めずに書き出してください。",
+    "wrapping": "1 年の振り返りを作成しています…"
+  },
+  "exportGuide": {
+    "title": "WhatsApp のチャットを書き出すには？",
+    "subtitle": "約 1 分で完了します。お使いのスマートフォンを選んで、手順に従ってください。",
+    "systemLabel": "お使いのスマートフォン",
+    "ios": "iOS",
+    "android": "Android",
+    "iosSteps": [
+      "WhatsApp を開き、書き出したいチャットを選ぶ",
+      "上部のチャット名をタップする",
+      "下にスクロールして「チャットを書き出す」をタップする",
+      "「メディアなし」を選ぶ（ファイルが小さくなり、読み込みも速くなります）",
+      "「ファイルに保存」をタップする",
+      "「このiPhone内」などの保存先を選び、「保存」をタップする",
+      "ここに戻り、アップロードボックスをタップしてファイルを選ぶ"
+    ],
+    "androidSteps": [
+      "書き出したいチャットを開き、右上の ⋮ をタップする",
+      "「その他」をタップする",
+      "「チャットを書き出す」をタップする",
+      "「メディアなし」を選ぶ",
+      "ファイルを保存する（例：Google ドライブ）。そのあとここにアップロードする"
+    ],
+    "step": "ステップ {current} / {total}",
+    "back": "戻る",
+    "next": "次へ",
+    "upload": "チャットをアップロード",
+    "screenshotAlt": "{system} の手順 {step}",
+    "info": {
+      "title": "大きなエクスポートはパソコンで処理しましょう",
+      "description": "WhatsAnalyze はすべての処理をブラウザ内で行うため、非常に大きな TXT や ZIP のエクスポートはスマートフォンだと動作が遅くなることがあります。スムーズに処理するには、まずエクスポートしたファイルをパソコンに送り、そこで分析することをおすすめします。"
+    },
+    "coming_soon": "Android のガイドは近日公開予定です"
+  },
+  "results": {
+    "mostEmojis": "最も使った絵文字",
+    "mostEmojisInOne": "1 つのメッセージで最も多く使われた絵文字",
+    "messageCount": "メッセージの総数",
+    "chatPartners": "チャット相手",
+    "averageMessageLength": "メッセージの平均の長さ",
+    "longestStreak": "最長の連続記録",
+    "mostActiveTime": "最も活発な時間帯",
+    "leastActiveTime": "最も静かな時間帯",
+    "averageMessagesPerDay": "1 日あたりの平均メッセージ数",
+    "topWords": "よく使う言葉",
+    "topEmojis": "よく使う絵文字",
+    "wordFrequency": "単語の頻度",
+    "emojiFrequency": "絵文字の頻度",
+    "messageTimeline": "メッセージのタイムライン",
+    "activityByDay": "曜日別のアクティビティ",
+    "activityByHour": "時間帯別のアクティビティ",
+    "mostActiveWeek": "最も活発だった週",
+    "mostActiveMonth": "最も活発だった月",
+    "mostActiveYear": "最も活発だった年",
+    "firstMessage": "最初のメッセージ",
+    "lastMessage": "最後のメッセージ",
+    "daysActive": "アクティブな日数",
+    "totalWords": "単語の総数",
+    "averageWordsPerMessage": "メッセージあたりの平均単語数",
+    "longestMessage": "最も長いメッセージ",
+    "shortestMessage": "最も短いメッセージ",
+    "mostCommonEmoji": "最もよく使う絵文字",
+    "busiesHour": "最も忙しかった時間帯",
+    "quietestHour": "最も静かだった時間帯",
+    "busiesDay": "最も忙しかった日",
+    "quietestDay": "最も静かだった日",
+    "messageFrequency": "メッセージの頻度",
+    "status": {
+      "loadingSharedStory": "共有されたストーリーを準備しています...",
+      "decryptError": "この共有リンクを復号できませんでした。改変されていないかご確認ください。",
+      "emptyTitle": "まだ Wrapped がありません",
+      "emptyText": "チャットのエクスポートをアップロードすると、ブラウザ内でここにストーリーを作成します。",
+      "emptyCta": "自分の Wrapped を作成"
+    },
+    "intro": {
+      "headline": "{year} Wrapped",
+      "firstMessagesTitle": "あなたの一年は、次の言葉で始まりました"
+    },
+    "emoji": {
+      "topTitle": "よく使う絵文字",
+      "messageTitle": "最も多くの絵文字を含むメッセージ",
+      "from": "から",
+      "overTime": {
+        "stackedTitle": "時間の経過による絵文字の内訳"
+      }
+    },
+    "words": {
+      "banner": {
+        "first": "これは",
+        "second": "競争では",
+        "third": "ありません"
+      },
+      "duel": {
+        "messagedLabel": "送信数",
+        "moreWordsThan": "より多くの単語を使用"
+      },
+      "breakdown": {
+        "title": "内訳",
+        "wordsLabel": "単語",
+        "messagesLabel": "メッセージ"
+      }
+    },
+    "conversation": {
+      "changeTitle": "あなたは変わりました。そして会話も変わりました。",
+      "rhythm": {
+        "title": "チャットのリズム",
+        "mostActiveMonth": "最も活発な月",
+        "mostMessages": "最も多くのメッセージ",
+        "maxMessagesPerMonth": "月あたりの最大メッセージ数",
+        "messagesInMonth": "{month} のメッセージ数",
+        "totalMessagesSince": "<month></month> 以降 {count} 件のメッセージ",
+        "tooltip": "{name}：{value} 件のメッセージ"
+      }
+    },
+    "share": {
+      "title": "ストーリーを続けよう",
+      "description": "エンドツーエンドで暗号化されたリンクで Wrapped のストーリーを友だちに送るか、新しいチャットの分析に戻れます。",
+      "preparing": "安全なリンクを準備しています...",
+      "buttons": {
+        "shareNative": "友だちと共有",
+        "shareCopy": "安全なリンクをコピー",
+        "analyzeAnother": "別のチャットを分析"
+      },
+      "messages": {
+        "nativeShare": "端末の共有画面を開きました。",
+        "linkCopied": "安全なリンクをクリップボードにコピーしました。",
+        "unableToPrepare": "共有リンクを準備できませんでした。もう一度お試しください。"
+      },
+      "nativeShareTitle": "WhatsAnalyze Wrapped",
+      "nativeShareText": "暗号化された WhatsApp Wrapped のストーリーを開いてください。"
+    },
+    "story": {
+      "hint": "タップで次へ・長押しで一時停止",
+      "sampleBadge": "サンプルチャット",
+      "cover": {
+        "group": "{count} 人、1 つのチャット",
+        "kicker": "メッセージで振り返る一年"
+      },
+      "total": {
+        "eyebrow": "今年あなたが送ったのは",
+        "unit": "件のメッセージ",
+        "perDay": "1 日 {count} 件",
+        "daysTalked": "{count} 日間やり取り",
+        "words": "{count} 語",
+        "pages": "印刷すると、{count} ページの本になります。"
+      },
+      "guess": {
+        "eyebrow": "まず予想",
+        "skip": "答えをタップするか、右端をタップしてスキップ",
+        "right": "正解です 🎯",
+        "wrong": "惜しい 👀",
+        "yours": "あなたの予想",
+        "talker": {
+          "question": "最も多くメッセージを送ったのは誰？",
+          "verdict": "{name} が全メッセージの {percent}% を送りました。"
+        },
+        "emoji": {
+          "question": "このチャットで一番使われた絵文字は？",
+          "verdict": "{emoji} は {count} 回送られました。"
+        },
+        "replier": {
+          "question": "返信が早いのは誰？",
+          "verdict": "{name} は通常、返信までに {time} かかります。",
+          "starter": "{name} が会話の {percent}% を始めています。"
+        },
+        "funny": {
+          "question": "面白いのは誰？",
+          "verdict": "{name} は {other} を {count} 回笑わせました。",
+          "verdictGroup": "{name} が一番笑いを取りました：{count} 回。"
+        }
+      },
+      "time": {
+        "underMinute": "1 分未満",
+        "minutes": "{count} 分",
+        "hours": "{count} 時間",
+        "days": "{count} 日",
+        "hm": "{h} 時間 {m} 分"
+      },
+      "clock": {
+        "eyebrow": "チャットの時計",
+        "peak": "ピークタイム：{hour}",
+        "afterMidnight": "深夜 0 時から午前 5 時までに送られたのは {percent}%",
+        "types": {
+          "nightOwls": "認定・夜更かしフクロウ 🦉",
+          "earlyBirds": "朝型さん 🐦",
+          "lunchBreakers": "昼休み派のテキスター 🥪",
+          "eveningCrew": "夕方組 🌆",
+          "officeHours": "まさに営業時間内 💼"
+        },
+        "latest": "最も遅い夜：{date} {time}（{name}）"
+      },
+      "podium": {
+        "eyebrow": "絵文字の表彰台"
+      },
+      "age": {
+        "eyebrow": "文章の年齢",
+        "title": "あなたの文章は、まるで…",
+        "older": "{name} がこのチャットの大人です。",
+        "same": "基本的には同じ世代ですね。",
+        "note": "絵文字、句読点、メッセージの長さから判定しています。ちょっとした遊びとしてお楽しみください。",
+        "reasons": {
+          "emojiOld": "今も {emoji} に忠実",
+          "emojiYoung": "{emoji} を自在に使いこなす",
+          "longMessages": "長文を書く",
+          "shortMessages": "短くてキレがある",
+          "fullStops": "文末に句点を打つ。",
+          "noFullStops": "句点は使わない",
+          "capitals": "大文字をきちんと使う",
+          "lowercase": "すべて小文字",
+          "ellipsis": "たぶん…こんな…感じ…",
+          "stretched": "やっほーーー",
+          "slang": "ぶっちゃけ、まじで",
+          "emojiRuns": "😂😂😂"
+        }
+      },
+      "records": {
+        "eyebrow": "今年の記録",
+        "streak": {
+          "label": "最長の連続記録",
+          "value": "{count} 日連続",
+          "range": "{from} ～ {to}"
+        },
+        "silence": {
+          "label": "最長の沈黙",
+          "days": "{count} 日 | {count} 日",
+          "hours": "{count} 時間",
+          "note": "{date} の後に何があった？👀"
+        },
+        "busiest": {
+          "label": "最も忙しかった日",
+          "value": "{count} 件のメッセージ"
+        },
+        "marathon": {
+          "label": "最長の会話",
+          "note": "{date} に {count} 件のメッセージ。20 分以上途切れることはありませんでした"
+        }
+      },
+      "roles": {
+        "eyebrow": "誰が何担当？",
+        "title": "どのチャットにも役割があります",
+        "list": {
+          "nightOwl": {
+            "title": "夜更かしフクロウ",
+            "line": "メッセージの {value}% が午後 11 時以降に送られています。睡眠はオプションです。"
+          },
+          "earlyBird": {
+            "title": "早起きのヒヨコ",
+            "line": "メッセージの {value}% が午前 9 時より前。なぜでしょう？"
+          },
+          "novelist": {
+            "title": "小説家",
+            "line": "1 メッセージあたり {value} 語。メッセージではなく、章ですね。"
+          },
+          "minimalist": {
+            "title": "一言の達人",
+            "line": "1 メッセージあたり {value} 語。言いたいことはそれだけ。ほとんど。"
+          },
+          "speedster": {
+            "title": "即レス名人",
+            "line": "{value} で返信します。スマホが手から離れないのでしょうか？"
+          },
+          "ghost": {
+            "title": "ゴースト",
+            "line": "返信まで {value} かかります。いつかは返ってきます。"
+          },
+          "starter": {
+            "title": "話題づくり屋",
+            "line": "全会話の {value}% を始めています。"
+          },
+          "emojiPoet": {
+            "title": "絵文字の詩人",
+            "line": "1 メッセージあたり {value} 個の絵文字。言葉は必須ではありません。"
+          },
+          "machineGun": {
+            "title": "連投マシン",
+            "line": "誰も返信できないうちに、{value} 件連続で送信。"
+          },
+          "interrogator": {
+            "title": "尋問官",
+            "line": "メッセージの {value}% が質問です。"
+          },
+          "comedian": {
+            "title": "笑いの効果音",
+            "line": "メッセージの {value}% で笑っています。"
+          },
+          "paparazzi": {
+            "title": "パパラッチ",
+            "line": "写真、動画、ボイスメッセージが {value}%。"
+          }
+        }
+      },
+      "words": {
+        "eyebrow": "決まり文句",
+        "title": "言わずにいられなかった言葉"
+      },
+      "rhythm": {
+        "eyebrow": "月ごとの推移"
+      },
+      "card": {
+        "share": "このカードを共有",
+        "saved": "画像を保存しました。",
+        "failed": "画像を作成できませんでした。もう一度お試しください。",
+        "footer": "無料で作成はこちら：",
+        "messages": "メッセージ",
+        "tiles": {
+          "daysTalked": "やり取りした日数",
+          "topEmoji": "一番の絵文字",
+          "peakHour": "ピークタイム",
+          "streak": "最長の連続記録",
+          "streakValue": "{count} 日",
+          "topTexter": "一番の送信者",
+          "textingAge": "文章の年齢",
+          "sync": "息ぴったり"
+        }
+      },
+      "finale": {
+        "eyebrow": "これで締めくくり",
+        "title": "{year}、Wrapped。",
+        "cardAlt": "共有できる Wrapped カード",
+        "score": "{total} 問中 {right} 問正解でした。",
+        "shareImage": "自分の Wrapped を共有",
+        "saveImage": "画像を保存",
+        "hideNames": "画像から名前を非表示にする",
+        "makeYours": "自分の Wrapped を作る",
+        "sampleNote": "これはサンプルのチャットでした。あなたのチャットも、エクスポート 1 回で作れます。",
+        "shareText": "私たちの WhatsApp Wrapped {year} 👀 あなたも作ってみて：",
+        "linkText": "チャットを Wrapped にしました 👀 どちらが多く送っているか当てられますか？",
+        "linkTextGroup": "グループチャットを Wrapped にしました 👀 一番多く送っているのは誰か当てられますか？",
+        "whatsapp": "WhatsApp でストーリーを送る",
+        "copyLink": "リンクをコピー",
+        "uploadFailed": "ストーリーをアップロードできなかったため、リンクはまだ開けません。",
+        "retry": "もう一度試す",
+        "uploaded": "完了しました。リンクが開けるようになりました。"
+      },
+      "funniest": {
+        "eyebrow": "一番の大笑い",
+        "title": "チャットを崩壊させたメッセージ",
+        "note": "今年一番笑ったメッセージです。その場にいた人にしか分かりません。"
+      },
+      "chemistry": {
+        "eyebrow": "チャットの相性",
+        "title": "{names} は",
+        "unit": "息ぴったり",
+        "bands": {
+          "one": "ほぼ一心同体",
+          "strong": "強いつながり",
+          "good": "いい雰囲気。少しだけタイムラグあり",
+          "opposites": "正反対だから惹かれ合う"
+        },
+        "parts": {
+          "balance": "誰が書くか",
+          "starts": "誰が話し始めるか",
+          "presence": "顔を出す頻度",
+          "reply": "返信の速さ",
+          "laughs": "一緒に笑う"
+        },
+        "note": "誰が書くか、誰が話し始めるか、返信の速さ、笑いの回数、やり取りした日数から算出しています。ちょっとした遊びとしてお楽しみください。"
+      },
+      "soft": {
+        "eyebrow": "気持ちを込めて伝えた言葉",
+        "title": "やさしい一面",
+        "kinds": {
+          "love": "大好き",
+          "miss": "会いたい",
+          "sorry": "ごめんね",
+          "night": "おやすみ",
+          "morning": "おはよう"
+        }
+      },
+      "left": {
+        "eyebrow": "既読スルー",
+        "title": "返事を待つ時間",
+        "burst": {
+          "label": "連投の記録",
+          "value": "{count} 件連続",
+          "note": "{name} が {date} に、誰かが返信するまでに送ったメッセージ"
+        },
+        "waited": {
+          "label": "最も長く返事を待った質問",
+          "note": "{name} は {other} の返信を {time} 待ちました"
+        }
+      },
+      "stuff": {
+        "eyebrow": "その他",
+        "title": "言葉以外で送ったもの",
+        "kinds": {
+          "photo": "写真",
+          "voice": "ボイスメッセージ",
+          "video": "動画",
+          "sticker": "スタンプ",
+          "gif": "GIF",
+          "links": "リンク",
+          "document": "ファイル",
+          "contact": "連絡先",
+          "other": "写真・メディア"
+        },
+        "deleted": "削除されたメッセージ {count} 件 | 削除されたメッセージ {count} 件",
+        "deletedBy": "そのうち {name} が {count} 件を削除しました。",
+        "deletedAll": "何を隠していたの？👀",
+        "edited": "編集されたメッセージ {count} 件 | 編集されたメッセージ {count} 件",
+        "deletedOne": "{name} が削除しました。",
+        "deletedAllBy": "すべて {name} によるものです。"
+      }
+    }
+  },
+  "wrappedAbout": "私たちについて",
+  "wrappedAboutPoints": "<p>私たちは、テクノロジーへの情熱と人間のコミュニケーションへの好奇心を共有する友人グループです。何年も WhatsApp を使い込んだ末に、自分たちのやり取りや関係が時間とともにどう変わったのかを知りたくなりました。</p><p>コンピュータサイエンスを学ぶ者として、単なる統計以上のものを求めていました。プライバシーと好奇心を両立させるツールが欲しかったのです。そうして生まれたのが WhatsAnalyze です。個人情報を共有することなく有意義なインサイトを届ける、完全にローカルで動作するプライバシー最優先のソリューションです。</p><p>利用者が作り、利用者のために。透明性があり、安全で、丁寧に作られたツールです。</p>",
+  "wrappedSeo": {
+    "title": "WhatsApp Wrapped {year} - あなたのチャットの一年の振り返り",
+    "description": "無料の WhatsApp Wrapped {year}：タップして読み進める、チャットの振り返りです。誰がよく話すか、文章の年齢、役割、連続記録、一番の絵文字を、共有できるカードとともにご覧いただけます。ブラウザ内で動作します。",
+    "resultsTitle": "あなたの WhatsApp Wrapped ストーリー",
+    "resultsDescription": "あなたのパーソナルな WhatsApp Wrapped、一年の振り返りストーリーをご覧ください。",
+    "h1": "WhatsApp Wrapped {year}"
+  },
+  "wrappedFaq": {
+    "title": "WhatsApp Wrapped に関するよくある質問",
+    "items": [
+      {
+        "q": "WhatsApp の公式な Wrapped はありますか？",
+        "a": "いいえ。WhatsApp には、独自の一年の振り返りやチャットの Wrapped はありません。WhatsAnalyze は、書き出したチャットのメッセージ、絵文字、返信時間、連続記録をもとに、タップして読み進められるストーリーを作成します。"
+      },
+      {
+        "q": "iPhone や Android で WhatsApp Wrapped を利用するにはどうすればいいですか？",
+        "a": "WhatsApp でチャットを開き、「チャットを書き出す」を選んでください（iPhone ではチャット名をタップし、Android では ⋮ をタップしてから「その他」）。「メディアなし」を選びます。その後、スマートフォンのブラウザで whatsanalyze.com/wrapped を開き、ファイル（.zip または .txt）を選んでください。アプリのインストールは不要で、iPhone でも Android でも同じように使えます。"
+      },
+      {
+        "q": "WhatsApp Wrapped は無料ですか？",
+        "a": "はい。ストーリー全体と共有用のカードは、アカウント登録なしで無料です。AI によるチャットの読み解きをさらに楽しみたい場合は、Pro で追加できます。"
+      },
+      {
+        "q": "安全ですか？誰があなたのチャットを読めるのですか？",
+        "a": "チャットはお使いのブラウザ内で読み込まれ、アップロードされることはありません。ストーリーを相手に送るための共有リンクを作成した場合のみ、ストーリーが暗号化されて保存されます。鍵はリンク自体に含まれるため、リンクを持っている人だけがストーリーを開けます。"
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "{messenger} での一年",
+    "title": "{messenger} Wrapped {year}",
+    "text": "チャットの一年を、タップして読み進める物語に。誰がよく話すか、文章の年齢、チャットでの役割、ステータスに載せられるカードまで。無料で、ブラウザ内で動作します。",
+    "cta": "{messenger} Wrapped {year} を作る"
+  },
+  "wrappedAi": {
+    "button": "AI で私たちの一年を読み解く",
+    "note": "無料でプレビューできます。全文の読み解きは Pro でご利用いただけます。",
+    "question": "私たちの {year} はどうでしたか？ハイライト、転機、そして一年の中で私たちがどう変わったかを教えてください。"
+  }
+}

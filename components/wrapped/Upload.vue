@@ -38,12 +38,12 @@
           {{ $t("upload.noServerUpload") }}
         </p>
         <p class="text-xs text-gray-400">
-          {{ messenger.formats }}
+          <bdi dir="ltr">{{ messenger.formats }}</bdi>
         </p>
       </div>
       <input
         id="dropzone-file"
-        accept=".txt,.zip,.jsonl,.json,.html"
+        accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden"
         type="file"
         @change="handleFile"

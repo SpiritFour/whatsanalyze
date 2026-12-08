@@ -127,7 +127,13 @@ export interface ParsedChat {
 }
 
 export type Messenger =
-  "whatsapp" | "signal" | "telegram" | "facebook-messenger" | "instagram";
+  | "whatsapp"
+  | "signal"
+  | "telegram"
+  | "facebook-messenger"
+  | "instagram"
+  | "line"
+  | "kakaotalk";
 export { TELEGRAM_JSON_REQUIRED, META_JSON_REQUIRED };
 
 export { NO_CHAT_CHOSEN };

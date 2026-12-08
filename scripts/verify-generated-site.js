@@ -35,6 +35,8 @@ const expectedFiles = [
   "telegram-chat-analyzer/index.html",
   "facebook-messenger-chat-analyzer/index.html",
   "instagram-chat-analyzer/index.html",
+  "line-chat-analyzer/index.html",
+  "kakaotalk-chat-analyzer/index.html",
   "impressum/index.html",
   "tools/whatsapp-to-pdf/index.html",
   "tools/voice-message-transcription/index.html",
@@ -108,7 +110,8 @@ for (const app of SUPPORTED_MESSENGERS) {
         links.some(
           (link) =>
             link.includes('rel="alternate"') &&
-            link.includes(`hreflang="${locale}"`) &&
+            // hreflang is case-insensitive: the page says zh-Hant.
+            link.toLowerCase().includes(`hreflang="${locale}"`) &&
             new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
         ),
         `Missing ${locale} alternate for ${urlPath}`,

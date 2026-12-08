@@ -35,7 +35,7 @@
       <input
         ref="fileInput"
         type="file"
-        accept=".txt,.zip,.jsonl,.json,.html"
+        accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden-file-input"
         @change="onFileSelected"
       />
@@ -370,7 +370,7 @@ function showChat(
 ) {
   if (!messages || messages.length === 0) {
     throw new Error(
-      "No messages found. Open a WhatsApp TXT or ZIP, Signal main.jsonl, Telegram Desktop result.json, or a Facebook Messenger or Instagram JSON or ZIP export.",
+      "No messages found. Open a WhatsApp TXT or ZIP, Signal main.jsonl, Telegram Desktop result.json, a Facebook Messenger or Instagram JSON or ZIP, or a LINE or KakaoTalk export.",
     );
   }
 

@@ -85,7 +85,10 @@
               :name="selectedMessenger.name"
             />
           </template>
-          <template #subtitle>{{ selectedMessenger.formats }}</template>
+          <template #subtitle>
+            <!-- File names read left to right, in Hebrew too. -->
+            <bdi dir="ltr">{{ selectedMessenger.formats }}</bdi>
+          </template>
         </FileHandler>
 
         <LibraryStatus
