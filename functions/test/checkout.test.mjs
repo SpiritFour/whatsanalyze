@@ -9,7 +9,7 @@ import {
   soldThroughManagedPayments,
 } from "../src/stripe/checkoutParams.ts";
 
-const GBR_START = "2027-01-01T00:00:00+01:00";
+const START = "2027-01-01T00:00:00+01:00";
 const beforeStart = new Date("2026-12-31T22:59:59Z");
 const atStart = new Date("2026-12-31T23:00:00Z");
 
@@ -28,10 +28,10 @@ test("the switch is off unless it says on or a time that has come", () => {
 });
 
 test("a start time switches on at that instant, German midnight", () => {
-  assert.equal(managedPaymentsActive(GBR_START, beforeStart), false);
-  assert.equal(managedPaymentsActive(GBR_START, atStart), true);
+  assert.equal(managedPaymentsActive(START, beforeStart), false);
+  assert.equal(managedPaymentsActive(START, atStart), true);
   assert.equal(
-    managedPaymentsActive(GBR_START, new Date("2027-06-01T00:00:00Z")),
+    managedPaymentsActive(START, new Date("2027-06-01T00:00:00Z")),
     true,
   );
 });

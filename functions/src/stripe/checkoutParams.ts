@@ -11,7 +11,7 @@ import type Stripe from "stripe";
  * - "on": every new checkout goes through Managed Payments.
  * - an ISO 8601 time, e.g. "2027-01-01T00:00:00+01:00": direct sales until
  *   then, Managed Payments from then on. This lets the functions be deployed
- *   ahead of the GbR's start and flip on their own at midnight.
+ *   ahead of a planned start and flip on their own at that moment.
  *
  * Rolling back is setting it to "off" and redeploying the functions. Only new
  * checkouts are affected: a subscription keeps whichever model it was sold
@@ -94,8 +94,8 @@ export function soldThroughManagedPayments(session: {
 /**
  * Revenue for GA4, net of the tax inside the charge. Under Managed Payments
  * Stripe adds and withholds the tax, so what the customer paid is not what
- * the business earned; under direct sales there is no tax line and these
- * return the amount paid, as before.
+ * the business earned. Without a tax line they return the amount paid, as
+ * before.
  */
 export function sessionRevenueMinorUnits(session: {
   amount_total: number | null;
