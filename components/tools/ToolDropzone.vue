@@ -170,6 +170,7 @@ import {
 } from "~/composables/useChatTool";
 import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import { chatMessenger } from "~/utils/messengers/supported";
 import { cleanPath } from "~/utils/cleanPath";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
 import { analyzeInactivity } from "~/utils/inactivity";
@@ -344,6 +345,7 @@ async function processInput(
       props.toolType,
       parsedMessageCount.value,
       parseDurationMs.value,
+      chatMessenger(parsed),
     );
   } catch (err) {
     // Closing the "which chat?" dialog is no failure.
