@@ -61,6 +61,7 @@ import { useI18n } from "vue-i18n";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
+import { startWrappedPicture } from "~/utils/wrapped/picture";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -270,6 +271,21 @@ watch(
   () => route.fullPath,
   () => {
     loadSharedStory();
+  },
+  { immediate: true },
+);
+
+// The illustrated picture of the reader's own story, started now so it is
+// usually ready by the last slide (utils/wrapped/picture.ts).
+const { $functions } = useNuxtApp();
+const { locale } = useI18n();
+watch(
+  result,
+  (value) => {
+    if (!import.meta.client || isSharedStory.value || isSample.value) return;
+    if (value?.getHighlights) {
+      void startWrappedPicture($functions, value.getHighlights, locale.value);
+    }
   },
   { immediate: true },
 );

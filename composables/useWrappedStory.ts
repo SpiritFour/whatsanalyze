@@ -21,6 +21,8 @@ import {
   shortName,
   useStoryControls,
 } from "~/utils/wrapped/story";
+import { wrappedPicture } from "~/utils/wrapped/picture";
+import { captionShareImage } from "~/utils/ai/shareImage";
 
 export const ROLE_EMOJI: Record<RoleId, string> = {
   nightOwl: "🦉",
@@ -339,7 +341,18 @@ export function useWrappedCard(kind: CardKind) {
     const current = ++renderId;
     if (!import.meta.client || !spec.value) return;
     try {
-      const blob = await renderCard(spec.value);
+      // The finale shares the illustrated picture once it is drawn.
+      const picture = kind === "summary" ? wrappedPicture.value : null;
+      const blob = picture
+        ? await fetch(
+            await captionShareImage(picture.image, {
+              kicker: `WhatsApp Wrapped ${year.value}`,
+              title: story.chatTitle(hideNames.value),
+              caption: picture.caption,
+              footer: `${host.value}/wrapped`,
+            }),
+          ).then((response) => response.blob())
+        : await renderCard(spec.value);
       if (current !== renderId) return;
       image.value = blob;
       if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
@@ -349,7 +362,7 @@ export function useWrappedCard(kind: CardKind) {
       image.value = null;
     }
   };
-  watch(spec, render, { immediate: true });
+  watch([spec, wrappedPicture], render, { immediate: true });
   onBeforeUnmount(() => {
     renderId += 1;
     if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);

@@ -367,6 +367,7 @@ const handleAnalyzeAnother = async () => {
 .finale-card {
   width: 6rem;
   aspect-ratio: 9 / 16;
+  object-fit: cover;
   margin: 0.1rem 0 0.3rem;
   border-radius: 0.8rem;
   box-shadow:

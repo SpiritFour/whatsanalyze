@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { HttpsError, onCall } from "firebase-functions/https";
 import { defineInt, defineString } from "firebase-functions/params";
 import * as logger from "firebase-functions/logger";
@@ -14,6 +15,7 @@ import {
   languageModel,
 } from "./analyzeChatAi";
 import { AI_LANGUAGES } from "./insights";
+import { clientIp } from "./preview";
 import { OpenAiImageError, streamImage } from "./openaiImageStream";
 import {
   buildCaptionPrompt,
@@ -50,6 +52,10 @@ const aiImageQuality = defineString("AI_IMAGE_QUALITY", {
 });
 /** Pictures per subscriber per UTC day. */
 const aiImageDailyLimit = defineInt("AI_IMAGE_DAILY_LIMIT", { default: 3 });
+/** Wrapped pictures per free visitor (by IP) per UTC day. */
+const aiImageFreeDailyLimit = defineInt("AI_IMAGE_FREE_DAILY_LIMIT", {
+  default: 1,
+});
 /** Pictures per UTC day across everyone: the circuit breaker. */
 const aiImageGlobalDailyLimit = defineInt("AI_IMAGE_GLOBAL_DAILY_LIMIT", {
   default: 100,
@@ -64,6 +70,8 @@ const requestSchema = z.object({
   language: z.enum(Object.keys(AI_LANGUAGES) as [keyof typeof AI_LANGUAGES]),
   /** Which picture of this reading it is: picks the style (shareImagePrompt.ts). */
   variant: z.number().int().min(0).max(100).nullish(),
+  /** A Wrapped story's picture: free for everyone, limited per visitor. */
+  source: z.enum(["reading", "wrapped"]).nullish(),
 });
 
 /**
@@ -105,6 +113,7 @@ const usedToday = (data: DocumentData | undefined) =>
  */
 async function takeImage(
   allowanceId: string,
+  limit: number,
 ): Promise<number | null | "global"> {
   const ref = db.collection("aiImageUsage").doc(allowanceId);
   const globalRef = db.collection("aiUsageGlobal").doc("image");
@@ -112,7 +121,7 @@ async function takeImage(
     const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
     const used = usedToday(mine.data());
     const usedByAll = usedToday(all.data());
-    if (used >= aiImageDailyLimit.value()) return null;
+    if (used >= limit) return null;
     if (usedByAll >= aiImageGlobalDailyLimit.value()) return "global";
     tx.set(ref, { day: today(), count: used + 1 });
     tx.set(globalRef, { day: today(), count: usedByAll + 1 });
@@ -123,7 +132,7 @@ async function takeImage(
         limit: aiImageGlobalDailyLimit.value(),
       });
     }
-    return aiImageDailyLimit.value() - used - 1;
+    return limit - used - 1;
   });
 }
 
@@ -172,10 +181,31 @@ export const createShareImage = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed image request");
     }
-    const caller = await resolveCaller(parsed.data);
-    if (caller.kind === "preview") {
+    const resolved = await resolveCaller(parsed.data);
+    const wrapped = parsed.data.source === "wrapped";
+    if (resolved.kind === "preview" && !wrapped) {
       throw new HttpsError("permission-denied", "not_subscribed");
     }
+    // A free Wrapped picture counts per visitor: their IP, hashed with the
+    // day, so nothing stored can be tied back to an address.
+    const caller =
+      resolved.kind === "preview"
+        ? {
+            kind: "free" as const,
+            allowanceId: `free_${createHash("sha256")
+              .update(
+                `${today()}:${clientIp(
+                  request.rawRequest.headers["x-forwarded-for"],
+                  request.rawRequest.ip,
+                )}`,
+              )
+              .digest("hex")}`,
+          }
+        : resolved;
+    const limit =
+      caller.kind === "free"
+        ? aiImageFreeDailyLimit.value()
+        : aiImageDailyLimit.value();
     if (!aiModel.value().startsWith("openai:")) {
       logger.error("Share images need an OpenAI key in AI_API_KEY", {
         model: aiModel.value(),
@@ -183,7 +213,7 @@ export const createShareImage = onCall(
       throw new HttpsError("unavailable", "image_failed");
     }
 
-    const remaining = await takeImage(caller.allowanceId);
+    const remaining = await takeImage(caller.allowanceId, limit);
     if (remaining === null) {
       throw new HttpsError("resource-exhausted", "image_daily_limit");
     }
@@ -221,6 +251,7 @@ export const createShareImage = onCall(
         caption: caption !== null,
         quality: aiImageQuality.value(),
         caller: caller.kind,
+        source: parsed.data.source ?? "reading",
         people: card.people.length,
         durationMs: Date.now() - startedAt,
         bytes: Math.floor((image.b64.length * 3) / 4),
@@ -235,7 +266,7 @@ export const createShareImage = onCall(
         caption,
         style: style.id,
         remaining,
-        limit: aiImageDailyLimit.value(),
+        limit,
       };
     } catch (error: any) {
       await returnImage(caller.allowanceId);
