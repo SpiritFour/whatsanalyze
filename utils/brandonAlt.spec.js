@@ -42,8 +42,8 @@ describe("the What Brandon Thinks page", () => {
       expect(seoTitle).toContain("What Brandon Thinks");
       expect(seoTitle.length).toBeLessThanOrEqual(62);
       expect(seoDescription.length).toBeLessThanOrEqual(170);
-      // "is what brandon thinks safe": about 8.5k impressions with its
-      // variants since the page went live, position 3.5, 5.2% CTR.
+      // "is what brandon thinks safe" is the question people bring most
+      // often after the name itself.
       expect(safeTitle).toMatch(/What Brandon Thinks/);
       expect(safeTitle).toMatch(/\?$/);
     },

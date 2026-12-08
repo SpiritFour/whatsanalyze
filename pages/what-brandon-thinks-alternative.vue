@@ -88,11 +88,10 @@
       />
     </LandingSection>
 
-    <!-- What people bring here besides the brand name (Search Console, since
-         the page went live on 2026-10-15): whether it is safe (about 8.5k
-         impressions), whether it is free (5k), Ask Brandon (3.9k), codes
-         (2.7k) and the price. Each answer is what What Brandon Thinks says
-         on its own pages, linked under it, next to what we say about us. -->
+    <!-- What people ask about What Brandon Thinks besides its name: whether
+         it is safe, whether it is free, Ask Brandon, codes and the price.
+         Each answer is what What Brandon Thinks says on its own pages,
+         linked under it, next to what we say about us. -->
     <LandingSection
       id="safe"
       theme="white"
