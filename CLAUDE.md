@@ -9,8 +9,10 @@
 ## Guardrails
 
 Four people build this with different agents. These rules keep one agent
-from quietly undoing what another person decided. The reasons and the
-decisions themselves are in docs/decisions.md.
+from quietly undoing what another person decided. Decisions, numbers and
+other business context live in the private repo
+`SpiritFour/whatsanalyze-internal`; clone it next to this one
+(`../whatsanalyze-internal`) and read its `CLAUDE.md`.
 
 - **Keep what you didn't mean to change.** Before opening a PR, compare what
   a user could see and use before and after: buttons, sections, links, the
@@ -20,13 +22,14 @@ decisions themselves are in docs/decisions.md.
   paywall and pricing texts, the PDF dialog and the AI analyzer earn the
   revenue, and `/` brings most of the search traffic. Before changing their
   order, wording, nudging or prices, pull the current numbers
-  (docs/agent-setup.md) into the team's private notes, and write in the PR
-  what you expect to move and why.
+  (docs/agent-setup.md) into a findings file in `../whatsanalyze-internal`,
+  and write in the PR what you expect to move and why.
 - **Don't remove or rename GA4 events or their parameters.** Reports and the
   release reviews depend on them. Add new ones instead.
-- **Decisions live in docs/decisions.md.** Don't reverse one in code. Raise
-  it in an issue or the PR. Record new product decisions there with the date
-  and who decided. Price changes need three of the four partners.
+- **Decisions live in `../whatsanalyze-internal/decisions/decisions.md`.**
+  Don't reverse one in code; raise it with the others. Record new product
+  decisions there with the date and who decided. Price changes need three of
+  the four partners.
 - **Anyone can decide, if the PR carries the case.** There are no code
   owners: each of the four may change any part and merge it, once the PR
   states the reasoning, the expected effect and what it removes.
@@ -38,7 +41,7 @@ decisions themselves are in docs/decisions.md.
 - **This repo is public.** Commits, code comments, PRs and issues are open
   to anyone. Keep revenue, purchase, conversion and checkout figures, user
   feedback, legal or compliance assessments and partners' personal or tax
-  details out of them. Put those in the team's private notes, and describe
+  details out of them. Put those in `../whatsanalyze-internal`, and describe
   the expected effect in the PR in words.
 - **Secrets stay out of the repo.** They live in GitHub secrets, Firebase
   secrets and Bitwarden, never in `.mcp.json`, `.env` files or docs.

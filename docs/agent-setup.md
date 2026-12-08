@@ -63,8 +63,8 @@ Google has no official Search Console server. Either use the review scripts
 or a community server such as
 [AminForou/mcp-gsc](https://github.com/AminForou/mcp-gsc), after reading its
 code. The release-review scripts (`google_data.py`, `analyze.py` and friends)
-are on Adrian's machine only. They should move to `scripts/analytics/` (code
-only, no exported data) so every agent pulls the same numbers the same way.
+live in the private repo `SpiritFour/whatsanalyze-internal` under
+`metrics/scripts/`, with how to run them in its `metrics/README.md`.
 
 ### Sentry
 
@@ -107,12 +107,13 @@ pricing texts, the PDF dialog or the AI analyzer:
 1. Pull the last 28 days for that page: sessions by landing page, uploads,
    AI runs started and finished, `begin_checkout` by `source_page`,
    purchases, and search clicks for the page.
-2. Write the hypothesis in the team's private notes: what should move, by
+2. Write the hypothesis in a findings file in `../whatsanalyze-internal`
+   (`metrics/findings/`): what should move, by
    how much, and when you will check. Two weeks after release is the usual.
    The repo is public, so the PR says in words what you expect, without the
    figures.
-3. On that date, check, add the result to the private notes, and record any
-   decision that follows in docs/decisions.md.
+3. On that date, check, add the result to that findings file, and record any
+   decision that follows in its `decisions/decisions.md`.
 
 Known limits of the numbers:
 

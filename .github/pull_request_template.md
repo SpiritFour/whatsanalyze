@@ -13,10 +13,10 @@
 <!-- Only for /, /subscribe, the paywall, pricing texts, the PDF dialog and
      the AI analyzer: in words, what you expect to move and when to check.
      This repo is public: keep the figures themselves (revenue, purchases,
-     conversion, checkouts) in the team's private notes, not here. -->
+     conversion, checkouts) in whatsanalyze-internal, not here. -->
 
 ## Checked
 
 - [ ] Phone-size screen, and iOS Safari for print, download, share or import
 - [ ] Preview link clicked through
-- [ ] Goes against nothing in docs/decisions.md, or the PR says so
+- [ ] Goes against no decision in whatsanalyze-internal, or the PR says so
