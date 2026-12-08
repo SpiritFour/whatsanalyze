@@ -1,4 +1,4 @@
-import { ref } from "vue";
+import { ref, toRaw, type Ref } from "vue";
 import { getAttachmentBytes } from "~/utils/attachments";
 import type { AttachmentSource } from "~/utils/attachments";
 import { messageAttachments } from "~/utils/messageAttachments";
@@ -10,26 +10,94 @@ import {
   remainingSeconds,
   resample,
 } from "~/utils/transcribe/language";
+import {
+  DEFAULT_VOICE_MODEL,
+  detectVoiceDevice,
+  voiceModelOrDefault,
+  voicePlan,
+  type VoiceDevice,
+  type VoiceModel,
+  type VoicePlan,
+} from "~/utils/transcribe/models";
 
 /**
  * Voice messages written out, for the chat PDF (Pro).
  *
- * The model is Whisper base (OpenAI's, MIT), quantised to 8 bit and run on
- * the CPU through transformers.js in a worker (voice.worker.ts): a 77 MB
- * download once, then cached by the browser. It speaks English, Spanish,
- * German and ~95 other languages, and is the smallest Whisper that writes
- * Spanish and German well enough to read; Whisper small was about twice as
- * slow for a modest gain, tiny noticeably worse. No GPU needed, so it runs
- * wherever the PDF does. A voice message of a minute takes a few seconds on
- * a laptop, more on a phone; a chat with hundreds of them takes minutes,
+ * The model is Whisper base (OpenAI's, MIT) through transformers.js in a
+ * worker (voice.worker.ts): 77 MB once (73 MB where a GPU runs part of it),
+ * then cached by the browser.
+ * It speaks English, Spanish, German and ~95 other languages, and is the
+ * smallest Whisper that writes Spanish and German well enough to read; tiny
+ * was noticeably worse. Whisper small, three times the download and slower,
+ * makes about half the mistakes: it is the opt-in "more accurate" choice,
+ * suggested for French, where base is weakest. models.js has both, and how
+ * each runs: the encoder on the GPU through WebGPU where there is one (about
+ * three times as fast), else everything on the CPU, so it runs wherever the
+ * PDF does. A chat with hundreds of voice messages still takes minutes,
  * which is why it says how far it is and about how long is left.
  *
  * Nothing is uploaded: the audio is decoded on the page and transcribed in
- * the worker. The transcripts are kept for the tab (sessionStorage, by chat),
- * so the preview, a second download and the trip through checkout reuse them.
+ * the worker. The transcripts are kept for the tab (sessionStorage, by
+ * model, then chat), so the preview, a second download and the trip through
+ * checkout reuse them.
  */
 
-export const TRANSCRIPTION_DOWNLOAD_MB = 77;
+/** Whisper base on the CPU: what the landing pages promise. */
+export const TRANSCRIPTION_DOWNLOAD_MB = voicePlan("base", "wasm").megabytes;
+
+// ----- which model, on which device -----------------------------------------
+
+const CHOICE_KEY = "whatsanalyze_voice_model_choice";
+
+// Made on first use, not at import: the page is prerendered without storage.
+// Making it is no change a computed reading it would have to react to.
+let chosen: Ref<VoiceModel> | null = null;
+
+function chosenModel(): Ref<VoiceModel> {
+  if (!chosen) {
+    let kept: string | null = null;
+    try {
+      if (typeof window !== "undefined")
+        kept = localStorage.getItem(CHOICE_KEY);
+    } catch {
+      // without storage, the default
+    }
+    chosen = ref(voiceModelOrDefault(kept ?? DEFAULT_VOICE_MODEL));
+  }
+  return chosen;
+}
+
+/** The model chosen in this browser (kept): base until "more accurate". */
+export function voiceModel(): VoiceModel {
+  return chosenModel().value;
+}
+
+export function chooseVoiceModel(model: string) {
+  const choice = voiceModelOrDefault(model);
+  chosenModel().value = choice;
+  try {
+    localStorage.setItem(CHOICE_KEY, choice);
+  } catch {
+    // chosen for this page only
+  }
+}
+
+let device: Promise<VoiceDevice> | null = null;
+/** WebGPU failed on this page once: the CPU from then on. */
+let gpuFailed = false;
+
+/**
+ * How a model will run here: on the GPU where WebGPU has an adapter, else
+ * on the CPU. Asked once a page. If the GPU fails after all, the run goes
+ * on on the CPU (transcribeVoiceNotes), and so does every run after it.
+ */
+export async function voicePlanHere(
+  model: VoiceModel = voiceModel(),
+): Promise<VoicePlan> {
+  device ??= detectVoiceDevice();
+  const here = await device;
+  return voicePlan(model, gpuFailed ? "wasm" : here);
+}
 
 export type TranscriptionProgress =
   | { phase: "download"; percent: number }
@@ -89,13 +157,22 @@ export function voiceNotesIn(
 
 // ----- the transcripts, kept for the tab ------------------------------------
 
-const SESSION_KEY = "whatsanalyze_voice_transcripts";
+/**
+ * One store per model, so a transcript by one is never taken for the
+ * other's. Base keeps the key it had before there was a choice.
+ */
+const SESSION_KEYS: Record<VoiceModel, string> = {
+  base: "whatsanalyze_voice_transcripts",
+  small: "whatsanalyze_voice_transcripts_whisper-small-q8",
+};
 
 type Store = Record<string, Record<string, string>>;
 
-function readStore(): Store {
+function readStore(model: VoiceModel): Store {
   try {
-    const value = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}");
+    const value = JSON.parse(
+      sessionStorage.getItem(SESSION_KEYS[model]) || "{}",
+    );
     return value && typeof value === "object" && !Array.isArray(value)
       ? value
       : {};
@@ -104,19 +181,27 @@ function readStore(): Store {
   }
 }
 
-/** Transcripts by chat fingerprint, then by voice file name. Reactive. */
-const store = ref<Store | null>(null);
+/** By model, made on first use: transcripts by chat, then voice file name. */
+const stores = new Map<VoiceModel, Ref<Store>>();
 
-function loaded(): Store {
-  if (store.value === null) {
-    store.value = typeof window === "undefined" ? {} : readStore();
+function storeOf(model: VoiceModel): Ref<Store> {
+  let store = stores.get(model);
+  if (!store) {
+    store = ref(typeof window === "undefined" ? {} : readStore(model));
+    stores.set(model, store);
   }
-  return store.value;
+  return store;
 }
 
-/** The transcripts of this chat, by voice file name. */
-export function transcriptsFor(fingerprint: string): Record<string, string> {
-  const transcripts = loaded();
+/**
+ * The transcripts of this chat, by voice file name: those of the chosen
+ * model, unless another is named.
+ */
+export function transcriptsFor(
+  fingerprint: string,
+  model: VoiceModel = voiceModel(),
+): Record<string, string> {
+  const transcripts = storeOf(model).value;
   return Object.hasOwn(transcripts, fingerprint)
     ? (transcripts[fingerprint] ?? {})
     : {};
@@ -133,14 +218,21 @@ export function getVoiceTranscript(
   return typeof text === "string" ? text.trim() || undefined : undefined;
 }
 
-function saveTranscript(fingerprint: string, fileName: string, text: string) {
-  const all = loaded();
-  store.value = {
+function saveTranscript(
+  model: VoiceModel,
+  fingerprint: string,
+  fileName: string,
+  text: string,
+) {
+  const store = storeOf(model);
+  const all = store.value;
+  const next = {
     ...all,
     [fingerprint]: { ...(all[fingerprint] ?? {}), [fileName]: text },
   };
+  store.value = next;
   try {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(store.value));
+    sessionStorage.setItem(SESSION_KEYS[model], JSON.stringify(next));
   } catch {
     // Full or private mode: they last as long as the page.
   }
@@ -191,21 +283,33 @@ export function clearVoiceIntent() {
 
 // ----- the model's download -------------------------------------------------
 
+/**
+ * The files downloaded into this browser, by their version (a plan's
+ * `files`), separated by spaces. Before there was a choice it held only
+ * "whisper-base-q8", which still means base on the CPU.
+ */
 const DOWNLOADED_KEY = "whatsanalyze_voice_model";
-const MODEL_VERSION = "whisper-base-q8";
 
-/** Has the model been downloaded into this browser before? */
-export function isTranscriptionModelDownloaded(): boolean {
+function downloadedFiles(): string[] {
   try {
-    return localStorage.getItem(DOWNLOADED_KEY) === MODEL_VERSION;
+    return (localStorage.getItem(DOWNLOADED_KEY) || "").split(" ");
   } catch {
-    return false;
+    return [];
   }
 }
 
-function markDownloaded() {
+/** Have these files (a plan's `files`) been downloaded here before? */
+export function isTranscriptionModelDownloaded(
+  files: string = voicePlan(DEFAULT_VOICE_MODEL, "wasm").files,
+): boolean {
+  return downloadedFiles().includes(files);
+}
+
+function markDownloaded(files: string) {
+  if (isTranscriptionModelDownloaded(files)) return;
   try {
-    localStorage.setItem(DOWNLOADED_KEY, MODEL_VERSION);
+    const kept = downloadedFiles().filter(Boolean);
+    localStorage.setItem(DOWNLOADED_KEY, [...kept, files].join(" "));
   } catch {
     // only means the next visit mentions the download again
   }
@@ -316,9 +420,11 @@ export const isStopped = (error: unknown) =>
   (error as Error)?.message === "stopped";
 
 /**
- * Transcribes the voice messages that have no transcript yet, one at a
- * time, saving each as it comes. `language` is a Whisper code ("de") or
- * null to let the model tell per message. Rejects with "stopped" when
+ * Transcribes the voice messages that have no transcript yet by the plan's
+ * model, one at a time, saving each as it comes. `language` is a Whisper
+ * code ("de") or null to let the model tell per message. If the GPU fails,
+ * to start or on a message, the rest (that message included) is done on
+ * the CPU, and `onPlan` hears of it. Rejects with "stopped" when
  * stopTranscribing() is called; a message that cannot be decoded or
  * transcribed is counted as failed and skipped.
  */
@@ -327,15 +433,21 @@ export async function transcribeVoiceNotes({
   attachments,
   fingerprint,
   language = null,
+  plan,
   onProgress,
+  onPlan,
 }: {
   notes: VoiceNote[];
   attachments: AttachmentSource[];
   fingerprint: string;
   language?: string | null;
+  plan?: VoicePlan;
   onProgress?: (_progress: TranscriptionProgress) => void;
+  onPlan?: (_plan: VoicePlan) => void;
 }): Promise<TranscriptionResult> {
-  const done = transcriptsFor(fingerprint);
+  plan ??= await voicePlanHere();
+  const model = plan.model;
+  const done = transcriptsFor(fingerprint, model);
   const todo = notes.filter((note) => !getVoiceTranscript(done, note.fileName));
   const result: TranscriptionResult = { transcribed: 0, failed: 0 };
   if (!todo.length) return result;
@@ -346,11 +458,42 @@ export async function transcribeVoiceNotes({
   const race = <T>(promise: Promise<T>) => Promise.race([promise, stopped]);
 
   try {
+    let running = plan;
+    let loaded = false;
+    /** The model into the worker: its files are here then. */
+    const load = async () => {
+      onDownload = (percent) => onProgress?.({ phase: "download", percent });
+      // toRaw: a plan out of a component's data is a proxy, which a worker
+      // cannot be sent.
+      await race(ask("load", { type: "load", plan: toRaw(running) }));
+      onDownload = null;
+      markDownloaded(running.files);
+      loaded = true;
+    };
+    /**
+     * After a failure, a new worker: transformers.js makes every session
+     * and run in a worker wait on the one before, so once one has failed,
+     * each after it fails too. On the CPU if it was the GPU that failed;
+     * true then, as worth trying the same again.
+     */
+    const restart = (error: unknown) => {
+      closeWorker(new VoiceWorkerFailure("restarted"));
+      loaded = false;
+      if (running.device === "wasm") return false;
+      console.warn("WebGPU failed, going on on the CPU", error);
+      gpuFailed = true;
+      running = voicePlan(running.model, "wasm");
+      onPlan?.(running);
+      return true;
+    };
+
     onProgress?.({ phase: "download", percent: 0 });
-    onDownload = (percent) => onProgress?.({ phase: "download", percent });
-    await race(ask("load", { type: "load" }));
-    onDownload = null;
-    markDownloaded();
+    try {
+      await load();
+    } catch (error) {
+      if (isStopped(error) || !restart(error)) throw error;
+      await load();
+    }
     onProgress?.({ phase: "download", percent: 100 });
 
     // How long each is, for a percentage and a time left that go by the
@@ -388,17 +531,31 @@ export async function transcribeVoiceNotes({
         const bytes = await race(bytesOf(note));
         if (!bytes?.length) throw new Error("missing");
         const audio = await race(decodeVoice(bytes));
-        const id = nextId++;
-        const { text } = await race(
-          ask<{ text: string }>(
-            id,
-            { type: "transcribe", id, audio, language },
-            [audio.buffer],
-          ),
-        );
+        let text: string | undefined;
+        for (let attempt = 0; text === undefined; attempt++) {
+          if (!loaded) {
+            await load();
+            report(index);
+          }
+          const id = nextId++;
+          // A copy goes, so the audio is still here for a second try.
+          const samples = audio.slice();
+          try {
+            ({ text } = await race(
+              ask<{ text: string }>(
+                id,
+                { type: "transcribe", id, audio: samples, language },
+                [samples.buffer],
+              ),
+            ));
+          } catch (error) {
+            if (isStopped(error)) throw error;
+            if (!restart(error) || attempt > 0) throw error;
+          }
+        }
         const transcript = text.trim();
         if (transcript) {
-          saveTranscript(fingerprint, note.fileName, transcript);
+          saveTranscript(model, fingerprint, note.fileName, transcript);
           result.transcribed++;
         } else {
           result.failed++;

@@ -5,6 +5,14 @@ description: "Passo a passo no iPhone, Android, WhatsApp Web, Windows e Mac, par
 
 O WhatsApp pode salvar qualquer conversa, individual ou em grupo, como um arquivo: uma cópia em texto de todas as mensagens com data, hora e remetente e, se você quiser, também as fotos e outras mídias. Veja como fazer em cada aparelho e o que dá para fazer com o arquivo depois.
 
+## [O que faz "Exportar conversa"?]{#what-is-export-chat}
+
+**Exportar conversa** salva uma cópia de uma conversa como arquivo: um arquivo de texto com todas as mensagens, com data, hora e remetente e, se você quiser, também as fotos e outras mídias. A conversa continua no WhatsApp do jeito que estava: exportar não apaga nada. Serve para guardar uma cópia, mandar a conversa para você mesmo ou para outra pessoa, imprimir em PDF ou ver as estatísticas.
+
+## [A outra pessoa fica sabendo se eu exportar uma conversa?]{#does-the-other-person-know}
+
+Não. O WhatsApp não avisa ninguém quando você exporta uma conversa, e nada aparece na conversa: o arquivo é criado no seu próprio aparelho. O que a outra pessoa pode fazer é impedir exportações com antecedência. Se alguém ativou a **Conversa restrita** (antes, Privacidade avançada da conversa), ninguém nela pode exportá-la. Numa conversa individual, qualquer um dos dois pode ativar; num grupo, os admins. [Ajuda do WhatsApp sobre conversas restritas](https://faq.whatsapp.com/715385484388016)
+
 ## [No iPhone]{#iphone}
 
 1. Abra a conversa ou o grupo que você quer exportar.
@@ -31,9 +39,15 @@ O WhatsApp Web e o app para Windows também exportam conversas:
 3. Escolha **Todas as mensagens**, ou **Intervalo de datas personalizado** para exportar só uma parte da conversa.
 4. Clique em **Exportar**.
 
-Você recebe um arquivo ZIP só com o texto: o WhatsApp Web e o Windows deixam de fora as fotos e outras mídias, além das mensagens de visualização única e das mensagens temporárias. Se **Exportar conversa** não aparecer no menu, atualize o WhatsApp ou recarregue o WhatsApp Web, ou exporte a conversa pelo celular.
+Você recebe um arquivo ZIP só com o texto: o WhatsApp Web e o Windows deixam de fora as fotos e outras mídias, além das mensagens de visualização única e das mensagens temporárias.
 
 O app para Mac funciona como o iPhone: clique no nome do contato ou do grupo, depois em **Exportar conversa**, e escolha se quer incluir as mídias.
+
+### ["Exportar conversa" não aparece no WhatsApp Web?]{#export-chat-not-available}
+
+- **Recarregue ou atualize.** Recarregue o WhatsApp Web ou atualize o app para Windows.
+- **A Conversa restrita está ativada.** Se alguém ativou a **Conversa restrita** (ou a antiga Privacidade avançada da conversa), ninguém pode exportá-la. Com a Conversa restrita, o WhatsApp Web e os apps para computador nem conseguem abri-la.
+- **Use o celular.** Exporte a conversa pelo iPhone ou Android, onde dá para incluir as mídias também.
 
 ## Com ou sem mídia?
 
@@ -66,6 +80,6 @@ Para ouvir ou transcrever mensagens de voz, exporte com mídia e mantenha o ZIP 
 
 ## Se algo não funcionar
 
-- **Não aparece "Exportar conversa"**: atualize o WhatsApp. No iPhone, a opção fica no fim dos dados do contato ou do grupo; no Android, em ⋮ › **Mais**.
+- **Não aparece "Exportar conversa"**: atualize o WhatsApp. No iPhone, a opção fica no fim dos dados do contato ou do grupo; no Android, em ⋮ › **Mais**. Se continuar sem aparecer, a conversa pode estar com a **Conversa restrita** ativada: aí ninguém consegue exportá-la.
 - **Você tem um arquivo que termina em .crypt14 ou .crypt15**: é o backup criptografado do WhatsApp, que nenhum outro app consegue ler. Exporte a conversa como mostrado acima.
 - **O WhatsAnalyze não encontra mensagens**: abra o ZIP ou o .txt do jeito que o WhatsApp criou, não um print, um PDF ou um backup.
