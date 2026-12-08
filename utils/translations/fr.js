@@ -494,6 +494,16 @@ export default {
   pdfMediaIncluded: "{found} fichiers multimédias sur {total} inclus",
   pdfMediaMissing:
     "Absents de votre export : {missing} des fichiers auxquels la discussion fait référence. Le PDF peut les lister, mais pas les montrer. Pour les inclure, exportez à nouveau la discussion dans WhatsApp avec « Inclure les médias ».",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "Le PDF ne sait pas encore imprimer la langue de cette discussion",
+    languages: "Pas encore dans la police du PDF : {languages}",
+    body: "L'aperçu utilise les polices de votre appareil, c'est pourquoi il s'affiche correctement. Le PDF utilise sa propre police, qui n'a pas encore les lettres de cette langue : vos messages y seraient vides. C'est pourquoi nous ne proposons pas le PDF pour cette discussion pour le moment.",
+    imageHint:
+      "Enregistrer vos résultats en image fonctionne : utilisez « {button} » plus haut.",
+    toolNote:
+      "L'aperçu ci-dessous s'affiche bien, mais le PDF imprimerait vos messages vides. Le téléchargement n'est donc pas encore proposé pour cette discussion.",
+  },
   pdfStyleCourtHint:
     "Transcription sobre en noir et blanc avec empreinte d'intégrité, index des pièces et bloc de signature : pour les tribunaux et les administrations.",
   pdfStyleCourtFeature1:

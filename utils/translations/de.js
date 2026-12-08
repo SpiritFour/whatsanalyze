@@ -874,6 +874,16 @@ export default {
   pdfMediaIncluded: "{found} von {total} Mediendateien enthalten",
   pdfMediaMissing:
     "In deinem Export fehlen {missing} der Dateien, auf die der Chat verweist. Das PDF kann sie nur auflisten, nicht zeigen. Um sie aufzunehmen, exportiere den Chat in WhatsApp erneut mit „Medien einbeziehen“.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "Das PDF kann die Sprache dieses Chats noch nicht drucken",
+    languages: "Noch nicht in der PDF-Schrift: {languages}",
+    body: "Die Vorschau nutzt die Schriften deines Geräts und sieht deshalb richtig aus. Das PDF nutzt eine eigene Schrift, die für diese Sprache noch keine Buchstaben hat. Deine Nachrichten wären darin leer. Deshalb bieten wir das PDF für diesen Chat vorerst nicht an.",
+    imageHint:
+      "Deine Ergebnisse als Bild zu speichern funktioniert: nutze dafür „{button}“ weiter oben.",
+    toolNote:
+      "Die Vorschau unten sieht richtig aus, aber im PDF wären deine Nachrichten leer. Deshalb gibt es den Download für diesen Chat noch nicht.",
+  },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
   pdfStyleCourtFeature1:

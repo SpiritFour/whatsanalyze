@@ -719,6 +719,24 @@ export const analyticsChat = {
     });
   },
 
+  /**
+   * The PDF dialog said the PDF can't print this chat's letters yet, and
+   * offered no PDF for it (utils/pdf/scriptGap.js). `where`: the analyzer,
+   * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
+   * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
+   */
+  pdfScriptUnsupported(
+    where: "analyzer" | "pdf_tool" | "court",
+    scripts: string[],
+    messenger?: string,
+  ) {
+    trackEvent("pdf_script_unsupported", {
+      where,
+      pdf_scripts: scripts.join(",") || "unknown",
+      messenger,
+    });
+  },
+
   /** The PDF was built and handed to the browser to save. */
   pdfGenerated(
     fileType: "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat",

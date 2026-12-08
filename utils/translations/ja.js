@@ -857,6 +857,16 @@ export default {
   pdfMediaIncluded: "{total} 件中 {found} 件のメディアファイルを含みました",
   pdfMediaMissing:
     "エクスポートに含まれていないもの：このチャットが参照している {missing} 件のファイル。PDFには一覧を載せられますが、表示はできません。含めるには、WhatsAppで「メディアを含める」を選んで、チャットをもう一度エクスポートしてください。",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "このチャットの言語は、まだPDFで印刷できません",
+    languages: "PDFのフォントにまだない文字：{languages}",
+    body: "プレビューは端末のフォントで表示されるため、正しく見えます。PDFは独自のフォントを使っていて、この言語の文字にまだ対応していないので、メッセージが空白になってしまいます。そのため、このチャットのPDFは現在ご提供していません。",
+    imageHint:
+      "結果を画像として保存する機能は使えます。上の「{button}」からどうぞ。",
+    toolNote:
+      "下のプレビューは正しく表示されますが、PDFではメッセージが空白になってしまうため、このチャットのダウンロードはまだご提供していません。",
+  },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
   pdfStyleCourtFeature1:

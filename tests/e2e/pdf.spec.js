@@ -11,6 +11,7 @@ const {
   activeSubscription,
   analyzeChat,
   expect,
+  gaEvents,
   otherChatFile,
   stubCallable,
   test,
@@ -319,6 +320,126 @@ test.describe("the analyzer's PDF", () => {
     await expect(
       page.locator(".chat-preview .cv-bubble").first(),
     ).toBeVisible();
+  });
+});
+
+/**
+ * A chat in a script the PDF's font has no letters for. The preview uses the
+ * device's fonts and looks right; the PDF would print the messages blank, so
+ * it is not sold for such a chat (utils/pdf/scriptGap.js).
+ */
+test.describe("a chat in a language the PDF can't print yet", () => {
+  const FIXTURES = path.resolve(__dirname, "../fixtures/importers");
+  const japaneseLine = path.join(
+    FIXTURES,
+    "line/ios-ja-couple/export/[LINE] 春香とのトーク.txt",
+  );
+
+  /** Every way the dialog sells a PDF, none of which may show. */
+  const expectNothingForSale = async (page) => {
+    await expect(
+      page.getByRole("button", { name: /Download full chat PDF/i }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Buy Now/i })).toHaveCount(0);
+    await expect(page.locator("[data-pdf-subscribe]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-sample]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-print]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-download]")).toHaveCount(0);
+  };
+
+  const scriptEvents = async (page) =>
+    (await gaEvents(page))
+      .filter((event) => event.name === "pdf_script_unsupported")
+      .map((event) => event.params);
+
+  test("says so in the analyzer and sells no PDF, keeping the image @mobile @ios", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page, japaneseLine);
+
+    const notice = page.locator("[data-pdf-script-guard]");
+    await notice.scrollIntoViewIfNeeded();
+    await expect(notice).toContainText(
+      "The PDF can't print this chat's language yet",
+    );
+    await expect(notice).toContainText("Japanese");
+    await expectNothingForSale(page);
+
+    // The results as an image don't go through the PDF's font: still there
+    // (each chart has a small button of the same name, too).
+    await expect(
+      page.getByRole("button", { name: "Download Results" }).first(),
+    ).toBeVisible();
+
+    // Counted once, with where and what.
+    expect(await scriptEvents(page)).toEqual([
+      expect.objectContaining({
+        where: "analyzer",
+        pdf_scripts: "ja",
+        messenger: "line",
+      }),
+    ]);
+  });
+
+  test("says so in the PDF tool, whose preview still works", async ({
+    page,
+  }) => {
+    await page.goto("/tools/whatsapp-to-pdf");
+    await page
+      .locator("#dropzone-slot input[type=file]")
+      .setInputFiles(japaneseLine);
+    await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+
+    await expect(page.locator("[data-pdf-script-note]")).toContainText(
+      "The PDF can't print this chat's language yet",
+    );
+    await expect(
+      page.locator(".chat-preview .cv-bubble").first(),
+    ).toBeVisible();
+    await expect(page.locator("[data-pdf-script-guard]")).toBeVisible();
+    await expectNothingForSale(page);
+    await expect(page.locator("[data-pro-download-note]")).toHaveCount(0);
+
+    expect(await scriptEvents(page)).toEqual([
+      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "ja" }),
+    ]);
+  });
+
+  test("leaves an English chat's PDF on sale as before", async ({ page }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+
+    await expect(page.locator("[data-pdf-script-guard]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-sample]")).toBeVisible();
+    await page
+      .getByRole("button", { name: /Download full chat PDF/i })
+      .first()
+      .click();
+    await expect(page.getByRole("button", { name: /Buy Now/i })).toBeVisible();
+    await expect(page.locator("[data-pdf-subscribe]")).toBeVisible();
+    expect(await scriptEvents(page)).toEqual([]);
+  });
+
+  test("leaves a German chat's PDF on sale in the tool", async ({ page }) => {
+    await page.goto("/tools/whatsapp-to-pdf");
+    await page.locator("#dropzone-slot input[type=file]").setInputFiles({
+      name: "german.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        [
+          "1/2/21, 09:00 - Anna: Grüß dich! Wie geht's?",
+          "1/2/21, 09:01 - Jörg: Gut, danke. Schöne Grüße aus München 😊",
+          "1/2/21, 09:02 - Anna: Bis später, Straße frei?",
+        ].join("\n"),
+        "utf-8",
+      ),
+    });
+    await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+    await expect(page.locator("[data-pdf-script-note]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-script-guard]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-sample]")).toBeVisible();
+    await expect(page.locator("[data-pdf-print]")).toBeVisible();
   });
 });
 

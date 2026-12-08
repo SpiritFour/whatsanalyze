@@ -848,6 +848,16 @@ export default {
   pdfMediaIncluded: "미디어 파일 {total}개 중 {found}개가 포함되었어요",
   pdfMediaMissing:
     "내보내기에서 빠진 항목: 이 채팅이 참조하는 파일 중 {missing}개. PDF에는 목록을 표시할 수 있지만 파일은 보여 줄 수 없어요. 포함하려면 WhatsApp에서 “미디어 포함”을 선택해 채팅을 다시 내보내 주세요.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "이 채팅의 언어는 아직 PDF로 인쇄할 수 없어요",
+    languages: "아직 PDF 글꼴에 없는 문자: {languages}",
+    body: "미리보기는 기기의 글꼴을 사용해서 제대로 보여요. PDF는 자체 글꼴을 쓰는데, 이 글꼴에는 아직 이 언어의 문자가 없어서 메시지가 빈칸으로 나와요. 그래서 이 채팅의 PDF는 당분간 제공하지 않아요.",
+    imageHint:
+      "결과를 이미지로 저장하는 기능은 잘 작동해요. 위의 “{button}” 버튼을 사용해 주세요.",
+    toolNote:
+      "아래 미리보기는 제대로 보이지만, PDF에서는 메시지가 빈칸으로 나와요. 그래서 이 채팅은 아직 다운로드를 제공하지 않아요.",
+  },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
   pdfStyleCourtFeature1:
