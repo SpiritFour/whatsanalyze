@@ -11,8 +11,9 @@
 ## Numbers
 
 <!-- Only for /, /subscribe, the paywall, pricing texts, the PDF dialog and
-     the AI analyzer: today's numbers for the page, what you expect to move,
-     and when to check. docs/agent-setup.md says how to pull them. -->
+     the AI analyzer: in words, what you expect to move and when to check.
+     This repo is public: keep the figures themselves (revenue, purchases,
+     conversion, checkouts) in the team's private notes, not here. -->
 
 ## Checked
 

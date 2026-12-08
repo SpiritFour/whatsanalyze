@@ -19,8 +19,7 @@ partners (GbR agreement, 2026-12-07).
 
 | Date | Decision | Who |
 | --- | --- | --- |
-| 2026-12-07 | The GbR starts as a Kleinunternehmer (§19 UStG): invoices carry no VAT until revenue passes the threshold. Set up Stripe invoices accordingly; App Store sales are invoiced by Apple. | Adrian, all four |
-| 2026-12-04 | The AI features lead the nudging: they drive the subscription and retention. The PDF is a one-time cross-sell and its prompt is not moved to the top of the results. (Moritz sees the PDF as more important; revisit with the numbers.) | Adrian |
+| 2026-12-04 | The AI features lead the nudging: they drive the subscription and retention. The PDF is a one-time cross-sell and its prompt is not moved to the top of the results. Revisit with the numbers. | Adrian |
 | 2026-12-03 | Wrapped stays free in December, without a per-day limit. Check mid-December whether Wrapped visitors go on to use the AI and subscribe; Sebastian wants a daily limit if not. | Adrian, open for Sebastian |
 | 2026-11-03 | Prices: Pro €9.99/month with a €4.99 first month, full PDF €7.99 once. Every price lives in `utils/pricing.ts`. | Adrian |
 | 2026-11 | Free cloud AI preview: 400 a day in production. Free coach replies: 3 per IP and 600 a day. | Adrian |

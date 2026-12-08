@@ -107,16 +107,18 @@ pricing texts, the PDF dialog or the AI analyzer:
 1. Pull the last 28 days for that page: sessions by landing page, uploads,
    AI runs started and finished, `begin_checkout` by `source_page`,
    purchases, and search clicks for the page.
-2. Write the hypothesis in the issue or PR: what should move, by how much,
-   and when you will check. Two weeks after release is the usual.
-3. On that date, check and add the result to the PR or to
-   docs/decisions.md.
+2. Write the hypothesis in the team's private notes: what should move, by
+   how much, and when you will check. Two weeks after release is the usual.
+   The repo is public, so the PR says in words what you expect, without the
+   figures.
+3. On that date, check, add the result to the private notes, and record any
+   decision that follows in docs/decisions.md.
 
 Known limits of the numbers:
 
 - Purchases are sent from the server and carry no landing page, so
   attribution stops at `begin_checkout`.
-- Counts are small (one to three new subscriptions a day), so a single week
-  rarely proves anything, and releases often overlap.
-- Uploads don't record which messenger the chat came from yet, so the
-  Signal, Telegram, Messenger and Instagram imports can't be measured.
+- Counts are small, so a single week rarely proves anything, and releases
+  often overlap.
+- Uploads record which messenger the chat came from only since 2026-12-08
+  (`messenger` on `file_parsed_success`, `chat_analyzed`, `tool_analyzed`).

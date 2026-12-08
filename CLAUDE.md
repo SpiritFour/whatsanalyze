@@ -18,9 +18,9 @@ decisions themselves are in docs/decisions.md.
   in the PR. When you touch a feature that has no test, add one.
 - **Numbers before changing the money pages.** `/`, `/subscribe`, the
   paywall and pricing texts, the PDF dialog and the AI analyzer earn the
-  revenue: `/` alone brings about three quarters of search clicks and almost
-  half of all checkouts. Before changing their order, wording, nudging or
-  prices, pull the current numbers (docs/agent-setup.md) and write in the PR
+  revenue, and `/` brings most of the search traffic. Before changing their
+  order, wording, nudging or prices, pull the current numbers
+  (docs/agent-setup.md) into the team's private notes, and write in the PR
   what you expect to move and why.
 - **Don't remove or rename GA4 events or their parameters.** Reports and the
   release reviews depend on them. Add new ones instead.
@@ -29,13 +29,17 @@ decisions themselves are in docs/decisions.md.
   and who decided. Price changes need three of the four partners.
 - **Anyone can decide, if the PR carries the case.** There are no code
   owners: each of the four may change any part and merge it, once the PR
-  states the reasoning, the numbers where they matter, and what it removes.
+  states the reasoning, the expected effect and what it removes.
 - **Production data is read-only for agents.** GA4, Search Console, Sentry,
   Stripe live mode and the production Firebase project are for reading.
   Writes go to Stripe test mode and the dev Firebase project. No refunds,
   cancellations or price changes by an agent. Never paste customer emails,
-  chat text or payment details into issues, PRs or chats; aggregate numbers
-  only.
+  chat text or payment details into issues, PRs or chats.
+- **This repo is public.** Commits, code comments, PRs and issues are open
+  to anyone. Keep revenue, purchase, conversion and checkout figures, user
+  feedback, legal or compliance assessments and partners' personal or tax
+  details out of them. Put those in the team's private notes, and describe
+  the expected effect in the PR in words.
 - **Secrets stay out of the repo.** They live in GitHub secrets, Firebase
   secrets and Bitwarden, never in `.mcp.json`, `.env` files or docs.
 
