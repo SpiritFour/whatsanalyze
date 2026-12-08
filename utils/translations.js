@@ -1511,7 +1511,7 @@ export const messages = {
       coachClose: "Close",
       coachNudgeTitle: "That was today's last free question",
       coachNudgeText:
-        "Keep asking with Pro: up to 10 questions or readings a day, each one reading more of your chat.",
+        "Keep asking with Pro: more questions and readings every day, each one reading more of your chat.",
       coachNudgeButton: "Keep asking with Pro",
       suggest_none_1: "What do we talk about most?",
       suggest_none_2: "What was our funniest moment?",
@@ -3954,7 +3954,7 @@ export const messages = {
       coachClose: "Schließen",
       coachNudgeTitle: "Das war heute deine letzte kostenlose Frage",
       coachNudgeText:
-        "Frag mit Pro weiter: bis zu 10 Fragen oder Auswertungen pro Tag, und jede liest mehr von deinem Chat.",
+        "Frag mit Pro weiter: mehr Fragen und Auswertungen jeden Tag, und jede liest mehr von deinem Chat.",
       coachNudgeButton: "Mit Pro weiterfragen",
       suggest_none_1: "Worüber reden wir am meisten?",
       suggest_none_2: "Was war unser lustigster Moment?",
@@ -6381,7 +6381,7 @@ export const messages = {
       coachClose: "Cerrar",
       coachNudgeTitle: "Esa fue tu última pregunta gratis de hoy",
       coachNudgeText:
-        "Sigue preguntando con Pro: hasta 10 preguntas o análisis al día, y cada uno lee más de tu chat.",
+        "Sigue preguntando con Pro: más preguntas y análisis cada día, y cada uno lee más de tu chat.",
       coachNudgeButton: "Seguir preguntando con Pro",
       suggest_none_1: "¿De qué hablamos más?",
       suggest_none_2: "¿Cuál fue nuestro momento más divertido?",
@@ -8545,7 +8545,7 @@ export const messages = {
       coachClose: "Fechar",
       coachNudgeTitle: "Essa foi sua última pergunta grátis de hoje",
       coachNudgeText:
-        "Continue perguntando com o Pro: até 10 perguntas ou análises por dia, cada uma lendo mais da sua conversa.",
+        "Continue perguntando com o Pro: mais perguntas e análises todos os dias, cada uma lendo mais da sua conversa.",
       coachNudgeButton: "Continuar perguntando com o Pro",
       suggest_none_1: "Sobre o que mais conversamos?",
       suggest_none_2: "Qual foi o nosso momento mais engraçado?",
@@ -10982,7 +10982,7 @@ export const messages = {
       coachClose: "Fermer",
       coachNudgeTitle: "C'était ta dernière question gratuite aujourd'hui",
       coachNudgeText:
-        "Continue à poser tes questions avec Pro : jusqu'à 10 questions ou analyses par jour, chacune lisant une plus grande partie de ton chat.",
+        "Continue à poser tes questions avec Pro : plus de questions et d'analyses chaque jour, chacune lisant une plus grande partie de ton chat.",
       coachNudgeButton: "Continuer avec Pro",
       suggest_none_1: "De quoi parlons-nous le plus ?",
       suggest_none_2: "Quel a été notre moment le plus drôle ?",
@@ -13414,7 +13414,7 @@ export const messages = {
       coachClose: "Chiudi",
       coachNudgeTitle: "Era la tua ultima domanda gratuita di oggi",
       coachNudgeText:
-        "Continua a chiedere con Pro: fino a 10 domande o analisi al giorno, ognuna legge una parte più grande della tua chat.",
+        "Continua a chiedere con Pro: più domande e analisi ogni giorno, ognuna legge una parte più grande della tua chat.",
       coachNudgeButton: "Continua a chiedere con Pro",
       suggest_none_1: "Di cosa parliamo di più?",
       suggest_none_2: "Qual è stato il nostro momento più divertente?",
