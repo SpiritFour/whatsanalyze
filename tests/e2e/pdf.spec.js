@@ -487,11 +487,20 @@ test.describe("the WhatsApp to PDF tool", () => {
 
     test("makes the PDF first, then opens it on a second tap @ios", async ({
       page,
+      hasTouch,
     }) => {
       test.setTimeout(180_000);
       await openTool(page);
       const print = page.locator("[data-pdf-print]");
-      await print.click();
+      const pressPrint = () => (hasTouch ? print.tap() : print.click());
+
+      // After import the page follows the preview until the visitor scrolls.
+      // Scroll first so that it does not pull the Print button out of view.
+      await page.keyboard.press("PageDown");
+      await print.evaluate((button) =>
+        button.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await pressPrint();
       // No blank tab while the PDF is made: the tap only prepares it.
       await expect(print).toHaveText("Open PDF to print", { timeout: 60_000 });
 
@@ -511,7 +520,7 @@ test.describe("the WhatsApp to PDF tool", () => {
           };
         }
       });
-      await print.click();
+      await pressPrint();
       await expect
         .poll(() => page.evaluate(() => window.__handedOver))
         .toEqual([
