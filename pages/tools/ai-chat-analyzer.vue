@@ -568,6 +568,7 @@ import {
   type LocalUnavailable,
 } from "~/utils/ai/localModel";
 import { localErrorKey } from "~/utils/ai/localErrors";
+import { rateWindow } from "~/utils/ai/loadProgress";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import {
   analyzeInCloud,
@@ -1006,7 +1007,7 @@ async function onChatLoaded(payload: { analysis: unknown; sample?: boolean }) {
     if (crash?.model === localModel.value.id) {
       localModel.value = smallerModel(localModel.value) ?? localModel.value;
     }
-    modelDownloaded.value = isModelDownloaded(localModel.value);
+    modelDownloaded.value = await isModelDownloaded(localModel.value);
   }
 }
 
@@ -1112,10 +1113,10 @@ const progressText = computed(() => {
   if (p?.phase === "download" && p.retry) return t("toolsAi.progressRetry");
   if (p?.phase === "download") {
     const mb = (n: number) => Math.round(n).toLocaleString(locale.value);
-    const total = localModel.value?.downloadMb ?? 0;
+    const { loaded, total } = downloadBytes(p);
     return t("toolsAi.progressDownload", {
-      done: mb(p.progress * total),
-      total: mb(total),
+      done: mb(loaded / 1e6),
+      total: mb(total / 1e6),
     });
   }
   if (p?.phase === "prepare") return t("toolsAi.progressPrepare");
@@ -1127,6 +1128,29 @@ const progressText = computed(() => {
 });
 
 /**
+ * The download in bytes: ours reports them (utils/ai/modelDownload.js);
+ * WebLLM's own, should ours give up, only a fraction of the model's size.
+ */
+function downloadBytes(p: {
+  progress: number;
+  loaded?: number;
+  total?: number;
+}) {
+  if (p.total) return { loaded: p.loaded ?? 0, total: p.total };
+  const total = (localModel.value?.downloadMb ?? 0) * 1e6;
+  return { loaded: p.progress * total, total };
+}
+/** The download's speed over its last 20 seconds, for the time left. */
+const downloadRate = rateWindow(20);
+function onLocalProgress(p: AiProgress) {
+  if (p.phase === "download") {
+    if (p.retry) downloadRate.reset();
+    else downloadRate.add(performance.now() / 1000, downloadBytes(p).loaded);
+  }
+  progress.value = p;
+}
+
+/**
  * Time left at the rate so far; held back until the rate means something.
  * Only the download's and the reading's: preparing has no rate to go by.
  */
@@ -1134,10 +1158,10 @@ const etaText = computed(() => {
   const p = progress.value;
   if (running.value !== "local" || !p) return "";
   if (p.phase === "download") {
-    if (p.progress < 0.02 || p.elapsed < 3)
-      return t("toolsAi.progressEtaPending");
-    const seconds = (p.elapsed * (1 - p.progress)) / p.progress;
-    return t("toolsAi.progressEta", { time: formatDuration(seconds) });
+    const left = downloadRate.eta(downloadBytes(p).total);
+    return left === null
+      ? t("toolsAi.progressEtaPending")
+      : t("toolsAi.progressEta", { time: formatDuration(left) });
   }
   if (p.phase === "read") {
     if (p.done === 0) return t("toolsAi.progressEtaPending");
@@ -1214,6 +1238,7 @@ async function run(mode: Mode, via?: "fallback") {
   // On-device starts with the download, or with preparing a model that is
   // already here: the stage shows before WebLLM's first report.
   downloading.value = mode === "local" && !modelDownloaded.value;
+  downloadRate.reset();
   progress.value =
     mode === "local"
       ? {
@@ -1296,9 +1321,7 @@ async function run(mode: Mode, via?: "fallback") {
         localModel.value!,
         digest,
         language.value,
-        (p) => {
-          progress.value = p;
-        },
+        onLocalProgress,
         // The preset picks which counts and excerpt answer it.
         ask && { ...ask, preset: askedPreset.value },
         anonymized,
@@ -1382,7 +1405,9 @@ async function run(mode: Mode, via?: "fallback") {
           : null;
       if (smaller) {
         localModel.value = smaller;
-        modelDownloaded.value = isModelDownloaded(smaller);
+        void isModelDownloaded(smaller).then((cached) => {
+          modelDownloaded.value = cached;
+        });
       }
     }
     if (code === "daily_limit") {
@@ -1472,6 +1497,11 @@ const unavailableText = computed(() => {
       return "";
     case "gpu_device":
       return t("toolsAi.localUnsupportedGpu");
+    // A browser with WebGPU whose device can't run it (iOS Safari in the
+    // Simulator hands out no adapter): the browser isn't the problem.
+    case "no_adapter":
+    case "gpu_limits":
+      return t("toolsAi.localUnsupportedDevice");
     case "storage":
       return t("toolsAi.localUnsupportedStorage", { gb: downloadGb.value });
     default:

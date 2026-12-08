@@ -7,6 +7,7 @@ import {
   retiredRedirects,
   siteBaseUrl,
 } from "./config/routes.js";
+import { staleAssetReloadScript } from "./config/stale-asset-reload.js";
 
 const local = process.env.NUXT_ENV_LOCAL !== undefined;
 const runWithFunctions = process.env.NUXT_ENV_WITH_FUNCTIONS !== undefined;
@@ -37,6 +38,13 @@ export default defineNuxtConfig({
     "build:manifest"(manifest) {
       for (const entry of Object.values(manifest)) {
         entry.prefetch = false;
+        // The model workers are only started once someone asks for them, but
+        // the manifest marks every worker for <link rel="modulepreload">: the
+        // AI page sent all its visitors WebLLM's worker (6.1 MB, 2.2 MB
+        // gzipped), and 36 pages the voice worker's.
+        if (/(^|\/)(llm|voice)\.worker-/.test(entry.file)) {
+          entry.preload = false;
+        }
       }
     },
     // The PDF exporter needs the whole Twemoji set as a single asset. Built
@@ -52,13 +60,17 @@ export default defineNuxtConfig({
   },
 
   experimental: {
-    // The default, `automatic`, only reloads when a chunk fails *during route
-    // navigation*. Ours fail on first paint and on lazy components instead --
-    // mobile networks and in-app webviews dropping a request for a chunk that
-    // is present on the server -- and those fell through to the error page.
-    // `automatic-immediate` reloads the current route straight away, guarded
-    // by Nuxt against reloading the same path more than once per 10 seconds.
-    emitRouteChunkError: "automatic-immediate",
+    // A chunk that fails to download -- a mobile connection dropping it, or a
+    // deploy having replaced it -- reloads the page straight away, by
+    // plugins/chunk-error-reload.client.js. Nuxt's own `automatic` only did
+    // that during route navigation, and ours fail on first paint and on lazy
+    // components too. Its `automatic-immediate` did, but also reloaded every
+    // open page within the hour after each deploy, the moment it saw a new
+    // build: halfway through an on-device model download or an analysed chat.
+    // `manual` leaves both to the plugin.
+    emitRouteChunkError: "manual",
+    // That hourly look for a new build only fed the reload above.
+    checkOutdatedBuildInterval: false,
   },
 
   nitro: {
@@ -164,6 +176,15 @@ export default defineNuxtConfig({
       link: [
         { rel: "icon", href: "/favicon.ico" },
         { rel: "apple-touch-icon", href: "/favicon.ico" },
+      ],
+      // Ahead of every script: reloads the page once if its scripts are gone
+      // from the server (config/stale-asset-reload.js).
+      script: [
+        {
+          innerHTML: staleAssetReloadScript,
+          tagPosition: "head",
+          tagPriority: "critical",
+        },
       ],
     },
   },
@@ -303,7 +324,12 @@ export default defineNuxtConfig({
   },
 
   pwa: {
+    // A new deploy's worker takes over as soon as it is installed (the two
+    // workbox flags below), and the next page load is the new version. The
+    // module's own plugin also reloaded every open page at that moment;
+    // plugins/pwa.client.js registers the worker without that.
     registerType: "autoUpdate",
+    client: { registerPlugin: false },
     manifest: {
       name: "WhatsAnalyze - The WhatsApp Chat Analyzer",
       short_name: "WhatsAnalyze",
@@ -338,33 +364,95 @@ export default defineNuxtConfig({
     },
     workbox: {
       importScripts: ["custom-sw.js"],
-      // @vite-pwa/nuxt overrides workbox's default globPatterns (["**/*.{js,wasm,css,html}"])
-      // with its own narrow list when payloadExtraction/appManifest kick in, which left
-      // the pages and all _nuxt assets out of the precache. Restore the default set.
-      globPatterns: ["**/*.{js,wasm,css,html}"],
-      // The on-device AI model's runtime (WebLLM, 6 MB). Only fetched by the
-      // AI page once a visitor picks on-device analysis, and too big to make
-      // every visitor's service worker download it up front.
-      // The same for the voice transcription's runtime (transformers.js and
-      // ONNX Runtime's 26 MB wasm), fetched only when a Pro PDF transcribes
-      // voice messages, and for the on-device models' libraries (27 MB in
-      // static/webllm), which WebLLM keeps in its own cache.
+      skipWaiting: true,
+      clientsClaim: true,
+      // What a new visitor's worker downloads up front, right after the page
+      // has loaded: what the installed app needs offline. That is its start
+      // page, the page a chat shared into it opens (manifest.share_target),
+      // and the app's scripts and styles. It used to be every page in all six
+      // languages, ~670 files and 26 MB, downloading alongside whatever the
+      // visitor had come for. Every other page is cached once it is visited
+      // (runtimeCaching below).
+      // (@vite-pwa/nuxt adds every page's _payload.json and _nuxt/builds/ to
+      // these; manifestTransforms keeps only the two pages' payloads.)
+      globPatterns: [
+        "_nuxt/**/*.{js,css}",
+        "index.html",
+        "pwa-results/index.html",
+      ],
+      // Runtimes of features a visitor opts into, too big to download for
+      // everyone: the on-device AI model's (WebLLM, 6 MB), the voice
+      // transcription's (transformers.js and ONNX Runtime's 26 MB wasm), the
+      // PDF writer's (1.3 MB) and the SQLite that @nuxt/content only needs
+      // when a page's data did not come with it.
       globIgnores: [
-        "webllm/**",
         "**/llm.worker-*.js",
         "**/voice.worker-*.js",
-        "**/ort-wasm-*.wasm",
+        "**/writer.worker-*.js",
+        "**/sqlite3*",
       ],
       // Every URL on the site ends in a slash (see i18n.trailingSlash), and
       // every page is prerendered to page/index.html. Workbox resolves page/
       // to page/index.html on its own (directoryIndex), so precache the files
       // under their real names: the module's default transform renames them
       // to the slash-less "page", which no request ever matches.
-      manifestTransforms: [],
-      // And with every page precached there is nothing left for an SPA
-      // fallback to do. The default "/" answered each navigation that missed
+      manifestTransforms: [
+        (entries) => ({
+          manifest: entries.filter(
+            ({ url }) =>
+              !url.endsWith("_payload.json") ||
+              url === "_payload.json" ||
+              url === "pwa-results/_payload.json",
+          ),
+          warnings: [],
+        }),
+      ],
+      // No SPA fallback: the default "/" answered each navigation that missed
       // the precache with the home page, and the router followed it there.
       navigateFallback: null,
+      runtimeCaching: [
+        {
+          // Pages: from the network, so they are the live deploy's, and
+          // a page visited before still opens offline. Not kept longer than
+          // the deploy keeps the scripts they name (scripts/keep-previous-assets.js).
+          urlPattern: ({ request, sameOrigin }) =>
+            sameOrigin && request.mode === "navigate",
+          handler: "NetworkFirst",
+          options: {
+            cacheName: "pages",
+            networkTimeoutSeconds: 5,
+            expiration: { maxEntries: 40, maxAgeSeconds: 7 * 24 * 60 * 60 },
+          },
+        },
+        {
+          // Their data and translations, the same way.
+          urlPattern: ({ url, sameOrigin }) =>
+            sameOrigin &&
+            (url.pathname.endsWith("/_payload.json") ||
+              url.pathname.startsWith("/_i18n/")),
+          handler: "NetworkFirst",
+          options: {
+            cacheName: "page-data",
+            networkTimeoutSeconds: 5,
+            expiration: { maxEntries: 80, maxAgeSeconds: 7 * 24 * 60 * 60 },
+          },
+        },
+        {
+          // Scripts and styles the precache left out. Named after their
+          // content, so a cached copy is never stale. Not the big runtimes:
+          // those features keep their own caches.
+          urlPattern: ({ url, sameOrigin }) =>
+            sameOrigin &&
+            url.pathname.startsWith("/_nuxt/") &&
+            !url.pathname.startsWith("/_nuxt/builds/") &&
+            !/\/(llm|voice)\.worker-|\.wasm$/.test(url.pathname),
+          handler: "CacheFirst",
+          options: {
+            cacheName: "assets",
+            expiration: { maxEntries: 200, maxAgeSeconds: 30 * 24 * 60 * 60 },
+          },
+        },
+      ],
     },
     devOptions: {
       enabled: false,

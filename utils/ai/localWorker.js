@@ -30,7 +30,8 @@ export function createWorkerRunner(spawn, isContextOverflow) {
    * @param {string} model
    * @param {object} request
    * @param {{
-   *   onProgress?: (progress: number, elapsed: number, text?: string) => void,
+   *   onProgress?: (progress: number, elapsed: number, text?: string,
+   *     bytes?: { loaded: number, total: number }) => void,
    *   onRetry?: (attempt: number) => void,
    *   onReady?: () => void,
    * }} [callbacks] `onReady`: the model is loaded and starts on the request
@@ -49,7 +50,12 @@ export function createWorkerRunner(spawn, isContextOverflow) {
       stopPending = reject;
       w.onmessage = ({ data }) => {
         if (data.type === "progress") {
-          onProgress?.(data.progress, data.elapsed, data.text);
+          onProgress?.(
+            data.progress,
+            data.elapsed,
+            data.text,
+            data.total ? { loaded: data.loaded, total: data.total } : undefined,
+          );
         } else if (data.type === "retry") {
           onRetry?.(data.attempt);
         } else if (data.type === "ready") {

@@ -5,6 +5,14 @@ description: "Pas à pas sur iPhone, Android, WhatsApp Web, Windows et Mac, pour
 
 WhatsApp peut enregistrer n'importe quelle discussion, individuelle ou de groupe, sous forme de fichier : une copie texte de tous les messages avec leur date, leur heure et leur expéditeur, et, si vous le souhaitez, les photos et autres médias. Voici comment faire sur chaque appareil, et ce que vous pouvez faire du fichier ensuite.
 
+## [À quoi sert « Exporter la discussion » ?]{#what-is-export-chat}
+
+**Exporter la discussion** enregistre une copie d'une discussion dans un fichier : un fichier texte avec tous les messages, leur date, leur heure et leur expéditeur, et si vous le souhaitez les photos et autres médias. La discussion reste dans WhatsApp telle qu'elle était : l'export ne supprime rien. On s'en sert pour garder une copie, s'envoyer une conversation ou l'envoyer à quelqu'un, l'imprimer en PDF ou en voir les statistiques.
+
+## [L'autre personne sait-elle si j'exporte une discussion ?]{#does-the-other-person-know}
+
+Non. WhatsApp ne prévient personne quand vous exportez une discussion, et rien n'apparaît dans la discussion : le fichier est créé sur votre propre appareil. L'autre personne peut en revanche empêcher les exports à l'avance. Si quelqu'un a activé la **Discussion restreinte** (anciennement Confidentialité avancée de la discussion), personne ne peut l'exporter. Dans une discussion individuelle, chacun des deux peut l'activer ; dans un groupe, les admins. [Aide WhatsApp sur les discussions restreintes](https://faq.whatsapp.com/715385484388016)
+
 ## [Sur iPhone]{#iphone}
 
 1. Ouvrez la discussion ou le groupe à exporter.
@@ -31,9 +39,15 @@ WhatsApp Web et l'application Windows savent aussi exporter les discussions :
 3. Choisissez **Tous les messages**, ou **Période personnalisée** pour n'exporter qu'une partie de la discussion.
 4. Cliquez sur **Exporter**.
 
-Vous obtenez un fichier ZIP avec le texte seul : WhatsApp Web et Windows laissent de côté les photos et autres médias, ainsi que les messages à vue unique et les messages éphémères. Si **Exporter la discussion** n'apparaît pas dans le menu, mettez WhatsApp à jour ou rechargez WhatsApp Web, ou exportez la discussion depuis votre téléphone.
+Vous obtenez un fichier ZIP avec le texte seul : WhatsApp Web et Windows laissent de côté les photos et autres médias, ainsi que les messages à vue unique et les messages éphémères.
 
 L'application Mac fonctionne comme l'iPhone : cliquez sur le nom du contact ou du groupe, puis sur **Exporter la discussion**, et choisissez d'inclure ou non les médias.
+
+### [« Exporter la discussion » absent de WhatsApp Web ?]{#export-chat-not-available}
+
+- **Rechargez ou mettez à jour.** Rechargez WhatsApp Web ou mettez à jour l'application Windows.
+- **La Discussion restreinte est activée.** Si quelqu'un a activé la **Discussion restreinte** (ou l'ancienne Confidentialité avancée de la discussion), personne ne peut l'exporter. Avec la Discussion restreinte, WhatsApp Web et les applications de bureau ne peuvent même pas l'ouvrir.
+- **Passez par le téléphone.** Exportez la discussion sur iPhone ou Android, où vous pouvez aussi inclure les médias.
 
 ## Avec ou sans médias ?
 
@@ -62,6 +76,6 @@ Pour écouter ou transcrire les messages vocaux, exportez avec les médias et ga
 
 ## En cas de problème
 
-- **« Exporter la discussion » n'apparaît pas** : mettez WhatsApp à jour. Sur iPhone, l'option se trouve tout en bas des infos du contact ou du groupe ; sur Android, sous ⋮ › **Plus**.
+- **« Exporter la discussion » n'apparaît pas** : mettez WhatsApp à jour. Sur iPhone, l'option se trouve tout en bas des infos du contact ou du groupe ; sur Android, sous ⋮ › **Plus**. Si l'option manque toujours, la **Discussion restreinte** est peut-être activée : personne ne peut alors exporter la discussion.
 - **Vous avez un fichier qui se termine par .crypt14 ou .crypt15** : c'est la sauvegarde chiffrée de WhatsApp, qu'aucune autre application ne peut lire. Exportez plutôt la discussion comme indiqué ci-dessus.
 - **WhatsAnalyze ne trouve aucun message** : déposez le ZIP ou le .txt tel que WhatsApp l'a créé, pas une capture d'écran, un PDF ou une sauvegarde.

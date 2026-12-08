@@ -64,7 +64,8 @@ export function webllmLimits(limits) {
  *   `navigator.storage`, passed in so a test can stand in for them
  * @param {(f16: boolean) => { downloadMb: number }} pickModel the model this
  *   device would run; its download is what has to fit
- * @param {(model: any) => boolean} [isDownloaded] nothing to fit if so
+ * @param {(model: any) => boolean | Promise<boolean>} [isDownloaded]
+ *   nothing to fit if so
  * @returns {Promise<{ ok: true, model: any } | { ok: false, reason: LocalUnavailable, model: any, detail?: string }>}
  */
 export async function checkLocalDevice(
@@ -111,7 +112,7 @@ export async function checkLocalDevice(
     };
   }
 
-  if (!isDownloaded(model)) {
+  if (!(await isDownloaded(model))) {
     try {
       const { quota, usage } = (await storage?.estimate?.()) ?? {};
       // A tenth more than the files, for what the cache itself keeps.

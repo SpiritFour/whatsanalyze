@@ -3,6 +3,8 @@ import { isContextOverflow, localErrorCause } from "~/utils/ai/localErrors";
 import { createWorkerRunner } from "~/utils/ai/localWorker";
 import { loadTracker } from "~/utils/ai/loadProgress";
 import { checkLocalDevice } from "~/utils/ai/localCheck";
+import { localModelRecord } from "~/utils/ai/modelLibs";
+import { forgetModel, isModelCached } from "~/utils/ai/modelDownload";
 import { namePeopleByAlias, withoutThinking } from "~/utils/ai/localReport";
 import { readChat } from "~/utils/ai/onDevice/pipeline";
 import { sliceText } from "~/utils/ai/onDevice/slices";
@@ -94,7 +96,15 @@ export const LOCAL_MODELS = { desktop: DESKTOP, mobile: MOBILE };
  * pick up again.
  */
 export type AiProgress =
-  | { phase: "download"; progress: number; elapsed: number; retry?: number }
+  | {
+      phase: "download";
+      progress: number;
+      elapsed: number;
+      retry?: number;
+      /** Bytes, from our own download (utils/ai/modelDownload.js). */
+      loaded?: number;
+      total?: number;
+    }
   | { phase: "prepare"; progress: number; elapsed: number }
   | { phase: "read"; done: number; total: number; elapsed: number }
   | { phase: "write"; total: number };
@@ -103,12 +113,6 @@ export type AiProgress =
 export const localTranscriptChars = (model: LocalModel) =>
   model.partChars * model.maxParts;
 
-/**
- * Set once the model has loaded here, so a returning visitor isn't warned
- * about a download that won't happen. WebLLM keeps the weights in Cache
- * Storage; clearing site data clears both.
- */
-const DOWNLOADED_KEY = "whatsanalyze_ai_model";
 /**
  * Set while the model runs, to the model and phase. A tab the OS kills for
  * memory gets no chance to clear it, so finding it on the next visit means
@@ -191,10 +195,12 @@ export async function checkLocalModel(): Promise<{
 /**
  * After the 2B model ran out of memory here: the 1B one, from now on. Null
  * when this already was the small model, which has nothing smaller to try.
+ * The 2B model's 1.1 GB is deleted: it won't be loaded here again.
  */
 export function smallerModel(model: LocalModel): LocalModel | null {
   if (model.small) return null;
   storage.set(SMALL_KEY, "1");
+  void forgetModel(localModelRecord(model.id));
   return MOBILE(model.id.includes("q4f16"));
 }
 
@@ -247,21 +253,29 @@ export async function gpuInfo(): Promise<Record<string, unknown>> {
   }
 }
 
-/** Has this model already been downloaded into this browser? */
-export function isModelDownloaded(model: LocalModel): boolean {
-  return storage.get(DOWNLOADED_KEY) === model.id;
+/**
+ * Is all of this model in this browser's cache: tensor-cache.json and every
+ * shard it lists? Asked of Cache Storage itself, since the browser may have
+ * evicted some of it since it was downloaded.
+ */
+export function isModelDownloaded(model: LocalModel): Promise<boolean> {
+  if (typeof caches === "undefined") return Promise.resolve(false);
+  return isModelCached(localModelRecord(model.id));
 }
 
 /**
  * Did the last on-device run die with the tab, and where? Reading the answer
- * clears it, so one crash is reported once.
+ * clears it, so one crash is reported once. Not a run that ended while
+ * downloading: that is a closed browser or a lost connection, not a device
+ * out of memory, and the download picks up where it stopped.
  */
 export function takeCrashedRun(): { model?: string; phase?: string } | null {
   const running = storage.get(RUNNING_KEY);
   storage.set(RUNNING_KEY, null);
   if (running === null) return null;
   try {
-    return JSON.parse(running);
+    const run = JSON.parse(running);
+    return run?.phase === "download" ? null : run;
   } catch {
     return {};
   }
@@ -328,26 +342,21 @@ function complete(
   markRunning(phase);
   window.addEventListener("pagehide", clearRunning);
   const load = loadTracker();
-  let download = { progress: 0, elapsed: 0 };
+  let download: AiProgress = { phase: "download", progress: 0, elapsed: 0 };
 
   return runner
     .run(model.id, request, {
-      onProgress: (progress, elapsed, text) => {
-        const p = load.update(progress, elapsed, text);
+      onProgress: (progress, elapsed, text, bytes) => {
+        const p = load.update(progress, elapsed, text, bytes);
         if (!p) return;
-        if (p.phase === "download") {
-          download = { progress: p.progress, elapsed: p.elapsed };
-        } else {
-          // Preparing reads every shard back from the cache: all there.
-          storage.set(DOWNLOADED_KEY, model.id);
-        }
+        if (p.phase === "download") download = p;
         markRunning(p.phase);
         onProgress(p);
       },
       onRetry: (attempt) => {
         load.restart();
         markRunning("download");
-        onProgress({ phase: "download", ...download, retry: attempt });
+        onProgress({ ...download, phase: "download", retry: attempt });
       },
       onReady: () => {
         markRunning(phase);
@@ -366,7 +375,6 @@ function complete(
         category: "local-ai",
         message: `cleared a broken cache of ${model.id}: ${error.message}`,
       });
-      storage.set(DOWNLOADED_KEY, null);
       onProgress({ phase: "download", progress: 0, elapsed: 0 });
       return complete(model, phase, request, onProgress, onReady, true);
     })

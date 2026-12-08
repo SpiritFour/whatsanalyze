@@ -27,7 +27,7 @@ import {
   modelVersion,
   prebuiltAppConfig,
 } from "@mlc-ai/web-llm";
-import { LOCAL_MODEL_IDS } from "../utils/ai/modelLibs.js";
+import { LOCAL_MODEL_IDS, localModelRecord } from "../utils/ai/modelLibs.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATIC = join(ROOT, "static/webllm");
@@ -40,6 +40,16 @@ const libs = LOCAL_MODEL_IDS.map((id) => {
     throw new Error(`${id}'s library is not under ${modelLibURLPrefix}`);
   }
   const path = record.model_lib.slice(modelLibURLPrefix.length);
+  // What the page assumes without loading WebLLM (localModelRecord).
+  const assumed = localModelRecord(id);
+  if (
+    record.model !== assumed.model ||
+    basename(record.model_lib) !== basename(assumed.model_lib)
+  ) {
+    throw new Error(
+      `${id}: WebLLM has ${record.model} and ${basename(record.model_lib)}; update localModelRecord in utils/ai/modelLibs.js`,
+    );
+  }
   return { id, url: record.model_lib, file: join(STATIC, path) };
 });
 

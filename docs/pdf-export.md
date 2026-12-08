@@ -270,14 +270,25 @@ ask, it uses what is already there.
 
 It all runs on the device (`utils/transcribe/`):
 
-- **Model.** Whisper base, 8-bit (`onnx-community/whisper-base`, encoder and
-  decoder `q8`): a 77 MB download from Hugging Face once, then the browser's
-  cache. It runs on the CPU (ONNX Runtime wasm, no GPU needed) and speaks
-  English, Spanish, German and ~95 more. Measured on phone-quality German
-  and Spanish clips, it was about twice as fast as Whisper small for a
-  modest loss, and clearly better than tiny. In the browser (wasm, one
-  thread: GitHub Pages cannot send the headers for more) it takes up to
-  about half the audio's length on a laptop, more on a phone.
+- **Model.** Whisper base (`onnx-community/whisper-base`) by default, and
+  Whisper small (`onnx-community/whisper-small`) as the opt-in "More
+  accurate" choice next to the language, suggested for French (FLEURS word
+  errors fr 28.5 % → 15.0 %, de 17.9 % → 10.2 %). Both speak English,
+  Spanish, German and ~95 more. The choice is kept in the browser
+  (`localStorage`), and each model's transcripts are kept apart, so one's
+  are never taken for the other's. `utils/transcribe/models.js` has the
+  models, their files and sizes.
+- **Device.** Where WebGPU has an adapter (Chrome, Edge, Safari 26), the
+  encoder runs on the GPU with 4-bit weights and the decoder stays 8-bit on
+  the CPU: about three times as fast as all on the CPU, as accurate, and a
+  smaller download (base 73 MB, small 223 MB). Elsewhere everything runs on
+  the CPU, 8-bit (base 77 MB, small 249 MB), so it works wherever the PDF
+  does. The card shows the size for this device before anything is
+  fetched. If the GPU fails, to start or on a message, the run goes on in a
+  new worker on the CPU (that message included), and the page stays on
+  the CPU. The files come from Hugging Face once, then the browser's cache.
+  In the browser the CPU runs one thread: GitHub Pages cannot send the
+  headers for more.
 - **Language.** transformers.js' Whisper does not detect the language (it
   assumes English), so the worker encodes the first 30 s once, asks the
   decoder for the language token (`pickLanguage`), and reuses that encoding
@@ -289,7 +300,10 @@ It all runs on the device (`utils/transcribe/`):
   Opus) is counted as failed and stays a voice message.
 - **Progress.** The model's download in percent, then "voice message *n* of
   *m*" with a percentage and a time left that go by seconds of audio, not by
-  count. Stop ends the worker; what is done is kept.
+  count. Stop ends the worker; what is done is kept. A message that fails is
+  counted and skipped, and the next one goes to a new worker:
+  transformers.js makes each run in a worker wait on the one before, so
+  after a failed one every run in that worker fails.
 - **Through checkout.** "Unlock with Pro" on the card notes for the tab
   that the voice messages are wanted (`rememberVoiceIntent`). Checkout is a
   full page load in the same tab; back with a subscription or a single
@@ -300,12 +314,16 @@ It all runs on the device (`utils/transcribe/`):
   browser refused to keep the export), the status card asks for the export
   to be dropped again and the delivery continues once it is. Paid for
   without asking for it, a chat with voice messages gets the prompt first.
-- **Kept for the tab.** Transcripts are stored by chat fingerprint in
-  `sessionStorage`, so the tool's preview, a second download and a print
-  reuse them. They are only passed to the PDF with full access.
+- **Kept for the tab.** Transcripts are stored by model, then chat
+  fingerprint, in `sessionStorage`, so the tool's preview, a second download
+  and a print reuse them. They are only passed to the PDF with full access.
+- **Analytics.** `voice_transcribe_started`, `_finished`, `_stopped` and
+  `_failed` carry `voice_model` (`base` or `small`) and `voice_device`
+  (`webgpu` or `wasm`: where it ran, the CPU if the GPU failed).
 
-ONNX Runtime's wasm (26 MB) is served from this site next to the worker,
-not from a CDN, and both are left out of the service worker's precache.
+ONNX Runtime's wasm (26 MB, with its WebGPU backend) is served from this
+site next to the worker, not from a CDN, and both are left out of the
+service worker's precache.
 
 ## Cost
 

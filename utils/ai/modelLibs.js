@@ -23,6 +23,19 @@ export const LOCAL_MODEL_IDS = [
 export const MODEL_LIB_PATH = "/webllm/";
 
 /**
+ * Where WebLLM gets one of our models, without loading WebLLM to ask: the
+ * page checks and clears its cache (utils/ai/modelDownload.js), and
+ * `node scripts/webllm-libs.mjs --check` fails if WebLLM's records differ.
+ * `model_lib` only names the file; its folder depends on the WebLLM version.
+ *
+ * @param {string} id one of LOCAL_MODEL_IDS
+ */
+export const localModelRecord = (id) => ({
+  model: `https://huggingface.co/mlc-ai/${id}`,
+  model_lib: `${MODEL_LIB_PATH}${id.replace(/-MLC$/, "")}_cs1k-webgpu.wasm`,
+});
+
+/**
  * WebLLM's prebuilt config with our models' libraries on `origin`. An
  * absolute URL, so WebLLM keeps the file in Cache Storage next to the
  * weights (a relative one is fetched anew on every load, and on localhost it
