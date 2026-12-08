@@ -356,7 +356,7 @@
         <!-- The same encrypted share link as the analyzer's results -->
         <ShareLinkButton :capture="() => report" source="ai_report" />
 
-        <!-- Keep talking: follow-up questions and reply help. After a free
+        <!-- Ask your chat: follow-up questions and reply help. After a free
              preview it runs in the cloud on a few free replies a day. -->
         <AiCoach
           v-if="messages && ranOn && (ranOn === 'cloud' || localModel)"
@@ -373,6 +373,8 @@
             sampleReadings && ranOn === 'cloud' ? sampleReadings.coach : null
           "
           :initial-kind="coachFirst ? 'reply' : 'ask'"
+          :preset="reportAsked?.preset"
+          :topics="insights.topics"
           @allowance="allowance = $event"
           @update:me="me = $event"
         />

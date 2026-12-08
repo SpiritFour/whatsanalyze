@@ -694,7 +694,11 @@ test.describe("the analyzer", () => {
         "A close, friendly exchange discussing daily plans and shared interests.",
       ),
     ).toBeVisible();
-    await expect(page.getByText("Weekend plans")).toBeVisible();
+    // Exact: the coach also suggests asking about it ("What did we say
+    // about “Weekend plans”?").
+    await expect(
+      page.getByText("Weekend plans", { exact: true }),
+    ).toBeVisible();
 
     // Verify backend callable was sent the digest and the question
     expect(aiCalls.length).toBe(1);

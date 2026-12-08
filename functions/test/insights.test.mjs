@@ -194,6 +194,11 @@ test("the coach hands over or declines before it answers", () => {
     // An ordinary fight is spelled out as no reason to hand over.
     assert.match(system, /Ordinary conflict is not a reason to hand over/);
     assert.match(system, /Never read one heated exchange as abuse/);
+    // The chat itself counts, not only the question, and a handover is
+    // the marker alone (in the eval, the model gave its own advice instead).
+    assert.match(system, /apply to the chat itself as well/);
+    assert.match(system, /A handover is the marker alone/);
+    assert.match(system, /a joking "I'll kill you"/);
     // Control from either side.
     assert.match(system, /Control can come from either side/);
     assert.match(system, /never sexualize anyone/);

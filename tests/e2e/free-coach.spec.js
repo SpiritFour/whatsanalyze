@@ -75,9 +75,13 @@ test.describe("free coach replies after a preview", () => {
     await passCoachGate(coach);
     await coach.locator(".coach__input").fill("What should I bring up?");
     await coach.getByRole("button", { name: "Send" }).click();
-    await expect(coach.getByRole("alert")).toContainText(
-      "used today's free replies",
-    );
+    // The AI says so itself, with the way to keep going.
+    const nudge = coach.locator(".coach__nudge");
+    await expect(nudge).toContainText("today's last free question");
+    await expect(
+      nudge.getByRole("link", { name: "Keep asking with Pro" }),
+    ).toBeVisible();
+    await expect(coach.getByRole("button", { name: "Send" })).toBeDisabled();
   });
 });
 
@@ -109,11 +113,11 @@ test.describe("safety before the first question", () => {
       free: true,
     });
     await send.click();
-    // Read without the IDs for now, with the real name back.
-    await expect(coach).toContainText(
-      "Jane Doe makes most plans. Ask her tonight.",
-    );
-    await expect(coach).not.toContainText("[m");
+    // The real name back, the IDs as chips, the one never sent dropped.
+    const answer = coach.locator(".coach__bubble").nth(1);
+    await expect(answer).toContainText("Jane Doe makes most plans");
+    await expect(answer.locator(".coach__cite")).toHaveCount(2);
+    await expect(answer).not.toContainText("[m");
     const sent = JSON.parse(calls[0].postData()).data;
     expect(sent.cite).toBe(true);
     // Every line starts with its message ID, in placeholders only.
