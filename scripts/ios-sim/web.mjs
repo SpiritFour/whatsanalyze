@@ -659,12 +659,13 @@ const checks = {
     await sleep(1000); // the card's sizes, once WebGPU has been asked
     const card = await safari.run(`
       const card = document.querySelector("[data-voice-transcripts]");
-      window.scrollTo(0, scrollY + card.getBoundingClientRect().top - 120);
       return { text: card.innerText,
                models: Array.from(card.querySelectorAll('select[name="voice-model"] option'),
                                   (o) => o.textContent.trim()) };`);
-    await sleep(800); // still scrolling otherwise
-    await shot("card");
+    // The card is at the bottom of a long page, and a script's scrolling
+    // does not show in the simulator's screenshots: this one is the chat,
+    // "done" its transcripts under the voice messages.
+    await shot("loaded");
 
     // A plain click: starting needs no gesture, unlike the share sheet.
     await safari.run(`document.querySelector("[data-voice-start]").click()`);
