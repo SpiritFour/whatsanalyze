@@ -80,7 +80,18 @@ merchant of record there, but the tax stays with the GbR. See
 
 Do these in **test mode first**, then in live mode, before 01.01.2027.
 
-1. **Business details → GbR.** Settings → Business → Account details / Public
+1. **Business details → GbR.** Found on 08.12.2026:
+   - The live account (`acct_1SWEboL4rDqbYflo`) is registered as Paul
+     Kehnel's sole proprietorship ("Einzelunternehmen / Natürliche Person").
+   - Tax details → Type of business offers no GbR, only Einzelunternehmen,
+     Kapitalgesellschaft or Verein / Genossenschaft.
+   - So the change has to go through **Stripe support**. A support request
+     to move the account to WhatsAnalyze GbR and to ask about the Managed
+     Payments timing was drafted on 08.12.2026, for Adrian to send.
+   - **Don't activate Managed Payments before Stripe has answered.**
+     Otherwise its terms would be accepted by Paul as a sole proprietor.
+
+   Once Stripe allows the change, set: Settings → Business → Account details / Public
    details:
    - Legal entity: partnership (GbR)
    - Name: WhatsAnalyze GbR
