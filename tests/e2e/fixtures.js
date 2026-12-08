@@ -344,6 +344,7 @@ module.exports = {
   STRIPE_CHECKOUT,
   activeSubscription,
   analyzeChat,
+  blockThirdParty,
   expect,
   gaEvents,
   otherChatFile,
