@@ -48,6 +48,7 @@ import {
   mdiFileExport,
   mdiFilePdfBox,
   mdiFileUploadOutline,
+  mdiFolderMarkerOutline,
   mdiFormatLetterCase,
   mdiFormatLineSpacing,
   mdiFormatListNumbered,
@@ -56,6 +57,7 @@ import {
   mdiGithub,
   mdiHeartHalfFull,
   mdiHeartOutline,
+  mdiHelpCircleOutline,
   mdiHomeHeart,
   mdiIncognito,
   mdiInformationOutline,
@@ -100,6 +102,8 @@ import {
 } from "@mdi/js";
 
 export const mdiPaths = {
+  "mdi-folder-marker-outline": mdiFolderMarkerOutline,
+  "mdi-help-circle-outline": mdiHelpCircleOutline,
   "mdi-minus-circle-outline": mdiMinusCircleOutline,
   "mdi-creation-outline": mdiCreationOutline,
   "mdi-cloud-outline": mdiCloudOutline,

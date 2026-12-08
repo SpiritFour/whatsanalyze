@@ -19,6 +19,7 @@
         </p>
         <ToolDropzone
           tool-type="export_guide"
+          messenger="signal"
           :drop-title="t('signalPages.dropTitle')"
           @analyzed="chatReady = true"
         />
@@ -48,6 +49,7 @@
       <div id="dropzone-slot" class="signal-page__dropzone">
         <ToolDropzone
           tool-type="export_guide"
+          messenger="signal"
           :drop-title="t('signalPages.dropTitle')"
           @analyzed="chatReady = true"
         />

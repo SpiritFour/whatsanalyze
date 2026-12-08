@@ -1331,6 +1331,102 @@ export default {
     messagesAnalyzedIn: "{count} Nachrichten • analysiert in {time} ms",
     messagesRestored: "{count} Nachrichten • kein neuer Upload nötig",
     dismiss: "Schließen",
+    exportHelp: {
+      open: "Wie bekomme ich meine Chat-Datei?",
+      title: "So bekommst du deine {messenger}-Chat-Datei",
+      intro:
+        "Das dauert etwa eine Minute. Folge den Schritten auf deinem Handy und komm dann auf diese Seite zurück.",
+      remember:
+        "Merk dir beim Speichern den Ordner, zum Beispiel „Auf meinem iPhone“ oder „Downloads“. Gleich wählst du die Datei dort aus.",
+      cantFind: "Datei nicht gefunden?",
+      tipIphone:
+        "iPhone: Tippe auf Chat-Datei auswählen, dann auf Durchsuchen, und öffne den Ordner, in dem du sie gespeichert hast. Eine Datei in iCloud Drive wird beim Antippen geladen.",
+      tipUnzipped:
+        "Hat dein Handy die Datei entpackt, öffne den Ordner und wähle die .txt-Datei darin.",
+      tipAndroid:
+        "Android: Schau unter Downloads. Oder füge diese Seite zum Startbildschirm hinzu; dann kannst du den Export direkt an WhatsAnalyze teilen.",
+      tipComputer:
+        "Am Computer: Exportiere auf dem Handy, schick dir die Datei selbst (E-Mail, AirDrop oder Cloud-Speicher), speichere sie und zieh sie in das Feld.",
+      afterError: "Unsicher, welche Datei? So exportierst du sie",
+      close: "Schließen",
+      introOther:
+        "Folge den Schritten in der App und komm dann auf diese Seite zurück.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "Auf dem Handy",
+        computer: "Am Computer",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Öffne Signal, tippe oben links auf dein Profilbild, dann auf Einstellungen.",
+            "Tippe auf Chats, dann auf Chats exportieren, und bestätige mit Face ID, Touch ID oder deinem Code.",
+            "Wähle Ohne Medien exportieren. Mit Medien exportieren behält Fotos und Sprachnachrichten.",
+            "Wähle einen Ordner in der Dateien-App, zum Beispiel Auf meinem iPhone, und bestätige ihn.",
+            "Wenn der Export fertig ist, komm hierher zurück, tippe auf Chat-Datei auswählen und öffne den Ordner signal-export.",
+            "Wähle main.jsonl und dann den Chat, den du willst. Der Export enthält alle Chats; ausgewertet wird nur der gewählte.",
+          ],
+          android: [
+            "Öffne Signal, tippe auf dein Profilbild, dann auf Einstellungen.",
+            "Tippe auf Chats, dann auf Chat-Verlauf exportieren, und entsperre mit Fingerabdruck, Gesicht oder Displaysperre.",
+            "Wähle Ohne Medien exportieren. Mit Medien exportieren behält Fotos und Sprachnachrichten.",
+            "Tippe auf Ordner wählen, such Downloads aus und erlaube Signal, ihn zu nutzen.",
+            "Wenn der Export fertig ist, komm hierher zurück, tippe auf Chat-Datei auswählen und öffne den Ordner signal-export unter Downloads.",
+            "Wähle main.jsonl und dann den Chat, den du willst. Kein Chat-Verlauf exportieren? Aktualisiere Signal im Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram exportiert Chats nur in Telegram Desktop am Computer. Installiere es und melde dich an.",
+            "Öffne den Chat und wähle ⋮ → Chatverlauf exportieren.",
+            "Wähle als Format Maschinenlesbares JSON. Unter Medien kannst du Sprachnachrichten oder Fotos dazunehmen.",
+            "Klicke auf Exportieren und warte, bis der Export fertig ist.",
+            "Komm hierher zurück und wähle result.json. Für Medien zippe den ganzen Exportordner und wähle die ZIP-Datei.",
+          ],
+        },
+        facebook: {
+          any: [
+            "Öffne in Facebook die Kontenübersicht über die Einstellungen oder im Browser unter accountscenter.facebook.com.",
+            "Wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren. Manche Konten zeigen Deine Informationen herunterladen.",
+            "Wähle dein Facebook-Profil und den Export auf dein Gerät.",
+            "Wähle Nachrichten, den Zeitraum und das Format JSON. Starte den Export.",
+            "Facebook bereitet die Datei vor und meldet sich, wenn sie fertig ist. Das kann dauern. Lade dann die ZIP-Datei herunter.",
+            "Komm hierher zurück, wähle die ZIP-Datei und dann die Unterhaltung.",
+          ],
+        },
+        instagram: {
+          any: [
+            "Öffne in Instagram dein Profil, tippe auf ☰ und öffne die Kontenübersicht, oder im Browser accountscenter.instagram.com.",
+            "Wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren. Manche Konten zeigen Deine Informationen herunterladen.",
+            "Wähle dein Instagram-Profil und den Export auf dein Gerät.",
+            "Wähle Nachrichten, den Zeitraum und das Format JSON. Starte den Export.",
+            "Instagram bereitet die Datei vor und meldet sich, wenn sie fertig ist. Das kann dauern. Lade dann die ZIP-Datei herunter.",
+            "Komm hierher zurück, wähle die ZIP-Datei und dann die Unterhaltung.",
+          ],
+        },
+        line: {
+          phone: [
+            "Öffne die Unterhaltung in LINE und tippe oben auf ≡.",
+            "Tippe auf Einstellungen → Chatverlauf exportieren. Manche Versionen zeigen Weitere Einstellungen → Chatverlauf exportieren.",
+            "Speichere die .txt-Datei auf deinem Handy oder schick sie dir selbst.",
+            "Komm hierher zurück, tippe auf Chat-Datei auswählen und wähle die .txt-Datei.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Öffne den Chatraum in KakaoTalk, tippe auf ≡ und dann auf das ⚙-Symbol.",
+            "Tippe auf Nachrichten exportieren. Nur Text ergibt eine .txt-Datei; mit allen Nachrichten kommen Fotos und Videos in einer ZIP-Datei dazu.",
+            "Speichere die Datei auf deinem Handy oder schick sie dir selbst.",
+            "Komm hierher zurück, tippe auf Chat-Datei auswählen und wähle die .txt- oder ZIP-Datei.",
+          ],
+          computer: [
+            "KakaoTalk für Windows exportiert einen Chatraum als .txt-Datei, KakaoTalk für Mac als .csv-Datei.",
+            "Exportiere den Chatraum in der App und zieh die Datei dann hier in das Feld.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "Welcher Chat?",

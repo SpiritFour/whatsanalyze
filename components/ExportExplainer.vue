@@ -100,7 +100,7 @@
       </div>
     </div>
 
-    <div class="export-explainer__cta">
+    <div v-if="!hideCta" class="export-explainer__cta">
       <NuxtLink v-if="to" :to="to" class="export-explainer__button">
         {{ $t(cta) }}
       </NuxtLink>
@@ -172,6 +172,8 @@ export default {
       type: String,
     },
     to: { default: null, type: String },
+    // Inside the upload box's help dialog, which has its own button.
+    hideCta: { default: false, type: Boolean },
   },
   data() {
     return {

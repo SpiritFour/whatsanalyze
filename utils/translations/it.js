@@ -927,6 +927,101 @@ export default {
     messagesAnalyzedIn: "{count} messaggi • analizzati in {time} ms",
     messagesRestored: "{count} messaggi • senza nuovo caricamento",
     dismiss: "Chiudi",
+    exportHelp: {
+      open: "Come ottengo il file della chat?",
+      title: "Ottieni il file della tua chat {messenger}",
+      intro:
+        "Ci vuole circa un minuto. Segui i passaggi sul telefono, poi torna su questa pagina.",
+      remember:
+        "Quando salvi il file, ricorda la cartella, per esempio Sul mio iPhone o Download. Tra poco lo sceglierai da lì.",
+      cantFind: "Non trovi il file?",
+      tipIphone:
+        "iPhone: tocca Seleziona file di chat, poi Sfoglia, e apri la cartella in cui l’hai salvato. Un file su iCloud Drive si scarica quando lo tocchi.",
+      tipUnzipped:
+        "Se il telefono ha estratto il file, apri la cartella e scegli il file .txt al suo interno.",
+      tipAndroid:
+        "Android: cerca in Download. Oppure aggiungi questo sito alla schermata Home; così puoi condividere l’esportazione direttamente con WhatsAnalyze.",
+      tipComputer:
+        "Sul computer: esporta dal telefono, invia il file a te stesso (email, AirDrop o cloud), salvalo e trascinalo nel riquadro.",
+      afterError: "Non sai quale file scegliere? Guarda come esportarlo",
+      close: "Chiudi",
+      introOther: "Segui i passaggi nell’app, poi torna su questa pagina.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "Sul telefono",
+        computer: "Sul computer",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Apri Signal, tocca la tua foto profilo in alto a sinistra, poi Impostazioni.",
+            "Tocca Chat, poi Esporta chat, e conferma con Face ID, Touch ID o il codice.",
+            "Scegli l’esportazione senza file multimediali. Con i file multimediali tieni foto e messaggi vocali.",
+            "Scegli una cartella nell’app File, per esempio Sul mio iPhone, e conferma.",
+            "Quando l’esportazione è finita, torna qui, tocca Seleziona file di chat e apri la cartella signal-export.",
+            "Scegli main.jsonl e poi la chat che vuoi. L’esportazione contiene tutte le chat; viene analizzata solo quella scelta.",
+          ],
+          android: [
+            "Apri Signal, tocca la tua foto profilo, poi Impostazioni.",
+            "Tocca Chat, poi Esporta cronologia delle chat, e sblocca con impronta, volto o blocco schermo.",
+            "Scegli l’esportazione senza file multimediali. Con i file multimediali tieni foto e messaggi vocali.",
+            "Scegli la cartella Download e consenti a Signal di usarla.",
+            "Quando l’esportazione è finita, torna qui, tocca Seleziona file di chat e apri la cartella signal-export in Download.",
+            "Scegli main.jsonl e poi la chat che vuoi. Non vedi Esporta cronologia delle chat? Aggiorna Signal dal Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram esporta le chat solo in Telegram Desktop, sul computer. Installalo ed esegui l’accesso.",
+            "Apri la chat e scegli ⋮ → Esporta cronologia chat.",
+            "Come formato scegli JSON leggibile da computer. Aggiungi foto o messaggi vocali se li vuoi.",
+            "Fai clic su Esporta e attendi la fine.",
+            "Torna qui e scegli result.json. Per tenere i file multimediali, comprimi tutta la cartella esportata e scegli lo ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "In Facebook, apri il Centro gestione account dalle impostazioni, oppure vai su accountscenter.facebook.com nel browser.",
+            "Scegli Le tue informazioni e autorizzazioni → Esporta le tue informazioni. Alcuni account mostrano Scarica le tue informazioni.",
+            "Scegli il tuo profilo Facebook e l’esportazione sul dispositivo.",
+            "Seleziona Messaggi, l’intervallo di date e il formato JSON. Avvia l’esportazione.",
+            "Facebook prepara il file e ti avvisa quando è pronto, il che può richiedere tempo. Poi scarica lo ZIP.",
+            "Torna qui, scegli lo ZIP e poi la conversazione.",
+          ],
+        },
+        instagram: {
+          any: [
+            "In Instagram, apri il profilo, tocca ☰ e apri il Centro gestione account, oppure vai su accountscenter.instagram.com nel browser.",
+            "Scegli Le tue informazioni e autorizzazioni → Esporta le tue informazioni. Alcuni account mostrano Scarica le tue informazioni.",
+            "Scegli il tuo profilo Instagram e l’esportazione sul dispositivo.",
+            "Seleziona Messaggi, l’intervallo di date e il formato JSON. Avvia l’esportazione.",
+            "Instagram prepara il file e ti avvisa quando è pronto, il che può richiedere tempo. Poi scarica lo ZIP.",
+            "Torna qui, scegli lo ZIP e poi la conversazione.",
+          ],
+        },
+        line: {
+          phone: [
+            "Apri la conversazione in LINE e tocca ≡ in alto.",
+            "Tocca Impostazioni → Esporta cronologia chat. Alcune versioni mostrano Altre impostazioni → Esporta cronologia chat.",
+            "Salva il file .txt sul telefono o invialo a te stesso.",
+            "Torna qui, tocca Seleziona file di chat e scegli il file .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Apri la chat in KakaoTalk, tocca ≡ e poi l’icona ⚙.",
+            "Tocca Esporta messaggi. Solo testo crea un file .txt; se salvi tutti i messaggi, foto e video vanno in uno ZIP.",
+            "Salva il file sul telefono o invialo a te stesso.",
+            "Torna qui, tocca Seleziona file di chat e scegli il .txt o lo ZIP.",
+          ],
+          computer: [
+            "KakaoTalk per Windows esporta una chat come file .txt, KakaoTalk per Mac come file .csv.",
+            "Esporta la chat nell’app, poi trascina il file nel riquadro qui.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "Quale chat?",
