@@ -942,6 +942,26 @@ export default {
     messagesAnalyzedIn: "{count} messages • analysés en {time} ms",
     messagesRestored: "{count} messages • sans nouvel import",
     dismiss: "Fermer",
+    exportHelp: {
+      open: "Comment obtenir le fichier de ma discussion ?",
+      title: "Obtenir le fichier de votre discussion {messenger}",
+      intro:
+        "Cela prend environ une minute. Suivez les étapes sur votre téléphone, puis revenez sur cette page.",
+      remember:
+        "En enregistrant le fichier, notez le dossier, par exemple Sur mon iPhone ou Téléchargements. Vous l’y choisirez dans un instant.",
+      cantFind: "Vous ne trouvez pas le fichier ?",
+      tipIphone:
+        "iPhone : touchez Sélectionner le fichier, puis Parcourir, et ouvrez le dossier où vous l’avez enregistré. Un fichier dans iCloud Drive se télécharge quand vous le touchez.",
+      tipUnzipped:
+        "Si votre téléphone a décompressé le fichier, ouvrez le dossier et choisissez le fichier .txt qu’il contient.",
+      tipAndroid:
+        "Android : regardez dans Téléchargements. Ou ajoutez ce site à votre écran d’accueil ; vous pourrez alors partager l’export directement vers WhatsAnalyze.",
+      tipComputer:
+        "Sur un ordinateur : exportez sur votre téléphone, envoyez-vous le fichier (e-mail, AirDrop ou cloud), enregistrez-le, puis déposez-le dans la zone.",
+      afterError:
+        "Vous ne savez pas quel fichier choisir ? Voyez comment l’exporter",
+      close: "Fermer",
+    },
   },
   chatChooser: {
     title: "Quelle discussion ?",

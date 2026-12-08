@@ -1341,6 +1341,25 @@ export default {
     messagesAnalyzedIn: "{count} messages • analyzed in {time}ms",
     messagesRestored: "{count} messages • no new upload needed",
     dismiss: "Dismiss",
+    exportHelp: {
+      open: "How do I get my chat file?",
+      title: "Get your {messenger} chat file",
+      intro:
+        "It takes about a minute. Follow the steps on your phone, then come back to this page.",
+      remember:
+        "When you save the file, note the folder, for example On My iPhone or Downloads. You'll pick it from there in a moment.",
+      cantFind: "Can't find the file?",
+      tipIphone:
+        "iPhone: tap Select Chat File, then Browse, and open the folder you saved it in. A file in iCloud Drive downloads when you tap it.",
+      tipUnzipped:
+        "If your phone unzipped the file, open the folder and pick the .txt file inside.",
+      tipAndroid:
+        "Android: look in Downloads. Or add this site to your home screen; then you can share the export straight to WhatsAnalyze.",
+      tipComputer:
+        "On a computer: export on your phone, send the file to yourself (email, AirDrop or a cloud drive), save it, then drop it in the box.",
+      afterError: "Not sure which file to pick? See how to export it",
+      close: "Close",
+    },
   },
   // components/ChatChooser.vue: an export holding several chats (Signal's).
   chatChooser: {

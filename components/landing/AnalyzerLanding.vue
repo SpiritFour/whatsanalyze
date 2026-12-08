@@ -76,6 +76,7 @@
 
         <FileHandler
           :offer-sample="!isShowingChats"
+          :messenger="selectedMessenger"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
         >

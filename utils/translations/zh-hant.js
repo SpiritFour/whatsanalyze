@@ -1243,6 +1243,23 @@ export default {
     messagesAnalyzedIn: "{count} 則訊息 • 分析耗時 {time} 毫秒",
     messagesRestored: "{count} 則訊息 • 無需重新上傳",
     dismiss: "關閉",
+    exportHelp: {
+      open: "怎麼取得聊天檔案？",
+      title: "取得你的 {messenger} 聊天檔案",
+      intro: "大約一分鐘。在手機上照著步驟做，然後回到這個頁面。",
+      remember:
+        "儲存檔案時記下資料夾，例如「我的 iPhone」或「下載」。等一下就從那裡選取。",
+      cantFind: "找不到檔案？",
+      tipIphone:
+        "iPhone：點「選擇聊天檔案」，再點「瀏覽」，打開你儲存的資料夾。iCloud 雲碟裡的檔案點一下就會下載。",
+      tipUnzipped: "如果手機把檔案解壓縮了，打開資料夾，選裡面的 .txt 檔案。",
+      tipAndroid:
+        "Android：到「下載」裡找。或把這個網站加到主畫面，就能把匯出的檔案直接分享給 WhatsAnalyze。",
+      tipComputer:
+        "在電腦上：先在手機匯出，把檔案傳給自己（電子郵件、AirDrop 或雲端硬碟），儲存後拖進框內。",
+      afterError: "不確定要選哪個檔案？看看怎麼匯出",
+      close: "關閉",
+    },
   },
   chatChooser: {
     title: "要哪一個聊天？",

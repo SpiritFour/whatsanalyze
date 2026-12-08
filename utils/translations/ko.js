@@ -1318,6 +1318,25 @@ export default {
     messagesAnalyzedIn: "메시지 {count}개 • {time}ms에 분석됨",
     messagesRestored: "메시지 {count}개 • 새로 업로드할 필요 없음",
     dismiss: "닫기",
+    exportHelp: {
+      open: "채팅 파일은 어떻게 받나요?",
+      title: "{messenger} 채팅 파일 받기",
+      intro:
+        "1분 정도 걸려요. 휴대폰에서 단계를 따라 한 뒤 이 페이지로 돌아오세요.",
+      remember:
+        "파일을 저장할 때 폴더를 기억해 두세요. 예: 나의 iPhone 또는 다운로드. 잠시 후 거기서 파일을 고르게 됩니다.",
+      cantFind: "파일을 못 찾겠나요?",
+      tipIphone:
+        "iPhone: 채팅 파일 선택을 누른 뒤 둘러보기에서 저장한 폴더를 여세요. iCloud Drive에 있는 파일은 누르면 내려받아집니다.",
+      tipUnzipped:
+        "휴대폰이 압축을 풀었다면 폴더를 열고 안에 있는 .txt 파일을 고르세요.",
+      tipAndroid:
+        "Android: 다운로드 폴더를 확인하세요. 또는 이 사이트를 홈 화면에 추가하면 내보낸 파일을 WhatsAnalyze로 바로 공유할 수 있어요.",
+      tipComputer:
+        "컴퓨터에서: 휴대폰에서 내보낸 뒤 파일을 자신에게 보내고(이메일, AirDrop, 클라우드) 저장한 다음 상자에 끌어다 놓으세요.",
+      afterError: "어떤 파일을 골라야 할지 모르겠나요? 내보내는 방법 보기",
+      close: "닫기",
+    },
   },
   chatChooser: {
     title: "어느 채팅인가요?",

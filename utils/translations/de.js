@@ -1331,6 +1331,25 @@ export default {
     messagesAnalyzedIn: "{count} Nachrichten • analysiert in {time} ms",
     messagesRestored: "{count} Nachrichten • kein neuer Upload nötig",
     dismiss: "Schließen",
+    exportHelp: {
+      open: "Wie bekomme ich meine Chat-Datei?",
+      title: "So bekommst du deine {messenger}-Chat-Datei",
+      intro:
+        "Das dauert etwa eine Minute. Folge den Schritten auf deinem Handy und komm dann auf diese Seite zurück.",
+      remember:
+        "Merk dir beim Speichern den Ordner, zum Beispiel „Auf meinem iPhone“ oder „Downloads“. Gleich wählst du die Datei dort aus.",
+      cantFind: "Datei nicht gefunden?",
+      tipIphone:
+        "iPhone: Tippe auf Chat-Datei auswählen, dann auf Durchsuchen, und öffne den Ordner, in dem du sie gespeichert hast. Eine Datei in iCloud Drive wird beim Antippen geladen.",
+      tipUnzipped:
+        "Hat dein Handy die Datei entpackt, öffne den Ordner und wähle die .txt-Datei darin.",
+      tipAndroid:
+        "Android: Schau unter Downloads. Oder füge diese Seite zum Startbildschirm hinzu; dann kannst du den Export direkt an WhatsAnalyze teilen.",
+      tipComputer:
+        "Am Computer: Exportiere auf dem Handy, schick dir die Datei selbst (E-Mail, AirDrop oder Cloud-Speicher), speichere sie und zieh sie in das Feld.",
+      afterError: "Unsicher, welche Datei? So exportierst du sie",
+      close: "Schließen",
+    },
   },
   chatChooser: {
     title: "Welcher Chat?",

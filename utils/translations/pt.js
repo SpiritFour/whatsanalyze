@@ -934,6 +934,25 @@ export default {
     messagesAnalyzedIn: "{count} mensagens • analisadas em {time} ms",
     messagesRestored: "{count} mensagens • sem novo carregamento",
     dismiss: "Fechar",
+    exportHelp: {
+      open: "Como obtenho o arquivo da conversa?",
+      title: "Obtenha o arquivo da sua conversa do {messenger}",
+      intro:
+        "Leva cerca de um minuto. Siga os passos no seu celular e depois volte para esta página.",
+      remember:
+        "Ao salvar o arquivo, anote a pasta, por exemplo No Meu iPhone ou Downloads. Daqui a pouco você o escolhe de lá.",
+      cantFind: "Não encontra o arquivo?",
+      tipIphone:
+        "iPhone: toque em Selecionar arquivo de conversa, depois em Explorar, e abra a pasta onde o salvou. Um arquivo no iCloud Drive é baixado quando você toca nele.",
+      tipUnzipped:
+        "Se o celular descompactou o arquivo, abra a pasta e escolha o arquivo .txt que está dentro.",
+      tipAndroid:
+        "Android: procure em Downloads. Ou adicione este site à tela inicial; assim você pode compartilhar a exportação direto com o WhatsAnalyze.",
+      tipComputer:
+        "No computador: exporte no celular, envie o arquivo para você mesmo (e-mail, AirDrop ou nuvem), salve-o e arraste-o para a caixa.",
+      afterError: "Não sabe qual arquivo escolher? Veja como exportar",
+      close: "Fechar",
+    },
   },
   chatChooser: {
     title: "Qual conversa?",
