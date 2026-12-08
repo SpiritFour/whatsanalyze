@@ -5,32 +5,43 @@
       :breadcrumbs="breadcrumbs"
       :title="t('brandonPromo.heroTitle')"
       :subtitle="t('brandonPromo.heroSubtitle', prices)"
-      :cta-text="t('brandonPromo.heroCta')"
-      cta-to="#dropzone-slot"
       :note="t('brandonPromo.heroNote')"
-      @click="onCtaClick"
     >
       <!-- People searching for a code want to see the saving, so the offer
            is drawn as the voucher they came looking for. It is the regular
            first-month price, applied by Checkout: no code to enter. -->
       <div class="deal" data-testid="promo-deal">
-        <span class="deal__label mono-label">
-          <v-icon size="16">mdi-ticket-percent-outline</v-icon>
-          {{ t("brandonPromo.dealLabel") }}
-        </span>
-        <p class="deal__title">{{ t("brandonPromo.dealTitle") }}</p>
-        <div class="deal__price">
-          <span class="deal__amount">{{ prices.intro }}</span>
-          <s class="deal__was">{{ prices.price }}</s>
-          <span class="deal__off">
-            {{ t("brandonPromo.dealOff", prices) }}
+        <div class="deal__top">
+          <span class="deal__label mono-label">
+            <v-icon size="16">mdi-ticket-percent-outline</v-icon>
+            {{ t("brandonPromo.dealLabel") }}
           </span>
+          <p class="deal__title">{{ t("brandonPromo.dealTitle") }}</p>
+          <div class="deal__price">
+            <span class="deal__amount">{{ prices.intro }}</span>
+            <span class="deal__side">
+              <s class="deal__was">{{ prices.price }}</s>
+              <span class="deal__off">
+                {{ t("brandonPromo.dealOff", prices) }}
+              </span>
+            </span>
+          </div>
+          <p class="deal__terms">{{ t("brandonPromo.dealTerms", prices) }}</p>
         </div>
-        <p class="deal__terms">{{ t("brandonPromo.dealTerms", prices) }}</p>
-        <LandingButton :to="subscribePath" @click="trackSubscribe">
-          {{ t("brandonPromo.dealButton", prices) }}
-        </LandingButton>
-        <p class="deal__pdf">{{ t("brandonPromo.dealPdf", prices) }}</p>
+        <div class="deal__bottom">
+          <LandingButton :to="subscribePath" @click="trackSubscribe">
+            {{ t("brandonPromo.dealButton", prices) }}
+          </LandingButton>
+          <p class="deal__pdf">{{ t("brandonPromo.dealPdf", prices) }}</p>
+          <a
+            href="#dropzone-slot"
+            class="deal__free"
+            @click.prevent="onFreeClick"
+          >
+            {{ t("brandonPromo.heroCta") }}
+            <v-icon size="16">mdi-arrow-right</v-icon>
+          </a>
+        </div>
       </div>
     </LandingHero>
 
@@ -132,6 +143,8 @@ export default {
         icon: "mdi-cellphone-lock",
         title: t("brandonPromo.option1Title"),
         text: t("brandonPromo.option1Text"),
+        to: "#dropzone-slot",
+        linkText: t("brandonPromo.option1Link"),
       },
       {
         icon: "mdi-ticket-percent-outline",
@@ -185,7 +198,7 @@ export default {
         chatReady.value = true;
         if (acted.value) navigateTo(aiPath.value);
       },
-      onCtaClick: () => {
+      onFreeClick: () => {
         scrollToDropzone();
         analyticsTools.ctaClick(TOOL, "scroll_to_dropzone");
       },
@@ -195,15 +208,50 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-// A voucher: dashed edge, the price large, the old one struck through.
+// A ticket: the offer on top, a perforated tear line with notches cut
+// into both edges, the action below. The notches take the hero's colour.
+$deal-cut: 14px;
+
 .deal {
-  max-width: 420px;
-  margin: 2.5rem auto 0;
-  padding: 1.8rem 1.6rem 1.5rem;
-  border: 2px dashed rgba(33, 166, 141, 0.7);
+  max-width: 400px;
+  margin: 2rem auto 0;
+  border: 1px solid rgba(33, 166, 141, 0.45);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(160deg, #15302b 0%, #121c1f 70%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
   text-align: center;
+}
+
+.deal__top {
+  padding: 1.6rem 1.5rem 1.3rem;
+}
+
+.deal__bottom {
+  position: relative;
+  padding: 1.4rem 1.5rem 1.3rem;
+  border-top: 2px dashed rgba(33, 166, 141, 0.4);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -$deal-cut - 1px;
+    width: $deal-cut * 2;
+    height: $deal-cut * 2;
+    border-radius: 50%;
+    background: $wa-surface-dark;
+    border: 1px solid rgba(33, 166, 141, 0.45);
+  }
+
+  &::before {
+    left: -$deal-cut - 1px;
+    clip-path: inset(0 0 0 50%);
+  }
+
+  &::after {
+    right: -$deal-cut - 1px;
+    clip-path: inset(0 50% 0 0);
+  }
 }
 
 .deal__label {
@@ -220,49 +268,70 @@ export default {
 }
 
 .deal__title {
-  margin: 1rem 0 0.3rem;
-  font-size: 1.05rem;
+  margin: 0.9rem 0 0.4rem;
+  font-size: 1rem;
   font-weight: 600;
+  opacity: 0.9;
 }
 
 .deal__price {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.8rem;
 }
 
 .deal__amount {
-  font-size: clamp(2.8rem, 8vw, 3.6rem);
+  font-size: clamp(3rem, 9vw, 3.8rem);
   font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+// The old price and the badge stack beside the new one, so the row stays
+// one line on a phone.
+.deal__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
 }
 
 .deal__was {
-  font-size: 1.3rem;
-  opacity: 0.55;
+  font-size: 1.05rem;
+  color: rgba(245, 245, 247, 0.7);
 }
 
 .deal__off {
-  padding: 0.2rem 0.55rem;
-  border-radius: 8px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
   background: #21a68d;
   color: #fff;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .deal__terms {
-  margin: 0.8rem 0 1.3rem;
-  font-size: 0.9rem;
-  opacity: 0.75;
+  margin: 0.9rem 0 0;
+  font-size: 0.88rem;
+  opacity: 0.7;
 }
 
 .deal__pdf {
-  margin-top: 1.1rem;
+  margin: 1rem 0 0;
   font-size: 0.85rem;
   opacity: 0.7;
+}
+
+.deal__free {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.7rem;
+  color: #5fd3bc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 @media (min-width: 1000px) {

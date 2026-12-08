@@ -568,15 +568,15 @@ export const messages = {
       heroTitle:
         "Looking for a What Brandon Thinks promo code? Here's a better deal.",
       heroSubtitle:
-        "We couldn't find a public What Brandon Thinks code that works, and the ones on coupon sites aren't verified. WhatsAnalyze reads your WhatsApp chat with AI for free, and the deeper Pro analysis costs just {intro} for your first month.",
-      heroCta: "Try the free AI analysis",
+        "We couldn't find a public What Brandon Thinks code that works, and the ones on coupon sites aren't verified. WhatsAnalyze reads your chat with AI for free, and Pro costs just {intro} for the first month.",
+      heroCta: "Or try the free AI analysis first",
       heroNote:
         "No code needed · No account · In free mode your chat never leaves your device",
       dealLabel: "No code needed",
-      dealTitle: "Your first month of WhatsAnalyze Pro",
+      dealTitle: "First month of WhatsAnalyze Pro",
       dealOff: "−{percent}%",
       dealTerms:
-        "Then {price}/month, cancel anytime. The discount is applied automatically at checkout.",
+        "Then {price}/month, cancel anytime. Applied automatically at checkout.",
       dealButton: "Get Pro for {intro}",
       dealPdf:
         "Just want the PDF? The full chat PDF is {pdf} instead of {pdfList}, once.",
@@ -591,6 +591,7 @@ export const messages = {
       option2Text:
         "The deeper cloud AI analysis and unlimited PDF exports, {percent}% off your first month. Nothing to copy or enter.",
       option2Link: "See Pro",
+      option1Link: "Try it free",
       option3Title: "What Brandon Thinks' free preview",
       option3Text:
         "Its site shows part of your report before you pay. You don't need a code for that.",
@@ -3043,15 +3044,15 @@ export const messages = {
       heroTitle:
         "Du suchst einen What Brandon Thinks Gutscheincode? Hier ist ein besseres Angebot.",
       heroSubtitle:
-        "Wir haben keinen öffentlichen Code für What Brandon Thinks gefunden, der funktioniert, und die Codes auf Gutscheinseiten sind nicht geprüft. WhatsAnalyze liest deinen WhatsApp-Chat kostenlos mit KI, und die ausführliche Pro-Analyse kostet im ersten Monat nur {intro}.",
-      heroCta: "Kostenlose KI-Analyse starten",
+        "Wir haben keinen öffentlichen Code für What Brandon Thinks gefunden, der funktioniert, und die Codes auf Gutscheinseiten sind nicht geprüft. WhatsAnalyze liest deinen Chat kostenlos mit KI, und Pro kostet im ersten Monat nur {intro}.",
+      heroCta: "Oder erst die kostenlose KI-Analyse testen",
       heroNote:
         "Kein Code nötig · Kein Konto · Im kostenlosen Modus verlässt dein Chat nie dein Gerät",
       dealLabel: "Kein Code nötig",
-      dealTitle: "Dein erster Monat WhatsAnalyze Pro",
+      dealTitle: "Erster Monat WhatsAnalyze Pro",
       dealOff: "−{percent} %",
       dealTerms:
-        "Danach {price}/Monat, jederzeit kündbar. Der Rabatt wird beim Bezahlen automatisch abgezogen.",
+        "Danach {price}/Monat, jederzeit kündbar. Wird beim Bezahlen automatisch abgezogen.",
       dealButton: "Pro für {intro} holen",
       dealPdf:
         "Nur das PDF? Das komplette Chat-PDF kostet einmalig {pdf} statt {pdfList}.",
@@ -3066,6 +3067,7 @@ export const messages = {
       option2Text:
         "Die ausführliche Cloud-KI-Analyse und unbegrenzte PDF-Exporte, {percent} % günstiger im ersten Monat. Nichts zu kopieren oder einzugeben.",
       option2Link: "Pro ansehen",
+      option1Link: "Kostenlos testen",
       option3Title: "Die kostenlose Vorschau von What Brandon Thinks",
       option3Text:
         "Die Seite zeigt einen Teil deines Berichts, bevor du zahlst. Dafür brauchst du keinen Code.",
@@ -5496,15 +5498,15 @@ export const messages = {
       heroTitle:
         "¿Buscas un código promocional de What Brandon Thinks? Aquí tienes una oferta mejor.",
       heroSubtitle:
-        "No encontramos ningún código público de What Brandon Thinks que funcione, y los de las webs de cupones no están verificados. WhatsAnalyze analiza tu chat de WhatsApp con IA gratis, y el análisis Pro más completo cuesta solo {intro} el primer mes.",
-      heroCta: "Prueba el análisis con IA gratis",
+        "No encontramos ningún código público de What Brandon Thinks que funcione, y los de las webs de cupones no están verificados. WhatsAnalyze analiza tu chat con IA gratis, y Pro cuesta solo {intro} el primer mes.",
+      heroCta: "O prueba antes el análisis con IA gratis",
       heroNote:
         "Sin código · Sin cuenta · En el modo gratuito tu chat nunca sale de tu dispositivo",
       dealLabel: "Sin código",
-      dealTitle: "Tu primer mes de WhatsAnalyze Pro",
+      dealTitle: "Primer mes de WhatsAnalyze Pro",
       dealOff: "−{percent} %",
       dealTerms:
-        "Después {price}/mes, cancela cuando quieras. El descuento se aplica automáticamente al pagar.",
+        "Después {price}/mes, cancela cuando quieras. Se aplica automáticamente al pagar.",
       dealButton: "Consigue Pro por {intro}",
       dealPdf:
         "¿Solo quieres el PDF? El PDF completo del chat cuesta {pdf} en lugar de {pdfList}, una sola vez.",
@@ -5519,6 +5521,7 @@ export const messages = {
       option2Text:
         "El análisis con IA en la nube más completo y exportaciones PDF ilimitadas, con un {percent} % de descuento el primer mes. Nada que copiar ni introducir.",
       option2Link: "Ver Pro",
+      option1Link: "Pruébalo gratis",
       option3Title: "La vista previa gratuita de What Brandon Thinks",
       option3Text:
         "Su web muestra parte de tu informe antes de pagar. Para eso no necesitas ningún código.",
