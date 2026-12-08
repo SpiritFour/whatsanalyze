@@ -166,6 +166,29 @@ export function setContentGroup(path: string): void {
   });
 }
 
+const FIRST_LANDING_KEY = "wa-first-landing";
+
+/**
+ * Tags the visitor in GA4 with the page their first visit landed on, as the
+ * user property `first_landing`. GA4's own landing page is per session, so a
+ * visitor who reads the export guide, goes off to export the chat and comes
+ * back later, or comes back from Stripe, is filed under whatever that later
+ * session started on. Only a canonical path is kept, never a query.
+ * Call it before the `config` that sends the first page_view.
+ */
+export function setFirstLanding(path: string): void {
+  if (!ensureGtag()) return;
+  let first = cleanPath(path);
+  try {
+    const kept = window.localStorage.getItem(FIRST_LANDING_KEY);
+    if (kept) first = kept;
+    else window.localStorage.setItem(FIRST_LANDING_KEY, first);
+  } catch {
+    // Storage blocked: this session's landing page is the best there is.
+  }
+  window.gtag?.("set", "user_properties", { first_landing: first });
+}
+
 /**
  * Core event tracking function. `items` bypasses sanitizeParams, which would
  * stringify the array.

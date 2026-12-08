@@ -38,6 +38,42 @@ const openOwnStory = async (page) => {
   await expect(page.locator(".cover-names")).toHaveText("John & Jane");
 };
 
+test.describe("the Wrapped upload's analytics", () => {
+  const upload = async (page, name, mimeType, text) => {
+    await page.goto("/wrapped/");
+    await page
+      .locator("#dropzone-file")
+      .setInputFiles({ name, mimeType, buffer: Buffer.from(text) });
+    await expect
+      .poll(async () => (await gaEvents(page)).map((e) => e.name))
+      .toContain("file_parsed_error");
+    return gaEvents(page);
+  };
+
+  test("says why an upload failed, without the file's name", async ({
+    page,
+  }) => {
+    const events = await upload(
+      page,
+      "WhatsApp Chat with Jane.zip",
+      "application/zip",
+      "not a zip",
+    );
+    expect(
+      events.find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({ error_code: "unreadable_zip" });
+    expect(JSON.stringify(events)).not.toContain("Jane");
+  });
+
+  test("does not count a file without messages as read", async ({ page }) => {
+    const events = await upload(page, "notes.txt", "text/plain", "Buy milk");
+    expect(events.map((e) => e.name)).not.toContain("file_parsed_success");
+    expect(
+      events.find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({ error_code: "no_messages" });
+  });
+});
+
 test.describe("the Wrapped story", () => {
   test("waits for a guess, then shows the answer", async ({ page }) => {
     await openOwnStory(page);
