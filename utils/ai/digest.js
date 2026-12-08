@@ -1,5 +1,6 @@
 import { participantMessages } from "~/utils/utils";
 import { analyzeInactivity } from "~/utils/inactivity";
+import { idLine } from "~/utils/ai/ask/citations";
 
 /**
  * Reduce a chat to what an AI analysis is allowed to see.
@@ -197,6 +198,19 @@ function sharedCounts(messages, aliasOf) {
     };
   }
   return { conversations: inactivity.conversationInitiations.total, people };
+}
+
+/**
+ * Every message as a transcript line that starts with its message ID, for
+ * "Ask your chat": "[m412] 2026-01-01 12:00 Person A: hi". The ID is the
+ * message's index in `messages`, so a citation leads back to it
+ * (utils/ai/ask/citations.js).
+ *
+ * @param {{ t: number, a: string, x: string }[]} messages from buildDigest
+ * @returns {string[]}
+ */
+export function idLines(messages) {
+  return messages.map(idLine);
 }
 
 /**

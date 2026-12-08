@@ -25,10 +25,17 @@
         class="coach__bubble coach__bubble--support"
         role="alert"
       >
-        <strong>{{ t("toolsAi.coachSupportTitle") }}</strong>
-        <p>{{ t("toolsAi.coachSupportText") }}</p>
+        <!-- Someone under 18 and an adult: different help than a crisis -->
+        <strong>{{ t(supportKey("coachSupportTitle", turn.safety)) }}</strong>
+        <p>{{ t(supportKey("coachSupportText", turn.safety)) }}</p>
       </div>
-      <p v-else-if="turn.answer" class="coach__bubble">{{ turn.answer }}</p>
+      <p
+        v-else-if="turn.answer"
+        class="coach__bubble"
+        :class="{ 'coach__bubble--declined': turn.declined }"
+      >
+        {{ turn.answer }}
+      </p>
     </div>
 
     <div v-if="thinking" class="coach__thinking" role="status">
@@ -40,9 +47,42 @@
       {{ t(`toolsAi.error_${errorKey}`) }}
     </p>
 
-    <p v-if="needsMe && !sample" class="coach__hint">
-      {{ t("toolsAi.coachPickMe") }}
-    </p>
+    <!-- Before the first question: who the reader is, and that the chat
+         is theirs. Not for the sample: its answers were made in advance. -->
+    <div v-if="!sample && !confirmed" class="coach__gate">
+      <template v-if="needsMe">
+        <p class="coach__label">{{ t("toolsAi.coachWhoAmI") }}</p>
+        <div v-if="people.length <= MAX_PEOPLE_CHIPS" class="coach__kinds">
+          <button
+            v-for="person in people"
+            :key="person"
+            type="button"
+            class="chip"
+            @click="emit('update:me', person)"
+          >
+            {{ person }}
+          </button>
+        </div>
+        <select
+          v-else
+          class="coach__select"
+          :aria-label="t('toolsAi.coachWhoAmI')"
+          @change="pickMe"
+        >
+          <option value="" disabled selected>
+            {{ t("toolsAi.coachWhoAmI") }}
+          </option>
+          <option v-for="person in people" :key="person" :value="person">
+            {{ person }}
+          </option>
+        </select>
+      </template>
+      <label class="coach__check">
+        <input v-model="partOf" type="checkbox" />
+        <span>{{ t("toolsAi.coachPartOf") }}</span>
+      </label>
+      <p class="coach__hint">{{ t("toolsAi.coachGateHint") }}</p>
+    </div>
     <!-- The sample chat: its answers were made in advance, so these instead
          of a box anything could be typed into -->
     <div v-if="sample" class="coach__suggestions">
@@ -73,7 +113,7 @@
       <button
         type="submit"
         class="coach__send"
-        :disabled="thinking || !draft.trim()"
+        :disabled="thinking || !draft.trim() || !confirmed"
       >
         {{ t("toolsAi.coachSend") }}
       </button>
@@ -92,13 +132,24 @@ import { rememberLocalAiFailure } from "~/utils/library/device";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
-import { buildDigest, readerText, restoreNames } from "~/utils/ai/digest";
+import { participantMessages } from "~/utils/utils";
+import {
+  buildDigest,
+  idLines,
+  readerText,
+  restoreNames,
+  sample as sampleLines,
+} from "~/utils/ai/digest";
 import {
   buildCoachHistory,
-  isSafetyReply,
   isUnchangedRewrite,
   needsSupport,
 } from "~/utils/ai/coach";
+import {
+  checkedReply,
+  sentIds,
+  withoutCitations,
+} from "~/utils/ai/ask/citations";
 import {
   coachLocally,
   localCoachChars,
@@ -115,9 +166,11 @@ import {
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
   PREVIEW_TRANSCRIPT_CHARS,
+  coachOutcome,
   type AiLanguage,
   type CoachKind,
   type CoachTurn,
+  type SafetyReason,
 } from "~/functions/src/ai/insights";
 
 /**
@@ -152,21 +205,49 @@ const props = defineProps<{
   /** Which kind is picked to start with: reply help, for "What should I reply?". */
   initialKind?: CoachKind;
 }>();
-const emit = defineEmits<{ allowance: [CloudAllowance] }>();
+const emit = defineEmits<{
+  allowance: [CloudAllowance];
+  /** The reader said which participant they are, in the coach. */
+  "update:me": [string];
+}>();
 
 const { t } = useI18n();
 const subscriptionStore = useSubscriptionStore();
 
+/** Everyone who wrote, most active first, for "Which one is you?". */
+const people = computed(() => {
+  const counts = new Map<string, number>();
+  for (const m of participantMessages(props.chat) as ChatMessage[]) {
+    counts.set(m.author, (counts.get(m.author) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([name]) => name);
+});
+/** A big group gets a list to pick from instead of a wall of chips. */
+const MAX_PEOPLE_CHIPS = 8;
+
 /**
- * Reply help without knowing who the reader is: the model guesses whose
- * side the draft is from, and in testing it guessed wrong. Ask instead.
+ * Before the first question, the reader says which participant they are and
+ * that the chat is theirs. Without "me", reply help guesses whose side a
+ * draft is from (it guessed wrong in testing) and answers can't say "you".
+ * The coach is for people's own chats: one that isn't theirs is something
+ * it declines (insights.ts), and asking up front says so before anything is
+ * sent. A conversation already going was confirmed when it started.
  */
-const needsMe = computed(
-  () =>
-    kind.value === "reply" &&
-    !props.me &&
-    new Set(props.chat.map((m) => m.author).filter(Boolean)).size > 1,
+const needsMe = computed(() => !props.me && people.value.length > 1);
+const partOf = ref(false);
+const confirmed = computed(
+  () => turns.value.length > 0 || (partOf.value && !needsMe.value),
 );
+function pickMe(event: Event) {
+  const name = (event.target as HTMLSelectElement).value;
+  if (name) emit("update:me", name);
+}
+
+/** Translation keys: someone under 18 gets their own support text. */
+const supportKey = (key: string, reason?: SafetyReason | null) =>
+  `toolsAi.${key}${reason === "minor" ? "_minor" : ""}`;
 
 /** Free replies left today, once the first free reply has said. */
 const freeLeft = ref<number | null>(null);
@@ -192,6 +273,12 @@ interface Turn {
   reply?: string;
   answer?: string;
   support?: boolean;
+  /** Why the model handed over, when it said. */
+  safety?: SafetyReason | null;
+  /** The model declined (insights.ts DECLINE_REASONS); its words say why. */
+  declined?: string;
+  /** Message IDs the answer cites, all of them sent with it. */
+  cited?: string[];
 }
 const turns = ref<Turn[]>([]);
 
@@ -212,7 +299,8 @@ onMounted(async () => {
 const keepTurns = () =>
   void library.keepCoachTurns(props.chat, props.summary, turns.value);
 
-// Built once per chat: the same excerpts and placeholders every turn.
+// Built once per chat: the same excerpts and placeholders every turn, so
+// the cloud's prompt cache applies from the second turn on.
 const anonymized = computed(() =>
   buildDigest(
     props.chat,
@@ -222,6 +310,19 @@ const anonymized = computed(() =>
         : CLOUD_TRANSCRIPT_CHARS
       : localCoachChars(props.localModel!),
   ),
+);
+
+/**
+ * What the cloud reads: the same even sample as the report, each line
+ * starting with its message ID so answers can cite it.
+ */
+const cloudTranscript = computed(() =>
+  props.mode === "cloud"
+    ? sampleLines(
+        idLines(anonymized.value.messages),
+        props.free ? PREVIEW_TRANSCRIPT_CHARS : CLOUD_TRANSCRIPT_CHARS,
+      )
+    : "",
 );
 
 /** The sample's suggestions for the kind picked, and which were tried. */
@@ -245,7 +346,7 @@ async function askSample(turn: SampleCoachTurn) {
 
 async function send() {
   const text = draft.value.trim();
-  if (!text || thinking.value) return;
+  if (!text || thinking.value || !confirmed.value) return;
   errorKey.value = null;
   analyticsTools.aiCoachMessage(
     props.mode,
@@ -261,7 +362,7 @@ async function send() {
     });
     keepTurns();
     draft.value = "";
-    analyticsTools.aiCoachSafety("keywords");
+    analyticsTools.aiCoachSafety("keywords", "self_harm");
     return;
   }
 
@@ -284,7 +385,10 @@ async function send() {
   thinking.value = true;
   try {
     let reply: string;
+    let sent = new Set<string>();
     if (props.mode === "cloud") {
+      const transcript = cloudTranscript.value;
+      sent = sentIds(transcript);
       const cloud = await coachInCloud(
         useNuxtApp().$functions,
         props.free
@@ -294,10 +398,11 @@ async function send() {
               subscriptionId: subscriptionStore.getSubscriptionId!,
             },
         {
-          digest,
+          digest: { ...digest, transcript },
           language: props.language,
           kind: kind.value,
           history,
+          cite: true,
           ...options,
         },
       );
@@ -318,7 +423,7 @@ async function send() {
       // change it never made: say so, and keep the draft to try again.
       if (
         kind.value === "reply" &&
-        !isSafetyReply(reply) &&
+        coachOutcome(reply).kind === "answer" &&
         isUnchangedRewrite(reply, turn.sent)
       ) {
         errorKey.value = "coach_local_unchanged";
@@ -326,12 +431,18 @@ async function send() {
         return;
       }
     }
-    if (isSafetyReply(reply)) {
+    const outcome = coachOutcome(reply);
+    if (outcome.kind === "safety") {
       turn.support = true;
-      analyticsTools.aiCoachSafety("model");
+      turn.safety = outcome.reason;
+      analyticsTools.aiCoachSafety("model", outcome.reason);
     } else {
-      turn.reply = reply.slice(0, MAX_COACH_REPLY_CHARS);
-      turn.answer = restoreNames(reply, names);
+      // Only citations of messages that were sent stay, for the next turn;
+      // on screen, for now, the answer reads without them.
+      const checked = checkedReply(outcome.text, sent);
+      turn.reply = checked.slice(0, MAX_COACH_REPLY_CHARS);
+      turn.answer = restoreNames(withoutCitations(checked), names);
+      if (outcome.kind === "decline") turn.declined = outcome.reason ?? "other";
     }
     turns.value.push(turn);
     keepTurns();
@@ -403,6 +514,10 @@ async function send() {
       background: #e7f6f2;
     }
 
+    &--declined {
+      background: #f5f5f7;
+    }
+
     &--support {
       border-left: 4px solid #b45309;
 
@@ -421,6 +536,39 @@ async function send() {
   &__hint {
     font-size: 0.9rem;
     color: #b45309;
+  }
+
+  &__gate {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 16px;
+    background: #f5f5f7;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__select {
+    border: 1px solid rgba(29, 29, 31, 0.2);
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
+    color: #1d1d1f;
+  }
+
+  &__check {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    cursor: pointer;
+
+    input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: #21a68d;
+    }
   }
 
   &__error {

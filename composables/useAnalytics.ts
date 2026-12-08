@@ -477,9 +477,14 @@ export const analyticsTools = {
     });
   },
 
-  /** The coach showed support resources instead of an answer. */
-  aiCoachSafety(source: "keywords" | "model") {
-    trackEvent("ai_coach_safety", { source });
+  /**
+   * The coach showed support resources instead of an answer. `source`: the
+   * keyword check on what the reader typed, or the model's handover.
+   * `reason`: self_harm, danger or minor, as the model gave it (the keyword
+   * check is self-harm only); "unknown" when it gave none.
+   */
+  aiCoachSafety(source: "keywords" | "model", reason?: string | null) {
+    trackEvent("ai_coach_safety", { source, reason: reason ?? "unknown" });
   },
 
   /*
