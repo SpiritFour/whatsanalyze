@@ -11,6 +11,7 @@ const {
   activeSubscription,
   analyzeChat,
   expect,
+  otherChatFile,
   stubCallable,
   test,
 } = require("./fixtures");
@@ -273,6 +274,36 @@ test.describe("the analyzer's PDF", () => {
     await expect(page.locator("#pdf-print-frame")).toHaveCount(1, {
       timeout: 60_000,
     });
+  });
+
+  test("draws its charts ahead of time where no one sees or hears them", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+
+    // Near the download section the PDF's charts are drawn ahead of time:
+    // the analysis cards again, off screen
+    // (components/pdf/AnalyticsCapture.vue). They stay drawn, also after the
+    // next chat is uploaded.
+    await page.locator("#payButton").scrollIntoViewIfNeeded();
+    await expect(
+      page
+        .locator("[data-pdf-card=timeline]")
+        .getByText("Chat Timeline", { exact: true }),
+    ).toBeAttached();
+
+    // Hidden from assistive tech, so the analysis is still on the page once.
+    const timeline = page.getByRole("heading", {
+      name: "Chat Timeline",
+      exact: true,
+    });
+    await expect(timeline).toHaveCount(1);
+
+    // A second chat with the cards still drawn for the first: where a buyer
+    // is after a paid PDF, and where the analysis used to be found twice.
+    await analyzeChat(page, otherChatFile());
+    await expect(timeline).toHaveCount(1);
   });
 
   test("leads to the tool with the chat, for another look", async ({

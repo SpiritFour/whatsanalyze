@@ -5,6 +5,14 @@ description: "Step by step on iPhone, Android, WhatsApp Web, Windows and Mac, fo
 
 WhatsApp can save any chat, one-on-one or group, as a file: a text copy of every message with its date, time and sender, plus the photos and other media if you want them. Here is how on each device, and what you can do with the file afterwards.
 
+## [What does "Export chat" do?]{#what-is-export-chat}
+
+**Export chat** saves a copy of one chat as a file: a text file with every message, its date, time and sender, plus the photos and other media if you choose. The chat itself stays in WhatsApp exactly as it was: exporting deletes nothing. People use it to keep a copy, send a conversation to themselves or someone else, print it as a PDF or see its statistics.
+
+## [Does the other person know if I export a chat?]{#does-the-other-person-know}
+
+No. WhatsApp doesn't notify anyone when you export a chat, and nothing appears in the chat: the file is made on your own device. What the other person can do is stop exports before they happen. If someone has turned on **Restricted chat** (formerly Advanced chat privacy) for a chat, nobody in it can export it. In a one-on-one chat either of you can turn it on; in a group, the admins can. [WhatsApp's help page on Restricted chat](https://faq.whatsapp.com/715385484388016)
+
 ## [On iPhone]{#iphone}
 
 1. Open the chat or group you want to export.
@@ -31,9 +39,15 @@ WhatsApp Web and the Windows app can export chats too:
 3. Choose **All messages**, or **Custom date range** to export only part of the chat.
 4. Click **Export**.
 
-You get a ZIP file with the text only: WhatsApp Web and Windows leave out photos and other media, and view-once and disappearing messages. If **Export chat** isn't in the menu, update WhatsApp or reload WhatsApp Web, or export the chat on your phone instead.
+You get a ZIP file with the text only: WhatsApp Web and Windows leave out photos and other media, and view-once and disappearing messages.
 
 The Mac app works like the iPhone: click the contact's or group's name, then **Export chat**, and choose whether to include media.
+
+### [Export chat not available on WhatsApp Web?]{#export-chat-not-available}
+
+- **Reload or update.** Reload WhatsApp Web, or update the Windows app.
+- **Restricted chat is on.** If someone turned on **Restricted chat** (or the older Advanced chat privacy) for this chat, nobody can export it. With Restricted chat, WhatsApp Web and the desktop apps can't open the chat at all.
+- **Use your phone.** Export the chat on iPhone or Android instead, where you can also include media.
 
 ## With or without media?
 
@@ -49,6 +63,10 @@ The Mac app works like the iPhone: click the contact's or group's name, then **E
 - It is a copy, not a backup. WhatsApp can't import it again, so use WhatsApp's chat backup to move your chats to a new phone.
 - View-once messages are never exported.
 
+## [Analyze the chat with AI]{#ai}
+
+Want to know what the chat says about the two of you, not just what's in it? The [AI WhatsApp chat analyzer](/tools/ai-chat-analyzer/) reads the export and answers questions like who puts in more effort or whether they're into you. Your browser anonymizes the chat before any AI sees it: names become "Person A" and "Person B", and phone numbers, emails and links are removed. The preview is free.
+
 ## [Export a WhatsApp chat to PDF]{#pdf}
 
 WhatsApp has no PDF export of its own. [Open your export here](#dropzone-slot) and WhatsAnalyze turns it into one:
@@ -62,6 +80,6 @@ To play or transcribe voice messages, export with media and keep the original ZI
 
 ## Troubleshooting
 
-- **There is no "Export chat"**: update WhatsApp. On iPhone it is at the bottom of the contact or group info; on Android it is under ⋮ › **More**.
+- **There is no "Export chat"**: update WhatsApp. On iPhone it is at the bottom of the contact or group info; on Android it is under ⋮ › **More**. If it's still missing, the chat may have **Restricted chat** turned on: then nobody in it can export it.
 - **You have a file ending in .crypt14 or .crypt15**: that is WhatsApp's encrypted backup, which no other app can read. Export the chat as shown above instead.
 - **WhatsAnalyze finds no messages**: drop the ZIP or .txt exactly as WhatsApp made it, not a screenshot, a PDF or a backup.
