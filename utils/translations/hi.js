@@ -1335,6 +1335,101 @@ export default {
     messagesAnalyzedIn: "{count} मैसेज • {time}ms में विश्लेषित",
     messagesRestored: "{count} मैसेज • नई अपलोड की ज़रूरत नहीं",
     dismiss: "बंद करें",
+    exportHelp: {
+      open: "मैं अपनी चैट फ़ाइल कैसे पाऊँ?",
+      title: "अपनी {messenger} चैट फ़ाइल पाएँ",
+      intro:
+        "इसमें लगभग एक मिनट लगता है। अपने फ़ोन पर ये स्टेप करें, फिर इस पेज पर वापस आएँ।",
+      remember:
+        "फ़ाइल सेव करते समय फ़ोल्डर याद रखें, जैसे On My iPhone या Downloads। थोड़ी देर में आप उसे वहीं से चुनेंगे।",
+      cantFind: "फ़ाइल नहीं मिल रही?",
+      tipIphone:
+        "iPhone: चैट फ़ाइल चुनें पर टैप करें, फिर Browse, और वह फ़ोल्डर खोलें जहाँ आपने उसे सेव किया था। iCloud Drive की फ़ाइल टैप करने पर डाउनलोड होती है।",
+      tipUnzipped:
+        "अगर फ़ोन ने फ़ाइल अनज़िप कर दी है, तो फ़ोल्डर खोलें और उसके अंदर की .txt फ़ाइल चुनें।",
+      tipAndroid:
+        "Android: Downloads में देखें। या इस साइट को होम स्क्रीन पर जोड़ें; फिर आप एक्सपोर्ट सीधे WhatsAnalyze पर शेयर कर सकते हैं।",
+      tipComputer:
+        "कंप्यूटर पर: फ़ोन पर एक्सपोर्ट करें, फ़ाइल खुद को भेजें (ईमेल, AirDrop या क्लाउड), सेव करें, फिर बॉक्स में डालें।",
+      afterError: "कौन-सी फ़ाइल चुनें, पता नहीं? देखें कैसे एक्सपोर्ट करें",
+      close: "बंद करें",
+      introOther: "ऐप में ये स्टेप करें, फिर इस पेज पर वापस आएँ।",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "फ़ोन पर",
+        computer: "कंप्यूटर पर",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Signal खोलें, ऊपर बाईं ओर अपनी प्रोफ़ाइल फ़ोटो पर टैप करें, फिर Settings।",
+            "Chats पर टैप करें, फिर Export Chats, और Face ID, Touch ID या पासकोड से पुष्टि करें।",
+            "Export Without Media चुनें। फ़ोटो और वॉइस नोट रखने के लिए Export With Media चुनें।",
+            "Choose Folder पर टैप करें, Files ऐप में On My iPhone चुनें और पुष्टि करें।",
+            "जब Signal Chat Export Complete दिखाए, यहाँ वापस आएँ, चैट फ़ाइल चुनें पर टैप करें और signal-export फ़ोल्डर खोलें।",
+            "main.jsonl चुनें, फिर वह चैट जो आप चाहते हैं। एक्सपोर्ट में सारी चैट होती हैं; सिर्फ़ चुनी गई चैट का विश्लेषण होता है।",
+          ],
+          android: [
+            "Signal खोलें, अपनी प्रोफ़ाइल फ़ोटो पर टैप करें, फिर Settings।",
+            "Chats पर टैप करें, फिर Export chat history, और फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से अनलॉक करें।",
+            "Export without media चुनें। फ़ोटो और वॉइस नोट रखने के लिए Export with media चुनें।",
+            "Choose folder पर टैप करें, Downloads चुनें और Signal को उसका उपयोग करने दें।",
+            "जब Chat export complete दिखे, यहाँ वापस आएँ, चैट फ़ाइल चुनें पर टैप करें और Downloads में signal-export फ़ोल्डर खोलें।",
+            "main.jsonl चुनें, फिर वह चैट जो आप चाहते हैं। Export chat history नहीं दिख रहा? Play Store से Signal अपडेट करें।",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram चैट सिर्फ़ कंप्यूटर पर Telegram Desktop में एक्सपोर्ट करता है। उसे इंस्टॉल करें और लॉग इन करें।",
+            "चैट खोलें और ⋮ → Export chat history चुनें।",
+            "Format में Machine-readable JSON चुनें। चाहें तो Media में वॉइस मैसेज या फ़ोटो जोड़ें।",
+            "Export पर क्लिक करें और पूरा होने का इंतज़ार करें।",
+            "यहाँ वापस आएँ और result.json चुनें। मीडिया रखने के लिए पूरा एक्सपोर्ट फ़ोल्डर ज़िप करें और ZIP चुनें।",
+          ],
+        },
+        facebook: {
+          any: [
+            "Facebook में Settings से Accounts Center खोलें, या ब्राउज़र में accountscenter.facebook.com पर जाएँ।",
+            "Your information and permissions → Export your information चुनें। कुछ अकाउंट में Download your information दिखता है।",
+            "अपना Facebook profile चुनें, फिर Export to device।",
+            "Messages, तारीख की सीमा और फ़ॉर्मेट JSON चुनें। एक्सपोर्ट शुरू करें।",
+            "Facebook फ़ाइल तैयार करता है और तैयार होने पर बताता है, इसमें समय लग सकता है। फिर ZIP डाउनलोड करें।",
+            "यहाँ वापस आएँ, ZIP चुनें और फिर बातचीत।",
+          ],
+        },
+        instagram: {
+          any: [
+            "Instagram में अपनी प्रोफ़ाइल खोलें, ☰ पर टैप करें और Accounts Center खोलें, या ब्राउज़र में accountscenter.instagram.com पर जाएँ।",
+            "Your information and permissions → Export your information चुनें। कुछ अकाउंट में Download your information दिखता है।",
+            "अपनी Instagram profile चुनें, फिर Export to device।",
+            "Messages, तारीख की सीमा और फ़ॉर्मेट JSON चुनें। एक्सपोर्ट शुरू करें।",
+            "Instagram फ़ाइल तैयार करता है और तैयार होने पर बताता है, इसमें समय लग सकता है। फिर ZIP डाउनलोड करें।",
+            "यहाँ वापस आएँ, ZIP चुनें और फिर बातचीत।",
+          ],
+        },
+        line: {
+          phone: [
+            "LINE में बातचीत खोलें और ऊपर के कोने में ≡ पर टैप करें।",
+            "Settings → Export chat history पर टैप करें। कुछ वर्शन में Other settings → Export chat history दिखता है।",
+            ".txt फ़ाइल अपने फ़ोन में सेव करें या ख़ुद को भेजें।",
+            "यहाँ वापस आएँ, चैट फ़ाइल चुनें पर टैप करें और .txt फ़ाइल चुनें।",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "KakaoTalk में चैट रूम खोलें, ≡ और फिर ⚙ सेटिंग आइकन पर टैप करें।",
+            "Export Messages पर टैप करें। Send text only से .txt फ़ाइल मिलती है; सारे मैसेज सेव करने पर फ़ोटो और वीडियो ZIP में आते हैं।",
+            "फ़ाइल अपने फ़ोन में सेव करें या ख़ुद को भेजें।",
+            "यहाँ वापस आएँ, चैट फ़ाइल चुनें पर टैप करें और .txt फ़ाइल या ZIP चुनें।",
+          ],
+          computer: [
+            "KakaoTalk for Windows चैट रूम को .txt फ़ाइल के रूप में एक्सपोर्ट करता है, KakaoTalk for Mac .csv फ़ाइल के रूप में।",
+            "ऐप में चैट रूम एक्सपोर्ट करें, फिर फ़ाइल को यहाँ बॉक्स में डालें।",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "कौन सी चैट?",

@@ -14,6 +14,21 @@ export default {
     signalTitle: "WhatsAnalyze - Cómo pasar de WhatsApp a Signal",
     signalDescription:
       "Pasa de WhatsApp a Signal, transfiere chats de grupo y crea copias de seguridad.",
+    signalGuideTitle: "Cómo exportar un chat de Signal en iPhone o Android",
+    signalGuideDescription:
+      "Exporta tus chats de Signal con o sin archivos multimedia y abre el archivo para ver estadísticas, usar la IA o crear un PDF.",
+    signalAnalyzerTitle:
+      "Analizador de chats de Signal – Estadísticas, IA y PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Abre tu exportación de Signal. Consulta la actividad, las palabras y los emojis, haz una pregunta a la IA o crea un PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analizador de chats de Signal",
+    dropTitle: "Arrastra tu exportación de Signal aquí",
+    checkedNote: "Pasos actualizados el {date}",
+    nextText:
+      "Signal exporta todos los chats disponibles. Abre el archivo en el navegador y elige uno. Guarda el main.jsonl o el ZIP original en privado: elegir un chat no elimina los demás.",
+    ctaNote: "Se lee en tu navegador · ZIP o main.jsonl · Estadísticas gratis",
   },
   exportGuidePage: {
     heroCta: "¿Ya lo exportaste? Abre tu chat",
@@ -1301,6 +1316,101 @@ export default {
     messagesAnalyzedIn: "{count} mensajes • analizados en {time} ms",
     messagesRestored: "{count} mensajes • sin volver a subirlo",
     dismiss: "Cerrar",
+    exportHelp: {
+      open: "¿Cómo consigo el archivo del chat?",
+      title: "Consigue el archivo de tu chat de {messenger}",
+      intro:
+        "Tarda un minuto. Sigue los pasos en tu móvil y vuelve a esta página.",
+      remember:
+        "Al guardar el archivo, fíjate en la carpeta, por ejemplo En mi iPhone o Descargas. En un momento lo eliges desde ahí.",
+      cantFind: "¿No encuentras el archivo?",
+      tipIphone:
+        "iPhone: toca Seleccionar archivo de chat, luego Explorar, y abre la carpeta donde lo guardaste. Un archivo de iCloud Drive se descarga al tocarlo.",
+      tipUnzipped:
+        "Si tu móvil descomprimió el archivo, abre la carpeta y elige el archivo .txt que hay dentro.",
+      tipAndroid:
+        "Android: busca en Descargas. O añade esta web a tu pantalla de inicio; así puedes compartir la exportación directamente con WhatsAnalyze.",
+      tipComputer:
+        "En el ordenador: exporta en el móvil, envíate el archivo (correo, AirDrop o una nube), guárdalo y arrástralo a la casilla.",
+      afterError: "¿No sabes qué archivo elegir? Mira cómo exportarlo",
+      close: "Cerrar",
+      introOther: "Sigue los pasos en la app y vuelve a esta página.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "En el móvil",
+        computer: "En el ordenador",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Abre Signal, toca tu foto de perfil arriba a la izquierda y luego Ajustes.",
+            "Toca Chats, luego Exportar chats, y confirma con Face ID, Touch ID o tu código.",
+            "Elige exportar sin archivos multimedia. Con multimedia se conservan fotos y notas de voz.",
+            "Elige una carpeta en la app Archivos, por ejemplo En mi iPhone, y confírmala.",
+            "Cuando termine la exportación, vuelve aquí, toca Seleccionar archivo de chat y abre la carpeta signal-export.",
+            "Elige main.jsonl y luego el chat que quieras. La exportación contiene todos tus chats; solo se analiza el que elijas.",
+          ],
+          android: [
+            "Abre Signal, toca tu foto de perfil y luego Ajustes.",
+            "Toca Chats, luego Exportar historial de chats, y desbloquea con tu huella, tu cara o el bloqueo de pantalla.",
+            "Elige exportar sin archivos multimedia. Con multimedia se conservan fotos y notas de voz.",
+            "Elige la carpeta Descargas y permite que Signal la use.",
+            "Cuando termine la exportación, vuelve aquí, toca Seleccionar archivo de chat y abre la carpeta signal-export en Descargas.",
+            "Elige main.jsonl y luego el chat que quieras. ¿No ves Exportar historial de chats? Actualiza Signal en Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram solo exporta chats en Telegram Desktop, en el ordenador. Instálalo e inicia sesión.",
+            "Abre el chat y elige ⋮ → Exportar historial del chat.",
+            "En el formato, elige JSON legible por máquina. Añade fotos o notas de voz si las quieres.",
+            "Haz clic en Exportar y espera a que termine.",
+            "Vuelve aquí y elige result.json. Para conservar los archivos multimedia, comprime la carpeta completa y elige el ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "En Facebook, abre el Centro de cuentas desde la configuración, o ve a accountscenter.facebook.com en el navegador.",
+            "Elige Tu información y permisos → Exportar tu información. Algunas cuentas muestran Descargar tu información.",
+            "Elige tu perfil de Facebook y la opción de exportar al dispositivo.",
+            "Selecciona Mensajes, el intervalo de fechas y el formato JSON. Inicia la exportación.",
+            "Facebook prepara el archivo y te avisa cuando está listo, lo que puede tardar. Después descarga el ZIP.",
+            "Vuelve aquí, elige el ZIP y luego la conversación.",
+          ],
+        },
+        instagram: {
+          any: [
+            "En Instagram, abre tu perfil, toca ☰ y abre el Centro de cuentas, o ve a accountscenter.instagram.com en el navegador.",
+            "Elige Tu información y permisos → Exportar tu información. Algunas cuentas muestran Descargar tu información.",
+            "Elige tu perfil de Instagram y la opción de exportar al dispositivo.",
+            "Selecciona Mensajes, el intervalo de fechas y el formato JSON. Inicia la exportación.",
+            "Instagram prepara el archivo y te avisa cuando está listo, lo que puede tardar. Después descarga el ZIP.",
+            "Vuelve aquí, elige el ZIP y luego la conversación.",
+          ],
+        },
+        line: {
+          phone: [
+            "Abre la conversación en LINE y toca ≡ arriba.",
+            "Toca Ajustes → Exportar historial de chat. Algunas versiones muestran Otros ajustes → Exportar historial de chat.",
+            "Guarda el archivo .txt en tu móvil o envíatelo.",
+            "Vuelve aquí, toca Seleccionar archivo de chat y elige el archivo .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Abre la sala de chat en KakaoTalk, toca ≡ y luego el icono ⚙.",
+            "Toca Exportar mensajes. Solo texto genera un archivo .txt; si guardas todos los mensajes, las fotos y los vídeos van en un ZIP.",
+            "Guarda el archivo en tu móvil o envíatelo.",
+            "Vuelve aquí, toca Seleccionar archivo de chat y elige el .txt o el ZIP.",
+          ],
+          computer: [
+            "KakaoTalk para Windows exporta una sala de chat como archivo .txt y KakaoTalk para Mac como .csv.",
+            "Exporta la sala de chat en la app y arrastra el archivo a la casilla de aquí.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "¿Qué chat?",
@@ -1712,7 +1822,7 @@ export default {
       "Guarda el archivo y arrástralo a la casilla de arriba. Se lee en tu navegador.",
     guideLink: "Guía detallada de exportación para iPhone y Android",
     faqTitle: "Preguntas frecuentes",
-    faq1Q: "¿Existe un analizador de chats de WhatsApp con IA gratis?",
+    faq1Q: "¿Puedo analizar un chat con IA gratis?",
     faq1A:
       "Sí. La IA en la nube te da una vista previa gratis sin cuenta: el resumen, la respuesta a tu pregunta y un primer vistazo a cada sección. El informe completo en la nube forma parte de la suscripción de WhatsAnalyze. El modo en tu dispositivo es totalmente gratis y no necesita cuenta: un pequeño modelo de IA se descarga una vez en tu navegador y analiza el chat localmente, en los dispositivos que pueden ejecutarlo.",
     faq2Q: "¿Se sube mi chat cuando uso la IA?",

@@ -76,14 +76,31 @@
         {{ $t("toolDropzone.trySample") }}
       </button>
     </div>
+    <button
+      v-if="!processing && !sampleRequest && !isDragging && !wrongFile"
+      type="button"
+      class="file-handler__help"
+      data-testid="export-help-open"
+      @click="openHelp('link')"
+    >
+      <v-icon size="18">mdi-help-circle-outline</v-icon>
+      {{ $t("toolDropzone.exportHelp.open") }}
+    </button>
     <p v-if="sampleFailed" class="file-handler__error" role="alert">
       {{ $t("toolDropzone.sampleFailed") }}
     </p>
-    <p
-      v-if="wrongFile"
-      class="file-handler__error"
-      v-html="$t(fileErrorKey)"
-    ></p>
+    <template v-if="wrongFile">
+      <p class="file-handler__error" v-html="$t(fileErrorKey)"></p>
+      <button
+        type="button"
+        class="file-handler__help"
+        data-testid="export-help-open"
+        @click="openHelp('error')"
+      >
+        <v-icon size="18">mdi-help-circle-outline</v-icon>
+        {{ $t("toolDropzone.exportHelp.afterError") }}
+      </button>
+    </template>
     <p v-if="notice" class="file-handler__notice" role="status">
       {{ notice }}
     </p>
@@ -93,11 +110,22 @@
       role="status"
       v-html="$t('fileDone')"
     ></p>
+    <LazyExportHelpDialog
+      v-if="helpOpen"
+      :messenger="messenger"
+      :source="source"
+      @close="helpOpen = false"
+      @pick="pickFromHelp"
+    />
   </div>
 </template>
 
 <script>
-import { analyticsChat, analyticsTools } from "~/composables/useAnalytics";
+import {
+  analyticsChat,
+  analyticsSite,
+  analyticsTools,
+} from "~/composables/useAnalytics";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
@@ -108,7 +136,10 @@ import {
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
-import { chatMessenger } from "~/utils/messengers/supported";
+import {
+  chatMessenger,
+  SUPPORTED_MESSENGERS,
+} from "~/utils/messengers/supported";
 import {
   clearUpload,
   saveSelectedMedia,
@@ -121,6 +152,9 @@ export default {
     // Where the upload happened, for analytics: "home", "pwa".
     source: { type: String, default: "home" },
     offerSample: { type: Boolean, default: false },
+    // The app picked on the landing page (SUPPORTED_MESSENGERS), for the
+    // export help. WhatsApp when not given.
+    messenger: { type: Object, default: null },
   },
   emits: ["new_messages", "hide_explanation"],
   setup() {
@@ -137,6 +171,7 @@ export default {
       sampleFailed: false,
       // A line about something other than a chat: a restored backup.
       notice: "",
+      helpOpen: false,
     };
   },
   mounted() {
@@ -157,6 +192,19 @@ export default {
     this.sampleRequest?.abort();
   },
   methods: {
+    openHelp(trigger) {
+      this.helpOpen = true;
+      analyticsSite.exportHelp(
+        "open",
+        (this.messenger || SUPPORTED_MESSENGERS[0]).id,
+        this.source,
+        trigger,
+      );
+    },
+    pickFromHelp() {
+      this.helpOpen = false;
+      this.$refs.fileInput?.click();
+    },
     async loadSample() {
       const request = new AbortController();
       this.sampleRequest = request;
@@ -441,6 +489,28 @@ input[type="file"] {
   &:focus-visible {
     background: #e5e5ea;
     border-color: rgba(29, 29, 31, 0.2);
+  }
+}
+
+// Quiet, under the two buttons: for the visitor who doesn't have the file
+// yet, without competing with Select Chat File.
+.file-handler__help {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: $wa-radius-sm;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $wa-accent-dark;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: $wa-accent-soft;
   }
 }
 

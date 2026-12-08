@@ -35,6 +35,7 @@
       <input
         ref="fileInput"
         type="file"
+        :multiple="multiple"
         accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden-file-input"
         @change="onFileSelected"
@@ -53,7 +54,9 @@
         <h3 class="dropzone-title">
           {{ dropTitle || t("toolDropzone.dropTitle") }}
         </h3>
-        <p class="dropzone-subtitle">{{ t("toolDropzone.dropSubtitle") }}</p>
+        <p class="dropzone-subtitle">
+          {{ dropSubtitle || t("toolDropzone.dropSubtitle") }}
+        </p>
 
         <div class="action-buttons" @click.stop>
           <button type="button" class="btn-primary" @click="triggerFileDialog">
@@ -65,6 +68,16 @@
             {{ t("toolDropzone.trySample") }}
           </button>
         </div>
+
+        <button
+          type="button"
+          class="btn-help"
+          data-testid="export-help-open"
+          @click.stop="openHelp('link')"
+        >
+          <v-icon size="18" class="mr-1">mdi-help-circle-outline</v-icon>
+          {{ t("toolDropzone.exportHelp.open") }}
+        </button>
 
         <LibraryPicker @open="openSaved" />
       </div>
@@ -121,9 +134,25 @@
           >mdi-alert-circle-outline</v-icon
         >
         <span>{{ errorMessage }}</span>
+        <button
+          type="button"
+          class="btn-help btn-help--error"
+          data-testid="export-help-open"
+          @click="openHelp('error')"
+        >
+          {{ t("toolDropzone.exportHelp.afterError") }}
+        </button>
       </div>
       <p v-if="notice" class="dropzone-notice" role="status">{{ notice }}</p>
     </div>
+
+    <LazyExportHelpDialog
+      v-if="helpOpen"
+      :messenger="helpMessenger"
+      :source="surface"
+      @close="helpOpen = false"
+      @pick="pickFromHelp"
+    />
 
     <LibraryStatus
       v-if="hasLoadedFile && shownChat"
@@ -137,8 +166,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, shallowRef } from "vue";
-import { analyticsTools } from "~/composables/useAnalytics";
+import { computed, ref, shallowRef } from "vue";
+import { analyticsSite, analyticsTools } from "~/composables/useAnalytics";
 
 const { t } = useI18n();
 import {
@@ -167,7 +196,10 @@ import {
 } from "~/composables/useChatTool";
 import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
-import { chatMessenger } from "~/utils/messengers/supported";
+import {
+  chatMessenger,
+  getSupportedMessenger,
+} from "~/utils/messengers/supported";
 import { cleanPath } from "~/utils/cleanPath";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
 import { analyzeInactivity } from "~/utils/inactivity";
@@ -187,11 +219,18 @@ interface Props {
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
   dropTitle?: string;
+  dropSubtitle?: string;
+  multiple?: boolean;
+  // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
+  messenger?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   dropTitle: "",
+  dropSubtitle: "",
+  multiple: false,
+  messenger: "whatsapp",
 });
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
@@ -207,6 +246,7 @@ const emit = defineEmits<{
       messages: ChatMessage[];
       attachments: ChatAttachment[];
       source?: ChatSource;
+      messenger?: ParsedChat["messenger"];
       /** The sample chat, whose AI readings were made in advance. */
       sample?: boolean;
     },
@@ -246,6 +286,19 @@ function noteShown(messages: ChatMessage[]) {
   void library.adopt(messages).then((id) => {
     if (id) void library.setLastTool(id, toolPath);
   });
+}
+
+const helpOpen = ref(false);
+const helpMessenger = computed(() => getSupportedMessenger(props.messenger));
+
+function openHelp(trigger: "link" | "error") {
+  helpOpen.value = true;
+  analyticsSite.exportHelp("open", helpMessenger.value.id, surface, trigger);
+}
+
+function pickFromHelp() {
+  helpOpen.value = false;
+  triggerFileDialog();
 }
 
 function triggerFileDialog() {
@@ -424,6 +477,7 @@ function showChat(
     messages,
     attachments,
     source,
+    messenger,
     ...(sample ? { sample } : {}),
   });
 }
@@ -433,7 +487,7 @@ function showChat(
 // selected once there is one.
 onMounted(async () => {
   if (fileInput.value?.files?.length) {
-    void handleFile(fileInput.value.files[0]);
+    void handleFiles(Array.from(fileInput.value.files), "picker");
     return;
   }
   // The chat this visitor already has open, so they don't have to upload it
@@ -532,6 +586,7 @@ async function openSaved(id: string) {
         attachments: opened.attachments,
         durationMs: 0,
         source: opened.source ?? undefined,
+        messenger: opened.messenger,
       },
       opened.sourceName ?? opened.chat.title ?? "WhatsApp Chat",
     );
@@ -557,29 +612,23 @@ async function restoreBackup(file: File) {
 async function onFileSelected(event: Event) {
   const target = event.target as HTMLInputElement;
   if (!target.files || target.files.length === 0) return;
-  await handleFile(target.files[0]);
+  await handleFiles(Array.from(target.files), "picker");
 }
 
-async function handleFile(file: File) {
+async function handleFiles(files: File[], method: "picker" | "drop") {
+  const file = files[0];
+  if (!file) return;
+  if (files.length === 1 && method === "drop" && library.isBackupFile(file)) {
+    return restoreBackup(file);
+  }
   const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsTools.fileUploaded(props.toolType, fileType, "picker");
-  await processInput(file, file.name);
+  analyticsTools.fileUploaded(props.toolType, fileType, method);
+  await processInput(files.length === 1 ? file : files, file.name);
 }
 
 async function onDrop(event: DragEvent) {
   isDragging.value = false;
-  if (!event.dataTransfer?.files || event.dataTransfer.files.length === 0)
-    return;
-  const files = Array.from(event.dataTransfer.files);
-  const file = files[0];
-  if (files.length > 1) {
-    analyticsTools.fileUploaded(props.toolType, "txt", "drop");
-    return processInput(files, file.name);
-  }
-  if (library.isBackupFile(file)) return restoreBackup(file);
-  const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
-  analyticsTools.fileUploaded(props.toolType, fileType, "drop");
-  await processInput(file, file.name);
+  await handleFiles(Array.from(event.dataTransfer?.files ?? []), "drop");
 }
 async function loadSampleChat() {
   loading.value = true;
@@ -736,6 +785,29 @@ async function loadSampleChat() {
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
+}
+
+.btn-help {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #157a67;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(33, 166, 141, 0.1);
+  }
+}
+
+.btn-help--error {
+  margin: 0 0 0 8px;
+  padding: 0 4px;
 }
 
 .btn-primary {

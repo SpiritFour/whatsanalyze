@@ -8,6 +8,7 @@ import {
   siteBaseUrl,
 } from "./config/routes.js";
 import { staleAssetReloadScript } from "./config/stale-asset-reload.js";
+import { i18nMessagesHash } from "./config/i18n-messages-hash.js";
 
 const local = process.env.NUXT_ENV_LOCAL !== undefined;
 const runWithFunctions = process.env.NUXT_ENV_WITH_FUNCTIONS !== undefined;
@@ -299,6 +300,13 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl,
+    // The messages' URL changes with any text (config/i18n-messages-hash.js),
+    // so a cached copy from before a deploy is never read by the new pages.
+    serverRoutePrefix: `/_i18n/${i18nMessagesHash(
+      resolve("."),
+      JSON.parse(fs.readFileSync(resolve("node_modules/vuetify/package.json")))
+        .version,
+    )}`,
     defaultLocale: "en",
     strategy: "prefix_except_default",
     // GitHub Pages serves each prerendered page/index.html at page/ and 301s

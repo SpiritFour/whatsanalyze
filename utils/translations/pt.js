@@ -15,6 +15,22 @@ export default {
     signalTitle: "WhatsAnalyze - Como mudar do WhatsApp para o Signal",
     signalDescription:
       "Muda do WhatsApp para o Signal, transfere conversas de grupo e cria cópias de segurança.",
+    signalGuideTitle:
+      "Como exportar uma conversa do Signal no iPhone ou Android",
+    signalGuideDescription:
+      "Exporta as conversas do Signal com ou sem multimédia e abre o ficheiro para ver estatísticas, usar a IA ou criar um PDF.",
+    signalAnalyzerTitle:
+      "Analisador de conversas do Signal – Estatísticas, IA e PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Abre a exportação do Signal. Vê a atividade, as palavras e os emojis, faz uma pergunta à IA ou cria um PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analisador de conversas do Signal",
+    dropTitle: "Arrasta para aqui a exportação do Signal",
+    checkedNote: "Passos atualizados a {date}",
+    nextText:
+      "O Signal exporta todas as conversas disponíveis. Abre o ficheiro no navegador e escolhe uma. Mantém o main.jsonl ou o ZIP original privado: a escolha não elimina as outras conversas.",
+    ctaNote: "Lido no navegador · ZIP ou main.jsonl · Estatísticas grátis",
   },
   exportGuidePage: {
     heroCta: "Já exportou? Abra sua conversa",
@@ -934,6 +950,101 @@ export default {
     messagesAnalyzedIn: "{count} mensagens • analisadas em {time} ms",
     messagesRestored: "{count} mensagens • sem novo carregamento",
     dismiss: "Fechar",
+    exportHelp: {
+      open: "Como obtenho o arquivo da conversa?",
+      title: "Obtenha o arquivo da sua conversa do {messenger}",
+      intro:
+        "Leva cerca de um minuto. Siga os passos no seu celular e depois volte para esta página.",
+      remember:
+        "Ao salvar o arquivo, anote a pasta, por exemplo No Meu iPhone ou Downloads. Daqui a pouco você o escolhe de lá.",
+      cantFind: "Não encontra o arquivo?",
+      tipIphone:
+        "iPhone: toque em Selecionar arquivo de conversa, depois em Explorar, e abra a pasta onde o salvou. Um arquivo no iCloud Drive é baixado quando você toca nele.",
+      tipUnzipped:
+        "Se o celular descompactou o arquivo, abra a pasta e escolha o arquivo .txt que está dentro.",
+      tipAndroid:
+        "Android: procure em Downloads. Ou adicione este site à tela inicial; assim você pode compartilhar a exportação direto com o WhatsAnalyze.",
+      tipComputer:
+        "No computador: exporte no celular, envie o arquivo para você mesmo (e-mail, AirDrop ou nuvem), salve-o e arraste-o para a caixa.",
+      afterError: "Não sabe qual arquivo escolher? Veja como exportar",
+      close: "Fechar",
+      introOther: "Siga os passos no app e depois volte para esta página.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "No celular",
+        computer: "No computador",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Abra o Signal, toque na sua foto de perfil no canto superior esquerdo e depois em Configurações.",
+            "Toque em Conversas, depois em Exportar conversas, e confirme com Face ID, Touch ID ou seu código.",
+            "Escolha exportar sem mídia. Com mídia, você mantém fotos e mensagens de voz.",
+            "Escolha uma pasta no app Arquivos, por exemplo No Meu iPhone, e confirme.",
+            "Quando a exportação terminar, volte aqui, toque em Selecionar arquivo de conversa e abra a pasta signal-export.",
+            "Escolha main.jsonl e depois a conversa que quiser. A exportação traz todas as conversas; só a escolhida é analisada.",
+          ],
+          android: [
+            "Abra o Signal, toque na sua foto de perfil e depois em Configurações.",
+            "Toque em Conversas, depois em Exportar histórico de conversas, e desbloqueie com digital, rosto ou bloqueio de tela.",
+            "Escolha exportar sem mídia. Com mídia, você mantém fotos e mensagens de voz.",
+            "Escolha a pasta Downloads e permita que o Signal a use.",
+            "Quando a exportação terminar, volte aqui, toque em Selecionar arquivo de conversa e abra a pasta signal-export em Downloads.",
+            "Escolha main.jsonl e depois a conversa que quiser. Não aparece Exportar histórico de conversas? Atualize o Signal na Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "O Telegram só exporta conversas no Telegram Desktop, no computador. Instale-o e entre na sua conta.",
+            "Abra a conversa e escolha ⋮ → Exportar histórico da conversa.",
+            "No formato, escolha JSON legível por máquina. Inclua fotos ou mensagens de voz se quiser.",
+            "Clique em Exportar e espere terminar.",
+            "Volte aqui e escolha result.json. Para manter a mídia, compacte a pasta exportada inteira e escolha o ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "No Facebook, abra a Central de Contas pelas configurações, ou acesse accountscenter.facebook.com no navegador.",
+            "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
+            "Escolha seu perfil do Facebook e a opção de exportar para o dispositivo.",
+            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "O Facebook prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
+            "Volte aqui, escolha o ZIP e depois a conversa.",
+          ],
+        },
+        instagram: {
+          any: [
+            "No Instagram, abra seu perfil, toque em ☰ e abra a Central de Contas, ou acesse accountscenter.instagram.com no navegador.",
+            "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
+            "Escolha seu perfil do Instagram e a opção de exportar para o dispositivo.",
+            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "O Instagram prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
+            "Volte aqui, escolha o ZIP e depois a conversa.",
+          ],
+        },
+        line: {
+          phone: [
+            "Abra a conversa no LINE e toque em ≡ no topo.",
+            "Toque em Configurações → Exportar histórico de conversa. Algumas versões mostram Outras configurações → Exportar histórico de conversa.",
+            "Salve o arquivo .txt no celular ou envie para você mesmo.",
+            "Volte aqui, toque em Selecionar arquivo de conversa e escolha o arquivo .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Abra a sala de conversa no KakaoTalk, toque em ≡ e depois no ícone ⚙.",
+            "Toque em Exportar mensagens. Só texto gera um arquivo .txt; ao salvar todas as mensagens, fotos e vídeos vêm num ZIP.",
+            "Salve o arquivo no celular ou envie para você mesmo.",
+            "Volte aqui, toque em Selecionar arquivo de conversa e escolha o .txt ou o ZIP.",
+          ],
+          computer: [
+            "O KakaoTalk para Windows exporta uma sala de conversa como arquivo .txt, e o KakaoTalk para Mac como .csv.",
+            "Exporte a sala de conversa no app e arraste o arquivo para a caixa aqui.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "Qual conversa?",
@@ -1343,7 +1454,7 @@ export default {
       "Guarde o ficheiro e arraste-o para a caixa acima. É lido no seu navegador.",
     guideLink: "Guia de exportação detalhado para iPhone e Android",
     faqTitle: "Perguntas frequentes",
-    faq1Q: "Existe um analisador de conversas do WhatsApp com IA grátis?",
+    faq1Q: "Posso analisar uma conversa com IA gratuitamente?",
     faq1A:
       "Sim. A IA na nuvem dá-lhe uma pré-visualização grátis sem conta: o resumo, a resposta à sua pergunta e um primeiro olhar sobre cada secção. O relatório completo na nuvem faz parte da subscrição do WhatsAnalyze. O modo no seu dispositivo é totalmente grátis e não precisa de conta: um pequeno modelo de IA é transferido uma vez para o seu navegador e analisa a conversa localmente, nos dispositivos que o conseguem executar.",
     faq2Q: "A minha conversa é enviada quando uso a IA?",

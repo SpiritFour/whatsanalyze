@@ -3,7 +3,11 @@
     <LandingHero
       :breadcrumbs="breadcrumbs"
       :eyebrow="t('toolsAi.heroEyebrow')"
-      :title="t('toolsAi.heroTitle')"
+      :title="
+        isWhatsApp
+          ? t('toolsAi.heroTitle')
+          : t('messengerLanding.aiTitle', { messenger: messenger.name })
+      "
       :subtitle="t('toolsAi.heroSubtitle')"
       :note="t('toolsAi.heroNote')"
     >
@@ -11,6 +15,11 @@
         <ToolDropzone
           ref="dropzone"
           tool-type="ai"
+          :messenger="messenger.id"
+          :drop-title="
+            t('messengerLanding.upload', { messenger: messenger.name })
+          "
+          :drop-subtitle="isWhatsApp ? undefined : messenger.formats"
           @analyzed="onChatLoaded"
           @reset="reset"
         />
@@ -456,7 +465,7 @@
             {{ t("toolsAi.sampleYoursButton") }}
           </button>
           <NuxtLink
-            :to="localePath('how-to-export-your-whatsapp-chat')"
+            :to="guidePath"
             class="mode-card__link"
             @click="analyticsTools.ctaClick('ai_sample', 'export_guide')"
           >
@@ -482,7 +491,7 @@
             {{ t("toolsAi.tryCloud") }}
           </button>
           <LandingButton
-            :to="localePath({ path: '/', hash: '#results' })"
+            :to="localePath({ path: messenger.analyzer, hash: '#results' })"
             @click="analyticsTools.ctaClick('ai', 'full_analyzer')"
           >
             {{ t("toolsAi.fullAnalyzer") }}
@@ -503,12 +512,18 @@
     <LandingSection
       theme="light"
       :eyebrow="t('toolsAi.stepsEyebrow')"
-      :title="t('toolsAi.stepsTitle')"
+      :title="t('homeLanding.howToExport', { messenger: messenger.name })"
     >
-      <LandingSteps :steps="exportSteps" />
+      <LandingSteps v-if="isWhatsApp" :steps="exportSteps" />
+      <MessengerExportSteps v-else :messenger="messenger" />
       <p class="landing-page__guide-link">
-        <NuxtLink :to="localePath('how-to-export-your-whatsapp-chat')">
-          {{ t("toolsAi.guideLink") }} →
+        <NuxtLink :to="guidePath">
+          {{
+            isWhatsApp
+              ? t("toolsAi.guideLink")
+              : t("messengerLanding.guideLink", { messenger: messenger.name })
+          }}
+          →
         </NuxtLink>
       </p>
     </LandingSection>
@@ -547,7 +562,11 @@ import AiShareImage from "~/components/ai/AiShareImage.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 import { imageCardFor } from "~/utils/ai/shareImage";
-import type { ChatMessage } from "~/composables/useChatTool";
+import type { ChatMessage, Messenger } from "~/composables/useChatTool";
+import {
+  getSupportedMessenger,
+  messengerGuideLocation,
+} from "~/utils/messengers/supported";
 import { analyticsTools, type AiSource } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import {
@@ -704,6 +723,18 @@ const presets = computed(() => [
 // ?ask= and ?source= are read once it is mounted: read in setup, every
 // question a link picked was dropped.
 const router = useRouter();
+const mounted = ref(false);
+const importedMessenger = ref<Messenger>();
+const messenger = computed(() =>
+  getSupportedMessenger(
+    importedMessenger.value ??
+      (mounted.value ? router.currentRoute.value.query.messenger : undefined),
+  ),
+);
+const isWhatsApp = computed(() => messenger.value.id === "whatsapp");
+const guidePath = computed(() =>
+  localePath(messengerGuideLocation(messenger.value)),
+);
 let source: AiSource = "tool";
 /**
  * ?coach=reply, from "What should I reply?": the reader came for reply help,
@@ -711,6 +742,7 @@ let source: AiSource = "tool";
  */
 const coachFirst = ref(false);
 onMounted(() => {
+  mounted.value = true;
   const {
     ask,
     source: from,
@@ -1005,7 +1037,12 @@ function showWhereNext() {
   });
 }
 
-async function onChatLoaded(payload: { analysis: unknown; sample?: boolean }) {
+async function onChatLoaded(payload: {
+  analysis: unknown;
+  messenger?: Messenger;
+  sample?: boolean;
+}) {
+  importedMessenger.value = payload.sample ? undefined : payload.messenger;
   messages.value = (payload.analysis as { messages: ChatMessage[] }).messages;
   insights.value = null;
   errorKey.value = null;
@@ -1046,6 +1083,7 @@ async function onChatLoaded(payload: { analysis: unknown; sample?: boolean }) {
 }
 
 function reset() {
+  importedMessenger.value = undefined;
   messages.value = null;
   isSample.value = false;
   sampleReadings.value = null;

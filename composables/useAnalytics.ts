@@ -860,6 +860,20 @@ export const analyticsSite = {
     trackEvent("jump_to_upload", { source });
   },
 
+  /**
+   * The export help opened from the upload box: opened (from the link, or
+   * after a file that wasn't a chat), "Can't find the file?" expanded, or
+   * its Select Chat File tapped.
+   */
+  exportHelp(
+    action: "open" | "cant_find" | "pick",
+    messenger: string,
+    source: string,
+    trigger?: "link" | "error",
+  ) {
+    trackEvent("export_help", { action, messenger, source, trigger });
+  },
+
   pwaInstall(outcome: "accepted" | "dismissed") {
     trackEvent("pwa_install", { outcome });
   },

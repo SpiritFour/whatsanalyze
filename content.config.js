@@ -5,7 +5,10 @@ export default defineContentConfig({
     pages: defineCollection({
       type: "page",
       source: "**/*.md",
-      schema: z.object({}),
+      schema: z.object({
+        analyzerTitle: z.string().optional(),
+        analyzerDescription: z.string().optional(),
+      }),
     }),
   },
 });

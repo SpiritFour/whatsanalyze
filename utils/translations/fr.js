@@ -15,6 +15,22 @@ export default {
     signalTitle: "WhatsAnalyze - Comment passer de WhatsApp à Signal",
     signalDescription:
       "Passez de WhatsApp à Signal, transférez vos groupes et créez des sauvegardes.",
+    signalGuideTitle: "Exporter une conversation Signal sur iPhone ou Android",
+    signalGuideDescription:
+      "Exporte tes conversations Signal avec ou sans médias, puis ouvre le fichier pour voir les statistiques, utiliser l’IA ou créer un PDF.",
+    signalAnalyzerTitle:
+      "Analyseur de conversations Signal – Statistiques, IA et PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Ouvre ton export Signal. Consulte l’activité, les mots et les émojis, pose une question à l’IA ou crée un PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analyseur de conversations Signal",
+    dropTitle: "Glisse ton export Signal ici",
+    checkedNote: "Étapes mises à jour le {date}",
+    nextText:
+      "Signal exporte toutes les conversations disponibles. Ouvre le fichier dans ton navigateur et choisis une conversation. Garde le main.jsonl ou le ZIP original privé : le choix ne retire pas les autres conversations.",
+    ctaNote:
+      "Lecture dans ton navigateur · ZIP ou main.jsonl · Statistiques gratuites",
   },
   exportGuidePage: {
     heroCta: "Déjà exporté ? Ouvrez votre discussion",
@@ -942,6 +958,103 @@ export default {
     messagesAnalyzedIn: "{count} messages • analysés en {time} ms",
     messagesRestored: "{count} messages • sans nouvel import",
     dismiss: "Fermer",
+    exportHelp: {
+      open: "Comment obtenir le fichier de ma discussion ?",
+      title: "Obtenir le fichier de votre discussion {messenger}",
+      intro:
+        "Cela prend environ une minute. Suivez les étapes sur votre téléphone, puis revenez sur cette page.",
+      remember:
+        "En enregistrant le fichier, notez le dossier, par exemple Sur mon iPhone ou Téléchargements. Vous l’y choisirez dans un instant.",
+      cantFind: "Vous ne trouvez pas le fichier ?",
+      tipIphone:
+        "iPhone : touchez Sélectionner le fichier, puis Parcourir, et ouvrez le dossier où vous l’avez enregistré. Un fichier dans iCloud Drive se télécharge quand vous le touchez.",
+      tipUnzipped:
+        "Si votre téléphone a décompressé le fichier, ouvrez le dossier et choisissez le fichier .txt qu’il contient.",
+      tipAndroid:
+        "Android : regardez dans Téléchargements. Ou ajoutez ce site à votre écran d’accueil ; vous pourrez alors partager l’export directement vers WhatsAnalyze.",
+      tipComputer:
+        "Sur un ordinateur : exportez sur votre téléphone, envoyez-vous le fichier (e-mail, AirDrop ou cloud), enregistrez-le, puis déposez-le dans la zone.",
+      afterError:
+        "Vous ne savez pas quel fichier choisir ? Voyez comment l’exporter",
+      close: "Fermer",
+      introOther:
+        "Suivez les étapes dans l’application, puis revenez sur cette page.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "Sur le téléphone",
+        computer: "Sur un ordinateur",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Ouvrez Signal, touchez votre photo de profil en haut à gauche, puis Paramètres.",
+            "Touchez Conversations, puis Exporter les chats, et confirmez avec Face ID, Touch ID ou votre code.",
+            "Choisissez l’export sans médias. Avec les médias, les photos et messages vocaux sont gardés.",
+            "Choisissez un dossier dans l’app Fichiers, par exemple Sur mon iPhone, et confirmez.",
+            "Une fois l’export terminé, revenez ici, touchez Sélectionner le fichier et ouvrez le dossier signal-export.",
+            "Choisissez main.jsonl, puis la discussion voulue. L’export contient toutes vos discussions ; seule celle choisie est analysée.",
+          ],
+          android: [
+            "Ouvrez Signal, touchez votre photo de profil, puis Paramètres.",
+            "Touchez Conversations, puis Exporter l’historique, et déverrouillez avec votre empreinte, votre visage ou le verrouillage d’écran.",
+            "Choisissez l’export sans médias. Avec les médias, les photos et messages vocaux sont gardés.",
+            "Choisissez le dossier Téléchargements et autorisez Signal à l’utiliser.",
+            "Une fois l’export terminé, revenez ici, touchez Sélectionner le fichier et ouvrez le dossier signal-export dans Téléchargements.",
+            "Choisissez main.jsonl, puis la discussion voulue. Pas d’Exporter l’historique ? Mettez Signal à jour dans le Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram n’exporte les discussions que dans Telegram Desktop, sur ordinateur. Installez-le et connectez-vous.",
+            "Ouvrez la discussion et choisissez ⋮ → Exporter l’historique de la discussion.",
+            "Comme format, choisissez JSON lisible par machine. Ajoutez les photos ou messages vocaux si vous le souhaitez.",
+            "Cliquez sur Exporter et attendez la fin.",
+            "Revenez ici et choisissez result.json. Pour garder les médias, compressez tout le dossier d’export et choisissez le ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "Dans Facebook, ouvrez l’Espace Comptes depuis les paramètres, ou allez sur accountscenter.facebook.com dans un navigateur.",
+            "Choisissez Vos informations et autorisations → Exporter vos informations. Certains comptes affichent Télécharger vos informations.",
+            "Choisissez votre profil Facebook et l’export sur votre appareil.",
+            "Sélectionnez Messages, la période et le format JSON. Lancez l’export.",
+            "Facebook prépare le fichier et vous prévient quand il est prêt, ce qui peut prendre du temps. Téléchargez ensuite le ZIP.",
+            "Revenez ici, choisissez le ZIP, puis la discussion.",
+          ],
+        },
+        instagram: {
+          any: [
+            "Dans Instagram, ouvrez votre profil, touchez ☰ et ouvrez l’Espace Comptes, ou allez sur accountscenter.instagram.com dans un navigateur.",
+            "Choisissez Vos informations et autorisations → Exporter vos informations. Certains comptes affichent Télécharger vos informations.",
+            "Choisissez votre profil Instagram et l’export sur votre appareil.",
+            "Sélectionnez Messages, la période et le format JSON. Lancez l’export.",
+            "Instagram prépare le fichier et vous prévient quand il est prêt, ce qui peut prendre du temps. Téléchargez ensuite le ZIP.",
+            "Revenez ici, choisissez le ZIP, puis la discussion.",
+          ],
+        },
+        line: {
+          phone: [
+            "Ouvrez la conversation dans LINE et touchez ≡ en haut.",
+            "Touchez Paramètres → Exporter l’historique de discussion. Certaines versions affichent Autres paramètres → Exporter l’historique de discussion.",
+            "Enregistrez le fichier .txt sur votre téléphone ou envoyez-le-vous.",
+            "Revenez ici, touchez Sélectionner le fichier et choisissez le fichier .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Ouvrez la discussion dans KakaoTalk, touchez ≡ puis l’icône ⚙.",
+            "Touchez Exporter les messages. Texte seul donne un fichier .txt ; en enregistrant tous les messages, photos et vidéos s’ajoutent dans un ZIP.",
+            "Enregistrez le fichier sur votre téléphone ou envoyez-le-vous.",
+            "Revenez ici, touchez Sélectionner le fichier et choisissez le .txt ou le ZIP.",
+          ],
+          computer: [
+            "KakaoTalk pour Windows exporte une discussion en fichier .txt, KakaoTalk pour Mac en fichier .csv.",
+            "Exportez la discussion dans l’application, puis déposez le fichier dans la zone ici.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "Quelle discussion ?",
@@ -1360,8 +1473,7 @@ export default {
       "Enregistrez le fichier et déposez-le dans le cadre ci-dessus. Il est lu dans votre navigateur.",
     guideLink: "Guide d'export détaillé pour iPhone et Android",
     faqTitle: "Questions fréquentes",
-    faq1Q:
-      "Existe-t-il un analyseur de conversations WhatsApp par IA gratuit ?",
+    faq1Q: "Puis-je analyser une conversation avec l’IA gratuitement ?",
     faq1A:
       "Oui. L'IA dans le cloud vous offre un aperçu gratuit sans compte : le résumé, la réponse à votre question et un premier aperçu de chaque section. Le rapport complet dans le cloud fait partie de l'abonnement WhatsAnalyze. Le mode sur votre appareil est entièrement gratuit et sans compte : un petit modèle d'IA se télécharge une fois dans votre navigateur et analyse la conversation localement, sur les appareils capables de le faire tourner.",
     faq2Q: "Ma conversation est-elle envoyée quand j'utilise l'IA ?",

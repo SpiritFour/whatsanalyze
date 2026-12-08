@@ -42,7 +42,7 @@
         {{ t("results.status.emptyText") }}
       </p>
       <NuxtLink
-        :to="localePath('/wrapped')"
+        :to="localePath(wrappedLandingLocation(route.query.messenger))"
         class="mt-8 inline-block rounded-full bg-emerald-400 px-6 py-3 font-semibold text-black no-underline shadow-lg shadow-emerald-500/40 transition-colors hover:bg-emerald-300"
       >
         {{ t("results.status.emptyCta") }}
@@ -54,6 +54,7 @@
 <script lang="ts" setup>
 import { computed, onMounted, provide, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
+import { wrappedLandingLocation } from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
