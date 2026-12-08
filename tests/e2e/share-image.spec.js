@@ -199,3 +199,34 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
     }),
   ).toBeVisible();
 });
+
+test("the picture card is still there after a reload", async ({ page }) => {
+  await stubCallable(page, "getCheckoutSession", {
+    mode: "subscription",
+    payment_status: "paid",
+    subscription: "sub_test123",
+    customer_details: { email: "test@example.com" },
+  });
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+  await stubCallable(page, "analyzeChatAi", {
+    insights,
+    remaining: 4,
+    limit: 10,
+  });
+  await page.goto(
+    `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
+  );
+  await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+  await page.getByRole("button", { name: "Get my AI report" }).click();
+  const card = page.getByRole("region", {
+    name: "Turn this chat into a picture",
+  });
+  await expect(card).toBeAttached();
+
+  // Reloaded before any picture was made: the reading comes back from
+  // where it was kept, and so does the card to make one.
+  await page.reload();
+  await expect(card).toBeAttached();
+});

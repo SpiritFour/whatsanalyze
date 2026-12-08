@@ -403,10 +403,10 @@
 
         <!-- Pro: a picture of the chat's cast to share with the reading -->
         <AiShareImage
-          v-if="report && sharePlaceholders && isSubscriptionValid"
+          v-if="report?.imageCard && isSubscriptionValid"
           :key="report.insights.summary"
           :report="report"
-          :placeholders="sharePlaceholders"
+          :card="report.imageCard"
           :credentials="cloudCredentials"
           :language="language"
           @created="(url) => (sharePicture = { shown: insights, url })"
@@ -415,7 +415,7 @@
         <!-- The same encrypted share link as the analyzer's results, with
              the picture in it once there is one -->
         <ShareLinkButton
-          :capture="() => (picture ? { ...report, image: picture } : report)"
+          :capture="() => ({ ...report, imageCard: undefined, image: picture })"
           source="ai_report"
         />
 
@@ -545,6 +545,8 @@ import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareImage from "~/components/ai/AiShareImage.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
+import { imageCardFor } from "~/utils/ai/shareImage";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { analyticsTools, type AiSource } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
@@ -795,19 +797,8 @@ const reportQuestion = ref("");
 const reportAsked = ref<AiReportData["asked"]>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
-/**
- * The cloud reading in placeholders, for the share picture, and the picture
- * once made. Each is tied to the reading on screen, so another reading (or
- * an earlier one picked from a saved chat) shows neither.
- */
-const placeholders = shallowRef<{ shown: unknown; raw: ChatInsights } | null>(
-  null,
-);
-const sharePlaceholders = computed(() =>
-  placeholders.value && placeholders.value.shown === insights.value
-    ? placeholders.value.raw
-    : null,
-);
+/** What the share picture is drawn from, for the reading on screen. */
+const imageCard = shallowRef<ImageCard | null>(null);
 const sharePicture = shallowRef<{ shown: unknown; url: string } | null>(null);
 const picture = computed(() =>
   sharePicture.value && sharePicture.value.shown === insights.value
@@ -842,6 +833,7 @@ const report = computed<AiReportData | null>(() =>
         ranOn: ranOn.value ?? "local",
         coverage: coverage.value,
         locked: locked.value,
+        imageCard: imageCard.value,
       }
     : null,
 );
@@ -907,6 +899,7 @@ const readingId = ref<string | null>(null);
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
+  imageCard.value = r.imageCard ?? null;
   reportQuestion.value = r.question;
   reportAsked.value = r.asked ?? null;
   ranOn.value = r.ranOn;
@@ -1388,10 +1381,8 @@ async function run(mode: Mode, via?: "fallback") {
     insights.value = tidyInsights(restoreNames(result, names));
     // The share picture is drawn from the cloud's own words, before the
     // names went back in: kept beside the reading it belongs to.
-    placeholders.value =
-      mode === "cloud" && !locked.value
-        ? { shown: insights.value, raw: result }
-        : null;
+    imageCard.value =
+      mode === "cloud" && !locked.value ? imageCardFor(result) : null;
     coverage.value = {
       total: digest.totalMessages,
       from: digest.firstDate,
@@ -1504,6 +1495,7 @@ async function showSampleReading(via?: "fallback") {
     toReader: !!presets.value.find((p) => p.id === question.value)?.needsMe,
   };
   insights.value = tidyInsights(structuredClone(reading));
+  imageCard.value = null;
   coverage.value = {
     total: digest.totalMessages,
     from: digest.firstDate,

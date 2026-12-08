@@ -1,5 +1,6 @@
 import type { ChatInsights } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 
 /**
  * A finished AI report: what the page shows and what a share link carries.
@@ -25,6 +26,12 @@ export interface AiReport {
    * and shared the reading with it (components/ai/AiShareImage.vue).
    */
   image?: string | null;
+  /**
+   * What the share picture is drawn from: roles in placeholders, never names
+   * (utils/ai/shareImage.ts). Kept with the reading so it still works after
+   * a reload. Left out of share links.
+   */
+  imageCard?: ImageCard | null;
   /** Set on a reading sent to the other person in the chat: by whom. */
   sentBy?: { from: string } | null;
   ranOn: "local" | "cloud";

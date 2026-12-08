@@ -67,7 +67,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import * as Sentry from "@sentry/nuxt";
-import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
+import type { AiLanguage } from "~/functions/src/ai/insights";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -79,7 +80,6 @@ import {
 import {
   captionShareImage,
   dataUrlToFile,
-  imageCardFor,
   previewCopy,
 } from "~/utils/ai/shareImage";
 import { buildShareLinkUrl } from "~/utils/social/shareLink";
@@ -94,8 +94,8 @@ import { storeSharedAnalysis } from "~/utils/social/shareLinkStore";
 const props = defineProps<{
   /** The reading with the real names back in: what the link carries. */
   report: AiReport;
-  /** The same reading as the model wrote it, still in placeholders. */
-  placeholders: ChatInsights;
+  /** What the picture is drawn from, in placeholders (report.imageCard). */
+  card: ImageCard;
   credentials: () => { email: string; subscriptionId: string };
   /** The reader's language, for the funny line under the picture. */
   language: AiLanguage;
@@ -158,8 +158,8 @@ const ERRORS: Record<string, string> = {
 };
 
 async function create(trigger: "auto" | "button" | "again") {
-  const card = imageCardFor(props.placeholders);
-  if (!card || busy.value) return;
+  const card = props.card;
+  if (busy.value) return;
   busy.value = true;
   rough.value = null;
   errorKey.value = null;
@@ -203,7 +203,11 @@ async function create(trigger: "auto" | "button" | "again") {
  */
 async function makeLink(url: string) {
   const target = `${window.location.origin}${localePath("/s")}`;
-  const token = await storeSharedAnalysis({ ...props.report, image: url });
+  const token = await storeSharedAnalysis({
+    ...props.report,
+    imageCard: undefined,
+    image: url,
+  });
   if (sharePictureBase) {
     try {
       const id = await publishSharePictureInCloud(
