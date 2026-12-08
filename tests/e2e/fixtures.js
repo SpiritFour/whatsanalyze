@@ -320,8 +320,25 @@ const otherChatFile = () => {
   };
 };
 
+/**
+ * The coach asks who the reader is and that the chat is theirs before the
+ * first question (components/ai/AiCoach.vue): answer both. `me` is one of
+ * EXAMPLE_CHAT's people; leave it out when the page already knows.
+ */
+const passCoachGate = async (coach, me = "Jane Doe") => {
+  if (me)
+    await coach
+      .locator(".coach__gate")
+      .getByRole("button", { name: me })
+      .click();
+  // Ticking it confirms the gate, which then goes: click, not check().
+  await coach.getByLabel("I'm part of this chat").click();
+  await coach.locator(".coach__gate").waitFor({ state: "detached" });
+};
+
 module.exports = {
   EXAMPLE_CHAT,
+  passCoachGate,
   expectAnalysis,
   zipExport,
   STRIPE_CHECKOUT,
