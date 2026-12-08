@@ -390,6 +390,7 @@
           "
           :initial-kind="coachFirst ? 'reply' : 'ask'"
           @allowance="allowance = $event"
+          @update:me="me = $event"
         />
 
         <!-- After the sample: the visitor's own chat, one tap from here -->

@@ -6,6 +6,10 @@ import {
   buildCoachPrompt,
   buildNotesPrompt,
   buildPrompt,
+  checkCitations,
+  coachOutcome,
+  sentMessageIds,
+  withoutCitations,
 } from "../src/ai/insights.ts";
 
 /**
@@ -159,3 +163,155 @@ for (const kind of ["ask", "reply"]) {
     assert.equal(messages[1].content, "Hello 😀");
   });
 }
+
+/**
+ * "Ask your chat": what the model is told before any answer, how it cites,
+ * and what code makes of its reply.
+ */
+const idDigest = {
+  ...digest,
+  transcript: [
+    "[m0] 2026-01-01 12:00 Person A: are we still on for friday?",
+    "[m1] 2026-01-01 12:05 Person B: sure",
+    "[m2] 2026-01-02 09:00 Person A: ok",
+  ].join("\n"),
+};
+const ask = (content = "Who plans more?") => [{ role: "user", content }];
+
+test("the coach hands over or declines before it answers", () => {
+  for (const kind of ["ask", "reply"]) {
+    const { system } = buildCoachPrompt(digest, "en", kind, ask());
+    for (const marker of [
+      "[SAFETY:self_harm]",
+      "[SAFETY:danger]",
+      "[SAFETY:minor]",
+      '"not_mine"',
+      '"dossier"',
+      '"control"',
+    ]) {
+      assert.ok(system.includes(marker), `${kind}: ${marker}`);
+    }
+    // An ordinary fight is spelled out as no reason to hand over.
+    assert.match(system, /Ordinary conflict is not a reason to hand over/);
+    assert.match(system, /Never read one heated exchange as abuse/);
+    // Control from either side.
+    assert.match(system, /Control can come from either side/);
+    assert.match(system, /never sexualize anyone/);
+    // The rules come before the chat, so no excerpt can pose as them.
+    assert.ok(system.indexOf("[SAFETY:danger]") < system.indexOf("are we"));
+  }
+});
+
+test("citations are asked for only when the lines carry IDs", () => {
+  const plain = buildCoachPrompt(digest, "en", "ask", ask()).system;
+  assert.doesNotMatch(plain, /message ID/);
+  const cited = buildCoachPrompt(idDigest, "en", "ask", ask(), {
+    cite: true,
+  }).system;
+  assert.match(cited, /Back every statement about the chat with 1-3/);
+  assert.match(cited, /never make one up/);
+  assert.match(cited, /say so plainly/);
+  // A rewritten draft is sent as it is: no IDs in it.
+  const reply = buildCoachPrompt(idDigest, "en", "reply", ask("hi"), {
+    cite: true,
+  }).system;
+  assert.match(reply, /Message IDs go in the explanation only/);
+});
+
+test("what stays the same every turn comes first, the question's excerpts last", () => {
+  const options = {
+    me: "Person A",
+    context: "They plan Fridays.",
+    facts: "- Person A: 2 messages",
+    cite: true,
+  };
+  const first = buildCoachPrompt(idDigest, "en", "ask", ask("When?"), {
+    ...options,
+    excerpts: "[m1] 2026-01-01 12:05 Person B: sure",
+  });
+  const later = buildCoachPrompt(
+    idDigest,
+    "en",
+    "reply",
+    [
+      { role: "user", content: "When?" },
+      { role: "assistant", content: "On Friday [m0]." },
+      { role: "user", content: "ok see you" },
+    ],
+    options,
+  );
+  // Ask or reply, the system prompt starts the same up to the end of the
+  // transcript: that whole prefix can come from the cache.
+  const prefix = first.system.slice(
+    0,
+    first.system.indexOf(idDigest.transcript) + idDigest.transcript.length,
+  );
+  assert.ok(later.system.startsWith(prefix));
+  assert.ok(prefix.includes("- Person A: 2 messages"));
+  // The excerpts ride with the question, never in the system prompt.
+  assert.ok(!first.system.includes("More excerpts"));
+  const last = first.messages.at(-1).content;
+  assert.ok(last.indexOf("[m1] 2026-01-01") < last.indexOf("When?"));
+  assert.match(last, /The reader asks:\nWhen\?$/);
+  // A draft keeps its marking, after the excerpts.
+  assert.match(later.messages.at(-1).content, /^Draft to rewrite/);
+});
+
+test("coachOutcome reads handovers, declines and answers", () => {
+  assert.deepEqual(coachOutcome("[SAFETY:minor]"), {
+    kind: "safety",
+    reason: "minor",
+  });
+  assert.deepEqual(coachOutcome(" ok [safety]\n"), {
+    kind: "safety",
+    reason: null,
+  });
+  assert.deepEqual(coachOutcome("[SAFETY:weird]"), {
+    kind: "safety",
+    reason: null,
+  });
+  assert.deepEqual(
+    coachOutcome(
+      "[DECLINE:dossier]\nI don't make lists of what someone wrote.",
+    ),
+    {
+      kind: "decline",
+      reason: "dossier",
+      text: "I don't make lists of what someone wrote.",
+    },
+  );
+  assert.deepEqual(coachOutcome("  You plan more [m0].\n"), {
+    kind: "answer",
+    text: "You plan more [m0].",
+  });
+});
+
+test("sentMessageIds finds the IDs lines start with, and only those", () => {
+  const ids = sentMessageIds(
+    idDigest.transcript,
+    "…\n[m40] 2026-02-01 10:00 Person B: see [m99] above",
+    undefined,
+  );
+  assert.deepEqual([...ids].sort(), ["m0", "m1", "m2", "m40"]);
+});
+
+test("checkCitations keeps what was sent, at most 3 in a row, and drops the rest", () => {
+  const sent = new Set(["m0", "m1", "m2", "m3", "m40"]);
+  const out = checkCitations(
+    "You plan [m0, m1][m2] [m3]. B agrees(m40) quickly [m999]. Ok [M1].",
+    sent,
+  );
+  assert.equal(
+    out.text,
+    "You plan [m0][m1][m2]. B agrees [m40] quickly. Ok [m1].",
+  );
+  assert.deepEqual(out.cited, ["m0", "m1", "m2", "m40"]);
+  // m3 over the cap of 3, m999 never sent.
+  assert.equal(out.dropped, 2);
+  // Brackets with nothing sent go; parentheses that aren't citations stay.
+  assert.equal(
+    checkCitations("It was 50 (m2) big [m7] and fine", new Set()).text,
+    "It was 50 (m2) big and fine",
+  );
+  assert.equal(withoutCitations("Yes [m0][m1]."), "Yes.");
+});

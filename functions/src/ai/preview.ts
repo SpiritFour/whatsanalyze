@@ -62,3 +62,21 @@ export function clientIp(
     : forwardedFor;
   return header?.split(",").pop()?.trim() || fallback || "unknown";
 }
+
+/**
+ * A free coach reply reads what a free preview reads (`max`), no more. The page
+ * already sends that much; this holds for a client that doesn't. The
+ * question's own excerpts are kept first, up to half of it, then as much
+ * of the newest of the sample as still fits.
+ */
+export function capToPreview(
+  transcript: string,
+  excerpts: string | undefined,
+  max: number,
+): { transcript: string; excerpts?: string } {
+  const kept = (excerpts ?? "").slice(0, Math.floor(max / 2));
+  return {
+    transcript: transcript.slice(-(max - kept.length)),
+    excerpts: kept || undefined,
+  };
+}

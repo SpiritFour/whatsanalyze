@@ -11,6 +11,7 @@ const {
   analyzeChat,
   expect,
   expectAnalysis,
+  passCoachGate,
   stubCallable,
   test,
   zipExport,
@@ -289,6 +290,7 @@ test.describe("continue where you left off", () => {
       remaining: 3,
       limit: 10,
     });
+    await passCoachGate(report.locator(".coach"));
     await report.locator(".coach__input").fill("What should I bring up?");
     await report.getByRole("button", { name: "Send", exact: true }).click();
     await expect(report.getByText("Bring up the lost passport.")).toBeVisible();
