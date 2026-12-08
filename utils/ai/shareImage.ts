@@ -36,6 +36,63 @@ export function imageCardFor(insights: ChatInsights): ImageCard | null {
   };
 }
 
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * The card for a reading kept from before cards were saved with it: real
+ * names back to placeholders. Text that still names someone afterwards is
+ * left out, so no name ever reaches the cloud.
+ */
+export function imageCardFromNamed(
+  insights: ChatInsights,
+  participants: string[],
+): ImageCard | null {
+  const alias = (i: number) =>
+    `Person ${i < 26 ? "" : String.fromCharCode(64 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`;
+  // Full names first, then first names, longest first, as whole words.
+  const swaps = insights.people
+    .flatMap((p, i) => [
+      [p.name, alias(i)],
+      [p.name.split(/\s+/)[0], alias(i)],
+    ])
+    .filter(([name]) => name.length >= 2)
+    .sort((a, b) => b[0].length - a[0].length);
+  const tokens = [...participants, ...insights.people.map((p) => p.name)]
+    .flatMap((name) => name.split(/\s+/))
+    .filter((token) => token.length >= 3);
+  const named = (text: string) =>
+    tokens.some((t) =>
+      new RegExp(`(^|[^\\p{L}])${escape(t)}($|[^\\p{L}])`, "iu").test(text),
+    );
+  const swap = (text: string | null | undefined) => {
+    if (!text) return null;
+    let out = text;
+    for (const [name, a] of swaps)
+      out = out.replace(
+        new RegExp(`(^|[^\\p{L}])${escape(name)}(?=$|[^\\p{L}])`, "gu"),
+        `$1${a}`,
+      );
+    return named(out) ? null : out;
+  };
+  const vibe = swap(insights.vibe);
+  if (!vibe) return null;
+  return imageCardFor({
+    ...insights,
+    vibe,
+    summary: swap(insights.summary) ?? "",
+    people: insights.people.map((p, i) => ({
+      ...p,
+      name: alias(i),
+      role: swap(p.role) ?? "",
+    })),
+    topics: insights.topics.flatMap((topic) => {
+      const title = swap(topic.title);
+      return title ? [{ ...topic, title }] : [];
+    }),
+    highlights: insights.highlights.flatMap((h) => swap(h) ?? []),
+  });
+}
+
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();

@@ -561,7 +561,7 @@ import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareImage from "~/components/ai/AiShareImage.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
-import { imageCardFor } from "~/utils/ai/shareImage";
+import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
 import type { ChatMessage, Messenger } from "~/composables/useChatTool";
 import {
   getSupportedMessenger,
@@ -931,7 +931,12 @@ const readingId = ref<string | null>(null);
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
-  imageCard.value = r.imageCard ?? null;
+  // Readings kept before the card was saved with them: rebuilt from names.
+  imageCard.value =
+    r.imageCard ??
+    (r.ranOn === "cloud" && !r.locked
+      ? imageCardFromNamed(r.insights, people.value)
+      : null);
   reportQuestion.value = r.question;
   reportAsked.value = r.asked ?? null;
   ranOn.value = r.ranOn;
