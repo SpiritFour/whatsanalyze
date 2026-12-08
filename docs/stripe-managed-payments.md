@@ -170,9 +170,32 @@ you're done. They are test-mode only.
   still does.
 - Adaptive Pricing was on, as documented.
 - `amount_tax` is 0 until the customer enters an address at checkout.
-- The paid flow is **not checked yet**: tax line, Link receipt, webhook and
-  Firestore. That needs a test payment in the browser and the dev-project
-  functions deployed with the switch on.
+
+**Paid test (08.12.2026).** The intro checkout was paid with Stripe's test
+card and a German billing address:
+
+- Checkout showed "€4.99, then €9.99 per month", Link branding, and "Sold
+  through Link". The consent text reads "authorize Link to charge you …
+  This subscription is provided by whatsanalyze". The shop name is still
+  the account's public name until the GbR details are set.
+- **VAT:** €0.80 of the €4.99 (`total_taxes`: 80, `inclusive`,
+  `standard_rated`), which is 19 % included. The customer paid exactly
+  €4.99.
+- **Invoice:** issued by Stripe (`issuer.type: stripe`) under the name
+  `account_name: "Link"`. It has `billing_reason: subscription_create`,
+  `parent.subscription_details` with the subscription and the
+  `sales_model` metadata, the customer's email, and line
+  `unit_amount_decimal` 999. Those are all the fields `stripeWebhook` reads,
+  so unlocking Pro, the confirmation mail (€4.99 today, €9.99 on renewal)
+  and GA4 revenue (€4.19 net of VAT) take the same path as today.
+- **Statement descriptor:** `LINK.COM* WHATSANALYZE`.
+- **Balance:** €4.99 charged. The fee (€1.21) is €0.80 withheld VAT plus
+  €0.41 card processing (the test card is a US card: 3.15 % + €0.25). Net
+  is €3.78. The 3.5 % Managed Payments fee (≈ €0.17) did not appear on
+  this test transaction, so expect it in live mode or as a separate charge.
+- **Not checked:** the webhook writing Firestore end to end, and the
+  receipt email. That needs the dev functions deployed with the switch on
+  and a webhook endpoint in this account's test mode.
 
 ## Fees
 
