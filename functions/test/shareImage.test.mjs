@@ -68,7 +68,9 @@ test("every picture is in the brand colours, and in one non-realistic style", ()
 });
 
 test("'draw another one' goes through the styles in turn", () => {
-  const ids = [0, 1, 2, 3, 4, 5].map((i) => imageStyle(i).id);
+  const ids = [...Array(IMAGE_STYLES.length + 1).keys()].map(
+    (i) => imageStyle(i).id,
+  );
   assert.equal(
     new Set(ids.slice(0, IMAGE_STYLES.length)).size,
     IMAGE_STYLES.length,

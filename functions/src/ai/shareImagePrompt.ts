@@ -52,6 +52,12 @@ const PALETTE =
  */
 export const IMAGE_STYLES = [
   {
+    // Kurzgesagt-like, described rather than named: the model follows traits better than a studio's name.
+    id: "explainer",
+    prompt:
+      "Style: polished flat-vector explainer-animation illustration. Every member of the chat is a cute rounded creature (a soft blob, a little bird, a round critter) with big simple white eyes with dot pupils, tiny limbs and no realistic features, chosen and dressed to match their role. Clean geometric shapes without outlines, smooth subtle gradients, soft rim light and gentle glows, a deep layered background with atmospheric depth and a few floating particles or stars. Saturated, luminous colour on the darker brand tones, crisp and minimal, like a frame from a science explainer video, never realistic.",
+  },
+  {
     id: "creatures",
     prompt:
       "Style: whimsical flat illustration where every member of the chat is a funny invented creature (a different animal or a made-up blob-like creature each), chosen and dressed to match their role. Big expressive eyes, simple rounded shapes, bold clean outlines, flat colour with very light shading. Like a modern animated short or a children's book, never realistic.",

@@ -83,7 +83,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       image,
       mediaType: "image/jpeg",
       caption: "Twelve plans, zero trips, one lost passport.",
-      style: "creatures",
+      style: "explainer",
       remaining: 2,
       limit: 3,
     },
@@ -147,7 +147,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       .getByRole("button", { name: "Download the picture and copy the link" })
       .click(),
   ]);
-  expect(download.suggestedFilename()).toBe("whatsanalyze-chat-creatures.jpg");
+  expect(download.suggestedFilename()).toBe("whatsanalyze-chat-explainer.jpg");
   expect(published).toHaveLength(1);
   const sentPicture = published[0].postDataJSON().data;
   expect(sentPicture.title).toBe("Travel buddies");
