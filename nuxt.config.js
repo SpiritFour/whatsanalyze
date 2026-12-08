@@ -230,7 +230,7 @@ export default defineNuxtConfig({
       // the picture as its preview (functions/src/ai/sharePicture.ts). The
       // site itself is static and can't serve one per link (firebase.share.json).
       sharePictureBase: local
-        ? "https://us-central1-whatsanalyze-wrapped.cloudfunctions.net/sharePicture"
+        ? "https://whatsanalyze-share-dev.web.app"
         : "https://share.whatsanalyze.com",
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"

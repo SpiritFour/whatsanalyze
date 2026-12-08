@@ -171,7 +171,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await expect(card.getByText(/link to the reading is copied/)).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(
-    /https:\/\/us-central1-whatsanalyze-wrapped\.cloudfunctions\.net\/sharePicture\/p\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{80}$/,
+    /https:\/\/whatsanalyze-share-dev\.web\.app\/p\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{80}$/,
   );
   // The picture's id is made in the browser, so the link is known before
   // the tap (iOS opens a share sheet only straight from it).
