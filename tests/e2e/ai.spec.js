@@ -469,6 +469,8 @@ test.describe("AI chat analyzer: getting to a report", () => {
     });
     await openWithChat(page);
 
+    await expect(privateMode(page)).toContainText("not available here");
+    await openPrivateMode(page);
     await expect(
       page.getByText("This device can't run the on-device AI right now."),
     ).toBeVisible();
