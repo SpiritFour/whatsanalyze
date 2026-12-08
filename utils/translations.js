@@ -52,7 +52,7 @@ export const messages = {
       cardStatsTitle: "Chat statistics",
       cardStatsText:
         "Who writes the most, when you text, your top words and emojis. Free.",
-      cardAiTitle: "AI reading",
+      cardAiTitle: "AI chat analysis",
       cardAiText:
         "AI answers your question about the chat: who makes more effort, the vibe, recurring topics. On your device or anonymized in the cloud.",
       cardPdfTitle: "Chat as PDF",
@@ -646,6 +646,10 @@ export const messages = {
     // The closing slide of /wrapped/results, leading on to the AI analyzer.
     wrappedAiTeaser: {
       text: "Pick a question, then add the same chat export on the next page.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Want more than numbers? The AI reads the same chat and tells you who puts in more effort, the vibe and what keeps coming up.",
+      landingLink: "AI WhatsApp chat analyzer",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -1390,10 +1394,9 @@ export const messages = {
         "We can't tell whether you're on Wi-Fi. The on-device AI needs a one-time download of about {gb} GB — on mobile data that can use up your data plan or cost extra.",
       dataContinue: "Download anyway",
       dataCancel: "Wait for Wi-Fi",
-      seoTitle:
-        "AI WhatsApp Chat Analyzer – Relationship Reading, Free Preview",
+      seoTitle: "AI WhatsApp Chat Analyzer – AI Chat Analysis, Free Preview",
       seoDescription:
-        "Let AI read your WhatsApp chat: are they into you, who puts in more effort, what keeps coming up? Anonymized on your device first. Free preview.",
+        "AI chat analysis for WhatsApp: are they into you, who puts in more effort, what keeps coming up? Anonymized on your device first. Free preview, no account.",
       ogTitle: "AI WhatsApp Chat Analyzer",
       ogDescription:
         "Let AI read your WhatsApp chat and tell you who is who, how you interact and what you talk about — privately on your device or in the cloud.",
@@ -1580,6 +1583,12 @@ export const messages = {
       faq5Q: "Why doesn't the on-device AI work on my phone?",
       faq5A:
         "It needs WebGPU and roughly 1 GB of free memory for the AI model. Recent iPhones (iOS 26 or later) and most recent Android phones with Chrome can run it; older devices can't, and closing other apps helps. The cloud AI works everywhere.",
+      faq7Q: "Can I analyze a WhatsApp chat with ChatGPT?",
+      faq7A:
+        "You can paste or upload an exported chat into ChatGPT or another chatbot, but it then receives the chat as it is: real names, phone numbers and all. WhatsAnalyze is made for this one job. Your browser replaces names, phone numbers, emails and links before any AI sees the chat, the cloud AI reads up to about 10,000 messages in one go, and the answer comes as a report on the vibe, each person's role, how you interact and what keeps coming up. Or keep it all on your device with the on-device AI.",
+      faq8Q: "How does AI chat analysis work?",
+      faq8A:
+        "Export the chat in WhatsApp (“Without media” is enough) and drop the .zip or .txt file here. Your browser reads the file and anonymizes it. Pick a question, such as whether they're into you or who puts in more effort, and choose where the AI runs: anonymized in the cloud, ready in about 30 seconds, or on your own device. The AI then reads the chat and writes a report: a summary, the vibe, each person's role, how you interact, your recurring topics and the answer to your question.",
       ctaTitle: "Ready to see your chat through the eyes of AI?",
       ctaButton: "Upload your chat",
       ctaNote: "Private by design · You choose where the AI runs",
@@ -2459,7 +2468,7 @@ export const messages = {
       cardStatsTitle: "Chat-Statistiken",
       cardStatsText:
         "Wer am meisten schreibt, wann ihr schreibt, eure häufigsten Wörter und Emojis. Kostenlos.",
-      cardAiTitle: "KI-Auswertung",
+      cardAiTitle: "KI-Chat-Analyse",
       cardAiText:
         "Die KI beantwortet deine Frage zum Chat: wer sich mehr Mühe gibt, die Stimmung, wiederkehrende Themen. Auf deinem Gerät oder anonymisiert in der Cloud.",
       cardPdfTitle: "Chat als PDF",
@@ -3062,6 +3071,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Wähle eine Frage und lade auf der nächsten Seite denselben Chat-Export hoch.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Mehr als Zahlen? Die KI liest denselben Chat und sagt dir, wer sich mehr Mühe gibt, wie die Stimmung ist und was immer wieder Thema ist.",
+      landingLink: "WhatsApp Chat Analyse mit KI",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -3792,9 +3805,9 @@ export const messages = {
         "Wir können nicht erkennen, ob du im WLAN bist. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – über mobile Daten kann das dein Datenvolumen aufbrauchen oder extra kosten.",
       dataContinue: "Trotzdem laden",
       dataCancel: "Auf WLAN warten",
-      seoTitle: "KI WhatsApp Chat Analyse – Beziehung verstehen, gratis testen",
+      seoTitle: "WhatsApp Chat Analyse mit KI – Chat auswerten, gratis testen",
       seoDescription:
-        "Lass die KI euren WhatsApp-Chat lesen: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
+        "WhatsApp-Chat mit KI analysieren: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
       ogTitle: "KI WhatsApp Chat Analyse",
       ogDescription:
         "Lass die KI deinen WhatsApp-Chat lesen und dir sagen, wer wer ist, wie ihr miteinander umgeht und worüber ihr redet – privat auf deinem Gerät oder in der Cloud.",
@@ -3981,6 +3994,12 @@ export const messages = {
       faq5Q: "Warum läuft die KI auf meinem Handy nicht?",
       faq5A:
         "Sie braucht WebGPU und etwa 1 GB freien Speicher für das KI-Modell. Aktuelle iPhones (ab iOS 26) und die meisten neueren Android-Handys mit Chrome schaffen das, ältere Geräte nicht; andere Apps zu schließen hilft. Die Cloud-KI funktioniert überall.",
+      faq7Q: "Kann ich einen WhatsApp-Chat mit ChatGPT analysieren?",
+      faq7A:
+        "Du kannst einen exportierten Chat in ChatGPT oder einen anderen Chatbot kopieren oder hochladen. Der bekommt den Chat dann so, wie er ist: mit echten Namen, Telefonnummern und allem anderen. WhatsAnalyze ist genau für diese Aufgabe gemacht. Dein Browser ersetzt Namen, Telefonnummern, E-Mails und Links, bevor eine KI den Chat sieht, die Cloud-KI liest bis zu etwa 10.000 Nachrichten auf einmal, und die Antwort kommt als Bericht über die Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht und was immer wieder Thema ist. Oder alles bleibt auf deinem Gerät, mit der KI, die direkt dort läuft.",
+      faq8Q: "Wie funktioniert die KI-Chat-Analyse?",
+      faq8A:
+        "Exportiere den Chat in WhatsApp („Ohne Medien“ reicht) und zieh die .zip- oder .txt-Datei hierher. Dein Browser liest die Datei und anonymisiert sie. Wähle eine Frage, zum Beispiel ob die Person auf dich steht oder wer sich mehr Mühe gibt, und wo die KI läuft: anonymisiert in der Cloud, fertig in etwa 30 Sekunden, oder auf deinem eigenen Gerät. Die KI liest dann den Chat und schreibt einen Bericht: Zusammenfassung, Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und die Antwort auf deine Frage.",
       ctaTitle: "Bereit, deinen Chat mit den Augen der KI zu sehen?",
       ctaButton: "Chat hochladen",
       ctaNote: "Privat by Design · Du entscheidest, wo die KI läuft",
@@ -4856,7 +4875,7 @@ export const messages = {
       cardStatsTitle: "Estadísticas del chat",
       cardStatsText:
         "Quién escribe más, a qué horas, las palabras y emojis más usados. Gratis.",
-      cardAiTitle: "Lectura con IA",
+      cardAiTitle: "Análisis del chat con IA",
       cardAiText:
         "La IA responde a tu pregunta sobre el chat: quién se esfuerza más, el ambiente, los temas recurrentes. En tu dispositivo o anonimizado en la nube.",
       cardPdfTitle: "Chat en PDF",
@@ -5457,6 +5476,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Elige una pregunta y sube la misma exportación del chat en la página siguiente.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "¿Quieres más que números? La IA lee el mismo chat y te dice quién se esfuerza más, cuál es el ambiente y qué se repite.",
+      landingLink: "Analizador de chats de WhatsApp con IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -6173,9 +6196,9 @@ export const messages = {
         "No podemos saber si estás conectado a una red wifi. La IA en tu dispositivo necesita una descarga única de unos {gb} GB; con datos móviles puede agotar tu tarifa o costarte dinero.",
       dataContinue: "Descargar de todos modos",
       dataCancel: "Esperar a tener wifi",
-      seoTitle: "Analizador de WhatsApp con IA – Tu relación, prueba gratis",
+      seoTitle: "Analizador de chats de WhatsApp con IA – Pruébalo gratis",
       seoDescription:
-        "Deja que la IA lea tu chat de WhatsApp: ¿le gustas?, ¿quién se esfuerza más?, ¿qué se repite? Primero se anonimiza en tu dispositivo. Prueba gratis.",
+        "Analiza tu chat de WhatsApp con IA: ¿le gustas?, ¿quién se esfuerza más?, ¿qué se repite? Primero se anonimiza en tu dispositivo. Prueba gratis, sin cuenta.",
       ogTitle: "Analizador de chats de WhatsApp con IA",
       ogDescription:
         "Deja que la IA lea tu chat de WhatsApp y te diga quién es quién, cómo os relacionáis y de qué habláis — en privado en tu dispositivo o en la nube.",
@@ -6363,6 +6386,12 @@ export const messages = {
       faq5Q: "¿Por qué la IA local no funciona en mi móvil?",
       faq5A:
         "Necesita WebGPU y alrededor de 1 GB de memoria libre para el modelo de IA. Los iPhone recientes (iOS 26 o posterior) y la mayoría de móviles Android recientes con Chrome pueden ejecutarla; los dispositivos antiguos no, y cerrar otras apps ayuda. La IA en la nube funciona en todas partes.",
+      faq7Q: "¿Puedo analizar un chat de WhatsApp con ChatGPT?",
+      faq7A:
+        "Puedes pegar o subir un chat exportado a ChatGPT u otro chatbot, pero entonces lo recibe tal cual: con nombres reales, números de teléfono y todo lo demás. WhatsAnalyze está hecho justo para esto. Tu navegador sustituye nombres, teléfonos, correos y enlaces antes de que ninguna IA vea el chat, la IA en la nube lee hasta unos 10.000 mensajes de una vez y la respuesta llega como un informe sobre el ambiente, el papel de cada persona, cómo os relacionáis y lo que se repite. O hazlo todo en tu dispositivo con la IA local.",
+      faq8Q: "¿Cómo funciona el análisis de chats con IA?",
+      faq8A:
+        "Exporta el chat en WhatsApp («Sin archivos» basta) y arrastra aquí el archivo .zip o .txt. Tu navegador lo lee y lo anonimiza. Elige una pregunta, por ejemplo si le gustas o quién se esfuerza más, y dónde se ejecuta la IA: anonimizada en la nube, lista en unos 30 segundos, o en tu propio dispositivo. Después la IA lee el chat y escribe un informe: un resumen, el ambiente, el papel de cada persona, cómo os relacionáis, vuestros temas recurrentes y la respuesta a tu pregunta.",
       ctaTitle: "¿Listo para ver tu chat con los ojos de la IA?",
       ctaButton: "Sube tu chat",
       ctaNote: "Privado por diseño · Tú eliges dónde se ejecuta la IA",
@@ -7232,7 +7261,7 @@ export const messages = {
       cardStatsTitle: "Estatísticas da conversa",
       cardStatsText:
         "Quem escreve mais, em que horários, as palavras e emojis mais usados. Grátis.",
-      cardAiTitle: "Leitura com IA",
+      cardAiTitle: "Análise da conversa com IA",
       cardAiText:
         "A IA responde sua pergunta sobre a conversa: quem se esforça mais, o clima, os assuntos recorrentes. No seu aparelho ou anonimizada na nuvem.",
       cardPdfTitle: "Conversa em PDF",
@@ -7570,6 +7599,10 @@ export const messages = {
     analyzeYourChat: "Começar",
     wrappedAiTeaser: {
       text: "Escolha uma pergunta e envie a mesma exportação da conversa na página seguinte.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Quer mais do que números? A IA lê a mesma conversa e diz-lhe quem se esforça mais, qual é o ambiente e o que se repete.",
+      landingLink: "Análise de conversas do WhatsApp com IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -8293,9 +8326,9 @@ export const messages = {
         "Não conseguimos saber se está ligado a uma rede Wi-Fi. A IA no dispositivo precisa de uma transferência única de cerca de {gb} GB; com dados móveis pode esgotar o seu plano ou ter custos extra.",
       dataContinue: "Transferir na mesma",
       dataCancel: "Esperar pelo Wi-Fi",
-      seoTitle: "Analisador de WhatsApp com IA – A sua relação, teste grátis",
+      seoTitle: "Análise de conversas do WhatsApp com IA – Teste grátis",
       seoDescription:
-        "Deixe a IA ler a sua conversa do WhatsApp: a outra pessoa gosta de si, quem se esforça mais, o que se repete? Primeiro é anonimizada no seu dispositivo. Teste grátis.",
+        "Uma IA que analisa a sua conversa do WhatsApp: a outra pessoa gosta de si, quem se esforça mais, o que se repete? Anonimizada primeiro no seu dispositivo. Teste grátis.",
       ogTitle: "Analisador de conversas do WhatsApp com IA",
       ogDescription:
         "Deixe a IA ler a sua conversa do WhatsApp e dizer-lhe quem é quem, como interagem e sobre o que falam — em privado no seu dispositivo ou na nuvem.",
@@ -8483,6 +8516,12 @@ export const messages = {
       faq5Q: "Porque é que a IA local não funciona no meu telemóvel?",
       faq5A:
         "Precisa de WebGPU e de cerca de 1 GB de memória livre para o modelo de IA. iPhones recentes (iOS 26 ou posterior) e a maioria dos telemóveis Android recentes com Chrome conseguem; dispositivos mais antigos não, e fechar outras apps ajuda. A IA na nuvem funciona em todo o lado.",
+      faq7Q: "Posso analisar uma conversa do WhatsApp com o ChatGPT?",
+      faq7A:
+        "Pode colar ou carregar uma conversa exportada no ChatGPT ou noutro chatbot, mas ele recebe a conversa tal como está: com nomes reais, números de telefone e tudo o resto. O WhatsAnalyze é feito precisamente para isto. O seu navegador substitui nomes, números, e-mails e links antes de qualquer IA ver a conversa, a IA na nuvem lê até cerca de 10 000 mensagens de uma vez e a resposta chega como um relatório sobre o ambiente, o papel de cada pessoa, como interagem e o que se repete. Ou faça tudo no seu dispositivo com a IA local.",
+      faq8Q: "Como funciona a análise de conversas com IA?",
+      faq8A:
+        "Exporte a conversa no WhatsApp («Sem multimédia» chega) e arraste para aqui o ficheiro .zip ou .txt. O seu navegador lê o ficheiro e anonimiza-o. Escolha uma pergunta, por exemplo se a outra pessoa gosta de si ou quem se esforça mais, e onde a IA corre: anonimizada na nuvem, pronta em cerca de 30 segundos, ou no seu próprio dispositivo. A IA lê então a conversa e escreve um relatório: um resumo, o ambiente, o papel de cada pessoa, como interagem, os vossos temas recorrentes e a resposta à sua pergunta.",
       ctaTitle: "Pronto para ver a sua conversa pelos olhos da IA?",
       ctaButton: "Carregar a conversa",
       ctaNote: "Privado por conceção · Escolhe onde a IA corre",
@@ -9612,7 +9651,7 @@ export const messages = {
       cardStatsTitle: "Statistiques de la discussion",
       cardStatsText:
         "Qui écrit le plus, à quelles heures, les mots et emojis les plus utilisés. Gratuit.",
-      cardAiTitle: "Lecture par IA",
+      cardAiTitle: "Analyse de conversation par IA",
       cardAiText:
         "L'IA répond à votre question sur la discussion : qui fait le plus d'efforts, l'ambiance, les sujets récurrents. Sur votre appareil ou anonymisée dans le cloud.",
       cardPdfTitle: "Discussion en PDF",
@@ -9955,6 +9994,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Choisissez une question, puis ajoutez le même export de la conversation à la page suivante.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Envie de plus que des chiffres ? L'IA lit la même conversation et vous dit qui fait le plus d'efforts, quelle est l'ambiance et ce qui revient.",
+      landingLink: "Analyse de conversation WhatsApp par IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -10684,9 +10727,9 @@ export const messages = {
         "Nous ne pouvons pas savoir si vous êtes en Wi-Fi. L'IA sur l'appareil nécessite un téléchargement unique d'environ {gb} Go ; en données mobiles, cela peut épuiser votre forfait ou entraîner des frais.",
       dataContinue: "Télécharger quand même",
       dataCancel: "Attendre le Wi-Fi",
-      seoTitle: "Analyse WhatsApp par IA – Votre relation, essai gratuit",
+      seoTitle: "Analyse de conversation WhatsApp par IA – Essai gratuit",
       seoDescription:
-        "Laissez l'IA lire votre conversation WhatsApp : lui plaisez-vous, qui fait le plus d'efforts, qu'est-ce qui revient ? Anonymisée sur votre appareil. Essai gratuit.",
+        "Analysez votre conversation WhatsApp avec l'IA : lui plaisez-vous, qui fait le plus d'efforts, qu'est-ce qui revient ? Anonymisée sur votre appareil. Essai gratuit.",
       ogTitle: "Analyse de conversation WhatsApp par IA",
       ogDescription:
         "Laissez l'IA lire votre conversation WhatsApp et vous dire qui est qui, comment vous échangez et de quoi vous parlez — en privé sur votre appareil ou dans le cloud.",
@@ -10878,6 +10921,12 @@ export const messages = {
         "Pourquoi l'IA locale ne fonctionne-t-elle pas sur mon téléphone ?",
       faq5A:
         "Elle a besoin de WebGPU et d'environ 1 Go de mémoire libre pour le modèle d'IA. Les iPhone récents (iOS 26 ou plus) et la plupart des téléphones Android récents avec Chrome en sont capables, les appareils plus anciens non ; fermer d'autres applications aide. L'IA dans le cloud fonctionne partout.",
+      faq7Q: "Puis-je analyser une conversation WhatsApp avec ChatGPT ?",
+      faq7A:
+        "Vous pouvez coller ou importer une conversation exportée dans ChatGPT ou un autre chatbot, mais il la reçoit alors telle quelle : avec les vrais noms, les numéros de téléphone et tout le reste. WhatsAnalyze est fait pour exactement cela. Votre navigateur remplace noms, numéros, e-mails et liens avant qu'une IA ne voie la conversation, l'IA dans le cloud lit jusqu'à environ 10 000 messages d'un coup, et la réponse arrive sous forme de rapport sur l'ambiance, le rôle de chacun, votre façon d'échanger et ce qui revient. Ou gardez tout sur votre appareil avec l'IA locale.",
+      faq8Q: "Comment fonctionne l'analyse de conversation par IA ?",
+      faq8A:
+        "Exportez la conversation dans WhatsApp (« Sans médias » suffit) et déposez ici le fichier .zip ou .txt. Votre navigateur le lit et l'anonymise. Choisissez une question, par exemple si vous lui plaisez ou qui fait le plus d'efforts, et où l'IA tourne : anonymisée dans le cloud, prête en 30 secondes environ, ou sur votre propre appareil. L'IA lit alors la conversation et rédige un rapport : un résumé, l'ambiance, le rôle de chacun, votre façon d'échanger, vos sujets récurrents et la réponse à votre question.",
       ctaTitle: "Prêt à voir votre conversation avec les yeux de l'IA ?",
       ctaButton: "Importer votre conversation",
       ctaNote: "Confidentiel par conception · Vous choisissez où tourne l'IA",
@@ -12010,7 +12059,7 @@ export const messages = {
       cardStatsTitle: "Statistiche della chat",
       cardStatsText:
         "Chi scrive di più, a che ore, le parole e le emoji più usate. Gratis.",
-      cardAiTitle: "Lettura con l'IA",
+      cardAiTitle: "Analisi della chat con IA",
       cardAiText:
         "L'IA risponde alla tua domanda sulla chat: chi si impegna di più, l'atmosfera, i temi ricorrenti. Sul tuo dispositivo o anonimizzata nel cloud.",
       cardPdfTitle: "Chat in PDF",
@@ -12348,6 +12397,10 @@ export const messages = {
     },
     wrappedAiTeaser: {
       text: "Scegli una domanda e carica la stessa esportazione della chat nella pagina successiva.",
+      // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+      landingLead:
+        "Vuoi più dei numeri? L'IA legge la stessa chat e ti dice chi si impegna di più, che atmosfera c'è e cosa si ripete.",
+      landingLink: "Analisi chat WhatsApp con IA",
     },
     wrapped: {
       heroTitle: "WhatsApp Wrapped {currentYear}",
@@ -13070,9 +13123,9 @@ export const messages = {
         "Non possiamo sapere se sei connesso al Wi-Fi. L'IA sul dispositivo richiede un download una tantum di circa {gb} GB: con i dati mobili può esaurire il tuo piano o costare extra.",
       dataContinue: "Scarica comunque",
       dataCancel: "Aspetta il Wi-Fi",
-      seoTitle: "Analisi chat WhatsApp con IA – La tua relazione, prova gratis",
+      seoTitle: "Analisi chat WhatsApp con IA – Analizza la chat, prova gratis",
       seoDescription:
-        "Lascia che l'IA legga la tua chat WhatsApp: gli piaci, chi si impegna di più, cosa si ripete? Prima viene anonimizzata sul tuo dispositivo. Prova gratis.",
+        "Analizza la tua chat WhatsApp con l'IA: gli piaci, chi si impegna di più, cosa si ripete? Prima viene anonimizzata sul tuo dispositivo. Prova gratis, senza account.",
       ogTitle: "Analisi chat WhatsApp con IA",
       ogDescription:
         "Lascia che l'IA legga la tua chat WhatsApp e ti dica chi è chi, come interagite e di cosa parlate — in privato sul tuo dispositivo o nel cloud.",
@@ -13261,6 +13314,12 @@ export const messages = {
       faq5Q: "Perché l'IA locale non funziona sul mio telefono?",
       faq5A:
         "Richiede WebGPU e circa 1 GB di memoria libera per il modello di IA. Gli iPhone recenti (iOS 26 o successivo) e la maggior parte degli Android recenti con Chrome ce la fanno, i dispositivi più vecchi no; chiudere altre app aiuta. L'IA nel cloud funziona ovunque.",
+      faq7Q: "Posso analizzare una chat WhatsApp con ChatGPT?",
+      faq7A:
+        "Puoi incollare o caricare una chat esportata in ChatGPT o in un altro chatbot, ma la riceve così com'è: con nomi veri, numeri di telefono e tutto il resto. WhatsAnalyze è fatto proprio per questo. Il browser sostituisce nomi, numeri, e-mail e link prima che un'IA veda la chat, l'IA nel cloud legge fino a circa 10.000 messaggi in una volta e la risposta arriva come un report sull'atmosfera, il ruolo di ciascuno, come interagite e cosa si ripete. Oppure tieni tutto sul dispositivo con l'IA locale.",
+      faq8Q: "Come funziona l'analisi delle chat con l'IA?",
+      faq8A:
+        "Esporta la chat in WhatsApp («Senza media» basta) e trascina qui il file .zip o .txt. Il browser lo legge e lo anonimizza. Scegli una domanda, per esempio se gli piaci o chi si impegna di più, e dove gira l'IA: anonimizzata nel cloud, pronta in circa 30 secondi, oppure sul tuo dispositivo. L'IA legge poi la chat e scrive un report: un riassunto, l'atmosfera, il ruolo di ciascuno, come interagite, gli argomenti ricorrenti e la risposta alla tua domanda.",
       ctaTitle: "Pronto a vedere la tua chat con gli occhi dell'IA?",
       ctaButton: "Carica la tua chat",
       ctaNote: "Privata per progettazione · Scegli tu dove gira l'IA",

@@ -49,6 +49,10 @@ La app de Mac funciona como el iPhone: haz clic en el nombre del contacto o del 
 - Es una copia, no una copia de seguridad: WhatsApp no puede volver a importarla. Para pasar tus chats a un móvil nuevo, usa la copia de seguridad de WhatsApp.
 - Los mensajes de visualización única nunca se exportan.
 
+## [Analizar el chat con IA]{#ai}
+
+¿Quieres saber qué dice el chat de vosotros dos, no solo qué contiene? El [analizador de chats de WhatsApp con IA](/es/tools/ai-chat-analyzer/) lee la exportación y responde a preguntas como quién se esfuerza más o si le gustas. Tu navegador anonimiza el chat antes de que ninguna IA lo vea: los nombres pasan a ser «Person A» y «Person B», y se eliminan teléfonos, correos y enlaces. La vista previa es gratis.
+
 ## [Exportar un chat de WhatsApp a PDF]{#pdf}
 
 WhatsApp no tiene exportación a PDF propia. [Abre tu exportación aquí](#dropzone-slot) y WhatsAnalyze la convierte en uno:
