@@ -20,6 +20,11 @@ export interface AiReport {
    * Missing on readings kept from before it was recorded.
    */
   asked?: { preset: string | null; toReader: boolean } | null;
+  /**
+   * The share picture (Pro), as a JPEG data URL, once the reader made one
+   * and shared the reading with it (components/ai/AiShareImage.vue).
+   */
+  image?: string | null;
   /** Set on a reading sent to the other person in the chat: by whom. */
   sentBy?: { from: string } | null;
   ranOn: "local" | "cloud";

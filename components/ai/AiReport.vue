@@ -1,5 +1,14 @@
 <template>
   <div class="report">
+    <img
+      v-if="image"
+      class="report-image"
+      :src="image"
+      :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
+      width="1024"
+      height="1536"
+    />
+
     <div v-if="insights.answer" class="report-card report-answer">
       <span v-if="report.question" class="mono-label report-answer__q">
         {{ report.question }}
@@ -130,6 +139,13 @@ const lockedLink = computed(() => ({
 }));
 
 const insights = computed(() => props.report.insights);
+/** Only a JPEG data URL: the link's payload is someone else's input. */
+const image = computed(() =>
+  typeof props.report.image === "string" &&
+  props.report.image.startsWith("data:image/jpeg;base64,")
+    ? props.report.image
+    : null,
+);
 
 const sections = computed(() => [
   {
@@ -168,6 +184,15 @@ const coverageText = computed(() => {
 </script>
 
 <style scoped lang="scss">
+.report-image {
+  justify-self: center;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
 .report {
   text-align: left;
   display: grid;

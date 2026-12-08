@@ -9,6 +9,7 @@ import type {
   CoachTurn,
 } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 
 type Credentials = { email: string; subscriptionId: string };
 
@@ -106,4 +107,27 @@ export async function getCloudAllowance(
     "getAiAllowance",
   );
   return (await callable(credentials)).data;
+}
+
+/**
+ * The picture of a reading, for Pro (functions/src/ai/shareImage.ts), from a
+ * few lines of it in placeholders. Counted against its own, smaller daily
+ * allowance. Errors: "not_subscribed", "image_daily_limit", "image_refused"
+ * or "image_failed".
+ */
+export async function shareImageInCloud(
+  functions: unknown,
+  credentials: Credentials,
+  card: ImageCard,
+): Promise<{ image: string; mediaType: string; allowance: CloudAllowance }> {
+  const callable = httpsCallable<
+    unknown,
+    { image: string; mediaType: string; remaining: number; limit: number }
+  >(functions as any, "createShareImage", { timeout: 180_000 });
+  const { data } = await callable({ ...credentials, card });
+  return {
+    image: data.image,
+    mediaType: data.mediaType,
+    allowance: { remaining: data.remaining, limit: data.limit },
+  };
 }

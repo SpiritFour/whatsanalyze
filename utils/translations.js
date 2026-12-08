@@ -1448,6 +1448,27 @@ export const messages = {
       sendBack: "Back",
       sendDone:
         "WhatsApp is opening: pick your chat with {name} there and send it.",
+      imageTitle: "Turn this chat into a picture",
+      imageText:
+        "An illustration of your chat's cast, drawn by AI from this reading, to share with the link to it. Nobody's real name or photo is sent: only the roles and the vibe.",
+      imageButton: "Create the picture",
+      imageCreating: "Drawing…",
+      imageWait: "This takes up to a minute.",
+      imageAgain: "Draw another one",
+      imageShare: "Share the picture",
+      imageDownload: "Download the picture and copy the link",
+      imageLinkCopied: "Picture saved, and the link to the reading is copied.",
+      imageLeft: "{left} of {limit} pictures left today",
+      imageKicker: "Our chat, according to AI",
+      imageAlt: "An illustration of the chat: {vibe}",
+      imageShareText:
+        "An AI read our chat and drew this. The whole reading: {link}",
+      imageError: "The picture couldn't be made. Please try again in a minute.",
+      imageErrorLimit:
+        "That's all the pictures for today. Come back tomorrow for more.",
+      imageErrorRefused:
+        "The AI wouldn't draw this reading. Try again, or share the reading without a picture.",
+      imageErrorPro: "Pictures are part of Pro.",
       sendFineprint:
         "The link is encrypted, so only someone with the whole link can open it. It holds this reading, not the chat itself.",
       sendMessageBetter:
@@ -4028,6 +4049,27 @@ export const messages = {
       sendBack: "Zurück",
       sendDone:
         "WhatsApp öffnet sich: Wähl dort deinen Chat mit {name} und schick sie ab.",
+      imageTitle: "Mach ein Bild aus diesem Chat",
+      imageText:
+        "Eine Illustration der Leute in deinem Chat, von der KI aus dieser Auswertung gezeichnet, zum Teilen mit dem Link. Es werden keine echten Namen oder Fotos gesendet, nur die Rollen und der Vibe.",
+      imageButton: "Bild erstellen",
+      imageCreating: "Wird gezeichnet…",
+      imageWait: "Das dauert bis zu einer Minute.",
+      imageAgain: "Noch eins zeichnen",
+      imageShare: "Bild teilen",
+      imageDownload: "Bild laden und Link kopieren",
+      imageLinkCopied: "Bild gespeichert, der Link zur Auswertung ist kopiert.",
+      imageLeft: "Heute noch {left} von {limit} Bildern",
+      imageKicker: "Unser Chat laut KI",
+      imageAlt: "Eine Illustration des Chats: {vibe}",
+      imageShareText:
+        "Eine KI hat unseren Chat gelesen und das hier gezeichnet. Die ganze Auswertung: {link}",
+      imageError:
+        "Das Bild konnte nicht erstellt werden. Versuch es in einer Minute noch mal.",
+      imageErrorLimit: "Das waren alle Bilder für heute. Morgen gibt es neue.",
+      imageErrorRefused:
+        "Diese Auswertung wollte die KI nicht zeichnen. Versuch es noch mal oder teile sie ohne Bild.",
+      imageErrorPro: "Bilder gehören zu Pro.",
       sendFineprint:
         "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",
       sendMessageBetter:
@@ -6594,6 +6636,27 @@ export const messages = {
       sendBack: "Volver",
       sendDone:
         "Se está abriendo WhatsApp: elige allí tu chat con {name} y envíalo.",
+      imageTitle: "Convierte este chat en una imagen",
+      imageText:
+        "Una ilustración de los personajes de tu chat, dibujada por IA a partir de este análisis, para compartir con su enlace. No se envía ningún nombre real ni foto: solo los roles y el ambiente.",
+      imageButton: "Crear la imagen",
+      imageCreating: "Dibujando…",
+      imageWait: "Tarda hasta un minuto.",
+      imageAgain: "Dibujar otra",
+      imageShare: "Compartir la imagen",
+      imageDownload: "Descargar la imagen y copiar el enlace",
+      imageLinkCopied: "Imagen guardada y enlace al análisis copiado.",
+      imageLeft: "Te quedan {left} de {limit} imágenes hoy",
+      imageKicker: "Nuestro chat, según la IA",
+      imageAlt: "Una ilustración del chat: {vibe}",
+      imageShareText:
+        "Una IA leyó nuestro chat y dibujó esto. El análisis completo: {link}",
+      imageError:
+        "No se pudo crear la imagen. Inténtalo de nuevo en un minuto.",
+      imageErrorLimit: "Ya no quedan imágenes por hoy. Vuelve mañana.",
+      imageErrorRefused:
+        "La IA no quiso dibujar este análisis. Inténtalo de nuevo o compártelo sin imagen.",
+      imageErrorPro: "Las imágenes son parte de Pro.",
       sendFineprint:
         "El enlace está cifrado: solo quien tenga el enlace completo puede abrirlo. Contiene este análisis, no el chat en sí.",
       sendMessageBetter:
@@ -8784,6 +8847,27 @@ export const messages = {
       sendBack: "Voltar",
       sendDone:
         "O WhatsApp está a abrir: escolha lá a sua conversa com {name} e envie.",
+      imageTitle: "Transforme este chat numa imagem",
+      imageText:
+        "Uma ilustração das pessoas do seu chat, desenhada por IA a partir desta análise, para partilhar com o link. Nenhum nome real ou foto é enviado: só os papéis e a vibe.",
+      imageButton: "Criar a imagem",
+      imageCreating: "A desenhar…",
+      imageWait: "Demora até um minuto.",
+      imageAgain: "Desenhar outra",
+      imageShare: "Partilhar a imagem",
+      imageDownload: "Baixar a imagem e copiar o link",
+      imageLinkCopied: "Imagem guardada e link da análise copiado.",
+      imageLeft: "Restam {left} de {limit} imagens hoje",
+      imageKicker: "O nosso chat, segundo a IA",
+      imageAlt: "Uma ilustração do chat: {vibe}",
+      imageShareText:
+        "Uma IA leu o nosso chat e desenhou isto. A análise completa: {link}",
+      imageError:
+        "Não foi possível criar a imagem. Tente de novo daqui a um minuto.",
+      imageErrorLimit: "Acabaram as imagens de hoje. Volte amanhã.",
+      imageErrorRefused:
+        "A IA não quis desenhar esta análise. Tente de novo ou partilhe sem imagem.",
+      imageErrorPro: "As imagens fazem parte do Pro.",
       sendFineprint:
         "O link é encriptado: só quem tiver o link completo o pode abrir. Contém esta análise, não a conversa em si.",
       sendMessageBetter:
@@ -11301,6 +11385,27 @@ export const messages = {
       sendBack: "Retour",
       sendDone:
         "WhatsApp s'ouvre : choisissez-y votre conversation avec {name} et envoyez.",
+      imageTitle: "Transforme ce chat en image",
+      imageText:
+        "Une illustration des personnages de ton chat, dessinée par l'IA à partir de cette analyse, à partager avec son lien. Aucun vrai nom ni photo n'est envoyé : seulement les rôles et l'ambiance.",
+      imageButton: "Créer l'image",
+      imageCreating: "Dessin en cours…",
+      imageWait: "Cela prend jusqu'à une minute.",
+      imageAgain: "En dessiner une autre",
+      imageShare: "Partager l'image",
+      imageDownload: "Télécharger l'image et copier le lien",
+      imageLinkCopied: "Image enregistrée, lien vers l'analyse copié.",
+      imageLeft: "Encore {left} images sur {limit} aujourd'hui",
+      imageKicker: "Notre chat, selon l'IA",
+      imageAlt: "Une illustration du chat : {vibe}",
+      imageShareText:
+        "Une IA a lu notre chat et a dessiné ça. L'analyse complète : {link}",
+      imageError: "L'image n'a pas pu être créée. Réessaie dans une minute.",
+      imageErrorLimit:
+        "C'est tout pour les images aujourd'hui. Reviens demain.",
+      imageErrorRefused:
+        "L'IA n'a pas voulu dessiner cette analyse. Réessaie, ou partage-la sans image.",
+      imageErrorPro: "Les images font partie de Pro.",
       sendFineprint:
         "Le lien est chiffré : seule une personne disposant du lien complet peut l'ouvrir. Il contient cette analyse, pas la conversation elle-même.",
       sendMessageBetter:
@@ -13820,6 +13925,27 @@ export const messages = {
       sendBack: "Indietro",
       sendDone:
         "WhatsApp si sta aprendo: scegli lì la tua chat con {name} e invia.",
+      imageTitle: "Trasforma questa chat in un'immagine",
+      imageText:
+        "Un'illustrazione dei personaggi della tua chat, disegnata dall'IA da questa analisi, da condividere con il suo link. Nessun nome reale o foto viene inviato: solo i ruoli e il vibe.",
+      imageButton: "Crea l'immagine",
+      imageCreating: "Sto disegnando…",
+      imageWait: "Ci vuole fino a un minuto.",
+      imageAgain: "Disegnane un'altra",
+      imageShare: "Condividi l'immagine",
+      imageDownload: "Scarica l'immagine e copia il link",
+      imageLinkCopied: "Immagine salvata, link all'analisi copiato.",
+      imageLeft: "Ancora {left} immagini su {limit} oggi",
+      imageKicker: "La nostra chat, secondo l'IA",
+      imageAlt: "Un'illustrazione della chat: {vibe}",
+      imageShareText:
+        "Un'IA ha letto la nostra chat e ha disegnato questo. L'analisi completa: {link}",
+      imageError:
+        "Non è stato possibile creare l'immagine. Riprova tra un minuto.",
+      imageErrorLimit: "Per oggi le immagini sono finite. Torna domani.",
+      imageErrorRefused:
+        "L'IA non ha voluto disegnare questa analisi. Riprova o condividila senza immagine.",
+      imageErrorPro: "Le immagini fanno parte di Pro.",
       sendFineprint:
         "Il link è cifrato: solo chi ha il link completo può aprirlo. Contiene questa analisi, non la chat stessa.",
       sendMessageBetter:

@@ -401,8 +401,22 @@
           :me="me"
         />
 
-        <!-- The same encrypted share link as the analyzer's results -->
-        <ShareLinkButton :capture="() => report" source="ai_report" />
+        <!-- Pro: a picture of the chat's cast to share with the reading -->
+        <AiShareImage
+          v-if="report && sharePlaceholders && isSubscriptionValid"
+          :key="report.insights.summary"
+          :report="report"
+          :placeholders="sharePlaceholders"
+          :credentials="cloudCredentials"
+          @created="(url) => (sharePicture = { shown: insights, url })"
+        />
+
+        <!-- The same encrypted share link as the analyzer's results, with
+             the picture in it once there is one -->
+        <ShareLinkButton
+          :capture="() => (picture ? { ...report, image: picture } : report)"
+          source="ai_report"
+        />
 
         <!-- Ask your chat: follow-up questions and reply help. After a free
              preview it runs in the cloud on a few free replies a day. -->
@@ -528,6 +542,7 @@ import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
+import AiShareImage from "~/components/ai/AiShareImage.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { analyticsTools, type AiSource } from "~/composables/useAnalytics";
@@ -779,6 +794,25 @@ const reportQuestion = ref("");
 const reportAsked = ref<AiReportData["asked"]>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
+/**
+ * The cloud reading in placeholders, for the share picture, and the picture
+ * once made. Each is tied to the reading on screen, so another reading (or
+ * an earlier one picked from a saved chat) shows neither.
+ */
+const placeholders = shallowRef<{ shown: unknown; raw: ChatInsights } | null>(
+  null,
+);
+const sharePlaceholders = computed(() =>
+  placeholders.value && placeholders.value.shown === insights.value
+    ? placeholders.value.raw
+    : null,
+);
+const sharePicture = shallowRef<{ shown: unknown; url: string } | null>(null);
+const picture = computed(() =>
+  sharePicture.value && sharePicture.value.shown === insights.value
+    ? sharePicture.value.url
+    : null,
+);
 // Back from subscribing with the preview still shown: get the full report.
 watch(
   // Not after an error: that would retry in a loop. Not for an earlier
@@ -1351,6 +1385,12 @@ async function run(mode: Mode, via?: "fallback") {
       toReader: !!ask?.me,
     };
     insights.value = tidyInsights(restoreNames(result, names));
+    // The share picture is drawn from the cloud's own words, before the
+    // names went back in: kept beside the reading it belongs to.
+    placeholders.value =
+      mode === "cloud" && !locked.value
+        ? { shown: insights.value, raw: result }
+        : null;
     coverage.value = {
       total: digest.totalMessages,
       from: digest.firstDate,
