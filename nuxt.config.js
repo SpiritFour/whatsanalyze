@@ -347,8 +347,10 @@ export default defineNuxtConfig({
       // every visitor's service worker download it up front.
       // The same for the voice transcription's runtime (transformers.js and
       // ONNX Runtime's 26 MB wasm), fetched only when a Pro PDF transcribes
-      // voice messages.
+      // voice messages, and for the on-device models' libraries (27 MB in
+      // static/webllm), which WebLLM keeps in its own cache.
       globIgnores: [
+        "webllm/**",
         "**/llm.worker-*.js",
         "**/voice.worker-*.js",
         "**/ort-wasm-*.wasm",

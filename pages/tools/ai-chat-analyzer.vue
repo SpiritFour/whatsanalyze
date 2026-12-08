@@ -171,6 +171,22 @@
           </NuxtLink>
           <!-- Right under the button that started it, not off-screen -->
           <div v-if="running === mode.id" class="ai-progress" role="status">
+            <!-- On-device: which of its stages this is, so a download
+                 doesn't seem to start over when it is being prepared -->
+            <ol v-if="mode.id === 'local'" class="ai-stages mono-label">
+              <li
+                v-for="stage in localStages"
+                :key="stage.id"
+                class="ai-stages__item"
+                :class="`ai-stages__item--${stage.state}`"
+                :aria-current="stage.state === 'now' ? 'step' : undefined"
+              >
+                <v-icon v-if="stage.state === 'done'" size="14"
+                  >mdi-check</v-icon
+                >
+                {{ stage.label }}
+              </li>
+            </ol>
             <v-progress-linear
               :model-value="barValue ?? 0"
               :indeterminate="barValue === undefined"
@@ -508,6 +524,7 @@ import {
   analyzeLocally,
   checkLocalModel,
   isModelDownloaded,
+  keepModelCached,
   meteredConnection,
   smallerModel,
   stopLocalModel,
@@ -1014,16 +1031,43 @@ const formatDuration = (seconds: number) => {
 };
 
 /**
- * One bar for the whole on-device run: the download, then each part read,
- * then writing the report. Undefined means "no measure", so it animates.
+ * One bar per stage of the on-device run: the download, preparing the model
+ * on the device, then each part read and writing the report. Undefined
+ * means "no measure", so it animates.
  */
 const barValue = computed<number | undefined>(() => {
   const p = progress.value;
   if (running.value !== "local" || !p) return undefined;
-  if (p.phase === "download")
-    return p.progress < 1 ? p.progress * 100 : undefined;
+  if (p.phase === "download" || p.phase === "prepare") {
+    return p.progress > 0 ? p.progress * 100 : undefined;
+  }
   if (p.phase === "read") return (p.done / (p.total + 1)) * 100;
   return p.total > 1 ? (p.total / (p.total + 1)) * 100 : undefined;
+});
+
+/**
+ * The on-device run's stages, named so a model being prepared doesn't read
+ * as a download starting over. No download when the model is already here,
+ * unless it turns out not to be.
+ */
+const downloading = ref(false);
+const localStages = computed(() => {
+  const at = progress.value?.phase ?? "prepare";
+  const order = ["download", "prepare", "read"];
+  const now = order.indexOf(at === "write" ? "read" : at);
+  return order
+    .filter((id) => id !== "download" || downloading.value)
+    .map((id) => {
+      const index = order.indexOf(id);
+      return {
+        id,
+        label: t(`toolsAi.stage_${id}`),
+        state: index < now ? "done" : index === now ? "now" : "next",
+      };
+    });
+});
+watch(progress, (p) => {
+  if (p?.phase === "download") downloading.value = true;
 });
 
 const progressText = computed(() => {
@@ -1034,8 +1078,7 @@ const progressText = computed(() => {
       : t("toolsAi.progressCloud");
   }
   if (p?.phase === "download" && p.retry) return t("toolsAi.progressRetry");
-  if (p?.phase === "download" && p.progress < 1) {
-    if (modelDownloaded.value) return t("toolsAi.progressLoading");
+  if (p?.phase === "download") {
     const mb = (n: number) => Math.round(n).toLocaleString(locale.value);
     const total = localModel.value?.downloadMb ?? 0;
     return t("toolsAi.progressDownload", {
@@ -1043,6 +1086,7 @@ const progressText = computed(() => {
       total: mb(total),
     });
   }
+  if (p?.phase === "prepare") return t("toolsAi.progressPrepare");
   if (p?.phase === "read") {
     return t("toolsAi.progressRead", { part: p.done + 1, total: p.total });
   }
@@ -1050,12 +1094,14 @@ const progressText = computed(() => {
   return t("toolsAi.progressLocal");
 });
 
-/** Time left at the rate so far; held back until the rate means something. */
+/**
+ * Time left at the rate so far; held back until the rate means something.
+ * Only the download's and the reading's: preparing has no rate to go by.
+ */
 const etaText = computed(() => {
   const p = progress.value;
   if (running.value !== "local" || !p) return "";
   if (p.phase === "download") {
-    if (p.progress >= 1) return "";
     if (p.progress < 0.02 || p.elapsed < 3)
       return t("toolsAi.progressEtaPending");
     const seconds = (p.elapsed * (1 - p.progress)) / p.progress;
@@ -1070,6 +1116,20 @@ const etaText = computed(() => {
   }
   return "";
 });
+
+/**
+ * How far into its stage an on-device run got, 0-100, for when it is
+ * abandoned: leaving at 5% of the download is not leaving at 95%.
+ */
+function phaseProgress(): number | undefined {
+  const p = progress.value;
+  if (running.value !== "local" || !p) return undefined;
+  if (p.phase === "download" || p.phase === "prepare") {
+    return Math.round(p.progress * 100);
+  }
+  if (p.phase === "read") return Math.round((p.done / p.total) * 100);
+  return undefined;
+}
 
 /** On-device on a phone that may be on mobile data: confirm the download. */
 function startLocal() {
@@ -1119,10 +1179,22 @@ async function run(mode: Mode, via?: "fallback") {
     return;
   }
   running.value = mode;
-  progress.value = null;
+  // On-device starts with the download, or with preparing a model that is
+  // already here: the stage shows before WebLLM's first report.
+  downloading.value = mode === "local" && !modelDownloaded.value;
+  progress.value =
+    mode === "local"
+      ? {
+          phase: downloading.value ? "download" : "prepare",
+          progress: 0,
+          elapsed: 0,
+        }
+      : null;
   errorKey.value = null;
   errorMode.value = null;
   localCrashed.value = false;
+  // Still in the click: Firefox asks the visitor, and only then.
+  if (mode === "local") keepModelCached();
   const preview = mode === "cloud" && !isSubscriptionValid.value;
   const trackedMode = preview ? "preview" : mode;
   const startedAt = performance.now();
@@ -1133,6 +1205,7 @@ async function run(mode: Mode, via?: "fallback") {
     from,
     !!background.value.trim(),
   );
+  // download, prepare, read or write: where an on-device run is
   const phase = () =>
     mode === "cloud" ? "cloud" : (progress.value?.phase ?? "download");
   // Leaving mid-run used to vanish from the funnel: started, never finished.
@@ -1141,6 +1214,7 @@ async function run(mode: Mode, via?: "fallback") {
       trackedMode,
       phase(),
       performance.now() - startedAt,
+      phaseProgress(),
     );
   window.addEventListener("pagehide", onLeave);
   leaving = onLeave;
@@ -1656,6 +1730,32 @@ useToolSchema({
 .ai-progress__eta {
   font-size: 0.78rem;
   color: rgba(29, 29, 31, 0.55);
+}
+
+.ai-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: rgba(29, 29, 31, 0.4);
+
+    &--done {
+      color: #21a68d;
+    }
+
+    &--now {
+      color: #1d1d1f;
+      font-weight: 700;
+    }
+  }
 }
 
 .mode-card__fallback {

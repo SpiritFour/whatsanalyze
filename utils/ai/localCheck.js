@@ -1,11 +1,12 @@
 /**
  * Can this device run the on-device model? Asked when a chat is loaded, so a
  * device that can't is pointed at the cloud before anyone clicks, instead of
- * after. Mirrors the checks WebLLM 0.2.85 makes when it loads a model (tvmjs
- * `detectGPUDevice`), which used to be the first place these failures
- * showed: GPUs whose limits are too small, and drivers that won't start a
- * device at all (Windows' "D3D12 create command queue failed"). Storage is
- * checked too, since a download that hits the quota fails at the end.
+ * after. Mirrors the checks WebLLM makes when it loads a model (tvmjs
+ * `detectGPUDevice`, the same from 0.2.85 to 0.2.89), which used to be the
+ * first place these failures showed: GPUs whose limits are too small, and
+ * drivers that won't start a device at all (Windows' "D3D12 create command
+ * queue failed"). Storage is checked too, since a download that hits the
+ * quota fails at the end.
  */
 
 const MB = 1 << 20;

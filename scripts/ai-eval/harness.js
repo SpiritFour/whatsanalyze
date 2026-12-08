@@ -167,11 +167,10 @@ async function run(job) {
       lang,
       (p) => {
         phase = p.phase;
-        if (p.phase === "download" && p.progress >= 1 && loadedAt === null) {
-          loadedAt = performance.now();
-        }
-        if (p.phase !== "download")
-          progress.push({ ...p, at: performance.now() - t0 });
+        const loading = p.phase === "download" || p.phase === "prepare";
+        // Reading starts once the model is loaded (downloaded and prepared).
+        if (!loading && loadedAt === null) loadedAt = performance.now();
+        if (!loading) progress.push({ ...p, at: performance.now() - t0 });
       },
       // Older pipelines take (…, ask) and ignore the rest.
       ask && { ...ask, preset: job.preset },

@@ -1381,7 +1381,11 @@ export const messages = {
         "Downloading the AI model (only once): {done} of {total} MB",
       progressEta: "About {time} left",
       progressEtaPending: "Estimating time left…",
-      progressLoading: "Loading the AI model…",
+      progressPrepare:
+        "Preparing the AI on your device, nothing more to download…",
+      stage_download: "Downloading",
+      stage_prepare: "Preparing",
+      stage_read: "Reading",
       localDownloaded: "Already downloaded on this device",
       dataTitle: "Download {gb} GB on mobile data?",
       dataTextCellular:
@@ -3780,10 +3784,14 @@ export const messages = {
       localCrashed:
         "Beim letzten Mal ist diesem Gerät mit der KI auf dem Gerät der Speicher ausgegangen, und die Seite wurde neu geladen. Schließ andere Apps und Tabs und versuch es noch einmal – oder nutze die Cloud-KI, die auf jedem Handy läuft.",
       progressDownload:
-        "KI-Modell wird geladen (nur einmal): {done} von {total} MB",
+        "KI-Modell wird heruntergeladen (nur einmal): {done} von {total} MB",
       progressEta: "Noch etwa {time}",
       progressEtaPending: "Restzeit wird berechnet …",
-      progressLoading: "KI-Modell wird gestartet …",
+      progressPrepare:
+        "KI wird auf deinem Gerät vorbereitet, ohne weiteren Download …",
+      stage_download: "Herunterladen",
+      stage_prepare: "Vorbereiten",
+      stage_read: "Lesen",
       localDownloaded: "Auf diesem Gerät schon heruntergeladen",
       dataTitle: "{gb} GB über mobile Daten laden?",
       dataTextCellular:
@@ -6164,7 +6172,10 @@ export const messages = {
         "Descargando el modelo de IA (solo una vez): {done} de {total} MB",
       progressEta: "Quedan unos {time}",
       progressEtaPending: "Calculando el tiempo restante…",
-      progressLoading: "Cargando el modelo de IA…",
+      progressPrepare: "Preparando la IA en tu dispositivo, sin más descargas…",
+      stage_download: "Descarga",
+      stage_prepare: "Preparación",
+      stage_read: "Lectura",
       localDownloaded: "Ya descargado en este dispositivo",
       dataTitle: "¿Descargar {gb} GB con datos móviles?",
       dataTextCellular:
@@ -8284,7 +8295,11 @@ export const messages = {
         "A transferir o modelo de IA (só uma vez): {done} de {total} MB",
       progressEta: "Faltam cerca de {time}",
       progressEtaPending: "A calcular o tempo restante…",
-      progressLoading: "A carregar o modelo de IA…",
+      progressPrepare:
+        "A preparar a IA no seu dispositivo, sem mais transferências…",
+      stage_download: "Transferência",
+      stage_prepare: "Preparação",
+      stage_read: "Leitura",
       localDownloaded: "Já transferido neste dispositivo",
       dataTitle: "Transferir {gb} GB com dados móveis?",
       dataTextCellular:
@@ -10675,7 +10690,11 @@ export const messages = {
         "Téléchargement du modèle d'IA (une seule fois) : {done} sur {total} Mo",
       progressEta: "Encore environ {time}",
       progressEtaPending: "Estimation du temps restant…",
-      progressLoading: "Chargement du modèle d'IA…",
+      progressPrepare:
+        "Préparation de l'IA sur votre appareil, rien de plus à télécharger…",
+      stage_download: "Téléchargement",
+      stage_prepare: "Préparation",
+      stage_read: "Lecture",
       localDownloaded: "Déjà téléchargé sur cet appareil",
       dataTitle: "Télécharger {gb} Go en données mobiles ?",
       dataTextCellular:
@@ -13061,7 +13080,11 @@ export const messages = {
         "Download del modello di IA (una sola volta): {done} di {total} MB",
       progressEta: "Ancora circa {time}",
       progressEtaPending: "Calcolo del tempo rimanente…",
-      progressLoading: "Caricamento del modello di IA…",
+      progressPrepare:
+        "Preparazione dell'IA sul tuo dispositivo, senza altri download…",
+      stage_download: "Download",
+      stage_prepare: "Preparazione",
+      stage_read: "Lettura",
       localDownloaded: "Già scaricato su questo dispositivo",
       dataTitle: "Scaricare {gb} GB con i dati mobili?",
       dataTextCellular:
