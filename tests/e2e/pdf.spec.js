@@ -497,6 +497,10 @@ test.describe("the WhatsApp to PDF tool", () => {
       // After import the page follows the preview until the visitor scrolls.
       // Scroll first so that it does not pull the Print button out of view.
       await page.keyboard.press("PageDown");
+      await openControls(page, "content");
+      // This test checks the PDF handoff. The analysis pages are tested separately.
+      const includeAnalysis = page.locator('input[name="chat-analysis"]');
+      await includeAnalysis.uncheck();
       await print.evaluate((button) =>
         button.scrollIntoView({ block: "center", behavior: "instant" }),
       );
@@ -528,8 +532,7 @@ test.describe("the WhatsApp to PDF tool", () => {
         ]);
 
       // A change to the design makes it stale: the next tap prepares anew.
-      await openControls(page, "content");
-      await page.locator('input[name="chat-analysis"]').uncheck();
+      await includeAnalysis.check();
       await expect(print).toHaveText("Print");
     });
 
