@@ -230,15 +230,78 @@ section "Stripe Managed Payments", last modified 28.09.2026):
 - Refunds and disputes (3.3, 3.4): Stripe may refund within 60 days. The
   seller is liable for them, debited from the balance.
 
-Questions for the advisor:
+## Tax decisions without an advisor (08.12.2026)
 
-- How the deemed supply to Sold through Link, LLC (a US company) is treated
-  for a Kleinunternehmer, and whether it counts toward the § 19 limits.
-- Whether the GbR needs a USt-IdNr for the self-billing clause, or whether
-  it should opt out of self-billing and issue its own invoices with the § 19
-  note.
-- How the direct-sale renewals of pre-2027 subscribers are treated (see
-  above).
+The founders can't reach the tax advisor for this. These are working
+decisions, based on the law as read on 08.12.2026, not a tax advisor's
+opinion. Have them checked at the next chance, most usefully together with
+the first EÜR.
+
+**1. Managed Payments sales and the Kleinunternehmer limits.**
+
+- For tax purposes, the GbR supplies the product to Sold through Link, LLC,
+  which then sells it to the customer. In German law this is the
+  "Leistungskommission" for electronic services (§ 3 Abs. 11a UStG).
+- The GbR's supply is B2B to a US company, so it takes place at the
+  recipient's seat (§ 3a Abs. 2 UStG), which is outside Germany. That makes
+  it **not taxable in Germany** (nicht steuerbar).
+- The § 19 limits (€25,000 / €100,000) count only the "Gesamtumsatz", the
+  sales taxable in Germany (§ 19 Abs. 2 UStG). So Managed Payments sales
+  should **not count toward the Kleinunternehmer limit**. That's a reason in
+  favour of Managed Payments.
+- Book them as revenue at the amount Link pays: the charge less the VAT
+  Stripe withheld. Book Stripe's fees as an expense. In the EÜR they are
+  non-taxable sales ("nicht steuerbar"). No VAT is due on them.
+- Decision: **go ahead.**
+
+**2. Self-billing and the VAT ID.**
+
+- Decision: **accept self-billing** (the default, don't opt out). The GbR
+  issues no invoices to Link; Stripe's statements and self-billed documents
+  are the bookkeeping records. For a non-taxable supply to a US company
+  there is no German invoice duty that self-billing would get in the way of.
+  So opting out and writing your own § 19 invoices to Link would only add
+  work.
+- Decision: **apply for a USt-IdNr** at the Bundeszentralamt für Steuern as
+  soon as the tax number arrives from ELSTER (online, free; Kleinunternehmer
+  can get one), then enter it in Stripe. The terms warn that a missing
+  number "may result in the assessment … of Taxes". The VAT ID doesn't end
+  the Kleinunternehmer status.
+- Until it arrives, go live without it. Enter the tax number in the business
+  details once it exists.
+
+**3. Countries Stripe doesn't cover for tax** (Brazil, Colombia, Chile,
+Argentina, Peru, Ecuador, Venezuela, Pakistan).
+
+- Decision: **keep selling there in 2027, and check revenue per country
+  each quarter.**
+- In Argentina, Ecuador and Colombia, and in Peru for listed providers,
+  foreign digital services are largely taxed by the customer's card issuer
+  (withholding/percepción). The GbR isn't asked to register there in
+  practice.
+- **Brazil and Chile** do expect a foreign supplier to register from the
+  first sale. At today's volumes (total web revenue about €300/month, most
+  of it EU), the tax at stake is a few euros a month.
+- Trigger: if Brazil plus Chile pass **€1,000 in a calendar year**, either
+  register in Chile (simplified online regime) and stop selling to Brazil,
+  or stop selling to both. Revenue per country is in the Stripe Dashboard
+  (Payments, filter by country) or in a Stripe report.
+
+**4. Subscribers from before 2027** (their renewals stay direct sales by
+the GbR).
+
+- EU customers: the GbR's cross-border EU sales stay below €10,000 a year,
+  so the place of supply stays Germany and § 19 applies. No VAT, but their
+  invoices need the § 19 note.
+  `functions/scripts/legacy-kleinunternehmer-footer.sh` sets the note on
+  those customers only, so it never reaches Link-issued invoices.
+- Non-EU customers (UK, US, …): no German VAT. In theory, UK VAT is due from
+  the first pound. Decision: **let them run out.** Don't migrate them, since
+  cancelling paying customers to win them back through Managed Payments
+  costs more than the tax at stake. Check the count in the Dashboard
+  (Subscriptions, active, created before 01.01.2027). If more than a handful
+  of UK subscribers keep renewing for long, move them over with a
+  "resubscribe" offer.
 
 ## Fallback: direct sales
 

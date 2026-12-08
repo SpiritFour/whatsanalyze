@@ -54,8 +54,9 @@ From [tax-compliance](https://docs.stripe.com/payments/managed-payments/tax-comp
   - Brazil, Venezuela, Colombia, Peru and Argentina together account for
     about 18 % of sessions (GA4 snapshot 2026-12-01). Revenue by country has
     not been pulled.
-  - **For the tax advisor:** accept the tax risk on small volumes, or stop
-    selling to these countries.
+  - Decided 08.12.2026: keep selling there and check revenue per country
+    each quarter. The trigger and the reasons are in
+    `docs/stripe-managed-payments.md`, "Tax decisions without an advisor".
 
 ## Rates used
 
