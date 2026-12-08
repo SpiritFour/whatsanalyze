@@ -1238,8 +1238,9 @@ test.describe("tools and footer", () => {
 
     await page.waitForURL(/.*#results/);
     await expect(page.locator("#results")).toBeVisible();
+    // By role: the PDF's off-screen copy of the card is hidden from it.
     await expect(
-      page.getByText("Chat Timeline", { exact: true }),
+      page.getByRole("heading", { name: "Chat Timeline", exact: true }),
     ).toBeVisible();
     // The upload hero stays on the page, so another chat can be dropped in
     // without leaving the results.
