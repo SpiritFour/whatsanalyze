@@ -172,7 +172,7 @@ describe.each(cases)("$name", (fixture) => {
   const { expected } = fixture;
 
   it("is described completely", () => {
-    expect(expected.messenger).toMatch(/^(whatsapp|signal)$/);
+    expect(expected.messenger).toMatch(/^(whatsapp|signal|line|kakaotalk)$/);
     expect(expected.chats.length).toBeGreaterThan(0);
     expect(fs.existsSync(fixture.exportDir)).toBe(true);
   });

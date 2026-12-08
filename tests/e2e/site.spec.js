@@ -174,6 +174,8 @@ test.describe("the analyzer", () => {
         /Select your Instagram profile/,
         "rgb(247, 119, 165)",
       ],
+      ["LINE", "line", /Export chat history/, "rgb(6, 199, 85)"],
+      ["KakaoTalk", "kakaotalk", /Export Messages/, "rgb(254, 229, 0)"],
     ]) {
       const button = apps.getByRole("button", { name: app, exact: true });
       if (hasTouch) await button.tap();

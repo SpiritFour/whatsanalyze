@@ -43,7 +43,7 @@
       </div>
       <input
         id="dropzone-file"
-        accept=".txt,.zip,.jsonl,.json,.html"
+        accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden"
         type="file"
         @change="handleFile"

@@ -75,7 +75,7 @@ export const messages = {
       exampleAlt: "Pages of a PDF made from an example WhatsApp chat",
       uploadTitle: "Drop your export, get the PDF",
       uploadText:
-        "Open a chat export from WhatsApp, Signal, Telegram, Facebook Messenger or Instagram. The PDF is made in your browser.",
+        "Open a chat export from WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE or KakaoTalk. The PDF is made in your browser.",
       guideLink: "No export yet? How to export a WhatsApp chat",
       contentsEyebrow: "What's inside",
       contentsTitle: "Your chat, the way you know it",
@@ -1339,7 +1339,7 @@ export const messages = {
       aiTraining: "NOT USED FOR TRAINING",
       dropTitle: "Drop your WhatsApp chat export here",
       dropSubtitle:
-        "WhatsApp, Signal, Telegram, Facebook Messenger and Instagram exports",
+        "WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE and KakaoTalk exports",
       selectFile: "Select Chat File",
       trySample: "Try With Sample Chat",
       sampleFailed:
@@ -2664,7 +2664,7 @@ export const messages = {
       exampleAlt: "Seiten eines PDFs aus einem Beispiel-WhatsApp-Chat",
       uploadTitle: "Export hineinziehen, PDF bekommen",
       uploadText:
-        "Öffne einen Chat-Export aus WhatsApp, Signal, Telegram, Facebook Messenger oder Instagram. Das PDF wird in deinem Browser erstellt.",
+        "Öffne einen Chat-Export aus WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE oder KakaoTalk. Das PDF wird in deinem Browser erstellt.",
       guideLink: "Noch kein Export? So exportierst du einen WhatsApp-Chat",
       contentsEyebrow: "Was drinsteht",
       contentsTitle: "Dein Chat, wie du ihn kennst",
@@ -3920,7 +3920,7 @@ export const messages = {
       aiTraining: "NICHT FÜRS TRAINING GENUTZT",
       dropTitle: "Ziehe deinen WhatsApp-Chat-Export hierher",
       dropSubtitle:
-        "Exporte aus WhatsApp, Signal, Telegram, Facebook Messenger und Instagram",
+        "Exporte aus WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE und KakaoTalk",
       selectFile: "Chat-Datei auswählen",
       trySample: "Mit Beispiel-Chat testen",
       sampleFailed:
@@ -5246,7 +5246,7 @@ export const messages = {
         "Páginas de un PDF creado a partir de un chat de WhatsApp de ejemplo",
       uploadTitle: "Suelta tu exportación y obtén el PDF",
       uploadText:
-        "Abre una exportación de WhatsApp, Signal, Telegram, Facebook Messenger o Instagram. El PDF se crea en tu navegador.",
+        "Abre una exportación de WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE o KakaoTalk. El PDF se crea en tu navegador.",
       guideLink:
         "¿Aún no tienes la exportación? Cómo exportar un chat de WhatsApp",
       contentsEyebrow: "Qué incluye",
@@ -6485,7 +6485,7 @@ export const messages = {
       aiTraining: "NO SE USA PARA ENTRENAR",
       dropTitle: "Arrastra aquí tu exportación de WhatsApp",
       dropSubtitle:
-        "Exportaciones de WhatsApp, Signal, Telegram, Facebook Messenger e Instagram",
+        "Exportaciones de WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE y KakaoTalk",
       selectFile: "Seleccionar archivo de chat",
       trySample: "Probar con chat de ejemplo",
       sampleFailed:
@@ -7806,7 +7806,7 @@ export const messages = {
         "Páginas de um PDF criado a partir de uma conversa de exemplo do WhatsApp",
       uploadTitle: "Solte sua exportação e receba o PDF",
       uploadText:
-        "Abra uma exportação do WhatsApp, Signal, Telegram, Facebook Messenger ou Instagram. O PDF é criado no seu navegador.",
+        "Abra uma exportação do WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE ou KakaoTalk. O PDF é criado no seu navegador.",
       guideLink: "Ainda não exportou? Como exportar uma conversa do WhatsApp",
       contentsEyebrow: "O que tem dentro",
       contentsTitle: "A sua conversa, como a conhece",
@@ -8675,7 +8675,7 @@ export const messages = {
       aiTraining: "NÃO USADO PARA TREINO",
       dropTitle: "Arraste sua exportação do WhatsApp aqui",
       dropSubtitle:
-        "Exportações do WhatsApp, Signal, Telegram, Facebook Messenger e Instagram",
+        "Exportações do WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE e KakaoTalk",
       selectFile: "Selecionar arquivo de conversa",
       trySample: "Testar com conversa de exemplo",
       sampleFailed:
@@ -10316,7 +10316,7 @@ export const messages = {
         "Pages d'un PDF créé à partir d'une discussion WhatsApp d'exemple",
       uploadTitle: "Déposez votre export, obtenez le PDF",
       uploadText:
-        "Ouvrez un export de WhatsApp, Signal, Telegram, Facebook Messenger ou Instagram. Le PDF est créé dans votre navigateur.",
+        "Ouvrez un export de WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE ou KakaoTalk. Le PDF est créé dans votre navigateur.",
       guideLink:
         "Pas encore d'export ? Comment exporter une discussion WhatsApp",
       contentsEyebrow: "Ce qu'il contient",
@@ -11193,7 +11193,7 @@ export const messages = {
       aiTraining: "NON UTILISÉ POUR L’ENTRAÎNEMENT",
       dropTitle: "Glissez votre export de chat WhatsApp ici",
       dropSubtitle:
-        "Exports WhatsApp, Signal, Telegram, Facebook Messenger et Instagram",
+        "Exports WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE et KakaoTalk",
       selectFile: "Sélectionner le fichier",
       trySample: "Essayer avec un exemple",
       sampleFailed:
@@ -12844,7 +12844,7 @@ export const messages = {
       exampleAlt: "Pagine di un PDF creato da una chat WhatsApp di esempio",
       uploadTitle: "Trascina l'esportazione, ottieni il PDF",
       uploadText:
-        "Apri un’esportazione da WhatsApp, Signal, Telegram, Facebook Messenger o Instagram. Il PDF viene creato nel browser.",
+        "Apri un’esportazione da WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE o KakaoTalk. Il PDF viene creato nel browser.",
       guideLink:
         "Non hai ancora l'esportazione? Come esportare una chat WhatsApp",
       contentsEyebrow: "Cosa contiene",
@@ -13713,7 +13713,7 @@ export const messages = {
       aiTraining: "NON USATO PER L’ADDESTRAMENTO",
       dropTitle: "Trascina qui l'esportazione della tua chat WhatsApp",
       dropSubtitle:
-        "Esportazioni di WhatsApp, Signal, Telegram, Facebook Messenger e Instagram",
+        "Esportazioni di WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE e KakaoTalk",
       selectFile: "Seleziona file di chat",
       trySample: "Prova con chat di esempio",
       sampleFailed:

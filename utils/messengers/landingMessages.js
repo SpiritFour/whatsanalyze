@@ -31,6 +31,16 @@ export const messengerLandingMessages = {
         "Select your {messenger} profile, export to your device, and choose Messages. Set the date range and choose JSON.",
         "Open the downloaded ZIP and choose a conversation. Keep the ZIP and its folders to include photos and audio.",
       ],
+      line: [
+        "Open the chat in LINE and tap ≡ in the top corner, then Settings.",
+        "Choose Export chat history. LINE saves the conversation as a text file. Photos and stickers are named in it but not included.",
+        "Save the .txt file or send it to yourself, then open it here.",
+      ],
+      kakaotalk: [
+        "Open the chat room in KakaoTalk, tap ≡ and then the ⚙ settings icon.",
+        "Choose Export Messages. Text only gives a .txt file; saving all messages adds photos and videos in a ZIP.",
+        "Open the .txt or ZIP here. KakaoTalk for Mac saves a .csv file, which opens too.",
+      ],
     },
   },
   de: {
@@ -64,6 +74,16 @@ export const messengerLandingMessages = {
         "Öffne die Kontenübersicht in {messenger} und wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren.",
         "Wähle dein {messenger}-Profil, den Export auf dein Gerät und Nachrichten. Lege den Zeitraum fest und wähle JSON.",
         "Öffne die heruntergeladene ZIP und wähle einen Chat. Behalte die ZIP mit ihren Ordnern für Fotos und Audiodateien.",
+      ],
+      line: [
+        "Öffne den Chat in LINE, tippe oben auf ≡ und dann auf Einstellungen.",
+        "Wähle Chatverlauf exportieren. LINE speichert die Unterhaltung als Textdatei. Fotos und Sticker werden darin genannt, aber nicht mitgeliefert.",
+        "Speichere die .txt-Datei oder schicke sie dir selbst und öffne sie hier.",
+      ],
+      kakaotalk: [
+        "Öffne den Chatraum in KakaoTalk, tippe auf ≡ und dann auf das ⚙-Symbol.",
+        "Wähle Nachrichten exportieren. Nur Text ergibt eine .txt-Datei; alle Nachrichten speichern packt Fotos und Videos in eine ZIP.",
+        "Öffne die .txt oder ZIP hier. KakaoTalk für Mac speichert eine .csv-Datei, die ebenfalls funktioniert.",
       ],
     },
   },
@@ -99,6 +119,16 @@ export const messengerLandingMessages = {
         "Selecciona tu perfil de {messenger}, exporta al dispositivo e incluye Mensajes. Elige el periodo y el formato JSON.",
         "Abre el ZIP descargado y elige una conversación. Conserva el ZIP con sus carpetas para incluir fotos y audio.",
       ],
+      line: [
+        "Abre el chat en LINE, toca ≡ arriba y luego Ajustes.",
+        "Elige Exportar historial de chat. LINE guarda la conversación como archivo de texto. Las fotos y los stickers aparecen mencionados, pero no se incluyen.",
+        "Guarda el archivo .txt o envíatelo y ábrelo aquí.",
+      ],
+      kakaotalk: [
+        "Abre la sala de chat en KakaoTalk, toca ≡ y luego el icono ⚙.",
+        "Elige Exportar mensajes. Solo texto genera un archivo .txt; guardar todo añade fotos y vídeos en un ZIP.",
+        "Abre el .txt o el ZIP aquí. KakaoTalk para Mac guarda un archivo .csv, que también funciona.",
+      ],
     },
   },
   fr: {
@@ -132,6 +162,16 @@ export const messengerLandingMessages = {
         "Ouvrez l’Espace Comptes dans {messenger}, puis Vos informations et autorisations → Exporter vos informations.",
         "Sélectionnez votre profil {messenger}, exportez sur votre appareil et choisissez Messages, les dates et le format JSON.",
         "Ouvrez le ZIP téléchargé et choisissez une conversation. Conservez le ZIP et ses dossiers pour les photos et l’audio.",
+      ],
+      line: [
+        "Ouvre la conversation dans LINE, touche ≡ en haut, puis Paramètres.",
+        "Choisis Exporter l’historique de discussion. LINE enregistre la conversation dans un fichier texte. Les photos et stickers y sont mentionnés, mais pas inclus.",
+        "Enregistre le fichier .txt ou envoie-le-toi, puis ouvre-le ici.",
+      ],
+      kakaotalk: [
+        "Ouvre la discussion dans KakaoTalk, touche ≡ puis l’icône ⚙.",
+        "Choisis Exporter les messages. Texte seul donne un fichier .txt ; tout enregistrer ajoute les photos et vidéos dans un ZIP.",
+        "Ouvre le .txt ou le ZIP ici. KakaoTalk pour Mac enregistre un fichier .csv, qui fonctionne aussi.",
       ],
     },
   },
@@ -167,6 +207,16 @@ export const messengerLandingMessages = {
         "Seleziona il profilo {messenger}, scegli di esportare sul dispositivo e includi Messaggi. Imposta le date e scegli JSON.",
         "Apri lo ZIP scaricato e scegli una conversazione. Conserva lo ZIP e le sue cartelle per includere foto e audio.",
       ],
+      line: [
+        "Apri la chat in LINE, tocca ≡ in alto e poi Impostazioni.",
+        "Scegli Esporta cronologia chat. LINE salva la conversazione in un file di testo. Foto e sticker vengono citati, ma non inclusi.",
+        "Salva il file .txt o invialo a te stesso, poi aprilo qui.",
+      ],
+      kakaotalk: [
+        "Apri la chat in KakaoTalk, tocca ≡ e poi l’icona ⚙.",
+        "Scegli Esporta messaggi. Solo testo crea un file .txt; salvare tutto aggiunge foto e video in uno ZIP.",
+        "Apri il .txt o lo ZIP qui. KakaoTalk per Mac salva un file .csv, che funziona ugualmente.",
+      ],
     },
   },
   pt: {
@@ -200,6 +250,16 @@ export const messengerLandingMessages = {
         "Abra a Central de Contas no {messenger} e escolha Suas informações e permissões → Exportar suas informações.",
         "Escolha seu perfil do {messenger}, exporte para seu dispositivo e inclua Mensagens. Escolha o período e o formato JSON.",
         "Abra o ZIP baixado e escolha uma conversa. Mantenha o ZIP com suas pastas para incluir fotos e áudio.",
+      ],
+      line: [
+        "Abre a conversa no LINE, toca em ≡ no topo e depois em Definições.",
+        "Escolhe Exportar histórico de conversa. O LINE guarda a conversa num ficheiro de texto. Fotos e stickers são mencionados, mas não incluídos.",
+        "Guarda o ficheiro .txt ou envia-o para ti e abre-o aqui.",
+      ],
+      kakaotalk: [
+        "Abre a sala de conversa no KakaoTalk, toca em ≡ e depois no ícone ⚙.",
+        "Escolhe Exportar mensagens. Só texto gera um ficheiro .txt; guardar tudo junta fotos e vídeos num ZIP.",
+        "Abre o .txt ou o ZIP aqui. O KakaoTalk para Mac guarda um ficheiro .csv, que também funciona.",
       ],
     },
   },
