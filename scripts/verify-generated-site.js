@@ -35,6 +35,8 @@ const expectedFiles = [
   "telegram-chat-analyzer/index.html",
   "facebook-messenger-chat-analyzer/index.html",
   "instagram-chat-analyzer/index.html",
+  "line-chat-analyzer/index.html",
+  "kakaotalk-chat-analyzer/index.html",
   "impressum/index.html",
   "tools/whatsapp-to-pdf/index.html",
   "tools/voice-message-transcription/index.html",
@@ -110,7 +112,8 @@ function verifyLocalizedPage(urlPath, alternatePaths) {
       links.some(
         (link) =>
           link.includes('rel="alternate"') &&
-          link.includes(`hreflang="${locale}"`) &&
+          // hreflang is case-insensitive: the page says zh-Hant.
+          link.toLowerCase().includes(`hreflang="${locale}"`) &&
           new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
       ),
       `Missing ${locale} alternate for ${urlPath}`,
@@ -146,6 +149,14 @@ for (const app of SUPPORTED_MESSENGERS) {
       html.includes('id="uploadmytextfile"'),
       `Missing uploader on ${urlPath}`,
     );
+
+    if (app.guide === app.analyzer) {
+      assert(
+        html.includes('id="detailed-guide"') && html.includes("<article"),
+        "Missing embedded export guide on " + urlPath,
+      );
+      continue;
+    }
 
     const guidePath = guidePaths[index];
     const guide = verifyLocalizedPage(guidePath, guidePaths);
@@ -236,6 +247,72 @@ assert(
   "Missing generated web worker",
 );
 
+// The model workers load only once someone asks for them: no page may
+// preload them for every visitor (WebLLM's alone is 2.2 MB gzipped).
+for (const locale of ["", ...localeCodes.filter((c) => c !== defaultLocale)]) {
+  const page = path.join(
+    distDirectory,
+    locale,
+    "tools/ai-chat-analyzer/index.html",
+  );
+  if (!fs.existsSync(page)) continue;
+  const html = fs.readFileSync(page, "utf8");
+  assert(
+    !/<link[^>]+modulepreload[^>]+(llm|voice)\.worker-/.test(html),
+    `${path.relative(distDirectory, page)} preloads a model worker`,
+  );
+}
+assert(
+  fs.existsSync(path.join(distDirectory, "tools/ai-chat-analyzer/index.html")),
+  "Missing tools/ai-chat-analyzer/index.html",
+);
+
+// What the service worker downloads up front: the installed app's start page,
+// the page a shared chat opens, and the app's code. Not every page in six
+// languages, nor the runtimes of features a visitor opts into.
+const serviceWorker = fs.readFileSync(
+  path.join(distDirectory, "sw.js"),
+  "utf8",
+);
+const precached = Array.from(
+  serviceWorker.matchAll(/\burl:"([^"]+)"/g),
+  ([, url]) => url,
+);
+const offlinePages = [
+  "index.html",
+  "_payload.json",
+  "pwa-results/index.html",
+  "pwa-results/_payload.json",
+];
+for (const url of offlinePages) {
+  assert(precached.includes(url), `Service worker does not precache ${url}`);
+}
+for (const pattern of [
+  /\.html$|_payload\.json$/,
+  /(llm|voice|writer)\.worker-/,
+  /\.(wasm|map)$/,
+]) {
+  const found = precached.find(
+    (url) => pattern.test(url) && !offlinePages.includes(url),
+  );
+  assert(!found, `Service worker precaches ${found}`);
+}
+assert(
+  precached.length < 400,
+  `Service worker precaches ${precached.length} files`,
+);
+// Every page carries the recovery for scripts a deploy took away
+// (config/stale-asset-reload.js), ahead of the scripts it recovers.
+for (const page of ["index.html", "200.html", "404.html", "de/index.html"]) {
+  const html = fs.readFileSync(path.join(distDirectory, page), "utf8");
+  const recovery = html.indexOf("__waReloadStale");
+  assert(recovery !== -1, `Missing stale-asset recovery in ${page}`);
+  assert(
+    recovery < html.indexOf('<script type="module"'),
+    `Stale-asset recovery comes after the entry script in ${page}`,
+  );
+}
+
 console.log(
-  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, and required PWA assets.`,
+  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, required PWA assets, and a ${precached.length}-file precache.`,
 );

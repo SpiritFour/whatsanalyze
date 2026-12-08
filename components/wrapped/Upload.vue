@@ -38,12 +38,12 @@
           {{ $t("upload.noServerUpload") }}
         </p>
         <p class="text-xs text-gray-400">
-          {{ messenger.formats }}
+          <bdi dir="ltr">{{ messenger.formats }}</bdi>
         </p>
       </div>
       <input
         id="dropzone-file"
-        accept=".txt,.zip,.jsonl,.json,.html"
+        accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden"
         type="file"
         @change="handleFile"
@@ -123,6 +123,7 @@ import { chatMessenger } from "~/utils/messengers/supported";
 import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
+import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 const localePath = useLocalePath();
@@ -196,14 +197,16 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       (parsed ? await sendMessages(parsed.messages) : await sendFile(file)) ??
       undefined;
 
-    if (result.value) {
-      const count = result.value.getWordUsage.totalMessagesCount ?? 0;
+    const count = result.value?.getWordUsage.totalMessagesCount ?? 0;
+    if (count > 0) {
       analyticsChat.parsedSuccess(
         count,
         undefined,
         undefined,
         chatMessenger(parsed),
       );
+    } else {
+      analyticsChat.parsedError("no_messages");
     }
 
     // Recorded with the gate off too, so switching it back on counts today.
@@ -222,6 +225,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
+    analyticsChat.parsedError(uploadErrorCode(err));
     openFailed.value = t(
       (err as Error)?.message === META_JSON_REQUIRED
         ? "metaJsonRequired"

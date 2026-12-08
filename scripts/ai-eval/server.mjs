@@ -155,6 +155,19 @@ export async function startServer(options = {}) {
         });
         return res.end(files[name]);
       }
+      // The models' WebGPU libraries, as the site serves them
+      // (utils/ai/modelLibs.js).
+      if (url.pathname.startsWith("/webllm/")) {
+        const file = join(ROOT, "static", url.pathname);
+        if (
+          !file.startsWith(join(ROOT, "static/webllm/")) ||
+          !existsSync(file)
+        ) {
+          return json(res, 404, { error: "not found" });
+        }
+        res.writeHead(200, { "content-type": "application/wasm" });
+        return res.end(readFileSync(file));
+      }
       if (url.pathname === "/api/rebuild" && req.method === "POST") {
         files = await bundle();
         return json(res, 200, { ok: true });

@@ -85,7 +85,10 @@
               :name="selectedMessenger.name"
             />
           </template>
-          <template #subtitle>{{ selectedMessenger.formats }}</template>
+          <template #subtitle>
+            <!-- File names read left to right, in Hebrew too. -->
+            <bdi dir="ltr">{{ selectedMessenger.formats }}</bdi>
+          </template>
         </FileHandler>
 
         <LibraryStatus
@@ -294,6 +297,7 @@ import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import {
   chatMessenger,
   getSupportedMessenger,
+  messengerGuideLocation,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -391,7 +395,7 @@ export default {
       localePath(wrappedLandingLocation(selectedMessenger.value.id)),
     );
     const exportGuideLink = computed(() =>
-      localePath(selectedMessenger.value.guide),
+      localePath(messengerGuideLocation(selectedMessenger.value)),
     );
     return {
       activeMessenger,

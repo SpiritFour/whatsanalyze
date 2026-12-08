@@ -1,0 +1,768 @@
+{
+  "common": {
+    "loading": "載入中...",
+    "error": "錯誤",
+    "success": "成功",
+    "cancel": "取消",
+    "close": "關閉",
+    "save": "儲存",
+    "upload": "上傳",
+    "download": "下載",
+    "export": "匯出",
+    "share": "分享",
+    "yes": "是",
+    "no": "否",
+    "or": "或",
+    "menu": "選單"
+  },
+  "errorPage": {
+    "notFoundTitle": "這個頁面不存在",
+    "notFoundText": "這個連結可能已經過時或打錯了。其他內容都還在。",
+    "genericTitle": "發生了一些問題",
+    "genericText": "這個頁面載入失敗。重新整理通常就能解決，否則請點選下方的其中一個連結。",
+    "reload": "重新整理頁面",
+    "backHome": "返回聊天分析工具",
+    "toWrapped": "開啟 WhatsApp Wrapped"
+  },
+  "nav": {
+    "mainApp": "WhatsAnalyze 首頁",
+    "subscription": "Pro 訂閱",
+    "subscriptionActive": "Pro 使用中",
+    "privacy": "隱私權",
+    "exportGuide": "匯出教學",
+    "appTitle": "WhatsApp Wrapped",
+    "selectLanguage": "選擇語言"
+  },
+  "footer": {
+    "privacyFirst": "隱私優先",
+    "privacyFirstDescription": "所有處理都在你的瀏覽器中本機完成，確保隱私安全。如果你建立分享連結，系統只會儲存加密後的資料。",
+    "openSource": "開放原始碼",
+    "openSourceDescription": "本專案為開放原始碼，所有程式碼都公開在 GitHub 上。歡迎在本機執行，看看它如何運作。",
+    "checkOnGithub": "在 GitHub 上查看程式碼。",
+    "guides": "教學指南",
+    "company": "公司",
+    "madeBy": "由慕尼黑的朋友們用 ❤ 打造",
+    "copyright": "© 2026 WhatsApp Wrapped。版權所有。"
+  },
+  "home": {
+    "hero": {
+      "title": "Wrapped，專屬於 ",
+      "subtitle": "從你的 WhatsApp 聊天資料，講述你們關係的故事",
+      "usedBy": "已有數千人使用。",
+      "english": {
+        "tagline": "{year} 年 WhatsApp Wrapped 來了",
+        "headline": "你的聊天，像故事一樣娓娓道來",
+        "descriptionMobile": "把 WhatsApp 匯出檔變成一則可以滑動翻閱的故事：誰傳得比較多、你的傳訊年齡、聊天室裡的角色，還有一張屬於你的狀態卡片。你的訊息永遠不會離開瀏覽器。",
+        "descriptionDesktop": "把 WhatsApp 匯出檔變成一則可以滑動翻閱的故事：你的聊天，像屬於自己的私人年度回顧。猜猜誰傳得比較多，看看你的傳訊年齡，找出誰是夜貓子，然後把卡片發到你的狀態。所有計算都在你的裝置上完成，你的訊息永遠不會離開瀏覽器。",
+        "highlights": [
+          "隱私設計",
+          "可分享到狀態的卡片",
+          "加密分享連結",
+          "只儲存在你的裝置上"
+        ]
+      }
+    },
+    "sections": {
+      "whatIs": "什麼是 WhatsApp Wrapped",
+      "whatToExpect": "你會看到什麼？",
+      "privacyFirst": "隱私優先",
+      "whatIsSubheading": "深入了解你的人際關係。",
+      "whatToExpectSubheading": "內容很豐富。",
+      "privacyFirstSubheading": "你的聊天內容不會離開你的裝置。"
+    },
+    "press": {
+      "eyebrow": "媒體報導",
+      "title": "媒體與社群的喜愛",
+      "cta": "閱讀部落格",
+      "quotes": [
+        {
+          "quote": "有趣的小知識與精彩的視覺化呈現",
+          "source": "Chip.de",
+          "href": "https://www.chip.de/downloads/webapp-WhatsAnalyze-WhatsApp-analysieren_183369368.html",
+          "logo": "/img/trust-logos/chip_logo.png"
+        },
+        {
+          "quote": "分析只會在你的瀏覽器中進行",
+          "source": "Giga.de",
+          "href": "https://www.giga.de/news/ueberraschende-einblicke-whatsapp-chats-kostenlos-analysieren/",
+          "logo": "/img/trust-logos/giga_logo.png"
+        },
+        {
+          "quote": "找出你最常傳訊的時間",
+          "source": "Netzwelt.de",
+          "href": "https://www.netzwelt.de/news/187295-whatsapp-webseite-analysiert-chats-1803.html",
+          "logo": "/img/trust-logos/netzwelt.jpeg"
+        }
+      ]
+    },
+    "media": {
+      "eyebrow": "媒體圖庫",
+      "title": "用電影般的投影片重溫你的聊天",
+      "description": "點選你最活躍那些日子背後的故事、深夜的辯論和難忘的表情符號。所有內容都在本機渲染，讓你分享截圖時不會洩露原始聊天檔案。",
+      "tagline": "幾秒內即可分享",
+      "cards": [
+        {
+          "eyebrow": "尖峰時段",
+          "title": "你最熱鬧日子的熱度圖",
+          "description": "看看聊天室什麼時候從不打烊，並附上長時間連續傳訊、語音訊息狂轟濫炸和深夜上線等亮點卡片。",
+          "stat": "7 秒內自動產生"
+        },
+        {
+          "eyebrow": "關係循環",
+          "title": "用對話重溫你的一年",
+          "description": "把你的聊天室變成故事式投影片，從最常用的表情符號到獲得最多回應的那則訊息。我們的視覺設計突顯重要時刻、節奏與關係，且從不曝光私人訊息。",
+          "stat": "所有內容都在你的瀏覽器中本機執行，完全保護隱私。"
+        },
+        {
+          "eyebrow": "圖庫組合",
+          "title": "可分享的故事格式",
+          "description": "直式、正方形和桌面版畫布一次完成渲染，讓你能立刻把年度回顧發到 Instagram、TikTok 或電子報。",
+          "stat": "4 種最佳化的長寬比"
+        }
+      ]
+    },
+    "subscriptionAd": {
+      "eyebrow": "WhatsAnalyze Pro",
+      "headline": "解鎖完整的故事體驗",
+      "description": "免費開始，或升級以享有無限上傳、進階匯出和更快的處理速度。",
+      "free": {
+        "badge": "免費",
+        "headline": "依自己的步調探索",
+        "description": "適合試用 WhatsAnalyze，或只想製作一次性的回顧。",
+        "priceSuffix": "/ 永久免費",
+        "cta": "免費開始",
+        "features": [
+          "無限分享故事與連結瀏覽",
+          "第一次聊天分析免費",
+          "不需要信用卡"
+        ]
+      },
+      "pro": {
+        "badge": "最受歡迎",
+        "label": "Pro",
+        "headline": "為故事達人與團隊而設",
+        "description": "為重度使用者提供無限上傳、進階匯出和更快的處理速度。",
+        "priceSuffix": "/ 月",
+        "introSuffix": "首月",
+        "followOn": "之後每月 {price}",
+        "note": "隨時可取消 · 可與朋友分享",
+        "loading": "正在導向 Stripe…",
+        "features": [
+          "無限聊天上傳與故事生成",
+          "優先處理與獨家搶先體驗功能",
+          "最多可與 3 位朋友分享你的訂閱",
+          "PDF / 高畫質匯出，製作精美回顧"
+        ]
+      },
+      "footnote": "安全的 Stripe 結帳 · 沒有隱藏費用",
+      "errors": {
+        "checkoutLinkMissing": "缺少結帳連結，請再試一次。",
+        "general": "發生了一些問題，請再試一次。"
+      }
+    },
+    "subscription": {
+      "manage": {
+        "title": "管理你的方案",
+        "description": "直接在 Stripe 入口網站管理方案，隨時更新付款資訊或取消訂閱。",
+        "button": "管理訂閱",
+        "buttonLoading": "正在開啟 Stripe 入口網站...",
+        "missingDetails": "缺少訂閱資訊，請重新驗證。",
+        "portalError": "無法開啟 Stripe 帳單入口網站，請再試一次。"
+      }
+    },
+    "celebration": {
+      "eyebrow": "全新的慶祝方式",
+      "title": "你的私人聊天回顧變得越來越聰明",
+      "description": "從不斷演變的心情到專屬聊天的精彩時刻，WhatsAnalyze Wrapped 仿效 Spotify 的體驗，為定義你們友誼的訊息打造專屬回顧。",
+      "items": [
+        {
+          "badge": "新功能",
+          "title": "聊天演變時間軸",
+          "description": "追蹤你的心情、節奏和表情符號用語如何逐月改變。就像 Spotify 的音樂演變一樣，一個個階段會浮現出來，只是這次是你的對話。"
+        },
+        {
+          "badge": "回訪最愛",
+          "title": "關係聚焦",
+          "description": "以類似連續紀錄的方式，揭示你最長的對話紀錄與洞察。找出是誰讓對話持續下去，並告訴你，你是每位朋友的哪一種忠實粉絲。"
+        },
+        {
+          "badge": "故事魔法",
+          "title": "訊息演變",
+          "description": "為每個聊天階段策劃一組對應的聊天、洞察或時刻。每張卡片都會連回你匯出資料中的確切時刻。"
+        },
+        {
+          "badge": "片段與客串",
+          "title": "讓聊天亮點說出你的故事",
+          "description": "每則回顧都像 Instagram 限時動態一樣精心策劃，搭配細緻的動畫、表情符號和巧妙的轉場，讓你的對話歷史活起來。看看你最活躍的時段、最好笑的對話和最長的連續紀錄，感受既個人又鮮活。"
+        }
+      ]
+    },
+    "features": [
+      {
+        "title": "傳訊年齡",
+        "description": "你傳訊息的方式像 19 歲，還是像你爸？根據表情符號、標點符號和訊息長度推算。純屬娛樂。"
+      },
+      {
+        "title": "人人都有角色",
+        "description": "夜貓子、幽靈、連珠炮傳訊者：聊天室裡的每個人都會拿到他們應得的稱號。"
+      },
+      {
+        "title": "看見之前先猜",
+        "description": "誰傳得比較多？誰回得比較快？先猜，再看數字，然後傳給聊天夥伴，看看他們猜不猜得中。"
+      },
+      {
+        "title": "年度紀錄",
+        "description": "你最長的連續傳訊、最長的沉默，以及聊天從未停歇的那一天。"
+      },
+      {
+        "title": "你的聊天時鐘",
+        "description": "夜貓子還是早起鳥：看看聊天室最熱鬧的時刻，以及午夜後傳了多少訊息。"
+      },
+      {
+        "title": "文字與表情符號",
+        "description": "表情符號頒獎台，以及你們各自忍不住一直說的字詞。"
+      }
+    ],
+    "ai": {
+      "eyebrow": "為 Wrapped 帶來 AI 魔法",
+      "title": "未來的 AI 聊天洞察",
+      "description": "我們正在打造類似 NotebookLM 的提示功能，在裝置上安全地描繪聊天個性、溝通模式和衝突線索。這些規劃中的工具在你選擇加入前都會保持私密，而且原始文字永遠不會離開你的瀏覽器。",
+      "status": "規劃中的測試版 · 即將開放英文候補名單",
+      "cards": [
+        {
+          "title": "AI 人格地圖",
+          "description": "為每位參與者草擬人格原型，揭示語氣、節奏和表情符號習慣如何隨一整年起伏變化。"
+        },
+        {
+          "title": "關係洞察教練",
+          "description": "找出值得慶祝的時刻、摩擦點和彼此欣賞的落差，協助你建立更健康的溝通習慣。"
+        },
+        {
+          "title": "衝突解決提示",
+          "description": "取得符合情境的提示，摘要出爭執重點、找出共同立場，並建議後續訊息，而且不會曝光原始聊天紀錄。"
+        }
+      ]
+    },
+    "share": {
+      "eyebrow": "Wrapped 無處不在",
+      "title": "私密分享你的結果",
+      "description": "透過私密連結，把你的 Wrapped 視覺成果發給聊天夥伴。資料採端對端加密。",
+      "cards": [
+        {
+          "title": "端對端加密分享連結",
+          "description": "把 WhatsAnalyze Wrapped 連結傳給聊天夥伴，讓他們也能一起參與！"
+        },
+        {
+          "title": "狀態卡片",
+          "description": "把你的 Wrapped 儲存成適合 WhatsApp 狀態和 Instagram 限時動態的圖片。是否顯示名字，由你決定。"
+        }
+      ]
+    },
+    "globalTouchpoints": {
+      "eyebrow": "Wrapped 遍及各處",
+      "title": "為朋友、粉絲與校園而設",
+      "cards": [
+        {
+          "title": "創作者與團隊",
+          "description": "網紅、Podcast 主持人和學生社團，都用 WhatsAnalyze 發布個人化的 Wrapped 貼文，凸顯最忠實的支持者。"
+        },
+        {
+          "title": "校園合作",
+          "description": "把 Wrapped 帶進宿舍大廳或黑客松。輪播聚光燈畫面，展示匿名統計，同時把原始資料留在本機的互動機台上。"
+        },
+        {
+          "title": "開放原始碼與社群專案",
+          "description": "WhatsAnalyze 完全開放原始碼，並以隱私為優先。任何人都可以 fork、擴充，或設計新的視覺範本，不論是用於個人、校園專案或創意實驗，而且都不必把資料傳送到伺服器。"
+        },
+        {
+          "title": "聊天魔法",
+          "description": "訊息演變的故事魔法：策劃出一組聊天洞察、有趣細節或重要時刻，映照每個聊天階段，每張卡片都會連回你匯出資料中的確切時刻。"
+        }
+      ]
+    },
+    "explanations": [
+      {
+        "title": "訊息洞察",
+        "description": "分析你的傳訊頻率、尖峰時段和溝通模式"
+      },
+      {
+        "title": "加密分享",
+        "description": "你的資料採端對端加密。分享你的 Wrapped 結果，不必擔心隱私問題"
+      },
+      {
+        "title": "分享卡片",
+        "description": "把你的 Wrapped 儲存成適合 WhatsApp 狀態或 Instagram 限時動態的圖片"
+      }
+    ]
+  },
+  "upload": {
+    "dragDrop": "點選即可上傳，或把你的 WhatsApp 匯出檔拖放到這裡。",
+    "noServerUpload": "資料不會傳送到任何伺服器，所有處理都只在你的裝置上完成。",
+    "fileFormats": "TXT 或 ZIP",
+    "loading": "載入中...",
+    "processingYourData": "正在處理你的資料…",
+    "selectChatFile": "選擇你的 WhatsApp 聊天檔案",
+    "paywall": {
+      "title": "你今天的免費分析次數已用完",
+      "description": "每天可以免費分析一次 Wrapped。明天再回來使用下一次，或現在就訂閱，立即分析任意多個聊天。",
+      "secondary": "稍後再說",
+      "reminder": {
+        "title": "免費分析次數恢復時，寄信通知我",
+        "placeholder": "you{'@'}example.com",
+        "cta": "提醒我",
+        "success": "完成！我們會在明天早上寄信通知你，屆時你的下一次免費分析就準備好了。",
+        "error": "操作失敗。請檢查地址後再試一次。",
+        "note": "只寄一封信，之後我們會刪除你的地址。"
+      }
+    },
+    "sample": "觀看範例 Wrapped",
+    "sampleFailed": "範例載入失敗，請再試一次。",
+    "openFailed": "無法開啟這個聊天。請再試一次，或匯出時不含媒體。",
+    "wrapping": "正在整理你的一年…"
+  },
+  "exportGuide": {
+    "title": "如何匯出你的 WhatsApp 聊天？",
+    "subtitle": "大約只要一分鐘。選擇你的手機，然後照著步驟操作。",
+    "systemLabel": "你的手機",
+    "ios": "iOS",
+    "android": "Android",
+    "iosSteps": [
+      "開啟 WhatsApp，進入你要匯出的聊天",
+      "點選頂端的聊天名稱",
+      "向下捲動，點選「匯出聊天」",
+      "選擇「不含媒體」：檔案較小，載入也較快",
+      "點選「儲存到『檔案』」",
+      "選擇「我的 iPhone」之類的位置，然後點選「儲存」",
+      "回到這裡，點選上傳框並選擇檔案"
+    ],
+    "androidSteps": [
+      "開啟你要匯出的聊天，點選右上角的 ⋮",
+      "點選「更多」",
+      "點選「匯出聊天」",
+      "選擇「不含媒體」",
+      "把檔案存到例如 Google 雲端硬碟，然後上傳到這裡"
+    ],
+    "step": "第 {current} 步，共 {total} 步",
+    "back": "返回",
+    "next": "下一步",
+    "upload": "上傳你的聊天",
+    "screenshotAlt": "{system} 的第 {step} 步",
+    "info": {
+      "title": "在電腦上處理大型匯出檔",
+      "description": "WhatsAnalyze 會在你的瀏覽器中本機處理所有內容，因此很大的 TXT 或 ZIP 匯出檔可能讓手機變慢。為了更順暢地處理，請先把匯出檔傳到電腦，再在電腦上進行分析。"
+    },
+    "coming_soon": "Android 教學即將推出"
+  },
+  "results": {
+    "mostEmojis": "最常用的表情符號",
+    "mostEmojisInOne": "單則訊息中最多的表情符號",
+    "messageCount": "訊息總數",
+    "chatPartners": "聊天夥伴",
+    "averageMessageLength": "平均訊息長度",
+    "longestStreak": "最長連續天數",
+    "mostActiveTime": "最活躍的時段",
+    "leastActiveTime": "最不活躍的時段",
+    "averageMessagesPerDay": "每日平均訊息數",
+    "topWords": "熱門字詞",
+    "topEmojis": "熱門表情符號",
+    "wordFrequency": "字詞頻率",
+    "emojiFrequency": "表情符號頻率",
+    "messageTimeline": "訊息時間軸",
+    "activityByDay": "各日活躍度",
+    "activityByHour": "各時段活躍度",
+    "mostActiveWeek": "最活躍的一週",
+    "mostActiveMonth": "最活躍的月份",
+    "mostActiveYear": "最活躍的一年",
+    "firstMessage": "第一則訊息",
+    "lastMessage": "最後一則訊息",
+    "daysActive": "活躍天數",
+    "totalWords": "總字數",
+    "averageWordsPerMessage": "每則訊息平均字數",
+    "longestMessage": "最長的訊息",
+    "shortestMessage": "最短的訊息",
+    "mostCommonEmoji": "最常見的表情符號",
+    "busiesHour": "最忙碌的時段",
+    "quietestHour": "最安靜的時段",
+    "busiesDay": "最忙碌的一天",
+    "quietestDay": "最安靜的一天",
+    "messageFrequency": "訊息頻率",
+    "status": {
+      "loadingSharedStory": "正在準備你分享的故事…",
+      "decryptError": "我們無法解密這個分享連結。請確認連結沒有被修改過。",
+      "emptyTitle": "還沒有 Wrapped",
+      "emptyText": "上傳聊天匯出檔，我們就會直接在瀏覽器中為你製作故事。",
+      "emptyCta": "製作我的 Wrapped"
+    },
+    "intro": {
+      "headline": "{year} 年 Wrapped",
+      "firstMessagesTitle": "你的這一年，從這裡開始"
+    },
+    "emoji": {
+      "topTitle": "你最常用的表情符號",
+      "messageTitle": "表情符號最多的訊息",
+      "from": "來自",
+      "overTime": {
+        "stackedTitle": "表情符號組合的變化"
+      }
+    },
+    "words": {
+      "banner": {
+        "first": "雖然說來",
+        "second": "不是一場",
+        "third": "比賽"
+      },
+      "duel": {
+        "messagedLabel": "傳了",
+        "moreWordsThan": "比對方多出"
+      },
+      "breakdown": {
+        "title": "細數明細",
+        "wordsLabel": "字",
+        "messagesLabel": "則訊息"
+      }
+    },
+    "conversation": {
+      "changeTitle": "你變了，你們的對話也變了。",
+      "rhythm": {
+        "title": "你們的聊天節奏",
+        "mostActiveMonth": "最活躍的月份",
+        "mostMessages": "訊息最多",
+        "maxMessagesPerMonth": "每月最多訊息數",
+        "messagesInMonth": "{month} 的訊息",
+        "totalMessagesSince": "自 <month></month> 以來共 {count} 則訊息",
+        "tooltip": "{name}：{value} 則訊息"
+      }
+    },
+    "share": {
+      "title": "讓故事繼續下去",
+      "description": "把你的 Wrapped 故事透過端對端加密連結傳給朋友，或回到這裡分析新的聊天。",
+      "preparing": "正在準備安全連結…",
+      "buttons": {
+        "shareNative": "與朋友分享",
+        "shareCopy": "複製安全連結",
+        "analyzeAnother": "分析另一個聊天"
+      },
+      "messages": {
+        "nativeShare": "已在你的裝置上開啟分享面板。",
+        "linkCopied": "安全連結已複製到剪貼簿。",
+        "unableToPrepare": "無法準備分享連結，請再試一次。"
+      },
+      "nativeShareTitle": "WhatsAnalyze Wrapped",
+      "nativeShareText": "開啟我們的加密 WhatsApp Wrapped 故事。"
+    },
+    "story": {
+      "hint": "點選繼續 · 長按暫停",
+      "sampleBadge": "範例聊天",
+      "cover": {
+        "group": "{count} 人，一個聊天室",
+        "kicker": "你這一年的訊息"
+      },
+      "total": {
+        "eyebrow": "這一年你傳送了",
+        "unit": "則訊息",
+        "perDay": "每天 {count} 則",
+        "daysTalked": "聊了 {count} 天",
+        "words": "{count} 個字",
+        "pages": "印出來的話，約有 {count} 頁，可以裝訂成一本書。"
+      },
+      "guess": {
+        "eyebrow": "先猜猜看",
+        "skip": "點選你的答案，或點右側邊緣跳過",
+        "right": "猜中了 🎯",
+        "wrong": "差一點 👀",
+        "yours": "你的答案",
+        "talker": {
+          "question": "誰傳的訊息最多？",
+          "verdict": "{name} 傳了全部訊息的 {percent}%。"
+        },
+        "emoji": {
+          "question": "哪個表情符號統治了這個聊天室？",
+          "verdict": "{emoji} 被傳了 {count} 次。"
+        },
+        "replier": {
+          "question": "誰回得比較快？",
+          "verdict": "{name} 通常要 {time} 才會回覆。",
+          "starter": "{name} 開啟了 {percent}% 的對話。"
+        },
+        "funny": {
+          "question": "誰比較幽默？",
+          "verdict": "{name} 讓 {other} 笑了 {count} 次。",
+          "verdictGroup": "{name} 逗笑最多人：{count} 次。"
+        }
+      },
+      "time": {
+        "underMinute": "不到一分鐘",
+        "minutes": "{count} 分鐘",
+        "hours": "{count} 小時",
+        "days": "{count} 天",
+        "hm": "{h} 小時 {m} 分鐘"
+      },
+      "clock": {
+        "eyebrow": "你的聊天時鐘",
+        "peak": "尖峰時段：{hour}",
+        "afterMidnight": "{percent}% 的訊息在午夜到凌晨 5 點之間傳送",
+        "types": {
+          "nightOwls": "認證夜貓子 🦉",
+          "earlyBirds": "早起鳥 🐦",
+          "lunchBreakers": "午休傳訊族 🥪",
+          "eveningCrew": "傍晚組 🌆",
+          "officeHours": "嚴守上班時間 💼"
+        },
+        "latest": "最晚的一夜：{time}，{date}（{name}）"
+      },
+      "podium": {
+        "eyebrow": "表情符號頒獎台"
+      },
+      "age": {
+        "eyebrow": "傳訊年齡",
+        "title": "你的傳訊風格像是……",
+        "older": "{name} 是這個聊天室裡的大人。",
+        "same": "基本上是同一個世代。",
+        "note": "根據表情符號、標點符號和訊息長度推算。純屬娛樂。",
+        "reasons": {
+          "emojiOld": "仍然忠於 {emoji}",
+          "emojiYoung": "很會用 {emoji}",
+          "longMessages": "喜歡寫長段落",
+          "shortMessages": "簡短俐落",
+          "fullStops": "句尾一定加句號。",
+          "noFullStops": "從不加句號",
+          "capitals": "很注意大小寫",
+          "lowercase": "全部小寫",
+          "ellipsis": "打字會…這樣…一直…省略…",
+          "stretched": "嗨嗨嗨嗨",
+          "slang": "說真的，真的",
+          "emojiRuns": "😂😂😂"
+        }
+      },
+      "records": {
+        "eyebrow": "年度紀錄",
+        "streak": {
+          "label": "最長連續紀錄",
+          "value": "連續 {count} 天",
+          "range": "{from} – {to}"
+        },
+        "silence": {
+          "label": "最長沉默",
+          "days": "{count} 天 | {count} 天",
+          "hours": "{count} 小時",
+          "note": "{date} 之後發生了什麼事？👀"
+        },
+        "busiest": {
+          "label": "最忙碌的一天",
+          "value": "{count} 則訊息"
+        },
+        "marathon": {
+          "label": "最長的對話",
+          "note": "{date} 的 {count} 則訊息，中間從未停頓超過 20 分鐘"
+        }
+      },
+      "roles": {
+        "eyebrow": "誰是誰",
+        "title": "每個聊天室都有它的角色",
+        "list": {
+          "nightOwl": {
+            "title": "夜貓子",
+            "line": "{value}% 的訊息在晚上 11 點後傳送。睡覺只是選項。"
+          },
+          "earlyBird": {
+            "title": "早起鳥",
+            "line": "{value}% 的訊息在早上 9 點前傳送。為什麼？"
+          },
+          "novelist": {
+            "title": "小說家",
+            "line": "每則訊息平均 {value} 個字。像章節，不像訊息。"
+          },
+          "minimalist": {
+            "title": "一字王",
+            "line": "每則訊息平均 {value} 個字。言簡意賅，簡直少到不行。"
+          },
+          "speedster": {
+            "title": "秒回高手",
+            "line": "{value} 內就回覆。手機是不是黏在手上？"
+          },
+          "ghost": {
+            "title": "幽靈",
+            "line": "平均要 {value} 才回覆。總會回的。"
+          },
+          "starter": {
+            "title": "破冰王",
+            "line": "開啟了 {value}% 的所有對話。"
+          },
+          "emojiPoet": {
+            "title": "表情符號詩人",
+            "line": "每則訊息平均 {value} 個表情符號。文字可有可無。"
+          },
+          "machineGun": {
+            "title": "連珠炮傳訊者",
+            "line": "連續傳 {value} 則訊息，別人還來不及回。"
+          },
+          "interrogator": {
+            "title": "審問官",
+            "line": "{value}% 的訊息是問句。"
+          },
+          "comedian": {
+            "title": "笑聲製造機",
+            "line": "{value}% 的訊息都帶著笑意。"
+          },
+          "paparazzi": {
+            "title": "狗仔隊",
+            "line": "{value}% 是照片、影片和語音訊息。"
+          }
+        }
+      },
+      "words": {
+        "eyebrow": "招牌用語",
+        "title": "你們停不下來的口頭禪"
+      },
+      "rhythm": {
+        "eyebrow": "逐月觀察"
+      },
+      "card": {
+        "share": "分享這張卡片",
+        "saved": "圖片已儲存。",
+        "failed": "無法製作圖片，請再試一次。",
+        "footer": "免費製作你的卡片，請至",
+        "messages": "則訊息",
+        "tiles": {
+          "daysTalked": "聊天天數",
+          "topEmoji": "最常用的表情符號",
+          "peakHour": "尖峰時段",
+          "streak": "最長連續紀錄",
+          "streakValue": "{count} 天",
+          "topTexter": "傳最多的人",
+          "textingAge": "傳訊年齡",
+          "sync": "同步度"
+        }
+      },
+      "finale": {
+        "eyebrow": "回顧結束",
+        "title": "{year}，回顧完畢。",
+        "cardAlt": "你的 Wrapped 卡片，已準備好分享",
+        "score": "你猜對了 {total} 題中的 {right} 題。",
+        "shareImage": "分享我的 Wrapped",
+        "saveImage": "儲存圖片",
+        "hideNames": "在圖片上隱藏名字",
+        "makeYours": "製作你自己的 Wrapped",
+        "sampleNote": "這是範例聊天。匯出你自己的聊天，只差一步。",
+        "shareText": "我們的 WhatsApp Wrapped {year} 👀 製作你的：",
+        "linkText": "我幫我們的聊天做了 Wrapped 👀 猜猜誰傳得比較多？",
+        "linkTextGroup": "我幫我們的群組聊天做了 Wrapped 👀 猜猜誰傳最多？",
+        "whatsapp": "在 WhatsApp 傳送這個故事",
+        "copyLink": "複製連結",
+        "uploadFailed": "故事沒有上傳成功，所以連結還無法開啟。",
+        "retry": "再試一次",
+        "uploaded": "完成。連結現在可以開啟了。"
+      },
+      "funniest": {
+        "eyebrow": "最大的笑點",
+        "title": "把聊天室笑翻的那則訊息",
+        "note": "今年笑得最凶的一次。你得在場才懂。"
+      },
+      "chemistry": {
+        "eyebrow": "聊天默契",
+        "title": "{names} 之間的",
+        "unit": "同步度",
+        "bands": {
+          "one": "根本是同一個腦袋",
+          "strong": "很有默契的訊號",
+          "good": "氣氛很好，只是偶爾慢半拍",
+          "opposites": "異性相吸"
+        },
+        "parts": {
+          "balance": "誰寫得多",
+          "starts": "誰先開口",
+          "presence": "出現頻率",
+          "reply": "回覆速度",
+          "laughs": "一起笑的次數"
+        },
+        "note": "依據誰寫得多、誰先開口、回覆時間、笑聲和聊天天數計算。純屬娛樂。"
+      },
+      "soft": {
+        "eyebrow": "用心表達",
+        "title": "溫柔的一面",
+        "kinds": {
+          "love": "我愛你",
+          "miss": "我想你",
+          "sorry": "對不起",
+          "night": "晚安",
+          "morning": "早安"
+        }
+      },
+      "left": {
+        "eyebrow": "已讀不回",
+        "title": "等待回覆",
+        "burst": {
+          "label": "連發訊息紀錄",
+          "value": "連續 {count} 則訊息",
+          "note": "{name} 在 {date}，在有人回覆前連發的訊息"
+        },
+        "waited": {
+          "label": "等最久的問題",
+          "note": "{name} 等了 {time}，才等到 {other} 回覆"
+        }
+      },
+      "stuff": {
+        "eyebrow": "其他全部",
+        "title": "除了文字，你還傳了什麼",
+        "kinds": {
+          "photo": "照片",
+          "voice": "語音訊息",
+          "video": "影片",
+          "sticker": "貼圖",
+          "gif": "GIF",
+          "links": "連結",
+          "document": "檔案",
+          "contact": "聯絡人",
+          "other": "照片與媒體"
+        },
+        "deleted": "{count} 則已刪除的訊息 | {count} 則已刪除的訊息",
+        "deletedBy": "{name} 刪除了其中 {count} 則。",
+        "deletedAll": "你在隱藏什麼？👀",
+        "edited": "{count} 則已編輯的訊息 | {count} 則已編輯的訊息",
+        "deletedOne": "{name} 刪除了這則。",
+        "deletedAllBy": "全部都是 {name} 刪的。"
+      }
+    }
+  },
+  "wrappedAbout": "關於我們",
+  "wrappedAboutPoints": "<p>我們是一群朋友，共同熱愛科技，也對人與人之間的溝通充滿好奇。經過多年密集使用 WhatsApp 後，我們想了解自己的對話和人際關係是如何隨時間改變的。</p><p>身為電腦科學家，我們想要的不只是原始統計數字，而是一個能兼顧隱私與好奇心的工具。這個想法就成為了 WhatsAnalyze：完全在本機運作、以隱私為優先的解決方案，在不分享個人資訊的前提下提供有意義的洞察。</p><p>由使用者為使用者打造的工具，透明、安全，並用心製作。</p>",
+  "wrappedSeo": {
+    "title": "WhatsApp Wrapped {year} - 你的聊天年度回顧",
+    "description": "免費的 WhatsApp Wrapped {year}：可以滑動翻閱的聊天回顧。誰傳得比較多、你的傳訊年齡、角色、連續紀錄和最常用的表情符號，還附上可分享的卡片。在你的瀏覽器中執行。",
+    "resultsTitle": "你的 WhatsApp Wrapped 故事",
+    "resultsDescription": "查看你個人化的 WhatsApp Wrapped 年度回顧故事。",
+    "h1": "WhatsApp Wrapped {year}"
+  },
+  "wrappedFaq": {
+    "title": "WhatsApp Wrapped 常見問題",
+    "items": [
+      {
+        "q": "WhatsApp 有官方的 Wrapped 嗎？",
+        "a": "沒有。WhatsApp 不提供自家的年度回顧或聊天 Wrapped。WhatsAnalyze 會根據你匯出的聊天製作你的回顧：包括訊息、表情符號、回覆時間和連續紀錄，做成可以滑動翻閱的故事。"
+      },
+      {
+        "q": "如何在 iPhone 或 Android 上取得我的 WhatsApp Wrapped？",
+        "a": "在 WhatsApp 中開啟聊天，選擇「匯出聊天」（iPhone 請點選聊天名稱；Android 請點選 ⋮，然後選「更多」）。選擇「不含媒體」。接著用手機瀏覽器開啟 whatsanalyze.com/wrapped，然後選擇檔案（.zip 或 .txt）。不需要安裝任何 App，在 iPhone 和 Android 上的操作方式完全相同。"
+      },
+      {
+        "q": "WhatsApp Wrapped 免費嗎？",
+        "a": "免費。完整的故事和可分享的卡片都免費，不需要帳號。如果你想要更多，Pro 還提供聊天的 AI 解讀。"
+      },
+      {
+        "q": "安全嗎？誰能讀取我的聊天內容？",
+        "a": "你的聊天只會在你的瀏覽器中讀取，從不上傳。只有當你傳送故事連結給別人時，故事才會被加密儲存，而金鑰會包含在連結本身中，因此只有擁有連結的人才能開啟。"
+      }
+    ]
+  },
+  "wrappedPromo": {
+    "eyebrow": "你在 {messenger} 上的一年",
+    "title": "{messenger} Wrapped {year}",
+    "text": "把你的聊天年度內容變成一則可以滑動翻閱的故事：誰傳得比較多、你的傳訊年齡、聊天室裡的角色，以及一張可放上狀態的卡片。免費，而且在你的瀏覽器中執行。",
+    "cta": "製作你的 {messenger} Wrapped {year}"
+  },
+  "wrappedAi": {
+    "button": "用 AI 回顧我們的一年",
+    "note": "免費預覽，完整解讀需要 Pro。",
+    "question": "我們的 {year} 年過得如何？重點時刻、轉折點，以及這一年我們如何改變。"
+  }
+}

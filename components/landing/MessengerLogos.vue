@@ -8,7 +8,7 @@
       $t("homeLanding.worksWith")
     }}</span>
     <ul class="messenger-logos__list">
-      <li v-for="app in SUPPORTED_MESSENGERS" :key="app.id">
+      <li v-for="app in messengers" :key="app.id">
         <button
           type="button"
           class="messenger-logos__badge"
@@ -31,9 +31,18 @@
 </template>
 
 <script setup>
-import { SUPPORTED_MESSENGERS } from "~/utils/messengers/supported";
+import { computed, onMounted, ref } from "vue";
+import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
 
 defineProps({ modelValue: { type: String, required: true } });
+
+const { locale } = useI18n();
+// Known only in the browser: the prerendered page orders by language alone.
+const region = ref(null);
+onMounted(() => {
+  region.value = browserRegion(locale.value, navigator.languages);
+});
+const messengers = computed(() => messengersByUse(locale.value, region.value));
 defineEmits(["update:modelValue"]);
 </script>
 

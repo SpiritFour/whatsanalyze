@@ -1,6 +1,7 @@
 const {
   EXAMPLE_CHAT,
   expect,
+  gaEvents,
   stubCallable,
   stubCallableFailure,
   test,
@@ -64,6 +65,119 @@ const failingWorker = (page, message) =>
     }),
   );
 
+/**
+ * The model's worker, replaced by one the test drives: it relays whatever
+ * the test sends on the "fake-llm" BroadcastChannel to the page, as WebLLM's
+ * worker would post it. Once the test has sent "ready", every request is
+ * answered at once with "{}", which the reading fills from its templates.
+ * `failFirst` fails the first request with that message, and the worker
+ * says it deleted the cached model, as llm.worker.ts does for a broken one.
+ */
+const drivenWorker = async (page, { failFirst = null } = {}) => {
+  let spawned = 0;
+  await page.route("**/llm.worker*.js", (route) => {
+    spawned += 1;
+    const fail = spawned === 1 ? failFirst : null;
+    return route.fulfill({
+      contentType: "text/javascript",
+      body: `
+        const channel = new BroadcastChannel("fake-llm");
+        let loaded = false;
+        let waiting = false;
+        const answer = () => {
+          self.postMessage({ type: "ready" });
+          self.postMessage({ type: "done", content: "{}", finish: "stop" });
+        };
+        channel.onmessage = ({ data }) => {
+          self.postMessage(data);
+          if (data.type === "ready") {
+            loaded = true;
+            if (waiting) {
+              waiting = false;
+              self.postMessage({ type: "done", content: "{}", finish: "stop" });
+            }
+          }
+        };
+        self.onmessage = () => {
+          if (${JSON.stringify(fail)}) {
+            return self.postMessage({
+              type: "error",
+              message: ${JSON.stringify(fail)},
+              cacheCleared: true,
+            });
+          }
+          if (loaded) return answer();
+          waiting = true;
+          channel.postMessage("requested");
+        };
+      `,
+    });
+  });
+  return { spawned: () => spawned };
+};
+
+/** Resolves once the driven worker has a request waiting for the model. */
+const modelRequested = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const channel = new BroadcastChannel("fake-llm");
+        channel.onmessage = ({ data }) => data === "requested" && resolve();
+      }),
+  );
+
+/** Messages for the driven worker to post, as WebLLM's would. */
+const sendToWorker = (page, messages) =>
+  page.evaluate((messages) => {
+    const channel = new BroadcastChannel("fake-llm");
+    for (const message of messages) channel.postMessage(message);
+  }, messages);
+
+/** What WebLLM 0.2.89 reports while it loads (tvmjs fetchTensorCache). */
+const fetching = (i, elapsed) => ({
+  type: "progress",
+  progress: i / 22,
+  elapsed,
+  text: `Fetching param cache[${i}/22]: ${i * 32}MB fetched. ${Math.floor((i * 100) / 22)}% completed, ${elapsed} secs elapsed.`,
+});
+const loadingBack = (i, elapsed) => ({
+  type: "progress",
+  progress: i / 22,
+  elapsed,
+  text: `Loading model from cache[${i}/22]: ${i * 32}MB loaded. ${Math.floor((i * 100) / 22)}% completed, ${elapsed} secs elapsed.`,
+});
+
+/** What our own download (utils/ai/modelDownload.js) reports, in bytes. */
+const downloading = (mb, totalMb, elapsed) => ({
+  type: "progress",
+  progress: mb / totalMb,
+  elapsed,
+  text: "Downloading",
+  loaded: mb * 1e6,
+  total: totalMb * 1e6,
+});
+
+/**
+ * A model in WebLLM's cache, as a visit before this one left it: its
+ * tensor-cache.json and every shard it lists (a byte each will do).
+ */
+const seedCachedModel = (page, id) =>
+  page.evaluate(async (id) => {
+    const base = `https://huggingface.co/mlc-ai/${id}/resolve/main/`;
+    const cache = await caches.open("webllm/model");
+    const records = [0, 1, 2].map((i) => ({
+      dataPath: `params_shard_${i}.bin`,
+      nbytes: 1,
+    }));
+    await cache.put(
+      `${base}tensor-cache.json`,
+      new Response(JSON.stringify({ records })),
+    );
+    for (const r of records) {
+      await cache.put(`${base}${r.dataPath}`, new Response("x"));
+    }
+  }, id);
+
 const PREVIEW = {
   insights: {
     answer: "",
@@ -85,7 +199,55 @@ const openWithChat = async (page) => {
 
 const cards = (page) => page.locator("#ai-choose .mode-card");
 
+/** On-device is private mode, one line under the cloud card: open it. */
+const privateMode = (page) =>
+  page.getByRole("button", { name: /^Private mode/ });
+const openPrivateMode = async (page) => {
+  await privateMode(page).click();
+  await expect(privateMode(page)).toHaveAttribute("aria-expanded", "true");
+};
+
 test.describe("AI chat analyzer: getting to a report", () => {
+  test("keeps on-device as private mode, one tap under the cloud @mobile", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    await openWithChat(page);
+
+    // The cloud preview is the way in; on-device is a line below it.
+    await expect(
+      page.getByRole("button", { name: "Get my free AI preview" }),
+    ).toBeVisible();
+    await expect(privateMode(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(privateMode(page)).toContainText(
+      /Runs on this device, about (0\.7|1\.1) GB download/,
+    );
+    await expect(
+      page.getByRole("button", { name: "Analyze on this device" }),
+    ).toBeHidden();
+
+    await openPrivateMode(page);
+    await expect(
+      page.getByRole("button", { name: "Analyze on this device" }),
+    ).toBeVisible();
+    await expect(cards(page).last()).toContainText(
+      "Nothing leaves your device",
+    );
+    expect(
+      (await gaEvents(page)).filter(
+        (e) =>
+          e.name === "tool_cta_click" && e.params.cta_type === "private_mode",
+      ),
+    ).toHaveLength(1);
+
+    // And closed again.
+    await privateMode(page).click();
+    await expect(
+      page.getByRole("button", { name: "Analyze on this device" }),
+    ).toBeHidden();
+  });
+
   test("points a GPU whose driver won't start straight to the cloud", async ({
     page,
   }) => {
@@ -95,6 +257,8 @@ test.describe("AI chat analyzer: getting to a report", () => {
     });
     await openWithChat(page);
 
+    await expect(privateMode(page)).toContainText("not available here");
+    await openPrivateMode(page);
     await expect(
       page.getByText("Your graphics driver wouldn't start the on-device AI."),
     ).toBeVisible();
@@ -108,6 +272,7 @@ test.describe("AI chat analyzer: getting to a report", () => {
     await freeStorage(page, 0.5 * GB);
     await openWithChat(page);
 
+    await openPrivateMode(page);
     await expect(
       page.getByText(
         "The on-device AI needs about 1.1 GB of free storage, and this device doesn't have that right now.",
@@ -130,8 +295,9 @@ test.describe("AI chat analyzer: getting to a report", () => {
     const aiCalls = await stubCallable(page, "analyzeChatAi", PREVIEW);
     await openWithChat(page);
 
-    // The cloud card comes first; on-device is the alternative below it.
+    // The cloud card comes first; on-device is private mode below it.
     const local = cards(page).last();
+    await openPrivateMode(page);
     await expect(local).toContainText(
       "A large one-time download: about 1.1 GB",
     );
@@ -156,6 +322,161 @@ test.describe("AI chat analyzer: getting to a report", () => {
     expect(JSON.parse(aiCalls[0].postData()).data.email).toBeUndefined();
   });
 
+  test("shows the download once, then preparing, then reading", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    await drivenWorker(page);
+    await openWithChat(page);
+
+    const progress = page.locator(".ai-progress");
+    const requested = modelRequested(page);
+    await openPrivateMode(page);
+    await page.getByRole("button", { name: "Analyze on this device" }).click();
+    await requested;
+    await expect(progress.locator(".ai-stages")).toHaveText(
+      /Downloading\s*Preparing\s*Reading/,
+    );
+
+    // Our download reports bytes against the whole from the start.
+    await sendToWorker(page, [downloading(100, 1059, 10)]);
+    await expect(progress).toContainText(
+      "Downloading the AI model (only once): 100 of 1,059 MB",
+    );
+    await expect(progress).toContainText("Estimating time left");
+    await expect(progress.locator('[aria-current="step"]')).toHaveText(
+      "Downloading",
+    );
+    // The time left goes by the last seconds' speed: 300 MB in about 3.5 s,
+    // 659 MB to go.
+    await page.waitForTimeout(3500);
+    await sendToWorker(page, [downloading(400, 1059, 14)]);
+    await expect(progress).toContainText("400 of 1,059 MB");
+    await expect(progress).toContainText("About 10 seconds left");
+
+    // WebLLM then reads every shard back from the cache, counting from 0
+    // again: that used to read "Downloading 49 of 1,083 MB", 13 minutes left.
+    await sendToWorker(page, [
+      downloading(1059, 1059, 20),
+      {
+        type: "progress",
+        progress: 0,
+        elapsed: 0,
+        text: "Start to fetch params",
+      },
+      loadingBack(1, 1),
+    ]);
+    await expect(progress).toContainText(
+      "Preparing the AI on your device, nothing more to download",
+    );
+    await expect(progress).not.toContainText("MB");
+    await expect(progress).not.toContainText("left");
+    await expect(progress.locator('[aria-current="step"]')).toHaveText(
+      "Preparing",
+    );
+    await expect(progress.locator(".ai-stages__item--done")).toHaveText(
+      "Downloading",
+    );
+
+    await sendToWorker(page, [
+      loadingBack(22, 70),
+      {
+        type: "progress",
+        progress: 1,
+        elapsed: 75,
+        text: "Finish loading on WebGPU - test",
+      },
+      { type: "ready" },
+    ]);
+    await expect(
+      page.locator("#ai-report").getByText("ANALYZED ON YOUR DEVICE"),
+    ).toBeVisible();
+  });
+
+  test("downloads a model again whose cached copy is broken", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    const worker = await drivenWorker(page, {
+      failFirst:
+        "Tensor-cache record range [0, 4194304) exceeds shard size 1048576",
+    });
+    await page.goto("/tools/ai-chat-analyzer/");
+    await seedCachedModel(page, "Qwen3.5-2B-q4f16_1-MLC");
+    await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+    await expect(page.locator("#ai-choose")).toBeVisible();
+
+    const progress = page.locator(".ai-progress");
+    // Downloaded before: nothing to download, as far as the page knows.
+    await expect(privateMode(page)).toContainText("already downloaded");
+    await openPrivateMode(page);
+    await expect(cards(page).last()).toContainText(
+      "Already downloaded on this device",
+    );
+    const requested = modelRequested(page);
+    await page.getByRole("button", { name: "Analyze on this device" }).click();
+    await requested;
+    expect(worker.spawned()).toBe(2);
+    await sendToWorker(page, [fetching(5, 10)]);
+    await expect(progress).toContainText(
+      "Downloading the AI model (only once): 246 of 1,083 MB",
+    );
+    await expect(progress.locator(".ai-stages")).toHaveText(
+      /Downloading\s*Preparing\s*Reading/,
+    );
+    await sendToWorker(page, [fetching(22, 40), { type: "ready" }]);
+    await expect(
+      page.locator("#ai-report").getByText("ANALYZED ON YOUR DEVICE"),
+    ).toBeVisible();
+    await expect(page.getByText("The on-device AI couldn't run")).toHaveCount(
+      0,
+    );
+  });
+
+  test("doesn't take a download cut off for a device out of memory", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    // The browser was closed mid-download last time.
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "whatsanalyze_ai_running",
+        JSON.stringify({ model: "Qwen3.5-2B-q4f16_1-MLC", phase: "download" }),
+      ),
+    );
+    await openWithChat(page);
+
+    await expect(cards(page).last()).toContainText(
+      "A large one-time download: about 1.1 GB",
+    );
+    await expect(page.getByText("ran out of memory")).toHaveCount(0);
+    expect(
+      await page.evaluate(() => localStorage.getItem("whatsanalyze_ai_small")),
+    ).toBeNull();
+  });
+
+  test("doesn't blame a browser with WebGPU for a device without an adapter @ios", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "gpu", {
+        configurable: true,
+        value: { requestAdapter: async () => null },
+      });
+    });
+    await openWithChat(page);
+
+    await expect(privateMode(page)).toContainText("not available here");
+    await openPrivateMode(page);
+    await expect(
+      page.getByText("This device can't run the on-device AI right now."),
+    ).toBeVisible();
+    await expect(page.getByText("doesn't support WebGPU")).toHaveCount(0);
+  });
+
   test("offers the cloud instead of a download on mobile data @mobile", async ({
     page,
   }) => {
@@ -170,6 +491,7 @@ test.describe("AI chat analyzer: getting to a report", () => {
     const aiCalls = await stubCallable(page, "analyzeChatAi", PREVIEW);
     await openWithChat(page);
 
+    await openPrivateMode(page);
     await page.getByRole("button", { name: "Analyze on this device" }).click();
     await page
       .getByRole("button", { name: "Use the cloud AI instead" })

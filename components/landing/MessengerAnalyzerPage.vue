@@ -25,7 +25,7 @@ const { messenger, fallbackTitle, seoKey, checked } = defineProps({
   checked: { type: String, default: "" },
 });
 const app = getSupportedMessenger(messenger);
-const hasArticle = app.id === "signal";
+const hasArticle = app.id === "signal" || app.guide === app.analyzer;
 const url = computed(() => new URL(localePath(app.analyzer), baseUrl).href);
 const { data: content } = await useMessengerContent(
   hasArticle ? app.analyzer : app.guide,

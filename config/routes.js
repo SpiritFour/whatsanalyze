@@ -8,7 +8,19 @@ export const siteBaseUrl = (
 
 export const defaultLocale = "en";
 
-export const localeCodes = ["en", "de", "es", "fr", "pt", "it"];
+export const localeCodes = [
+  "en",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "it",
+  "ja",
+  "ko",
+  "zh-hant",
+  "hi",
+  "he",
+];
 
 /** Every page, as a path relative to the locale root. "" is the home page. */
 export const localizedPages = [
@@ -25,6 +37,8 @@ export const localizedPages = [
   "telegram-chat-analyzer",
   "facebook-messenger-chat-analyzer",
   "instagram-chat-analyzer",
+  "line-chat-analyzer",
+  "kakaotalk-chat-analyzer",
   "subscribe",
   "switch-from-whatsapp-to-signal",
   "tools",
@@ -42,6 +56,7 @@ export const localizedPages = [
   "tools/whatsapp-to-pdf",
   "tools/voice-message-transcription",
   "what-brandon-thinks-alternative",
+  "what-brandon-thinks-promo-code",
   "wrapped",
   "wrapped/results",
   "wrapped/subscription/success",

@@ -126,6 +126,14 @@ const guides = computed(() => [
     label: t("homeLanding.howToExport", { messenger: "Instagram" }),
   },
   {
+    to: localePath("/line-chat-analyzer"),
+    label: t("homeLanding.howToExport", { messenger: "LINE" }),
+  },
+  {
+    to: localePath("/kakaotalk-chat-analyzer"),
+    label: t("homeLanding.howToExport", { messenger: "KakaoTalk" }),
+  },
+  {
     to: localePath("/switch-from-whatsapp-to-signal"),
     label: t("pageNameSignal"),
   },
@@ -133,6 +141,10 @@ const guides = computed(() => [
   {
     to: localePath("/what-brandon-thinks-alternative"),
     label: t("brandonAlt.navLabel"),
+  },
+  {
+    to: localePath("/what-brandon-thinks-promo-code"),
+    label: t("brandonPromo.navLabel"),
   },
 ]);
 
