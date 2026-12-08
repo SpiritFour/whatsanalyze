@@ -349,8 +349,8 @@ export function dynamics(facts, { heated } = {}, lang) {
     );
   }
 
-  if (facts.laughRate >= 0.08 && a) {
-    const laugher = [...enough].sort((x, y) => y.laughs - x.laughs)[0];
+  const laugher = [...enough].sort((x, y) => y.laughs - x.laughs)[0];
+  if (laugher && laugher.laughs > 0 && facts.laughRate >= 0.08) {
     add(
       "laugh",
       Math.min(0.8, facts.laughRate * 3),

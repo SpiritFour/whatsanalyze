@@ -273,6 +273,30 @@ describe("compose", () => {
     expect(duration(12 * MIN, "en")).toBe("12 minutes");
     expect(duration(70 * MIN, "de")).toBe("einer Stunde");
   });
+
+  it("does not crash on high-laugh short chats where no participant meets the minimum count", () => {
+    const shortMessages = [];
+    for (let i = 0; i < 10; i++) {
+      shortMessages.push({
+        t: START + i * MIN,
+        a: i % 2 === 0 ? "Person A" : "Person B",
+        x: i < 4 ? "hahaha 😂" : "sounds good",
+      });
+    }
+    const shortFacts = chatFacts(shortMessages, ALIASES);
+    expect(shortFacts.laughRate).toBeGreaterThanOrEqual(0.08);
+    const shortSlices = pickSlices(shortMessages, SLICE_LIMITS.mobile);
+    const reading = composeReading({
+      facts: shortFacts,
+      slices: shortSlices,
+      described: {},
+      lang: "de",
+    });
+    expect(reading.people.map((p) => p.name)).toEqual(ALIASES);
+    expect(
+      reading.dynamics.find((d) => d.title === T.de.dyn.laughTitle),
+    ).toBeUndefined();
+  });
 });
 
 describe("parseAnswer", () => {
