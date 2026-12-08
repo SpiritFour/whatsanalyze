@@ -164,8 +164,19 @@ export default {
       "Anteprima: {shown} di {total} messaggi. Il PDF completo li contiene tutti.",
     mediaNotLoaded:
       "Le foto non vengono mostrate: questa chat è stata ripristinata senza i suoi file. Trascina di nuovo l'esportazione per includerle.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto omessa",
+      video: "Video omesso",
+      voice: "Messaggio vocale omesso",
+      sticker: "Sticker omesso",
+      gif: "GIF omessa",
+      file: "File omesso",
+      contact: "Contatto omesso",
+      deleted: "Questo messaggio è stato eliminato",
+    },
     cover: {
-      eyebrow: "Chat WhatsApp",
+      eyebrow: "Chat {app}",
       messages: "messaggi",
       days: "giorni",
       people: "persone",

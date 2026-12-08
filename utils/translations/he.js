@@ -161,8 +161,19 @@ export default {
       "תצוגה מקדימה: {shown} מתוך {total} הודעות. ב-PDF המלא יש את כולן.",
     mediaNotLoaded:
       "התמונות לא מוצגות: הצ'אט שוחזר בלי המדיה שלו. גררו שוב את הייצוא כדי לכלול אותן.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "תמונה הושמטה",
+      video: "סרטון הושמט",
+      voice: "הודעה קולית הושמטה",
+      sticker: "מדבקה הושמטה",
+      gif: "GIF הושמט",
+      file: "קובץ הושמט",
+      contact: "איש קשר הושמט",
+      deleted: "ההודעה נמחקה",
+    },
     cover: {
-      eyebrow: "צ'אט WhatsApp",
+      eyebrow: "צ'אט {app}",
       messages: "הודעות",
       days: "ימים",
       people: "אנשים",

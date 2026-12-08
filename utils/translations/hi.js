@@ -160,8 +160,19 @@ export default {
       "प्रीव्यू: {total} में से {shown} संदेश। पूरी PDF में सारे संदेश हैं।",
     mediaNotLoaded:
       "फ़ोटो नहीं दिख रहीं: यह चैट बिना मीडिया के वापस लाई गई थी। उन्हें शामिल करने के लिए एक्सपोर्ट फिर से डालें।",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "फ़ोटो छोड़ी गई",
+      video: "वीडियो छोड़ा गया",
+      voice: "वॉइस मैसेज छोड़ा गया",
+      sticker: "स्टिकर छोड़ा गया",
+      gif: "GIF छोड़ा गया",
+      file: "फ़ाइल छोड़ी गई",
+      contact: "संपर्क छोड़ा गया",
+      deleted: "यह मैसेज मिटा दिया गया",
+    },
     cover: {
-      eyebrow: "WhatsApp चैट",
+      eyebrow: "{app} चैट",
       messages: "संदेश",
       days: "दिन",
       people: "लोग",

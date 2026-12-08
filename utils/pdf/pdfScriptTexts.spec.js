@@ -14,6 +14,21 @@ const LOCALES = readdirSync(DIR)
 
 const placeholders = (text) => (text.match(/\{\w+\}/g) || []).sort();
 
+describe("the chat PDF's messenger texts", () => {
+  const english = require(join(DIR, "en.js")).default.pdfTool;
+
+  it.each(LOCALES)(
+    "%s names the app on the cover and every placeholder",
+    (locale) => {
+      const texts = require(join(DIR, `${locale}.js`)).default.pdfTool;
+      expect(texts.cover.eyebrow).toContain("{app}");
+      expect(Object.keys(texts.media).sort()).toEqual(
+        Object.keys(english.media).sort(),
+      );
+    },
+  );
+});
+
 describe("pdfScript texts", () => {
   const english = require(join(DIR, "en.js")).default.pdfScript;
 

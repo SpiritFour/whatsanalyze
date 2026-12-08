@@ -165,8 +165,19 @@ export default {
       "Vorschau: {shown} von {total} Nachrichten. Das vollständige PDF enthält alle.",
     mediaNotLoaded:
       "Fotos werden nicht angezeigt: Dieser Chat wurde ohne seine Medien wiederhergestellt. Lege den Export erneut ab, um sie einzubeziehen.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto ausgelassen",
+      video: "Video ausgelassen",
+      voice: "Sprachnachricht ausgelassen",
+      sticker: "Sticker ausgelassen",
+      gif: "GIF ausgelassen",
+      file: "Datei ausgelassen",
+      contact: "Kontakt ausgelassen",
+      deleted: "Diese Nachricht wurde gelöscht",
+    },
     cover: {
-      eyebrow: "WhatsApp-Chat",
+      eyebrow: "{app}-Chat",
       messages: "Nachrichten",
       days: "Tage",
       people: "Personen",

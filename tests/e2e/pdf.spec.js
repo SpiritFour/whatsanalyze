@@ -48,6 +48,66 @@ const contentStreams = (pdf) => {
   return decoded;
 };
 
+/**
+ * The PDF's text as a reader copying it would get it: each font's glyph ids
+ * mapped back to characters through its ToUnicode table. jsPDF writes
+ * Unicode text as glyph ids (Identity-H), so the content streams alone say
+ * nothing about which letters are there.
+ */
+const pdfText = (pdf) => {
+  const raw = pdf.toString("latin1");
+  const objects = new Map();
+  for (const match of raw.matchAll(/(\d+) 0 obj([\s\S]*?)endobj/g)) {
+    objects.set(match[1], match[2]);
+  }
+  const streamOf = (body) => {
+    const start = body.indexOf("stream");
+    const end = body.lastIndexOf("endstream");
+    if (start < 0 || end < 0) return "";
+    let from = start + "stream".length;
+    if (body[from] === "\r") from++;
+    if (body[from] === "\n") from++;
+    const bytes = Buffer.from(body.slice(from, end), "latin1");
+    try {
+      return zlib.inflateSync(bytes).toString("latin1");
+    } catch {
+      return bytes.toString("latin1");
+    }
+  };
+  // Font resource name -> its glyph id -> character map.
+  const maps = new Map();
+  for (const match of raw.matchAll(/\/(F\d+) (\d+) 0 R/g)) {
+    const font = objects.get(match[2]) || "";
+    const toUnicode = font.match(/\/ToUnicode (\d+) 0 R/);
+    if (!toUnicode) continue;
+    const map = new Map();
+    const cmap = streamOf(objects.get(toUnicode[1]) || "");
+    for (const [, glyph, code] of cmap.matchAll(
+      /<([0-9a-f]+)><([0-9a-f]+)>/gi,
+    )) {
+      map.set(glyph.toLowerCase(), String.fromCodePoint(parseInt(code, 16)));
+    }
+    maps.set(match[1], map);
+  }
+  let text = "";
+  for (const body of objects.values()) {
+    if (body.includes("/ToUnicode") || !body.includes("stream")) continue;
+    let map = null;
+    for (const [, font, hex] of streamOf(body).matchAll(
+      /\/(F\d+) [\d.]+ Tf|<([0-9a-f]+)> Tj/gi,
+    )) {
+      if (font) map = maps.get(font) || null;
+      else if (hex && map) {
+        for (let i = 0; i < hex.length; i += 4) {
+          text += map.get(hex.slice(i, i + 4).toLowerCase()) ?? "";
+        }
+        text += " ";
+      }
+    }
+  }
+  return text;
+};
+
 /** A 24x24 PNG, small enough to inline and real enough to decode. */
 const PNG_BASE64 =
   "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGO4o2FDFcQwatCoQaMGjRo0atCoQQNvEAC/R9AfJCCrhAAAAABJRU5ErkJggg==";
@@ -329,11 +389,21 @@ test.describe("the analyzer's PDF", () => {
  * it is not sold for such a chat (utils/pdf/scriptGap.js).
  */
 test.describe("a chat in a language the PDF can't print yet", () => {
-  const FIXTURES = path.resolve(__dirname, "../fixtures/importers");
-  const japaneseLine = path.join(
-    FIXTURES,
-    "line/ios-ja-couple/export/[LINE] 春香とのトーク.txt",
-  );
+  // Thai needs shaping, which the PDF can't do yet (see
+  // scripts/build-pdf-script-fonts.mjs). A made-up chat.
+  const thaiChat = {
+    name: "thai_chat.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from(
+      [
+        "1/2/21, 09:00 - Messages and calls are end-to-end encrypted.",
+        "1/2/21, 09:01 - Nok: สวัสดีครับ วันนี้ว่างไหม",
+        "1/2/21, 09:02 - Ploy: ว่างค่ะ ไปกินข้าวที่นี่กัน",
+        "1/2/21, 09:03 - Nok: ได้เลย เจอกันตอนเที่ยงนะ",
+      ].join("\n"),
+      "utf-8",
+    ),
+  };
 
   /** Every way the dialog sells a PDF, none of which may show. */
   const expectNothingForSale = async (page) => {
@@ -356,14 +426,14 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     page,
   }) => {
     await page.goto("/");
-    await analyzeChat(page, japaneseLine);
+    await analyzeChat(page, thaiChat);
 
     const notice = page.locator("[data-pdf-script-guard]");
     await notice.scrollIntoViewIfNeeded();
     await expect(notice).toContainText(
       "The PDF can't print this chat's language yet",
     );
-    await expect(notice).toContainText("Japanese");
+    await expect(notice).toContainText("Thai");
     await expectNothingForSale(page);
 
     // The results as an image don't go through the PDF's font: still there
@@ -376,8 +446,8 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     expect(await scriptEvents(page)).toEqual([
       expect.objectContaining({
         where: "analyzer",
-        pdf_scripts: "ja",
-        messenger: "line",
+        pdf_scripts: "th",
+        messenger: "whatsapp",
       }),
     ]);
   });
@@ -388,7 +458,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await page.goto("/tools/whatsapp-to-pdf");
     await page
       .locator("#dropzone-slot input[type=file]")
-      .setInputFiles(japaneseLine);
+      .setInputFiles(thaiChat);
     await expect(page.locator("#chat-pdf-tool")).toBeVisible();
 
     await expect(page.locator("[data-pdf-script-note]")).toContainText(
@@ -402,7 +472,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await expect(page.locator("[data-pro-download-note]")).toHaveCount(0);
 
     expect(await scriptEvents(page)).toEqual([
-      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "ja" }),
+      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "th" }),
     ]);
   });
 
@@ -440,6 +510,97 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await expect(page.locator("[data-pdf-script-guard]")).toHaveCount(0);
     await expect(page.locator("[data-pdf-sample]")).toBeVisible();
     await expect(page.locator("[data-pdf-print]")).toBeVisible();
+  });
+});
+
+/**
+ * Japanese, Korean, Chinese and Hebrew get fonts of their own
+ * (utils/pdf/scriptFonts.ts): their letters are in the PDF as text, under
+ * fonts the reader's copy maps back to the same characters.
+ */
+test.describe("a chat in Japanese or Korean", () => {
+  const FIXTURES = path.resolve(__dirname, "../fixtures/importers");
+  const japaneseLine = path.join(
+    FIXTURES,
+    "line/ios-ja-couple/export/[LINE] 春香とのトーク.txt",
+  );
+  const koreanKakao = path.join(
+    FIXTURES,
+    "kakaotalk/ios-ko-group/export/KakaoTalkChats.txt",
+  );
+
+  /** The tool's free preview of a chat: its file name and text. */
+  const previewOf = async (page, file) => {
+    await page.goto("/tools/whatsapp-to-pdf?free=1");
+    await page.locator("#dropzone-slot input[type=file]").setInputFiles(file);
+    await expect(page.locator("#chat-pdf-tool")).toBeVisible();
+    // The PDF can print it: no notice, the usual offer.
+    await expect(page.locator("[data-pdf-script-note]")).toHaveCount(0);
+    await expect(page.locator("[data-pdf-script-guard]")).toHaveCount(0);
+    const fonts = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/pdf-fonts/")) fonts.push(request.url());
+    });
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("[data-pdf-sample]").click();
+    const download = await downloadPromise;
+    const pdf = await fs.readFile(await download.path());
+    return { name: download.suggestedFilename(), text: pdfText(pdf), fonts };
+  };
+
+  test("writes the Japanese text of a LINE chat into the PDF", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { name, text, fonts } = await previewOf(page, japaneseLine);
+
+    expect(name).toMatch(/^LINE Chat - /);
+    for (const words of ["おはよう", "今日は何時に出る", "駅で待ってるね"]) {
+      expect(text).toContain(words);
+    }
+    // The names, on the cover and in the running title.
+    expect(text).toContain("春香");
+    // The cover names the app, and LINE's sticker reads as a sticker.
+    expect(text).toContain("LINE CHAT");
+    expect(text).toContain("Sticker omitted");
+    expect(text).not.toContain("sticker omitted>");
+    // Only the Japanese slices, not the Chinese or Korean fonts.
+    expect(fonts.length).toBeGreaterThan(0);
+    expect(
+      fonts.every((url) => /\/(manifest\.json|ja-\d+-[47]00\.ttf)$/.test(url)),
+    ).toBe(true);
+  });
+
+  test("writes the Korean text of a KakaoTalk chat into the PDF", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { name, text } = await previewOf(page, koreanKakao);
+
+    expect(name).toMatch(/^KakaoTalk Chat - /);
+    for (const words of ["일요일에", "등산", "간식은", "챙길게"]) {
+      expect(text).toContain(words);
+    }
+    expect(text).toContain("KAKAOTALK CHAT");
+  });
+
+  test("lays out no script font for a chat the default font draws", async ({
+    page,
+  }) => {
+    const fonts = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/pdf-fonts/")) fonts.push(request.url());
+    });
+    await page.goto("/tools/whatsapp-to-pdf?free=1");
+    await page
+      .locator("#dropzone-slot input[type=file]")
+      .setInputFiles(emojiChat());
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("[data-pdf-sample]").click();
+    expect((await downloadPromise).suggestedFilename()).toMatch(
+      /^WhatsApp Chat - /,
+    );
+    expect(fonts).toEqual([]);
   });
 });
 

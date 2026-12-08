@@ -159,8 +159,19 @@ export default {
       "미리보기: 전체 {total}개 중 {shown}개예요. 전체 PDF에는 모두 들어가요.",
     mediaNotLoaded:
       "이 채팅은 미디어 없이 복원되어 사진이 표시되지 않아요. 사진을 넣으려면 내보내기 파일을 다시 놓으세요.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "사진 생략됨",
+      video: "동영상 생략됨",
+      voice: "음성 메시지 생략됨",
+      sticker: "이모티콘 생략됨",
+      gif: "GIF 생략됨",
+      file: "파일 생략됨",
+      contact: "연락처 생략됨",
+      deleted: "삭제된 메시지입니다",
+    },
     cover: {
-      eyebrow: "WhatsApp 채팅",
+      eyebrow: "{app} 채팅",
       messages: "메시지",
       days: "일",
       people: "명",

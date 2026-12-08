@@ -84,6 +84,11 @@ export function chatMessenger(chat) {
   return chat?.messenger || "whatsapp";
 }
 
+/** The app's name for a chat: "LINE", or "WhatsApp" for a classic export. */
+export function chatMessengerName(chat) {
+  return getSupportedMessenger(chatMessenger(chat)).name;
+}
+
 export function getSupportedMessenger(id) {
   return (
     SUPPORTED_MESSENGERS.find((app) => app.id === id) ?? SUPPORTED_MESSENGERS[0]
