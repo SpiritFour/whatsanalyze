@@ -1489,9 +1489,9 @@ const offerCloud = computed(
 /**
  * Private mode, the on-device AI, is opt-in: one line under the cloud card,
  * opened by a tap. Shown open while it runs, after it failed or crashed
- * (where it offers the cloud instead), so nothing it says is hidden.
- * Nov 7-30, 2026 (GA4): on-device finished 166 of 1,571 runs, 38% were
- * abandoned; the free cloud preview finished 3,673 of 4,215.
+ * (where it offers the cloud instead), so nothing it says is hidden. Most
+ * on-device runs ended in a failed download or a GPU out of memory; the
+ * cloud reading works on any phone.
  */
 const privateOpen = ref(false);
 const privateShown = computed(
@@ -1522,7 +1522,7 @@ const privateSummary = computed(() =>
 /**
  * The anonymized cloud AI comes first, for everyone: subscribers get the full
  * report, everyone else the free preview. On-device only runs when picked:
- * it finished 8% of its runs, the preview 70% (GA4, November 2026).
+ * far fewer of its runs finish than the preview's.
  */
 const modes = computed(() => [
   {
