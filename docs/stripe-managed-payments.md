@@ -103,6 +103,27 @@ Do these in **test mode first**, then in live mode, before 01.01.2027.
    Products → each product → Tax code. These are the products behind the
    prices in `nuxt.config.js` and `PRO_PRICE_ID` / `ONE_TIME_PRICE_ID`, live
    and test.
+
+   Live state on 08.12.2026:
+   - Pro (`prod_TdgK8EkmF1Gk1o`) has `txcd_10000000`, which is eligible.
+   - PDF (`prod_VFDrez9gFYUrvf`) has `txcd_10506002`, which is not on the
+     list Stripe shows.
+   - Both prices have no tax behaviour yet.
+
+   Neither setting changes today's direct sales, because Stripe Tax is off.
+   Auto mode blocks Claude from writing to live Stripe, so run these
+   yourself:
+
+   ```bash
+   stripe products update prod_TdgK8EkmF1Gk1o --live -d tax_code=txcd_10103000
+   stripe products update prod_VFDrez9gFYUrvf --live -d tax_code=txcd_10103000
+   stripe prices update price_1UGedRL4rDqbYflomrrqwaYy --live -d tax_behavior=inclusive
+   stripe prices update price_1UEjQ4L4rDqbYflo33cJS7RR --live -d tax_behavior=inclusive
+   ```
+
+   Do **not** add the GBP/CHF/USD `currency_options` before go-live: they
+   would change what UK, Swiss and US customers pay under direct sales
+   straight away. Add them on 31.12, see `docs/stripe-market-pricing.md`.
 4. **Price tax behaviour → inclusive.** Stripe adds tax on top of a price
    with no tax behaviour ("default is exclusive"). The site advertises
    €4.99 / €9.99 and the PDF price as final prices. On each price, set
