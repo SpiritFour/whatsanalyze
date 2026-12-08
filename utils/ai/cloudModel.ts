@@ -106,6 +106,8 @@ export async function publishSharePictureInCloud(
   functions: unknown,
   credentials: Credentials,
   request: {
+    /** Made here, so the link is known before the upload. */
+    id: string;
     image: string;
     target: string;
     title: string;

@@ -60,6 +60,11 @@ const allowedOrigins = () => [
 
 const publishSchema = z.object({
   ...credentialFields,
+  /** 16 random bytes, base64url, made in the browser so its link is known before the upload. */
+  id: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{22}$/)
+    .nullish(),
   /** The finished JPEG, base64. */
   image: z
     .string()
@@ -109,11 +114,12 @@ export const publishSharePicture = onCall(
     if (!allowed)
       throw new HttpsError("resource-exhausted", "image_daily_limit");
 
-    const id = randomBytes(16).toString("base64url");
+    const id = parsed.data.id ?? randomBytes(16).toString("base64url");
     const now = Date.now();
+    // create(), not set(): an id already taken is never overwritten.
     await pictures()
       .doc(id)
-      .set({
+      .create({
         image,
         target,
         title: parsed.data.title,

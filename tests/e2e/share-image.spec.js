@@ -148,7 +148,8 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       .click(),
   ]);
   expect(download.suggestedFilename()).toBe("whatsanalyze-chat-explainer.jpg");
-  expect(published).toHaveLength(1);
+  // Uploaded only after the tap, alongside the download.
+  await expect.poll(() => published.length).toBe(1);
   const sentPicture = published[0].postDataJSON().data;
   expect(sentPicture.title).toBe("Travel buddies");
   expect(sentPicture.caption).toBe(
@@ -170,9 +171,12 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await expect(card.getByText(/link to the reading is copied/)).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(
-    /https:\/\/us-central1-whatsanalyze-wrapped\.cloudfunctions\.net\/sharePicture\/p\/AAAAAAAAAAAAAAAAAAAAAA#[A-Za-z0-9_-]{80}$/,
+    /https:\/\/us-central1-whatsanalyze-wrapped\.cloudfunctions\.net\/sharePicture\/p\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{80}$/,
   );
-  expect(docs.size).toBe(1);
+  // The picture's id is made in the browser, so the link is known before
+  // the tap (iOS opens a share sheet only straight from it).
+  expect(copied).toContain(`/p/${sentPicture.id}#`);
+  await expect.poll(() => docs.size).toBe(1);
   expect(JSON.stringify([...docs.values()])).not.toContain("Travel buddies");
 
   const events = (await gaEvents(page)).filter((e) =>
@@ -229,4 +233,50 @@ test("the picture card is still there after a reload", async ({ page }) => {
   // where it was kept, and so does the card to make one.
   await page.reload();
   await expect(card).toBeAttached();
+});
+
+test("a picture once made is kept with the reading, not drawn again", async ({
+  page,
+}) => {
+  await stubShareStore(page.context());
+  await stubCallable(page, "getCheckoutSession", {
+    mode: "subscription",
+    payment_status: "paid",
+    subscription: "sub_test123",
+    customer_details: { email: "test@example.com" },
+  });
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+  await stubCallable(page, "analyzeChatAi", {
+    insights,
+    remaining: 4,
+    limit: 10,
+  });
+  await page.goto(
+    `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
+  );
+  await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+  const calls = await stubStreamingCallable(page, "createShareImage", {
+    image: await illustration(page),
+    mediaType: "image/jpeg",
+    caption: "Twelve plans, zero trips, one lost passport.",
+    style: "explainer",
+    remaining: 2,
+    limit: 3,
+  });
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+  await page.getByRole("button", { name: "Get my AI report" }).click();
+  const card = page.getByRole("region", {
+    name: "Turn this chat into a picture",
+  });
+  await card.scrollIntoViewIfNeeded();
+  const picture = card.getByRole("img", {
+    name: "An illustration of the chat: Travel buddies",
+  });
+  await expect(picture).toBeVisible();
+
+  await page.reload();
+  await card.scrollIntoViewIfNeeded();
+  await expect(picture).toBeVisible();
+  expect(calls).toHaveLength(1);
 });

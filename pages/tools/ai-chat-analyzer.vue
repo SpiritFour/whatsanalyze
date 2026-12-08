@@ -412,13 +412,14 @@
 
         <!-- Pro: a picture of the chat's cast to share with the reading -->
         <AiShareImage
-          v-if="report?.imageCard && isSubscriptionValid"
+          v-if="report?.imageCard && isSubscriptionValid && pictureLooked"
           :key="report.insights.summary"
           :report="report"
           :card="report.imageCard"
           :credentials="cloudCredentials"
           :language="language"
-          @created="(url) => (sharePicture = { shown: insights, url })"
+          :kept="keptPicture"
+          @created="keepPicture"
         />
 
         <!-- The same encrypted share link as the analyzer's results, with
@@ -560,6 +561,7 @@ import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareImage from "~/components/ai/AiShareImage.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
+import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
 import type { ChatMessage, Messenger } from "~/composables/useChatTool";
@@ -831,12 +833,37 @@ const reportAsked = ref<AiReportData["asked"]>(null);
 const locked = ref<PreviewLocked | null>(null);
 /** What the share picture is drawn from, for the reading on screen. */
 const imageCard = shallowRef<ImageCard | null>(null);
-const sharePicture = shallowRef<{ shown: unknown; url: string } | null>(null);
-const picture = computed(() =>
+/** The share picture made of the reading on screen, kept with it. */
+const sharePicture = shallowRef<{ shown: unknown; kept: KeptPicture } | null>(
+  null,
+);
+const keptPicture = computed(() =>
   sharePicture.value && sharePicture.value.shown === insights.value
-    ? sharePicture.value.url
+    ? sharePicture.value.kept
     : null,
 );
+const picture = computed(() => keptPicture.value?.image ?? null);
+/** False while a saved reading's picture is looked up: not drawn twice. */
+const pictureLooked = ref(true);
+
+/** Kept with the reading, so coming back shows it instead of drawing again. */
+function keepPicture(kept: KeptPicture) {
+  sharePicture.value = { shown: insights.value, kept };
+  if (savedId.value && messages.value && insights.value) {
+    void library.keepSharePicture(messages.value, insights.value.summary, kept);
+    return;
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
+    if (!saved) return;
+    sessionStorage.setItem(
+      REPORT_KEY,
+      JSON.stringify({ ...saved, picture: kept }),
+    );
+  } catch {
+    // Storage blocked or full: the picture just won't survive a reload.
+  }
+}
 // Back from subscribing with the preview still shown: get the full report.
 watch(
   // Not after an error: that would retry in a loop. Not for an earlier
@@ -947,6 +974,17 @@ function showReport(r: AiReportData) {
 function showReading(reading: SavedReading) {
   readingId.value = reading.id;
   showReport(reading.report);
+  const shown = insights.value;
+  const chat = messages.value;
+  if (!shown || !chat) return;
+  pictureLooked.value = false;
+  void library
+    .sharePicture(chat, shown.summary)
+    .then((kept) => {
+      if (kept && insights.value === shown)
+        sharePicture.value = { shown, kept };
+    })
+    .finally(() => (pictureLooked.value = true));
 }
 /** An earlier reading than the newest is on screen. */
 const lookingBack = computed(
@@ -1016,6 +1054,8 @@ async function restoreReport() {
     const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
     if (saved?.chat !== chatFingerprint({ chatObject: messages.value })) return;
     showReport(saved.report);
+    if (saved.picture)
+      sharePicture.value = { shown: insights.value, kept: saved.picture };
   } catch {
     // Unreadable or blocked: start without it.
   }

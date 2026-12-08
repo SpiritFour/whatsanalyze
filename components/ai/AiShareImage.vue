@@ -21,6 +21,15 @@
         {{ t("toolsAi.imageCreating") }}
       </span>
     </div>
+    <!-- At low quality the model rarely sends a rough version first: an empty
+         frame filling up instead, so the wait shows progress anyway -->
+    <div
+      v-else-if="busy"
+      class="pic__frame pic__frame--waiting"
+      aria-hidden="true"
+    >
+      <span class="pic__progress" />
+    </div>
 
     <template v-if="!picture || busy">
       <UiButton :loading="busy" :disabled="busy" @click="create('button')">
@@ -33,13 +42,13 @@
 
     <template v-else>
       <div class="pic__actions">
-        <UiButton :loading="sharing" @click="share">
+        <UiButton :loading="!prepared" :disabled="!prepared" @click="share">
           {{
             canShareFiles ? t("toolsAi.imageShare") : t("toolsAi.imageDownload")
           }}
         </UiButton>
         <UiButton
-          v-if="allowance && allowance.remaining > 0"
+          v-if="!allowance || allowance.remaining > 0"
           variant="ghost"
           :disabled="busy"
           @click="create('again')"
@@ -65,10 +74,21 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  watch,
+} from "vue";
 import * as Sentry from "@sentry/nuxt";
 import type { AiLanguage } from "~/functions/src/ai/insights";
-import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
+import {
+  IMAGE_STYLES,
+  type ImageCard,
+} from "~/functions/src/ai/shareImagePrompt";
+import type { KeptPicture } from "~/composables/useLibrary";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -82,8 +102,8 @@ import {
   dataUrlToFile,
   previewCopy,
 } from "~/utils/ai/shareImage";
-import { buildShareLinkUrl } from "~/utils/social/shareLink";
-import { storeSharedAnalysis } from "~/utils/social/shareLinkStore";
+import { buildShareLinkUrl, bytesToBase64Url } from "~/utils/social/shareLink";
+import { prepareSharedAnalysis } from "~/utils/social/shareLinkStore";
 
 /**
  * "Make a picture of this chat", for Pro: an illustration of the chat's cast
@@ -99,26 +119,25 @@ const props = defineProps<{
   credentials: () => { email: string; subscriptionId: string };
   /** The reader's language, for the funny line under the picture. */
   language: AiLanguage;
+  /** A picture already made of this reading: shown, not drawn again. */
+  kept?: KeptPicture | null;
 }>();
-const emit = defineEmits<{ created: [picture: string] }>();
+const emit = defineEmits<{ created: [picture: KeptPicture] }>();
 const { t } = useI18n();
 const localePath = useLocalePath();
 
 const busy = ref(false);
-const sharing = ref(false);
 const copied = ref(false);
-const picture = ref<string | null>(null);
+const picture = ref<string | null>(props.kept?.image ?? null);
 const allowance = ref<CloudAllowance | null>(null);
 const errorKey = ref<string | null>(null);
 const canShareFiles = ref(false);
-/** One link per picture: sharing twice doesn't store the reading twice. */
-let link: string | null = null;
-/** Pictures made of this reading: each next one is drawn in the next style. */
-let variant = 0;
 /** The style of the picture on screen, for its file name. */
-let style = "";
+let style = props.kept?.style ?? "";
+/** Pictures made of this reading: each next one is drawn in the next style. */
+let variant = IMAGE_STYLES.findIndex((s) => s.id === style) + 1;
 /** Its funny line, for the link preview's description. */
-let caption: string | null = null;
+let caption: string | null = props.kept?.caption ?? null;
 const { sharePictureBase } = useRuntimeConfig().public;
 
 /** The latest rough version while the picture is drawn. */
@@ -184,8 +203,7 @@ async function create(trigger: "auto" | "button" | "again") {
         footer: "whatsanalyze.com",
       },
     );
-    link = null;
-    emit("created", picture.value);
+    emit("created", { image: picture.value, caption, style });
     analyticsTools.aiImageCreated(card.people.length, trigger);
   } catch (error: any) {
     const code = callableErrorCode(error?.message);
@@ -197,79 +215,127 @@ async function create(trigger: "auto" | "button" | "again") {
 }
 
 /**
- * The link to the reading, with the picture in it. Where a picture page is
- * set up, the link goes through it, so chats show the picture as the link's
- * preview; the reading's key stays after the `#`, which no server sees.
+ * The file and the link, made as soon as there is a picture: iOS opens the
+ * share sheet only straight from the tap, with nothing awaited first. The
+ * link is worked out here; the encrypted reading and the public picture
+ * upload only once the reader actually shares (`upload`), once.
+ *
+ * Where a picture page is set up, the link goes through it, so chats show
+ * the picture as the link's preview; the reading's key stays after the `#`,
+ * which no server sees.
  */
-async function makeLink(url: string) {
+const prepared = shallowRef<{
+  file: File;
+  text: string;
+  upload: () => Promise<unknown>;
+} | null>(null);
+
+async function prepare(url: string) {
+  prepared.value = null;
+  const file = await dataUrlToFile(
+    url,
+    style ? `whatsanalyze-chat-${style}.jpg` : "whatsanalyze-chat.jpg",
+  );
   const target = `${window.location.origin}${localePath("/s")}`;
-  const token = await storeSharedAnalysis({
+  const reading = await prepareSharedAnalysis({
     ...props.report,
     imageCard: undefined,
     image: url,
   });
+  let link = buildShareLinkUrl(
+    window.location.origin,
+    localePath("/s"),
+    reading.token,
+  );
+  let publish = async () => {};
   if (sharePictureBase) {
-    try {
-      const id = await publishSharePictureInCloud(
-        useNuxtApp().$functions,
-        props.credentials(),
-        {
-          image: await previewCopy(url).then((copy) =>
-            copy.slice(copy.indexOf(",") + 1),
-          ),
-          target,
-          title: props.report.insights.vibe,
-          caption,
+    const id = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(16)));
+    const image = await previewCopy(url).then((copy) =>
+      copy.slice(copy.indexOf(",") + 1),
+    );
+    link = `${String(sharePictureBase).replace(/\/$/, "")}/p/${id}#${reading.token}`;
+    publish = () =>
+      publishSharePictureInCloud(useNuxtApp().$functions, props.credentials(), {
+        id,
+        image,
+        target,
+        title: props.report.insights.vibe,
+        caption,
+      }).then(
+        () => {},
+        // Still a working link: the page forwards to the reading without
+        // a preview.
+        (error) => {
+          console.warn("Could not publish the share picture", error);
+          Sentry.captureException(error);
         },
       );
-      return `${String(sharePictureBase).replace(/\/$/, "")}/p/${id}#${token}`;
-    } catch (error) {
-      // Still a working link, only without the preview.
-      console.warn("Could not publish the share picture", error);
-      Sentry.captureException(error);
-    }
   }
-  return buildShareLinkUrl(window.location.origin, localePath("/s"), token);
+  if (picture.value !== url) return;
+  let uploading: Promise<unknown> | null = null;
+  prepared.value = {
+    file,
+    text: t("toolsAi.imageShareText", { link }),
+    upload: () => (uploading ??= Promise.all([reading.upload(), publish()])),
+  };
 }
 
-async function share() {
-  if (!picture.value || sharing.value) return;
-  sharing.value = true;
-  errorKey.value = null;
-  try {
-    const file = await dataUrlToFile(
-      picture.value,
-      style ? `whatsanalyze-chat-${style}.jpg` : "whatsanalyze-chat.jpg",
-    );
-    if (!link) link = await makeLink(picture.value);
-    const text = t("toolsAi.imageShareText", { link });
-    if (canShareFiles.value) {
-      await navigator.share({ files: [file], text });
-      analyticsTools.aiImageShared("native");
-    } else {
-      // No share sheet with files (most desktops): the picture as a
-      // download, the link on the clipboard.
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(file);
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-      await navigator.clipboard?.writeText(text).then(
-        () => (copied.value = true),
-        () => {},
-      );
-      analyticsTools.aiImageShared("download");
-    }
-  } catch (error: any) {
-    // Closing the share sheet isn't a failure.
-    if (error?.name !== "AbortError") {
-      console.error("Could not share the picture", error);
+watch(
+  picture,
+  (url) => {
+    if (!url) return;
+    prepare(url).catch((error) => {
+      console.error("Could not prepare the picture's link", error);
       Sentry.captureException(error);
       errorKey.value = "toolsAi.imageError";
-    }
-  } finally {
-    sharing.value = false;
+    });
+  },
+  { immediate: true },
+);
+
+/** The link's upload failing leaves a link that opens nothing: say so. */
+const uploaded = (ready: NonNullable<typeof prepared.value>) =>
+  ready.upload().catch((error) => {
+    console.error("Could not upload the shared reading", error);
+    Sentry.captureException(error);
+    errorKey.value = "toolsAi.imageError";
+  });
+
+/** No await before navigator.share: see `prepare`. */
+function share() {
+  const ready = prepared.value;
+  if (!ready) return;
+  errorKey.value = null;
+  copied.value = false;
+  if (canShareFiles.value) {
+    navigator.share({ files: [ready.file], text: ready.text }).then(
+      () => {
+        analyticsTools.aiImageShared("native");
+        void uploaded(ready);
+      },
+      (error) => {
+        // Closing the share sheet isn't a failure.
+        if (error?.name === "AbortError") return;
+        console.error("Could not share the picture", error);
+        Sentry.captureException(error);
+        errorKey.value = "toolsAi.imageError";
+      },
+    );
+    return;
   }
+  // No share sheet with files (most desktops): the picture as a download,
+  // the link on the clipboard.
+  void uploaded(ready);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(ready.file);
+  a.download = ready.file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  navigator.clipboard?.writeText(ready.text).then(
+    () => (copied.value = true),
+    () => {},
+  );
+  analyticsTools.aiImageShared("download");
 }
 </script>
 
@@ -300,6 +366,46 @@ async function share() {
   position: relative;
   width: 100%;
   max-width: 22rem;
+}
+
+.pic__frame--waiting {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #e6f4f1, #f5f5f7);
+}
+
+/* Fills over ~20 s, about how long a low-quality picture takes, and stops
+   short of the end until the picture is there. */
+.pic__progress {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(34, 115, 115, 0.15);
+}
+
+.pic__progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: #21a68d;
+  animation: pic-fill 20s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes pic-fill {
+  to {
+    width: 92%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pic__progress::after {
+    animation: none;
+    width: 50%;
+  }
 }
 
 .pic__image {
