@@ -1,7 +1,10 @@
 import * as Sentry from "@sentry/nuxt";
 import { isContextOverflow, localErrorCause } from "~/utils/ai/localErrors";
 import { createWorkerRunner } from "~/utils/ai/localWorker";
+import { loadTracker } from "~/utils/ai/loadProgress";
 import { checkLocalDevice } from "~/utils/ai/localCheck";
+import { localModelRecord } from "~/utils/ai/modelLibs";
+import { forgetModel, isModelCached } from "~/utils/ai/modelDownload";
 import { namePeopleByAlias, withoutThinking } from "~/utils/ai/localReport";
 import { readChat } from "~/utils/ai/onDevice/pipeline";
 import { sliceText } from "~/utils/ai/onDevice/slices";
@@ -86,11 +89,23 @@ const MOBILE = (f16: boolean): LocalModel => ({
 export const LOCAL_MODELS = { desktop: DESKTOP, mobile: MOBILE };
 
 /**
- * Where an on-device analysis is. `elapsed` is seconds into that phase;
- * `retry` is set while an interrupted download waits to pick up again.
+ * Where an on-device analysis is: downloading the model (once), preparing
+ * it on the device (reading it back from the cache onto the GPU, every
+ * time), then reading the chat and writing the report. `elapsed` is seconds
+ * into that phase; `retry` is set while an interrupted download waits to
+ * pick up again.
  */
 export type AiProgress =
-  | { phase: "download"; progress: number; elapsed: number; retry?: number }
+  | {
+      phase: "download";
+      progress: number;
+      elapsed: number;
+      retry?: number;
+      /** Bytes, from our own download (utils/ai/modelDownload.js). */
+      loaded?: number;
+      total?: number;
+    }
+  | { phase: "prepare"; progress: number; elapsed: number }
   | { phase: "read"; done: number; total: number; elapsed: number }
   | { phase: "write"; total: number };
 
@@ -98,12 +113,6 @@ export type AiProgress =
 export const localTranscriptChars = (model: LocalModel) =>
   model.partChars * model.maxParts;
 
-/**
- * Set once the model has loaded here, so a returning visitor isn't warned
- * about a download that won't happen. WebLLM keeps the weights in Cache
- * Storage; clearing site data clears both.
- */
-const DOWNLOADED_KEY = "whatsanalyze_ai_model";
 /**
  * Set while the model runs, to the model and phase. A tab the OS kills for
  * memory gets no chance to clear it, so finding it on the next visit means
@@ -186,10 +195,12 @@ export async function checkLocalModel(): Promise<{
 /**
  * After the 2B model ran out of memory here: the 1B one, from now on. Null
  * when this already was the small model, which has nothing smaller to try.
+ * The 2B model's 1.1 GB is deleted: it won't be loaded here again.
  */
 export function smallerModel(model: LocalModel): LocalModel | null {
   if (model.small) return null;
   storage.set(SMALL_KEY, "1");
+  void forgetModel(localModelRecord(model.id));
   return MOBILE(model.id.includes("q4f16"));
 }
 
@@ -242,21 +253,29 @@ export async function gpuInfo(): Promise<Record<string, unknown>> {
   }
 }
 
-/** Has this model already been downloaded into this browser? */
-export function isModelDownloaded(model: LocalModel): boolean {
-  return storage.get(DOWNLOADED_KEY) === model.id;
+/**
+ * Is all of this model in this browser's cache: tensor-cache.json and every
+ * shard it lists? Asked of Cache Storage itself, since the browser may have
+ * evicted some of it since it was downloaded.
+ */
+export function isModelDownloaded(model: LocalModel): Promise<boolean> {
+  if (typeof caches === "undefined") return Promise.resolve(false);
+  return isModelCached(localModelRecord(model.id));
 }
 
 /**
  * Did the last on-device run die with the tab, and where? Reading the answer
- * clears it, so one crash is reported once.
+ * clears it, so one crash is reported once. Not a run that ended while
+ * downloading: that is a closed browser or a lost connection, not a device
+ * out of memory, and the download picks up where it stopped.
  */
 export function takeCrashedRun(): { model?: string; phase?: string } | null {
   const running = storage.get(RUNNING_KEY);
   storage.set(RUNNING_KEY, null);
   if (running === null) return null;
   try {
-    return JSON.parse(running);
+    const run = JSON.parse(running);
+    return run?.phase === "download" ? null : run;
   } catch {
     return {};
   }
@@ -284,37 +303,81 @@ interface Completion {
   finish?: string;
 }
 
-/** One request to the worker; the model stays loaded there between calls. */
+let persistAsked = false;
+/**
+ * Ask the browser to keep the model when it runs short of space: without
+ * this, Cache Storage is "best effort" and the 0.7-1.1 GB of weights are
+ * the first thing evicted, so a returning visitor downloads them again.
+ * Chrome and Safari answer by themselves; Firefox asks the visitor, which is
+ * why the page calls this from the click that starts the download. Once per
+ * page; nothing waits for the answer.
+ */
+export function keepModelCached() {
+  if (persistAsked) return;
+  persistAsked = true;
+  try {
+    void navigator.storage?.persist?.().catch(() => {});
+  } catch {
+    // No StorageManager here: the cache stays best effort.
+  }
+}
+
+/**
+ * One request to the worker; the model stays loaded there between calls.
+ * `onReady` is called once the model is loaded and the request starts.
+ */
 function complete(
   model: LocalModel,
   phase: "read" | "write" | "coach",
   request: object,
   onProgress: (_progress: AiProgress) => void,
+  onReady: () => void = () => {},
+  afterCacheCleared = false,
 ): Promise<Completion> {
+  keepModelCached();
   // Leaving the page normally is not a crash.
   const clearRunning = () => storage.set(RUNNING_KEY, null);
   const markRunning = (at: AiProgress["phase"] | "coach") =>
     storage.set(RUNNING_KEY, JSON.stringify({ model: model.id, phase: at }));
   markRunning(phase);
   window.addEventListener("pagehide", clearRunning);
-  let download = { progress: 0, elapsed: 0 };
+  const load = loadTracker();
+  let download: AiProgress = { phase: "download", progress: 0, elapsed: 0 };
 
   return runner
     .run(model.id, request, {
-      onProgress: (progress, elapsed) => {
-        download = { progress, elapsed };
-        onProgress({ phase: "download", ...download });
-        markRunning(progress < 1 ? "download" : phase);
-        if (progress >= 1) storage.set(DOWNLOADED_KEY, model.id);
+      onProgress: (progress, elapsed, text, bytes) => {
+        const p = load.update(progress, elapsed, text, bytes);
+        if (!p) return;
+        if (p.phase === "download") download = p;
+        markRunning(p.phase);
+        onProgress(p);
       },
       onRetry: (attempt) => {
-        onProgress({ phase: "download", ...download, retry: attempt });
+        load.restart();
+        markRunning("download");
+        onProgress({ ...download, phase: "download", retry: attempt });
+      },
+      onReady: () => {
+        markRunning(phase);
+        onReady();
       },
     })
     .then(({ content, finish }) => ({
       content: withoutThinking(content),
       finish,
     }))
+    .catch((error) => {
+      // The worker found a broken shard in the cache and deleted the model:
+      // one fresh download, rather than the same error on every try.
+      if (!error?.cacheCleared || afterCacheCleared) throw error;
+      Sentry.addBreadcrumb({
+        category: "local-ai",
+        message: `cleared a broken cache of ${model.id}: ${error.message}`,
+      });
+      onProgress({ phase: "download", progress: 0, elapsed: 0 });
+      return complete(model, phase, request, onProgress, onReady, true);
+    })
     .finally(() => {
       clearRunning();
       window.removeEventListener("pagehide", clearRunning);
@@ -429,16 +492,17 @@ export async function analyzeLocally(
   /** Starts and average replies as the results page counts them (buildDigest). */
   counts?: object | null,
 ): Promise<{ insights: ChatInsights; parts: string[]; log: unknown[] }> {
-  // The first call also loads the model (a download, the first time). Report
-  // that as such, and start the clock for the reading estimate once it's done.
+  // The first call also loads the model (a download the first time, then
+  // preparing it). The reading's progress waits until that is done, and its
+  // clock, which the time left is worked out from, starts there.
   let readStart = performance.now();
   let current: AiProgress = { phase: "read", done: 0, total: 1, elapsed: 0 };
-  const onLoad = (p: AiProgress) => {
-    onProgress(p);
-    if (p.phase === "download" && p.progress >= 1) {
-      readStart = performance.now();
-      onProgress(current);
-    }
+  let loaded = false;
+  const onReady = () => {
+    if (loaded) return;
+    loaded = true;
+    readStart = performance.now();
+    onProgress(current);
   };
   const aliases = digest.participants.map((p) => p.alias);
 
@@ -466,7 +530,8 @@ export async function analyzeLocally(
             temperature: task.temperature,
             ...thinkingOff(model),
           },
-          onLoad,
+          onProgress,
+          onReady,
         ).catch((error) => {
           // A prompt over the context costs that step its slots, not the
           // reading; anything else (download, GPU) fails the run.
@@ -487,7 +552,8 @@ export async function analyzeLocally(
               total,
               elapsed: (performance.now() - readStart) / 1000,
             };
-      onProgress(current);
+      // Writing is code alone when every part was read before (resumed).
+      if (loaded || current.phase === "write") onProgress(current);
     },
     counts,
     saved: readSteps(),

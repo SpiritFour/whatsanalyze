@@ -1504,7 +1504,11 @@ export const messages = {
         "Downloading the AI model (only once): {done} of {total} MB",
       progressEta: "About {time} left",
       progressEtaPending: "Estimating time left…",
-      progressLoading: "Loading the AI model…",
+      progressPrepare:
+        "Preparing the AI on your device, nothing more to download…",
+      stage_download: "Downloading",
+      stage_prepare: "Preparing",
+      stage_read: "Reading",
       localDownloaded: "Already downloaded on this device",
       dataTitle: "Download {gb} GB on mobile data?",
       dataTextCellular:
@@ -1542,6 +1546,8 @@ export const messages = {
       localButton: "Analyze on this device",
       localUnsupported:
         "Your browser doesn't support WebGPU, which the on-device AI needs. Try the latest Chrome, Edge or Safari, or use the cloud AI.",
+      localUnsupportedDevice:
+        "This device can't run the on-device AI right now. The cloud AI works on any phone.",
       cloudTitle: "Anonymized cloud AI",
       cloudTag: "RECOMMENDED · BEST QUALITY",
       cloudTagPreview: "RECOMMENDED · FREE PREVIEW",
@@ -4073,10 +4079,14 @@ export const messages = {
       localCrashed:
         "Beim letzten Mal ist diesem Gerät mit der KI auf dem Gerät der Speicher ausgegangen, und die Seite wurde neu geladen. Schließ andere Apps und Tabs und versuch es noch einmal – oder nutze die Cloud-KI, die auf jedem Handy läuft.",
       progressDownload:
-        "KI-Modell wird geladen (nur einmal): {done} von {total} MB",
+        "KI-Modell wird heruntergeladen (nur einmal): {done} von {total} MB",
       progressEta: "Noch etwa {time}",
       progressEtaPending: "Restzeit wird berechnet …",
-      progressLoading: "KI-Modell wird gestartet …",
+      progressPrepare:
+        "KI wird auf deinem Gerät vorbereitet, ohne weiteren Download …",
+      stage_download: "Herunterladen",
+      stage_prepare: "Vorbereiten",
+      stage_read: "Lesen",
       localDownloaded: "Auf diesem Gerät schon heruntergeladen",
       dataTitle: "{gb} GB über mobile Daten laden?",
       dataTextCellular:
@@ -4114,6 +4124,8 @@ export const messages = {
       localButton: "Auf diesem Gerät analysieren",
       localUnsupported:
         "Dein Browser unterstützt kein WebGPU, das die KI auf dem Gerät braucht. Probier die neueste Version von Chrome, Edge oder Safari oder nutze die Cloud-KI.",
+      localUnsupportedDevice:
+        "Dieses Gerät kann die KI gerade nicht selbst ausführen. Die Cloud-KI läuft auf jedem Handy.",
       cloudTitle: "Anonymisierte Cloud-KI",
       cloudTag: "EMPFOHLEN · BESTE QUALITÄT",
       cloudTagPreview: "EMPFOHLEN · KOSTENLOSE VORSCHAU",
@@ -6634,7 +6646,10 @@ export const messages = {
         "Descargando el modelo de IA (solo una vez): {done} de {total} MB",
       progressEta: "Quedan unos {time}",
       progressEtaPending: "Calculando el tiempo restante…",
-      progressLoading: "Cargando el modelo de IA…",
+      progressPrepare: "Preparando la IA en tu dispositivo, sin más descargas…",
+      stage_download: "Descarga",
+      stage_prepare: "Preparación",
+      stage_read: "Lectura",
       localDownloaded: "Ya descargado en este dispositivo",
       dataTitle: "¿Descargar {gb} GB con datos móviles?",
       dataTextCellular:
@@ -6672,6 +6687,8 @@ export const messages = {
       localButton: "Analizar en este dispositivo",
       localUnsupported:
         "Tu navegador no admite WebGPU, que la IA local necesita. Prueba la última versión de Chrome, Edge o Safari, o usa la IA en la nube.",
+      localUnsupportedDevice:
+        "Este dispositivo no puede ejecutar la IA en el dispositivo ahora mismo. La IA en la nube funciona en cualquier móvil.",
       cloudTitle: "IA en la nube anonimizada",
       cloudTag: "RECOMENDADO · MÁXIMA CALIDAD",
       cloudTagPreview: "RECOMENDADO · VISTA PREVIA GRATIS",
@@ -8813,7 +8830,11 @@ export const messages = {
         "A transferir o modelo de IA (só uma vez): {done} de {total} MB",
       progressEta: "Faltam cerca de {time}",
       progressEtaPending: "A calcular o tempo restante…",
-      progressLoading: "A carregar o modelo de IA…",
+      progressPrepare:
+        "A preparar a IA no seu dispositivo, sem mais transferências…",
+      stage_download: "Transferência",
+      stage_prepare: "Preparação",
+      stage_read: "Leitura",
       localDownloaded: "Já transferido neste dispositivo",
       dataTitle: "Transferir {gb} GB com dados móveis?",
       dataTextCellular:
@@ -8851,6 +8872,8 @@ export const messages = {
       localButton: "Analisar neste dispositivo",
       localUnsupported:
         "O seu navegador não suporta WebGPU, que a IA local precisa. Experimente a versão mais recente do Chrome, Edge ou Safari, ou use a IA na nuvem.",
+      localUnsupportedDevice:
+        "Este dispositivo não consegue executar a IA no dispositivo neste momento. A IA na nuvem funciona em qualquer telemóvel.",
       cloudTitle: "IA na nuvem anonimizada",
       cloudTag: "RECOMENDADO · MELHOR QUALIDADE",
       cloudTagPreview: "RECOMENDADO · PRÉ-VISUALIZAÇÃO GRÁTIS",
@@ -11323,7 +11346,11 @@ export const messages = {
         "Téléchargement du modèle d'IA (une seule fois) : {done} sur {total} Mo",
       progressEta: "Encore environ {time}",
       progressEtaPending: "Estimation du temps restant…",
-      progressLoading: "Chargement du modèle d'IA…",
+      progressPrepare:
+        "Préparation de l'IA sur votre appareil, rien de plus à télécharger…",
+      stage_download: "Téléchargement",
+      stage_prepare: "Préparation",
+      stage_read: "Lecture",
       localDownloaded: "Déjà téléchargé sur cet appareil",
       dataTitle: "Télécharger {gb} Go en données mobiles ?",
       dataTextCellular:
@@ -11361,6 +11388,8 @@ export const messages = {
       localButton: "Analyser sur cet appareil",
       localUnsupported:
         "Votre navigateur ne prend pas en charge WebGPU, nécessaire à l'IA locale. Essayez la dernière version de Chrome, Edge ou Safari, ou utilisez l'IA dans le cloud.",
+      localUnsupportedDevice:
+        "Cet appareil ne peut pas exécuter l'IA sur l'appareil pour le moment. L'IA dans le cloud fonctionne sur n'importe quel téléphone.",
       cloudTitle: "IA cloud anonymisée",
       cloudTag: "RECOMMANDÉ · MEILLEURE QUALITÉ",
       cloudTagPreview: "RECOMMANDÉ · APERÇU GRATUIT",
@@ -13830,7 +13859,11 @@ export const messages = {
         "Download del modello di IA (una sola volta): {done} di {total} MB",
       progressEta: "Ancora circa {time}",
       progressEtaPending: "Calcolo del tempo rimanente…",
-      progressLoading: "Caricamento del modello di IA…",
+      progressPrepare:
+        "Preparazione dell'IA sul tuo dispositivo, senza altri download…",
+      stage_download: "Download",
+      stage_prepare: "Preparazione",
+      stage_read: "Lettura",
       localDownloaded: "Già scaricato su questo dispositivo",
       dataTitle: "Scaricare {gb} GB con i dati mobili?",
       dataTextCellular:
@@ -13868,6 +13901,8 @@ export const messages = {
       localButton: "Analizza su questo dispositivo",
       localUnsupported:
         "Il tuo browser non supporta WebGPU, necessario per l'IA locale. Prova l'ultima versione di Chrome, Edge o Safari, oppure usa l'IA nel cloud.",
+      localUnsupportedDevice:
+        "Questo dispositivo non può eseguire l'IA sul dispositivo in questo momento. L'IA nel cloud funziona su qualsiasi smartphone.",
       cloudTitle: "IA nel cloud anonimizzata",
       cloudTag: "CONSIGLIATO · MASSIMA QUALITÀ",
       cloudTagPreview: "CONSIGLIATO · ANTEPRIMA GRATUITA",

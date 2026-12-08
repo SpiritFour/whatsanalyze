@@ -444,7 +444,8 @@ export const analyticsTools = {
 
   /**
    * An AI analysis ended in an error: a known code or the raw message.
-   * `phase` is where, as for aiAbandoned: download, read, write or cloud.
+   * `phase` is where, as for aiAbandoned: download, prepare, read, write or
+   * cloud.
    */
   aiFailed(mode: AiMode, reason: string, phase?: string) {
     trackEvent("ai_analysis_failed", {
@@ -464,13 +465,22 @@ export const analyticsTools = {
 
   /**
    * The visitor gave up: left the page mid-run, or turned down the mobile-data
-   * download. `phase` is where: data_warning, download, read, write or cloud.
+   * download. `phase` is where: data_warning, download, prepare (the model
+   * read back onto the GPU after its download; counted as download before
+   * December 2026), read, write or cloud. `phaseProgress` is how far into
+   * that phase, 0-100, where there is a measure.
    */
-  aiAbandoned(mode: AiMode, phase: string, durationMs = 0) {
+  aiAbandoned(
+    mode: AiMode,
+    phase: string,
+    durationMs = 0,
+    phaseProgress?: number,
+  ) {
     trackEvent("ai_analysis_abandoned", {
       ai_mode: mode,
       phase,
       duration_ms: Math.round(durationMs),
+      phase_progress: phaseProgress,
     });
   },
 
