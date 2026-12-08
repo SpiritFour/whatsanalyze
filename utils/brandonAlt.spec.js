@@ -4,7 +4,8 @@ import { messages } from "./translations";
 // product. Each one is from What Brandon Thinks' own pages, read on the date
 // in pages/what-brandon-thinks-alternative.vue. These checks keep the six
 // languages saying the same thing and keep the old, wrong figures out.
-const NUMBERS = /\d+(?:[.,]\d+)?/g;
+// Prices always have cents; "4 reports" written as a digit is no price.
+const NUMBERS = /\d+[.,]\d{2}\b/g;
 
 describe("the What Brandon Thinks page", () => {
   it.each(Object.keys(messages))("has every line it shows in %s", (locale) => {
@@ -45,7 +46,8 @@ describe("the What Brandon Thinks page", () => {
       // "is what brandon thinks safe" is the question people bring most
       // often after the name itself.
       expect(safeTitle).toMatch(/What Brandon Thinks/);
-      expect(safeTitle).toMatch(/\?$/);
+      // Chinese and Japanese end a question with a full-width mark.
+      expect(safeTitle).toMatch(/[?？]$/);
     },
   );
 
