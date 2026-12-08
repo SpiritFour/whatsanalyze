@@ -37,7 +37,7 @@ import {
  * It runs on OpenAI, through the same key as the text analysis
  * (AI_API_KEY), so it only works while AI_MODEL is an OpenAI model. An image
  * costs far more than a reading, so it has its own, smaller daily allowance
- * and its own overall cap, apart from the readings'.
+ * per subscriber, apart from the readings'.
  */
 
 /** An OpenAI image model id. */
@@ -50,10 +50,6 @@ const aiImageQuality = defineString("AI_IMAGE_QUALITY", {
 });
 /** Pictures per subscriber per UTC day. */
 const aiImageDailyLimit = defineInt("AI_IMAGE_DAILY_LIMIT", { default: 3 });
-/** Pictures per UTC day across everyone: the circuit breaker. */
-const aiImageGlobalDailyLimit = defineInt("AI_IMAGE_GLOBAL_DAILY_LIMIT", {
-  default: 100,
-});
 
 /** Portrait, for stories and a phone's share sheet. */
 const SIZE = "1024x1536" as const;
@@ -99,30 +95,15 @@ const usedToday = (data: DocumentData | undefined) =>
   data?.day === today() ? (data?.count ?? 0) : 0;
 
 /**
- * Take one picture from the subscriber's and everyone's allowance for today.
- * Returns what the subscriber has left, null when theirs is used up, or
- * "global" when the overall cap is reached.
+ * Take one picture from the subscriber's allowance for today. Returns what
+ * they have left, or null when it is used up.
  */
-async function takeImage(
-  allowanceId: string,
-): Promise<number | null | "global"> {
+async function takeImage(allowanceId: string): Promise<number | null> {
   const ref = db.collection("aiImageUsage").doc(allowanceId);
-  const globalRef = db.collection("aiUsageGlobal").doc("image");
   return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = usedToday(mine.data());
-    const usedByAll = usedToday(all.data());
+    const used = usedToday((await tx.get(ref)).data());
     if (used >= aiImageDailyLimit.value()) return null;
-    if (usedByAll >= aiImageGlobalDailyLimit.value()) return "global";
     tx.set(ref, { day: today(), count: used + 1 });
-    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
-    if (usedByAll + 1 === Math.ceil(aiImageGlobalDailyLimit.value() * 0.8)) {
-      logger.warn("AI cap nearly reached", {
-        cap: "AI_IMAGE_GLOBAL_DAILY_LIMIT",
-        count: usedByAll + 1,
-        limit: aiImageGlobalDailyLimit.value(),
-      });
-    }
     return aiImageDailyLimit.value() - used - 1;
   });
 }
@@ -130,15 +111,10 @@ async function takeImage(
 /** Give a picture back to the allowance when the model drew none. */
 async function returnImage(allowanceId: string) {
   const ref = db.collection("aiImageUsage").doc(allowanceId);
-  const globalRef = db.collection("aiUsageGlobal").doc("image");
   await db
     .runTransaction(async (tx) => {
-      const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-      const used = usedToday(mine.data());
-      const usedByAll = usedToday(all.data());
+      const used = usedToday((await tx.get(ref)).data());
       if (used > 0) tx.set(ref, { day: today(), count: used - 1 });
-      if (usedByAll > 0)
-        tx.set(globalRef, { day: today(), count: usedByAll - 1 });
     })
     .catch((error) =>
       logger.warn("Could not return an image to the allowance", {
@@ -186,12 +162,6 @@ export const createShareImage = onCall(
     const remaining = await takeImage(caller.allowanceId);
     if (remaining === null) {
       throw new HttpsError("resource-exhausted", "image_daily_limit");
-    }
-    if (remaining === "global") {
-      logger.error("Global AI image daily limit reached", {
-        limit: aiImageGlobalDailyLimit.value(),
-      });
-      throw new HttpsError("unavailable", "image_failed");
     }
 
     const { card, language } = parsed.data;
