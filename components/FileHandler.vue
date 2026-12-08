@@ -12,7 +12,7 @@
         ref="fileInput"
         multiple
         type="file"
-        accept=".txt, .zip, .jsonl, .json, .html"
+        accept=".txt, .zip, .jsonl, .json, .html, .csv"
         @change="requestUploadFile"
       />
 

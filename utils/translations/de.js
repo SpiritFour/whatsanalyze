@@ -1,0 +1,2590 @@
+export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "Analyse-Cookies",
+    text: "Dürfen wir mit Google Analytics messen, wie die Seite genutzt wird? Das setzt Cookies und überträgt Nutzungsdaten an Google, auch in die USA. Nie Inhalte deiner Chats. Jederzeit änderbar unter „Datenschutz-Einstellungen“ ganz unten.",
+    policyLink: "Datenschutzerklärung",
+    accept: "Akzeptieren",
+    reject: "Ablehnen",
+    settings: "Datenschutz-Einstellungen",
+    currentGranted: "Aktuell: akzeptiert.",
+    currentDenied: "Aktuell: abgelehnt.",
+  },
+  // The document title is the one piece of every page that was never
+  // localised: /de/ and /fr/ shipped English titles into Google's index.
+  seo: {
+    homeTitle: "WhatsApp Chat Analyse mit KI – Statistik gratis – WhatsAnalyze",
+    homeDescription:
+      "Kostenlose WhatsApp-Statistik direkt im Browser: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Dann die KI fragen oder als PDF speichern.",
+    exportGuideTitle:
+      "WhatsApp-Chat exportieren: iPhone, Android, PC, Web & PDF",
+    exportGuideDescription:
+      "WhatsApp-Chat exportieren auf iPhone, Android, WhatsApp Web, Windows oder Mac: Was „Chat exportieren“ macht, ob jemand davon erfährt und was hilft, wenn es fehlt.",
+    pdfGuideTitle: "WhatsApp-Chat als PDF exportieren – mit Fotos",
+    pdfGuideDescription:
+      "Mach aus einem exportierten WhatsApp-Chat ein PDF mit allen Nachrichten, Fotos und Statistiken. Direkt im Browser, ohne Upload. Vorschau kostenlos.",
+    signalTitle: "WhatsAnalyze - Von WhatsApp zu Signal wechseln",
+    signalDescription:
+      "Wechsle von WhatsApp zu Signal, übertrage Gruppenchats und erstelle Backups.",
+    signalGuideTitle:
+      "Signal-Chat exportieren auf iPhone und Android – Schritt für Schritt",
+    signalGuideDescription:
+      "Signal kann deine Chats jetzt exportieren. So geht es auf iPhone und Android, mit oder ohne Medien, und so öffnest du den Export für Statistiken, KI oder PDF.",
+    signalAnalyzerTitle:
+      "Signal-Chat-Analyse – Statistiken, KI und PDF kostenlos – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Öffne deinen Signal-Export: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Frag die KI oder mach ein PDF. Dein Export bleibt auf dem Gerät; Cloud-KI ist optional.",
+  },
+  signalPages: {
+    navAnalyzer: "Signal-Chat-Analyse",
+    dropTitle: "Zieh deinen Signal-Export hierher",
+    checkedNote: "Schritte zuletzt aktualisiert am {date}",
+    nextTitle: "Dann such dir aus, was du sehen willst",
+    nextText:
+      "Signal exportiert alle Chats zusammen. Öffne die Datei im Browser und wähle einen Chat für die Analyse. Teile die ursprüngliche main.jsonl oder ZIP-Datei nicht: Die Auswahl entfernt keine anderen Chats.",
+    ctaNote:
+      "Im Browser gelesen · .zip oder main.jsonl · Statistiken kostenlos",
+  },
+  exportGuidePage: {
+    heroCta: "Schon exportiert? Chat hier öffnen",
+    checkedNote: "Schritte am {date} mit dem WhatsApp-Hilfebereich abgeglichen",
+    phoneTitle: "Schritt für Schritt auf iPhone und Android",
+    explainerCta: "Datei da? Hier öffnen",
+    computerLink: "Am Computer? Schritte für WhatsApp Web, Windows und Mac",
+    nextEyebrow: "Nächster Schritt",
+    nextTitle: "Öffne deinen Export direkt hier",
+    nextText:
+      "Zieh die .zip- oder .txt-Datei hierher. Sie wird in deinem Browser gelesen, nicht hochgeladen. Dann wähle, was du sehen willst.",
+    cardOpen: "Öffnen",
+    cardContinue: "Mit diesem Chat weiter",
+    cardStatsTitle: "Chat-Statistiken",
+    cardStatsText:
+      "Wer am meisten schreibt, wann ihr schreibt, eure häufigsten Wörter und Emojis. Kostenlos.",
+    cardAiTitle: "KI-Chat-Analyse",
+    cardAiText:
+      "Die KI beantwortet deine Frage zum Chat: wer sich mehr Mühe gibt, die Stimmung, wiederkehrende Themen. Auf deinem Gerät oder anonymisiert in der Cloud.",
+    cardPdfTitle: "Chat als PDF",
+    cardPdfText:
+      "Das ganze Gespräch als druckbares PDF, mit Fotos, wenn du sie mitexportiert hast. Vorschau kostenlos, vollständiges PDF einmalig {price}.",
+    cardCourtTitle: "Beweis-PDF fürs Gericht",
+    cardCourtText:
+      "Nummerierte Zeilen, genaue Zeitstempel und ein SHA-256-Fingerabdruck – für Anwälte und Gerichte.",
+    ctaTitle: "Export fertig? Öffne ihn hier",
+    ctaButton: "Meine Chat-Datei öffnen",
+    ctaNote: "Wird im Browser gelesen · .zip oder .txt · Statistiken kostenlos",
+  },
+  pdfPage: {
+    navLabel: "WhatsApp-Chat als PDF",
+    heroTitle: "WhatsApp-Chat als PDF exportieren",
+    heroSubtitle:
+      "Dein Chat, wie er auf deinem Handy aussieht, als PDF zum Ausdrucken, Aufbewahren oder Verschicken. Wähle iPhone oder Android, hell oder dunkel, oder einen tintensparenden Stil. Direkt im Browser erstellt, ohne Upload.",
+    heroCta: "PDF erstellen",
+    heroNote:
+      "Vorschau kostenlos · Vollständiges PDF einmalig {price} · Kein Konto",
+    exampleAlt: "Seiten eines PDFs aus einem Beispiel-WhatsApp-Chat",
+    uploadTitle: "Export hineinziehen, PDF bekommen",
+    uploadText:
+      "Öffne einen Chat-Export aus WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE oder KakaoTalk. Das PDF wird in deinem Browser erstellt.",
+    guideLink: "Noch kein Export? So exportierst du einen WhatsApp-Chat",
+    contentsEyebrow: "Was drinsteht",
+    contentsTitle: "Dein Chat, wie du ihn kennst",
+    card1Title: "Das ganze Gespräch",
+    card1Text:
+      "Jede Nachricht mit Absender, Datum und Uhrzeit, in der richtigen Reihenfolge – und die Fotos daneben, wenn du mit Medien exportiert hast.",
+    card2Title: "Sieht aus wie auf dem Handy",
+    card2Text:
+      "Wähle iPhone oder Android, hell oder dunkel. Sprechblasen, Datumsanzeigen und Uhrzeiten sehen aus wie gewohnt.",
+    card3Title: "Gemacht für Papier",
+    card3Text:
+      "Ein tintensparender Stil zum Drucken, Seitenzahlen auf jedem Blatt und ein Drucken-Button, der den Chat direkt an deinen Drucker schickt.",
+    stepsTitle: "In drei Schritten",
+    step1Title: "Chat exportieren",
+    step1Text:
+      "Öffne den Chat in WhatsApp und wähle „Chat exportieren“. Mit Medien, wenn das PDF die Fotos zeigen soll.",
+    step2Title: "Hier hineinziehen",
+    step2Text:
+      "Die .zip- oder .txt-Datei öffnet sich in deinem Browser, nichts wird hochgeladen.",
+    step3Title: "PDF herunterladen",
+    step3Text:
+      "Die Vorschau mit den ersten 100 Nachrichten ist kostenlos. Der ganze Chat kostet einmalig {price}.",
+    courtEyebrow: "Für Anwälte und Gerichte",
+    courtTitle: "Brauchst du den Chat als Beweis?",
+    courtText:
+      "Das Beweis-PDF ist ein schlichtes Schwarz-Weiß-Protokoll: nummerierte Zeilen, genaue Zeitstempel, ein SHA-256-Fingerabdruck deines Exports und ein Anlagenverzeichnis.",
+    courtButton: "Zum Beweis-PDF",
+    faqTitle: "Fragen zum PDF",
+    faq1Q: "Kann WhatsApp einen Chat als PDF exportieren?",
+    faq1A:
+      "Nein. WhatsApp exportiert einen Chat als .zip- oder .txt-Datei. WhatsAnalyze macht daraus ein PDF, direkt in deinem Browser.",
+    faq2Q: "Ist es kostenlos?",
+    faq2A:
+      "Die Vorschau mit den ersten 100 Nachrichten ist kostenlos. Das vollständige PDF des ganzen Chats kostet einmalig {price}, und mit Pro lädst du so viele herunter, wie du willst.",
+    faq3Q: "Wird mein Chat irgendwo hochgeladen?",
+    faq3A:
+      "Nein. Die Datei wird in deinem Browser gelesen und das PDF dort erstellt. Bezahlt wird das vollständige PDF über Stripe, dein Chat ist daran nicht beteiligt.",
+    faq4Q: "Sind Fotos dabei?",
+    faq4A:
+      "Ja, wenn du den Chat mit Medien exportierst: Die Fotos stehen im PDF neben ihren Nachrichten. Ohne Medien bekommst du ein PDF des Textes.",
+    faq5Q: "Geht das auch mit Gruppenchats und auf dem iPhone?",
+    faq5A:
+      "Ja. Jeder Einzel- oder Gruppenchat geht, exportiert auf iPhone, Android, WhatsApp Web, Windows oder Mac.",
+    ctaTitle: "Dein Chat als PDF",
+    ctaButton: "PDF erstellen",
+    ctaNote: "Vorschau kostenlos · Im Browser erstellt",
+    analysisLink: "Auch Diagramme und Statistiken? Zum Analyse-PDF",
+  },
+  pdfTool: {
+    styleTitle: "Stil",
+    style: {
+      iphone_light: "iPhone hell",
+      iphone_dark: "iPhone dunkel",
+      android_light: "Android hell",
+      android_dark: "Android dunkel",
+      ink: "Tintensparend",
+      custom: "Eigene",
+      romance: "Romantik",
+      vintage: "Vintage",
+      midnight: "Mitternacht",
+      pastel: "Pastell",
+      contrast: "Hoher Kontrast",
+    },
+    adjustTitle: "Anpassen",
+    pointOfView: "Perspektive",
+    pointOfViewHint:
+      "Auf wessen Handy der Chat gezeigt wird: deren Nachrichten stehen rechts.",
+    textSize: "Schriftgröße",
+    size: {
+      s: "S",
+      m: "M",
+      l: "L",
+    },
+    showTimes: "Uhrzeiten anzeigen",
+    showMedia: "Fotos anzeigen",
+    showNames: "Namen über den Nachrichten (Gruppenchats)",
+    printPreparing: "Wird vorbereitet…",
+    printOpen: "PDF zum Drucken öffnen",
+    print: "Drucken",
+    printHint:
+      "Druckt die kostenlose Vorschau (erste 100 Nachrichten), genau wie im PDF.",
+    printHintFull: "Druckt den ganzen Chat, genau wie im PDF.",
+    previewRange: "Nachrichten {start}–{end} von {total}",
+    previewMedia: "Erstes Foto oder erste Sprachnachricht",
+    previewPrevious: "Zurück",
+    previewNext: "Weiter",
+    subtitle: "{count} Nachrichten · {from} – {to}",
+    previewNotice:
+      "Vorschau: {shown} von {total} Nachrichten. Das vollständige PDF enthält alle.",
+    mediaNotLoaded:
+      "Fotos werden nicht angezeigt: Dieser Chat wurde ohne seine Medien wiederhergestellt. Lege den Export erneut ab, um sie einzubeziehen.",
+    cover: {
+      eyebrow: "WhatsApp-Chat",
+      messages: "Nachrichten",
+      days: "Tage",
+      people: "Personen",
+      badge: "Kostenlose Vorschau · erste {count} Nachrichten",
+      footer:
+        "Mit WhatsAnalyze in deinem Browser erstellt. Dein Chat wurde nie hochgeladen.",
+    },
+    outro: {
+      title: "Das war die Vorschau",
+      missingLabel: "weitere Nachrichten sind nicht in dieser Vorschau",
+      progress: "{shown} von {total} Nachrichten gezeigt",
+      ctaTitle: "Hol dir den ganzen Chat als PDF",
+      ctaText:
+        "Jede Nachricht und jedes Foto, im Stil deiner Wahl. Einmalig {price}, ohne Konto, ohne Abo.",
+      moreTitle: "Mehr von WhatsAnalyze",
+      analysisTitle: "Chat-Analyse",
+      analysisText:
+        "Wer mehr schreibt, wann ihr schreibt, eure Emojis und Lieblingswörter, als Diagramme.",
+      aiTitle: "KI-Chat-Analyse",
+      aiText:
+        "Frag, was dein Chat über eure Beziehung verrät, und bekomm ehrliche Antworten.",
+      courtTitle: "Beweis-PDF für Gerichte",
+      courtText:
+        "Ein nummeriertes Protokoll mit genauen Zeitstempeln und SHA-256-Fingerabdrücken, für Anwälte und Gerichte.",
+      wrappedTitle: "WhatsApp Wrapped",
+      wrappedText:
+        "Dein Chat-Jahr als Story zum Teilen mit den Menschen darin.",
+      privacy:
+        "Bei WhatsAnalyze läuft alles in deinem Browser. Deine Chats werden nie hochgeladen.",
+    },
+    design: {
+      pro: "Pro",
+      proNote:
+        "Pro-Designs siehst du hier zum Ausprobieren. Dein PDF bekommt sie mit dem vollständigen PDF.",
+      colorsTitle: "Deine Farben",
+      color: {
+        page: "Hintergrund",
+        bubbleIn: "Ihre Nachrichten",
+        bubbleOut: "Deine Nachrichten",
+        accent: "Akzent",
+      },
+      backgroundTitle: "Hintergrund",
+      pattern: {
+        none: "Keiner",
+        dots: "Punkte",
+        hearts: "Herzen",
+        stars: "Sterne",
+        grid: "Raster",
+        waves: "Wellen",
+        confetti: "Konfetti",
+        photo: "Dein Foto",
+      },
+      choosePhoto: "Foto auswählen",
+      dim: "Foto aufhellen",
+      coverTitle: "Titelseite",
+      backgroundPeek: "Herzen, Sterne, Wellen … oder dein eigenes Foto",
+      avatarsPeek: "Ihre Fotos statt Initialen",
+      coverPeek: "Titel, Widmung, Farbe und Foto",
+      coverHeading: "Titel",
+      coverDedication: "Widmung",
+      coverDedicationPlaceholder: "Zu unserem 5. Jahrestag",
+      coverColor: "Farbe der Titelseite",
+      coverColorReset: "Farbe des Stils verwenden",
+      coverPhoto: "Titelfoto",
+      coverPhotoUpload: "Foto hochladen",
+      coverFaces: "Profilkreise",
+      coverFacesHint: "Initialen oder die Profilbilder, die du wählst",
+      coverFacesChoose: "Profilbilder wählen →",
+      removePhoto: "Foto entfernen",
+      coverPreviewLabel: "Titelseite",
+      fontTitle: "Schrift",
+      avatarsTitle: "Profilbilder",
+      avatarsHint:
+        "Erscheinen statt der Initialen in den Kreisen oben im Chat.",
+      avatarChoose: "Auswählen",
+      avatarUpload: "Profilbild für {name} auswählen",
+      avatarRemove: "Profilbild von {name} entfernen",
+      bookCompact: "Kompakt",
+      bookCompactHint:
+        "Monate mit wenigen Nachrichten gehen auf derselben Seite weiter.",
+      proDownloadNote:
+        "Dein Design nutzt Pro-Optionen. Die kostenlose Vorschau wird im Standard-Aussehen gedruckt, das vollständige PDF hat dein Design.",
+      fontsHidden:
+        "Schriften, denen Buchstaben dieses Chats fehlen, sind ausgeblendet, damit nichts als Lücke gedruckt wird.",
+      font: {
+        default: "Standard",
+        serif: "Buch",
+        rounded: "Rund",
+        typewriter: "Schreibmaschine",
+      },
+      book: "Buch-Layout",
+      bookHint: "Ein Kapitel pro Monat, mit dem Monat auf jeder Seite.",
+    },
+    hideSystem:
+      "WhatsApp-Hinweise ausblenden (Beitritte, verpasste Anrufe, Verschlüsselung)",
+    analysisPages: "Analyse-Seiten: Diagramme und Fun Facts",
+    analysis: {
+      title: "Euer Chat in Zahlen",
+      perDay: "Nachrichten pro Tag",
+      busiestDay: "aktivster Tag",
+      busiestHour: "aktivste Stunde",
+      perPerson: "Nachrichten pro Person",
+      timeline: "Nachrichten im Zeitverlauf",
+      timeOfDay: "Nachrichten nach Tageszeit",
+      weekdays: "Nachrichten nach Wochentag",
+      funFacts: "Fun Facts",
+      words: "Wörter",
+      wordsPerMessage: "Wörter pro Nachricht",
+      uniqueWords: "verschiedene Wörter",
+      longestMessage: "Zeichen in der längsten Nachricht",
+      others: "Andere",
+    },
+    paper: "Papier",
+    paperSize: {
+      a4: "A4",
+      letter: "Letter",
+      a5: "A5",
+    },
+    dateRange: "Nur diese Tage",
+    dateFrom: "Von",
+    dateTo: "Bis",
+    dateReset: "Alle Tage",
+    dateLastMonth: "Letzter Monat",
+    dateLast3Months: "Letzte 3 Monate",
+    dateLastYear: "Letztes Jahr",
+    resetDesign: "Alle Einstellungen zurücksetzen",
+    tabs: {
+      look: "Aussehen",
+      design: "Design",
+      content: "Inhalt",
+    },
+    layoutTitle: "Text und Papier",
+    empty:
+      "An diesen Tagen gibt es keine Nachrichten. Wähle andere Tage oder alle Tage, um den Chat zu sehen.",
+    tabsLabel: "Einstellungen",
+    previewTabsLabel: "Vorschau",
+    previewRegion: "Chat-Vorschau",
+  },
+  subscribePage: {
+    title: "Sieh alles, was die KI in deinem Chat gefunden hat",
+    subtitle:
+      "Pro öffnet die vollständige KI-Auswertung jedes Chats: jede Person, jedes Muster, jeden Moment. Mit dem KI-Coach und unbegrenzten Chat-PDFs.",
+    activeTitle: "Dein Abo ist aktiv",
+    activeSubtext:
+      "Du hast vollen Zugriff auf alle Funktionen und unbegrenzte PDF-Downloads.",
+    subscriptionIdLabel: "Abo-ID",
+    emailLabel: "Verknüpfte E-Mail",
+    validUntilLabel: "Gültig bis",
+    openAnalyzer: "Chat-Analyse öffnen",
+    continueBack: "Weiter, wo du warst",
+    returning: "Alles bereit – du wirst zurückgebracht …",
+    returningToPdf:
+      "Alles bereit – wir bringen dich zurück und erstellen dein PDF …",
+    openWrapped: "WhatsApp Wrapped öffnen",
+    managePortal: "Abo verwalten",
+    openingPortal: "Wird geöffnet …",
+    logout: "Abmelden",
+    logoutConfirm: "Möchtest du dich wirklich abmelden?",
+    activating:
+      "Zahlung erhalten — dein Abo wird aktiviert. Das dauert ein paar Sekunden.",
+    linkErrorHint:
+      "Verlängere unten oder verifiziere erneut mit der E-Mail und der Abo-ID aus deiner Bestätigungsmail.",
+    planTier: "Pro-Zugang",
+    firstMonth: "erster Monat",
+    followOn: "danach {price} / Monat",
+    fromAiTitle: "Deine Auswertung wartet auf dich",
+    fromAiText:
+      "Schließ das Abo ab, und du landest direkt wieder dort – der vollständige Bericht wird sofort erstellt.",
+    fromPdfTitle: "Dein PDF wartet auf dich",
+    fromPdfText:
+      "Schließ das Abo ab, und du landest direkt wieder bei deinem Chat – sein vollständiges PDF wird sofort erstellt.",
+    aiReadingTitle: "Die vollständige KI-Auswertung",
+    aiReadingText:
+      "Das Profil jeder Person und alle Muster, Themen und Momente, die die kostenlose Vorschau zurückhält. Für jeden Chat, den du mitbringst.",
+    aiCoachTitle: "Der KI-Coach",
+    aiCoachText:
+      "Stell Rückfragen zu deinem Chat und hol dir Hilfe bei der Antwort. Auswertungen und Coach-Antworten zusammen: bis zu {n} am Tag.",
+    pdfTitle: "Unbegrenzte vollständige Chat-PDFs",
+    pdfText:
+      "Ganze Chatverläufe mit jeder Nachricht samt Datum und Uhrzeit, zum Aufbewahren oder Ausdrucken. So viele du brauchst.",
+    wrappedTitle: "Das komplette WhatsApp Wrapped",
+    wrappedText:
+      "Alle Wrapped-Folien, Gefühlsanalysen, Top-Sätze und teilbare Storys freischalten.",
+    privacyTitle: "Privat von Grund auf",
+    privacyText:
+      "Dein Chat wird in deinem Browser gelesen. Für die KI werden Namen, Telefonnummern, E-Mails und Links ersetzt, bevor etwas gesendet wird. Wir speichern deinen Chat nicht, und der KI-Anbieter trainiert nicht damit.",
+    compareTitle: "Kostenlose Vorschau oder Pro",
+    compareFree: "Vorschau",
+    comparePro: "Pro",
+    compare_people: "Wer ist wer",
+    compare_dynamics: "Wie ihr miteinander umgeht",
+    compare_topics: "Worüber ihr redet",
+    compare_highlights: "Unvergessliche Momente",
+    compare_coach: "KI-Coach",
+    compare_pdf: "Vollständiges Chat-PDF",
+    compareAll: "Alle",
+    compareCoachFree: "Ein paar Antworten am Tag",
+    compareCoachPro: "Bis zu {n} am Tag",
+    comparePdfFree: "{price} pro PDF",
+    comparePdfPro: "Unbegrenzt",
+    redirecting: "Weiterleitung zu Stripe …",
+    secureTag:
+      "🔒 Verschlüsselter Stripe-Checkout mit 256 Bit. Jederzeit kündbar.",
+    restoreTitle: "Bestehenden Zugang wiederherstellen oder prüfen",
+    restoreText:
+      "Schon Abonnent? Gib deine E-Mail und deine Abo-ID (aus der Bestätigungsmail) ein, um dieses Gerät freizuschalten. Abos von vor dem Wechsel zu Stripe funktionieren weiterhin — nutze dafür die PayPal-ID, die mit I- beginnt.",
+    emailFieldLabel: "E-Mail-Adresse",
+    verifying: "Wird geprüft …",
+    verifyCta: "Zugang prüfen",
+    verifySuccess: "Abo erfolgreich verifiziert!",
+    errorMissingFields: "Bitte gib E-Mail und Abo-ID ein.",
+    errorVerifyFailed: "Das Abo konnte nicht verifiziert werden.",
+    errorUnexpected: "Ein unerwarteter Fehler ist aufgetreten.",
+    errorCheckout:
+      "Der Checkout konnte nicht gestartet werden. Bitte versuche es erneut.",
+    errorPortalMissing: "E-Mail oder Abo-ID fehlt.",
+    errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
+  },
+  courtEvidence: {
+    mediaNotLoaded:
+      "Deine Mediendateien sind nicht geladen: Der Chat wurde aus dieser Browser-Sitzung wiederhergestellt, die nur die Nachrichten behält. Zieh den .zip-Export noch einmal hinein, damit das Beweismittelverzeichnis sie aufnehmen und prüfen kann.",
+    seoTitle:
+      "WhatsApp-Chat als Beweismittel vor Gericht – sauberes PDF – WhatsAnalyze",
+    seoDescription:
+      "Verwandle deinen WhatsApp-Chat in ein sauberes, chronologisches PDF – jede Nachricht mit Absender und Zeitstempel. 100 % im Browser, ohne Upload.",
+    heroEyebrow: "Gerichtsfester Chat-Export",
+    heroTitle:
+      '<span class="landing-hero__title-line">Dein Chat.</span><span class="landing-hero__title-line">Schwarz auf weiß.</span>',
+    heroSubtitle:
+      "Mach aus deinem WhatsApp-Export ein sauberes, chronologisches PDF – jede Nachricht, jeder Absender, jeder Zeitstempel. Erstellt komplett auf deinem Gerät.",
+    heroCta: "PDF erstellen",
+    heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
+    exampleBadge: "Beispieldokument · Alex und Sam sind erfunden",
+    uploadTitle: "Export ablegen. PDF herunterladen.",
+    pillar1Title: "Nichts verlässt dein Gerät",
+    pillar1Text:
+      "Dein Chat wird lokal in deinem Browser verarbeitet. Deine Nachrichten werden nie an einen Server geschickt.",
+    pillar2Title: "Vollständig und chronologisch",
+    pillar2Text:
+      "Jede Nachricht in der richtigen Reihenfolge, mit Absender und Zeitstempel – keine Screenshot-Collage.",
+    pillar3Title: "Fertig in Minuten",
+    pillar3Text:
+      "Chat exportieren, Datei ablegen, Dokument herunterladen. Ganz ohne Konto.",
+    docEyebrow: "Das Dokument",
+    docTitle: "Jede Nachricht. Jeder Zeitstempel.",
+    docText:
+      "Vor Gericht zählt, wer wann was geschrieben hat. Screenshots lassen sich leicht anzweifeln – ein sauberes, geordnetes Protokoll nicht.",
+    docCard1Title: "Chronologische Reihenfolge",
+    docCard1Text:
+      "Nachrichten erscheinen genau so, wie sie passiert sind – vom ersten bis zum letzten Tag.",
+    docCard2Title: "Absender und Uhrzeit an jeder Nachricht",
+    docCard2Text:
+      "Jeder Eintrag ist nummeriert, zugeordnet und sekundengenau mit Zeitstempel versehen.",
+    docCard3Title: "Druckfertige A4-Seiten",
+    docCard3Text:
+      "Ein paginiertes PDF, das sich leicht drucken, abheften und in einer Verhandlung zitieren lässt.",
+    docCard4Title: "Prüfbar per SHA-256",
+    docCard4Text:
+      "Das Deckblatt enthält Prüfsummen deiner Exportdatei und jedes Anhangs – so kann jeder nachprüfen, dass nichts verändert wurde.",
+    casesEyebrow: "Für ernste Situationen gebaut",
+    casesTitle: "Wenn ein Chat zum Beweis wird.",
+    casesText:
+      "Nutzer:innen haben WhatsAnalyze-PDFs bereits in echten Verfahren eingereicht.",
+    case1Title: "Belästigung und Drohungen",
+    case1Text:
+      "Dokumentiere wiederholte Nachrichten und Anrufe – für eine Gewaltschutzanordnung oder Anzeige.",
+    case2Title: "Scheidung und Sorgerecht",
+    case2Text:
+      "Lege Absprachen, Vorfälle und Gespräche vor dem Familiengericht vor – im Zusammenhang.",
+    case3Title: "Echte Beziehung",
+    case3Text:
+      "Zeig, dass eine Ehe täglich gelebt wird und nicht nur auf dem Papier steht – für Visum und Behörden.",
+    case4Title: "Arbeits- und Vertragsstreit",
+    case4Text:
+      "Mündliche Absprachen leben oft im Chat. Mach daraus ein Dokument, das du übergeben kannst.",
+    caseLinkText: "Mehr erfahren",
+    privacyEyebrow: "Privatsphäre",
+    privacyTitle: "Zu sensibel für die Cloud. Deshalb nutzen wir keine.",
+    privacyText:
+      "Beweise sind die privatesten Daten, die du besitzt. WhatsAnalyze läuft komplett in deinem Browser: kein Upload, kein Konto, kein Server, der deinen Chat leaken könnte. Der Code ist Open Source.",
+    stepsTitle: "In drei Schritten zum Dokument.",
+    step1Title: "Chat exportieren",
+    step1Text:
+      "Öffne den Chat in WhatsApp und wähle „Chat exportieren“. „Ohne Medien“ reicht.",
+    step2Title: "Datei ablegen",
+    step2Text:
+      "Zieh die .txt- oder .zip-Datei in das Feld auf dieser Seite. Sie bleibt auf deinem Gerät.",
+    step3Title: "PDF herunterladen",
+    step3Text:
+      "Sieh dir das Dokument kostenlos in der Vorschau an und lade den kompletten Chat als PDF.",
+    stepsGuideLink: "Ausführliche Export-Anleitung",
+    quotesTitle: "Schon in echten Verfahren verwendet.",
+    quote1Text:
+      "Ich habe das PDF als Beweis in einem Belästigungsfall verwendet. Mit der klaren Zeitleiste aus Nachrichten und Anrufen konnte meine Anwältin sofort arbeiten.",
+    quote1Attribution: "WhatsAnalyze-Nutzerin, Belästigungsfall",
+    quote2Text:
+      "Wir mussten zeigen, dass unsere Ehe echt ist – tägliche Nachrichten über Jahre. Der Export hat mehr gesagt als jede Urkunde.",
+    quote2Attribution: "WhatsAnalyze-Nutzer, Visumstermin",
+    faqTitle: "Fragen, beantwortet.",
+    faq1Q: "Akzeptiert ein Gericht dieses PDF?",
+    faq1A:
+      "Nutzer:innen haben WhatsAnalyze-Exporte bereits erfolgreich in Belästigungs-, Familien- und Visumsverfahren eingereicht. Die Anforderungen unterscheiden sich je nach Gericht und Land – kläre das immer mit deiner Anwältin oder deinem Anwalt. Der Export enthält, was Gerichte typischerweise verlangen: wer wann was geschrieben hat.",
+    faq2Q: "Reichen Screenshots nicht aus?",
+    faq2A:
+      "Screenshots sind schwer zu lesen, leicht aus dem Zusammenhang zu reißen und mühsam zu ordnen. Ein einziges chronologisches Dokument mit Absendern und Zeitstempeln ist für Anwälte und Richter deutlich einfacher zu prüfen.",
+    faq3Q: "Wird mein Chat irgendwohin hochgeladen?",
+    faq3A:
+      "Nein. Analyse und PDF entstehen lokal in deinem Browser. Deine Nachrichten berühren nie unsere Server – das Projekt ist Open Source, jeder kann das überprüfen.",
+    faq4Q: "Kann ich einen Gruppenchat exportieren?",
+    faq4A:
+      "Ja. Jede Person wird einzeln erkannt und alle Nachrichten stehen in exakter zeitlicher Reihenfolge.",
+    faqCostQ: "Was kostet das?",
+    faqCostA:
+      "Chat analysieren und PDF-Vorschau sind kostenlos. Der Download des kompletten Dokuments ist ein Einmalkauf für {price} – ohne Abo, ohne Konto.",
+    ctaTitle: "Bring es schwarz auf weiß.",
+    ctaButton: "Jetzt Chat analysieren",
+    ctaNote: "Kostenlose Vorschau · 100 % privat",
+    disclaimer:
+      "WhatsAnalyze ist ein Analyse- und Formatierungs-Tool, keine Rechtsberatung. Ob ein Beweis zugelassen wird, hängt von Gericht und Land ab – kläre die Anforderungen immer mit Anwalt oder Gericht.",
+  },
+  brandonAlt: {
+    exampleBadge: "Beispielbericht · Anna & Ben sind fiktiv",
+    exampleQuestion: "Wer steckt mehr Mühe in diesen Chat?",
+    exampleAnswer:
+      "Vor allem Anna. Sie beginnt etwa zwei Drittel eurer Gespräche und stellt die meisten Nachfragen. Ben antwortet aber herzlich und schnell und plant die meisten Treffen, die Mühe ist also auf beiden Seiten echt, nur unterschiedlich verteilt.",
+    exampleVibe: "Pläne & Insider-Witze",
+    exampleSummary:
+      "Anna und Ben halten sich den ganzen Tag auf dem Laufenden und mischen Wochenendpläne mit Running Gags. Der Ton ist herzlich und neckisch, kleine Meinungsverschiedenheiten sind schnell vergessen.",
+    navLabel: "What Brandon Thinks Alternative",
+    seoTitle: "Ist What Brandon Thinks sicher? Preis, Codes & Alternative",
+    seoDescription:
+      "Ist What Brandon Thinks sicher, was kostet es, gibt es eine Gratis-Version oder Promo-Codes? Antworten von seinen eigenen Seiten, neben der KI-Analyse von WhatsAnalyze.",
+    heroTitle:
+      "Brandon liest deinen Chat auf seinen Servern. Wir lesen ihn auf deinem Handy, kostenlos.",
+    heroSubtitle:
+      "Lass die KI deinen WhatsApp-Chat lesen – die Stimmung, die Rolle jeder Person, wer sich mehr Mühe gibt, eure wiederkehrenden Themen – ohne pro Bericht zu zahlen und ohne deinen Chat auf fremde Server hochzuladen.",
+    heroCta: "Kostenlose KI-Analyse starten",
+    heroNote:
+      "Kostenlose KI auf deinem Gerät · Kein Konto · Dein Chat verlässt nie dein Gerät",
+    compareEyebrow: "Im Vergleich",
+    compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
+    compareText:
+      "Beide lesen einen exportierten Chat und sagen dir, was er über die Beziehung verrät. Der Unterschied: was es kostet und wohin dein Chat geht.",
+    row1Label: "Preis",
+    row1Us:
+      "Kostenlose Statistiken und kostenlose KI auf dem Gerät. Pro für die tiefere Cloud-KI: {price}/Monat",
+    row1Them:
+      "Der Anfang des ersten Berichts ist gratis; volle Berichte kosten je nach Land, Preis an der Kasse. Abo: 26,99 €/Monat",
+    row2Label: "Wo die KI läuft",
+    row2Us:
+      "In deinem Browser, auf deinem Gerät (kostenlos), oder anonymisiert in der Cloud, wenn du willst",
+    row2Them: "In der Cloud: Anthropic, Google Gemini oder OpenRouter",
+    row3Label: "Chat hochladen",
+    row3Us: "Nicht nötig: Der Gerätemodus liest die Datei lokal",
+    row3Them:
+      "Erforderlich: Dein Export oder eine Bildschirmaufnahme geht auf deren Server",
+    row4Label: "Gespeicherte Chats",
+    row4Us: "Keine. Wir speichern deinen Chat nie",
+    row4Them: "Gelöscht innerhalb von 7 Tagen nach deinem letzten Bericht",
+    row5Label: "Konto",
+    row5Us: "Nicht nötig",
+    row5Them: "Anmeldung per E-Mail mit 6-stelligem Code",
+    row6Label: "Anonymisiert, bevor die KI liest",
+    row6Us:
+      "Ja: Namen, Nummern, E-Mails und Links werden auf deinem Gerät ersetzt",
+    row6Them: "In der Datenschutzerklärung nicht erwähnt",
+    sourceLead:
+      "Von den eigenen Seiten von What Brandon Thinks, gelesen am {date}:",
+    safeEyebrow: "Sicherheit",
+    safeTitle: "Ist What Brandon Thinks sicher?",
+    safeText:
+      "Dahinter steht eine eingetragene französische Firma. Sie veröffentlicht eine Datenschutzerklärung, nimmt Zahlungen über Stripe an und löscht hochgeladene Chats innerhalb von 7 Tagen nach deinem letzten Bericht. Der Unterschied ist, wohin dein Chat geht. So beschreiben sich beide Dienste selbst.",
+    safeThemTitle: "What Brandon Thinks",
+    safeThem1:
+      "Dein Chat wird auf deren Server (Supabase und Vercel) hochgeladen und auf dem Weg dorthin und bei der Speicherung verschlüsselt.",
+    safeThem2:
+      "Hochgeladene Chats werden innerhalb von 7 Tagen nach deinem letzten Bericht gelöscht; jeder neue bezahlte Bericht startet die Frist neu. Berichte bleiben, bis du sie löschst.",
+    safeThem3:
+      "Die Berichte schreiben Anthropic, Google Gemini oder OpenRouter. Laut What Brandon Thinks trainieren weder der Dienst noch diese Anbieter KI mit deinem Chat.",
+    safeThem4:
+      "Die Datenschutzerklärung sagt nicht, dass Namen oder Telefonnummern entfernt werden, bevor die KI den Chat liest.",
+    safeThem5:
+      "Der Dienst gibt begrenzte Daten an Werbeplattformen weiter, etwa eine gehashte E-Mail-Adresse und deine Käufe, um seine Werbung zu messen.",
+    safeThem6:
+      "Betreiber ist L4Forge SAS in Frankreich, es gilt also die DSGVO.",
+    safeUsTitle: "WhatsAnalyze",
+    safeUs1:
+      "Dein Chat wird in deinem Browser gelesen. Die Statistiken und die KI auf deinem Gerät schicken nichts weg.",
+    safeUs2:
+      "Für die Cloud-KI macht dein Browser vorher aus Namen „Person A“ und „Person B“ und entfernt Telefonnummern, E-Mails, Links und IBANs. Du siehst vor dem Start genau, was gesendet wird.",
+    safeUs3:
+      "Wir speichern deinen Chat nicht, und unser KI-Anbieter (Anthropic oder OpenAI) trainiert nicht damit.",
+    safeUs4:
+      "Ein gespeicherter Chat bleibt in deinem Browser, nicht auf unseren Servern. Mit einem Tipp vergisst du ihn.",
+    priceEyebrow: "Preis",
+    priceTitle: "Preis, Gratis-Version und Promo-Codes",
+    priceCard1Title: "Was es kostet",
+    priceCard1Text:
+      "Ein Bericht von What Brandon Thinks wird einmal bezahlt und hat keinen festen Preis: Er hängt von deinem Land und deinem Chat ab und steht auf der Bezahlseite. Der Ultimate Report kostet 44,99 €. Das Brandon-Abo kostet 26,99 € im Monat für vier Berichte, einen monatlichen Ultimate Report und Nachrichten an Brandon. WhatsAnalyze: Statistiken und die KI auf dem Gerät sind kostenlos, Pro kostet {price} im Monat.",
+    priceCard2Title: "Gratis-Version",
+    priceCard2Text:
+      "Dein erster Bericht bei What Brandon Thinks startet gratis, ohne Karte: Du liest den Anfang, meist ein Fünftel bis ein Viertel, und zahlst für den Rest. Bei WhatsAnalyze sind die Statistiken und die KI auf dem Gerät komplett kostenlos, und die Cloud-KI gibt dir eine kostenlose Vorschau.",
+    priceCard3Title: "Promo- und Rabattcodes",
+    priceCard3Text:
+      "Auf der eigenen Website von What Brandon Thinks haben wir keine Promo- oder Rabattcodes gefunden. Es gibt einen Gratis-Bericht für jede geworbene Person, die ihren Bericht freischaltet, und manche Angebote enthalten einen Einmal-Code für einen Gratis-Bericht. Für Codes auf anderen Seiten können wir nicht bürgen. WhatsAnalyze braucht keinen Code.",
+    coachEyebrow: "Ask Brandon",
+    coachTitle: "Ask Brandon vs. der KI-Coach von WhatsAnalyze",
+    coachText:
+      "Mit beiden kannst du nach dem Bericht weiter über deinen Chat reden.",
+    coachThemTitle: "Brandon auf WhatsApp",
+    coachThem1: "Du schreibst Brandon direkt auf WhatsApp, über alles.",
+    coachThem2:
+      "Das gehört zum Brandon-Abo (26,99 € im Monat), mit 30 Nachrichten am Tag.",
+    coachThem3:
+      "Es wird seit November 2026 nach und nach freigeschaltet, deshalb ist es für dich vielleicht noch nicht verfügbar.",
+    coachUsTitle: "KI-Coach von WhatsAnalyze",
+    coachUs1:
+      "Direkt unter deiner KI-Auswertung: Frag alles über den Chat, oder füg eine Nachricht ein, die du gleich schicken willst, und bekomm eine ruhigere, klarere Version.",
+    coachUs2:
+      "Ein paar Cloud-Antworten am Tag sind kostenlos, Pro gibt dir mehr. Auf deinem Gerät ist es kostenlos.",
+    coachUs3:
+      "Anonymisiert wie die Auswertung, bevor die Cloud-KI etwas sieht.",
+    privacyEyebrow: "Datenschutz bei WhatsAnalyze",
+    privacyTitle: "Dein Chat enthält auch die Nachrichten einer anderen Person",
+    privacyText:
+      "Ein exportierter Chat enthält nicht nur deine Worte, sondern auch die des anderen. Am sichersten analysierst du ihn dort, wo er nie weggeht.",
+    pillar1Title: "Läuft auf deinem Gerät",
+    pillar1Text:
+      "Das kostenlose KI-Modell wird einmal geladen und läuft in deinem Browser. Dein Chat wird im Speicher gelesen, nichts wird hochgeladen.",
+    pillar2Title: "Anonymisiert für die Cloud",
+    pillar2Text:
+      "Wählst du die Cloud-KI, werden Namen zu „Person A“ und „Person B“, Telefonnummern, E-Mails und Links werden vorher entfernt. Die Namen werden nur auf deinem Gerät wieder eingesetzt.",
+    pillar3Title: "Nur auf deinem Gerät",
+    pillar3Text:
+      "Dein Chat wird in deinem Browser gespeichert, damit du zu ihm zurückkommen kannst, nie auf unseren Servern, und wir trainieren keine Modelle damit. Vergiss ihn mit einem Tipp, wann immer du willst.",
+    faqTitle: "Fragen zum Wechsel",
+    faq1Q: "Gibt es eine kostenlose Version von What Brandon Thinks?",
+    faq1A:
+      "Bei What Brandon Thinks liest du den Anfang deines ersten Berichts kostenlos, meist ein Fünftel bis ein Viertel, und zahlst für den Rest. Die Statistiken und die KI-Analyse auf dem Gerät von WhatsAnalyze sind komplett kostenlos, ohne Konto und ohne Limit, wie viele Chats du analysierst.",
+    faq2Q: "Ist What Brandon Thinks sicher?",
+    faq2A:
+      "Betreiber ist L4Forge SAS, eine französische Firma. Laut eigenen Angaben verschlüsselt der Dienst Chats auf dem Weg und bei der Speicherung, löscht hochgeladene Chats innerhalb von 7 Tagen nach deinem letzten Bericht und trainiert keine KI damit. Dein Chat landet aber auf deren Servern. Wenn du gar keinen Chat hochladen möchtest: Die KI von WhatsAnalyze liest ihn auf deinem Gerät in deinem Browser und schickt nichts weg.",
+    faq3Q: "Ist WhatsAnalyze wirklich kostenlos?",
+    faq3A:
+      "Ja. Chat-Statistiken und die KI auf dem Gerät sind kostenlos. Pro ({price}/Monat) bringt die tiefere Cloud-KI-Analyse und unbegrenzte PDF-Exporte – das brauchst du nur, wenn du das willst.",
+    faq4Q: "Welche Chats kann ich analysieren?",
+    faq4A:
+      "Jeden WhatsApp-Chat, den du exportierst, von iPhone oder Android, Einzel- oder Gruppenchat, in jeder Sprache. Exportiere ihn ohne Medien und zieh die .zip- oder .txt-Datei in den Analyzer.",
+    ctaTitle: "Analysiere deinen Chat privat und kostenlos",
+    ctaButton: "KI-Analyse starten",
+    ctaNote: "Kein Konto · Kein Upload im Gerätemodus",
+    disclaimer:
+      "What Brandon Thinks ist eine Marke des jeweiligen Inhabers. WhatsAnalyze ist damit weder verbunden noch wird es davon unterstützt. KI-Analysen dienen der Reflexion, nicht als professionelle Beratung.",
+  },
+  brandonPromo: {
+    navLabel: "What Brandon Thinks Gutscheincode",
+    seoTitle:
+      "What Brandon Thinks Gutscheincode {year}: Was wirklich funktioniert – WhatsAnalyze",
+    seoDescription:
+      "Auf der Suche nach einem What Brandon Thinks Gutscheincode? Wir haben keinen funktionierenden öffentlichen Code gefunden. So sparst du wirklich: kostenlose KI-Chatanalyse und Pro im ersten Monat für {intro} statt {price}.",
+    heroTitle:
+      "Du suchst einen What Brandon Thinks Gutscheincode? Hier ist ein besseres Angebot.",
+    heroSubtitle:
+      "Wir haben keinen öffentlichen Code für What Brandon Thinks gefunden, der funktioniert, und die Codes auf Gutscheinseiten sind nicht geprüft. WhatsAnalyze liest deinen Chat kostenlos mit KI, und Pro kostet im ersten Monat nur {intro}.",
+    heroCta: "Oder erst die kostenlose KI-Analyse testen",
+    heroNote:
+      "Kein Code nötig · Kein Konto · Im kostenlosen Modus verlässt dein Chat nie dein Gerät",
+    dealLabel: "Kein Code nötig",
+    dealTitle: "Erster Monat WhatsAnalyze Pro",
+    dealOff: "−{percent} %",
+    dealTerms:
+      "Danach {price}/Monat, jederzeit kündbar. Wird beim Bezahlen automatisch abgezogen.",
+    dealButton: "Pro für {intro} holen",
+    dealPdf:
+      "Nur das PDF? Das komplette Chat-PDF kostet einmalig {pdf} statt {pdfList}.",
+    optionsEyebrow: "Deine Möglichkeiten",
+    optionsTitle: "Weniger zahlen, oder gar nichts",
+    optionsText:
+      "Kein geheimer Code nötig. Das sind die Wege, die wir bestätigen konnten, die günstigsten zuerst.",
+    option1Title: "Kostenlose KI-Analyse bei WhatsAnalyze",
+    option1Text:
+      "Die Stimmung eures Chats, wer sich mehr Mühe gibt, eure wiederkehrenden Themen. Läuft in deinem Browser: kostenlos, ohne Konto, ohne Limit.",
+    option2Title: "Pro für {intro} im ersten Monat",
+    option2Text:
+      "Die ausführliche Cloud-KI-Analyse und unbegrenzte PDF-Exporte, {percent} % günstiger im ersten Monat. Nichts zu kopieren oder einzugeben.",
+    option2Link: "Pro ansehen",
+    option1Link: "Kostenlos testen",
+    option3Title: "Die kostenlose Vorschau von What Brandon Thinks",
+    option3Text:
+      "Die Seite zeigt einen Teil deines Berichts, bevor du zahlst. Dafür brauchst du keinen Code.",
+    option4Title: "Das Empfehlungsprogramm von What Brandon Thinks",
+    option4Text:
+      "Laut der FAQ bekommst du für jede Person, die ihren Bericht freischaltet, einen kostenlosen Bericht.",
+    uploadTitle: "Starte mit der kostenlosen Analyse",
+    faqTitle: "Fragen zum Gutscheincode",
+    faq1Q: "Gibt es einen Gutscheincode für What Brandon Thinks?",
+    faq1A:
+      "Wir haben keinen öffentlichen Code gefunden, der funktioniert. Auf der eigenen Website haben wir keinen gefunden, und die Codes auf Gutscheinseiten sind nicht geprüft. Bestätigen konnten wir die kostenlose Vorschau und das Empfehlungsprogramm, oder eine kostenlose Alternative wie WhatsAnalyze.",
+    faq2Q: "Brauche ich einen Code für den WhatsAnalyze-Rabatt?",
+    faq2A:
+      "Nein. Der erste Monat Pro kostet {intro} statt {price}, und der Rabatt wird beim Bezahlen automatisch abgezogen. Du musst nichts kopieren oder eingeben.",
+    faq3Q: "Was passiert nach dem ersten Monat?",
+    faq3A:
+      "Pro verlängert sich für {price}/Monat. Du kannst jederzeit vor der Verlängerung kündigen.",
+    faq4Q: "Ist WhatsAnalyze ohne Pro kostenlos?",
+    faq4A:
+      "Ja. Chat-Statistiken und die KI-Analyse auf deinem Gerät sind kostenlos, ohne Konto und ohne Limit. Pro bringt die ausführliche Cloud-KI und unbegrenzte PDF-Exporte.",
+    compareLink: "WhatsAnalyze und What Brandon Thinks im direkten Vergleich",
+    ctaTitle: "Spar dir die Codesuche: Pro für {intro}",
+    ctaNote: "Kein Code nötig · Jederzeit kündbar",
+  },
+  relationshipProof: {
+    seoTitle:
+      "Beziehung nachweisen mit WhatsApp-Chats – Beweise für Visum & Behörden",
+    seoDescription:
+      "Mach aus Jahren von WhatsApp-Nachrichten ein klares PDF – Zeitstempel, Statistiken und Alltagsgespräche, die eine echte Beziehung belegen. 100 % privat.",
+    heroEyebrow: "Beziehungsnachweis",
+    heroTitle:
+      '<span class="landing-hero__title-line">Jahre voller „Guter Morgen 😘“.</span><span class="landing-hero__title-line">Ein Dokument.</span>',
+    heroSubtitle:
+      "Für Visumsanträge und Behördentermine: Verwandle euren Chatverlauf in einen klaren Nachweis einer echten, gelebten Beziehung.",
+    heroCta: "PDF erstellen",
+    heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
+    uploadTitle: "Export ablegen. Nachweis herunterladen.",
+    statsEyebrow: "Das ganze Bild",
+    statsTitle: "Beständigkeit kann man nicht faken.",
+    statsText:
+      "Behörden achten auf regelmäßigen, natürlichen Kontakt über lange Zeit. Genau das zeigen eure Chat-Statistiken – auf einen Blick.",
+    stat1Title: "Nachrichten im Zeitverlauf",
+    stat1Text:
+      "Eine Aufstellung eurer Nachrichten Monat für Monat zeigt Kontakt, Jahr für Jahr.",
+    stat2Title: "Von der ersten bis zur letzten Nachricht",
+    stat2Text:
+      "Das Dokument zeigt, wann euer Gespräch begann – und dass es nie aufgehört hat.",
+    stat3Title: "Beide Seiten schreiben",
+    stat3Text:
+      "Nachrichtenzahlen pro Person zeigen einen echten Dialog – keine Einbahnstraße.",
+    stat4Title: "Dokumentierter Alltag",
+    stat4Text:
+      "Das vollständige Protokoll zeigt, was keine Urkunde kann: Alltag, Pläne und Fürsorge.",
+    casesEyebrow: "Einsatzbereiche",
+    casesTitle: "Für Momente, die über eure Zukunft entscheiden.",
+    casesText:
+      "Ein Chatverlauf ergänzt Urkunden und Fotos um das, was am schwersten zu fälschen ist: gelebte Kommunikation.",
+    case1Title: "Verlobten- und Ehegattenvisum",
+    case1Text:
+      "Zeigt laufende Kommunikation vor und nach euren Treffen – eine Kernanforderung in Visumsverfahren.",
+    case2Title: "Familiennachzug",
+    case2Text:
+      "Belegt, dass eure Beziehung über Grenzen und Zeitzonen hinweg täglich gelebt wird.",
+    case3Title: "Aufenthalt und Einbürgerung",
+    case3Text:
+      "Zeigt bei Interviews und Verlängerungen Kommunikation über die gesamte Dauer eurer Ehe.",
+    case4Title: "Mehr als ein Papier",
+    case4Text:
+      "Schon verheiratet? Zeigt die täglichen Gespräche hinter den Papieren – gegenüber Behörden oder vor Gericht.",
+    caseLinkText: "Chats als Beweismittel",
+    privacyEyebrow: "Privatsphäre",
+    privacyTitle: "Eure Nachrichten sind niemandes Sache. Auch nicht unsere.",
+    privacyText:
+      "WhatsAnalyze läuft komplett in eurem Browser: kein Upload, kein Konto, kein Server. Ihr entscheidet, was ins PDF kommt und wer es sieht. Der Code ist Open Source.",
+    stepsTitle: "In drei Schritten zu euren Beweisen.",
+    step1Title: "Chat exportieren",
+    step1Text:
+      "Öffnet den Chat in WhatsApp und wählt „Chat exportieren“. „Ohne Medien“ reicht.",
+    step2Title: "Datei ablegen",
+    step2Text:
+      "Zieht die .txt- oder .zip-Datei in das Feld auf dieser Seite. Sie bleibt auf eurem Gerät.",
+    step3Title: "PDF herunterladen",
+    step3Text:
+      "Seht euch das Dokument kostenlos in der Vorschau an und ladet den kompletten Chat als PDF.",
+    stepsGuideLink: "Ausführliche Export-Anleitung",
+    faqTitle: "Fragen, beantwortet.",
+    faq1Q: "Reicht ein Chat-Export für einen Visumsantrag?",
+    faq1A:
+      "Kein einzelnes Dokument reicht. Behörden wollen ein Paket: Urkunden, Fotos, Reisedokumente – und Nachweise der laufenden Kommunikation. Ein sauberes Chat-PDF ist einer der stärksten Wege, Letzteres zu zeigen.",
+    faq2Q: "Worauf achten Behörden wirklich?",
+    faq2A:
+      "Auf Beständigkeit und Echtheit: regelmäßige Nachrichten über den gesamten Zeitraum, natürliche Alltagsgespräche und Kommunikation rund um Besuche und Meilensteine.",
+    faq3Q:
+      "Unser Chat ist nicht in der Amtssprache. Brauchen wir eine Übersetzung?",
+    faq3A:
+      "Viele Behörden verlangen beglaubigte Übersetzungen ausgewählter Passagen. Ein chronologisches PDF gibt eurer Übersetzerin – und der Behörde – eine saubere, zitierbare Quelle.",
+    faq4Q: "Wird unser Chat irgendwohin hochgeladen?",
+    faq4A:
+      "Nein. Alles läuft lokal in eurem Browser – eure Nachrichten verlassen euer Gerät nie. Das Projekt ist Open Source.",
+    faqCostQ: "Was kostet das?",
+    faqCostA:
+      "Chat analysieren und PDF-Vorschau sind kostenlos. Der Download des kompletten Dokuments ist ein Einmalkauf für {price} – ohne Abo, ohne Konto.",
+    ctaTitle: "Zeigt, dass es echt ist.",
+    ctaButton: "Jetzt Chat analysieren",
+    ctaNote: "Kostenlose Vorschau · 100 % privat",
+    disclaimer:
+      "WhatsAnalyze ist keine Migrationsberatung und keine Kanzlei. Die Anforderungen unterscheiden sich je nach Land und Fall – klärt sie immer mit eurer Anwältin, eurem Anwalt oder der zuständigen Behörde.",
+  },
+  wrappedAiTeaser: {
+    text: "Wähle eine Frage und lade auf der nächsten Seite denselben Chat-Export hoch.",
+    // The line under the features on /wrapped/ (pages/wrapped/index.vue).
+    landingLead:
+      "Mehr als Zahlen? Die KI liest denselben Chat und sagt dir, wer sich mehr Mühe gibt, wie die Stimmung ist und was immer wieder Thema ist.",
+    landingLink: "WhatsApp Chat Analyse mit KI",
+  },
+  wrapped: {
+    heroTitle: "WhatsApp Wrapped {currentYear}",
+    heroSubtitle:
+      "Ihr WhatsApp-Jahr, zusammengefasst in faszinierenden Einblicken! Entdecken Sie Ihre besten Chat-Freunde, aktivsten Zeiten und lustige Fakten über Ihre Gespräche.",
+    analyzeSafely:
+      "Analysieren Sie Ihre Chats sicher: Die Verarbeitung erfolgt vollständig lokal in Ihrem Browser—Ihre Daten verlassen niemals Ihr Gerät.",
+    ctaButton: "Jetzt starten",
+    featuresTitle: "Was ist in Ihrem WhatsApp Wrapped?",
+    featuresList: {
+      topChatters:
+        "📊 Top-Chatter: Sehen Sie, mit wem Sie dieses Jahr am meisten gesprochen haben.",
+      peakTimes: "⏰ Spitzenzeiten: Entdecken Sie, wann Sie am aktivsten sind.",
+      mostUsedEmojis:
+        "😂 Meistgenutzte Emojis: Finden Sie heraus, welche Emojis Sie am meisten nutzen.",
+      messageInsights:
+        "💬 Nachrichten-Insights: Sehen Sie Nachrichtenanzahl, Wortanzahl und Muster im Laufe der Zeit.",
+      groupChats:
+        "👥 Gruppenchats: Tauchen Sie in Gruppendynamik ein und entdecken Sie, wer am meisten spricht.",
+    },
+    ctaSectionTitle: "Entdecken Sie Ihre WhatsApp-Geschichte",
+    ctaSectionText:
+      "Neugierig, mit wem Sie dieses Jahr am meisten geschrieben haben oder welches Ihr meistgenutztes Emoji ist? Entdecken Sie lustige Fakten, versteckte Muster und spannende Einblicke in Ihre WhatsApp-Chats mit nur einem Klick.",
+    funFactsTitle: "Lustige Fakten über WhatsApp-Chats",
+    funFactsIntro:
+      "Wussten Sie, dass der durchschnittliche Nutzer über 42 Nachrichten pro Tag auf WhatsApp sendet? Oder dass Emojis über 20% aller Nachrichten ausmachen?",
+    funFactsList: {
+      longestChat:
+        "🎉 Längste Gruppenchats dauerten über 36 Stunden ununterbrochen!",
+      topEmoji:
+        "😂 Meistgenutztes Emoji {currentYear}? Das lachende Gesicht mit Freudentränen!",
+      busiestDay: "📅 Der geschäftigste WhatsApp-Tag des Jahres: Silvester.",
+    },
+    howToExportTitle: "So exportieren Sie Ihren WhatsApp-Chat",
+    howToExport: {
+      iPhoneTitle: "Auf dem iPhone:",
+      iPhoneStep1:
+        "Öffnen Sie WhatsApp und gehen Sie zu dem Chat oder Gruppenchat, den Sie exportieren möchten.",
+      iPhoneStep2:
+        "Tippen Sie oben auf den Namen des Chats, scrollen Sie nach unten und wählen Sie Chat exportieren.",
+      iPhoneStep3: "Wählen Sie Ohne Medien und speichern Sie die Datei lokal.",
+      androidTitle: "Auf Android:",
+      androidStep1:
+        "Öffnen Sie WhatsApp und gehen Sie zu dem Chat oder Gruppenchat, den Sie exportieren möchten.",
+      androidStep2:
+        "Tippen Sie oben rechts auf die drei Punkte und dann auf Mehr > Chat exportieren.",
+      androidStep3:
+        "Wählen Sie Ohne Medien und speichern Sie die Datei auf Ihrem Gerät.",
+    },
+    testimonial1:
+      "WhatsApp Wrapped hat mir eine völlig neue Perspektive auf meine Gespräche gegeben. Ich war überrascht, meine aktivsten Zeiten und Kontakte zu sehen. Es ist lustig und aufschlussreich!",
+    testimonial2:
+      "Ich liebe die Emoji-Statistiken! Es ist eine unterhaltsame Art, meine Chats zu reflektieren und zu sehen, wie sich meine Beziehungen im Laufe des Jahres entwickelt haben.",
+  },
+  titleGoogle: "WhatsAnalyze - The WhatsApp Chat Analyzer",
+  metaDescription:
+    "WhatsApp Analyzer ✓ Jetzt mit Gruppenchats ✓ Enthülle den Charakter deiner Freunde ✓ Kostenlose Statistiken und PDF chat export - Starte jetzt!",
+  metaDescriptionWhatsExport:
+    "Beliebtester WhatsApp Analyzer ✓ Jetzt mit PDF chat export ✓ Enthülle den Charakter deiner Freunde ✓ Kostenlose Statistiken. Get Started now!",
+  metaDescriptionSignal:
+    "Wechsel von WhatsApp zu Signal ✓ Übertrage deine Gruppenchats ✓ Erstelle Backups",
+  writeUs: "Schreibe uns!",
+  cardText:
+    "Hast du Feedback für uns? Hat etwas nicht funktioniert? Hast du Verbesserungsvorschläge? Lass es uns wissen!",
+  messageReceived: "Wir haben deine Nachricht erhalten!",
+  name: "Name fehlt",
+  email: "E-Mail muss gültig sein",
+  rating: "Bewertung fehlt",
+  nown: "Bekannt aus:",
+  ctaBullets:
+    "✓ Gruppen Chats ✓ Erstelle ein PDF aus deinem Chat ✓ Privat und Sicher",
+  backupWhatsApp: "Backup deine WhatsApp Daten",
+  exportAsPDF: "Speichere deinen Chat als PDF",
+  convertToPDF: "Konvertiere deinen exportierten WhatsApp Chat zu PDF",
+  getFreePDFPreview: "Hole dir eine kostenlose PDF-Vorschau",
+  generateYourChatPDF: "Erzeuge Dein Chat-PDF",
+  getChatBeautiful:
+    "Erhalte deinen Chat als schönes PDF mit aufschlussreichen Einblicken und interessanten Fakten. Meistverwendete Smileys, Share of Speech und vieles mehr ...",
+  analyzeMyChat: "Chat jetzt Analysieren",
+  analyzeYourOwnWhatsapp: "Analysiere deinen eigenen WhatsApp-Daten",
+  analyzeInSeconds: "Analysiere dein WhatsApp Chat in Sekunden",
+  revealInsights:
+    "Erhalte Einblicke in <strong>deine Chats</strong> - Jetzt mit noch mehr Graphen, <strong>gratis Statistiken</strong> und kompleten <strong>PDF export</strong>",
+  interestedAbout:
+    "Interessiert an deinen eigenen Chat-Daten? Take deep dive in your data!",
+  analyzeYourChat: "Jetzt starten",
+  analyzeYourChatTitle: "Chat Beispiel Analyse - Jetzt auch für Gruppen Chats",
+  analyzeYourChatLong:
+    "Analysiere deinen Chat, decken unbekannte Fakten auf und überraschen deine Freunde mit Einblicken in deine Kommunikation.",
+  donateWithPaypal: "Mit PayPal spenden",
+  didWeMake: "Dein Bild wird erstellt",
+  imageReady: "Dein Bild ist fertig",
+  saveImage: "Bild speichern",
+  imageFailed:
+    "Das Bild konnte nicht erstellt werden. Bitte versuche es erneut.",
+  preparingAnalysis: "Deine Analyse wird vorbereitet…",
+  buyUsCoffee:
+    "WhatsAnalyze ist kostenlos. Wenn es dir geholfen hat, hält eine Spende es am Laufen.",
+  getResults:
+    "Du erhältst alle Ergebnisse als Bild, genau wie auf deinem Gerät dargestellt. Die Generierung kann eine Weile dauern.",
+  headerTextFeaturesTable: "Eigenschaften und Lösungen der PDF-Export-Tools",
+  goToPDF: "Gehe zum PDF-Download",
+  downloadPDF: "Den Chat als PDF herunterladen",
+  pdfMediaIncluded: "{found} von {total} Mediendateien enthalten",
+  pdfMediaMissing:
+    "In deinem Export fehlen {missing} der Dateien, auf die der Chat verweist. Das PDF kann sie nur auflisten, nicht zeigen. Um sie aufzunehmen, exportiere den Chat in WhatsApp erneut mit „Medien einbeziehen“.",
+  pdfStyleCourtHint:
+    "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
+  pdfStyleCourtFeature1:
+    "Nummerierte Zeilen mit exakten Zeitstempeln (JJJJ-MM-TT HH:mm:ss)",
+  pdfStyleCourtFeature2:
+    "SHA-256-Prüfsumme deiner Exportdatei auf dem Deckblatt",
+  pdfStyleCourtFeature3:
+    "Beweismittelverzeichnis mit eigener Prüfsumme je Anhang",
+  pdfStyleCourtFeature4: "Heftrand, „Seite X von Y“ und Unterschriftenfeld",
+  fullChat: "Dein vollständiger Chat",
+  tabItemiOS1:
+    "<span>Auf dem iPhone öffne <b>WhatsApp</b> und den <b>Chat</b> oder <b>Gruppenchat</b>, den Du exportieren möchtest > oben <b>tippe auf</b> den <b>Name</b> des Chats.</span>",
+  tabItemiOS2: "<span>In der Chat-Info ganz nach unten blättern.</span>",
+  tabItemiOS3: "<span>Tippe auf <b>Chat exportieren</b>.</span>",
+  tabItemiOS4: "<span>Wähle <b >Ohne Medien</b>.</span>",
+  tabItemiOS5:
+    "<span>Tippe auf <b>Speichern in Dateien</b>, um es auf deinem iPhone zu speichern.</span>",
+  tabItemiOS6:
+    "<span>Schließlich wähle <b >Auf meinem iPhone</b> und <b >Speichern</b>, um es lokal zu speichern.</span>",
+  tabItemiOS7:
+    "<span>Zuletzt kannst Du deine exportierte .zip-Datei auswählen, um sie zu analysieren.</span>",
+  tabItemAndroid1:
+    "<span>Auf deinem Android-Telefon öffne diese Website in <b>Chrome</b>, tippe auf die Schaltfläche <b>Zum Homescreen hinzufügen</b> und drücke auf installieren</span>",
+  tabItemAndroid2:
+    "<span>Öffne <b>WhatsApp</b> und tippe auf den Chat, den Du exportieren möchtest > tippe auf die <b>drei Punkte</b> in der oberen rechten Ecke.</span>",
+  tabItemAndroid3: "<span>Tippe im neuen Menü auf <b>Mehr</b>.</span>",
+  tabItemAndroid4: "<span>Tippe auf <b>Chat exportieren</b>.</span>",
+  tabItemAndroid5:
+    "<span>Wähle <b>Ohne Medien</b> oder <b>Einschließlich Medien</b>, wenn du deine Bilder und andere Dateien mitexportieren möchtest.</span>",
+  tabItemAndroid6:
+    "<span>Tippe jetzt in der Teilen-Ansicht auf <b>WhatsAnalyze</b>. Hast du Schritt 1 übersprungen, schick die Datei per <b>E-Mail</b> an dich selbst oder speichere sie in <b>Google Drive</b>.</span>",
+  selectFile: "Datei über obige Box auswählen.",
+  messages: "Nachrichten",
+  totalWords: "Total words:",
+  mostUsedEmojie: "Meist verwendete Emojis:",
+  longestMessage: "Längste Nachricht:",
+  uniqueWords: "Wortbestand (einzigartig verwendete Wörter):",
+  avgWords: "Durchschnittliche Wörter pro Nachricht:",
+  firstMessage: "erste Nachricht",
+  lastMessage: "Letzte Nachricht",
+  youChatted: "Du hast gechattet für",
+  days: "Tage",
+  messagesTotal: "Nachrichten insgesamt",
+  faqWhatsapp: "FAQs zu WhatsApp-Chats",
+  privacyFAQTitle: "Sind meine Chat-Daten wirklich privat?",
+  privacyFAQContent:
+    "Ja. Die Statistiken werden in Ihrem Browser berechnet, und Ihr Chat wird nur auf diesem Gerät gespeichert, damit Sie zu ihm zurückkehren können. Auf unseren Servern wird er nie gespeichert. Nur zwei Dinge verlassen Ihr Gerät, und nur wenn Sie sie wählen: Die Cloud-KI erhält einen anonymisierten Auszug (Namen ersetzt, Telefonnummern, E-Mail-Adressen und Links entfernt), und ein Teilen-Link speichert eine verschlüsselte Kopie der Ergebnisse, nie den Chat selbst. Gespeicherte Chats können Sie jederzeit vergessen, und den Open-Source-Code können Sie auf GitHub einsehen.",
+  howToExport: "Wie man seinen WhatsApp-Chat exportiert",
+  howToExportOn: "Exportiere deinen Chat",
+  howToExportLong:
+    "          Jeder kann ganz einfach seinen WhatsApp-Chat oder Gruppenchat exportieren. Open\n          WhatsApp auf dem Gerät, mit dem Du gerade eingeloggt sind > Tippe auf den\n Chat > Gehe zu den Chats-Einstellungen > Scrolle nach unten und tippe auf Chat exportieren >\n          Exportiere mit oder ohne Medien.",
+  howToGroup: "So exportierst Du deinen WhatsApp-Gruppenchat",
+  howToGroupLong:
+    'Das Exportieren deines WhatsApp-Gruppenchats funktioniert wie ein normaler Chat. Öffne up\n          WhatsApp mit dem Gerä. Gehe auf den Chat\n und tippe auf "Mehr" und dann auf "Chat exportieren". Du können nun wählen, ob Du\n" + " den Chat mit oder ohne Medien exportieren mötest.',
+  howToArchiveiOS: "So archivierst alle WhatsApp-Chats auf iOS",
+  howToArchiveiOSLong:
+    'Auf iOS kannst du Deine WhatsApp-Chats archivieren, indem Du WhatsApp öffnest und in der Navigationsleiste auf "Einstellungen" tippen. Tippe auf Chats und dann auf Archivieren\n          Alle Chats.',
+  howToArchiveAndroid: "So archivierst alle WhatsApp-Chats auf Android",
+  howToArchiveAndroidLong:
+    'Öffne unter Android WhatsApp und tippe dann auf das Drei-Punkte-Symbol in der oberen\n in der rechten Ecke. Tippe auf "Einstellungen" und dann auf "Chats". In der neuen Ansicht tippe auf\n "Chatverlauf" und "Alle Chats archivieren".',
+  howToBackupiOS: "So sichernst WhatsApp-Chats auf iOS einschließlich iOS 14",
+  howToBackupiOSLong:
+    'Indem Du deinen WhatsApp-Chat auf deinem iPhone sicherst, kannst du deinen Account einfach auf ein neues Gerät übertragen. Öffnen WhatsApp, tippe auf "Einstellungen" in\n in der rechten unteren Ecke. Tippe dann auf "Chats" und "Chat-Backup" neben\n drücke auf "Jetzt sichern"',
+  howToBackupAndroid: "How to Backup WhatsApp chat on Android",
+  howToBackupAndroidLong:
+    'Um den WhatsApp-Chat auf deinem Android-Gerät zu sichern, tippe auf die drei Punkte\n oben rechts auf deinem Bildschirm. Tippe auf "Einstellungen" und dann auf "Chats".\n Tippe anschließend auf "Chat-Backup" und auf dem nächsten Bildschirm auf die Schaltfläche "Backup"',
+  howToTransferSignal: "Wie übertrage ich WhatsApp-Gruppenchats auf Signal\n",
+  howToTransferSignalLong:
+    "Erstelle eine Gruppe in Signal mit deinen WhatsApp-Kontakten, klicke nun auf die\n Gruppe oder auf die drei Punkte oben rechts. In der Ansicht Einstellungen tippen\n auf Gruppenlink und kopiere den Link. Zum Schluss gehe zu WhatsApp und fügen den Link\n in das Chatfeld der Gruppe ein, die migrieren möchten.",
+  howToTransferTelegram: "Wie man WhatsApp zu Telegram überträgt",
+  howToTransferTelegramLong:
+    "Öffne den Chat, den Du übertragen möchten, in WhatsApp und tippe auf die drei Punkte oben rechts in der Ecke. Wähle Du Chat exportieren und im Menü Teilen wähle Du Telegram. Du kannst wählen, ob Medien (Bilder/Videos) exportieren werden. Du kannst diesen Schritt für alle Chats wiederholen, die Du übertragen willst.",
+  howToTransferToIphone: "Wie man WhatsApp von Android auf Iphone überträgt",
+  howToTransferToIphoneLong:
+    "Es gibt derzeit keine einfache Möglichkeit, deine Chats zwischen den Betriebssystemen zu übertragen, am einfachsten ist es, deine Chats, die Du behalten willst, als PDF zu archivieren und neu zu starten.",
+  fileWrong:
+    "<strong>Falsches Dateiformat!</strong> <br />          Bitte lade die <strong>.txt</strong> oder <strong>.zip</strong> Datei hoch\n, die Du beim Exportieren deines Chats erhältst!",
+  fileDrop: "Datei jetzt ablegen!",
+  fileDone: "<strong>Fertig!</strong> Schaue dir deine Analyse unten an.",
+  fileSuccess: "<strong>Ziehe</strong> oder <strong>wähle</strong>",
+  fileSelect: '<strong style="text-decoration: underline">Wähle</strong>',
+  fileAnother: "eine andere Datei, um sie zu analysieren.",
+  fileZip: "deine WhatsApp-.zip- oder .txt-Datei in dieses Feld.",
+  fileProcessing: "<strong>Verarbeitung</strong> deiner Datei...",
+  love: "Gemacht mit ❤️ von vier Freunden.",
+  openSource:
+    "Dieses Projekt ist <b>open-source</b> und der gesamte Code ist <b>öffentlich</b> auf <b>GitHub</b>",
+  pageNameSignal: "Wie man von WhatsApp zu Signal wechselt",
+  pageNameExport: "So exportierst Du deinen WhatsApp-Chat",
+  pageNameCourt: "WhatsApp-Chats als Beweismittel",
+  pageNameRelationship: "Beziehung mit Chats nachweisen",
+  addToHomescreen: "Zum Homescreen hinzufügen",
+  people: "Leute",
+  changeView: "Blickwinkel ändern",
+  groupChat:
+    "Wähle die Anzahl der Teilnehmer aus, die einzeln angezeigt werden sollen. Alle anderen werden in einer Gruppe zusammengefasst.",
+  groupInfo:
+    'Wenn Du "2" wählst, werden nur die beiden Personen mit den meisten Nachrichten angezeigt einzeln. Die anderen werden als "Andere" gruppiert.',
+  infoSec:
+    '<b>Keine</b> Chat-<b>Daten</b> werden an einen Server gesendet. Alles wird <b>lokal</b> in Ihrem Browser ausgeführt, um die Privatsphäre zu gewährleisten. <a href="#faq-privacy" class="black--text">Weitere Informationen zum Datenschutz.</a>',
+  infoPriv:
+    'Dieses Projekt ist <b>open-source</b> und der gesamte Code ist <b>öffentlich</b> auf\n      <b>github</b>. <a\n class="black--text"\n target="_blank"\n href="https://github.com/SpiritFour/whatsanalyze"\n      >\n        Überprüfen es selbst.\n      </a>',
+  examplePDF: "Beispiel-PDF aus einem Chat-Export:",
+  exampleDataLabel: "Beispieldaten",
+  haveALook:
+    "Schaue dir diese Grafik unserer Konversation an, die von whatsanalyze.com generiert wurde.",
+  testimonialHeadline:
+    "Analysiere deine Chats und\n      <strong> erhalte Dateneinblicke aus erster Hand</strong>",
+  jennifer:
+    "Die Visualisierung der Chats meiner Freunde hat viel über unsere Beziehung enthüllt. Ich dachte immer, dass ich diejenige bin, die mehr Nachrichten verschickt. Wirklich schön, all diese lustigen Fakten über unsere Geschichte zu sehen. Mache weiter so und füge mehr schöne Visualisierungen hinzu.",
+  lara: "Erstaunlich, eine ganze WhatsApp-Historie auf einen Blick zu sehen. Ich habe Chats, die mehrere Jahre zurückreichen, zu sehen, wie sich die Beziehung im Chat widerspiegelt, ist erstaunlich. Ich liebe es, dass meine Dateien nicht hochgeladen werden und dass es direkt in meinem Browser läuft.",
+  says: "sagt",
+  about: "Über die Macher",
+  impressumLanguageNote:
+    "Impressum und Datenschutzerklärung sind die rechtlich verbindlichen deutschen Originale. Die Nutzungsbedingungen sind auf Englisch.",
+  aboutPoints:
+    "Wir sind eine Gruppe von <b>Universitätsfreunden</b>. Da wir vor kurzem alle WhatsApp verlassen haben, wollten wir analysieren, wie sich unsere Chats über die Jahre entwickelt haben. <br /> <br />Da <b>Informatikstudenten</b> paranoid sind und denken, dass sie alles besser können, wollten wir natürlich selbst eine Lösung bauen, bei der <b>keine persönlichen Daten</b> geteilt oder öffentlich gemacht werden.",
+  exampleGraphSubtitle1:
+    "John und Jane schreiben wohl am meisten um 4 Uhr Nachmittags...",
+  exampleGraphSubtitle2: "...und John schreibt insgesamt etwas mehr als Jane.",
+  pdfCustomizeTitle: "Lieber ein anderer Look?",
+  pdfCustomizeLink: "PDF anpassen: Stile, Schriften, Titelseite und mehr →",
+  pdfMadeLocally: "Auf diesem Gerät erstellt: dein Chat wird nie hochgeladen.",
+  pdfStatusCharts: "Deine Diagramme werden gezeichnet …",
+  voicePage: {
+    title: "Sprachnachrichten aus Chats transkribieren",
+    description:
+      "Transkribiere Sprachnachrichten aus WhatsApp, Signal, Telegram, Facebook Messenger und Instagram mit Pro. Lies die Transkripte in der Chatvorschau und speichere sie im PDF.",
+    pdfLink: "Sprachnachrichten transkribieren",
+    cta: "Chat-PDF-Tool öffnen",
+    stepsTitle: "So transkribierst du Sprachnachrichten",
+    privacyTitle: "Transkription auf deinem Gerät",
+    privacy:
+      "Dein Browser verarbeitet die Audiodateien lokal. Wähle die gesprochene Sprache oder lass sie automatisch erkennen.",
+    courtNote:
+      "Das Beweis-PDF führt die Originalanhänge auf. Für Transkripte im Gespräch verwende das normale Chat-PDF.",
+    steps: {
+      export: {
+        title: "Mit Audiodateien exportieren",
+        text: "Lade die Export-ZIP mit ihren Audiodateien hoch. Wenn der Export mehrere Unterhaltungen enthält, wähle den gewünschten Chat.",
+      },
+      transcribe: {
+        title: "Mit Pro transkribieren",
+        text: "Öffne den Bereich für Sprachnachrichten und starte die Transkription. Lass den Tab dabei geöffnet.",
+      },
+      review: {
+        title: "Lesen und speichern",
+        text: "Prüfe den Text unter den Sprachnachrichten in der Vorschau und lade das Chat-PDF mit den Transkripten herunter.",
+      },
+    },
+  },
+  voiceTranscript: {
+    needsMedia:
+      "Ihr Audio ist nicht geladen: Dieser Chat wurde ohne Medien wiederhergestellt. Lege den Export (.zip mit Medien) erneut ab, um sie zu transkribieren.",
+    title: "Sprachnachrichten als Text",
+    count: "Dieser Chat hat {count} Sprachnachrichten.",
+    description:
+      "Schreibe im PDF unter jede, was gesagt wurde. Transkribiert auf diesem Gerät, auf Deutsch, Englisch, Spanisch und vielen weiteren Sprachen: nichts wird hochgeladen.",
+    downloadNote:
+      "Bei der ersten Transkription wird ein Sprachmodell von etwa {size} MB geladen. Dein Browser kann es wiederverwenden.",
+    language: "Sprache",
+    auto: "Automatisch erkennen",
+    model: "Modell",
+    modelBase: "Standard ({size} MB)",
+    modelSmall: "Genauer ({size} MB)",
+    suggestAccurate:
+      "Für Französisch macht „Genauer“ etwa halb so viele Fehler. Der Download ist größer und es dauert länger.",
+    start: "{count} Sprachnachrichten transkribieren",
+    unlock: "Mit Pro freischalten",
+    stop: "Stopp",
+    downloading: "Sprachmodell wird geladen … {percent} %",
+    starting: "Sprachmodell wird gestartet …",
+    progress: "Sprachnachricht {done} von {total} wird transkribiert",
+    estimating: "Restzeit wird berechnet …",
+    timeLeft: "noch etwa {time}",
+    keepOpen:
+      "Läuft auf diesem Gerät. Lass diesen Tab offen; Fertiges bleibt erhalten, wenn du stoppst.",
+    done: "{count} von {total} Sprachnachrichten transkribiert: Sie sind in deinem PDF.",
+    failed:
+      "{count} Sprachnachrichten ergaben kein Transkript. Du kannst es erneut versuchen oder sie als Audio im Chat behalten.",
+    error:
+      "Die Transkription wurde unerwartet beendet. Versuche es erneut oder lade das PDF ohne sie.",
+    promptTitle: "Sprachnachrichten als Text aufnehmen?",
+    promptBody:
+      "{count} Sprachnachrichten haben noch keine Abschrift. Sie können auf diesem Gerät transkribiert werden, und unter jeder steht dann, was gesagt wurde.",
+    promptYes: "Transkribieren, dann herunterladen",
+    promptNo: "Ohne herunterladen",
+    counting: "Sprachnachrichten werden gemessen …",
+    estimate:
+      "{audio} Audio: meist etwa {time} am Computer, auf dem Handy länger. Du siehst, wie weit es ist.",
+    seconds: "{count} Sek.",
+    minutes: "{count} Min.",
+  },
+  pdfStatusPreparing: "Nachrichten und Fotos werden vorbereitet …",
+  pdfStatusPages: "Seiten werden gesetzt … {percent} %",
+  purchaseConfirming: "Zahlung erhalten – dein Kauf wird bestätigt …",
+  purchaseBuilding: "Danke! Dein PDF wird erstellt …",
+  purchaseNeedsMedia: "Bezahlt. Noch ein Schritt für deine Sprachnachrichten",
+  purchaseNeedsMediaHint:
+    "Dieser Chat kam ohne sein Audio zurück. Lege den Export (.zip mit Medien) erneut ab: Die Sprachnachrichten werden transkribiert und dein PDF gleich danach erstellt.",
+  purchaseReady: "Dein PDF ist fertig",
+  purchaseReadyHint:
+    "Es wurde auf deinem Gerät gespeichert. Mit „Jetzt herunterladen“ kannst du es erneut laden.",
+  purchaseFailed:
+    "Deine Zahlung ist eingegangen, aber das PDF konnte nicht erstellt werden",
+  purchaseFailedHint:
+    "Tippe auf „Jetzt herunterladen“, um es erneut zu versuchen.",
+  pdfPrintReadyHint:
+    "Dein PDF ist fertig: tippe noch einmal, um es zu drucken oder zu teilen.",
+  pdfSaveOpen: "PDF speichern",
+  pdfSaveReadyHint:
+    "Dein PDF ist fertig: tippe noch einmal, dann auf „In Dateien sichern“.",
+  purchaseReadyTapHint:
+    "Tippe auf „PDF speichern“, dann auf „In Dateien sichern“.",
+  pdfAssembling:
+    "Die Seiten werden zusammengesetzt … bei einem langen Chat kann das ein paar Sekunden dauern.",
+  waitingForPDF:
+    "Die Generierung des PDFs kann etwas dauern, manchmal bis zu 10 Minuten, abhängig von Ihrem Gerät. Bitte habe Geduld.",
+  chatTimeline: "Chat-Zeitstrahl",
+  messagesPerDay: "Nachrichten pro Tag",
+  messagesPer: "Nachrichten pro",
+  person: "Person",
+  hour: "Stunde",
+  timeOfDay: "Tageszeit",
+  month: "Monat",
+  weekday: "Wochentag",
+  wordCloud: "Wortwolke",
+  downloadAllGraphs: "Alle Graphen auf einmal herunterladen!",
+  shareWithFriends: "Teilen es mit Deinen Freunden. Kostenlos nur für Dich ❤️️",
+  downloadResults: "Ergebnisse herunterladen",
+  shareLinkCtaTitle: "Teile Deine Auswertung per Link",
+  shareLinkCtaSubtitle:
+    "Geteilt werden nur die Grafiken auf dieser Seite. Deine Nachrichten werden nicht hochgeladen und lassen sich aus dem Link nicht lesen.",
+  shareLinkTitle: "Meine WhatsApp-Chat-Auswertung",
+  shareLinkCreateAndShare: "Link erstellen und teilen",
+  shareLinkCreateAndCopy: "Link erstellen und kopieren",
+  shareLinkCopied: "Link in die Zwischenablage kopiert",
+  shareLinkShared: "Link geteilt",
+  shareLinkError:
+    "Der Link konnte nicht erstellt werden. Bitte versuche es erneut.",
+  shareLinkTooLarge:
+    "Diese Auswertung ist zu groß für einen Link. Du kannst die Grafiken weiterhin als Bilder teilen.",
+  shareLinkInviteText:
+    "Schau mal, wie unser Chat aussieht! Analysiere Deinen auch – er verlässt Dein Handy nie.",
+  sharedHighlightsLoading: "Geteilte Auswertung wird geöffnet…",
+  sharedHighlightsMissing: "Diese Auswertung ist nicht verfügbar",
+  sharedHighlightsErrorText:
+    "Der Link ist vielleicht unvollständig oder die Auswertung wurde entfernt.",
+  sharedHighlightsCtaTitle: "Neugierig auf Deinen eigenen Chat?",
+  sharedHighlightsCtaText:
+    "Analysiere ihn direkt im Browser. Deine Nachrichten werden nie hochgeladen.",
+  sharedHighlightsCtaButton: "Meinen Chat analysieren",
+  socialCardOverviewKicker: "Unser Chat",
+  socialCardOverviewTitle: "Die ganze Geschichte in Zahlen",
+  socialCardMessages: "Nachrichten",
+  socialCardDays: "Tage",
+  socialCardPeople: "Personen",
+  socialCardPerDay: "Pro Tag",
+  socialCardDuelKicker: "Das Duell",
+  socialCardDuelTitle: "Wer schreibt mehr?",
+  socialCardVoiceNotes: "Sprachnachrichten",
+  socialCardClockKicker: "Rund um die Uhr",
+  socialCardClockTitle: "Nachteule gegen Frühaufsteher",
+  socialCardNightOwl: "Nachteule",
+  socialCardEarlyBird: "Frühaufsteher",
+  socialCardEmojiKicker: "Emoji-Podium",
+  socialCardEmojiTitle: "Meistgenutzte Emojis",
+  socialCardWordsKicker: "Typische Wörter",
+  socialCardWordsTitle: "Wörter, die nur sie nutzen",
+  lookingFor: "Suche nach",
+  pdfDownload: "PDF-Download",
+  loadingMedia:
+    "Wir laden deine <span>Bilder</span>, <span>Videos</span> und <span>Dokumente</span>",
+  downloadFreePreviewPDF: "Kostenlose <b>PDF-Vorschau</b> herunterladen",
+  downloadFullChatPDF: "<b>Vollständiges</b> Chat-PDF herunterladen",
+  popupTitle: "Vollständiges PDF freischalten",
+  popupSubtitle: "Mit dem Abo für jeden Chat, oder einmal für diesen.",
+  popupInfo:
+    "Sichere Zahlung über Stripe. Das PDF wird heruntergeladen, sobald die Zahlung bestätigt ist.",
+  downloadNow: "Jetzt herunterladen",
+  bestValue: "Empfohlen",
+  popupFirstMonth: "im ersten Monat",
+  popupSubscriptionPerk:
+    "Die vollständige KI-Auswertung und der KI-Coach für jeden Chat, dazu vollständige PDFs von allen.",
+  popupSubscriptionTerms: "Danach {price}/Monat. Jederzeit kündbar.",
+  popupSubscriptionMore: "Alles ansehen, was Pro enthält",
+  popupOneTimePerk: "Nur dieser Chat. Kein Konto, kein Abo.",
+  closeButton: "Schließen",
+  pricingTitle: "Wählen Sie Ihren Plan",
+  pricingSubtitle: "Wählen Sie einen Plan, der Ihren Bedürfnissen entspricht.",
+  freeTierTitle: "Kostenlose Stufe",
+  freeTierDescription: "Begrenzte Ergebnisse und einmaliger Vorschau-Download.",
+  chooseFreeTier: "Kostenlos auswählen",
+  oneTimeTitle: "Einmalige Zahlung",
+  oneTimeDescription:
+    "Laden Sie einen vollständigen PDF-Bericht Ihres Chats herunter. Für nur {price}.",
+  chooseOneTime: "Jetzt kaufen",
+  subscriptionTitle: "Monatliches Abonnement",
+  subscriptionDescription:
+    "Die vollständige KI-Auswertung und der KI-Coach für jeden Chat, dazu unbegrenzt vollständige PDFs. Der erste Monat kostet {price}, danach {monthlyPrice} pro Monat.",
+  subscriptionPriceFirstMonth: "{price} im ersten Monat",
+  subscriptionPriceAfter: "{price}/Monat",
+  chooseSubscription: "Jetzt abonnieren",
+  then: "dann",
+  toolsHub: {
+    supportTitle: "Das klingt ernst. Damit musst du nicht allein sein.",
+    supportText:
+      "Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112). Kostenlose, vertrauliche Hilfe bekommst du z. B. bei der Telefonseelsorge (0800 111 0 111) oder über findahelpline.com für dein Land.",
+    headerTools: "Tools",
+    seoTitle: "WhatsApp Tools & Dienstprogramme – WhatsAnalyze",
+    seoDescription:
+      "Entdecke einzelne, schnelle und 100 % private WhatsApp-Chat-Tools. Von Inaktivitäts-Tracking und Nachrichtenzählung bis zu Antwortzeiten – komplett im Browser berechnet.",
+    ogTitle: "WhatsApp Tools & Dienstprogramme – WhatsAnalyze",
+    ogDescription:
+      "Fokussierte WhatsApp-Tools. Prüfe, wer zuletzt geschrieben hat, zähle Nachrichten und analysiere Funkstille ohne Datenupload.",
+    heroEyebrow: "WhatsApp Tools & Dienstprogramme",
+    heroTitle: "Fokussierte Tools für deine WhatsApp-Chats",
+    heroSubtitle:
+      "Schnelle, spezialisierte Tools direkt im Browser. Beantworte konkrete Fragen zu deinen Chats – ohne Server-Upload und mit vollständiger Privatsphäre.",
+    heroCta: "Inaktivitäts-Tracker öffnen",
+    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    heroCardBadge: "Live-Tool",
+    heroCardTitle: "Wer hat zuletzt geschrieben?",
+    heroCardDesc:
+      "Berechne die verstrichene Stille, Antwortzeiten und finde die längsten Gesprächspausen in deinem Chat.",
+    heroCardBtn: "Inaktivitäts-Tracker testen →",
+    sectionToolsEyebrow: "Verfügbare & kommende Tools",
+    sectionToolsTitle: "Und weitere Tools",
+    sectionToolsText:
+      "Jedes Tool läuft direkt in deinem Browser. Keine Registrierung, keine Datenübertragung an Server.",
+    toolInactivityTitle: "Inaktivität & Letzte Nachricht",
+    toolInactivityText:
+      "Finde heraus, wer zuletzt geschrieben hat, berechne Antwortzeiten und erkenne historische Funkstille-Phasen.",
+    toolAiTitle: "KI-Chat-Analyse",
+    toolAiText:
+      "Lass die KI deinen Chat beschreiben: die Rolle jeder Person, wie ihr miteinander umgeht, eure Themen und besten Momente. Auf deinem Gerät oder in der Cloud.",
+    toolPdfTitle: "WhatsApp-Chat als PDF",
+    toolPdfText:
+      "Dein Chat, wie er auf dem Handy aussieht: iPhone oder Android, hell oder dunkel, oder tintensparend für Papier. Vorschau ansehen, drucken oder als PDF laden.",
+    toolCourtTitle: "Gerichtsfester Beweis-PDF",
+    toolCourtText:
+      "Formatiere WhatsApp-Chats in gerichtsfeste, manipulationssichere PDF-Protokolle mit exakten Zeitstempeln.",
+    toolRelationshipTitle: "Beziehungsnachweis für Visa",
+    toolRelationshipText:
+      "Erstelle chronologische Verläufe, Häufigkeitsdiagramme und lückenlose Kommunikationsnachweise für Behörden.",
+    toolCounterTitle: "Nachrichten- & Zeilenzähler",
+    toolCounterText:
+      "Zähle Zeilen, Nachrichtenvolumen pro Person und Gesprächsanteile in Einzel- und Gruppen-Chats.",
+    toolVocabularyTitle: "Wort- & Wortschatzzähler",
+    toolVocabularyText:
+      "Entdecke Gesamtwortzahlen, durchschnittliche Satzlängen und Wortschatzvielfalt in deinen Chats.",
+    toolHeatmapTitle: "Aktivitätszeiten & Heatmap",
+    toolHeatmapText:
+      "Analysiere, wann die Aktivität im 24-Stunden-Verlauf am höchsten ist. Vergleiche Tag- und Nachtmuster.",
+    openTool: "Tool öffnen",
+    comingSoon: "In Kürze verfügbar",
+    sectionPillarsEyebrow: "Privatsphäre an erster Stelle",
+    sectionPillarsTitle: "Warum rein lokale Chat-Tools wichtig sind",
+    sectionPillarsText:
+      "Deine privaten Chats sind vertraulich. Deshalb übertragen wir niemals Daten über externe Netzwerke.",
+    pillar1Title: "100 % im Browser geschützt",
+    pillar1Text:
+      "Keine Chattexte, Zeitstempel oder Mediendateien werden jemals an einen Server übertragen. Alles wird lokal verarbeitet.",
+    pillar2Title: "Sofortige Ergebnisse ohne Setup",
+    pillar2Text:
+      "Keine Registrierung, keine App-Installation. Datei ablegen und Auswertung in Millisekunden sehen.",
+    pillar3Title: "Open Source & nachprüfbar",
+    pillar3Text:
+      "Transparenter, quelloffener Code auf GitHub. Deine privaten Unterhaltungen bleiben vollkommen unter deiner Kontrolle.",
+    sectionStepsEyebrow: "So funktioniert's",
+    sectionStepsTitle: "Vom Chat-Export zur Erkenntnis in Sekunden",
+    step1Title: "WhatsApp-Chat exportieren",
+    step1Text:
+      "Exportiere einen beliebigen Einzel- oder Gruppenchat ohne Medien in WhatsApp auf deinem iPhone oder Android-Smartphone.",
+    step2Title: "Micro-Tool auswählen",
+    step2Text:
+      "Wähle die passende Frage aus – Inaktivität, Nachrichtenanzahl oder Antwortgeschwindigkeit.",
+    step3Title: "Sofort private Antworten erhalten",
+    step3Text:
+      "Sieh dir deine Metriken sofort an oder wechsle nahtlos zum vollständigen WhatsApp-Analyzer.",
+    guideLink: "Ausführliche WhatsApp-Export-Anleitung",
+    ctaTitle: "Lieber das Gesamtbild in einem Dashboard?",
+    ctaButton: "Vollständige WhatsApp-Analyse starten",
+    ctaNote:
+      "Erlebe alle Diagramme, Wortwolken, Wrapped-Storys und exportiere hochwertige PDF-Bücher.",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+    analyticsGroupTitle: "Gesprächs- & Chat-Analysen",
+    analyticsGroupDesc:
+      "Fokussierte Tools im Browser für Gesprächsdynamik, Nachrichtenanzahl, Wortschatz und Aktivitätszeiten.",
+    courtGroupTitle: "PDF-Exporte & rechtliche Nachweise",
+    courtGroupDesc:
+      "Gerichtsfeste PDF-Protokolle und verifizierte Kommunikationszeitachsen für Justiz und Behörden.",
+    situationsGroupTitle: "Verstehen, was los ist",
+    toolSameFightText:
+      "Sieh, was in euren Streits immer wiederkommt, und hol dir Ideen, anders zu reden.",
+    toolTextingFirstText:
+      "Wer eure Gespräche beginnt und wie schnell ihr jeweils antwortet.",
+    toolLosingInterestText:
+      "Antwortzeiten, die längsten Funkstillen und wo ihr gerade steht, in Ruhe aufbereitet.",
+    toolWhatToReplyText:
+      "Mach aus deinem Entwurf eine ruhigere, klarere Antwort, die trotzdem nach dir klingt.",
+  },
+  homeLanding: {
+    // The hero title; {messenger} is heroMessenger, a line of its own
+    // that names each supported app in turn
+    // (components/landing/MessengerWord.vue).
+    heroTitle: "Analysiere deinen {messenger} in Sekunden",
+    heroMessenger: "{messenger}-Chat",
+    worksWith: "Funktioniert mit",
+    howToExport: "So exportierst du einen {messenger}-Chat",
+    wrappedButton: "Zeig mir meine Story",
+    wrappedNav: "Wrapped — Chat als Story",
+    heroEyebrow: "WhatsApp Chat-Analyse",
+    heroSubtitle:
+      "Wer schreibt am meisten? Wann, wann und wie oft? Speichere das Ergebnis oder sogar den ganzen Chat als PDF.",
+    resultsEyebrow: "Dein Chat",
+    resultsTitle: "Deine Analyse",
+    sampleResultsTitle: "Analyse des Beispiel-Chats",
+    sampleOwnChat: "Mit deinem Chat ausprobieren",
+    previewEyebrow: "Das bekommst du",
+    previewTitle: "Analysiere deine Chats",
+    previewText:
+      "Nachrichten pro Stunde, Redeanteile, Wortwolken und Fun Facts und vieles mehr.",
+    wrappedEyebrow: "Neu in diesem Jahr",
+    pdfEyebrow: "PDF-Export",
+    pdfText:
+      "Mach aus dem ganzen Gespräch ein sauberes, druckbares Dokument – die Statistiken vorne und jede Nachricht dahinter.",
+    pressTitle: "Empfohlen von der Presse und unseren Leserinnen und Lesern",
+    faqEyebrow: "Gut zu wissen",
+    aboutEyebrow: "Wer wir sind",
+    ctaTitle: "Bereit für deinen eigenen Chat?",
+  },
+  metaJsonRequired:
+    "Wähle für deinen Export aus Facebook, Messenger oder Instagram das JSON-Format und öffne die JSON- oder ZIP-Datei.",
+  telegramJsonRequired:
+    "Wähle in Telegram Desktop maschinenlesbares JSON und lade result.json oder den gezippten Exportordner hoch.",
+  toolDropzone: {
+    localEngine: "LOKAL IM BROWSER",
+    zeroCloud: "KEINE CLOUD-ÜBERTRAGUNG",
+    private: "100 % PRIVAT",
+    aiCloud: "CLOUD-KI: NUR ANONYMISIERT",
+    aiTraining: "NICHT FÜRS TRAINING GENUTZT",
+    dropTitle: "Ziehe deinen WhatsApp-Chat-Export hierher",
+    dropSubtitle:
+      "Exporte aus WhatsApp, Signal, Telegram, Facebook Messenger, Instagram, LINE und KakaoTalk",
+    selectFile: "Chat-Datei auswählen",
+    trySample: "Mit Beispiel-Chat testen",
+    sampleFailed:
+      "Der Beispiel-Chat konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+    analyzingTitle: "Analysiere Gesprächspausen...",
+    analyzingSubtitle:
+      "Berechne Zeitstempel, Antwortzeiten und Aktivitätsmuster",
+    switchFile: "Datei wechseln",
+    messagesAnalyzedIn: "{count} Nachrichten • analysiert in {time} ms",
+    messagesRestored: "{count} Nachrichten • kein neuer Upload nötig",
+    dismiss: "Schließen",
+  },
+  chatChooser: {
+    title: "Welcher Chat?",
+    intro:
+      "Dieser Export enthält mehrere Chats. Wähle den, den du öffnen willst – er bleibt auf diesem Gerät.",
+    messages: "{count} Nachrichten",
+  },
+  library: {
+    saved: "Auf diesem Gerät gespeichert",
+    dontKeep: "Nicht behalten",
+    notKept: "Nicht auf diesem Gerät gespeichert",
+    keep: "Behalten",
+    notKeptUnavailable:
+      "Dieser Browser erlaubt es hier nicht, zum Beispiel in einem privaten Fenster. Der Chat bleibt offen, bis du diesen Tab schließt.",
+    notKeptFull:
+      "Der Speicher dieses Geräts ist voll. Der Chat bleibt offen, bis du diesen Tab schließt.",
+    panelOpen: "Was auf diesem Gerät gespeichert ist",
+    yourChats: "Deine Chats",
+    open: "Öffnen",
+    continueIn: "Weiter in {tool}",
+    forget: "Vergessen",
+    forgetConfirm: "„{name}“ auf diesem Gerät vergessen?",
+    cancel: "Abbrechen",
+    showAll: "Alle anzeigen ({count})",
+    peopleMore: "{names} und {count} weitere",
+    openedAgo: "geöffnet {time}",
+    useSaved: "Gespeicherten Chat verwenden",
+    useAnother: "Anderen gespeicherten Chat verwenden",
+    runOnChat: "Für deinen Chat mit {name} ausprobieren",
+    runOnGroup: "Für {name} ausprobieren",
+    offerNote: "Auf diesem Gerät gespeichert · kein neuer Upload",
+    headerButton: "Deine Chats auf diesem Gerät",
+    panelTitle: "Auf diesem Gerät gespeichert",
+    panelIntro:
+      "Deine Chats bleiben in diesem Browser, damit du ohne neuen Upload zu ihnen zurückkommen kannst. Sie verlassen dieses Gerät nie und werden nie auf unseren Servern gespeichert.",
+    panelShared:
+      "Jeder, der diesen Browser benutzt, kann sie öffnen. Auf einem geteilten Gerät vergiss sie, wenn du fertig bist.",
+    forgetThis: "Diesen Chat vergessen",
+    storageTitle: "Speicher",
+    storageChats: "Deine gespeicherten Chats belegen {size}.",
+    storageSite:
+      "Alles, was diese Website hier speichert: {used} von {quota} verfügbar.",
+    persisted: "Dieser Browser bewahrt sie zuverlässig auf.",
+    notPersisted:
+      "Dieser Browser kann sie löschen, wenn der Speicher knapp wird oder nach Wochen ohne Besuch.",
+    persistButton: "Browser bitten, sie zu behalten",
+    persistDenied:
+      "Der Browser hat sich dagegen entschieden. Eine Sicherungsdatei ist die Kopie, die immer sicher ist.",
+    iosHint:
+      "Auf iPhone und iPad löscht Safari die Daten einer Website nach einigen Wochen ohne Besuch. Damit deine Chats bleiben, füge WhatsAnalyze zum Home-Bildschirm hinzu: Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
+    backupTitle: "Sicherung",
+    backupText:
+      "Lade alle gespeicherten Chats als eine Datei herunter. Zum Wiederherstellen zieh die Datei auf dieses Fenster oder auf ein Upload-Feld.",
+    backupDownload: "Sicherung herunterladen",
+    backupRestore: "Sicherung wiederherstellen",
+    backupDownloaded: "Chats in der Sicherung: {count}",
+    backupRestored: "Aus der Sicherung wiederhergestellte Chats: {count}",
+    backupInvalid: "Diese Datei ist keine WhatsAnalyze-Sicherung.",
+    forgetTitle: "Vergessen",
+    autoForget: "Chats vergessen, die 90 Tage nicht geöffnet wurden",
+    autoForgetText:
+      "Wird bei jedem Besuch geprüft. Ein Browser kann nichts löschen, während die Website geschlossen ist.",
+    forgetAll: "Alles vergessen",
+    forgetAllConfirm:
+      "Alle gespeicherten Chats, Auswertungen und Gespräche auf diesem Gerät vergessen? Das lässt sich nicht rückgängig machen.",
+    readingsTitle: "Frühere Auswertungen",
+    readingGeneral: "Allgemeine Auswertung",
+    ranLocal: "Auf diesem Gerät",
+    ranCloud: "Cloud",
+    ranPreview: "Cloud-Vorschau",
+  },
+  askAiCard: {
+    title: "Frag die KI zu diesem Chat",
+    text: "Mehr als Zahlen: Lass die KI diesen Chat lesen und deine Frage beantworten. Er wird vorher auf deinem Gerät anonymisiert, ohne neuen Upload.",
+  },
+  // The lens card on the analyzer results (components/charts/ResultsLenses.vue)
+  resultsLenses: {
+    title: "Genauer hinsehen",
+    text: "Beantwortet aus den Sendezeiten der Nachrichten, gezählt auf deinem Gerät.",
+  },
+  toolsAi: {
+    // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
+    sendTitle: "Schick diese Auswertung an {name}",
+    sendTitleAnyone: "Schick diese Auswertung an die andere Person",
+    sendText:
+      "Sie handelt davon, wie ihr beide miteinander redet, nicht von einer Seite – deshalb kannst du sie teilen. Die andere Person sieht genau diese Auswertung und kann danach ihre eigene bekommen.",
+    sendWho: "Wer davon bist du?",
+    sendButton: "An {name} schicken",
+    sendButtonAnyone: "Auswertung schicken",
+    sendPreparing: "Privater Link wird erstellt…",
+    sendPreviewMessage: "Deine WhatsApp-Nachricht an {name}",
+    sendPreviewPage: "Was {name} beim Öffnen des Links sieht",
+    sendWhatsApp: "In WhatsApp senden",
+    sendBack: "Zurück",
+    sendDone:
+      "WhatsApp öffnet sich: Wähl dort deinen Chat mit {name} und schick sie ab.",
+    sendFineprint:
+      "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",
+    sendMessageBetter:
+      "Ich habe eine KI gefragt, wie wir besser kommunizieren könnten, anhand unseres WhatsApp-Chats. Das hat sie gesagt: {link}",
+    sendMessageNone:
+      "Ich habe eine KI unseren WhatsApp-Chat lesen lassen. Das hat sie darin gesehen: {link}",
+    sentEyebrow: "Mit dir geteilt",
+    sentTitle: "{name} hat eine Auswertung eures Chats geteilt",
+    sentTextBetter:
+      "{name} hat eine KI gefragt, wie ihr beide besser kommunizieren könntet, anhand eures WhatsApp-Chats. Das ist die Auswertung, die {name} bekommen hat, unverändert.",
+    sentTextNone:
+      "{name} hat eine KI euren WhatsApp-Chat lesen lassen. Das ist die Auswertung, die {name} bekommen hat, unverändert.",
+    sentNote:
+      "Das hat eine KI im Chat gelesen – nichts davon hat {name} geschrieben.",
+    sentCtaTitle: "Hol dir deine eigene Auswertung dieses Chats",
+    sentCtaText:
+      "Du hast denselben Chat auf deinem Handy. Exportiere ihn aus WhatsApp und sieh, was die KI darin liest. Deine erste Auswertung ist eine kostenlose Vorschau, und der Chat wird auf deinem Gerät anonymisiert, bevor eine KI ihn sieht.",
+    sentCtaUpload: "Mit meinem eigenen Chat ausprobieren",
+    sentCtaSample: "Erst den Beispiel-Chat ansehen",
+    cloudAllowance: "Heute noch {remaining} von {limit} Cloud-Analysen",
+    cloudAllowanceOut:
+      "Die heutigen Cloud-Analysen sind aufgebraucht – morgen gibt's neue.",
+    faq6Q: "Sollte ich vor der Cloud-KI etwas aus dem Chat entfernen?",
+    faq6A:
+      "Namen, Telefonnummern, E-Mails, Links und Kontonummern (IBANs) werden vor dem Senden automatisch ersetzt. Passwörter, PINs und andere Geheimnisse, die im Chat stehen, lassen sich aber nicht zuverlässig erkennen. Wenn dein Chat so etwas enthält, nutze die KI auf dem Gerät – oder öffne vorher „Genau ansehen, was die Cloud-KI bekommen würde“ und prüfe es.",
+    askTitle: "Persönlicher machen (optional)",
+    askMeLabel: "Wer davon bist du?",
+    askLabel: "Was willst du wissen?",
+    ask_into: "Steht die andere Person auf mich?",
+    ask_arguments: "Wer hat die überzeugenderen Argumente?",
+    ask_worried: "Gibt es etwas, worüber ich mir Sorgen machen sollte?",
+    ask_gift: "Was wäre ein gutes Geschenk für die andere Person?",
+    ask_effort: "Wer gibt sich in diesem Chat mehr Mühe?",
+    ask_better: "Wie könnten wir besser kommunizieren?",
+    askCustom: "Eigene Frage stellen",
+    askCustomPlaceholder: "z. B. Warum schlafen unsere Gespräche immer ein?",
+    askNeedsMe: "Wähl zuerst aus, wer du bist, damit die KI weiß, wer fragt.",
+    askAboutBoth:
+      "Diese Auswertung handelt von euch beiden, mit Namen: So kannst du sie danach an {name} schicken.",
+    askBackgroundLabel: "Was sollte die KI wissen?",
+    askBackgroundPlaceholder:
+      "z. B. Wir haben uns im Juli getrennt, schreiben aber noch jeden Tag.",
+    askBackgroundNote:
+      "Alles, was der Chat nicht zeigt, etwa was ihr füreinander seid oder was außerhalb passiert ist. Namen, Nummern und Links werden entfernt, wie im Chat.",
+    progressKeepOpen:
+      "Lass diese Seite offen – beim App-Wechsel pausiert die KI.",
+    reportCoverage:
+      "{total} Nachrichten, {from} – {to} · die KI hat {read} davon gelesen",
+    reportCoverageParts:
+      "{total} Nachrichten, {from} – {to} · die KI hat {read} davon in {parts} Teilen gelesen",
+    progressRead: "Dein Chat wird gelesen: Teil {part} von {total}",
+    progressWrite: "Dein Bericht wird geschrieben …",
+    localCrashed:
+      "Beim letzten Mal ist diesem Gerät mit der KI auf dem Gerät der Speicher ausgegangen, und die Seite wurde neu geladen. Schließ andere Apps und Tabs und versuch es noch einmal – oder nutze die Cloud-KI, die auf jedem Handy läuft.",
+    progressDownload:
+      "KI-Modell wird heruntergeladen (nur einmal): {done} von {total} MB",
+    progressEta: "Noch etwa {time}",
+    progressEtaPending: "Restzeit wird berechnet …",
+    progressPrepare:
+      "KI wird auf deinem Gerät vorbereitet, ohne weiteren Download …",
+    stage_download: "Herunterladen",
+    stage_prepare: "Vorbereiten",
+    stage_read: "Lesen",
+    localDownloaded: "Auf diesem Gerät schon heruntergeladen",
+    dataTitle: "{gb} GB über mobile Daten laden?",
+    dataTextCellular:
+      "Du scheinst mobile Daten zu nutzen. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – das kann dein Datenvolumen aufbrauchen oder extra kosten. Verbinde dich wenn möglich zuerst mit WLAN.",
+    dataTextUnknown:
+      "Wir können nicht erkennen, ob du im WLAN bist. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – über mobile Daten kann das dein Datenvolumen aufbrauchen oder extra kosten.",
+    dataContinue: "Trotzdem laden",
+    dataCancel: "Auf WLAN warten",
+    seoTitle: "WhatsApp Chat Analyse mit KI – Chat auswerten, gratis testen",
+    seoDescription:
+      "WhatsApp-Chat mit KI analysieren: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
+    ogTitle: "KI WhatsApp Chat Analyse",
+    ogDescription:
+      "Lass die KI deinen WhatsApp-Chat lesen und dir sagen, wer wer ist, wie ihr miteinander umgeht und worüber ihr redet – privat auf deinem Gerät oder in der Cloud.",
+    heroEyebrow: "KI-Chat-Analyse",
+    heroTitle: "WhatsApp Chat Analyse mit KI",
+    heroSubtitle:
+      "Lade deinen exportierten Chat hoch und lass die KI euer Gespräch beschreiben: die Stimmung, Rolle und Stil jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und besten Momente.",
+    heroNote:
+      "Auf deinem Gerät anonymisiert, bevor eine KI ihn sieht · Kostenlose Vorschau, ohne Konto · Oder alles auf deinem Gerät behalten",
+    chooseEyebrow: "Schritt 2 · Dein KI-Bericht",
+    chooseTitle: "Lass die KI deinen Chat lesen",
+    chooseText:
+      "Dein Browser anonymisiert den Chat, bevor irgendetwas gesendet wird. Die Cloud-KI läuft auf jedem Handy und liefert die tiefsten Antworten. Soll gar nichts dein Gerät verlassen? Dann nutze unten den privaten Modus.",
+    privateTitle: "Privater Modus",
+    privateDownload: "Läuft auf diesem Gerät, etwa {gb} GB Download",
+    privateDownloaded: "Läuft auf diesem Gerät, schon heruntergeladen",
+    privateUnavailable: "Läuft auf diesem Gerät, hier nicht verfügbar",
+    localTitle: "Stattdessen auf diesem Gerät ausführen",
+    localTag: "MAXIMALE PRIVATSPHÄRE · FUNKTIONIERT OFFLINE",
+    localPro1: "Nichts verlässt dein Gerät – nicht einmal anonymisiert",
+    localPro2: "Kostenlos, kein Konto nötig",
+    localPro3: "Funktioniert offline, sobald das Modell geladen ist",
+    localCon1: "Ein großer einmaliger Download: etwa {gb} GB",
+    localCon2:
+      "Braucht ein aktuelles Handy oder einen Computer und läuft eventuell nicht auf jedem Gerät",
+    localCon3:
+      "Kleines Modell: einfachere Einblicke, und ein langer Chat wird in Teilen gelesen, was ein paar Minuten dauert",
+    localButton: "Auf diesem Gerät analysieren",
+    localUnsupported:
+      "Dein Browser unterstützt kein WebGPU, das die KI auf dem Gerät braucht. Probier die neueste Version von Chrome, Edge oder Safari oder nutze die Cloud-KI.",
+    localUnsupportedDevice:
+      "Dieses Gerät kann die KI gerade nicht selbst ausführen. Die Cloud-KI läuft auf jedem Handy.",
+    cloudTitle: "Anonymisierte Cloud-KI",
+    cloudTag: "EMPFOHLEN · BESTE QUALITÄT",
+    cloudTagPreview: "EMPFOHLEN · KOSTENLOSE VORSCHAU",
+    cloudPro1:
+      "Erst auf deinem Gerät anonymisiert: Alle im Chat werden zu „Person A“, „Person B“ …, und Telefonnummern, E-Mails, Links und IBANs werden entfernt, bevor irgendetwas gesendet wird",
+    cloudPro2:
+      "Ein KI-Modell auf dem neuesten Stand: deutlich tiefere, genauere Einblicke",
+    cloudPro3: "Funktioniert auf jedem Handy, fertig in etwa 30 Sekunden",
+    cloudPro4:
+      "Liest bis zu etwa 10.000 Nachrichten auf einmal – bei den meisten Chats alles",
+    cloudPro4Preview:
+      "Kostenlos, ohne Konto: die Zusammenfassung, die Antwort auf deine Frage und ein erster Blick auf jeden Abschnitt",
+    cloudCon1:
+      "Die anonymisierten Auszüge verlassen dein Gerät: Unser KI-Anbieter (Anthropic oder OpenAI) verarbeitet sie",
+    cloudCon2: "Der vollständige Bericht ist Teil des WhatsAnalyze-Abos",
+    cloudButton: "Meinen KI-Bericht erstellen",
+    cloudSubscribe: "Für den vollständigen Bericht abonnieren",
+    cloudPreviewButton: "Kostenlose KI-Vorschau erstellen",
+    error_preview_used:
+      "Du hast die kostenlose Vorschau für heute schon genutzt. Abonniere für den vollständigen Bericht oder versuch es morgen wieder.",
+    fallbackLocal:
+      "Du musst nicht warten: Führ die Analyse stattdessen auf diesem Gerät aus. Das ist kostenlos, und nichts verlässt dein Gerät.",
+    lockedTitle: "Der vollständige Bericht enthält mehr",
+    lockedButton: "Vollständigen Bericht freischalten",
+    cloudConsent:
+      "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
+    previewToggle: "Genau ansehen, was die Cloud-KI bekommen würde",
+    previewText:
+      "Das ist alles, was gesendet wird. Die echten Namen werden erst auf deinem Gerät wieder eingesetzt, wenn die Antwort da ist.",
+    progressLocal: "Die KI liest deinen Chat auf deinem Gerät …",
+    progressCloud: "Die KI liest deinen Chat … das dauert etwa 20 Sekunden.",
+    error_local:
+      "Die KI auf dem Gerät konnte nicht starten. Versuch es noch einmal oder nutz die Cloud-KI.",
+    error_local_unsupported:
+      "Dieser Browser kann die KI auf dem Gerät noch nicht ausführen. Probier das aktuelle Chrome oder Edge oder nutz die Cloud-KI.",
+    error_local_memory:
+      "Der KI auf dem Gerät ist der Speicher ausgegangen. Schließ andere Tabs und versuch es noch einmal oder nutz die Cloud-KI.",
+    error_cloud:
+      "Die Cloud-KI ist gerade nicht erreichbar. Bitte versuch es in einer Minute noch einmal.",
+    error_not_subscribed:
+      "Dein Abo konnte nicht bestätigt werden. Bitte melde dich auf der Abo-Seite erneut an.",
+    error_daily_limit:
+      "Du hast das heutige Limit für Cloud-Analysen erreicht. Bitte versuch es morgen wieder.",
+    error_local_invalid:
+      "Die KI auf dem Gerät ist bei diesem Chat durcheinandergekommen. Versuch es noch einmal oder nutze die Cloud-KI für bessere Ergebnisse.",
+    error_no_messages:
+      "In diesem Chat haben wir keine Textnachrichten zum Analysieren gefunden.",
+    error_local_gpu:
+      "Dein Grafiktreiber konnte die KI auf dem Gerät nicht starten. Ein Neustart des Browsers hilft oft – oder nutz die Cloud-KI.",
+    error_local_network:
+      "Beim Herunterladen des KI-Modells ist die Verbindung abgebrochen. Prüf deine Verbindung und versuch es noch einmal: Der Download macht da weiter, wo er aufgehört hat. Oder nutz die Cloud-KI.",
+    error_local_storage:
+      "Auf diesem Gerät ist nicht genug Speicherplatz für das KI-Modell frei. Schaff etwas Platz und versuch es noch einmal oder nutz die Cloud-KI.",
+    error_preview_cap:
+      "Die kostenlosen Cloud-Vorschauen für heute sind alle vergeben. Abonniere für den vollständigen Bericht oder versuch es morgen wieder.",
+    localUnsupportedGpu:
+      "Dein Grafiktreiber konnte die KI auf dem Gerät nicht starten. Ein Neustart des Browsers kann helfen – die Cloud-KI funktioniert sofort.",
+    localUnsupportedStorage:
+      "Die KI auf dem Gerät braucht etwa {gb} GB freien Speicherplatz, und so viel ist auf diesem Gerät gerade nicht frei. Schaff Platz oder nutz die Cloud-KI.",
+    fallbackPreview: "Stattdessen die kostenlose Cloud-Vorschau testen",
+    fallbackCloud: "Stattdessen in der Cloud analysieren",
+    dataUseCloud: "Stattdessen die Cloud-KI nutzen",
+    progressRetry:
+      "Die Verbindung ist abgebrochen. Der Download macht gleich da weiter, wo er aufgehört hat …",
+    reportCloud: "VON DER CLOUD-KI ANALYSIERT",
+    reportLocal: "AUF DEINEM GERÄT ANALYSIERT",
+    reportTitle: "Was die KI in deinem Chat sieht",
+    peopleTitle: "Wer ist wer",
+    dynamicsTitle: "Wie ihr miteinander umgeht",
+    topicsTitle: "Worüber ihr redet",
+    highlightsTitle: "Unvergessliche Momente",
+    reportDisclaimer:
+      "KI kann Zusammenhänge und Ironie falsch verstehen. Nimm das als unterhaltsame Perspektive, nicht als Urteil.",
+    tryCloud: "Mit der Cloud-KI vergleichen",
+    coachTitle: "Frag deinen Chat",
+    coachText:
+      "Frag alles zu diesem Chat und sieh die Nachrichten, auf denen jede Antwort beruht. Oder füge eine Nachricht ein, die du senden willst, und erhalte eine ruhigere, klarere Version.",
+    coachSuggestions: "Frag zum Beispiel:",
+    coachRead: "{messages} Nachrichten aus {conversations} Gesprächen gelesen",
+    coachSeeSent: "sieh, was gesendet wurde",
+    coachSentNote:
+      "Deine Frage und diese Ausschnitte gingen an OpenAI, um sie zu beantworten. Namen wurden vorher auf deinem Gerät ersetzt; dabei können Spitznamen oder anders geschriebene Namen durchrutschen.",
+    coachSentQuestion: "Deine Frage, wie sie gesendet wurde:",
+    coachSentExcerpts: "Für diese Frage ausgewählte Ausschnitte:",
+    coachSentSample: "Die Stichprobe, die mit jeder Frage gesendet wird:",
+    coachCite: "Nachricht von {name} vom {date} öffnen",
+    coachChatTitle: "Im Chat",
+    coachClose: "Schließen",
+    coachNudgeTitle: "Das war heute deine letzte kostenlose Frage",
+    coachNudgeText:
+      "Frag mit Pro weiter: mehr Fragen und Auswertungen jeden Tag, und jede liest mehr von deinem Chat.",
+    coachNudgeButton: "Mit Pro weiterfragen",
+    suggest_none_1: "Worüber reden wir am meisten?",
+    suggest_none_2: "Was war unser lustigster Moment?",
+    suggest_none_3: "Wie hat sich unser Chat mit der Zeit verändert?",
+    suggest_into_1:
+      "Wann wirkte die andere Person am meisten an mir interessiert?",
+    suggest_into_2: "Antwortet die andere Person in letzter Zeit anders?",
+    suggest_into_3: "Was passiert, wenn ich mich mal nicht melde?",
+    suggest_arguments_1: "Wie fangen unsere Streits meistens an?",
+    suggest_arguments_2: "Wie vertragen wir uns nach einem Streit?",
+    suggest_arguments_3: "Worum ging es in unserem letzten Streit?",
+    suggest_worried_1: "Was hat sich in den letzten Wochen verändert?",
+    suggest_worried_2: "Gibt es ein Muster, über das wir reden sollten?",
+    suggest_worried_3: "Was scheint die andere Person von mir zu brauchen?",
+    suggest_gift_1: "Was hat sich die andere Person mal gewünscht?",
+    suggest_gift_2: "Für welche Orte oder Pläne hat sie sich begeistert?",
+    suggest_gift_3: "Über welche kleinen Dinge freut sie sich?",
+    suggest_effort_1: "Wer schlägt öfter Pläne vor?",
+    suggest_effort_2: "Wer stellt dem anderen mehr Fragen?",
+    suggest_effort_3: "Hat sich einer von uns irgendwann weniger Mühe gegeben?",
+    suggest_better_1: "Wo verstehen wir uns falsch?",
+    suggest_better_2: "Was machen wir gut, wenn wir schreiben?",
+    suggest_better_3: "Was könnte ich nächstes Mal anders sagen?",
+    suggest_topic: "Was haben wir über „{topic}“ geschrieben?",
+    coach_ask: "Frage stellen",
+    coach_reply: "Hilf mir beim Antworten",
+    coachPlaceholder_ask: "z. B. Warum eskalieren unsere Streits immer?",
+    coachPlaceholder_reply: "Füge die Nachricht ein, die du senden willst…",
+    coachSend: "Senden",
+    coachThinking: "Denke über euren Chat nach…",
+    coachNoteLocal:
+      "Läuft auf deinem Gerät und merkt sich die letzten Nachrichten.",
+    coachNoteCloud:
+      "Jede Nachricht zählt als eine deiner heutigen Cloud-Analysen.",
+    coachNoteFree:
+      "Kostenlose Vorschau: ein paar Cloud-Antworten pro Tag. Mit Pro bekommst du mehr.",
+    coachNoteFreeLeft:
+      "Heute noch {n} kostenlose Cloud-Antworten. Mit Pro bekommst du mehr.",
+    sampleButton: "KI-Auswertung zeigen",
+    sampleNote:
+      "Beispiel-Chat: Seine KI-Auswertungen wurden vorab erstellt. Das ist kostenlos, und deine kostenlose Vorschau bleibt für deinen eigenen Chat.",
+    sampleCustom:
+      "Eine eigene Frage braucht deinen eigenen Chat. Wähle beim Beispiel eine der Fragen oben.",
+    progressSample: "Die KI liest den Beispiel-Chat …",
+    sampleReport:
+      "Das ist die vollständige Auswertung des Beispiel-Chats, vorab erstellt.",
+    sampleOwnChat: "Mit meinem eigenen Chat ausprobieren",
+    sampleYoursTitle: "Jetzt du: Was würde dein Chat erzählen?",
+    sampleYoursText:
+      "Exportiere deinen Chat mit ein paar Fingertipps aus WhatsApp und wähle die Datei aus. Deine erste Auswertung ist eine kostenlose Vorschau, fertig in etwa 20 Sekunden, und der Chat wird auf deinem Gerät anonymisiert, bevor eine KI ihn sieht.",
+    sampleYoursButton: "Meine Chat-Datei wählen",
+    sampleYoursGuide: "Noch kein Export? So geht's",
+    coachSampleIntro: "Probier eins davon:",
+    coachSampleDraft: "Entwurf von {name}",
+    coachNoteSample:
+      "Beispiel-Chat: Diese Antworten wurden vorab erstellt. Mit deinem eigenen Chat kannst du alles fragen.",
+    error_coach_free_used:
+      "Deine kostenlosen Antworten für heute sind aufgebraucht. Komm morgen wieder oder hol dir Pro für mehr Antworten pro Tag.",
+    error_coach_local_unchanged:
+      "Auf diesem Gerät konnte die KI den Entwurf nicht umschreiben. Schreib etwas genauer, was du sagen willst, oder nutze den Coach in der Cloud.",
+    coachSupportTitle: "Das klingt ernst. Damit musst du nicht allein sein.",
+    coachSupportText:
+      "Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112). Kostenlose, vertrauliche Hilfe bekommst du z. B. bei der Telefonseelsorge (0800 111 0 111) oder über findahelpline.com für dein Land.",
+    coachWhoAmI: "Wer davon bist du?",
+    coachPartOf: "Ich bin Teil dieses Chats",
+    coachGateHint:
+      "Das ist für Chats, in denen du selbst schreibst. Wenn die KI weiß, wer du bist, antwortet sie aus deiner Sicht.",
+    coachSupportTitle_minor:
+      "Hier braucht es eine erwachsene Vertrauensperson, keine KI.",
+    coachSupportText_minor:
+      "Wenn jemand unter 18 von einer erwachsenen Person romantische oder sexuelle Nachrichten bekommt oder um Geheimhaltung, Fotos oder ein Treffen gebeten wird, ist das nie seine oder ihre Schuld. Heb die Nachrichten auf, sprich mit einer erwachsenen Person, der du vertraust, und ruf die Nummer gegen Kummer an (116 111, kostenlos und anonym). Ist gerade jemand in Gefahr, ruf die 110.",
+    fullAnalyzer: "Alle Statistiken und Diagramme ansehen →",
+    howEyebrow: "So funktioniert's",
+    howTitle: "KI-Einblicke, ohne deinen Chat herzugeben",
+    howText:
+      "Dein Chat wird in deinem Browser gelesen. Eine KI sieht immer nur einen kurzen, anonymisierten Auszug.",
+    how1Title: "Auf deinem Gerät anonymisiert",
+    how1Text:
+      "Bevor eine KI deinen Chat sieht, werden Namen zu „Person A“, „Person B“, und Telefonnummern, E-Mails und Links werden entfernt. Die echten Namen erscheinen nur auf deinem Bildschirm wieder.",
+    how2Title: "Du wählst die KI",
+    how2Text:
+      "Lass ein kompaktes offenes Modell komplett in deinem Browser laufen oder ein führendes Cloud-Modell für die scharfsinnigste Analyse.",
+    how3Title: "Für jeden Chat",
+    how3Text:
+      "Paare, beste Freunde, Familiengruppen oder Arbeitschats – die KI beschreibt Rollen, Dynamik, Themen und Highlights in deiner Sprache.",
+    stepsEyebrow: "Schritt für Schritt",
+    stepsTitle: "So exportierst du deinen WhatsApp-Chat",
+    step1Title: "Chat öffnen",
+    step1Text:
+      "Öffne in WhatsApp den Chat oder die Gruppe und tippe oben auf den Namen.",
+    step2Title: "Ohne Medien exportieren",
+    step2Text:
+      "Scroll nach unten, tippe auf „Chat exportieren“ und wähle „Ohne Medien“.",
+    step3Title: "Hier hochladen",
+    step3Text:
+      "Speichere die Datei und zieh sie in das Feld oben. Sie wird in deinem Browser gelesen.",
+    guideLink: "Ausführliche Export-Anleitung für iPhone und Android",
+    faqTitle: "Häufige Fragen",
+    faq1Q: "Gibt es eine kostenlose KI-Analyse für WhatsApp-Chats?",
+    faq1A:
+      "Ja. Die Cloud-KI gibt dir eine kostenlose Vorschau ohne Konto: die Zusammenfassung, die Antwort auf deine Frage und einen ersten Blick auf jeden Abschnitt. Der vollständige Cloud-Bericht ist Teil des WhatsAnalyze-Abos. Der Modus auf deinem Gerät ist komplett kostenlos und braucht kein Konto: Ein kleines KI-Modell wird einmal in deinen Browser geladen und analysiert den Chat lokal, auf Geräten, die das schaffen.",
+    faq2Q: "Wird mein Chat hochgeladen, wenn ich die KI nutze?",
+    faq2A:
+      "Mit der KI auf deinem Gerät wird gar nichts hochgeladen. Mit der Cloud-KI werden nur anonymisierte Auszüge gesendet: Dein Browser ersetzt vorher Namen durch Platzhalter und entfernt Telefonnummern, E-Mails und Links, und du kannst vor dem Start genau sehen, was gesendet wird. Wir speichern nichts davon, und unser KI-Anbieter nutzt es nicht zum Training.",
+    faq3Q: "Welche KI-Modelle nutzt ihr?",
+    faq3A:
+      "Auf deinem Gerät: ein kleines offenes Modell, das per WebGPU in deinem Browser läuft – Qwen 3.5 (2B) auf Computern, Llama 3.2 (1B) auf Handys. In der Cloud: ein aktuelles Modell von Anthropic (Claude) oder OpenAI (GPT), je nachdem, welches gerade die besten Ergebnisse liefert.",
+    faq4Q: "Was sagt mir die KI über meinen Chat?",
+    faq4A:
+      "Eine Zusammenfassung und die Grundstimmung, Rolle und Schreibstil jeder Person, wie ihr miteinander umgeht (wer anfängt, Ausgewogenheit, Nähe), eure wiederkehrenden Themen und ein paar unvergessliche Momente.",
+    faq5Q: "Warum läuft die KI auf meinem Handy nicht?",
+    faq5A:
+      "Sie braucht WebGPU und etwa 1 GB freien Speicher für das KI-Modell. Aktuelle iPhones (ab iOS 26) und die meisten neueren Android-Handys mit Chrome schaffen das, ältere Geräte nicht; andere Apps zu schließen hilft. Die Cloud-KI funktioniert überall.",
+    faq7Q: "Kann ich einen WhatsApp-Chat mit ChatGPT analysieren?",
+    faq7A:
+      "Du kannst einen exportierten Chat in ChatGPT oder einen anderen Chatbot kopieren oder hochladen. Der bekommt den Chat dann so, wie er ist: mit echten Namen, Telefonnummern und allem anderen. WhatsAnalyze ist genau für diese Aufgabe gemacht. Dein Browser ersetzt Namen, Telefonnummern, E-Mails und Links, bevor eine KI den Chat sieht, die Cloud-KI liest bis zu etwa 10.000 Nachrichten auf einmal, und die Antwort kommt als Bericht über die Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht und was immer wieder Thema ist. Oder alles bleibt auf deinem Gerät, mit der KI, die direkt dort läuft.",
+    faq8Q: "Wie funktioniert die KI-Chat-Analyse?",
+    faq8A:
+      "Exportiere den Chat in WhatsApp („Ohne Medien“ reicht) und zieh die .zip- oder .txt-Datei hierher. Dein Browser liest die Datei und anonymisiert sie. Wähle eine Frage, zum Beispiel ob die Person auf dich steht oder wer sich mehr Mühe gibt, und wo die KI läuft: anonymisiert in der Cloud, fertig in etwa 30 Sekunden, oder auf deinem eigenen Gerät. Die KI liest dann den Chat und schreibt einen Bericht: Zusammenfassung, Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und die Antwort auf deine Frage.",
+    ctaTitle: "Bereit, deinen Chat mit den Augen der KI zu sehen?",
+    ctaButton: "Chat hochladen",
+    ctaNote: "Privat by Design · Du entscheidest, wo die KI läuft",
+  },
+  toolsInactivity: {
+    breadcrumbHome: "WhatsAnalyze",
+    breadcrumbTools: "Tools",
+    breadcrumbCurrent: "Inaktivitäts-Tracker",
+    seoTitle:
+      "Wer hat zuletzt geschrieben? WhatsApp Inaktivitäts- & Pausen-Tracker – WhatsAnalyze",
+    seoDescription:
+      "Kostenloser WhatsApp-Inaktivitäts-Checker. Finde heraus, wer die letzte Nachricht gesendet hat, berechne Antwortzeiten und erkenne Funkstille 100 % privat im Browser.",
+    ogTitle: "Wer hat zuletzt geschrieben? WhatsApp Inaktivitäts-Tracker",
+    ogDescription:
+      "Prüfe, wer die letzte WhatsApp-Nachricht gesendet hat, wie lange die Pause andauert und wie schnell geantwortet wird.",
+    heroEyebrow: "Kostenloses WhatsApp-Tool",
+    heroTitle: "Wer hat zuletzt geschrieben? Inaktivitäts- & Pausen-Tracker",
+    heroSubtitle:
+      "Finde heraus, wer die letzte Nachricht gesendet hat, berechne Antwortzeiten und erkenne historische Funkstille-Phasen.",
+    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    reportEyebrow: "Echtzeit-Erkenntnisse",
+    reportTitle: "Bericht zu Chat-Inaktivität & Pausen",
+    reportText:
+      "Direkt aus den Zeitstempeln im Speicher deines Browsers berechnet.",
+    status_active: "Aktive Unterhaltung",
+    status_dormant: "Ruhig seit wenigen Tagen",
+    status_inactive: "Einschlafend / Lange Antwortzeiten",
+    status_ghosted: "Langzeit-inaktiv / Funkstille",
+    statusBadge_active: "Aktiv",
+    statusBadge_dormant: "Ruhig",
+    statusBadge_inactive: "Inaktiv",
+    statusBadge_ghosted: "Eingefroren",
+    lastMessageSentBy: "LETZTE NACHRICHT VON",
+    metricLongestSilence: "LÄNGSTE FUNKSTILLE",
+    metricRevivedBy: "Beendet durch {name}",
+    metricTopInitiator: "HAUPT-INITIATOR",
+    metricStartedConversations: "Begann {pct} % der Unterhaltungen",
+    metricFastestReply: "SCHNELLSTE ANTWORTZEIT",
+    metricTotalMessages: "NACHRICHTEN GESAMT",
+    metricOverDays: "Über {days} Tage",
+    participantsTitle: "Aktivität & Antwortzeiten nach Teilnehmer",
+    participantsCount: "{count} TEILNEHMER",
+    colParticipant: "Teilnehmer",
+    colMessages: "Nachrichten",
+    colShare: "Anteil",
+    colAverageReply: "Ø Antwortzeit",
+    colLastActive: "Zuletzt aktiv",
+    colLastMessage: "Letzte Nachricht",
+    gapsTitle: "Längste Funkstille-Phasen (Chat-Pausen)",
+    gapsBadge: "LÄNGSTE HISTORISCHE PAUSEN",
+    ofSilence: "Funkstille",
+    silenceBrokenBy: "Funkstille beendet durch {name}:",
+    hookEyebrow: "Mehr als nur Inaktivität",
+    hookTitle: "Du siehst bisher nur 1 % deiner Chat-Daten",
+    hookText:
+      "WhatsAnalyze verwandelt deine gesamte Konversation in interaktive Grafiken, Antwort-Metriken und ein persönliches WhatsApp Wrapped. 100 % privat im Browser.",
+    hookButton: "Vollständige WhatsApp-Analyse starten →",
+    hookNote: "Direkter Wechsel · Kein erneuter Upload nötig · Kostenlos",
+    methodologyEyebrow: "Methodik & Präzision",
+    methodologyTitle: "So werden Inaktivität & Antwortmuster gemessen",
+    methodologyText:
+      "Anders als der einfache Online-Status von WhatsApp liefern exportierte Chat-Logs minutengenaue historische Fakten.",
+    methodCard1Title: "Präzise Stilleberechnung",
+    methodCard1Text:
+      "Die verstrichene Zeit wird minutengenau ab der letzten Nachricht berechnet, um aktive Phasen von echter Funkstille zu unterscheiden.",
+    methodCard2Title: "Echte Antwortzeiten",
+    methodCard2Text:
+      "Die Antwortgeschwindigkeit misst gezielt direkte Erwiderungen und filtert natürliche Nacht- und Tagespausen heraus.",
+    methodCard3Title: "6-Stunden-Gesprächspausen",
+    methodCard3Text:
+      "Pausen von über 6 Stunden gelten als Gesprächsunterbrechung. So wird ermittelt, wer Chats regelmäßig neu entfacht.",
+    stepsEyebrow: "Schritt-für-Schritt-Anleitung",
+    stepsTitle: "So exportierst du deinen WhatsApp-Chat",
+    step1Title: "Chat in WhatsApp öffnen",
+    step1Text:
+      "Öffne einen beliebigen Einzel- oder Gruppenchat auf iOS oder Android und tippe oben auf den Kontaktnamen.",
+    step2Title: "Chat ohne Medien exportieren",
+    step2Text:
+      "Scrolle nach unten, wähle 'Chat exportieren' und tippe auf 'Ohne Medien' für schnelle Analyse.",
+    step3Title: "Datei im Tracker ablegen",
+    step3Text:
+      "Ziehe die erzeugte .txt- oder .zip-Datei in das obige Feld, um die Inaktivitätsmetriken sofort zu sehen.",
+    guideLink: "Ausführliche WhatsApp-Export-Anleitung",
+    faqTitle: "Häufig gestellte Fragen",
+    faq1Q: "Kann ich sehen, wer in Gruppenchats zuletzt geschrieben hat?",
+    faq1A:
+      "Ja. Das Inaktivitäts-Tool listet alle Teilnehmer mit ihrem individuellen letzten Zeitstempel auf. Du siehst sofort, wer verstummt ist und wer das letzte Wort hatte.",
+    faq2Q: "Werden meine Chatdaten gespeichert oder hochgeladen?",
+    faq2A:
+      "Nein. Alle Berechnungen laufen ausschließlich im lokalen Speicher deines Browsers ab. Kein Text verlässt jemals dein Gerät.",
+    faq3Q: "Was definiert eine Chat-Pause oder Funkstille?",
+    faq3A:
+      "Eine Gesprächspause liegt vor, wenn zwischen zwei aufeinanderfolgenden Nachrichten mehr als 6 Stunden vergehen.",
+    faq4Q: "Funktioniert das sowohl mit Android- als auch iPhone-Exporten?",
+    faq4A:
+      "Ja. Der Parser unterstützt alle Datumsformate von WhatsApp auf iOS, Android und WhatsApp Web.",
+    ctaTitle: "Bereit, die Inaktivität deines Chats zu prüfen?",
+    ctaButton: "Jetzt Chat prüfen",
+    ctaNote:
+      "100 % privat · Kein Server-Upload · Keine Registrierung erforderlich",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+    hookCard1Title: "24h-Aktivitätsverlauf",
+    hookCard1Text:
+      "Finde heraus, wann ihr am meisten schreibt – vom morgendlichen Kaffee bis spät in die Nacht.",
+    hookCard2Title: "Emoji- & Wortwolken",
+    hookCard2Text:
+      "Entdecke, welche Emojis und Redewendungen eure Unterhaltungsdynamik prägen.",
+    hookCard3Title: "Antwort- & Initiator-Dynamik",
+    hookCard3Text:
+      "Detaillierte Übersicht, wer Themen anstößt, doppelt schreibt und am schnellsten antwortet.",
+    hookCard4Title: "WhatsApp Wrapped Story",
+    hookCard4Text:
+      "Verwandle deinen Chat in einen interaktiven Jahresrückblick zum Teilen mit Freunden.",
+  },
+  situationSameFight: {
+    navLabel: "Immer der gleiche Streit?",
+    seoTitle: "Immer der gleiche Streit? Euren WhatsApp-Chat verstehen",
+    seoDescription:
+      "Immer wieder Streit über WhatsApp, und immer um dasselbe? Eine KI liest euren Chat, zeigt Momente, die sich wiederholen, und schlägt vor, wie ihr anders reden könnt. Ohne Schuldfrage, kostenlos auf deinem Gerät.",
+    ogTitle: "Warum streiten wir immer wieder über dasselbe?",
+    ogDescription:
+      "Lass eine KI euren WhatsApp-Chat lesen und das Muster hinter dem Streit zeigen, den ihr immer wieder habt, ohne zu entscheiden, wer recht hat.",
+    heroEyebrow: "Streit über WhatsApp?",
+    heroTitle: "Warum streiten wir immer wieder über dasselbe?",
+    heroSubtitle:
+      "Leg deinen WhatsApp-Chat hier ab, und die KI beantwortet eine Frage: Wie könnten wir besser kommunizieren? Sie zeigt auf Momente aus euren eigenen Nachrichten und schlägt vor, was ihr beide versuchen könntet, ohne zu entscheiden, wer recht hat.",
+    heroNote:
+      "Kostenlos auf deinem Gerät · Ohne Konto · Die Cloud-KI sieht nur anonymisierte Auszüge",
+    continueButton: "Mit diesem Chat weiter",
+    exportGuide: "Wie exportiere ich einen WhatsApp-Chat?",
+    showEyebrow: "Was dein Chat zeigen kann",
+    showTitle:
+      "Du weißt noch, wie es sich angefühlt hat. Dein Chat weiß, wie es gelaufen ist.",
+    showText:
+      "Wann ihr geschrieben habt, wer zuerst geschrieben hat, wie lange die Antworten gedauert haben: Das liest und zählt WhatsAnalyze wirklich in deinem Export.",
+    show1Title: "Eine Auswertung, wie ihr miteinander redet",
+    show1Text:
+      "Die KI beantwortet „Wie könnten wir besser kommunizieren?“ in ein paar Sätzen, zeigt auf Momente aus eurem Chat und schlägt vor, was ihr beide versuchen könntet.",
+    show2Title: "Wann ihr euch schreibt",
+    show2Text:
+      "Eine 24-Stunden-Heatmap eures Chats und wie viel jede Person nachts schreibt. Wenn eure schwierigsten Gespräche spät stattfinden, siehst du, wie viel von eurem Chat dann läuft.",
+    show2Link: "Heatmap öffnen",
+    show3Title: "Wer das Gespräch anfängt",
+    show3Text:
+      "Wer schreibt nach sechs Stunden Ruhe oder mehr zuerst? Für jede Person gezählt, als Anteil an all euren Gesprächen.",
+    show3Link: "Sehen, wer anfängt",
+    show4Title: "Wie schnell ihr antwortet",
+    show4Text:
+      "Wie lange jede Person im Schnitt zum Antworten braucht und wer meist schneller antwortet.",
+    show4Link: "Antwortzeiten ansehen",
+    show5Title: "Die längste Funkstille",
+    show5Text:
+      "Die drei längsten stillen Phasen in eurem Chat, wann sie waren und wer danach zuerst geschrieben hat.",
+    show5Link: "Funkstille ansehen",
+    show6Title: "Hilfe bei der nächsten Nachricht",
+    show6Text:
+      "Nach einer vollständigen Auswertung kannst du Fragen zu eurem Chat stellen oder eine Nachricht einfügen, die du gleich schicken willst, und bekommst eine ruhigere, klarere Version in deinen eigenen Worten.",
+    exampleEyebrow: "Ein Beispiel",
+    exampleTitle: "So kann eine Auswertung aussehen",
+    exampleText:
+      "Für diese Seite erfunden, damit du siehst, wie es aussieht: Die KI benennt ein Muster, zeigt auf Momente und schlägt euch beiden einen nächsten Schritt vor.",
+    exampleBadge: "Beispiel · Nora und Tom sind erfunden",
+    exampleVibe: "Eng verbunden, mit einem Dauerthema",
+    exampleSummary:
+      "Nora und Tom schreiben sich den ganzen Tag, meistens über Pläne, Abendessen und Freunde. Der Ton ist herzlich und neckisch, mit einer Spannung, die immer wiederkommt: kurzfristig geänderte Pläne. Meist ist sie am nächsten Morgen verflogen.",
+    exampleAnswer:
+      "Eure Meinungsverschiedenheiten fangen meist gleich an: Ein Plan ändert sich spät am Tag, einer von euch erfährt es per Nachricht, und ab da werden die Antworten kürzer. Nora stellt meist eine direkte Frage, und Tom antwortet mit einem Witz, was ihr offenbar unterschiedlich versteht. Schnell wieder gut wird es, wenn jemand sagt, wie es sich angefühlt hat („Ich hatte mich auf heute Abend gefreut“), statt was schiefgelaufen ist. Ihr könntet Pläne früher am Tag festmachen und, wenn sich ein Gespräch im Kreis dreht, lieber vorschlagen zu telefonieren.",
+    exampleDynamic1Title: "Abends wird es hitzig",
+    exampleDynamic1Text:
+      "Das Hin und Her, das sich im Kreis dreht, passiert meist nach 23 Uhr, wenn ihr beide mit kurzen Nachrichten in schneller Folge antwortet.",
+    exampleDynamic2Title: "Beide gehen wieder aufeinander zu",
+    exampleDynamic2Text:
+      "Nach einem stillen Tag schreibt meist Tom zuerst, mit einem Witz, und Nora greift ihn mit einer Frage nach seinem Tag auf.",
+    exampleDraft: "Vergiss es. Das machst du immer so.",
+    exampleRewrite:
+      "Ich hatte mich wirklich auf heute Abend gefreut und bin enttäuscht. Können wir uns einen anderen Abend diese Woche aussuchen?",
+    exampleWhy:
+      "Warum: „Das machst du immer“ startet in diesem Chat oft denselben Streit neu. Wenn du sagst, wie es dir geht, und einen nächsten Schritt anbietest, hat Tom etwas, worauf er antworten kann.",
+    limitsEyebrow: "Ehrliche Grenzen",
+    limitsTitle: "Was es dir sagen kann und was nicht",
+    limit1Title: "Muster, keine Urteile",
+    limit1Text:
+      "Die KI zeigt auf Momente und schlägt vor, was ihr versuchen könntet. Sie entscheidet nicht, wer recht hat oder schuld ist, und sie ist keine Therapie und keine professionelle Beratung.",
+    limit2Title: "Nur, was im Chat steht",
+    limit2Text:
+      "Anrufe, Tonfall und was ihr persönlich erlebt habt, stehen in keinem Export, und eine KI kann Ironie oder Zusammenhänge falsch verstehen. Nimm es als eine Sichtweise und gleich sie mit dem ab, was du weißt.",
+    limit3Title: "Ein kurzer Chat sagt wenig",
+    limit3Text:
+      "Ein paar Dutzend Nachrichten oder eine schlechte Woche sind noch kein Muster. Je mehr Verlauf dein Export abdeckt, desto mehr gibt es, worauf sie sich stützen kann. Reicht es nicht, soll die KI das auch sagen.",
+    privacyEyebrow: "Standardmäßig privat",
+    privacyTitle: "Die Nachrichten der anderen Person stecken auch drin",
+    privacyText:
+      "Ein Chat enthält nicht nur deine Worte, sondern auch die der anderen Person. Darum hier genau, wo er landet.",
+    privacy1Title: "Nur auf diesem Gerät gespeichert",
+    privacy1Text:
+      "Standardmäßig wird dein Chat in diesem Browser auf diesem Gerät gespeichert, damit du zurückkommen kannst. Du kannst dich dagegen entscheiden oder ihn jederzeit vergessen.",
+    privacy2Title: "Statistiken und KI auf dem Gerät bleiben hier",
+    privacy2Text:
+      "Die Statistiken und die KI auf dem Gerät laufen in deinem Browser. Nichts, was sie lesen, verlässt dein Gerät.",
+    privacy3Title: "Anonymisiert für die Cloud",
+    privacy3Text:
+      "Wenn du die Cloud-KI wählst, auch die kostenlose Vorschau, werden nur anonymisierte Auszüge gesendet: Namen ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+    supportEyebrow: "Wenn es mehr ist als Streit",
+    supportTitle: "Wenn dir Streit Angst macht",
+    supportText:
+      "Wenn dich jemand bedroht, kontrolliert oder dir das Gefühl gibt, nicht sicher zu sein, ist eine Chat-Analyse nicht die Hilfe, die du brauchst, und du musst damit nicht allein sein. Wenn ein Chat oder eine Nachricht auf Missbrauch, Drohungen oder Selbstverletzung hindeutet, ist der KI-Coach darauf ausgelegt, aufzuhören und dich stattdessen an Hilfe zu verweisen.",
+    supportLink: "Hilfe in deinem Land finden",
+    faqTitle: "Häufige Fragen",
+    faq1Q: "Warum haben wir immer wieder den gleichen Streit?",
+    faq1A:
+      "Oft wechselt das Thema, aber der Ablauf bleibt: Die gleiche Art von Moment löst ihn aus, und ihr reagiert beide so wie beim letzten Mal. Woran das bei euch liegt, kann diese Seite nicht sicher sagen. Dein Chat kann aber zeigen, wann es meist passiert und wie die Nachrichten verlaufen, und das gibt euch etwas Konkretes, über das ihr gemeinsam reden könnt.",
+    faq2Q: "Sagt mir die KI, wer recht hat?",
+    faq2A:
+      "Nein. Es geht um das Muster, nicht darum, wer gewinnt. Die KI wird gefragt, wie ihr besser kommunizieren könntet, und antwortet mit Momenten aus eurem Chat und Ideen für euch beide. Sie urteilt über niemanden und kann Zusammenhänge falsch verstehen.",
+    faq3Q: "Hilft sie mir, die nächste Nachricht zu schreiben?",
+    faq3A:
+      "Ja. Unter einer Auswertung macht „Hilf mir beim Antworten“ aus einer Nachricht, die du gleich schicken willst, eine ruhigere, klarere Version, die bei dem bleibt, was du meinst, mit einer kurzen Notiz, was sich geändert hat. Du entscheidest, was du schickst. Nach einer Auswertung auf deinem Gerät läuft das dort kostenlos; nach der kostenlosen Cloud-Vorschau hast du ein paar kostenlose Antworten pro Tag, mit Pro mehr.",
+    faq4Q: "Ist das kostenlos?",
+    faq4A:
+      "Die Statistiken und die KI-Auswertung auf dem Gerät sind kostenlos und ohne Konto, ebenso die Rückfragen nach einer Auswertung auf dem Gerät. Ohne Abo kannst du außerdem eine kurze kostenlose Cloud-Vorschau ausprobieren, mit ein paar kostenlosen Coach-Antworten pro Tag. Die vollständige Cloud-Auswertung und mehr Cloud-Antworten pro Tag gehören zu Pro ({price}/Monat).",
+    faq5Q: "Wird mein Chat hochgeladen?",
+    faq5A:
+      "Nicht für die Statistiken und die KI auf dem Gerät: Sie laufen in deinem Browser, und nichts, was sie lesen, verlässt dein Gerät. Standardmäßig wird der Chat in diesem Browser gespeichert, damit du zurückkommen kannst; du kannst dich dagegen entscheiden oder ihn jederzeit vergessen. Wenn du die Cloud-KI wählst, werden nur anonymisierte Auszüge gesendet (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit. Bevor du startest, kannst du genau sehen, was gesendet würde.",
+    faq6Q: "Funktioniert das auch bei Streit mit Freunden oder Familie?",
+    faq6A:
+      "Ja. Jeder WhatsApp-Chat, den du exportierst, funktioniert: mit Partner oder Partnerin, Freunden, Eltern oder Geschwistern, auch Gruppenchats. Die KI beschreibt, wie die Leute darin miteinander reden, wer auch immer sie sind.",
+    faq7Q: "Wie viel Chat braucht es?",
+    faq7A:
+      "Je mehr Verlauf, desto besser. Ein paar Dutzend Nachrichten oder eine einzige schwierige Woche zeigen noch kein Muster. Exportiere den ganzen Chat ohne Medien; auch ein langer Chat ist kein Problem.",
+    ctaTitle: "Erst das Muster sehen, dann gemeinsam darüber reden",
+    ctaButton: "Meinen Chat auswerten",
+    ctaNote: "Kostenlos auf deinem Gerät · Ohne Konto · Ohne Urteil",
+    disclaimer:
+      "WhatsAnalyze ist unabhängig und nicht mit WhatsApp oder Meta verbunden. Eine KI-Auswertung ist eine Sichtweise zum Nachdenken, keine Therapie und keine professionelle Beratung.",
+  },
+  pageNameInactivity: "WhatsApp Inaktivität & Letzte Nachricht",
+  toolsMessageCounter: {
+    seoTitle: "WhatsApp Nachrichten- & Zeilenzähler – WhatsAnalyze",
+    seoDescription:
+      "Zähle Nachrichten, Zeilen und Zeichen in deinem WhatsApp-Chat. Erfahre, wer mehr schreibt und wann euer aktivster Tag war – 100 % privat im Browser.",
+    ogTitle: "WhatsApp Nachrichten- & Zeilenzähler – WhatsAnalyze",
+    ogDescription:
+      "Schneller, 100 % privater WhatsApp-Nachrichtenzähler. Finde heraus, wer mehr schreibt und entdecke euren Rekord-Tag.",
+    heroEyebrow: "Kostenloses WhatsApp-Tool",
+    heroTitle: "WhatsApp Nachrichten- & Zeilenzähler",
+    heroSubtitle:
+      "Erfahre das gesamte Nachrichtenvolumen, Zeilenanzahlen, Zeichenverteilungen und wer die meisten Nachrichten in deinen Chats sendet.",
+    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    reportEyebrow: "Echtzeit-Metriken",
+    reportTitle: "Nachrichtenvolumen & Zeilenverteilung",
+    reportText:
+      "Direkt aus deinem WhatsApp-Export im lokalen Speicher deines Browsers berechnet.",
+    metricTotalMessages: "NACHRICHTEN GESAMT",
+    metricTotalLines: "ZEILEN GESAMT",
+    metricDailyAverage: "NACHRICHTEN / TAG",
+    metricBusiestDay: "AKTIVSTER CHAT-TAG",
+    captionMessagesOverDays: "Über {days} Tage",
+    captionLinesPerMsg: "Durchschnittlich {avg} Zeilen / Nachricht",
+    captionLinesPerMsgOne: "Eine Zeile pro Nachricht",
+    captionDailyAvg: "Tägliches Nachrichtentempo",
+    captionDayRecord: "{count} Nachrichten gesendet",
+    participantsTitle: "Nachrichtenanteile der Teilnehmer",
+    participantsCount: "{count} TEILNEHMER",
+    colParticipant: "Teilnehmer",
+    colMessages: "Nachrichten",
+    colShare: "Anteil",
+    colLines: "Zeilen",
+    colChars: "Zeichen",
+    hookEyebrow: "Mehr als nur Zählen",
+    hookTitle: "Bereit für Wortwolken, Zeitverläufe & Wrapped?",
+    hookText:
+      "WhatsAnalyze verwandelt deinen Chat in interaktive Grafiken, Antwort-Metriken und ein persönliches WhatsApp Wrapped. 100 % privat im Browser.",
+    hookButton: "Vollständige WhatsApp-Analyse starten →",
+    hookNote: "Direkter Wechsel · Kein erneuter Upload nötig · Kostenlos",
+    stepsEyebrow: "Schritt-für-Schritt-Anleitung",
+    stepsTitle: "So zählst du deine WhatsApp-Nachrichten",
+    step1Title: "WhatsApp-Chat exportieren",
+    step1Text:
+      "Öffne WhatsApp, wähle den gewünschten Chat, tippe auf 'Chat exportieren' und wähle 'Ohne Medien'.",
+    step2Title: "Datei hier ablegen",
+    step2Text:
+      "Ziehe die erzeugte .txt- oder .zip-Datei in das obige Feld. Die Berechnung erfolgt lokal in Millisekunden.",
+    step3Title: "Ergebnisse sofort sehen",
+    step3Text:
+      "Sieh dir Gesprächsanteile, Zeilenzahlen und euren allzeitigen Rekordtag direkt an.",
+    guideLink: "Ausführliche WhatsApp-Export-Anleitung",
+    faqTitle: "Häufig gestellte Fragen",
+    faq1Q: "Können auch große Gruppenchats gezählt werden?",
+    faq1A:
+      "Ja. Das Tool verarbeitet sowohl Einzelchats als auch Gruppen mit vielen Teilnehmern und hunderttausenden Nachrichten.",
+    faq2Q: "Wie werden mehrzeilige Nachrichten gezählt?",
+    faq2A:
+      "Einzelne Nachrichten mit Absätzen werden präzise in Nachrichtenanzahl und Gesamtextzeilen aufgeschlüsselt.",
+    faq3Q: "Werden meine Chatdaten hochgeladen?",
+    faq3A:
+      "Niemals. Die gesamte Analyse läuft im Speicher deines Browsers. Kein Text verlässt dein Gerät.",
+    faq4Q: "Funktioniert das mit iPhone- und Android-Exporten?",
+    faq4A:
+      "Ja. Alle gängigen Datums- und Zeitformate von iOS, Android und WhatsApp Web werden automatisch erkannt.",
+    ctaTitle: "Bereit, deine Nachrichten zu zählen?",
+    ctaButton: "Jetzt Nachrichten zählen",
+    ctaNote:
+      "100 % privat · Kein Server-Upload · Keine Registrierung erforderlich",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+  },
+  situationTextingFirst: {
+    navLabel: "Schreibst du immer zuerst?",
+    seoTitle: "Schreibst du immer zuerst? Wer im WhatsApp-Chat anfängt",
+    seoDescription:
+      "Ich schreibe immer zuerst – ist die Freundschaft einseitig? Sieh, wer in deinem WhatsApp-Chat Gespräche beginnt und wie schnell ihr antwortet. Kostenlos, auf deinem Gerät.",
+    heroEyebrow: "Wer das Gespräch beginnt",
+    heroTitle: "Schreibst du immer zuerst?",
+    heroSubtitle:
+      "Wenn es sich anfühlt, als ginge jedes Gespräch von dir aus, zeigt dein Chat, wie es wirklich ist: wer anfängt und wie schnell ihr jeweils antwortet. Nebeneinander, auf deinem Gerät gezählt.",
+    heroNote: "Kostenlos · Ohne Konto · Die Zahlen verlassen dein Gerät nicht",
+    offerLabel: "Frag, wer sich in deinem Chat mit {name} mehr Mühe gibt",
+    resultsEyebrow: "Dein Chat in Zahlen",
+    resultsTitle: "Wer anfängt und wie schnell ihr antwortet",
+    resultsText:
+      "Lies beides zusammen. Wer seltener anfängt, aber innerhalb von Minuten antwortet, gibt sich auch Mühe.",
+    resultsFew:
+      "Bisher gezählte Gespräche: {count}. Das ist noch zu wenig, um viel daraus zu lesen.",
+    resultsHow:
+      "Ein Gespräch beginnt, wer nach mindestens sechs Stunden Ruhe als Erstes schreibt. Die Antwortzeit ist der Durchschnitt, wie lange jemand braucht, um jemand anderem zu antworten. Gezählt werden Antworten innerhalb eines Tages.",
+    numbersStarted: "der Gespräche begonnen",
+    numbersStartedOf: "{count} von {total} Gesprächen",
+    numbersReply: "Ø Antwortzeit",
+    numbersNoReplies: "Noch keine Antworten",
+    numbersLast: "Letzte Nachricht",
+    numbersMessages: "Nachrichten",
+    numbersMore: "Weitere Personen in diesem Chat: {count}",
+    nextTitle: "Mehr als nur Uhrzeiten?",
+    nextText:
+      "Die KI kann die Nachrichten selbst lesen und beantworten: „Wer gibt sich in diesem Chat mehr Mühe?“ Dein Chat ist schon geöffnet, du musst nichts neu hochladen.",
+    nextButton: "Fragen, wer sich mehr Mühe gibt",
+    nextNote:
+      "Kostenlos auf deinem Gerät oder als kostenlose Cloud-Vorschau, die nur anonymisierte Auszüge sendet.",
+    showEyebrow: "Was dein Chat zeigen kann",
+    showTitle: "Die Zahlen hinter dem Gefühl",
+    showText:
+      "Alles wird aus deinem exportierten Chat gezählt, in deinem Browser.",
+    show1Title: "Wer Gespräche beginnt",
+    show1Text:
+      "Der Anteil jeder Person an den Gesprächen und wie viele sie begonnen hat. Ein neues Gespräch beginnt nach sechs Stunden Ruhe.",
+    show2Title: "Wie schnell ihr antwortet",
+    show2Text:
+      "Die durchschnittliche Antwortzeit jeder Person direkt neben ihrem Anteil. So sieht man beides: seltener anfangen und schnell antworten.",
+    show3Title: "Wer zuletzt geschrieben hat",
+    show3Text:
+      "Wann ihr jeweils zuletzt geschrieben habt und wie viele Nachrichten von jeder Person stammen.",
+    show4Title: "Was in den Nachrichten steht",
+    show4Text:
+      "Wenn du mehr willst, liest die KI den Chat selbst und beantwortet „Wer gibt sich in diesem Chat mehr Mühe?“ in klaren Worten.",
+    exampleEyebrow: "Ein Beispiel",
+    exampleTitle: "Mia fängt öfter an. Leo antwortet schneller.",
+    exampleText:
+      "Zwei ausgedachte Personen, um zu zeigen, wie man die Zahlen liest. Mia beginnt etwa zwei Drittel der Gespräche, Leo antwortet meist innerhalb von Minuten. Keine der beiden Zahlen sagt, wem mehr am anderen liegt.",
+    exampleCaption: "Beispiel · Mia und Leo sind ausgedacht",
+    exampleVibe: "Entspanntes Hin und Her im Alltag",
+    exampleSummary:
+      "Mia und Leo schreiben sich fast täglich: Pläne fürs Wochenende, Geschichten von der Arbeit und ein Running Gag über Leos Zimmerpflanzen.",
+    exampleAnswer:
+      "Beide, nur auf verschiedene Weise. Mia beginnt die meisten Gespräche, oft mit einem Plan oder einer Frage zu Leos Tag. Leo fängt seltener an, antwortet aber innerhalb von Minuten und stellt die Rückfragen, die ein Gespräch am Laufen halten. Wenn Mia sich wünscht, dass Leo öfter zuerst schreibt, lohnt es sich, das anzusprechen. Der Chat kann das nicht für die beiden entscheiden.",
+    limitsEyebrow: "Ehrliche Grenzen",
+    limitsTitle: "Wer zuerst schreibt, ist nicht die ganze Geschichte",
+    limitsText:
+      "Die Zahlen zeigen ein Muster in einem Chat. Sie messen nicht, wie viel jemandem an dir liegt, und sie sagen dir nicht, ob eine Freundschaft oder Beziehung einseitig ist.",
+    limit1Title: "Menschen sind verschieden",
+    limit1Text:
+      "Manche planen und melden sich. Andere fangen selten an, antworten aber schnell und herzlich. Beides gehört dazu, wenn man in Kontakt bleibt.",
+    limit2Title: "Das Leben passiert auch außerhalb des Chats",
+    limit2Text:
+      "Arbeitszeiten, Zeitzonen, Anrufe und gemeinsame Zeit tauchen in einem WhatsApp-Export nicht auf.",
+    limit3Title: "Muster, keine Urteile",
+    limit3Text:
+      "Ein Anteil von 70 % beschreibt, was in diesem Chat passiert ist. Was das bedeutet, entscheidest du, und vielleicht sprecht ihr darüber.",
+    limit4Title: "Ein kurzer Chat sagt wenig",
+    limit4Text:
+      "Ein paar Wochen oder ein paar Dutzend Gespräche können in jede Richtung kippen. Je länger der Chat, desto mehr sagen die Zahlen.",
+    supportTitle: "Wenn es um mehr geht als einen Chat",
+    privacyEyebrow: "Privat von Anfang an",
+    privacyTitle: "Dein Chat bleibt deiner",
+    privacy1Title: "Auf deinem Gerät gezählt",
+    privacy1Text:
+      "Die Zahlen werden in deinem Browser berechnet. Dein Chat wird dafür nirgendwohin gesendet.",
+    privacy2Title: "Hier gespeichert, wenn du willst",
+    privacy2Text:
+      "Standardmäßig wird dein Chat nur auf diesem Gerät gespeichert, damit du ohne neuen Upload zurückkommen kannst. Mit „Nicht behalten“ machst du das rückgängig, und vergessen kannst du ihn jederzeit.",
+    privacy3Title: "KI zu deinen Bedingungen",
+    privacy3Text:
+      "Mit der KI auf deinem Gerät verlässt dein Chat das Gerät nicht. Die kostenlose Cloud-Vorschau sendet nur anonymisierte Auszüge (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und der KI-Anbieter trainiert nicht damit.",
+    stepsTitle: "So prüfst du deinen Chat",
+    step1Title: "Chat exportieren",
+    step1Text:
+      "Öffne in WhatsApp den Chat, tippe oben auf den Namen, dann auf „Chat exportieren“ und „Ohne Medien“.",
+    step2Title: "Hier ablegen",
+    step2Text:
+      "Zieh die Datei in das Feld oben auf dieser Seite oder wähle sie aus. Sie wird in deinem Browser gelesen.",
+    step3Title: "Beide Zahlen lesen",
+    step3Text:
+      "Schau dir zusammen an, wer anfängt und wie schnell ihr antwortet. Wenn du magst, frag die KI nach der Geschichte dahinter.",
+    stepsGuide: "Ausführliche Export-Anleitung für iPhone und Android",
+    faqTitle: "Häufige Fragen",
+    faq1Q: "Wie finde ich heraus, ob ich immer zuerst schreibe?",
+    faq1A:
+      "Exportiere den WhatsApp-Chat und zieh ihn in das Feld auf dieser Seite. Die Seite zählt, wer in jedem Gespräch zuerst geschrieben hat, und zeigt den Anteil jeder Person neben ihrer Antwortzeit. Ein neues Gespräch beginnt, sobald jemand nach mindestens sechs Stunden Ruhe schreibt.",
+    faq2Q: "Ich schreibe immer zuerst – ist das eine einseitige Freundschaft?",
+    faq2A:
+      "Nicht für sich allein. Manche fangen gern Gespräche an, andere können besser antworten, und Arbeit, Zeitzonen und gemeinsame Zeit spielen auch mit. Die Zahlen helfen dir, ein Muster zu sehen. Ob es sich fair anfühlt, könnt nur ihr beide klären.",
+    faq3Q: "Was zählt als Beginn eines Gesprächs?",
+    faq3A:
+      "Die erste Nachricht des Chats und jede Nachricht nach mindestens sechs Stunden ohne Nachrichten. Die Antwortzeit ist der Durchschnitt, wie lange jemand braucht, um jemand anderem zu antworten. Gezählt werden Antworten innerhalb eines Tages.",
+    faq4Q: "Wird mein Chat hochgeladen?",
+    faq4A:
+      "Nicht für die Zahlen: Die werden in deinem Browser gezählt. Dein Chat wird standardmäßig nur auf diesem Gerät gespeichert, und das kannst du rückgängig machen. Wenn du die KI fragst, bleibt mit der KI auf deinem Gerät alles auf deinem Gerät, und die kostenlose Cloud-Vorschau sendet nur anonymisierte Auszüge (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt). Der KI-Anbieter trainiert nicht damit.",
+    faq5Q: "Funktioniert das auch mit Freunden, Familie und Gruppenchats?",
+    faq5A:
+      "Ja, mit jedem WhatsApp-Chat, den du exportieren kannst. In einer Gruppe bekommt jede Person ihren eigenen Anteil an begonnenen Gesprächen und ihre eigene Antwortzeit.",
+    faq6Q: "Ist das kostenlos?",
+    faq6A:
+      "Die Zahlen auf dieser Seite sind kostenlos und brauchen kein Konto. Die KI-Auswertung ist auf deinem Gerät kostenlos, und für die Cloud-KI gibt es eine kostenlose Vorschau. Der vollständige Cloud-Bericht ist Teil von WhatsAnalyze Pro ({price}/Monat).",
+    ctaTitle: "Sieh, wer in deinem Chat die Gespräche beginnt",
+    ctaButton: "Meinen Chat prüfen",
+    ctaNote: "Kostenlos · Ohne Konto · Auf deinem Gerät gezählt",
+    disclaimer:
+      "WhatsAnalyze zeigt Muster in einem Chat, keine Urteile über Menschen oder Beziehungen. Es ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+  },
+  toolsWordCounter: {
+    seoTitle: "WhatsApp Wort- & Wortschatzzähler – WhatsAnalyze",
+    seoDescription:
+      "Entdecke Gesamtwortzahlen, Wortschatzvielfalt, durchschnittliche Nachrichtenlängen und die häufigsten Wörter in deinen WhatsApp-Chats 100 % privat.",
+    ogTitle: "WhatsApp Wort- & Wortschatzzähler – WhatsAnalyze",
+    ogDescription:
+      "Analysiere Wortzahlen, Wortschatzvielfalt und die häufigsten Wörter deiner WhatsApp-Chats ohne Datenupload.",
+    heroEyebrow: "Kostenloses WhatsApp-Tool",
+    heroTitle: "WhatsApp Wort- & Wortschatzzähler",
+    heroSubtitle:
+      "Analysiere Gesamtwortzahlen, Wortschatzvielfalt, Rekordnachrichten und die prägenden Begriffe eurer Unterhaltungen.",
+    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    reportEyebrow: "Wortschatz-Metriken",
+    reportTitle: "Wort- & Wortschatz-Analyse",
+    reportText:
+      "Direkt aus deinem Chat im lokalen Speicher deines Browsers berechnet.",
+    metricTotalWords: "WÖRTER GESAMT",
+    metricUniqueWords: "WORTSCHATZ-VIELFALT",
+    metricAvgWords: "DURCHSCHN. WÖRTER / MSG",
+    metricLongestMessage: "LÄNGSTE NACHRICHT",
+    captionUniqueRatio: "{count} verschiedene Einzelwörter",
+    captionAvgPace: "Durchschnittliche Satzlänge",
+    captionLongestBy: "Von {author} ({words} Wörter)",
+    topWordsTitle: "Häufigste Wörter im Chat",
+    topWordsSubtitle: "Automatische Filterung von Füllwörtern aktiv",
+    participantsTitle: "Wortschatz-Analyse pro Teilnehmer",
+    participantsCount: "{count} TEILNEHMER",
+    colParticipant: "Teilnehmer",
+    colWords: "Wörter",
+    colUniqueWords: "Einzelwörter",
+    colAvgWords: "Wörter/Nachricht",
+    colShare: "Anteil",
+    hookEyebrow: "Mehr als nur Wörter zählen",
+    hookTitle: "Entdecke Wortwolken & Jahresrückblicke",
+    hookText:
+      "WhatsAnalyze generiert interaktive Wortwolken, 24h-Aktivitätskurven und personalisierte Wrapped-Storys. 100 % privat im Browser.",
+    hookButton: "Vollständige WhatsApp-Analyse starten →",
+    hookNote: "Direkter Wechsel · Kein erneuter Upload nötig · Kostenlos",
+    stepsEyebrow: "Schritt-für-Schritt-Anleitung",
+    stepsTitle: "So analysierst du den Wortschatz deines Chats",
+    step1Title: "WhatsApp-Chat exportieren",
+    step1Text:
+      "Öffne den Chat, tippe auf den Kontaktnamen, wähle 'Chat exportieren' und tippe auf 'Ohne Medien'.",
+    step2Title: "Chat-Datei ablegen",
+    step2Text:
+      "Ziehe die .txt- oder .zip-Datei in das obige Feld. Die Wortschatzanalyse startet sofort im Browser.",
+    step3Title: "Wortschatz entdecken",
+    step3Text:
+      "Sieh dir eure Lieblingswörter, Wortzahlen und die längste verfasste Nachricht an.",
+    guideLink: "Ausführliche WhatsApp-Export-Anleitung",
+    faqTitle: "Häufig gestellte Fragen",
+    faq1Q: "Wie wird die Wortschatzvielfalt berechnet?",
+    faq1A:
+      "Jedes unterschiedliche Wort, das im Chat verwendet wird, wird gezählt. Dies zeigt die sprachliche Vielfalt eurer Unterhaltung.",
+    faq2Q: "Werden Füllwörter wie 'und', 'der', 'die' herausgefiltert?",
+    faq2A:
+      "Ja. Bei den Top-Wörtern werden typische Füllwörter gefiltert, damit die tatsächlich aussagekräftigen Begriffe sichtbar werden.",
+    faq3Q: "Verlassen meine Nachrichten mein Gerät?",
+    faq3A:
+      "Nein. Die gesamte Textzerlegung und Frequenzzählung findet lokal im Speicher deines Browsers statt.",
+    faq4Q: "Funktioniert das auch für mehrsprachige Chats?",
+    faq4A:
+      "Ja. Das Tool verarbeitet Chats auf Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Italienisch und vielen weiteren Sprachen.",
+    ctaTitle: "Bereit, euren Wortschatz zu analysieren?",
+    ctaButton: "Jetzt Wörter zählen",
+    ctaNote:
+      "100 % privat · Kein Server-Upload · Keine Registrierung erforderlich",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+  },
+  situationLosingInterest: {
+    navLabel: "Lässt das Interesse nach?",
+    appName: "WhatsApp-Antwortzeiten und Funkstille prüfen",
+    seoTitle:
+      "Verliert er oder sie das Interesse? WhatsApp-Antwortzeiten ansehen",
+    seoDescription:
+      "Antwortet die andere Person immer später oder schreibt weniger als früher? Sieh dir an, wie schnell jede Person im Schnitt antwortet, die längsten Funkstillen und wer zuerst schreibt. Kostenlos und privat auf deinem Gerät.",
+    heroEyebrow: "Antworten kommen immer später?",
+    heroTitle: "Lässt das Interesse nach?",
+    heroSubtitle:
+      "Längere Antwortzeiten, weniger Nachrichten, längere Funkstille: Da denkt man schnell das Schlimmste. Die Zeitstempel deines Chats zeigen, was sich wirklich verändert hat und wann, damit du es dir in Ruhe ansehen kannst, bevor du Schlüsse ziehst.",
+    heroNote:
+      "Kostenlos · Kein Konto · Die Zahlen werden auf deinem Gerät berechnet",
+    offerLabel: "Frag die KI zu deinem Chat mit {name}",
+    resultEyebrow: "Dein Chat",
+    resultTitle: "Was dein Chat zeigt",
+    resultText:
+      "Auf deinem Gerät aus den Sendezeiten der Nachrichten berechnet. Muster, kein Urteil.",
+    resultNowLabel: "Stand heute",
+    resultNow: "Die letzte Nachricht kam {time} von {name}.",
+    resultNowNote:
+      "Bis heute gerechnet. Wenn du den Chat schon vor einer Weile exportiert hast, wirkt er ruhiger, als er ist.",
+    status_active: "In den letzten zwei Tagen gab es Nachrichten.",
+    status_dormant:
+      "Seit ein paar Tagen ist es ruhig, in einer vollen Woche ganz normal.",
+    status_inactive: "Seit über einer Woche ist es ruhig.",
+    status_ghosted: "Seit über einem Monat ist es ruhig.",
+    resultPeopleTitle: "Person für Person",
+    resultReply: "Antwortzeit im Schnitt",
+    resultReplyNone: "Zu wenige Antworten",
+    resultStarted: "Hat zuerst geschrieben",
+    resultMessages: "Nachrichten",
+    resultMorePeople: "Und {count} weitere Personen in dieser Gruppe.",
+    resultPeopleNote:
+      "Antwortzeit im Schnitt: wie lange jemand braucht, um der anderen Person zu antworten. Gezählt werden nur Antworten innerhalb eines Tages. Hat zuerst geschrieben: wie oft jemand den Chat nach sechs Stunden oder mehr Ruhe wieder aufgenommen hat.",
+    resultGapsTitle: "Die längsten Funkstillen",
+    resultGapEnded: "Danach hat {name} zuerst geschrieben",
+    resultSpan: "{count} Nachrichten über {days} Tage",
+    resultAiButton: "Frag die KI zu diesem Chat",
+    resultAiNote:
+      "Sie beantwortet „Gibt es etwas, worüber ich mir Sorgen machen sollte?“ und fragt vorher, wer von euch du bist. Du musst den Chat nicht noch einmal hinzufügen.",
+    resultTimelineLink: "Deine Nachrichten im Zeitverlauf ansehen",
+    showEyebrow: "Was dein Chat zeigen kann",
+    showTitle: "Die Fakten hinter dem Gefühl",
+    showText: "Alles hier wird aus deinem Export gezählt. Nichts wird geraten.",
+    show1Title: "Antwortzeiten, für jede Person",
+    show1Text:
+      "Wie lange jede Person im Schnitt braucht, um der anderen zu antworten. Es zählen nur Antworten innerhalb eines Tages, damit eine einzelne lange Pause das Bild nicht verzerrt.",
+    show2Title: "Die längsten Funkstillen",
+    show2Text:
+      "Die drei längsten Pausen im Chat, wann sie waren und wer danach zuerst geschrieben hat.",
+    show3Title: "Wer zuerst schreibt",
+    show3Text:
+      "Wer das Gespräch nach sechs Stunden oder mehr ohne Nachricht wieder aufnimmt, als Anteil für jede Person.",
+    show4Title: "Wo ihr gerade steht",
+    show4Text: "Wann die letzte Nachricht kam und von wem.",
+    show5Title: "Nachrichten im Zeitverlauf",
+    show5Text:
+      "Die vollständige Analyse zeigt deine Nachrichten Tag für Tag, von der ersten bis zur letzten. So siehst du, ob sich etwas verändert hat und wann.",
+    show5Link: "Zur Analyse",
+    exampleEyebrow: "Ein Beispiel",
+    exampleTitle: "So liest sich der Chat von Sam und Alex",
+    exampleText:
+      "Ausgedachte Zahlen für zwei erfundene Personen, so dargestellt wie später dein eigener Chat.",
+    exampleBadge: "Beispiel · Sam und Alex sind erfunden",
+    exampleReadingTitle: "In Ruhe gelesen",
+    exampleNote1:
+      "Alex antwortet im Schnitt langsamer und beginnt trotzdem fast die Hälfte der Gespräche. Langsamer heißt nicht weniger interessiert.",
+    exampleNote2:
+      "Die längste Funkstille dauerte im August vier Tage. Ein Urlaub? Eine stressige Woche? Die Zahlen können es nicht sagen, und sie tun auch nicht so.",
+    exampleNote3:
+      "Nichts davon sagt, wie sich die beiden fühlen. Wenn Sam sich Gedanken macht, bringt ein Gespräch mit Alex mehr als jedes Diagramm.",
+    limitsEyebrow: "Bevor du zu viel hineinliest",
+    limitsTitle: "Langsamere Antworten haben meist ganz normale Gründe",
+    limitsText:
+      "Ein voller Monat im Job, Prüfungen, Urlaub, eine stressige Woche, eine neue Gewohnheit wie stummgeschaltete Benachrichtigungen: All das zeigt sich im Chat als langsamere Antworten und längere Pausen.",
+    limit1Title: "Muster, keine Urteile",
+    limit1Text:
+      "Die Zahlen zeigen, wann und wie oft es Nachrichten gab, aber nie, warum. Was jemand fühlt oder vorhat, können sie nicht sagen.",
+    limit2Title: "Ein kurzer Chat sagt wenig",
+    limit2Text:
+      "Bei nur ein paar Wochen Nachrichten verschiebt eine volle Woche jeden Durchschnitt. Je länger der Chat, desto mehr bedeuten die Zahlen.",
+    limit3Title: "Ein Chat ist nicht das ganze Bild",
+    limit3Text:
+      "Anrufe, gemeinsame Zeit und andere Apps tauchen in einem Export nicht auf. Weniger schreiben kann auch heißen, woanders mehr zu reden.",
+    limit4Title: "Reden hilft mehr als Zählen",
+    limit4Text:
+      "Wenn sich etwas anders anfühlt, sagt ein freundliches „Ist alles okay? Ich vermisse unsere Gespräche“ meist mehr als jede Statistik, und es kommt ohne Zahlen als Beweis besser an.",
+    supportTitle:
+      "Wenn dich das sehr belastet oder du dich nicht sicher fühlst",
+    aiEyebrow: "Ein zweiter Blick",
+    aiTitle: "Frag die KI, was sie sieht",
+    aiText:
+      "Zeitstempel verraten nur so viel. Die KI liest die Nachrichten selbst und beantwortet eine Frage: „Gibt es etwas, worüber ich mir Sorgen machen sollte?“ Vorher fragt sie, wer von euch du bist, und merkt es sich fürs nächste Mal.",
+    aiCard1Title: "Kostenlos, auf deinem Gerät",
+    aiCard1Text:
+      "Die KI auf dem Gerät läuft in deinem Browser. Dein Chat verlässt dein Gerät nicht.",
+    aiCard2Title: "Oder eine kostenlose Cloud-Vorschau",
+    aiCard2Text:
+      "Gesendet werden nur anonymisierte Auszüge: Namen werden ersetzt, Telefonnummern, E-Mail-Adressen, Links und Kontonummern (IBAN) entfernt. Der KI-Anbieter trainiert nicht damit.",
+    aiCard3Title: "Da, wenn du wiederkommst",
+    aiCard3Text:
+      "Dein Chat wird auf diesem Gerät gespeichert, damit du ihn später ohne neuen Upload wieder öffnen kannst. Wähle „Nicht behalten“, wenn du das nicht möchtest.",
+    aiButton: "KI fragen",
+    faqTitle: "Häufige Fragen",
+    faq1Q: "Heißt eine langsamere Antwort, dass jemand das Interesse verliert?",
+    faq1A:
+      "Für sich allein nicht. Antworten werden aus allen möglichen Gründen langsamer: Arbeit, Prüfungen, Reisen, Gesundheit, Stress oder einfach eine neue Handy-Gewohnheit. Die Zahlen zeigen, was sich verändert hat und wann. Warum, kann dir nur die andere Person sagen.",
+    faq2Q: "Wie wird die durchschnittliche Antwortzeit berechnet?",
+    faq2A:
+      "Jedes Mal, wenn eine Person der anderen innerhalb von 24 Stunden antwortet, zählt die Zeit zwischen den beiden Nachrichten als Antwort. Der Durchschnitt davon wird für jede Person angezeigt. Pausen von mehr als einem Tag zählen stattdessen als Funkstille.",
+    faq3Q:
+      "Sehe ich, ob die Antworten in letzter Zeit langsamer geworden sind?",
+    faq3A:
+      "Diese Seite zeigt Durchschnitte für den ganzen Chat und wann die längsten Funkstillen waren. Wie sich die Zahl der Nachrichten über die Zeit verändert hat, zeigt die vollständige Analyse: Ihr Zeitstrahl zeigt deine Nachrichten Tag für Tag, von der ersten bis zur letzten.",
+    faq4Q: "Wird mein Chat irgendwo hochgeladen?",
+    faq4A:
+      "Nein. Die Zahlen auf dieser Seite werden in deinem Browser berechnet, auf deinem Gerät. Der Chat wird auf diesem Gerät gespeichert, damit du ihn später wieder öffnen kannst. Du kannst jederzeit festlegen, dass er nicht behalten wird, oder ihn vergessen. Nur wenn du die Cloud-KI wählst, auch ihre kostenlose Vorschau, werden anonymisierte Auszüge gesendet: Namen ersetzt, Telefonnummern, E-Mail-Adressen, Links und Kontonummern (IBAN) entfernt. Der KI-Anbieter trainiert nicht damit.",
+    faq5Q: "Soll ich der Person die Zahlen zeigen?",
+    faq5A:
+      "Wir würden eher damit anfangen, wie es dir geht. Statistiken klingen schnell nach Vorwurf, ein einfaches „Ich vermisse unsere Gespräche, ist alles okay?“ lädt dagegen zu einer ehrlichen Antwort ein.",
+    faq6Q: "Welche Chats funktionieren?",
+    faq6A:
+      "Jeder WhatsApp-Chat, den du exportierst, von iPhone oder Android, Einzel- oder Gruppenchat, in jeder Sprache. Exportiere ihn ohne Medien und zieh die .zip- oder .txt-Datei in das Feld oben auf dieser Seite.",
+    ctaTitle: "Sieh dir an, was sich wirklich verändert hat",
+    ctaButton: "Chat prüfen",
+    ctaNote: "Kostenlos · Kein Konto · Auf deinem Gerät berechnet",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Projekt und steht in keiner Verbindung zu WhatsApp oder Meta. Die Zahlen beschreiben Muster in einem Chat. Was jemand fühlt oder vorhat, können sie nicht sagen, und sie ersetzen kein Gespräch miteinander.",
+  },
+  toolsChatHeatmap: {
+    seoTitle: "WhatsApp Aktivitätszeiten & 24h-Heatmap – WhatsAnalyze",
+    seoDescription:
+      "Finde heraus, wann deine WhatsApp-Chats im 24-Stunden-Verlauf am aktivsten sind. Vergleiche Tag- und Nachtaktivität 100 % privat im Browser.",
+    ogTitle: "WhatsApp Aktivitätszeiten & 24h-Heatmap – WhatsAnalyze",
+    ogDescription:
+      "Analysiere Spitzenzeiten und Tag- vs. Nachtaktivität deiner WhatsApp-Chats ohne Server-Upload.",
+    heroEyebrow: "Kostenloses WhatsApp-Tool",
+    heroTitle: "WhatsApp Aktivitätszeiten & 24h-Heatmap",
+    heroSubtitle:
+      "Entdecke, zu welchen Uhrzeiten eure Unterhaltung am lebendigsten ist. Vergleiche Tag- und Nachtmuster auf einen Blick.",
+    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    reportEyebrow: "Aktivitäts-Metriken",
+    reportTitle: "24-Stunden-Aktivität & Heatmap-Bericht",
+    reportText:
+      "Direkt aus deinen Chat-Zeitstempeln im lokalen Speicher deines Browsers berechnet.",
+    metricPeakHour: "AKTIVSTE UHRZEIT",
+    metricPeakDay: "AKTIVSTER WOCHENTAG",
+    metricDaytime: "TAGESAKTIVITÄT",
+    metricNighttime: "NACHTAKTIVITÄT",
+    captionPeakCount: "{count} Nachrichten zur Spitzenzeit",
+    captionPeakDayPct: "{pct} % aller Nachrichten",
+    captionDayHours: "6:00 – 22:00 Uhr",
+    captionNightHours: "22:00 – 6:00 Uhr",
+    chartTitle: "24-Stunden-Aktivitätsverlauf",
+    chartSubtitle: "Gesendete Nachrichten nach Tagesstunde",
+    participantsTitle: "Tag-/Nacht-Verteilung nach Teilnehmer",
+    participantsCount: "{count} TEILNEHMER",
+    colParticipant: "Teilnehmer",
+    colPeakHour: "Spitzenzeit",
+    colDayShare: "Taganteil",
+    colNightShare: "Nachtanteil",
+    colTotal: "Nachrichten gesamt",
+    hookEyebrow: "Mehr als nur Uhrzeiten",
+    hookTitle: "Entdecke 365-Tage-Verläufe & Antwortzeiten",
+    hookText:
+      "WhatsAnalyze verwandelt deinen gesamten Chat in interaktive Kurven, Antwort-Metriken und ein persönliches WhatsApp Wrapped. 100 % privat im Browser.",
+    hookButton: "Vollständige WhatsApp-Analyse starten →",
+    hookNote: "Direkter Wechsel · Kein erneuter Upload nötig · Kostenlos",
+    stepsEyebrow: "Schritt-für-Schritt-Anleitung",
+    stepsTitle: "So analysierst du die Aktivitätszeiten deines Chats",
+    step1Title: "WhatsApp-Chat exportieren",
+    step1Text:
+      "Öffne den Chat, tippe auf den Kontaktnamen, wähle 'Chat exportieren' und tippe auf 'Ohne Medien'.",
+    step2Title: "Datei ablegen",
+    step2Text:
+      "Ziehe die .txt- oder .zip-Datei in das obige Feld. Die Zeitstempelanalyse erfolgt in Millisekunden.",
+    step3Title: "Heatmap erkunden",
+    step3Text:
+      "Sieh dir Spitzenzeiten an und finde heraus, wer besonders spät nachts noch aktiv ist.",
+    guideLink: "Ausführliche WhatsApp-Export-Anleitung",
+    faqTitle: "Häufig gestellte Fragen",
+    faq1Q: "Wie sind Tag- und Nachtzeiten definiert?",
+    faq1A:
+      "Als Tageszeit gilt der Zeitraum von 6:00 bis 22:00 Uhr. Nachtzeit umfasst 22:00 bis 6:00 Uhr.",
+    faq2Q: "Werden Zeitzonen berücksichtigt?",
+    faq2A:
+      "Die Zeitstempel im Chat-Export spiegeln die Zeitzone des Smartphones wider, auf dem der Export erstellt wurde.",
+    faq3Q: "Kann ich sehen, wer nachts am meisten schreibt?",
+    faq3A:
+      "Ja. Die Teilnehmer-Tabelle schlüsselt für jede Person die prozentuale Tag- und Nachtaktivität auf.",
+    faq4Q: "Verlassen Zeitstempel mein Gerät?",
+    faq4A:
+      "Nein. Alle Berechnungen laufen lokal im Browser ab. Keine Daten werden an Server gesendet.",
+    ctaTitle: "Bereit, eure aktivsten Stunden zu entdecken?",
+    ctaButton: "Jetzt Aktivität analysieren",
+    ctaNote:
+      "100 % privat · Kein Server-Upload · Keine Registrierung erforderlich",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+  },
+  situationWhatToReply: {
+    navLabel: "Was soll ich antworten?",
+    seoTitle:
+      "Was soll ich antworten? KI-Hilfe für deine WhatsApp-Antwort – WhatsAnalyze",
+    seoDescription:
+      "Was antworte ich darauf? Eine KI, die euren WhatsApp-Chat gelesen hat, macht aus deinem Entwurf eine ruhigere, klarere Antwort in deinem Ton. Kostenlos auf unterstützten Geräten.",
+    ogTitle: "Was soll ich antworten? Hilfe bei deiner WhatsApp-Antwort",
+    ogDescription:
+      "Lade deinen WhatsApp-Chat und hol dir Hilfe bei der Antwort: eine ruhigere, klarere Fassung von dem, was du sagen willst, von einer KI, die euren Chat gelesen hat.",
+    heroEyebrow: "Hilfe beim Antworten",
+    heroTitle: "Was soll ich antworten?",
+    heroSubtitle:
+      "Die Nachricht ist offen, und dir fehlen die Worte. Lade euren Chat, und eine KI, die ihn gelesen hat, hilft dir weiter: Schreib, was du sagen willst, und bekomm eine ruhigere, klarere Fassung in deinem Ton, mit einer kurzen Erklärung.",
+    heroNote:
+      "Kostenlos auf deinem Gerät, wenn dein Browser es kann · Ein paar kostenlose Cloud-Antworten pro Tag · Mehr mit Pro",
+    continueButton: "Mit diesem Chat Hilfe beim Antworten holen",
+    offerChat: "Hilfe beim Antworten an {name}",
+    offerGroup: "Hilfe beim Antworten in {name}",
+    exampleEyebrow: "Ein Beispiel",
+    exampleTitle: "So sieht die Hilfe aus",
+    exampleText:
+      "Tom meldet sich nach einer stillen Woche. Mias erster Entwurf sagt, wie es ihr geht, mit einem Seitenhieb. Der Coach behält das Gefühl und lässt den Seitenhieb weg.",
+    exampleBadge: "Beispiel · Mia und Tom sind erfunden",
+    exampleIncoming:
+      "Sorry, dass ich diese Woche so still war, auf der Arbeit war viel los. Steht Samstag noch?",
+    exampleDraft: "Ach, du lebst ja noch. Klar, von mir aus.",
+    exampleReply:
+      "Schön, von dir zu hören! Ehrlich gesagt hast du mir diese Woche gefehlt. Samstag passt, am üblichen Ort?",
+    exampleWhy:
+      "Warum: Dein Entwurf sagt, dass du dich vergessen gefühlt hast, und das darf ruhig gesagt werden. In eurem Chat geht Tom darauf ein, wenn du sagst, wie es dir geht, während auf Sarkasmus meist ein stiller Tag folgte. So bleibt deine Botschaft, und er hat etwas, worauf er antworten kann.",
+    showEyebrow: "Was dein Chat zeigen kann",
+    showTitle: "Hilfe, die weiß, wie ihr miteinander schreibt",
+    showText:
+      "Der KI-Coach arbeitet mit eurem Chat, nicht mit einer Vorlage: mit anonymisierten Ausschnitten und der KI-Auswertung, unter der er sich öffnet.",
+    show1Title: "Wie ihr schreibt",
+    show1Text:
+      "Die Auswertung beschreibt den Ton eures Chats und den Schreibstil jeder Person, damit ein Vorschlag nach eurem Chat klingt.",
+    show2Title: "Dein Entwurf, ruhiger und klarer",
+    show2Text:
+      "Schreib, was du sagen willst. Der Coach behält, was du meinst, und gibt es dir ruhiger und klarer zurück, in deinem Ton.",
+    show3Title: "Eine kurze Erklärung",
+    show3Text:
+      "Zu jedem Vorschlag sagt er kurz, was sich geändert hat und warum, mit Blick darauf, wie euer Chat meistens läuft.",
+    show4Title: "Fragen zur Nachricht",
+    show4Text:
+      "Du weißt nicht, wie eine Nachricht gemeint ist? Frag. Der Coach verweist auf Momente in eurem Chat und soll es sagen, wenn der Chat darauf keine Antwort gibt.",
+    stepsEyebrow: "So kommst du hin",
+    stepsTitle: "Vom Chat zur Antwort",
+    step1Title: "Chat hochladen",
+    step1Text:
+      "Exportiere den Chat in WhatsApp ohne Medien, nachdem die Nachricht da ist, auf die du antworten willst, und zieh ihn oben in das Feld. Er wird in deinem Browser gelesen.",
+    step2Title: "Auswertung holen",
+    step2Text:
+      "Der Coach erscheint unter einer KI-Auswertung eures Chats. Lass ihn kostenlos auf deinem Gerät laufen, wenn dein Browser das kann, oder in der Cloud: Zur kostenlosen Vorschau gehören ein paar kostenlose Coach-Antworten pro Tag, mit Pro bekommst du mehr.",
+    step3Title: "Fragen oder Antwort entwerfen",
+    step3Text:
+      "Wähl unter der Auswertung „{reply}“, schreib, was du sagen möchtest, und bekomm eine ruhigere, klarere Fassung. Oder wähl „{ask}“, um die Nachricht erst einmal durchzusprechen.",
+    plansTitle: "Was kostenlos ist und was Pro braucht",
+    plan1Title: "Auf deinem Gerät: kostenlos",
+    plan1Text:
+      "Auswertung und Coach laufen nach einem einmaligen Modell-Download in deinem Browser, und nichts verlässt dein Gerät. Dafür braucht es WebGPU: einen aktuellen Computer, die meisten neueren Android-Handys mit Chrome oder ein iPhone ab iOS 26. Das Modell ist klein, seine Antworten fallen einfacher aus.",
+    plan2Title: "Kostenlose Cloud-Vorschau",
+    plan2Text:
+      "Ein Teil der Auswertung von einer stärkeren KI, aus anonymisierten Auszügen, dazu ein paar kostenlose Coach-Antworten pro Tag.",
+    plan3Title: "Pro: {price} im Monat",
+    plan3Text:
+      "Die volle Auswertung und der Coach in der Cloud, auf jedem Handy. Jede Nachricht an den Coach zählt als eine der Cloud-Analysen des Tages.",
+    ownWordsEyebrow: "Deine Worte",
+    ownWordsTitle: "Schick es in deinen eigenen Worten",
+    ownWordsText:
+      "Ein Vorschlag ist ein Anfang, kein Drehbuch. Menschen merken, wenn eine Nachricht nicht nach der Person klingt, die sie schickt, und eine Antwort, die nach Maschine klingt, kann anders ankommen. Behalte, was hilft, ändere, was nicht passt, und schick es so, wie du es sagen würdest.",
+    limitsEyebrow: "Ehrliche Grenzen",
+    limitsTitle: "Was es nicht kann",
+    limit1Title: "Muster, keine Urteile",
+    limit1Text:
+      "Der Coach kann sagen, wie euer Chat meistens läuft. Was die andere Person fühlt oder als Nächstes tut, kann er nicht wissen.",
+    limit2Title: "Nur, was geschrieben wurde",
+    limit2Text:
+      "Die KI liest Ausschnitte aus dem ganzen Chat, immer mit den neuesten Nachrichten. Sprachnachrichten, Fotos und Sticker liest sie nicht, und das Modell auf dem Gerät liest weniger als das in der Cloud.",
+    limit3Title: "Ein kurzer Chat sagt wenig",
+    limit3Text:
+      "Bei wenigen Nachrichten hat der Coach wenig, woran er sich halten kann, und Vorschläge werden allgemeiner.",
+    limit4Title: "KI liegt auch mal daneben",
+    limit4Text:
+      "Sie kann Ironie, Insider-Witze oder alles übersehen, was außerhalb des Chats passiert ist. Deine Situation kennst du am besten.",
+    privacyEyebrow: "Privat von Anfang an",
+    privacyTitle: "Dein Chat bleibt deiner",
+    privacyText:
+      "Ein exportierter Chat enthält auch die Nachrichten der anderen Person. Deshalb wird er sorgsam behandelt.",
+    privacy1Title: "Nur auf diesem Gerät gespeichert",
+    privacy1Text:
+      "Dein Chat wird in diesem Browser gespeichert, damit du wiederkommen kannst, nie auf unseren Servern. Willst du das nicht? Wähl unter dem Upload-Feld „{dontKeep}“.",
+    privacy2Title: "KI auf dem Gerät bleibt auf dem Gerät",
+    privacy2Text:
+      "Mit der kostenlosen KI auf deinem Gerät verlassen dein Chat, die Auswertung und was du dem Coach schreibst nie dein Gerät.",
+    privacy3Title: "Anonymisiert für die Cloud",
+    privacy3Text:
+      "Die Cloud-KI bekommt nur anonymisierte Ausschnitte und was du dem Coach schreibst: Die Namen aus dem Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+    supportEyebrow: "Wenn es ernst ist",
+    supportTitle: "Manche Nachrichten brauchen mehr als eine gute Antwort",
+    supportText:
+      "Wenn dein Chat oder deine Frage auf Gewalt, Drohungen oder Selbstverletzung hindeutet, schreibt der Coach keine Antwort, sondern zeigt Hilfsangebote. Er erkennt nicht alles. Wenn du dich nicht sicher fühlst, hol dir jetzt Hilfe.",
+    supportDevice:
+      "Auf einem geteilten Gerät wählst du unter dem Upload-Feld „{dontKeep}“, dann wird der Chat in diesem Browser nicht behalten. Einen gespeicherten Chat kannst du jederzeit über „{saved}“ vergessen.",
+    faqTitle: "Fragen zur Hilfe beim Antworten",
+    faq1Q: "Kann mir eine KI sagen, was ich antworten soll?",
+    faq1A:
+      "Sie kann dir helfen, dahin zu kommen. Schreib grob, was du sagen willst, und der Coach gibt es dir ruhiger und klarer zurück, in deinem Ton und dem üblichen Ton eures Chats, mit einer kurzen Erklärung, was sich geändert hat. Oder frag ihn zuerst zur Nachricht. Die Antwort bleibt deine: Ändere alles, was nicht nach dir klingt, bevor du sie abschickst.",
+    faq2Q: "Ist das kostenlos?",
+    faq2A:
+      "Ja. Auf deinem Gerät laufen Auswertung und Coach kostenlos im Browser, wenn er WebGPU unterstützt. In der Cloud zeigt die kostenlose Vorschau einen Teil der Auswertung und bringt ein paar kostenlose Coach-Antworten pro Tag mit, auf jedem Handy. Mit Pro ({price} im Monat) bekommst du die vollständige Auswertung und mehr Coach-Antworten pro Tag.",
+    faq3Q: "Sieht die KI die Nachricht, die ich gerade bekommen habe?",
+    faq3A:
+      "Nur wenn sie in deinem Export steckt. Exportiere den Chat also, nachdem die Nachricht angekommen ist. Die KI liest Ausschnitte aus dem ganzen Chat und nimmt die neuesten Nachrichten immer mit. Hast du den Chat gespeichert, bevor die Nachricht kam, exportiere ihn neu. Du kannst die Nachricht auch in deine Frage kopieren.",
+    faq4Q: "Wird mein Chat hochgeladen?",
+    faq4A:
+      "Dein Chat wird in deinem Browser gelesen und nur auf diesem Gerät gespeichert, und das kannst du rückgängig machen. Mit der KI auf dem Gerät verlässt nichts dein Gerät. Mit der Cloud-KI werden nur anonymisierte Ausschnitte und deine Nachrichten an den Coach gesendet: Die Namen aus dem Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+    faq5Q: "Merkt sich der Coach unser Gespräch?",
+    faq5A:
+      "Wenn der Chat auf diesem Gerät gespeichert ist, wird das Gespräch mit der Auswertung aufbewahrt, auf die es folgte. Es ist also noch da, wenn du wiederkommst. Vergisst du den Chat, verschwindet auch das Gespräch.",
+    faq6Q: "Und wenn es in der Nachricht um etwas Ernstes geht?",
+    faq6A:
+      "Wenn dein Chat oder deine Frage auf Gewalt, Drohungen oder Selbstverletzung hindeutet, schreibt der Coach keine Antwort, sondern zeigt Hilfsangebote. Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112) an.",
+    ctaTitle: "Finde die Worte, und mach sie zu deinen",
+    ctaButton: "Chat hochladen",
+    ctaNote:
+      "Gelesen in deinem Browser · Nur auf diesem Gerät gespeichert, wenn du willst",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Projekt und nicht mit WhatsApp oder Meta verbunden. Die Vorschläge des Coaches sind zum Nachdenken gedacht, nicht als professionelle Beratung.",
+  },
+  pageNameMessages: "WhatsApp Nachrichten- & Zeilenzähler",
+  pageNameWords: "WhatsApp Wort- & Wortschatzzähler",
+  pageNameHeatmap: "WhatsApp Aktivitätszeiten & 24h-Heatmap",
+};

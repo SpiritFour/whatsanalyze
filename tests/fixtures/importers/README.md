@@ -39,6 +39,10 @@ it no longer has; Signal has attachments that were never downloaded).
 | `whatsapp/ios-de-group-without-media`    | German iOS: `… weggelassen`, German deletion and edit notices, `dd.mm.yy` dates                             |
 | `whatsapp/android-en-group-with-media`   | Android `IMG-/VID-/PTT-/STK-… (file attached)`, a caption, authorless group notices, a missing photo        |
 | `whatsapp/android-us-couple-without-media` | Android US: 12-hour, month-first dates around midnight, `<Media omitted>`                                 |
+| `line/ios-ja-couple`                     | LINE, Japanese: tab-separated lines, CRLF, a quoted message over two lines, `[写真]`/`[スタンプ]`/…, an unsent message |
+| `line/android-en-group`                  | LINE, English (US): `Sat, 03/14/2026` day lines, 12-hour times, authorless notices, every bracketed media word |
+| `kakaotalk/ios-ko-group`                 | KakaoTalk iPhone, Korean: `2026. 3. 14. 오후 7:12, Name : text`, a notice, `사진 3장`, a deleted message      |
+| `kakaotalk/windows-en-couple`            | KakaoTalk for Windows, English: dashed day lines, `[Name] [9:00 AM] text`, CRLF                              |
 | `signal/android-all-chats`               | Signal's export: a 1:1 chat with every message type, a group of four, a number-only contact, Note to Self, release notes and an empty chat (offered to nobody), an undownloaded GIF |
 
 ## expected.json
@@ -46,7 +50,7 @@ it no longer has; Signal has attachments that were never downloaded).
 ```jsonc
 {
   "description": "What this export is and what it covers.",
-  "messenger": "whatsapp",            // or "signal"
+  "messenger": "whatsapp",            // or "signal", "line", "kakaotalk"
   "folder": true,                     // also test the zip-in-a-folder shape
   "offered": ["Emma Kessler", "…"],   // chats the "which chat?" dialog lists,
                                       // biggest first; leave out for one chat

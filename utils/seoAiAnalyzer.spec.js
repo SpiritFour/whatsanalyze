@@ -5,7 +5,19 @@ import { messages } from "./translations";
 // "ai whatsapp chat analyzer", "chat analysis ai", "whatsapp chat analyse",
 // "analizador de chats de whatsapp", "analyse conversation whatsapp",
 // "analisi chat whatsapp".
-const AI = { en: "AI", de: "KI", es: "IA", pt: "IA", fr: "IA", it: "IA" };
+const AI = {
+  en: "AI",
+  de: "KI",
+  es: "IA",
+  pt: "IA",
+  fr: "IA",
+  it: "IA",
+  ja: "AI",
+  ko: "AI",
+  "zh-hant": "AI",
+  hi: "AI",
+  he: "AI",
+};
 const ANALYSIS = {
   en: /Chat Analy/,
   de: /Chat Analyse/,
@@ -13,7 +25,15 @@ const ANALYSIS = {
   pt: /Análise de conversas/,
   fr: /Analyse de conversation/,
   it: /Analisi chat/,
+  ja: /チャット分析/,
+  ko: /채팅 분석/,
+  "zh-hant": /聊天分析/,
+  hi: /चैट विश्लेषण/,
+  he: /ניתוח צ'אט/,
 };
+
+// Japanese, Korean and Chinese say in 30 characters what takes 80 in English.
+const DENSE = new Set(["ja", "ko", "zh-hant"]);
 
 describe("the AI analyzer's search snippet", () => {
   it.each(Object.keys(messages))("names the search in %s", (locale) => {
@@ -34,7 +54,9 @@ describe("the AI analyzer's search snippet", () => {
       const ai = messages[locale].toolsAi;
       for (let n = 1; n <= 8; n++) {
         expect(ai[`faq${n}Q`]).toEqual(expect.any(String));
-        expect(ai[`faq${n}A`].length).toBeGreaterThan(80);
+        expect(ai[`faq${n}A`].length).toBeGreaterThan(
+          DENSE.has(locale) ? 30 : 80,
+        );
       }
       // People also search for "chatgpt whatsapp chat analysieren" and the
       // like; the page answers it.
