@@ -1,8 +1,7 @@
 import { messages } from "./translations";
 
-// /tools/ai-chat-analyzer/ is where 85% of subscription checkouts with a known
-// origin start (GA4, Nov 2026), and nearly all of its visitors come from
-// search. Its snippet has to name the thing people type, in their language:
+// The AI analyzer's search snippet has to name the thing people type, in
+// their language:
 // "ai whatsapp chat analyzer", "chat analysis ai", "whatsapp chat analyse",
 // "analizador de chats de whatsapp", "analyse conversation whatsapp",
 // "analisi chat whatsapp".
@@ -37,8 +36,8 @@ describe("the AI analyzer's search snippet", () => {
         expect(ai[`faq${n}Q`]).toEqual(expect.any(String));
         expect(ai[`faq${n}A`].length).toBeGreaterThan(80);
       }
-      // "chatgpt whatsapp chat analysieren" and its siblings: about 1.1k
-      // impressions in 16 months, landing on the home page at position 7.7.
+      // People also search for "chatgpt whatsapp chat analysieren" and the
+      // like; the page answers it.
       expect(ai.faq7Q).toContain("ChatGPT");
     },
   );
