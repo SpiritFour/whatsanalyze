@@ -30,6 +30,10 @@ describe("isSafetyReply", () => {
     expect(isSafetyReply("[SAFETY]")).toBe(true);
     expect(isSafetyReply(" [safety]\n")).toBe(true);
     expect(isSafetyReply("Sure! [SAFETY]")).toBe(true);
+    // With the reason "Ask your chat" adds (insights.ts SAFETY_REASONS).
+    expect(isSafetyReply("[SAFETY:minor]")).toBe(true);
+    expect(isSafetyReply("[safety: self_harm]")).toBe(true);
+    expect(isSafetyReply("[DECLINE:dossier] No lists.")).toBe(false);
     expect(isSafetyReply("You both seem safe and happy.")).toBe(false);
   });
 });

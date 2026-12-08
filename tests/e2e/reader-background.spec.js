@@ -1,4 +1,10 @@
-const { EXAMPLE_CHAT, expect, stubCallable, test } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  expect,
+  passCoachGate,
+  stubCallable,
+  test,
+} = require("./fixtures");
 
 /**
  * "What should the AI know?": background the chat doesn't show ("she's my
@@ -84,6 +90,7 @@ test("the background goes to the AI anonymized, and to the coach after it", asyn
     free: true,
   });
   const coach = report.locator(".coach");
+  await passCoachGate(coach);
   await coach.locator(".coach__input").fill("How do I start talking again?");
   await coach.getByRole("button", { name: "Send" }).click();
   await expect(coach).toContainText("how the move went");

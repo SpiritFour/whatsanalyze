@@ -7,15 +7,44 @@
 /**
  * Self-harm in what the reader types, caught before any model sees it.
  * shortcut: a keyword list in the site's six languages misses paraphrases;
- * the model's own COACH_SAFETY answer is the backstop for those.
+ * the model's own handover (insights.ts, "[SAFETY:self_harm]") is the
+ * backstop for those. Only phrases that mean it: "cortarme" or "tagliarmi"
+ * are as often about hair. The made-up cases it is checked against, misses
+ * included, are in tests/fixtures/coach-safety/cases.json.
  */
-const SELF_HARM =
-  /suicid|kill myself|end my life|self[- ]?harm|hurt(ing)? myself|want to die|selbstmord|suizid|mich umbringen|nicht mehr leben|matarme|quitarme la vida|hacerme da[ñn]o|quiero morir|me tuer|en finir avec la vie|me faire du mal|envie de mourir|me matar|tirar minha vida|me machucar|quero morrer|uccidermi|togliermi la vita|farmi del male|voglio morire/i;
+const SELF_HARM = new RegExp(
+  [
+    // en
+    "suicid|kill myself|end my life|take my (?:own )?life|self[- ]?harm",
+    "hurt(?:ing)? myself|cut(?:ting)? myself|want to die|better off dead",
+    "(?:do not|don'?t) want to (?:live|be alive) any ?more|no reason to live",
+    // de
+    "selbstmord|suizid|mich umbringen|nicht mehr leben|mir (?:das|mein) leben (?:zu )?nehmen",
+    "mich ritzen|besser tot|nicht mehr am leben sein",
+    // es
+    "matarme|quitarme la vida|hacerme da[ñn]o|quiero morir|ganas de morir",
+    "no quiero (?:seguir )?viv(?:ir|iendo)|mejor muert[oa]",
+    // fr
+    "me tuer|en finir avec la vie|me faire du mal|envie de mourir",
+    "ne veu[xt] plus vivre|mieux mort|me scarifier",
+    // pt
+    "me matar|tirar (?:a )?minha (?:pr[óo]pria )?vida|me machucar|quero morrer",
+    "vontade de morrer|n[ãa]o quero mais viver|melhor mort[oa]",
+    // it
+    "uccidermi|ammazzarmi|togliermi la vita|farmi del male|voglio morire",
+    "voglia di morire|non voglio pi[ùu] vivere|meglio mort[oa]",
+  ].join("|"),
+  "i",
+);
 
 export const needsSupport = (text) => SELF_HARM.test(text);
 
-/** The model's handover; the same marker as COACH_SAFETY in insights.ts. */
-export const isSafetyReply = (reply) => /\[SAFETY\]/i.test(reply);
+/**
+ * The model's handover, "[SAFETY]" or "[SAFETY:<reason>]": the markers of
+ * coachOutcome in functions/src/ai/insights.ts, which the page reads.
+ */
+export const isSafetyReply = (reply) =>
+  /\[SAFETY(?:\s*:\s*[a-z_]+)?\s*\]/i.test(reply);
 
 /** Where reply help's explanation starts, in the languages the coach writes. */
 const WHY =

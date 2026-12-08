@@ -222,13 +222,15 @@
                   }}
                 </p>
 
+                <!-- With Pro, the model stays on offer once all are done:
+                     "more accurate" writes them out again. -->
                 <div
-                  v-if="voicePending"
+                  v-if="voicePending || hasFullAccess"
                   class="mt-3 flex flex-wrap items-center gap-3"
                 >
                   <label
-                    v-if="hasFullAccess"
-                    class="flex items-center gap-2 text-sm text-wa-ink-muted"
+                    v-if="hasFullAccess && voicePending"
+                    class="voice-card__field flex items-center gap-2 text-sm text-wa-ink-muted"
                   >
                     {{ $t("voiceTranscript.language") }}
                     <select
@@ -245,8 +247,28 @@
                       </option>
                     </select>
                   </label>
-                  <UiButton
+                  <label
                     v-if="hasFullAccess"
+                    class="voice-card__field flex items-center gap-2 text-sm text-wa-ink-muted"
+                  >
+                    {{ $t("voiceTranscript.model") }}
+                    <select
+                      v-model="voiceModelChoice"
+                      class="voice-card__select"
+                      name="voice-model"
+                      :disabled="busy"
+                    >
+                      <option
+                        v-for="option in voiceModels"
+                        :key="option.value"
+                        :value="option.value"
+                      >
+                        {{ option.label }}
+                      </option>
+                    </select>
+                  </label>
+                  <UiButton
+                    v-if="hasFullAccess && voicePending"
                     size="sm"
                     :disabled="busy"
                     data-voice-start
@@ -255,7 +277,7 @@
                     {{ $t("voiceTranscript.start", { count: voicePending }) }}
                   </UiButton>
                   <UiButton
-                    v-else
+                    v-else-if="!hasFullAccess"
                     size="sm"
                     variant="secondary"
                     data-voice-unlock
@@ -264,6 +286,13 @@
                     {{ $t("voiceTranscript.unlock") }}
                   </UiButton>
                 </div>
+                <p
+                  v-if="hasFullAccess && voiceSuggestAccurate"
+                  class="m-0 mt-2 text-xs text-wa-ink-muted"
+                  data-voice-suggest-accurate
+                >
+                  {{ $t("voiceTranscript.suggestAccurate") }}
+                </p>
               </template>
             </div>
           </div>
@@ -545,7 +574,9 @@
           >
             {{ $t("voiceTranscript.downloadNote", { size: voiceDownloadMb }) }}
           </p>
-          <label class="mt-4 flex items-center gap-2 text-sm text-wa-ink-muted">
+          <label
+            class="voice-card__field mt-4 flex items-center gap-2 text-sm text-wa-ink-muted"
+          >
             {{ $t("voiceTranscript.language") }}
             <select
               v-model="voiceLanguage"
@@ -561,6 +592,30 @@
               </option>
             </select>
           </label>
+          <label
+            class="voice-card__field mt-3 flex items-center gap-2 text-sm text-wa-ink-muted"
+          >
+            {{ $t("voiceTranscript.model") }}
+            <select
+              v-model="voiceModelChoice"
+              class="voice-card__select"
+              name="voice-prompt-model"
+            >
+              <option
+                v-for="option in voiceModels"
+                :key="option.value"
+                :value="option.value"
+              >
+                {{ option.label }}
+              </option>
+            </select>
+          </label>
+          <p
+            v-if="voiceSuggestAccurate"
+            class="m-0 mt-2 text-xs text-wa-ink-muted"
+          >
+            {{ $t("voiceTranscript.suggestAccurate") }}
+          </p>
           <UiButton
             size="lg"
             class="mt-6"
@@ -735,7 +790,7 @@ import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
 import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
 import {
-  TRANSCRIPTION_DOWNLOAD_MB,
+  chooseVoiceModel,
   countVoiceMessages,
   getVoiceTranscript,
   isStopped,
@@ -746,8 +801,11 @@ import {
   stopTranscribing,
   transcribeVoiceNotes,
   transcriptsFor,
+  voiceModel,
   voiceNotesIn,
+  voicePlanHere,
 } from "~/utils/transcribe/voiceTranscripts";
+import { voicePlan, workPerAudioSecond } from "~/utils/transcribe/models";
 import { voiceDuration } from "~/utils/pdf/voiceNote";
 import { getAttachmentBytes } from "~/utils/attachments";
 import { defaultPaper } from "~/utils/pdf/paperDefault";
@@ -824,8 +882,13 @@ export default {
       voiceChoice: null,
       // seconds of audio still to transcribe, once counted for the prompt
       voiceSeconds: null,
-      voiceModelDownloaded: false,
-      voiceDownloadMb: TRANSCRIPTION_DOWNLOAD_MB,
+      // how each model would run here: on the CPU until WebGPU is asked
+      voicePlans: {
+        base: voicePlan("base", "wasm"),
+        small: voicePlan("small", "wasm"),
+      },
+      // bumped when a download may have finished: localStorage isn't reactive
+      voiceDownloads: 0,
     };
   },
   computed: {
@@ -927,6 +990,54 @@ export default {
     voicePending() {
       return this.voiceNotes.length - this.voiceTranscribedCount;
     },
+    /** "base", or "small" for "more accurate": kept in this browser. */
+    voiceModelChoice: {
+      get() {
+        return voiceModel();
+      },
+      set(model) {
+        chooseVoiceModel(model);
+      },
+    },
+    /** How the chosen model runs here: its device and download. */
+    voicePlan() {
+      return this.voicePlans[this.voiceModelChoice];
+    },
+    voiceDownloadMb() {
+      return this.voicePlan.megabytes;
+    },
+    voiceModelDownloaded() {
+      // localStorage is not reactive: read again after a run
+      void this.voiceDownloads;
+      return isTranscriptionModelDownloaded(this.voicePlan.files);
+    },
+    voiceModels() {
+      return [
+        {
+          value: "base",
+          label: this.$t("voiceTranscript.modelBase", {
+            size: this.voicePlans.base.megabytes,
+          }),
+        },
+        {
+          value: "small",
+          label: this.$t("voiceTranscript.modelSmall", {
+            size: this.voicePlans.small.megabytes,
+          }),
+        },
+      ];
+    },
+    /**
+     * Whisper base is weakest in French (FLEURS: 28.5 % of words wrong,
+     * small 15.0 %): there, "more accurate" is worth its download.
+     */
+    voiceSuggestAccurate() {
+      if (this.voiceModelChoice !== "base") return false;
+      return (
+        this.voiceLanguage === "fr" ||
+        (this.voiceLanguage === "auto" && this.$i18n.locale === "fr")
+      );
+    },
     voiceLanguages() {
       // Whisper's codes, each named in its own language
       return [
@@ -965,11 +1076,15 @@ export default {
     voiceEstimateText() {
       if (this.voiceSeconds === null)
         return this.$t("voiceTranscript.counting");
+      // As measured on a laptop for this model and device (models.js);
+      // phones take longer, and the progress says so.
+      const pace = workPerAudioSecond(
+        this.voicePlan.model,
+        this.voicePlan.device,
+      );
       return this.$t("voiceTranscript.estimate", {
         audio: this.voiceDurationText(this.voiceSeconds),
-        // About half of real time or less on a laptop's CPU (Whisper base,
-        // 8 bit); phones take longer, and the progress says so.
-        time: this.voiceDurationText(Math.max(10, this.voiceSeconds * 0.5)),
+        time: this.voiceDurationText(Math.max(10, this.voiceSeconds * pace)),
       });
     },
     /** What a full download is reported as. */
@@ -1030,6 +1145,25 @@ export default {
         this.downloadPurchasedPdf();
       }
     },
+    // Voice messages to offer: ask now whether WebGPU can run the model, for
+    // the download size the card shows. Not on every page: a GPU adapter is
+    // not free on a laptop with two.
+    voiceMessageCount: {
+      immediate: true,
+      handler(count) {
+        if (count) this.planVoice();
+      },
+    },
+    // Another model: its own transcripts, so a PDF made with the other
+    // model's is stale, and the estimate is for what it still has to do.
+    voiceModelChoice() {
+      this.voiceResult = null;
+      this.voiceError = false;
+      this.voiceSeconds = null;
+      this.releasePrint();
+      this.releaseSave();
+      if (this.showVoicePrompt) this.countVoiceSeconds();
+    },
     // The buyer was told to upload the paid chat again — deliver it the moment
     // they do, without making them hunt for the button.
     currentChatFingerprint() {
@@ -1066,7 +1200,6 @@ export default {
     },
   },
   mounted() {
-    this.voiceModelDownloaded = isTranscriptionModelDownloaded();
     this.downloadPurchasedPdf();
     this.warmAnalyticsWhenNear();
   },
@@ -1286,10 +1419,15 @@ export default {
       this.voiceResult = null;
       this.voiceRun = { phase: "download", percent: 0 };
       const startedAt = performance.now();
+      const plan = await this.planVoice();
+      // What runs: the GPU as planned, or the CPU if it did not start.
+      let running = plan;
+      const which = () => ({ model: running.model, device: running.device });
       analyticsTools.voiceTranscribe("started", {
         count: this.voicePending,
         modelCached: this.voiceModelDownloaded,
         language: this.voiceLanguage,
+        ...which(),
       });
       try {
         this.voiceResult = await transcribeVoiceNotes({
@@ -1297,27 +1435,35 @@ export default {
           attachments: toRaw(this.attachments),
           fingerprint: this.currentChatFingerprint,
           language: this.voiceLanguage === "auto" ? null : this.voiceLanguage,
+          plan,
           onProgress: (progress) => {
             if (!this.isUnmounted) this.voiceRun = progress;
           },
+          onPlan: (ready) => (running = ready),
         });
         this.voiceSeconds = null;
         analyticsTools.voiceTranscribe("finished", {
           transcribed: this.voiceResult.transcribed,
           failed: this.voiceResult.failed,
           durationMs: performance.now() - startedAt,
+          ...which(),
         });
         return true;
       } catch (error) {
         const durationMs = performance.now() - startedAt;
         const phase = this.voiceRun?.phase;
         if (isStopped(error)) {
-          analyticsTools.voiceTranscribe("stopped", { durationMs, phase });
+          analyticsTools.voiceTranscribe("stopped", {
+            durationMs,
+            phase,
+            ...which(),
+          });
         } else {
           analyticsTools.voiceTranscribe("failed", {
             durationMs,
             phase,
             reason: String(error?.message || error),
+            ...which(),
           });
           this.voiceError = true;
           console.error("Voice transcription failed", error);
@@ -1325,9 +1471,23 @@ export default {
         }
         return false;
       } finally {
-        this.voiceModelDownloaded = isTranscriptionModelDownloaded();
+        this.voiceDownloads++;
         this.voiceRun = null;
+        // On the CPU from now on if the GPU failed: its sizes on the card.
+        if (running.device !== plan.device) this.planVoice();
       }
+    },
+    /**
+     * How the chosen model will run here (WebGPU asked once a page), kept
+     * for the sizes on the card. Resolves to the chosen model's plan.
+     */
+    async planVoice() {
+      const [base, small] = await Promise.all([
+        voicePlanHere("base"),
+        voicePlanHere("small"),
+      ]);
+      if (!this.isUnmounted) this.voicePlans = { base, small };
+      return { base, small }[this.voiceModelChoice];
     },
     stopVoice() {
       this.voiceSeconds = null;
@@ -1640,7 +1800,16 @@ export default {
   vertical-align: middle;
 }
 
+/* A long option ("More accurate (249 MB)") narrows its select on a phone
+   rather than run past the card. */
+.voice-card__field {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .voice-card__select {
+  min-width: 0;
+  max-width: 100%;
   padding: 0.25rem 0.5rem;
   border: 1px solid rgba(29, 29, 31, 0.2);
   border-radius: 8px;
