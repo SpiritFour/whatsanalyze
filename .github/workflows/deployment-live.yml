@@ -26,11 +26,8 @@ jobs:
           echo "build_id=$(jq -r .id dist/_nuxt/builds/latest.json)" >> "$GITHUB_OUTPUT"
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          branch: gh-pages # The branch the action should deploy to.
-          folder: dist # The folder the action should deploy.
+      # Before the next step adds earlier builds' scripts to dist, so the
+      # release only gets this build's files.
       - name: Sentry Release
         uses: getsentry/action-release@v1.1.5
         env:
@@ -40,6 +37,26 @@ jobs:
         with:
           environment: live
           sourcemaps: "./dist"
+      # GitHub Pages lets browsers keep a page's HTML for 10 minutes, and open
+      # tabs keep it for as long as they are open. That HTML names the scripts
+      # of the build it came from, so those stay on the site for a week after
+      # a deploy replaces them (scripts/keep-previous-assets.js). Read right
+      # before the push, so two deploys only lose each other's files if they
+      # overlap here; a concurrency group would be worse: GitHub cancels a
+      # queued run when a third arrives, and deploy-functions would then skip
+      # that run's function changes.
+      - name: Keep earlier deploys' assets 🗃️
+        run: |
+          live="$RUNNER_TEMP/live-site"
+          mkdir -p "$live"
+          git fetch --no-tags --depth=1 origin gh-pages
+          git archive FETCH_HEAD _nuxt | tar -x -C "$live"
+          node scripts/keep-previous-assets.js "$live" dist
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages # The branch the action should deploy to.
+          folder: dist # The folder the action should deploy.
 
   # GitHub Pages publishes a minute or so after the push to gh-pages, so this
   # waits until the site reports the build above before touching the backend.

@@ -5,6 +5,14 @@ description: "Schritt für Schritt auf iPhone, Android, WhatsApp Web, Windows un
 
 WhatsApp kann jeden Chat, ob Einzel- oder Gruppenchat, als Datei speichern: eine Textkopie aller Nachrichten mit Datum, Uhrzeit und Absender, auf Wunsch samt Fotos und anderen Medien. So geht es auf jedem Gerät – und das kannst du danach mit der Datei machen.
 
+## [Was macht „Chat exportieren“?]{#what-is-export-chat}
+
+**Chat exportieren** speichert eine Kopie eines Chats als Datei: eine Textdatei mit allen Nachrichten samt Datum, Uhrzeit und Absender, auf Wunsch mit Fotos und anderen Medien. Der Chat selbst bleibt in WhatsApp genau so, wie er war: Beim Exportieren wird nichts gelöscht. So behältst du eine Kopie, schickst ein Gespräch an dich selbst oder an jemand anderen, druckst es als PDF oder siehst dir seine Statistik an.
+
+## [Merkt die andere Person, wenn ich einen Chat exportiere?]{#does-the-other-person-know}
+
+Nein. WhatsApp benachrichtigt niemanden, wenn du einen Chat exportierst, und im Chat erscheint nichts: Die Datei entsteht auf deinem eigenen Gerät. Die andere Person kann Exporte aber vorher verhindern. Hat jemand für einen Chat **Eingeschränkter Chat** (früher „Erweiterter Chat-Datenschutz“) aktiviert, kann niemand darin den Chat exportieren. In Einzelchats können beide Seiten das einschalten, in Gruppen die Admins. [WhatsApp-Hilfe zu eingeschränkten Chats](https://faq.whatsapp.com/715385484388016)
+
 ## [Auf dem iPhone]{#iphone}
 
 1. Öffne den Chat oder die Gruppe, die du exportieren möchtest.
@@ -31,9 +39,15 @@ Auch WhatsApp Web und die Windows-App können Chats exportieren:
 3. Wähle **Alle Nachrichten** oder **Benutzerdefinierter Datumsbereich**, um nur einen Teil des Chats zu exportieren.
 4. Klicke auf **Exportieren**.
 
-Du bekommst eine ZIP-Datei nur mit dem Text: WhatsApp Web und Windows lassen Fotos und andere Medien weg, ebenso Nachrichten zur einmaligen Ansicht und selbstlöschende Nachrichten. Fehlt **Chat exportieren** im Menü, aktualisiere WhatsApp oder lade WhatsApp Web neu – oder exportiere den Chat am Handy.
+Du bekommst eine ZIP-Datei nur mit dem Text: WhatsApp Web und Windows lassen Fotos und andere Medien weg, ebenso Nachrichten zur einmaligen Ansicht und selbstlöschende Nachrichten.
 
 Die Mac-App funktioniert wie das iPhone: Klicke auf den Namen des Kontakts oder der Gruppe, dann auf **Chat exportieren**, und wähle, ob Medien dabei sein sollen.
+
+### [„Chat exportieren“ fehlt in WhatsApp Web?]{#export-chat-not-available}
+
+- **Neu laden oder aktualisieren.** Lade WhatsApp Web neu oder aktualisiere die Windows-App.
+- **Eingeschränkter Chat ist an.** Hat jemand für diesen Chat **Eingeschränkter Chat** (oder den älteren Erweiterten Chat-Datenschutz) aktiviert, kann ihn niemand exportieren. Mit Eingeschränkter Chat lässt er sich in WhatsApp Web und den Desktop-Apps gar nicht öffnen.
+- **Am Handy exportieren.** Exportiere den Chat auf dem iPhone oder unter Android, dort auch mit Medien.
 
 ## Mit oder ohne Medien?
 
@@ -62,6 +76,6 @@ Exportiere mit Medien und behalte die Original-ZIP, um Sprachnachrichten abzuspi
 
 ## Wenn etwas nicht klappt
 
-- **„Chat exportieren“ fehlt**: Aktualisiere WhatsApp. Auf dem iPhone steht es ganz unten in der Kontakt- oder Gruppeninfo, auf Android unter ⋮ › **Mehr**.
+- **„Chat exportieren“ fehlt**: Aktualisiere WhatsApp. Auf dem iPhone steht es ganz unten in der Kontakt- oder Gruppeninfo, auf Android unter ⋮ › **Mehr**. Fehlt es dann immer noch, ist für den Chat vielleicht **Eingeschränkter Chat** aktiviert: Dann kann ihn niemand exportieren.
 - **Du hast eine Datei, die auf .crypt14 oder .crypt15 endet**: Das ist das verschlüsselte Backup von WhatsApp, das keine andere App lesen kann. Exportiere den Chat stattdessen wie oben beschrieben.
 - **WhatsAnalyze findet keine Nachrichten**: Zieh die ZIP- oder .txt-Datei so hinein, wie WhatsApp sie erstellt hat – keinen Screenshot, kein PDF und kein Backup.
