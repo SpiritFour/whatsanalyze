@@ -1359,6 +1359,82 @@ export default {
         "On a computer: export on your phone, send the file to yourself (email, AirDrop or a cloud drive), save it, then drop it in the box.",
       afterError: "Not sure which file to pick? See how to export it",
       close: "Close",
+      introOther: "Follow the steps in the app, then come back to this page.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "On your phone",
+        computer: "On a computer",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Open Signal, tap your profile picture in the top left, then Settings.",
+            "Tap Chats, then Export Chats, and confirm with Face ID, Touch ID or your passcode.",
+            "Choose Export Without Media. Pick Export With Media to keep photos and voice notes.",
+            "Tap Choose Folder, pick On My iPhone in the Files app and confirm.",
+            "When Signal says Chat Export Complete, come back here, tap Select Chat File and open the signal-export folder.",
+            "Pick main.jsonl, then choose the chat you want. The export holds all your chats; only the one you choose is analyzed.",
+          ],
+          android: [
+            "Open Signal, tap your profile picture, then Settings.",
+            "Tap Chats, then Export chat history, and unlock with your fingerprint, face or screen lock.",
+            "Choose Export without media. Pick Export with media to keep photos and voice notes.",
+            "Tap Choose folder, pick Downloads and allow Signal to use it.",
+            "When it says Chat export complete, come back here, tap Select Chat File and open the signal-export folder in Downloads.",
+            "Pick main.jsonl, then choose the chat you want. No Export chat history? Update Signal from the Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram exports chats only in Telegram Desktop, on a computer. Install it and log in.",
+            "Open the chat and choose ⋮ → Export chat history.",
+            "Under Format, choose Machine-readable JSON. Under Media, add voice messages or photos if you want them.",
+            "Click Export and wait until it's done.",
+            "Come back here and pick result.json. To keep the media, zip the whole export folder and pick the ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "In Facebook, open Accounts Center from the settings, or go to accountscenter.facebook.com in a browser.",
+            "Choose Your information and permissions → Export your information. Some accounts show Download your information.",
+            "Choose your Facebook profile, then Export to device.",
+            "Select Messages, pick the date range and set the format to JSON. Start the export.",
+            "Facebook prepares the file and lets you know when it's ready, which can take a while. Then download the ZIP.",
+            "Come back here, pick the ZIP and choose the conversation.",
+          ],
+        },
+        instagram: {
+          any: [
+            "In Instagram, open your profile, tap ☰ and open Accounts Center, or go to accountscenter.instagram.com in a browser.",
+            "Choose Your information and permissions → Export your information. Some accounts show Download your information.",
+            "Choose your Instagram profile, then Export to device.",
+            "Select Messages, pick the date range and set the format to JSON. Start the export.",
+            "Instagram prepares the file and lets you know when it's ready, which can take a while. Then download the ZIP.",
+            "Come back here, pick the ZIP and choose the conversation.",
+          ],
+        },
+        line: {
+          phone: [
+            "Open the chat in LINE and tap ≡ in the top corner.",
+            "Tap Settings → Export chat history. Some versions show Other settings → Export chat history.",
+            "Save the .txt file to your phone, or send it to yourself.",
+            "Come back here, tap Select Chat File and pick the .txt file.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Open the chat room in KakaoTalk, tap ≡, then the ⚙ settings icon.",
+            "Tap Export Messages. Send text only gives a .txt file; saving all messages adds photos and videos in a ZIP.",
+            "Save the file to your phone, or send it to yourself.",
+            "Come back here, tap Select Chat File and pick the .txt file or the ZIP.",
+          ],
+          computer: [
+            "KakaoTalk for Windows exports a chat room as a .txt file, KakaoTalk for Mac as a .csv file.",
+            "Export the chat room in the app, then drop the file in the box here.",
+          ],
+        },
+      },
     },
   },
   // components/ChatChooser.vue: an export holding several chats (Signal's).

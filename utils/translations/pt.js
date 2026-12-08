@@ -952,6 +952,82 @@ export default {
         "No computador: exporte no celular, envie o arquivo para você mesmo (e-mail, AirDrop ou nuvem), salve-o e arraste-o para a caixa.",
       afterError: "Não sabe qual arquivo escolher? Veja como exportar",
       close: "Fechar",
+      introOther: "Siga os passos no app e depois volte para esta página.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "No celular",
+        computer: "No computador",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Abra o Signal, toque na sua foto de perfil no canto superior esquerdo e depois em Configurações.",
+            "Toque em Conversas, depois em Exportar conversas, e confirme com Face ID, Touch ID ou seu código.",
+            "Escolha exportar sem mídia. Com mídia, você mantém fotos e mensagens de voz.",
+            "Escolha uma pasta no app Arquivos, por exemplo No Meu iPhone, e confirme.",
+            "Quando a exportação terminar, volte aqui, toque em Selecionar arquivo de conversa e abra a pasta signal-export.",
+            "Escolha main.jsonl e depois a conversa que quiser. A exportação traz todas as conversas; só a escolhida é analisada.",
+          ],
+          android: [
+            "Abra o Signal, toque na sua foto de perfil e depois em Configurações.",
+            "Toque em Conversas, depois em Exportar histórico de conversas, e desbloqueie com digital, rosto ou bloqueio de tela.",
+            "Escolha exportar sem mídia. Com mídia, você mantém fotos e mensagens de voz.",
+            "Escolha a pasta Downloads e permita que o Signal a use.",
+            "Quando a exportação terminar, volte aqui, toque em Selecionar arquivo de conversa e abra a pasta signal-export em Downloads.",
+            "Escolha main.jsonl e depois a conversa que quiser. Não aparece Exportar histórico de conversas? Atualize o Signal na Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "O Telegram só exporta conversas no Telegram Desktop, no computador. Instale-o e entre na sua conta.",
+            "Abra a conversa e escolha ⋮ → Exportar histórico da conversa.",
+            "No formato, escolha JSON legível por máquina. Inclua fotos ou mensagens de voz se quiser.",
+            "Clique em Exportar e espere terminar.",
+            "Volte aqui e escolha result.json. Para manter a mídia, compacte a pasta exportada inteira e escolha o ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "No Facebook, abra a Central de Contas pelas configurações, ou acesse accountscenter.facebook.com no navegador.",
+            "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
+            "Escolha seu perfil do Facebook e a opção de exportar para o dispositivo.",
+            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "O Facebook prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
+            "Volte aqui, escolha o ZIP e depois a conversa.",
+          ],
+        },
+        instagram: {
+          any: [
+            "No Instagram, abra seu perfil, toque em ☰ e abra a Central de Contas, ou acesse accountscenter.instagram.com no navegador.",
+            "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
+            "Escolha seu perfil do Instagram e a opção de exportar para o dispositivo.",
+            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "O Instagram prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
+            "Volte aqui, escolha o ZIP e depois a conversa.",
+          ],
+        },
+        line: {
+          phone: [
+            "Abra a conversa no LINE e toque em ≡ no topo.",
+            "Toque em Configurações → Exportar histórico de conversa. Algumas versões mostram Outras configurações → Exportar histórico de conversa.",
+            "Salve o arquivo .txt no celular ou envie para você mesmo.",
+            "Volte aqui, toque em Selecionar arquivo de conversa e escolha o arquivo .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Abra a sala de conversa no KakaoTalk, toque em ≡ e depois no ícone ⚙.",
+            "Toque em Exportar mensagens. Só texto gera um arquivo .txt; ao salvar todas as mensagens, fotos e vídeos vêm num ZIP.",
+            "Salve o arquivo no celular ou envie para você mesmo.",
+            "Volte aqui, toque em Selecionar arquivo de conversa e escolha o .txt ou o ZIP.",
+          ],
+          computer: [
+            "O KakaoTalk para Windows exporta uma sala de conversa como arquivo .txt, e o KakaoTalk para Mac como .csv.",
+            "Exporte a sala de conversa no app e arraste o arquivo para a caixa aqui.",
+          ],
+        },
+      },
     },
   },
   chatChooser: {

@@ -961,6 +961,83 @@ export default {
       afterError:
         "Vous ne savez pas quel fichier choisir ? Voyez comment l’exporter",
       close: "Fermer",
+      introOther:
+        "Suivez les étapes dans l’application, puis revenez sur cette page.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "Sur le téléphone",
+        computer: "Sur un ordinateur",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Ouvrez Signal, touchez votre photo de profil en haut à gauche, puis Paramètres.",
+            "Touchez Conversations, puis Exporter les chats, et confirmez avec Face ID, Touch ID ou votre code.",
+            "Choisissez l’export sans médias. Avec les médias, les photos et messages vocaux sont gardés.",
+            "Choisissez un dossier dans l’app Fichiers, par exemple Sur mon iPhone, et confirmez.",
+            "Une fois l’export terminé, revenez ici, touchez Sélectionner le fichier et ouvrez le dossier signal-export.",
+            "Choisissez main.jsonl, puis la discussion voulue. L’export contient toutes vos discussions ; seule celle choisie est analysée.",
+          ],
+          android: [
+            "Ouvrez Signal, touchez votre photo de profil, puis Paramètres.",
+            "Touchez Conversations, puis Exporter l’historique, et déverrouillez avec votre empreinte, votre visage ou le verrouillage d’écran.",
+            "Choisissez l’export sans médias. Avec les médias, les photos et messages vocaux sont gardés.",
+            "Choisissez le dossier Téléchargements et autorisez Signal à l’utiliser.",
+            "Une fois l’export terminé, revenez ici, touchez Sélectionner le fichier et ouvrez le dossier signal-export dans Téléchargements.",
+            "Choisissez main.jsonl, puis la discussion voulue. Pas d’Exporter l’historique ? Mettez Signal à jour dans le Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram n’exporte les discussions que dans Telegram Desktop, sur ordinateur. Installez-le et connectez-vous.",
+            "Ouvrez la discussion et choisissez ⋮ → Exporter l’historique de la discussion.",
+            "Comme format, choisissez JSON lisible par machine. Ajoutez les photos ou messages vocaux si vous le souhaitez.",
+            "Cliquez sur Exporter et attendez la fin.",
+            "Revenez ici et choisissez result.json. Pour garder les médias, compressez tout le dossier d’export et choisissez le ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "Dans Facebook, ouvrez l’Espace Comptes depuis les paramètres, ou allez sur accountscenter.facebook.com dans un navigateur.",
+            "Choisissez Vos informations et autorisations → Exporter vos informations. Certains comptes affichent Télécharger vos informations.",
+            "Choisissez votre profil Facebook et l’export sur votre appareil.",
+            "Sélectionnez Messages, la période et le format JSON. Lancez l’export.",
+            "Facebook prépare le fichier et vous prévient quand il est prêt, ce qui peut prendre du temps. Téléchargez ensuite le ZIP.",
+            "Revenez ici, choisissez le ZIP, puis la discussion.",
+          ],
+        },
+        instagram: {
+          any: [
+            "Dans Instagram, ouvrez votre profil, touchez ☰ et ouvrez l’Espace Comptes, ou allez sur accountscenter.instagram.com dans un navigateur.",
+            "Choisissez Vos informations et autorisations → Exporter vos informations. Certains comptes affichent Télécharger vos informations.",
+            "Choisissez votre profil Instagram et l’export sur votre appareil.",
+            "Sélectionnez Messages, la période et le format JSON. Lancez l’export.",
+            "Instagram prépare le fichier et vous prévient quand il est prêt, ce qui peut prendre du temps. Téléchargez ensuite le ZIP.",
+            "Revenez ici, choisissez le ZIP, puis la discussion.",
+          ],
+        },
+        line: {
+          phone: [
+            "Ouvrez la conversation dans LINE et touchez ≡ en haut.",
+            "Touchez Paramètres → Exporter l’historique de discussion. Certaines versions affichent Autres paramètres → Exporter l’historique de discussion.",
+            "Enregistrez le fichier .txt sur votre téléphone ou envoyez-le-vous.",
+            "Revenez ici, touchez Sélectionner le fichier et choisissez le fichier .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Ouvrez la discussion dans KakaoTalk, touchez ≡ puis l’icône ⚙.",
+            "Touchez Exporter les messages. Texte seul donne un fichier .txt ; en enregistrant tous les messages, photos et vidéos s’ajoutent dans un ZIP.",
+            "Enregistrez le fichier sur votre téléphone ou envoyez-le-vous.",
+            "Revenez ici, touchez Sélectionner le fichier et choisissez le .txt ou le ZIP.",
+          ],
+          computer: [
+            "KakaoTalk pour Windows exporte une discussion en fichier .txt, KakaoTalk pour Mac en fichier .csv.",
+            "Exportez la discussion dans l’application, puis déposez le fichier dans la zone ici.",
+          ],
+        },
+      },
     },
   },
   chatChooser: {

@@ -24,10 +24,48 @@
 
       <v-card-text class="export-help__body">
         <p class="export-help__intro">
-          {{ $t("toolDropzone.exportHelp.intro") }}
+          {{
+            $t(
+              isWhatsApp
+                ? "toolDropzone.exportHelp.intro"
+                : "toolDropzone.exportHelp.introOther",
+            )
+          }}
         </p>
 
         <ExportExplainer v-if="isWhatsApp" hide-cta />
+        <div v-else-if="guide" class="export-help__guide">
+          <div
+            v-if="platforms.length > 1"
+            class="export-help__tabs"
+            role="tablist"
+          >
+            <button
+              v-for="option in platforms"
+              :key="option"
+              type="button"
+              role="tab"
+              class="export-help__tab"
+              :class="{ 'is-active': option === platform }"
+              :aria-selected="option === platform"
+              @click="platform = option"
+            >
+              {{ $t(`toolDropzone.exportHelp.platforms.${option}`) }}
+            </button>
+          </div>
+          <p v-else-if="platform !== 'any'" class="export-help__platform">
+            {{ $t(`toolDropzone.exportHelp.platforms.${platform}`) }}
+          </p>
+          <ol class="export-help__steps" data-testid="export-help-steps">
+            <li v-for="step in stepCount" :key="`${platform}-${step}`">
+              {{
+                $t(
+                  `toolDropzone.exportHelp.guides.${guide}.${platform}.${step - 1}`,
+                )
+              }}
+            </li>
+          </ol>
+        </div>
         <MessengerExportSteps v-else :messenger="app" />
 
         <p class="export-help__remember">
@@ -63,6 +101,11 @@
 <script>
 import { useDisplay } from "vuetify";
 import { analyticsSite } from "~/composables/useAnalytics";
+import {
+  defaultPlatform,
+  EXPORT_HELP_GUIDES,
+  exportHelpGuide,
+} from "~/utils/messengers/exportHelp";
 import { SUPPORTED_MESSENGERS } from "~/utils/messengers/supported";
 
 /**
@@ -84,7 +127,7 @@ export default {
     return { smAndDown };
   },
   data() {
-    return { cantFindTracked: false };
+    return { cantFindTracked: false, platform: null };
   },
   computed: {
     app() {
@@ -93,6 +136,24 @@ export default {
     isWhatsApp() {
       return this.app.id === "whatsapp";
     },
+    guide() {
+      return exportHelpGuide(this.app.id);
+    },
+    platforms() {
+      return this.guide ? Object.keys(EXPORT_HELP_GUIDES[this.guide]) : [];
+    },
+    stepCount() {
+      return this.guide ? EXPORT_HELP_GUIDES[this.guide][this.platform] : 0;
+    },
+  },
+  created() {
+    // Opened by a tap, so this only ever runs in the browser.
+    if (this.guide) {
+      this.platform = defaultPlatform(
+        this.platforms,
+        globalThis.navigator?.userAgent,
+      );
+    }
   },
   methods: {
     close() {
@@ -157,6 +218,71 @@ export default {
 .export-help__intro {
   margin: 0 0 1rem;
   color: $wa-ink-muted;
+}
+
+.export-help__guide {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.export-help__tabs {
+  display: flex;
+  width: fit-content;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin: 0 auto 1rem;
+  border-radius: $wa-radius-pill;
+  background: $wa-surface-light;
+  border: 1px solid $wa-border;
+}
+
+.export-help__tab {
+  padding: 0.45rem 1.1rem;
+  border-radius: $wa-radius-pill;
+  font-weight: 600;
+  color: $wa-ink-muted;
+
+  &.is-active {
+    background: $wa-accent;
+    color: $wa-surface-white;
+  }
+}
+
+.export-help__platform {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+.export-help__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: export-step;
+
+  li {
+    position: relative;
+    padding-block: 0.55rem;
+    padding-inline-start: 2.4rem;
+    counter-increment: export-step;
+    line-height: 1.5;
+
+    &::before {
+      content: counter(export-step);
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      background: $wa-accent-soft;
+      color: $wa-accent-dark;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+  }
 }
 
 .export-help__remember {

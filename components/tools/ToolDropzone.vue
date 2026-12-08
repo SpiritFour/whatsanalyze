@@ -66,6 +66,16 @@
           </button>
         </div>
 
+        <button
+          type="button"
+          class="btn-help"
+          data-testid="export-help-open"
+          @click.stop="openHelp('link')"
+        >
+          <v-icon size="18" class="mr-1">mdi-help-circle-outline</v-icon>
+          {{ t("toolDropzone.exportHelp.open") }}
+        </button>
+
         <LibraryPicker @open="openSaved" />
       </div>
 
@@ -121,9 +131,25 @@
           >mdi-alert-circle-outline</v-icon
         >
         <span>{{ errorMessage }}</span>
+        <button
+          type="button"
+          class="btn-help btn-help--error"
+          data-testid="export-help-open"
+          @click="openHelp('error')"
+        >
+          {{ t("toolDropzone.exportHelp.afterError") }}
+        </button>
       </div>
       <p v-if="notice" class="dropzone-notice" role="status">{{ notice }}</p>
     </div>
+
+    <LazyExportHelpDialog
+      v-if="helpOpen"
+      :messenger="helpMessenger"
+      :source="surface"
+      @close="helpOpen = false"
+      @pick="pickFromHelp"
+    />
 
     <LibraryStatus
       v-if="hasLoadedFile && shownChat"
@@ -138,7 +164,7 @@
 
 <script setup lang="ts">
 import { ref, shallowRef } from "vue";
-import { analyticsTools } from "~/composables/useAnalytics";
+import { analyticsSite, analyticsTools } from "~/composables/useAnalytics";
 
 const { t } = useI18n();
 import {
@@ -167,7 +193,10 @@ import {
 } from "~/composables/useChatTool";
 import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
-import { chatMessenger } from "~/utils/messengers/supported";
+import {
+  chatMessenger,
+  getSupportedMessenger,
+} from "~/utils/messengers/supported";
 import { cleanPath } from "~/utils/cleanPath";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
 import { analyzeInactivity } from "~/utils/inactivity";
@@ -187,11 +216,14 @@ interface Props {
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
   dropTitle?: string;
+  // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
+  messenger?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   dropTitle: "",
+  messenger: "whatsapp",
 });
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
@@ -246,6 +278,19 @@ function noteShown(messages: ChatMessage[]) {
   void library.adopt(messages).then((id) => {
     if (id) void library.setLastTool(id, toolPath);
   });
+}
+
+const helpOpen = ref(false);
+const helpMessenger = getSupportedMessenger(props.messenger);
+
+function openHelp(trigger: "link" | "error") {
+  helpOpen.value = true;
+  analyticsSite.exportHelp("open", helpMessenger.id, surface, trigger);
+}
+
+function pickFromHelp() {
+  helpOpen.value = false;
+  triggerFileDialog();
 }
 
 function triggerFileDialog() {
@@ -736,6 +781,29 @@ async function loadSampleChat() {
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
+}
+
+.btn-help {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #157a67;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(33, 166, 141, 0.1);
+  }
+}
+
+.btn-help--error {
+  margin: 0 0 0 8px;
+  padding: 0 4px;
 }
 
 .btn-primary {
