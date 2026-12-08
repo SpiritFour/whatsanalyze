@@ -27,8 +27,9 @@ stripe_test() {
 }
 
 field() { python3 -c "import json,sys
-try: d=json.load(sys.stdin)
-except Exception: print('NOT JSON'); sys.exit()
+raw=sys.stdin.read()
+try: d=json.loads(raw)
+except Exception: print('  stripe said: ' + raw.strip().splitlines()[0] if raw.strip() else '  no output'); sys.exit()
 for k in sys.argv[1:]:
     v=d
     for p in k.split('.'):
@@ -46,7 +47,8 @@ done
 if [ -z "$COUPON" ]; then
   echo "== Looking for the intro coupon (amount_off 500 EUR, once)"
   COUPON=$(stripe_test coupons list --limit 100 | python3 -c "import json,sys
-d=json.load(sys.stdin)
+try: d=json.load(sys.stdin)
+except Exception: d={}
 c=[x for x in d.get('data',[]) if x.get('amount_off')==500 and x.get('currency')=='eur' and x.get('valid')]
 print(c[0]['id'] if c else '')")
 fi

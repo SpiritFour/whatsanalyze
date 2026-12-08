@@ -121,12 +121,8 @@ Do these in **test mode first**, then in live mode, before 01.01.2027.
    appear on Link-issued documents too. Ask the advisor first.
 7. **Test in test mode** (dev project, `STRIPE_MANAGED_PAYMENTS=on` in
    `functions/.env.whatsanalyze-wrapped`, `pnpm deploy-functions:dev`):
-   - **Subscription with the intro coupon.** The Managed Payments docs
-     neither list `discounts` as supported nor as rejected. If Stripe
-     rejects the coupon, checkout fails with an error in the function log.
-     In that case you need another way to offer the €4.99 first month
-     before switching live. Do not just empty `INTRO_COUPON_ID`, because the
-     site would still advertise €4.99.
+   - **Subscription with the intro coupon:** checked on 08.12.2026, see
+     "Test-mode results" below. Stripe accepts it.
    - The one-time PDF: pay, come back, and the download starts.
    - The webhook writes `subscriptions/<customer>`, the confirmation mail
      arrives, and "Manage Subscription" opens the Customer Portal.
@@ -145,6 +141,38 @@ Do these in **test mode first**, then in live mode, before 01.01.2027.
 Also check the legal pages (Impressum/AGB/Widerruf). For new purchases they
 should say the contract of sale is with Link/Stripe as merchant of record.
 This code change does not touch those texts.
+
+## Test-mode results (08.12.2026)
+
+These ran in the **test mode of the live account** (`acct_…L4rDqbYflo`,
+where the Stripe CLI is logged in), using
+`functions/scripts/check-managed-payments.sh`. Test copies of the products
+were created there for the run, all marked "MP check (test)": product
+`prod_VljIYW8PRKXcqJ`, tax code `txcd_10103000`, prices
+`price_1UkBqGL4rDqbYfloR6xkbyfZ` (Pro €9.99/month) and
+`price_1UkBqHL4rDqbYfloCv0JXXWW` (PDF €7.99), both tax-inclusive with the
+GBP/CHF/USD options from `docs/stripe-market-pricing.md`, and coupon
+`nObB1W6z` (€5 off once, with £4.50/CHF 5/$5 options). Archive them when
+you're done. They are test-mode only.
+
+| Session (`managed_payments.enabled: true`) | Currency | Subtotal | Discount | Total |
+| --- | --- | --- | --- | --- |
+| Pro with intro coupon | EUR | 9.99 | 5.00 | **4.99** |
+| Pro without coupon | EUR | 9.99 | 0 | 9.99 |
+| One-time PDF | EUR | 7.99 | 0 | 7.99 |
+| Pro with intro coupon | GBP | 8.99 | 4.50 | 4.49 |
+| Pro with intro coupon | USD | 9.99 | 5.00 | 4.99 + sales tax |
+| Pro with intro coupon | CHF | 9.90 | 5.00 | 4.90 |
+
+- Stripe accepted every session, including `discounts` under Managed
+  Payments, so the €4.99 intro month works.
+- Managed Payments needed no separate activation in test mode. Live mode
+  still does.
+- Adaptive Pricing was on, as documented.
+- `amount_tax` is 0 until the customer enters an address at checkout.
+- The paid flow is **not checked yet**: tax line, Link receipt, webhook and
+  Firestore. That needs a test payment in the browser and the dev-project
+  functions deployed with the switch on.
 
 ## Fees
 
