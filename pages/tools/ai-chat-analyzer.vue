@@ -561,9 +561,9 @@ type Mode = "local" | "cloud";
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
-const { baseUrl } = useRuntimeConfig().public;
 const subscribeLink = useSubscribeLink();
 const breadcrumbs = useToolBreadcrumbs("toolsHub.toolAiTitle");
+const { baseUrl } = useRuntimeConfig().public;
 
 useSeoMeta({
   title: () => t("toolsAi.seoTitle"),
@@ -571,7 +571,9 @@ useSeoMeta({
   ogTitle: () => t("toolsAi.ogTitle"),
   ogDescription: () => t("toolsAi.ogDescription"),
   ogType: "website",
-  ogUrl: () => new URL(localePath("/tools/ai-chat-analyzer"), baseUrl).href,
+  // The locale's own address, as the canonical has it: the English one
+  // without a slash sent every shared /de/ or /es/ link to the English page.
+  ogUrl: () => `${baseUrl}${localePath("/tools/ai-chat-analyzer")}`,
 });
 
 const subscriptionStore = useSubscriptionStore();
@@ -1526,7 +1528,7 @@ const exportSteps = computed(() => [
 
 const faqItems = computed(() =>
   [1, 2, 3, 4, 5, 6].map((n) => ({
-    q: t(`toolsAi.faq${n}Q`, { messenger: messenger.value.name }),
+    q: t(`toolsAi.faq${n}Q`),
     a: t(`toolsAi.faq${n}A`),
   })),
 );

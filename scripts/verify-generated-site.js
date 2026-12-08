@@ -217,6 +217,10 @@ for (const slug of signalPaths) {
   }
 }
 
+console.log(
+  "Verified localized export guides and links for all supported messengers.",
+);
+
 const generatedAssets = fs.readdirSync(path.join(distDirectory, "_nuxt"));
 assert(
   fs.existsSync(path.join(distDirectory, "manifest.webmanifest")) ||
@@ -233,5 +237,5 @@ assert(
 );
 
 console.log(
-  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages, their 30 export guide counterparts, and sitemap entries, and required PWA assets.`,
+  `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, and required PWA assets.`,
 );

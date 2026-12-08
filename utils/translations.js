@@ -1564,7 +1564,7 @@ export const messages = {
         "Save the file and drop it into the box above. It is read in your browser.",
       guideLink: "Detailed export guide for iPhone and Android",
       faqTitle: "Frequently asked questions",
-      faq1Q: "Is there a free AI {messenger} chat analyzer?",
+      faq1Q: "Can I analyze a chat with AI for free?",
       faq1A:
         "Yes. The cloud AI gives you a free preview without an account: the summary, the answer to your question and a first look at each section. The full cloud report is part of the WhatsAnalyze subscription. The on-device mode is free in full and needs no account: a small AI model downloads once into your browser and analyzes the chat locally, on devices that can run it.",
       faq2Q: "Is my chat uploaded when I use AI?",
@@ -3964,7 +3964,7 @@ export const messages = {
         "Speichere die Datei und zieh sie in das Feld oben. Sie wird in deinem Browser gelesen.",
       guideLink: "Ausführliche Export-Anleitung für iPhone und Android",
       faqTitle: "Häufige Fragen",
-      faq1Q: "Gibt es eine kostenlose KI-Analyse für {messenger}-Chats?",
+      faq1Q: "Kann ich einen Chat kostenlos mit KI analysieren?",
       faq1A:
         "Ja. Die Cloud-KI gibt dir eine kostenlose Vorschau ohne Konto: die Zusammenfassung, die Antwort auf deine Frage und einen ersten Blick auf jeden Abschnitt. Der vollständige Cloud-Bericht ist Teil des WhatsAnalyze-Abos. Der Modus auf deinem Gerät ist komplett kostenlos und braucht kein Konto: Ein kleines KI-Modell wird einmal in deinen Browser geladen und analysiert den Chat lokal, auf Geräten, die das schaffen.",
       faq2Q: "Wird mein Chat hochgeladen, wenn ich die KI nutze?",
@@ -6362,7 +6362,7 @@ export const messages = {
         "Guarda el archivo y arrástralo a la casilla de arriba. Se lee en tu navegador.",
       guideLink: "Guía detallada de exportación para iPhone y Android",
       faqTitle: "Preguntas frecuentes",
-      faq1Q: "¿Existe un analizador de chats de {messenger} con IA gratis?",
+      faq1Q: "¿Puedo analizar un chat con IA gratis?",
       faq1A:
         "Sí. La IA en la nube te da una vista previa gratis sin cuenta: el resumen, la respuesta a tu pregunta y un primer vistazo a cada sección. El informe completo en la nube forma parte de la suscripción de WhatsAnalyze. El modo en tu dispositivo es totalmente gratis y no necesita cuenta: un pequeño modelo de IA se descarga una vez en tu navegador y analiza el chat localmente, en los dispositivos que pueden ejecutarlo.",
       faq2Q: "¿Se sube mi chat cuando uso la IA?",
@@ -8498,7 +8498,7 @@ export const messages = {
         "Guarde o ficheiro e arraste-o para a caixa acima. É lido no seu navegador.",
       guideLink: "Guia de exportação detalhado para iPhone e Android",
       faqTitle: "Perguntas frequentes",
-      faq1Q: "Existe um analisador de conversas do {messenger} com IA grátis?",
+      faq1Q: "Posso analisar uma conversa com IA gratuitamente?",
       faq1A:
         "Sim. A IA na nuvem dá-lhe uma pré-visualização grátis sem conta: o resumo, a resposta à sua pergunta e um primeiro olhar sobre cada secção. O relatório completo na nuvem faz parte da subscrição do WhatsAnalyze. O modo no seu dispositivo é totalmente grátis e não precisa de conta: um pequeno modelo de IA é transferido uma vez para o seu navegador e analisa a conversa localmente, nos dispositivos que o conseguem executar.",
       faq2Q: "A minha conversa é enviada quando uso a IA?",
@@ -10908,8 +10908,7 @@ export const messages = {
         "Enregistrez le fichier et déposez-le dans le cadre ci-dessus. Il est lu dans votre navigateur.",
       guideLink: "Guide d'export détaillé pour iPhone et Android",
       faqTitle: "Questions fréquentes",
-      faq1Q:
-        "Existe-t-il un analyseur de conversations {messenger} par IA gratuit ?",
+      faq1Q: "Puis-je analyser une conversation avec l’IA gratuitement ?",
       faq1A:
         "Oui. L'IA dans le cloud vous offre un aperçu gratuit sans compte : le résumé, la réponse à votre question et un premier aperçu de chaque section. Le rapport complet dans le cloud fait partie de l'abonnement WhatsAnalyze. Le mode sur votre appareil est entièrement gratuit et sans compte : un petit modèle d'IA se télécharge une fois dans votre navigateur et analyse la conversation localement, sur les appareils capables de le faire tourner.",
       faq2Q: "Ma conversation est-elle envoyée quand j'utilise l'IA ?",
@@ -13308,7 +13307,7 @@ export const messages = {
         "Salva il file e trascinalo nel riquadro qui sopra. Viene letto nel tuo browser.",
       guideLink: "Guida dettagliata all'esportazione per iPhone e Android",
       faqTitle: "Domande frequenti",
-      faq1Q: "Esiste un'analisi gratuita delle chat {messenger} con IA?",
+      faq1Q: "Posso analizzare una chat con l’IA gratuitamente?",
       faq1A:
         "Sì. L'IA nel cloud ti offre un'anteprima gratuita senza account: il riassunto, la risposta alla tua domanda e un primo sguardo a ogni sezione. Il report completo nel cloud è incluso nell'abbonamento WhatsAnalyze. La modalità sul dispositivo è completamente gratuita e senza account: un piccolo modello di IA viene scaricato una volta nel browser e analizza la chat in locale, sui dispositivi in grado di eseguirlo.",
       faq2Q: "La mia chat viene caricata quando uso l'IA?",
