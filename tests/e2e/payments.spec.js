@@ -257,6 +257,7 @@ test.describe("buying the full PDF once", () => {
     // A single payment buys the PDF of one chat. The next upload is a new chat,
     // and has to be paid for.
     await analyzeChat(page, otherChatFile());
+    await expect(page.locator("#chat")).toContainText("message 39");
     await expectPaywall(page);
     await expect(
       page.getByText("Your full chat PDF is paid for"),
