@@ -111,15 +111,15 @@ Do these in **test mode first**, then in live mode, before 01.01.2027.
    - Both prices have no tax behaviour yet.
 
    Neither setting changes today's direct sales, because Stripe Tax is off.
-   Auto mode blocks Claude from writing to live Stripe, so run these
-   yourself:
+   Make the changes **in the Dashboard (live mode)**:
+   - Both products: Edit product → Tax code → "Software as a service (SaaS)
+     – personal use" (`txcd_10103000`).
+   - Both prices: Include tax in price → Yes. If the price form doesn't offer
+     it, use Settings → Tax → Default tax behavior → Inclusive.
 
-   ```bash
-   stripe products update prod_TdgK8EkmF1Gk1o --live -d tax_code=txcd_10103000
-   stripe products update prod_VFDrez9gFYUrvf --live -d tax_code=txcd_10103000
-   stripe prices update price_1UGedRL4rDqbYflomrrqwaYy --live -d tax_behavior=inclusive
-   stripe prices update price_1UEjQ4L4rDqbYflo33cJS7RR --live -d tax_behavior=inclusive
-   ```
+   The live key that `stripe login` creates is read-only for products and
+   prices. CLI writes fail with `more_permissions_required` (tried on
+   08.12.2026). Don't widen that key's permissions for this.
 
    Do **not** add the GBP/CHF/USD `currency_options` before go-live: they
    would change what UK, Swiss and US customers pay under direct sales

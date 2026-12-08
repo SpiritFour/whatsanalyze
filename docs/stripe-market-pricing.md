@@ -139,6 +139,13 @@ Why:
 
 ## Stripe steps (Adrian, test mode first)
 
+In live mode these commands need a key with write access to products,
+prices and coupons. The key from `stripe login` is read-only there. For the
+live account, make the same settings in the Dashboard instead: the price →
+"Add currency", and the coupon's currency amounts. If the Dashboard won't
+let you change an existing coupon's currencies, create a new coupon with
+them and update `INTRO_COUPON_ID`.
+
 Do these together with the steps in `docs/stripe-managed-payments.md`. The
 price ids are in `nuxt.config.js`: test is `local`, live is the other one.
 
