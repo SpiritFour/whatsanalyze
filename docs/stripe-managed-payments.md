@@ -166,9 +166,16 @@ Do these in **test mode first**, then in live mode, before 01.01.2027.
      creates the same sessions in test mode through the Stripe CLI (`stripe
      login` first). It prints whether Stripe accepts the coupon and what each
      session would charge, including tax.
-8. **Go-live.** Set `STRIPE_MANAGED_PAYMENTS=2027-01-01T00:00:00+01:00` in
+8. **Go-live.** Set `STRIPE_MANAGED_PAYMENTS` in
    `functions/.env.whatsanalyze-80665` and run `pnpm deploy-functions:prod`
-   in December.
+   in December. Which date:
+   - `2027-01-01T00:00:00+01:00` only if Stripe has confirmed in writing
+     that the account belongs to WhatsAnalyze GbR from then on **and** that
+     Managed Payments is active for the GbR at that time.
+   - Otherwise, the date Stripe confirms, or `off` until then. Until the
+     switch, sales stay direct, under the fallback below.
+   - A follow-up email asking Stripe to confirm the date was drafted on
+     08.12.2026 for Adrian to send.
 
 Also check the legal pages (Impressum/AGB/Widerruf). For new purchases they
 should say the contract of sale is with Link/Stripe as merchant of record.
