@@ -1,10 +1,29 @@
 <template>
-  <section class="pic" aria-labelledby="pic-title">
+  <section ref="root" class="pic" aria-labelledby="pic-title">
     <h3 id="pic-title" class="pic__title">{{ t("toolsAi.imageTitle") }}</h3>
     <p>{{ t("toolsAi.imageText") }}</p>
 
-    <template v-if="!picture">
-      <UiButton :loading="busy" @click="create">
+    <!-- While it is drawn: the rough versions as they come, then the picture -->
+    <div v-if="shown" class="pic__frame">
+      <img
+        class="pic__image"
+        :class="{ 'pic__image--rough': busy }"
+        :src="shown"
+        :alt="
+          busy
+            ? t('toolsAi.imageCreating')
+            : t('toolsAi.imageAlt', { vibe: report.insights.vibe })
+        "
+        width="1080"
+        height="1620"
+      />
+      <span v-if="busy" class="pic__drawing" aria-hidden="true">
+        {{ t("toolsAi.imageCreating") }}
+      </span>
+    </div>
+
+    <template v-if="!picture || busy">
+      <UiButton :loading="busy" :disabled="busy" @click="create('button')">
         {{ busy ? t("toolsAi.imageCreating") : t("toolsAi.imageButton") }}
       </UiButton>
       <p v-if="busy" class="pic__hint" role="status">
@@ -13,13 +32,6 @@
     </template>
 
     <template v-else>
-      <img
-        class="pic__image"
-        :src="picture"
-        :alt="t('toolsAi.imageAlt', { vibe: report.insights.vibe })"
-        width="1080"
-        height="1620"
-      />
       <div class="pic__actions">
         <UiButton :loading="sharing" @click="share">
           {{
@@ -30,7 +42,7 @@
           v-if="allowance && allowance.remaining > 0"
           variant="ghost"
           :disabled="busy"
-          @click="create"
+          @click="create('again')"
         >
           {{ t("toolsAi.imageAgain") }}
         </UiButton>
@@ -53,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import * as Sentry from "@sentry/nuxt";
 import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
 import type { AiReport } from "~/utils/ai/report";
@@ -108,13 +120,35 @@ let style = "";
 let caption: string | null = null;
 const { sharePictureBase } = useRuntimeConfig().public;
 
+/** The latest rough version while the picture is drawn. */
+const rough = ref<string | null>(null);
+const shown = computed(() => (busy.value && rough.value) || picture.value);
+
+const root = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
+
 onMounted(() => {
   canShareFiles.value =
     typeof navigator !== "undefined" &&
     !!navigator.canShare?.({
       files: [new File([""], "x.jpg", { type: "image/jpeg" })],
     });
+  // Start drawing once the card is on screen, so the picture is often ready
+  // by the time the reader gets to it. Once per reading: a new reading
+  // mounts a new card (its :key), and "Draw another one" stays a tap.
+  if (typeof IntersectionObserver === "undefined" || !root.value) return;
+  observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer?.disconnect();
+      observer = null;
+      if (!picture.value && !busy.value) void create("auto");
+    },
+    { threshold: 0.25 },
+  );
+  observer.observe(root.value);
 });
+onBeforeUnmount(() => observer?.disconnect());
 
 const ERRORS: Record<string, string> = {
   image_daily_limit: "toolsAi.imageErrorLimit",
@@ -122,10 +156,11 @@ const ERRORS: Record<string, string> = {
   not_subscribed: "toolsAi.imageErrorPro",
 };
 
-async function create() {
+async function create(trigger: "auto" | "button" | "again") {
   const card = imageCardFor(props.placeholders);
   if (!card || busy.value) return;
   busy.value = true;
+  rough.value = null;
   errorKey.value = null;
   copied.value = false;
   try {
@@ -133,6 +168,7 @@ async function create() {
       useNuxtApp().$functions,
       props.credentials(),
       { card, language: props.language, variant },
+      (partial) => (rough.value = `data:image/jpeg;base64,${partial}`),
     );
     variant += 1;
     style = result.style;
@@ -149,7 +185,7 @@ async function create() {
     );
     link = null;
     emit("created", picture.value);
-    analyticsTools.aiImageCreated(card.people.length);
+    analyticsTools.aiImageCreated(card.people.length, trigger);
   } catch (error: any) {
     const code = callableErrorCode(error?.message);
     errorKey.value = ERRORS[code] ?? "toolsAi.imageError";
@@ -253,12 +289,36 @@ async function share() {
   font-weight: 700;
 }
 
-.pic__image {
+.pic__frame {
+  position: relative;
   width: 100%;
   max-width: 22rem;
+}
+
+.pic__image {
+  display: block;
+  width: 100%;
   height: auto;
   border-radius: 14px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  transition: filter 0.4s ease;
+
+  &--rough {
+    filter: blur(6px) saturate(0.9);
+  }
+}
+
+.pic__drawing {
+  position: absolute;
+  inset: auto 0 1rem;
+  margin: 0 auto;
+  width: max-content;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  background: rgba(2, 46, 64, 0.75);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .pic__actions {

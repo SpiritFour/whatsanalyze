@@ -585,8 +585,8 @@ export const analyticsTools = {
   },
 
   /** A Pro share picture was made of a reading. */
-  aiImageCreated(people: number) {
-    trackEvent("ai_image_created", { people });
+  aiImageCreated(people: number, trigger: "auto" | "button" | "again") {
+    trackEvent("ai_image_created", { people, trigger });
   },
 
   aiImageShared(method: "native" | "download") {

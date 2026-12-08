@@ -5,6 +5,7 @@ const {
   gaEvents,
   stubCallable,
   stubShareStore,
+  stubStreamingCallable,
   test,
 } = require("./fixtures");
 
@@ -72,23 +73,30 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
     `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
   );
   await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+
+  // Streamed: a rough version first, then the finished picture.
+  const image = await illustration(page);
+  const calls = await stubStreamingCallable(
+    page,
+    "createShareImage",
+    {
+      image,
+      mediaType: "image/jpeg",
+      caption: "Twelve plans, zero trips, one lost passport.",
+      style: "creatures",
+      remaining: 2,
+      limit: 3,
+    },
+    [{ partial: image.slice(0, 2000), index: 0 }],
+  );
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
 
+  // Drawn as soon as the card comes into view, without a tap.
   const card = page.getByRole("region", {
     name: "Turn this chat into a picture",
   });
-  await expect(card).toBeVisible();
-
-  const calls = await stubCallable(page, "createShareImage", {
-    image: await illustration(page),
-    mediaType: "image/jpeg",
-    caption: "Twelve plans, zero trips, one lost passport.",
-    style: "creatures",
-    remaining: 2,
-    limit: 3,
-  });
-  await card.getByRole("button", { name: "Create the picture" }).click();
+  await card.scrollIntoViewIfNeeded();
   const picture = card.getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
@@ -161,6 +169,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   const events = (await gaEvents(page)).filter((e) =>
     e.name.startsWith("ai_image_"),
   );
+  expect(events[0].params).toMatchObject({ trigger: "auto", people: 2 });
   expect(events.map((e) => e.name)).toEqual([
     "ai_image_created",
     "ai_image_shared",

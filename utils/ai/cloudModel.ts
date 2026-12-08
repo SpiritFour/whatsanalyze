@@ -141,6 +141,8 @@ export async function shareImageInCloud(
   functions: unknown,
   credentials: Credentials,
   request: { card: ImageCard; language: AiLanguage; variant: number },
+  /** Each rough version while it is drawn, base64 JPEG. */
+  onPartial?: (_b64: string) => void,
 ): Promise<{
   image: string;
   mediaType: string;
@@ -160,7 +162,17 @@ export async function shareImageInCloud(
       limit: number;
     }
   >(functions as any, "createShareImage", { timeout: 180_000 });
-  const { data } = await callable({ ...credentials, ...request });
+  // Streamed: the function sends the rough versions as they are drawn.
+  const { stream, data: result } = await callable.stream({
+    ...credentials,
+    ...request,
+  });
+  // Read below; a failed call rejects both, and the stream's error is thrown.
+  result.catch(() => {});
+  for await (const chunk of stream as AsyncIterable<{ partial?: string }>) {
+    if (chunk?.partial) onPartial?.(chunk.partial);
+  }
+  const data = await result;
   return {
     image: data.image,
     mediaType: data.mediaType,

@@ -1,8 +1,7 @@
 import { HttpsError, onCall } from "firebase-functions/https";
 import { defineInt, defineString } from "firebase-functions/params";
 import * as logger from "firebase-functions/logger";
-import { generateImage, generateText, Output } from "ai";
-import { createOpenAI } from "@ai-sdk/openai";
+import { generateText, Output } from "ai";
 import { z } from "zod";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
@@ -15,6 +14,7 @@ import {
   languageModel,
 } from "./analyzeChatAi";
 import { AI_LANGUAGES } from "./insights";
+import { OpenAiImageError, streamImage } from "./openaiImageStream";
 import {
   buildCaptionPrompt,
   buildImagePrompt,
@@ -46,7 +46,7 @@ const aiImageModel = defineString("AI_IMAGE_MODEL", {
 });
 /** low, medium or high: the main lever on an image's price and wait. */
 const aiImageQuality = defineString("AI_IMAGE_QUALITY", {
-  default: "medium",
+  default: "low",
 });
 /** Pictures per subscriber per UTC day. */
 const aiImageDailyLimit = defineInt("AI_IMAGE_DAILY_LIMIT", { default: 3 });
@@ -149,20 +149,25 @@ async function returnImage(allowanceId: string) {
 
 /** OpenAI's safety system turned the prompt or the picture down. */
 const wasRefused = (error: any) =>
-  /moderation|safety system|content_policy/i.test(
-    `${error?.message ?? ""} ${error?.responseBody ?? ""}`,
-  );
+  (error instanceof OpenAiImageError && error.code === "moderation_blocked") ||
+  /moderation|safety system|content_policy/i.test(String(error?.message));
+
+/**
+ * Rough versions sent while the picture is drawn, so the wait shows progress.
+ * Each costs a little more output; two is enough to see it take shape.
+ */
+const PARTIAL_IMAGES = 2;
 
 export const createShareImage = onCall(
   {
     cors: true,
     secrets: [aiApiKey, paypalSecret, ...appCredentialSecrets],
-    // An image at medium quality takes ~20-60 s.
+    // An image takes ~10-60 s, by quality.
     timeoutSeconds: 180,
     memory: "512MiB",
     maxInstances: 3,
   },
-  async (request) => {
+  async (request, response) => {
     const parsed = requestSchema.safeParse(request.data);
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed image request");
@@ -194,23 +199,21 @@ export const createShareImage = onCall(
     const startedAt = Date.now();
     try {
       const captioned = writeCaption(card, language);
-      const { image, usage } = await generateImage({
-        model: createOpenAI({ apiKey: aiApiKey.value() }).image(
-          aiImageModel.value(),
-        ),
-        prompt: buildImagePrompt(card, style),
-        size: SIZE,
-        maxRetries: 1,
-        providerOptions: {
-          openai: {
-            quality: aiImageQuality.value(),
-            outputFormat: "jpeg",
-            // Small enough to travel inside an encrypted share link.
-            outputCompression: 70,
-            background: "opaque",
-          },
+      // The rough versions go out as they come, to a page that asked for
+      // them (`stream()`); a plain call just gets the finished picture.
+      const image = await streamImage(
+        {
+          apiKey: aiApiKey.value(),
+          model: aiImageModel.value(),
+          prompt: buildImagePrompt(card, style),
+          size: SIZE,
+          quality: aiImageQuality.value(),
+          partialImages: request.acceptsStreaming ? PARTIAL_IMAGES : 0,
         },
-      });
+        (partial, index) => {
+          void response?.sendChunk({ partial, index }).catch(() => {});
+        },
+      );
       const caption = await captioned;
       logger.info("AI share image done", {
         model: aiImageModel.value(),
@@ -220,14 +223,15 @@ export const createShareImage = onCall(
         caller: caller.kind,
         people: card.people.length,
         durationMs: Date.now() - startedAt,
-        bytes: image.uint8Array.length,
+        bytes: Math.floor((image.b64.length * 3) / 4),
+        streamed: request.acceptsStreaming,
         // What OpenAI bills an image by: tokens in, image tokens out.
-        inputTokens: usage.inputTokens,
-        outputTokens: usage.outputTokens,
+        inputTokens: image.inputTokens,
+        outputTokens: image.outputTokens,
       });
       return {
-        image: image.base64,
-        mediaType: image.mediaType ?? "image/jpeg",
+        image: image.b64,
+        mediaType: "image/jpeg",
         caption,
         style: style.id,
         remaining,
