@@ -1,6 +1,5 @@
-# Lint, unit tests and the build, as separate jobs so a failure says which.
-# `ci` is the one check branch protection requires: it is green only when all
-# three are. The Playwright suite is in e2e.yml, iOS Safari in ios-safari.yml.
+# `ci` covers lint, unit tests and the verified build. `e2e` covers every
+# Playwright shard against that build. The native simulator has its own check.
 
 name: CI
 
@@ -49,6 +48,22 @@ jobs:
       - run: pnpm test
       - run: pnpm test:scripts
 
+  functions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -61,12 +76,75 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm ci-dev-build
       - run: pnpm test:generated
+      - name: Archive the verified site
+        if: github.event_name != 'push'
+        run: tar -C dist -I 'gzip -1' -cf "$RUNNER_TEMP/e2e-site.tar.gz" .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'push'
+        with:
+          name: e2e-site
+          path: ${{ runner.temp }}/e2e-site.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
 
   ci:
-    needs: [lint, unit, build]
+    needs: [lint, unit, functions, build]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: All of lint, unit and build passed
+      - name: Lint, unit tests, Functions and build passed
         run: |
           echo '${{ toJSON(needs) }}' | jq -e 'all(.[]; .result == "success")'
+
+  shard:
+    name: e2e shard ${{ matrix.shard }}
+    if: github.event_name != 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      E2E_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+      E2E_PREBUILT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install test dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install browsers used by this shard
+        run: |
+          pnpm exec playwright test --list --shard="$E2E_SHARD" --reporter=json > "$RUNNER_TEMP/playwright-tests.json"
+          browsers=$(node scripts/e2e-browsers.js "$RUNNER_TEMP/playwright-tests.json")
+          read -r -a engines <<< "$browsers"
+          pnpm exec playwright install --with-deps --only-shell "${engines[@]}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2e-site
+          path: ${{ runner.temp }}
+      - name: Run Playwright against the verified build
+        run: |
+          mkdir -p dist
+          tar -xzf "$RUNNER_TEMP/e2e-site.tar.gz" -C dist
+          pnpm test:e2e --shard="$E2E_SHARD"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: test-results/
+          retention-days: 7
+
+  e2e:
+    if: always() && github.event_name != 'push'
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every shard passed
+        run: test "${{ needs.shard.result }}" = success

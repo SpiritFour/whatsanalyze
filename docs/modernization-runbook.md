@@ -287,44 +287,38 @@ nix develop --command pnpm install --frozen-lockfile
 nix develop --command pnpm format:check
 nix develop --command pnpm lint
 nix develop --command pnpm test
-NUXT_TELEMETRY_DISABLED=1 nix develop --command pnpm build
+nix develop --command pnpm test:scripts
+nix develop --command npm --prefix functions ci
+nix develop --command npm --prefix functions run build
+nix develop --command npm --prefix functions test
+NUXT_TELEMETRY_DISABLED=1 nix develop --command pnpm build:e2e
 nix develop --command pnpm test:generated
 git diff --check
 ```
 
-`test:generated` verifies representative localized pages, Nuxt's root manifest,
-the Vite-built worker, and required PWA assets in `dist`.
+`test:generated` verifies localized pages, SEO metadata, links and required PWA
+assets in `dist`. Put generated HTML assertions here. Use Playwright for
+interactions, layout, browser APIs and other runtime behavior.
 
-Playwright runs on every pull request (`.github/workflows/e2e.yml`):
+On PRs, merge queue runs and manual invocations, [CI](../.github/workflows/ci.yml)
+shares the verified `dist` with four Playwright shards. Each installs the engines
+its tests use and publishes JSON timings, retry results and available traces.
+On pushes to `main`, CI runs lint, unit, Functions and build checks.
 
 ```bash
-nix develop --command pnpm exec playwright install chromium
+nix develop --command pnpm exec playwright install --only-shell chromium webkit
 nix develop --command pnpm test:e2e
 ```
 
-The suite drives the **built** site, served from `dist` on port 4173, not
-`nuxt dev`. The app is a static SPA, and `nuxt dev` compiles each route on
-first request: that cost a full run about 17 minutes and forced 15–120 second
-timeouts on assertions that answer in one or two seconds against a build.
-Building once takes under a minute, brings the whole run to roughly three, and
-tests the artifact that is actually deployed.
-
-Three files, by concern:
-
-- `payments.spec.js` — one-time checkout, the paywall, and which chat a
-  payment unlocks; plus the price and mode the client asks Stripe to charge
-- `subscription.spec.js` — verification through Stripe and through PayPal for
-  pre-migration customers, persistence across reloads, and logout
-- `site.spec.js` — landing page, local chat analysis with no chat data in
-  outgoing requests, free PDF generation, localized routing, migrated Markdown,
-  wrapped, and the tool pages
+Playwright serves `dist` on port 4173. Set `E2E_PREBUILT=1` to test a `dist` you
+just built and verified. `--shard=1/4` through `--shard=4/4` replay individual
+shards.
 
 Stripe, PayPal and the Firebase callables are stubbed in `fixtures.js`, which
 also fails any test that produced an uncaught runtime error.
 
-Only tests tagged `@mobile` run a second time on a phone viewport. Running the
-whole suite on both doubled the time for the same stubs and the same answers;
-the layout assertions are the ones a viewport actually changes.
+Tests tagged `@mobile` run in mobile Chromium and those tagged `@ios` run in
+iPhone WebKit. Use `@phone-only` for cases that apply only to phone viewports.
 
 Visual snapshots were removed because Linux and macOS font/layout rendering
 differed by a pixel and made CI unreliable. Functional browser assertions are
