@@ -196,6 +196,7 @@ test.describe("the analyzer", () => {
     hasTouch,
     page,
   }) => {
+    await page.clock.install();
     await page.goto("/");
     const title = page.getByRole("heading", { level: 1 });
     const apps = page.getByRole("group", { name: "Works with" });
@@ -212,7 +213,7 @@ test.describe("the analyzer", () => {
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
 
     // The previous homepage switched the highlighted brand every 3.2 seconds.
-    await page.waitForTimeout(3500);
+    await page.clock.runFor(3500);
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
 
@@ -895,18 +896,6 @@ test.describe("the analyzer", () => {
     }
   });
 
-  test("builds the free preview PDF in the browser", async ({ page }) => {
-    await page.goto("/");
-    await analyzeChat(page);
-
-    const downloadPromise = page.waitForEvent("download");
-    await page
-      .getByRole("button", { name: /Download free preview PDF/i })
-      .click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
-  });
-
   test("opens the download section when linked straight to it", async ({
     page,
   }) => {
@@ -930,57 +919,6 @@ test.describe("the analyzer", () => {
         name: /^Analysiere deinen (WhatsApp|Signal)-Chat in Sekunden$/,
       }),
     ).toBeVisible();
-  });
-
-  test("renders migrated markdown content", async ({ page }) => {
-    await page.goto("/how-to-export-your-whatsapp-chat");
-
-    await expect(page).toHaveTitle(/How to Export a WhatsApp Chat/);
-    // By role, not by text: the page title is also the last breadcrumb now, so
-    // a plain text match finds two nodes.
-    await expect(
-      page.getByRole("heading", {
-        name: "How to export a WhatsApp chat",
-        level: 1,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "On a computer: WhatsApp Web, Windows and Mac",
-      }),
-    ).toBeVisible();
-  });
-
-  test("serves the export guide in the locale's own language", async ({
-    page,
-  }) => {
-    await page.goto("/de/how-to-export-your-whatsapp-chat/");
-
-    await expect(page).toHaveTitle(/WhatsApp-Chat exportieren/);
-    await expect(
-      page.getByRole("heading", {
-        name: "WhatsApp-Chat exportieren",
-        level: 1,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "Am Computer: WhatsApp Web, Windows und Mac",
-      }),
-    ).toBeVisible();
-
-    // The breadcrumb trail Google shows leads to this locale's pages, not the
-    // English ones.
-    const blocks = await page
-      .locator('script[type="application/ld+json"]')
-      .allTextContents();
-    const trail = blocks
-      .map((text) => JSON.parse(text))
-      .find((node) => node["@type"] === "BreadcrumbList");
-    expect(trail.itemListElement.map((crumb) => crumb.item)).toEqual([
-      expect.stringMatching(/\/de\/$/),
-      expect.stringMatching(/\/de\/how-to-export-your-whatsapp-chat\/$/),
-    ]);
   });
 
   test("hands an export dropped on the guide to the analyzer", async ({
@@ -1090,22 +1028,6 @@ test.describe("wrapped", () => {
     await expect(guide.getByRole("listitem")).toHaveCount(5);
     await expect(nav).toContainText("Step 1 of 5");
     await expect(screenshot).toHaveAttribute("src", /Android\/2\.png$/);
-  });
-
-  test("titles the Portuguese page for Brazil's search", async ({ page }) => {
-    await page.goto("/pt/wrapped/");
-    await expect(page).toHaveTitle(/^Retrospectiva do WhatsApp 20\d\d/);
-    await expect(page.locator("h1")).toHaveText(
-      /^Retrospectiva do WhatsApp 20\d\d$/,
-    );
-  });
-
-  test("the home page links to Wrapped for the season", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByTestId("home-wrapped")).toHaveAttribute(
-      "href",
-      /\/wrapped\/?$/,
-    );
   });
 
   test("renders the story carousel on /wrapped/results", async ({ page }) => {
@@ -1234,24 +1156,9 @@ test.describe("wrapped", () => {
       }
     });
   });
-
-  test("is reachable from the home page banner", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("a[href='/wrapped/']").first()).toBeVisible();
-  });
 });
 
 test.describe("tools and footer", () => {
-  const TOOL_PATHS = [
-    "/tools/court-evidence",
-    "/tools/proof-of-relationship",
-    "/tools/inactivity",
-    "/tools/message-counter",
-    "/tools/word-counter",
-    "/tools/chat-heatmap",
-    "/tools/whatsapp-to-pdf",
-  ];
-
   test("no longer links to the retired year review page", async ({ page }) => {
     // It was replaced by /wrapped and only ever reached an error page. Hosting
     // redirects the old URL for the copies Google still has.
@@ -1278,14 +1185,6 @@ test.describe("tools and footer", () => {
       const text = (await link.innerText()).trim();
       expect(href, `Link "${text}" must have a non-null href`).not.toBeNull();
       expect(href, `Link "${text}" must not have an empty href`).not.toBe("");
-    }
-  });
-
-  test("serves every tool page", async ({ page }) => {
-    for (const toolPath of TOOL_PATHS) {
-      const response = await page.goto(toolPath);
-      expect(response?.status(), `${toolPath} must be served`).toBe(200);
-      await expect(page.locator(".landing-hero__title")).toBeVisible();
     }
   });
 

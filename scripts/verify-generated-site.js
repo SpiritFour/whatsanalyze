@@ -91,13 +91,17 @@ function localizedPaths(page) {
   );
 }
 
+function readPage(urlPath) {
+  return fs.readFileSync(
+    path.join(distDirectory, urlPath, "index.html"),
+    "utf8",
+  );
+}
+
 function verifyLocalizedPage(urlPath, alternatePaths) {
   const url = new URL(urlPath, siteBaseUrl).href;
   assert(sitemapUrlSet.has(url), `Missing page in sitemap: ${url}`);
-  const html = fs.readFileSync(
-    path.join(distDirectory, urlPath.slice(1), "index.html"),
-    "utf8",
-  );
+  const html = readPage(urlPath);
   const links = html.match(/<link\b[^>]*>/g) ?? [];
   const canonicals = links.filter((link) => link.includes('rel="canonical"'));
   assert.equal(canonicals.length, 1, `Expected one canonical for ${urlPath}`);
@@ -194,6 +198,198 @@ function titleOf(html) {
   return html.match(/<title>([^<]+)<\/title>/)?.[1];
 }
 
+function htmlText(markup) {
+  const entities = { "&amp;": "&", "&quot;": '"', "&#39;": "'", "&apos;": "'" };
+  return markup
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(?:amp|quot|#39|apos);/g, (entity) => entities[entity])
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function verifyHeadings(html, urlPath, expected) {
+  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>(.*?)<\/h\1>/gs)].map(
+    ([, level, markup]) => ({
+      level: Number(level),
+      text: htmlText(markup),
+    }),
+  );
+  for (const [text, level] of expected) {
+    assert(
+      headings.some(
+        (heading) =>
+          (!level || heading.level === level) &&
+          (text instanceof RegExp
+            ? text.test(heading.text)
+            : text === heading.text),
+      ),
+      `Missing heading on ${urlPath}: ${text}`,
+    );
+  }
+}
+
+const whatsAppGuidePath = "/how-to-export-your-whatsapp-chat/";
+const whatsAppGuide = readPage(whatsAppGuidePath);
+assert.equal(
+  htmlText(titleOf(whatsAppGuide) ?? ""),
+  "How to Export a WhatsApp Chat: iPhone, Android, Web & PDF",
+);
+verifyHeadings(whatsAppGuide, whatsAppGuidePath, [
+  ["How to export a WhatsApp chat", 1],
+  ["On a computer: WhatsApp Web, Windows and Mac"],
+  ['What does "Export chat" do?'],
+  ["Does the other person know if I export a chat?"],
+  ["Export chat not available on WhatsApp Web?"],
+]);
+const restrictedChatHelp = whatsAppGuide.match(
+  /<a\b[^>]*href="https:\/\/faq\.whatsapp\.com\/715385484388016"[^>]*>(.*?)<\/a>/s,
+);
+assert.equal(
+  htmlText(restrictedChatHelp?.[1] ?? ""),
+  "WhatsApp's help page on Restricted chat",
+  "Missing link to WhatsApp's Restricted chat help",
+);
+assert(
+  !sitemapUrlSet.has(new URL(whatsAppGuidePath.slice(0, -1), siteBaseUrl).href),
+);
+
+const germanGuidePath = `/de${whatsAppGuidePath}`;
+const germanGuide = readPage(germanGuidePath);
+assert.match(titleOf(germanGuide), /WhatsApp-Chat exportieren/);
+verifyHeadings(germanGuide, germanGuidePath, [
+  ["WhatsApp-Chat exportieren", 1],
+  ["Am Computer: WhatsApp Web, Windows und Mac"],
+]);
+const trail = [
+  ...germanGuide.matchAll(
+    /<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs,
+  ),
+]
+  .map(([, json]) => JSON.parse(json))
+  .find((node) => node["@type"] === "BreadcrumbList");
+assert(trail, `Missing breadcrumb trail on ${germanGuidePath}`);
+assert.deepEqual(
+  trail.itemListElement.map(({ item }) => new URL(item, siteBaseUrl).pathname),
+  ["/de/", germanGuidePath],
+);
+
+const spanishGuidePath = `/es${whatsAppGuidePath}`;
+verifyHeadings(readPage(spanishGuidePath), spanishGuidePath, [
+  ["¿La otra persona se entera si exporto un chat?"],
+  ["¿No aparece «Exportar chat» en WhatsApp Web?"],
+]);
+
+const aiPath = "/tools/ai-chat-analyzer/";
+const aiHtml = readPage(aiPath);
+for (const question of [
+  "Can I analyze a WhatsApp chat with ChatGPT?",
+  "How does AI chat analysis work?",
+]) {
+  assert(
+    aiHtml.includes(question),
+    `Missing AI analyzer FAQ question: ${question}`,
+  );
+}
+const germanAi = readPage(`/de${aiPath}`);
+assert.match(titleOf(germanAi), /WhatsApp Chat Analyse mit KI/);
+for (const [tag, attribute, marker] of [
+  ["link", "href", 'rel="canonical"'],
+  ["meta", "content", 'property="og:url"'],
+]) {
+  const element = (
+    germanAi.match(new RegExp(`<${tag}\\b[^>]*>`, "g")) ?? []
+  ).find((candidate) => candidate.includes(marker));
+  assert(
+    element?.includes(
+      `${attribute}="${new URL(`/de${aiPath}`, siteBaseUrl).href}"`,
+    ),
+    `Wrong ${marker} on /de${aiPath}`,
+  );
+}
+assert.equal(
+  (
+    germanAi.match(
+      /<summary\b[^>]*class="landing-faq__question"[^>]*>[^<]*ChatGPT[^<]*/g,
+    ) ?? []
+  ).length,
+  1,
+  "Expected one ChatGPT question in the German AI analyzer FAQ",
+);
+for (const page of [readPage("/wrapped/"), whatsAppGuide]) {
+  assert(
+    page.includes(`href="${aiPath}"`),
+    `Missing AI analyzer link on ${titleOf(page)}`,
+  );
+}
+
+const wrappedPt = readPage("/pt/wrapped/");
+assert.match(titleOf(wrappedPt), /^Retrospectiva do WhatsApp 20\d\d/);
+verifyHeadings(wrappedPt, "/pt/wrapped/", [
+  [/^Retrospectiva do WhatsApp 20\d\d$/, 1],
+]);
+assert.match(
+  readPage("/"),
+  /<a\b(?=[^>]*data-testid="home-wrapped")(?=[^>]*href="\/wrapped\/")[^>]*>/,
+);
+
+for (const slug of [
+  "court-evidence",
+  "proof-of-relationship",
+  "inactivity",
+  "message-counter",
+  "word-counter",
+  "chat-heatmap",
+  "whatsapp-to-pdf",
+]) {
+  const urlPath = `/tools/${slug}/`;
+  assert.match(
+    readPage(urlPath),
+    /<h1\b[^>]*class="landing-hero__title"[^>]*>/,
+    `Missing tool heading on ${urlPath}`,
+  );
+}
+
+const comparisonPath = "/what-brandon-thinks-alternative/";
+const comparison = readPage(comparisonPath);
+assert.match(titleOf(comparison), /^Is What Brandon Thinks Safe\?/);
+verifyHeadings(comparison, comparisonPath, [
+  ["Is What Brandon Thinks safe?", 2],
+  ["Price, free version and promo codes", 2],
+  ["Ask Brandon vs. the WhatsAnalyze AI coach", 2],
+  ["Promo and discount codes", 3],
+]);
+const comparisonRows = comparison.match(/<tbody\b[^>]*>(.*?)<\/tbody>/s)?.[1];
+assert.equal(
+  (comparisonRows?.match(/<tr\b/g) ?? []).length,
+  6,
+  "Wrong comparison row count",
+);
+const sourceParagraphs = [
+  ...comparison.matchAll(
+    /<p\b[^>]*class="competitor-sources"[^>]*>(.*?)<\/p>/gs,
+  ),
+];
+assert.equal(sourceParagraphs.length, 4, "Missing comparison sources");
+assert.match(sourceParagraphs[0][1], /December 8, 2026/);
+for (const [, paragraph] of sourceParagraphs) {
+  const sourceLinks = paragraph.match(/<a\b[^>]*>/g) ?? [];
+  assert(sourceLinks.length > 0, "A comparison source paragraph has no links");
+  for (const link of sourceLinks) {
+    assert.match(link, /href="https:\/\/whatbrandonthinks\.com\/[a-z]+"/);
+    assert.match(link, /rel="[^"]*\bnofollow\b/);
+  }
+}
+const germanComparisonPath = `/de${comparisonPath}`;
+const germanComparison = readPage(germanComparisonPath);
+assert.match(titleOf(germanComparison), /^Ist What Brandon Thinks sicher\?/);
+verifyHeadings(germanComparison, germanComparisonPath, [
+  ["Ist What Brandon Thinks sicher?", 2],
+]);
+assert.match(
+  germanComparison,
+  /<p\b[^>]*class="competitor-sources"[^>]*>[^<]*8\. Dezember 2026/,
+);
+
 const signalPaths = ["how-to-export-your-signal-chat", "signal-chat-analyzer"];
 for (const slug of signalPaths) {
   const alternatePaths = localeCodes.map((locale) =>
@@ -201,10 +397,7 @@ for (const slug of signalPaths) {
   );
   const titles = new Set();
   for (const [index, urlPath] of alternatePaths.entries()) {
-    const html = fs.readFileSync(
-      path.join(distDirectory, urlPath.slice(1), "index.html"),
-      "utf8",
-    );
+    const html = readPage(urlPath);
     const title = titleOf(html);
     const heading = html.match(/<h1(?:\s[^>]*)?>(.*?)<\/h1>/s)?.[1];
     assert(
