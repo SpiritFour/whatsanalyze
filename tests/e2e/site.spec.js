@@ -154,8 +154,42 @@ test.describe("the analyzer", () => {
 
     // Hong Kong reads Traditional Chinese, like Taiwan, but isn't on LINE.
     const hongKong = await order("/zh-hant/", "zh-HK");
-    await expect(hongKong.second).toHaveText("Messenger");
+    await expect(hongKong.second).toHaveText("Instagram");
     await hongKong.context.close();
+  });
+
+  test("shows the three biggest apps and the rest behind +N", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const apps = page.getByRole("group", { name: "Works with" });
+    await expect(apps.locator(".messenger-logos__name")).toHaveText([
+      "WhatsApp",
+      "Instagram",
+      "Telegram",
+    ]);
+    const more = apps.getByRole("button", { name: "Show 4 more apps" });
+    await expect(more).toHaveText("+4");
+    await more.click();
+    await expect(more).toHaveCount(0);
+    await expect(apps.locator(".messenger-logos__name")).toHaveText([
+      "WhatsApp",
+      "Instagram",
+      "Telegram",
+      "Messenger",
+      "LINE",
+      "Signal",
+      "KakaoTalk",
+    ]);
+
+    // A messenger page always shows its own app, even one ranked lower.
+    await page.goto("/signal-chat-analyzer/");
+    await expect(
+      apps.getByRole("button", { name: "Signal", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      apps.getByRole("button", { name: "Show 3 more apps" }),
+    ).toBeVisible();
   });
 
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
@@ -181,6 +215,10 @@ test.describe("the analyzer", () => {
     await page.waitForTimeout(3500);
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+
+    const more = apps.getByRole("button", { name: "Show 4 more apps" });
+    if (hasTouch) await more.tap();
+    else await more.click();
 
     for (const [app, id, instructions, color] of [
       ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
@@ -250,10 +288,9 @@ test.describe("the analyzer", () => {
     await expect(
       guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
-    await page
-      .getByRole("group", { name: "Works with" })
-      .getByRole("button", { name: "Signal", exact: true })
-      .click();
+    const apps = page.getByRole("group", { name: "Works with" });
+    await apps.getByRole("button", { name: "Show 4 more apps" }).click();
+    await apps.getByRole("button", { name: "Signal", exact: true }).click();
     await expect(
       guide.getByRole("link", { name: /Detailed Signal export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-signal-chat\/?$/);

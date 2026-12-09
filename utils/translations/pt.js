@@ -164,8 +164,19 @@ export default {
       "Pré-visualização: {shown} de {total} mensagens. O PDF completo tem todas.",
     mediaNotLoaded:
       "As fotos não são mostradas: esta conversa foi restaurada sem os seus ficheiros. Volte a largar a exportação para as incluir.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto omitida",
+      video: "Vídeo omitido",
+      voice: "Mensagem de voz omitida",
+      sticker: "Figurinha omitida",
+      gif: "GIF omitido",
+      file: "Arquivo omitido",
+      contact: "Contato omitido",
+      deleted: "Esta mensagem foi apagada",
+    },
     cover: {
-      eyebrow: "Conversa do WhatsApp",
+      eyebrow: "Conversa do {app}",
       messages: "mensagens",
       days: "dias",
       people: "pessoas",
@@ -489,6 +500,16 @@ export default {
   pdfMediaIncluded: "{found} de {total} arquivos de mídia incluídos",
   pdfMediaMissing:
     "Faltam na sua exportação: {missing} dos arquivos a que a conversa se refere. O PDF pode listá-los, mas não mostrá-los. Para incluí-los, exporte a conversa novamente no WhatsApp com “Incluir mídia”.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "O PDF ainda não consegue imprimir o idioma desta conversa",
+    languages: "Ainda não está na fonte do PDF: {languages}",
+    body: "A pré-visualização usa as fontes do seu dispositivo, por isso aparece certa. O PDF usa uma fonte própria, que ainda não tem letras para este idioma, e as suas mensagens sairiam em branco. Por isso, por enquanto, não oferecemos o PDF para esta conversa.",
+    imageHint:
+      "Salvar os seus resultados como imagem funciona: use “{button}” mais acima.",
+    toolNote:
+      "A pré-visualização abaixo aparece certa, mas o PDF imprimiria as suas mensagens em branco, por isso o download ainda não está disponível para esta conversa.",
+  },
   pdfStyleCourtHint:
     "Transcrição sóbria a preto e branco com hash de integridade, índice de anexos e campo de assinatura: para tribunais e autoridades.",
   pdfStyleCourtFeature1:
@@ -903,6 +924,7 @@ export default {
     heroTitle: "Analise seu {messenger} em segundos",
     heroMessenger: "bate-papo do {messenger}",
     worksWith: "Funciona com",
+    moreMessengers: "Mostrar mais {count} apps",
     howToExport: "Como exportar uma conversa do {messenger}",
     wrappedButton: "Ver a sua história",
     wrappedNav: "Wrapped — A conversa como história",
@@ -1256,6 +1278,8 @@ export default {
     privateDownload: "Corre neste dispositivo, cerca de {gb} GB a transferir",
     privateDownloaded: "Corre neste dispositivo, já transferido",
     privateUnavailable: "Corre neste dispositivo, indisponível aqui",
+    privateEnglish:
+      "A análise será em inglês: o modelo pequeno do dispositivo só escreve em poucos idiomas",
     localTitle: "Ou execute-a neste dispositivo",
     localTag: "PRIVACIDADE MÁXIMA · FUNCIONA OFFLINE",
     localPro1: "Nada sai do seu dispositivo, nem sequer anonimizado",

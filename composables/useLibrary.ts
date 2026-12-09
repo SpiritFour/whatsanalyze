@@ -126,7 +126,7 @@ export interface KeptPicture {
 
 const READING = "ai-reading";
 const COACH = "coach";
-/** The share picture made of a reading, kept beside it (AiShareImage.vue). */
+/** The share picture made of a reading, kept beside it (AiShareReading.vue). */
 const PICTURE = "share-picture";
 const DAY = 86_400_000;
 /** The tab's active chat: which saved chat a reload in this tab reopens. */

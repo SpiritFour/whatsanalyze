@@ -7,7 +7,9 @@
          made from and the button on the right. -->
     <div
       :class="
-        court && 'grid gap-8 text-left md:grid-cols-[1.15fr_1fr] md:items-start'
+        court &&
+        !scriptGap &&
+        'grid gap-8 text-left md:grid-cols-[1.15fr_1fr] md:items-start'
       "
     >
       <div>
@@ -16,8 +18,28 @@
           v-html="$t('downloadPDF')"
         ></h2>
 
+        <!-- The PDF's fonts have no letters for this chat's language: the
+             preview looks right (it uses the device's fonts), the PDF would
+             print the messages blank. Said instead of selling it, with the
+             buttons and prices below left out. See utils/pdf/scriptGap.js. -->
+        <div
+          v-if="scriptGap"
+          class="mx-auto mt-6 max-w-[560px] rounded-token bg-[rgba(217,119,6,0.08)] p-5 text-start text-sm leading-relaxed text-wa-ink"
+          role="status"
+          data-pdf-script-guard
+        >
+          <p class="m-0 text-base font-bold">{{ $t("pdfScript.title") }}</p>
+          <p v-if="scriptGapLanguages" class="m-0 mt-1 text-wa-ink-muted">
+            {{ $t("pdfScript.languages", { languages: scriptGapLanguages }) }}
+          </p>
+          <p class="m-0 mt-3">{{ $t("pdfScript.body") }}</p>
+          <p v-if="!court && !chatView" class="m-0 mt-3">
+            {{ $t("pdfScript.imageHint", { button: $t("downloadResults") }) }}
+          </p>
+        </div>
+
         <p
-          v-if="court"
+          v-if="court && !scriptGap"
           class="m-0 mt-2 text-sm leading-relaxed text-wa-ink-muted"
         >
           {{ $t("pdfStyleCourtHint") }}
@@ -26,7 +48,7 @@
         <!-- The styled chat PDF has its live preview right above, so the
              example of the chart-style PDF would only mislead there. -->
         <img
-          v-if="!court && !chatView"
+          v-if="!court && !chatView && !scriptGap"
           :src="pdfExampleImage"
           alt=""
           class="mx-auto mt-6 w-full max-w-[560px] rounded-token border border-solid border-[rgba(29,29,31,0.08)]"
@@ -35,7 +57,7 @@
         <!-- The analyzer downloads the chat PDF in its default look; the
              tool is where it is designed. The chat goes along in memory. -->
         <p
-          v-if="!court && !chatView"
+          v-if="!court && !chatView && !scriptGap"
           class="m-0 mt-4 text-sm text-wa-ink-muted"
           data-pdf-customize
         >
@@ -51,7 +73,7 @@
         <!-- The example image shows the visual style, so the court style gets its
          own summary instead of a misleading preview. -->
         <ul
-          v-else-if="court"
+          v-else-if="court && !scriptGap"
           class="m-0 mt-6 list-none space-y-3 p-0 text-sm text-wa-ink"
         >
           <li
@@ -69,7 +91,7 @@
         </ul>
       </div>
 
-      <div>
+      <div v-if="!scriptGap">
         <!-- The file the transcript is made from, as its cover page will state it. -->
         <dl
           v-if="court"
@@ -639,7 +661,7 @@
     </v-dialog>
 
     <!-- Pricing Section -->
-    <div v-if="!hasFullAccess" class="mt-12">
+    <div v-if="!hasFullAccess && !scriptGap" class="mt-12">
       <h3 class="m-0 text-xl font-bold text-wa-ink md:text-2xl">
         {{ $t("pricingTitle") }}
       </h3>
@@ -746,7 +768,10 @@
       </div>
     </div>
     <!-- The analysis page's charts, drawn off screen for the PDF. -->
-    <PdfAnalyticsCapture v-if="!court && !chatView" ref="analyticsCapture" />
+    <PdfAnalyticsCapture
+      v-if="!court && !chatView && !scriptGap"
+      ref="analyticsCapture"
+    />
   </div>
 </template>
 
@@ -786,6 +811,9 @@ import {
   removePrintFrame,
 } from "~/utils/pdf/printPdf";
 import { isPremiumDesign } from "~/utils/pdf/chatDesign";
+import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
+import { scriptNames } from "~/utils/pdf/scriptGap";
+import { chatMessenger, chatMessengerName } from "~/utils/messengers/supported";
 import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
 import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
@@ -870,6 +898,8 @@ export default {
       // The export outlives a navigation away from the page; don't trigger a
       // download from a component that is already gone.
       isUnmounted: false,
+      // the chat whose script notice was counted (GA4)
+      scriptGapTracked: null,
       // Voice messages as text: a Whisper code, or "auto" to detect it
       voiceLanguage: "auto",
       // while transcribing: { phase, percent, done, total, secondsLeft }
@@ -1096,7 +1126,7 @@ export default {
       if (this.chatView) {
         // a file name, not a path: no slashes from a group's name
         const title = String(this.chatView.title).replace(/[\\/:*?"<>|]/g, "-");
-        return `WhatsApp Chat - ${title.trim()}.pdf`;
+        return `${chatMessengerName(toRaw(this.chat))} Chat - ${title.trim()}.pdf`;
       }
       return `${this.court ? "WhatsAnalyze Court Transcript" : "WhatsAnalyze"} - ${String(this.ego).trim()}.pdf`;
     },
@@ -1107,6 +1137,19 @@ export default {
       // themselves — the fingerprint would be recomputed over the whole chat
       // again and again while the PDF is being built.
       return chatFingerprint(toRaw(this.chat));
+    },
+    /**
+     * Letters in this chat that the PDF's fonts can't draw, in enough of it
+     * that the PDF would come out with blank messages: then no PDF is
+     * offered, only the reason (utils/pdf/scriptGap.js).
+     */
+    scriptGap() {
+      return pdfScriptGap(this.chat);
+    },
+    /** "Japanese and Korean", in the reader's language; "" if unnamed. */
+    scriptGapLanguages() {
+      if (!this.scriptGap) return "";
+      return scriptNames(this.scriptGap.scripts, this.$i18n.locale);
     },
     /** Unlocked by a subscription or by a single payment for this chat. */
     hasFullAccess() {
@@ -1197,6 +1240,21 @@ export default {
     // The subscription is checked after the page is up, and may come later.
     isValidSubscription() {
       this.downloadPurchasedPdf();
+    },
+    // Counted once per chat, as the notice shows.
+    scriptGap: {
+      immediate: true,
+      handler(gap) {
+        if (!gap || !import.meta.client) return;
+        const fingerprint = this.currentChatFingerprint;
+        if (this.scriptGapTracked === fingerprint) return;
+        this.scriptGapTracked = fingerprint;
+        analyticsChat.pdfScriptUnsupported(
+          this.court ? "court" : this.chatView ? "pdf_tool" : "analyzer",
+          gap.scripts,
+          chatMessenger(toRaw(this.chat)),
+        );
+      },
     },
   },
   mounted() {
@@ -1701,6 +1759,7 @@ export default {
         participants,
         title: chatTitleFor(participants, this.ego),
         messages: filterChatMessages(chat.chatObject, options, participants),
+        app: chatMessengerName(chat),
       };
       const context = {
         t: (key, params) => this.$t(key, params),

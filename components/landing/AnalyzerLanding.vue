@@ -58,7 +58,10 @@
         </i18n-t>
       </template>
       <template #after-title>
-        <MessengerLogos v-model="pickedMessenger" />
+        <MessengerLogos
+          v-model="pickedMessenger"
+          :page-messenger="landingMessenger?.id"
+        />
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
         <p class="home-upload__specs">
@@ -400,6 +403,7 @@ export default {
     );
     return {
       activeMessenger,
+      landingMessenger,
       pickedMessenger,
       activeMessengerIndex,
       selectedMessenger,
@@ -672,6 +676,8 @@ export default {
         this.sourceName = chatObject.sourceName ?? this.source?.name;
         this.chatMessenger = chatObject.messenger ?? this.activeMessenger;
         this.chat = new Chat(chatObject.messages);
+        // Which app it came from, for the PDF (utils/messengers chatMessenger).
+        this.chat.messenger = chatObject.messenger;
         if (!this.isSample) {
           analyticsChat.chatAnalyzed(
             this.chat.numPersonsInChat,

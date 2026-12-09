@@ -72,6 +72,8 @@ export interface ChatViewLabels {
   outro?: ChatOutroContent | null;
   /** The analysis pages after the cover (utils/pdf/chatAnalysis.ts). */
   analysis?: ChatAnalysisLabels;
+  /** An importer's media placeholders in the reader's language. */
+  media?: Record<string, string>;
 }
 
 export interface ChatViewDocument {
@@ -120,10 +122,13 @@ export async function prepareChatMessages(
   {
     showMedia,
     transcripts = {},
+    mediaLabels = {},
   }: {
     showMedia: boolean;
     /** Voice message transcripts by file name, where made (Pro). */
     transcripts?: Record<string, string>;
+    /** Placeholder → its words in the reader's language (chatMediaLabels). */
+    mediaLabels?: Record<string, string>;
   },
 ): Promise<ChatViewMessage[]> {
   const known = new Set(participants);
@@ -147,6 +152,7 @@ export async function prepareChatMessages(
       (known.size > 0 && !known.has(message.author));
     let media: ChatViewMessage["media"] = null;
     let text: string = message.message || "";
+    text = mediaLabels[text] ?? text;
 
     const fileName = message.attachment?.fileName;
     let voice: ChatViewMessage["voice"] = null;
@@ -571,7 +577,7 @@ export function chatViewHtml(
       ? `<div class="cv-media"><img src="${message.media.dataUrl}" data-format="${message.media.format}" alt=""></div>`
       : "";
     const text = message.message
-      ? `<div class="cv-text">${wrapWords(
+      ? `<div class="cv-text" dir="auto">${wrapWords(
           messageToHtml(message.message, sprite),
         )}</div>`
       : "";

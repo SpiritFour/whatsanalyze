@@ -159,8 +159,19 @@ export default {
       "미리보기: 전체 {total}개 중 {shown}개예요. 전체 PDF에는 모두 들어가요.",
     mediaNotLoaded:
       "이 채팅은 미디어 없이 복원되어 사진이 표시되지 않아요. 사진을 넣으려면 내보내기 파일을 다시 놓으세요.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "사진 생략됨",
+      video: "동영상 생략됨",
+      voice: "음성 메시지 생략됨",
+      sticker: "이모티콘 생략됨",
+      gif: "GIF 생략됨",
+      file: "파일 생략됨",
+      contact: "연락처 생략됨",
+      deleted: "삭제된 메시지입니다",
+    },
     cover: {
-      eyebrow: "WhatsApp 채팅",
+      eyebrow: "{app} 채팅",
       messages: "메시지",
       days: "일",
       people: "명",
@@ -848,6 +859,16 @@ export default {
   pdfMediaIncluded: "미디어 파일 {total}개 중 {found}개가 포함되었어요",
   pdfMediaMissing:
     "내보내기에서 빠진 항목: 이 채팅이 참조하는 파일 중 {missing}개. PDF에는 목록을 표시할 수 있지만 파일은 보여 줄 수 없어요. 포함하려면 WhatsApp에서 “미디어 포함”을 선택해 채팅을 다시 내보내 주세요.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "이 채팅의 언어는 아직 PDF로 인쇄할 수 없어요",
+    languages: "아직 PDF 글꼴에 없는 문자: {languages}",
+    body: "미리보기는 기기의 글꼴을 사용해서 제대로 보여요. PDF는 자체 글꼴을 쓰는데, 이 글꼴에는 아직 이 언어의 문자가 없어서 메시지가 빈칸으로 나와요. 그래서 이 채팅의 PDF는 당분간 제공하지 않아요.",
+    imageHint:
+      "결과를 이미지로 저장하는 기능은 잘 작동해요. 위의 “{button}” 버튼을 사용해 주세요.",
+    toolNote:
+      "아래 미리보기는 제대로 보이지만, PDF에서는 메시지가 빈칸으로 나와요. 그래서 이 채팅은 아직 다운로드를 제공하지 않아요.",
+  },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
   pdfStyleCourtFeature1:
@@ -1271,6 +1292,7 @@ export default {
     heroTitle: "몇 초 만에 {messenger} 분석하기",
     heroMessenger: "{messenger} 채팅",
     worksWith: "지원하는 서비스:",
+    moreMessengers: "앱 {count}개 더 보기",
     howToExport: "{messenger} 채팅을 내보내는 방법",
     wrappedButton: "나의 이야기 보기",
     wrappedNav: "Wrapped — 이야기로 보는 채팅",
@@ -1622,6 +1644,8 @@ export default {
     privateDownload: "이 기기에서 실행됨, 약 {gb}GB 다운로드",
     privateDownloaded: "이 기기에서 실행됨, 이미 다운로드됨",
     privateUnavailable: "이 기기에서 실행됨, 여기서는 사용할 수 없음",
+    privateEnglish:
+      "분석 결과는 영어로 나와요. 기기에서 실행되는 작은 모델은 한국어를 지원하지 않아요",
     localTitle: "대신 이 기기에서 실행하기",
     localTag: "최대 개인정보 보호 · 오프라인에서도 작동",
     localPro1: "기기 밖으로 아무것도 나가지 않아요. 익명화된 것도 포함해서요.",

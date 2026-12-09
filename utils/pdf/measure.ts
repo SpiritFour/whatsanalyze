@@ -40,7 +40,35 @@ export interface TextItem {
   color: string;
   /** One of the document's registered font families. */
   fontFamily: string;
+  /** In a right-to-left paragraph (CSS `direction`). */
+  rtl?: boolean;
+  /**
+   * The text split by the font each part is drawn in, in visual order, where
+   * it needs more than its own font or right-to-left reordering. Set on the
+   * page before the blocks go to the writer (utils/pdf/scriptFonts.ts).
+   */
+  runs?: TextRun[];
 }
+
+/** Part of a line drawn in one font. */
+export interface TextRun {
+  family: string;
+  text: string;
+  /**
+   * Thai and Devanagari: the glyphs HarfBuzz shaped the text into, which the
+   * writer draws in place of `text` (utils/pdf/shaper.ts).
+   */
+  glyphs?: GlyphPiece[];
+  /** The shaped run's advance, em. */
+  advance?: number;
+}
+
+/**
+ * Shaped glyphs drawn together: [x, y, glyphs], em from the run's start on
+ * the baseline (y up). Each glyph is named by the private use character its
+ * font maps it to; a piece's glyphs sit at their own advances.
+ */
+export type GlyphPiece = [number, number, string];
 
 export interface ImageItem {
   kind: "image";
@@ -353,6 +381,7 @@ function collectText(
   const { ascent, descent } = surface.metricsFor(fontSize, bold, fontFamily);
   const color = style.color;
   const transform = style.textTransform;
+  const rtl = style.direction === "rtl";
 
   const push = (rect: Box, runText: string) => {
     if (!runText) return;
@@ -370,6 +399,7 @@ function collectText(
       bold,
       color,
       fontFamily,
+      ...(rtl ? { rtl } : {}),
     });
   };
 
@@ -422,15 +452,18 @@ function splitAcrossLines(
   const range = surface.document.createRange();
   let runStart = start;
   let runRect: Box | null = null;
+  // Both edges, from every character: in right-to-left text the first
+  // character is the rightmost one.
+  let runLeft = 0;
   let runRight = 0;
 
   const flush = (to: number) => {
     if (!runRect) return;
     push(
       {
-        x: runRect.x,
+        x: runLeft,
         y: runRect.y,
-        width: runRight - runRect.x,
+        width: runRight - runLeft,
         height: runRect.height,
       },
       node.data.slice(runStart, to),
@@ -446,8 +479,11 @@ function splitAcrossLines(
       flush(index);
       runRect = charRect;
       runStart = index;
+      runLeft = charRect.x;
+      runRight = charRect.x + charRect.width;
     }
-    runRight = charRect.x + charRect.width;
+    runLeft = Math.min(runLeft, charRect.x);
+    runRight = Math.max(runRight, charRect.x + charRect.width);
   }
   flush(end);
 }

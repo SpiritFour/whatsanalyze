@@ -1,4 +1,4 @@
-import type { ChatInsights } from "~/functions/src/ai/insights";
+import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 
@@ -23,7 +23,7 @@ export interface AiReport {
   asked?: { preset: string | null; toReader: boolean } | null;
   /**
    * The share picture (Pro), as a JPEG data URL, once the reader made one
-   * and shared the reading with it (components/ai/AiShareImage.vue).
+   * and shared the reading with it (components/ai/AiShareReading.vue).
    */
   image?: string | null;
   /**
@@ -32,6 +32,12 @@ export interface AiReport {
    * a reload. Left out of share links.
    */
   imageCard?: ImageCard | null;
+  /**
+   * The language it is written in (AI_LANGUAGES): the page draws it in that
+   * language's direction and script whatever the page's own locale. Missing
+   * on readings kept from before it was recorded.
+   */
+  language?: AiLanguage | null;
   /** Set on a reading sent to the other person in the chat: by whom. */
   sentBy?: { from: string } | null;
   ranOn: "local" | "cloud";

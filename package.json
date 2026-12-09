@@ -61,6 +61,7 @@
     "emoji-aware": "^3.1.1",
     "file-saver": "^2.0.5",
     "firebase": "^12.19.0",
+    "harfbuzzjs": "1.6.4",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "jszip": "^3.10.2",

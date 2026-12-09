@@ -165,8 +165,19 @@ export default {
       "Vorschau: {shown} von {total} Nachrichten. Das vollständige PDF enthält alle.",
     mediaNotLoaded:
       "Fotos werden nicht angezeigt: Dieser Chat wurde ohne seine Medien wiederhergestellt. Lege den Export erneut ab, um sie einzubeziehen.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto ausgelassen",
+      video: "Video ausgelassen",
+      voice: "Sprachnachricht ausgelassen",
+      sticker: "Sticker ausgelassen",
+      gif: "GIF ausgelassen",
+      file: "Datei ausgelassen",
+      contact: "Kontakt ausgelassen",
+      deleted: "Diese Nachricht wurde gelöscht",
+    },
     cover: {
-      eyebrow: "WhatsApp-Chat",
+      eyebrow: "{app}-Chat",
       messages: "Nachrichten",
       days: "Tage",
       people: "Personen",
@@ -874,6 +885,16 @@ export default {
   pdfMediaIncluded: "{found} von {total} Mediendateien enthalten",
   pdfMediaMissing:
     "In deinem Export fehlen {missing} der Dateien, auf die der Chat verweist. Das PDF kann sie nur auflisten, nicht zeigen. Um sie aufzunehmen, exportiere den Chat in WhatsApp erneut mit „Medien einbeziehen“.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "Das PDF kann die Sprache dieses Chats noch nicht drucken",
+    languages: "Noch nicht in der PDF-Schrift: {languages}",
+    body: "Die Vorschau nutzt die Schriften deines Geräts und sieht deshalb richtig aus. Das PDF nutzt eine eigene Schrift, die für diese Sprache noch keine Buchstaben hat. Deine Nachrichten wären darin leer. Deshalb bieten wir das PDF für diesen Chat vorerst nicht an.",
+    imageHint:
+      "Deine Ergebnisse als Bild zu speichern funktioniert: nutze dafür „{button}“ weiter oben.",
+    toolNote:
+      "Die Vorschau unten sieht richtig aus, aber im PDF wären deine Nachrichten leer. Deshalb gibt es den Download für diesen Chat noch nicht.",
+  },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
   pdfStyleCourtFeature1:
@@ -1284,6 +1305,7 @@ export default {
     heroTitle: "Analysiere deinen {messenger} in Sekunden",
     heroMessenger: "{messenger}-Chat",
     worksWith: "Funktioniert mit",
+    moreMessengers: "{count} weitere Apps zeigen",
     howToExport: "So exportierst du einen {messenger}-Chat",
     wrappedButton: "Zeig mir meine Story",
     wrappedNav: "Wrapped — Chat als Story",
@@ -1640,6 +1662,8 @@ export default {
     privateDownload: "Läuft auf diesem Gerät, etwa {gb} GB Download",
     privateDownloaded: "Läuft auf diesem Gerät, schon heruntergeladen",
     privateUnavailable: "Läuft auf diesem Gerät, hier nicht verfügbar",
+    privateEnglish:
+      "Die Auswertung ist auf Englisch: Das kleine Modell auf dem Gerät schreibt nur wenige Sprachen",
     localTitle: "Stattdessen auf diesem Gerät ausführen",
     localTag: "MAXIMALE PRIVATSPHÄRE · FUNKTIONIERT OFFLINE",
     localPro1: "Nichts verlässt dein Gerät – nicht einmal anonymisiert",

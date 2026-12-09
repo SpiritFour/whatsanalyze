@@ -10,6 +10,18 @@ import {
 import { staleAssetReloadScript } from "./config/stale-asset-reload.js";
 import { i18nMessagesHash } from "./config/i18n-messages-hash.js";
 
+/** Whether a built script is the PDF's text shaper: it loads HarfBuzz's wasm. */
+const loadsHarfBuzz = (url) => {
+  if (!url.endsWith(".js")) return false;
+  try {
+    return /harfbuzz\.[\w-]+\.wasm/.test(
+      fs.readFileSync(resolve("./dist", url), "utf8"),
+    );
+  } catch {
+    return false;
+  }
+};
+
 const local = process.env.NUXT_ENV_LOCAL !== undefined;
 const runWithFunctions = process.env.NUXT_ENV_WITH_FUNCTIONS !== undefined;
 const baseUrl = siteBaseUrl;
@@ -27,6 +39,13 @@ export default defineNuxtConfig({
 
   dir: {
     public: "static",
+  },
+
+  alias: {
+    // HarfBuzz's Emscripten factory, which the package's exports leave out:
+    // its entry module awaits at the top level, which costs every page its
+    // chunk merging (utils/pdf/shaper.ts).
+    "#harfbuzz": resolve("./node_modules/harfbuzzjs/dist/harfbuzz.js"),
   },
   ignore:[".delta"],
 
@@ -404,7 +423,8 @@ export default defineNuxtConfig({
       // everyone: the on-device AI model's (WebLLM, 6 MB), the voice
       // transcription's (transformers.js and ONNX Runtime's 26 MB wasm), the
       // PDF writer's (1.3 MB) and the SQLite that @nuxt/content only needs
-      // when a page's data did not come with it.
+      // when a page's data did not come with it. (And the PDF's text shaper:
+      // manifestTransforms below.)
       globIgnores: [
         "**/llm.worker-*.js",
         "**/voice.worker-*.js",
@@ -417,6 +437,14 @@ export default defineNuxtConfig({
       // under their real names: the module's default transform renames them
       // to the slash-less "page", which no request ever matches.
       manifestTransforms: [
+        // The PDF's text shaper for Thai and Hindi (utils/pdf/shaper.ts,
+        // HarfBuzz): only those chats need it. Its chunk is named by its hash
+        // like every other, so it is found by the wasm it loads, which no
+        // other chunk names. (The wasm itself is not a precached type.)
+        (entries) => ({
+          manifest: entries.filter(({ url }) => !loadsHarfBuzz(url)),
+          warnings: [],
+        }),
         (entries) => ({
           manifest: entries.filter(
             ({ url }) =>

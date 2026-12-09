@@ -161,8 +161,19 @@ export default {
       "תצוגה מקדימה: {shown} מתוך {total} הודעות. ב-PDF המלא יש את כולן.",
     mediaNotLoaded:
       "התמונות לא מוצגות: הצ'אט שוחזר בלי המדיה שלו. גררו שוב את הייצוא כדי לכלול אותן.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "תמונה הושמטה",
+      video: "סרטון הושמט",
+      voice: "הודעה קולית הושמטה",
+      sticker: "מדבקה הושמטה",
+      gif: "GIF הושמט",
+      file: "קובץ הושמט",
+      contact: "איש קשר הושמט",
+      deleted: "ההודעה נמחקה",
+    },
     cover: {
-      eyebrow: "צ'אט WhatsApp",
+      eyebrow: "צ'אט {app}",
       messages: "הודעות",
       days: "ימים",
       people: "אנשים",
@@ -827,6 +838,15 @@ export default {
   pdfMediaIncluded: "{found} מתוך {total} קובצי מדיה נכללו",
   pdfMediaMissing:
     "חסרים מהייצוא שלכם: {missing} מתוך הקבצים שהצ'אט מתייחס אליהם. ה-PDF יכול לציין אותם אך לא להציג אותם. כדי לכלול אותם, ייצאו שוב את הצ'אט ב-WhatsApp עם “כלול מדיה”.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "ה-PDF עדיין לא יכול להדפיס את השפה של הצ'אט הזה",
+    languages: "עדיין לא בגופן של ה-PDF: {languages}",
+    body: "התצוגה המקדימה משתמשת בגופנים של המכשיר שלכם, ולכן היא נראית תקינה. ה-PDF משתמש בגופן משלו, שעדיין אין בו אותיות לשפה הזו, ולכן ההודעות שלכם היו יוצאות ריקות. בגלל זה אנחנו לא מציעים בינתיים PDF לצ'אט הזה.",
+    imageHint: 'שמירת התוצאות כתמונה עובדת: השתמשו בכפתור "{button}" למעלה.',
+    toolNote:
+      "התצוגה המקדימה למטה נראית תקינה, אבל ב-PDF ההודעות שלכם היו יוצאות ריקות, ולכן ההורדה עדיין לא זמינה לצ'אט הזה.",
+  },
   pdfStyleCourtHint:
     "תמליל שחור-לבן ומפוכח עם חתימת גיבוב לשלמות, אינדקס נספחים ועמוד חתימה — נוצר לבתי משפט ולרשויות.",
   pdfStyleCourtFeature1:
@@ -1241,6 +1261,7 @@ export default {
     heroTitle: "נתחו את ה-{messenger} שלכם בשניות",
     heroMessenger: "צ'אט {messenger}",
     worksWith: "עובד עם",
+    moreMessengers: "הצגת {count} אפליקציות נוספות",
     howToExport: "איך מייצאים את צ'אט ה-{messenger} שלכם",
     wrappedButton: "ראו את הסיפור שלכם",
     wrappedNav: "Wrapped — צ'אט כסיפור",
@@ -1580,6 +1601,7 @@ export default {
     privateDownload: "פועל במכשיר הזה, הורדה של כ-{gb} GB",
     privateDownloaded: "פועל במכשיר הזה, כבר הורד",
     privateUnavailable: "פועל במכשיר הזה, לא זמין כאן",
+    privateEnglish: "הקריאה תהיה באנגלית: המודל הקטן שבמכשיר לא כותב בעברית",
     localTitle: "הריצו במכשיר הזה במקום",
     localTag: "פרטיות מרבית · עובד גם בלי אינטרנט",
     localPro1: "שום דבר לא יוצא מהמכשיר שלכם — אפילו לא באופן אנונימי",

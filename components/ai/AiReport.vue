@@ -9,7 +9,13 @@
       height="1620"
     />
 
-    <div v-if="insights.answer" class="report-card report-answer">
+    <!-- What the AI wrote carries its language, so it reads in its own
+         direction and script whatever the page's locale -->
+    <div
+      v-if="insights.answer"
+      class="report-card report-answer"
+      v-bind="written"
+    >
       <span v-if="report.question" class="mono-label report-answer__q">
         {{ report.question }}
       </span>
@@ -17,11 +23,11 @@
     </div>
 
     <div class="report-card report-summary">
-      <span v-if="insights.vibe" class="vibe-pill">
+      <span v-if="insights.vibe" class="vibe-pill" v-bind="written">
         <v-icon size="16">mdi-creation-outline</v-icon>
         {{ insights.vibe }}
       </span>
-      <p>{{ insights.summary }}</p>
+      <p v-bind="written">{{ insights.summary }}</p>
       <p v-if="coverageText" class="report-coverage mono-label">
         {{ coverageText }}
       </p>
@@ -30,7 +36,12 @@
     <template v-if="insights.people.length || locked.people">
       <h3 class="report-heading">{{ t("toolsAi.peopleTitle") }}</h3>
       <div class="report-grid">
-        <div v-for="p in insights.people" :key="p.name" class="report-card">
+        <div
+          v-for="p in insights.people"
+          :key="p.name"
+          class="report-card"
+          v-bind="written"
+        >
           <div class="person-head">
             <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
             <div>
@@ -63,6 +74,7 @@
             v-for="item in section.items"
             :key="item.title"
             class="report-card"
+            v-bind="written"
           >
             <strong>{{ item.title }}</strong>
             <p>{{ item.description }}</p>
@@ -82,7 +94,11 @@
 
     <template v-if="insights.highlights.length || locked.highlights">
       <h3 class="report-heading">{{ t("toolsAi.highlightsTitle") }}</h3>
-      <ul v-if="insights.highlights.length" class="report-card highlights">
+      <ul
+        v-if="insights.highlights.length"
+        class="report-card highlights"
+        v-bind="written"
+      >
         <li v-for="h in insights.highlights" :key="h">{{ h }}</li>
       </ul>
       <NuxtLink v-if="locked.highlights" v-bind="lockedLink">
@@ -113,6 +129,7 @@
 import { computed } from "vue";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { htmlLang, textDirection } from "~/utils/ai/languages";
 
 /**
  * An AI chat report, as the analyzer shows it and as a share link opens it
@@ -146,6 +163,19 @@ const image = computed(() =>
     ? props.report.image
     : null,
 );
+
+/**
+ * The language and direction of the AI's own text: a Hebrew reading right
+ * to left, a Traditional Chinese one in its own glyphs, even on a page in
+ * another locale (a saved reading opened after switching language). The
+ * headings around it are the page's and keep its direction.
+ */
+const written = computed(() => {
+  const language = props.report.language;
+  return language
+    ? { lang: htmlLang(language), dir: textDirection(language) }
+    : {};
+});
 
 const sections = computed(() => [
   {
@@ -194,7 +224,7 @@ const coverageText = computed(() => {
 }
 
 .report {
-  text-align: left;
+  text-align: start;
   display: grid;
   gap: 1rem;
 }
@@ -278,7 +308,7 @@ const coverageText = computed(() => {
   flex-shrink: 0;
 }
 .highlights {
-  padding-left: 2.4rem;
+  padding-inline-start: 2.4rem;
   display: grid;
   gap: 0.5rem;
 }

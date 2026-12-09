@@ -166,8 +166,19 @@ export default {
       "Aperçu : {shown} messages sur {total}. Le PDF complet les contient tous.",
     mediaNotLoaded:
       "Les photos ne s'affichent pas : cette discussion a été restaurée sans ses fichiers. Déposez à nouveau l'export pour les inclure.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Photo omise",
+      video: "Vidéo omise",
+      voice: "Message vocal omis",
+      sticker: "Sticker omis",
+      gif: "GIF omis",
+      file: "Fichier omis",
+      contact: "Contact omis",
+      deleted: "Ce message a été supprimé",
+    },
     cover: {
-      eyebrow: "Discussion WhatsApp",
+      eyebrow: "Discussion {app}",
       messages: "messages",
       days: "jours",
       people: "personnes",
@@ -494,6 +505,16 @@ export default {
   pdfMediaIncluded: "{found} fichiers multimédias sur {total} inclus",
   pdfMediaMissing:
     "Absents de votre export : {missing} des fichiers auxquels la discussion fait référence. Le PDF peut les lister, mais pas les montrer. Pour les inclure, exportez à nouveau la discussion dans WhatsApp avec « Inclure les médias ».",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "Le PDF ne sait pas encore imprimer la langue de cette discussion",
+    languages: "Pas encore dans la police du PDF : {languages}",
+    body: "L'aperçu utilise les polices de votre appareil, c'est pourquoi il s'affiche correctement. Le PDF utilise sa propre police, qui n'a pas encore les lettres de cette langue : vos messages y seraient vides. C'est pourquoi nous ne proposons pas le PDF pour cette discussion pour le moment.",
+    imageHint:
+      "Enregistrer vos résultats en image fonctionne : utilisez « {button} » plus haut.",
+    toolNote:
+      "L'aperçu ci-dessous s'affiche bien, mais le PDF imprimerait vos messages vides. Le téléchargement n'est donc pas encore proposé pour cette discussion.",
+  },
   pdfStyleCourtHint:
     "Transcription sobre en noir et blanc avec empreinte d'intégrité, index des pièces et bloc de signature : pour les tribunaux et les administrations.",
   pdfStyleCourtFeature1:
@@ -911,6 +932,7 @@ export default {
     heroTitle: "Analysez votre {messenger} en quelques secondes",
     heroMessenger: "chat {messenger}",
     worksWith: "Fonctionne avec",
+    moreMessengers: "Afficher {count} autres applis",
     howToExport: "Comment exporter une discussion {messenger}",
     wrappedButton: "Voir votre story",
     wrappedNav: "Wrapped — Le chat en story",
@@ -1272,6 +1294,8 @@ export default {
       "Fonctionne sur cet appareil, environ {gb} Go à télécharger",
     privateDownloaded: "Fonctionne sur cet appareil, déjà téléchargé",
     privateUnavailable: "Fonctionne sur cet appareil, indisponible ici",
+    privateEnglish:
+      "L'analyse sera en anglais : le petit modèle de l'appareil n'écrit que quelques langues",
     localTitle: "Ou lancez-la sur cet appareil",
     localTag: "CONFIDENTIALITÉ MAXIMALE · FONCTIONNE HORS LIGNE",
     localPro1: "Rien ne quitte votre appareil, même pas anonymisé",

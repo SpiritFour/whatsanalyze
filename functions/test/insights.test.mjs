@@ -2,6 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  AI_LANGUAGES,
+  WHY_LABELS,
   buildAnswerPrompt,
   buildCoachPrompt,
   buildNotesPrompt,
@@ -319,4 +321,74 @@ test("checkCitations keeps what was sent, at most 3 in a row, and drops the rest
     "It was 50 (m2) big and fine",
   );
   assert.equal(withoutCitations("Yes [m0][m1]."), "Yes.");
+});
+
+/**
+ * The site's five newer locales (ja, ko, zh-hant, hi, he) get readings,
+ * answers and coach replies in their own language, named so the model
+ * writes the right script: Traditional characters, Devanagari. Hebrew is
+ * named plainly: the page sets right to left, and a model told to write
+ * right to left may reverse the letters.
+ */
+const NEW_LANGUAGES = {
+  ja: /Write every field in Japanese\./,
+  ko: /Write every field in Korean\./,
+  "zh-hant": /Write every field in Traditional Chinese \(繁體中文\)\./,
+  hi: /Write every field in Hindi, in Devanagari script\./,
+  he: /Write every field in Hebrew\./,
+};
+
+for (const [language, line] of Object.entries(NEW_LANGUAGES)) {
+  test(`a reading in ${language} is asked for in that language`, () => {
+    assert.ok(language in AI_LANGUAGES);
+    assert.match(buildPrompt(digest, language).system, line);
+    const answer = buildAnswerPrompt(digest, language, undefined, {
+      question: "Who plans more?",
+    });
+    assert.match(
+      answer.system,
+      new RegExp(`Write the answer in ${escape(AI_LANGUAGES[language])}`),
+    );
+    for (const kind of ["ask", "reply"]) {
+      const { system } = buildCoachPrompt(digest, language, kind, [
+        { role: "user", content: "Who plans more?" },
+      ]);
+      assert.ok(system.endsWith(`Write in ${AI_LANGUAGES[language]}.`));
+      assert.doesNotMatch(system, /right to left/i);
+    }
+  });
+}
+
+test("reply help names the explanation's label in every language", () => {
+  assert.deepEqual(
+    Object.keys(WHY_LABELS).sort(),
+    Object.keys(AI_LANGUAGES).sort(),
+  );
+  const { system } = buildCoachPrompt(digest, "ja", "reply", [
+    { role: "user", content: "明日は無理" },
+  ]);
+  // The six labels from before, in their order, then the new ones.
+  assert.ok(
+    system.includes(
+      '"Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:", "理由：", "이유:", "原因：", "क्यों:", "למה:")',
+    ),
+  );
+});
+
+function escape(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+test("every locale of the site is a language the AI writes in", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const locales = (
+    await readdir(new URL("../../i18n/locales/", import.meta.url))
+  )
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => file.slice(0, -3));
+  assert.ok(locales.length >= 11);
+  for (const locale of locales) {
+    assert.ok(locale in AI_LANGUAGES, `${locale} is in AI_LANGUAGES`);
+    assert.ok(WHY_LABELS[locale], `${locale} has a reply-help label`);
+  }
 });

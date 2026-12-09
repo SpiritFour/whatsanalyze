@@ -694,6 +694,17 @@ export const analyticsChat = {
     });
   },
 
+  /** "+N" in the "works with" row, opening the apps it didn't show. */
+  messengersExpanded(hiddenCount: number) {
+    trackEvent("expand_messengers", {
+      hidden_count: hiddenCount,
+      source_page:
+        typeof window !== "undefined"
+          ? cleanPath(window.location.pathname)
+          : undefined,
+    });
+  },
+
   participantChanged() {
     trackEvent("select_participant", { action: "change_ego" });
   },
@@ -725,6 +736,24 @@ export const analyticsChat = {
     trackEvent("file_download", {
       file_type: fileType,
       chart_name: chartName,
+    });
+  },
+
+  /**
+   * The PDF dialog said the PDF can't print this chat's letters yet, and
+   * offered no PDF for it (utils/pdf/scriptGap.js). `where`: the analyzer,
+   * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
+   * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
+   */
+  pdfScriptUnsupported(
+    where: "analyzer" | "pdf_tool" | "court",
+    scripts: string[],
+    messenger?: string,
+  ) {
+    trackEvent("pdf_script_unsupported", {
+      where,
+      pdf_scripts: scripts.join(",") || "unknown",
+      messenger,
     });
   },
 

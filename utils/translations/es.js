@@ -164,8 +164,19 @@ export default {
       "Vista previa: {shown} de {total} mensajes. El PDF completo los incluye todos.",
     mediaNotLoaded:
       "Las fotos no se muestran: este chat se restauró sin sus archivos. Vuelve a soltar la exportación para incluirlas.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto omitida",
+      video: "Video omitido",
+      voice: "Mensaje de voz omitido",
+      sticker: "Sticker omitido",
+      gif: "GIF omitido",
+      file: "Archivo omitido",
+      contact: "Contacto omitido",
+      deleted: "Se eliminó este mensaje",
+    },
     cover: {
-      eyebrow: "Chat de WhatsApp",
+      eyebrow: "Chat de {app}",
       messages: "mensajes",
       days: "días",
       people: "personas",
@@ -862,6 +873,16 @@ export default {
   pdfMediaIncluded: "{found} de {total} archivos multimedia incluidos",
   pdfMediaMissing:
     "Faltan en tu exportación: {missing} de los archivos a los que se refiere el chat. El PDF puede listarlos, pero no mostrarlos. Para incluirlos, vuelve a exportar el chat en WhatsApp con «Incluir archivos».",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "El PDF todavía no puede imprimir el idioma de este chat",
+    languages: "Aún no está en la fuente del PDF: {languages}",
+    body: "La vista previa usa las fuentes de tu dispositivo, por eso se ve bien. El PDF usa su propia fuente, que todavía no tiene letras para este idioma, así que tus mensajes saldrían en blanco. Por eso, de momento, no ofrecemos el PDF para este chat.",
+    imageHint:
+      "Guardar tus resultados como imagen sí funciona: usa «{button}» más arriba.",
+    toolNote:
+      "La vista previa de abajo se ve bien, pero el PDF imprimiría tus mensajes en blanco, así que todavía no ofrecemos la descarga para este chat.",
+  },
   pdfStyleCourtHint:
     "Transcripción sobria en blanco y negro con hash de integridad, índice de anexos y espacio para la firma: para juzgados y autoridades.",
   pdfStyleCourtFeature1:
@@ -1269,6 +1290,7 @@ export default {
     heroTitle: "Analiza tu {messenger} en segundos",
     heroMessenger: "chat de {messenger}",
     worksWith: "Funciona con",
+    moreMessengers: "Mostrar {count} apps más",
     howToExport: "Cómo exportar un chat de {messenger}",
     wrappedButton: "Ver tu historia",
     wrappedNav: "Wrapped — Tu chat como historia",
@@ -1623,6 +1645,8 @@ export default {
     privateDownload: "Funciona en este dispositivo, unos {gb} GB de descarga",
     privateDownloaded: "Funciona en este dispositivo, ya descargado",
     privateUnavailable: "Funciona en este dispositivo, no disponible aquí",
+    privateEnglish:
+      "El análisis será en inglés: el modelo pequeño del dispositivo solo escribe en unos pocos idiomas",
     localTitle: "O ejecútala en este dispositivo",
     localTag: "MÁXIMA PRIVACIDAD · FUNCIONA SIN CONEXIÓN",
     localPro1: "Nada sale de tu dispositivo, ni siquiera anonimizado",

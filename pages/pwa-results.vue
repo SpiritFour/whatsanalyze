@@ -75,6 +75,7 @@ export default {
         this.messenger = chatObject.messenger;
         this.attachments = chatObject.attachments;
         this.chat = new Chat(chatObject.messages);
+        this.chat.messenger = chatObject.messenger;
       }
     },
     setupWorkBox() {

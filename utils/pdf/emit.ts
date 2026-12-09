@@ -7,7 +7,17 @@ import {
 import type { PdfFont } from "~/utils/pdf/fonts";
 import { replayFurniture } from "~/utils/pdf/furniture";
 import type { FurnitureDoc, FurnitureOp } from "~/utils/pdf/furniture";
-import type { MeasuredBlock, RenderItem, TextItem } from "~/utils/pdf/measure";
+import {
+  drawGlyphs,
+  pdfTextString,
+  restoreGlyphText,
+} from "~/utils/pdf/glyphs";
+import type {
+  MeasuredBlock,
+  RenderItem,
+  TextItem,
+  TextRun,
+} from "~/utils/pdf/measure";
 import { contentHeightPx, mm, pt, px } from "~/utils/pdf/page";
 import type { PageGeometry } from "~/utils/pdf/page";
 
@@ -125,9 +135,11 @@ export class PdfWriter {
   /** The header of the table whose rows are being placed, repeated per page. */
   private tableHeader: MeasuredBlock | null = null;
   private emojiPng = new Map<string, string>();
+  private fonts: PdfFont[];
 
   constructor({ geometry, background, backgroundImage, fonts }: WriterOptions) {
     this.geometry = geometry;
+    this.fonts = fonts ?? [];
     this.background = background;
     this.backgroundImage = backgroundImage;
     this.contentHeight = contentHeightPx(geometry);
@@ -388,6 +400,9 @@ export class PdfWriter {
     let run: TextItem | null = null;
 
     const sameStyle = (a: TextItem, b: TextItem) =>
+      // Text in several fonts, or right to left, keeps its measured place.
+      !a.runs &&
+      !b.runs &&
       a.fontFamily === b.fontFamily &&
       a.fontSize === b.fontSize &&
       a.bold === b.bold &&
@@ -525,6 +540,30 @@ export class PdfWriter {
     this.doc.setFont(item.fontFamily, item.bold ? "bold" : "normal");
     this.doc.setFontSize(pt(item.fontSize));
 
+    // In several fonts (a Japanese word in a German line, a name in Hebrew):
+    // the runs one after the other, each as wide as jsPDF measures it in
+    // its font, which the layout measured from the same bytes. Already in
+    // visual order, so jsPDF's own reordering is told to leave them be.
+    if (item.runs) {
+      let x = mm(left + item.x);
+      const y = mm(top + item.baseline);
+      const options = {
+        baseline: "alphabetic",
+        isInputVisual: true,
+        isOutputVisual: true,
+      };
+      for (const run of item.runs) {
+        this.doc.setFont(run.family, item.bold ? "bold" : "normal");
+        if (run.glyphs) {
+          x += this.drawShaped(run, x, y, pt(item.fontSize), options);
+          continue;
+        }
+        this.doc.text(run.text, x, y, options);
+        x += this.doc.getTextWidth(run.text);
+      }
+      return;
+    }
+
     // A whole line measured at once (utils/pdf/measure.ts) is drawn as one
     // run. Where jsPDF's glyph widths differ from the browser's (kerning, a
     // fallback font), spread the difference over its letters so the line
@@ -541,6 +580,28 @@ export class PdfWriter {
       ...(spread ? { charSpace: mm(drift / letters) } : {}),
     });
     if (spread) this.doc.restoreGraphicsState();
+  }
+
+  /**
+   * A Thai or Devanagari run, as the glyphs its shaper picked (in the run's
+   * font, already set). A reader copying or searching it gets the letters:
+   * the glyphs are marked with them (ActualText). Returns its width, mm.
+   */
+  private drawShaped(
+    run: TextRun,
+    x: number,
+    y: number,
+    sizePt: number,
+    options: object,
+  ): number {
+    const em = sizePt / this.doc.internal.scaleFactor;
+    const internal = this.doc.internal as unknown as {
+      write: (_line: string) => void;
+    };
+    internal.write(`/Span <</ActualText ${pdfTextString(run.text)}>> BDC`);
+    drawGlyphs(this.doc, run, x, y, em, options);
+    internal.write("EMC");
+    return (run.advance ?? 0) * em;
   }
 
   /**
@@ -565,6 +626,7 @@ export class PdfWriter {
     }
 
     this.doc.setProperties({ title });
+    restoreGlyphText(this.doc, this.fonts);
     return this.doc.output("blob");
   }
 
@@ -580,6 +642,7 @@ export class PdfWriter {
       replayFurniture(this.doc, ops);
     });
     this.doc.setProperties({ title });
+    restoreGlyphText(this.doc, this.fonts);
     return this.doc.output("arraybuffer");
   }
 }

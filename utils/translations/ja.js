@@ -162,8 +162,19 @@ export default {
       "プレビュー：{total}件中{shown}件を表示しています。フルPDFにはすべて含まれます。",
     mediaNotLoaded:
       "写真は表示されていません。このチャットはメディアなしで復元されました。写真を含めるには、書き出しファイルをもう一度ドロップしてください。",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "写真（省略）",
+      video: "動画（省略）",
+      voice: "ボイスメッセージ（省略）",
+      sticker: "スタンプ（省略）",
+      gif: "GIF（省略）",
+      file: "ファイル（省略）",
+      contact: "連絡先（省略）",
+      deleted: "メッセージの送信を取り消しました",
+    },
     cover: {
-      eyebrow: "WhatsAppのチャット",
+      eyebrow: "{app}のチャット",
       messages: "件のメッセージ",
       days: "日間",
       people: "人",
@@ -857,6 +868,16 @@ export default {
   pdfMediaIncluded: "{total} 件中 {found} 件のメディアファイルを含みました",
   pdfMediaMissing:
     "エクスポートに含まれていないもの：このチャットが参照している {missing} 件のファイル。PDFには一覧を載せられますが、表示はできません。含めるには、WhatsAppで「メディアを含める」を選んで、チャットをもう一度エクスポートしてください。",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "このチャットの言語は、まだPDFで印刷できません",
+    languages: "PDFのフォントにまだない文字：{languages}",
+    body: "プレビューは端末のフォントで表示されるため、正しく見えます。PDFは独自のフォントを使っていて、この言語の文字にまだ対応していないので、メッセージが空白になってしまいます。そのため、このチャットのPDFは現在ご提供していません。",
+    imageHint:
+      "結果を画像として保存する機能は使えます。上の「{button}」からどうぞ。",
+    toolNote:
+      "下のプレビューは正しく表示されますが、PDFではメッセージが空白になってしまうため、このチャットのダウンロードはまだご提供していません。",
+  },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
   pdfStyleCourtFeature1:
@@ -1295,6 +1316,7 @@ export default {
     heroTitle: "{messenger}を数秒で分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
+    moreMessengers: "ほかの{count}個のアプリを表示",
     howToExport: "{messenger} チャットのエクスポート方法",
     wrappedButton: "自分のストーリーを見る",
     wrappedNav: "Wrapped — ストーリーとしてのチャット",
@@ -1651,6 +1673,8 @@ export default {
     privateDownload: "このデバイスで動作、約 {gb} GB のダウンロード",
     privateDownloaded: "このデバイスで動作、ダウンロード済み",
     privateUnavailable: "このデバイスで動作、ここでは利用できません",
+    privateEnglish:
+      "分析は英語で表示されます。端末上の小さなモデルは日本語に対応していません",
     localTitle: "代わりにこのデバイスで実行",
     localTag: "最大のプライバシー · オフラインでも動作",
     localPro1: "何も端末の外に出ません。匿名化されたものでさえも",
