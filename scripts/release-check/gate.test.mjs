@@ -68,14 +68,14 @@ test("PR facts detect an iOS change and distinguish deleted tracking from moved 
   mkdirSync(join(cwd, "utils/pdf"), { recursive: true });
   write(
     "utils/tracking.js",
-    'trackEvent("share_click");\nanalyticsSite.open();\nanalyticsSite.close();\n',
+    'trackEvent("share_click");\ntrackEvent("pdf_open");\nanalyticsSite.open();\nanalyticsSite.close();\n',
   );
   const base = commit("Previous tracking");
 
   write("utils/tracking.js", "export {};\n");
   write(
     "utils/pdf/scriptGap.js",
-    'trackEvent("pdf_script_unsupported");\nanalyticsSite.open();\n',
+    'trackEvent("pdf_script_unsupported");\ntrackEvent("pdf_open");\nanalyticsSite.open();\n',
   );
   write("utils/pdf/scriptGap.spec.js", 'trackEvent("test_only");\n');
   const head = commit("PDF change and tracking move");
