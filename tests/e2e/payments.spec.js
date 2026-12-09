@@ -221,6 +221,7 @@ test.describe("buying the full PDF once", () => {
       clientId: "1234567890.1700000000",
       sessionId: "1700000123",
       contentGroup: "/",
+      device: "desktop",
     });
   });
 
@@ -233,9 +234,11 @@ test.describe("buying the full PDF once", () => {
     await analyzeChat(page);
     await startOneTimeCheckout(page);
 
-    // Only the product the sale came from, which needs no cookie.
+    // Only the product the sale came from and the kind of device, which
+    // need no cookie.
     expect(checkout[0].postDataJSON().data.analytics).toEqual({
       contentGroup: "/",
+      device: "desktop",
     });
   });
 

@@ -297,6 +297,47 @@ export const analyticsEcommerce = {
     trackEvent("checkout_cancelled", { source });
   },
 
+  /**
+   * After begin_checkout: Stripe's page is ready and the browser is on its
+   * way there, `waitMs` after the tap. Together with checkoutFailed this
+   * splits a checkout that never paid into "never reached Stripe" and "left
+   * on Stripe's page".
+   */
+  checkoutRedirect(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    waitMs: number;
+    device?: string;
+    app?: string;
+  }) {
+    trackEvent("checkout_redirect", {
+      checkout_type: options.checkoutType,
+      source: options.source,
+      wait_ms: Math.round(options.waitMs),
+      checkout_device: options.device,
+      checkout_app: options.app,
+    });
+  },
+
+  /** After begin_checkout: no Stripe page came back, so they were shown an error. */
+  checkoutFailed(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    waitMs: number;
+    error: string;
+    device?: string;
+    app?: string;
+  }) {
+    trackEvent("checkout_error", {
+      checkout_type: options.checkoutType,
+      source: options.source,
+      wait_ms: Math.round(options.waitMs),
+      error_code: options.error.slice(0, 60),
+      checkout_device: options.device,
+      checkout_app: options.app,
+    });
+  },
+
   customerPortalOpened(subscriptionId?: string) {
     trackEvent("customer_portal_opened", {
       subscription_id: subscriptionId || "unknown",
