@@ -1,0 +1,28 @@
+# A merge into main goes live, so every PR into main says which release check
+# ran before it (docs/release-process.md): "Release check: full" for anything
+# that touches the money pages, PDF, imports, sharing, AI, functions/ or what
+# iOS Safari does differently; "Release check: e2e" for a small fix that E2E
+# covers. The line is a statement, not a proof: it makes skipping a visible
+# choice instead of a silent one.
+
+name: Release check stated
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+jobs:
+  release-check-stated:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The PR description names the release check
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$BODY" | grep -qiE '^[#>*_ -]*release check[*_]*:[*_ ]*(full|e2e)\b'; then
+            exit 0
+          fi
+          echo "::error::Add a line 'Release check: full' or 'Release check: e2e' to the PR description, with what ran. See docs/release-process.md."
+          exit 1

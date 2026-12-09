@@ -18,9 +18,10 @@ apart from the site's (`AI_APP_PREVIEW_*`, `AI_APP_FREE_COACH_*`).
 
 ## What Adrian has to set up
 
-Before merging into `dev`: `deployment-dev.yml` deploys the functions on
-every push to `dev`, and a deploy fails while a secret the functions name
-doesn't exist. Do the dev project first, production before the release.
+Before merging: every merge into `main` deploys the functions to production
+and to the dev project, and a deploy fails while a secret the functions name
+doesn't exist. Set the secrets in both projects first: the dev project
+before testing on the PR preview, production before the merge.
 
 1. **`APP_ENTITLEMENT_SECRET`** (secret, both projects): signs the app's
    entitlement tokens and keys the stored code hashes. Random, 32+ characters,

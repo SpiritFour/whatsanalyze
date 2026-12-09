@@ -96,8 +96,9 @@ Limits:
   file picker. The tapped flows above go through the real picker.
 
 The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
-every PR into `dev`. Run the simulator checks before merging anything that
-touches printing, downloads, sharing, file import or the on-device AI.
+every PR. A merge into `main` goes live, so run the simulator checks before
+merging anything that touches printing, downloads, sharing, file import or
+the on-device AI.
 
 ## The iOS app
 

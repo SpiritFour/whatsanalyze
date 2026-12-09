@@ -1,9 +1,9 @@
 name: E2E Tests
 
+# Every PR, main included: since dev was dropped, a merge into main goes live,
+# so this is the automatic gate before production.
 on:
   pull_request:
-    branches-ignore:
-      - main
   workflow_dispatch:
 
 jobs:

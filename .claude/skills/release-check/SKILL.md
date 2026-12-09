@@ -1,39 +1,46 @@
 ---
 name: release-check
-description: Final check before dev goes to production (the "release: …" PR from dev into main). Validates every change since the last release on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether each change is sound, whether the changes fit together, and whether something else should come first. Use it whenever someone asks to release, to merge dev into main, or whether dev is ready for prod.
+description: Full check before a PR merges into main, which is production (a merge is a release). Validates the change on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether the change is sound, whether it fits with the other open PRs, and whether something else should come first. Use it whenever someone asks to release or merge a PR, or whether a PR is ready to go live.
 ---
 
-# Release check: dev → main
+# Release check: PR → main
 
-`main` is production (GitHub Pages). `dev` collects merged PRs. Before a
-"release: …" PR merges dev into main, this check answers two questions:
+`main` is production (GitHub Pages), and a merge into it goes live within
+minutes. There is no `dev` branch collecting changes first. Before a PR
+merges, this check answers two questions:
 
 1. **Does it work?** On a real build, on a phone, in iOS Safari, with
    real-looking content through every paid output, not only the happy path
    the PR's own tests cover.
-2. **Is it right?** Is each change sound and backed by data or a decision?
-   Do the changes fit together? Is there something more important that
-   should go first or instead?
+2. **Is it right?** Is the change sound and backed by data or a decision?
+   Does it fit with what is live and with the other open PRs? Is there
+   something more important that should go first or instead?
 
-Plan on about two hours, most of it builds and test runs in the
+This is the `Release check: full` from `docs/release-process.md`. Small
+fixes that the E2E suite covers only need `Release check: e2e`. Plan on up
+to two hours for a big PR, most of it builds and test runs in the
 background. Don't skip part C because A and B passed: the worst problems
 found so far passed every test.
 
 Business context (decisions, numbers, earlier findings) is in the private
 repo `../whatsanalyze-internal`; read its `CLAUDE.md` first. **This repo is
-public:** figures go into the private repo, and the release PR describes
+public:** figures go into the private repo, and the PR describes
 effects in words.
 
-## 0. What is being released
+## 0. What goes live
 
 ```bash
 git fetch origin
-git log --oneline --first-parent origin/main..origin/dev   # the PRs in this release
-git diff --stat origin/main origin/dev | tail -1
-gh pr list --base dev --state open                         # what is not in it
+gh pr view <N> --json title,body,headRefName,baseRefName,files
+git diff --stat origin/main...origin/<branch> | tail -1
+gh pr list --base main --state open        # what else is about to land
 ```
 
-For each PR in the release, read its description and note:
+For stacked PRs, check the top of the stack: its branch holds the PRs
+below it. Each PR still gets its own line in its description.
+
+Read the PR's description (and those of the PRs below it in a stack) and
+note:
 
 - **Unchecked parts:** anything under "Not checked yet", "Needs a human" or
   "Limits", or work that couldn't be run where it was built (often iOS).
@@ -48,9 +55,17 @@ files in `../whatsanalyze-internal/metrics/findings/` and `strategy/`.
 
 ## A. Does it work
 
-Work on a clean local build of `origin/dev` in its own worktree. **Don't
-judge the Firebase dev site**: a manual "Deploy to Firebase Hosting on
-merge" run from a feature branch overwrites it. To see what it serves:
+Work on a clean local build of the PR's branch, merged with the newest
+`origin/main`, in its own worktree: that is what will go live.
+
+```bash
+git worktree add ../wa-release-check origin/<branch>
+cd ../wa-release-check && git merge --no-edit origin/main
+```
+
+The PR preview (the link in the PR) is a real hosted build against the dev
+project. If the PR changes `functions/` or `firestore.rules`, its functions
+are only there after someone ran `deployment-dev.yml` on the PR's branch:
 
 ```bash
 gh run list --workflow deployment-dev.yml --limit 3 --json headBranch,event,createdAt
@@ -79,7 +94,7 @@ the console for errors as you go.
 1. Home: the first screen, the upload box and its help dialog.
 2. The sample chat, then the results and the AI box.
 3. The PDF dialog, `/subscribe` and Wrapped.
-4. Every new page, language and messenger the release adds.
+4. Every new page, language and messenger the PR adds.
 
 **iOS Safari,** following `docs/ios-validation.md`:
 
@@ -93,7 +108,7 @@ screenshot of each step. Copy any extra fixture into the folder the script
 prints ("fixtures in Files > On My iPhone").
 
 **Real content through every paid output.** For each new kind of input the
-release adds (a messenger, a language, a script, a file format), take a
+PR adds (a messenger, a language, a script, a file format), take a
 made-up fixture from `tests/fixtures/` all the way through:
 
 - **Results:** charts, word cloud, emoji stats.
@@ -108,7 +123,7 @@ Never use a real person's chat.
 
 ## B. Beyond the code
 
-Go through this list for every release and write down each answer, even
+Go through this list for every full check and write down each answer, even
 when it's "fine".
 
 - **Promises match the product.** Upload boxes, headlines and FAQs say
@@ -117,7 +132,7 @@ when it's "fine".
 - **GA4.** No event or parameter was removed or renamed. Calls that moved
   into shared code don't count as removed. List the new events, because
   the next findings will need them.
-  `git diff origin/main origin/dev -- '*.vue' '*.ts' '*.js' | grep -E "^-.*analytics[A-Za-z]*\.[a-zA-Z]+\("`
+  `git diff origin/main...HEAD -- '*.vue' '*.ts' '*.js' | grep -E "^-.*analytics[A-Za-z]*\.[a-zA-Z]+\("`
 - **Search.**
   - The home snippet stays WhatsApp-first (`utils/seoHome.spec.js`).
   - `dist/sitemap.xml` has the same pages in every language.
@@ -138,7 +153,7 @@ when it's "fine".
 
 ## C. Is it right (the meta level)
 
-Step back from the diff. For each PR, then for the release as a whole:
+Step back from the diff. For the PR (and each PR below it in a stack):
 
 1. **Why:** what problem does it solve, and where is that written down? A
    findings file, a decision, user feedback? "Seemed nice" is a finding
@@ -152,11 +167,11 @@ Step back from the diff. For each PR, then for the release as a whole:
 3. **Removals:** what did it remove or push down, on purpose or not?
    Compare what a visitor sees and can do before and after.
 4. **Decisions:** does it contradict anything in `decisions.md`? Then it's
-   a conversation among the four of you, not a release.
-5. **Fit:** do the changes work together?
+   a conversation among the four of you, not a merge.
+5. **Fit:** does it work with what is live and with the other open PRs?
    - A new audience invited before the paid outputs work for them.
    - Two PRs reshaping the same page differently.
-   - A tracking change landing in the same release as the thing it should
+   - A tracking change going live at the same time as the thing it should
      measure.
 6. **Demand:** for any bet on a new audience (messenger, language,
    country), check the data.
@@ -165,37 +180,48 @@ Step back from the diff. For each PR, then for the release as a whole:
    - Google Trends in the browser: compare within one query only. On a 429,
      open trends.google.com first, then retry. Never get around a CAPTCHA.
    - Public user numbers.
-7. **Opportunity:** set the release against the newest findings and
+7. **Opportunity:** set the PR against the newest findings and
    strategy. Is the biggest known leak or the top priority there addressed
    or ignored? Is there something that should ship before this, or
-   instead? Name it as a follow-up; don't build it into the release.
+   instead? Name it as a follow-up; don't build it into this PR.
 
 ## Verdict and write-up
 
-Write `../whatsanalyze-internal/metrics/findings/findings-release-check-<date>.md`
-with frontmatter like the other findings, and add it to `index.md`. Figures
-go there. Structure:
+Put the verdict in the PR description, in words and without figures:
+
+```
+Release check: full — ship
+Checked: clean build merged with main, E2E (all three projects), iOS
+Simulator (scripted, and PDF/share by hand), the Japanese LINE fixture
+through results, PDF and AI. Not run: …
+```
 
 - **Verdict:** ship, ship after a named fix, or hold.
 - **What was checked and how:** commands and devices, with pass and fail
   counts.
 - **Blockers,** with evidence (screenshots, the failing step).
 - **Should fix soon,** and what's fine.
-- **Part C** answers per PR, and for the release as a whole.
-- **Process notes,** such as a dev site that serves something else.
+- **Part C** answers, in words.
 
-Blockers become their own PRs against `dev`, each with its own session or
-owner, before the release. Larger follow-ups become tasks, not part of the
-release.
+When figures are involved (a money page, a demand check, page weight that
+matters) or there's a blocker worth remembering, also write
+`../whatsanalyze-internal/metrics/findings/findings-release-check-<topic>-<date>.md`
+with frontmatter like the other findings and add it to `index.md`. The
+public PR doesn't link it. Note process problems there too.
 
-## The release itself
+Blockers are fixed in the same PR, or in a PR stacked below it, before the
+merge. Larger follow-ups become issues or their own PRs, not part of this
+one.
 
-Only after the verdict is "ship" and a human agrees:
+## The merge
 
-1. Open a PR from `dev` into `main` titled `release: <what changes, in
-   words> (#PRs)`. List the PRs and what a visitor will notice, with no
-   figures. Say which checks ran and which didn't.
-2. A human merges it. Agents don't merge into `main`.
-3. Afterwards, check that the "Build and Deploy" run on `main` passed
-   (`gh run list --branch main --limit 2`). Open the new routes on
-   https://whatsanalyze.com and check one key flow on a phone.
+Only after the verdict is "ship":
+
+1. A partner merges, or tells their agent to. Agents don't merge into
+   `main` on their own.
+2. Afterwards, check that "Build and Deploy" and "Deploy to Firebase
+   Hosting on merge" passed (`gh run list --branch main --limit 3`). Open
+   the changed routes on https://whatsanalyze.com and check one key flow on
+   a phone.
+3. If production broke, revert the PR on GitHub and merge the revert, then
+   fix it in a new PR.

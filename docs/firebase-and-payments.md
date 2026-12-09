@@ -41,7 +41,11 @@ Config is per project in `functions/.env.whatsanalyze-80665` and
 `STRIPE_WEBHOOK_SECRET`, `PAYPAL_SECRET`, `GA_API_SECRET`) live in Secret
 Manager and are set with `functions:secrets:set`.
 
-CI never deploys functions. Ship the frontend first, then deploy by hand:
+CI deploys the functions after the frontend, on every merge into `main`:
+`deployment-live.yml` to production and `deployment-dev.yml` to the dev
+project, each only when `functions/` or `firestore.rules` changed. To try a
+PR's functions on its preview, run `deployment-dev.yml` by hand on the PR's
+branch (docs/release-process.md). By hand from a terminal:
 
 ```
 pnpm deploy-functions:dev     # or :prod

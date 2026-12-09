@@ -1,10 +1,27 @@
 # whatsanalyze
 
-## Branches
+## Branches and releases
 
-- `dev` is the main working branch. Start new branches from `dev` and open
-  pull requests against `dev`, not `main`.
-- `main` is only updated by merging `dev` into it (release merges).
+- `main` is production, and the only long-lived branch. Start new branches
+  from `main` and open pull requests against `main`. There is no `dev`
+  branch anymore.
+- **A merge into `main` is a release:** the site is live about five minutes
+  later. Merge only what can go live now. Work that isn't ready stays in its
+  PR (open, draft or stacked) or behind a switch that is off by default.
+- **Before merging, run the release check that fits** and state it in the PR
+  description, where a CI check looks for the line:
+  - `Release check: full` for anything touching `/`, `/subscribe`, the
+    paywall, prices, the PDF, file import, sharing, the AI, `functions/`, or
+    what iOS Safari does differently. Follow
+    `.claude/skills/release-check/SKILL.md`.
+  - `Release check: e2e` for a small fix the E2E suite covers.
+- **Backend changes** (`functions/`, `firestore.rules`): run
+  `deployment-dev.yml` by hand on the PR's branch, test on the PR preview,
+  then re-run it on `main`.
+- Never force-push `main`. Agents don't merge into `main` unless a partner
+  tells them to.
+
+The whole process, for people: docs/release-process.md.
 
 ## Validating on iOS
 
@@ -30,18 +47,18 @@ docs/ios-validation.md.
 - Never use a real person's chat as a fixture. The made-up ones are in
   `tests/fixtures/`.
 
-## Releasing dev to main
+## The release check
 
-Before a "release: …" PR merges `dev` into `main`, run the release check in
-`.claude/skills/release-check/SKILL.md`. Claude Code offers it as the
-`release-check` skill; other agents read the file. It checks three things:
+`.claude/skills/release-check/SKILL.md` is the full check before a PR goes
+live. Claude Code offers it as the `release-check` skill; other agents read
+the file. It checks three things:
 
-- that every change since the last release works, on a clean build, in iOS
-  Safari, and with made-up content run through the PDF, the AI reading and
-  the share images;
+- that the change works, on a clean build, in iOS Safari, and with made-up
+  content run through the PDF, the AI reading and the share images;
 - what the tests can't see, like GA4 events, search, page weight,
   translations and privacy;
-- whether the changes are sound and fit together, and whether something
-  else should ship first.
+- whether the change is sound, fits with the other open PRs, and whether
+  something else should ship first.
 
-The verdict goes to `../whatsanalyze-internal`. A human merges the release.
+The verdict goes into the PR in words; figures go to
+`../whatsanalyze-internal`. A partner merges.

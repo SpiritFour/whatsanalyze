@@ -1,8 +1,8 @@
 # Cloud Functions and Firestore rules, deployed after the frontend they belong
 # to: the reverse order has a new backend serving an old frontend, which is how
-# GA4 purchases got double-counted once. PR previews share the dev project, so
-# they are not deployed from here — deploy those by hand when testing a
-# backend change on a preview.
+# GA4 purchases got double-counted once. PR previews share the dev project;
+# to test a PR's backend change on its preview, run deployment-dev.yml by hand
+# on the PR's branch.
 
 name: Deploy functions
 
