@@ -72,6 +72,46 @@ screenshot of each step (`xcrun simctl io booted screenshot <file>`).
     | awk '/LocalStorage/ {print $2}')/File Provider Storage/Downloads"
   ```
 
+### Touch, swipe and zoom
+
+Playwright can't show what iOS Safari does with touches: it doesn't zoom
+on a double tap, has no edge swipe and no pinch. Anything that handles
+taps, swipes or scrolling (the Wrapped story above all) needs this list in
+the simulator, with a screenshot after each step. The header is the
+reference: if it moves or grows, the page was zoomed or scrolled.
+
+1. **Fast taps:** six taps in a row (send them in one go) move six slides,
+   and nothing zooms (#635: two quick taps zoomed the story in).
+2. **Swipe:** sideways in both directions, from the middle and from near
+   the left edge. The page doesn't move.
+3. **Swipe, then tap at once:** the tap still counts, once.
+4. **Long press, then drag:** the story pauses and goes on; nothing jumps.
+5. **Pinch in, then pan sideways twice quickly:** both pans go the whole
+   way (#635: a too-broad guard cut them short).
+6. **Double tap while zoomed in:** zooms back out.
+7. **Reload mid-way:** what was on screen comes back, or is redone without
+   a second charge.
+
+A WebDriver session blocks taps from outside, so this can't be scripted
+with `pnpm ios:web`; use the iOS Simulator tool (tap, `touch_path`,
+`touch2_path`).
+
+### Before you hand a preview to someone
+
+- **Real backend, one real run.** A PR preview calls the dev project's
+  functions. If the PR changes `functions/`, deploy them there first: run
+  "Deploy to Firebase Hosting on merge" by hand on the PR's branch (it
+  deploys only that PR's functions to the dev project; run it on `main`
+  again afterwards). Then run the feature once yourself without mocks. The
+  e2e tests answer the callable themselves, so they never see the real model
+  (#635: the first try showed nothing, because dev still had the old
+  function).
+- **Limits, not typical values.** Try the longest text a field or model may
+  return, the longest names, the biggest group. A caption of the allowed
+  110 characters didn't fit the card's three lines (#635).
+- **Test around a fix, not only the symptom.** After fixing a gesture or a
+  flow, walk the ones next to it again.
+
 Options:
 
 ```bash

@@ -70,6 +70,14 @@ console and where requests go. Compare with https://whatsanalyze.com, but
 **only look** there: no checkout, AI reading or share link in production.
 Never type payment details. Never use a real person's chat.
 
+Don't stop at typical values: try the longest text the PR's fields or models
+may return, long names and a big group. If the PR changes `functions/`, the
+preview still calls the dev project's old functions: run "Deploy to Firebase
+Hosting on merge" by hand on the PR's branch (only its functions go to the
+dev project) and walk the flow once against the real backend, not only the
+mocked e2e answer (`docs/ios-validation.md`, "Before you hand a preview to
+someone").
+
 ## 4. iOS, when `pr-facts` says it's needed
 
 Follow `docs/ios-validation.md` (the "Validating on iOS" section of
@@ -77,6 +85,10 @@ Follow `docs/ios-validation.md` (the "Validating on iOS" section of
 flows (print, download, share, file picker) with the iOS Simulator tool,
 with a screenshot of each step. The `ios-safari` CI job runs the scripted
 part too. The tapped part is only here.
+
+If the PR handles taps, swipes or scrolling (the Wrapped story, a
+carousel, anything with touch handlers), also walk the "Touch, swipe and
+zoom" list in `docs/ios-validation.md` in the simulator.
 
 Write the result as `ship @ <commit>` or `hold @ <commit>`, naming the
 commit you checked. If later commits change an iOS area again, check again.
