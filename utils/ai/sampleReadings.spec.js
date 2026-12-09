@@ -3,6 +3,7 @@ import { parseString } from "whatsapp-chat-parser";
 import { markSystemMessages } from "../systemMessages";
 import { buildDigest } from "./digest";
 import { AI_QUESTIONS } from "./questions";
+import { SAMPLE_LANGUAGES } from "./languages";
 
 /**
  * The sample chat's AI readings ship with the site (static/sample/ai/) and
@@ -12,7 +13,7 @@ import { AI_QUESTIONS } from "./questions";
  * spent on it. So they must be made again whenever the chat changes
  * (scripts/sample-chat/readings.mjs).
  */
-const LANGUAGES = ["en", "de", "es", "fr", "pt", "it"];
+const LANGUAGES = SAMPLE_LANGUAGES;
 
 let digest;
 let people;
