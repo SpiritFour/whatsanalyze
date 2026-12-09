@@ -21,11 +21,24 @@ export const onDeviceLanguage = (language) =>
 
 /**
  * The languages the sample chat's readings were made and polished in
- * (scripts/sample-chat/polished/, static/sample/ai/). Elsewhere the sample
- * shows the English ones, as it did before the site had more languages:
- * asking the cloud instead would spend the visitor's free preview on it.
+ * (scripts/sample-chat/polished/, static/sample/ai/): every language the
+ * site has. A locale added later shows the English ones until its own are
+ * made: asking the cloud instead would spend the visitor's free preview on
+ * the sample.
  */
-export const SAMPLE_LANGUAGES = ["en", "de", "es", "fr", "pt", "it"];
+export const SAMPLE_LANGUAGES = [
+  "en",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "it",
+  "ja",
+  "ko",
+  "zh-hant",
+  "hi",
+  "he",
+];
 
 /** @param {string} language */
 export const sampleLanguage = (language) =>
