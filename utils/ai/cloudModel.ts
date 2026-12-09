@@ -9,7 +9,10 @@ import type {
   CoachTurn,
 } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
-import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
+import type {
+  ImageCard,
+  WrappedChat,
+} from "~/functions/src/ai/shareImagePrompt";
 
 type Credentials = { email: string; subscriptionId: string };
 
@@ -146,7 +149,10 @@ export async function shareImageInCloud(
   /** None for a free Wrapped picture. */
   credentials: Credentials | null,
   request: {
-    card: ImageCard;
+    /** A reading's card, or a Wrapped story's from its roles. */
+    card?: ImageCard;
+    /** A Wrapped story's chat sample, anonymized (utils/wrapped/picture.ts). */
+    chat?: WrappedChat;
     language: AiLanguage;
     variant: number;
     source?: "reading" | "wrapped";

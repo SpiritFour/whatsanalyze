@@ -1,19 +1,74 @@
-import { ref, shallowRef } from "vue";
+import { ref, shallowRef, watch } from "vue";
 import { AI_LANGUAGES, type AiLanguage } from "~/functions/src/ai/insights";
-import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
+import {
+  MAX_IMAGE_PEOPLE,
+  MAX_WRAPPED_CHARS,
+  type ImageCard,
+  type WrappedChat,
+} from "~/functions/src/ai/shareImagePrompt";
+import type { ChatMessage } from "~/composables/useChatTool";
+import { buildDigest } from "~/utils/ai/digest";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { shareImageInCloud } from "~/utils/ai/cloudModel";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import type { Highlights, RoleId } from "~/utils/wrapped/parsing/types";
 
 /**
- * The illustrated picture of a Wrapped story: the chat's cast drawn by their
- * roles (createShareImage, the same model as an AI reading's picture). The
- * reader is asked once, on the story's first slide; on yes it is drawn while
- * they watch, and the finale shares it instead of the plain card. Free for
- * everyone, counted per visitor (functions/src/ai/shareImage.ts). Only the
- * roles and a few counts go out, never a name or a message.
+ * The illustrated picture of a Wrapped story (createShareImage, the same
+ * model as an AI reading's picture). The reader is asked once, on the
+ * story's first slide; on yes it is drawn while they watch, and the finale
+ * shares it instead of the plain card. Free for everyone, counted per
+ * visitor (functions/src/ai/shareImage.ts).
+ *
+ * It is drawn from the chat itself, so it has the chat's own plans, jokes
+ * and places: a sample of the year's messages, anonymized here first, as
+ * for an AI reading (names become "Person A", phone numbers, emails and
+ * links are removed). Without the messages (the story reopened after a
+ * reload), from the story's roles alone.
  */
+
+/** The story's chat, in memory only, never stored: what the picture reads. */
+const wrappedChat = shallowRef<ChatMessage[] | null>(null);
+export function rememberWrappedChat(messages: ChatMessage[] | null) {
+  wrappedChat.value = messages;
+}
+
+/** The anonymized sample of the story's year that the picture is drawn from. */
+export function wrappedChatSample(
+  messages: ChatMessage[],
+  year: number,
+): WrappedChat | null {
+  const ofYear = messages.filter(
+    (m) => new Date(m.date).getFullYear() === year,
+  );
+  const { digest } = buildDigest(
+    ofYear.length ? ofYear : messages,
+    MAX_WRAPPED_CHARS,
+  );
+  const people = digest.participants
+    .map((p: { alias: string }) => p.alias)
+    .slice(0, MAX_IMAGE_PEOPLE);
+  if (!people.length || !digest.transcript) return null;
+  return {
+    transcript: digest.transcript.slice(0, MAX_WRAPPED_CHARS),
+    people,
+    year,
+  };
+}
+
+/** The messages, if the upload is still reading them: a few seconds at most. */
+function chatSoon(ms = 6000): Promise<ChatMessage[] | null> {
+  if (wrappedChat.value) return Promise.resolve(wrappedChat.value);
+  return new Promise((resolve) => {
+    const done = (value: ChatMessage[] | null) => {
+      stop();
+      clearTimeout(timer);
+      resolve(value);
+    };
+    const stop = watch(wrappedChat, (value) => value && done(value));
+    const timer = setTimeout(() => done(wrappedChat.value), ms);
+  });
+}
 
 /** Image-safe words for each role: "machine gun" would trip moderation. */
 const ROLE_WORDS: Record<RoleId, string> = {
@@ -56,7 +111,7 @@ export function wrappedImageCard(data: Highlights): ImageCard | null {
  * The reader's answer, kept so they are asked once. A new version of the
  * question (what is sent, or to whom) asks again.
  */
-export const PICTURE_CONSENT_VERSION = "wrapped-picture-1";
+export const PICTURE_CONSENT_VERSION = "wrapped-picture-2";
 const CONSENT_KEY = "whatsanalyze_wrapped_picture";
 
 export function readPictureConsent(): boolean | null {
@@ -93,9 +148,15 @@ export const wrappedPicture = shallowRef<{
 export const wrappedPictureState = ref<"none" | "drawing" | "ready" | "failed">(
   "none",
 );
+/** How far along it is, 0 to 1: an estimate, moved on by each rough version. */
+export const wrappedPictureProgress = ref(0);
+/** The latest rough version while it is drawn (data URL), to show it forming. */
+export const wrappedPicturePartial = shallowRef<string | null>(null);
+/** A picture takes about this long: describing the chat, then drawing it. */
+const EXPECTED_MS = 30_000;
 let started: Highlights | null = null;
 
-/** Once per story; a failure just leaves the plain card. */
+/** Once per story; a failure leaves the plain card, and the finale says so. */
 export async function startWrappedPicture(
   functions: unknown,
   data: Highlights,
@@ -105,31 +166,62 @@ export async function startWrappedPicture(
   if (!card || started === data) return;
   started = data;
   wrappedPicture.value = null;
+  wrappedPicturePartial.value = null;
+  wrappedPictureProgress.value = 0;
   wrappedPictureState.value = "drawing";
   const language = (locale in AI_LANGUAGES ? locale : "en") as AiLanguage;
   const startedAt = performance.now();
+  // Eases towards the end without reaching it; the rough versions push it on.
+  let floor = 0;
+  const tick = setInterval(() => {
+    const elapsed = performance.now() - startedAt;
+    wrappedPictureProgress.value = Math.max(
+      floor,
+      0.92 * (1 - Math.exp(-elapsed / (EXPECTED_MS / 2.5))),
+    );
+  }, 250);
+  let from: "chat" | "roles" = "roles";
   try {
-    const result = await shareImageInCloud(functions, null, {
-      card,
-      language,
-      variant: 0,
-      source: "wrapped",
-    });
+    const messages = await chatSoon();
+    const chat = messages ? wrappedChatSample(messages, data.year) : null;
+    if (chat) from = "chat";
+    let partials = 0;
+    const result = await shareImageInCloud(
+      functions,
+      null,
+      {
+        ...(chat ? { chat } : { card }),
+        language,
+        variant: 0,
+        source: "wrapped",
+      },
+      (b64) => {
+        if (started !== data) return;
+        partials += 1;
+        floor = partials === 1 ? 0.7 : 0.88;
+        wrappedPicturePartial.value = `data:image/jpeg;base64,${b64}`;
+      },
+    );
     if (started !== data) return;
+    wrappedPictureProgress.value = 1;
     wrappedPicture.value = {
       image: `data:${result.mediaType};base64,${result.image}`,
       caption: result.caption,
     };
     wrappedPictureState.value = "ready";
-    analyticsWrapped.picture("ready", performance.now() - startedAt);
+    analyticsWrapped.picture("ready", performance.now() - startedAt, from);
   } catch (error: any) {
     if (started !== data) return;
     wrappedPictureState.value = "failed";
+    wrappedPicturePartial.value = null;
     analyticsWrapped.picture(
       "failed",
       performance.now() - startedAt,
+      from,
       callableErrorCode(String(error?.message ?? "unknown")),
     );
     console.warn("No Wrapped picture", error);
+  } finally {
+    clearInterval(tick);
   }
 }

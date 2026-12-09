@@ -455,10 +455,13 @@
       "sampleBadge": "Chat di esempio",
       "picture": {
         "askTitle": "Un'immagine della vostra chat per il finale?",
-        "askText": "Un'IA disegna la tua chat come un'illustrazione da condividere alla fine. Solo i ruoli (come “nottambulo”) e qualche numero vanno a OpenAI per disegnarla, mai nomi o messaggi. Gratis.",
+        "askText": "Un'IA legge la tua chat e la disegna come un'illustrazione da condividere alla fine. Riceve solo estratti anonimizzati: i nomi diventano “Persona A”, numeri di telefono e link vengono rimossi. Vanno a OpenAI e non vengono conservati. Gratis.",
         "yes": "Sì, disegnala",
         "no": "No, grazie",
-        "drawing": "La tua immagine è ancora in disegno…"
+        "drawing": "Sto disegnando la tua immagine…",
+        "wait": "In attesa della tua immagine…",
+        "withoutPicture": "Condividi senza l'immagine",
+        "failed": "Questa volta non è stato possibile disegnare la tua immagine. La card classica è pronta da condividere."
       },
       "cover": {
         "group": "{count} persone, una chat",

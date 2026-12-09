@@ -455,10 +455,13 @@
       "sampleBadge": "Sample chat",
       "picture": {
         "askTitle": "A picture of your chat for the end?",
-        "askText": "An AI draws your chat as an illustration you can share at the end. Only the roles (like “night owl”) and a few counts go to OpenAI to draw it, never names or messages. Free.",
+        "askText": "An AI reads your chat and draws it as an illustration you can share at the end. It only gets anonymized excerpts: names become “Person A”, phone numbers and links are removed. They go to OpenAI and aren't stored. Free.",
         "yes": "Yes, draw it",
         "no": "No thanks",
-        "drawing": "Your picture is still being drawn…"
+        "drawing": "Drawing your picture…",
+        "wait": "Waiting for your picture…",
+        "withoutPicture": "Share without the picture",
+        "failed": "Your picture couldn't be drawn this time. The classic card is ready to share."
       },
       "cover": {
         "group": "{count} people, one chat",

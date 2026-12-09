@@ -23,10 +23,15 @@ import {
   buildCaptionPrompt,
   buildImagePrompt,
   captionLine,
+  buildWrappedCardPrompt,
   captionSchema,
   imageCardSchema,
   imageStyle,
+  wrappedCard,
+  wrappedCardDraftSchema,
+  wrappedChatSchema,
   type ImageCard,
+  type WrappedChat,
 } from "./shareImagePrompt";
 
 /**
@@ -39,8 +44,11 @@ import {
  * browser and nothing here keeps it.
  *
  * Wrapped draws one for its story too (source "wrapped"), free for everyone
- * who said yes to it, from the story's roles alone (utils/wrapped/picture.ts):
- * counted per visitor and against its own daily cap, never a subscriber's.
+ * who said yes to it (utils/wrapped/picture.ts): from a sample of the year's
+ * messages, anonymized in the browser, which the text model first turns
+ * into the card (or from the story's roles, when the browser has no
+ * messages). Counted per visitor and against its own daily cap, never a
+ * subscriber's.
  *
  * It runs on OpenAI, through the same key as the text analysis
  * (AI_API_KEY), so it only works while AI_MODEL is an OpenAI model. An image
@@ -64,7 +72,10 @@ const SIZE = "1024x1536" as const;
 
 const requestSchema = z.object({
   ...credentialFields,
-  card: imageCardSchema,
+  /** A reading's picture: a few lines of it (shareImagePrompt.ts). */
+  card: imageCardSchema.nullish(),
+  /** A Wrapped story's: a sample of its chat, anonymized in the browser. */
+  chat: wrappedChatSchema.nullish(),
   language: z.enum(Object.keys(AI_LANGUAGES) as [keyof typeof AI_LANGUAGES]),
   /** Which picture of this reading it is: picks the style (shareImagePrompt.ts). */
   variant: z.number().int().min(0).max(100).nullish(),
@@ -101,6 +112,22 @@ async function writeCaption(
     logger.warn("Share picture caption failed", { error: error?.message });
     return null;
   }
+}
+
+/** A Wrapped chat's card: the text model describes the scene from the sample. */
+async function cardFromChat(chat: WrappedChat): Promise<ImageCard> {
+  const { system, prompt } = buildWrappedCardPrompt(chat);
+  const { output } = await generateText({
+    model: languageModel(aiModel.value(), aiApiKey.value()),
+    system,
+    prompt,
+    output: Output.object({ schema: wrappedCardDraftSchema }),
+    maxOutputTokens: 3_000,
+    providerOptions: {
+      openai: { reasoningEffort: "low", store: false },
+    },
+  });
+  return wrappedCard(output, chat);
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -158,7 +185,13 @@ export const createShareImage = onCall(
   },
   async (request, response) => {
     const parsed = requestSchema.safeParse(request.data);
-    if (!parsed.success) {
+    const wrapped = parsed.success && parsed.data.source === "wrapped";
+    // A reading sends its card; a Wrapped story its chat sample, or a card
+    // from its roles.
+    if (
+      !parsed.success ||
+      !(parsed.data.card || (wrapped && parsed.data.chat))
+    ) {
       throw new HttpsError("invalid-argument", "Malformed image request");
     }
     if (!aiModel.value().startsWith("openai:")) {
@@ -170,7 +203,6 @@ export const createShareImage = onCall(
     // A reading's picture is Pro's, from the subscriber's allowance. A
     // Wrapped story's is free, counted per visitor (their IP, hashed with
     // the day) and against Wrapped's own daily cap (analyzeChatAi.ts).
-    const wrapped = parsed.data.source === "wrapped";
     let caller: string;
     let remaining: number;
     let limit: number;
@@ -206,10 +238,14 @@ export const createShareImage = onCall(
       giveBack = () => returnImage(resolved.allowanceId);
     }
 
-    const { card, language } = parsed.data;
+    const { language } = parsed.data;
     const style = imageStyle(parsed.data.variant ?? 0);
     const startedAt = Date.now();
     try {
+      const card =
+        wrapped && parsed.data.chat
+          ? await cardFromChat(parsed.data.chat)
+          : parsed.data.card!;
       const captioned = writeCaption(card, language);
       // The rough versions go out as they come, to a page that asked for
       // them (`stream()`); a plain call just gets the finished picture.
@@ -234,6 +270,8 @@ export const createShareImage = onCall(
         quality: aiImageQuality.value(),
         caller,
         source: parsed.data.source ?? "reading",
+        // A Wrapped picture: drawn from the chat sample, or the roles alone
+        from: parsed.data.chat ? "chat" : "card",
         people: card.people.length,
         durationMs: Date.now() - startedAt,
         bytes: Math.floor((image.b64.length * 3) / 4),

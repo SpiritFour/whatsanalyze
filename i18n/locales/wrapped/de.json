@@ -455,10 +455,13 @@
       "sampleBadge": "Beispiel-Chat",
       "picture": {
         "askTitle": "Ein Bild von eurem Chat zum Schluss?",
-        "askText": "Eine KI zeichnet euren Chat als Illustration, die du am Ende teilen kannst. Nur die Rollen (wie „Nachteule“) und ein paar Zahlen gehen dafür an OpenAI, nie Namen oder Nachrichten. Kostenlos.",
+        "askText": "Eine KI liest euren Chat und zeichnet ihn als Illustration, die du am Ende teilen kannst. Sie bekommt nur anonymisierte Auszüge: Namen werden zu „Person A“, Telefonnummern und Links fallen weg. Sie gehen an OpenAI und werden nicht gespeichert. Kostenlos.",
         "yes": "Ja, zeichnen",
         "no": "Nein, danke",
-        "drawing": "Dein Bild wird noch gezeichnet…"
+        "drawing": "Dein Bild wird gezeichnet…",
+        "wait": "Warte auf dein Bild…",
+        "withoutPicture": "Ohne Bild teilen",
+        "failed": "Dein Bild konnte diesmal nicht gezeichnet werden. Die klassische Karte ist bereit zum Teilen."
       },
       "cover": {
         "group": "{count} Leute, ein Chat",

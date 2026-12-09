@@ -1,13 +1,15 @@
 /**
  * Wrapped's illustrated share picture (utils/wrapped/picture.ts): asked once
- * on the reader's own story, drawn while they watch from the roles alone,
- * shared at the end with a link tagged as the picture's. The image model
- * never runs here: createShareImage is answered by the test.
+ * on the reader's own story, drawn while they watch from an anonymized
+ * sample of the chat, shared at the end with a link tagged as the
+ * picture's. The image model never runs here: createShareImage is answered
+ * by the test.
  */
 const {
   EXAMPLE_CHAT,
   expect,
   gaEvents,
+  stubCallableFailure,
   stubStreamingCallable,
   test,
 } = require("./fixtures");
@@ -54,7 +56,7 @@ const openOwnStory = async (page) => {
 };
 
 test.describe("Wrapped's illustrated share picture", () => {
-  test("asks once, draws it from the roles alone, and shares it with a tagged link", async ({
+  test("asks once, draws it from the anonymized chat, and shares it with a tagged link", async ({
     page,
   }) => {
     await fakeShareSheet(page);
@@ -72,23 +74,24 @@ test.describe("Wrapped's illustrated share picture", () => {
     await openOwnStory(page);
     const ask = page.getByTestId("picture-consent");
     await expect(ask).toBeVisible();
-    await expect(ask).toContainText("never names or messages");
+    await expect(ask).toContainText("anonymized excerpts");
     // Nothing goes out before the answer
     expect(calls).toHaveLength(0);
     await ask.getByRole("button", { name: "Yes, draw it" }).click();
 
-    // Drawn straight away, from roles and counts: no name, no message, and
-    // free, so no login
+    // Drawn straight away from the chat's own messages, anonymized: no
+    // name goes out, and it is free, so no login
     await expect.poll(() => calls.length).toBe(1);
     const sent = calls[0].postDataJSON().data;
     expect(sent.source).toBe("wrapped");
     expect(sent.email).toBeUndefined();
     expect(sent.subscriptionId).toBeUndefined();
+    expect(sent.card).toBeUndefined();
+    expect(sent.chat.people).toEqual(["Person A", "Person B"]);
+    expect(sent.chat.year).toBe(2021);
+    expect(sent.chat.transcript).toMatch(/Person A: /);
+    expect(sent.chat.transcript.split("\n").length).toBeGreaterThan(20);
     expect(JSON.stringify(sent)).not.toMatch(/John|Jane/);
-    expect(sent.card.people.map((p) => p.alias)).toEqual([
-      "Person A",
-      "Person B",
-    ]);
 
     // The finale shares the picture, its link tagged as the picture's
     const share = page.getByTestId("share-image");
@@ -123,7 +126,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     ]);
     expect(events.find((e) => e.name === "ai_consent").params).toMatchObject({
       surface: "wrapped",
-      consent_version: "wrapped-picture-1",
+      consent_version: "wrapped-picture-2",
     });
 
     // Asked once: the next story starts drawing without asking again
@@ -166,6 +169,100 @@ test.describe("Wrapped's illustrated share picture", () => {
     await openOwnStory(page);
     await expect(page.getByTestId("picture-consent")).toHaveCount(0);
     expect(calls).toHaveLength(0);
+  });
+
+  test("shows the picture forming at the end, and lets the reader share without it", async ({
+    page,
+  }) => {
+    await fakeShareSheet(page);
+    await page.goto("/wrapped/");
+    const image = await illustration(page);
+    // Held until the test lets it go: the reader is at the finale first
+    let release;
+    const held = new Promise((resolve) => (release = resolve));
+    await page.route("**/createShareImage", async (route) => {
+      if (route.request().method() === "OPTIONS") {
+        await route.fulfill({
+          status: 204,
+          headers: {
+            "access-control-allow-origin": "*",
+            "access-control-allow-headers": "*",
+            "access-control-allow-methods": "POST, OPTIONS",
+          },
+        });
+        return;
+      }
+      await held;
+      const result = {
+        image,
+        mediaType: "image/jpeg",
+        caption: null,
+        style: "explainer",
+        remaining: 1,
+        limit: 2,
+      };
+      await route.fulfill({
+        contentType: "text/event-stream",
+        headers: { "access-control-allow-origin": "*" },
+        body: `data: ${JSON.stringify({ result })}\n\n`,
+      });
+    });
+
+    await openOwnStory(page);
+    await page
+      .getByTestId("picture-consent")
+      .getByRole("button", { name: "Yes, draw it" })
+      .click();
+    const share = page.getByTestId("share-image");
+    await stepTo(page, share);
+
+    // Still drawing: where the card will be, a progress bar, and a wait
+    const drawing = page.getByTestId("picture-drawing");
+    await expect(drawing).toBeVisible();
+    await expect(drawing).toHaveAttribute("role", "progressbar");
+    await expect(share).toBeDisabled();
+    await expect(share).toHaveText("Waiting for your picture…");
+    await expect(page.getByTestId("share-without-picture")).toBeVisible();
+
+    release();
+    await expect(drawing).toHaveCount(0);
+    await expect(page.getByTestId("share-card")).toBeVisible();
+    await expect(share).toBeEnabled();
+    await expect(page.getByTestId("share-without-picture")).toHaveCount(0);
+    await share.click();
+    await expect
+      .poll(() => page.evaluate(() => window.__shared.length))
+      .toBe(1);
+    const [shared] = await page.evaluate(() => window.__shared);
+    expect(shared.text).toContain("utm_content=picture");
+  });
+
+  test("says so when the picture couldn't be drawn, and shares the classic card", async ({
+    page,
+  }) => {
+    await fakeShareSheet(page);
+    await stubCallableFailure(page, "createShareImage", "image_failed");
+    await openOwnStory(page);
+    await page
+      .getByTestId("picture-consent")
+      .getByRole("button", { name: "Yes, draw it" })
+      .click();
+    const share = page.getByTestId("share-image");
+    await stepTo(page, share);
+    await expect(page.getByTestId("picture-failed")).toContainText(
+      "couldn't be drawn this time",
+    );
+    await expect(share).toBeEnabled();
+    await share.click();
+    await expect
+      .poll(() => page.evaluate(() => window.__shared.length))
+      .toBe(1);
+    const [shared] = await page.evaluate(() => window.__shared);
+    expect(shared.text).toContain("utm_content=plain");
+    const failed = (await gaEvents(page)).find(
+      (e) => e.name === "wrapped_picture",
+    );
+    expect(failed.params).toMatchObject({ outcome: "failed", from: "chat" });
   });
 
   test("never asks on the sample chat", async ({ page }) => {

@@ -866,11 +866,20 @@ export const analyticsWrapped = {
     });
   },
 
-  /** The story's illustrated picture: drawn or not, and how long it took. */
-  picture(outcome: "ready" | "failed", durationMs: number, reason?: string) {
+  /**
+   * The story's illustrated picture: drawn or not, how long it took, and
+   * whether it was drawn from the chat's messages or its roles alone.
+   */
+  picture(
+    outcome: "ready" | "failed",
+    durationMs: number,
+    from: "chat" | "roles",
+    reason?: string,
+  ) {
     trackEvent("wrapped_picture", {
       outcome,
       duration_ms: Math.round(durationMs),
+      from,
       reason,
     });
   },
