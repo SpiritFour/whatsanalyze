@@ -8,6 +8,9 @@ patchedDependencies:
   rolldown@1.2.9:
     hash: qzyyvwllmnhns43efduvall2x4
     path: patches/rolldown@1.2.9.patch
+  vite@8.3.0:
+    hash: ksbpg3ot5w2m4ezbewtfm3thni
+    path: patches/vite@8.3.0.patch
 
 dependencies:
   '@expo-google-fonts/courier-prime':
@@ -3401,7 +3404,7 @@ packages:
       pathe: 2.0.3
       picocolors: 1.1.1
       unplugin: 2.3.11
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
       vue-i18n: 11.4.12(vue@3.5.43)
     transitivePeerDependencies:
@@ -4130,7 +4133,7 @@ packages:
     dependencies:
       '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
       execa: 8.0.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - magic-string
       - magicast
@@ -4146,7 +4149,7 @@ packages:
     dependencies:
       '@nuxt/kit': 4.5.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0)
       execa: 8.0.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - magic-string
       - magicast
@@ -4208,7 +4211,7 @@ packages:
       structured-clone-es: 2.0.1
       tinyglobby: 0.2.17
       unstorage: 1.17.5(db0@0.3.4)(ioredis@5.11.1)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vite-plugin-inspect: 11.4.1(@nuxt/kit@4.5.2)(vite@8.3.0)
       vite-plugin-vue-tracer: 1.5.0(vite@8.3.0)(vue@3.5.43)
       which: 6.0.1
@@ -4667,7 +4670,7 @@ packages:
       std-env: 4.2.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.24
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vite-node: 6.0.0(jiti@2.7.0)(sass@1.105.0)
       vite-plugin-checker: 0.14.5(eslint@10.11.0)(typescript@6.0.3)(vite@8.3.0)
       vue: 3.5.43(typescript@6.0.3)
@@ -7262,7 +7265,7 @@ packages:
       rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@oxc-project/types'
@@ -7289,7 +7292,7 @@ packages:
       hookable: 6.1.2
       unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -7542,7 +7545,7 @@ packages:
       '@babel/plugin-transform-typescript': 7.29.9(@babel/core@7.29.7)
       '@rolldown/pluginutils': 1.0.1
       '@vue/babel-plugin-jsx': 2.0.1(@babel/core@7.29.7)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
@@ -7556,7 +7559,7 @@ packages:
       vue: ^3.2.25
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     dev: false
 
@@ -7799,7 +7802,7 @@ packages:
       sass: 1.105.0
       semver: 7.8.5
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -18566,7 +18569,7 @@ packages:
     dependencies:
       hookable: 6.1.2
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -18799,7 +18802,7 @@ packages:
       picomatch: 4.0.7
       rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       rollup: 4.63.4
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       webpack-virtual-modules: 0.6.2
     dev: false
 
@@ -19094,7 +19097,7 @@ packages:
       vite: ^2.9.0 || ^3.0.0-0 || ^4.0.0-0 || ^5.0.0-0 || ^6.0.1 || ^7.0.0-0 || ^8.0.0
     dependencies:
       birpc: 4.2.0
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vite-hot-client: 2.2.0(vite@8.3.0)
     dev: false
 
@@ -19103,7 +19106,7 @@ packages:
     peerDependencies:
       vite: ^2.6.0 || ^3.0.0 || ^4.0.0 || ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0 || ^8.0.0
     dependencies:
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     dev: false
 
   /vite-node@6.0.0(jiti@2.7.0)(sass@1.105.0):
@@ -19115,7 +19118,7 @@ packages:
       es-module-lexer: 2.3.2
       obug: 2.2.1
       pathe: 2.0.3
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
@@ -19171,7 +19174,7 @@ packages:
       proper-lockfile: 4.1.2
       tiny-invariant: 1.3.3
       typescript: 6.0.3
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
     dev: false
 
   /vite-plugin-inspect@11.4.1(@nuxt/kit@4.5.2)(vite@8.3.0):
@@ -19193,7 +19196,7 @@ packages:
       perfect-debounce: 2.1.0
       sirv: 3.0.2
       unplugin-utils: 0.3.2
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vite-dev-rpc: 2.0.0(vite@8.3.0)
     dev: false
 
@@ -19212,7 +19215,7 @@ packages:
       debug: 4.4.3
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.17
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       workbox-build: 7.4.1
       workbox-window: 7.4.1
     transitivePeerDependencies:
@@ -19230,11 +19233,11 @@ packages:
       magic-string: 1.4.1
       pathe: 2.0.3
       source-map-js: 1.2.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     dev: false
 
-  /vite@8.3.0(jiti@2.7.0)(sass@1.105.0):
+  /vite@8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0):
     resolution: {integrity: sha512-lhZBVvEHefgE+HQZC9O7EBJgCU/nVzFNl7vkS4RE0APtWLP02/8QVIkQtzBxPquh7lq5/78NHipTj7ODQ6XuyQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
@@ -19287,6 +19290,7 @@ packages:
     optionalDependencies:
       fsevents: 2.3.3
     dev: false
+    patched: true
 
   /vscode-uri@3.2.0:
     resolution: {integrity: sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg==}
@@ -19396,7 +19400,7 @@ packages:
       tinyglobby: 0.2.17
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
       unplugin-utils: 0.3.2
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.0(patch_hash=ksbpg3ot5w2m4ezbewtfm3thni)(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     transitivePeerDependencies:
       - '@farmfe/core'

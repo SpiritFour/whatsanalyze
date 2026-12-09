@@ -109,7 +109,8 @@
   },
   "pnpm": {
     "patchedDependencies": {
-      "rolldown@1.2.9": "patches/rolldown@1.2.9.patch"
+      "rolldown@1.2.9": "patches/rolldown@1.2.9.patch",
+      "vite@8.3.0": "patches/vite@8.3.0.patch"
     }
   }
 }
