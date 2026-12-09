@@ -10,7 +10,7 @@
 // - a PR touching what iOS Safari does differently names an iOS check on one
 //   of its commits, with no iOS-area change after it.
 //
-// Run by .github/workflows/ai-review.yml from the base branch's copy, never
+// Run by .github/workflows/ai-review.yml from the default branch's copy, never
 // the PR's, so a PR can't change what it is held to.
 //
 //   GH_TOKEN=… GITHUB_REPOSITORY=owner/repo PR=123 node scripts/ai-review/gate.mjs

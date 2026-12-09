@@ -62,7 +62,7 @@ pr-review skill
 pnpm ai-review <N> review.json  ───────▶  heartbeat comment on the PR
                                            │
                                            ▼
-                                    ai-review.yml (base branch's copy)
+                                    ai-review.yml (default branch's copy)
                                       scripts/ai-review/gate.mjs
                                         → status `ai-review` on head commit
 ```
@@ -102,12 +102,16 @@ The gate turns the status green only when all of these hold:
 
 Docs-only PRs (`docs/**/*.md`, `README.md`) pass without a review.
 
+The gate runs on every review comment, and after `CI` and the release gate
+finish on a PR. Those run on every push, label change and retarget, so the
+status always follows the PR's newest commit.
+
 **What it is and isn't.** The comment is a partner's statement that their
 agent reviewed this commit, like an approval. It is not proof that the
 agent ran: someone could type the comment by hand. With four partners that
 is the trust we already have. What it does guarantee is that nobody merges
 a commit that no review has seen, and that a PR can't loosen its own
-check: the gate runs from the base branch, and branch protection accepts
+check: the gate runs from the default branch, and branch protection accepts
 the status only from GitHub Actions.
 
 A partner (never an agent) can add the `release-override` label to merge
