@@ -144,8 +144,12 @@ test.describe("the AI in the site's newer languages", () => {
 
     // Shared, then opened on the English site: the page is left to right,
     // the reading in it still right to left.
-    await report.locator(".wa-scope").getByRole("button").click();
-    const link = (await report.locator(".wa-scope div").textContent()).trim();
+    await page
+      .context()
+      .grantPermissions(["clipboard-read", "clipboard-write"]);
+    await report.locator(".share").getByRole("button").first().click();
+    await expect(report.locator(".share__done")).toBeVisible();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
     expect(link).toMatch(/\/he\/s\/?#/);
     const other = await browser.newContext();
     await stubShareStore(other, docs);
