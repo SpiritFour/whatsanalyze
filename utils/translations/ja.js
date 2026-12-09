@@ -162,8 +162,19 @@ export default {
       "プレビュー：{total}件中{shown}件を表示しています。フルPDFにはすべて含まれます。",
     mediaNotLoaded:
       "写真は表示されていません。このチャットはメディアなしで復元されました。写真を含めるには、書き出しファイルをもう一度ドロップしてください。",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "写真（省略）",
+      video: "動画（省略）",
+      voice: "ボイスメッセージ（省略）",
+      sticker: "スタンプ（省略）",
+      gif: "GIF（省略）",
+      file: "ファイル（省略）",
+      contact: "連絡先（省略）",
+      deleted: "メッセージの送信を取り消しました",
+    },
     cover: {
-      eyebrow: "WhatsAppのチャット",
+      eyebrow: "{app}のチャット",
       messages: "件のメッセージ",
       days: "日間",
       people: "人",

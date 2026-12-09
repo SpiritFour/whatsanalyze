@@ -154,8 +154,19 @@ export default {
       "預覽：顯示 {total} 則中的 {shown} 則。完整 PDF 包含全部訊息。",
     mediaNotLoaded:
       "不顯示照片：這個聊天是在沒有媒體的情況下還原的。請重新拖曳匯出檔，以納入照片。",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "已省略相片",
+      video: "已省略影片",
+      voice: "已省略語音訊息",
+      sticker: "已省略貼圖",
+      gif: "已省略 GIF",
+      file: "已省略檔案",
+      contact: "已省略聯絡人",
+      deleted: "此訊息已刪除",
+    },
     cover: {
-      eyebrow: "WhatsApp 聊天",
+      eyebrow: "{app} 聊天",
       messages: "則訊息",
       days: "天",
       people: "人",

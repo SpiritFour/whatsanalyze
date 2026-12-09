@@ -4,6 +4,7 @@ import type { ChatViewLabels } from "~/utils/pdf/chatView";
 import type { ChatAnalysisLabels } from "~/utils/pdf/chatAnalysis";
 import type { ChatViewOptions } from "~/utils/pdf/chatStyles";
 import { chatDurationInDays } from "~/utils/utils";
+import { DELETED, MEDIA_MARKERS } from "~/utils/messengers/textExport";
 
 /**
  * The words of the styled chat PDF: its subtitle, cover, outro and analysis
@@ -26,6 +27,8 @@ export interface PdfChatFacts {
   title: string;
   /** The messages after the content filters: what the document shows. */
   messages: Array<{ date: Date | string }>;
+  /** The app the export came from, "LINE"; WhatsApp when left out. */
+  app?: string;
 }
 
 /** The other person in a one-on-one chat, or the group's members. */
@@ -69,7 +72,7 @@ export function chatCoverContent(
       : people.join(", ");
   return {
     brand: "WhatsAnalyze",
-    eyebrow: t("pdfTool.cover.eyebrow"),
+    eyebrow: t("pdfTool.cover.eyebrow", { app: chat.app || "WhatsApp" }),
     title: design.cover?.title?.trim() || chat.title,
     dedication: design.cover?.dedication || "",
     members,
@@ -175,5 +178,26 @@ export function chatPdfLabels(
     cover: chatCoverContent(ctx, chat, printed, total, design),
     outro: chatOutroContent(ctx, printed, total),
     analysis: chatAnalysisLabels(ctx),
+    media: chatMediaLabels(ctx, chat.app),
   };
+}
+
+/**
+ * The placeholders an importer writes for media it can't carry (LINE's
+ * [スタンプ] becomes "<sticker omitted>", see utils/messengers/textExport.js),
+ * in the reader's language. Not for WhatsApp: there they are the export's
+ * own words.
+ */
+export function chatMediaLabels(
+  ctx: PdfLabelContext,
+  app = "WhatsApp",
+): Record<string, string> {
+  if (app === "WhatsApp") return {};
+  const labels: Record<string, string> = {
+    [DELETED]: ctx.t("pdfTool.media.deleted"),
+  };
+  for (const [kind, marker] of Object.entries(MEDIA_MARKERS)) {
+    labels[marker] = ctx.t(`pdfTool.media.${kind}`);
+  }
+  return labels;
 }

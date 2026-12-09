@@ -12,8 +12,19 @@ const DEFAULT_RANGES = (() => {
   return JSON.parse(block.replace(/,(\s*\])/g, "$1"));
 })();
 
+/** And the script fonts' (scripts/build-pdf-script-fonts.mjs). */
+const SCRIPT_RANGES = (() => {
+  const source = readFileSync(join(__dirname, "scriptFontCoverage.ts"), "utf8");
+  const block = source.match(/= (\[[\s\S]*\]);/)[1];
+  return JSON.parse(block.replace(/,(\s*\])/g, "$1"));
+})();
+
 const gap = (messages, names = ["Anna", "Ben"]) =>
   findScriptGap({ messages, names }, DEFAULT_RANGES);
+
+/** As the PDF dialog asks: with the script fonts. */
+const printable = (messages, names = ["Anna", "Ben"]) =>
+  findScriptGap({ messages, names }, [...DEFAULT_RANGES, ...SCRIPT_RANGES]);
 
 describe("findScriptGap", () => {
   it("passes chats the default font can draw", () => {
@@ -64,6 +75,25 @@ describe("findScriptGap", () => {
 
   it("is not a language: fancy letters, symbols and emoji", () => {
     expect(gap(["𝓢𝓪𝓻𝓪𝓱 ★ → ① ♪"], ["𝓢𝓪𝓻𝓪𝓱"])).toBeNull();
+  });
+});
+
+describe("with the script fonts", () => {
+  it("prints Japanese, Korean, Chinese and Hebrew", () => {
+    expect(
+      printable(["おはよう！今日は何時に出る？", "駅で待ってるね"]),
+    ).toBeNull();
+    expect(
+      printable(["일요일에 등산 갈 사람? ㅋㅋㅋ"], ["민준", "서연"]),
+    ).toBeNull();
+    expect(printable(["我們明天見", "我们明天见"])).toBeNull();
+    expect(printable(["שלום, מה שלומך?"], ["נועה"])).toBeNull();
+  });
+
+  it("still can't print Thai, Hindi or Arabic", () => {
+    expect(printable(["สวัสดีครับ"]).scripts).toEqual(["th"]);
+    expect(printable(["नमस्ते"]).scripts).toEqual(["Deva"]);
+    expect(printable(["مرحبا"]).scripts).toEqual(["Arab"]);
   });
 });
 

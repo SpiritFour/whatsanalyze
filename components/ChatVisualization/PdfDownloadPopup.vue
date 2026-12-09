@@ -813,7 +813,7 @@ import {
 import { isPremiumDesign } from "~/utils/pdf/chatDesign";
 import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
 import { scriptNames } from "~/utils/pdf/scriptGap";
-import { chatMessenger } from "~/utils/messengers/supported";
+import { chatMessenger, chatMessengerName } from "~/utils/messengers/supported";
 import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
 import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
@@ -1126,7 +1126,7 @@ export default {
       if (this.chatView) {
         // a file name, not a path: no slashes from a group's name
         const title = String(this.chatView.title).replace(/[\\/:*?"<>|]/g, "-");
-        return `WhatsApp Chat - ${title.trim()}.pdf`;
+        return `${chatMessengerName(toRaw(this.chat))} Chat - ${title.trim()}.pdf`;
       }
       return `${this.court ? "WhatsAnalyze Court Transcript" : "WhatsAnalyze"} - ${String(this.ego).trim()}.pdf`;
     },
@@ -1759,6 +1759,7 @@ export default {
         participants,
         title: chatTitleFor(participants, this.ego),
         messages: filterChatMessages(chat.chatObject, options, participants),
+        app: chatMessengerName(chat),
       };
       const context = {
         t: (key, params) => this.$t(key, params),

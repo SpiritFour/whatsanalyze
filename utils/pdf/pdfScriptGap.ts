@@ -1,5 +1,6 @@
 import { toRaw } from "vue";
 import { FONT_COVERAGE } from "~/utils/pdf/chatFontCoverage";
+import { SCRIPT_FONT_COVERAGE } from "~/utils/pdf/scriptFontCoverage";
 import { findScriptGap } from "~/utils/pdf/scriptGap";
 
 /**
@@ -18,11 +19,15 @@ export interface ScriptGap {
 }
 
 /**
- * What every PDF can draw: the default font. The chat tool's other fonts are
- * only offered when they cover the chat (utils/pdf/chatFonts.ts), and fall
- * back to this one.
+ * What every PDF can draw: the default font, and the script fonts loaded for
+ * the chats that need them (Japanese, Korean, Chinese, Hebrew; see
+ * utils/pdf/scriptFonts.ts). The chat tool's other fonts are only offered
+ * when they cover the chat (utils/pdf/chatFonts.ts), and fall back to these.
  */
-const DRAWABLE = FONT_COVERAGE.default;
+const DRAWABLE: Array<[number, number]> = [
+  ...FONT_COVERAGE.default,
+  ...SCRIPT_FONT_COVERAGE,
+];
 
 // One answer per chat: the dialog and the tool ask about the same one.
 const cache = new WeakMap<object, ScriptGap | null>();

@@ -75,8 +75,10 @@ export function chatFontFaceCss(id: ChatFontId | undefined): string {
 
 const loaded = new Map<string, Promise<PdfFont>>();
 
-async function base64Of(url: string): Promise<string> {
-  const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+export async function base64Of(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  const bytes = new Uint8Array(await response.arrayBuffer());
   let binary = "";
   // In chunks: String.fromCharCode with a whole font's bytes overflows the
   // argument limit.
@@ -95,7 +97,12 @@ export function loadChatFont(
   let font = loaded.get(files.family);
   if (!font) {
     font = Promise.all([base64Of(files.normal), base64Of(files.bold)]).then(
-      ([normal, bold]) => ({ family: files.family, normal, bold }),
+      ([normal, bold]) => ({
+        family: files.family,
+        normal,
+        bold,
+        coverage: FONT_COVERAGE[id as string],
+      }),
     );
     // A failed download may be retried with the next export.
     font.catch(() => loaded.delete(files.family));

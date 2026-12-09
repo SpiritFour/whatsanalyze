@@ -461,9 +461,11 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import {
   chatCoverContent,
+  chatMediaLabels,
   chatPdfLabels,
   chatTitleFor,
 } from "~/utils/pdf/chatLabels";
+import { chatMessengerName } from "~/utils/messengers/supported";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { scrollToSettled } from "~/utils/scroll";
 import {
@@ -681,6 +683,7 @@ const chatFacts = computed(() => ({
   participants: participants.value,
   title: chatTitle.value,
   messages: filteredMessages.value,
+  app: chatMessengerName(chat.value),
 }));
 
 function coverContent(printed, total, design = options) {
@@ -840,7 +843,11 @@ watch(
       filteredMessages.value.slice(previewStart.value, previewEnd.value),
       toRaw(attachments.value),
       participants.value,
-      { showMedia: options.showMedia, transcripts: voiceTranscripts.value },
+      {
+        showMedia: options.showMedia,
+        transcripts: voiceTranscripts.value,
+        mediaLabels: chatMediaLabels(labelContext.value, chatFacts.value.app),
+      },
     );
     if (!stale) previewMessages.value = markRaw(messages);
   },

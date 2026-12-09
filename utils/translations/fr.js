@@ -166,8 +166,19 @@ export default {
       "Aperçu : {shown} messages sur {total}. Le PDF complet les contient tous.",
     mediaNotLoaded:
       "Les photos ne s'affichent pas : cette discussion a été restaurée sans ses fichiers. Déposez à nouveau l'export pour les inclure.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Photo omise",
+      video: "Vidéo omise",
+      voice: "Message vocal omis",
+      sticker: "Sticker omis",
+      gif: "GIF omis",
+      file: "Fichier omis",
+      contact: "Contact omis",
+      deleted: "Ce message a été supprimé",
+    },
     cover: {
-      eyebrow: "Discussion WhatsApp",
+      eyebrow: "Discussion {app}",
       messages: "messages",
       days: "jours",
       people: "personnes",
