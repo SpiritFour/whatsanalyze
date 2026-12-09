@@ -13,25 +13,30 @@ the merge.
    (desktop, Pixel 5, iPhone WebKit) and a Firebase preview. The preview
    link appears in the PR. It builds against the dev project (Stripe test
    mode) and expires after three days; push or re-run to renew it.
-3. **Run the release check** that fits the PR, and write in the PR
-   description which one ran (a CI check asks for the line):
+3. **The Claude review** runs by itself on the PR and posts one comment:
+   `ship` or `hold`, with notes and what only a device can confirm. It also
+   sets the `claude-review` status. See "The three checks" below.
+4. **Run the release check** that fits the PR, and write in the PR
+   description which one ran. The release gate reads the line:
 
    | The PR touches | Line in the PR | What runs |
    | --- | --- | --- |
-   | `/`, `/subscribe`, the paywall, prices, the PDF, file import, sharing, the AI, `functions/`, or anything iOS Safari does differently | `Release check: full` | `.claude/skills/release-check/SKILL.md`, including the iOS Simulator |
+   | `/`, `/subscribe`, the paywall, prices, the PDF, file import, sharing, the AI, `functions/`, or anything iOS Safari does differently | `Release check: full @ <commit> — ship` | `.claude/skills/release-check/SKILL.md` on that commit, including the iOS Simulator |
    | a small fix that the E2E suite covers | `Release check: e2e` | CI only |
 
-   Write what ran and what didn't. Figures stay out of the PR; they go to
+   The gate decides which row applies from the changed files
+   (`scripts/release-check/pr-facts.mjs`), not from the line. Write what
+   ran and what didn't. Figures stay out of the PR; they go to
    `../whatsanalyze-internal`.
-4. **Backend changes:** before merging a PR that changes `functions/` or
+5. **Backend changes:** before merging a PR that changes `functions/` or
    `firestore.rules`, run "Deploy to Firebase Hosting on merge"
    (`deployment-dev.yml`) by hand on the PR's branch. That deploys the PR's
    functions to the dev project, so its preview uses them. Say so in the
    team chat: the dev project has one set of functions, shared by every
    preview. Re-run the workflow on `main` when you're done.
-5. **New features:** post the preview link in the team chat and ask for
+6. **New features:** post the preview link in the team chat and ask for
    feedback before merging. Fixes and small improvements don't need it.
-6. **Merge when it's finished.** Anyone can merge their own PR. A merge is
+7. **Merge when it's finished.** Anyone can merge their own PR. A merge is
    a release, so merge only what can go live now.
 
 ## Work that isn't ready to go live
@@ -52,11 +57,42 @@ the merge.
   open the changed pages on https://whatsanalyze.com and try one key flow
   on a phone.
 
+## The three checks
+
+| Check | Decides | How | Can be wrong? |
+| --- | --- | --- | --- |
+| **Release gate** (`release-gate.yml`) | Is the right check stated, on a commit of this PR? Does a GA4 event disappear? | A script (`scripts/release-check/gate.mjs`) with its own tests | Same input, same answer; its list of risky paths can miss a file |
+| **Claude review** (`claude-review.yml`) | Removals not listed, tracking parameters, rule breaks, privacy, money pages without an expected effect, bugs, figures in public | Claude reads the diff and answers in a fixed format (`.claude/skills/release-check/ci-review.md`) | Yes, so see below |
+| **Full release check** (local) | Does it work on a phone, in iOS Safari, through the PDF and the AI with real-looking content? Is it the right thing to ship? | `.claude/skills/release-check/SKILL.md` on a Mac | It's run by an agent, and the gate checks only that it was stated |
+
+How the Claude review deals with answers that vary from run to run:
+
+- **Facts come from a script.** Risky areas, GA4 events and backend changes
+  are computed, not judged, and Claude gets them as given.
+- **Hold only by rule.** Claude may hold only for seven listed rules (H1 to
+  H7), each finding with a file, a line and quoted evidence. Anything
+  uncertain is a note.
+- **Second look.** Every hold goes to a second, independent pass. Only
+  findings it confirms block; the rest become notes.
+- **One commit, one verdict.** The verdict names the commit and is redone
+  on every push. An old verdict never counts for new code.
+- **People decide.** A partner can add the `release-override` label to
+  merge anyway; the label shows in the PR who decided.
+- **Calibrate first.** For the first two weeks the `claude-review` status
+  is visible but not required. Then look at its holds: were they right? Make
+  it required only if they were.
+
+The review uses Claude Opus 5.5 and needs the repository secret
+`ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN`; without one it skips.
+It runs on every push to a non-draft PR, so keep PRs as drafts while an
+agent is still pushing.
+
 ## What GitHub enforces on `main`
 
 - No force pushes and no direct pushes, also for admins: every change
   comes through a PR.
-- Required checks: `lint-and-prettify`, `e2e` and `release-check-stated`.
+- Required checks: `lint-and-prettify`, `e2e` and `release-gate`; after the
+  calibration also `claude-review`.
 - No approvals are required. Ask for one when you want a second look.
 
 ## When something breaks in production

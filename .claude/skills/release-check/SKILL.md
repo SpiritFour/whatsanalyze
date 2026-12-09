@@ -39,8 +39,9 @@ gh pr list --base main --state open        # what else is about to land
 For stacked PRs, check the top of the stack: its branch holds the PRs
 below it. Each PR still gets its own line in its description.
 
-Read the PR's description (and those of the PRs below it in a stack) and
-note:
+Read the Claude review's comment on the PR first: its notes and its "Only
+a device can confirm" list are where to start. Then read the PR's
+description (and those of the PRs below it in a stack) and note:
 
 - **Unchecked parts:** anything under "Not checked yet", "Needs a human" or
   "Limits", or work that couldn't be run where it was built (often iOS).
@@ -187,10 +188,12 @@ Step back from the diff. For the PR (and each PR below it in a stack):
 
 ## Verdict and write-up
 
-Put the verdict in the PR description, in words and without figures:
+Put the verdict in the PR description, in words and without figures. The
+first line names the commit you checked; the release gate reads it and
+fails if a later commit touches a risky area again:
 
 ```
-Release check: full — ship
+Release check: full @ <commit> — ship
 Checked: clean build merged with main, E2E (all three projects), iOS
 Simulator (scripted, and PDF/share by hand), the Japanese LINE fixture
 through results, PDF and AI. Not run: …
