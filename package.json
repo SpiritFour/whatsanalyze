@@ -106,5 +106,10 @@
     "lint-staged": "^10.5.4",
     "prettier": "3.9.8",
     "serve": "^14.2.6"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "rolldown@1.2.9": "patches/rolldown@1.2.9.patch"
+    }
   }
 }

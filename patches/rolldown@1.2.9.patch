@@ -1,0 +1,28 @@
+diff --git a/dist/shared/error-CGhV1ebk.mjs b/dist/shared/error-CGhV1ebk.mjs
+index c213acd8e3e5c75912063645424627969acc6110..0985911686f0059586d5c0b435c2e424f69231f4 100644
+--- a/dist/shared/error-CGhV1ebk.mjs
++++ b/dist/shared/error-CGhV1ebk.mjs
+@@ -58,8 +58,9 @@ function aggregateBindingErrorsIntoJsError(rawErrors) {
+ 	});
+ 	return wrapper;
+ }
+-function getErrorMessage(e) {
++function getErrorMessage(e, seen = /* @__PURE__ */ new Set()) {
+ 	if (Object.hasOwn(e, "kind")) return e.message;
++	seen.add(e);
+ 	let s = "";
+ 	if (e.plugin) s += `[plugin ${e.plugin}]`;
+ 	const id = e.id ?? e.loc?.file;
+@@ -72,9 +73,10 @@ function getErrorMessage(e) {
+ 	s += message;
+ 	if (e.frame) s = joinNewLine(s, e.frame);
+ 	if (e.stack) s = joinNewLine(s, e.stack.replace(message, ""));
+-	if (e.cause) {
++	if (e.cause && typeof e.cause === "object" && seen.has(e.cause)) s = joinNewLine(s, "Caused by: [circular cause]");
++	else if (e.cause) {
+ 		s = joinNewLine(s, "Caused by:");
+-		s = joinNewLine(s, getErrorMessage(e.cause).split("\n").map((line) => "  " + line).join("\n"));
++		s = joinNewLine(s, getErrorMessage(e.cause, seen).split("\n").map((line) => "  " + line).join("\n"));
+ 	}
+ 	return s;
+ }
