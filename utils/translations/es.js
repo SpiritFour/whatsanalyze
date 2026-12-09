@@ -1279,6 +1279,7 @@ export default {
     heroTitle: "Analiza tu {messenger} en segundos",
     heroMessenger: "chat de {messenger}",
     worksWith: "Funciona con",
+    moreMessengers: "Mostrar {count} apps más",
     howToExport: "Cómo exportar un chat de {messenger}",
     wrappedButton: "Ver tu historia",
     wrappedNav: "Wrapped — Tu chat como historia",

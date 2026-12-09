@@ -1298,6 +1298,7 @@ export default {
     heroTitle: "सेकंडों में अपने {messenger} को एनालाइज़ करें",
     heroMessenger: "{messenger} चैट",
     worksWith: "इन पर काम करता है",
+    moreMessengers: "{count} और ऐप दिखाएँ",
     howToExport: "अपनी {messenger} चैट कैसे एक्सपोर्ट करें",
     wrappedButton: "अपनी कहानी देखें",
     wrappedNav: "Wrapped — चैट एक कहानी के रूप में",

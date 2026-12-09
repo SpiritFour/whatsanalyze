@@ -913,6 +913,7 @@ export default {
     heroTitle: "Analise seu {messenger} em segundos",
     heroMessenger: "bate-papo do {messenger}",
     worksWith: "Funciona com",
+    moreMessengers: "Mostrar mais {count} apps",
     howToExport: "Como exportar uma conversa do {messenger}",
     wrappedButton: "Ver a sua história",
     wrappedNav: "Wrapped — A conversa como história",

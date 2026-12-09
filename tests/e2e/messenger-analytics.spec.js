@@ -60,11 +60,15 @@ test("picking a messenger in the works-with row is counted", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Show 4 more apps" }).click();
   await page.getByRole("button", { name: "Signal", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Signal", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 
+  expect(await sent(page, "expand_messengers")).toEqual([
+    expect.objectContaining({ hidden_count: 4, source_page: "/" }),
+  ]);
   expect(await sent(page, "select_messenger")).toEqual([
     expect.objectContaining({ messenger: "signal", source_page: "/" }),
   ]);

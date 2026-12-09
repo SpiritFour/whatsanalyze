@@ -1281,6 +1281,7 @@ export default {
     heroTitle: "몇 초 만에 {messenger} 분석하기",
     heroMessenger: "{messenger} 채팅",
     worksWith: "지원하는 서비스:",
+    moreMessengers: "앱 {count}개 더 보기",
     howToExport: "{messenger} 채팅을 내보내는 방법",
     wrappedButton: "나의 이야기 보기",
     wrappedNav: "Wrapped — 이야기로 보는 채팅",

@@ -58,7 +58,10 @@
         </i18n-t>
       </template>
       <template #after-title>
-        <MessengerLogos v-model="pickedMessenger" />
+        <MessengerLogos
+          v-model="pickedMessenger"
+          :page-messenger="landingMessenger?.id"
+        />
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
         <p class="home-upload__specs">
@@ -400,6 +403,7 @@ export default {
     );
     return {
       activeMessenger,
+      landingMessenger,
       pickedMessenger,
       activeMessengerIndex,
       selectedMessenger,
