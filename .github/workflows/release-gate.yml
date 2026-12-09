@@ -1,8 +1,8 @@
 # A merge into main goes live. This gate decides what a script can decide for
-# certain (scripts/release-check/gate.mjs): the PR names the release check
-# that ran, a PR touching a risky area had the full one on a commit of this
-# PR, and no GA4 event disappears. Judgement is the Claude review's job
-# (claude-review.yml), devices are the full check's (docs/release-process.md).
+# certain (scripts/release-check/gate.mjs): a PR touching what iOS Safari does
+# differently names the iOS check that ran on one of its commits, and no GA4
+# event disappears. Walking the product is the product check's job (an agent
+# on the PR preview, the `product-check` status); see docs/release-process.md.
 
 name: Release gate
 
@@ -46,13 +46,13 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/release-check/gate.mjs --base "$BASE_SHA" --head "$HEAD_SHA"
       # The label is a partner's decision to merge anyway, so it also clears a
-      # hold from the Claude review on this commit.
-      - name: Override clears a Claude hold
+      # hold from the product check on this commit.
+      - name: Override clears a product check hold
         if: contains(github.event.pull_request.labels.*.name, 'release-override')
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" \
-            -f state=success -f context=claude-review \
+            -f state=success -f context=product-check \
             -f description="Merge allowed with the release-override label"

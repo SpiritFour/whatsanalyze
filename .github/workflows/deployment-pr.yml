@@ -12,6 +12,8 @@ name: Deploy to Firebase Hosting on PR
 jobs:
   deploy-firebase-pr:
     runs-on: ubuntu-latest
+    outputs:
+      preview_url: ${{ steps.firebase_deploy.outputs.details_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -71,3 +73,62 @@ jobs:
         with:
           environment: pr
           sourcemaps: "./dist"
+
+  # Once the preview is up, a PR into main that touches a product area gets
+  # the product check: an agent walks the affected flows on the preview and
+  # in production and judges them with the team's context. It runs in the
+  # private repo, because it reads decisions and figures that must not reach
+  # this public repo's logs, and reports back as the `product-check` status
+  # and one comment. Other PRs get the status right away.
+  product-check:
+    needs: deploy-firebase-pr
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PREVIEW_URL: ${{ needs.deploy-firebase-pr.outputs.preview_url }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # main's copy of the facts script, so a PR can't change what it is
+      # checked for.
+      - name: Does it touch a product area?
+        id: facts
+        run: |
+          git show origin/main:scripts/release-check/pr-facts.mjs > "$RUNNER_TEMP/pr-facts.mjs" \
+            || cp scripts/release-check/pr-facts.mjs "$RUNNER_TEMP/pr-facts.mjs"
+          node "$RUNNER_TEMP/pr-facts.mjs" --base "$BASE_SHA" --head "$HEAD_SHA" --json "$RUNNER_TEMP/facts.json"
+          echo "needed=$(jq -r .needsProductCheck "$RUNNER_TEMP/facts.json")" >> "$GITHUB_OUTPUT"
+      - name: Nothing to walk
+        if: steps.facts.outputs.needed != 'true'
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" \
+            -f state=success -f context=product-check \
+            -f description="No product area touched"
+      - name: Start the product check in the private repo
+        if: steps.facts.outputs.needed == 'true'
+        env:
+          DISPATCH_TOKEN: ${{ secrets.PRODUCT_CHECK_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "::notice::The product check is off: add the PRODUCT_CHECK_DISPATCH_TOKEN secret (docs/release-process.md)."
+            exit 0
+          fi
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" \
+            -f state=pending -f context=product-check \
+            -f description="Queued: an agent walks the preview"
+          GH_TOKEN="$DISPATCH_TOKEN" gh workflow run product-check.yml \
+            --repo SpiritFour/whatsanalyze-internal --ref main \
+            -f pr="$PR" -f head_sha="$HEAD_SHA" -f base_sha="$BASE_SHA" \
+            -f preview_url="$PREVIEW_URL"

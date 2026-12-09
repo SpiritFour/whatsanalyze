@@ -1,6 +1,6 @@
 ---
 name: release-check
-description: Full check before a PR merges into main, which is production (a merge is a release). Validates the change on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether the change is sound, whether it fits with the other open PRs, and whether something else should come first. Use it whenever someone asks to release or merge a PR, or whether a PR is ready to go live.
+description: Deep manual check of a PR before it goes live (a merge into main is a release), including the iOS check. Validates the change on the web, in iOS Safari and with real content through the paid outputs, then asks whether it is sound, fits the other open PRs, and whether something else should come first. The product check in CI covers most PRs; use this for big or risky changes, when the product check holds and needs digging, or when someone asks to release, merge or check a PR by hand.
 ---
 
 # Release check: PR → main
@@ -16,10 +16,12 @@ merges, this check answers two questions:
    Does it fit with what is live and with the other open PRs? Is there
    something more important that should go first or instead?
 
-This is the `Release check: full` from `docs/release-process.md`. Small
-fixes that the E2E suite covers only need `Release check: e2e`. Plan on up
-to two hours for a big PR, most of it builds and test runs in the
-background. Don't skip part C because A and B passed: the worst problems
+Most PRs don't need this by hand: the product check in CI walks the
+affected flows on the preview and judges them with the team's context, and
+the iOS check covers iOS Safari (`docs/release-process.md`). Run this full
+check for big or risky changes, or when the product check holds and you
+need to dig. Plan on up to two hours, most of it builds and test runs in
+the background. Don't skip part C because A and B passed: the worst problems
 found so far passed every test.
 
 Business context (decisions, numbers, earlier findings) is in the private
@@ -39,8 +41,8 @@ gh pr list --base main --state open        # what else is about to land
 For stacked PRs, check the top of the stack: its branch holds the PRs
 below it. Each PR still gets its own line in its description.
 
-Read the Claude review's comment on the PR first: its notes and its "Only
-a device can confirm" list are where to start. Then read the PR's
+Read the product check's comment on the PR first: its failed flows, notes
+and "Not checked" list are where to start. Then read the PR's
 description (and those of the PRs below it in a stack) and note:
 
 - **Unchecked parts:** anything under "Not checked yet", "Needs a human" or
@@ -188,12 +190,12 @@ Step back from the diff. For the PR (and each PR below it in a stack):
 
 ## Verdict and write-up
 
-Put the verdict in the PR description, in words and without figures. The
-first line names the commit you checked; the release gate reads it and
-fails if a later commit touches a risky area again:
+Put the verdict in the PR description, in words and without figures. If
+you ran the iOS part, start with the line the release gate reads, naming
+the commit you checked:
 
 ```
-Release check: full @ <commit> — ship
+iOS check: @ <commit> — ship
 Checked: clean build merged with main, E2E (all three projects), iOS
 Simulator (scripted, and PDF/share by hand), the Japanese LINE fixture
 through results, PDF and AI. Not run: …

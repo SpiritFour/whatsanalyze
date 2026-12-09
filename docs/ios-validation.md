@@ -98,7 +98,10 @@ Limits:
 The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
 every PR. A merge into `main` goes live, so run the simulator checks before
 merging anything that touches printing, downloads, sharing, file import or
-the on-device AI.
+the on-device AI. Then add `iOS check: @ <commit> — ship` to the PR
+description, naming the commit you checked: the release gate asks for it on
+PRs touching the PDF, file import, sharing or the AI
+(docs/release-process.md).
 
 ## The iOS app
 

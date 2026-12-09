@@ -1,64 +1,121 @@
 #!/usr/bin/env node
 // The facts about a PR that a script can establish for certain, so neither
-// the release gate nor the Claude review has to guess them: which risky areas
-// it touches (and so whether it needs the full release check), which GA4
-// events or tracking helpers it removes, and whether it changes the backend.
+// the release gate nor the product check's agent has to guess them: which
+// product areas it touches, the user flows to walk for them, whether it needs
+// the iOS check, which GA4 events or tracking helpers it removes, and whether
+// it changes the backend.
 //
 //   node scripts/release-check/pr-facts.mjs [--base origin/main] [--head HEAD]
 //        [--json facts.json] [--md facts.md]
 //
 // Compares head with its merge base with base, like a PR diff. Exits 0; the
-// gate (gate.mjs) decides what fails.
+// gate (gate.mjs) and the product check decide what fails. The product check
+// runs main's copy of this file, so a PR can't change what it is checked for.
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-// Paths whose changes need `Release check: full`: they earn the money or
-// behave differently in iOS Safari. Keep in step with docs/release-process.md.
-export const FULL_AREAS = {
-  "money pages": [
-    /^pages\/index\.vue$/,
-    /^pages\/subscribe\.vue$/,
-    /^pages\/tools\/(ai-chat-analyzer|whatsapp-to-pdf)\.vue$/,
-    /^utils\/(pricing|subscription)\.ts$/,
-    /^composables\/useSubscribeLink\.ts$/,
-    /^components\/(SubscribeBtn|Cta)\.vue$/,
-    /Paywall[^/]*\.vue$/,
-    /^components\/library\/LibraryOffer\.vue$/,
-    /^functions\/src\/stripe\//,
-  ],
-  pdf: [
-    /^utils\/pdf\//,
-    /^components\/pdf\//,
-    /^components\/(DownloadPopup|PdfExample)\.vue$/,
-    /^components\/ChatVisualization\/PdfDownloadPopup\.vue$/,
-    /^assets\/pdf-fonts\//,
-  ],
-  "file import": [
-    /^utils\/messengers\/(?!landing)/,
-    /^utils\/(attachments|zipChatText|uploadStore|chatFingerprint)\.ts$/,
-    /^utils\/(transformChatData|systemMessages|messageAttachments)\.js$/,
-    /^components\/(FileHandler|ChatChooser)\.vue$/,
-    /^components\/tools\/ToolDropzone\.vue$/,
-  ],
-  sharing: [
-    /^components\/Share[^/]*\.vue$/,
-    /^utils\/social\//,
-    /^utils\/wrapped\/shareCard\.ts$/,
-    /^utils\/image\//,
-    /^pages\/s\.vue$/,
-  ],
-  ai: [
-    /^utils\/ai\//,
-    /^components\/ai\//,
-    /^utils\/transcribe\//,
-    /^functions\/src\/ai\//,
-  ],
-  backend: [/^functions\//, /^firestore\.rules$/, /^firebase\.json$/],
+// Product areas: they earn the money, or break in ways only a browser shows.
+// A PR touching one gets the product check (an agent walks `flows` on the PR
+// preview against production). `ios: true` areas behave differently in iOS
+// Safari and also need the local iOS check. Keep in step with
+// docs/release-process.md.
+export const PRODUCT_AREAS = {
+  "money pages": {
+    ios: false,
+    paths: [
+      /^pages\/index\.vue$/,
+      /^pages\/subscribe\.vue$/,
+      /^pages\/tools\/(ai-chat-analyzer|whatsapp-to-pdf)\.vue$/,
+      /^utils\/(pricing|subscription)\.ts$/,
+      /^composables\/useSubscribeLink\.ts$/,
+      /^components\/(SubscribeBtn|Cta)\.vue$/,
+      /Paywall[^/]*\.vue$/,
+      /^components\/library\/LibraryOffer\.vue$/,
+      /^functions\/src\/stripe\//,
+    ],
+    flows: [
+      "Home at phone size (393x852) and desktop: the first screen with the upload box, the sample button and the messengers row; then load the sample chat.",
+      "/subscribe: the plans, prices and texts; the checkout button reaches Stripe's checkout page. Stop there and never type payment details.",
+      "AI analyzer (/tools/ai-chat-analyzer/): sample chat, the free AI preview, then what the paywall offers and at what price.",
+      "PDF tool (/tools/whatsapp-to-pdf/): sample chat, then the PDF offers and their prices.",
+    ],
+  },
+  pdf: {
+    ios: true,
+    paths: [
+      /^utils\/pdf\//,
+      /^components\/pdf\//,
+      /^components\/(DownloadPopup|PdfExample)\.vue$/,
+      /^components\/ChatVisualization\/PdfDownloadPopup\.vue$/,
+      /^assets\/pdf-fonts\//,
+    ],
+    flows: [
+      "PDF tool with the sample chat, and with a fixture from tests/fixtures/importers in each language or script the PR touches: the free preview, then the download. Open the downloaded file with pdftotext: names and messages are there in their script, and no page is empty.",
+    ],
+  },
+  "file import": {
+    ios: true,
+    paths: [
+      /^utils\/messengers\/(?!landing)/,
+      /^utils\/(attachments|zipChatText|uploadStore|chatFingerprint)\.ts$/,
+      /^utils\/(transformChatData|systemMessages|messageAttachments)\.js$/,
+      /^components\/(FileHandler|ChatChooser)\.vue$/,
+      /^components\/tools\/ToolDropzone\.vue$/,
+    ],
+    flows: [
+      "Upload a fixture from tests/fixtures/importers through the page's file input, one for each messenger the PR touches (one per messenger if it touches shared import code): the results show the right names, message counts and charts, in production and on the preview.",
+    ],
+  },
+  sharing: {
+    ios: true,
+    paths: [
+      /^components\/Share[^/]*\.vue$/,
+      /^utils\/social\//,
+      /^utils\/wrapped\/shareCard\.ts$/,
+      /^utils\/image\//,
+      /^pages\/s\.vue$/,
+    ],
+    flows: [
+      "Results of the sample chat: create the share link and the share image. The link opens in a new tab and shows the shared result; the image is not blank.",
+    ],
+  },
+  ai: {
+    ios: true,
+    paths: [
+      /^utils\/ai\//,
+      /^components\/ai\//,
+      /^utils\/transcribe\//,
+      /^functions\/src\/ai\//,
+    ],
+    flows: [
+      "AI analyzer with the sample chat: the cloud reading starts and finishes, answers in the page's language, and the free preview's limits read right. If the PR touches languages, repeat on one of those language pages.",
+    ],
+  },
+  wrapped: {
+    ios: false,
+    paths: [/^pages\/wrapped\//, /^components\/wrapped\//, /^utils\/wrapped\//],
+    flows: [
+      "Wrapped with tests/fixtures/wrapped_group_ios.txt: the story plays to the end and the share card renders.",
+    ],
+  },
+  backend: {
+    ios: false,
+    paths: [/^functions\//, /^firestore\.rules$/, /^firebase\.json$/],
+    flows: [
+      "The preview uses the dev project's functions, which run main's code unless someone deployed this PR's functions there. Name the flows above that depend on the backend, and whether what you saw fits the PR's backend change.",
+    ],
+  },
 };
 
-// Not a reason for the full check, but worth a reviewer's eye.
+// Every product check walks these too.
+export const ALWAYS_FLOWS = [
+  "On every page you open: console errors.",
+  "Network: which hosts each flow talks to. Flag any request that carries chat text, names or a file to a host that production doesn't send them to, and any tracking before consent where the page asks for consent.",
+];
+
+// Not product areas, but worth an eye.
 export const REVIEW_AREAS = {
   tracking: [/^composables\/useAnalytics\.ts$/],
   "checks and release process": [
@@ -134,13 +191,25 @@ export function helperCalls(ref) {
   return counts;
 }
 
+// Tests change no product: a PR that only edits them needs no product check.
+const isTest = (f) => /(^tests\/|\.(spec|test)\.[cm]?[jt]sx?$)/.test(f);
+
 function areasOf(files, table) {
   const found = {};
-  for (const [area, patterns] of Object.entries(table)) {
+  for (const [area, entry] of Object.entries(table)) {
+    if (table === PRODUCT_AREAS) files = files.filter((f) => !isTest(f));
+    const patterns = Array.isArray(entry) ? entry : entry.paths;
     const hits = files.filter((f) => patterns.some((p) => p.test(f)));
     if (hits.length) found[area] = hits;
   }
   return found;
+}
+
+/** The product areas among these files that need the iOS check. */
+export function iosAreasOf(files) {
+  return Object.keys(areasOf(files, PRODUCT_AREAS)).filter(
+    (area) => PRODUCT_AREAS[area].ios,
+  );
 }
 
 export function prFacts({ base = "origin/main", head = "HEAD" } = {}) {
@@ -157,8 +226,9 @@ export function prFacts({ base = "origin/main", head = "HEAD" } = {}) {
   const unique = [...new Set(files)];
   const shortstat = git(["diff", "--shortstat", mergeBase, headSha]).trim();
 
-  const fullAreas = areasOf(unique, FULL_AREAS);
+  const productAreas = areasOf(unique, PRODUCT_AREAS);
   const reviewAreas = areasOf(unique, REVIEW_AREAS);
+  const iosAreas = iosAreasOf(unique);
 
   const beforeEvents = eventNames(mergeBase);
   const afterEvents = eventNames(headSha);
@@ -171,10 +241,18 @@ export function prFacts({ base = "origin/main", head = "HEAD" } = {}) {
     shortstat,
     files: unique,
     removedFiles,
-    needsFull: Object.keys(fullAreas).length > 0,
-    fullAreas,
+    needsProductCheck: Object.keys(productAreas).length > 0,
+    productAreas,
+    flows: Object.keys(productAreas).length
+      ? [
+          ...Object.keys(productAreas).flatMap((a) => PRODUCT_AREAS[a].flows),
+          ...ALWAYS_FLOWS,
+        ]
+      : [],
+    needsIosCheck: iosAreas.length > 0,
+    iosAreas,
     reviewAreas,
-    backendChanged: "backend" in fullAreas,
+    backendChanged: "backend" in productAreas,
     ga4: {
       removedEvents: [...beforeEvents]
         .filter((e) => !afterEvents.has(e))
@@ -194,18 +272,22 @@ const list = (items) =>
   items.length ? items.map((i) => `\`${i}\``).join(", ") : "none";
 
 export function factsMarkdown(f) {
+  const files = (items) =>
+    list(items.slice(0, 8)) +
+    (items.length > 8 ? ` and ${items.length - 8} more` : "");
   const lines = [
     `Facts for ${f.base.slice(0, 7)}...${f.head.slice(0, 7)} (${f.shortstat || "no changes"}), established by scripts/release-check/pr-facts.mjs:`,
     "",
-    `- **Release check needed:** ${f.needsFull ? "full" : "e2e is enough"}`,
+    `- **Product check:** ${f.needsProductCheck ? "needed" : "not needed (no product area touched)"}`,
   ];
-  for (const [area, files] of Object.entries(f.fullAreas)) {
-    lines.push(
-      `  - ${area}: ${list(files.slice(0, 8))}${files.length > 8 ? ` and ${files.length - 8} more` : ""}`,
-    );
+  for (const [area, hits] of Object.entries(f.productAreas)) {
+    lines.push(`  - ${area}: ${files(hits)}`);
   }
-  for (const [area, files] of Object.entries(f.reviewAreas)) {
-    lines.push(`- **Also touches ${area}:** ${list(files.slice(0, 8))}`);
+  lines.push(
+    `- **iOS check:** ${f.needsIosCheck ? `needed (${f.iosAreas.join(", ")})` : "not needed"}`,
+  );
+  for (const [area, hits] of Object.entries(f.reviewAreas)) {
+    lines.push(`- **Also touches ${area}:** ${files(hits)}`);
   }
   lines.push(
     `- **GA4 events removed:** ${list(f.ga4.removedEvents)}`,
@@ -214,6 +296,10 @@ export function factsMarkdown(f) {
     `- **Backend (functions, rules) changed:** ${f.backendChanged ? "yes" : "no"}`,
     `- **Files deleted:** ${list(f.removedFiles)}`,
   );
+  if (f.flows.length) {
+    lines.push("", "Flows to walk on the preview and in production:", "");
+    f.flows.forEach((flow, i) => lines.push(`${i + 1}. ${flow}`));
+  }
   return lines.join("\n") + "\n";
 }
 

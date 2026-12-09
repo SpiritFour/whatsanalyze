@@ -8,36 +8,90 @@ the merge.
 
 ## The steps
 
-1. **Branch from `main`** and open the PR against `main`.
+1. **Branch from `main`** and open the PR against `main`. Keep it a draft
+   while you or an agent are still pushing: the product check runs on
+   every push to a PR that isn't a draft.
 2. **CI runs on the PR:** lint and unit tests, the Playwright E2E suite
-   (desktop, Pixel 5, iPhone WebKit) and a Firebase preview. The preview
-   link appears in the PR. It builds against the dev project (Stripe test
-   mode) and expires after three days; push or re-run to renew it.
-3. **The Claude review** runs by itself on the PR and posts one comment:
-   `ship` or `hold`, with notes and what only a device can confirm. It also
-   sets the `claude-review` status. See "The three checks" below.
-4. **Run the release check** that fits the PR, and write in the PR
-   description which one ran. The release gate reads the line:
+   (desktop, Pixel 5, iPhone WebKit), the release gate and a Firebase
+   preview. The preview link appears in the PR. It builds against the dev
+   project (Stripe test mode) and expires after three days; push or re-run
+   to renew it.
+3. **The product check** starts by itself once the preview is up, if the PR
+   touches a product area. An agent walks the affected flows on the preview
+   and in production and posts one comment: `ship` or `hold`, flow by flow.
+   See "The three checks" below.
+4. **The iOS check**, if the PR touches the PDF, file import, sharing or the
+   AI: run it in the iOS Simulator (docs/ios-validation.md) and add this
+   line to the PR description, naming the commit you checked:
 
-   | The PR touches | Line in the PR | What runs |
-   | --- | --- | --- |
-   | `/`, `/subscribe`, the paywall, prices, the PDF, file import, sharing, the AI, `functions/`, or anything iOS Safari does differently | `Release check: full @ <commit> — ship` | `.claude/skills/release-check/SKILL.md` on that commit, including the iOS Simulator |
-   | a small fix that the E2E suite covers | `Release check: e2e` | CI only |
+   ```
+   iOS check: @ <commit> — ship
+   ```
 
-   The gate decides which row applies from the changed files
-   (`scripts/release-check/pr-facts.mjs`), not from the line. Write what
-   ran and what didn't. Figures stay out of the PR; they go to
-   `../whatsanalyze-internal`.
-5. **Backend changes:** before merging a PR that changes `functions/` or
-   `firestore.rules`, run "Deploy to Firebase Hosting on merge"
-   (`deployment-dev.yml`) by hand on the PR's branch. That deploys the PR's
-   functions to the dev project, so its preview uses them. Say so in the
-   team chat: the dev project has one set of functions, shared by every
-   preview. Re-run the workflow on `main` when you're done.
+   The release gate reads it. If a later commit touches those areas again,
+   check again.
+5. **Backend changes:** before the product check runs on a PR that changes
+   `functions/` or `firestore.rules`, run "Deploy to Firebase Hosting on
+   merge" (`deployment-dev.yml`) by hand on the PR's branch. That deploys
+   the PR's functions to the dev project, so its preview uses them. Say so
+   in the team chat: the dev project has one set of functions, shared by
+   every preview. Re-run the workflow on `main` when you're done.
 6. **New features:** post the preview link in the team chat and ask for
    feedback before merging. Fixes and small improvements don't need it.
-7. **Merge when it's finished.** Anyone can merge their own PR. A merge is
-   a release, so merge only what can go live now.
+7. **Merge when it's finished** and the checks are green. Anyone can merge
+   their own PR. A merge is a release, so merge only what can go live now.
+
+## The three checks
+
+| Check | Where | Decides | Varies between runs? |
+| --- | --- | --- | --- |
+| **Release gate** (`release-gate.yml`) | CI, this repo | No GA4 event disappears; a PR touching the PDF, import, sharing or the AI names the iOS check that ran on one of its commits | No: a script (`scripts/release-check/gate.mjs`) with its own tests. Its list of product areas can miss a file. |
+| **Product check** (`product-check` status) | CI, `whatsanalyze-internal` | Does the product still work and do what it promises, compared with production? Does the change fit the team's decisions and numbers? | Yes, it's an agent. See below. |
+| **iOS check** (the line in the PR) | A Mac with the iOS Simulator | Print, download, share and the file picker in iOS Safari, which no CI browser has | The gate checks only that it was stated, on which commit. |
+
+Tests and E2E cover the code. The product check covers what tests miss: a
+PDF without the chat's letters, a button that's gone, a promise the page
+doesn't keep, chat text going somewhere new.
+
+### The product check
+
+For a PR that touches a product area (money pages, PDF, file import,
+sharing, AI, Wrapped, backend), an agent with a headless browser:
+
+1. walks the flows that area needs (listed in
+   `scripts/release-check/pr-facts.mjs`) on the preview and on
+   whatsanalyze.com, at phone and desktop size, with the made-up chats in
+   `tests/fixtures/`;
+2. opens the outputs: the downloaded PDF, the AI reading, the share link;
+3. watches the console and where requests go;
+4. judges the change against the team's decisions, findings and strategy
+   in the private repo.
+
+It runs in the private repo because it reads figures that must not reach
+this repo's public logs. Here you see its comment and the `product-check`
+status; the partners can open the run for screenshots and the context
+review. PRs that touch no product area get the status at once. Its rules
+are in `whatsanalyze-internal/ops/product-check/`.
+
+How it deals with answers that vary from run to run:
+
+- **The plan is fixed.** The flows come from a script on `main`, not from
+  the agent or the PR.
+- **Hold only with evidence.** A hold needs one of six rules (a regression
+  against production, a broken flow, a broken promise, privacy, a team
+  decision, a money page without a case), the URL, the steps and a
+  screenshot. Doubt is a note.
+- **Holds must reproduce.** A second, independent pass re-walks each
+  blocking finding. Only what happens again blocks.
+- **One commit, one verdict.** Every push starts a new check; an old verdict
+  never counts for new code.
+- **People decide.** A partner can add the `release-override` label to
+  merge anyway; GitHub shows who added it.
+- **No figures in public.** Public text with an amount, a percentage or a
+  count of people or sales is withheld from the comment.
+- **Calibrate first.** For the first two weeks the `product-check` status
+  is visible but not required. The partners note in the private repo
+  whether its holds were right, then make it required.
 
 ## Work that isn't ready to go live
 
@@ -57,42 +111,12 @@ the merge.
   open the changed pages on https://whatsanalyze.com and try one key flow
   on a phone.
 
-## The three checks
-
-| Check | Decides | How | Can be wrong? |
-| --- | --- | --- | --- |
-| **Release gate** (`release-gate.yml`) | Is the right check stated, on a commit of this PR? Does a GA4 event disappear? | A script (`scripts/release-check/gate.mjs`) with its own tests | Same input, same answer; its list of risky paths can miss a file |
-| **Claude review** (`claude-review.yml`) | Removals not listed, tracking parameters, rule breaks, privacy, money pages without an expected effect, bugs, figures in public | Claude reads the diff and answers in a fixed format (`.claude/skills/release-check/ci-review.md`) | Yes, so see below |
-| **Full release check** (local) | Does it work on a phone, in iOS Safari, through the PDF and the AI with real-looking content? Is it the right thing to ship? | `.claude/skills/release-check/SKILL.md` on a Mac | It's run by an agent, and the gate checks only that it was stated |
-
-How the Claude review deals with answers that vary from run to run:
-
-- **Facts come from a script.** Risky areas, GA4 events and backend changes
-  are computed, not judged, and Claude gets them as given.
-- **Hold only by rule.** Claude may hold only for seven listed rules (H1 to
-  H7), each finding with a file, a line and quoted evidence. Anything
-  uncertain is a note.
-- **Second look.** Every hold goes to a second, independent pass. Only
-  findings it confirms block; the rest become notes.
-- **One commit, one verdict.** The verdict names the commit and is redone
-  on every push. An old verdict never counts for new code.
-- **People decide.** A partner can add the `release-override` label to
-  merge anyway; the label shows in the PR who decided.
-- **Calibrate first.** For the first two weeks the `claude-review` status
-  is visible but not required. Then look at its holds: were they right? Make
-  it required only if they were.
-
-The review uses Claude Opus 5.5 and needs the repository secret
-`ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN`; without one it skips.
-It runs on every push to a non-draft PR, so keep PRs as drafts while an
-agent is still pushing.
-
 ## What GitHub enforces on `main`
 
 - No force pushes and no direct pushes, also for admins: every change
   comes through a PR.
 - Required checks: `lint-and-prettify`, `e2e` and `release-gate`; after the
-  calibration also `claude-review`.
+  calibration also `product-check`.
 - No approvals are required. Ask for one when you want a second look.
 
 ## When something breaks in production

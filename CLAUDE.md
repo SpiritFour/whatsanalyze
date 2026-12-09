@@ -8,29 +8,24 @@
 - **A merge into `main` is a release:** the site is live about five minutes
   later. Merge only what can go live now. Work that isn't ready stays in its
   PR (open, draft or stacked) or behind a switch that is off by default.
-- **Three checks stand between a PR and production** (docs/release-process.md):
-  - **Release gate** (`release-gate.yml`, a script, certain): the PR
-    description names the release check that ran, a PR touching a risky area
-    (`scripts/release-check/pr-facts.mjs`) had the full one, and no GA4 event
-    disappears.
-  - **Claude review** (`claude-review.yml`, judgement): reads the diff
-    against the rules and posts a verdict comment and the `claude-review`
-    status. It holds only for the rules in
-    `.claude/skills/release-check/ci-review.md`, and only when a second look
-    confirms the finding.
-  - **Full release check** (local, on a Mac with the iOS Simulator) for PRs
-    touching `/`, `/subscribe`, the paywall, prices, the PDF, file import,
-    sharing, the AI, `functions/`, or what iOS Safari does differently:
-    `.claude/skills/release-check/SKILL.md`.
-- **The line in the PR description:** `Release check: e2e` for a small fix,
-  or `Release check: full @ <commit> — ship` after the full check, naming
-  the commit it ran on. The gate fails if a later commit touches a risky
-  area again.
-- A partner can merge despite a failing gate or a Claude hold with the
-  `release-override` label. Agents never add it.
+- **Before a PR goes live** (docs/release-process.md):
+  - **Release gate** (`release-gate.yml`, a script): no GA4 event
+    disappears, and a PR touching the PDF, file import, sharing or the AI
+    names the iOS check that ran on one of its commits.
+  - **Product check** (an agent, run from `../whatsanalyze-internal`): for
+    a PR touching a product area (`scripts/release-check/pr-facts.mjs`), an
+    agent walks the affected flows on the PR preview and in production and
+    judges them with the team's context. It posts one comment and the
+    `product-check` status. Its rules live in the internal repo, so a PR
+    here can't change what it checks.
+  - **iOS check** (local, in the iOS Simulator) for the PDF, file import,
+    sharing and the AI: run it (see "Validating on iOS" below), then add
+    `iOS check: @ <commit> — ship` to the PR description.
+- A partner can merge despite a failing gate or a product check hold with
+  the `release-override` label. Agents never add it.
 - **Backend changes** (`functions/`, `firestore.rules`): run
-  `deployment-dev.yml` by hand on the PR's branch, test on the PR preview,
-  then re-run it on `main`.
+  `deployment-dev.yml` by hand on the PR's branch before the product check
+  runs, so the preview uses the PR's functions; re-run it on `main` after.
 - Never force-push `main`. Agents don't merge into `main` unless a partner
   tells them to.
 
@@ -60,18 +55,10 @@ docs/ios-validation.md.
 - Never use a real person's chat as a fixture. The made-up ones are in
   `tests/fixtures/`.
 
-## The release check
+## The full release check
 
-`.claude/skills/release-check/SKILL.md` is the full check before a PR goes
-live. Claude Code offers it as the `release-check` skill; other agents read
-the file. It checks three things:
-
-- that the change works, on a clean build, in iOS Safari, and with made-up
-  content run through the PDF, the AI reading and the share images;
-- what the tests can't see, like GA4 events, search, page weight,
-  translations and privacy;
-- whether the change is sound, fits with the other open PRs, and whether
-  something else should ship first.
-
-The verdict goes into the PR in words; figures go to
-`../whatsanalyze-internal`. A partner merges.
+`.claude/skills/release-check/SKILL.md` is the deep check, run by an agent
+on a Mac: for big or risky changes, or when the product check holds and you
+need to dig. It includes the iOS check. Claude Code offers it as the
+`release-check` skill; other agents read the file. Findings with figures go
+to `../whatsanalyze-internal`; the PR describes effects in words.

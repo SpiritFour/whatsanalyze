@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // The release gate: the part of "may this PR go live?" that a script can
 // decide for certain. Runs in CI on every PR into main (release-gate.yml).
+// The product check (an agent on the PR preview) and the iOS check (local,
+// in the iOS Simulator) do the rest; see docs/release-process.md.
 //
 //   PR_BODY=… PR_LABELS='["…"]' node scripts/release-check/gate.mjs --base <sha> --head <sha>
 //
 // Fails when
-// - the description has no "Release check: full" or "Release check: e2e" line,
-// - the PR touches a risky area (pr-facts.mjs) but says e2e,
-// - a full check doesn't name the commit it ran on, that commit isn't in the
-//   PR, its verdict isn't "ship", or later commits touch a risky area again,
+// - the PR touches an area that behaves differently in iOS Safari (pdf, file
+//   import, sharing, AI) and the description has no
+//   `iOS check: @ <commit> — ship` line naming a commit of this PR, or later
+//   commits touch such an area again,
 // - a GA4 event disappears.
 // A partner can merge anyway with the `release-override` label; the gate then
 // passes and lists what it overrode.
@@ -16,18 +18,18 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { FULL_AREAS, prFacts } from "./pr-facts.mjs";
+import { iosAreasOf, prFacts } from "./pr-facts.mjs";
 
 export const OVERRIDE_LABEL = "release-override";
 
-const LINE = /^[#>*_ -]*release check[*_]*:[*_ ]*(full|e2e)\b(.*)$/im;
+const LINE = /^[#>*_ -]*ios check[*_]*:(.*)$/im;
 
-export function parseStatement(body) {
+/** The `iOS check: @ <commit> — ship` line, or null. */
+export function parseIosCheck(body) {
   const m = (body || "").match(LINE);
   if (!m) return null;
-  const rest = m[2];
+  const rest = m[1];
   return {
-    tier: m[1].toLowerCase(),
     sha: rest.match(/@\s*`?([0-9a-f]{7,40})\b/i)?.[1]?.toLowerCase() ?? null,
     verdict: rest.match(/\b(ship|hold)\b/i)?.[1]?.toLowerCase() ?? null,
   };
@@ -37,57 +39,44 @@ function git(args) {
   return execFileSync("git", args, { encoding: "utf8" }).trim();
 }
 
-function areasTouched(files) {
-  return Object.entries(FULL_AREAS)
-    .filter(([, patterns]) =>
-      files.some((f) => patterns.some((p) => p.test(f))),
-    )
-    .map(([area]) => area);
-}
-
 /** Pure decision, so it can be tested without git. */
-export function decide({ facts, statement, prCommits, changedSince }) {
+export function decide({ facts, iosCheck, prCommits, changedSince }) {
   const problems = [];
   const warnings = [];
-  const areas = Object.keys(facts.fullAreas);
+  const line = "`iOS check: @ <commit> — ship`";
 
-  if (!statement) {
-    problems.push(
-      "The description has no release check line. Add `Release check: e2e` for a small fix, or `Release check: full @ <commit> — ship` after the full check (docs/release-process.md).",
-    );
-  } else if (statement.tier === "e2e" && facts.needsFull) {
-    problems.push(
-      `This PR touches ${areas.join(", ")}, so it needs the full release check, not e2e. Run .claude/skills/release-check/SKILL.md and write \`Release check: full @ <commit> — ship\`.`,
-    );
-  } else if (statement.tier === "full") {
-    if (!statement.sha) {
+  if (facts.needsIosCheck) {
+    const areas = facts.iosAreas.join(", ");
+    if (!iosCheck) {
       problems.push(
-        "Name the commit the full check ran on: `Release check: full @ <commit> — ship`.",
+        `This PR touches ${areas}, which behave differently in iOS Safari. Run the iOS check (docs/ios-validation.md) and add ${line} to the description.`,
       );
+    } else if (!iosCheck.sha) {
+      problems.push(`Name the commit the iOS check ran on: ${line}.`);
     } else {
-      const checked = prCommits.find((c) => c.startsWith(statement.sha));
+      const checked = prCommits.find((c) => c.startsWith(iosCheck.sha));
       if (!checked) {
         problems.push(
-          `Commit ${statement.sha} isn't one of this PR's commits. Run the full check on the PR and name a commit from it.`,
+          `Commit ${iosCheck.sha} isn't one of this PR's commits. Run the iOS check on the PR and name a commit from it.`,
         );
       } else if (checked !== facts.head) {
         const later = changedSince(checked);
-        const risky = areasTouched(later);
-        if (risky.length) {
+        const again = iosAreasOf(later);
+        if (again.length) {
           problems.push(
-            `Commits after the checked one (${statement.sha}) change ${risky.join(", ")} again. Run the full check on the newest commit.`,
+            `Commits after the iOS-checked one (${iosCheck.sha}) change ${again.join(", ")} again. Run the iOS check on the newest commit.`,
           );
         } else if (later.length) {
           warnings.push(
-            `Commits after the checked one (${statement.sha}) change only ${later.length} file(s) outside the risky areas: ${later.slice(0, 5).join(", ")}.`,
+            `Commits after the iOS-checked one (${iosCheck.sha}) change ${later.length} file(s) outside the iOS areas: ${later.slice(0, 5).join(", ")}.`,
           );
         }
       }
-    }
-    if (statement.verdict !== "ship") {
-      problems.push(
-        `The full check's verdict is ${statement.verdict ? `"${statement.verdict}"` : "missing"}. Only "ship" may go live.`,
-      );
+      if (iosCheck.verdict !== "ship") {
+        problems.push(
+          `The iOS check's verdict is ${iosCheck.verdict ? `"${iosCheck.verdict}"` : "missing"}. Only "ship" may go live.`,
+        );
+      }
     }
   }
 
@@ -109,7 +98,7 @@ function main(argv) {
   for (let i = 0; i < argv.length; i += 2)
     opt[argv[i].replace(/^--/, "")] = argv[i + 1];
   const facts = prFacts({ base: opt.base, head: opt.head });
-  const statement = parseStatement(process.env.PR_BODY);
+  const iosCheck = parseIosCheck(process.env.PR_BODY);
   const labels = JSON.parse(process.env.PR_LABELS || "[]");
   const prCommits = git(["rev-list", `${facts.base}..${facts.head}`])
     .split("\n")
@@ -119,32 +108,40 @@ function main(argv) {
 
   const { problems, warnings } = decide({
     facts,
-    statement,
+    iosCheck,
     prCommits,
     changedSince,
   });
   const overridden = problems.length > 0 && labels.includes(OVERRIDE_LABEL);
 
   for (const w of warnings) console.log(`::warning::${w}`);
-  for (const p of problems)
+  for (const p of problems) {
     console.log(`${overridden ? "::warning::Overridden: " : "::error::"}${p}`);
+  }
 
+  const product = facts.needsProductCheck
+    ? `needed (${Object.keys(facts.productAreas).join(", ")}); it reports as the \`product-check\` status`
+    : "not needed";
+  const ios = facts.needsIosCheck
+    ? `needed (${facts.iosAreas.join(", ")})`
+    : "not needed";
+  const stated = iosCheck
+    ? `; stated${iosCheck.sha ? ` @ ${iosCheck.sha}` : ""}${iosCheck.verdict ? `, ${iosCheck.verdict}` : ""}`
+    : "";
   const summary = [
     "## Release gate",
     "",
-    statement
-      ? `Stated: \`Release check: ${statement.tier}\`${statement.sha ? ` @ ${statement.sha}` : ""}${statement.verdict ? `, ${statement.verdict}` : ""}`
-      : "Stated: nothing",
-    `Needed: ${facts.needsFull ? `full (${Object.keys(facts.fullAreas).join(", ")})` : "e2e"}`,
+    `Product check: ${product}`,
+    `iOS check: ${ios}${stated}`,
     "",
     ...problems.map((p) => `- ${overridden ? "Overridden: " : "❌ "}${p}`),
     ...warnings.map((w) => `- ⚠️ ${w}`),
     problems.length === 0 ? "- ✅ Passes." : "",
     overridden ? `\nPassed because of the \`${OVERRIDE_LABEL}\` label.` : "",
   ].join("\n");
-  if (process.env.GITHUB_STEP_SUMMARY)
+  if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
-  else console.log(summary);
+  } else console.log(summary);
 
   process.exit(problems.length && !overridden ? 1 : 0);
 }
