@@ -85,7 +85,7 @@
         style="--i: 5"
         :disabled="card.busy.value || pictureDrawing"
         data-testid="share-image"
-        @click="card.share"
+        @click="shareCard"
       >
         <!-- Somebody else's story is not "my Wrapped". -->
         {{
@@ -105,7 +105,7 @@
         class="story-btn story-btn--ghost story-btn--small story-in"
         style="--i: 5"
         data-testid="share-without-picture"
-        @click="card.share"
+        @click="shareCard"
       >
         {{ t("results.story.picture.withoutPicture") }}
       </button>
@@ -162,6 +162,29 @@
           🔒 {{ t("results.story.finale.copyLink") }}
         </button>
       </div>
+    </div>
+
+    <!-- The story's link goes with the image unless unticked. Whoever sees
+         the post can open the whole story, which the note says. -->
+    <div
+      v-if="card.ready.value && isOwn && prepared"
+      class="finale-link story-in"
+      style="--i: 8"
+    >
+      <label class="finale-toggle">
+        <input
+          v-model="withLink"
+          type="checkbox"
+          data-testid="share-with-link"
+        />
+        {{ t("results.story.finale.withLink") }}
+      </label>
+      <p v-if="withLink" class="finale-link__note">
+        {{ t("results.story.finale.withLinkNote") }}
+        <template v-if="onIOS">
+          {{ t("results.story.finale.linkCopiedHint") }}
+        </template>
+      </p>
     </div>
 
     <label
@@ -222,6 +245,7 @@ import type { PreparedShare } from "~/utils/wrapped/sharing/firestore";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
+import { isIOS } from "~/utils/wrapped/shareCard";
 import {
   wrappedPicturePartial,
   wrappedPictureProgress,
@@ -308,13 +332,19 @@ const resolveBaseUrl = () => {
  * our server, not in a Referer, not in the page URL analytics records. The
  * UTM tags stay in the query so the visit shows up as its own source.
  */
-const buildShareUrl = (medium: "social" | "whatsapp") => {
+const buildShareUrl = (medium: "social" | "whatsapp" | "card") => {
   if (!prepared.value) return "";
   const base = resolveBaseUrl().replace(/\/$/, "");
   const path = localePath("/wrapped/results");
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const fragment = serializeShareInfo(prepared.value.info);
-  return `${base}${normalizedPath}?utm_source=wrapped_share&utm_medium=${medium}#${fragment}`;
+  // With the share image, tagged like the card's own link was, so visits
+  // per share stay comparable with the picture and without.
+  const content =
+    medium === "card"
+      ? `&utm_content=${card.isPicture.value ? "picture" : "plain"}`
+      : "";
+  return `${base}${normalizedPath}?utm_source=wrapped_share&utm_medium=${medium}${content}#${fragment}`;
 };
 
 const linkText = () =>
@@ -369,6 +399,31 @@ const handleWhatsapp = () => {
   startUpload().catch((error) =>
     console.error("Could not upload the shared story", error),
   );
+};
+
+/**
+ * The story's link with the image, unless unticked (on by default). It
+ * uploads as the share sheet opens, as for the WhatsApp button, so the
+ * link works by the time anyone taps it.
+ */
+const withLink = ref(true);
+const onIOS = ref(false);
+onMounted(() => {
+  onIOS.value = isIOS();
+});
+const shareCard = () => {
+  shareErrorKey.value = null;
+  shareMessageKey.value = null;
+  const link =
+    isOwn.value && withLink.value && prepared.value
+      ? buildShareUrl("card")
+      : "";
+  if (link) {
+    startUpload().catch((error) =>
+      console.error("Could not upload the shared story", error),
+    );
+  }
+  void card.share(link ? { link, text: `${linkText()}\n${link}` } : undefined);
 };
 
 /**
@@ -552,6 +607,22 @@ const handleAnalyzeAnother = async () => {
 
 .finale-toggle input {
   accent-color: var(--s-accent);
+}
+
+.finale-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: 20rem;
+  text-align: center;
+}
+
+.finale-link__note {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--s-muted);
 }
 
 .finale-status {

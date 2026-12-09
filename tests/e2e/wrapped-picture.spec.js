@@ -10,6 +10,7 @@ const {
   expect,
   gaEvents,
   stubCallableFailure,
+  stubShareStore,
   stubStreamingCallable,
   test,
 } = require("./fixtures");
@@ -35,10 +36,15 @@ const illustration = (page) =>
     return canvas.toDataURL("image/jpeg", 0.9).split(",")[1];
   });
 
-/** The share sheet, answered by the test: what was shared. */
-const fakeShareSheet = (page) =>
-  page.addInitScript(() => {
+/**
+ * The share sheet, answered by the test: what was shared, and what the tap
+ * copied (the story's link, on an iPhone). The story's upload goes to a
+ * stand-in for Firestore; its documents are returned.
+ */
+const fakeShareSheet = async (page) => {
+  await page.addInitScript(() => {
     window.__shared = [];
+    window.__copied = [];
     navigator.canShare = () => true;
     navigator.share = async (data) => {
       window.__shared.push({
@@ -46,7 +52,19 @@ const fakeShareSheet = (page) =>
         files: (data.files ?? []).map((f) => f.name),
       });
     };
+    const copy = document.execCommand.bind(document);
+    document.execCommand = (command, ...rest) => {
+      if (command !== "copy") return copy(command, ...rest);
+      window.__copied.push(document.activeElement?.value ?? "");
+      return true;
+    };
   });
+  return stubShareStore(page.context());
+};
+
+/** The story's own link, as it goes with the share image. */
+const STORY_LINK =
+  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)#\S+/;
 
 const openOwnStory = async (page) => {
   await page.goto("/wrapped/");
@@ -59,7 +77,7 @@ test.describe("Wrapped's illustrated share picture", () => {
   test("asks once, draws it from the anonymized chat, and shares it with a tagged link", async ({
     page,
   }) => {
-    await fakeShareSheet(page);
+    const docs = await fakeShareSheet(page);
     await page.goto("/wrapped/");
     const image = await illustration(page);
     const calls = await stubStreamingCallable(page, "createShareImage", {
@@ -103,9 +121,12 @@ test.describe("Wrapped's illustrated share picture", () => {
       .toBe(1);
     const [shared] = await page.evaluate(() => window.__shared);
     expect(shared.files).toHaveLength(1);
-    expect(shared.text).toContain(
-      "/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=picture",
-    );
+    // The story's own link goes with it, tagged as the picture's, and the
+    // encrypted story is uploaded so the link opens
+    expect(shared.text).toContain("I wrapped our chat");
+    expect(shared.text).toMatch(STORY_LINK);
+    expect(shared.text).toContain("utm_content=picture#");
+    await expect.poll(() => docs.size).toBeGreaterThan(0);
 
     const events = await gaEvents(page);
     expect(
@@ -128,6 +149,9 @@ test.describe("Wrapped's illustrated share picture", () => {
       surface: "wrapped",
       consent_version: "wrapped-picture-2",
     });
+    expect(
+      events.find((e) => e.name === "wrapped_card_shared").params,
+    ).toMatchObject({ card: "summary", picture: true, link: true });
 
     // Asked once: the next story gets its picture without asking again. The
     // same chat again shows the picture kept with it on this device, rather
@@ -244,6 +268,80 @@ test.describe("Wrapped's illustrated share picture", () => {
         .filter((e) => e.name === "wrapped_picture")
         .map((e) => e.params.outcome),
     ).toContain("kept");
+  });
+
+  test("leaves the story's link out when unticked, and uploads nothing", async ({
+    page,
+  }) => {
+    const docs = await fakeShareSheet(page);
+    await openOwnStory(page);
+    await page
+      .getByTestId("picture-consent")
+      .getByRole("button", { name: "No thanks" })
+      .click();
+
+    const share = page.getByTestId("share-image");
+    await stepTo(page, share);
+    const withLink = page.getByTestId("share-with-link");
+    await expect(withLink).toBeChecked();
+    await expect(
+      page.getByText("Anyone who sees the post can open the story"),
+    ).toBeVisible();
+    await withLink.uncheck();
+    await expect(
+      page.getByText("Anyone who sees the post can open the story"),
+    ).toHaveCount(0);
+
+    await share.click();
+    await expect
+      .poll(() => page.evaluate(() => window.__shared.length))
+      .toBe(1);
+    const [shared] = await page.evaluate(() => window.__shared);
+    // The card's own line and the site, as before: no story link
+    expect(shared.text).not.toMatch(STORY_LINK);
+    expect(shared.text).toContain(
+      "/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=plain",
+    );
+    expect(docs.size).toBe(0);
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "wrapped_card_shared").params.link,
+    ).toBe(false);
+  });
+
+  test("on an iPhone, shares the picture alone and copies the story's link in the same tap @ios", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "webkit", "about iOS Safari");
+    const docs = await fakeShareSheet(page);
+    await openOwnStory(page);
+    await page
+      .getByTestId("picture-consent")
+      .getByRole("button", { name: "No thanks" })
+      .click();
+
+    const share = page.getByTestId("share-image");
+    await stepTo(page, share);
+    // Said before the tap
+    await expect(
+      page.getByText("On an iPhone the link is copied when you share"),
+    ).toBeVisible();
+    await share.click();
+    await expect
+      .poll(() => page.evaluate(() => window.__shared.length))
+      .toBe(1);
+    const [shared] = await page.evaluate(() => window.__shared);
+    // WhatsApp on an iPhone keeps only one of picture and text: the picture
+    expect(shared.files).toHaveLength(1);
+    expect(shared.text).toBeNull();
+    const copied = await page.evaluate(() => window.__copied);
+    expect(copied).toHaveLength(1);
+    expect(copied[0]).toMatch(STORY_LINK);
+    await expect(
+      page.getByText("Link copied: paste it under the picture."),
+    ).toBeVisible();
+    await expect.poll(() => docs.size).toBeGreaterThan(0);
   });
 
   test("on no, nothing is drawn or sent, and the plain card's link says so", async ({
