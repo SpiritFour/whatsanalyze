@@ -166,6 +166,29 @@ export function setContentGroup(path: string): void {
   });
 }
 
+const FIRST_LANDING_KEY = "wa-first-landing";
+
+/**
+ * Tags the visitor in GA4 with the page their first visit landed on, as the
+ * user property `first_landing`. GA4's own landing page is per session, so a
+ * visitor who reads the export guide, goes off to export the chat and comes
+ * back later, or comes back from Stripe, is filed under whatever that later
+ * session started on. Only a canonical path is kept, never a query.
+ * Call it before the `config` that sends the first page_view.
+ */
+export function setFirstLanding(path: string): void {
+  if (!ensureGtag()) return;
+  let first = cleanPath(path);
+  try {
+    const kept = window.localStorage.getItem(FIRST_LANDING_KEY);
+    if (kept) first = kept;
+    else window.localStorage.setItem(FIRST_LANDING_KEY, first);
+  } catch {
+    // Storage blocked: this session's landing page is the best there is.
+  }
+  window.gtag?.("set", "user_properties", { first_landing: first });
+}
+
 /**
  * Core event tracking function. `items` bypasses sanitizeParams, which would
  * stringify the array.
@@ -444,7 +467,8 @@ export const analyticsTools = {
 
   /**
    * An AI analysis ended in an error: a known code or the raw message.
-   * `phase` is where, as for aiAbandoned: download, read, write or cloud.
+   * `phase` is where, as for aiAbandoned: download, prepare, read, write or
+   * cloud.
    */
   aiFailed(mode: AiMode, reason: string, phase?: string) {
     trackEvent("ai_analysis_failed", {
@@ -464,13 +488,22 @@ export const analyticsTools = {
 
   /**
    * The visitor gave up: left the page mid-run, or turned down the mobile-data
-   * download. `phase` is where: data_warning, download, read, write or cloud.
+   * download. `phase` is where: data_warning, download, prepare (the model
+   * read back onto the GPU after its download; counted as download before
+   * December 2026), read, write or cloud. `phaseProgress` is how far into
+   * that phase, 0-100, where there is a measure.
    */
-  aiAbandoned(mode: AiMode, phase: string, durationMs = 0) {
+  aiAbandoned(
+    mode: AiMode,
+    phase: string,
+    durationMs = 0,
+    phaseProgress?: number,
+  ) {
     trackEvent("ai_analysis_abandoned", {
       ai_mode: mode,
       phase,
       duration_ms: Math.round(durationMs),
+      phase_progress: phaseProgress,
     });
   },
 
@@ -575,6 +608,7 @@ export const analyticsTools = {
       | "subscribe"
       | "ai"
       | "scroll_to_dropzone"
+      | "private_mode"
       | "hero_dropzone"
       | "sample"
       | "pdf_tool"
@@ -610,7 +644,7 @@ export const analyticsChat = {
 
   /**
    * `messenger`: the app the export came from (whatsapp, signal, telegram,
-   * facebook-messenger, instagram), from utils/messengers chatMessenger.
+   * facebook-messenger, instagram, line, kakaotalk), from utils/messengers chatMessenger.
    */
   parsedSuccess(
     messageCount: number,
@@ -651,6 +685,17 @@ export const analyticsChat = {
     });
   },
 
+  /** "+N" in the "works with" row, opening the apps it didn't show. */
+  messengersExpanded(hiddenCount: number) {
+    trackEvent("expand_messengers", {
+      hidden_count: hiddenCount,
+      source_page:
+        typeof window !== "undefined"
+          ? cleanPath(window.location.pathname)
+          : undefined,
+    });
+  },
+
   participantChanged() {
     trackEvent("select_participant", { action: "change_ego" });
   },
@@ -682,6 +727,24 @@ export const analyticsChat = {
     trackEvent("file_download", {
       file_type: fileType,
       chart_name: chartName,
+    });
+  },
+
+  /**
+   * The PDF dialog said the PDF can't print this chat's letters yet, and
+   * offered no PDF for it (utils/pdf/scriptGap.js). `where`: the analyzer,
+   * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
+   * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
+   */
+  pdfScriptUnsupported(
+    where: "analyzer" | "pdf_tool" | "court",
+    scripts: string[],
+    messenger?: string,
+  ) {
+    trackEvent("pdf_script_unsupported", {
+      where,
+      pdf_scripts: scripts.join(",") || "unknown",
+      messenger,
     });
   },
 
@@ -815,6 +878,20 @@ export const analyticsSite = {
   /** A CTA that scrolls the visitor to an upload box rather than navigating. */
   jumpToUpload(source: string) {
     trackEvent("jump_to_upload", { source });
+  },
+
+  /**
+   * The export help opened from the upload box: opened (from the link, or
+   * after a file that wasn't a chat), "Can't find the file?" expanded, or
+   * its Select Chat File tapped.
+   */
+  exportHelp(
+    action: "open" | "cant_find" | "pick",
+    messenger: string,
+    source: string,
+    trigger?: "link" | "error",
+  ) {
+    trackEvent("export_help", { action, messenger, source, trigger });
   },
 
   pwaInstall(outcome: "accepted" | "dismissed") {

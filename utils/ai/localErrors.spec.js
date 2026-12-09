@@ -1,5 +1,6 @@
 import {
   isContextOverflow,
+  isCorruptCache,
   isNetworkError,
   localErrorCause,
   localErrorKey,
@@ -78,6 +79,15 @@ describe("isNetworkError and isContextOverflow", () => {
       ),
     ).toBe(true);
     expect(isContextOverflow("Load failed")).toBe(false);
+  });
+
+  it("spots a model shard cut short in the cache", () => {
+    expect(
+      isCorruptCache(
+        "Tensor-cache record range [0, 4194304) exceeds shard size 1048576",
+      ),
+    ).toBe(true);
+    expect(isCorruptCache("Cannot fetch https://huggingface.co/x")).toBe(false);
   });
 });
 

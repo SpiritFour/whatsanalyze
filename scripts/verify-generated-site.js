@@ -35,6 +35,8 @@ const expectedFiles = [
   "telegram-chat-analyzer/index.html",
   "facebook-messenger-chat-analyzer/index.html",
   "instagram-chat-analyzer/index.html",
+  "line-chat-analyzer/index.html",
+  "kakaotalk-chat-analyzer/index.html",
   "impressum/index.html",
   "tools/whatsapp-to-pdf/index.html",
   "tools/voice-message-transcription/index.html",
@@ -82,38 +84,54 @@ const sitemapUrls = Array.from(
 const sitemapUrlSet = new Set(sitemapUrls);
 assert.equal(sitemapUrlSet.size, sitemapUrls.length, "Duplicate sitemap URLs");
 
-for (const app of SUPPORTED_MESSENGERS) {
-  const analyzerPath = app.analyzer === "/" ? "/" : `${app.analyzer}/`;
-  const alternatePaths = localeCodes.map((locale) =>
-    locale === defaultLocale ? analyzerPath : `/${locale}${analyzerPath}`,
+function localizedPaths(page) {
+  const pagePath = page === "/" ? page : page + "/";
+  return localeCodes.map((locale) =>
+    locale === defaultLocale ? pagePath : "/" + locale + pagePath,
   );
-  for (const urlPath of alternatePaths) {
-    const url = new URL(urlPath, siteBaseUrl).href;
-    assert(sitemapUrlSet.has(url), `Missing analyzer in sitemap: ${url}`);
-    const html = fs.readFileSync(
-      path.join(distDirectory, urlPath.slice(1), "index.html"),
-      "utf8",
+}
+
+function verifyLocalizedPage(urlPath, alternatePaths) {
+  const url = new URL(urlPath, siteBaseUrl).href;
+  assert(sitemapUrlSet.has(url), `Missing page in sitemap: ${url}`);
+  const html = fs.readFileSync(
+    path.join(distDirectory, urlPath.slice(1), "index.html"),
+    "utf8",
+  );
+  const links = html.match(/<link\b[^>]*>/g) ?? [];
+  const canonicals = links.filter((link) => link.includes('rel="canonical"'));
+  assert.equal(canonicals.length, 1, `Expected one canonical for ${urlPath}`);
+  assert.equal(
+    new URL(canonicals[0].match(/\bhref="([^"]+)"/)[1]).href,
+    url,
+    `Wrong canonical for ${urlPath}`,
+  );
+  for (const [index, locale] of localeCodes.entries()) {
+    const alternateUrl = new URL(alternatePaths[index], siteBaseUrl).href;
+    assert(
+      links.some(
+        (link) =>
+          link.includes('rel="alternate"') &&
+          // hreflang is case-insensitive: the page says zh-Hant.
+          link.toLowerCase().includes(`hreflang="${locale}"`) &&
+          new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
+      ),
+      `Missing ${locale} alternate for ${urlPath}`,
     );
-    const links = html.match(/<link\b[^>]*>/g) ?? [];
-    const canonicals = links.filter((link) => link.includes('rel="canonical"'));
-    assert.equal(canonicals.length, 1, `Expected one canonical for ${urlPath}`);
-    assert.equal(
-      new URL(canonicals[0].match(/\bhref="([^"]+)"/)[1]).href,
-      url,
-      `Wrong canonical for ${urlPath}`,
-    );
-    for (const [index, locale] of localeCodes.entries()) {
-      const alternateUrl = new URL(alternatePaths[index], siteBaseUrl).href;
-      assert(
-        links.some(
-          (link) =>
-            link.includes('rel="alternate"') &&
-            link.includes(`hreflang="${locale}"`) &&
-            new URL(link.match(/\bhref="([^"]+)"/)[1]).href === alternateUrl,
-        ),
-        `Missing ${locale} alternate for ${urlPath}`,
-      );
-    }
+  }
+  assert.match(
+    html,
+    /<meta\b[^>]*name="description"[^>]*content="[^"]+"/,
+    `Missing description on ${urlPath}`,
+  );
+  return html;
+}
+
+for (const app of SUPPORTED_MESSENGERS) {
+  const analyzerPaths = localizedPaths(app.analyzer);
+  const guidePaths = localizedPaths(app.guide);
+  for (const [index, urlPath] of analyzerPaths.entries()) {
+    const html = verifyLocalizedPage(urlPath, analyzerPaths);
     const selectedBadges =
       html.match(
         /<button\b[^>]*messenger-logos__badge[^>]*aria-pressed="true"[^>]*>.*?<\/button>/gs,
@@ -131,29 +149,88 @@ for (const app of SUPPORTED_MESSENGERS) {
       html.includes('id="uploadmytextfile"'),
       `Missing uploader on ${urlPath}`,
     );
-    assert.match(
-      html,
-      /<meta\b[^>]*name="description"[^>]*content="[^"]+"/,
-      `Missing description on ${urlPath}`,
-    );
-    if (app.id !== "whatsapp") {
+
+    if (app.guide === app.analyzer) {
       assert(
-        html.includes('id="detailed-guide"'),
-        `Missing export guide on ${urlPath}`,
+        html.includes('id="detailed-guide"') && html.includes("<article"),
+        "Missing embedded export guide on " + urlPath,
       );
-    } else {
-      for (const otherApp of SUPPORTED_MESSENGERS.filter(
-        ({ id }) => id !== app.id,
-      )) {
-        const prefix = urlPath === "/" ? "" : urlPath.slice(0, -1);
-        assert(
-          html.includes(`href="${prefix}${otherApp.analyzer}/"`),
-          `Missing link to ${otherApp.name} from ${urlPath}`,
-        );
-      }
+      continue;
+    }
+
+    const guidePath = guidePaths[index];
+    const guide = verifyLocalizedPage(guidePath, guidePaths);
+    assert(
+      html.includes('href="' + guidePath + '"'),
+      "Missing guide link on " + urlPath,
+    );
+    assert(
+      guide.includes('href="' + urlPath + '"'),
+      "Missing analyzer link on " + guidePath,
+    );
+    assert(
+      guide.includes('id="dropzone-slot"') && guide.includes("<article"),
+      "Missing guide instructions or upload on " + guidePath,
+    );
+    if (app.id !== "signal" && app.id !== "whatsapp") {
+      assert(
+        !html.includes("<article"),
+        "Export article still embedded on " + urlPath,
+      );
+      assert(
+        guide.includes('id="open"'),
+        "Missing file selection instructions on " + guidePath,
+      );
+      assert.notEqual(
+        titleOf(guide),
+        titleOf(html),
+        "Guide and analyzer must have distinct titles for " + urlPath,
+      );
     }
   }
 }
+
+function titleOf(html) {
+  return html.match(/<title>([^<]+)<\/title>/)?.[1];
+}
+
+const signalPaths = ["how-to-export-your-signal-chat", "signal-chat-analyzer"];
+for (const slug of signalPaths) {
+  const alternatePaths = localeCodes.map((locale) =>
+    locale === defaultLocale ? `/${slug}/` : `/${locale}/${slug}/`,
+  );
+  const titles = new Set();
+  for (const [index, urlPath] of alternatePaths.entries()) {
+    const html = fs.readFileSync(
+      path.join(distDirectory, urlPath.slice(1), "index.html"),
+      "utf8",
+    );
+    const title = titleOf(html);
+    const heading = html.match(/<h1(?:\s[^>]*)?>(.*?)<\/h1>/s)?.[1];
+    assert(
+      title && heading,
+      `Missing Signal page title or heading on ${urlPath}`,
+    );
+    assert(!titles.has(title), `Duplicate Signal title on ${urlPath}`);
+    titles.add(title);
+    assert(
+      sitemapUrlSet.has(new URL(urlPath, siteBaseUrl).href),
+      `Missing Signal page in sitemap: ${urlPath}`,
+    );
+    const localTool =
+      localeCodes[index] === defaultLocale
+        ? "/tools/"
+        : `/${localeCodes[index]}/tools/`;
+    assert(
+      html.includes(`href="${localTool}voice-message-transcription/"`),
+      `Wrong transcription guide link on ${urlPath}`,
+    );
+  }
+}
+
+console.log(
+  "Verified localized export guides and links for all supported messengers.",
+);
 
 const generatedAssets = fs.readdirSync(path.join(distDirectory, "_nuxt"));
 assert(
@@ -168,6 +245,26 @@ assert(
       (fileName.includes(".worker-") && fileName.endsWith(".js")),
   ),
   "Missing generated web worker",
+);
+
+// The model workers load only once someone asks for them: no page may
+// preload them for every visitor (WebLLM's alone is 2.2 MB gzipped).
+for (const locale of ["", ...localeCodes.filter((c) => c !== defaultLocale)]) {
+  const page = path.join(
+    distDirectory,
+    locale,
+    "tools/ai-chat-analyzer/index.html",
+  );
+  if (!fs.existsSync(page)) continue;
+  const html = fs.readFileSync(page, "utf8");
+  assert(
+    !/<link[^>]+modulepreload[^>]+(llm|voice)\.worker-/.test(html),
+    `${path.relative(distDirectory, page)} preloads a model worker`,
+  );
+}
+assert(
+  fs.existsSync(path.join(distDirectory, "tools/ai-chat-analyzer/index.html")),
+  "Missing tools/ai-chat-analyzer/index.html",
 );
 
 // What the service worker downloads up front: the installed app's start page,

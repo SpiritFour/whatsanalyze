@@ -26,6 +26,7 @@ import {
   mdiChartBoxOutline,
   mdiChartTimelineVariant,
   mdiChatProcessingOutline,
+  mdiCheck,
   mdiCheckCircleOutline,
   mdiCheckDecagram,
   mdiChevronDown,
@@ -47,6 +48,7 @@ import {
   mdiFileExport,
   mdiFilePdfBox,
   mdiFileUploadOutline,
+  mdiFolderMarkerOutline,
   mdiFormatLetterCase,
   mdiFormatLineSpacing,
   mdiFormatListNumbered,
@@ -55,6 +57,7 @@ import {
   mdiGithub,
   mdiHeartHalfFull,
   mdiHeartOutline,
+  mdiHelpCircleOutline,
   mdiHomeHeart,
   mdiIncognito,
   mdiInformationOutline,
@@ -99,6 +102,8 @@ import {
 } from "@mdi/js";
 
 export const mdiPaths = {
+  "mdi-folder-marker-outline": mdiFolderMarkerOutline,
+  "mdi-help-circle-outline": mdiHelpCircleOutline,
   "mdi-minus-circle-outline": mdiMinusCircleOutline,
   "mdi-creation-outline": mdiCreationOutline,
   "mdi-cloud-outline": mdiCloudOutline,
@@ -121,6 +126,7 @@ export const mdiPaths = {
   "mdi-chart-box-outline": mdiChartBoxOutline,
   "mdi-chart-timeline-variant": mdiChartTimelineVariant,
   "mdi-chat-processing-outline": mdiChatProcessingOutline,
+  "mdi-check": mdiCheck,
   "mdi-check-circle-outline": mdiCheckCircleOutline,
   "mdi-check-decagram": mdiCheckDecagram,
   "mdi-chevron-down": mdiChevronDown,

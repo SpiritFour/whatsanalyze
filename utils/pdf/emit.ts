@@ -388,6 +388,9 @@ export class PdfWriter {
     let run: TextItem | null = null;
 
     const sameStyle = (a: TextItem, b: TextItem) =>
+      // Text in several fonts, or right to left, keeps its measured place.
+      !a.runs &&
+      !b.runs &&
       a.fontFamily === b.fontFamily &&
       a.fontSize === b.fontSize &&
       a.bold === b.bold &&
@@ -524,6 +527,24 @@ export class PdfWriter {
     this.doc.setTextColor(r, g, b);
     this.doc.setFont(item.fontFamily, item.bold ? "bold" : "normal");
     this.doc.setFontSize(pt(item.fontSize));
+
+    // In several fonts (a Japanese word in a German line, a name in Hebrew):
+    // the runs one after the other, each as wide as jsPDF measures it in
+    // its font, which the layout measured from the same bytes. Already in
+    // visual order, so jsPDF's own reordering is told to leave them be.
+    if (item.runs) {
+      let x = mm(left + item.x);
+      for (const run of item.runs) {
+        this.doc.setFont(run.family, item.bold ? "bold" : "normal");
+        this.doc.text(run.text, x, mm(top + item.baseline), {
+          baseline: "alphabetic",
+          isInputVisual: true,
+          isOutputVisual: true,
+        });
+        x += this.doc.getTextWidth(run.text);
+      }
+      return;
+    }
 
     // A whole line measured at once (utils/pdf/measure.ts) is drawn as one
     // run. Where jsPDF's glyph widths differ from the browser's (kerning, a

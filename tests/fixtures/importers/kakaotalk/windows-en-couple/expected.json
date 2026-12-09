@@ -1,0 +1,46 @@
+{
+  "description": "KakaoTalk for Windows, English, 'Save chat' (CRLF): day lines between dashes, [Name] [time] messages with 12-hour times around midnight, a message over two lines and the English media words.",
+  "messenger": "kakaotalk",
+  "chats": [
+    {
+      "summary": {
+        "title": "Emma",
+        "isGroup": false,
+        "participants": ["Emma", "Leo"],
+        "messages": 7,
+        "systemMessages": 0,
+        "byAuthor": {
+          "Emma": 4,
+          "Leo": 3
+        },
+        "first": "2026-03-14 09:00:00",
+        "last": "2026-03-15 08:15:00",
+        "stuff": {
+          "photo": 1,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 0,
+          "deleted": 1,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Leo",
+          "message": "Morning ☀️\nCoffee later?"
+        },
+        {
+          "author": "Emma",
+          "message": "This message was deleted"
+        }
+      ]
+    }
+  ]
+}

@@ -116,6 +116,8 @@ watch(paper, (value) => {
 
 function onChatAnalyzed(payload) {
   chat.value = markRaw(new Chat(payload.messages));
+  // Which app it came from, for the PDF (utils/messengers chatMessenger).
+  chat.value.messenger = payload.messenger;
   attachments.value = payload.attachments || [];
   source.value = payload.source || null;
   nextTick(() => scrollToSettled("#payButton", { offset: 80 }));

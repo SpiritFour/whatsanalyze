@@ -8,12 +8,27 @@ export const siteBaseUrl = (
 
 export const defaultLocale = "en";
 
-export const localeCodes = ["en", "de", "es", "fr", "pt", "it"];
+export const localeCodes = [
+  "en",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "it",
+  "ja",
+  "ko",
+  "zh-hant",
+  "hi",
+  "he",
+];
 
 /** Every page, as a path relative to the locale root. "" is the home page. */
 export const localizedPages = [
   "",
   "about",
+  "how-to-export-your-telegram-chat",
+  "how-to-export-your-facebook-messenger-chat",
+  "how-to-export-your-instagram-chat",
   "how-to-export-your-signal-chat",
   "how-to-export-your-whatsapp-chat",
   "impressum",
@@ -22,6 +37,8 @@ export const localizedPages = [
   "telegram-chat-analyzer",
   "facebook-messenger-chat-analyzer",
   "instagram-chat-analyzer",
+  "line-chat-analyzer",
+  "kakaotalk-chat-analyzer",
   "subscribe",
   "switch-from-whatsapp-to-signal",
   "tools",

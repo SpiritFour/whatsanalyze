@@ -31,19 +31,29 @@ describe("createWorkerRunner", () => {
       "model-a",
       { messages: [] },
       {
-        onProgress: (p, elapsed) => progress.push([p, elapsed]),
+        onProgress: (p, elapsed, text) => progress.push([p, elapsed, text]),
         onRetry: (attempt) => retries.push(attempt),
+        onReady: () => progress.push("ready"),
       },
     );
     workers[0].onmessage({
-      data: { type: "progress", progress: 0.5, elapsed: 2 },
+      data: {
+        type: "progress",
+        progress: 0.5,
+        elapsed: 2,
+        text: "Fetching param cache[11/22]",
+      },
     });
     workers[0].onmessage({ data: { type: "retry", attempt: 1 } });
+    workers[0].onmessage({ data: { type: "ready" } });
     workers[0].onmessage({
       data: { type: "done", content: "ok", finish: "stop" },
     });
     await expect(first).resolves.toEqual({ content: "ok", finish: "stop" });
-    expect(progress).toEqual([[0.5, 2]]);
+    expect(progress).toEqual([
+      [0.5, 2, "Fetching param cache[11/22]"],
+      "ready",
+    ]);
     expect(retries).toEqual([1]);
 
     const second = runner.run("model-a", { messages: [] });
@@ -85,6 +95,27 @@ describe("createWorkerRunner", () => {
       content: "recovered",
       finish: "stop",
     });
+  });
+
+  it("says when the worker deleted a broken cached model", async () => {
+    const workers = [];
+    const runner = createWorkerRunner(() => {
+      const w = makeFakeWorker();
+      workers.push(w);
+      return w;
+    }, isContextOverflow);
+
+    const failed = runner.run("model-a", { messages: [] });
+    workers[0].onmessage({
+      data: {
+        type: "error",
+        message:
+          "Tensor-cache record range [0, 4194304) exceeds shard size 1048576",
+        cacheCleared: true,
+      },
+    });
+    await expect(failed).rejects.toMatchObject({ cacheCleared: true });
+    expect(workers[0].terminated).toBe(true);
   });
 
   it("keeps the worker alive after a context-window overflow", async () => {

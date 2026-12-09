@@ -19,7 +19,7 @@ In einer Gruppe bekommt jedes Mitglied seine eigenen Zahlen.
 
 Diese Werkzeuge kannst du mit einem Signal-Export verwenden.
 
-- **[KI-Auswertung](/de/tools/ai-chat-analyzer/)**: Stell eine Frage zum Chat, etwa wer sich mehr Mühe gibt oder worüber ihr immer wieder streitet. Auf deinem Gerät oder anonymisiert in der Cloud.
+- **[KI-Auswertung](/de/tools/ai-chat-analyzer/?messenger=signal)**: Stell eine Frage zum Chat, etwa wer sich mehr Mühe gibt oder worüber ihr immer wieder streitet. Auf deinem Gerät oder anonymisiert in der Cloud.
 - **[Chat als PDF](/de/tools/whatsapp-to-pdf/)**: das ganze Gespräch zum Drucken oder Aufheben, mit den Fotos, wenn dein Export sie enthält.
 - **[Beweis-PDF](/de/tools/court-evidence/)**: nummerierte Zeilen, genaue Zeitstempel und ein SHA-256-Fingerabdruck des Exports und jedes Anhangs.
 - **[Chat-Heatmap](/de/tools/chat-heatmap/)**, **[Nachrichtenzähler](/de/tools/message-counter/)**, **[Wortzähler](/de/tools/word-counter/)** und die anderen Tools.

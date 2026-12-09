@@ -63,6 +63,10 @@ L'application Mac fonctionne comme l'iPhone : cliquez sur le nom du contact ou d
 - C'est une copie, pas une sauvegarde : WhatsApp ne peut pas la réimporter. Pour transférer vos discussions sur un nouveau téléphone, utilisez la sauvegarde de WhatsApp.
 - Les messages à vue unique ne sont jamais exportés.
 
+## [Analyser la discussion avec l'IA]{#ai}
+
+Vous voulez savoir ce que la discussion dit de vous deux, pas seulement ce qu'elle contient ? L'[analyse de conversation WhatsApp par IA](/fr/tools/ai-chat-analyzer/) lit l'export et répond à des questions comme : qui fait le plus d'efforts, est-ce que je lui plais ? Votre navigateur anonymise la discussion avant qu'une IA ne la voie : les noms deviennent « Person A » et « Person B », et les numéros, e-mails et liens sont supprimés. L'aperçu est gratuit.
+
 ## [Exporter une discussion WhatsApp en PDF]{#pdf}
 
 WhatsApp ne sait pas exporter en PDF. [Ouvrez votre export ici](#dropzone-slot) et WhatsAnalyze en fait un PDF :

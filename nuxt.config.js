@@ -8,6 +8,7 @@ import {
   siteBaseUrl,
 } from "./config/routes.js";
 import { staleAssetReloadScript } from "./config/stale-asset-reload.js";
+import { i18nMessagesHash } from "./config/i18n-messages-hash.js";
 
 const local = process.env.NUXT_ENV_LOCAL !== undefined;
 const runWithFunctions = process.env.NUXT_ENV_WITH_FUNCTIONS !== undefined;
@@ -38,6 +39,13 @@ export default defineNuxtConfig({
     "build:manifest"(manifest) {
       for (const entry of Object.values(manifest)) {
         entry.prefetch = false;
+        // The model workers are only started once someone asks for them, but
+        // the manifest marks every worker for <link rel="modulepreload">: the
+        // AI page sent all its visitors WebLLM's worker (6.1 MB, 2.2 MB
+        // gzipped), and 36 pages the voice worker's.
+        if (/(^|\/)(llm|voice)\.worker-/.test(entry.file)) {
+          entry.preload = false;
+        }
       }
     },
     // The PDF exporter needs the whole Twemoji set as a single asset. Built
@@ -286,6 +294,13 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl,
+    // The messages' URL changes with any text (config/i18n-messages-hash.js),
+    // so a cached copy from before a deploy is never read by the new pages.
+    serverRoutePrefix: `/_i18n/${i18nMessagesHash(
+      resolve("."),
+      JSON.parse(fs.readFileSync(resolve("node_modules/vuetify/package.json")))
+        .version,
+    )}`,
     defaultLocale: "en",
     strategy: "prefix_except_default",
     // GitHub Pages serves each prerendered page/index.html at page/ and 301s
@@ -297,12 +312,18 @@ export default defineNuxtConfig({
     // form canonical everywhere instead of patching the symptom in one place.
     trailingSlash: true,
     locales: [
-      { code: "en", language: "en-US", name: "English" },
-      { code: "de", language: "de-DE", name: "Deutsch" },
-      { code: "es", language: "es-ES", name: "Español" },
-      { code: "fr", language: "fr-FR", name: "Français" },
-      { code: "pt", language: "pt-PT", name: "Português" },
-      { code: "it", language: "it-IT", name: "Italiano" },
+      { code: "en", language: "en-US", name: "English", file: "en.js" },
+      { code: "de", language: "de-DE", name: "Deutsch", file: "de.js" },
+      { code: "es", language: "es-ES", name: "Español", file: "es.js" },
+      { code: "fr", language: "fr-FR", name: "Français", file: "fr.js" },
+      { code: "pt", language: "pt-PT", name: "Português", file: "pt.js" },
+      { code: "it", language: "it-IT", name: "Italiano", file: "it.js" },
+      { code: "ja", language: "ja-JP", name: "日本語", file: "ja.js" },
+      { code: "ko", language: "ko-KR", name: "한국어", file: "ko.js" },
+      // Taiwan and Hong Kong read the same traditional characters.
+      { code: "zh-hant", language: "zh-Hant", name: "繁體中文", file: "zh-hant.js" },
+      { code: "hi", language: "hi-IN", name: "हिन्दी", file: "hi.js" },
+      { code: "he", language: "he-IL", name: "עברית", file: "he.js", dir: "rtl" },
     ],
     detectBrowserLanguage: {
       alwaysRedirect: false,

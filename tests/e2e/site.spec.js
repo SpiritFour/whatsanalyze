@@ -135,6 +135,62 @@ test.describe("the analyzer", () => {
     await expect(tryOwnChat).toHaveCount(0);
   });
 
+  test("orders the messengers by how much they are used there", async ({
+    browser,
+  }) => {
+    const order = async (path, locale) => {
+      const context = await browser.newContext({ locale });
+      const page = await context.newPage();
+      await page.goto(path);
+      const names = page.locator(".messenger-logos__name");
+      await expect(names.first()).toHaveText("WhatsApp");
+      return { context, second: names.nth(1) };
+    };
+
+    const japan = await order("/ja/", "ja-JP");
+    await expect(japan.second).toHaveText("LINE");
+    await japan.context.close();
+
+    // Hong Kong reads Traditional Chinese, like Taiwan, but isn't on LINE.
+    const hongKong = await order("/zh-hant/", "zh-HK");
+    await expect(hongKong.second).toHaveText("Instagram");
+    await hongKong.context.close();
+  });
+
+  test("shows the three biggest apps and the rest behind +N", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const apps = page.getByRole("group", { name: "Works with" });
+    await expect(apps.locator(".messenger-logos__name")).toHaveText([
+      "WhatsApp",
+      "Instagram",
+      "Telegram",
+    ]);
+    const more = apps.getByRole("button", { name: "Show 4 more apps" });
+    await expect(more).toHaveText("+4");
+    await more.click();
+    await expect(more).toHaveCount(0);
+    await expect(apps.locator(".messenger-logos__name")).toHaveText([
+      "WhatsApp",
+      "Instagram",
+      "Telegram",
+      "Messenger",
+      "LINE",
+      "Signal",
+      "KakaoTalk",
+    ]);
+
+    // A messenger page always shows its own app, even one ranked lower.
+    await page.goto("/signal-chat-analyzer/");
+    await expect(
+      apps.getByRole("button", { name: "Signal", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      apps.getByRole("button", { name: "Show 3 more apps" }),
+    ).toBeVisible();
+  });
+
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
     hasTouch,
     page,
@@ -159,6 +215,10 @@ test.describe("the analyzer", () => {
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
 
+    const more = apps.getByRole("button", { name: "Show 4 more apps" });
+    if (hasTouch) await more.tap();
+    else await more.click();
+
     for (const [app, id, instructions, color] of [
       ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
       ["Telegram", "telegram", /Machine-readable JSON/, "rgb(83, 182, 230)"],
@@ -174,6 +234,8 @@ test.describe("the analyzer", () => {
         /Select your Instagram profile/,
         "rgb(247, 119, 165)",
       ],
+      ["LINE", "line", /Export chat history/, "rgb(6, 199, 85)"],
+      ["KakaoTalk", "kakaotalk", /Export Messages/, "rgb(254, 229, 0)"],
     ]) {
       const button = apps.getByRole("button", { name: app, exact: true });
       if (hasTouch) await button.tap();
@@ -225,10 +287,9 @@ test.describe("the analyzer", () => {
     await expect(
       guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
-    await page
-      .getByRole("group", { name: "Works with" })
-      .getByRole("button", { name: "Signal", exact: true })
-      .click();
+    const apps = page.getByRole("group", { name: "Works with" });
+    await apps.getByRole("button", { name: "Show 4 more apps" }).click();
+    await apps.getByRole("button", { name: "Signal", exact: true }).click();
     await expect(
       guide.getByRole("link", { name: /Detailed Signal export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-signal-chat\/?$/);
@@ -1242,8 +1303,9 @@ test.describe("tools and footer", () => {
 
     await page.waitForURL(/.*#results/);
     await expect(page.locator("#results")).toBeVisible();
+    // By role: the PDF's off-screen copy of the card is hidden from it.
     await expect(
-      page.getByText("Chat Timeline", { exact: true }),
+      page.getByRole("heading", { name: "Chat Timeline", exact: true }),
     ).toBeVisible();
     // The upload hero stays on the page, so another chat can be dropped in
     // without leaving the results.

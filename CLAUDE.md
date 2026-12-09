@@ -29,3 +29,19 @@ docs/ios-validation.md.
 - Port 4173 belongs to Playwright, and the simulator site uses 4380.
 - Never use a real person's chat as a fixture. The made-up ones are in
   `tests/fixtures/`.
+
+## Releasing dev to main
+
+Before a "release: …" PR merges `dev` into `main`, run the release check in
+`.claude/skills/release-check/SKILL.md`. Claude Code offers it as the
+`release-check` skill; other agents read the file. It checks three things:
+
+- that every change since the last release works, on a clean build, in iOS
+  Safari, and with made-up content run through the PDF, the AI reading and
+  the share images;
+- what the tests can't see, like GA4 events, search, page weight,
+  translations and privacy;
+- whether the changes are sound and fit together, and whether something
+  else should ship first.
+
+The verdict goes to `../whatsanalyze-internal`. A human merges the release.

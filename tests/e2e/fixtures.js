@@ -249,9 +249,22 @@ const activeSubscription = (overrides = {}) => ({
   ...overrides,
 });
 
-/** Wait until a parsed chat is actually painted on screen. */
+/**
+ * Wait until a parsed chat is actually painted on screen.
+ *
+ * Found by its heading, the way a visitor or a screen reader finds it. The
+ * PDF draws the same cards off screen, "Chat Timeline" included, hidden from
+ * assistive tech (components/pdf/AnalyticsCapture.vue). Once drawn ahead of
+ * time, when the download section came near the screen, they stay, also after
+ * another chat is uploaded, and a text match finds both copies. Two analyses
+ * on screen would still be two headings here.
+ */
 const expectAnalysis = async (page) => {
-  await expect(page.getByText("Chat Timeline", { exact: true })).toBeVisible();
+  const results = page.locator("#results");
+  // The PDF renders another timeline off screen while it warms its charts.
+  await expect(
+    results.getByRole("heading", { name: "Chat Timeline", exact: true }),
+  ).toBeVisible();
   // `toBeVisible` passes on a fully transparent element, so it says nothing
   // about whether the analysis was painted. A reveal animation that never
   // fires leaves the whole thing at opacity 0 and every assertion above
@@ -260,7 +273,7 @@ const expectAnalysis = async (page) => {
   // Matched on the section rather than on `.landing-reveal`: a section that is
   // not waiting to animate carries no reveal class at all, and a selector that
   // only exists while the bug is possible cannot guard against it.
-  await expect(page.locator("#results .landing-section__inner")).toHaveCSS(
+  await expect(results.locator(".landing-section__inner")).toHaveCSS(
     "opacity",
     "1",
   );

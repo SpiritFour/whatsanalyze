@@ -1,0 +1,52 @@
+{
+  "description": "LINE for Android, English (US), 'Export chat history' of a group: month-first day lines, 12-hour times around midnight, authorless notices (invite, join, unsend) and every bracketed media word.",
+  "messenger": "line",
+  "chats": [
+    {
+      "summary": {
+        "title": "Trail crew",
+        "isGroup": true,
+        "participants": ["Lea", "Mia", "Noah", "Sam"],
+        "messages": 11,
+        "systemMessages": 2,
+        "byAuthor": {
+          "Mia": 4,
+          "Noah": 4,
+          "Sam": 1,
+          "Lea": 2
+        },
+        "first": "2026-03-14 09:00:00",
+        "last": "2026-03-15 06:32:00",
+        "stuff": {
+          "photo": 1,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 0,
+          "document": 1,
+          "contact": 1,
+          "other": 0,
+          "links": 0,
+          "deleted": 1,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Sam",
+          "message": "Count me in\nbringing snacks"
+        },
+        {
+          "author": "Noah",
+          "message": "This message was deleted"
+        },
+        {
+          "author": "Lea",
+          "message": "<video omitted>"
+        }
+      ]
+    }
+  ]
+}

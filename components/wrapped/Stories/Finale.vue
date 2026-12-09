@@ -156,6 +156,7 @@
 <script lang="ts" setup>
 import { computed, h, onMounted, ref, shallowRef } from "vue";
 import { mdiWhatsapp } from "@mdi/js";
+import { wrappedLandingLocation } from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { serializeShareInfo } from "~/utils/wrapped/sharing/param";
@@ -170,6 +171,7 @@ const { result, year, isGroup, hideNames, t } = useWrappedStory();
 const card = useWrappedCard("summary");
 const context = useStoryContext();
 const localePath = useLocalePath();
+const route = useRoute();
 
 const runtimeConfig = useRuntimeConfig();
 
@@ -359,7 +361,7 @@ const retryUpload = async () => {
 const handleAnalyzeAnother = async () => {
   statsStore.$reset();
   // Back to the Wrapped upload, not the analyzer's home page.
-  await navigateTo(localePath("/wrapped"));
+  await navigateTo(localePath(wrappedLandingLocation(route.query.messenger)));
 };
 </script>
 

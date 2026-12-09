@@ -257,6 +257,7 @@ test.describe("buying the full PDF once", () => {
     // A single payment buys the PDF of one chat. The next upload is a new chat,
     // and has to be paid for.
     await analyzeChat(page, otherChatFile());
+    await expect(page.locator("#chat")).toContainText("message 0 🎉");
     await expectPaywall(page);
     await expect(
       page.getByText("Your full chat PDF is paid for"),
@@ -644,6 +645,32 @@ test.describe("the subscribe page sells the AI", () => {
       source: "subscribe_page",
       source_page: "/tools/ai-chat-analyzer/",
     });
+  });
+
+  test("counts the way back from Stripe as a finished checkout, not a view", async ({
+    page,
+  }) => {
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      subscription: "sub_back",
+      customer_details: { email: "buyer@example.com" },
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+
+    await page.goto("/subscribe?session_id=cs_test_sub");
+    await expect
+      .poll(async () => (await gaEvents(page)).map((e) => e.name))
+      .toContain("checkout_completed");
+
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "checkout_completed").params,
+    ).toMatchObject({
+      checkout_type: "subscription",
+      source: "subscribe_page",
+    });
+    expect(events.map((e) => e.name)).not.toContain("view_item");
   });
 
   test("says nothing about a reading to anyone else", async ({ page }) => {

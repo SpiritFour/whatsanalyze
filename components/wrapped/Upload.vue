@@ -38,12 +38,12 @@
           {{ $t("upload.noServerUpload") }}
         </p>
         <p class="text-xs text-gray-400">
-          {{ messenger.formats }}
+          <bdi dir="ltr">{{ messenger.formats }}</bdi>
         </p>
       </div>
       <input
         id="dropzone-file"
-        accept=".txt,.zip,.jsonl,.json,.html"
+        accept=".txt,.zip,.jsonl,.json,.html,.csv"
         class="hidden"
         type="file"
         @change="handleFile"
@@ -95,7 +95,10 @@
 
 <script lang="ts" setup>
 import { ref, watch } from "vue";
-import type { getSupportedMessenger } from "~/utils/messengers/supported";
+import {
+  messengerQuery,
+  type getSupportedMessenger,
+} from "~/utils/messengers/supported";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { storeToRefs } from "pinia";
 import { sendFile, sendMessages } from "~/assets/workers";
@@ -111,6 +114,8 @@ import {
   META_JSON_REQUIRED,
   parseChatFile,
   parseSharedFiles,
+  useSharedChat,
+  type Messenger,
   type ParsedChat,
 } from "~/composables/useChatTool";
 import { mightBeMetaArchive } from "~/utils/messengers";
@@ -118,13 +123,17 @@ import { chatMessenger } from "~/utils/messengers/supported";
 import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type SavedChat } from "~/composables/useLibrary";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
+import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 const localePath = useLocalePath();
-defineProps<{ messenger: ReturnType<typeof getSupportedMessenger> }>();
+const props = defineProps<{
+  messenger: ReturnType<typeof getSupportedMessenger>;
+}>();
 const { t } = useI18n();
 const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;
 const library = useLibrary();
+const sharedChat = useSharedChat();
 
 const statsStore = useStatsStore();
 const subscriptionStore = useSubscriptionStore();
@@ -188,14 +197,16 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       (parsed ? await sendMessages(parsed.messages) : await sendFile(file)) ??
       undefined;
 
-    if (result.value) {
-      const count = result.value.getWordUsage.totalMessagesCount ?? 0;
+    const count = result.value?.getWordUsage.totalMessagesCount ?? 0;
+    if (count > 0) {
       analyticsChat.parsedSuccess(
         count,
         undefined,
         undefined,
         chatMessenger(parsed),
       );
+    } else {
+      analyticsChat.parsedError("no_messages");
     }
 
     // Recorded with the gate off too, so switching it back on counts today.
@@ -203,14 +214,18 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       uploadAccessStore.markFreeUploadUsed();
     }
 
-    navigateTo({
-      path: localePath("/wrapped/results"),
-    });
-    if (result.value) void keepUpload(parsed ?? file);
+    if (result.value) {
+      sharedChat.value = parsed
+        ? { ...parsed, sourceName: parsed.sourceName ?? file.name }
+        : null;
+      void keepUpload(parsed ?? file);
+    }
+    openResults(parsed ? parsed.messenger : "whatsapp");
   } catch (err) {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
+    analyticsChat.parsedError(uploadErrorCode(err));
     openFailed.value = t(
       (err as Error)?.message === META_JSON_REQUIRED
         ? "metaJsonRequired"
@@ -221,6 +236,15 @@ async function openFiles(files: File[], method: "picker" | "drop") {
   } finally {
     isLoading.value = false;
   }
+}
+
+function openResults(messenger?: Messenger) {
+  void navigateTo(
+    localePath({
+      path: "/wrapped/results",
+      query: messengerQuery(messenger ?? props.messenger.id),
+    }),
+  );
 }
 
 /**
@@ -243,7 +267,7 @@ async function openSample() {
     result.value = (await sendFile(file)) ?? undefined;
     if (!result.value) throw new Error("sample_empty");
     isSample.value = true;
-    navigateTo({ path: localePath("/wrapped/results") });
+    openResults();
   } catch (err) {
     console.error("Failed to open the sample story:", err);
     sampleFailed.value = true;
@@ -313,7 +337,8 @@ async function openSaved(id: string) {
     if (isFreeUpload) uploadAccessStore.markFreeUploadUsed();
     await library.markWrapped(id, year);
     void library.setLastTool(id, "/wrapped/");
-    navigateTo({ path: localePath("/wrapped/results") });
+    sharedChat.value = library.toShared(opened);
+    openResults(opened.messenger);
   } catch (err) {
     console.error("Failed to open the saved chat:", err);
     openFailed.value = t("upload.openFailed");
