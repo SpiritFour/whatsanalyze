@@ -40,6 +40,13 @@ export default defineNuxtConfig({
   dir: {
     public: "static",
   },
+
+  alias: {
+    // HarfBuzz's Emscripten factory, which the package's exports leave out:
+    // its entry module awaits at the top level, which costs every page its
+    // chunk merging (utils/pdf/shaper.ts).
+    "#harfbuzz": resolve("./node_modules/harfbuzzjs/dist/harfbuzz.js"),
+  },
   ignore:[".delta"],
 
   hooks: {
@@ -517,11 +524,6 @@ export default defineNuxtConfig({
       watch: {
         ignored: ["**/.delta/**", "**/dist/**"],
       },
-    },
-    // harfbuzzjs finds its wasm next to its own module (import.meta.url),
-    // which Vite's dev-time bundling of dependencies would move away from it.
-    optimizeDeps: {
-      exclude: ["harfbuzzjs"],
     },
     css: {
       preprocessorOptions: {

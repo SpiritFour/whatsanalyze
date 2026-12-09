@@ -60,15 +60,24 @@ function loadSlice(file: string): Promise<string> {
   return slice;
 }
 
-let shaperModule: Promise<typeof import("~/utils/pdf/shaper")> | null = null;
+type ShaperModule = typeof import("~/utils/pdf/shaper");
+type Shaping = {
+  module: ShaperModule;
+  hb: Awaited<ReturnType<ShaperModule["loadHarfBuzz"]>>;
+};
+
+let shaping: Promise<Shaping> | null = null;
 
 /** HarfBuzz, for the first chat in Thai or Hindi: nobody else downloads it. */
-function loadShaperModule() {
-  if (!shaperModule) {
-    shaperModule = import("~/utils/pdf/shaper");
-    shaperModule.catch(() => (shaperModule = null));
+function loadShaping(): Promise<Shaping> {
+  if (!shaping) {
+    shaping = import("~/utils/pdf/shaper").then(async (module) => ({
+      module,
+      hb: await module.loadHarfBuzz(),
+    }));
+    shaping.catch(() => (shaping = null));
   }
-  return shaperModule;
+  return shaping;
 }
 
 function bytesOf(base64: string): Uint8Array {
@@ -82,14 +91,14 @@ const openShapers = new Map<string, Shaper>();
 
 /** One shaper per font file, kept for the next export with its words. */
 function shaperFor(
-  module: typeof import("~/utils/pdf/shaper"),
+  { module, hb }: Shaping,
   file: string,
   base64: string,
   puaBase: number,
 ): Shaper {
   let shaper = openShapers.get(file);
   if (!shaper) {
-    shaper = module.openShaper(bytesOf(base64), puaBase);
+    shaper = module.openShaper(hb, bytesOf(base64), puaBase);
     openShapers.set(file, shaper);
   }
   return shaper;
@@ -225,9 +234,7 @@ export async function loadScriptFonts(
   const list = [...chosen.values()].sort(
     (a, b) => order.indexOf(b.id) - order.indexOf(a.id) || b.n - a.n,
   );
-  const shaping = list.some(({ id }) => fonts[id].shaped)
-    ? loadShaperModule()
-    : null;
+  const shaper = list.some(({ id }) => fonts[id].shaped) ? loadShaping() : null;
   return await Promise.all(
     list.map(async ({ id, n }) => {
       const [normal, bold] = await Promise.all([
@@ -243,12 +250,12 @@ export async function loadScriptFonts(
         unicodeRange: unicodeRange(coverage),
         coverage,
       };
-      if (fonts[id].shaped && shaping) {
-        const module = await shaping;
+      if (fonts[id].shaped && shaper) {
+        const ready = await shaper;
         font.shaped = true;
         shapers.set(font, {
-          normal: shaperFor(module, `${id}-${n}-400`, normal, puaBase),
-          bold: shaperFor(module, `${id}-${n}-700`, bold, puaBase),
+          normal: shaperFor(ready, `${id}-${n}-400`, normal, puaBase),
+          bold: shaperFor(ready, `${id}-${n}-700`, bold, puaBase),
         });
       }
       return font;
