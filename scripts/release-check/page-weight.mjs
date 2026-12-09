@@ -30,6 +30,12 @@ const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
 
 for (const origin of sites) {
   const base = origin.replace(/\/$/, "");
+  const response = await fetch(base + path, { method: "HEAD" });
+  if (response.status === 404) {
+    // A page the release adds isn't in production yet.
+    console.log(`${base}${path}  not there (404)`);
+    continue;
+  }
   const page = await gzipped(base + path);
   const assets = (pattern) => [
     ...new Set([...page.text.matchAll(pattern)].map((match) => match[1])),
