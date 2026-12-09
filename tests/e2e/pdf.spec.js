@@ -52,9 +52,11 @@ const contentStreams = (pdf) => {
  * The PDF's text as a reader copying it would get it: each font's glyph ids
  * mapped back to characters through its ToUnicode table. jsPDF writes
  * Unicode text as glyph ids (Identity-H), so the content streams alone say
- * nothing about which letters are there.
+ * nothing about which letters are there. Shaped text (Thai, Hindi) is drawn
+ * as glyphs in a span that names its letters (ActualText), which a reader
+ * copies instead; `{ actualText: false }` reads the glyphs themselves.
  */
-const pdfText = (pdf) => {
+const pdfText = (pdf, { actualText = true } = {}) => {
   const raw = pdf.toString("latin1");
   const objects = new Map();
   for (const match of raw.matchAll(/(\d+) 0 obj([\s\S]*?)endobj/g)) {
@@ -93,11 +95,20 @@ const pdfText = (pdf) => {
   for (const body of objects.values()) {
     if (body.includes("/ToUnicode") || !body.includes("stream")) continue;
     let map = null;
-    for (const [, font, hex] of streamOf(body).matchAll(
-      /\/(F\d+) [\d.]+ Tf|<([0-9a-f]+)> Tj/gi,
+    // Inside an ActualText span: its letters stand for the glyphs drawn.
+    let span = false;
+    for (const [, font, hex, actual, end] of streamOf(body).matchAll(
+      /\/(F\d+) [\d.]+ Tf|<([0-9a-f]+)> Tj|\/ActualText <FEFF([0-9a-f]*)>>> BDC|(EMC)/gi,
     )) {
       if (font) map = maps.get(font) || null;
-      else if (hex && map) {
+      else if (actual !== undefined && actualText) {
+        span = true;
+        for (let i = 0; i < actual.length; i += 4) {
+          text += String.fromCharCode(parseInt(actual.slice(i, i + 4), 16));
+        }
+        text += " ";
+      } else if (end) span = false;
+      else if (hex && map && !span) {
         for (let i = 0; i < hex.length; i += 4) {
           text += map.get(hex.slice(i, i + 4).toLowerCase()) ?? "";
         }
@@ -389,17 +400,17 @@ test.describe("the analyzer's PDF", () => {
  * it is not sold for such a chat (utils/pdf/scriptGap.js).
  */
 test.describe("a chat in a language the PDF can't print yet", () => {
-  // Thai needs shaping, which the PDF can't do yet (see
-  // scripts/build-pdf-script-fonts.mjs). A made-up chat.
-  const thaiChat = {
-    name: "thai_chat.txt",
+  // The PDF has no Arabic font yet (see scripts/build-pdf-script-fonts.mjs).
+  // A made-up chat.
+  const arabicChat = {
+    name: "arabic_chat.txt",
     mimeType: "text/plain",
     buffer: Buffer.from(
       [
         "1/2/21, 09:00 - Messages and calls are end-to-end encrypted.",
-        "1/2/21, 09:01 - Nok: สวัสดีครับ วันนี้ว่างไหม",
-        "1/2/21, 09:02 - Ploy: ว่างค่ะ ไปกินข้าวที่นี่กัน",
-        "1/2/21, 09:03 - Nok: ได้เลย เจอกันตอนเที่ยงนะ",
+        "1/2/21, 09:01 - Omar: مرحبا، هل أنت متفرغ اليوم؟",
+        "1/2/21, 09:02 - Lina: نعم، لنذهب لتناول الغداء",
+        "1/2/21, 09:03 - Omar: حسنا، أراك عند الظهر",
       ].join("\n"),
       "utf-8",
     ),
@@ -426,14 +437,14 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     page,
   }) => {
     await page.goto("/");
-    await analyzeChat(page, thaiChat);
+    await analyzeChat(page, arabicChat);
 
     const notice = page.locator("[data-pdf-script-guard]");
     await notice.scrollIntoViewIfNeeded();
     await expect(notice).toContainText(
       "The PDF can't print this chat's language yet",
     );
-    await expect(notice).toContainText("Thai");
+    await expect(notice).toContainText("Arabic");
     await expectNothingForSale(page);
 
     // The results as an image don't go through the PDF's font: still there
@@ -446,7 +457,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     expect(await scriptEvents(page)).toEqual([
       expect.objectContaining({
         where: "analyzer",
-        pdf_scripts: "th",
+        pdf_scripts: "Arab",
         messenger: "whatsapp",
       }),
     ]);
@@ -458,7 +469,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await page.goto("/tools/whatsapp-to-pdf");
     await page
       .locator("#dropzone-slot input[type=file]")
-      .setInputFiles(thaiChat);
+      .setInputFiles(arabicChat);
     await expect(page.locator("#chat-pdf-tool")).toBeVisible();
 
     await expect(page.locator("[data-pdf-script-note]")).toContainText(
@@ -472,7 +483,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await expect(page.locator("[data-pro-download-note]")).toHaveCount(0);
 
     expect(await scriptEvents(page)).toEqual([
-      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "th" }),
+      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "Arab" }),
     ]);
   });
 
@@ -514,11 +525,12 @@ test.describe("a chat in a language the PDF can't print yet", () => {
 });
 
 /**
- * Japanese, Korean, Chinese and Hebrew get fonts of their own
+ * Japanese, Korean, Chinese, Hebrew, Thai and Hindi get fonts of their own
  * (utils/pdf/scriptFonts.ts): their letters are in the PDF as text, under
- * fonts the reader's copy maps back to the same characters.
+ * fonts the reader's copy maps back to the same characters. Thai and Hindi
+ * are shaped first, by HarfBuzz, which only their chats download.
  */
-test.describe("a chat in Japanese or Korean", () => {
+test.describe("a chat in another script", () => {
   const FIXTURES = path.resolve(__dirname, "../fixtures/importers");
   const japaneseLine = path.join(
     FIXTURES,
@@ -528,6 +540,16 @@ test.describe("a chat in Japanese or Korean", () => {
     FIXTURES,
     "kakaotalk/ios-ko-group/export/KakaoTalkChats.txt",
   );
+  const thaiWhatsApp = path.join(
+    FIXTURES,
+    "whatsapp/android-th-couple-without-media/export/WhatsApp Chat with น้ำฝน.txt",
+  );
+  const hindiWhatsApp = path.join(
+    FIXTURES,
+    "whatsapp/ios-hi-group-without-media/export/_chat.txt",
+  );
+  /** HarfBuzz's wasm, which only the text shaper loads (utils/pdf/shaper.ts). */
+  const isShaper = (url) => /\/_nuxt\/harfbuzz\.[\w-]+\.wasm$/.test(url);
 
   /** The tool's free preview of a chat: its file name and text. */
   const previewOf = async (page, file) => {
@@ -538,21 +560,29 @@ test.describe("a chat in Japanese or Korean", () => {
     await expect(page.locator("[data-pdf-script-note]")).toHaveCount(0);
     await expect(page.locator("[data-pdf-script-guard]")).toHaveCount(0);
     const fonts = [];
+    const shaper = [];
     page.on("request", (request) => {
       if (request.url().includes("/pdf-fonts/")) fonts.push(request.url());
+      if (isShaper(request.url())) shaper.push(request.url());
     });
     const downloadPromise = page.waitForEvent("download");
     await page.locator("[data-pdf-sample]").click();
     const download = await downloadPromise;
     const pdf = await fs.readFile(await download.path());
-    return { name: download.suggestedFilename(), text: pdfText(pdf), fonts };
+    return {
+      name: download.suggestedFilename(),
+      text: pdfText(pdf),
+      glyphs: pdfText(pdf, { actualText: false }),
+      fonts,
+      shaper,
+    };
   };
 
   test("writes the Japanese text of a LINE chat into the PDF", async ({
     page,
   }) => {
     test.setTimeout(180_000);
-    const { name, text, fonts } = await previewOf(page, japaneseLine);
+    const { name, text, fonts, shaper } = await previewOf(page, japaneseLine);
 
     expect(name).toMatch(/^LINE Chat - /);
     for (const words of ["おはよう", "今日は何時に出る", "駅で待ってるね"]) {
@@ -569,6 +599,69 @@ test.describe("a chat in Japanese or Korean", () => {
     expect(
       fonts.every((url) => /\/(manifest\.json|ja-\d+-[47]00\.ttf)$/.test(url)),
     ).toBe(true);
+    // Japanese needs no shaping.
+    expect(shaper).toEqual([]);
+  });
+
+  test("shapes the Thai text of a WhatsApp chat into the PDF", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { name, text, glyphs, fonts, shaper } = await previewOf(
+      page,
+      thaiWhatsApp,
+    );
+
+    expect(name).toMatch(/^WhatsApp Chat - /);
+    // Tone marks on vowel marks (ที่, นั่ง), no spaces between words.
+    for (const words of [
+      "สวัสดีค่ะ",
+      "พรุ่งนี้ว่างไหม",
+      "นั่งอยู่ริมหน้าต่าง",
+      "ขอโทษที่ช้านะ",
+    ]) {
+      expect(text).toContain(words);
+    }
+    expect(text).toContain("น้ำฝน");
+    // A copy of the glyphs alone never shows private use characters.
+    expect(glyphs).not.toMatch(/[\ue000-\uf8ff]/);
+    // The Thai font, whole, and HarfBuzz.
+    expect(
+      fonts.every((url) => /\/(manifest\.json|th-0-[47]00\.ttf)$/.test(url)),
+    ).toBe(true);
+    expect(shaper).toHaveLength(1);
+  });
+
+  test("shapes the Hindi text of a WhatsApp chat into the PDF @mobile", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { text, glyphs, fonts, shaper } = await previewOf(
+      page,
+      hindiWhatsApp,
+    );
+
+    for (const words of [
+      "नमस्ते",
+      "क्रिकेट",
+      "स्टेडियम",
+      "मिठाई",
+      "ज\u093cरूर।",
+      "हूँ",
+    ]) {
+      expect(text).toContain(words);
+    }
+    for (const name of ["प्रिया", "राहुल", "अनन्या"]) {
+      expect(text).toContain(name);
+    }
+    // Drawn as shaped glyphs, not letter by letter: प्र is one glyph, and
+    // the vowel sign of प्रि is a glyph of its own, drawn before it.
+    expect(glyphs).not.toContain("प्रिया");
+    expect(glyphs).not.toMatch(/[\ue000-\uf8ff]/);
+    expect(
+      fonts.every((url) => /\/(manifest\.json|deva-0-[47]00\.ttf)$/.test(url)),
+    ).toBe(true);
+    expect(shaper).toHaveLength(1);
   });
 
   test("writes the Korean text of a KakaoTalk chat into the PDF", async ({
@@ -590,6 +683,7 @@ test.describe("a chat in Japanese or Korean", () => {
     const fonts = [];
     page.on("request", (request) => {
       if (request.url().includes("/pdf-fonts/")) fonts.push(request.url());
+      if (isShaper(request.url())) fonts.push(request.url());
     });
     await page.goto("/tools/whatsapp-to-pdf?free=1");
     await page

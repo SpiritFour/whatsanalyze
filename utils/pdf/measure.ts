@@ -54,7 +54,21 @@ export interface TextItem {
 export interface TextRun {
   family: string;
   text: string;
+  /**
+   * Thai and Devanagari: the glyphs HarfBuzz shaped the text into, which the
+   * writer draws in place of `text` (utils/pdf/shaper.ts).
+   */
+  glyphs?: GlyphPiece[];
+  /** The shaped run's advance, em. */
+  advance?: number;
 }
+
+/**
+ * Shaped glyphs drawn together: [x, y, glyphs], em from the run's start on
+ * the baseline (y up). Each glyph is named by the private use character its
+ * font maps it to; a piece's glyphs sit at their own advances.
+ */
+export type GlyphPiece = [number, number, string];
 
 export interface ImageItem {
   kind: "image";

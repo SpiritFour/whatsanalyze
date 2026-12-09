@@ -90,10 +90,15 @@ describe("with the script fonts", () => {
     expect(printable(["שלום, מה שלומך?"], ["נועה"])).toBeNull();
   });
 
-  it("still can't print Thai, Hindi or Arabic", () => {
-    expect(printable(["สวัสดีครับ"]).scripts).toEqual(["th"]);
-    expect(printable(["नमस्ते"]).scripts).toEqual(["Deva"]);
+  it("prints Thai and Hindi, shaped", () => {
+    expect(printable(["สวัสดีครับ พรุ่งนี้ว่างไหม"], ["น้ำฝน"])).toBeNull();
+    expect(printable(["नमस्ते, क्या हाल है? ठीक हूँ।"], ["प्रिया"])).toBeNull();
+  });
+
+  it("still can't print Arabic, Bengali or Tamil", () => {
     expect(printable(["مرحبا"]).scripts).toEqual(["Arab"]);
+    expect(printable(["নমস্কার"]).scripts).toEqual(["Beng"]);
+    expect(printable(["வணக்கம்"]).scripts).toEqual(["Taml"]);
   });
 });
 

@@ -38,6 +38,11 @@ export interface PdfFont {
    * out, the font is taken to have all of them.
    */
   coverage?: Array<[number, number]>;
+  /**
+   * Thai or Devanagari: text in it is drawn as the glyphs HarfBuzz picks,
+   * each named by a private use character (utils/pdf/shaper.ts).
+   */
+  shaped?: boolean;
 }
 
 export const DEFAULT_FONT: PdfFont = {

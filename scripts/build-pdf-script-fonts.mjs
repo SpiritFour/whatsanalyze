@@ -1,7 +1,7 @@
 /**
  * Builds the PDF's fonts for the scripts its default font has no letters
- * for: Japanese, Korean, Chinese and Hebrew, from Google's Noto Sans (SIL
- * Open Font License), as published on npm by Expo.
+ * for: Japanese, Korean, Chinese, Hebrew, Thai and Devanagari (Hindi), from
+ * Google's Noto Sans (SIL Open Font License), as published on npm by Expo.
  *
  * Writes:
  * - static/pdf-fonts/v1/<id>-<n>-<weight>.ttf: the fonts, the CJK ones cut
@@ -13,11 +13,12 @@
  * - utils/pdf/scriptFontCoverage.ts: every character the slices have, for
  *   the check whether the PDF can print a chat (utils/pdf/scriptGap.js).
  *
- * Not yet: Thai and Devanagari (Hindi). jsPDF draws a font's glyphs one per
- * character, and these scripts need shaping (vowel signs that move, stacked
- * marks, conjuncts), so the PDF still says it can't print them. A font marked
- * `shaped` is written whole with its layout tables, every glyph also mapped at
- * U+E000 + its id, for a shaper to draw glyph by glyph.
+ * Thai and Devanagari need shaping: vowel signs that move before their
+ * consonant, marks stacked over each other, conjuncts. jsPDF draws one glyph
+ * per character and can't, so the page shapes those runs with HarfBuzz
+ * (utils/pdf/shaper.ts) and the writer draws the glyphs it picked. A font
+ * marked `shaped` is written whole with its layout tables, every glyph also
+ * mapped at U+E000 + its id, so the writer can name any glyph as a character.
  *
  * Run after changing a version below (needs network for npm), then format
  * the coverage file:
@@ -154,6 +155,24 @@ const FONTS = [
     file: (w) =>
       `${w === 400 ? "400Regular" : "700Bold"}/NotoSansHebrew_${w === 400 ? "400Regular" : "700Bold"}.ttf`,
     whole: true,
+  },
+  {
+    id: "th",
+    name: "Noto Sans Thai",
+    package: "@expo-google-fonts/noto-sans-thai@0.4.2",
+    file: (w) =>
+      `${w === 400 ? "400Regular" : "700Bold"}/NotoSansThai_${w === 400 ? "400Regular" : "700Bold"}.ttf`,
+    whole: true,
+    shaped: true,
+  },
+  {
+    id: "deva",
+    name: "Noto Sans Devanagari",
+    package: "@expo-google-fonts/noto-sans-devanagari@0.4.2",
+    file: (w) =>
+      `${w === 400 ? "400Regular" : "700Bold"}/NotoSansDevanagari_${w === 400 ? "400Regular" : "700Bold"}.ttf`,
+    whole: true,
+    shaped: true,
   },
 ];
 
