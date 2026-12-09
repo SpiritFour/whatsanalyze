@@ -10,6 +10,18 @@ import {
 import { staleAssetReloadScript } from "./config/stale-asset-reload.js";
 import { i18nMessagesHash } from "./config/i18n-messages-hash.js";
 
+/** Whether a built script is the PDF's text shaper: it loads HarfBuzz's wasm. */
+const loadsHarfBuzz = (url) => {
+  if (!url.endsWith(".js")) return false;
+  try {
+    return /harfbuzz\.[\w-]+\.wasm/.test(
+      fs.readFileSync(resolve("./dist", url), "utf8"),
+    );
+  } catch {
+    return false;
+  }
+};
+
 const local = process.env.NUXT_ENV_LOCAL !== undefined;
 const runWithFunctions = process.env.NUXT_ENV_WITH_FUNCTIONS !== undefined;
 const baseUrl = siteBaseUrl;
@@ -397,14 +409,13 @@ export default defineNuxtConfig({
       // Runtimes of features a visitor opts into, too big to download for
       // everyone: the on-device AI model's (WebLLM, 6 MB), the voice
       // transcription's (transformers.js and ONNX Runtime's 26 MB wasm), the
-      // PDF writer's (1.3 MB), the PDF's text shaper for Thai and Hindi
-      // (HarfBuzz, named in vite.environments below) and the SQLite that
-      // @nuxt/content only needs when a page's data did not come with it.
+      // PDF writer's (1.3 MB) and the SQLite that @nuxt/content only needs
+      // when a page's data did not come with it. (And the PDF's text shaper:
+      // manifestTransforms below.)
       globIgnores: [
         "**/llm.worker-*.js",
         "**/voice.worker-*.js",
         "**/writer.worker-*.js",
-        "**/harfbuzz-*.js",
         "**/sqlite3*",
       ],
       // Every URL on the site ends in a slash (see i18n.trailingSlash), and
@@ -413,6 +424,14 @@ export default defineNuxtConfig({
       // under their real names: the module's default transform renames them
       // to the slash-less "page", which no request ever matches.
       manifestTransforms: [
+        // The PDF's text shaper for Thai and Hindi (utils/pdf/shaper.ts,
+        // HarfBuzz): only those chats need it. Its chunk is named by its hash
+        // like every other, so it is found by the wasm it loads, which no
+        // other chunk names. (The wasm itself is not a precached type.)
+        (entries) => ({
+          manifest: entries.filter(({ url }) => !loadsHarfBuzz(url)),
+          warnings: [],
+        }),
         (entries) => ({
           manifest: entries.filter(
             ({ url }) =>
@@ -503,26 +522,6 @@ export default defineNuxtConfig({
     // which Vite's dev-time bundling of dependencies would move away from it.
     optimizeDeps: {
       exclude: ["harfbuzzjs"],
-    },
-    environments: {
-      client: {
-        build: {
-          rolldownOptions: {
-            output: {
-              // Nuxt names every chunk by its hash alone. The PDF's text
-              // shaper (utils/pdf/shaper.ts, HarfBuzz) gets a name too, so
-              // the service worker can leave it out (workbox.globIgnores):
-              // only a chat in Thai or Hindi needs it.
-              chunkFileNames: (chunk) =>
-                chunk.moduleIds.some((id) =>
-                  id.includes("/node_modules/harfbuzzjs/"),
-                )
-                  ? "_nuxt/harfbuzz-[hash].js"
-                  : "_nuxt/[hash].js",
-            },
-          },
-        },
-      },
     },
     css: {
       preprocessorOptions: {

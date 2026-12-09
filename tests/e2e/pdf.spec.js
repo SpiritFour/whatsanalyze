@@ -548,8 +548,8 @@ test.describe("a chat in another script", () => {
     FIXTURES,
     "whatsapp/ios-hi-group-without-media/export/_chat.txt",
   );
-  /** HarfBuzz's script and wasm (utils/pdf/shaper.ts). */
-  const isShaper = (url) => /\/_nuxt\/harfbuzz[-.]/.test(url);
+  /** HarfBuzz's wasm, which only the text shaper loads (utils/pdf/shaper.ts). */
+  const isShaper = (url) => /\/_nuxt\/harfbuzz\.[\w-]+\.wasm$/.test(url);
 
   /** The tool's free preview of a chat: its file name and text. */
   const previewOf = async (page, file) => {
@@ -629,7 +629,7 @@ test.describe("a chat in another script", () => {
     expect(
       fonts.every((url) => /\/(manifest\.json|th-0-[47]00\.ttf)$/.test(url)),
     ).toBe(true);
-    expect(shaper.some((url) => url.endsWith(".wasm"))).toBe(true);
+    expect(shaper).toHaveLength(1);
   });
 
   test("shapes the Hindi text of a WhatsApp chat into the PDF @mobile", async ({
@@ -661,7 +661,7 @@ test.describe("a chat in another script", () => {
     expect(
       fonts.every((url) => /\/(manifest\.json|deva-0-[47]00\.ttf)$/.test(url)),
     ).toBe(true);
-    expect(shaper.some((url) => url.endsWith(".wasm"))).toBe(true);
+    expect(shaper).toHaveLength(1);
   });
 
   test("writes the Korean text of a KakaoTalk chat into the PDF", async ({
