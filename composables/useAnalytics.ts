@@ -322,10 +322,11 @@ export function countBucket(n: number, edges: number[]): string {
 }
 
 /**
- * Where an AI analysis ran; "preview" is the free, shortened cloud run, and
- * "sample" the sample chat's reading, made in advance (utils/ai/sample.ts).
+ * Where an AI analysis ran; "preview" is the free, shortened cloud run,
+ * "sample" the sample chat's cloud reading, made in advance, and
+ * "sample_local" private mode's, made in advance too (utils/ai/sample.ts).
  */
-type AiMode = "local" | "cloud" | "preview" | "sample";
+type AiMode = "local" | "cloud" | "preview" | "sample" | "sample_local";
 
 /**
  * Standalone Tools (/tools/* and ToolDropzone)
@@ -512,7 +513,7 @@ export const analyticsTools = {
    * reader's background: only whether there was one.
    */
   aiCoachMessage(
-    mode: "local" | "cloud" | "sample",
+    mode: "local" | "cloud" | "sample" | "sample_local",
     kind: "ask" | "reply",
     background: boolean,
   ) {
@@ -620,6 +621,9 @@ export const analyticsTools = {
       | "private_mode"
       | "hero_dropzone"
       | "sample"
+      // The sample's reading in the other mode, from the one on screen
+      | "compare_local"
+      | "compare_cloud"
       | "pdf_tool"
       | "wrapped"
       | "other",

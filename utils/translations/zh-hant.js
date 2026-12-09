@@ -1694,6 +1694,12 @@ export default {
       "只要點幾下，就能從 WhatsApp 匯出你的聊天，然後選擇檔案。你的第一份解讀是免費預覽，約 20 秒即可完成，而且聊天會先在你的裝置上匿名化，AI 才會看到。",
     sampleYoursButton: "選擇我的聊天檔案",
     sampleYoursGuide: "還沒有匯出檔？教你怎麼做",
+    sampleNoteLocal:
+      "範例聊天：私密模式的解讀已用其模型事先產生，因此試用時無需下載。",
+    privateSample: "範例已就緒，無需下載",
+    sampleReportLocal:
+      "這是私密模式的模型（{model}）對範例聊天寫下的內容，事先產生且未經修改。用你自己的聊天時，模型會下載一次（約 {gb} GB），並在你的裝置上讀取聊天。",
+    compareLocal: "與私密模式比較",
     coachSampleIntro: "試試其中一個：",
     coachSampleDraft: "{name}的草稿",
     coachNoteSample:

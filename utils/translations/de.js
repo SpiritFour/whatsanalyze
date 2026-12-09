@@ -1822,6 +1822,12 @@ export default {
       "Exportiere deinen Chat mit ein paar Fingertipps aus WhatsApp und wähle die Datei aus. Deine erste Auswertung ist eine kostenlose Vorschau, fertig in etwa 20 Sekunden, und der Chat wird auf deinem Gerät anonymisiert, bevor eine KI ihn sieht.",
     sampleYoursButton: "Meine Chat-Datei wählen",
     sampleYoursGuide: "Noch kein Export? So geht's",
+    sampleNoteLocal:
+      "Beispiel-Chat: Die Auswertungen des privaten Modus wurden vorab mit seinem Modell erstellt. Zum Ausprobieren musst du nichts herunterladen.",
+    privateSample: "Beispiel bereit, kein Download",
+    sampleReportLocal:
+      "Das hat das Modell des privaten Modus ({model}) über den Beispiel-Chat geschrieben, vorab erstellt und nicht bearbeitet. Mit deinem eigenen Chat wird es einmal heruntergeladen (etwa {gb} GB) und liest den Chat auf deinem Gerät.",
+    compareLocal: "Mit dem privaten Modus vergleichen",
     coachSampleIntro: "Probier eins davon:",
     coachSampleDraft: "Entwurf von {name}",
     coachNoteSample:

@@ -9,9 +9,15 @@ import { buildDigest, countLines, readerText } from "~/utils/ai/digest";
 import {
   LOCAL_MODELS,
   analyzeLocally,
+  coachLocally,
+  localCoachChars,
   localTranscriptChars,
 } from "~/utils/ai/localModel";
-import { MAX_QUESTION_CHARS } from "~/functions/src/ai/insights";
+import {
+  MAX_COACH_CHARS,
+  MAX_COACH_REPLY_CHARS,
+  MAX_QUESTION_CHARS,
+} from "~/functions/src/ai/insights";
 import { messages as translations } from "~/utils/translations";
 import { AI_QUESTIONS } from "~/utils/ai/questions";
 import { detectLanguage } from "~/utils/ai/onDevice/language";
@@ -85,8 +91,12 @@ async function gpu() {
   }
 }
 
+/** A person's placeholder, from their name. */
+const aliasOf = (names, person) =>
+  Object.keys(names).find((alias) => names[alias] === person);
+
 /** The preset question in the reading's language, as the AI page asks it. */
-function askFor(job, digest, anonymize) {
+function askFor(job, digest, anonymize, names) {
   if (!job.preset) return undefined;
   const preset = AI_QUESTIONS.find((q) => q.id === job.preset);
   const question =
@@ -97,12 +107,57 @@ function askFor(job, digest, anonymize) {
   return {
     question: readerText(anonymize, question, MAX_QUESTION_CHARS),
     // The page knows who the reader is once they say so; the harness takes
-    // the most active person, unless the question is about both of them.
+    // the most active person, unless the question is about both of them. A
+    // job can name the reader (`me`, a name) or say there is none (`null`),
+    // as the sample chat's readings do (scripts/sample-chat/local-readings.mjs).
     me:
-      preset?.needsMe || !twoPeople || !preset?.sendable
-        ? digest.participants[0]?.alias
-        : undefined,
+      job.me !== undefined
+        ? (job.me && aliasOf(names, job.me)) || undefined
+        : preset?.needsMe || !twoPeople || !preset?.sendable
+          ? digest.participants[0]?.alias
+          : undefined,
   };
+}
+
+/**
+ * A coach job (`job.coach`): one question or draft, answered on the device
+ * exactly as the AI page's coach does after an on-device reading
+ * (components/ai/AiCoach.vue). The reply comes back in placeholders.
+ */
+async function coach(job, parsed, model, t0) {
+  const { digest, names, anonymize } = buildDigest(
+    parsed.messages,
+    localCoachChars(model),
+  );
+  const { kind, prompt, me, context } = job.coach;
+  status(`job ${job.id}: coach ${kind} · ${model.id} · ${job.lang}`);
+  const result = { queue, jobId: job.id, model: model.id, lang: job.lang };
+  try {
+    const reply = await coachLocally(
+      model,
+      digest,
+      job.lang,
+      kind,
+      [
+        {
+          role: "user",
+          content: readerText(anonymize, prompt, MAX_COACH_CHARS),
+        },
+      ],
+      {
+        me: me ? aliasOf(names, me) : undefined,
+        context: readerText(anonymize, context, MAX_COACH_REPLY_CHARS),
+      },
+      () => {},
+    );
+    Object.assign(result, { ok: true, reply });
+  } catch (error) {
+    Object.assign(result, {
+      ok: false,
+      error: String(error?.message ?? error),
+    });
+  }
+  return { ...result, seconds: (performance.now() - t0) / 1000 };
 }
 
 async function run(job) {
@@ -115,7 +170,8 @@ async function run(job) {
     new File([blob], job.file ?? `${job.chat}.txt`),
   );
   const model = LOCAL_MODELS[job.model](device.f16 !== false);
-  const { digest, anonymize, messages, counts } = buildDigest(
+  if (job.coach) return coach(job, parsed, model, t0);
+  const { digest, anonymize, names, messages, counts } = buildDigest(
     parsed.messages,
     localTranscriptChars(model),
   );
@@ -132,7 +188,7 @@ async function run(job) {
       .join(" "),
   );
   const lang = job.lang === "auto" ? (chatLanguage ?? "en") : job.lang;
-  const ask = askFor({ ...job, lang }, digest, anonymize);
+  const ask = askFor({ ...job, lang }, digest, anonymize, names);
   status(
     `job ${job.id}: ${job.chat} · ${model.id} · ${lang} · ${job.preset ?? "no question"}`,
   );
