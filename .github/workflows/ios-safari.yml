@@ -95,7 +95,10 @@ jobs:
           echo "IOS_SIM_DEVICE=$udid" >> "$GITHUB_ENV"
           echo "Simulator $udid: $type on $runtime"
       - name: Allow WebDriver for Safari
-        run: sudo safaridriver --enable
+        run: |
+          sudo safaridriver --enable
+          safaridriver --version || true
+          sw_vers
       - name: Build the site
         # Node's default heap is too small for nuxt generate on this runner.
         env:
