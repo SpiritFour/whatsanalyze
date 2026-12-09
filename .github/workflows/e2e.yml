@@ -1,13 +1,23 @@
 name: E2E Tests
 
+# Playwright on every PR, whatever its base, so stacked PRs are tested too.
+# `e2e` is the check branch protection requires: green only when every shard
+# is, so the shard count can change without touching the rules.
 on:
   pull_request:
-    branches-ignore:
-      - main
+  merge_group:
   workflow_dispatch:
 
+concurrency:
+  group: e2e-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
-  e2e:
+  shard:
+    name: e2e shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     # The tests take ~13 min in one job; split them so each shard builds the
     # site itself (~2 min) and runs a quarter of them.
@@ -34,3 +44,11 @@ jobs:
           name: playwright-report-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
+
+  e2e:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every shard passed
+        run: test "${{ needs.shard.result }}" = success
