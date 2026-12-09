@@ -9,11 +9,19 @@
     </main>
 
     <SiteFooter />
+
+    <!-- See layouts/default.vue. -->
+    <ClientOnly>
+      <LazyConsentBanner v-if="consentBannerOpen" />
+    </ClientOnly>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { useLocaleHead } from "#i18n";
+import { useConsent } from "~/composables/useConsent";
+
+const { bannerOpen: consentBannerOpen } = useConsent();
 
 // Same reason as layouts/default.vue: the lang attribute, hreflang alternates
 // and canonical have to follow the route's locale, not nuxt.config's "en".

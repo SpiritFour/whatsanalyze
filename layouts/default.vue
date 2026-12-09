@@ -8,11 +8,20 @@
     </v-main>
 
     <SiteFooter />
+
+    <!-- Decided in the browser, where the answer is kept: rendering it on
+         the server would show it to everyone and mismatch on hydration. -->
+    <ClientOnly>
+      <LazyConsentBanner v-if="consentBannerOpen" />
+    </ClientOnly>
   </v-app>
 </template>
 
 <script setup>
 import { useLocaleHead } from "#i18n";
+import { useConsent } from "~/composables/useConsent";
+
+const { bannerOpen: consentBannerOpen } = useConsent();
 
 // nuxt.config hardcodes lang="en", so /de/ and /fr/ told every crawler they
 // were English pages, and no route ever pointed at its translations. This is

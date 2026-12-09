@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "分析用Cookie",
+    text: "サイトの利用状況を知るためにGoogleアナリティクスを使ってもよいですか？Cookieを設定し、利用データをGoogle（米国を含む）に送信します。チャットの内容は送信しません。フッターの「Cookie設定」からいつでも変更できます。",
+    policyLink: "プライバシーポリシー",
+    accept: "同意する",
+    reject: "拒否する",
+    settings: "Cookie設定",
+    currentGranted: "現在：同意済み。",
+    currentDenied: "現在：拒否済み。",
+  },
   seo: {
     homeTitle: "AIでWhatsAppチャットを分析 – 無料の統計 – WhatsAnalyze",
     homeDescription:

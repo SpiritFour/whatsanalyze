@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "קובצי Cookie לניתוח",
+    text: "האם נוכל להשתמש ב-Google Analytics כדי לראות איך משתמשים באתר? הוא שומר קובצי Cookie ושולח נתוני שימוש ל-Google, גם בארה״ב. לעולם לא את תוכן הצ׳אטים שלך. אפשר לשנות זאת בכל עת ב„הגדרות Cookie” בתחתית העמוד.",
+    policyLink: "מדיניות פרטיות",
+    accept: "אישור",
+    reject: "דחייה",
+    settings: "הגדרות Cookie",
+    currentGranted: "כרגע: אושר.",
+    currentDenied: "כרגע: נדחה.",
+  },
   seo: {
     homeTitle:
       "מנתח צ'אטים של WhatsApp עם AI – סטטיסטיקות בחינם – WhatsAnalyze",
