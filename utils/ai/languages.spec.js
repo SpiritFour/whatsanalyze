@@ -10,10 +10,10 @@ import { LANGUAGES as ON_DEVICE_LANGUAGES } from "./onDevice/language";
 
 /**
  * The cloud writes every site language (AI_LANGUAGES, checked by
- * functions/test/insights.test.mjs). The rest of the page narrows it where
- * it can't: the on-device reading and the sample's readings stay in their
- * six languages and read the others in English, and a reading is drawn in
- * its own direction and script.
+ * functions/test/insights.test.mjs), and so do the sample's ready-made
+ * readings. The on-device reading narrows it: it stays in its six languages
+ * and reads the others in English. A reading is drawn in its own direction
+ * and script.
  */
 const SITE_LANGUAGES = fs
   .readdirSync("i18n/locales")
@@ -30,12 +30,14 @@ describe("the AI's languages on the page", () => {
     }
   });
 
-  it("shows the sample's English readings where it has none", () => {
+  it("shows the sample's readings in every site language", () => {
+    expect([...SAMPLE_LANGUAGES].sort()).toEqual([...SITE_LANGUAGES].sort());
     for (const language of SITE_LANGUAGES) {
-      const shown = sampleLanguage(language);
-      expect(fs.existsSync(`static/sample/ai/${shown}.json`)).toBe(true);
-      expect(shown).toBe(SAMPLE_LANGUAGES.includes(language) ? language : "en");
+      expect(sampleLanguage(language)).toBe(language);
+      expect(fs.existsSync(`static/sample/ai/${language}.json`)).toBe(true);
     }
+    // A locale added later gets the English ones until its own are made.
+    expect(sampleLanguage("ar")).toBe("en");
   });
 
   it("draws Hebrew right to left and the rest left to right", () => {

@@ -161,12 +161,12 @@ test.describe("the AI in the site's newer languages", () => {
     await other.close();
   });
 
-  test("on a Japanese page the sample shows its English reading, without the cloud", async ({
+  test("on a Japanese page the sample shows its Japanese reading, without the cloud", async ({
     page,
   }) => {
-    // The sample's readings exist in its six languages only
-    // (utils/ai/languages.js): elsewhere the English ones, never a cloud
-    // call that would spend the visitor's free preview.
+    // The sample's readings ship in every site language
+    // (utils/ai/languages.js), so the sample never makes a cloud call that
+    // would spend the visitor's free preview.
     const fetched = [];
     await page.route("**/sample/ai/*.json", (route) => {
       fetched.push(new URL(route.request().url()).pathname);
@@ -185,9 +185,13 @@ test.describe("the AI in the site's newer languages", () => {
     await page.getByRole("button", { name: "AIの読み取り結果を見る" }).click();
     await page.clock.fastForward(10_000);
     const summary = page.locator("#ai-report .report-summary p").first();
-    await expect(summary).toHaveAttribute("lang", "en");
+    await expect(summary).toHaveAttribute("lang", "ja");
+    await expect(summary).toContainText("Geraldという名前のハト");
+    await expect(page.locator("#ai-report .report-answer")).toContainText(
+      "大人らしく",
+    );
     expect(aiCalls).toHaveLength(0);
-    expect(fetched).toEqual(["/sample/ai/en.json"]);
+    expect(fetched).toEqual(["/sample/ai/ja.json"]);
   });
 
   test("Traditional Chinese is tagged for its own glyphs", async ({ page }) => {
