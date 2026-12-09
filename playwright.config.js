@@ -50,5 +50,9 @@ module.exports = defineConfig({
     // preview server is reused and only a stale one has to be restarted.
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
+    // Nuxt's CLI prints "Nuxt build error: ..." on stdout, which Playwright
+    // drops by default: a failed build in CI showed only "Build failed" and
+    // never said why. Local runs keep it quiet.
+    stdout: process.env.CI ? "pipe" : "ignore",
   },
 });
