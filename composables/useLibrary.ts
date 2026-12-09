@@ -699,6 +699,17 @@ export function useLibrary() {
     }
   }
 
+  /** The newest share picture of any reading of a saved chat, for its row. */
+  async function latestSharePicture(chatId: string): Promise<string | null> {
+    try {
+      const [newest] = await (await library()).listArtifacts(chatId, PICTURE);
+      return typeof newest?.data?.image === "string" ? newest.data.image : null;
+    } catch (error) {
+      console.warn("Could not read the share picture:", error);
+      return null;
+    }
+  }
+
   async function keepSharePicture(
     messages: ChatMessage[],
     summary: string,
@@ -886,6 +897,7 @@ export function useLibrary() {
     keepCoachTurns,
     sharePicture,
     keepSharePicture,
+    latestSharePicture,
     dontKeep,
     forget,
     forgetEverything,

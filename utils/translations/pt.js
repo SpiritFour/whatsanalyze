@@ -1142,27 +1142,32 @@ export default {
     sendBack: "Voltar",
     sendDone:
       "O WhatsApp está a abrir: escolha lá a sua conversa com {name} e envie.",
-    imageTitle: "Transforme este chat numa imagem",
-    imageText:
-      "Uma ilustração das pessoas do seu chat, desenhada por IA a partir desta análise, para partilhar com o link. Nenhum nome real ou foto é enviado: só os papéis e a vibe.",
-    imageButton: "Criar a imagem",
-    imageCreating: "A desenhar…",
-    imageWait: "Demora até um minuto.",
-    imageAgain: "Desenhar outra",
-    imageShare: "Partilhar a imagem",
-    imageDownload: "Baixar a imagem e copiar o link",
-    imageLinkCopied: "Imagem guardada e link da análise copiado.",
-    imageLeft: "Restam {left} de {limit} imagens hoje",
+    shareTitle: "Partilhar esta análise",
+    shareTextCard:
+      "A sua leitura como cartão, com um link para a análise completa.",
+    shareTextPlain: "Envie a análise completa como link privado.",
+    shareButton: "Partilhar link",
+    shareCopy: "Copiar link",
+    shareCopiedCard:
+      "Link copiado. Cole-o num chat e o cartão aparece como pré-visualização.",
+    shareDrawing: "A desenhar o seu cartão…",
+    shareTryStyle: "Experimentar outro estilo",
+    shareRetry: "Tentar novamente",
+    shareLastPicture: "Último cartão de hoje",
+    sharePicturesLeft: "Restam {left} cartões hoje",
+    shareNoMore: "Mais cartões amanhã",
+    shareCardFailed:
+      "Não foi possível desenhar o cartão. O seu link funciona sem ele.",
+    shareCardRefused: "Este chat não pode ser desenhado, mas o link funciona.",
+    sharePrivacyCard:
+      "Para desenhar o cartão só se usam os papéis e a vibe, nunca nomes nem mensagens. O link continua encriptado de ponta a ponta.",
+    sharePrivacyPlain:
+      "O link está encriptado de ponta a ponta: só quem tem o link completo o pode abrir.",
+    shareMessage: "O que uma IA vê no nosso chat:",
+    sharePreviewAbout:
+      "Uma IA leu o nosso chat: quem é quem, como falamos e sobre o quê. Toque para ver a análise completa.",
     imageKicker: "O nosso chat, segundo a IA",
     imageAlt: "Uma ilustração do chat: {vibe}",
-    imageShareText:
-      "Uma IA leu o nosso chat e desenhou isto. A análise completa: {link}",
-    imageError:
-      "Não foi possível criar a imagem. Tente de novo daqui a um minuto.",
-    imageErrorLimit: "Acabaram as imagens de hoje. Volte amanhã.",
-    imageErrorRefused:
-      "A IA não quis desenhar esta análise. Tente de novo ou partilhe sem imagem.",
-    imageErrorPro: "As imagens fazem parte do Pro.",
     sendFineprint:
       "O link é encriptado: só quem tiver o link completo o pode abrir. Contém esta análise, não a conversa em si.",
     sendMessageBetter:

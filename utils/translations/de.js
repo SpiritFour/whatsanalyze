@@ -1523,27 +1523,32 @@ export default {
     sendBack: "Zurück",
     sendDone:
       "WhatsApp öffnet sich: Wähl dort deinen Chat mit {name} und schick sie ab.",
-    imageTitle: "Mach ein Bild aus diesem Chat",
-    imageText:
-      "Eine Illustration der Leute in deinem Chat, von der KI aus dieser Auswertung gezeichnet, zum Teilen mit dem Link. Es werden keine echten Namen oder Fotos gesendet, nur die Rollen und der Vibe.",
-    imageButton: "Bild erstellen",
-    imageCreating: "Wird gezeichnet…",
-    imageWait: "Das dauert bis zu einer Minute.",
-    imageAgain: "Noch eins zeichnen",
-    imageShare: "Bild teilen",
-    imageDownload: "Bild laden und Link kopieren",
-    imageLinkCopied: "Bild gespeichert, der Link zur Auswertung ist kopiert.",
-    imageLeft: "Heute noch {left} von {limit} Bildern",
+    shareTitle: "Diese Analyse teilen",
+    shareTextCard: "Deine Auswertung als Karte, mit Link zur ganzen Analyse.",
+    shareTextPlain: "Schick die ganze Analyse als privaten Link.",
+    shareButton: "Link teilen",
+    shareCopy: "Link kopieren",
+    shareCopiedCard:
+      "Link kopiert. Füg ihn in einen Chat ein, dann erscheint die Karte als Vorschau.",
+    shareDrawing: "Deine Karte wird gezeichnet…",
+    shareTryStyle: "Anderen Stil ausprobieren",
+    shareRetry: "Nochmal versuchen",
+    shareLastPicture: "Letzte Karte für heute",
+    sharePicturesLeft: "Noch {left} Karten heute",
+    shareNoMore: "Morgen gibt es neue Karten",
+    shareCardFailed:
+      "Die Karte konnte nicht gezeichnet werden. Dein Link funktioniert auch ohne.",
+    shareCardRefused:
+      "Dieser Chat lässt sich nicht zeichnen, aber der Link funktioniert.",
+    sharePrivacyCard:
+      "Für die Karte werden nur Rollen und Vibe verwendet, nie Namen oder Nachrichten. Der Link bleibt Ende-zu-Ende-verschlüsselt.",
+    sharePrivacyPlain:
+      "Der Link ist Ende-zu-Ende-verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen.",
+    shareMessage: "Was eine KI in unserem Chat sieht:",
+    sharePreviewAbout:
+      "Eine KI hat unseren Chat gelesen: wer wer ist, wie wir schreiben und worüber. Tippen für die ganze Analyse.",
     imageKicker: "Unser Chat laut KI",
     imageAlt: "Eine Illustration des Chats: {vibe}",
-    imageShareText:
-      "Eine KI hat unseren Chat gelesen und das hier gezeichnet. Die ganze Auswertung: {link}",
-    imageError:
-      "Das Bild konnte nicht erstellt werden. Versuch es in einer Minute noch mal.",
-    imageErrorLimit: "Das waren alle Bilder für heute. Morgen gibt es neue.",
-    imageErrorRefused:
-      "Diese Auswertung wollte die KI nicht zeichnen. Versuch es noch mal oder teile sie ohne Bild.",
-    imageErrorPro: "Bilder gehören zu Pro.",
     sendFineprint:
       "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",
     sendMessageBetter:

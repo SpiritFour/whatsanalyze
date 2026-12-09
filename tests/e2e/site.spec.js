@@ -10,6 +10,7 @@ const {
   expect,
   expectAnalysis,
   stubCallable,
+  stubCallableFailure,
   test,
   zipExport,
 } = require("./fixtures");
@@ -638,6 +639,11 @@ test.describe("the analyzer", () => {
     });
 
     await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+    // A subscriber's share card is drawn as soon as the reading is there.
+    await stubCallableFailure(page, "createShareImage", "image_failed", {
+      status: 503,
+      code: "UNAVAILABLE",
+    });
     const aiCalls = await stubCallable(page, "analyzeChatAi", {
       insights: {
         answer:
@@ -724,6 +730,15 @@ test.describe("the analyzer", () => {
       page.getByText("Weekend plans", { exact: true }),
     ).toBeVisible();
 
+    // One share block, one button: no separate link button below it.
+    const share = page.getByRole("region", { name: "Share this analysis" });
+    await expect(
+      share.getByRole("button", { name: "Copy link" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Create link and/ }),
+    ).toHaveCount(0);
+
     // Verify backend callable was sent the digest and the question
     expect(aiCalls.length).toBe(1);
     const sentData = JSON.parse(aiCalls[0].postData()).data;
@@ -759,6 +774,15 @@ test.describe("the analyzer", () => {
     // The locked rest shows as blurred cards: 1 + 2 + 3, and one for moments.
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
     expect(JSON.parse(aiCalls[0].postData()).data.email).toBeUndefined();
+    // Without Pro: the same share block, with the plain link and no card.
+    const share = page.getByRole("region", { name: "Share this analysis" });
+    await expect(
+      share.getByText("Send the full analysis as a private link."),
+    ).toBeVisible();
+    await expect(
+      share.getByRole("button", { name: "Copy link" }),
+    ).toBeVisible();
+    await expect(share.getByRole("img")).toHaveCount(0);
 
     await page.reload();
     await expect(

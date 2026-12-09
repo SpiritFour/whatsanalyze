@@ -112,6 +112,8 @@ export async function publishSharePictureInCloud(
     target: string;
     title: string;
     caption: string | null;
+    /** What the link is, for its preview: see toolsAi.sharePreviewAbout. */
+    description: string;
   },
 ): Promise<string> {
   const callable = httpsCallable<unknown, { id: string }>(
@@ -174,7 +176,19 @@ export async function shareImageInCloud(
   for await (const chunk of stream as AsyncIterable<{ partial?: string }>) {
     if (chunk?.partial) onPartial?.(chunk.partial);
   }
-  const data = await result;
+  // The result arrives before the stream ends. An error answered outside
+  // the function (a 503 or 429 in front of it) is no stream at all: the
+  // client then ends the stream and never settles the result.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const data = await Promise.race([
+    result,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error("The picture's stream ended without a result")),
+        2_000,
+      );
+    }),
+  ]).finally(() => clearTimeout(timer));
   return {
     image: data.image,
     mediaType: data.mediaType,

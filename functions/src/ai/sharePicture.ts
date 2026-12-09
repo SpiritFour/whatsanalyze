@@ -74,8 +74,13 @@ const publishSchema = z.object({
   target: z.string().max(200),
   /** The reading's vibe: the preview's title. */
   title: z.string().min(1).max(60),
-  /** The funny line, if there is one: the preview's description. */
+  /** The funny line, if there is one. */
   caption: z.string().max(140).nullish(),
+  /**
+   * The preview's description, in the reader's language: what the link is
+   * (an AI's reading of a chat), with the funny line. Older clients send none.
+   */
+  description: z.string().max(300).nullish(),
 });
 
 /** Keep a finished picture public for PICTURE_DAYS days: its id. Pro only. */
@@ -124,6 +129,7 @@ export const publishSharePicture = onCall(
         target,
         title: parsed.data.title,
         caption: parsed.data.caption ?? "",
+        description: parsed.data.description ?? "",
         createdAt: Timestamp.fromMillis(now),
         expireAt: Timestamp.fromMillis(now + PICTURE_DAYS * 86_400_000),
       });
@@ -179,7 +185,9 @@ export const sharePicture = onRequest(
         renderPicturePage({
           pictureUrl: expired ? "" : `${base}/p/${id}.jpg`,
           title: expired ? "WhatsAnalyze" : (data!.title as string),
-          description: expired ? "" : (data!.caption as string),
+          description: expired
+            ? ""
+            : (data!.description as string) || (data!.caption as string),
           target,
         }),
       );

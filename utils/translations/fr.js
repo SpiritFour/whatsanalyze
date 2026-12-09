@@ -1151,26 +1151,33 @@ export default {
     sendBack: "Retour",
     sendDone:
       "WhatsApp s'ouvre : choisissez-y votre conversation avec {name} et envoyez.",
-    imageTitle: "Transforme ce chat en image",
-    imageText:
-      "Une illustration des personnages de ton chat, dessinée par l'IA à partir de cette analyse, à partager avec son lien. Aucun vrai nom ni photo n'est envoyé : seulement les rôles et l'ambiance.",
-    imageButton: "Créer l'image",
-    imageCreating: "Dessin en cours…",
-    imageWait: "Cela prend jusqu'à une minute.",
-    imageAgain: "En dessiner une autre",
-    imageShare: "Partager l'image",
-    imageDownload: "Télécharger l'image et copier le lien",
-    imageLinkCopied: "Image enregistrée, lien vers l'analyse copié.",
-    imageLeft: "Encore {left} images sur {limit} aujourd'hui",
+    shareTitle: "Partager cette analyse",
+    shareTextCard:
+      "Ta lecture sous forme de carte, avec un lien vers l'analyse complète.",
+    shareTextPlain: "Envoie l'analyse complète par un lien privé.",
+    shareButton: "Partager le lien",
+    shareCopy: "Copier le lien",
+    shareCopiedCard:
+      "Lien copié. Colle-le dans un chat et la carte s'affichera en aperçu.",
+    shareDrawing: "Ta carte est en train d'être dessinée…",
+    shareTryStyle: "Essayer un autre style",
+    shareRetry: "Réessayer",
+    shareLastPicture: "Dernière carte pour aujourd'hui",
+    sharePicturesLeft: "Encore {left} cartes aujourd'hui",
+    shareNoMore: "D'autres cartes demain",
+    shareCardFailed:
+      "La carte n'a pas pu être dessinée. Ton lien fonctionne sans elle.",
+    shareCardRefused:
+      "Ce chat ne peut pas être dessiné, mais le lien fonctionne.",
+    sharePrivacyCard:
+      "Seuls les rôles et l'ambiance servent à dessiner la carte, jamais les noms ni les messages. Le lien reste chiffré de bout en bout.",
+    sharePrivacyPlain:
+      "Le lien est chiffré de bout en bout : seule une personne qui a le lien complet peut l'ouvrir.",
+    shareMessage: "Ce qu'une IA voit dans notre chat :",
+    sharePreviewAbout:
+      "Une IA a lu notre chat : qui est qui, comment on se parle et de quoi. Touche pour voir l'analyse complète.",
     imageKicker: "Notre chat, selon l'IA",
     imageAlt: "Une illustration du chat : {vibe}",
-    imageShareText:
-      "Une IA a lu notre chat et a dessiné ça. L'analyse complète : {link}",
-    imageError: "L'image n'a pas pu être créée. Réessaie dans une minute.",
-    imageErrorLimit: "C'est tout pour les images aujourd'hui. Reviens demain.",
-    imageErrorRefused:
-      "L'IA n'a pas voulu dessiner cette analyse. Réessaie, ou partage-la sans image.",
-    imageErrorPro: "Les images font partie de Pro.",
     sendFineprint:
       "Le lien est chiffré : seule une personne disposant du lien complet peut l'ouvrir. Il contient cette analyse, pas la conversation elle-même.",
     sendMessageBetter:

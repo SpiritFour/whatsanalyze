@@ -589,7 +589,7 @@ export const analyticsTools = {
     trackEvent("ai_image_created", { people, trigger });
   },
 
-  aiImageShared(method: "native" | "download") {
+  aiImageShared(method: "native" | "clipboard") {
     trackEvent("ai_image_shared", { method });
   },
 

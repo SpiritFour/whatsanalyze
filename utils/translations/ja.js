@@ -1533,26 +1533,31 @@ export default {
     sendBack: "戻る",
     sendDone:
       "WhatsAppが開きます。そこで {name} とのチャットを選んで送信してください。",
-    imageTitle: "このチャットを絵にする",
-    imageText:
-      "この分析をもとにAIが描く、チャットのメンバーのイラスト。分析へのリンクと一緒にシェアできます。本名や写真は送信されません。送るのは役割と雰囲気だけです。",
-    imageButton: "絵を作る",
-    imageCreating: "描いています…",
-    imageWait: "最大1分ほどかかります。",
-    imageAgain: "もう一枚描く",
-    imageShare: "絵をシェア",
-    imageDownload: "絵を保存してリンクをコピー",
-    imageLinkCopied: "絵を保存し、分析へのリンクをコピーしました。",
-    imageLeft: "今日はあと {left} / {limit} 枚",
+    shareTitle: "この分析をシェア",
+    shareTextCard: "診断結果をカードに。分析全文へのリンク付き。",
+    shareTextPlain: "分析全文を非公開リンクで送れます。",
+    shareButton: "リンクをシェア",
+    shareCopy: "リンクをコピー",
+    shareCopiedCard:
+      "リンクをコピーしました。チャットに貼り付けると、カードがプレビューに表示されます。",
+    shareDrawing: "カードを描いています…",
+    shareTryStyle: "別のスタイルを試す",
+    shareRetry: "もう一度試す",
+    shareLastPicture: "今日最後のカードです",
+    sharePicturesLeft: "今日はあと{left}枚",
+    shareNoMore: "また明日カードを作れます",
+    shareCardFailed:
+      "カードを描けませんでした。リンクはカードなしでも使えます。",
+    shareCardRefused: "このチャットは描けませんが、リンクは使えます。",
+    sharePrivacyCard:
+      "カードには役割と雰囲気だけを使い、名前やメッセージは使いません。リンクはエンドツーエンドで暗号化されたままです。",
+    sharePrivacyPlain:
+      "リンクはエンドツーエンドで暗号化されています。リンク全体を持つ人だけが開けます。",
+    shareMessage: "AIが見た私たちのチャット：",
+    sharePreviewAbout:
+      "AIが私たちのチャットを読みました：誰がどんな役か、どう話しているか、何について話しているか。タップして分析全文を見る。",
     imageKicker: "AIが見た私たちのチャット",
     imageAlt: "チャットのイラスト：{vibe}",
-    imageShareText:
-      "AIが私たちのチャットを読んで、これを描きました。分析の全文：{link}",
-    imageError: "絵を作れませんでした。1分ほどしてからもう一度お試しください。",
-    imageErrorLimit: "今日の分の絵はおしまいです。また明日どうぞ。",
-    imageErrorRefused:
-      "AIはこの分析を描けませんでした。もう一度試すか、絵なしで分析をシェアしてください。",
-    imageErrorPro: "絵はProの機能です。",
     sendFineprint:
       "リンクは暗号化されているので、リンク全体を持っている人だけが開けます。含まれるのはこの分析であり、チャットそのものではありません。",
     sendMessageBetter:

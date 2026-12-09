@@ -4,6 +4,7 @@ const {
   expect,
   gaEvents,
   stubCallable,
+  stubCallableFailure,
   stubShareStore,
   stubStreamingCallable,
   test,
@@ -92,16 +93,18 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
 
-  // Drawn as soon as the card comes into view, without a tap.
-  const card = page.getByRole("region", {
-    name: "Turn this chat into a picture",
-  });
+  // Drawn as soon as the reading is there: no tap, no scrolling.
+  await expect.poll(() => calls.length).toBe(1);
+  const card = page.getByRole("region", { name: "Share this analysis" });
   await card.scrollIntoViewIfNeeded();
   const picture = card.getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
   await expect(picture).toBeVisible();
-  await expect(card.getByText("2 of 3 pictures left today")).toBeVisible();
+  // Two of three left: the limit isn't mentioned yet.
+  await expect(card.getByText(/left today|Last card|More cards/)).toHaveCount(
+    0,
+  );
 
   // Whatever the model sent, the picture is the same size and light enough
   // to ride inside the share link.
@@ -134,26 +137,30 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   });
   expect(JSON.stringify(sent.card)).not.toMatch(/Jane|John/);
 
-  // No share sheet with files here: a download, and the link copied.
-  // Made public for the link's preview: the finished picture and where the
-  // page sends people, never the reading.
+  // One button on every device: the link, with the card as its preview.
+  // Desktop Chrome has no share sheet here, so it copies.
+  // Made public for the link's preview: the card and where the page sends
+  // people, never the reading.
   const published = await stubCallable(page, "publishSharePicture", {
     id: "AAAAAAAAAAAAAAAAAAAAAA",
   });
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    card
-      .getByRole("button", { name: "Download the picture and copy the link" })
-      .click(),
-  ]);
-  expect(download.suggestedFilename()).toBe("whatsanalyze-chat-explainer.jpg");
-  // Uploaded only after the tap, alongside the download.
-  await expect.poll(() => published.length).toBe(1);
+  await card.getByRole("button", { name: "Copy link" }).click();
+  await expect(
+    card.getByText(
+      "Link copied. Paste it in a chat and the card shows as its preview.",
+    ),
+  ).toBeVisible();
+  // Uploaded only after the tap.
+  expect(published).toHaveLength(1);
   const sentPicture = published[0].postDataJSON().data;
   expect(sentPicture.title).toBe("Travel buddies");
   expect(sentPicture.caption).toBe(
     "Twelve plans, zero trips, one lost passport.",
+  );
+  // The preview says what the link is, then the funny line.
+  expect(sentPicture.description).toBe(
+    "An AI read our chat: who's who, how we talk and what about. Tap for the full analysis. Twelve plans, zero trips, one lost passport.",
   );
   expect(sentPicture.target).toMatch(/\/s\/?$/);
   // The JPEG itself, base64, without the data URL's prefix.
@@ -168,13 +175,12 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   }, sentPicture.image);
   expect(previewSize).toEqual([720, 1080]);
   expect(JSON.stringify(sentPicture)).not.toMatch(/Jane|John|Person A/);
-  await expect(card.getByText(/link to the reading is copied/)).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(
-    /https:\/\/whatsanalyze-share-dev\.web\.app\/p\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{80}$/,
+    /^https:\/\/whatsanalyze-share-dev\.web\.app\/p\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{80}$/,
   );
-  // The picture's id is made in the browser, so the link is known before
-  // the tap (iOS opens a share sheet only straight from it).
+  // The card's id is made in the browser, so the link is known before the
+  // tap (iOS opens a share sheet only straight from it).
   expect(copied).toContain(`/p/${sentPicture.id}#`);
   await expect.poll(() => docs.size).toBe(1);
   expect(JSON.stringify([...docs.values()])).not.toContain("Travel buddies");
@@ -187,21 +193,31 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
     "ai_image_created",
     "ai_image_shared",
   ]);
+  expect(events[1].params).toMatchObject({ method: "clipboard" });
 
-  // The share link made below the picture carries it as well.
-  await page
-    .getByRole("button", { name: /Create link and (copy|share)/ })
-    .click();
-  const link = (
-    await page.locator(".wa-scope .break-words").textContent()
-  ).trim();
+  // The other person opens the reading the link leads to, card included.
   await stubShareStore(otherPerson.context(), docs);
-  await otherPerson.goto(link);
+  await otherPerson.goto(`/s#${copied.split("#")[1]}`);
   await expect(
     otherPerson.getByRole("img", {
       name: "An illustration of the chat: Travel buddies",
     }),
   ).toBeVisible();
+
+  // The last card of the day: then the limit shows, and no more styles.
+  await stubStreamingCallable(page, "createShareImage", {
+    image,
+    mediaType: "image/jpeg",
+    caption: null,
+    style: "creatures",
+    remaining: 0,
+    limit: 3,
+  });
+  await card.getByRole("button", { name: "Try another style" }).click();
+  await expect(card.getByText("More cards tomorrow")).toBeVisible();
+  await expect(
+    card.getByRole("button", { name: "Try another style" }),
+  ).toHaveCount(0);
 });
 
 test("the picture card is still there after a reload", async ({ page }) => {
@@ -222,15 +238,22 @@ test("the picture card is still there after a reload", async ({ page }) => {
     `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
   );
   await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+  // The card is drawn straight away; here the drawing never finishes.
+  await stubCallableFailure(page, "createShareImage", "image_failed", {
+    status: 503,
+    code: "UNAVAILABLE",
+  });
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
-  const card = page.getByRole("region", {
-    name: "Turn this chat into a picture",
-  });
+  const card = page.getByRole("region", { name: "Share this analysis" });
   await expect(card).toBeAttached();
+  await expect(
+    card.getByText("The card couldn't be drawn. Your link works without it."),
+  ).toBeVisible();
+  await expect(card.getByRole("button", { name: "Copy link" })).toBeEnabled();
 
-  // Reloaded before any picture was made: the reading comes back from
-  // where it was kept, and so does the card to make one.
+  // Reloaded before any card was made: the reading comes back from
+  // where it was kept, and so does the block to share it.
   await page.reload();
   await expect(card).toBeAttached();
 });
@@ -266,9 +289,7 @@ test("a picture once made is kept with the reading, not drawn again", async ({
   });
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
-  const card = page.getByRole("region", {
-    name: "Turn this chat into a picture",
-  });
+  const card = page.getByRole("region", { name: "Share this analysis" });
   await card.scrollIntoViewIfNeeded();
   const picture = card.getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
@@ -279,4 +300,11 @@ test("a picture once made is kept with the reading, not drawn again", async ({
   await card.scrollIntoViewIfNeeded();
   await expect(picture).toBeVisible();
   expect(calls).toHaveLength(1);
+
+  // The chat's row in "Your chats" shows its card.
+  await page.goto("/");
+  await expect(page.locator(".library-chats li img")).toHaveAttribute(
+    "src",
+    /^data:image\/jpeg;base64,/,
+  );
 });

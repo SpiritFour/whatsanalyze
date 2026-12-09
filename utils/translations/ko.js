@@ -1507,25 +1507,30 @@ export default {
     sendBack: "뒤로",
     sendDone:
       "WhatsApp이 열려요. 거기에서 {name}님과의 채팅을 선택해 보내세요.",
-    imageTitle: "이 채팅을 그림으로 만들기",
-    imageText:
-      "이 분석을 바탕으로 AI가 그린 채팅 속 인물들의 일러스트예요. 분석 링크와 함께 공유할 수 있어요. 실명이나 사진은 전송되지 않고, 역할과 분위기만 보내요.",
-    imageButton: "그림 만들기",
-    imageCreating: "그리는 중…",
-    imageWait: "최대 1분 정도 걸려요.",
-    imageAgain: "한 장 더 그리기",
-    imageShare: "그림 공유하기",
-    imageDownload: "그림 저장하고 링크 복사하기",
-    imageLinkCopied: "그림을 저장했고 분석 링크를 복사했어요.",
-    imageLeft: "오늘 남은 그림 {left}/{limit}장",
+    shareTitle: "이 분석 공유하기",
+    shareTextCard: "내 분석을 카드로, 전체 분석 링크와 함께.",
+    shareTextPlain: "전체 분석을 비공개 링크로 보내세요.",
+    shareButton: "링크 공유",
+    shareCopy: "링크 복사",
+    shareCopiedCard:
+      "링크를 복사했어요. 채팅에 붙여넣으면 카드가 미리보기로 보여요.",
+    shareDrawing: "카드를 그리는 중…",
+    shareTryStyle: "다른 스타일 써보기",
+    shareRetry: "다시 시도",
+    shareLastPicture: "오늘의 마지막 카드예요",
+    sharePicturesLeft: "오늘 {left}장 남았어요",
+    shareNoMore: "내일 더 만들 수 있어요",
+    shareCardFailed: "카드를 그리지 못했어요. 링크는 카드 없이도 작동해요.",
+    shareCardRefused: "이 채팅은 그릴 수 없지만 링크는 작동해요.",
+    sharePrivacyCard:
+      "카드에는 역할과 분위기만 사용하고, 이름이나 메시지는 사용하지 않아요. 링크는 계속 종단간 암호화돼요.",
+    sharePrivacyPlain:
+      "링크는 종단간 암호화되어 있어요. 전체 링크를 가진 사람만 열 수 있어요.",
+    shareMessage: "AI가 본 우리 채팅:",
+    sharePreviewAbout:
+      "AI가 우리 채팅을 읽었어요: 누가 어떤 역할인지, 어떻게 대화하는지, 무엇에 대해 이야기하는지. 탭해서 전체 분석 보기.",
     imageKicker: "AI가 본 우리 채팅",
     imageAlt: "채팅 일러스트: {vibe}",
-    imageShareText: "AI가 우리 채팅을 읽고 이걸 그렸어. 전체 분석: {link}",
-    imageError: "그림을 만들지 못했어요. 1분 뒤에 다시 시도해 주세요.",
-    imageErrorLimit: "오늘 만들 수 있는 그림을 다 썼어요. 내일 다시 오세요.",
-    imageErrorRefused:
-      "AI가 이 분석은 그리지 않았어요. 다시 시도하거나 그림 없이 분석을 공유해 주세요.",
-    imageErrorPro: "그림은 Pro 기능이에요.",
     sendFineprint:
       "링크는 암호화되어 있어서 전체 링크를 가진 사람만 열 수 있어요. 채팅 자체가 아니라 이 분석 결과만 담고 있어요.",
     sendMessageBetter:

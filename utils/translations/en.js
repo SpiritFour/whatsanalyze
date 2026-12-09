@@ -1533,27 +1533,30 @@ export default {
     sendBack: "Back",
     sendDone:
       "WhatsApp is opening: pick your chat with {name} there and send it.",
-    imageTitle: "Turn this chat into a picture",
-    imageText:
-      "An illustration of your chat's cast, drawn by AI from this reading, to share with the link to it. Nobody's real name or photo is sent: only the roles and the vibe.",
-    imageButton: "Create the picture",
-    imageCreating: "Drawing…",
-    imageWait: "This takes up to a minute.",
-    imageAgain: "Draw another one",
-    imageShare: "Share the picture",
-    imageDownload: "Download the picture and copy the link",
-    imageLinkCopied: "Picture saved, and the link to the reading is copied.",
-    imageLeft: "{left} of {limit} pictures left today",
+    shareTitle: "Share this analysis",
+    shareTextCard: "Your reading as a card, with a link to the full analysis.",
+    shareTextPlain: "Send the full analysis as a private link.",
+    shareButton: "Share link",
+    shareCopy: "Copy link",
+    shareCopiedCard:
+      "Link copied. Paste it in a chat and the card shows as its preview.",
+    shareDrawing: "Drawing your card…",
+    shareTryStyle: "Try another style",
+    shareRetry: "Try again",
+    shareLastPicture: "Last card for today",
+    sharePicturesLeft: "{left} cards left today",
+    shareNoMore: "More cards tomorrow",
+    shareCardFailed: "The card couldn't be drawn. Your link works without it.",
+    shareCardRefused: "This chat can't be drawn, but the link works.",
+    sharePrivacyCard:
+      "Only roles and the vibe are used to draw the card, never names or messages. The link stays end-to-end encrypted.",
+    sharePrivacyPlain:
+      "The link is end-to-end encrypted: only someone with the whole link can open it.",
+    shareMessage: "What an AI sees in our chat:",
+    sharePreviewAbout:
+      "An AI read our chat: who's who, how we talk and what about. Tap for the full analysis.",
     imageKicker: "Our chat, according to AI",
     imageAlt: "An illustration of the chat: {vibe}",
-    imageShareText:
-      "An AI read our chat and drew this. The whole reading: {link}",
-    imageError: "The picture couldn't be made. Please try again in a minute.",
-    imageErrorLimit:
-      "That's all the pictures for today. Come back tomorrow for more.",
-    imageErrorRefused:
-      "The AI wouldn't draw this reading. Try again, or share the reading without a picture.",
-    imageErrorPro: "Pictures are part of Pro.",
     sendFineprint:
       "The link is encrypted, so only someone with the whole link can open it. It holds this reading, not the chat itself.",
     sendMessageBetter:

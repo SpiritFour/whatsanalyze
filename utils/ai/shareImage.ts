@@ -282,8 +282,3 @@ export async function previewCopy(picture: string): Promise<string> {
   ctx.drawImage(image, 0, 0, PREVIEW_WIDTH, PREVIEW_HEIGHT);
   return encodeWithin(canvas, PREVIEW_MAX_BYTES);
 }
-
-export async function dataUrlToFile(dataUrl: string, name: string) {
-  const blob = await (await fetch(dataUrl)).blob();
-  return new File([blob], name, { type: blob.type || "image/jpeg" });
-}

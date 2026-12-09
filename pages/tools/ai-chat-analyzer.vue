@@ -400,6 +400,22 @@
         </div>
         <AiReport v-if="report" :report="report" />
 
+        <!-- Share this analysis: right after the reading, where it is read
+             to the end. For Pro, with a card drawn as soon as the reading
+             is there, which the link shows as its preview. -->
+        <AiShareReading
+          v-if="report && pictureLooked"
+          :key="report.insights.summary"
+          :report="report"
+          :card="
+            report.imageCard && isSubscriptionValid ? report.imageCard : null
+          "
+          :credentials="cloudCredentials"
+          :language="language"
+          :kept="keptPicture"
+          @created="keepPicture"
+        />
+
         <!-- A reading about the two of them, not one side: offered to send
              to the other person, who can then get their own -->
         <AiSendReading
@@ -408,25 +424,6 @@
           :report="report"
           :people="people"
           :me="me"
-        />
-
-        <!-- Pro: a picture of the chat's cast to share with the reading -->
-        <AiShareImage
-          v-if="report?.imageCard && isSubscriptionValid && pictureLooked"
-          :key="report.insights.summary"
-          :report="report"
-          :card="report.imageCard"
-          :credentials="cloudCredentials"
-          :language="language"
-          :kept="keptPicture"
-          @created="keepPicture"
-        />
-
-        <!-- The same encrypted share link as the analyzer's results, with
-             the picture in it once there is one -->
-        <ShareLinkButton
-          :capture="() => ({ ...report, imageCard: undefined, image: picture })"
-          source="ai_report"
         />
 
         <!-- Ask your chat: follow-up questions and reply help. After a free
@@ -559,7 +556,7 @@ import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
-import AiShareImage from "~/components/ai/AiShareImage.vue";
+import AiShareReading from "~/components/ai/AiShareReading.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
@@ -842,7 +839,6 @@ const keptPicture = computed(() =>
     ? sharePicture.value.kept
     : null,
 );
-const picture = computed(() => keptPicture.value?.image ?? null);
 /** False while a saved reading's picture is looked up: not drawn twice. */
 const pictureLooked = ref(true);
 
