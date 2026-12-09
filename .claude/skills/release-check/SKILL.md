@@ -68,7 +68,7 @@ the build serves old translations:
 
 ```bash
 rm -rf node_modules/.cache dist .output && pnpm build:e2e
-npx jest --testPathIgnorePatterns "<rootDir>/node_modules/" "<rootDir>/tests/e2e/" "<rootDir>/.delta/" "<rootDir>/.claude/"
+pnpm test
 lsof -iTCP:4173 -sTCP:LISTEN          # must be free or this build
 npx serve dist --listen 4173 --no-port-switching &
 npx playwright test                    # desktop, Pixel 5, iPhone WebKit

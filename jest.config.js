@@ -8,8 +8,11 @@ module.exports = {
   transform: {
     "^.+\\.js$": "babel-jest",
   },
-  testPathIgnorePatterns: ["/node_modules/", "/tests/e2e/", "/.delta/"],
-  collectCoverage: true,
+  testPathIgnorePatterns: ["/node_modules/", "<rootDir>/tests/e2e/"],
+  modulePathIgnorePatterns: [
+    "<rootDir>/(\\.cache|\\.delta|\\.nuxt|\\.output|coverage|dist|test-results)/",
+  ],
+  maxWorkers: 4,
   collectCoverageFrom: [
     "<rootDir>/utils/transformChatData.js",
     "<rootDir>/utils/social/cardData.js",

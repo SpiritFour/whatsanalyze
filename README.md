@@ -58,6 +58,19 @@ $ pnpm start
 $ pnpm generate
 ```
 
+### Tests
+
+| Check | Command |
+| --- | --- |
+| Frontend utilities and importer fixtures | `pnpm test` |
+| Coverage for the core analytics, sharing and evidence utilities | `pnpm test:coverage` |
+| Release and review scripts | `pnpm test:scripts` |
+| Firebase Functions | `npm --prefix functions run build && npm --prefix functions test` |
+| Generated HTML and static assets | `pnpm build:e2e && pnpm test:generated` |
+
+Run a single Jest file with `pnpm test path/to/file.spec.js`. Use
+`pnpm run test --runInBand` when debugging or running on a constrained machine.
+
 ### End-to-end tests
 
 ```bash
