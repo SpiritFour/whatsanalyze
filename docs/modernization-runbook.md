@@ -300,6 +300,9 @@ git diff --check
 assets in `dist`. Put generated HTML assertions here. Use Playwright for
 interactions, layout, browser APIs and other runtime behavior.
 
+Run static generation through `pnpm generate` or `pnpm build:e2e`. These
+commands give V8 enough stack space for Vite's WebLLM worker transform.
+
 On PRs, merge queue runs and manual invocations, [CI](../.github/workflows/ci.yml)
 shares the verified `dist` with four Playwright shards. Each installs the engines
 its tests use and publishes JSON timings, retry results and available traces.
