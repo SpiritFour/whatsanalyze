@@ -109,7 +109,8 @@
   },
   "pnpm": {
     "patchedDependencies": {
-      "rolldown@1.2.9": "patches/rolldown@1.2.9.patch"
+      "rolldown@1.2.9": "patches/rolldown@1.2.9.patch",
+      "@mlc-ai/web-llm@0.2.89": "patches/@mlc-ai__web-llm@0.2.89.patch"
     }
   }
 }
