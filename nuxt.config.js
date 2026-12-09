@@ -397,12 +397,14 @@ export default defineNuxtConfig({
       // Runtimes of features a visitor opts into, too big to download for
       // everyone: the on-device AI model's (WebLLM, 6 MB), the voice
       // transcription's (transformers.js and ONNX Runtime's 26 MB wasm), the
-      // PDF writer's (1.3 MB) and the SQLite that @nuxt/content only needs
-      // when a page's data did not come with it.
+      // PDF writer's (1.3 MB), the PDF's text shaper for Thai and Hindi
+      // (HarfBuzz, named in vite.environments below) and the SQLite that
+      // @nuxt/content only needs when a page's data did not come with it.
       globIgnores: [
         "**/llm.worker-*.js",
         "**/voice.worker-*.js",
         "**/writer.worker-*.js",
+        "**/harfbuzz-*.js",
         "**/sqlite3*",
       ],
       // Every URL on the site ends in a slash (see i18n.trailingSlash), and
@@ -495,6 +497,31 @@ export default defineNuxtConfig({
     server: {
       watch: {
         ignored: ["**/.delta/**", "**/dist/**"],
+      },
+    },
+    // harfbuzzjs finds its wasm next to its own module (import.meta.url),
+    // which Vite's dev-time bundling of dependencies would move away from it.
+    optimizeDeps: {
+      exclude: ["harfbuzzjs"],
+    },
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              // Nuxt names every chunk by its hash alone. The PDF's text
+              // shaper (utils/pdf/shaper.ts, HarfBuzz) gets a name too, so
+              // the service worker can leave it out (workbox.globIgnores):
+              // only a chat in Thai or Hindi needs it.
+              chunkFileNames: (chunk) =>
+                chunk.moduleIds.some((id) =>
+                  id.includes("/node_modules/harfbuzzjs/"),
+                )
+                  ? "_nuxt/harfbuzz-[hash].js"
+                  : "_nuxt/[hash].js",
+            },
+          },
+        },
       },
     },
     css: {

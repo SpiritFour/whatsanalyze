@@ -1,0 +1,45 @@
+{
+  "description": "iPhone in English, a group of three writing Hindi: conjuncts (क्या, प्रिया), vowel signs drawn before their consonant (मिठाई, मिलते), a nukta typed as a mark (ज़रूर), which the PDF draws shaped (utils/pdf/shaper.ts). The encryption notice is attributed to the group, as iOS does.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["अनन्या", "प्रिया", "राहुल"],
+        "messages": 9,
+        "systemMessages": 1,
+        "byAuthor": {
+          "प्रिया": 3,
+          "राहुल": 3,
+          "अनन्या": 3
+        },
+        "first": "2026-03-12 20:15:00",
+        "last": "2026-03-13 08:52:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 0,
+          "deleted": 0,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "प्रिया",
+          "message": "नमस्ते सबको! रविवार को क्रिकेट देखने चलें?"
+        },
+        {
+          "author": "राहुल",
+          "message": "हाँ, ज़रूर। टिकट कौन बुक करेगा?"
+        }
+      ]
+    }
+  ]
+}

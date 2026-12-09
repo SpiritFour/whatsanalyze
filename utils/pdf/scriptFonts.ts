@@ -2,12 +2,14 @@ import { DEFAULT_FONT, PDF_FONT_FAMILY } from "~/utils/pdf/fonts";
 import type { PdfFont } from "~/utils/pdf/fonts";
 import { base64Of, charactersOf } from "~/utils/pdf/chatFonts";
 import { hasRtl, visualOrder } from "~/utils/pdf/bidi";
+import { drawGlyphs } from "~/utils/pdf/glyphs";
 import type { FurnitureDoc } from "~/utils/pdf/furniture";
 import type { MeasuredBlock, TextRun } from "~/utils/pdf/measure";
+import type { Shaper } from "~/utils/pdf/shaper";
 
 /**
  * Fonts for the scripts the default PDF font has no letters for: Japanese,
- * Korean, Chinese and Hebrew (Noto Sans, built by
+ * Korean, Chinese, Hebrew, Thai and Devanagari (Noto Sans, built by
  * scripts/build-pdf-script-fonts.mjs into static/pdf-fonts/).
  *
  * The big ones come in slices: a chat downloads only the slices its letters
@@ -18,11 +20,17 @@ import type { MeasuredBlock, TextRun } from "~/utils/pdf/measure";
  * page splits each line into runs by font, picking per character the way the
  * browser did (`FontPicker`), and the writer draws the runs one after the
  * other. Both sides use the same bytes, so the widths agree.
+ *
+ * Thai and Devanagari runs are shaped as well, by HarfBuzz from the same
+ * bytes (utils/pdf/shaper.ts, loaded only for them), and the writer draws the
+ * glyphs it picks where the browser's own shaping put them.
  */
 
 const BASE = "/pdf-fonts/v1/";
 
 interface Manifest {
+  /** Where a shaped font maps glyph 0: glyph n is this plus n. */
+  puaBase: number;
   fonts: Record<string, { name: string; shaped: boolean; slices: string[] }>;
 }
 
@@ -51,6 +59,47 @@ function loadSlice(file: string): Promise<string> {
   }
   return slice;
 }
+
+let shaperModule: Promise<typeof import("~/utils/pdf/shaper")> | null = null;
+
+/** HarfBuzz, for the first chat in Thai or Hindi: nobody else downloads it. */
+function loadShaperModule() {
+  if (!shaperModule) {
+    shaperModule = import("~/utils/pdf/shaper");
+    shaperModule.catch(() => (shaperModule = null));
+  }
+  return shaperModule;
+}
+
+function bytesOf(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+const openShapers = new Map<string, Shaper>();
+
+/** One shaper per font file, kept for the next export with its words. */
+function shaperFor(
+  module: typeof import("~/utils/pdf/shaper"),
+  file: string,
+  base64: string,
+  puaBase: number,
+): Shaper {
+  let shaper = openShapers.get(file);
+  if (!shaper) {
+    shaper = module.openShaper(bytesOf(base64), puaBase);
+    openShapers.set(file, shaper);
+  }
+  return shaper;
+}
+
+/**
+ * Each shaped font's shapers, per weight. Kept beside the font rather than
+ * in it: the fonts are copied to the writer's worker, and a shaper can't be.
+ */
+const shapers = new WeakMap<PdfFont, { normal: Shaper; bold: Shaper }>();
 
 type Ranges = Array<[number, number]>;
 
@@ -93,6 +142,20 @@ function unicodeRange(ranges: Ranges): string {
 const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const HANGUL = /\p{Script=Hangul}/u;
 const HAN = /\p{Script=Han}/u;
+const THAI = /\p{Script=Thai}/u;
+const DEVANAGARI = /\p{Script=Devanagari}/u;
+
+/** The font a reader's language prefers, where a character is in several. */
+const LOCALE_FONTS: Record<string, string> = {
+  ja: "ja",
+  ko: "ko",
+  zh: "zh",
+  he: "he",
+  th: "th",
+  hi: "deva",
+  mr: "deva",
+  ne: "deva",
+};
 
 /**
  * Which font a character shared by several goes to: the chat's own language
@@ -103,19 +166,25 @@ export function fontOrder(characters: Iterable<number>, locale: string) {
   let kana = false;
   let hangul = false;
   let han = false;
+  let thai = false;
+  let devanagari = false;
   for (const point of characters) {
     const character = String.fromCodePoint(point);
     kana ||= KANA.test(character);
     hangul ||= HANGUL.test(character);
     han ||= HAN.test(character);
+    thai ||= THAI.test(character);
+    devanagari ||= DEVANAGARI.test(character);
   }
   const order: string[] = [];
   if (kana) order.push("ja");
   if (hangul) order.push("ko");
   if (han) order.push("zh");
+  if (thai) order.push("th");
+  if (devanagari) order.push("deva");
   const language = locale.toLowerCase().split("-")[0];
-  if (["ja", "ko", "zh", "he"].includes(language)) order.push(language);
-  order.push("zh", "ja", "ko", "he");
+  if (LOCALE_FONTS[language]) order.push(LOCALE_FONTS[language]);
+  order.push("zh", "ja", "ko", "he", "th", "deva");
   return [...new Set(order)];
 }
 
@@ -135,11 +204,8 @@ export async function loadScriptFonts(
   );
   if (!needed.length) return [];
 
-  const { fonts } = await loadManifest();
-  const order = fontOrder(needed, locale).filter(
-    // A shaped script needs a shaper this build doesn't have yet.
-    (id) => fonts[id] && !fonts[id].shaped,
-  );
+  const { fonts, puaBase } = await loadManifest();
+  const order = fontOrder(needed, locale).filter((id) => fonts[id]);
   const slicesOf = new Map(
     order.map((id) => [id, fonts[id].slices.map((chars) => rangesOf(chars))]),
   );
@@ -159,6 +225,9 @@ export async function loadScriptFonts(
   const list = [...chosen.values()].sort(
     (a, b) => order.indexOf(b.id) - order.indexOf(a.id) || b.n - a.n,
   );
+  const shaping = list.some(({ id }) => fonts[id].shaped)
+    ? loadShaperModule()
+    : null;
   return await Promise.all(
     list.map(async ({ id, n }) => {
       const [normal, bold] = await Promise.all([
@@ -166,7 +235,7 @@ export async function loadScriptFonts(
         loadSlice(`${id}-${n}-700.ttf`),
       ]);
       const coverage = (slicesOf.get(id) as Ranges[])[n];
-      return {
+      const font: PdfFont = {
         family: `WaPdf-${id}-${n}`,
         normal,
         bold,
@@ -174,6 +243,15 @@ export async function loadScriptFonts(
         unicodeRange: unicodeRange(coverage),
         coverage,
       };
+      if (fonts[id].shaped && shaping) {
+        const module = await shaping;
+        font.shaped = true;
+        shapers.set(font, {
+          normal: shaperFor(module, `${id}-${n}-400`, normal, puaBase),
+          bold: shaperFor(module, `${id}-${n}-700`, bold, puaBase),
+        });
+      }
+      return font;
     }),
   );
 }
@@ -220,10 +298,13 @@ const PLAIN = /^[ -\u017f\u2000-\u2027]*$/;
 export class FontPicker {
   private coverage = new Map<string, Ranges | undefined>();
   private faces: PdfFont[];
+  private shapers = new Map<string, { normal: Shaper; bold: Shaper }>();
 
   constructor(fonts: PdfFont[]) {
     for (const font of fonts) {
       if (!font.cssFamily) this.coverage.set(font.family, font.coverage);
+      const shaper = shapers.get(font);
+      if (shaper) this.shapers.set(font.family, shaper);
     }
     this.faces = fonts.filter((font) => font.cssFamily === PDF_FONT_FAMILY);
   }
@@ -249,8 +330,16 @@ export class FontPicker {
     return family;
   }
 
-  /** The runs, or null where the text is one run in its own font. */
-  runs(text: string, family: string, rtl = false): TextRun[] | null {
+  /**
+   * The runs, or null where the text is one run in its own font. Runs in a
+   * shaped font come with their glyphs, in the weight they are drawn in.
+   */
+  runs(
+    text: string,
+    family: string,
+    rtl = false,
+    bold = false,
+  ): TextRun[] | null {
     if (!this.active || PLAIN.test(text)) return null;
     const visual = hasRtl(text) ? visualOrder(text, rtl) : text;
     const runs: TextRun[] = [];
@@ -266,6 +355,13 @@ export class FontPicker {
     if (visual === text && runs.length === 1 && runs[0].family === family) {
       return null;
     }
+    for (const run of runs) {
+      const shaper = this.shapers.get(run.family);
+      if (!shaper) continue;
+      const shaped = shaper[bold ? "bold" : "normal"].shape(run.text);
+      run.glyphs = shaped.pieces;
+      run.advance = shaped.width;
+    }
     return runs;
   }
 
@@ -275,12 +371,15 @@ export class FontPicker {
     for (const block of blocks) {
       for (const item of [...block.items, ...block.continuationItems]) {
         if (item.kind !== "text") continue;
-        const runs = this.runs(item.text, item.fontFamily, item.rtl);
+        const runs = this.runs(item.text, item.fontFamily, item.rtl, item.bold);
         if (runs) item.runs = runs;
       }
     }
   }
 }
+
+/** The documents are in millimetres; font sizes in points. */
+const MM_PER_PT = 25.4 / 72;
 
 /**
  * The page furniture's document, drawing text in runs too: a running title
@@ -299,6 +398,7 @@ export function withScriptRuns(
     setLineWidth: (width: number) => doc.setLineWidth(width),
     line: (...args: any[]) => doc.line(...args),
     getTextWidth: (text: string) => doc.getTextWidth(text),
+    getFontSize: () => doc.getFontSize(),
     splitTextToSize: (text: string, width: number) =>
       doc.splitTextToSize(text, width),
     setFont(name: string, fontStyle?: string) {
@@ -307,9 +407,14 @@ export function withScriptRuns(
       return doc.setFont(name, fontStyle);
     },
     text(text: unknown, x: number, y: number, options: any = {}) {
-      const runs = typeof text === "string" ? picker.runs(text, family) : null;
+      const runs =
+        typeof text === "string"
+          ? picker.runs(text, family, false, style === "bold")
+          : null;
       if (!runs) return doc.text(text, x, y, options);
+      const em = doc.getFontSize() * MM_PER_PT;
       const widths = runs.map((run) => {
+        if (run.glyphs) return (run.advance ?? 0) * em;
         doc.setFont(run.family, style);
         return doc.getTextWidth(run.text);
       });
@@ -317,13 +422,11 @@ export function withScriptRuns(
       const { align, ...rest } = options;
       let left =
         align === "right" ? x - total : align === "center" ? x - total / 2 : x;
+      const visual = { ...rest, isInputVisual: true, isOutputVisual: true };
       runs.forEach((run, index) => {
         doc.setFont(run.family, style);
-        doc.text(run.text, left, y, {
-          ...rest,
-          isInputVisual: true,
-          isOutputVisual: true,
-        });
+        if (run.glyphs) drawGlyphs(doc, run, left, y, em, visual);
+        else doc.text(run.text, left, y, visual);
         left += widths[index];
       });
       return doc.setFont(family, style);
