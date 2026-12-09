@@ -37,6 +37,51 @@ export default {
     ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
   },
   exportGuidePage: {
+    compareEyebrow: "Other tools",
+    compareTitle: "WhatsAnalyze compared with other tools",
+    compareText:
+      "After exporting, people also look at these tools. What each one reads, whether your chat stays on your device, what you get and what it costs.",
+    compareBrandonLink: "WhatsAnalyze and What Brandon Thinks in detail",
+    compareSourceLead: "From each tool's own pages, read on {date}:",
+    compare: {
+      reads: {
+        label: "Reads",
+        us: "WhatsApp's own export (.zip or .txt)",
+        exporter:
+          "Mainly your phone's WhatsApp database (Android, with its key) or an iPhone backup made on a computer",
+        chatgpt: "An export you upload",
+        brandon: "An export or a screen recording you upload",
+        chatstats: "An export you upload",
+      },
+      local: {
+        label: "Chat stays on your device",
+        us: "Yes. Only the cloud AI, if you choose it, gets anonymized excerpts, processed by Anthropic or OpenAI",
+        exporter: "Yes: you run it on your own computer",
+        chatgpt:
+          "No: uploaded to OpenAI. On Free, Plus and Pro it may be used to train models unless you turn that off",
+        brandon:
+          "No: uploaded to its servers, deleted within 7 days of your latest report",
+        chatstats:
+          "No: uploaded to its servers. AI summaries by Claude, GPT or Grok",
+      },
+      gets: {
+        label: "What you get",
+        us: "Statistics, AI answers about the chat, the chat as a PDF, a court evidence PDF",
+        exporter: "Your chat history as HTML, JSON or text",
+        chatgpt: "Answers to whatever you ask about the chat",
+        brandon: "A report with an AI's opinion on your chat",
+        chatstats: "Statistics, activity heatmaps and AI summaries",
+      },
+      price: {
+        label: "Price",
+        us: "Statistics and on-device AI free. PDF {pdfPrice} once, Pro {proPrice} a month",
+        exporter: "Free and open source (MIT licence)",
+        chatgpt: "Free plan: 3 file uploads a day",
+        brandon:
+          "No single price: depends on your country and chat, shown before you pay",
+        chatstats: "Free: 3 chat uploads. Paid plans from $5 a month",
+      },
+    },
     heroCta: "Already exported? Open your chat",
     checkedNote: "Steps checked against WhatsApp's Help Center on {date}",
     phoneTitle: "Step by step on iPhone and Android",

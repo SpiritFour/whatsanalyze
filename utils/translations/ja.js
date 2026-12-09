@@ -33,6 +33,50 @@ export default {
     ctaNote: "ブラウザで読み込み · .zipまたはmain.jsonl · 無料の統計",
   },
   exportGuidePage: {
+    compareEyebrow: "ほかのツール",
+    compareTitle: "WhatsAnalyzeとほかのツールの比較",
+    compareText:
+      "書き出したあと、これらのツールも検討する人が多くいます。それぞれが何を読み込むか、チャットが端末に残るか、何が得られるか、費用はいくらかをまとめました。",
+    compareBrandonLink: "WhatsAnalyzeとWhat Brandon Thinksの詳しい比較",
+    compareSourceLead: "各ツールの公式ページより（{date}確認）：",
+    compare: {
+      reads: {
+        label: "読み込むもの",
+        us: "WhatsApp本体の書き出しファイル（.zipまたは.txt）",
+        exporter:
+          "主にスマホのWhatsAppデータベース（Androidは鍵も必要）、またはパソコンで作ったiPhoneのバックアップ",
+        chatgpt: "アップロードした書き出しファイル",
+        brandon: "アップロードした書き出しファイルか画面収録",
+        chatstats: "アップロードした書き出しファイル",
+      },
+      local: {
+        label: "チャットが端末に残る",
+        us: "はい。クラウドAIを選んだ場合のみ、匿名化された抜粋が送られ、AnthropicまたはOpenAIが処理します",
+        exporter: "はい：自分のパソコンで実行します",
+        chatgpt:
+          "いいえ：OpenAIにアップロードされます。Free・Plus・Proでは、オフにしない限りモデルの学習に使われることがあります",
+        brandon:
+          "いいえ：同社のサーバーにアップロードされ、最後のレポートから7日以内に削除されます",
+        chatstats:
+          "いいえ：同社のサーバーにアップロードされます。AI要約はClaude、GPT、Grokによるもの",
+      },
+      gets: {
+        label: "得られるもの",
+        us: "統計、チャットについてのAIの回答、チャットのPDF、証拠用PDF",
+        exporter: "チャット履歴（HTML、JSON、テキスト）",
+        chatgpt: "チャットについて質問したことへの回答",
+        brandon: "チャットについてのAIの意見をまとめたレポート",
+        chatstats: "統計、アクティビティのヒートマップ、AI要約",
+      },
+      price: {
+        label: "料金",
+        us: "統計と端末内AIは無料。PDFは{pdfPrice}（買い切り）、Proは月{proPrice}",
+        exporter: "無料のオープンソース（MITライセンス）",
+        chatgpt: "Freeプラン：1日3ファイルまでアップロード可",
+        brandon: "一律の価格なし：国とチャットにより異なり、支払い前に表示",
+        chatstats: "無料：チャット3件までアップロード可。有料プランは月$5から",
+      },
+    },
     heroCta: "すでに書き出し済みですか？ チャットを開く",
     checkedNote: "WhatsAppのヘルプセンターと照合した手順（{date}確認）",
     phoneTitle: "iPhoneとAndroidでの手順",

@@ -33,6 +33,49 @@ export default {
     ctaNote: "קריאה בדפדפן · .zip או main.jsonl · סטטיסטיקות בחינם",
   },
   exportGuidePage: {
+    compareEyebrow: "כלים אחרים",
+    compareTitle: "WhatsAnalyze בהשוואה לכלים אחרים",
+    compareText:
+      "אחרי הייצוא, אנשים בודקים גם את הכלים האלה. מה כל אחד קורא, האם הצ'אט נשאר במכשיר שלכם, מה מקבלים וכמה זה עולה.",
+    compareBrandonLink: "WhatsAnalyze ו-What Brandon Thinks בפירוט",
+    compareSourceLead: "מהעמודים של כל כלי, נקראו ב-{date}:",
+    compare: {
+      reads: {
+        label: "קורא",
+        us: "הייצוא של WhatsApp עצמו (.zip או .txt)",
+        exporter:
+          "בעיקר את מסד הנתונים של WhatsApp בטלפון (Android, עם המפתח שלו) או גיבוי iPhone שנעשה במחשב",
+        chatgpt: "ייצוא שאתם מעלים",
+        brandon: "ייצוא או הקלטת מסך שאתם מעלים",
+        chatstats: "ייצוא שאתם מעלים",
+      },
+      local: {
+        label: "הצ'אט נשאר במכשיר שלכם",
+        us: "כן. רק ה-AI בענן, אם תבחרו בו, מקבל קטעים אנונימיים, ש-Anthropic או OpenAI מעבדים",
+        exporter: "כן: אתם מריצים אותו במחשב שלכם",
+        chatgpt:
+          "לא: מועלה ל-OpenAI. ב-Free,\u200f Plus ו-Pro הוא עשוי לשמש לאימון מודלים אם לא תכבו את זה",
+        brandon: "לא: מועלה לשרתים שלו ונמחק תוך 7 ימים מהדוח האחרון שלכם",
+        chatstats:
+          "לא: מועלה לשרתים שלו. סיכומי AI של Claude,\u200f GPT או Grok",
+      },
+      gets: {
+        label: "מה מקבלים",
+        us: "סטטיסטיקות, תשובות AI על הצ'אט, הצ'אט כ-PDF, PDF ראיה לבית משפט",
+        exporter: "היסטוריית הצ'אט כ-HTML,\u200f JSON או טקסט",
+        chatgpt: "תשובות לכל מה שתשאלו על הצ'אט",
+        brandon: "דוח עם דעה של AI על הצ'אט שלכם",
+        chatstats: "סטטיסטיקות, מפות חום של פעילות וסיכומי AI",
+      },
+      price: {
+        label: "מחיר",
+        us: "סטטיסטיקות ו-AI במכשיר בחינם. PDF ב-{pdfPrice} חד-פעמי, Pro ב-{proPrice} לחודש",
+        exporter: "חינמי וקוד פתוח (רישיון MIT)",
+        chatgpt: "תוכנית Free: 3 העלאות קבצים ביום",
+        brandon: "אין מחיר אחד: תלוי במדינה ובצ'אט, מוצג לפני התשלום",
+        chatstats: "חינם: 3 העלאות צ'אט. תוכניות בתשלום החל מ-$5 לחודש",
+      },
+    },
     heroCta: "כבר ייצאתם? פתחו את הצ'אט שלכם",
     checkedNote: "השלבים נבדקו מול מרכז העזרה של WhatsApp ב-{date}",
     phoneTitle: "שלב אחר שלב ב-iPhone וב-Android",

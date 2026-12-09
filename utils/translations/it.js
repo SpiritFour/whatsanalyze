@@ -31,6 +31,52 @@ export default {
     ctaNote: "Lettura nel browser · ZIP o main.jsonl · Statistiche gratuite",
   },
   exportGuidePage: {
+    compareEyebrow: "Altri strumenti",
+    compareTitle: "WhatsAnalyze a confronto con altri strumenti",
+    compareText:
+      "Dopo l'esportazione, molti guardano anche questi strumenti. Cosa legge ognuno, se la tua chat resta sul tuo dispositivo, cosa ottieni e quanto costa.",
+    compareBrandonLink: "WhatsAnalyze e What Brandon Thinks nel dettaglio",
+    compareSourceLead: "Dalle pagine di ciascuno strumento, lette il {date}:",
+    compare: {
+      reads: {
+        label: "Legge",
+        us: "L'esportazione di WhatsApp stesso (.zip o .txt)",
+        exporter:
+          "Soprattutto il database WhatsApp del telefono (Android, con la sua chiave) o un backup dell'iPhone fatto al computer",
+        chatgpt: "Un'esportazione che carichi",
+        brandon:
+          "Un'esportazione o una registrazione dello schermo che carichi",
+        chatstats: "Un'esportazione che carichi",
+      },
+      local: {
+        label: "La chat resta sul tuo dispositivo",
+        us: "Sì. Solo l'IA nel cloud, se la scegli, riceve estratti anonimizzati, elaborati da Anthropic o OpenAI",
+        exporter: "Sì: lo esegui sul tuo computer",
+        chatgpt:
+          "No: caricata su OpenAI. Con Free, Plus e Pro può servire ad addestrare i modelli se non lo disattivi",
+        brandon:
+          "No: caricata sui suoi server, cancellata entro 7 giorni dal tuo ultimo report",
+        chatstats:
+          "No: caricata sui suoi server. Riassunti IA con Claude, GPT o Grok",
+      },
+      gets: {
+        label: "Cosa ottieni",
+        us: "Statistiche, risposte dell'IA sulla chat, la chat in PDF, un PDF come prova in tribunale",
+        exporter: "La cronologia della chat in HTML, JSON o testo",
+        chatgpt: "Risposte a qualsiasi domanda sulla chat",
+        brandon: "Un report con l'opinione di un'IA sulla tua chat",
+        chatstats: "Statistiche, mappe di attività e riassunti IA",
+      },
+      price: {
+        label: "Prezzo",
+        us: "Statistiche e IA sul dispositivo gratis. PDF {pdfPrice} una tantum, Pro {proPrice} al mese",
+        exporter: "Gratis e open source (licenza MIT)",
+        chatgpt: "Piano Free: 3 file caricati al giorno",
+        brandon:
+          "Nessun prezzo unico: dipende da paese e chat, mostrato prima di pagare",
+        chatstats: "Gratis: 3 chat caricate. Piani a pagamento da 5 $ al mese",
+      },
+    },
     heroCta: "Già esportata? Apri la tua chat",
     checkedNote:
       "Passaggi verificati sul Centro assistenza di WhatsApp il {date}",
