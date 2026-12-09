@@ -1608,6 +1608,8 @@ export default {
     privateDownload: "Funciona en este dispositivo, unos {gb} GB de descarga",
     privateDownloaded: "Funciona en este dispositivo, ya descargado",
     privateUnavailable: "Funciona en este dispositivo, no disponible aquí",
+    privateEnglish:
+      "El análisis será en inglés: el modelo pequeño del dispositivo solo escribe en unos pocos idiomas",
     localTitle: "O ejecútala en este dispositivo",
     localTag: "MÁXIMA PRIVACIDAD · FUNCIONA SIN CONEXIÓN",
     localPro1: "Nada sale de tu dispositivo, ni siquiera anonimizado",

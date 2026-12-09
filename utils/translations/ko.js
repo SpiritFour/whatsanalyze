@@ -1609,6 +1609,8 @@ export default {
     privateDownload: "이 기기에서 실행됨, 약 {gb}GB 다운로드",
     privateDownloaded: "이 기기에서 실행됨, 이미 다운로드됨",
     privateUnavailable: "이 기기에서 실행됨, 여기서는 사용할 수 없음",
+    privateEnglish:
+      "분석 결과는 영어로 나와요. 기기에서 실행되는 작은 모델은 한국어를 지원하지 않아요",
     localTitle: "대신 이 기기에서 실행하기",
     localTag: "최대 개인정보 보호 · 오프라인에서도 작동",
     localPro1: "기기 밖으로 아무것도 나가지 않아요. 익명화된 것도 포함해서요.",

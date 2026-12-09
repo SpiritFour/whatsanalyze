@@ -190,6 +190,31 @@ test.describe("the AI in the site's newer languages", () => {
     expect(fetched).toEqual(["/sample/ai/en.json"]);
   });
 
+  test("private mode says it reads in English where the device model can't write the language", async ({
+    page,
+  }) => {
+    // On device the reading is in English for these locales
+    // (onDeviceLanguage), never sent to the cloud instead: said before
+    // anyone downloads the model.
+    for (const [path, title, note, shown] of [
+      ["/ja/", "プライベートモード", "分析は英語で表示されます", true],
+      ["/he/", "מצב פרטי", "הקריאה תהיה באנגלית", true],
+      ["/de/", "Privater Modus", "Die Auswertung ist auf Englisch", false],
+    ]) {
+      await page.goto(`${path}tools/ai-chat-analyzer/`);
+      await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+      const toggle = page.getByRole("button", {
+        name: new RegExp(`^${title}`),
+      });
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      const card = page.locator("#ai-private-mode");
+      await expect(card.locator(".mode-card__con").first()).toBeVisible();
+      if (shown) await expect(card).toContainText(note);
+      else await expect(card).not.toContainText(note);
+    }
+  });
+
   test("Traditional Chinese is tagged for its own glyphs", async ({ page }) => {
     const { calls, report } = await getPreview(
       page,

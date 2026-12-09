@@ -1625,6 +1625,8 @@ export default {
     privateDownload: "Läuft auf diesem Gerät, etwa {gb} GB Download",
     privateDownloaded: "Läuft auf diesem Gerät, schon heruntergeladen",
     privateUnavailable: "Läuft auf diesem Gerät, hier nicht verfügbar",
+    privateEnglish:
+      "Die Auswertung ist auf Englisch: Das kleine Modell auf dem Gerät schreibt nur wenige Sprachen",
     localTitle: "Stattdessen auf diesem Gerät ausführen",
     localTag: "MAXIMALE PRIVATSPHÄRE · FUNKTIONIERT OFFLINE",
     localPro1: "Nichts verlässt dein Gerät – nicht einmal anonymisiert",

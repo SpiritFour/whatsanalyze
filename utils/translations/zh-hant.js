@@ -1518,6 +1518,7 @@ export default {
     privateDownload: "在這台裝置上執行，需下載約 {gb} GB",
     privateDownloaded: "在這台裝置上執行，已下載",
     privateUnavailable: "在這台裝置上執行，此處無法使用",
+    privateEnglish: "解讀會以英文呈現：裝置上的小型模型不支援中文",
     localTitle: "改在這台裝置上執行",
     localTag: "最高隱私・可離線運作",
     localPro1: "內容完全不會離開你的裝置——連匿名化後的內容也不會",
