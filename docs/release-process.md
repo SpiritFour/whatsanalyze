@@ -14,7 +14,7 @@ the PR, before the merge.
    | Check | Workflow | What it proves |
    | --- | --- | --- |
    | `ci` | `ci.yml` | Formatting, lint, frontend and release-script tests, Firebase Functions build and tests, and generated-site verification |
-   | `e2e` | `ci.yml` | All four Playwright shards passed against the verified build from the `build` job, including desktop Chromium, mobile Chromium (`@mobile`) and iPhone WebKit (`@ios`) |
+   | `e2e` | `ci.yml` | All three Chromium shards (desktop and `@mobile`) and the iPhone WebKit job (`@ios`) passed against the verified build |
    | `ios-safari` | `ios-safari.yml` | For PRs touching the PDF, file import, sharing or the AI: the scripted checks in a real iOS Simulator's Safari on a macOS runner |
    | `release-gate` | `release-gate.yml` | No GA4 event disappears |
    | `ai-review` | `ai-review.yml` | The local AI review (below) is OK, for this exact commit |

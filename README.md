@@ -69,10 +69,11 @@ SPA, and `nuxt dev` compiles each route the first time it is asked for, which
 used to cost the suite minutes of waiting. Playwright builds it and serves
 `dist` on port 4173 for you, so `pnpm test:e2e` on its own is all you need.
 
-GitHub Actions generates and verifies the site once. Four Playwright shards
-use that build, install the browser engines their cases need, and upload JSON
-timings, retries and available traces. After running `pnpm build:e2e` locally,
-replay a shard with `E2E_PREBUILT=1 pnpm test:e2e --shard=1/4`.
+GitHub Actions generates and verifies the site once. Three Chromium shards and
+one iPhone WebKit job use that build and upload JSON timings, retries and
+available traces. After `pnpm build:e2e`, replay a Chromium shard with
+`E2E_PREBUILT=1 pnpm test:e2e --project=desktop --project=mobile --shard=1/3`
+or the WebKit job with `E2E_PREBUILT=1 pnpm test:e2e --project=iphone-webkit`.
 For concurrent local shards, start one server and give each shard a separate
 `--output` directory for its traces.
 

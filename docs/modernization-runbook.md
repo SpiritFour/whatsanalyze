@@ -304,9 +304,9 @@ Run static generation through `pnpm generate` or `pnpm build:e2e`. These
 commands give V8 enough stack space for Vite's WebLLM worker transform.
 
 On PRs, merge queue runs and manual invocations, [CI](../.github/workflows/ci.yml)
-shares the verified `dist` with four Playwright shards. Each installs the engines
-its tests use and checks that they can start before installing system packages.
-Each shard publishes JSON timings, retry results and available traces.
+shares the verified `dist` with three Chromium shards and one iPhone WebKit job.
+Each checks that its browser can start before installing system packages, then
+publishes JSON timings, retry results and available traces.
 On pushes to `main`, CI runs lint, unit, Functions and build checks.
 
 ```bash
@@ -315,14 +315,18 @@ nix develop --command pnpm test:e2e
 ```
 
 Playwright serves `dist` on port 4173. Set `E2E_PREBUILT=1` to test a `dist` you
-just built and verified. `--shard=1/4` through `--shard=4/4` replay individual
-shards.
+just built and verified. Select `--project=desktop --project=mobile` with
+`--shard=1/3` through `--shard=3/3` to replay a Chromium shard. Select
+`--project=iphone-webkit` to replay the WebKit job.
 
 Stripe, PayPal and the Firebase callables are stubbed in `fixtures.js`, which
 also fails any test that produced an uncaught runtime error.
 
 Tests tagged `@mobile` run in mobile Chromium and those tagged `@ios` run in
 iPhone WebKit. Use `@phone-only` for cases that apply only to phone viewports.
+When adding a Playwright project, update the CI matrix to run it. Use the JSON
+reports to identify slow or retried cases and check which regression each covers
+before changing the suite.
 
 Visual snapshots were removed because Linux and macOS font/layout rendering
 differed by a pixel and made CI unreliable. Functional browser assertions are
