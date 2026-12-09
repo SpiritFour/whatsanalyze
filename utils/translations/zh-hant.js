@@ -797,6 +797,15 @@ export default {
   pdfMediaIncluded: "已包含 {total} 個媒體檔案中的 {found} 個",
   pdfMediaMissing:
     "匯出檔中缺少此聊天所參照的 {missing} 個檔案。PDF 可以列出它們，但無法顯示。若要納入這些檔案，請在 WhatsApp 中重新匯出聊天，並選擇「包含媒體」。",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "PDF 還無法印出這段聊天的語言",
+    languages: "PDF 字型還沒有的文字：{languages}",
+    body: "預覽使用你裝置上的字型，所以看起來正常。PDF 使用自己的字型，還沒有這種語言的文字，你的訊息會變成空白。所以我們暫時不提供這段聊天的 PDF。",
+    imageHint: "把結果存成圖片可以正常使用：請點上方的「{button}」。",
+    toolNote:
+      "下方預覽看起來正常，但 PDF 會把你的訊息印成空白，所以這段聊天暫時不提供下載。",
+  },
   pdfStyleCourtHint:
     "樸素的黑白逐字稿，附帶完整性雜湊、附件索引與簽名頁，專為法院與主管機關設計。",
   pdfStyleCourtFeature1: "附有精確時間戳記的編號行（YYYY-MM-DD HH:mm:ss）",

@@ -864,6 +864,15 @@ export default {
   pdfMediaIncluded: "{found} of {total} media files included",
   pdfMediaMissing:
     "Missing from your export: {missing} of the files this chat refers to. The PDF can list them but not show them. To include them, export the chat again in WhatsApp with “Include media”.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "The PDF can't print this chat's language yet",
+    languages: "Not in the PDF font yet: {languages}",
+    body: "The preview uses your device's fonts, so it looks right. The PDF uses its own font, which has no letters for this language yet, so your messages would come out blank. That's why we don't offer the PDF for this chat for now.",
+    imageHint: "Saving your results as an image works: use “{button}” above.",
+    toolNote:
+      "The preview below looks right, but the PDF would print your messages blank, so the download isn't offered for this chat yet.",
+  },
   pdfStyleCourtHint:
     "Sober black-and-white transcript with integrity hash, exhibit index and signature page — made for courts and authorities.",
   pdfStyleCourtFeature1:

@@ -862,6 +862,16 @@ export default {
   pdfMediaIncluded: "{found} de {total} archivos multimedia incluidos",
   pdfMediaMissing:
     "Faltan en tu exportación: {missing} de los archivos a los que se refiere el chat. El PDF puede listarlos, pero no mostrarlos. Para incluirlos, vuelve a exportar el chat en WhatsApp con «Incluir archivos».",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "El PDF todavía no puede imprimir el idioma de este chat",
+    languages: "Aún no está en la fuente del PDF: {languages}",
+    body: "La vista previa usa las fuentes de tu dispositivo, por eso se ve bien. El PDF usa su propia fuente, que todavía no tiene letras para este idioma, así que tus mensajes saldrían en blanco. Por eso, de momento, no ofrecemos el PDF para este chat.",
+    imageHint:
+      "Guardar tus resultados como imagen sí funciona: usa «{button}» más arriba.",
+    toolNote:
+      "La vista previa de abajo se ve bien, pero el PDF imprimiría tus mensajes en blanco, así que todavía no ofrecemos la descarga para este chat.",
+  },
   pdfStyleCourtHint:
     "Transcripción sobria en blanco y negro con hash de integridad, índice de anexos y espacio para la firma: para juzgados y autoridades.",
   pdfStyleCourtFeature1:

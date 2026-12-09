@@ -1,0 +1,44 @@
+import { toRaw } from "vue";
+import { FONT_COVERAGE } from "~/utils/pdf/chatFontCoverage";
+import { findScriptGap } from "~/utils/pdf/scriptGap";
+
+/**
+ * Where the PDF can't print a chat's letters (utils/pdf/scriptGap.js), for
+ * the PDF dialog and the WhatsApp-to-PDF tool.
+ */
+
+export interface ScriptGap {
+  /** Languages ("ja", "ko", "zh", "he", "th") or scripts ("Deva", "Arab"). */
+  scripts: string[];
+  /** Messages with letters the PDF can't draw, of `total` with text. */
+  messages: number;
+  total: number;
+  /** A name has them: it would be missing from the cover and the bubbles. */
+  names: boolean;
+}
+
+/**
+ * What every PDF can draw: the default font. The chat tool's other fonts are
+ * only offered when they cover the chat (utils/pdf/chatFonts.ts), and fall
+ * back to this one.
+ */
+const DRAWABLE = FONT_COVERAGE.default;
+
+// One answer per chat: the dialog and the tool ask about the same one.
+const cache = new WeakMap<object, ScriptGap | null>();
+
+/** The chat's gap, or null when the PDF can print all of it. */
+export function pdfScriptGap(chat: any): ScriptGap | null {
+  const raw = chat && toRaw(chat);
+  if (!raw?.chatObject) return null;
+  if (cache.has(raw)) return cache.get(raw) ?? null;
+  const gap = findScriptGap(
+    {
+      messages: raw.chatObject.map((message: any) => message.message),
+      names: Object.keys(raw.personColorMap || {}),
+    },
+    DRAWABLE,
+  ) as ScriptGap | null;
+  cache.set(raw, gap);
+  return gap;
+}
