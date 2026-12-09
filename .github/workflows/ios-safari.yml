@@ -87,14 +87,19 @@ jobs:
             echo "::error::No iOS 26 simulator runtime on this runner image. Pin an image or Xcode that has one (see 'Xcode and simulators' above)."
             exit 1
           fi
+          # The newest "iPhone NN Pro" (the device the docs check on).
           type=$(xcrun simctl list devicetypes -j \
-            | jq -r '[.devicetypes[] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .identifier')
+            | jq -r '[.devicetypes[] | select(.name | test("^iPhone [0-9]+ Pro$"))]
+                | sort_by(.name | capture("(?<n>[0-9]+)").n | tonumber) | last | .identifier')
           udid=$(xcrun simctl create "CI iPhone" "$type" "$runtime")
           echo "IOS_SIM_DEVICE=$udid" >> "$GITHUB_ENV"
           echo "Simulator $udid: $type on $runtime"
       - name: Allow WebDriver for Safari
         run: sudo safaridriver --enable
       - name: Build the site
+        # Node's default heap is too small for nuxt generate on this runner.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: pnpm build:e2e
       - name: iOS Safari checks
         env:
