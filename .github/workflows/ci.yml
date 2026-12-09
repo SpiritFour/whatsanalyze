@@ -124,7 +124,11 @@ jobs:
           pnpm exec playwright test --list --shard="$E2E_SHARD" --reporter=json > "$RUNNER_TEMP/playwright-tests.json"
           browsers=$(node scripts/e2e-browsers.js "$RUNNER_TEMP/playwright-tests.json")
           read -r -a engines <<< "$browsers"
-          pnpm exec playwright install --with-deps --only-shell "${engines[@]}"
+          pnpm exec playwright install --only-shell "${engines[@]}"
+          if ! node scripts/check-e2e-browsers.js "${engines[@]}"; then
+            pnpm exec playwright install-deps "${engines[@]}"
+            node scripts/check-e2e-browsers.js "${engines[@]}"
+          fi
       - uses: actions/download-artifact@v4
         with:
           name: e2e-site

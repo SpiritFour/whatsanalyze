@@ -305,7 +305,8 @@ commands give V8 enough stack space for Vite's WebLLM worker transform.
 
 On PRs, merge queue runs and manual invocations, [CI](../.github/workflows/ci.yml)
 shares the verified `dist` with four Playwright shards. Each installs the engines
-its tests use and publishes JSON timings, retry results and available traces.
+its tests use and checks that they can start before installing system packages.
+Each shard publishes JSON timings, retry results and available traces.
 On pushes to `main`, CI runs lint, unit, Functions and build checks.
 
 ```bash
