@@ -27,6 +27,15 @@ export interface StoryContext {
   isSample: ComputedRef<boolean>;
   /** The guesses so far, by question. */
   guesses: Record<string, { picked: string; right: boolean }>;
+  /**
+   * The illustrated share picture (utils/wrapped/picture.ts): whether to ask
+   * the reader for it now (their own story, not asked before), and their
+   * answer.
+   */
+  picture?: {
+    ask: ComputedRef<boolean>;
+    answer: (_granted: boolean) => void;
+  };
 }
 
 export const STORY_CONTROLS: InjectionKey<StoryControls> =

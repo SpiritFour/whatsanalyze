@@ -94,6 +94,18 @@ const aiFreeCoachDailyLimit = defineInt("AI_FREE_COACH_DAILY_LIMIT", {
   default: 600,
 });
 /**
+ * Wrapped's illustrated share pictures (createShareImage, shareImage.ts):
+ * free for everyone who says yes to them, so counted per visitor (by IP)
+ * and across everyone per UTC day, apart from the readings' and the
+ * subscribers' pictures, so a Wrapped rush never locks a subscriber out.
+ */
+export const aiWrappedPicturePerIp = defineInt("AI_WRAPPED_PICTURE_PER_IP", {
+  default: 2,
+});
+const aiWrappedPictureDailyLimit = defineInt("AI_WRAPPED_PICTURE_DAILY_LIMIT", {
+  default: 500,
+});
+/**
  * The iOS app's free previews and coach replies, counted like the website's
  * (per IP and across everyone, per UTC day) but apart from them, so the
  * app's can be tuned or turned off without touching the site's, and a rush
@@ -247,14 +259,24 @@ const FREE_USES = {
     daily: aiAppFreeCoachDailyLimit,
     cap: "AI_APP_FREE_COACH_DAILY_LIMIT",
   },
+  wrappedPicture: {
+    collection: "aiWrappedPictureUsage",
+    perIp: aiWrappedPicturePerIp,
+    daily: aiWrappedPictureDailyLimit,
+    cap: "AI_WRAPPED_PICTURE_DAILY_LIMIT",
+  },
 };
+
+/** The visitor's document for a free use today: the IP hashed with the day. */
+const freeId = (day: string, ip: string) =>
+  createHash("sha256").update(`${day}:${ip}`).digest("hex");
 
 /**
  * Count a free use against the visitor's and everyone's daily allowance, and
  * say how many the visitor has left. The IP is hashed with the day, so
  * nothing stored can be tied back to an address or followed across days.
  */
-async function takeFree(
+export async function takeFree(
   kind: keyof typeof FREE_USES,
   ip: string,
 ): Promise<{
@@ -264,7 +286,7 @@ async function takeFree(
 }> {
   const use = FREE_USES[kind];
   const day = today();
-  const id = createHash("sha256").update(`${day}:${ip}`).digest("hex");
+  const id = freeId(day, ip);
   // Enough to tell visitors apart in the logs, only within the same day.
   const visitor = id.slice(0, 12);
   const ref = db.collection(use.collection).doc(id);
@@ -287,6 +309,30 @@ async function takeFree(
     warnNearCap(use.cap, usedByAll + 1, use.daily.value());
     return { taken: "ok", left: perIp - used - 1, visitor };
   });
+}
+
+/**
+ * Give a free use back when nothing came of it (the model drew no picture),
+ * to the visitor and to everyone's count for the day.
+ */
+export async function returnFree(kind: keyof typeof FREE_USES, ip: string) {
+  const day = today();
+  const ref = db.collection(FREE_USES[kind].collection).doc(freeId(day, ip));
+  const globalRef = db.collection("aiUsageGlobal").doc(kind);
+  await db
+    .runTransaction(async (tx) => {
+      const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
+      const used = mine.data()?.count ?? 0;
+      const usedByAll = usedToday(all.data());
+      if (used > 0) tx.set(ref, { count: used - 1 }, { merge: true });
+      if (usedByAll > 0) tx.set(globalRef, { day, count: usedByAll - 1 });
+    })
+    .catch((error) =>
+      logger.warn("Could not return a free use", {
+        kind,
+        error: error?.message,
+      }),
+    );
 }
 
 const credentialsSchema = z.object(credentialFields);
