@@ -33,6 +33,52 @@ export default {
       "Lecture dans ton navigateur · ZIP ou main.jsonl · Statistiques gratuites",
   },
   exportGuidePage: {
+    compareEyebrow: "Autres outils",
+    compareTitle: "WhatsAnalyze comparé à d'autres outils",
+    compareText:
+      "Après l'export, beaucoup regardent aussi ces outils. Ce que chacun lit, si votre discussion reste sur votre appareil, ce que vous obtenez et ce que ça coûte.",
+    compareBrandonLink: "WhatsAnalyze et What Brandon Thinks en détail",
+    compareSourceLead: "D'après les pages de chaque outil, lues le {date} :",
+    compare: {
+      reads: {
+        label: "Lit",
+        us: "L'export de WhatsApp lui-même (.zip ou .txt)",
+        exporter:
+          "Surtout la base de données WhatsApp du téléphone (Android, avec sa clé) ou une sauvegarde d'iPhone faite sur ordinateur",
+        chatgpt: "Un export que vous envoyez",
+        brandon: "Un export ou un enregistrement d'écran que vous envoyez",
+        chatstats: "Un export que vous envoyez",
+      },
+      local: {
+        label: "La discussion reste sur votre appareil",
+        us: "Oui. Seule l'IA dans le cloud, si vous la choisissez, reçoit des extraits anonymisés, traités par Anthropic ou OpenAI",
+        exporter: "Oui : vous le lancez sur votre propre ordinateur",
+        chatgpt:
+          "Non : envoyée à OpenAI. Avec Free, Plus et Pro, elle peut servir à entraîner les modèles si vous ne le désactivez pas",
+        brandon:
+          "Non : envoyée sur ses serveurs, supprimée dans les 7 jours après votre dernier rapport",
+        chatstats:
+          "Non : envoyée sur ses serveurs. Résumés IA par Claude, GPT ou Grok",
+      },
+      gets: {
+        label: "Ce que vous obtenez",
+        us: "Statistiques, réponses de l'IA sur la discussion, la discussion en PDF, un PDF de preuve judiciaire",
+        exporter: "Votre historique en HTML, JSON ou texte",
+        chatgpt: "Des réponses à vos questions sur la discussion",
+        brandon: "Un rapport avec l'avis d'une IA sur votre discussion",
+        chatstats: "Statistiques, cartes d'activité et résumés IA",
+      },
+      price: {
+        label: "Prix",
+        us: "Statistiques et IA sur l'appareil gratuites. PDF {pdfPrice} en achat unique, Pro {proPrice} par mois",
+        exporter: "Gratuit et open source (licence MIT)",
+        chatgpt: "Offre Free : 3 fichiers envoyés par jour",
+        brandon:
+          "Pas de prix unique : dépend du pays et de la discussion, affiché avant de payer",
+        chatstats:
+          "Gratuit : 3 discussions envoyées. Offres payantes dès 5 $ par mois",
+      },
+    },
     heroCta: "Déjà exporté ? Ouvrez votre discussion",
     checkedNote: "Étapes vérifiées le {date} sur les Pages d'aide WhatsApp",
     phoneTitle: "Pas à pas sur iPhone et Android",

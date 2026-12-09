@@ -29,6 +29,48 @@ export default {
     ctaNote: "在瀏覽器中讀取 · .zip 或 main.jsonl · 免費統計",
   },
   exportGuidePage: {
+    compareEyebrow: "其他工具",
+    compareTitle: "WhatsAnalyze 與其他工具比較",
+    compareText:
+      "匯出之後，很多人也會看看這些工具。每個工具讀取什麼、聊天是否留在你的裝置上、你會得到什麼，以及費用多少。",
+    compareBrandonLink: "WhatsAnalyze 與 What Brandon Thinks 詳細比較",
+    compareSourceLead: "依各工具自己的網頁，於 {date} 查閱：",
+    compare: {
+      reads: {
+        label: "讀取內容",
+        us: "WhatsApp 本身的匯出檔（.zip 或 .txt）",
+        exporter:
+          "主要是手機的 WhatsApp 資料庫（Android 需要金鑰），或在電腦上建立的 iPhone 備份",
+        chatgpt: "你上傳的匯出檔",
+        brandon: "你上傳的匯出檔或螢幕錄影",
+        chatstats: "你上傳的匯出檔",
+      },
+      local: {
+        label: "聊天留在你的裝置上",
+        us: "是。只有在你選擇雲端 AI 時，它才會收到匿名化的片段，由 Anthropic 或 OpenAI 處理",
+        exporter: "是：在你自己的電腦上執行",
+        chatgpt:
+          "否：上傳到 OpenAI。Free、Plus 和 Pro 方案若不關閉，可能用於訓練模型",
+        brandon: "否：上傳到其伺服器，在你最後一份報告後 7 天內刪除",
+        chatstats: "否：上傳到其伺服器。AI 摘要由 Claude、GPT 或 Grok 產生",
+      },
+      gets: {
+        label: "你會得到",
+        us: "統計、AI 對聊天的回答、聊天記錄 PDF、法庭證據 PDF",
+        exporter: "HTML、JSON 或文字格式的聊天記錄",
+        chatgpt: "針對聊天提出的任何問題的回答",
+        brandon: "一份 AI 對你聊天看法的報告",
+        chatstats: "統計、活動熱圖和 AI 摘要",
+      },
+      price: {
+        label: "價格",
+        us: "統計與裝置上的 AI 免費。PDF 一次性 {pdfPrice}，Pro 每月 {proPrice}",
+        exporter: "免費開源（MIT 授權）",
+        chatgpt: "Free 方案：每天上傳 3 個檔案",
+        brandon: "沒有單一價格：依國家和聊天而定，付款前顯示",
+        chatstats: "免費：上傳 3 個聊天。付費方案每月 $5 起",
+      },
+    },
     heroCta: "已經匯出了？開啟你的聊天",
     checkedNote: "步驟已於 {date} 對照 WhatsApp 說明中心確認",
     phoneTitle: "iPhone 和 Android 逐步說明",

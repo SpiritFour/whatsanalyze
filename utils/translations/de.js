@@ -35,6 +35,51 @@ export default {
       "Im Browser gelesen · .zip oder main.jsonl · Statistiken kostenlos",
   },
   exportGuidePage: {
+    compareEyebrow: "Andere Tools",
+    compareTitle: "WhatsAnalyze im Vergleich mit anderen Tools",
+    compareText:
+      "Nach dem Export schauen sich viele auch diese Tools an. Was jedes liest, ob dein Chat auf deinem Gerät bleibt, was du bekommst und was es kostet.",
+    compareBrandonLink: "WhatsAnalyze und What Brandon Thinks im Detail",
+    compareSourceLead: "Von den eigenen Seiten der Tools, gelesen am {date}:",
+    compare: {
+      reads: {
+        label: "Liest",
+        us: "Den Export von WhatsApp selbst (.zip oder .txt)",
+        exporter:
+          "Vor allem die WhatsApp-Datenbank deines Handys (Android, mit Schlüssel) oder ein iPhone-Backup vom Computer",
+        chatgpt: "Einen Export, den du hochlädst",
+        brandon: "Einen Export oder eine Bildschirmaufnahme, die du hochlädst",
+        chatstats: "Einen Export, den du hochlädst",
+      },
+      local: {
+        label: "Chat bleibt auf deinem Gerät",
+        us: "Ja. Nur die Cloud-KI bekommt, wenn du sie wählst, anonymisierte Auszüge, verarbeitet von Anthropic oder OpenAI",
+        exporter: "Ja: Du führst es auf deinem eigenen Computer aus",
+        chatgpt:
+          "Nein: wird zu OpenAI hochgeladen. Bei Free, Plus und Pro kann er zum Training genutzt werden, wenn du das nicht abschaltest",
+        brandon:
+          "Nein: wird auf seine Server hochgeladen und spätestens 7 Tage nach deinem letzten Bericht gelöscht",
+        chatstats:
+          "Nein: wird auf seine Server hochgeladen. KI-Zusammenfassungen von Claude, GPT oder Grok",
+      },
+      gets: {
+        label: "Was du bekommst",
+        us: "Statistiken, KI-Antworten zum Chat, den Chat als PDF, ein Beweis-PDF fürs Gericht",
+        exporter: "Deinen Chatverlauf als HTML, JSON oder Text",
+        chatgpt: "Antworten auf alles, was du zum Chat fragst",
+        brandon: "Einen Bericht mit der Meinung einer KI zu deinem Chat",
+        chatstats: "Statistiken, Aktivitäts-Heatmaps und KI-Zusammenfassungen",
+      },
+      price: {
+        label: "Preis",
+        us: "Statistiken und KI auf dem Gerät kostenlos. PDF einmalig {pdfPrice}, Pro {proPrice} im Monat",
+        exporter: "Kostenlos und Open Source (MIT-Lizenz)",
+        chatgpt: "Free-Tarif: 3 Datei-Uploads pro Tag",
+        brandon:
+          "Kein fester Preis: hängt von Land und Chat ab, wird vor dem Bezahlen angezeigt",
+        chatstats: "Kostenlos: 3 Chat-Uploads. Bezahlte Tarife ab 5 $ im Monat",
+      },
+    },
     heroCta: "Schon exportiert? Chat hier öffnen",
     checkedNote: "Schritte am {date} mit dem WhatsApp-Hilfebereich abgeglichen",
     phoneTitle: "Schritt für Schritt auf iPhone und Android",
