@@ -1,5 +1,7 @@
 const { defineConfig, devices } = require("@playwright/test");
 
+const prebuilt = process.env.E2E_PREBUILT === "1";
+
 module.exports = defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
@@ -47,18 +49,14 @@ module.exports = defineConfig({
     // `nuxt dev` compiles each route the first time it is asked for, which cost
     // this suite minutes of waiting and forced every assertion to allow for it.
     // Building once is quicker than that, and it tests what actually ships.
-    command:
-      process.env.E2E_PREBUILT === "1"
-        ? "pnpm serve:e2e"
-        : "pnpm build:e2e && pnpm serve:e2e",
+    command: prebuilt ? "pnpm serve:e2e" : "pnpm build:e2e && pnpm serve:e2e",
     url: "http://localhost:4173",
     // Port 4173 keeps this clear of a `pnpm dev` on 3000, so an already-running
     // preview server is reused and only a stale one has to be restarted.
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
-    // Nuxt's CLI prints "Nuxt build error: ..." on stdout, which Playwright
-    // drops by default: a failed build in CI showed only "Build failed" and
-    // never said why. Local runs keep it quiet.
-    stdout: process.env.CI ? "pipe" : "ignore",
+    // Surface Nuxt errors when Playwright starts a build in CI. The prebuilt
+    // server's stdout is mostly one line per asset request.
+    stdout: process.env.CI && !prebuilt ? "pipe" : "ignore",
   },
 });
