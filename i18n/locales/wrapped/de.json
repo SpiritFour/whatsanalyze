@@ -453,6 +453,13 @@
     "story": {
       "hint": "Tippen für weiter · halten für Pause",
       "sampleBadge": "Beispiel-Chat",
+      "picture": {
+        "askTitle": "Ein Bild von eurem Chat zum Schluss?",
+        "askText": "Eine KI zeichnet euren Chat als Illustration, die du am Ende teilen kannst. Nur die Rollen (wie „Nachteule“) und ein paar Zahlen gehen dafür an OpenAI, nie Namen oder Nachrichten. Kostenlos.",
+        "yes": "Ja, zeichnen",
+        "no": "Nein, danke",
+        "drawing": "Dein Bild wird noch gezeichnet…"
+      },
       "cover": {
         "group": "{count} Leute, ein Chat",
         "kicker": "Euer Jahr in Nachrichten"

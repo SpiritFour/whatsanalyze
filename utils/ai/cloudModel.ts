@@ -143,8 +143,14 @@ export async function getCloudAllowance(
  */
 export async function shareImageInCloud(
   functions: unknown,
-  credentials: Credentials,
-  request: { card: ImageCard; language: AiLanguage; variant: number },
+  /** None for a free Wrapped picture. */
+  credentials: Credentials | null,
+  request: {
+    card: ImageCard;
+    language: AiLanguage;
+    variant: number;
+    source?: "reading" | "wrapped";
+  },
   /** Each rough version while it is drawn, base64 JPEG. */
   onPartial?: (_b64: string) => void,
 ): Promise<{

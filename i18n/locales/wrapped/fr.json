@@ -453,6 +453,13 @@
     "story": {
       "hint": "Touche pour continuer · maintiens pour mettre en pause",
       "sampleBadge": "Chat d'exemple",
+      "picture": {
+        "askTitle": "Une image de votre conversation pour la fin ?",
+        "askText": "Une IA dessine ta conversation en illustration à partager à la fin. Seuls les rôles (comme « oiseau de nuit ») et quelques chiffres sont envoyés à OpenAI pour la dessiner, jamais les noms ni les messages. Gratuit.",
+        "yes": "Oui, dessine-la",
+        "no": "Non merci",
+        "drawing": "Ton image est encore en train d'être dessinée…"
+      },
       "cover": {
         "group": "{count} personnes, une discussion",
         "kicker": "L'année en messages"

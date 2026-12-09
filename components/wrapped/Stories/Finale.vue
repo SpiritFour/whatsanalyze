@@ -14,6 +14,16 @@
       data-testid="share-card"
     />
 
+    <!-- The illustrated picture, still being drawn: the plain card is
+         shared until it is there, then the picture replaces it. -->
+    <p
+      v-if="pictureDrawing"
+      class="finale-drawing story-in"
+      style="--i: 3"
+      data-testid="picture-drawing"
+    >
+      🎨 {{ t("results.story.picture.drawing") }}
+    </p>
     <p v-if="score" class="finale-score story-in" style="--i: 4">
       🎯 {{ score }}
     </p>
@@ -164,6 +174,7 @@ import type { PreparedShare } from "~/utils/wrapped/sharing/firestore";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
+import { wrappedPictureState } from "~/utils/wrapped/picture";
 
 const statsStore = useStatsStore();
 const userDataStore = useUserDataStore();
@@ -194,6 +205,10 @@ const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
+/** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
+const pictureDrawing = computed(
+  () => isOwn.value && wrappedPictureState.value === "drawing",
+);
 
 const score = computed(() => {
   const guesses = Object.values(context?.guesses ?? {});
@@ -366,9 +381,16 @@ const handleAnalyzeAnother = async () => {
 </script>
 
 <style scoped>
+.finale-drawing {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
 .finale-card {
   width: 6rem;
   aspect-ratio: 9 / 16;
+  object-fit: cover;
   margin: 0.1rem 0 0.3rem;
   border-radius: 0.8rem;
   box-shadow:

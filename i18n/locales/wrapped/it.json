@@ -453,6 +453,13 @@
     "story": {
       "hint": "Tocca per continuare · tieni premuto per la pausa",
       "sampleBadge": "Chat di esempio",
+      "picture": {
+        "askTitle": "Un'immagine della vostra chat per il finale?",
+        "askText": "Un'IA disegna la tua chat come un'illustrazione da condividere alla fine. Solo i ruoli (come “nottambulo”) e qualche numero vanno a OpenAI per disegnarla, mai nomi o messaggi. Gratis.",
+        "yes": "Sì, disegnala",
+        "no": "No, grazie",
+        "drawing": "La tua immagine è ancora in disegno…"
+      },
       "cover": {
         "group": "{count} persone, una chat",
         "kicker": "L'anno in messaggi"

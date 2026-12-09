@@ -453,6 +453,13 @@
     "story": {
       "hint": "Tap to continue · hold to pause",
       "sampleBadge": "Sample chat",
+      "picture": {
+        "askTitle": "A picture of your chat for the end?",
+        "askText": "An AI draws your chat as an illustration you can share at the end. Only the roles (like “night owl”) and a few counts go to OpenAI to draw it, never names or messages. Free.",
+        "yes": "Yes, draw it",
+        "no": "No thanks",
+        "drawing": "Your picture is still being drawn…"
+      },
       "cover": {
         "group": "{count} people, one chat",
         "kicker": "Your year in messages"

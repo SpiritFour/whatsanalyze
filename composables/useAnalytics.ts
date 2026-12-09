@@ -841,12 +841,38 @@ export const analyticsWrapped = {
     trackEvent("story_shared", { method });
   },
 
-  /** A share image left the story: which card, and through what. */
+  /**
+   * A share image left the story: which card, and through what. `picture`:
+   * it was the illustrated picture rather than the plain card, so link
+   * visits per share (utm_content picture/plain) can be told apart.
+   */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
     method: "native" | "download",
+    picture = false,
   ) {
-    trackEvent("wrapped_card_shared", { card, method });
+    trackEvent("wrapped_card_shared", { card, method, picture });
+  },
+
+  /**
+   * The reader's answer to the AI question before their story, and which
+   * version of it they saw (utils/wrapped/picture.ts).
+   */
+  aiConsent(granted: boolean, version: string) {
+    trackEvent("ai_consent", {
+      granted,
+      surface: "wrapped",
+      consent_version: version,
+    });
+  },
+
+  /** The story's illustrated picture: drawn or not, and how long it took. */
+  picture(outcome: "ready" | "failed", durationMs: number, reason?: string) {
+    trackEvent("wrapped_picture", {
+      outcome,
+      duration_ms: Math.round(durationMs),
+      reason,
+    });
   },
 
   /** A guess before a reveal. Which question and whether it was right. */

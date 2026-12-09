@@ -62,6 +62,11 @@ import { useI18n } from "vue-i18n";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
+import {
+  readPictureConsent,
+  rememberPictureConsent,
+  startWrappedPicture,
+} from "~/utils/wrapped/picture";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -150,6 +155,10 @@ provide(STORY_CONTEXT, {
   isShared: isSharedStory,
   isSample: computed(() => isSample.value),
   guesses: reactive({}),
+  // Declared below, with the picture it asks about; read once a slide mounts.
+  get picture() {
+    return picture;
+  },
 });
 
 /**
@@ -274,6 +283,40 @@ watch(
   },
   { immediate: true },
 );
+
+// The illustrated picture of the reader's own story (utils/wrapped/picture.ts).
+// Asked once, on the first slide; on yes it is drawn while they watch, so it
+// is usually ready by the finale. Never for someone else's story or the
+// sample.
+const { $functions } = useNuxtApp();
+const { locale } = useI18n();
+const pictureConsent = ref<boolean | null>(null);
+const ownStory = computed(
+  () => !!result.value && !isSharedStory.value && !isSample.value,
+);
+const drawPicture = () => {
+  const highlights = result.value?.getHighlights;
+  if (import.meta.client && ownStory.value && highlights) {
+    void startWrappedPicture($functions, highlights, locale.value);
+  }
+};
+watch(
+  result,
+  () => {
+    if (!import.meta.client || !ownStory.value) return;
+    pictureConsent.value = readPictureConsent();
+    if (pictureConsent.value) drawPicture();
+  },
+  { immediate: true },
+);
+const picture = {
+  ask: computed(() => ownStory.value && pictureConsent.value === null),
+  answer: (granted: boolean) => {
+    pictureConsent.value = granted;
+    rememberPictureConsent(granted);
+    if (granted) drawPicture();
+  },
+};
 
 onMounted(() => {
   // A legacy link may still be on its way from the query to the hash.

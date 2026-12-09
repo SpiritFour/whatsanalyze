@@ -453,6 +453,13 @@
     "story": {
       "hint": "Toca para continuar · mantém premido para pausar",
       "sampleBadge": "Conversa de exemplo",
+      "picture": {
+        "askTitle": "Uma imagem da vossa conversa para o fim?",
+        "askText": "Uma IA desenha a tua conversa como uma ilustração que podes partilhar no fim. Só os papéis (como “ave noturna”) e alguns números vão para a OpenAI para a desenhar, nunca nomes nem mensagens. Grátis.",
+        "yes": "Sim, desenha",
+        "no": "Não, obrigado",
+        "drawing": "A tua imagem ainda está a ser desenhada…"
+      },
       "cover": {
         "group": "{count} pessoas, uma conversa",
         "kicker": "O ano em mensagens"

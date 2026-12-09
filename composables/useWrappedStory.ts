@@ -21,6 +21,8 @@ import {
   shortName,
   useStoryControls,
 } from "~/utils/wrapped/story";
+import { wrappedPicture } from "~/utils/wrapped/picture";
+import { captionShareImage } from "~/utils/ai/shareImage";
 
 export const ROLE_EMOJI: Record<RoleId, string> = {
   nightOwl: "🦉",
@@ -339,7 +341,18 @@ export function useWrappedCard(kind: CardKind) {
     const current = ++renderId;
     if (!import.meta.client || !spec.value) return;
     try {
-      const blob = await renderCard(spec.value);
+      // The finale shares the illustrated picture once it is drawn.
+      const picture = kind === "summary" ? wrappedPicture.value : null;
+      const blob = picture
+        ? await fetch(
+            await captionShareImage(picture.image, {
+              kicker: `WhatsApp Wrapped ${year.value}`,
+              title: story.chatTitle(hideNames.value),
+              caption: picture.caption,
+              footer: `${host.value}/wrapped`,
+            }),
+          ).then((response) => response.blob())
+        : await renderCard(spec.value);
       if (current !== renderId) return;
       image.value = blob;
       if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
@@ -349,7 +362,7 @@ export function useWrappedCard(kind: CardKind) {
       image.value = null;
     }
   };
-  watch(spec, render, { immediate: true });
+  watch([spec, wrappedPicture], render, { immediate: true });
   onBeforeUnmount(() => {
     renderId += 1;
     if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
@@ -358,9 +371,15 @@ export function useWrappedCard(kind: CardKind) {
   const fileName = computed(
     () => `whatsapp-wrapped-${year.value}-${kind}.${CARD_EXTENSION}`,
   );
+  /** The shared card is the illustrated picture (the finale's, once drawn). */
+  const isPicture = computed(
+    () => kind === "summary" && !!wrappedPicture.value,
+  );
+  // Tagged, so visits from a shared card can be counted per share, with the
+  // picture and without (analyticsWrapped.cardShared's `picture`).
   const shareText = computed(
     () =>
-      `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/`,
+      `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=${isPicture.value ? "picture" : "plain"}`,
   );
 
   const share = async () => {
@@ -384,6 +403,7 @@ export function useWrappedCard(kind: CardKind) {
       analyticsWrapped.cardShared(
         kind,
         outcome === "shared" ? "native" : "download",
+        isPicture.value,
       );
     } catch (error) {
       console.error("Could not share the card", error);
@@ -401,7 +421,7 @@ export function useWrappedCard(kind: CardKind) {
     }
     saveImage(image.value, fileName.value);
     status.value = "saved";
-    analyticsWrapped.cardShared(kind, "download");
+    analyticsWrapped.cardShared(kind, "download", isPicture.value);
   };
 
   const statusText = computed(() =>
