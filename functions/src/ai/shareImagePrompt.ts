@@ -175,6 +175,7 @@ export function buildCaptionPrompt(
       "It is warm teasing between friends that everyone in the chat would laugh at and nobody would be hurt by. Specific to this chat, not a generic joke.",
       `At most ${MAX_CAPTION_CHARS} characters, no hashtags, no emoji, no quotation marks.`,
       "Never use a name or a placeholder like 'Person A': say 'we', or name someone by their role ('the planner').",
+      "A place from the chat may be named, but so that someone from elsewhere knows what it is: 'a walk along the Isar river', 'a weekend at Lake Garda', not a bare local name like 'Isar walk'.",
       "If the chat is serious, sad, tense, or about conflict, grief, health, money trouble or a breakup, set funny to false and leave the line empty: a joke would be out of place.",
     ].join("\n"),
     prompt: [

@@ -91,6 +91,8 @@ test("the caption prompt is in the reader's language and has no placeholders", (
   );
   assert.match(system, /Write in German/);
   assert.match(system, /set funny to false/);
+  // A local place says what it is, for whoever sees the picture elsewhere
+  assert.match(system, /someone from elsewhere knows what it is/);
   assert.doesNotMatch(prompt, /Person [A-Z]/);
   assert.match(prompt, /the planner plans, the joker jokes/);
 });
