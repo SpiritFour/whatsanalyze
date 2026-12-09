@@ -4,6 +4,7 @@ import {
   MAX_IMAGE_TOPICS,
   type ImageCard,
 } from "~/functions/src/ai/shareImagePrompt";
+import { fitText, wrap } from "./fitText";
 
 /**
  * The share picture of an AI reading, on the browser's side: what is sent to
@@ -101,32 +102,6 @@ const loadImage = (src: string) =>
     image.src = src;
   });
 
-/** Words onto at most `maxLines` lines of `width`, the last one cut short. */
-function wrap(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  width: number,
-  maxLines: number,
-): string[] {
-  const lines: string[] = [];
-  let line = "";
-  for (const word of text.split(/\s+/)) {
-    const next = line ? `${line} ${word}` : word;
-    if (ctx.measureText(next).width <= width || !line) {
-      line = next;
-    } else {
-      lines.push(line);
-      line = word;
-    }
-  }
-  if (line) lines.push(line);
-  if (lines.length > maxLines) {
-    lines.length = maxLines;
-    lines[maxLines - 1] = `${lines[maxLines - 1].replace(/\s+\S*$/, "")}…`;
-  }
-  return lines;
-}
-
 /** The finished picture's size: portrait, what stories and share sheets show. */
 export const PICTURE_WIDTH = 1080;
 export const PICTURE_HEIGHT = 1620;
@@ -221,9 +196,16 @@ export async function captionShareImage(
   const footerY = height - pad * 0.8 - footerHeight;
 
   if (caption) {
-    const captionSize = Math.round(width * 0.05);
-    ctx.font = `700 ${captionSize}px ${FONT}`;
-    const lines = wrap(ctx, caption, width - 2 * pad, 3);
+    // 110 characters, the most the model may write, take four lines at the
+    // largest size: smaller type before a cut-off line.
+    const { size: captionSize, lines } = fitText(
+      ctx,
+      caption,
+      width - 2 * pad,
+      3,
+      (size) => `700 ${size}px ${FONT}`,
+      [0.05, 0.046, 0.042, 0.039].map((f) => Math.round(width * f)),
+    );
     const lineHeight = captionSize * 1.22;
     const blockTop = footerY - footerSize * 1.2 - lines.length * lineHeight;
     const bottom = ctx.createLinearGradient(
