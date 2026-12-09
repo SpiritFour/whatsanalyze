@@ -1461,7 +1461,7 @@ export default {
     shareCardFailed: "卡片無法繪製。沒有卡片，連結也能使用。",
     shareCardRefused: "這段聊天無法繪製，但連結可以使用。",
     sharePrivacyCard:
-      "繪製卡片只會用到角色和氛圍，絕不使用名字或訊息。連結仍然是端對端加密。",
+      "卡片由 OpenAI 根據分析中的角色、氛圍、話題和一個時刻繪製，絕不使用名字或聊天訊息。分享後，卡片和那句話會成為連結的預覽：任何拿到連結的人都能在 30 天內看到。分析內容本身仍然是端對端加密。",
     sharePrivacyPlain: "連結經過端對端加密：只有擁有完整連結的人才能打開。",
     shareMessage: "AI 眼中的我們的聊天：",
     sharePreviewAbout:

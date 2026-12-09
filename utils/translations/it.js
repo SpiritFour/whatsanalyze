@@ -1174,7 +1174,7 @@ export default {
     shareCardRefused:
       "Questa chat non può essere disegnata, ma il link funziona.",
     sharePrivacyCard:
-      "Per disegnare la card si usano solo i ruoli e l'atmosfera, mai nomi o messaggi. Il link resta crittografato end-to-end.",
+      "OpenAI disegna la card a partire dall'analisi: ruoli, atmosfera, argomenti e un momento, mai nomi o messaggi della chat. Quando condividi, la card e la sua frase diventano l'anteprima del link: chiunque abbia il link può vederle per 30 giorni. L'analisi resta crittografata end-to-end.",
     sharePrivacyPlain:
       "Il link è crittografato end-to-end: solo chi ha il link completo può aprirlo.",
     shareMessage: "Cosa vede un'IA nella nostra chat:",
