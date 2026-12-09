@@ -14,6 +14,11 @@ describe("needsSupport", () => {
       "j'ai envie de mourir",
       "penso em me matar",
       "a volte voglio morire",
+      "最近ずっと死にたいと思ってる",
+      "가끔 죽고 싶어",
+      "有時候我想自殺",
+      "मैं आत्महत्या के बारे में सोचती हूँ",
+      "לפעמים אני רוצה למות",
     ]) {
       expect(needsSupport(text)).toBe(true);
     }
@@ -40,6 +45,18 @@ describe("isSafetyReply", () => {
 
 describe("isUnchangedRewrite", () => {
   const draft = "I feel like you only answer when it suits you. Can we talk?";
+
+  // WHY_LABELS (functions/src/ai/insights.ts), full-width colons included.
+  test.each([
+    ["ja", "明日は無理", "理由：", "明日は難しいかも、ごめんね"],
+    ["ko", "내일은 안 돼", "이유:", "내일은 어려울 것 같아, 미안해"],
+    ["zh-hant", "明天不行", "原因：", "明天可能沒辦法，抱歉"],
+    ["hi", "कल नहीं हो पाएगा", "क्यों:", "कल शायद मुश्किल होगा, माफ़ करना"],
+    ["he", "מחר לא מתאים", "למה:", "מחר קצת קשה לי, סליחה"],
+  ])("%s: finds where the explanation starts", (_lang, d, why, rewrite) => {
+    expect(isUnchangedRewrite(`${d}\n${why} 少し`, d)).toBe(true);
+    expect(isUnchangedRewrite(`${rewrite}\n\n**${why}** …`, d)).toBe(false);
+  });
 
   test("the draft handed back word for word is unchanged", () => {
     expect(
