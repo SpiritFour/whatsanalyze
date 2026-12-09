@@ -34,8 +34,10 @@ the PR, before the merge.
    all previews share the dev project's functions. Re-run it on `main`
    afterwards.
 6. **Merge when it's finished and green.** Anyone of the four can merge.
-   Squash merges only, so each PR is one commit on `main` and one revert
-   away. A merge is a release, so merge only what can go live now.
+   A merge commit or a squash: a merge commit keeps the commits of a
+   stack intact (see below), a squash gives one tidy commit for a single
+   PR. Rebase merges are off: they rewrite the commits. A merge is a
+   release, so merge only what can go live now.
 
 ## The local AI review
 
@@ -115,9 +117,13 @@ over a HOLD or a failed release gate. GitHub records who added it.
 
 When PRs build on each other, each targets the branch below it and the
 bottom one targets `main`. CI and the review run on every PR in the stack.
-Merge from the bottom. GitHub retargets the next PR to `main` when its base
-branch is deleted on merge. Because merges are squashed, rebase the rest of
-the stack onto `main` afterwards:
+Merge from the bottom, **with a merge commit**. GitHub retargets the next
+PR to `main` when its base branch is deleted on merge. Its commits stay the
+same, so its checks and its AI review still count, and nothing has to be
+rebased.
+
+If you squash a PR that others are stacked on, its commits get rewritten,
+and the next PR has to be rebased onto `main`:
 
 ```bash
 git fetch origin
@@ -125,8 +131,9 @@ git rebase --onto origin/main <old base branch tip> <next branch>
 git push --force-with-lease
 ```
 
+A rebase changes the head commit, so that PR needs a new review.
 `git rebase --update-refs` keeps every branch of a stack in place while you
-work on it. A rebase changes the head commit, so review it again.
+work on it.
 
 ## Work that isn't ready to go live
 
@@ -149,8 +156,8 @@ work on it. A rebase changes the head commit, so review it again.
 
 The ruleset is in `.github/rulesets/main.json`:
 
-- changes come in through a PR, with no force pushes or deletion, and
-  linear history (squash merges);
+- changes come in through a PR, with no force pushes or deletion; merge
+  commits and squashes allowed, rebase merges not;
 - required checks: `ci`, `e2e`, `release-gate` and `ai-review` (the last
   one only from GitHub Actions); `ios-safari` once it has proven stable;
 - no approvals required: the AI review replaces them, and you can still

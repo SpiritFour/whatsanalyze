@@ -20,7 +20,7 @@
   review comment by hand. Agents never add the `release-override` label;
   only a partner does.
 - Never force-push `main`. Agents don't merge into `main` unless a partner
-  tells them to. Squash merges only.
+  tells them to.
 
 ## Guardrails
 
@@ -36,9 +36,9 @@ other business context live in the private repo
   in the PR. When you touch a feature that has no test, add one.
 - **Numbers before changing the money pages.** Before changing the order,
   wording, nudging or prices of `/`, `/subscribe`, the paywall and pricing
-  texts, the PDF dialog or the AI analyzer, pull the current numbers into a
-  findings file in `../whatsanalyze-internal`. In the PR, write in words
-  what you expect to move.
+  texts, the PDF dialog or the AI analyzer, pull the current numbers
+  (docs/agent-setup.md) into a findings file in `../whatsanalyze-internal`.
+  In the PR, write in words what you expect to move.
 - **Don't remove or rename GA4 events or their parameters.** Add new ones
   instead. The release gate fails when an event disappears.
 - **Decisions live in `../whatsanalyze-internal/decisions/decisions.md`.**

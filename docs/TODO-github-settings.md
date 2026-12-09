@@ -19,8 +19,7 @@ workflow's own `GITHUB_TOKEN`.
 
 - [ ] Run the release check (`.claude/skills/release-check/SKILL.md`) on a
       Mac, then open and merge the "release: …" PR from `dev` into `main`.
-      Use a **merge commit** this one time, so `main` gets `dev`'s history.
-      This must happen before step 3.4, which allows squash merges only.
+      Use a **merge commit**, so `main` gets `dev`'s history.
 - [ ] Check that "Build and Deploy" and "Deploy to Firebase Hosting on
       merge" both passed on `main`:
       `gh run list --branch main --limit 4`.
@@ -45,20 +44,22 @@ workflow's own `GITHUB_TOKEN`.
          -f color=B60205 -f description="A partner merges despite a HOLD or a failed release gate"
        ```
 
-4. [ ] **Merge buttons:** squash only, auto-merge on, PR title and
-       description as the commit message:
+4. [ ] **Merge buttons:** merge commits (keep stacked PRs intact) and
+       squash (one commit for a single PR), no rebase merges; auto-merge on;
+       PR title and description as the commit message:
 
        ```bash
        gh api -X PATCH repos/SpiritFour/whatsanalyze \
-         -F allow_merge_commit=false -F allow_rebase_merge=false \
+         -F allow_merge_commit=true -F allow_rebase_merge=false \
          -F allow_squash_merge=true -F allow_auto_merge=true \
          -F delete_branch_on_merge=true -F allow_update_branch=true \
-         -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+         -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY \
+         -f merge_commit_title=PR_TITLE -f merge_commit_message=PR_BODY
        ```
 
 5. [ ] **Protect `main` with the ruleset** in `.github/rulesets/main.json`.
        It requires `ci`, `e2e`, `release-gate` and `ai-review`, all from
-       GitHub Actions; allows squash only; blocks force pushes and deletion;
+       GitHub Actions; allows merge commits and squashes; blocks force pushes and deletion;
        lets admins bypass:
 
        ```bash
