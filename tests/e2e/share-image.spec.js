@@ -101,6 +101,13 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
     name: "An illustration of the chat: Travel buddies",
   });
   await expect(picture).toBeVisible();
+  // Before anyone shares, the card says who draws it and that, once shared,
+  // the card is the link's public preview for 30 days.
+  await expect(
+    card.getByText(
+      /OpenAI draws the card.*anyone with the link can see them for 30 days/,
+    ),
+  ).toBeVisible();
   // Two of three left: the limit isn't mentioned yet.
   await expect(card.getByText(/left today|Last card|More cards/)).toHaveCount(
     0,

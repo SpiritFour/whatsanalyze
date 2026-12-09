@@ -1547,7 +1547,7 @@ export default {
       "No se pudo dibujar la tarjeta. Tu enlace funciona sin ella.",
     shareCardRefused: "Este chat no se puede dibujar, pero el enlace funciona.",
     sharePrivacyCard:
-      "Para dibujar la tarjeta solo se usan los roles y el ambiente, nunca nombres ni mensajes. El enlace sigue cifrado de extremo a extremo.",
+      "OpenAI dibuja la tarjeta a partir del análisis: roles, ambiente, temas y un momento, nunca nombres ni mensajes del chat. Cuando compartes, la tarjeta y su frase son la vista previa del enlace: cualquiera con el enlace puede verlas durante 30 días. El análisis sigue cifrado de extremo a extremo.",
     sharePrivacyPlain:
       "El enlace está cifrado de extremo a extremo: solo quien tenga el enlace completo puede abrirlo.",
     shareMessage: "Lo que una IA ve en nuestro chat:",

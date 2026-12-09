@@ -1182,7 +1182,7 @@ export default {
       "Não foi possível desenhar o cartão. O seu link funciona sem ele.",
     shareCardRefused: "Este chat não pode ser desenhado, mas o link funciona.",
     sharePrivacyCard:
-      "Para desenhar o cartão só se usam os papéis e a vibe, nunca nomes nem mensagens. O link continua encriptado de ponta a ponta.",
+      "A OpenAI desenha o cartão a partir da análise: papéis, vibe, temas e um momento, nunca nomes nem mensagens da conversa. Ao partilhar, o cartão e a sua frase passam a ser a pré-visualização do link: quem tiver o link pode vê-los durante 30 dias. A análise continua encriptada de ponta a ponta.",
     sharePrivacyPlain:
       "O link está encriptado de ponta a ponta: só quem tem o link completo o pode abrir.",
     shareMessage: "O que uma IA vê no nosso chat:",

@@ -1570,7 +1570,7 @@ export default {
     shareCardFailed: "The card couldn't be drawn. Your link works without it.",
     shareCardRefused: "This chat can't be drawn, but the link works.",
     sharePrivacyCard:
-      "Only roles and the vibe are used to draw the card, never names or messages. The link stays end-to-end encrypted.",
+      "OpenAI draws the card from the reading: roles, the vibe, topics and one moment, never names or the chat's messages. When you share, the card and its line become the link's preview: anyone with the link can see them for 30 days. The reading itself stays end-to-end encrypted.",
     sharePrivacyPlain:
       "The link is end-to-end encrypted: only someone with the whole link can open it.",
     shareMessage: "What an AI sees in our chat:",

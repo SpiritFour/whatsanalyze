@@ -1192,7 +1192,7 @@ export default {
     shareCardRefused:
       "Ce chat ne peut pas être dessiné, mais le lien fonctionne.",
     sharePrivacyCard:
-      "Seuls les rôles et l'ambiance servent à dessiner la carte, jamais les noms ni les messages. Le lien reste chiffré de bout en bout.",
+      "OpenAI dessine la carte à partir de l'analyse : rôles, ambiance, sujets et un moment, jamais les noms ni les messages du chat. Quand vous partagez, la carte et sa phrase deviennent l'aperçu du lien : toute personne ayant le lien peut les voir pendant 30 jours. L'analyse elle-même reste chiffrée de bout en bout.",
     sharePrivacyPlain:
       "Le lien est chiffré de bout en bout : seule une personne qui a le lien complet peut l'ouvrir.",
     shareMessage: "Ce qu'une IA voit dans notre chat :",

@@ -1563,7 +1563,7 @@ export default {
     shareCardRefused:
       "Dieser Chat lässt sich nicht zeichnen, aber der Link funktioniert.",
     sharePrivacyCard:
-      "Für die Karte werden nur Rollen und Vibe verwendet, nie Namen oder Nachrichten. Der Link bleibt Ende-zu-Ende-verschlüsselt.",
+      "OpenAI zeichnet die Karte aus der Auswertung: Rollen, Vibe, Themen und ein Moment, nie Namen oder Nachrichten aus dem Chat. Wenn du teilst, werden Karte und Zeile zur Vorschau des Links: Jeder mit dem Link kann sie 30 Tage lang sehen. Die Auswertung selbst bleibt Ende-zu-Ende-verschlüsselt.",
     sharePrivacyPlain:
       "Der Link ist Ende-zu-Ende-verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen.",
     shareMessage: "Was eine KI in unserem Chat sieht:",
