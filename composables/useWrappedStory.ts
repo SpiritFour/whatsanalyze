@@ -10,6 +10,8 @@ import {
   type CardSpec,
   renderCard,
   saveImage,
+  copyInGesture,
+  isIOS,
   shareImage,
 } from "~/utils/wrapped/shareCard";
 import {
@@ -45,6 +47,12 @@ export interface StoryPerson extends HighlightPerson {
 }
 
 export type CardKind = "summary" | "age" | "roles" | "sync";
+
+/** A link to send with a share image, and the caption it goes in. */
+export interface ShareOptions {
+  link?: string | null;
+  text?: string;
+}
 
 // One switch for every card of a story: whoever hides the names on the
 // closing slide means the texting-age card too.
@@ -195,7 +203,7 @@ export function useWrappedCard(kind: CardKind) {
 
   const image = ref<Blob | null>(null);
   const previewUrl = ref("");
-  const status = ref<"" | "shared" | "saved" | "failed">("");
+  const status = ref<"" | "shared" | "saved" | "failed" | "linkCopied">("");
   const busy = ref(false);
 
   const host = computed(() => {
@@ -382,28 +390,49 @@ export function useWrappedCard(kind: CardKind) {
       `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=${isPicture.value ? "picture" : "plain"}`,
   );
 
-  const share = async () => {
+  /**
+   * `link`: a link to send with the image (the finale's story link), and
+   * `text`, the caption it goes in. Android's share sheet takes them as the
+   * image's caption. On an iPhone the image goes alone (shareImage), so the
+   * link is copied in the same tap, before the sheet opens, for the reader
+   * to paste under the picture. Where there's no share sheet, the image is
+   * saved and the link copied too. Called from a click as well, with the
+   * click's event: that is no option.
+   */
+  const share = async (options?: ShareOptions | Event) => {
     if (!image.value) {
       status.value = "failed";
       return;
     }
+    const given =
+      typeof Event !== "undefined" && options instanceof Event
+        ? undefined
+        : (options as ShareOptions | undefined);
+    const link = given?.link || null;
+    const text = link ? (given?.text ?? link) : shareText.value;
+    // Inside the tap: nothing may be awaited before the share sheet opens.
+    const copiedFirst = link && isIOS() ? copyInGesture(link) : false;
     busy.value = true;
     status.value = "";
     // The story waits while the share sheet is up, so the slide being shared
     // is still there when it closes.
     controls.pause("share");
     try {
-      const outcome = await shareImage(
-        image.value,
-        fileName.value,
-        shareText.value,
-      );
+      const outcome = await shareImage(image.value, fileName.value, text);
       if (outcome === "cancelled") return;
-      status.value = outcome;
+      let linkCopied = copiedFirst;
+      if (link && outcome === "saved" && !linkCopied) {
+        linkCopied = await navigator.clipboard
+          ?.writeText(link)
+          .then(() => true)
+          .catch(() => false);
+      }
+      status.value = linkCopied ? "linkCopied" : outcome;
       analyticsWrapped.cardShared(
         kind,
         outcome === "shared" ? "native" : "download",
         isPicture.value,
+        !!link,
       );
     } catch (error) {
       console.error("Could not share the card", error);
@@ -425,17 +454,20 @@ export function useWrappedCard(kind: CardKind) {
   };
 
   const statusText = computed(() =>
-    status.value === "saved"
-      ? t("results.story.card.saved")
-      : status.value === "failed"
-        ? t("results.story.card.failed")
-        : "",
+    status.value === "linkCopied"
+      ? t("results.story.finale.linkCopiedPaste")
+      : status.value === "saved"
+        ? t("results.story.card.saved")
+        : status.value === "failed"
+          ? t("results.story.card.failed")
+          : "",
   );
 
   return {
     ready: computed(() => !!image.value),
     previewUrl,
     busy,
+    isPicture,
     share,
     save,
     statusText,

@@ -844,14 +844,16 @@ export const analyticsWrapped = {
   /**
    * A share image left the story: which card, and through what. `picture`:
    * it was the illustrated picture rather than the plain card, so link
-   * visits per share (utm_content picture/plain) can be told apart.
+   * visits per share (utm_content picture/plain) can be told apart. `link`:
+   * the story's own link went with it (the finale's box, on by default).
    */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
     method: "native" | "download",
     picture = false,
+    link = false,
   ) {
-    trackEvent("wrapped_card_shared", { card, method, picture });
+    trackEvent("wrapped_card_shared", { card, method, picture, link });
   },
 
   /**
