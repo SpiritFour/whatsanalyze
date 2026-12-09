@@ -20,6 +20,16 @@
     <ul class="library-chats__list">
       <li v-for="chat in shown" :key="chat.id" class="library-chats__item">
         <template v-if="confirming !== chat.id">
+          <!-- The card of its latest AI reading, when one was made -->
+          <img
+            v-if="pictures[chat.id]"
+            class="library-chats__picture"
+            :src="pictures[chat.id]!"
+            alt=""
+            width="1080"
+            height="1620"
+            loading="lazy"
+          />
           <div class="library-chats__info">
             <strong class="library-chats__name">{{ name(chat) }}</strong>
             <span class="library-chats__meta">
@@ -88,7 +98,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { cleanPath } from "~/utils/cleanPath";
 import {
   useLibrary,
@@ -115,6 +125,22 @@ const shown = computed(() =>
   showAll.value ? chats.value : chats.value.slice(0, LIMIT),
 );
 const confirming = ref<string | null>(null);
+
+/** Each shown chat's newest share card, looked up once per chat. */
+const pictures = ref<Record<string, string | null>>({});
+watch(
+  shown,
+  (list) => {
+    for (const chat of list) {
+      if (chat.id in pictures.value) continue;
+      pictures.value[chat.id] = null;
+      void library.latestSharePicture(chat.id).then((image) => {
+        if (image) pictures.value[chat.id] = image;
+      });
+    }
+  },
+  { immediate: true },
+);
 const busy = ref<string | null>(null);
 
 /** Where "Continue" leads: the tool this chat was last used in, if any. */
@@ -217,6 +243,15 @@ async function forget(chat: SavedChat) {
   gap: 0.6rem 1rem;
   padding: 0.75rem 0;
   border-top: 1px solid $wa-border-invert;
+}
+
+.library-chats__picture {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .library-chats__info {

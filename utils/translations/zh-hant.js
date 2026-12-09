@@ -1446,6 +1446,28 @@ export default {
     sendWhatsApp: "在 WhatsApp 中傳送",
     sendBack: "返回",
     sendDone: "WhatsApp 正在開啟：請在那裡選擇你與{name}的聊天並傳送。",
+    shareTitle: "分享這份分析",
+    shareTextCard: "把你的解讀做成卡片，附上完整分析的連結。",
+    shareTextPlain: "用私人連結傳送完整分析。",
+    shareButton: "分享連結",
+    shareCopy: "複製連結",
+    shareCopiedCard: "已複製連結。貼到聊天中，卡片就會顯示為預覽。",
+    shareDrawing: "正在繪製你的卡片…",
+    shareTryStyle: "試試其他風格",
+    shareRetry: "再試一次",
+    shareLastPicture: "今天的最後一張卡片",
+    sharePicturesLeft: "今天還剩 {left} 張",
+    shareNoMore: "明天可以再做更多卡片",
+    shareCardFailed: "卡片無法繪製。沒有卡片，連結也能使用。",
+    shareCardRefused: "這段聊天無法繪製，但連結可以使用。",
+    sharePrivacyCard:
+      "繪製卡片只會用到角色和氛圍，絕不使用名字或訊息。連結仍然是端對端加密。",
+    sharePrivacyPlain: "連結經過端對端加密：只有擁有完整連結的人才能打開。",
+    shareMessage: "AI 眼中的我們的聊天：",
+    sharePreviewAbout:
+      "AI 讀了我們的聊天：誰是誰、我們怎麼聊、聊些什麼。點開看完整分析。",
+    imageKicker: "AI 眼中的我們的聊天",
+    imageAlt: "聊天插圖：{vibe}",
     sendFineprint:
       "連結已加密，只有擁有完整連結的人才能開啟。它包含這份解讀，而非聊天本身。",
     sendMessageBetter:

@@ -55,13 +55,15 @@ import { capToPreview, clientIp, toPreview } from "./preview";
  * stores it.
  */
 
-const aiModel = defineString("AI_MODEL", { default: "openai:gpt-6-luna" });
+export const aiModel = defineString("AI_MODEL", {
+  default: "openai:gpt-6-luna",
+});
 // "low": max took over 3 minutes on a 34k-token chat, low takes ~12 s with
 // answers just as specific. Raise it only with the wait in mind.
 const aiReasoningEffort = defineString("AI_REASONING_EFFORT", {
   default: "low",
 });
-const aiApiKey = defineSecret("AI_API_KEY");
+export const aiApiKey = defineSecret("AI_API_KEY");
 /** Analyses per subscriber per UTC day. The cost ceiling, not a feature. */
 const aiDailyLimit = defineInt("AI_DAILY_LIMIT", { default: 10 });
 /**
@@ -117,7 +119,7 @@ const MAX_OUTPUT_TOKENS = 8_000;
  * Firebase's callable SDK sends an `undefined` field as `null`, so an omitted
  * optional field arrives as null and must read as "not given".
  */
-const optional = <T extends z.ZodType>(schema: T) =>
+export const optional = <T extends z.ZodType>(schema: T) =>
   schema.nullish().transform((value) => value ?? undefined);
 
 const digestSchema = z.object({
@@ -138,7 +140,7 @@ const languageSchema = z.enum(
  * app sends one of the app credentials, and `client: "ios"` so its free uses
  * are counted apart.
  */
-const credentialFields = {
+export const credentialFields = {
   email: optional(z.string().min(1).max(320)),
   subscriptionId: optional(z.string().min(1).max(200)),
   appStoreTransaction: optional(z.string().min(1).max(16_000)),
@@ -160,7 +162,7 @@ const requestSchema = z.object({
   ),
 });
 
-function languageModel(spec: string, apiKey: string): LanguageModel {
+export function languageModel(spec: string, apiKey: string): LanguageModel {
   const separator = spec.indexOf(":");
   const provider = spec.slice(0, separator);
   const modelId = spec.slice(separator + 1);

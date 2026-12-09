@@ -121,6 +121,33 @@ const stubCallable = async (page, name, body) => {
 };
 
 /**
+ * Answer a streaming Firebase callable (`httpsCallable(...).stream()`): each
+ * of `chunks` as a message, then `body` as the result, as server-sent events.
+ */
+const stubStreamingCallable = async (page, name, body, chunks = []) => {
+  const calls = [];
+  await page.route(`**/${name}`, async (route) => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") {
+      await route.fulfill(CORS_PREFLIGHT);
+      return;
+    }
+
+    calls.push(request);
+    const events = [
+      ...chunks.map((message) => ({ message })),
+      { result: body },
+    ];
+    await route.fulfill({
+      contentType: "text/event-stream",
+      headers: { "access-control-allow-origin": "*" },
+      body: events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join(""),
+    });
+  });
+  return calls;
+};
+
+/**
  * Answer a Firebase callable the way a failing backend does, so a test can
  * check what the customer is shown when it does. `status` and `code` are the
  * HTTP status and the HttpsError code, e.g. 429 and "RESOURCE_EXHAUSTED".
@@ -363,6 +390,7 @@ module.exports = {
   otherChatFile,
   paidSession,
   stubCallable,
+  stubStreamingCallable,
   stubCallableFailure,
   stubShareStore,
   stubStripeCheckout,

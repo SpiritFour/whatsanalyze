@@ -1545,6 +1545,32 @@ export default {
     sendBack: "Zurück",
     sendDone:
       "WhatsApp öffnet sich: Wähl dort deinen Chat mit {name} und schick sie ab.",
+    shareTitle: "Diese Analyse teilen",
+    shareTextCard: "Deine Auswertung als Karte, mit Link zur ganzen Analyse.",
+    shareTextPlain: "Schick die ganze Analyse als privaten Link.",
+    shareButton: "Link teilen",
+    shareCopy: "Link kopieren",
+    shareCopiedCard:
+      "Link kopiert. Füg ihn in einen Chat ein, dann erscheint die Karte als Vorschau.",
+    shareDrawing: "Deine Karte wird gezeichnet…",
+    shareTryStyle: "Anderen Stil ausprobieren",
+    shareRetry: "Nochmal versuchen",
+    shareLastPicture: "Letzte Karte für heute",
+    sharePicturesLeft: "Noch {left} Karten heute",
+    shareNoMore: "Morgen gibt es neue Karten",
+    shareCardFailed:
+      "Die Karte konnte nicht gezeichnet werden. Dein Link funktioniert auch ohne.",
+    shareCardRefused:
+      "Dieser Chat lässt sich nicht zeichnen, aber der Link funktioniert.",
+    sharePrivacyCard:
+      "Für die Karte werden nur Rollen und Vibe verwendet, nie Namen oder Nachrichten. Der Link bleibt Ende-zu-Ende-verschlüsselt.",
+    sharePrivacyPlain:
+      "Der Link ist Ende-zu-Ende-verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen.",
+    shareMessage: "Was eine KI in unserem Chat sieht:",
+    sharePreviewAbout:
+      "Eine KI hat unseren Chat gelesen: wer wer ist, wie wir schreiben und worüber. Tippen für die ganze Analyse.",
+    imageKicker: "Unser Chat laut KI",
+    imageAlt: "Eine Illustration des Chats: {vibe}",
     sendFineprint:
       "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",
     sendMessageBetter:

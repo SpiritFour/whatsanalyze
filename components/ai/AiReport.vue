@@ -1,5 +1,14 @@
 <template>
   <div class="report">
+    <img
+      v-if="image"
+      class="report-image"
+      :src="image"
+      :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
+      width="1080"
+      height="1620"
+    />
+
     <!-- What the AI wrote carries its language, so it reads in its own
          direction and script whatever the page's locale -->
     <div
@@ -147,6 +156,13 @@ const lockedLink = computed(() => ({
 }));
 
 const insights = computed(() => props.report.insights);
+/** Only a JPEG data URL: the link's payload is someone else's input. */
+const image = computed(() =>
+  typeof props.report.image === "string" &&
+  props.report.image.startsWith("data:image/jpeg;base64,")
+    ? props.report.image
+    : null,
+);
 
 /**
  * The language and direction of the AI's own text: a Hebrew reading right
@@ -198,6 +214,15 @@ const coverageText = computed(() => {
 </script>
 
 <style scoped lang="scss">
+.report-image {
+  justify-self: center;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
 .report {
   text-align: start;
   display: grid;

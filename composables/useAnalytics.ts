@@ -584,6 +584,15 @@ export const analyticsTools = {
     trackEvent("ai_share_sent", { ai_question: question, method: "whatsapp" });
   },
 
+  /** A Pro share picture was made of a reading. */
+  aiImageCreated(people: number, trigger: "auto" | "button" | "again") {
+    trackEvent("ai_image_created", { people, trigger });
+  },
+
+  aiImageShared(method: "native" | "clipboard") {
+    trackEvent("ai_image_shared", { method });
+  },
+
   aiShareOpened(question: string) {
     trackEvent("ai_share_opened", { ai_question: question });
   },
