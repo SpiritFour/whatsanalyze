@@ -1,0 +1,26 @@
+name: Delete PR preview channel
+
+# Firebase Hosting allows 50 preview channels per site, and they only expire
+# after 7 days; at our PR rate that fills up and preview deploys fail with 429.
+"on":
+  pull_request:
+    types: [closed]
+
+jobs:
+  delete-preview:
+    runs-on: ubuntu-latest
+    steps:
+      # The Firebase CLI refuses to run without the repo's firebase.json.
+      - uses: actions/checkout@v4
+      - name: Delete this PR's preview channel
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WHATSANALYZE_80665 }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          echo "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          fb="npx -y firebase-tools@15.28.1 --project whatsanalyze-80665"
+          channels=$($fb hosting:channel:list --json | jq -er '.result.channels[].name | split("/")[-1]')
+          for channel in $(grep "^pr${PR}-" <<<"$channels" || true); do
+            $fb hosting:channel:delete "$channel" --force
+          done
