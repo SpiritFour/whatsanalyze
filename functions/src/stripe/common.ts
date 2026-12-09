@@ -18,6 +18,12 @@ export const oneTimePriceId = defineString("ONE_TIME_PRICE_ID");
 // here, in nuxt.config.js and in every .env.* — all of which are per mode.
 export const introCouponId = defineString("INTRO_COUPON_ID");
 export const appName = defineString("APP_NAME");
+// "off" | "on" | an ISO 8601 time from which new checkouts go through Stripe
+// Managed Payments (Stripe as merchant of record). See checkoutParams.ts and
+// docs/stripe-managed-payments.md.
+export const managedPaymentsSetting = defineString("STRIPE_MANAGED_PAYMENTS", {
+  default: "off",
+});
 const allowedOrigins = defineString("ALLOWED_ORIGINS");
 
 export const getStripe = () =>
