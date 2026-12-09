@@ -19,12 +19,26 @@ jobs:
   shard:
     name: e2e shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
+    # Playwright's own image already has Chromium, WebKit and the system
+    # libraries they need. `playwright install --with-deps` fetched those
+    # libraries (~180 MB) from Ubuntu's mirror on every shard, and took 10 to
+    # 80 minutes whenever the mirror was slow. "resolute" is Ubuntu 26.04, the
+    # same release as ubuntu-latest.
+    container:
+      image: mcr.microsoft.com/playwright:v${{ matrix.playwright }}-resolute
+      # Chromium wants more shared memory than Docker's default 64 MB.
+      options: --ipc=host
+    # A shard takes ~7 min. Without a limit a hung step holds it for 6 hours.
+    timeout-minutes: 30
     # The tests take ~13 min in one job; split them so each shard builds the
     # site itself (~2 min) and runs a quarter of them.
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4]
+        # The image's Playwright: keep it equal to @playwright/test in
+        # package.json (the first step after the install checks).
+        playwright: ["1.63.0"]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -34,8 +48,15 @@ jobs:
           cache: pnpm
       - name: install dependencies
         run: pnpm install --frozen-lockfile
-      - name: install playwright browsers
-        run: pnpm exec playwright install --with-deps --only-shell chromium webkit
+      - name: the image has this Playwright's browsers
+        env:
+          IMAGE: ${{ matrix.playwright }}
+        run: |
+          used=$(pnpm exec playwright --version | awk '{print $2}')
+          if [ "$used" != "$IMAGE" ]; then
+            echo "::error::@playwright/test is $used, but the e2e container is Playwright $IMAGE. Set matrix.playwright in .github/workflows/e2e.yml to $used."
+            exit 1
+          fi
       - name: run e2e tests
         run: pnpm test:e2e --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v4
