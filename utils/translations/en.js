@@ -1622,6 +1622,8 @@ export default {
     privateDownload: "Runs on this device, about {gb} GB download",
     privateDownloaded: "Runs on this device, already downloaded",
     privateUnavailable: "Runs on this device, not available here",
+    privateEnglish:
+      "The reading is in English: the small on-device model writes only a few languages",
     localTitle: "Run on this device instead",
     localTag: "MAXIMUM PRIVACY · WORKS OFFLINE",
     localPro1: "Nothing leaves your device — not even anonymized",

@@ -49,7 +49,8 @@ Each 0-100, averaged over finished runs:
   named by their placeholder, no leftover JSON or tags, the question answered.
 - **Grounding**: every quote is in the chat, no invented first names, no
   "Person F" in a chat of two, no date no message was sent on.
-- **Language**: prose in the language asked for.
+- **Language**: prose in the language asked for, and in its script (quotes
+  aside): an English reading with a Japanese line in it fails.
 - **Usefulness** (proxy): items with a concrete detail from the chat (a real
   quote, a number, a distinctive word), minus stock phrases and repeats.
 - **Judged** (1-5, optional): a human or strong-model read of each reading

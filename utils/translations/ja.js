@@ -1626,6 +1626,8 @@ export default {
     privateDownload: "このデバイスで動作、約 {gb} GB のダウンロード",
     privateDownloaded: "このデバイスで動作、ダウンロード済み",
     privateUnavailable: "このデバイスで動作、ここでは利用できません",
+    privateEnglish:
+      "分析は英語で表示されます。端末上の小さなモデルは日本語に対応していません",
     localTitle: "代わりにこのデバイスで実行",
     localTag: "最大のプライバシー · オフラインでも動作",
     localPro1: "何も端末の外に出ません。匿名化されたものでさえも",

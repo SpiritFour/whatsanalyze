@@ -1245,6 +1245,8 @@ export default {
       "Fonctionne sur cet appareil, environ {gb} Go à télécharger",
     privateDownloaded: "Fonctionne sur cet appareil, déjà téléchargé",
     privateUnavailable: "Fonctionne sur cet appareil, indisponible ici",
+    privateEnglish:
+      "L'analyse sera en anglais : le petit modèle de l'appareil n'écrit que quelques langues",
     localTitle: "Ou lancez-la sur cet appareil",
     localTag: "CONFIDENTIALITÉ MAXIMALE · FONCTIONNE HORS LIGNE",
     localPro1: "Rien ne quitte votre appareil, même pas anonymisé",

@@ -1230,6 +1230,8 @@ export default {
     privateDownload: "Corre neste dispositivo, cerca de {gb} GB a transferir",
     privateDownloaded: "Corre neste dispositivo, já transferido",
     privateUnavailable: "Corre neste dispositivo, indisponível aqui",
+    privateEnglish:
+      "A análise será em inglês: o modelo pequeno do dispositivo só escreve em poucos idiomas",
     localTitle: "Ou execute-a neste dispositivo",
     localTag: "PRIVACIDADE MÁXIMA · FUNCIONA OFFLINE",
     localPro1: "Nada sai do seu dispositivo, nem sequer anonimizado",

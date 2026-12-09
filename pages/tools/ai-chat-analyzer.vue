@@ -1656,6 +1656,12 @@ const modes = computed(() => [
       ...(modelDownloaded.value ? [t("toolsAi.localDownloaded")] : []),
     ],
     cons: [
+      // The small model writes six languages; elsewhere it reads in English
+      // (onDeviceLanguage), never in the cloud instead. Said before the
+      // download, not after.
+      ...(onDeviceLanguage(language.value) === language.value
+        ? []
+        : [t("toolsAi.privateEnglish")]),
       ...(modelDownloaded.value
         ? []
         : [t("toolsAi.localCon1", { gb: downloadGb.value })]),
