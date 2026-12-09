@@ -1,10 +1,62 @@
 # whatsanalyze
 
-## Branches
+## Branches and releases
 
-- `dev` is the main working branch. Start new branches from `dev` and open
-  pull requests against `dev`, not `main`.
-- `main` is only updated by merging `dev` into it (release merges).
+- `main` is production and the only long-lived branch. Start new branches
+  from `main` and open pull requests against `main`. When PRs build on each
+  other, stack them: each targets the branch below it.
+- **A merge into `main` is a release:** the site is live about five minutes
+  later. Merge only what can go live now. Work that isn't ready stays in its
+  PR (open, draft or stacked) or behind a switch that is off by default.
+- **Before a PR can merge** (docs/release-process.md), these checks must be
+  green: `ci` (lint, unit tests, build), `e2e` (Playwright), `release-gate`
+  (no GA4 event disappears) and `ai-review`.
+- **`ai-review` is the local AI review**: run `.claude/skills/pr-review/SKILL.md`
+  on the PR's head commit (Claude Code offers it as the `pr-review` skill;
+  other agents read the file). It ends with `pnpm ai-review <PR> <file>`,
+  which posts a comment naming the commit and what was checked. CI reads
+  that comment. Every push makes it stale, so review again after pushing.
+- Never post an OK for a commit you didn't review, and never write the
+  review comment by hand. Agents never add the `release-override` label;
+  only a partner does.
+- Never force-push `main`. Agents don't merge into `main` unless a partner
+  tells them to.
+
+## Guardrails
+
+Four people build this with different agents. These rules keep one agent
+from quietly undoing what another person decided. Decisions, numbers and
+other business context live in the private repo
+`SpiritFour/whatsanalyze-internal`; clone it next to this one
+(`../whatsanalyze-internal`) and read its `CLAUDE.md`.
+
+- **Keep what you didn't mean to change.** Before opening a PR, compare what
+  a user could see and use before and after: buttons, sections, links, the
+  sample chat, GA4 events. List anything removed under "Removed or replaced"
+  in the PR. When you touch a feature that has no test, add one.
+- **Numbers before changing the money pages.** Before changing the order,
+  wording, nudging or prices of `/`, `/subscribe`, the paywall and pricing
+  texts, the PDF dialog or the AI analyzer, pull the current numbers
+  (docs/agent-setup.md) into a findings file in `../whatsanalyze-internal`.
+  In the PR, write in words what you expect to move.
+- **Don't remove or rename GA4 events or their parameters.** Add new ones
+  instead. The release gate fails when an event disappears.
+- **Decisions live in `../whatsanalyze-internal/decisions/decisions.md`.**
+  Don't reverse one in code; raise it with the others.
+- **Anyone can decide, if the PR carries the case.** There are no code
+  owners. Each of the four may change any part and merge it, once the PR
+  states the reasoning, the expected effect and what it removes.
+- **Production data is read-only for agents.** GA4, Search Console, Sentry,
+  Stripe live mode and the production Firebase project are for reading.
+  Writes go to Stripe test mode and the dev Firebase project. Never paste
+  customer emails, chat text or payment details into issues, PRs or chats.
+- **This repo is public.** Commits, code comments, PRs, issues and review
+  comments are open to anyone. Keep revenue, purchase, conversion, checkout
+  and visitor figures, user feedback, legal or compliance assessments and
+  personal details out of them. Put those in `../whatsanalyze-internal` and
+  describe the expected effect in words.
+- **Secrets stay out of the repo.** They live in GitHub secrets, Firebase
+  secrets and Bitwarden, never in `.mcp.json`, `.env` files or docs.
 
 ## Validating on iOS
 
@@ -30,18 +82,10 @@ docs/ios-validation.md.
 - Never use a real person's chat as a fixture. The made-up ones are in
   `tests/fixtures/`.
 
-## Releasing dev to main
+## The deep check
 
-Before a "release: …" PR merges `dev` into `main`, run the release check in
-`.claude/skills/release-check/SKILL.md`. Claude Code offers it as the
-`release-check` skill; other agents read the file. It checks three things:
-
-- that every change since the last release works, on a clean build, in iOS
-  Safari, and with made-up content run through the PDF, the AI reading and
-  the share images;
-- what the tests can't see, like GA4 events, search, page weight,
-  translations and privacy;
-- whether the changes are sound and fit together, and whether something
-  else should ship first.
-
-The verdict goes to `../whatsanalyze-internal`. A human merges the release.
+`.claude/skills/release-check/SKILL.md` is the long manual check, run by an
+agent on a Mac: for big or risky changes, or when a review holds and you
+need to dig. It includes the iOS check. Claude Code offers it as the
+`release-check` skill. Findings with figures go to
+`../whatsanalyze-internal`; the PR describes effects in words.

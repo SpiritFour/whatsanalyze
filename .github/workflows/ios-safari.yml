@@ -1,0 +1,133 @@
+# The website in the real Safari of an iOS Simulator, on a macOS runner (free
+# for public repos). Runs the scripted checks of scripts/ios-sim/web.mjs
+# (docs/ios-validation.md) on PRs that touch what iOS Safari does differently:
+# the PDF, file import, sharing and the AI (scripts/release-check/pr-facts.mjs).
+#
+# Print, download and the share sheet need real taps, which WebDriver can't
+# give in the simulator: those stay a local check, stated in the AI review's
+# `ios:` line.
+#
+# `ios-safari` is the one check to require: it passes when the simulator job
+# passed or wasn't needed.
+
+name: iOS Safari
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      checks:
+        description: Checks for scripts/ios-sim/web.mjs (comma-separated)
+        default: big-chat,ai-start
+
+concurrency:
+  group: ios-safari-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.facts.outputs.needed }}
+      areas: ${{ steps.facts.outputs.areas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Does the PR touch an iOS area?
+        id: facts
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"; echo "areas=manual run" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          node scripts/release-check/pr-facts.mjs --base "$BASE_SHA" --head "$HEAD_SHA" --json "$RUNNER_TEMP/facts.json"
+          areas=$(jq -r '.iosAreas | join(", ")' "$RUNNER_TEMP/facts.json")
+          own=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- scripts/ios-sim .github/workflows/ios-safari.yml)
+          if [ -n "$areas" ] || [ -n "$own" ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "areas=${areas:-the simulator scripts}" >> "$GITHUB_OUTPUT"
+
+  simulator:
+    needs: changes
+    if: needs.changes.outputs.needed == 'true'
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Xcode and simulators on this runner
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+      # Scripted checks need Safari with Remote Automation, which iOS 27
+      # simulators no longer offer (docs/ios-validation.md): an iOS 26 iPhone.
+      - name: An iOS 26 iPhone
+        run: |
+          runtime=$(xcrun simctl list runtimes -j \
+            | jq -r '[.runtimes[] | select(.isAvailable and .platform == "iOS" and (.version | startswith("26.")))] | sort_by(.version) | last | .identifier // empty')
+          if [ -z "$runtime" ]; then
+            echo "::error::No iOS 26 simulator runtime on this runner image. Pin an image or Xcode that has one (see 'Xcode and simulators' above)."
+            exit 1
+          fi
+          # The newest "iPhone NN Pro" (the device the docs check on).
+          type=$(xcrun simctl list devicetypes -j \
+            | jq -r '[.devicetypes[] | select(.name | test("^iPhone [0-9]+ Pro$"))]
+                | sort_by(.name | capture("(?<n>[0-9]+)").n | tonumber) | last | .identifier')
+          udid=$(xcrun simctl create "CI iPhone" "$type" "$runtime")
+          echo "IOS_SIM_DEVICE=$udid" >> "$GITHUB_ENV"
+          echo "Simulator $udid: $type on $runtime"
+      - name: Allow WebDriver for Safari
+        run: sudo safaridriver --enable
+      - name: Build the site
+        # Node's default heap is too small for nuxt generate on this runner.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm build:e2e
+      - name: iOS Safari checks
+        env:
+          CHECKS: ${{ inputs.checks || 'big-chat,ai-start' }}
+        run: pnpm ios:web --checks "$CHECKS" --out test-results/ios-sim/ci
+      - name: Report
+        if: always()
+        run: cat test-results/ios-sim/ci/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-safari-${{ github.run_attempt }}
+          path: test-results/ios-sim/ci/
+          retention-days: 14
+
+  ios-safari:
+    needs: [changes, simulator]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulator passed, or wasn't needed
+        env:
+          NEEDED: ${{ needs.changes.outputs.needed }}
+          CHANGES: ${{ needs.changes.result }}
+          RESULT: ${{ needs.simulator.result }}
+          AREAS: ${{ needs.changes.outputs.areas }}
+        run: |
+          test "$CHANGES" = success || { echo "Couldn't tell whether the PR needs it."; exit 1; }
+          if [ "$NEEDED" != true ]; then echo "No iOS area touched."; exit 0; fi
+          echo "Touches: $AREAS. Simulator: $RESULT."
+          test "$RESULT" = success

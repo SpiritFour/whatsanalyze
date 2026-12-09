@@ -96,7 +96,9 @@ Limits:
   file picker. The tapped flows above go through the real picker.
 
 The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
-every PR into `dev`. Run the simulator checks before merging anything that
+every PR, and `ios-safari.yml` runs the scripted simulator checks
+(`big-chat`, `ai-start`) on a macOS runner for PRs that touch the PDF, file
+import, sharing or the AI. Run the tapped flows before merging anything that
 touches printing, downloads, sharing, file import or the on-device AI.
 
 ## The iOS app
