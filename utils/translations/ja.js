@@ -1555,6 +1555,31 @@ export default {
     sendBack: "戻る",
     sendDone:
       "WhatsAppが開きます。そこで {name} とのチャットを選んで送信してください。",
+    shareTitle: "この分析をシェア",
+    shareTextCard: "診断結果をカードに。分析全文へのリンク付き。",
+    shareTextPlain: "分析全文を非公開リンクで送れます。",
+    shareButton: "リンクをシェア",
+    shareCopy: "リンクをコピー",
+    shareCopiedCard:
+      "リンクをコピーしました。チャットに貼り付けると、カードがプレビューに表示されます。",
+    shareDrawing: "カードを描いています…",
+    shareTryStyle: "別のスタイルを試す",
+    shareRetry: "もう一度試す",
+    shareLastPicture: "今日最後のカードです",
+    sharePicturesLeft: "今日はあと{left}枚",
+    shareNoMore: "また明日カードを作れます",
+    shareCardFailed:
+      "カードを描けませんでした。リンクはカードなしでも使えます。",
+    shareCardRefused: "このチャットは描けませんが、リンクは使えます。",
+    sharePrivacyCard:
+      "カードはOpenAIが診断結果の役割・雰囲気・話題・ひとつの場面から描き、名前やトークのメッセージは使いません。共有すると、カードと一言がリンクのプレビューになり、リンクを知っている人なら30日間見られます。診断結果そのものはエンドツーエンドで暗号化されたままです。",
+    sharePrivacyPlain:
+      "リンクはエンドツーエンドで暗号化されています。リンク全体を持つ人だけが開けます。",
+    shareMessage: "AIが見た私たちのチャット：",
+    sharePreviewAbout:
+      "AIが私たちのチャットを読みました：誰がどんな役か、どう話しているか、何について話しているか。タップして分析全文を見る。",
+    imageKicker: "AIが見た私たちのチャット",
+    imageAlt: "チャットのイラスト：{vibe}",
     sendFineprint:
       "リンクは暗号化されているので、リンク全体を持っている人だけが開けます。含まれるのはこの分析であり、チャットそのものではありません。",
     sendMessageBetter:

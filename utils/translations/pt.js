@@ -1164,6 +1164,32 @@ export default {
     sendBack: "Voltar",
     sendDone:
       "O WhatsApp está a abrir: escolha lá a sua conversa com {name} e envie.",
+    shareTitle: "Partilhar esta análise",
+    shareTextCard:
+      "A sua leitura como cartão, com um link para a análise completa.",
+    shareTextPlain: "Envie a análise completa como link privado.",
+    shareButton: "Partilhar link",
+    shareCopy: "Copiar link",
+    shareCopiedCard:
+      "Link copiado. Cole-o num chat e o cartão aparece como pré-visualização.",
+    shareDrawing: "A desenhar o seu cartão…",
+    shareTryStyle: "Experimentar outro estilo",
+    shareRetry: "Tentar novamente",
+    shareLastPicture: "Último cartão de hoje",
+    sharePicturesLeft: "Restam {left} cartões hoje",
+    shareNoMore: "Mais cartões amanhã",
+    shareCardFailed:
+      "Não foi possível desenhar o cartão. O seu link funciona sem ele.",
+    shareCardRefused: "Este chat não pode ser desenhado, mas o link funciona.",
+    sharePrivacyCard:
+      "A OpenAI desenha o cartão a partir da análise: papéis, vibe, temas e um momento, nunca nomes nem mensagens da conversa. Ao partilhar, o cartão e a sua frase passam a ser a pré-visualização do link: quem tiver o link pode vê-los durante 30 dias. A análise continua encriptada de ponta a ponta.",
+    sharePrivacyPlain:
+      "O link está encriptado de ponta a ponta: só quem tem o link completo o pode abrir.",
+    shareMessage: "O que uma IA vê no nosso chat:",
+    sharePreviewAbout:
+      "Uma IA leu o nosso chat: quem é quem, como falamos e sobre o quê. Toque para ver a análise completa.",
+    imageKicker: "O nosso chat, segundo a IA",
+    imageAlt: "Uma ilustração do chat: {vibe}",
     sendFineprint:
       "O link é encriptado: só quem tiver o link completo o pode abrir. Contém esta análise, não a conversa em si.",
     sendMessageBetter:

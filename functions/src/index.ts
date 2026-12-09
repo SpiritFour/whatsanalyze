@@ -24,6 +24,12 @@ export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 export { sendWrappedReminders } from "./wrappedReminders";
 
 export { analyzeChatAi, coachChatAi, getAiAllowance } from "./ai/analyzeChatAi";
+export { createShareImage } from "./ai/shareImage";
+export {
+  publishSharePicture,
+  sharePicture,
+  deleteExpiredSharePictures,
+} from "./ai/sharePicture";
 
 // The iOS app: Pro from the website, unlocked by email code (app/unlock.ts).
 export {

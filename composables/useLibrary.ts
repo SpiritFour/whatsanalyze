@@ -117,8 +117,17 @@ export interface LibrarySettings {
 /** One turn of a coach conversation (components/ai/AiCoach.vue), kept as JSON. */
 export type CoachTurnRecord = Record<string, unknown>;
 
+/** A finished share picture: the captioned JPEG, its funny line and style. */
+export interface KeptPicture {
+  image: string;
+  caption: string | null;
+  style: string;
+}
+
 const READING = "ai-reading";
 const COACH = "coach";
+/** The share picture made of a reading, kept beside it (AiShareReading.vue). */
+const PICTURE = "share-picture";
 const DAY = 86_400_000;
 /** The tab's active chat: which saved chat a reload in this tab reopens. */
 const ACTIVE_KEY = "whatsanalyze_library_active";
@@ -671,6 +680,54 @@ export function useLibrary() {
     }
   }
 
+  /** The share picture made of a reading, or null if none was kept. */
+  async function sharePicture(
+    messages: ChatMessage[],
+    summary: string,
+  ): Promise<KeptPicture | null> {
+    const id = await savedIdFor(messages);
+    if (!id) return null;
+    try {
+      const ref = hashText(summary);
+      const found = (await (await library()).listArtifacts(id, PICTURE)).find(
+        (artifact: any) => artifact.ref === ref,
+      );
+      return typeof found?.data?.image === "string" ? found.data : null;
+    } catch (error) {
+      console.warn("Could not read the share picture:", error);
+      return null;
+    }
+  }
+
+  /** The newest share picture of any reading of a saved chat, for its row. */
+  async function latestSharePicture(chatId: string): Promise<string | null> {
+    try {
+      const [newest] = await (await library()).listArtifacts(chatId, PICTURE);
+      return typeof newest?.data?.image === "string" ? newest.data.image : null;
+    } catch (error) {
+      console.warn("Could not read the share picture:", error);
+      return null;
+    }
+  }
+
+  async function keepSharePicture(
+    messages: ChatMessage[],
+    summary: string,
+    picture: KeptPicture,
+  ) {
+    const id = await savedIdFor(messages);
+    if (!id) return;
+    try {
+      await (
+        await library()
+      ).keepArtifact(id, PICTURE, hashText(summary), plain(picture), {
+        now: Date.now(),
+      });
+    } catch (error) {
+      console.warn("Could not keep the share picture:", error);
+    }
+  }
+
   // -- forgetting -----------------------------------------------------------
 
   /**
@@ -838,6 +895,9 @@ export function useLibrary() {
     addReading,
     coachTurns,
     keepCoachTurns,
+    sharePicture,
+    keepSharePicture,
+    latestSharePicture,
     dontKeep,
     forget,
     forgetEverything,

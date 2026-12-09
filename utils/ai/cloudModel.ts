@@ -9,6 +9,10 @@ import type {
   CoachTurn,
 } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
+import type {
+  ImageCard,
+  WrappedChat,
+} from "~/functions/src/ai/shareImagePrompt";
 
 type Credentials = { email: string; subscriptionId: string };
 
@@ -97,6 +101,32 @@ export async function coachInCloud(
   };
 }
 
+/**
+ * Make a finished share picture public for 30 days, so it can be the link's
+ * preview (functions/src/ai/sharePicture.ts): its id.
+ */
+export async function publishSharePictureInCloud(
+  functions: unknown,
+  credentials: Credentials,
+  request: {
+    /** Made here, so the link is known before the upload. */
+    id: string;
+    image: string;
+    target: string;
+    title: string;
+    caption: string | null;
+    /** What the link is, for its preview: see toolsAi.sharePreviewAbout. */
+    description: string;
+  },
+): Promise<string> {
+  const callable = httpsCallable<unknown, { id: string }>(
+    functions as any,
+    "publishSharePicture",
+    { timeout: 60_000 },
+  );
+  return (await callable({ ...credentials, ...request })).data.id;
+}
+
 export async function getCloudAllowance(
   functions: unknown,
   credentials: Credentials,
@@ -106,4 +136,76 @@ export async function getCloudAllowance(
     "getAiAllowance",
   );
   return (await callable(credentials)).data;
+}
+
+/**
+ * The picture of a reading, for Pro (functions/src/ai/shareImage.ts), from a
+ * few lines of it in placeholders. Counted against its own, smaller daily
+ * allowance. Errors: "not_subscribed", "image_daily_limit", "image_refused"
+ * or "image_failed".
+ */
+export async function shareImageInCloud(
+  functions: unknown,
+  /** None for a free Wrapped picture. */
+  credentials: Credentials | null,
+  request: {
+    /** A reading's card, or a Wrapped story's from its roles. */
+    card?: ImageCard;
+    /** A Wrapped story's chat sample, anonymized (utils/wrapped/picture.ts). */
+    chat?: WrappedChat;
+    language: AiLanguage;
+    variant: number;
+    source?: "reading" | "wrapped";
+  },
+  /** Each rough version while it is drawn, base64 JPEG. */
+  onPartial?: (_b64: string) => void,
+): Promise<{
+  image: string;
+  mediaType: string;
+  /** The funny line for the bottom, or null for a serious chat. */
+  caption: string | null;
+  style: string;
+  allowance: CloudAllowance;
+}> {
+  const callable = httpsCallable<
+    unknown,
+    {
+      image: string;
+      mediaType: string;
+      caption?: string | null;
+      style?: string;
+      remaining: number;
+      limit: number;
+    }
+  >(functions as any, "createShareImage", { timeout: 180_000 });
+  // Streamed: the function sends the rough versions as they are drawn.
+  const { stream, data: result } = await callable.stream({
+    ...credentials,
+    ...request,
+  });
+  // Read below; a failed call rejects both, and the stream's error is thrown.
+  result.catch(() => {});
+  for await (const chunk of stream as AsyncIterable<{ partial?: string }>) {
+    if (chunk?.partial) onPartial?.(chunk.partial);
+  }
+  // The result arrives before the stream ends. An error answered outside
+  // the function (a 503 or 429 in front of it) is no stream at all: the
+  // client then ends the stream and never settles the result.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const data = await Promise.race([
+    result,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error("The picture's stream ended without a result")),
+        2_000,
+      );
+    }),
+  ]).finally(() => clearTimeout(timer));
+  return {
+    image: data.image,
+    mediaType: data.mediaType,
+    caption: data.caption ?? null,
+    style: data.style ?? "",
+    allowance: { remaining: data.remaining, limit: data.limit },
+  };
 }

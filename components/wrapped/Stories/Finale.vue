@@ -4,16 +4,53 @@
     :eyebrow="t('results.story.finale.eyebrow')"
     :title="t('results.story.finale.title', { year })"
   >
+    <!-- The reader's picture, still being drawn: where the card will be,
+         its rough versions as they come and how far along it is. -->
+    <div
+      v-if="pictureDrawing"
+      class="finale-card finale-card--drawing story-pop"
+      style="--i: 2"
+      data-testid="picture-drawing"
+      role="progressbar"
+      :aria-valuenow="Math.round(pictureProgress * 100)"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      :aria-label="t('results.story.picture.drawing')"
+    >
+      <img
+        v-if="picturePartial"
+        :src="picturePartial"
+        alt=""
+        class="finale-card__partial"
+      />
+      <div class="finale-progress">
+        <div
+          class="finale-progress__fill"
+          :style="{ width: `${Math.round(pictureProgress * 100)}%` }"
+        />
+      </div>
+    </div>
     <!-- The card that gets posted, as it will look. -->
     <img
-      v-if="card.previewUrl.value"
+      v-else-if="card.previewUrl.value"
       :src="card.previewUrl.value"
       :alt="t('results.story.finale.cardAlt')"
       class="finale-card story-pop"
       style="--i: 2"
       data-testid="share-card"
     />
-
+    <p v-if="pictureDrawing" class="finale-drawing story-in" style="--i: 3">
+      🎨 {{ t("results.story.picture.drawing") }}
+    </p>
+    <!-- Asked for, but not drawn: say so, the classic card is shared -->
+    <p
+      v-else-if="pictureFailed"
+      class="finale-drawing story-in"
+      style="--i: 3"
+      data-testid="picture-failed"
+    >
+      {{ t("results.story.picture.failed") }}
+    </p>
     <p v-if="score" class="finale-score story-in" style="--i: 4">
       🎯 {{ score }}
     </p>
@@ -36,20 +73,41 @@
         v-if="card.ready.value && !isSample"
         type="button"
         class="story-btn story-in"
-        :class="{ 'story-btn--ghost': isGuest }"
+        :class="{
+          'story-btn--ghost': isGuest,
+          'finale-waiting': pictureDrawing,
+        }"
+        :style="
+          pictureDrawing
+            ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
+            : undefined
+        "
         style="--i: 5"
-        :disabled="card.busy.value"
+        :disabled="card.busy.value || pictureDrawing"
         data-testid="share-image"
         @click="card.share"
       >
         <!-- Somebody else's story is not "my Wrapped". -->
         {{
-          t(
-            isGuest
-              ? "results.story.card.share"
-              : "results.story.finale.shareImage",
-          )
+          pictureDrawing
+            ? t("results.story.picture.wait")
+            : t(
+                isGuest
+                  ? "results.story.card.share"
+                  : "results.story.finale.shareImage",
+              )
         }}
+      </button>
+      <!-- Not waiting for the picture: the classic card, now. -->
+      <button
+        v-if="pictureDrawing && card.ready.value"
+        type="button"
+        class="story-btn story-btn--ghost story-btn--small story-in"
+        style="--i: 5"
+        data-testid="share-without-picture"
+        @click="card.share"
+      >
+        {{ t("results.story.picture.withoutPicture") }}
       </button>
 
       <!-- The whole story, guesses included, to the people who are in it:
@@ -164,6 +222,11 @@ import type { PreparedShare } from "~/utils/wrapped/sharing/firestore";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
+import {
+  wrappedPicturePartial,
+  wrappedPictureProgress,
+  wrappedPictureState,
+} from "~/utils/wrapped/picture";
 
 const statsStore = useStatsStore();
 const userDataStore = useUserDataStore();
@@ -194,6 +257,15 @@ const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
+/** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
+const pictureDrawing = computed(
+  () => isOwn.value && wrappedPictureState.value === "drawing",
+);
+const pictureFailed = computed(
+  () => isOwn.value && wrappedPictureState.value === "failed",
+);
+const pictureProgress = computed(() => wrappedPictureProgress.value);
+const picturePartial = computed(() => wrappedPicturePartial.value);
 
 const score = computed(() => {
   const guesses = Object.values(context?.guesses ?? {});
@@ -366,9 +438,81 @@ const handleAnalyzeAnother = async () => {
 </script>
 
 <style scoped>
+.finale-drawing {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.finale-card--drawing {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    rgb(255 255 255 / 0.06) 30%,
+    rgb(255 255 255 / 0.16) 50%,
+    rgb(255 255 255 / 0.06) 70%
+  );
+  background-size: 250% 100%;
+  animation: finale-shimmer 1.6s linear infinite;
+}
+
+.finale-card__partial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px);
+  opacity: 0.85;
+}
+
+.finale-progress {
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.25);
+  overflow: hidden;
+}
+
+.finale-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #d6ff3f;
+  transition: width 0.25s linear;
+}
+
+/* Waiting for the picture: dark, filling up in lime as it is drawn */
+.wrapped-scope .story-btn.finale-waiting {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgb(214 255 63 / 0.45) var(--fill, 0%),
+    rgb(255 255 255 / 0.08) var(--fill, 0%)
+  );
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow: none;
+}
+
+@keyframes finale-shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-card--drawing {
+    animation: none;
+  }
+}
+
 .finale-card {
   width: 6rem;
   aspect-ratio: 9 / 16;
+  object-fit: cover;
   margin: 0.1rem 0 0.3rem;
   border-radius: 0.8rem;
   box-shadow:

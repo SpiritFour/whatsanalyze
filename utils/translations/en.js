@@ -1554,6 +1554,30 @@ export default {
     sendBack: "Back",
     sendDone:
       "WhatsApp is opening: pick your chat with {name} there and send it.",
+    shareTitle: "Share this analysis",
+    shareTextCard: "Your reading as a card, with a link to the full analysis.",
+    shareTextPlain: "Send the full analysis as a private link.",
+    shareButton: "Share link",
+    shareCopy: "Copy link",
+    shareCopiedCard:
+      "Link copied. Paste it in a chat and the card shows as its preview.",
+    shareDrawing: "Drawing your card…",
+    shareTryStyle: "Try another style",
+    shareRetry: "Try again",
+    shareLastPicture: "Last card for today",
+    sharePicturesLeft: "{left} cards left today",
+    shareNoMore: "More cards tomorrow",
+    shareCardFailed: "The card couldn't be drawn. Your link works without it.",
+    shareCardRefused: "This chat can't be drawn, but the link works.",
+    sharePrivacyCard:
+      "OpenAI draws the card from the reading: roles, the vibe, topics and one moment, never names or the chat's messages. When you share, the card and its line become the link's preview: anyone with the link can see them for 30 days. The reading itself stays end-to-end encrypted.",
+    sharePrivacyPlain:
+      "The link is end-to-end encrypted: only someone with the whole link can open it.",
+    shareMessage: "What an AI sees in our chat:",
+    sharePreviewAbout:
+      "An AI read our chat: who's who, how we talk and what about. Tap for the full analysis.",
+    imageKicker: "Our chat, according to AI",
+    imageAlt: "An illustration of the chat: {vibe}",
     sendFineprint:
       "The link is encrypted, so only someone with the whole link can open it. It holds this reading, not the chat itself.",
     sendMessageBetter:

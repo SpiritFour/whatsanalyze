@@ -62,6 +62,12 @@ import { useI18n } from "vue-i18n";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
+import {
+  readPictureConsent,
+  rememberPictureConsent,
+  startWrappedPicture,
+  type StoryOnDevice,
+} from "~/utils/wrapped/picture";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -90,7 +96,8 @@ const router = useRouter();
 const statsStore = useStatsStore();
 const { result, isSample } = storeToRefs(statsStore);
 const userDataStore = useUserDataStore();
-const { activeId } = useLibrary();
+const library = useLibrary();
+const { activeId } = library;
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -150,6 +157,10 @@ provide(STORY_CONTEXT, {
   isShared: isSharedStory,
   isSample: computed(() => isSample.value),
   guesses: reactive({}),
+  // Declared below, with the picture it asks about; read once a slide mounts.
+  get picture() {
+    return picture;
+  },
 });
 
 /**
@@ -274,6 +285,51 @@ watch(
   },
   { immediate: true },
 );
+
+// The illustrated picture of the reader's own story (utils/wrapped/picture.ts).
+// Asked once, on the first slide; on yes it is drawn while they watch, so it
+// is usually ready by the finale. Never for someone else's story or the
+// sample.
+const { $functions } = useNuxtApp();
+const { locale } = useI18n();
+const pictureConsent = ref<boolean | null>(null);
+const ownStory = computed(
+  () => !!result.value && !isSharedStory.value && !isSample.value,
+);
+// After a reload the upload's messages are gone from memory; the chat is
+// saved on this device as the tab's active one, unless the reader said
+// "Don't keep". The picture reads it only if it is this story's chat, and
+// is kept with it once drawn, so a reload shows it again instead of
+// drawing another.
+const onDevice: StoryOnDevice = {
+  chat: async () => (await library.restoreActive())?.messages ?? null,
+  picture: (messages, key) => library.sharePicture(messages, key),
+  keep: (messages, key, picture) =>
+    void library.keepSharePicture(messages, key, picture),
+};
+const drawPicture = () => {
+  const highlights = result.value?.getHighlights;
+  if (import.meta.client && ownStory.value && highlights) {
+    void startWrappedPicture($functions, highlights, locale.value, onDevice);
+  }
+};
+watch(
+  result,
+  () => {
+    if (!import.meta.client || !ownStory.value) return;
+    pictureConsent.value = readPictureConsent();
+    if (pictureConsent.value) drawPicture();
+  },
+  { immediate: true },
+);
+const picture = {
+  ask: computed(() => ownStory.value && pictureConsent.value === null),
+  answer: (granted: boolean) => {
+    pictureConsent.value = granted;
+    rememberPictureConsent(granted);
+    if (granted) drawPicture();
+  },
+};
 
 onMounted(() => {
   // A legacy link may still be on its way from the query to the hash.

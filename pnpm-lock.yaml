@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  rolldown@1.2.9:
+    hash: qzyyvwllmnhns43efduvall2x4
+    path: patches/rolldown@1.2.9.patch
+
 dependencies:
   '@expo-google-fonts/courier-prime':
     specifier: 0.4.1
@@ -4656,7 +4661,7 @@ packages:
       pathe: 2.0.3
       pkg-types: 2.3.3
       postcss: 8.5.28
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       rolldown-string: 0.3.1(rolldown@1.2.9)
       seroval: 1.6.7
       std-env: 4.2.0
@@ -7254,7 +7259,7 @@ packages:
       magic-string: 1.4.1
       oxc-parser: 0.141.0
       oxc-walker: 1.1.1(oxc-parser@0.141.0)(rolldown@1.2.9)
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
       vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
@@ -14843,7 +14848,7 @@ packages:
       perfect-debounce: 2.1.0
       picomatch: 4.0.7
       pkg-types: 2.3.3
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       rolldown-string: 0.3.1(rolldown@1.2.9)
       rou3: 0.9.2
       scule: 1.3.0
@@ -15298,7 +15303,7 @@ packages:
         optional: true
     dependencies:
       oxc-parser: 0.139.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
     dev: false
 
   /oxc-walker@1.1.1(oxc-parser@0.140.0)(rolldown@1.2.9):
@@ -15316,7 +15321,7 @@ packages:
         optional: true
     dependencies:
       oxc-parser: 0.140.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
     dev: false
 
   /oxc-walker@1.1.1(oxc-parser@0.141.0)(rolldown@1.2.9):
@@ -15334,7 +15339,7 @@ packages:
         optional: true
     dependencies:
       oxc-parser: 0.141.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
     dev: false
 
   /p-defer@3.0.0:
@@ -16933,10 +16938,10 @@ packages:
         optional: true
     dependencies:
       magic-string: 1.4.1
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
     dev: false
 
-  /rolldown@1.2.9:
+  /rolldown@1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4):
     resolution: {integrity: sha512-hx/Pv0N1haXRb11qkfnK5MXB/iqr7i0yjWQqmO9uHqZpBgQSqzc8UsSnEpalsh+j1I8qQ2CkXAkJC8Br3dKSlg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
@@ -16960,6 +16965,7 @@ packages:
       '@rolldown/binding-win32-arm64-msvc': 1.2.9
       '@rolldown/binding-win32-x64-msvc': 1.2.9
     dev: false
+    patched: true
 
   /rollup-plugin-visualizer@7.1.1(rolldown@1.2.9)(rollup@4.63.4):
     resolution: {integrity: sha512-ThaGiHTU8XW02OkK80TrTHATraJmM9OAduU4otal+7gyXLpYEtmGBLfx5kW+EHvvLwn03YGW2NnwKUIqsYlJAA==}
@@ -16976,7 +16982,7 @@ packages:
     dependencies:
       open: 11.0.4
       picomatch: 4.0.7
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       rollup: 4.63.4
       source-map: 0.8.0
       yargs: 18.2.0
@@ -18460,7 +18466,7 @@ packages:
     dependencies:
       magic-string: 0.30.21
       oxc-parser: 0.139.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       unplugin: 2.3.11
     dev: false
 
@@ -18483,7 +18489,7 @@ packages:
     dependencies:
       magic-string: 0.30.21
       oxc-parser: 0.141.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
     dev: false
 
@@ -18506,7 +18512,7 @@ packages:
     dependencies:
       magic-string: 1.4.1
       oxc-parser: 0.140.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
     dev: false
 
@@ -18529,7 +18535,7 @@ packages:
     dependencies:
       magic-string: 1.4.1
       oxc-parser: 0.141.0
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
     dev: false
 
@@ -18640,7 +18646,7 @@ packages:
       pathe: 2.0.3
       picomatch: 4.0.7
       pkg-types: 2.3.3
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       scule: 1.3.0
       strip-literal: 4.0.0
       tinyglobby: 0.2.17
@@ -18791,7 +18797,7 @@ packages:
       '@jridgewell/remapping': 2.3.5
       esbuild: 0.28.2
       picomatch: 4.0.7
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       rollup: 4.63.4
       vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
       webpack-virtual-modules: 0.6.2
@@ -19275,7 +19281,7 @@ packages:
       lightningcss: 1.33.0
       picomatch: 4.0.7
       postcss: 8.5.28
-      rolldown: 1.2.9
+      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
       sass: 1.105.0
       tinyglobby: 0.2.17
     optionalDependencies:

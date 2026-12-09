@@ -1,9 +1,16 @@
 ---
 name: release-check
-description: Final check before dev goes to production (the "release: …" PR from dev into main). Validates every change since the last release on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether each change is sound, whether the changes fit together, and whether something else should come first. Use it whenever someone asks to release, to merge dev into main, or whether dev is ready for prod.
+description: The deep manual check of a range of changes before they reach production (main), such as the last release of dev into main, a big or risky PR, or a stack of PRs. Validates every change on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether each change is sound, whether the changes fit together, and whether something else should come first. Use it when someone asks for a full release check, to merge dev into main, or to dig into a PR the local AI review held. For the review every PR needs, use pr-review.
 ---
 
 # Release check: dev → main
+
+> **Workflow change.** `main` is becoming the only long-lived branch: PRs go
+> to `main` and each gets the local AI review (`pr-review` skill,
+> docs/release-process.md). This check stays the deep one. It is written for
+> the last release of `dev` into `main`. For a big PR or a stack, read
+> `origin/dev` below as the PR's head branch and skip the "release: …" PR
+> steps.
 
 `main` is production (GitHub Pages). `dev` collects merged PRs. Before a
 "release: …" PR merges dev into main, this check answers two questions:

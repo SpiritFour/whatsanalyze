@@ -453,6 +453,16 @@
     "story": {
       "hint": "Toca para continuar · mantém premido para pausar",
       "sampleBadge": "Conversa de exemplo",
+      "picture": {
+        "askTitle": "Uma imagem da vossa conversa para o fim?",
+        "askText": "Uma IA lê a tua conversa e desenha-a como uma ilustração que podes partilhar no fim. Só recebe excertos anonimizados: os nomes passam a “Pessoa A” e os números de telefone e links são removidos. Vão para a OpenAI e não são guardados. Grátis.",
+        "yes": "Sim, desenha",
+        "no": "Não, obrigado",
+        "drawing": "A desenhar a tua imagem…",
+        "wait": "À espera da tua imagem…",
+        "withoutPicture": "Partilhar sem a imagem",
+        "failed": "Desta vez não foi possível desenhar a tua imagem. O cartão clássico está pronto para partilhar."
+      },
       "cover": {
         "group": "{count} pessoas, uma conversa",
         "kicker": "O ano em mensagens"

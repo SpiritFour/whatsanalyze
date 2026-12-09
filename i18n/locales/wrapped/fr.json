@@ -453,6 +453,16 @@
     "story": {
       "hint": "Touche pour continuer · maintiens pour mettre en pause",
       "sampleBadge": "Chat d'exemple",
+      "picture": {
+        "askTitle": "Une image de votre conversation pour la fin ?",
+        "askText": "Une IA lit ta conversation et la dessine en illustration à partager à la fin. Elle ne reçoit que des extraits anonymisés : les noms deviennent « Personne A », les numéros de téléphone et les liens sont retirés. Ils sont envoyés à OpenAI et ne sont pas conservés. Gratuit.",
+        "yes": "Oui, dessine-la",
+        "no": "Non merci",
+        "drawing": "Ton image est en train d'être dessinée…",
+        "wait": "En attente de ton image…",
+        "withoutPicture": "Partager sans l'image",
+        "failed": "Ton image n'a pas pu être dessinée cette fois. La carte classique est prête à partager."
+      },
       "cover": {
         "group": "{count} personnes, une discussion",
         "kicker": "L'année en messages"

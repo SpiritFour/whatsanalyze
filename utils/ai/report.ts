@@ -1,5 +1,6 @@
 import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 
 /**
  * A finished AI report: what the page shows and what a share link carries.
@@ -20,6 +21,17 @@ export interface AiReport {
    * Missing on readings kept from before it was recorded.
    */
   asked?: { preset: string | null; toReader: boolean } | null;
+  /**
+   * The share picture (Pro), as a JPEG data URL, once the reader made one
+   * and shared the reading with it (components/ai/AiShareReading.vue).
+   */
+  image?: string | null;
+  /**
+   * What the share picture is drawn from: roles in placeholders, never names
+   * (utils/ai/shareImage.ts). Kept with the reading so it still works after
+   * a reload. Left out of share links.
+   */
+  imageCard?: ImageCard | null;
   /**
    * The language it is written in (AI_LANGUAGES): the page draws it in that
    * language's direction and script whatever the page's own locale. Missing

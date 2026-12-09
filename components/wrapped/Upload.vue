@@ -126,6 +126,10 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import {
+  expectWrappedChat,
+  rememberWrappedChat,
+} from "~/utils/wrapped/picture";
 const localePath = useLocalePath();
 const props = defineProps<{
   messenger: ReturnType<typeof getSupportedMessenger>;
@@ -185,6 +189,8 @@ async function openFiles(files: File[], method: "picker" | "drop") {
   openFailed.value = "";
   isLoading.value = true;
 
+  // A new story: the last one's chat is not its picture's.
+  expectWrappedChat();
   try {
     // Choose the conversation on the page before sending its messages to the worker.
     const parsed =
@@ -258,6 +264,7 @@ async function openSample() {
   statsStore.$reset();
   isLoading.value = true;
   analyticsWrapped.sampleOpened();
+  rememberWrappedChat(null);
   try {
     const response = await fetch(SAMPLE_CHAT_URL);
     if (!response.ok) throw new Error(`sample_http_${response.status}`);
@@ -287,6 +294,9 @@ async function keepUpload(upload: File | ParsedChat) {
       upload instanceof File
         ? await parseChatFile(await readableForLibrary(upload))
         : upload;
+    // What the story's picture is drawn from, if the reader wants one: in
+    // memory only (utils/wrapped/picture.ts).
+    rememberWrappedChat(parsed.messages);
     const id = await library.keep(parsed, { source: "wrapped" });
     // Unwrapped for this year: opening it again is no new free analysis.
     if (id) await library.markWrapped(id, getTargetYear());
@@ -334,6 +344,7 @@ async function openSaved(id: string) {
     if (!opened) throw new Error("saved_chat_unreadable");
     result.value = (await sendMessages(opened.messages)) ?? undefined;
     if (!result.value) throw new Error("saved_chat_empty");
+    rememberWrappedChat(opened.messages);
     if (isFreeUpload) uploadAccessStore.markFreeUploadUsed();
     await library.markWrapped(id, year);
     void library.setLastTool(id, "/wrapped/");

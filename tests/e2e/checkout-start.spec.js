@@ -1,0 +1,162 @@
+/**
+ * The way from a checkout button to Stripe's page, on phones above all: the
+ * function is woken while the price is read, a page brought back from Stripe
+ * with the back gesture can be used again, and a start that fails says so
+ * and can be retried.
+ */
+const {
+  STRIPE_CHECKOUT,
+  expect,
+  gaEvents,
+  isWarmup,
+  stubCallableFailure,
+  stubStripeCheckout,
+  test,
+} = require("./fixtures");
+
+/** What the browser does when it shows a page from its back/forward cache. */
+const comeBackFromCache = (page) =>
+  page.evaluate(() =>
+    window.dispatchEvent(
+      new PageTransitionEvent("pageshow", { persisted: true }),
+    ),
+  );
+
+test.describe("starting a checkout", () => {
+  test("wakes the checkout up while the price is read, then goes to Stripe @mobile", async ({
+    page,
+    isMobile,
+  }) => {
+    const warmups = [];
+    page.on("request", (request) => {
+      if (
+        request.url().endsWith("/createCheckoutSession") &&
+        request.method() === "POST" &&
+        isWarmup(request)
+      ) {
+        warmups.push(request);
+      }
+    });
+    const checkout = await stubStripeCheckout(page);
+
+    await page.goto("/subscribe");
+    await expect.poll(() => warmups.length).toBe(1);
+    expect(checkout).toHaveLength(0);
+
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    await expect(page).toHaveURL(STRIPE_CHECKOUT);
+
+    expect(checkout).toHaveLength(1);
+    expect(checkout[0].postDataJSON().data.analytics.device).toBe(
+      isMobile ? "phone" : "desktop",
+    );
+    expect(warmups).toHaveLength(1);
+  });
+
+  test("records how long the way to Stripe took", async ({ page }) => {
+    await stubStripeCheckout(page);
+    // The page is on its way out once it heads for Stripe, so every event is
+    // handed over the moment gtag queues it.
+    const events = [];
+    await page.exposeFunction("__gaEvent", (name, params) =>
+      events.push({ name, params }),
+    );
+    await page.addInitScript(() => {
+      const queue = (window.dataLayer = window.dataLayer || []);
+      const push = queue.push.bind(queue);
+      queue.push = (...calls) => {
+        for (const call of calls) {
+          const [command, name, params] = Array.from(call);
+          if (command === "event") window.__gaEvent(name, params);
+        }
+        return push(...calls);
+      };
+    });
+
+    await page.goto("/subscribe");
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    await expect(page).toHaveURL(STRIPE_CHECKOUT);
+    await expect
+      .poll(() => events.map((e) => e.name))
+      .toContain("checkout_redirect");
+
+    const names = events.map((e) => e.name);
+    expect(names.indexOf("begin_checkout")).toBeGreaterThan(-1);
+    expect(names.indexOf("begin_checkout")).toBeLessThan(
+      names.indexOf("checkout_redirect"),
+    );
+    const redirect = events.find((e) => e.name === "checkout_redirect");
+    expect(redirect.params).toMatchObject({
+      checkout_type: "subscription",
+      source: "subscribe_page",
+      checkout_device: "desktop",
+    });
+    expect(redirect.params.wait_ms).toBeGreaterThanOrEqual(0);
+  });
+
+  test("can be started again after coming back from Stripe with the back gesture @mobile", async ({
+    page,
+  }) => {
+    // Stripe's page never comes back, so the button stays where it was left:
+    // spinning, as in a page the browser kept while the visitor was on Stripe.
+    await page.route("**/createCheckoutSession", async (route) => {
+      const request = route.request();
+      if (request.method() === "OPTIONS") {
+        await route.fulfill({
+          status: 204,
+          headers: {
+            "access-control-allow-origin": "*",
+            "access-control-allow-headers": "*",
+            "access-control-allow-methods": "POST, OPTIONS",
+          },
+        });
+        return;
+      }
+      if (isWarmup(request)) {
+        await route.fulfill({
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify({ data: {} }),
+        });
+      }
+      // otherwise left hanging
+    });
+
+    await page.goto("/subscribe");
+    const subscribe = page.locator(".checkout-btn");
+    await subscribe.click();
+    await expect(subscribe).toBeDisabled();
+    await expect(subscribe).toHaveText("Redirecting to Stripe...");
+
+    await comeBackFromCache(page);
+    await expect(subscribe).toBeEnabled();
+    await expect(subscribe).toHaveText("Subscribe Now");
+  });
+
+  test("says so when Stripe's page doesn't come, and can be tried again", async ({
+    page,
+  }) => {
+    await stubCallableFailure(page, "createCheckoutSession", "Stripe is down");
+    await page.goto("/subscribe");
+
+    const alerted = page.waitForEvent("dialog");
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    const dialog = await alerted;
+    expect(dialog.message()).toBe(
+      "Unable to start checkout. Please try again.",
+    );
+    await dialog.dismiss();
+
+    await expect(
+      page.getByRole("button", { name: "Subscribe Now" }),
+    ).toBeEnabled();
+    const failed = (await gaEvents(page)).find(
+      (e) => e.name === "checkout_error",
+    );
+    expect(failed.params).toMatchObject({
+      checkout_type: "subscription",
+      source: "subscribe_page",
+      error_code: "functions/internal",
+    });
+  });
+});

@@ -4,6 +4,8 @@
       class="story-frame fixed inset-x-0 top-0 z-50 sm:z-0 sm:relative sm:inset-auto w-screen sm:w-[340px] lg:w-[430px] max-w-full bg-black text-white sm:rounded-3xl overflow-hidden flex flex-col shadow-xl select-none"
       @mouseenter="onMouseEnter"
       @mouseleave="onMouseLeave"
+      @touchstart.passive="doubleTap.start"
+      @touchend="doubleTap.end"
     >
       <!-- On a phone the card is pinned over the whole screen, so a swipe
            cannot scroll the page out from under it and show the footer.
@@ -66,6 +68,7 @@ import {
 } from "vue";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { STORY_CONTROLS, type StorySlide } from "~/utils/wrapped/story";
+import { doubleTapGuard } from "~/utils/wrapped/doubleTap";
 
 const props = defineProps({
   slides: {
@@ -216,6 +219,9 @@ function onRelease(event: PointerEvent) {
   if (x < width / 3) prev();
   else next();
 }
+
+// Two quick taps zoomed Safari in on an iPhone (utils/wrapped/doubleTap.js)
+const doubleTap = doubleTapGuard();
 
 function onCancel() {
   press = null;

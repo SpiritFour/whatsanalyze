@@ -791,6 +791,9 @@ import {
 import {
   fetchOneTimeCheckoutUrl,
   fetchSubscriptionCheckoutUrl,
+  goToCheckout,
+  onBackFromCheckout,
+  warmCheckout,
 } from "~/utils/subscription";
 import {
   INTRO_PRICE,
@@ -1260,9 +1263,14 @@ export default {
   mounted() {
     this.downloadPurchasedPdf();
     this.warmAnalyticsWhenNear();
+    this.stopBackListener = onBackFromCheckout(() => {
+      this.isSubscriptionLoading = false;
+      this.isOneTimeLoading = false;
+    });
   },
   beforeUnmount() {
     this.isUnmounted = true;
+    this.stopBackListener?.();
     if (this.voiceRun) stopTranscribing();
     this.warmObserver?.disconnect();
     this.releasePrint();
@@ -1374,23 +1382,22 @@ export default {
     async paySubscriptionStripe() {
       if (this.isSubscriptionLoading) return;
       this.subscribeForPdf("pdf_popup");
-      analyticsEcommerce.beginCheckout({
-        checkoutType: "subscription",
-        source: "pdf_download_popup",
-        sourcePage: this.$route.path,
-      });
       this.isSubscriptionLoading = true;
       try {
         const returnPath = `${window.location.origin}${this.localePath(
           "/subscribe",
         )}`;
         const from = encodeURIComponent(this.$route.path);
-        const url = await fetchSubscriptionCheckoutUrl({
-          successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}&from=${from}`,
-          cancelUrl: window.location.href,
+        await goToCheckout({
+          checkoutType: "subscription",
+          source: "pdf_download_popup",
+          sourcePage: this.$route.path,
+          fetchUrl: () =>
+            fetchSubscriptionCheckoutUrl({
+              successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}&from=${from}`,
+              cancelUrl: window.location.href,
+            }),
         });
-        if (!url) throw new Error("No checkout URL returned");
-        window.location.assign(url);
       } catch (err) {
         console.error("Error creating subscription Stripe checkout:", err);
         alert(this.$t("subscribePage.errorCheckout"));
@@ -1404,6 +1411,7 @@ export default {
     trackFullPdfInterest(source) {
       analyticsEcommerce.viewItem(source, ITEM_FULL_PDF);
       analyticsEcommerce.viewItem(source, ITEM_PRO_SUBSCRIPTION);
+      warmCheckout();
     },
     handleFreePdfClick() {
       // a second tap on iPhone hands over the PDF, it starts no new one
@@ -1567,24 +1575,23 @@ export default {
     },
     async payOneTimeStripe() {
       if (this.isOneTimeLoading) return;
-      analyticsEcommerce.beginCheckout({
-        checkoutType: "one_time",
-        source: "pdf_download_popup",
-        sourcePage: this.$route.path,
-      });
       this.isOneTimeLoading = true;
       try {
         rememberOneTimeCheckoutChat(this.currentChatFingerprint);
-        const url = await fetchOneTimeCheckoutUrl({
-          // back to this page, where OneTimePurchaseReturn confirms it
-          successUrl: `${window.location.origin}${this.$route.path}?session_id={CHECKOUT_SESSION_ID}&payment_success=true`,
-          cancelUrl: window.location.href,
+        await goToCheckout({
+          checkoutType: "one_time",
+          source: "pdf_download_popup",
+          sourcePage: this.$route.path,
+          fetchUrl: () =>
+            fetchOneTimeCheckoutUrl({
+              // back to this page, where OneTimePurchaseReturn confirms it
+              successUrl: `${window.location.origin}${this.$route.path}?session_id={CHECKOUT_SESSION_ID}&payment_success=true`,
+              cancelUrl: window.location.href,
+            }),
         });
-        if (!url) throw new Error("No checkout URL returned");
-        window.location.assign(url);
       } catch (err) {
         console.error("Error creating one-time Stripe checkout:", err);
-        alert("Failed to start checkout. Please try again.");
+        alert(this.$t("subscribePage.errorCheckout"));
         this.isOneTimeLoading = false;
       }
     },

@@ -400,6 +400,22 @@
         </div>
         <AiReport v-if="report" :report="report" />
 
+        <!-- Share this analysis: right after the reading, where it is read
+             to the end. For Pro, with a card drawn as soon as the reading
+             is there, which the link shows as its preview. -->
+        <AiShareReading
+          v-if="report && pictureLooked"
+          :key="report.insights.summary"
+          :report="report"
+          :card="
+            report.imageCard && isSubscriptionValid ? report.imageCard : null
+          "
+          :credentials="cloudCredentials"
+          :language="language"
+          :kept="keptPicture"
+          @created="keepPicture"
+        />
+
         <!-- A reading about the two of them, not one side: offered to send
              to the other person, who can then get their own -->
         <AiSendReading
@@ -409,9 +425,6 @@
           :people="people"
           :me="me"
         />
-
-        <!-- The same encrypted share link as the analyzer's results -->
-        <ShareLinkButton :capture="() => report" source="ai_report" />
 
         <!-- Ask your chat: follow-up questions and reply help. After a free
              preview it runs in the cloud on a few free replies a day. -->
@@ -543,7 +556,11 @@ import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
+import AiShareReading from "~/components/ai/AiShareReading.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
+import type { KeptPicture } from "~/composables/useLibrary";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
+import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
 import type { ChatMessage, Messenger } from "~/composables/useChatTool";
 import {
   getSupportedMessenger,
@@ -814,6 +831,38 @@ const reportAsked = ref<AiReportData["asked"]>(null);
 const reportLanguage = ref<AiLanguage | null>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
+/** What the share picture is drawn from, for the reading on screen. */
+const imageCard = shallowRef<ImageCard | null>(null);
+/** The share picture made of the reading on screen, kept with it. */
+const sharePicture = shallowRef<{ shown: unknown; kept: KeptPicture } | null>(
+  null,
+);
+const keptPicture = computed(() =>
+  sharePicture.value && sharePicture.value.shown === insights.value
+    ? sharePicture.value.kept
+    : null,
+);
+/** False while a saved reading's picture is looked up: not drawn twice. */
+const pictureLooked = ref(true);
+
+/** Kept with the reading, so coming back shows it instead of drawing again. */
+function keepPicture(kept: KeptPicture) {
+  sharePicture.value = { shown: insights.value, kept };
+  if (savedId.value && messages.value && insights.value) {
+    void library.keepSharePicture(messages.value, insights.value.summary, kept);
+    return;
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
+    if (!saved) return;
+    sessionStorage.setItem(
+      REPORT_KEY,
+      JSON.stringify({ ...saved, picture: kept }),
+    );
+  } catch {
+    // Storage blocked or full: the picture just won't survive a reload.
+  }
+}
 // Back from subscribing with the preview still shown: get the full report.
 watch(
   // Not after an error: that would retry in a loop. Not for an earlier
@@ -843,6 +892,7 @@ const report = computed<AiReportData | null>(() =>
         ranOn: ranOn.value ?? "local",
         coverage: coverage.value,
         locked: locked.value,
+        imageCard: imageCard.value,
       }
     : null,
 );
@@ -912,6 +962,12 @@ const readingId = ref<string | null>(null);
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
+  // Readings kept before the card was saved with them: rebuilt from names.
+  imageCard.value =
+    r.imageCard ??
+    (r.ranOn === "cloud" && !r.locked
+      ? imageCardFromNamed(r.insights, people.value)
+      : null);
   reportQuestion.value = r.question;
   reportAsked.value = r.asked ?? null;
   reportLanguage.value = r.language ?? null;
@@ -923,6 +979,17 @@ function showReport(r: AiReportData) {
 function showReading(reading: SavedReading) {
   readingId.value = reading.id;
   showReport(reading.report);
+  const shown = insights.value;
+  const chat = messages.value;
+  if (!shown || !chat) return;
+  pictureLooked.value = false;
+  void library
+    .sharePicture(chat, shown.summary)
+    .then((kept) => {
+      if (kept && insights.value === shown)
+        sharePicture.value = { shown, kept };
+    })
+    .finally(() => (pictureLooked.value = true));
 }
 /** An earlier reading than the newest is on screen. */
 const lookingBack = computed(
@@ -992,6 +1059,8 @@ async function restoreReport() {
     const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
     if (saved?.chat !== chatFingerprint({ chatObject: messages.value })) return;
     showReport(saved.report);
+    if (saved.picture)
+      sharePicture.value = { shown: insights.value, kept: saved.picture };
   } catch {
     // Unreadable or blocked: start without it.
   }
@@ -1402,6 +1471,10 @@ async function run(mode: Mode, via?: "fallback") {
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
+    // The share picture is drawn from the cloud's own words, before the
+    // names went back in: kept beside the reading it belongs to.
+    imageCard.value =
+      mode === "cloud" && !locked.value ? imageCardFor(result) : null;
     coverage.value = {
       total: digest.totalMessages,
       from: digest.firstDate,
@@ -1515,6 +1588,7 @@ async function showSampleReading(via?: "fallback") {
   };
   reportLanguage.value = sampleLanguage(language.value) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
+  imageCard.value = null;
   coverage.value = {
     total: digest.totalMessages,
     from: digest.firstDate,
