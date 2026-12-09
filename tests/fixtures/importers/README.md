@@ -39,6 +39,8 @@ it no longer has; Signal has attachments that were never downloaded).
 | `whatsapp/ios-de-group-without-media`    | German iOS: `… weggelassen`, German deletion and edit notices, `dd.mm.yy` dates                             |
 | `whatsapp/android-en-group-with-media`   | Android `IMG-/VID-/PTT-/STK-… (file attached)`, a caption, authorless group notices, a missing photo        |
 | `whatsapp/android-us-couple-without-media` | Android US: 12-hour, month-first dates around midnight, `<Media omitted>`                                 |
+| `whatsapp/android-th-couple-without-media` | Android, Thai messages: no spaces between words, stacked tone marks; the PDF shapes them                  |
+| `whatsapp/ios-hi-group-without-media`    | iPhone, Hindi messages in a group of three: conjuncts, vowel signs before their consonant, a typed nukta; the PDF shapes them |
 | `line/ios-ja-couple`                     | LINE, Japanese: tab-separated lines, CRLF, a quoted message over two lines, `[写真]`/`[スタンプ]`/…, an unsent message |
 | `line/android-en-group`                  | LINE, English (US): `Sat, 03/14/2026` day lines, 12-hour times, authorless notices, every bracketed media word |
 | `kakaotalk/ios-ko-group`                 | KakaoTalk iPhone, Korean: `2026. 3. 14. 오후 7:12, Name : text`, a notice, `사진 3장`, a deleted message      |
