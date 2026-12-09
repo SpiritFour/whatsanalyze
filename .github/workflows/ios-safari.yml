@@ -108,6 +108,9 @@ jobs:
         env:
           CHECKS: ${{ inputs.checks || 'big-chat,ai-start' }}
         run: pnpm ios:web --checks "$CHECKS" --out test-results/ios-sim/ci
+      - name: WebDriver logs
+        if: failure()
+        run: tail -n 80 ~/Library/Logs/com.apple.WebDriver/* 2>/dev/null || echo "no WebDriver logs"
       - name: Report
         if: always()
         run: cat test-results/ios-sim/ci/report.md >> "$GITHUB_STEP_SUMMARY" || true

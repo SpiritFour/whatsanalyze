@@ -181,7 +181,8 @@ export async function waitForHttp(url, timeoutMs = 60_000) {
  */
 export async function startSafaridriver(port = 4450, timeoutMs = 60_000) {
   while (await portInUse(port)) port++;
-  const child = spawn("safaridriver", ["-p", String(port)], {
+  // --diagnose writes WebDriver logs to ~/Library/Logs/com.apple.WebDriver.
+  const child = spawn("safaridriver", ["-p", String(port), "--diagnose"], {
     stdio: ["ignore", "pipe", "pipe"],
   });
   let output = "";
@@ -190,15 +191,19 @@ export async function startSafaridriver(port = 4450, timeoutMs = 60_000) {
   child.stderr.on("data", (d) => (output += d));
   child.on("exit", (code, signal) => (exited = signal || `code ${code}`));
   child.on("error", (err) => (exited = err.message));
-  const base = `http://127.0.0.1:${port}`;
+  // Depending on the macOS version it listens on IPv4 or only on IPv6.
+  const bases = [`http://127.0.0.1:${port}`, `http://[::1]:${port}`];
   const until = Date.now() + timeoutMs;
   while (Date.now() < until && exited === null) {
-    try {
-      await fetch(`${base}/status`);
-      return { base, stop: () => child.kill() };
-    } catch {
-      await sleep(250);
+    for (const base of bases) {
+      try {
+        await fetch(`${base}/status`);
+        return { base, stop: () => child.kill() };
+      } catch {
+        // not up on this address (yet)
+      }
     }
+    await sleep(250);
   }
   child.kill();
   throw new Error(
