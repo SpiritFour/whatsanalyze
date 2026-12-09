@@ -1,0 +1,59 @@
+# The `ai-review` status, required before a merge into main. The review runs
+# locally on a partner's machine with their own agent subscription, so it
+# costs nothing here (.claude/skills/pr-review/SKILL.md). It ends with a
+# heartbeat comment naming the commit it reviewed; this workflow reads that
+# comment and sets the status on the PR's head commit
+# (scripts/ai-review/gate.mjs). Every push makes the review stale.
+#
+# Safe against the PR it judges: `pull_request_target` and `issue_comment`
+# run this file and the gate script from the base branch (the default branch
+# for comments), and nothing from the PR is checked out or run. Branch
+# protection takes the status only from GitHub Actions, so a status set by
+# hand with a personal token doesn't count.
+
+name: AI review
+
+on:
+  pull_request_target:
+    types:
+      [
+        opened,
+        reopened,
+        synchronize,
+        edited,
+        ready_for_review,
+        labeled,
+        unlabeled,
+      ]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request && contains(github.event.comment.body, '<!-- ai-review:'))
+    runs-on: ubuntu-latest
+    steps:
+      # The base branch's copy (no ref: never the PR's code).
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set the ai-review status from the newest review comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: node scripts/ai-review/gate.mjs
