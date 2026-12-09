@@ -129,10 +129,121 @@ test.describe("Wrapped's illustrated share picture", () => {
       consent_version: "wrapped-picture-2",
     });
 
-    // Asked once: the next story starts drawing without asking again
+    // Asked once: the next story gets its picture without asking again. The
+    // same chat again shows the picture kept with it on this device, rather
+    // than drawing and paying for another.
     await openOwnStory(page);
     await expect(page.getByTestId("picture-consent")).toHaveCount(0);
+    await expect
+      .poll(async () =>
+        (await gaEvents(page))
+          .filter((e) => e.name === "wrapped_picture")
+          .map((e) => e.params.outcome),
+      )
+      .toEqual(["kept"]);
+    expect(calls).toHaveLength(1);
+  });
+
+  test("after a reload, draws it from the chat saved on this device", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const image = await illustration(page);
+    // The first try is cut off, as a reload mid-drawing would
+    const calls = [];
+    await page.route("**/createShareImage", async (route) => {
+      const request = route.request();
+      if (request.method() === "OPTIONS") {
+        await route.fulfill({
+          status: 204,
+          headers: {
+            "access-control-allow-origin": "*",
+            "access-control-allow-headers": "*",
+            "access-control-allow-methods": "POST, OPTIONS",
+          },
+        });
+        return;
+      }
+      calls.push(request);
+      if (calls.length === 1) {
+        await route.abort("connectionreset");
+        return;
+      }
+      const result = {
+        image,
+        mediaType: "image/jpeg",
+        caption: null,
+        style: "explainer",
+        remaining: 1,
+        limit: 2,
+      };
+      await route.fulfill({
+        contentType: "text/event-stream",
+        headers: { "access-control-allow-origin": "*" },
+        body: `data: ${JSON.stringify({ result })}\n\n`,
+      });
+    });
+    await openOwnStory(page);
+    await page
+      .getByTestId("picture-consent")
+      .getByRole("button", { name: "Yes, draw it" })
+      .click();
+    await expect.poll(() => calls.length).toBe(1);
+
+    // The tab reloads: the story comes back from the tab's storage, the
+    // messages the upload held in memory don't. The chat is saved on this
+    // device, so the picture is still drawn from it, anonymized, and not
+    // from the roles alone.
+    await page.reload();
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
     await expect.poll(() => calls.length).toBe(2);
+    const sent = calls[1].postDataJSON().data;
+    expect(sent.card).toBeUndefined();
+    expect(sent.chat.people).toEqual(["Person A", "Person B"]);
+    expect(sent.chat.year).toBe(2021);
+    expect(sent.chat.transcript).toMatch(/Person A: /);
+    expect(JSON.stringify(sent)).not.toMatch(/John|Jane/);
+  });
+
+  test("once drawn, a reload shows the same picture again instead of drawing another", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const image = await illustration(page);
+    const calls = await stubStreamingCallable(page, "createShareImage", {
+      image,
+      mediaType: "image/jpeg",
+      caption: "Two people, one shared calendar, zero agreement.",
+      style: "explainer",
+      remaining: 1,
+      limit: 2,
+    });
+    await openOwnStory(page);
+    await page
+      .getByTestId("picture-consent")
+      .getByRole("button", { name: "Yes, draw it" })
+      .click();
+    await expect.poll(() => calls.length).toBe(1);
+    await stepTo(page, page.getByTestId("share-image"));
+    await expect(page.getByTestId("picture-drawing")).toHaveCount(0);
+    const drawn = await page.getByTestId("share-card").getAttribute("src");
+    // Kept with the saved chat (IndexedDB) right after it is ready
+    await page.waitForTimeout(500);
+
+    await page.reload();
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+    await stepTo(page, page.getByTestId("share-image"));
+    await expect(page.getByTestId("picture-drawing")).toHaveCount(0);
+    await expect(page.getByTestId("picture-failed")).toHaveCount(0);
+    // Not drawn, and not paid for, a second time
+    expect(calls).toHaveLength(1);
+    expect(drawn).toBeTruthy();
+    const events = await gaEvents(page);
+    expect(
+      events
+        .filter((e) => e.name === "wrapped_picture")
+        .map((e) => e.params.outcome),
+    ).toContain("kept");
   });
 
   test("on no, nothing is drawn or sent, and the plain card's link says so", async ({

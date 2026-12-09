@@ -126,7 +126,10 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
-import { rememberWrappedChat } from "~/utils/wrapped/picture";
+import {
+  expectWrappedChat,
+  rememberWrappedChat,
+} from "~/utils/wrapped/picture";
 const localePath = useLocalePath();
 const props = defineProps<{
   messenger: ReturnType<typeof getSupportedMessenger>;
@@ -187,7 +190,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
   isLoading.value = true;
 
   // A new story: the last one's chat is not its picture's.
-  rememberWrappedChat(null);
+  expectWrappedChat();
   try {
     // Choose the conversation on the page before sending its messages to the worker.
     const parsed =

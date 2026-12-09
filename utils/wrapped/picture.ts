@@ -7,7 +7,9 @@ import {
   type WrappedChat,
 } from "~/functions/src/ai/shareImagePrompt";
 import type { ChatMessage } from "~/composables/useChatTool";
+import type { KeptPicture } from "~/composables/useLibrary";
 import { buildDigest } from "~/utils/ai/digest";
+import { isStoryChat } from "~/utils/wrapped/storyChat";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { shareImageInCloud } from "~/utils/ai/cloudModel";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -23,14 +25,27 @@ import type { Highlights, RoleId } from "~/utils/wrapped/parsing/types";
  * It is drawn from the chat itself, so it has the chat's own plans, jokes
  * and places: a sample of the year's messages, anonymized here first, as
  * for an AI reading (names become "Person A", phone numbers, emails and
- * links are removed). Without the messages (the story reopened after a
- * reload), from the story's roles alone.
+ * links are removed). After a reload, from the chat saved on this device;
+ * with none (the reader said "Don't keep"), from the story's roles alone.
  */
 
-/** The story's chat, in memory only, never stored: what the picture reads. */
+/**
+ * The story's messages, as the upload handed them over: what the picture
+ * reads. The chat itself is saved on this device by the library (unless the
+ * reader said "Don't keep"); this is the tab's copy in memory, gone on a
+ * reload, when the picture reads the saved chat instead (storyMessages).
+ */
 const wrappedChat = shallowRef<ChatMessage[] | null>(null);
+/** An upload is reading its chat: the messages are a few seconds away. */
+let expectingChat = false;
 export function rememberWrappedChat(messages: ChatMessage[] | null) {
   wrappedChat.value = messages;
+  expectingChat = false;
+}
+/** A new upload has started: forget the last chat, its messages are coming. */
+export function expectWrappedChat() {
+  wrappedChat.value = null;
+  expectingChat = true;
 }
 
 /** The anonymized sample of the story's year that the picture is drawn from. */
@@ -68,6 +83,26 @@ function chatSoon(ms = 6000): Promise<ChatMessage[] | null> {
     const stop = watch(wrappedChat, (value) => value && done(value));
     const timer = setTimeout(() => done(wrappedChat.value), ms);
   });
+}
+
+/**
+ * The story's messages: the upload's, if it is still reading them a few
+ * seconds at most; otherwise, after a reload, the chat saved on this device,
+ * if it is this story's. Null draws the picture from the roles alone.
+ */
+async function storyMessages(
+  data: Highlights,
+  savedChat?: () => Promise<ChatMessage[] | null>,
+): Promise<ChatMessage[] | null> {
+  if (wrappedChat.value) return wrappedChat.value;
+  if (expectingChat) {
+    const coming = await chatSoon();
+    if (coming) return coming;
+  }
+  const saved = savedChat ? await savedChat().catch(() => null) : null;
+  if (!saved || !isStoryChat(saved, data)) return null;
+  wrappedChat.value = saved;
+  return saved;
 }
 
 /** Image-safe words for each role: "machine gun" would trip moderation. */
@@ -157,10 +192,29 @@ const EXPECTED_MS = 30_000;
 let started: Highlights | null = null;
 
 /** Once per story; a failure leaves the plain card, and the finale says so. */
+/**
+ * What this device keeps of a story (the library, composables/useLibrary.ts):
+ * its chat, and the picture once drawn, kept with that chat. A reload then
+ * shows the same picture again instead of drawing, and paying for, another.
+ */
+export interface StoryOnDevice {
+  /** The chat saved on this device: the tab's active one. */
+  chat: () => Promise<ChatMessage[] | null>;
+  picture: (
+    _messages: ChatMessage[],
+    _key: string,
+  ) => Promise<KeptPicture | null>;
+  keep: (_messages: ChatMessage[], _key: string, _picture: KeptPicture) => void;
+}
+
+/** One picture per chat and story year. */
+const pictureKey = (data: Highlights) => `wrapped-${data.year}`;
+
 export async function startWrappedPicture(
   functions: unknown,
   data: Highlights,
   locale: string,
+  onDevice?: StoryOnDevice,
 ) {
   const card = wrappedImageCard(data);
   if (!card || started === data) return;
@@ -182,7 +236,20 @@ export async function startWrappedPicture(
   }, 250);
   let from: "chat" | "roles" = "roles";
   try {
-    const messages = await chatSoon();
+    const messages = await storyMessages(data, onDevice?.chat);
+    // Drawn before for this chat and year, and kept with it: shown again
+    const kept =
+      messages && onDevice
+        ? await onDevice.picture(messages, pictureKey(data)).catch(() => null)
+        : null;
+    if (started !== data) return;
+    if (kept) {
+      wrappedPictureProgress.value = 1;
+      wrappedPicture.value = { image: kept.image, caption: kept.caption };
+      wrappedPictureState.value = "ready";
+      analyticsWrapped.picture("kept", performance.now() - startedAt, "chat");
+      return;
+    }
     const chat = messages ? wrappedChatSample(messages, data.year) : null;
     if (chat) from = "chat";
     let partials = 0;
@@ -209,6 +276,12 @@ export async function startWrappedPicture(
       caption: result.caption,
     };
     wrappedPictureState.value = "ready";
+    if (messages && onDevice) {
+      onDevice.keep(messages, pictureKey(data), {
+        ...wrappedPicture.value,
+        style: result.style,
+      });
+    }
     analyticsWrapped.picture("ready", performance.now() - startedAt, from);
   } catch (error: any) {
     if (started !== data) return;

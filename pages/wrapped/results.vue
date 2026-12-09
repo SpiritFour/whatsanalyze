@@ -66,6 +66,7 @@ import {
   readPictureConsent,
   rememberPictureConsent,
   startWrappedPicture,
+  type StoryOnDevice,
 } from "~/utils/wrapped/picture";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
@@ -95,7 +96,8 @@ const router = useRouter();
 const statsStore = useStatsStore();
 const { result, isSample } = storeToRefs(statsStore);
 const userDataStore = useUserDataStore();
-const { activeId } = useLibrary();
+const library = useLibrary();
+const { activeId } = library;
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -294,10 +296,21 @@ const pictureConsent = ref<boolean | null>(null);
 const ownStory = computed(
   () => !!result.value && !isSharedStory.value && !isSample.value,
 );
+// After a reload the upload's messages are gone from memory; the chat is
+// saved on this device as the tab's active one, unless the reader said
+// "Don't keep". The picture reads it only if it is this story's chat, and
+// is kept with it once drawn, so a reload shows it again instead of
+// drawing another.
+const onDevice: StoryOnDevice = {
+  chat: async () => (await library.restoreActive())?.messages ?? null,
+  picture: (messages, key) => library.sharePicture(messages, key),
+  keep: (messages, key, picture) =>
+    void library.keepSharePicture(messages, key, picture),
+};
 const drawPicture = () => {
   const highlights = result.value?.getHighlights;
   if (import.meta.client && ownStory.value && highlights) {
-    void startWrappedPicture($functions, highlights, locale.value);
+    void startWrappedPicture($functions, highlights, locale.value, onDevice);
   }
 };
 watch(

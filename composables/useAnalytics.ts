@@ -871,7 +871,8 @@ export const analyticsWrapped = {
    * whether it was drawn from the chat's messages or its roles alone.
    */
   picture(
-    outcome: "ready" | "failed",
+    // kept: shown again from this device, not drawn (no cost)
+    outcome: "ready" | "failed" | "kept",
     durationMs: number,
     from: "chat" | "roles",
     reason?: string,
