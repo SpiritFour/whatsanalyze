@@ -1,0 +1,1 @@
+{"version":3,"file":"BSyyiPLp.js","names":[],"sources":["../../pages/how-to-export-your-telegram-chat.vue"],"sourcesContent":["<template>\n  <MessengerExportGuide messenger=\"telegram\" />\n</template>\n\n<script setup>\nimport MessengerExportGuide from \"~/components/landing/MessengerExportGuide.vue\";\n</script>\n"],"mappings":"kjBACE,EAAA,EAAA,EAA6C,EAAA,CAAvB,UAAU,UAAU,CAAA"}
