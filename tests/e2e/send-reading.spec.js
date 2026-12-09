@@ -395,7 +395,9 @@ test.describe("one-sided readings stay with the reader", () => {
       await getReading(page);
       // The ordinary share link is still there; sending to them is not.
       await expect(
-        page.getByRole("button", { name: /Create link and/ }),
+        page
+          .getByRole("region", { name: "Share this analysis" })
+          .getByRole("button", { name: /^(Copy|Share) link$/ }),
       ).toBeVisible();
       await expect(sendCard(page)).toHaveCount(0);
       await expect(
