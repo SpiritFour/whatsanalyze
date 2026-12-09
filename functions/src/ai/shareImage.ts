@@ -247,6 +247,9 @@ export const createShareImage = onCall(
           ? await cardFromChat(parsed.data.chat)
           : parsed.data.card!;
       const captioned = writeCaption(card, language);
+      const drawingAt = Date.now();
+      let partials = 0;
+      let firstPartialMs: number | null = null;
       // The rough versions go out as they come, to a page that asked for
       // them (`stream()`); a plain call just gets the finished picture.
       const image = await streamImage(
@@ -259,6 +262,8 @@ export const createShareImage = onCall(
           partialImages: request.acceptsStreaming ? PARTIAL_IMAGES : 0,
         },
         (partial, index) => {
+          partials += 1;
+          firstPartialMs ??= Date.now() - drawingAt;
           void response?.sendChunk({ partial, index }).catch(() => {});
         },
       );
@@ -276,6 +281,11 @@ export const createShareImage = onCall(
         durationMs: Date.now() - startedAt,
         bytes: Math.floor((image.b64.length * 3) / 4),
         streamed: request.acceptsStreaming,
+        // Rough versions OpenAI sent while drawing, and how soon the first
+        // came: at low quality it may finish before sending any.
+        partials,
+        firstPartialMs,
+        drawingMs: Date.now() - drawingAt,
         // What OpenAI bills an image by: tokens in, image tokens out.
         inputTokens: image.inputTokens,
         outputTokens: image.outputTokens,
