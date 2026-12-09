@@ -1158,36 +1158,7 @@ test.describe("wrapped", () => {
   });
 });
 
-test.describe("tools and footer", () => {
-  test("no longer links to the retired year review page", async ({ page }) => {
-    // It was replaced by /wrapped and only ever reached an error page. Hosting
-    // redirects the old URL for the copies Google still has.
-    await page.goto("/");
-    await page.waitForSelector(".site-footer");
-
-    await expect(
-      page.locator(".site-footer a[href*='whatsapp-wrapped-year-review']"),
-    ).toHaveCount(0);
-    await expect(page.locator(".site-footer a[href='/wrapped/']")).toHaveCount(
-      1,
-    );
-  });
-
-  test("gives every footer link somewhere to go", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForSelector(".site-footer");
-
-    const links = await page.locator(".site-footer a").all();
-    expect(links.length).toBeGreaterThanOrEqual(10);
-
-    for (const link of links) {
-      const href = await link.getAttribute("href");
-      const text = (await link.innerText()).trim();
-      expect(href, `Link "${text}" must have a non-null href`).not.toBeNull();
-      expect(href, `Link "${text}" must not have an empty href`).not.toBe("");
-    }
-  });
-
+test.describe("tools and navigation", () => {
   test("shows three separated groups and all 12 tools in the directory", async ({
     page,
   }) => {

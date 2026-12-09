@@ -296,9 +296,16 @@ nix develop --command pnpm test:generated
 git diff --check
 ```
 
+Put parser and data variations in the Jest or Functions suite that owns the
+code. The importer suite opens each fixture once per upload shape and selected
+chat. Add another case when it represents a different format, upload path or
+chat-selection behavior. Use `pnpm test:coverage` to inspect coverage for the
+core analytics, sharing and evidence utilities.
+
 `test:generated` verifies localized pages, SEO metadata, links and required PWA
-assets in `dist`. Put generated HTML assertions here. Use Playwright for
-interactions, layout, browser APIs and other runtime behavior.
+assets in `dist`. Put assertions about emitted markup here. Use Playwright for
+interactions, layout, browser APIs and other runtime behavior. The release-script
+tests generate their own Git revisions and can run in a shallow checkout.
 
 Run static generation through `pnpm generate` or `pnpm build:e2e`. These
 commands give V8 enough stack space for Vite's WebLLM worker transform.
@@ -340,10 +347,6 @@ sandbox through the Functions emulator (`tests/e2e-sandbox`,
 had a flow to exercise and was removed. Stripe checkout is covered by
 `tests/e2e/payments.spec.js`, which stubs `createCheckoutSession` and asserts
 the redirect to Stripe's hosted page.
-
-The required GitHub CI job intentionally runs formatting, linting, the small
-Jest utility suite, static generation, and generated-output verification. It
-does not install browsers or run Playwright.
 
 ## Local and remote operations (Nix & Tailscale)
 

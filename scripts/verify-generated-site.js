@@ -327,9 +327,22 @@ assert.match(titleOf(wrappedPt), /^Retrospectiva do WhatsApp 20\d\d/);
 verifyHeadings(wrappedPt, "/pt/wrapped/", [
   [/^Retrospectiva do WhatsApp 20\d\d$/, 1],
 ]);
+const home = readPage("/");
 assert.match(
-  readPage("/"),
+  home,
   /<a\b(?=[^>]*data-testid="home-wrapped")(?=[^>]*href="\/wrapped\/")[^>]*>/,
+);
+const footer = home.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1];
+assert(footer, "Missing the homepage footer");
+const footerLinks = (footer.match(/<a\b[^>]*>/g) ?? []).map(
+  (link) => link.match(/\shref="([^"]*)"/)?.[1],
+);
+assert(footerLinks.length >= 10, "Missing links in the homepage footer");
+assert(footerLinks.every(Boolean), "A homepage footer link has no destination");
+assert.equal(footerLinks.filter((href) => href === "/wrapped/").length, 1);
+assert(
+  !footerLinks.some((href) => href.includes("whatsapp-wrapped-year-review")),
+  "Homepage footer links to the retired year review page",
 );
 
 for (const slug of [
