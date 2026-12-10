@@ -233,7 +233,7 @@ export const analyticsEcommerce = {
     trackEvent(
       "view_item",
       {
-        source,
+        origin: source,
         // Where the visitor came to the price from, e.g. the AI analyzer.
         source_page: sourcePage ? cleanPath(sourcePage) : undefined,
         currency: CURRENCY,
@@ -245,7 +245,7 @@ export const analyticsEcommerce = {
 
   /** A click on a "subscribe"/"get Pro" link that leads to the pricing. */
   pricingCtaClick(source: string) {
-    trackEvent("pricing_cta_click", { source });
+    trackEvent("pricing_cta_click", { origin: source });
   },
 
   /**
@@ -266,7 +266,7 @@ export const analyticsEcommerce = {
         : ITEM_FULL_PDF;
     const params = {
       checkout_type: options.checkoutType,
-      source: options.source,
+      origin: options.source,
       source_page: options.sourcePage
         ? cleanPath(options.sourcePage)
         : undefined,
@@ -289,12 +289,12 @@ export const analyticsEcommerce = {
   checkoutCompleted(checkoutType: "subscription" | "one_time", source: string) {
     trackEvent("checkout_completed", {
       checkout_type: checkoutType,
-      source,
+      origin: source,
     });
   },
 
   checkoutCancelled(source: string) {
-    trackEvent("checkout_cancelled", { source });
+    trackEvent("checkout_cancelled", { origin: source });
   },
 
   /**
@@ -312,7 +312,7 @@ export const analyticsEcommerce = {
   }) {
     trackEvent("checkout_redirect", {
       checkout_type: options.checkoutType,
-      source: options.source,
+      origin: options.source,
       wait_ms: Math.round(options.waitMs),
       checkout_device: options.device,
       checkout_app: options.app,
@@ -330,7 +330,7 @@ export const analyticsEcommerce = {
   }) {
     trackEvent("checkout_error", {
       checkout_type: options.checkoutType,
-      source: options.source,
+      origin: options.source,
       wait_ms: Math.round(options.waitMs),
       error_code: options.error.slice(0, 60),
       checkout_device: options.device,
@@ -488,7 +488,7 @@ export const analyticsTools = {
     trackEvent("ai_analysis_started", {
       ai_mode: mode,
       ai_question: question,
-      source,
+      origin: source,
       ai_background: background,
     });
   },
@@ -501,7 +501,7 @@ export const analyticsTools = {
   aiFinished(mode: AiMode, durationMs: number, source: AiSource) {
     trackEvent("ai_analysis_finished", {
       ai_mode: mode,
-      source,
+      origin: source,
       duration_ms: Math.round(durationMs),
     });
   },
@@ -571,7 +571,10 @@ export const analyticsTools = {
    * check is self-harm only); "unknown" when it gave none.
    */
   aiCoachSafety(source: "keywords" | "model", reason?: string | null) {
-    trackEvent("ai_coach_safety", { source, reason: reason ?? "unknown" });
+    trackEvent("ai_coach_safety", {
+      origin: source,
+      reason: reason ?? "unknown",
+    });
   },
 
   /**
@@ -830,7 +833,7 @@ export const analyticsWrapped = {
   },
 
   paywallViewed(source: "upload_gate" | "card_click" | "other") {
-    trackEvent("paywall_viewed", { source });
+    trackEvent("paywall_viewed", { origin: source });
   },
 
   reminderRequested() {
@@ -902,7 +905,7 @@ export const analyticsWrapped = {
 
   resultsViewed(isShared: boolean) {
     trackEvent("wrapped_results_viewed", {
-      source: isShared ? "shared_link" : "own_upload",
+      origin: isShared ? "shared_link" : "own_upload",
     });
   },
 };
@@ -924,7 +927,7 @@ export const analyticsLibrary = {
     chat: { isGroup: boolean; isNew: boolean; savedChats: number },
   ) {
     trackEvent("library_saved", {
-      source,
+      origin: source,
       chat_type: chat.isGroup ? "group" : "pair",
       // false when the upload was a chat already saved
       is_new: chat.isNew,
@@ -937,13 +940,13 @@ export const analyticsLibrary = {
    * window or blocked storage: unavailable; a full disk: quota).
    */
   notKept(reason: LibraryNotKeptReason, source: string) {
-    trackEvent("library_not_kept", { reason, source });
+    trackEvent("library_not_kept", { reason, origin: source });
   },
 
   /** A saved chat was opened, and how many days since it last was. */
   opened(source: string, daysSinceOpened: number) {
     trackEvent("library_opened", {
-      source,
+      origin: source,
       days_since_opened: daysSinceOpened,
     });
   },
@@ -965,7 +968,7 @@ export const analyticsLibrary = {
 export const analyticsSite = {
   /** A CTA that scrolls the visitor to an upload box rather than navigating. */
   jumpToUpload(source: string) {
-    trackEvent("jump_to_upload", { source });
+    trackEvent("jump_to_upload", { origin: source });
   },
 
   /**
@@ -979,7 +982,7 @@ export const analyticsSite = {
     source: string,
     trigger?: "link" | "error",
   ) {
-    trackEvent("export_help", { action, messenger, source, trigger });
+    trackEvent("export_help", { action, messenger, origin: source, trigger });
   },
 
   pwaInstall(outcome: "accepted" | "dismissed") {
@@ -992,7 +995,7 @@ export const analyticsSite = {
 
   /** The PayPal donate button on the results page. */
   donateClicked(source: string) {
-    trackEvent("donate_clicked", { source });
+    trackEvent("donate_clicked", { origin: source });
   },
 };
 
@@ -1010,6 +1013,7 @@ export function getAnalyticsIds(): {
   clientId?: string;
   sessionId?: string;
   contentGroup?: ContentGroup;
+  firstLanding?: string;
 } {
   const cookies = new Map<string, string>();
   if (typeof document !== "undefined") {
@@ -1033,6 +1037,15 @@ export function getAnalyticsIds(): {
     ? session.split(".")[2]?.replace(/^s/, "").split("$")[0]
     : undefined;
 
+  // The first_landing user property (setFirstLanding), so the purchase can
+  // say it too.
+  let firstLanding: string | null = null;
+  try {
+    firstLanding = window.localStorage.getItem(FIRST_LANDING_KEY);
+  } catch {
+    // Storage blocked: no first landing was kept either.
+  }
+
   // Only what was actually found: the callable SDK turns an undefined property
   // into a null on the wire, and a null id has no business reaching Stripe.
   return {
@@ -1041,6 +1054,7 @@ export function getAnalyticsIds(): {
     ...(typeof window !== "undefined"
       ? { contentGroup: contentGroupFor(window.location.pathname) }
       : {}),
+    ...(firstLanding ? { firstLanding } : {}),
   };
 }
 

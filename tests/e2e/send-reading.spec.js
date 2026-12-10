@@ -209,7 +209,7 @@ test("sends a reading about the two of them, and the other person gets their own
 
   const events = await gaEvents(otherPerson);
   expect(events.find((e) => e.name === "ai_analysis_started").params).toEqual(
-    expect.objectContaining({ ai_question: "better", source: "shared" }),
+    expect.objectContaining({ ai_question: "better", origin: "shared" }),
   );
   expect(events.filter((e) => e.name === "ai_share_converted")).toEqual([
     {

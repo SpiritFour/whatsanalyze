@@ -39,3 +39,16 @@ test("caps long values", () => {
   const { ga_client_id: id } = analyticsMetadata({ clientId: "x".repeat(500) });
   assert.equal(id.length, 100);
 });
+
+test("keeps the page checkout started on and the first landing page", () => {
+  assert.deepEqual(
+    analyticsMetadata({
+      sourcePage: "/tools/whatsapp-to-pdf/",
+      firstLanding: "/wrapped/",
+    }),
+    { source_page: "/tools/whatsapp-to-pdf/", first_landing: "/wrapped/" },
+  );
+  const long = analyticsMetadata({ sourcePage: "/x".repeat(400) });
+  // Stripe caps a metadata value at 500 characters.
+  assert.equal(long.source_page.length, 100);
+});

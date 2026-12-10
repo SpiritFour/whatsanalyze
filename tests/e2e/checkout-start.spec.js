@@ -88,7 +88,7 @@ test.describe("starting a checkout", () => {
     const redirect = events.find((e) => e.name === "checkout_redirect");
     expect(redirect.params).toMatchObject({
       checkout_type: "subscription",
-      source: "subscribe_page",
+      origin: "subscribe_page",
       checkout_device: "desktop",
     });
     expect(redirect.params.wait_ms).toBeGreaterThanOrEqual(0);
@@ -155,7 +155,7 @@ test.describe("starting a checkout", () => {
     );
     expect(failed.params).toMatchObject({
       checkout_type: "subscription",
-      source: "subscribe_page",
+      origin: "subscribe_page",
       error_code: "functions/internal",
     });
   });

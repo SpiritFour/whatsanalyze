@@ -212,16 +212,23 @@ test.describe("buying the full PDF once", () => {
     // money but not the visitor. These ids are the whole link between the two.
     const checkout = await stubStripeCheckout(page);
     await setGaCookies(page);
+    await page.addInitScript(() =>
+      window.localStorage.setItem("wa-first-landing", "/wrapped/"),
+    );
 
     await page.goto("/");
     await analyzeChat(page);
     await startOneTimeCheckout(page);
 
+    // The page checkout started on and the first landing page go along, so
+    // the purchase can be attributed to them too.
     expect(checkout[0].postDataJSON().data.analytics).toEqual({
       clientId: "1234567890.1700000000",
       sessionId: "1700000123",
       contentGroup: "/",
+      firstLanding: "/wrapped/",
       device: "desktop",
+      sourcePage: "/",
     });
   });
 
@@ -234,11 +241,12 @@ test.describe("buying the full PDF once", () => {
     await analyzeChat(page);
     await startOneTimeCheckout(page);
 
-    // Only the product the sale came from and the kind of device, which
-    // need no cookie.
+    // Only the product the sale came from, the page and the kind of device,
+    // which need no cookie.
     expect(checkout[0].postDataJSON().data.analytics).toEqual({
       contentGroup: "/",
       device: "desktop",
+      sourcePage: "/",
     });
   });
 
@@ -645,7 +653,7 @@ test.describe("the subscribe page sells the AI", () => {
 
     const viewed = (await gaEvents(page)).find((e) => e.name === "view_item");
     expect(viewed.params).toMatchObject({
-      source: "subscribe_page",
+      origin: "subscribe_page",
       source_page: "/tools/ai-chat-analyzer/",
     });
   });
@@ -671,7 +679,7 @@ test.describe("the subscribe page sells the AI", () => {
       events.find((e) => e.name === "checkout_completed").params,
     ).toMatchObject({
       checkout_type: "subscription",
-      source: "subscribe_page",
+      origin: "subscribe_page",
     });
     expect(events.map((e) => e.name)).not.toContain("view_item");
   });
