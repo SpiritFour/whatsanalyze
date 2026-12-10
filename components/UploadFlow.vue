@@ -449,6 +449,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
   margin: 0 0 0.9rem;
   white-space: nowrap;
