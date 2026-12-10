@@ -449,7 +449,6 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
   gap: 0.75rem;
   margin: 0 0 0.9rem;
   white-space: nowrap;
@@ -461,10 +460,19 @@ onBeforeUnmount(() => {
     font-weight: 600;
   }
 
+  strong,
+  span {
+    line-height: 1;
+  }
+
   span {
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
+  }
+
+  .v-icon {
+    display: block;
   }
 
   // One row on phones too: smaller text, tighter gaps
