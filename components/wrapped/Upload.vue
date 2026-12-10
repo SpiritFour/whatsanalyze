@@ -5,6 +5,8 @@
   <ChatUploadBox
     input-id="dropzone-file"
     surface="wrapped"
+    title="uploadFlow.titles.wrapped"
+    cta="uploadFlow.ctas.wrapped"
     library-source="wrapped"
     :loading="isLoading"
     :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"

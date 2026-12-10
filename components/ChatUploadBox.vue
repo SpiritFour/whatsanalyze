@@ -9,7 +9,6 @@
     :class="{
       'is-dragging': isDragging,
       'is-loading': loading,
-      'has-file': !!loaded && !loading,
     }"
     @dragover.prevent="isDragging = true"
     @dragleave.prevent="isDragging = false"
@@ -36,25 +35,6 @@
       </p>
     </div>
 
-    <!-- A chat on screen: what it is, and a way to change it -->
-    <div v-else-if="loaded" class="chat-upload__loaded">
-      <div class="chat-upload__summary">
-        <v-icon color="#21a68d" class="mr-2">mdi-check-decagram</v-icon>
-        <div class="chat-upload__file">
-          <span class="chat-upload__file-name file-name">{{
-            loaded.name
-          }}</span>
-          <span class="chat-upload__file-meta mono-label">{{
-            loaded.meta
-          }}</span>
-        </div>
-      </div>
-      <button type="button" class="chat-upload__change" @click="chooseFile">
-        <v-icon size="16" class="mr-1">mdi-swap-horizontal</v-icon>
-        {{ t("toolDropzone.switchFile") }}
-      </button>
-    </div>
-
     <!-- Waiting for a file: "Analyze your chat now" walks through which app, how to export
          and the upload (components/UploadFlow.vue). A file dropped on the box
          is taken straight away. -->
@@ -67,11 +47,16 @@
         :style="{ '--messenger-brand': helpMessenger.color }"
       >
         <template v-if="isDragging">{{ t("fileDrop") }}</template>
-        <MessengerLabel
-          v-else
-          label="uploadFlow.reportTitle"
-          :name="helpMessenger.name"
-        />
+        <MessengerLabel v-else :label="title" :name="helpMessenger.name" />
+      </p>
+
+      <!-- The chat on screen below, when the page shows one (the tools) -->
+      <p v-if="current" class="chat-upload__current" role="status">
+        <v-icon size="16" color="#21a68d">mdi-check-decagram</v-icon>
+        <span class="file-name">{{ current.name }}</span>
+        <span class="chat-upload__current-meta mono-label">
+          {{ current.meta }}
+        </span>
       </p>
 
       <div class="chat-upload__actions">
@@ -81,7 +66,7 @@
           data-testid="upload-try-now"
           @click="openFlow(1)"
         >
-          {{ t("uploadFlow.tryNow") }}
+          {{ t(cta) }}
           <v-icon size="20">mdi-arrow-right</v-icon>
         </button>
       </div>
@@ -169,8 +154,12 @@ const props = withDefaults(
     inputId?: string;
     multiple?: boolean;
     loading?: boolean;
-    /** The chat on screen, when the box stays up beside it (the tools). */
-    loaded?: { name: string; meta: string } | null;
+    /** What the box offers, with {messenger}: the page's report or tool. */
+    title?: string;
+    /** The main button's text. */
+    cta?: string;
+    /** The chat on screen below the box, named in it (the tools). */
+    current?: { name: string; meta: string } | null;
     offerSample?: boolean;
     error?: string;
     /** `error` is our own translated HTML (with a link), not plain text. */
@@ -187,7 +176,9 @@ const props = withDefaults(
     inputId: "",
     multiple: false,
     loading: false,
-    loaded: null,
+    title: "uploadFlow.reportTitle",
+    cta: "uploadFlow.tryNow",
+    current: null,
     offerSample: true,
     error: "",
     errorHtml: false,
@@ -241,10 +232,6 @@ function sampleFromBox() {
 function sampleFromFlow() {
   flowStep.value = 0;
   emit("sample");
-}
-
-function chooseFile() {
-  fileInput.value?.click();
 }
 
 /** A backup of the saved chats is restored by dropping or picking it here. */
@@ -319,13 +306,6 @@ defineExpose({ chooseFile: () => openFlow(1) });
     border-color: #21a68d;
     background: #f0fdf4;
     transform: scale(1.01);
-  }
-
-  &.has-file {
-    padding: 18px 24px;
-    border-style: solid;
-    border-color: #bbf7d0;
-    background: #f0fdf4;
   }
 }
 
@@ -480,53 +460,25 @@ defineExpose({ chooseFile: () => openFlow(1) });
   font-size: 0.78rem;
 }
 
-.chat-upload__loaded {
+.chat-upload__current {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 16px;
-}
-
-.chat-upload__summary {
-  display: flex;
-  align-items: center;
-  text-align: left;
-}
-
-.chat-upload__file {
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-upload__file-name {
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.85rem;
   color: #1d1d1f;
-  font-weight: 700;
-  font-size: 0.96rem;
-  overflow-wrap: anywhere;
-}
 
-.chat-upload__file-meta {
-  color: #0f766e;
-  font-size: 0.76rem;
-  font-weight: 600;
-}
-
-.chat-upload__change {
-  display: inline-flex;
-  align-items: center;
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(29, 29, 31, 0.15);
-  cursor: pointer;
-
-  &:hover {
-    background: #f5f5f7;
+  .file-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
+}
+
+.chat-upload__current-meta {
+  color: #0f766e;
+  font-size: 0.74rem;
 }
 
 .chat-upload__notice {

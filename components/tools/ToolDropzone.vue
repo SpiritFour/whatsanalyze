@@ -27,7 +27,9 @@
       :surface="surface"
       :multiple="multiple"
       :loading="loading"
-      :loaded="loadedSummary"
+      :title="titleKey"
+      :cta="ctaKey"
+      :current="currentChat"
       :error="errorMessage ?? ''"
       :messenger="messenger"
       :exclude-chat-id="library.idFor(shownChat?.messages)"
@@ -145,7 +147,6 @@ const emit = defineEmits<{
 const box = ref<{ chooseFile: () => void } | null>(null);
 const loading = ref(false);
 const hasLoadedFile = ref(false);
-const loadedFileName = ref("");
 const parsedMessageCount = ref(0);
 const parseDurationMs = ref(0);
 const errorMessage = ref<string | null>(null);
@@ -182,11 +183,11 @@ function noteShown(messages: ChatMessage[]) {
   });
 }
 
-/** The chat on screen, as the box sums it up above "Switch File". */
-const loadedSummary = computed(() =>
-  hasLoadedFile.value
+/** The chat on screen below, named in the box. */
+const currentChat = computed(() =>
+  hasLoadedFile.value && shownChat.value
     ? {
-        name: loadedFileName.value,
+        name: shownChat.value.sourceName,
         // a restored chat was not parsed now, so it has no time
         meta: parseDurationMs.value
           ? t("toolDropzone.messagesAnalyzedIn", {
@@ -198,6 +199,18 @@ const loadedSummary = computed(() =>
             }),
       }
     : null,
+);
+
+/** The box's title and button, named after what this tool gives. */
+const titleKey = computed(() =>
+  props.toolType === "export_guide"
+    ? "uploadFlow.reportTitle"
+    : `uploadFlow.titles.${props.toolType}`,
+);
+const ctaKey = computed(() =>
+  ["ai", "pdf", "court"].includes(props.toolType)
+    ? `uploadFlow.ctas.${props.toolType}`
+    : "uploadFlow.tryNow",
 );
 
 function triggerFileDialog() {
@@ -370,7 +383,6 @@ function showChat(
   }
   beforeShow?.();
   hasLoadedFile.value = true;
-  loadedFileName.value = fileName;
   // What the report below counts, not the raw line count: WhatsApp's own
   // notices are in `messages` but are nobody's message.
   parsedMessageCount.value = participantMessages(messages).length;

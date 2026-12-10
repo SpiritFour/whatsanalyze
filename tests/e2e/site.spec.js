@@ -306,7 +306,7 @@ test.describe("the analyzer", () => {
     ).toBeVisible();
     await expect(page.locator("#guide")).toContainText("main.jsonl");
     await expect(page.locator(".chat-upload__title").first()).toHaveText(
-      "Get your Signal analytics report",
+      "Get your Signal Wrapped",
     );
     await page.reload();
     await expect(
@@ -1236,13 +1236,13 @@ test.describe("tools and navigation", () => {
   });
 });
 
-test("every upload box says the same thing, without file types", async ({
+test("every upload box names what the page gives, without file types", async ({
   page,
 }) => {
   for (const [path, title] of [
     ["/", "Get your WhatsApp analytics report"],
-    ["/tools/whatsapp-to-pdf/", "Get your WhatsApp analytics report"],
-    ["/wrapped/?messenger=signal", "Get your Signal analytics report"],
+    ["/tools/whatsapp-to-pdf/", "Turn your WhatsApp chat into a PDF"],
+    ["/wrapped/?messenger=signal", "Get your Signal Wrapped"],
   ]) {
     await page.goto(path);
     const drop = page.locator(".chat-upload__title").first();
