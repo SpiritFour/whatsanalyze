@@ -1385,7 +1385,7 @@ export default {
     direct: "直接上傳檔案",
     showSample: "先看範例",
     privateLine: "100% 私密 – 資料留在你的裝置上",
-    teaserLead: "免費，幾秒完成：",
+    teaserLead: "免費：",
     teaser: {
       charts: "圖表",
       activity: "活躍時段",

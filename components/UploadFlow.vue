@@ -138,6 +138,14 @@
 
         <!-- 3 · The upload, with the sample beside it -->
         <div v-else class="upload-flow__body">
+          <!-- The same reminder as on step 1 -->
+          <p class="upload-flow__teaser">
+            <strong>{{ t("uploadFlow.teaserLead") }}</strong>
+            <span v-for="item in TEASER" :key="item.key">
+              <v-icon size="14">{{ item.icon }}</v-icon>
+              {{ t(`uploadFlow.teaser.${item.key}`) }}
+            </span>
+          </p>
           <h2 :id="titleId" class="upload-flow__title">
             {{ t("uploadFlow.pickTitle") }}
           </h2>
@@ -439,10 +447,11 @@ onBeforeUnmount(() => {
 
 .upload-flow__teaser {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.25rem 0.75rem;
+  gap: 0.75rem;
   margin: 0 0 0.9rem;
+  white-space: nowrap;
   font-size: 0.8rem;
   color: $wa-ink-muted;
 
@@ -455,6 +464,23 @@ onBeforeUnmount(() => {
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
+  }
+
+  // One row on phones too: smaller text, tighter gaps
+  @media (max-width: 599px) {
+    gap: 0.35rem;
+    font-size: 0.7rem;
+
+    span {
+      gap: 0.12rem;
+    }
+  }
+
+  // Small phones: the words without their icons
+  @media (max-width: 379px) {
+    .v-icon {
+      display: none;
+    }
   }
 }
 

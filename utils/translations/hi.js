@@ -1479,7 +1479,7 @@ export default {
     direct: "सीधे फ़ाइल अपलोड करें",
     showSample: "पहले एक नमूना दिखाएँ",
     privateLine: "100% निजी – डेटा आपके डिवाइस पर",
-    teaserLead: "सेकंडों में, मुफ़्त:",
+    teaserLead: "मुफ़्त:",
     teaser: {
       charts: "चार्ट",
       activity: "गतिविधि",

@@ -1506,7 +1506,7 @@ export default {
     direct: "Datei direkt hochladen",
     showSample: "Erst ein Beispiel ansehen",
     privateLine: "100 % privat – Daten auf deinem Gerät",
-    teaserLead: "Kostenlos in Sekunden:",
+    teaserLead: "Kostenlos:",
     teaser: {
       charts: "Diagramme",
       activity: "Aktivität",

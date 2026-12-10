@@ -1427,7 +1427,7 @@ export default {
     direct: "העלאת קובץ ישירות",
     showSample: "הראו לי קודם דוגמה",
     privateLine: "100% פרטי – הנתונים במכשיר שלך",
-    teaserLead: "בחינם ובשניות:",
+    teaserLead: "בחינם:",
     teaser: {
       charts: "גרפים",
       activity: "פעילות",
