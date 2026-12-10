@@ -1,5 +1,5 @@
 <template>
-  <!-- The way to a chat file behind "Try now" in the upload box: which app,
+  <!-- The way to a chat file behind "Analyze your chat now" in the upload box: which app,
        how to export from it, then the upload itself (with the sample). Full
        screen on a phone, a dialog on bigger screens. Every step is shown,
        never skipped, and the apps always in the order they are used in the
@@ -63,14 +63,6 @@
 
         <!-- 1 · Which app -->
         <div v-if="step === 1" class="upload-flow__body">
-          <!-- What the file gets them, before the work of exporting it -->
-          <p class="upload-flow__teaser">
-            <strong>{{ t("uploadFlow.teaserLead") }}</strong>
-            <span v-for="item in TEASER" :key="item.key">
-              <v-icon size="14">{{ item.icon }}</v-icon>
-              {{ t(`uploadFlow.teaser.${item.key}`) }}
-            </span>
-          </p>
           <h2 :id="titleId" class="upload-flow__title">
             {{ t("uploadFlow.appTitle") }}
           </h2>
@@ -138,14 +130,6 @@
 
         <!-- 3 · The upload, with the sample beside it -->
         <div v-else class="upload-flow__body">
-          <!-- The same reminder as on step 1 -->
-          <p class="upload-flow__teaser">
-            <strong>{{ t("uploadFlow.teaserLead") }}</strong>
-            <span v-for="item in TEASER" :key="item.key">
-              <v-icon size="14">{{ item.icon }}</v-icon>
-              {{ t(`uploadFlow.teaser.${item.key}`) }}
-            </span>
-          </p>
           <h2 :id="titleId" class="upload-flow__title">
             {{ t("uploadFlow.pickTitle") }}
           </h2>
@@ -226,14 +210,6 @@ import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
 type Messenger = ReturnType<typeof getSupportedMessenger>;
 
 const STEPS = 3;
-
-/** The free results, named on step 1. */
-const TEASER = [
-  { key: "charts", icon: "mdi-chart-box-outline" },
-  { key: "activity", icon: "mdi-clock-time-four-outline" },
-  { key: "words", icon: "mdi-message-text-outline" },
-  { key: "facts", icon: "mdi-star-four-points-outline" },
-];
 
 const props = withDefaults(
   defineProps<{
@@ -442,54 +418,6 @@ onBeforeUnmount(() => {
   &:hover,
   &:focus-visible {
     background: rgba(33, 166, 141, 0.1);
-  }
-}
-
-.upload-flow__teaser {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 0.9rem;
-  white-space: nowrap;
-  font-size: 0.8rem;
-  color: $wa-ink-muted;
-
-  strong {
-    color: #157a67;
-    font-weight: 600;
-  }
-
-  strong,
-  span {
-    line-height: 1;
-  }
-
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-  }
-
-  .v-icon {
-    display: block;
-  }
-
-  // One row on phones too: smaller text, tighter gaps
-  @media (max-width: 599px) {
-    gap: 0.35rem;
-    font-size: 0.7rem;
-
-    span {
-      gap: 0.12rem;
-    }
-  }
-
-  // Small phones: the words without their icons
-  @media (max-width: 379px) {
-    .v-icon {
-      display: none;
-    }
   }
 }
 

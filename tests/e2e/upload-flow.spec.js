@@ -1,5 +1,5 @@
 /**
- * The upload flow behind "Try now" in the upload box: which app, how to
+ * The upload flow behind "Analyze your chat now" in the upload box: which app, how to
  * export from it, then the upload with the sample. Also the box's direct
  * file link, "Skip to upload", and the export help after a wrong file.
  */
@@ -27,13 +27,10 @@ test.describe("the upload flow", () => {
     await expect(box(page)).toContainText("Get your WhatsApp analytics report");
     await box(page).getByTestId("upload-try-now").click();
 
-    // Step 1: always shown, every app, with the free results named.
+    // Step 1: always shown, every app.
     await expect(
       flow(page).getByRole("heading", { name: "Where is your chat from?" }),
     ).toBeVisible();
-    await expect(flow(page).locator(".upload-flow__teaser")).toContainText(
-      "Word cloud",
-    );
     await expect(flow(page).locator(".upload-flow__app")).toHaveCount(7);
 
     await flow(page)
@@ -194,7 +191,7 @@ test.describe("the upload flow", () => {
     "/tools/message-counter/",
     "/wrapped",
   ]) {
-    test(`is behind "Try now" on ${path}`, async ({ page }) => {
+    test(`is behind "Analyze your chat now" on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.getByTestId("upload-try-now").first().click();
       await expect(

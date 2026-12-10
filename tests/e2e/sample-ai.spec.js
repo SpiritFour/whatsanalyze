@@ -116,7 +116,7 @@ test("the sample's reading and coach come without asking the cloud", async ({
   await expect(
     page.getByText("Your turn: what would your chat say?"),
   ).toBeVisible();
-  // It starts the same upload flow as "Try now".
+  // It starts the same upload flow as "Analyze your chat now".
   await page.getByRole("button", { name: "Choose my chat file" }).click();
   const flow = page.getByTestId("upload-flow");
   await flow.getByTestId("upload-flow-skip").click();

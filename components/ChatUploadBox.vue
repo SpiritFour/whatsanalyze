@@ -55,7 +55,7 @@
       </button>
     </div>
 
-    <!-- Waiting for a file: "Try now" walks through which app, how to export
+    <!-- Waiting for a file: "Analyze your chat now" walks through which app, how to export
          and the upload (components/UploadFlow.vue). A file dropped on the box
          is taken straight away. -->
     <div v-else class="chat-upload__idle">
@@ -294,7 +294,7 @@ onMounted(() => {
 });
 
 // For the page: the AI page's "your turn" after the sample's reading. It
-// starts the flow like "Try now" does.
+// starts the flow like "Analyze your chat now" does.
 defineExpose({ chooseFile: () => openFlow(1) });
 </script>
 
@@ -387,6 +387,12 @@ defineExpose({ chooseFile: () => openFlow(1) });
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(33, 166, 141, 0.35);
   transition: all 0.2s ease;
+
+  // Phones: room for the longer translations on one line
+  @media (max-width: 599px) {
+    font-size: 1rem;
+    padding: 0.9em 1.3em;
+  }
 
   &:hover,
   &:focus-visible {

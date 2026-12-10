@@ -41,7 +41,9 @@ test.describe("the analyzer", () => {
     const sample = card.getByRole("button", {
       name: "Or see a sample chat first",
     });
-    await expect(card.getByRole("button", { name: "Try now" })).toBeVisible();
+    await expect(
+      card.getByRole("button", { name: "Analyze your chat now" }),
+    ).toBeVisible();
     const fileChoosers = [];
     page.on("filechooser", (chooser) => fileChoosers.push(chooser));
     await sample.click();
@@ -123,7 +125,9 @@ test.describe("the analyzer", () => {
 
     await tryOwnChat.click();
     await expect(card).toBeFocused();
-    await expect(card.getByRole("button", { name: "Try now" })).toBeVisible();
+    await expect(
+      card.getByRole("button", { name: "Analyze your chat now" }),
+    ).toBeVisible();
     await expect(trySample).toBeVisible();
     await expect(page.locator("#results")).toHaveCount(0);
 
