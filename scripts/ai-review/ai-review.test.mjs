@@ -129,5 +129,7 @@ test("alerts keep the review green but show in the heading and the status", () =
   assert.match(body, /### AI review: OK @ a{7} 🚨/);
   const result = gate({ r: review({ notes }) });
   assert.equal(result.state, "success");
-  assert.match(result.description, /🚨 1 alert/);
+  // The status shows ⚠, not 🚨: GitHub refuses emoji outside the BMP there.
+  assert.match(result.description, /⚠ 1 alert/);
+  assert.doesNotMatch(result.description, /[\u{10000}-\u{10FFFF}]/u);
 });

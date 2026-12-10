@@ -76,7 +76,7 @@ public.
 pnpm ai-review <N> OK test-results/review-<N>.md     # or HOLD
 ```
 
-The status follows within a minute, and shows the 🚨 when there are alerts.
+The status follows within a minute, and shows ⚠ when there are alerts.
 It stays valid until a later commit changes product code in the PR; then
 review again. Only a partner may add the `release-override` label to merge
 over a HOLD.

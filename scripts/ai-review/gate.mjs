@@ -84,7 +84,7 @@ export function decide({ pr, files, comment, changedSince }) {
       : { state: "failure", description: `HOLD${by} @ ${at}` };
   }
   const alerts = review.alerts
-    ? `, 🚨 ${review.alerts} alert${review.alerts > 1 ? "s" : ""}: read the comment`
+    ? `, ⚠ ${review.alerts} alert${review.alerts > 1 ? "s" : ""}: read the comment`
     : "";
   return { state: "success", description: `OK${by} @ ${at}${alerts}` };
 }
@@ -149,7 +149,11 @@ async function main() {
     comment,
     changedSince,
   });
-  const description = result.description.slice(0, 140);
+  // GitHub answers 422 to a status description with characters outside the
+  // Basic Multilingual Plane (emoji such as 🚨), so those never go in.
+  const description = result.description
+    .replace(/[\u{10000}-\u{10FFFF}]/gu, "")
+    .slice(0, 140);
   if (!process.env.DRY_RUN)
     await api(`repos/${repo}/statuses/${head}`, {
       method: "POST",
