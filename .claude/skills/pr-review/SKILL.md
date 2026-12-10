@@ -19,14 +19,14 @@ style and wording taste.
 
 ```bash
 gh pr checkout <N> && git status --short     # clean, at the PR's head
-pnpm pr-facts --base origin/main --head HEAD # which areas and flows it touches
-git diff origin/main...HEAD
+pnpm pr-facts --base origin/<base> --head HEAD # which areas and flows it touches
+git diff origin/<base>...HEAD                  # <base>: main, or the branch below in a stack
 ```
 
 For each changed file, ask: what does a visitor see or do differently now?
 Read `../whatsanalyze-internal/decisions/decisions.md` only for the lines
-about the touched areas. Glance at the PR's checks: a red one needs a
-reason.
+about the touched areas (if that repo isn't cloned, say so in the notes).
+Glance at the PR's checks: a red one needs a reason.
 
 ## 2. Try the affected parts
 
@@ -46,6 +46,8 @@ A docs, test or CI change has nothing to try: say so.
 
 - a changed flow or its output is broken;
 - chat content goes somewhere new, or tracking starts before consent;
+- the diff adds a secret, personal data, a real chat or business figures
+  (the repo is public);
 - it contradicts a line in `decisions.md`.
 
 Otherwise **OK**. If a change looks deliberate but its reason isn't obvious
@@ -67,7 +69,7 @@ Alert, don't hold, when the PR:
 
 Write the notes to `test-results/review-<N>.md` (git ignores it): the
 alerts first, then two or three lines on what changes for a visitor and
-what you tried. Words only, no figures or private details: the comment is
+what you tried. Note a changed feature that has no test. Words only, no figures or private details: the comment is
 public.
 
 ```bash

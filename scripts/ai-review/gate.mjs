@@ -24,9 +24,11 @@ export const isDocsOnly = (files) =>
   files.length > 0 &&
   files.every((f) => /^docs\/.*\.md$/.test(f) || f === "README.md");
 
-/** Ships to visitors or runs in production (not docs, tests, CI or agent files). */
-export const isProduct = (f) =>
-  !/^(docs|tests|scripts|\.github|\.claude)\//.test(f) && !/\.md$/.test(f);
+/**
+ * Anything but docs and tests. Workflows and scripts count: they build and
+ * deploy what goes live.
+ */
+export const isProduct = (f) => !/^(docs|tests)\//.test(f) && !/\.md$/.test(f);
 
 /** The newest AI review comment by someone with write access, or null. */
 export function pickComment(comments) {

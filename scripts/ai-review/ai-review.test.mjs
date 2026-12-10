@@ -75,10 +75,9 @@ test("no review: pending; OK on the head: success; HOLD: failure", () => {
 
 test("an older review stays valid until product code in the PR changes", () => {
   const old = review({ commit: EARLIER });
-  // Docs, CI and test changes after the review keep it.
+  // Docs and test changes after the review keep it.
   assert.equal(
-    gate({ r: old, changedSince: ["docs/x.md", ".github/workflows/ci.yml"] })
-      .state,
+    gate({ r: old, changedSince: ["docs/x.md", "tests/e2e/a.spec.js"] }).state,
     "success",
   );
   // A merge from main brings files the PR doesn't touch: still valid.
@@ -99,9 +98,11 @@ test("product files", () => {
   assert.ok(isProduct("components/Foo.vue"));
   assert.ok(isProduct("functions/src/index.ts"));
   assert.ok(isProduct("package.json"));
+  assert.ok(isProduct(".github/workflows/deployment.yml"));
+  assert.ok(isProduct("scripts/ai-review/gate.mjs"));
   assert.ok(!isProduct("tests/e2e/a.spec.js"));
-  assert.ok(!isProduct("scripts/ai-review/gate.mjs"));
-  assert.ok(!isProduct("README.md"));
+  assert.ok(!isProduct("docs/a.md"));
+  assert.ok(!isProduct(".claude/skills/pr-review/SKILL.md"));
 });
 
 test("only reviews by people with write access count; the newest wins", () => {

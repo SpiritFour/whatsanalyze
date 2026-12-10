@@ -50,8 +50,8 @@ from the default branch on every review comment and after CI finishes on a
 PR, and sets the `ai-review` status:
 
 - **green** when the newest review by someone with write access says OK, and
-  no later commit changed product code in the PR's own files (docs, tests,
-  CI, scripts and merges from `main` that touch other files don't count);
+  no later commit changed code in the PR's own files (docs, tests and
+  merges from `main` that touch other files don't count);
 - **pending** with no review, or after product code changed;
 - **red** on HOLD, unless a partner (never an agent) added the
   `release-override` label.
