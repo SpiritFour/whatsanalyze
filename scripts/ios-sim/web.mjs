@@ -506,15 +506,23 @@ const checks = {
    */
   async "story-taps"({ safari, base, shot }) {
     await openPage(safari, base, "/wrapped/");
-    await tap(safari, '[data-testid="wrapped-sample"]');
+    // Opening the sample isn't what this checks, so a scripted click does it
+    // (again if the first visit reloads the page). The touches below are the
+    // check.
     await waitFor(
       () =>
-        safari.run(
-          `return document.querySelector(".cover-names")?.textContent.trim()`,
-        ),
+        safari.run(`
+          const names = document.querySelector(".cover-names");
+          if (names) return names.textContent.trim();
+          document.querySelector('[data-testid="wrapped-sample"]')?.click();
+          return null;`),
       30_000,
       "the sample story",
     );
+    await sleep(1000);
+    await safari.run(`
+      window.__touches = 0;
+      document.addEventListener("touchstart", () => window.__touches++, true);`);
     const area = await safari.run(`
       const r = document.querySelector(".story-progress + div").getBoundingClientRect();
       return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };`);
@@ -528,6 +536,7 @@ const checks = {
         filled: [...document.querySelectorAll(".story-progress__fill")]
           .filter((f) => f.style.transform === "scaleX(1)").length,
         zoom: window.visualViewport ? visualViewport.scale : 1,
+        touches: window.__touches,
       }`);
     const finger = (id, steps) => ({
       type: "pointer",
@@ -552,6 +561,14 @@ const checks = {
     await sleep(1000);
     const afterTaps = await state();
     await shot("six-taps");
+    if (!afterTaps.touches) {
+      const error = new Error(
+        "WebDriver's touch actions never reached the page (no touchstart): " +
+          "walk the story with the iOS Simulator tool instead",
+      );
+      error.blocked = true;
+      throw error;
+    }
     if (afterTaps.filled - before.filled !== 6) {
       problems.push(
         `six fast taps moved ${afterTaps.filled - before.filled} slides`,
