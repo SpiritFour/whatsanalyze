@@ -13,8 +13,8 @@ the PR, before the merge.
 
    | Check | Workflow | What it proves |
    | --- | --- | --- |
-   | `ci` | `ci.yml` | Prettier, ESLint, unit tests, the release scripts' tests, the build and the generated site (`lint`, `unit` and `build` jobs) |
-   | `e2e` | `e2e.yml` | The Playwright suite in 4 shards: desktop Chrome, Pixel 5 (`@mobile`), iPhone WebKit (`@ios`) |
+   | `ci` | `ci.yml` | Formatting, lint, frontend and release-script tests, Firebase Functions build and tests, and generated-site verification |
+   | `e2e` | `ci.yml` | All three Chromium shards (desktop and `@mobile`) and the iPhone WebKit job (`@ios`) passed against the verified build |
    | `ios-safari` | `ios-safari.yml` | For PRs touching the PDF, file import, sharing or the AI: the scripted checks in a real iOS Simulator's Safari on a macOS runner |
    | `release-gate` | `release-gate.yml` | No GA4 event disappears |
    | `ai-review` | `ai-review.yml` | The local AI review (below) says OK, and no product code changed since |

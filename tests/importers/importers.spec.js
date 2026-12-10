@@ -170,66 +170,48 @@ function summarize(imported, withMedia) {
 
 describe.each(cases)("$name", (fixture) => {
   const { expected } = fixture;
-
-  it("is described completely", () => {
-    expect(expected.messenger).toMatch(/^(whatsapp|signal|line|kakaotalk)$/);
-    expect(expected.chats.length).toBeGreaterThan(0);
-    expect(fs.existsSync(fixture.exportDir)).toBe(true);
-  });
+  const chats = expected.chats.map((chat) => ({
+    ...chat,
+    name: chat.summary.title ?? "the only chat",
+  }));
 
   describe.each(Object.entries(shapesFor(fixture)))("from %s", (_, shape) => {
-    it("offers the chats the export holds, biggest first", async () => {
-      let offered = null;
-      await shape.run({
-        chooseChat: async (chats) => {
-          offered = chats.map((chat) => chat.title);
-          return chats[0];
-        },
-      });
-      // WhatsApp's export is one chat and never asks.
-      expect(offered).toEqual(expected.offered ?? null);
-    });
-
-    describe.each(expected.chats)("$summary.title", ({ summary, samples }) => {
-      const open = () =>
-        shape.run({
-          chooseChat: async (chats) =>
-            chats.find((chat) => chat.title === summary.title) ?? null,
+    it.each(chats)(
+      "imports $name with its messages and attachments intact",
+      async ({ summary, samples = [] }) => {
+        let offered = null;
+        const imported = await shape.run({
+          chooseChat: async (choices) => {
+            offered = choices.map((chat) => chat.title);
+            return choices.find((chat) => chat.title === summary.title) ?? null;
+          },
         });
 
-      it("comes out as expected", async () => {
-        const imported = await open();
-        const actual = summarize(imported, shape.withMedia);
-        expect(actual).toEqual({
+        expect(offered).toEqual(expected.offered ?? null);
+        expect(summarize(imported, shape.withMedia)).toEqual({
           ...summary,
           messenger: expected.messenger,
           attachmentsFound: shape.withMedia ? summary.attachmentsFound : 0,
         });
-      });
 
-      it("keeps only media referenced by the selected Signal chat", async () => {
-        if (expected.messenger !== "signal" || !shape.withMedia) return;
-        const { messages, mediaNames } = await open();
-        const referenced = messages
-          .flatMap(messageAttachments)
-          .map(({ fileName }) => fileName);
-        expect(mediaNames).toHaveLength(summary.attachmentsFound);
-        expect(
-          mediaNames.every((name) =>
-            referenced.some((fileName) => findsAttachment(fileName, [name])),
-          ),
-        ).toBe(true);
-      });
+        const { messages, mediaNames } = imported;
+        if (expected.messenger === "signal" && shape.withMedia) {
+          const referenced = messages
+            .flatMap(messageAttachments)
+            .map(({ fileName }) => fileName);
+          expect(mediaNames).toHaveLength(summary.attachmentsFound);
+          expect(
+            mediaNames.filter(
+              (name) =>
+                !referenced.some((file) => findsAttachment(file, [name])),
+            ),
+          ).toEqual([]);
+        }
 
-      it("keeps messages word for word", async () => {
-        const { messages } = await open();
-        for (const sample of samples ?? []) {
+        for (const sample of samples) {
           expect(messages).toContainEqual(expect.objectContaining(sample));
         }
-      });
 
-      it("is ordered, numbered and readable by every page", async () => {
-        const { messages } = await open();
         const times = messages.map((m) => m.date.getTime());
         expect(times.every(Number.isFinite)).toBe(true);
         expect(times).toEqual([...times].sort((a, b) => a - b));
@@ -241,9 +223,8 @@ describe.each(cases)("$name", (fixture) => {
           expect(m.author).toBe(m.author.trim());
           expect(typeof m.message).toBe("string");
         }
-        const counted = analyzeMessages(messages);
-        expect(counted.totalMessages).toBe(summary.messages);
-      });
-    });
+        expect(analyzeMessages(messages).totalMessages).toBe(summary.messages);
+      },
+    );
   });
 });
