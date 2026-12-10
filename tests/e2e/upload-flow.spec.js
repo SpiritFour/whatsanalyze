@@ -3,7 +3,7 @@
  * export from it, then the upload with the sample. Also the box's direct
  * file link, "Skip to upload", and the export help after a wrong file.
  */
-const { expect, test } = require("./fixtures");
+const { expect, gaEvents, test } = require("./fixtures");
 
 const CHAT =
   "[1/2/21, 09:00:00] Riley: Found the file.\n[1/2/21, 09:01:00] Morgan: Great.";
@@ -227,5 +227,54 @@ test.describe("the upload flow", () => {
     await expect(flow(page).getByTestId("export-help-steps")).toContainText(
       "Chatverlauf exportieren",
     );
+  });
+
+  test("tells GA4 which way into the box led to the file", async ({ page }) => {
+    const file = {
+      name: "chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(CHAT),
+    };
+    const flowEvents = async () =>
+      (await gaEvents(page))
+        .filter((event) => event.name === "upload_flow")
+        .map(({ params }) => [
+          params.action,
+          params.entry ?? "",
+          params.method ?? "",
+        ]);
+
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    // The direct button.
+    let [chooser] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      box(page).getByTestId("upload-direct").click(),
+    ]);
+    await chooser.setFiles(file);
+    await expect.poll(flowEvents).toEqual([
+      ["picker", "direct", ""],
+      ["chosen", "direct", "picker"],
+    ]);
+
+    // Through the flow.
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await box(page).getByTestId("upload-try-now").click();
+    await flow(page).getByTestId("upload-flow-skip").click();
+    [chooser] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      flow(page).getByTestId("upload-flow-select").click(),
+    ]);
+    await chooser.setFiles(file);
+    await expect
+      .poll(async () => (await flowEvents()).at(-1))
+      .toEqual(["chosen", "flow", "picker"]);
+    expect((await flowEvents()).map(([action]) => action)).toEqual([
+      "open",
+      "skip",
+      "file",
+      "chosen",
+    ]);
   });
 });

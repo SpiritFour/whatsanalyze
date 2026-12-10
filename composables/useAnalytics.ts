@@ -1002,7 +1002,15 @@ export const analyticsSite = {
    */
   uploadFlow(
     action:
-      "open" | "app" | "skip" | "steps_done" | "sample" | "file" | "close",
+      | "open"
+      | "app"
+      | "skip"
+      | "steps_done"
+      | "sample"
+      | "file"
+      | "close"
+      | "picker"
+      | "chosen",
     messenger: string,
     surface: string,
     detail?: {
@@ -1011,6 +1019,10 @@ export const analyticsSite = {
       from_step?: number;
       /** Where the sample was opened: the box, the export steps or the upload step. */
       from?: "box" | "steps" | "upload";
+      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, or a drop on it. */
+      entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
+      /** For "chosen": a file picker or a drop. */
+      method?: "picker" | "drop";
     },
   ) {
     trackEvent("upload_flow", { action, messenger, surface, ...detail });

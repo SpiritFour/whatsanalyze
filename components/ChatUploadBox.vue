@@ -46,6 +46,7 @@
         :for="fileInputId"
         class="chat-upload__pick"
         data-testid="upload-pick-area"
+        @click="notePicker('box_icon')"
       >
         <span class="chat-upload__bubble">
           <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
@@ -86,6 +87,7 @@
         :for="fileInputId"
         class="chat-upload__direct"
         data-testid="upload-direct"
+        @click="notePicker('direct')"
       >
         <v-icon size="16">mdi-file-upload-outline</v-icon>
         {{ t("uploadFlow.direct") }}
@@ -229,7 +231,7 @@ function openFlow(step: 1 | 2) {
 
 function fromFlow(files: File[]) {
   flowStep.value = 0;
-  hand(files, "drop");
+  hand(files, "drop", "flow");
 }
 
 function sampleFromBox() {
@@ -244,9 +246,27 @@ function sampleFromFlow() {
   emit("sample");
 }
 
+/**
+ * How the file in hand got here, for analytics (upload_flow `entry`): the
+ * flow, the direct button, the box's icon or title, its empty space, or a
+ * drop on the box. The flow's own picker is noted by the flow itself.
+ */
+type Entry = "flow" | "direct" | "box_icon" | "box_space" | "drop";
+let pickerEntry: Entry = "direct";
+
+/** The file picker opened from the box itself, not the flow. */
+function notePicker(entry: Exclude<Entry, "flow" | "drop">) {
+  pickerEntry = entry;
+  analyticsSite.uploadFlow("picker", helpMessenger.value.id, props.surface, {
+    entry,
+  });
+}
+
 /** A tap on the box's empty space opens the file picker. */
 function pickFromBox() {
-  if (!props.loading) fileInput.value?.click();
+  if (props.loading) return;
+  notePicker("box_space");
+  fileInput.value?.click();
 }
 
 /** A backup of the saved chats is restored by dropping or picking it here. */
@@ -260,28 +280,33 @@ async function restoreBackup(file: File) {
   }
 }
 
-function hand(files: File[], method: "picker" | "drop") {
+function hand(files: File[], method: "picker" | "drop", entry: Entry) {
   if (!files.length) return;
   backupNotice.value = "";
   if (files.length === 1 && library.isBackupFile(files[0])) {
     void restoreBackup(files[0]);
     return;
   }
+  analyticsSite.uploadFlow("chosen", helpMessenger.value.id, props.surface, {
+    entry,
+    method,
+  });
   emit("files", files, method);
 }
 
 function onFileSelected(event: Event) {
+  const entry: Entry = flowStep.value ? "flow" : pickerEntry;
   flowStep.value = 0;
   const input = event.target as HTMLInputElement;
   const files = Array.from(input.files ?? []);
   // Picking the same file again must fire `change` again.
   input.value = "";
-  hand(files, "picker");
+  hand(files, "picker", entry);
 }
 
 function onDrop(event: DragEvent) {
   isDragging.value = false;
-  hand(Array.from(event.dataTransfer?.files ?? []), "drop");
+  hand(Array.from(event.dataTransfer?.files ?? []), "drop", "drop");
 }
 
 // The page is prerendered, so this input takes a file before Vue hydrates
@@ -291,7 +316,7 @@ onMounted(() => {
   const files = Array.from(fileInput.value?.files ?? []);
   if (files.length) {
     if (fileInput.value) fileInput.value.value = "";
-    hand(files, "picker");
+    hand(files, "picker", pickerEntry);
   }
 });
 
