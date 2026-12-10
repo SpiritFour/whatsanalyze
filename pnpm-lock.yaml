@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  '@mlc-ai/web-llm@0.2.89':
+    hash: vuuybrt24vddcnniglnzemi6sq
+    path: patches/@mlc-ai__web-llm@0.2.89.patch
   rolldown@1.2.9:
     hash: qzyyvwllmnhns43efduvall2x4
     path: patches/rolldown@1.2.9.patch
@@ -30,7 +33,7 @@ dependencies:
     version: 7.4.47
   '@mlc-ai/web-llm':
     specifier: 0.2.89
-    version: 0.2.89
+    version: 0.2.89(patch_hash=vuuybrt24vddcnniglnzemi6sq)
   '@noble/hashes':
     specifier: 2.0.1
     version: 2.0.1
@@ -3845,7 +3848,7 @@ packages:
       rollup: 4.63.4
     dev: false
 
-  /@mlc-ai/web-llm@0.2.89:
+  /@mlc-ai/web-llm@0.2.89(patch_hash=vuuybrt24vddcnniglnzemi6sq):
     resolution: {integrity: sha512-DfWwDED9Lrdh3IspBvDiJypGqQ4KVrjz1FYNQc9fqNOyetpk8QvWj75mld8aEaGGWfU1/83yNZw5vFI6599Fxg==}
     dependencies:
       '@mlc-ai/web-runtime': 0.28.0-dev2
@@ -3855,6 +3858,7 @@ packages:
       '@webgpu/types': 0.1.74
       loglevel: 1.9.2
     dev: false
+    patched: true
 
   /@mlc-ai/web-runtime@0.28.0-dev2:
     resolution: {integrity: sha512-79SdrcL6WKwlK10gYUHhyB134cTN3fL8kFnrsr6bVt9gKFKmFvJeSPjueJcvx0br71X/L+NtD3dmCAD8WGTcrw==}
