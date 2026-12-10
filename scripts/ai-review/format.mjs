@@ -3,6 +3,7 @@
 
 export const MARKER = "<!-- ai-review:v1 -->";
 export const VERDICTS = ["OK", "HOLD"];
+export const ALERT = "🚨";
 
 // Money, percentages and counts of people or sales. This repo is public, so
 // the post script refuses notes that carry them.
@@ -28,7 +29,7 @@ export function validateReview({ verdict, commit, notes = "" }) {
 export function formatComment({ verdict, commit, by, notes }) {
   return [
     MARKER,
-    `### AI review: ${verdict} @ ${commit.slice(0, 7)}`,
+    `### AI review: ${verdict} @ ${commit.slice(0, 7)}${notes.includes(ALERT) ? ` ${ALERT} check the alerts below` : ""}`,
     "",
     "```text",
     `verdict: ${verdict}`,
@@ -43,7 +44,7 @@ export function formatComment({ verdict, commit, by, notes }) {
   ].join("\n");
 }
 
-/** Reads a comment back: null if it isn't a review, else { verdict, commit, problems }. */
+/** Reads a comment back: null if it isn't a review, else { verdict, commit, alerts, problems }. */
 export function parseComment(body) {
   const text = String(body ?? "").replace(/\r\n/g, "\n");
   if (!text.includes(MARKER)) return null;
@@ -54,5 +55,8 @@ export function parseComment(body) {
   const problems = [];
   if (!VERDICTS.includes(verdict)) problems.push("no verdict");
   if (!SHA.test(commit ?? "")) problems.push("no full commit");
-  return { verdict, commit, problems };
+  const alerts = text
+    .split("\n")
+    .filter((l) => l.trim().startsWith(ALERT)).length;
+  return { verdict, commit, alerts, problems };
 }

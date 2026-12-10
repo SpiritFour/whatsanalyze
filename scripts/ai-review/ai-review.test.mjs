@@ -37,6 +37,7 @@ test("a comment reads back as it was written", () => {
   assert.deepEqual(parseComment(formatComment(review())), {
     verdict: "OK",
     commit: HEAD,
+    alerts: 0,
     problems: [],
   });
   assert.equal(parseComment("no marker"), null);
@@ -118,4 +119,14 @@ test("only reviews by people with write access count; the newest wins", () => {
     parseComment(pickComment([comment(), older, outsider]).body).verdict,
     "OK",
   );
+});
+
+test("alerts keep the review green but show in the heading and the status", () => {
+  const notes =
+    "🚨 Ensure this was changed on purpose: the PDF price text\nAdds a share button.";
+  const body = formatComment(review({ notes }));
+  assert.match(body, /### AI review: OK @ a{7} 🚨/);
+  const result = gate({ r: review({ notes }) });
+  assert.equal(result.state, "success");
+  assert.match(result.description, /🚨 1 alert/);
 });

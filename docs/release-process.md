@@ -56,6 +56,13 @@ PR, and sets the `ai-review` status:
 - **red** on HOLD, unless a partner (never an agent) added the
   `release-override` label.
 
+A review only checks what the PR changes and tries the parts it affects.
+When a change looks deliberate but its reason isn't clear (something
+removed, a money page, a GA4 event, a change outside the PR's title), the
+review stays OK and starts its notes with `🚨 Ensure this was changed on
+purpose: …`. The status then reads "OK … 🚨 n alerts": read them before
+merging.
+
 Docs-only PRs pass without a review. The comment is a partner's statement,
 like an approval, not proof an agent ran. What the gate guarantees is that
 no product change merges unreviewed, and that a PR can't loosen its own

@@ -81,7 +81,10 @@ export function decide({ pr, files, comment, changedSince }) {
         }
       : { state: "failure", description: `HOLD${by} @ ${at}` };
   }
-  return { state: "success", description: `OK${by} @ ${at}` };
+  const alerts = review.alerts
+    ? `, 🚨 ${review.alerts} alert${review.alerts > 1 ? "s" : ""}: read the comment`
+    : "";
+  return { state: "success", description: `OK${by} @ ${at}${alerts}` };
 }
 
 async function api(path, { method = "GET", body } = {}) {
