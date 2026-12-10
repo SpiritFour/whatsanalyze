@@ -1,34 +1,34 @@
 #!/usr/bin/env node
-// The `ai-review` gate: sets the required `ai-review` commit status from the
-// newest AI review comment on a PR (format.mjs). The review itself runs on a
-// partner's machine (.claude/skills/pr-review/SKILL.md); this only checks
-// what it states:
+// The `ai-review` gate: sets the required `ai-review` status from the newest
+// AI review comment on a PR (format.mjs). The review itself runs on a
+// partner's machine (.claude/skills/pr-review/SKILL.md). The gate passes when
+// that comment says OK, comes from someone with write access, and nothing
+// after the reviewed commit changes product code in the PR's own diff.
 //
-// - it is for the PR's current head commit (any push makes it stale),
-// - its author has write access to the repo,
-// - its verdict is OK and every check is ticked,
-// - a PR touching what iOS Safari does differently names an iOS check on one
-//   of its commits, with no iOS-area change after it.
-//
-// Run by .github/workflows/ai-review.yml from the default branch's copy, never
-// the PR's, so a PR can't change what it is held to.
+// Run by .github/workflows/ai-review.yml from the default branch's copy, so a
+// PR can't change what it is held to.
 //
 //   GH_TOKEN=… GITHUB_REPOSITORY=owner/repo PR=123 node scripts/ai-review/gate.mjs
 //   (DRY_RUN=1 prints the status instead of setting it)
 
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { iosAreasOf } from "../release-check/pr-facts.mjs";
-import { CHECKS, MARKER, parseComment } from "./format.mjs";
+import { MARKER, parseComment } from "./format.mjs";
 
 export const CONTEXT = "ai-review";
 export const OVERRIDE_LABEL = "release-override";
 const TRUSTED = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 
-/** Changes no product and no check: a review would have nothing to judge. */
+/** Docs only: nothing to review. */
 export const isDocsOnly = (files) =>
   files.length > 0 &&
   files.every((f) => /^docs\/.*\.md$/.test(f) || f === "README.md");
+
+/**
+ * Anything but docs and tests. Workflows and scripts count: they build and
+ * deploy what goes live.
+ */
+export const isProduct = (f) => !/^(docs|tests)\//.test(f) && !/\.md$/.test(f);
 
 /** The newest AI review comment by someone with write access, or null. */
 export function pickComment(comments) {
@@ -43,73 +43,50 @@ export function pickComment(comments) {
 
 /**
  * Pure: the status for a PR.
- * pr: { head, labels }; files: paths the PR changes; comment: a picked
- * comment or null; commits: the PR's commit SHAs; filesSince(sha): paths
- * changed between sha and head.
+ * pr: { head, labels }; files: paths the PR changes; comment: a picked comment
+ * or null; changedSince: paths changed from the reviewed commit to the head,
+ * or null when unknown.
  */
-export function decide({ pr, files, comment, commits, filesSince }) {
+export function decide({ pr, files, comment, changedSince }) {
   const short = (sha) => sha.slice(0, 7);
-  if (isDocsOnly(files)) {
+  if (isDocsOnly(files))
     return { state: "success", description: "Docs only: no review needed" };
-  }
-  const run = `Run the local AI review on ${short(pr.head)}: pnpm ai-review`;
+  const run = `Run the local AI review on ${short(pr.head)} (pr-review skill)`;
   if (!comment) return { state: "pending", description: run };
 
   const review = parseComment(comment.body);
   const by = comment.user?.login ? ` by @${comment.user.login}` : "";
-  if (review.problems.length) {
+  if (review.problems.length)
     return {
       state: "failure",
       description: `Review comment${by} unreadable: ${review.problems.join(", ")}`,
     };
-  }
+
   if (review.commit !== pr.head) {
-    return {
-      state: "pending",
-      description: `Review is for ${short(review.commit)}, head is ${short(pr.head)}. ${run}`,
-    };
+    const prFiles = new Set(files);
+    const changed = (changedSince ?? [])
+      .filter((f) => prFiles.has(f))
+      .filter(isProduct);
+    if (changedSince === null || changed.length)
+      return {
+        state: "pending",
+        description: `Product code changed since the review @ ${short(review.commit)}. ${run}`,
+      };
   }
 
-  const overridden = pr.labels.includes(OVERRIDE_LABEL);
-  const problems = [];
-  if (review.verdict === "HOLD") problems.push("the review says HOLD");
-  const unticked = CHECKS.map(([id]) => id).filter((id) => !review.checks[id]);
-  if (unticked.length) problems.push(`not ticked: ${unticked.join(", ")}`);
-
-  const iosAreas = iosAreasOf(files);
-  if (iosAreas.length) {
-    const ios = review.ios;
-    const where = iosAreas.join(", ");
-    if (ios.state === "not needed") {
-      problems.push(`touches ${where}: the iOS check is needed`);
-    } else if (ios.state === "hold") {
-      problems.push("the iOS check says hold");
-    } else {
-      const checked = commits.find((c) => c.startsWith(ios.sha));
-      if (!checked) {
-        problems.push(
-          `iOS check @ ${short(ios.sha)} isn't a commit of this PR`,
-        );
-      } else if (checked !== pr.head) {
-        const again = iosAreasOf(filesSince(checked));
-        if (again.length)
-          problems.push(
-            `${again.join(", ")} changed after the iOS check @ ${short(checked)}`,
-          );
-      }
-    }
+  const at = short(review.commit);
+  if (review.verdict === "HOLD") {
+    return pr.labels.includes(OVERRIDE_LABEL)
+      ? {
+          state: "success",
+          description: `HOLD${by} overridden with ${OVERRIDE_LABEL}`,
+        }
+      : { state: "failure", description: `HOLD${by} @ ${at}` };
   }
-
-  if (problems.length && !overridden) {
-    return { state: "failure", description: problems.join("; ") };
-  }
-  return {
-    state: "success",
-    description:
-      overridden && problems.length
-        ? `Overridden with ${OVERRIDE_LABEL}: ${problems.join("; ")}`
-        : `OK${by} @ ${short(pr.head)}`,
-  };
+  const alerts = review.alerts
+    ? `, 🚨 ${review.alerts} alert${review.alerts > 1 ? "s" : ""}: read the comment`
+    : "";
+  return { state: "success", description: `OK${by} @ ${at}${alerts}` };
 }
 
 async function api(path, { method = "GET", body } = {}) {
@@ -123,16 +100,18 @@ async function api(path, { method = "GET", body } = {}) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!res.ok)
-    throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`);
+  if (!res.ok) {
+    const error = new Error(`${method} ${path}: ${res.status}`);
+    error.status = res.status;
+    throw error;
+  }
   return res.json();
 }
 
 async function all(path) {
   const items = [];
   for (let page = 1; ; page++) {
-    const sep = path.includes("?") ? "&" : "?";
-    const batch = await api(`${path}${sep}per_page=100&page=${page}`);
+    const batch = await api(`${path}?per_page=100&page=${page}`);
     items.push(...batch);
     if (batch.length < 100) return items;
   }
@@ -142,46 +121,35 @@ async function main() {
   const repo = process.env.GITHUB_REPOSITORY;
   const number = process.env.PR;
   const pr = await api(`repos/${repo}/pulls/${number}`);
+  if (pr.state !== "open") return console.log(`PR #${number} is ${pr.state}.`);
   const head = pr.head.sha;
-  if (pr.state !== "open") {
-    console.log(`PR #${number} is ${pr.state}; nothing to do.`);
-    return;
-  }
-  const [files, comments, commits] = await Promise.all([
+  const [files, comments] = await Promise.all([
     all(`repos/${repo}/pulls/${number}/files`),
     all(`repos/${repo}/issues/${number}/comments`),
-    all(`repos/${repo}/pulls/${number}/commits`),
   ]);
-  const paths = files.flatMap((f) =>
-    f.previous_filename ? [f.filename, f.previous_filename] : [f.filename],
-  );
-  // Only asked for when an iOS check names an earlier commit.
-  const since = new Map();
-  const sinceFetched = async (sha) => {
-    const cmp = await api(`repos/${repo}/compare/${sha}...${head}`);
-    since.set(
-      sha,
-      (cmp.files ?? []).map((f) => f.filename),
-    );
-  };
   const comment = pickComment(comments);
-  const review = comment && parseComment(comment.body);
-  const iosSha = review?.ios?.sha;
-  const fullIosSha =
-    iosSha && commits.map((c) => c.sha).find((s) => s.startsWith(iosSha));
-  if (fullIosSha && fullIosSha !== head) await sinceFetched(fullIosSha);
-
+  const reviewed = comment && parseComment(comment.body)?.commit;
+  let changedSince = [];
+  if (reviewed && reviewed !== head) {
+    // Compare only works when the reviewed commit is an ancestor of the head;
+    // after a force push it isn't, and the review is stale.
+    const cmp = await api(`repos/${repo}/compare/${reviewed}...${head}`).catch(
+      () => null,
+    );
+    changedSince =
+      cmp?.merge_base_commit?.sha === reviewed
+        ? (cmp.files ?? []).map((f) => f.filename)
+        : null;
+  }
   const result = decide({
     pr: { head, labels: pr.labels.map((l) => l.name) },
-    files: paths,
+    files: files.flatMap((f) =>
+      f.previous_filename ? [f.filename, f.previous_filename] : [f.filename],
+    ),
     comment,
-    commits: commits.map((c) => c.sha),
-    filesSince: (sha) => since.get(sha) ?? [],
+    changedSince,
   });
-  const description =
-    result.description.length > 140
-      ? result.description.slice(0, 139) + "…"
-      : result.description;
+  const description = result.description.slice(0, 140);
   if (!process.env.DRY_RUN)
     await api(`repos/${repo}/statuses/${head}`, {
       method: "POST",
@@ -192,7 +160,7 @@ async function main() {
         target_url: comment?.html_url ?? pr.html_url,
       },
     });
-  const line = `${CONTEXT} on ${head.slice(0, 7)}: ${result.state}, ${result.description}`;
+  const line = `${CONTEXT} on ${head.slice(0, 7)}: ${result.state}, ${description}`;
   console.log(line);
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(

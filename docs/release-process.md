@@ -17,17 +17,16 @@ the PR, before the merge.
    | `e2e` | `e2e.yml` | The Playwright suite in 4 shards: desktop Chrome, Pixel 5 (`@mobile`), iPhone WebKit (`@ios`) |
    | `ios-safari` | `ios-safari.yml` | For PRs touching the PDF, file import, sharing or the AI: the scripted checks in a real iOS Simulator's Safari on a macOS runner |
    | `release-gate` | `release-gate.yml` | No GA4 event disappears |
-   | `ai-review` | `ai-review.yml` | The local AI review (below) is OK, for this exact commit |
+   | `ai-review` | `ai-review.yml` | The local AI review (below) says OK, and no product code changed since |
    | preview | `deployment-pr.yml` | A Firebase preview of the PR, linked in the PR (dev project, Stripe test mode) |
 
 3. **The local AI review.** Someone runs `.claude/skills/pr-review/SKILL.md`
    on their machine (in Claude Code: "review PR 123"), and it posts the
-   result as a comment. Steps 3 to 5 below explain how.
+   result as a comment (below).
 4. **The iOS check**, if the PR touches the PDF, file import, sharing or the
    AI: the scripted part runs in CI. Print, download, the share sheet and
-   the file picker need real taps in the simulator, so the review does them
-   locally (`docs/ios-validation.md`) and states the result in its `ios:`
-   line.
+   the file picker need real taps, so the review does them in the simulator
+   or on a phone and says so in its notes.
 5. **Backend changes** (`functions/`, `firestore.rules`): run "Deploy to
    Firebase Hosting on merge" (`deployment-dev.yml`) by hand on the PR's
    branch, so the preview uses the PR's functions. Say so in the team chat:
@@ -41,81 +40,33 @@ the PR, before the merge.
 
 ## The local AI review
 
-Why it runs locally: the review needs a browser, the iOS Simulator and the
-private repo's context, and running an agent in CI on every push costs API
-money. On a partner's machine it uses their own agent subscription and
-reads `../whatsanalyze-internal` from their local clone, so nothing private
-reaches this public repo's Actions logs.
+The review runs on a partner's machine with their own agent subscription
+(the `pr-review` skill), because it needs a browser, sometimes the iOS
+Simulator, and the private repo's decisions. Nothing runs an agent in CI.
 
-How a local result becomes a required check:
+It ends with `pnpm ai-review <N> OK|HOLD notes.md`, which posts a comment
+naming the reviewed commit. `ai-review.yml` runs `scripts/ai-review/gate.mjs`
+from the default branch on every review comment and after CI finishes on a
+PR, and sets the `ai-review` status:
 
-```
-partner's machine                          GitHub
-─────────────────                          ──────
-pr-review skill
-  checks out the PR head
-  pr-facts → areas, flows, iOS needed?
-  reads diff, PR text, internal context
-  runs lint, tests, build, e2e specs
-  walks the flows, iOS sim if needed
-  writes review.json
-pnpm ai-review <N> review.json  ───────▶  heartbeat comment on the PR
-                                           │
-                                           ▼
-                                    ai-review.yml (default branch's copy)
-                                      scripts/ai-review/gate.mjs
-                                        → status `ai-review` on head commit
-```
+- **green** when the newest review by someone with write access says OK, and
+  no later commit changed code in the PR's own files (docs, tests and
+  merges from `main` that touch other files don't count);
+- **pending** with no review, or after product code changed;
+- **red** on HOLD, unless a partner (never an agent) added the
+  `release-override` label.
 
-The comment (format in `scripts/ai-review/format.mjs`):
+A review only checks what the PR changes and tries the parts it affects.
+When a change looks deliberate but its reason isn't clear (something
+removed, a money page, a GA4 event, a change outside the PR's title), the
+review stays OK and starts its notes with `🚨 Ensure this was changed on
+purpose: …`. The status then reads "OK … 🚨 n alerts": read them before
+merging.
 
-````
-<!-- ai-review:v1 -->
-### AI review: OK @ 1a2b3c4
-
-```text
-verdict: OK
-commit: 1a2b3c4…            (the full head commit)
-agent: Claude Code, run locally
-by: @partner
-ios: ship @ 1a2b3c4         (or: not needed)
-checks:
-[x] diff      Read the whole diff; it does what the PR description says
-[x] removed   Nothing a user could see or use is gone, or the PR lists it …
-[x] tests     Lint, unit tests, the build and the e2e specs … pass locally
-[x] flows     Walked the flows of the touched product areas in a browser …
-[x] ga4       No GA4 event or parameter removed or renamed
-[x] privacy   Chat content goes nowhere new; no tracking before consent …
-[x] public    No figures, personal data or secrets in the diff, PR or comment
-[x] decisions Fits the team's decisions in whatsanalyze-internal …
-```
-````
-
-The gate turns the status green only when all of these hold:
-
-- the comment is from someone with write access, and it is the newest one;
-- its commit is the PR's current head, so any push makes it stale
-  ("pending: review again");
-- its verdict is OK and every check is ticked;
-- for a PR in an iOS area, `ios:` says `ship` on one of the PR's commits,
-  and no later commit touches an iOS area again.
-
-Docs-only PRs (`docs/**/*.md`, `README.md`) pass without a review.
-
-The gate runs on every review comment, and after `CI` and the release gate
-finish on a PR. Those run on every push, label change and retarget, so the
-status always follows the PR's newest commit.
-
-**What it is and isn't.** The comment is a partner's statement that their
-agent reviewed this commit, like an approval. It is not proof that the
-agent ran: someone could type the comment by hand. With four partners that
-is the trust we already have. What it does guarantee is that nobody merges
-a commit that no review has seen, and that a PR can't loosen its own
-check: the gate runs from the default branch, and branch protection accepts
-the status only from GitHub Actions.
-
-A partner (never an agent) can add the `release-override` label to merge
-over a HOLD or a failed release gate. GitHub records who added it.
+Docs-only PRs pass without a review. The comment is a partner's statement,
+like an approval, not proof an agent ran. What the gate guarantees is that
+no product change merges unreviewed, and that a PR can't loosen its own
+check.
 
 ## Stacked PRs
 

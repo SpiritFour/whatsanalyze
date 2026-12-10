@@ -21,6 +21,6 @@
 - [ ] Preview link clicked through
 - [ ] Goes against no decision in whatsanalyze-internal, or the PR says so
 
-<!-- Before merging: the local AI review on the head commit
-     (.claude/skills/pr-review/SKILL.md, then `pnpm ai-review <PR> <file>`).
+<!-- Before merging: the local AI review
+     (.claude/skills/pr-review/SKILL.md, then `pnpm ai-review <PR> OK <notes>`).
      The `ai-review` check turns green from its comment. -->

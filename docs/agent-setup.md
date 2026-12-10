@@ -112,8 +112,9 @@ pricing texts, the PDF dialog or the AI analyzer:
    how much, and when you will check. Two weeks after release is the usual.
    The repo is public, so the PR says in words what you expect, without the
    figures.
-3. On that date, check, add the result to that findings file, and record any
-   decision that follows in its `decisions/decisions.md`.
+3. On that date, check and add the result to that findings file. If it
+   calls for a decision, propose it to the partners; only they add it to
+   `decisions/decisions.md`.
 
 Known limits of the numbers:
 

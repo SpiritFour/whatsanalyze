@@ -3,7 +3,8 @@
 # costs nothing here (.claude/skills/pr-review/SKILL.md). It ends with a
 # heartbeat comment naming the commit it reviewed; this workflow reads that
 # comment and sets the status on the PR's head commit
-# (scripts/ai-review/gate.mjs). Every push makes the review stale.
+# (scripts/ai-review/gate.mjs). A later commit that changes code in the PR
+# makes the review stale.
 #
 # Safe against the PR it judges: `issue_comment` and `workflow_run` always run
 # this file and the gate script from the default branch, and nothing from the
@@ -12,7 +13,7 @@
 #
 # When it runs: on every review comment, and after CI or the release gate
 # finish on a PR. Those run on every push, label change and retarget, so the
-# status follows the PR's newest head (a push makes the review stale).
+# status follows the PR's newest head.
 
 name: AI review
 
