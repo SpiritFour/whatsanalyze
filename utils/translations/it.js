@@ -29,6 +29,7 @@ export default {
     nextText:
       "Signal esporta tutte le chat disponibili. Apri il file nel browser e scegli una chat. Tieni privato il main.jsonl o lo ZIP originale: la scelta non elimina le altre chat.",
     ctaNote: "Lettura nel browser · ZIP o main.jsonl · Statistiche gratuite",
+    nextTitle: "Poi scegli cosa vuoi vedere",
   },
   exportGuidePage: {
     compareEyebrow: "Altri strumenti",
@@ -506,7 +507,6 @@ export default {
     "Il più popolare analizzatore di WhatsApp ✓ Ora con esportazione chat in PDF ✓ Rivela il carattere dei tuoi amici ✓ Statistiche gratuite. Inizia ora!",
   metaDescriptionSignal:
     "Passa da WhatsApp a Signal ✓ Trasferisci le tue chat di gruppo ✓ Crea backup ✓ Statistiche gratuite e esportazione chat in PDF. Inizia ora!",
-  known: "Conosciuto da:",
   backupWhatsApp: "Fai il backup dei tuoi dati WhatsApp",
   exportAsPDF: "Salva la tua chat in PDF",
   convertToPDF: "Converti i tuoi dati WhatsApp esportati in PDF",
@@ -1854,11 +1854,9 @@ export default {
     stepsGuideLink: "Guida dettagliata all'esportazione di WhatsApp",
     quotesTitle: "Cosa dicono i nostri utenti",
     quote1Text:
-      "L'avvocato ha lodato l'ordine del PDF. Molto più persuasivo rispetto a centinaia di screenshot slegati.",
-    quote1Author: "Utente verificato, controversia familiare",
+      "Ho usato il PDF come prova in un caso di molestie. La cronologia chiara di messaggi e chiamate ha reso facile il lavoro del mio avvocato.",
     quote2Text:
-      "In 5 minuti avevo 2 anni di conversazioni impaginate con date e ore esatte. Ha fatto risparmiare ore di lavoro.",
-    quote2Author: "Utente verificata, accordo economico",
+      "Dovevamo dimostrare che il nostro matrimonio è reale: messaggi quotidiani per anni. L'esportazione diceva più di qualsiasi certificato.",
     faqTitle: "Domande frequenti",
     faq1Q: "Il PDF generato è utilizzabile come prova in tribunale?",
     faq1A:
@@ -1880,6 +1878,12 @@ export default {
     ctaNote: "100% sicuro nel browser · Nessun account · Anteprima gratuita",
     disclaimer:
       "WhatsAnalyze è un progetto indipendente e open source e non è collegato a WhatsApp o Meta.",
+    quote2Attribution: "Utente di WhatsAnalyze, colloquio per il visto",
+    quote1Attribution: "Utente di WhatsAnalyze, caso di molestie",
+    caseLinkText: "Scopri di più",
+    case4Text:
+      "Gli accordi verbali spesso vivono nelle chat. Trasformali in un documento da consegnare.",
+    case4Title: "Controversie di lavoro e contrattuali",
   },
   brandonAlt: {
     exampleBadge: "Report di esempio · Anna e Ben sono fittizi",
@@ -2092,6 +2096,10 @@ export default {
     ctaNote: "100% nel browser · Nessun account · Anteprima gratuita",
     disclaimer:
       "WhatsAnalyze è un progetto indipendente e non è affiliato con autorità consolari, WhatsApp o Meta.",
+    caseLinkText: "Le chat come prova in tribunale",
+    case4Text:
+      "Già sposati? Mostra le conversazioni quotidiane dietro i documenti, alle autorità o in tribunale.",
+    case4Title: "Più di un certificato",
   },
   pageNameCourt: "Chat di WhatsApp come prova legale",
   pageNameRelationship: "Dimostra la tua relazione con le chat",
@@ -2692,4 +2700,68 @@ export default {
   pageNameMessages: "Contatore di messaggi e righe WhatsApp",
   pageNameWords: "Contatore di parole e vocabolario WhatsApp",
   pageNameHeatmap: "Orari di punta e mappa termica 24h WhatsApp",
+  brandonPromo: {
+    navLabel: "Codice promozionale What Brandon Thinks",
+    seoTitle:
+      "Codice promo What Brandon Thinks {year}: cosa funziona davvero – WhatsAnalyze",
+    seoDescription:
+      "Cerchi un codice promo What Brandon Thinks? Non abbiamo trovato nessun codice pubblico valido. Ecco cosa fa davvero risparmiare: un'analisi IA della chat gratuita, e Pro a {intro} il primo mese invece di {price}.",
+    heroTitle:
+      "Cerchi un codice promo What Brandon Thinks? Ecco un'offerta migliore.",
+    heroSubtitle:
+      "Non abbiamo trovato un codice pubblico What Brandon Thinks che funzioni, e quelli dei siti di coupon non sono verificati. WhatsAnalyze legge la tua chat con l'IA gratis, e Pro costa solo {intro} il primo mese.",
+    heroCta: "Oppure prova prima l'analisi IA gratuita",
+    heroNote:
+      "Nessun codice · Nessun account · In modalità gratuita la tua chat non lascia mai il dispositivo",
+    dealLabel: "Nessun codice necessario",
+    dealTitle: "Primo mese di WhatsAnalyze Pro",
+    dealOff: "−{percent}%",
+    dealTerms:
+      "Poi {price}/mese, disdici quando vuoi. Applicato automaticamente al pagamento.",
+    dealButton: "Pro a {intro}",
+    dealPdf:
+      "Vuoi solo il PDF? Il PDF completo della chat costa {pdf} invece di {pdfList}, una volta sola.",
+    optionsEyebrow: "Le tue opzioni",
+    optionsTitle: "Modi per pagare meno, o niente",
+    optionsText:
+      "Nessun codice segreto. Questi sono i modi che abbiamo potuto verificare, dal più economico.",
+    option1Title: "Analisi IA gratuita su WhatsAnalyze",
+    option1Text:
+      "L'atmosfera della tua chat, chi si impegna, i vostri argomenti ricorrenti. Funziona nel tuo browser: gratis, senza account, senza limiti di chat.",
+    option2Title: "Pro a {intro} il primo mese",
+    option2Text:
+      "L'analisi IA cloud più approfondita ed esportazioni PDF illimitate, con il {percent}% di sconto sul primo mese. Niente da copiare o inserire.",
+    option2Link: "Scopri Pro",
+    option1Link: "Provalo gratis",
+    option3Title: "L'anteprima gratuita di What Brandon Thinks",
+    option3Text:
+      "Il suo sito mostra parte del tuo report prima del pagamento. Non serve un codice per questo.",
+    option4Title: "Il programma referral di What Brandon Thinks",
+    option4Text:
+      "Secondo le sue FAQ, ricevi un report gratuito per ogni amico che sblocca il suo.",
+    uploadTitle: "Inizia con l'analisi gratuita",
+    faqTitle: "Domande sui codici promo",
+    faq1Q: "Esiste un codice promo What Brandon Thinks?",
+    faq1A:
+      "Non abbiamo trovato un codice pubblico che funzioni. Non ce n'è nessuno sul suo sito, e i codici elencati sui siti di coupon non sono verificati. I modi per pagare meno che abbiamo potuto confermare sono la sua anteprima gratuita e il suo programma referral, oppure un'alternativa gratuita come WhatsAnalyze.",
+    faq2Q: "Mi serve un codice per lo sconto di WhatsAnalyze?",
+    faq2A:
+      "No. Il primo mese di Pro costa {intro} invece di {price}, e il pagamento lo applica automaticamente. Niente da copiare o inserire.",
+    faq3Q: "Cosa succede dopo il primo mese?",
+    faq3A:
+      "Pro si rinnova a {price}/mese. Puoi disdire in qualsiasi momento prima del rinnovo.",
+    faq4Q: "WhatsAnalyze è gratis senza Pro?",
+    faq4A:
+      "Sì. Le statistiche della chat e l'analisi IA sul dispositivo sono gratuite, senza account e senza limiti sul numero di chat analizzate. Pro aggiunge l'IA cloud più approfondita ed esportazioni PDF illimitate.",
+    compareLink: "Confronta WhatsAnalyze e What Brandon Thinks fianco a fianco",
+    ctaTitle: "Salta la caccia al codice: Pro a {intro}",
+    ctaNote: "Nessun codice necessario · Disdici quando vuoi",
+  },
+  rating: "La valutazione è obbligatoria",
+  email: "L'e-mail deve essere valida",
+  name: "Il nome è obbligatorio",
+  messageReceived: "Abbiamo ricevuto il tuo messaggio!",
+  cardText:
+    "Hai un feedback per noi? Qualcosa non ha funzionato? Hai suggerimenti per migliorare? Faccelo sapere!",
+  writeUs: "Scrivici!",
 };

@@ -864,7 +864,6 @@ export default {
   name: "이름을 입력해 주세요",
   email: "올바른 이메일 주소를 입력해 주세요",
   rating: "평점을 선택해 주세요",
-  known: "알게 된 경로:",
   backupWhatsApp: "WhatsApp 데이터를 백업하세요",
   exportAsPDF: "채팅을 PDF로 저장하세요",
   convertToPDF: "내보낸 WhatsApp 데이터를 PDF로 변환하세요",
@@ -1204,36 +1203,6 @@ export default {
   subscriptionPriceAfter: "월 {price}",
   chooseSubscription: "지금 구독하기",
   then: "이후",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "놀라운 인사이트로 정리한 나의 WhatsApp 한 해! 가장 많이 대화한 친구, 가장 활발한 시간대, 대화에 얽힌 재미있는 사실을 알아보세요.",
-  analyzeSafely:
-    "채팅을 안전하게 분석하세요: 모든 처리는 브라우저에서 로컬로 이루어지며, 데이터는 기기 밖으로 나가지 않아요.",
-  ctaButton: "시작하기",
-  featuresTitle: "나의 WhatsApp Wrapped에는 무엇이 들어 있을까요?",
-  featuresList: {
-    topChatters: "📊 대화 순위: 올해 가장 많이 대화한 사람을 확인하세요.",
-    peakTimes: "⏰ 활동 피크 시간: 언제 가장 활발한지 알아보세요.",
-    mostUsedEmojis:
-      "😂 가장 많이 쓴 이모지: 자꾸 쓰게 되는 이모지가 무엇인지 찾아보세요.",
-    messageInsights:
-      "💬 메시지 인사이트: 메시지 수, 단어 수, 시간에 따른 패턴을 살펴보세요.",
-    groupChats:
-      "👥 그룹 채팅: 그룹의 역학을 살펴보고 가장 말이 많은 사람을 찾아보세요.",
-  },
-  ctaSectionTitle: "나의 WhatsApp 이야기를 찾아보세요",
-  ctaSectionText:
-    "올해 가장 많이 메시지를 주고받은 사람이나 가장 많이 쓴 이모지가 궁금하신가요? 클릭 한 번으로 WhatsApp 채팅 속 재미있는 사실, 숨은 패턴, 흥미로운 인사이트를 찾아보세요.",
-  funFactsTitle: "WhatsApp 채팅에 관한 재미있는 사실",
-  funFactsIntro:
-    "평균적인 사람이 WhatsApp에서 하루에 42개가 넘는 메시지를 보낸다는 사실을 아셨나요? 또는 이모지가 전체 메시지의 20% 넘게를 차지한다는 사실은요?",
-  funFactsList: {
-    longestChat:
-      "🎉 가장 긴 그룹 채팅 대화는 36시간 넘게 쉬지 않고 이어졌어요!",
-    topEmoji:
-      "😂 {currentYear}년에 가장 많이 쓴 이모지는? 기쁨의 눈물을 흘리는 얼굴이에요!",
-    busiestDay: "📅 WhatsApp이 한 해 중 가장 바빴던 날: 새해 전날이에요.",
-  },
   toolsHub: {
     supportTitle: "심각한 상황으로 보여요. 혼자 감당하지 않으셔도 돼요.",
     supportText:

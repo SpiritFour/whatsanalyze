@@ -892,7 +892,6 @@ export default {
   name: "Name fehlt",
   email: "E-Mail muss gültig sein",
   rating: "Bewertung fehlt",
-  nown: "Bekannt aus:",
   ctaBullets:
     "✓ Gruppen Chats ✓ Erstelle ein PDF aus deinem Chat ✓ Privat und Sicher",
   backupWhatsApp: "Backup deine WhatsApp Daten",

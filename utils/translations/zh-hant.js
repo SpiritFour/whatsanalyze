@@ -811,7 +811,6 @@ export default {
   name: "請輸入姓名",
   email: "請輸入有效的電子郵件",
   rating: "請選擇評分",
-  known: "認識來源：",
   backupWhatsApp: "備份你的 WhatsApp 資料",
   exportAsPDF: "將聊天儲存為 PDF",
   convertToPDF: "將你匯出的 WhatsApp 資料轉換為 PDF",
@@ -1137,31 +1136,6 @@ export default {
   subscriptionPriceAfter: "每月 {price}",
   chooseSubscription: "立即訂閱",
   then: "之後",
-  heroTitle: "WhatsApp 年度回顧 {currentYear}",
-  heroSubtitle:
-    "你的 WhatsApp 一年，化為亮眼洞察！找出你最常聊天的好友、最活躍的時段，以及你們對話中的有趣事實。",
-  analyzeSafely:
-    "安心分析你的聊天：所有處理都在你的瀏覽器中本機完成，你的資料絕不會離開你的裝置。",
-  ctaButton: "開始使用",
-  featuresTitle: "你的 WhatsApp 年度回顧包含什麼？",
-  featuresList: {
-    topChatters: "📊 最常聊天的對象：看看今年你最常和誰聊天。",
-    peakTimes: "⏰ 高峰時段：發現你最活躍的時候。",
-    mostUsedEmojis: "😂 最常用的表情符號：找出讓你停不下來的表情符號。",
-    messageInsights: "💬 訊息洞察：查看訊息數、字數，以及隨時間變化的模式。",
-    groupChats: "👥 群組聊天：深入了解群組動態，找出最愛發言的人。",
-  },
-  ctaSectionTitle: "探索你的 WhatsApp 故事",
-  ctaSectionText:
-    "好奇今年你最常傳訊息給誰，或是你最常用的表情符號是什麼嗎？只要點一下，就能發現有趣的事實、隱藏的模式，以及你 WhatsApp 聊天中的精彩洞察。",
-  funFactsTitle: "關於 WhatsApp 聊天的有趣事實",
-  funFactsIntro:
-    "你知道一般人每天在 WhatsApp 上傳超過 42 則訊息嗎？或是表情符號佔了所有訊息的 20% 以上？",
-  funFactsList: {
-    longestChat: "🎉 最長的群組聊天不間斷進行了超過 36 小時！",
-    topEmoji: "😂 {currentYear} 年最常用的表情符號？就是笑到流淚的那張臉！",
-    busiestDay: "📅 WhatsApp 全年最忙碌的一天：跨年夜。",
-  },
   toolsHub: {
     supportTitle: "聽起來很嚴重。你不必獨自面對。",
     supportText:

@@ -840,7 +840,6 @@ export default {
   name: "חובה להזין שם",
   email: "כתובת הדוא״ל חייבת להיות תקינה",
   rating: "חובה לבחור דירוג",
-  known: "איך הכרתם:",
   backupWhatsApp: "גבו את נתוני ה-WhatsApp שלכם",
   exportAsPDF: "שמרו את הצ'אט שלכם כ-PDF",
   convertToPDF: "המירו את נתוני ה-WhatsApp המיוצאים שלכם ל-PDF",
@@ -1174,35 +1173,6 @@ export default {
   subscriptionPriceAfter: "{price} לחודש",
   chooseSubscription: "הירשמו עכשיו",
   then: "לאחר מכן",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "השנה שלכם ב-WhatsApp, עטופה בתובנות מרהיבות! גלו את חברי הצ'אט המובילים שלכם, את השעות הפעילות ביותר והעובדות המעניינות על השיחות שלכם.",
-  analyzeSafely:
-    "ניתוח הצ'אטים שלכם בבטחה: כל העיבוד מתבצע מקומית בדפדפן שלכם — המידע שלכם לעולם לא יוצא מהמכשיר.",
-  ctaButton: "מתחילים",
-  featuresTitle: "מה יש ב-WhatsApp Wrapped שלכם?",
-  featuresList: {
-    topChatters: "📊 המשוחחים המובילים: ראו עם מי דיברתם הכי הרבה השנה.",
-    peakTimes: "⏰ שעות שיא: גלו מתי אתם הכי פעילים.",
-    mostUsedEmojis:
-      "😂 האימוג׳ים הכי משומשים: גלו אילו אימוג׳ים אי אפשר להפסיק להשתמש בהם.",
-    messageInsights:
-      "💬 תובנות הודעות: צפו במספר ההודעות, במספר המילים ובדפוסים לאורך זמן.",
-    groupChats:
-      "👥 צ'אטים קבוצתיים: צללו לדינמיקה של הקבוצה וגלו מי הכי פעיל בה.",
-  },
-  ctaSectionTitle: "גלו את הסיפור שלכם ב-WhatsApp",
-  ctaSectionText:
-    "סקרנים לדעת עם מי כתבתם הכי הרבה השנה או מה האימוג׳י המוביל שלכם? גלו עובדות מעניינות, דפוסים נסתרים ותובנות מרתקות על הצ'אטים שלכם ב-WhatsApp בלחיצה אחת.",
-  funFactsTitle: "עובדות מעניינות על צ'אטים ב-WhatsApp",
-  funFactsIntro:
-    "ידעתם שאדם ממוצע שולח מעל 42 הודעות ביום ב-WhatsApp? או שאימוג׳ים מהווים יותר מ-20% מכלל ההודעות?",
-  funFactsList: {
-    longestChat: "🎉 שיחת הקבוצה הארוכה ביותר נמשכה מעל 36 שעות ברצף!",
-    topEmoji:
-      "😂 האימוג׳י הכי משומש ב-{currentYear}? הפנים הצוחקות עם דמעות השמחה!",
-    busiestDay: "📅 יום העבודה הכי עמוס ב-WhatsApp בשנה: ליל סילבסטר.",
-  },
   toolsHub: {
     supportTitle: "זה נשמע רציני. אתם לא חייבים להתמודד עם זה לבד.",
     supportText:

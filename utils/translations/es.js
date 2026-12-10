@@ -29,6 +29,7 @@ export default {
     nextText:
       "Signal exporta todos los chats disponibles. Abre el archivo en el navegador y elige uno. Guarda el main.jsonl o el ZIP original en privado: elegir un chat no elimina los demás.",
     ctaNote: "Se lee en tu navegador · ZIP o main.jsonl · Estadísticas gratis",
+    nextTitle: "Después elige lo que quieres ver",
   },
   exportGuidePage: {
     compareEyebrow: "Otras herramientas",
@@ -881,7 +882,6 @@ export default {
     "Analizador de WhatsApp más popular ✓ Ahora con exportación de chats en PDF ✓ Revela el carácter de tus amigos ✓ Estadísticas gratuitas. Empieza ahora!",
   metaDescriptionSignal:
     "Cambia de WhatsApp a Signal ✓ Transfiere tus chats de grupo ✓ Crea copias de seguridad ✓ Estadísticas gratuitas y exportación de chats en PDF. Empieza ahora!",
-  known: "Conocido por:",
   backupWhatsApp: "Haz una copia de seguridad de tus datos de WhatsApp",
   exportAsPDF: "Guardar el chat como PDF",
   convertToPDF: "Convierte tus datos de WhatsApp exportados a PDF",
@@ -2747,4 +2747,14 @@ export default {
   pageNameMessages: "Contador de mensajes y líneas de WhatsApp",
   pageNameWords: "Contador de palabras y vocabulario de WhatsApp",
   pageNameHeatmap: "Horas pico y mapa de calor 24h de WhatsApp",
+  exampleGraphSubtitle2: "...y John escribe en total un poco más que Jane.",
+  exampleGraphSubtitle1:
+    "John y Jane probablemente escriben más por la tarde...",
+  rating: "La valoración es obligatoria",
+  email: "El correo electrónico debe ser válido",
+  name: "El nombre es obligatorio",
+  messageReceived: "¡Hemos recibido tu mensaje!",
+  cardText:
+    "¿Tienes comentarios para nosotros? ¿Algo no funcionó? ¿Tienes sugerencias de mejora? ¡Cuéntanoslo!",
+  writeUs: "¡Escríbenos!",
 };

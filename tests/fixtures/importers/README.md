@@ -10,10 +10,11 @@ Exports from every app the site opens, and what each must come out as.
   on a phone);
 - the loose files (the share target, a multi-file drop).
 
-Every case checks who wrote how many messages, the first and last time, which
-media Wrapped counts (`stuff`, from `utils/wrapped/moments.js`), how many
-attachments the chat view and the PDF will find, and a few messages word for
-word. The suite runs in Berlin time (`tests/jest.globalSetup.js`).
+Each test imports one selected chat in one upload shape, then checks the
+chooser order, who wrote how many messages, the first and last time, which
+media Wrapped counts (`stuff`, from `utils/wrapped/moments.js`), which attachments
+the chat view and the PDF will find, and a few messages word for word. The suite
+runs in Berlin time (`tests/jest.globalSetup.js`).
 
 Everything here is made up. **Never add a real person's chat**, not even
 with the names changed.
