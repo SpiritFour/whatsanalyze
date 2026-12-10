@@ -9,9 +9,12 @@
  *
  * Chromium does not zoom on a double tap the way iOS Safari does, so these
  * tests check what stops the zoom there: the second quick tap's `touchend`
- * is cancelled (utils/wrapped/doubleTap.js), and nothing else is. The zoom
- * itself, and zooming back out, are checked in iOS Safari by the
- * `story-taps` simulator check (scripts/ios-sim/web.mjs).
+ * is cancelled (utils/wrapped/doubleTap.js), and nothing else is.
+ *
+ * The zoom itself is not scripted in iOS Safari: safaridriver's touch
+ * actions reach the page as touch events but don't step the story or zoom,
+ * as a real finger does (tried in #650). Safari's zoom is checked by hand
+ * with the iOS Simulator tool (docs/ios-validation.md).
  */
 const { expect, test } = require("./fixtures");
 

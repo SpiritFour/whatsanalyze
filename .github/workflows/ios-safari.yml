@@ -18,7 +18,7 @@ on:
     inputs:
       checks:
         description: Checks for scripts/ios-sim/web.mjs (comma-separated)
-        default: story-taps,big-chat,ai-start
+        default: big-chat,ai-start
 
 concurrency:
   group: ios-safari-${{ github.event.pull_request.number || github.ref }}
@@ -106,7 +106,7 @@ jobs:
         run: pnpm build:e2e
       - name: iOS Safari checks
         env:
-          CHECKS: ${{ inputs.checks || 'story-taps,big-chat,ai-start' }}
+          CHECKS: ${{ inputs.checks || 'big-chat,ai-start' }}
         run: pnpm ios:web --checks "$CHECKS" --out test-results/ios-sim/ci
       - name: WebDriver logs
         if: failure()
