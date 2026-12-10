@@ -115,7 +115,7 @@ test.describe("saved chats", () => {
 
   test("never keeps the sample chat", async ({ page }) => {
     await page.goto("/tools/inactivity");
-    await page.locator(".btn-ghost").click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(page.locator(".hero-metric-card")).toBeVisible();
     await expect(status(page)).toHaveCount(0);
 

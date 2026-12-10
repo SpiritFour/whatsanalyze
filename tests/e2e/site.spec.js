@@ -38,10 +38,10 @@ test.describe("the analyzer", () => {
     });
     await page.goto("/");
     const card = page.locator("#dropzone-slot .file-handler");
-    const sample = card.getByRole("button", { name: "Try With Sample Chat" });
-    await expect(
-      card.getByRole("button", { name: "Select Chat File" }),
-    ).toBeVisible();
+    const sample = card.getByRole("button", {
+      name: "Or see a sample chat first",
+    });
+    await expect(card.getByRole("button", { name: "Try now" })).toBeVisible();
     const fileChoosers = [];
     page.on("filechooser", (chooser) => fileChoosers.push(chooser));
     await sample.click();
@@ -81,7 +81,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
     const trySample = card.getByRole("button", {
-      name: "Try With Sample Chat",
+      name: "Or see a sample chat first",
     });
     await trySample.click();
     await expectAnalysis(page);
@@ -123,9 +123,7 @@ test.describe("the analyzer", () => {
 
     await tryOwnChat.click();
     await expect(card).toBeFocused();
-    await expect(
-      card.getByRole("button", { name: "Select Chat File" }),
-    ).toBeVisible();
+    await expect(card.getByRole("button", { name: "Try now" })).toBeVisible();
     await expect(trySample).toBeVisible();
     await expect(page.locator("#results")).toHaveCount(0);
 
@@ -250,7 +248,7 @@ test.describe("the analyzer", () => {
         color,
       );
       await expect(page.locator("#dropzone-slot")).toContainText(
-        `Drop your ${app} chat export here`,
+        `Get your ${app} analytics report`,
       );
       await expect(page.locator("#export-guide")).toContainText(instructions);
       await expect(
@@ -303,9 +301,9 @@ test.describe("the analyzer", () => {
       page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
     ).toBeVisible();
     await expect(page.locator("#guide")).toContainText("main.jsonl");
-    await expect(
-      page.locator("label.chat-upload__drop[for='dropzone-file']"),
-    ).toContainText("Drop your Signal chat export here");
+    await expect(page.locator(".chat-upload__title").first()).toHaveText(
+      "Get your Signal analytics report",
+    );
     await page.reload();
     await expect(
       page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
@@ -341,7 +339,7 @@ test.describe("the analyzer", () => {
     await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
     await expect(input).toHaveAttribute("data-same-input", "");
     await expect(page.locator("#dropzone-slot")).toContainText(
-      "Drop your Telegram chat export here",
+      "Get your Telegram analytics report",
     );
 
     await page.reload();
@@ -362,10 +360,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const [chooser] = await Promise.all([
       page.waitForEvent("filechooser"),
-      page
-        .locator("#dropzone-slot")
-        .getByRole("button", { name: "Select Chat File" })
-        .click(),
+      page.locator("#dropzone-slot").getByTestId("upload-direct").click(),
     ]);
     await chooser.setFiles(EXAMPLE_CHAT);
     await expect(
@@ -385,8 +380,10 @@ test.describe("the analyzer", () => {
   }) => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
-    const selectFile = card.getByRole("button", { name: "Select Chat File" });
-    await card.getByRole("button", { name: "Try With Sample Chat" }).click();
+    const selectFile = card.getByTestId("upload-direct");
+    await card
+      .getByRole("button", { name: "Or see a sample chat first" })
+      .click();
     await expectAnalysis(page);
     await expect(selectFile).toBeVisible();
 
@@ -394,7 +391,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.locator("#results").getByText("Your Analysis", { exact: true }),
     ).toBeVisible();
-    await expect(card).toContainText("Drop your WhatsApp chat export here");
+    await expect(card).toContainText("Get your WhatsApp analytics report");
     await expect(selectFile).toBeVisible();
 
     const [chooser] = await Promise.all([
@@ -988,9 +985,7 @@ test.describe("wrapped", () => {
     await page.goto("/wrapped");
 
     await expect(page).toHaveTitle(/WhatsApp Wrapped/);
-    await expect(
-      page.locator("label.chat-upload__drop[for='dropzone-file']"),
-    ).toBeVisible();
+    await expect(page.getByTestId("upload-try-now").first()).toBeVisible();
     await expect(
       page.getByText("Your Chat, Told Like a Story", { exact: false }),
     ).toBeVisible();
@@ -1187,10 +1182,10 @@ test.describe("tools and navigation", () => {
 
   test("takes a tool's CTA straight to the full results", async ({ page }) => {
     await page.goto("/tools/inactivity");
-    await page.waitForSelector(".btn-ghost");
+    await page.getByTestId("upload-sample").first().waitFor();
 
     // Analyze the sample chat the tool offers.
-    await page.locator(".btn-ghost").click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(page.locator(".hero-metric-card")).toBeVisible();
 
     const cta = page.locator(".hook-actions a");
@@ -1233,9 +1228,7 @@ test.describe("tools and navigation", () => {
 
     await nav.locator("a[href='/wrapped/']").click();
     await page.waitForURL(/.*\/wrapped\/$/);
-    await expect(
-      page.locator("label.chat-upload__drop[for='dropzone-file']"),
-    ).toBeVisible();
+    await expect(page.getByTestId("upload-try-now").first()).toBeVisible();
   });
 });
 
@@ -1243,12 +1236,12 @@ test("every upload box says the same thing, without file types", async ({
   page,
 }) => {
   for (const [path, title] of [
-    ["/", "Drop your WhatsApp chat export here"],
-    ["/tools/whatsapp-to-pdf/", "Drop your WhatsApp chat export here"],
-    ["/wrapped/?messenger=signal", "Drop your Signal chat export here"],
+    ["/", "Get your WhatsApp analytics report"],
+    ["/tools/whatsapp-to-pdf/", "Get your WhatsApp analytics report"],
+    ["/wrapped/?messenger=signal", "Get your Signal analytics report"],
   ]) {
     await page.goto(path);
-    const drop = page.locator("label.chat-upload__drop").first();
+    const drop = page.locator(".chat-upload__title").first();
     await expect(drop).toHaveText(title);
     await expect(drop).not.toContainText(".zip");
   }
