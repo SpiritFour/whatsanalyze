@@ -11,6 +11,7 @@
           ref="filehandler"
           source="pwa"
           @new_messages="newMessages"
+          @open="newMessages"
         />
         <LibraryStatus
           v-if="messages"
@@ -76,6 +77,7 @@ export default {
         this.attachments = chatObject.attachments;
         this.chat = new Chat(chatObject.messages);
         this.chat.messenger = chatObject.messenger;
+        this.chat.me = chatObject.me ?? chatObject.chat?.me ?? null;
       }
     },
     setupWorkBox() {

@@ -1,14 +1,16 @@
 <template>
-  <!-- "Your chats", above the upload box for a returning visitor. Rendered
-       in the browser only (the page wraps it in <ClientOnly>), so the
-       prerendered page search engines read stays the same. -->
+  <!-- "Your chats": a returning visitor's saved chats, inside the upload
+       box (components/upload/ChatUploadBox.vue). Rendered in the browser
+       only (the box wraps it in <ClientOnly>), so the prerendered page
+       search engines read stays the same. -->
   <section
-    v-if="ready && chats.length"
+    v-if="ready && listed.length"
     class="library-chats"
-    aria-labelledby="library-chats-title"
+    :class="{ 'library-chats--box': inBox }"
+    :aria-labelledby="titleId"
   >
     <header class="library-chats__head">
-      <h2 id="library-chats-title" class="library-chats__title">
+      <h2 :id="titleId" class="library-chats__title">
         {{ t("library.yourChats") }}
       </h2>
       <button type="button" class="library-chats__chip" @click="openPanel()">
@@ -87,18 +89,18 @@
     </ul>
 
     <button
-      v-if="chats.length > LIMIT && !showAll"
+      v-if="listed.length > LIMIT && !showAll"
       type="button"
       class="library-chats__link library-chats__more"
       @click="showAll = true"
     >
-      {{ t("library.showAll", { count: chats.length }) }}
+      {{ t("library.showAll", { count: listed.length }) }}
     </button>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import { cleanPath } from "~/utils/cleanPath";
 import {
   useLibrary,
@@ -107,7 +109,20 @@ import {
   type SavedChat,
 } from "~/composables/useLibrary";
 
+const props = withDefaults(
+  defineProps<{
+    /** Inside the white upload box, rather than on the dark hero. */
+    inBox?: boolean;
+    /** Where it was opened from, for analytics (library.open). */
+    source?: string;
+    /** A chat to leave out: the one already on screen. */
+    exclude?: string | null;
+  }>(),
+  { inBox: false, source: "home_list", exclude: null },
+);
+
 const emit = defineEmits<{ open: [chat: OpenedChat] }>();
+const titleId = useId();
 
 /** Rows shown before "Show all". */
 const LIMIT = 5;
@@ -120,9 +135,15 @@ const { name, people, range, openedAgo } = useSavedChatLabels();
 const { allTools } = useToolsNav();
 const sharedChat = useSharedChat();
 
+const route = useRoute();
+const here = computed(() => cleanPath(route.path));
+
+const listed = computed(() =>
+  chats.value.filter((chat) => chat.id !== props.exclude),
+);
 const showAll = ref(false);
 const shown = computed(() =>
-  showAll.value ? chats.value : chats.value.slice(0, LIMIT),
+  showAll.value ? listed.value : listed.value.slice(0, LIMIT),
 );
 const confirming = ref<string | null>(null);
 
@@ -146,6 +167,8 @@ const busy = ref<string | null>(null);
 /** Where "Continue" leads: the tool this chat was last used in, if any. */
 function continueIn(chat: SavedChat) {
   if (!chat.lastTool || chat.lastTool === "/") return null;
+  // "Open" already opens it on this page.
+  if (chat.lastTool === here.value) return null;
   if (chat.lastTool === "/wrapped/") {
     return { path: "/wrapped", title: "Wrapped" };
   }
@@ -162,7 +185,7 @@ function continueIn(chat: SavedChat) {
 async function open(chat: SavedChat, path?: string) {
   busy.value = chat.id;
   try {
-    const opened = await library.open(chat.id, { source: "home_list" });
+    const opened = await library.open(chat.id, { source: props.source });
     if (!opened) return;
     if (!path) {
       emit("open", opened);
@@ -184,6 +207,52 @@ async function forget(chat: SavedChat) {
 </script>
 
 <style lang="scss" scoped>
+// Inside the white upload box: below the drop area, on its light surface.
+.library-chats.library-chats--box {
+  margin: 1.4rem 0 0;
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid $wa-border;
+  border-radius: 0;
+  background: transparent;
+  color: $wa-ink;
+
+  .library-chats__title {
+    font-size: 1rem;
+  }
+
+  .library-chats__chip {
+    border-color: $wa-border;
+    color: $wa-ink-muted;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $wa-accent;
+      color: $wa-ink;
+    }
+  }
+
+  .library-chats__item {
+    border-top-color: $wa-border;
+  }
+
+  .library-chats__meta {
+    color: $wa-ink-muted;
+
+    &--faint {
+      color: $wa-ink-faint;
+    }
+  }
+
+  .library-chats__link {
+    color: $wa-accent-dark;
+
+    &--quiet {
+      color: $wa-ink-faint;
+    }
+  }
+}
+
 // On the dark hero, above the upload box.
 .library-chats {
   margin: 0 auto 1.5rem;

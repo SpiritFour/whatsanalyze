@@ -1130,6 +1130,11 @@ export default {
       "Cet export contient plusieurs discussions. Choisissez celle à ouvrir : elle reste sur cet appareil.",
     messages: "{count} messages",
   },
+  whoAreYou: {
+    title: "Lequel, c’est toi ?",
+    text: "Pour que tes messages apparaissent comme les tiens : dans le chat, le PDF, l’IA et Wrapped. Seulement sur cet appareil.",
+    skip: "Passer",
+  },
   library: {
     saved: "Enregistré sur cet appareil",
     dontKeep: "Ne pas garder",

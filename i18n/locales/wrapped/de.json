@@ -454,11 +454,6 @@
       "hint": "Tippen für weiter · halten für Pause",
       "sampleBadge": "Beispiel-Chat",
       "you": "du",
-      "me": {
-        "askTitle": "Wer von euch bist du?",
-        "askText": "Dann weiß die Story, wer „du“ bist. Bleibt nur auf diesem Gerät.",
-        "skip": "Überspringen"
-      },
       "picture": {
         "askTitle": "Ein Bild von eurem Chat zum Schluss?",
         "askText": "Eine KI liest euren Chat und zeichnet ihn als Illustration, die du am Ende teilen kannst. Sie bekommt nur anonymisierte Auszüge: Namen werden zu „Person A“, Telefonnummern und Links fallen weg. Sie gehen an OpenAI und werden nicht gespeichert. Kostenlos.",

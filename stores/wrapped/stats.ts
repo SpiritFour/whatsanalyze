@@ -11,8 +11,6 @@ interface StatsStoreData {
    * a name from the chat, or null when they skipped or weren't asked.
    */
   me: string | null;
-  /** The reader answered "Which one is you?" for this story (or skipped it). */
-  meAnswered: boolean;
 }
 
 export const useStatsStore = defineStore("stats", {
@@ -21,7 +19,6 @@ export const useStatsStore = defineStore("stats", {
     isLoading: false,
     isSample: false,
     me: null,
-    meAnswered: false,
   }),
   getters: {
     getResult(state: StatsStoreData) {

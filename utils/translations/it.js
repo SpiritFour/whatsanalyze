@@ -1112,6 +1112,11 @@ export default {
       "Questa esportazione contiene più chat. Scegli quella da aprire: resta su questo dispositivo.",
     messages: "{count} messaggi",
   },
+  whoAreYou: {
+    title: "Chi sei tu?",
+    text: "Così i tuoi messaggi appaiono come tuoi: nella chat, nel PDF, nell’IA e in Wrapped. Solo su questo dispositivo.",
+    skip: "Salta",
+  },
   library: {
     saved: "Salvata su questo dispositivo",
     dontKeep: "Non salvare",

@@ -20,43 +20,10 @@
     <p v-if="isSample" class="story-chip story-in mt-2" style="--i: 5">
       {{ t("results.story.sampleBadge") }}
     </p>
-    <!-- Asked first, before the story: who the reader is, so the slides can
-         say "you" to the right person. -->
-    <div
-      v-if="askMe"
-      class="cover-picture story-in"
-      style="--i: 6"
-      data-testid="me-question"
-    >
-      <p class="cover-picture__title">
-        👋 {{ t("results.story.me.askTitle") }}
-      </p>
-      <p class="cover-picture__text">
-        {{ t("results.story.me.askText") }}
-      </p>
-      <div class="cover-me__people">
-        <button
-          v-for="person in people"
-          :key="person.name"
-          type="button"
-          class="story-btn story-btn--small"
-          @click="answerMe(person.name)"
-        >
-          {{ person.short }}
-        </button>
-      </div>
-      <button
-        type="button"
-        class="story-btn story-btn--ghost story-btn--small mt-2 w-full"
-        @click="answerMe(null)"
-      >
-        {{ t("results.story.me.skip") }}
-      </button>
-    </div>
     <!-- Asked once, before the story: the illustrated picture for the end is
          drawn while the reader watches (utils/wrapped/picture.ts). -->
     <div
-      v-else-if="askPicture"
+      v-if="askPicture"
       class="cover-picture story-in"
       style="--i: 6"
       data-testid="picture-consent"
@@ -91,28 +58,18 @@ import { computed, onMounted } from "vue";
 import { useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext, useStoryControls } from "~/utils/wrapped/story";
 
-const { topEmojis, year, names, people, chatTitle, t } = useWrappedStory();
+const { topEmojis, year, names, chatTitle, t } = useWrappedStory();
 const context = useStoryContext();
 const controls = useStoryControls();
 const isSample = computed(() => context?.isSample.value ?? false);
 
 /** The picture question, on the reader's own story until they answer it. */
 const askPicture = computed(() => context?.picture?.ask.value ?? false);
-/** "Which one is you?", on the reader's own story until they answer it. */
-const askMe = computed(() => context?.me?.ask.value ?? false);
-
-// The story waits for the answers; tapping on skips them, and they are asked
-// again next time.
+// The story waits for the answer; tapping on skips it, and it is asked again
+// next time.
 onMounted(() => {
-  if (askMe.value) controls.pause("me");
   if (askPicture.value) controls.pause("picture");
 });
-function answerMe(name: string | null) {
-  context?.me?.answer(name);
-  controls.resume("me");
-  // The picture question comes next, on this same slide.
-  if (!askPicture.value) controls.next();
-}
 function answer(granted: boolean) {
   context?.picture?.answer(granted);
   controls.resume("picture");
@@ -171,19 +128,6 @@ const floaters = computed(() => {
   font-size: 0.85rem;
   line-height: 1.35;
   opacity: 0.85;
-}
-
-.cover-me__people {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  /* A big group scrolls instead of pushing the slide off the screen */
-  max-height: 11rem;
-  overflow-y: auto;
-}
-
-.cover-me__people .story-btn {
-  flex: 1 1 auto;
 }
 
 .cover-picture__actions {

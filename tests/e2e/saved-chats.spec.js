@@ -39,8 +39,8 @@ test.describe("saved chats", () => {
     // Another tab: no chat open there, so the tool offers the saved one.
     const tool = await context.newPage();
     await tool.goto("/tools/inactivity");
-    const picker = tool.locator(".library-picker");
-    await expect(picker).toContainText("Use a saved chat");
+    const picker = tool.locator(".library-chats");
+    await expect(picker).toContainText("Your chats");
     await picker.getByRole("button", { name: "Open" }).click();
     await expect(tool.locator(".hero-metric-card")).toBeVisible();
     await expect(
@@ -58,7 +58,7 @@ test.describe("saved chats", () => {
     await panel.getByRole("button", { name: "Forget this chat" }).click();
     await tool.waitForLoadState("load");
     await expect(tool.locator(".hero-metric-card")).toHaveCount(0);
-    await expect(tool.locator(".library-picker")).toHaveCount(0);
+    await expect(tool.locator(".library-chats")).toHaveCount(0);
     await expect(yourChats(page)).toHaveCount(0);
   });
 
@@ -209,7 +209,7 @@ test.describe("saved chats", () => {
 
     // Today's free analysis is used, but this chat was unwrapped already.
     await page.goto("/wrapped");
-    const picker = page.locator(".library-picker");
+    const picker = page.locator(".library-chats");
     await picker.getByRole("button", { name: "Open" }).click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".wrapped-scope")).toBeVisible();
@@ -303,8 +303,8 @@ test.describe("continue where you left off", () => {
     const rerun = await stubCallable(later, "analyzeChatAi", { insights });
     await later.goto("/tools/ai-chat-analyzer/");
     await later
-      .locator(".library-picker")
-      .getByRole("button", { name: "Open" })
+      .locator(".library-chats")
+      .getByRole("button", { name: "Open", exact: true })
       .click();
     const again = later.locator("#ai-report");
     await expect(again.getByText("Food", { exact: true })).toBeVisible();

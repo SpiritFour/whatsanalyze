@@ -1,0 +1,517 @@
+<template>
+  <!-- The one upload box: the home page, every tool and Wrapped show this.
+       Each page keeps its own reading of the file (FileHandler,
+       ToolDropzone, wrapped/Upload); the box is what the visitor sees and
+       does: drop or pick a file, try the sample, find the export steps, or
+       open a chat saved on this device. -->
+  <div
+    class="chat-upload"
+    :class="{
+      'is-dragging': isDragging,
+      'is-loading': loading,
+      'has-file': !!loaded && !loading,
+    }"
+    @dragover.prevent="isDragging = true"
+    @dragleave.prevent="isDragging = false"
+    @drop.prevent="onDrop"
+  >
+    <input
+      :id="fileInputId"
+      ref="fileInput"
+      type="file"
+      :multiple="multiple"
+      accept=".txt,.zip,.jsonl,.json,.html,.csv"
+      class="chat-upload__input hidden-file-input"
+      @change="onFileSelected"
+    />
+
+    <!-- Reading the file -->
+    <div v-if="loading" class="chat-upload__state" role="status">
+      <span class="chat-upload__spinner"></span>
+      <h3 class="chat-upload__title">
+        <slot name="loading">{{ t("toolDropzone.analyzingTitle") }}</slot>
+      </h3>
+      <p class="chat-upload__meta mono-label">
+        {{ t("toolDropzone.analyzingSubtitle") }}
+      </p>
+    </div>
+
+    <!-- A chat on screen: what it is, and a way to change it -->
+    <div v-else-if="loaded" class="chat-upload__loaded">
+      <div class="chat-upload__summary">
+        <v-icon color="#21a68d" class="mr-2">mdi-check-decagram</v-icon>
+        <div class="chat-upload__file">
+          <span class="chat-upload__file-name file-name">{{
+            loaded.name
+          }}</span>
+          <span class="chat-upload__file-meta mono-label">{{
+            loaded.meta
+          }}</span>
+        </div>
+      </div>
+      <button type="button" class="chat-upload__change" @click="chooseFile">
+        <v-icon size="16" class="mr-1">mdi-swap-horizontal</v-icon>
+        {{ t("toolDropzone.switchFile") }}
+      </button>
+    </div>
+
+    <!-- Waiting for a file. A label, so a tap opens the file picker even
+         before the prerendered page has hydrated. -->
+    <template v-else>
+      <label :for="fileInputId" class="chat-upload__drop">
+        <span class="chat-upload__bubble">
+          <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
+        </span>
+        <span class="chat-upload__title">
+          <template v-if="isDragging">{{ t("fileDrop") }}</template>
+          <slot v-else name="title">{{ t("toolDropzone.dropTitle") }}</slot>
+        </span>
+        <span class="chat-upload__subtitle">
+          <slot name="subtitle">{{ t("toolDropzone.dropSubtitle") }}</slot>
+        </span>
+      </label>
+
+      <div class="chat-upload__actions">
+        <label :for="fileInputId" class="chat-upload__primary" role="button">
+          <v-icon size="18" class="mr-1">mdi-file-upload-outline</v-icon>
+          {{ t("toolDropzone.selectFile") }}
+        </label>
+        <button
+          v-if="offerSample"
+          type="button"
+          class="chat-upload__ghost btn-ghost"
+          data-testid="upload-sample"
+          @click="emit('sample')"
+        >
+          <v-icon size="18" class="mr-1">mdi-play-circle-outline</v-icon>
+          {{ t("toolDropzone.trySample") }}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="chat-upload__help"
+        data-testid="export-help-open"
+        @click="openHelp('link')"
+      >
+        <v-icon size="18" class="mr-1">mdi-help-circle-outline</v-icon>
+        {{ t("toolDropzone.exportHelp.open") }}
+      </button>
+    </template>
+
+    <!-- What went wrong, with the way to the export steps -->
+    <div v-if="error && !loading" class="chat-upload__error" role="alert">
+      <v-icon color="#dd2c00" size="18" class="mr-1">
+        mdi-alert-circle-outline
+      </v-icon>
+      <!-- eslint-disable-next-line vue/no-v-html -- our own translations -->
+      <span v-if="errorHtml" v-html="error"></span>
+      <span v-else>{{ error }}</span>
+      <button
+        type="button"
+        class="chat-upload__help chat-upload__help--error"
+        data-testid="export-help-open"
+        @click="openHelp('error')"
+      >
+        {{ t("toolDropzone.exportHelp.afterError") }}
+      </button>
+    </div>
+    <p v-if="shownNotice" class="chat-upload__notice" role="status">
+      {{ shownNotice }}
+    </p>
+
+    <!-- The chats saved on this device, to open without a new upload -->
+    <ClientOnly>
+      <LibraryChats
+        v-if="!loading"
+        in-box
+        :source="librarySource || surface"
+        :exclude="excludeChatId"
+        @open="emit('open', $event)"
+      />
+    </ClientOnly>
+
+    <LazyExportHelpDialog
+      v-if="helpOpen"
+      :messenger="helpMessenger"
+      :source="surface"
+      @close="helpOpen = false"
+      @pick="pickFromHelp"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onMounted, ref, useId } from "vue";
+import { analyticsSite } from "~/composables/useAnalytics";
+import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
+import { getSupportedMessenger } from "~/utils/messengers/supported";
+
+const props = withDefaults(
+  defineProps<{
+    /** Where the box is, for analytics and the saved chats ("home", "tool_ai", "wrapped"). */
+    surface: string;
+    /** The file input's id, which the page's tests reach for. */
+    inputId?: string;
+    multiple?: boolean;
+    loading?: boolean;
+    /** The chat on screen, when the box stays up beside it (the tools). */
+    loaded?: { name: string; meta: string } | null;
+    offerSample?: boolean;
+    error?: string;
+    /** `error` is our own translated HTML (with a link), not plain text. */
+    errorHtml?: boolean;
+    notice?: string;
+    /** The app whose export steps the help shows: a SUPPORTED_MESSENGERS id. */
+    messenger?: string;
+    /** The saved chat already on screen, left out of "Your chats". */
+    excludeChatId?: string | null;
+    /** How analytics names opening a saved chat here (library_opened). */
+    librarySource?: string;
+  }>(),
+  {
+    inputId: "",
+    multiple: false,
+    loading: false,
+    loaded: null,
+    offerSample: true,
+    error: "",
+    errorHtml: false,
+    notice: "",
+    messenger: "whatsapp",
+    excludeChatId: null,
+    librarySource: "",
+  },
+);
+
+const emit = defineEmits<{
+  /** A chat export picked or dropped. */
+  files: [files: File[], method: "picker" | "drop"];
+  sample: [];
+  /** A saved chat picked in "Your chats", opened already. */
+  open: [chat: OpenedChat];
+}>();
+
+const { t } = useI18n();
+const library = useLibrary();
+const generatedId = useId();
+const fileInputId = computed(() => props.inputId || `upload-${generatedId}`);
+const fileInput = ref<HTMLInputElement | null>(null);
+const isDragging = ref(false);
+
+/** A line about something other than a chat: a restored backup. */
+const backupNotice = ref("");
+const shownNotice = computed(() => props.notice || backupNotice.value);
+
+const helpOpen = ref(false);
+const helpMessenger = computed(() => getSupportedMessenger(props.messenger));
+
+function openHelp(trigger: "link" | "error") {
+  helpOpen.value = true;
+  analyticsSite.exportHelp(
+    "open",
+    helpMessenger.value.id,
+    props.surface,
+    trigger,
+  );
+}
+
+function pickFromHelp() {
+  helpOpen.value = false;
+  chooseFile();
+}
+
+function chooseFile() {
+  fileInput.value?.click();
+}
+
+/** A backup of the saved chats is restored by dropping or picking it here. */
+async function restoreBackup(file: File) {
+  try {
+    const { added, merged } = await library.restoreBackup(file);
+    backupNotice.value = t("library.backupRestored", { count: added + merged });
+  } catch (err) {
+    console.warn("Could not restore the backup:", err);
+    backupNotice.value = t("library.backupInvalid");
+  }
+}
+
+function hand(files: File[], method: "picker" | "drop") {
+  if (!files.length) return;
+  backupNotice.value = "";
+  if (files.length === 1 && library.isBackupFile(files[0])) {
+    void restoreBackup(files[0]);
+    return;
+  }
+  emit("files", files, method);
+}
+
+function onFileSelected(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const files = Array.from(input.files ?? []);
+  // Picking the same file again must fire `change` again.
+  input.value = "";
+  hand(files, "picker");
+}
+
+function onDrop(event: DragEvent) {
+  isDragging.value = false;
+  hand(Array.from(event.dataTransfer?.files ?? []), "drop");
+}
+
+// The page is prerendered, so this input takes a file before Vue hydrates
+// it, and that change event reaches no handler. Pick up whatever is already
+// selected once there is one.
+onMounted(() => {
+  const files = Array.from(fileInput.value?.files ?? []);
+  if (files.length) {
+    if (fileInput.value) fileInput.value.value = "";
+    hand(files, "picker");
+  }
+});
+
+// For the page: the AI page's "your turn" after the sample's reading.
+defineExpose({ chooseFile });
+</script>
+
+<style scoped lang="scss">
+.chat-upload {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: #1d1d1f;
+  border: 2px dashed rgba(29, 29, 31, 0.16);
+  border-radius: 20px;
+  padding: clamp(1.6rem, 5vw, 2.6rem) clamp(1.2rem, 3vw, 2rem);
+  text-align: center;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+
+  &:hover {
+    border-color: #21a68d;
+  }
+
+  &.is-dragging {
+    border-color: #21a68d;
+    background: #f0fdf4;
+    transform: scale(1.01);
+  }
+
+  &.has-file {
+    padding: 18px 24px;
+    border-style: solid;
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+  }
+}
+
+.chat-upload__input {
+  display: none;
+}
+
+.chat-upload__drop,
+.chat-upload__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.chat-upload__state {
+  cursor: default;
+}
+
+.chat-upload__bubble {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(33, 166, 141, 0.12);
+  border: 1px solid rgba(33, 166, 141, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.chat-upload__title {
+  display: block;
+  color: #1d1d1f;
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+}
+
+.chat-upload__subtitle {
+  display: block;
+  color: rgba(29, 29, 31, 0.68);
+  font-size: 0.95rem;
+  margin-bottom: 1.4rem;
+}
+
+.chat-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.chat-upload__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #21a68d;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.8em 1.8em;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(33, 166, 141, 0.35);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #2ab89c;
+    transform: translateY(-1px);
+  }
+}
+
+.chat-upload__ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.8em 1.6em;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #e5e5ea;
+    border-color: rgba(29, 29, 31, 0.2);
+  }
+}
+
+.chat-upload__help {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #157a67;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(33, 166, 141, 0.1);
+  }
+
+  &--error {
+    margin: 0 0 0 8px;
+    padding: 0 4px;
+  }
+}
+
+.chat-upload__spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(33, 166, 141, 0.2);
+  border-top-color: #21a68d;
+  border-radius: 50%;
+  animation: chat-upload-spin 0.8s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes chat-upload-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chat-upload__meta {
+  color: rgba(29, 29, 31, 0.6);
+  font-size: 0.78rem;
+}
+
+.chat-upload__loaded {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.chat-upload__summary {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.chat-upload__file {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-upload__file-name {
+  color: #1d1d1f;
+  font-weight: 700;
+  font-size: 0.96rem;
+  overflow-wrap: anywhere;
+}
+
+.chat-upload__file-meta {
+  color: #0f766e;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.chat-upload__change {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 29, 31, 0.15);
+  cursor: pointer;
+
+  &:hover {
+    background: #f5f5f7;
+  }
+}
+
+.chat-upload__notice {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.chat-upload__error {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #dd2c00;
+  background: rgba(221, 44, 0, 0.08);
+  border: 1px solid rgba(221, 44, 0, 0.2);
+  border-radius: 10px;
+  padding: 8px 14px;
+
+  :deep(a) {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+</style>

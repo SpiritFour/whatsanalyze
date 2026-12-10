@@ -1379,6 +1379,11 @@ export default {
     intro: "此匯出檔包含多個聊天。請選擇要開啟的聊天，它會留在這台裝置上。",
     messages: "{count} 則訊息",
   },
+  whoAreYou: {
+    title: "哪一位是你？",
+    text: "讓你的訊息顯示為你的：在聊天、PDF、AI 和 Wrapped 中。只存在這部裝置上。",
+    skip: "略過",
+  },
   library: {
     saved: "已儲存在這台裝置上",
     dontKeep: "不保留",

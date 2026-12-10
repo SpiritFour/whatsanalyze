@@ -303,9 +303,9 @@ test.describe("the analyzer", () => {
       page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
     ).toBeVisible();
     await expect(page.locator("#guide")).toContainText("main.jsonl");
-    await expect(page.locator("label[for='dropzone-file']")).toContainText(
-      "Drop your Signal chat export here",
-    );
+    await expect(
+      page.locator("label.chat-upload__drop[for='dropzone-file']"),
+    ).toContainText("Drop your Signal chat export here");
     await page.reload();
     await expect(
       page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
@@ -988,7 +988,9 @@ test.describe("wrapped", () => {
     await page.goto("/wrapped");
 
     await expect(page).toHaveTitle(/WhatsApp Wrapped/);
-    await expect(page.locator("label[for='dropzone-file']")).toBeVisible();
+    await expect(
+      page.locator("label.chat-upload__drop[for='dropzone-file']"),
+    ).toBeVisible();
     await expect(
       page.getByText("Your Chat, Told Like a Story", { exact: false }),
     ).toBeVisible();
@@ -1231,7 +1233,9 @@ test.describe("tools and navigation", () => {
 
     await nav.locator("a[href='/wrapped/']").click();
     await page.waitForURL(/.*\/wrapped\/$/);
-    await expect(page.locator("label[for='dropzone-file']")).toBeVisible();
+    await expect(
+      page.locator("label.chat-upload__drop[for='dropzone-file']"),
+    ).toBeVisible();
   });
 });
 

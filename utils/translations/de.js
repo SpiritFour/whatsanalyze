@@ -1500,6 +1500,11 @@ export default {
       "Dieser Export enthält mehrere Chats. Wähle den, den du öffnen willst – er bleibt auf diesem Gerät.",
     messages: "{count} Nachrichten",
   },
+  whoAreYou: {
+    title: "Wer von euch bist du?",
+    text: "Damit deine Nachrichten als deine erscheinen: im Chat, im PDF, bei der KI und in Wrapped. Bleibt nur auf diesem Gerät.",
+    skip: "Überspringen",
+  },
   library: {
     saved: "Auf diesem Gerät gespeichert",
     dontKeep: "Nicht behalten",

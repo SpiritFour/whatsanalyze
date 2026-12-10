@@ -68,6 +68,8 @@
           <LazyLibraryPanel v-if="libraryPanel.open" />
           <!-- "Which chat?" for an export holding several (Signal's). -->
           <ChatChooser />
+          <!-- "Which one is you?" after an upload or a saved chat. -->
+          <WhoAreYouDialog />
         </ClientOnly>
         <LanguageSwitcher />
         <button

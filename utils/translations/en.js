@@ -1479,6 +1479,11 @@ export default {
       "This export holds several chats. Pick the one to open — it stays on this device.",
     messages: "{count} messages",
   },
+  whoAreYou: {
+    title: "Which one is you?",
+    text: "So your messages show as yours: in the chat, the PDF, the AI and Wrapped. Only on this device.",
+    skip: "Skip",
+  },
   library: {
     saved: "Saved on this device",
     dontKeep: "Don't keep",

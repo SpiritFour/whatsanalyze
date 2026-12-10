@@ -676,6 +676,19 @@ export const analyticsTools = {
  * Core Chat Analyzer (Main flow)
  */
 export const analyticsChat = {
+  /**
+   * The answer to "Which one is you?" after an upload or a saved chat was
+   * picked: a name or a skip, how many people there were to pick from, and
+   * which upload box asked ("home", "wrapped", "tool_ai", ...).
+   */
+  meAnswered(picked: boolean, peopleCount: number, surface: string) {
+    trackEvent("me_answered", {
+      picked,
+      people_count: peopleCount,
+      surface,
+    });
+  },
+
   uploadStarted(
     fileType: "txt" | "zip" | "other",
     uploadMethod: "drop" | "picker" | "shared" = "picker",
@@ -893,14 +906,6 @@ export const analyticsWrapped = {
     correct: boolean,
   ) {
     trackEvent("wrapped_guess", { question, correct });
-  },
-
-  /**
-   * The answer to "Which one is you?" on the first slide of the reader's own
-   * story: a name picked or skipped, and how many people there were to pick.
-   */
-  meAnswered(picked: boolean, peopleCount: number) {
-    trackEvent("wrapped_me_answered", { picked, people_count: peopleCount });
   },
 
   /** The made-up chat's story, opened from the landing page. */

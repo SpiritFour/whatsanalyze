@@ -94,7 +94,7 @@ const route = useRoute();
 const router = useRouter();
 
 const statsStore = useStatsStore();
-const { result, isSample, me, meAnswered } = storeToRefs(statsStore);
+const { result, isSample, me } = storeToRefs(statsStore);
 const userDataStore = useUserDataStore();
 const library = useLibrary();
 const { activeId } = library;
@@ -162,7 +162,7 @@ provide(STORY_CONTEXT, {
     return picture;
   },
   get me() {
-    return meQuestion;
+    return reader;
   },
 });
 
@@ -275,7 +275,6 @@ const loadSharedStory = async () => {
     // and the reader isn't known to be anyone in it.
     isSample.value = false;
     me.value = null;
-    meAnswered.value = false;
   } catch (error) {
     console.error("Failed to load shared story", error);
     shareErrorKey.value = "results.status.decryptError";
@@ -337,67 +336,11 @@ const picture = {
   },
 };
 
-// "Which one is you?", asked on the first slide of the reader's own story so
-// the slides can mark them as "you" (their side of the first messages, their
-// texting age first). Kept with the saved chat, where the AI reads it too, so
-// a chat opened again isn't asked twice.
-const chatPeople = computed(() =>
-  (result.value?.getHighlights?.people ?? []).map((person) => person.name),
-);
-const plain = (name: string) => name.replace(/\u200e/g, "").trim();
-/**
- * The saved chat this story was told from. The active chat can still be the
- * previous one while a new upload is being saved, so it counts only when
- * everyone in the story is in it.
- */
-const storyChat = () => {
-  const chat = library.chatById(activeId.value);
-  if (!chat || !chatPeople.value.length) return null;
-  const saved = new Set(chat.participants.map(plain));
-  return chatPeople.value.every((name) => saved.has(plain(name))) ? chat : null;
-};
-const savedMe = () => {
-  const saved = storyChat()?.me ?? null;
-  return (
-    chatPeople.value.find((name) => saved && plain(name) === plain(saved)) ??
-    null
-  );
-};
-const keepMe = (name: string) => {
-  const chat = storyChat();
-  if (!chat || savedMe() === name) return;
-  const saved = chat.participants.find((p) => plain(p) === plain(name));
-  if (saved) void library.setMe(chat.id, saved);
-};
-watch(
-  [result, activeId],
-  () => {
-    if (!import.meta.client || !ownStory.value) return;
-    if (!meAnswered.value) {
-      const saved = savedMe();
-      if (saved) {
-        me.value = saved;
-        meAnswered.value = true;
-      }
-    } else if (me.value) {
-      // The upload may be saved only after the reader answered.
-      keepMe(me.value);
-    }
-  },
-  { immediate: true },
-);
-const meQuestion = {
+// Who the reader is, as they answered "Which one is you?" in the upload box,
+// so the slides can mark them as "you". Never on a shared story or the
+// sample: the reader isn't anyone in those.
+const reader = {
   name: computed(() => (ownStory.value ? me.value : null)),
-  ask: computed(
-    () => ownStory.value && !meAnswered.value && chatPeople.value.length > 1,
-  ),
-  answer: (name: string | null) => {
-    const picked = name && chatPeople.value.includes(name) ? name : null;
-    me.value = picked;
-    meAnswered.value = true;
-    analyticsWrapped.meAnswered(!!picked, chatPeople.value.length);
-    if (picked) keepMe(picked);
-  },
 };
 
 onMounted(() => {

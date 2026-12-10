@@ -71,11 +71,6 @@ const openOwnStory = async (page) => {
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
   await expect(page.locator(".cover-names")).toHaveText("John & Jane");
-  // "Which one is you?" comes first; these tests are about the picture.
-  await page
-    .getByTestId("me-question")
-    .getByRole("button", { name: "Skip" })
-    .click();
 };
 
 test.describe("Wrapped's illustrated share picture", () => {
@@ -482,7 +477,7 @@ test.describe("Wrapped's illustrated share picture", () => {
   test("never asks on the sample chat", async ({ page }) => {
     const calls = await stubStreamingCallable(page, "createShareImage", {});
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
     await expect(page.getByTestId("picture-consent")).toHaveCount(0);

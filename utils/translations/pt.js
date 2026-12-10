@@ -1116,6 +1116,11 @@ export default {
       "Esta exportação tem várias conversas. Escolha a que quer abrir — ela fica neste dispositivo.",
     messages: "{count} mensagens",
   },
+  whoAreYou: {
+    title: "Qual é você?",
+    text: "Assim suas mensagens aparecem como suas: no chat, no PDF, na IA e no Wrapped. Só neste dispositivo.",
+    skip: "Pular",
+  },
   library: {
     saved: "Guardado neste dispositivo",
     dontKeep: "Não guardar",

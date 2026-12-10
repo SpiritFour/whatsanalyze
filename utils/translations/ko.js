@@ -1456,6 +1456,11 @@ export default {
       "이 내보내기에는 여러 채팅이 있어요. 열 채팅을 선택하세요. 파일은 이 기기에 남아 있어요.",
     messages: "메시지 {count}개",
   },
+  whoAreYou: {
+    title: "어느 쪽이 당신인가요?",
+    text: "내 메시지를 내 것으로 보여줘요: 채팅, PDF, AI, Wrapped에서. 이 기기에만 저장돼요.",
+    skip: "건너뛰기",
+  },
   library: {
     saved: "이 기기에 저장됨",
     dontKeep: "저장하지 않기",

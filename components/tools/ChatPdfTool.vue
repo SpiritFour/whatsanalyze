@@ -1389,8 +1389,11 @@ function onChatAnalyzed(payload) {
   chat.value.messenger = payload.messenger;
   attachments.value = payload.attachments || [];
   source.value = payload.source || null;
-  // the most active participant, like the analysis; changeable above
-  if (!participants.value.includes(options.me)) {
+  // The visitor, as they answered "Which one is you?"; otherwise the most
+  // active participant, like the analysis. Changeable above.
+  if (payload.me && participants.value.includes(payload.me)) {
+    options.me = payload.me;
+  } else if (!participants.value.includes(options.me)) {
     options.me = chat.value.messagesPerPerson[0]?.name || participants.value[0];
   }
   options.showNames = participants.value.length > 2;

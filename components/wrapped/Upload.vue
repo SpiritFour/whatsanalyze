@@ -1,79 +1,33 @@
 <template>
-  <div class="flex items-center justify-center w-full relative">
-    <label
-      class="flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer hover:bg-gray-900 bg-gray-950 border-2 border-dashed hover:border-solid border-white hover:border-green-500 hover:text-green-600 p-2 text-center"
-      :class="{ 'bg-whatsapp': messenger.id === 'whatsapp' }"
-      for="dropzone-file"
-      @dragover.prevent
-      @drop.prevent="handleDrop"
-    >
-      <div class="flex flex-col items-center justify-center pt-5 pb-6">
-        <svg
-          aria-hidden="true"
-          class="w-8 h-8 mb-4"
-          fill="none"
-          viewBox="0 0 20 16"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-          />
-        </svg>
-
-        <p class="text-gray-100">
-          <template v-if="messenger.id === 'whatsapp'">{{
-            $t("upload.dragDrop")
-          }}</template>
-          <MessengerLabel
-            v-else
-            label="messengerLanding.upload"
-            :name="messenger.name"
-          />
-        </p>
-        <p class="text-xs text-gray-400 my-2">
-          {{ $t("upload.noServerUpload") }}
-        </p>
-        <p class="text-xs text-gray-400">
-          <bdi dir="ltr">{{ messenger.formats }}</bdi>
-        </p>
-      </div>
-      <input
-        id="dropzone-file"
-        accept=".txt,.zip,.jsonl,.json,.html,.csv"
-        class="hidden"
-        type="file"
-        @change="handleFile"
+  <!-- The upload box every page shares (components/ChatUploadBox.vue), with
+       the chats saved on this device in it. Wrapped reads the file itself:
+       the story's worker, below. -->
+  <ChatUploadBox
+    input-id="dropzone-file"
+    surface="wrapped"
+    library-source="wrapped"
+    :loading="isLoading"
+    :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"
+    :messenger="messenger.id"
+    @files="openFiles"
+    @sample="openSample"
+    @open="openSaved"
+  >
+    <template #title>
+      <template v-if="messenger.id === 'whatsapp'">{{
+        t("upload.dragDrop")
+      }}</template>
+      <MessengerLabel
+        v-else
+        label="messengerLanding.upload"
+        :name="messenger.name"
       />
-    </label>
-  </div>
-
-  <!-- No export at hand yet: the whole story, on a made-up chat. -->
-  <div class="mt-4 flex flex-col items-center gap-2">
-    <button
-      type="button"
-      class="sample-button"
-      :disabled="isLoading"
-      data-testid="wrapped-sample"
-      @click="openSample"
-    >
-      ▶ {{ $t("upload.sample") }}
-    </button>
-    <p v-if="sampleFailed" class="text-sm text-rose-300" role="alert">
-      {{ $t("upload.sampleFailed") }}
-    </p>
-    <p v-if="openFailed" class="text-sm text-rose-300" role="alert">
-      {{ openFailed }}
-    </p>
-  </div>
-
-  <!-- A chat saved on this device: its Wrapped without a new upload -->
-  <ClientOnly>
-    <LibraryPicker :busy="isLoading" @open="openSaved" />
-  </ClientOnly>
+    </template>
+    <template #subtitle>
+      {{ t("upload.noServerUpload") }}
+      <bdi class="block mt-1" dir="ltr">{{ messenger.formats }}</bdi>
+    </template>
+  </ChatUploadBox>
 
   <div
     v-if="isLoading"
@@ -121,7 +75,8 @@ import {
 import { mightBeMetaArchive } from "~/utils/messengers";
 import { chatMessenger } from "~/utils/messengers/supported";
 import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
-import { useLibrary, type SavedChat } from "~/composables/useLibrary";
+import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
+import { useWhoAreYou } from "~/composables/useWhoAreYou";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
@@ -137,13 +92,14 @@ const props = defineProps<{
 const { t } = useI18n();
 const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;
 const library = useLibrary();
+const whoAreYou = useWhoAreYou();
 const sharedChat = useSharedChat();
 
 const statsStore = useStatsStore();
 const subscriptionStore = useSubscriptionStore();
 const uploadAccessStore = useUploadAccessStore();
 
-const { result, isLoading, isSample } = storeToRefs(statsStore);
+const { result, isLoading, isSample, me } = storeToRefs(statsStore);
 const sampleFailed = ref(false);
 /** An upload or saved chat that didn't open: said, not just logged. */
 const openFailed = ref("");
@@ -155,18 +111,6 @@ watch(isSubscriptionValid, (isValid) => {
     showPaywall.value = false;
   }
 });
-
-const handleFile = async (e: Event): Promise<void> => {
-  const input = e.target as HTMLInputElement;
-  try {
-    await openFiles(Array.from(input.files ?? []), "picker");
-  } finally {
-    input.value = "";
-  }
-};
-
-const handleDrop = (e: DragEvent) =>
-  openFiles(Array.from(e.dataTransfer?.files ?? []), "drop");
 
 async function openFiles(files: File[], method: "picker" | "drop") {
   const file = files[0];
@@ -224,7 +168,9 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       sharedChat.value = parsed
         ? { ...parsed, sourceName: parsed.sourceName ?? file.name }
         : null;
-      void keepUpload(parsed ?? file);
+      const saving = keepUpload(parsed ?? file);
+      // "Which one is you?", so the story says "you" to the right person.
+      await askMe(parsed ? library.idFor(parsed.messages) : null, saving);
     }
     openResults(parsed ? parsed.messenger : "whatsapp");
   } catch (err) {
@@ -288,7 +234,7 @@ async function openSample() {
  * from Wrapped's own parser; what is saved is the chat as every other page
  * reads it, so it opens in all of them.
  */
-async function keepUpload(upload: File | ParsedChat) {
+async function keepUpload(upload: File | ParsedChat): Promise<string | null> {
   try {
     const parsed =
       upload instanceof File
@@ -301,9 +247,29 @@ async function keepUpload(upload: File | ParsedChat) {
     // Unwrapped for this year: opening it again is no new free analysis.
     if (id) await library.markWrapped(id, getTargetYear());
     if (id) await library.setLastTool(id, "/wrapped/");
+    return id;
   } catch (err) {
     console.warn("Could not keep the Wrapped upload:", err);
+    return null;
   }
+}
+
+/**
+ * Who the reader is among the story's people: saved with the chat, or asked
+ * now. The story's own parser names them, so those are the names offered.
+ */
+async function askMe(
+  chatId: string | null,
+  saving?: Promise<string | null>,
+): Promise<void> {
+  const people =
+    result.value?.getHighlights?.people?.map((person) => person.name) ??
+    statsStore.getAuthors;
+  me.value = await whoAreYou.ask({
+    people,
+    chatId: chatId ?? saving ?? null,
+    surface: "wrapped",
+  });
 }
 
 /**
@@ -318,13 +284,14 @@ async function readableForLibrary(file: File): Promise<File | string> {
 }
 
 /**
- * A saved chat's Wrapped. One that was unwrapped for this year already
- * opens without spending the day's free analysis, which counts new chats.
+ * A saved chat's Wrapped, opened already by the box. One that was unwrapped
+ * for this year already opens without spending the day's free analysis,
+ * which counts new chats.
  */
-async function openSaved(id: string) {
-  const chat: SavedChat | null = library.chatById(id);
+async function openSaved(opened: OpenedChat) {
+  const id = opened.chat.id;
   const year = getTargetYear();
-  const unwrapped = !!chat?.wrappedYears?.includes(year);
+  const unwrapped = !!opened.chat.wrappedYears?.includes(year);
   const isFreeUpload = !isSubscriptionValid.value && !unwrapped;
   if (
     WRAPPED_PAYWALL_ENABLED &&
@@ -340,8 +307,6 @@ async function openSaved(id: string) {
   openFailed.value = "";
   isLoading.value = true;
   try {
-    const opened = await library.open(id, { source: "wrapped" });
-    if (!opened) throw new Error("saved_chat_unreadable");
     result.value = (await sendMessages(opened.messages)) ?? undefined;
     if (!result.value) throw new Error("saved_chat_empty");
     rememberWrappedChat(opened.messages);
@@ -349,6 +314,7 @@ async function openSaved(id: string) {
     await library.markWrapped(id, year);
     void library.setLastTool(id, "/wrapped/");
     sharedChat.value = library.toShared(opened);
+    await askMe(id);
     openResults(opened.messenger);
   } catch (err) {
     console.error("Failed to open the saved chat:", err);
@@ -360,27 +326,6 @@ async function openSaved(id: string) {
 </script>
 
 <style scoped>
-.sample-button {
-  padding: 0.6rem 1.2rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(214, 255, 63, 0.6);
-  background: rgba(214, 255, 63, 0.08);
-  color: #d6ff3f;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.sample-button:hover {
-  background: rgba(214, 255, 63, 0.18);
-}
-
-.sample-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
 .loading-emoji {
   animation: loading-wobble 0.9s ease-in-out infinite alternate;
 }

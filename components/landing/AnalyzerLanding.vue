@@ -71,17 +71,12 @@
           <span class="mono-label">{{ $t("toolDropzone.private") }}</span>
         </p>
 
-        <!-- A returning visitor's saved chats. Browser only: the prerendered
-             page is the same for everyone. -->
-        <ClientOnly>
-          <LazyLibraryChats @open="openSaved" />
-        </ClientOnly>
-
         <FileHandler
           :offer-sample="!isShowingChats"
           :messenger="selectedMessenger"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
+          @open="openSaved"
         >
           <template #title>
             <MessengerLabel
@@ -678,6 +673,8 @@ export default {
         this.chat = new Chat(chatObject.messages);
         // Which app it came from, for the PDF (utils/messengers chatMessenger).
         this.chat.messenger = chatObject.messenger;
+        // Who the visitor is ("Which one is you?"), or as saved with the chat.
+        this.chat.me = chatObject.me ?? chatObject.chat?.me ?? null;
         if (!this.isSample) {
           analyticsChat.chatAnalyzed(
             this.chat.numPersonsInChat,

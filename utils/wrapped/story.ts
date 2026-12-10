@@ -38,15 +38,12 @@ export interface StoryContext {
   };
   /**
    * Who the reader is in their own chat, so the story marks them as "you".
-   * Asked on the first slide after an upload; never for a shared story or
-   * the sample, where the reader isn't anyone in the chat.
+   * Answered in the upload box ("Which one is you?"); never for a shared
+   * story or the sample, where the reader isn't anyone in the chat.
    */
   me?: {
     /** The reader's name in the chat, or null when it isn't known. */
     name: ComputedRef<string | null>;
-    ask: ComputedRef<boolean>;
-    /** A name from the chat, or null for "skip". */
-    answer: (_name: string | null) => void;
   };
 }
 
