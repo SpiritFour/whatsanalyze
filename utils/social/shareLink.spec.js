@@ -1,5 +1,4 @@
 import { deflate } from "pako";
-import { cleanPath } from "../cleanPath";
 import {
   SHARE_PAYLOAD_VERSION,
   buildShareLinkUrl,
@@ -106,27 +105,5 @@ describe("buildShareLinkUrl", () => {
     expect(sent).toBe("https://whatsanalyze.com/de/s");
     expect(fragment).toBe(token);
     expect(url.length).toBeLessThan(115);
-  });
-
-  it("puts the utm tags before the fragment, which stays the key", () => {
-    const token = encodeShareToken({
-      id: new Uint8Array(16).fill(7),
-      iv: new Uint8Array(12).fill(9),
-      key: new Uint8Array(32).fill(3).buffer,
-    });
-    const url = buildShareLinkUrl(
-      "https://whatsanalyze.com",
-      "/s",
-      token,
-      "ai_reading",
-    );
-
-    const [sent, fragment] = url.split("#");
-    expect(sent).toBe(
-      "https://whatsanalyze.com/s?utm_source=ai_reading&utm_medium=share",
-    );
-    expect(fragment).toBe(token);
-    expect(sent).not.toContain(token);
-    expect(cleanPath(new URL(url).pathname + new URL(url).search)).toBe("/s/");
   });
 });

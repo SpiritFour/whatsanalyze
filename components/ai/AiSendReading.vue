@@ -153,7 +153,6 @@ async function prepare() {
         window.location.origin,
         localePath("/s"),
         await storeSharedAnalysis(payload),
-        "ai_reading",
       );
       links.set(who.from, link);
     }

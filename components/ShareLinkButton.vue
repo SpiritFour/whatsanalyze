@@ -101,7 +101,6 @@ export default {
                 ? await this.capture()
                 : await captureAnalysis(this.chat),
             ),
-            "results_link",
           );
         this.shareUrl = url;
 

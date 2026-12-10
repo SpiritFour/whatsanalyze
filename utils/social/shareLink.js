@@ -96,18 +96,14 @@ export function decodeShareToken(fragment) {
 }
 
 /**
- * The link to a shared analysis on /s. `utmSource` names what made it
- * ("results_link", "ai_reading"), so visits from shared links are counted as
- * shares rather than direct traffic. The query goes before the fragment: the
- * fragment carries the key and never reaches the server.
+ * No UTM tags: /s exists for nothing but share links, so the visit is already
+ * known to be one by the time the page reports it, and 38 characters of query
+ * string bought nothing the page could not say itself.
  */
-export function buildShareLinkUrl(origin, path, token, utmSource) {
+export function buildShareLinkUrl(origin, path, token) {
   const base = String(origin).replace(/\/$/, "");
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const query = utmSource
-    ? `?utm_source=${encodeURIComponent(utmSource)}&utm_medium=share`
-    : "";
-  return `${base}${normalizedPath}${query}#${token}`;
+  return `${base}${normalizedPath}#${token}`;
 }
 
 /**
