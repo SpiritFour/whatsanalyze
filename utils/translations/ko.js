@@ -1812,6 +1812,12 @@ export default {
       "WhatsApp에서 몇 번만 눌러 채팅을 내보낸 다음 파일을 고르세요. 첫 분석은 무료 미리 보기이며 약 20초 만에 준비돼요. AI가 보기 전에 채팅은 기기에서 익명화돼요.",
     sampleYoursButton: "내 채팅 파일 선택",
     sampleYoursGuide: "아직 내보내지 않으셨나요? 방법은 여기 있어요",
+    sampleNoteLocal:
+      "샘플 채팅: 비공개 모드의 분석은 해당 모델로 미리 만들어 두었어요. 체험하는 데 다운로드가 필요 없어요.",
+    privateSample: "샘플 준비됨, 다운로드 없음",
+    sampleReportLocal:
+      "이것은 비공개 모드의 모델({model})이 샘플 채팅에 대해 쓴 내용으로, 미리 만들어 두었고 수정하지 않았어요. 내 채팅으로 하면 모델을 한 번 다운로드(약 {gb}GB)한 뒤 기기에서 채팅을 읽어요.",
+    compareLocal: "비공개 모드와 비교하기",
     coachSampleIntro: "다음 중 하나를 시도해 보세요:",
     coachSampleDraft: "{name}님의 초안",
     coachNoteSample:
