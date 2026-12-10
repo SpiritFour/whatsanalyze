@@ -54,7 +54,11 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
-import { chatPeople, useWhoAreYou } from "~/composables/useWhoAreYou";
+import {
+  chatPeople,
+  findPerson,
+  useWhoAreYou,
+} from "~/composables/useWhoAreYou";
 
 const { t } = useI18n();
 import {
@@ -159,6 +163,15 @@ const shownChat = shallowRef<{
 const sharedChat = useSharedChat();
 const library = useLibrary();
 const whoAreYou = useWhoAreYou();
+
+/** The reader as saved with this chat, for a chat that isn't asked again. */
+async function savedMe(messages: ParsedChat["messages"]) {
+  await library.load();
+  return findPerson(
+    chatPeople(messages),
+    library.chatById(library.idFor(messages))?.me,
+  );
+}
 // This tool, as a saved chat remembers it ("/tools/inactivity/").
 const toolPath = cleanPath(useRoute().path);
 const surface = `tool_${props.toolType}`;
@@ -242,8 +255,11 @@ async function processInput(
     // "Which one is you?", answered before the page gets the chat. The
     // answer is written to the saved chat once its save below is done.
     let keptId: (_id: string | null) => void = () => {};
-    const me =
-      track && !sample
+    // A reopened upload (not tracked) isn't asked again: it keeps the
+    // answer saved with the chat, if there is one.
+    const me = sample
+      ? null
+      : track
         ? await whoAreYou.ask({
             people: chatPeople(parsed.messages),
             chatId:
@@ -251,7 +267,7 @@ async function processInput(
               new Promise<string | null>((resolve) => (keptId = resolve)),
             surface,
           })
-        : null;
+        : await savedMe(parsed.messages);
     showChat(parsed, fileName, {
       sample,
       me,

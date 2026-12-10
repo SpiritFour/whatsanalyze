@@ -19,6 +19,23 @@ const meAnswered = async (page) =>
     .filter((event) => event.name === "me_answered")
     .map((event) => event.params);
 
+/** The reader stored with the first saved chat on this device. */
+const savedMe = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const open = indexedDB.open("whatsanalyze_library");
+        open.onerror = () => resolve(null);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("chats")) return resolve(null);
+          const all = db.transaction("chats").objectStore("chats").getAll();
+          all.onsuccess = () => resolve(all.result[0]?.me ?? null);
+          all.onerror = () => resolve(null);
+        };
+      }),
+  );
+
 const bubble = (page, author) =>
   page.locator(".first-bubble").filter({
     has: page.locator(".first-bubble__author", { hasText: author }),
@@ -76,6 +93,27 @@ test.describe("Which one is you?", () => {
     expect(await meAnswered(page)).toMatchObject([
       { picked: true, people_count: 2, surface: "tool_pdf" },
     ]);
+  });
+
+  test("the answer given on home holds when a tool reopens the upload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await page
+      .getByTestId("who-are-you")
+      .getByRole("button", { name: "Jane Doe" })
+      .click();
+    await expect(page.locator("#results")).toBeVisible();
+    // The answer is written to the saved chat once its save is done.
+    await expect.poll(() => savedMe(page)).toBe("Jane Doe");
+
+    // The tool reads the kept file again: not asked, and still Jane's side.
+    await page.goto("/tools/whatsapp-to-pdf/");
+    await expect(page.locator("select[name=chat-me]")).toHaveValue("Jane Doe");
+    await expect(page.getByTestId("who-are-you")).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator("select[name=chat-me]")).toHaveValue("Jane Doe");
   });
 
   test("the home page asks too; a skip keeps the most active person", async ({
