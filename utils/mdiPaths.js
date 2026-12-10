@@ -94,6 +94,7 @@ import {
   mdiTimerSandComplete,
   mdiToolboxOutline,
   mdiTrayArrowDown,
+  mdiTrayArrowUp,
   mdiWeatherNight,
   mdiWhiteBalanceSunny,
   mdiCloudOutline,
@@ -193,6 +194,7 @@ export const mdiPaths = {
   "mdi-timer-sand-complete": mdiTimerSandComplete,
   "mdi-toolbox-outline": mdiToolboxOutline,
   "mdi-tray-arrow-down": mdiTrayArrowDown,
+  "mdi-tray-arrow-up": mdiTrayArrowUp,
   "mdi-weather-night": mdiWeatherNight,
   "mdi-white-balance-sunny": mdiWhiteBalanceSunny,
 };

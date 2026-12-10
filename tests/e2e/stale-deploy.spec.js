@@ -73,7 +73,7 @@ test.describe("a page from before a deploy", () => {
     // And the page works: the sample chat analyses.
     await page
       .locator("#dropzone-slot .file-handler")
-      .getByRole("button", { name: "Or see a sample chat first" })
+      .getByRole("button", { name: "See a sample chat" })
       .click();
     await expectAnalysis(page);
   });

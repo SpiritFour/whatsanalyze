@@ -63,9 +63,7 @@ const openSample = async (page) => {
   const coachCalls = await stubCallable(page, "coachChatAi", {});
   await page.clock.install();
   await page.goto("/tools/ai-chat-analyzer/");
-  await page
-    .getByRole("button", { name: "Or see a sample chat first" })
-    .click();
+  await page.getByRole("button", { name: "See a sample chat" }).click();
   await expect(page.locator("#ai-choose")).toBeVisible();
   return { aiCalls, coachCalls };
 };
@@ -171,9 +169,7 @@ test("a sample that can't load says so plainly", async ({ page }) => {
   // nobody anything.
   await page.route("**/sample/chat.txt", (route) => route.abort());
   await page.goto("/tools/ai-chat-analyzer/");
-  await page
-    .getByRole("button", { name: "Or see a sample chat first" })
-    .click();
+  await page.getByRole("button", { name: "See a sample chat" }).click();
   await expect(
     page.getByText(
       "Couldn't load the sample chat. Check your connection and try again.",

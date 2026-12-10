@@ -90,10 +90,7 @@ for (const path of [
     for (const viewport of [page.viewportSize(), { width: 375, height: 635 }]) {
       await page.setViewportSize(viewport);
       await page.goto(path);
-      for (const name of [
-        "Analyze your chat now",
-        "Or see a sample chat first",
-      ]) {
+      for (const name of ["Analyze your chat now", "See a sample chat"]) {
         const box = await page
           .locator("#dropzone-slot")
           .getByText(name, { exact: true })

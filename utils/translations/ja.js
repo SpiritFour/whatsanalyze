@@ -1503,7 +1503,7 @@ export default {
       court: "証拠用PDFを作成",
       wrapped: "Wrappedを作成",
     },
-    sample: "まずはサンプルのチャットを見る",
+    sample: "サンプルを見る",
     progress: "{step} / {total}",
     back: "戻る",
     close: "閉じる",

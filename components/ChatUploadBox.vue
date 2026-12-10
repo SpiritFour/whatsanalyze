@@ -81,18 +81,7 @@
         </button>
       </div>
 
-      <!-- Straight to the file picker, for those who have the file already.
-           A label, so the tap itself opens the picker (iOS Safari). -->
-      <label
-        :for="fileInputId"
-        class="chat-upload__direct"
-        data-testid="upload-direct"
-        @click="notePicker('direct')"
-      >
-        <v-icon size="16">mdi-file-upload-outline</v-icon>
-        {{ t("uploadFlow.direct") }}
-      </label>
-
+      <!-- The sample, second: what the report looks like before any export -->
       <button
         v-if="offerSample"
         type="button"
@@ -103,6 +92,18 @@
         <v-icon size="18">mdi-play-circle-outline</v-icon>
         {{ t("uploadFlow.sample") }}
       </button>
+
+      <!-- Straight to the file picker, for those who have the file already.
+           A label, so the tap itself opens the picker (iOS Safari). -->
+      <label
+        :for="fileInputId"
+        class="chat-upload__direct"
+        data-testid="upload-direct"
+        @click="notePicker('direct')"
+      >
+        <v-icon size="18">mdi-tray-arrow-up</v-icon>
+        {{ t("uploadFlow.direct") }}
+      </label>
     </div>
 
     <!-- What went wrong, with the way to the export steps -->
@@ -436,22 +437,16 @@ defineExpose({ chooseFile: () => openFlow(1) });
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 1.1rem;
-  padding: 7px 14px;
-  border: 1px solid rgba(29, 29, 31, 0.12);
-  border-radius: 999px;
-  font-size: 0.82rem;
+  margin-top: 0.9rem;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
   color: #5f6b68;
   cursor: pointer;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
 
   &:hover,
   &:focus-visible {
     color: #157a67;
-    border-color: rgba(33, 166, 141, 0.35);
     background: rgba(33, 166, 141, 0.06);
   }
 }
@@ -459,20 +454,29 @@ defineExpose({ chooseFile: () => openFlow(1) });
 .chat-upload__sample {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  gap: 0.4rem;
   margin-top: 1rem;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  min-width: min(100%, 15rem);
+  padding: 0.7em 1.6em;
+  border: 1.5px solid #21a68d;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.95rem;
   font-weight: 600;
   color: #157a67;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
+  transition: background 0.15s ease;
+
+  // Phones: room for the longer translations on one line
+  @media (max-width: 599px) {
+    font-size: 0.9rem;
+    padding: 0.7em 1.1em;
+  }
 
   &:hover,
   &:focus-visible {
-    background: rgba(33, 166, 141, 0.1);
+    background: rgba(33, 166, 141, 0.08);
   }
 }
 

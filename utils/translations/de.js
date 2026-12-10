@@ -1523,7 +1523,7 @@ export default {
       court: "Beweis-PDF erstellen",
       wrapped: "Wrapped erstellen",
     },
-    sample: "Oder erst einen Beispielchat ansehen",
+    sample: "Beispielchat ansehen",
     progress: "{step} von {total}",
     back: "Zurück",
     close: "Schließen",

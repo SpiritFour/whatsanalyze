@@ -1402,7 +1402,7 @@ export default {
       court: "建立證據 PDF",
       wrapped: "建立我的 Wrapped",
     },
-    sample: "或先看看範例聊天",
+    sample: "看看範例聊天",
     progress: "第 {step} 步，共 {total} 步",
     back: "返回",
     close: "關閉",

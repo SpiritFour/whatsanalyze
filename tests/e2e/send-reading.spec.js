@@ -434,9 +434,7 @@ test.describe("one-sided readings stay with the reader", () => {
   test("the sample chat isn't anyone's to send", async ({ page }) => {
     await page.clock.install();
     await page.goto("/tools/ai-chat-analyzer/");
-    await page
-      .getByRole("button", { name: "Or see a sample chat first" })
-      .click();
+    await page.getByRole("button", { name: "See a sample chat" }).click();
     await expect(page.locator("#ai-choose")).toBeVisible();
     await page
       .getByRole("button", { name: "How could we communicate better?" })

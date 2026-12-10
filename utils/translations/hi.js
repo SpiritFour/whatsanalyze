@@ -1496,7 +1496,7 @@ export default {
       court: "सबूत PDF बनाएँ",
       wrapped: "मेरा Wrapped बनाएँ",
     },
-    sample: "या पहले एक सैंपल चैट देखें",
+    sample: "सैंपल चैट देखें",
     progress: "{total} में से {step}",
     back: "वापस",
     close: "बंद करें",

@@ -1135,7 +1135,7 @@ export default {
       court: "Crea il PDF di prova",
       wrapped: "Crea il mio Wrapped",
     },
-    sample: "Oppure guarda prima una chat di esempio",
+    sample: "Guarda una chat di esempio",
     progress: "{step} di {total}",
     back: "Indietro",
     close: "Chiudi",

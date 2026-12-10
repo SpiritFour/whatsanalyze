@@ -1479,7 +1479,7 @@ export default {
       court: "증거용 PDF 만들기",
       wrapped: "Wrapped 만들기",
     },
-    sample: "또는 먼저 샘플 채팅 보기",
+    sample: "샘플 채팅 보기",
     progress: "{step} / {total}",
     back: "뒤로",
     close: "닫기",

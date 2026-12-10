@@ -130,9 +130,7 @@ test("the sample chat has no box: its readings were made without one", async ({
   page,
 }) => {
   await page.goto("/tools/ai-chat-analyzer/");
-  await page
-    .getByRole("button", { name: "Or see a sample chat first" })
-    .click();
+  await page.getByRole("button", { name: "See a sample chat" }).click();
   await expect(page.locator("#ai-choose")).toBeVisible();
   await expect(page.getByLabel("What should the AI know?")).toHaveCount(0);
 });

@@ -1509,7 +1509,7 @@ export default {
       court: "Crear mi PDF de prueba",
       wrapped: "Crear mi Wrapped",
     },
-    sample: "O mira primero un chat de ejemplo",
+    sample: "Ver un chat de ejemplo",
     progress: "{step} de {total}",
     back: "Atrás",
     close: "Cerrar",

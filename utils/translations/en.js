@@ -1502,7 +1502,7 @@ export default {
       court: "Create my evidence PDF",
       wrapped: "Create my Wrapped",
     },
-    sample: "Or see a sample chat first",
+    sample: "See a sample chat",
     progress: "{step} of {total}",
     back: "Back",
     close: "Close",

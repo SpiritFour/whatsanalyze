@@ -1444,7 +1444,7 @@ export default {
       court: "יצירת PDF לראיה",
       wrapped: "יצירת ה־Wrapped שלי",
     },
-    sample: "או צפו קודם בצ'אט לדוגמה",
+    sample: "צפו בצ'אט לדוגמה",
     progress: "{step} מתוך {total}",
     back: "חזרה",
     close: "סגירה",

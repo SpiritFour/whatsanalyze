@@ -39,7 +39,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot .file-handler");
     const sample = card.getByRole("button", {
-      name: "Or see a sample chat first",
+      name: "See a sample chat",
     });
     await expect(
       card.getByRole("button", { name: "Analyze your chat now" }),
@@ -83,7 +83,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
     const trySample = card.getByRole("button", {
-      name: "Or see a sample chat first",
+      name: "See a sample chat",
     });
     await trySample.click();
     await expectAnalysis(page);
@@ -385,9 +385,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
     const selectFile = card.getByTestId("upload-direct");
-    await card
-      .getByRole("button", { name: "Or see a sample chat first" })
-      .click();
+    await card.getByRole("button", { name: "See a sample chat" }).click();
     await expectAnalysis(page);
     await expect(selectFile).toBeVisible();
 
