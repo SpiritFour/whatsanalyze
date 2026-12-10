@@ -1427,6 +1427,13 @@ export default {
     direct: "העלאת קובץ ישירות",
     showSample: "הראו לי קודם דוגמה",
     privateLine: "100% פרטי – הנתונים במכשיר שלך",
+    teaserLead: "בחינם ובשניות:",
+    teaser: {
+      charts: "גרפים",
+      activity: "פעילות",
+      words: "ענן מילים",
+      facts: "עובדות מעניינות",
+    },
     tryNow: "נסו עכשיו",
     sample: "או צפו קודם בצ'אט לדוגמה",
     progress: "{step} מתוך {total}",

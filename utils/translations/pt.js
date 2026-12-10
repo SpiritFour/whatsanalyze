@@ -1122,6 +1122,13 @@ export default {
     direct: "Enviar um arquivo diretamente",
     showSample: "Ver um exemplo primeiro",
     privateLine: "100% privado – dados no seu dispositivo",
+    teaserLead: "Grátis em segundos:",
+    teaser: {
+      charts: "gráficos",
+      activity: "atividade",
+      words: "nuvem de palavras",
+      facts: "curiosidades",
+    },
     tryNow: "Experimente agora",
     sample: "Ou veja primeiro uma conversa de exemplo",
     progress: "{step} de {total}",

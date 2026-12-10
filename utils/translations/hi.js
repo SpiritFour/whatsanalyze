@@ -1479,6 +1479,13 @@ export default {
     direct: "सीधे फ़ाइल अपलोड करें",
     showSample: "पहले एक नमूना दिखाएँ",
     privateLine: "100% निजी – डेटा आपके डिवाइस पर",
+    teaserLead: "सेकंडों में, मुफ़्त:",
+    teaser: {
+      charts: "चार्ट",
+      activity: "गतिविधि",
+      words: "वर्ड क्लाउड",
+      facts: "मज़ेदार तथ्य",
+    },
     tryNow: "अभी आज़माएँ",
     sample: "या पहले एक सैंपल चैट देखें",
     progress: "{total} में से {step}",

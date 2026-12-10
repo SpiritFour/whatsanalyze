@@ -1486,6 +1486,13 @@ export default {
     direct: "ファイルを直接アップロード",
     showSample: "先にサンプルを見る",
     privateLine: "100%プライベート – データはあなたの端末に",
+    teaserLead: "無料で数秒:",
+    teaser: {
+      charts: "グラフ",
+      activity: "アクティビティ",
+      words: "ワードクラウド",
+      facts: "おもしろデータ",
+    },
     tryNow: "今すぐ試す",
     sample: "まずはサンプルのチャットを見る",
     progress: "{step} / {total}",

@@ -1485,6 +1485,13 @@ export default {
     direct: "Upload a file directly",
     showSample: "Show me a sample first",
     privateLine: "100% private – data on your device",
+    teaserLead: "Free in seconds:",
+    teaser: {
+      charts: "charts",
+      activity: "activity",
+      words: "word cloud",
+      facts: "fun facts",
+    },
     tryNow: "Try now",
     sample: "Or see a sample chat first",
     progress: "{step} of {total}",

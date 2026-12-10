@@ -1136,6 +1136,13 @@ export default {
     direct: "Importer un fichier directement",
     showSample: "Voir d’abord un exemple",
     privateLine: "100 % privé – données sur ton appareil",
+    teaserLead: "Gratuit en quelques secondes :",
+    teaser: {
+      charts: "graphiques",
+      activity: "activité",
+      words: "nuage de mots",
+      facts: "anecdotes",
+    },
     tryNow: "Essayer maintenant",
     sample: "Ou voir d’abord une conversation d’exemple",
     progress: "{step} sur {total}",

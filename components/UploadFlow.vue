@@ -63,6 +63,14 @@
 
         <!-- 1 · Which app -->
         <div v-if="step === 1" class="upload-flow__body">
+          <!-- What the file gets them, before the work of exporting it -->
+          <p class="upload-flow__teaser">
+            <strong>{{ t("uploadFlow.teaserLead") }}</strong>
+            <span v-for="item in TEASER" :key="item.key">
+              <v-icon size="14">{{ item.icon }}</v-icon>
+              {{ t(`uploadFlow.teaser.${item.key}`) }}
+            </span>
+          </p>
           <h2 :id="titleId" class="upload-flow__title">
             {{ t("uploadFlow.appTitle") }}
           </h2>
@@ -210,6 +218,14 @@ import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
 type Messenger = ReturnType<typeof getSupportedMessenger>;
 
 const STEPS = 3;
+
+/** The free results, named on step 1. */
+const TEASER = [
+  { key: "charts", icon: "mdi-chart-box-outline" },
+  { key: "activity", icon: "mdi-clock-time-four-outline" },
+  { key: "words", icon: "mdi-message-text-outline" },
+  { key: "facts", icon: "mdi-star-four-points-outline" },
+];
 
 const props = withDefaults(
   defineProps<{
@@ -418,6 +434,27 @@ onBeforeUnmount(() => {
   &:hover,
   &:focus-visible {
     background: rgba(33, 166, 141, 0.1);
+  }
+}
+
+.upload-flow__teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  color: $wa-ink-muted;
+
+  strong {
+    color: #157a67;
+    font-weight: 600;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
   }
 }
 

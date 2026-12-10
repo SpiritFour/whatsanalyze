@@ -1462,6 +1462,13 @@ export default {
     direct: "파일 바로 업로드",
     showSample: "먼저 샘플 보기",
     privateLine: "100% 비공개 – 데이터는 내 기기에",
+    teaserLead: "몇 초 만에 무료로:",
+    teaser: {
+      charts: "차트",
+      activity: "활동",
+      words: "워드 클라우드",
+      facts: "재미있는 사실",
+    },
     tryNow: "지금 해보기",
     sample: "또는 먼저 샘플 채팅 보기",
     progress: "{step} / {total}",

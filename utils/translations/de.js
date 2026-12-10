@@ -1506,6 +1506,13 @@ export default {
     direct: "Datei direkt hochladen",
     showSample: "Erst ein Beispiel ansehen",
     privateLine: "100 % privat – Daten auf deinem Gerät",
+    teaserLead: "Kostenlos in Sekunden:",
+    teaser: {
+      charts: "Diagramme",
+      activity: "Aktivität",
+      words: "Wortwolke",
+      facts: "Fun Facts",
+    },
     tryNow: "Jetzt ausprobieren",
     sample: "Oder erst einen Beispielchat ansehen",
     progress: "{step} von {total}",

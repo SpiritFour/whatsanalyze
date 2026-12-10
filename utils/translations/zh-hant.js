@@ -1385,6 +1385,13 @@ export default {
     direct: "直接上傳檔案",
     showSample: "先看範例",
     privateLine: "100% 私密 – 資料留在你的裝置上",
+    teaserLead: "免費，幾秒完成：",
+    teaser: {
+      charts: "圖表",
+      activity: "活躍時段",
+      words: "文字雲",
+      facts: "趣味數據",
+    },
     tryNow: "立即試用",
     sample: "或先看看範例聊天",
     progress: "第 {step} 步，共 {total} 步",
