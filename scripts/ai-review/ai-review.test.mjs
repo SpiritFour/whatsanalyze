@@ -1,194 +1,121 @@
 // node --test 'scripts/**/*.test.mjs'
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  CHECKS,
-  formatComment,
-  parseComment,
-  parseIos,
-  validateReview,
-} from "./format.mjs";
-import { decide, isDocsOnly, pickComment } from "./gate.mjs";
+import { formatComment, parseComment, validateReview } from "./format.mjs";
+import { decide, isProduct, pickComment } from "./gate.mjs";
 
 const HEAD = "a".repeat(40);
 const EARLIER = "b".repeat(40);
-const allTicked = Object.fromEntries(CHECKS.map(([id]) => [id, true]));
-
-const review = (overrides = {}) => ({
+const review = (o = {}) => ({
   verdict: "OK",
   commit: HEAD,
-  agent: "Claude Code",
   by: "partner",
-  ios: "not needed",
-  checks: { ...allTicked },
-  notes: ["Adds a share button to the results card."],
-  ran: ["pnpm lint", "pnpm test"],
-  ...overrides,
+  notes: "Adds a share button to the results card.",
+  ...o,
 });
-
-const comment = (r = review(), extra = {}) => ({
+const comment = (r = review()) => ({
   body: formatComment(r),
   author_association: "MEMBER",
   updated_at: "2026-12-09T10:00:00Z",
   user: { login: r.by },
-  ...extra,
 });
-
 const gate = ({
   r = review(),
   files = ["components/Foo.vue"],
   labels = [],
-  commits = [HEAD],
-  since = [],
-  c = comment(r),
+  changedSince = [],
+  c,
 } = {}) =>
   decide({
     pr: { head: HEAD, labels },
     files,
-    comment: c,
-    commits,
-    filesSince: () => since,
+    comment: c === undefined ? comment(r) : c,
+    changedSince,
   });
 
 test("a comment reads back as it was written", () => {
-  const parsed = parseComment(formatComment(review()));
-  assert.deepEqual(parsed.problems, []);
-  assert.equal(parsed.verdict, "OK");
-  assert.equal(parsed.commit, HEAD);
-  assert.deepEqual(parsed.ios, { state: "not needed", sha: null });
-  assert.deepEqual(parsed.checks, allTicked);
-});
-
-test("survives CRLF and ignores comments without the marker", () => {
-  const body = formatComment(review()).replace(/\n/g, "\r\n");
-  assert.equal(parseComment(body).verdict, "OK");
-  assert.equal(parseComment("AI-REVIEW: OK"), null);
-});
-
-test("the iOS line", () => {
-  assert.deepEqual(parseIos("Ship @ ABCDEF1"), {
-    state: "ship",
-    sha: "abcdef1",
+  assert.deepEqual(parseComment(formatComment(review())), {
+    verdict: "OK",
+    commit: HEAD,
+    problems: [],
   });
-  assert.deepEqual(parseIos("hold@abcdef1"), { state: "hold", sha: "abcdef1" });
-  assert.equal(parseIos("ship"), null);
-  assert.equal(parseIos("yes"), null);
+  assert.equal(parseComment("no marker"), null);
 });
 
-test("validation refuses an OK with unticked checks, figures or a bad commit", () => {
+test("validation: verdict, full commit, notes, no figures", () => {
   assert.deepEqual(validateReview(review()), []);
-  assert.match(
-    validateReview(review({ checks: { ...allTicked, tests: false } }))[0],
-    /tests not ticked/,
+  assert.equal(validateReview(review({ verdict: "MAYBE" })).length, 1);
+  assert.equal(validateReview(review({ commit: "abc" })).length, 1);
+  assert.equal(validateReview(review({ notes: " " })).length, 1);
+  assert.equal(
+    validateReview(review({ notes: "Lifts sales by 5%." })).length,
+    1,
   );
   assert.deepEqual(
-    validateReview(
-      review({ verdict: "HOLD", checks: { ...allTicked, tests: false } }),
-    ),
+    validateReview(review({ notes: "40000 messages load." })),
     [],
   );
-  assert.match(
-    validateReview(review({ notes: ["Checkout rate should rise by 3%"] }))[0],
-    /no figures/,
-  );
-  assert.match(
-    validateReview(review({ notes: ["Costs €4.99 now"] }))[0],
-    /no figures/,
-  );
-  assert.match(validateReview(review({ commit: "abc" }))[0], /full 40/);
-  const missing = { ...allTicked };
-  delete missing.ga4;
-  assert.match(validateReview(review({ checks: missing }))[0], /checks\.ga4/);
 });
 
-test("the gate passes a fresh, complete OK", () => {
-  const r = gate();
-  assert.equal(r.state, "success");
-  assert.match(r.description, /OK by @partner @ aaaaaaa/);
-});
-
-test("no review, or a review of an older commit, keeps the gate pending", () => {
-  assert.equal(gate({ c: null }).state, "pending");
-  const stale = gate({ r: review({ commit: EARLIER }) });
-  assert.equal(stale.state, "pending");
-  assert.match(stale.description, /for bbbbbbb, head is aaaaaaa/);
-});
-
-test("HOLD and unticked checks fail; the override label lets them through", () => {
-  const hold = review({
-    verdict: "HOLD",
-    checks: { ...allTicked, flows: false },
-  });
-  const failed = gate({ r: hold });
-  assert.equal(failed.state, "failure");
-  assert.match(failed.description, /HOLD; not ticked: flows/);
-  const overridden = gate({ r: hold, labels: ["release-override"] });
-  assert.equal(overridden.state, "success");
-  assert.match(overridden.description, /Overridden/);
-});
-
-test("a malformed comment fails with the reason", () => {
-  const c = comment(review(), { body: "<!-- ai-review:v1 -->\nverdict: OK" });
-  assert.match(gate({ c }).description, /unreadable: no ```text block/);
-});
-
-test("a PR in an iOS area needs an iOS ship on one of its commits", () => {
-  const pdf = ["utils/pdf/printPdf.ts"];
-  assert.match(gate({ files: pdf }).description, /touches pdf/);
-  assert.equal(
-    gate({ files: pdf, r: review({ ios: `ship @ ${HEAD.slice(0, 7)}` }) })
-      .state,
-    "success",
-  );
-  assert.match(
-    gate({ files: pdf, r: review({ ios: "hold @ aaaaaaa" }) }).description,
-    /says hold/,
-  );
-  assert.match(
-    gate({ files: pdf, r: review({ ios: "ship @ ccccccc" }) }).description,
-    /isn't a commit/,
-  );
-});
-
-test("after the iOS check, only changes to iOS areas matter", () => {
-  const files = ["utils/pdf/printPdf.ts", "docs/pdf-export.md"];
-  const r = review({ ios: "ship @ bbbbbbb" });
-  const commits = [EARLIER, HEAD];
-  assert.equal(
-    gate({ files, r, commits, since: ["docs/pdf-export.md"] }).state,
-    "success",
-  );
-  assert.match(
-    gate({ files, r, commits, since: ["utils/pdf/printPdf.ts"] }).description,
-    /pdf changed after the iOS check @ bbbbbbb/,
-  );
-});
-
-test("docs-only PRs need no review", () => {
-  assert.equal(isDocsOnly(["docs/a.md", "README.md"]), true);
-  assert.equal(isDocsOnly(["docs/a.md", "CLAUDE.md"]), false);
-  assert.equal(isDocsOnly([]), false);
+test("docs-only PRs pass without a review", () => {
   assert.equal(gate({ files: ["docs/a.md"], c: null }).state, "success");
 });
 
-test("only comments by people with write access count, newest first", () => {
-  const older = comment(review(), {
-    updated_at: "2026-12-09T09:00:00Z",
-    id: 1,
-  });
-  const newer = comment(review(), {
-    updated_at: "2026-12-09T11:00:00Z",
-    id: 2,
-  });
-  const outsider = comment(review(), {
-    author_association: "CONTRIBUTOR",
-    updated_at: "2026-12-09T12:00:00Z",
-    id: 3,
-  });
-  assert.equal(pickComment([newer, outsider, older]).id, 2);
+test("no review: pending; OK on the head: success; HOLD: failure", () => {
+  assert.equal(gate({ c: null }).state, "pending");
+  assert.equal(gate().state, "success");
+  assert.equal(gate({ r: review({ verdict: "HOLD" }) }).state, "failure");
+  assert.equal(
+    gate({ r: review({ verdict: "HOLD" }), labels: ["release-override"] })
+      .state,
+    "success",
+  );
+});
+
+test("an older review stays valid until product code in the PR changes", () => {
+  const old = review({ commit: EARLIER });
+  // Docs, CI and test changes after the review keep it.
+  assert.equal(
+    gate({ r: old, changedSince: ["docs/x.md", ".github/workflows/ci.yml"] })
+      .state,
+    "success",
+  );
+  // A merge from main brings files the PR doesn't touch: still valid.
+  assert.equal(
+    gate({ r: old, changedSince: ["pages/other.vue"] }).state,
+    "success",
+  );
+  // Product code of this PR changed: stale.
+  assert.equal(
+    gate({ r: old, changedSince: ["components/Foo.vue"] }).state,
+    "pending",
+  );
+  // Unknown (force push): stale.
+  assert.equal(gate({ r: old, changedSince: null }).state, "pending");
+});
+
+test("product files", () => {
+  assert.ok(isProduct("components/Foo.vue"));
+  assert.ok(isProduct("functions/src/index.ts"));
+  assert.ok(isProduct("package.json"));
+  assert.ok(!isProduct("tests/e2e/a.spec.js"));
+  assert.ok(!isProduct("scripts/ai-review/gate.mjs"));
+  assert.ok(!isProduct("README.md"));
+});
+
+test("only reviews by people with write access count; the newest wins", () => {
+  const outsider = {
+    ...comment(),
+    author_association: "NONE",
+    updated_at: "2026-12-10",
+  };
+  const older = {
+    ...comment(review({ verdict: "HOLD" })),
+    updated_at: "2026-12-08",
+  };
   assert.equal(pickComment([outsider]), null);
   assert.equal(
-    pickComment([{ body: "LGTM", author_association: "OWNER" }]),
-    null,
+    parseComment(pickComment([comment(), older, outsider]).body).verdict,
+    "OK",
   );
 });

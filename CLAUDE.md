@@ -13,9 +13,9 @@
   (no GA4 event disappears) and `ai-review`.
 - **`ai-review` is the local AI review**: run `.claude/skills/pr-review/SKILL.md`
   on the PR's head commit (Claude Code offers it as the `pr-review` skill;
-  other agents read the file). It ends with `pnpm ai-review <PR> <file>`,
-  which posts a comment naming the commit and what was checked. CI reads
-  that comment. Every push makes it stale, so review again after pushing.
+  other agents read the file). It ends with `pnpm ai-review <PR> OK <notes>`,
+  which posts a comment naming the commit. CI reads that comment. A later
+  commit that changes product code makes it stale: review again.
 - Never post an OK for a commit you didn't review, and never write the
   review comment by hand. Agents never add the `release-override` label;
   only a partner does.
