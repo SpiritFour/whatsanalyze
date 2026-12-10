@@ -1,4 +1,4 @@
-import { messages } from "../../translations";
+import { eachLocale } from "~/tests/eachLocale";
 import {
   SUGGESTION_PRESETS,
   SUGGESTIONS_PER_PRESET,
@@ -43,20 +43,21 @@ describe("suggestionsFor", () => {
     }
   });
 
-  it.each(LANGUAGES)("is translated in %s, with the topic in it", (lang) => {
-    const ai = messages[lang].toolsAi;
-    for (const preset of SUGGESTION_PRESETS) {
-      for (let n = 1; n <= SUGGESTIONS_PER_PRESET; n++) {
-        const text = ai[`suggest_${preset}_${n}`];
-        expect(typeof text).toBe("string");
-        expect(text.trim()).toMatch(/\?$/);
+  it("asks a question in every language, with the topic in it", () => {
+    eachLocale(({ toolsAi: ai }) => {
+      for (const preset of SUGGESTION_PRESETS) {
+        for (let n = 1; n <= SUGGESTIONS_PER_PRESET; n++) {
+          const text = ai[`suggest_${preset}_${n}`];
+          expect(typeof text).toBe("string");
+          expect(text.trim()).toMatch(/\?$/);
+        }
       }
-    }
-    expect(ai.suggest_topic).toContain("{topic}");
-    expect(ai.coachTitle).toBeTruthy();
-    // None of them asks for a list of someone's messages: that's a dossier.
-    expect(JSON.stringify(ai)).not.toMatch(
-      /suggest_[a-z]+_\d": "(?:List|Liste|Lista)/,
-    );
+      expect(ai.suggest_topic).toContain("{topic}");
+      expect(ai.coachTitle).toBeTruthy();
+      // None of them asks for a list of someone's messages: that's a dossier.
+      expect(JSON.stringify(ai)).not.toMatch(
+        /suggest_[a-z]+_\d": "(?:List|Liste|Lista)/,
+      );
+    }, LANGUAGES);
   });
 });
