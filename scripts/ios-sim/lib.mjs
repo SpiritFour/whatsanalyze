@@ -281,6 +281,8 @@ export async function openSafari(driverBase, udid) {
     /** A real tap as far as the page is concerned: it counts as a gesture. */
     click: (id) => call("POST", `${s}/element/${id}/click`, {}),
     timeouts: (ms) => call("POST", `${s}/timeouts`, { script: ms }),
+    /** W3C actions: with pointerType "touch", fingers on the screen. */
+    actions: (list) => call("POST", `${s}/actions`, { actions: list }),
     close: () => call("DELETE", s).catch(() => {}),
   };
 }

@@ -37,6 +37,7 @@ while the page looks wrong.
 | Check | What it proves | How |
 |---|---|---|
 | `big-chat` | A 40,000-message chat is analysed, and the tab's memory stays under 1500 MB. | scripted |
+| `story-taps` | The Wrapped story under real touches: six quick taps move six slides and nothing zooms; a pinch zooms in and a double tap zooms back out (#635). Swipes, long press and quick pans are in `tests/e2e/wrapped-touch.spec.js`. | scripted |
 | `ai-start` | The on-device AI starts, or says why it can't. In the simulator, WebGPU has no adapter, so the card must say so. | scripted |
 | `pdf-print` | In the PDF tool, the first tap on Print makes the PDF and the button says "Open PDF to print". The second tap opens the share sheet with the PDF. No tab opens early, and no about:blank tab is left (#554). | tapped |
 | `pdf-download` | In the PDF tool, the first tap on the free preview's Download makes the PDF and the button says "Save PDF". The second tap opens the share sheet with the PDF, and its Save to Files puts the PDF in Files (#570). A one-tap download fails: Safari on an iPhone shows the PDF in place of the page and saves nothing. | tapped |
@@ -97,8 +98,8 @@ Limits:
 
 The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
 every PR, and `ios-safari.yml` runs the scripted simulator checks
-(`big-chat`, `ai-start`) on a macOS runner for PRs that touch the PDF, file
-import, sharing or the AI. Run the tapped flows before merging anything that
+(`story-taps`, `big-chat`, `ai-start`) on a macOS runner for PRs that touch
+the PDF, file import, sharing, Wrapped or the AI. Run the tapped flows before merging anything that
 touches printing, downloads, sharing, file import or the on-device AI.
 
 ## The iOS app

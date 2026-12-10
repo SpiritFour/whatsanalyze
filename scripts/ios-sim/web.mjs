@@ -42,7 +42,14 @@ import {
 } from "./lib.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const CHECKS = ["pdf-print", "pdf-download", "share", "big-chat", "ai-start"];
+const CHECKS = [
+  "pdf-print",
+  "pdf-download",
+  "share",
+  "story-taps",
+  "big-chat",
+  "ai-start",
+];
 /** Only when asked for: they download a model. */
 const EXTRA_CHECKS = ["voice"];
 
@@ -490,6 +497,121 @@ const checks = {
   },
 
   /** A big export: the analysis appears and the tab stays within budget. */
+  /**
+   * #635: fast taps through the Wrapped story zoomed Safari in, and a guard
+   * against that cut pans short. Real touches through WebDriver: six quick
+   * taps move six slides without zooming; a pinch zooms in and a double tap
+   * zooms back out. tests/e2e/wrapped-touch.spec.js covers the rest in
+   * Chromium.
+   */
+  async "story-taps"({ safari, base, shot }) {
+    await openPage(safari, base, "/wrapped/");
+    await tap(safari, '[data-testid="wrapped-sample"]');
+    await waitFor(
+      () =>
+        safari.run(
+          `return document.querySelector(".cover-names")?.textContent.trim()`,
+        ),
+      30_000,
+      "the sample story",
+    );
+    const area = await safari.run(`
+      const r = document.querySelector(".story-progress + div").getBoundingClientRect();
+      return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };`);
+    const right = {
+      x: area.x + Math.round(area.w * 0.8),
+      y: area.y + Math.round(area.h / 2),
+    };
+    const middle = { x: area.x + Math.round(area.w / 2), y: right.y };
+    const state = () =>
+      safari.run(`return {
+        filled: [...document.querySelectorAll(".story-progress__fill")]
+          .filter((f) => f.style.transform === "scaleX(1)").length,
+        zoom: window.visualViewport ? visualViewport.scale : 1,
+      }`);
+    const finger = (id, steps) => ({
+      type: "pointer",
+      id,
+      parameters: { pointerType: "touch" },
+      actions: steps,
+    });
+    const tapAt = (p) => [
+      { type: "pointerMove", duration: 0, x: p.x, y: p.y, origin: "viewport" },
+      { type: "pointerDown", button: 0 },
+      { type: "pause", duration: 40 },
+      { type: "pointerUp", button: 0 },
+    ];
+
+    const problems = [];
+    const before = await state();
+    const sixTaps = [];
+    for (let i = 0; i < 6; i++) {
+      sixTaps.push(...tapAt(right), { type: "pause", duration: 80 });
+    }
+    await safari.actions([finger("one", sixTaps)]);
+    await sleep(1000);
+    const afterTaps = await state();
+    await shot("six-taps");
+    if (afterTaps.filled - before.filled !== 6) {
+      problems.push(
+        `six fast taps moved ${afterTaps.filled - before.filled} slides`,
+      );
+    }
+    if (afterTaps.zoom > 1.01)
+      problems.push(`six fast taps zoomed to ${afterTaps.zoom}`);
+
+    // Two fingers apart: Safari zooms in, then a double tap zooms back out.
+    const spread = (dir) => [
+      {
+        type: "pointerMove",
+        duration: 0,
+        x: middle.x + dir * 20,
+        y: middle.y,
+        origin: "viewport",
+      },
+      { type: "pointerDown", button: 0 },
+      {
+        type: "pointerMove",
+        duration: 400,
+        x: middle.x + dir * 120,
+        y: middle.y,
+        origin: "viewport",
+      },
+      { type: "pointerUp", button: 0 },
+    ];
+    await safari.actions([finger("one", spread(-1)), finger("two", spread(1))]);
+    await sleep(800);
+    const pinched = await state();
+    await shot("pinched");
+    let zoomNote = `pinch zoomed to ${pinched.zoom.toFixed(2)}`;
+    if (pinched.zoom > 1.01) {
+      await safari.actions([
+        finger("one", [
+          ...tapAt(middle),
+          { type: "pause", duration: 120 },
+          ...tapAt(middle),
+        ]),
+      ]);
+      await sleep(1000);
+      const back = await state();
+      await shot("double-tap-zoomed");
+      zoomNote += `, a double tap then to ${back.zoom.toFixed(2)}`;
+      if (back.zoom > 1.01)
+        problems.push(`a double tap while zoomed in left it at ${back.zoom}`);
+    } else {
+      zoomNote +=
+        " (WebDriver's pinch did not zoom; zooming back out not checked)";
+    }
+    return {
+      ok: problems.length === 0,
+      notes: [
+        `six taps moved ${afterTaps.filled - before.filled} slides`,
+        zoomNote,
+        ...problems,
+      ],
+    };
+  },
+
   async "big-chat"({ safari, base, shot, device }) {
     const count = Number(opts["big-chat-messages"]);
     const budget = Number(opts["memory-budget-mb"]);
