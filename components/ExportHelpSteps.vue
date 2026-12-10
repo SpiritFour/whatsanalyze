@@ -34,11 +34,25 @@
       </p>
       <ol class="export-help__steps" data-testid="export-help-steps">
         <li v-for="step in stepCount" :key="`${platform}-${step}`">
-          {{
-            $t(
-              `toolDropzone.exportHelp.guides.${guide}.${platform}.${step - 1}`,
-            )
-          }}
+          <!-- The sites a step names open in a new tab -->
+          <template
+            v-for="(part, i) in withLinks(
+              $t(
+                `toolDropzone.exportHelp.guides.${guide}.${platform}.${step - 1}`,
+              ),
+            )"
+            :key="i"
+          >
+            <a
+              v-if="part.href"
+              :href="part.href"
+              target="_blank"
+              rel="noopener"
+              class="export-help__link"
+              >{{ part.text }}</a
+            >
+            <template v-else>{{ part.text }}</template>
+          </template>
         </li>
       </ol>
     </div>
@@ -71,6 +85,7 @@ import {
   defaultPlatform,
   EXPORT_HELP_GUIDES,
   exportHelpGuide,
+  stepWithLinks,
 } from "~/utils/messengers/exportHelp";
 import { SUPPORTED_MESSENGERS } from "~/utils/messengers/supported";
 
@@ -112,6 +127,7 @@ export default {
     }
   },
   methods: {
+    withLinks: stepWithLinks,
     trackCantFind(event) {
       if (!event.target.open || this.cantFindTracked) return;
       this.cantFindTracked = true;
@@ -158,6 +174,14 @@ export default {
 .export-help__platform {
   margin: 0 0 0.75rem;
   font-weight: 700;
+}
+
+.export-help__link {
+  color: #157a67;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 
 .export-help__steps {

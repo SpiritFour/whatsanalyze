@@ -1365,7 +1365,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram מייצא צ'אטים רק ב-Telegram Desktop במחשב. התקינו אותו והתחברו.",
+            "Telegram מייצא צ'אטים רק ב-Telegram Desktop (desktop.telegram.org) במחשב. התקינו אותו והתחברו.",
             "פתחו את הצ'אט ובחרו ⋮ → Export chat history.",
             "תחת Format, בחרו Machine-readable JSON. תחת Media אפשר להוסיף הודעות קוליות או תמונות.",
             "לחצו על Export וחכו לסיום.",

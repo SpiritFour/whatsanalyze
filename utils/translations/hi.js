@@ -1417,7 +1417,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram चैट सिर्फ़ कंप्यूटर पर Telegram Desktop में एक्सपोर्ट करता है। उसे इंस्टॉल करें और लॉग इन करें।",
+            "Telegram चैट सिर्फ़ कंप्यूटर पर Telegram Desktop (desktop.telegram.org) में एक्सपोर्ट करता है। उसे इंस्टॉल करें और लॉग इन करें।",
             "चैट खोलें और ⋮ → Export chat history चुनें।",
             "Format में Machine-readable JSON चुनें। चाहें तो Media में वॉइस मैसेज या फ़ोटो जोड़ें।",
             "Export पर क्लिक करें और पूरा होने का इंतज़ार करें।",

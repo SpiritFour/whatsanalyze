@@ -1060,7 +1060,7 @@ export default {
         },
         telegram: {
           computer: [
-            "O Telegram só exporta conversas no Telegram Desktop, no computador. Instale-o e entre na sua conta.",
+            "O Telegram só exporta conversas no Telegram Desktop (desktop.telegram.org), no computador. Instale-o e entre na sua conta.",
             "Abra a conversa e escolha ⋮ → Exportar histórico da conversa.",
             "No formato, escolha JSON legível por máquina. Inclua fotos ou mensagens de voz se quiser.",
             "Clique em Exportar e espere terminar.",

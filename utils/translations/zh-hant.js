@@ -1324,7 +1324,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram 只能在電腦上的 Telegram Desktop 匯出聊天。請安裝並登入。",
+            "Telegram 只能在電腦上的 Telegram Desktop (desktop.telegram.org) 匯出聊天。請安裝並登入。",
             "開啟聊天，選擇 ⋮ →「匯出聊天紀錄」。",
             "在「格式」選擇「機器可讀的 JSON」。需要的話，在「媒體」勾選語音訊息或照片。",
             "按「匯出」，等待完成。",

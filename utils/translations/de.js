@@ -1444,7 +1444,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram exportiert Chats nur in Telegram Desktop am Computer. Installiere es und melde dich an.",
+            "Telegram exportiert Chats nur in Telegram Desktop (desktop.telegram.org) am Computer. Installiere es und melde dich an.",
             "Öffne den Chat und wähle ⋮ → Chatverlauf exportieren.",
             "Wähle als Format Maschinenlesbares JSON. Unter Medien kannst du Sprachnachrichten oder Fotos dazunehmen.",
             "Klicke auf Exportieren und warte, bis der Export fertig ist.",

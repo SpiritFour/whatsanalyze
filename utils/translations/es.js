@@ -1430,7 +1430,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram solo exporta chats en Telegram Desktop, en el ordenador. Instálalo e inicia sesión.",
+            "Telegram solo exporta chats en Telegram Desktop (desktop.telegram.org), en el ordenador. Instálalo e inicia sesión.",
             "Abre el chat y elige ⋮ → Exportar historial del chat.",
             "En el formato, elige JSON legible por máquina. Añade fotos o notas de voz si las quieres.",
             "Haz clic en Exportar y espera a que termine.",

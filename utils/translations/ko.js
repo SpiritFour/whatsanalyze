@@ -1400,7 +1400,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram은 컴퓨터의 Telegram Desktop에서만 채팅을 내보낼 수 있어요. 설치하고 로그인하세요.",
+            "Telegram은 컴퓨터의 Telegram Desktop (desktop.telegram.org)에서만 채팅을 내보낼 수 있어요. 설치하고 로그인하세요.",
             "채팅을 열고 ⋮ → 채팅 내보내기를 고르세요.",
             "형식에서 기계가 읽을 수 있는 JSON을 고르세요. 원하면 미디어에서 음성 메시지나 사진을 추가하세요.",
             "내보내기를 클릭하고 끝날 때까지 기다리세요.",

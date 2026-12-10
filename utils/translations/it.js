@@ -1056,7 +1056,7 @@ export default {
         },
         telegram: {
           computer: [
-            "Telegram esporta le chat solo in Telegram Desktop, sul computer. Installalo ed esegui l’accesso.",
+            "Telegram esporta le chat solo in Telegram Desktop (desktop.telegram.org), sul computer. Installalo ed esegui l’accesso.",
             "Apri la chat e scegli ⋮ → Esporta cronologia chat.",
             "Come formato scegli JSON leggibile da computer. Aggiungi foto o messaggi vocali se li vuoi.",
             "Fai clic su Esporta e attendi la fine.",
