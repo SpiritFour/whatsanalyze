@@ -37,6 +37,51 @@ export default {
     ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
   },
   exportGuidePage: {
+    compareEyebrow: "Other tools",
+    compareTitle: "WhatsAnalyze compared with other tools",
+    compareText:
+      "After exporting, people also look at these tools. What each one reads, whether your chat stays on your device, what you get and what it costs.",
+    compareBrandonLink: "WhatsAnalyze and What Brandon Thinks in detail",
+    compareSourceLead: "From each tool's own pages, read on {date}:",
+    compare: {
+      reads: {
+        label: "Reads",
+        us: "WhatsApp's own export (.zip or .txt)",
+        exporter:
+          "Mainly your phone's WhatsApp database (Android, with its key) or an iPhone backup made on a computer",
+        chatgpt: "An export you upload",
+        brandon: "An export or a screen recording you upload",
+        chatstats: "An export you upload",
+      },
+      local: {
+        label: "Chat stays on your device",
+        us: "Yes. Only the cloud AI, if you choose it, gets anonymized excerpts, processed by Anthropic or OpenAI",
+        exporter: "Yes: you run it on your own computer",
+        chatgpt:
+          "No: uploaded to OpenAI. On Free, Plus and Pro it may be used to train models unless you turn that off",
+        brandon:
+          "No: uploaded to its servers, deleted within 7 days of your latest report",
+        chatstats:
+          "No: uploaded to its servers. AI summaries by Claude, GPT or Grok",
+      },
+      gets: {
+        label: "What you get",
+        us: "Statistics, AI answers about the chat, the chat as a PDF, a court evidence PDF",
+        exporter: "Your chat history as HTML, JSON or text",
+        chatgpt: "Answers to whatever you ask about the chat",
+        brandon: "A report with an AI's opinion on your chat",
+        chatstats: "Statistics, activity heatmaps and AI summaries",
+      },
+      price: {
+        label: "Price",
+        us: "Statistics and on-device AI free. PDF {pdfPrice} once, Pro {proPrice} a month",
+        exporter: "Free and open source (MIT licence)",
+        chatgpt: "Free plan: 3 file uploads a day",
+        brandon:
+          "No single price: depends on your country and chat, shown before you pay",
+        chatstats: "Free: 3 chat uploads. Paid plans from $5 a month",
+      },
+    },
     heroCta: "Already exported? Open your chat",
     checkedNote: "Steps checked against WhatsApp's Help Center on {date}",
     phoneTitle: "Step by step on iPhone and Android",
@@ -835,7 +880,6 @@ export default {
   name: "Name is required",
   email: "E-mail must be valid",
   rating: "Rating is required",
-  known: "Known from:",
   backupWhatsApp: "Backup your WhatsApp Data",
   exportAsPDF: "Save your chat as PDF",
   convertToPDF: "Convert your exported WhatsApp data to PDF",
@@ -1178,36 +1222,6 @@ export default {
   subscriptionPriceAfter: "{price}/month",
   chooseSubscription: "Subscribe Now",
   then: "then",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "Your WhatsApp year, wrapped up in stunning insights! Discover your top chat buddies, most active times, and fun facts about your conversations.",
-  analyzeSafely:
-    "Analyze your chats safely: All processing happens locally in your browser—your data never leaves your device.",
-  ctaButton: "Get Started",
-  featuresTitle: "What’s in Your WhatsApp Wrapped?",
-  featuresList: {
-    topChatters: "📊 Top Chatters: See who you talked to the most this year.",
-    peakTimes: "⏰ Peak Times: Discover when you're most active.",
-    mostUsedEmojis:
-      "😂 Most Used Emojis: Find out which emojis you just can't stop using.",
-    messageInsights:
-      "💬 Message Insights: View message counts, word counts, and patterns over time.",
-    groupChats:
-      "👥 Group Chats: Dive into group dynamics and uncover who's most vocal.",
-  },
-  ctaSectionTitle: "Discover Your WhatsApp Story",
-  ctaSectionText:
-    "Curious about who you’ve messaged the most this year or what your top emoji is? Uncover fun facts, hidden patterns, and engaging insights about your WhatsApp chats with just a click.",
-  funFactsTitle: "Fun Facts About WhatsApp Chats",
-  funFactsIntro:
-    "Did you know that the average person sends over 42 messages a day on WhatsApp? Or that emojis make up over 20% of all messages?",
-  funFactsList: {
-    longestChat:
-      "🎉 Longest group chat conversation lasted over 36 hours nonstop!",
-    topEmoji:
-      "😂 Most used emoji of {currentYear}? The laughing face with tears of joy!",
-    busiestDay: "📅 The busiest WhatsApp day of the year: New Year's Eve.",
-  },
   toolsHub: {
     supportTitle: "This sounds serious. You don't have to handle it alone.",
     supportText:

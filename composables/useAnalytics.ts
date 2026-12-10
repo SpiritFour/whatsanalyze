@@ -297,6 +297,47 @@ export const analyticsEcommerce = {
     trackEvent("checkout_cancelled", { source });
   },
 
+  /**
+   * After begin_checkout: Stripe's page is ready and the browser is on its
+   * way there, `waitMs` after the tap. Together with checkoutFailed this
+   * splits a checkout that never paid into "never reached Stripe" and "left
+   * on Stripe's page".
+   */
+  checkoutRedirect(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    waitMs: number;
+    device?: string;
+    app?: string;
+  }) {
+    trackEvent("checkout_redirect", {
+      checkout_type: options.checkoutType,
+      source: options.source,
+      wait_ms: Math.round(options.waitMs),
+      checkout_device: options.device,
+      checkout_app: options.app,
+    });
+  },
+
+  /** After begin_checkout: no Stripe page came back, so they were shown an error. */
+  checkoutFailed(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    waitMs: number;
+    error: string;
+    device?: string;
+    app?: string;
+  }) {
+    trackEvent("checkout_error", {
+      checkout_type: options.checkoutType,
+      source: options.source,
+      wait_ms: Math.round(options.waitMs),
+      error_code: options.error.slice(0, 60),
+      checkout_device: options.device,
+      checkout_app: options.app,
+    });
+  },
+
   customerPortalOpened(subscriptionId?: string) {
     trackEvent("customer_portal_opened", {
       subscription_id: subscriptionId || "unknown",
@@ -804,12 +845,50 @@ export const analyticsWrapped = {
     trackEvent("story_shared", { method });
   },
 
-  /** A share image left the story: which card, and through what. */
+  /**
+   * A share image left the story: which card, and through what. `picture`:
+   * it was the illustrated picture rather than the plain card, so link
+   * visits per share (utm_content picture/plain) can be told apart. `link`:
+   * the story's own link went with it (the finale's box, on by default).
+   */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
     method: "native" | "download",
+    picture = false,
+    link = false,
   ) {
-    trackEvent("wrapped_card_shared", { card, method });
+    trackEvent("wrapped_card_shared", { card, method, picture, link });
+  },
+
+  /**
+   * The reader's answer to the AI question before their story, and which
+   * version of it they saw (utils/wrapped/picture.ts).
+   */
+  aiConsent(granted: boolean, version: string) {
+    trackEvent("ai_consent", {
+      granted,
+      surface: "wrapped",
+      consent_version: version,
+    });
+  },
+
+  /**
+   * The story's illustrated picture: drawn or not, how long it took, and
+   * whether it was drawn from the chat's messages or its roles alone.
+   */
+  picture(
+    // kept: shown again from this device, not drawn (no cost)
+    outcome: "ready" | "failed" | "kept",
+    durationMs: number,
+    from: "chat" | "roles",
+    reason?: string,
+  ) {
+    trackEvent("wrapped_picture", {
+      outcome,
+      duration_ms: Math.round(durationMs),
+      from,
+      reason,
+    });
   },
 
   /** A guess before a reveal. Which question and whether it was right. */

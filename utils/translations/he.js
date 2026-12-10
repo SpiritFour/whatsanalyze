@@ -33,6 +33,49 @@ export default {
     ctaNote: "קריאה בדפדפן · .zip או main.jsonl · סטטיסטיקות בחינם",
   },
   exportGuidePage: {
+    compareEyebrow: "כלים אחרים",
+    compareTitle: "WhatsAnalyze בהשוואה לכלים אחרים",
+    compareText:
+      "אחרי הייצוא, אנשים בודקים גם את הכלים האלה. מה כל אחד קורא, האם הצ'אט נשאר במכשיר שלכם, מה מקבלים וכמה זה עולה.",
+    compareBrandonLink: "WhatsAnalyze ו-What Brandon Thinks בפירוט",
+    compareSourceLead: "מהעמודים של כל כלי, נקראו ב-{date}:",
+    compare: {
+      reads: {
+        label: "קורא",
+        us: "הייצוא של WhatsApp עצמו (.zip או .txt)",
+        exporter:
+          "בעיקר את מסד הנתונים של WhatsApp בטלפון (Android, עם המפתח שלו) או גיבוי iPhone שנעשה במחשב",
+        chatgpt: "ייצוא שאתם מעלים",
+        brandon: "ייצוא או הקלטת מסך שאתם מעלים",
+        chatstats: "ייצוא שאתם מעלים",
+      },
+      local: {
+        label: "הצ'אט נשאר במכשיר שלכם",
+        us: "כן. רק ה-AI בענן, אם תבחרו בו, מקבל קטעים אנונימיים, ש-Anthropic או OpenAI מעבדים",
+        exporter: "כן: אתם מריצים אותו במחשב שלכם",
+        chatgpt:
+          "לא: מועלה ל-OpenAI. ב-Free,\u200f Plus ו-Pro הוא עשוי לשמש לאימון מודלים אם לא תכבו את זה",
+        brandon: "לא: מועלה לשרתים שלו ונמחק תוך 7 ימים מהדוח האחרון שלכם",
+        chatstats:
+          "לא: מועלה לשרתים שלו. סיכומי AI של Claude,\u200f GPT או Grok",
+      },
+      gets: {
+        label: "מה מקבלים",
+        us: "סטטיסטיקות, תשובות AI על הצ'אט, הצ'אט כ-PDF, PDF ראיה לבית משפט",
+        exporter: "היסטוריית הצ'אט כ-HTML,\u200f JSON או טקסט",
+        chatgpt: "תשובות לכל מה שתשאלו על הצ'אט",
+        brandon: "דוח עם דעה של AI על הצ'אט שלכם",
+        chatstats: "סטטיסטיקות, מפות חום של פעילות וסיכומי AI",
+      },
+      price: {
+        label: "מחיר",
+        us: "סטטיסטיקות ו-AI במכשיר בחינם. PDF ב-{pdfPrice} חד-פעמי, Pro ב-{proPrice} לחודש",
+        exporter: "חינמי וקוד פתוח (רישיון MIT)",
+        chatgpt: "תוכנית Free: 3 העלאות קבצים ביום",
+        brandon: "אין מחיר אחד: תלוי במדינה ובצ'אט, מוצג לפני התשלום",
+        chatstats: "חינם: 3 העלאות צ'אט. תוכניות בתשלום החל מ-$5 לחודש",
+      },
+    },
     heroCta: "כבר ייצאתם? פתחו את הצ'אט שלכם",
     checkedNote: "השלבים נבדקו מול מרכז העזרה של WhatsApp ב-{date}",
     phoneTitle: "שלב אחר שלב ב-iPhone וב-Android",
@@ -797,7 +840,6 @@ export default {
   name: "חובה להזין שם",
   email: "כתובת הדוא״ל חייבת להיות תקינה",
   rating: "חובה לבחור דירוג",
-  known: "איך הכרתם:",
   backupWhatsApp: "גבו את נתוני ה-WhatsApp שלכם",
   exportAsPDF: "שמרו את הצ'אט שלכם כ-PDF",
   convertToPDF: "המירו את נתוני ה-WhatsApp המיוצאים שלכם ל-PDF",
@@ -1131,35 +1173,6 @@ export default {
   subscriptionPriceAfter: "{price} לחודש",
   chooseSubscription: "הירשמו עכשיו",
   then: "לאחר מכן",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "השנה שלכם ב-WhatsApp, עטופה בתובנות מרהיבות! גלו את חברי הצ'אט המובילים שלכם, את השעות הפעילות ביותר והעובדות המעניינות על השיחות שלכם.",
-  analyzeSafely:
-    "ניתוח הצ'אטים שלכם בבטחה: כל העיבוד מתבצע מקומית בדפדפן שלכם — המידע שלכם לעולם לא יוצא מהמכשיר.",
-  ctaButton: "מתחילים",
-  featuresTitle: "מה יש ב-WhatsApp Wrapped שלכם?",
-  featuresList: {
-    topChatters: "📊 המשוחחים המובילים: ראו עם מי דיברתם הכי הרבה השנה.",
-    peakTimes: "⏰ שעות שיא: גלו מתי אתם הכי פעילים.",
-    mostUsedEmojis:
-      "😂 האימוג׳ים הכי משומשים: גלו אילו אימוג׳ים אי אפשר להפסיק להשתמש בהם.",
-    messageInsights:
-      "💬 תובנות הודעות: צפו במספר ההודעות, במספר המילים ובדפוסים לאורך זמן.",
-    groupChats:
-      "👥 צ'אטים קבוצתיים: צללו לדינמיקה של הקבוצה וגלו מי הכי פעיל בה.",
-  },
-  ctaSectionTitle: "גלו את הסיפור שלכם ב-WhatsApp",
-  ctaSectionText:
-    "סקרנים לדעת עם מי כתבתם הכי הרבה השנה או מה האימוג׳י המוביל שלכם? גלו עובדות מעניינות, דפוסים נסתרים ותובנות מרתקות על הצ'אטים שלכם ב-WhatsApp בלחיצה אחת.",
-  funFactsTitle: "עובדות מעניינות על צ'אטים ב-WhatsApp",
-  funFactsIntro:
-    "ידעתם שאדם ממוצע שולח מעל 42 הודעות ביום ב-WhatsApp? או שאימוג׳ים מהווים יותר מ-20% מכלל ההודעות?",
-  funFactsList: {
-    longestChat: "🎉 שיחת הקבוצה הארוכה ביותר נמשכה מעל 36 שעות ברצף!",
-    topEmoji:
-      "😂 האימוג׳י הכי משומש ב-{currentYear}? הפנים הצוחקות עם דמעות השמחה!",
-    busiestDay: "📅 יום העבודה הכי עמוס ב-WhatsApp בשנה: ליל סילבסטר.",
-  },
   toolsHub: {
     supportTitle: "זה נשמע רציני. אתם לא חייבים להתמודד עם זה לבד.",
     supportText:

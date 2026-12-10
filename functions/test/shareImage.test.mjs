@@ -8,6 +8,9 @@ import {
   captionLine,
   imageCardSchema,
   imageStyle,
+  buildWrappedCardPrompt,
+  wrappedCard,
+  wrappedChatSchema,
 } from "../src/ai/shareImagePrompt.ts";
 
 const card = {
@@ -88,6 +91,8 @@ test("the caption prompt is in the reader's language and has no placeholders", (
   );
   assert.match(system, /Write in German/);
   assert.match(system, /set funny to false/);
+  // A local place says what it is, for whoever sees the picture elsewhere
+  assert.match(system, /someone from elsewhere knows what it is/);
   assert.doesNotMatch(prompt, /Person [A-Z]/);
   assert.match(prompt, /the planner plans, the joker jokes/);
 });
@@ -102,4 +107,52 @@ test("a serious chat gets no line, and never one with a placeholder", () => {
     "Plans: 12. Trips: 0.",
   );
   assert.equal(captionLine({ funny: true, line: "x".repeat(200) }).length, 110);
+});
+
+const wrappedChat = wrappedChatSchema.parse({
+  transcript:
+    "2026-03-04 18:12 Person A: Lisbon in May?\n2026-03-04 18:20 Person B: only if Gerald the pigeon comes",
+  people: ["Person A", "Person B"],
+  year: 2026,
+});
+
+test("a Wrapped picture is described from the chat, in placeholders only", () => {
+  const { system, prompt } = buildWrappedCardPrompt(wrappedChat);
+  assert.match(system, /Refer to people only by these placeholders/);
+  assert.match(system, /Never use, guess or invent a real name/);
+  assert.match(system, /Write in English/);
+  assert.match(prompt, /People: Person A, Person B/);
+  assert.match(prompt, /Gerald the pigeon/);
+});
+
+test("the model's description becomes a valid card, cut to the limits, for this chat's people", () => {
+  const card = wrappedCard(
+    {
+      vibe: "Lisbon plans and one very famous pigeon, all year long, every day",
+      summary: "They plan a trip.",
+      people: [
+        { alias: "Person B", role: "pigeon whisperer" },
+        { alias: "Person Z", role: "made up by the model" },
+      ],
+      topics: ["Lisbon", "Gerald", "ramen", "rent", "a bike", "too many"],
+      highlight: "Person A books flights while Person B feeds Gerald.",
+    },
+    wrappedChat,
+  );
+  assert.deepEqual(
+    card.people.map((p) => [p.alias, p.role]),
+    [
+      ["Person A", "loyal friend"],
+      ["Person B", "pigeon whisperer"],
+    ],
+  );
+  assert.ok(card.vibe.length <= 60);
+  assert.equal(card.topics.length, 5);
+  assert.doesNotThrow(() => imageCardSchema.parse(card));
+});
+
+test("a chat sample with a real name in the people list is turned away", () => {
+  assert.throws(() =>
+    wrappedChatSchema.parse({ ...wrappedChat, people: ["Emma", "Person B"] }),
+  );
 });

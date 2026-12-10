@@ -453,6 +453,16 @@
     "story": {
       "hint": "Tocca per continuare · tieni premuto per la pausa",
       "sampleBadge": "Chat di esempio",
+      "picture": {
+        "askTitle": "Un'immagine della vostra chat per il finale?",
+        "askText": "Un'IA legge la tua chat e la disegna come un'illustrazione da condividere alla fine. Riceve solo estratti anonimizzati: i nomi diventano “Persona A”, numeri di telefono e link vengono rimossi. Vanno a OpenAI e non vengono conservati. Gratis.",
+        "yes": "Sì, disegnala",
+        "no": "No, grazie",
+        "drawing": "Sto disegnando la tua immagine…",
+        "wait": "In attesa della tua immagine…",
+        "withoutPicture": "Condividi senza l'immagine",
+        "failed": "Questa volta non è stato possibile disegnare la tua immagine. La card classica è pronta da condividere."
+      },
       "cover": {
         "group": "{count} persone, una chat",
         "kicker": "L'anno in messaggi"
@@ -642,6 +652,10 @@
         "shareImage": "Condividi il mio Wrapped",
         "saveImage": "Salva immagine",
         "hideNames": "Nascondi i nomi nell'immagine",
+        "withLink": "Aggiungi il link alla nostra storia",
+        "withLinkNote": "Chi vede il post può aprire la storia, nomi e messaggi compresi.",
+        "linkCopiedHint": "Su iPhone il link viene copiato quando condividi: incollalo sotto l'immagine.",
+        "linkCopiedPaste": "Link copiato: incollalo sotto l'immagine.",
         "makeYours": "Crea il tuo Wrapped",
         "sampleNote": "Era una chat di esempio. La tua è a un'esportazione di distanza.",
         "shareText": "Il nostro WhatsApp Wrapped {year} 👀 Fai il tuo:",

@@ -453,6 +453,16 @@
     "story": {
       "hint": "Toca para continuar · mantém premido para pausar",
       "sampleBadge": "Conversa de exemplo",
+      "picture": {
+        "askTitle": "Uma imagem da vossa conversa para o fim?",
+        "askText": "Uma IA lê a tua conversa e desenha-a como uma ilustração que podes partilhar no fim. Só recebe excertos anonimizados: os nomes passam a “Pessoa A” e os números de telefone e links são removidos. Vão para a OpenAI e não são guardados. Grátis.",
+        "yes": "Sim, desenha",
+        "no": "Não, obrigado",
+        "drawing": "A desenhar a tua imagem…",
+        "wait": "À espera da tua imagem…",
+        "withoutPicture": "Partilhar sem a imagem",
+        "failed": "Desta vez não foi possível desenhar a tua imagem. O cartão clássico está pronto para partilhar."
+      },
       "cover": {
         "group": "{count} pessoas, uma conversa",
         "kicker": "O ano em mensagens"
@@ -642,6 +652,10 @@
         "shareImage": "Partilhar o meu Wrapped",
         "saveImage": "Guardar imagem",
         "hideNames": "Ocultar nomes na imagem",
+        "withLink": "Juntar a ligação para a nossa história",
+        "withLinkNote": "Quem vir a publicação pode abrir a história, com nomes e mensagens.",
+        "linkCopiedHint": "No iPhone, a ligação é copiada ao partilhar: cola-a por baixo da imagem.",
+        "linkCopiedPaste": "Ligação copiada: cola-a por baixo da imagem.",
         "makeYours": "Criar o meu Wrapped",
         "sampleNote": "Era uma conversa de exemplo. A tua está a uma exportação de distância.",
         "shareText": "O nosso WhatsApp Wrapped {year} 👀 Faz o teu:",

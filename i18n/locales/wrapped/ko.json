@@ -453,6 +453,16 @@
     "story": {
       "hint": "탭해서 계속 · 길게 눌러 일시정지",
       "sampleBadge": "샘플 채팅",
+      "picture": {
+        "askTitle": "마지막에 채팅 그림을 받아볼까요?",
+        "askText": "AI가 채팅을 읽고 마지막에 공유할 수 있는 일러스트로 그려 줘요. AI는 익명화된 일부 내용만 받아요. 이름은 “Person A”로 바뀌고 전화번호와 링크는 지워져요. 이 내용은 OpenAI로 전송되며 저장되지 않아요. 무료예요.",
+        "yes": "네, 그려 주세요",
+        "no": "괜찮아요",
+        "drawing": "그림을 그리고 있어요…",
+        "wait": "그림을 기다리는 중…",
+        "withoutPicture": "그림 없이 공유하기",
+        "failed": "이번에는 그림을 그리지 못했어요. 기본 카드는 바로 공유할 수 있어요."
+      },
       "cover": {
         "group": "{count}명, 하나의 채팅",
         "kicker": "메시지로 보는 나의 한 해"
@@ -642,6 +652,10 @@
         "shareImage": "내 Wrapped 공유하기",
         "saveImage": "이미지 저장",
         "hideNames": "이미지에서 이름 숨기기",
+        "withLink": "우리 스토리 링크 함께 보내기",
+        "withLinkNote": "게시물을 보는 사람은 누구나 이름과 메시지를 포함한 스토리를 열 수 있어요.",
+        "linkCopiedHint": "iPhone에서는 공유할 때 링크가 복사돼요. 이미지 아래에 붙여 넣으세요.",
+        "linkCopiedPaste": "링크를 복사했어요. 이미지 아래에 붙여 넣으세요.",
         "makeYours": "나만의 Wrapped 만들기",
         "sampleNote": "샘플 채팅이었어요. 여러분의 채팅은 내보내기 한 번이면 준비돼요.",
         "shareText": "우리의 WhatsApp Wrapped {year} 👀 당신의 것도 만들어 보세요:",

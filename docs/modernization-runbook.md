@@ -287,44 +287,53 @@ nix develop --command pnpm install --frozen-lockfile
 nix develop --command pnpm format:check
 nix develop --command pnpm lint
 nix develop --command pnpm test
-NUXT_TELEMETRY_DISABLED=1 nix develop --command pnpm build
+nix develop --command pnpm test:scripts
+nix develop --command npm --prefix functions ci
+nix develop --command npm --prefix functions run build
+nix develop --command npm --prefix functions test
+NUXT_TELEMETRY_DISABLED=1 nix develop --command pnpm build:e2e
 nix develop --command pnpm test:generated
 git diff --check
 ```
 
-`test:generated` verifies representative localized pages, Nuxt's root manifest,
-the Vite-built worker, and required PWA assets in `dist`.
+Put parser and data variations in the Jest or Functions suite that owns the
+code. The importer suite opens each fixture once per upload shape and selected
+chat. Add another case when it represents a different format, upload path or
+chat-selection behavior. Use `pnpm test:coverage` to inspect coverage for the
+core analytics, sharing and evidence utilities.
 
-Playwright runs on every pull request (`.github/workflows/e2e.yml`):
+`test:generated` verifies localized pages, SEO metadata, links and required PWA
+assets in `dist`. Put assertions about emitted markup here. Use Playwright for
+interactions, layout, browser APIs and other runtime behavior. The release-script
+tests generate their own Git revisions and can run in a shallow checkout.
+
+Run static generation through `pnpm generate` or `pnpm build:e2e`. These
+commands give V8 enough stack space for Vite's WebLLM worker transform.
+
+On PRs, merge queue runs and manual invocations, [CI](../.github/workflows/ci.yml)
+shares the verified `dist` with three Chromium shards and one iPhone WebKit job.
+Each checks that its browser can start before installing system packages, then
+publishes JSON timings, retry results and available traces.
+On pushes to `main`, CI runs lint, unit, Functions and build checks.
 
 ```bash
-nix develop --command pnpm exec playwright install chromium
+nix develop --command pnpm exec playwright install --only-shell chromium webkit
 nix develop --command pnpm test:e2e
 ```
 
-The suite drives the **built** site, served from `dist` on port 4173, not
-`nuxt dev`. The app is a static SPA, and `nuxt dev` compiles each route on
-first request: that cost a full run about 17 minutes and forced 15–120 second
-timeouts on assertions that answer in one or two seconds against a build.
-Building once takes under a minute, brings the whole run to roughly three, and
-tests the artifact that is actually deployed.
-
-Three files, by concern:
-
-- `payments.spec.js` — one-time checkout, the paywall, and which chat a
-  payment unlocks; plus the price and mode the client asks Stripe to charge
-- `subscription.spec.js` — verification through Stripe and through PayPal for
-  pre-migration customers, persistence across reloads, and logout
-- `site.spec.js` — landing page, local chat analysis with no chat data in
-  outgoing requests, free PDF generation, localized routing, migrated Markdown,
-  wrapped, and the tool pages
+Playwright serves `dist` on port 4173. Set `E2E_PREBUILT=1` to test a `dist` you
+just built and verified. Select `--project=desktop --project=mobile` with
+`--shard=1/3` through `--shard=3/3` to replay a Chromium shard. Select
+`--project=iphone-webkit` to replay the WebKit job.
 
 Stripe, PayPal and the Firebase callables are stubbed in `fixtures.js`, which
 also fails any test that produced an uncaught runtime error.
 
-Only tests tagged `@mobile` run a second time on a phone viewport. Running the
-whole suite on both doubled the time for the same stubs and the same answers;
-the layout assertions are the ones a viewport actually changes.
+Tests tagged `@mobile` run in mobile Chromium and those tagged `@ios` run in
+iPhone WebKit. Use `@phone-only` for cases that apply only to phone viewports.
+When adding a Playwright project, update the CI matrix to run it. Use the JSON
+reports to identify slow or retried cases and check which regression each covers
+before changing the suite.
 
 Visual snapshots were removed because Linux and macOS font/layout rendering
 differed by a pixel and made CI unreliable. Functional browser assertions are
@@ -338,10 +347,6 @@ sandbox through the Functions emulator (`tests/e2e-sandbox`,
 had a flow to exercise and was removed. Stripe checkout is covered by
 `tests/e2e/payments.spec.js`, which stubs `createCheckoutSession` and asserts
 the redirect to Stripe's hosted page.
-
-The required GitHub CI job intentionally runs formatting, linting, the small
-Jest utility suite, static generation, and generated-output verification. It
-does not install browsers or run Playwright.
 
 ## Local and remote operations (Nix & Tailscale)
 

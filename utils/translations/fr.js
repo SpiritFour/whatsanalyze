@@ -31,8 +31,55 @@ export default {
       "Signal exporte toutes les conversations disponibles. Ouvre le fichier dans ton navigateur et choisis une conversation. Garde le main.jsonl ou le ZIP original privé : le choix ne retire pas les autres conversations.",
     ctaNote:
       "Lecture dans ton navigateur · ZIP ou main.jsonl · Statistiques gratuites",
+    nextTitle: "Puis choisissez ce que vous voulez voir",
   },
   exportGuidePage: {
+    compareEyebrow: "Autres outils",
+    compareTitle: "WhatsAnalyze comparé à d'autres outils",
+    compareText:
+      "Après l'export, beaucoup regardent aussi ces outils. Ce que chacun lit, si votre discussion reste sur votre appareil, ce que vous obtenez et ce que ça coûte.",
+    compareBrandonLink: "WhatsAnalyze et What Brandon Thinks en détail",
+    compareSourceLead: "D'après les pages de chaque outil, lues le {date} :",
+    compare: {
+      reads: {
+        label: "Lit",
+        us: "L'export de WhatsApp lui-même (.zip ou .txt)",
+        exporter:
+          "Surtout la base de données WhatsApp du téléphone (Android, avec sa clé) ou une sauvegarde d'iPhone faite sur ordinateur",
+        chatgpt: "Un export que vous envoyez",
+        brandon: "Un export ou un enregistrement d'écran que vous envoyez",
+        chatstats: "Un export que vous envoyez",
+      },
+      local: {
+        label: "La discussion reste sur votre appareil",
+        us: "Oui. Seule l'IA dans le cloud, si vous la choisissez, reçoit des extraits anonymisés, traités par Anthropic ou OpenAI",
+        exporter: "Oui : vous le lancez sur votre propre ordinateur",
+        chatgpt:
+          "Non : envoyée à OpenAI. Avec Free, Plus et Pro, elle peut servir à entraîner les modèles si vous ne le désactivez pas",
+        brandon:
+          "Non : envoyée sur ses serveurs, supprimée dans les 7 jours après votre dernier rapport",
+        chatstats:
+          "Non : envoyée sur ses serveurs. Résumés IA par Claude, GPT ou Grok",
+      },
+      gets: {
+        label: "Ce que vous obtenez",
+        us: "Statistiques, réponses de l'IA sur la discussion, la discussion en PDF, un PDF de preuve judiciaire",
+        exporter: "Votre historique en HTML, JSON ou texte",
+        chatgpt: "Des réponses à vos questions sur la discussion",
+        brandon: "Un rapport avec l'avis d'une IA sur votre discussion",
+        chatstats: "Statistiques, cartes d'activité et résumés IA",
+      },
+      price: {
+        label: "Prix",
+        us: "Statistiques et IA sur l'appareil gratuites. PDF {pdfPrice} en achat unique, Pro {proPrice} par mois",
+        exporter: "Gratuit et open source (licence MIT)",
+        chatgpt: "Offre Free : 3 fichiers envoyés par jour",
+        brandon:
+          "Pas de prix unique : dépend du pays et de la discussion, affiché avant de payer",
+        chatstats:
+          "Gratuit : 3 discussions envoyées. Offres payantes dès 5 $ par mois",
+      },
+    },
     heroCta: "Déjà exporté ? Ouvrez votre discussion",
     checkedNote: "Étapes vérifiées le {date} sur les Pages d'aide WhatsApp",
     phoneTitle: "Pas à pas sur iPhone et Android",
@@ -466,7 +513,6 @@ export default {
     "L'analyseur WhatsApp le plus populaire ✓ Maintenant avec l'exportation des chats en PDF ✓ Révéler le caractère de vos amis ✓ Statistiques gratuites. Commencez maintenant !",
   metaDescriptionSignal:
     "Passez de WhatsApp à Signal ✓ Transférez vos discussions de groupe ✓ Créez des sauvegardes ✓ Statistiques gratuites et exportation des discussions au format PDF. Commencez maintenant !",
-  known: "Connu pour :",
   backupWhatsApp: "Sauvegarder vos données WhatsApp",
   exportAsPDF: "Enregistrez votre chat au format PDF",
   convertToPDF: "Convertissez vos données WhatsApp exportées en PDF",
@@ -1840,11 +1886,9 @@ export default {
     stepsGuideLink: "Guide détaillé d'exportation WhatsApp",
     quotesTitle: "Témoignages d'utilisateurs",
     quote1Text:
-      "Mon avocat a apprécié la clarté du PDF. Bien plus percutant que des dizaines de captures d'écran décousues.",
-    quote1Author: "Utilisateur vérifié, procédure de garde",
+      "J'ai utilisé le PDF comme preuve dans une affaire de harcèlement. La chronologie claire des messages et des appels a facilité le travail de mon avocat.",
     quote2Text:
-      "En 5 minutes, 2 ans de messages étaient mis en page proprement avec les dates et les heures. Un gain de temps inestimable.",
-    quote2Author: "Utilisatrice vérifiée, recouvrement de créance",
+      "Nous devions prouver que notre mariage est réel : des messages quotidiens pendant des années. L'export en disait plus que n'importe quel certificat.",
     faqTitle: "Foire aux questions",
     faq1Q: "Le document PDF est-il recevable en justice ?",
     faq1A:
@@ -1867,6 +1911,12 @@ export default {
       "100 % confidentiel dans votre navigateur · Sans compte · Aperçu gratuit",
     disclaimer:
       "WhatsAnalyze est un projet indépendant et open source, sans lien avec WhatsApp ou Meta.",
+    quote2Attribution: "Utilisateur de WhatsAnalyze, entretien de visa",
+    quote1Attribution: "Utilisateur de WhatsAnalyze, affaire de harcèlement",
+    caseLinkText: "En savoir plus",
+    case4Text:
+      "Les accords verbaux vivent souvent dans les chats. Transformez-les en un document que vous pouvez remettre.",
+    case4Title: "Litiges professionnels et contractuels",
   },
   brandonAlt: {
     exampleBadge: "Exemple de rapport · Anna et Ben sont fictifs",
@@ -2082,6 +2132,10 @@ export default {
     ctaNote: "100 % dans votre navigateur · Sans inscription · Aperçu gratuit",
     disclaimer:
       "WhatsAnalyze est un projet indépendant sans affiliation avec les autorités d'immigration, WhatsApp ou Meta.",
+    caseLinkText: "Les chats comme preuve en justice",
+    case4Text:
+      "Déjà marié·e ? Montrez les conversations quotidiennes derrière les papiers, aux autorités ou devant un tribunal.",
+    case4Title: "Plus qu'un certificat",
   },
   pageNameCourt: "Chats WhatsApp comme preuve en justice",
   pageNameRelationship: "Prouver votre relation avec vos chats",
@@ -2683,4 +2737,68 @@ export default {
   pageNameMessages: "Compteur de messages et de lignes WhatsApp",
   pageNameWords: "Compteur de mots et de vocabulaire WhatsApp",
   pageNameHeatmap: "Heures de pointe et carte thermique 24h WhatsApp",
+  brandonPromo: {
+    navLabel: "Code promo What Brandon Thinks",
+    seoTitle:
+      "Code promo What Brandon Thinks {year} : ce qui marche vraiment – WhatsAnalyze",
+    seoDescription:
+      "Vous cherchez un code promo What Brandon Thinks ? Nous n'avons trouvé aucun code public valable. Voici ce qui fait vraiment économiser : une analyse IA gratuite du chat, et Pro à {intro} le premier mois au lieu de {price}.",
+    heroTitle:
+      "Vous cherchez un code promo What Brandon Thinks ? Voici une meilleure offre.",
+    heroSubtitle:
+      "Nous n'avons trouvé aucun code public What Brandon Thinks qui fonctionne, et ceux des sites de coupons ne sont pas vérifiés. WhatsAnalyze lit votre chat avec l'IA gratuitement, et Pro ne coûte que {intro} le premier mois.",
+    heroCta: "Ou essayez d'abord l'analyse IA gratuite",
+    heroNote:
+      "Aucun code nécessaire · Sans compte · En mode gratuit, votre chat ne quitte jamais votre appareil",
+    dealLabel: "Aucun code nécessaire",
+    dealTitle: "Premier mois de WhatsAnalyze Pro",
+    dealOff: "−{percent} %",
+    dealTerms:
+      "Ensuite {price}/mois, résiliable à tout moment. Appliqué automatiquement au paiement.",
+    dealButton: "Pro pour {intro}",
+    dealPdf:
+      "Vous voulez seulement le PDF ? Le PDF complet du chat coûte {pdf} au lieu de {pdfList}, une seule fois.",
+    optionsEyebrow: "Vos options",
+    optionsTitle: "Payer moins, ou rien du tout",
+    optionsText:
+      "Pas besoin de code secret. Voici les moyens que nous avons pu vérifier, du moins cher au plus cher.",
+    option1Title: "Analyse IA gratuite sur WhatsAnalyze",
+    option1Text:
+      "L'ambiance de votre chat, qui fait des efforts, vos sujets récurrents. Elle tourne dans votre navigateur : gratuite, sans compte, sans limite de chats.",
+    option2Title: "Pro à {intro} le premier mois",
+    option2Text:
+      "L'analyse IA cloud plus approfondie et des exports PDF illimités, à −{percent} % le premier mois. Rien à copier ni à saisir.",
+    option2Link: "Voir Pro",
+    option1Link: "Essayer gratuitement",
+    option3Title: "L'aperçu gratuit de What Brandon Thinks",
+    option3Text:
+      "Son site montre une partie de votre rapport avant le paiement. Pas besoin de code pour cela.",
+    option4Title: "Le programme de parrainage de What Brandon Thinks",
+    option4Text:
+      "D'après sa FAQ, vous recevez un rapport gratuit pour chaque ami qui débloque le sien.",
+    uploadTitle: "Commencez par l'analyse gratuite",
+    faqTitle: "Questions sur les codes promo",
+    faq1Q: "Existe-t-il un code promo What Brandon Thinks ?",
+    faq1A:
+      "Nous n'avons trouvé aucun code public qui fonctionne. Il n'y en a aucun sur son propre site, et les codes listés sur les sites de coupons ne sont pas vérifiés. Les moyens de payer moins que nous avons pu confirmer sont son aperçu gratuit et son programme de parrainage, ou une alternative gratuite comme WhatsAnalyze.",
+    faq2Q: "Ai-je besoin d'un code pour la réduction WhatsAnalyze ?",
+    faq2A:
+      "Non. Le premier mois de Pro coûte {intro} au lieu de {price}, et le paiement l'applique automatiquement. Rien à copier ni à saisir.",
+    faq3Q: "Que se passe-t-il après le premier mois ?",
+    faq3A:
+      "Pro se renouvelle à {price}/mois. Vous pouvez résilier à tout moment avant le renouvellement.",
+    faq4Q: "WhatsAnalyze est-il gratuit sans Pro ?",
+    faq4A:
+      "Oui. Les statistiques du chat et l'analyse IA sur l'appareil sont gratuites, sans compte et sans limite sur le nombre de chats analysés. Pro ajoute l'IA cloud plus approfondie et des exports PDF illimités.",
+    compareLink: "Comparer WhatsAnalyze et What Brandon Thinks côte à côte",
+    ctaTitle: "Pas besoin de chercher un code : Pro pour {intro}",
+    ctaNote: "Aucun code nécessaire · Résiliable à tout moment",
+  },
+  rating: "La note est obligatoire",
+  email: "L'adresse e-mail doit être valide",
+  name: "Le nom est obligatoire",
+  messageReceived: "Nous avons bien reçu votre message !",
+  cardText:
+    "Vous avez un retour pour nous ? Quelque chose n'a pas fonctionné ? Vous avez des idées d'amélioration ? Dites-le-nous !",
+  writeUs: "Écrivez-nous !",
 };

@@ -84,11 +84,9 @@ for (const path of [
   "/facebook-messenger-chat-analyzer/",
   "/telegram-chat-analyzer/",
 ]) {
-  test(`both upload buttons are on a phone's first screen on ${path} @mobile @ios`, async ({
+  test(`both upload buttons are on a phone's first screen on ${path} @mobile @ios @phone-only`, async ({
     page,
-    isMobile,
   }) => {
-    test.skip(!isMobile, "about phone screens");
     for (const viewport of [page.viewportSize(), { width: 375, height: 635 }]) {
       await page.setViewportSize(viewport);
       await page.goto(path);

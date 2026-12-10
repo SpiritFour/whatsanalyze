@@ -31,6 +31,51 @@ export default {
     ctaNote: "브라우저에서 읽기 · .zip 또는 main.jsonl · 무료 통계",
   },
   exportGuidePage: {
+    compareEyebrow: "다른 도구",
+    compareTitle: "WhatsAnalyze와 다른 도구 비교",
+    compareText:
+      "내보낸 뒤 많은 사람이 이 도구들도 살펴봐요. 각 도구가 무엇을 읽는지, 채팅이 기기에 남는지, 무엇을 받는지, 비용은 얼마인지 정리했어요.",
+    compareBrandonLink: "WhatsAnalyze와 What Brandon Thinks 자세히 비교",
+    compareSourceLead: "각 도구의 공식 페이지 기준, {date}에 확인:",
+    compare: {
+      reads: {
+        label: "읽는 것",
+        us: "WhatsApp 자체 내보내기 파일(.zip 또는 .txt)",
+        exporter:
+          "주로 휴대폰의 WhatsApp 데이터베이스(Android는 키 필요) 또는 컴퓨터로 만든 iPhone 백업",
+        chatgpt: "업로드한 내보내기 파일",
+        brandon: "업로드한 내보내기 파일이나 화면 녹화",
+        chatstats: "업로드한 내보내기 파일",
+      },
+      local: {
+        label: "채팅이 기기에 남음",
+        us: "예. 클라우드 AI를 선택한 경우에만 익명화된 발췌문을 받고, Anthropic 또는 OpenAI가 처리해요",
+        exporter: "예: 내 컴퓨터에서 직접 실행해요",
+        chatgpt:
+          "아니요: OpenAI에 업로드돼요. Free, Plus, Pro에서는 끄지 않으면 모델 학습에 쓰일 수 있어요",
+        brandon:
+          "아니요: 해당 서버에 업로드되고, 마지막 리포트 후 7일 이내에 삭제돼요",
+        chatstats:
+          "아니요: 해당 서버에 업로드돼요. AI 요약은 Claude, GPT, Grok이 만들어요",
+      },
+      gets: {
+        label: "받는 것",
+        us: "통계, 채팅에 대한 AI 답변, 채팅 PDF, 법정 증거용 PDF",
+        exporter: "HTML, JSON, 텍스트로 된 채팅 기록",
+        chatgpt: "채팅에 대해 묻는 모든 질문에 대한 답",
+        brandon: "채팅에 대한 AI의 의견을 담은 리포트",
+        chatstats: "통계, 활동 히트맵, AI 요약",
+      },
+      price: {
+        label: "가격",
+        us: "통계와 기기 내 AI는 무료. PDF {pdfPrice} 1회 결제, Pro 월 {proPrice}",
+        exporter: "무료 오픈 소스(MIT 라이선스)",
+        chatgpt: "Free 요금제: 하루 3개 파일 업로드",
+        brandon:
+          "정해진 가격 없음: 국가와 채팅에 따라 다르고, 결제 전에 표시돼요",
+        chatstats: "무료: 채팅 3개 업로드. 유료 요금제는 월 $5부터",
+      },
+    },
     heroCta: "이미 내보내셨나요? 채팅 열기",
     checkedNote: "단계는 WhatsApp 도움말 센터와 대조해 {date}에 확인했어요",
     phoneTitle: "iPhone과 Android에서 단계별로 따라 하기",
@@ -819,7 +864,6 @@ export default {
   name: "이름을 입력해 주세요",
   email: "올바른 이메일 주소를 입력해 주세요",
   rating: "평점을 선택해 주세요",
-  known: "알게 된 경로:",
   backupWhatsApp: "WhatsApp 데이터를 백업하세요",
   exportAsPDF: "채팅을 PDF로 저장하세요",
   convertToPDF: "내보낸 WhatsApp 데이터를 PDF로 변환하세요",
@@ -1159,36 +1203,6 @@ export default {
   subscriptionPriceAfter: "월 {price}",
   chooseSubscription: "지금 구독하기",
   then: "이후",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "놀라운 인사이트로 정리한 나의 WhatsApp 한 해! 가장 많이 대화한 친구, 가장 활발한 시간대, 대화에 얽힌 재미있는 사실을 알아보세요.",
-  analyzeSafely:
-    "채팅을 안전하게 분석하세요: 모든 처리는 브라우저에서 로컬로 이루어지며, 데이터는 기기 밖으로 나가지 않아요.",
-  ctaButton: "시작하기",
-  featuresTitle: "나의 WhatsApp Wrapped에는 무엇이 들어 있을까요?",
-  featuresList: {
-    topChatters: "📊 대화 순위: 올해 가장 많이 대화한 사람을 확인하세요.",
-    peakTimes: "⏰ 활동 피크 시간: 언제 가장 활발한지 알아보세요.",
-    mostUsedEmojis:
-      "😂 가장 많이 쓴 이모지: 자꾸 쓰게 되는 이모지가 무엇인지 찾아보세요.",
-    messageInsights:
-      "💬 메시지 인사이트: 메시지 수, 단어 수, 시간에 따른 패턴을 살펴보세요.",
-    groupChats:
-      "👥 그룹 채팅: 그룹의 역학을 살펴보고 가장 말이 많은 사람을 찾아보세요.",
-  },
-  ctaSectionTitle: "나의 WhatsApp 이야기를 찾아보세요",
-  ctaSectionText:
-    "올해 가장 많이 메시지를 주고받은 사람이나 가장 많이 쓴 이모지가 궁금하신가요? 클릭 한 번으로 WhatsApp 채팅 속 재미있는 사실, 숨은 패턴, 흥미로운 인사이트를 찾아보세요.",
-  funFactsTitle: "WhatsApp 채팅에 관한 재미있는 사실",
-  funFactsIntro:
-    "평균적인 사람이 WhatsApp에서 하루에 42개가 넘는 메시지를 보낸다는 사실을 아셨나요? 또는 이모지가 전체 메시지의 20% 넘게를 차지한다는 사실은요?",
-  funFactsList: {
-    longestChat:
-      "🎉 가장 긴 그룹 채팅 대화는 36시간 넘게 쉬지 않고 이어졌어요!",
-    topEmoji:
-      "😂 {currentYear}년에 가장 많이 쓴 이모지는? 기쁨의 눈물을 흘리는 얼굴이에요!",
-    busiestDay: "📅 WhatsApp이 한 해 중 가장 바빴던 날: 새해 전날이에요.",
-  },
   toolsHub: {
     supportTitle: "심각한 상황으로 보여요. 혼자 감당하지 않으셔도 돼요.",
     supportText:

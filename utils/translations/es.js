@@ -29,8 +29,55 @@ export default {
     nextText:
       "Signal exporta todos los chats disponibles. Abre el archivo en el navegador y elige uno. Guarda el main.jsonl o el ZIP original en privado: elegir un chat no elimina los demás.",
     ctaNote: "Se lee en tu navegador · ZIP o main.jsonl · Estadísticas gratis",
+    nextTitle: "Después elige lo que quieres ver",
   },
   exportGuidePage: {
+    compareEyebrow: "Otras herramientas",
+    compareTitle: "WhatsAnalyze comparado con otras herramientas",
+    compareText:
+      "Después de exportar, mucha gente mira también estas herramientas. Qué lee cada una, si tu chat se queda en tu dispositivo, qué obtienes y cuánto cuesta.",
+    compareBrandonLink: "WhatsAnalyze y What Brandon Thinks en detalle",
+    compareSourceLead:
+      "De las propias páginas de cada herramienta, leídas el {date}:",
+    compare: {
+      reads: {
+        label: "Lee",
+        us: "La exportación del propio WhatsApp (.zip o .txt)",
+        exporter:
+          "Sobre todo la base de datos de WhatsApp de tu móvil (Android, con su clave) o una copia del iPhone hecha en un ordenador",
+        chatgpt: "Una exportación que subes",
+        brandon: "Una exportación o una grabación de pantalla que subes",
+        chatstats: "Una exportación que subes",
+      },
+      local: {
+        label: "El chat se queda en tu dispositivo",
+        us: "Sí. Solo la IA en la nube, si la eliges, recibe fragmentos anonimizados, que procesa Anthropic u OpenAI",
+        exporter: "Sí: lo ejecutas en tu propio ordenador",
+        chatgpt:
+          "No: se sube a OpenAI. En Free, Plus y Pro puede usarse para entrenar modelos si no lo desactivas",
+        brandon:
+          "No: se sube a sus servidores y se borra en 7 días tras tu último informe",
+        chatstats:
+          "No: se sube a sus servidores. Resúmenes con IA de Claude, GPT o Grok",
+      },
+      gets: {
+        label: "Qué obtienes",
+        us: "Estadísticas, respuestas de IA sobre el chat, el chat en PDF, un PDF de prueba judicial",
+        exporter: "Tu historial de chat en HTML, JSON o texto",
+        chatgpt: "Respuestas a lo que preguntes sobre el chat",
+        brandon: "Un informe con la opinión de una IA sobre tu chat",
+        chatstats: "Estadísticas, mapas de actividad y resúmenes con IA",
+      },
+      price: {
+        label: "Precio",
+        us: "Estadísticas e IA en el dispositivo gratis. PDF {pdfPrice} en un pago, Pro {proPrice} al mes",
+        exporter: "Gratis y de código abierto (licencia MIT)",
+        chatgpt: "Plan Free: 3 archivos subidos al día",
+        brandon:
+          "Sin precio único: depende de tu país y tu chat, se muestra antes de pagar",
+        chatstats: "Gratis: 3 chats subidos. Planes de pago desde 5 $ al mes",
+      },
+    },
     heroCta: "¿Ya lo exportaste? Abre tu chat",
     checkedNote:
       "Pasos comprobados con el Servicio de ayuda de WhatsApp el {date}",
@@ -835,7 +882,6 @@ export default {
     "Analizador de WhatsApp más popular ✓ Ahora con exportación de chats en PDF ✓ Revela el carácter de tus amigos ✓ Estadísticas gratuitas. Empieza ahora!",
   metaDescriptionSignal:
     "Cambia de WhatsApp a Signal ✓ Transfiere tus chats de grupo ✓ Crea copias de seguridad ✓ Estadísticas gratuitas y exportación de chats en PDF. Empieza ahora!",
-  known: "Conocido por:",
   backupWhatsApp: "Haz una copia de seguridad de tus datos de WhatsApp",
   exportAsPDF: "Guardar el chat como PDF",
   convertToPDF: "Convierte tus datos de WhatsApp exportados a PDF",
@@ -2707,4 +2753,14 @@ export default {
   pageNameMessages: "Contador de mensajes y líneas de WhatsApp",
   pageNameWords: "Contador de palabras y vocabulario de WhatsApp",
   pageNameHeatmap: "Horas pico y mapa de calor 24h de WhatsApp",
+  exampleGraphSubtitle2: "...y John escribe en total un poco más que Jane.",
+  exampleGraphSubtitle1:
+    "John y Jane probablemente escriben más por la tarde...",
+  rating: "La valoración es obligatoria",
+  email: "El correo electrónico debe ser válido",
+  name: "El nombre es obligatorio",
+  messageReceived: "¡Hemos recibido tu mensaje!",
+  cardText:
+    "¿Tienes comentarios para nosotros? ¿Algo no funcionó? ¿Tienes sugerencias de mejora? ¡Cuéntanoslo!",
+  writeUs: "¡Escríbenos!",
 };

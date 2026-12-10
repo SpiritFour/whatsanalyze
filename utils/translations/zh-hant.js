@@ -29,6 +29,48 @@ export default {
     ctaNote: "在瀏覽器中讀取 · .zip 或 main.jsonl · 免費統計",
   },
   exportGuidePage: {
+    compareEyebrow: "其他工具",
+    compareTitle: "WhatsAnalyze 與其他工具比較",
+    compareText:
+      "匯出之後，很多人也會看看這些工具。每個工具讀取什麼、聊天是否留在你的裝置上、你會得到什麼，以及費用多少。",
+    compareBrandonLink: "WhatsAnalyze 與 What Brandon Thinks 詳細比較",
+    compareSourceLead: "依各工具自己的網頁，於 {date} 查閱：",
+    compare: {
+      reads: {
+        label: "讀取內容",
+        us: "WhatsApp 本身的匯出檔（.zip 或 .txt）",
+        exporter:
+          "主要是手機的 WhatsApp 資料庫（Android 需要金鑰），或在電腦上建立的 iPhone 備份",
+        chatgpt: "你上傳的匯出檔",
+        brandon: "你上傳的匯出檔或螢幕錄影",
+        chatstats: "你上傳的匯出檔",
+      },
+      local: {
+        label: "聊天留在你的裝置上",
+        us: "是。只有在你選擇雲端 AI 時，它才會收到匿名化的片段，由 Anthropic 或 OpenAI 處理",
+        exporter: "是：在你自己的電腦上執行",
+        chatgpt:
+          "否：上傳到 OpenAI。Free、Plus 和 Pro 方案若不關閉，可能用於訓練模型",
+        brandon: "否：上傳到其伺服器，在你最後一份報告後 7 天內刪除",
+        chatstats: "否：上傳到其伺服器。AI 摘要由 Claude、GPT 或 Grok 產生",
+      },
+      gets: {
+        label: "你會得到",
+        us: "統計、AI 對聊天的回答、聊天記錄 PDF、法庭證據 PDF",
+        exporter: "HTML、JSON 或文字格式的聊天記錄",
+        chatgpt: "針對聊天提出的任何問題的回答",
+        brandon: "一份 AI 對你聊天看法的報告",
+        chatstats: "統計、活動熱圖和 AI 摘要",
+      },
+      price: {
+        label: "價格",
+        us: "統計與裝置上的 AI 免費。PDF 一次性 {pdfPrice}，Pro 每月 {proPrice}",
+        exporter: "免費開源（MIT 授權）",
+        chatgpt: "Free 方案：每天上傳 3 個檔案",
+        brandon: "沒有單一價格：依國家和聊天而定，付款前顯示",
+        chatstats: "免費：上傳 3 個聊天。付費方案每月 $5 起",
+      },
+    },
     heroCta: "已經匯出了？開啟你的聊天",
     checkedNote: "步驟已於 {date} 對照 WhatsApp 說明中心確認",
     phoneTitle: "iPhone 和 Android 逐步說明",
@@ -769,7 +811,6 @@ export default {
   name: "請輸入姓名",
   email: "請輸入有效的電子郵件",
   rating: "請選擇評分",
-  known: "認識來源：",
   backupWhatsApp: "備份你的 WhatsApp 資料",
   exportAsPDF: "將聊天儲存為 PDF",
   convertToPDF: "將你匯出的 WhatsApp 資料轉換為 PDF",
@@ -1095,31 +1136,6 @@ export default {
   subscriptionPriceAfter: "每月 {price}",
   chooseSubscription: "立即訂閱",
   then: "之後",
-  heroTitle: "WhatsApp 年度回顧 {currentYear}",
-  heroSubtitle:
-    "你的 WhatsApp 一年，化為亮眼洞察！找出你最常聊天的好友、最活躍的時段，以及你們對話中的有趣事實。",
-  analyzeSafely:
-    "安心分析你的聊天：所有處理都在你的瀏覽器中本機完成，你的資料絕不會離開你的裝置。",
-  ctaButton: "開始使用",
-  featuresTitle: "你的 WhatsApp 年度回顧包含什麼？",
-  featuresList: {
-    topChatters: "📊 最常聊天的對象：看看今年你最常和誰聊天。",
-    peakTimes: "⏰ 高峰時段：發現你最活躍的時候。",
-    mostUsedEmojis: "😂 最常用的表情符號：找出讓你停不下來的表情符號。",
-    messageInsights: "💬 訊息洞察：查看訊息數、字數，以及隨時間變化的模式。",
-    groupChats: "👥 群組聊天：深入了解群組動態，找出最愛發言的人。",
-  },
-  ctaSectionTitle: "探索你的 WhatsApp 故事",
-  ctaSectionText:
-    "好奇今年你最常傳訊息給誰，或是你最常用的表情符號是什麼嗎？只要點一下，就能發現有趣的事實、隱藏的模式，以及你 WhatsApp 聊天中的精彩洞察。",
-  funFactsTitle: "關於 WhatsApp 聊天的有趣事實",
-  funFactsIntro:
-    "你知道一般人每天在 WhatsApp 上傳超過 42 則訊息嗎？或是表情符號佔了所有訊息的 20% 以上？",
-  funFactsList: {
-    longestChat: "🎉 最長的群組聊天不間斷進行了超過 36 小時！",
-    topEmoji: "😂 {currentYear} 年最常用的表情符號？就是笑到流淚的那張臉！",
-    busiestDay: "📅 WhatsApp 全年最忙碌的一天：跨年夜。",
-  },
   toolsHub: {
     supportTitle: "聽起來很嚴重。你不必獨自面對。",
     supportText:

@@ -205,10 +205,13 @@ const downloadPreview = async (page) => {
 test.describe("the PDF export", () => {
   // Also on a phone: the export lays out in a fixed-width offscreen frame, and
   // a mobile browser deciding to reflow or inflate it would move every word.
-  test("writes selectable text and colour emoji artwork @mobile", async ({
+  test("exports a searchable PDF with emoji and charts without uploading the chat @mobile", async ({
     page,
   }) => {
     test.setTimeout(180_000);
+    const requests = [];
+    page.on("request", (request) => requests.push(request));
+
     // `free` asks for the whole chat rather than the 100-message sample.
     await page.goto("/?free=1");
 
@@ -227,17 +230,14 @@ test.describe("the PDF export", () => {
     // drawn as images. No image XObjects means the artwork silently went
     // missing and the emoji came out monochrome or not at all.
     expect(raw.match(/\/Subtype \/Image/g)?.length ?? 0).toBeGreaterThan(10);
-  });
 
-  test("builds the whole document without sending the chat anywhere", async ({
-    page,
-  }) => {
-    test.setTimeout(180_000);
-    const requests = [];
-    page.on("request", (request) => requests.push(request));
-
-    await page.goto("/?free=1");
-    await exportPdf(page, emojiChat());
+    // Cover with its link to the PDF tool, then analysis charts and transcript.
+    expect(raw).toMatch(/\/URI \([^)]*whatsapp-to-pdf[^)]*utm_campaign=cover/);
+    expect(raw.match(/\/Type \/Page\b/g)?.length ?? 0).toBeGreaterThanOrEqual(
+      5,
+    );
+    // Only the charts are JPEGs in this fixture.
+    expect(raw.match(/\/DCTDecode/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
 
     // The emoji artwork is fetched as one bundle for exactly this reason: a
     // request per emoji would spell out the chat's contents in an access log.
@@ -316,26 +316,6 @@ test("renders uploaded photos and voice notes in the analyzer chat @ios", async 
 });
 
 test.describe("the analyzer's PDF", () => {
-  const pages = (pdf) =>
-    pdf.toString("latin1").match(/\/Type \/Page\b/g)?.length ?? 0;
-
-  test("is the WhatsApp to PDF tool's document, in its default look", async ({
-    page,
-  }) => {
-    test.setTimeout(180_000);
-    await page.goto("/?free=1");
-    const pdf = await exportPdf(page, emojiChat());
-    const raw = pdf.toString("latin1");
-    // The tool's cover, with its link back to the tool.
-    expect(raw).toMatch(/\/URI \([^)]*whatsapp-to-pdf[^)]*utm_campaign=cover/);
-    // Cover, the analysis pages, then the chat (68 messages: two pages or
-    // more).
-    expect(pages(pdf)).toBeGreaterThanOrEqual(5);
-    // The analysis page's charts are in it, as pictures: JPEG images, which
-    // this chat has nowhere else.
-    expect(raw.match(/\/DCTDecode/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
-  });
-
   test("prints like the tool does", async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto("/?free=1");

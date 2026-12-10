@@ -4,16 +4,53 @@
     :eyebrow="t('results.story.finale.eyebrow')"
     :title="t('results.story.finale.title', { year })"
   >
+    <!-- The reader's picture, still being drawn: where the card will be,
+         its rough versions as they come and how far along it is. -->
+    <div
+      v-if="pictureDrawing"
+      class="finale-card finale-card--drawing story-pop"
+      style="--i: 2"
+      data-testid="picture-drawing"
+      role="progressbar"
+      :aria-valuenow="Math.round(pictureProgress * 100)"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      :aria-label="t('results.story.picture.drawing')"
+    >
+      <img
+        v-if="picturePartial"
+        :src="picturePartial"
+        alt=""
+        class="finale-card__partial"
+      />
+      <div class="finale-progress">
+        <div
+          class="finale-progress__fill"
+          :style="{ width: `${Math.round(pictureProgress * 100)}%` }"
+        />
+      </div>
+    </div>
     <!-- The card that gets posted, as it will look. -->
     <img
-      v-if="card.previewUrl.value"
+      v-else-if="card.previewUrl.value"
       :src="card.previewUrl.value"
       :alt="t('results.story.finale.cardAlt')"
       class="finale-card story-pop"
       style="--i: 2"
       data-testid="share-card"
     />
-
+    <p v-if="pictureDrawing" class="finale-drawing story-in" style="--i: 3">
+      🎨 {{ t("results.story.picture.drawing") }}
+    </p>
+    <!-- Asked for, but not drawn: say so, the classic card is shared -->
+    <p
+      v-else-if="pictureFailed"
+      class="finale-drawing story-in"
+      style="--i: 3"
+      data-testid="picture-failed"
+    >
+      {{ t("results.story.picture.failed") }}
+    </p>
     <p v-if="score" class="finale-score story-in" style="--i: 4">
       🎯 {{ score }}
     </p>
@@ -36,20 +73,41 @@
         v-if="card.ready.value && !isSample"
         type="button"
         class="story-btn story-in"
-        :class="{ 'story-btn--ghost': isGuest }"
+        :class="{
+          'story-btn--ghost': isGuest,
+          'finale-waiting': pictureDrawing,
+        }"
+        :style="
+          pictureDrawing
+            ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
+            : undefined
+        "
         style="--i: 5"
-        :disabled="card.busy.value"
+        :disabled="card.busy.value || pictureDrawing"
         data-testid="share-image"
-        @click="card.share"
+        @click="shareCard"
       >
         <!-- Somebody else's story is not "my Wrapped". -->
         {{
-          t(
-            isGuest
-              ? "results.story.card.share"
-              : "results.story.finale.shareImage",
-          )
+          pictureDrawing
+            ? t("results.story.picture.wait")
+            : t(
+                isGuest
+                  ? "results.story.card.share"
+                  : "results.story.finale.shareImage",
+              )
         }}
+      </button>
+      <!-- Not waiting for the picture: the classic card, now. -->
+      <button
+        v-if="pictureDrawing && card.ready.value"
+        type="button"
+        class="story-btn story-btn--ghost story-btn--small story-in"
+        style="--i: 5"
+        data-testid="share-without-picture"
+        @click="shareCard"
+      >
+        {{ t("results.story.picture.withoutPicture") }}
       </button>
 
       <!-- The whole story, guesses included, to the people who are in it:
@@ -104,6 +162,29 @@
           🔒 {{ t("results.story.finale.copyLink") }}
         </button>
       </div>
+    </div>
+
+    <!-- The story's link goes with the image unless unticked. Whoever sees
+         the post can open the whole story, which the note says. -->
+    <div
+      v-if="card.ready.value && isOwn && prepared"
+      class="finale-link story-in"
+      style="--i: 8"
+    >
+      <label class="finale-toggle">
+        <input
+          v-model="withLink"
+          type="checkbox"
+          data-testid="share-with-link"
+        />
+        {{ t("results.story.finale.withLink") }}
+      </label>
+      <p v-if="withLink" class="finale-link__note">
+        {{ t("results.story.finale.withLinkNote") }}
+        <template v-if="onIOS">
+          {{ t("results.story.finale.linkCopiedHint") }}
+        </template>
+      </p>
     </div>
 
     <label
@@ -164,6 +245,12 @@ import type { PreparedShare } from "~/utils/wrapped/sharing/firestore";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
+import { isIOS } from "~/utils/wrapped/shareCard";
+import {
+  wrappedPicturePartial,
+  wrappedPictureProgress,
+  wrappedPictureState,
+} from "~/utils/wrapped/picture";
 
 const statsStore = useStatsStore();
 const userDataStore = useUserDataStore();
@@ -194,6 +281,15 @@ const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
+/** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
+const pictureDrawing = computed(
+  () => isOwn.value && wrappedPictureState.value === "drawing",
+);
+const pictureFailed = computed(
+  () => isOwn.value && wrappedPictureState.value === "failed",
+);
+const pictureProgress = computed(() => wrappedPictureProgress.value);
+const picturePartial = computed(() => wrappedPicturePartial.value);
 
 const score = computed(() => {
   const guesses = Object.values(context?.guesses ?? {});
@@ -236,13 +332,19 @@ const resolveBaseUrl = () => {
  * our server, not in a Referer, not in the page URL analytics records. The
  * UTM tags stay in the query so the visit shows up as its own source.
  */
-const buildShareUrl = (medium: "social" | "whatsapp") => {
+const buildShareUrl = (medium: "social" | "whatsapp" | "card") => {
   if (!prepared.value) return "";
   const base = resolveBaseUrl().replace(/\/$/, "");
   const path = localePath("/wrapped/results");
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const fragment = serializeShareInfo(prepared.value.info);
-  return `${base}${normalizedPath}?utm_source=wrapped_share&utm_medium=${medium}#${fragment}`;
+  // With the share image, tagged like the card's own link was, so visits
+  // per share stay comparable with the picture and without.
+  const content =
+    medium === "card"
+      ? `&utm_content=${card.isPicture.value ? "picture" : "plain"}`
+      : "";
+  return `${base}${normalizedPath}?utm_source=wrapped_share&utm_medium=${medium}${content}#${fragment}`;
 };
 
 const linkText = () =>
@@ -297,6 +399,31 @@ const handleWhatsapp = () => {
   startUpload().catch((error) =>
     console.error("Could not upload the shared story", error),
   );
+};
+
+/**
+ * The story's link with the image, unless unticked (on by default). It
+ * uploads as the share sheet opens, as for the WhatsApp button, so the
+ * link works by the time anyone taps it.
+ */
+const withLink = ref(true);
+const onIOS = ref(false);
+onMounted(() => {
+  onIOS.value = isIOS();
+});
+const shareCard = () => {
+  shareErrorKey.value = null;
+  shareMessageKey.value = null;
+  const link =
+    isOwn.value && withLink.value && prepared.value
+      ? buildShareUrl("card")
+      : "";
+  if (link) {
+    startUpload().catch((error) =>
+      console.error("Could not upload the shared story", error),
+    );
+  }
+  void card.share(link ? { link, text: `${linkText()}\n${link}` } : undefined);
 };
 
 /**
@@ -366,9 +493,81 @@ const handleAnalyzeAnother = async () => {
 </script>
 
 <style scoped>
+.finale-drawing {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.finale-card--drawing {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    rgb(255 255 255 / 0.06) 30%,
+    rgb(255 255 255 / 0.16) 50%,
+    rgb(255 255 255 / 0.06) 70%
+  );
+  background-size: 250% 100%;
+  animation: finale-shimmer 1.6s linear infinite;
+}
+
+.finale-card__partial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px);
+  opacity: 0.85;
+}
+
+.finale-progress {
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.25);
+  overflow: hidden;
+}
+
+.finale-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #d6ff3f;
+  transition: width 0.25s linear;
+}
+
+/* Waiting for the picture: dark, filling up in lime as it is drawn */
+.wrapped-scope .story-btn.finale-waiting {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgb(214 255 63 / 0.45) var(--fill, 0%),
+    rgb(255 255 255 / 0.08) var(--fill, 0%)
+  );
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow: none;
+}
+
+@keyframes finale-shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-card--drawing {
+    animation: none;
+  }
+}
+
 .finale-card {
   width: 6rem;
   aspect-ratio: 9 / 16;
+  object-fit: cover;
   margin: 0.1rem 0 0.3rem;
   border-radius: 0.8rem;
   box-shadow:
@@ -408,6 +607,22 @@ const handleAnalyzeAnother = async () => {
 
 .finale-toggle input {
   accent-color: var(--s-accent);
+}
+
+.finale-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: 20rem;
+  text-align: center;
+}
+
+.finale-link__note {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--s-muted);
 }
 
 .finale-status {

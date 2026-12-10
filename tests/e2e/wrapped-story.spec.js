@@ -76,6 +76,7 @@ test.describe("the Wrapped upload's analytics", () => {
 
 test.describe("the Wrapped story", () => {
   test("waits for a guess, then shows the answer", async ({ page }) => {
+    await page.clock.install();
     await openOwnStory(page);
 
     const options = page.getByTestId("guess-talker");
@@ -83,7 +84,7 @@ test.describe("the Wrapped story", () => {
     await expect(options).toHaveText(["Jane", "John"]);
 
     // Longer than a slide lasts: the story holds until there is a guess.
-    await page.waitForTimeout(7500);
+    await page.clock.runFor(7500);
     await expect(options.first()).toBeVisible();
 
     await options.filter({ hasText: "Jane" }).click();

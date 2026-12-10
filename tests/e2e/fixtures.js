@@ -95,12 +95,16 @@ const CORS_PREFLIGHT = {
   },
 };
 
+/** The checkout function's wake-up call, sent while a price is on screen. */
+const isWarmup = (request) => request.postDataJSON()?.data?.warmup === true;
+
 /**
  * Answer a Firebase callable with a canned payload, preflight included.
  * Returns the calls it received, so a test can assert on what was sent —
- * and on what was never called.
+ * and on what was never called. Calls `ignore` picks out are answered with
+ * an empty result and left out of that list.
  */
-const stubCallable = async (page, name, body) => {
+const stubCallable = async (page, name, body, { ignore } = {}) => {
   const calls = [];
   await page.route(`**/${name}`, async (route) => {
     const request = route.request();
@@ -109,12 +113,13 @@ const stubCallable = async (page, name, body) => {
       return;
     }
 
-    calls.push(request);
+    const ignored = ignore?.(request);
+    if (!ignored) calls.push(request);
     await route.fulfill({
       contentType: "application/json",
       headers: { "access-control-allow-origin": "*" },
       // Callables wrap their result in `data`, and so do these payloads.
-      body: JSON.stringify({ data: body }),
+      body: JSON.stringify({ data: ignored ? {} : body }),
     });
   });
   return calls;
@@ -253,7 +258,12 @@ const STRIPE_CHECKOUT = "https://checkout.stripe.test/c/pay/cs_test_session";
  * can check the price and mode the client asked to be charged.
  */
 const stubStripeCheckout = async (page, url = STRIPE_CHECKOUT) => {
-  const calls = await stubCallable(page, "createCheckoutSession", { url });
+  const calls = await stubCallable(
+    page,
+    "createCheckoutSession",
+    { url },
+    { ignore: isWarmup },
+  );
   await page.route("https://checkout.stripe.test/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "Stripe Checkout Mock" }),
   );
@@ -378,6 +388,7 @@ const passCoachGate = async (coach, me = "Jane Doe") => {
 
 module.exports = {
   EXAMPLE_CHAT,
+  isWarmup,
   passCoachGate,
   expectAnalysis,
   zipExport,

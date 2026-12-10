@@ -1,5 +1,34 @@
 import { httpsCallable } from "firebase/functions";
-import { getAnalyticsIds } from "~/composables/useAnalytics";
+import {
+  analyticsEcommerce,
+  getAnalyticsIds,
+} from "~/composables/useAnalytics";
+import { currentCheckoutDevice } from "~/utils/checkoutDevice";
+
+/**
+ * How long a tap on a checkout button may wait for Stripe's page. The SDK's
+ * own default is 70 s, which on a phone with a weak signal is a spinner
+ * nobody waits out; an error after this lets them try again.
+ */
+export const CHECKOUT_TIMEOUT_MS = 25_000;
+
+const checkoutCallable = () =>
+  httpsCallable(useNuxtApp().$functions as any, "createCheckoutSession", {
+    timeout: CHECKOUT_TIMEOUT_MS,
+  });
+
+let warmed = false;
+
+/**
+ * Wake the checkout function up while the visitor is still reading the
+ * price, so the tap on Buy doesn't wait for a cold start. Once a page load,
+ * creates nothing, and a failure only means the tap waits as before.
+ */
+export const warmCheckout = () => {
+  if (warmed || typeof window === "undefined") return;
+  warmed = true;
+  checkoutCallable()({ warmup: true }).catch(() => {});
+};
 
 export const getSubscriptionParams = () => {
   if (typeof window === "undefined") return { id: null, email: null };
@@ -30,12 +59,7 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   successUrl?: string;
   cancelUrl?: string;
 }): Promise<string | undefined> => {
-  const nuxtApp = useNuxtApp();
-  const functions = nuxtApp.$functions as any;
-  const createCheckoutSession = httpsCallable(
-    functions,
-    "createCheckoutSession",
-  );
+  const createCheckoutSession = checkoutCallable();
 
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
@@ -50,7 +74,9 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
     cancelUrl: options?.cancelUrl,
     // Sent along so the webhook can attribute the sale it reports. This is the
     // last moment the browser and the payment are in the same place.
-    analytics: getAnalyticsIds(),
+    // The device category goes along too, so Stripe's own numbers can be
+    // split by phone and desktop.
+    analytics: { ...getAnalyticsIds(), ...currentCheckoutDevice() },
   });
   const { url } = response.data as { url?: string };
 
@@ -89,4 +115,61 @@ export const fetchOneTimeCheckoutUrl = async (options?: {
     successUrl: options?.successUrl,
     cancelUrl: options?.cancelUrl,
   });
+};
+
+/**
+ * Every checkout button's way to Stripe: counts the checkout, asks for the
+ * Stripe page and goes there in this tab, recording how long that took or
+ * why it failed. Throws when no page came back, for the caller to say so.
+ */
+export const goToCheckout = async ({
+  checkoutType,
+  source,
+  sourcePage,
+  fetchUrl,
+}: {
+  checkoutType: "subscription" | "one_time";
+  source: string;
+  sourcePage?: string;
+  fetchUrl: () => Promise<string | undefined>;
+}): Promise<void> => {
+  analyticsEcommerce.beginCheckout({ checkoutType, source, sourcePage });
+  const device = currentCheckoutDevice();
+  const started = performance.now();
+  try {
+    const url = await fetchUrl();
+    if (!url) throw new Error("no-url");
+    analyticsEcommerce.checkoutRedirect({
+      checkoutType,
+      source,
+      waitMs: performance.now() - started,
+      ...device,
+    });
+    window.location.assign(url);
+  } catch (err: any) {
+    analyticsEcommerce.checkoutFailed({
+      checkoutType,
+      source,
+      waitMs: performance.now() - started,
+      // "functions/deadline-exceeded", "functions/internal", "no-url"
+      error: String(err?.code || err?.message || "unknown"),
+      ...device,
+    });
+    throw err;
+  }
+};
+
+/**
+ * A page left for Stripe and brought back with the back button or gesture
+ * comes out of the browser's back/forward cache as it was left: with its
+ * checkout button still spinning. Phone browsers do this most. Calls
+ * `reset` then, and returns what removes the listener.
+ */
+export const onBackFromCheckout = (reset: () => void): (() => void) => {
+  if (typeof window === "undefined") return () => {};
+  const listener = (event: PageTransitionEvent) => {
+    if (event.persisted) reset();
+  };
+  window.addEventListener("pageshow", listener);
+  return () => window.removeEventListener("pageshow", listener);
 };

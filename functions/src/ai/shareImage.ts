@@ -10,19 +10,28 @@ import { appCredentialSecrets, resolveCaller } from "./credentials";
 import {
   aiApiKey,
   aiModel,
+  aiWrappedPicturePerIp,
   credentialFields,
   languageModel,
+  returnFree,
+  takeFree,
 } from "./analyzeChatAi";
 import { AI_LANGUAGES } from "./insights";
+import { clientIp } from "./preview";
 import { OpenAiImageError, streamImage } from "./openaiImageStream";
 import {
   buildCaptionPrompt,
   buildImagePrompt,
   captionLine,
+  buildWrappedCardPrompt,
   captionSchema,
   imageCardSchema,
   imageStyle,
+  wrappedCard,
+  wrappedCardDraftSchema,
+  wrappedChatSchema,
   type ImageCard,
+  type WrappedChat,
 } from "./shareImagePrompt";
 
 /**
@@ -30,9 +39,16 @@ import {
  * an illustrated scene of the chat's cast, drawn by OpenAI's image model.
  * The browser puts the caption on it and shares it with the reading's link.
  *
- * Pro only. The browser sends a few lines of the reading in placeholders
+ * Pro only for a reading. The browser sends a few lines of it in placeholders
  * (shareImagePrompt.ts), never the chat. The picture comes back to the
  * browser and nothing here keeps it.
+ *
+ * Wrapped draws one for its story too (source "wrapped"), free for everyone
+ * who said yes to it (utils/wrapped/picture.ts): from a sample of the year's
+ * messages, anonymized in the browser, which the text model first turns
+ * into the card (or from the story's roles, when the browser has no
+ * messages). Counted per visitor and against its own daily cap, never a
+ * subscriber's.
  *
  * It runs on OpenAI, through the same key as the text analysis
  * (AI_API_KEY), so it only works while AI_MODEL is an OpenAI model. An image
@@ -56,10 +72,18 @@ const SIZE = "1024x1536" as const;
 
 const requestSchema = z.object({
   ...credentialFields,
-  card: imageCardSchema,
+  /** A reading's picture: a few lines of it (shareImagePrompt.ts). */
+  card: imageCardSchema.nullish(),
+  /** A Wrapped story's: a sample of its chat, anonymized in the browser. */
+  chat: wrappedChatSchema.nullish(),
   language: z.enum(Object.keys(AI_LANGUAGES) as [keyof typeof AI_LANGUAGES]),
   /** Which picture of this reading it is: picks the style (shareImagePrompt.ts). */
   variant: z.number().int().min(0).max(100).nullish(),
+  /**
+   * A Wrapped story's picture: free for everyone who said yes to it, from
+   * Wrapped's own allowance (per visitor and per day), no login.
+   */
+  source: z.enum(["reading", "wrapped"]).nullish(),
 });
 
 /**
@@ -88,6 +112,22 @@ async function writeCaption(
     logger.warn("Share picture caption failed", { error: error?.message });
     return null;
   }
+}
+
+/** A Wrapped chat's card: the text model describes the scene from the sample. */
+async function cardFromChat(chat: WrappedChat): Promise<ImageCard> {
+  const { system, prompt } = buildWrappedCardPrompt(chat);
+  const { output } = await generateText({
+    model: languageModel(aiModel.value(), aiApiKey.value()),
+    system,
+    prompt,
+    output: Output.object({ schema: wrappedCardDraftSchema }),
+    maxOutputTokens: 3_000,
+    providerOptions: {
+      openai: { reasoningEffort: "low", store: false },
+    },
+  });
+  return wrappedCard(output, chat);
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -145,12 +185,14 @@ export const createShareImage = onCall(
   },
   async (request, response) => {
     const parsed = requestSchema.safeParse(request.data);
-    if (!parsed.success) {
+    const wrapped = parsed.success && parsed.data.source === "wrapped";
+    // A reading sends its card; a Wrapped story its chat sample, or a card
+    // from its roles.
+    if (
+      !parsed.success ||
+      !(parsed.data.card || (wrapped && parsed.data.chat))
+    ) {
       throw new HttpsError("invalid-argument", "Malformed image request");
-    }
-    const caller = await resolveCaller(parsed.data);
-    if (caller.kind === "preview") {
-      throw new HttpsError("permission-denied", "not_subscribed");
     }
     if (!aiModel.value().startsWith("openai:")) {
       logger.error("Share images need an OpenAI key in AI_API_KEY", {
@@ -158,17 +200,56 @@ export const createShareImage = onCall(
       });
       throw new HttpsError("unavailable", "image_failed");
     }
-
-    const remaining = await takeImage(caller.allowanceId);
-    if (remaining === null) {
-      throw new HttpsError("resource-exhausted", "image_daily_limit");
+    // A reading's picture is Pro's, from the subscriber's allowance. A
+    // Wrapped story's is free, counted per visitor (their IP, hashed with
+    // the day) and against Wrapped's own daily cap (analyzeChatAi.ts).
+    let caller: string;
+    let remaining: number;
+    let limit: number;
+    let giveBack: () => Promise<void>;
+    if (wrapped) {
+      const ip = clientIp(
+        request.rawRequest.headers["x-forwarded-for"],
+        request.rawRequest.ip,
+      );
+      const free = await takeFree("wrappedPicture", ip);
+      if (free.taken !== "ok") {
+        throw new HttpsError(
+          "resource-exhausted",
+          free.taken === "used" ? "image_daily_limit" : "image_global_limit",
+        );
+      }
+      caller = "wrapped";
+      remaining = free.left;
+      limit = aiWrappedPicturePerIp.value();
+      giveBack = () => returnFree("wrappedPicture", ip);
+    } else {
+      const resolved = await resolveCaller(parsed.data);
+      if (resolved.kind === "preview") {
+        throw new HttpsError("permission-denied", "not_subscribed");
+      }
+      const left = await takeImage(resolved.allowanceId);
+      if (left === null) {
+        throw new HttpsError("resource-exhausted", "image_daily_limit");
+      }
+      caller = resolved.kind;
+      remaining = left;
+      limit = aiImageDailyLimit.value();
+      giveBack = () => returnImage(resolved.allowanceId);
     }
 
-    const { card, language } = parsed.data;
+    const { language } = parsed.data;
     const style = imageStyle(parsed.data.variant ?? 0);
     const startedAt = Date.now();
     try {
+      const card =
+        wrapped && parsed.data.chat
+          ? await cardFromChat(parsed.data.chat)
+          : parsed.data.card!;
       const captioned = writeCaption(card, language);
+      const drawingAt = Date.now();
+      let partials = 0;
+      let firstPartialMs: number | null = null;
       // The rough versions go out as they come, to a page that asked for
       // them (`stream()`); a plain call just gets the finished picture.
       const image = await streamImage(
@@ -181,6 +262,8 @@ export const createShareImage = onCall(
           partialImages: request.acceptsStreaming ? PARTIAL_IMAGES : 0,
         },
         (partial, index) => {
+          partials += 1;
+          firstPartialMs ??= Date.now() - drawingAt;
           void response?.sendChunk({ partial, index }).catch(() => {});
         },
       );
@@ -190,11 +273,19 @@ export const createShareImage = onCall(
         style: style.id,
         caption: caption !== null,
         quality: aiImageQuality.value(),
-        caller: caller.kind,
+        caller,
+        source: parsed.data.source ?? "reading",
+        // A Wrapped picture: drawn from the chat sample, or the roles alone
+        from: parsed.data.chat ? "chat" : "card",
         people: card.people.length,
         durationMs: Date.now() - startedAt,
         bytes: Math.floor((image.b64.length * 3) / 4),
         streamed: request.acceptsStreaming,
+        // Rough versions OpenAI sent while drawing, and how soon the first
+        // came: at low quality it may finish before sending any.
+        partials,
+        firstPartialMs,
+        drawingMs: Date.now() - drawingAt,
         // What OpenAI bills an image by: tokens in, image tokens out.
         inputTokens: image.inputTokens,
         outputTokens: image.outputTokens,
@@ -205,10 +296,10 @@ export const createShareImage = onCall(
         caption,
         style: style.id,
         remaining,
-        limit: aiImageDailyLimit.value(),
+        limit,
       };
     } catch (error: any) {
-      await returnImage(caller.allowanceId);
+      await giveBack();
       const refused = wasRefused(error);
       logger.error("AI share image failed", {
         model: aiImageModel.value(),

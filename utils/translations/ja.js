@@ -33,6 +33,50 @@ export default {
     ctaNote: "ブラウザで読み込み · .zipまたはmain.jsonl · 無料の統計",
   },
   exportGuidePage: {
+    compareEyebrow: "ほかのツール",
+    compareTitle: "WhatsAnalyzeとほかのツールの比較",
+    compareText:
+      "書き出したあと、これらのツールも検討する人が多くいます。それぞれが何を読み込むか、チャットが端末に残るか、何が得られるか、費用はいくらかをまとめました。",
+    compareBrandonLink: "WhatsAnalyzeとWhat Brandon Thinksの詳しい比較",
+    compareSourceLead: "各ツールの公式ページより（{date}確認）：",
+    compare: {
+      reads: {
+        label: "読み込むもの",
+        us: "WhatsApp本体の書き出しファイル（.zipまたは.txt）",
+        exporter:
+          "主にスマホのWhatsAppデータベース（Androidは鍵も必要）、またはパソコンで作ったiPhoneのバックアップ",
+        chatgpt: "アップロードした書き出しファイル",
+        brandon: "アップロードした書き出しファイルか画面収録",
+        chatstats: "アップロードした書き出しファイル",
+      },
+      local: {
+        label: "チャットが端末に残る",
+        us: "はい。クラウドAIを選んだ場合のみ、匿名化された抜粋が送られ、AnthropicまたはOpenAIが処理します",
+        exporter: "はい：自分のパソコンで実行します",
+        chatgpt:
+          "いいえ：OpenAIにアップロードされます。Free・Plus・Proでは、オフにしない限りモデルの学習に使われることがあります",
+        brandon:
+          "いいえ：同社のサーバーにアップロードされ、最後のレポートから7日以内に削除されます",
+        chatstats:
+          "いいえ：同社のサーバーにアップロードされます。AI要約はClaude、GPT、Grokによるもの",
+      },
+      gets: {
+        label: "得られるもの",
+        us: "統計、チャットについてのAIの回答、チャットのPDF、証拠用PDF",
+        exporter: "チャット履歴（HTML、JSON、テキスト）",
+        chatgpt: "チャットについて質問したことへの回答",
+        brandon: "チャットについてのAIの意見をまとめたレポート",
+        chatstats: "統計、アクティビティのヒートマップ、AI要約",
+      },
+      price: {
+        label: "料金",
+        us: "統計と端末内AIは無料。PDFは{pdfPrice}（買い切り）、Proは月{proPrice}",
+        exporter: "無料のオープンソース（MITライセンス）",
+        chatgpt: "Freeプラン：1日3ファイルまでアップロード可",
+        brandon: "一律の価格なし：国とチャットにより異なり、支払い前に表示",
+        chatstats: "無料：チャット3件までアップロード可。有料プランは月$5から",
+      },
+    },
     heroCta: "すでに書き出し済みですか？ チャットを開く",
     checkedNote: "WhatsAppのヘルプセンターと照合した手順（{date}確認）",
     phoneTitle: "iPhoneとAndroidでの手順",
@@ -828,7 +872,6 @@ export default {
   name: "名前は必須です",
   email: "有効なメールアドレスを入力してください",
   rating: "評価は必須です",
-  known: "知ったきっかけ：",
   backupWhatsApp: "WhatsAppのデータをバックアップ",
   exportAsPDF: "チャットをPDFで保存",
   convertToPDF: "エクスポートしたWhatsAppデータをPDFに変換",
@@ -1181,37 +1224,6 @@ export default {
   subscriptionPriceAfter: "月額 {price}",
   chooseSubscription: "今すぐ登録",
   then: "その後",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "あなたのWhatsAppの1年を、見どころたっぷりのインサイトでまとめました！よく話す相手、いちばんアクティブな時間帯、会話にまつわる面白い事実を見つけましょう。",
-  analyzeSafely:
-    "チャットは安全に分析されます：すべての処理はブラウザ内でローカルに行われ、データがデバイスの外に出ることはありません。",
-  ctaButton: "はじめる",
-  featuresTitle: "あなたのWhatsApp Wrappedの内容",
-  featuresList: {
-    topChatters:
-      "📊 トップチャッター：今年いちばん多く話した相手がわかります。",
-    peakTimes: "⏰ ピークタイム：いちばんアクティブな時間帯を見つけましょう。",
-    mostUsedEmojis:
-      "😂 よく使う絵文字：つい使いすぎてしまう絵文字がわかります。",
-    messageInsights:
-      "💬 メッセージのインサイト：メッセージ数、単語数、時期ごとの傾向を確認できます。",
-    groupChats:
-      "👥 グループチャット：グループのやり取りを詳しく見て、いちばん発言が多い人を見つけましょう。",
-  },
-  ctaSectionTitle: "あなたのWhatsAppストーリーを見つけよう",
-  ctaSectionText:
-    "今年いちばん多くメッセージを送った相手や、よく使う絵文字が気になりませんか？クリックするだけで、WhatsAppチャットの面白い事実、隠れたパターン、役立つインサイトを見つけられます。",
-  funFactsTitle: "WhatsAppチャットの面白い事実",
-  funFactsIntro:
-    "平均的な人は、WhatsAppで1日に42件以上のメッセージを送っているのをご存じですか？また、すべてのメッセージの20%以上が絵文字だということも。",
-  funFactsList: {
-    longestChat:
-      "🎉 最も長いグループチャットは、36時間以上ぶっ通しで続きました！",
-    topEmoji:
-      "😂 {currentYear}年にいちばん使われた絵文字は？ 嬉し涙の笑い顔です！",
-    busiestDay: "📅 年間でいちばん忙しいWhatsAppの日：大晦日。",
-  },
   toolsHub: {
     supportTitle: "深刻な状況のようです。ひとりで抱え込まなくて大丈夫です。",
     supportText:

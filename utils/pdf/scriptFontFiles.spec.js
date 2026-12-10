@@ -104,9 +104,8 @@ describe("the PDF's script fonts", () => {
   });
 
   it.each(slices)("%s's letters count as printable", (_name, chars) => {
-    for (const character of chars) {
-      expect(covered(character.codePointAt(0))).toBe(true);
-    }
+    const missing = [...chars].filter((char) => !covered(char.codePointAt(0)));
+    expect(missing).toEqual([]);
   });
 
   it("ships each font's license", () => {
