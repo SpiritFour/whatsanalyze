@@ -21,8 +21,10 @@ import {
   formatHour,
   initial,
   shortName,
+  useStoryContext,
   useStoryControls,
 } from "~/utils/wrapped/story";
+import { refParam } from "~/utils/wrapped/pictureTest";
 import { wrappedPicture } from "~/utils/wrapped/picture";
 import { captionShareImage } from "~/utils/ai/shareImage";
 
@@ -200,6 +202,10 @@ export function useWrappedCard(kind: CardKind) {
   const { t, highlights, people, year, fmt, hideNames } = story;
   const runtimeConfig = useRuntimeConfig();
   const controls = useStoryControls();
+  // The reader's group in the picture test, on their own story
+  // (utils/wrapped/pictureTest.js): it goes on the shared link and the event.
+  const context = useStoryContext();
+  const pictureArm = () => context?.pictureArm?.value ?? null;
 
   const image = ref<Blob | null>(null);
   const previewUrl = ref("");
@@ -387,7 +393,7 @@ export function useWrappedCard(kind: CardKind) {
   // picture and without (analyticsWrapped.cardShared's `picture`).
   const shareText = computed(
     () =>
-      `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=${isPicture.value ? "picture" : "plain"}`,
+      `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=${isPicture.value ? "picture" : "plain"}${refParam(pictureArm(), isPicture.value ? "picture" : "plain")}`,
   );
 
   /**
@@ -433,6 +439,7 @@ export function useWrappedCard(kind: CardKind) {
         outcome === "shared" ? "native" : "download",
         isPicture.value,
         !!link,
+        pictureArm(),
       );
     } catch (error) {
       console.error("Could not share the card", error);
@@ -450,7 +457,13 @@ export function useWrappedCard(kind: CardKind) {
     }
     saveImage(image.value, fileName.value);
     status.value = "saved";
-    analyticsWrapped.cardShared(kind, "download", isPicture.value);
+    analyticsWrapped.cardShared(
+      kind,
+      "download",
+      isPicture.value,
+      false,
+      pictureArm(),
+    );
   };
 
   const statusText = computed(() =>

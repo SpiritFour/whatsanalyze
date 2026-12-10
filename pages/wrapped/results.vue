@@ -68,6 +68,12 @@ import {
   startWrappedPicture,
   type StoryOnDevice,
 } from "~/utils/wrapped/picture";
+import {
+  PICTURE_TEST,
+  arrivalRef,
+  assignPictureArm,
+  getsPicture,
+} from "~/utils/wrapped/pictureTest";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -160,6 +166,9 @@ provide(STORY_CONTEXT, {
   // Declared below, with the picture it asks about; read once a slide mounts.
   get picture() {
     return picture;
+  },
+  get pictureArm() {
+    return ownArm;
   },
 });
 
@@ -296,6 +305,10 @@ const pictureConsent = ref<boolean | null>(null);
 const ownStory = computed(
   () => !!result.value && !isSharedStory.value && !isSample.value,
 );
+// The picture test (utils/wrapped/pictureTest.js): half of the readers of
+// their own story get the question and the picture, half the plain card.
+const pictureArm = ref<string | null>(null);
+const ownArm = computed(() => (ownStory.value ? pictureArm.value : null));
 // After a reload the upload's messages are gone from memory; the chat is
 // saved on this device as the tab's active one, unless the reader said
 // "Don't keep". The picture reads it only if it is this story's chat, and
@@ -309,7 +322,8 @@ const onDevice: StoryOnDevice = {
 };
 const drawPicture = () => {
   const highlights = result.value?.getHighlights;
-  if (import.meta.client && ownStory.value && highlights) {
+  const arm = ownArm.value;
+  if (import.meta.client && arm && getsPicture(arm) && highlights) {
     void startWrappedPicture($functions, highlights, locale.value, onDevice);
   }
 };
@@ -318,12 +332,24 @@ watch(
   () => {
     if (!import.meta.client || !ownStory.value) return;
     pictureConsent.value = readPictureConsent();
+    // Drawn on the first own story; who answered the question before the
+    // test keeps the picture.
+    const { arm, assigned } = assignPictureArm({
+      answeredBefore: pictureConsent.value !== null,
+    });
+    pictureArm.value = arm;
+    analyticsWrapped.pictureTest(PICTURE_TEST, arm, assigned);
     if (pictureConsent.value) drawPicture();
   },
   { immediate: true },
 );
 const picture = {
-  ask: computed(() => ownStory.value && pictureConsent.value === null),
+  ask: computed(
+    () =>
+      !!ownArm.value &&
+      getsPicture(ownArm.value) &&
+      pictureConsent.value === null,
+  ),
   answer: (granted: boolean) => {
     pictureConsent.value = granted;
     rememberPictureConsent(granted);
@@ -332,7 +358,13 @@ const picture = {
 };
 
 onMounted(() => {
+  // `arrivalRef`: the tag of the shared link this visit came in on, kept
+  // as the app started (plugins/wrapped-share-ref.client.js).
   // A legacy link may still be on its way from the query to the hash.
-  analyticsWrapped.resultsViewed(!!(buildSearchFromHash() || route.query.key));
+  analyticsWrapped.resultsViewed(
+    !!(buildSearchFromHash() || route.query.key),
+    ownArm.value,
+    arrivalRef(),
+  );
 });
 </script>

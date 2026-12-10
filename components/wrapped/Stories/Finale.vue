@@ -246,6 +246,7 @@ import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
 import { isIOS } from "~/utils/wrapped/shareCard";
+import { arrivalRef, refParam } from "~/utils/wrapped/pictureTest";
 import {
   wrappedPicturePartial,
   wrappedPictureProgress,
@@ -281,6 +282,8 @@ const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
+/** The reader's group in the picture test, on their own story. */
+const pictureArm = computed(() => context?.pictureArm?.value ?? null);
 /** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
 const pictureDrawing = computed(
   () => isOwn.value && wrappedPictureState.value === "drawing",
@@ -340,11 +343,13 @@ const buildShareUrl = (medium: "social" | "whatsapp" | "card") => {
   const fragment = serializeShareInfo(prepared.value.info);
   // With the share image, tagged like the card's own link was, so visits
   // per share stay comparable with the picture and without.
-  const content =
-    medium === "card"
-      ? `&utm_content=${card.isPicture.value ? "picture" : "plain"}`
-      : "";
-  return `${base}${normalizedPath}?utm_source=wrapped_share&utm_medium=${medium}${content}#${fragment}`;
+  const shared =
+    medium === "card" ? (card.isPicture.value ? "picture" : "plain") : null;
+  const content = shared ? `&utm_content=${shared}` : "";
+  // The sharer's group in the picture test and what went out with the link
+  // (utils/wrapped/pictureTest.js).
+  const ref = refParam(pictureArm.value, shared ?? "link");
+  return `${base}${normalizedPath}?utm_source=wrapped_share&utm_medium=${medium}${content}${ref}#${fragment}`;
 };
 
 const linkText = () =>
@@ -395,7 +400,7 @@ const startUpload = () => {
 const handleWhatsapp = () => {
   shareErrorKey.value = null;
   shareMessageKey.value = null;
-  analyticsWrapped.storyShared("whatsapp");
+  analyticsWrapped.storyShared("whatsapp", pictureArm.value);
   startUpload().catch((error) =>
     console.error("Could not upload the shared story", error),
   );
@@ -466,7 +471,7 @@ const handleCopy = async () => {
     shareErrorKey.value = "results.share.messages.unableToPrepare";
     return;
   }
-  analyticsWrapped.storyShared("copy");
+  analyticsWrapped.storyShared("copy", pictureArm.value);
   try {
     await startUpload();
     shareMessageKey.value = "results.share.messages.linkCopied";
@@ -486,6 +491,10 @@ const retryUpload = async () => {
 };
 
 const handleAnalyzeAnother = async () => {
+  analyticsWrapped.makeYours(
+    isShared.value ? "shared" : "sample",
+    arrivalRef(),
+  );
   statsStore.$reset();
   // Back to the Wrapped upload, not the analyzer's home page.
   await navigateTo(localePath(wrappedLandingLocation(route.query.messenger)));

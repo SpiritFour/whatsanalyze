@@ -36,6 +36,11 @@ export interface StoryContext {
     ask: ComputedRef<boolean>;
     answer: (_granted: boolean) => void;
   };
+  /**
+   * The reader's group in the picture test (utils/wrapped/pictureTest.js) on
+   * their own story; null on someone else's story or the sample.
+   */
+  pictureArm?: ComputedRef<string | null>;
 }
 
 export const STORY_CONTROLS: InjectionKey<StoryControls> =
