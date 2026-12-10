@@ -38,6 +38,15 @@ export default {
         )?.name ?? this.chat.messagesPerPerson[0]?.name,
     };
   },
+  watch: {
+    // Answered after the chat went on screen: the view turns to their side.
+    "chat.me"(name) {
+      const person = this.chat.messagesPerPerson.find(
+        (entry) => entry.name === name,
+      );
+      if (person) this.ego = person.name;
+    },
+  },
   methods: {
     setEgo(ego) {
       this.ego = ego;

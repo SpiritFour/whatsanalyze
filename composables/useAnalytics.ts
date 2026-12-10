@@ -995,6 +995,27 @@ export const analyticsSite = {
     trackEvent("export_help", { action, messenger, source, trigger });
   },
 
+  /**
+   * The upload flow behind "Try now": opened, an app picked (and whether it
+   * was the one preselected), the export steps left for the upload step, a
+   * file handed over, or closed before that (with the step it was on).
+   */
+  uploadFlow(
+    action:
+      "open" | "app" | "skip" | "steps_done" | "sample" | "file" | "close",
+    messenger: string,
+    surface: string,
+    detail?: {
+      preselected?: boolean;
+      step?: number;
+      from_step?: number;
+      /** Where the sample was opened: the box, the export steps or the upload step. */
+      from?: "box" | "steps" | "upload";
+    },
+  ) {
+    trackEvent("upload_flow", { action, messenger, surface, ...detail });
+  },
+
   pwaInstall(outcome: "accepted" | "dismissed") {
     trackEvent("pwa_install", { outcome });
   },

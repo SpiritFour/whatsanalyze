@@ -8,6 +8,7 @@
       <ToolDropzone
         tool-type="pdf"
         @analyzed="onChatAnalyzed"
+        @me="onMe"
         @reset="chat = null"
       />
     </div>
@@ -1381,6 +1382,11 @@ watch(
     }
   },
 );
+
+/** The reader, answered after the chat went on screen: the PDF's side. */
+function onMe(name) {
+  if (participants.value.includes(name)) options.me = name;
+}
 
 function onChatAnalyzed(payload) {
   trackedDesign = null;

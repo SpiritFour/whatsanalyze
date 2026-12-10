@@ -14,7 +14,13 @@
       @keydown.esc="answer(null)"
     >
       <div ref="sheet" class="who-are-you__sheet" tabindex="-1">
-        <h2 id="who-are-you-title">👋 {{ t("whoAreYou.title") }}</h2>
+        <span class="who-are-you__grab" aria-hidden="true"></span>
+        <!-- The chat is read already and its results build behind this -->
+        <p v-if="question.total" class="who-are-you__read" role="status">
+          <v-icon size="18" color="#21a68d">mdi-check-circle-outline</v-icon>
+          {{ t("uploadFlow.read", { count: question.total.toLocaleString() }) }}
+        </p>
+        <h2 id="who-are-you-title">{{ t("whoAreYou.title") }}</h2>
         <p class="who-are-you__muted">{{ t("whoAreYou.text") }}</p>
 
         <ul class="who-are-you__list">
@@ -24,8 +30,19 @@
               class="who-are-you__person"
               @click="answer(person)"
             >
-              <v-icon size="20" color="#21a68d">mdi-account-outline</v-icon>
+              <span class="who-are-you__avatar" aria-hidden="true">{{
+                initials(person)
+              }}</span>
               <span class="who-are-you__name">{{ shown(person) }}</span>
+              <span
+                v-if="question.counts?.[person]"
+                class="who-are-you__count"
+                >{{
+                  t("chatChooser.messages", {
+                    count: question.counts[person].toLocaleString(),
+                  })
+                }}</span
+              >
             </button>
           </li>
         </ul>
@@ -53,6 +70,13 @@ const sheet = ref<HTMLElement | null>(null);
 
 // Exports mark names with invisible direction characters.
 const shown = (name: string) => name.replace(/‎/g, "").trim();
+const initials = (name: string) =>
+  shown(name)
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => [...word][0] ?? "")
+    .join("")
+    .toUpperCase();
 
 watch(sheet, (panel) => panel?.focus(), { flush: "post" });
 
@@ -62,51 +86,95 @@ onBeforeUnmount(() => setWhoAreYouMounted(false));
 </script>
 
 <style lang="scss" scoped>
+// A sheet from the bottom of the screen over the results, which are already
+// building behind it; a card at the bottom on bigger screens.
 .who-are-you {
   position: fixed;
   inset: 0;
   z-index: 2000;
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: center;
-  padding: clamp(1rem, 10vh, 6rem) 1rem;
-  overflow-y: auto;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.45);
 }
 
 .who-are-you__sheet {
   width: 100%;
-  max-width: 26rem;
-  padding: clamp(1.2rem, 4vw, 1.8rem);
-  border-radius: $wa-radius-xl;
+  max-width: 30rem;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 0.6rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
   background: $wa-surface-white;
   color: $wa-ink;
-  box-shadow: $wa-shadow-lg;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
   display: grid;
-  gap: 0.8rem;
+  gap: 0.7rem;
   line-height: 1.5;
-  text-align: left;
+  text-align: start;
+  animation: who-are-you-up 0.25s ease-out;
 
   &:focus {
     outline: none;
   }
 
   h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
+    margin: 0.2rem 0 0;
+    font-size: 1.4rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
   }
 }
 
+@media (min-width: 600px) {
+  .who-are-you {
+    padding-bottom: 2rem;
+  }
+
+  .who-are-you__sheet {
+    border-radius: 22px;
+  }
+}
+
+@keyframes who-are-you-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.who-are-you__grab {
+  justify-self: center;
+  width: 40px;
+  height: 5px;
+  border-radius: 9px;
+  background: #d9dddd;
+}
+
+.who-are-you__read {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: #f0faf7;
+  color: $wa-accent-dark;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .who-are-you__muted {
+  margin: -0.4rem 0 0;
   font-size: 0.9rem;
   color: $wa-ink-muted;
 }
 
 .who-are-you__list {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.5rem;
   // A big group scrolls instead of pushing "Skip" off the screen.
-  max-height: 50vh;
+  max-height: 45vh;
   overflow-y: auto;
   list-style: none;
   padding: 0;
@@ -117,12 +185,13 @@ onBeforeUnmount(() => setWhoAreYouMounted(false));
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid $wa-border;
-  border-radius: $wa-radius-lg;
-  text-align: left;
-  font-weight: 600;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #e3e6e6;
+  border-radius: 14px;
+  text-align: start;
+  font-weight: 650;
+  font-size: 1rem;
   cursor: pointer;
 
   &:hover,
@@ -132,10 +201,31 @@ onBeforeUnmount(() => setWhoAreYouMounted(false));
   }
 }
 
+.who-are-you__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: #dfe9e6;
+  color: #1f6f5f;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .who-are-you__name {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.who-are-you__count {
+  flex: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: $wa-ink-muted;
 }
 
 .who-are-you__skip {
@@ -145,6 +235,8 @@ onBeforeUnmount(() => setWhoAreYouMounted(false));
   color: $wa-ink-muted;
   font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 
   &:hover,

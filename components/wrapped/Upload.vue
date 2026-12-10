@@ -61,7 +61,8 @@ import { mightBeMetaArchive } from "~/utils/messengers";
 import { chatMessenger } from "~/utils/messengers/supported";
 import { listZipEntryNames, readZipChatText } from "~/utils/zipChatText";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
-import { useWhoAreYou } from "~/composables/useWhoAreYou";
+import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
+import type { ChatMessage } from "~/composables/useChatTool";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
@@ -155,7 +156,11 @@ async function openFiles(files: File[], method: "picker" | "drop") {
         : null;
       const saving = keepUpload(parsed ?? file);
       // "Which one is you?", so the story says "you" to the right person.
-      await askMe(parsed ? library.idFor(parsed.messages) : null, saving);
+      await askMe(
+        parsed ? library.idFor(parsed.messages) : null,
+        saving,
+        parsed?.messages,
+      );
     }
     openResults(parsed ? parsed.messenger : "whatsapp");
   } catch (err) {
@@ -246,12 +251,17 @@ async function keepUpload(upload: File | ParsedChat): Promise<string | null> {
 async function askMe(
   chatId: string | null,
   saving?: Promise<string | null>,
+  messages?: ChatMessage[],
 ): Promise<void> {
   const people =
     result.value?.getHighlights?.people?.map((person) => person.name) ??
     statsStore.getAuthors;
+  // The story is built already: the sheet says how much was read.
+  const { counts, total } = peopleOf(messages);
   me.value = await whoAreYou.ask({
     people,
+    counts,
+    total: total || undefined,
     chatId: chatId ?? saving ?? null,
     surface: "wrapped",
   });
@@ -299,7 +309,7 @@ async function openSaved(opened: OpenedChat) {
     await library.markWrapped(id, year);
     void library.setLastTool(id, "/wrapped/");
     sharedChat.value = library.toShared(opened);
-    await askMe(id);
+    await askMe(id, undefined, opened.messages);
     openResults(opened.messenger);
   } catch (err) {
     console.error("Failed to open the saved chat:", err);

@@ -27,7 +27,7 @@
 
 <script>
 import { analyticsChat, analyticsTools } from "~/composables/useAnalytics";
-import { chatPeople, useWhoAreYou } from "~/composables/useWhoAreYou";
+import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
@@ -60,7 +60,8 @@ export default {
   },
   // new_messages: an upload, read. open: a saved chat, opened. Both carry
   // `me`, the visitor's answer to "Which one is you?".
-  emits: ["new_messages", "hide_explanation", "open"],
+  // "me": the reader's answer to "Which one is you?", after the chat is up.
+  emits: ["new_messages", "hide_explanation", "open", "me"],
   setup() {
     return { library: useLibrary(), whoAreYou: useWhoAreYou() };
   },
@@ -169,13 +170,18 @@ export default {
         } else {
           await saveUpload(files[0]);
         }
-        // "Which one is you?", before the page shows the chat.
-        const me = await this.whoAreYou.ask({
-          people: chatPeople(chatObject.messages),
-          chatId: this.library.idFor(chatObject.messages) ?? saving,
-          surface: this.source,
-        });
+        // The chat goes on screen at once, from the reader's side if that is
+        // saved; otherwise "Which one is you?" is asked over the results.
+        const who = peopleOf(chatObject.messages);
+        const knownId = this.library.idFor(chatObject.messages);
+        const me = this.whoAreYou.saved(who.people, knownId);
         this.updateMessages({ ...chatObject, me });
+        if (!me) {
+          this.whoAreYou.askBehind(
+            { ...who, chatId: knownId ?? saving, surface: this.source },
+            (name) => this.$emit("me", name),
+          );
+        }
       } catch (error) {
         // Closing the "which chat?" dialog is no failure.
         if (error?.message === NO_CHAT_CHOSEN) {
@@ -204,13 +210,16 @@ export default {
     },
 
     /** A saved chat picked in "Your chats", opened already by the box. */
-    async openSaved(opened) {
-      const me = await this.whoAreYou.ask({
-        people: chatPeople(opened.messages),
-        chatId: opened.chat.id,
-        surface: this.source,
-      });
+    openSaved(opened) {
+      const who = peopleOf(opened.messages);
+      const me = this.whoAreYou.saved(who.people, opened.chat.id);
       this.$emit("open", { ...opened, me });
+      if (!me) {
+        this.whoAreYou.askBehind(
+          { ...who, chatId: opened.chat.id, surface: this.source },
+          (name) => this.$emit("me", name),
+        );
+      }
     },
 
     showErrorMessage(text = undefined) {

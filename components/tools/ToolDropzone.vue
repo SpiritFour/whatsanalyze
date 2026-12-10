@@ -55,6 +55,7 @@ import { analyticsTools } from "~/composables/useAnalytics";
 import {
   chatPeople,
   findPerson,
+  peopleOf,
   useWhoAreYou,
 } from "~/composables/useWhoAreYou";
 
@@ -136,6 +137,8 @@ const emit = defineEmits<{
     },
   ): void;
   (e: "reset"): void;
+  /** The reader, answered after the chat went on screen. */
+  (e: "me", name: string): void;
 }>();
 /* eslint-enable no-unused-vars */
 
@@ -246,21 +249,18 @@ async function processInput(
     }
     // Signal's export names the chat that was picked from it.
     if (parsed.sourceName) fileName = parsed.sourceName;
-    // "Which one is you?", answered before the page gets the chat. The
-    // answer is written to the saved chat once its save below is done.
+    // The chat goes on screen at once, from the reader's side if that is
+    // saved; otherwise "Which one is you?" is asked over the results, and
+    // the answer written to the chat once its save below is done.
     let keptId: (_id: string | null) => void = () => {};
-    // A reopened upload (not tracked) isn't asked again: it keeps the
-    // answer saved with the chat, if there is one.
+    const kept = new Promise<string | null>((resolve) => (keptId = resolve));
+    const who = peopleOf(parsed.messages);
+    const knownId = library.idFor(parsed.messages);
+    // A reopened upload (not tracked) isn't asked again.
     const me = sample
       ? null
       : track
-        ? await whoAreYou.ask({
-            people: chatPeople(parsed.messages),
-            chatId:
-              library.idFor(parsed.messages) ??
-              new Promise<string | null>((resolve) => (keptId = resolve)),
-            surface,
-          })
+        ? whoAreYou.saved(who.people, knownId)
         : await savedMe(parsed.messages);
     showChat(parsed, fileName, {
       sample,
@@ -290,6 +290,12 @@ async function processInput(
     saveChatSession(
       sample ? { ...parsed, sample, sourceName: fileName } : parsed,
     );
+    if (track && !sample && !me) {
+      whoAreYou.askBehind(
+        { ...who, chatId: knownId ?? kept, surface },
+        (name) => emit("me", name),
+      );
+    }
     if (!track) return;
     analyticsTools.analyzed(
       props.toolType,
@@ -492,11 +498,8 @@ onMounted(async () => {
 async function openSaved(opened: OpenedChat) {
   visitorChose = true;
   errorMessage.value = null;
-  const me = await whoAreYou.ask({
-    people: chatPeople(opened.messages),
-    chatId: opened.chat.id,
-    surface,
-  });
+  const who = peopleOf(opened.messages);
+  const me = whoAreYou.saved(who.people, opened.chat.id);
   try {
     showChat(
       {
@@ -511,6 +514,11 @@ async function openSaved(opened: OpenedChat) {
     );
     saveChatSession(opened);
     void library.setLastTool(opened.chat.id, toolPath);
+    if (!me) {
+      whoAreYou.askBehind({ ...who, chatId: opened.chat.id, surface }, (name) =>
+        emit("me", name),
+      );
+    }
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : String(err);
   }

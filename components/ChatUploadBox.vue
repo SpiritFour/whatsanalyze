@@ -55,53 +55,58 @@
       </button>
     </div>
 
-    <!-- Waiting for a file. A label, so a tap opens the file picker even
-         before the prerendered page has hydrated. -->
-    <template v-else>
-      <label :for="fileInputId" class="chat-upload__drop">
-        <span class="chat-upload__bubble">
-          <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
-        </span>
-        <span
-          class="chat-upload__title"
-          :style="{ '--messenger-brand': helpMessenger.color }"
-        >
-          <template v-if="isDragging">{{ t("fileDrop") }}</template>
-          <MessengerLabel
-            v-else
-            label="messengerLanding.upload"
-            :name="helpMessenger.name"
-          />
-        </span>
-      </label>
+    <!-- Waiting for a file: "Try now" walks through which app, how to export
+         and the upload (components/UploadFlow.vue). A file dropped on the box
+         is taken straight away. -->
+    <div v-else class="chat-upload__idle">
+      <span class="chat-upload__bubble">
+        <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
+      </span>
+      <p
+        class="chat-upload__title"
+        :style="{ '--messenger-brand': helpMessenger.color }"
+      >
+        <template v-if="isDragging">{{ t("fileDrop") }}</template>
+        <MessengerLabel
+          v-else
+          label="uploadFlow.reportTitle"
+          :name="helpMessenger.name"
+        />
+      </p>
 
       <div class="chat-upload__actions">
-        <label :for="fileInputId" class="chat-upload__primary" role="button">
-          <v-icon size="18" class="mr-1">mdi-file-upload-outline</v-icon>
-          {{ t("toolDropzone.selectFile") }}
-        </label>
         <button
-          v-if="offerSample"
           type="button"
-          class="chat-upload__ghost btn-ghost"
-          data-testid="upload-sample"
-          @click="emit('sample')"
+          class="chat-upload__primary"
+          data-testid="upload-try-now"
+          @click="openFlow(1)"
         >
-          <v-icon size="18" class="mr-1">mdi-play-circle-outline</v-icon>
-          {{ t("toolDropzone.trySample") }}
+          {{ t("uploadFlow.tryNow") }}
+          <v-icon size="20">mdi-arrow-right</v-icon>
         </button>
       </div>
 
-      <button
-        type="button"
-        class="chat-upload__help"
-        data-testid="export-help-open"
-        @click="openHelp('link')"
+      <!-- Straight to the file picker, for those who have the file already.
+           A label, so the tap itself opens the picker (iOS Safari). -->
+      <label
+        :for="fileInputId"
+        class="chat-upload__direct"
+        data-testid="upload-direct"
       >
-        <v-icon size="18" class="mr-1">mdi-help-circle-outline</v-icon>
-        {{ t("toolDropzone.exportHelp.open") }}
+        {{ t("uploadFlow.direct") }}
+      </label>
+
+      <button
+        v-if="offerSample"
+        type="button"
+        class="chat-upload__sample"
+        data-testid="upload-sample"
+        @click="sampleFromBox"
+      >
+        <v-icon size="18">mdi-play-circle-outline</v-icon>
+        {{ t("uploadFlow.sample") }}
       </button>
-    </template>
+    </div>
 
     <!-- What went wrong, with the way to the export steps -->
     <div v-if="error && !loading" class="chat-upload__error" role="alert">
@@ -115,7 +120,7 @@
         type="button"
         class="chat-upload__help chat-upload__help--error"
         data-testid="export-help-open"
-        @click="openHelp('error')"
+        @click="openFlow(2)"
       >
         {{ t("toolDropzone.exportHelp.afterError") }}
       </button>
@@ -135,20 +140,24 @@
       />
     </ClientOnly>
 
-    <LazyExportHelpDialog
-      v-if="helpOpen"
-      :messenger="helpMessenger"
-      :source="surface"
-      @close="helpOpen = false"
-      @pick="pickFromHelp"
+    <UploadFlow
+      v-if="flowStep"
+      :messenger="helpMessenger.id"
+      :surface="surface"
+      :input-id="fileInputId"
+      :offer-sample="offerSample"
+      :start-at="flowStep"
+      @close="flowStep = 0"
+      @files="fromFlow"
+      @sample="sampleFromFlow"
     />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref, useId } from "vue";
-import { analyticsSite } from "~/composables/useAnalytics";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
+import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 
@@ -208,22 +217,30 @@ const isDragging = ref(false);
 const backupNotice = ref("");
 const shownNotice = computed(() => props.notice || backupNotice.value);
 
-const helpOpen = ref(false);
 const helpMessenger = computed(() => getSupportedMessenger(props.messenger));
 
-function openHelp(trigger: "link" | "error") {
-  helpOpen.value = true;
-  analyticsSite.exportHelp(
-    "open",
-    helpMessenger.value.id,
-    props.surface,
-    trigger,
-  );
+/** The step the upload flow is on when open (0: closed). */
+const flowStep = ref<0 | 1 | 2 | 3>(0);
+
+function openFlow(step: 1 | 2) {
+  flowStep.value = step;
 }
 
-function pickFromHelp() {
-  helpOpen.value = false;
-  chooseFile();
+function fromFlow(files: File[]) {
+  flowStep.value = 0;
+  hand(files, "drop");
+}
+
+function sampleFromBox() {
+  analyticsSite.uploadFlow("sample", helpMessenger.value.id, props.surface, {
+    from: "box",
+  });
+  emit("sample");
+}
+
+function sampleFromFlow() {
+  flowStep.value = 0;
+  emit("sample");
 }
 
 function chooseFile() {
@@ -252,6 +269,7 @@ function hand(files: File[], method: "picker" | "drop") {
 }
 
 function onFileSelected(event: Event) {
+  flowStep.value = 0;
   const input = event.target as HTMLInputElement;
   const files = Array.from(input.files ?? []);
   // Picking the same file again must fire `change` again.
@@ -275,8 +293,9 @@ onMounted(() => {
   }
 });
 
-// For the page: the AI page's "your turn" after the sample's reading.
-defineExpose({ chooseFile });
+// For the page: the AI page's "your turn" after the sample's reading. It
+// starts the flow like "Try now" does.
+defineExpose({ chooseFile: () => openFlow(1) });
 </script>
 
 <style scoped lang="scss">
@@ -314,16 +333,11 @@ defineExpose({ chooseFile });
   display: none;
 }
 
-.chat-upload__drop,
+.chat-upload__idle,
 .chat-upload__state {
   display: flex;
   flex-direction: column;
   align-items: center;
-  cursor: pointer;
-}
-
-.chat-upload__state {
-  cursor: default;
 }
 
 .chat-upload__bubble {
@@ -340,6 +354,7 @@ defineExpose({ chooseFile });
 
 .chat-upload__title {
   display: block;
+  margin: 0;
   color: #1d1d1f;
   font-size: clamp(1.15rem, 2.5vw, 1.35rem);
   font-weight: 700;
@@ -361,39 +376,57 @@ defineExpose({ chooseFile });
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
+  min-width: min(100%, 15rem);
   background: #21a68d;
   color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.8em 1.8em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.9em 2.2em;
   border-radius: 999px;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(33, 166, 141, 0.35);
   transition: all 0.2s ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background: #2ab89c;
     transform: translateY(-1px);
   }
 }
 
-.chat-upload__ghost {
+.chat-upload__direct {
+  margin-top: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #6b7a76;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: #3d4a46;
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.chat-upload__sample {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: #f5f5f7;
-  color: #1d1d1f;
-  font-size: 0.95rem;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 0.8em 1.6em;
-  border-radius: 999px;
-  border: 1px solid rgba(29, 29, 31, 0.12);
+  color: #157a67;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition: all 0.2s ease;
 
-  &:hover {
-    background: #e5e5ea;
-    border-color: rgba(29, 29, 31, 0.2);
+  &:hover,
+  &:focus-visible {
+    background: rgba(33, 166, 141, 0.1);
   }
 }
 

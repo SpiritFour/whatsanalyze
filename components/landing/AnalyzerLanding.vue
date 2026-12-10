@@ -64,19 +64,13 @@
         />
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
-        <p class="home-upload__specs">
-          <span class="home-upload__dot"></span>
-          <span class="mono-label">{{ $t("toolDropzone.localEngine") }}</span>
-          <span class="home-upload__sep">•</span>
-          <span class="mono-label">{{ $t("toolDropzone.private") }}</span>
-        </p>
-
         <FileHandler
           :offer-sample="!isShowingChats"
           :messenger="selectedMessenger"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
           @open="openSaved"
+          @me="setMe"
         >
         </FileHandler>
 
@@ -542,6 +536,10 @@ export default {
     this.restored = true;
   },
   methods: {
+    /** The reader, answered after the chat went on screen. */
+    setMe(name) {
+      if (this.chat) this.chat.me = name;
+    },
     Chat,
     async clearSample() {
       if (!this.isSample) return;
@@ -807,42 +805,6 @@ export default {
   scroll-margin-top: 6rem;
 }
 
-.home-upload__specs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  color: $wa-ink-invert-faint;
-}
-
-.home-upload__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: $wa-accent;
-  box-shadow: 0 0 8px $wa-accent;
-  animation: home-upload-pulse 2s infinite ease-in-out;
-}
-
-@keyframes home-upload-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.85);
-  }
-}
-
-.home-upload__sep {
-  color: rgba(245, 245, 247, 0.3);
-}
-
 .home-upload__subscriber {
   display: flex;
   align-items: center;
@@ -977,13 +939,82 @@ export default {
       margin-top: 1.1rem;
     }
   }
+}
 
-  .home-upload__specs {
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.72rem;
-    white-space: nowrap;
+// Tablets and small laptops: centred, with less room above the box, so the
+// whole box is on the first screen.
+@media (min-width: 600px) and (max-width: 1099px) {
+  .home-landing {
+    :deep(.landing-hero) {
+      padding-top: 2.5rem;
+    }
+
+    :deep(.landing-hero__title) {
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+    }
+
+    :deep(.landing-hero__subtitle) {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    :deep(.landing-hero__visual) {
+      margin-top: 1.6rem;
+    }
+  }
+}
+
+// Wide screens: the copy on the left, the upload box on the right at the top
+// of the screen, instead of under a headline that pushed it below the fold.
+@media (min-width: 1100px) {
+  .home-landing {
+    :deep(.landing-hero) {
+      padding-top: 3.5rem;
+      text-align: start;
+    }
+
+    :deep(.landing-hero__inner) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    :deep(.landing-hero__copy) {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    :deep(.landing-hero__title) {
+      margin: 0;
+      font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+    }
+
+    :deep(.messenger-word) {
+      justify-items: start;
+    }
+
+    :deep(.messenger-logos) {
+      justify-content: flex-start;
+    }
+
+    :deep(.messenger-logos__list) {
+      justify-content: flex-start;
+    }
+
+    :deep(.landing-hero__subtitle) {
+      margin: 1.2rem 0 0;
+      font-size: 1.15rem;
+    }
+
+    :deep(.landing-hero__visual) {
+      grid-column: 2;
+      margin-top: 0;
+    }
+
+    .home-upload {
+      max-width: none;
+    }
   }
 }
 </style>

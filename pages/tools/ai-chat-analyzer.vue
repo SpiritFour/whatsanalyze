@@ -17,6 +17,7 @@
           tool-type="ai"
           :messenger="messenger.id"
           @analyzed="onChatLoaded"
+          @me="onMe"
           @reset="reset"
         />
       </div>
@@ -1073,6 +1074,11 @@ function showKeptPreview() {
   const preview = readings.value.find((r) => r.report.locked);
   if (preview) showReading(preview);
   return !!preview;
+}
+
+/** The reader, answered after the chat went on screen. */
+function onMe(name: string) {
+  if (people.value.includes(name)) me.value = name;
 }
 
 /** A reading is on screen: show it, or the coach for whoever came for it. */

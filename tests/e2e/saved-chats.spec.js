@@ -63,6 +63,39 @@ test.describe("saved chats", () => {
     await expect(yourChats(page)).toHaveCount(0);
   });
 
+  test("a saved chat's row: Open up front, Continue and Forget behind “···”", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/tools/inactivity");
+    await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+    await expect(status(page)).toContainText("Saved on this device");
+
+    const home = await context.newPage();
+    await home.goto("/");
+    const row = yourChats(home).locator("li");
+    await expect(row).toHaveCount(1);
+    await expect(row.getByRole("button", { name: "Open" })).toBeVisible();
+    // Only "Open" is on the row; the rest waits in the menu.
+    await expect(row.getByRole("button", { name: "Forget" })).toHaveCount(0);
+
+    const more = row.getByRole("button", { name: "More options" });
+    await more.click();
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    const menu = row.getByRole("menu");
+    await expect(
+      menu.getByRole("menuitem", { name: /^Continue in / }),
+    ).toBeVisible();
+    // Escape closes it, a click opens it again.
+    await home.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+    await more.click();
+    await row.getByRole("menuitem", { name: "Forget" }).click();
+    await expect(row).toContainText("on this device?");
+    await row.getByRole("button", { name: "Forget" }).click();
+    await expect(yourChats(home)).toHaveCount(0);
+  });
+
   test("“Don't keep” leaves the chat for this tab only", async ({ page }) => {
     await page.goto("/");
     await analyzeChat(page);
