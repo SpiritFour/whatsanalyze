@@ -64,6 +64,10 @@
         />
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
+        <p class="home-upload__specs">
+          <v-icon size="14" color="#25d366">mdi-lock-outline</v-icon>
+          <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
+        </p>
         <FileHandler
           :offer-sample="!isShowingChats"
           :messenger="selectedMessenger"
@@ -805,6 +809,17 @@ export default {
   scroll-margin-top: 6rem;
 }
 
+.home-upload__specs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  color: $wa-ink-invert-faint;
+}
+
 .home-upload__subscriber {
   display: flex;
   align-items: center;
@@ -938,6 +953,14 @@ export default {
     :deep(.chat-upload__actions) {
       margin-top: 1.1rem;
     }
+  }
+
+  .home-upload__specs {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
 }
 
