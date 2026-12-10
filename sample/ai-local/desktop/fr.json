@@ -1,0 +1,702 @@
+{
+  "chat": {
+    "messages": 2389,
+    "from": "2025-09-12",
+    "to": "2026-10-24"
+  },
+  "model": "Qwen3.5-2B-q4f16_1-MLC",
+  "readings": {
+    "none": {
+      "answer": "",
+      "summary": "Emma et Leo parlent surtout de movie plans, travel plans et restaurant plans. Le ton est surtout bienveillant. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Esprit d'équipe",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Travel plans",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Future plans",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Emma : « are we still on for the cinema at 8? »",
+        "20 mars 2026, Emma : « I can't believe we're going »",
+        "9 avril 2026, Emma : « I'm tired. tomorrow »"
+      ]
+    },
+    "into:Emma": {
+      "answer": "Vu votre façon de vous écrire, voici ce qui ressort : Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début. Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard. La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne. Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant plans. Le ton est surtout bienveillant. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Toujours là",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        },
+        {
+          "title": "Football",
+          "description": "9 messages à ce sujet le 26 décembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « YES. book it before I check my shifts »",
+        "9 avril 2026, Emma : « I'm tired. tomorrow »"
+      ]
+    },
+    "into:Leo": {
+      "answer": "Vu votre façon de vous écrire, voici ce qui ressort : Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début. Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard. La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne. Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant. Le ton est surtout joueur. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Taquineries en série",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        },
+        {
+          "title": "Football and cake",
+          "description": "9 messages à ce sujet le 26 décembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « YES. book it before I check my shifts »",
+        "9 avril 2026, Leo : « I hate when we end the day like this »"
+      ]
+    },
+    "arguments": {
+      "answer": "Qui argumente le mieux ne se compte pas, mais votre façon de vous disputer, si : Emma lance 63 % des conversations, Leo 37 %. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant plans. Le ton est surtout bienveillant. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Toujours là",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "A new recipe",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Pizza argument",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "9 avril 2026, Leo : « I hate when we end the day like this »",
+        "12 septembre 2025, Emma : « only if you admit pineapple is fine »"
+      ]
+    },
+    "worried:Emma": {
+      "answer": "Voici ce que montre la conversation elle-même : Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début. Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard. La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant. Le ton est surtout joueur. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Taquineries en série",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "A new recipe",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « YES. book it before I check my shifts »",
+        "9 avril 2026, Leo : « I hate when we end the day like this »"
+      ]
+    },
+    "worried:Leo": {
+      "answer": "Voici ce que montre la conversation elle-même : Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début. Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard. La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant. Le ton est surtout bienveillant. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Toujours là",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Future plans",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Ramen",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « YES. book it before I check my shifts »",
+        "9 avril 2026, Emma : « found a rooftop bar for Lisbon »"
+      ]
+    },
+    "gift:Emma": {
+      "answer": "La conversation donne quelques indices : Vous parlez surtout de Movie plans, Flights to Lisbon et Lunch plans ; un cadeau dans ce sens est un bon début. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et Lunch plans. Le ton est surtout joueur. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "QG des blagues",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Lunch plans",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Future plans",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Emma : « are we still on for the cinema at 8? »",
+        "9 avril 2026, Leo : « I hate when we end the day like this »",
+        "12 septembre 2025, Emma : « only if you admit pineapple is fine »"
+      ]
+    },
+    "gift:Leo": {
+      "answer": "La conversation donne quelques indices : Vous parlez surtout de Movie plans, Flights to Lisbon et Restaurant plans ; un cadeau dans ce sens est un bon début. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant plans. Le ton est surtout joueur. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Taquineries en série",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "A new recipe",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Pizza argument",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « YES. book it before I check my shifts »",
+        "9 avril 2026, Leo : « I hate when we end the day like this »"
+      ]
+    },
+    "effort": {
+      "answer": "En chiffres : Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard. Emma lance 63 % des conversations, Leo 37 %. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant. Le ton est surtout bienveillant. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Toujours là",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Future plans",
+          "description": "5 messages à ce sujet le 24 octobre 2026."
+        },
+        {
+          "title": "Ramen",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « I can't believe we're going »",
+        "9 avril 2026, Emma : « I'm tired. tomorrow »"
+      ]
+    },
+    "better": {
+      "answer": "Ce que la conversation montre de votre façon de communiquer : Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début. Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard. Emma lance 63 % des conversations, Leo 37 %. Cela vient du décompte de toute la conversation et de quelques extraits lus sur votre appareil ; l'analyse dans le cloud en lit beaucoup plus.",
+      "summary": "Emma et Leo parlent surtout de movie plans, flights to Lisbon et restaurant plans. Le ton est surtout joueur. Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début.",
+      "vibe": "Taquineries en série",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 messages à ce sujet le 22 juillet 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 messages à ce sujet le 20 mars 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 messages à ce sujet le 9 avril 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 messages à ce sujet le 12 septembre 2025."
+        },
+        {
+          "title": "Football and cake",
+          "description": "9 messages à ce sujet le 26 décembre 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "répond du tac au tac",
+          "style": "Écrit des messages courts (environ 4 mots), répond en général en 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "le pilier calme",
+          "style": "Écrit des messages courts (environ 4 mots), souvent avec ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Avant et maintenant",
+          "description": "Leo répond plus lentement qu'au début : en général en une heure maintenant, en 4 minutes au début."
+        },
+        {
+          "title": "Vitesse de réponse",
+          "description": "Emma répond en général en 5 minutes, Leo en 21 minutes. C'est le délai typique ; la moyenne est plus longue, car certaines réponses arrivent des heures plus tard."
+        },
+        {
+          "title": "Ces derniers temps",
+          "description": "La conversation est plus calme qu'avant : environ 19 messages par semaine ces trois derniers mois, 40 en moyenne."
+        },
+        {
+          "title": "Tendresse",
+          "description": "Emma montre le plus de tendresse : des cœurs ou des mots doux dans 13 % de ses messages."
+        }
+      ],
+      "highlights": [
+        "22 juillet 2026, Leo : « I do want to be there. I'll fix my calendar thing. I mean it this time »",
+        "20 mars 2026, Emma : « YES. book it before I check my shifts »",
+        "9 avril 2026, Emma : « me too. pancakes on sunday? »"
+      ]
+    }
+  },
+  "coverage": {
+    "none": {
+      "read": 64,
+      "parts": 6
+    },
+    "into:Emma": {
+      "read": 64,
+      "parts": 6
+    },
+    "into:Leo": {
+      "read": 64,
+      "parts": 6
+    },
+    "arguments": {
+      "read": 64,
+      "parts": 6
+    },
+    "worried:Emma": {
+      "read": 64,
+      "parts": 6
+    },
+    "worried:Leo": {
+      "read": 64,
+      "parts": 6
+    },
+    "gift:Emma": {
+      "read": 64,
+      "parts": 6
+    },
+    "gift:Leo": {
+      "read": 64,
+      "parts": 6
+    },
+    "effort": {
+      "read": 64,
+      "parts": 6
+    },
+    "better": {
+      "read": 64,
+      "parts": 6
+    }
+  },
+  "coach": [
+    {
+      "id": "plans",
+      "kind": "ask",
+      "me": null,
+      "prompt": "Pourquoi nos projets tombent-ils toujours à l'eau ?",
+      "reply": "Leo semble souvent se justifier de manière délicate ou indirecte (comme avec le \"pomme d'Adam\" ou les repas) alors que Emma semble plus direct et parfois légèrement cynique, créant un écart d'attentes. Leo réagit par des phrases courtes et positives (\"oui\", \"oui oui\") qui pourraient sembler de l'esquive, tandis que Emma utilise des arguments humoristiques ou des corrections factuelles pour maintenir son énergie. Votre question montre une préoccupation sur la cohérence de vos relations, mais les échanges ne révèlent pas de tensions violentes ni de manipulation directe. Leo ne semble pas chercher à isoler Emma ni à le punir, ce qui élimine un risque immédiat d'intimidation. En conclusion, il est probable que ces projets échouent simplement parce qu'il y a un désaccord sur la nature même du lien entre les deux personnes, plutôt qu'une stratégie maladroite."
+    },
+    {
+      "id": "distance",
+      "kind": "ask",
+      "me": "Emma",
+      "prompt": "Est-ce que Leo prend ses distances, ou est-il juste stressé ?",
+      "reply": "Leo semble avoir des tensions émotionnelles visibles, car il a tenté de \"pousser\" Emma sur un sujet de dispute (le piment) en se disant qu'il ne le perdrait pas, ce qui suggère une stratégie de contrôle ou un besoin de validation, plutôt que du simple stress. Leo répondit plus lentement au début mais avec une grande rapidité maintenant, ce qui indique qu'il peut être très sensible et peut-être en train d'essayer de s'adapter à la réalité après des périodes d'attente. Le ton est resté joueur et les sujets communs (les films, les vols vers Lisbonne) montrent que Leo cherche probablement à maintenir l'équilibre de la relation plutôt que de créer un différend. Il semble que Leo ait des préoccupations intenses et puisse être très attente sur les relations personnelles."
+    },
+    {
+      "id": "talk",
+      "kind": "ask",
+      "me": "Emma",
+      "prompt": "Comment bien commencer la discussion de demain ?",
+      "reply": "Leo semble très fatigué et n'a pas encore eu le temps de s'organiser, ce qui crée un manque de clarté sur les plans pour la soirée. Emma a déjà tenté des excuses pour l'arrivée tardive, mais il n'y a pas encore de plan précis pour la prochaine fois. Il semble que Leo ait des idées sur les sujets (cuisine, relations), mais il ne sait pas comment les intégrer dans un nouveau cadre. Emma pourrait proposer de réviser ses excuses avec plus de légèreté et d'humour, tout en préparant un petit menu ou une activité simple pour la nuit. On pourrait aussi demander à Leo si ça va bien en parlant à sa mère, car cela pourrait réouvrir un sujet important."
+    },
+    {
+      "id": "breakup",
+      "kind": "reply",
+      "me": "Emma",
+      "prompt": "ça veut dire quoi ça ?? si tu veux rompre, dis-le directement",
+      "reply": "Here is the rewritten message, followed by an explanation of the changes.\n\n**Rewritten Message:**\n\"Ça veut dire quoi ça ? ? Si tu veux rompre, dis-le directement.\"\n\n***\n\n**Why:**\nI removed the repetition of \"ça\" and added a period after \"directement\" to create a more natural, conversational rhythm while keeping your original intent clear. I also adjusted the punctuation slightly to make it sound less like a demand and more like a friendly invitation, matching the playful but direct tone of your chat."
+    }
+  ]
+}
