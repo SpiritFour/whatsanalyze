@@ -21,12 +21,6 @@
         <!-- eslint-disable-next-line vue/no-v-html -- our own translation -->
         <span v-else v-html="$t('fileProcessing')"></span>
       </template>
-      <template #title>
-        <slot name="title">{{ $t("toolDropzone.dropTitle") }}</slot>
-      </template>
-      <template #subtitle>
-        <slot name="subtitle">{{ $t("toolDropzone.dropSubtitle") }}</slot>
-      </template>
     </ChatUploadBox>
   </div>
 </template>

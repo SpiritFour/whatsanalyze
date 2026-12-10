@@ -401,7 +401,25 @@ const passCoachGate = async (coach, me = "Jane Doe") => {
   await coach.locator(".coach__gate").waitFor({ state: "detached" });
 };
 
+/** The reader stored with the first saved chat on this device. */
+const savedMe = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const open = indexedDB.open("whatsanalyze_library");
+        open.onerror = () => resolve(null);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("chats")) return resolve(null);
+          const all = db.transaction("chats").objectStore("chats").getAll();
+          all.onsuccess = () => resolve(all.result[0]?.me ?? null);
+          all.onerror = () => resolve(null);
+        };
+      }),
+  );
+
 module.exports = {
+  savedMe,
   EXAMPLE_CHAT,
   isWarmup,
   passCoachGate,

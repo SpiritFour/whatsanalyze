@@ -15,6 +15,7 @@ const {
   stubCallable,
   test,
   zipExport,
+  savedMe,
 } = require("./fixtures");
 
 const status = (page) => page.locator(".library-status");
@@ -238,6 +239,8 @@ test.describe("continue where you left off", () => {
     const me = page.locator(".ask__chips").first().locator(".chip").first();
     await me.click();
     await expect(me).toHaveClass(/chip--on/);
+    // Stored with the saved chat before the reload.
+    await expect.poll(() => savedMe(page)).toBe(await me.textContent());
 
     await page.reload();
     await expect(page.locator("#ai-choose")).toBeVisible();

@@ -36,8 +36,6 @@
       @sample="loadSampleChat"
       @open="openSaved"
     >
-      <template v-if="dropTitle" #title>{{ dropTitle }}</template>
-      <template v-if="dropSubtitle" #subtitle>{{ dropSubtitle }}</template>
     </ChatUploadBox>
 
     <LibraryStatus
@@ -106,8 +104,6 @@ interface Props {
     | "pdf";
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
-  dropTitle?: string;
-  dropSubtitle?: string;
   multiple?: boolean;
   // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
   messenger?: string;
@@ -115,8 +111,6 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
-  dropTitle: "",
-  dropSubtitle: "",
   multiple: false,
   messenger: "whatsapp",
 });

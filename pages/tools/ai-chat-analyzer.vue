@@ -16,10 +16,6 @@
           ref="dropzone"
           tool-type="ai"
           :messenger="messenger.id"
-          :drop-title="
-            t('messengerLanding.upload', { messenger: messenger.name })
-          "
-          :drop-subtitle="isWhatsApp ? undefined : messenger.formats"
           @analyzed="onChatLoaded"
           @reset="reset"
         />
@@ -997,8 +993,11 @@ const lookingBack = computed(
 );
 
 // Which participant is "me", so the AI never asks twice.
-watch(me, (name) => {
-  if (savedId.value) void library.setMe(savedId.value, name);
+// Picked before the chat's save is done: written once it is.
+watch(me, async (name) => {
+  const chat = messages.value;
+  const id = savedId.value ?? (chat ? await library.savedIdFor(chat) : null);
+  if (id && messages.value === chat) void library.setMe(id, name);
 });
 
 // "Don't keep" or "Forget" while the reading is on screen: from here on it

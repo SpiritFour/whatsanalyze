@@ -62,12 +62,16 @@
         <span class="chat-upload__bubble">
           <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
         </span>
-        <span class="chat-upload__title">
+        <span
+          class="chat-upload__title"
+          :style="{ '--messenger-brand': helpMessenger.color }"
+        >
           <template v-if="isDragging">{{ t("fileDrop") }}</template>
-          <slot v-else name="title">{{ t("toolDropzone.dropTitle") }}</slot>
-        </span>
-        <span class="chat-upload__subtitle">
-          <slot name="subtitle">{{ t("toolDropzone.dropSubtitle") }}</slot>
+          <MessengerLabel
+            v-else
+            label="messengerLanding.upload"
+            :name="helpMessenger.name"
+          />
         </span>
       </label>
 
@@ -145,6 +149,7 @@
 import { computed, onMounted, ref, useId } from "vue";
 import { analyticsSite } from "~/composables/useAnalytics";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
+import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 
 const props = withDefaults(
@@ -340,13 +345,8 @@ defineExpose({ chooseFile });
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.3;
-}
-
-.chat-upload__subtitle {
-  display: block;
-  color: rgba(29, 29, 31, 0.68);
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
+  // The messenger's name in its colour, darkened to read on white.
+  --messenger-text: color-mix(in srgb, var(--messenger-brand) 48%, #13232b);
 }
 
 .chat-upload__actions {
@@ -354,7 +354,7 @@ defineExpose({ chooseFile });
   flex-wrap: wrap;
   gap: 0.65rem;
   justify-content: center;
-  margin-top: 1.8rem;
+  margin-top: 1.4rem;
 }
 
 .chat-upload__primary {

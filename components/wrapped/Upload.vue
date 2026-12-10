@@ -13,20 +13,6 @@
     @sample="openSample"
     @open="openSaved"
   >
-    <template #title>
-      <template v-if="messenger.id === 'whatsapp'">{{
-        t("upload.dragDrop")
-      }}</template>
-      <MessengerLabel
-        v-else
-        label="messengerLanding.upload"
-        :name="messenger.name"
-      />
-    </template>
-    <template #subtitle>
-      {{ t("upload.noServerUpload") }}
-      <bdi class="block mt-1" dir="ltr">{{ messenger.formats }}</bdi>
-    </template>
   </ChatUploadBox>
 
   <div
@@ -53,7 +39,6 @@ import {
   messengerQuery,
   type getSupportedMessenger,
 } from "~/utils/messengers/supported";
-import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { storeToRefs } from "pinia";
 import { sendFile, sendMessages } from "~/assets/workers";
 import { useStatsStore } from "~/stores/wrapped/stats";

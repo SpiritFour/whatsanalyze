@@ -1239,6 +1239,21 @@ test.describe("tools and navigation", () => {
   });
 });
 
+test("every upload box says the same thing, without file types", async ({
+  page,
+}) => {
+  for (const [path, title] of [
+    ["/", "Drop your WhatsApp chat export here"],
+    ["/tools/whatsapp-to-pdf/", "Drop your WhatsApp chat export here"],
+    ["/wrapped/?messenger=signal", "Drop your Signal chat export here"],
+  ]) {
+    await page.goto(path);
+    const drop = page.locator("label.chat-upload__drop").first();
+    await expect(drop).toHaveText(title);
+    await expect(drop).not.toContainText(".zip");
+  }
+});
+
 test.describe("the error page", () => {
   test("carries the site chrome and a way out", async ({ page }) => {
     const response = await page.goto("/this-route-does-not-exist");

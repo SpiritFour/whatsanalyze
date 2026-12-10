@@ -78,16 +78,6 @@
           @new_messages="uploadedMessages"
           @open="openSaved"
         >
-          <template #title>
-            <MessengerLabel
-              label="messengerLanding.upload"
-              :name="selectedMessenger.name"
-            />
-          </template>
-          <template #subtitle>
-            <!-- File names read left to right, in Hebrew too. -->
-            <bdi dir="ltr">{{ selectedMessenger.formats }}</bdi>
-          </template>
         </FileHandler>
 
         <LibraryStatus

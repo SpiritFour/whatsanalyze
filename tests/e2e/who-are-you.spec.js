@@ -3,7 +3,7 @@
  * box right after an upload or a saved chat is picked, kept with the saved
  * chat, and read by Wrapped and the PDF, so no page asks twice.
  */
-const { EXAMPLE_CHAT, expect, gaEvents, test } = require("./fixtures");
+const { EXAMPLE_CHAT, expect, gaEvents, savedMe, test } = require("./fixtures");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
 const stepTo = async (page, target, max = 30) => {
@@ -18,23 +18,6 @@ const meAnswered = async (page) =>
   (await gaEvents(page))
     .filter((event) => event.name === "me_answered")
     .map((event) => event.params);
-
-/** The reader stored with the first saved chat on this device. */
-const savedMe = (page) =>
-  page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const open = indexedDB.open("whatsanalyze_library");
-        open.onerror = () => resolve(null);
-        open.onsuccess = () => {
-          const db = open.result;
-          if (!db.objectStoreNames.contains("chats")) return resolve(null);
-          const all = db.transaction("chats").objectStore("chats").getAll();
-          all.onsuccess = () => resolve(all.result[0]?.me ?? null);
-          all.onerror = () => resolve(null);
-        };
-      }),
-  );
 
 const bubble = (page, author) =>
   page.locator(".first-bubble").filter({
