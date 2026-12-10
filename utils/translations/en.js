@@ -880,7 +880,6 @@ export default {
   name: "Name is required",
   email: "E-mail must be valid",
   rating: "Rating is required",
-  known: "Known from:",
   backupWhatsApp: "Backup your WhatsApp Data",
   exportAsPDF: "Save your chat as PDF",
   convertToPDF: "Convert your exported WhatsApp data to PDF",
@@ -1223,36 +1222,6 @@ export default {
   subscriptionPriceAfter: "{price}/month",
   chooseSubscription: "Subscribe Now",
   then: "then",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "Your WhatsApp year, wrapped up in stunning insights! Discover your top chat buddies, most active times, and fun facts about your conversations.",
-  analyzeSafely:
-    "Analyze your chats safely: All processing happens locally in your browser—your data never leaves your device.",
-  ctaButton: "Get Started",
-  featuresTitle: "What’s in Your WhatsApp Wrapped?",
-  featuresList: {
-    topChatters: "📊 Top Chatters: See who you talked to the most this year.",
-    peakTimes: "⏰ Peak Times: Discover when you're most active.",
-    mostUsedEmojis:
-      "😂 Most Used Emojis: Find out which emojis you just can't stop using.",
-    messageInsights:
-      "💬 Message Insights: View message counts, word counts, and patterns over time.",
-    groupChats:
-      "👥 Group Chats: Dive into group dynamics and uncover who's most vocal.",
-  },
-  ctaSectionTitle: "Discover Your WhatsApp Story",
-  ctaSectionText:
-    "Curious about who you’ve messaged the most this year or what your top emoji is? Uncover fun facts, hidden patterns, and engaging insights about your WhatsApp chats with just a click.",
-  funFactsTitle: "Fun Facts About WhatsApp Chats",
-  funFactsIntro:
-    "Did you know that the average person sends over 42 messages a day on WhatsApp? Or that emojis make up over 20% of all messages?",
-  funFactsList: {
-    longestChat:
-      "🎉 Longest group chat conversation lasted over 36 hours nonstop!",
-    topEmoji:
-      "😂 Most used emoji of {currentYear}? The laughing face with tears of joy!",
-    busiestDay: "📅 The busiest WhatsApp day of the year: New Year's Eve.",
-  },
   toolsHub: {
     supportTitle: "This sounds serious. You don't have to handle it alone.",
     supportText:
