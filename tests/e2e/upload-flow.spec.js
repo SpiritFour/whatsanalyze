@@ -98,6 +98,27 @@ test.describe("the upload flow", () => {
       box(page).getByTestId("upload-direct").click(),
     ]);
     expect(chooser).toBeTruthy();
+    await expect(box(page).getByTestId("upload-direct")).toHaveText(
+      "Click to upload directly",
+    );
+  });
+
+  test("the box's icon, title and empty space open the file picker too", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    for (const click of [
+      () => box(page).locator(".chat-upload__bubble").click(),
+      () => box(page).locator(".chat-upload__title").click(),
+      () => box(page).click({ position: { x: 12, y: 12 } }),
+    ]) {
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        click(),
+      ]);
+      expect(chooser).toBeTruthy();
+    }
+    await expect(flow(page)).toBeHidden();
   });
 
   test("offers the sample on the export steps", async ({ page }) => {

@@ -1482,7 +1482,7 @@ export default {
   uploadFlow: {
     skip: "Skip to upload",
     reportTitle: "Get your {messenger} analytics report",
-    direct: "Upload a file directly",
+    direct: "Click to upload directly",
     showSample: "Show me a sample first",
     privateLine: "100% private – data on your device",
     tryNow: "Analyze your chat now",

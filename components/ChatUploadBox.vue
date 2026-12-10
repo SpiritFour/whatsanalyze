@@ -13,6 +13,7 @@
     @dragover.prevent="isDragging = true"
     @dragleave.prevent="isDragging = false"
     @drop.prevent="onDrop"
+    @click.self="pickFromBox"
   >
     <input
       :id="fileInputId"
@@ -38,17 +39,25 @@
     <!-- Waiting for a file: "Analyze your chat now" walks through which app, how to export
          and the upload (components/UploadFlow.vue). A file dropped on the box
          is taken straight away. -->
-    <div v-else class="chat-upload__idle">
-      <span class="chat-upload__bubble">
-        <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
-      </span>
-      <p
-        class="chat-upload__title"
-        :style="{ '--messenger-brand': helpMessenger.color }"
+    <div v-else class="chat-upload__idle" @click.self="pickFromBox">
+      <!-- The icon and title open the file picker too: a label, so it works
+           before the page has loaded and on iOS Safari. -->
+      <label
+        :for="fileInputId"
+        class="chat-upload__pick"
+        data-testid="upload-pick-area"
       >
-        <template v-if="isDragging">{{ t("fileDrop") }}</template>
-        <MessengerLabel v-else :label="title" :name="helpMessenger.name" />
-      </p>
+        <span class="chat-upload__bubble">
+          <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
+        </span>
+        <span
+          class="chat-upload__title"
+          :style="{ '--messenger-brand': helpMessenger.color }"
+        >
+          <template v-if="isDragging">{{ t("fileDrop") }}</template>
+          <MessengerLabel v-else :label="title" :name="helpMessenger.name" />
+        </span>
+      </label>
 
       <!-- The chat on screen below, when the page shows one (the tools) -->
       <p v-if="current" class="chat-upload__current" role="status">
@@ -78,6 +87,7 @@
         class="chat-upload__direct"
         data-testid="upload-direct"
       >
+        <v-icon size="16">mdi-file-upload-outline</v-icon>
         {{ t("uploadFlow.direct") }}
       </label>
 
@@ -234,6 +244,11 @@ function sampleFromFlow() {
   emit("sample");
 }
 
+/** A tap on the box's empty space opens the file picker. */
+function pickFromBox() {
+  if (!props.loading) fileInput.value?.click();
+}
+
 /** A backup of the saved chats is restored by dropping or picking it here. */
 async function restoreBackup(file: File) {
   try {
@@ -320,6 +335,17 @@ defineExpose({ chooseFile: () => openFlow(1) });
   align-items: center;
 }
 
+.chat-upload__pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+
+  &:hover .chat-upload__bubble {
+    background: rgba(33, 166, 141, 0.18);
+  }
+}
+
 .chat-upload__bubble {
   width: 64px;
   height: 64px;
@@ -382,17 +408,26 @@ defineExpose({ chooseFile: () => openFlow(1) });
 }
 
 .chat-upload__direct {
-  margin-top: 0.7rem;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  color: #6b7a76;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding: 5px 12px;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #5f6b68;
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover,
   &:focus-visible {
-    color: #3d4a46;
-    background: rgba(0, 0, 0, 0.04);
+    color: #157a67;
+    border-color: rgba(33, 166, 141, 0.35);
+    background: rgba(33, 166, 141, 0.06);
   }
 }
 

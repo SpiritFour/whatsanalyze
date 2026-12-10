@@ -1133,7 +1133,7 @@ export default {
   uploadFlow: {
     skip: "Passer à l’import",
     reportTitle: "Obtiens ton rapport d’analyse {messenger}",
-    direct: "Importer un fichier directement",
+    direct: "Clique pour importer directement",
     showSample: "Voir d’abord un exemple",
     privateLine: "100 % privé – données sur ton appareil",
     tryNow: "Analyse ton chat",

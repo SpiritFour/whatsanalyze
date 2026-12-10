@@ -1115,7 +1115,7 @@ export default {
   uploadFlow: {
     skip: "Vai al caricamento",
     reportTitle: "Ottieni il tuo report di analisi {messenger}",
-    direct: "Carica direttamente un file",
+    direct: "Clicca per caricare direttamente",
     showSample: "Mostrami prima un esempio",
     privateLine: "100% privato – dati sul tuo dispositivo",
     tryNow: "Analizza la tua chat ora",

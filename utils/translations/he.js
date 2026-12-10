@@ -1424,7 +1424,7 @@ export default {
   uploadFlow: {
     skip: "דלגו להעלאה",
     reportTitle: "קבלו את דוח הניתוח של {messenger}",
-    direct: "העלאת קובץ ישירות",
+    direct: "לחצו להעלאה ישירה",
     showSample: "הראו לי קודם דוגמה",
     privateLine: "100% פרטי – הנתונים במכשיר שלך",
     tryNow: "נתחו את הצ׳אט עכשיו",

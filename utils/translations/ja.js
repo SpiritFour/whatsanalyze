@@ -1483,7 +1483,7 @@ export default {
   uploadFlow: {
     skip: "アップロードへ進む",
     reportTitle: "{messenger}の分析レポートを見る",
-    direct: "ファイルを直接アップロード",
+    direct: "クリックして直接アップロード",
     showSample: "先にサンプルを見る",
     privateLine: "100%プライベート – データはあなたの端末に",
     tryNow: "今すぐチャットを分析",

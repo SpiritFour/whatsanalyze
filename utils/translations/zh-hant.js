@@ -1382,7 +1382,7 @@ export default {
   uploadFlow: {
     skip: "直接上傳",
     reportTitle: "取得你的 {messenger} 分析報告",
-    direct: "直接上傳檔案",
+    direct: "點此直接上傳",
     showSample: "先看範例",
     privateLine: "100% 私密 – 資料留在你的裝置上",
     tryNow: "立即分析你的聊天",
