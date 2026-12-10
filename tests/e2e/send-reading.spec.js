@@ -108,7 +108,10 @@ test("sends a reading about the two of them, and the other person gets their own
   const text = decodeURIComponent(href.slice(WHATSAPP.length));
   expect(text).toBe((await message.textContent()).trim());
   const link = text.match(/https?:\/\/\S+/)[0];
-  expect(link).toMatch(/\/s\/?#[A-Za-z0-9_-]{80}$/);
+  // Tagged as a share, the key after the # where the server never sees it.
+  expect(link).toMatch(
+    /\/s\/?\?utm_source=ai_reading&utm_medium=share#[A-Za-z0-9_-]{80}$/,
+  );
   // The store holds ciphertext only: no name, no reading.
   expect(docs.size).toBe(1);
   const stored = JSON.stringify([...docs.values()]);
@@ -145,7 +148,9 @@ test("sends a reading about the two of them, and the other person gets their own
     ai_question: "better",
     method: "whatsapp",
   });
-  expect(JSON.stringify(sent)).not.toMatch(/Jane|John|wa\.me|\/s\/?#/);
+  expect(JSON.stringify(sent)).not.toMatch(
+    /Jane|John|wa\.me|\/s\/?(\?[^#]*)?#/,
+  );
 
   // John, on his own phone, opens it.
   await stubShareStore(otherPerson.context(), docs);
@@ -209,7 +214,7 @@ test("sends a reading about the two of them, and the other person gets their own
 
   const events = await gaEvents(otherPerson);
   expect(events.find((e) => e.name === "ai_analysis_started").params).toEqual(
-    expect.objectContaining({ ai_question: "better", source: "shared" }),
+    expect.objectContaining({ ai_question: "better", origin: "shared" }),
   );
   expect(events.filter((e) => e.name === "ai_share_converted")).toEqual([
     {

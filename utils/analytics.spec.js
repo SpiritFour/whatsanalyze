@@ -41,3 +41,35 @@ describe("cleanPath and contentGroupFor", () => {
     expect(contentGroupFor("/es/")).toBe("/");
   });
 });
+
+/**
+ * GA4 reads event parameters named like a traffic source (source, medium,
+ * campaign, term, content) as the session's own source, so a button's name
+ * would replace where the visitor came from. Our own "where" is `origin`.
+ */
+describe("event parameters", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const RESERVED = /[{,]\s*(source|medium|campaign|term|content)\s*[,:}]/;
+
+  const files = (dir) =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) return files(full);
+      return /\.(ts|js|vue)$/.test(entry.name) && !/\.spec\./.test(entry.name)
+        ? [full]
+        : [];
+    });
+
+  it("never use a name GA4 takes for the traffic source", () => {
+    const root = path.join(__dirname, "..");
+    const offenders = ["composables", "components", "pages", "utils", "plugins"]
+      .flatMap((dir) => files(path.join(root, dir)))
+      .flatMap((file) =>
+        (fs.readFileSync(file, "utf8").match(/trackEvent\([\s\S]*?\);/g) || [])
+          .filter((call) => RESERVED.test(call))
+          .map((call) => `${path.relative(root, file)}: ${call.slice(0, 80)}`),
+      );
+    expect(offenders).toEqual([]);
+  });
+});

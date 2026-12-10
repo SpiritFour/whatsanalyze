@@ -523,10 +523,11 @@ export default {
           checkoutType: "subscription",
           source: "subscribe_page",
           sourcePage: this.origin,
-          fetchUrl: () =>
+          fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
               cancelUrl: `${returnPath}?canceled=true${from}`,
+              sourcePage,
             }),
         });
       } catch (err) {
