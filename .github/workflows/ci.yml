@@ -111,6 +111,10 @@ jobs:
       options: --ipc=host
     # A job takes ~7 min. Without a limit a hung step holds it for 6 hours.
     timeout-minutes: 30
+    # Steps in a container run with sh unless told otherwise; they use bash.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
