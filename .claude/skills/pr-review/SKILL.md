@@ -50,8 +50,8 @@ A docs, test or CI change has nothing to try: say so.
   (the repo is public);
 - it contradicts a line in `decisions.md`.
 
-Otherwise **OK**. If a change looks deliberate but its reason isn't obvious
-from the code, give OK and start the notes with an alert, one line each:
+Otherwise **OK**. Alert only when a person should stop and confirm the
+intent, one line each at the top of the notes:
 
 ```
 🚨 Ensure this was changed on purpose: <what changed, in a few words>
@@ -60,17 +60,23 @@ from the code, give OK and start the notes with an alert, one line each:
 Alert, don't hold, when the PR:
 
 - removes or hides something visitors have today;
-- changes a money page: `/`, `/subscribe`, the paywall, prices or pricing
-  text, the PDF dialog, the AI analyzer;
+- changes what a money page says or does: `/`, `/subscribe`, the paywall,
+  prices or pricing text, the PDF dialog, the AI analyzer;
 - removes or renames a GA4 event;
 - changes something outside what its title says.
+
+Don't alert on an obvious improvement whose reason is clear without asking:
+a page translated into its own language, a typo or broken link fixed,
+unused code or keys removed, a test or CI fix. A French page showing French
+needs no alert, even on a money page.
 
 ## 4. Post
 
 Write the notes to `test-results/review-<N>.md` (git ignores it): the
-alerts first, then two or three lines on what changes for a visitor and
-what you tried. Note a changed feature that has no test. Words only, no figures or private details: the comment is
-public.
+alerts, if any, then at most two short lines: what changes for a visitor
+(or "nothing") and what you tried. Add a line only for a changed feature
+that has no test, or a check you couldn't do. Words only, no figures or
+private details: the comment is public.
 
 ```bash
 pnpm ai-review <N> OK test-results/review-<N>.md     # or HOLD
