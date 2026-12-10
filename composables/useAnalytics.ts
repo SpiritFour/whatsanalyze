@@ -895,6 +895,14 @@ export const analyticsWrapped = {
     trackEvent("wrapped_guess", { question, correct });
   },
 
+  /**
+   * The answer to "Which one is you?" on the first slide of the reader's own
+   * story: a name picked or skipped, and how many people there were to pick.
+   */
+  meAnswered(picked: boolean, peopleCount: number) {
+    trackEvent("wrapped_me_answered", { picked, people_count: peopleCount });
+  },
+
   /** The made-up chat's story, opened from the landing page. */
   sampleOpened() {
     trackEvent("wrapped_sample_opened");

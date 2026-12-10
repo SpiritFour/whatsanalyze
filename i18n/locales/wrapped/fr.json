@@ -453,6 +453,12 @@
     "story": {
       "hint": "Touche pour continuer · maintiens pour mettre en pause",
       "sampleBadge": "Chat d'exemple",
+      "you": "toi",
+      "me": {
+        "askTitle": "Lequel, c’est toi ?",
+        "askText": "Comme ça, la story sait qui est « toi ». Seulement sur cet appareil.",
+        "skip": "Passer"
+      },
       "picture": {
         "askTitle": "Une image de votre conversation pour la fin ?",
         "askText": "Une IA lit ta conversation et la dessine en illustration à partager à la fin. Elle ne reçoit que des extraits anonymisés : les noms deviennent « Personne A », les numéros de téléphone et les liens sont retirés. Ils sont envoyés à OpenAI et ne sont pas conservés. Gratuit.",

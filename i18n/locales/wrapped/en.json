@@ -453,6 +453,12 @@
     "story": {
       "hint": "Tap to continue · hold to pause",
       "sampleBadge": "Sample chat",
+      "you": "you",
+      "me": {
+        "askTitle": "Which one is you?",
+        "askText": "Then the story knows who “you” is. Only on this device.",
+        "skip": "Skip"
+      },
       "picture": {
         "askTitle": "A picture of your chat for the end?",
         "askText": "An AI reads your chat and draws it as an illustration you can share at the end. It only gets anonymized excerpts: names become “Person A”, phone numbers and links are removed. They go to OpenAI and aren't stored. Free.",

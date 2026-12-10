@@ -453,6 +453,12 @@
     "story": {
       "hint": "Toca para continuar · mantém premido para pausar",
       "sampleBadge": "Conversa de exemplo",
+      "you": "você",
+      "me": {
+        "askTitle": "Qual é você?",
+        "askText": "Assim a história sabe quem é “você”. Só neste dispositivo.",
+        "skip": "Pular"
+      },
       "picture": {
         "askTitle": "Uma imagem da vossa conversa para o fim?",
         "askText": "Uma IA lê a tua conversa e desenha-a como uma ilustração que podes partilhar no fim. Só recebe excertos anonimizados: os nomes passam a “Pessoa A” e os números de telefone e links são removidos. Vão para a OpenAI e não são guardados. Grátis.",

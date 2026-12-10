@@ -71,6 +71,11 @@ const openOwnStory = async (page) => {
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
   await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+  // "Which one is you?" comes first; these tests are about the picture.
+  await page
+    .getByTestId("me-question")
+    .getByRole("button", { name: "Skip" })
+    .click();
 };
 
 test.describe("Wrapped's illustrated share picture", () => {
