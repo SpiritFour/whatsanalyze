@@ -418,6 +418,13 @@ watch(
   margin-left: auto;
 }
 
+// The prerendered page holds an empty placeholder where the browser-only
+// buttons go. Without this it takes a gap and the links jump once the page
+// loads.
+.site-header__actions > span:empty {
+  display: none;
+}
+
 .site-header__library {
   display: inline-flex;
   align-items: center;
