@@ -977,13 +977,13 @@ export default {
       font-size: 1rem;
     }
 
-    :deep(.file-handler__bubble) {
+    :deep(.chat-upload__bubble) {
       width: 44px;
       height: 44px;
       margin-bottom: 0.6rem;
     }
 
-    :deep(.file-handler__actions) {
+    :deep(.chat-upload__actions) {
       margin-top: 1.1rem;
     }
   }

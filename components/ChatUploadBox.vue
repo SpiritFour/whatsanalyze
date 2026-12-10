@@ -282,7 +282,7 @@ defineExpose({ chooseFile });
   color: #1d1d1f;
   border: 2px dashed rgba(29, 29, 31, 0.16);
   border-radius: 20px;
-  padding: clamp(1.6rem, 5vw, 2.6rem) clamp(1.2rem, 3vw, 2rem);
+  padding: clamp(0.8rem, 3vw, 2rem) clamp(1rem, 2vw, 1.5rem);
   text-align: center;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
@@ -339,21 +339,22 @@ defineExpose({ chooseFile });
   font-size: clamp(1.15rem, 2.5vw, 1.35rem);
   font-weight: 700;
   letter-spacing: -0.015em;
-  margin-bottom: 0.5rem;
+  line-height: 1.3;
 }
 
 .chat-upload__subtitle {
   display: block;
   color: rgba(29, 29, 31, 0.68);
   font-size: 0.95rem;
-  margin-bottom: 1.4rem;
+  margin-top: 0.5rem;
 }
 
 .chat-upload__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.65rem;
   justify-content: center;
+  margin-top: 1.8rem;
 }
 
 .chat-upload__primary {
