@@ -88,7 +88,7 @@ test.describe("Wrapped's picture test", () => {
     expect(events.map((e) => e.name)).not.toContain("wrapped_picture");
     expect(
       events.find((e) => e.name === "wrapped_results_viewed").params,
-    ).toMatchObject({ source: "own_upload", picture_arm: "control" });
+    ).toMatchObject({ origin: "own_upload", picture_arm: "control" });
     expect(
       events.find((e) => e.name === "wrapped_card_shared").params,
     ).toMatchObject({ picture: false, link: true, picture_arm: "control" });
@@ -192,7 +192,7 @@ test.describe("Wrapped's picture test", () => {
       (await gaEvents(otherPerson)).find(
         (e) => e.name === "wrapped_results_viewed",
       ).params,
-    ).toMatchObject({ source: "shared_link", share_ref: "wp_ai_link" });
+    ).toMatchObject({ origin: "shared_link", share_ref: "wp_ai_link" });
 
     // "Make yours", counted for that share
     const makeYours = otherPerson.getByTestId("make-yours");
@@ -216,7 +216,7 @@ test.describe("Wrapped's picture test", () => {
       )
       .toContainEqual(
         expect.objectContaining({
-          source: "own_upload",
+          origin: "own_upload",
           share_ref: "wp_ai_link",
           picture_arm: "control",
         }),
@@ -233,7 +233,7 @@ test.describe("Wrapped's picture test", () => {
     expect(
       (await gaEvents(page)).find((e) => e.name === "wrapped_results_viewed")
         .params,
-    ).toMatchObject({ source: "own_upload", share_ref: "wp_ai_picture" });
+    ).toMatchObject({ origin: "own_upload", share_ref: "wp_ai_picture" });
   });
 
   test("a team member can pick a group with the page's query", async ({

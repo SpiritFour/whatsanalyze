@@ -11,6 +11,10 @@ export interface CheckoutAnalytics {
   device?: string;
   /** The app whose built-in browser the checkout started in, if any. */
   app?: string;
+  /** The canonical page the checkout started from, e.g. "/tools/whatsapp-to-pdf/". */
+  sourcePage?: string;
+  /** The visitor's first_landing user property: the page of their first visit. */
+  firstLanding?: string;
 }
 
 // The same lists as utils/checkoutDevice.js. Anything else is dropped: anyone
@@ -37,7 +41,15 @@ const APPS = new Set([
  */
 export const analyticsMetadata = (analytics?: CheckoutAnalytics | null) => {
   const metadata: Record<string, string> = {};
-  const { clientId, sessionId, contentGroup, device, app } = analytics || {};
+  const {
+    clientId,
+    sessionId,
+    contentGroup,
+    device,
+    app,
+    sourcePage,
+    firstLanding,
+  } = analytics || {};
 
   if (typeof clientId === "string" && clientId) {
     metadata.ga_client_id = clientId.slice(0, 100);
@@ -54,6 +66,14 @@ export const analyticsMetadata = (analytics?: CheckoutAnalytics | null) => {
   }
   if (typeof app === "string" && APPS.has(app)) {
     metadata.checkout_app = app;
+  }
+  // Where the checkout started and where the visitor first landed, so the
+  // purchase (and every renewal) can be attributed to those pages.
+  if (typeof sourcePage === "string" && sourcePage) {
+    metadata.source_page = sourcePage.slice(0, 100);
+  }
+  if (typeof firstLanding === "string" && firstLanding) {
+    metadata.first_landing = firstLanding.slice(0, 100);
   }
 
   return metadata;

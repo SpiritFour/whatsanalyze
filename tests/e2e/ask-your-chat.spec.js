@@ -245,6 +245,6 @@ test("after the last free question the AI nudges to Pro", async ({ page }) => {
   await cta.click();
   await expect(page).toHaveURL(/\/subscribe/);
   expect(await events(page, "pricing_cta_click")).toEqual([
-    expect.objectContaining({ source: "coach" }),
+    expect.objectContaining({ origin: "coach" }),
   ]);
 });
