@@ -512,8 +512,9 @@ const checks = {
     await waitFor(
       () =>
         safari.run(`
-          const names = document.querySelector(".cover-names");
-          if (names) return names.textContent.trim();
+          // The progress bars, not the cover: the story may have played
+          // on past the cover by the time this looks.
+          if (document.querySelector(".story-progress__fill")) return true;
           document.querySelector('[data-testid="wrapped-sample"]')?.click();
           return null;`),
       30_000,
@@ -526,9 +527,11 @@ const checks = {
     const area = await safari.run(`
       const r = document.querySelector(".story-progress + div").getBoundingClientRect();
       return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };`);
+    // The right edge and the upper part of the story: a guess slide has
+    // answer buttons across the middle, and a tap on a button doesn't step.
     const right = {
-      x: area.x + Math.round(area.w * 0.8),
-      y: area.y + Math.round(area.h / 2),
+      x: area.x + Math.round(area.w * 0.93),
+      y: area.y + Math.round(area.h * 0.2),
     };
     const middle = { x: area.x + Math.round(area.w / 2), y: right.y };
     const state = () =>
@@ -569,7 +572,10 @@ const checks = {
       error.blocked = true;
       throw error;
     }
-    if (afterTaps.filled - before.filled !== 6) {
+    // The story plays on by itself (a slide every ~6 s), so one more slide
+    // may pass in these two seconds. Fewer than six is taps lost to zoom.
+    const moved = afterTaps.filled - before.filled;
+    if (moved < 6 || moved > 7) {
       problems.push(
         `six fast taps moved ${afterTaps.filled - before.filled} slides`,
       );
