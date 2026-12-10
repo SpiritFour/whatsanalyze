@@ -1121,6 +1121,7 @@ export default {
     reportTitle: "Receba seu relatório de análise do {messenger}",
     direct: "Enviar um arquivo diretamente",
     showSample: "Ver um exemplo primeiro",
+    privateLine: "100% privado – dados no seu dispositivo",
     tryNow: "Experimente agora",
     sample: "Ou veja primeiro uma conversa de exemplo",
     progress: "{step} de {total}",

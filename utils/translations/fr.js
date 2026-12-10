@@ -1135,6 +1135,7 @@ export default {
     reportTitle: "Obtiens ton rapport d’analyse {messenger}",
     direct: "Importer un fichier directement",
     showSample: "Voir d’abord un exemple",
+    privateLine: "100 % privé – données sur ton appareil",
     tryNow: "Essayer maintenant",
     sample: "Ou voir d’abord une conversation d’exemple",
     progress: "{step} sur {total}",

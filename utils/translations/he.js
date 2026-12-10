@@ -1426,6 +1426,7 @@ export default {
     reportTitle: "קבלו את דוח הניתוח של {messenger}",
     direct: "העלאת קובץ ישירות",
     showSample: "הראו לי קודם דוגמה",
+    privateLine: "100% פרטי – הנתונים במכשיר שלך",
     tryNow: "נסו עכשיו",
     sample: "או צפו קודם בצ'אט לדוגמה",
     progress: "{step} מתוך {total}",

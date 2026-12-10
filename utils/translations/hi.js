@@ -1478,6 +1478,7 @@ export default {
     reportTitle: "अपनी {messenger} एनालिटिक्स रिपोर्ट पाएँ",
     direct: "सीधे फ़ाइल अपलोड करें",
     showSample: "पहले एक नमूना दिखाएँ",
+    privateLine: "100% निजी – डेटा आपके डिवाइस पर",
     tryNow: "अभी आज़माएँ",
     sample: "या पहले एक सैंपल चैट देखें",
     progress: "{total} में से {step}",

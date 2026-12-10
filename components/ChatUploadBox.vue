@@ -106,6 +106,11 @@
         <v-icon size="18">mdi-play-circle-outline</v-icon>
         {{ t("uploadFlow.sample") }}
       </button>
+
+      <p class="chat-upload__private">
+        <v-icon size="14">mdi-lock-outline</v-icon>
+        {{ t("uploadFlow.privateLine") }}
+      </p>
     </div>
 
     <!-- What went wrong, with the way to the export steps -->
@@ -393,6 +398,15 @@ defineExpose({ chooseFile: () => openFlow(1) });
     background: #2ab89c;
     transform: translateY(-1px);
   }
+}
+
+.chat-upload__private {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: #6b7a76;
 }
 
 .chat-upload__direct {

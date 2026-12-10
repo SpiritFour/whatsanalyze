@@ -1485,6 +1485,7 @@ export default {
     reportTitle: "{messenger}の分析レポートを見る",
     direct: "ファイルを直接アップロード",
     showSample: "先にサンプルを見る",
+    privateLine: "100%プライベート – データはあなたの端末に",
     tryNow: "今すぐ試す",
     sample: "まずはサンプルのチャットを見る",
     progress: "{step} / {total}",

@@ -1484,6 +1484,7 @@ export default {
     reportTitle: "Get your {messenger} analytics report",
     direct: "Upload a file directly",
     showSample: "Show me a sample first",
+    privateLine: "100% private – data on your device",
     tryNow: "Try now",
     sample: "Or see a sample chat first",
     progress: "{step} of {total}",

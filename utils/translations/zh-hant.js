@@ -1384,6 +1384,7 @@ export default {
     reportTitle: "取得你的 {messenger} 分析報告",
     direct: "直接上傳檔案",
     showSample: "先看範例",
+    privateLine: "100% 私密 – 資料留在你的裝置上",
     tryNow: "立即試用",
     sample: "或先看看範例聊天",
     progress: "第 {step} 步，共 {total} 步",
