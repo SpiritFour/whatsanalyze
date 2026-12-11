@@ -857,8 +857,12 @@ export const analyticsWrapped = {
     trackEvent("free_reminder_requested");
   },
 
-  storyShared(method: "native" | "copy" | "whatsapp") {
-    trackEvent("story_shared", { method });
+  /**
+   * `arm`: the sharer's group in the picture test (utils/wrapped/pictureTest.js),
+   * on their own story.
+   */
+  storyShared(method: "native" | "copy" | "whatsapp", arm?: string | null) {
+    trackEvent("story_shared", { method, picture_arm: arm });
   },
 
   /**
@@ -866,14 +870,51 @@ export const analyticsWrapped = {
    * it was the illustrated picture rather than the plain card, so link
    * visits per share (utm_content picture/plain) can be told apart. `link`:
    * the story's own link went with it (the finale's box, on by default).
+   * `arm`: the sharer's group in the picture test, on their own story.
    */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
     method: "native" | "download",
     picture = false,
     link = false,
+    arm?: string | null,
   ) {
-    trackEvent("wrapped_card_shared", { card, method, picture, link });
+    trackEvent("wrapped_card_shared", {
+      card,
+      method,
+      picture,
+      link,
+      picture_arm: arm,
+    });
+  },
+
+  /**
+   * The reader's group in the picture test (utils/wrapped/pictureTest.js),
+   * on each of their own stories: kept as the user property
+   * `wrapped_picture_test`, and sent as an event when it is first drawn.
+   */
+  pictureTest(test: string, arm: string, assigned: boolean) {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { wrapped_picture_test: arm });
+    if (assigned) trackEvent("wrapped_test_assigned", { test, arm });
+  },
+
+  /**
+   * "Make yours" at the end of someone else's story or the sample.
+   * `shareRef`: the tag of the shared link the visit came in on.
+   */
+  makeYours(from: "shared" | "sample", shareRef?: string | null) {
+    trackEvent("wrapped_make_yours", { from, share_ref: shareRef });
+  },
+
+  /**
+   * A chat uploaded on Wrapped became a story: a new Wrapped. Never the
+   * sample, a saved chat opened again or a reload. `shareRef`: the tag of
+   * the shared link this visit came in on, so the story counts for that
+   * share.
+   */
+  uploaded(shareRef?: string | null) {
+    trackEvent("wrapped_uploaded", { share_ref: shareRef });
   },
 
   /**
@@ -920,9 +961,21 @@ export const analyticsWrapped = {
     trackEvent("wrapped_sample_opened");
   },
 
-  resultsViewed(isShared: boolean) {
+  /**
+   * A story opened. `arm`: the reader's group in the picture test, on their
+   * own story. `shareRef`: on a shared story, the tag of the link it came
+   * from. An own story's view never carries it: the sample or a saved chat
+   * opened again would count as new Wrappeds (`uploaded` counts those).
+   */
+  resultsViewed(
+    isShared: boolean,
+    arm?: string | null,
+    shareRef?: string | null,
+  ) {
     trackEvent("wrapped_results_viewed", {
       origin: isShared ? "shared_link" : "own_upload",
+      picture_arm: arm,
+      share_ref: isShared ? shareRef : undefined,
     });
   },
 };

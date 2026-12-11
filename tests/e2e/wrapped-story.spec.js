@@ -141,7 +141,9 @@ test.describe("the Wrapped story", () => {
     const message = new URL(href).searchParams.get("text");
     expect(message).toContain("Can you guess who texts more?");
     const storyUrl = message.match(/https?:\/\/\S+/)[0];
-    expect(storyUrl).toContain("utm_medium=whatsapp#s=");
+    // Tagged with the sharer's group in the picture test, and as a link
+    // without an image
+    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp_ai_link#s=");
     // The key travels in the fragment, short enough not to swamp the chat.
     expect(new URL(storyUrl).hash.length).toBeLessThan(110);
 

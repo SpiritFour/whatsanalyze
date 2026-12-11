@@ -35,6 +35,15 @@ const preparePage = async (page) => {
   // Without this the suite reads whatever language the browser asks for.
   await page.addInitScript(() => {
     localStorage.setItem("i18n_redirected", "en");
+    // Wrapped's picture test (utils/wrapped/pictureTest.js) draws a group
+    // at random: the suite reads the group that gets the picture, unless a
+    // test puts the device in another one.
+    if (!localStorage.getItem("whatsanalyze_wrapped_test")) {
+      localStorage.setItem(
+        "whatsanalyze_wrapped_test",
+        JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
+      );
+    }
   });
   // The context too, for the tests that open a second tab in it.
   await blockThirdParty(page.context());

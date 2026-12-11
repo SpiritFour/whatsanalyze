@@ -62,9 +62,12 @@ const fakeShareSheet = async (page) => {
   return stubShareStore(page.context());
 };
 
-/** The story's own link, as it goes with the share image. */
+/**
+ * The story's own link, as it goes with the share image, tagged with the
+ * sharer's group in the picture test (the suite's: `ai`).
+ */
 const STORY_LINK =
-  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)#\S+/;
+  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)&ref=wp_ai_\1#\S+/;
 
 const openOwnStory = async (page) => {
   await page.goto("/wrapped/");
@@ -125,7 +128,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     // encrypted story is uploaded so the link opens
     expect(shared.text).toContain("I wrapped our chat");
     expect(shared.text).toMatch(STORY_LINK);
-    expect(shared.text).toContain("utm_content=picture#");
+    expect(shared.text).toContain("utm_content=picture&ref=wp_ai_picture#");
     await expect.poll(() => docs.size).toBeGreaterThan(0);
 
     const events = await gaEvents(page);
@@ -151,7 +154,12 @@ test.describe("Wrapped's illustrated share picture", () => {
     });
     expect(
       events.find((e) => e.name === "wrapped_card_shared").params,
-    ).toMatchObject({ card: "summary", picture: true, link: true });
+    ).toMatchObject({
+      card: "summary",
+      picture: true,
+      link: true,
+      picture_arm: "ai",
+    });
 
     // Asked once: the next story gets its picture without asking again. The
     // same chat again shows the picture kept with it on this device, rather
