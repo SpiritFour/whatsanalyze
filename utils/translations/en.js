@@ -1881,6 +1881,12 @@ export default {
       "Export your chat from WhatsApp in a few taps and pick the file. Your first reading is a free preview, ready in about 20 seconds, and the chat is anonymized on your device before any AI sees it.",
     sampleYoursButton: "Choose my chat file",
     sampleYoursGuide: "No export yet? Here's how",
+    sampleNoteLocal:
+      "Sample chat: private mode's readings of it were made in advance on its model, so there's nothing to download to try it.",
+    privateSample: "Sample ready, no download",
+    sampleReportLocal:
+      "This is what private mode's model ({model}) wrote about the sample chat, made in advance and not edited. With your own chat, it downloads once (about {gb} GB) and reads the chat on your device.",
+    compareLocal: "Compare with private mode",
     coachSampleIntro: "Try one of these:",
     coachSampleDraft: "Draft from {name}",
     coachNoteSample:

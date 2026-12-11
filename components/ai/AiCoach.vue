@@ -632,7 +632,11 @@ const asked = ref(new Set<string>());
 async function askSample(turn: SampleCoachTurn) {
   if (thinking.value) return;
   errorKey.value = null;
-  analyticsTools.aiCoachMessage("sample", turn.kind, false);
+  analyticsTools.aiCoachMessage(
+    props.mode === "local" ? "sample_local" : "sample",
+    turn.kind,
+    false,
+  );
   asked.value.add(turn.id);
   const index = turns.value.push({ shown: turn.prompt, sent: "" }) - 1;
   thinking.value = true;

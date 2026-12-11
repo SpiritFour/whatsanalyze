@@ -69,6 +69,12 @@ node scripts/ai-eval/server.mjs   # serves, keeps results
 curl -X POST localhost:4390/api/queue -d '{"name":"phone","jobs":[{"chat":"<id>","model":"mobile","lang":"auto","preset":null}]}'
 ```
 
+A job can also name the reader, `"me": "<name>"` (or `null` for no one),
+instead of the most active person, and a job with `"coach": { "kind",
+"prompt", "me", "context" }` answers one coach turn on the device instead of
+a reading. `scripts/sample-chat/local-readings.mjs` uses both to make the
+sample chat's private-mode readings.
+
 The iOS Simulator's Safari had no WebGPU adapter on iOS 26.5 when this was
 written, so phone numbers need a real iPhone on the same Wi-Fi (or the
 simulator runner in `scripts/ios-sim/` once it exists).

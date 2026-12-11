@@ -1549,6 +1549,12 @@ export default {
       "Exportez votre conversation depuis WhatsApp en quelques gestes et choisissez le fichier. Votre première analyse est un aperçu gratuit, prêt en 20 secondes environ, et la conversation est anonymisée sur votre appareil avant qu'une IA ne la voie.",
     sampleYoursButton: "Choisir mon fichier de conversation",
     sampleYoursGuide: "Pas encore d'export ? Voici comment faire",
+    sampleNoteLocal:
+      "Conversation d'exemple : les analyses du mode privé ont été faites à l'avance avec son modèle, il n'y a donc rien à télécharger pour l'essayer.",
+    privateSample: "Exemple prêt, sans téléchargement",
+    sampleReportLocal:
+      "Voici ce que le modèle du mode privé ({model}) a écrit sur la conversation d'exemple, préparé à l'avance et non retouché. Avec votre propre conversation, il se télécharge une fois (environ {gb} Go) et la lit sur votre appareil.",
+    compareLocal: "Comparer avec le mode privé",
     coachSampleIntro: "Essaie l'une de celles-ci :",
     coachSampleDraft: "Brouillon de {name}",
     coachNoteSample:

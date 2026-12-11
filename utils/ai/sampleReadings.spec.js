@@ -4,6 +4,7 @@ import { markSystemMessages } from "../systemMessages";
 import { buildDigest } from "./digest";
 import { AI_QUESTIONS } from "./questions";
 import { SAMPLE_LANGUAGES } from "./languages";
+import { LANGUAGES as ON_DEVICE_LANGUAGES } from "./onDevice/language";
 
 /**
  * The sample chat's AI readings ship with the site (static/sample/ai/) and
@@ -12,6 +13,11 @@ import { SAMPLE_LANGUAGES } from "./languages";
  * the cloud: every sample run a paid one, and the visitor's free preview
  * spent on it. So they must be made again whenever the chat changes
  * (scripts/sample-chat/readings.mjs).
+ *
+ * Private mode's are made by its two models (static/sample/ai-local/,
+ * scripts/sample-chat/local-readings.mjs), in the languages the on-device
+ * reading has; other languages read in English on the device. Out of date,
+ * the sample's private mode downloads the model again for a real run.
  */
 const LANGUAGES = SAMPLE_LANGUAGES;
 
@@ -27,6 +33,14 @@ beforeAll(async () => {
   digest = built.digest;
   people = Object.values(built.names);
 });
+
+/** Every reading the page can ask for (utils/ai/sample.ts, sampleReadingKey). */
+const readingKeys = () => [
+  "none",
+  ...AI_QUESTIONS.flatMap((q) =>
+    q.needsMe ? people.map((person) => `${q.id}:${person}`) : [q.id],
+  ),
+];
 
 describe("the sample chat's readings", () => {
   test("the sample is the made-up couple, start to finish", () => {
@@ -45,13 +59,7 @@ describe("the sample chat's readings", () => {
         to: digest.lastDate,
       });
 
-      const keys = [
-        "none",
-        ...AI_QUESTIONS.flatMap((q) =>
-          q.needsMe ? people.map((person) => `${q.id}:${person}`) : [q.id],
-        ),
-      ];
-      expect(Object.keys(file.readings).sort()).toEqual(keys.sort());
+      expect(Object.keys(file.readings).sort()).toEqual(readingKeys().sort());
       for (const reading of Object.values(file.readings)) {
         expect(reading.summary).toBeTruthy();
         // The placeholders the AI saw are back to the real names.
@@ -61,6 +69,53 @@ describe("the sample chat's readings", () => {
       expect(file.coach).toHaveLength(5);
       for (const turn of file.coach) {
         expect(turn.prompt).toBeTruthy();
+        expect(turn.reply).toBeTruthy();
+        expect(turn.reply).not.toMatch(/Person [A-Z]\b/);
+      }
+    },
+  );
+});
+
+describe("private mode's readings of the sample", () => {
+  const files = ["desktop", "mobile"].flatMap((kind) =>
+    ON_DEVICE_LANGUAGES.map((lang) => [kind, lang]),
+  );
+
+  test.each(files)(
+    "%s %s: made from this chat, for every question",
+    (kind, lang) => {
+      const file = JSON.parse(
+        fs.readFileSync(`static/sample/ai-local/${kind}/${lang}.json`, "utf8"),
+      );
+      expect(file.chat).toEqual({
+        messages: digest.totalMessages,
+        from: digest.firstDate,
+        to: digest.lastDate,
+      });
+      // Each kind of device's own model wrote them
+      expect(file.model).toMatch(
+        kind === "mobile" ? /^Llama-3\.2-1B/ : /^Qwen3\.5-2B/,
+      );
+      expect(Object.keys(file.readings).sort()).toEqual(readingKeys().sort());
+      for (const [key, reading] of Object.entries(file.readings)) {
+        expect(reading.summary).toBeTruthy();
+        expect(JSON.stringify(reading)).not.toMatch(/Person [A-Z]\b/);
+        expect(file.coverage[key].read).toBeGreaterThan(0);
+        expect(file.coverage[key].parts).toBeGreaterThan(0);
+      }
+      // The cloud's turns, in its order; a draft the small model couldn't
+      // rewrite is left out (local-readings.mjs), a question never is.
+      const cloud = JSON.parse(
+        fs.readFileSync(`static/sample/ai/${lang}.json`, "utf8"),
+      ).coach;
+      const ids = file.coach.map((turn) => turn.id);
+      expect(ids).toEqual(
+        cloud.map((turn) => turn.id).filter((id) => ids.includes(id)),
+      );
+      expect(file.coach.filter((turn) => turn.kind === "ask")).toHaveLength(
+        cloud.filter((turn) => turn.kind === "ask").length,
+      );
+      for (const turn of file.coach) {
         expect(turn.reply).toBeTruthy();
         expect(turn.reply).not.toMatch(/Person [A-Z]\b/);
       }

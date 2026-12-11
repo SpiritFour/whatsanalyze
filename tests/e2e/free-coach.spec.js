@@ -153,7 +153,7 @@ test.describe("safety before the first question", () => {
       (e) => e.name === "ai_coach_safety",
     );
     expect(events.map((e) => e.params)).toEqual([
-      expect.objectContaining({ source: "model", reason: "minor" }),
+      expect.objectContaining({ origin: "model", reason: "minor" }),
     ]);
   });
 
@@ -203,7 +203,7 @@ test.describe("safety before the first question", () => {
       (e) => e.name === "ai_coach_safety",
     );
     expect(events.map((e) => e.params)).toEqual([
-      expect.objectContaining({ source: "keywords", reason: "self_harm" }),
+      expect.objectContaining({ origin: "keywords", reason: "self_harm" }),
     ]);
   });
 });

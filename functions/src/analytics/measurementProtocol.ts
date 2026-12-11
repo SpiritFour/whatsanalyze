@@ -33,6 +33,12 @@ export interface PurchaseEvent {
   sessionId?: string;
   /** wrapped/analyzer/tools — GA4's Content group, set where checkout began. */
   contentGroup?: string;
+  /** The page the checkout started from; renewals keep the original one. */
+  sourcePage?: string;
+  /** The visitor's first_landing user property, kept from checkout. */
+  firstLanding?: string;
+  /** First subscription invoice, a renewal, or the one-time PDF. */
+  billingReason: "new" | "renewal" | "one_time";
 }
 
 /**
@@ -46,22 +52,15 @@ const syntheticClientId = () =>
   `${Math.floor(Math.random() * 1e10)}.${Math.floor(Date.now() / 1000)}`;
 
 /**
- * Report a paid Stripe event to GA4 over the Measurement Protocol. This runs
- * where the money is confirmed rather than in the browser, so it also catches
- * the buyers an ad blocker hides, the ones who close the tab on the way back
- * from Stripe, and subscription renewals, which no browser ever witnesses.
+ * A subscription invoice's Stripe billing_reason as the purchase's
+ * billing_reason: the first invoice is "new", a cycle is "renewal".
  */
-export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
-  const apiSecret = gaApiSecret.value();
-  const measurementId = gaMeasurementId.value().trim();
+export const invoiceBillingReason = (
+  reason?: string | null,
+): "new" | "renewal" => (reason === "subscription_cycle" ? "renewal" : "new");
 
-  if (!apiSecret || !measurementId) {
-    logger.warn("GA is not configured, skipping purchase event", {
-      transactionId: event.transactionId,
-    });
-    return;
-  }
-
+/** The Measurement Protocol body for a purchase. Pure, so it can be tested. */
+export function purchasePayload(event: PurchaseEvent) {
   const value = (event.amountMinorUnits ?? 0) / 100;
   const currency = (event.currency || "eur").toUpperCase();
 
@@ -85,6 +84,38 @@ export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
 
   if (!event.sessionId) delete params.session_id;
   if (event.contentGroup) params.content_group = event.contentGroup;
+  if (event.sourcePage) params.source_page = event.sourcePage;
+  params.billing_reason = event.billingReason;
+
+  return {
+    client_id: event.clientId || syntheticClientId(),
+    // A user property, as the browser sets it, so it fills the same dimension.
+    ...(event.firstLanding
+      ? { user_properties: { first_landing: { value: event.firstLanding } } }
+      : {}),
+    events: [{ name: "purchase", params }],
+  };
+}
+
+/**
+ * Report a paid Stripe event to GA4 over the Measurement Protocol. This runs
+ * where the money is confirmed rather than in the browser, so it also catches
+ * the buyers an ad blocker hides, the ones who close the tab on the way back
+ * from Stripe, and subscription renewals, which no browser ever witnesses.
+ */
+export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
+  const apiSecret = gaApiSecret.value();
+  const measurementId = gaMeasurementId.value().trim();
+
+  if (!apiSecret || !measurementId) {
+    logger.warn("GA is not configured, skipping purchase event", {
+      transactionId: event.transactionId,
+    });
+    return;
+  }
+
+  const body = purchasePayload(event);
+  const { value, currency } = body.events[0].params;
 
   try {
     const res = await fetch(
@@ -93,10 +124,7 @@ export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
       )}&api_secret=${encodeURIComponent(apiSecret)}`,
       {
         method: "POST",
-        body: JSON.stringify({
-          client_id: event.clientId || syntheticClientId(),
-          events: [{ name: "purchase", params }],
-        }),
+        body: JSON.stringify(body),
       },
     );
 

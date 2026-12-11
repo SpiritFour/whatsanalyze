@@ -1392,10 +1392,11 @@ export default {
           checkoutType: "subscription",
           source: "pdf_download_popup",
           sourcePage: this.$route.path,
-          fetchUrl: () =>
+          fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}&from=${from}`,
               cancelUrl: window.location.href,
+              sourcePage,
             }),
         });
       } catch (err) {
@@ -1582,11 +1583,12 @@ export default {
           checkoutType: "one_time",
           source: "pdf_download_popup",
           sourcePage: this.$route.path,
-          fetchUrl: () =>
+          fetchUrl: (sourcePage) =>
             fetchOneTimeCheckoutUrl({
               // back to this page, where OneTimePurchaseReturn confirms it
               successUrl: `${window.location.origin}${this.$route.path}?session_id={CHECKOUT_SESSION_ID}&payment_success=true`,
               cancelUrl: window.location.href,
+              sourcePage,
             }),
         });
       } catch (err) {

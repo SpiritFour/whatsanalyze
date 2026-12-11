@@ -7,6 +7,11 @@ import { AI_QUESTIONS } from "~/utils/ai/questions";
  * language, for every ready-made question and from both sides, and ship with
  * the site. Trying the AI on it costs nothing and leaves the visitor's free
  * preview for their own chat.
+ *
+ * Private mode's readings of it were made the same way, on the two models
+ * it runs (scripts/sample-chat/local-readings.mjs), and left as the models
+ * wrote them: trying it needs no download, and the visitor can put what the
+ * small model on their device writes next to the cloud's reading.
  */
 // static/chat_example.txt, the sample before November 2026, stays for a while
 // for copies of the site cached before then: they still fetch it. It can go
@@ -29,8 +34,26 @@ export interface SampleReadings {
   model: string;
   /** By sampleReadingKey; names are already the real ones. */
   readings: Record<string, ChatInsights>;
+  /** On-device readings only: the lines and parts each read, by key. */
+  coverage?: Record<string, { read: number; parts: number }>;
   coach: SampleCoachTurn[];
 }
+
+/**
+ * Which of private mode's models wrote the readings: computers run Qwen,
+ * phones Llama (utils/ai/localModel.ts), and each reads the sample in its
+ * own words.
+ */
+export type SampleLocalKind = "desktop" | "mobile";
+export const sampleLocalKind = (model: { small: boolean }): SampleLocalKind =>
+  model.small ? "mobile" : "desktop";
+
+/** A model's name as people know it: "Qwen3.5 2B", "Llama 3.2 1B". */
+export const sampleModelName = (id: string) =>
+  id
+    .replace(/-q4f(16|32)_1-MLC$/, "")
+    .replace(/-Instruct$/, "")
+    .replace(/-/g, " ");
 
 /**
  * Which reading answers a question: the ready-made ones that ask who "I" am
@@ -49,19 +72,26 @@ export function sampleReadingKey(
 
 const loaded = new Map<string, Promise<SampleReadings | null>>();
 
-/** The readings in one language, fetched once; null if they can't be. */
+/**
+ * The readings in one language, fetched once; null if they can't be. The
+ * cloud's by default, or one on-device model's.
+ */
 export function loadSampleReadings(
   language: string,
+  local?: SampleLocalKind,
 ): Promise<SampleReadings | null> {
-  if (!loaded.has(language)) {
+  const path = local
+    ? `/sample/ai-local/${local}/${language}.json`
+    : `/sample/ai/${language}.json`;
+  if (!loaded.has(path)) {
     loaded.set(
-      language,
-      fetch(`/sample/ai/${language}.json`)
+      path,
+      fetch(path)
         .then((response) => (response.ok ? response.json() : null))
         .catch(() => null),
     );
   }
-  return loaded.get(language)!;
+  return loaded.get(path)!;
 }
 
 /**
