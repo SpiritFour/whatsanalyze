@@ -126,6 +126,7 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import { arrivalRef } from "~/utils/wrapped/pictureTest";
 import {
   expectWrappedChat,
   rememberWrappedChat,
@@ -211,6 +212,8 @@ async function openFiles(files: File[], method: "picker" | "drop") {
         undefined,
         chatMessenger(parsed),
       );
+      // A new Wrapped, counted for the shared link this visit came in on.
+      analyticsWrapped.uploaded(arrivalRef());
     } else {
       analyticsChat.parsedError("no_messages");
     }

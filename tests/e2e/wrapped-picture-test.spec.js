@@ -3,7 +3,8 @@
  * of their own story get the picture question, half don't and share the
  * plain card. Every shared link carries the sharer's group and what went out
  * (`ref=wp_<group>_<what>`), and a visitor who comes in on one keeps it, so
- * "Make yours" and their own story count for that share.
+ * "Make yours" and a new upload count for that share. The sample and a saved
+ * chat opened again are no new Wrapped.
  */
 const {
   EXAMPLE_CHAT,
@@ -28,6 +29,16 @@ const openOwnStory = async (page, from = "/wrapped/") => {
   await page.waitForURL(/wrapped\/results/);
   await expect(page.locator(".cover-names")).toHaveText("John & Jane");
 };
+
+/** The parameters of each `name` event this page has sent. */
+const eventParams = async (page, name) =>
+  (await gaEvents(page)).filter((e) => e.name === name).map((e) => e.params);
+
+/** The view of the reader's own story (not a shared one). */
+const ownView = async (page) =>
+  (await eventParams(page, "wrapped_results_viewed")).find(
+    (params) => params.origin === "own_upload",
+  );
 
 /** Puts this device in a group of the picture test, for every page. */
 const inGroup = (page, arm) =>
@@ -149,7 +160,7 @@ test.describe("Wrapped's picture test", () => {
     ).toBe("before");
   });
 
-  test("a visitor on a shared link carries its tag to Make yours and to their own story", async ({
+  test("a visitor on a shared link carries its tag to Make yours and to their own upload", async ({
     page,
     otherPerson,
   }) => {
@@ -204,36 +215,61 @@ test.describe("Wrapped's picture test", () => {
         .params,
     ).toMatchObject({ from: "shared", share_ref: "wp_ai_link" });
 
-    // Their own story: made after that share, in their own group
+    // Their own upload: a new Wrapped, counted for that share, and their
+    // story in their own group
     await otherPerson.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
     await otherPerson.waitForURL(/wrapped\/results/);
     await expect(otherPerson.locator(".cover-names")).toHaveText("John & Jane");
-    await expect
-      .poll(async () =>
-        (await gaEvents(otherPerson))
-          .filter((e) => e.name === "wrapped_results_viewed")
-          .map((e) => e.params),
-      )
-      .toContainEqual(
-        expect.objectContaining({
-          origin: "own_upload",
-          share_ref: "wp_ai_link",
-          picture_arm: "control",
-        }),
-      );
+    expect(await eventParams(otherPerson, "wrapped_uploaded")).toEqual([
+      expect.objectContaining({ share_ref: "wp_ai_link" }),
+    ]);
+    await expect.poll(() => ownView(otherPerson)).toBeTruthy();
+    const view = await ownView(otherPerson);
+    expect(view).toMatchObject({ picture_arm: "control" });
+    expect(view).not.toHaveProperty("share_ref");
   });
 
-  test("a shared card's own link lands on the upload page, and its tag is kept", async ({
+  test("from a tagged link, the sample and a saved chat opened again are no new Wrapped; an upload is", async ({
     page,
   }) => {
-    await openOwnStory(
-      page,
+    // A shared card's own link lands on the upload page
+    await page.goto(
       "/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=picture&ref=wp_ai_picture",
     );
-    expect(
-      (await gaEvents(page)).find((e) => e.name === "wrapped_results_viewed")
-        .params,
-    ).toMatchObject({ origin: "own_upload", share_ref: "wp_ai_picture" });
+
+    // The sample: nobody's story
+    await page.getByTestId("wrapped-sample").click();
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
+    await expect.poll(() => ownView(page)).toBeTruthy();
+    expect(await ownView(page)).not.toHaveProperty("share_ref");
+    expect(await eventParams(page, "wrapped_uploaded")).toEqual([]);
+
+    // An upload later in the visit: counted, with the link's tag
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+    expect(await eventParams(page, "wrapped_uploaded")).toEqual([
+      expect.objectContaining({ share_ref: "wp_ai_picture" }),
+    ]);
+    await expect.poll(() => ownView(page)).toBeTruthy();
+    expect(await ownView(page)).not.toHaveProperty("share_ref");
+    await expect(page.locator(".library-status")).toContainText(
+      "Saved on this device",
+    );
+
+    // The same chat opened again from this device: not counted again
+    await page.goto("/wrapped/");
+    await page
+      .locator(".library-picker")
+      .getByRole("button", { name: "Open" })
+      .click();
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+    await expect.poll(() => ownView(page)).toBeTruthy();
+    expect(await ownView(page)).not.toHaveProperty("share_ref");
+    expect(await eventParams(page, "wrapped_uploaded")).toEqual([]);
   });
 
   test("a team member can pick a group with the page's query", async ({

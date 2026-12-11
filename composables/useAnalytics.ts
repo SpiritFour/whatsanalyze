@@ -891,6 +891,16 @@ export const analyticsWrapped = {
   },
 
   /**
+   * A chat uploaded on Wrapped became a story: a new Wrapped. Never the
+   * sample, a saved chat opened again or a reload. `shareRef`: the tag of
+   * the shared link this visit came in on, so the story counts for that
+   * share.
+   */
+  uploaded(shareRef?: string | null) {
+    trackEvent("wrapped_uploaded", { share_ref: shareRef });
+  },
+
+  /**
    * The reader's answer to the AI question before their story, and which
    * version of it they saw (utils/wrapped/picture.ts).
    */
@@ -936,8 +946,9 @@ export const analyticsWrapped = {
 
   /**
    * A story opened. `arm`: the reader's group in the picture test, on their
-   * own story. `shareRef`: the tag of the shared link this visit came in on,
-   * so a story made after following one counts for that share.
+   * own story. `shareRef`: on a shared story, the tag of the link it came
+   * from. An own story's view never carries it: the sample or a saved chat
+   * opened again would count as new Wrappeds (`uploaded` counts those).
    */
   resultsViewed(
     isShared: boolean,
@@ -947,7 +958,7 @@ export const analyticsWrapped = {
     trackEvent("wrapped_results_viewed", {
       origin: isShared ? "shared_link" : "own_upload",
       picture_arm: arm,
-      share_ref: shareRef,
+      share_ref: isShared ? shareRef : undefined,
     });
   },
 };

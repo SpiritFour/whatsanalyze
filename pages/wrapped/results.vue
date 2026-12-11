@@ -359,7 +359,8 @@ const picture = {
 
 onMounted(() => {
   // `arrivalRef`: the tag of the shared link this visit came in on, kept
-  // as the app started (plugins/wrapped-share-ref.client.js).
+  // as the app started (plugins/wrapped-share-ref.client.js). Sent only
+  // with a shared story: a new Wrapped is counted at its upload.
   // A legacy link may still be on its way from the query to the hash.
   analyticsWrapped.resultsViewed(
     !!(buildSearchFromHash() || route.query.key),
