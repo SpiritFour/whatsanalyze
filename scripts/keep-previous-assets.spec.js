@@ -17,14 +17,14 @@ function makeSite(files) {
   return dir;
 }
 
-function filesIn(dir) {
+function filesIn(dir, top = "_nuxt") {
   const walk = (sub) =>
     fs
       .readdirSync(path.join(dir, sub), { withFileTypes: true })
       .flatMap((e) =>
         e.isDirectory() ? walk(`${sub}/${e.name}`) : [`${sub}/${e.name}`],
       );
-  return walk("_nuxt").sort();
+  return walk(top).sort();
 }
 
 function history(dir) {
@@ -79,6 +79,56 @@ describe("keepPreviousAssets", () => {
       "_nuxt/DamuaG44.js": now.toISOString(),
       "_nuxt/builds/meta/old.json": now.toISOString(),
     });
+  });
+
+  it("keeps the live build's translations, whose URL changes with any text", () => {
+    // On 11 Dec 2026 a page from the previous build asked for its own
+    // messages, got a 404 and showed every text as its key.
+    const live = makeSite({
+      "_nuxt/shared.js": "same in both builds",
+      "_i18n/06026ee81b/227ec3a5/en/messages.json": '{"old":"text"}',
+      "_i18n/06026ee81b/227ec3a5/de/messages.json": '{"old":"Text"}',
+    });
+    const next = makeSite({
+      "_nuxt/shared.js": "same in both builds",
+      "_i18n/5e11d932f9/227ec3a5/en/messages.json": '{"new":"text"}',
+      "_i18n/5e11d932f9/227ec3a5/de/messages.json": '{"new":"Text"}',
+    });
+
+    const { kept } = keepPreviousAssets({ liveDir: live, newDir: next, now });
+
+    expect(kept.sort()).toEqual([
+      "_i18n/06026ee81b/227ec3a5/de/messages.json",
+      "_i18n/06026ee81b/227ec3a5/en/messages.json",
+    ]);
+    expect(filesIn(next, "_i18n")).toEqual([
+      "_i18n/06026ee81b/227ec3a5/de/messages.json",
+      "_i18n/06026ee81b/227ec3a5/en/messages.json",
+      "_i18n/5e11d932f9/227ec3a5/de/messages.json",
+      "_i18n/5e11d932f9/227ec3a5/en/messages.json",
+    ]);
+    expect(
+      fs.readFileSync(
+        path.join(next, "_i18n/06026ee81b/227ec3a5/en/messages.json"),
+        "utf8",
+      ),
+    ).toBe('{"old":"text"}');
+    // Kept a week like the scripts, in the same history.
+    expect(history(next)).toEqual({
+      "_i18n/06026ee81b/227ec3a5/de/messages.json": now.toISOString(),
+      "_i18n/06026ee81b/227ec3a5/en/messages.json": now.toISOString(),
+    });
+    const weekLater = new Date(now.getTime() + 8 * DAY);
+    const after = makeSite({ "_nuxt/shared.js": "same in both builds" });
+    const { dropped } = keepPreviousAssets({
+      liveDir: next,
+      newDir: after,
+      now: weekLater,
+    });
+    expect(dropped.sort()).toEqual([
+      "_i18n/06026ee81b/227ec3a5/de/messages.json",
+      "_i18n/06026ee81b/227ec3a5/en/messages.json",
+    ]);
   });
 
   it("drops a file a week after it stopped being current", () => {

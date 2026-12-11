@@ -5,7 +5,10 @@
  * that left the home page drawn but dead: the entry script 404ed, and with
  * it everything that could have noticed.
  *
- * The deploy now keeps the previous builds' scripts for a week
+ * On 11 Dec 2026 the same happened to the translations: the page asked for
+ * its build's messages, got a 404 and showed every text as its key.
+ *
+ * The deploy now keeps the previous builds' scripts and translations for a week
  * (scripts/keep-previous-assets.js, tested with jest). These tests are for
  * when that is not enough: the page has to load itself again, once.
  *
@@ -43,6 +46,33 @@ async function servePreviousDeploy(page, stale) {
 
 const isHydrated = (page) =>
   page.evaluate(() => document.documentElement.dataset.hydrated === "true");
+
+const reloaded = (documents) =>
+  documents.some((doc) => doc.includes(`${RELOAD_PARAM}=`));
+
+/**
+ * Answers the translations (/_i18n/<hash>/<locale>/messages.json) with a 404
+ * while `gone(documents)` says so, the way the server answers a page from an
+ * earlier build once a deploy took that build's translations away. Returns
+ * the document URLs the page asked for.
+ */
+async function loseTranslations(page, gone) {
+  const documents = [];
+  await page.route("**/*", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.resourceType() === "document") {
+      documents.push(url.pathname + url.search);
+    } else if (url.pathname.startsWith("/_i18n/") && gone(documents)) {
+      return route.fulfill({ status: 404, body: "" });
+    }
+    return route.fallback();
+  });
+  return documents;
+}
+
+// What a page without its translations shows instead of its texts.
+const TRANSLATION_KEY = /homeLanding\.|toolDropzone\.|seo\./;
 
 test.describe("a page from before a deploy", () => {
   test.beforeEach(async ({ page }) => {
@@ -133,5 +163,78 @@ test.describe("a page from before a deploy", () => {
       () => document.documentElement.dataset.hydrated === "true",
     );
     await expect(page).toHaveURL(/\/impressum\/$/);
+  });
+
+  test("loads itself again when its translations are gone, and shows texts, not keys @ios", async ({
+    page,
+  }) => {
+    // Gone until the page asks for itself under a URL no cache has seen:
+    // that brings today's HTML, which names translations the server has.
+    const documents = await loseTranslations(page, (docs) => !reloaded(docs));
+
+    await page.goto("/");
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+
+    expect(documents).toHaveLength(2);
+    expect(documents[1]).toMatch(new RegExp(`^/\\?${RELOAD_PARAM}=\\d+$`));
+    expect(new URL(page.url()).search).toBe("");
+    await expect(page).not.toHaveTitle(TRANSLATION_KEY);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await expect(
+      page
+        .locator("#dropzone-slot .file-handler")
+        .getByRole("button", { name: "See a sample chat" }),
+    ).toBeVisible();
+  });
+
+  test("tries that only once when the translations stay gone @ios", async ({
+    page,
+  }) => {
+    const documents = await loseTranslations(page, () => true);
+
+    await page.goto("/");
+    await expect.poll(() => documents.length).toBe(2);
+    // The second time it gives up and comes to life, keys and all, rather
+    // than reload in a loop.
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+    await page.waitForTimeout(3000);
+
+    expect(documents).toHaveLength(2);
+  });
+
+  test("loads a page again whose new language's translations are gone", async ({
+    page,
+  }) => {
+    let deployed = false;
+    const documents = await loseTranslations(
+      page,
+      (docs) => deployed && !reloaded(docs),
+    );
+
+    await page.goto("/");
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+    // A deploy took the translations away while the page was open, and the
+    // visitor switches to a language the page has not loaded yet.
+    deployed = true;
+    await page.evaluate(() => {
+      window
+        .useNuxtApp()
+        .$router.push("/de/")
+        .catch(() => {});
+    });
+
+    await expect.poll(() => documents.length).toBe(2);
+    expect(documents[1]).toMatch(new RegExp(`^/de/\\?${RELOAD_PARAM}=\\d+$`));
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+    await expect(page).toHaveURL(/\/de\/$/);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
   });
 });
