@@ -20,139 +20,25 @@
       }}</span>
     </div>
 
-    <!-- Drop Container Card (Styled like LandingDocMock / LandingStatsMock) -->
-    <div
+    <!-- The upload box every page shares (components/ChatUploadBox.vue) -->
+    <ChatUploadBox
+      ref="box"
       class="tool-dropzone"
-      :class="{
-        'is-dragging': isDragging,
-        'is-loading': loading,
-        'has-file': hasLoadedFile,
-      }"
-      @dragover.prevent="onDragOver"
-      @dragleave.prevent="onDragLeave"
-      @drop.prevent="onDrop"
+      :surface="surface"
+      :multiple="multiple"
+      :loading="loading"
+      :title="titleKey"
+      :cta="ctaKey"
+      :current="currentChat"
+      :error="errorMessage ?? ''"
+      :messenger="messenger"
+      :exclude-chat-id="library.idFor(shownChat?.messages)"
+      library-source="picker"
+      @files="handleFiles"
+      @sample="loadSampleChat"
+      @open="openSaved"
     >
-      <input
-        ref="fileInput"
-        type="file"
-        :multiple="multiple"
-        accept=".txt,.zip,.jsonl,.json,.html,.csv"
-        class="hidden-file-input"
-        @change="onFileSelected"
-      />
-
-      <!-- Idle / Waiting State -->
-      <div
-        v-if="!loading && !hasLoadedFile"
-        class="dropzone-content"
-        @click="triggerFileDialog"
-      >
-        <div class="icon-bubble">
-          <v-icon size="32" color="#21a68d">mdi-tray-arrow-down</v-icon>
-        </div>
-
-        <h3 class="dropzone-title">
-          {{ dropTitle || t("toolDropzone.dropTitle") }}
-        </h3>
-        <p class="dropzone-subtitle">
-          {{ dropSubtitle || t("toolDropzone.dropSubtitle") }}
-        </p>
-
-        <div class="action-buttons" @click.stop>
-          <button type="button" class="btn-primary" @click="triggerFileDialog">
-            <v-icon size="18" class="mr-1">mdi-file-upload-outline</v-icon>
-            {{ t("toolDropzone.selectFile") }}
-          </button>
-          <button type="button" class="btn-ghost" @click="loadSampleChat">
-            <v-icon size="18" class="mr-1">mdi-play-circle-outline</v-icon>
-            {{ t("toolDropzone.trySample") }}
-          </button>
-        </div>
-
-        <button
-          type="button"
-          class="btn-help"
-          data-testid="export-help-open"
-          @click.stop="openHelp('link')"
-        >
-          <v-icon size="18" class="mr-1">mdi-help-circle-outline</v-icon>
-          {{ t("toolDropzone.exportHelp.open") }}
-        </button>
-
-        <LibraryPicker @open="openSaved" />
-      </div>
-
-      <!-- Loading / Parsing State -->
-      <div v-else-if="loading" class="dropzone-content loading-state">
-        <div class="spinner-ring"></div>
-        <h4 class="loading-title">{{ t("toolDropzone.analyzingTitle") }}</h4>
-        <p class="loading-meta mono-label">
-          {{ t("toolDropzone.analyzingSubtitle") }}
-        </p>
-      </div>
-
-      <!-- Parsed Success State / Change File Bar -->
-      <div v-else class="loaded-file-bar">
-        <div class="file-summary">
-          <v-icon color="#21a68d" class="mr-2">mdi-check-decagram</v-icon>
-          <div class="file-info">
-            <span class="file-name">{{ loadedFileName }}</span>
-            <span class="file-meta mono-label">
-              <!-- a restored chat was not parsed now, so it has no time -->
-              {{
-                parseDurationMs
-                  ? t("toolDropzone.messagesAnalyzedIn", {
-                      count: parsedMessageCount.toLocaleString(),
-                      time: parseDurationMs,
-                    })
-                  : t("toolDropzone.messagesRestored", {
-                      count: parsedMessageCount.toLocaleString(),
-                    })
-              }}
-            </span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          class="btn-change-file"
-          @click="triggerFileDialog"
-        >
-          <v-icon size="16" class="mr-1">mdi-swap-horizontal</v-icon>
-          {{ t("toolDropzone.switchFile") }}
-        </button>
-      </div>
-      <LibraryPicker
-        v-if="hasLoadedFile && !loading"
-        :exclude="library.idFor(shownChat?.messages)"
-        @open="openSaved"
-      />
-
-      <!-- Error message if parsing fails -->
-      <div v-if="errorMessage" class="dropzone-error" @click.stop>
-        <v-icon color="#dd2c00" size="18" class="mr-1"
-          >mdi-alert-circle-outline</v-icon
-        >
-        <span>{{ errorMessage }}</span>
-        <button
-          type="button"
-          class="btn-help btn-help--error"
-          data-testid="export-help-open"
-          @click="openHelp('error')"
-        >
-          {{ t("toolDropzone.exportHelp.afterError") }}
-        </button>
-      </div>
-      <p v-if="notice" class="dropzone-notice" role="status">{{ notice }}</p>
-    </div>
-
-    <LazyExportHelpDialog
-      v-if="helpOpen"
-      :messenger="helpMessenger"
-      :source="surface"
-      @close="helpOpen = false"
-      @pick="pickFromHelp"
-    />
+    </ChatUploadBox>
 
     <LibraryStatus
       v-if="hasLoadedFile && shownChat"
@@ -167,7 +53,13 @@
 
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
-import { analyticsSite, analyticsTools } from "~/composables/useAnalytics";
+import { analyticsTools } from "~/composables/useAnalytics";
+import {
+  chatPeople,
+  findPerson,
+  peopleOf,
+  useWhoAreYou,
+} from "~/composables/useWhoAreYou";
 
 const { t } = useI18n();
 import {
@@ -196,10 +88,7 @@ import {
 } from "~/composables/useChatTool";
 import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
-import {
-  chatMessenger,
-  getSupportedMessenger,
-} from "~/utils/messengers/supported";
+import { chatMessenger } from "~/utils/messengers/supported";
 import { cleanPath } from "~/utils/cleanPath";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
 import { analyzeInactivity } from "~/utils/inactivity";
@@ -218,8 +107,6 @@ interface Props {
     | "pdf";
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
-  dropTitle?: string;
-  dropSubtitle?: string;
   multiple?: boolean;
   // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
   messenger?: string;
@@ -227,8 +114,6 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
-  dropTitle: "",
-  dropSubtitle: "",
   multiple: false,
   messenger: "whatsapp",
 });
@@ -249,22 +134,22 @@ const emit = defineEmits<{
       messenger?: ParsedChat["messenger"];
       /** The sample chat, whose AI readings were made in advance. */
       sample?: boolean;
+      /** Which person the visitor is, once they said ("Which one is you?"). */
+      me?: string | null;
     },
   ): void;
   (e: "reset"): void;
+  /** The reader, answered after the chat went on screen. */
+  (e: "me", name: string): void;
 }>();
 /* eslint-enable no-unused-vars */
 
-const fileInput = ref<HTMLInputElement | null>(null);
-const isDragging = ref(false);
+const box = ref<{ chooseFile: () => void } | null>(null);
 const loading = ref(false);
 const hasLoadedFile = ref(false);
-const loadedFileName = ref("");
 const parsedMessageCount = ref(0);
 const parseDurationMs = ref(0);
 const errorMessage = ref<string | null>(null);
-/** A line about something other than a chat: a restored backup. */
-const notice = ref<string | null>(null);
 /** The chat on screen, for the saved-chat line under the box. */
 const shownChat = shallowRef<{
   messages: ChatMessage[];
@@ -275,6 +160,16 @@ const shownChat = shallowRef<{
 
 const sharedChat = useSharedChat();
 const library = useLibrary();
+const whoAreYou = useWhoAreYou();
+
+/** The reader as saved with this chat, for a chat that isn't asked again. */
+async function savedMe(messages: ParsedChat["messages"]) {
+  await library.load();
+  return findPerson(
+    chatPeople(messages),
+    library.chatById(library.idFor(messages))?.me,
+  );
+}
 // This tool, as a saved chat remembers it ("/tools/inactivity/").
 const toolPath = cleanPath(useRoute().path);
 const surface = `tool_${props.toolType}`;
@@ -288,22 +183,39 @@ function noteShown(messages: ChatMessage[]) {
   });
 }
 
-const helpOpen = ref(false);
-const helpMessenger = computed(() => getSupportedMessenger(props.messenger));
+/** The chat on screen below, named in the box. */
+const currentChat = computed(() =>
+  hasLoadedFile.value && shownChat.value
+    ? {
+        name: shownChat.value.sourceName,
+        // a restored chat was not parsed now, so it has no time
+        meta: parseDurationMs.value
+          ? t("toolDropzone.messagesAnalyzedIn", {
+              count: parsedMessageCount.value.toLocaleString(),
+              time: parseDurationMs.value,
+            })
+          : t("toolDropzone.messagesRestored", {
+              count: parsedMessageCount.value.toLocaleString(),
+            }),
+      }
+    : null,
+);
 
-function openHelp(trigger: "link" | "error") {
-  helpOpen.value = true;
-  analyticsSite.exportHelp("open", helpMessenger.value.id, surface, trigger);
-}
-
-function pickFromHelp() {
-  helpOpen.value = false;
-  triggerFileDialog();
-}
+/** The box's title and button, named after what this tool gives. */
+const titleKey = computed(() =>
+  props.toolType === "export_guide"
+    ? "uploadFlow.reportTitle"
+    : `uploadFlow.titles.${props.toolType}`,
+);
+const ctaKey = computed(() =>
+  ["ai", "pdf", "court"].includes(props.toolType)
+    ? `uploadFlow.ctas.${props.toolType}`
+    : "uploadFlow.tryNow",
+);
 
 function triggerFileDialog() {
   errorMessage.value = null;
-  fileInput.value?.click();
+  box.value?.chooseFile();
 }
 // For the page: the AI page's "your turn" after the sample's reading, and
 // its ?try=sample from a reading someone sent.
@@ -311,14 +223,6 @@ defineExpose({
   chooseFile: triggerFileDialog,
   loadSample: () => loadSampleChat(),
 });
-
-function onDragOver() {
-  isDragging.value = true;
-}
-
-function onDragLeave() {
-  isDragging.value = false;
-}
 
 /**
  * Set as soon as the visitor picks a chat themselves. Restoring the chat from
@@ -337,7 +241,6 @@ async function processInput(
   if (track) visitorChose = true;
   loading.value = true;
   errorMessage.value = null;
-  notice.value = null;
 
   try {
     const parsed = Array.isArray(fileOrText)
@@ -359,8 +262,22 @@ async function processInput(
     }
     // Signal's export names the chat that was picked from it.
     if (parsed.sourceName) fileName = parsed.sourceName;
+    // The chat goes on screen at once, from the reader's side if that is
+    // saved; otherwise "Which one is you?" is asked over the results, and
+    // the answer written to the chat once its save below is done.
+    let keptId: (_id: string | null) => void = () => {};
+    const kept = new Promise<string | null>((resolve) => (keptId = resolve));
+    const who = peopleOf(parsed.messages);
+    const knownId = library.idFor(parsed.messages);
+    // A reopened upload (not tracked) isn't asked again.
+    const me = sample
+      ? null
+      : track
+        ? whoAreYou.saved(who.people, knownId)
+        : await savedMe(parsed.messages);
     showChat(parsed, fileName, {
       sample,
+      me,
       // Saved on this device by default, the sample never. Started before
       // the page is handed the chat, so a page asking whether it's saved
       // (the AI page, for its readings) waits for the answer.
@@ -373,6 +290,7 @@ async function processInput(
         void library
           .keep({ ...parsed, sourceName: fileName }, { source: surface })
           .then((id) => {
+            keptId(id);
             if (id) void library.setLastTool(id, toolPath);
           });
       },
@@ -385,6 +303,12 @@ async function processInput(
     saveChatSession(
       sample ? { ...parsed, sample, sourceName: fileName } : parsed,
     );
+    if (track && !sample && !me) {
+      whoAreYou.askBehind(
+        { ...who, chatId: knownId ?? kept, surface },
+        (name) => emit("me", name),
+      );
+    }
     if (!track) return;
     analyticsTools.analyzed(
       props.toolType,
@@ -408,7 +332,6 @@ async function processInput(
     analyticsTools.error(props.toolType, msg);
   } finally {
     loading.value = false;
-    isDragging.value = false;
   }
 }
 
@@ -418,8 +341,13 @@ function showChat(
   fileName: string,
   {
     sample = false,
+    me = null,
     beforeShow,
-  }: { sample?: boolean; beforeShow?: () => void } = {},
+  }: {
+    sample?: boolean;
+    me?: string | null;
+    beforeShow?: () => void;
+  } = {},
 ) {
   if (!messages || messages.length === 0) {
     throw new Error(
@@ -455,7 +383,6 @@ function showChat(
   }
   beforeShow?.();
   hasLoadedFile.value = true;
-  loadedFileName.value = fileName;
   // What the report below counts, not the raw line count: WhatsApp's own
   // notices are in `messages` but are nobody's message.
   parsedMessageCount.value = participantMessages(messages).length;
@@ -479,6 +406,7 @@ function showChat(
     source,
     messenger,
     ...(sample ? { sample } : {}),
+    me,
   });
 }
 
@@ -486,10 +414,8 @@ function showChat(
 // it and that change event reaches no handler. Pick up whatever is already
 // selected once there is one.
 onMounted(async () => {
-  if (fileInput.value?.files?.length) {
-    void handleFiles(Array.from(fileInput.value.files), "picker");
-    return;
-  }
+  // A file picked before the page hydrated came in through the box already.
+  if (visitorChose) return;
   // The chat this visitor already has open, so they don't have to upload it
   // again: handed over in memory by another page in this visit, then the
   // tab's saved chat, then the copy kept for the tab (a chat that isn't
@@ -564,7 +490,14 @@ onMounted(async () => {
         messenger: restored.messenger ?? mediaMessenger,
       },
       restored.sourceName ?? restored.source?.name ?? "WhatsApp Chat",
-      { sample: !!restored.sample },
+      {
+        sample: !!restored.sample,
+        // As saved with the chat, when it is a saved one.
+        me:
+          restored.chat?.me ??
+          library.chatById(library.idFor(restored.messages))?.me ??
+          null,
+      },
     );
     if (!restored.sample) noteShown(restored.messages);
   } catch (err) {
@@ -573,12 +506,12 @@ onMounted(async () => {
   }
 });
 
-/** A saved chat picked in "Use a saved chat". */
-async function openSaved(id: string) {
+/** A saved chat picked in "Your chats", opened already by the box. */
+async function openSaved(opened: OpenedChat) {
+  visitorChose = true;
   errorMessage.value = null;
-  notice.value = null;
-  const opened = await library.open(id, { source: "picker" });
-  if (!opened) return;
+  const who = peopleOf(opened.messages);
+  const me = whoAreYou.saved(who.people, opened.chat.id);
   try {
     showChat(
       {
@@ -589,47 +522,28 @@ async function openSaved(id: string) {
         messenger: opened.messenger,
       },
       opened.sourceName ?? opened.chat.title ?? "WhatsApp Chat",
+      { me },
     );
     saveChatSession(opened);
-    void library.setLastTool(id, toolPath);
+    void library.setLastTool(opened.chat.id, toolPath);
+    if (!me) {
+      whoAreYou.askBehind({ ...who, chatId: opened.chat.id, surface }, (name) =>
+        emit("me", name),
+      );
+    }
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : String(err);
   }
 }
 
-/** A backup of the saved chats, dropped on the box. */
-async function restoreBackup(file: File) {
-  errorMessage.value = null;
-  try {
-    const { added, merged } = await library.restoreBackup(file);
-    notice.value = t("library.backupRestored", { count: added + merged });
-  } catch (err) {
-    console.warn("Could not restore the backup:", err);
-    notice.value = t("library.backupInvalid");
-  }
-}
-
-async function onFileSelected(event: Event) {
-  const target = event.target as HTMLInputElement;
-  if (!target.files || target.files.length === 0) return;
-  await handleFiles(Array.from(target.files), "picker");
-}
-
 async function handleFiles(files: File[], method: "picker" | "drop") {
   const file = files[0];
   if (!file) return;
-  if (files.length === 1 && method === "drop" && library.isBackupFile(file)) {
-    return restoreBackup(file);
-  }
   const fileType = file.name.endsWith(".zip") ? "zip" : "txt";
   analyticsTools.fileUploaded(props.toolType, fileType, method);
   await processInput(files.length === 1 ? file : files, file.name);
 }
 
-async function onDrop(event: DragEvent) {
-  isDragging.value = false;
-  await handleFiles(Array.from(event.dataTransfer?.files ?? []), "drop");
-}
 async function loadSampleChat() {
   loading.value = true;
   errorMessage.value = null;
@@ -701,253 +615,5 @@ async function loadSampleChat() {
 
 .separator {
   opacity: 0.55;
-}
-
-.tool-dropzone {
-  position: relative;
-  background: #ffffff;
-  color: #1d1d1f;
-  border: 2px dashed rgba(29, 29, 31, 0.16);
-  border-radius: 20px;
-  padding: clamp(2rem, 5vw, 3rem) clamp(1.2rem, 3vw, 2rem);
-  text-align: center;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-
-  &:hover {
-    border-color: #21a68d;
-    background: #ffffff;
-  }
-
-  &.is-dragging {
-    border-color: #21a68d;
-    background: #f0fdf4;
-    transform: scale(1.01);
-  }
-
-  &.has-file {
-    padding: 18px 24px;
-    border-style: solid;
-    border-color: #bbf7d0;
-    background: #f0fdf4;
-  }
-}
-
-.hidden-file-input {
-  display: none;
-}
-
-.dropzone-content {
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.icon-bubble {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: rgba(33, 166, 141, 0.12);
-  border: 1px solid rgba(33, 166, 141, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-}
-
-.dropzone-title {
-  color: #1d1d1f;
-  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin-bottom: 0.5rem;
-}
-
-.dropzone-subtitle {
-  color: rgba(29, 29, 31, 0.68);
-  font-size: 0.95rem;
-  margin-bottom: 1.8rem;
-
-  code {
-    background: #f5f5f7;
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-family: ui-monospace, SFMono-Regular, monospace;
-    font-size: 0.82rem;
-    color: #0f766e;
-    border: 1px solid rgba(29, 29, 31, 0.1);
-  }
-}
-
-.action-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
-
-.btn-help {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 14px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #157a67;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-
-  &:hover,
-  &:focus-visible {
-    background: rgba(33, 166, 141, 0.1);
-  }
-}
-
-.btn-help--error {
-  margin: 0 0 0 8px;
-  padding: 0 4px;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #21a68d;
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.8em 1.8em;
-  border-radius: 999px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(33, 166, 141, 0.35);
-  transition: all 0.2s ease;
-
-  &:hover {
-    background: #2ab89c;
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(33, 166, 141, 0.45);
-  }
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f5f7;
-  color: #1d1d1f;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.8em 1.6em;
-  border-radius: 999px;
-  border: 1px solid rgba(29, 29, 31, 0.12);
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:hover {
-    background: #e5e5ea;
-    color: #1d1d1f;
-    border-color: rgba(29, 29, 31, 0.2);
-  }
-}
-
-.spinner-ring {
-  width: 44px;
-  height: 44px;
-  border: 3px solid rgba(33, 166, 141, 0.2);
-  border-top-color: #21a68d;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin-bottom: 1rem;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.loading-title {
-  color: #1d1d1f;
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-}
-
-.loading-meta {
-  color: rgba(29, 29, 31, 0.6);
-  font-size: 0.78rem;
-}
-
-.loaded-file-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.file-summary {
-  display: flex;
-  align-items: center;
-  text-align: left;
-}
-
-.file-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.file-name {
-  color: #1d1d1f;
-  font-weight: 700;
-  font-size: 0.96rem;
-}
-
-.file-meta {
-  color: #0f766e;
-  font-size: 0.76rem;
-  font-weight: 600;
-}
-
-.btn-change-file {
-  display: inline-flex;
-  align-items: center;
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(29, 29, 31, 0.15);
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:hover {
-    background: #f5f5f7;
-    color: #1d1d1f;
-  }
-}
-
-.dropzone-notice {
-  margin-top: 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f766e;
-}
-
-.dropzone-error {
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  color: #dd2c00;
-  background: rgba(221, 44, 0, 0.08);
-  border: 1px solid rgba(221, 44, 0, 0.2);
-  border-radius: 10px;
-  padding: 8px 14px;
 }
 </style>

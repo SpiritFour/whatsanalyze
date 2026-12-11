@@ -11,6 +11,8 @@
           ref="filehandler"
           source="pwa"
           @new_messages="newMessages"
+          @open="newMessages"
+          @me="setMe"
         />
         <LibraryStatus
           v-if="messages"
@@ -64,6 +66,10 @@ export default {
     }
   },
   methods: {
+    /** The reader, answered after the chat went on screen. */
+    setMe(name) {
+      if (this.chat) this.chat.me = name;
+    },
     Chat,
     newMessages(chatObject) {
       // we only update with default chat object if chatis undefined
@@ -76,6 +82,7 @@ export default {
         this.attachments = chatObject.attachments;
         this.chat = new Chat(chatObject.messages);
         this.chat.messenger = chatObject.messenger;
+        this.chat.me = chatObject.me ?? chatObject.chat?.me ?? null;
       }
     },
     setupWorkBox() {

@@ -561,4 +561,92 @@ test.describe("AI chat analyzer: getting to a report", () => {
       ).toBeVisible();
     });
   }
+
+  test("shows private mode's own reading of the sample, without a download, next to the cloud's @mobile", async ({
+    page,
+  }) => {
+    // The sample's on-device readings were made by private mode's models
+    // (static/sample/ai-local/): trying it downloads nothing and runs no
+    // model, on mobile data too, and the cloud's reading is a tap away.
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "connection", {
+        configurable: true,
+        value: { type: "cellular" },
+      });
+    });
+    const workers = [];
+    await page.route("**/llm.worker*.js", (route) => {
+      workers.push(route.request().url());
+      return route.abort();
+    });
+    const fetched = [];
+    await page.route("**/sample/ai*/**/*.json", (route) => {
+      fetched.push(new URL(route.request().url()).pathname);
+      return route.continue();
+    });
+    const aiCalls = await stubCallable(page, "analyzeChatAi", {});
+    await page.clock.install();
+    await page.goto("/tools/ai-chat-analyzer/");
+    await page.getByTestId("upload-sample").first().click();
+    await expect(page.locator("#ai-choose")).toBeVisible();
+
+    await expect(privateMode(page)).toContainText("Sample ready, no download");
+    await openPrivateMode(page);
+    await expect(cards(page).last()).toContainText(
+      "nothing to download to try it",
+    );
+    await page.getByRole("button", { name: "Analyze on this device" }).click();
+    // No data warning: nothing downloads
+    await expect(
+      page.getByRole("button", { name: "Use the cloud AI instead" }),
+    ).toBeHidden();
+    await page.clock.fastForward(10_000);
+
+    const report = page.locator("#ai-report");
+    await expect(report).toContainText("ANALYZED ON YOUR DEVICE");
+    // The model this device would run wrote it: Qwen on a computer, Llama
+    // on a phone
+    const local = fetched.find((path) => path.startsWith("/sample/ai-local/"));
+    const kind = local.split("/")[3];
+    expect(kind).toBe(
+      test.info().project.name === "mobile" ? "mobile" : "desktop",
+    );
+    const file = JSON.parse(
+      require("node:fs").readFileSync(`static${local}`, "utf8"),
+    );
+    await expect(report.locator(".sample-note")).toContainText(
+      `private mode's model (${kind === "mobile" ? "Llama 3.2 1B" : "Qwen3.5 2B"})`,
+    );
+    await expect(report.locator(".report-summary p").first()).toContainText(
+      file.readings.none.summary.slice(0, 40),
+    );
+    // Its coach offers the made-in-advance turns, not a text box
+    await expect(report.getByText("Try one of these:")).toBeVisible();
+    expect(workers).toEqual([]);
+    expect(aiCalls).toHaveLength(0);
+    expect(
+      (await gaEvents(page))
+        .filter((e) => e.name.startsWith("ai_analysis_"))
+        .map((e) => [e.name, e.params.ai_mode]),
+    ).toEqual([
+      ["ai_analysis_started", "sample_local"],
+      ["ai_analysis_finished", "sample_local"],
+    ]);
+
+    // The cloud's reading of the same question, one tap away, and back
+    await page
+      .getByRole("button", { name: "Compare with the cloud AI" })
+      .click();
+    await page.clock.fastForward(10_000);
+    await expect(report).toContainText("ANALYZED BY CLOUD AI");
+    await page
+      .getByRole("button", { name: "Compare with private mode" })
+      .click();
+    await page.clock.fastForward(10_000);
+    await expect(report).toContainText("ANALYZED ON YOUR DEVICE");
+    expect(workers).toEqual([]);
+    expect(aiCalls).toHaveLength(0);
+  });
 });

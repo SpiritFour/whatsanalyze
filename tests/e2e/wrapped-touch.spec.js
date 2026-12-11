@@ -81,7 +81,7 @@ async function fingers(page) {
 async function openSample(page) {
   await recordTouchEnds(page);
   await page.goto("/wrapped/");
-  await page.getByTestId("wrapped-sample").click();
+  await page.getByTestId("upload-sample").click();
   await page.waitForURL(/wrapped\/results/);
   await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
   const box = await page.locator(".story-progress + div").boundingBox();

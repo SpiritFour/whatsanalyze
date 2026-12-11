@@ -7,7 +7,8 @@
          name. The select lies invisible on top, so the open list (drawn by
          the OS from the options) names every language. -->
     <span class="language-switcher__current" aria-hidden="true">
-      {{ isWide ? `${flags[locale]} ${currentName}` : flags[locale] }}
+      {{ flags[locale]
+      }}<span class="language-switcher__name">{{ currentName }}</span>
     </span>
     <select
       id="language-select"
@@ -35,7 +36,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeMount, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeMount } from "vue";
 import { analyticsSite } from "~/composables/useAnalytics";
 
 const { locale, locales } = useI18n();
@@ -65,12 +66,6 @@ const optionLabel = (l) =>
   l.name.startsWith(flags[l.code]) ? l.name : `${flags[l.code]} ${l.name}`;
 
 // Only the wide header has room for the language name next to the flag.
-const isWide = ref(false);
-let mediaQuery = null;
-const onMediaChange = (event) => {
-  isWide.value = event.matches;
-};
-
 // The header is prerendered, so this select is usable before Vue hydrates it
 // and a language picked in that window never fires `onChange`. Hydration
 // resets the select to `locale`, so the choice has to be read before it.
@@ -79,18 +74,6 @@ onBeforeMount(() => {
   if (picked && picked !== locale.value) {
     navigateTo(switchLocalePath(picked));
   }
-});
-
-onMounted(() => {
-  if (typeof window.matchMedia !== "function") return;
-  mediaQuery = window.matchMedia("(min-width: 1025px)");
-  isWide.value = mediaQuery.matches;
-  mediaQuery.addEventListener("change", onMediaChange);
-});
-
-onBeforeUnmount(() => {
-  mediaQuery?.removeEventListener("change", onMediaChange);
-  mediaQuery = null;
 });
 
 const onChange = (event) => {
@@ -114,6 +97,16 @@ const onChange = (event) => {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+.language-switcher__name {
+  margin-inline-start: 0.3em;
+
+  // The name only on a wide header. CSS rather than JS, so the prerendered
+  // header already looks like the hydrated one and nothing jumps.
+  @media (max-width: 1024px) {
+    display: none;
+  }
 }
 
 .language-switcher__current {

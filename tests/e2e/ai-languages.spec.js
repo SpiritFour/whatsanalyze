@@ -179,7 +179,7 @@ test.describe("the AI in the site's newer languages", () => {
     const aiCalls = await stubCallable(page, "analyzeChatAi", {});
     await page.clock.install();
     await page.goto("/ja/tools/ai-chat-analyzer/");
-    await page.getByRole("button", { name: "サンプルチャットで試す" }).click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(page.locator("#ai-choose")).toBeVisible();
     await page
       .getByRole("button", {

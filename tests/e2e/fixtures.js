@@ -47,7 +47,22 @@ const preparePage = async (page) => {
   });
   // The context too, for the tests that open a second tab in it.
   await blockThirdParty(page.context());
-  await blockThirdParty(page);
+  // "Which one is you?" opens after every upload of a chat with two or more
+  // people. A test that isn't about it has it skipped as soon as it opens,
+  // in every tab; a test about it calls page.keepWhoAreYou() first.
+  if (!page.context().__whoAreYou) {
+    page.context().__whoAreYou = true;
+    await page.context().addInitScript(() => {
+      new MutationObserver(() => {
+        if (window.__keepWhoAreYou) return;
+        document.querySelector("[data-testid=who-are-you-skip]")?.click();
+      }).observe(document, { childList: true, subtree: true });
+    });
+  }
+  page.keepWhoAreYou = async () => {
+    await page.addInitScript(() => (window.__keepWhoAreYou = true));
+    await page.evaluate(() => (window.__keepWhoAreYou = true)).catch(() => {});
+  };
 
   // The pages are prerendered, so their markup is on screen and clickable
   // before Vue hydrates it, and anything a test does in that window reaches
@@ -395,7 +410,25 @@ const passCoachGate = async (coach, me = "Jane Doe") => {
   await coach.locator(".coach__gate").waitFor({ state: "detached" });
 };
 
+/** The reader stored with the first saved chat on this device. */
+const savedMe = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const open = indexedDB.open("whatsanalyze_library");
+        open.onerror = () => resolve(null);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("chats")) return resolve(null);
+          const all = db.transaction("chats").objectStore("chats").getAll();
+          all.onsuccess = () => resolve(all.result[0]?.me ?? null);
+          all.onerror = () => resolve(null);
+        };
+      }),
+  );
+
 module.exports = {
+  savedMe,
   EXAMPLE_CHAT,
   isWarmup,
   passCoachGate,

@@ -363,10 +363,11 @@ export function countBucket(n: number, edges: number[]): string {
 }
 
 /**
- * Where an AI analysis ran; "preview" is the free, shortened cloud run, and
- * "sample" the sample chat's reading, made in advance (utils/ai/sample.ts).
+ * Where an AI analysis ran; "preview" is the free, shortened cloud run,
+ * "sample" the sample chat's cloud reading, made in advance, and
+ * "sample_local" private mode's, made in advance too (utils/ai/sample.ts).
  */
-type AiMode = "local" | "cloud" | "preview" | "sample";
+type AiMode = "local" | "cloud" | "preview" | "sample" | "sample_local";
 
 /**
  * Standalone Tools (/tools/* and ToolDropzone)
@@ -553,7 +554,7 @@ export const analyticsTools = {
    * reader's background: only whether there was one.
    */
   aiCoachMessage(
-    mode: "local" | "cloud" | "sample",
+    mode: "local" | "cloud" | "sample" | "sample_local",
     kind: "ask" | "reply",
     background: boolean,
   ) {
@@ -664,6 +665,9 @@ export const analyticsTools = {
       | "private_mode"
       | "hero_dropzone"
       | "sample"
+      // The sample's reading in the other mode, from the one on screen
+      | "compare_local"
+      | "compare_cloud"
       | "pdf_tool"
       | "wrapped"
       | "other",
@@ -679,6 +683,19 @@ export const analyticsTools = {
  * Core Chat Analyzer (Main flow)
  */
 export const analyticsChat = {
+  /**
+   * The answer to "Which one is you?" after an upload or a saved chat was
+   * picked: a name or a skip, how many people there were to pick from, and
+   * which upload box asked ("home", "wrapped", "tool_ai", ...).
+   */
+  meAnswered(picked: boolean, peopleCount: number, surface: string) {
+    trackEvent("me_answered", {
+      picked,
+      people_count: peopleCount,
+      surface,
+    });
+  },
+
   uploadStarted(
     fileType: "txt" | "zip" | "other",
     uploadMethod: "drop" | "picker" | "shared" = "picker",
@@ -1036,6 +1053,39 @@ export const analyticsSite = {
     trigger?: "link" | "error",
   ) {
     trackEvent("export_help", { action, messenger, origin: source, trigger });
+  },
+
+  /**
+   * The upload flow behind "Try now": opened, an app picked (and whether it
+   * was the one preselected), the export steps left for the upload step, a
+   * file handed over, or closed before that (with the step it was on).
+   */
+  uploadFlow(
+    action:
+      | "open"
+      | "app"
+      | "skip"
+      | "steps_done"
+      | "sample"
+      | "file"
+      | "close"
+      | "picker"
+      | "chosen",
+    messenger: string,
+    surface: string,
+    detail?: {
+      preselected?: boolean;
+      step?: number;
+      from_step?: number;
+      /** Where the sample was opened: the box, the export steps or the upload step. */
+      from?: "box" | "steps" | "upload";
+      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, or a drop on it. */
+      entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
+      /** For "chosen": a file picker or a drop. */
+      method?: "picker" | "drop";
+    },
+  ) {
+    trackEvent("upload_flow", { action, messenger, surface, ...detail });
   },
 
   pwaInstall(outcome: "accepted" | "dismissed") {

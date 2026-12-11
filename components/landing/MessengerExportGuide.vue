@@ -22,12 +22,6 @@
         <ToolDropzone
           tool-type="export_guide"
           :messenger="app.id"
-          :drop-title="
-            isSignal
-              ? t('signalPages.dropTitle')
-              : t('messengerLanding.upload', { messenger: app.name })
-          "
-          :drop-subtitle="app.formats"
           :multiple="app.exportSteps === 'meta'"
           @analyzed="chatReady = true"
         />

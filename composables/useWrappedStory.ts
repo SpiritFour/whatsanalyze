@@ -46,7 +46,15 @@ export const ROLE_EMOJI: Record<RoleId, string> = {
 export interface StoryPerson extends HighlightPerson {
   /** The name as the slides print it. */
   short: string;
+  /** The reader, as they answered "Which one is you?". */
+  isMe: boolean;
 }
+
+/** The reader first, everyone else in the order they came. */
+export const meFirst = <T extends { isMe: boolean }>(list: T[]): T[] => [
+  ...list.filter((person) => person.isMe),
+  ...list.filter((person) => !person.isMe),
+];
 
 export type CardKind = "summary" | "age" | "roles" | "sync";
 
@@ -68,8 +76,12 @@ export function useWrappedStory() {
   const statsStore = useStatsStore();
   const { result } = storeToRefs(statsStore);
   const { t, locale } = useI18n();
+  const context = useStoryContext();
 
   const highlights = computed(() => result.value?.getHighlights ?? null);
+
+  /** The reader's name in the chat, when they said which one they are. */
+  const me = computed(() => context?.me?.name.value ?? null);
 
   const people = computed<StoryPerson[]>(() => {
     const list = highlights.value?.people ?? [];
@@ -88,6 +100,7 @@ export function useWrappedStory() {
       return {
         ...person,
         short,
+        isMe: person.name === me.value,
         topEmoji: person.topEmoji ? asEmoji(person.topEmoji) : null,
         ageEmoji: person.ageEmoji ? asEmoji(person.ageEmoji) : null,
       };
@@ -173,6 +186,7 @@ export function useWrappedStory() {
     result,
     highlights,
     people,
+    me,
     topEmojis,
     names,
     peopleCount,
@@ -234,7 +248,10 @@ export function useWrappedCard(kind: CardKind) {
     };
 
     if (kind === "age") {
-      const aged = people.value.filter((person) => person.age !== null);
+      // In the slide's order, the reader first.
+      const aged = meFirst(
+        people.value.filter((person) => person.age !== null),
+      );
       if (!aged.length) return null;
       return {
         ...base,
@@ -250,7 +267,7 @@ export function useWrappedCard(kind: CardKind) {
     }
 
     if (kind === "roles") {
-      const cast = people.value.filter((person) => person.role);
+      const cast = meFirst(people.value.filter((person) => person.role));
       if (!cast.length) return null;
       return {
         ...base,

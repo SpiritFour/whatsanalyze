@@ -65,34 +65,17 @@
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
         <p class="home-upload__specs">
-          <span class="home-upload__dot"></span>
-          <span class="mono-label">{{ $t("toolDropzone.localEngine") }}</span>
-          <span class="home-upload__sep">•</span>
-          <span class="mono-label">{{ $t("toolDropzone.private") }}</span>
+          <v-icon size="14" color="#25d366">mdi-lock-outline</v-icon>
+          <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
         </p>
-
-        <!-- A returning visitor's saved chats. Browser only: the prerendered
-             page is the same for everyone. -->
-        <ClientOnly>
-          <LazyLibraryChats @open="openSaved" />
-        </ClientOnly>
-
         <FileHandler
           :offer-sample="!isShowingChats"
           :messenger="selectedMessenger"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
+          @open="openSaved"
+          @me="setMe"
         >
-          <template #title>
-            <MessengerLabel
-              label="messengerLanding.upload"
-              :name="selectedMessenger.name"
-            />
-          </template>
-          <template #subtitle>
-            <!-- File names read left to right, in Hebrew too. -->
-            <bdi dir="ltr">{{ selectedMessenger.formats }}</bdi>
-          </template>
         </FileHandler>
 
         <LibraryStatus
@@ -557,6 +540,10 @@ export default {
     this.restored = true;
   },
   methods: {
+    /** The reader, answered after the chat went on screen. */
+    setMe(name) {
+      if (this.chat) this.chat.me = name;
+    },
     Chat,
     async clearSample() {
       if (!this.isSample) return;
@@ -678,6 +665,8 @@ export default {
         this.chat = new Chat(chatObject.messages);
         // Which app it came from, for the PDF (utils/messengers chatMessenger).
         this.chat.messenger = chatObject.messenger;
+        // Who the visitor is ("Which one is you?"), or as saved with the chat.
+        this.chat.me = chatObject.me ?? chatObject.chat?.me ?? null;
         if (!this.isSample) {
           analyticsChat.chatAnalyzed(
             this.chat.numPersonsInChat,
@@ -831,31 +820,6 @@ export default {
   color: $wa-ink-invert-faint;
 }
 
-.home-upload__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: $wa-accent;
-  box-shadow: 0 0 8px $wa-accent;
-  animation: home-upload-pulse 2s infinite ease-in-out;
-}
-
-@keyframes home-upload-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.85);
-  }
-}
-
-.home-upload__sep {
-  color: rgba(245, 245, 247, 0.3);
-}
-
 .home-upload__subscriber {
   display: flex;
   align-items: center;
@@ -980,13 +944,13 @@ export default {
       font-size: 1rem;
     }
 
-    :deep(.file-handler__bubble) {
+    :deep(.chat-upload__bubble) {
       width: 44px;
       height: 44px;
       margin-bottom: 0.6rem;
     }
 
-    :deep(.file-handler__actions) {
+    :deep(.chat-upload__actions) {
       margin-top: 1.1rem;
     }
   }
@@ -997,6 +961,29 @@ export default {
     margin-bottom: 0.75rem;
     font-size: 0.72rem;
     white-space: nowrap;
+  }
+}
+
+// Tablets and small laptops: centred, with less room above the box, so the
+// whole box is on the first screen.
+@media (min-width: 600px) and (max-width: 1099px) {
+  .home-landing {
+    :deep(.landing-hero) {
+      padding-top: 2.5rem;
+    }
+
+    :deep(.landing-hero__title) {
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+    }
+
+    :deep(.landing-hero__subtitle) {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    :deep(.landing-hero__visual) {
+      margin-top: 1.6rem;
+    }
   }
 }
 </style>

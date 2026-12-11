@@ -100,7 +100,7 @@ const route = useRoute();
 const router = useRouter();
 
 const statsStore = useStatsStore();
-const { result, isSample } = storeToRefs(statsStore);
+const { result, isSample, me } = storeToRefs(statsStore);
 const userDataStore = useUserDataStore();
 const library = useLibrary();
 const { activeId } = library;
@@ -169,6 +169,9 @@ provide(STORY_CONTEXT, {
   },
   get pictureArm() {
     return ownArm;
+  },
+  get me() {
+    return reader;
   },
 });
 
@@ -277,8 +280,10 @@ const loadSharedStory = async () => {
     const shareInfo = parseShareInfo(queryString);
     const loadedData = await userDataStore.loadData(shareInfo);
     result.value = loadedData;
-    // Whatever was open in this tab before, this is somebody's real chat.
+    // Whatever was open in this tab before, this is somebody's real chat,
+    // and the reader isn't known to be anyone in it.
     isSample.value = false;
+    me.value = null;
   } catch (error) {
     console.error("Failed to load shared story", error);
     shareErrorKey.value = "results.status.decryptError";
@@ -355,6 +360,13 @@ const picture = {
     rememberPictureConsent(granted);
     if (granted) drawPicture();
   },
+};
+
+// Who the reader is, as they answered "Which one is you?" in the upload box,
+// so the slides can mark them as "you". Never on a shared story or the
+// sample: the reader isn't anyone in those.
+const reader = {
+  name: computed(() => (ownStory.value ? me.value : null)),
 };
 
 onMounted(() => {

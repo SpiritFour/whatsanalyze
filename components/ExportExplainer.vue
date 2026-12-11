@@ -570,9 +570,10 @@ export default {
 }
 
 .export-explainer__screen {
+  // The screenshots are drawn at the frame's own size, already placed
+  // inside its screen: no padding, or they shrink off the screen.
   position: absolute;
   inset: 0;
-  padding: 0 4%;
 
   img {
     display: block;

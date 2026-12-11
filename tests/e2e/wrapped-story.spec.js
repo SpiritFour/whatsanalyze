@@ -305,7 +305,7 @@ test.describe("the Wrapped story", () => {
     page,
   }) => {
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
 
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
@@ -358,7 +358,7 @@ test.describe("the Wrapped story", () => {
     page,
   }) => {
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
 
     await stepTo(page, page.getByText("The message that broke the chat"));
@@ -378,7 +378,7 @@ test.describe("the Wrapped story", () => {
 
   test("lands on the right slide after a burst of taps", async ({ page }) => {
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
 

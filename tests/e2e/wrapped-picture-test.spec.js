@@ -238,7 +238,7 @@ test.describe("Wrapped's picture test", () => {
     );
 
     // The sample: nobody's story
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
     await expect.poll(() => ownView(page)).toBeTruthy();
@@ -262,7 +262,7 @@ test.describe("Wrapped's picture test", () => {
     // The same chat opened again from this device: not counted again
     await page.goto("/wrapped/");
     await page
-      .locator(".library-picker")
+      .locator(".library-chats")
       .getByRole("button", { name: "Open" })
       .click();
     await page.waitForURL(/wrapped\/results/);
