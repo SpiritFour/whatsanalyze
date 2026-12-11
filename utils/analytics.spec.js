@@ -23,6 +23,13 @@ describe("cleanPath and contentGroupFor", () => {
     expect(cleanPath("/it/wrapped/")).toBe("/wrapped/");
     expect(cleanPath("/subscribe")).toBe("/subscribe/");
     expect(cleanPath("/es/subscribe/")).toBe("/subscribe/");
+    expect(cleanPath("/ja/what-brandon-thinks-alternative/")).toBe(
+      "/what-brandon-thinks-alternative/",
+    );
+    expect(cleanPath("/zh-hant/")).toBe("/");
+    expect(cleanPath("/ko/tools/word-counter")).toBe("/tools/word-counter/");
+    expect(cleanPath("/hi/wrapped/")).toBe("/wrapped/");
+    expect(cleanPath("/he/subscribe/")).toBe("/subscribe/");
   });
 
   it("strips query strings and hashes", () => {
