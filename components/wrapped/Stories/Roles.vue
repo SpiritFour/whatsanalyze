@@ -19,7 +19,9 @@
           {{ ROLE_EMOJI[person.role!.id] }}
         </span>
         <div class="min-w-0">
-          <p class="role__name">{{ person.short }}</p>
+          <p class="role__name">
+            {{ person.short }}<WrappedYouTag v-if="person.isMe" />
+          </p>
           <p class="role__title">{{ roleTitle(person.role!.id) }}</p>
           <p class="role__line">
             {{ roleLine(person.role!.id, person.role!.value) }}
@@ -48,6 +50,7 @@
 import { computed } from "vue";
 import {
   ROLE_EMOJI,
+  meFirst,
   useWrappedCard,
   useWrappedStory,
 } from "~/composables/useWrappedStory";
@@ -60,7 +63,8 @@ const isSample = computed(() => context?.isSample.value ?? false);
 const card = useWrappedCard("roles");
 
 const cast = computed(() =>
-  people.value.filter((person) => person.role).slice(0, 4),
+  // The reader first, so they are never one of the people left off.
+  meFirst(people.value.filter((person) => person.role)).slice(0, 4),
 );
 </script>
 

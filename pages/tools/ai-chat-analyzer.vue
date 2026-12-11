@@ -16,11 +16,8 @@
           ref="dropzone"
           tool-type="ai"
           :messenger="messenger.id"
-          :drop-title="
-            t('messengerLanding.upload', { messenger: messenger.name })
-          "
-          :drop-subtitle="isWhatsApp ? undefined : messenger.formats"
           @analyzed="onChatLoaded"
+          @me="onMe"
           @reset="reset"
         />
       </div>
@@ -1065,8 +1062,11 @@ const lookingBack = computed(
 );
 
 // Which participant is "me", so the AI never asks twice.
-watch(me, (name) => {
-  if (savedId.value) void library.setMe(savedId.value, name);
+// Picked before the chat's save is done: written once it is.
+watch(me, async (name) => {
+  const chat = messages.value;
+  const id = savedId.value ?? (chat ? await library.savedIdFor(chat) : null);
+  if (id && messages.value === chat) void library.setMe(id, name);
 });
 
 // "Don't keep" or "Forget" while the reading is on screen: from here on it
@@ -1144,6 +1144,11 @@ function showKeptPreview() {
   return !!preview;
 }
 
+/** The reader, answered after the chat went on screen. */
+function onMe(name: string) {
+  if (people.value.includes(name)) me.value = name;
+}
+
 /** A reading is on screen: show it, or the coach for whoever came for it. */
 function showWhereNext() {
   const target = coachFirst.value
@@ -1159,6 +1164,8 @@ async function onChatLoaded(payload: {
   analysis: unknown;
   messenger?: Messenger;
   sample?: boolean;
+  /** The visitor's answer to "Which one is you?" in the upload box. */
+  me?: string | null;
 }) {
   importedMessenger.value = payload.sample ? undefined : payload.messenger;
   messages.value = (payload.analysis as { messages: ChatMessage[] }).messages;
@@ -1168,6 +1175,8 @@ async function onChatLoaded(payload: {
   isSample.value = !!payload.sample;
   findSampleReadings();
   await restoreReport();
+  // Answered in the upload box just now; the saved chat may not have it yet.
+  if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
   // requestDevice can take a moment on some drivers: scroll first.
   void nextTick(() =>
     insights.value

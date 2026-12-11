@@ -36,6 +36,15 @@ export interface StoryContext {
     ask: ComputedRef<boolean>;
     answer: (_granted: boolean) => void;
   };
+  /**
+   * Who the reader is in their own chat, so the story marks them as "you".
+   * Answered in the upload box ("Which one is you?"); never for a shared
+   * story or the sample, where the reader isn't anyone in the chat.
+   */
+  me?: {
+    /** The reader's name in the chat, or null when it isn't known. */
+    name: ComputedRef<string | null>;
+  };
 }
 
 export const STORY_CONTROLS: InjectionKey<StoryControls> =

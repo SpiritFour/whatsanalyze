@@ -1,5 +1,5 @@
 /**
- * The export steps the upload box's help dialog (components/ExportHelpDialog)
+ * The export steps the upload flow (components/ExportHelpSteps)
  * shows for each app, by platform, with the number of steps. The texts are
  * toolDropzone.exportHelp.guides.<guide>.<platform>.<step> in every language,
  * written from the export guides in content/. WhatsApp has its illustrated
@@ -35,4 +35,31 @@ export function defaultPlatform(platforms, userAgent = "") {
         ? ["phone"]
         : ["computer"];
   return preferred.find((p) => platforms.includes(p)) ?? platforms[0];
+}
+
+/** The sites the export steps name, opened from the step itself. */
+const STEP_LINKS = [
+  "accountscenter.instagram.com",
+  "accountscenter.facebook.com",
+  "desktop.telegram.org",
+];
+
+/**
+ * A step's text split into plain parts and links, for the sites it names.
+ * Only these known sites become links.
+ */
+export function stepWithLinks(text) {
+  const parts = [];
+  const pattern = new RegExp(
+    STEP_LINKS.map((site) => site.replaceAll(".", "\\.")).join("|"),
+    "g",
+  );
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    if (match.index > last) parts.push({ text: text.slice(last, match.index) });
+    parts.push({ text: match[0], href: `https://${match[0]}` });
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
 }

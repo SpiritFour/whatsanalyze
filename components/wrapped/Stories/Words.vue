@@ -11,7 +11,9 @@
         class="words story-card story-in"
         :style="{ '--i': index * 2 + 2 }"
       >
-        <p class="words__name">{{ person.short }}</p>
+        <p class="words__name">
+          {{ person.short }}<WrappedYouTag v-if="person.isMe" />
+        </p>
         <p class="words__count story-big">{{ fmt(person.words3[0].count) }}×</p>
         <p class="words__top story-big">{{ person.words3[0].word }}</p>
         <div
@@ -33,12 +35,12 @@
 
 <script lang="ts" setup>
 import { computed } from "vue";
-import { useWrappedStory } from "~/composables/useWrappedStory";
+import { meFirst, useWrappedStory } from "~/composables/useWrappedStory";
 
 const { people, fmt, t } = useWrappedStory();
 
 const speakers = computed(() =>
-  people.value.filter((person) => person.words3.length).slice(0, 3),
+  meFirst(people.value.filter((person) => person.words3.length)).slice(0, 3),
 );
 </script>
 

@@ -683,6 +683,19 @@ export const analyticsTools = {
  * Core Chat Analyzer (Main flow)
  */
 export const analyticsChat = {
+  /**
+   * The answer to "Which one is you?" after an upload or a saved chat was
+   * picked: a name or a skip, how many people there were to pick from, and
+   * which upload box asked ("home", "wrapped", "tool_ai", ...).
+   */
+  meAnswered(picked: boolean, peopleCount: number, surface: string) {
+    trackEvent("me_answered", {
+      picked,
+      people_count: peopleCount,
+      surface,
+    });
+  },
+
   uploadStarted(
     fileType: "txt" | "zip" | "other",
     uploadMethod: "drop" | "picker" | "shared" = "picker",
@@ -987,6 +1000,39 @@ export const analyticsSite = {
     trigger?: "link" | "error",
   ) {
     trackEvent("export_help", { action, messenger, origin: source, trigger });
+  },
+
+  /**
+   * The upload flow behind "Try now": opened, an app picked (and whether it
+   * was the one preselected), the export steps left for the upload step, a
+   * file handed over, or closed before that (with the step it was on).
+   */
+  uploadFlow(
+    action:
+      | "open"
+      | "app"
+      | "skip"
+      | "steps_done"
+      | "sample"
+      | "file"
+      | "close"
+      | "picker"
+      | "chosen",
+    messenger: string,
+    surface: string,
+    detail?: {
+      preselected?: boolean;
+      step?: number;
+      from_step?: number;
+      /** Where the sample was opened: the box, the export steps or the upload step. */
+      from?: "box" | "steps" | "upload";
+      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, or a drop on it. */
+      entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
+      /** For "chosen": a file picker or a drop. */
+      method?: "picker" | "drop";
+    },
+  ) {
+    trackEvent("upload_flow", { action, messenger, surface, ...detail });
   },
 
   pwaInstall(outcome: "accepted" | "dismissed") {

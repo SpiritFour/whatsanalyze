@@ -6,6 +6,11 @@ interface StatsStoreData {
   isLoading: boolean;
   /** The story of the made-up sample chat, not of the visitor's own. */
   isSample: boolean;
+  /**
+   * Which person in the chat the reader is, so the story can say "you":
+   * a name from the chat, or null when they skipped or weren't asked.
+   */
+  me: string | null;
 }
 
 export const useStatsStore = defineStore("stats", {
@@ -13,6 +18,7 @@ export const useStatsStore = defineStore("stats", {
     result: undefined,
     isLoading: false,
     isSample: false,
+    me: null,
   }),
   getters: {
     getResult(state: StatsStoreData) {

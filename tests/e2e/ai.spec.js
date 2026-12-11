@@ -589,7 +589,7 @@ test.describe("AI chat analyzer: getting to a report", () => {
     const aiCalls = await stubCallable(page, "analyzeChatAi", {});
     await page.clock.install();
     await page.goto("/tools/ai-chat-analyzer/");
-    await page.getByRole("button", { name: "Try With Sample Chat" }).click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(page.locator("#ai-choose")).toBeVisible();
 
     await expect(privateMode(page)).toContainText("Sample ready, no download");
