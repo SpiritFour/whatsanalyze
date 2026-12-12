@@ -221,6 +221,22 @@ export function trackEvent(
 // Typed Domain-Specific Tracking Helpers
 // ---------------------------------------------------------------------------
 
+export const analyticsExperiment = {
+  exposure(id: string, variant: string) {
+    trackEvent("experiment_exposure", {
+      experiment_id: id,
+      experiment_variant: variant,
+    });
+  },
+  conversion(id: string, variant: string, goal: string) {
+    trackEvent("experiment_conversion", {
+      experiment_id: id,
+      experiment_variant: variant,
+      experiment_goal: goal,
+    });
+  },
+};
+
 /**
  * E-Commerce & Subscriptions
  */

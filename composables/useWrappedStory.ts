@@ -458,6 +458,7 @@ export function useWrappedCard(kind: CardKind) {
         !!link,
         pictureArm(),
       );
+      context?.recordShare?.();
     } catch (error) {
       console.error("Could not share the card", error);
       status.value = "failed";
@@ -481,6 +482,7 @@ export function useWrappedCard(kind: CardKind) {
       false,
       pictureArm(),
     );
+    context?.recordShare?.();
   };
 
   const statusText = computed(() =>

@@ -41,6 +41,8 @@ export interface StoryContext {
    * their own story; null on someone else's story or the sample.
    */
   pictureArm?: ComputedRef<string | null>;
+  /** Count the same actions as the existing card and story share events. */
+  recordShare?: () => void;
   /**
    * Who the reader is in their own chat, so the story marks them as "you".
    * Answered in the upload box ("Which one is you?"); never for a shared

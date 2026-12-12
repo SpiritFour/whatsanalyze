@@ -2,16 +2,21 @@ import {
   CONTROL_SHARE,
   PICTURE_TEST,
   arrivalRef,
-  assignPictureArm,
-  forgetPictureArm,
+  PICTURE_STORAGE,
+  PICTURE_WEIGHTS,
   getsPicture,
   readShareRef,
   refParam,
   rememberArrival,
   rememberPickedArm,
   shareRef,
-  storedPictureArm,
 } from "./pictureTest";
+
+import { experiment } from "../experiment";
+
+const groups = experiment(PICTURE_TEST, PICTURE_WEIGHTS, PICTURE_STORAGE);
+const assignPictureArm = ({ answeredBefore, random }) =>
+  groups.assign(answeredBefore ? "before" : null, random);
 
 /** A Storage, kept in a Map. */
 const fakeStorage = () => {
@@ -29,7 +34,7 @@ beforeEach(() => {
     localStorage: fakeStorage(),
     sessionStorage: fakeStorage(),
   };
-  forgetPictureArm();
+  groups.forget();
 });
 
 afterAll(() => {
@@ -43,7 +48,7 @@ describe("the picture test's groups", () => {
       arm: "control",
       assigned: true,
     });
-    forgetPictureArm();
+    groups.forget();
     window.localStorage.map.clear();
     expect(assignPictureArm({ random: () => 0.5 })).toEqual({
       arm: "ai",
@@ -53,7 +58,7 @@ describe("the picture test's groups", () => {
 
   it("keeps a reader in their group, on this device", () => {
     assignPictureArm({ random: () => 0.1 });
-    forgetPictureArm();
+    groups.forget();
     // A later story, a new page: the stored group, not a new draw
     expect(assignPictureArm({ random: () => 0.9 })).toEqual({
       arm: "control",
@@ -70,7 +75,7 @@ describe("the picture test's groups", () => {
       "whatsanalyze_wrapped_test",
       JSON.stringify({ test: "an_earlier_test", arm: "control" }),
     );
-    expect(storedPictureArm()).toBeNull();
+    expect(groups.stored()).toBeNull();
     expect(assignPictureArm({ random: () => 0.9 }).arm).toBe("ai");
   });
 
@@ -84,21 +89,21 @@ describe("the picture test's groups", () => {
   it("lets a team member pick a group, apart from the comparison", () => {
     // Picked from any page's query, and kept for the story
     rememberPickedArm("?picture_test=control");
-    forgetPictureArm();
+    groups.forget();
     expect(assignPictureArm({ random: () => 0.9 })).toEqual({
       arm: "qa_control",
       assigned: false,
     });
     // A later pick replaces it, even over a drawn group
     rememberPickedArm("?utm_source=x&picture_test=ai");
-    forgetPictureArm();
+    groups.forget();
     expect(assignPictureArm({ random: () => 0 }).arm).toBe("qa_ai");
     // Anything else is no pick, and draws nothing
-    forgetPictureArm();
+    groups.forget();
     window.localStorage.map.clear();
     rememberPickedArm("?picture_test=everyone");
     rememberPickedArm("");
-    expect(storedPictureArm()).toBeNull();
+    expect(groups.stored()).toBeNull();
   });
 
   it("gives the picture to every group but the control groups", () => {
@@ -110,7 +115,7 @@ describe("the picture test's groups", () => {
 
   it("stays in one group for the tab where storage is blocked", () => {
     global.window = {};
-    forgetPictureArm();
+    groups.forget();
     const first = assignPictureArm({ random: () => 0.2 }).arm;
     expect(assignPictureArm({ random: () => 0.8 }).arm).toBe(first);
   });

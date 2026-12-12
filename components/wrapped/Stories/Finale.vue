@@ -401,6 +401,7 @@ const handleWhatsapp = () => {
   shareErrorKey.value = null;
   shareMessageKey.value = null;
   analyticsWrapped.storyShared("whatsapp", pictureArm.value);
+  context?.recordShare?.();
   startUpload().catch((error) =>
     console.error("Could not upload the shared story", error),
   );
@@ -472,6 +473,7 @@ const handleCopy = async () => {
     return;
   }
   analyticsWrapped.storyShared("copy", pictureArm.value);
+  context?.recordShare?.();
   try {
     await startUpload();
     shareMessageKey.value = "results.share.messages.linkCopied";

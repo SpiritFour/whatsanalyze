@@ -103,6 +103,16 @@ test.describe("Wrapped's picture test", () => {
     expect(
       events.find((e) => e.name === "wrapped_card_shared").params,
     ).toMatchObject({ picture: false, link: true, picture_arm: "control" });
+    const tags = {
+      experiment_id: "wrapped_picture_1",
+      experiment_variant: "control",
+    };
+    expect(await eventParams(page, "experiment_exposure")).toEqual([
+      expect.objectContaining(tags),
+    ]);
+    expect(await eventParams(page, "experiment_conversion")).toEqual([
+      expect.objectContaining({ ...tags, experiment_goal: "share" }),
+    ]);
     expect(await userProperties(page)).toContainEqual({
       wrapped_picture_test: "control",
     });
@@ -158,6 +168,7 @@ test.describe("Wrapped's picture test", () => {
       (await gaEvents(page)).find((e) => e.name === "wrapped_test_assigned")
         .params.arm,
     ).toBe("before");
+    expect(await eventParams(page, "experiment_exposure")).toEqual([]);
   });
 
   test("a visitor on a shared link carries its tag to Make yours and to their own upload", async ({
@@ -193,10 +204,18 @@ test.describe("Wrapped's picture test", () => {
       (await gaEvents(page)).find((e) => e.name === "story_shared").params,
     ).toMatchObject({ method: "whatsapp", picture_arm: "ai" });
 
+    expect(await eventParams(page, "experiment_conversion")).toEqual([
+      expect.objectContaining({
+        experiment_variant: "ai",
+        experiment_goal: "share",
+      }),
+    ]);
+
     // Someone opens it on their own device: a visit for that share
     await inGroup(otherPerson, "control");
     await otherPerson.goto(storyUrl.replace(/^https?:\/\/[^/]+/, ""));
     await expect(otherPerson.locator(".cover-names")).toHaveText("John & Jane");
+    expect(await eventParams(otherPerson, "experiment_exposure")).toEqual([]);
     // Somebody else's story: never asked about a picture
     await expect(otherPerson.getByTestId("picture-consent")).toHaveCount(0);
     expect(
@@ -227,6 +246,9 @@ test.describe("Wrapped's picture test", () => {
     const view = await ownView(otherPerson);
     expect(view).toMatchObject({ picture_arm: "control" });
     expect(view).not.toHaveProperty("share_ref");
+    expect(await eventParams(otherPerson, "experiment_exposure")).toEqual([
+      expect.objectContaining({ experiment_variant: "control" }),
+    ]);
   });
 
   test("from a tagged link, the sample and a saved chat opened again are no new Wrapped; an upload is", async ({
@@ -244,6 +266,8 @@ test.describe("Wrapped's picture test", () => {
     await expect.poll(() => ownView(page)).toBeTruthy();
     expect(await ownView(page)).not.toHaveProperty("share_ref");
     expect(await eventParams(page, "wrapped_uploaded")).toEqual([]);
+
+    expect(await eventParams(page, "experiment_exposure")).toEqual([]);
 
     // An upload later in the visit: counted, with the link's tag
     await page.goto("/wrapped/");
@@ -281,5 +305,6 @@ test.describe("Wrapped's picture test", () => {
       (await gaEvents(page)).find((e) => e.name === "wrapped_results_viewed")
         .params.picture_arm,
     ).toBe("qa_control");
+    expect(await eventParams(page, "experiment_exposure")).toEqual([]);
   });
 });

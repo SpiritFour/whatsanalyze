@@ -59,6 +59,7 @@ import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
 import { useI18n } from "vue-i18n";
+import { useExperiment } from "~/composables/useExperiment";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
@@ -71,7 +72,8 @@ import {
 import {
   PICTURE_TEST,
   arrivalRef,
-  assignPictureArm,
+  PICTURE_STORAGE,
+  PICTURE_WEIGHTS,
   getsPicture,
 } from "~/utils/wrapped/pictureTest";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
@@ -167,6 +169,7 @@ provide(STORY_CONTEXT, {
   get picture() {
     return picture;
   },
+  recordShare: () => convert("share"),
   get pictureArm() {
     return ownArm;
   },
@@ -312,8 +315,17 @@ const ownStory = computed(
 );
 // The picture test (utils/wrapped/pictureTest.js): half of the readers of
 // their own story get the question and the picture, half the plain card.
-const pictureArm = ref<string | null>(null);
-const ownArm = computed(() => (ownStory.value ? pictureArm.value : null));
+const { variant: ownArm, convert } = useExperiment(
+  PICTURE_TEST,
+  PICTURE_WEIGHTS,
+  {
+    ...PICTURE_STORAGE,
+    eligible: ownStory,
+    initial: () => (readPictureConsent() !== null ? "before" : null),
+    onAssignment: (arm, assigned) =>
+      analyticsWrapped.pictureTest(PICTURE_TEST, arm, assigned),
+  },
+);
 // After a reload the upload's messages are gone from memory; the chat is
 // saved on this device as the tab's active one, unless the reader said
 // "Don't keep". The picture reads it only if it is this story's chat, and
@@ -332,22 +344,11 @@ const drawPicture = () => {
     void startWrappedPicture($functions, highlights, locale.value, onDevice);
   }
 };
-watch(
-  result,
-  () => {
-    if (!import.meta.client || !ownStory.value) return;
-    pictureConsent.value = readPictureConsent();
-    // Drawn on the first own story; who answered the question before the
-    // test keeps the picture.
-    const { arm, assigned } = assignPictureArm({
-      answeredBefore: pictureConsent.value !== null,
-    });
-    pictureArm.value = arm;
-    analyticsWrapped.pictureTest(PICTURE_TEST, arm, assigned);
-    if (pictureConsent.value) drawPicture();
-  },
-  { immediate: true },
-);
+watch([result, ownArm], () => {
+  if (!ownArm.value) return;
+  pictureConsent.value = readPictureConsent();
+  if (pictureConsent.value) drawPicture();
+});
 const picture = {
   ask: computed(
     () =>

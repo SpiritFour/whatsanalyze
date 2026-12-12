@@ -19,6 +19,42 @@ The Nuxt 4 migration keeps `srcDir: "."`. Moving all application files into a
 new directory at the same time would make the framework migration harder to
 review without improving runtime behavior.
 
+## Running a web experiment
+
+Use [useExperiment](../composables/useExperiment.ts) in the component that
+shows the choice. This example illustrates the API without starting a test.
+
+```ts
+const { variant, convert } = useExperiment("homepage_upload_v1", {
+  control: 0.5,
+  guided: 0.5,
+});
+
+// On a successful upload in this component
+function onUploadComplete() {
+  convert("upload_complete");
+}
+```
+
+- Render a stable default while `variant.value` is null during prerender and
+  hydration. For a conditional surface pass `{ eligible: isVisible }` as a
+  third argument, using a Vue ref or getter. Only eligible mounts assign.
+- Choose fixed lowercase snake_case labels up to 40 characters. Never use
+  chat contents, filenames or user input. Weights must be finite,
+  non-negative and sum to one. Use a new experiment ID for a new comparison.
+- A browser keeps the assignment in local storage. With storage blocked,
+  it lasts for the current page. Each mounted instance reports one
+  `experiment_exposure` when first eligible. Each eligible `convert` sends
+  `experiment_conversion`. Measure unique users per variant and goal over
+  the experiment period. A repeated action or page load can send another event.
+- Register the GA4 event dimensions `experiment_id`, `experiment_variant`
+  and `experiment_goal` before launch. The first two accompany both events.
+  Only conversions carry the goal. Keep the existing product events intact.
+- [Wrapped](../pages/wrapped/results.vue) keeps its existing storage key,
+  assignment record, GA4 events and referral links. Its QA and pre-test
+  groups stay outside the standard events. Use the existing
+  [browser tests](../tests/e2e/wrapped-picture-test.spec.js) as an example.
+
 ## Supported toolchain
 
 - Node.js 22
