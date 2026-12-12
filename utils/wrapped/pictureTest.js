@@ -1,3 +1,5 @@
+import { experiment } from "../experiment";
+
 /**
  * Wrapped's picture test: does the illustrated share picture
  * (utils/wrapped/picture.ts) bring more shares, more visits from the shared
@@ -24,18 +26,23 @@ export const PICTURE_TEST = "wrapped_picture_1";
 /** The share of new readers who get no picture. */
 export const CONTROL_SHARE = 0.5;
 
-const ARM_KEY = "whatsanalyze_wrapped_test";
+export const PICTURE_WEIGHTS = {
+  control: CONTROL_SHARE,
+  ai: 1 - CONTROL_SHARE,
+};
+export const PICTURE_STORAGE = {
+  key: "whatsanalyze_wrapped_test",
+  excluded: ["before", "qa_ai", "qa_control"],
+};
+const groups = experiment(PICTURE_TEST, PICTURE_WEIGHTS, PICTURE_STORAGE);
 const ARRIVAL_KEY = "whatsanalyze_wrapped_ref";
 
 /** @typedef {"ai" | "control" | "before" | "qa_ai" | "qa_control"} PictureArm */
 /** @typedef {"picture" | "plain" | "link"} ShareKind */
 
-const ARMS = ["ai", "control", "before", "qa_ai", "qa_control"];
+const ARMS = [...Object.keys(PICTURE_WEIGHTS), ...PICTURE_STORAGE.excluded];
 const KINDS = ["picture", "plain", "link"];
 const REF = new RegExp(`^wp_(${ARMS.join("|")})_(${KINDS.join("|")})$`);
-
-/** Where storage is blocked (private mode): stable for the tab at least. */
-let memo = null;
 
 const storage = (kind) => {
   try {
@@ -44,42 +51,6 @@ const storage = (kind) => {
     return null;
   }
 };
-
-/** The group this device is in, if it has been drawn for this test. */
-export function storedPictureArm() {
-  if (memo) return memo;
-  try {
-    const saved = JSON.parse(
-      storage("localStorage")?.getItem(ARM_KEY) ?? "null",
-    );
-    if (saved?.test === PICTURE_TEST && ARMS.includes(saved.arm)) {
-      memo = saved.arm;
-      return memo;
-    }
-  } catch {
-    // Unreadable: drawn again below.
-  }
-  return null;
-}
-
-/**
- * The reader's group, drawn on their first own story and kept on the
- * device (a team member's pick included, rememberPickedArm). `answeredBefore`:
- * the picture question was answered before the test began. Returns the
- * group and whether it was drawn just now.
- *
- * @param {{ answeredBefore?: boolean, random?: () => number }} [options]
- * @returns {{ arm: PictureArm, assigned: boolean }}
- */
-export function assignPictureArm({
-  answeredBefore = false,
-  random = Math.random,
-} = {}) {
-  const stored = storedPictureArm();
-  if (stored) return { arm: stored, assigned: false };
-  if (answeredBefore) return keep("before");
-  return keep(random() < CONTROL_SHARE ? "control" : "ai");
-}
 
 /** A team member's pick, `?picture_test=ai|control`, as its own group. */
 function pickedArm(search) {
@@ -93,21 +64,7 @@ function pickedArm(search) {
  */
 export function rememberPickedArm(search = "") {
   const picked = pickedArm(search);
-  if (picked) keep(picked);
-}
-
-function keep(arm) {
-  if (arm === memo) return { arm, assigned: false };
-  memo = arm;
-  try {
-    storage("localStorage")?.setItem(
-      ARM_KEY,
-      JSON.stringify({ test: PICTURE_TEST, arm, at: new Date().toISOString() }),
-    );
-  } catch {
-    // Kept for this tab only.
-  }
-  return { arm, assigned: true };
+  if (picked) groups.keep(picked);
 }
 
 /** Whether this group gets the picture question (and the picture). */
@@ -156,9 +113,4 @@ export function arrivalRef() {
   } catch {
     return null;
   }
-}
-
-/** For tests: forget the tab's group. */
-export function forgetPictureArm() {
-  memo = null;
 }
