@@ -91,11 +91,13 @@ the console for errors as you go.
 
 ```bash
 pnpm ios:web --device "iPhone 17 Pro"                     # scripted checks
+scripts/ios-sim/safari-taps.sh                            # PDF download, real taps
 pnpm ios:web --checks none --stage-fixtures --open /       # then tap through
 ```
 
-Tap the file picker, the PDF download, print and share by hand, and take a
-screenshot of each step. Copy any extra fixture into the folder the script
+The PDF download is tapped by `safari-taps.sh`: look at its screenshots.
+Tap the file picker, print and share by hand, and take a screenshot of each
+step. Copy any extra fixture into the folder the script
 prints ("fixtures in Files > On My iPhone").
 
 **Real content through every paid output.** For each new kind of input the

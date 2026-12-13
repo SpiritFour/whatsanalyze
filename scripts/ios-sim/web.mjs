@@ -169,11 +169,18 @@ async function openPage(safari, base, path) {
     if (localStorage.getItem("i18n_redirected") === "en") return false;
     localStorage.setItem("i18n_redirected", "en"); return true;`);
   if (reload) await safari.go(base + path);
+  // Safari can return from go() while the previous page is still hydrated.
+  // Every check starts with a file upload on the destination page.
   await waitFor(
     () =>
-      safari.run(`return document.documentElement.dataset.hydrated === "true"`),
+      safari.run(
+        `return location.pathname === arguments[0] &&
+          document.documentElement.dataset.hydrated === "true" &&
+          !!document.querySelector('input[type="file"]')`,
+        path,
+      ),
     60_000,
-    "the page to hydrate",
+    `the file input on ${path} after hydration`,
   );
   await safari.run(RECORDER);
 }

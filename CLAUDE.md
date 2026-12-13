@@ -57,19 +57,44 @@ other business context live in the private repo
 ## Validating on iOS
 
 Anything that touches printing, PDF download, the share sheet, file import,
-big chats or the on-device AI behaves differently in iOS Safari. Check it in
-the iOS Simulator yourself, don't ask someone to try it on a phone:
+big chats or the on-device AI behaves differently in iOS Safari.
+
+CI checks it: for every PR that touches those areas, `ios-safari.yml` runs
+on a macOS runner with an iOS simulator.
+
+- `simulator`: the scripted checks (`big-chat`, `ai-start`) through
+  WebDriver.
+- `taps`: the PDF download with real taps (XCUITest,
+  `scripts/ios-sim/safari-taps.sh`): the chat picked in the native file
+  picker, the free preview's PDF through the share sheet into Files (#570).
+
+Don't repeat these locally. Read the job summary and look at the screenshots
+in the `ios-safari-*` artifacts. Run them locally only to debug a failure or
+to iterate before you push:
 
 ```bash
-pnpm build:e2e && pnpm ios:web --device "iPhone 17 Pro"   # scripted checks
-pnpm ios:web --checks none --stage-fixtures --open /path/  # then tap it through
+pnpm build:e2e && pnpm ios:web --checks big-chat,ai-start
+pnpm build:e2e && scripts/ios-sim/safari-taps.sh   # needs xcodegen
 ```
 
-Read `test-results/ios-sim/<time>/report.md` and look at the screenshots.
-Print, download and share need real taps, which WebDriver can't deliver in
-the simulator. Walk those flows with the iOS Simulator tool and take a
-screenshot of each step.
-Then fix and run it again. For the iOS app (`../whatsanalyze-ios`), use
+Print and the share sheet behave differently only on an iPhone: desktop
+WebKit and the `@ios` Playwright job pass where iOS fails (#554). CI doesn't
+tap them yet. When a PR changes one of those paths, tap that flow yourself
+in the iOS Simulator, don't ask someone to try it on a phone:
+
+```bash
+pnpm build:e2e
+pnpm ios:web --checks none --stage-fixtures --open /tools/whatsapp-to-pdf/
+```
+
+Take a screenshot of each step, fix and run it again. The file picker needs
+this only when a PR changes an `accept` attribute or the upload input: iOS
+greys out files whose type it can't match. Other file import changes are
+covered by `taps` and the `@ios` Playwright tests.
+
+`voice` is a scripted check that CI leaves out because of its 77 MB model
+download. Run `pnpm ios:web --checks voice` when a PR touches voice
+messages. For the iOS app (`../whatsanalyze-ios`), use
 `scripts/sim.sh test`. The full guide, with setup and limits, is in
 docs/ios-validation.md.
 
