@@ -122,6 +122,36 @@ test.describe("a page from before a deploy", () => {
     expect(await isHydrated(page)).toBe(false);
   });
 
+  test("a missing background Sentry script leaves the page usable @ios", async ({
+    page,
+  }) => {
+    const documents = await servePreviousDeploy(page, () => false);
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    let blocked = false;
+    await page.route("**/_nuxt/*.js", async (route) => {
+      if (blocked) return route.fallback();
+      const response = await route.fetch();
+      // Find the SDK by its global, independent of the build's chunk names.
+      if ((await response.text()).includes("__SENTRY__")) {
+        blocked = true;
+        return route.fulfill({ status: 404, body: "" });
+      }
+      return route.fulfill({ response });
+    });
+
+    await page.goto("/");
+    await expect.poll(() => blocked).toBe(true);
+    // This route also reports errors to Sentry. It must load without it.
+    await page.locator('footer a[href="/tools/ai-chat-analyzer/"]').click();
+    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/$/);
+    await expect(
+      page.getByRole("button", { name: "See a sample chat" }),
+    ).toBeVisible();
+    expect(documents).toEqual(["/"]);
+    expect(errors).toEqual([]);
+  });
+
   test("loads a page again whose route script went missing after it started @ios", async ({
     page,
   }) => {
