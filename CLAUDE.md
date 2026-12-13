@@ -61,19 +61,33 @@ other business context live in the private repo
 ## Validating on iOS
 
 Anything that touches printing, PDF download, the share sheet, file import,
-big chats or the on-device AI behaves differently in iOS Safari. Check it in
-the iOS Simulator yourself, don't ask someone to try it on a phone:
+big chats or the on-device AI behaves differently in iOS Safari.
+
+The scripted checks (`big-chat`, `ai-start`) run in CI: `ios-safari.yml`
+runs them in an iOS 26 simulator on a macOS runner for every PR that touches
+those areas. Don't repeat them locally. Read the job's summary and look at the
+screenshots in its `ios-safari-*` artifact. Run them locally
+(`pnpm build:e2e && pnpm ios:web --checks big-chat,ai-start`) only to debug a
+failure or to iterate before you push.
+
+Print, PDF download and the share sheet behave differently only on an
+iPhone: desktop WebKit and the `@ios` Playwright job pass where iOS fails
+(#554, #570). They need real taps, which WebDriver can't deliver, so CI
+can't check them. When a PR changes one of those paths, tap that flow
+yourself in the iOS Simulator, and don't ask someone to try it on a phone:
 
 ```bash
-pnpm build:e2e && pnpm ios:web --device "iPhone 17 Pro"   # scripted checks
-pnpm ios:web --checks none --stage-fixtures --open /path/  # then tap it through
+pnpm ios:web --checks none --stage-fixtures --open /path/
 ```
 
-Read `test-results/ios-sim/<time>/report.md` and look at the screenshots.
-Print, download and share need real taps, which WebDriver can't deliver in
-the simulator. Walk those flows with the iOS Simulator tool and take a
-screenshot of each step.
-Then fix and run it again. For the iOS app (`../whatsanalyze-ios`), use
+Take a screenshot of each step, fix and run it again. The file picker
+needs this only when a PR changes an `accept` attribute or the upload
+input: iOS greys out files whose type it can't match. Other file import
+changes are covered by the `@ios` Playwright tests.
+
+`voice` is a scripted check that CI leaves out because of its 77 MB model
+download. Run `pnpm ios:web --checks voice` when a PR touches voice
+messages. For the iOS app (`../whatsanalyze-ios`), use
 `scripts/sim.sh test`. The full guide, with setup and limits, is in
 docs/ios-validation.md.
 

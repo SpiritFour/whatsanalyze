@@ -24,9 +24,11 @@ the PR, before the merge.
    on their machine (in Claude Code: "review PR 123"), and it posts the
    result as a comment (below).
 4. **The iOS check**, if the PR touches the PDF, file import, sharing or the
-   AI: the scripted part runs in CI. Print, download, the share sheet and
-   the file picker need real taps, so the review does them in the simulator
-   or on a phone and says so in its notes.
+   AI: the scripted part runs in CI. Print, download and the share sheet
+   need real taps, so when the PR changes one of them, the review taps it
+   in the simulator or on a phone and says so in its notes. The file
+   picker needs this only when an `accept` attribute or the upload input
+   changes.
 5. **Backend changes** (`functions/`, `firestore.rules`): run "Deploy to
    Firebase Hosting on merge" (`deployment-dev.yml`) by hand on the PR's
    branch, so the preview uses the PR's functions. Say so in the team chat:

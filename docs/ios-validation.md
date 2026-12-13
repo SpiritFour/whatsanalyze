@@ -98,8 +98,11 @@ Limits:
 The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
 every PR, and `ios-safari.yml` runs the scripted simulator checks
 (`big-chat`, `ai-start`) on a macOS runner for PRs that touch the PDF, file
-import, sharing or the AI. Run the tapped flows before merging anything that
-touches printing, downloads, sharing, file import or the on-device AI.
+import, sharing or the AI. Before merging, tap through print, download or
+share when the PR changes that path, and the file picker when it changes an
+`accept` attribute or the upload input. Desktop WebKit can't stand in for
+these: iOS fails differently there (#554, #570) or greys out files the
+`accept` list doesn't match.
 
 ## The iOS app
 
@@ -122,8 +125,16 @@ runner, before anything reaches `main` and TestFlight.
 
 ## For Claude
 
-Run the loop yourself, don't ask a person to check on a phone: build,
-`pnpm ios:web` (or `scripts/sim.sh test`), read `report.md`, look at the
-screenshots, fix, and run again. For anything the scripts don't cover, drive
-the simulator with the iOS Simulator tool (tap, swipe, screenshot) after
-`pnpm ios:web --checks none --open <path>`.
+The scripted checks (`big-chat`, `ai-start`) run in CI (`ios-safari.yml`).
+Read the job's summary and the screenshots in its `ios-safari-*` artifact
+rather than re-running them. Run them locally only to debug a failure.
+
+The tapped flows are yours, and only for what the PR changes: print,
+download or share when it changes that path, and the file picker when it
+changes an `accept` attribute or the upload input. Do this yourself, and
+don't ask a person to check on a phone: drive the simulator with the iOS
+Simulator tool (tap, swipe, screenshot) after
+`pnpm ios:web --checks none --stage-fixtures --open <path>`, then fix and
+run it again. `voice` is scripted but not in CI (a 77 MB download): run
+`--checks voice` when a PR touches voice messages. For the app,
+`scripts/sim.sh test`.
