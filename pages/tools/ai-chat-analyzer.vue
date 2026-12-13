@@ -118,17 +118,17 @@
             aria-controls="ai-private-mode"
             @click="togglePrivate"
           >
-            <v-icon size="22" color="#21a68d">mdi-cellphone-lock</v-icon>
+            <AppIcon name="mdi-cellphone-lock" size="22" color="#21a68d" />
             <span class="private-mode__label">
               <strong>{{ t("toolsAi.privateTitle") }}</strong>
               <span>{{ privateSummary }}</span>
             </span>
-            <v-icon
+            <AppIcon
+              name="mdi-chevron-down"
               size="22"
               class="private-mode__chevron"
               :class="{ 'private-mode__chevron--open': privateShown }"
-              >mdi-chevron-down</v-icon
-            >
+            />
           </button>
           <div
             v-show="mode.id !== 'local' || privateShown"
@@ -139,7 +139,7 @@
             "
           >
             <div class="mode-card__head">
-              <v-icon size="28" :color="mode.color">{{ mode.icon }}</v-icon>
+              <AppIcon :name="mode.icon" size="28" :color="mode.color" />
               <div>
                 <h3 class="mode-card__title">{{ mode.title }}</h3>
                 <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
@@ -147,15 +147,19 @@
             </div>
             <ul class="mode-card__list">
               <li v-for="pro in mode.pros" :key="pro">
-                <v-icon size="18" color="#21a68d"
-                  >mdi-check-circle-outline</v-icon
-                >
+                <AppIcon
+                  name="mdi-check-circle-outline"
+                  size="18"
+                  color="#21a68d"
+                />
                 {{ pro }}
               </li>
               <li v-for="con in mode.cons" :key="con" class="mode-card__con">
-                <v-icon size="18" color="#a0aec0"
-                  >mdi-minus-circle-outline</v-icon
-                >
+                <AppIcon
+                  name="mdi-minus-circle-outline"
+                  size="18"
+                  color="#a0aec0"
+                />
                 {{ con }}
               </li>
             </ul>
@@ -225,18 +229,15 @@
                   :class="`ai-stages__item--${stage.state}`"
                   :aria-current="stage.state === 'now' ? 'step' : undefined"
                 >
-                  <v-icon v-if="stage.state === 'done'" size="14"
-                    >mdi-check</v-icon
-                  >
+                  <AppIcon
+                    v-if="stage.state === 'done'"
+                    name="mdi-check"
+                    size="14"
+                  />
                   {{ stage.label }}
                 </li>
               </ol>
-              <v-progress-linear
-                :model-value="barValue ?? 0"
-                :indeterminate="barValue === undefined"
-                color="#21a68d"
-                rounded
-              />
+              <UiProgress :value="barValue" />
               <p>{{ progressText }}</p>
               <!-- The sample's reading is already made: nothing to pause -->
               <p v-if="!sampleRunning" class="ai-progress__eta">
@@ -255,7 +256,7 @@
               class="ai-error"
               role="alert"
             >
-              <v-icon size="18">mdi-alert-circle-outline</v-icon>
+              <AppIcon name="mdi-alert-circle-outline" size="18" />
               {{ t(`toolsAi.error_${errorKey}`) }}
             </p>
             <!-- No cloud run right now: not a dead end, the device can still -->
@@ -265,9 +266,11 @@
               role="alert"
             >
               <p class="ai-fallback__text">
-                <v-icon size="18" color="#b45309"
-                  >mdi-information-outline</v-icon
-                >
+                <AppIcon
+                  name="mdi-information-outline"
+                  size="18"
+                  color="#b45309"
+                />
                 {{ t(cloudFallback) }}
               </p>
               <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
@@ -292,7 +295,7 @@
               </div>
             </div>
             <p v-if="mode.crashed" class="ai-error" role="alert">
-              <v-icon size="18">mdi-alert-circle-outline</v-icon>
+              <AppIcon name="mdi-alert-circle-outline" size="18" />
               {{ mode.crashed }}
             </p>
             <!-- On-device failed: the cloud is a click away, not a card away -->
@@ -347,9 +350,9 @@
     </LandingSection>
 
     <!-- A model download on a phone that may be on mobile data: ask first -->
-    <v-dialog v-model="dataWarning" width="460">
+    <UiDialog v-model="dataWarning" width="460">
       <div class="data-dialog">
-        <v-icon size="32" color="#ff8f00">mdi-alert-circle-outline</v-icon>
+        <AppIcon name="mdi-alert-circle-outline" size="32" color="#ff8f00" />
         <h3>{{ t("toolsAi.dataTitle", { gb: downloadGb }) }}</h3>
         <p>
           {{
@@ -387,7 +390,7 @@
         </div>
         <p class="data-dialog__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
       </div>
-    </v-dialog>
+    </UiDialog>
 
     <!-- The answer, the same shape whichever model wrote it -->
     <LandingSection

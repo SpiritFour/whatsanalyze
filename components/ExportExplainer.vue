@@ -74,7 +74,7 @@
             aria-label="Previous step"
             @click="goToStep(activeStep - 1)"
           >
-            <v-icon size="18">mdi-chevron-left</v-icon>
+            <AppIcon name="mdi-chevron-left" size="18" />
           </button>
           <span class="export-explainer__dots">
             <button
@@ -94,7 +94,7 @@
             aria-label="Next step"
             @click="goToStep(activeStep + 1)"
           >
-            <v-icon size="18">mdi-chevron-right</v-icon>
+            <AppIcon name="mdi-chevron-right" size="18" />
           </button>
         </div>
       </div>

@@ -1,6 +1,5 @@
 <template>
-  <!-- The chat view's markup lives in a shadow root: Vuetify, Tailwind's
-       preflight and the page's own styles stop at its boundary, so the
+  <!-- The chat view's markup lives in a shadow root: Tailwind and the page's own styles stop at its boundary, so the
        preview looks the way the PDF prints. -->
   <!-- A scrolling region: focusable, so it scrolls from the keyboard too. -->
   <div

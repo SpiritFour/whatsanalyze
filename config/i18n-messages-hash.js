@@ -23,11 +23,8 @@ const listFiles = (dir) =>
     return /\.(js|json)$/.test(entry.name) ? [path] : [];
   });
 
-/**
- * A short hash of every message source under `root`, plus `extra` (such as
- * Vuetify's version, whose built-in texts are part of the messages).
- */
-export function i18nMessagesHash(root, extra = "") {
+/** A short hash of every message source under `root`. */
+export function i18nMessagesHash(root) {
   const hasher = createHash("sha256");
   const files = MESSAGE_SOURCES.flatMap((dir) => listFiles(join(root, dir)))
     .map((path) => relative(root, path))
@@ -36,6 +33,5 @@ export function i18nMessagesHash(root, extra = "") {
     hasher.update(file);
     hasher.update(fs.readFileSync(join(root, file)));
   }
-  hasher.update(extra);
   return hasher.digest("hex").slice(0, 10);
 }

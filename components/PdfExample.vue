@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div class="text-display-medium font-weight-bold pt-10 pb-5">
+    <div class="pb-5 pt-10 text-[2.8125rem] font-bold leading-[1.1556]">
       {{ $t("examplePDF") }}
     </div>
-    <v-img :lazy-src="img" :src="img"> </v-img>
+    <img :src="img" alt="" loading="lazy" class="block w-full" />
   </div>
 </template>
 <script>

@@ -33,16 +33,15 @@
             :class="{ 'compare-table__us': column.us }"
           >
             <span class="compare-table__answer">
-              <v-icon
+              <AppIcon
                 v-if="row.cells[column.key].mark"
+                :name="ICONS[row.cells[column.key].mark]"
                 size="18"
                 :class="[
                   'compare-table__mark',
                   `compare-table__mark--${row.cells[column.key].mark}`,
                 ]"
-                aria-hidden="true"
-                >{{ ICONS[row.cells[column.key].mark] }}</v-icon
-              >
+              />
               <span>{{ row.cells[column.key].text }}</span>
             </span>
           </td>

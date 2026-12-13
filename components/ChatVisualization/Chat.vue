@@ -1,38 +1,40 @@
 <template>
-  <v-container>
-    <div class="text-center my-4">
-      <v-menu>
-        <template #activator="{ props: activatorProps }">
-          <UiButton size="sm" v-bind="activatorProps">
-            {{ $t("changeView") }}
-          </UiButton>
-        </template>
-        <v-list>
-          <v-list-item
-            v-for="(color, name) in chat.personColorMap"
-            :key="name"
+  <div class="mx-auto w-full max-w-[1000px] py-4 sm:px-4">
+    <div class="my-4 text-center">
+      <UiButton size="sm" popovertarget="ego-menu">
+        {{ $t("changeView") }}
+      </UiButton>
+      <!-- A native popover: Escape and a click outside close it. -->
+      <ul
+        id="ego-menu"
+        ref="egoMenu"
+        popover
+        class="m-auto min-w-[200px] list-none rounded border-0 bg-white px-0 py-2 shadow-raised"
+      >
+        <li v-for="(color, name) in chat.personColorMap" :key="name">
+          <button
+            type="button"
+            class="block w-full px-4 py-3 text-left hover:bg-black/5"
+            :style="'color: ' + color"
             @click="changeEgoTo(name)"
           >
-            <v-list-item-title :style="'color: ' + color">
-              {{ name }}
-            </v-list-item-title>
-          </v-list-item>
-        </v-list>
-      </v-menu>
+            {{ name }}
+          </button>
+        </li>
+      </ul>
     </div>
 
     <!-- Chat -->
-    <v-container id="chat" class="chat">
-      <v-row
+    <div id="chat" class="chat">
+      <div
         v-for="(data, idx) in chat.chatObject.slice(
           startIdx,
           startIdx + offset,
         )"
         :key="idx"
-        class="scroll-stop"
-        no-gutters
+        class="scroll-stop flex flex-wrap"
       >
-        <v-sheet
+        <div
           :class="{
             myMessage: selectedEgo
               ? selectedEgo === data.author
@@ -40,21 +42,13 @@
                 chat.messagesPerPerson[0].name === data.author,
             system: chat.personColorMap[data.author] === undefined,
           }"
-          class="pa-2 ma-2"
-          color="rgb(38, 45, 49)"
-          elevation="1"
-          max-width="70%"
-          rounded="lg"
+          class="m-2 max-w-[70%] rounded-lg bg-[rgb(38,45,49)] p-2 shadow"
         >
           <div
             :style="'color: ' + chat.personColorMap[data.author]"
-            class="text-small font-weight-bold author text-left"
+            class="author text-left font-bold"
           >
             {{ data.author }}
-          </div>
-
-          <div v-if="data.media">
-            <v-img contain width="100%" />
           </div>
 
           <template
@@ -90,26 +84,26 @@
           ></div>
 
           <div
-            class="text-body-small text-right date pt-2"
+            class="date pt-2 text-right text-xs tracking-[0.0333em]"
             style="color: rgb(204, 204, 204)"
           >
             {{ _getDateString(data.date) }}
           </div>
-        </v-sheet>
-      </v-row>
-      <v-row
+        </div>
+      </div>
+      <div
         v-if="
           chat.chatObject.slice(startIdx + offset, startIdx + 2 * offset)
             .length > 0
         "
-        class="my-8"
+        class="my-8 flex"
       >
-        <UiButton class="ma-auto" @click="nextMessages">
+        <UiButton class="m-auto" @click="nextMessages">
           Load next {{ offset }} messages
         </UiButton>
-      </v-row>
-    </v-container>
-  </v-container>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
@@ -201,6 +195,7 @@ export default {
     changeEgoTo(name) {
       this.$emit("setEgo", name);
       this.selectedEgo = name;
+      this.$refs.egoMenu?.hidePopover();
       analyticsChat.participantChanged();
     },
     _getDateString(date) {

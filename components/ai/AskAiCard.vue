@@ -1,7 +1,7 @@
 <template>
   <div id="ask-ai" class="ask-ai">
     <div class="ask-ai__head">
-      <v-icon size="28" color="#21a68d">mdi-creation-outline</v-icon>
+      <AppIcon name="mdi-creation-outline" size="28" color="#21a68d" />
       <div>
         <h3 class="ask-ai__title">{{ t("askAiCard.title") }}</h3>
         <p class="ask-ai__text">{{ t("askAiCard.text") }}</p>

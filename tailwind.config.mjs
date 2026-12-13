@@ -4,21 +4,10 @@ export default {
     preflight: false,
   },
   content: [
-    "./components/wrapped/**/*.{js,vue,ts}",
-    // The results page and the charts, which opt in with .wa-scope. Listed
-    // file by file so Tailwind never generates a utility whose name collides
-    // with a Vuetify class in a component that is not using Tailwind.
-    "./components/charts/**/*.{js,vue,ts}",
-    "./components/ui/**/*.{js,vue,ts}",
-    "./components/ChatVisualization/*.vue",
-    "./components/Cta.vue",
-    "./components/FeedbackBtn.vue",
-    "./components/SubscribeBtn.vue",
-    "./components/Share.vue",
-    "./components/DownloadPopup.vue",
-    "./components/GroupOthers.vue",
-    "./layouts/wrapped.vue",
-    "./pages/wrapped/**/*.{js,vue,ts}",
+    "./components/**/*.{js,vue,ts}",
+    "./layouts/**/*.vue",
+    "./pages/**/*.vue",
+    "./error.vue",
     "./assets/**/*.{css,scss}",
   ],
   theme: {
@@ -41,9 +30,6 @@ export default {
           light: "var(--wa-accent-light)",
           dark: "var(--wa-accent-dark)",
         },
-        // Vuetify ships its own .bg-accent / .text-accent / .bg-surface-*,
-        // and it wins the cascade wherever both stylesheets are loaded — so
-        // anything outside /wrapped uses these prefixed names instead.
         "wa-accent": {
           DEFAULT: "var(--wa-accent)",
           light: "var(--wa-accent-light)",

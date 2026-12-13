@@ -8,21 +8,27 @@
         class="landing-card landing-card--link"
         @click="$emit('select', item)"
       >
-        <v-icon v-if="item.icon" class="landing-card__icon" size="32">
-          {{ item.icon }}
-        </v-icon>
+        <AppIcon
+          v-if="item.icon"
+          :name="item.icon"
+          class="landing-card__icon"
+          size="32"
+        />
         <h3 class="landing-card__title">{{ item.title }}</h3>
         <p class="landing-card__text">{{ item.text }}</p>
         <span class="landing-card__more">
           {{ item.linkText || "Open" }}
-          <v-icon size="16">mdi-arrow-right</v-icon>
+          <AppIcon name="mdi-arrow-right" size="16" />
         </span>
       </NuxtLink>
 
       <div v-else :key="item.title" class="landing-card">
-        <v-icon v-if="item.icon" class="landing-card__icon" size="32">
-          {{ item.icon }}
-        </v-icon>
+        <AppIcon
+          v-if="item.icon"
+          :name="item.icon"
+          class="landing-card__icon"
+          size="32"
+        />
         <h3 class="landing-card__title">{{ item.title }}</h3>
         <p class="landing-card__text">{{ item.text }}</p>
         <span v-if="item.linkText" class="landing-card__status">

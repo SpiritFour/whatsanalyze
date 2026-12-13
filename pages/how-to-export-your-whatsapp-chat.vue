@@ -44,9 +44,9 @@
 
     <LazyContent hydrate-never :page="page" />
 
-    <v-container class="export-guide__extras">
+    <div class="mx-auto w-full max-w-[1000px] p-4 export-guide__extras">
       <PdfExample />
-    </v-container>
+    </div>
 
     <!-- The tools people search for next to "export WhatsApp chat", each
          described from its own pages (linked under the table, with the day

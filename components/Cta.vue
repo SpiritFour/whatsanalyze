@@ -1,21 +1,24 @@
 <template>
-  <v-container class="cta pt-7 my-5 text-center">
-    <div class="text-display-large font-weight-bold mb-7">{{ $t(title) }}</div>
+  <div class="cta mx-auto my-5 max-w-[1000px] p-4 pt-7 text-center">
+    <div
+      class="mb-7 text-[3.5625rem] font-bold leading-[1.12] tracking-[-0.0044em]"
+    >
+      {{ $t(title) }}
+    </div>
 
-    <v-row v-if="showImage">
-      <v-img
-        :lazy-src="chatImage"
-        :src="chatImage"
-        class="ma-auto mt-4 mb-8"
-        max-width="250"
-      />
-    </v-row>
-    <span class="text-body-large"> {{ $t(text) }}</span>
+    <img
+      v-if="showImage"
+      :src="chatImage"
+      alt=""
+      loading="lazy"
+      class="mx-auto mb-8 mt-4 block w-full max-w-[250px]"
+    />
+    <span class="text-base tracking-[0.03125em]"> {{ $t(text) }}</span>
     <br />
     <UiButton :to="to || null" size="lg" class="mt-5" @click="clickHandler">
       {{ $t(buttonTxt) }}
     </UiButton>
-  </v-container>
+  </div>
 </template>
 
 <script>

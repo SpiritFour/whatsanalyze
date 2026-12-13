@@ -72,7 +72,7 @@ the result. Changing a padding is a CSS edit, not an offset recalculation.
   with jsPDF *and* declared as an `@font-face` in the layout frame. Two
   different files would make the measured x-positions drift against the glyphs
   actually drawn.
-- **An iframe, not a hidden div.** Vuetify, Tailwind preflight and any global
+- **An iframe, not a hidden div.** Tailwind and any global
   stylesheet stop at the frame boundary, so a CSS change elsewhere on the site
   cannot alter a paid export. It is positioned offscreen rather than hidden —
   `display: none` subtrees have no boxes to measure.

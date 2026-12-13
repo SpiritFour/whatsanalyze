@@ -136,12 +136,6 @@ dependencies:
   vue-chartjs:
     specifier: ^5.3.4
     version: 5.3.4(chart.js@4.5.1)(vue@3.5.43)
-  vuetify:
-    specifier: 4.2.1
-    version: 4.2.1(typescript@6.0.3)(vue@3.5.43)
-  vuetify-nuxt-module:
-    specifier: 1.0.0-rc.6
-    version: 1.0.0-rc.6(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(vite@8.3.0)(vue@3.5.43)(vuetify@4.2.1)
   whatsapp-chat-parser:
     specifier: ^4.0.2
     version: 4.0.2
@@ -5938,12 +5932,6 @@ packages:
   /@protobufjs/utf8@1.1.2:
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
 
-  /@quansync/fs@1.1.0:
-    resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
-    dependencies:
-      quansync: 1.0.0
-    dev: false
-
   /@rolldown/binding-android-arm-eabi@1.2.9:
     resolution: {integrity: sha512-tNISae1QEf/vkb3xkRcjV5SEdzPE97We5IVaa2Z8jSszQPZ8U60B/YCYpw4QI7VidYsBtKavczXf+DyDs9WGxw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -7755,99 +7743,6 @@ packages:
 
   /@vue/shared@3.5.43:
     resolution: {integrity: sha512-uksS7YGMR5NZyr4JNq0Rp+QyLns0ueaz20KwzIPW9R0LH1Vnt4E+XUM29PNseEbf1www2gOuhuDi5AKOIXag9Q==}
-    dev: false
-
-  /@vuetify/loader-shared@2.1.2(vue@3.5.43)(vuetify@4.2.1):
-    resolution: {integrity: sha512-X+1jBLmXHkpQEnC0vyOb4rtX2QSkBiFhaFXz8yhQqN2A4vQ6k2nChxN4Ol7VAY5KoqMdFoRMnmNdp/1qYXDQig==}
-    peerDependencies:
-      vue: ^3.0.0
-      vuetify: '>=3'
-    dependencies:
-      upath: 2.0.1
-      vue: 3.5.43(typescript@6.0.3)
-      vuetify: 4.2.1(typescript@6.0.3)(vue@3.5.43)
-    dev: false
-
-  /@vuetify/unplugin-styles@1.0.0-rc.1(@nuxt/kit@4.5.2)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(vite@8.3.0):
-    resolution: {integrity: sha512-Oo1+ztrpZXJ1vg/to7+6YaiPKtIKvYc9TiNgPWKN2uEw9I627hsPlCXg0FzmxfzJIQ11eDxows7NMJhaAglehA==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      '@nuxt/kit': ^3 || ^4
-      '@nuxt/schema': ^3 || ^4
-      '@rspack/core': ^1
-      astro: ^4 || ^5 || ^6 || ^7
-      sass: ^1.77.0
-      sass-embedded: ^1.77.0
-      vite: '>=3'
-      webpack: ^4 || ^5
-    peerDependenciesMeta:
-      '@nuxt/kit':
-        optional: true
-      '@nuxt/schema':
-        optional: true
-      '@rspack/core':
-        optional: true
-      astro:
-        optional: true
-      sass:
-        optional: true
-      sass-embedded:
-        optional: true
-      vite:
-        optional: true
-      webpack:
-        optional: true
-    dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      pathe: 2.0.3
-      sass: 1.105.0
-      semver: 7.8.5
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
-    transitivePeerDependencies:
-      - '@farmfe/core'
-      - '@rsbuild/core'
-      - bun-types-no-globals
-      - esbuild
-      - rolldown
-      - rollup
-      - unloader
-    dev: false
-
-  /@vuetify/v0@1.2.2(vue@3.5.43):
-    resolution: {integrity: sha512-7AvM89l6l/pShSYKa+a5/zsht/xj/l4jFpWFOR6UqSelBrPfKxEQ8heO8iCNEGNK5yljwsdARx0JmDJjJRJdVw==}
-    peerDependencies:
-      '@adobe/leonardo-contrast-colors': '>=1.0.0'
-      '@ant-design/colors': '>=7.0.0'
-      '@flagsmith/flagsmith': '>=11.0.0'
-      '@floating-ui/dom': '>=1.8.0'
-      '@js-temporal/polyfill': '>=0.5.0'
-      '@material/material-color-utilities': '>=0.3.0'
-      launchdarkly-js-client-sdk: ^3.0.0
-      posthog-js: ^1.0.0
-      vue: '>=3.5.0 || >=3.6.0-0'
-      vue-i18n: '>=10.0.0'
-    peerDependenciesMeta:
-      '@adobe/leonardo-contrast-colors':
-        optional: true
-      '@ant-design/colors':
-        optional: true
-      '@flagsmith/flagsmith':
-        optional: true
-      '@floating-ui/dom':
-        optional: true
-      '@js-temporal/polyfill':
-        optional: true
-      '@material/material-color-utilities':
-        optional: true
-      launchdarkly-js-client-sdk:
-        optional: true
-      posthog-js:
-        optional: true
-      vue-i18n:
-        optional: true
-    dependencies:
-      vue: 3.5.43(typescript@6.0.3)
     dev: false
 
   /@vueuse/core@14.4.0(vue@3.5.43):
@@ -16397,10 +16292,6 @@ packages:
     resolution: {integrity: sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==}
     dev: false
 
-  /quansync@1.0.0:
-    resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
-    dev: false
-
   /queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
     dev: false
@@ -18421,23 +18312,6 @@ packages:
       which-boxed-primitive: 1.1.1
     dev: false
 
-  /unconfig-core@7.5.0:
-    resolution: {integrity: sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w==}
-    dependencies:
-      '@quansync/fs': 1.1.0
-      quansync: 1.0.0
-    dev: false
-
-  /unconfig@7.5.0:
-    resolution: {integrity: sha512-oi8Qy2JV4D3UQ0PsopR28CzdQ3S/5A1zwsUwp/rosSbfhJ5z7b90bIyTwi/F7hCLD4SGcZVjDzd4XoUQcEanvA==}
-    dependencies:
-      '@quansync/fs': 1.1.0
-      defu: 6.1.7
-      jiti: 2.7.0
-      quansync: 1.0.0
-      unconfig-core: 7.5.0
-    dev: false
-
   /uncrypto@0.1.3:
     resolution: {integrity: sha512-Ql87qFHB3s/De2ClA9e0gsnS6zXG27SkTiSJwjCc9MebbfapQfuPzumMIUMi38ezPZVNFcHI9sUIepeQfw8J8Q==}
     dev: false
@@ -18951,11 +18825,6 @@ packages:
     requiresBuild: true
     dev: false
 
-  /upath@2.0.1:
-    resolution: {integrity: sha512-1uEe95xksV1O0CYKXo8vQvN1JEbtJp7lb7C5U9HMsIp6IVwntkH/oNUzyVNQSd4S1sYk2FpSSW44FqMc8qee5w==}
-    engines: {node: '>=4'}
-    dev: false
-
   /update-browserslist-db@1.3.3(browserslist@4.29.0):
     resolution: {integrity: sha512-pJ2sYawQS0R/WI928Gj5GlPhTGzbMelq0+4INtSYNDV9ErKJcX6xjGWkoG/VnB3dpUm00zALaqkrUD77pO5TDQ==}
     hasBin: true
@@ -19428,74 +19297,6 @@ packages:
       '@vue/server-renderer': 3.5.43
       '@vue/shared': 3.5.43
       typescript: 6.0.3
-    dev: false
-
-  /vuetify-nuxt-module@1.0.0-rc.6(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(vite@8.3.0)(vue@3.5.43)(vuetify@4.2.1):
-    resolution: {integrity: sha512-oR/MKyRtqWHlaltqXmE2QVGH8MOk42cUEK2GLL762fT7n0vyNTuCx9eVGPQkRt8x8cHeoMJUoRQZxuz4RYOLCA==}
-    peerDependencies:
-      vuetify: ^3.4.0 || ^4.0.0
-    dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      '@vuetify/loader-shared': 2.1.2(vue@3.5.43)(vuetify@4.2.1)
-      '@vuetify/unplugin-styles': 1.0.0-rc.1(@nuxt/kit@4.5.2)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(vite@8.3.0)
-      defu: 6.1.7
-      local-pkg: 1.2.1
-      pathe: 2.0.3
-      perfect-debounce: 2.1.0
-      semver: 7.8.5
-      ufo: 1.6.4
-      unconfig: 7.5.0
-      vuetify: 4.2.1(typescript@6.0.3)(vue@3.5.43)
-    transitivePeerDependencies:
-      - '@farmfe/core'
-      - '@nuxt/schema'
-      - '@rsbuild/core'
-      - '@rspack/core'
-      - astro
-      - bun-types-no-globals
-      - esbuild
-      - magic-string
-      - magicast
-      - oxc-parser
-      - rolldown
-      - rollup
-      - sass
-      - sass-embedded
-      - unloader
-      - unplugin
-      - vite
-      - vue
-      - webpack
-    dev: false
-
-  /vuetify@4.2.1(typescript@6.0.3)(vue@3.5.43):
-    resolution: {integrity: sha512-K3ZIqu7YkorQFB6//dR5KEBpbfOo+y/LkcGtknsnneE3JN1pW3R7o/JB9QDkJuP1ELhENIdBZIkiSmXu0dQ9lQ==}
-    peerDependencies:
-      typescript: '>=4.7'
-      vite-plugin-vuetify: '>=2.1.0'
-      vue: ^3.5.0 || ^3.6.0-0
-      webpack-plugin-vuetify: '>=3.1.0'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-      vite-plugin-vuetify:
-        optional: true
-      webpack-plugin-vuetify:
-        optional: true
-    dependencies:
-      '@vuetify/v0': 1.2.2(vue@3.5.43)
-      typescript: 6.0.3
-      vue: 3.5.43(typescript@6.0.3)
-    transitivePeerDependencies:
-      - '@adobe/leonardo-contrast-colors'
-      - '@ant-design/colors'
-      - '@flagsmith/flagsmith'
-      - '@floating-ui/dom'
-      - '@js-temporal/polyfill'
-      - '@material/material-color-utilities'
-      - launchdarkly-js-client-sdk
-      - posthog-js
-      - vue-i18n
     dev: false
 
   /wcwidth@1.0.1:

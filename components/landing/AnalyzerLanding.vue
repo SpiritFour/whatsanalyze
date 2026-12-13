@@ -65,7 +65,7 @@
       </template>
       <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
         <p class="home-upload__specs">
-          <v-icon size="14" color="#25d366">mdi-lock-outline</v-icon>
+          <AppIcon name="mdi-lock-outline" size="14" color="#25d366" />
           <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
         </p>
         <FileHandler
@@ -87,7 +87,7 @@
         />
 
         <p v-if="isSubscriptionValid" class="home-upload__subscriber">
-          <v-icon size="18" color="#60d8bd">mdi-star-circle-outline</v-icon>
+          <AppIcon name="mdi-star-circle-outline" size="18" color="#60d8bd" />
           Thanks for supporting us. You can download unlimited PDF's for free.
           <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
         </p>

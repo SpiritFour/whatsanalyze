@@ -16,7 +16,7 @@
         :title="t('library.panelOpen')"
         @click="openPanel(savedId)"
       >
-        <v-icon size="16" color="#21a68d">mdi-shield-check-outline</v-icon>
+        <AppIcon name="mdi-shield-check-outline" size="16" color="#21a68d" />
         {{ t("library.saved") }}
       </button>
       <span class="library-status__sep" aria-hidden="true">·</span>
@@ -31,7 +31,7 @@
     </template>
     <template v-else>
       <span class="library-status__chip library-status__chip--off">
-        <v-icon size="16">mdi-shield-alert-outline</v-icon>
+        <AppIcon name="mdi-shield-alert-outline" size="16" />
         {{ t("library.notKept") }}
       </span>
       <template v-if="state === 'not_kept' && messages?.length">

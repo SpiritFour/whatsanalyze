@@ -45,9 +45,12 @@
         </div>
 
         <div class="last-message-quote">
-          <v-icon size="18" color="#718096" class="quote-icon">
-            mdi-format-quote-open
-          </v-icon>
+          <AppIcon
+            name="mdi-format-quote-open"
+            size="18"
+            color="#718096"
+            class="quote-icon"
+          />
           <p class="quote-text">{{ analysis.lastMessage.message }}</p>
         </div>
       </div>
@@ -56,7 +59,7 @@
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#21a68d">mdi-timer-sand</v-icon>
+            <AppIcon name="mdi-timer-sand" color="#21a68d" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -72,7 +75,7 @@
         </div>
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#ffd45c">mdi-reply-all-outline</v-icon>
+            <AppIcon name="mdi-reply-all-outline" color="#ffd45c" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -90,7 +93,7 @@
         </div>
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#ff8f00">mdi-speedometer</v-icon>
+            <AppIcon name="mdi-speedometer" color="#ff8f00" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -103,7 +106,7 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#00e676">mdi-message-text-outline</v-icon>
+            <AppIcon name="mdi-message-text-outline" color="#00e676" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -151,7 +154,7 @@
             </thead>
             <tbody>
               <tr v-for="p in analysis.participants" :key="p.name">
-                <td class="font-weight-bold name-cell">
+                <td class="font-bold name-cell">
                   <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
                   {{ p.name }}
                 </td>
