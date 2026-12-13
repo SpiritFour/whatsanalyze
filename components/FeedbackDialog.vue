@@ -90,10 +90,9 @@ export default {
       if (valid && !this.sending) {
         this.sending = true;
         const mail = {
+          // The frontend deploys first. Keep the recipient for the old rules
+          // and mail extension until both retire. sendQueuedMail ignores it.
           toUids: ["sebastian"],
-          ccUids: ["adrian", "mo", "paul"],
-          from: this.email,
-          replyTo: this.email,
           template: {
             name: "feedback",
             data: {

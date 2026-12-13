@@ -1169,11 +1169,14 @@
               einmalig eine E-Mail und löschen den Eintrag. Rechtsgrundlage:
               Art. 6 Abs. 1 lit. b DSGVO (Ihre Anfrage).
             </p>
-            <h4>Versand:</h4>
+            <h4 id="e-mail">E-Mail-Postfach und E-Mail-Versand</h4>
             <p>
-              Unsere E-Mails (Kontaktformular, Abo-Bestätigung, Erinnerung, Code
-              für die App-Freischaltung) versendet die Firebase-Erweiterung
-              „Trigger Email“ aus unserer Datenbank über unseren E-Mail-Server.
+              Unser Postfach (z. B. support@whatsanalyze.com) und den Versand
+              unserer E-Mails (Abo-Bestätigung, Code für die App-Freischaltung,
+              Erinnerung an die Wrapped-Analyse, Nachrichten aus dem
+              Kontaktformular) betreibt für uns der E-Mail-Anbieter Purelymail.
+              Dabei werden Ihre E-Mail-Adresse und der Inhalt der E-Mails auf
+              Servern von Purelymail in den USA verarbeitet und gespeichert.
             </p>
 
             <h3 id="sentry">Fehlerüberwachung mit Sentry</h3>

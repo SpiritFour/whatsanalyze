@@ -260,8 +260,7 @@ nix develop --command firebase deploy --only functions:checksubscriberstatus
 
 The repository declares Node 22 for Functions because Firebase stopped
 accepting Node 18 deployments on October 30, 2025. `checksubscriberstatus`,
-`helloworld`, and `paypalwebhook` all run on Node 22 in production; only the
-`ext-firestore-send-email` extension remains on Node 18.
+`helloworld`, and `paypalwebhook` all run on Node 22 in production.
 
 Deploy individual functions while validating changes:
 

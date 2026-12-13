@@ -22,6 +22,7 @@ export { verifySubscription } from "./stripe/verifySubscription";
 export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 
 export { sendWrappedReminders } from "./wrappedReminders";
+export { sendQueuedMail } from "./sendMail";
 
 export { analyzeChatAi, coachChatAi, getAiAllowance } from "./ai/analyzeChatAi";
 export { createShareImage } from "./ai/shareImage";
