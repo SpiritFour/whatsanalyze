@@ -28,6 +28,8 @@
             pkgs.python3Packages.dns-lexicon
             pkgs.python311
             pkgs.git
+            # Shared secrets in secrets.*.env (.sops.yaml).
+            pkgs.sops
           ];
         };
 
