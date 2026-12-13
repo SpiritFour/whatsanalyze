@@ -1,4 +1,7 @@
 import type Stripe from "stripe";
+import { z } from "zod";
+
+const startTime = z.iso.datetime({ offset: true });
 
 /**
  * Stripe Managed Payments: Stripe (selling "through Link") becomes the
@@ -27,12 +30,11 @@ export function managedPaymentsActive(
   const lower = value.toLowerCase();
   if (lower === "on" || lower === "true") return true;
   if (lower === "off" || lower === "false") return false;
-  // Only something that reads as a date counts as one: a typo must not
-  // switch the merchant of record by accident.
-  if (!/^\d{4}-\d{2}-\d{2}/.test(value)) return false;
-  const from = Date.parse(value);
-  if (Number.isNaN(from)) return false;
-  return now.getTime() >= from;
+  // Date.parse alone accepts comments and rolls impossible dates into the
+  // next month. Only an unambiguous instant can switch the sales model.
+  return (
+    startTime.safeParse(value).success && now.getTime() >= Date.parse(value)
+  );
 }
 
 export interface CheckoutParamsInput {

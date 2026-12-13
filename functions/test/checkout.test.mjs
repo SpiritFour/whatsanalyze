@@ -27,6 +27,19 @@ test("the switch is off unless it says on or a time that has come", () => {
   assert.equal(managedPaymentsActive("1"), false);
 });
 
+test("a scheduled start needs a real calendar date and an explicit time zone", () => {
+  for (const invalid of [
+    "2026-02-31T12:00:00Z",
+    "2026-02-29T00:00:00+01:00",
+    "2026-01-01 (off)",
+    "2026-01-01",
+    "2026-01-01T12:00:00",
+  ]) {
+    assert.equal(managedPaymentsActive(invalid, atStart), false, invalid);
+  }
+  assert.equal(managedPaymentsActive("2024-02-29T00:00:00Z", atStart), true);
+});
+
 test("a start time switches on at that instant, German midnight", () => {
   assert.equal(managedPaymentsActive(START, beforeStart), false);
   assert.equal(managedPaymentsActive(START, atStart), true);

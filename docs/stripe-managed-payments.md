@@ -47,8 +47,8 @@ The builder sets none of them, and a test guards that.
 | Value | Effect |
 | --- | --- |
 | `off` (default, also when unset) | direct sales, as before |
-| `on` | every new checkout goes through Managed Payments |
-| an ISO 8601 time, e.g. `2027-01-01T00:00:00+01:00` | direct until that instant, Managed Payments after |
+| `on` or `true` | every new checkout goes through Managed Payments |
+| an ISO 8601 timestamp with seconds and a time zone, e.g. `2027-01-01T00:00:00+01:00` | direct until that instant, Managed Payments after |
 
 A typo or any other value means `off`. To roll back, set `off` and redeploy
 the functions.
