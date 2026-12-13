@@ -1,7 +1,16 @@
 import { initializeApp } from "firebase/app";
+import { ignoreChunkError } from "./chunk-error-reload.client";
 
 // Functions and Firestore load the first time something uses them, so a page
 // that never calls a function or writes a document never downloads them.
+// If a deploy took that script away, only the call fails (its caller shows
+// the error) and the next call tries again: reloading would drop the open
+// chat and analysis.
+const keepPage = (error) => {
+  ignoreChunkError(error);
+  throw error;
+};
+
 export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig();
   const app = initializeApp(config.public.firebase);
@@ -18,7 +27,10 @@ export default defineNuxtPlugin(() => {
         );
       }
       return { httpsCallable: sdk.httpsCallable, functions };
-    }));
+    })).catch((error) => {
+      functionsSdk = null;
+      keepPage(error);
+    });
 
   return {
     provide: {
@@ -31,7 +43,7 @@ export default defineNuxtPlugin(() => {
         /** Adds a document to a collection; a Date is stored as a Timestamp. */
         async addDoc(path, data) {
           const { addDoc, collection, getFirestore } =
-            await import("firebase/firestore/lite");
+            await import("firebase/firestore/lite").catch(keepPage);
           return addDoc(collection(getFirestore(app), path), data);
         },
       },
