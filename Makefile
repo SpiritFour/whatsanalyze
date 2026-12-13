@@ -17,13 +17,9 @@ test-helloworld:
 # The emulator reads its secrets from functions/.secret.local (ignored by git):
 # the dev project's values from the shared secrets (direnv), the Stripe test
 # key, and the webhook secret `stripe listen` signs local events with.
-EMULATOR_SECRETS = AI_API_KEY PAYPAL_SECRET GA_API_SECRET APPSTORE_PRIVATE_KEY APP_ENTITLEMENT_SECRET SMTP_PASSWORD
 functions-local:
-	@test -n "$$STRIPE_API_KEY" || { echo "Shared secrets not loaded: run direnv allow (see CLAUDE.md)"; exit 1; }
-	@umask 077; { printf 'STRIPE_SECRET_KEY=%s\n' "$$STRIPE_API_KEY"; \
-	  printf 'STRIPE_WEBHOOK_SECRET=%s\n' "$$(stripe listen --print-secret --api-key "$$STRIPE_API_KEY")"; \
-	  for k in $(EMULATOR_SECRETS); do printf '%s=%s\n' "$$k" "$$(printenv $$k)"; done; } > functions/.secret.local
-	firebase emulators:start --only functions
+	@node scripts/emulator/write-secrets.mjs
+	firebase emulators:start --only functions --project dev
 
 deploy-functions:
 	firebase deploy --only functions
