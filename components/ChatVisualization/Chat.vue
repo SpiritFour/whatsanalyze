@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto w-full max-w-[1000px] p-4">
+  <div class="mx-auto w-full max-w-[1000px] py-4 sm:px-4">
     <div class="my-4 text-center">
       <UiButton size="sm" popovertarget="ego-menu">
         {{ $t("changeView") }}
