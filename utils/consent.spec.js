@@ -117,6 +117,28 @@ describe("the stored answer", () => {
     expect(store.read()).toBe("denied");
   });
 
+  it("does not revive a grant after another tab clears the answer", () => {
+    const localStorage = fakeStorage();
+    const store = createConsentStore(() => ({ localStorage }));
+    store.write("granted");
+    localStorage.removeItem(CONSENT_KEY);
+    expect(store.read()).toBeNull();
+  });
+
+  it("honours withdrawal even when overwriting the old grant fails", () => {
+    const localStorage = fakeStorage();
+    const store = createConsentStore(() => ({ localStorage }));
+    store.write("granted");
+    localStorage.setItem = () => {
+      throw new Error("QuotaExceededError");
+    };
+    store.write("denied");
+    expect(store.read()).toBe("denied");
+    expect(createConsentStore(() => ({ localStorage })).read()).not.toBe(
+      "granted",
+    );
+  });
+
   it("means no consent where there is no browser at all (prerendering)", () => {
     expect(readConsent()).toBeNull();
     expect(hasAnalyticsConsent()).toBe(false);

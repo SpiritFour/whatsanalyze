@@ -74,22 +74,32 @@ export function createConsentStore(getEnv = () => globalThis) {
     } catch {
       stored = null;
     }
-    // Storage wins: another tab may have changed the answer since.
-    return stored ?? memory;
+    // A withdrawal we could not save overrides any stale grant.
+    return memory === DENIED ? DENIED : (stored ?? memory);
   };
 
   const write = (choice, now = new Date()) => {
     if (!isChoice(choice)) {
       throw new Error(`Not a consent choice: ${choice}`);
     }
+    const target = storage();
     memory = choice;
+    if (!target) return;
     try {
-      storage()?.setItem(
+      target.setItem(
         CONSENT_KEY,
         JSON.stringify({ analytics: choice, at: now.toISOString() }),
       );
+      // Only unsaved answers need a fallback. Another tab may clear a saved one.
+      memory = null;
     } catch {
-      // Full or blocked storage: the memory copy above is all there is.
+      if (choice === DENIED) {
+        try {
+          target.removeItem(CONSENT_KEY);
+        } catch {
+          // Storage is read-only. The withdrawal still applies on this page.
+        }
+      }
     }
   };
 

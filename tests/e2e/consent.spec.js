@@ -222,6 +222,30 @@ test.describe("rejecting", () => {
 });
 
 test.describe("cookie settings in the footer", () => {
+  test("withdrawing consent also stops analytics in another open tab", async ({
+    page,
+  }) => {
+    await watchGoogle(page);
+    await page.goto("/");
+    await page.getByTestId("consent-accept").click();
+    await expect.poll(() => gaCookies(page)).toHaveLength(2);
+
+    const other = await page.context().newPage();
+    await watchGoogle(other);
+    await other.goto("/impressum/");
+    await other.waitForFunction(() => window.__fakeGtagLoads === 1);
+    await other.getByTestId("consent-settings-policy").click();
+    await other.getByTestId("consent-reject").click();
+
+    await expect
+      .poll(() => page.evaluate(() => window["ga-disable-G-XYC2EWGZZ3"]))
+      .toBe(true);
+    await page.getByTestId("consent-settings").click();
+    await expect(banner(page)).toContainText("Currently: rejected.");
+    expect(await gaCookies(page)).toEqual([]);
+    await other.close();
+  });
+
   test("bring the banner back, and a no takes the yes back", async ({
     page,
   }) => {

@@ -9,6 +9,7 @@ import {
 } from "~/composables/useAnalytics";
 import {
   CONSENT_DEFAULT,
+  CONSENT_KEY,
   GRANTED,
   clearAnalyticsCookies,
   consentUpdate,
@@ -40,6 +41,11 @@ declare global {
 export default defineNuxtPlugin((nuxtApp) => {
   const consent = useConsent();
   consent.restore();
+  // A withdrawal in another tab must also stop the already loaded tag here.
+  // localStorage.clear() sends a storage event with a null key.
+  window.addEventListener("storage", ({ key }) => {
+    if (key === CONSENT_KEY || key === null) consent.restore();
+  });
 
   // Local builds (dev, the dev site, the e2e suite) never report to the live
   // property. The e2e tests about consent set this flag to see what would be
@@ -94,13 +100,13 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
 
     if (bootstrapped) {
-      window.gtag?.("consent", "update", consentUpdate(choice));
       (window as any)[disableFlag] = true;
+      window.gtag?.("consent", "update", consentUpdate(choice));
     }
     // Also for a returning visitor who said no: the _ga cookies of a visit
     // from before this banner existed would otherwise stay, and so would the
     // first landing page setFirstLanding keeps for analytics.
-    if (choice !== null) {
+    if (choice !== null || bootstrapped) {
       clearAnalyticsCookies();
       try {
         window.localStorage.removeItem("wa-first-landing");
