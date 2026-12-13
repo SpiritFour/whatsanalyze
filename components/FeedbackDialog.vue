@@ -90,10 +90,9 @@ export default {
       if (valid && !this.sending) {
         this.sending = true;
         const mail = {
+          // The frontend deploys first. Keep the recipient for the old rules
+          // and mail extension until both retire. sendQueuedMail ignores it.
           toUids: ["sebastian"],
-          ccUids: ["adrian", "mo", "paul"],
-          from: this.email,
-          replyTo: this.email,
           template: {
             name: "feedback",
             data: {
@@ -103,11 +102,11 @@ export default {
               locale: this.$i18n.locale,
               email: this.email,
             },
-            created: this.$firebase.serverTimestamp(),
+            created: new Date(),
           },
         };
         this.$firebase
-          .sendFeedback(mail)
+          .addDoc("mail", mail)
           .then(() => {
             this.message = this.$t("messageReceived");
           })

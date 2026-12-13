@@ -92,7 +92,7 @@
 
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
-import * as Sentry from "@sentry/nuxt";
+import * as Sentry from "~/utils/sentry";
 import AiSentReading from "~/components/ai/AiSentReading.vue";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";

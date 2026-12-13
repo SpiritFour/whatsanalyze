@@ -1,7 +1,6 @@
 # What a script can decide for certain about a PR before it goes live: no GA4
 # event disappears (scripts/release-check/gate.mjs). A partner can merge
-# anyway with the `release-override` label. The judgement calls are the local
-# AI review's (ai-review.yml); see docs/release-process.md.
+# anyway with the `release-override` label; see docs/release-process.md.
 
 name: Release gate
 

@@ -42,7 +42,7 @@
       />
     </LandingSection>
 
-    <Content :page="page" />
+    <LazyContent hydrate-never :page="page" />
 
     <v-container class="export-guide__extras">
       <PdfExample />
@@ -58,7 +58,11 @@
       :title="t('exportGuidePage.compareTitle')"
       :text="t('exportGuidePage.compareText')"
     >
-      <CompareTable :columns="compareColumns" :rows="compareRows" />
+      <LazyLandingCompareTable
+        hydrate-never
+        :columns="compareColumns"
+        :rows="compareRows"
+      />
       <p class="export-guide__compare-more">
         <NuxtLink :to="localePath('/what-brandon-thinks-alternative')">
           {{ t("exportGuidePage.compareBrandonLink") }} →
@@ -88,7 +92,6 @@
 <script>
 import { analyticsTools } from "~/composables/useAnalytics";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
-import CompareTable from "~/components/landing/CompareTable.vue";
 import {
   EXPORT_GUIDE_SOURCES,
   EXPORT_GUIDE_TOOLS_CHECKED,
@@ -137,7 +140,7 @@ const STEPS_CHECKED = "2026-11-03";
 
 export default {
   name: "HowToExportYourWhatsappChat",
-  components: { ToolDropzone, CompareTable },
+  components: { ToolDropzone },
   async setup() {
     const { t, locale, localeProperties } = useI18n();
     const localePath = useLocalePath();

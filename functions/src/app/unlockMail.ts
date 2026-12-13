@@ -63,7 +63,7 @@ const COPY: Record<
 
 export const UNLOCK_MAIL_LANGUAGES = Object.keys(COPY);
 
-/** The Trigger Email extension's `message`, for a `mail` document. */
+/** The `message` of a `mail` document, sent by `sendQueuedMail`. */
 export function unlockCodeMessage(
   code: string,
   language: string | undefined,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The facts about a PR that a script can establish for certain, so neither
-// the release gate, the AI review gate nor the reviewing agent has to guess
+// the release gate nor a reviewer has to guess
 // them: which product areas it touches, the user flows to walk for them,
 // whether it needs the iOS check, which GA4 events or tracking helpers it
 // removes, and whether it changes the backend.
@@ -9,17 +9,14 @@
 //        [--json facts.json] [--md facts.md]
 //
 // Compares head with its merge base with base, like a PR diff. Exits 0; the
-// release gate (gate.mjs) and the AI review gate (scripts/ai-review/gate.mjs)
-// decide what fails. The AI review gate runs main's copy of this file, so a
-// PR can't change which of its files need the iOS check.
+// release gate (gate.mjs) decides what fails.
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 // Product areas: the paid outputs and money pages, or what breaks in ways
-// only a browser shows. The local AI review walks `flows` for each area a PR
-// touches (.claude/skills/pr-review/SKILL.md). `ios: true` areas behave
+// only a browser shows. Walk `flows` for each area a PR touches. `ios: true` areas behave
 // differently in iOS Safari and also need the iOS check in the simulator.
 // Keep in step with docs/release-process.md.
 export const PRODUCT_AREAS = {
@@ -123,7 +120,6 @@ export const REVIEW_AREAS = {
     /^\.github\//,
     /^\.claude\/skills\//,
     /^scripts\/release-check\//,
-    /^scripts\/ai-review\//,
     /^docs\/release-process\.md$/,
     /^CLAUDE\.md$/,
     /^AGENTS\.md$/,

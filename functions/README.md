@@ -78,14 +78,13 @@ firebase --project $PROJECT functions:secrets:set GA_API_SECRET
 left over from before the move to Stripe. See `docs/firebase-and-payments.md`.
 You can use the `scripts/setup-stripe.sh` file for that. Make sure that there are no whitespaces in the secrets stored. You can access the secret with `firebase --project $PROJECT functions:secrets:access STRIPE_SECRET_KEY`.
 
-## Init mail templates
-Install the extension in the firebase console first:
-![firebase_email_extension.png](docs/firebase_email_extension.png)
+## Mail
+Everything written to the `mail` collection is sent by `sendQueuedMail`
+(`src/sendMail.ts`) as app@whatsanalyze.com through Purelymail, with replies
+going to support@whatsanalyze.com. It needs the mailbox password as a secret,
+once per project:
 ```bash
-firebase login
-# authenticate gcloud
-gcloud auth application-default login
-npm run init:templates:dev
+firebase --project dev functions:secrets:set SMTP_PASSWORD
 ```
 
 # Troubleshooting

@@ -240,7 +240,7 @@
             <img :src="site.logo" :alt="site.source" loading="lazy" />
           </a>
         </div>
-        <LandingQuotes :quotes="quotes" />
+        <LazyLandingQuotes hydrate-never :quotes="quotes" />
       </LandingSection>
 
       <LandingSection
@@ -254,13 +254,13 @@
             :name="selectedMessenger.name"
           />
         </template>
-        <LandingFaq :items="faqItems" />
+        <LazyLandingFaq hydrate-on-visible :items="faqItems" />
       </LandingSection>
 
       <!-- The heading comes from the section here; on /about the page's own
            hero carries it, so the component itself no longer ships one. -->
       <LandingSection v-if="!useLandingCopy" theme="light" :title="$t('about')">
-        <About />
+        <LazyAbout hydrate-never />
       </LandingSection>
 
       <LandingCta

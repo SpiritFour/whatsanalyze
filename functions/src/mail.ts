@@ -1,6 +1,7 @@
 import * as logger from "firebase-functions/logger";
 import { defineString } from "firebase-functions/params";
 import { db } from "./firebase";
+import { subscriptionConfirmationMessage } from "./mailMessages";
 export const emailBaseUrl = defineString("EMAIL_BASE_URL");
 
 export type Customer = {
@@ -58,21 +59,17 @@ export async function sendSubscriptionConfirmationEmail(
     const loginUrl = buildSubscriptionLoginUrl(customer);
     await db.collection("mail").add({
       to: email,
-      template: {
-        name: "subscription-confirmation",
-        data: {
-          customerName: name || "Subscriber",
-          loginUrl,
-          subscriptionId: customer.subscriptionId,
-          email,
-          amountPaid: formatAmount(billing.amountPaidCents, billing.currency),
-          renewalAmount: formatAmount(
-            billing.renewalAmountCents,
-            billing.currency,
-          ),
-          renewalDate: formatDate(billing.renewsAt),
-        },
-      },
+      message: subscriptionConfirmationMessage({
+        customerName: name || "Subscriber",
+        loginUrl,
+        subscriptionId: customer.subscriptionId,
+        amountPaid: formatAmount(billing.amountPaidCents, billing.currency),
+        renewalAmount: formatAmount(
+          billing.renewalAmountCents,
+          billing.currency,
+        ),
+        renewalDate: formatDate(billing.renewsAt),
+      }),
     });
 
     logger.info("✉️ Subscription confirmation email queued", {

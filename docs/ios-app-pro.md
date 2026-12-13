@@ -117,8 +117,8 @@ where `APPSTORE_ALLOW_XCODE=true` (the dev project).
   cancelled one stops at once for the AI. Offline Pro features in the app
   (PDF, Wrapped) last until the token expires.
 - No account is made. What is kept: the pending code's hash for 15 minutes,
-  the rate-limit counters for a day, and the usual `mail` document the
-  Trigger Email extension sends from.
+  the rate-limit counters for a day, and the usual `mail` document
+  `sendQueuedMail` sends from.
 
 ## The app's requests
 

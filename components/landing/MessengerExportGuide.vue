@@ -10,7 +10,7 @@
       @click="track('hero_dropzone')"
     />
 
-    <Content :page="page" />
+    <LazyContent hydrate-never :page="page" />
 
     <LandingSection
       theme="white"
