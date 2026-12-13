@@ -35,7 +35,8 @@ final class PdfDownloadTests: XCTestCase {
     shot("upload-step")
     tap(find("Select Chat File", timeout: 20))
     shot("picker")
-    tap(find("Browse", exactly: true, timeout: 15))
+    // The picker is slow to load the first time on a cold runner.
+    tap(find("Browse", exactly: true, timeout: 60))
     tap(find("On My iPhone", timeout: 15))
     shot("on-my-iphone")
     tap(find("chat_example", timeout: 20))
