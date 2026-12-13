@@ -8,7 +8,11 @@ module.exports = {
   transform: {
     "^.+\\.js$": "babel-jest",
   },
-  testPathIgnorePatterns: ["/node_modules/", "<rootDir>/tests/e2e/"],
+  testPathIgnorePatterns: [
+    "/node_modules/",
+    "<rootDir>/tests/e2e/",
+    "<rootDir>/.claude/",
+  ],
   modulePathIgnorePatterns: [
     "<rootDir>/(\\.cache|\\.delta|\\.nuxt|\\.output|coverage|dist|test-results)/",
   ],
