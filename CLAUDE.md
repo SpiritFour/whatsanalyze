@@ -56,7 +56,10 @@ other business context live in the private repo
   personal details out of them. Put those in `../whatsanalyze-internal` and
   describe the expected effect in words.
 - **Secrets stay out of the repo.** They live in GitHub secrets, Firebase
-  secrets and Bitwarden, never in `.mcp.json`, `.env` files or docs.
+  secrets and Bitwarden, never in `.mcp.json`, `.env` files or docs. Shared
+  dev secrets come sops-encrypted from `../whatsanalyze-internal/secrets`;
+  `.envrc` loads them, `make secrets` edits them, and `.env.local` (ignored)
+  holds your own.
 
 ## Validating on iOS
 

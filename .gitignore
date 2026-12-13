@@ -65,6 +65,7 @@ typings/
 
 # dotenv environment variables file
 .env
+.env.local
 
 # local Firebase emulator secrets (PAYPAL_PASSWORD_DEV etc.)
 .secret.local
