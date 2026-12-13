@@ -54,8 +54,23 @@ pnpm ios:web --checks none --stage-fixtures --open /tools/whatsapp-to-pdf/
 ```
 
 `--stage-fixtures` copies `tests/fixtures/*.txt` to Files > On My iPhone.
-Then tap: Make my PDF > Select Chat File > Browse > `chat_example`. Take a
-screenshot of each step (`xcrun simctl io booted screenshot <file>`).
+Then tap: Make my PDF > Skip to upload > Select Chat File > Browse > On My
+iPhone > `chat_example`, and Skip at "Which one is you?". Take a screenshot
+of each step (`xcrun simctl io booted screenshot <file>`).
+
+**Download is scripted with real taps.** `scripts/ios-sim/safari-taps.sh`
+drives Safari with XCUITest, whose taps are real gestures: it picks
+`chat_example` in the native picker, taps the free preview's Download twice,
+saves the PDF from the share sheet to Files and checks that it's there. It
+needs no Remote Automation, so it runs on iOS 27, on its own "Safari Taps"
+simulator in English. CI runs it as the `taps` job of `ios-safari.yml`.
+
+```bash
+brew install xcodegen      # once
+pnpm build:e2e && scripts/ios-sim/safari-taps.sh
+```
+
+Screenshots of each step land in `test-results/ios-sim/taps-<time>/screenshots/`.
 
 - **Print:** scroll to Print > tap > wait for "Open PDF to print" > tap.
   The share sheet must show the PDF, and its Print must open a print
