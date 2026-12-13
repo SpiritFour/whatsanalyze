@@ -89,11 +89,9 @@ export default {
       const { valid } = await this.$refs.form.validate();
       if (valid && !this.sending) {
         this.sending = true;
+        // sendQueuedMail (functions/src/sendMail.ts) mails it to support,
+        // with the address given here as Reply-To.
         const mail = {
-          toUids: ["sebastian"],
-          ccUids: ["adrian", "mo", "paul"],
-          from: this.email,
-          replyTo: this.email,
           template: {
             name: "feedback",
             data: {
