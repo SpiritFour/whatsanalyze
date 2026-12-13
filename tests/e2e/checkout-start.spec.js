@@ -123,7 +123,7 @@ test.describe("starting a checkout", () => {
     });
 
     await page.goto("/subscribe");
-    const subscribe = page.locator(".checkout-btn");
+    const subscribe = page.locator(".checkout-btn").first();
     await subscribe.click();
     await expect(subscribe).toBeDisabled();
     await expect(subscribe).toHaveText("Redirecting to Stripe...");
