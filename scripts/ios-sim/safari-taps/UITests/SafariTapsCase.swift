@@ -18,6 +18,16 @@ class SafariTapsCase: XCTestCase {
     let site = ProcessInfo.processInfo.environment["SITE_URL"] ?? "http://localhost:4380"
     safari.open(URL(string: site + path)!)
     dismissSafariWelcome()
+    // After a relaunch Safari can come up in its tab overview, with the page
+    // as a small thumbnail: tap it to go into the tab.
+    let page = safari.webViews.firstMatch
+    for _ in 0..<3 {
+      guard page.waitForExistence(timeout: 30) else { break }
+      if page.frame.width > safari.frame.width * 0.8 { break }
+      shot("tab-overview")
+      page.tap()
+      sleep(2)
+    }
   }
 
   /// The PDF tool with `chat_example` loaded: Create my PDF > Skip to
