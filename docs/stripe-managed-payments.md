@@ -94,9 +94,10 @@ The webhook events stay the same: `checkout.session.*` and
 
 ## Checking in test mode
 
-`functions/scripts/check-managed-payments.sh` uses the Stripe CLI's login
-(`stripe login`), always in test mode, and never prints a key. It reads the
-test prices and their products, finds the intro coupon, and creates the
+`functions/scripts/check-managed-payments.sh` uses the Stripe CLI's test
+login or a test key from `STRIPE_API_KEY`. It checks that both prices are
+in test mode before creating sessions. If it cannot find a valid intro
+coupon with duration `once`, pass the test coupon ID explicitly. It creates the
 Checkout Sessions that `createCheckoutSession` would create with the switch
 on. It prints what each would charge, or Stripe's error.
 
