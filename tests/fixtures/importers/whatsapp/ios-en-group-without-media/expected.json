@@ -1,12 +1,12 @@
 {
-  "description": "iPhone, English, a group of three, exported without media: every '… omitted' line iOS writes, including a document's 'name • pages document omitted', a poll, an edit and a deletion. The encryption notice is attributed to the group, as iOS does.",
+  "description": "iPhone, English, a group of three, exported without media: every '… omitted' line iOS writes, including a document's 'name • pages document omitted', a poll, an edit and a deletion. The encryption notice and the group's own events are attributed to the group, as iOS does, and Meta AI answers once: none of them is a participant.",
   "messenger": "whatsapp",
   "chats": [
     {
       "summary": {
         "participants": ["Leo Brandt", "Mia Roth", "Noah Weber"],
         "messages": 14,
-        "systemMessages": 1,
+        "systemMessages": 4,
         "byAuthor": {
           "Mia Roth": 5,
           "Noah Weber": 5,

@@ -6,9 +6,10 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { X509Certificate, createPrivateKey, sign } from "node:crypto";
 import { APPLE_ROOT_CA_G3 } from "../src/appstore/appleRoots.ts";
 import {
@@ -24,25 +25,23 @@ const DAY = 24 * 60 * 60 * 1000;
 let chain;
 before(() => {
   const dir = mkdtempSync(join(tmpdir(), "wa-appstore-"));
-  execFileSync(
-    "sh",
-    [
-      new URL("./fixtures/appstore/make-chain.sh", import.meta.url).pathname,
-      dir,
-    ],
-    {
-      stdio: "ignore",
-    },
+  const script = fileURLToPath(
+    new URL("./fixtures/appstore/make-chain.sh", import.meta.url),
   );
-  const read = (name) => readFileSync(join(dir, name));
-  chain = {
-    root: read("root.pem"),
-    otherRoot: read("other-root.pem"),
-    x5c: ["leaf.pem", "intermediate.pem", "root.pem"].map((name) =>
-      new X509Certificate(read(name)).raw.toString("base64"),
-    ),
-    leafKey: createPrivateKey(read("leaf.key")),
-  };
+  try {
+    execFileSync("sh", [script, dir], { stdio: ["ignore", "pipe", "pipe"] });
+    const read = (name) => readFileSync(join(dir, name));
+    chain = {
+      root: read("root.pem"),
+      otherRoot: read("other-root.pem"),
+      x5c: ["leaf.pem", "intermediate.pem", "root.pem"].map((name) =>
+        new X509Certificate(read(name)).raw.toString("base64"),
+      ),
+      leafKey: createPrivateKey(read("leaf.key")),
+    };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 const b64url = (value) =>

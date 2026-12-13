@@ -72,8 +72,9 @@ test.describe("are they losing interest?", () => {
       .click();
 
     await page.waitForURL(/\/#results$/);
+    // By role: the PDF's off-screen copy of the card is hidden from it.
     await expect(
-      page.getByText("Chat Timeline", { exact: true }),
+      page.getByRole("heading", { name: "Chat Timeline", exact: true }),
     ).toBeVisible();
   });
 
@@ -112,7 +113,7 @@ test.describe("are they losing interest?", () => {
 
   test("fits a phone screen @mobile", async ({ page }) => {
     await page.goto(PAGE);
-    await page.locator(".btn-ghost").click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(results(page)).toBeVisible();
 
     const overflow = await page.evaluate(

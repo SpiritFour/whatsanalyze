@@ -63,6 +63,10 @@ O app para Mac funciona como o iPhone: clique no nome do contato ou do grupo, de
 - É uma cópia, não um backup: o WhatsApp não consegue importá-la de volta. Para levar suas conversas para um celular novo, use o backup do WhatsApp.
 - Mensagens de visualização única nunca são exportadas.
 
+## [Analisar a conversa com IA]{#ai}
+
+Quer saber o que a conversa diz sobre vocês dois, e não só o que tem nela? A [análise de conversas do WhatsApp com IA](/pt/tools/ai-chat-analyzer/) lê a exportação e responde a perguntas como quem se esforça mais ou se a outra pessoa gosta de você. Seu navegador anonimiza a conversa antes de qualquer IA ver: os nomes viram “Person A” e “Person B”, e números, e-mails e links são removidos. A prévia é grátis.
+
 ## [Exportar uma conversa do WhatsApp para PDF]{#pdf}
 
 O WhatsApp não exporta para PDF. [Abra sua exportação aqui](#dropzone-slot) e o WhatsAnalyze cria o PDF:

@@ -9,7 +9,7 @@
  * tests/importers runs the very code the site runs.
  *
  * Adding an app: a parser in utils/messengers/<app>.js, a branch in
- * `importChatText`, its file name in `pickChatFile`, and a fixture folder in
+ * `importChatText` (or an entry in TEXT_EXPORTS for a one-chat text export), its file name in `pickChatFile`, and a fixture folder in
  * tests/fixtures/importers/<app>/ (see the README there).
  */
 import { parseString } from "whatsapp-chat-parser";
@@ -20,6 +20,8 @@ import {
   resolveSignalLongText,
 } from "./signal";
 import { readTelegramExport, parseTelegramExport } from "./telegram";
+import { isLineExport, parseLineExport } from "./line";
+import { isKakaoTalkExport, parseKakaoTalkExport } from "./kakaotalk";
 import {
   META_HTML,
   META_JSON_REQUIRED,
@@ -51,8 +53,20 @@ const EXPORT_NOTES = /(?:^|\/)metadata\.json$/i;
 
 const baseName = (name) => String(name).split("/").pop() ?? name;
 
+/** The text exports read line by line, each holding one chat. */
+const TEXT_EXPORTS = [
+  { messenger: "line", is: isLineExport, parse: parseLineExport },
+  {
+    messenger: "kakaotalk",
+    is: isKakaoTalkExport,
+    parse: parseKakaoTalkExport,
+  },
+];
+
 function recognizeExport(text, sourcePath) {
   if (isSignalExport(text)) return { messenger: "signal" };
+  const textExport = TEXT_EXPORTS.find(({ is }) => is(text));
+  if (textExport) return { messenger: textExport.messenger, textExport };
   const meta = readMetaExport(text);
   if (meta) return { messenger: metaMessenger(meta, sourcePath), meta };
   const telegram = readTelegramExport(text);
@@ -89,7 +103,9 @@ export function pickChatFile(names) {
   return (
     pickNamedChatFile(files) ??
     files.find((name) => TELEGRAM_HTML.test(name)) ??
-    files.find((name) => name.toLowerCase().endsWith(".txt"))
+    files.find((name) => name.toLowerCase().endsWith(".txt")) ??
+    // KakaoTalk for Mac exports a CSV.
+    files.find((name) => name.toLowerCase().endsWith(".csv"))
   );
 }
 
@@ -154,12 +170,19 @@ export async function importChatText(text, options = {}) {
     readMediaText,
     sourcePath,
   } = options;
-  const { messenger, telegram, meta } = recognizeExport(text, sourcePath);
+  const { messenger, telegram, meta, textExport } = recognizeExport(
+    text,
+    sourcePath,
+  );
   let title;
   let isGroup;
   let messages;
 
-  if (meta) {
+  if (textExport) {
+    const [chat] = textExport.parse(text);
+    if (!chat) throw new Error("no_messages");
+    ({ title, isGroup, messages } = chat);
+  } else if (meta) {
     title = metaTitle(meta, messenger);
     isGroup = meta.participants.length > 2;
     messages = parseMetaShards([meta]);
@@ -237,7 +260,12 @@ export function mightBeMetaArchive(names) {
 
 /** Pass through only attachments referenced by the selected conversation. */
 function selectedMedia(chat, media, chatFile) {
-  if (chat.messenger === "whatsapp") return media;
+  // A one-chat export keeps all of its media, as WhatsApp's does.
+  if (
+    chat.messenger === "whatsapp" ||
+    TEXT_EXPORTS.some(({ messenger }) => messenger === chat.messenger)
+  )
+    return media;
   const names = new Set(
     chat.messages
       .flatMap(messageAttachments)

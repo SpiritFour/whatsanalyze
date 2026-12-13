@@ -30,9 +30,22 @@ export default {
   props: ["chat", "attachments", "source", "results", "isValidSubscription"],
   data() {
     return {
-      // its possible that the first person did not write any message at all
-      ego: this.chat.messagesPerPerson[0]?.name,
+      // The visitor, once they said which one they are; otherwise the most
+      // active person (the first may not have written anything at all).
+      ego:
+        this.chat.messagesPerPerson.find(
+          (person) => person.name === this.chat.me,
+        )?.name ?? this.chat.messagesPerPerson[0]?.name,
     };
+  },
+  watch: {
+    // Answered after the chat went on screen: the view turns to their side.
+    "chat.me"(name) {
+      const person = this.chat.messagesPerPerson.find(
+        (entry) => entry.name === name,
+      );
+      if (person) this.ego = person.name;
+    },
   },
   methods: {
     setEgo(ego) {

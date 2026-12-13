@@ -29,9 +29,7 @@
            button. -->
       <LazyAiAskAiCard
         v-if="!shared && chat?.chatObject"
-        :messages="chat.chatObject"
-        :attachments="attachments"
-        :sample="sample"
+        :chat-data="chatData"
         data-html2canvas-ignore
         remove-height-in-html2-canvas
       />
@@ -55,9 +53,7 @@
       <!-- The situation pages' answers, worked out from this chat. -->
       <LazyChartsResultsLenses
         v-if="!shared && chat?.chatObject"
-        :messages="chat.chatObject"
-        :attachments="attachments"
-        :sample="sample"
+        :chat-data="chatData"
         data-html2canvas-ignore
         remove-height-in-html2-canvas
       />
@@ -197,12 +193,15 @@
 
 <script>
 import { nextPaint } from "~/utils/nextPaint";
+import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
 
 export default {
   props: {
     chat: { type: Object, default: null },
     attachments: { type: Array, default: () => [] },
     source: { type: Object, default: null },
+    sourceName: { type: String, default: undefined },
+    messenger: { type: String, default: undefined },
     sample: { type: Boolean, default: false },
     isValidSubscription: { type: Boolean, default: false },
     /**
@@ -216,6 +215,18 @@ export default {
    * seconds to lay out, and the page shows a placeholder until this.
    */
   emits: ["rendered"],
+  computed: {
+    chatData() {
+      return {
+        messages: this.chat.chatObject,
+        attachments: this.attachments,
+        source: this.source ?? undefined,
+        sourceName: this.sample ? SAMPLE_CHAT_NAME : this.sourceName,
+        messenger: this.messenger,
+        sample: this.sample,
+      };
+    },
+  },
   watch: {
     chat() {
       this.announceRendered();

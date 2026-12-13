@@ -101,7 +101,11 @@
 <script lang="ts" setup>
 import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
-import { fetchWrappedCheckoutUrl } from "~/utils/subscription";
+import {
+  fetchWrappedCheckoutUrl,
+  goToCheckout,
+  warmCheckout,
+} from "~/utils/subscription";
 import { requestFreeUploadReminder } from "~/utils/wrapped/reminder";
 import {
   analyticsEcommerce,
@@ -118,6 +122,7 @@ watch(
   (isOpen) => {
     if (isOpen) {
       analyticsEcommerce.viewItem("wrapped_paywall", ITEM_PRO_SUBSCRIPTION);
+      warmCheckout();
     }
   },
   { immediate: true },
@@ -160,26 +165,18 @@ const startSubscription = async () => {
   if (isStarting.value) return;
   checkoutError.value = "";
 
-  analyticsEcommerce.beginCheckout({
-    checkoutType: "subscription",
-    source: "wrapped_paywall",
-  });
-
   try {
     isStarting.value = true;
-    const url = await fetchWrappedCheckoutUrl();
-
-    if (!url) {
-      throw new Error(t("home.subscriptionAd.errors.checkoutLinkMissing"));
-    }
-
-    window.location.assign(url);
+    await goToCheckout({
+      checkoutType: "subscription",
+      source: "wrapped_paywall",
+      fetchUrl: fetchWrappedCheckoutUrl,
+    });
   } catch (err: unknown) {
-    const message =
-      err instanceof Error
-        ? err.message
+    checkoutError.value =
+      err instanceof Error && err.message === "no-url"
+        ? t("home.subscriptionAd.errors.checkoutLinkMissing")
         : t("home.subscriptionAd.errors.general");
-    checkoutError.value = message;
     console.error("Paywall checkout error:", err);
   } finally {
     isStarting.value = false;

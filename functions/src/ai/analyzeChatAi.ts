@@ -20,14 +20,18 @@ import {
   PREVIEW_TRANSCRIPT_CHARS,
   MAX_BACKGROUND_CHARS,
   MAX_COACH_CHARS,
+  MAX_COACH_FACTS_CHARS,
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
   buildPrompt,
+  checkCitations,
+  coachOutcome,
   insightsSchema,
+  sentMessageIds,
 } from "./insights";
-import { clientIp, toPreview } from "./preview";
+import { capToPreview, clientIp, toPreview } from "./preview";
 
 /**
  * The cloud half of the AI chat analysis: the full report for subscribers,
@@ -51,13 +55,15 @@ import { clientIp, toPreview } from "./preview";
  * stores it.
  */
 
-const aiModel = defineString("AI_MODEL", { default: "openai:gpt-6-luna" });
+export const aiModel = defineString("AI_MODEL", {
+  default: "openai:gpt-6-luna",
+});
 // "low": max took over 3 minutes on a 34k-token chat, low takes ~12 s with
 // answers just as specific. Raise it only with the wait in mind.
 const aiReasoningEffort = defineString("AI_REASONING_EFFORT", {
   default: "low",
 });
-const aiApiKey = defineSecret("AI_API_KEY");
+export const aiApiKey = defineSecret("AI_API_KEY");
 /** Analyses per subscriber per UTC day. The cost ceiling, not a feature. */
 const aiDailyLimit = defineInt("AI_DAILY_LIMIT", { default: 10 });
 /**
@@ -88,6 +94,18 @@ const aiFreeCoachDailyLimit = defineInt("AI_FREE_COACH_DAILY_LIMIT", {
   default: 600,
 });
 /**
+ * Wrapped's illustrated share pictures (createShareImage, shareImage.ts):
+ * free for everyone who says yes to them, so counted per visitor (by IP)
+ * and across everyone per UTC day, apart from the readings' and the
+ * subscribers' pictures, so a Wrapped rush never locks a subscriber out.
+ */
+export const aiWrappedPicturePerIp = defineInt("AI_WRAPPED_PICTURE_PER_IP", {
+  default: 2,
+});
+const aiWrappedPictureDailyLimit = defineInt("AI_WRAPPED_PICTURE_DAILY_LIMIT", {
+  default: 500,
+});
+/**
  * The iOS app's free previews and coach replies, counted like the website's
  * (per IP and across everyone, per UTC day) but apart from them, so the
  * app's can be tuned or turned off without touching the site's, and a rush
@@ -113,7 +131,7 @@ const MAX_OUTPUT_TOKENS = 8_000;
  * Firebase's callable SDK sends an `undefined` field as `null`, so an omitted
  * optional field arrives as null and must read as "not given".
  */
-const optional = <T extends z.ZodType>(schema: T) =>
+export const optional = <T extends z.ZodType>(schema: T) =>
   schema.nullish().transform((value) => value ?? undefined);
 
 const digestSchema = z.object({
@@ -134,7 +152,7 @@ const languageSchema = z.enum(
  * app sends one of the app credentials, and `client: "ios"` so its free uses
  * are counted apart.
  */
-const credentialFields = {
+export const credentialFields = {
   email: optional(z.string().min(1).max(320)),
   subscriptionId: optional(z.string().min(1).max(200)),
   appStoreTransaction: optional(z.string().min(1).max(16_000)),
@@ -156,7 +174,7 @@ const requestSchema = z.object({
   ),
 });
 
-function languageModel(spec: string, apiKey: string): LanguageModel {
+export function languageModel(spec: string, apiKey: string): LanguageModel {
   const separator = spec.indexOf(":");
   const provider = spec.slice(0, separator);
   const modelId = spec.slice(separator + 1);
@@ -241,14 +259,24 @@ const FREE_USES = {
     daily: aiAppFreeCoachDailyLimit,
     cap: "AI_APP_FREE_COACH_DAILY_LIMIT",
   },
+  wrappedPicture: {
+    collection: "aiWrappedPictureUsage",
+    perIp: aiWrappedPicturePerIp,
+    daily: aiWrappedPictureDailyLimit,
+    cap: "AI_WRAPPED_PICTURE_DAILY_LIMIT",
+  },
 };
+
+/** The visitor's document for a free use today: the IP hashed with the day. */
+const freeId = (day: string, ip: string) =>
+  createHash("sha256").update(`${day}:${ip}`).digest("hex");
 
 /**
  * Count a free use against the visitor's and everyone's daily allowance, and
  * say how many the visitor has left. The IP is hashed with the day, so
  * nothing stored can be tied back to an address or followed across days.
  */
-async function takeFree(
+export async function takeFree(
   kind: keyof typeof FREE_USES,
   ip: string,
 ): Promise<{
@@ -258,7 +286,7 @@ async function takeFree(
 }> {
   const use = FREE_USES[kind];
   const day = today();
-  const id = createHash("sha256").update(`${day}:${ip}`).digest("hex");
+  const id = freeId(day, ip);
   // Enough to tell visitors apart in the logs, only within the same day.
   const visitor = id.slice(0, 12);
   const ref = db.collection(use.collection).doc(id);
@@ -281,6 +309,30 @@ async function takeFree(
     warnNearCap(use.cap, usedByAll + 1, use.daily.value());
     return { taken: "ok", left: perIp - used - 1, visitor };
   });
+}
+
+/**
+ * Give a free use back when nothing came of it (the model drew no picture),
+ * to the visitor and to everyone's count for the day.
+ */
+export async function returnFree(kind: keyof typeof FREE_USES, ip: string) {
+  const day = today();
+  const ref = db.collection(FREE_USES[kind].collection).doc(freeId(day, ip));
+  const globalRef = db.collection("aiUsageGlobal").doc(kind);
+  await db
+    .runTransaction(async (tx) => {
+      const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
+      const used = mine.data()?.count ?? 0;
+      const usedByAll = usedToday(all.data());
+      if (used > 0) tx.set(ref, { count: used - 1 }, { merge: true });
+      if (usedByAll > 0) tx.set(globalRef, { day, count: usedByAll - 1 });
+    })
+    .catch((error) =>
+      logger.warn("Could not return a free use", {
+        kind,
+        error: error?.message,
+      }),
+    );
 }
 
 const credentialsSchema = z.object(credentialFields);
@@ -419,29 +471,42 @@ export const analyzeChatAi = onCall(
   },
 );
 
-const coachRequestSchema = z.object({
-  // All missing means a free reply after a free preview.
-  ...credentialFields,
-  language: languageSchema,
-  digest: digestSchema,
-  kind: z.enum(["ask", "reply"]),
-  me: optional(z.string().max(20)),
-  context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
-  background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+const coachRequestSchema = z
+  .object({
+    // All missing means a free reply after a free preview.
+    ...credentialFields,
+    language: languageSchema,
+    digest: digestSchema,
+    kind: z.enum(["ask", "reply"]),
+    me: optional(z.string().max(20)),
+    context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
+    background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+    // Counted on the device over every message (utils/ai/ask).
+    facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
+    // Picked for this question by the on-device search: within the same
+    // budget as the transcript, checked below.
+    excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
+    // The lines carry message IDs, and the answer cites them.
+    cite: optional(z.boolean()),
+    history: z
+      .array(
+        z.object({
+          role: z.enum(["user", "assistant"]),
+          content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+        }),
+      )
+      .min(1)
+      .max(MAX_COACH_TURNS)
+      .refine((turns) => {
+        const last = turns[turns.length - 1];
+        return last.role === "user" && last.content.length <= MAX_COACH_CHARS;
       }),
-    )
-    .min(1)
-    .max(MAX_COACH_TURNS)
-    .refine((turns) => {
-      const last = turns[turns.length - 1];
-      return last.role === "user" && last.content.length <= MAX_COACH_CHARS;
-    }),
-});
+  })
+  .refine(
+    ({ digest, excerpts }) =>
+      digest.transcript.length + (excerpts?.length ?? 0) <=
+      CLOUD_TRANSCRIPT_CHARS,
+  );
 
 /**
  * Follow-up questions and reply help after a report, one turn per call. The
@@ -460,16 +525,21 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const { language, digest, kind, me, context, background, client } =
+    const { language, digest, kind, me, context, background, facts, cite } =
       parsed.data;
+    const { client } = parsed.data;
+    let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
     const free = caller.kind === "preview";
 
     let remaining: number;
     let limit: number;
     if (caller.kind === "preview") {
-      // A free reply reads what a free preview reads, no more.
-      digest.transcript = digest.transcript.slice(-PREVIEW_TRANSCRIPT_CHARS);
+      ({ transcript: digest.transcript, excerpts } = capToPreview(
+        digest.transcript,
+        excerpts,
+        PREVIEW_TRANSCRIPT_CHARS,
+      ));
       const raw = request.rawRequest;
       const kindOfUse = client === "ios" ? "appCoach" : "coach";
       const { taken, left, visitor } = await takeFree(
@@ -501,7 +571,7 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background },
+        { me, context, background, facts, excerpts, cite },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),
@@ -510,10 +580,27 @@ export const coachChatAi = onCall(
         // A few paragraphs at most; the rest is reasoning headroom.
         maxOutputTokens: 4_000,
         providerOptions: {
-          openai: { reasoningEffort: aiReasoningEffort.value(), store: false },
+          openai: {
+            reasoningEffort: aiReasoningEffort.value(),
+            store: false,
+            // Every turn about one chat starts with the same system prompt
+            // (buildCoachPrompt): the same key sends them to the same cache.
+            // A hash of it, nothing readable.
+            promptCacheKey: createHash("sha256")
+              .update(system)
+              .digest("hex")
+              .slice(0, 32),
+          },
           anthropic: { effort: aiReasoningEffort.value() },
         },
       });
+      // What kind of answer it was, and how many cited IDs were never sent:
+      // counted, never the text, so how often the coach hands over or makes
+      // up a source can be watched.
+      const outcome = coachOutcome(text);
+      const checked = cite
+        ? checkCitations(text, sentMessageIds(digest.transcript, excerpts))
+        : { text, cited: [] as string[], dropped: 0 };
       logger.info("AI coach turn done", {
         model: aiModel.value(),
         kind,
@@ -521,9 +608,21 @@ export const coachChatAi = onCall(
         caller: caller.kind,
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,
+        cachedInputTokens: usage.inputTokenDetails?.cacheReadTokens,
         outputTokens: usage.outputTokens,
+        outcome: outcome.kind,
+        reason: outcome.kind === "answer" ? undefined : outcome.reason,
+        excerpts: !!excerpts,
+        cited: checked.cited.length,
+        droppedCitations: checked.dropped,
       });
-      return { reply: text, remaining, limit, free };
+      return {
+        reply: checked.text,
+        cited: checked.cited,
+        remaining,
+        limit,
+        free,
+      };
     } catch (error: any) {
       logger.error("AI coach turn failed", {
         model: aiModel.value(),

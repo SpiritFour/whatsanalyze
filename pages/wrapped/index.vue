@@ -186,6 +186,23 @@
         </p>
       </div>
     </div>
+    <!-- The one plain link from this page to the AI analyzer. The story's
+         last slide links there too, but only after an upload, so search
+         engines never saw it. -->
+    <p
+      v-if="isWhatsApp"
+      class="mx-auto mt-12 max-w-2xl text-center text-base md:text-lg text-gray-400"
+    >
+      {{ t("wrappedAiTeaser.landingLead") }}
+      <NuxtLink
+        :to="localePath('/tools/ai-chat-analyzer')"
+        class="font-semibold text-green-400 underline underline-offset-4 hover:text-green-300"
+        data-testid="wrapped-ai-analyzer-link"
+        @click="analyticsTools.ctaClick('wrapped_landing', 'ai')"
+      >
+        {{ t("wrappedAiTeaser.landingLink") }} →
+      </NuxtLink>
+    </p>
   </section>
 
   <section v-if="shareHighlights.length" class="container card">
@@ -275,6 +292,7 @@ import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
+import { analyticsTools } from "~/composables/useAnalytics";
 
 definePageMeta({
   layout: "wrapped",

@@ -184,7 +184,7 @@ export async function writeMessages(chat, stored) {
  * the chat for the tab only.
  */
 export async function saveChat(
-  { messages, source = null, title = null },
+  { messages, source = null, title = null, messenger },
   { now = Date.now() } = {},
 ) {
   const stored = messages.map(toStored);
@@ -198,8 +198,10 @@ export async function saveChat(
     (existing.sources ?? []).some((known) => known.sha256 === source.sha256);
 
   if (sameFile) {
-    // The very same file again: everything in it is saved already.
-    const chat = await updateChat(existing.id, { lastOpenedAt: now });
+    const chat = await updateChat(existing.id, {
+      lastOpenedAt: now,
+      ...(!existing.messenger && messenger ? { messenger } : {}),
+    });
     return { chat: chat ?? existing, isNew: false };
   }
 
@@ -209,6 +211,7 @@ export async function saveChat(
         // The same messages from another export, e.g. one with media: it
         // keeps its id, title, readings and "me", and takes the new copy.
         ...existing,
+        ...(messenger ? { messenger } : {}),
         ...described(summary, months),
         updatedAt: now,
         lastOpenedAt: now,
@@ -221,6 +224,7 @@ export async function saveChat(
         id: newId(),
         version: 1,
         title: chatTitle(title ?? source?.name),
+        ...(messenger ? { messenger } : {}),
         ...described(summary, months),
         // Step 3: "Anna ❤️" → "Anna", asked once and kept.
         aliases: {},

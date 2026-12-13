@@ -6,6 +6,7 @@
  */
 import { T, fill } from "./templates.js";
 import { MARKERS } from "./facts.js";
+import { isInScript } from "./language.js";
 
 const MIN = 60 * 1000;
 
@@ -467,7 +468,10 @@ export function composeReading({
   const topics = [];
   for (const slice of slices) {
     const d = described[slice.id];
-    const fallback = slice.keywords[0] ?? null;
+    // The excerpt's own most frequent word stands in for the model's topic,
+    // but not one in another script: in an English reading of a Japanese
+    // chat, that is a piece of a message ("宿は旅館にする"), not a subject.
+    const fallback = slice.keywords.find((w) => isInScript(w, lang)) ?? null;
     const title =
       d?.topic ??
       (fallback && fallback.charAt(0).toUpperCase() + fallback.slice(1));
@@ -509,15 +513,24 @@ export function composeReading({
   }
 
   const summaryTopics = topics.slice(0, 3).map((x) => x.raw);
-  const opening = summaryTopics.length
-    ? fill(people.length === 2 ? t.summary2 : t.summaryGroup, {
-        p: people[0]?.alias,
-        q: people[1]?.alias,
-        n: facts.people.length,
-        topics: listOf(summaryTopics, lang),
-        tone: t.tone[tone],
-      })
-    : "";
+  const two = people.length === 2;
+  // With no topic left to name, the tone alone, rather than no summary.
+  const opening = fill(
+    summaryTopics.length
+      ? two
+        ? t.summary2
+        : t.summaryGroup
+      : two
+        ? t.summaryTone2
+        : t.summaryToneGroup,
+    {
+      p: people[0]?.alias,
+      q: people[1]?.alias,
+      n: facts.people.length,
+      topics: listOf(summaryTopics, lang),
+      tone: t.tone[tone],
+    },
+  );
 
   const roleOf = roles(people);
   const highlights = [];

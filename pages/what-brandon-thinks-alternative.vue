@@ -182,11 +182,10 @@ import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import { scrollToDropzone } from "~/composables/useToolPage";
 import CompetitorSources from "~/components/landing/CompetitorSources.vue";
 
-const COMPETITOR_SITE = "whatbrandonthinks.com";
-// The day the claims about What Brandon Thinks were last read on its own
-// pages (privacy policy updated 2026-12-05, terms 2026-11-11). Only move it
-// after reading them again.
-const COMPETITOR_CHECKED = "2026-12-08";
+import {
+  BRANDON_CHECKED as COMPETITOR_CHECKED,
+  BRANDON_SITE as COMPETITOR_SITE,
+} from "~/config/competitors";
 
 export default {
   components: { AiReport, ToolDropzone, CompetitorSources },

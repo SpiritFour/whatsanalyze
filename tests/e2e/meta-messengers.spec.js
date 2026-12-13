@@ -14,6 +14,7 @@ const messengers = [
     badge: "Messenger",
     activity: "your_facebook_activity",
     title: "Facebook Messenger Chat Analyzer",
+    guideTitle: "How to export Facebook Messenger chats",
     audioHeading: "Include and transcribe Messenger audio",
   },
   {
@@ -21,6 +22,7 @@ const messengers = [
     badge: "Instagram",
     activity: "your_instagram_activity",
     title: "Instagram DM Analyzer",
+    guideTitle: "How to export your Instagram DMs",
     audioHeading: "Include and transcribe Instagram voice messages",
   },
 ];
@@ -89,7 +91,14 @@ async function messengerZip(activity) {
   };
 }
 
-for (const { key, badge, activity, title, audioHeading } of messengers) {
+for (const {
+  key,
+  badge,
+  activity,
+  title,
+  guideTitle,
+  audioHeading,
+} of messengers) {
   test(`the ${key} analyzer points HTML users to the JSON export`, async ({
     page,
   }) => {
@@ -100,11 +109,9 @@ for (const { key, badge, activity, title, audioHeading } of messengers) {
         exact: true,
       }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: audioHeading,
-      }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: audioHeading })).toHaveCount(
+      0,
+    );
     await expect(
       page.getByRole("button", { name: badge, exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
@@ -130,6 +137,76 @@ for (const { key, badge, activity, title, audioHeading } of messengers) {
         .filter({ hasText: /select JSON when requesting your export/ }),
     ).toBeVisible();
   });
+
+  test(
+    "opens the dedicated " +
+      key +
+      " export guide and continues with the imported chat @mobile",
+    async ({ page }) => {
+      await page.goto("/" + key + "-chat-analyzer/");
+      const guide = "/how-to-export-your-" + key + "-chat/";
+      await expect(
+        page
+          .locator("footer")
+          .getByRole("link", { name: /how to export/i })
+          .filter({
+            hasText: key === "instagram" ? "Instagram" : "Facebook Messenger",
+          }),
+      ).toHaveAttribute("href", guide);
+      await page
+        .locator("#export-guide")
+        .getByRole("link", { name: /detailed .* export guide/i })
+        .click();
+      await expect(page).toHaveURL(guide);
+      await expect(
+        page.getByRole("heading", { level: 1, name: guideTitle }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: audioHeading }),
+      ).toBeVisible();
+      await expect(page.locator("#uploadmytextfile")).toHaveCount(0);
+      await page
+        .getByRole("link", { name: "Already exported? Open your chat" })
+        .click();
+      await expect(page).toHaveURL(guide + "#dropzone-slot");
+
+      const input = page.locator("#dropzone-slot input[type=file]");
+      if (key === "instagram") {
+        await input.setInputFiles(
+          ["First message", "Second message"].map((content, index) => ({
+            name: "message_" + (index + 1) + ".json",
+            mimeType: "application/json",
+            buffer: Buffer.from(
+              JSON.stringify({
+                ...thread("Weekend plans", [
+                  message(
+                    index === 0 ? "Jo" : "Renée",
+                    1796126400000 - index * 60000,
+                    { content },
+                  ),
+                ]),
+                thread_path: activity + "/messages/inbox/plans_1",
+              }),
+            ),
+          })),
+        );
+      } else {
+        await input.setInputFiles(await messengerZip(activity));
+        await page
+          .getByRole("dialog", { name: "Which chat?" })
+          .getByRole("button", { name: /Weekend plans/ })
+          .click();
+      }
+
+      const stats = page.getByRole("link", { name: /Chat statistics/ });
+      await expect(stats).toContainText("Continue with this chat");
+      await stats.click();
+      await expect(page).toHaveURL("/" + key + "-chat-analyzer/#results");
+      await expect(page.locator("#chat")).toContainText("First message");
+      if (key === "instagram")
+        await expect(page.locator("#chat")).toContainText("Second message");
+    },
+  );
 
   test(`plays and transcribes MP4 voice audio from the chosen ${key} chat`, async ({
     hasTouch,

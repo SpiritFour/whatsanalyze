@@ -49,15 +49,19 @@ people has to start over to come back. The number this exists to move is
    says so, with undo: "Saved on this device · Don't keep". The sample chat is
    never saved. In a private window, or when the browser refuses storage, the
    line says "Not kept on this device" and everything works as it does today.
-2. **Your chats.** Returning visitors see their saved chats on the homepage,
-   above the upload box: name, people, date range, "updated 3 days ago".
-   Opening one goes straight to the results. Every tool page offers "Use a saved
-   chat" in its drop box (`components/tools/ToolDropzone.vue`), defaulting to the
-   last one opened. The list renders only in the browser, so the prerendered
-   pages search engines see don't change.
+2. **Your chats.** Returning visitors see their saved chats inside the upload
+   box, under the drop area, on every page that has one: the homepage, every
+   tool and Wrapped (`components/ChatUploadBox.vue`). Each row shows name,
+   people, date range and "opened 3 days ago", with Open, "Continue in" the
+   last tool, and Forget. Open goes straight to the results on that page. The
+   chat already on screen is left out. The list renders only in the browser,
+   so the prerendered pages search engines see don't change.
 3. **Continue where you left off.** Each chat remembers its last AI reading,
    older readings with their dates, coach conversations, which participant is
-   "me" (so the AI never asks twice), and the last tool used.
+   "me", and the last tool used. "Me" is asked once, in a "Which one is you?"
+   dialog right after an upload or after a saved chat is picked
+   (`composables/useWhoAreYou.ts`), and the chat view, the PDF, the AI and
+   Wrapped all start from it.
 4. **Updating.** Dropping a newer export of a saved chat asks "Update 'Anna'?
    312 new messages since 12 Oct" and merges it. On Android the installed app
    can receive the export straight from WhatsApp's share menu: the share target
@@ -367,7 +371,8 @@ Code that changes in step 1:
   and the chat list and saved-chat chip in `components/library/`;
 - `components/FileHandler.vue` and `pages/index.vue` (`newMessages`, and
   restoring on mount);
-- `components/tools/ToolDropzone.vue` (save, restore, picker);
+- `components/ChatUploadBox.vue` (the box and its saved chats);
+- `components/tools/ToolDropzone.vue` (save, restore);
 - `pages/pwa-results.vue` (the share target);
 - the Wrapped upload.
 

@@ -58,6 +58,19 @@ $ pnpm start
 $ pnpm generate
 ```
 
+### Tests
+
+| Check | Command |
+| --- | --- |
+| Frontend utilities and importer fixtures | `pnpm test` |
+| Coverage for the core analytics, sharing and evidence utilities | `pnpm test:coverage` |
+| Release and review scripts | `pnpm test:scripts` |
+| Firebase Functions | `npm --prefix functions run build && npm --prefix functions test` |
+| Generated HTML and static assets | `pnpm build:e2e && pnpm test:generated` |
+
+Run a single Jest file with `pnpm test path/to/file.spec.js`. Use
+`pnpm run test --runInBand` when debugging or running on a constrained machine.
+
 ### End-to-end tests
 
 ```bash
@@ -68,6 +81,14 @@ The suite runs against the **built** site, not `pnpm dev`: the app is a static
 SPA, and `nuxt dev` compiles each route the first time it is asked for, which
 used to cost the suite minutes of waiting. Playwright builds it and serves
 `dist` on port 4173 for you, so `pnpm test:e2e` on its own is all you need.
+
+GitHub Actions generates and verifies the site once. Three Chromium shards and
+one iPhone WebKit job use that build and upload JSON timings, retries and
+available traces. After `pnpm build:e2e`, replay a Chromium shard with
+`E2E_PREBUILT=1 pnpm test:e2e --project=desktop --project=mobile --shard=1/3`
+or the WebKit job with `E2E_PREBUILT=1 pnpm test:e2e --project=iphone-webkit`.
+For concurrent local shards, start one server and give each shard a separate
+`--output` directory for its traces.
 
 Between runs it reuses a server that is already listening on 4173, which keeps
 the loop short while you are writing a test. That server is serving the `dist`

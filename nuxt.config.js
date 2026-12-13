@@ -8,6 +8,19 @@ import {
   siteBaseUrl,
 } from "./config/routes.js";
 import { staleAssetReloadScript } from "./config/stale-asset-reload.js";
+import { i18nMessagesHash } from "./config/i18n-messages-hash.js";
+
+/** Whether a built script is the PDF's text shaper: it loads HarfBuzz's wasm. */
+const loadsHarfBuzz = (url) => {
+  if (!url.endsWith(".js")) return false;
+  try {
+    return /harfbuzz\.[\w-]+\.wasm/.test(
+      fs.readFileSync(resolve("./dist", url), "utf8"),
+    );
+  } catch {
+    return false;
+  }
+};
 
 const local = process.env.NUXT_ENV_LOCAL !== undefined;
 const runWithFunctions = process.env.NUXT_ENV_WITH_FUNCTIONS !== undefined;
@@ -27,6 +40,13 @@ export default defineNuxtConfig({
   dir: {
     public: "static",
   },
+
+  alias: {
+    // HarfBuzz's Emscripten factory, which the package's exports leave out:
+    // its entry module awaits at the top level, which costs every page its
+    // chunk merging (utils/pdf/shaper.ts).
+    "#harfbuzz": resolve("./node_modules/harfbuzzjs/dist/harfbuzz.js"),
+  },
   ignore:[".delta"],
 
   hooks: {
@@ -38,6 +58,13 @@ export default defineNuxtConfig({
     "build:manifest"(manifest) {
       for (const entry of Object.values(manifest)) {
         entry.prefetch = false;
+        // The model workers are only started once someone asks for them, but
+        // the manifest marks every worker for <link rel="modulepreload">: the
+        // AI page sent all its visitors WebLLM's worker (6.1 MB, 2.2 MB
+        // gzipped), and 36 pages the voice worker's.
+        if (/(^|\/)(llm|voice)\.worker-/.test(entry.file)) {
+          entry.preload = false;
+        }
       }
     },
     // The PDF exporter needs the whole Twemoji set as a single asset. Built
@@ -218,6 +245,12 @@ export default defineNuxtConfig({
       stripePriceId: local
         ? "price_1UGehh74KJ57kF2woEzDq1UR"
         : "price_1UGedRL4rDqbYflomrrqwaYy",
+      // Where a share picture's page lives, so a link to a reading can show
+      // the picture as its preview (functions/src/ai/sharePicture.ts). The
+      // site itself is static and can't serve one per link (firebase.share.json).
+      sharePictureBase: local
+        ? "https://whatsanalyze-share-dev.web.app"
+        : "https://share.whatsanalyze.com",
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"
         : "price_1UEjQ4L4rDqbYflo33cJS7RR",
@@ -286,6 +319,13 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl,
+    // The messages' URL changes with any text (config/i18n-messages-hash.js),
+    // so a cached copy from before a deploy is never read by the new pages.
+    serverRoutePrefix: `/_i18n/${i18nMessagesHash(
+      resolve("."),
+      JSON.parse(fs.readFileSync(resolve("node_modules/vuetify/package.json")))
+        .version,
+    )}`,
     defaultLocale: "en",
     strategy: "prefix_except_default",
     // GitHub Pages serves each prerendered page/index.html at page/ and 301s
@@ -297,12 +337,18 @@ export default defineNuxtConfig({
     // form canonical everywhere instead of patching the symptom in one place.
     trailingSlash: true,
     locales: [
-      { code: "en", language: "en-US", name: "English" },
-      { code: "de", language: "de-DE", name: "Deutsch" },
-      { code: "es", language: "es-ES", name: "Español" },
-      { code: "fr", language: "fr-FR", name: "Français" },
-      { code: "pt", language: "pt-PT", name: "Português" },
-      { code: "it", language: "it-IT", name: "Italiano" },
+      { code: "en", language: "en-US", name: "English", file: "en.js" },
+      { code: "de", language: "de-DE", name: "Deutsch", file: "de.js" },
+      { code: "es", language: "es-ES", name: "Español", file: "es.js" },
+      { code: "fr", language: "fr-FR", name: "Français", file: "fr.js" },
+      { code: "pt", language: "pt-PT", name: "Português", file: "pt.js" },
+      { code: "it", language: "it-IT", name: "Italiano", file: "it.js" },
+      { code: "ja", language: "ja-JP", name: "日本語", file: "ja.js" },
+      { code: "ko", language: "ko-KR", name: "한국어", file: "ko.js" },
+      // Taiwan and Hong Kong read the same traditional characters.
+      { code: "zh-hant", language: "zh-Hant", name: "繁體中文", file: "zh-hant.js" },
+      { code: "hi", language: "hi-IN", name: "हिन्दी", file: "hi.js" },
+      { code: "he", language: "he-IL", name: "עברית", file: "he.js", dir: "rtl" },
     ],
     detectBrowserLanguage: {
       alwaysRedirect: false,
@@ -377,7 +423,8 @@ export default defineNuxtConfig({
       // everyone: the on-device AI model's (WebLLM, 6 MB), the voice
       // transcription's (transformers.js and ONNX Runtime's 26 MB wasm), the
       // PDF writer's (1.3 MB) and the SQLite that @nuxt/content only needs
-      // when a page's data did not come with it.
+      // when a page's data did not come with it. (And the PDF's text shaper:
+      // manifestTransforms below.)
       globIgnores: [
         "**/llm.worker-*.js",
         "**/voice.worker-*.js",
@@ -390,6 +437,14 @@ export default defineNuxtConfig({
       // under their real names: the module's default transform renames them
       // to the slash-less "page", which no request ever matches.
       manifestTransforms: [
+        // The PDF's text shaper for Thai and Hindi (utils/pdf/shaper.ts,
+        // HarfBuzz): only those chats need it. Its chunk is named by its hash
+        // like every other, so it is found by the wasm it loads, which no
+        // other chunk names. (The wasm itself is not a precached type.)
+        (entries) => ({
+          manifest: entries.filter(({ url }) => !loadsHarfBuzz(url)),
+          warnings: [],
+        }),
         (entries) => ({
           manifest: entries.filter(
             ({ url }) =>

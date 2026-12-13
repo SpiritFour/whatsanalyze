@@ -63,7 +63,7 @@ const openSample = async (page) => {
   const coachCalls = await stubCallable(page, "coachChatAi", {});
   await page.clock.install();
   await page.goto("/tools/ai-chat-analyzer/");
-  await page.getByRole("button", { name: "Try With Sample Chat" }).click();
+  await page.getByRole("button", { name: "See a sample chat" }).click();
   await expect(page.locator("#ai-choose")).toBeVisible();
   return { aiCalls, coachCalls };
 };
@@ -114,9 +114,13 @@ test("the sample's reading and coach come without asking the cloud", async ({
   await expect(
     page.getByText("Your turn: what would your chat say?"),
   ).toBeVisible();
+  // It starts the same upload flow as "Analyze your chat now".
+  await page.getByRole("button", { name: "Choose my chat file" }).click();
+  const flow = page.getByTestId("upload-flow");
+  await flow.getByTestId("upload-flow-skip").click();
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser"),
-    page.getByRole("button", { name: "Choose my chat file" }).click(),
+    flow.getByTestId("upload-flow-select").click(),
   ]);
   await chooser.setFiles(EXAMPLE_CHAT);
   await expect(
@@ -165,7 +169,7 @@ test("a sample that can't load says so plainly", async ({ page }) => {
   // nobody anything.
   await page.route("**/sample/chat.txt", (route) => route.abort());
   await page.goto("/tools/ai-chat-analyzer/");
-  await page.getByRole("button", { name: "Try With Sample Chat" }).click();
+  await page.getByRole("button", { name: "See a sample chat" }).click();
   await expect(
     page.getByText(
       "Couldn't load the sample chat. Check your connection and try again.",

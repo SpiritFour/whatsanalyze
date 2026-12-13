@@ -1,0 +1,51 @@
+{
+  "description": "KakaoTalk for iPhone, Korean, 'Export Messages' (text only) of a group of three: dotted dates with 오전/오후, a message over two lines, an invite notice, a photo album, a deleted message and a file named after the word 파일.",
+  "messenger": "kakaotalk",
+  "chats": [
+    {
+      "summary": {
+        "title": "지수, 민준, 서연",
+        "isGroup": true,
+        "participants": ["민준", "서연", "지수"],
+        "messages": 11,
+        "systemMessages": 1,
+        "byAuthor": {
+          "지수": 4,
+          "민준": 4,
+          "서연": 3
+        },
+        "first": "2026-03-14 09:00:00",
+        "last": "2026-03-15 06:32:00",
+        "stuff": {
+          "photo": 2,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 0,
+          "document": 1,
+          "contact": 0,
+          "other": 0,
+          "links": 1,
+          "deleted": 1,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "서연",
+          "message": "나도 갈래\n간식은 내가 챙길게"
+        },
+        {
+          "author": "System",
+          "message": "지수님이 도윤님을 초대했습니다."
+        },
+        {
+          "author": "민준",
+          "message": "This message was deleted"
+        }
+      ]
+    }
+  ]
+}

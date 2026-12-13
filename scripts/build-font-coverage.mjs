@@ -7,6 +7,10 @@
  * Prime, for one, has no Cyrillic). Read from the TTFs' `cmap` tables, formats
  * 4 and 12, which is what these fonts use.
  *
+ * `default` is the font every PDF falls back to (assets/pdf-fonts/Helvetica.js,
+ * embedded as base64). What it lacks comes out blank in any PDF, which is
+ * what the PDF dialog checks before it sells one (utils/pdf/scriptSupport.ts).
+ *
  * Run after upgrading a font package:  node scripts/build-font-coverage.mjs
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -16,14 +20,26 @@ import { resolve } from "node:path";
 const require = createRequire(import.meta.url);
 
 const FONTS = {
+  default: "assets/pdf-fonts/Helvetica.js",
   serif: "@expo-google-fonts/lora/400Regular/Lora_400Regular.ttf",
   rounded: "@expo-google-fonts/nunito/400Regular/Nunito_400Regular.ttf",
   typewriter:
     "@expo-google-fonts/courier-prime/400Regular/CourierPrime_400Regular.ttf",
 };
 
+/** The TTF bytes: a package's file, or the base64 in a font module. */
+function fontBytes(file) {
+  if (file.endsWith(".js")) {
+    const source = readFileSync(resolve(process.cwd(), file), "utf8");
+    const base64 = source.match(/normal:\s*"([^"]+)"/)?.[1];
+    if (!base64) throw new Error(`${file}: no normal weight`);
+    return Buffer.from(base64, "base64");
+  }
+  return readFileSync(require.resolve(file));
+}
+
 function codePoints(file) {
-  const data = readFileSync(require.resolve(file));
+  const data = fontBytes(file);
   const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const tables = view.getUint16(4);
   let cmap = -1;

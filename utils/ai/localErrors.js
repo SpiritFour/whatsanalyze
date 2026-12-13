@@ -45,6 +45,17 @@ export const isNetworkError = (message) =>
     message,
   );
 
+/**
+ * A model shard in Cache Storage that is shorter than WebLLM's index says:
+ * "Tensor-cache record range [0, 4194304) exceeds shard size 1048576". A
+ * download cut off mid-write, or a cache the browser half-evicted. Every
+ * load fails the same way until the cached model is deleted.
+ *
+ * @param {string} message
+ */
+export const isCorruptCache = (message) =>
+  /record range .* exceeds shard size/i.test(message);
+
 /** A prompt longer than the model's 4k context, in tokens WebLLM counted. */
 export const isContextOverflow = (message) =>
   /exceed context window/i.test(message);

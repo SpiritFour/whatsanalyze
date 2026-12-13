@@ -5,6 +5,7 @@ import type {
   ChatMessage,
   ChatSource,
   SharedChatState,
+  Messenger,
 } from "~/composables/useChatTool";
 import {
   analyticsLibrary,
@@ -52,6 +53,7 @@ export interface SavedChat {
   version: number;
   /** From the export's name; null when that names nobody ("_chat.txt"). */
   title: string | null;
+  messenger?: Messenger;
   /** By how much each wrote, most first. */
   participants: string[];
   aliases: Record<string, string>;
@@ -89,6 +91,7 @@ export interface OpenedChat {
   source: ChatSource | null;
   /** What the page shows as the file's name. */
   sourceName: string | null;
+  messenger?: Messenger;
 }
 
 export interface SavedReading {
@@ -102,6 +105,7 @@ export interface KeepInput {
   messages: ChatMessage[];
   source?: ChatSource | null;
   sourceName?: string | null;
+  messenger?: Messenger;
   /** The sample chat is never kept. */
   sample?: boolean;
 }
@@ -113,8 +117,17 @@ export interface LibrarySettings {
 /** One turn of a coach conversation (components/ai/AiCoach.vue), kept as JSON. */
 export type CoachTurnRecord = Record<string, unknown>;
 
+/** A finished share picture: the captioned JPEG, its funny line and style. */
+export interface KeptPicture {
+  image: string;
+  caption: string | null;
+  style: string;
+}
+
 const READING = "ai-reading";
 const COACH = "coach";
+/** The share picture made of a reading, kept beside it (AiShareReading.vue). */
+const PICTURE = "share-picture";
 const DAY = 86_400_000;
 /** The tab's active chat: which saved chat a reload in this tab reopens. */
 const ACTIVE_KEY = "whatsanalyze_library_active";
@@ -186,6 +199,7 @@ function present(opened: {
         }
       : null,
     sourceName: latest?.name ?? opened.chat.title,
+    messenger: opened.chat.messenger,
   };
 }
 
@@ -440,6 +454,7 @@ export function useLibrary() {
           messages: chat.messages,
           source: chat.source ?? null,
           title: chat.sourceName ?? chat.source?.name ?? null,
+          messenger: chat.messenger,
         },
         { now: Date.now() },
       );
@@ -549,6 +564,7 @@ export function useLibrary() {
     attachments: opened.attachments,
     sourceName: opened.sourceName ?? undefined,
     source: opened.source ?? undefined,
+    messenger: opened.messenger,
   });
 
   // -- what a chat remembers -------------------------------------------------
@@ -661,6 +677,54 @@ export function useLibrary() {
       );
     } catch (error) {
       console.warn("Could not keep the coach conversation:", error);
+    }
+  }
+
+  /** The share picture made of a reading, or null if none was kept. */
+  async function sharePicture(
+    messages: ChatMessage[],
+    summary: string,
+  ): Promise<KeptPicture | null> {
+    const id = await savedIdFor(messages);
+    if (!id) return null;
+    try {
+      const ref = hashText(summary);
+      const found = (await (await library()).listArtifacts(id, PICTURE)).find(
+        (artifact: any) => artifact.ref === ref,
+      );
+      return typeof found?.data?.image === "string" ? found.data : null;
+    } catch (error) {
+      console.warn("Could not read the share picture:", error);
+      return null;
+    }
+  }
+
+  /** The newest share picture of any reading of a saved chat, for its row. */
+  async function latestSharePicture(chatId: string): Promise<string | null> {
+    try {
+      const [newest] = await (await library()).listArtifacts(chatId, PICTURE);
+      return typeof newest?.data?.image === "string" ? newest.data.image : null;
+    } catch (error) {
+      console.warn("Could not read the share picture:", error);
+      return null;
+    }
+  }
+
+  async function keepSharePicture(
+    messages: ChatMessage[],
+    summary: string,
+    picture: KeptPicture,
+  ) {
+    const id = await savedIdFor(messages);
+    if (!id) return;
+    try {
+      await (
+        await library()
+      ).keepArtifact(id, PICTURE, hashText(summary), plain(picture), {
+        now: Date.now(),
+      });
+    } catch (error) {
+      console.warn("Could not keep the share picture:", error);
     }
   }
 
@@ -831,6 +895,9 @@ export function useLibrary() {
     addReading,
     coachTurns,
     keepCoachTurns,
+    sharePicture,
+    keepSharePicture,
+    latestSharePicture,
     dontKeep,
     forget,
     forgetEverything,

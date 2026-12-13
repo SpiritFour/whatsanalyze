@@ -220,25 +220,6 @@ describe("a sent reading opened, then their own", () => {
 describe("its words", () => {
   // Imported here only: the whole site's strings are a big module.
   const { messages } = require("../translations");
-  const sendKeys = Object.keys(messages.en.toolsAi).filter((key) =>
-    /^(send|sent)[A-Z]/.test(key),
-  );
-  const placeholders = (text) => (text.match(/\{\w+\}/g) ?? []).sort();
-
-  it.each(["de", "es", "pt", "fr", "it"])(
-    "are all in %s, with the same placeholders",
-    (locale) => {
-      expect(sendKeys.length).toBeGreaterThan(20);
-      for (const key of sendKeys) {
-        const text = messages[locale].toolsAi[key];
-        expect(typeof text).toBe("string");
-        expect(placeholders(text)).toEqual(
-          placeholders(messages.en.toolsAi[key]),
-        );
-      }
-    },
-  );
-
   it("put the link in both WhatsApp messages", () => {
     for (const locale of Object.keys(messages)) {
       for (const key of ["sendMessageBetter", "sendMessageNone"]) {

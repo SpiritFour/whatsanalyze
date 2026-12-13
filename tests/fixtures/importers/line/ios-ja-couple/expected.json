@@ -1,0 +1,50 @@
+{
+  "description": "LINE for iPhone, Japanese, 'Export chat history' (text only, CRLF). A 1:1 chat with a quoted message over two lines, every bracketed media word LINE writes in Japanese, an unsent message and a call note around midnight.",
+  "messenger": "line",
+  "chats": [
+    {
+      "summary": {
+        "title": "春香",
+        "isGroup": false,
+        "participants": ["春香", "蓮"],
+        "messages": 13,
+        "systemMessages": 0,
+        "byAuthor": {
+          "春香": 7,
+          "蓮": 6
+        },
+        "first": "2026-03-14 09:02:00",
+        "last": "2026-03-15 08:30:00",
+        "stuff": {
+          "photo": 1,
+          "voice": 1,
+          "video": 1,
+          "sticker": 1,
+          "gif": 0,
+          "document": 1,
+          "contact": 0,
+          "other": 0,
+          "links": 1,
+          "deleted": 1,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "春香",
+          "message": "10時半くらいかな\n駅で待ってるね"
+        },
+        {
+          "author": "春香",
+          "message": "This message was deleted"
+        },
+        {
+          "author": "蓮",
+          "message": "☎ 通話時間 3:12"
+        }
+      ]
+    }
+  ]
+}

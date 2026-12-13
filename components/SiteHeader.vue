@@ -68,6 +68,8 @@
           <LazyLibraryPanel v-if="libraryPanel.open" />
           <!-- "Which chat?" for an export holding several (Signal's). -->
           <ChatChooser />
+          <!-- "Which one is you?" after an upload or a saved chat. -->
+          <WhoAreYouDialog />
         </ClientOnly>
         <LanguageSwitcher />
         <button
@@ -115,6 +117,8 @@ import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
 import {
   getSupportedMessenger,
+  messengerGuideLocation,
+  SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
 
@@ -149,6 +153,24 @@ const currentProduct = computed(() => {
   return "analyzer";
 });
 
+const sharedChat = useSharedChat();
+const selectedMessenger = computed(() => {
+  if (landingMessenger.value)
+    return getSupportedMessenger(activeMessenger.value);
+  const guideMessenger = SUPPORTED_MESSENGERS.find(
+    (app) =>
+      localePath(app.guide).replace(/\/$/, "") ===
+      route.path.replace(/\/$/, ""),
+  );
+  return (
+    guideMessenger ??
+    getSupportedMessenger(
+      mounted.value
+        ? (route.query.messenger ?? sharedChat.value?.messenger)
+        : undefined,
+    )
+  );
+});
 const PRODUCT_ROOTS = {
   analyzer: () => localePath("/"),
   wrapped: () => localePath("/wrapped"),
@@ -176,16 +198,12 @@ const PRODUCT_ORDER = ["analyzer", "wrapped", "tools"];
 const otherProducts = computed(() => {
   const products = {
     analyzer: {
-      to: localePath("/"),
+      to: localePath(selectedMessenger.value.analyzer),
       label: "Analyzer",
       icon: "mdi-chart-box-outline",
     },
     wrapped: {
-      to: localePath(
-        wrappedLandingLocation(
-          landingMessenger.value ? activeMessenger.value : "whatsapp",
-        ),
-      ),
+      to: localePath(wrappedLandingLocation(selectedMessenger.value.id)),
       label: "Wrapped",
       icon: "mdi-star-four-points-outline",
     },
@@ -209,12 +227,7 @@ const otherProducts = computed(() => {
  */
 const supportLinks = computed(() => {
   const onWrapped = currentProduct.value === "wrapped";
-  const messenger = getSupportedMessenger(
-    mounted.value ? route.query.messenger : undefined,
-  ).id;
-  const { analyzer, guide } = getSupportedMessenger(
-    landingMessenger.value ? activeMessenger.value : "whatsapp",
-  );
+  const { id: messenger } = selectedMessenger.value;
 
   return [
     {
@@ -239,10 +252,7 @@ const supportLinks = computed(() => {
     {
       to: onWrapped
         ? localePath(wrappedLandingLocation(messenger, "#guide"))
-        : localePath({
-            path: guide,
-            hash: guide === analyzer ? "#detailed-guide" : undefined,
-          }),
+        : localePath(messengerGuideLocation(selectedMessenger.value)),
       label: t("nav.exportGuide"),
     },
   ];
@@ -406,6 +416,13 @@ watch(
   align-items: center;
   gap: 0.6rem;
   margin-left: auto;
+}
+
+// The prerendered page holds an empty placeholder where the browser-only
+// buttons go. Without this it takes a gap and the links jump once the page
+// loads.
+.site-header__actions > span:empty {
+  display: none;
 }
 
 .site-header__library {

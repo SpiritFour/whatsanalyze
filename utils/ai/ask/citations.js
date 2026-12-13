@@ -1,0 +1,134 @@
+/**
+ * "Ask your chat" cites the messages its answers rest on. Every transcript
+ * line the coach sends starts with the message's ID ("[m412] 2026-01-01
+ * 12:00 Person A: hi"), the model puts those IDs after each claim, and this
+ * file takes them back out of the answer: only IDs that were sent this turn
+ * count, at most MAX_CITATIONS in a row; anything else is the model's
+ * invention, however plausible it looks.
+ *
+ * The cloud function runs the same check (checkCitations in
+ * functions/src/ai/insights.ts) for its logs and its reply; this one is the
+ * page's own, for the on-device model too and whatever a function sends.
+ * Kept in plain JS for Jest; the ID format is insights.ts's messageId.
+ */
+
+/** Messages cited for any one point; the same as insights.ts. */
+export const MAX_CITATIONS = 3;
+
+/** A message's ID: "m" and its index in buildDigest's `messages`. */
+export const messageId = (index) => `m${index}`;
+
+const pad = (n) => String(n).padStart(2, "0");
+
+/** "2026-01-01 12:00", local time: how transcript lines date a message. */
+export const stamp = (t) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(
+    d.getHours(),
+  )}:${pad(d.getMinutes())}`;
+};
+
+/**
+ * One message as the coach's transcript line, starting with its ID:
+ * "[m412] 2026-01-01 12:00 Person A: hi".
+ *
+ * @param {{ t: number, a: string, x: string }} m
+ * @param {number} index its index in buildDigest's `messages`
+ */
+export const idLine = (m, index) =>
+  `[${messageId(index)}] ${stamp(m.t)} ${m.a}: ${m.x}`;
+
+/** The message an ID points at, or -1 for something that isn't one. */
+export const messageIndex = (id) =>
+  /^m\d{1,7}$/.test(id) ? Number(id.slice(1)) : -1;
+
+const LINE_ID = /^\[(m\d{1,7})\] /gm;
+
+/** The IDs the lines of these excerpts start with: what was sent. */
+export function sentIds(...texts) {
+  const ids = new Set();
+  for (const text of texts) {
+    for (const match of String(text ?? "").matchAll(LINE_ID)) ids.add(match[1]);
+  }
+  return ids;
+}
+
+/** One run of citations, "[m12]", "[m12, m40]", "[m12][m40]" or "(m12)". */
+const RUN =
+  /[ \t]*(?:[[(]\s*m\d{1,7}(?:\s*[,;]?\s*m\d{1,7})*\s*[\])][ \t]*)+/gi;
+
+/**
+ * An answer cut into text and the citations between it: the page draws
+ * each citation as chips that open the chat at that message.
+ *
+ * @param {string} reply
+ * @param {Set<string>} sent
+ * @returns {{ segments: ({ text: string } | { cite: string[] })[],
+ *   cited: string[], dropped: number }}
+ */
+export function citationSegments(reply, sent) {
+  const text = String(reply ?? "");
+  const segments = [];
+  const cited = [];
+  let dropped = 0;
+  let at = 0;
+  const pushText = (value) => {
+    if (!value) return;
+    const lastSegment = segments[segments.length - 1];
+    if (lastSegment && "text" in lastSegment) lastSegment.text += value;
+    else segments.push({ text: value });
+  };
+  for (const match of text.matchAll(RUN)) {
+    const run = match[0];
+    const ids = [
+      ...new Set((run.match(/m\d{1,7}/gi) ?? []).map((id) => id.toLowerCase())),
+    ];
+    const valid = ids.filter((id) => sent.has(id));
+    // Parentheses with nothing that was sent may be the chat's own words.
+    if (!valid.length && !run.includes("[")) continue;
+    const kept = valid.slice(0, MAX_CITATIONS);
+    dropped += ids.length - kept.length;
+    pushText(text.slice(at, match.index));
+    at = match.index + run.length;
+    if (kept.length) {
+      for (const id of kept) if (!cited.includes(id)) cited.push(id);
+      segments.push({ cite: kept });
+    }
+    // Keep a space between the words the run stood between.
+    const after = text[at];
+    if (
+      /\s$/.test(run) ||
+      (/^\s/.test(run) && /[\p{L}\p{N}]/u.test(after ?? ""))
+    ) {
+      pushText(" ");
+    }
+  }
+  pushText(text.slice(at));
+  const first = segments[0];
+  if (first && "text" in first) first.text = first.text.trimStart();
+  const last = segments[segments.length - 1];
+  if (last && "text" in last) last.text = last.text.trimEnd();
+  return {
+    segments: segments.filter((s) => !("text" in s) || s.text),
+    cited,
+    dropped,
+  };
+}
+
+/** The answer with every citation taken out, as plain text. */
+export const withoutCitations = (reply) =>
+  citationSegments(reply, new Set())
+    .segments.map((s) => ("text" in s ? s.text : ""))
+    .join("");
+
+/**
+ * The answer with only the citations that were sent, written "[m12][m40]",
+ * as it goes back to the model in the next turn's history.
+ */
+export const checkedReply = (reply, sent) =>
+  citationSegments(reply, sent)
+    .segments.map((s) =>
+      "text" in s ? s.text : ` ${s.cite.map((id) => `[${id}]`).join("")}`,
+    )
+    .join("")
+    .replace(/^ /, "");

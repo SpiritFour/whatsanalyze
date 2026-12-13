@@ -1,7 +1,7 @@
 // Run with `npm test` in functions/ (Node 22 strips the TypeScript types).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clientIp, toPreview } from "../src/ai/preview.ts";
+import { capToPreview, clientIp, toPreview } from "../src/ai/preview.ts";
 
 const item = (title) => ({ title, description: `${title} detail` });
 const full = {
@@ -53,4 +53,19 @@ test("clientIp takes the hop Google appended, not a spoofed one", () => {
   assert.equal(clientIp(["5.6.7.8"], undefined), "5.6.7.8");
   assert.equal(clientIp(undefined, "9.9.9.9"), "9.9.9.9");
   assert.equal(clientIp("", undefined), "unknown");
+});
+
+test("capToPreview keeps a free coach reply at the preview's size, excerpts first", () => {
+  const transcript = "x".repeat(150);
+  // Fits: unchanged.
+  assert.deepEqual(capToPreview("abc", "de", 100), {
+    transcript: "abc",
+    excerpts: "de",
+  });
+  // Too much: the excerpts up to half, then the newest of the sample.
+  const capped = capToPreview(`old${transcript}new`, "e".repeat(80), 100);
+  assert.equal(capped.excerpts.length, 50);
+  assert.equal(capped.transcript.length, 50);
+  assert.ok(capped.transcript.endsWith("new"));
+  assert.equal(capToPreview("abc", undefined, 100).excerpts, undefined);
 });

@@ -23,13 +23,10 @@
 
 <script setup lang="ts">
 import { analyticsTools } from "~/composables/useAnalytics";
-import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
+import { messengerQuery } from "~/utils/messengers/supported";
+import type { SharedChatState } from "~/composables/useChatTool";
 
-const props = defineProps<{
-  messages: unknown[];
-  attachments?: unknown[];
-  sample?: boolean;
-}>();
+const props = defineProps<{ chatData: SharedChatState }>();
 
 // In the order people pick them on the AI page (GA4 since 2026-11-07:
 // into 1,911 runs, effort 887, worried 601, better 296). "into" and
@@ -43,16 +40,16 @@ const sharedChat = useSharedChat();
 const toAi = (ask: string) =>
   localePath({
     path: "/tools/ai-chat-analyzer",
-    query: { ask, source: "results" },
+    query: {
+      ask,
+      source: "results",
+      ...messengerQuery(props.chatData.messenger),
+    },
   });
 
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {
-  sharedChat.value = {
-    messages: props.messages,
-    attachments: props.attachments ?? [],
-    ...(props.sample && { sample: true, sourceName: SAMPLE_CHAT_NAME }),
-  } as typeof sharedChat.value;
+  sharedChat.value = props.chatData;
   analyticsTools.ctaClick("results", "ai");
 }
 </script>

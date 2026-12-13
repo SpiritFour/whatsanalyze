@@ -275,6 +275,9 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import {
   getSubscriptionParams,
   fetchSubscriptionCheckoutUrl,
+  goToCheckout,
+  onBackFromCheckout,
+  warmCheckout,
 } from "~/utils/subscription";
 import {
   INTRO_PRICE,
@@ -437,6 +440,9 @@ export default {
     }
   },
   async mounted() {
+    this.stopBackListener = onBackFromCheckout(() => {
+      this.isCheckoutLoading = false;
+    });
     this.returningFromCheckout = Boolean(this.$route.query.session_id);
     this.origin = rememberOrigin(
       this.$route.query.from ||
@@ -452,6 +458,9 @@ export default {
       "";
 
     let fromParams = Boolean(queryEmail || queryId);
+    // Back from Stripe, or a subscriber's verify link: not someone being
+    // shown the price, so no view_item, which would count them twice.
+    const arrivedWithLink = fromParams;
     if (queryEmail) this.email = queryEmail;
     if (queryId) this.subscriptionId = queryId;
 
@@ -477,13 +486,17 @@ export default {
 
     if (this.$route.query.canceled) {
       analyticsEcommerce.checkoutCancelled("subscribe_page");
-    } else {
+    } else if (!arrivedWithLink) {
       analyticsEcommerce.viewItem(
         "subscribe_page",
         ITEM_PRO_SUBSCRIPTION,
         this.origin,
       );
     }
+    if (!this.subscriptionStore.isSubscriptionValid) warmCheckout();
+  },
+  beforeUnmount() {
+    this.stopBackListener?.();
   },
   methods: {
     formatDate(dateString) {
@@ -497,11 +510,6 @@ export default {
     async startSubscriptionCheckout() {
       if (this.isCheckoutLoading) return;
       this.isCheckoutLoading = true;
-      analyticsEcommerce.beginCheckout({
-        checkoutType: "subscription",
-        source: "subscribe_page",
-        sourcePage: this.origin,
-      });
       try {
         const returnPath = `${window.location.origin}${this.localePath(
           "/subscribe",
@@ -511,12 +519,17 @@ export default {
         const from = this.origin
           ? `&from=${encodeURIComponent(this.origin)}`
           : "";
-        const url = await fetchSubscriptionCheckoutUrl({
-          successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
-          cancelUrl: `${returnPath}?canceled=true${from}`,
+        await goToCheckout({
+          checkoutType: "subscription",
+          source: "subscribe_page",
+          sourcePage: this.origin,
+          fetchUrl: (sourcePage) =>
+            fetchSubscriptionCheckoutUrl({
+              successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
+              cancelUrl: `${returnPath}?canceled=true${from}`,
+              sourcePage,
+            }),
         });
-        if (!url) throw new Error("No checkout URL returned");
-        window.location.assign(url);
       } catch (err) {
         console.error("Error starting checkout:", err);
         alert(this.$t("subscribePage.errorCheckout"));
@@ -596,6 +609,14 @@ export default {
             );
         if (result.isValid) {
           this.successMessage = this.$t("subscribePage.verifySuccess");
+          // The funnel's last step in the browser, as on the Wrapped success
+          // page and the PDF's way back. The sale itself is the webhook's.
+          if (afterCheckout) {
+            analyticsEcommerce.checkoutCompleted(
+              "subscription",
+              "subscribe_page",
+            );
+          }
           // Just paid: take them back to what they wanted to unlock, after a
           // moment on the confirmation so they see it worked.
           if (afterCheckout && this.origin) {

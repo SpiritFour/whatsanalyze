@@ -22,6 +22,7 @@ export interface FurnitureDoc {
   setLineWidth(_width: number): unknown;
   line(..._args: any[]): unknown;
   getTextWidth(_text: string): number;
+  getFontSize(): number;
   splitTextToSize(_text: string, _width: number): string[];
 }
 
@@ -88,6 +89,10 @@ export class FurnitureRecorder implements FurnitureDoc {
 
   getTextWidth(text: string): number {
     return this.measure.getTextWidth(text);
+  }
+
+  getFontSize(): number {
+    return this.measure.getFontSize();
   }
 
   splitTextToSize(text: string, width: number): string[] {

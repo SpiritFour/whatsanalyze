@@ -1,0 +1,44 @@
+{
+  "description": "Android in English (dd/mm/yyyy, 24-hour), two people writing Thai: no spaces between words, tone marks stacked on vowel marks (น้ำ, ที่), which the PDF draws shaped (utils/pdf/shaper.ts).",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["ต้นข้าว", "น้ำฝน"],
+        "messages": 8,
+        "systemMessages": 1,
+        "byAuthor": {
+          "น้ำฝน": 4,
+          "ต้นข้าว": 4
+        },
+        "first": "2026-03-09 08:30:00",
+        "last": "2026-03-10 13:21:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 0,
+          "deleted": 0,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "น้ำฝน",
+          "message": "สวัสดีค่ะ พรุ่งนี้ว่างไหม"
+        },
+        {
+          "author": "ต้นข้าว",
+          "message": "ถึงแล้วครับ นั่งอยู่ริมหน้าต่าง"
+        }
+      ]
+    }
+  ]
+}

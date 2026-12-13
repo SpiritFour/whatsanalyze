@@ -63,6 +63,10 @@ The Mac app works like the iPhone: click the contact's or group's name, then **E
 - It is a copy, not a backup. WhatsApp can't import it again, so use WhatsApp's chat backup to move your chats to a new phone.
 - View-once messages are never exported.
 
+## [Analyze the chat with AI]{#ai}
+
+Want to know what the chat says about the two of you, not just what's in it? The [AI WhatsApp chat analyzer](/tools/ai-chat-analyzer/) reads the export and answers questions like who puts in more effort or whether they're into you. Your browser anonymizes the chat before any AI sees it: names become "Person A" and "Person B", and phone numbers, emails and links are removed. The preview is free.
+
 ## [Export a WhatsApp chat to PDF]{#pdf}
 
 WhatsApp has no PDF export of its own. [Open your export here](#dropzone-slot) and WhatsAnalyze turns it into one:

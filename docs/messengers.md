@@ -2,7 +2,8 @@
 
 Which other apps give people a file the site could open, what that file looks
 like, and what supporting each one would take. Researched December 2026.
-Signal, Telegram, Facebook Messenger and Instagram are supported. Signal's
+Signal, Telegram, Facebook Messenger, Instagram, LINE and KakaoTalk are
+supported. Signal's
 format was checked against its source code, Telegram's against its published
 schema, and Meta's against its documented export flow and sample file layouts.
 
@@ -106,33 +107,50 @@ reactions }]`. `text` is a string or an array of strings and entity
 - **Limits:** standalone JSON contains messages and attachment references.
   Instagram can only export messages and files still available in the account.
 
-## LINE
+## LINE (supported)
 
 - **Audience:** widely used in Japan, Taiwan and Thailand for chats with
   friends and family, work groups and following businesses.
-- **Localization priorities:** Japanese, Traditional Chinese for Taiwan and
-  Thai.
 - **Where:** in a chat, ≡ → Settings → Export chat history. One chat, text
   only, `.txt`.
-- **What:** a header (`[LINE] Chat history with Emma`, `Saved on:
-2026/12/03 10:00`), then days as `2026/03/14(Sat)` lines followed by
-  `HH:MM<TAB>Name<TAB>Text`. Media lines read `[Photo]`, `[Sticker]`,
-  `[Video]`. The header, date format and those words follow the phone's
-  language.
-- **Effort:** small to medium. Collect export fixtures in each priority
-  language before writing the parser.
+- **What:** a header (`[LINE] Chat history with Emma`, `[LINE] Emmaとの
+トーク履歴`), a "Saved on" line, then days as `2026/03/14(Sat)` (or `Sat,
+03/14/2026`) followed by `HH:MM<TAB>Name<TAB>Text`, CRLF line endings. A
+  message over several lines is quoted (`"first … last"`, inner quotes
+  doubled); notices leave the name empty. Media lines read `[Photo]`,
+  `[Sticker]`, `[写真]`, `[スタンプ]`, …; unsent messages read "Emma unsent a
+  message." The header, date format and those words follow the phone's
+  language. Layout confirmed against the sample export in jyu0414/linelog2py.
+- **Parser:** `utils/messengers/line.js`. Recognised by the `[LINE]` header.
+  Reads 24-hour and 12-hour times (`9:05 PM`, `午後9:05`), year-first and
+  year-last day lines (month first unless a day over 12 or a Thai header
+  says otherwise), Thai Buddhist-era years. Media words in English, Japanese,
+  Traditional Chinese, Thai and Korean become WhatsApp's `<… omitted>`;
+  unsent messages become "This message was deleted".
+- **Limits:** no media files, edits, reactions or replies in the export.
+  Exports in other phone languages read, but their media words count as text.
 
-## KakaoTalk
+## KakaoTalk (supported)
 
 - **Audience:** used mainly in South Korea and by Korean communities abroad
   for everyday chats with friends, family and coworkers.
-- **Localization priority:** Korean.
-- **Where:** chat room settings → Export messages. Text only (`.txt`, by
-  email or saved), or with media as a zip.
-- **What:** like LINE, a header and timestamped lines, but the layout differs
-  between Android, iOS, Windows and macOS and between Korean and English.
-  The `kakaotalk-msg-preprocessor` project documents four variants.
-- **Effort:** medium, mostly in collecting the export variants.
+- **Where:** chat room → ≡ → ⚙ → Export Messages. Text only (`.txt`), or
+  with media as a zip. KakaoTalk for Windows saves `.txt`, for Mac `.csv`.
+- **What:** a header (`Emma 님과 카카오톡 대화`, `KakaoTalk Chats with Emma`)
+  and a `저장한 날짜 :` / `Date Saved :` line, then by app:
+  Android `2026년 3월 14일 오후 7:12, Name : text`, iOS `2026. 3. 14. 오후
+7:12, Name : text`, English `March 14, 2026 at 7:12 PM, Name : text`, older
+  phones `오후 7:12, 2026년 3월 14일, Name : text`, Windows `[Name] [오후
+7:12] text` under `---- 2026년 3월 14일 토요일 ----`, Mac
+  `Date,User,Message` CSV. Notices are timestamped lines without ` : `.
+  Layouts cross-checked with the KakaoTalk adapter in NotYuSheng/Doppelganger
+  and sample exports on GitHub.
+- **Parser:** `utils/messengers/kakaotalk.js`. Media words (`사진`, `사진
+3장`, `Photo`, `이모티콘`, …) become `<… omitted>`, deleted messages "This
+  message was deleted", a bare file name (`*.jpg`) `<attached: …>` so a
+  zip's media can be found. A zipped export keeps all of its media.
+- **Limits:** minute precision only. Which media file belongs to which
+  message is only known when the export names the file.
 
 ## Threema
 
@@ -168,4 +186,5 @@ reactions }]`. `text` is a string or an array of strings and entity
 1. **Signal**: done.
 2. **Telegram**: done.
 3. **Facebook Messenger** and **Instagram**: done.
-4. **LINE** and **KakaoTalk** as the site adds their priority languages.
+4. **LINE** and **KakaoTalk**: done. The site speaks Japanese, Korean and
+   Traditional Chinese (with Hindi and Hebrew); Thai is still to come.

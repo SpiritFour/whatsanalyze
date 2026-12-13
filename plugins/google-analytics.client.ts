@@ -3,6 +3,7 @@ import {
   contentGroupFor,
   GA_MEASUREMENT_ID,
   setContentGroup,
+  setFirstLanding,
 } from "~/composables/useAnalytics";
 
 /**
@@ -20,6 +21,7 @@ export default defineNuxtPlugin(() => {
     window.dataLayer?.push(arguments);
   };
   window.gtag("js", new Date());
+  setFirstLanding(window.location.pathname);
   const initialPath = contentGroupFor(window.location.pathname);
   window.gtag("config", GA_MEASUREMENT_ID, {
     content_group: initialPath,

@@ -8,6 +8,7 @@
       <ToolDropzone
         tool-type="pdf"
         @analyzed="onChatAnalyzed"
+        @me="onMe"
         @reset="chat = null"
       />
     </div>
@@ -15,6 +16,14 @@
     <div v-if="chat" id="chat-pdf-tool" class="chat-pdf">
       <p v-if="mediaNotLoaded" class="chat-pdf__note">
         {{ t("pdfTool.mediaNotLoaded") }}
+      </p>
+      <!-- Said before anyone designs a PDF they can't get: the preview uses
+           the device's fonts, the PDF its own, which lack this chat's
+           letters (utils/pdf/scriptGap.js). The download section below says
+           it again, in place of the buttons. -->
+      <p v-if="scriptGap" class="chat-pdf__note" data-pdf-script-note>
+        <strong class="chat-pdf__note-title">{{ t("pdfScript.title") }}</strong>
+        {{ t("pdfScript.toolNote") }}
       </p>
 
       <div class="chat-pdf__layout">
@@ -403,11 +412,7 @@
 
       <!-- Said where the decision is made: the free PDF leaves the Pro
            parts of the design out. -->
-      <p
-        v-if="!hasFullAccess && premiumDesign && !isEmpty"
-        class="chat-pdf__pro-note"
-        data-pro-download-note
-      >
+      <p v-if="proNoteShown" class="chat-pdf__pro-note" data-pro-download-note>
         <span class="pro-chip">{{ t("pdfTool.design.pro") }}</span>
         {{ t("pdfTool.design.proDownloadNote") }}
       </p>
@@ -457,9 +462,11 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import {
   chatCoverContent,
+  chatMediaLabels,
   chatPdfLabels,
   chatTitleFor,
 } from "~/utils/pdf/chatLabels";
+import { chatMessengerName } from "~/utils/messengers/supported";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { scrollToSettled } from "~/utils/scroll";
 import {
@@ -501,6 +508,7 @@ import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import logo from "~/assets/whatsanalyze-logo-green-PWA.png";
 import { pdfFontFaceCss } from "~/utils/pdf/fonts";
 import { charactersOf, fontsFor } from "~/utils/pdf/chatFonts";
+import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
 import { anyEmoji } from "~/utils/pdf/builder";
 import { defaultPaper } from "~/utils/pdf/paperDefault";
 import { analyticsTools } from "~/composables/useAnalytics";
@@ -553,6 +561,10 @@ const voiceTranscripts = computed(() =>
     ? transcriptsFor(fingerprint.value)
     : {},
 );
+
+// Letters the PDF's fonts can't draw, in enough of the chat that it is not
+// offered (utils/pdf/scriptGap.js): the preview still works.
+const scriptGap = computed(() => pdfScriptGap(chat.value));
 
 // A chat restored from the browser session keeps its attachments' names but
 // not the files, so its photos cannot be shown until the export is dropped
@@ -672,6 +684,7 @@ const chatFacts = computed(() => ({
   participants: participants.value,
   title: chatTitle.value,
   messages: filteredMessages.value,
+  app: chatMessengerName(chat.value),
 }));
 
 function coverContent(printed, total, design = options) {
@@ -831,7 +844,11 @@ watch(
       filteredMessages.value.slice(previewStart.value, previewEnd.value),
       toRaw(attachments.value),
       participants.value,
-      { showMedia: options.showMedia, transcripts: voiceTranscripts.value },
+      {
+        showMedia: options.showMedia,
+        transcripts: voiceTranscripts.value,
+        mediaLabels: chatMediaLabels(labelContext.value, chatFacts.value.app),
+      },
     );
     if (!stale) previewMessages.value = markRaw(messages);
   },
@@ -949,9 +966,17 @@ watch(designSignature, (signature) => {
   }, 800);
 });
 
+// Not for a chat the PDF can't print: there is no PDF to sell it in.
+const proNoteShown = computed(
+  () =>
+    !hasFullAccess.value &&
+    premiumDesign.value &&
+    !isEmpty.value &&
+    !scriptGap.value,
+);
 let proNoteTracked = false;
 watch(
-  () => !hasFullAccess.value && premiumDesign.value && !isEmpty.value,
+  () => proNoteShown.value,
   (shown) => {
     if (!shown || proNoteTracked) return;
     proNoteTracked = true;
@@ -1147,6 +1172,7 @@ provide("chatPdfDesign", {
   options,
   usableFonts,
   hasFullAccess,
+  scriptGap,
   chatTitle,
   pageColor,
   chatImages,
@@ -1357,13 +1383,23 @@ watch(
   },
 );
 
+/** The reader, answered after the chat went on screen: the PDF's side. */
+function onMe(name) {
+  if (participants.value.includes(name)) options.me = name;
+}
+
 function onChatAnalyzed(payload) {
   trackedDesign = null;
   chat.value = markRaw(new Chat(payload.messages));
+  // Which app it came from, for the PDF (utils/messengers chatMessenger).
+  chat.value.messenger = payload.messenger;
   attachments.value = payload.attachments || [];
   source.value = payload.source || null;
-  // the most active participant, like the analysis; changeable above
-  if (!participants.value.includes(options.me)) {
+  // The visitor, as they answered "Which one is you?"; otherwise the most
+  // active participant, like the analysis. Changeable above.
+  if (payload.me && participants.value.includes(payload.me)) {
+    options.me = payload.me;
+  } else if (!participants.value.includes(options.me)) {
     options.me = chat.value.messagesPerPerson[0]?.name || participants.value[0];
   }
   options.showNames = participants.value.length > 2;
@@ -1457,6 +1493,11 @@ onBeforeUnmount(() => {
   color: $wa-ink-muted;
   font-size: 0.875rem;
   line-height: 1.5;
+}
+
+.chat-pdf__note-title {
+  display: block;
+  color: $wa-ink;
 }
 
 .chat-pdf__layout {

@@ -212,15 +212,23 @@ test.describe("buying the full PDF once", () => {
     // money but not the visitor. These ids are the whole link between the two.
     const checkout = await stubStripeCheckout(page);
     await setGaCookies(page);
+    await page.addInitScript(() =>
+      window.localStorage.setItem("wa-first-landing", "/wrapped/"),
+    );
 
     await page.goto("/");
     await analyzeChat(page);
     await startOneTimeCheckout(page);
 
+    // The page checkout started on and the first landing page go along, so
+    // the purchase can be attributed to them too.
     expect(checkout[0].postDataJSON().data.analytics).toEqual({
       clientId: "1234567890.1700000000",
       sessionId: "1700000123",
       contentGroup: "/",
+      firstLanding: "/wrapped/",
+      device: "desktop",
+      sourcePage: "/",
     });
   });
 
@@ -233,9 +241,12 @@ test.describe("buying the full PDF once", () => {
     await analyzeChat(page);
     await startOneTimeCheckout(page);
 
-    // Only the product the sale came from, which needs no cookie.
+    // Only the product the sale came from, the page and the kind of device,
+    // which need no cookie.
     expect(checkout[0].postDataJSON().data.analytics).toEqual({
       contentGroup: "/",
+      device: "desktop",
+      sourcePage: "/",
     });
   });
 
@@ -257,6 +268,7 @@ test.describe("buying the full PDF once", () => {
     // A single payment buys the PDF of one chat. The next upload is a new chat,
     // and has to be paid for.
     await analyzeChat(page, otherChatFile());
+    await expect(page.locator("#chat")).toContainText("message 0 🎉");
     await expectPaywall(page);
     await expect(
       page.getByText("Your full chat PDF is paid for"),
@@ -641,9 +653,35 @@ test.describe("the subscribe page sells the AI", () => {
 
     const viewed = (await gaEvents(page)).find((e) => e.name === "view_item");
     expect(viewed.params).toMatchObject({
-      source: "subscribe_page",
+      origin: "subscribe_page",
       source_page: "/tools/ai-chat-analyzer/",
     });
+  });
+
+  test("counts the way back from Stripe as a finished checkout, not a view", async ({
+    page,
+  }) => {
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      subscription: "sub_back",
+      customer_details: { email: "buyer@example.com" },
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+
+    await page.goto("/subscribe?session_id=cs_test_sub");
+    await expect
+      .poll(async () => (await gaEvents(page)).map((e) => e.name))
+      .toContain("checkout_completed");
+
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "checkout_completed").params,
+    ).toMatchObject({
+      checkout_type: "subscription",
+      origin: "subscribe_page",
+    });
+    expect(events.map((e) => e.name)).not.toContain("view_item");
   });
 
   test("says nothing about a reading to anyone else", async ({ page }) => {

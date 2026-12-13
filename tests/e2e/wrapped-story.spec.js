@@ -38,8 +38,45 @@ const openOwnStory = async (page) => {
   await expect(page.locator(".cover-names")).toHaveText("John & Jane");
 };
 
+test.describe("the Wrapped upload's analytics", () => {
+  const upload = async (page, name, mimeType, text) => {
+    await page.goto("/wrapped/");
+    await page
+      .locator("#dropzone-file")
+      .setInputFiles({ name, mimeType, buffer: Buffer.from(text) });
+    await expect
+      .poll(async () => (await gaEvents(page)).map((e) => e.name))
+      .toContain("file_parsed_error");
+    return gaEvents(page);
+  };
+
+  test("says why an upload failed, without the file's name", async ({
+    page,
+  }) => {
+    const events = await upload(
+      page,
+      "WhatsApp Chat with Jane.zip",
+      "application/zip",
+      "not a zip",
+    );
+    expect(
+      events.find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({ error_code: "unreadable_zip" });
+    expect(JSON.stringify(events)).not.toContain("Jane");
+  });
+
+  test("does not count a file without messages as read", async ({ page }) => {
+    const events = await upload(page, "notes.txt", "text/plain", "Buy milk");
+    expect(events.map((e) => e.name)).not.toContain("file_parsed_success");
+    expect(
+      events.find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({ error_code: "no_messages" });
+  });
+});
+
 test.describe("the Wrapped story", () => {
   test("waits for a guess, then shows the answer", async ({ page }) => {
+    await page.clock.install();
     await openOwnStory(page);
 
     const options = page.getByTestId("guess-talker");
@@ -47,7 +84,7 @@ test.describe("the Wrapped story", () => {
     await expect(options).toHaveText(["Jane", "John"]);
 
     // Longer than a slide lasts: the story holds until there is a guess.
-    await page.waitForTimeout(7500);
+    await page.clock.runFor(7500);
     await expect(options.first()).toBeVisible();
 
     await options.filter({ hasText: "Jane" }).click();
@@ -104,7 +141,9 @@ test.describe("the Wrapped story", () => {
     const message = new URL(href).searchParams.get("text");
     expect(message).toContain("Can you guess who texts more?");
     const storyUrl = message.match(/https?:\/\/\S+/)[0];
-    expect(storyUrl).toContain("utm_medium=whatsapp#s=");
+    // Tagged with the sharer's group in the picture test, and as a link
+    // without an image
+    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp_ai_link#s=");
     // The key travels in the fragment, short enough not to swamp the chat.
     expect(new URL(storyUrl).hash.length).toBeLessThan(110);
 
@@ -266,7 +305,7 @@ test.describe("the Wrapped story", () => {
     page,
   }) => {
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
 
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
@@ -319,7 +358,7 @@ test.describe("the Wrapped story", () => {
     page,
   }) => {
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
 
     await stepTo(page, page.getByText("The message that broke the chat"));
@@ -339,7 +378,7 @@ test.describe("the Wrapped story", () => {
 
   test("lands on the right slide after a burst of taps", async ({ page }) => {
     await page.goto("/wrapped/");
-    await page.getByTestId("wrapped-sample").click();
+    await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
 

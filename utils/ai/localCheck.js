@@ -1,11 +1,12 @@
 /**
  * Can this device run the on-device model? Asked when a chat is loaded, so a
  * device that can't is pointed at the cloud before anyone clicks, instead of
- * after. Mirrors the checks WebLLM 0.2.85 makes when it loads a model (tvmjs
- * `detectGPUDevice`), which used to be the first place these failures
- * showed: GPUs whose limits are too small, and drivers that won't start a
- * device at all (Windows' "D3D12 create command queue failed"). Storage is
- * checked too, since a download that hits the quota fails at the end.
+ * after. Mirrors the checks WebLLM makes when it loads a model (tvmjs
+ * `detectGPUDevice`, the same from 0.2.85 to 0.2.89), which used to be the
+ * first place these failures showed: GPUs whose limits are too small, and
+ * drivers that won't start a device at all (Windows' "D3D12 create command
+ * queue failed"). Storage is checked too, since a download that hits the
+ * quota fails at the end.
  */
 
 const MB = 1 << 20;
@@ -63,7 +64,8 @@ export function webllmLimits(limits) {
  *   `navigator.storage`, passed in so a test can stand in for them
  * @param {(f16: boolean) => { downloadMb: number }} pickModel the model this
  *   device would run; its download is what has to fit
- * @param {(model: any) => boolean} [isDownloaded] nothing to fit if so
+ * @param {(model: any) => boolean | Promise<boolean>} [isDownloaded]
+ *   nothing to fit if so
  * @returns {Promise<{ ok: true, model: any } | { ok: false, reason: LocalUnavailable, model: any, detail?: string }>}
  */
 export async function checkLocalDevice(
@@ -110,7 +112,7 @@ export async function checkLocalDevice(
     };
   }
 
-  if (!isDownloaded(model)) {
+  if (!(await isDownloaded(model))) {
     try {
       const { quota, usage } = (await storage?.estimate?.()) ?? {};
       // A tenth more than the files, for what the cache itself keeps.

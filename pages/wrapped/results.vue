@@ -42,7 +42,7 @@
         {{ t("results.status.emptyText") }}
       </p>
       <NuxtLink
-        :to="localePath('/wrapped')"
+        :to="localePath(wrappedLandingLocation(route.query.messenger))"
         class="mt-8 inline-block rounded-full bg-emerald-400 px-6 py-3 font-semibold text-black no-underline shadow-lg shadow-emerald-500/40 transition-colors hover:bg-emerald-300"
       >
         {{ t("results.status.emptyCta") }}
@@ -54,6 +54,7 @@
 <script lang="ts" setup>
 import { computed, onMounted, provide, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
+import { wrappedLandingLocation } from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
@@ -61,6 +62,18 @@ import { useI18n } from "vue-i18n";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
+import {
+  readPictureConsent,
+  rememberPictureConsent,
+  startWrappedPicture,
+  type StoryOnDevice,
+} from "~/utils/wrapped/picture";
+import {
+  PICTURE_TEST,
+  arrivalRef,
+  assignPictureArm,
+  getsPicture,
+} from "~/utils/wrapped/pictureTest";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -87,9 +100,10 @@ const route = useRoute();
 const router = useRouter();
 
 const statsStore = useStatsStore();
-const { result, isSample } = storeToRefs(statsStore);
+const { result, isSample, me } = storeToRefs(statsStore);
 const userDataStore = useUserDataStore();
-const { activeId } = useLibrary();
+const library = useLibrary();
+const { activeId } = library;
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -149,6 +163,16 @@ provide(STORY_CONTEXT, {
   isShared: isSharedStory,
   isSample: computed(() => isSample.value),
   guesses: reactive({}),
+  // Declared below, with the picture it asks about; read once a slide mounts.
+  get picture() {
+    return picture;
+  },
+  get pictureArm() {
+    return ownArm;
+  },
+  get me() {
+    return reader;
+  },
 });
 
 /**
@@ -256,8 +280,10 @@ const loadSharedStory = async () => {
     const shareInfo = parseShareInfo(queryString);
     const loadedData = await userDataStore.loadData(shareInfo);
     result.value = loadedData;
-    // Whatever was open in this tab before, this is somebody's real chat.
+    // Whatever was open in this tab before, this is somebody's real chat,
+    // and the reader isn't known to be anyone in it.
     isSample.value = false;
+    me.value = null;
   } catch (error) {
     console.error("Failed to load shared story", error);
     shareErrorKey.value = "results.status.decryptError";
@@ -274,8 +300,84 @@ watch(
   { immediate: true },
 );
 
+// The illustrated picture of the reader's own story (utils/wrapped/picture.ts).
+// Asked once, on the first slide; on yes it is drawn while they watch, so it
+// is usually ready by the finale. Never for someone else's story or the
+// sample.
+const { $functions } = useNuxtApp();
+const { locale } = useI18n();
+const pictureConsent = ref<boolean | null>(null);
+const ownStory = computed(
+  () => !!result.value && !isSharedStory.value && !isSample.value,
+);
+// The picture test (utils/wrapped/pictureTest.js): half of the readers of
+// their own story get the question and the picture, half the plain card.
+const pictureArm = ref<string | null>(null);
+const ownArm = computed(() => (ownStory.value ? pictureArm.value : null));
+// After a reload the upload's messages are gone from memory; the chat is
+// saved on this device as the tab's active one, unless the reader said
+// "Don't keep". The picture reads it only if it is this story's chat, and
+// is kept with it once drawn, so a reload shows it again instead of
+// drawing another.
+const onDevice: StoryOnDevice = {
+  chat: async () => (await library.restoreActive())?.messages ?? null,
+  picture: (messages, key) => library.sharePicture(messages, key),
+  keep: (messages, key, picture) =>
+    void library.keepSharePicture(messages, key, picture),
+};
+const drawPicture = () => {
+  const highlights = result.value?.getHighlights;
+  const arm = ownArm.value;
+  if (import.meta.client && arm && getsPicture(arm) && highlights) {
+    void startWrappedPicture($functions, highlights, locale.value, onDevice);
+  }
+};
+watch(
+  result,
+  () => {
+    if (!import.meta.client || !ownStory.value) return;
+    pictureConsent.value = readPictureConsent();
+    // Drawn on the first own story; who answered the question before the
+    // test keeps the picture.
+    const { arm, assigned } = assignPictureArm({
+      answeredBefore: pictureConsent.value !== null,
+    });
+    pictureArm.value = arm;
+    analyticsWrapped.pictureTest(PICTURE_TEST, arm, assigned);
+    if (pictureConsent.value) drawPicture();
+  },
+  { immediate: true },
+);
+const picture = {
+  ask: computed(
+    () =>
+      !!ownArm.value &&
+      getsPicture(ownArm.value) &&
+      pictureConsent.value === null,
+  ),
+  answer: (granted: boolean) => {
+    pictureConsent.value = granted;
+    rememberPictureConsent(granted);
+    if (granted) drawPicture();
+  },
+};
+
+// Who the reader is, as they answered "Which one is you?" in the upload box,
+// so the slides can mark them as "you". Never on a shared story or the
+// sample: the reader isn't anyone in those.
+const reader = {
+  name: computed(() => (ownStory.value ? me.value : null)),
+};
+
 onMounted(() => {
+  // `arrivalRef`: the tag of the shared link this visit came in on, kept
+  // as the app started (plugins/wrapped-share-ref.client.js). Sent only
+  // with a shared story: a new Wrapped is counted at its upload.
   // A legacy link may still be on its way from the query to the hash.
-  analyticsWrapped.resultsViewed(!!(buildSearchFromHash() || route.query.key));
+  analyticsWrapped.resultsViewed(
+    !!(buildSearchFromHash() || route.query.key),
+    ownArm.value,
+    arrivalRef(),
+  );
 });
 </script>

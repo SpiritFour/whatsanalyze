@@ -3,7 +3,10 @@
        them in the preview; the PDF carries them with full access. State
        lives in ChatPdfTool and arrives through provide/inject. -->
   <div class="design">
-    <p v-if="!design.hasFullAccess.value && premium" class="design__note">
+    <p
+      v-if="!design.hasFullAccess.value && premium && !design.scriptGap?.value"
+      class="design__note"
+    >
       <span class="pro-chip">{{ t("pdfTool.design.pro") }}</span>
       {{ t("pdfTool.design.proNote") }}
     </p>

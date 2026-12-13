@@ -25,6 +25,12 @@ import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
 import { isSignalExport } from "~/utils/messengers/signal";
 import { pickChatFile } from "~/utils/messengers";
+import { isLineExport, parseLineExport } from "~/utils/messengers/line";
+import {
+  isKakaoTalkExport,
+  parseKakaoTalkExport,
+} from "~/utils/messengers/kakaotalk";
+import { SYSTEM_AUTHOR } from "~/utils/systemMessages";
 
 export interface ParserResult {
   getMostUsedEmojis: EmojiAnalysis;
@@ -61,6 +67,24 @@ class Parser {
     const textData = await this.readFile(file);
     // Wrapped selects Signal chats on the page and sends messages instead.
     if (isSignalExport(textData)) throw new Error("signal_chat_not_selected");
+    // LINE and KakaoTalk export one chat as text, read by their own parsers.
+    const textExport = isLineExport(textData)
+      ? parseLineExport
+      : isKakaoTalkExport(textData)
+        ? parseKakaoTalkExport
+        : null;
+    if (textExport) {
+      const [chat] = textExport(textData);
+      if (!chat) throw new Error("no_messages");
+      // Wrapped reads notices authorless, as whatsapp-chat-parser gives them.
+      return this.analyze(
+        chat.messages.map((message: Message) =>
+          message.author === SYSTEM_AUTHOR
+            ? { ...message, author: null }
+            : message,
+        ),
+      );
+    }
     const messages = await whatsapp.parseString(textData, {
       parseAttachments: true,
     });
@@ -108,7 +132,7 @@ class Parser {
       if (chat) return await zip.file(chat)!.async("text");
     }
     // Some phones hand over a .txt with no type at all.
-    if (file.type === "text/plain" || /\.(?:txt|jsonl)$/i.test(file.name)) {
+    if (file.type === "text/plain" || /\.(?:txt|jsonl|csv)$/i.test(file.name)) {
       return await file.text();
     }
     throw new Error("Unsupported file type");

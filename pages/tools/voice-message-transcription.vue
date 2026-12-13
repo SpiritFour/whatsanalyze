@@ -10,10 +10,10 @@
 
     <LandingSection theme="light" :title="t('voicePage.stepsTitle')">
       <LandingSteps :steps="steps" />
-      <NuxtLink :to="localePath('/facebook-messenger-chat-analyzer')">
+      <NuxtLink :to="localePath('/how-to-export-your-facebook-messenger-chat')">
         {{ t("homeLanding.howToExport", { messenger: "Messenger" }) }} →
       </NuxtLink>
-      <NuxtLink :to="localePath('/instagram-chat-analyzer')">
+      <NuxtLink :to="localePath('/how-to-export-your-instagram-chat')">
         {{ t("homeLanding.howToExport", { messenger: "Instagram" }) }} →
       </NuxtLink>
     </LandingSection>

@@ -55,4 +55,63 @@ describe("markSystemMessages", () => {
 
     expect(messages.map((m) => m.author)).toEqual(["System", "John Doe"]);
   });
+
+  it("relabels a group's own events, which iOS writes under the group's name", () => {
+    const messages = [
+      {
+        author: "Hiking crew",
+        message:
+          "\u200eMessages and calls are end-to-end encrypted. Only people in this chat can read them.",
+      },
+      {
+        author: "Hiking crew",
+        message: '\u200eMia Roth created group "Hiking crew"',
+      },
+      { author: "Hiking crew", message: "\u200eMia Roth added Noah Weber" },
+      { author: "Mia Roth", message: "Who is in for Saturday?" },
+      { author: "Noah Weber", message: "\u200eimage omitted" },
+      { author: "Hiking crew", message: "\u200eNoah Weber left" },
+    ];
+
+    markSystemMessages(messages);
+
+    expect(messages.map((m) => m.author)).toEqual([
+      "System",
+      "System",
+      "System",
+      "Mia Roth",
+      "Noah Weber",
+      "System",
+    ]);
+  });
+
+  it("keeps the chat partner who got the notice in a chat between two", () => {
+    const messages = [
+      {
+        author: "Mia Roth",
+        message: "\u200eMessages and calls are end-to-end encrypted.",
+      },
+      { author: "Mia Roth", message: "\u200eimage omitted" },
+      { author: "Mia Roth", message: "Look at this!" },
+    ];
+
+    markSystemMessages(messages);
+
+    expect(messages.map((m) => m.author)).toEqual([
+      "System",
+      "Mia Roth",
+      "Mia Roth",
+    ]);
+  });
+
+  it("doesn't count WhatsApp's Meta AI as a participant", () => {
+    const messages = [
+      { author: "Noah Weber", message: "@Meta AI sum this chat up" },
+      { author: "Meta AI", message: "Here is a summary of the chat…" },
+    ];
+
+    markSystemMessages(messages);
+
+    expect(messages.map((m) => m.author)).toEqual(["Noah Weber", "System"]);
+  });
 });

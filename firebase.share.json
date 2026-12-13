@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "target": "share",
+    "public": "hosting/share",
+    "redirects": [
+      { "source": "/", "destination": "https://whatsanalyze.com/", "type": 302 }
+    ],
+    "rewrites": [
+      {
+        "source": "/p/**",
+        "function": { "functionId": "sharePicture", "region": "us-central1" }
+      }
+    ]
+  }
+}

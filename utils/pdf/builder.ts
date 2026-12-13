@@ -18,6 +18,7 @@ import {
   registerPdfFonts,
 } from "~/utils/pdf/fonts";
 import type { PdfFont } from "~/utils/pdf/fonts";
+import { FontPicker, withScriptRuns } from "~/utils/pdf/scriptFonts";
 import PdfWriterWorker from "~/utils/pdf/writer.worker.ts?worker";
 
 /**
@@ -179,15 +180,19 @@ export class PdfBuilder {
   private sentEmoji = new Set<string>();
   /** The batch the writer is still drawing, if any. */
   private writing: Promise<void> | null = null;
+  /** Which font draws each character, where a line needs several. */
+  private picker: FontPicker;
 
   private constructor(
     surface: LayoutSurface,
     writer: Writer,
     sprite: Map<string, string>,
+    fonts: PdfFont[],
   ) {
     this.surface = surface;
     this.writer = writer;
     this.sprite = sprite;
+    this.picker = new FontPicker([DEFAULT_FONT, ...fonts]);
   }
 
   static async create(options: {
@@ -214,7 +219,7 @@ export class PdfBuilder {
       backgroundImage: options.backgroundImage,
       fonts: options.fonts,
     });
-    return new PdfBuilder(surface, writer, sprite);
+    return new PdfBuilder(surface, writer, sprite, options.fonts ?? []);
   }
 
   /** Lays out and places the next stretch of the document. */
@@ -222,6 +227,7 @@ export class PdfBuilder {
     if (!html) return;
     const elements = await this.surface.render(html);
     const blocks = measureBlocks(this.surface, elements);
+    this.picker.apply(blocks);
 
     // Emoji need a canvas to rasterise, so that happens here; each icon is
     // handed to the writer once, however often it appears.
@@ -248,7 +254,14 @@ export class PdfBuilder {
 
   async finish(title: string, furniture: Furniture): Promise<Blob> {
     await this.writing;
-    return this.writer.finish(title, furniture);
+    const picker = this.picker;
+    return this.writer.finish(
+      title,
+      picker.active
+        ? (context) =>
+            furniture({ ...context, doc: withScriptRuns(context.doc, picker) })
+        : furniture,
+    );
   }
 
   destroy(): void {

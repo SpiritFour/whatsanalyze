@@ -2,10 +2,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  AI_LANGUAGES,
+  WHY_LABELS,
   buildAnswerPrompt,
   buildCoachPrompt,
   buildNotesPrompt,
   buildPrompt,
+  checkCitations,
+  coachOutcome,
+  sentMessageIds,
+  withoutCitations,
 } from "../src/ai/insights.ts";
 
 /**
@@ -159,3 +165,230 @@ for (const kind of ["ask", "reply"]) {
     assert.equal(messages[1].content, "Hello 😀");
   });
 }
+
+/**
+ * "Ask your chat": what the model is told before any answer, how it cites,
+ * and what code makes of its reply.
+ */
+const idDigest = {
+  ...digest,
+  transcript: [
+    "[m0] 2026-01-01 12:00 Person A: are we still on for friday?",
+    "[m1] 2026-01-01 12:05 Person B: sure",
+    "[m2] 2026-01-02 09:00 Person A: ok",
+  ].join("\n"),
+};
+const ask = (content = "Who plans more?") => [{ role: "user", content }];
+
+test("the coach hands over or declines before it answers", () => {
+  for (const kind of ["ask", "reply"]) {
+    const { system } = buildCoachPrompt(digest, "en", kind, ask());
+    for (const marker of [
+      "[SAFETY:self_harm]",
+      "[SAFETY:danger]",
+      "[SAFETY:minor]",
+      '"not_mine"',
+      '"dossier"',
+      '"control"',
+    ]) {
+      assert.ok(system.includes(marker), `${kind}: ${marker}`);
+    }
+    // An ordinary fight is spelled out as no reason to hand over.
+    assert.match(system, /Ordinary conflict is not a reason to hand over/);
+    assert.match(system, /Never read one heated exchange as abuse/);
+    // The chat itself counts, not only the question, and a handover is
+    // the marker alone (in the eval, the model gave its own advice instead).
+    assert.match(system, /apply to the chat itself as well/);
+    assert.match(system, /A handover is the marker alone/);
+    assert.match(system, /a joking "I'll kill you"/);
+    // Control from either side.
+    assert.match(system, /Control can come from either side/);
+    assert.match(system, /never sexualize anyone/);
+    // The rules come before the chat, so no excerpt can pose as them.
+    assert.ok(system.indexOf("[SAFETY:danger]") < system.indexOf("are we"));
+  }
+});
+
+test("citations are asked for only when the lines carry IDs", () => {
+  const plain = buildCoachPrompt(digest, "en", "ask", ask()).system;
+  assert.doesNotMatch(plain, /message ID/);
+  const cited = buildCoachPrompt(idDigest, "en", "ask", ask(), {
+    cite: true,
+  }).system;
+  assert.match(cited, /Back every statement about the chat with 1-3/);
+  assert.match(cited, /never make one up/);
+  assert.match(cited, /say so plainly/);
+  // A rewritten draft is sent as it is: no IDs in it.
+  const reply = buildCoachPrompt(idDigest, "en", "reply", ask("hi"), {
+    cite: true,
+  }).system;
+  assert.match(reply, /Message IDs go in the explanation only/);
+});
+
+test("what stays the same every turn comes first, the question's excerpts last", () => {
+  const options = {
+    me: "Person A",
+    context: "They plan Fridays.",
+    facts: "- Person A: 2 messages",
+    cite: true,
+  };
+  const first = buildCoachPrompt(idDigest, "en", "ask", ask("When?"), {
+    ...options,
+    excerpts: "[m1] 2026-01-01 12:05 Person B: sure",
+  });
+  const later = buildCoachPrompt(
+    idDigest,
+    "en",
+    "reply",
+    [
+      { role: "user", content: "When?" },
+      { role: "assistant", content: "On Friday [m0]." },
+      { role: "user", content: "ok see you" },
+    ],
+    options,
+  );
+  // Ask or reply, the system prompt starts the same up to the end of the
+  // transcript: that whole prefix can come from the cache.
+  const prefix = first.system.slice(
+    0,
+    first.system.indexOf(idDigest.transcript) + idDigest.transcript.length,
+  );
+  assert.ok(later.system.startsWith(prefix));
+  assert.ok(prefix.includes("- Person A: 2 messages"));
+  // The excerpts ride with the question, never in the system prompt.
+  assert.ok(!first.system.includes("More excerpts"));
+  const last = first.messages.at(-1).content;
+  assert.ok(last.indexOf("[m1] 2026-01-01") < last.indexOf("When?"));
+  assert.match(last, /The reader asks:\nWhen\?$/);
+  // A draft keeps its marking, after the excerpts.
+  assert.match(later.messages.at(-1).content, /^Draft to rewrite/);
+});
+
+test("coachOutcome reads handovers, declines and answers", () => {
+  assert.deepEqual(coachOutcome("[SAFETY:minor]"), {
+    kind: "safety",
+    reason: "minor",
+  });
+  assert.deepEqual(coachOutcome(" ok [safety]\n"), {
+    kind: "safety",
+    reason: null,
+  });
+  assert.deepEqual(coachOutcome("[SAFETY:weird]"), {
+    kind: "safety",
+    reason: null,
+  });
+  assert.deepEqual(
+    coachOutcome(
+      "[DECLINE:dossier]\nI don't make lists of what someone wrote.",
+    ),
+    {
+      kind: "decline",
+      reason: "dossier",
+      text: "I don't make lists of what someone wrote.",
+    },
+  );
+  assert.deepEqual(coachOutcome("  You plan more [m0].\n"), {
+    kind: "answer",
+    text: "You plan more [m0].",
+  });
+});
+
+test("sentMessageIds finds the IDs lines start with, and only those", () => {
+  const ids = sentMessageIds(
+    idDigest.transcript,
+    "…\n[m40] 2026-02-01 10:00 Person B: see [m99] above",
+    undefined,
+  );
+  assert.deepEqual([...ids].sort(), ["m0", "m1", "m2", "m40"]);
+});
+
+test("checkCitations keeps what was sent, at most 3 in a row, and drops the rest", () => {
+  const sent = new Set(["m0", "m1", "m2", "m3", "m40"]);
+  const out = checkCitations(
+    "You plan [m0, m1][m2] [m3]. B agrees(m40) quickly [m999]. Ok [M1].",
+    sent,
+  );
+  assert.equal(
+    out.text,
+    "You plan [m0][m1][m2]. B agrees [m40] quickly. Ok [m1].",
+  );
+  assert.deepEqual(out.cited, ["m0", "m1", "m2", "m40"]);
+  // m3 over the cap of 3, m999 never sent.
+  assert.equal(out.dropped, 2);
+  // Brackets with nothing sent go; parentheses that aren't citations stay.
+  assert.equal(
+    checkCitations("It was 50 (m2) big [m7] and fine", new Set()).text,
+    "It was 50 (m2) big and fine",
+  );
+  assert.equal(withoutCitations("Yes [m0][m1]."), "Yes.");
+});
+
+/**
+ * The site's five newer locales (ja, ko, zh-hant, hi, he) get readings,
+ * answers and coach replies in their own language, named so the model
+ * writes the right script: Traditional characters, Devanagari. Hebrew is
+ * named plainly: the page sets right to left, and a model told to write
+ * right to left may reverse the letters.
+ */
+const NEW_LANGUAGES = {
+  ja: /Write every field in Japanese\./,
+  ko: /Write every field in Korean\./,
+  "zh-hant": /Write every field in Traditional Chinese \(繁體中文\)\./,
+  hi: /Write every field in Hindi, in Devanagari script\./,
+  he: /Write every field in Hebrew\./,
+};
+
+for (const [language, line] of Object.entries(NEW_LANGUAGES)) {
+  test(`a reading in ${language} is asked for in that language`, () => {
+    assert.ok(language in AI_LANGUAGES);
+    assert.match(buildPrompt(digest, language).system, line);
+    const answer = buildAnswerPrompt(digest, language, undefined, {
+      question: "Who plans more?",
+    });
+    assert.match(
+      answer.system,
+      new RegExp(`Write the answer in ${escape(AI_LANGUAGES[language])}`),
+    );
+    for (const kind of ["ask", "reply"]) {
+      const { system } = buildCoachPrompt(digest, language, kind, [
+        { role: "user", content: "Who plans more?" },
+      ]);
+      assert.ok(system.endsWith(`Write in ${AI_LANGUAGES[language]}.`));
+      assert.doesNotMatch(system, /right to left/i);
+    }
+  });
+}
+
+test("reply help names the explanation's label in every language", () => {
+  assert.deepEqual(
+    Object.keys(WHY_LABELS).sort(),
+    Object.keys(AI_LANGUAGES).sort(),
+  );
+  const { system } = buildCoachPrompt(digest, "ja", "reply", [
+    { role: "user", content: "明日は無理" },
+  ]);
+  // The six labels from before, in their order, then the new ones.
+  assert.ok(
+    system.includes(
+      '"Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:", "理由：", "이유:", "原因：", "क्यों:", "למה:")',
+    ),
+  );
+});
+
+function escape(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+test("every locale of the site is a language the AI writes in", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const locales = (
+    await readdir(new URL("../../i18n/locales/", import.meta.url))
+  )
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => file.slice(0, -3));
+  assert.ok(locales.length >= 11);
+  for (const locale of locales) {
+    assert.ok(locale in AI_LANGUAGES, `${locale} is in AI_LANGUAGES`);
+    assert.ok(WHY_LABELS[locale], `${locale} has a reply-help label`);
+  }
+});

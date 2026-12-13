@@ -109,6 +109,9 @@ export const T = {
       "{p} and {q} talk most about {topics}. The tone is mostly {tone}.",
     summaryGroup:
       "This group of {n} talks most about {topics}. The tone is mostly {tone}.",
+    // No topic passed: the tone alone, rather than no summary.
+    summaryTone2: "The tone between {p} and {q} is mostly {tone}.",
+    summaryToneGroup: "The tone in this group of {n} is mostly {tone}.",
     topicFallback: "{n} messages about it on {date}.",
     highlight: "{date}, {p}: “{quote}”",
     unit: { min: ["a minute", "{n} minutes"], h: ["an hour", "{n} hours"] },
@@ -223,6 +226,9 @@ export const T = {
       "{p} und {q} reden am meisten über {topics}. Der Ton ist meist {tone}.",
     summaryGroup:
       "Diese Gruppe aus {n} Leuten redet am meisten über {topics}. Der Ton ist meist {tone}.",
+    summaryTone2: "Der Ton zwischen {p} und {q} ist meist {tone}.",
+    summaryToneGroup:
+      "Der Ton in dieser Gruppe aus {n} Leuten ist meist {tone}.",
     topicFallback: "{n} Nachrichten dazu am {date}.",
     highlight: "{date}, {p}: „{quote}“",
     unit: {
@@ -340,6 +346,8 @@ export const T = {
       "{p} y {q} hablan sobre todo de {topics}. El tono es mayormente {tone}.",
     summaryGroup:
       "Este grupo de {n} habla sobre todo de {topics}. El tono es mayormente {tone}.",
+    summaryTone2: "El tono entre {p} y {q} es mayormente {tone}.",
+    summaryToneGroup: "El tono en este grupo de {n} es mayormente {tone}.",
     topicFallback: "{n} mensajes sobre esto el {date}.",
     highlight: "{date}, {p}: «{quote}»",
     unit: { min: ["un minuto", "{n} minutos"], h: ["una hora", "{n} horas"] },
@@ -455,6 +463,8 @@ export const T = {
       "{p} et {q} parlent surtout de {topics}. Le ton est surtout {tone}.",
     summaryGroup:
       "Ce groupe de {n} parle surtout de {topics}. Le ton est surtout {tone}.",
+    summaryTone2: "Le ton entre {p} et {q} est surtout {tone}.",
+    summaryToneGroup: "Le ton dans ce groupe de {n} est surtout {tone}.",
     topicFallback: "{n} messages à ce sujet le {date}.",
     highlight: "{date}, {p} : « {quote} »",
     unit: {
@@ -571,6 +581,8 @@ export const T = {
       "{p} e {q} falam sobretudo de {topics}. O tom é sobretudo {tone}.",
     summaryGroup:
       "Este grupo de {n} fala sobretudo de {topics}. O tom é sobretudo {tone}.",
+    summaryTone2: "O tom entre {p} e {q} é sobretudo {tone}.",
+    summaryToneGroup: "O tom neste grupo de {n} é sobretudo {tone}.",
     topicFallback: "{n} mensagens sobre isto em {date}.",
     highlight: "{date}, {p}: “{quote}”",
     unit: { min: ["um minuto", "{n} minutos"], h: ["uma hora", "{n} horas"] },
@@ -685,6 +697,8 @@ export const T = {
       "{p} e {q} parlano soprattutto di {topics}. Il tono è per lo più {tone}.",
     summaryGroup:
       "Questo gruppo di {n} parla soprattutto di {topics}. Il tono è per lo più {tone}.",
+    summaryTone2: "Il tono tra {p} e {q} è per lo più {tone}.",
+    summaryToneGroup: "Il tono in questo gruppo di {n} è per lo più {tone}.",
     topicFallback: "{n} messaggi su questo il {date}.",
     highlight: "{date}, {p}: «{quote}»",
     unit: { min: ["un minuto", "{n} minuti"], h: ["un'ora", "{n} ore"] },
