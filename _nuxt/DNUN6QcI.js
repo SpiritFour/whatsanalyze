@@ -1,0 +1,2 @@
+function e(e){let t=e.attachment?.fileName?[e.attachment]:[];return e.additionalAttachments&&t.push(...e.additionalAttachments.filter(e=>e?.fileName)),t}function t(e,t){if(!t||!e.startsWith(`<attached: `))return e;let n=e.indexOf(`
+`);return(n===-1?e:e.slice(0,n)).endsWith(` ${t}>`)?n===-1?``:e.slice(n+1):e}export{t as n,e as t};
