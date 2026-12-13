@@ -1,0 +1,1 @@
+var e=7.99,t=4.99,n=9.99,r=29.99,i=9.99,a=4.99,o=Math.round((1-e/15)*100),s=Math.round((1-t/n)*100),c=(e,t=`en`)=>new Intl.NumberFormat(t,{style:`currency`,currency:`EUR`,minimumFractionDigits:Number.isInteger(e)?0:2}).format(e);export{n as a,a as c,e as i,c as l,t as n,i as o,o as r,r as s,s as t};
