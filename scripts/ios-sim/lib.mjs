@@ -174,24 +174,42 @@ export async function waitForHttp(url, timeoutMs = 60_000) {
   throw new Error(`${url} did not answer within ${timeoutMs / 1000}s`);
 }
 
-/** A safaridriver on a free port; `stop()` ends it. */
-export async function startSafaridriver(port = 4450) {
+/**
+ * A safaridriver on a free port; `stop()` ends it. Its first start on a fresh
+ * machine (a CI runner) can take a while, so it gets a minute, and what it
+ * printed goes into the error when it doesn't come up.
+ */
+export async function startSafaridriver(port = 4450, timeoutMs = 60_000) {
   while (await portInUse(port)) port++;
-  const child = spawn("safaridriver", ["-p", String(port)], {
-    stdio: "ignore",
+  // --diagnose writes WebDriver logs to ~/Library/Logs/com.apple.WebDriver.
+  const child = spawn("safaridriver", ["-p", String(port), "--diagnose"], {
+    stdio: ["ignore", "pipe", "pipe"],
   });
-  const base = `http://127.0.0.1:${port}`;
-  const until = Date.now() + 15_000;
-  while (Date.now() < until) {
-    try {
-      await fetch(`${base}/status`);
-      return { base, stop: () => child.kill() };
-    } catch {
-      await sleep(250);
+  let output = "";
+  let exited = null;
+  child.stdout.on("data", (d) => (output += d));
+  child.stderr.on("data", (d) => (output += d));
+  child.on("exit", (code, signal) => (exited = signal || `code ${code}`));
+  child.on("error", (err) => (exited = err.message));
+  // Depending on the macOS version it listens on IPv4 or only on IPv6.
+  const bases = [`http://127.0.0.1:${port}`, `http://[::1]:${port}`];
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until && exited === null) {
+    for (const base of bases) {
+      try {
+        await fetch(`${base}/status`);
+        return { base, stop: () => child.kill() };
+      } catch {
+        // not up on this address (yet)
+      }
     }
+    await sleep(250);
   }
   child.kill();
-  throw new Error("safaridriver did not start");
+  throw new Error(
+    `safaridriver did not start${exited ? ` (exited: ${exited})` : ` within ${timeoutMs / 1000}s`}` +
+      (output.trim() ? `:\n${output.trim()}` : ""),
+  );
 }
 
 /** A WebDriver session in the simulator's Safari, with the calls we use. */

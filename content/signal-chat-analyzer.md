@@ -19,7 +19,7 @@ For a group, every member gets their own numbers.
 
 You can use these tools with a Signal export.
 
-- **[AI reading](/tools/ai-chat-analyzer/)**: ask a question about the chat, like who makes more effort or what you keep arguing about. On your device, or anonymized in the cloud.
+- **[AI reading](/tools/ai-chat-analyzer/?messenger=signal)**: ask a question about the chat, like who makes more effort or what you keep arguing about. On your device, or anonymized in the cloud.
 - **[Chat as PDF](/tools/whatsapp-to-pdf/)**: the whole conversation to print or keep, with the photos if your export has them.
 - **[Court evidence PDF](/tools/court-evidence/)**: numbered lines, exact timestamps and a SHA-256 fingerprint of the export and of every attachment.
 - **[Chat heatmap](/tools/chat-heatmap/)**, **[message counter](/tools/message-counter/)**, **[word counter](/tools/word-counter/)** and the other tools.

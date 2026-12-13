@@ -6,8 +6,13 @@ import assert from "node:assert/strict";
 process.env.GA_API_SECRET = "test-secret";
 process.env.GA_MEASUREMENT_ID = "G-TEST";
 
-const { ITEM_FULL_PDF, sendPurchaseEvent } =
-  await import("../src/analytics/measurementProtocol.ts");
+const {
+  ITEM_FULL_PDF,
+  ITEM_PRO_SUBSCRIPTION,
+  invoiceBillingReason,
+  purchasePayload,
+  sendPurchaseEvent,
+} = await import("../src/analytics/measurementProtocol.ts");
 
 let sent = [];
 beforeEach(() => {
@@ -18,16 +23,17 @@ beforeEach(() => {
   };
 });
 
-const purchase = {
+const pdfPurchase = {
   transactionId: "cs_test_1",
   amountMinorUnits: 799,
   currency: "eur",
   item: ITEM_FULL_PDF,
+  billingReason: "one_time",
 };
 
 test("reports a purchase under the buyer's GA client id", async () => {
   await sendPurchaseEvent({
-    ...purchase,
+    ...pdfPurchase,
     clientId: "1234567890.1700000000",
     sessionId: "1700000123",
     contentGroup: "/",
@@ -38,6 +44,7 @@ test("reports a purchase under the buyer's GA client id", async () => {
   assert.equal(sent[0].body.client_id, "1234567890.1700000000");
   const [event] = sent[0].body.events;
   assert.equal(event.name, "purchase");
+  assert.equal(event.params.billing_reason, "one_time");
   assert.equal(event.params.transaction_id, "cs_test_1");
   assert.equal(event.params.value, 7.99);
   assert.equal(event.params.currency, "EUR");
@@ -45,14 +52,59 @@ test("reports a purchase under the buyer's GA client id", async () => {
 });
 
 test("sends nothing without a client id: no consent, no event, no made-up id", async () => {
-  await sendPurchaseEvent(purchase);
-  await sendPurchaseEvent({ ...purchase, clientId: "" });
+  await sendPurchaseEvent(pdfPurchase);
+  await sendPurchaseEvent({ ...pdfPurchase, clientId: "" });
   // A session or content group alone is not consent either.
   await sendPurchaseEvent({
-    ...purchase,
+    ...pdfPurchase,
     sessionId: "1700000123",
     contentGroup: "/",
   });
 
   assert.deepEqual(sent, []);
+});
+
+const purchase = (extra) =>
+  purchasePayload({
+    transactionId: "in_1",
+    amountMinorUnits: 499,
+    currency: "eur",
+    item: ITEM_PRO_SUBSCRIPTION,
+    clientId: "123.456",
+    billingReason: "new",
+    ...extra,
+  });
+
+test("says where checkout started, and first_landing as a user property", () => {
+  const body = purchase({
+    sourcePage: "/tools/ai-chat-analyzer/",
+    firstLanding: "/wrapped/",
+  });
+  const { params } = body.events[0];
+  assert.equal(params.source_page, "/tools/ai-chat-analyzer/");
+  assert.equal(params.billing_reason, "new");
+  assert.equal("first_landing" in params, false);
+  assert.deepEqual(body.user_properties, {
+    first_landing: { value: "/wrapped/" },
+  });
+});
+
+test("leaves out what checkout did not know", () => {
+  const body = purchase({});
+  assert.equal("source_page" in body.events[0].params, false);
+  assert.equal("user_properties" in body, false);
+});
+
+test("carries each billing reason as given", () => {
+  for (const reason of ["new", "renewal", "one_time"]) {
+    assert.equal(
+      purchase({ billingReason: reason }).events[0].params.billing_reason,
+      reason,
+    );
+  }
+});
+
+test("a first subscription invoice is new, a cycle a renewal", () => {
+  assert.equal(invoiceBillingReason("subscription_create"), "new");
+  assert.equal(invoiceBillingReason("subscription_cycle"), "renewal");
 });

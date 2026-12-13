@@ -126,8 +126,86 @@ test.describe("a Signal export", () => {
     ).toBeAttached();
   });
 
-  test("opens Wrapped from main.jsonl alone", async ({ page }) => {
-    await page.goto("/wrapped");
+  for (const entry of ["Ask AI", "results lens"]) {
+    test(`keeps the Signal chat when continuing to AI from ${entry}`, async ({
+      page,
+    }) => {
+      await page.goto("/signal-chat-analyzer/");
+      await page.locator("#uploadmytextfile").setInputFiles(await signalZip());
+      await chooser(page)
+        .getByRole("button", { name: /Emma Kessler/ })
+        .click();
+      await expectAnalysis(page);
+
+      if (entry === "results lens") {
+        await page
+          .getByRole("button", { name: "Always texting first?" })
+          .click();
+      }
+      const question =
+        entry === "Ask AI"
+          ? "Who puts more effort into this chat?"
+          : "Ask who puts in more effort";
+      await page.getByRole("link", { name: question }).click();
+      await expect(page).toHaveURL(/ai-chat-analyzer.*messenger=signal/);
+      await expect(
+        page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
+      ).toBeVisible();
+      await expect(page.locator(".file-name")).toContainText(
+        /Emma Kessler|signal-export/,
+      );
+      await expect(
+        page
+          .locator("#ai-choose")
+          .getByRole("button", { name: "Emma Kessler" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", {
+          name: "Who puts more effort into this chat?",
+        }),
+      ).toHaveClass(/chip--on/);
+      await expect(
+        page.getByRole("link", { name: /Detailed Signal export guide/ }),
+      ).toHaveAttribute("href", "/how-to-export-your-signal-chat/");
+
+      if (entry === "Ask AI") {
+        await page.reload();
+        await expect(
+          page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
+        ).toBeVisible();
+        await expect(
+          page
+            .locator("#ai-choose")
+            .getByRole("button", { name: "Emma Kessler" }),
+        ).toBeVisible();
+      }
+    });
+  }
+
+  test("opens Signal statistics from the export guide @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/how-to-export-your-signal-chat/");
+    await page
+      .locator("#dropzone-slot input[type=file]")
+      .setInputFiles(await signalZip());
+    await chooser(page)
+      .getByRole("button", { name: /Emma Kessler/ })
+      .click();
+    const card = page.getByRole("link", { name: /Chat statistics/ });
+    await expect(card).toContainText("Continue with this chat");
+    await card.click();
+    await expect(page).toHaveURL(/signal-chat-analyzer\/#results$/);
+    await expect(
+      page.getByRole("heading", { name: "Signal Chat Analyzer" }),
+    ).toBeVisible();
+    await expectAnalysis(page);
+  });
+
+  test("opens Wrapped from main.jsonl alone and keeps the entry point", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/?messenger=signal");
     await page.locator("#dropzone-file").setInputFiles({
       name: "main.jsonl",
       mimeType: "application/octet-stream",
@@ -136,6 +214,23 @@ test.describe("a Signal export", () => {
     await chooser(page)
       .getByRole("button", { name: /Emma Kessler/ })
       .click();
-    await page.waitForURL(/wrapped\/results/);
+    await expect(page).toHaveURL(/wrapped\/results\/?\?messenger=signal/);
+
+    const again = page.getByRole("button", { name: "Analyze another chat" });
+    const story = page.locator(".story-progress + div");
+    await expect(story).toBeVisible();
+    for (let slide = 0; slide < 25 && !(await again.isVisible()); slide++) {
+      const box = await story.boundingBox();
+      await page.mouse.click(box.x + box.width - 10, box.y + box.height / 2);
+    }
+    await expect(again).toBeVisible();
+    await expect(page.getByTestId("ai-year")).toHaveAttribute(
+      "href",
+      /messenger=signal/,
+    );
+    const box = await again.boundingBox();
+    await again.click({ position: { x: 12, y: box.height / 2 } });
+    await expect(page).toHaveURL(/wrapped\/?\?messenger=signal/);
+    await expect(page.locator("h1")).toContainText("Signal");
   });
 });

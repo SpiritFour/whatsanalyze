@@ -20,7 +20,11 @@ import { idLine } from "./citations.js";
 
 const K1 = 1.2;
 const B = 0.75;
-/** Terms are cut to this many letters: a crude stemmer for six languages. */
+/**
+ * Terms are cut to this many letters: a crude stemmer for the languages
+ * that write spaces. Chinese, Japanese and Korean are cut into pairs of
+ * characters instead (see terms).
+ */
 const STEM = 6;
 
 /** Words that ask rather than name, on top of the common words. */
@@ -41,12 +45,50 @@ const FUNCTION_WORDS = new Set(
   ),
 );
 
-/** Lowercase, accents off, so "café" finds "cafe" and "Müll" finds "mull". */
+/**
+ * Lowercase, accents off, so "café" finds "cafe" and "Müll" finds "mull".
+ * Not Devanagari's vowel signs or the kana's voicing marks, which are half
+ * of a letter rather than an accent on it; Hebrew's vowel points go. Put
+ * back together after, so Korean stays in syllables.
+ */
 const fold = (text) =>
   String(text)
     .toLowerCase()
     .normalize("NFD")
-    .replace(/\p{M}+/gu, "");
+    .replace(/(?![\p{Script=Devanagari}\u3099\u309A])\p{M}/gu, "")
+    .normalize("NFC");
+
+/** Words that ask and words that never name anything, in the newer languages. */
+const foldedSet = (words) => new Set(words.split(/\s+/).map(fold));
+
+/**
+ * The same for Hindi and Hebrew, which write spaces, and for the character
+ * pairs and single characters of Chinese, Japanese and Korean.
+ */
+const ASKING_MORE = foldedSet(
+  `何 言 話 誰 麼時 時候 何時 什麼 甚麼 什么 怎麼 怎么 為什 为什 說了 说了 了什 提到 聊過 聊过 說過 说过 第一 一次 最後 最后 後一 后一 언제 뭐라 라고 말했 했어 얘기 이야 야기 처음 마지 지막 누가 어떻 떻게 왜 कब क्या कहा कही बात कौन कैसे क्यों पहली बार आखिरी आख़िरी מתי מה אמר אמרה אמרו דיברנו דיבר דיברה הזכיר הזכירה למה איך מי פעם ראשונה אחרונה`,
+);
+const ASKING_ALL = new Set([...ASKING, ...ASKING_MORE]);
+const FUNCTION_WORDS_MORE = foldedSet(
+  `我們 你們 他們 她們 我们 你们 他们 沒有 没有 可以 因為 因为 所以 這個 这个 那個 那个 自己 就是 不是 一下 一個 一个 還是 还是 已經 已经 真的 知道 覺得 觉得 現在 现在 私 僕 俺 君 事 方 人 時 本当 우리 그냥 진짜 너무 나는 내가 너는 네가 그거 이거 저거 있어 없어 하고 그래 근데 मैं मैंने तुमने उसने हमने किया दिया तुम आप वह वो है हैं था थी थे को का की के में से पर और नहीं भी तो ने हम यह ये मुझे मेरा मेरी तुम्हारा हो कर किया एक אני אתה את הוא היא אנחנו אתם הם של על עם לא כן זה זאת גם אבל או יש אין כל רק עוד שלי שלך לי לך`,
+);
+
+/**
+ * Chinese and Japanese write no spaces, and Korean glues its particles on
+ * ("여행을", "여행은"): their words are found by overlapping pairs of
+ * characters, the usual way to index them without a dictionary. Katakana
+ * runs are loanwords, kept whole; hiragana runs are mostly grammar, left
+ * out.
+ */
+const RUNS =
+  /[\p{Script=Han}\p{Script=Hangul}]+|[\p{Script=Katakana}\u30FC]+|[\p{Script=Hiragana}\u30FC]+|[^\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}\u30FC]+/gu;
+const PAIRED = /^[\p{Script=Han}\p{Script=Hangul}]/u;
+const HIRAGANA = /^[\p{Script=Hiragana}\u30FC]/u;
+
+const pairs = (run) =>
+  run.length === 1
+    ? [run]
+    : Array.from({ length: run.length - 1 }, (_, i) => run.slice(i, i + 2));
 
 const PLACEHOLDER_TOKENS = new Set(["person", "persona", "personne", "pessoa"]);
 
@@ -61,17 +103,24 @@ export function terms(text, stop = new Set()) {
   const out = [];
   const words = fold(
     text.replace(/\[(?:phone|email|link|iban)\]/gi, " "),
-  ).match(/[\p{L}\p{N}]+/gu);
-  for (const word of words ?? []) {
-    if (word.length < 2 && !/\d/.test(word)) continue;
-    if (
-      COMMON.has(word) ||
-      FUNCTION_WORDS.has(word) ||
-      stop.has(word) ||
-      PLACEHOLDER_TOKENS.has(word)
-    )
+    // Marks too: what fold leaves of them is Devanagari's vowel signs,
+    // which are part of the word.
+  ).match(/[\p{L}\p{N}\p{M}]+/gu);
+  const skip = (word) =>
+    COMMON.has(word) ||
+    FUNCTION_WORDS.has(word) ||
+    FUNCTION_WORDS_MORE.has(word) ||
+    stop.has(word) ||
+    PLACEHOLDER_TOKENS.has(word);
+  for (const run of (words ?? []).flatMap((word) => word.match(RUNS))) {
+    if (PAIRED.test(run)) {
+      for (const pair of pairs(run)) if (!skip(pair)) out.push(pair);
       continue;
-    out.push(word.length > STEM ? word.slice(0, STEM) : word);
+    }
+    if (HIRAGANA.test(run)) continue;
+    if (run.length < 2 && !/\d/.test(run)) continue;
+    if (skip(run)) continue;
+    out.push(run.length > STEM ? run.slice(0, STEM) : run);
   }
   return out;
 }
@@ -193,6 +242,16 @@ export function namedDates(question) {
       found.push({ year: year(m[3]), month: month - 1, day });
     }
   }
+  // Chinese, Japanese and Korean: "2025年3月12日", "3월 12일", "7月".
+  for (const m of text.matchAll(
+    /(?:(\d{4})\s*[年년]\s*)?(\d{1,2})\s*[月월](?:\s*(\d{1,2})\s*[日일號号])?/g,
+  )) {
+    const month = Number(m[2]);
+    const day = m[3] ? Number(m[3]) : null;
+    if (month >= 1 && month <= 12 && (day === null || day <= 31)) {
+      found.push({ year: m[1] ? Number(m[1]) : null, month: month - 1, day });
+    }
+  }
   const monthDate = new RegExp(
     `\\b(?:(\\d{1,2})(?:st|nd|rd|th|er|º|°)?\\.?\\s*(?:de\\s+)?)?${MONTH}(?:\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b)?(?:,?\\s+(?:de\\s+)?(\\d{4}))?\\b`,
     "g",
@@ -211,9 +270,13 @@ export function namedDates(question) {
   }
   if (!found.length) {
     for (const m of text.matchAll(
-      /\b(?:in|im|en|em|nel|del|de|von|from)\s+((?:19|20)\d{2})\b/g,
+      /\b(?:in|im|en|em|nel|del|de|von|from)\s+((?:19|20)\d{2})\b|((?:19|20)\d{2})\s*(?:[年년]|में)|(?:בשנת\s*|ב-?)((?:19|20)\d{2})/g,
     )) {
-      found.push({ year: Number(m[1]), month: null, day: null });
+      found.push({
+        year: Number(m[1] ?? m[2] ?? m[3]),
+        month: null,
+        day: null,
+      });
     }
   }
   return found;
@@ -235,6 +298,16 @@ const onDate = (t, date) => {
 const SPECIFIC_ASK =
   /\b(?:when|wann|cu[aá]ndo|quand|quando|what did .{1,40} (?:say|write|mean)|say(?:s)? about|talk(?:ed)? about|mention(?:ed)?|did (?:we|i|you|they|he|she) ever|first time|last time|was hat .{1,40} (?:gesagt|geschrieben)|(?:gesagt|geschrieben|geredet|gesprochen) (?:über|zu)|über .{1,40} (?:geredet|gesprochen|geschrieben)|erwähnt|qu[eé] dijo|dijo (?:sobre|de)|hablamos (?:de|sobre)|mencion[oó]|qu'a dit|a dit (?:sur|à propos)|parl[eé] de|mentionn[eé]|o que .{1,40} disse|disse sobre|falamos (?:de|sobre)|mencionou|cosa ha detto|ha detto (?:su|di)|parlato di|menzionat[oa]|primeira vez|[uú]ltima vez|primera vez|premi[eè]re fois|derni[eè]re fois|prima volta|ultima volta|erste[sn]? mal|letzte[sn]? mal)\b/i;
 
+/**
+ * The same in Japanese, Korean, Chinese, Hindi and Hebrew, whose letters
+ * \b doesn't see as a word's: "いつ", "언제", "什麼時候", "कब", "מתי".
+ */
+const SPECIFIC_ASK_MORE = new RegExp(
+  "いつ|何て言|って言っ|と言っ|話した|最初に|最後に|初めて|언제|뭐라고|말했|얘기했|이야기했|처음|마지막|什麼時候|甚麼時候|何時|什么时候|說了什麼|说了什么|說過|说过|提到|聊過|聊过|第一次|最後一次|最后一次|कब|क्या कहा|ने कहा|बात की|पहली बार|आखिरी बार|आख़िरी बार|מתי|אמר על|אמרה על|דיברנו על|הזכיר|בפעם הראשונה|בפעם האחרונה|פעם ראשונה|פעם אחרונה".normalize(
+    "NFC",
+  ),
+);
+
 /** "Person A", as the anonymized question names someone. */
 const ALIAS = /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g;
 
@@ -254,8 +327,12 @@ export function classifyQuestion(question, index) {
   ];
   const dates = namedDates(question);
   if (dates.length) why.push("date");
-  if (SPECIFIC_ASK.test(question)) why.push("asks");
-  const queryTerms = terms(question.replace(ALIAS, " "), ASKING).filter(
+  if (
+    SPECIFIC_ASK.test(question) ||
+    SPECIFIC_ASK_MORE.test(question.normalize("NFC"))
+  )
+    why.push("asks");
+  const queryTerms = terms(question.replace(ALIAS, " "), ASKING_ALL).filter(
     (term) => !MONTHS.has(term) && !/^\d{1,4}$/.test(term),
   );
   const present = queryTerms.filter(

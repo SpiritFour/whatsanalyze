@@ -239,7 +239,7 @@ export const analyticsEcommerce = {
     trackEvent(
       "view_item",
       {
-        source,
+        origin: source,
         // Where the visitor came to the price from, e.g. the AI analyzer.
         source_page: sourcePage ? cleanPath(sourcePage) : undefined,
         currency: CURRENCY,
@@ -251,7 +251,7 @@ export const analyticsEcommerce = {
 
   /** A click on a "subscribe"/"get Pro" link that leads to the pricing. */
   pricingCtaClick(source: string) {
-    trackEvent("pricing_cta_click", { source });
+    trackEvent("pricing_cta_click", { origin: source });
   },
 
   /**
@@ -272,7 +272,7 @@ export const analyticsEcommerce = {
         : ITEM_FULL_PDF;
     const params = {
       checkout_type: options.checkoutType,
-      source: options.source,
+      origin: options.source,
       source_page: options.sourcePage
         ? cleanPath(options.sourcePage)
         : undefined,
@@ -295,12 +295,53 @@ export const analyticsEcommerce = {
   checkoutCompleted(checkoutType: "subscription" | "one_time", source: string) {
     trackEvent("checkout_completed", {
       checkout_type: checkoutType,
-      source,
+      origin: source,
     });
   },
 
   checkoutCancelled(source: string) {
-    trackEvent("checkout_cancelled", { source });
+    trackEvent("checkout_cancelled", { origin: source });
+  },
+
+  /**
+   * After begin_checkout: Stripe's page is ready and the browser is on its
+   * way there, `waitMs` after the tap. Together with checkoutFailed this
+   * splits a checkout that never paid into "never reached Stripe" and "left
+   * on Stripe's page".
+   */
+  checkoutRedirect(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    waitMs: number;
+    device?: string;
+    app?: string;
+  }) {
+    trackEvent("checkout_redirect", {
+      checkout_type: options.checkoutType,
+      origin: options.source,
+      wait_ms: Math.round(options.waitMs),
+      checkout_device: options.device,
+      checkout_app: options.app,
+    });
+  },
+
+  /** After begin_checkout: no Stripe page came back, so they were shown an error. */
+  checkoutFailed(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    waitMs: number;
+    error: string;
+    device?: string;
+    app?: string;
+  }) {
+    trackEvent("checkout_error", {
+      checkout_type: options.checkoutType,
+      origin: options.source,
+      wait_ms: Math.round(options.waitMs),
+      error_code: options.error.slice(0, 60),
+      checkout_device: options.device,
+      checkout_app: options.app,
+    });
   },
 
   customerPortalOpened(subscriptionId?: string) {
@@ -328,10 +369,11 @@ export function countBucket(n: number, edges: number[]): string {
 }
 
 /**
- * Where an AI analysis ran; "preview" is the free, shortened cloud run, and
- * "sample" the sample chat's reading, made in advance (utils/ai/sample.ts).
+ * Where an AI analysis ran; "preview" is the free, shortened cloud run,
+ * "sample" the sample chat's cloud reading, made in advance, and
+ * "sample_local" private mode's, made in advance too (utils/ai/sample.ts).
  */
-type AiMode = "local" | "cloud" | "preview" | "sample";
+type AiMode = "local" | "cloud" | "preview" | "sample" | "sample_local";
 
 /**
  * Standalone Tools (/tools/* and ToolDropzone)
@@ -453,7 +495,7 @@ export const analyticsTools = {
     trackEvent("ai_analysis_started", {
       ai_mode: mode,
       ai_question: question,
-      source,
+      origin: source,
       ai_background: background,
     });
   },
@@ -466,7 +508,7 @@ export const analyticsTools = {
   aiFinished(mode: AiMode, durationMs: number, source: AiSource) {
     trackEvent("ai_analysis_finished", {
       ai_mode: mode,
-      source,
+      origin: source,
       duration_ms: Math.round(durationMs),
     });
   },
@@ -518,7 +560,7 @@ export const analyticsTools = {
    * reader's background: only whether there was one.
    */
   aiCoachMessage(
-    mode: "local" | "cloud" | "sample",
+    mode: "local" | "cloud" | "sample" | "sample_local",
     kind: "ask" | "reply",
     background: boolean,
   ) {
@@ -536,7 +578,10 @@ export const analyticsTools = {
    * check is self-harm only); "unknown" when it gave none.
    */
   aiCoachSafety(source: "keywords" | "model", reason?: string | null) {
-    trackEvent("ai_coach_safety", { source, reason: reason ?? "unknown" });
+    trackEvent("ai_coach_safety", {
+      origin: source,
+      reason: reason ?? "unknown",
+    });
   },
 
   /**
@@ -590,6 +635,15 @@ export const analyticsTools = {
     trackEvent("ai_share_sent", { ai_question: question, method: "whatsapp" });
   },
 
+  /** A Pro share picture was made of a reading. */
+  aiImageCreated(people: number, trigger: "auto" | "button" | "again") {
+    trackEvent("ai_image_created", { people, trigger });
+  },
+
+  aiImageShared(method: "native" | "clipboard") {
+    trackEvent("ai_image_shared", { method });
+  },
+
   aiShareOpened(question: string) {
     trackEvent("ai_share_opened", { ai_question: question });
   },
@@ -617,6 +671,9 @@ export const analyticsTools = {
       | "private_mode"
       | "hero_dropzone"
       | "sample"
+      // The sample's reading in the other mode, from the one on screen
+      | "compare_local"
+      | "compare_cloud"
       | "pdf_tool"
       | "wrapped"
       | "other",
@@ -632,6 +689,19 @@ export const analyticsTools = {
  * Core Chat Analyzer (Main flow)
  */
 export const analyticsChat = {
+  /**
+   * The answer to "Which one is you?" after an upload or a saved chat was
+   * picked: a name or a skip, how many people there were to pick from, and
+   * which upload box asked ("home", "wrapped", "tool_ai", ...).
+   */
+  meAnswered(picked: boolean, peopleCount: number, surface: string) {
+    trackEvent("me_answered", {
+      picked,
+      people_count: peopleCount,
+      surface,
+    });
+  },
+
   uploadStarted(
     fileType: "txt" | "zip" | "other",
     uploadMethod: "drop" | "picker" | "shared" = "picker",
@@ -691,6 +761,17 @@ export const analyticsChat = {
     });
   },
 
+  /** "+N" in the "works with" row, opening the apps it didn't show. */
+  messengersExpanded(hiddenCount: number) {
+    trackEvent("expand_messengers", {
+      hidden_count: hiddenCount,
+      source_page:
+        typeof window !== "undefined"
+          ? cleanPath(window.location.pathname)
+          : undefined,
+    });
+  },
+
   participantChanged() {
     trackEvent("select_participant", { action: "change_ego" });
   },
@@ -722,6 +803,24 @@ export const analyticsChat = {
     trackEvent("file_download", {
       file_type: fileType,
       chart_name: chartName,
+    });
+  },
+
+  /**
+   * The PDF dialog said the PDF can't print this chat's letters yet, and
+   * offered no PDF for it (utils/pdf/scriptGap.js). `where`: the analyzer,
+   * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
+   * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
+   */
+  pdfScriptUnsupported(
+    where: "analyzer" | "pdf_tool" | "court",
+    scripts: string[],
+    messenger?: string,
+  ) {
+    trackEvent("pdf_script_unsupported", {
+      where,
+      pdf_scripts: scripts.join(",") || "unknown",
+      messenger,
     });
   },
 
@@ -757,23 +856,102 @@ export const analyticsWrapped = {
   },
 
   paywallViewed(source: "upload_gate" | "card_click" | "other") {
-    trackEvent("paywall_viewed", { source });
+    trackEvent("paywall_viewed", { origin: source });
   },
 
   reminderRequested() {
     trackEvent("free_reminder_requested");
   },
 
-  storyShared(method: "native" | "copy" | "whatsapp") {
-    trackEvent("story_shared", { method });
+  /**
+   * `arm`: the sharer's group in the picture test (utils/wrapped/pictureTest.js),
+   * on their own story.
+   */
+  storyShared(method: "native" | "copy" | "whatsapp", arm?: string | null) {
+    trackEvent("story_shared", { method, picture_arm: arm });
   },
 
-  /** A share image left the story: which card, and through what. */
+  /**
+   * A share image left the story: which card, and through what. `picture`:
+   * it was the illustrated picture rather than the plain card, so link
+   * visits per share (utm_content picture/plain) can be told apart. `link`:
+   * the story's own link went with it (the finale's box, on by default).
+   * `arm`: the sharer's group in the picture test, on their own story.
+   */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
     method: "native" | "download",
+    picture = false,
+    link = false,
+    arm?: string | null,
   ) {
-    trackEvent("wrapped_card_shared", { card, method });
+    trackEvent("wrapped_card_shared", {
+      card,
+      method,
+      picture,
+      link,
+      picture_arm: arm,
+    });
+  },
+
+  /**
+   * The reader's group in the picture test (utils/wrapped/pictureTest.js),
+   * on each of their own stories: kept as the user property
+   * `wrapped_picture_test`, and sent as an event when it is first drawn.
+   */
+  pictureTest(test: string, arm: string, assigned: boolean) {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { wrapped_picture_test: arm });
+    if (assigned) trackEvent("wrapped_test_assigned", { test, arm });
+  },
+
+  /**
+   * "Make yours" at the end of someone else's story or the sample.
+   * `shareRef`: the tag of the shared link the visit came in on.
+   */
+  makeYours(from: "shared" | "sample", shareRef?: string | null) {
+    trackEvent("wrapped_make_yours", { from, share_ref: shareRef });
+  },
+
+  /**
+   * A chat uploaded on Wrapped became a story: a new Wrapped. Never the
+   * sample, a saved chat opened again or a reload. `shareRef`: the tag of
+   * the shared link this visit came in on, so the story counts for that
+   * share.
+   */
+  uploaded(shareRef?: string | null) {
+    trackEvent("wrapped_uploaded", { share_ref: shareRef });
+  },
+
+  /**
+   * The reader's answer to the AI question before their story, and which
+   * version of it they saw (utils/wrapped/picture.ts).
+   */
+  aiConsent(granted: boolean, version: string) {
+    trackEvent("ai_consent", {
+      granted,
+      surface: "wrapped",
+      consent_version: version,
+    });
+  },
+
+  /**
+   * The story's illustrated picture: drawn or not, how long it took, and
+   * whether it was drawn from the chat's messages or its roles alone.
+   */
+  picture(
+    // kept: shown again from this device, not drawn (no cost)
+    outcome: "ready" | "failed" | "kept",
+    durationMs: number,
+    from: "chat" | "roles",
+    reason?: string,
+  ) {
+    trackEvent("wrapped_picture", {
+      outcome,
+      duration_ms: Math.round(durationMs),
+      from,
+      reason,
+    });
   },
 
   /** A guess before a reveal. Which question and whether it was right. */
@@ -789,9 +967,21 @@ export const analyticsWrapped = {
     trackEvent("wrapped_sample_opened");
   },
 
-  resultsViewed(isShared: boolean) {
+  /**
+   * A story opened. `arm`: the reader's group in the picture test, on their
+   * own story. `shareRef`: on a shared story, the tag of the link it came
+   * from. An own story's view never carries it: the sample or a saved chat
+   * opened again would count as new Wrappeds (`uploaded` counts those).
+   */
+  resultsViewed(
+    isShared: boolean,
+    arm?: string | null,
+    shareRef?: string | null,
+  ) {
     trackEvent("wrapped_results_viewed", {
-      source: isShared ? "shared_link" : "own_upload",
+      origin: isShared ? "shared_link" : "own_upload",
+      picture_arm: arm,
+      share_ref: isShared ? shareRef : undefined,
     });
   },
 };
@@ -813,7 +1003,7 @@ export const analyticsLibrary = {
     chat: { isGroup: boolean; isNew: boolean; savedChats: number },
   ) {
     trackEvent("library_saved", {
-      source,
+      origin: source,
       chat_type: chat.isGroup ? "group" : "pair",
       // false when the upload was a chat already saved
       is_new: chat.isNew,
@@ -826,13 +1016,13 @@ export const analyticsLibrary = {
    * window or blocked storage: unavailable; a full disk: quota).
    */
   notKept(reason: LibraryNotKeptReason, source: string) {
-    trackEvent("library_not_kept", { reason, source });
+    trackEvent("library_not_kept", { reason, origin: source });
   },
 
   /** A saved chat was opened, and how many days since it last was. */
   opened(source: string, daysSinceOpened: number) {
     trackEvent("library_opened", {
-      source,
+      origin: source,
       days_since_opened: daysSinceOpened,
     });
   },
@@ -854,7 +1044,54 @@ export const analyticsLibrary = {
 export const analyticsSite = {
   /** A CTA that scrolls the visitor to an upload box rather than navigating. */
   jumpToUpload(source: string) {
-    trackEvent("jump_to_upload", { source });
+    trackEvent("jump_to_upload", { origin: source });
+  },
+
+  /**
+   * The export help opened from the upload box: opened (from the link, or
+   * after a file that wasn't a chat), "Can't find the file?" expanded, or
+   * its Select Chat File tapped.
+   */
+  exportHelp(
+    action: "open" | "cant_find" | "pick",
+    messenger: string,
+    source: string,
+    trigger?: "link" | "error",
+  ) {
+    trackEvent("export_help", { action, messenger, origin: source, trigger });
+  },
+
+  /**
+   * The upload flow behind "Try now": opened, an app picked (and whether it
+   * was the one preselected), the export steps left for the upload step, a
+   * file handed over, or closed before that (with the step it was on).
+   */
+  uploadFlow(
+    action:
+      | "open"
+      | "app"
+      | "skip"
+      | "steps_done"
+      | "sample"
+      | "file"
+      | "close"
+      | "picker"
+      | "chosen",
+    messenger: string,
+    surface: string,
+    detail?: {
+      preselected?: boolean;
+      step?: number;
+      from_step?: number;
+      /** Where the sample was opened: the box, the export steps or the upload step. */
+      from?: "box" | "steps" | "upload";
+      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, or a drop on it. */
+      entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
+      /** For "chosen": a file picker or a drop. */
+      method?: "picker" | "drop";
+    },
+  ) {
+    trackEvent("upload_flow", { action, messenger, surface, ...detail });
   },
 
   pwaInstall(outcome: "accepted" | "dismissed") {
@@ -867,7 +1104,7 @@ export const analyticsSite = {
 
   /** The PayPal donate button on the results page. */
   donateClicked(source: string) {
-    trackEvent("donate_clicked", { source });
+    trackEvent("donate_clicked", { origin: source });
   },
 };
 
@@ -888,6 +1125,7 @@ export function getAnalyticsIds(): {
   clientId?: string;
   sessionId?: string;
   contentGroup?: ContentGroup;
+  firstLanding?: string;
 } {
   if (!hasAnalyticsConsent()) return {};
 
@@ -913,6 +1151,15 @@ export function getAnalyticsIds(): {
     ? session.split(".")[2]?.replace(/^s/, "").split("$")[0]
     : undefined;
 
+  // The first_landing user property (setFirstLanding), so the purchase can
+  // say it too.
+  let firstLanding: string | null = null;
+  try {
+    firstLanding = window.localStorage.getItem(FIRST_LANDING_KEY);
+  } catch {
+    // Storage blocked: no first landing was kept either.
+  }
+
   // Only what was actually found: the callable SDK turns an undefined property
   // into a null on the wire, and a null id has no business reaching Stripe.
   return {
@@ -921,6 +1168,7 @@ export function getAnalyticsIds(): {
     ...(typeof window !== "undefined"
       ? { contentGroup: contentGroupFor(window.location.pathname) }
       : {}),
+    ...(firstLanding ? { firstLanding } : {}),
   };
 }
 

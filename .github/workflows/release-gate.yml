@@ -1,0 +1,36 @@
+# What a script can decide for certain about a PR before it goes live: no GA4
+# event disappears (scripts/release-check/gate.mjs). A partner can merge
+# anyway with the `release-override` label. The judgement calls are the local
+# AI review's (ai-review.yml); see docs/release-process.md.
+
+name: Release gate
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the PR against the release rules
+        if: github.event_name == 'pull_request'
+        env:
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/release-check/gate.mjs --base "$BASE_SHA" --head "$HEAD_SHA"
+      # In a merge queue the PR already passed this gate on the same diff.
+      - name: Merge queue
+        if: github.event_name == 'merge_group'
+        run: echo "Checked on the PR."

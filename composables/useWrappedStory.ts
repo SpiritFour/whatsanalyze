@@ -10,6 +10,8 @@ import {
   type CardSpec,
   renderCard,
   saveImage,
+  copyInGesture,
+  isIOS,
   shareImage,
 } from "~/utils/wrapped/shareCard";
 import {
@@ -19,8 +21,12 @@ import {
   formatHour,
   initial,
   shortName,
+  useStoryContext,
   useStoryControls,
 } from "~/utils/wrapped/story";
+import { refParam } from "~/utils/wrapped/pictureTest";
+import { wrappedPicture } from "~/utils/wrapped/picture";
+import { captionShareImage } from "~/utils/ai/shareImage";
 
 export const ROLE_EMOJI: Record<RoleId, string> = {
   nightOwl: "🦉",
@@ -40,9 +46,23 @@ export const ROLE_EMOJI: Record<RoleId, string> = {
 export interface StoryPerson extends HighlightPerson {
   /** The name as the slides print it. */
   short: string;
+  /** The reader, as they answered "Which one is you?". */
+  isMe: boolean;
 }
 
+/** The reader first, everyone else in the order they came. */
+export const meFirst = <T extends { isMe: boolean }>(list: T[]): T[] => [
+  ...list.filter((person) => person.isMe),
+  ...list.filter((person) => !person.isMe),
+];
+
 export type CardKind = "summary" | "age" | "roles" | "sync";
+
+/** A link to send with a share image, and the caption it goes in. */
+export interface ShareOptions {
+  link?: string | null;
+  text?: string;
+}
 
 // One switch for every card of a story: whoever hides the names on the
 // closing slide means the texting-age card too.
@@ -56,8 +76,12 @@ export function useWrappedStory() {
   const statsStore = useStatsStore();
   const { result } = storeToRefs(statsStore);
   const { t, locale } = useI18n();
+  const context = useStoryContext();
 
   const highlights = computed(() => result.value?.getHighlights ?? null);
+
+  /** The reader's name in the chat, when they said which one they are. */
+  const me = computed(() => context?.me?.name.value ?? null);
 
   const people = computed<StoryPerson[]>(() => {
     const list = highlights.value?.people ?? [];
@@ -76,6 +100,7 @@ export function useWrappedStory() {
       return {
         ...person,
         short,
+        isMe: person.name === me.value,
         topEmoji: person.topEmoji ? asEmoji(person.topEmoji) : null,
         ageEmoji: person.ageEmoji ? asEmoji(person.ageEmoji) : null,
       };
@@ -161,6 +186,7 @@ export function useWrappedStory() {
     result,
     highlights,
     people,
+    me,
     topEmojis,
     names,
     peopleCount,
@@ -190,10 +216,14 @@ export function useWrappedCard(kind: CardKind) {
   const { t, highlights, people, year, fmt, hideNames } = story;
   const runtimeConfig = useRuntimeConfig();
   const controls = useStoryControls();
+  // The reader's group in the picture test, on their own story
+  // (utils/wrapped/pictureTest.js): it goes on the shared link and the event.
+  const context = useStoryContext();
+  const pictureArm = () => context?.pictureArm?.value ?? null;
 
   const image = ref<Blob | null>(null);
   const previewUrl = ref("");
-  const status = ref<"" | "shared" | "saved" | "failed">("");
+  const status = ref<"" | "shared" | "saved" | "failed" | "linkCopied">("");
   const busy = ref(false);
 
   const host = computed(() => {
@@ -218,7 +248,10 @@ export function useWrappedCard(kind: CardKind) {
     };
 
     if (kind === "age") {
-      const aged = people.value.filter((person) => person.age !== null);
+      // In the slide's order, the reader first.
+      const aged = meFirst(
+        people.value.filter((person) => person.age !== null),
+      );
       if (!aged.length) return null;
       return {
         ...base,
@@ -234,7 +267,7 @@ export function useWrappedCard(kind: CardKind) {
     }
 
     if (kind === "roles") {
-      const cast = people.value.filter((person) => person.role);
+      const cast = meFirst(people.value.filter((person) => person.role));
       if (!cast.length) return null;
       return {
         ...base,
@@ -339,7 +372,18 @@ export function useWrappedCard(kind: CardKind) {
     const current = ++renderId;
     if (!import.meta.client || !spec.value) return;
     try {
-      const blob = await renderCard(spec.value);
+      // The finale shares the illustrated picture once it is drawn.
+      const picture = kind === "summary" ? wrappedPicture.value : null;
+      const blob = picture
+        ? await fetch(
+            await captionShareImage(picture.image, {
+              kicker: `WhatsApp Wrapped ${year.value}`,
+              title: story.chatTitle(hideNames.value),
+              caption: picture.caption,
+              footer: `${host.value}/wrapped`,
+            }),
+          ).then((response) => response.blob())
+        : await renderCard(spec.value);
       if (current !== renderId) return;
       image.value = blob;
       if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
@@ -349,7 +393,7 @@ export function useWrappedCard(kind: CardKind) {
       image.value = null;
     }
   };
-  watch(spec, render, { immediate: true });
+  watch([spec, wrappedPicture], render, { immediate: true });
   onBeforeUnmount(() => {
     renderId += 1;
     if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
@@ -358,32 +402,61 @@ export function useWrappedCard(kind: CardKind) {
   const fileName = computed(
     () => `whatsapp-wrapped-${year.value}-${kind}.${CARD_EXTENSION}`,
   );
+  /** The shared card is the illustrated picture (the finale's, once drawn). */
+  const isPicture = computed(
+    () => kind === "summary" && !!wrappedPicture.value,
+  );
+  // Tagged, so visits from a shared card can be counted per share, with the
+  // picture and without (analyticsWrapped.cardShared's `picture`).
   const shareText = computed(
     () =>
-      `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/`,
+      `${t("results.story.finale.shareText", { year: year.value })} https://${host.value}/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=${isPicture.value ? "picture" : "plain"}${refParam(pictureArm(), isPicture.value ? "picture" : "plain")}`,
   );
 
-  const share = async () => {
+  /**
+   * `link`: a link to send with the image (the finale's story link), and
+   * `text`, the caption it goes in. Android's share sheet takes them as the
+   * image's caption. On an iPhone the image goes alone (shareImage), so the
+   * link is copied in the same tap, before the sheet opens, for the reader
+   * to paste under the picture. Where there's no share sheet, the image is
+   * saved and the link copied too. Called from a click as well, with the
+   * click's event: that is no option.
+   */
+  const share = async (options?: ShareOptions | Event) => {
     if (!image.value) {
       status.value = "failed";
       return;
     }
+    const given =
+      typeof Event !== "undefined" && options instanceof Event
+        ? undefined
+        : (options as ShareOptions | undefined);
+    const link = given?.link || null;
+    const text = link ? (given?.text ?? link) : shareText.value;
+    // Inside the tap: nothing may be awaited before the share sheet opens.
+    const copiedFirst = link && isIOS() ? copyInGesture(link) : false;
     busy.value = true;
     status.value = "";
     // The story waits while the share sheet is up, so the slide being shared
     // is still there when it closes.
     controls.pause("share");
     try {
-      const outcome = await shareImage(
-        image.value,
-        fileName.value,
-        shareText.value,
-      );
+      const outcome = await shareImage(image.value, fileName.value, text);
       if (outcome === "cancelled") return;
-      status.value = outcome;
+      let linkCopied = copiedFirst;
+      if (link && outcome === "saved" && !linkCopied) {
+        linkCopied = await navigator.clipboard
+          ?.writeText(link)
+          .then(() => true)
+          .catch(() => false);
+      }
+      status.value = linkCopied ? "linkCopied" : outcome;
       analyticsWrapped.cardShared(
         kind,
         outcome === "shared" ? "native" : "download",
+        isPicture.value,
+        !!link,
+        pictureArm(),
       );
     } catch (error) {
       console.error("Could not share the card", error);
@@ -401,21 +474,30 @@ export function useWrappedCard(kind: CardKind) {
     }
     saveImage(image.value, fileName.value);
     status.value = "saved";
-    analyticsWrapped.cardShared(kind, "download");
+    analyticsWrapped.cardShared(
+      kind,
+      "download",
+      isPicture.value,
+      false,
+      pictureArm(),
+    );
   };
 
   const statusText = computed(() =>
-    status.value === "saved"
-      ? t("results.story.card.saved")
-      : status.value === "failed"
-        ? t("results.story.card.failed")
-        : "",
+    status.value === "linkCopied"
+      ? t("results.story.finale.linkCopiedPaste")
+      : status.value === "saved"
+        ? t("results.story.card.saved")
+        : status.value === "failed"
+          ? t("results.story.card.failed")
+          : "",
   );
 
   return {
     ready: computed(() => !!image.value),
     previewUrl,
     busy,
+    isPicture,
     share,
     save,
     statusText,

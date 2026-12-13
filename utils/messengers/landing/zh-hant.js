@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "{messenger} AI 聊天分析工具",
   upload: "將您的 {messenger} 聊天匯出檔案拖曳到這裡",
   pdfTitle: "將您的 {messenger} 聊天儲存為 PDF",
   faqTitle: "關於 {messenger} 聊天的常見問題",

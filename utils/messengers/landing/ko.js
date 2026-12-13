@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "{messenger} AI 채팅 분석기",
   upload: "여기에 {messenger} 대화 내보내기 파일을 끌어 놓으세요",
   pdfTitle: "{messenger} 대화를 PDF로 저장하기",
   faqTitle: "{messenger} 대화 관련 자주 묻는 질문",

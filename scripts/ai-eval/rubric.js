@@ -7,7 +7,7 @@
  * - format: every field there, in its size, nothing broken (JSON, tags);
  * - grounding: quotes are really in the chat, people are its placeholders,
  *   no first names or dates the chat doesn't have;
- * - language: prose in the language asked for;
+ * - language: prose in the language asked for, and in its script;
  * - usefulness: items with a concrete detail from the chat, minus stock
  *   phrases and repeats. A proxy: the eval adds a judged score on top.
  */
@@ -93,12 +93,14 @@ export function readingTexts(insights) {
   return out;
 }
 
-const QUOTE = /["“”„«»]([^"“”„«»\n]{4,240})["“”«»]/g;
+/** In quotation marks, or in the brackets Japanese quotes with. */
+const QUOTE =
+  /["“”„«»]([^"“”„«»\n]{4,240})["“”«»]|[「『]([^「」『』\n]{2,240})[」』]/g;
 
 /** Quoted passages in a text: what the reading presents as said in the chat. */
 export const quotesIn = (text) =>
   [...String(text).matchAll(QUOTE)]
-    .map((m) => m[1].trim())
+    .map((m) => (m[1] ?? m[2]).trim())
     .filter(
       (q) => normalize(q).split(" ").length >= 2 || normalize(q).length >= 8,
     );

@@ -34,6 +34,58 @@ export interface PurchaseEvent {
   sessionId?: string;
   /** wrapped/analyzer/tools — GA4's Content group, set where checkout began. */
   contentGroup?: string;
+  /** The page the checkout started from; renewals keep the original one. */
+  sourcePage?: string;
+  /** The visitor's first_landing user property, kept from checkout. */
+  firstLanding?: string;
+  /** First subscription invoice, a renewal, or the one-time PDF. */
+  billingReason: "new" | "renewal" | "one_time";
+}
+
+/**
+ * A subscription invoice's Stripe billing_reason as the purchase's
+ * billing_reason: the first invoice is "new", a cycle is "renewal".
+ */
+export const invoiceBillingReason = (
+  reason?: string | null,
+): "new" | "renewal" => (reason === "subscription_cycle" ? "renewal" : "new");
+
+/** The Measurement Protocol body for a purchase. Pure, so it can be tested. */
+export function purchasePayload(event: PurchaseEvent) {
+  const value = (event.amountMinorUnits ?? 0) / 100;
+  const currency = (event.currency || "eur").toUpperCase();
+
+  const params: Record<string, unknown> = {
+    transaction_id: event.transactionId,
+    value,
+    currency,
+    items: [
+      {
+        item_id: event.item.id,
+        item_name: event.item.name,
+        price: value,
+        quantity: 1,
+      },
+    ],
+    // Without these two the event is not tied to the browser's session, and
+    // GA4 leaves it out of the session-scoped reports.
+    session_id: event.sessionId,
+    engagement_time_msec: 1,
+  };
+
+  if (!event.sessionId) delete params.session_id;
+  if (event.contentGroup) params.content_group = event.contentGroup;
+  if (event.sourcePage) params.source_page = event.sourcePage;
+  params.billing_reason = event.billingReason;
+
+  return {
+    client_id: event.clientId,
+    // A user property, as the browser sets it, so it fills the same dimension.
+    ...(event.firstLanding
+      ? { user_properties: { first_landing: { value: event.firstLanding } } }
+      : {}),
+    events: [{ name: "purchase", params }],
+  };
 }
 
 /**
@@ -65,29 +117,8 @@ export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
     return;
   }
 
-  const value = (event.amountMinorUnits ?? 0) / 100;
-  const currency = (event.currency || "eur").toUpperCase();
-
-  const params: Record<string, unknown> = {
-    transaction_id: event.transactionId,
-    value,
-    currency,
-    items: [
-      {
-        item_id: event.item.id,
-        item_name: event.item.name,
-        price: value,
-        quantity: 1,
-      },
-    ],
-    // Without these two the event is not tied to the browser's session, and
-    // GA4 leaves it out of the session-scoped reports.
-    session_id: event.sessionId,
-    engagement_time_msec: 1,
-  };
-
-  if (!event.sessionId) delete params.session_id;
-  if (event.contentGroup) params.content_group = event.contentGroup;
+  const body = purchasePayload(event);
+  const { value, currency } = body.events[0].params;
 
   try {
     const res = await fetch(
@@ -96,10 +127,7 @@ export async function sendPurchaseEvent(event: PurchaseEvent): Promise<void> {
       )}&api_secret=${encodeURIComponent(apiSecret)}`,
       {
         method: "POST",
-        body: JSON.stringify({
-          client_id: event.clientId,
-          events: [{ name: "purchase", params }],
-        }),
+        body: JSON.stringify(body),
       },
     );
 

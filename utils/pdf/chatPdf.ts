@@ -20,6 +20,7 @@ import {
   prepareChatMessages,
 } from "~/utils/pdf/chatView";
 import { charactersOf, fontsFor, loadChatFont } from "~/utils/pdf/chatFonts";
+import { loadScriptFonts, localeSamples } from "~/utils/pdf/scriptFonts";
 import {
   analyseChat,
   chatAnalysisCss,
@@ -140,13 +141,31 @@ export async function renderChatViewPdf(
   if (fontId !== options.font) options = { ...options, font: fontId };
   const font = await loadChatFont(fontId);
 
+  // Everything the document will say, for the fonts its letters need beyond
+  // the default one (Japanese, Korean, Chinese, Hebrew): the chat, and the
+  // words around it in the reader's language, dates and times included.
+  const documentLabels = labels(messages.length, all.length);
+  const scriptFonts = await loadScriptFonts(
+    [
+      ...messages.map((message: any) => message.message),
+      ...participants,
+      title,
+      options.cover?.title,
+      options.cover?.dedication,
+      ...stringsIn(documentLabels),
+      ...Object.values(transcripts),
+      ...localeSamples(locale),
+    ],
+    locale,
+  );
+
   const builder = await PdfBuilder.create({
     geometry,
     css:
       chatViewCss(options, "pdf") +
       chatPagesCss(options, contentHeightPx(geometry)) +
       chatAnalysisCss(options),
-    fonts: font ? [font] : [],
+    fonts: [...(font ? [font] : []), ...scriptFonts],
     background: {
       value: style.page,
       chapters: { [COVER_CHAPTER]: coverColor(options) },
@@ -168,7 +187,6 @@ export async function renderChatViewPdf(
   });
 
   try {
-    const documentLabels = labels(messages.length, all.length);
     const state: ChatViewState = {
       previousDay: "",
       previousAuthor: "",
@@ -219,7 +237,11 @@ export async function renderChatViewPdf(
         batch,
         attachments,
         participants,
-        { showMedia: options.showMedia, transcripts },
+        {
+          showMedia: options.showMedia,
+          transcripts,
+          mediaLabels: documentLabels.media,
+        },
       );
       const isFirst = start === 0;
       const isLast = start + batch.length >= messages.length;
@@ -296,6 +318,16 @@ export async function renderChatViewPdf(
   } finally {
     builder.destroy();
   }
+}
+
+/** Every string in a value: the labels' words. */
+function stringsIn(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(stringsIn);
+  if (value && typeof value === "object") {
+    return Object.values(value).flatMap(stringsIn);
+  }
+  return [];
 }
 
 /** "2021-03" as "March 2021" in the reader's language. */

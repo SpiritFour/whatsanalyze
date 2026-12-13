@@ -113,7 +113,7 @@ test.describe("are they losing interest?", () => {
 
   test("fits a phone screen @mobile", async ({ page }) => {
     await page.goto(PAGE);
-    await page.locator(".btn-ghost").click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(results(page)).toBeVisible();
 
     const overflow = await page.evaluate(

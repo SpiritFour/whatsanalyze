@@ -40,6 +40,48 @@ export default {
     ctaNote: "在瀏覽器中讀取 · .zip 或 main.jsonl · 免費統計",
   },
   exportGuidePage: {
+    compareEyebrow: "其他工具",
+    compareTitle: "WhatsAnalyze 與其他工具比較",
+    compareText:
+      "匯出之後，很多人也會看看這些工具。每個工具讀取什麼、聊天是否留在你的裝置上、你會得到什麼，以及費用多少。",
+    compareBrandonLink: "WhatsAnalyze 與 What Brandon Thinks 詳細比較",
+    compareSourceLead: "依各工具自己的網頁，於 {date} 查閱：",
+    compare: {
+      reads: {
+        label: "讀取內容",
+        us: "WhatsApp 本身的匯出檔（.zip 或 .txt）",
+        exporter:
+          "主要是手機的 WhatsApp 資料庫（Android 需要金鑰），或在電腦上建立的 iPhone 備份",
+        chatgpt: "你上傳的匯出檔",
+        brandon: "你上傳的匯出檔或螢幕錄影",
+        chatstats: "你上傳的匯出檔",
+      },
+      local: {
+        label: "聊天留在你的裝置上",
+        us: "是。只有在你選擇雲端 AI 時，它才會收到匿名化的片段，由 Anthropic 或 OpenAI 處理",
+        exporter: "是：在你自己的電腦上執行",
+        chatgpt:
+          "否：上傳到 OpenAI。Free、Plus 和 Pro 方案若不關閉，可能用於訓練模型",
+        brandon: "否：上傳到其伺服器，在你最後一份報告後 7 天內刪除",
+        chatstats: "否：上傳到其伺服器。AI 摘要由 Claude、GPT 或 Grok 產生",
+      },
+      gets: {
+        label: "你會得到",
+        us: "統計、AI 對聊天的回答、聊天記錄 PDF、法庭證據 PDF",
+        exporter: "HTML、JSON 或文字格式的聊天記錄",
+        chatgpt: "針對聊天提出的任何問題的回答",
+        brandon: "一份 AI 對你聊天看法的報告",
+        chatstats: "統計、活動熱圖和 AI 摘要",
+      },
+      price: {
+        label: "價格",
+        us: "統計與裝置上的 AI 免費。PDF 一次性 {pdfPrice}，Pro 每月 {proPrice}",
+        exporter: "免費開源（MIT 授權）",
+        chatgpt: "Free 方案：每天上傳 3 個檔案",
+        brandon: "沒有單一價格：依國家和聊天而定，付款前顯示",
+        chatstats: "免費：上傳 3 個聊天。付費方案每月 $5 起",
+      },
+    },
     heroCta: "已經匯出了？開啟你的聊天",
     checkedNote: "步驟已於 {date} 對照 WhatsApp 說明中心確認",
     phoneTitle: "iPhone 和 Android 逐步說明",
@@ -165,8 +207,19 @@ export default {
       "預覽：顯示 {total} 則中的 {shown} 則。完整 PDF 包含全部訊息。",
     mediaNotLoaded:
       "不顯示照片：這個聊天是在沒有媒體的情況下還原的。請重新拖曳匯出檔，以納入照片。",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "已省略相片",
+      video: "已省略影片",
+      voice: "已省略語音訊息",
+      sticker: "已省略貼圖",
+      gif: "已省略 GIF",
+      file: "已省略檔案",
+      contact: "已省略聯絡人",
+      deleted: "此訊息已刪除",
+    },
     cover: {
-      eyebrow: "WhatsApp 聊天",
+      eyebrow: "{app} 聊天",
       messages: "則訊息",
       days: "天",
       people: "人",
@@ -769,7 +822,6 @@ export default {
   name: "請輸入姓名",
   email: "請輸入有效的電子郵件",
   rating: "請選擇評分",
-  known: "認識來源：",
   backupWhatsApp: "備份你的 WhatsApp 資料",
   exportAsPDF: "將聊天儲存為 PDF",
   convertToPDF: "將你匯出的 WhatsApp 資料轉換為 PDF",
@@ -808,6 +860,15 @@ export default {
   pdfMediaIncluded: "已包含 {total} 個媒體檔案中的 {found} 個",
   pdfMediaMissing:
     "匯出檔中缺少此聊天所參照的 {missing} 個檔案。PDF 可以列出它們，但無法顯示。若要納入這些檔案，請在 WhatsApp 中重新匯出聊天，並選擇「包含媒體」。",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "PDF 還無法印出這段聊天的語言",
+    languages: "PDF 字型還沒有的文字：{languages}",
+    body: "預覽使用你裝置上的字型，所以看起來正常。PDF 使用自己的字型，還沒有這種語言的文字，你的訊息會變成空白。所以我們暫時不提供這段聊天的 PDF。",
+    imageHint: "把結果存成圖片可以正常使用：請點上方的「{button}」。",
+    toolNote:
+      "下方預覽看起來正常，但 PDF 會把你的訊息印成空白，所以這段聊天暫時不提供下載。",
+  },
   pdfStyleCourtHint:
     "樸素的黑白逐字稿，附帶完整性雜湊、附件索引與簽名頁，專為法院與主管機關設計。",
   pdfStyleCourtFeature1: "附有精確時間戳記的編號行（YYYY-MM-DD HH:mm:ss）",
@@ -1086,31 +1147,6 @@ export default {
   subscriptionPriceAfter: "每月 {price}",
   chooseSubscription: "立即訂閱",
   then: "之後",
-  heroTitle: "WhatsApp 年度回顧 {currentYear}",
-  heroSubtitle:
-    "你的 WhatsApp 一年，化為亮眼洞察！找出你最常聊天的好友、最活躍的時段，以及你們對話中的有趣事實。",
-  analyzeSafely:
-    "安心分析你的聊天：所有處理都在你的瀏覽器中本機完成，你的資料絕不會離開你的裝置。",
-  ctaButton: "開始使用",
-  featuresTitle: "你的 WhatsApp 年度回顧包含什麼？",
-  featuresList: {
-    topChatters: "📊 最常聊天的對象：看看今年你最常和誰聊天。",
-    peakTimes: "⏰ 高峰時段：發現你最活躍的時候。",
-    mostUsedEmojis: "😂 最常用的表情符號：找出讓你停不下來的表情符號。",
-    messageInsights: "💬 訊息洞察：查看訊息數、字數，以及隨時間變化的模式。",
-    groupChats: "👥 群組聊天：深入了解群組動態，找出最愛發言的人。",
-  },
-  ctaSectionTitle: "探索你的 WhatsApp 故事",
-  ctaSectionText:
-    "好奇今年你最常傳訊息給誰，或是你最常用的表情符號是什麼嗎？只要點一下，就能發現有趣的事實、隱藏的模式，以及你 WhatsApp 聊天中的精彩洞察。",
-  funFactsTitle: "關於 WhatsApp 聊天的有趣事實",
-  funFactsIntro:
-    "你知道一般人每天在 WhatsApp 上傳超過 42 則訊息嗎？或是表情符號佔了所有訊息的 20% 以上？",
-  funFactsList: {
-    longestChat: "🎉 最長的群組聊天不間斷進行了超過 36 小時！",
-    topEmoji: "😂 {currentYear} 年最常用的表情符號？就是笑到流淚的那張臉！",
-    busiestDay: "📅 WhatsApp 全年最忙碌的一天：跨年夜。",
-  },
   toolsHub: {
     supportTitle: "聽起來很嚴重。你不必獨自面對。",
     supportText:
@@ -1209,12 +1245,13 @@ export default {
     heroTitle: "幾秒鐘分析你的 {messenger}",
     heroMessenger: "{messenger} 聊天",
     worksWith: "支援",
+    moreMessengers: "顯示另外 {count} 個應用程式",
     howToExport: "如何匯出你的 {messenger} 聊天",
     wrappedButton: "查看你的故事",
     wrappedNav: "年度回顧 — 將聊天化為故事",
     heroEyebrow: "WhatsApp 聊天分析器",
     heroSubtitle:
-      "拖入你的聊天匯出檔，即可看見誰最愛說話、你們通常什麼時候傳訊息，以及聊的是什麼。所有內容都在你的瀏覽器中讀取，不會上傳任何資料。",
+      "看看誰傳最多訊息、什麼時候傳、聊些什麼。聊天內容只在你的瀏覽器中讀取，絕不上傳。",
     resultsEyebrow: "你的聊天",
     resultsTitle: "你的分析結果",
     sampleResultsTitle: "範例聊天分析",
@@ -1254,11 +1291,147 @@ export default {
     messagesAnalyzedIn: "{count} 則訊息 • 分析耗時 {time} 毫秒",
     messagesRestored: "{count} 則訊息 • 無需重新上傳",
     dismiss: "關閉",
+    exportHelp: {
+      open: "怎麼取得聊天檔案？",
+      title: "取得你的 {messenger} 聊天檔案",
+      intro: "大約一分鐘。在手機上照著步驟做，然後回到這個頁面。",
+      remember:
+        "儲存檔案時記下資料夾，例如「我的 iPhone」或「下載」。等一下就從那裡選取。",
+      cantFind: "找不到檔案？",
+      tipIphone:
+        "iPhone：點「選擇聊天檔案」，再點「瀏覽」，打開你儲存的資料夾。iCloud 雲碟裡的檔案點一下就會下載。",
+      tipUnzipped: "如果手機把檔案解壓縮了，打開資料夾，選裡面的 .txt 檔案。",
+      tipAndroid:
+        "Android：到「下載」裡找。或把這個網站加到主畫面，就能把匯出的檔案直接分享給 WhatsAnalyze。",
+      tipComputer:
+        "在電腦上：先在手機匯出，把檔案傳給自己（電子郵件、AirDrop 或雲端硬碟），儲存後拖進框內。",
+      afterError: "不確定要選哪個檔案？看看怎麼匯出",
+      close: "關閉",
+      introOther: "在 App 中照著步驟做，然後回到這個頁面。",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "在手機上",
+        computer: "在電腦上",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "開啟 Signal，點選左上角的大頭貼，然後點選「設定」。",
+            "點選「聊天」→「匯出聊天」，並用 Face ID、Touch ID 或密碼確認。",
+            "選擇「匯出不含媒體」。若要保留照片和語音訊息，選擇「匯出含媒體」。",
+            "點選「選擇資料夾」，在「檔案」App 中選擇「我的 iPhone」並確認。",
+            "聊天匯出完成後，回到這裡，點「選擇聊天檔案」，打開 signal-export 資料夾。",
+            "選擇 main.jsonl，再選你要的聊天。匯出檔包含所有聊天，只會分析你選的那一個。",
+          ],
+          android: [
+            "開啟 Signal，點選大頭貼，然後點選「設定」。",
+            "點選「聊天」→「匯出聊天紀錄」，並用指紋、臉部辨識或螢幕鎖解鎖。",
+            "選擇「匯出不含媒體」。若要保留照片和語音訊息，選擇「匯出含媒體」。",
+            "點選「選擇資料夾」，選「下載」，並允許 Signal 使用它。",
+            "出現「聊天匯出完成」後，回到這裡，點「選擇聊天檔案」，打開「下載」中的 signal-export 資料夾。",
+            "選擇 main.jsonl，再選你要的聊天。找不到「匯出聊天紀錄」？請到 Play 商店更新 Signal。",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram 只能在電腦上的 Telegram Desktop (desktop.telegram.org) 匯出聊天。請安裝並登入。",
+            "開啟聊天，選擇 ⋮ →「匯出聊天紀錄」。",
+            "在「格式」選擇「機器可讀的 JSON」。需要的話，在「媒體」勾選語音訊息或照片。",
+            "按「匯出」，等待完成。",
+            "回到這裡，選擇 result.json。若要保留媒體，把整個匯出資料夾壓縮成 ZIP 再選取。",
+          ],
+        },
+        facebook: {
+          any: [
+            "在 Facebook 的設定中開啟「帳號中心」，或在瀏覽器前往 accountscenter.facebook.com。",
+            "選擇「你的資訊和權限」→「匯出你的資訊」。部分帳號會顯示「下載你的資訊」。",
+            "選擇你的 Facebook 個人檔案，然後選擇「匯出到裝置」。",
+            "勾選「訊息」，選擇日期範圍，並將格式設為 JSON。開始匯出。",
+            "Facebook 會準備檔案，完成後通知你，可能需要一段時間。之後下載 ZIP 檔。",
+            "回到這裡，選擇 ZIP 檔，再選擇對話。",
+          ],
+        },
+        instagram: {
+          any: [
+            "在 Instagram 開啟你的個人檔案，點選 ☰ 並開啟「帳號中心」，或在瀏覽器前往 accountscenter.instagram.com。",
+            "選擇「你的資訊和權限」→「匯出你的資訊」。部分帳號會顯示「下載你的資訊」。",
+            "選擇你的 Instagram 個人檔案，然後選擇「匯出到裝置」。",
+            "勾選「訊息」，選擇日期範圍，並將格式設為 JSON。開始匯出。",
+            "Instagram 會準備檔案，完成後通知你，可能需要一段時間。之後下載 ZIP 檔。",
+            "回到這裡，選擇 ZIP 檔，再選擇對話。",
+          ],
+        },
+        line: {
+          phone: [
+            "在 LINE 中開啟對話，點選上方角落的 ≡。",
+            "點選「設定」→「匯出聊天紀錄」。部分版本會顯示「其他設定」→「匯出聊天紀錄」。",
+            "把 .txt 檔儲存到手機，或傳給自己。",
+            "回到這裡，點「選擇聊天檔案」，選取 .txt 檔。",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "在 KakaoTalk 中開啟聊天室，點選 ≡，再點 ⚙ 設定圖示。",
+            "點選「匯出訊息」。「僅傳送文字」會產生 .txt 檔；儲存所有訊息則會把照片和影片放入 ZIP。",
+            "把檔案儲存到手機，或傳給自己。",
+            "回到這裡，點「選擇聊天檔案」，選取 .txt 檔或 ZIP。",
+          ],
+          computer: [
+            "Windows 版 KakaoTalk 會把聊天室匯出成 .txt 檔，Mac 版則是 .csv 檔。",
+            "在 App 中匯出聊天室，再把檔案拖進這裡的框內。",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "要哪一個聊天？",
     intro: "此匯出檔包含多個聊天。請選擇要開啟的聊天，它會留在這台裝置上。",
     messages: "{count} 則訊息",
+  },
+  uploadFlow: {
+    skip: "直接上傳",
+    reportTitle: "取得你的 {messenger} 分析報告",
+    direct: "點此直接上傳",
+    showSample: "先看範例",
+    privateLine: "100% 私密 – 資料留在你的裝置上",
+    tryNow: "立即分析你的聊天",
+    titles: {
+      ai: "取得你的 {messenger} AI 聊天報告",
+      pdf: "把你的 {messenger} 聊天轉成 PDF",
+      court: "取得你的 {messenger} 聊天證據 PDF",
+      words: "取得你的 {messenger} 用詞報告",
+      messages: "計算你的 {messenger} 聊天訊息",
+      heatmap: "取得你的 {messenger} 活動熱圖",
+      inactivity: "取得你的 {messenger} 沉默期報告",
+      wrapped: "取得你的 {messenger} Wrapped",
+    },
+    ctas: {
+      ai: "用 AI 分析聊天",
+      pdf: "建立我的 PDF",
+      court: "建立證據 PDF",
+      wrapped: "建立我的 Wrapped",
+    },
+    sample: "看看範例聊天",
+    progress: "第 {step} 步，共 {total} 步",
+    back: "返回",
+    close: "關閉",
+    appTitle: "你的聊天來自哪個 App？",
+    appText: "我們會告訴你如何取得檔案。",
+    stepsTitle: "取得你的 {messenger} 聊天檔案",
+    haveFile: "我已經有檔案了",
+    pickTitle: "選擇你的聊天檔案",
+    pickText: "你剛剛儲存的檔案。",
+    stepsAgain: "再看一次步驟",
+    privacy: "只在你的瀏覽器中讀取，不會上傳任何資料。",
+    reading: "正在讀取 {count} 則訊息…",
+    read: "已讀取 {count} 則訊息",
+  },
+  whoAreYou: {
+    title: "哪一位是你？",
+    text: "讓你的訊息顯示為你的：在聊天、PDF、AI 和 Wrapped 中。只存在這部裝置上。",
+    skip: "略過",
   },
   library: {
     saved: "已儲存在這台裝置上",
@@ -1271,6 +1444,7 @@ export default {
     panelOpen: "保存在這台裝置上的內容",
     yourChats: "你的聊天",
     open: "開啟",
+    more: "更多選項",
     continueIn: "在 {tool} 中繼續",
     forget: "移除",
     forgetConfirm: "要在這台裝置上移除「{name}」嗎？",
@@ -1343,6 +1517,28 @@ export default {
     sendWhatsApp: "在 WhatsApp 中傳送",
     sendBack: "返回",
     sendDone: "WhatsApp 正在開啟：請在那裡選擇你與{name}的聊天並傳送。",
+    shareTitle: "分享這份分析",
+    shareTextCard: "把你的解讀做成卡片，附上完整分析的連結。",
+    shareTextPlain: "用私人連結傳送完整分析。",
+    shareButton: "分享連結",
+    shareCopy: "複製連結",
+    shareCopiedCard: "已複製連結。貼到聊天中，卡片就會顯示為預覽。",
+    shareDrawing: "正在繪製你的卡片…",
+    shareTryStyle: "試試其他風格",
+    shareRetry: "再試一次",
+    shareLastPicture: "今天的最後一張卡片",
+    sharePicturesLeft: "今天還剩 {left} 張",
+    shareNoMore: "明天可以再做更多卡片",
+    shareCardFailed: "卡片無法繪製。沒有卡片，連結也能使用。",
+    shareCardRefused: "這段聊天無法繪製，但連結可以使用。",
+    sharePrivacyCard:
+      "卡片由 OpenAI 根據分析中的角色、氛圍、話題和一個時刻繪製，絕不使用名字或聊天訊息。分享後，卡片和那句話會成為連結的預覽：任何拿到連結的人都能在 30 天內看到。分析內容本身仍然是端對端加密。",
+    sharePrivacyPlain: "連結經過端對端加密：只有擁有完整連結的人才能打開。",
+    shareMessage: "AI 眼中的我們的聊天：",
+    sharePreviewAbout:
+      "AI 讀了我們的聊天：誰是誰、我們怎麼聊、聊些什麼。點開看完整分析。",
+    imageKicker: "AI 眼中的我們的聊天",
+    imageAlt: "聊天插圖：{vibe}",
     sendFineprint:
       "連結已加密，只有擁有完整連結的人才能開啟。它包含這份解讀，而非聊天本身。",
     sendMessageBetter:
@@ -1426,6 +1622,7 @@ export default {
     privateDownload: "在這台裝置上執行，需下載約 {gb} GB",
     privateDownloaded: "在這台裝置上執行，已下載",
     privateUnavailable: "在這台裝置上執行，此處無法使用",
+    privateEnglish: "解讀會以英文呈現：裝置上的小型模型不支援中文",
     localTitle: "改在這台裝置上執行",
     localTag: "最高隱私・可離線運作",
     localPro1: "內容完全不會離開你的裝置——連匿名化後的內容也不會",
@@ -1568,6 +1765,12 @@ export default {
       "只要點幾下，就能從 WhatsApp 匯出你的聊天，然後選擇檔案。你的第一份解讀是免費預覽，約 20 秒即可完成，而且聊天會先在你的裝置上匿名化，AI 才會看到。",
     sampleYoursButton: "選擇我的聊天檔案",
     sampleYoursGuide: "還沒有匯出檔？教你怎麼做",
+    sampleNoteLocal:
+      "範例聊天：私密模式的解讀已用其模型事先產生，因此試用時無需下載。",
+    privateSample: "範例已就緒，無需下載",
+    sampleReportLocal:
+      "這是私密模式的模型（{model}）對範例聊天寫下的內容，事先產生且未經修改。用你自己的聊天時，模型會下載一次（約 {gb} GB），並在你的裝置上讀取聊天。",
+    compareLocal: "與私密模式比較",
     coachSampleIntro: "試試其中一個：",
     coachSampleDraft: "{name}的草稿",
     coachNoteSample:

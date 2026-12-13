@@ -136,6 +136,78 @@ describe("classifyQuestion", () => {
   });
 });
 
+describe("languages the search reads beyond the first six", () => {
+  /** Made up: one booking per language, among small talk. */
+  const messages = [
+    ["Person A", "おはよう！今日も寒いね"],
+    ["Person B", "京都の旅館、予約したよ"],
+    ["Person A", "早安，今天好冷"],
+    ["Person B", "花蓮的民宿訂好了"],
+    ["Person A", "좋은 아침! 오늘 춥다"],
+    ["Person B", "부산 숙소 예약했어"],
+    ["Person A", "सुप्रभात, आज बहुत ठंड है"],
+    ["Person B", "मैंने गोवा का होटल बुक कर दिया"],
+    ["Person A", "בוקר טוב, קר היום"],
+    ["Person B", "הזמנתי צימר בגליל"],
+  ].map(([a, x], i) => ({ t: start + i * DAY, a, x }));
+  const index = buildIndex(messages);
+
+  it("cuts Chinese, Japanese and Korean into pairs of characters", () => {
+    // Hiragana is mostly grammar; Korean's particles ride along in a pair.
+    expect(terms("京都の旅館、予約したよ")).toEqual(["京都", "旅館", "予約"]);
+    expect(terms("花蓮的民宿")).toEqual(["花蓮", "蓮的", "的民", "民宿"]);
+    expect(terms("부산 숙소를")).toEqual(["부산", "숙소", "소를"]);
+  });
+
+  it("keeps Devanagari's vowel signs and drops Hebrew's vowel points", () => {
+    expect(terms("गोवा का होटल")).toEqual(["गोवा", "होटल"]);
+    expect(terms("צִימֶר בגליל")).toEqual(["צימר", "בגליל"]);
+  });
+
+  it.each([
+    ["京都の旅館はいつ予約した？", "京都"],
+    ["我們什麼時候訂花蓮的民宿？", "花蓮"],
+    ["부산 숙소 언제 예약했어?", "부산"],
+    ["गोवा का होटल कब बुक किया?", "गोवा"],
+    ["מתי הזמנו צימר?", "צימר"],
+  ])("asks when, and finds it: %s", (question, place) => {
+    const plan = classifyQuestion(question, index);
+    expect(plan.scope).toBe("specific");
+    expect(plan.why).toContain("asks");
+    expect(messages[search(index, plan.terms)[0].i].x).toContain(place);
+  });
+
+  it("reads their dates", () => {
+    expect(namedDates("2025年3月12日に何があった？")).toEqual([
+      { year: 2025, month: 2, day: 12 },
+    ]);
+    expect(namedDates("3월 12일에 뭐 했어?")).toEqual([
+      { year: null, month: 2, day: 12 },
+    ]);
+    expect(namedDates("七夕是7月嗎？")).toEqual([
+      { year: null, month: 6, day: null },
+    ]);
+    expect(namedDates("2024 में क्या हुआ?")).toEqual([
+      { year: 2024, month: null, day: null },
+    ]);
+    expect(namedDates("מה קרה ב-2024?")).toEqual([
+      { year: 2024, month: null, day: null },
+    ]);
+  });
+
+  it("leaves a question about the whole chat global", () => {
+    for (const question of [
+      "もっと仲良くなるにはどうしたらいい？",
+      "我們的關係怎麼樣？",
+      "누가 더 노력해?",
+      "हम में से कौन ज़्यादा कोशिश करता है?",
+      "מי משקיע יותר?",
+    ]) {
+      expect(classifyQuestion(question, index).scope).toBe("global");
+    }
+  });
+});
+
 describe("pickExcerpts", () => {
   const messages = chat();
   const index = buildIndex(messages);

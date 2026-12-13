@@ -209,7 +209,7 @@ test("sends a reading about the two of them, and the other person gets their own
 
   const events = await gaEvents(otherPerson);
   expect(events.find((e) => e.name === "ai_analysis_started").params).toEqual(
-    expect.objectContaining({ ai_question: "better", source: "shared" }),
+    expect.objectContaining({ ai_question: "better", origin: "shared" }),
   );
   expect(events.filter((e) => e.name === "ai_share_converted")).toEqual([
     {
@@ -395,7 +395,9 @@ test.describe("one-sided readings stay with the reader", () => {
       await getReading(page);
       // The ordinary share link is still there; sending to them is not.
       await expect(
-        page.getByRole("button", { name: /Create link and/ }),
+        page
+          .getByRole("region", { name: "Share this analysis" })
+          .getByRole("button", { name: /^(Copy|Share) link$/ }),
       ).toBeVisible();
       await expect(sendCard(page)).toHaveCount(0);
       await expect(
@@ -432,7 +434,7 @@ test.describe("one-sided readings stay with the reader", () => {
   test("the sample chat isn't anyone's to send", async ({ page }) => {
     await page.clock.install();
     await page.goto("/tools/ai-chat-analyzer/");
-    await page.getByRole("button", { name: "Try With Sample Chat" }).click();
+    await page.getByRole("button", { name: "See a sample chat" }).click();
     await expect(page.locator("#ai-choose")).toBeVisible();
     await page
       .getByRole("button", { name: "How could we communicate better?" })

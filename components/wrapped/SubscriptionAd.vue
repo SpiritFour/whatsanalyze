@@ -149,7 +149,7 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { fetchWrappedCheckoutUrl } from "~/utils/subscription";
+import { fetchWrappedCheckoutUrl, goToCheckout } from "~/utils/subscription";
 import { INTRO_PRICE, SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 
 const isStarting = ref(false);
@@ -176,16 +176,16 @@ const startSubscription = async () => {
   try {
     isStarting.value = true;
 
-    const url = await fetchWrappedCheckoutUrl();
-
-    if (!url) {
-      throw new Error(t("home.subscriptionAd.errors.checkoutLinkMissing"));
-    }
-
-    window.location.assign(url);
+    await goToCheckout({
+      checkoutType: "subscription",
+      source: "subscription_ad",
+      fetchUrl: fetchWrappedCheckoutUrl,
+    });
   } catch (err: any) {
     checkoutError.value =
-      err?.message || t("home.subscriptionAd.errors.general");
+      err?.message === "no-url"
+        ? t("home.subscriptionAd.errors.checkoutLinkMissing")
+        : t("home.subscriptionAd.errors.general");
     console.error("Stripe checkout error:", err);
   } finally {
     isStarting.value = false;

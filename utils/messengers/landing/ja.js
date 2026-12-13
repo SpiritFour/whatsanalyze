@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "{messenger}のAIチャット分析",
   upload: "{messenger} のチャットのエクスポートファイルをここにドロップ",
   pdfTitle: "{messenger} のチャットを PDF で保存",
   faqTitle: "{messenger} のチャットに関するよくある質問",

@@ -23,6 +23,9 @@
             pkgs.google-cloud-sdk
             # Webhook endpoints, and forwarding them to the emulator locally.
             pkgs.stripe-cli
+            # DNS records at Namecheap (whatsanalyze.com), e.g. a subdomain for
+            # Firebase Hosting. Credentials: ~/.config/namecheap.env.
+            pkgs.python3Packages.dns-lexicon
             pkgs.python311
             pkgs.git
           ];

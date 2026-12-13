@@ -9,42 +9,18 @@ import {
   validateOrigin,
 } from "./common";
 import * as logger from "firebase-functions/logger";
+import { analyticsMetadata, type CheckoutAnalytics } from "./checkoutMetadata";
 
 interface CreateCheckoutSessionRequest {
   priceId?: string;
   mode?: "subscription" | "payment";
   successUrl?: string;
   cancelUrl?: string;
-  /** GA identifiers of the browser starting this checkout, see below. */
-  analytics?: { clientId?: string; sessionId?: string; contentGroup?: string };
+  /** GA identifiers and device category of the browser starting this checkout. */
+  analytics?: CheckoutAnalytics;
+  /** Sent while the price is on screen, to start an instance before the tap. */
+  warmup?: boolean;
 }
-
-/**
- * The purchase is reported from the webhook, which knows the money but not the
- * visitor. Pinning the browser's GA identifiers to the Stripe objects here is
- * the only moment both are in the same place, and it is what keeps the sale
- * attributed to the campaign that brought the buyer in. Stripe metadata values
- * have to be strings, and are capped well above what these need.
- */
-const analyticsMetadata = (data: CreateCheckoutSessionRequest) => {
-  const metadata: Record<string, string> = {};
-  const clientId = data.analytics?.clientId;
-  const sessionId = data.analytics?.sessionId;
-  const contentGroup = data.analytics?.contentGroup;
-
-  if (typeof clientId === "string" && clientId) {
-    metadata.ga_client_id = clientId.slice(0, 100);
-  }
-  if (typeof sessionId === "string" && sessionId) {
-    metadata.ga_session_id = sessionId.slice(0, 100);
-  }
-  // Which product sold it (wrapped/analyzer/tools), so revenue splits by it.
-  if (typeof contentGroup === "string" && contentGroup) {
-    metadata.ga_content_group = contentGroup.slice(0, 40);
-  }
-
-  return metadata;
-};
 
 export const createCheckoutSession = onCall(
   { secrets: [stripeSecretKey] },
@@ -54,6 +30,10 @@ export const createCheckoutSession = onCall(
     // Validate origin from request headers
     const origin = validateOrigin(request.rawRequest.get("origin"));
     const data = (request.data || {}) as CreateCheckoutSessionRequest;
+
+    // The instance is up and the Stripe client made: that was the point.
+    if (data.warmup === true) return { warm: true };
+
     const mode = data.mode === "payment" ? "payment" : "subscription";
 
     // The price is resolved here, not taken from the caller: anyone can call
@@ -99,7 +79,7 @@ export const createCheckoutSession = onCall(
     const cancel_url =
       ensureSameOrigin(data.cancelUrl, origin, "cancelUrl") || defaultCancelUrl;
 
-    const metadata = analyticsMetadata(data);
+    const metadata = analyticsMetadata(data.analytics);
 
     try {
       const session = await stripe.checkout.sessions.create({

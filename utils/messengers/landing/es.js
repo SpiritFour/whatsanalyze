@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "Analizador de chats de {messenger} con IA",
   upload: "Arrastra aquí tu exportación de {messenger}",
   pdfTitle: "Guarda tu chat de {messenger} en PDF",
   faqTitle: "Preguntas frecuentes sobre los chats de {messenger}",

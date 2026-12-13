@@ -57,12 +57,83 @@ const alias = (index) => {
   return `Person ${label}`;
 };
 
-/** A name as a whole word, in any script: "Ana" must not match "Banana". */
-const wholeWord = (name) =>
-  new RegExp(
-    `(?<![\\p{L}\\p{N}])${name.replace(ESCAPE, "\\$&")}(?![\\p{L}\\p{N}])`,
-    "giu",
-  );
+/**
+ * Chinese and Japanese put no space around a name ("健太の返信", "家豪每次"),
+ * and Korean writes its particles onto it ("서준이 때문에"). Script
+ * extensions, so the "々" and "ー" inside names count too.
+ */
+const CJK_CLASS = "\\p{scx=Han}\\p{scx=Hira}\\p{scx=Kana}\\p{scx=Hang}";
+const CJK = new RegExp(`[${CJK_CLASS}]`, "u");
+/** A letter or digit that makes a name part of a longer word. */
+const WORD_CHAR = "[\\p{L}\\p{N}]";
+/** The same, but CJK, which runs straight into names, doesn't count. */
+const SPACED_WORD_CHAR = `(?![${CJK_CLASS}])${WORD_CHAR}`;
+/** Hebrew writes "and, the, in, as, to, from, that" onto the next word. */
+const HEBREW = /\p{Script=Hebrew}/u;
+const HEBREW_PREFIX = "[ובהכלמש]";
+
+/**
+ * A name as a whole word, in any script: "Ana" must not match "Banana".
+ *
+ * Except where that would never match. The edge of a name in Chinese,
+ * Japanese or Korean script is matched whatever its neighbour, and any
+ * name may touch CJK text ("Kenさん"). A Hebrew name may carry one or two
+ * prefix letters, which stay in front of the placeholder ("ליונתן" →
+ * "לPerson A").
+ *
+ * Both replace too much at times, which is the safer mistake: a name that is
+ * also a word goes as that word too (the given name "美麗" of "李美麗" is
+ * "beautiful"), a CJK name goes inside longer words that contain it, and a
+ * Hebrew name goes where a word happens to start with a prefix letter
+ * before it ("אור" in "לאור", "in light of"). A one-character CJK name is
+ * the exception: it keeps the whole-word check, or "愛" would take "可愛い"
+ * ("cute") with it.
+ */
+const namePattern = (name) => {
+  const chars = [...name];
+  const single = chars.length === 1 && CJK.test(name);
+  const word = single ? WORD_CHAR : SPACED_WORD_CHAR;
+  const open = (char) => !single && CJK.test(char);
+  let before = open(chars[0]) ? "" : `(?<!${word})`;
+  if (HEBREW.test(chars[0])) {
+    before = `(?<=(?:^|[^\\p{L}\\p{N}])${HEBREW_PREFIX}{0,2})`;
+  }
+  const after = open(chars.at(-1)) ? "" : `(?!${word})`;
+  return new RegExp(`${before}${name.replace(ESCAPE, "\\$&")}${after}`, "giu");
+};
+
+/**
+ * The parts of a name in Chinese, Japanese or Korean script that a chat
+ * uses on their own. The family name comes first ("佐藤 美咲"), and both
+ * parts go: friends use the given name, Japanese colleagues the family name
+ * ("佐藤さん"). Without a space, a three-character Chinese or Korean name is
+ * a one-character family name and a given name ("林家豪", "박서준"), four
+ * characters are two and two ("佐藤美咲", "남궁민수"), and a Japanese given
+ * name in kana follows the family name in kanji ("田中ゆい").
+ */
+function cjkParts(name) {
+  const words = name.split(/[\s・]+/).filter(Boolean);
+  if (words.length > 1) return words;
+  const kana = name.match(/^(\p{Script=Han}+)([\p{scx=Hira}\p{scx=Kana}]+)$/u);
+  if (kana) return [kana[1], kana[2]];
+  const chars = [...name];
+  if (!/^(?:\p{Script=Han}+|\p{Script=Hangul}+)$/u.test(name)) return [];
+  if (chars.length === 3) return [chars.slice(1).join("")];
+  if (chars.length === 4) {
+    return [chars.slice(0, 2).join(""), chars.slice(2).join("")];
+  }
+  return [];
+}
+
+/**
+ * Whether part of a name is worth replacing on its own. A one- or two-letter
+ * first name would match half the chat; in CJK script two characters are a
+ * whole given name, but one ("金", "이") is a word far more often.
+ */
+const usablePart = (part) =>
+  CJK.test(part)
+    ? [...part].length >= 2
+    : part.length >= 3 && !/^\+?\d/.test(part);
 
 const pad = (n) => String(n).padStart(2, "0");
 const stamp = (d) =>
@@ -104,17 +175,20 @@ export function buildDigest(messages, maxChars) {
     const a = alias(i);
     names[a] = author;
     aliasOf.set(author, a);
-    replacements.push([wholeWord(author), a]);
+    replacements.push([namePattern(author), a]);
+    const cjk = CJK.test(author);
     // The full name run together is a handle or a password, never a word:
-    // match it anywhere ("janedoe92", "JaneDoeStreet").
+    // match it anywhere ("janedoe92", "JaneDoeStreet"). In CJK script it is
+    // simply how the name is written ("佐藤美咲" for "佐藤 美咲").
     const joined = author.replace(/\s+/g, "");
-    if (joined !== author && joined.length >= 6) {
+    if (joined !== author && (joined.length >= 6 || cjk)) {
       replacements.push([new RegExp(joined.replace(ESCAPE, "\\$&"), "gi"), a]);
     }
-    const first = author.split(/\s+/)[0];
-    // A one- or two-letter first name would match half the chat.
-    if (first !== author && first.length >= 3 && !/^\+?\d/.test(first)) {
-      firstNames.push([wholeWord(first), a]);
+    const parts = cjk ? cjkParts(author) : [author.split(/\s+/)[0]];
+    for (const part of parts) {
+      if (part !== author && usablePart(part)) {
+        firstNames.push([namePattern(part), a]);
+      }
     }
   });
   replacements.push(...firstNames);
@@ -275,9 +349,11 @@ export function sample(lines, maxChars) {
 
 /**
  * Put the real names back wherever the model wrote a placeholder — including
- * where it translated "Person" into the language it was asked to answer in.
+ * where it translated "Person" into the language it was asked to answer in,
+ * then with or without a space ("人物A", "사람 A", "אדם A").
  */
-const PLACEHOLDER = /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g;
+const PLACEHOLDER =
+  /(?:\b(?:Person|Persona|Personne|Pessoa)\s+|(?:人物|パーソン|사람|인물|व्यक्ति|אדם) ?)([A-Z]{1,2})\b/g;
 
 export function restoreNames(insights, names) {
   const restore = (text) =>

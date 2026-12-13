@@ -143,6 +143,91 @@ describe("buildDigest", () => {
   });
 });
 
+/** Made-up names only. The first person listed writes most: Person A. */
+describe("names in scripts that run words together", () => {
+  const chat = (...people) =>
+    buildDigest(
+      people.flatMap((author, i) =>
+        Array.from({ length: people.length - i }, (_, k) =>
+          msg(author, "x", k),
+        ),
+      ),
+      10_000,
+    ).anonymize;
+
+  test("Latin names still go only as whole words", () => {
+    const anonymize = chat("Ana Lima", "Leo");
+    expect(
+      anonymize("Banana, Ana! bAna Anas Ana2 Leonardo Leo. Ana Lima"),
+    ).toBe("Banana, Person A! bAna Anas Ana2 Leonardo Person B. Person A");
+  });
+
+  test("a Latin name touching Japanese is replaced, a longer word isn't", () => {
+    const anonymize = chat("Ana Lima", "Leo");
+    expect(anonymize("Anaさん、Leoの家に行く？Bananaさん")).toBe(
+      "Person Aさん、Person Bの家に行く？Bananaさん",
+    );
+  });
+
+  test("Japanese: given and family name, inside the sentence", () => {
+    const { digest, anonymize } = buildDigest(
+      [
+        msg("佐藤 美咲", "健太の分、13,400円ね", 1),
+        msg("田中 健太", "美咲さん、ありがとう", 2),
+        msg("佐藤 美咲", "どういたしまして", 3),
+      ],
+      10_000,
+    );
+    expect(digest.transcript).toContain("Person A: Person Bの分、13,400円ね");
+    expect(digest.transcript).toContain("Person B: Person Aさん、ありがとう");
+    expect(anonymize("佐藤さんと佐藤美咲、田中 健太の返信")).toBe(
+      "Person AさんとPerson A、Person Bの返信",
+    );
+  });
+
+  test("Japanese: a kana given name and a foreign name in katakana", () => {
+    const anonymize = chat("田中ゆい", "マリア・ガルシア");
+    expect(anonymize("ゆいちゃんとマリアさん、田中さんも")).toBe(
+      "Person AちゃんとPerson Bさん、Person Aさんも",
+    );
+  });
+
+  test("a one-character name only goes standing alone", () => {
+    const anonymize = chat("愛", "Leo");
+    expect(anonymize("可愛い！愛、元気？")).toBe("可愛い！Person A、元気？");
+  });
+
+  test("Chinese: the given name of a name written without a space", () => {
+    const anonymize = chat("陳怡君", "林家豪", "歐陽娜娜");
+    expect(anonymize("家豪每次都拖到最後，怡君說娜娜也是。去樹林走走")).toBe(
+      "Person B每次都拖到最後，Person A說Person C也是。去樹林走走",
+    );
+  });
+
+  test("Korean: the given name before a particle, not a one-syllable surname", () => {
+    const anonymize = chat("김지민", "박서준", "이 수아");
+    expect(
+      anonymize("서준이 때문에 답답해. 지민아, 김치 먹자. 수아가 이 책을"),
+    ).toBe(
+      "Person B이 때문에 답답해. Person A아, 김치 먹자. Person C가 이 책을",
+    );
+  });
+
+  test("Hebrew: a name after one or two prefix letters, which stay", () => {
+    const anonymize = chat("נועה כהן", "יונתן לוי");
+    expect(anonymize("ליונתן, וליונתן ושנועה.\nיונתן? לנועה כהן")).toBe(
+      "לPerson B, ולPerson B ושPerson A. Person B? לPerson A",
+    );
+  });
+
+  test("Hebrew: not after another letter or a third prefix", () => {
+    const anonymize = chat("נועה כהן", "יונתן לוי");
+    expect(anonymize("אליונתן ושליונתן דיונתן")).toBe(
+      "אליונתן ושליונתן דיונתן",
+    );
+  });
+});
+
 describe("readerText", () => {
   const { anonymize } = buildDigest(
     [msg("Anna Schmidt", "x", 1), msg("Tom", "y", 2)],
@@ -274,6 +359,38 @@ describe("restoreNames", () => {
         { "Person A": "Ana", "Person B": "Luc" },
       ),
     ).toEqual({ summary: "Ana y Luc, Ana, Person C" });
+  });
+
+  test("puts names back in scripts that write no spaces, and in translations there", () => {
+    const names = { "Person A": "美咲", "Person B": "健太" };
+    expect(
+      restoreNames(
+        {
+          summary: "Person Aさんは計画担当で、Person Bは返信が遅い。",
+          vibe: "人物Aと人物Bの旅",
+          people: [{ name: "Person A", role: "計画係", style: "パーソンB" }],
+        },
+        names,
+      ),
+    ).toEqual({
+      summary: "美咲さんは計画担当で、健太は返信が遅い。",
+      vibe: "美咲と健太の旅",
+      people: [{ name: "美咲", role: "計画係", style: "健太" }],
+    });
+    expect(
+      restoreNames(
+        {
+          summary: "사람 A는 Person B에게 먼저 연락해요.",
+          vibe: "व्यक्ति A और Person B",
+          answer: "אדם A מתכננת, Person B משלם.",
+        },
+        { "Person A": "Noa", "Person B": "Yoni" },
+      ),
+    ).toEqual({
+      summary: "Noa는 Yoni에게 먼저 연락해요.",
+      vibe: "Noa और Yoni",
+      answer: "Noa מתכננת, Yoni משלם.",
+    });
   });
 });
 

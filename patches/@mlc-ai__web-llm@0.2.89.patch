@@ -1,0 +1,13 @@
+diff --git a/lib/index.js b/lib/index.js
+index 5223acf746b1a2268bbbfaa4d7fa6cc70a4194cb..3c88334bc6e25378ae3b1695a8b3275d49ba8e5b 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -19783,7 +19783,7 @@ function CreateWebWorkerMLCEngine(worker, modelId, engineConfig, chatOpts) {
+  * @example
+  *
+  * const chat = new webllm.WebWorkerMLCEngine(new Worker(
+- *   new URL('./worker.ts', import.meta.url),
++ *   new URL('./worker.ts', <the module's URL>),
+  *   {type: 'module'}
+  * ));
+  */

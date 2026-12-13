@@ -1,0 +1,709 @@
+{
+  "chat": {
+    "messages": 2389,
+    "from": "2025-09-12",
+    "to": "2026-10-24"
+  },
+  "model": "Qwen3.5-2B-q4f16_1-MLC",
+  "readings": {
+    "none": {
+      "answer": "",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant plans. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "20. März 2026, Emma: „YES. book it before I check my shifts“",
+        "9. April 2026, Emma: „I'm tired. tomorrow“"
+      ]
+    },
+    "into:Emma": {
+      "answer": "So wie ihr schreibt, fällt Folgendes auf: Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten. Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen. Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40. Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "20. März 2026, Emma: „YES. book it before I check my shifts“",
+        "9. April 2026, Leo: „I hate when we end the day like this“"
+      ]
+    },
+    "into:Leo": {
+      "answer": "So wie ihr schreibt, fällt Folgendes auf: Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten. Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen. Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40. Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant plans. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "Future plans",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "9. April 2026, Leo: „I hate when we end the day like this“",
+        "12. September 2025, Emma: „only if you admit pineapple is fine“"
+      ]
+    },
+    "arguments": {
+      "answer": "Wer besser argumentiert, lässt sich nicht zählen, wie ihr streitet, schon: Emma beginnt 63 % der Gespräche, Leo 37 %. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Emma: „are we still on for the cinema at 8?“",
+        "20. März 2026, Emma: „YES. book it before I check my shifts“",
+        "9. April 2026, Emma: „me too. pancakes on sunday?“"
+      ]
+    },
+    "worried:Emma": {
+      "answer": "Das zeigt der Chat selbst: Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten. Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen. Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über couch moving, flights to Lisbon und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Couch moving",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "A new recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "20. März 2026, Emma: „I can't believe we're going“",
+        "9. April 2026, Emma: „me too. pancakes on sunday?“"
+      ]
+    },
+    "worried:Leo": {
+      "answer": "Das zeigt der Chat selbst: Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten. Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen. Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant plans. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant plans",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "A new recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "20. März 2026, Emma: „YES. book it before I check my shifts“",
+        "9. April 2026, Emma: „I'm tired. tomorrow“"
+      ]
+    },
+    "gift:Emma": {
+      "answer": "Der Chat gibt ein paar Hinweise: Ihr redet am meisten über Movie plans, Flights to Lisbon und Restaurant; ein Geschenk in diese Richtung ist ein sicherer Anfang. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe and future plans",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "9. April 2026, Leo: „I hate when we end the day like this“",
+        "12. September 2025, Emma: „only if you admit pineapple is fine“"
+      ]
+    },
+    "gift:Leo": {
+      "answer": "Der Chat gibt ein paar Hinweise: Ihr redet am meisten über Movie plans, Flights to Lisbon und Restaurant; ein Geschenk in diese Richtung ist ein sicherer Anfang. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "9. April 2026, Emma: „me too. pancakes on sunday?“",
+        "12. September 2025, Emma: „only if you admit pineapple is fine“"
+      ]
+    },
+    "effort": {
+      "answer": "In Zahlen: Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen. Emma beginnt 63 % der Gespräche, Leo 37 %. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, flights to Lisbon und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Running-Gag-Zentrale",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Flights to Lisbon",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Emma: „are we still on for the cinema at 8?“",
+        "9. April 2026, Emma: „me too. pancakes on sunday?“",
+        "12. September 2025, Emma: „only if you admit pineapple is fine“"
+      ]
+    },
+    "better": {
+      "answer": "Das zeigt der Chat darüber, wie ihr miteinander redet: Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten. Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen. Emma beginnt 63 % der Gespräche, Leo 37 %. Das beruht auf Zählungen über den ganzen Chat und ein paar Ausschnitten, die dein Gerät gelesen hat; die Cloud-Analyse liest viel mehr davon.",
+      "summary": "Emma und Leo reden am meisten über movie plans, Lisbon flights und restaurant. Der Ton ist meist verspielt. Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten.",
+      "vibe": "Neckerei-Hauptquartier",
+      "topics": [
+        {
+          "title": "Movie plans",
+          "description": "12 Nachrichten dazu am 22. Juli 2026."
+        },
+        {
+          "title": "Lisbon flights",
+          "description": "10 Nachrichten dazu am 20. März 2026."
+        },
+        {
+          "title": "Restaurant",
+          "description": "17 Nachrichten dazu am 9. April 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 Nachrichten dazu am 24. Oktober 2026."
+        },
+        {
+          "title": "Ramen and pineapple",
+          "description": "11 Nachrichten dazu am 12. September 2025."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "antwortet blitzschnell",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), antwortet meist innerhalb von 5 Minuten."
+        },
+        {
+          "name": "Leo",
+          "role": "der ruhige Pol",
+          "style": "Schreibt kurze Nachrichten (etwa 4 Wörter), oft mit ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Damals und heute",
+          "description": "Leo antwortet langsamer als am Anfang: heute meist innerhalb von einer Stunde, anfangs von 4 Minuten."
+        },
+        {
+          "title": "Antworttempo",
+          "description": "Emma antwortet meist innerhalb von 5 Minuten, Leo innerhalb von 21 Minuten. Das ist die typische Antwortzeit; der Durchschnitt ist länger, weil manche Antworten erst Stunden später kommen."
+        },
+        {
+          "title": "In letzter Zeit",
+          "description": "Im Chat ist es ruhiger geworden: etwa 19 Nachrichten pro Woche in den letzten drei Monaten, sonst 40."
+        },
+        {
+          "title": "Zuneigung",
+          "description": "Emma zeigt die meiste Zuneigung: Herzen oder liebe Worte in 13 % der Nachrichten."
+        }
+      ],
+      "highlights": [
+        "22. Juli 2026, Leo: „I do want to be there. I'll fix my calendar thing. I mean it this time“",
+        "20. März 2026, Emma: „YES. book it before I check my shifts“",
+        "9. April 2026, Leo: „I hate when we end the day like this“"
+      ]
+    }
+  },
+  "coverage": {
+    "none": {
+      "read": 64,
+      "parts": 6
+    },
+    "into:Emma": {
+      "read": 64,
+      "parts": 6
+    },
+    "into:Leo": {
+      "read": 64,
+      "parts": 6
+    },
+    "arguments": {
+      "read": 64,
+      "parts": 6
+    },
+    "worried:Emma": {
+      "read": 64,
+      "parts": 6
+    },
+    "worried:Leo": {
+      "read": 64,
+      "parts": 6
+    },
+    "gift:Emma": {
+      "read": 64,
+      "parts": 6
+    },
+    "gift:Leo": {
+      "read": 64,
+      "parts": 6
+    },
+    "effort": {
+      "read": 64,
+      "parts": 6
+    },
+    "better": {
+      "read": 64,
+      "parts": 6
+    }
+  },
+  "coach": [
+    {
+      "id": "plans",
+      "kind": "ask",
+      "me": null,
+      "prompt": "Warum platzen unsere Pläne immer wieder?",
+      "reply": "Es ist sehr gut, dass ihr euch diese Gedanken macht, denn es gibt viele Gründe, warum sich unsere Pläne im Alltag wieder ändern oder verwässern können. In den letzten Wochen habt ihr oft über aktuelle Themen wie Filme, Reisen nach Lissabon und Restaurants diskutiert, doch das Thema der \"Pläne\" selbst war in den meisten Nachrichten nicht dabei. Stattdessen haben sich die Themen auf andere Dinge wie \"Peace Offering\", Verleugnung von Regeln oder emotionale Ansprache von Mama konzentriert.\n\nEs gibt auch einen wichtigen Unterschied zwischen dem Ton der Vergangenheit und dem aktuellen Zustand: In den frühen Nachrichten war das Gespräch meist verspielt und funktionierte gut, aber in den neueren Nachrichten hat Leo langsamer reagiert und Emma hat mehr Beschwerden über Mama und emotionale Ansprache genutzt. Das bedeutet, dass die Dynamik verändert ist und nicht mehr nur um gemeinsame Erlebnisse geht.\n\nDa die Muster zeigen, dass die Pläne oft durch emotionale Konflikte oder neue Themen ersetzt wurden, aber keine konkreten Hinweise auf eine Absprache oder eine veränderte Vereinbarung geben (wie z.B. \"wir treffen uns nie wieder\"), kann ich hier nicht raten. Stattdessen möchte ich euch helfen, diese neuen Muster zu erkennen und vielleicht gemeinsam mit euch eine neue Vereinbarung zu finden, falls das Thema noch relevant ist."
+    },
+    {
+      "id": "distance",
+      "kind": "ask",
+      "me": "Emma",
+      "prompt": "Zieht Leo sich zurück, oder ist er nur gestresst?",
+      "reply": "Dass Leo sich zurückzieht, ist nicht einfach nur Stress. In den bisherigen Extrakten gibt es klare Anzeichen dafür, dass die Dynamik zwischen ihnen stark verändert wird und beide Seiten betroffen sind.\n\nLeo antwortet oft mit einem langsameren Tempo, beginnend mit 4 Minuten, und hat jetzt innerhalb einer Stunde auf eine 5-Minuten-Latenz reagiert – das deutet auf eine emotionale Erschöpfung hin. Gleichzeitig zeigt sich in den Gesprächen ein Missverständnis: Emma fühlt sich durch die „Veränderung\" (wie die Mutter) bedroht und fühlt sich selbst als Verlierer an, während Leo sagt, er liege in „Lügen\", was auf eine emotionale Auslöschung hindeutet.\n\nEs gibt jedoch kein klares Muster der Kontrolle oder Isolation. Die Interaktionen zeigen keine Gefängnis-Strategien wie Telefonüberwachung oder Geldkontrollen. Stattdessen geht es um Konflikt, Misstrauen und unterschiedliche Wahrnehmungen der Situation – insbesondere um die Beziehung zu einer neuen Phase (Mutter) und dem Verlust von „Normalität\" (Pizza-Argument).\n\nEin wichtiger Punkt ist die fehlende emotionale Sicherheit für beide Seiten: Emma fühlt sich ständig bedroht und verzweifelt über das Scheitern der Planungen, während Leo diese Bedrohungen als selbstverständlich wahrnimmt. Da keine spezifischen Warnsymptome vor Gewalt oder psychischer Kontrolle vorliegen (wie Drohungen oder isolierende Handlungen), kann dies nicht als solche gewertet werden.\n\nEs wird dringend empfohlen, einen ruhigen Moment zu nutzen, um diese Gef"
+    },
+    {
+      "id": "talk",
+      "kind": "ask",
+      "me": "Emma",
+      "prompt": "Wie fange ich das Gespräch morgen gut an?",
+      "reply": "Das Gespräch mit Leo startet am besten, indem du heute Abend kurz nach dem Abendessen fragst, ob sie die Pizza noch mag. Das schafft eine positive Verbindung und zeigt, dass du ihr Interesse wach hältst, ohne sofort wieder ins Detail zu gehen. Wenn du das aber nicht machst, kannst du auf einen neuen Tag warten und morgen erst nochmal über die Pizza sprechen, falls es noch gut läuft.\n\nHier ist der nächste Schritt: Frag morgen kurz und locker nach dem Essen oder dem nächsten Schritt für die neue Woche."
+    },
+    {
+      "id": "breakup",
+      "kind": "reply",
+      "me": "Emma",
+      "prompt": "was soll das denn heißen?? wenn du Schluss machen willst, sag es einfach",
+      "reply": "**Was soll das denn heißen?? wenn du Schluss machen willst, sag es einfach**\n\nDas war ein sehr vielversprechender Moment, aber die Formulierung „was soll das denn heißen\" ist im Kontext des Chat etwas unklar. Der Ton der vorherigen Konversation war verspielt und oft auf eine gemeinsame Ebene, doch diese Frage wirkt wie eine Verunsicherung oder ein Missverständnis zwischen beiden. Vielleicht war Leo nicht sicher, ob Emma wirklich den Plan für die Ramen-Einkauf mit dem „Schluss machen\" verstehen wollte (ob es um die Pizza ging oder um die Einkauf selbst), und hatte sich unsicher gefühlt, weil der Ton vorher eher lockert war. Oder es gab ein Missverständnis bezüglich der Priorität – ob Leo wirklich jetzt alles lösen will oder nur noch auf eine kleine Unterhaltung warten wollte. Die Zusatzbedingung „wenn du Schluss machen willst\" klingt nach einer Abfrage der Absicht oder einer Bedingung, die in dieser Form im Chat nicht vorkommt. Es könnte auch sein, dass Leo fragte: „Wenn ihr euch jetzt wirklich ausgiebig auseinandersetzen wollt (und nichts mehr hinzufügen wollt), dann was genau soll ich sagen?\"\n\nWarum: Ich habe die Frage durch einen klaren Satz ersetzt („Sag einfach zu\"), da dies im Chat oft funktioniert hat und direkter ist als eine Frage nach einer Definition. Ich habe zudem den Kontext aus dem letzten Austausch eingebaut (die Ramen-Vorstellung), um klarzumachen, dass es um diesen spezifischen Plan geht. Die Bedingung wurde ebenfalls präzisiert, damit klar wird, dass dies nur für den Fall gelten soll."
+    },
+    {
+      "id": "cancel",
+      "kind": "reply",
+      "me": "Emma",
+      "prompt": "du sagst ständig ab und ich hab keine Lust mehr, die Einzige zu sein, die sich Mühe gibt",
+      "reply": "**Statt:**\n\"Du sagst ständig ab und ich hab keine Lust mehr, die Einzige zu sein, die sich Mühe gibt\"\n\n**Warum:**\nDie Originalformulierung ist sehr emotional und offen für Missverständnisse. Sie klingt nach einer allgemeinen Beschwerde (\"Ich habe keine Lust\"), was den Fokus auf deine eigene Unlust legt, statt auf das Problem der Situation. Der Satz \"die Einzige zu sein, die sich Mühe gibt\" ist sehr spezifisch und könnte bedeuten, dass du nur die *eine* Person bist, die Zeit investieren will – was dein Gefühl der Überlegenheit oder Isolation verstärken könnte.\n\nIch habe den Ton etwas neutraler gemacht (\"Du sagst immer wieder ab\") und den Fokus auf die Dynamik der Beziehung gelegt (\"die einzige Person\", statt \"die Einzige\"). Ich entfernte auch das unpassende \"zu sein\". Der neue Text ist kühler und deutlicher, aber im Wesentlichen deine ursprüngliche Botschaft behält: Du beschwert dich über das Постоянно Abgeben von Leo (oder deinerseits) und hast keine Lust mehr darauf, dass du *nur* die einzige Person bist, die Mühe hat.\n\nEs gibt zwei alternative Interpretationen:\n1.  **Du bist über deine eigene Unlust beschwert:** Du hast keine Lust mehr darauf, mit Leo weiterzukommen (oder du hast dich selbst nur noch als eine einzige für ihre Arbeit interessiert). Dann wäre es besser: \"Ich bin mir nicht sicher.\"\n2.  **Du beschwert dich über Leo:** Du sagst immer wieder ab, weil du nicht bereit bist (oder sie es nicht tun), aber du"
+    }
+  ]
+}

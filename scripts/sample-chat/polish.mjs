@@ -18,7 +18,19 @@ import { fileURLToPath } from "node:url";
 import { SAMPLE_COACH } from "./coach.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const LANGUAGES = ["en", "de", "es", "fr", "pt", "it"];
+const LANGUAGES = [
+  "en",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "it",
+  "ja",
+  "ko",
+  "zh-hant",
+  "hi",
+  "he",
+];
 
 // Which chat they are about, measured the way the page measures it
 // (utils/ai/sample.ts), with the site's own parser and digest.

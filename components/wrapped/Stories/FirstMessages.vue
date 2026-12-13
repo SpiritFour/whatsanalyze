@@ -9,11 +9,13 @@
         v-for="(message, index) in messages"
         :key="index"
         class="first-bubble story-in"
-        :class="index % 2 ? 'first-bubble--right' : 'first-bubble--left'"
+        :class="message.mine ? 'first-bubble--right' : 'first-bubble--left'"
         :style="{ '--i': index * 3 + 2 }"
       >
         <div class="first-bubble__meta">
-          <span class="first-bubble__author">{{ message.author }}</span>
+          <span class="first-bubble__author"
+            >{{ message.author }}<WrappedYouTag v-if="message.isMe"
+          /></span>
           <span>{{ message.time }}</span>
         </div>
         <p class="first-bubble__text">{{ message.text }}</p>
@@ -27,7 +29,7 @@ import { computed } from "vue";
 import { useWrappedStory } from "~/composables/useWrappedStory";
 import { shortName } from "~/utils/wrapped/story";
 
-const { result, locale, t } = useWrappedStory();
+const { result, locale, me, t } = useWrappedStory();
 
 // A photo as the year's first message exports as a placeholder in angle
 // brackets, in the phone's language.
@@ -42,8 +44,12 @@ const sorted = computed(() =>
 );
 
 const messages = computed(() =>
-  sorted.value.map((message) => ({
+  sorted.value.map((message, index) => ({
     author: shortName(message.author ?? ""),
+    isMe: !!me.value && message.author === me.value,
+    // The reader's own messages on the right, as in WhatsApp; until they
+    // said who they are, the sides just take turns.
+    mine: me.value ? message.author === me.value : index % 2 === 1,
     time: new Intl.DateTimeFormat(locale.value, {
       day: "numeric",
       month: "short",

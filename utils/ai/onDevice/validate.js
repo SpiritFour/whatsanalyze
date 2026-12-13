@@ -1,7 +1,8 @@
 /**
  * Every slot the model fills is checked before it reaches the reading: in
  * the language asked for, the right size, naming only people who are there,
- * and claiming nothing (a quote, a name, a number) its source doesn't hold.
+ * claiming nothing (a quote, a name, a number) its source doesn't hold, and
+ * not the model's own instructions said back.
  * A slot that fails is dropped and compose.js uses its template instead;
  * the reason goes into the run's log so the eval can count it.
  */
@@ -20,7 +21,9 @@ const norm = (text) =>
     .trim();
 
 const PLACEHOLDER = /\b(?:Person|Persona|Personne|Pessoa)\s+([A-Z]{1,2})\b/g;
-const QUOTED = /["“”„«»]([^"“”„«»\n]{3,240})["“”«»]/g;
+/** A quote: in quotation marks, or in the brackets Japanese quotes with. */
+const QUOTED =
+  /["“”„«»]([^"“”„«»\n]{3,240})["“”«»]|[「『]([^「」『』\n]{2,240})[」』]/g;
 
 /** Topics that fit every chat, in the six languages: no topic at all. */
 const EMPTY_TOPICS = new Set(
@@ -33,17 +36,50 @@ const EMPTY_TOPICS = new Set(
 const NOT_A_SUBJECT =
   /^(?:an? |the |ein(?:e|en)? |die |der |das |un[ae]? |le |la |o |a )?(?:funny|lustige?|divertid[oa]|drôle|engraçad[oa])\b|greeting|humou?r|\bjokes?\b|banter|catching up|small ?talk|begrüßung|\bwitze\b|\bspaß\b|saludo|broma|salutation|blague|saluto|scherz/i;
 
+const wordsOf = (text) =>
+  norm(String(text ?? "").replace(PLACEHOLDER, " "))
+    .split(" ")
+    .filter(Boolean);
+
+/**
+ * Does a slot repeat the task's own instructions (tasks.js)? The 1B model
+ * sometimes answers with them: "Never a person, a subject, plan or event
+ * from the excerpt." as what happens in a chat. Five words in a row from
+ * the instructions, or a short slot found in them whole, is an echo.
+ * Placeholders don't count: the instructions list them, and so do answers.
+ *
+ * @param {string} text
+ * @param {string} [instructions] the task's system text
+ */
+export function echoesInstructions(text, instructions) {
+  if (!instructions) return false;
+  const told = wordsOf(instructions);
+  const said = wordsOf(text);
+  if (said.length >= 2 && ` ${told.join(" ")} `.includes(` ${said.join(" ")} `))
+    return true;
+  const N = 5;
+  const runs = new Set();
+  for (let i = 0; i + N <= told.length; i++)
+    runs.add(told.slice(i, i + N).join(" "));
+  for (let i = 0; i + N <= said.length; i++) {
+    if (runs.has(said.slice(i, i + N).join(" "))) return true;
+  }
+  return false;
+}
+
 /**
  * Problems with a piece of model prose, or [] if it may be shown.
  *
  * @param {string} text
  * @param {{ lang: string, source: string, aliases: string[],
- *   minWords?: number, maxWords?: number }} context
+ *   minWords?: number, maxWords?: number, instructions?: string }} context
  *   `source`: everything the model was shown; what the text may draw on.
+ *   `instructions`: what it was told (the task's system text); never an
+ *   answer.
  */
 export function proseIssues(
   text,
-  { lang, source, aliases, minWords = 1, maxWords = 40 },
+  { lang, source, aliases, minWords = 1, maxWords = 40, instructions },
 ) {
   const issues = [];
   const s = String(text ?? "").trim();
@@ -51,7 +87,11 @@ export function proseIssues(
   if (!s) return ["empty"];
   if (words < minWords) issues.push("too_short");
   if (words > maxWords) issues.push("too_long");
+  // Quoted chat text may be in the chat's own language and script; the
+  // rest is the reading's. A line copied unquoted from a Japanese chat into
+  // an English reading fails here.
   if (!isInLanguage(s.replace(QUOTED, " "), lang)) issues.push("language");
+  if (echoesInstructions(s, instructions)) issues.push("instructions");
   if (/[{}<>]|```|\\n/.test(s)) issues.push("markup");
   const known = new Set(aliases);
   for (const m of s.matchAll(PLACEHOLDER)) {
@@ -59,10 +99,8 @@ export function proseIssues(
   }
   const haystack = ` ${norm(source)} `;
   for (const m of s.matchAll(QUOTED)) {
-    if (
-      !haystack.includes(` ${norm(m[1])} `) &&
-      !haystack.includes(norm(m[1]))
-    ) {
+    const quote = norm(m[1] ?? m[2]);
+    if (!haystack.includes(` ${quote} `) && !haystack.includes(quote)) {
       issues.push("quote_not_in_source");
     }
   }
@@ -138,10 +176,11 @@ export function misattributed(sentence, slice) {
  * @param {Record<string, unknown> | null} answer parsed model output
  * @param {{ lines: { n: number, a: string, x: string }[] }} slice
  * @param {string} lang
+ * @param {string} [instructions] the task's system text (describeSlice)
  * @returns {{ topic: string | null, about: string | null, tone: string | null,
  *   moment: number | null, issues: string[] }}
  */
-export function checkSlice(answer, slice, lang) {
+export function checkSlice(answer, slice, lang, instructions = "") {
   const issues = [];
   if (!answer) {
     return {
@@ -165,6 +204,7 @@ export function checkSlice(answer, slice, lang) {
     source,
     aliases,
     maxWords: 6,
+    instructions,
   });
   if (/Person [A-Z]/.test(topic)) topicIssues.push("person_as_topic");
   if (EMPTY_TOPICS.has(norm(topic)) || NOT_A_SUBJECT.test(topic)) {
@@ -198,6 +238,7 @@ export function checkSlice(answer, slice, lang) {
     aliases,
     minWords: 4,
     maxWords: 32,
+    instructions,
   });
   // Who did what is where a small model goes wrong: the sentence says what
   // happens, and the highlight (quoted, with its author) says who.
@@ -239,7 +280,8 @@ export function checkSlice(answer, slice, lang) {
  * The model's note on the reader's question, or null with the reasons.
  *
  * @param {Record<string, unknown> | null} parsed
- * @param {{ lang: string, source: string, aliases: string[] }} context
+ * @param {{ lang: string, source: string, aliases: string[],
+ *   instructions?: string }} context
  */
 export function checkNote(parsed, context) {
   const text = typeof parsed?.note === "string" ? parsed.note.trim() : "";

@@ -6,6 +6,7 @@ import {
   toDataUrl,
 } from "~/utils/pdf/builder";
 import { messageToHtml } from "~/utils/pdf/emoji";
+import { loadScriptFonts } from "~/utils/pdf/scriptFonts";
 import { block, emojiText, words, wrapWords } from "~/utils/pdf/html";
 import type { BlockOptions } from "~/utils/pdf/html";
 import { A4 } from "~/utils/pdf/page";
@@ -271,10 +272,20 @@ export async function renderCourtPdf(
     onProgress?.(((index + 1) / exhibits.length) * 15);
   }
 
+  // Japanese, Korean, Chinese or Hebrew names and messages need their font.
+  const fonts = await loadScriptFonts(
+    [
+      ...rows.map((row: any) => row.text),
+      ...participants,
+      ...exhibits.map((exhibit: any) => exhibit.fileName),
+    ],
+    "en",
+  );
   const builder = await PdfBuilder.create({
     geometry: courtGeometry(paper),
     css: COURT_CSS,
     background: { value: null },
+    fonts,
     needsEmoji: anyEmoji([
       ...rows.map((row: any) => row.text),
       ...participants,

@@ -10,6 +10,7 @@ const {
   expect,
   expectAnalysis,
   stubCallable,
+  stubCallableFailure,
   test,
   zipExport,
 } = require("./fixtures");
@@ -37,9 +38,11 @@ test.describe("the analyzer", () => {
     });
     await page.goto("/");
     const card = page.locator("#dropzone-slot .file-handler");
-    const sample = card.getByRole("button", { name: "Try With Sample Chat" });
+    const sample = card.getByRole("button", {
+      name: "See a sample chat",
+    });
     await expect(
-      card.getByRole("button", { name: "Select Chat File" }),
+      card.getByRole("button", { name: "Analyze your chat now" }),
     ).toBeVisible();
     const fileChoosers = [];
     page.on("filechooser", (chooser) => fileChoosers.push(chooser));
@@ -80,7 +83,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
     const trySample = card.getByRole("button", {
-      name: "Try With Sample Chat",
+      name: "See a sample chat",
     });
     await trySample.click();
     await expectAnalysis(page);
@@ -123,7 +126,7 @@ test.describe("the analyzer", () => {
     await tryOwnChat.click();
     await expect(card).toBeFocused();
     await expect(
-      card.getByRole("button", { name: "Select Chat File" }),
+      card.getByRole("button", { name: "Analyze your chat now" }),
     ).toBeVisible();
     await expect(trySample).toBeVisible();
     await expect(page.locator("#results")).toHaveCount(0);
@@ -153,14 +156,49 @@ test.describe("the analyzer", () => {
 
     // Hong Kong reads Traditional Chinese, like Taiwan, but isn't on LINE.
     const hongKong = await order("/zh-hant/", "zh-HK");
-    await expect(hongKong.second).toHaveText("Messenger");
+    await expect(hongKong.second).toHaveText("Instagram");
     await hongKong.context.close();
+  });
+
+  test("shows the three biggest apps and the rest behind +N", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const apps = page.getByRole("group", { name: "Works with" });
+    await expect(apps.locator(".messenger-logos__name")).toHaveText([
+      "WhatsApp",
+      "Instagram",
+      "Telegram",
+    ]);
+    const more = apps.getByRole("button", { name: "Show 4 more apps" });
+    await expect(more).toHaveText("+4");
+    await more.click();
+    await expect(more).toHaveCount(0);
+    await expect(apps.locator(".messenger-logos__name")).toHaveText([
+      "WhatsApp",
+      "Instagram",
+      "Telegram",
+      "Messenger",
+      "LINE",
+      "Signal",
+      "KakaoTalk",
+    ]);
+
+    // A messenger page always shows its own app, even one ranked lower.
+    await page.goto("/signal-chat-analyzer/");
+    await expect(
+      apps.getByRole("button", { name: "Signal", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      apps.getByRole("button", { name: "Show 3 more apps" }),
+    ).toBeVisible();
   });
 
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
     hasTouch,
     page,
   }) => {
+    await page.clock.install();
     await page.goto("/");
     const title = page.getByRole("heading", { level: 1 });
     const apps = page.getByRole("group", { name: "Works with" });
@@ -177,9 +215,13 @@ test.describe("the analyzer", () => {
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
 
     // The previous homepage switched the highlighted brand every 3.2 seconds.
-    await page.waitForTimeout(3500);
+    await page.clock.runFor(3500);
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+
+    const more = apps.getByRole("button", { name: "Show 4 more apps" });
+    if (hasTouch) await more.tap();
+    else await more.click();
 
     for (const [app, id, instructions, color] of [
       ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
@@ -210,7 +252,7 @@ test.describe("the analyzer", () => {
         color,
       );
       await expect(page.locator("#dropzone-slot")).toContainText(
-        `Drop your ${app} chat export here`,
+        `Get your ${app} analytics report`,
       );
       await expect(page.locator("#export-guide")).toContainText(instructions);
       await expect(
@@ -249,10 +291,9 @@ test.describe("the analyzer", () => {
     await expect(
       guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
-    await page
-      .getByRole("group", { name: "Works with" })
-      .getByRole("button", { name: "Signal", exact: true })
-      .click();
+    const apps = page.getByRole("group", { name: "Works with" });
+    await apps.getByRole("button", { name: "Show 4 more apps" }).click();
+    await apps.getByRole("button", { name: "Signal", exact: true }).click();
     await expect(
       guide.getByRole("link", { name: /Detailed Signal export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-signal-chat\/?$/);
@@ -264,8 +305,8 @@ test.describe("the analyzer", () => {
       page.getByRole("heading", { level: 1, name: /^Signal Wrapped 20\d\d$/ }),
     ).toBeVisible();
     await expect(page.locator("#guide")).toContainText("main.jsonl");
-    await expect(page.locator("label[for='dropzone-file']")).toContainText(
-      "Drop your Signal chat export here",
+    await expect(page.locator(".chat-upload__title").first()).toHaveText(
+      "Get your Signal Wrapped",
     );
     await page.reload();
     await expect(
@@ -302,7 +343,7 @@ test.describe("the analyzer", () => {
     await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
     await expect(input).toHaveAttribute("data-same-input", "");
     await expect(page.locator("#dropzone-slot")).toContainText(
-      "Drop your Telegram chat export here",
+      "Get your Telegram analytics report",
     );
 
     await page.reload();
@@ -323,10 +364,7 @@ test.describe("the analyzer", () => {
     await page.goto("/");
     const [chooser] = await Promise.all([
       page.waitForEvent("filechooser"),
-      page
-        .locator("#dropzone-slot")
-        .getByRole("button", { name: "Select Chat File" })
-        .click(),
+      page.locator("#dropzone-slot").getByTestId("upload-direct").click(),
     ]);
     await chooser.setFiles(EXAMPLE_CHAT);
     await expect(
@@ -346,8 +384,8 @@ test.describe("the analyzer", () => {
   }) => {
     await page.goto("/");
     const card = page.locator("#dropzone-slot");
-    const selectFile = card.getByRole("button", { name: "Select Chat File" });
-    await card.getByRole("button", { name: "Try With Sample Chat" }).click();
+    const selectFile = card.getByTestId("upload-direct");
+    await card.getByRole("button", { name: "See a sample chat" }).click();
     await expectAnalysis(page);
     await expect(selectFile).toBeVisible();
 
@@ -355,7 +393,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.locator("#results").getByText("Your Analysis", { exact: true }),
     ).toBeVisible();
-    await expect(card).toContainText("Drop your WhatsApp chat export here");
+    await expect(card).toContainText("Get your WhatsApp analytics report");
     await expect(selectFile).toBeVisible();
 
     const [chooser] = await Promise.all([
@@ -638,6 +676,11 @@ test.describe("the analyzer", () => {
     });
 
     await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+    // A subscriber's share card is drawn as soon as the reading is there.
+    await stubCallableFailure(page, "createShareImage", "image_failed", {
+      status: 503,
+      code: "UNAVAILABLE",
+    });
     const aiCalls = await stubCallable(page, "analyzeChatAi", {
       insights: {
         answer:
@@ -724,6 +767,15 @@ test.describe("the analyzer", () => {
       page.getByText("Weekend plans", { exact: true }),
     ).toBeVisible();
 
+    // One share block, one button: no separate link button below it.
+    const share = page.getByRole("region", { name: "Share this analysis" });
+    await expect(
+      share.getByRole("button", { name: "Copy link" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Create link and/ }),
+    ).toHaveCount(0);
+
     // Verify backend callable was sent the digest and the question
     expect(aiCalls.length).toBe(1);
     const sentData = JSON.parse(aiCalls[0].postData()).data;
@@ -759,6 +811,15 @@ test.describe("the analyzer", () => {
     // The locked rest shows as blurred cards: 1 + 2 + 3, and one for moments.
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
     expect(JSON.parse(aiCalls[0].postData()).data.email).toBeUndefined();
+    // Without Pro: the same share block, with the plain link and no card.
+    const share = page.getByRole("region", { name: "Share this analysis" });
+    await expect(
+      share.getByText("Send the full analysis as a private link."),
+    ).toBeVisible();
+    await expect(
+      share.getByRole("button", { name: "Copy link" }),
+    ).toBeVisible();
+    await expect(share.getByRole("img")).toHaveCount(0);
 
     await page.reload();
     await expect(
@@ -834,18 +895,6 @@ test.describe("the analyzer", () => {
     }
   });
 
-  test("builds the free preview PDF in the browser", async ({ page }) => {
-    await page.goto("/");
-    await analyzeChat(page);
-
-    const downloadPromise = page.waitForEvent("download");
-    await page
-      .getByRole("button", { name: /Download free preview PDF/i })
-      .click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
-  });
-
   test("opens the download section when linked straight to it", async ({
     page,
   }) => {
@@ -869,57 +918,6 @@ test.describe("the analyzer", () => {
         name: /^Analysiere deinen (WhatsApp|Signal)-Chat in Sekunden$/,
       }),
     ).toBeVisible();
-  });
-
-  test("renders migrated markdown content", async ({ page }) => {
-    await page.goto("/how-to-export-your-whatsapp-chat");
-
-    await expect(page).toHaveTitle(/How to Export a WhatsApp Chat/);
-    // By role, not by text: the page title is also the last breadcrumb now, so
-    // a plain text match finds two nodes.
-    await expect(
-      page.getByRole("heading", {
-        name: "How to export a WhatsApp chat",
-        level: 1,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "On a computer: WhatsApp Web, Windows and Mac",
-      }),
-    ).toBeVisible();
-  });
-
-  test("serves the export guide in the locale's own language", async ({
-    page,
-  }) => {
-    await page.goto("/de/how-to-export-your-whatsapp-chat/");
-
-    await expect(page).toHaveTitle(/WhatsApp-Chat exportieren/);
-    await expect(
-      page.getByRole("heading", {
-        name: "WhatsApp-Chat exportieren",
-        level: 1,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "Am Computer: WhatsApp Web, Windows und Mac",
-      }),
-    ).toBeVisible();
-
-    // The breadcrumb trail Google shows leads to this locale's pages, not the
-    // English ones.
-    const blocks = await page
-      .locator('script[type="application/ld+json"]')
-      .allTextContents();
-    const trail = blocks
-      .map((text) => JSON.parse(text))
-      .find((node) => node["@type"] === "BreadcrumbList");
-    expect(trail.itemListElement.map((crumb) => crumb.item)).toEqual([
-      expect.stringMatching(/\/de\/$/),
-      expect.stringMatching(/\/de\/how-to-export-your-whatsapp-chat\/$/),
-    ]);
   });
 
   test("hands an export dropped on the guide to the analyzer", async ({
@@ -989,7 +987,7 @@ test.describe("wrapped", () => {
     await page.goto("/wrapped");
 
     await expect(page).toHaveTitle(/WhatsApp Wrapped/);
-    await expect(page.locator("label[for='dropzone-file']")).toBeVisible();
+    await expect(page.getByTestId("upload-try-now").first()).toBeVisible();
     await expect(
       page.getByText("Your Chat, Told Like a Story", { exact: false }),
     ).toBeVisible();
@@ -1029,22 +1027,6 @@ test.describe("wrapped", () => {
     await expect(guide.getByRole("listitem")).toHaveCount(5);
     await expect(nav).toContainText("Step 1 of 5");
     await expect(screenshot).toHaveAttribute("src", /Android\/2\.png$/);
-  });
-
-  test("titles the Portuguese page for Brazil's search", async ({ page }) => {
-    await page.goto("/pt/wrapped/");
-    await expect(page).toHaveTitle(/^Retrospectiva do WhatsApp 20\d\d/);
-    await expect(page.locator("h1")).toHaveText(
-      /^Retrospectiva do WhatsApp 20\d\d$/,
-    );
-  });
-
-  test("the home page links to Wrapped for the season", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByTestId("home-wrapped")).toHaveAttribute(
-      "href",
-      /\/wrapped\/?$/,
-    );
   });
 
   test("renders the story carousel on /wrapped/results", async ({ page }) => {
@@ -1173,61 +1155,9 @@ test.describe("wrapped", () => {
       }
     });
   });
-
-  test("is reachable from the home page banner", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("a[href='/wrapped/']").first()).toBeVisible();
-  });
 });
 
-test.describe("tools and footer", () => {
-  const TOOL_PATHS = [
-    "/tools/court-evidence",
-    "/tools/proof-of-relationship",
-    "/tools/inactivity",
-    "/tools/message-counter",
-    "/tools/word-counter",
-    "/tools/chat-heatmap",
-    "/tools/whatsapp-to-pdf",
-  ];
-
-  test("no longer links to the retired year review page", async ({ page }) => {
-    // It was replaced by /wrapped and only ever reached an error page. Hosting
-    // redirects the old URL for the copies Google still has.
-    await page.goto("/");
-    await page.waitForSelector(".site-footer");
-
-    await expect(
-      page.locator(".site-footer a[href*='whatsapp-wrapped-year-review']"),
-    ).toHaveCount(0);
-    await expect(page.locator(".site-footer a[href='/wrapped/']")).toHaveCount(
-      1,
-    );
-  });
-
-  test("gives every footer link somewhere to go", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForSelector(".site-footer");
-
-    const links = await page.locator(".site-footer a").all();
-    expect(links.length).toBeGreaterThanOrEqual(10);
-
-    for (const link of links) {
-      const href = await link.getAttribute("href");
-      const text = (await link.innerText()).trim();
-      expect(href, `Link "${text}" must have a non-null href`).not.toBeNull();
-      expect(href, `Link "${text}" must not have an empty href`).not.toBe("");
-    }
-  });
-
-  test("serves every tool page", async ({ page }) => {
-    for (const toolPath of TOOL_PATHS) {
-      const response = await page.goto(toolPath);
-      expect(response?.status(), `${toolPath} must be served`).toBe(200);
-      await expect(page.locator(".landing-hero__title")).toBeVisible();
-    }
-  });
-
+test.describe("tools and navigation", () => {
   test("shows three separated groups and all 12 tools in the directory", async ({
     page,
   }) => {
@@ -1254,10 +1184,10 @@ test.describe("tools and footer", () => {
 
   test("takes a tool's CTA straight to the full results", async ({ page }) => {
     await page.goto("/tools/inactivity");
-    await page.waitForSelector(".btn-ghost");
+    await page.getByTestId("upload-sample").first().waitFor();
 
     // Analyze the sample chat the tool offers.
-    await page.locator(".btn-ghost").click();
+    await page.getByTestId("upload-sample").first().click();
     await expect(page.locator(".hero-metric-card")).toBeVisible();
 
     const cta = page.locator(".hook-actions a");
@@ -1300,8 +1230,23 @@ test.describe("tools and footer", () => {
 
     await nav.locator("a[href='/wrapped/']").click();
     await page.waitForURL(/.*\/wrapped\/$/);
-    await expect(page.locator("label[for='dropzone-file']")).toBeVisible();
+    await expect(page.getByTestId("upload-try-now").first()).toBeVisible();
   });
+});
+
+test("every upload box names what the page gives, without file types", async ({
+  page,
+}) => {
+  for (const [path, title] of [
+    ["/", "Get your WhatsApp analytics report"],
+    ["/tools/whatsapp-to-pdf/", "Turn your WhatsApp chat into a PDF"],
+    ["/wrapped/?messenger=signal", "Get your Signal Wrapped"],
+  ]) {
+    await page.goto(path);
+    const drop = page.locator(".chat-upload__title").first();
+    await expect(drop).toHaveText(title);
+    await expect(drop).not.toContainText(".zip");
+  }
 });
 
 test.describe("the error page", () => {

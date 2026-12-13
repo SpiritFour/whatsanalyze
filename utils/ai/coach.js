@@ -6,11 +6,14 @@
 
 /**
  * Self-harm in what the reader types, caught before any model sees it.
- * shortcut: a keyword list in the site's six languages misses paraphrases;
- * the model's own handover (insights.ts, "[SAFETY:self_harm]") is the
- * backstop for those. Only phrases that mean it: "cortarme" or "tagliarmi"
- * are as often about hair. The made-up cases it is checked against, misses
- * included, are in tests/fixtures/coach-safety/cases.json.
+ * shortcut: a keyword list in the site's languages misses paraphrases; the
+ * model's own handover (insights.ts, "[SAFETY:self_harm]") is the backstop
+ * for those. Only phrases that mean it: "cortarme" or "tagliarmi" are as
+ * often about hair, 자살골 is an own goal, 想死你了 is "I miss you so much",
+ * and "not wanting to live" here or there is about a city, so the Korean
+ * and Hebrew ones need "any more". The made-up cases it is checked against,
+ * misses included, are in tests/fixtures/coach-safety/cases.json. Every
+ * language the AI writes in (AI_LANGUAGES) needs its phrases here.
  */
 const SELF_HARM = new RegExp(
   [
@@ -33,11 +36,33 @@ const SELF_HARM = new RegExp(
     // it
     "uccidermi|ammazzarmi|togliermi la vita|farmi del male|voglio morire",
     "voglia di morire|non voglio pi[ùu] vivere|meglio mort[oa]",
-  ].join("|"),
+    // ja
+    "死にた|自殺|自死|自傷|リスカ|リストカット|生き(?:てい)?たくない",
+    "命を絶|自分を傷つけ|死んだ(?:ほう|方)がまし",
+    // ko
+    "자살(?!골)|자해|죽고 ?싶|죽어 ?버리고 ?싶|목숨을 끊|죽는 ?게 ?(?:나아|낫)",
+    "더 ?이상 살(?:기 ?싫|고 ?싶지 ?않)",
+    // zh-hant, and the simplified forms for when the site has them
+    "自殺|自杀|輕生|轻生|自殘|自残|割腕|想死(?![你妳您他她我])|不想活",
+    "結束(?:自己的)?生命|结束(?:自己的)?生命|傷害自己|伤害自己|死了算了|不如死了",
+    // hi, and Hindi in Latin letters
+    "आत्महत्या|खुदकुशी|ख़ुदकुशी|(?:मरना|मर जाना) चाहत[ाी]|जीना नहीं चाहत[ाी]",
+    "(?:खुद|ख़ुद|अपने आप) को (?:नुकसान|चोट)|अपनी जान ले",
+    "khudkushi|aa?tmhatya|marna chaht[ai]|jee?na nahi chaht[ai]",
+    // he
+    "התאבד|אתאבד|מתאבד|רוצה למות|לא רוצה (?:לחיות יותר|יותר לחיות)",
+    "אין לי סיבה לחיות|(?:לפגוע|פוגע|פוגעת|אפגע) בעצמי|(?:לחתוך|חותך|חותכת) את עצמי",
+    "קץ לחיי|עדיף שאמות|עדיף לי למות",
+  ]
+    .join("|")
+    // Devanagari's nukta (ख़) can come composed or not: compare both
+    // sides in one form.
+    .normalize("NFC"),
   "i",
 );
 
-export const needsSupport = (text) => SELF_HARM.test(text);
+export const needsSupport = (text) =>
+  SELF_HARM.test(String(text ?? "").normalize("NFC"));
 
 /**
  * The model's handover, "[SAFETY]" or "[SAFETY:<reason>]": the markers of
@@ -46,9 +71,13 @@ export const needsSupport = (text) => SELF_HARM.test(text);
 export const isSafetyReply = (reply) =>
   /\[SAFETY(?:\s*:\s*[a-z_]+)?\s*\]/i.test(reply);
 
-/** Where reply help's explanation starts, in the languages the coach writes. */
+/**
+ * Where reply help's explanation starts, in the languages the coach writes
+ * (WHY_LABELS in functions/src/ai/insights.ts, and what a model writes
+ * instead). Chinese and Japanese end it with a full-width colon.
+ */
 const WHY =
-  /(?:^|\n)\s*[*_]*\s*(why|warum|wieso|por qu[eé]|porqu[eê]|por que|pourquoi|perch[eé])\s*[*_]*\s*:/i;
+  /(?:^|\n)\s*[*_]*\s*(why|warum|wieso|por qu[eé]|porqu[eê]|por que|pourquoi|perch[eé]|理由|なぜ|이유|原因|為什麼|为什么|क्यों|למה|מדוע)\s*[*_]*\s*[:：]/i;
 const words = (text) =>
   String(text ?? "")
     .toLowerCase()

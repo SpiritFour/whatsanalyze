@@ -1,11 +1,16 @@
 import { chatFacts, conversations } from "./facts";
-import { detectLanguage, isInLanguage } from "./language";
+import { detectLanguage, isInLanguage, isInScript } from "./language";
 import { SLICE_LIMITS, pickSlices } from "./slices";
-import { checkNote, checkSlice, misattributed } from "./validate";
+import {
+  checkNote,
+  checkSlice,
+  echoesInstructions,
+  misattributed,
+} from "./validate";
 import { composeReading, duration, styleSentence } from "./compose";
 import { buildDigest } from "../digest";
 import { analyzeInactivity } from "../../inactivity";
-import { parseAnswer } from "./tasks";
+import { answerQuestion, describeSlice, parseAnswer } from "./tasks";
 import { readChat, runKey } from "./pipeline";
 import { T } from "./templates";
 
@@ -74,6 +79,43 @@ describe("language", () => {
       false,
     );
     expect(isInLanguage("Pizza", "de")).toBe(true);
+  });
+
+  it("fails a text mostly in another script, whatever its words", () => {
+    // What the phone's 1B model wrote into English readings of made-up
+    // Japanese, Chinese, Korean, Hindi and Hebrew chats: no English word
+    // to vote with, so only the script tells.
+    for (const text of [
+      "京都行かない？",
+      "宿は旅館にする？ゲストハウス？",
+      "住民宿還是青年旅館",
+      "쓰레기 버렸어?",
+      "चेक इपॉक्स",
+      "אנן, כל קבות, כל קבות",
+      "میلون או אכסניה?",
+    ]) {
+      expect(isInLanguage(text, "en")).toBe(false);
+    }
+    // "Person A" is a name in every language: it doesn't make a line English.
+    expect(isInLanguage("Person B: 宿は旅館にする？ゲストハウス？", "en")).toBe(
+      false,
+    );
+    expect(isInLanguage("Person A asks Person B 京都行かない", "en")).toBe(
+      false,
+    );
+    // A word of the chat's own script in an English sentence is fine.
+    expect(
+      isInLanguage("Person A suggests a ryokan (旅館) near the station", "en"),
+    ).toBe(true);
+    expect(isInLanguage("Tokyo 東京", "en")).toBe(true);
+    expect(isInLanguage("Ramen", "it")).toBe(true);
+    // Nothing to judge: no letters at all.
+    expect(isInScript("13,400 🎉", "en")).toBe(true);
+    // The site's other languages go by their own script.
+    expect(isInLanguage("京都旅行の計画", "ja")).toBe(true);
+    expect(isInLanguage("They plan a trip to Kyoto", "ja")).toBe(false);
+    expect(isInLanguage("טיסה לאילת", "he")).toBe(true);
+    expect(isInLanguage("搭火車去花蓮", "zh-hant")).toBe(true);
   });
 });
 
@@ -199,6 +241,101 @@ describe("validate", () => {
     expect(out.topic).toBe("Konzertkarten");
   });
 
+  it("drops a chat line copied into an English reading, keeps it quoted", () => {
+    const trip = {
+      id: "s1",
+      kind: "longest",
+      day: START,
+      keywords: [],
+      lines: [
+        { n: 1, a: "Person A", x: "京都行かない？" },
+        { n: 2, a: "Person B", x: "いいね！14日なら空いてる" },
+        { n: 3, a: "Person A", x: "宿は旅館にする？ゲストハウス？" },
+        { n: 4, a: "Person B", x: "旅館がいい、温泉あるところ" },
+      ],
+    };
+    const copied = checkSlice(
+      {
+        topic: "京都行かない？",
+        about: "Person B: 宿は旅館にする？ゲストハウス？",
+        tone: "practical",
+        moment: 3,
+      },
+      trip,
+      "en",
+    );
+    expect(copied).toMatchObject({ topic: null, about: null });
+    expect(copied.issues).toEqual(
+      expect.arrayContaining(["topic:language", "about:language"]),
+    );
+
+    for (const about of [
+      "Person A asks “宿は旅館にする？ゲストハウス？” and Person B picks the inn.",
+      "Person A asks 「宿は旅館にする？」 and Person B picks the inn.",
+    ]) {
+      const quoted = checkSlice(
+        { topic: "Where to stay", about, tone: "practical", moment: 3 },
+        trip,
+        "en",
+      );
+      expect(quoted).toMatchObject({ topic: "Where to stay", about });
+    }
+    // A quote is still checked against the chat.
+    expect(
+      checkSlice(
+        {
+          topic: "Where to stay",
+          about: "Person A asks 「ホテルにする？」 and Person B picks the inn.",
+          tone: "practical",
+          moment: 3,
+        },
+        trip,
+        "en",
+      ).issues,
+    ).toContain("about:quote_not_in_source");
+  });
+
+  it("drops a slot that says the model's own instructions back", () => {
+    const { system } = describeSlice(slice, "en");
+    const echo = checkSlice(
+      {
+        topic: "what they talk about",
+        about: "Never a person, a subject, plan or event from the excerpt.",
+        tone: "tense",
+        moment: 3,
+      },
+      slice,
+      "en",
+      system,
+    );
+    expect(echo).toMatchObject({ topic: null, about: null });
+    expect(echo.issues).toEqual(
+      expect.arrayContaining(["topic:instructions", "about:instructions"]),
+    );
+    expect(echoesInstructions("a subject, plan or event", system)).toBe(true);
+    // A real answer shares words with the instructions, not whole runs of
+    // them; placeholders listed in both don't count.
+    const fine = checkSlice(
+      {
+        topic: "concert tickets",
+        about:
+          "A forgotten ticket purchase turns into an argument and an apology.",
+        tone: "tense",
+        moment: 3,
+      },
+      slice,
+      "en",
+      system,
+    );
+    expect(fine.issues).toEqual([]);
+    expect(
+      echoesInstructions(
+        "Person A and Person B talk about what happens in the evening.",
+        system,
+      ),
+    ).toBe(false);
+  });
+
   it("drops a sentence that gives someone else's words to a person", () => {
     // In the fight, Person B forgot the tickets and Person A is disappointed.
     expect(
@@ -244,6 +381,19 @@ describe("validate", () => {
         { lang: "en", source, aliases: ALIASES },
       ).note,
     ).toBeNull();
+    const { system } = answerQuestion({
+      question: "Who cares more?",
+      me: "Person A",
+      lang: "en",
+      facts: [],
+      topics: [],
+    });
+    const echo = checkNote(
+      { note: "Something said or done in it that bears on the question." },
+      { lang: "en", source, aliases: ALIASES, instructions: system },
+    );
+    expect(echo.note).toBeNull();
+    expect(echo.issues).toContain("instructions");
   });
 });
 
@@ -351,6 +501,48 @@ describe("readChat", () => {
     });
     expect(out.insights.summary).toMatch(/Person A und Person B/);
     expect(out.insights.answer).toMatch(/^In Zahlen:/);
+  });
+
+  it("keeps a Japanese chat's lines and its own instructions out of an English reading", async () => {
+    // Made up. The model answers as the phone's 1B model did on one like it.
+    const lines = [
+      ["Person A", "京都行かない？"],
+      ["Person B", "いいね！ゲストハウスに泊まる？"],
+      ["Person A", "ゲストハウスより旅館がいいな"],
+      ["Person B", "了解、旅館を探してみる"],
+      ["Person A", "温泉があるところがいい"],
+      ["Person B", "ゲストハウスなら安いけどね"],
+      ["Person A", "たまには贅沢しようよ"],
+      ["Person B", "わかった、予約しておくね"],
+      ["Person A", "ありがとう！楽しみ"],
+      ["Person B", "新幹線の時間も調べる"],
+    ];
+    const japanese = lines.map(([a, x], i) => ({ t: START + i * MIN, a, x }));
+    const out = await readChat({
+      messages: japanese,
+      aliases: ALIASES,
+      lang: "en",
+      device: "mobile",
+      complete: async () =>
+        JSON.stringify({
+          topic: "京都行かない？",
+          about: "Never a person, a subject, plan or event from the excerpt.",
+          tone: "tense",
+          moment: 7,
+        }),
+    });
+    expect(out.log[0].issues).toEqual(
+      expect.arrayContaining(["topic:language", "about:instructions"]),
+    );
+    const prose = JSON.stringify([out.insights.summary, out.insights.topics]);
+    expect(prose).not.toMatch(
+      /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,
+    );
+    expect(prose).not.toMatch(/Never a person/);
+    // No topic left to name: the summary still says something.
+    expect(out.insights.summary).toMatch(
+      /^The tone between Person A and Person B is mostly /,
+    );
   });
 
   it("fails the run when the model itself fails", async () => {

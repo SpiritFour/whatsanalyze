@@ -3,7 +3,11 @@
     <LandingHero
       :breadcrumbs="breadcrumbs"
       :eyebrow="t('toolsAi.heroEyebrow')"
-      :title="t('toolsAi.heroTitle')"
+      :title="
+        isWhatsApp
+          ? t('toolsAi.heroTitle')
+          : t('messengerLanding.aiTitle', { messenger: messenger.name })
+      "
       :subtitle="t('toolsAi.heroSubtitle')"
       :note="t('toolsAi.heroNote')"
     >
@@ -11,7 +15,9 @@
         <ToolDropzone
           ref="dropzone"
           tool-type="ai"
+          :messenger="messenger.id"
           @analyzed="onChatLoaded"
+          @me="onMe"
           @reset="reset"
         />
       </div>
@@ -165,7 +171,9 @@
               :disabled="
                 running !== null ||
                 askBlocked ||
-                (mode.id === 'local' && !localModel) ||
+                (mode.id === 'local' &&
+                  (!localModel ||
+                    (!!sampleLocalReadings && sampleNeedsOwnChat))) ||
                 (mode.id === 'cloud' &&
                   (sampleReadings
                     ? sampleNeedsOwnChat
@@ -183,6 +191,14 @@
             >
               {{ t("toolsAi.sampleNote") }}
             </p>
+            <!-- Private mode's readings of the sample were made the same way:
+               nothing to download to try it -->
+            <p
+              v-if="mode.id === 'local' && sampleLocalReadings"
+              class="mode-card__sample"
+            >
+              {{ t("toolsAi.sampleNoteLocal") }}
+            </p>
             <!-- Not subscribed: the button above runs the free preview -->
             <NuxtLink
               v-if="
@@ -198,7 +214,10 @@
             <div v-if="running === mode.id" class="ai-progress" role="status">
               <!-- On-device: which of its stages this is, so a download
                  doesn't seem to start over when it is being prepared -->
-              <ol v-if="mode.id === 'local'" class="ai-stages mono-label">
+              <ol
+                v-if="mode.id === 'local' && !sampleRunning"
+                class="ai-stages mono-label"
+              >
                 <li
                   v-for="stage in localStages"
                   :key="stage.id"
@@ -220,7 +239,7 @@
               />
               <p>{{ progressText }}</p>
               <!-- The sample's reading is already made: nothing to pause -->
-              <p v-if="!sampleReadings" class="ai-progress__eta">
+              <p v-if="!sampleRunning" class="ai-progress__eta">
                 {{ t("toolsAi.progressKeepOpen") }}
               </p>
               <p v-if="etaText" class="ai-progress__eta mono-label">
@@ -383,13 +402,37 @@
       <div class="report-wrap">
         <!-- The sample's reading: say it was made in advance, and that the
              visitor's own chat is next -->
-        <div v-if="sampleReadings && ranOn === 'cloud'" class="sample-note">
-          <p>{{ t("toolsAi.sampleReport") }}</p>
+        <div v-if="sampleShown" class="sample-note">
+          <p v-if="ranOn === 'local'">
+            {{
+              t("toolsAi.sampleReportLocal", {
+                model: sampleModelName(sampleShown.model),
+                gb: downloadGb,
+              })
+            }}
+          </p>
+          <p v-else>{{ t("toolsAi.sampleReport") }}</p>
           <button type="button" class="mode-card__btn" @click="tryOwnChat">
             {{ t("toolsAi.sampleOwnChat") }}
           </button>
         </div>
         <AiReport v-if="report" :report="report" />
+
+        <!-- Share this analysis: right after the reading, where it is read
+             to the end. For Pro, with a card drawn as soon as the reading
+             is there, which the link shows as its preview. -->
+        <AiShareReading
+          v-if="report && pictureLooked"
+          :key="report.insights.summary"
+          :report="report"
+          :card="
+            report.imageCard && isSubscriptionValid ? report.imageCard : null
+          "
+          :credentials="cloudCredentials"
+          :language="language"
+          :kept="keptPicture"
+          @created="keepPicture"
+        />
 
         <!-- A reading about the two of them, not one side: offered to send
              to the other person, who can then get their own -->
@@ -400,9 +443,6 @@
           :people="people"
           :me="me"
         />
-
-        <!-- The same encrypted share link as the analyzer's results -->
-        <ShareLinkButton :capture="() => report" source="ai_report" />
 
         <!-- Ask your chat: follow-up questions and reply help. After a free
              preview it runs in the cloud on a few free replies a day. -->
@@ -417,9 +457,7 @@
           :summary="insights.summary"
           :background="background"
           :free="!!locked"
-          :sample="
-            sampleReadings && ranOn === 'cloud' ? sampleReadings.coach : null
-          "
+          :sample="sampleShown?.coach ?? null"
           :initial-kind="coachFirst ? 'reply' : 'ask'"
           :preset="reportAsked?.preset"
           :topics="insights.topics"
@@ -428,11 +466,7 @@
         />
 
         <!-- After the sample: the visitor's own chat, one tap from here -->
-        <div
-          v-if="sampleReadings && ranOn === 'cloud'"
-          id="sample-yours"
-          class="sample-yours"
-        >
+        <div v-if="sampleShown" id="sample-yours" class="sample-yours">
           <h3 class="sample-yours__title">
             {{ t("toolsAi.sampleYoursTitle") }}
           </h3>
@@ -441,7 +475,7 @@
             {{ t("toolsAi.sampleYoursButton") }}
           </button>
           <NuxtLink
-            :to="localePath('how-to-export-your-whatsapp-chat')"
+            :to="guidePath"
             class="mode-card__link"
             @click="analyticsTools.ctaClick('ai_sample', 'export_guide')"
           >
@@ -462,12 +496,26 @@
             v-if="ranOn === 'local'"
             type="button"
             class="mode-card__btn"
-            @click="insights = null"
+            @click="
+              sampleShown && sampleReadings
+                ? compareSample('cloud')
+                : (insights = null)
+            "
           >
             {{ t("toolsAi.tryCloud") }}
           </button>
+          <!-- The sample, read by private mode's model too: side by side
+               with the cloud's in a tap, nothing to download -->
+          <button
+            v-if="ranOn === 'cloud' && sampleShown && sampleLocalReadings"
+            type="button"
+            class="mode-card__btn"
+            @click="compareSample('local')"
+          >
+            {{ t("toolsAi.compareLocal") }}
+          </button>
           <LandingButton
-            :to="localePath({ path: '/', hash: '#results' })"
+            :to="localePath({ path: messenger.analyzer, hash: '#results' })"
             @click="analyticsTools.ctaClick('ai', 'full_analyzer')"
           >
             {{ t("toolsAi.fullAnalyzer") }}
@@ -488,12 +536,18 @@
     <LandingSection
       theme="light"
       :eyebrow="t('toolsAi.stepsEyebrow')"
-      :title="t('toolsAi.stepsTitle')"
+      :title="t('homeLanding.howToExport', { messenger: messenger.name })"
     >
-      <LandingSteps :steps="exportSteps" />
+      <LandingSteps v-if="isWhatsApp" :steps="exportSteps" />
+      <MessengerExportSteps v-else :messenger="messenger" />
       <p class="landing-page__guide-link">
-        <NuxtLink :to="localePath('how-to-export-your-whatsapp-chat')">
-          {{ t("toolsAi.guideLink") }} →
+        <NuxtLink :to="guidePath">
+          {{
+            isWhatsApp
+              ? t("toolsAi.guideLink")
+              : t("messengerLanding.guideLink", { messenger: messenger.name })
+          }}
+          →
         </NuxtLink>
       </p>
     </LandingSection>
@@ -528,8 +582,16 @@ import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
+import AiShareReading from "~/components/ai/AiShareReading.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
-import type { ChatMessage } from "~/composables/useChatTool";
+import type { KeptPicture } from "~/composables/useLibrary";
+import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
+import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
+import type { ChatMessage, Messenger } from "~/composables/useChatTool";
+import {
+  getSupportedMessenger,
+  messengerGuideLocation,
+} from "~/utils/messengers/supported";
 import { analyticsTools, type AiSource } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import {
@@ -551,6 +613,8 @@ import {
   SAMPLE_READING_MS,
   loadSampleReadings,
   matchesSample,
+  sampleLocalKind,
+  sampleModelName,
   sampleReadingKey,
   type SampleReadings,
 } from "~/utils/ai/sample";
@@ -570,6 +634,7 @@ import {
   type LocalModel,
   type LocalUnavailable,
 } from "~/utils/ai/localModel";
+import { onDeviceLanguage, sampleLanguage } from "~/utils/ai/languages";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { rateWindow } from "~/utils/ai/loadProgress";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -686,6 +751,18 @@ const presets = computed(() => [
 // ?ask= and ?source= are read once it is mounted: read in setup, every
 // question a link picked was dropped.
 const router = useRouter();
+const mounted = ref(false);
+const importedMessenger = ref<Messenger>();
+const messenger = computed(() =>
+  getSupportedMessenger(
+    importedMessenger.value ??
+      (mounted.value ? router.currentRoute.value.query.messenger : undefined),
+  ),
+);
+const isWhatsApp = computed(() => messenger.value.id === "whatsapp");
+const guidePath = computed(() =>
+  localePath(messengerGuideLocation(messenger.value)),
+);
 let source: AiSource = "tool";
 /**
  * ?coach=reply, from "What should I reply?": the reader came for reply help,
@@ -693,6 +770,7 @@ let source: AiSource = "tool";
  */
 const coachFirst = ref(false);
 onMounted(() => {
+  mounted.value = true;
   const {
     ask,
     source: from,
@@ -777,8 +855,42 @@ const coverage = ref<{
 const reportQuestion = ref("");
 /** What it was asked, for whether it can be sent (utils/ai/sendReading.js). */
 const reportAsked = ref<AiReportData["asked"]>(null);
+/** The language it is written in, which can differ from the page's. */
+const reportLanguage = ref<AiLanguage | null>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
+/** What the share picture is drawn from, for the reading on screen. */
+const imageCard = shallowRef<ImageCard | null>(null);
+/** The share picture made of the reading on screen, kept with it. */
+const sharePicture = shallowRef<{ shown: unknown; kept: KeptPicture } | null>(
+  null,
+);
+const keptPicture = computed(() =>
+  sharePicture.value && sharePicture.value.shown === insights.value
+    ? sharePicture.value.kept
+    : null,
+);
+/** False while a saved reading's picture is looked up: not drawn twice. */
+const pictureLooked = ref(true);
+
+/** Kept with the reading, so coming back shows it instead of drawing again. */
+function keepPicture(kept: KeptPicture) {
+  sharePicture.value = { shown: insights.value, kept };
+  if (savedId.value && messages.value && insights.value) {
+    void library.keepSharePicture(messages.value, insights.value.summary, kept);
+    return;
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
+    if (!saved) return;
+    sessionStorage.setItem(
+      REPORT_KEY,
+      JSON.stringify({ ...saved, picture: kept }),
+    );
+  } catch {
+    // Storage blocked or full: the picture just won't survive a reload.
+  }
+}
 // Back from subscribing with the preview still shown: get the full report.
 watch(
   // Not after an error: that would retry in a loop. Not for an earlier
@@ -804,9 +916,11 @@ const report = computed<AiReportData | null>(() =>
         insights: insights.value,
         question: reportQuestion.value,
         asked: reportAsked.value,
+        language: reportLanguage.value,
         ranOn: ranOn.value ?? "local",
         coverage: coverage.value,
         locked: locked.value,
+        imageCard: imageCard.value,
       }
     : null,
 );
@@ -830,6 +944,8 @@ const downloadGb = computed(() =>
   }),
 );
 
+// The cloud writes every language in AI_LANGUAGES; any other locale gets
+// English. On device, onDeviceLanguage narrows it further.
 const language = computed<AiLanguage>(() =>
   locale.value in AI_LANGUAGES ? (locale.value as AiLanguage) : "en",
 );
@@ -848,14 +964,53 @@ let sampleLookup: Promise<void> = Promise.resolve();
 function findSampleReadings() {
   sampleReadings.value = null;
   const chat = messages.value;
+  findSampleLocalReadings();
   if (!isSample.value || !chat) return;
-  sampleLookup = loadSampleReadings(language.value).then((readings) => {
-    if (!readings || messages.value !== chat) return;
-    const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
-    if (matchesSample(readings, digest)) sampleReadings.value = readings;
-  });
+  sampleLookup = loadSampleReadings(sampleLanguage(language.value)).then(
+    (readings) => {
+      if (!readings || messages.value !== chat) return;
+      const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
+      if (matchesSample(readings, digest)) sampleReadings.value = readings;
+    },
+  );
 }
 watch(language, findSampleReadings);
+
+/**
+ * Private mode's readings of the sample, by the model this device would run
+ * (utils/ai/sample.ts): shown instead of downloading it. Looked up once the
+ * device check has picked the model.
+ */
+const sampleLocalReadings = shallowRef<SampleReadings | null>(null);
+let sampleLocalLookup: Promise<void> = Promise.resolve();
+function findSampleLocalReadings() {
+  sampleLocalReadings.value = null;
+  const chat = messages.value;
+  const model = localModel.value;
+  if (!isSample.value || !chat || !model) return;
+  sampleLocalLookup = loadSampleReadings(
+    onDeviceLanguage(language.value),
+    sampleLocalKind(model),
+  ).then((readings) => {
+    if (!readings || messages.value !== chat || localModel.value !== model) {
+      return;
+    }
+    const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
+    if (matchesSample(readings, digest)) sampleLocalReadings.value = readings;
+  });
+}
+watch(localModel, findSampleLocalReadings);
+
+/** The sample's made-in-advance reading on screen, in the mode it shows. */
+const sampleShown = computed(() =>
+  ranOn.value === "cloud"
+    ? sampleReadings.value
+    : ranOn.value === "local"
+      ? sampleLocalReadings.value
+      : null,
+);
+/** A made-in-advance reading is "being read": no stages, nothing to keep open. */
+const sampleRunning = ref(false);
 /** A question of the visitor's own: the sample has no reading for it. */
 const sampleNeedsOwnChat = computed(
   () => !!sampleReadings.value && question.value === "custom",
@@ -872,8 +1027,15 @@ const readingId = ref<string | null>(null);
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
+  // Readings kept before the card was saved with them: rebuilt from names.
+  imageCard.value =
+    r.imageCard ??
+    (r.ranOn === "cloud" && !r.locked
+      ? imageCardFromNamed(r.insights, people.value)
+      : null);
   reportQuestion.value = r.question;
   reportAsked.value = r.asked ?? null;
+  reportLanguage.value = r.language ?? null;
   ranOn.value = r.ranOn;
   coverage.value = r.coverage ?? null;
   locked.value = r.locked ?? null;
@@ -882,6 +1044,17 @@ function showReport(r: AiReportData) {
 function showReading(reading: SavedReading) {
   readingId.value = reading.id;
   showReport(reading.report);
+  const shown = insights.value;
+  const chat = messages.value;
+  if (!shown || !chat) return;
+  pictureLooked.value = false;
+  void library
+    .sharePicture(chat, shown.summary)
+    .then((kept) => {
+      if (kept && insights.value === shown)
+        sharePicture.value = { shown, kept };
+    })
+    .finally(() => (pictureLooked.value = true));
 }
 /** An earlier reading than the newest is on screen. */
 const lookingBack = computed(
@@ -889,8 +1062,11 @@ const lookingBack = computed(
 );
 
 // Which participant is "me", so the AI never asks twice.
-watch(me, (name) => {
-  if (savedId.value) void library.setMe(savedId.value, name);
+// Picked before the chat's save is done: written once it is.
+watch(me, async (name) => {
+  const chat = messages.value;
+  const id = savedId.value ?? (chat ? await library.savedIdFor(chat) : null);
+  if (id && messages.value === chat) void library.setMe(id, name);
 });
 
 // "Don't keep" or "Forget" while the reading is on screen: from here on it
@@ -951,6 +1127,8 @@ async function restoreReport() {
     const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
     if (saved?.chat !== chatFingerprint({ chatObject: messages.value })) return;
     showReport(saved.report);
+    if (saved.picture)
+      sharePicture.value = { shown: insights.value, kept: saved.picture };
   } catch {
     // Unreadable or blocked: start without it.
   }
@@ -966,6 +1144,11 @@ function showKeptPreview() {
   return !!preview;
 }
 
+/** The reader, answered after the chat went on screen. */
+function onMe(name: string) {
+  if (people.value.includes(name)) me.value = name;
+}
+
 /** A reading is on screen: show it, or the coach for whoever came for it. */
 function showWhereNext() {
   const target = coachFirst.value
@@ -977,7 +1160,14 @@ function showWhereNext() {
   });
 }
 
-async function onChatLoaded(payload: { analysis: unknown; sample?: boolean }) {
+async function onChatLoaded(payload: {
+  analysis: unknown;
+  messenger?: Messenger;
+  sample?: boolean;
+  /** The visitor's answer to "Which one is you?" in the upload box. */
+  me?: string | null;
+}) {
+  importedMessenger.value = payload.sample ? undefined : payload.messenger;
   messages.value = (payload.analysis as { messages: ChatMessage[] }).messages;
   insights.value = null;
   errorKey.value = null;
@@ -985,6 +1175,8 @@ async function onChatLoaded(payload: { analysis: unknown; sample?: boolean }) {
   isSample.value = !!payload.sample;
   findSampleReadings();
   await restoreReport();
+  // Answered in the upload box just now; the saved chat may not have it yet.
+  if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
   // requestDevice can take a moment on some drivers: scroll first.
   void nextTick(() =>
     insights.value
@@ -1018,9 +1210,11 @@ async function onChatLoaded(payload: { analysis: unknown; sample?: boolean }) {
 }
 
 function reset() {
+  importedMessenger.value = undefined;
   messages.value = null;
   isSample.value = false;
   sampleReadings.value = null;
+  sampleLocalReadings.value = null;
   me.value = null;
   question.value = null;
   customQuestion.value = "";
@@ -1111,11 +1305,8 @@ watch(progress, (p) => {
 
 const progressText = computed(() => {
   const p = progress.value;
-  if (running.value === "cloud") {
-    return sampleReadings.value
-      ? t("toolsAi.progressSample")
-      : t("toolsAi.progressCloud");
-  }
+  if (sampleRunning.value) return t("toolsAi.progressSample");
+  if (running.value === "cloud") return t("toolsAi.progressCloud");
   if (p?.phase === "download" && p.retry) return t("toolsAi.progressRetry");
   if (p?.phase === "download") {
     const mb = (n: number) => Math.round(n).toLocaleString(locale.value);
@@ -1195,6 +1386,11 @@ function phaseProgress(): number | undefined {
 
 /** On-device on a phone that may be on mobile data: confirm the download. */
 function startLocal() {
+  // The sample's on-device readings were made in advance: nothing downloads.
+  if (sampleLocalReadings.value) {
+    run("local");
+    return;
+  }
   meteredReason.value = modelDownloaded.value ? null : meteredConnection();
   if (meteredReason.value) {
     dataWarning.value = true;
@@ -1237,6 +1433,10 @@ async function run(mode: Mode, via?: "fallback") {
   if (!messages.value) return;
   if (mode === "cloud" && isSample.value) await sampleLookup;
   if (mode === "cloud" && sampleReadings.value) return showSampleReading(via);
+  if (mode === "local" && isSample.value) await sampleLocalLookup;
+  if (mode === "local" && sampleLocalReadings.value) {
+    return showSampleReading(via, "local");
+  }
   if (mode === "cloud" && !isSubscriptionValid.value && showKeptPreview()) {
     return;
   }
@@ -1326,7 +1526,7 @@ async function run(mode: Mode, via?: "fallback") {
       const local = await analyzeLocally(
         localModel.value!,
         digest,
-        language.value,
+        onDeviceLanguage(language.value) as AiLanguage,
         onLocalProgress,
         // The preset picks which counts and excerpt answer it.
         ask && { ...ask, preset: askedPreset.value },
@@ -1350,7 +1550,15 @@ async function run(mode: Mode, via?: "fallback") {
       // Told who the reader is, the AI wrote to them as "you".
       toReader: !!ask?.me,
     };
+    reportLanguage.value =
+      mode === "cloud"
+        ? language.value
+        : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
+    // The share picture is drawn from the cloud's own words, before the
+    // names went back in: kept beside the reading it belongs to.
+    imageCard.value =
+      mode === "cloud" && !locked.value ? imageCardFor(result) : null;
     coverage.value = {
       total: digest.totalMessages,
       from: digest.firstDate,
@@ -1434,19 +1642,27 @@ async function run(mode: Mode, via?: "fallback") {
  * after a wait like the real one, without asking the cloud, so trying it
  * costs nothing and leaves the visitor's free preview for their own chat.
  * It is the full reading, the clearest way to show what one holds.
+ *
+ * Private mode's the same way ("local"): what its model on this kind of
+ * device wrote about the sample, so trying it needs no download.
  */
-async function showSampleReading(via?: "fallback") {
+async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   const chat = messages.value;
+  const readings =
+    mode === "cloud" ? sampleReadings.value : sampleLocalReadings.value;
   const key = sampleReadingKey(question.value, me.value);
-  const reading = key ? sampleReadings.value?.readings[key] : undefined;
-  if (!chat || !reading) return;
-  running.value = "cloud";
+  const reading = key ? readings?.readings[key] : undefined;
+  if (!chat || !readings || !reading) return;
+  running.value = mode;
+  sampleRunning.value = true;
   progress.value = null;
   errorKey.value = null;
   errorMode.value = null;
   const from = via ?? source;
   const startedAt = performance.now();
-  analyticsTools.aiStarted("sample", question.value ?? "none", from, false);
+  // "sample" has always meant the cloud's; private mode's are their own
+  const tracked = mode === "cloud" ? "sample" : "sample_local";
+  analyticsTools.aiStarted(tracked, question.value ?? "none", from, false);
   nextTick(() =>
     document
       .querySelector(".ai-progress")
@@ -1454,6 +1670,7 @@ async function showSampleReading(via?: "fallback") {
   );
   await new Promise((resolve) => setTimeout(resolve, SAMPLE_READING_MS));
   running.value = null;
+  sampleRunning.value = false;
   if (unmounted || messages.value !== chat) return;
   const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
   reportQuestion.value = askedQuestion.value;
@@ -1462,20 +1679,39 @@ async function showSampleReading(via?: "fallback") {
     // The sample's readings that need a "me" were written to that side
     toReader: !!presets.value.find((p) => p.id === question.value)?.needsMe,
   };
+  reportLanguage.value = (
+    mode === "cloud"
+      ? sampleLanguage(language.value)
+      : onDeviceLanguage(language.value)
+  ) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
+  imageCard.value = null;
+  // What the on-device model read: its own few parts, not the cloud's sample
+  const read = readings.coverage?.[key!];
   coverage.value = {
     total: digest.totalMessages,
     from: digest.firstDate,
     to: digest.lastDate,
-    read: countLines(digest.transcript),
-    parts: 1,
+    read: read?.read ?? countLines(digest.transcript),
+    parts: read?.parts ?? 1,
   };
-  ranOn.value = "cloud";
+  ranOn.value = mode;
   locked.value = null;
   saveReport();
-  analyticsTools.aiFinished("sample", performance.now() - startedAt, from);
+  analyticsTools.aiFinished(tracked, performance.now() - startedAt, from);
   await nextTick();
   showWhereNext();
+}
+
+/**
+ * The sample in the other mode: its reading of the same question, made in
+ * advance, so the cloud's and private mode's sit a tap apart.
+ */
+function compareSample(mode: Mode) {
+  analyticsTools.ctaClick("ai_sample", `compare_${mode}`);
+  insights.value = null;
+  if (mode === "local") privateOpen.value = true;
+  void nextTick(() => run(mode));
 }
 
 /** From the top of the sample's reading to the "your turn" below it. */
@@ -1550,9 +1786,11 @@ function togglePrivate() {
 const privateSummary = computed(() =>
   localUnavailable.value
     ? t("toolsAi.privateUnavailable")
-    : modelDownloaded.value
-      ? t("toolsAi.privateDownloaded")
-      : t("toolsAi.privateDownload", { gb: downloadGb.value }),
+    : sampleLocalReadings.value
+      ? t("toolsAi.privateSample")
+      : modelDownloaded.value
+        ? t("toolsAi.privateDownloaded")
+        : t("toolsAi.privateDownload", { gb: downloadGb.value }),
 );
 
 /**
@@ -1604,6 +1842,12 @@ const modes = computed(() => [
       ...(modelDownloaded.value ? [t("toolsAi.localDownloaded")] : []),
     ],
     cons: [
+      // The small model writes six languages; elsewhere it reads in English
+      // (onDeviceLanguage), never in the cloud instead. Said before the
+      // download, not after.
+      ...(onDeviceLanguage(language.value) === language.value
+        ? []
+        : [t("toolsAi.privateEnglish")]),
       ...(modelDownloaded.value
         ? []
         : [t("toolsAi.localCon1", { gb: downloadGb.value })]),
@@ -1687,7 +1931,7 @@ useToolSchema({
 .mode-grid {
   display: grid;
   gap: 1.25rem;
-  text-align: left;
+  text-align: start;
 }
 
 .mode-card {
@@ -1803,7 +2047,7 @@ useToolSchema({
 
 .sent-preview {
   margin-top: 1.5rem;
-  text-align: left;
+  text-align: start;
 
   summary {
     cursor: pointer;
@@ -1865,7 +2109,7 @@ useToolSchema({
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    text-align: left;
+    text-align: start;
     background: #fff;
     border: 1px solid rgba(29, 29, 31, 0.12);
     border-radius: 16px;
@@ -1984,7 +2228,7 @@ useToolSchema({
 }
 
 .ask {
-  text-align: left;
+  text-align: start;
   background: #fff;
   border-radius: 20px;
   padding: clamp(1.2rem, 3vw, 1.6rem);
@@ -2060,7 +2304,7 @@ useToolSchema({
 }
 
 .report-wrap {
-  text-align: left;
+  text-align: start;
   display: grid;
   gap: 1.5rem;
 }

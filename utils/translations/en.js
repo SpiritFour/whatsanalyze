@@ -37,7 +37,7 @@ export default {
   },
   // Not `exportGuide`: Wrapped's messages have a block of that name, and
   // i18n/i18n.config.js spreads them over these, which replaced this one.
-  // The Signal export guide and analyzer (components/landing/SignalPage.vue).
+  // The Signal export guide and analyzer.
   signalPages: {
     navAnalyzer: "Signal chat analyzer",
     dropTitle: "Drop your Signal export here",
@@ -48,6 +48,51 @@ export default {
     ctaNote: "Read in your browser · .zip or main.jsonl · Free statistics",
   },
   exportGuidePage: {
+    compareEyebrow: "Other tools",
+    compareTitle: "WhatsAnalyze compared with other tools",
+    compareText:
+      "After exporting, people also look at these tools. What each one reads, whether your chat stays on your device, what you get and what it costs.",
+    compareBrandonLink: "WhatsAnalyze and What Brandon Thinks in detail",
+    compareSourceLead: "From each tool's own pages, read on {date}:",
+    compare: {
+      reads: {
+        label: "Reads",
+        us: "WhatsApp's own export (.zip or .txt)",
+        exporter:
+          "Mainly your phone's WhatsApp database (Android, with its key) or an iPhone backup made on a computer",
+        chatgpt: "An export you upload",
+        brandon: "An export or a screen recording you upload",
+        chatstats: "An export you upload",
+      },
+      local: {
+        label: "Chat stays on your device",
+        us: "Yes. Only the cloud AI, if you choose it, gets anonymized excerpts, processed by Anthropic or OpenAI",
+        exporter: "Yes: you run it on your own computer",
+        chatgpt:
+          "No: uploaded to OpenAI. On Free, Plus and Pro it may be used to train models unless you turn that off",
+        brandon:
+          "No: uploaded to its servers, deleted within 7 days of your latest report",
+        chatstats:
+          "No: uploaded to its servers. AI summaries by Claude, GPT or Grok",
+      },
+      gets: {
+        label: "What you get",
+        us: "Statistics, AI answers about the chat, the chat as a PDF, a court evidence PDF",
+        exporter: "Your chat history as HTML, JSON or text",
+        chatgpt: "Answers to whatever you ask about the chat",
+        brandon: "A report with an AI's opinion on your chat",
+        chatstats: "Statistics, activity heatmaps and AI summaries",
+      },
+      price: {
+        label: "Price",
+        us: "Statistics and on-device AI free. PDF {pdfPrice} once, Pro {proPrice} a month",
+        exporter: "Free and open source (MIT licence)",
+        chatgpt: "Free plan: 3 file uploads a day",
+        brandon:
+          "No single price: depends on your country and chat, shown before you pay",
+        chatstats: "Free: 3 chat uploads. Paid plans from $5 a month",
+      },
+    },
     heroCta: "Already exported? Open your chat",
     checkedNote: "Steps checked against WhatsApp's Help Center on {date}",
     phoneTitle: "Step by step on iPhone and Android",
@@ -177,8 +222,19 @@ export default {
       "Preview: {shown} of {total} messages. The full PDF has them all.",
     mediaNotLoaded:
       "Photos are not shown: this chat was restored without its media. Drop the export again to include them.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Photo omitted",
+      video: "Video omitted",
+      voice: "Voice message omitted",
+      sticker: "Sticker omitted",
+      gif: "GIF omitted",
+      file: "File omitted",
+      contact: "Contact omitted",
+      deleted: "This message was deleted",
+    },
     cover: {
-      eyebrow: "WhatsApp chat",
+      eyebrow: "{app} chat",
       messages: "messages",
       days: "days",
       people: "people",
@@ -835,7 +891,6 @@ export default {
   name: "Name is required",
   email: "E-mail must be valid",
   rating: "Rating is required",
-  known: "Known from:",
   backupWhatsApp: "Backup your WhatsApp Data",
   exportAsPDF: "Save your chat as PDF",
   convertToPDF: "Convert your exported WhatsApp data to PDF",
@@ -875,6 +930,15 @@ export default {
   pdfMediaIncluded: "{found} of {total} media files included",
   pdfMediaMissing:
     "Missing from your export: {missing} of the files this chat refers to. The PDF can list them but not show them. To include them, export the chat again in WhatsApp with “Include media”.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "The PDF can't print this chat's language yet",
+    languages: "Not in the PDF font yet: {languages}",
+    body: "The preview uses your device's fonts, so it looks right. The PDF uses its own font, which has no letters for this language yet, so your messages would come out blank. That's why we don't offer the PDF for this chat for now.",
+    imageHint: "Saving your results as an image works: use “{button}” above.",
+    toolNote:
+      "The preview below looks right, but the PDF would print your messages blank, so the download isn't offered for this chat yet.",
+  },
   pdfStyleCourtHint:
     "Sober black-and-white transcript with integrity hash, exhibit index and signature page — made for courts and authorities.",
   pdfStyleCourtFeature1:
@@ -1169,36 +1233,6 @@ export default {
   subscriptionPriceAfter: "{price}/month",
   chooseSubscription: "Subscribe Now",
   then: "then",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "Your WhatsApp year, wrapped up in stunning insights! Discover your top chat buddies, most active times, and fun facts about your conversations.",
-  analyzeSafely:
-    "Analyze your chats safely: All processing happens locally in your browser—your data never leaves your device.",
-  ctaButton: "Get Started",
-  featuresTitle: "What’s in Your WhatsApp Wrapped?",
-  featuresList: {
-    topChatters: "📊 Top Chatters: See who you talked to the most this year.",
-    peakTimes: "⏰ Peak Times: Discover when you're most active.",
-    mostUsedEmojis:
-      "😂 Most Used Emojis: Find out which emojis you just can't stop using.",
-    messageInsights:
-      "💬 Message Insights: View message counts, word counts, and patterns over time.",
-    groupChats:
-      "👥 Group Chats: Dive into group dynamics and uncover who's most vocal.",
-  },
-  ctaSectionTitle: "Discover Your WhatsApp Story",
-  ctaSectionText:
-    "Curious about who you’ve messaged the most this year or what your top emoji is? Uncover fun facts, hidden patterns, and engaging insights about your WhatsApp chats with just a click.",
-  funFactsTitle: "Fun Facts About WhatsApp Chats",
-  funFactsIntro:
-    "Did you know that the average person sends over 42 messages a day on WhatsApp? Or that emojis make up over 20% of all messages?",
-  funFactsList: {
-    longestChat:
-      "🎉 Longest group chat conversation lasted over 36 hours nonstop!",
-    topEmoji:
-      "😂 Most used emoji of {currentYear}? The laughing face with tears of joy!",
-    busiestDay: "📅 The busiest WhatsApp day of the year: New Year's Eve.",
-  },
   toolsHub: {
     supportTitle: "This sounds serious. You don't have to handle it alone.",
     supportText:
@@ -1305,12 +1339,13 @@ export default {
     heroTitle: "Analyze your {messenger} in Seconds",
     heroMessenger: "{messenger} Chat",
     worksWith: "Works with",
+    moreMessengers: "Show {count} more apps",
     howToExport: "How to export your {messenger} chat",
     wrappedButton: "See Your Story",
     wrappedNav: "Wrapped — Chat as a Story",
     heroEyebrow: "WhatsApp Chat Analyzer",
     heroSubtitle:
-      "Drop in your chat export and see who talks most, when you write and what you write about. Everything is read in your browser — nothing is uploaded.",
+      "See who writes most, when, and about what. Your chat is read in your browser and never uploaded.",
     resultsEyebrow: "Your Chat",
     resultsTitle: "Your Analysis",
     sampleResultsTitle: "Sample chat analysis",
@@ -1352,6 +1387,101 @@ export default {
     messagesAnalyzedIn: "{count} messages • analyzed in {time}ms",
     messagesRestored: "{count} messages • no new upload needed",
     dismiss: "Dismiss",
+    exportHelp: {
+      open: "How do I get my chat file?",
+      title: "Get your {messenger} chat file",
+      intro:
+        "It takes about a minute. Follow the steps on your phone, then come back to this page.",
+      remember:
+        "When you save the file, note the folder, for example On My iPhone or Downloads. You'll pick it from there in a moment.",
+      cantFind: "Can't find the file?",
+      tipIphone:
+        "iPhone: tap Select Chat File, then Browse, and open the folder you saved it in. A file in iCloud Drive downloads when you tap it.",
+      tipUnzipped:
+        "If your phone unzipped the file, open the folder and pick the .txt file inside.",
+      tipAndroid:
+        "Android: look in Downloads. Or add this site to your home screen; then you can share the export straight to WhatsAnalyze.",
+      tipComputer:
+        "On a computer: export on your phone, send the file to yourself (email, AirDrop or a cloud drive), save it, then drop it in the box.",
+      afterError: "Not sure which file to pick? See how to export it",
+      close: "Close",
+      introOther: "Follow the steps in the app, then come back to this page.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "On your phone",
+        computer: "On a computer",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Open Signal, tap your profile picture in the top left, then Settings.",
+            "Tap Chats, then Export Chats, and confirm with Face ID, Touch ID or your passcode.",
+            "Choose Export Without Media. Pick Export With Media to keep photos and voice notes.",
+            "Tap Choose Folder, pick On My iPhone in the Files app and confirm.",
+            "When Signal says Chat Export Complete, come back here, tap Select Chat File and open the signal-export folder.",
+            "Pick main.jsonl, then choose the chat you want. The export holds all your chats; only the one you choose is analyzed.",
+          ],
+          android: [
+            "Open Signal, tap your profile picture, then Settings.",
+            "Tap Chats, then Export chat history, and unlock with your fingerprint, face or screen lock.",
+            "Choose Export without media. Pick Export with media to keep photos and voice notes.",
+            "Tap Choose folder, pick Downloads and allow Signal to use it.",
+            "When it says Chat export complete, come back here, tap Select Chat File and open the signal-export folder in Downloads.",
+            "Pick main.jsonl, then choose the chat you want. No Export chat history? Update Signal from the Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram exports chats only in Telegram Desktop (desktop.telegram.org), on a computer. Install it and log in.",
+            "Open the chat and choose ⋮ → Export chat history.",
+            "Under Format, choose Machine-readable JSON. Under Media, add voice messages or photos if you want them.",
+            "Click Export and wait until it's done.",
+            "Come back here and pick result.json. To keep the media, zip the whole export folder and pick the ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "In Facebook, open Accounts Center from the settings, or go to accountscenter.facebook.com in a browser.",
+            "Choose Your information and permissions → Export your information. Some accounts show Download your information.",
+            "Choose your Facebook profile, then Export to device.",
+            "Select Messages, pick the date range and set the format to JSON. Start the export.",
+            "Facebook prepares the file and lets you know when it's ready, which can take a while. Then download the ZIP.",
+            "Come back here, pick the ZIP and choose the conversation.",
+          ],
+        },
+        instagram: {
+          any: [
+            "In Instagram, open your profile, tap ☰ and open Accounts Center, or go to accountscenter.instagram.com in a browser.",
+            "Choose Your information and permissions → Export your information. Some accounts show Download your information.",
+            "Choose your Instagram profile, then Export to device.",
+            "Select Messages, pick the date range and set the format to JSON. Start the export.",
+            "Instagram prepares the file and lets you know when it's ready, which can take a while. Then download the ZIP.",
+            "Come back here, pick the ZIP and choose the conversation.",
+          ],
+        },
+        line: {
+          phone: [
+            "Open the chat in LINE and tap ≡ in the top corner.",
+            "Tap Settings → Export chat history. Some versions show Other settings → Export chat history.",
+            "Save the .txt file to your phone, or send it to yourself.",
+            "Come back here, tap Select Chat File and pick the .txt file.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Open the chat room in KakaoTalk, tap ≡, then the ⚙ settings icon.",
+            "Tap Export Messages. Send text only gives a .txt file; saving all messages adds photos and videos in a ZIP.",
+            "Save the file to your phone, or send it to yourself.",
+            "Come back here, tap Select Chat File and pick the .txt file or the ZIP.",
+          ],
+          computer: [
+            "KakaoTalk for Windows exports a chat room as a .txt file, KakaoTalk for Mac as a .csv file.",
+            "Export the chat room in the app, then drop the file in the box here.",
+          ],
+        },
+      },
+    },
   },
   // components/ChatChooser.vue: an export holding several chats (Signal's).
   chatChooser: {
@@ -1359,6 +1489,49 @@ export default {
     intro:
       "This export holds several chats. Pick the one to open — it stays on this device.",
     messages: "{count} messages",
+  },
+  uploadFlow: {
+    skip: "Skip to upload",
+    reportTitle: "Get your {messenger} analytics report",
+    direct: "Click to upload directly",
+    showSample: "Show me a sample first",
+    privateLine: "100% private – data on your device",
+    tryNow: "Analyze your chat now",
+    titles: {
+      ai: "Get your {messenger} AI chat report",
+      pdf: "Turn your {messenger} chat into a PDF",
+      court: "Get your {messenger} chat as an evidence PDF",
+      words: "Get your {messenger} word report",
+      messages: "Count the messages in your {messenger} chat",
+      heatmap: "Get your {messenger} activity heatmap",
+      inactivity: "Get your {messenger} inactivity report",
+      wrapped: "Get your {messenger} Wrapped",
+    },
+    ctas: {
+      ai: "Analyze my chat with AI",
+      pdf: "Create my PDF",
+      court: "Create my evidence PDF",
+      wrapped: "Create my Wrapped",
+    },
+    sample: "See a sample chat",
+    progress: "{step} of {total}",
+    back: "Back",
+    close: "Close",
+    appTitle: "Where is your chat from?",
+    appText: "We'll show you how to get the file.",
+    stepsTitle: "Get your {messenger} chat file",
+    haveFile: "I have my file",
+    pickTitle: "Pick your chat file",
+    pickText: "The file you just saved.",
+    stepsAgain: "Show the steps again",
+    privacy: "Read in your browser. Nothing is uploaded.",
+    reading: "Reading {count} messages…",
+    read: "{count} messages read",
+  },
+  whoAreYou: {
+    title: "Which one is you?",
+    text: "So your messages show as yours: in the chat, the PDF, the AI and Wrapped. Only on this device.",
+    skip: "Skip",
   },
   library: {
     saved: "Saved on this device",
@@ -1372,6 +1545,7 @@ export default {
     panelOpen: "What's kept on this device",
     yourChats: "Your chats",
     open: "Open",
+    more: "More options",
     continueIn: "Continue in {tool}",
     forget: "Forget",
     forgetConfirm: "Forget “{name}” on this device?",
@@ -1449,6 +1623,30 @@ export default {
     sendBack: "Back",
     sendDone:
       "WhatsApp is opening: pick your chat with {name} there and send it.",
+    shareTitle: "Share this analysis",
+    shareTextCard: "Your reading as a card, with a link to the full analysis.",
+    shareTextPlain: "Send the full analysis as a private link.",
+    shareButton: "Share link",
+    shareCopy: "Copy link",
+    shareCopiedCard:
+      "Link copied. Paste it in a chat and the card shows as its preview.",
+    shareDrawing: "Drawing your card…",
+    shareTryStyle: "Try another style",
+    shareRetry: "Try again",
+    shareLastPicture: "Last card for today",
+    sharePicturesLeft: "{left} cards left today",
+    shareNoMore: "More cards tomorrow",
+    shareCardFailed: "The card couldn't be drawn. Your link works without it.",
+    shareCardRefused: "This chat can't be drawn, but the link works.",
+    sharePrivacyCard:
+      "OpenAI draws the card from the reading: roles, the vibe, topics and one moment, never names or the chat's messages. When you share, the card and its line become the link's preview: anyone with the link can see them for 30 days. The reading itself stays end-to-end encrypted.",
+    sharePrivacyPlain:
+      "The link is end-to-end encrypted: only someone with the whole link can open it.",
+    shareMessage: "What an AI sees in our chat:",
+    sharePreviewAbout:
+      "An AI read our chat: who's who, how we talk and what about. Tap for the full analysis.",
+    imageKicker: "Our chat, according to AI",
+    imageAlt: "An illustration of the chat: {vibe}",
     sendFineprint:
       "The link is encrypted, so only someone with the whole link can open it. It holds this reading, not the chat itself.",
     sendMessageBetter:
@@ -1538,6 +1736,8 @@ export default {
     privateDownload: "Runs on this device, about {gb} GB download",
     privateDownloaded: "Runs on this device, already downloaded",
     privateUnavailable: "Runs on this device, not available here",
+    privateEnglish:
+      "The reading is in English: the small on-device model writes only a few languages",
     localTitle: "Run on this device instead",
     localTag: "MAXIMUM PRIVACY · WORKS OFFLINE",
     localPro1: "Nothing leaves your device — not even anonymized",
@@ -1692,6 +1892,12 @@ export default {
       "Export your chat from WhatsApp in a few taps and pick the file. Your first reading is a free preview, ready in about 20 seconds, and the chat is anonymized on your device before any AI sees it.",
     sampleYoursButton: "Choose my chat file",
     sampleYoursGuide: "No export yet? Here's how",
+    sampleNoteLocal:
+      "Sample chat: private mode's readings of it were made in advance on its model, so there's nothing to download to try it.",
+    privateSample: "Sample ready, no download",
+    sampleReportLocal:
+      "This is what private mode's model ({model}) wrote about the sample chat, made in advance and not edited. With your own chat, it downloads once (about {gb} GB) and reads the chat on your device.",
+    compareLocal: "Compare with private mode",
     coachSampleIntro: "Try one of these:",
     coachSampleDraft: "Draft from {name}",
     coachNoteSample:
@@ -1737,7 +1943,7 @@ export default {
       "Save the file and drop it into the box above. It is read in your browser.",
     guideLink: "Detailed export guide for iPhone and Android",
     faqTitle: "Frequently asked questions",
-    faq1Q: "Is there a free AI WhatsApp chat analyzer?",
+    faq1Q: "Can I analyze a chat with AI for free?",
     faq1A:
       "Yes. The cloud AI gives you a free preview without an account: the summary, the answer to your question and a first look at each section. The full cloud report is part of the WhatsAnalyze subscription. The on-device mode is free in full and needs no account: a small AI model downloads once into your browser and analyzes the chat locally, on devices that can run it.",
     faq2Q: "Is my chat uploaded when I use AI?",

@@ -120,10 +120,9 @@ export async function readChat({
   const described = {};
   for (const slice of slices) {
     onProgress({ done, total, step: slice.kind });
-    described[slice.id] = await run(
-      slice.id,
-      describeSlice(slice, lang),
-      (answer) => checkSlice(answer, slice, lang),
+    const task = describeSlice(slice, lang);
+    described[slice.id] = await run(slice.id, task, (answer) =>
+      checkSlice(answer, slice, lang, task.system),
     );
     done += 1;
   }
@@ -144,20 +143,26 @@ export async function readChat({
     // A preset question is answered by the counts alone: the model's note
     // on one excerpt read as nonsense or leaned against them too often on
     // real chats. A question of the reader's own gets the note.
-    const checked = preset
-      ? { note: null }
-      : await run(
-          "answer",
-          answerQuestion({
-            question,
-            me: ask?.me,
+    const task = preset
+      ? null
+      : answerQuestion({
+          question,
+          me: ask?.me,
+          lang,
+          facts: factLines,
+          topics,
+          slice,
+        });
+    const checked = task
+      ? await run("answer", task, (parsed) =>
+          checkNote(parsed, {
             lang,
-            facts: factLines,
-            topics,
-            slice,
+            source,
+            aliases,
+            instructions: task.system,
           }),
-          (parsed) => checkNote(parsed, { lang, source, aliases }),
-        );
+        )
+      : { note: null };
     answer = composeAnswer(
       preset ?? "custom",
       factLines,

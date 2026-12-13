@@ -42,6 +42,51 @@ export default {
     ctaNote: "브라우저에서 읽기 · .zip 또는 main.jsonl · 무료 통계",
   },
   exportGuidePage: {
+    compareEyebrow: "다른 도구",
+    compareTitle: "WhatsAnalyze와 다른 도구 비교",
+    compareText:
+      "내보낸 뒤 많은 사람이 이 도구들도 살펴봐요. 각 도구가 무엇을 읽는지, 채팅이 기기에 남는지, 무엇을 받는지, 비용은 얼마인지 정리했어요.",
+    compareBrandonLink: "WhatsAnalyze와 What Brandon Thinks 자세히 비교",
+    compareSourceLead: "각 도구의 공식 페이지 기준, {date}에 확인:",
+    compare: {
+      reads: {
+        label: "읽는 것",
+        us: "WhatsApp 자체 내보내기 파일(.zip 또는 .txt)",
+        exporter:
+          "주로 휴대폰의 WhatsApp 데이터베이스(Android는 키 필요) 또는 컴퓨터로 만든 iPhone 백업",
+        chatgpt: "업로드한 내보내기 파일",
+        brandon: "업로드한 내보내기 파일이나 화면 녹화",
+        chatstats: "업로드한 내보내기 파일",
+      },
+      local: {
+        label: "채팅이 기기에 남음",
+        us: "예. 클라우드 AI를 선택한 경우에만 익명화된 발췌문을 받고, Anthropic 또는 OpenAI가 처리해요",
+        exporter: "예: 내 컴퓨터에서 직접 실행해요",
+        chatgpt:
+          "아니요: OpenAI에 업로드돼요. Free, Plus, Pro에서는 끄지 않으면 모델 학습에 쓰일 수 있어요",
+        brandon:
+          "아니요: 해당 서버에 업로드되고, 마지막 리포트 후 7일 이내에 삭제돼요",
+        chatstats:
+          "아니요: 해당 서버에 업로드돼요. AI 요약은 Claude, GPT, Grok이 만들어요",
+      },
+      gets: {
+        label: "받는 것",
+        us: "통계, 채팅에 대한 AI 답변, 채팅 PDF, 법정 증거용 PDF",
+        exporter: "HTML, JSON, 텍스트로 된 채팅 기록",
+        chatgpt: "채팅에 대해 묻는 모든 질문에 대한 답",
+        brandon: "채팅에 대한 AI의 의견을 담은 리포트",
+        chatstats: "통계, 활동 히트맵, AI 요약",
+      },
+      price: {
+        label: "가격",
+        us: "통계와 기기 내 AI는 무료. PDF {pdfPrice} 1회 결제, Pro 월 {proPrice}",
+        exporter: "무료 오픈 소스(MIT 라이선스)",
+        chatgpt: "Free 요금제: 하루 3개 파일 업로드",
+        brandon:
+          "정해진 가격 없음: 국가와 채팅에 따라 다르고, 결제 전에 표시돼요",
+        chatstats: "무료: 채팅 3개 업로드. 유료 요금제는 월 $5부터",
+      },
+    },
     heroCta: "이미 내보내셨나요? 채팅 열기",
     checkedNote: "단계는 WhatsApp 도움말 센터와 대조해 {date}에 확인했어요",
     phoneTitle: "iPhone과 Android에서 단계별로 따라 하기",
@@ -170,8 +215,19 @@ export default {
       "미리보기: 전체 {total}개 중 {shown}개예요. 전체 PDF에는 모두 들어가요.",
     mediaNotLoaded:
       "이 채팅은 미디어 없이 복원되어 사진이 표시되지 않아요. 사진을 넣으려면 내보내기 파일을 다시 놓으세요.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "사진 생략됨",
+      video: "동영상 생략됨",
+      voice: "음성 메시지 생략됨",
+      sticker: "이모티콘 생략됨",
+      gif: "GIF 생략됨",
+      file: "파일 생략됨",
+      contact: "연락처 생략됨",
+      deleted: "삭제된 메시지입니다",
+    },
     cover: {
-      eyebrow: "WhatsApp 채팅",
+      eyebrow: "{app} 채팅",
       messages: "메시지",
       days: "일",
       people: "명",
@@ -819,7 +875,6 @@ export default {
   name: "이름을 입력해 주세요",
   email: "올바른 이메일 주소를 입력해 주세요",
   rating: "평점을 선택해 주세요",
-  known: "알게 된 경로:",
   backupWhatsApp: "WhatsApp 데이터를 백업하세요",
   exportAsPDF: "채팅을 PDF로 저장하세요",
   convertToPDF: "내보낸 WhatsApp 데이터를 PDF로 변환하세요",
@@ -859,6 +914,16 @@ export default {
   pdfMediaIncluded: "미디어 파일 {total}개 중 {found}개가 포함되었어요",
   pdfMediaMissing:
     "내보내기에서 빠진 항목: 이 채팅이 참조하는 파일 중 {missing}개. PDF에는 목록을 표시할 수 있지만 파일은 보여 줄 수 없어요. 포함하려면 WhatsApp에서 “미디어 포함”을 선택해 채팅을 다시 내보내 주세요.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "이 채팅의 언어는 아직 PDF로 인쇄할 수 없어요",
+    languages: "아직 PDF 글꼴에 없는 문자: {languages}",
+    body: "미리보기는 기기의 글꼴을 사용해서 제대로 보여요. PDF는 자체 글꼴을 쓰는데, 이 글꼴에는 아직 이 언어의 문자가 없어서 메시지가 빈칸으로 나와요. 그래서 이 채팅의 PDF는 당분간 제공하지 않아요.",
+    imageHint:
+      "결과를 이미지로 저장하는 기능은 잘 작동해요. 위의 “{button}” 버튼을 사용해 주세요.",
+    toolNote:
+      "아래 미리보기는 제대로 보이지만, PDF에서는 메시지가 빈칸으로 나와요. 그래서 이 채팅은 아직 다운로드를 제공하지 않아요.",
+  },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
   pdfStyleCourtFeature1:
@@ -1149,36 +1214,6 @@ export default {
   subscriptionPriceAfter: "월 {price}",
   chooseSubscription: "지금 구독하기",
   then: "이후",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "놀라운 인사이트로 정리한 나의 WhatsApp 한 해! 가장 많이 대화한 친구, 가장 활발한 시간대, 대화에 얽힌 재미있는 사실을 알아보세요.",
-  analyzeSafely:
-    "채팅을 안전하게 분석하세요: 모든 처리는 브라우저에서 로컬로 이루어지며, 데이터는 기기 밖으로 나가지 않아요.",
-  ctaButton: "시작하기",
-  featuresTitle: "나의 WhatsApp Wrapped에는 무엇이 들어 있을까요?",
-  featuresList: {
-    topChatters: "📊 대화 순위: 올해 가장 많이 대화한 사람을 확인하세요.",
-    peakTimes: "⏰ 활동 피크 시간: 언제 가장 활발한지 알아보세요.",
-    mostUsedEmojis:
-      "😂 가장 많이 쓴 이모지: 자꾸 쓰게 되는 이모지가 무엇인지 찾아보세요.",
-    messageInsights:
-      "💬 메시지 인사이트: 메시지 수, 단어 수, 시간에 따른 패턴을 살펴보세요.",
-    groupChats:
-      "👥 그룹 채팅: 그룹의 역학을 살펴보고 가장 말이 많은 사람을 찾아보세요.",
-  },
-  ctaSectionTitle: "나의 WhatsApp 이야기를 찾아보세요",
-  ctaSectionText:
-    "올해 가장 많이 메시지를 주고받은 사람이나 가장 많이 쓴 이모지가 궁금하신가요? 클릭 한 번으로 WhatsApp 채팅 속 재미있는 사실, 숨은 패턴, 흥미로운 인사이트를 찾아보세요.",
-  funFactsTitle: "WhatsApp 채팅에 관한 재미있는 사실",
-  funFactsIntro:
-    "평균적인 사람이 WhatsApp에서 하루에 42개가 넘는 메시지를 보낸다는 사실을 아셨나요? 또는 이모지가 전체 메시지의 20% 넘게를 차지한다는 사실은요?",
-  funFactsList: {
-    longestChat:
-      "🎉 가장 긴 그룹 채팅 대화는 36시간 넘게 쉬지 않고 이어졌어요!",
-    topEmoji:
-      "😂 {currentYear}년에 가장 많이 쓴 이모지는? 기쁨의 눈물을 흘리는 얼굴이에요!",
-    busiestDay: "📅 WhatsApp이 한 해 중 가장 바빴던 날: 새해 전날이에요.",
-  },
   toolsHub: {
     supportTitle: "심각한 상황으로 보여요. 혼자 감당하지 않으셔도 돼요.",
     supportText:
@@ -1282,12 +1317,13 @@ export default {
     heroTitle: "몇 초 만에 {messenger} 분석하기",
     heroMessenger: "{messenger} 채팅",
     worksWith: "지원하는 서비스:",
+    moreMessengers: "앱 {count}개 더 보기",
     howToExport: "{messenger} 채팅을 내보내는 방법",
     wrappedButton: "나의 이야기 보기",
     wrappedNav: "Wrapped — 이야기로 보는 채팅",
     heroEyebrow: "WhatsApp 채팅 분석기",
     heroSubtitle:
-      "채팅 내보내기 파일을 끌어다 놓으면 누가 가장 많이 말하는지, 언제 메시지를 보내는지, 무엇에 대해 이야기하는지 볼 수 있어요. 모든 내용은 브라우저에서 읽히며, 아무것도 업로드되지 않아요.",
+      "누가 가장 많이, 언제, 무엇에 대해 쓰는지 확인하세요. 채팅은 브라우저에서만 읽히고 업로드되지 않아요.",
     resultsEyebrow: "내 채팅",
     resultsTitle: "나의 분석",
     sampleResultsTitle: "채팅 분석 샘플",
@@ -1329,12 +1365,150 @@ export default {
     messagesAnalyzedIn: "메시지 {count}개 • {time}ms에 분석됨",
     messagesRestored: "메시지 {count}개 • 새로 업로드할 필요 없음",
     dismiss: "닫기",
+    exportHelp: {
+      open: "채팅 파일은 어떻게 받나요?",
+      title: "{messenger} 채팅 파일 받기",
+      intro:
+        "1분 정도 걸려요. 휴대폰에서 단계를 따라 한 뒤 이 페이지로 돌아오세요.",
+      remember:
+        "파일을 저장할 때 폴더를 기억해 두세요. 예: 나의 iPhone 또는 다운로드. 잠시 후 거기서 파일을 고르게 됩니다.",
+      cantFind: "파일을 못 찾겠나요?",
+      tipIphone:
+        "iPhone: 채팅 파일 선택을 누른 뒤 둘러보기에서 저장한 폴더를 여세요. iCloud Drive에 있는 파일은 누르면 내려받아집니다.",
+      tipUnzipped:
+        "휴대폰이 압축을 풀었다면 폴더를 열고 안에 있는 .txt 파일을 고르세요.",
+      tipAndroid:
+        "Android: 다운로드 폴더를 확인하세요. 또는 이 사이트를 홈 화면에 추가하면 내보낸 파일을 WhatsAnalyze로 바로 공유할 수 있어요.",
+      tipComputer:
+        "컴퓨터에서: 휴대폰에서 내보낸 뒤 파일을 자신에게 보내고(이메일, AirDrop, 클라우드) 저장한 다음 상자에 끌어다 놓으세요.",
+      afterError: "어떤 파일을 골라야 할지 모르겠나요? 내보내는 방법 보기",
+      close: "닫기",
+      introOther: "앱에서 단계를 따라 한 뒤 이 페이지로 돌아오세요.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "휴대폰에서",
+        computer: "컴퓨터에서",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Signal을 열고 왼쪽 위의 프로필 사진을 탭한 뒤 설정을 탭하세요.",
+            "채팅 → 채팅 내보내기를 탭하고 Face ID, Touch ID 또는 암호로 확인하세요.",
+            "미디어 없이 내보내기를 고르세요. 사진과 음성 메시지도 남기려면 미디어 포함 내보내기를 고르세요.",
+            "폴더 선택을 탭하고 파일 앱에서 내 iPhone을 고른 뒤 확인하세요.",
+            "채팅 내보내기 완료가 표시되면 이 페이지로 돌아와 채팅 파일 선택을 탭하고 signal-export 폴더를 여세요.",
+            "main.jsonl을 고른 뒤 원하는 채팅을 고르세요. 내보낸 파일에는 모든 채팅이 들어 있지만, 분석하는 건 고른 채팅뿐이에요.",
+          ],
+          android: [
+            "Signal을 열고 프로필 사진을 탭한 뒤 설정을 탭하세요.",
+            "채팅 → 채팅 기록 내보내기를 탭하고 지문, 얼굴 또는 화면 잠금으로 해제하세요.",
+            "미디어 없이 내보내기를 고르세요. 사진과 음성 메시지도 남기려면 미디어 포함 내보내기를 고르세요.",
+            "폴더 선택을 탭하고 다운로드를 고른 뒤 Signal이 사용하도록 허용하세요.",
+            "채팅 내보내기 완료가 나타나면 이 페이지로 돌아와 채팅 파일 선택을 탭하고 다운로드의 signal-export 폴더를 여세요.",
+            "main.jsonl을 고른 뒤 원하는 채팅을 고르세요. 채팅 기록 내보내기가 없다면 Play 스토어에서 Signal을 업데이트하세요.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram은 컴퓨터의 Telegram Desktop (desktop.telegram.org)에서만 채팅을 내보낼 수 있어요. 설치하고 로그인하세요.",
+            "채팅을 열고 ⋮ → 채팅 내보내기를 고르세요.",
+            "형식에서 기계가 읽을 수 있는 JSON을 고르세요. 원하면 미디어에서 음성 메시지나 사진을 추가하세요.",
+            "내보내기를 클릭하고 끝날 때까지 기다리세요.",
+            "이 페이지로 돌아와 result.json을 고르세요. 미디어도 쓰려면 내보낸 폴더 전체를 ZIP으로 압축해 고르세요.",
+          ],
+        },
+        facebook: {
+          any: [
+            "Facebook 설정에서 계정 센터를 열거나, 브라우저에서 accountscenter.facebook.com을 여세요.",
+            "회원님의 정보 및 권한 → 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
+            "Facebook 프로필을 고른 뒤 기기로 내보내기를 선택하세요.",
+            "메시지를 고르고 날짜 범위를 정한 뒤 형식을 JSON으로 설정하세요. 내보내기를 시작하세요.",
+            "Facebook이 파일을 준비하고 준비되면 알려 줘요. 시간이 걸릴 수 있어요. 그다음 ZIP을 내려받으세요.",
+            "이 페이지로 돌아와 ZIP을 고르고 대화를 고르세요.",
+          ],
+        },
+        instagram: {
+          any: [
+            "Instagram에서 프로필을 열고 ☰를 탭한 뒤 계정 센터를 열거나, 브라우저에서 accountscenter.instagram.com을 여세요.",
+            "회원님의 정보 및 권한 → 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
+            "Instagram 프로필을 고른 뒤 기기로 내보내기를 선택하세요.",
+            "메시지를 고르고 날짜 범위를 정한 뒤 형식을 JSON으로 설정하세요. 내보내기를 시작하세요.",
+            "Instagram이 파일을 준비하고 준비되면 알려 줘요. 시간이 걸릴 수 있어요. 그다음 ZIP을 내려받으세요.",
+            "이 페이지로 돌아와 ZIP을 고르고 대화를 고르세요.",
+          ],
+        },
+        line: {
+          phone: [
+            "LINE에서 대화를 열고 위쪽 모서리의 ≡를 탭하세요.",
+            "설정 → 채팅 기록 내보내기를 탭하세요. 일부 버전에서는 기타 설정 → 채팅 기록 내보내기로 표시돼요.",
+            ".txt 파일을 휴대폰에 저장하거나 자신에게 보내세요.",
+            "이 페이지로 돌아와 채팅 파일 선택을 탭하고 .txt 파일을 고르세요.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "KakaoTalk에서 채팅방을 열고 ≡, 그다음 ⚙ 설정 아이콘을 탭하세요.",
+            "대화 내보내기를 탭하세요. 텍스트만 보내기는 .txt 파일을, 모든 메시지 저장은 사진과 동영상이 담긴 ZIP을 만들어요.",
+            "파일을 휴대폰에 저장하거나 자신에게 보내세요.",
+            "이 페이지로 돌아와 채팅 파일 선택을 탭하고 .txt 파일이나 ZIP을 고르세요.",
+          ],
+          computer: [
+            "Windows용 KakaoTalk은 채팅방을 .txt 파일로, Mac용 KakaoTalk은 .csv 파일로 내보내요.",
+            "앱에서 채팅방을 내보낸 뒤 파일을 여기 상자에 끌어다 놓으세요.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "어느 채팅인가요?",
     intro:
       "이 내보내기에는 여러 채팅이 있어요. 열 채팅을 선택하세요. 파일은 이 기기에 남아 있어요.",
     messages: "메시지 {count}개",
+  },
+  uploadFlow: {
+    skip: "업로드로 건너뛰기",
+    reportTitle: "{messenger} 분석 리포트 받기",
+    direct: "클릭해서 바로 업로드",
+    showSample: "먼저 샘플 보기",
+    privateLine: "100% 비공개 – 데이터는 내 기기에",
+    tryNow: "지금 채팅 분석하기",
+    titles: {
+      ai: "{messenger} 채팅 AI 리포트 받기",
+      pdf: "{messenger} 채팅을 PDF로 만들기",
+      court: "{messenger} 채팅을 증거용 PDF로 받기",
+      words: "{messenger} 단어 리포트 받기",
+      messages: "{messenger} 채팅 메시지 세기",
+      heatmap: "{messenger} 활동 히트맵 받기",
+      inactivity: "{messenger} 공백 기간 리포트 받기",
+      wrapped: "나의 {messenger} Wrapped 받기",
+    },
+    ctas: {
+      ai: "AI로 채팅 분석하기",
+      pdf: "PDF 만들기",
+      court: "증거용 PDF 만들기",
+      wrapped: "Wrapped 만들기",
+    },
+    sample: "샘플 채팅 보기",
+    progress: "{step} / {total}",
+    back: "뒤로",
+    close: "닫기",
+    appTitle: "어떤 앱의 채팅인가요?",
+    appText: "파일을 받는 방법을 알려드릴게요.",
+    stepsTitle: "{messenger} 채팅 파일 받기",
+    haveFile: "파일이 있어요",
+    pickTitle: "채팅 파일 선택",
+    pickText: "방금 저장한 파일이에요.",
+    stepsAgain: "단계 다시 보기",
+    privacy: "브라우저에서만 읽어요. 아무것도 업로드되지 않아요.",
+    reading: "메시지 {count}개 읽는 중…",
+    read: "메시지 {count}개를 읽었어요",
+  },
+  whoAreYou: {
+    title: "어느 쪽이 당신인가요?",
+    text: "내 메시지를 내 것으로 보여줘요: 채팅, PDF, AI, Wrapped에서. 이 기기에만 저장돼요.",
+    skip: "건너뛰기",
   },
   library: {
     saved: "이 기기에 저장됨",
@@ -1348,6 +1522,7 @@ export default {
     panelOpen: "이 기기에 저장된 항목",
     yourChats: "나의 채팅",
     open: "열기",
+    more: "추가 옵션",
     continueIn: "{tool}에서 계속하기",
     forget: "삭제",
     forgetConfirm: "이 기기에서 “{name}” 삭제할까요?",
@@ -1423,6 +1598,30 @@ export default {
     sendBack: "뒤로",
     sendDone:
       "WhatsApp이 열려요. 거기에서 {name}님과의 채팅을 선택해 보내세요.",
+    shareTitle: "이 분석 공유하기",
+    shareTextCard: "내 분석을 카드로, 전체 분석 링크와 함께.",
+    shareTextPlain: "전체 분석을 비공개 링크로 보내세요.",
+    shareButton: "링크 공유",
+    shareCopy: "링크 복사",
+    shareCopiedCard:
+      "링크를 복사했어요. 채팅에 붙여넣으면 카드가 미리보기로 보여요.",
+    shareDrawing: "카드를 그리는 중…",
+    shareTryStyle: "다른 스타일 써보기",
+    shareRetry: "다시 시도",
+    shareLastPicture: "오늘의 마지막 카드예요",
+    sharePicturesLeft: "오늘 {left}장 남았어요",
+    shareNoMore: "내일 더 만들 수 있어요",
+    shareCardFailed: "카드를 그리지 못했어요. 링크는 카드 없이도 작동해요.",
+    shareCardRefused: "이 채팅은 그릴 수 없지만 링크는 작동해요.",
+    sharePrivacyCard:
+      "카드는 OpenAI가 분석 결과의 역할, 분위기, 주제, 한 장면으로 그리고, 이름이나 대화 메시지는 사용하지 않아요. 공유하면 카드와 한 줄 문구가 링크 미리보기가 되어, 링크가 있는 사람은 누구나 30일 동안 볼 수 있어요. 분석 내용 자체는 계속 종단간 암호화돼요.",
+    sharePrivacyPlain:
+      "링크는 종단간 암호화되어 있어요. 전체 링크를 가진 사람만 열 수 있어요.",
+    shareMessage: "AI가 본 우리 채팅:",
+    sharePreviewAbout:
+      "AI가 우리 채팅을 읽었어요: 누가 어떤 역할인지, 어떻게 대화하는지, 무엇에 대해 이야기하는지. 탭해서 전체 분석 보기.",
+    imageKicker: "AI가 본 우리 채팅",
+    imageAlt: "채팅 일러스트: {vibe}",
     sendFineprint:
       "링크는 암호화되어 있어서 전체 링크를 가진 사람만 열 수 있어요. 채팅 자체가 아니라 이 분석 결과만 담고 있어요.",
     sendMessageBetter:
@@ -1514,6 +1713,8 @@ export default {
     privateDownload: "이 기기에서 실행됨, 약 {gb}GB 다운로드",
     privateDownloaded: "이 기기에서 실행됨, 이미 다운로드됨",
     privateUnavailable: "이 기기에서 실행됨, 여기서는 사용할 수 없음",
+    privateEnglish:
+      "분석 결과는 영어로 나와요. 기기에서 실행되는 작은 모델은 한국어를 지원하지 않아요",
     localTitle: "대신 이 기기에서 실행하기",
     localTag: "최대 개인정보 보호 · 오프라인에서도 작동",
     localPro1: "기기 밖으로 아무것도 나가지 않아요. 익명화된 것도 포함해서요.",
@@ -1666,6 +1867,12 @@ export default {
       "WhatsApp에서 몇 번만 눌러 채팅을 내보낸 다음 파일을 고르세요. 첫 분석은 무료 미리 보기이며 약 20초 만에 준비돼요. AI가 보기 전에 채팅은 기기에서 익명화돼요.",
     sampleYoursButton: "내 채팅 파일 선택",
     sampleYoursGuide: "아직 내보내지 않으셨나요? 방법은 여기 있어요",
+    sampleNoteLocal:
+      "샘플 채팅: 비공개 모드의 분석은 해당 모델로 미리 만들어 두었어요. 체험하는 데 다운로드가 필요 없어요.",
+    privateSample: "샘플 준비됨, 다운로드 없음",
+    sampleReportLocal:
+      "이것은 비공개 모드의 모델({model})이 샘플 채팅에 대해 쓴 내용으로, 미리 만들어 두었고 수정하지 않았어요. 내 채팅으로 하면 모델을 한 번 다운로드(약 {gb}GB)한 뒤 기기에서 채팅을 읽어요.",
+    compareLocal: "비공개 모드와 비교하기",
     coachSampleIntro: "다음 중 하나를 시도해 보세요:",
     coachSampleDraft: "{name}님의 초안",
     coachNoteSample:

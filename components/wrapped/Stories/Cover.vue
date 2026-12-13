@@ -20,20 +20,61 @@
     <p v-if="isSample" class="story-chip story-in mt-2" style="--i: 5">
       {{ t("results.story.sampleBadge") }}
     </p>
-    <p class="cover-hint story-in" style="--i: 8">
+    <!-- Asked once, before the story: the illustrated picture for the end is
+         drawn while the reader watches (utils/wrapped/picture.ts). -->
+    <div
+      v-if="askPicture"
+      class="cover-picture story-in"
+      style="--i: 6"
+      data-testid="picture-consent"
+    >
+      <p class="cover-picture__title">
+        🎨 {{ t("results.story.picture.askTitle") }}
+      </p>
+      <p class="cover-picture__text">
+        {{ t("results.story.picture.askText") }}
+      </p>
+      <div class="cover-picture__actions">
+        <button type="button" class="story-btn" @click="answer(true)">
+          {{ t("results.story.picture.yes") }}
+        </button>
+        <button
+          type="button"
+          class="story-btn story-btn--ghost"
+          @click="answer(false)"
+        >
+          {{ t("results.story.picture.no") }}
+        </button>
+      </div>
+    </div>
+    <p v-else class="cover-hint story-in" style="--i: 8">
       {{ t("results.story.hint") }}
     </p>
   </WrappedStoryContainer>
 </template>
 
 <script lang="ts" setup>
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 import { useWrappedStory } from "~/composables/useWrappedStory";
-import { useStoryContext } from "~/utils/wrapped/story";
+import { useStoryContext, useStoryControls } from "~/utils/wrapped/story";
 
 const { topEmojis, year, names, chatTitle, t } = useWrappedStory();
 const context = useStoryContext();
+const controls = useStoryControls();
 const isSample = computed(() => context?.isSample.value ?? false);
+
+/** The picture question, on the reader's own story until they answer it. */
+const askPicture = computed(() => context?.picture?.ask.value ?? false);
+// The story waits for the answer; tapping on skips it, and it is asked again
+// next time.
+onMounted(() => {
+  if (askPicture.value) controls.pause("picture");
+});
+function answer(granted: boolean) {
+  context?.picture?.answer(granted);
+  controls.resume("picture");
+  controls.next();
+}
 
 const title = computed(() => (names.value.length ? chatTitle() : ""));
 
@@ -61,6 +102,43 @@ const floaters = computed(() => {
 </script>
 
 <style scoped>
+.cover-picture {
+  margin-top: 1rem;
+  max-width: 22rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  /* Dense enough that the drifting emoji behind don't cross the text */
+  background: rgb(8 20 24 / 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.cover-picture__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.cover-picture__text {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+.cover-picture__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cover-picture__actions .story-btn {
+  flex: 1;
+}
+
 .cover-year {
   font-size: 7rem;
   font-size: min(36cqw, 11rem);

@@ -16,7 +16,9 @@
         :style="{ '--i': index * 2 + 2 }"
       >
         <div class="age-person__text">
-          <p class="age-person__name">{{ person.short }}</p>
+          <p class="age-person__name">
+            {{ person.short }}<WrappedYouTag v-if="person.isMe" />
+          </p>
           <p class="age-person__why">{{ ageReasons(person) }}</p>
         </div>
         <div class="age-person__age story-big">
@@ -50,7 +52,11 @@
 
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
+import {
+  meFirst,
+  useWrappedCard,
+  useWrappedStory,
+} from "~/composables/useWrappedStory";
 import { countUp, useStoryContext } from "~/utils/wrapped/story";
 
 const { people, ageReasons, t } = useWrappedStory();
@@ -60,7 +66,8 @@ const isSample = computed(() => context?.isSample.value ?? false);
 const card = useWrappedCard("age");
 
 const aged = computed(() =>
-  people.value.filter((person) => person.age !== null).slice(0, 4),
+  // "You text like you're…": the reader's own age first.
+  meFirst(people.value.filter((person) => person.age !== null)).slice(0, 4),
 );
 
 const shown = ref<number[]>([]);

@@ -26,8 +26,72 @@ export default {
     signalTitle: "WhatsAnalyze - Como mudar do WhatsApp para o Signal",
     signalDescription:
       "Muda do WhatsApp para o Signal, transfere conversas de grupo e cria cópias de segurança.",
+    signalGuideTitle:
+      "Como exportar uma conversa do Signal no iPhone ou Android",
+    signalGuideDescription:
+      "Exporta as conversas do Signal com ou sem multimédia e abre o ficheiro para ver estatísticas, usar a IA ou criar um PDF.",
+    signalAnalyzerTitle:
+      "Analisador de conversas do Signal – Estatísticas, IA e PDF – WhatsAnalyze",
+    signalAnalyzerDescription:
+      "Abre a exportação do Signal. Vê a atividade, as palavras e os emojis, faz uma pergunta à IA ou cria um PDF.",
+  },
+  signalPages: {
+    navAnalyzer: "Analisador de conversas do Signal",
+    dropTitle: "Arrasta para aqui a exportação do Signal",
+    checkedNote: "Passos atualizados a {date}",
+    nextText:
+      "O Signal exporta todas as conversas disponíveis. Abre o ficheiro no navegador e escolhe uma. Mantém o main.jsonl ou o ZIP original privado: a escolha não elimina as outras conversas.",
+    ctaNote: "Lido no navegador · ZIP ou main.jsonl · Estatísticas grátis",
+    nextTitle: "Depois escolha o que quer ver",
   },
   exportGuidePage: {
+    compareEyebrow: "Outras ferramentas",
+    compareTitle: "WhatsAnalyze comparado com outras ferramentas",
+    compareText:
+      "Depois de exportar, muita gente também olha estas ferramentas. O que cada uma lê, se sua conversa fica no seu aparelho, o que você recebe e quanto custa.",
+    compareBrandonLink: "WhatsAnalyze e What Brandon Thinks em detalhe",
+    compareSourceLead:
+      "Das próprias páginas de cada ferramenta, lidas em {date}:",
+    compare: {
+      reads: {
+        label: "Lê",
+        us: "A exportação do próprio WhatsApp (.zip ou .txt)",
+        exporter:
+          "Principalmente o banco de dados do WhatsApp do celular (Android, com a chave) ou um backup do iPhone feito no computador",
+        chatgpt: "Uma exportação que você envia",
+        brandon: "Uma exportação ou gravação de tela que você envia",
+        chatstats: "Uma exportação que você envia",
+      },
+      local: {
+        label: "A conversa fica no seu aparelho",
+        us: "Sim. Só a IA na nuvem, se você escolher, recebe trechos anonimizados, processados pela Anthropic ou OpenAI",
+        exporter: "Sim: você roda no seu próprio computador",
+        chatgpt:
+          "Não: enviada à OpenAI. No Free, Plus e Pro pode ser usada para treinar modelos se você não desativar",
+        brandon:
+          "Não: enviada aos servidores dele, apagada até 7 dias após seu último relatório",
+        chatstats:
+          "Não: enviada aos servidores dele. Resumos de IA com Claude, GPT ou Grok",
+      },
+      gets: {
+        label: "O que você recebe",
+        us: "Estatísticas, respostas da IA sobre a conversa, a conversa em PDF, um PDF de prova judicial",
+        exporter: "Seu histórico de conversa em HTML, JSON ou texto",
+        chatgpt: "Respostas ao que você perguntar sobre a conversa",
+        brandon: "Um relatório com a opinião de uma IA sobre sua conversa",
+        chatstats: "Estatísticas, mapas de atividade e resumos de IA",
+      },
+      price: {
+        label: "Preço",
+        us: "Estatísticas e IA no aparelho grátis. PDF {pdfPrice} em pagamento único, Pro {proPrice} por mês",
+        exporter: "Grátis e de código aberto (licença MIT)",
+        chatgpt: "Plano Free: 3 arquivos enviados por dia",
+        brandon:
+          "Sem preço único: depende do país e da conversa, mostrado antes de pagar",
+        chatstats:
+          "Grátis: 3 conversas enviadas. Planos pagos a partir de US$ 5 por mês",
+      },
+    },
     heroCta: "Já exportou? Abra sua conversa",
     checkedNote: "Passos conferidos na Central de Ajuda do WhatsApp em {date}",
     phoneTitle: "Passo a passo no iPhone e no Android",
@@ -159,8 +223,19 @@ export default {
       "Pré-visualização: {shown} de {total} mensagens. O PDF completo tem todas.",
     mediaNotLoaded:
       "As fotos não são mostradas: esta conversa foi restaurada sem os seus ficheiros. Volte a largar a exportação para as incluir.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto omitida",
+      video: "Vídeo omitido",
+      voice: "Mensagem de voz omitida",
+      sticker: "Figurinha omitida",
+      gif: "GIF omitido",
+      file: "Arquivo omitido",
+      contact: "Contato omitido",
+      deleted: "Esta mensagem foi apagada",
+    },
     cover: {
-      eyebrow: "Conversa do WhatsApp",
+      eyebrow: "Conversa do {app}",
       messages: "mensagens",
       days: "dias",
       people: "pessoas",
@@ -445,7 +520,6 @@ export default {
     "Analisador mais popular do WhatsApp ✓ Agora com exportação de bate-papo em PDF ✓ Revele o caráter de seus amigos ✓ Estatísticas gratuitas. Comece agora!",
   metaDescriptionSignal:
     "Mude do WhatsApp para o Signal ✓ Transfira seus bate-papos em grupo ✓ Crie backups ✓ Estatísticas gratuitas e exportação de bate-papo em PDF. Comece agora!",
-  conhecido: "Conhecido de:",
   backupWhatsApp: "Faça backup de seus dados do WhatsApp",
   exportAsPDF: "Salve seu bate-papo como PDF",
   convertToPDF: "Converta seus dados do WhatsApp exportados para PDF",
@@ -462,11 +536,6 @@ export default {
     "Obtenha informações sobre <strong>seus bate-papos</strong> - Agora com gráficos mais interessantes, <strong>estatísticas gratuitas</strong> e completo<strong> Exportação de PDF</strong>",
   interestedAbout:
     "Interessado em seus próprios dados de bate-papo? Dê um mergulho profundo em seus dados!",
-  analyseYourChat: "Comece a usar",
-  analyseYourChatTitle:
-    "Exemplo de bate-papo - Agora também oferece suporte a bate-papos em grupo",
-  analyseYourChatLong:
-    "Analise seu bate-papo, revele fatos desconhecidos e surpreenda seus amigos com insights sobre conversas de um ano inteiro",
   donateWithPaypal: "Doar com PayPal",
   didWeMake: "A sua imagem está a ser criada",
   imageReady: "A sua imagem está pronta",
@@ -484,6 +553,16 @@ export default {
   pdfMediaIncluded: "{found} de {total} arquivos de mídia incluídos",
   pdfMediaMissing:
     "Faltam na sua exportação: {missing} dos arquivos a que a conversa se refere. O PDF pode listá-los, mas não mostrá-los. Para incluí-los, exporte a conversa novamente no WhatsApp com “Incluir mídia”.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "O PDF ainda não consegue imprimir o idioma desta conversa",
+    languages: "Ainda não está na fonte do PDF: {languages}",
+    body: "A pré-visualização usa as fontes do seu dispositivo, por isso aparece certa. O PDF usa uma fonte própria, que ainda não tem letras para este idioma, e as suas mensagens sairiam em branco. Por isso, por enquanto, não oferecemos o PDF para esta conversa.",
+    imageHint:
+      "Salvar os seus resultados como imagem funciona: use “{button}” mais acima.",
+    toolNote:
+      "A pré-visualização abaixo aparece certa, mas o PDF imprimiria as suas mensagens em branco, por isso o download ainda não está disponível para esta conversa.",
+  },
   pdfStyleCourtHint:
     "Transcrição sóbria a preto e branco com hash de integridade, índice de anexos e campo de assinatura: para tribunais e autoridades.",
   pdfStyleCourtFeature1:
@@ -898,12 +977,13 @@ export default {
     heroTitle: "Analise seu {messenger} em segundos",
     heroMessenger: "bate-papo do {messenger}",
     worksWith: "Funciona com",
+    moreMessengers: "Mostrar mais {count} apps",
     howToExport: "Como exportar uma conversa do {messenger}",
     wrappedButton: "Ver a sua história",
     wrappedNav: "Wrapped — A conversa como história",
     heroEyebrow: "Analisador de conversas do WhatsApp",
     heroSubtitle:
-      "Envie a exportação da sua conversa e veja quem fala mais, quando escrevem e sobre o quê. Tudo é lido no seu navegador — nada é enviado.",
+      "Veja quem escreve mais, quando e sobre o quê. Sua conversa é lida no seu navegador e nunca é enviada.",
     resultsEyebrow: "A sua conversa",
     resultsTitle: "A sua análise",
     sampleResultsTitle: "Análise da conversa de exemplo",
@@ -945,12 +1025,150 @@ export default {
     messagesAnalyzedIn: "{count} mensagens • analisadas em {time} ms",
     messagesRestored: "{count} mensagens • sem novo carregamento",
     dismiss: "Fechar",
+    exportHelp: {
+      open: "Como obtenho o arquivo da conversa?",
+      title: "Obtenha o arquivo da sua conversa do {messenger}",
+      intro:
+        "Leva cerca de um minuto. Siga os passos no seu celular e depois volte para esta página.",
+      remember:
+        "Ao salvar o arquivo, anote a pasta, por exemplo No Meu iPhone ou Downloads. Daqui a pouco você o escolhe de lá.",
+      cantFind: "Não encontra o arquivo?",
+      tipIphone:
+        "iPhone: toque em Selecionar arquivo de conversa, depois em Explorar, e abra a pasta onde o salvou. Um arquivo no iCloud Drive é baixado quando você toca nele.",
+      tipUnzipped:
+        "Se o celular descompactou o arquivo, abra a pasta e escolha o arquivo .txt que está dentro.",
+      tipAndroid:
+        "Android: procure em Downloads. Ou adicione este site à tela inicial; assim você pode compartilhar a exportação direto com o WhatsAnalyze.",
+      tipComputer:
+        "No computador: exporte no celular, envie o arquivo para você mesmo (e-mail, AirDrop ou nuvem), salve-o e arraste-o para a caixa.",
+      afterError: "Não sabe qual arquivo escolher? Veja como exportar",
+      close: "Fechar",
+      introOther: "Siga os passos no app e depois volte para esta página.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "No celular",
+        computer: "No computador",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Abra o Signal, toque na sua foto de perfil no canto superior esquerdo e depois em Configurações.",
+            "Toque em Conversas, depois em Exportar conversas, e confirme com Face ID, Touch ID ou seu código.",
+            "Escolha exportar sem mídia. Com mídia, você mantém fotos e mensagens de voz.",
+            "Escolha uma pasta no app Arquivos, por exemplo No Meu iPhone, e confirme.",
+            "Quando a exportação terminar, volte aqui, toque em Selecionar arquivo de conversa e abra a pasta signal-export.",
+            "Escolha main.jsonl e depois a conversa que quiser. A exportação traz todas as conversas; só a escolhida é analisada.",
+          ],
+          android: [
+            "Abra o Signal, toque na sua foto de perfil e depois em Configurações.",
+            "Toque em Conversas, depois em Exportar histórico de conversas, e desbloqueie com digital, rosto ou bloqueio de tela.",
+            "Escolha exportar sem mídia. Com mídia, você mantém fotos e mensagens de voz.",
+            "Escolha a pasta Downloads e permita que o Signal a use.",
+            "Quando a exportação terminar, volte aqui, toque em Selecionar arquivo de conversa e abra a pasta signal-export em Downloads.",
+            "Escolha main.jsonl e depois a conversa que quiser. Não aparece Exportar histórico de conversas? Atualize o Signal na Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "O Telegram só exporta conversas no Telegram Desktop (desktop.telegram.org), no computador. Instale-o e entre na sua conta.",
+            "Abra a conversa e escolha ⋮ → Exportar histórico da conversa.",
+            "No formato, escolha JSON legível por máquina. Inclua fotos ou mensagens de voz se quiser.",
+            "Clique em Exportar e espere terminar.",
+            "Volte aqui e escolha result.json. Para manter a mídia, compacte a pasta exportada inteira e escolha o ZIP.",
+          ],
+        },
+        facebook: {
+          any: [
+            "No Facebook, abra a Central de Contas pelas configurações, ou acesse accountscenter.facebook.com no navegador.",
+            "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
+            "Escolha seu perfil do Facebook e a opção de exportar para o dispositivo.",
+            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "O Facebook prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
+            "Volte aqui, escolha o ZIP e depois a conversa.",
+          ],
+        },
+        instagram: {
+          any: [
+            "No Instagram, abra seu perfil, toque em ☰ e abra a Central de Contas, ou acesse accountscenter.instagram.com no navegador.",
+            "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
+            "Escolha seu perfil do Instagram e a opção de exportar para o dispositivo.",
+            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "O Instagram prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
+            "Volte aqui, escolha o ZIP e depois a conversa.",
+          ],
+        },
+        line: {
+          phone: [
+            "Abra a conversa no LINE e toque em ≡ no topo.",
+            "Toque em Configurações → Exportar histórico de conversa. Algumas versões mostram Outras configurações → Exportar histórico de conversa.",
+            "Salve o arquivo .txt no celular ou envie para você mesmo.",
+            "Volte aqui, toque em Selecionar arquivo de conversa e escolha o arquivo .txt.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Abra a sala de conversa no KakaoTalk, toque em ≡ e depois no ícone ⚙.",
+            "Toque em Exportar mensagens. Só texto gera um arquivo .txt; ao salvar todas as mensagens, fotos e vídeos vêm num ZIP.",
+            "Salve o arquivo no celular ou envie para você mesmo.",
+            "Volte aqui, toque em Selecionar arquivo de conversa e escolha o .txt ou o ZIP.",
+          ],
+          computer: [
+            "O KakaoTalk para Windows exporta uma sala de conversa como arquivo .txt, e o KakaoTalk para Mac como .csv.",
+            "Exporte a sala de conversa no app e arraste o arquivo para a caixa aqui.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "Qual conversa?",
     intro:
       "Esta exportação tem várias conversas. Escolha a que quer abrir — ela fica neste dispositivo.",
     messages: "{count} mensagens",
+  },
+  uploadFlow: {
+    skip: "Pular para o envio",
+    reportTitle: "Receba seu relatório de análise do {messenger}",
+    direct: "Clique para enviar diretamente",
+    showSample: "Ver um exemplo primeiro",
+    privateLine: "100% privado – dados no seu dispositivo",
+    tryNow: "Analise seu chat agora",
+    titles: {
+      ai: "Receba seu relatório de IA do {messenger}",
+      pdf: "Transforme seu chat do {messenger} em PDF",
+      court: "Receba seu chat do {messenger} como PDF de prova",
+      words: "Receba seu relatório de palavras do {messenger}",
+      messages: "Conte as mensagens do seu chat do {messenger}",
+      heatmap: "Receba seu mapa de atividade do {messenger}",
+      inactivity: "Receba seu relatório de inatividade do {messenger}",
+      wrapped: "Receba seu {messenger} Wrapped",
+    },
+    ctas: {
+      ai: "Analisar com IA",
+      pdf: "Criar meu PDF",
+      court: "Criar PDF de prova",
+      wrapped: "Criar meu Wrapped",
+    },
+    sample: "Ver uma conversa de exemplo",
+    progress: "{step} de {total}",
+    back: "Voltar",
+    close: "Fechar",
+    appTitle: "De onde é a sua conversa?",
+    appText: "Mostramos como obter o arquivo.",
+    stepsTitle: "Obtenha o arquivo da sua conversa do {messenger}",
+    haveFile: "Já tenho o arquivo",
+    pickTitle: "Escolha o arquivo da conversa",
+    pickText: "O arquivo que você acabou de salvar.",
+    stepsAgain: "Ver os passos de novo",
+    privacy: "Lido no seu navegador. Nada é enviado.",
+    reading: "Lendo {count} mensagens…",
+    read: "{count} mensagens lidas",
+  },
+  whoAreYou: {
+    title: "Qual é você?",
+    text: "Assim suas mensagens aparecem como suas: no chat, no PDF, na IA e no Wrapped. Só neste dispositivo.",
+    skip: "Pular",
   },
   library: {
     saved: "Guardado neste dispositivo",
@@ -964,6 +1182,7 @@ export default {
     panelOpen: "O que fica guardado neste dispositivo",
     yourChats: "As suas conversas",
     open: "Abrir",
+    more: "Mais opções",
     continueIn: "Continuar em {tool}",
     forget: "Esquecer",
     forgetConfirm: "Esquecer “{name}” neste dispositivo?",
@@ -1042,6 +1261,32 @@ export default {
     sendBack: "Voltar",
     sendDone:
       "O WhatsApp está a abrir: escolha lá a sua conversa com {name} e envie.",
+    shareTitle: "Partilhar esta análise",
+    shareTextCard:
+      "A sua leitura como cartão, com um link para a análise completa.",
+    shareTextPlain: "Envie a análise completa como link privado.",
+    shareButton: "Partilhar link",
+    shareCopy: "Copiar link",
+    shareCopiedCard:
+      "Link copiado. Cole-o num chat e o cartão aparece como pré-visualização.",
+    shareDrawing: "A desenhar o seu cartão…",
+    shareTryStyle: "Experimentar outro estilo",
+    shareRetry: "Tentar novamente",
+    shareLastPicture: "Último cartão de hoje",
+    sharePicturesLeft: "Restam {left} cartões hoje",
+    shareNoMore: "Mais cartões amanhã",
+    shareCardFailed:
+      "Não foi possível desenhar o cartão. O seu link funciona sem ele.",
+    shareCardRefused: "Este chat não pode ser desenhado, mas o link funciona.",
+    sharePrivacyCard:
+      "A OpenAI desenha o cartão a partir da análise: papéis, vibe, temas e um momento, nunca nomes nem mensagens da conversa. Ao partilhar, o cartão e a sua frase passam a ser a pré-visualização do link: quem tiver o link pode vê-los durante 30 dias. A análise continua encriptada de ponta a ponta.",
+    sharePrivacyPlain:
+      "O link está encriptado de ponta a ponta: só quem tem o link completo o pode abrir.",
+    shareMessage: "O que uma IA vê no nosso chat:",
+    sharePreviewAbout:
+      "Uma IA leu o nosso chat: quem é quem, como falamos e sobre o quê. Toque para ver a análise completa.",
+    imageKicker: "O nosso chat, segundo a IA",
+    imageAlt: "Uma ilustração do chat: {vibe}",
     sendFineprint:
       "O link é encriptado: só quem tiver o link completo o pode abrir. Contém esta análise, não a conversa em si.",
     sendMessageBetter:
@@ -1130,6 +1375,8 @@ export default {
     privateDownload: "Corre neste dispositivo, cerca de {gb} GB a transferir",
     privateDownloaded: "Corre neste dispositivo, já transferido",
     privateUnavailable: "Corre neste dispositivo, indisponível aqui",
+    privateEnglish:
+      "A análise será em inglês: o modelo pequeno do dispositivo só escreve em poucos idiomas",
     localTitle: "Ou execute-a neste dispositivo",
     localTag: "PRIVACIDADE MÁXIMA · FUNCIONA OFFLINE",
     localPro1: "Nada sai do seu dispositivo, nem sequer anonimizado",
@@ -1286,6 +1533,12 @@ export default {
       "Exporte a sua conversa do WhatsApp em poucos toques e escolha o ficheiro. A sua primeira análise é uma pré-visualização grátis, pronta em cerca de 20 segundos, e a conversa é anonimizada no seu dispositivo antes de qualquer IA a ver.",
     sampleYoursButton: "Escolher o ficheiro da conversa",
     sampleYoursGuide: "Ainda não exportou? Veja como",
+    sampleNoteLocal:
+      "Conversa de exemplo: as análises do modo privado foram feitas antecipadamente com o seu modelo, por isso não há nada a transferir para experimentar.",
+    privateSample: "Exemplo pronto, sem transferência",
+    sampleReportLocal:
+      "Isto é o que o modelo do modo privado ({model}) escreveu sobre a conversa de exemplo, feito antecipadamente e sem edição. Com a sua própria conversa, é transferido uma vez (cerca de {gb} GB) e lê a conversa no seu dispositivo.",
+    compareLocal: "Comparar com o modo privado",
     coachSampleIntro: "Experimente uma destas:",
     coachSampleDraft: "Rascunho de {name}",
     coachNoteSample:
@@ -1333,7 +1586,7 @@ export default {
       "Guarde o ficheiro e arraste-o para a caixa acima. É lido no seu navegador.",
     guideLink: "Guia de exportação detalhado para iPhone e Android",
     faqTitle: "Perguntas frequentes",
-    faq1Q: "Existe um analisador de conversas do WhatsApp com IA grátis?",
+    faq1Q: "Posso analisar uma conversa com IA gratuitamente?",
     faq1A:
       "Sim. A IA na nuvem dá-lhe uma pré-visualização grátis sem conta: o resumo, a resposta à sua pergunta e um primeiro olhar sobre cada secção. O relatório completo na nuvem faz parte da subscrição do WhatsAnalyze. O modo no seu dispositivo é totalmente grátis e não precisa de conta: um pequeno modelo de IA é transferido uma vez para o seu navegador e analisa a conversa localmente, nos dispositivos que o conseguem executar.",
     faq2Q: "A minha conversa é enviada quando uso a IA?",
@@ -1661,11 +1914,9 @@ export default {
     stepsGuideLink: "Guia detalhado de exportação do WhatsApp",
     quotesTitle: "O que dizem os usuários",
     quote1Text:
-      "O advogado elogiou a organização do PDF. Muito mais convincente do que centenas de capturas de tela soltas.",
-    quote1Author: "Usuário verificado, processo de família",
+      "Usei o PDF como prova num caso de assédio. A linha do tempo clara de mensagens e chamadas facilitou o trabalho do meu advogado.",
     quote2Text:
-      "Em 5 minutos tive todo o histórico de 2 anos formatado com datas e horas. Economizou horas de trabalho.",
-    quote2Author: "Usuária verificada, cobrança extrajudicial",
+      "Tínhamos de mostrar que o nosso casamento é real — mensagens diárias ao longo de anos. A exportação disse mais do que qualquer certidão.",
     faqTitle: "Perguntas frequentes",
     faq1Q: "O PDF gerado é aceito em tribunal?",
     faq1A:
@@ -1688,6 +1939,12 @@ export default {
       "100% seguro no navegador · Sem cadastro · Pré-visualização grátis",
     disclaimer:
       "O WhatsAnalyze é um projeto de código aberto independente e não possui vínculo com o WhatsApp ou a Meta.",
+    quote2Attribution: "Usuário do WhatsAnalyze, entrevista de visto",
+    quote1Attribution: "Usuário do WhatsAnalyze, caso de assédio",
+    caseLinkText: "Saiba mais",
+    case4Text:
+      "Acordos verbais muitas vezes vivem nos chats. Transforme-os num documento que você pode entregar.",
+    case4Title: "Disputas trabalhistas e contratuais",
   },
   brandonAlt: {
     exampleBadge: "Relatório de exemplo · Anna e Ben são fictícios",
@@ -1902,6 +2159,10 @@ export default {
     ctaNote: "100% no navegador · Sem cadastro · Pré-visualização grátis",
     disclaimer:
       "O WhatsAnalyze é um projeto independente e não tem vínculo com autoridades de imigração, WhatsApp ou Meta.",
+    caseLinkText: "Chats como prova em tribunal",
+    case4Text:
+      "Já é casado? Mostre as conversas do dia a dia por trás da papelada — às autoridades ou no tribunal.",
+    case4Title: "Mais do que uma certidão",
   },
   pageNameCourt: "Conversas do WhatsApp como prova na justiça",
   pageNameRelationship: "Comprovação de relacionamento com chats",
@@ -2500,4 +2761,71 @@ export default {
   pageNameMessages: "Contador de mensagens e linhas do WhatsApp",
   pageNameWords: "Contador de palavras e vocabulário do WhatsApp",
   pageNameHeatmap: "Horários de pico e mapa de calor 24h do WhatsApp",
+  brandonPromo: {
+    navLabel: "Código promocional What Brandon Thinks",
+    seoTitle:
+      "Código promocional What Brandon Thinks {year}: o que realmente funciona – WhatsAnalyze",
+    seoDescription:
+      "Procurando um código promocional What Brandon Thinks? Não encontramos nenhum código público válido. Eis o que realmente poupa: uma análise de chat com IA gratuita, e o Pro por {intro} no primeiro mês em vez de {price}.",
+    heroTitle:
+      "Procurando um código promocional What Brandon Thinks? Eis uma oferta melhor.",
+    heroSubtitle:
+      "Não encontramos um código público do What Brandon Thinks que funcione, e os dos sites de cupons não são verificados. O WhatsAnalyze lê o seu chat com IA de graça, e o Pro custa só {intro} no primeiro mês.",
+    heroCta: "Ou experimente primeiro a análise de IA gratuita",
+    heroNote:
+      "Sem código · Sem conta · No modo gratuito, o seu chat nunca sai do seu aparelho",
+    dealLabel: "Não precisa de código",
+    dealTitle: "Primeiro mês do WhatsAnalyze Pro",
+    dealOff: "−{percent}%",
+    dealTerms:
+      "Depois {price}/mês, cancele quando quiser. Aplicado automaticamente no pagamento.",
+    dealButton: "Pro por {intro}",
+    dealPdf:
+      "Só quer o PDF? O PDF completo do chat custa {pdf} em vez de {pdfList}, uma única vez.",
+    optionsEyebrow: "As suas opções",
+    optionsTitle: "Formas de pagar menos, ou nada",
+    optionsText:
+      "Não precisa de código secreto. Estas são as formas que conseguimos confirmar, da mais barata à mais cara.",
+    option1Title: "Análise de IA gratuita no WhatsAnalyze",
+    option1Text:
+      "O clima do seu chat, quem se esforça, os seus temas recorrentes. Funciona no seu navegador: grátis, sem conta, sem limite de chats.",
+    option2Title: "Pro por {intro} no primeiro mês",
+    option2Text:
+      "A análise de IA na nuvem mais profunda e exportações em PDF ilimitadas, com {percent}% de desconto no primeiro mês. Nada para copiar ou digitar.",
+    option2Link: "Ver o Pro",
+    option1Link: "Experimente grátis",
+    option3Title: "A prévia gratuita do What Brandon Thinks",
+    option3Text:
+      "O site dele mostra parte do seu relatório antes de pagar. Não precisa de código para isso.",
+    option4Title: "O programa de indicação do What Brandon Thinks",
+    option4Text:
+      "Segundo as perguntas frequentes dele, você ganha um relatório grátis por cada amigo que desbloquear o seu.",
+    uploadTitle: "Comece com a análise gratuita",
+    faqTitle: "Perguntas sobre códigos promocionais",
+    faq1Q: "Existe um código promocional What Brandon Thinks?",
+    faq1A:
+      "Não encontramos nenhum código público que funcione. Não há nenhum no próprio site, e os códigos listados em sites de cupons não são verificados. As formas de pagar menos que conseguimos confirmar são a prévia gratuita e o programa de indicação dele, ou uma alternativa gratuita como o WhatsAnalyze.",
+    faq2Q: "Preciso de um código para o desconto do WhatsAnalyze?",
+    faq2A:
+      "Não. O primeiro mês do Pro custa {intro} em vez de {price}, e o pagamento aplica isso automaticamente. Nada para copiar ou digitar.",
+    faq3Q: "O que acontece depois do primeiro mês?",
+    faq3A:
+      "O Pro é renovado por {price}/mês. Você pode cancelar a qualquer momento antes da renovação.",
+    faq4Q: "O WhatsAnalyze é gratuito sem o Pro?",
+    faq4A:
+      "Sim. As estatísticas do chat e a análise de IA no aparelho são gratuitas, sem conta e sem limite de quantos chats você analisa. O Pro acrescenta a IA na nuvem mais profunda e exportações em PDF ilimitadas.",
+    compareLink: "Compare o WhatsAnalyze e o What Brandon Thinks lado a lado",
+    ctaTitle: "Esqueça a caça ao código: Pro por {intro}",
+    ctaNote: "Não precisa de código · Cancele quando quiser",
+  },
+  analyzeYourChatLong:
+    "Analise o seu chat, descubra fatos desconhecidos e surpreenda os seus amigos com curiosidades sobre um ano inteiro de conversa.",
+  analyzeYourChatTitle: "Exemplo de chat - Agora também com chats de grupo",
+  rating: "A avaliação é obrigatória",
+  email: "O e-mail tem de ser válido",
+  name: "O nome é obrigatório",
+  messageReceived: "Recebemos a sua mensagem!",
+  cardText:
+    "Tem algum feedback para nós? Algo não funcionou? Tem sugestões de melhoria? Conte para nós!",
+  writeUs: "Escreva-nos!",
 };

@@ -295,6 +295,7 @@ import {
   type CoachTurn,
   type SafetyReason,
 } from "~/functions/src/ai/insights";
+import { onDeviceLanguage } from "~/utils/ai/languages";
 
 /**
  * Follow-ups after an AI report: questions about the chat, or a draft reply
@@ -631,7 +632,11 @@ const asked = ref(new Set<string>());
 async function askSample(turn: SampleCoachTurn) {
   if (thinking.value) return;
   errorKey.value = null;
-  analyticsTools.aiCoachMessage("sample", turn.kind, false);
+  analyticsTools.aiCoachMessage(
+    props.mode === "local" ? "sample_local" : "sample",
+    turn.kind,
+    false,
+  );
   asked.value.add(turn.id);
   const index = turns.value.push({ shown: turn.prompt, sent: "" }) - 1;
   thinking.value = true;
@@ -722,7 +727,7 @@ async function send() {
       reply = await coachLocally(
         props.localModel!,
         digest,
-        props.language,
+        onDeviceLanguage(props.language) as AiLanguage,
         kind.value,
         history,
         options,
@@ -804,7 +809,7 @@ async function send() {
 
 <style scoped lang="scss">
 .coach {
-  text-align: left;
+  text-align: start;
   display: grid;
   gap: 0.8rem;
   margin-top: 1.5rem;
@@ -846,7 +851,7 @@ async function send() {
     }
 
     &--support {
-      border-left: 4px solid #b45309;
+      border-inline-start: 4px solid #b45309;
 
       p {
         margin-top: 0.4rem;
@@ -915,7 +920,7 @@ async function send() {
   &__nudge {
     display: grid;
     gap: 0.5rem;
-    border-left: 4px solid #21a68d;
+    border-inline-start: 4px solid #21a68d;
   }
 
   &__nudge-cta {
@@ -923,7 +928,7 @@ async function send() {
   }
 
   &__suggest {
-    text-align: left;
+    text-align: start;
   }
 
   &__chat {
@@ -990,7 +995,7 @@ async function send() {
   &__suggestion {
     display: grid;
     gap: 0.2rem;
-    text-align: left;
+    text-align: start;
     border: 1px solid rgba(29, 29, 31, 0.18);
     border-radius: 14px;
     padding: 0.7rem 0.9rem;

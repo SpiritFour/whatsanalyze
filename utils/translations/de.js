@@ -46,6 +46,51 @@ export default {
       "Im Browser gelesen · .zip oder main.jsonl · Statistiken kostenlos",
   },
   exportGuidePage: {
+    compareEyebrow: "Andere Tools",
+    compareTitle: "WhatsAnalyze im Vergleich mit anderen Tools",
+    compareText:
+      "Nach dem Export schauen sich viele auch diese Tools an. Was jedes liest, ob dein Chat auf deinem Gerät bleibt, was du bekommst und was es kostet.",
+    compareBrandonLink: "WhatsAnalyze und What Brandon Thinks im Detail",
+    compareSourceLead: "Von den eigenen Seiten der Tools, gelesen am {date}:",
+    compare: {
+      reads: {
+        label: "Liest",
+        us: "Den Export von WhatsApp selbst (.zip oder .txt)",
+        exporter:
+          "Vor allem die WhatsApp-Datenbank deines Handys (Android, mit Schlüssel) oder ein iPhone-Backup vom Computer",
+        chatgpt: "Einen Export, den du hochlädst",
+        brandon: "Einen Export oder eine Bildschirmaufnahme, die du hochlädst",
+        chatstats: "Einen Export, den du hochlädst",
+      },
+      local: {
+        label: "Chat bleibt auf deinem Gerät",
+        us: "Ja. Nur die Cloud-KI bekommt, wenn du sie wählst, anonymisierte Auszüge, verarbeitet von Anthropic oder OpenAI",
+        exporter: "Ja: Du führst es auf deinem eigenen Computer aus",
+        chatgpt:
+          "Nein: wird zu OpenAI hochgeladen. Bei Free, Plus und Pro kann er zum Training genutzt werden, wenn du das nicht abschaltest",
+        brandon:
+          "Nein: wird auf seine Server hochgeladen und spätestens 7 Tage nach deinem letzten Bericht gelöscht",
+        chatstats:
+          "Nein: wird auf seine Server hochgeladen. KI-Zusammenfassungen von Claude, GPT oder Grok",
+      },
+      gets: {
+        label: "Was du bekommst",
+        us: "Statistiken, KI-Antworten zum Chat, den Chat als PDF, ein Beweis-PDF fürs Gericht",
+        exporter: "Deinen Chatverlauf als HTML, JSON oder Text",
+        chatgpt: "Antworten auf alles, was du zum Chat fragst",
+        brandon: "Einen Bericht mit der Meinung einer KI zu deinem Chat",
+        chatstats: "Statistiken, Aktivitäts-Heatmaps und KI-Zusammenfassungen",
+      },
+      price: {
+        label: "Preis",
+        us: "Statistiken und KI auf dem Gerät kostenlos. PDF einmalig {pdfPrice}, Pro {proPrice} im Monat",
+        exporter: "Kostenlos und Open Source (MIT-Lizenz)",
+        chatgpt: "Free-Tarif: 3 Datei-Uploads pro Tag",
+        brandon:
+          "Kein fester Preis: hängt von Land und Chat ab, wird vor dem Bezahlen angezeigt",
+        chatstats: "Kostenlos: 3 Chat-Uploads. Bezahlte Tarife ab 5 $ im Monat",
+      },
+    },
     heroCta: "Schon exportiert? Chat hier öffnen",
     checkedNote: "Schritte am {date} mit dem WhatsApp-Hilfebereich abgeglichen",
     phoneTitle: "Schritt für Schritt auf iPhone und Android",
@@ -176,8 +221,19 @@ export default {
       "Vorschau: {shown} von {total} Nachrichten. Das vollständige PDF enthält alle.",
     mediaNotLoaded:
       "Fotos werden nicht angezeigt: Dieser Chat wurde ohne seine Medien wiederhergestellt. Lege den Export erneut ab, um sie einzubeziehen.",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "Foto ausgelassen",
+      video: "Video ausgelassen",
+      voice: "Sprachnachricht ausgelassen",
+      sticker: "Sticker ausgelassen",
+      gif: "GIF ausgelassen",
+      file: "Datei ausgelassen",
+      contact: "Kontakt ausgelassen",
+      deleted: "Diese Nachricht wurde gelöscht",
+    },
     cover: {
-      eyebrow: "WhatsApp-Chat",
+      eyebrow: "{app}-Chat",
       messages: "Nachrichten",
       days: "Tage",
       people: "Personen",
@@ -847,7 +903,6 @@ export default {
   name: "Name fehlt",
   email: "E-Mail muss gültig sein",
   rating: "Bewertung fehlt",
-  nown: "Bekannt aus:",
   ctaBullets:
     "✓ Gruppen Chats ✓ Erstelle ein PDF aus deinem Chat ✓ Privat und Sicher",
   backupWhatsApp: "Backup deine WhatsApp Daten",
@@ -885,6 +940,16 @@ export default {
   pdfMediaIncluded: "{found} von {total} Mediendateien enthalten",
   pdfMediaMissing:
     "In deinem Export fehlen {missing} der Dateien, auf die der Chat verweist. Das PDF kann sie nur auflisten, nicht zeigen. Um sie aufzunehmen, exportiere den Chat in WhatsApp erneut mit „Medien einbeziehen“.",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "Das PDF kann die Sprache dieses Chats noch nicht drucken",
+    languages: "Noch nicht in der PDF-Schrift: {languages}",
+    body: "Die Vorschau nutzt die Schriften deines Geräts und sieht deshalb richtig aus. Das PDF nutzt eine eigene Schrift, die für diese Sprache noch keine Buchstaben hat. Deine Nachrichten wären darin leer. Deshalb bieten wir das PDF für diesen Chat vorerst nicht an.",
+    imageHint:
+      "Deine Ergebnisse als Bild zu speichern funktioniert: nutze dafür „{button}“ weiter oben.",
+    toolNote:
+      "Die Vorschau unten sieht richtig aus, aber im PDF wären deine Nachrichten leer. Deshalb gibt es den Download für diesen Chat noch nicht.",
+  },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
   pdfStyleCourtFeature1:
@@ -1295,12 +1360,13 @@ export default {
     heroTitle: "Analysiere deinen {messenger} in Sekunden",
     heroMessenger: "{messenger}-Chat",
     worksWith: "Funktioniert mit",
+    moreMessengers: "{count} weitere Apps zeigen",
     howToExport: "So exportierst du einen {messenger}-Chat",
     wrappedButton: "Zeig mir meine Story",
     wrappedNav: "Wrapped — Chat als Story",
     heroEyebrow: "WhatsApp Chat-Analyse",
     heroSubtitle:
-      "Wer schreibt am meisten? Wann, wann und wie oft? Speichere das Ergebnis oder sogar den ganzen Chat als PDF.",
+      "Sieh, wer am meisten schreibt, wann und worüber. Dein Chat wird im Browser gelesen und nie hochgeladen.",
     resultsEyebrow: "Dein Chat",
     resultsTitle: "Deine Analyse",
     sampleResultsTitle: "Analyse des Beispiel-Chats",
@@ -1342,12 +1408,151 @@ export default {
     messagesAnalyzedIn: "{count} Nachrichten • analysiert in {time} ms",
     messagesRestored: "{count} Nachrichten • kein neuer Upload nötig",
     dismiss: "Schließen",
+    exportHelp: {
+      open: "Wie bekomme ich meine Chat-Datei?",
+      title: "So bekommst du deine {messenger}-Chat-Datei",
+      intro:
+        "Das dauert etwa eine Minute. Folge den Schritten auf deinem Handy und komm dann auf diese Seite zurück.",
+      remember:
+        "Merk dir beim Speichern den Ordner, zum Beispiel „Auf meinem iPhone“ oder „Downloads“. Gleich wählst du die Datei dort aus.",
+      cantFind: "Datei nicht gefunden?",
+      tipIphone:
+        "iPhone: Tippe auf Chat-Datei auswählen, dann auf Durchsuchen, und öffne den Ordner, in dem du sie gespeichert hast. Eine Datei in iCloud Drive wird beim Antippen geladen.",
+      tipUnzipped:
+        "Hat dein Handy die Datei entpackt, öffne den Ordner und wähle die .txt-Datei darin.",
+      tipAndroid:
+        "Android: Schau unter Downloads. Oder füge diese Seite zum Startbildschirm hinzu; dann kannst du den Export direkt an WhatsAnalyze teilen.",
+      tipComputer:
+        "Am Computer: Exportiere auf dem Handy, schick dir die Datei selbst (E-Mail, AirDrop oder Cloud-Speicher), speichere sie und zieh sie in das Feld.",
+      afterError: "Unsicher, welche Datei? So exportierst du sie",
+      close: "Schließen",
+      introOther:
+        "Folge den Schritten in der App und komm dann auf diese Seite zurück.",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "Auf dem Handy",
+        computer: "Am Computer",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Öffne Signal, tippe oben links auf dein Profilbild, dann auf Einstellungen.",
+            "Tippe auf Chats, dann auf Chats exportieren, und bestätige mit Face ID, Touch ID oder deinem Code.",
+            "Wähle Ohne Medien exportieren. Mit Medien exportieren behält Fotos und Sprachnachrichten.",
+            "Wähle einen Ordner in der Dateien-App, zum Beispiel Auf meinem iPhone, und bestätige ihn.",
+            "Wenn der Export fertig ist, komm hierher zurück, tippe auf Chat-Datei auswählen und öffne den Ordner signal-export.",
+            "Wähle main.jsonl und dann den Chat, den du willst. Der Export enthält alle Chats; ausgewertet wird nur der gewählte.",
+          ],
+          android: [
+            "Öffne Signal, tippe auf dein Profilbild, dann auf Einstellungen.",
+            "Tippe auf Chats, dann auf Chat-Verlauf exportieren, und entsperre mit Fingerabdruck, Gesicht oder Displaysperre.",
+            "Wähle Ohne Medien exportieren. Mit Medien exportieren behält Fotos und Sprachnachrichten.",
+            "Tippe auf Ordner wählen, such Downloads aus und erlaube Signal, ihn zu nutzen.",
+            "Wenn der Export fertig ist, komm hierher zurück, tippe auf Chat-Datei auswählen und öffne den Ordner signal-export unter Downloads.",
+            "Wähle main.jsonl und dann den Chat, den du willst. Kein Chat-Verlauf exportieren? Aktualisiere Signal im Play Store.",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram exportiert Chats nur in Telegram Desktop (desktop.telegram.org) am Computer. Installiere es und melde dich an.",
+            "Öffne den Chat und wähle ⋮ → Chatverlauf exportieren.",
+            "Wähle als Format Maschinenlesbares JSON. Unter Medien kannst du Sprachnachrichten oder Fotos dazunehmen.",
+            "Klicke auf Exportieren und warte, bis der Export fertig ist.",
+            "Komm hierher zurück und wähle result.json. Für Medien zippe den ganzen Exportordner und wähle die ZIP-Datei.",
+          ],
+        },
+        facebook: {
+          any: [
+            "Öffne in Facebook die Kontenübersicht über die Einstellungen oder im Browser unter accountscenter.facebook.com.",
+            "Wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren. Manche Konten zeigen Deine Informationen herunterladen.",
+            "Wähle dein Facebook-Profil und den Export auf dein Gerät.",
+            "Wähle Nachrichten, den Zeitraum und das Format JSON. Starte den Export.",
+            "Facebook bereitet die Datei vor und meldet sich, wenn sie fertig ist. Das kann dauern. Lade dann die ZIP-Datei herunter.",
+            "Komm hierher zurück, wähle die ZIP-Datei und dann die Unterhaltung.",
+          ],
+        },
+        instagram: {
+          any: [
+            "Öffne in Instagram dein Profil, tippe auf ☰ und öffne die Kontenübersicht, oder im Browser accountscenter.instagram.com.",
+            "Wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren. Manche Konten zeigen Deine Informationen herunterladen.",
+            "Wähle dein Instagram-Profil und den Export auf dein Gerät.",
+            "Wähle Nachrichten, den Zeitraum und das Format JSON. Starte den Export.",
+            "Instagram bereitet die Datei vor und meldet sich, wenn sie fertig ist. Das kann dauern. Lade dann die ZIP-Datei herunter.",
+            "Komm hierher zurück, wähle die ZIP-Datei und dann die Unterhaltung.",
+          ],
+        },
+        line: {
+          phone: [
+            "Öffne die Unterhaltung in LINE und tippe oben auf ≡.",
+            "Tippe auf Einstellungen → Chatverlauf exportieren. Manche Versionen zeigen Weitere Einstellungen → Chatverlauf exportieren.",
+            "Speichere die .txt-Datei auf deinem Handy oder schick sie dir selbst.",
+            "Komm hierher zurück, tippe auf Chat-Datei auswählen und wähle die .txt-Datei.",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "Öffne den Chatraum in KakaoTalk, tippe auf ≡ und dann auf das ⚙-Symbol.",
+            "Tippe auf Nachrichten exportieren. Nur Text ergibt eine .txt-Datei; mit allen Nachrichten kommen Fotos und Videos in einer ZIP-Datei dazu.",
+            "Speichere die Datei auf deinem Handy oder schick sie dir selbst.",
+            "Komm hierher zurück, tippe auf Chat-Datei auswählen und wähle die .txt- oder ZIP-Datei.",
+          ],
+          computer: [
+            "KakaoTalk für Windows exportiert einen Chatraum als .txt-Datei, KakaoTalk für Mac als .csv-Datei.",
+            "Exportiere den Chatraum in der App und zieh die Datei dann hier in das Feld.",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "Welcher Chat?",
     intro:
       "Dieser Export enthält mehrere Chats. Wähle den, den du öffnen willst – er bleibt auf diesem Gerät.",
     messages: "{count} Nachrichten",
+  },
+  uploadFlow: {
+    skip: "Zum Upload",
+    reportTitle: "Hol dir deinen {messenger}-Analysebericht",
+    direct: "Klicken, um direkt hochzuladen",
+    showSample: "Erst ein Beispiel ansehen",
+    privateLine: "100 % privat – Daten auf deinem Gerät",
+    tryNow: "Chat jetzt analysieren",
+    titles: {
+      ai: "Hol dir deinen {messenger}-KI-Chatbericht",
+      pdf: "Mach deinen {messenger}-Chat zum PDF",
+      court: "Hol dir deinen {messenger}-Chat als Beweis-PDF",
+      words: "Hol dir deinen {messenger}-Wortbericht",
+      messages: "Zähl die Nachrichten in deinem {messenger}-Chat",
+      heatmap: "Hol dir deine {messenger}-Aktivitäts-Heatmap",
+      inactivity: "Hol dir deinen {messenger}-Pausenbericht",
+      wrapped: "Hol dir dein {messenger} Wrapped",
+    },
+    ctas: {
+      ai: "Chat mit KI analysieren",
+      pdf: "PDF erstellen",
+      court: "Beweis-PDF erstellen",
+      wrapped: "Wrapped erstellen",
+    },
+    sample: "Beispielchat ansehen",
+    progress: "{step} von {total}",
+    back: "Zurück",
+    close: "Schließen",
+    appTitle: "Woher kommt dein Chat?",
+    appText: "Wir zeigen dir, wie du die Datei bekommst.",
+    stepsTitle: "Hol dir deine {messenger}-Chatdatei",
+    haveFile: "Ich habe die Datei",
+    pickTitle: "Wähle deine Chatdatei",
+    pickText: "Die Datei, die du gerade gespeichert hast.",
+    stepsAgain: "Schritte noch mal zeigen",
+    privacy: "Wird in deinem Browser gelesen. Nichts wird hochgeladen.",
+    reading: "{count} Nachrichten werden gelesen …",
+    read: "{count} Nachrichten gelesen",
+  },
+  whoAreYou: {
+    title: "Wer von euch bist du?",
+    text: "Damit deine Nachrichten als deine erscheinen: im Chat, im PDF, bei der KI und in Wrapped. Bleibt nur auf diesem Gerät.",
+    skip: "Überspringen",
   },
   library: {
     saved: "Auf diesem Gerät gespeichert",
@@ -1361,6 +1566,7 @@ export default {
     panelOpen: "Was auf diesem Gerät gespeichert ist",
     yourChats: "Deine Chats",
     open: "Öffnen",
+    more: "Weitere Optionen",
     continueIn: "Weiter in {tool}",
     forget: "Vergessen",
     forgetConfirm: "„{name}“ auf diesem Gerät vergessen?",
@@ -1438,6 +1644,32 @@ export default {
     sendBack: "Zurück",
     sendDone:
       "WhatsApp öffnet sich: Wähl dort deinen Chat mit {name} und schick sie ab.",
+    shareTitle: "Diese Analyse teilen",
+    shareTextCard: "Deine Auswertung als Karte, mit Link zur ganzen Analyse.",
+    shareTextPlain: "Schick die ganze Analyse als privaten Link.",
+    shareButton: "Link teilen",
+    shareCopy: "Link kopieren",
+    shareCopiedCard:
+      "Link kopiert. Füg ihn in einen Chat ein, dann erscheint die Karte als Vorschau.",
+    shareDrawing: "Deine Karte wird gezeichnet…",
+    shareTryStyle: "Anderen Stil ausprobieren",
+    shareRetry: "Nochmal versuchen",
+    shareLastPicture: "Letzte Karte für heute",
+    sharePicturesLeft: "Noch {left} Karten heute",
+    shareNoMore: "Morgen gibt es neue Karten",
+    shareCardFailed:
+      "Die Karte konnte nicht gezeichnet werden. Dein Link funktioniert auch ohne.",
+    shareCardRefused:
+      "Dieser Chat lässt sich nicht zeichnen, aber der Link funktioniert.",
+    sharePrivacyCard:
+      "OpenAI zeichnet die Karte aus der Auswertung: Rollen, Vibe, Themen und ein Moment, nie Namen oder Nachrichten aus dem Chat. Wenn du teilst, werden Karte und Zeile zur Vorschau des Links: Jeder mit dem Link kann sie 30 Tage lang sehen. Die Auswertung selbst bleibt Ende-zu-Ende-verschlüsselt.",
+    sharePrivacyPlain:
+      "Der Link ist Ende-zu-Ende-verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen.",
+    shareMessage: "Was eine KI in unserem Chat sieht:",
+    sharePreviewAbout:
+      "Eine KI hat unseren Chat gelesen: wer wer ist, wie wir schreiben und worüber. Tippen für die ganze Analyse.",
+    imageKicker: "Unser Chat laut KI",
+    imageAlt: "Eine Illustration des Chats: {vibe}",
     sendFineprint:
       "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",
     sendMessageBetter:
@@ -1529,6 +1761,8 @@ export default {
     privateDownload: "Läuft auf diesem Gerät, etwa {gb} GB Download",
     privateDownloaded: "Läuft auf diesem Gerät, schon heruntergeladen",
     privateUnavailable: "Läuft auf diesem Gerät, hier nicht verfügbar",
+    privateEnglish:
+      "Die Auswertung ist auf Englisch: Das kleine Modell auf dem Gerät schreibt nur wenige Sprachen",
     localTitle: "Stattdessen auf diesem Gerät ausführen",
     localTag: "MAXIMALE PRIVATSPHÄRE · FUNKTIONIERT OFFLINE",
     localPro1: "Nichts verlässt dein Gerät – nicht einmal anonymisiert",
@@ -1687,6 +1921,12 @@ export default {
       "Exportiere deinen Chat mit ein paar Fingertipps aus WhatsApp und wähle die Datei aus. Deine erste Auswertung ist eine kostenlose Vorschau, fertig in etwa 20 Sekunden, und der Chat wird auf deinem Gerät anonymisiert, bevor eine KI ihn sieht.",
     sampleYoursButton: "Meine Chat-Datei wählen",
     sampleYoursGuide: "Noch kein Export? So geht's",
+    sampleNoteLocal:
+      "Beispiel-Chat: Die Auswertungen des privaten Modus wurden vorab mit seinem Modell erstellt. Zum Ausprobieren musst du nichts herunterladen.",
+    privateSample: "Beispiel bereit, kein Download",
+    sampleReportLocal:
+      "Das hat das Modell des privaten Modus ({model}) über den Beispiel-Chat geschrieben, vorab erstellt und nicht bearbeitet. Mit deinem eigenen Chat wird es einmal heruntergeladen (etwa {gb} GB) und liest den Chat auf deinem Gerät.",
+    compareLocal: "Mit dem privaten Modus vergleichen",
     coachSampleIntro: "Probier eins davon:",
     coachSampleDraft: "Entwurf von {name}",
     coachNoteSample:
@@ -1733,7 +1973,7 @@ export default {
       "Speichere die Datei und zieh sie in das Feld oben. Sie wird in deinem Browser gelesen.",
     guideLink: "Ausführliche Export-Anleitung für iPhone und Android",
     faqTitle: "Häufige Fragen",
-    faq1Q: "Gibt es eine kostenlose KI-Analyse für WhatsApp-Chats?",
+    faq1Q: "Kann ich einen Chat kostenlos mit KI analysieren?",
     faq1A:
       "Ja. Die Cloud-KI gibt dir eine kostenlose Vorschau ohne Konto: die Zusammenfassung, die Antwort auf deine Frage und einen ersten Blick auf jeden Abschnitt. Der vollständige Cloud-Bericht ist Teil des WhatsAnalyze-Abos. Der Modus auf deinem Gerät ist komplett kostenlos und braucht kein Konto: Ein kleines KI-Modell wird einmal in deinen Browser geladen und analysiert den Chat lokal, auf Geräten, die das schaffen.",
     faq2Q: "Wird mein Chat hochgeladen, wenn ich die KI nutze?",

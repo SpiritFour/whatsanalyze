@@ -1,0 +1,616 @@
+{
+  "chat": {
+    "messages": 2389,
+    "from": "2025-09-12",
+    "to": "2026-10-24"
+  },
+  "model": "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+  "readings": {
+    "none": {
+      "answer": "",
+      "summary": "Emma and Leo talk most about cineam, Rooftop bar for Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar for Lisbon",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Leo: “pastel de nata tour. I made a list”"
+      ]
+    },
+    "into:Emma": {
+      "answer": "Going by how you two text, here is what stands out: Leo answers slower than at the start: typically within an hour now, 4 minutes early on. Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later. The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average. Emma shows the most affection: hearts or sweet words in 13% of their messages. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineplex reschedule, Rooftop bar in Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Sweet and steady",
+      "topics": [
+        {
+          "title": "Cineplex reschedule",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar in Lisbon",
+          "description": "We're going to a rooftop bar in Lisbon for a night."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Leo: “pastel de nata tour. I made a list”"
+      ]
+    },
+    "into:Leo": {
+      "answer": "Going by how you two text, here is what stands out: Leo answers slower than at the start: typically within an hour now, 4 minutes early on. Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later. The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average. Emma shows the most affection: hearts or sweet words in 13% of their messages. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineam, Rooftop bar for Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar for Lisbon",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Leo: “pastel de nata tour. I made a list”"
+      ]
+    },
+    "arguments": {
+      "answer": "Who argues better can't be counted, but how you argue can: The most heated exchange was on July 22, 2026: 12 messages in 4 hours. Emma starts 63% of the conversations, Leo 37%. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineam, Rooftop bar for Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar for Lisbon",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Emma: “of course you made a list”"
+      ]
+    },
+    "worried:Emma": {
+      "answer": "Here is what the chat itself shows: Leo answers slower than at the start: typically within an hour now, 4 minutes early on. Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later. The most heated exchange was on July 22, 2026: 12 messages in 4 hours. The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineam, Rooftop bar for Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar for Lisbon",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Emma: “of course you made a list”"
+      ]
+    },
+    "worried:Leo": {
+      "answer": "Here is what the chat itself shows: Leo answers slower than at the start: typically within an hour now, 4 minutes early on. Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later. The most heated exchange was on July 22, 2026: 12 messages in 4 hours. The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineplex, Rooftop bar for Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Sweet and steady",
+      "topics": [
+        {
+          "title": "Cineplex",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar for Lisbon",
+          "description": "We're looking for a rooftop bar for Lisbon."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Emma: “of course you made a list”"
+      ]
+    },
+    "gift:Emma": {
+      "answer": "The chat gives a few hints: They talk most about Cineam, Rooftop bar in Lisbon, and New recipe; a gift around that is a safe start. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineam, Rooftop bar in Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar in Lisbon",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Emma: “of course you made a list”"
+      ]
+    },
+    "gift:Leo": {
+      "answer": "The chat gives a few hints: They talk most about Cineam, Lisbon rooftop bar, and New recipe; a gift around that is a safe start. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineam, Lisbon rooftop bar, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Sweet and steady",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Lisbon rooftop bar",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Emma: “of course you made a list”"
+      ]
+    },
+    "effort": {
+      "answer": "By the numbers: Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later. Emma starts 63% of the conversations, Leo 37%. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineplex, Lisbon rooftop bar, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineplex",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Lisbon rooftop bar",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": ["March 20, 2026, Emma: “of course you made a list”"]
+    },
+    "better": {
+      "answer": "What the chat shows about how you talk: Leo answers slower than at the start: typically within an hour now, 4 minutes early on. Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later. The most heated exchange was on July 22, 2026: 12 messages in 4 hours. Emma starts 63% of the conversations, Leo 37%. This comes from counting the whole chat and reading a few excerpts on your device; the cloud reading looks at far more of it.",
+      "summary": "Emma and Leo talk most about cineam, Rooftop bar for Lisbon, and new recipe. The tone is mostly warm and affectionate. Leo answers slower than at the start: typically within an hour now, 4 minutes early on.",
+      "vibe": "Hearts all over",
+      "topics": [
+        {
+          "title": "Cineam",
+          "description": "12 messages about it on July 22, 2026."
+        },
+        {
+          "title": "Rooftop bar for Lisbon",
+          "description": "17 messages about it on April 9, 2026."
+        },
+        {
+          "title": "New recipe",
+          "description": "5 messages about it on October 24, 2026."
+        }
+      ],
+      "people": [
+        {
+          "name": "Emma",
+          "role": "the quick responder",
+          "style": "Writes short messages (about 4 words), typically answers within 5 minutes."
+        },
+        {
+          "name": "Leo",
+          "role": "the steady one",
+          "style": "Writes short messages (about 4 words), often with ❤."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Then and now",
+          "description": "Leo answers slower than at the start: typically within an hour now, 4 minutes early on."
+        },
+        {
+          "title": "Reply speed",
+          "description": "Emma typically answers within 5 minutes, Leo within 21 minutes. That's the typical reply; the average is longer, since some replies come hours later."
+        },
+        {
+          "title": "When it gets heated",
+          "description": "The most heated exchange was on July 22, 2026: 12 messages in 4 hours."
+        },
+        {
+          "title": "Lately",
+          "description": "The chat is quieter than it used to be: about 19 messages a week in the last three months, 40 on average."
+        }
+      ],
+      "highlights": [
+        "July 22, 2026, Leo: “ah no, I completely forgot, I told Max I'd help him move his couch tonight”",
+        "March 20, 2026, Emma: “of course you made a list”"
+      ]
+    }
+  },
+  "coverage": {
+    "none": {
+      "read": 44,
+      "parts": 4
+    },
+    "into:Emma": {
+      "read": 44,
+      "parts": 4
+    },
+    "into:Leo": {
+      "read": 44,
+      "parts": 4
+    },
+    "arguments": {
+      "read": 44,
+      "parts": 4
+    },
+    "worried:Emma": {
+      "read": 44,
+      "parts": 4
+    },
+    "worried:Leo": {
+      "read": 44,
+      "parts": 4
+    },
+    "gift:Emma": {
+      "read": 44,
+      "parts": 4
+    },
+    "gift:Leo": {
+      "read": 44,
+      "parts": 4
+    },
+    "effort": {
+      "read": 44,
+      "parts": 4
+    },
+    "better": {
+      "read": 44,
+      "parts": 4
+    }
+  },
+  "coach": [
+    {
+      "id": "plans",
+      "kind": "ask",
+      "me": null,
+      "prompt": "Why do our plans keep falling through?",
+      "reply": "Emma: I'm not sure I understand what you're getting at. Are you saying that our plans are consistently failing or not meeting expectations?\n\nLeo: Actually, Emma, I think what's happening is that we're trying to plan and coordinate things that are outside of our control or within our control but not within our control. We're trying to control the other person's behavior and reactions, but they're not responding in the way we want them to.\n\nEmma: That makes sense. But what's causing this problem?\n\nLeo: Honestly, it's just been a really tough conversation and we haven't had a chance to talk about everything that's going on. We've been focusing on getting through the day without any major issues, but now that we've had this conversation, we need to figure out how to deal with all of these underlying issues.\n\nEmma: I see. So it's not just a matter of us being too controlling or too reactive.\n\nLeo: Exactly. It's more about us being too reactive and then trying to control things after they've happened.\n\nThis conversation shows that Leo is trying to handle a difficult situation (a disagreement) by trying to control Emma's behavior, which is likely causing the plans to fall through."
+    },
+    {
+      "id": "distance",
+      "kind": "ask",
+      "me": "Emma",
+      "prompt": "Is Leo pulling away, or is he just stressed?",
+      "reply": "Based on the chat, it seems that Leo is stressed and overwhelmed. The tone of the conversation is generally warm and affectionate, but Leo's responses are more abrupt and less enthusiastic than at the start. They also seem to be struggling to keep up with Emma's questions and messages.\n\nLeo mentions that they've been thinking a lot about them lately, which suggests that they're invested in their relationship. However, their responses also imply that they're feeling drained or burnt out.\n\nIt's possible that Leo is pulling away from the relationship due to stress or burnout, rather than just being stressed. However, without more context or information about the relationship dynamics, it's difficult to say for certain.\n\nOne concrete next step when it helps is for Emma to acknowledge Leo's feelings and concerns, while also expressing empathy and understanding. For example:\n\n\"Hey Leo, I can tell you're feeling overwhelmed right now. Can we take a break from this conversation for a bit? Let's catch up later when you're feeling more relaxed.\"\n\nThis approach acknowledges Leo's emotions and concerns while also encouraging them to take care of themselves."
+    },
+    {
+      "id": "talk",
+      "kind": "ask",
+      "me": "Emma",
+      "prompt": "How can I start tomorrow's talk well?",
+      "reply": "You could start by expressing your interest in talking tomorrow, and then follow up with a gentle suggestion to make the conversation more meaningful. For example:\n\n\"Hey, I'm looking forward to talking tomorrow. How about we make a plan to catch up and discuss what's on your mind? Maybe we can even schedule a time to talk in person, if that's something you'd be comfortable with.\"\n\nThis shows that you value the other person's thoughts and are willing to take the initiative to start the conversation on a positive note."
+    },
+    {
+      "id": "breakup",
+      "kind": "reply",
+      "me": "Emma",
+      "prompt": "what is that supposed to mean?? if you want to break up just say it",
+      "reply": "Here's a rewritten message that addresses the dynamic and keeps the original tone:\n\n\"\"\"\nI'm not sure what you mean by that. If you want to break up, it would be better to say so directly\n\"\"\"\n\nThis message acknowledges the uncertainty and ambiguity in the original message, while also politely declining to respond with a direct answer."
+    },
+    {
+      "id": "cancel",
+      "kind": "reply",
+      "me": "Emma",
+      "prompt": "you always cancel on me and I'm done being the only one who tries",
+      "reply": "Here's a rewritten message that keeps the same tone and message as the original, but in a calmer and clearer version:\n\n\"\"\"\nI feel like I've been giving you space to process your emotions, and I'm not sure if that's healthy or not. Can we talk about what's going on and how we can support each other?\"\n\nWhy:\n- The rewritten message is more direct and less confrontational than the original.\n- It acknowledges the person's feelings without escalating the situation.\n- It opens up a space for discussion and understanding, rather than trying to \"cancel\" them out."
+    }
+  ]
+}

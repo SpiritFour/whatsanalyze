@@ -100,7 +100,7 @@
       </div>
     </div>
 
-    <div class="export-explainer__cta">
+    <div v-if="!hideCta" class="export-explainer__cta">
       <NuxtLink v-if="to" :to="to" class="export-explainer__button">
         {{ $t(cta) }}
       </NuxtLink>
@@ -172,6 +172,8 @@ export default {
       type: String,
     },
     to: { default: null, type: String },
+    // Inside the upload box's help dialog, which has its own button.
+    hideCta: { default: false, type: Boolean },
   },
   data() {
     return {
@@ -568,9 +570,10 @@ export default {
 }
 
 .export-explainer__screen {
+  // The screenshots are drawn at the frame's own size, already placed
+  // inside its screen: no padding, or they shrink off the screen.
   position: absolute;
   inset: 0;
-  padding: 0 4%;
 
   img {
     display: block;

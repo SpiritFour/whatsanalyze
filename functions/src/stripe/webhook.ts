@@ -13,7 +13,9 @@ import {
   ITEM_FULL_PDF,
   ITEM_PRO_SUBSCRIPTION,
   gaApiSecret,
+  invoiceBillingReason,
   sendPurchaseEvent,
+  type PurchaseEvent,
 } from "../analytics/measurementProtocol";
 
 // Stripe fans an event out to every registered endpoint. While the move to the
@@ -95,6 +97,7 @@ export const stripeWebhook = onRequest(
             currency: session.currency,
             item: ITEM_FULL_PDF,
             metadata: session.metadata,
+            billingReason: "one_time",
           });
         }
       }
@@ -115,12 +118,14 @@ async function reportPurchase({
   currency,
   item,
   metadata,
+  billingReason,
 }: {
   transactionId: string | null;
   amountMinorUnits: number | null;
   currency: string | null;
   item: { id: string; name: string };
   metadata?: Stripe.Metadata | null;
+  billingReason: PurchaseEvent["billingReason"];
 }) {
   if (!transactionId) return;
 
@@ -132,6 +137,9 @@ async function reportPurchase({
     clientId: metadata?.ga_client_id,
     sessionId: metadata?.ga_session_id,
     contentGroup: metadata?.ga_content_group,
+    sourcePage: metadata?.source_page,
+    firstLanding: metadata?.first_landing,
+    billingReason,
   });
 }
 
@@ -167,6 +175,7 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
     currency: invoice.currency,
     item: ITEM_PRO_SUBSCRIPTION,
     metadata,
+    billingReason: invoiceBillingReason(invoice.billing_reason),
   });
 }
 

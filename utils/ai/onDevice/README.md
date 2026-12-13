@@ -92,11 +92,21 @@ sentence, never the reading:
 
 | Slot | Checked | Fallback |
 | --- | --- | --- |
-| `topic` | 1-5 words, ≤48 chars, in `lang`, not a person, not an empty topic ("chat", "Alltag") | the slice's most frequent distinctive word |
+| `topic` | 1-5 words, ≤48 chars, in `lang`, not a person, not an empty topic ("chat", "Alltag") | the slice's most frequent distinctive word in `lang`'s script, else no topic |
 | `about` | 4-28 words, in `lang`, no placeholder (who-did-what is where small models go wrong), no first name, number or quote the slice doesn't contain | "{n} messages about it on {date}." |
 | `tone` | one of the six | the tone the markers suggest (hearts → warm, laughs → playful) |
 | `moment` | a message number in the slice, ≥3 words | the longest message carrying the slice's marker (a heart, a laugh, a fight word) |
 | `note` | 6-55 words, ≤2 sentences, in `lang`, no numbers, nothing the facts and slice don't contain | "This comes from counting the whole chat…" |
+
+"In `lang`" means its script first: an English reading of a Japanese, Korean,
+Chinese, Hindi or Hebrew chat (the site's other languages read in English on
+the device, `utils/ai/languages.js`) gets the chat's lines copied into it by
+the 1B model, and those have no word the language check could vote on. Text
+in quotation marks (or 「」) may be in the chat's script; it is checked
+against the chat instead. No slot may say the task's own instructions back
+("Never a person, a subject, plan or event…"): five words in a row from
+them, or a short slot found in them whole, fails. With no topic left, the
+summary opens with the tone alone.
 
 Every number, date, share, reply time and quote in the reading comes from
 code, and every quote is a message quoted verbatim with its author and day.

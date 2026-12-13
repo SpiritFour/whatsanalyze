@@ -1,4 +1,5 @@
 export default {
+  aiTitle: "ניתוח צ׳אט של {messenger} בעזרת AI",
   upload: "גררו לכאן את קובץ הייצוא של הצ'אט מ-{messenger}",
   pdfTitle: "שמרו את הצ'אט שלכם מ-{messenger} כ-PDF",
   faqTitle: "שאלות נפוצות על צ'אטים מ-{messenger}",

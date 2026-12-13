@@ -74,7 +74,12 @@ const firestore = () => getFirestore(getApp());
  */
 const documentIdFor = (id) => bytesToBase64Url(id);
 
-export async function storeSharedAnalysis(snapshot) {
+/**
+ * Encrypted on this device, uploaded later: the link is known before
+ * anything leaves it, so a share sheet can open straight from the tap and
+ * the upload can follow (iOS opens one only from the tap itself).
+ */
+export async function prepareSharedAnalysis(snapshot) {
   const { data, encryptedKey } = await encryptBytes(
     buildSharePayload(snapshot),
   );
@@ -83,9 +88,16 @@ export async function storeSharedAnalysis(snapshot) {
   if (data.length > SHARE_SIZE_LIMIT) throw new ChatTooLargeError(data.length);
 
   const id = crypto.getRandomValues(new Uint8Array(16));
-  await setDoc(doc(firestore(), "data", documentIdFor(id)), { data });
+  return {
+    token: encodeShareToken({ id, ...encryptedKey }),
+    upload: () => setDoc(doc(firestore(), "data", documentIdFor(id)), { data }),
+  };
+}
 
-  return encodeShareToken({ id, ...encryptedKey });
+export async function storeSharedAnalysis(snapshot) {
+  const { token, upload } = await prepareSharedAnalysis(snapshot);
+  await upload();
+  return token;
 }
 
 async function loadSharedBytes(fragment) {

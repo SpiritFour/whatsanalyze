@@ -2,5 +2,13 @@
   "projects": {
     "default": "whatsanalyze-80665",
     "dev": "whatsanalyze-wrapped"
+  },
+  "targets": {
+    "whatsanalyze-80665": {
+      "hosting": { "share": ["whatsanalyze-share"] }
+    },
+    "whatsanalyze-wrapped": {
+      "hosting": { "share": ["whatsanalyze-share-dev"] }
+    }
   }
 }

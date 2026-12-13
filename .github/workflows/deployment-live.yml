@@ -39,8 +39,9 @@ jobs:
           sourcemaps: "./dist"
       # GitHub Pages lets browsers keep a page's HTML for 10 minutes, and open
       # tabs keep it for as long as they are open. That HTML names the scripts
-      # of the build it came from, so those stay on the site for a week after
-      # a deploy replaces them (scripts/keep-previous-assets.js). Read right
+      # and translations of the build it came from, so those stay on the site
+      # for a week after a deploy replaces them
+      # (scripts/keep-previous-assets.js). Read right
       # before the push, so two deploys only lose each other's files if they
       # overlap here; a concurrency group would be worse: GitHub cancels a
       # queued run when a third arrives, and deploy-functions would then skip
@@ -50,7 +51,10 @@ jobs:
           live="$RUNNER_TEMP/live-site"
           mkdir -p "$live"
           git fetch --no-tags --depth=1 origin gh-pages
-          git archive FETCH_HEAD _nuxt | tar -x -C "$live"
+          # Only the folders the live site has: git archive fails on a
+          # missing one.
+          git archive FETCH_HEAD $(git ls-tree --name-only FETCH_HEAD _nuxt _i18n) |
+            tar -x -C "$live"
           node scripts/keep-previous-assets.js "$live" dist
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

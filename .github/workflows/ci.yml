@@ -1,0 +1,176 @@
+# `ci` covers lint, unit tests and the verified build. `e2e` covers every
+# Playwright shard against that build. The native simulator has its own check.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  merge_group:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm test:scripts
+
+  functions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ci-dev-build
+      - run: pnpm test:generated
+      - name: Archive the verified site
+        if: github.event_name != 'push'
+        run: tar -C dist -I 'gzip -1' -cf "$RUNNER_TEMP/e2e-site.tar.gz" .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'push'
+        with:
+          name: e2e-site
+          path: ${{ runner.temp }}/e2e-site.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
+
+  ci:
+    needs: [lint, unit, functions, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lint, unit tests, Functions and build passed
+        run: |
+          echo '${{ toJSON(needs) }}' | jq -e 'all(.[]; .result == "success")'
+
+  shard:
+    name: e2e ${{ matrix.lane }}
+    if: github.event_name != 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    # Playwright's own image already has Chromium, WebKit and their system
+    # libraries. `playwright install --with-deps` fetched ~180 MB of those
+    # from Ubuntu's mirror and took 10 to 80 minutes whenever it was slow.
+    # "resolute" is Ubuntu 26.04, the same release as ubuntu-latest. Keep the
+    # tag equal to @playwright/test in package.json (checked below).
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-resolute
+      # Chromium wants more shared memory than Docker's default 64 MB.
+      options: --ipc=host
+    # A job takes ~7 min. Without a limit a hung step holds it for 6 hours.
+    timeout-minutes: 30
+    # Steps in a container run with sh unless told otherwise; they use bash.
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: chromium-1
+            test-args: --project=desktop --project=mobile --shard=1/3
+          - lane: chromium-2
+            test-args: --project=desktop --project=mobile --shard=2/3
+          - lane: chromium-3
+            test-args: --project=desktop --project=mobile --shard=3/3
+          - lane: iphone-webkit
+            test-args: --project=iphone-webkit
+    env:
+      E2E_PREBUILT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install test dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: The image has this Playwright's browsers
+        run: |
+          used=$(pnpm exec playwright --version | awk '{print $2}')
+          image=$(grep -o 'playwright:v[0-9.]*' .github/workflows/ci.yml | head -1 | cut -dv -f2)
+          if [ "$used" != "$image" ]; then
+            echo "::error::@playwright/test is $used, but the e2e container is Playwright $image. Change the image tag in .github/workflows/ci.yml to v$used-resolute."
+            exit 1
+          fi
+      # Inside a container job runner.temp names the host's path, so the
+      # artifact goes into the workspace instead.
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2e-site
+          path: e2e-site
+      - name: Run Playwright against the verified build
+        env:
+          E2E_TEST_ARGS: ${{ matrix.test-args }}
+        run: |
+          mkdir -p dist
+          tar -xzf e2e-site/e2e-site.tar.gz -C dist
+          read -r -a test_args <<< "$E2E_TEST_ARGS"
+          pnpm test:e2e "${test_args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-${{ matrix.lane }}-attempt-${{ github.run_attempt }}
+          path: test-results/
+          retention-days: 7
+
+  e2e:
+    if: always() && github.event_name != 'push'
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every shard passed
+        run: test "${{ needs.shard.result }}" = success

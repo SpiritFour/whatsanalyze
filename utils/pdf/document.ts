@@ -150,9 +150,19 @@ export class LayoutSurface {
     // and misplace every word in the document.
     await doc.fonts.ready;
     for (const font of this.fonts) {
+      if (font.cssFamily) continue;
       await doc.fonts.load(`400 14px "${font.family}"`);
       await doc.fonts.load(`700 14px "${font.family}"`);
     }
+    // A face with a unicode-range loads only once a character of it is on
+    // the page, after the first measurement: load the script fonts up front.
+    const faces: FontFace[] = [];
+    doc.fonts.forEach((face) => {
+      if (face.unicodeRange && face.unicodeRange !== "U+0-10FFFF") {
+        faces.push(face);
+      }
+    });
+    await Promise.all(faces.map((face) => face.load()));
   }
 
   /**

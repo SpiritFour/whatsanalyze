@@ -103,6 +103,23 @@ describe("saving and opening", () => {
     });
   });
 
+  test("remembers a messenger when an older saved export is opened again", async () => {
+    const input = {
+      messages: syntheticChat(),
+      source: source("signal-export.zip"),
+    };
+    const original = await saveChat(input, { now: NOW });
+    expect(original.chat.messenger).toBeUndefined();
+
+    const saved = await saveChat(
+      { ...input, messenger: "signal" },
+      { now: NOW + 1 },
+    );
+    expect(saved.isNew).toBe(false);
+    expect(saved.chat.id).toBe(original.chat.id);
+    expect((await readChat(saved.chat.id)).chat.messenger).toBe("signal");
+  });
+
   test("describes the chat for the list", async () => {
     const messages = await sampleChat();
     const { chat } = await saveChat(

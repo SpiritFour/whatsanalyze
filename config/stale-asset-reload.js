@@ -16,7 +16,9 @@
  * seconds, so a file that is really missing cannot reload the page in a loop.
  *
  * It also defines window.__waReloadStale(path), which
- * plugins/chunk-error-reload.client.js calls for a script that fails later.
+ * plugins/chunk-error-reload.client.js calls for a script that fails later,
+ * and plugins/i18n-messages-reload.client.js for translations that did not
+ * load. It returns whether it is reloading.
  */
 export const RELOAD_PARAM = "_reload";
 

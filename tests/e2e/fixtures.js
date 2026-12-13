@@ -45,6 +45,15 @@ const preparePage = async (page, { consent = "granted" } = {}) => {
     ({ consent, key }) => {
       // Without this the suite reads whatever language the browser asks for.
       localStorage.setItem("i18n_redirected", "en");
+      // Wrapped's picture test (utils/wrapped/pictureTest.js) draws a group
+      // at random: the suite reads the group that gets the picture, unless a
+      // test puts the device in another one.
+      if (!localStorage.getItem("whatsanalyze_wrapped_test")) {
+        localStorage.setItem(
+          "whatsanalyze_wrapped_test",
+          JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
+        );
+      }
       // Only before the first answer: a test that changes it, then reloads,
       // must find its own.
       if (consent && !localStorage.getItem(key)) {
@@ -58,7 +67,22 @@ const preparePage = async (page, { consent = "granted" } = {}) => {
   );
   // The context too, for the tests that open a second tab in it.
   await blockThirdParty(page.context());
-  await blockThirdParty(page);
+  // "Which one is you?" opens after every upload of a chat with two or more
+  // people. A test that isn't about it has it skipped as soon as it opens,
+  // in every tab; a test about it calls page.keepWhoAreYou() first.
+  if (!page.context().__whoAreYou) {
+    page.context().__whoAreYou = true;
+    await page.context().addInitScript(() => {
+      new MutationObserver(() => {
+        if (window.__keepWhoAreYou) return;
+        document.querySelector("[data-testid=who-are-you-skip]")?.click();
+      }).observe(document, { childList: true, subtree: true });
+    });
+  }
+  page.keepWhoAreYou = async () => {
+    await page.addInitScript(() => (window.__keepWhoAreYou = true));
+    await page.evaluate(() => (window.__keepWhoAreYou = true)).catch(() => {});
+  };
 
   // The pages are prerendered, so their markup is on screen and clickable
   // before Vue hydrates it, and anything a test does in that window reaches
@@ -118,12 +142,41 @@ const CORS_PREFLIGHT = {
   },
 };
 
+/** The checkout function's wake-up call, sent while a price is on screen. */
+const isWarmup = (request) => request.postDataJSON()?.data?.warmup === true;
+
 /**
  * Answer a Firebase callable with a canned payload, preflight included.
  * Returns the calls it received, so a test can assert on what was sent —
- * and on what was never called.
+ * and on what was never called. Calls `ignore` picks out are answered with
+ * an empty result and left out of that list.
  */
-const stubCallable = async (page, name, body) => {
+const stubCallable = async (page, name, body, { ignore } = {}) => {
+  const calls = [];
+  await page.route(`**/${name}`, async (route) => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") {
+      await route.fulfill(CORS_PREFLIGHT);
+      return;
+    }
+
+    const ignored = ignore?.(request);
+    if (!ignored) calls.push(request);
+    await route.fulfill({
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      // Callables wrap their result in `data`, and so do these payloads.
+      body: JSON.stringify({ data: ignored ? {} : body }),
+    });
+  });
+  return calls;
+};
+
+/**
+ * Answer a streaming Firebase callable (`httpsCallable(...).stream()`): each
+ * of `chunks` as a message, then `body` as the result, as server-sent events.
+ */
+const stubStreamingCallable = async (page, name, body, chunks = []) => {
   const calls = [];
   await page.route(`**/${name}`, async (route) => {
     const request = route.request();
@@ -133,11 +186,14 @@ const stubCallable = async (page, name, body) => {
     }
 
     calls.push(request);
+    const events = [
+      ...chunks.map((message) => ({ message })),
+      { result: body },
+    ];
     await route.fulfill({
-      contentType: "application/json",
+      contentType: "text/event-stream",
       headers: { "access-control-allow-origin": "*" },
-      // Callables wrap their result in `data`, and so do these payloads.
-      body: JSON.stringify({ data: body }),
+      body: events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join(""),
     });
   });
   return calls;
@@ -249,7 +305,12 @@ const STRIPE_CHECKOUT = "https://checkout.stripe.test/c/pay/cs_test_session";
  * can check the price and mode the client asked to be charged.
  */
 const stubStripeCheckout = async (page, url = STRIPE_CHECKOUT) => {
-  const calls = await stubCallable(page, "createCheckoutSession", { url });
+  const calls = await stubCallable(
+    page,
+    "createCheckoutSession",
+    { url },
+    { ignore: isWarmup },
+  );
   await page.route("https://checkout.stripe.test/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "Stripe Checkout Mock" }),
   );
@@ -283,8 +344,10 @@ const activeSubscription = (overrides = {}) => ({
  * on screen would still be two headings here.
  */
 const expectAnalysis = async (page) => {
+  const results = page.locator("#results");
+  // The PDF renders another timeline off screen while it warms its charts.
   await expect(
-    page.getByRole("heading", { name: "Chat Timeline", exact: true }),
+    results.getByRole("heading", { name: "Chat Timeline", exact: true }),
   ).toBeVisible();
   // `toBeVisible` passes on a fully transparent element, so it says nothing
   // about whether the analysis was painted. A reveal animation that never
@@ -294,7 +357,7 @@ const expectAnalysis = async (page) => {
   // Matched on the section rather than on `.landing-reveal`: a section that is
   // not waiting to animate carries no reveal class at all, and a selector that
   // only exists while the bug is possible cannot guard against it.
-  await expect(page.locator("#results .landing-section__inner")).toHaveCSS(
+  await expect(results.locator(".landing-section__inner")).toHaveCSS(
     "opacity",
     "1",
   );
@@ -370,9 +433,28 @@ const passCoachGate = async (coach, me = "Jane Doe") => {
   await coach.locator(".coach__gate").waitFor({ state: "detached" });
 };
 
+/** The reader stored with the first saved chat on this device. */
+const savedMe = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const open = indexedDB.open("whatsanalyze_library");
+        open.onerror = () => resolve(null);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("chats")) return resolve(null);
+          const all = db.transaction("chats").objectStore("chats").getAll();
+          all.onsuccess = () => resolve(all.result[0]?.me ?? null);
+          all.onerror = () => resolve(null);
+        };
+      }),
+  );
+
 module.exports = {
   CONSENT_KEY,
+  savedMe,
   EXAMPLE_CHAT,
+  isWarmup,
   passCoachGate,
   expectAnalysis,
   zipExport,
@@ -385,6 +467,7 @@ module.exports = {
   otherChatFile,
   paidSession,
   stubCallable,
+  stubStreamingCallable,
   stubCallableFailure,
   stubShareStore,
   stubStripeCheckout,

@@ -44,6 +44,50 @@ export default {
     ctaNote: "ブラウザで読み込み · .zipまたはmain.jsonl · 無料の統計",
   },
   exportGuidePage: {
+    compareEyebrow: "ほかのツール",
+    compareTitle: "WhatsAnalyzeとほかのツールの比較",
+    compareText:
+      "書き出したあと、これらのツールも検討する人が多くいます。それぞれが何を読み込むか、チャットが端末に残るか、何が得られるか、費用はいくらかをまとめました。",
+    compareBrandonLink: "WhatsAnalyzeとWhat Brandon Thinksの詳しい比較",
+    compareSourceLead: "各ツールの公式ページより（{date}確認）：",
+    compare: {
+      reads: {
+        label: "読み込むもの",
+        us: "WhatsApp本体の書き出しファイル（.zipまたは.txt）",
+        exporter:
+          "主にスマホのWhatsAppデータベース（Androidは鍵も必要）、またはパソコンで作ったiPhoneのバックアップ",
+        chatgpt: "アップロードした書き出しファイル",
+        brandon: "アップロードした書き出しファイルか画面収録",
+        chatstats: "アップロードした書き出しファイル",
+      },
+      local: {
+        label: "チャットが端末に残る",
+        us: "はい。クラウドAIを選んだ場合のみ、匿名化された抜粋が送られ、AnthropicまたはOpenAIが処理します",
+        exporter: "はい：自分のパソコンで実行します",
+        chatgpt:
+          "いいえ：OpenAIにアップロードされます。Free・Plus・Proでは、オフにしない限りモデルの学習に使われることがあります",
+        brandon:
+          "いいえ：同社のサーバーにアップロードされ、最後のレポートから7日以内に削除されます",
+        chatstats:
+          "いいえ：同社のサーバーにアップロードされます。AI要約はClaude、GPT、Grokによるもの",
+      },
+      gets: {
+        label: "得られるもの",
+        us: "統計、チャットについてのAIの回答、チャットのPDF、証拠用PDF",
+        exporter: "チャット履歴（HTML、JSON、テキスト）",
+        chatgpt: "チャットについて質問したことへの回答",
+        brandon: "チャットについてのAIの意見をまとめたレポート",
+        chatstats: "統計、アクティビティのヒートマップ、AI要約",
+      },
+      price: {
+        label: "料金",
+        us: "統計と端末内AIは無料。PDFは{pdfPrice}（買い切り）、Proは月{proPrice}",
+        exporter: "無料のオープンソース（MITライセンス）",
+        chatgpt: "Freeプラン：1日3ファイルまでアップロード可",
+        brandon: "一律の価格なし：国とチャットにより異なり、支払い前に表示",
+        chatstats: "無料：チャット3件までアップロード可。有料プランは月$5から",
+      },
+    },
     heroCta: "すでに書き出し済みですか？ チャットを開く",
     checkedNote: "WhatsAppのヘルプセンターと照合した手順（{date}確認）",
     phoneTitle: "iPhoneとAndroidでの手順",
@@ -173,8 +217,19 @@ export default {
       "プレビュー：{total}件中{shown}件を表示しています。フルPDFにはすべて含まれます。",
     mediaNotLoaded:
       "写真は表示されていません。このチャットはメディアなしで復元されました。写真を含めるには、書き出しファイルをもう一度ドロップしてください。",
+    // An importer's placeholders for media it can't carry (LINE, KakaoTalk).
+    media: {
+      photo: "写真（省略）",
+      video: "動画（省略）",
+      voice: "ボイスメッセージ（省略）",
+      sticker: "スタンプ（省略）",
+      gif: "GIF（省略）",
+      file: "ファイル（省略）",
+      contact: "連絡先（省略）",
+      deleted: "メッセージの送信を取り消しました",
+    },
     cover: {
-      eyebrow: "WhatsAppのチャット",
+      eyebrow: "{app}のチャット",
       messages: "件のメッセージ",
       days: "日間",
       people: "人",
@@ -828,7 +883,6 @@ export default {
   name: "名前は必須です",
   email: "有効なメールアドレスを入力してください",
   rating: "評価は必須です",
-  known: "知ったきっかけ：",
   backupWhatsApp: "WhatsAppのデータをバックアップ",
   exportAsPDF: "チャットをPDFで保存",
   convertToPDF: "エクスポートしたWhatsAppデータをPDFに変換",
@@ -868,6 +922,16 @@ export default {
   pdfMediaIncluded: "{total} 件中 {found} 件のメディアファイルを含みました",
   pdfMediaMissing:
     "エクスポートに含まれていないもの：このチャットが参照している {missing} 件のファイル。PDFには一覧を載せられますが、表示はできません。含めるには、WhatsAppで「メディアを含める」を選んで、チャットをもう一度エクスポートしてください。",
+  // The PDF can't draw this chat's letters yet (utils/pdf/scriptGap.js).
+  pdfScript: {
+    title: "このチャットの言語は、まだPDFで印刷できません",
+    languages: "PDFのフォントにまだない文字：{languages}",
+    body: "プレビューは端末のフォントで表示されるため、正しく見えます。PDFは独自のフォントを使っていて、この言語の文字にまだ対応していないので、メッセージが空白になってしまいます。そのため、このチャットのPDFは現在ご提供していません。",
+    imageHint:
+      "結果を画像として保存する機能は使えます。上の「{button}」からどうぞ。",
+    toolNote:
+      "下のプレビューは正しく表示されますが、PDFではメッセージが空白になってしまうため、このチャットのダウンロードはまだご提供していません。",
+  },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
   pdfStyleCourtFeature1:
@@ -1171,37 +1235,6 @@ export default {
   subscriptionPriceAfter: "月額 {price}",
   chooseSubscription: "今すぐ登録",
   then: "その後",
-  heroTitle: "WhatsApp Wrapped {currentYear}",
-  heroSubtitle:
-    "あなたのWhatsAppの1年を、見どころたっぷりのインサイトでまとめました！よく話す相手、いちばんアクティブな時間帯、会話にまつわる面白い事実を見つけましょう。",
-  analyzeSafely:
-    "チャットは安全に分析されます：すべての処理はブラウザ内でローカルに行われ、データがデバイスの外に出ることはありません。",
-  ctaButton: "はじめる",
-  featuresTitle: "あなたのWhatsApp Wrappedの内容",
-  featuresList: {
-    topChatters:
-      "📊 トップチャッター：今年いちばん多く話した相手がわかります。",
-    peakTimes: "⏰ ピークタイム：いちばんアクティブな時間帯を見つけましょう。",
-    mostUsedEmojis:
-      "😂 よく使う絵文字：つい使いすぎてしまう絵文字がわかります。",
-    messageInsights:
-      "💬 メッセージのインサイト：メッセージ数、単語数、時期ごとの傾向を確認できます。",
-    groupChats:
-      "👥 グループチャット：グループのやり取りを詳しく見て、いちばん発言が多い人を見つけましょう。",
-  },
-  ctaSectionTitle: "あなたのWhatsAppストーリーを見つけよう",
-  ctaSectionText:
-    "今年いちばん多くメッセージを送った相手や、よく使う絵文字が気になりませんか？クリックするだけで、WhatsAppチャットの面白い事実、隠れたパターン、役立つインサイトを見つけられます。",
-  funFactsTitle: "WhatsAppチャットの面白い事実",
-  funFactsIntro:
-    "平均的な人は、WhatsAppで1日に42件以上のメッセージを送っているのをご存じですか？また、すべてのメッセージの20%以上が絵文字だということも。",
-  funFactsList: {
-    longestChat:
-      "🎉 最も長いグループチャットは、36時間以上ぶっ通しで続きました！",
-    topEmoji:
-      "😂 {currentYear}年にいちばん使われた絵文字は？ 嬉し涙の笑い顔です！",
-    busiestDay: "📅 年間でいちばん忙しいWhatsAppの日：大晦日。",
-  },
   toolsHub: {
     supportTitle: "深刻な状況のようです。ひとりで抱え込まなくて大丈夫です。",
     supportText:
@@ -1306,12 +1339,13 @@ export default {
     heroTitle: "{messenger}を数秒で分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
+    moreMessengers: "ほかの{count}個のアプリを表示",
     howToExport: "{messenger} チャットのエクスポート方法",
     wrappedButton: "自分のストーリーを見る",
     wrappedNav: "Wrapped — ストーリーとしてのチャット",
     heroEyebrow: "WhatsAppチャット分析ツール",
     heroSubtitle:
-      "チャットのエクスポートをドロップすると、誰がいちばん話すか、いつ書くか、何について書くかがわかります。すべてブラウザ内で読み取られ、何もアップロードされません。",
+      "誰がいちばん書くか、いつ、何について書くかがわかります。チャットはブラウザ内で読み取られ、アップロードされません。",
     resultsEyebrow: "あなたのチャット",
     resultsTitle: "あなたの分析",
     sampleResultsTitle: "サンプルのチャット分析",
@@ -1353,12 +1387,152 @@ export default {
     messagesAnalyzedIn: "{count} 件のメッセージ • {time} ミリ秒で分析",
     messagesRestored: "{count} 件のメッセージ • 新たなアップロードは不要です",
     dismiss: "閉じる",
+    exportHelp: {
+      open: "チャットのファイルはどうやって用意する？",
+      title: "{messenger}のチャットファイルを用意する",
+      intro:
+        "1分ほどで終わります。スマホで手順どおりに操作して、このページに戻ってきてください。",
+      remember:
+        "ファイルを保存するときは、保存先のフォルダ（「このiPhone内」や「ダウンロード」など）を覚えておいてください。このあとそこから選びます。",
+      cantFind: "ファイルが見つからない？",
+      tipIphone:
+        "iPhone：「チャットファイルを選択」をタップし、「ブラウズ」から保存したフォルダを開きます。iCloud Drive のファイルはタップするとダウンロードされます。",
+      tipUnzipped:
+        "スマホがファイルを展開した場合は、フォルダを開いて中の .txt ファイルを選んでください。",
+      tipAndroid:
+        "Android：「ダウンロード」を確認してください。このサイトをホーム画面に追加すれば、エクスポートを WhatsAnalyze に直接共有することもできます。",
+      tipComputer:
+        "パソコンの場合：スマホでエクスポートし、ファイルを自分宛てに送り（メール、AirDrop、クラウド）、保存してからボックスにドロップします。",
+      afterError:
+        "どのファイルを選べばいいか分からない？エクスポート方法を見る",
+      close: "閉じる",
+      introOther:
+        "アプリで手順どおりに操作して、このページに戻ってきてください。",
+      platforms: {
+        iphone: "iPhone",
+        android: "Android",
+        phone: "スマホの場合",
+        computer: "パソコンの場合",
+      },
+      guides: {
+        signal: {
+          iphone: [
+            "Signal を開き、左上のプロフィール写真をタップして、設定を選びます。",
+            "チャット →「チャットをエクスポート」をタップし、Face ID、Touch ID またはパスコードで確認します。",
+            "「メディアなしでエクスポート」を選びます。写真やボイスメッセージも残すなら「メディアを含めてエクスポート」を選びます。",
+            "「フォルダを選択」をタップし、「ファイル」アプリで「このiPhone内」を選んで確定します。",
+            "エクスポートが完了したらこのページに戻り、「チャットファイルを選択」をタップして signal-export フォルダを開きます。",
+            "main.jsonl を選び、分析したいチャットを選びます。書き出しにはすべてのチャットが入っていますが、分析するのは選んだものだけです。",
+          ],
+          android: [
+            "Signal を開き、プロフィール写真をタップして、設定を選びます。",
+            "チャット →「チャット履歴をエクスポート」をタップし、指紋、顔認証または画面ロックで解除します。",
+            "「メディアなしでエクスポート」を選びます。写真やボイスメッセージも残すなら「メディアを含めてエクスポート」を選びます。",
+            "「フォルダを選択」をタップし、「ダウンロード」を選んで、Signal に使用を許可します。",
+            "エクスポートが完了したらこのページに戻り、「チャットファイルを選択」をタップして「ダウンロード」内の signal-export フォルダを開きます。",
+            "main.jsonl を選び、分析したいチャットを選びます。「チャット履歴をエクスポート」がない場合は、Play ストアで Signal を更新してください。",
+          ],
+        },
+        telegram: {
+          computer: [
+            "Telegram のチャットを書き出せるのは、パソコンの Telegram デスクトップ版 (desktop.telegram.org)だけです。インストールしてログインします。",
+            "チャットを開き、⋮ →「チャット履歴をエクスポート」を選びます。",
+            "形式で「機械で読み取り可能な JSON」を選びます。必要ならメディアでボイスメッセージや写真も選びます。",
+            "「エクスポート」をクリックして、完了するまで待ちます。",
+            "このページに戻り、result.json を選びます。メディアも使うなら、書き出したフォルダ全体を ZIP にして選びます。",
+          ],
+        },
+        facebook: {
+          any: [
+            "Facebook の設定からアカウントセンターを開くか、ブラウザで accountscenter.facebook.com を開きます。",
+            "「お客様の情報と権限」→「情報をエクスポート」を選びます。アカウントによっては「情報をダウンロード」と表示されます。",
+            "Facebook プロフィールを選び、「デバイスにエクスポート」を選びます。",
+            "「メッセージ」を選び、期間を指定して、形式を JSON にします。エクスポートを開始します。",
+            "Facebook がファイルを準備し、完了すると知らせてくれます。時間がかかることがあります。そのあと ZIP をダウンロードします。",
+            "このページに戻り、ZIP を選んでから会話を選びます。",
+          ],
+        },
+        instagram: {
+          any: [
+            "Instagram でプロフィールを開き、☰ をタップしてアカウントセンターを開くか、ブラウザで accountscenter.instagram.com を開きます。",
+            "「お客様の情報と権限」→「情報をエクスポート」を選びます。アカウントによっては「情報をダウンロード」と表示されます。",
+            "Instagram プロフィールを選び、「デバイスにエクスポート」を選びます。",
+            "「メッセージ」を選び、期間を指定して、形式を JSON にします。エクスポートを開始します。",
+            "Instagram がファイルを準備し、完了すると知らせてくれます。時間がかかることがあります。そのあと ZIP をダウンロードします。",
+            "このページに戻り、ZIP を選んでから会話を選びます。",
+          ],
+        },
+        line: {
+          phone: [
+            "LINE で会話を開き、上部の角にある ≡ をタップします。",
+            "設定 →「トーク履歴を送信」をタップします。バージョンによっては「その他の設定」→「トーク履歴を送信」と表示されます。",
+            ".txt ファイルをスマホに保存するか、自分宛てに送ります。",
+            "このページに戻り、「チャットファイルを選択」をタップして .txt ファイルを選びます。",
+          ],
+        },
+        kakaotalk: {
+          phone: [
+            "KakaoTalk でチャットルームを開き、≡ をタップしてから ⚙（設定）アイコンをタップします。",
+            "「メッセージをエクスポート」をタップします。「テキストのみ送信」なら .txt ファイル、すべてのメッセージを保存すると写真と動画を含む ZIP になります。",
+            "ファイルをスマホに保存するか、自分宛てに送ります。",
+            "このページに戻り、「チャットファイルを選択」をタップして .txt ファイルか ZIP を選びます。",
+          ],
+          computer: [
+            "KakaoTalk for Windows はチャットルームを .txt ファイルで、KakaoTalk for Mac は .csv ファイルで書き出します。",
+            "アプリでチャットルームを書き出し、そのファイルをこのページのボックスにドロップします。",
+          ],
+        },
+      },
+    },
   },
   chatChooser: {
     title: "どのチャットですか？",
     intro:
       "このエクスポートには複数のチャットが含まれています。開くものを選んでください。選んだチャットはこのデバイスに残ります。",
     messages: "{count} 件のメッセージ",
+  },
+  uploadFlow: {
+    skip: "アップロードへ進む",
+    reportTitle: "{messenger}の分析レポートを見る",
+    direct: "クリックして直接アップロード",
+    showSample: "先にサンプルを見る",
+    privateLine: "100%プライベート – データはあなたの端末に",
+    tryNow: "今すぐチャットを分析",
+    titles: {
+      ai: "{messenger}チャットのAIレポートを見る",
+      pdf: "{messenger}のチャットをPDFに",
+      court: "{messenger}のチャットを証拠用PDFに",
+      words: "{messenger}の単語レポートを見る",
+      messages: "{messenger}チャットのメッセージを数える",
+      heatmap: "{messenger}のアクティビティヒートマップを見る",
+      inactivity: "{messenger}の無言期間レポートを見る",
+      wrapped: "あなたの{messenger} Wrappedを見る",
+    },
+    ctas: {
+      ai: "AIでチャットを分析",
+      pdf: "PDFを作成",
+      court: "証拠用PDFを作成",
+      wrapped: "Wrappedを作成",
+    },
+    sample: "サンプルを見る",
+    progress: "{step} / {total}",
+    back: "戻る",
+    close: "閉じる",
+    appTitle: "どのアプリのチャットですか？",
+    appText: "ファイルの取り出し方をご案内します。",
+    stepsTitle: "{messenger}のチャットファイルを取り出す",
+    haveFile: "ファイルを用意できた",
+    pickTitle: "チャットファイルを選ぶ",
+    pickText: "いま保存したファイルです。",
+    stepsAgain: "手順をもう一度見る",
+    privacy: "ブラウザ内で読み取ります。何もアップロードされません。",
+    reading: "{count}件のメッセージを読み取り中…",
+    read: "{count}件のメッセージを読み取りました",
+  },
+  whoAreYou: {
+    title: "あなたはどちら？",
+    text: "あなたのメッセージをあなたのものとして表示します：チャット、PDF、AI、Wrappedで。この端末にだけ保存されます。",
+    skip: "スキップ",
   },
   library: {
     saved: "このデバイスに保存済み",
@@ -1372,6 +1546,7 @@ export default {
     panelOpen: "このデバイスに保存されているもの",
     yourChats: "あなたのチャット",
     open: "開く",
+    more: "その他の操作",
     continueIn: "{tool} で続ける",
     forget: "削除",
     forgetConfirm: "このデバイスから「{name}」を削除しますか？",
@@ -1447,6 +1622,31 @@ export default {
     sendBack: "戻る",
     sendDone:
       "WhatsAppが開きます。そこで {name} とのチャットを選んで送信してください。",
+    shareTitle: "この分析をシェア",
+    shareTextCard: "診断結果をカードに。分析全文へのリンク付き。",
+    shareTextPlain: "分析全文を非公開リンクで送れます。",
+    shareButton: "リンクをシェア",
+    shareCopy: "リンクをコピー",
+    shareCopiedCard:
+      "リンクをコピーしました。チャットに貼り付けると、カードがプレビューに表示されます。",
+    shareDrawing: "カードを描いています…",
+    shareTryStyle: "別のスタイルを試す",
+    shareRetry: "もう一度試す",
+    shareLastPicture: "今日最後のカードです",
+    sharePicturesLeft: "今日はあと{left}枚",
+    shareNoMore: "また明日カードを作れます",
+    shareCardFailed:
+      "カードを描けませんでした。リンクはカードなしでも使えます。",
+    shareCardRefused: "このチャットは描けませんが、リンクは使えます。",
+    sharePrivacyCard:
+      "カードはOpenAIが診断結果の役割・雰囲気・話題・ひとつの場面から描き、名前やトークのメッセージは使いません。共有すると、カードと一言がリンクのプレビューになり、リンクを知っている人なら30日間見られます。診断結果そのものはエンドツーエンドで暗号化されたままです。",
+    sharePrivacyPlain:
+      "リンクはエンドツーエンドで暗号化されています。リンク全体を持つ人だけが開けます。",
+    shareMessage: "AIが見た私たちのチャット：",
+    sharePreviewAbout:
+      "AIが私たちのチャットを読みました：誰がどんな役か、どう話しているか、何について話しているか。タップして分析全文を見る。",
+    imageKicker: "AIが見た私たちのチャット",
+    imageAlt: "チャットのイラスト：{vibe}",
     sendFineprint:
       "リンクは暗号化されているので、リンク全体を持っている人だけが開けます。含まれるのはこの分析であり、チャットそのものではありません。",
     sendMessageBetter:
@@ -1540,6 +1740,8 @@ export default {
     privateDownload: "このデバイスで動作、約 {gb} GB のダウンロード",
     privateDownloaded: "このデバイスで動作、ダウンロード済み",
     privateUnavailable: "このデバイスで動作、ここでは利用できません",
+    privateEnglish:
+      "分析は英語で表示されます。端末上の小さなモデルは日本語に対応していません",
     localTitle: "代わりにこのデバイスで実行",
     localTag: "最大のプライバシー · オフラインでも動作",
     localPro1: "何も端末の外に出ません。匿名化されたものでさえも",
@@ -1698,6 +1900,12 @@ export default {
       "WhatsAppから数回タップしてチャットをエクスポートし、ファイルを選んでください。最初の読み取り結果は無料プレビューで、約20秒で準備ができます。AIが見る前に、チャットはあなたのデバイス上で匿名化されます。",
     sampleYoursButton: "自分のチャットファイルを選ぶ",
     sampleYoursGuide: "まだエクスポートしていませんか？方法はこちら",
+    sampleNoteLocal:
+      "サンプルのチャット：プライベートモードの読み取り結果は、そのモデルで事前に作られています。試すのにダウンロードは不要です。",
+    privateSample: "サンプルは準備済み、ダウンロード不要",
+    sampleReportLocal:
+      "これはプライベートモードのモデル（{model}）がサンプルのチャットについて書いたもので、事前に作成し、手を加えていません。あなた自身のチャットでは、モデルを一度ダウンロード（約 {gb} GB）し、お使いのデバイスでチャットを読みます。",
+    compareLocal: "プライベートモードと比べる",
     coachSampleIntro: "どれかを試してください：",
     coachSampleDraft: "{name} からの下書き",
     coachNoteSample:

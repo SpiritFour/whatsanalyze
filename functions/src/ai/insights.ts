@@ -10,6 +10,21 @@ import { z } from "zod";
  * a prompt fix lands in both. Keep it free of Node and browser APIs.
  */
 
+/**
+ * The languages a reading, an answer and the coach are written in: the
+ * site's locales, by code, and how the prompts name each one ("Write in
+ * …"). The page sends its locale if it is here, English otherwise. To add
+ * one: add it here, give it a WHY_LABELS entry, and add its self-harm
+ * phrases to utils/ai/coach.js; the functions need a deploy before the
+ * page may send it.
+ *
+ * The names say which script where a bare name leaves it open: "Chinese"
+ * alone gets Simplified characters, and Hindi is also written in Latin
+ * letters. Hebrew needs nothing about direction: the model writes it in
+ * logical order like any text, and the page sets right to left
+ * (utils/ai/languages.js). Told to "write right to left", a model may
+ * reverse the letters.
+ */
 export const AI_LANGUAGES = {
   en: "English",
   de: "German",
@@ -17,9 +32,33 @@ export const AI_LANGUAGES = {
   fr: "French",
   pt: "Portuguese",
   it: "Italian",
+  ja: "Japanese",
+  ko: "Korean",
+  "zh-hant": "Traditional Chinese (繁體中文)",
+  hi: "Hindi, in Devanagari script",
+  he: "Hebrew",
 } as const;
 
 export type AiLanguage = keyof typeof AI_LANGUAGES;
+
+/**
+ * How reply help's explanation starts in each language: the prompt names
+ * them (KIND_LINES), and the page finds the rewrite's end by them
+ * (utils/ai/coach.js).
+ */
+export const WHY_LABELS: Record<AiLanguage, string> = {
+  en: "Why:",
+  de: "Warum:",
+  es: "Por qué:",
+  fr: "Pourquoi :",
+  pt: "Porquê:",
+  it: "Perché:",
+  ja: "理由：",
+  ko: "이유:",
+  "zh-hant": "原因：",
+  hi: "क्यों:",
+  he: "למה:",
+};
 
 /**
  * The most transcript the cloud accepts: ~130k tokens, roughly 10,000
@@ -414,11 +453,17 @@ const CITE_LINES = [
   "Summarize what the chat shows instead of listing messages: quote at most a few words of any message, and cite at most 3 messages for any one point.",
 ];
 
+/** "Warum:", "Por qué:", …: the label in each language but English. */
+const OTHER_WHY_LABELS = Object.entries(WHY_LABELS)
+  .filter(([language]) => language !== "en")
+  .map(([, label]) => `"${label}"`)
+  .join(", ");
+
 const KIND_LINES: Record<CoachKind, (_cite: boolean) => string> = {
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
   reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. Then, on a new line starting with "Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:"), explain in 1-3 sentences what you changed and why, pointing at the chat's dynamics.${
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""

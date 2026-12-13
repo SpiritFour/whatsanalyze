@@ -35,11 +35,11 @@
       <NuxtLink :to="localePath('/tools/voice-message-transcription')">
         {{ t("voicePage.pdfLink") }} →
       </NuxtLink>
-      <NuxtLink :to="localePath('/facebook-messenger-chat-analyzer')">
+      <NuxtLink :to="localePath('/how-to-export-your-facebook-messenger-chat')">
         {{ t("homeLanding.howToExport", { messenger: "Facebook Messenger" }) }}
         →
       </NuxtLink>
-      <NuxtLink :to="localePath('/instagram-chat-analyzer')">
+      <NuxtLink :to="localePath('/how-to-export-your-instagram-chat')">
         {{ t("homeLanding.howToExport", { messenger: "Instagram" }) }} →
       </NuxtLink>
       <NuxtLink :to="localePath('/line-chat-analyzer')">
