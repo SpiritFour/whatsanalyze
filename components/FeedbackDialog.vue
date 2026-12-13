@@ -45,7 +45,7 @@
             </p>
           </div>
 
-          <div class="mt-5 flex items-center justify-between gap-3">
+          <div class="mt-5 flex flex-wrap items-center gap-3">
             <div>
               <div class="flex" role="group" aria-label="Rating">
                 <button
@@ -78,7 +78,9 @@
               </p>
             </div>
 
-            <UiButton :disabled="sending" @click="validate"> Send </UiButton>
+            <UiButton type="submit" class="ms-auto" :disabled="sending">
+              Send
+            </UiButton>
           </div>
         </form>
         <p v-else class="m-0 text-sm text-wa-ink">{{ message }}</p>
