@@ -27,7 +27,7 @@
   "nav": {
     "mainApp": "דף הבית של WhatsAnalyze",
     "subscription": "מנוי Pro",
-    "subscriptionActive": "Pro פעיל",
+    "subscriptionActive": "{plan} פעיל",
     "privacy": "פרטיות",
     "exportGuide": "איך מייצאים",
     "appTitle": "WhatsApp Wrapped",

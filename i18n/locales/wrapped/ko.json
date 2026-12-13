@@ -27,7 +27,7 @@
   "nav": {
     "mainApp": "WhatsAnalyze 홈",
     "subscription": "Pro 구독",
-    "subscriptionActive": "Pro 사용 중",
+    "subscriptionActive": "{plan} 사용 중",
     "privacy": "개인정보",
     "exportGuide": "내보내는 방법",
     "appTitle": "WhatsApp Wrapped",
