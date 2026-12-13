@@ -28,6 +28,15 @@ export const INTRO_PRICE = 4.99;
 /** Pro, per month after the first one. */
 export const SUBSCRIPTION_PRICE = 9.99;
 
+/**
+ * Ultra, the plan above Pro, per month: ULTRA_PRICE_ID. Its first month is
+ * ULTRA_INTRO_COUPON_ID off it; for a Pro subscriber moving up,
+ * ULTRA_UPGRADE_COUPON_ID off it.
+ */
+export const ULTRA_PRICE = 29.99;
+export const ULTRA_INTRO_PRICE = 9.99;
+export const ULTRA_UPGRADE_PRICE = 4.99;
+
 /** Rounded from the real prices, so the badge cannot drift from them. */
 export const ONE_TIME_DISCOUNT_PERCENT = Math.round(
   (1 - ONE_TIME_PRICE / ONE_TIME_LIST_PRICE) * 100,

@@ -373,6 +373,14 @@ export default {
     planTier: "גישת Pro",
     firstMonth: "החודש הראשון",
     followOn: "ואז {price} לחודש",
+    planLabel: "תוכנית",
+    ultraTitle: "ה-AI החזק ביותר שלנו",
+    ultraText:
+      "כל מה שיש ב-Pro, עם {n} ניתוחי AI ותשובות מאמן ביום. {strong} הניתוחים הראשונים שלך בכל יום נכתבים על ידי מודל ה-AI החזק ביותר שלנו.",
+    ultraCta: "קבלו Ultra",
+    upgradeTitle: "נסו את Ultra ב-{price} בחודש הראשון",
+    upgradeText:
+      "זו הנחה של {off} למנויי Pro, ואז {price} לחודש. ה-Pro שלך מסתיים בסוף החודש שכבר שולם ולא מתחדש.",
     fromAiTitle: "הקריאה שלכם מחכה לכם",
     fromAiText: "הירשמו וחזרו ישר אליה, והדוח המלא ייכתב מיד.",
     fromPdfTitle: "ה-PDF שלכם מחכה לכם",

@@ -362,6 +362,14 @@ export default {
     planTier: "Pro 權限",
     firstMonth: "第一個月",
     followOn: "之後每月 {price}",
+    planLabel: "方案",
+    ultraTitle: "我們最強大的 AI",
+    ultraText:
+      "包含 Pro 的所有功能，每天 {n} 次 AI 分析和教練回覆。每天前 {strong} 次分析由我們最強大的 AI 模型撰寫。",
+    ultraCta: "取得 Ultra",
+    upgradeTitle: "第一個月只要 {price} 試用 Ultra",
+    upgradeText:
+      "Pro 訂閱者可享 {off} 折扣，之後每月 {price}。你的 Pro 會在已付費的月份結束後終止，不會續訂。",
     fromAiTitle: "你的解讀正在等你",
     fromAiText: "訂閱後就能直接回到解讀，完整報告會立即製作。",
     fromPdfTitle: "你的 PDF 正在等你",

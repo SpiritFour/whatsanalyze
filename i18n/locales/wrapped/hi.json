@@ -27,7 +27,7 @@
   "nav": {
     "mainApp": "WhatsAnalyze होम",
     "subscription": "Pro सब्सक्रिप्शन",
-    "subscriptionActive": "Pro सक्रिय है",
+    "subscriptionActive": "{plan} सक्रिय है",
     "privacy": "प्राइवेसी",
     "exportGuide": "एक्सपोर्ट करने का तरीका",
     "appTitle": "WhatsApp Wrapped",

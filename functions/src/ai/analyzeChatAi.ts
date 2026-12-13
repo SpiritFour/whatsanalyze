@@ -14,6 +14,7 @@ import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import { appCredentialSecrets, resolveCaller } from "./credentials";
+import type { Plan } from "../stripe/common";
 import {
   AI_LANGUAGES,
   CLOUD_TRANSCRIPT_CHARS,
@@ -66,6 +67,22 @@ const aiReasoningEffort = defineString("AI_REASONING_EFFORT", {
 export const aiApiKey = defineSecret("AI_API_KEY");
 /** Analyses per subscriber per UTC day. The cost ceiling, not a feature. */
 const aiDailyLimit = defineInt("AI_DAILY_LIMIT", { default: 10 });
+/** The same for Ultra subscribers. */
+const aiUltraDailyLimit = defineInt("AI_ULTRA_DAILY_LIMIT", { default: 100 });
+/**
+ * Ultra's reports run on this stronger model for the first
+ * AI_ULTRA_MODEL_PER_DAY of a subscriber's day, then on AI_MODEL. It costs
+ * about a dollar a report, so it has its own cap across everyone too.
+ */
+const aiUltraModel = defineString("AI_ULTRA_MODEL", {
+  default: "openai:gpt-6.3-astra",
+});
+const aiUltraModelPerDay = defineInt("AI_ULTRA_MODEL_PER_DAY", { default: 3 });
+const aiUltraModelDailyLimit = defineInt("AI_ULTRA_MODEL_DAILY_LIMIT", {
+  default: 100,
+});
+const dailyLimit = (plan: Plan) =>
+  (plan === "ultra" ? aiUltraDailyLimit : aiDailyLimit).value();
 /**
  * Analyses per UTC day across everyone: the circuit breaker if subscriptions
  * themselves are abused (free test-mode ones on dev, or a leaked login
@@ -213,14 +230,16 @@ function warnNearCap(cap: string, count: number, limit: number) {
 
 async function takeFromAllowance(
   subscriptionId: string,
+  plan: Plan,
 ): Promise<number | null | "global"> {
+  const limit = dailyLimit(plan);
   const ref = usageRef(subscriptionId);
   const globalRef = db.collection("aiUsageGlobal").doc("total");
   return db.runTransaction(async (tx) => {
     const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
     const used = usedToday(mine.data());
     const usedByAll = usedToday(all.data());
-    if (used >= aiDailyLimit.value()) return null;
+    if (used >= limit) return null;
     if (usedByAll >= aiGlobalDailyLimit.value()) return "global";
     tx.set(ref, { day: today(), count: used + 1 });
     tx.set(globalRef, { day: today(), count: usedByAll + 1 });
@@ -229,7 +248,31 @@ async function takeFromAllowance(
       usedByAll + 1,
       aiGlobalDailyLimit.value(),
     );
-    return aiDailyLimit.value() - used - 1;
+    return limit - used - 1;
+  });
+}
+
+/**
+ * Whether this Ultra report may use AI_ULTRA_MODEL: counted per subscriber
+ * and across everyone per UTC day. False once either is used up.
+ */
+async function takeUltraModel(allowanceId: string): Promise<boolean> {
+  const ref = db.collection("aiUltraModelUsage").doc(allowanceId);
+  const globalRef = db.collection("aiUsageGlobal").doc("ultraModel");
+  return db.runTransaction(async (tx) => {
+    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
+    const used = usedToday(mine.data());
+    const usedByAll = usedToday(all.data());
+    if (used >= aiUltraModelPerDay.value()) return false;
+    if (usedByAll >= aiUltraModelDailyLimit.value()) return false;
+    tx.set(ref, { day: today(), count: used + 1 });
+    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
+    warnNearCap(
+      "AI_ULTRA_MODEL_DAILY_LIMIT",
+      usedByAll + 1,
+      aiUltraModelDailyLimit.value(),
+    );
+    return true;
   });
 }
 
@@ -353,7 +396,7 @@ export const getAiAllowance = onCall(
       throw new HttpsError("permission-denied", "not_subscribed");
     }
     const used = usedToday((await usageRef(caller.allowanceId).get()).data());
-    const limit = aiDailyLimit.value();
+    const limit = dailyLimit(caller.plan);
     return { remaining: Math.max(0, limit - used), limit };
   },
 );
@@ -362,8 +405,11 @@ export const getAiAllowance = onCall(
  * Take one from today's allowance or throw what the page shows for it.
  * Shared by the report and every coach turn: both cost a model call.
  */
-async function spendAllowance(allowanceId: string): Promise<number> {
-  const remaining = await takeFromAllowance(allowanceId);
+async function spendAllowance(
+  allowanceId: string,
+  plan: Plan,
+): Promise<number> {
+  const remaining = await takeFromAllowance(allowanceId, plan);
   if (remaining === null) {
     throw new HttpsError("resource-exhausted", "daily_limit");
   }
@@ -422,14 +468,20 @@ export const analyzeChatAi = onCall(
         throw new HttpsError("resource-exhausted", "preview_used");
       }
     } else {
-      remaining = await spendAllowance(caller.allowanceId);
+      remaining = await spendAllowance(caller.allowanceId, caller.plan);
     }
+    const model =
+      caller.kind !== "preview" &&
+      caller.plan === "ultra" &&
+      (await takeUltraModel(caller.allowanceId))
+        ? aiUltraModel.value()
+        : aiModel.value();
 
     const startedAt = Date.now();
     try {
       const { system, prompt } = buildPrompt(digest, language, undefined, ask);
       const { output, usage } = await generateText({
-        model: languageModel(aiModel.value(), aiApiKey.value()),
+        model: languageModel(model, aiApiKey.value()),
         system,
         prompt,
         output: Output.object({ schema: insightsSchema }),
@@ -446,7 +498,7 @@ export const analyzeChatAi = onCall(
         },
       });
       logger.info("AI analysis done", {
-        model: aiModel.value(),
+        model,
         preview,
         caller: caller.kind,
         durationMs: Date.now() - startedAt,
@@ -454,16 +506,16 @@ export const analyzeChatAi = onCall(
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
       });
-      if (preview) return { model: aiModel.value(), ...toPreview(output) };
+      if (preview) return { model, ...toPreview(output) };
       return {
         insights: output,
-        model: aiModel.value(),
+        model,
         remaining,
-        limit: aiDailyLimit.value(),
+        limit: dailyLimit(caller.plan),
       };
     } catch (error: any) {
       logger.error("AI analysis failed", {
-        model: aiModel.value(),
+        model,
         error: error.message,
       });
       throw new HttpsError("internal", "analysis_failed");
@@ -560,8 +612,8 @@ export const coachChatAi = onCall(
       remaining = left;
       limit = FREE_USES[kindOfUse].perIp.value();
     } else {
-      remaining = await spendAllowance(caller.allowanceId);
-      limit = aiDailyLimit.value();
+      remaining = await spendAllowance(caller.allowanceId, caller.plan);
+      limit = dailyLimit(caller.plan);
     }
 
     const startedAt = Date.now();

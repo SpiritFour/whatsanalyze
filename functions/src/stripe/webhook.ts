@@ -2,7 +2,13 @@ import { onRequest } from "firebase-functions/https";
 import { defineBoolean } from "firebase-functions/params";
 import Stripe from "stripe";
 import * as logger from "firebase-functions/logger";
-import { getStripe, stripeSecretKey, stripeWebhookSecret } from "./common";
+import {
+  getStripe,
+  planOfPrice,
+  stripeSecretKey,
+  stripeWebhookSecret,
+  type Plan,
+} from "./common";
 import {
   Customer,
   SubscriptionBilling,
@@ -12,6 +18,7 @@ import { db } from "../firebase";
 import {
   ITEM_FULL_PDF,
   ITEM_PRO_SUBSCRIPTION,
+  ITEM_ULTRA_SUBSCRIPTION,
   gaApiSecret,
   invoiceBillingReason,
   sendPurchaseEvent,
@@ -173,7 +180,10 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
     // reduced price and the renewals as the full one.
     amountMinorUnits: invoice.amount_paid,
     currency: invoice.currency,
-    item: ITEM_PRO_SUBSCRIPTION,
+    item:
+      invoicePlan(invoice) === "ultra"
+        ? ITEM_ULTRA_SUBSCRIPTION
+        : ITEM_PRO_SUBSCRIPTION,
     metadata,
     billingReason: invoiceBillingReason(invoice.billing_reason),
   });
@@ -246,7 +256,36 @@ function summarizeBilling(invoice: Stripe.Invoice): SubscriptionBilling {
   };
 }
 
-async function persistCustomer(customer: Customer) {
+/** The plan an invoice bills, by the price on its subscription line. */
+function invoicePlan(invoice: Stripe.Invoice): Plan {
+  const price = invoice.lines?.data?.[0]?.pricing?.price_details?.price;
+  return planOfPrice(typeof price === "string" ? price : price?.id);
+}
+
+/**
+ * A Pro subscriber who bought Ultra keeps Pro to the end of the month they
+ * paid for, but it doesn't renew: they'd be paying for both.
+ */
+async function endOtherSubscriptions(customer: Customer) {
+  const stripe = getStripe();
+  const { data } = await stripe.subscriptions.list({
+    customer: customer.id,
+    status: "active",
+  });
+  for (const subscription of data) {
+    if (subscription.id === customer.subscriptionId) continue;
+    if (subscription.cancel_at_period_end) continue;
+    await stripe.subscriptions.update(subscription.id, {
+      cancel_at_period_end: true,
+    });
+    logger.info("Ended the subscription Ultra replaces", {
+      customerId: customer.id,
+      subscriptionId: subscription.id,
+    });
+  }
+}
+
+async function persistCustomer(customer: Customer, plan: Plan) {
   // can we do also just an update of fields? so existing fields are not overwritten?
   await db.collection("subscriptions").doc(customer.id).set({
     email: customer.email,
@@ -257,6 +296,7 @@ async function persistCustomer(customer: Customer) {
     subscriptionId: customer.subscriptionId,
     customerId: customer.id,
     customerName: customer.name,
+    plan,
     expiresAt: calculateExpirationDate(),
     createdAt: new Date(),
   });
@@ -276,7 +316,11 @@ export async function handleInvoiceForSubscription(
   if (customer) {
     // Persist subscription to Firestore
     // if the customer was already there, we just overwrite it with a new expriation date
-    await persistCustomer(customer);
+    const plan = invoicePlan(invoice);
+    await persistCustomer(customer, plan);
+    if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
+      await endOtherSubscriptions(customer);
+    }
 
     logger.info("✅ Customer persisted to Firestore", {
       id: customer.id,

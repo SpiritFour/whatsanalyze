@@ -60,16 +60,25 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   cancelUrl?: string;
   /** The page the checkout started from, as begin_checkout's source_page. */
   sourcePage?: string;
+  /** Ultra instead of Pro; with a Pro login, at the upgrade price. */
+  plan?: "pro" | "ultra";
+  email?: string;
+  subscriptionId?: string;
 }): Promise<string | undefined> => {
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
   const defaultPriceId = isOneTime
     ? config.public.stripeOneTimePriceId
-    : config.public.stripePriceId;
+    : options?.plan === "ultra"
+      ? config.public.stripeUltraPriceId
+      : config.public.stripePriceId;
 
   const response = await createCheckoutSession({
     priceId: options?.priceId || defaultPriceId,
     mode: options?.mode || "subscription",
+    plan: options?.plan,
+    email: options?.email,
+    subscriptionId: options?.subscriptionId,
     successUrl: options?.successUrl,
     cancelUrl: options?.cancelUrl,
     // Sent along so the webhook can attribute the sale it reports. This is the

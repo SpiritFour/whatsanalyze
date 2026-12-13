@@ -390,6 +390,14 @@ export default {
     planTier: "Accès Pro",
     firstMonth: "premier mois",
     followOn: "puis {price} / mois",
+    planLabel: "Formule",
+    ultraTitle: "Notre IA la plus puissante",
+    ultraText:
+      "Tout ce que contient Pro, avec {n} analyses IA et réponses du coach par jour. Vos {strong} premières analyses de chaque jour sont rédigées par notre modèle d'IA le plus puissant.",
+    ultraCta: "Passer à Ultra",
+    upgradeTitle: "Essayez Ultra pour {price} le premier mois",
+    upgradeText:
+      "Soit {off} de réduction pour les abonnés Pro, puis {price} / mois. Votre Pro se termine à la fin du mois déjà payé et n'est pas renouvelé.",
     fromAiTitle: "Votre lecture vous attend",
     fromAiText:
       "Abonnez-vous et vous y revenez directement : le rapport complet est créé aussitôt.",

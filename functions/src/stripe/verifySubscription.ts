@@ -1,6 +1,7 @@
 import { HttpsError, onCall } from "firebase-functions/https";
 import { db } from "../firebase";
 import * as logger from "firebase-functions/logger";
+import type { Plan } from "./common";
 
 export interface SubscriptionLookup {
   isValid: boolean;
@@ -8,6 +9,7 @@ export interface SubscriptionLookup {
   expiresAt?: string;
   customerName?: string;
   customerId?: string;
+  plan?: Plan;
 }
 
 /**
@@ -52,6 +54,8 @@ export async function lookupSubscription(
     expiresAt: expiresAt.toISOString(),
     customerName: data.customerName,
     customerId: data.customerId,
+    // Written by the webhook since Ultra; older documents are all Pro.
+    plan: data.plan === "ultra" ? "ultra" : "pro",
   };
 }
 
@@ -65,7 +69,7 @@ export async function lookupSubscription(
  */
 export async function lookupActiveSubscriptionByEmail(
   email: string,
-): Promise<{ subscriptionId: string; expiresAt: Date } | null> {
+): Promise<{ subscriptionId: string; expiresAt: Date; plan: Plan } | null> {
   const trimmed = email.trim();
   const forms = [...new Set([trimmed, trimmed.toLowerCase()])];
   const subscriptions = db.collection("subscriptions");
@@ -77,13 +81,18 @@ export async function lookupActiveSubscriptionByEmail(
     subscriptions.where("email", "in", forms).limit(20).get(),
   ]);
   const now = new Date();
-  let best: { subscriptionId: string; expiresAt: Date } | null = null;
+  let best: { subscriptionId: string; expiresAt: Date; plan: Plan } | null =
+    null;
   for (const doc of [...byLower.docs, ...byTyped.docs]) {
     const data = doc.data();
     const expiresAt: Date | undefined = data.expiresAt?.toDate?.();
     if (!expiresAt || expiresAt <= now || !data.subscriptionId) continue;
     if (!best || expiresAt > best.expiresAt) {
-      best = { subscriptionId: data.subscriptionId, expiresAt };
+      best = {
+        subscriptionId: data.subscriptionId,
+        expiresAt,
+        plan: data.plan === "ultra" ? "ultra" : "pro",
+      };
     }
   }
   return best;

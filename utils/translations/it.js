@@ -389,6 +389,14 @@ export default {
     planTier: "Accesso Pro",
     firstMonth: "primo mese",
     followOn: "poi {price} / mese",
+    planLabel: "Piano",
+    ultraTitle: "La nostra IA più potente",
+    ultraText:
+      "Tutto ciò che offre Pro, con {n} analisi IA e risposte del coach al giorno. Le tue prime {strong} analisi di ogni giorno le scrive il nostro modello di IA più potente.",
+    ultraCta: "Passa a Ultra",
+    upgradeTitle: "Prova Ultra a {price} il primo mese",
+    upgradeText:
+      "Sono {off} di sconto per gli abbonati Pro, poi {price} / mese. Il tuo Pro termina con il mese già pagato e non si rinnova.",
     fromAiTitle: "La tua lettura ti aspetta",
     fromAiText:
       "Abbonati e torni subito lì: il report completo viene creato all'istante.",
