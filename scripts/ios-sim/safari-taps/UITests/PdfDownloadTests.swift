@@ -20,8 +20,18 @@ final class PdfDownloadTests: XCTestCase {
 
     // The native picker: Create my PDF > Skip to upload > Select Chat File >
     // Browse > the file.
-    tap(find("Create my PDF", exactly: true, scroll: true, timeout: 60))
-    tapIfPresent("Skip to upload", timeout: 10)
+    // On a slow runner a tap before the page has hydrated does nothing, and
+    // Safari's tip can show up late: tap until the wizard opens.
+    var opened = false
+    for _ in 0..<4 where !opened {
+      closeSafariTip()
+      tap(find("Create my PDF", exactly: true, scroll: true, timeout: 60))
+      opened =
+        query("Skip to upload", exactly: false).waitForExistence(timeout: 10)
+        || query("Select Chat File", exactly: false).exists
+    }
+    shot("wizard")
+    tapIfPresent("Skip to upload", timeout: 5)
     shot("upload-step")
     tap(find("Select Chat File", timeout: 20))
     shot("picker")
@@ -95,9 +105,13 @@ final class PdfDownloadTests: XCTestCase {
     for label in ["Continue", "Not Now", "OK"] {
       tapIfPresent(label, exactly: true, timeout: 2)
     }
-    // The tip that points at the "…" menu.
+    closeSafariTip(timeout: 3)
+  }
+
+  /// The tip that points at the "…" menu. It can come up any time early on.
+  private func closeSafariTip(timeout: TimeInterval = 1) {
     let tip = safari.buttons["xmark.circle.fill"]
-    if tip.waitForExistence(timeout: 3) { tip.tap() }
+    if tip.waitForExistence(timeout: timeout) && tip.isHittable { tip.tap() }
   }
 
   /// Any element in Safari, or in a sheet it presents, whose label holds
