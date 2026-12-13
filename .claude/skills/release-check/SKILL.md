@@ -158,7 +158,7 @@ Step back from the diff. For each PR, then for the release as a whole:
 3. **Removals:** what did it remove or push down, on purpose or not?
    Compare what a visitor sees and can do before and after.
 4. **Decisions:** does it contradict anything in `decisions.md`? Then it's
-   a conversation among the four of you, not a release.
+   a conversation among the loot goblins, not a release.
 5. **Fit:** do the changes work together?
    - A new audience invited before the paid outputs work for them.
    - Two PRs reshaping the same page differently.
