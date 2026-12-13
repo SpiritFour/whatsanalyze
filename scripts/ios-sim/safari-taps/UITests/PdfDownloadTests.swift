@@ -59,11 +59,20 @@ final class PdfDownloadTests: XCTestCase {
     shot("save-ready")
 
     // Second tap: the share sheet, with the PDF.
-    tap(save)
-    let toFiles = safari.cells.matching(
-      NSPredicate(format: "identifier == 'actionGroupCell' AND label == 'Save to Files'")
+    // Its action is a cell on iOS 27, so match any element, and tap again if
+    // the sheet doesn't come.
+    let toFiles = safari.descendants(matching: .any).matching(
+      NSPredicate(format: "label == 'Save to Files'")
     ).firstMatch
-    XCTAssertTrue(toFiles.waitForExistence(timeout: 20), "no share sheet with Save to Files")
+    for _ in 0..<3 where !toFiles.exists {
+      bringIntoView(save)
+      if save.exists && save.isHittable { tap(save) }
+      _ = toFiles.waitForExistence(timeout: 20)
+    }
+    guard toFiles.exists else {
+      shot("missing-share-sheet")
+      return XCTFail("no share sheet with Save to Files:\n\(safari.debugDescription)")
+    }
     shot("share-sheet")
 
     // The Files sheet. A tap while the share sheet still slides in is lost,
