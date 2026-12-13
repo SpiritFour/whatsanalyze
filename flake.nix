@@ -31,6 +31,8 @@
             pkgs.git
             # Shared secrets in secrets.*.env (.sops.yaml).
             pkgs.sops
+            # `make secrets` and friends; macOS has make, Linux hosts often not.
+            pkgs.gnumake
           ];
         };
 
