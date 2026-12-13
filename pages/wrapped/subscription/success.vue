@@ -96,7 +96,6 @@
 
 <script lang="ts" setup>
 import { computed, onMounted, ref } from "vue";
-import { httpsCallable } from "firebase/functions";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/vue/24/solid";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
@@ -176,9 +175,9 @@ const getCheckoutSessionData = async (id: string) => {
   result.value = null;
   try {
     const nuxtApp = useNuxtApp();
-    const functions = nuxtApp.$functions as any;
-    const getCheckoutSession = httpsCallable(functions, "getCheckoutSession");
-    const res = await getCheckoutSession({ sessionId: id });
+    const res = await nuxtApp.$firebase.callFunction("getCheckoutSession", {
+      sessionId: id,
+    });
     const session = res.data as CheckoutSessionResult;
 
     // An unpaid session is not a successful payment, however far through

@@ -82,7 +82,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
-import * as Sentry from "@sentry/nuxt";
+import * as Sentry from "~/utils/sentry";
 import type { AiLanguage } from "~/functions/src/ai/insights";
 import {
   IMAGE_STYLES,

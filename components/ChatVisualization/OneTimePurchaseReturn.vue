@@ -82,7 +82,6 @@
 
 <script>
 import { toRaw } from "vue";
-import { httpsCallable } from "firebase/functions";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { scrollToSettled } from "~/utils/scroll";
@@ -207,11 +206,9 @@ export default {
       }
 
       try {
-        const getCheckoutSession = httpsCallable(
-          this.$functions,
-          "getCheckoutSession",
-        );
-        const res = await getCheckoutSession({ sessionId });
+        const res = await this.$firebase.callFunction("getCheckoutSession", {
+          sessionId,
+        });
         const session = res.data;
 
         if (session?.payment_status !== "paid") {
