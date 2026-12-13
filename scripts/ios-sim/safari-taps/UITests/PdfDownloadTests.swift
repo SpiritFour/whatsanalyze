@@ -108,7 +108,8 @@ final class PdfDownloadTests: XCTestCase {
     ].map { XCUIApplication(bundleIdentifier: $0) }
     let deadline = Date().addingTimeInterval(timeout)
     repeat {
-      for app in apps {
+      // Asking an app that isn't running fails the test, so skip those.
+      for app in apps where app == safari || app.state == .runningForeground {
         let button = app.navigationBars.buttons["Save"]
         if button.exists && button.isHittable { return button }
         let any = app.buttons.matching(NSPredicate(format: "label == 'Save'")).firstMatch
