@@ -1,3 +1,10 @@
+// Vite reports a failed import to Nuxt before its caller can catch it.
+// An optional import can claim its own error without masking a route failure.
+const handled = new WeakSet();
+export function ignoreChunkError(error) {
+  if (error instanceof Error) handled.add(error);
+}
+
 // A script the app loads later (a page, a lazy component) that fails to
 // download: a deploy took it away, or a mobile connection dropped it. Reload
 // the page, at the route it was heading to, from a URL no cache has seen, so
@@ -22,7 +29,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     // Nuxt carries on without a stylesheet that failed; so do we, rather than
     // reload a page someone may be in the middle of using.
     if (String(error?.message).includes("Unable to preload CSS")) return;
-    const to = heading ?? router.currentRoute.value;
-    window.__waReloadStale?.(to.fullPath);
+    const { fullPath } = heading ?? router.currentRoute.value;
+    // Keep the destination even if the router finishes before the catch runs.
+    setTimeout(() => {
+      if (!handled.delete(error)) window.__waReloadStale?.(fullPath);
+    }, 0);
   });
 });

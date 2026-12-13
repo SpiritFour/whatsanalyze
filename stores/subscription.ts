@@ -1,5 +1,4 @@
 import { defineStore } from "pinia";
-import { httpsCallable } from "firebase/functions";
 
 export interface SubscriptionData {
   email: string;
@@ -96,9 +95,10 @@ export const useSubscriptionStore = defineStore("subscription", {
       this.setLoading(true);
       try {
         const nuxtApp = useNuxtApp();
-        const functions = nuxtApp.$functions as any;
-        const verifyCallable = httpsCallable(functions, "verifySubscription");
-        const res = await verifyCallable({ email, subscriptionId });
+        const res = await nuxtApp.$firebase.callFunction("verifySubscription", {
+          email,
+          subscriptionId,
+        });
         const data = res.data as {
           isValid: boolean;
           message?: string;
@@ -138,13 +138,12 @@ export const useSubscriptionStore = defineStore("subscription", {
       this.setLoading(true);
       try {
         const nuxtApp = useNuxtApp();
-        const callable = httpsCallable(
-          nuxtApp.$functions as any,
-          "verifyPaypalSubscription",
-        );
         // By id only. The email is what the visitor typed; the authoritative
         // one comes back from PayPal.
-        const res = await callable({ subscriptionId });
+        const res = await nuxtApp.$firebase.callFunction(
+          "verifyPaypalSubscription",
+          { subscriptionId },
+        );
         const data = res.data as {
           isValid: boolean;
           message?: string;

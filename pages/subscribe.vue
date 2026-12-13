@@ -270,7 +270,6 @@
 </template>
 
 <script>
-import { httpsCallable } from "firebase/functions";
 import { useSubscriptionStore } from "~/stores/subscription";
 import {
   getSubscriptionParams,
@@ -554,12 +553,9 @@ export default {
       if (sessionId && !this.email) {
         try {
           this.loading = true;
-          const functions = this.$functions;
-          const getCheckoutSession = httpsCallable(
-            functions,
-            "getCheckoutSession",
-          );
-          const res = await getCheckoutSession({ sessionId });
+          const res = await this.$firebase.callFunction("getCheckoutSession", {
+            sessionId,
+          });
           const session = res.data;
           if (session?.subscription) {
             this.subscriptionId = session.subscription;
@@ -672,13 +668,7 @@ export default {
       this.isPortalLoading = true;
 
       try {
-        const functions = this.$functions;
-        const createCustomerPortal = httpsCallable(
-          functions,
-          "createCustomerPortal",
-        );
-
-        const res = await createCustomerPortal({
+        const res = await this.$firebase.callFunction("createCustomerPortal", {
           email: activeEmail,
           subscriptionId: activeSubscriptionId,
         });
