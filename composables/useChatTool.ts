@@ -1,11 +1,5 @@
-import JSZip from "jszip";
-import { sha256Hex } from "~/utils/courtEvidence";
+import type JSZip from "jszip";
 import {
-  importChatText,
-  importFiles,
-  importZip,
-  importMetaArchive,
-  mightBeMetaArchive,
   META_HTML,
   META_JSON_REQUIRED,
   NO_CHAT_CHOSEN,
@@ -13,9 +7,14 @@ import {
   TELEGRAM_FILE,
   TELEGRAM_HTML,
   TELEGRAM_JSON_REQUIRED,
-} from "~/utils/messengers";
-import { listZipEntryNames, openZipEntries } from "~/utils/zipChatText";
+} from "~/utils/messengers/names";
 import { chooseChat } from "~/composables/useChatChooser";
+
+// The importers, JSZip and moment load once a chat is dropped, not with the
+// page. A failed download rejects the parse, which the caller reports.
+const importer = () => import("~/utils/messengers");
+const zipReader = () => import("~/utils/zipChatText");
+
 export interface ChatMessage {
   date: Date;
   author: string;
@@ -156,9 +155,9 @@ async function fingerprint(
     return {
       name: file.name,
       size: file.size,
-      sha256: await sha256Hex(
-        new Uint8Array(bytes || (await file.arrayBuffer())),
-      ),
+      sha256: await (
+        await import("~/utils/courtEvidence")
+      ).sha256Hex(new Uint8Array(bytes || (await file.arrayBuffer()))),
     };
   } catch (err) {
     // Losing the fingerprint only costs the court PDF its strongest hash;
@@ -224,7 +223,7 @@ export async function isSignalUpload(file: File): Promise<boolean> {
   if (SIGNAL_FILE.test(file.name) || /\.jsonl$/i.test(file.name)) return true;
   if (!isZipFile(file)) return false;
   try {
-    const names = await listZipEntryNames(file);
+    const names = await (await zipReader()).listZipEntryNames(file);
     return Boolean(names?.some((name) => SIGNAL_FILE.test(name)));
   } catch {
     return false;
@@ -241,7 +240,8 @@ export async function isStructuredChatUpload(file: File): Promise<boolean> {
     return true;
   if (!isZipFile(file)) return false;
   try {
-    const names = await listZipEntryNames(file);
+    const names = await (await zipReader()).listZipEntryNames(file);
+    const { mightBeMetaArchive } = await importer();
     return Boolean(
       names &&
       (mightBeMetaArchive(names) ||
@@ -285,6 +285,8 @@ export async function parseChatFile(
     durationMs: Math.round(performance.now() - startTime),
   });
 
+  const { importChatText, importMetaArchive, importZip, mightBeMetaArchive } =
+    await importer();
   if (typeof fileOrText === "string") {
     const imported = await importChatText(fileOrText, importOptions);
     return { ...done(imported.messages), ...fromImport(imported) };
@@ -302,6 +304,7 @@ export async function parseChatFile(
     };
   }
 
+  const { openZipEntries } = await zipReader();
   const entries = await openZipEntries(fileOrText).catch(() => null);
   if (entries && mightBeMetaArchive(entries.map(({ name }) => name))) {
     const imported = await importMetaArchive(entries, importOptions);
@@ -330,6 +333,7 @@ export async function parseChatFile(
     throw new Error("empty_zip");
   }
 
+  const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(arrayBuffer);
   const imported = await importZip(zip, importOptions);
   const prefix =
@@ -367,6 +371,7 @@ export async function parseSharedFiles(
   const files = Array.from(fileList);
 
   if (files.length === 1) return parseChatFile(files[0]);
+  const { importFiles } = await importer();
   const imported = await importFiles(files, importOptions);
   const chatFile = imported.chatFile as File;
   const archivePath = chatFile.webkitRelativePath || chatFile.name;

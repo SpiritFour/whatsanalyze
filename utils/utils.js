@@ -1,5 +1,3 @@
-import moment from "moment";
-
 export function dataURLtoBlob(dataurl) {
   const arr = dataurl.split(",");
   const mimeMatch = arr[0].match(/:(.*?);/);
@@ -89,10 +87,6 @@ export function participantMessages(messages) {
   );
 }
 
-export function dateDiffs(firstDate, lastDate, measurementUnit = "days") {
-  return moment(lastDate).diff(moment(firstDate), measurementUnit);
-}
-
 /**
  * How long the chat ran, in calendar days.
  *
@@ -102,9 +96,9 @@ export function dateDiffs(firstDate, lastDate, measurementUnit = "days") {
  */
 export function chatDurationInDays(firstDate, lastDate) {
   if (!firstDate || !lastDate) return 0;
-  return moment(lastDate)
-    .startOf("day")
-    .diff(moment(firstDate).startOf("day"), "days");
+  const midnight = (date) => new Date(date).setHours(0, 0, 0, 0);
+  // Rounded: a day across a clock change is 23 or 25 hours long.
+  return Math.round((midnight(lastDate) - midnight(firstDate)) / 86_400_000);
 }
 
 export function firstDate(chat) {

@@ -275,7 +275,6 @@
 
 <script>
 import { markRaw, toRaw } from "vue";
-import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import MessengerLogos from "~/components/landing/MessengerLogos.vue";
 import MessengerWord from "~/components/landing/MessengerWord.vue";
@@ -309,6 +308,9 @@ import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
+
+// The chart maths (and moment) load with the first chat, not with the page.
+let Chat;
 
 export default {
   components: {
@@ -544,7 +546,6 @@ export default {
     setMe(name) {
       if (this.chat) this.chat.me = name;
     },
-    Chat,
     async clearSample() {
       if (!this.isSample) return;
 
@@ -631,7 +632,11 @@ export default {
      */
     uploadedMessages(chatObject) {
       this.sharedChat = null;
-      void this.showChat(chatObject, { scroll: true });
+      // A script a deploy took away: back to the upload box, not a blank page.
+      this.showChat(chatObject, { scroll: true }).catch((error) => {
+        console.error("Could not show the chat:", error);
+        this.isShowingChats = false;
+      });
     },
     /**
      * Puts a chat on screen: the placeholder first, painted, then the work.
@@ -646,6 +651,7 @@ export default {
       }
       await nextPaint();
       try {
+        Chat ??= (await import("~/utils/transformChatData")).Chat;
         if (!this.newMessages(chatObject)) this.preparing = false;
       } catch (error) {
         this.preparing = false;
