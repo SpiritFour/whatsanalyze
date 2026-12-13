@@ -45,7 +45,7 @@
       :text="t('situationTextingFirst.resultsText')"
     >
       <p v-if="fewConversations" class="results__few" role="status">
-        <v-icon size="18">mdi-information-outline</v-icon>
+        <AppIcon name="mdi-information-outline" size="18" />
         {{
           t("situationTextingFirst.resultsFew", {
             count:
@@ -62,7 +62,11 @@
       <p class="results__how">{{ t("situationTextingFirst.resultsHow") }}</p>
 
       <div class="next-step">
-        <v-icon size="28" class="next-step__icon">mdi-creation-outline</v-icon>
+        <AppIcon
+          name="mdi-creation-outline"
+          size="28"
+          class="next-step__icon"
+        />
         <h3 class="next-step__title">
           {{ t("situationTextingFirst.nextTitle") }}
         </h3>
@@ -124,7 +128,7 @@
     >
       <LandingCards :items="limitCards" />
       <aside class="support">
-        <v-icon size="22" class="support__icon">mdi-heart-outline</v-icon>
+        <AppIcon name="mdi-heart-outline" size="22" class="support__icon" />
         <div>
           <strong class="support__title">
             {{ t("situationTextingFirst.supportTitle") }}

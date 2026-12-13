@@ -10,9 +10,12 @@
         <div class="tools-group">
           <div class="tools-group__header">
             <span class="tools-group__tag">
-              <v-icon size="14" class="mr-1" color="#fb923c"
-                >mdi-chat-processing-outline</v-icon
-              >
+              <AppIcon
+                name="mdi-chat-processing-outline"
+                size="14"
+                class="mr-1"
+                color="#fb923c"
+              />
               {{ t("toolsHub.situationsGroupTitle") }}
             </span>
           </div>
@@ -30,7 +33,7 @@
                   class="tool-card__icon-wrap"
                   :style="{ background: tool.bg }"
                 >
-                  <v-icon :color="tool.color" size="22">{{ tool.icon }}</v-icon>
+                  <AppIcon :name="tool.icon" :color="tool.color" size="22" />
                 </div>
               </div>
 
@@ -40,7 +43,7 @@
               <div class="tool-card__footer">
                 <span class="tool-card__action">
                   {{ openTool }}
-                  <v-icon size="14" class="ml-1">mdi-arrow-right</v-icon>
+                  <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
                 </span>
               </div>
             </NuxtLink>
@@ -51,9 +54,12 @@
         <div class="tools-group">
           <div class="tools-group__header">
             <span class="tools-group__tag">
-              <v-icon size="14" class="mr-1" color="#21a68d"
-                >mdi-chart-box-outline</v-icon
-              >
+              <AppIcon
+                name="mdi-chart-box-outline"
+                size="14"
+                class="mr-1"
+                color="#21a68d"
+              />
               {{ t("toolsHub.analyticsGroupTitle") }}
             </span>
           </div>
@@ -71,7 +77,7 @@
                   class="tool-card__icon-wrap"
                   :style="{ background: tool.bg }"
                 >
-                  <v-icon :color="tool.color" size="22">{{ tool.icon }}</v-icon>
+                  <AppIcon :name="tool.icon" :color="tool.color" size="22" />
                 </div>
               </div>
 
@@ -81,7 +87,7 @@
               <div class="tool-card__footer">
                 <span class="tool-card__action">
                   {{ openTool }}
-                  <v-icon size="14" class="ml-1">mdi-arrow-right</v-icon>
+                  <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
                 </span>
               </div>
             </NuxtLink>
@@ -92,9 +98,12 @@
         <div class="tools-group tools-group--court">
           <div class="tools-group__header">
             <span class="tools-group__tag tools-group__tag--court">
-              <v-icon size="14" class="mr-1" color="#818cf8"
-                >mdi-shield-check-outline</v-icon
-              >
+              <AppIcon
+                name="mdi-shield-check-outline"
+                size="14"
+                class="mr-1"
+                color="#818cf8"
+              />
               {{ t("toolsHub.courtGroupTitle") }}
             </span>
           </div>
@@ -112,12 +121,14 @@
                   class="tool-card__icon-wrap"
                   :style="{ background: tool.bg }"
                 >
-                  <v-icon :color="tool.color" size="24">{{ tool.icon }}</v-icon>
+                  <AppIcon :name="tool.icon" :color="tool.color" size="24" />
                 </div>
                 <span class="tool-card__court-badge">
-                  <v-icon size="12" class="mr-1"
-                    >mdi-file-certificate-outline</v-icon
-                  >
+                  <AppIcon
+                    name="mdi-file-certificate-outline"
+                    size="12"
+                    class="mr-1"
+                  />
                   PDF
                 </span>
               </div>
@@ -128,7 +139,7 @@
               <div class="tool-card__footer">
                 <span class="tool-card__action tool-card__action--court">
                   {{ openTool }}
-                  <v-icon size="14" class="ml-1">mdi-arrow-right</v-icon>
+                  <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
                 </span>
               </div>
             </NuxtLink>
@@ -423,7 +434,7 @@ const steps = computed(() => [
 
     .tool-card__action {
       color: #ffffff;
-      .v-icon {
+      .app-icon {
         transform: translateX(3px);
       }
     }
@@ -502,7 +513,7 @@ const steps = computed(() => [
   align-items: center;
   transition: all 0.2s ease;
 
-  .v-icon {
+  .app-icon {
     transition: transform 0.2s ease;
   }
 

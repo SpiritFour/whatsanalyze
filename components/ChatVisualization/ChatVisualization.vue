@@ -1,11 +1,13 @@
 <template>
-  <v-col class="my-4 mb-16">
-    <div class="text-display-medium text-md-display-large font-weight-bold">
+  <div class="my-4 mb-16 grow">
+    <div
+      class="text-[2.8125rem] font-bold leading-[1.1556] md:text-[3.5625rem] md:leading-[1.1228] md:tracking-[-0.0044em]"
+    >
       {{ $t("fullChat") }}
     </div>
-    <v-divider class="py-5" />
+    <hr class="h-0 border-0 border-t border-solid border-black/[0.12] py-5" />
     <!-- this could be refactored into a component -->
-    <v-row id="payButton" justify="center">
+    <div id="payButton" class="flex flex-wrap justify-center">
       <PdfDownload
         :attachments="attachments"
         :chat="chat"
@@ -13,11 +15,9 @@
         :source="source"
         :is-valid-subscription="isValidSubscription"
       />
-    </v-row>
-    <v-row>
-      <Chat :attachments="attachments" :chat="chat" @set-ego="setEgo" />
-    </v-row>
-  </v-col>
+    </div>
+    <Chat :attachments="attachments" :chat="chat" @set-ego="setEgo" />
+  </div>
 </template>
 
 <script>

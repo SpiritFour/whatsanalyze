@@ -99,7 +99,7 @@
     </div>
 
     <div v-if="thinking" class="coach__thinking" role="status">
-      <v-progress-linear indeterminate color="#21a68d" rounded />
+      <UiProgress />
       <p>{{ t("toolsAi.coachThinking") }}</p>
     </div>
     <p
@@ -107,7 +107,7 @@
       class="coach__error"
       role="alert"
     >
-      <v-icon size="18">mdi-alert-circle-outline</v-icon>
+      <AppIcon name="mdi-alert-circle-outline" size="18" />
       {{ t(`toolsAi.error_${errorKey}`) }}
     </p>
 
@@ -207,7 +207,7 @@
     </p>
 
     <!-- A cited message where it stands in the chat -->
-    <v-dialog v-model="viewing" width="560">
+    <UiDialog v-model="viewing" width="560">
       <div v-if="cited" class="coach__chat">
         <div class="coach__chat-head">
           <h4>{{ t("toolsAi.coachChatTitle") }}</h4>
@@ -222,7 +222,7 @@
           :label="t('toolsAi.coachChatTitle')"
         />
       </div>
-    </v-dialog>
+    </UiDialog>
   </div>
 </template>
 

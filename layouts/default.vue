@@ -1,14 +1,14 @@
 <template>
-  <v-app>
+  <div class="flex min-h-screen flex-col">
     <SiteHeader />
 
-    <v-main style="overflow-x: hidden">
+    <main class="flex-[1_0_auto] overflow-x-hidden">
       <FeedbackBtn />
       <slot />
-    </v-main>
+    </main>
 
     <SiteFooter />
-  </v-app>
+  </div>
 </template>
 
 <script setup>

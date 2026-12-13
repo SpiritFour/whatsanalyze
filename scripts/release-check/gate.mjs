@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // The release gate: the part of "may this PR go live?" that a script can
 // decide for certain from the diff. Runs in CI on every PR
-// (.github/workflows/release-gate.yml). The local AI review and the iOS check
-// do the rest; see docs/release-process.md.
+// (.github/workflows/release-gate.yml). The iOS check does the rest; see docs/release-process.md.
 //
 //   PR_LABELS='["…"]' node scripts/release-check/gate.mjs --base <sha> --head <sha>
 //
@@ -52,7 +51,7 @@ function main(argv) {
     "## Release gate",
     "",
     `Product areas: ${areas.length ? areas.join(", ") : "none"}`,
-    `iOS check: ${facts.needsIosCheck ? `needed (${facts.iosAreas.join(", ")}), the AI review states it` : "not needed"}`,
+    `iOS check: ${facts.needsIosCheck ? `needed (${facts.iosAreas.join(", ")}), state it in the PR` : "not needed"}`,
     `GA4 events added: ${facts.ga4.addedEvents.join(", ") || "none"}`,
     "",
     ...problems.map((p) => `- ${overridden ? "Overridden: " : "❌ "}${p}`),

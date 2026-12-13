@@ -68,13 +68,15 @@
             <tr v-for="row in rows" :key="row.label">
               <th scope="row">{{ row.label }}</th>
               <td>
-                <v-icon size="18" class="compare__mark">
-                  mdi-check-circle-outline
-                </v-icon>
+                <AppIcon
+                  name="mdi-check-circle-outline"
+                  size="18"
+                  class="compare__mark"
+                />
                 {{ row.us }}
               </td>
               <td>
-                <v-icon size="18" class="compare__mark">mdi-close</v-icon>
+                <AppIcon name="mdi-close" size="18" class="compare__mark" />
                 {{ row.them }}
               </td>
             </tr>

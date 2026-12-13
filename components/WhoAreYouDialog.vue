@@ -1,7 +1,7 @@
 <template>
   <!-- "Which one is you?" after an upload or a saved chat was picked
        (composables/useWhoAreYou.ts). Mounted once by SiteHeader, a plain
-       overlay like ChatChooser, since /wrapped has no <v-app>. -->
+       overlay like ChatChooser. -->
   <Teleport to="body">
     <div
       v-if="question"
@@ -17,7 +17,7 @@
         <span class="who-are-you__grab" aria-hidden="true"></span>
         <!-- The chat is read already and its results build behind this -->
         <p v-if="question.total" class="who-are-you__read" role="status">
-          <v-icon size="18" color="#21a68d">mdi-check-circle-outline</v-icon>
+          <AppIcon name="mdi-check-circle-outline" size="18" color="#21a68d" />
           {{ t("uploadFlow.read", { count: question.total.toLocaleString() }) }}
         </p>
         <h2 id="who-are-you-title">{{ t("whoAreYou.title") }}</h2>

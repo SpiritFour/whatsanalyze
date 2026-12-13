@@ -43,9 +43,6 @@
  * elevation into pages that had already left all three behind, so everything
  * that is a button outside /wrapped is this component now.
  */
-// No `bg-transparent` anywhere below: Vuetify ships its own .bg-transparent
-// carrying `color: currentColor !important`, which silently wins over every
-// text colour here. Buttons have no background of their own anyway.
 const VARIANTS = {
   primary:
     "bg-wa-accent text-white shadow-[0_8px_24px_rgba(33,166,141,0.28)] hover:bg-wa-accent-light",
@@ -104,9 +101,3 @@ export default {
   },
 };
 </script>
-
-<style>
-/* Tailwind is not loaded globally (see nuxt.config): the parts of the
-   site that opt into it pull it in themselves. */
-@import "~/assets/tailwind.css";
-</style>

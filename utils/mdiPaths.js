@@ -1,11 +1,8 @@
-// The icons this site actually draws, as path data from @mdi/js.
+// The icons this site actually draws, as path data from @mdi/js, for
+// components/AppIcon.vue (`<AppIcon name="mdi-cog" />`). Only these paths
+// ship, not the whole icon font.
 //
-// Vuetify's `mdi` icon set is the Material Design webfont: 300 KB of
-// render-blocking CSS declaring all 7,462 icon classes, plus a 393 KB woff2,
-// for the 88 icons below. plugins/vuetify-icons.js swaps it for an SVG set
-// that reads this map, so `<v-icon>mdi-...</v-icon>` keeps working unchanged.
-//
-// Adding an icon to a template means adding it here. scripts/check-mdi-icons.js
+// Adding an icon to a template means adding it here. scripts/check-mdi-icons.mjs
 // fails the build if the two drift apart.
 import {
   mdiAccountClockOutline,
@@ -23,7 +20,6 @@ import {
   mdiCellphoneLock,
   mdiCertificateOutline,
   mdiChartBellCurveCumulative,
-  mdiChartBox,
   mdiChartBoxOutline,
   mdiChartTimelineVariant,
   mdiChatProcessingOutline,
@@ -78,13 +74,14 @@ import {
   mdiReplyAllOutline,
   mdiRing,
   mdiScaleBalance,
-  mdiShare,
   mdiShieldAlertOutline,
   mdiShieldCheckOutline,
   mdiShieldLockOutline,
   mdiSortClockAscendingOutline,
   mdiSpeedometer,
+  mdiStar,
   mdiStarCircleOutline,
+  mdiStarOutline,
   mdiStarFourPointsOutline,
   mdiStarShootingOutline,
   mdiTagOutline,
@@ -124,7 +121,6 @@ export const mdiPaths = {
   "mdi-cellphone-lock": mdiCellphoneLock,
   "mdi-certificate-outline": mdiCertificateOutline,
   "mdi-chart-bell-curve-cumulative": mdiChartBellCurveCumulative,
-  "mdi-chart-box": mdiChartBox,
   "mdi-chart-box-outline": mdiChartBoxOutline,
   "mdi-chart-timeline-variant": mdiChartTimelineVariant,
   "mdi-chat-processing-outline": mdiChatProcessingOutline,
@@ -178,13 +174,14 @@ export const mdiPaths = {
   "mdi-reply-all-outline": mdiReplyAllOutline,
   "mdi-ring": mdiRing,
   "mdi-scale-balance": mdiScaleBalance,
-  "mdi-share": mdiShare,
   "mdi-shield-alert-outline": mdiShieldAlertOutline,
   "mdi-shield-check-outline": mdiShieldCheckOutline,
   "mdi-shield-lock-outline": mdiShieldLockOutline,
   "mdi-sort-clock-ascending-outline": mdiSortClockAscendingOutline,
   "mdi-speedometer": mdiSpeedometer,
+  "mdi-star": mdiStar,
   "mdi-star-circle-outline": mdiStarCircleOutline,
+  "mdi-star-outline": mdiStarOutline,
   "mdi-star-four-points-outline": mdiStarFourPointsOutline,
   "mdi-star-shooting-outline": mdiStarShootingOutline,
   "mdi-tag-outline": mdiTagOutline,

@@ -2,8 +2,7 @@
   <!-- The privacy panel: what is kept on this device and how to get rid of
        it (docs/saved-chats.md). Opened from every "Saved on this device" chip
        and from the header, so it is one instance, mounted by SiteHeader and
-       loaded only once it is opened. A plain overlay rather than v-dialog:
-       /wrapped has no <v-app> around it. -->
+       loaded only once it is opened. A plain overlay. -->
   <Teleport to="body">
     <div
       class="library-panel"
@@ -22,7 +21,11 @@
       >
         <header class="library-panel__head">
           <h2 id="library-panel-title">
-            <v-icon size="22" color="#21a68d">mdi-shield-check-outline</v-icon>
+            <AppIcon
+              name="mdi-shield-check-outline"
+              size="22"
+              color="#21a68d"
+            />
             {{ t("library.panelTitle") }}
           </h2>
           <button
@@ -31,13 +34,13 @@
             :aria-label="t('common.close')"
             @click="closePanel"
           >
-            <v-icon size="22">mdi-close</v-icon>
+            <AppIcon name="mdi-close" size="22" />
           </button>
         </header>
 
         <p>{{ t("library.panelIntro") }}</p>
         <p class="library-panel__note">
-          <v-icon size="18">mdi-incognito</v-icon>
+          <AppIcon name="mdi-incognito" size="18" />
           {{ t("library.panelShared") }}
         </p>
 
@@ -70,7 +73,11 @@
             </template>
           </p>
           <p v-if="persisted" class="library-panel__ok">
-            <v-icon size="18" color="#21a68d">mdi-check-circle-outline</v-icon>
+            <AppIcon
+              name="mdi-check-circle-outline"
+              size="18"
+              color="#21a68d"
+            />
             {{ t("library.persisted") }}
           </p>
           <template v-else>
@@ -88,7 +95,7 @@
             </p>
           </template>
           <p v-if="homeScreenHint" class="library-panel__note">
-            <v-icon size="18">mdi-information-outline</v-icon>
+            <AppIcon name="mdi-information-outline" size="18" />
             {{ t("library.iosHint") }}
           </p>
         </section>
@@ -103,11 +110,11 @@
               :disabled="busy || !chats.length"
               @click="download"
             >
-              <v-icon size="18">mdi-file-export</v-icon>
+              <AppIcon name="mdi-file-export" size="18" />
               {{ t("library.backupDownload") }}
             </button>
             <label class="library-panel__button">
-              <v-icon size="18">mdi-file-upload-outline</v-icon>
+              <AppIcon name="mdi-file-upload-outline" size="18" />
               {{ t("library.backupRestore") }}
               <input
                 type="file"

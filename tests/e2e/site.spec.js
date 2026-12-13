@@ -1325,7 +1325,7 @@ test.describe("painting before hydration", () => {
     await expect(preview).toBeVisible();
     const box = await preview.boundingBox();
     expect(box.height).toBeGreaterThan(300);
-    await expect(preview.locator(".v-skeleton-loader").first()).toBeVisible();
+    await expect(preview.locator(".skeleton").first()).toBeVisible();
 
     await context.close();
   });

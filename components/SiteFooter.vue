@@ -18,7 +18,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <v-icon size="18">mdi-github</v-icon>
+            <AppIcon name="mdi-github" size="18" />
             {{ $t("footer.checkOnGithub") }}
           </a>
         </div>
@@ -77,7 +77,7 @@
       <div class="site-footer__notes">
         <section class="site-footer__note">
           <h3 class="site-footer__note-title">
-            <v-icon size="18" color="#21a68d">mdi-shield-lock-outline</v-icon>
+            <AppIcon name="mdi-shield-lock-outline" size="18" color="#21a68d" />
             {{ $t("footer.privacyFirst") }}
           </h3>
           <p class="site-footer__note-text">
@@ -87,7 +87,7 @@
 
         <section class="site-footer__note">
           <h3 class="site-footer__note-title">
-            <v-icon size="18" color="#21a68d">mdi-code-tags</v-icon>
+            <AppIcon name="mdi-code-tags" size="18" color="#21a68d" />
             {{ $t("footer.openSource") }}
           </h3>
           <p class="site-footer__note-text">

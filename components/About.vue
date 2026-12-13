@@ -1,57 +1,39 @@
 <template>
   <section class="about-surface">
-    <v-container class="px-5 py-10">
-      <v-row class="ma-10 text-body-large" justify="center">
-        <v-col
-          align="center"
-          cols="12"
-          md="10"
-          sm="12"
-          v-html="$t('aboutPoints')"
-        >
-        </v-col>
-      </v-row>
-      <v-row class="ma-10">
-        <v-col
-          v-for="person in persons"
-          :key="person.name"
-          class="mb-3 my-xs-16 text-center"
-          cols="12"
-          md="3"
-          sm="6"
-        >
-          <v-row justify="center">
-            <v-img
-              :lazy-src="person.image"
-              :src="person.image"
-              style="height: 120px; max-width: 120px; border-radius: 60px"
-            />
-          </v-row>
-          <v-row class="text-headline-small font-weight-bold" justify="center">
-            {{ person.name }}
-          </v-row>
-          <v-row
+    <div class="mx-auto max-w-[1000px] px-5 py-10">
+      <div
+        class="m-10 text-center text-base tracking-[0.03125em] md:mx-auto md:w-10/12"
+        v-html="$t('aboutPoints')"
+      ></div>
+      <div class="m-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+        <div v-for="person in persons" :key="person.name" class="text-center">
+          <img
+            :src="person.image"
+            :alt="person.name"
+            loading="lazy"
+            class="mx-auto block h-[120px] w-[120px] rounded-full object-cover"
+          />
+          <div class="text-2xl font-bold">{{ person.name }}</div>
+          <div
             v-for="d in person.description"
             :key="d"
-            class="text-body-large"
-            justify="center"
+            class="text-base tracking-[0.03125em]"
           >
             {{ d }}
-          </v-row>
-        </v-col>
-      </v-row>
-      <v-row align="center" class="mx-md-10">
-        <v-col v-for="university in universities" :key="university" cols="3">
-          <v-row justify="center">
-            <v-img
-              :lazy-src="university"
-              :src="university"
-              style="width: 100%; max-width: 100px"
-            />
-          </v-row>
-        </v-col>
-      </v-row>
-    </v-container>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 items-center gap-6 md:mx-10">
+        <img
+          v-for="university in universities"
+          :key="university"
+          :src="university"
+          alt=""
+          loading="lazy"
+          class="mx-auto block w-full max-w-[100px]"
+        />
+      </div>
+    </div>
   </section>
 </template>
 

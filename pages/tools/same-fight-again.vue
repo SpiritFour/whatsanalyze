@@ -108,9 +108,11 @@
       :text="t('situationSameFight.supportText')"
     >
       <div class="support" role="note">
-        <v-icon size="28" class="support__icon">
-          mdi-shield-alert-outline
-        </v-icon>
+        <AppIcon
+          name="mdi-shield-alert-outline"
+          size="28"
+          class="support__icon"
+        />
         <p>{{ t("toolsHub.supportText") }}</p>
         <a
           class="support__link"

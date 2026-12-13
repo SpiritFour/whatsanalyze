@@ -359,36 +359,42 @@
 
         <!-- Download dialog -->
         <div class="mt-6 flex justify-center">
-          <v-dialog v-model="showDownloadPopup" width="550">
-            <template #activator="{ props: activatorProps }">
-              <UiButton
-                v-if="hasFullAccess"
-                size="lg"
-                v-bind="activatorProps"
-                :loading="job === 'full'"
-                :disabled="busy"
-                data-pdf-download
-                @click="requestFullDownload"
-              >
-                <span
-                  v-html="
-                    saveReady === 'full' ? $t('pdfSaveOpen') : $t('downloadNow')
-                  "
-                ></span>
-              </UiButton>
-              <UiButton
-                v-else
-                size="lg"
-                class="mt-6"
-                v-bind="activatorProps"
-                @click="trackFullPdfInterest('pdf_full_button')"
-              >
-                <IconDownload />
-                <span v-html="$t('downloadFullChatPDF')"></span>
-              </UiButton>
-            </template>
+          <UiButton
+            v-if="hasFullAccess"
+            size="lg"
+            aria-haspopup="dialog"
+            :loading="job === 'full'"
+            :disabled="busy"
+            data-pdf-download
+            @click="
+              showDownloadPopup = true;
+              requestFullDownload();
+            "
+          >
+            <span
+              v-html="
+                saveReady === 'full' ? $t('pdfSaveOpen') : $t('downloadNow')
+              "
+            ></span>
+          </UiButton>
+          <UiButton
+            v-else
+            size="lg"
+            class="mt-6"
+            aria-haspopup="dialog"
+            @click="
+              showDownloadPopup = true;
+              trackFullPdfInterest('pdf_full_button');
+            "
+          >
+            <IconDownload />
+            <span v-html="$t('downloadFullChatPDF')"></span>
+          </UiButton>
 
-            <v-card class="wa-scope relative rounded-token-lg">
+          <UiDialog v-model="showDownloadPopup" width="550">
+            <div
+              class="wa-scope relative overflow-hidden rounded-token-lg bg-white shadow-raised"
+            >
               <button
                 type="button"
                 class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-lg text-wa-ink-faint hover:bg-[rgba(29,29,31,0.06)] hover:text-wa-ink"
@@ -521,8 +527,8 @@
                   ></p>
                 </template>
               </div>
-            </v-card>
-          </v-dialog>
+            </div>
+          </UiDialog>
         </div>
         <p
           v-if="saveReady === 'full'"
@@ -577,8 +583,11 @@
 
     <!-- Asked once, on the way to a full PDF of a chat with voice messages
          that have no transcript yet. -->
-    <v-dialog v-model="showVoicePrompt" width="480">
-      <v-card class="wa-scope rounded-token-lg" data-voice-prompt>
+    <UiDialog v-model="showVoicePrompt" width="480">
+      <div
+        class="wa-scope overflow-hidden rounded-token-lg bg-white shadow-raised"
+        data-voice-prompt
+      >
         <div class="px-7 pb-7 pt-7 text-left">
           <h3 class="m-0 text-xl font-bold text-wa-ink">
             {{ $t("voiceTranscript.promptTitle") }}
@@ -657,8 +666,8 @@
             {{ $t("voiceTranscript.promptNo") }}
           </UiButton>
         </div>
-      </v-card>
-    </v-dialog>
+      </div>
+    </UiDialog>
 
     <!-- Pricing Section -->
     <div v-if="!hasFullAccess && !scriptGap" class="mt-12">

@@ -1,6 +1,8 @@
 <template>
-  <v-dialog :model-value="true" width="500" @update:model-value="close">
-    <v-card class="wa-scope overflow-hidden rounded-token-lg">
+  <UiDialog :model-value="true" width="500" @update:model-value="close">
+    <div
+      class="wa-scope overflow-hidden rounded-token-lg bg-white shadow-raised"
+    >
       <div
         class="flex items-center justify-between gap-3 bg-wa-accent px-6 py-4 text-white"
       >
@@ -10,55 +12,81 @@
         </button>
       </div>
 
-      <v-card-text class="px-6 pb-2 pt-5">
+      <div class="px-6 pb-2 pt-5 text-sm">
         <p v-if="!message" class="m-0 text-sm text-wa-ink-muted">
           {{ $t("cardText") }}
         </p>
-        <!-- Validated when Send is pressed. The button used to wait for the
-             form to report itself valid, which Vuetify 3 never does on its
-             own, so from the Nuxt 4 move (Sep 2026) no feedback came in. -->
-        <v-form v-if="!message" ref="form" class="ma-3">
-          <v-text-field
-            v-model="name"
-            :rules="nameRules"
-            label="Name"
-            required
-          ></v-text-field>
-
-          <v-text-field
-            v-model="email"
-            :rules="emailRules"
-            label="E-mail"
-            required
-          ></v-text-field>
-
-          <v-textarea
-            v-model="text"
-            :counter="2000"
-            class="mb-5"
-            label="Text"
-            required
-          />
-
-          <v-row class="row-class">
-            <v-input :rules="starRules" :model-value="starValue">
-              <v-rating
-                v-model="starValue"
-                bg-color="grey-lighten-2"
-                color="primary"
-                hover
-                length="5"
-                size="32"
+        <!-- Validated when Send is pressed, then as they type. -->
+        <form v-if="!message" class="m-3" novalidate @submit.prevent="validate">
+          <div v-for="field in fields" :key="field.key" class="mb-1">
+            <label class="field" :class="{ 'field--error': errors[field.key] }">
+              <span class="field__label">{{ field.label }}</span>
+              <textarea
+                v-if="field.key === 'text'"
+                v-model="text"
+                rows="4"
+                class="field__input"
+              ></textarea>
+              <input
+                v-else
+                v-model="$data[field.key]"
+                :type="field.type"
+                :autocomplete="field.autocomplete"
+                required
+                class="field__input"
               />
-            </v-input>
+            </label>
+            <p
+              v-if="errors[field.key]"
+              role="alert"
+              class="field-error m-0 px-4 pt-1 text-xs"
+            >
+              {{ errors[field.key] }}
+            </p>
+          </div>
 
-            <UiButton :disabled="sending" @click="validate"> Send </UiButton>
-          </v-row>
-        </v-form>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <div>
+              <div class="flex" role="group" aria-label="Rating">
+                <button
+                  v-for="n in 5"
+                  :key="n"
+                  type="button"
+                  class="star"
+                  :aria-label="`Rating ${n} of 5`"
+                  :aria-pressed="starValue === n"
+                  @click="starValue = n"
+                  @mouseenter="hoverStar = n"
+                  @mouseleave="hoverStar = 0"
+                >
+                  <AppIcon
+                    :name="
+                      n <= (hoverStar || starValue)
+                        ? 'mdi-star'
+                        : 'mdi-star-outline'
+                    "
+                    size="24"
+                  />
+                </button>
+              </div>
+              <p
+                v-if="errors.rating"
+                role="alert"
+                class="field-error m-0 pt-1 text-xs"
+              >
+                {{ errors.rating }}
+              </p>
+            </div>
+
+            <UiButton type="submit" class="ms-auto" :disabled="sending">
+              Send
+            </UiButton>
+          </div>
+        </form>
         <p v-else class="m-0 text-sm text-wa-ink">{{ message }}</p>
-      </v-card-text>
-    </v-card>
-  </v-dialog>
+      </div>
+    </div>
+  </UiDialog>
 </template>
 
 <script>
@@ -68,26 +96,37 @@ export default {
   data() {
     return {
       sending: false,
+      tried: false,
       name: "",
-      nameRules: [(v) => !!v || this.$t("name")],
       email: "",
-      emailRules: [
-        (v) => !!v || this.$t("email"),
-        (v) => /.+@.+\..+/.test(v) || this.$t("email"),
-      ],
       text: "",
       starValue: 0,
-      starRules: [(v) => !!v || this.$t("rating")],
+      hoverStar: 0,
       message: null,
+      fields: [
+        { key: "name", label: "Name", type: "text", autocomplete: "name" },
+        { key: "email", label: "E-mail", type: "email", autocomplete: "email" },
+        { key: "text", label: "Text" },
+      ],
     };
+  },
+  computed: {
+    errors() {
+      if (!this.tried) return {};
+      return {
+        name: !this.name && this.$t("name"),
+        email: !/.+@.+\..+/.test(this.email) && this.$t("email"),
+        rating: !this.starValue && this.$t("rating"),
+      };
+    },
   },
   methods: {
     close() {
       this.$emit("close");
     },
     async validate() {
-      const { valid } = await this.$refs.form.validate();
-      if (valid && !this.sending) {
+      this.tried = true;
+      if (!Object.values(this.errors).some(Boolean) && !this.sending) {
         this.sending = true;
         const mail = {
           // The frontend deploys first. Keep the recipient for the old rules
@@ -139,13 +178,55 @@ export default {
   background: rgba(0, 0, 0, 0.08);
 }
 
-.row-class {
-  height: min-content;
+.field {
+  display: block;
+  position: relative;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+  border-radius: 4px 4px 0 0;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.6);
 }
-</style>
 
-<style>
-/* Tailwind is not loaded globally (see nuxt.config): the parts of the
-   site that opt into it pull it in themselves. */
-@import "~/assets/tailwind.css";
+.field:focus-within {
+  border-bottom: 2px solid var(--wa-accent);
+  color: var(--wa-accent);
+}
+
+.field__label {
+  position: absolute;
+  top: 6px;
+  left: 16px;
+  font-size: 0.75rem;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  padding: 24px 16px 8px;
+  color: rgba(0, 0, 0, 0.87);
+  font-size: 1rem;
+  outline: none;
+  resize: vertical;
+}
+
+.field--error,
+.field--error:focus-within {
+  border-bottom-color: #dd2c00;
+  color: #dd2c00;
+}
+
+.field-error {
+  color: #dd2c00;
+}
+
+.star {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 50%;
+  color: #1976d2;
+}
+
+.star:focus-visible {
+  outline: 2px solid #1976d2;
+}
 </style>

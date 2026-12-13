@@ -101,10 +101,11 @@ Firebase Cloud Functions for handling Stripe checkout and subscriptions, transla
 ## Quick Start
 
 ### 1. Stripe Local testing
-- stripe login
+- From the repository root, `make functions-local` writes the shared dev
+  secrets and local Stripe webhook secret to `functions/.secret.local` and
+  starts the emulator on the dev project. If a value is missing or Stripe
+  fails, it stops and keeps the previous file.
 - stripe listen --forward-to http://127.0.0.1:5001/whatsanalyze-wrapped/us-central1/stripeWebhook
-  - add "Your webhook signing secret is `whsec_2f7....`" output to `.secret.local` file
-    - `STRIPE_WEBHOOK_SECRET=`whsec_2f7....``
 - stripe trigger checkout.session.completed
 
 ### 2. Stripe dev testing

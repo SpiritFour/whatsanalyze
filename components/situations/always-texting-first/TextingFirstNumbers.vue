@@ -54,7 +54,7 @@
         <dl class="texting-first__facts">
           <div class="texting-first__fact">
             <dt>
-              <v-icon size="16">mdi-clock-fast</v-icon>
+              <AppIcon name="mdi-clock-fast" size="16" />
               {{ t("situationTextingFirst.numbersReply") }}
             </dt>
             <dd>
@@ -67,14 +67,14 @@
           </div>
           <div class="texting-first__fact">
             <dt>
-              <v-icon size="16">mdi-clock-time-four-outline</v-icon>
+              <AppIcon name="mdi-clock-time-four-outline" size="16" />
               {{ t("situationTextingFirst.numbersLast") }}
             </dt>
             <dd>{{ ago(person.sinceLastMs) }}</dd>
           </div>
           <div class="texting-first__fact">
             <dt>
-              <v-icon size="16">mdi-message-text-outline</v-icon>
+              <AppIcon name="mdi-message-text-outline" size="16" />
               {{ t("situationTextingFirst.numbersMessages") }}
             </dt>
             <dd>{{ number(person.messageCount) }}</dd>

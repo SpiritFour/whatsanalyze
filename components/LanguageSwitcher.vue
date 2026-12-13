@@ -29,9 +29,11 @@
         {{ optionLabel(l) }}
       </option>
     </select>
-    <v-icon size="16" class="language-switcher__chevron">
-      mdi-chevron-down
-    </v-icon>
+    <AppIcon
+      name="mdi-chevron-down"
+      size="16"
+      class="language-switcher__chevron"
+    />
   </div>
 </template>
 

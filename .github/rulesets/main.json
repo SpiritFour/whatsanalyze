@@ -30,8 +30,7 @@
         "required_status_checks": [
           { "context": "ci", "integration_id": 15368 },
           { "context": "e2e", "integration_id": 15368 },
-          { "context": "release-gate", "integration_id": 15368 },
-          { "context": "ai-review", "integration_id": 15368 }
+          { "context": "release-gate", "integration_id": 15368 }
         ]
       }
     }

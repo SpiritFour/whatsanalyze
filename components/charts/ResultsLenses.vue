@@ -12,7 +12,7 @@
 <template>
   <section class="lenses" aria-labelledby="lenses-title">
     <div class="lenses__head">
-      <v-icon size="26" color="#21a68d">mdi-chart-timeline-variant</v-icon>
+      <AppIcon name="mdi-chart-timeline-variant" size="26" color="#21a68d" />
       <div>
         <h3 id="lenses-title" class="lenses__title">
           {{ t("resultsLenses.title") }}
@@ -60,7 +60,7 @@
       </template>
 
       <NuxtLink :to="aiPath" class="lenses__ai" @click="handOver">
-        <v-icon size="18">mdi-creation-outline</v-icon>
+        <AppIcon name="mdi-creation-outline" size="18" />
         {{ t(current.aiLabel) }}
       </NuxtLink>
     </div>

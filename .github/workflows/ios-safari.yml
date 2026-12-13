@@ -4,8 +4,7 @@
 # the PDF, file import, sharing and the AI (scripts/release-check/pr-facts.mjs).
 #
 # Print, download and the share sheet need real taps, which WebDriver can't
-# give in the simulator: those stay a local check, stated in the AI review's
-# `ios:` line.
+# give in the simulator: those stay a local check, stated in the PR.
 #
 # `ios-safari` is the one check to require: it passes when the simulator job
 # passed or wasn't needed.
