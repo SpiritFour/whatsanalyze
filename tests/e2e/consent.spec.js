@@ -290,17 +290,22 @@ test.describe("cookie settings in the footer", () => {
     expect(google).toEqual([]);
   });
 
-  test("show the answer given, on every page", async ({ page }) => {
-    await page.goto("/impressum/");
+  test("share the answer between Wrapped and the privacy page", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
     await page.getByTestId("consent-reject").click();
     await expect(banner(page)).toBeHidden();
 
     await page.getByTestId("consent-settings").click();
+    await expect(banner(page)).toBeFocused();
     await expect(banner(page)).toContainText("Currently: rejected.");
     await page.getByTestId("consent-accept").click();
     expect(await storedChoice(page)).toBe("granted");
 
     // The privacy policy has a way back to it of its own.
+    await page.goto("/impressum/");
+    await expect(banner(page)).toHaveCount(0);
     await page.getByTestId("consent-settings-policy").click();
     await expect(banner(page)).toContainText("Currently: accepted.");
   });
