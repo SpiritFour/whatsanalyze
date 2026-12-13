@@ -1,0 +1,1 @@
+import"./ErFoXZ8R.js";var e=globalThis.setInterval;export{e as t};

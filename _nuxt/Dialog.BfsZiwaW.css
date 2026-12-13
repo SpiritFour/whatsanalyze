@@ -1,0 +1,1 @@
+.ui-dialog{background:0 0;border:0;max-width:calc(100% - 48px);max-height:calc(100% - 48px);margin:auto;padding:0;overflow:auto}.ui-dialog::backdrop{background:#00000052}html:has(.ui-dialog[open]){overflow:hidden}
