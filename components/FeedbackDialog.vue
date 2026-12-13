@@ -89,9 +89,10 @@ export default {
       const { valid } = await this.$refs.form.validate();
       if (valid && !this.sending) {
         this.sending = true;
-        // sendQueuedMail (functions/src/sendMail.ts) mails it to support,
-        // with the address given here as Reply-To.
         const mail = {
+          // The frontend deploys first. Keep the recipient for the old rules
+          // and mail extension until both retire. sendQueuedMail ignores it.
+          toUids: ["sebastian"],
           template: {
             name: "feedback",
             data: {
