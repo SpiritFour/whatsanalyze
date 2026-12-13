@@ -21,16 +21,14 @@ service cloud.firestore {
       allow list, update, delete: if false;
     }
 
-    // Feedback form queue for the Trigger Email extension. Recipients may only
-    // be named indirectly through toUids/ccUids, which the extension resolves
-    // against emailRecipients; a raw `to` would turn this into an open relay
-    // for our SMTP sender. Pinning the template stops a client from invoking
-    // the subscription mail instead.
+    // Feedback form, sent by sendQueuedMail (functions/src/sendMail.ts) to
+    // the support inbox. A raw `to` would turn this into an open relay for
+    // our sender, so only the feedback template is allowed, and the function
+    // picks the recipient itself.
     match /mail/{id} {
       allow create: if !('to' in request.resource.data)
                     && !('cc' in request.resource.data)
                     && !('bcc' in request.resource.data)
-                    && request.resource.data.toUids is list
                     && request.resource.data.template.name == 'feedback';
       allow read, update, delete: if false;
     }
@@ -68,7 +66,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Extension-owned: mail bodies and the uid -> address mapping.
+    // Left over from the Trigger Email extension; nothing reads them now.
     match /mailTemplates/{id} {
       allow read, write: if false;
     }
