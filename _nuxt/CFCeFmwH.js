@@ -1,0 +1,1 @@
+function e(){let e=new Date;return e.getMonth()>=10?e.getFullYear():e.getFullYear()-1}export{e as t};

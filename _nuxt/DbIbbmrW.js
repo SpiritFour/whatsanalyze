@@ -1,0 +1,1 @@
+var e=e=>e?.kind===`ai`&&e?.version===1&&typeof e?.insights?.summary==`string`&&Array.isArray(e?.insights?.people);export{e as t};

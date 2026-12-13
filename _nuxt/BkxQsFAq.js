@@ -1,0 +1,1 @@
+var e=()=>({legacy:!0,fallbackLocale:`en`,warnHtmlMessage:!1});export{e as default};

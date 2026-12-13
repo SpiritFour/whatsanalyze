@@ -1,0 +1,1 @@
+function e(){return new Promise(e=>{if(typeof requestAnimationFrame!=`function`)return setTimeout(e);requestAnimationFrame(()=>setTimeout(e,0))})}export{e as t};

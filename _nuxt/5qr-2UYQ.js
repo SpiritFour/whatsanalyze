@@ -1,0 +1,1 @@
+var e=`whatbrandonthinks.com`,t=`2026-12-08`,n=`2026-12-10`,r=[`https://github.com/KnugiHK/WhatsApp-Chat-Exporter`,`https://help.openai.com/en/articles/8555545-file-uploads-faq`,`https://help.openai.com/en/articles/7730893-data-controls-faq`,`https://whatbrandonthinks.com/faq`,`https://chatstats.io/privacy`,`https://chatstats.io/pricing`];export{n as i,e as n,r,t};

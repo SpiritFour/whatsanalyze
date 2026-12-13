@@ -1,0 +1,1 @@
+var e=e=>{let t=e?.chatObject;if(!t?.length)return null;let n=t[0],r=t[t.length-1],i=[...new Set(t.map(e=>e.author))].sort().join(`|`),a=[t.length,new Date(n.date).getTime(),new Date(r.date).getTime(),n.message,r.message,i].join(`\0`),o=5381;for(let e=0;e<a.length;e++)o=o*33^a.charCodeAt(e);return(o>>>0).toString(36)};export{e as t};

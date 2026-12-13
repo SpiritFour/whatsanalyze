@@ -1,0 +1,1 @@
+import{H as e,St as t,wt as n,yt as r}from"./CZbAZi37.js";function i(){let i=t(!1);return e(()=>{window.requestAnimationFrame(()=>{i.value=!0})}),{ssrBootStyles:n(()=>i.value?void 0:{transition:`none !important`}),isBooted:r(i)}}export{i as t};
