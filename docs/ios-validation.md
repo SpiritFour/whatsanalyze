@@ -132,8 +132,9 @@ rather than re-running them. Run them locally only to debug a failure.
 The tapped flows are yours, and only for what the PR changes: print,
 download or share when it changes that path, and the file picker when it
 changes an `accept` attribute or the upload input. Do this yourself, and
-don't ask a person to check on a phone: drive the simulator with the iOS
-Simulator tool (tap, swipe, screenshot) after
+don't ask a person to check on a phone. Build the current checkout with
+`pnpm build:e2e`, then drive the simulator with the iOS Simulator tool
+(tap, swipe, screenshot) after
 `pnpm ios:web --checks none --stage-fixtures --open <path>`, then fix and
 run it again. `voice` is scripted but not in CI (a 77 MB download): run
 `--checks voice` when a PR touches voice messages. For the app,

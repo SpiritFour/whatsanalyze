@@ -74,13 +74,16 @@ Print, PDF download and the share sheet behave differently only on an
 iPhone: desktop WebKit and the `@ios` Playwright job pass where iOS fails
 (#554, #570). They need real taps, which WebDriver can't deliver, so CI
 can't check them. When a PR changes one of those paths, tap that flow
-yourself in the iOS Simulator, and don't ask someone to try it on a phone:
+yourself in the iOS Simulator. Build the current checkout first, then open
+the affected page. For the PDF tool, run
 
 ```bash
-pnpm ios:web --checks none --stage-fixtures --open /path/
+pnpm build:e2e
+pnpm ios:web --checks none --stage-fixtures --open /tools/whatsapp-to-pdf/
 ```
 
-Take a screenshot of each step, fix and run it again. The file picker
+Don't ask someone to try it on a phone. Take a screenshot of each step,
+fix and run it again. The file picker
 needs this only when a PR changes an `accept` attribute or the upload
 input: iOS greys out files whose type it can't match. Other file import
 changes are covered by the `@ios` Playwright tests.
