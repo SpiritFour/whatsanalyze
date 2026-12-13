@@ -28,7 +28,7 @@ the PR, before the merge.
    branch, so the preview uses the PR's functions. Say so in the team chat:
    all previews share the dev project's functions. Re-run it on `main`
    afterwards.
-5. **Merge when it's finished and green.** Anyone of the four can merge.
+5. **Merge when it's finished and green.** Any loot goblin can merge.
    A merge commit or a squash: a merge commit keeps the commits of a
    stack intact (see below), a squash gives one tidy commit for a single
    PR. Rebase merges are off: they rewrite the commits. A merge is a
