@@ -137,9 +137,10 @@ runner, before anything reaches `main` and TestFlight.
 ## For Claude
 
 The scripted checks (`big-chat`, `ai-start`) and the PDF download with real
-taps run in CI (`ios-safari.yml`, jobs `simulator` and `taps`). Read the
-job summary and the screenshots in the `ios-safari-*` artifacts rather than
-re-running them. Run them locally only to debug a failure.
+taps run in CI (`ios-safari.yml`, jobs `simulator` and `taps`). When they
+pass, they need no further check. When one fails, read the job summary and
+the screenshots in the `ios-safari-*` artifacts. Run them locally only to
+debug a failure.
 
 The hand-tapped flows are yours, and only for what the PR changes: print or
 share when it changes that path, and the file picker when it changes an

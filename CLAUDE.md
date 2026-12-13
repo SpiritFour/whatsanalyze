@@ -68,9 +68,10 @@ on a macOS runner with an iOS simulator.
   `scripts/ios-sim/safari-taps.sh`): the chat picked in the native file
   picker, the free preview's PDF through the share sheet into Files (#570).
 
-Don't repeat these locally. Read the job summary and look at the screenshots
-in the `ios-safari-*` artifacts. Run them locally only to debug a failure or
-to iterate before you push:
+When they pass, nothing more is needed: no hand or agent check, and no
+need to repeat them locally. When one fails, read the job summary and the
+screenshots in the `ios-safari-*` artifacts. Run them locally only to debug
+a failure or to iterate before you push:
 
 ```bash
 pnpm build:e2e && pnpm ios:web --checks big-chat,ai-start
