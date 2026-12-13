@@ -1,0 +1,52 @@
+import { onNuxtReady } from "#imports";
+
+// Sentry loads once the page has painted (or at the first error before
+// that), so it stays out of the JS the first paint waits for.
+export default defineNuxtPlugin((nuxtApp) => {
+  const config = useRuntimeConfig();
+
+  // Wrapped share links carry their decryption key in the URL fragment, and
+  // Sentry copies the page URL into the request, breadcrumbs, spans and trace
+  // data. Rather than chase every field, redact it across the whole event.
+  const scrubEvent = (event) =>
+    JSON.parse(
+      JSON.stringify(event).replace(/\b(key|iv)=[^&#\s"]*/g, "$1=[redacted]"),
+    );
+
+  let sentry;
+  const load = () =>
+    (sentry ??= import("@sentry/nuxt").then((Sentry) => {
+      Sentry.init({
+        dsn: "https://48bdeb273a134a8095aef20174fdadcb@o824314.ingest.sentry.io/5810773",
+        enabled: !config.public.local,
+        integrations: [
+          Sentry.browserTracingIntegration({
+            router: nuxtApp.$router,
+            routeLabel: "path",
+          }),
+        ],
+        // 100% exhausted the monthly span quota by mid-month (Dec 2026).
+        tracesSampleRate: 0.1,
+        beforeSendTransaction: scrubEvent,
+        beforeSend(rawEvent) {
+          const event = scrubEvent(rawEvent);
+          if (!config.public.local && event.exception) {
+            Sentry.showReportDialog({ eventId: event.event_id });
+          }
+          return event;
+        },
+      });
+      return Sentry;
+    }));
+  const report = (error) => load().then((S) => S.captureException(error));
+
+  // What @sentry/nuxt's own client plugin reported: Vue and Nuxt errors,
+  // without the 3xx/4xx Nuxt errors (a missing page is not a bug).
+  nuxtApp.hook("vue:error", report);
+  nuxtApp.hook("app:error", (error) => {
+    const status = error?.statusCode;
+    if (status >= 300 && status < 500) return;
+    report(error);
+  });
+  onNuxtReady(load);
+});

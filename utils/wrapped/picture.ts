@@ -211,7 +211,7 @@ export interface StoryOnDevice {
 const pictureKey = (data: Highlights) => `wrapped-${data.year}`;
 
 export async function startWrappedPicture(
-  functions: unknown,
+  functions: () => Promise<any>,
   data: Highlights,
   locale: string,
   onDevice?: StoryOnDevice,

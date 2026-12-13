@@ -1,4 +1,3 @@
-import { httpsCallable } from "firebase/functions";
 import {
   analyticsEcommerce,
   cleanPath,
@@ -13,8 +12,8 @@ import { currentCheckoutDevice } from "~/utils/checkoutDevice";
  */
 export const CHECKOUT_TIMEOUT_MS = 25_000;
 
-const checkoutCallable = () =>
-  httpsCallable(useNuxtApp().$functions as any, "createCheckoutSession", {
+const createCheckoutSession = (data: unknown) =>
+  useNuxtApp().$firebase.callFunction("createCheckoutSession", data, {
     timeout: CHECKOUT_TIMEOUT_MS,
   });
 
@@ -28,7 +27,7 @@ let warmed = false;
 export const warmCheckout = () => {
   if (warmed || typeof window === "undefined") return;
   warmed = true;
-  checkoutCallable()({ warmup: true }).catch(() => {});
+  createCheckoutSession({ warmup: true }).catch(() => {});
 };
 
 export const getSubscriptionParams = () => {
@@ -62,8 +61,6 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   /** The page the checkout started from, as begin_checkout's source_page. */
   sourcePage?: string;
 }): Promise<string | undefined> => {
-  const createCheckoutSession = checkoutCallable();
-
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
   const defaultPriceId = isOneTime

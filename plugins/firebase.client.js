@@ -1,41 +1,42 @@
 import { initializeApp } from "firebase/app";
-import {
-  addDoc,
-  collection,
-  getFirestore,
-  serverTimestamp,
-} from "firebase/firestore";
-import {
-  connectFunctionsEmulator,
-  getFunctions,
-  httpsCallable,
-} from "firebase/functions";
+
+// Functions and Firestore load the first time something uses them, so a page
+// that never calls a function or writes a document never downloads them.
 export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig();
   const app = initializeApp(config.public.firebase);
-  const firestore = getFirestore(app);
-  const functions = getFunctions(app);
 
-  if (config.public.firebase.functionsEmulatorPort) {
-    connectFunctionsEmulator(
-      functions,
-      "127.0.0.1",
-      config.public.firebase.functionsEmulatorPort,
-    );
-  }
+  let functionsSdk;
+  const loadFunctions = () =>
+    (functionsSdk ??= import("firebase/functions").then((sdk) => {
+      const functions = sdk.getFunctions(app);
+      if (config.public.firebase.functionsEmulatorPort) {
+        sdk.connectFunctionsEmulator(
+          functions,
+          "127.0.0.1",
+          config.public.firebase.functionsEmulatorPort,
+        );
+      }
+      return { httpsCallable: sdk.httpsCallable, functions };
+    }));
+
   return {
     provide: {
       firebase: {
-        callFunction(name, data) {
-          return httpsCallable(functions, name)(data);
+        /** Calls a callable function; `options` as httpsCallable's (timeout). */
+        async callFunction(name, data, options) {
+          const { httpsCallable, functions } = await loadFunctions();
+          return httpsCallable(functions, name, options)(data);
         },
-        sendFeedback(data) {
-          return addDoc(collection(firestore, "mail"), data);
+        /** Adds a document to a collection; a Date is stored as a Timestamp. */
+        async addDoc(path, data) {
+          const { addDoc, collection, getFirestore } =
+            await import("firebase/firestore/lite");
+          return addDoc(collection(getFirestore(app), path), data);
         },
-        serverTimestamp,
       },
-      firestore,
-      functions,
+      /** The Functions instance, for httpsCallable's extras (streaming). */
+      functions: () => loadFunctions().then((sdk) => sdk.functions),
     },
   };
 });

@@ -103,11 +103,11 @@ export default {
               locale: this.$i18n.locale,
               email: this.email,
             },
-            created: this.$firebase.serverTimestamp(),
+            created: new Date(),
           },
         };
         this.$firebase
-          .sendFeedback(mail)
+          .addDoc("mail", mail)
           .then(() => {
             this.message = this.$t("messageReceived");
           })
