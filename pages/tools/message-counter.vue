@@ -28,7 +28,7 @@
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#21a68d">mdi-message-text-outline</v-icon>
+            <AppIcon name="mdi-message-text-outline" color="#21a68d" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -49,7 +49,7 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#38bdf8">mdi-format-line-spacing</v-icon>
+            <AppIcon name="mdi-format-line-spacing" color="#38bdf8" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -66,7 +66,7 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#f59e0b">mdi-speedometer</v-icon>
+            <AppIcon name="mdi-speedometer" color="#f59e0b" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -81,7 +81,7 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#ec4899">mdi-calendar-star</v-icon>
+            <AppIcon name="mdi-calendar-star" color="#ec4899" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -127,11 +127,11 @@
             </thead>
             <tbody>
               <tr v-for="p in analysis.participants" :key="p.name">
-                <td class="font-weight-bold name-cell">
+                <td class="font-bold name-cell">
                   <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
                   {{ p.name }}
                 </td>
-                <td class="mono-cell font-weight-bold">
+                <td class="mono-cell font-bold">
                   {{ p.messageCount.toLocaleString() }}
                 </td>
                 <td class="share-cell">

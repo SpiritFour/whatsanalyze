@@ -59,7 +59,7 @@
     <MessengerExportSteps v-else :messenger="app" />
 
     <p class="export-help__remember">
-      <v-icon size="18" color="#21a68d">mdi-folder-marker-outline</v-icon>
+      <AppIcon name="mdi-folder-marker-outline" size="18" color="#21a68d" />
       <span>{{ $t("toolDropzone.exportHelp.remember") }}</span>
     </p>
 

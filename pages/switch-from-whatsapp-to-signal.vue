@@ -9,15 +9,15 @@
       :subtitle="page?.description || ''"
     />
     <Content :page="page" />
-    <v-container>
+    <div class="mx-auto w-full max-w-[1000px] p-4">
       <Cta
         to="/"
-        class="pt-0 pb-15"
+        class="pb-[60px] pt-0"
         title="backupWhatsApp"
         button-txt="exportAsPDF"
         text="ctaBullets"
       />
-    </v-container>
+    </div>
   </div>
 </template>
 

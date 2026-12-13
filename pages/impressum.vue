@@ -1389,8 +1389,7 @@ export default {
   padding: clamp(2.5rem, 6vw, 4rem) 0;
 }
 
-// A plain gutter instead of <v-container>, whose Vuetify styles are not on
-// this page (it rendered with no margin or padding, flush to the left edge).
+// The page's side gutter.
 .impressum-surface__inner {
   padding: 0 16px;
 }

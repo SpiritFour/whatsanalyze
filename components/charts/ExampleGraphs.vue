@@ -8,7 +8,10 @@
           data-grouping="hourly"
           compact
         />
-        <v-skeleton-loader v-else type="ossein" class="h-full" />
+        <div
+          v-else
+          class="skeleton h-full animate-pulse rounded bg-black/[0.06]"
+        ></div>
       </div>
     </ChartsCard>
 
@@ -23,7 +26,10 @@
           then jumped to fill. The skeleton occupies exactly what the chart
           will, so nothing moves when it does arrive.
         -->
-        <v-skeleton-loader v-else type="ossein" class="h-full" />
+        <div
+          v-else
+          class="skeleton h-full animate-pulse rounded bg-black/[0.06]"
+        ></div>
       </div>
     </ChartsCard>
   </div>
@@ -68,9 +74,3 @@ export default {
   },
 };
 </script>
-
-<style>
-/* Tailwind is not loaded globally (see nuxt.config): the parts of the
-   site that opt into it pull it in themselves. */
-@import "~/assets/tailwind.css";
-</style>

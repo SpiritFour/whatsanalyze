@@ -7,10 +7,7 @@
       <IconPencil class="rotate-image" />
     </button>
 
-    <!-- The form is the only thing on the landing page that needs Vuetify's
-         dialog, text fields and rating, and nobody sees it until they ask
-         for it. Out here it keeps ~8 KB of render-blocking CSS off every
-         page in the site. -->
+    <!-- Loaded only when asked for, so it costs other pages nothing. -->
     <LazyFeedbackDialog v-if="dialog" @close="dialog = false" />
   </div>
 </template>

@@ -27,7 +27,7 @@
             :disabled="step === 1"
             @click="step -= 1"
           >
-            <v-icon size="22">mdi-arrow-left</v-icon>
+            <AppIcon name="mdi-arrow-left" size="22" />
           </button>
           <div
             class="upload-flow__progress"
@@ -57,7 +57,7 @@
             data-testid="upload-flow-close"
             @click="close"
           >
-            <v-icon size="22">mdi-close</v-icon>
+            <AppIcon name="mdi-close" size="22" />
           </button>
         </header>
 
@@ -88,9 +88,11 @@
                   </svg>
                 </span>
                 <span class="upload-flow__app-name">{{ app.name }}</span>
-                <v-icon size="22" class="upload-flow__chevron"
-                  >mdi-chevron-right</v-icon
-                >
+                <AppIcon
+                  name="mdi-chevron-right"
+                  size="22"
+                  class="upload-flow__chevron"
+                />
               </button>
             </li>
           </ul>
@@ -113,7 +115,7 @@
               data-testid="upload-flow-steps-sample"
               @click="openSample('steps')"
             >
-              <v-icon size="18">mdi-play-circle-outline</v-icon>
+              <AppIcon name="mdi-play-circle-outline" size="18" />
               {{ t("uploadFlow.showSample") }}
             </button>
             <button
@@ -123,7 +125,7 @@
               @click="toUpload"
             >
               {{ t("uploadFlow.haveFile") }}
-              <v-icon size="20">mdi-arrow-right</v-icon>
+              <AppIcon name="mdi-arrow-right" size="20" />
             </button>
           </footer>
         </template>
@@ -142,7 +144,7 @@
             @drop.prevent="onDrop"
           >
             <span class="upload-flow__bubble">
-              <v-icon size="28" color="#21a68d">mdi-tray-arrow-down</v-icon>
+              <AppIcon name="mdi-tray-arrow-down" size="28" color="#21a68d" />
             </span>
             <p
               class="upload-flow__drop-title"
@@ -163,7 +165,7 @@
                 data-testid="upload-flow-select"
                 @click="noteFile"
               >
-                <v-icon size="18">mdi-file-upload-outline</v-icon>
+                <AppIcon name="mdi-file-upload-outline" size="18" />
                 {{ t("toolDropzone.selectFile") }}
               </label>
               <button
@@ -173,17 +175,17 @@
                 data-testid="upload-sample"
                 @click="openSample('upload')"
               >
-                <v-icon size="18">mdi-play-circle-outline</v-icon>
+                <AppIcon name="mdi-play-circle-outline" size="18" />
                 {{ t("toolDropzone.trySample") }}
               </button>
             </div>
           </div>
           <button type="button" class="upload-flow__link" @click="step = 2">
-            <v-icon size="16">mdi-arrow-left</v-icon>
+            <AppIcon name="mdi-arrow-left" size="16" />
             {{ t("uploadFlow.stepsAgain") }}
           </button>
           <p class="upload-flow__privacy">
-            <v-icon size="16">mdi-lock-outline</v-icon>
+            <AppIcon name="mdi-lock-outline" size="16" />
             {{ t("uploadFlow.privacy") }}
           </p>
         </div>

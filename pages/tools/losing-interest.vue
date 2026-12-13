@@ -106,7 +106,7 @@
       <!-- The helpline line is the AI coach's, word for word, so the site
            points people to the same place wherever it comes up. -->
       <aside class="support">
-        <v-icon class="support__icon" size="24">mdi-heart-outline</v-icon>
+        <AppIcon name="mdi-heart-outline" class="support__icon" size="24" />
         <div>
           <h3 class="support__title">
             {{ t("situationLosingInterest.supportTitle") }}

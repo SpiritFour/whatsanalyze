@@ -107,9 +107,11 @@
       :text="t('situationWhatToReply.supportText')"
     >
       <div class="support">
-        <v-icon size="24" class="support__icon"
-          >mdi-shield-alert-outline</v-icon
-        >
+        <AppIcon
+          name="mdi-shield-alert-outline"
+          size="24"
+          class="support__icon"
+        />
         <div>
           <strong>{{ t("toolsHub.supportTitle") }}</strong>
           <p>{{ t("toolsHub.supportText") }}</p>

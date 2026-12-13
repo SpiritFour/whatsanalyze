@@ -3,7 +3,7 @@
        on screen and the ones before it (docs/saved-chats.md, step 2). -->
   <nav class="library-readings" :aria-label="t('library.readingsTitle')">
     <h3 class="library-readings__title">
-      <v-icon size="18">mdi-sort-clock-ascending-outline</v-icon>
+      <AppIcon name="mdi-sort-clock-ascending-outline" size="18" />
       {{ t("library.readingsTitle") }}
     </h3>
     <ul class="library-readings__list">

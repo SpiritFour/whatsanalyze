@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The templates ask for icons by name (`<v-icon>mdi-cog</v-icon>`), and
+// The templates ask for icons by name (`<AppIcon name="mdi-cog" />`), and
 // utils/mdiPaths.js is the only place those names have path data now. A name
 // that is not in the map renders an empty <svg> — visible to nobody until a
 // screenshot, so check the two agree.
@@ -36,12 +36,8 @@ for (const dir of DIRS) {
   const full = path.join(root, dir);
   if (!fs.existsSync(full)) continue;
   for (const file of walk(full)) {
-    // The map itself, and the plugin that imports vuetify/iconsets/mdi-svg.
-    if (
-      file.endsWith(path.join("utils", "mdiPaths.js")) ||
-      file.endsWith(path.join("plugins", "vuetify-icons.js"))
-    )
-      continue;
+    // The map itself.
+    if (file.endsWith(path.join("utils", "mdiPaths.js"))) continue;
     const source = fs.readFileSync(file, "utf8");
     for (const [name] of source.matchAll(/mdi-[a-z0-9-]+/g)) {
       if (!used.has(name)) used.set(name, path.relative(root, file));

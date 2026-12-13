@@ -14,7 +14,7 @@
         {{ t("library.yourChats") }}
       </h2>
       <button type="button" class="library-chats__chip" @click="openPanel()">
-        <v-icon size="14">mdi-lock-outline</v-icon>
+        <AppIcon name="mdi-lock-outline" size="14" />
         {{ t("library.saved") }}
       </button>
     </header>
@@ -64,7 +64,7 @@
               :aria-expanded="menuFor === chat.id"
               @click.stop="menuFor = menuFor === chat.id ? null : chat.id"
             >
-              <v-icon size="20">mdi-dots-horizontal</v-icon>
+              <AppIcon name="mdi-dots-horizontal" size="20" />
             </button>
             <div
               v-if="menuFor === chat.id"

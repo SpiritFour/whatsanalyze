@@ -17,7 +17,7 @@
           :to="product.to"
           class="site-header__link site-header__link--product"
         >
-          <v-icon size="16">{{ product.icon }}</v-icon>
+          <AppIcon :name="product.icon" size="16" />
           {{ product.label }}
         </NuxtLink>
       </nav>
@@ -32,7 +32,7 @@
             class="site-header__link"
             :class="{ 'site-header__link--active': link.active }"
           >
-            <v-icon v-if="link.icon" size="16">{{ link.icon }}</v-icon>
+            <AppIcon v-if="link.icon" :name="link.icon" size="16" />
             {{ link.label }}
           </NuxtLink>
         </nav>
@@ -50,7 +50,7 @@
             :aria-label="$t('nav.subscriptionActive')"
             :title="$t('nav.subscriptionActive')"
           >
-            <v-icon size="18">mdi-check-decagram</v-icon>
+            <AppIcon name="mdi-check-decagram" size="18" />
             <span class="site-header__pro-label">{{
               $t("nav.subscriptionActive")
             }}</span>
@@ -63,7 +63,7 @@
             :title="$t('library.headerButton')"
             @click="openPanel()"
           >
-            <v-icon size="20">mdi-shield-lock-outline</v-icon>
+            <AppIcon name="mdi-shield-lock-outline" size="20" />
           </button>
           <LazyLibraryPanel v-if="libraryPanel.open" />
           <!-- "Which chat?" for an export holding several (Signal's). -->
@@ -79,7 +79,7 @@
           :aria-label="menuOpen ? $t('common.close') : $t('common.menu')"
           @click="menuOpen = !menuOpen"
         >
-          <v-icon size="22">{{ menuOpen ? "mdi-close" : "mdi-menu" }}</v-icon>
+          <AppIcon :name="menuOpen ? 'mdi-close' : 'mdi-menu'" size="22" />
         </button>
       </div>
     </div>
@@ -91,7 +91,7 @@
         :to="product.to"
         class="site-header__mobile-link"
       >
-        <v-icon size="18">{{ product.icon }}</v-icon>
+        <AppIcon :name="product.icon" size="18" />
         {{ product.label }}
       </NuxtLink>
       <NuxtLink
@@ -101,7 +101,7 @@
         class="site-header__mobile-link site-header__mobile-link--support"
         :class="{ 'site-header__mobile-link--active': link.active }"
       >
-        <v-icon v-if="link.icon" size="18">{{ link.icon }}</v-icon>
+        <AppIcon v-if="link.icon" :name="link.icon" size="18" />
         {{ link.label }}
       </NuxtLink>
     </nav>

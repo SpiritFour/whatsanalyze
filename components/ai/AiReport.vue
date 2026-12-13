@@ -24,7 +24,7 @@
 
     <div class="report-card report-summary">
       <span v-if="insights.vibe" class="vibe-pill" v-bind="written">
-        <v-icon size="16">mdi-creation-outline</v-icon>
+        <AppIcon name="mdi-creation-outline" size="16" />
         {{ insights.vibe }}
       </span>
       <p v-bind="written">{{ insights.summary }}</p>
@@ -61,7 +61,7 @@
             <strong>{{ FILLER_TITLE }}</strong>
           </div>
           <p aria-hidden="true">{{ FILLER_TEXT }}</p>
-          <v-icon class="report-locked__icon">mdi-lock-outline</v-icon>
+          <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
         </NuxtLink>
       </div>
     </template>
@@ -86,7 +86,7 @@
           >
             <strong aria-hidden="true">{{ FILLER_TITLE }}</strong>
             <p aria-hidden="true">{{ FILLER_TEXT }}</p>
-            <v-icon class="report-locked__icon">mdi-lock-outline</v-icon>
+            <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
           </NuxtLink>
         </div>
       </template>
@@ -105,13 +105,13 @@
         <ul class="highlights" aria-hidden="true">
           <li v-for="n in locked.highlights" :key="n">{{ FILLER_TITLE }}</li>
         </ul>
-        <v-icon class="report-locked__icon">mdi-lock-outline</v-icon>
+        <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
       </NuxtLink>
     </template>
 
     <!-- A free preview: what the full report adds, and how to get it -->
     <div v-if="report.locked" class="report-card report-locked">
-      <v-icon size="28" color="#818cf8">mdi-lock-outline</v-icon>
+      <AppIcon name="mdi-lock-outline" size="28" color="#818cf8" />
       <strong>{{ t("toolsAi.lockedTitle") }}</strong>
       <LandingButton
         :to="subscribeLink"

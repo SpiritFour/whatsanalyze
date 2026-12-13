@@ -257,13 +257,12 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ["~/assets/reset.css", "~/assets/vuetify.scss", "~/assets/variables.scss"],
+  css: ["~/assets/reset.css", "~/assets/tailwind.css", "~/assets/variables.scss"],
 
   modules: [
     "@pinia/nuxt",
     "pinia-plugin-persistedstate/nuxt",
     "@nuxtjs/tailwindcss",
-    "vuetify-nuxt-module",
     "@nuxt/content",
     "@nuxtjs/i18n",
     "@vite-pwa/nuxt",
@@ -272,12 +271,7 @@ export default defineNuxtConfig({
   ],
 
   tailwindcss: {
-    // Not injected globally: Tailwind's utilities are only used by the
-    // results, the tools and /wrapped, and 37 KB gzipped of render-blocking
-    // CSS on the landing page for components nobody has opened yet was the
-    // single biggest thing left in front of the first paint. The components
-    // that opt in (.wa-scope / .wrapped-scope) import it themselves, so it
-    // travels in their chunk.
+    // assets/tailwind.css is in `css` above, after the reset.
     cssPath: false,
     configPath: "tailwind.config.mjs",
     exposeConfig: false,
@@ -288,44 +282,11 @@ export default defineNuxtConfig({
     storesDirs: ["./stores/**"],
   },
 
-  vuetify: {
-    moduleOptions: {
-      prefixComposables: true,
-      styles: { utilities: false },
-    },
-    vuetifyOptions: {
-      // The set itself is registered in plugins/vuetify-icons.js: naming one
-      // here is what makes the module inject @mdi/font's stylesheet.
-      icons: false,
-      theme: {
-        defaultTheme: "light",
-        themes: {
-          light: {
-            dark: false,
-            colors: {
-              primary: "#1976d2",
-              secondary: "#ff8f00",
-              accent: "#424242",
-              info: "#26a69a",
-              warning: "#ffc107",
-              error: "#dd2c00",
-              success: "#00e676",
-            },
-          },
-        },
-      },
-    },
-  },
-
   i18n: {
     baseUrl,
     // The messages' URL changes with any text (config/i18n-messages-hash.js),
     // so a cached copy from before a deploy is never read by the new pages.
-    serverRoutePrefix: `/_i18n/${i18nMessagesHash(
-      resolve("."),
-      JSON.parse(fs.readFileSync(resolve("node_modules/vuetify/package.json")))
-        .version,
-    )}`,
+    serverRoutePrefix: `/_i18n/${i18nMessagesHash(resolve("."))}`,
     defaultLocale: "en",
     strategy: "prefix_except_default",
     // GitHub Pages serves each prerendered page/index.html at page/ and 301s

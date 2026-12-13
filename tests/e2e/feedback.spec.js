@@ -20,7 +20,7 @@ test("the feedback form sends what was filled in", async ({ page }) => {
   await dialog.getByRole("textbox", { name: "E-mail" }).fill("mia@example.com");
   await dialog.getByRole("textbox", { name: "Text" }).fill("Love the PDF");
   await send.click();
-  await expect(dialog.locator(".v-messages__message")).not.toHaveCount(0);
+  await expect(dialog.getByRole("alert")).not.toHaveCount(0);
   expect(writes).toHaveLength(0);
 
   await dialog.getByRole("button", { name: "Rating 5 of 5" }).click();

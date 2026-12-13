@@ -3,7 +3,7 @@
     <details v-for="item in items" :key="item.q" class="landing-faq__item">
       <summary class="landing-faq__question">
         {{ item.q }}
-        <v-icon class="landing-faq__chevron" size="20">mdi-plus</v-icon>
+        <AppIcon name="mdi-plus" class="landing-faq__chevron" size="20" />
       </summary>
       <p class="landing-faq__answer">{{ item.a }}</p>
     </details>

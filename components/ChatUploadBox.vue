@@ -49,7 +49,7 @@
         @click="notePicker('box_icon')"
       >
         <span class="chat-upload__bubble">
-          <v-icon size="30" color="#21a68d">mdi-tray-arrow-down</v-icon>
+          <AppIcon name="mdi-tray-arrow-down" size="30" color="#21a68d" />
         </span>
         <span
           class="chat-upload__title"
@@ -62,7 +62,7 @@
 
       <!-- The chat on screen below, when the page shows one (the tools) -->
       <p v-if="current" class="chat-upload__current" role="status">
-        <v-icon size="16" color="#21a68d">mdi-check-decagram</v-icon>
+        <AppIcon name="mdi-check-decagram" size="16" color="#21a68d" />
         <span class="file-name">{{ current.name }}</span>
         <span class="chat-upload__current-meta mono-label">
           {{ current.meta }}
@@ -77,7 +77,7 @@
           @click="openFlow(1)"
         >
           {{ t(cta) }}
-          <v-icon size="20">mdi-arrow-right</v-icon>
+          <AppIcon name="mdi-arrow-right" size="20" />
         </button>
       </div>
 
@@ -89,7 +89,7 @@
         data-testid="upload-sample"
         @click="sampleFromBox"
       >
-        <v-icon size="18">mdi-play-circle-outline</v-icon>
+        <AppIcon name="mdi-play-circle-outline" size="18" />
         {{ t("uploadFlow.sample") }}
       </button>
 
@@ -101,16 +101,19 @@
         data-testid="upload-direct"
         @click="notePicker('direct')"
       >
-        <v-icon size="18">mdi-tray-arrow-up</v-icon>
+        <AppIcon name="mdi-tray-arrow-up" size="18" />
         {{ t("uploadFlow.direct") }}
       </label>
     </div>
 
     <!-- What went wrong, with the way to the export steps -->
     <div v-if="error && !loading" class="chat-upload__error" role="alert">
-      <v-icon color="#dd2c00" size="18" class="mr-1">
-        mdi-alert-circle-outline
-      </v-icon>
+      <AppIcon
+        name="mdi-alert-circle-outline"
+        color="#dd2c00"
+        size="18"
+        class="mr-1"
+      />
       <!-- eslint-disable-next-line vue/no-v-html -- our own translations -->
       <span v-if="errorHtml" v-html="error"></span>
       <span v-else>{{ error }}</span>

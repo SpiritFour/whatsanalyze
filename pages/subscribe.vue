@@ -110,7 +110,11 @@
         gone through, and the "activating" note sat below the fold.
       -->
       <div v-else-if="returningFromCheckout" class="apple-card activating-card">
-        <v-progress-circular indeterminate color="#21a68d" size="36" />
+        <span
+          role="progressbar"
+          :aria-label="$t('subscribePage.activating')"
+          class="inline-block h-9 w-9 animate-spin rounded-full border-4 border-solid border-[rgba(33,166,141,0.2)] border-t-[#21a68d]"
+        ></span>
         <p class="card-subtext">{{ $t("subscribePage.activating") }}</p>
       </div>
 
