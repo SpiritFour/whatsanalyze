@@ -22,7 +22,6 @@
     "serve:e2e": "serve dist --listen 4173 --no-port-switching",
     "test:generated": "node scripts/verify-generated-site.js",
     "test:scripts": "node --test 'scripts/**/*.test.mjs'",
-    "ai-review": "node scripts/ai-review/post.mjs",
     "pr-facts": "node scripts/release-check/pr-facts.mjs",
     "ios:web": "node scripts/ios-sim/web.mjs",
     "local": "pnpm build:e2e && NUXT_ENV_LOCAL=1 nuxt preview",
