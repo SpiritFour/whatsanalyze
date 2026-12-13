@@ -11,13 +11,13 @@
 - **Before a PR can merge** (docs/release-process.md), these checks must be
   green: `ci` (lint, unit tests, build), `e2e` (Playwright), `release-gate`
   (no GA4 event disappears).
-- Agents never add the `release-override` label; only a partner does.
-- Never force-push `main`. Agents don't merge into `main` unless a partner
+- Agents never add the `release-override` label; only a loot goblin does.
+- Never force-push `main`. Agents don't merge into `main` unless a loot goblin
   tells them to.
 
 ## Guardrails
 
-Four people build this with different agents. These rules keep one agent
+The four loot goblins build this with different agents. These rules keep one agent
 from quietly undoing what another person decided. Decisions, numbers and
 other business context live in the private repo
 `SpiritFour/whatsanalyze-internal`; clone it next to this one
@@ -37,7 +37,7 @@ other business context live in the private repo
 - **Decisions live in `../whatsanalyze-internal/decisions/decisions.md`.**
   Don't reverse one in code; raise it with the others.
 - **Anyone can decide, if the PR carries the case.** There are no code
-  owners. Each of the four may change any part and merge it, once the PR
+  owners. Each loot goblin may change any part and merge it, once the PR
   states the reasoning, the expected effect and what it removes.
 - **Production data is read-only for agents.** GA4, Search Console, Sentry,
   Stripe live mode and the production Firebase project are for reading.

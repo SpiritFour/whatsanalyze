@@ -30,7 +30,7 @@ ios-web:
 	pnpm ios:web $(ARGS)
 
 # Edit the shared secrets in ../whatsanalyze-internal/secrets (its
-# ops/secrets.md). ENV=prod for the partners-only file.
+# ops/secrets.md). ENV=prod for the loot-goblins-only file.
 ENV ?= dev
 secrets:
 	cd "$$(dirname "$$(git rev-parse --path-format=absolute --git-common-dir)")/../whatsanalyze-internal" && GOOGLE_CLOUD_QUOTA_PROJECT=sheep-it-secrets sops edit secrets/whatsanalyze.$(ENV).env

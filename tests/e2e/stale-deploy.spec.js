@@ -195,6 +195,52 @@ test.describe("a page from before a deploy", () => {
     await expect(page).toHaveURL(/\/impressum\/$/);
   });
 
+  test("keeps an analysed chat when a link's page script fails to prefetch @ios", async ({
+    page,
+  }) => {
+    let failing = false;
+    const documents = [];
+    await page.route("**/*", async (route) => {
+      const request = route.request();
+      if (request.resourceType() === "document") {
+        const url = new URL(request.url());
+        documents.push(url.pathname + url.search);
+        return route.fallback();
+      }
+      if (failing && new URL(request.url()).pathname.startsWith("/_nuxt/")) {
+        return route.fulfill({ status: 404, body: "" });
+      }
+      return route.fallback();
+    });
+
+    await page.goto("/");
+    await page
+      .locator("#dropzone-slot .file-handler")
+      .getByRole("button", { name: "See a sample chat" })
+      .click();
+    await expectAnalysis(page);
+    // A deploy replaced every script the page has not loaded yet, and a link
+    // scrolled into view prefetches its page, the way NuxtLink does.
+    failing = true;
+    const prefetchFailed = await page.evaluate(async () => {
+      const nuxtApp = window.useNuxtApp();
+      nuxtApp.callHook("link:prefetch", "/impressum/");
+      const { matched } = nuxtApp.$router.resolve("/impressum/");
+      try {
+        await matched[0].components.default();
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    expect(prefetchFailed).toBe(true);
+    // Long enough for a reload to have started, were there one.
+    await page.waitForTimeout(3000);
+
+    expect(documents).toEqual(["/"]);
+    await expectAnalysis(page);
+  });
+
   test("loads itself again when its translations are gone, and shows texts, not keys @ios", async ({
     page,
   }) => {
