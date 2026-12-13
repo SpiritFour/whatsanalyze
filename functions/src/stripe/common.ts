@@ -17,6 +17,21 @@ export const oneTimePriceId = defineString("ONE_TIME_PRICE_ID");
 // shown. A Stripe price cannot be edited, so a new amount means a new price id
 // here, in nuxt.config.js and in every .env.* — all of which are per mode.
 export const introCouponId = defineString("INTRO_COUPON_ID");
+// Ultra, the plan above Pro: its own price and first-month coupon, and a
+// bigger first-month coupon for someone who already pays for Pro
+// (ULTRA_PRICE, ULTRA_INTRO_PRICE, ULTRA_UPGRADE_PRICE in utils/pricing.ts).
+export const ultraPriceId = defineString("ULTRA_PRICE_ID", { default: "" });
+export const ultraIntroCouponId = defineString("ULTRA_INTRO_COUPON_ID", {
+  default: "",
+});
+export const ultraUpgradeCouponId = defineString("ULTRA_UPGRADE_COUPON_ID", {
+  default: "",
+});
+
+export type Plan = "pro" | "ultra";
+/** The plan a subscription's price sells. Anything that isn't Ultra is Pro. */
+export const planOfPrice = (priceId?: string | null): Plan =>
+  priceId && priceId === ultraPriceId.value() ? "ultra" : "pro";
 export const appName = defineString("APP_NAME");
 const allowedOrigins = defineString("ALLOWED_ORIGINS");
 

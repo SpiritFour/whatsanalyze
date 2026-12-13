@@ -245,6 +245,8 @@ export default defineNuxtConfig({
       stripePriceId: local
         ? "price_1UGehh74KJ57kF2woEzDq1UR"
         : "price_1UGedRL4rDqbYflomrrqwaYy",
+      // Ultra (ULTRA_PRICE_ID in functions/.env.*). Empty: Ultra isn't offered.
+      stripeUltraPriceId: local ? "price_1UmEci74KJ57kF2wv9vxSOQJ" : "",
       // Where a share picture's page lives, so a link to a reading can show
       // the picture as its preview (functions/src/ai/sharePicture.ts). The
       // site itself is static and can't serve one per link (firebase.share.json).

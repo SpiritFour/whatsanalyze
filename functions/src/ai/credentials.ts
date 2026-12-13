@@ -13,6 +13,7 @@ import {
   lookupActiveSubscriptionByEmail,
   lookupSubscription,
 } from "../stripe/verifySubscription";
+import type { Plan } from "../stripe/common";
 import { lookupPaypalSubscription } from "../paypal/verifyPaypalSubscription";
 import { verifyEntitlement } from "../app/entitlement";
 import { APPLE_ROOT_CA_G3 } from "../appstore/appleRoots";
@@ -31,7 +32,8 @@ import {
  *     code gave it (app/unlock.ts);
  *   - anyone else: the free preview.
  *
- * Each Pro kind gets the same daily allowance (AI_DAILY_LIMIT). A website
+ * Each Pro kind gets the same daily allowance (AI_DAILY_LIMIT); Ultra, sold
+ * on the website only, gets AI_ULTRA_DAILY_LIMIT. A website
  * subscriber using the app shares the one allowance of their subscription.
  */
 
@@ -69,7 +71,7 @@ const PAYPAL_SUBSCRIPTION_ID = /^I-[A-Z0-9]+$/i;
 
 export type Caller =
   | { kind: "preview" }
-  | { kind: "web" | "web-app" | "appstore"; allowanceId: string };
+  | { kind: "web" | "web-app" | "appstore"; allowanceId: string; plan: Plan };
 
 export interface CallerCredentials {
   email?: string;
@@ -162,7 +164,11 @@ async function appStoreCaller(jws: string): Promise<Caller> {
     logger.warn("App Store subscription no longer active", { environment });
     throw new HttpsError("permission-denied", "not_subscribed");
   }
-  return { kind: "appstore", allowanceId: `appstore_${originalTransactionId}` };
+  return {
+    kind: "appstore",
+    allowanceId: `appstore_${originalTransactionId}`,
+    plan: "pro",
+  };
 }
 
 async function entitlementCaller(token: string): Promise<Caller> {
@@ -183,7 +189,11 @@ async function entitlementCaller(token: string): Promise<Caller> {
   // replaced by a new one still counts.
   const active = await lookupActiveSubscriptionByEmail(check.payload.email);
   if (!active) throw new HttpsError("permission-denied", "not_subscribed");
-  return { kind: "web-app", allowanceId: active.subscriptionId };
+  return {
+    kind: "web-app",
+    allowanceId: active.subscriptionId,
+    plan: active.plan,
+  };
 }
 
 /** Who is asking, or a thrown "not_subscribed" for credentials that don't hold. */
@@ -200,5 +210,9 @@ export async function resolveCaller(
     : await lookupSubscription(email, subscriptionId);
   if (!result.isValid)
     throw new HttpsError("permission-denied", "not_subscribed");
-  return { kind: "web", allowanceId: subscriptionId };
+  return {
+    kind: "web",
+    allowanceId: subscriptionId,
+    plan: "plan" in result && result.plan === "ultra" ? "ultra" : "pro",
+  };
 }

@@ -6,6 +6,8 @@ export interface SubscriptionData {
   customerName?: string;
   expiresAt: string;
   customerId?: string;
+  /** Older stored logins have none: Pro. */
+  plan?: "pro" | "ultra";
 }
 
 interface SubscriptionStoreState {
@@ -45,6 +47,9 @@ export const useSubscriptionStore = defineStore("subscription", {
     },
     getCustomerId(state: SubscriptionStoreState) {
       return state.subscription?.customerId;
+    },
+    isUltra(state: SubscriptionStoreState): boolean {
+      return state.subscription?.plan === "ultra";
     },
     isSubscriptionValid(state: SubscriptionStoreState): boolean {
       if (!state.subscription?.expiresAt) return false;
@@ -105,6 +110,7 @@ export const useSubscriptionStore = defineStore("subscription", {
           customerName?: string;
           expiresAt?: string;
           customerId?: string;
+          plan?: "pro" | "ultra";
         };
 
         if (data.isValid && data.expiresAt) {
@@ -114,6 +120,7 @@ export const useSubscriptionStore = defineStore("subscription", {
             customerName: data.customerName,
             expiresAt: data.expiresAt,
             customerId: data.customerId,
+            plan: data.plan,
           });
         } else {
           this.clearSubscription();

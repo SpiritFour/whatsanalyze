@@ -388,6 +388,14 @@ export default {
     planTier: "Pro-Zugang",
     firstMonth: "erster Monat",
     followOn: "danach {price} / Monat",
+    planLabel: "Tarif",
+    ultraTitle: "Unsere stärkste KI",
+    ultraText:
+      "Alles aus Pro, mit {n} KI-Analysen und Coach-Antworten am Tag. Deine ersten {strong} Analysen jeden Tag schreibt unser stärkstes KI-Modell.",
+    ultraCta: "Ultra holen",
+    upgradeTitle: "Teste Ultra für {price} im ersten Monat",
+    upgradeText:
+      "Das sind {off} Rabatt für Pro-Abonnenten, danach {price} / Monat. Dein Pro endet mit dem bereits bezahlten Monat und verlängert sich nicht.",
     fromAiTitle: "Deine Auswertung wartet auf dich",
     fromAiText:
       "Schließ das Abo ab, und du landest direkt wieder dort – der vollständige Bericht wird sofort erstellt.",

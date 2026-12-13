@@ -386,6 +386,14 @@ export default {
     planTier: "Pro Access",
     firstMonth: "first month",
     followOn: "then {price} / month",
+    planLabel: "Plan",
+    ultraTitle: "Our most capable AI",
+    ultraText:
+      "Everything in Pro, with {n} AI readings and coach answers a day. Your first {strong} readings each day come from our most capable AI model.",
+    ultraCta: "Get Ultra",
+    upgradeTitle: "Try Ultra for {price} the first month",
+    upgradeText:
+      "That's {off} off for Pro subscribers, then {price} / month. Your Pro ends with the month you've already paid for and doesn't renew.",
     fromAiTitle: "Your reading is waiting for you",
     fromAiText:
       "Subscribe and you go straight back to it, and the full report is made right away.",
