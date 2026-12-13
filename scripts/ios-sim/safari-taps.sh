@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Real taps in the iOS Simulator's Safari (XCUITest), for the flows WebDriver
-# can't tap: today pdf-download (#570). Serves dist/ on 4380, stages the
+# can't tap: pdf-download (#570), pdf-print (#554) and share. Serves dist/ on 4380, stages the
 # made-up chats in Files, runs the UI tests, then checks Files for the PDF.
 #
 #   pnpm build:e2e && scripts/ios-sim/safari-taps.sh

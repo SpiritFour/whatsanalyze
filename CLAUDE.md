@@ -64,9 +64,11 @@ on a macOS runner with an iOS simulator.
 
 - `simulator`: the scripted checks (`big-chat`, `ai-start`) through
   WebDriver.
-- `taps`: the PDF download with real taps (XCUITest,
-  `scripts/ios-sim/safari-taps.sh`): the chat picked in the native file
-  picker, the free preview's PDF through the share sheet into Files (#570).
+- `taps`: real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
+  chat picked in the native file picker, the free preview's PDF through the
+  share sheet into Files (#570), Print through the share sheet to the print
+  options (#554), and a results card's Share to the share sheet with an
+  image.
 
 When they pass, nothing more is needed: no hand or agent check, and no
 need to repeat them locally. When one fails, read the job summary and the
@@ -78,20 +80,11 @@ pnpm build:e2e && pnpm ios:web --checks big-chat,ai-start
 pnpm build:e2e && scripts/ios-sim/safari-taps.sh   # needs xcodegen
 ```
 
-Print and the share sheet behave differently only on an iPhone: desktop
-WebKit and the `@ios` Playwright job pass where iOS fails (#554). CI doesn't
-tap them yet. When a PR changes one of those paths, tap that flow yourself
-in the iOS Simulator, don't ask someone to try it on a phone:
-
-```bash
-pnpm build:e2e
-pnpm ios:web --checks none --stage-fixtures --open /tools/whatsapp-to-pdf/
-```
-
-Take a screenshot of each step, fix and run it again. The file picker needs
-this only when a PR changes an `accept` attribute or the upload input: iOS
-greys out files whose type it can't match. Other file import changes are
-covered by `taps` and the `@ios` Playwright tests.
+When a PR changes one of these flows, change the test in
+`scripts/ios-sim/safari-taps/UITests/` with it, rather than tapping it by
+hand. The same goes for an `accept` attribute or the upload input: iOS
+greys out files whose type it can't match, so add a fixture of the new type
+to the picker test.
 
 `voice` is a scripted check that CI leaves out because of its 77 MB model
 download. Run `pnpm ios:web --checks voice` when a PR touches voice
