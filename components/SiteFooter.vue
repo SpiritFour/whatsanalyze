@@ -101,6 +101,12 @@
       </p>
     </div>
   </footer>
+
+  <!-- Both layouts end with this footer. Only the browser knows whether
+       the visitor has already answered. -->
+  <ClientOnly>
+    <LazyConsentBanner v-if="bannerOpen" />
+  </ClientOnly>
 </template>
 
 <script setup>
@@ -110,7 +116,7 @@ import { useConsent } from "~/composables/useConsent";
 const { t } = useI18n();
 const localePath = useLocalePath();
 const { allTools } = useToolsNav();
-const { openSettings } = useConsent();
+const { bannerOpen, openSettings } = useConsent();
 
 const guides = computed(() => [
   {

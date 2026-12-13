@@ -3,13 +3,11 @@ import { readConsent, writeConsent } from "~/utils/consent";
 export type ConsentChoice = "granted" | "denied";
 
 /**
- * The analytics banner's state, shared by the banner, the layouts that show
- * it, the footer link that brings it back and the GA plugin that acts on the
- * answer. The answer itself lives in utils/consent.js.
+ * The banner, the footer and the GA plugin share this state.
+ * The answer itself lives in utils/consent.js.
  *
- * Both start empty on the server: the answer is in the browser, so the
- * banner can only be decided there, after hydration (the layouts wrap it in
- * <ClientOnly>).
+ * Both values start empty on the server. SiteFooter wraps the banner in
+ * <ClientOnly> so the browser can read the stored answer before showing it.
  */
 export function useConsent() {
   /** null until the visitor answers. */
