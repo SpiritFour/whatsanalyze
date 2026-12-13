@@ -69,7 +69,7 @@ TEST_RUNNER_SITE_URL="http://localhost:$PORT" xcodebuild test \
   -destination "id=$udid" -derivedDataPath "$OUT/derived" \
   -resultBundlePath "$OUT/SafariTaps.xcresult" \
   CODE_SIGNING_ALLOWED=YES >"$OUT/xcodebuild.log" 2>&1 || status=$?
-grep -E "Test Case|error:|failed|passed" "$OUT/xcodebuild.log" | tail -20 || true
+grep -E "^Test Case|: error:" "$OUT/xcodebuild.log" | tail -20 || true
 
 # The screenshots the tests took, as PNGs.
 xcrun xcresulttool export attachments --path "$OUT/SafariTaps.xcresult" \

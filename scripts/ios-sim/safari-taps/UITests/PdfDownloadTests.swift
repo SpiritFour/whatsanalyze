@@ -43,9 +43,19 @@ final class PdfDownloadTests: XCTestCase {
     tapIfPresent("Skip", exactly: true, timeout: 30)
 
     // First tap makes the PDF, the button then says "Save PDF".
-    tap(find("Download free preview", scroll: true, timeout: 120))
-    shot("download-tapped")
-    let save = find("Save PDF", timeout: 240)
+    // A tap that lands while the page still scrolls only stops it, so tap
+    // again while the button hasn't changed. It's disabled while the PDF is
+    // made, so a tap then starts nothing.
+    let download = find("Download free preview", scroll: true, timeout: 120)
+    var save = query("Save PDF", exactly: false)
+    for attempt in 0..<4 where !save.exists {
+      bringIntoView(download)
+      if download.exists && download.isHittable { tap(download) }
+      if attempt == 0 { shot("download-tapped") }
+      save = query("Save PDF", exactly: false)
+      _ = save.waitForExistence(timeout: 60)
+    }
+    save = find("Save PDF", timeout: 5)
     shot("save-ready")
 
     // Second tap: the share sheet, with the PDF.
@@ -124,7 +134,7 @@ final class PdfDownloadTests: XCTestCase {
     let deadline = Date().addingTimeInterval(timeout)
     var element = query(text, exactly: exactly)
     while scroll && !(element.exists && element.isHittable) && Date() < deadline {
-      safari.webViews.firstMatch.swipeUp(velocity: .slow)
+      scrollPage(down: true, by: 400)
       element = query(text, exactly: exactly)
     }
     if !element.waitForExistence(timeout: max(1, deadline.timeIntervalSinceNow)) {
@@ -133,6 +143,25 @@ final class PdfDownloadTests: XCTestCase {
         file: file, line: line)
     }
     return element
+  }
+
+  /// Scrolls toward `element` in short drags until it can be tapped.
+  private func bringIntoView(_ element: XCUIElement) {
+    let page = safari.webViews.firstMatch
+    for _ in 0..<12 where element.exists && !element.isHittable {
+      scrollPage(down: element.frame.midY > page.frame.midY, by: 250)
+    }
+  }
+
+  /// Drags the page along its left margin: a drag in the middle can land in
+  /// a box that scrolls on its own, like the chat preview. The hold at the
+  /// end stops the page there, so a tap right after isn't spent on momentum.
+  private func scrollPage(down: Bool, by points: CGFloat) {
+    let start = safari.webViews.firstMatch.coordinate(
+      withNormalizedOffset: CGVector(dx: 0.03, dy: 0.6))
+    let end = start.withOffset(CGVector(dx: 0, dy: down ? -points : points))
+    start.press(
+      forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
   }
 
   private func query(_ text: String, exactly: Bool) -> XCUIElement {
