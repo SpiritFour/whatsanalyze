@@ -1009,6 +1009,18 @@ export default {
     faqEyebrow: "Bon à savoir",
     aboutEyebrow: "Qui nous sommes",
     ctaTitle: "Prêt à découvrir votre conversation ?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "Ce que tu obtiens",
+      pdfTitle: "Chat en PDF",
+      pdfText: "Chaque message, prêt à imprimer et à garder.",
+      aiEyebrow: "Idée cadeau par l'IA",
+      aiQuestion: "Quel serait le meilleur cadeau pour ton interlocuteur ?",
+      aiCta: "Demande à l'IA",
+      chartsTitle: "Graphiques et stats",
+      chartsText: "Qui écrit le plus, quand et sur quoi.",
+    },
   },
   metaJsonRequired:
     "Choisis JSON lors de l’export depuis Facebook, Messenger ou Instagram, puis ouvre le fichier JSON ou ZIP.",

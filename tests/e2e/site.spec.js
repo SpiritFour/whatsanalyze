@@ -106,6 +106,20 @@ test.describe("the analyzer", () => {
     });
   }
 
+  test("takes the feature row's PDF and charts to their sections", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByTestId("home-feature-pdf").click();
+    await expect(page.locator("#home-pdf")).toBeInViewport();
+    await page.getByTestId("home-feature-charts").click();
+    await expect(
+      page.getByRole("heading", {
+        name: "Charts That Tell the Story of Your Chat",
+      }),
+    ).toBeInViewport();
+  });
+
   test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({
     page,
   }) => {

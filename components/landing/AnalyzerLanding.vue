@@ -1,7 +1,6 @@
 <template>
   <div
     class="landing-page home-landing"
-    :class="{ 'home-landing--intro': !isShowingChats }"
     :style="{ '--messenger-brand': selectedMessenger.color }"
   >
     <!-- Mounted at once, so a buyer back from checkout sees their payment
@@ -29,72 +28,82 @@
       </div>
     </div>
 
-    <LandingHero
-      :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
-      :subtitle="
-        useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
-      "
-    >
-      <template #title>
-        <span v-if="useLandingCopy"
-          >{{ brandedTitle.before
-          }}<span :style="{ color: selectedMessenger.color }">{{
-            brandedTitle.name
-          }}</span
-          >{{ brandedTitle.after }}</span
-        >
-        <i18n-t
-          v-else
-          keypath="homeLanding.heroTitle"
-          tag="span"
-          scope="global"
-        >
-          <template #messenger>
-            <MessengerWord
-              :names="messengerNames"
-              :colors="messengerColors"
-              :index="activeMessengerIndex"
-            />
-          </template>
-        </i18n-t>
-      </template>
-      <template #after-title>
-        <MessengerLogos
-          v-model="pickedMessenger"
-          :page-messenger="landingMessenger?.id"
-        />
-      </template>
-      <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
-        <p class="home-upload__specs">
-          <AppIcon name="mdi-lock-outline" size="14" color="#25d366" />
-          <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
-        </p>
-        <FileHandler
-          :offer-sample="!isShowingChats"
-          :messenger="selectedMessenger"
-          :exclude-chat-id="newChat ? library.idFor(messages) : null"
-          @hide_explanation="isShowingChats = $event"
-          @new_messages="uploadedMessages"
-          @open="openSaved"
-          @me="setMe"
-        >
-        </FileHandler>
+    <!-- Before a chat is open, the hero and the features under it fill the
+         first screen. -->
+    <div class="home-intro" :class="{ 'home-intro--full': !isShowingChats }">
+      <LandingHero
+        :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
+        :subtitle="
+          useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
+        "
+      >
+        <template #title>
+          <span v-if="useLandingCopy"
+            >{{ brandedTitle.before
+            }}<span :style="{ color: selectedMessenger.color }">{{
+              brandedTitle.name
+            }}</span
+            >{{ brandedTitle.after }}</span
+          >
+          <i18n-t
+            v-else
+            keypath="homeLanding.heroTitle"
+            tag="span"
+            scope="global"
+          >
+            <template #messenger>
+              <MessengerWord
+                :names="messengerNames"
+                :colors="messengerColors"
+                :index="activeMessengerIndex"
+              />
+            </template>
+          </i18n-t>
+        </template>
+        <template #after-title>
+          <MessengerLogos
+            v-model="pickedMessenger"
+            :page-messenger="landingMessenger?.id"
+          />
+        </template>
+        <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
+          <p class="home-upload__specs">
+            <AppIcon name="mdi-lock-outline" size="14" color="#25d366" />
+            <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
+          </p>
+          <FileHandler
+            :offer-sample="!isShowingChats"
+            :messenger="selectedMessenger"
+            :exclude-chat-id="newChat ? library.idFor(messages) : null"
+            @hide_explanation="isShowingChats = $event"
+            @new_messages="uploadedMessages"
+            @open="openSaved"
+            @me="setMe"
+          >
+          </FileHandler>
 
-        <LibraryStatus
-          v-if="isShowingChats"
-          :messages="messages"
-          :source="source"
-          :sample="isSample"
-          surface="home"
-        />
+          <LibraryStatus
+            v-if="isShowingChats"
+            :messages="messages"
+            :source="source"
+            :sample="isSample"
+            surface="home"
+          />
 
-        <p v-if="isSubscriptionValid" class="home-upload__subscriber">
-          <AppIcon name="mdi-star-circle-outline" size="18" color="#60d8bd" />
-          Thanks for supporting us. You can download unlimited PDF's for free.
-          <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
-        </p>
+          <p v-if="isSubscriptionValid" class="home-upload__subscriber">
+            <AppIcon name="mdi-star-circle-outline" size="18" color="#60d8bd" />
+            Thanks for supporting us. You can download unlimited PDF's for free.
+            <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
+          </p>
+        </div>
+      </LandingHero>
+      <div
+        v-if="!isShowingChats && !useLandingCopy"
+        class="home-intro__features"
+      >
+        <HomeFeatures />
       </div>
-    </LandingHero>
+    </div>
 
     <LandingSection
       v-if="isShowingChats"
@@ -138,6 +147,7 @@
     <template v-if="!isShowingChats">
       <LandingSection
         v-if="!useLandingCopy"
+        id="home-charts"
         theme="light"
         :title="$t('homeLanding.previewTitle')"
         :text="$t('homeLanding.previewText')"
@@ -182,6 +192,7 @@
 
       <!--      PDF -->
       <LandingSection
+        id="home-pdf"
         theme="white"
         :eyebrow="$t('homeLanding.pdfEyebrow')"
         :text="$t('homeLanding.pdfText')"
@@ -314,6 +325,7 @@ import { parseChatFile, useSharedChat } from "~/composables/useChatTool";
 import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
+import HomeFeatures from "~/components/landing/HomeFeatures.vue";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 
 // The chart maths (and moment) load with the first chat, not with the page.
@@ -326,6 +338,7 @@ export default {
     MessengerWord,
     MessengerExportSteps,
     MessengerLabel,
+    HomeFeatures,
   },
   props: {
     landingTitle: { type: String, default: "" },
@@ -938,14 +951,42 @@ export default {
   }
 }
 
-// Before a chat is open the hero fills the first screen, so the first thing
-// read is its title and the upload box, not the heading of the section under
-// it. svh is the screen with the browser's bars showing, so the page does not
-// jump when they hide; vh is for browsers without it. A hero with more in it
-// than fits just grows.
-.home-landing--intro :deep(.landing-hero) {
+// Before a chat is open the hero and its features fill the first screen, so
+// the first thing read is its title and the upload box, not the heading of the
+// section under it. svh is the screen with the browser's bars showing, so the
+// page does not jump when they hide; vh is for browsers without it. A hero
+// with more in it than fits just grows.
+.home-intro {
+  background: #0d1418;
+}
+
+.home-intro--full {
+  display: flex;
+  flex-direction: column;
   min-height: calc(100vh - var(--wa-header-height));
   min-height: calc(100svh - var(--wa-header-height));
+}
+
+// The features sit at the foot of that screen, whatever room the hero leaves.
+.home-intro__features {
+  margin-top: auto;
+  padding: 0 1rem clamp(1.25rem, 4vh, 2.5rem);
+}
+
+// On a phone the row has to fit under the subtitle on the first screen.
+@media (max-width: 599px) {
+  .home-intro--full :deep(.landing-hero) {
+    padding-bottom: 1rem;
+  }
+
+  .home-intro__features {
+    padding-bottom: 0.75rem;
+  }
+}
+
+#home-charts,
+#home-pdf {
+  scroll-margin-top: 6rem;
 }
 
 // On a phone the upload and sample buttons sat below the first screen: on a

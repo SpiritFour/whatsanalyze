@@ -1354,6 +1354,18 @@ export default {
     faqEyebrow: "जानने लायक बातें",
     aboutEyebrow: "हम कौन हैं",
     ctaTitle: "अपनी चैट देखने के लिए तैयार हैं?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "आपको क्या मिलता है",
+      pdfTitle: "चैट PDF में",
+      pdfText: "हर मैसेज, प्रिंट करने और सँभालकर रखने के लिए तैयार।",
+      aiEyebrow: "AI से गिफ्ट आइडिया",
+      aiQuestion: "आपके चैट पार्टनर के लिए सबसे अच्छा तोहफ़ा क्या होगा?",
+      aiCta: "AI से पूछें",
+      chartsTitle: "चार्ट और आँकड़े",
+      chartsText: "कौन सबसे ज़्यादा लिखता है, कब और किस बारे में।",
+    },
   },
   metaJsonRequired:
     "Facebook, Messenger या Instagram में अपना एक्सपोर्ट माँगते समय JSON चुनें, फिर JSON फ़ाइल या ZIP खोलें।",

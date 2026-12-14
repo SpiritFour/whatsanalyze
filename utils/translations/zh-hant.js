@@ -1265,6 +1265,18 @@ export default {
     faqEyebrow: "你應該知道的事",
     aboutEyebrow: "我們是誰",
     ctaTitle: "準備好查看你自己的聊天了嗎？",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "你會得到什麼",
+      pdfTitle: "聊天轉成 PDF",
+      pdfText: "每一則訊息，都能列印保存。",
+      aiEyebrow: "AI 禮物點子",
+      aiQuestion: "送給聊天對象最好的禮物會是什麼？",
+      aiCta: "問問 AI",
+      chartsTitle: "圖表與統計",
+      chartsText: "誰傳最多、什麼時候、聊些什麼。",
+    },
   },
   metaJsonRequired:
     "在 Facebook、Messenger 或 Instagram 中請求匯出時，請選擇 JSON，然後開啟 JSON 檔案或 ZIP。",

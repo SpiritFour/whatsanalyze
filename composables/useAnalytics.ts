@@ -670,6 +670,8 @@ export const analyticsTools = {
       | "compare_cloud"
       | "pdf_tool"
       | "wrapped"
+      // The home page's feature row: to its charts section
+      | "charts"
       | "other",
   ) {
     trackEvent("tool_cta_click", {
