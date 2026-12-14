@@ -71,6 +71,7 @@
         <FileHandler
           :offer-sample="!isShowingChats"
           :messenger="selectedMessenger"
+          :exclude-chat-id="newChat ? library.idFor(messages) : null"
           @hide_explanation="isShowingChats = $event"
           @new_messages="uploadedMessages"
           @open="openSaved"
@@ -79,7 +80,7 @@
         </FileHandler>
 
         <LibraryStatus
-          v-if="isShowingChats && messages"
+          v-if="isShowingChats"
           :messages="messages"
           :source="source"
           :sample="isSample"
@@ -101,27 +102,32 @@
       :reveal="false"
     >
       <!-- A long chat takes seconds to lay out after the box already says
-           "Done!", and this section used to sit white the whole time. -->
-      <div
-        v-if="preparing"
-        class="home-results-loading"
-        role="status"
-        data-testid="results-loading"
-      >
-        <span class="home-results-loading__spinner" aria-hidden="true"></span>
-        <span>{{ $t("preparingAnalysis") }}</span>
+           "Done!", and this section used to sit white the whole time. It
+           lies over the results rather than above them, so they don't jump
+           up when it goes. -->
+      <div class="home-results">
+        <div
+          v-if="preparing"
+          class="home-results-loading"
+          role="status"
+          data-testid="results-loading"
+        >
+          <span class="home-results-loading__spinner" aria-hidden="true"></span>
+          <span>{{ $t("preparingAnalysis") }}</span>
+        </div>
+        <LazyChartsResults
+          ref="results"
+          :class="{ invisible: preparing }"
+          :attachments="attachments"
+          :chat="chat"
+          :source="source"
+          :source-name="sourceName"
+          :messenger="chatMessenger"
+          :sample="isSample"
+          :is-valid-subscription="isSubscriptionValid"
+          @rendered="preparing = false"
+        />
       </div>
-      <LazyChartsResults
-        ref="results"
-        :attachments="attachments"
-        :chat="chat"
-        :source="source"
-        :source-name="sourceName"
-        :messenger="chatMessenger"
-        :sample="isSample"
-        :is-valid-subscription="isSubscriptionValid"
-        @rendered="preparing = false"
-      />
     </LandingSection>
 
     <div v-if="useLandingCopy && $slots.article" id="detailed-guide">
@@ -420,6 +426,10 @@ export default {
       sourceName: undefined,
       chatMessenger: undefined,
       loading: false,
+      // The open chat was just uploaded and saved for the first time. It is
+      // left out of the box's saved chats until the next visit: added there
+      // while the page scrolls to the results, it pushed them down.
+      newChat: false,
       // A chat is on its way to the results, which are not on screen yet.
       preparing: false,
       // The chat this tab had open is back on screen, or there was none.
@@ -618,6 +628,7 @@ export default {
     },
     /** A saved chat opened from "Your chats": straight to its results. */
     async openSaved(saved) {
+      this.newChat = false;
       await this.showChat(saved, { scroll: true });
       const restored = await this.withKeptMedia(saved);
       // A different chat may have opened while the archive was being read.
@@ -632,6 +643,7 @@ export default {
      */
     uploadedMessages(chatObject) {
       this.sharedChat = null;
+      this.newChat = !this.library.idFor(chatObject.messages);
       // A script a deploy took away: back to the upload box, not a blank page.
       this.showChat(chatObject, { scroll: true }).catch((error) => {
         console.error("Could not show the chat:", error);
@@ -645,6 +657,9 @@ export default {
      */
     async showChat(chatObject, { scroll = false } = {}) {
       this.isShowingChats = true;
+      // Now, not with the chat: the saved-chat line above the results keeps
+      // its room from the start, and a sample has none.
+      this.isSample = !!chatObject.sample;
       this.preparing = true;
       if (scroll) {
         this.$nextTick(() => scrollToSettled("#results", { offset: 80 }));
@@ -780,7 +795,16 @@ export default {
   }
 }
 
+// A screen tall, so the footer stays out of view until the results push it.
+.home-results {
+  position: relative;
+  min-height: 100vh;
+}
+
 .home-results-loading {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -25,7 +25,8 @@
       @change="onFileSelected"
     />
 
-    <!-- Reading the file -->
+    <!-- Reading the file: over the box rather than in its place, so the box
+         keeps its size and nothing under it moves. -->
     <div v-if="loading" class="chat-upload__state" role="status">
       <span class="chat-upload__spinner"></span>
       <h3 class="chat-upload__title">
@@ -39,7 +40,11 @@
     <!-- Waiting for a file: "Analyze your chat now" walks through which app, how to export
          and the upload (components/UploadFlow.vue). A file dropped on the box
          is taken straight away. -->
-    <div v-else class="chat-upload__idle" @click.self="pickFromBox">
+    <div
+      class="chat-upload__idle"
+      :class="{ 'is-busy': loading }"
+      @click.self="pickFromBox"
+    >
       <!-- The icon and title open the file picker too: a label, so it works
            before the page has loaded and on iOS Safari. -->
       <label
@@ -136,7 +141,6 @@
     <!-- The chats saved on this device, to open without a new upload -->
     <ClientOnly>
       <LibraryChats
-        v-if="!loading"
         in-box
         :source="librarySource || surface"
         :exclude="excludeChatId"
@@ -365,6 +369,20 @@ defineExpose({ chooseFile: () => openFlow(1) });
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.chat-upload__idle.is-busy {
+  visibility: hidden;
+}
+
+.chat-upload__state {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  justify-content: center;
+  padding: inherit;
+  border-radius: inherit;
+  background: inherit;
 }
 
 .chat-upload__pick {
