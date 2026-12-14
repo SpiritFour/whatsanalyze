@@ -1314,7 +1314,6 @@ export default {
     heroTitle: "몇 초 만에 {messenger} 분석하기",
     heroMessenger: "{messenger} 채팅",
     worksWith: "지원하는 서비스:",
-    moreMessengers: "앱 {count}개 더 보기",
     howToExport: "{messenger} 채팅을 내보내는 방법",
     wrappedButton: "나의 이야기 보기",
     wrappedNav: "Wrapped — 이야기로 보는 채팅",
@@ -1337,6 +1336,18 @@ export default {
     faqEyebrow: "알아두면 좋은 내용",
     aboutEyebrow: "우리는 누구인가요",
     ctaTitle: "나의 채팅을 보고 싶으신가요?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "이런 걸 받아요",
+      pdfTitle: "채팅을 PDF로",
+      pdfText: "모든 메시지를 인쇄하고 간직할 수 있게.",
+      aiEyebrow: "AI 선물 아이디어",
+      aiQuestion: "대화 상대에게 가장 좋은 선물은 뭘까요?",
+      aiCta: "AI에게 물어보기",
+      chartsTitle: "차트와 통계",
+      chartsText: "누가 가장 많이, 언제, 무엇에 대해 쓰는지.",
+    },
   },
   metaJsonRequired:
     "Facebook, Messenger 또는 Instagram에서 내보내기를 요청할 때 JSON을 선택한 다음, JSON 파일 또는 ZIP을 여세요.",

@@ -69,3 +69,41 @@ test("Wrapped's year question is filled in and sent", async ({ page }) => {
   const sent = JSON.parse(calls[0].postData()).data;
   expect(sent.ask.question).toMatch(/^How was our 20\d\d\?/);
 });
+
+// The present on the home page sends ?ask=present: the best present for the
+// other person, asked like Wrapped's year.
+test("the home page's present asks for a gift idea", async ({ page }) => {
+  const calls = await stubCallable(page, "analyzeChatAi", {
+    insights: {
+      answer: "A weekend trip they keep planning.",
+      summary: "Two friends planning trips.",
+      vibe: "Travel buddies",
+      people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
+      dynamics: [],
+      topics: [],
+      highlights: [],
+    },
+    locked: { people: 1, dynamics: 0, topics: 0, highlights: 0 },
+  });
+
+  await page.goto("/");
+  // The present opens the home page's upload; the chat then goes to the
+  // analyzer with the question, no second upload.
+  await page.getByTestId("home-feature-ai").click();
+  await expect(page.getByTestId("upload-flow")).toBeVisible();
+  await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+  await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=present$/);
+  await page
+    .getByRole("button", { name: "Change the question or add context" })
+    .click();
+  await expect(
+    page.getByPlaceholder("e.g. Why do our conversations always die out?"),
+  ).toHaveValue("What would be the best present for your chat partner?");
+
+  await page.getByRole("button", { name: "Get my free AI preview" }).click();
+  await expect(page.locator(".report-answer")).toContainText("weekend trip");
+  const sent = JSON.parse(calls[0].postData()).data;
+  expect(sent.ask.question).toBe(
+    "What would be the best present for your chat partner?",
+  );
+});

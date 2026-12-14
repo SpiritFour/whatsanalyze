@@ -974,7 +974,6 @@ export default {
     heroTitle: "Analise seu {messenger} em segundos",
     heroMessenger: "bate-papo do {messenger}",
     worksWith: "Funciona com",
-    moreMessengers: "Mostrar mais {count} apps",
     howToExport: "Como exportar uma conversa do {messenger}",
     wrappedButton: "Ver a sua história",
     wrappedNav: "Wrapped — A conversa como história",
@@ -997,6 +996,19 @@ export default {
     faqEyebrow: "Bom saber",
     aboutEyebrow: "Quem somos",
     ctaTitle: "Pronto para ver a sua própria conversa?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "O que você recebe",
+      pdfTitle: "Chat em PDF",
+      pdfText: "Cada mensagem, pronta para imprimir e guardar.",
+      aiEyebrow: "Ideia de presente com IA",
+      aiQuestion:
+        "Qual seria o melhor presente para a pessoa com quem você conversa?",
+      aiCta: "Pergunte à IA",
+      chartsTitle: "Gráficos e estatísticas",
+      chartsText: "Quem escreve mais, quando e sobre o quê.",
+    },
   },
   metaJsonRequired:
     "Seleciona JSON ao pedir a exportação no Facebook, Messenger ou Instagram e abre o ficheiro JSON ou ZIP.",

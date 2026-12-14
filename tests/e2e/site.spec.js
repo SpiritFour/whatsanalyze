@@ -79,6 +79,70 @@ test.describe("the analyzer", () => {
     ).toBeVisible();
   });
 
+  // #583: the upload button has to be on the first screen, laptops included,
+  // and the hero fills that screen, so the next section's heading is not the
+  // first thing read.
+  for (const [width, height] of [
+    [375, 667],
+    [360, 740],
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    test(`shows the upload button and only the hero at ${width}×${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const cta = page
+        .locator("#dropzone-slot")
+        .getByRole("button", { name: "Analyze your chat now" });
+      await expect(cta).toBeInViewport({ ratio: 1 });
+      const next = page.getByRole("heading", {
+        name: "Charts That Tell the Story of Your Chat",
+      });
+      await expect(next).toBeAttached();
+      await expect(next).not.toBeInViewport();
+    });
+  }
+
+  // Each feature opens the same upload as "Analyze your chat now"; the chat
+  // then goes to that feature: the PDF tool, the AI analyzer, these charts.
+  test("takes the PDF card's chat through the upload to the PDF tool", async ({
+    page,
+  }) => {
+    const flow = page.getByTestId("upload-flow");
+    await page.goto("/");
+    await page.getByTestId("home-feature-pdf").click();
+    await expect(flow).toBeVisible();
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await expect(page).toHaveURL(/\/tools\/whatsapp-to-pdf\/?$/);
+    // No second upload: the chat came along.
+    await expect(
+      page.locator(".chat-preview .cv-bubble").first(),
+    ).toBeVisible();
+  });
+
+  test("keeps the charts card's chat on this page", async ({ page }) => {
+    const flow = page.getByTestId("upload-flow");
+    await page.goto("/");
+    await page.getByTestId("home-feature-charts").click();
+    await expect(flow).toBeVisible();
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await expectAnalysis(page);
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+  });
+
+  test("forgets the feature when its upload is closed", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("home-feature-pdf").click();
+    await page.getByTestId("upload-flow-close").click();
+    await expect(page.getByTestId("upload-flow")).toBeHidden();
+    await analyzeChat(page);
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+  });
+
   test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({
     page,
   }) => {
@@ -161,20 +225,9 @@ test.describe("the analyzer", () => {
     await hongKong.context.close();
   });
 
-  test("shows the three biggest apps and the rest behind +N", async ({
-    page,
-  }) => {
+  test("shows every app as its logo alone", async ({ page }) => {
     await page.goto("/");
     const apps = page.getByRole("group", { name: "Works with" });
-    await expect(apps.locator(".messenger-logos__name")).toHaveText([
-      "WhatsApp",
-      "Instagram",
-      "Telegram",
-    ]);
-    const more = apps.getByRole("button", { name: "Show 4 more apps" });
-    await expect(more).toHaveText("+4");
-    await more.click();
-    await expect(more).toHaveCount(0);
     await expect(apps.locator(".messenger-logos__name")).toHaveText([
       "WhatsApp",
       "Instagram",
@@ -184,15 +237,32 @@ test.describe("the analyzer", () => {
       "Signal",
       "KakaoTalk",
     ]);
+    // The names are there for screen readers only: clipped to a pixel.
+    for (const name of await apps.locator(".messenger-logos__name").all()) {
+      expect((await name.boundingBox()).width).toBeLessThanOrEqual(1);
+    }
+    const signal = apps.getByRole("button", { name: "Signal", exact: true });
+    await expect(signal.locator("svg")).toBeVisible();
+    await expect(signal).toHaveAttribute("title", "Signal");
+    await expect(apps.getByRole("button", { name: /more apps/ })).toHaveCount(
+      0,
+    );
+    // The page's text is the hero title and the upload, no line under it.
+    await expect(page.locator(".landing-hero__subtitle")).toHaveCount(0);
 
-    // A messenger page always shows its own app, even one ranked lower.
     await page.goto("/signal-chat-analyzer/");
-    await expect(
-      apps.getByRole("button", { name: "Signal", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await expect(
-      apps.getByRole("button", { name: "Show 3 more apps" }),
-    ).toBeVisible();
+    await expect(signal).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("shows upload directly only while the box is hovered", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot");
+    const direct = card.getByTestId("upload-direct");
+    await expect(direct).toHaveCSS("opacity", "0");
+    await card.getByTestId("upload-try-now").hover();
+    await expect(direct).not.toHaveCSS("opacity", "0");
   });
 
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
@@ -219,10 +289,6 @@ test.describe("the analyzer", () => {
     await page.clock.runFor(3500);
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
     await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
-
-    const more = apps.getByRole("button", { name: "Show 4 more apps" });
-    if (hasTouch) await more.tap();
-    else await more.click();
 
     for (const [app, id, instructions, color] of [
       ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
@@ -293,7 +359,6 @@ test.describe("the analyzer", () => {
       guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
     const apps = page.getByRole("group", { name: "Works with" });
-    await apps.getByRole("button", { name: "Show 4 more apps" }).click();
     await apps.getByRole("button", { name: "Signal", exact: true }).click();
     await expect(
       guide.getByRole("link", { name: /Detailed Signal export guide/ }),

@@ -1282,7 +1282,6 @@ export default {
     heroTitle: "נתחו את ה-{messenger} שלכם בשניות",
     heroMessenger: "צ'אט {messenger}",
     worksWith: "עובד עם",
-    moreMessengers: "הצגת {count} אפליקציות נוספות",
     howToExport: "איך מייצאים את צ'אט ה-{messenger} שלכם",
     wrappedButton: "ראו את הסיפור שלכם",
     wrappedNav: "Wrapped — צ'אט כסיפור",
@@ -1305,6 +1304,18 @@ export default {
     faqEyebrow: "כדאי לדעת",
     aboutEyebrow: "מי אנחנו",
     ctaTitle: "מוכנים לראות את הצ'אט שלכם?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "מה מקבלים",
+      pdfTitle: "הצ'אט כ-PDF",
+      pdfText: "כל הודעה, מוכנה להדפסה ולשמירה.",
+      aiEyebrow: "רעיון למתנה מה-AI",
+      aiQuestion: "מה תהיה המתנה הכי טובה לבן או בת השיחה שלך?",
+      aiCta: "שאלו את ה-AI",
+      chartsTitle: "גרפים וסטטיסטיקות",
+      chartsText: "מי כותב הכי הרבה, מתי ועל מה.",
+    },
   },
   metaJsonRequired:
     "ב-Facebook, Messenger או Instagram, בחרו JSON בעת בקשת הייצוא, ואז פתחו את קובץ ה-JSON או את ה-ZIP.",

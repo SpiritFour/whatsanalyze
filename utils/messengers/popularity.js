@@ -22,12 +22,6 @@
  */
 import { SUPPORTED_MESSENGERS } from "./supported";
 
-/**
- * How many logos the row shows before "+N": WhatsApp and the market's two
- * biggest after it. The rest are a tap away.
- */
-export const SHOWN_MESSENGERS = 3;
-
 const DEFAULT = [
   "instagram",
   "telegram",
@@ -83,20 +77,6 @@ export function messengersByUse(locale, region) {
     ...ids.flatMap((id) => SUPPORTED_MESSENGERS.filter((app) => app.id === id)),
     ...SUPPORTED_MESSENGERS.filter((app) => !ids.includes(app.id)),
   ];
-}
-
-/**
- * The logos the row shows before "+N": the first `count` of `ordered`, plus
- * the ids in `keep` wherever they rank (the selected app and the app a
- * messenger page is about), so a visitor always sees the apps they are on.
- * In the order of `ordered`, so opening the rest only adds logos.
- */
-export function shownMessengers(ordered, keep = [], count = SHOWN_MESSENGERS) {
-  const shown = new Set([
-    ...ordered.slice(0, count).map((app) => app.id),
-    ...[keep].flat(),
-  ]);
-  return ordered.filter((app) => shown.has(app.id));
 }
 
 function regionOf(tag) {

@@ -937,6 +937,13 @@ onMounted(() => {
     customQuestion.value = t("wrappedAi.question", { year: getTargetYear() });
     linkAsked.value = true;
   }
+  // ?ask=present, from the present on the home page: the best present for
+  // the other person, asked as a typed question like ?ask=year.
+  if (!question.value && ask === "present") {
+    question.value = "custom";
+    customQuestion.value = t("homeLanding.features.aiQuestion");
+    linkAsked.value = true;
+  }
   // ?try=sample, from a sent reading's "Try the sample first"
   if (attempt === "sample") dropzone.value?.loadSample();
 });

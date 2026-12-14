@@ -1336,7 +1336,6 @@ export default {
     heroTitle: "{messenger}を数秒で分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
-    moreMessengers: "ほかの{count}個のアプリを表示",
     howToExport: "{messenger} チャットのエクスポート方法",
     wrappedButton: "自分のストーリーを見る",
     wrappedNav: "Wrapped — ストーリーとしてのチャット",
@@ -1359,6 +1358,18 @@ export default {
     faqEyebrow: "知っておきたいこと",
     aboutEyebrow: "私たちについて",
     ctaTitle: "自分のチャットを見てみますか？",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "できること",
+      pdfTitle: "チャットをPDFに",
+      pdfText: "すべてのメッセージを、印刷して残せる形に。",
+      aiEyebrow: "AIのプレゼント案",
+      aiQuestion: "チャット相手への最高のプレゼントは何？",
+      aiCta: "AIに聞く",
+      chartsTitle: "グラフと統計",
+      chartsText: "誰がいちばん、いつ、何について書いているか。",
+    },
   },
   metaJsonRequired:
     "Facebook、Messenger、Instagramでは、エクスポートを依頼するときに JSON を選択し、JSONファイルまたはZIPを開いてください。",
