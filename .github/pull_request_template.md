@@ -2,6 +2,12 @@
 
 <!-- One or two sentences. Link the preview once it is deployed. -->
 
+## Screenshots
+
+<!-- Before (live site) and after (this branch), phone and desktop, for each
+     screen that changed. Made-up chats only. How to host them: CLAUDE.md,
+     "Screenshots of what changed". -->
+
 ## Removed or replaced
 
 <!-- Anything a user could see or use before and can't now: buttons,
