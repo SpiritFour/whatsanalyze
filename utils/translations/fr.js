@@ -986,7 +986,6 @@ export default {
     heroTitle: "Analysez votre {messenger} en quelques secondes",
     heroMessenger: "chat {messenger}",
     worksWith: "Fonctionne avec",
-    moreMessengers: "Afficher {count} autres applis",
     howToExport: "Comment exporter une discussion {messenger}",
     wrappedButton: "Voir votre story",
     wrappedNav: "Wrapped — Le chat en story",

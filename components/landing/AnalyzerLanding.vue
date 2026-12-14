@@ -33,9 +33,7 @@
     <div class="home-intro" :class="{ 'home-intro--full': !isShowingChats }">
       <LandingHero
         :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
-        :subtitle="
-          useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
-        "
+        :subtitle="useLandingCopy ? landingDescription : ''"
       >
         <template #title>
           <span v-if="useLandingCopy"
@@ -61,10 +59,7 @@
           </i18n-t>
         </template>
         <template #after-title>
-          <MessengerLogos
-            v-model="pickedMessenger"
-            :page-messenger="landingMessenger?.id"
-          />
+          <MessengerLogos v-model="pickedMessenger" />
         </template>
         <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
           <p class="home-upload__specs">
@@ -851,6 +846,39 @@ export default {
   max-width: 640px;
   margin: 0 auto;
   scroll-margin-top: 6rem;
+}
+
+// "Upload directly" is for those who have the file already: on a pointer it
+// shows when the box is hovered, out of the way at its bottom edge. On touch
+// there is no hover, and tapping the box opens the file picker anyway.
+.home-upload :deep(.chat-upload__direct) {
+  position: absolute;
+  left: 50%;
+  bottom: 0.3rem;
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.home-upload :deep(.chat-upload:hover .chat-upload__direct),
+.home-upload :deep(.chat-upload:focus-within .chat-upload__direct) {
+  opacity: 0.8;
+}
+
+@media (hover: hover) {
+  .home-upload :deep(.chat-upload) {
+    padding-bottom: max(clamp(0.8rem, 3vw, 2rem), 1.9rem);
+  }
+}
+
+@media (hover: none) {
+  .home-upload :deep(.chat-upload__direct) {
+    display: none;
+  }
 }
 
 .home-upload__specs {
