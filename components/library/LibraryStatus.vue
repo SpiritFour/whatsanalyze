@@ -2,11 +2,12 @@
   <!-- Under every drop box, wherever a chat is open: whether it is kept on
        this device, with the way out one tap away (docs/saved-chats.md,
        "Safety"). Nothing until the answer is known, so it never flickers
-       from "Not kept" to "Saved" while a save is under way. -->
+       from "Not kept" to "Saved" while a save is under way. Its room is
+       kept meanwhile, so the line arriving doesn't push the page down. -->
   <p
-    v-if="state"
+    v-if="!sample"
     class="library-status"
-    :class="`library-status--${state}`"
+    :class="state && `library-status--${state}`"
     role="status"
   >
     <template v-if="state === 'saved'">
@@ -29,7 +30,7 @@
         {{ t("library.dontKeep") }}
       </button>
     </template>
-    <template v-else>
+    <template v-else-if="state">
       <span class="library-status__chip library-status__chip--off">
         <AppIcon name="mdi-shield-alert-outline" size="16" />
         {{ t("library.notKept") }}
@@ -157,6 +158,7 @@ async function keepAgain() {
   align-items: center;
   justify-content: center;
   gap: 0.35rem 0.5rem;
+  min-height: 2rem;
   margin: 0.9rem 0 0;
   font-size: 0.85rem;
   color: inherit;

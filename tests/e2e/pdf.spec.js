@@ -307,6 +307,9 @@ test("renders uploaded photos and voice notes in the analyzer chat @ios", async 
   await expect(voice).toBeVisible();
   await expect(chatWindow.getByText("IMG-missing.png")).toBeVisible();
 
+  // A chat uploaded just now joins "Your chats" on the next visit.
+  await page.reload();
+  await expect(photo).toBeVisible();
   const initialPhoto = await photo.getAttribute("src");
   await page.locator(".library-chats__open").click();
   await expect(photo).not.toHaveAttribute("src", initialPhoto);

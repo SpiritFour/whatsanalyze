@@ -7,6 +7,7 @@
       multiple
       :surface="source"
       library-source="home_list"
+      :exclude-chat-id="excludeChatId"
       :loading="processing || !!sampleRequest"
       :offer-sample="offerSample"
       :error="errorText"
@@ -57,6 +58,8 @@ export default {
     // The app picked on the landing page (SUPPORTED_MESSENGERS), for the
     // export help. WhatsApp when not given.
     messenger: { type: Object, default: null },
+    // A saved chat to leave out of the box's list.
+    excludeChatId: { type: String, default: null },
   },
   // new_messages: an upload, read. open: a saved chat, opened. Both carry
   // `me`, the visitor's answer to "Which one is you?".

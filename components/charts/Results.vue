@@ -27,7 +27,8 @@
            known origin start on the AI page, and this card is the way there
            from here. It used to sit under every chart, behind a scroll
            button. -->
-      <LazyAiAskAiCard
+      <!-- Not lazy: arriving a moment after the charts, it pushed them down. -->
+      <AiAskAiCard
         v-if="!shared && chat?.chatObject"
         :chat-data="chatData"
         data-html2canvas-ignore
