@@ -63,11 +63,11 @@ defineEmits(["update:modelValue"]);
 }
 
 .messenger-logos__label {
-  font-size: 0.6rem;
+  font-size: 0.55rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: $wa-ink-invert-faint;
-  opacity: 0.75;
+  opacity: 0.6;
 }
 
 .messenger-logos__list {
@@ -84,22 +84,25 @@ defineEmits(["update:modelValue"]);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   color: $wa-ink-invert-faint;
+  opacity: 0.6;
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
   transition:
     border-color 0.4s ease,
     background-color 0.4s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    opacity 0.2s ease;
 
   &:hover,
   &:focus-visible {
+    opacity: 1;
     color: #ffffff;
     border-color: var(--brand);
   }
@@ -110,14 +113,15 @@ defineEmits(["update:modelValue"]);
   }
 
   &[aria-pressed="true"] {
-    border-color: color-mix(in srgb, var(--brand) 40%, transparent);
-    background-color: color-mix(in srgb, var(--brand) 8%, transparent);
+    opacity: 0.9;
+    border-color: color-mix(in srgb, var(--brand) 25%, transparent);
+    background-color: color-mix(in srgb, var(--brand) 6%, transparent);
     color: var(--brand);
   }
 }
 
 .messenger-logos__logo {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 0.85rem;
+  height: 0.85rem;
 }
 </style>

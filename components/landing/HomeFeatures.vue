@@ -421,4 +421,26 @@ function go(event, cta, target) {
     font-size: 0.8rem;
   }
 }
+
+// A tall phone has the room to say what each one is, as on a laptop.
+@media (max-width: 599px) and (min-height: 780px) {
+  .home-feature__text,
+  .home-feature__eyebrow {
+    display: inline-flex;
+  }
+
+  .home-feature__text {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .home-feature__eyebrow {
+    font-size: 0.62rem;
+  }
+
+  .home-gift {
+    width: 52px;
+    height: 52px;
+  }
+}
 </style>

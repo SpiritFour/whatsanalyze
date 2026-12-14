@@ -63,7 +63,7 @@
         </template>
         <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
           <p class="home-upload__specs">
-            <AppIcon name="mdi-lock-outline" size="14" color="#25d366" />
+            <AppIcon name="mdi-lock-outline" size="12" color="#25d366" />
             <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
           </p>
           <FileHandler
@@ -886,10 +886,13 @@ export default {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin-bottom: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: $wa-ink-invert-faint;
+  opacity: 0.7;
 }
 
 .home-upload__subscriber {
@@ -995,13 +998,14 @@ export default {
   min-height: calc(100svh - var(--wa-header-height));
 }
 
-// The features sit at the foot of that screen, whatever room the hero leaves.
+// Room the hero leaves on a tall screen goes above and below the features,
+// rather than piling up under the upload box.
 .home-intro__features {
-  margin-top: auto;
+  margin-block: auto;
   padding: 0 1rem clamp(1.25rem, 4vh, 2.5rem);
 }
 
-// On a phone the row has to fit under the subtitle on the first screen.
+// On a phone the row has to fit under the upload box on the first screen.
 @media (max-width: 599px) {
   .home-intro--full :deep(.landing-hero) {
     padding-bottom: 1rem;
@@ -1067,9 +1071,9 @@ export default {
 
   .home-upload__specs {
     flex-wrap: nowrap;
-    gap: 0.4rem;
+    gap: 0.35rem;
     margin-bottom: 0.75rem;
-    font-size: 0.72rem;
+    font-size: 0.65rem;
     white-space: nowrap;
   }
 }
