@@ -4,206 +4,177 @@
        screen on a phone, a dialog on bigger screens. Every step is shown,
        never skipped, and the apps always in the order they are used in the
        visitor's country. -->
-  <Teleport to="body">
-    <div
-      class="upload-flow wa-scope"
-      data-testid="upload-flow"
-      @click.self="close"
-    >
-      <section
-        ref="panel"
-        class="upload-flow__panel"
-        role="dialog"
-        aria-modal="true"
-        :aria-labelledby="titleId"
-        tabindex="-1"
-        @keydown.esc="close"
+  <UiFlowSheet
+    ref="panel"
+    data-testid="upload-flow"
+    :labelledby="titleId"
+    :close-label="t('uploadFlow.close')"
+    close-testid="upload-flow-close"
+    @close="close"
+  >
+    <template #bar>
+      <button
+        type="button"
+        class="upload-flow__icon"
+        :aria-label="t('uploadFlow.back')"
+        :disabled="step === 1"
+        @click="step -= 1"
       >
-        <header class="upload-flow__bar">
-          <button
-            type="button"
-            class="upload-flow__icon"
-            :aria-label="t('uploadFlow.back')"
-            :disabled="step === 1"
-            @click="step -= 1"
-          >
-            <AppIcon name="mdi-arrow-left" size="22" />
-          </button>
-          <div
-            class="upload-flow__progress"
-            role="progressbar"
-            :aria-valuenow="step"
-            aria-valuemin="1"
-            :aria-valuemax="STEPS"
-          >
-            <span :style="{ width: `${(step / STEPS) * 100}%` }"></span>
-          </div>
-          <span class="upload-flow__count">{{
-            t("uploadFlow.progress", { step, total: STEPS })
-          }}</span>
-          <button
-            v-if="step < STEPS"
-            type="button"
-            class="upload-flow__skip"
-            data-testid="upload-flow-skip"
-            @click="skipToUpload"
-          >
-            {{ t("uploadFlow.skip") }}
-          </button>
-          <button
-            type="button"
-            class="upload-flow__icon"
-            :aria-label="t('uploadFlow.close')"
-            data-testid="upload-flow-close"
-            @click="close"
-          >
-            <AppIcon name="mdi-close" size="22" />
-          </button>
-        </header>
+        <AppIcon name="mdi-arrow-left" size="22" />
+      </button>
+      <div
+        class="upload-flow__progress"
+        role="progressbar"
+        :aria-valuenow="step"
+        aria-valuemin="1"
+        :aria-valuemax="STEPS"
+      >
+        <span :style="{ width: `${(step / STEPS) * 100}%` }"></span>
+      </div>
+      <span class="upload-flow__count">{{
+        t("uploadFlow.progress", { step, total: STEPS })
+      }}</span>
+      <button
+        v-if="step < STEPS"
+        type="button"
+        class="upload-flow__skip"
+        data-testid="upload-flow-skip"
+        @click="skipToUpload"
+      >
+        {{ t("uploadFlow.skip") }}
+      </button>
+    </template>
 
-        <!-- 1 · Which app -->
-        <div v-if="step === 1" class="upload-flow__body">
-          <h2 :id="titleId" class="upload-flow__title">
-            {{ t("uploadFlow.appTitle") }}
-          </h2>
-          <p class="upload-flow__text">{{ t("uploadFlow.appText") }}</p>
-          <ul class="upload-flow__apps">
-            <li v-for="app in apps" :key="app.id">
-              <button
-                type="button"
-                class="upload-flow__app"
-                :data-messenger="app.id"
-                @click="pickApp(app)"
-              >
-                <span
-                  class="upload-flow__logo"
-                  :style="{ background: app.color }"
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 0 24 24" width="26" height="26">
-                    <path
-                      :d="app.logo"
-                      :fill="app.id === 'kakaotalk' ? '#3c1e1e' : '#ffffff'"
-                    />
-                  </svg>
-                </span>
-                <span class="upload-flow__app-name">{{ app.name }}</span>
-                <AppIcon
-                  name="mdi-chevron-right"
-                  size="22"
-                  class="upload-flow__chevron"
+    <!-- 1 · Which app -->
+    <div v-if="step === 1" class="upload-flow__body">
+      <h2 :id="titleId" class="upload-flow__title">
+        {{ t("uploadFlow.appTitle") }}
+      </h2>
+      <p class="upload-flow__text">{{ t("uploadFlow.appText") }}</p>
+      <ul class="upload-flow__apps">
+        <li v-for="app in apps" :key="app.id">
+          <button
+            type="button"
+            class="upload-flow__app"
+            :data-messenger="app.id"
+            @click="pickApp(app)"
+          >
+            <span
+              class="upload-flow__logo"
+              :style="{ background: app.color }"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" width="26" height="26">
+                <path
+                  :d="app.logo"
+                  :fill="app.id === 'kakaotalk' ? '#3c1e1e' : '#ffffff'"
                 />
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        <!-- 2 · How to export from it -->
-        <template v-else-if="step === 2">
-          <div class="upload-flow__body">
-            <h2 :id="titleId" class="upload-flow__title">
-              {{ t("uploadFlow.stepsTitle", { messenger: chosen.name }) }}
-            </h2>
-            <ExportHelpSteps :messenger="chosen" :source="surface" />
-          </div>
-          <footer class="upload-flow__foot">
-            <!-- For those the steps put off: see what they would get first -->
-            <button
-              v-if="offerSample"
-              type="button"
-              class="upload-flow__sample"
-              data-testid="upload-flow-steps-sample"
-              @click="openSample('steps')"
-            >
-              <AppIcon name="mdi-play-circle-outline" size="18" />
-              {{ t("uploadFlow.showSample") }}
-            </button>
-            <button
-              type="button"
-              class="upload-flow__primary"
-              data-testid="upload-flow-have-file"
-              @click="toUpload"
-            >
-              {{ t("uploadFlow.haveFile") }}
-              <AppIcon name="mdi-arrow-right" size="20" />
-            </button>
-          </footer>
-        </template>
-
-        <!-- 3 · The upload, with the sample beside it -->
-        <div v-else class="upload-flow__body">
-          <h2 :id="titleId" class="upload-flow__title">
-            {{ t("uploadFlow.pickTitle") }}
-          </h2>
-          <p class="upload-flow__text">{{ t("uploadFlow.pickText") }}</p>
-          <div
-            class="upload-flow__drop"
-            :class="{ 'is-dragging': dragging }"
-            @dragover.prevent="dragging = true"
-            @dragleave.prevent="dragging = false"
-            @drop.prevent="onDrop"
-          >
-            <span class="upload-flow__bubble">
-              <AppIcon name="mdi-tray-arrow-down" size="28" color="#21a68d" />
+              </svg>
             </span>
-            <p
-              class="upload-flow__drop-title"
-              :style="{ '--messenger-brand': chosen.color }"
-            >
-              <MessengerLabel
-                label="messengerLanding.upload"
-                :name="chosen.name"
-              />
-            </p>
-            <div class="upload-flow__actions">
-              <!-- A label, so the tap itself opens the file picker: iOS
-                   Safari ignores one opened later. -->
-              <label
-                :for="inputId"
-                class="upload-flow__primary"
-                role="button"
-                data-testid="upload-flow-select"
-                @click="noteFile"
-              >
-                <AppIcon name="mdi-file-upload-outline" size="18" />
-                {{ t("toolDropzone.selectFile") }}
-              </label>
-              <button
-                v-if="offerSample"
-                type="button"
-                class="upload-flow__ghost"
-                data-testid="upload-sample"
-                @click="openSample('upload')"
-              >
-                <AppIcon name="mdi-play-circle-outline" size="18" />
-                {{ t("toolDropzone.trySample") }}
-              </button>
-            </div>
-          </div>
-          <button type="button" class="upload-flow__link" @click="step = 2">
-            <AppIcon name="mdi-arrow-left" size="16" />
-            {{ t("uploadFlow.stepsAgain") }}
+            <span class="upload-flow__app-name">{{ app.name }}</span>
+            <AppIcon
+              name="mdi-chevron-right"
+              size="22"
+              class="upload-flow__chevron"
+            />
           </button>
-          <p class="upload-flow__privacy">
-            <AppIcon name="mdi-lock-outline" size="16" />
-            {{ t("uploadFlow.privacy") }}
-          </p>
-        </div>
-      </section>
+        </li>
+      </ul>
     </div>
-  </Teleport>
+
+    <!-- 2 · How to export from it -->
+    <template v-else-if="step === 2">
+      <div class="upload-flow__body">
+        <h2 :id="titleId" class="upload-flow__title">
+          {{ t("uploadFlow.stepsTitle", { messenger: chosen.name }) }}
+        </h2>
+        <ExportHelpSteps :messenger="chosen" :source="surface" />
+      </div>
+      <footer class="upload-flow__foot">
+        <!-- For those the steps put off: see what they would get first -->
+        <button
+          v-if="offerSample"
+          type="button"
+          class="upload-flow__sample"
+          data-testid="upload-flow-steps-sample"
+          @click="openSample('steps')"
+        >
+          <AppIcon name="mdi-play-circle-outline" size="18" />
+          {{ t("uploadFlow.showSample") }}
+        </button>
+        <button
+          type="button"
+          class="upload-flow__primary"
+          data-testid="upload-flow-have-file"
+          @click="toUpload"
+        >
+          {{ t("uploadFlow.haveFile") }}
+          <AppIcon name="mdi-arrow-right" size="20" />
+        </button>
+      </footer>
+    </template>
+
+    <!-- 3 · The upload, with the sample beside it -->
+    <div v-else class="upload-flow__body">
+      <h2 :id="titleId" class="upload-flow__title">
+        {{ t("uploadFlow.pickTitle") }}
+      </h2>
+      <p class="upload-flow__text">{{ t("uploadFlow.pickText") }}</p>
+      <div
+        class="upload-flow__drop"
+        :class="{ 'is-dragging': dragging }"
+        @dragover.prevent="dragging = true"
+        @dragleave.prevent="dragging = false"
+        @drop.prevent="onDrop"
+      >
+        <span class="upload-flow__bubble">
+          <AppIcon name="mdi-tray-arrow-down" size="28" color="#21a68d" />
+        </span>
+        <p
+          class="upload-flow__drop-title"
+          :style="{ '--messenger-brand': chosen.color }"
+        >
+          <MessengerLabel label="messengerLanding.upload" :name="chosen.name" />
+        </p>
+        <div class="upload-flow__actions">
+          <!-- A label, so the tap itself opens the file picker: iOS
+                   Safari ignores one opened later. -->
+          <label
+            :for="inputId"
+            class="upload-flow__primary"
+            role="button"
+            data-testid="upload-flow-select"
+            @click="noteFile"
+          >
+            <AppIcon name="mdi-file-upload-outline" size="18" />
+            {{ t("toolDropzone.selectFile") }}
+          </label>
+          <button
+            v-if="offerSample"
+            type="button"
+            class="upload-flow__ghost"
+            data-testid="upload-sample"
+            @click="openSample('upload')"
+          >
+            <AppIcon name="mdi-play-circle-outline" size="18" />
+            {{ t("toolDropzone.trySample") }}
+          </button>
+        </div>
+      </div>
+      <button type="button" class="upload-flow__link" @click="step = 2">
+        <AppIcon name="mdi-arrow-left" size="16" />
+        {{ t("uploadFlow.stepsAgain") }}
+      </button>
+      <p class="upload-flow__privacy">
+        <AppIcon name="mdi-lock-outline" size="16" />
+        {{ t("uploadFlow.privacy") }}
+      </p>
+    </div>
+  </UiFlowSheet>
 </template>
 
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-  useId,
-} from "vue";
+import { computed, nextTick, onMounted, ref, watch, useId } from "vue";
 import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
@@ -237,7 +208,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 const titleId = useId();
-const panel = ref<HTMLElement | null>(null);
+const panel = ref<{ focus: () => void } | null>(null);
 const step = ref<number>(props.startAt);
 const dragging = ref(false);
 
@@ -313,68 +284,14 @@ watch(
   { immediate: true },
 );
 
-// The page behind stays where it is.
-let overflow = "";
 onMounted(() => {
-  overflow = document.documentElement.style.overflow;
-  document.documentElement.style.overflow = "hidden";
   analyticsSite.uploadFlow("open", preselected.value.id, props.surface, {
     step: props.startAt,
   });
 });
-onBeforeUnmount(() => {
-  document.documentElement.style.overflow = overflow;
-});
 </script>
 
 <style scoped lang="scss">
-.upload-flow {
-  position: fixed;
-  inset: 0;
-  z-index: 2400;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: rgba(5, 8, 9, 0.72);
-}
-
-.upload-flow__panel {
-  display: flex;
-  flex-direction: column;
-  width: min(100%, 600px);
-  max-height: min(100%, 860px);
-  border-radius: 22px;
-  background: #ffffff;
-  color: $wa-ink;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-  outline: none;
-}
-
-// A phone gets the whole screen, like an app's own setup.
-@media (max-width: 599px) {
-  .upload-flow {
-    padding: 0;
-  }
-
-  .upload-flow__panel {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    border-radius: 0;
-  }
-}
-
-.upload-flow__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  padding-top: calc(0.75rem + env(safe-area-inset-top));
-  border-bottom: 1px solid $wa-border;
-}
-
 .upload-flow__icon {
   display: inline-flex;
   padding: 0.35rem;

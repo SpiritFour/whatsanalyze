@@ -126,6 +126,7 @@
           :sample="isSample"
           :is-valid-subscription="isSubscriptionValid"
           @rendered="preparing = false"
+          @own-chat="clearSample"
         />
       </div>
     </LandingSection>

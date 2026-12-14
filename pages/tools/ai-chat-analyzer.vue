@@ -1,6 +1,9 @@
 <template>
-  <div class="landing-page">
+  <div class="landing-page" :class="{ 'landing-page--embedded': embedded }">
+    <!-- In the AI flow over the results (components/ai/AiFlow.vue) the chat
+         comes with it: no hero, no upload box -->
     <LandingHero
+      v-if="!embedded"
       :breadcrumbs="breadcrumbs"
       :eyebrow="t('toolsAi.heroEyebrow')"
       :title="
@@ -23,10 +26,49 @@
       </div>
     </LandingHero>
 
+    <!-- In the AI flow, a question picked on the results goes to the cloud
+         AI on its own after a countdown, which can be cancelled; then the
+         answer. Cancelled, or it couldn't run: the choices below. -->
+    <section
+      v-if="messages && !insights && autoSending"
+      id="ai-send"
+      class="ai-send"
+      role="status"
+    >
+      <p class="ai-send__asked">
+        <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
+        {{ askedQuestion }}
+      </p>
+      <template v-if="autoLeft !== null">
+        <p class="ai-send__title">
+          {{ t("toolsAi.autoSend", { n: autoLeft }) }}
+        </p>
+        <div class="ai-send__bar" aria-hidden="true">
+          <span :style="{ animationDuration: `${AUTO_SEND_SECONDS}s` }" />
+        </div>
+        <button
+          type="button"
+          class="mode-card__btn mode-card__btn--secondary"
+          data-testid="ai-send-cancel"
+          @click="cancelAutoSend"
+        >
+          {{ t("toolsAi.autoSendCancel") }}
+        </button>
+      </template>
+      <template v-else>
+        <UiProgress />
+        <p>{{ progressText }}</p>
+        <p v-if="!sampleRunning" class="ai-progress__eta">
+          {{ t("toolsAi.progressKeepOpen") }}
+        </p>
+      </template>
+      <p class="mode-card__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
+    </section>
+
     <!-- Where to run it: the anonymized cloud AI first, the device as the
          alternative, with the trade-offs of both spelled out -->
     <LandingSection
-      v-if="messages && !insights"
+      v-if="messages && !insights && !autoSending"
       id="ai-choose"
       theme="light"
       :eyebrow="t('toolsAi.chooseEyebrow')"
@@ -549,7 +591,20 @@
           >
             {{ t("toolsAi.compareLocal") }}
           </button>
+          <!-- Over the results, they are right behind it -->
+          <button
+            v-if="embedded"
+            type="button"
+            class="mode-card__btn"
+            @click="
+              analyticsTools.ctaClick('ai', 'full_analyzer');
+              emit('close');
+            "
+          >
+            {{ t("toolsAi.fullAnalyzer") }}
+          </button>
           <LandingButton
+            v-else
             :to="localePath({ path: messenger.analyzer, hash: '#results' })"
             @click="analyticsTools.ctaClick('ai', 'full_analyzer')"
           >
@@ -559,45 +614,47 @@
       </div>
     </LandingSection>
 
-    <LandingSection
-      theme="white"
-      :eyebrow="t('toolsAi.howEyebrow')"
-      :title="t('toolsAi.howTitle')"
-      :text="t('toolsAi.howText')"
-    >
-      <LandingCards :items="howCards" />
-    </LandingSection>
+    <template v-if="!embedded">
+      <LandingSection
+        theme="white"
+        :eyebrow="t('toolsAi.howEyebrow')"
+        :title="t('toolsAi.howTitle')"
+        :text="t('toolsAi.howText')"
+      >
+        <LandingCards :items="howCards" />
+      </LandingSection>
 
-    <LandingSection
-      theme="light"
-      :eyebrow="t('toolsAi.stepsEyebrow')"
-      :title="t('homeLanding.howToExport', { messenger: messenger.name })"
-    >
-      <LandingSteps v-if="isWhatsApp" :steps="exportSteps" />
-      <MessengerExportSteps v-else :messenger="messenger" />
-      <p class="landing-page__guide-link">
-        <NuxtLink :to="guidePath">
-          {{
-            isWhatsApp
-              ? t("toolsAi.guideLink")
-              : t("messengerLanding.guideLink", { messenger: messenger.name })
-          }}
-          →
-        </NuxtLink>
-      </p>
-    </LandingSection>
+      <LandingSection
+        theme="light"
+        :eyebrow="t('toolsAi.stepsEyebrow')"
+        :title="t('homeLanding.howToExport', { messenger: messenger.name })"
+      >
+        <LandingSteps v-if="isWhatsApp" :steps="exportSteps" />
+        <MessengerExportSteps v-else :messenger="messenger" />
+        <p class="landing-page__guide-link">
+          <NuxtLink :to="guidePath">
+            {{
+              isWhatsApp
+                ? t("toolsAi.guideLink")
+                : t("messengerLanding.guideLink", { messenger: messenger.name })
+            }}
+            →
+          </NuxtLink>
+        </p>
+      </LandingSection>
 
-    <LandingSection theme="white" :title="t('toolsAi.faqTitle')">
-      <LandingFaq :items="faqItems" />
-    </LandingSection>
+      <LandingSection theme="white" :title="t('toolsAi.faqTitle')">
+        <LandingFaq :items="faqItems" />
+      </LandingSection>
 
-    <LandingCta
-      :title="t('toolsAi.ctaTitle')"
-      :cta-text="t('toolsAi.ctaButton')"
-      cta-to="#dropzone-slot"
-      :note="t('toolsAi.ctaNote')"
-      @click="scrollToDropzone"
-    />
+      <LandingCta
+        :title="t('toolsAi.ctaTitle')"
+        :cta-text="t('toolsAi.ctaButton')"
+        cta-to="#dropzone-slot"
+        :note="t('toolsAi.ctaNote')"
+        @click="scrollToDropzone"
+      />
+    </template>
   </div>
 </template>
 
@@ -607,10 +664,12 @@ import {
   nextTick,
   onBeforeUnmount,
   onMounted,
+  provide,
   ref,
   shallowRef,
   watch,
 } from "vue";
+import { SUBSCRIBE_FROM } from "~/composables/useSubscribeLink";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { storeToRefs } from "pinia";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
@@ -622,7 +681,11 @@ import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
-import type { ChatMessage, Messenger } from "~/composables/useChatTool";
+import type {
+  ChatMessage,
+  Messenger,
+  SharedChatState,
+} from "~/composables/useChatTool";
 import {
   getSupportedMessenger,
   messengerGuideLocation,
@@ -697,22 +760,49 @@ import {
 
 type Mode = "local" | "cloud";
 
+const props = defineProps<{
+  /**
+   * Shown in the AI flow over the analyzer's results
+   * (components/ai/AiFlow.vue) rather than as a page of its own: with the
+   * chat on screen there and the question picked.
+   */
+  embedded?: boolean;
+  ask?: string;
+  chat?: SharedChatState;
+  /** Who the reader is, if the analyzer asked already. */
+  reader?: string | null;
+}>();
+const emit = defineEmits<{
+  /** Back to the results, in the AI flow. */
+  close: [];
+  /** "Choose your chat" after the sample, in the AI flow. */
+  ownChat: [];
+}>();
+
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
-const subscribeLink = useSubscribeLink();
-const breadcrumbs = useToolBreadcrumbs("toolsHub.toolAiTitle");
+// In the AI flow the page it is on is the analyzer, but a new subscriber
+// comes back here, to the free preview they paid for (pages/subscribe.vue),
+// as from this page. The report's and the coach's links too.
+const aiPagePath = localePath("/tools/ai-chat-analyzer");
+if (props.embedded) provide(SUBSCRIBE_FROM, aiPagePath);
+const subscribeLink = useSubscribeLink(props.embedded ? aiPagePath : undefined);
+const breadcrumbs = props.embedded
+  ? []
+  : useToolBreadcrumbs("toolsHub.toolAiTitle");
 const { baseUrl } = useRuntimeConfig().public;
 
-useSeoMeta({
-  title: () => t("toolsAi.seoTitle"),
-  description: () => t("toolsAi.seoDescription"),
-  ogTitle: () => t("toolsAi.ogTitle"),
-  ogDescription: () => t("toolsAi.ogDescription"),
-  ogType: "website",
-  // The locale's own address, as the canonical has it: the English one
-  // without a slash sent every shared /de/ or /es/ link to the English page.
-  ogUrl: () => `${baseUrl}${localePath("/tools/ai-chat-analyzer")}`,
-});
+if (!props.embedded)
+  useSeoMeta({
+    title: () => t("toolsAi.seoTitle"),
+    description: () => t("toolsAi.seoDescription"),
+    ogTitle: () => t("toolsAi.ogTitle"),
+    ogDescription: () => t("toolsAi.ogDescription"),
+    ogType: "website",
+    // The locale's own address, as the canonical has it: the English one
+    // without a slash sent every shared /de/ or /es/ link to the English page.
+    ogUrl: () => `${baseUrl}${localePath("/tools/ai-chat-analyzer")}`,
+  });
 
 const subscriptionStore = useSubscriptionStore();
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
@@ -806,6 +896,23 @@ let source: AiSource = "tool";
 const coachFirst = ref(false);
 onMounted(() => {
   mounted.value = true;
+  if (props.embedded) {
+    source = "results";
+    if (props.ask && presets.value.some((p) => p.id === props.ask)) {
+      question.value = props.ask;
+      linkAsked.value = true;
+      autoArmed = true;
+    }
+    if (props.chat?.messages?.length) {
+      void onChatLoaded({
+        analysis: { messages: props.chat.messages },
+        messenger: props.chat.messenger,
+        sample: props.chat.sample,
+        me: props.reader,
+      });
+    }
+    return;
+  }
   const {
     ask,
     source: from,
@@ -1223,6 +1330,7 @@ async function onChatLoaded(payload: {
   await restoreReport();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
+  maybeAutoSend();
   // requestDevice can take a moment on some drivers: scroll first.
   void nextTick(() =>
     insights.value
@@ -1475,6 +1583,90 @@ onBeforeUnmount(() => {
   leaving?.();
   stopLocalModel();
 });
+
+/**
+ * In the AI flow over the results, a question picked there is sent to the
+ * cloud AI after a countdown that can be cancelled: the card the question
+ * was picked on says it is anonymized and sent (components/ai/AskAiCard.vue).
+ * Not a question of their own, which needs typing, nor one that needs to
+ * know who "I" is until they said so.
+ */
+const AUTO_SEND_SECONDS = 5;
+/**
+ * A question came with the flow and nothing has been sent or cancelled, nor
+ * the question changed or context added.
+ */
+let autoArmed = false;
+/** The countdown's seconds left; null when it isn't counting. */
+const autoLeft = ref<number | null>(null);
+/** The countdown ran out and sent it: the answer comes here, not the choices. */
+const autoSent = ref(false);
+const autoSending = computed(
+  () =>
+    autoLeft.value !== null || (autoSent.value && running.value === "cloud"),
+);
+let autoTimer: ReturnType<typeof setInterval> | undefined;
+
+function canAutoSend() {
+  return !(
+    !messages.value ||
+    insights.value ||
+    running.value !== null ||
+    !askedQuestion.value ||
+    question.value === "custom" ||
+    askBlocked.value ||
+    sampleNeedsOwnChat.value ||
+    cloudSpent.value
+  );
+}
+
+function maybeAutoSend() {
+  if (!autoArmed || !canAutoSend()) return;
+  autoArmed = false;
+  autoLeft.value = AUTO_SEND_SECONDS;
+  autoTimer = setInterval(() => {
+    autoLeft.value = (autoLeft.value ?? 1) - 1;
+    if (autoLeft.value > 0) return;
+    clearInterval(autoTimer);
+    autoLeft.value = null;
+    // A saved reading may have come up meanwhile: nothing to send then.
+    if (!canAutoSend()) return;
+    autoSent.value = true;
+    void run("cloud").finally(() => {
+      // Only this run: a retry or the fallback shows with the choices.
+      autoSent.value = false;
+    });
+  }, 1000);
+}
+// Who "I" is, picked: now the question can go.
+watch(me, maybeAutoSend);
+// A reading on screen, e.g. a saved one restored: no countdown over it.
+watch(insights, (shown) => {
+  if (shown && autoLeft.value !== null) {
+    clearInterval(autoTimer);
+    autoLeft.value = null;
+  }
+});
+// Another question, or context added: they're asking themselves now, with
+// the button. Synchronous, so setting the flow's own question doesn't count.
+watch(
+  [question, askOpen, background],
+  () => {
+    autoArmed = false;
+  },
+  { flush: "sync" },
+);
+
+function cancelAutoSend() {
+  analyticsTools.aiCancelled(
+    question.value ?? "none",
+    source,
+    autoLeft.value ?? 0,
+  );
+  clearInterval(autoTimer);
+  autoLeft.value = null;
+}
+onBeforeUnmount(() => clearInterval(autoTimer));
 
 /** `via` "fallback": the cloud, offered when the on-device AI couldn't. */
 async function run(mode: Mode, via?: "fallback") {
@@ -1777,7 +1969,8 @@ const dropzone = ref<{
 /** The file picker straight away: the sample makes way for their chat. */
 function chooseOwnChat() {
   analyticsTools.ctaClick("ai_sample", "hero_dropzone");
-  dropzone.value?.chooseFile();
+  if (props.embedded) emit("ownChat");
+  else dropzone.value?.chooseFile();
 }
 
 /** What the local card says instead of its button, if this device can't. */
@@ -2190,6 +2383,55 @@ useToolSchema({
     font-size: 0.75rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+}
+
+.ai-send {
+  display: grid;
+  gap: 0.75rem;
+  width: min(560px, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(33, 166, 141, 0.35);
+  text-align: center;
+}
+
+.ai-send__asked {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.ai-send__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+// Runs down from full to empty over the countdown.
+.ai-send__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(33, 166, 141, 0.15);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: #21a68d;
+    transform-origin: left;
+    animation: ai-send-countdown linear forwards;
+  }
+}
+
+@keyframes ai-send-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
   }
 }
 

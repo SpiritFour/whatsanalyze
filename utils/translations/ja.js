@@ -1598,6 +1598,7 @@ export default {
     ranPreview: "クラウドのプレビュー",
   },
   askAiCard: {
+    sent: "質問を選ぶと、チャットはお使いの端末で匿名化されてからAI（AnthropicまたはOpenAI）に送られます。",
     title: "このチャットについてAIに質問",
     text: "数字の先へ：AIにこのチャットを読ませて、あなたの質問に答えてもらいましょう。まずお使いのデバイス上で匿名化され、新たなアップロードはありません。",
   },
@@ -1606,6 +1607,8 @@ export default {
     text: "各メッセージが送られた時刻から答えを導き、お使いのデバイス上で数えています。",
   },
   toolsAi: {
+    autoSend: "{n}秒後にAIへ送信します",
+    autoSendCancel: "キャンセル",
     sendTitle: "この分析を {name} に送る",
     sendTitleAnyone: "この分析を相手に送る",
     sendText:

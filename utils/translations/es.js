@@ -1604,6 +1604,7 @@ export default {
     ranPreview: "Vista previa en la nube",
   },
   askAiCard: {
+    sent: "Al elegir una pregunta, el chat se envía a la IA (Anthropic u OpenAI), anonimizado antes en tu dispositivo.",
     title: "Pregúntale a la IA sobre este chat",
     text: "Más allá de los números: deja que la IA lea este chat y responda tu pregunta. Primero se anonimiza en tu dispositivo, sin volver a subirlo.",
   },
@@ -1613,6 +1614,8 @@ export default {
     text: "Respondido a partir de la hora de cada mensaje, contado en tu dispositivo.",
   },
   toolsAi: {
+    autoSend: "Enviando a la IA en {n} s",
+    autoSendCancel: "Cancelar",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
     sendTitle: "Envía este análisis a {name}",
     sendTitleAnyone: "Envía este análisis a la otra persona",

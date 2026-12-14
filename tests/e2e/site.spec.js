@@ -10,6 +10,7 @@ const {
   expect,
   expectAnalysis,
   expectAsked,
+  expectSending,
   stubCallable,
   stubCallableFailure,
   test,
@@ -72,9 +73,9 @@ test.describe("the analyzer", () => {
       page.locator("#results").getByText("Sample chat analysis"),
     ).toBeVisible();
     await page.locator("#ask-ai").getByRole("link").first().click();
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/\?ask=/);
+    await expect(page).toHaveURL(/\/\?ai=into/);
     await expect(
-      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+      page.getByTestId("ai-flow").locator("#ai-choose"),
     ).toBeVisible();
   });
 
@@ -89,12 +90,11 @@ test.describe("the analyzer", () => {
     await trySample.click();
     await expectAnalysis(page);
 
-    // The AI demo hands the sample back in memory when returning to the analyzer.
+    // The AI demo opens over the sample's results, and back closes it.
     await page.locator("#ask-ai").getByRole("link").first().click();
-    await expect(
-      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
-    ).toBeVisible();
-    await page.locator(".site-header__brand").click();
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId("ai-flow")).toHaveCount(0);
     await expect(page).toHaveURL(new URL("/", page.url()).href);
     await expectAnalysis(page);
 
@@ -623,8 +623,13 @@ test.describe("the analyzer", () => {
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
 
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
-    // The chat is already there and the question already picked.
+    // Over the results, not on another page.
+    await expect(page).toHaveURL(/\/\?ai=effort$/);
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    // The chat is already there, the question on its way, unless cancelled.
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "Who puts more effort into this chat?");
   });
@@ -645,8 +650,11 @@ test.describe("the analyzer", () => {
     await page
       .getByRole("link", { name: "Ask who puts in more effort" })
       .click();
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
-    await expect(page.locator("#ai-choose")).toBeVisible();
+    await expect(page).toHaveURL(/\/\?ai=effort$/);
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
     await expectAsked(page, "Who puts more effort into this chat?");
   });
 
@@ -725,20 +733,13 @@ test.describe("the analyzer", () => {
     await expect(questionLink).toBeVisible();
     await questionLink.click();
 
-    // 3. Confirm hand-off to AI chat analyzer with preset selected
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
-    await expect(page.locator("#ai-choose")).toBeVisible();
-    await expectAsked(page, "Who puts more effort into this chat?");
-
-    // 4. Click "Get my AI report"
-    const runButton = page.getByRole("button", {
-      name: "Get my AI report",
-    });
-    await expect(runButton).toBeVisible();
-    await runButton.click();
+    // 3. Confirm hand-off to the AI flow with preset selected
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    // 4. Sent on its own once the countdown runs out
+    await expectSending(page, "Who puts more effort into this chat?");
 
     // 5. Verify the report renders the answers, summary, vibe, and topics
-    await expect(page.locator("#ai-report")).toBeVisible();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 15000 });
     await expect(
       page.getByText(
         "Both participants communicate actively, with Alex initiating conversations slightly more often.",
@@ -756,13 +757,15 @@ test.describe("the analyzer", () => {
       page.getByText("Weekend plans", { exact: true }),
     ).toBeVisible();
 
-    // One share block, one button: no separate link button below it.
-    const share = page.getByRole("region", { name: "Share this analysis" });
+    // One share block, one button: no separate link button below it. In
+    // the flow: the results behind it have share buttons of their own.
+    const flow = page.getByTestId("ai-flow");
+    const share = flow.getByRole("region", { name: "Share this analysis" });
     await expect(
       share.getByRole("button", { name: "Copy link" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Create link and/ }),
+      flow.getByRole("button", { name: /Create link and/ }),
     ).toHaveCount(0);
 
     // Verify backend callable was sent the digest and the question
