@@ -10,6 +10,7 @@ const {
   expect,
   expectAnalysis,
   expectAsked,
+  expectSending,
   stubCallable,
   stubCallableFailure,
   test,
@@ -625,7 +626,10 @@ test.describe("the analyzer", () => {
     // Over the results, not on another page.
     await expect(page).toHaveURL(/\/\?ai=effort$/);
     await expect(page.getByTestId("ai-flow")).toBeVisible();
-    // The chat is already there and the question already picked.
+    // The chat is already there, the question on its way, unless cancelled.
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "Who puts more effort into this chat?");
   });
@@ -648,7 +652,9 @@ test.describe("the analyzer", () => {
       .click();
     await expect(page).toHaveURL(/\/\?ai=effort$/);
     await expect(page.getByTestId("ai-flow")).toBeVisible();
-    await expect(page.locator("#ai-choose")).toBeVisible();
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
     await expectAsked(page, "Who puts more effort into this chat?");
   });
 
@@ -729,18 +735,11 @@ test.describe("the analyzer", () => {
 
     // 3. Confirm hand-off to the AI flow with preset selected
     await expect(page.getByTestId("ai-flow")).toBeVisible();
-    await expect(page.locator("#ai-choose")).toBeVisible();
-    await expectAsked(page, "Who puts more effort into this chat?");
-
-    // 4. Click "Get my AI report"
-    const runButton = page.getByRole("button", {
-      name: "Get my AI report",
-    });
-    await expect(runButton).toBeVisible();
-    await runButton.click();
+    // 4. Sent on its own once the countdown runs out
+    await expectSending(page, "Who puts more effort into this chat?");
 
     // 5. Verify the report renders the answers, summary, vibe, and topics
-    await expect(page.locator("#ai-report")).toBeVisible();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 15000 });
     await expect(
       page.getByText(
         "Both participants communicate actively, with Alex initiating conversations slightly more often.",

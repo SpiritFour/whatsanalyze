@@ -10,6 +10,7 @@
     :close-label="t('uploadFlow.close')"
     close-testid="ai-flow-close"
     :width="960"
+    keep-scroll
     @close="close"
   >
     <template #bar>

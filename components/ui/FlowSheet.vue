@@ -38,7 +38,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     /** The id of the flow's title. */
     labelledby?: string;
@@ -46,8 +46,15 @@ withDefaults(
     closeTestid?: string;
     /** The panel's width on bigger screens. */
     width?: number;
+    /** Closed, the page behind is where it was when the flow opened. */
+    keepScroll?: boolean;
   }>(),
-  { labelledby: undefined, closeTestid: undefined, width: 600 },
+  {
+    labelledby: undefined,
+    closeTestid: undefined,
+    width: 600,
+    keepScroll: false,
+  },
 );
 const emit = defineEmits<{ close: [] }>();
 
@@ -67,10 +74,13 @@ function onKeydown(event: KeyboardEvent) {
   close();
 }
 
-// The page behind stays where it is.
+// The page behind stays where it is. A scrollIntoView in the flow scrolls
+// the window too, overflow hidden or not: `keepScroll` puts it back.
 let overflow = "";
+let scrollTop = 0;
 onMounted(() => {
   overflow = document.documentElement.style.overflow;
+  scrollTop = window.scrollY;
   document.documentElement.style.overflow = "hidden";
   window.addEventListener("keydown", onKeydown);
   // Into the flow, off the link behind that opened it.
@@ -78,6 +88,8 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   document.documentElement.style.overflow = overflow;
+  if (props.keepScroll)
+    window.scrollTo({ top: scrollTop, behavior: "instant" });
   window.removeEventListener("keydown", onKeydown);
 });
 

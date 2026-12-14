@@ -2,12 +2,14 @@
  * A question picked on the analyzer's results opens the AI flow over them
  * (components/ai/AiFlow.vue): full screen on a phone, a dialog on bigger
  * screens. Back, the close button and Escape all return to the results,
- * where they were, without analyzing the chat again.
+ * where they were, without analyzing the chat again. In the flow the
+ * question counts down to being sent, then the answer shows.
  */
 const {
   analyzeChat,
   expect,
   expectAsked,
+  expectSending,
   stubCallable,
   test,
 } = require("./fixtures");
@@ -20,9 +22,25 @@ const atAskAi = async (page) => {
   await analyzeChat(page);
   await page.locator("#ask-ai").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -80));
+  // Every question in view, so a click doesn't scroll first.
+  await page.locator(".ask-ai__sent").scrollIntoViewIfNeeded();
   const y = await scrollY(page);
   expect(y).toBeGreaterThan(100);
   return y;
+};
+
+const item = (title) => ({ title, description: `${title} in detail` });
+const PREVIEW = {
+  insights: {
+    answer: "Both of you, in turns.",
+    summary: "Two friends planning trips.",
+    vibe: "Travel buddies",
+    people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
+    dynamics: [item("Quick replies")],
+    topics: [item("Weekend plans")],
+    highlights: ["The lost passport"],
+  },
+  locked: { people: 1, dynamics: 2, topics: 3, highlights: 2 },
 };
 
 test.describe("the AI flow over the results", () => {
@@ -62,7 +80,9 @@ test.describe("the AI flow over the results", () => {
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
     await expect(page).toHaveURL(/\/\?ai=effort$/);
-    await expectAsked(page, "Who puts more effort into this chat?");
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
   });
 
   test("closes with its close button and with Escape", async ({ page }) => {
@@ -97,7 +117,7 @@ test.describe("the AI flow over the results", () => {
     await expect(page.getByTestId("ai-flow")).toBeVisible();
 
     await page.reload();
-    await expectAsked(page, "Who puts more effort into this chat?");
+    await expectSending(page, "Who puts more effort into this chat?");
     await page.getByTestId("ai-flow-close").click();
     await expect(page.getByTestId("ai-flow")).toHaveCount(0);
     await expect(page).toHaveURL(/\/$/);
@@ -107,34 +127,83 @@ test.describe("the AI flow over the results", () => {
   test("sends a new subscriber back to the AI page, where the preview is", async ({
     page,
   }) => {
-    const item = (title) => ({ title, description: `${title} in detail` });
-    await stubCallable(page, "analyzeChatAi", {
-      insights: {
-        answer: "",
-        summary: "Two friends planning trips.",
-        vibe: "Travel buddies",
-        people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
-        dynamics: [item("Quick replies")],
-        topics: [item("Weekend plans")],
-        highlights: ["The lost passport"],
-      },
-      locked: { people: 1, dynamics: 2, topics: 3, highlights: 2 },
-    });
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
 
     await atAskAi(page);
     await page
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
     const flow = page.getByTestId("ai-flow");
-    await flow.getByRole("button", { name: "Get my free AI preview" }).click();
     await expect(
       flow.locator("#ai-report").getByText("Weekend plans", { exact: true }),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 15000 });
 
     const subscribe = flow.locator('#ai-report a[href*="/subscribe"]').first();
     await expect(subscribe).toHaveAttribute(
       "href",
       /from=(%2F|\/)tools(%2F|\/)ai-chat-analyzer/,
     );
+  });
+
+  test("sends the question after the countdown and shows the answer @mobile", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await atAskAi(page);
+    await page
+      .getByRole("link", { name: "Who puts more effort into this chat?" })
+      .click();
+
+    const flow = page.getByTestId("ai-flow");
+    await expectSending(page, "Who puts more effort into this chat?");
+    expect(calls).toHaveLength(0);
+    await expect(flow.getByText("Both of you, in turns.")).toBeVisible({
+      timeout: 15000,
+    });
+    expect(calls).toHaveLength(1);
+    expect(JSON.parse(calls[0].postData()).data.ask.question).toBe(
+      "Who puts more effort into this chat?",
+    );
+  });
+
+  test("sends nothing when cancelled or closed during the countdown", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await atAskAi(page);
+    const question = page.getByRole("link", {
+      name: "Who puts more effort into this chat?",
+    });
+
+    await question.click();
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
+    await expectAsked(page, "Who puts more effort into this chat?");
+
+    await page.getByTestId("ai-flow-close").click();
+    await question.click();
+    await expectSending(page, "Who puts more effort into this chat?");
+    await page.getByTestId("ai-flow-close").click();
+
+    // Past the countdown: nothing went out.
+    await page.waitForTimeout(6000);
+    expect(calls).toHaveLength(0);
+  });
+
+  test("asks who you are first when the question needs it, then counts down", async ({
+    page,
+  }) => {
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await atAskAi(page);
+    await page
+      .getByRole("link", { name: "Is the other person into me?" })
+      .click();
+
+    const flow = page.getByTestId("ai-flow");
+    await expect(flow.locator("#ai-choose")).toBeVisible();
+    await expect(flow.locator("#ai-send")).toHaveCount(0);
+    await flow.locator("#ai-ask .chip").first().click();
+    await expectSending(page, "Is the other person into me?");
   });
 });

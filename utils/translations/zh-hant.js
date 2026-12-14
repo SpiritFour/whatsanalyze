@@ -1494,6 +1494,7 @@ export default {
     ranPreview: "雲端預覽",
   },
   askAiCard: {
+    sent: "選擇問題後，聊天會先在你的裝置上匿名化，再傳送給 AI（Anthropic 或 OpenAI）。",
     title: "向 AI 詢問這段聊天",
     text: "超越數字：讓 AI 閱讀這段聊天並回答你的問題。內容會先在你的裝置上匿名化，且無需重新上傳。",
   },
@@ -1502,6 +1503,8 @@ export default {
     text: "根據每則訊息的發送時間作答，並在你的裝置上計算。",
   },
   toolsAi: {
+    autoSend: "{n} 秒後傳送給 AI",
+    autoSendCancel: "取消",
     sendTitle: "將這份解讀傳送給{name}",
     sendTitleAnyone: "將這份解讀傳送給對方",
     sendText:
