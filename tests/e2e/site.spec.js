@@ -78,6 +78,27 @@ test.describe("the analyzer", () => {
     ).toBeVisible();
   });
 
+  // #583: the upload button has to be on the first screen, laptops included.
+  for (const [width, height] of [
+    [375, 667],
+    [360, 740],
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    test(`shows the upload button without scrolling at ${width}×${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const cta = page
+        .locator("#dropzone-slot")
+        .getByRole("button", { name: "Analyze your chat now" });
+      await expect(cta).toBeInViewport({ ratio: 1 });
+    });
+  }
+
   test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({
     page,
   }) => {

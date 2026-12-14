@@ -1016,4 +1016,28 @@ export default {
     }
   }
 }
+
+// Laptops: on a 1280×720 screen "Analyze your chat now" ended at 792px. The
+// title, the room above it and the gaps follow the screen's height, so a
+// short laptop gets a tighter hero and a tall monitor keeps the full one.
+@media (min-width: 1100px) {
+  .home-landing {
+    :deep(.landing-hero) {
+      padding-top: clamp(1.5rem, 4vh, 4rem);
+    }
+
+    :deep(.landing-hero__title) {
+      font-size: clamp(2.6rem, min(4.2vw, 6.5vh), 4.2rem);
+    }
+
+    :deep(.landing-hero__subtitle) {
+      margin-top: 1rem;
+      font-size: clamp(1.1rem, 2.6vh, 1.45rem);
+    }
+
+    :deep(.landing-hero__visual) {
+      margin-top: clamp(1rem, 3vh, 3rem);
+    }
+  }
+}
 </style>
