@@ -72,9 +72,9 @@ test.describe("the analyzer", () => {
       page.locator("#results").getByText("Sample chat analysis"),
     ).toBeVisible();
     await page.locator("#ask-ai").getByRole("link").first().click();
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/\?ask=/);
+    await expect(page).toHaveURL(/\/\?ai=into/);
     await expect(
-      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+      page.getByTestId("ai-flow").locator("#ai-choose"),
     ).toBeVisible();
   });
 
@@ -89,12 +89,11 @@ test.describe("the analyzer", () => {
     await trySample.click();
     await expectAnalysis(page);
 
-    // The AI demo hands the sample back in memory when returning to the analyzer.
+    // The AI demo opens over the sample's results, and back closes it.
     await page.locator("#ask-ai").getByRole("link").first().click();
-    await expect(
-      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
-    ).toBeVisible();
-    await page.locator(".site-header__brand").click();
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId("ai-flow")).toHaveCount(0);
     await expect(page).toHaveURL(new URL("/", page.url()).href);
     await expectAnalysis(page);
 
@@ -623,7 +622,9 @@ test.describe("the analyzer", () => {
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
 
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
+    // Over the results, not on another page.
+    await expect(page).toHaveURL(/\/\?ai=effort$/);
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
     // The chat is already there and the question already picked.
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "Who puts more effort into this chat?");
@@ -645,7 +646,8 @@ test.describe("the analyzer", () => {
     await page
       .getByRole("link", { name: "Ask who puts in more effort" })
       .click();
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
+    await expect(page).toHaveURL(/\/\?ai=effort$/);
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "Who puts more effort into this chat?");
   });
@@ -725,8 +727,8 @@ test.describe("the analyzer", () => {
     await expect(questionLink).toBeVisible();
     await questionLink.click();
 
-    // 3. Confirm hand-off to AI chat analyzer with preset selected
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
+    // 3. Confirm hand-off to the AI flow with preset selected
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "Who puts more effort into this chat?");
 
@@ -756,13 +758,15 @@ test.describe("the analyzer", () => {
       page.getByText("Weekend plans", { exact: true }),
     ).toBeVisible();
 
-    // One share block, one button: no separate link button below it.
-    const share = page.getByRole("region", { name: "Share this analysis" });
+    // One share block, one button: no separate link button below it. In
+    // the flow: the results behind it have share buttons of their own.
+    const flow = page.getByTestId("ai-flow");
+    const share = flow.getByRole("region", { name: "Share this analysis" });
     await expect(
       share.getByRole("button", { name: "Copy link" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Create link and/ }),
+      flow.getByRole("button", { name: /Create link and/ }),
     ).toHaveCount(0);
 
     // Verify backend callable was sent the digest and the question

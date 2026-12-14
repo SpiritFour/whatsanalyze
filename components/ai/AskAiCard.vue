@@ -11,7 +11,7 @@
       <NuxtLink
         v-for="id in PRESETS"
         :key="id"
-        :to="toAi(id)"
+        :to="aiFlow.to(id)"
         class="ask-ai__chip"
         @click="handOver"
       >
@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { analyticsTools } from "~/composables/useAnalytics";
-import { messengerQuery } from "~/utils/messengers/supported";
+import { useAiFlow } from "~/composables/useAiFlow";
 import type { SharedChatState } from "~/composables/useChatTool";
 
 const props = defineProps<{ chatData: SharedChatState }>();
@@ -34,18 +34,9 @@ const props = defineProps<{ chatData: SharedChatState }>();
 const PRESETS = ["into", "effort", "worried", "better", "custom"] as const;
 
 const { t } = useI18n();
-const localePath = useLocalePath();
 const sharedChat = useSharedChat();
-
-const toAi = (ask: string) =>
-  localePath({
-    path: "/tools/ai-chat-analyzer",
-    query: {
-      ask,
-      source: "results",
-      ...messengerQuery(props.chatData.messenger),
-    },
-  });
+// Opens over the results (components/ai/AiFlow.vue), not on the AI page.
+const aiFlow = useAiFlow();
 
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {

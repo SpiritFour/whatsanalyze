@@ -147,36 +147,27 @@ test.describe("a Signal export", () => {
           ? "Who puts more effort into this chat?"
           : "Ask who puts in more effort";
       await page.getByRole("link", { name: question }).click();
-      await expect(page).toHaveURL(/ai-chat-analyzer.*messenger=signal/);
-      await expect(
-        page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
-      ).toBeVisible();
-      await expect(page.locator(".file-name")).toContainText(
-        /Emma Kessler|signal-export/,
-      );
+      // The AI flow opens over the results, with the same chat.
+      await expect(page).toHaveURL(/signal-chat-analyzer\/\?ai=effort$/);
+      const flow = page.getByTestId("ai-flow");
       await expectAsked(page, "Who puts more effort into this chat?");
-      await page
+      await flow
         .getByRole("button", { name: "Change the question or add context" })
         .click();
       await expect(
-        page
+        flow
           .locator("#ai-choose")
           .getByRole("button", { name: "Emma Kessler" }),
       ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /Detailed Signal export guide/ }),
-      ).toHaveAttribute("href", "/how-to-export-your-signal-chat/");
 
       if (entry === "Ask AI") {
         await page.reload();
-        await expect(
-          page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
-        ).toBeVisible();
-        await page
+        await expectAsked(page, "Who puts more effort into this chat?");
+        await flow
           .getByRole("button", { name: "Change the question or add context" })
           .click();
         await expect(
-          page
+          flow
             .locator("#ai-choose")
             .getByRole("button", { name: "Emma Kessler" }),
         ).toBeVisible();
