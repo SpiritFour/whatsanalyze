@@ -34,6 +34,13 @@
         data-html2canvas-ignore
         remove-height-in-html2-canvas
       />
+      <!-- Where the card's and the lenses' questions open, over the results -->
+      <AiFlow
+        v-if="!shared && chat?.chatObject"
+        :chat-data="chatData"
+        :me="chat.me"
+        @own-chat="$emit('own-chat')"
+      />
 
       <ChartsCard :title="$t('chatTimeline')" :subtitle="$t('messagesPerDay')">
         <Share
@@ -215,7 +222,7 @@ export default {
    * "rendered": the charts for this chat are on screen. A long chat takes
    * seconds to lay out, and the page shows a placeholder until this.
    */
-  emits: ["rendered"],
+  emits: ["rendered", "own-chat"],
   computed: {
     chatData() {
       return {

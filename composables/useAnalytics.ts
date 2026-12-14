@@ -499,6 +499,18 @@ export const analyticsTools = {
     trackEvent("ai_data_warning", { reason });
   },
 
+  /**
+   * The countdown before a question picked on the results goes to the cloud
+   * AI, cancelled: nothing was sent. `secondsLeft` is how much of it was left.
+   */
+  aiCancelled(question: string, source: AiSource, secondsLeft: number) {
+    trackEvent("ai_analysis_cancelled", {
+      ai_question: question,
+      origin: source,
+      seconds_left: secondsLeft,
+    });
+  },
+
   aiFinished(mode: AiMode, durationMs: number, source: AiSource) {
     trackEvent("ai_analysis_finished", {
       ai_mode: mode,

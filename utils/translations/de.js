@@ -1629,6 +1629,7 @@ export default {
     ranPreview: "Cloud-Vorschau",
   },
   askAiCard: {
+    sent: "Eine Frage wählen schickt den Chat an die KI (Anthropic oder OpenAI), vorher auf deinem Gerät anonymisiert.",
     title: "Frag die KI zu diesem Chat",
     text: "Mehr als Zahlen: Lass die KI diesen Chat lesen und deine Frage beantworten. Er wird vorher auf deinem Gerät anonymisiert, ohne neuen Upload.",
   },
@@ -1638,6 +1639,8 @@ export default {
     text: "Beantwortet aus den Sendezeiten der Nachrichten, gezählt auf deinem Gerät.",
   },
   toolsAi: {
+    autoSend: "Wird in {n} s an die KI gesendet",
+    autoSendCancel: "Abbrechen",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
     sendTitle: "Schick diese Auswertung an {name}",
     sendTitleAnyone: "Schick diese Auswertung an die andere Person",

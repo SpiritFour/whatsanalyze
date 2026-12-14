@@ -1585,6 +1585,7 @@ export default {
     ranPreview: "클라우드 미리 보기",
   },
   askAiCard: {
+    sent: "질문을 고르면 채팅이 기기에서 먼저 익명화된 뒤 AI(Anthropic 또는 OpenAI)로 전송돼요.",
     title: "이 채팅에 대해 AI에게 묻기",
     text: "숫자 너머를 살펴보세요. AI가 이 채팅을 읽고 질문에 답하게 하세요. 먼저 기기에서 익명화되며, 새로 업로드되지 않아요.",
   },
@@ -1593,6 +1594,8 @@ export default {
     text: "각 메시지가 보내진 시점을 기준으로 답하며, 계산은 기기에서 이루어져요.",
   },
   toolsAi: {
+    autoSend: "{n}초 후 AI로 전송",
+    autoSendCancel: "취소",
     sendTitle: "이 분석 결과를 {name}님께 보내기",
     sendTitleAnyone: "이 분석 결과를 상대방에게 보내기",
     sendText:

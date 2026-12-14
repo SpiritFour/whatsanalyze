@@ -1609,6 +1609,7 @@ export default {
     ranPreview: "Cloud preview",
   },
   askAiCard: {
+    sent: "Picking a question sends the chat to the AI (Anthropic or OpenAI), anonymized on your device first.",
     title: "Ask AI about this chat",
     text: "Go beyond the numbers: let AI read this chat and answer your question. It's anonymized on your device first, with no new upload.",
   },
@@ -1618,6 +1619,8 @@ export default {
     text: "Answered from when each message was sent, counted on your device.",
   },
   toolsAi: {
+    autoSend: "Sending to the AI in {n} s",
+    autoSendCancel: "Cancel",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
     sendTitle: "Send this reading to {name}",
     sendTitleAnyone: "Send this reading to the other person",

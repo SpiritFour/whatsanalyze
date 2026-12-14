@@ -438,9 +438,25 @@ const expectAsked = async (page, question) => {
   await expect(page.locator("#ai-cloud .mode-card__btn")).toBeInViewport();
 };
 
+/**
+ * In the AI flow over the results, a picked question counts down to being
+ * sent (pages/tools/ai-chat-analyzer.vue). `cancel` stops it, for the
+ * choices instead.
+ */
+const expectSending = async (page, question, { cancel = false } = {}) => {
+  const send = page.getByTestId("ai-flow").locator("#ai-send");
+  await expect(send).toContainText(question);
+  await expect(send).toContainText(/Sending to the AI in \d s/);
+  if (cancel) {
+    await send.getByRole("button", { name: "Cancel" }).click();
+    await expect(send).toHaveCount(0);
+  }
+};
+
 module.exports = {
   savedMe,
   expectAsked,
+  expectSending,
   EXAMPLE_CHAT,
   isWarmup,
   passCoachGate,
