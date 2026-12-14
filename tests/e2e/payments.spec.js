@@ -607,7 +607,9 @@ test.describe("quoting prices", () => {
       await expect(page.locator(".sub-title")).toHaveText(title);
       // The symbol position and the decimal comma follow the locale, so this
       // is the one place the recurring price can be checked as it is read.
-      await expect(page.locator(".plan-price .follow-on")).toHaveText(follow);
+      await expect(page.locator(".plan-price .follow-on").first()).toHaveText(
+        follow,
+      );
       await expect(page.locator(".compare")).toContainText(pdf);
       await expect(page.locator(".sub-page__container")).not.toContainText(
         "See everything the AI found",

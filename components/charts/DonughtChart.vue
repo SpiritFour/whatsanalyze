@@ -7,7 +7,6 @@
 <script>
 import { Doughnut } from "vue-chartjs";
 import "~/utils/chartSetup";
-import { Chat } from "~/utils/transformChatData";
 import { doughnutOptions, separateSegments } from "~/utils/chartTheme";
 
 export default {
@@ -15,7 +14,7 @@ export default {
   props: {
     chartdata: {
       type: Object,
-      default: () => new Chat(),
+      required: true,
     },
     compact: {
       type: Boolean,

@@ -37,15 +37,22 @@ import {
 } from "./metaArchive";
 import { messageAttachments } from "../messageAttachments";
 
-/** Thrown when someone closes the "which chat?" dialog without picking. */
-export const NO_CHAT_CHOSEN = "no_chat_chosen";
-
-/** Signal's export names its chat file this, in a folder of its own. */
-export const SIGNAL_FILE = /(?:^|\/)main\.jsonl$/i;
-export const TELEGRAM_FILE = /(?:^|\/)result\.json$/i;
-export const TELEGRAM_JSON_REQUIRED = "telegram_json_required";
-export { META_HTML, META_JSON_REQUIRED };
-export const TELEGRAM_HTML = /(?:^|\/)(?:messages\d*|export_results)\.html$/i;
+import {
+  NO_CHAT_CHOSEN,
+  SIGNAL_FILE,
+  TELEGRAM_FILE,
+  TELEGRAM_JSON_REQUIRED,
+  TELEGRAM_HTML,
+} from "./names";
+export {
+  NO_CHAT_CHOSEN,
+  SIGNAL_FILE,
+  TELEGRAM_FILE,
+  TELEGRAM_JSON_REQUIRED,
+  TELEGRAM_HTML,
+  META_HTML,
+  META_JSON_REQUIRED,
+};
 /** Names a file the way WhatsApp names its chat export. */
 export const WHATSAPP_CHAT_FILE = /.*(?:chat|whatsapp).*\.txt$/i;
 /** Signal's notes on the export, beside its main.jsonl: not media. */

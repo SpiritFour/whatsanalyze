@@ -7,7 +7,6 @@
 <script>
 import { Bar } from "vue-chartjs";
 import "~/utils/chartSetup";
-import { Chat } from "~/utils/transformChatData";
 import { chartLabels } from "~/utils/chartLabels";
 import { barOptions } from "~/utils/chartTheme";
 
@@ -16,7 +15,7 @@ export default {
   props: {
     chartdata: {
       type: Object,
-      default: () => new Chat(),
+      required: true,
     },
     dataGrouping: {
       type: String,

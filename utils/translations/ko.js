@@ -377,6 +377,14 @@ export default {
     planTier: "Pro 이용권",
     firstMonth: "첫 달",
     followOn: "그다음부터 월 {price}",
+    planLabel: "플랜",
+    ultraTitle: "가장 뛰어난 AI",
+    ultraText:
+      "Pro의 모든 기능에 더해 하루 {n}회의 AI 분석과 코치 답변. 매일 처음 {strong}회의 분석은 가장 뛰어난 AI 모델이 작성합니다.",
+    ultraCta: "Ultra 시작하기",
+    upgradeTitle: "첫 달 {price}에 Ultra 사용해 보기",
+    upgradeText:
+      "Pro 구독자는 {off} 할인, 그다음부터 월 {price}. Pro는 이미 결제한 달이 끝나면 종료되며 갱신되지 않습니다.",
     fromAiTitle: "AI 분석 결과가 기다리고 있어요",
     fromAiText: "구독하시면 바로 돌아가서 전체 리포트를 곧바로 만들어 드려요.",
     fromPdfTitle: "PDF가 기다리고 있어요",

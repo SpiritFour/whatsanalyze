@@ -60,6 +60,32 @@
               formatDate(subscriptionStore.getExpiresAt)
             }}</span>
           </div>
+          <div class="meta-item">
+            <span class="meta-label">{{ $t("subscribePage.planLabel") }}</span>
+            <span class="meta-value">{{
+              subscriptionStore.isUltra ? "Ultra" : "Pro"
+            }}</span>
+          </div>
+        </div>
+
+        <!-- A Stripe Pro subscriber can move up to Ultra at a lower first month. -->
+        <div v-if="canUpgrade" class="ultra-box" data-testid="ultra-upgrade">
+          <strong>{{
+            $t("subscribePage.upgradeTitle", { price: ultraUpgradePrice })
+          }}</strong>
+          <p>{{ $t("subscribePage.ultraText", ultraParams) }}</p>
+          <p>{{ $t("subscribePage.upgradeText", ultraParams) }}</p>
+          <button
+            class="primary-btn"
+            :disabled="isCheckoutLoading"
+            @click="startUltraCheckout(true)"
+          >
+            {{
+              isCheckoutLoading
+                ? $t("subscribePage.redirecting")
+                : $t("subscribePage.ultraCta")
+            }}
+          </button>
         </div>
 
         <p v-if="portalError" class="error-banner">{{ portalError }}</p>
@@ -187,6 +213,39 @@
           </div>
         </div>
 
+        <!-- Ultra, below Pro so Pro's first month stays the first offer. -->
+        <div v-if="ultraOffered" class="apple-card" data-testid="ultra-card">
+          <div class="plan-header">
+            <div>
+              <span class="plan-tier">Ultra</span>
+              <h2 class="plan-name">{{ $t("subscribePage.ultraTitle") }}</h2>
+            </div>
+            <div class="plan-price">
+              <span class="amount">{{ ultraIntroPrice }}</span>
+              <span class="interval">{{ $t("subscribePage.firstMonth") }}</span>
+              <div class="follow-on">
+                {{ $t("subscribePage.followOn", { price: ultraPrice }) }}
+              </div>
+            </div>
+          </div>
+          <p class="card-subtext">
+            {{ $t("subscribePage.ultraText", ultraParams) }}
+          </p>
+          <div class="checkout-action text-center mt-6">
+            <button
+              class="secondary-btn checkout-btn"
+              :disabled="isCheckoutLoading"
+              @click="startUltraCheckout(false)"
+            >
+              {{
+                isCheckoutLoading
+                  ? $t("subscribePage.redirecting")
+                  : $t("subscribePage.ultraCta")
+              }}
+            </button>
+          </div>
+        </div>
+
         <!--
           What the free preview keeps back next to what Pro opens: the
           visitor has usually just seen the blurred cards. The preview's
@@ -286,6 +345,9 @@ import {
   INTRO_PRICE,
   ONE_TIME_PRICE,
   SUBSCRIPTION_PRICE,
+  ULTRA_INTRO_PRICE,
+  ULTRA_PRICE,
+  ULTRA_UPGRADE_PRICE,
   formatPrice,
 } from "~/utils/pricing";
 import { PREVIEW_KEEP } from "~/functions/src/ai/preview";
@@ -302,6 +364,10 @@ const ORIGIN_KEY = "whatsanalyze_subscribe_from";
  * a coach that stops answering is no surprise.
  */
 const AI_PER_DAY = 10;
+/** The same for Ultra (AI_ULTRA_DAILY_LIMIT), and its reports a day on the
+ * stronger model (AI_ULTRA_MODEL_PER_DAY). */
+const ULTRA_AI_PER_DAY = 100;
+const ULTRA_STRONG_PER_DAY = 3;
 
 /** The AI analyzer, in any language: where the free preview is. */
 const isAiPage = (path) => /\/tools\/ai-chat-analyzer\/?$/.test(path || "");
@@ -385,6 +451,37 @@ export default {
     },
     subscriptionPrice() {
       return formatPrice(SUBSCRIPTION_PRICE, this.$i18n.locale);
+    },
+    ultraOffered() {
+      return Boolean(useRuntimeConfig().public.stripeUltraPriceId);
+    },
+    ultraPrice() {
+      return formatPrice(ULTRA_PRICE, this.$i18n.locale);
+    },
+    ultraIntroPrice() {
+      return formatPrice(ULTRA_INTRO_PRICE, this.$i18n.locale);
+    },
+    ultraUpgradePrice() {
+      return formatPrice(ULTRA_UPGRADE_PRICE, this.$i18n.locale);
+    },
+    ultraParams() {
+      return {
+        n: ULTRA_AI_PER_DAY,
+        strong: ULTRA_STRONG_PER_DAY,
+        price: this.ultraPrice,
+        off: formatPrice(
+          ULTRA_INTRO_PRICE - ULTRA_UPGRADE_PRICE,
+          this.$i18n.locale,
+        ),
+      };
+    },
+    /** Only Stripe's Pro: the upgrade ends it, which PayPal's can't be here. */
+    canUpgrade() {
+      return (
+        this.ultraOffered &&
+        !this.subscriptionStore.isUltra &&
+        /^sub_/.test(this.subscriptionStore.getSubscriptionId || "")
+      );
     },
     fromAi() {
       return isAiPage(this.origin);
@@ -477,9 +574,12 @@ export default {
     // Automatically verify on arrival if parameters are present in URL.
     // Only those — an id the visitor is halfway through typing arrives the
     // same way since beforeMount picks it up, and must not fire a lookup.
+    // Back from a checkout always verifies: a Pro subscriber who just
+    // bought Ultra is still logged in with Pro.
     if (
       fromParams &&
-      !this.subscriptionStore.isSubscriptionValid &&
+      (!this.subscriptionStore.isSubscriptionValid ||
+        this.$route.query.session_id) &&
       this.subscriptionId
     ) {
       await this.autoVerifyFromParams();
@@ -530,6 +630,40 @@ export default {
             fetchSubscriptionCheckoutUrl({
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
               cancelUrl: `${returnPath}?canceled=true${from}`,
+              sourcePage,
+            }),
+        });
+      } catch (err) {
+        console.error("Error starting checkout:", err);
+        alert(this.$t("subscribePage.errorCheckout"));
+        this.isCheckoutLoading = false;
+      }
+    },
+    async startUltraCheckout(upgrade) {
+      if (this.isCheckoutLoading) return;
+      this.isCheckoutLoading = true;
+      try {
+        const returnPath = `${window.location.origin}${this.localePath(
+          "/subscribe",
+        )}`;
+        // The Pro login gets the upgrade price; back from Stripe, the page
+        // verifies the new Ultra subscription over it (mounted).
+        const login = upgrade
+          ? {
+              email: this.subscriptionStore.getEmail,
+              subscriptionId: this.subscriptionStore.getSubscriptionId,
+            }
+          : {};
+        await goToCheckout({
+          checkoutType: "subscription",
+          source: upgrade ? "ultra_upgrade" : "subscribe_page_ultra",
+          sourcePage: this.origin,
+          fetchUrl: (sourcePage) =>
+            fetchSubscriptionCheckoutUrl({
+              plan: "ultra",
+              ...login,
+              successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}`,
+              cancelUrl: `${returnPath}?canceled=true`,
               sourcePage,
             }),
         });
@@ -1068,6 +1202,20 @@ export default {
   gap: 0.25rem;
   font-size: 0.95rem;
   text-align: center;
+}
+
+.ultra-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-block: 1.25rem;
+  border-radius: 16px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  line-height: 1.45;
 }
 
 .from-ai {

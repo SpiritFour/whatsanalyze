@@ -16,6 +16,10 @@ export const ITEM_PRO_SUBSCRIPTION = {
   id: "pro_subscription",
   name: "WhatsAnalyze Pro Subscription",
 };
+export const ITEM_ULTRA_SUBSCRIPTION = {
+  id: "ultra_subscription",
+  name: "WhatsAnalyze Ultra Subscription",
+};
 
 export interface PurchaseEvent {
   /** Stripe id of what was paid — the invoice or the checkout session. */

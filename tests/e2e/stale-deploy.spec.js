@@ -220,12 +220,14 @@ test.describe("a page from before a deploy", () => {
       .click();
     await expectAnalysis(page);
     // A deploy replaced every script the page has not loaded yet, and a link
-    // scrolled into view prefetches its page, the way NuxtLink does.
+    // scrolled into view prefetches its page, the way NuxtLink does. A page
+    // no link on / points to, so an idle prefetch can't have loaded it first.
     failing = true;
     const prefetchFailed = await page.evaluate(async () => {
       const nuxtApp = window.useNuxtApp();
-      nuxtApp.callHook("link:prefetch", "/impressum/");
-      const { matched } = nuxtApp.$router.resolve("/impressum/");
+      const path = "/wrapped/subscription/canceled/";
+      nuxtApp.callHook("link:prefetch", path);
+      const { matched } = nuxtApp.$router.resolve(path);
       try {
         await matched[0].components.default();
         return false;

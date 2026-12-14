@@ -382,6 +382,14 @@ export default {
     planTier: "Proアクセス",
     firstMonth: "初月",
     followOn: "その後は月額{price}",
+    planLabel: "プラン",
+    ultraTitle: "最も高性能なAI",
+    ultraText:
+      "Proのすべてに加え、1日{n}回のAI分析とコーチの回答。毎日最初の{strong}回の分析は、最も高性能なAIモデルが書きます。",
+    ultraCta: "Ultraにする",
+    upgradeTitle: "最初の1か月は{price}でUltraをお試し",
+    upgradeText:
+      "Pro会員は{off}割引、その後は月額{price}。Proは支払い済みの月の終わりに終了し、更新されません。",
     fromAiTitle: "AIによる読み取りが待っています",
     fromAiText:
       "購読すると、すぐに読み取りへ戻れます。完全なレポートはすぐに作成されます。",

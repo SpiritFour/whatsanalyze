@@ -47,12 +47,12 @@
             :to="localePath('/subscribe')"
             class="site-header__pro"
             data-testid="header-subscription-active"
-            :aria-label="$t('nav.subscriptionActive')"
-            :title="$t('nav.subscriptionActive')"
+            :aria-label="$t('nav.subscriptionActive', { plan })"
+            :title="$t('nav.subscriptionActive', { plan })"
           >
             <AppIcon name="mdi-check-decagram" size="18" />
             <span class="site-header__pro-label">{{
-              $t("nav.subscriptionActive")
+              $t("nav.subscriptionActive", { plan })
             }}</span>
           </NuxtLink>
           <button
@@ -126,7 +126,8 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 const { activeMessenger, landingMessenger } = useAnalyzerMessenger();
-const { isSubscriptionValid } = storeToRefs(useSubscriptionStore());
+const { isSubscriptionValid, isUltra } = storeToRefs(useSubscriptionStore());
+const plan = computed(() => (isUltra.value ? "Ultra" : "Pro"));
 // Read after mount only: the persisted subscription is restored in the
 // browser, and rendering it on the server would mismatch on hydration.
 const mounted = ref(false);
@@ -235,7 +236,7 @@ const supportLinks = computed(() => {
       // its own that did nothing but redirect here.
       to: localePath("/subscribe"),
       label: hasActiveSubscription.value
-        ? t("nav.subscriptionActive")
+        ? t("nav.subscriptionActive", { plan: plan.value })
         : t("nav.subscription"),
       icon: hasActiveSubscription.value
         ? "mdi-check-decagram"

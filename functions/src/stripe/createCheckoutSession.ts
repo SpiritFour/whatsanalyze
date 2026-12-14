@@ -6,14 +6,26 @@ import {
   oneTimePriceId,
   proPriceId,
   stripeSecretKey,
+  ultraIntroCouponId,
+  ultraPriceId,
+  ultraUpgradeCouponId,
   validateOrigin,
 } from "./common";
+import { lookupSubscription } from "./verifySubscription";
 import * as logger from "firebase-functions/logger";
 import { analyticsMetadata, type CheckoutAnalytics } from "./checkoutMetadata";
 
 interface CreateCheckoutSessionRequest {
   priceId?: string;
   mode?: "subscription" | "payment";
+  /** Which subscription; Pro unless "ultra". */
+  plan?: "pro" | "ultra";
+  /**
+   * A Pro subscriber's login, for Ultra's upgrade price. Checked here; the
+   * Pro subscription then ends with its paid month (webhook.ts).
+   */
+  email?: string;
+  subscriptionId?: string;
   successUrl?: string;
   cancelUrl?: string;
   /** GA identifiers and device category of the browser starting this checkout. */
@@ -39,8 +51,13 @@ export const createCheckoutSession = onCall(
     // The price is resolved here, not taken from the caller: anyone can call
     // this endpoint, and access is granted per paid invoice regardless of what
     // was paid, so a caller picking the price picks what Pro costs.
+    const ultra = mode === "subscription" && data.plan === "ultra";
     const price =
-      mode === "payment" ? oneTimePriceId.value() : proPriceId.value();
+      mode === "payment"
+        ? oneTimePriceId.value()
+        : ultra
+          ? ultraPriceId.value()
+          : proPriceId.value();
 
     if (!price) {
       logger.error("No price configured for checkout mode", { mode });
@@ -58,8 +75,25 @@ export const createCheckoutSession = onCall(
     // not applied by Checkout — it only supports free trials via trial_end —
     // so the advertised intro month is a first-invoice coupon on the full
     // price. Renewals then bill the full price as a normal subscription_cycle.
-    const introCoupon =
-      mode === "subscription" ? introCouponId.value().trim() : "";
+    let introCoupon =
+      mode === "subscription"
+        ? (ultra ? ultraIntroCouponId : introCouponId).value().trim()
+        : "";
+
+    // A paying Pro subscriber moving up keeps their Stripe customer, so the
+    // webhook can end the Pro subscription, and gets the upgrade coupon.
+    let customer: string | undefined;
+    if (
+      ultra &&
+      typeof data.email === "string" &&
+      typeof data.subscriptionId === "string"
+    ) {
+      const current = await lookupSubscription(data.email, data.subscriptionId);
+      if (current.isValid && current.plan === "pro" && current.customerId) {
+        customer = current.customerId;
+        introCoupon = ultraUpgradeCouponId.value().trim() || introCoupon;
+      }
+    }
 
     if (mode === "subscription" && !introCoupon) {
       logger.error(
@@ -84,6 +118,7 @@ export const createCheckoutSession = onCall(
     try {
       const session = await stripe.checkout.sessions.create({
         mode,
+        customer,
         line_items: [
           {
             price,
