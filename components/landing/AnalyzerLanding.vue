@@ -1,6 +1,7 @@
 <template>
   <div
     class="landing-page home-landing"
+    :class="{ 'home-landing--intro': !isShowingChats }"
     :style="{ '--messenger-brand': selectedMessenger.color }"
   >
     <!-- Mounted at once, so a buyer back from checkout sees their payment
@@ -935,6 +936,16 @@ export default {
       text-decoration: underline;
     }
   }
+}
+
+// Before a chat is open the hero fills the first screen, so the first thing
+// read is its title and the upload box, not the heading of the section under
+// it. svh is the screen with the browser's bars showing, so the page does not
+// jump when they hide; vh is for browsers without it. A hero with more in it
+// than fits just grows.
+.home-landing--intro :deep(.landing-hero) {
+  min-height: calc(100vh - var(--wa-header-height));
+  min-height: calc(100svh - var(--wa-header-height));
 }
 
 // On a phone the upload and sample buttons sat below the first screen: on a

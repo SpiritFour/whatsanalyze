@@ -78,7 +78,9 @@ test.describe("the analyzer", () => {
     ).toBeVisible();
   });
 
-  // #583: the upload button has to be on the first screen, laptops included.
+  // #583: the upload button has to be on the first screen, laptops included,
+  // and the hero fills that screen, so the next section's heading is not the
+  // first thing read.
   for (const [width, height] of [
     [375, 667],
     [360, 740],
@@ -87,7 +89,7 @@ test.describe("the analyzer", () => {
     [1280, 720],
     [1440, 900],
   ]) {
-    test(`shows the upload button without scrolling at ${width}×${height}`, async ({
+    test(`shows the upload button and only the hero at ${width}×${height}`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height });
@@ -96,6 +98,11 @@ test.describe("the analyzer", () => {
         .locator("#dropzone-slot")
         .getByRole("button", { name: "Analyze your chat now" });
       await expect(cta).toBeInViewport({ ratio: 1 });
+      const next = page.getByRole("heading", {
+        name: "Charts That Tell the Story of Your Chat",
+      });
+      await expect(next).toBeAttached();
+      await expect(next).not.toBeInViewport();
     });
   }
 
