@@ -1,36 +1,37 @@
 <template>
   <!-- What the home page does, along the bottom of its first screen: the PDF
        and the charts on the sides, the AI reading in the middle as a present
-       with its question already asked. Plain CSS animation, so it costs no
-       script and nothing moves once the user asks for less motion. -->
+       with its question already asked. Each opens the same upload as
+       "Analyze your chat now", and the chat then goes to that page
+       (AnalyzerLanding). Plain CSS animation, so it costs no script and
+       nothing moves once the user asks for less motion. -->
   <nav class="home-features" :aria-label="t('homeLanding.features.label')">
-    <a
-      href="#home-pdf"
+    <button
+      type="button"
       class="home-feature home-feature--side"
       data-testid="home-feature-pdf"
-      @click="go($event, 'pdf_tool', '#home-pdf')"
+      @click="choose('pdf', 'pdf_tool')"
     >
-      <span class="home-feature__icon">
-        <AppIcon name="mdi-file-pdf-box" size="26" color="#ff6b5b" />
-      </span>
+      <img
+        :src="pdfThumb"
+        alt=""
+        class="home-feature__thumb"
+        width="240"
+        height="340"
+      />
       <span class="home-feature__title">{{
         t("homeLanding.features.pdfTitle")
       }}</span>
       <span class="home-feature__text">{{
         t("homeLanding.features.pdfText")
       }}</span>
-    </a>
+    </button>
 
-    <NuxtLink
-      :to="
-        localePath({
-          path: '/tools/ai-chat-analyzer',
-          query: { ask: 'present' },
-        })
-      "
+    <button
+      type="button"
       class="home-feature home-feature--ai"
       data-testid="home-feature-ai"
-      @click="analyticsTools.ctaClick('home_features', 'ai')"
+      @click="choose('ai', 'ai')"
     >
       <span class="home-feature__glow" aria-hidden="true"></span>
       <span class="home-feature__eyebrow mono-label">
@@ -63,39 +64,44 @@
         {{ t("homeLanding.features.aiCta") }}
         <AppIcon name="mdi-arrow-right" size="16" />
       </span>
-    </NuxtLink>
+    </button>
 
-    <a
-      href="#home-charts"
+    <button
+      type="button"
       class="home-feature home-feature--side"
       data-testid="home-feature-charts"
-      @click="go($event, 'charts', '#home-charts')"
+      @click="choose('charts', 'charts')"
     >
-      <span class="home-feature__icon">
-        <AppIcon name="mdi-chart-box-outline" size="26" color="#60d8bd" />
-      </span>
+      <img
+        :src="chartsThumb"
+        alt=""
+        class="home-feature__thumb"
+        width="240"
+        height="340"
+      />
       <span class="home-feature__title">{{
         t("homeLanding.features.chartsTitle")
       }}</span>
       <span class="home-feature__text">{{
         t("homeLanding.features.chartsText")
       }}</span>
-    </a>
+    </button>
   </nav>
 </template>
 
 <script setup>
 import { analyticsTools } from "~/composables/useAnalytics";
-import { scrollToSettled } from "~/utils/scroll";
+// A page of the PDF and the sample's charts, cut small (3 kB each).
+import pdfThumb from "~/assets/img/home-feature-pdf.webp";
+import chartsThumb from "~/assets/img/home-feature-charts.webp";
 
+const emit = defineEmits(["choose"]);
 const { t } = useI18n();
-const localePath = useLocalePath();
 
-/** To its section further down, which lays itself out as it comes in. */
-function go(event, cta, target) {
-  event.preventDefault();
+/** "pdf", "ai" or "charts": where the chat goes once it is uploaded. */
+function choose(next, cta) {
   analyticsTools.ctaClick("home_features", cta);
-  scrollToSettled(target, { offset: 80 });
+  emit("choose", next);
 }
 </script>
 
@@ -122,8 +128,10 @@ function go(event, cta, target) {
   border-radius: 18px;
   background: rgba(245, 245, 247, 0.04);
   color: #f5f5f7;
+  font: inherit;
   text-align: center;
   text-decoration: none;
+  cursor: pointer;
   transition:
     transform 0.2s ease,
     border-color 0.2s ease,
@@ -137,13 +145,18 @@ function go(event, cta, target) {
   }
 }
 
-.home-feature__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(245, 245, 247, 0.06);
+.home-feature__thumb {
+  width: auto;
+  height: 88px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
+  transition: transform 0.2s ease;
+}
+
+.home-feature:hover .home-feature__thumb,
+.home-feature:focus-visible .home-feature__thumb {
+  transform: rotate(0) scale(1.05);
 }
 
 .home-feature__title {
@@ -381,9 +394,8 @@ function go(event, cta, target) {
     border-radius: 14px;
   }
 
-  .home-feature__icon {
-    width: 38px;
-    height: 38px;
+  .home-feature__thumb {
+    height: 56px;
   }
 
   .home-feature__title {

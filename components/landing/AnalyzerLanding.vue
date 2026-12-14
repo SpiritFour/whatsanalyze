@@ -67,13 +67,15 @@
             <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
           </p>
           <FileHandler
+            ref="fileHandler"
             :offer-sample="!isShowingChats"
             :messenger="selectedMessenger"
             :exclude-chat-id="newChat ? library.idFor(messages) : null"
-            @hide_explanation="isShowingChats = $event"
+            @hide_explanation="isShowingChats = $event && !leaving"
             @new_messages="uploadedMessages"
             @open="openSaved"
             @me="setMe"
+            @flow_closed="nextStop = null"
           >
           </FileHandler>
 
@@ -96,7 +98,7 @@
         v-if="!isShowingChats && !useLandingCopy"
         class="home-intro__features"
       >
-        <HomeFeatures />
+        <HomeFeatures @choose="uploadFor" />
       </div>
     </div>
 
@@ -142,7 +144,6 @@
     <template v-if="!isShowingChats">
       <LandingSection
         v-if="!useLandingCopy"
-        id="home-charts"
         theme="light"
         :title="$t('homeLanding.previewTitle')"
         :text="$t('homeLanding.previewText')"
@@ -187,7 +188,6 @@
 
       <!--      PDF -->
       <LandingSection
-        id="home-pdf"
         theme="white"
         :eyebrow="$t('homeLanding.pdfEyebrow')"
         :text="$t('homeLanding.pdfText')"
@@ -297,6 +297,7 @@ import {
   chatMessenger,
   getSupportedMessenger,
   messengerGuideLocation,
+  messengerQuery,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -426,6 +427,11 @@ export default {
   data() {
     return {
       isShowingChats: false,
+      // Where a chat goes once uploaded, picked in the feature row: "pdf"
+      // and "ai" open that tool with it, "charts" these results.
+      nextStop: null,
+      // On the way to a tool: the results here are not built.
+      leaving: false,
       chat: undefined,
       // The chat as parsed, which the saved-chat line under the box needs.
       messages: undefined,
@@ -561,6 +567,31 @@ export default {
     this.restored = true;
   },
   methods: {
+    /** The upload, as "Analyze your chat now" opens it, for a feature. */
+    uploadFor(stop) {
+      this.nextStop = stop;
+      this.$refs.fileHandler?.chooseFile();
+    },
+    /**
+     * The chat, uploaded for the PDF or the AI reading, straight to that
+     * tool. Handed over in memory, as from the results (ResultsLenses):
+     * sessionStorage drops large chats. It is saved on this device already.
+     */
+    openTool(stop, chatObject) {
+      this.leaving = true;
+      this.sharedChat = chatObject;
+      const messenger = messengerQuery(chatObject.messenger);
+      return navigateTo(
+        this.localePath(
+          stop === "pdf"
+            ? { path: "/tools/whatsapp-to-pdf", query: messenger }
+            : {
+                path: "/tools/ai-chat-analyzer",
+                query: { ask: "present", ...messenger },
+              },
+        ),
+      );
+    },
     /** The reader, answered after the chat went on screen. */
     setMe(name) {
       if (this.chat) this.chat.me = name;
@@ -637,6 +668,7 @@ export default {
     },
     /** A saved chat opened from "Your chats": straight to its results. */
     async openSaved(saved) {
+      this.nextStop = null;
       this.newChat = false;
       await this.showChat(saved, { scroll: true });
       const restored = await this.withKeptMedia(saved);
@@ -651,6 +683,10 @@ export default {
      * the post-payment return already scrolls, and this makes the two agree.
      */
     uploadedMessages(chatObject) {
+      const stop = this.nextStop;
+      this.nextStop = null;
+      if (stop === "pdf" || stop === "ai")
+        return this.openTool(stop, chatObject);
       this.sharedChat = null;
       this.newChat = !this.library.idFor(chatObject.messages);
       // A script a deploy took away: back to the upload box, not a blank page.
@@ -1014,11 +1050,6 @@ export default {
   .home-intro__features {
     padding-bottom: 0.75rem;
   }
-}
-
-#home-charts,
-#home-pdf {
-  scroll-margin-top: 6rem;
 }
 
 // On a phone the upload and sample buttons sat below the first screen: on a

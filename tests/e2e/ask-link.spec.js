@@ -87,9 +87,12 @@ test("the home page's present asks for a gift idea", async ({ page }) => {
   });
 
   await page.goto("/");
+  // The present opens the home page's upload; the chat then goes to the
+  // analyzer with the question, no second upload.
   await page.getByTestId("home-feature-ai").click();
+  await expect(page.getByTestId("upload-flow")).toBeVisible();
+  await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
   await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=present$/);
-  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page
     .getByRole("button", { name: "Change the question or add context" })
     .click();

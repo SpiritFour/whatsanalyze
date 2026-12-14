@@ -3,6 +3,7 @@
        (components/ChatUploadBox.vue), read here into a chat for the page. -->
   <div class="file-handler">
     <ChatUploadBox
+      ref="box"
       input-id="uploadmytextfile"
       multiple
       :surface="source"
@@ -16,6 +17,7 @@
       @files="processFileList"
       @sample="loadSample"
       @open="openSaved"
+      @dismiss="$emit('flow_closed')"
     >
       <template #loading>
         <span v-if="sampleRequest">{{ $t("preparingAnalysis") }}</span>
@@ -64,7 +66,7 @@ export default {
   // new_messages: an upload, read. open: a saved chat, opened. Both carry
   // `me`, the visitor's answer to "Which one is you?".
   // "me": the reader's answer to "Which one is you?", after the chat is up.
-  emits: ["new_messages", "hide_explanation", "open", "me"],
+  emits: ["new_messages", "hide_explanation", "open", "me", "flow_closed"],
   setup() {
     return { library: useLibrary(), whoAreYou: useWhoAreYou() };
   },
@@ -91,6 +93,10 @@ export default {
     this.sampleRequest?.abort();
   },
   methods: {
+    /** The upload flow, as "Analyze your chat now" opens it. */
+    chooseFile() {
+      this.$refs.box?.chooseFile();
+    },
     async loadSample() {
       const request = new AbortController();
       this.sampleRequest = request;

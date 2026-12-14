@@ -106,18 +106,40 @@ test.describe("the analyzer", () => {
     });
   }
 
-  test("takes the feature row's PDF and charts to their sections", async ({
+  // Each feature opens the same upload as "Analyze your chat now"; the chat
+  // then goes to that feature: the PDF tool, the AI analyzer, these charts.
+  test("takes the PDF card's chat through the upload to the PDF tool", async ({
     page,
   }) => {
+    const flow = page.getByTestId("upload-flow");
     await page.goto("/");
     await page.getByTestId("home-feature-pdf").click();
-    await expect(page.locator("#home-pdf")).toBeInViewport();
-    await page.getByTestId("home-feature-charts").click();
+    await expect(flow).toBeVisible();
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await expect(page).toHaveURL(/\/tools\/whatsapp-to-pdf\/?$/);
+    // No second upload: the chat came along.
     await expect(
-      page.getByRole("heading", {
-        name: "Charts That Tell the Story of Your Chat",
-      }),
-    ).toBeInViewport();
+      page.locator(".chat-preview .cv-bubble").first(),
+    ).toBeVisible();
+  });
+
+  test("keeps the charts card's chat on this page", async ({ page }) => {
+    const flow = page.getByTestId("upload-flow");
+    await page.goto("/");
+    await page.getByTestId("home-feature-charts").click();
+    await expect(flow).toBeVisible();
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await expectAnalysis(page);
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+  });
+
+  test("forgets the feature when its upload is closed", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("home-feature-pdf").click();
+    await page.getByTestId("upload-flow-close").click();
+    await expect(page.getByTestId("upload-flow")).toBeHidden();
+    await analyzeChat(page);
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
   });
 
   test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({

@@ -155,7 +155,7 @@
       :input-id="fileInputId"
       :offer-sample="offerSample"
       :start-at="flowStep"
-      @close="flowStep = 0"
+      @close="closeFlow"
       @files="fromFlow"
       @sample="sampleFromFlow"
     />
@@ -218,6 +218,8 @@ const emit = defineEmits<{
   sample: [];
   /** A saved chat picked in "Your chats", opened already. */
   open: [chat: OpenedChat];
+  /** The upload flow closed by the visitor, with no chat. */
+  dismiss: [];
 }>();
 
 const { t } = useI18n();
@@ -238,6 +240,11 @@ const flowStep = ref<0 | 1 | 2 | 3>(0);
 
 function openFlow(step: 1 | 2) {
   flowStep.value = step;
+}
+
+function closeFlow() {
+  flowStep.value = 0;
+  emit("dismiss");
 }
 
 function fromFlow(files: File[]) {
