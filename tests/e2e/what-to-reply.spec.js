@@ -6,6 +6,7 @@ const {
   EXAMPLE_CHAT,
   analyzeChat,
   expect,
+  expectAsked,
   otherChatFile,
   test,
 } = require("./fixtures");
@@ -48,11 +49,7 @@ test.describe("what to reply", () => {
       .setInputFiles(otherChatFile());
     await page.waitForURL(COACH_URL);
     await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.locator(".ask__chips .chip--on", {
-        hasText: "How could we communicate better?",
-      }),
-    ).toBeVisible();
+    await expectAsked(page, "How could we communicate better?");
 
     // Coming back with the chat still open offers the way on, rather than
     // bouncing straight to the AI page again.

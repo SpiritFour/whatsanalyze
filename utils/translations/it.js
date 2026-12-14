@@ -1143,6 +1143,7 @@ export default {
       court: "Crea il PDF di prova",
       wrapped: "Crea il mio Wrapped",
     },
+    ctaAnother: "Usa un'altra chat",
     sample: "Guarda una chat di esempio",
     progress: "{step} di {total}",
     back: "Indietro",
@@ -1363,7 +1364,9 @@ export default {
       "Carica la chat esportata e lascia che l'IA descriva la vostra conversazione: l'atmosfera, il ruolo e lo stile di ciascuno, come interagite, gli argomenti ricorrenti e i momenti migliori.",
     heroNote:
       "Anonimizzata sul tuo dispositivo prima che un'IA la veda · Anteprima gratuita, senza account · Oppure tutto sul tuo dispositivo",
-    chooseEyebrow: "Passo 2 · Il tuo report IA",
+    chooseEyebrow: "Il tuo report IA",
+    askedLabel: "La tua domanda",
+    askChange: "Cambia la domanda o aggiungi contesto",
     chooseTitle: "Lascia che l'IA legga la tua chat",
     chooseText:
       "Il tuo browser anonimizza la chat prima di inviare qualsiasi cosa. L'IA nel cloud funziona su qualsiasi smartphone e dà le risposte più profonde. Preferisci che nulla lasci il tuo dispositivo? Usa la modalità privata qui sotto.",

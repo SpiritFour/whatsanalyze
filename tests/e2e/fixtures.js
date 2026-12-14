@@ -427,8 +427,20 @@ const savedMe = (page) =>
       }),
   );
 
+/**
+ * On the AI page after a link picked the question: the question on the cloud
+ * card, right above the button that answers it, and in view.
+ */
+const expectAsked = async (page, question) => {
+  const asked = page.locator("#ai-cloud .mode-card__asked");
+  await expect(asked).toContainText(question);
+  await expect(asked).toBeInViewport();
+  await expect(page.locator("#ai-cloud .mode-card__btn")).toBeInViewport();
+};
+
 module.exports = {
   savedMe,
+  expectAsked,
   EXAMPLE_CHAT,
   isWarmup,
   passCoachGate,

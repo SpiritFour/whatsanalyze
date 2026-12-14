@@ -27,6 +27,14 @@ other business context live in the private repo
   a user could see and use before and after: buttons, sections, links, the
   sample chat, GA4 events. List anything removed under "Removed or replaced"
   in the PR. When you touch a feature that has no test, add one.
+- **Screenshots of what changed.** Every PR that changes something a user
+  sees has before and after screenshots in its description: phone and
+  desktop, one for each screen that changed. Take "before" from the live
+  site and "after" from the branch build, with a chat from `tests/fixtures/`
+  and analytics requests blocked. `gh` can't attach images, so push them to
+  the orphan branch `pr-screenshots` under `pr-<number>/` and link them as
+  `https://raw.githubusercontent.com/SpiritFour/whatsanalyze/pr-screenshots/pr-<number>/<file>.png`.
+  Only screens with made-up data: this repo is public.
 - **Numbers before changing the money pages.** Before changing the order,
   wording, nudging or prices of `/`, `/subscribe`, the paywall and pricing
   texts, the PDF dialog or the AI analyzer, pull the current numbers

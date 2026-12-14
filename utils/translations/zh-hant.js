@@ -1410,6 +1410,7 @@ export default {
       court: "建立證據 PDF",
       wrapped: "建立我的 Wrapped",
     },
+    ctaAnother: "改用其他聊天",
     sample: "看看範例聊天",
     progress: "第 {step} 步，共 {total} 步",
     back: "返回",
@@ -1611,7 +1612,9 @@ export default {
       "上傳你匯出的聊天，讓 AI 描述你們的對話：整體氛圍、每個人的角色與風格、你們的互動方式、反覆出現的話題，以及最精彩的時刻。",
     heroNote:
       "AI 看到之前，內容已在你的裝置上匿名化 · 免費預覽，無需帳號 · 或全部保留在你的裝置上",
-    chooseEyebrow: "第 2 步・你的 AI 報告",
+    chooseEyebrow: "你的 AI 報告",
+    askedLabel: "你的問題",
+    askChange: "更改問題或補充背景",
     chooseTitle: "讓 AI 閱讀你的聊天",
     chooseText:
       "在傳送任何內容之前，你的瀏覽器會先將聊天匿名化。雲端 AI 可在任何手機上運作，並提供最深入的解讀。若希望資料完全不離開你的裝置，請使用下方的私密模式。",

@@ -1531,6 +1531,7 @@ export default {
       court: "Beweis-PDF erstellen",
       wrapped: "Wrapped erstellen",
     },
+    ctaAnother: "Anderen Chat nehmen",
     sample: "Beispielchat ansehen",
     progress: "{step} von {total}",
     back: "Zurück",
@@ -1750,7 +1751,9 @@ export default {
       "Lade deinen exportierten Chat hoch und lass die KI euer Gespräch beschreiben: die Stimmung, Rolle und Stil jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und besten Momente.",
     heroNote:
       "Auf deinem Gerät anonymisiert, bevor eine KI ihn sieht · Kostenlose Vorschau, ohne Konto · Oder alles auf deinem Gerät behalten",
-    chooseEyebrow: "Schritt 2 · Dein KI-Bericht",
+    chooseEyebrow: "Dein KI-Bericht",
+    askedLabel: "Deine Frage",
+    askChange: "Frage ändern oder Kontext ergänzen",
     chooseTitle: "Lass die KI deinen Chat lesen",
     chooseText:
       "Dein Browser anonymisiert den Chat, bevor irgendetwas gesendet wird. Die Cloud-KI läuft auf jedem Handy und liefert die tiefsten Antworten. Soll gar nichts dein Gerät verlassen? Dann nutze unten den privaten Modus.",

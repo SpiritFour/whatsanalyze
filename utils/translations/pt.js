@@ -1147,6 +1147,7 @@ export default {
       court: "Criar PDF de prova",
       wrapped: "Criar meu Wrapped",
     },
+    ctaAnother: "Usar outro chat",
     sample: "Ver uma conversa de exemplo",
     progress: "{step} de {total}",
     back: "Voltar",
@@ -1364,7 +1365,9 @@ export default {
       "Carregue a sua conversa exportada e deixe a IA descrevê-la: o ambiente, o papel e o estilo de cada pessoa, como interagem, os vossos temas recorrentes e melhores momentos.",
     heroNote:
       "Anonimizada no seu dispositivo antes de qualquer IA a ver · Pré-visualização grátis, sem conta · Ou tudo no seu dispositivo",
-    chooseEyebrow: "Passo 2 · O seu relatório de IA",
+    chooseEyebrow: "O seu relatório de IA",
+    askedLabel: "A sua pergunta",
+    askChange: "Mudar a pergunta ou acrescentar contexto",
     chooseTitle: "Deixe a IA ler a sua conversa",
     chooseText:
       "O seu navegador anonimiza a conversa antes de enviar seja o que for. A IA na nuvem funciona em qualquer telemóvel e dá as respostas mais profundas. Prefere que nada saia do seu dispositivo? Use o modo privado abaixo.",

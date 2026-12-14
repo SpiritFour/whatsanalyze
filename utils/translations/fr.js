@@ -1161,6 +1161,7 @@ export default {
       court: "Créer mon PDF de preuve",
       wrapped: "Créer mon Wrapped",
     },
+    ctaAnother: "Utiliser un autre chat",
     sample: "Voir un exemple",
     progress: "{step} sur {total}",
     back: "Retour",
@@ -1383,7 +1384,9 @@ export default {
       "Importez votre conversation exportée et laissez l'IA la décrire : l'ambiance, le rôle et le style de chacun, votre façon d'échanger, vos sujets récurrents et vos meilleurs moments.",
     heroNote:
       "Anonymisée sur votre appareil avant qu'une IA ne la voie · Aperçu gratuit, sans compte · Ou tout sur votre appareil",
-    chooseEyebrow: "Étape 2 · Votre rapport IA",
+    chooseEyebrow: "Votre rapport IA",
+    askedLabel: "Votre question",
+    askChange: "Changer la question ou ajouter du contexte",
     chooseTitle: "Laissez l'IA lire votre conversation",
     chooseText:
       "Votre navigateur anonymise la conversation avant tout envoi. L'IA dans le cloud fonctionne sur n'importe quel téléphone et donne les réponses les plus fines. Vous préférez que rien ne quitte votre appareil ? Utilisez le mode privé ci-dessous.",

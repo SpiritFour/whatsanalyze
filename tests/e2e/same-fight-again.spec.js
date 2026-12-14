@@ -4,7 +4,13 @@
  * better?" already picked, and never the "arguments" question, which would
  * pick a winner.
  */
-const { EXAMPLE_CHAT, analyzeChat, expect, test } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  analyzeChat,
+  expect,
+  expectAsked,
+  test,
+} = require("./fixtures");
 
 const PAGE = "/tools/same-fight-again";
 
@@ -12,14 +18,7 @@ const PAGE = "/tools/same-fight-again";
 const expectAiWithBetter = async (page) => {
   await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=better$/);
   await expect(page.locator("#ai-choose")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "How could we communicate better?" }),
-  ).toHaveClass(/chip--on/);
-  await expect(
-    page.getByRole("button", {
-      name: "Who has the more convincing arguments?",
-    }),
-  ).not.toHaveClass(/chip--on/);
+  await expectAsked(page, "How could we communicate better?");
 };
 
 test.describe("same fight again", () => {
