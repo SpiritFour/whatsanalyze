@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const JSZip = require("jszip");
-const { expect, expectAnalysis, test } = require("./fixtures");
+const { expect, expectAnalysis, expectAsked, test } = require("./fixtures");
 
 // The export the importer suite checks (tests/fixtures/importers/signal).
 const EXPORT = path.join(
@@ -154,16 +154,15 @@ test.describe("a Signal export", () => {
       await expect(page.locator(".file-name")).toContainText(
         /Emma Kessler|signal-export/,
       );
+      await expectAsked(page, "Who puts more effort into this chat?");
+      await page
+        .getByRole("button", { name: "Change the question or add context" })
+        .click();
       await expect(
         page
           .locator("#ai-choose")
           .getByRole("button", { name: "Emma Kessler" }),
       ).toBeVisible();
-      await expect(
-        page.getByRole("button", {
-          name: "Who puts more effort into this chat?",
-        }),
-      ).toHaveClass(/chip--on/);
       await expect(
         page.getByRole("link", { name: /Detailed Signal export guide/ }),
       ).toHaveAttribute("href", "/how-to-export-your-signal-chat/");
@@ -173,6 +172,9 @@ test.describe("a Signal export", () => {
         await expect(
           page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
         ).toBeVisible();
+        await page
+          .getByRole("button", { name: "Change the question or add context" })
+          .click();
         await expect(
           page
             .locator("#ai-choose")

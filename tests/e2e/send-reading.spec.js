@@ -1,6 +1,7 @@
 const {
   EXAMPLE_CHAT,
   expect,
+  expectAsked,
   gaEvents,
   stubCallable,
   stubShareStore,
@@ -199,11 +200,7 @@ test("sends a reading about the two of them, and the other person gets their own
   await otherPerson
     .locator("input.hidden-file-input")
     .setInputFiles(EXAMPLE_CHAT);
-  await expect(
-    otherPerson.getByRole("button", {
-      name: "How could we communicate better?",
-    }),
-  ).toHaveClass(/chip--on/);
+  await expectAsked(otherPerson, "How could we communicate better?");
   await getReading(otherPerson);
   expect(theirs).toHaveLength(1);
 
@@ -252,11 +249,7 @@ test("the other person can try the sample before their own chat", async ({
   await expect(
     otherPerson.getByText("its AI readings were made in advance"),
   ).toBeVisible();
-  await expect(
-    otherPerson.getByRole("button", {
-      name: "How could we communicate better?",
-    }),
-  ).toHaveClass(/chip--on/);
+  await expectAsked(otherPerson, "How could we communicate better?");
   expect(theirs).toHaveLength(0);
   expect(
     (await gaEvents(otherPerson)).filter((e) => e.name === "tool_cta_click"),

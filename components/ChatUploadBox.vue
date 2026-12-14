@@ -70,13 +70,16 @@
       </p>
 
       <div class="chat-upload__actions">
+        <!-- With a chat already on screen, the page's own button is the
+             next step; this one is for another chat, so it stays quiet -->
         <button
           type="button"
           class="chat-upload__primary"
+          :class="{ 'chat-upload__primary--quiet': current }"
           data-testid="upload-try-now"
           @click="openFlow(1)"
         >
-          {{ t(cta) }}
+          {{ t(current ? "uploadFlow.ctaAnother" : cta) }}
           <AppIcon name="mdi-arrow-right" size="20" />
         </button>
       </div>
@@ -433,6 +436,18 @@ defineExpose({ chooseFile: () => openFlow(1) });
   &:focus-visible {
     background: #2ab89c;
     transform: translateY(-1px);
+  }
+
+  &--quiet {
+    background: #ffffff;
+    color: #157a67;
+    border: 1.5px solid #21a68d;
+    box-shadow: none;
+
+    &:hover,
+    &:focus-visible {
+      background: #f0faf7;
+    }
   }
 }
 

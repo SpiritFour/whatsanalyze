@@ -9,6 +9,7 @@ const {
   EXAMPLE_CHAT,
   expect,
   expectAnalysis,
+  expectAsked,
   stubCallable,
   stubCallableFailure,
   test,
@@ -625,11 +626,7 @@ test.describe("the analyzer", () => {
     await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     // The chat is already there and the question already picked.
     await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.getByRole("button", {
-        name: "Who puts more effort into this chat?",
-      }),
-    ).toHaveClass(/chip--on/);
+    await expectAsked(page, "Who puts more effort into this chat?");
   });
 
   test("opens a lens on the results and asks the AI from it", async ({
@@ -650,11 +647,7 @@ test.describe("the analyzer", () => {
       .click();
     await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.getByRole("button", {
-        name: "Who puts more effort into this chat?",
-      }),
-    ).toHaveClass(/chip--on/);
+    await expectAsked(page, "Who puts more effort into this chat?");
   });
 
   test("completes the full flow: upload chat, click follow-up question, and run AI analysis", async ({
@@ -735,11 +728,7 @@ test.describe("the analyzer", () => {
     // 3. Confirm hand-off to AI chat analyzer with preset selected
     await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
     await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.getByRole("button", {
-        name: "Who puts more effort into this chat?",
-      }),
-    ).toHaveClass(/chip--on/);
+    await expectAsked(page, "Who puts more effort into this chat?");
 
     // 4. Click "Get my AI report"
     const runButton = page.getByRole("button", {

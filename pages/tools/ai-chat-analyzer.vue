@@ -33,320 +33,352 @@
       :title="t('toolsAi.chooseTitle')"
       :text="t('toolsAi.chooseText')"
     >
-      <!-- Optional: who the reader is and what they want to know -->
-      <div class="ask">
-        <h3 class="ask__title">{{ t("toolsAi.askTitle") }}</h3>
-        <div v-if="people.length > 1" class="ask__group">
-          <p class="ask__label">{{ t("toolsAi.askMeLabel") }}</p>
-          <div class="ask__chips">
-            <button
-              v-for="person in people"
-              :key="person"
-              type="button"
-              class="chip"
-              :class="{ 'chip--on': me === person }"
-              @click="me = me === person ? null : person"
-            >
-              {{ person }}
-            </button>
-          </div>
-        </div>
-        <div class="ask__group">
-          <p class="ask__label">{{ t("toolsAi.askLabel") }}</p>
-          <div class="ask__chips">
-            <button
-              v-for="preset in presets"
-              :key="preset.id"
-              type="button"
-              class="chip"
-              :class="{ 'chip--on': question === preset.id }"
-              @click="question = question === preset.id ? null : preset.id"
-            >
-              {{ preset.label }}
-            </button>
-          </div>
-          <textarea
-            v-if="question === 'custom'"
-            v-model="customQuestion"
-            class="ask__input"
-            rows="2"
-            :maxlength="MAX_QUESTION_CHARS"
-            :placeholder="t('toolsAi.askCustomPlaceholder')"
+      <!-- Arriving with a question picked (the analyzer's "Ask AI" chips):
+           that question and the button that answers it come first, and
+           the rest of "Make it personal" waits behind one toggle -->
+      <div class="choose" :class="{ 'choose--asked': askedFirst }">
+        <button
+          v-if="askedFirst && !askBlocked"
+          type="button"
+          class="ask-toggle"
+          :aria-expanded="askOpen"
+          aria-controls="ai-ask"
+          @click="askOpen = !askOpen"
+        >
+          {{ t("toolsAi.askChange") }}
+          <AppIcon
+            name="mdi-chevron-down"
+            size="20"
+            class="private-mode__chevron"
+            :class="{ 'private-mode__chevron--open': askOpen }"
           />
-          <p v-if="askBlocked" class="ask__hint">
-            {{ t("toolsAi.askNeedsMe") }}
-          </p>
-          <!-- Why it doesn't say "you": so it can go to the other person -->
-          <p v-if="aboutBothOf && !isSample" class="ask__note">
-            {{ t("toolsAi.askAboutBoth", { name: aboutBothOf }) }}
-          </p>
-          <p v-if="sampleNeedsOwnChat" class="ask__hint">
-            {{ t("toolsAi.sampleCustom") }}
-          </p>
-        </div>
-        <!-- What the chat doesn't show. Not for the sample: its readings
+        </button>
+        <!-- Optional: who the reader is and what they want to know -->
+        <div
+          v-show="!askedFirst || askOpen || askBlocked"
+          id="ai-ask"
+          class="ask"
+        >
+          <h3 class="ask__title">{{ t("toolsAi.askTitle") }}</h3>
+          <div v-if="people.length > 1" class="ask__group">
+            <p class="ask__label">{{ t("toolsAi.askMeLabel") }}</p>
+            <div class="ask__chips">
+              <button
+                v-for="person in people"
+                :key="person"
+                type="button"
+                class="chip"
+                :class="{ 'chip--on': me === person }"
+                @click="me = me === person ? null : person"
+              >
+                {{ person }}
+              </button>
+            </div>
+          </div>
+          <div class="ask__group">
+            <p class="ask__label">{{ t("toolsAi.askLabel") }}</p>
+            <div class="ask__chips">
+              <button
+                v-for="preset in presets"
+                :key="preset.id"
+                type="button"
+                class="chip"
+                :class="{ 'chip--on': question === preset.id }"
+                @click="question = question === preset.id ? null : preset.id"
+              >
+                {{ preset.label }}
+              </button>
+            </div>
+            <textarea
+              v-if="question === 'custom'"
+              v-model="customQuestion"
+              class="ask__input"
+              rows="2"
+              :maxlength="MAX_QUESTION_CHARS"
+              :placeholder="t('toolsAi.askCustomPlaceholder')"
+            />
+            <p v-if="askBlocked" class="ask__hint">
+              {{ t("toolsAi.askNeedsMe") }}
+            </p>
+            <!-- Why it doesn't say "you": so it can go to the other person -->
+            <p v-if="aboutBothOf && !isSample" class="ask__note">
+              {{ t("toolsAi.askAboutBoth", { name: aboutBothOf }) }}
+            </p>
+            <p v-if="sampleNeedsOwnChat" class="ask__hint">
+              {{ t("toolsAi.sampleCustom") }}
+            </p>
+          </div>
+          <!-- What the chat doesn't show. Not for the sample: its readings
              were made in advance, without any. A phone keyboard's
              dictation covers saying it rather than typing it. -->
-        <div v-if="!isSample" class="ask__group">
-          <label class="ask__label" for="ai-background">
-            {{ t("toolsAi.askBackgroundLabel") }}
-          </label>
-          <textarea
-            id="ai-background"
-            v-model="background"
-            class="ask__input"
-            rows="2"
-            :maxlength="MAX_BACKGROUND_CHARS"
-            :placeholder="t('toolsAi.askBackgroundPlaceholder')"
-            aria-describedby="ai-background-note"
-          />
-          <p id="ai-background-note" class="ask__note">
-            {{ t("toolsAi.askBackgroundNote") }}
-          </p>
-        </div>
-      </div>
-
-      <div class="mode-grid">
-        <template v-for="mode in modes" :key="mode.id">
-          <!-- On-device is an opt-in: one line under the cloud card until
-             it is picked, running, or has something to say -->
-          <button
-            v-if="mode.id === 'local'"
-            type="button"
-            class="private-mode__toggle"
-            :aria-expanded="privateShown"
-            aria-controls="ai-private-mode"
-            @click="togglePrivate"
-          >
-            <AppIcon name="mdi-cellphone-lock" size="22" color="#21a68d" />
-            <span class="private-mode__label">
-              <strong>{{ t("toolsAi.privateTitle") }}</strong>
-              <span>{{ privateSummary }}</span>
-            </span>
-            <AppIcon
-              name="mdi-chevron-down"
-              size="22"
-              class="private-mode__chevron"
-              :class="{ 'private-mode__chevron--open': privateShown }"
+          <div v-if="!isSample" class="ask__group">
+            <label class="ask__label" for="ai-background">
+              {{ t("toolsAi.askBackgroundLabel") }}
+            </label>
+            <textarea
+              id="ai-background"
+              v-model="background"
+              class="ask__input"
+              rows="2"
+              :maxlength="MAX_BACKGROUND_CHARS"
+              :placeholder="t('toolsAi.askBackgroundPlaceholder')"
+              aria-describedby="ai-background-note"
             />
-          </button>
-          <div
-            v-show="mode.id !== 'local' || privateShown"
-            :id="mode.id === 'local' ? 'ai-private-mode' : undefined"
-            class="mode-card"
-            :class="
-              mode.id === 'cloud' ? 'mode-card--featured' : 'mode-card--alt'
-            "
-          >
-            <div class="mode-card__head">
-              <AppIcon :name="mode.icon" size="28" :color="mode.color" />
-              <div>
-                <h3 class="mode-card__title">{{ mode.title }}</h3>
-                <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
-              </div>
-            </div>
-            <ul class="mode-card__list">
-              <li v-for="pro in mode.pros" :key="pro">
-                <AppIcon
-                  name="mdi-check-circle-outline"
-                  size="18"
-                  color="#21a68d"
-                />
-                {{ pro }}
-              </li>
-              <li v-for="con in mode.cons" :key="con" class="mode-card__con">
-                <AppIcon
-                  name="mdi-minus-circle-outline"
-                  size="18"
-                  color="#a0aec0"
-                />
-                {{ con }}
-              </li>
-            </ul>
+            <p id="ai-background-note" class="ask__note">
+              {{ t("toolsAi.askBackgroundNote") }}
+            </p>
+          </div>
+        </div>
 
-            <p v-if="mode.unavailable" class="mode-card__note">
-              {{ mode.unavailable }}
-            </p>
+        <div class="mode-grid">
+          <template v-for="mode in modes" :key="mode.id">
+            <!-- On-device is an opt-in: one line under the cloud card until
+             it is picked, running, or has something to say -->
             <button
-              v-else
+              v-if="mode.id === 'local'"
               type="button"
-              class="mode-card__btn"
-              :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
-              :disabled="
-                running !== null ||
-                askBlocked ||
-                (mode.id === 'local' &&
-                  (!localModel ||
-                    (!!sampleLocalReadings && sampleNeedsOwnChat))) ||
-                (mode.id === 'cloud' &&
-                  (sampleReadings
-                    ? sampleNeedsOwnChat
-                    : allowance?.remaining === 0))
-              "
-              @click="mode.id === 'local' ? startLocal() : run(mode.id)"
+              class="private-mode__toggle"
+              :aria-expanded="privateShown"
+              aria-controls="ai-private-mode"
+              @click="togglePrivate"
             >
-              {{ mode.button }}
+              <AppIcon name="mdi-cellphone-lock" size="22" color="#21a68d" />
+              <span class="private-mode__label">
+                <strong>{{ t("toolsAi.privateTitle") }}</strong>
+                <span>{{ privateSummary }}</span>
+              </span>
+              <AppIcon
+                name="mdi-chevron-down"
+                size="22"
+                class="private-mode__chevron"
+                :class="{ 'private-mode__chevron--open': privateShown }"
+              />
             </button>
-            <!-- The sample's readings were made in advance: free, and the
-               visitor's own free preview stays theirs -->
-            <p
-              v-if="mode.id === 'cloud' && sampleReadings"
-              class="mode-card__sample"
-            >
-              {{ t("toolsAi.sampleNote") }}
-            </p>
-            <!-- Private mode's readings of the sample were made the same way:
-               nothing to download to try it -->
-            <p
-              v-if="mode.id === 'local' && sampleLocalReadings"
-              class="mode-card__sample"
-            >
-              {{ t("toolsAi.sampleNoteLocal") }}
-            </p>
-            <!-- Not subscribed: the button above runs the free preview -->
-            <NuxtLink
-              v-if="
-                mode.id === 'cloud' && !isSubscriptionValid && !cloudFallback
-              "
-              :to="subscribeLink"
-              class="mode-card__link"
-              @click="analyticsTools.ctaClick('ai', 'subscribe')"
-            >
-              {{ t("toolsAi.cloudSubscribe") }}
-            </NuxtLink>
-            <!-- Right under the button that started it, not off-screen -->
-            <div v-if="running === mode.id" class="ai-progress" role="status">
-              <!-- On-device: which of its stages this is, so a download
-                 doesn't seem to start over when it is being prepared -->
-              <ol
-                v-if="mode.id === 'local' && !sampleRunning"
-                class="ai-stages mono-label"
-              >
-                <li
-                  v-for="stage in localStages"
-                  :key="stage.id"
-                  class="ai-stages__item"
-                  :class="`ai-stages__item--${stage.state}`"
-                  :aria-current="stage.state === 'now' ? 'step' : undefined"
-                >
-                  <AppIcon
-                    v-if="stage.state === 'done'"
-                    name="mdi-check"
-                    size="14"
-                  />
-                  {{ stage.label }}
-                </li>
-              </ol>
-              <UiProgress :value="barValue" />
-              <p>{{ progressText }}</p>
-              <!-- The sample's reading is already made: nothing to pause -->
-              <p v-if="!sampleRunning" class="ai-progress__eta">
-                {{ t("toolsAi.progressKeepOpen") }}
-              </p>
-              <p v-if="etaText" class="ai-progress__eta mono-label">
-                {{ etaText }}
-              </p>
-            </div>
-            <p
-              v-if="
-                errorKey &&
-                errorMode === mode.id &&
-                !(mode.id === 'cloud' && cloudFallback)
-              "
-              class="ai-error"
-              role="alert"
-            >
-              <AppIcon name="mdi-alert-circle-outline" size="18" />
-              {{ t(`toolsAi.error_${errorKey}`) }}
-            </p>
-            <!-- No cloud run right now: not a dead end, the device can still -->
             <div
-              v-if="mode.id === 'cloud' && cloudFallback"
-              class="ai-fallback"
-              role="alert"
+              v-show="mode.id !== 'local' || privateShown"
+              :id="mode.id === 'local' ? 'ai-private-mode' : 'ai-cloud'"
+              class="mode-card"
+              :class="
+                mode.id === 'cloud' ? 'mode-card--featured' : 'mode-card--alt'
+              "
             >
-              <p class="ai-fallback__text">
-                <AppIcon
-                  name="mdi-information-outline"
-                  size="18"
-                  color="#b45309"
-                />
-                {{ t(cloudFallback) }}
+              <p
+                v-if="mode.id === 'cloud' && askedQuestion"
+                class="mode-card__asked"
+              >
+                <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
+                {{ askedQuestion }}
               </p>
-              <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
-              <div class="ai-fallback__actions">
-                <button
-                  v-if="localModel"
-                  type="button"
-                  class="mode-card__btn"
-                  :disabled="running !== null || askBlocked"
-                  @click="startLocal"
-                >
-                  {{ t("toolsAi.localButton") }}
-                </button>
-                <NuxtLink
-                  v-if="!isSubscriptionValid"
-                  :to="subscribeLink"
-                  class="mode-card__link"
-                  @click="analyticsTools.ctaClick('ai', 'subscribe')"
-                >
-                  {{ t("toolsAi.cloudSubscribe") }}
-                </NuxtLink>
+              <div class="mode-card__head">
+                <AppIcon :name="mode.icon" size="28" :color="mode.color" />
+                <div>
+                  <h3 class="mode-card__title">{{ mode.title }}</h3>
+                  <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
+                </div>
               </div>
-            </div>
-            <p v-if="mode.crashed" class="ai-error" role="alert">
-              <AppIcon name="mdi-alert-circle-outline" size="18" />
-              {{ mode.crashed }}
-            </p>
-            <!-- On-device failed: the cloud is a click away, not a card away -->
-            <div v-if="mode.offerCloud" class="mode-card__fallback">
+              <ul class="mode-card__list">
+                <li v-for="pro in mode.pros" :key="pro">
+                  <AppIcon
+                    name="mdi-check-circle-outline"
+                    size="18"
+                    color="#21a68d"
+                  />
+                  {{ pro }}
+                </li>
+                <li v-for="con in mode.cons" :key="con" class="mode-card__con">
+                  <AppIcon
+                    name="mdi-minus-circle-outline"
+                    size="18"
+                    color="#a0aec0"
+                  />
+                  {{ con }}
+                </li>
+              </ul>
+
+              <p v-if="mode.unavailable" class="mode-card__note">
+                {{ mode.unavailable }}
+              </p>
               <button
+                v-else
                 type="button"
                 class="mode-card__btn"
-                :disabled="running !== null || askBlocked || cloudSpent"
-                @click="run('cloud', 'fallback')"
+                :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
+                :disabled="
+                  running !== null ||
+                  askBlocked ||
+                  (mode.id === 'local' &&
+                    (!localModel ||
+                      (!!sampleLocalReadings && sampleNeedsOwnChat))) ||
+                  (mode.id === 'cloud' &&
+                    (sampleReadings
+                      ? sampleNeedsOwnChat
+                      : allowance?.remaining === 0))
+                "
+                @click="mode.id === 'local' ? startLocal() : run(mode.id)"
               >
-                {{
-                  isSubscriptionValid
-                    ? t("toolsAi.fallbackCloud")
-                    : t("toolsAi.fallbackPreview")
-                }}
+                {{ mode.button }}
               </button>
-              <p class="mode-card__fineprint">
+              <!-- The sample's readings were made in advance: free, and the
+               visitor's own free preview stays theirs -->
+              <p
+                v-if="mode.id === 'cloud' && sampleReadings"
+                class="mode-card__sample"
+              >
+                {{ t("toolsAi.sampleNote") }}
+              </p>
+              <!-- Private mode's readings of the sample were made the same way:
+               nothing to download to try it -->
+              <p
+                v-if="mode.id === 'local' && sampleLocalReadings"
+                class="mode-card__sample"
+              >
+                {{ t("toolsAi.sampleNoteLocal") }}
+              </p>
+              <!-- Not subscribed: the button above runs the free preview -->
+              <NuxtLink
+                v-if="
+                  mode.id === 'cloud' && !isSubscriptionValid && !cloudFallback
+                "
+                :to="subscribeLink"
+                class="mode-card__link"
+                @click="analyticsTools.ctaClick('ai', 'subscribe')"
+              >
+                {{ t("toolsAi.cloudSubscribe") }}
+              </NuxtLink>
+              <!-- Right under the button that started it, not off-screen -->
+              <div v-if="running === mode.id" class="ai-progress" role="status">
+                <!-- On-device: which of its stages this is, so a download
+                 doesn't seem to start over when it is being prepared -->
+                <ol
+                  v-if="mode.id === 'local' && !sampleRunning"
+                  class="ai-stages mono-label"
+                >
+                  <li
+                    v-for="stage in localStages"
+                    :key="stage.id"
+                    class="ai-stages__item"
+                    :class="`ai-stages__item--${stage.state}`"
+                    :aria-current="stage.state === 'now' ? 'step' : undefined"
+                  >
+                    <AppIcon
+                      v-if="stage.state === 'done'"
+                      name="mdi-check"
+                      size="14"
+                    />
+                    {{ stage.label }}
+                  </li>
+                </ol>
+                <UiProgress :value="barValue" />
+                <p>{{ progressText }}</p>
+                <!-- The sample's reading is already made: nothing to pause -->
+                <p v-if="!sampleRunning" class="ai-progress__eta">
+                  {{ t("toolsAi.progressKeepOpen") }}
+                </p>
+                <p v-if="etaText" class="ai-progress__eta mono-label">
+                  {{ etaText }}
+                </p>
+              </div>
+              <p
+                v-if="
+                  errorKey &&
+                  errorMode === mode.id &&
+                  !(mode.id === 'cloud' && cloudFallback)
+                "
+                class="ai-error"
+                role="alert"
+              >
+                <AppIcon name="mdi-alert-circle-outline" size="18" />
+                {{ t(`toolsAi.error_${errorKey}`) }}
+              </p>
+              <!-- No cloud run right now: not a dead end, the device can still -->
+              <div
+                v-if="mode.id === 'cloud' && cloudFallback"
+                class="ai-fallback"
+                role="alert"
+              >
+                <p class="ai-fallback__text">
+                  <AppIcon
+                    name="mdi-information-outline"
+                    size="18"
+                    color="#b45309"
+                  />
+                  {{ t(cloudFallback) }}
+                </p>
+                <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
+                <div class="ai-fallback__actions">
+                  <button
+                    v-if="localModel"
+                    type="button"
+                    class="mode-card__btn"
+                    :disabled="running !== null || askBlocked"
+                    @click="startLocal"
+                  >
+                    {{ t("toolsAi.localButton") }}
+                  </button>
+                  <NuxtLink
+                    v-if="!isSubscriptionValid"
+                    :to="subscribeLink"
+                    class="mode-card__link"
+                    @click="analyticsTools.ctaClick('ai', 'subscribe')"
+                  >
+                    {{ t("toolsAi.cloudSubscribe") }}
+                  </NuxtLink>
+                </div>
+              </div>
+              <p v-if="mode.crashed" class="ai-error" role="alert">
+                <AppIcon name="mdi-alert-circle-outline" size="18" />
+                {{ mode.crashed }}
+              </p>
+              <!-- On-device failed: the cloud is a click away, not a card away -->
+              <div v-if="mode.offerCloud" class="mode-card__fallback">
+                <button
+                  type="button"
+                  class="mode-card__btn"
+                  :disabled="running !== null || askBlocked || cloudSpent"
+                  @click="run('cloud', 'fallback')"
+                >
+                  {{
+                    isSubscriptionValid
+                      ? t("toolsAi.fallbackCloud")
+                      : t("toolsAi.fallbackPreview")
+                  }}
+                </button>
+                <p class="mode-card__fineprint">
+                  {{ t("toolsAi.cloudConsent") }}
+                </p>
+              </div>
+              <!-- Required by the Llama 3.2 licence wherever it is offered -->
+              <p
+                v-if="mode.id === 'local' && localModel?.id.startsWith('Llama')"
+                class="mode-card__fineprint"
+              >
+                Built with Llama
+              </p>
+              <!-- Today's allowance, so the limit is no surprise; none left is
+               the fallback above -->
+              <p
+                v-if="
+                  mode.id === 'cloud' &&
+                  isSubscriptionValid &&
+                  allowance?.remaining
+                "
+                class="mode-card__allowance"
+              >
+                {{ t("toolsAi.cloudAllowance", allowance) }}
+              </p>
+              <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
                 {{ t("toolsAi.cloudConsent") }}
               </p>
             </div>
-            <!-- Required by the Llama 3.2 licence wherever it is offered -->
-            <p
-              v-if="mode.id === 'local' && localModel?.id.startsWith('Llama')"
-              class="mode-card__fineprint"
-            >
-              Built with Llama
-            </p>
-            <!-- Today's allowance, so the limit is no surprise; none left is
-               the fallback above -->
-            <p
-              v-if="
-                mode.id === 'cloud' &&
-                isSubscriptionValid &&
-                allowance?.remaining
-              "
-              class="mode-card__allowance"
-            >
-              {{ t("toolsAi.cloudAllowance", allowance) }}
-            </p>
-            <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
-              {{ t("toolsAi.cloudConsent") }}
-            </p>
-          </div>
-        </template>
-      </div>
+          </template>
+        </div>
 
-      <details class="sent-preview">
-        <summary>{{ t("toolsAi.previewToggle") }}</summary>
-        <p>{{ t("toolsAi.previewText") }}</p>
-        <pre>{{ cloudPreview }}</pre>
-      </details>
+        <details class="sent-preview">
+          <summary>{{ t("toolsAi.previewToggle") }}</summary>
+          <p>{{ t("toolsAi.previewText") }}</p>
+          <pre>{{ cloudPreview }}</pre>
+        </details>
+      </div>
     </LandingSection>
 
     <!-- A model download on a phone that may be on mobile data: ask first -->
@@ -788,6 +820,7 @@ onMounted(() => {
   coachFirst.value = coach === "reply";
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
+    linkAsked.value = true;
   }
   // ?ask=year, from Wrapped: their year, asked in their words they can
   // still change. A typed question rather than a preset, since the sample
@@ -795,10 +828,16 @@ onMounted(() => {
   if (!question.value && ask === "year") {
     question.value = "custom";
     customQuestion.value = t("wrappedAi.question", { year: getTargetYear() });
+    linkAsked.value = true;
   }
   // ?try=sample, from a sent reading's "Try the sample first"
   if (attempt === "sample") dropzone.value?.loadSample();
 });
+
+/** The question came with the link, so the page leads with answering it. */
+const linkAsked = ref(false);
+/** "Change the question or add context", opened. */
+const askOpen = ref(false);
 
 const askBlocked = computed(
   () =>
@@ -812,6 +851,10 @@ const askedQuestion = computed(() =>
   question.value === "custom"
     ? customQuestion.value.trim()
     : (presets.value.find((p) => p.id === question.value)?.label ?? ""),
+);
+/** The cloud card and its button first, the rest of the ask behind a toggle. */
+const askedFirst = computed(
+  () => linkAsked.value && !!askedQuestion.value && !sampleNeedsOwnChat.value,
 );
 /** What was asked, as a report keeps it: the preset's id, or null for none. */
 const askedPreset = computed(() =>
@@ -1185,7 +1228,7 @@ async function onChatLoaded(payload: {
     insights.value
       ? showWhereNext()
       : document
-          .getElementById("ai-choose")
+          .getElementById(askedFirst.value ? "ai-cloud" : "ai-choose")
           ?.scrollIntoView({ behavior: "smooth", block: "start" }),
   );
   // Before anyone clicks: a device that can't run it is pointed at the cloud
@@ -1220,6 +1263,8 @@ function reset() {
   sampleLocalReadings.value = null;
   me.value = null;
   question.value = null;
+  linkAsked.value = false;
+  askOpen.value = false;
   customQuestion.value = "";
   background.value = "";
   insights.value = null;
@@ -1931,6 +1976,67 @@ useToolSchema({
 
 <style scoped lang="scss">
 // One column: the cloud card is the way, the device card the alternative.
+.choose {
+  display: flex;
+  flex-direction: column;
+
+  // Asked from a link: answer it first, change it after
+  &--asked {
+    .mode-grid {
+      order: 1;
+    }
+
+    // The question, then the button that answers it, on one phone screen;
+    // what the cloud does and doesn't comes after, not between them
+    .mode-card--featured {
+      scroll-margin-top: 5rem;
+
+      .mode-card__asked,
+      .mode-card__head {
+        order: -1;
+      }
+
+      .mode-card__list {
+        order: 1;
+      }
+    }
+
+    .ask-toggle {
+      order: 2;
+      margin-top: 1.25rem;
+    }
+
+    .ask {
+      order: 3;
+      margin: 1rem 0 0;
+    }
+
+    .sent-preview {
+      order: 4;
+    }
+  }
+}
+
+.ask-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: start;
+  background: #fff;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+  color: #1d1d1f;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    border-color: rgba(33, 166, 141, 0.5);
+  }
+}
+
 .mode-grid {
   display: grid;
   gap: 1.25rem;
@@ -1949,6 +2055,24 @@ useToolSchema({
 
   &--featured {
     border-color: rgba(129, 140, 248, 0.5);
+  }
+
+  // The question being answered, above the card that answers it
+  &__asked {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1d1d1f;
+
+    .mono-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #21a68d;
+    }
   }
 
   &--alt {

@@ -1510,6 +1510,8 @@ export default {
       court: "Create my evidence PDF",
       wrapped: "Create my Wrapped",
     },
+    // With a chat already on screen: for another one
+    ctaAnother: "Use another chat",
     sample: "See a sample chat",
     progress: "{step} of {total}",
     back: "Back",
@@ -1725,7 +1727,9 @@ export default {
       "Upload your exported chat and let AI describe your conversation: the vibe, each person's role and style, how you interact, your recurring topics and best moments.",
     heroNote:
       "Anonymized on your device before any AI sees it · Free preview, no account · Or keep it all on your device",
-    chooseEyebrow: "Step 2 · Your AI report",
+    chooseEyebrow: "Your AI report",
+    askedLabel: "Your question",
+    askChange: "Change the question or add context",
     chooseTitle: "Let the AI read your chat",
     chooseText:
       "Your browser anonymizes the chat before anything is sent. The cloud AI works on any phone and gives the deepest answers. Prefer that nothing leaves your device? Use private mode below.",

@@ -1487,6 +1487,7 @@ export default {
       court: "증거용 PDF 만들기",
       wrapped: "Wrapped 만들기",
     },
+    ctaAnother: "다른 채팅 사용하기",
     sample: "샘플 채팅 보기",
     progress: "{step} / {total}",
     back: "뒤로",
@@ -1702,7 +1703,9 @@ export default {
       "내보낸 채팅을 업로드하면 AI가 대화를 설명해 드려요: 분위기, 각 사람의 역할과 말투, 대화 방식, 자주 나오는 주제와 가장 좋았던 순간까지요.",
     heroNote:
       "AI가 보기 전에 기기에서 익명화 · 무료 미리 보기, 계정 불필요 · 또는 모든 것을 기기에 보관",
-    chooseEyebrow: "2단계 · 나의 AI 보고서",
+    chooseEyebrow: "나의 AI 보고서",
+    askedLabel: "내 질문",
+    askChange: "질문 바꾸기 또는 배경 추가",
     chooseTitle: "AI에게 채팅을 읽게 하기",
     chooseText:
       "무엇이든 보내기 전에 브라우저가 채팅을 익명화해요. 클라우드 AI는 모든 휴대폰에서 작동하며 가장 깊이 있는 답변을 줘요. 아무것도 기기 밖으로 나가지 않기를 원하시나요? 아래의 비공개 모드를 사용하세요.",
