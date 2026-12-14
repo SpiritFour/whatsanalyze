@@ -10,6 +10,7 @@ const {
   expect,
   expectAsked,
   expectSending,
+  gaEvents,
   stubCallable,
   test,
 } = require("./fixtures");
@@ -180,6 +181,15 @@ test.describe("the AI flow over the results", () => {
       cancel: true,
     });
     await expectAsked(page, "Who puts more effort into this chat?");
+    const cancelled = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_analysis_cancelled",
+    );
+    expect(cancelled).toHaveLength(1);
+    expect(cancelled[0].params).toMatchObject({
+      ai_question: "effort",
+      origin: "results",
+    });
+    expect(cancelled[0].params.seconds_left).toBeGreaterThan(0);
 
     await page.getByTestId("ai-flow-close").click();
     await question.click();
@@ -205,5 +215,42 @@ test.describe("the AI flow over the results", () => {
     await expect(flow.locator("#ai-send")).toHaveCount(0);
     await flow.locator("#ai-ask .chip").first().click();
     await expectSending(page, "Is the other person into me?");
+  });
+
+  test("counts down no more once they change the question or add context", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await atAskAi(page);
+    const into = page.getByRole("link", {
+      name: "Is the other person into me?",
+    });
+    const flow = page.getByTestId("ai-flow");
+    const person = flow.locator("#ai-ask .chip").first();
+
+    // Another question picked while it waits for who they are: one that
+    // doesn't need it, so nothing is waiting any more, but nothing counts.
+    await into.click();
+    await flow
+      .locator("#ai-ask .chip", {
+        hasText: "Who puts more effort into this chat?",
+      })
+      .click();
+    await expect(flow.locator("#ai-choose")).toBeVisible();
+    await expect(flow.locator("#ai-send")).toHaveCount(0);
+    await page.getByTestId("ai-flow-close").click();
+
+    // Context typed before saying who they are
+    await into.click();
+    await flow.locator("#ai-background").fill("We met last summer.");
+    await person.click();
+    await expect(flow.locator("#ai-send")).toHaveCount(0);
+    await expect(flow.locator("#ai-background")).toHaveValue(
+      "We met last summer.",
+    );
+
+    // Past the countdown: nothing went out.
+    await page.waitForTimeout(6000);
+    expect(calls).toHaveLength(0);
   });
 });

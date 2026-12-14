@@ -1592,7 +1592,10 @@ onBeforeUnmount(() => {
  * know who "I" is until they said so.
  */
 const AUTO_SEND_SECONDS = 5;
-/** A question came with the flow and nothing has been sent or cancelled. */
+/**
+ * A question came with the flow and nothing has been sent or cancelled, nor
+ * the question changed or context added.
+ */
 let autoArmed = false;
 /** The countdown's seconds left; null when it isn't counting. */
 const autoLeft = ref<number | null>(null);
@@ -1604,9 +1607,8 @@ const autoSending = computed(
 );
 let autoTimer: ReturnType<typeof setInterval> | undefined;
 
-function maybeAutoSend() {
-  if (
-    !autoArmed ||
+function canAutoSend() {
+  return !(
     !messages.value ||
     insights.value ||
     running.value !== null ||
@@ -1615,9 +1617,11 @@ function maybeAutoSend() {
     askBlocked.value ||
     sampleNeedsOwnChat.value ||
     cloudSpent.value
-  ) {
-    return;
-  }
+  );
+}
+
+function maybeAutoSend() {
+  if (!autoArmed || !canAutoSend()) return;
   autoArmed = false;
   autoLeft.value = AUTO_SEND_SECONDS;
   autoTimer = setInterval(() => {
@@ -1625,17 +1629,42 @@ function maybeAutoSend() {
     if (autoLeft.value > 0) return;
     clearInterval(autoTimer);
     autoLeft.value = null;
+    // A saved reading may have come up meanwhile: nothing to send then.
+    if (!canAutoSend()) return;
     autoSent.value = true;
-    void run("cloud");
+    void run("cloud").finally(() => {
+      // Only this run: a retry or the fallback shows with the choices.
+      autoSent.value = false;
+    });
   }, 1000);
 }
 // Who "I" is, picked: now the question can go.
-watch(askBlocked, maybeAutoSend);
+watch(me, maybeAutoSend);
+// A reading on screen, e.g. a saved one restored: no countdown over it.
+watch(insights, (shown) => {
+  if (shown && autoLeft.value !== null) {
+    clearInterval(autoTimer);
+    autoLeft.value = null;
+  }
+});
+// Another question, or context added: they're asking themselves now, with
+// the button. Synchronous, so setting the flow's own question doesn't count.
+watch(
+  [question, askOpen, background],
+  () => {
+    autoArmed = false;
+  },
+  { flush: "sync" },
+);
 
 function cancelAutoSend() {
+  analyticsTools.aiCancelled(
+    question.value ?? "none",
+    source,
+    autoLeft.value ?? 0,
+  );
   clearInterval(autoTimer);
   autoLeft.value = null;
-  analyticsTools.ctaClick("ai", "auto_send_cancel");
 }
 onBeforeUnmount(() => clearInterval(autoTimer));
 
