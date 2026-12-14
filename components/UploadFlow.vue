@@ -429,10 +429,18 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
+// A shadow along the bottom edge while there is more to scroll to, so a
+// step half under the footer reads as "more below", not cut off. The white
+// cover scrolls with the content and hides the shadow at the end.
 .upload-flow__body {
   flex: 1;
   overflow-y: auto;
   padding: 1.5rem 1.4rem 1.6rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0), #ffffff 70%) 0 100% / 100% 2.5rem
+      no-repeat local,
+    radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.16), transparent)
+      0 100% / 100% 0.9rem no-repeat scroll;
 }
 
 .upload-flow__title {

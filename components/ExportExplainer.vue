@@ -153,14 +153,10 @@ import { scrollTo } from "~/utils/scroll";
 let apple = () => false;
 
 if (import.meta.client) {
-  apple = () => {
-    return (
-      navigator.platform.toLowerCase().includes("ios") ||
-      navigator.platform.toLowerCase().includes("iphone") ||
-      navigator.platform.toLowerCase().includes("ipad") ||
-      navigator.platform.toLowerCase().includes("mac")
-    );
-  };
+  // The user agent, not navigator.platform: that one is deprecated, and
+  // browsers that emulate a phone (devtools, the review bots) leave it on
+  // the computer's. An iPad asking for the desktop site says "Macintosh".
+  apple = () => /iphone|ipad|ipod|macintosh/i.test(navigator.userAgent);
 }
 
 export default {

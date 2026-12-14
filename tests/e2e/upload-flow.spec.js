@@ -131,6 +131,20 @@ test.describe("the upload flow", () => {
     ).toBeVisible();
   });
 
+  // From the user agent: an emulated phone keeps the computer's
+  // navigator.platform, so that one opened every phone on the wrong tab.
+  test("opens the WhatsApp steps for the phone in hand @mobile @ios @phone-only", async ({
+    page,
+  }, testInfo) => {
+    await page.goto("/");
+    await openSteps(page, "whatsapp");
+    const expected =
+      testInfo.project.name === "iphone-webkit" ? "iOS (Apple)" : "Android";
+    await expect(
+      flow(page).getByRole("tab", { name: expected }),
+    ).toHaveAttribute("aria-selected", "true");
+  });
+
   test("opens the export steps after a file that isn't a chat", async ({
     page,
   }) => {
