@@ -1,0 +1,42 @@
+# Real taps in the iOS Simulator's Safari, for the flows WebDriver can't
+# tap (docs/ios-validation.md). A UI test needs an app to belong to: Host is
+# an empty one. The tests drive Safari itself. Run with ../safari-taps.sh.
+name: SafariTaps
+options:
+  bundleIdPrefix: com.whatsanalyze.safaritaps
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.whatsanalyze.safaritaps.host
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  SafariTapsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Host
+    settings:
+      base:
+        TEST_TARGET_NAME: Host
+        PRODUCT_BUNDLE_IDENTIFIER: com.whatsanalyze.safaritaps.uitests
+schemes:
+  SafariTaps:
+    build:
+      targets:
+        Host: all
+        SafariTapsUITests: [test]
+    test:
+      targets: [SafariTapsUITests]

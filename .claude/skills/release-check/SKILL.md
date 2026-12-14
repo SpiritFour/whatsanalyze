@@ -91,12 +91,12 @@ the console for errors as you go.
 
 ```bash
 pnpm ios:web --device "iPhone 17 Pro"                     # scripted checks
-pnpm ios:web --checks none --stage-fixtures --open /       # then tap through
 ```
 
-Tap the file picker, the PDF download, print and share by hand, and take a
-screenshot of each step. Copy any extra fixture into the folder the script
-prints ("fixtures in Files > On My iPhone").
+The file picker, the PDF download, print and share are covered by the
+`taps` job in CI (`safari-taps.sh`). When it passes, they need no check by
+hand or by an agent. When it fails, read its screenshots in the
+`ios-safari-taps-*` artifact.
 
 **Real content through every paid output.** For each new kind of input the
 release adds (a messenger, a language, a script, a file format), take a

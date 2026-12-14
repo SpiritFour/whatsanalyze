@@ -20,9 +20,9 @@ the PR, before the merge.
    | preview | `deployment-pr.yml` | A Firebase preview of the PR, linked in the PR (dev project, Stripe test mode) |
 
 3. **The iOS check**, if the PR touches the PDF, file import, sharing or the
-   AI: the scripted part runs in CI. Print, download, the share sheet and
-   the file picker need real taps, so whoever opens the PR does them in the
-   simulator or on a phone and says so in the PR.
+   AI: the scripted checks and the real taps (`taps`: file picker, PDF
+   download, print, share) run in CI. When they pass, nothing more is
+   needed. A PR that changes one of those flows changes its test too.
 4. **Backend changes** (`functions/`, `firestore.rules`): run "Deploy to
    Firebase Hosting on merge" (`deployment-dev.yml`) by hand on the PR's
    branch, so the preview uses the PR's functions. Say so in the team chat:
