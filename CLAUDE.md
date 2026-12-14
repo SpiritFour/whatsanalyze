@@ -35,6 +35,8 @@ other business context live in the private repo
   the orphan branch `pr-screenshots` under `pr-<number>/` and link them as
   `https://raw.githubusercontent.com/SpiritFour/whatsanalyze/pr-screenshots/pr-<number>/<file>.png`.
   Only screens with made-up data: this repo is public.
+- **Page speed.** No UI component library, heavy code loads on use, and
+  results never shift the page. Rules and how to measure: docs/performance.md.
 - **Numbers before changing the money pages.** Before changing the order,
   wording, nudging or prices of `/`, `/subscribe`, the paywall and pricing
   texts, the PDF dialog or the AI analyzer, pull the current numbers
