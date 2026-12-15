@@ -233,8 +233,8 @@ test.describe("buying the full PDF once", () => {
   });
 
   test("still starts checkout when GA never loaded", async ({ page }) => {
-    // An ad blocker, or analytics cookies declined: no ids to send, and buying
-    // must work exactly the same.
+    // An ad blocker: analytics agreed to, but no ids to send, and buying must
+    // work exactly the same.
     const checkout = await stubStripeCheckout(page);
 
     await page.goto("/");
@@ -247,6 +247,31 @@ test.describe("buying the full PDF once", () => {
       contentGroup: "/",
       device: "desktop",
       sourcePage: "/",
+    });
+  });
+
+  test.describe("with analytics declined", () => {
+    test.use({ consent: "denied" });
+
+    test("hands checkout no GA identifiers, even with old cookies", async ({
+      page,
+    }) => {
+      // Without them the webhook reports nothing to GA
+      // (functions/src/analytics/measurementProtocol.ts), so this is what
+      // keeps a sale of someone who said no away from Google.
+      const checkout = await stubStripeCheckout(page);
+      await setGaCookies(page);
+
+      await page.goto("/");
+      await analyzeChat(page);
+      await startOneTimeCheckout(page);
+
+      // The checkout still includes the current page and device, but no
+      // cookie identifiers, content group or saved first landing.
+      expect(checkout[0].postDataJSON().data.analytics).toEqual({
+        device: "desktop",
+        sourcePage: "/",
+      });
     });
   });
 

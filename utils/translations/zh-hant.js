@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "分析 Cookie",
+    text: "我們可以使用 Google Analytics 了解網站的使用情況嗎？它會設定 Cookie，並將使用資料傳送給 Google，包括傳送到美國。絕不包含你的聊天內容。隨時可在頁尾的「Cookie 設定」中更改。",
+    policyLink: "隱私權政策",
+    accept: "接受",
+    reject: "拒絕",
+    settings: "Cookie 設定",
+    currentGranted: "目前：已接受。",
+    currentDenied: "目前：已拒絕。",
+  },
   seo: {
     homeTitle: "WhatsApp 聊天分析工具 AI 版 – 免費統計 – WhatsAnalyze",
     homeDescription:

@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "एनालिटिक्स कुकीज़",
+    text: "क्या हम यह जानने के लिए Google Analytics का इस्तेमाल कर सकते हैं कि साइट कैसे इस्तेमाल होती है? यह कुकीज़ सेट करता है और इस्तेमाल का डेटा Google को भेजता है, अमेरिका में भी। आपकी चैट की सामग्री कभी नहीं। आप इसे कभी भी फ़ुटर में “कुकी सेटिंग्स” में बदल सकते हैं।",
+    policyLink: "गोपनीयता नीति",
+    accept: "स्वीकार करें",
+    reject: "अस्वीकार करें",
+    settings: "कुकी सेटिंग्स",
+    currentGranted: "अभी: स्वीकार किया गया।",
+    currentDenied: "अभी: अस्वीकार किया गया।",
+  },
   seo: {
     homeTitle: "AI के साथ WhatsApp चैट विश्लेषक – मुफ़्त आंकड़े – WhatsAnalyze",
     homeDescription:

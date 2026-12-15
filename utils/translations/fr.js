@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "Cookies de mesure d'audience",
+    text: "Pouvons-nous mesurer l'audience avec Google Analytics ? Il dépose des cookies et envoie des données d'utilisation à Google, aussi aux États-Unis. Jamais le contenu de vos discussions. Modifiable via « Paramètres des cookies », en bas de page.",
+    policyLink: "Politique de confidentialité",
+    accept: "Accepter",
+    reject: "Refuser",
+    settings: "Paramètres des cookies",
+    currentGranted: "Actuellement : acceptés.",
+    currentDenied: "Actuellement : refusés.",
+  },
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {

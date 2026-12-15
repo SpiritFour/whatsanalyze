@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "분석 쿠키",
+    text: "사이트 이용 방식을 알아보기 위해 Google 애널리틱스를 사용해도 될까요? 쿠키를 설정하고 이용 데이터를 Google(미국 포함)로 보냅니다. 채팅 내용은 절대 보내지 않습니다. 하단의 ‘쿠키 설정’에서 언제든지 바꿀 수 있습니다.",
+    policyLink: "개인정보 처리방침",
+    accept: "동의",
+    reject: "거부",
+    settings: "쿠키 설정",
+    currentGranted: "현재: 동의함.",
+    currentDenied: "현재: 거부함.",
+  },
   seo: {
     homeTitle: "AI로 보는 WhatsApp 채팅 분석기 – 무료 통계 – WhatsAnalyze",
     homeDescription:

@@ -27,24 +27,44 @@ const blockThirdParty = async (target) => {
   }
 };
 
+/** Where the analytics banner keeps its answer (utils/consent.js). */
+const CONSENT_KEY = "wa-analytics-consent";
+
 /**
  * Set a page up the way every test expects; returns the uncaught exceptions
  * it throws, which every test checks for.
+ *
+ * `consent` answers the analytics banner before the page loads, so it never
+ * sits over what a test clicks, and so the events the tests read off the
+ * dataLayer are queued at all: without a yes nothing is. GA itself stays
+ * blocked below either way. `null` leaves the question open, for the tests
+ * about the banner (consent.spec.js).
  */
-const preparePage = async (page) => {
-  // Without this the suite reads whatever language the browser asks for.
-  await page.addInitScript(() => {
-    localStorage.setItem("i18n_redirected", "en");
-    // Wrapped's picture test (utils/wrapped/pictureTest.js) draws a group
-    // at random: the suite reads the group that gets the picture, unless a
-    // test puts the device in another one.
-    if (!localStorage.getItem("whatsanalyze_wrapped_test")) {
-      localStorage.setItem(
-        "whatsanalyze_wrapped_test",
-        JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
-      );
-    }
-  });
+const preparePage = async (page, { consent = "granted" } = {}) => {
+  await page.addInitScript(
+    ({ consent, key }) => {
+      // Without this the suite reads whatever language the browser asks for.
+      localStorage.setItem("i18n_redirected", "en");
+      // Wrapped's picture test (utils/wrapped/pictureTest.js) draws a group
+      // at random: the suite reads the group that gets the picture, unless a
+      // test puts the device in another one.
+      if (!localStorage.getItem("whatsanalyze_wrapped_test")) {
+        localStorage.setItem(
+          "whatsanalyze_wrapped_test",
+          JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
+        );
+      }
+      // Only before the first answer: a test that changes it, then reloads,
+      // must find its own.
+      if (consent && !localStorage.getItem(key)) {
+        localStorage.setItem(
+          key,
+          JSON.stringify({ analytics: consent, at: new Date().toISOString() }),
+        );
+      }
+    },
+    { consent, key: CONSENT_KEY },
+  );
   // The context too, for the tests that open a second tab in it.
   await blockThirdParty(page.context());
   // "Which one is you?" opens after every upload of a chat with two or more
@@ -85,8 +105,11 @@ const preparePage = async (page) => {
 };
 
 const test = base.test.extend({
-  page: async ({ page }, use) => {
-    const runtimeErrors = await preparePage(page);
+  /** The analytics answer a test starts with: "granted", "denied" or null. */
+  consent: ["granted", { option: true }],
+
+  page: async ({ page, consent }, use) => {
+    const runtimeErrors = await preparePage(page, { consent });
     await use(page);
     base.expect(runtimeErrors).toEqual([]);
   },
@@ -454,6 +477,7 @@ const expectSending = async (page, question, { cancel = false } = {}) => {
 };
 
 module.exports = {
+  CONSENT_KEY,
   savedMe,
   expectAsked,
   expectSending,
