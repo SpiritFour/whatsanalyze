@@ -230,12 +230,16 @@ export async function setCameViaShare(location: Location): Promise<void> {
   });
 }
 
-/** An event about a share link, with the link's share_id once it is worked out. */
-function trackShare(name: string, params: EventParams, link?: string | null) {
-  if (!link) return trackEvent(name, params);
-  void shareIdOf(link).then((id) =>
-    trackEvent(name, { ...params, share_id: id }),
-  );
+/**
+ * Sends an event about a share link with the link's share_id, once it is
+ * worked out (a hash, so a tick later); without a link, at once and without.
+ */
+function withShareId(
+  link: string | null | undefined,
+  send: (_shareId?: string) => void,
+) {
+  if (!link) return send();
+  void shareIdOf(link).then(send);
 }
 
 /**
@@ -687,10 +691,12 @@ export const analyticsTools = {
   },
 
   aiShareSent(question: string, link?: string | null) {
-    trackShare(
-      "ai_share_sent",
-      { ai_question: question, method: "whatsapp" },
-      link,
+    withShareId(link, (shareId) =>
+      trackEvent("ai_share_sent", {
+        ai_question: question,
+        method: "whatsapp",
+        share_id: shareId,
+      }),
     );
   },
 
@@ -704,7 +710,12 @@ export const analyticsTools = {
   },
 
   aiShareOpened(question: string, fragment: string) {
-    trackShare("ai_share_opened", { ai_question: question }, fragment);
+    withShareId(fragment, (shareId) =>
+      trackEvent("ai_share_opened", {
+        ai_question: question,
+        share_id: shareId,
+      }),
+    );
   },
 
   /** Whoever opened a sent reading finished one of their own chat. */
@@ -843,12 +854,20 @@ export const analyticsChat = {
     contentType: string,
     link?: string | null,
   ) {
-    trackShare("share", { method, content_type: contentType }, link);
+    withShareId(link, (shareId) =>
+      trackEvent("share", {
+        method,
+        content_type: contentType,
+        share_id: shareId,
+      }),
+    );
   },
 
   /** Someone opened a highlights share link instead of analyzing a chat. */
   sharedHighlightsOpened(fragment: string) {
-    trackShare("shared_highlights_view", {}, fragment);
+    withShareId(fragment, (shareId) =>
+      trackEvent("shared_highlights_view", { share_id: shareId }),
+    );
   },
 
   download(
@@ -932,7 +951,13 @@ export const analyticsWrapped = {
     arm?: string | null,
     link?: string | null,
   ) {
-    trackShare("story_shared", { method, picture_arm: arm }, link);
+    withShareId(link, (shareId) =>
+      trackEvent("story_shared", {
+        method,
+        picture_arm: arm,
+        share_id: shareId,
+      }),
+    );
   },
 
   /**
