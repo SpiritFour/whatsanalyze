@@ -162,6 +162,17 @@ describe("names in scripts that run words together", () => {
     ).toBe("Banana, Person A! bAna Anas Ana2 Leonardo Person B. Person A");
   });
 
+  test("the edge before a name stays: start, punctuation, repeats", () => {
+    const anonymize = chat("Ana Lima", "Leo");
+    expect(anonymize("Ana: (Leo) ¿Ana? Leo Leo,Leo\nAna-Ana Ana")).toBe(
+      "Person A: (Person B) ¿Person A? Person B Person B,Person B Person A-Person A Person A",
+    );
+    expect(anonymize("Ana Lima")).toBe("Person A");
+    expect(anonymize("xLeo Leox ÄLeo Leoé 2Leo")).toBe(
+      "xLeo Leox ÄLeo Leoé 2Leo",
+    );
+  });
+
   test("a Latin name touching Japanese is replaced, a longer word isn't", () => {
     const anonymize = chat("Ana Lima", "Leo");
     expect(anonymize("Anaさん、Leoの家に行く？Bananaさん")).toBe(
@@ -217,6 +228,20 @@ describe("names in scripts that run words together", () => {
     const anonymize = chat("נועה כהן", "יונתן לוי");
     expect(anonymize("ליונתן, וליונתן ושנועה.\nיונתן? לנועה כהן")).toBe(
       "לPerson B, ולPerson B ושPerson A. Person B? לPerson A",
+    );
+  });
+
+  test("Hebrew: at the start, after punctuation and next to CJK", () => {
+    const anonymize = chat("נועה כהן", "יונתן לוי");
+    expect(anonymize("יונתן,נועה (ליונתן) 健太ויונתן")).toBe(
+      "Person B,Person A (לPerson B) 健太ויונתן",
+    );
+  });
+
+  test("CJK names at the start, after punctuation, next to letters", () => {
+    const anonymize = chat("佐藤 美咲", "林家豪", "愛");
+    expect(anonymize("美咲、家豪!愛。Ken家豪 美咲x 愛x 可愛い")).toBe(
+      "Person A、Person B!Person C。KenPerson B Person Ax 愛x 可愛い",
     );
   });
 

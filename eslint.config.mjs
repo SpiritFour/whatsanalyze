@@ -96,6 +96,18 @@ export default [
       // plugin:vue/recommended had them. Enforcing them now means renaming
       // ~30 existing single-word components and auditing every v-html on a
       // component, which is unrelated churn for a dependency bump.
+      // Safari before 16.4 can't parse regex lookbehind: one breaks the chunk.
+      "no-restricted-syntax": [
+        "error",
+        ...[
+          "Literal[regex.pattern=/\\(\\?<[=!]/]",
+          "Literal[value=/\\(\\?<[=!]/]",
+          "TemplateElement[value.raw=/\\(\\?<[=!]/]",
+        ].map((selector) => ({
+          selector,
+          message: "No regex lookbehind: Safari < 16.4 can't parse it.",
+        })),
+      ],
       "vue/multi-word-component-names": "off",
       "vue/no-reserved-component-names": "off",
       "vue/no-v-text-v-html-on-component": "off",

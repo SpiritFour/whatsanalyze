@@ -92,12 +92,18 @@ const HEBREW_PREFIX = "[ובהכלמש]";
 const namePattern = (name) => {
   const chars = [...name];
   const single = chars.length === 1 && CJK.test(name);
-  const word = single ? WORD_CHAR : SPACED_WORD_CHAR;
   const open = (char) => !single && CJK.test(char);
-  let before = open(chars[0]) ? "" : `(?<!${word})`;
+  // The edge before the name is group 1, matched and put back with "$1"
+  // rather than a lookbehind, which Safari before 16.4 can't even parse.
+  // shortcut: a name that starts and ends with a symbol, written twice with
+  // nothing between ("🌸Ana🌸🌸Ana🌸"), keeps its second copy; fine unless seen.
+  let before = open(chars[0])
+    ? "()"
+    : `(^|[^\\p{L}\\p{N}]${single ? "" : `|[${CJK_CLASS}]`})`;
   if (HEBREW.test(chars[0])) {
-    before = `(?<=(?:^|[^\\p{L}\\p{N}])${HEBREW_PREFIX}{0,2})`;
+    before = `((?:^|[^\\p{L}\\p{N}])${HEBREW_PREFIX}{0,2})`;
   }
+  const word = single ? WORD_CHAR : SPACED_WORD_CHAR;
   const after = open(chars.at(-1)) ? "" : `(?!${word})`;
   return new RegExp(`${before}${name.replace(ESCAPE, "\\$&")}${after}`, "giu");
 };
@@ -175,7 +181,7 @@ export function buildDigest(messages, maxChars) {
     const a = alias(i);
     names[a] = author;
     aliasOf.set(author, a);
-    replacements.push([namePattern(author), a]);
+    replacements.push([namePattern(author), `$1${a}`]);
     const cjk = CJK.test(author);
     // The full name run together is a handle or a password, never a word:
     // match it anywhere ("janedoe92", "JaneDoeStreet"). In CJK script it is
@@ -187,7 +193,7 @@ export function buildDigest(messages, maxChars) {
     const parts = cjk ? cjkParts(author) : [author.split(/\s+/)[0]];
     for (const part of parts) {
       if (part !== author && usablePart(part)) {
-        firstNames.push([namePattern(part), a]);
+        firstNames.push([namePattern(part), `$1${a}`]);
       }
     }
   });
