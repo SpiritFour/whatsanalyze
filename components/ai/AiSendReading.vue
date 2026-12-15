@@ -176,7 +176,10 @@ async function prepare() {
 
 function onSent() {
   sent.value = true;
-  analyticsTools.aiShareSent(question.value);
+  analyticsTools.aiShareSent(
+    question.value,
+    parties.value ? links.get(parties.value.from) : null,
+  );
 }
 
 function back() {

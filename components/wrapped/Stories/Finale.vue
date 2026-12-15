@@ -400,7 +400,11 @@ const startUpload = () => {
 const handleWhatsapp = () => {
   shareErrorKey.value = null;
   shareMessageKey.value = null;
-  analyticsWrapped.storyShared("whatsapp", pictureArm.value);
+  analyticsWrapped.storyShared(
+    "whatsapp",
+    pictureArm.value,
+    buildShareUrl("whatsapp"),
+  );
   startUpload().catch((error) =>
     console.error("Could not upload the shared story", error),
   );
@@ -471,7 +475,7 @@ const handleCopy = async () => {
     shareErrorKey.value = "results.share.messages.unableToPrepare";
     return;
   }
-  analyticsWrapped.storyShared("copy", pictureArm.value);
+  analyticsWrapped.storyShared("copy", pictureArm.value, url);
   try {
     await startUpload();
     shareMessageKey.value = "results.share.messages.linkCopied";

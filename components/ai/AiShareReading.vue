@@ -329,10 +329,15 @@ async function copy(text: string) {
   document.body.removeChild(area);
 }
 
-function shared(method: "native" | "clipboard", withCard: boolean) {
+function shared(
+  method: "native" | "clipboard",
+  withCard: boolean,
+  link: string,
+) {
   analyticsChat.share(
     method === "native" ? "native_share" : "clipboard",
     "ai_report",
+    link,
   );
   if (withCard) analyticsTools.aiImageShared(method);
 }
@@ -347,7 +352,7 @@ function share() {
     navigator.share({ text: t("toolsAi.shareMessage"), url: ready.link }).then(
       async () => {
         if (await uploaded(ready)) statusKey.value = "shareLinkShared";
-        shared("native", ready.withCard);
+        shared("native", ready.withCard, ready.link);
       },
       (error) => {
         // Closing the share sheet isn't a failure.
@@ -365,7 +370,7 @@ function share() {
         statusKey.value = ready.withCard
           ? "toolsAi.shareCopiedCard"
           : "shareLinkCopied";
-      shared("clipboard", ready.withCard);
+      shared("clipboard", ready.withCard, ready.link);
     },
     (error) => {
       console.error("Could not copy the link", error);

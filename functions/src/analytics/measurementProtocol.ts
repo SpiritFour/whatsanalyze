@@ -41,6 +41,9 @@ export interface PurchaseEvent {
   sourcePage?: string;
   /** The visitor's first_landing user property, kept from checkout. */
   firstLanding?: string;
+  /** The visitor's came_via_share user properties, kept from checkout. */
+  cameViaShare?: string;
+  cameViaShareId?: string;
   /** First subscription invoice, a renewal, or the one-time PDF. */
   billingReason: "new" | "renewal" | "one_time";
 }
@@ -91,11 +94,19 @@ export function purchasePayload(event: PurchaseEvent) {
   if (event.sourcePage) params.source_page = event.sourcePage;
   params.billing_reason = event.billingReason;
 
+  const userProperties: Record<string, { value: string }> = {};
+  if (event.firstLanding)
+    userProperties.first_landing = { value: event.firstLanding };
+  if (event.cameViaShare)
+    userProperties.came_via_share = { value: event.cameViaShare };
+  if (event.cameViaShareId)
+    userProperties.came_via_share_id = { value: event.cameViaShareId };
+
   return {
     client_id: event.clientId || syntheticClientId(),
-    // A user property, as the browser sets it, so it fills the same dimension.
-    ...(event.firstLanding
-      ? { user_properties: { first_landing: { value: event.firstLanding } } }
+    // User properties, as the browser sets them, so they fill the same dimensions.
+    ...(Object.keys(userProperties).length
+      ? { user_properties: userProperties }
       : {}),
     events: [{ name: "purchase", params }],
   };

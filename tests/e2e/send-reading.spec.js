@@ -146,6 +146,9 @@ test("sends a reading about the two of them, and the other person gets their own
     ai_question: "better",
     method: "whatsapp",
   });
+  // A hash of the link, so its opens can be joined to it: never the link.
+  const shareId = sent[1].params.share_id;
+  expect(shareId).toMatch(/^[A-Za-z0-9_-]{12}$/);
   expect(JSON.stringify(sent)).not.toMatch(/Jane|John|wa\.me|\/s\/?#/);
 
   // John, on his own phone, opens it.
@@ -188,7 +191,10 @@ test("sends a reading about the two of them, and the other person gets their own
   ).toEqual([
     {
       name: "ai_share_opened",
-      params: expect.objectContaining({ ai_question: "better" }),
+      params: expect.objectContaining({
+        ai_question: "better",
+        share_id: shareId,
+      }),
     },
   ]);
 

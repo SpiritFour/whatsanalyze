@@ -457,6 +457,7 @@ export function useWrappedCard(kind: CardKind) {
         isPicture.value,
         !!link,
         pictureArm(),
+        context?.isShared?.value ?? false,
       );
     } catch (error) {
       console.error("Could not share the card", error);
@@ -480,6 +481,7 @@ export function useWrappedCard(kind: CardKind) {
       isPicture.value,
       false,
       pictureArm(),
+      context?.isShared?.value ?? false,
     );
   };
 
