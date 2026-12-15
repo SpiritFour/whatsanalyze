@@ -773,7 +773,9 @@
     "eyebrow": "השנה שלכם ב-{messenger}",
     "title": "{messenger} Wrapped {year}",
     "text": "השנה של הצ'אט שלכם כסיפור שעוברים בלחיצות: מי כותב יותר, גיל הכתיבה שלכם, התפקידים בצ'אט וכרטיס לסטטוס שלכם. בחינם, ורץ בדפדפן שלכם.",
-    "cta": "צרו את {messenger} Wrapped {year} שלכם"
+    "cta": "צרו את {messenger} Wrapped {year} שלכם",
+    "bannerTitle": "{messenger} Wrapped {year} כבר כאן",
+    "bannerCta": "צרו את שלכם"
   },
   "wrappedAi": {
     "button": "קראו את השנה שלנו עם AI",

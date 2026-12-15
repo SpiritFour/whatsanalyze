@@ -773,7 +773,9 @@
     "eyebrow": "{messenger}로 보는 나의 한 해",
     "title": "{messenger} Wrapped {year}",
     "text": "채팅의 한 해를 탭하며 넘겨 보는 스토리로 정리해 드려요. 누가 더 많이 보내는지, 문자 나이, 채팅 속 역할, 상태 메시지용 카드까지. 무료이며 브라우저에서 실행돼요.",
-    "cta": "나의 {messenger} Wrapped {year} 만들기"
+    "cta": "나의 {messenger} Wrapped {year} 만들기",
+    "bannerTitle": "{messenger} Wrapped {year} 출시",
+    "bannerCta": "내 것 만들기"
   },
   "wrappedAi": {
     "button": "AI로 올해 우리 대화 읽어 보기",

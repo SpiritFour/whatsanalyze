@@ -773,7 +773,9 @@
     "eyebrow": "Votre année sur {messenger}",
     "title": "{messenger} Wrapped {year}",
     "text": "L'année de votre discussion en story à faire défiler : qui écrit le plus, votre âge de texto, les rôles dans la discussion et une carte pour votre statut. Gratuit, et tout se passe dans votre navigateur.",
-    "cta": "Créer mon {messenger} Wrapped {year}"
+    "cta": "Créer mon {messenger} Wrapped {year}",
+    "bannerTitle": "{messenger} Wrapped {year} est là",
+    "bannerCta": "Crée le tien"
   },
   "wrappedAi": {
     "button": "Lire notre année avec l'IA",

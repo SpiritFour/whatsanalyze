@@ -773,7 +773,9 @@
     "eyebrow": "{messenger} での一年",
     "title": "{messenger} Wrapped {year}",
     "text": "チャットの一年を、タップして読み進める物語に。誰がよく話すか、文章の年齢、チャットでの役割、ステータスに載せられるカードまで。無料で、ブラウザ内で動作します。",
-    "cta": "{messenger} Wrapped {year} を作る"
+    "cta": "{messenger} Wrapped {year} を作る",
+    "bannerTitle": "{messenger} Wrapped {year} 公開中",
+    "bannerCta": "作ってみる"
   },
   "wrappedAi": {
     "button": "AI で私たちの一年を読み解く",

@@ -773,7 +773,9 @@
     "eyebrow": "Dein {messenger}-Jahr",
     "title": "{messenger} Wrapped {year}",
     "text": "Euer Chat-Jahr als Story zum Durchtippen: wer mehr schreibt, euer Texting-Alter, die Rollen im Chat und eine Karte für deinen Status. Kostenlos und direkt im Browser.",
-    "cta": "Dein {messenger} Wrapped {year} erstellen"
+    "cta": "Dein {messenger} Wrapped {year} erstellen",
+    "bannerTitle": "{messenger} Wrapped {year} ist da",
+    "bannerCta": "Jetzt erstellen"
   },
   "wrappedAi": {
     "button": "Unser Jahr mit KI auswerten",

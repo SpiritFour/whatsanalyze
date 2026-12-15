@@ -773,7 +773,9 @@
     "eyebrow": "你在 {messenger} 上的一年",
     "title": "{messenger} Wrapped {year}",
     "text": "把你的聊天年度內容變成一則可以滑動翻閱的故事：誰傳得比較多、你的傳訊年齡、聊天室裡的角色，以及一張可放上狀態的卡片。免費，而且在你的瀏覽器中執行。",
-    "cta": "製作你的 {messenger} Wrapped {year}"
+    "cta": "製作你的 {messenger} Wrapped {year}",
+    "bannerTitle": "{messenger} Wrapped {year} 來了",
+    "bannerCta": "製作你的"
   },
   "wrappedAi": {
     "button": "用 AI 回顧我們的一年",
