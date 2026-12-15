@@ -12,6 +12,7 @@
  *   phrases and repeats. A proxy: the eval adds a judged score on top.
  */
 import { isInLanguage } from "../../utils/ai/onDevice/language.js";
+import { splitSentences } from "../../utils/ai/onDevice/validate.js";
 import { FIRST_NAMES } from "../../utils/ai/onDevice/names.js";
 
 export const normalize = (text) =>
@@ -302,9 +303,7 @@ export function repeats(texts) {
 }
 
 const sentences = (text) =>
-  String(text)
-    .split(/(?<=[.!?])\s+/)
-    .filter((s) => s.trim().length > 2).length;
+  splitSentences(String(text)).filter((s) => s.trim().length > 2).length;
 
 /**
  * Every score for one reading.

@@ -102,7 +102,7 @@ export function saysSomething(text, minLetters = 4) {
 /** Whole words or phrases only: "sorry" counts, "sorrynotsorry" does not. */
 const phrase = (alternatives) =>
   new RegExp(
-    `(?<![\\p{L}\\p{N}])(?:${alternatives
+    `(?:^|[^\\p{L}\\p{N}])(?:${alternatives
       .map((alternative) => alternative.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
       .join("|")})(?![\\p{L}\\p{N}])`,
     "iu",

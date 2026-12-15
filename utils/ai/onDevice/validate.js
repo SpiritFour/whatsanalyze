@@ -277,6 +277,23 @@ export function checkSlice(answer, slice, lang, instructions = "") {
 }
 
 /**
+ * Sentences, each keeping its . ! or ?. A loop, not a lookbehind split:
+ * Safari before 16.4 can't parse lookbehind and the whole chunk fails.
+ *
+ * @param {string} text
+ */
+export function splitSentences(text) {
+  const out = [];
+  let start = 0;
+  for (const m of text.matchAll(/[.!?]\s+/g)) {
+    out.push(text.slice(start, m.index + 1));
+    start = m.index + m[0].length;
+  }
+  out.push(text.slice(start));
+  return out;
+}
+
+/**
  * The model's note on the reader's question, or null with the reasons.
  *
  * @param {Record<string, unknown> | null} parsed
@@ -286,9 +303,7 @@ export function checkSlice(answer, slice, lang, instructions = "") {
 export function checkNote(parsed, context) {
   const text = typeof parsed?.note === "string" ? parsed.note.trim() : "";
   const issues = proseIssues(text, { ...context, minWords: 6, maxWords: 55 });
-  const sentences = text
-    .split(/(?<=[.!?])\s+/)
-    .filter((s) => s.length > 2).length;
+  const sentences = splitSentences(text).filter((s) => s.length > 2).length;
   if (sentences > 2) issues.push("sentences");
   if (/\d/.test(text.replace(/\bPerson [A-Z]+\b/g, ""))) issues.push("number");
   if (/\bas an ai\b|\blanguage model\b|\bals ki\b/i.test(text))
