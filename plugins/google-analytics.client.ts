@@ -23,7 +23,7 @@ export default defineNuxtPlugin(() => {
   };
   window.gtag("js", new Date());
   setFirstLanding(window.location.pathname);
-  void setCameViaShare(window.location);
+  setCameViaShare(window.location);
   const initialPath = contentGroupFor(window.location.pathname);
   window.gtag("config", GA_MEASUREMENT_ID, {
     content_group: initialPath,
