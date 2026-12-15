@@ -773,7 +773,9 @@
     "eyebrow": "Tu año en {messenger}",
     "title": "{messenger} Wrapped {year}",
     "text": "El año de tu chat como una historia para ir pasando: quién escribe más, vuestra edad al escribir, los roles del chat y una tarjeta para tu estado. Gratis y en tu navegador.",
-    "cta": "Crea tu {messenger} Wrapped {year}"
+    "cta": "Crea tu {messenger} Wrapped {year}",
+    "bannerTitle": "Ya llegó {messenger} Wrapped {year}",
+    "bannerCta": "Crea el tuyo"
   },
   "wrappedAi": {
     "button": "Lee nuestro año con IA",

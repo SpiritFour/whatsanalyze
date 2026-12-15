@@ -40,11 +40,22 @@
   // story's progress strip, which is drawn inside a full-screen card that
   // starts at the top of the viewport — offsets itself by this.
   --wa-header-height: 60px;
+
+  // The Wrapped banner under the header (components/WrappedBanner.vue), and
+  // the room it takes while it is on the page: the home hero, which fills
+  // the first screen, leaves that much out.
+  --wa-banner-size: 44px;
+  --wa-banner-height: 0px;
+}
+
+:root:has(.wrapped-banner) {
+  --wa-banner-height: var(--wa-banner-size);
 }
 
 @media (max-width: 600px) {
   :root {
     --wa-header-height: 52px;
+    --wa-banner-size: 40px;
   }
 }
 

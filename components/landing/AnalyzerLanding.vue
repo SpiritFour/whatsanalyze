@@ -1022,8 +1022,9 @@ export default {
 // Before a chat is open the hero and its features fill the first screen, so
 // the first thing read is its title and the upload box, not the heading of the
 // section under it. svh is the screen with the browser's bars showing, so the
-// page does not jump when they hide; vh is for browsers without it. A hero
-// with more in it than fits just grows.
+// page does not jump when they hide; vh is for browsers without it. The
+// Wrapped banner's room is left out too. A hero with more in it than fits
+// just grows.
 .home-intro {
   background: #0d1418;
 }
@@ -1031,8 +1032,8 @@ export default {
 .home-intro--full {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--wa-header-height));
-  min-height: calc(100svh - var(--wa-header-height));
+  min-height: calc(100vh - var(--wa-header-height) - var(--wa-banner-height));
+  min-height: calc(100svh - var(--wa-header-height) - var(--wa-banner-height));
 }
 
 // Room the hero leaves on a tall screen goes above and below the features,

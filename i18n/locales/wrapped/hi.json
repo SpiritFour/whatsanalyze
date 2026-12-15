@@ -773,7 +773,9 @@
     "eyebrow": "{messenger} पर आपका साल",
     "title": "{messenger} Wrapped {year}",
     "text": "आपकी चैट का साल एक ऐसी कहानी के रूप में जिसे आप टैप करके देख सकते हैं: कौन ज़्यादा मैसेज करता है, आपकी टेक्सटिंग उम्र, आपकी चैट की भूमिकाएँ और आपके स्टेटस के लिए एक कार्ड। मुफ़्त है, और आपके ब्राउज़र में चलता है।",
-    "cta": "अपना {messenger} Wrapped {year} बनाएँ"
+    "cta": "अपना {messenger} Wrapped {year} बनाएँ",
+    "bannerTitle": "{messenger} Wrapped {year} आ गया है",
+    "bannerCta": "अपना बनाएं"
   },
   "wrappedAi": {
     "button": "AI के साथ हमारा साल पढ़ें",
