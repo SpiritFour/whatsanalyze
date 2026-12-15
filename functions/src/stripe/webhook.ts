@@ -146,6 +146,8 @@ async function reportPurchase({
     contentGroup: metadata?.ga_content_group,
     sourcePage: metadata?.source_page,
     firstLanding: metadata?.first_landing,
+    cameViaShare: metadata?.came_via_share,
+    cameViaShareId: metadata?.came_via_share_id,
     billingReason,
   });
 }

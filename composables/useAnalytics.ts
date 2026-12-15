@@ -14,6 +14,12 @@ import { CURRENCY, INTRO_PRICE, ONE_TIME_PRICE } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
 
 export { cleanPath, contentGroupFor };
+import {
+  cameViaShare,
+  keptShare,
+  sentShareId,
+  shareIdOf,
+} from "~/utils/shareId";
 /* eslint-disable no-unused-vars -- ambient type declaration, not a real binding */
 declare global {
   interface Window {
@@ -187,6 +193,23 @@ export function setFirstLanding(path: string): void {
     // Storage blocked: this session's landing page is the best there is.
   }
   window.gtag?.("set", "user_properties", { first_landing: first });
+}
+
+/**
+ * Tags a visitor whose first share visit this is with the user properties
+ * `came_via_share` (s_link / wrapped / chart) and `came_via_share_id`
+ * (utils/shareId.js), kept on the device like first_landing, so their later
+ * visits, uploads, shares and purchases can be told apart. Call it before
+ * the `config` that sends the first page_view.
+ */
+export function setCameViaShare(location: Location): void {
+  if (!ensureGtag()) return;
+  const came = cameViaShare(location);
+  if (!came) return;
+  window.gtag?.("set", "user_properties", {
+    came_via_share: came.kind,
+    came_via_share_id: came.id,
+  });
 }
 
 /**
@@ -637,8 +660,12 @@ export const analyticsTools = {
     trackEvent("ai_share_previewed", { ai_question: question });
   },
 
-  aiShareSent(question: string) {
-    trackEvent("ai_share_sent", { ai_question: question, method: "whatsapp" });
+  aiShareSent(question: string, link?: string | null) {
+    trackEvent("ai_share_sent", {
+      ai_question: question,
+      method: "whatsapp",
+      share_id: sentShareId(link),
+    });
   },
 
   /** A Pro share picture was made of a reading. */
@@ -650,8 +677,11 @@ export const analyticsTools = {
     trackEvent("ai_image_shared", { method });
   },
 
-  aiShareOpened(question: string) {
-    trackEvent("ai_share_opened", { ai_question: question });
+  aiShareOpened(question: string, fragment: string) {
+    trackEvent("ai_share_opened", {
+      ai_question: question,
+      share_id: shareIdOf(fragment),
+    });
   },
 
   /** Whoever opened a sent reading finished one of their own chat. */
@@ -784,19 +814,22 @@ export const analyticsChat = {
     trackEvent("select_participant", { action: "change_ego" });
   },
 
+  /** `link`: the share link that went out, for its share_id. */
   share(
     method: "native_share" | "clipboard" | "image_download",
     contentType: string,
+    link?: string | null,
   ) {
     trackEvent("share", {
       method,
       content_type: contentType,
+      share_id: sentShareId(link),
     });
   },
 
   /** Someone opened a highlights share link instead of analyzing a chat. */
-  sharedHighlightsOpened() {
-    trackEvent("shared_highlights_view");
+  sharedHighlightsOpened(fragment: string) {
+    trackEvent("shared_highlights_view", { share_id: shareIdOf(fragment) });
   },
 
   download(
@@ -875,8 +908,16 @@ export const analyticsWrapped = {
    * `arm`: the sharer's group in the picture test (utils/wrapped/pictureTest.js),
    * on their own story.
    */
-  storyShared(method: "native" | "copy" | "whatsapp", arm?: string | null) {
-    trackEvent("story_shared", { method, picture_arm: arm });
+  storyShared(
+    method: "native" | "copy" | "whatsapp",
+    arm?: string | null,
+    link?: string | null,
+  ) {
+    trackEvent("story_shared", {
+      method,
+      picture_arm: arm,
+      share_id: sentShareId(link),
+    });
   },
 
   /**
@@ -885,6 +926,7 @@ export const analyticsWrapped = {
    * visits per share (utm_content picture/plain) can be told apart. `link`:
    * the story's own link went with it (the finale's box, on by default).
    * `arm`: the sharer's group in the picture test, on their own story.
+   * `origin`: whose story the card is of. `url`: the story link sent with it.
    */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
@@ -892,6 +934,8 @@ export const analyticsWrapped = {
     picture = false,
     link = false,
     arm?: string | null,
+    origin: "own_upload" | "shared_link" | "sample" = "own_upload",
+    url?: string | null,
   ) {
     trackEvent("wrapped_card_shared", {
       card,
@@ -899,6 +943,8 @@ export const analyticsWrapped = {
       picture,
       link,
       picture_arm: arm,
+      origin,
+      share_id: sentShareId(url),
     });
   },
 
@@ -1131,6 +1177,8 @@ export function getAnalyticsIds(): {
   sessionId?: string;
   contentGroup?: ContentGroup;
   firstLanding?: string;
+  cameViaShare?: string;
+  cameViaShareId?: string;
 } {
   const cookies = new Map<string, string>();
   if (typeof document !== "undefined") {
@@ -1163,6 +1211,8 @@ export function getAnalyticsIds(): {
     // Storage blocked: no first landing was kept either.
   }
 
+  const came = typeof window !== "undefined" ? keptShare() : null;
+
   // Only what was actually found: the callable SDK turns an undefined property
   // into a null on the wire, and a null id has no business reaching Stripe.
   return {
@@ -1172,6 +1222,8 @@ export function getAnalyticsIds(): {
       ? { contentGroup: contentGroupFor(window.location.pathname) }
       : {}),
     ...(firstLanding ? { firstLanding } : {}),
+    ...(came?.kind ? { cameViaShare: came.kind } : {}),
+    ...(came?.id ? { cameViaShareId: came.id } : {}),
   };
 }
 

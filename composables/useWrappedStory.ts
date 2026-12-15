@@ -220,6 +220,12 @@ export function useWrappedCard(kind: CardKind) {
   // (utils/wrapped/pictureTest.js): it goes on the shared link and the event.
   const context = useStoryContext();
   const pictureArm = () => context?.pictureArm?.value ?? null;
+  const cardOrigin = () =>
+    context?.isShared?.value
+      ? "shared_link"
+      : context?.isSample?.value
+        ? "sample"
+        : "own_upload";
 
   const image = ref<Blob | null>(null);
   const previewUrl = ref("");
@@ -457,6 +463,8 @@ export function useWrappedCard(kind: CardKind) {
         isPicture.value,
         !!link,
         pictureArm(),
+        cardOrigin(),
+        link,
       );
     } catch (error) {
       console.error("Could not share the card", error);
@@ -480,6 +488,7 @@ export function useWrappedCard(kind: CardKind) {
       isPicture.value,
       false,
       pictureArm(),
+      cardOrigin(),
     );
   };
 
