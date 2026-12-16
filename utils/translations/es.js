@@ -110,7 +110,7 @@ export default {
     navLabel: "Chat de WhatsApp a PDF",
     heroTitle: "Exportar un chat de WhatsApp a PDF",
     heroSubtitle:
-      "Tu chat tal como se ve en tu móvil, en un PDF para imprimir, guardar o enviar. Elige iPhone o Android, claro u oscuro, o un estilo que ahorra tinta. Creado en tu navegador, sin subir nada.",
+      "Tu chat tal como se ve en tu móvil, en un PDF para imprimir o guardar.",
     heroCta: "Crear mi PDF",
     heroNote:
       "Vista previa gratis · PDF completo por {price}, pago único · Sin cuenta",
@@ -459,7 +459,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Tu chat.</span><span class="landing-hero__title-line">Negro sobre blanco.</span>',
     heroSubtitle:
-      "Convierte tu exportación de WhatsApp en un PDF limpio y cronológico: cada mensaje, cada remitente, cada marca de tiempo. Creado íntegramente en tu dispositivo.",
+      "Cada mensaje, remitente y marca de tiempo, en orden, en un PDF limpio.",
     heroCta: "Crear tu PDF",
     heroNote: "Vista previa gratis · Sin cuenta · Sin subida a servidores",
     exampleBadge: "Documento de ejemplo · Alex y Sam son ficticios",
@@ -564,7 +564,7 @@ export default {
     heroTitle:
       "Brandon lee tu chat en sus servidores. Nosotros lo leemos en tu móvil, gratis.",
     heroSubtitle:
-      "Obtén una lectura de tu chat de WhatsApp con IA (el ambiente, el papel de cada persona, quién pone más esfuerzo, vuestros temas recurrentes) sin pagar por informe y sin subir tu chat al servidor de nadie.",
+      "Una lectura con IA del ambiente, el papel de cada persona y quién pone más esfuerzo.",
     heroCta: "Probar el análisis con IA gratis",
     heroNote:
       "IA gratis en tu dispositivo · Sin cuenta · Tu chat nunca sale de tu dispositivo",
@@ -750,7 +750,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Años de «buenos días 😘».</span><span class="landing-hero__title-line">Un documento.</span>',
     heroSubtitle:
-      "Para solicitudes de visado y entrevistas de inmigración: convierte tu historial de chat en una prueba clara de una relación genuina y continua.",
+      "Tu historial de chat como prueba clara para un visado o una entrevista de inmigración.",
     heroCta: "Crear tu PDF",
     heroNote: "Vista previa gratis · Sin cuenta · Sin subida a servidores",
     uploadTitle: "Suelta tu exportación. Descarga tu prueba.",

@@ -113,7 +113,7 @@ export default {
     navLabel: "WhatsApp chat to PDF",
     heroTitle: "Export a WhatsApp chat to PDF",
     heroSubtitle:
-      "Your chat as it looks on your phone, as a PDF to print, keep or send. Pick iPhone or Android, light or dark, or a style that saves ink. Made in your browser, nothing uploaded.",
+      "Your chat as it looks on your phone, as a PDF to print or keep.",
     heroCta: "Make my PDF",
     heroNote: "Free preview · Full PDF {price} once · No account",
     exampleAlt: "Pages of a PDF made from an example WhatsApp chat",
@@ -456,7 +456,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Your chat.</span><span class="landing-hero__title-line">In black and white.</span>',
     heroSubtitle:
-      "Turn a WhatsApp export into a clean, chronological PDF — every message, every sender, every timestamp. Created entirely on your device.",
+      "Every message, sender and timestamp, in order, in one clean PDF.",
     heroCta: "Create your PDF",
     heroNote: "Free preview · No account · No server upload",
     exampleBadge: "Example document · Alex and Sam are fictional",
@@ -562,7 +562,7 @@ export default {
     heroTitle:
       "Brandon reads your chat on his servers. We read it on your phone, for free.",
     heroSubtitle:
-      "Get an AI read of your WhatsApp chat — the vibe, each person's role, who puts in the effort, your recurring topics — without paying per report and without uploading your chat to anyone's server.",
+      "An AI read of the vibe, each person's role and who puts in the effort.",
     heroCta: "Try the free AI analysis",
     heroNote:
       "Free on-device AI · No account · Your chat never leaves your device",
@@ -741,7 +741,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Years of “good morning 😘”.</span><span class="landing-hero__title-line">One document.</span>',
     heroSubtitle:
-      "For visa applications and immigration interviews: turn your chat history into clear evidence of a genuine, ongoing relationship.",
+      "Your chat history as clear evidence for a visa or immigration interview.",
     heroCta: "Create your PDF",
     heroNote: "Free preview · No account · No server upload",
     uploadTitle: "Drop your export. Download your evidence.",

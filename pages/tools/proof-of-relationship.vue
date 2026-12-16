@@ -13,7 +13,7 @@
           @reset="courtPdf?.reset()"
         />
       </div>
-      <template #visual>
+      <template #side>
         <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
       </template>
     </ChatHero>

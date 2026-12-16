@@ -25,7 +25,7 @@
           </LandingButton>
         </div>
       </template>
-      <template #visual>
+      <template #side>
         <!-- What the AI gives you, shown with the real report cards rather
              than described: the competitor pages all lead with a picture of
              theirs. -->

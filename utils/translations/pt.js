@@ -112,7 +112,7 @@ export default {
     navLabel: "Conversa do WhatsApp em PDF",
     heroTitle: "Exportar uma conversa do WhatsApp para PDF",
     heroSubtitle:
-      "A sua conversa como aparece no telemóvel, num PDF para imprimir, guardar ou enviar. Escolha iPhone ou Android, claro ou escuro, ou um estilo que poupa tinta. Criado no seu navegador, sem envios.",
+      "Sua conversa como aparece no celular, em um PDF para imprimir ou guardar.",
     heroCta: "Criar meu PDF",
     heroNote:
       "Prévia grátis · PDF completo por {price}, pagamento único · Sem conta",
@@ -1872,7 +1872,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Sua conversa.</span><span class="landing-hero__title-line">Preto no branco.</span>',
     heroSubtitle:
-      "Transforme uma exportação do WhatsApp em um PDF cronológico e claro: cada mensagem, cada remetente, cada horário. Gerado diretamente no seu aparelho.",
+      "Cada mensagem, remetente e horário, em ordem, em um PDF limpo.",
     heroCta: "Criar seu PDF",
     heroNote:
       "Pré-visualização gratuita · Sem cadastro · Sem upload para servidores",
@@ -1980,7 +1980,7 @@ export default {
     heroTitle:
       "O Brandon lê a sua conversa nos servidores dele. Nós lemo-la no seu telemóvel, grátis.",
     heroSubtitle:
-      "Obtenha uma leitura da sua conversa do WhatsApp com IA (o ambiente, o papel de cada pessoa, quem se esforça mais, os temas recorrentes) sem pagar por relatório e sem enviar a conversa para o servidor de ninguém.",
+      "Uma leitura com IA do clima, do papel de cada pessoa e de quem se esforça mais.",
     heroCta: "Experimentar a análise com IA grátis",
     heroNote:
       "IA grátis no seu dispositivo · Sem conta · A sua conversa nunca sai do seu dispositivo",
@@ -2108,7 +2108,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Anos de “bom dia 😘”.</span><span class="landing-hero__title-line">Um documento.</span>',
     heroSubtitle:
-      "Para pedidos de visto e entrevistas de imigração: transforme o histórico da sua conversa em prova clara de um relacionamento genuíno e contínuo.",
+      "Seu histórico de conversa como prova clara para um visto ou uma entrevista de imigração.",
     heroCta: "Criar seu PDF",
     heroNote:
       "Pré-visualização gratuita · Sem cadastro · Sem upload para servidores",

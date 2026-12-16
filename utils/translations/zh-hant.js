@@ -101,8 +101,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp 聊天轉 PDF",
     heroTitle: "將 WhatsApp 聊天匯出為 PDF",
-    heroSubtitle:
-      "把你的聊天變成 PDF，就像在手機上看到的一樣，可以列印、保存或傳送。可選擇 iPhone 或 Android、淺色或深色，也能選省墨的樣式。在瀏覽器中製作，不會上傳任何內容。",
+    heroSubtitle: "聊天內容就像在手機上看到的一樣，製成可列印或保存的 PDF。",
     heroCta: "製作我的 PDF",
     heroNote: "免費預覽 · 完整 PDF 一次性 {price} · 不需帳號",
     exampleAlt: "由範例 WhatsApp 聊天製作的 PDF 頁面",
@@ -429,7 +428,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">你的聊天。</span><span class="landing-hero__title-line">黑白分明。</span>',
     heroSubtitle:
-      "把 WhatsApp 匯出檔轉成乾淨、依時間排序的 PDF — 每則訊息、每位發送者、每個時間戳記都在內。完全在你的裝置上製作。",
+      "每則訊息、寄件者和時間戳記，依時間順序整理成一份清楚的 PDF。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     exampleBadge: "範例文件 · Alex 和 Sam 為虛構人物",
@@ -522,8 +521,7 @@ export default {
       "What Brandon Thinks 安全嗎？價格多少？有免費版本或優惠碼嗎？以下是它自己網頁上的說明，並附上 WhatsAnalyze 的免費 AI 聊天分析作為比較。",
     heroTitle:
       "Brandon 在他的伺服器上讀取你的聊天。我們在你的手機上讀取，而且免費。",
-    heroSubtitle:
-      "取得 WhatsApp 聊天的 AI 解讀 — 整體氛圍、每個人的角色、誰比較用心、你們重複出現的話題 — 不需要按份付費，也不需要把聊天上傳到任何人的伺服器。",
+    heroSubtitle: "AI 解讀聊天的氣氛、每個人的角色，以及誰付出更多。",
     heroCta: "試用免費 AI 分析",
     heroNote: "免費裝置端 AI · 不需帳號 · 你的聊天永不離開你的裝置",
     compareEyebrow: "並排比較",
@@ -691,8 +689,7 @@ export default {
     heroEyebrow: "感情關係證據",
     heroTitle:
       '<span class="landing-hero__title-line">多年的「早安 😘」。</span><span class="landing-hero__title-line">一份文件。</span>',
-    heroSubtitle:
-      "適用於簽證申請和移民面談：把你的聊天紀錄變成真實、持續關係的清楚證據。",
+    heroSubtitle: "把聊天紀錄變成簽證申請或移民面談的清楚證明。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     uploadTitle: "拖曳你的匯出檔，取得你的證據。",

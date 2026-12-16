@@ -112,7 +112,7 @@ export default {
     navLabel: "Discussion WhatsApp en PDF",
     heroTitle: "Exporter une discussion WhatsApp en PDF",
     heroSubtitle:
-      "Votre discussion telle qu'elle apparaît sur votre téléphone, en PDF à imprimer, garder ou envoyer. Choisissez iPhone ou Android, clair ou sombre, ou un style qui économise l'encre. Créé dans votre navigateur, rien n'est envoyé.",
+      "Votre conversation telle qu'elle s'affiche sur votre téléphone, en PDF à imprimer ou à garder.",
     heroCta: "Créer mon PDF",
     heroNote:
       "Aperçu gratuit · PDF complet {price} en achat unique · Sans compte",
@@ -1897,7 +1897,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Votre chat.</span><span class="landing-hero__title-line">Noir sur blanc.</span>',
     heroSubtitle:
-      "Transformez votre export WhatsApp en un PDF clair et chronologique : chaque message, chaque expéditeur, chaque horodatage. Créé entièrement sur votre appareil.",
+      "Chaque message, expéditeur et horodatage, dans l'ordre, dans un PDF propre.",
     heroCta: "Créer votre PDF",
     heroNote: "Aperçu gratuit · Sans inscription · Sans envoi sur un serveur",
     exampleBadge: "Document d'exemple · Alex et Sam sont fictifs",
@@ -2004,7 +2004,7 @@ export default {
     heroTitle:
       "Brandon lit votre conversation sur ses serveurs. Nous la lisons sur votre téléphone, gratuitement.",
     heroSubtitle:
-      "Obtenez une lecture de votre conversation WhatsApp par l'IA (l'ambiance, le rôle de chacun, qui fait le plus d'efforts, vos sujets récurrents) sans payer par rapport et sans envoyer votre conversation sur le serveur de qui que ce soit.",
+      "Une lecture par l'IA de l'ambiance, du rôle de chacun et de qui fait le plus d'efforts.",
     heroCta: "Essayer l'analyse IA gratuite",
     heroNote:
       "IA gratuite sur votre appareil · Sans compte · Votre conversation ne quitte jamais votre appareil",
@@ -2134,7 +2134,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Des années de « bonjour 😘 ».</span><span class="landing-hero__title-line">Un document.</span>',
     heroSubtitle:
-      "Pour vos demandes de visa et entretiens d'immigration : transformez votre historique de chat en une preuve évidente d'une relation sincère et continue.",
+      "Votre historique de conversation comme preuve claire pour un visa ou un entretien d'immigration.",
     heroCta: "Créer votre PDF",
     heroNote: "Aperçu gratuit · Sans compte · Sans envoi sur un serveur",
     uploadTitle: "Déposez votre export. Téléchargez votre preuve.",

@@ -15,7 +15,7 @@
           @reset="pdfTool?.reset()"
         />
       </div>
-      <template #visual>
+      <template #side>
         <!-- Pages of a PDF this site made, rather than a description of one. -->
         <img
           :src="pdfExampleImage"

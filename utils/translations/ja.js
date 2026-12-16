@@ -107,8 +107,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsAppのチャットをPDFに",
     heroTitle: "WhatsAppのチャットをPDFに書き出す",
-    heroSubtitle:
-      "スマホに表示されているとおりのチャットを、印刷、保存、送信できるPDFにします。iPhoneかAndroidか、ライトかダークかを選んだり、インクを節約するスタイルを選んだりできます。ブラウザ内で作成され、アップロードはされません。",
+    heroSubtitle: "スマホで見たままのチャットを、印刷・保存できるPDFに。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · フルPDFは{price}（1回払い） · アカウント不要",
     exampleAlt: "サンプルのWhatsAppチャットから作成したPDFのページ",
@@ -454,7 +453,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">あなたのチャット。</span><span class="landing-hero__title-line">白黒で。</span>',
     heroSubtitle:
-      "WhatsAppの書き出しを、きれいな時系列のPDFに変換します。すべてのメッセージ、すべての送信者、すべてのタイムスタンプ。すべて端末内で作成されます。",
+      "すべてのメッセージ、送信者、タイムスタンプを時系列で1つのPDFに。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · アカウント不要 · サーバーにアップロードなし",
     exampleBadge: "サンプル文書 · AlexとSamは架空の人物です",
@@ -559,7 +558,7 @@ export default {
     heroTitle:
       "Brandonはチャットをサーバーで読みます。私たちは、あなたのスマホで、無料で読みます。",
     heroSubtitle:
-      "WhatsAppのチャットをAIで読み取り、雰囲気、一人ひとりの役割、努力の偏り、繰り返し出てくる話題を確認できます。レポートごとに料金を払う必要も、チャットを誰かのサーバーにアップロードする必要もありません。",
+      "雰囲気、一人ひとりの役割、どちらが努力しているかをAIが読み取ります。",
     heroCta: "無料のAI分析を試す",
     heroNote:
       "端末内の無料AI · アカウント不要 · チャットが端末の外に出ることはありません",
@@ -736,7 +735,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">何年分もの「おはよう 😘」。</span><span class="landing-hero__title-line">ひとつの文書に。</span>',
     heroSubtitle:
-      "ビザの申請や入国審査のために、チャット履歴を、継続的で本物の関係を示す分かりやすい証拠に変えます。",
+      "チャット履歴を、ビザ申請や入国審査のための分かりやすい証拠に。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · アカウント不要 · サーバーにアップロードなし",
     uploadTitle: "書き出しファイルをドロップして、証拠をダウンロード。",

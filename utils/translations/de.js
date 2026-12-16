@@ -111,7 +111,7 @@ export default {
     navLabel: "WhatsApp-Chat als PDF",
     heroTitle: "WhatsApp-Chat als PDF exportieren",
     heroSubtitle:
-      "Dein Chat, wie er auf deinem Handy aussieht, als PDF zum Ausdrucken, Aufbewahren oder Verschicken. Wähle iPhone oder Android, hell oder dunkel, oder einen tintensparenden Stil. Direkt im Browser erstellt, ohne Upload.",
+      "Dein Chat, wie er auf deinem Handy aussieht – als PDF zum Ausdrucken oder Aufbewahren.",
     heroCta: "PDF erstellen",
     heroNote:
       "Vorschau kostenlos · Vollständiges PDF einmalig {price} · Kein Konto",
@@ -460,7 +460,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Dein Chat.</span><span class="landing-hero__title-line">Schwarz auf weiß.</span>',
     heroSubtitle:
-      "Mach aus deinem WhatsApp-Export ein sauberes, chronologisches PDF – jede Nachricht, jeder Absender, jeder Zeitstempel. Erstellt komplett auf deinem Gerät.",
+      "Jede Nachricht, jeder Absender, jeder Zeitstempel – chronologisch in einem sauberen PDF.",
     heroCta: "PDF erstellen",
     heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
     exampleBadge: "Beispieldokument · Alex und Sam sind erfunden",
@@ -566,7 +566,7 @@ export default {
     heroTitle:
       "Brandon liest deinen Chat auf seinen Servern. Wir lesen ihn auf deinem Handy, kostenlos.",
     heroSubtitle:
-      "Lass die KI deinen WhatsApp-Chat lesen – die Stimmung, die Rolle jeder Person, wer sich mehr Mühe gibt, eure wiederkehrenden Themen – ohne pro Bericht zu zahlen und ohne deinen Chat auf fremde Server hochzuladen.",
+      "Die KI liest die Stimmung, die Rolle jeder Person und wer sich mehr Mühe gibt.",
     heroCta: "Kostenlose KI-Analyse starten",
     heroNote:
       "Kostenlose KI auf deinem Gerät · Kein Konto · Dein Chat verlässt nie dein Gerät",
@@ -751,7 +751,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Jahre voller „Guter Morgen 😘“.</span><span class="landing-hero__title-line">Ein Dokument.</span>',
     heroSubtitle:
-      "Für Visumsanträge und Behördentermine: Verwandle euren Chatverlauf in einen klaren Nachweis einer echten, gelebten Beziehung.",
+      "Euer Chatverlauf als klarer Nachweis für Visum oder Behördentermin.",
     heroCta: "PDF erstellen",
     heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
     uploadTitle: "Export ablegen. Nachweis herunterladen.",

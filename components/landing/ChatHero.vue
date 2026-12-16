@@ -1,10 +1,11 @@
 <template>
   <!-- The first screen of every page that takes a chat, laid out like the
-       home page's: title, one privacy line, the upload box. Whatever else a
-       page shows up here (a PDF page, a sample report) comes after the box,
-       so the box sits at the same height on every page. -->
+       home page's: title, one privacy line, the upload box. A page that
+       shows what it makes (a PDF page, a sample report) gives it as `side`:
+       on a wide screen it stands to the right of the title and the box, on
+       a narrow one it follows them. -->
   <LandingHero
-    class="chat-hero"
+    :class="['chat-hero', { 'chat-hero--side': $slots.side }]"
     :breadcrumbs="breadcrumbs"
     :title="title"
     :subtitle="subtitle"
@@ -27,8 +28,8 @@
       <slot name="after-upload" />
       <p v-if="note" class="chat-hero__note">{{ note }}</p>
     </div>
-    <div v-if="$slots.visual" class="chat-hero__visual">
-      <slot name="visual" />
+    <div v-if="$slots.side" class="chat-hero__side">
+      <slot name="side" />
     </div>
   </LandingHero>
 </template>
@@ -117,7 +118,7 @@ const privacyLine = computed(() =>
   color: $wa-ink-invert-muted;
 }
 
-.chat-hero__visual {
+.chat-hero__side {
   margin-top: clamp(2rem, 5vw, 3.5rem);
 }
 
@@ -152,7 +153,7 @@ const privacyLine = computed(() =>
       display: contents;
     }
 
-    // The page's own visual comes after the subtitle, under the box.
+    // The page's own picture comes after the subtitle, under the box.
     :deep(.landing-hero__visual) {
       display: contents;
     }
@@ -163,7 +164,7 @@ const privacyLine = computed(() =>
       margin-top: 1.1rem;
     }
 
-    .chat-hero__visual {
+    .chat-hero__side {
       order: 3;
     }
 
@@ -253,6 +254,64 @@ const privacyLine = computed(() =>
 
     :deep(.landing-hero__visual) {
       margin-top: clamp(1rem, 3vh, 3rem);
+    }
+  }
+}
+// Wide screens: the page's picture to the right; the title, the privacy
+// line and the box, left-aligned, to its left. The box itself looks as it
+// does everywhere else. The rows that hold the copy and the box take any
+// height the picture adds, so the two stay together, centred beside it.
+@media (min-width: 1000px) {
+  .chat-hero.chat-hero--side {
+    text-align: left;
+
+    :deep(.landing-hero__inner) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    :deep(.landing-hero__breadcrumbs) {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+
+    :deep(.landing-hero__copy) {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: end;
+    }
+
+    :deep(.landing-hero__visual) {
+      display: contents;
+    }
+
+    :deep(.landing-hero__title) {
+      margin: 0;
+      font-size: clamp(2rem, min(3.4vw, 6vh), 3.1rem);
+    }
+
+    :deep(.landing-hero__subtitle) {
+      margin: 1rem 0 0;
+    }
+
+    .chat-hero__upload {
+      grid-column: 1;
+      grid-row: 3;
+      align-self: start;
+      width: 100%;
+      margin: clamp(1rem, 3vh, 1.75rem) 0 0;
+    }
+
+    .chat-hero__privacy {
+      justify-content: flex-start;
+    }
+
+    .chat-hero__side {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      align-self: center;
+      margin-top: 0;
     }
   }
 }

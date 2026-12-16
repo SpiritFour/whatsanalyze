@@ -107,7 +107,7 @@ export default {
     navLabel: "WhatsApp 채팅을 PDF로",
     heroTitle: "WhatsApp 채팅을 PDF로 내보내기",
     heroSubtitle:
-      "휴대폰에서 보이는 그대로의 채팅을 인쇄, 보관, 전송할 수 있는 PDF로 만들어 드려요. iPhone 또는 Android 스타일, 밝은 또는 어두운 테마, 잉크를 아끼는 스타일 중에서 고르세요. 브라우저에서 만들어지며 아무것도 업로드되지 않아요.",
+      "휴대폰에서 보이는 그대로의 채팅을 인쇄하거나 보관할 수 있는 PDF로.",
     heroCta: "내 PDF 만들기",
     heroNote: "무료 미리보기 · 전체 PDF {price}, 한 번만 · 계정 필요 없음",
     exampleAlt: "예시 WhatsApp 채팅으로 만든 PDF 페이지들",
@@ -446,7 +446,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">내 채팅.</span><span class="landing-hero__title-line">흑백으로.</span>',
     heroSubtitle:
-      "WhatsApp 내보내기 파일을 깔끔한 시간순 PDF로 바꿔 보세요. 모든 메시지, 모든 발신자, 모든 시간 기록이 담겨요. 전부 내 기기에서 만들어져요.",
+      "모든 메시지, 보낸 사람, 타임스탬프를 시간순으로 깔끔한 PDF 하나에.",
     heroCta: "PDF 만들기",
     heroNote: "무료 미리보기 · 계정 필요 없음 · 서버 업로드 없음",
     exampleBadge: "예시 문서 · Alex와 Sam은 가상의 인물이에요",
@@ -550,8 +550,7 @@ export default {
       "What Brandon Thinks는 안전한가요? 비용은 얼마이고, 무료 버전이나 프로모션 코드가 있나요? 공식 페이지의 답을 WhatsAnalyze의 무료 AI 채팅 분석과 나란히 보여 드려요.",
     heroTitle:
       "Brandon은 채팅을 그의 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽어요.",
-    heroSubtitle:
-      "WhatsApp 채팅을 AI로 읽어 보세요. 분위기, 각 사람의 역할, 누가 노력하는지, 반복되는 주제를 알려 드려요. 리포트마다 돈을 내지 않아도 되고, 채팅을 누군가의 서버에 올릴 필요도 없어요.",
+    heroSubtitle: "분위기, 각자의 역할, 누가 더 노력하는지를 AI가 읽어 드려요.",
     heroCta: "무료 AI 분석 해 보기",
     heroNote: "무료 기기 내 AI · 계정 필요 없음 · 채팅은 기기를 떠나지 않아요",
     compareEyebrow: "한눈에 비교",
@@ -730,8 +729,7 @@ export default {
     heroEyebrow: "관계 증거",
     heroTitle:
       '<span class="landing-hero__title-line">수년간의 “좋은 아침 😘”.</span><span class="landing-hero__title-line">하나의 문서.</span>',
-    heroSubtitle:
-      "비자 신청과 이민 면접을 위해, 채팅 기록을 진짜이고 지속되고 있는 관계의 명확한 증거로 바꿔 드려요.",
+    heroSubtitle: "채팅 기록을 비자 신청이나 이민 인터뷰를 위한 명확한 증거로.",
     heroCta: "PDF 만들기",
     heroNote: "무료 미리보기 · 계정 필요 없음 · 서버 업로드 없음",
     uploadTitle: "내보낸 파일을 놓고 증거를 받으세요.",
