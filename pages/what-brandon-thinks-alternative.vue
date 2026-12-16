@@ -16,7 +16,11 @@
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="ai" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="ai"
+          title="uploadFlow.titles.brandon"
+          @analyzed="onAnalyzed"
+        />
       </div>
       <template #after-upload>
         <div v-if="chatReady" class="upload__next">

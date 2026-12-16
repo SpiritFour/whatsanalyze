@@ -107,7 +107,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsAppのチャットをPDFに",
     heroTitle: "WhatsAppのチャットをPDFに書き出す",
-    heroSubtitle: "スマホで見たままのチャットを、印刷・保存できるPDFに。",
+    heroSubtitle: "スマホで見たままのチャットを、そのままPDFに。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · フルPDFは{price}（1回払い） · アカウント不要",
     exampleAlt: "サンプルのWhatsAppチャットから作成したPDFのページ",
@@ -556,12 +556,10 @@ export default {
     seoDescription:
       "What Brandon Thinksは安全ですか？ 料金は？ 無料版やプロモーションコードはありますか？ 同社のページからの回答と、WhatsAnalyzeの無料のAIチャット分析をご紹介します。",
     heroTitle:
-      "Brandonはチャットをサーバーで読みます。私たちは、あなたのスマホで、無料で読みます。",
-    heroSubtitle:
-      "雰囲気、一人ひとりの役割、どちらが努力しているかをAIが読み取ります。",
+      "What Brandon Thinksはチャットを自社サーバーで読みます。私たちはあなたのスマホで、無料で読めます。",
+    heroSubtitle: "会話を続けているのは誰かが分かります。",
     heroCta: "無料のAI分析を試す",
-    heroNote:
-      "端末内の無料AI · アカウント不要 · チャットが端末の外に出ることはありません",
+    heroNote: "無料 · クラウドAIに届くのは匿名化された抜粋だけ",
     compareEyebrow: "比較",
     compareTitle: "WhatsAnalyze と What Brandon Thinks の比較",
     compareText:
@@ -1500,21 +1498,25 @@ export default {
   },
   uploadFlow: {
     skip: "アップロードへ進む",
-    reportTitle: "{messenger}の分析レポートを見る",
+    reportTitle: "{messenger}トークの統計を見る",
     direct: "クリックして直接アップロード",
     showSample: "先にサンプルを見る",
-    privateLine: "100%プライベート – データはあなたの端末に",
+    privateLine: "チャットはあなたの端末から出ません",
+    aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
     titles: {
       ai: "{messenger}チャットのAIレポートを見る",
-      pdf: "{messenger}のチャットをPDFに",
+      pdf: "印刷・保存する{messenger}のトークを選ぶ",
       court: "{messenger}のチャットを証拠用PDFに",
-      words: "{messenger}の単語レポートを見る",
+      words: "{messenger}のトークの単語を数える",
       messages: "{messenger}チャットのメッセージを数える",
-      heatmap: "{messenger}のアクティビティヒートマップを見る",
+      heatmap: "{messenger}で盛り上がる時間帯を見る",
       inactivity: "{messenger}の無言期間レポートを見る",
       textingFirst: "{messenger}のトークで先に送るのは誰か見る",
-      losingInterest: "{messenger}のトークの返信時間を確かめる",
+      losingInterest: "{messenger}の返信時間を比べる",
+      whatToReply: "{messenger}のメッセージへの返信を考える",
+      sameFight: "{messenger}でのケンカのパターンを見つける",
+      brandon: "{messenger}での書き方を比べる",
       wrapped: "あなたの{messenger} Wrappedを見る",
     },
     ctas: {
@@ -1741,10 +1743,8 @@ export default {
       "AIにWhatsAppチャットを読ませて、誰がどんな人か、どうやり取りしているか、何について話しているかを教えてもらいましょう。デバイス上で、またはクラウドで、プライベートに。",
     heroEyebrow: "AIによるチャット分析",
     heroTitle: "AI WhatsAppチャット分析ツール",
-    heroSubtitle:
-      "エクスポートしたチャットをアップロードして、AIに会話を説明させましょう：雰囲気、それぞれの人の役割と話し方、やり取りの仕方、繰り返し出てくる話題、印象的な瞬間。",
-    heroNote:
-      "AIが見る前にデバイス上で匿名化 · 無料プレビュー、アカウント不要 · すべてデバイス上に残すこともできます",
+    heroSubtitle: "それぞれの書き方を知り、トークの名場面を振り返れます。",
+    heroNote: "無料 · クラウドAIに届くのは匿名化された抜粋だけ",
     chooseEyebrow: "あなたのAIレポート",
     askedLabel: "あなたの質問",
     askChange: "質問を変える・背景を加える",
@@ -2009,8 +2009,7 @@ export default {
     heroTitle: "最後にメッセージを送ったのは誰？無反応・空白期間トラッカー",
     heroSubtitle:
       "最後のメッセージの送信者を見つけ、途切れている期間を計算し、返信までの時間を測定して、過去の会話の空白期間を特定します。",
-    heroNote:
-      "100% クライアント側 · サーバーへのアップロードなし · 無料・オープンソース",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "チャットのライブ分析",
     reportTitle: "会話の無反応レポート",
     reportText:
@@ -2117,8 +2116,7 @@ export default {
     heroTitle: "なぜ同じケンカを繰り返すのでしょう？",
     heroSubtitle:
       "WhatsApp のトークを入れると、AI は一つの問いに答えます。「どうすれば、もっと上手に話し合えるか」。自分たちのメッセージの場面を指し示し、二人で試せることを提案します。どちらが正しいかは判断しません。",
-    heroNote:
-      "端末上で無料 · アカウント不要 · クラウド AI が見るのは匿名化された抜粋だけ",
+    heroNote: "無料 · クラウドAIに届くのは匿名化された抜粋だけ",
     continueButton: "このトークで続ける",
     exportGuide: "WhatsApp のトークはどうやってエクスポートしますか？",
     showEyebrow: "トークで分かること",
@@ -2235,10 +2233,8 @@ export default {
       "素早く、100% 非公開で WhatsApp のメッセージと行数を数えます。誰がよく送っているか、そして過去最も盛り上がったチャット日が分かります。",
     heroEyebrow: "無料の WhatsApp ツール",
     heroTitle: "WhatsApp のメッセージ・行数カウンター",
-    heroSubtitle:
-      "メッセージの総量、行数、文字の分布を確認し、会話の中で誰が一番よく送っているかが分かります。",
-    heroNote:
-      "100% クライアント側 · サーバーへのアップロードなし · 無料・オープンソース",
+    heroSubtitle: "誰が一番多く、いつ送っているかが分かります。",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "チャットのライブ指標",
     reportTitle: "メッセージ量と行の分布",
     reportText:
@@ -2304,9 +2300,8 @@ export default {
       "いつも自分から送っていませんか？WhatsApp の会話を先に始めているのは誰か、そして二人それぞれの返信の速さを並べて確認できます。無料で、端末上で集計されます。",
     heroEyebrow: "会話を始めているのは誰か",
     heroTitle: "いつも自分から送っている？",
-    heroSubtitle:
-      "どの会話も自分から始まっているように感じるとき、トークを見れば実際の流れが分かります。誰が始めているか、そして二人それぞれの返信がどれくらい速いかを、並べて表示します。端末上で集計されます。",
-    heroNote: "無料 · アカウント不要 · 数字はあなたの端末から出ません",
+    heroSubtitle: "お互いの返信の速さを比べられます。",
+    heroNote: "無料 · アカウント不要",
     offerLabel: "{name} さんとのトークで、どちらがより努力しているかを尋ねる",
     resultsEyebrow: "トークを数字で見る",
     resultsTitle: "誰が会話を始めていて、二人それぞれの返信はどれくらい速いか",
@@ -2426,10 +2421,8 @@ export default {
       "WhatsAppのチャットの単語数、ユニークな語彙、最も頻繁に使われる単語を、データをアップロードせずに分析します。",
     heroEyebrow: "無料のWhatsAppツール",
     heroTitle: "WhatsAppの単語数・語彙カウンター",
-    heroSubtitle:
-      "総単語数、ユニークな語彙の豊かさ、最も長いメッセージ、そして会話を特徴づける決まった言葉を分析します。",
-    heroNote:
-      "100%ブラウザ内処理 · サーバーへのアップロードなし · 無料・オープンソース",
+    heroSubtitle: "使っている単語の種類と、よく出てくる言葉が分かります。",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "語彙の指標",
     reportTitle: "チャットの語彙と単語の分析",
     reportText:
@@ -2497,7 +2490,7 @@ export default {
     heroTitle: "興味を失っている？",
     heroSubtitle:
       "返信が遅い、メッセージが少ない、沈黙が長い。最悪を想像しやすいものです。チャットに残るタイムスタンプが、何がいつ変わったのかを示します。結論を出す前に、落ち着いて確認できます。",
-    heroNote: "無料 · アカウント不要 · 数値は端末上で計算されます",
+    heroNote: "無料 · アカウント不要",
     offerLabel: "{name}とのチャットについてAIに尋ねる",
     resultEyebrow: "あなたのチャット",
     resultTitle: "チャットが示していること",
@@ -2623,9 +2616,8 @@ export default {
     heroEyebrow: "無料のWhatsAppツール",
     heroTitle: "WhatsAppのピーク時間帯と24時間ヒートマップ",
     heroSubtitle:
-      "一日24時間のうち、会話がいつ活気づくかを確認します。昼と夜のメッセージのパターンを比較できます。",
-    heroNote:
-      "100%ブラウザ内処理 · サーバーへのアップロードなし · 無料・オープンソース",
+      "一番活発な時間帯と、夜にどれだけやり取りしているかが分かります。",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "活動の指標",
     reportTitle: "24時間の活動とヒートマップのレポート",
     reportText:
@@ -2698,7 +2690,7 @@ export default {
     heroTitle: "何と返信すればいい？",
     heroSubtitle:
       "メッセージが開いたままで、どう答えればいいか分からない。チャットをドロップすると、それを読んだAIが言葉探しを手伝います。伝えたいことを書くと、あなたの言葉で、理由の説明つきの、より落ち着いて分かりやすい形を得られます。",
-    heroNote: "端末上では無料 · クラウドでの返信は1日数回無料 · Proならさらに",
+    heroNote: "クラウドでの返信は数回無料 · Proならさらに",
     continueButton: "このチャットで返信の手助けを受ける",
     offerChat: "{name}への返信の手助けを受ける",
     offerGroup: "{name}での返信の手助けを受ける",

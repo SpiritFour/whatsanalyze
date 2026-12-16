@@ -44,8 +44,8 @@ const props = defineProps({
   subtitle: { type: String, default: "" },
   // Under the box: price or account terms ("Free preview · No account").
   note: { type: String, default: "" },
-  // "ai" on pages that offer the cloud reading, where "data on your device"
-  // would be untrue.
+  // "ai" on pages that offer the cloud reading next to the on-device one,
+  // where "stays on your device" would be untrue.
   privacy: { type: String, default: "local" },
 });
 
@@ -53,9 +53,11 @@ const props = defineProps({
 provide("chatHero", true);
 
 const privacyLine = computed(() =>
-  props.privacy === "ai"
-    ? `${t("toolDropzone.aiCloud")} – ${t("toolDropzone.aiTraining")}`
-    : t("uploadFlow.privateLine"),
+  t(
+    props.privacy === "ai"
+      ? "uploadFlow.aiPrivateLine"
+      : "uploadFlow.privateLine",
+  ),
 );
 </script>
 
@@ -193,8 +195,8 @@ const privacyLine = computed(() =>
     white-space: nowrap;
   }
 
-  // Twice as long as the local line: it would run off a 360px screen, so
-  // the text wraps, with the lock in front of its first word.
+  // Longer than the local line in some languages: rather than run off a
+  // 360px screen, the text wraps, with the lock in front of its first word.
   .chat-hero__privacy--ai {
     display: block;
     white-space: normal;

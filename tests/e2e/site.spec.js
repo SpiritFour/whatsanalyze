@@ -319,7 +319,7 @@ test.describe("the analyzer", () => {
         color,
       );
       await expect(page.locator("#dropzone-slot")).toContainText(
-        `Get your ${app} analytics report`,
+        `See your ${app} chat stats`,
       );
       await expect(page.locator("#export-guide")).toContainText(instructions);
       await expect(
@@ -409,7 +409,7 @@ test.describe("the analyzer", () => {
     await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
     await expect(input).toHaveAttribute("data-same-input", "");
     await expect(page.locator("#dropzone-slot")).toContainText(
-      "Get your Telegram analytics report",
+      "See your Telegram chat stats",
     );
 
     await page.reload();
@@ -459,7 +459,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.locator("#results").getByText("Your Analysis", { exact: true }),
     ).toBeVisible();
-    await expect(card).toContainText("Get your WhatsApp analytics report");
+    await expect(card).toContainText("See your WhatsApp chat stats");
     await expect(selectFile).toBeVisible();
 
     const [chooser] = await Promise.all([
@@ -1295,8 +1295,8 @@ test("every upload box names what the page gives, without file types", async ({
   page,
 }) => {
   for (const [path, title] of [
-    ["/", "Get your WhatsApp analytics report"],
-    ["/tools/whatsapp-to-pdf/", "Turn your WhatsApp chat into a PDF"],
+    ["/", "See your WhatsApp chat stats"],
+    ["/tools/whatsapp-to-pdf/", "Choose a WhatsApp chat to print or save"],
     ["/wrapped/?messenger=signal", "Get your Signal Wrapped"],
   ]) {
     await page.goto(path);

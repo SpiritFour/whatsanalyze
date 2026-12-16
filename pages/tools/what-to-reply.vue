@@ -17,7 +17,11 @@
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="ai" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="ai"
+          title="uploadFlow.titles.whatToReply"
+          @analyzed="onAnalyzed"
+        />
       </div>
       <div v-if="chatReady" class="hero-next">
         <LandingButton :to="coachPath" @click="trackContinue">
