@@ -91,6 +91,8 @@ export default defineNuxtConfig({
     emitRouteChunkError: "manual",
     // That hourly look for a new build only fed the reload above.
     checkOutdatedBuildInterval: false,
+    // Safari before 16.4 has no import maps, so chunks importing a bare "#entry" fail there.
+    entryImportMap: false,
   },
 
   nitro: {
