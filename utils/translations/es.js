@@ -2690,18 +2690,27 @@ export default {
       "WhatsAnalyze es un proyecto de código abierto independiente y no está afiliado, respaldado ni patrocinado por WhatsApp o Meta.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "El mensaje que recibiste",
+    pasteMessagePlaceholder: "Pega aquí el mensaje",
+    pasteDraftLabel: "Tu borrador (opcional)",
+    pasteDraftPlaceholder: "Lo que quieres decir, más o menos",
+    pasteButton: "Sugerir respuesta",
+    pasteThinking: "Escribiendo una respuesta…",
+    pasteNote:
+      "Los números de teléfono, correos y enlaces se quitan antes de que la IA lo lea. Algunas respuestas gratis al día.",
+    pasteUpgrade: "Una respuesta que conoce todo tu chat",
     navLabel: "¿Qué le respondo?",
     seoTitle:
-      "¿Qué le respondo? Ayuda con tu respuesta de WhatsApp – WhatsAnalyze",
+      "¿Qué le respondo? Pega el mensaje y recibe una respuesta – WhatsAnalyze",
     seoDescription:
-      "¿No sabes qué responder a ese mensaje? Una IA que ha leído tu chat de WhatsApp convierte tu borrador en una respuesta más tranquila y clara, con tu propia voz. Gratis en dispositivos compatibles.",
+      "Pega el mensaje que te enviaron y recibe al instante una sugerencia de respuesta, sin exportar el chat. Añade tu borrador y la IA lo hace más tranquilo y claro. Para una respuesta que conoce todo tu chat de WhatsApp, sube el chat.",
     ogTitle: "¿Qué le respondo? Ayuda con tu respuesta de WhatsApp",
     ogDescription:
       "Sube tu chat de WhatsApp y recibe ayuda con la respuesta: una versión más tranquila y clara de lo que quieres decir, de una IA que ha leído tu chat.",
     heroEyebrow: "Ayuda para responder",
     heroTitle: "¿Qué le respondo?",
     heroSubtitle:
-      "Tienes el mensaje delante y no sabes cómo contestar. Sube tu chat y una IA que lo ha leído te ayuda a encontrar las palabras: escribe lo que quieres decir y recibe una versión más tranquila y clara, con tu voz y una nota sobre el porqué.",
+      "Tienes el mensaje abierto y no sabes qué contestar. Pégalo abajo y recibe una respuesta sugerida al momento, sin exportar nada. O añade tu borrador y recíbelo más tranquilo y claro, con una nota de por qué.",
     heroNote:
       "Gratis en tu dispositivo, si tu navegador puede ejecutarlo · Algunas respuestas gratis en la nube al día · Más con Pro",
     continueButton: "Pedir ayuda para responder con este chat",

@@ -2671,17 +2671,27 @@ export default {
       "WhatsAnalyze is an independent open-source project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "The message you got",
+    pasteMessagePlaceholder: "Paste the message here",
+    pasteDraftLabel: "Your draft (optional)",
+    pasteDraftPlaceholder: "What you'd like to say, roughly",
+    pasteButton: "Suggest a reply",
+    pasteThinking: "Writing a reply…",
+    pasteNote:
+      "Phone numbers, emails and links are removed before the AI reads it. A few free replies a day.",
+    pasteUpgrade: "Get a reply that knows your whole chat",
     navLabel: "What should I reply?",
-    seoTitle: "What Should I Reply? AI Reply Help for WhatsApp – WhatsAnalyze",
+    seoTitle:
+      "What Should I Reply? Paste the Message, Get a Reply – WhatsAnalyze",
     seoDescription:
-      "Not sure how to respond to this text, or what to text back? An AI that has read your WhatsApp chat turns your rough draft into a calmer, clearer reply in your own voice. Free on supported devices.",
+      "Paste the message you got and get a suggested reply right away, no chat export needed. Add your draft and the AI makes it calmer and clearer. For a reply that knows your whole WhatsApp chat, drop the chat.",
     ogTitle: "What should I reply? Help with your WhatsApp reply",
     ogDescription:
       "Drop your WhatsApp chat and get help with the reply: a calmer, clearer version of what you want to say, from an AI that has read your chat.",
     heroEyebrow: "Help with a reply",
     heroTitle: "What should I reply?",
     heroSubtitle:
-      "The message is open and you don't know how to answer. Drop your chat, and an AI that has read it helps you find the words: write what you want to say and get a calmer, clearer version in your voice, with a note on why.",
+      "The message is open and you don't know how to answer. Paste it below for a suggested reply right away, no export needed. Or add your draft and get it back calmer and clearer, with a note on why.",
     heroNote:
       "Free on your device · A few free cloud replies a day · More with Pro",
     continueButton: "Get help replying with this chat",

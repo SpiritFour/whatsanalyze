@@ -7,7 +7,10 @@ const {
   analyzeChat,
   expect,
   expectAsked,
+  gaEvents,
   otherChatFile,
+  stubCallable,
+  stubCallableFailure,
   test,
 } = require("./fixtures");
 
@@ -22,7 +25,7 @@ test.describe("what to reply", () => {
     // Whole, brand included: a "|" in a message is vue-i18n's plural
     // separator, and it cut the brand off the title silently.
     await expect(page).toHaveTitle(
-      "What Should I Reply? AI Reply Help for WhatsApp – WhatsAnalyze",
+      "What Should I Reply? Paste the Message, Get a Reply – WhatsAnalyze",
     );
     // Nothing wider than the phone: no sideways scrolling.
     expect(
@@ -34,7 +37,7 @@ test.describe("what to reply", () => {
     await page.goto(`/de${PAGE}`);
     await expect(page.locator("h1")).toHaveText("Was soll ich antworten?");
     await expect(page).toHaveTitle(
-      "Was soll ich antworten? KI-Hilfe für deine WhatsApp-Antwort – WhatsAnalyze",
+      "Was soll ich antworten? Nachricht einfügen, Antwort bekommen – WhatsAnalyze",
     );
     // The coach's own support resources, as it shows them.
     await expect(page.getByText("Telefonseelsorge")).toBeVisible();
@@ -90,5 +93,91 @@ test.describe("what to reply", () => {
     await expect(
       later.getByText(/messages • no new upload needed/),
     ).toBeVisible();
+  });
+
+  test("replies to a pasted message without an export, in Spanish", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "coachChatAi", {
+      reply: "¡Claro! ¿Quedamos a las 8?\nPor qué: más claro.",
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await page.goto(`/es${PAGE}`);
+    await expect(page).toHaveTitle(/Pega el mensaje/);
+    await page
+      .getByLabel("El mensaje que recibiste")
+      .fill("¿Sigue en pie lo del sábado? Llámame al +34 612 345 678");
+    await page.getByLabel("Tu borrador (opcional)").fill("vale, a las 8");
+    await page.getByRole("button", { name: "Sugerir respuesta" }).click();
+    await expect(page.locator(".paste-reply__answer")).toContainText(
+      "¿Quedamos a las 8?",
+    );
+
+    // The coach's reply turn, anonymized like a chat, in the page's language.
+    const sent = JSON.parse(calls[0].postData()).data;
+    expect(sent).toMatchObject({ kind: "reply", language: "es" });
+    expect(sent.digest.transcript).toContain("Person A:");
+    expect(sent.digest.transcript).toContain("[phone]");
+    expect(JSON.stringify(sent)).not.toContain("612 345");
+    expect(sent.history).toEqual([{ role: "user", content: "vale, a las 8" }]);
+
+    // The way on to a reply that knows the whole chat.
+    await page
+      .getByRole("link", { name: /Una respuesta que conoce todo tu chat/ })
+      .click();
+    await expect(page.locator("#dropzone-slot")).toBeInViewport();
+
+    const events = await gaEvents(page);
+    expect(events.filter((e) => e.name === "reply_paste_start")).toHaveLength(
+      1,
+    );
+    const [shown] = events.filter((e) => e.name === "reply_paste_shown");
+    expect(shown.params).toMatchObject({ outcome: "answer", has_draft: true });
+    expect(JSON.stringify(events)).not.toContain("sábado");
+  });
+
+  test("replies without a draft, in Italian", async ({ page }) => {
+    const calls = await stubCallable(page, "coachChatAi", {
+      reply: "Certo, ci vediamo sabato!",
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await page.goto(`/it${PAGE}`);
+    await page
+      .getByLabel("Il messaggio che hai ricevuto")
+      .fill("Ci vediamo sabato?");
+    await page.getByRole("button", { name: "Suggerisci una risposta" }).click();
+    await expect(page.locator(".paste-reply__answer")).toContainText(
+      "ci vediamo sabato",
+    );
+    const sent = JSON.parse(calls[0].postData()).data;
+    expect(sent.language).toBe("it");
+    expect(sent.history[0].content).toMatch(/No draft yet/);
+  });
+
+  test("hands over to support, and says when the free replies are used", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "coachChatAi", {});
+    await page.goto(PAGE);
+    const message = page.getByLabel("The message you got");
+    await message.fill("I want to die");
+    await page.getByRole("button", { name: "Suggest a reply" }).click();
+    await expect(page.locator(".paste-reply__answer--support")).toBeVisible();
+    expect(calls).toHaveLength(0);
+
+    await page.unroute("**/coachChatAi");
+    await stubCallableFailure(page, "coachChatAi", "coach_free_used", {
+      status: 429,
+      code: "RESOURCE_EXHAUSTED",
+    });
+    await message.fill("Still on for Saturday?");
+    await page.getByRole("button", { name: "Suggest a reply" }).click();
+    await expect(page.locator(".paste-reply__error")).toContainText(
+      "used today's free replies",
+    );
   });
 });

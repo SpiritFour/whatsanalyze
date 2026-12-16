@@ -2645,18 +2645,27 @@ export default {
       "O WhatsAnalyze é um projeto de código aberto independente e não tem vínculo com o WhatsApp ou a Meta.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "A mensagem que recebeu",
+    pasteMessagePlaceholder: "Cole aqui a mensagem",
+    pasteDraftLabel: "O seu rascunho (opcional)",
+    pasteDraftPlaceholder: "O que gostaria de dizer, mais ou menos",
+    pasteButton: "Sugerir resposta",
+    pasteThinking: "A escrever uma resposta…",
+    pasteNote:
+      "Números de telefone, emails e links são removidos antes de a IA ler. Algumas respostas grátis por dia.",
+    pasteUpgrade: "Uma resposta que conhece toda a sua conversa",
     navLabel: "O que responder?",
     seoTitle:
-      "O que responder? Ajuda com a sua resposta no WhatsApp – WhatsAnalyze",
+      "O que responder? Cole a mensagem e receba uma resposta – WhatsAnalyze",
     seoDescription:
-      "Não sabe o que responder a esta mensagem? Uma IA que leu a sua conversa do WhatsApp transforma o seu rascunho numa resposta mais calma e clara, com a sua voz. Grátis em dispositivos compatíveis.",
+      "Cole a mensagem que recebeu e receba logo uma sugestão de resposta, sem exportar a conversa. Junte o seu rascunho e a IA torna-o mais calmo e claro. Para uma resposta que conhece toda a sua conversa do WhatsApp, carregue a conversa.",
     ogTitle: "O que responder? Ajuda com a sua resposta no WhatsApp",
     ogDescription:
       "Envie sua conversa do WhatsApp e receba ajuda com a resposta: uma versão mais calma e clara do que você quer dizer, de uma IA que leu a conversa.",
     heroEyebrow: "Ajuda para responder",
     heroTitle: "O que responder?",
     heroSubtitle:
-      "A mensagem está aberta e você não sabe como responder. Envie a conversa e uma IA que a leu ajuda você a encontrar as palavras: escreva o que quer dizer e receba uma versão mais calma e clara, com a sua voz e uma nota sobre o porquê.",
+      "A mensagem está aberta e não sabe o que responder. Cole-a abaixo e receba logo uma resposta sugerida, sem exportar nada. Ou junte o seu rascunho e receba-o mais calmo e claro, com uma nota sobre o porquê.",
     heroNote:
       "Grátis no seu dispositivo, se o navegador conseguir executar · Algumas respostas grátis na nuvem por dia · Mais com o Pro",
     continueButton: "Pedir ajuda para responder com esta conversa",

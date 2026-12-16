@@ -2644,18 +2644,27 @@ export default {
       "WhatsAnalyze è un progetto open source indipendente e non è affiliato, approvato o sponsorizzato da WhatsApp o Meta.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "Il messaggio che hai ricevuto",
+    pasteMessagePlaceholder: "Incolla qui il messaggio",
+    pasteDraftLabel: "La tua bozza (facoltativa)",
+    pasteDraftPlaceholder: "Cosa vorresti dire, più o meno",
+    pasteButton: "Suggerisci una risposta",
+    pasteThinking: "Sto scrivendo una risposta…",
+    pasteNote:
+      "Numeri di telefono, email e link vengono rimossi prima che l'IA lo legga. Qualche risposta gratis al giorno.",
+    pasteUpgrade: "Una risposta che conosce tutta la tua chat",
     navLabel: "Cosa rispondere?",
     seoTitle:
-      "Cosa rispondere? Aiuto per la tua risposta su WhatsApp – WhatsAnalyze",
+      "Cosa rispondere? Incolla il messaggio e ricevi una risposta – WhatsAnalyze",
     seoDescription:
-      "Non sai cosa rispondere a questo messaggio? Un'IA che ha letto la tua chat WhatsApp trasforma la tua bozza in una risposta più calma e chiara, con il tuo stile. Gratis sui dispositivi compatibili.",
+      "Incolla il messaggio che hai ricevuto e ottieni subito una risposta suggerita, senza esportare la chat. Aggiungi la tua bozza e l'IA la rende più calma e chiara. Per una risposta che conosce tutta la tua chat WhatsApp, carica la chat.",
     ogTitle: "Cosa rispondere? Aiuto per la tua risposta su WhatsApp",
     ogDescription:
       "Carica la tua chat WhatsApp e fatti aiutare con la risposta: una versione più calma e chiara di quello che vuoi dire, da un'IA che ha letto la chat.",
     heroEyebrow: "Aiuto per rispondere",
     heroTitle: "Cosa rispondere?",
     heroSubtitle:
-      "Il messaggio è lì e non sai come rispondere. Carica la chat: un'IA che l'ha letta ti aiuta a trovare le parole. Scrivi quello che vuoi dire e ricevi una versione più calma e chiara, con il tuo stile e una nota sul perché.",
+      "Hai il messaggio aperto e non sai cosa rispondere. Incollalo qui sotto e ricevi subito una risposta suggerita, senza esportare nulla. Oppure aggiungi la tua bozza e la ricevi più calma e chiara, con una nota sul perché.",
     heroNote:
       "Gratis sul tuo dispositivo, se il browser lo supporta · Qualche risposta gratuita nel cloud al giorno · Di più con Pro",
     continueButton: "Fatti aiutare a rispondere con questa chat",

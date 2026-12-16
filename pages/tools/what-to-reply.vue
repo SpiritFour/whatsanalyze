@@ -8,6 +8,12 @@
       :subtitle="t('situationWhatToReply.heroSubtitle')"
       :note="t('situationWhatToReply.heroNote')"
     >
+      <!-- No export needed for one message; the upload below is the reply
+           that knows the whole chat. -->
+      <PasteReply />
+      <h2 class="hero-upload">
+        {{ t("situationWhatToReply.pasteUpgrade") }}
+      </h2>
       <!-- The coach lives under an AI reading on the AI page, so the upload is
            here and the visitor goes on as soon as the chat is read. A chat
            restored from earlier in this visit only offers the button, so
@@ -145,6 +151,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
+import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
 import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
@@ -265,6 +272,13 @@ useToolSchema({ faqItems: faq });
 </script>
 
 <style lang="scss" scoped>
+.hero-upload {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  text-align: center;
+}
+
 .hero-next {
   margin-top: 1.5rem;
   text-align: center;

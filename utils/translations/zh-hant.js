@@ -2516,17 +2516,26 @@ export default {
       "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關，也未獲其認可或贊助。",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "你收到的訊息",
+    pasteMessagePlaceholder: "在這裡貼上訊息",
+    pasteDraftLabel: "你的草稿（選填）",
+    pasteDraftPlaceholder: "你大概想說的話",
+    pasteButton: "建議回覆",
+    pasteThinking: "正在撰寫回覆…",
+    pasteNote:
+      "AI 讀取前，電話號碼、電子郵件和連結都會被移除。每天有幾次免費回覆。",
+    pasteUpgrade: "取得了解整段聊天的回覆",
     navLabel: "我該怎麼回覆？",
-    seoTitle: "我該怎麼回覆？WhatsApp 的 AI 回覆協助 – WhatsAnalyze",
+    seoTitle: "我該怎麼回覆？貼上訊息，立即取得回覆 – WhatsAnalyze",
     seoDescription:
-      "不知道該怎麼回應這則訊息，或不知道該回什麼？讀過你 WhatsApp 聊天的 AI，會把你的草稿變成更冷靜、更清楚、又像你本人口吻的回覆。支援的裝置可免費使用。",
+      "貼上你收到的訊息，不必匯出聊天就能立刻取得回覆建議。附上你的草稿，AI 會讓它更冷靜、更清楚。想要了解整段 WhatsApp 聊天的回覆，就上傳聊天。",
     ogTitle: "我該怎麼回覆？你的 WhatsApp 回覆協助",
     ogDescription:
       "上傳你的 WhatsApp 聊天，取得回覆的協助：由讀過你聊天的 AI 提供，把你想說的話改寫得更冷靜、更清楚。",
     heroEyebrow: "回覆協助",
     heroTitle: "我該怎麼回覆？",
     heroSubtitle:
-      "訊息已經打開，你不知道該怎麼回。上傳你的聊天，讀過內容的 AI 會幫你找到合適的措辭：寫下你想說的話，就能得到一個更冷靜、更清楚、又像你口吻的版本，並附上原因說明。",
+      "訊息已經打開，你不知道該怎麼回。把它貼在下面，不必匯出就能立刻取得回覆建議。或附上你的草稿，取回更冷靜、更清楚的版本，並附上原因說明。",
     heroNote: "在你的裝置上免費 · 每天有幾次免費雲端回覆 · 使用 Pro 可獲得更多",
     continueButton: "使用這個聊天取得回覆協助",
     offerChat: "取得回覆 {name} 的協助",

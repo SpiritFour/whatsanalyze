@@ -2645,17 +2645,26 @@ export default {
       "WhatsAnalyze는 독립된 오픈소스 프로젝트이며, WhatsApp 또는 Meta와 제휴하거나 승인, 후원을 받지 않았어요.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "받은 메시지",
+    pasteMessagePlaceholder: "여기에 메시지를 붙여넣으세요",
+    pasteDraftLabel: "내 초안 (선택)",
+    pasteDraftPlaceholder: "하고 싶은 말을 대략",
+    pasteButton: "답장 제안 받기",
+    pasteThinking: "답장을 쓰는 중…",
+    pasteNote:
+      "AI가 읽기 전에 전화번호, 이메일, 링크는 지워져요. 하루 몇 번 무료예요.",
+    pasteUpgrade: "채팅 전체를 아는 답장 받기",
     navLabel: "뭐라고 답장하지?",
-    seoTitle: "뭐라고 답장하지? WhatsApp용 AI 답장 도우미 – WhatsAnalyze",
+    seoTitle: "뭐라고 답장하지? 메시지를 붙여넣고 답장 받기 – WhatsAnalyze",
     seoDescription:
-      "이 메시지에 어떻게 답해야 할지, 무슨 말을 보내야 할지 모르겠나요? WhatsApp 채팅을 읽은 AI가 거친 초안을 여러분의 말투로 더 차분하고 분명한 답장으로 바꿔 드려요. 지원되는 기기에서는 무료예요.",
+      "받은 메시지를 붙여넣으면 채팅을 내보내지 않아도 바로 답장 제안을 받을 수 있어요. 초안을 함께 적으면 AI가 더 차분하고 분명하게 다듬어 드려요. WhatsApp 채팅 전체를 아는 답장을 원하면 채팅을 놓으세요.",
     ogTitle: "뭐라고 답장하지? WhatsApp 답장 도우미",
     ogDescription:
       "WhatsApp 채팅을 놓으면 답장을 도와드려요. 채팅을 읽은 AI가 하고 싶은 말을 더 차분하고 분명하게 다듬어 드려요.",
     heroEyebrow: "답장 도우미",
     heroTitle: "뭐라고 답장하지?",
     heroSubtitle:
-      "메시지가 와 있는데 어떻게 답해야 할지 모르겠나요? 채팅을 놓으면, 채팅을 읽은 AI가 말을 찾도록 도와줘요. 하고 싶은 말을 적으면 여러분의 말투로 더 차분하고 분명한 버전을 이유와 함께 받을 수 있어요.",
+      "메시지가 와 있는데 어떻게 답해야 할지 모르겠나요? 아래에 붙여넣으면 내보내기 없이 바로 답장 제안을 받아요. 초안을 함께 적으면 더 차분하고 분명한 버전을 이유와 함께 돌려드려요.",
     heroNote:
       "기기에서 무료 · 하루 몇 번의 클라우드 답장 무료 · Pro에서 더 많이",
     continueButton: "이 채팅으로 답장 도움받기",

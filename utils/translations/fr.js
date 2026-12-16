@@ -2674,18 +2674,27 @@ export default {
       "WhatsAnalyze est un projet open source indépendant sans affiliation, approbation ou parrainage par WhatsApp ou Meta.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "Le message reçu",
+    pasteMessagePlaceholder: "Collez le message ici",
+    pasteDraftLabel: "Votre brouillon (facultatif)",
+    pasteDraftPlaceholder: "Ce que vous voulez dire, à peu près",
+    pasteButton: "Suggérer une réponse",
+    pasteThinking: "Rédaction de la réponse…",
+    pasteNote:
+      "Les numéros de téléphone, e-mails et liens sont retirés avant que l'IA le lise. Quelques réponses gratuites par jour.",
+    pasteUpgrade: "Une réponse qui connaît toute votre conversation",
     navLabel: "Quoi répondre ?",
     seoTitle:
-      "Quoi répondre ? De l'aide pour votre réponse WhatsApp – WhatsAnalyze",
+      "Quoi répondre ? Collez le message, recevez une réponse – WhatsAnalyze",
     seoDescription:
-      "Vous ne savez pas quoi répondre à ce message ? Une IA qui a lu votre conversation WhatsApp transforme votre brouillon en une réponse plus calme et plus claire, dans votre style. Gratuit sur les appareils compatibles.",
+      "Collez le message reçu et obtenez tout de suite une suggestion de réponse, sans exporter la conversation. Ajoutez votre brouillon et l'IA le rend plus calme et plus clair. Pour une réponse qui connaît toute votre conversation WhatsApp, importez-la.",
     ogTitle: "Quoi répondre ? De l'aide pour votre réponse WhatsApp",
     ogDescription:
       "Importez votre conversation WhatsApp et obtenez de l'aide pour répondre : une version plus calme et plus claire de ce que vous voulez dire, par une IA qui a lu votre conversation.",
     heroEyebrow: "De l'aide pour répondre",
     heroTitle: "Quoi répondre ?",
     heroSubtitle:
-      "Le message est là et vous ne savez pas comment répondre. Importez votre conversation : une IA qui l'a lue vous aide à trouver les mots. Écrivez ce que vous voulez dire et recevez une version plus calme et plus claire, dans votre style, avec une note qui explique pourquoi.",
+      "Le message est ouvert et vous ne savez pas quoi répondre. Collez-le ci-dessous et recevez tout de suite une suggestion de réponse, sans export. Ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une note expliquant pourquoi.",
     heroNote:
       "Gratuit sur votre appareil, si votre navigateur le permet · Quelques réponses cloud gratuites par jour · Plus avec Pro",
     continueButton: "Obtenir de l'aide pour répondre avec cette conversation",

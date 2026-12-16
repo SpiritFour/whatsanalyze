@@ -642,6 +642,22 @@ export const analyticsTools = {
     trackEvent("ai_coach_suggestion_click", { ai_mode: mode, suggestion });
   },
 
+  /**
+   * /tools/what-to-reply without an export: the visitor started typing or
+   * pasting into the paste box, once per page view. Never the text.
+   */
+  replyPasteStart() {
+    trackEvent("reply_paste_start");
+  },
+
+  /**
+   * The paste box showed something: a reply, a decline or support
+   * resources. Whether there was a draft, never the text.
+   */
+  replyPasteShown(outcome: "answer" | "safety" | "decline", draft: boolean) {
+    trackEvent("reply_paste_shown", { outcome, has_draft: draft });
+  },
+
   /** A cited message was opened in the chat view. */
   aiCoachCitationOpen(mode: "local" | "cloud") {
     trackEvent("ai_coach_citation_open", { ai_mode: mode });

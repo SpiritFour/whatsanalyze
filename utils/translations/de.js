@@ -2709,18 +2709,27 @@ export default {
       "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
   },
   situationWhatToReply: {
+    pasteMessageLabel: "Die Nachricht, die du bekommen hast",
+    pasteMessagePlaceholder: "Nachricht hier einfügen",
+    pasteDraftLabel: "Dein Entwurf (optional)",
+    pasteDraftPlaceholder: "Was du ungefähr sagen willst",
+    pasteButton: "Antwort vorschlagen",
+    pasteThinking: "Antwort wird geschrieben…",
+    pasteNote:
+      "Telefonnummern, E-Mails und Links werden entfernt, bevor die KI liest. Ein paar kostenlose Antworten pro Tag.",
+    pasteUpgrade: "Eine Antwort, die euren ganzen Chat kennt",
     navLabel: "Was soll ich antworten?",
     seoTitle:
-      "Was soll ich antworten? KI-Hilfe für deine WhatsApp-Antwort – WhatsAnalyze",
+      "Was soll ich antworten? Nachricht einfügen, Antwort bekommen – WhatsAnalyze",
     seoDescription:
-      "Was antworte ich darauf? Eine KI, die euren WhatsApp-Chat gelesen hat, macht aus deinem Entwurf eine ruhigere, klarere Antwort in deinem Ton. Kostenlos auf unterstützten Geräten.",
+      "Füge die Nachricht ein, die du bekommen hast, und erhalte sofort einen Antwortvorschlag, ganz ohne Chat-Export. Mit deinem Entwurf macht die KI ihn ruhiger und klarer. Für eine Antwort, die euren ganzen WhatsApp-Chat kennt, lade den Chat hoch.",
     ogTitle: "Was soll ich antworten? Hilfe bei deiner WhatsApp-Antwort",
     ogDescription:
       "Lade deinen WhatsApp-Chat und hol dir Hilfe bei der Antwort: eine ruhigere, klarere Fassung von dem, was du sagen willst, von einer KI, die euren Chat gelesen hat.",
     heroEyebrow: "Hilfe beim Antworten",
     heroTitle: "Was soll ich antworten?",
     heroSubtitle:
-      "Die Nachricht ist offen, und dir fehlen die Worte. Lade euren Chat, und eine KI, die ihn gelesen hat, hilft dir weiter: Schreib, was du sagen willst, und bekomm eine ruhigere, klarere Fassung in deinem Ton, mit einer kurzen Erklärung.",
+      "Die Nachricht ist offen und du weißt nicht, was du antworten sollst. Füge sie unten ein und bekomm sofort einen Antwortvorschlag, ohne Export. Oder schreib deinen Entwurf dazu und bekomm ihn ruhiger und klarer zurück, mit einer Notiz, warum.",
     heroNote:
       "Kostenlos auf deinem Gerät, wenn dein Browser es kann · Ein paar kostenlose Cloud-Antworten pro Tag · Mehr mit Pro",
     continueButton: "Mit diesem Chat Hilfe beim Antworten holen",
