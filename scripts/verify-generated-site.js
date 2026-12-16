@@ -98,6 +98,17 @@ function readPage(urlPath) {
   );
 }
 
+for (const path of localizedPaths("/refund")) {
+  const page = readPage(path);
+  assert.match(page, /name="robots" content="noindex,nofollow"/);
+  assert.match(page, /name="referrer" content="no-referrer"/);
+  assert(!sitemapUrlSet.has(new URL(path, siteBaseUrl).href));
+  assert(
+    page.includes("window.__refundLink"),
+    "Remove the fragment before hydration",
+  );
+}
+
 function verifyLocalizedPage(urlPath, alternatePaths) {
   const url = new URL(urlPath, siteBaseUrl).href;
   assert(sitemapUrlSet.has(url), `Missing page in sitemap: ${url}`);

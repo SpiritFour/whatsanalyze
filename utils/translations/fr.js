@@ -366,6 +366,51 @@ export default {
     previewTabsLabel: "Aperçu",
     previewRegion: "Aperçu de la discussion",
   },
+  refund: {
+    title: "Demander un remboursement",
+    intro:
+      "Nous enverrons un code à l’adresse utilisée pour l’achat. Notre équipe examine chaque demande. Le remboursement met fin à l’accès lié à ce paiement.",
+    send: "Recevoir un code par e-mail",
+    sent: "Consultez la boîte mail utilisée pour l’achat. Le code à six chiffres est valable 15 minutes.",
+    code: "Code de vérification",
+    verify: "Vérifier l’achat",
+    resend: "Renvoyer le code",
+    reason: "Pourquoi souhaitez-vous un remboursement ?",
+    select: "Choisir un motif",
+    note: "Brève explication (facultatif)",
+    privacy:
+      "400 caractères maximum. Ne donnez aucun message du chat, nom ou renseignement bancaire.",
+    submit: "Envoyer la demande",
+    received:
+      "Demande reçue. Nous l’examinerons et vous communiquerons notre décision par e-mail.",
+    duplicate:
+      "Nous avons déjà reçu une demande pour ce paiement. Les nouvelles vous parviendront par e-mail.",
+    recovered:
+      "Ce lien a expiré. Nous en avons envoyé un autre à l’adresse utilisée pour l’achat.",
+    invalid: "Vérifiez le code ou demandez-en un autre.",
+    expired: "La vérification a expiré. Demandez un nouveau code.",
+    unavailable:
+      "Pour un achat direct sur le site, ouvrez le lien dans l’e-mail de confirmation. Pour un achat via l’App Store ou PayPal, ou si le lien ne fonctionne pas, contactez l’assistance.",
+    retry:
+      "Impossible de confirmer le résultat. Vérifiez votre connexion et réessayez.",
+    wait: "Veuillez patienter avant de demander un autre code.",
+    support: "Contacter l’assistance",
+    cancel:
+      "Le remboursement ne résilie pas votre abonnement. Pour arrêter le renouvellement, gérez-le séparément.",
+    refunded:
+      "L’accès lié à ce paiement a pris fin après le remboursement. Vous pouvez toujours gérer le renouvellement.",
+    pdf: "PDF intégral du chat",
+    subscription: "Abonnement",
+    renewal: "Renouvellement d’abonnement",
+    reasons: {
+      technical: "Problème technique",
+      dissatisfied: "Achat insatisfaisant",
+      accidental: "Achat par erreur",
+      renewal: "Renouvellement inattendu",
+      unrecognized: "Je ne reconnais pas ce paiement",
+      other: "Autre",
+    },
+  },
   subscribePage: {
     title: "Découvrez tout ce que l'IA a trouvé dans votre conversation",
     subtitle:

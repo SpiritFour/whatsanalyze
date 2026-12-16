@@ -785,6 +785,7 @@
 </template>
 
 <script>
+import { refreshPdfAccess } from "~/composables/useOneTimePurchase";
 // file-saver is CJS: the named import resolves to undefined when Nitro
 // renders this component on the server, which 500s the whole prerender.
 import { messageAttachments } from "~/utils/messageAttachments";
@@ -1625,6 +1626,13 @@ export default {
       };
 
       try {
+        if (
+          !isSample &&
+          !this.isValidSubscription &&
+          this.oneTimePurchase?.checkRefund &&
+          !(await refreshPdfAccess())
+        )
+          return null;
         // toRaw: the exporter walks every message, and reading them through
         // the reactive proxy would make this component depend on all of them.
         const chat = toRaw(this.chat);

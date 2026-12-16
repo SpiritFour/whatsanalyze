@@ -362,6 +362,49 @@ export default {
     previewTabsLabel: "Preview",
     previewRegion: "Chat preview",
   },
+  refund: {
+    title: "Request a refund",
+    intro:
+      "We’ll send a code to the email used at checkout. Our team reviews every request. If approved, access for the refunded payment ends.",
+    send: "Email me a code",
+    sent: "Check your purchase email for a six-digit code. It works for 15 minutes.",
+    code: "Verification code",
+    verify: "Verify purchase",
+    resend: "Send another code",
+    reason: "Why are you requesting a refund?",
+    select: "Choose a reason",
+    note: "Short explanation (optional)",
+    privacy:
+      "Up to 400 characters. Please leave out chat messages, names and payment details.",
+    submit: "Send request",
+    received: "Request received. We’ll review it and email you our decision.",
+    duplicate:
+      "We already have a request for this payment. Check your email for updates.",
+    recovered: "Your link expired. We sent a new link to the purchase email.",
+    invalid: "Check the code or request a new one.",
+    expired: "Verification expired. Request a new code.",
+    unavailable:
+      "Open the link in your purchase email for a direct web payment. For App Store or PayPal purchases, or if the link doesn’t work, contact support.",
+    retry:
+      "We couldn’t confirm the result. Check your connection and try again.",
+    wait: "Please wait before requesting another code.",
+    support: "Contact support",
+    cancel:
+      "A refund does not cancel your subscription. To stop renewal, manage it separately.",
+    refunded:
+      "Access for this payment ended after a refund. You can still manage renewal.",
+    pdf: "Full chat PDF",
+    subscription: "Subscription",
+    renewal: "Subscription renewal",
+    reasons: {
+      technical: "Technical problem",
+      dissatisfied: "Not satisfied",
+      accidental: "Bought by mistake",
+      renewal: "Unexpected renewal",
+      unrecognized: "I don’t recognize this payment",
+      other: "Other",
+    },
+  },
   subscribePage: {
     title: "See everything the AI found in your chat",
     subtitle:

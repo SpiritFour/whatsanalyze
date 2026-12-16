@@ -363,6 +363,51 @@ export default {
     previewTabsLabel: "Vorschau",
     previewRegion: "Chat-Vorschau",
   },
+  refund: {
+    title: "Erstattung anfragen",
+    intro:
+      "Wir senden einen Code an die beim Kauf verwendete E-Mail-Adresse. Unser Team prüft jede Anfrage. Bei einer Erstattung endet der Zugang für diese Zahlung.",
+    send: "Code per E-Mail erhalten",
+    sent: "Den sechsstelligen Code findest du in deinem E-Mail-Postfach. Er gilt 15 Minuten.",
+    code: "Bestätigungscode",
+    verify: "Kauf bestätigen",
+    resend: "Code erneut senden",
+    reason: "Warum möchtest du eine Erstattung?",
+    select: "Grund auswählen",
+    note: "Kurze Erklärung (optional)",
+    privacy:
+      "Bis zu 400 Zeichen. Bitte keine Chatnachrichten, Namen oder Zahlungsdaten angeben.",
+    submit: "Anfrage senden",
+    received:
+      "Deine Anfrage ist eingegangen. Wir prüfen sie und teilen dir unsere Entscheidung per E-Mail mit.",
+    duplicate:
+      "Für diese Zahlung liegt bereits eine Anfrage vor. Neuigkeiten erhältst du per E-Mail.",
+    recovered:
+      "Dein Link ist abgelaufen. Einen neuen haben wir an die beim Kauf verwendete Adresse geschickt.",
+    invalid: "Prüfe den Code oder fordere einen neuen an.",
+    expired: "Die Bestätigung ist abgelaufen. Fordere einen neuen Code an.",
+    unavailable:
+      "Öffne bei einem direkten Webkauf den Link in der Kaufbestätigung. Bei Käufen im App Store oder über PayPal sowie bei Problemen mit dem Link hilft dir der Support.",
+    retry:
+      "Wir konnten das Ergebnis nicht bestätigen. Prüfe deine Verbindung und versuche es erneut.",
+    wait: "Warte bitte, bevor du einen weiteren Code anforderst.",
+    support: "Support kontaktieren",
+    cancel:
+      "Eine Erstattung kündigt dein Abo nicht. Die Verlängerung kannst du separat beenden.",
+    refunded:
+      "Nach der Erstattung ist der Zugang für diese Zahlung beendet. Du kannst dein Abo weiterhin verwalten.",
+    pdf: "Vollständiges Chat-PDF",
+    subscription: "Abo",
+    renewal: "Aboverlängerung",
+    reasons: {
+      technical: "Technisches Problem",
+      dissatisfied: "Nicht zufrieden",
+      accidental: "Versehentlich gekauft",
+      renewal: "Unerwartete Verlängerung",
+      unrecognized: "Ich kenne diese Zahlung nicht",
+      other: "Sonstiges",
+    },
+  },
   subscribePage: {
     title: "Sieh alles, was die KI in deinem Chat gefunden hat",
     subtitle:

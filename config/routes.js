@@ -33,6 +33,7 @@ export const localizedPages = [
   "how-to-export-your-whatsapp-chat",
   "impressum",
   "pwa-results",
+  "refund",
   "signal-chat-analyzer",
   "telegram-chat-analyzer",
   "facebook-messenger-chat-analyzer",
@@ -70,6 +71,7 @@ export const localizedPages = [
  * either: Search Console reports that as an error.
  */
 const notIndexable = new Set([
+  "refund",
   "pwa-results",
   "wrapped/results",
   "wrapped/subscription/success",

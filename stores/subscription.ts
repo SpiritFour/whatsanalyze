@@ -6,6 +6,8 @@ export interface SubscriptionData {
   subscriptionId: string;
   customerName?: string;
   expiresAt: string;
+  checkRefund?: boolean;
+  refunded?: boolean;
   customerId?: string;
   /** Older stored logins have none: Pro. */
   plan?: "pro" | "ultra";
@@ -113,6 +115,7 @@ export const useSubscriptionStore = defineStore("subscription", {
           customerId?: string;
           plan?: "pro" | "ultra";
           internal?: boolean;
+          checkRefund?: boolean;
         };
 
         // The demo account keeps its device out of the analytics from here on.
@@ -125,6 +128,7 @@ export const useSubscriptionStore = defineStore("subscription", {
             expiresAt: data.expiresAt,
             customerId: data.customerId,
             plan: data.plan,
+            checkRefund: data.checkRefund,
           });
         } else {
           this.clearSubscription();
@@ -213,7 +217,9 @@ export const useSubscriptionStore = defineStore("subscription", {
       delayMs = 2500,
     ) {
       const isFinalAnswer = (result: { isValid: boolean; message?: string }) =>
-        result.isValid || /expired/i.test(result.message || "");
+        result.message === "refunded" ||
+        result.isValid ||
+        /expired/i.test(result.message || "");
 
       let result = await this.verify(email, subscriptionId);
 

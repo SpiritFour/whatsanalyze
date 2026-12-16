@@ -21,6 +21,7 @@ export type SubscriptionConfirmation = {
   amountPaid: string;
   renewalAmount: string;
   renewalDate: string;
+  refundUrl?: string;
 };
 
 // The plan is sold as "WhatsAnalyze Pro" on /subscribe, and the restore form
@@ -48,10 +49,11 @@ export function subscriptionConfirmationMessage(
         <li>Subscription ID: ${e.subscriptionId}</li>
       </ul>
       <p>You can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.</p>
+      ${e.refundUrl ? `<p><a href="${e.refundUrl}">Request a refund for this payment</a>. A request does not cancel renewal.</p>` : ""}
       <p>If you have any questions, just reply to this email.</p>
       <p>Best regards,<br/>WhatsAnalyze Team</p>
     </body></html>`,
-    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team`,
+    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.${d.refundUrl ? `\n\nRequest a refund for this payment: ${d.refundUrl}\nA request does not cancel renewal.` : ""}\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team`,
   };
 }
 
