@@ -13,7 +13,11 @@ import { z } from "zod";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
-import { appCredentialSecrets, resolveCaller } from "./credentials";
+import {
+  appCredentialSecrets,
+  INTERNAL_DAILY_LIMIT,
+  resolveCaller,
+} from "./credentials";
 import type { Plan } from "../stripe/common";
 import {
   AI_LANGUAGES,
@@ -81,8 +85,10 @@ const aiUltraModelPerDay = defineInt("AI_ULTRA_MODEL_PER_DAY", { default: 3 });
 const aiUltraModelDailyLimit = defineInt("AI_ULTRA_MODEL_DAILY_LIMIT", {
   default: 100,
 });
-const dailyLimit = (plan: Plan) =>
-  (plan === "ultra" ? aiUltraDailyLimit : aiDailyLimit).value();
+const dailyLimit = ({ plan, internal }: { plan: Plan; internal?: boolean }) =>
+  internal
+    ? INTERNAL_DAILY_LIMIT
+    : (plan === "ultra" ? aiUltraDailyLimit : aiDailyLimit).value();
 /**
  * Analyses per UTC day across everyone: the circuit breaker if subscriptions
  * themselves are abused (free test-mode ones on dev, or a leaked login
@@ -230,9 +236,8 @@ function warnNearCap(cap: string, count: number, limit: number) {
 
 async function takeFromAllowance(
   subscriptionId: string,
-  plan: Plan,
+  limit: number,
 ): Promise<number | null | "global"> {
-  const limit = dailyLimit(plan);
   const ref = usageRef(subscriptionId);
   const globalRef = db.collection("aiUsageGlobal").doc("total");
   return db.runTransaction(async (tx) => {
@@ -396,7 +401,7 @@ export const getAiAllowance = onCall(
       throw new HttpsError("permission-denied", "not_subscribed");
     }
     const used = usedToday((await usageRef(caller.allowanceId).get()).data());
-    const limit = dailyLimit(caller.plan);
+    const limit = dailyLimit(caller);
     return { remaining: Math.max(0, limit - used), limit };
   },
 );
@@ -407,9 +412,9 @@ export const getAiAllowance = onCall(
  */
 async function spendAllowance(
   allowanceId: string,
-  plan: Plan,
+  limit: number,
 ): Promise<number> {
-  const remaining = await takeFromAllowance(allowanceId, plan);
+  const remaining = await takeFromAllowance(allowanceId, limit);
   if (remaining === null) {
     throw new HttpsError("resource-exhausted", "daily_limit");
   }
@@ -468,7 +473,7 @@ export const analyzeChatAi = onCall(
         throw new HttpsError("resource-exhausted", "preview_used");
       }
     } else {
-      remaining = await spendAllowance(caller.allowanceId, caller.plan);
+      remaining = await spendAllowance(caller.allowanceId, dailyLimit(caller));
     }
     const model =
       caller.kind !== "preview" &&
@@ -501,6 +506,7 @@ export const analyzeChatAi = onCall(
         model,
         preview,
         caller: caller.kind,
+        internal: caller.kind !== "preview" && caller.internal,
         durationMs: Date.now() - startedAt,
         effort: aiReasoningEffort.value(),
         inputTokens: usage.inputTokens,
@@ -511,7 +517,7 @@ export const analyzeChatAi = onCall(
         insights: output,
         model,
         remaining,
-        limit: dailyLimit(caller.plan),
+        limit: dailyLimit(caller),
       };
     } catch (error: any) {
       logger.error("AI analysis failed", {
@@ -612,8 +618,8 @@ export const coachChatAi = onCall(
       remaining = left;
       limit = FREE_USES[kindOfUse].perIp.value();
     } else {
-      remaining = await spendAllowance(caller.allowanceId, caller.plan);
-      limit = dailyLimit(caller.plan);
+      remaining = await spendAllowance(caller.allowanceId, dailyLimit(caller));
+      limit = dailyLimit(caller);
     }
 
     const startedAt = Date.now();
@@ -658,6 +664,7 @@ export const coachChatAi = onCall(
         kind,
         free,
         caller: caller.kind,
+        internal: caller.kind !== "preview" && caller.internal,
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,
         cachedInputTokens: usage.inputTokenDetails?.cacheReadTokens,

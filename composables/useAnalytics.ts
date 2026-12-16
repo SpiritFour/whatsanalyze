@@ -195,6 +195,27 @@ export function setFirstLanding(path: string): void {
   window.gtag?.("set", "user_properties", { first_landing: first });
 }
 
+const INTERNAL_KEY = "wa-internal";
+
+/**
+ * Tags this device's events `traffic_type: internal`, which GA4's "Internal
+ * traffic" data filter drops: our own demo and interview devices. `on`
+ * true/false remembers the choice on the device, undefined reads it back.
+ * Call it before the `config` that sends the first page_view.
+ */
+export function setInternalTraffic(on?: boolean): void {
+  if (!ensureGtag()) return;
+  try {
+    if (on === undefined)
+      on = window.localStorage.getItem(INTERNAL_KEY) === "1";
+    else if (on) window.localStorage.setItem(INTERNAL_KEY, "1");
+    else window.localStorage.removeItem(INTERNAL_KEY);
+  } catch {
+    // Storage blocked: only this page load is tagged.
+  }
+  if (on) window.gtag?.("set", { traffic_type: "internal" });
+}
+
 /**
  * Tags a visitor whose first share visit this is with the user properties
  * `came_via_share` (s_link / wrapped / chart) and `came_via_share_id`

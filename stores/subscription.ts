@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { setInternalTraffic } from "~/composables/useAnalytics";
 
 export interface SubscriptionData {
   email: string;
@@ -111,8 +112,11 @@ export const useSubscriptionStore = defineStore("subscription", {
           expiresAt?: string;
           customerId?: string;
           plan?: "pro" | "ultra";
+          internal?: boolean;
         };
 
+        // The demo account keeps its device out of the analytics from here on.
+        if (data.isValid && data.internal) setInternalTraffic(true);
         if (data.isValid && data.expiresAt) {
           this.setSubscription({
             email,
