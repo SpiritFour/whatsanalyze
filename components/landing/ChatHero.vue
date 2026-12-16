@@ -192,10 +192,21 @@ const privacyLine = computed(() =>
     white-space: nowrap;
   }
 
-  // Twice as long as the local line: it would run off a 360px screen.
+  // Twice as long as the local line: it would run off a 360px screen, so
+  // the text wraps, with the lock in front of its first word.
   .chat-hero__privacy--ai {
-    flex-wrap: wrap;
+    display: block;
     white-space: normal;
+    text-align: center;
+
+    > * {
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    > span {
+      margin-right: 0;
+    }
   }
 }
 
