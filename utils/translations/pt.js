@@ -2,6 +2,8 @@ export default {
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
+    aboutDescription:
+      "Quem faz o WhatsAnalyze: um grupo de amigos da universidade que criou um analisador de conversas que mantém sua conversa no seu dispositivo.",
     homeTitle: "WhatsAnalyze - O analisador de conversas do WhatsApp",
     homeDescription:
       "O analisador de WhatsApp mais popular. Descobre as estatísticas das tuas conversas e exporta o teu chat em PDF sem carregar os teus dados.",

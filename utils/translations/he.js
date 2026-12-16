@@ -1,5 +1,7 @@
 export default {
   seo: {
+    aboutDescription:
+      "מי עומד מאחורי WhatsAnalyze: קבוצת חברים מהאוניברסיטה שבנתה מנתח צ'אטים שמשאיר את הצ'אט שלכם במכשיר שלכם.",
     homeTitle:
       "מנתח צ'אטים של WhatsApp עם AI – סטטיסטיקות בחינם – WhatsAnalyze",
     homeDescription:

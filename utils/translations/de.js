@@ -2,6 +2,8 @@ export default {
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
+    aboutDescription:
+      "Wer hinter WhatsAnalyze steht: eine Gruppe Studienfreunde, die eine Chat-Analyse gebaut haben, bei der dein Chat auf deinem Gerät bleibt.",
     homeTitle: "WhatsApp Chat Analyse mit KI – Statistik gratis – WhatsAnalyze",
     homeDescription:
       "Kostenlose WhatsApp-Statistik direkt im Browser: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Dann die KI fragen oder als PDF speichern.",
@@ -1753,7 +1755,7 @@ export default {
       "Wir können nicht erkennen, ob du im WLAN bist. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – über mobile Daten kann das dein Datenvolumen aufbrauchen oder extra kosten.",
     dataContinue: "Trotzdem laden",
     dataCancel: "Auf WLAN warten",
-    seoTitle: "WhatsApp Chat Analyse mit KI – Chat auswerten, gratis testen",
+    seoTitle: "KI WhatsApp Chat Analyse – Chat auswerten, gratis testen",
     seoDescription:
       "WhatsApp-Chat mit KI analysieren: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
     ogTitle: "KI WhatsApp Chat Analyse",

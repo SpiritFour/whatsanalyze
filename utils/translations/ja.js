@@ -1,5 +1,7 @@
 export default {
   seo: {
+    aboutDescription:
+      "WhatsAnalyzeを作っているのは大学時代の友人グループです。チャットを端末の外に出さないチャット分析ツールを作りました。",
     homeTitle: "AIでWhatsAppチャットを分析 – 無料の統計 – WhatsAnalyze",
     homeDescription:
       "WhatsAppチャットの統計を無料で。誰がよく書くか、いつ話すか、よく使う言葉や絵文字まで、ブラウザ内で作成します。そのあとAIに質問するか、PDFとして保存できます。",
