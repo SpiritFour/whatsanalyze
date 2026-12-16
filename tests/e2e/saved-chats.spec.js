@@ -296,7 +296,7 @@ test.describe("continue where you left off", () => {
     const report = page.locator("#ai-report");
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
 
-    // Subscribed: the full report runs, and both readings are kept.
+    // Subscribing restores the preview, but a fresh choice runs the full report.
     await stubCallable(page, "getCheckoutSession", {
       mode: "subscription",
       payment_status: "paid",
@@ -314,6 +314,12 @@ test.describe("continue where you left off", () => {
       `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
     );
     await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    const fullReport = report.getByTestId("ai-full-report-cloud");
+    await expect(fullReport).toBeVisible();
+    await expect(report.locator(".report-card--locked")).toHaveCount(7);
+    expect(full).toHaveLength(0);
+
+    await fullReport.click();
     await expect(report.getByText("Food", { exact: true })).toBeVisible();
     const readings = report.locator(".library-readings__item");
     await expect(readings).toHaveCount(2);

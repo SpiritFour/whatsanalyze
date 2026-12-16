@@ -460,7 +460,13 @@
           v-if="locked && isSubscriptionValid && messages && !lookingBack"
           class="report-actions"
         >
-          <button type="button" class="mode-card__btn" @click="runFullReport">
+          <button
+            type="button"
+            class="mode-card__btn"
+            data-testid="ai-full-report-cloud"
+            :disabled="running !== null || askBlocked || cloudSpent"
+            @click="runFullReport"
+          >
             {{ t("toolsAi.cloudButton") }}
           </button>
           <p class="mode-card__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
