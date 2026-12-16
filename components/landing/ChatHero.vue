@@ -126,9 +126,9 @@ const privacyLine = computed(() =>
 
 // On a phone the upload and sample buttons sat below the first screen: on a
 // 375×812 screen "Select Chat File" ended at 814px, while iOS Safari shows
-// about 640px. The room comes from the padding, the subtitle (which moves
-// under the upload box), the privacy line and the box's icon. Breadcrumbs
-// stay in the page's structured data but leave the first screen.
+// about 640px. The room comes from the padding, a short subtitle, the
+// privacy line and the box's icon. Breadcrumbs stay in the page's
+// structured data but leave the first screen.
 // `.chat-hero.landing-hero` outranks LandingHero's own padding.
 @media (max-width: 599px) {
   .chat-hero.landing-hero {
@@ -144,8 +144,8 @@ const privacyLine = computed(() =>
       font-size: 1.9rem;
     }
 
-    // The copy's children join the hero's own column, so the subtitle can
-    // follow the upload box while it stays first in the page's text.
+    // The copy's children join the hero's own column, so the page's own
+    // picture can follow the upload box.
     :deep(.landing-hero__inner) {
       display: flex;
       flex-direction: column;
@@ -155,24 +155,17 @@ const privacyLine = computed(() =>
       display: contents;
     }
 
-    // The page's own picture comes after the subtitle, under the box.
     :deep(.landing-hero__visual) {
       display: contents;
     }
 
     .chat-hero__upload {
-      order: 1;
       width: 100%;
       margin-top: 1.1rem;
     }
 
-    .chat-hero__side {
-      order: 3;
-    }
-
     :deep(.landing-hero__subtitle) {
-      order: 2;
-      margin-top: 1.25rem;
+      margin-top: 0.6rem;
       font-size: 1rem;
     }
 
