@@ -71,7 +71,19 @@ const PAYPAL_SUBSCRIPTION_ID = /^I-[A-Z0-9]+$/i;
 
 export type Caller =
   | { kind: "preview" }
-  | { kind: "web" | "web-app" | "appstore"; allowanceId: string; plan: Plan };
+  | {
+      kind: "web" | "web-app" | "appstore";
+      allowanceId: string;
+      plan: Plan;
+      internal?: boolean;
+    };
+
+/**
+ * The daily cap for our own demo account (`internal` on its subscription
+ * document): high enough not to get in the way, finite since its login gets
+ * shown to people outside the team.
+ */
+export const INTERNAL_DAILY_LIMIT = 1000;
 
 export interface CallerCredentials {
   email?: string;
@@ -214,5 +226,6 @@ export async function resolveCaller(
     kind: "web",
     allowanceId: subscriptionId,
     plan: "plan" in result && result.plan === "ultra" ? "ultra" : "pro",
+    internal: "internal" in result && result.internal,
   };
 }

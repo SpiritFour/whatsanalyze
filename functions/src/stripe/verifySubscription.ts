@@ -10,6 +10,8 @@ export interface SubscriptionLookup {
   customerName?: string;
   customerId?: string;
   plan?: Plan;
+  /** Our own demo account: set by hand in Firestore, no Stripe behind it. */
+  internal?: boolean;
 }
 
 /**
@@ -56,6 +58,7 @@ export async function lookupSubscription(
     customerId: data.customerId,
     // Written by the webhook since Ultra; older documents are all Pro.
     plan: data.plan === "ultra" ? "ultra" : "pro",
+    internal: data.internal === true,
   };
 }
 

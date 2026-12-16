@@ -6,7 +6,11 @@ import { z } from "zod";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
-import { appCredentialSecrets, resolveCaller } from "./credentials";
+import {
+  appCredentialSecrets,
+  INTERNAL_DAILY_LIMIT,
+  resolveCaller,
+} from "./credentials";
 import {
   aiApiKey,
   aiModel,
@@ -138,13 +142,16 @@ const usedToday = (data: DocumentData | undefined) =>
  * Take one picture from the subscriber's allowance for today. Returns what
  * they have left, or null when it is used up.
  */
-async function takeImage(allowanceId: string): Promise<number | null> {
+async function takeImage(
+  allowanceId: string,
+  limit: number,
+): Promise<number | null> {
   const ref = db.collection("aiImageUsage").doc(allowanceId);
   return db.runTransaction(async (tx) => {
     const used = usedToday((await tx.get(ref)).data());
-    if (used >= aiImageDailyLimit.value()) return null;
+    if (used >= limit) return null;
     tx.set(ref, { day: today(), count: used + 1 });
-    return aiImageDailyLimit.value() - used - 1;
+    return limit - used - 1;
   });
 }
 
@@ -207,6 +214,7 @@ export const createShareImage = onCall(
     let remaining: number;
     let limit: number;
     let giveBack: () => Promise<void>;
+    let internal: boolean | undefined;
     if (wrapped) {
       const ip = clientIp(
         request.rawRequest.headers["x-forwarded-for"],
@@ -228,13 +236,16 @@ export const createShareImage = onCall(
       if (resolved.kind === "preview") {
         throw new HttpsError("permission-denied", "not_subscribed");
       }
-      const left = await takeImage(resolved.allowanceId);
+      limit = resolved.internal
+        ? INTERNAL_DAILY_LIMIT
+        : aiImageDailyLimit.value();
+      internal = resolved.internal;
+      const left = await takeImage(resolved.allowanceId, limit);
       if (left === null) {
         throw new HttpsError("resource-exhausted", "image_daily_limit");
       }
       caller = resolved.kind;
       remaining = left;
-      limit = aiImageDailyLimit.value();
       giveBack = () => returnImage(resolved.allowanceId);
     }
 
@@ -274,6 +285,7 @@ export const createShareImage = onCall(
         caption: caption !== null,
         quality: aiImageQuality.value(),
         caller,
+        internal,
         source: parsed.data.source ?? "reading",
         // A Wrapped picture: drawn from the chat sample, or the roles alone
         from: parsed.data.chat ? "chat" : "card",
