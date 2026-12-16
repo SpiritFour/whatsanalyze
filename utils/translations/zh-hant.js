@@ -1413,6 +1413,8 @@ export default {
       messages: "計算你的 {messenger} 聊天訊息",
       heatmap: "取得你的 {messenger} 活動熱圖",
       inactivity: "取得你的 {messenger} 沉默期報告",
+      textingFirst: "看看你的 {messenger} 聊天裡誰先傳訊息",
+      losingInterest: "查看你的 {messenger} 聊天的回覆時間",
       wrapped: "取得你的 {messenger} Wrapped",
     },
     ctas: {

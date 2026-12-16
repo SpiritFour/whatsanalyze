@@ -1513,6 +1513,8 @@ export default {
       messages: "Count the messages in your {messenger} chat",
       heatmap: "Get your {messenger} activity heatmap",
       inactivity: "Get your {messenger} inactivity report",
+      textingFirst: "See who texts first in your {messenger} chat",
+      losingInterest: "Check the reply times in your {messenger} chat",
       wrapped: "Get your {messenger} Wrapped",
     },
     ctas: {

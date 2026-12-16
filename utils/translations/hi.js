@@ -1507,6 +1507,8 @@ export default {
       messages: "अपनी {messenger} चैट के मैसेज गिनें",
       heatmap: "अपना {messenger} एक्टिविटी हीटमैप पाएँ",
       inactivity: "अपनी {messenger} चुप्पी रिपोर्ट पाएँ",
+      textingFirst: "देखें आपकी {messenger} चैट में पहले कौन लिखता है",
+      losingInterest: "अपनी {messenger} चैट में जवाब का समय देखें",
       wrapped: "अपना {messenger} Wrapped पाएँ",
     },
     ctas: {

@@ -1490,6 +1490,8 @@ export default {
       messages: "{messenger} 채팅 메시지 세기",
       heatmap: "{messenger} 활동 히트맵 받기",
       inactivity: "{messenger} 공백 기간 리포트 받기",
+      textingFirst: "{messenger} 채팅에서 누가 먼저 연락하는지 보기",
+      losingInterest: "{messenger} 채팅의 답장 시간 확인하기",
       wrapped: "나의 {messenger} Wrapped 받기",
     },
     ctas: {

@@ -1,19 +1,13 @@
 <template>
   <!-- WhatsApp to PDF: upload, pick a look, see it, print or download it.
        The preview, the browser printout and the PDF are one piece of HTML
-       (utils/pdf/chatView.ts), so they cannot drift apart. -->
-  <LandingSection theme="white" :title="title" :text="text">
-    <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
-    <div id="dropzone-slot">
-      <ToolDropzone
-        tool-type="pdf"
-        @analyzed="onChatAnalyzed"
-        @me="onMe"
-        @reset="chat = null"
-      />
-    </div>
-
-    <div v-if="chat" id="chat-pdf-tool" class="chat-pdf">
+       (utils/pdf/chatView.ts), so they cannot drift apart.
+       The upload box is the page's, in its hero: it hands the chat over
+       through the functions exposed below, and this section opens under the
+       hero once there is one. -->
+  <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
+  <LandingSection v-if="chat" theme="white" :title="title" :text="text">
+    <div id="chat-pdf-tool" class="chat-pdf">
       <p v-if="mediaNotLoaded" class="chat-pdf__note">
         {{ t("pdfTool.mediaNotLoaded") }}
       </p>
@@ -431,8 +425,8 @@
         />
       </div>
     </div>
-    <PdfAnalyticsCapture ref="analyticsCapture" />
   </LandingSection>
+  <PdfAnalyticsCapture ref="analyticsCapture" />
 </template>
 
 <script setup>
@@ -450,7 +444,6 @@ import {
   watch,
 } from "vue";
 import { storeToRefs } from "pinia";
-import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import ChatPreview from "~/components/tools/ChatPreview.vue";
 import ChatPdfDesign from "~/components/tools/ChatPdfDesign.vue";
 import CoverPreview from "~/components/tools/CoverPreview.vue";
@@ -1407,6 +1400,13 @@ function onChatAnalyzed(payload) {
   nextTick(() => scrollToSettled("#chat-pdf-tool", { offset: 80 }));
 }
 
+// The page's upload box, in its hero, hands the chat over through these.
+defineExpose({
+  onChatAnalyzed,
+  onMe,
+  reset: () => (chat.value = null),
+});
+
 /** The design's photos from earlier in this tab (e.g. before checkout). */
 async function restoreDesignImages() {
   const wallpaper = await loadDesignImage("wallpaper");
@@ -1474,11 +1474,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-#dropzone-slot {
-  margin-top: 2.5rem;
-  scroll-margin-top: 6rem;
-}
-
 .chat-pdf {
   max-width: 1080px;
   margin: 3rem auto 0;

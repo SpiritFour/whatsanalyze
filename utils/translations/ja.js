@@ -1514,6 +1514,8 @@ export default {
       messages: "{messenger}チャットのメッセージを数える",
       heatmap: "{messenger}のアクティビティヒートマップを見る",
       inactivity: "{messenger}の無言期間レポートを見る",
+      textingFirst: "{messenger}のトークで先に送るのは誰か見る",
+      losingInterest: "{messenger}のトークの返信時間を確かめる",
       wrapped: "あなたの{messenger} Wrappedを見る",
     },
     ctas: {

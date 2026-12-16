@@ -2,10 +2,10 @@
   <div class="landing-page" :class="{ 'landing-page--embedded': embedded }">
     <!-- In the AI flow over the results (components/ai/AiFlow.vue) the chat
          comes with it: no hero, no upload box -->
-    <LandingHero
+    <ChatHero
       v-if="!embedded"
+      privacy="ai"
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsAi.heroEyebrow')"
       :title="
         isWhatsApp
           ? t('toolsAi.heroTitle')
@@ -24,7 +24,7 @@
           @reset="reset"
         />
       </div>
-    </LandingHero>
+    </ChatHero>
 
     <!-- In the AI flow, a question picked on the results goes to the cloud
          AI on its own after a countdown, which can be cancelled; then the
@@ -672,6 +672,7 @@ import {
 import { SUBSCRIBE_FROM } from "~/composables/useSubscribeLink";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { storeToRefs } from "pinia";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";

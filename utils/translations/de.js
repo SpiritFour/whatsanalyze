@@ -1534,6 +1534,8 @@ export default {
       messages: "Zähl die Nachrichten in deinem {messenger}-Chat",
       heatmap: "Hol dir deine {messenger}-Aktivitäts-Heatmap",
       inactivity: "Hol dir deinen {messenger}-Pausenbericht",
+      textingFirst: "Sieh, wer in deinem {messenger}-Chat zuerst schreibt",
+      losingInterest: "Prüf die Antwortzeiten in deinem {messenger}-Chat",
       wrapped: "Hol dir dein {messenger} Wrapped",
     },
     ctas: {

@@ -1147,6 +1147,9 @@ export default {
       messages: "Conta i messaggi della tua chat {messenger}",
       heatmap: "Ottieni la tua mappa di attività {messenger}",
       inactivity: "Ottieni il tuo report di inattività {messenger}",
+      textingFirst: "Scopri chi scrive per primo nella tua chat {messenger}",
+      losingInterest:
+        "Controlla i tempi di risposta della tua chat {messenger}",
       wrapped: "Ottieni il tuo {messenger} Wrapped",
     },
     ctas: {

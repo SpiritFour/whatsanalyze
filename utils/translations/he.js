@@ -1455,6 +1455,8 @@ export default {
       messages: "ספרו את ההודעות בצ׳אט ב־{messenger}",
       heatmap: "קבלו מפת חום של הפעילות ב־{messenger}",
       inactivity: "קבלו דוח שתיקות מ־{messenger}",
+      textingFirst: "גלו מי כותב ראשון בצ׳אט ה־{messenger} שלכם",
+      losingInterest: "בדקו את זמני התגובה בצ׳אט ה־{messenger} שלכם",
       wrapped: "קבלו את ה־{messenger} Wrapped שלכם",
     },
     ctas: {

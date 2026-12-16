@@ -1151,6 +1151,10 @@ export default {
       messages: "Conte as mensagens do seu chat do {messenger}",
       heatmap: "Receba seu mapa de atividade do {messenger}",
       inactivity: "Receba seu relatório de inatividade do {messenger}",
+      textingFirst:
+        "Veja quem manda mensagem primeiro no seu chat do {messenger}",
+      losingInterest:
+        "Confira os tempos de resposta do seu chat do {messenger}",
       wrapped: "Receba seu {messenger} Wrapped",
     },
     ctas: {

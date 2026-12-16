@@ -1,20 +1,25 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('courtEvidence.heroEyebrow')"
       :title="t('courtEvidence.heroTitle')"
       :subtitle="t('courtEvidence.heroSubtitle')"
-      :cta-text="t('courtEvidence.heroCta')"
-      cta-to="#dropzone-slot"
       :note="t('courtEvidence.heroNote')"
-      @click="trackHeroCta"
     >
-      <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
-    </LandingHero>
+      <div id="dropzone-slot">
+        <ToolDropzone
+          tool-type="court"
+          @analyzed="courtPdf?.onChatAnalyzed($event)"
+          @reset="courtPdf?.reset()"
+        />
+      </div>
+      <template #visual>
+        <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
+      </template>
+    </ChatHero>
 
     <CourtPdfSection
+      ref="courtPdf"
       :title="t('courtEvidence.uploadTitle')"
       checkout-source="court_evidence_pdf"
     />
@@ -91,17 +96,15 @@
 <script>
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import CourtPdfSection from "~/components/tools/CourtPdfSection.vue";
+import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 
 export default {
-  components: { CourtPdfSection },
+  components: { ChatHero, CourtPdfSection, ToolDropzone },
   setup() {
     const { t, locale } = useI18n();
     const localePath = useLocalePath();
-
-    function trackHeroCta() {
-      analyticsTools.ctaClick("court_evidence", "hero_dropzone");
-    }
 
     function trackBottomCta() {
       scrollToDropzone();
@@ -206,7 +209,7 @@ export default {
       steps,
       quotes,
       faq,
-      trackHeroCta,
+      courtPdf: ref(null),
       trackBottomCta,
     };
   },
