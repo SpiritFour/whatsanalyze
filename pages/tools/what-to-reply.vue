@@ -278,6 +278,7 @@ useToolSchema({ faqItems: faq });
 <style lang="scss" scoped>
 .hero-upload {
   margin-top: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1rem;
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   font-weight: 700;
   text-align: center;
