@@ -53,6 +53,12 @@ other business context live in the private repo
   Stripe live mode and the production Firebase project are for reading.
   Writes go to Stripe test mode and the dev Firebase project. Never paste
   customer emails, chat text or payment details into issues, PRs or chats.
+- **Never test against production AI.** No calls to a production model and
+  no production key (the prod project's `AI_API_KEY` or any other prod
+  secret) during development, PR previews or evals, not even a few, not as
+  a workaround. Tests use the dev Firebase project (`whatsanalyze-wrapped`).
+  If dev fails (spend limit reached, quota, function not deployed), stop
+  and tell a human: they raise the limit or fix it.
 - **This repo is public.** Commits, code comments, PRs, issues and review
   comments are open to anyone. Keep revenue, purchase, conversion, checkout
   and visitor figures, user feedback, legal or compliance assessments and
