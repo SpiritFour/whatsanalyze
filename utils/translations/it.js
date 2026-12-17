@@ -2664,7 +2664,7 @@ export default {
     heroEyebrow: "Aiuto per rispondere",
     heroTitle: "Cosa rispondere?",
     heroSubtitle:
-      "Hai il messaggio aperto e non sai cosa rispondere. Incollalo qui sotto e ricevi subito una risposta suggerita, senza esportare nulla. Oppure aggiungi la tua bozza e la ricevi più calma e chiara, con una nota sul perché.",
+      "Hai il messaggio aperto e non sai cosa rispondere. Incollalo qui e ricevi subito una risposta suggerita, senza esportare nulla. Oppure aggiungi la tua bozza e la ricevi più calma e chiara, con una nota sul perché.",
     heroNote:
       "Gratis sul tuo dispositivo, se il browser lo supporta · Qualche risposta gratuita nel cloud al giorno · Di più con Pro",
     continueButton: "Fatti aiutare a rispondere con questa chat",

@@ -2729,7 +2729,7 @@ export default {
     heroEyebrow: "Hilfe beim Antworten",
     heroTitle: "Was soll ich antworten?",
     heroSubtitle:
-      "Die Nachricht ist offen und du weißt nicht, was du antworten sollst. Füge sie unten ein und bekomm sofort einen Antwortvorschlag, ohne Export. Oder schreib deinen Entwurf dazu und bekomm ihn ruhiger und klarer zurück, mit einer Notiz, warum.",
+      "Die Nachricht ist offen und du weißt nicht, was du antworten sollst. Füge sie hier ein und bekomm sofort einen Antwortvorschlag, ohne Export. Oder schreib deinen Entwurf dazu und bekomm ihn ruhiger und klarer zurück, mit einer Notiz, warum.",
     heroNote:
       "Kostenlos auf deinem Gerät, wenn dein Browser es kann · Ein paar kostenlose Cloud-Antworten pro Tag · Mehr mit Pro",
     continueButton: "Mit diesem Chat Hilfe beim Antworten holen",

@@ -2710,7 +2710,7 @@ export default {
     heroEyebrow: "Ayuda para responder",
     heroTitle: "¿Qué le respondo?",
     heroSubtitle:
-      "Tienes el mensaje abierto y no sabes qué contestar. Pégalo abajo y recibe una respuesta sugerida al momento, sin exportar nada. O añade tu borrador y recíbelo más tranquilo y claro, con una nota de por qué.",
+      "Tienes el mensaje abierto y no sabes qué contestar. Pégalo aquí y recibe una respuesta sugerida al momento, sin exportar nada. O añade tu borrador y recíbelo más tranquilo y claro, con una nota de por qué.",
     heroNote:
       "Gratis en tu dispositivo, si tu navegador puede ejecutarlo · Algunas respuestas gratis en la nube al día · Más con Pro",
     continueButton: "Pedir ayuda para responder con este chat",

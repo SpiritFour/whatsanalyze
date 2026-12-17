@@ -2694,7 +2694,7 @@ export default {
     heroEyebrow: "De l'aide pour répondre",
     heroTitle: "Quoi répondre ?",
     heroSubtitle:
-      "Le message est ouvert et vous ne savez pas quoi répondre. Collez-le ci-dessous et recevez tout de suite une suggestion de réponse, sans export. Ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une note expliquant pourquoi.",
+      "Le message est ouvert et vous ne savez pas quoi répondre. Collez-le ici et recevez tout de suite une suggestion de réponse, sans export. Ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une note expliquant pourquoi.",
     heroNote:
       "Gratuit sur votre appareil, si votre navigateur le permet · Quelques réponses cloud gratuites par jour · Plus avec Pro",
     continueButton: "Obtenir de l'aide pour répondre avec cette conversation",

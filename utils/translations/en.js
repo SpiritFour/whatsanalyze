@@ -2691,7 +2691,7 @@ export default {
     heroEyebrow: "Help with a reply",
     heroTitle: "What should I reply?",
     heroSubtitle:
-      "The message is open and you don't know how to answer. Paste it below for a suggested reply right away, no export needed. Or add your draft and get it back calmer and clearer, with a note on why.",
+      "The message is open and you don't know how to answer. Paste it here for a suggested reply right away, no export needed. Or add your draft and get it back calmer and clearer, with a note on why.",
     heroNote:
       "Free on your device · A few free cloud replies a day · More with Pro",
     continueButton: "Get help replying with this chat",

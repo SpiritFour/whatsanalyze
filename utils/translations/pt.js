@@ -2665,7 +2665,7 @@ export default {
     heroEyebrow: "Ajuda para responder",
     heroTitle: "O que responder?",
     heroSubtitle:
-      "A mensagem está aberta e não sabe o que responder. Cole-a abaixo e receba logo uma resposta sugerida, sem exportar nada. Ou junte o seu rascunho e receba-o mais calmo e claro, com uma nota sobre o porquê.",
+      "A mensagem está aberta e não sabe o que responder. Cole-a aqui e receba logo uma resposta sugerida, sem exportar nada. Ou junte o seu rascunho e receba-o mais calmo e claro, com uma nota sobre o porquê.",
     heroNote:
       "Grátis no seu dispositivo, se o navegador conseguir executar · Algumas respostas grátis na nuvem por dia · Mais com o Pro",
     continueButton: "Pedir ajuda para responder com esta conversa",
