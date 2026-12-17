@@ -29,7 +29,6 @@ import {
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
   MAX_QUESTION_CHARS,
-  PASTE_INTENTS,
   buildCoachPrompt,
   buildPrompt,
   checkCitations,
@@ -562,8 +561,6 @@ const coachRequestSchema = z
     excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
     // The lines carry message IDs, and the answer cites them.
     cite: optional(z.boolean()),
-    // A paste's yes / no / not sure.
-    intent: optional(z.enum(PASTE_INTENTS)),
     history: z
       .array(
         z.object({
@@ -602,17 +599,8 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const {
-      language,
-      digest,
-      kind,
-      me,
-      context,
-      background,
-      facts,
-      cite,
-      intent,
-    } = parsed.data;
+    const { language, digest, kind, me, context, background, facts, cite } =
+      parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
@@ -658,7 +646,7 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite, intent },
+        { me, context, background, facts, excerpts, cite },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),

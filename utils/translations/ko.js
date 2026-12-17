@@ -2646,12 +2646,12 @@ export default {
       "WhatsAnalyze는 독립된 오픈소스 프로젝트이며, WhatsApp 또는 Meta와 제휴하거나 승인, 후원을 받지 않았어요.",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "내 대답",
-    pasteIntent_yes: "네",
-    pasteIntent_no: "아니요",
-    pasteIntent_unsure: "잘 모르겠어요",
+    upsellTitle: "대신 채팅 전체를 업로드할까요?",
+    upsellText:
+      "채팅 전체가 있으면 AI가 두 사람의 이야기와 말투를 알아서 훨씬 잘 맞는 답장을 써요. 1분 정도면 돼요.",
+    upsellYes: "네, 채팅 업로드하기",
+    upsellNo: "아니요, 이 메시지만",
     pastePro: "Pro로 더 많은 답장",
-    pasteMore: "채팅 전체를 아는 답장을 원하나요? 업로드하기",
     pasteAgain: "다른 버전",
     pasteCopied: "복사됨 ✓",
     pasteCopy: "복사",
@@ -2664,7 +2664,6 @@ export default {
     pasteThinking: "답장을 쓰는 중…",
     pasteNote:
       "AI가 읽기 전에 전화번호, 이메일, 링크, 보낸 사람 이름은 지워져요. 메시지 안에 쓴 이름은 그대로 보내져요. 하루 몇 번 무료예요.",
-    pasteUpgrade: "채팅 전체를 아는 답장 받기",
     navLabel: "뭐라고 답장하지?",
     seoTitle: "뭐라고 답장하지? 메시지를 붙여넣고 답장 받기 – WhatsAnalyze",
     seoDescription:
@@ -2785,8 +2784,7 @@ export default {
     faq6A:
       "채팅이나 질문이 폭력, 협박, 자해를 가리킨다면, 코치는 답장을 쓰지 않고 대신 도움을 받을 수 있는 자원을 보여 줘요. 본인이나 다른 누군가가 위험에 처해 있다면, 지금 바로 현지 긴급 전화번호로 연락하세요.",
     ctaTitle: "말을 찾고, 그 말을 나의 것으로 만드세요",
-    ctaButton: "채팅 놓기",
-    ctaNote: "브라우저에서 읽기 · 거절하지 않는 한 이 기기에만 저장",
+    ctaButton: "메시지 붙여넣기",
     disclaimer:
       "WhatsAnalyze는 독립 프로젝트이며 WhatsApp 또는 Meta와 제휴하지 않았어요. 코치의 제안은 성찰을 위한 것이며 전문적인 조언이 아니에요.",
   },

@@ -2673,13 +2673,12 @@ export default {
       "WhatsAnalyze est un projet open source indépendant sans affiliation, approbation ou parrainage par WhatsApp ou Meta.",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "Votre réponse",
-    pasteIntent_yes: "Oui",
-    pasteIntent_no: "Non",
-    pasteIntent_unsure: "Je ne sais pas",
+    upsellTitle: "Importer plutôt toute la conversation ?",
+    upsellText:
+      "Avec toute la conversation, l'IA connaît votre histoire et votre façon d'écrire, et la réponse colle bien mieux. Cela prend environ une minute.",
+    upsellYes: "Oui, importer ma conversation",
+    upsellNo: "Non, juste ce message",
     pastePro: "Plus de réponses avec Pro",
-    pasteMore:
-      "Vous voulez qu'elle connaisse toute la conversation ? Importez-la",
     pasteAgain: "Une autre version",
     pasteCopied: "Copié ✓",
     pasteCopy: "Copier",
@@ -2692,7 +2691,6 @@ export default {
     pasteThinking: "Rédaction de la réponse…",
     pasteNote:
       "Les numéros, e-mails, liens et noms des expéditeurs sont retirés avant que l'IA le lise. Les noms écrits dans un message sont envoyés tels quels. Quelques réponses gratuites par jour.",
-    pasteUpgrade: "Une réponse qui connaît toute votre conversation",
     navLabel: "Quoi répondre ?",
     seoTitle:
       "Quoi répondre ? Collez le message, recevez une réponse – WhatsAnalyze",
@@ -2814,9 +2812,7 @@ export default {
     faq6A:
       "Si votre conversation ou votre question évoque des violences, des menaces ou l'automutilation, le coach n'écrit pas de réponse : il affiche des ressources d'aide. Si vous ou quelqu'un d'autre êtes en danger, appelez tout de suite le numéro d'urgence local (112).",
     ctaTitle: "Trouvez les mots, puis faites-les vôtres",
-    ctaButton: "Importer ma conversation",
-    ctaNote:
-      "Lue dans votre navigateur · Enregistrée uniquement sur cet appareil, si vous le voulez",
+    ctaButton: "Coller un message",
     disclaimer:
       "WhatsAnalyze est un projet indépendant, sans lien avec WhatsApp ni Meta. Les suggestions du coach servent à réfléchir et ne sont pas un conseil professionnel.",
   },

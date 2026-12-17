@@ -6,7 +6,12 @@
   handover as under an AI reading, with free replies counted apart.
 -->
 <template>
-  <form class="paste-reply" @submit.prevent="send" @input.once="onStart">
+  <form
+    id="paste-reply"
+    class="paste-reply"
+    @submit.prevent="generate"
+    @input.once="onStart"
+  >
     <label class="paste-reply__label" for="paste-reply-message">
       {{ t("situationWhatToReply.pasteMessageLabel") }}
     </label>
@@ -19,27 +24,6 @@
       :placeholder="t('situationWhatToReply.pasteMessagePlaceholder')"
       required
     />
-    <!-- Without a draft the AI can't know whether it's a yes or a no. -->
-    <fieldset class="paste-reply__intent">
-      <legend class="paste-reply__label">
-        {{ t("situationWhatToReply.pasteIntentLabel") }}
-      </legend>
-      <label
-        v-for="option in PASTE_INTENTS"
-        :key="option"
-        class="paste-reply__chip"
-      >
-        <input
-          v-model="intent"
-          type="radio"
-          name="paste-reply-intent"
-          :value="option"
-          class="paste-reply__radio"
-          @click="intent === option && (intent = null)"
-        />
-        {{ t(`situationWhatToReply.pasteIntent_${option}`) }}
-      </label>
-    </fieldset>
     <template v-if="draftOpen">
       <label class="paste-reply__label" for="paste-reply-draft">
         {{ t("situationWhatToReply.pasteDraftLabel") }}
@@ -118,22 +102,53 @@
       </template>
     </div>
 
-    <a
-      v-if="answer"
-      href="#dropzone-slot"
-      class="paste-reply__link"
-      @click.prevent="onUpgrade"
+    <!-- Before the first reply: the whole chat gives a better one. Yes opens
+         the page's upload flow; no, or closing this, makes the reply. -->
+    <UiFlowSheet
+      v-if="stage === 'question'"
+      data-testid="paste-upsell"
+      :labelledby="upsellTitleId"
+      :close-label="t('uploadFlow.close')"
+      :width="480"
+      @close="answerUpsell('closed')"
     >
-      {{ t("situationWhatToReply.pasteMore") }} ↓
-    </a>
+      <div class="paste-reply__upsell">
+        <span class="paste-reply__upsell-icon" aria-hidden="true">
+          <AppIcon name="mdi-message-text-outline" size="28" color="#21a68d" />
+        </span>
+        <h2 :id="upsellTitleId" class="paste-reply__upsell-title">
+          {{ t("situationWhatToReply.upsellTitle") }}
+        </h2>
+        <p class="paste-reply__upsell-text">
+          {{ t("situationWhatToReply.upsellText") }}
+        </p>
+      </div>
+      <footer class="paste-reply__upsell-foot">
+        <button
+          type="button"
+          class="paste-reply__send"
+          data-testid="paste-upsell-yes"
+          @click="answerUpsell('yes')"
+        >
+          {{ t("situationWhatToReply.upsellYes") }}
+        </button>
+        <button
+          type="button"
+          class="paste-reply__link"
+          data-testid="paste-upsell-no"
+          @click="answerUpsell('no')"
+        >
+          {{ t("situationWhatToReply.upsellNo") }}
+        </button>
+      </footer>
+    </UiFlowSheet>
   </form>
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, useId } from "vue";
 import { analyticsEcommerce, analyticsTools } from "~/composables/useAnalytics";
 import { useSubscribeLink } from "~/composables/useSubscribeLink";
-import { scrollToDropzone } from "~/composables/useToolPage";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { needsSupport, splitWhy } from "~/utils/ai/coach";
 import { PASTE_CHARS, pasteReplyRequest } from "~/utils/ai/pasteReply";
@@ -143,10 +158,8 @@ import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import {
   AI_LANGUAGES,
   MAX_COACH_CHARS,
-  PASTE_INTENTS,
   coachOutcome,
   type AiLanguage,
-  type PasteIntent,
   type CoachTurn,
   type SafetyReason,
 } from "~/functions/src/ai/insights";
@@ -158,7 +171,6 @@ const subscribeLink = useSubscribeLink();
 const message = ref("");
 const draft = ref("");
 const draftOpen = ref(false);
-const intent = ref<PasteIntent | null>(null);
 const draftField = ref<HTMLTextAreaElement | null>(null);
 const result = ref<HTMLElement | null>(null);
 const thinking = ref(false);
@@ -181,10 +193,60 @@ async function openDraft() {
   draftField.value?.focus();
 }
 
-function onUpgrade() {
-  scrollToDropzone();
-  analyticsTools.ctaClick("landing_what_to_reply", "ai");
+const emit = defineEmits<{
+  /** Yes to the whole chat: the page opens its upload flow. */
+  upload: [];
+}>();
+
+const upsellTitleId = useId();
+/** Where the "whole chat instead?" detour is; asked once per visit. */
+const stage = ref<"question" | "upload" | null>(null);
+let asked = false;
+
+function generate() {
+  // Support resources come first, with no detour.
+  if (asked || needsSupport(message.value) || needsSupport(draft.value)) {
+    return send();
+  }
+  asked = true;
+  stage.value = "question";
+  analyticsTools.replyPasteUpsell("shown", hasDraft());
 }
+
+function answerUpsell(action: "yes" | "no" | "closed") {
+  analyticsTools.replyPasteUpsell(action, hasDraft());
+  if (action === "yes") {
+    stage.value = "upload";
+    emit("upload");
+  } else {
+    stage.value = null;
+    void send();
+  }
+}
+
+// The page's upload flow, after a yes: closed with no chat makes the reply
+// after all; a chat read goes on to the coach.
+function uploadClosed() {
+  if (stage.value !== "upload") return;
+  stage.value = null;
+  analyticsTools.replyPasteUpsell("upload_closed", hasDraft());
+  void send();
+}
+
+function chatRead() {
+  if (stage.value !== "upload") return;
+  stage.value = null;
+  analyticsTools.replyPasteUpsell("chat_read", hasDraft());
+}
+
+defineExpose({ uploadClosed, chatRead });
+
+// Who leaves the site from the question or the upload flow.
+function onPageHide() {
+  if (stage.value) analyticsTools.replyPasteUpsell("left", hasDraft());
+}
+onMounted(() => window.addEventListener("pagehide", onPageHide));
+onBeforeUnmount(() => window.removeEventListener("pagehide", onPageHide));
 
 async function copy() {
   if (!answer.value) return;
@@ -248,7 +310,6 @@ async function send() {
         language,
         kind: "paste",
         history: request.history as CoachTurn[],
-        intent: intent.value ?? undefined,
       },
     );
     const outcome = coachOutcome(reply);
@@ -276,7 +337,7 @@ async function send() {
 </script>
 
 <style lang="scss" scoped>
-// White like the upload box below it, the two ways in side by side.
+// White like the upload box, which shows under it after a yes.
 .paste-reply {
   display: grid;
   gap: 0.6rem;
@@ -429,38 +490,45 @@ async function send() {
   }
 }
 
-.paste-reply__intent {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-
-  // Above the chips, so they stay on one line on a phone.
-  legend {
-    float: left;
-    width: 100%;
-  }
-
-  // The chip is the radio: picked is dark, as in the coach's kind chips.
-  .paste-reply__chip:has(:checked) {
-    background: #1d1d1f;
-    border-color: #1d1d1f;
-    color: #fff;
-  }
-
-  .paste-reply__chip:has(:focus-visible) {
-    outline: 2px solid $c-blue-accent-dark;
-    outline-offset: 2px;
-  }
+.paste-reply__upsell {
+  padding: 1.5rem 1.4rem 1rem;
+  text-align: center;
 }
 
-.paste-reply__radio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+.paste-reply__upsell-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(33, 166, 141, 0.12);
+}
+
+.paste-reply__upsell-title {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.3rem, 4.5vw, 1.55rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.paste-reply__upsell-text {
+  margin: 0.5rem 0 0;
+  color: rgba(29, 29, 31, 0.65);
+  line-height: 1.5;
+}
+
+.paste-reply__upsell-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom));
+
+  .paste-reply__link {
+    justify-self: auto;
+  }
 }
 
 .paste-reply__toggle {

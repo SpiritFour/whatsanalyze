@@ -38,6 +38,7 @@
       @files="handleFiles"
       @sample="loadSampleChat"
       @open="openSaved"
+      @dismiss="emit('dismiss')"
     >
     </ChatUploadBox>
 
@@ -147,6 +148,8 @@ const emit = defineEmits<{
   (e: "reset"): void;
   /** The reader, answered after the chat went on screen. */
   (e: "me", name: string): void;
+  /** The upload flow closed by the visitor, with no chat. */
+  (e: "dismiss"): void;
 }>();
 /* eslint-enable no-unused-vars */
 

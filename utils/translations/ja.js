@@ -2681,12 +2681,12 @@ export default {
       "WhatsAnalyzeは独立したオープンソースプロジェクトであり、WhatsAppやMetaと提携、承認、後援されてはいません。",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "あなたの答え",
-    pasteIntent_yes: "はい",
-    pasteIntent_no: "いいえ",
-    pasteIntent_unsure: "まだ分からない",
+    upsellTitle: "代わりにチャット全体をアップロードしますか？",
+    upsellText:
+      "チャット全体があれば、AIはふたりの経緯や書き方を踏まえるので、ずっとぴったりな返信になります。1分ほどで済みます。",
+    upsellYes: "はい、アップロードする",
+    upsellNo: "いいえ、このメッセージだけ",
     pastePro: "Proでもっと返信",
-    pasteMore: "チャット全体を踏まえた返信にしますか？アップロード",
     pasteAgain: "別の案",
     pasteCopied: "コピーしました ✓",
     pasteCopy: "コピー",
@@ -2699,7 +2699,6 @@ export default {
     pasteThinking: "返信を作成中…",
     pasteNote:
       "AIが読む前に、電話番号・メール・リンク・送信者の名前は取り除かれます。メッセージ本文中の名前はそのまま送られます。1日数回まで無料です。",
-    pasteUpgrade: "チャット全体を踏まえた返信をもらう",
     navLabel: "何と返信すればいい？",
     seoTitle:
       "何と返信すればいい？メッセージを貼り付けて返信案をもらう – WhatsAnalyze",
@@ -2822,9 +2821,7 @@ export default {
     faq6A:
       "チャットや質問が、虐待、脅迫、自傷を示している場合、コーチは返信を書かず、代わりに支援窓口を表示します。あなたや誰かが危険にさらされている場合は、今すぐ地域の緊急番号に連絡してください。",
     ctaTitle: "言葉を見つけて、それをあなたのものにしましょう",
-    ctaButton: "チャットをドロップ",
-    ctaNote:
-      "ブラウザ内で読み込み · 「保存しない」を選ばない限り、この端末にのみ保存",
+    ctaButton: "メッセージを貼り付ける",
     disclaimer:
       "WhatsAnalyzeは独立したプロジェクトで、WhatsAppやMetaとは提携していません。コーチの提案は内省のためのもので、専門的な助言ではありません。",
   },

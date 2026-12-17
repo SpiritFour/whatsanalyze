@@ -1,6 +1,8 @@
 /**
- * /tools/what-to-reply: a landing page whose drop box hands the chat to the
- * AI page, where the coach opens under a reading. Only synthetic chats here.
+ * /tools/what-to-reply: paste a message and get a reply. Before the first
+ * reply it offers the whole chat instead; a yes opens the upload flow, which
+ * hands the chat to the AI page, where the coach opens under a reading.
+ * Only synthetic chats here.
  */
 const {
   EXAMPLE_CHAT,
@@ -43,14 +45,33 @@ test.describe("what to reply", () => {
     await expect(page.getByText("Telefonseelsorge")).toBeVisible();
   });
 
-  test("takes an uploaded chat to the AI page with a question picked", async ({
+  test("offers the whole chat before a pasted reply, and takes it to the AI page", async ({
     page,
   }) => {
+    const calls = await stubCallable(page, "coachChatAi", {});
     await page.goto(PAGE);
+    // No upload box until the visitor wants one.
+    await expect(page.locator("#dropzone-slot")).toBeHidden();
+    await page
+      .getByLabel("The message(s) you got")
+      .fill("Still on for Saturday?");
+    await page.getByRole("button", { name: "Suggest a reply" }).click();
+    const upsell = page.getByTestId("paste-upsell");
+    await expect(upsell).toContainText("Upload the whole chat instead?");
+    await upsell.getByRole("button", { name: "Yes, upload my chat" }).click();
+    await expect(upsell).toHaveCount(0);
+    // The upload box's own flow, from its first step.
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
+    await expect(page.locator("#dropzone-slot")).toBeVisible();
     await page
       .locator("input.hidden-file-input")
       .setInputFiles(otherChatFile());
     await page.waitForURL(COACH_URL);
+    expect(calls).toHaveLength(0);
+    const actions = (await gaEvents(page))
+      .filter((e) => e.name === "reply_paste_upsell")
+      .map((e) => e.params.action);
+    expect(actions).toEqual(["shown", "yes", "chat_read"]);
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "How could we communicate better?");
 
@@ -111,10 +132,12 @@ test.describe("what to reply", () => {
     await page
       .getByLabel("El mensaje (o mensajes) que recibiste")
       .fill("¿Sigue en pie lo del sábado? Llámame al +34 612 345 678");
-    await page.getByText("Sí", { exact: true }).click();
     await page.getByRole("button", { name: "Ya tengo un borrador" }).click();
     await page.getByLabel("Tu borrador (opcional)").fill("vale, a las 8");
     await page.getByRole("button", { name: "Sugerir respuesta" }).click();
+    // No to the whole chat: the reply, as asked.
+    await page.getByRole("button", { name: "No, solo este mensaje" }).click();
+    await expect(page.getByTestId("paste-upsell")).toHaveCount(0);
 
     // The reply to send on its own, its explanation apart.
     await expect(page.locator(".paste-reply__text")).toHaveText(
@@ -134,27 +157,29 @@ test.describe("what to reply", () => {
     expect(sent).toMatchObject({
       kind: "paste",
       language: "es",
-      intent: "yes",
     });
     expect(sent.digest.transcript).toBe(
       "Person A: ¿Sigue en pie lo del sábado? Llámame al [phone]",
     );
     expect(sent.history).toEqual([{ role: "user", content: "vale, a las 8" }]);
 
-    // Another version: the same input again.
+    // Another version: the same input again, and no second question.
     await page.getByRole("button", { name: "Otra versión" }).click();
     await expect.poll(() => calls.length).toBe(2);
     expect(JSON.parse(calls[1].postData()).data).toEqual(sent);
-
-    // The way on to a reply that knows the whole chat.
-    await page
-      .getByRole("link", { name: /¿Quieres que conozca todo el chat\?/ })
-      .click();
-    await expect(page.locator("#dropzone-slot")).toBeInViewport();
+    // Asked once a visit: the next reply comes straight.
+    await page.getByRole("button", { name: "Sugerir respuesta" }).click();
+    await expect.poll(() => calls.length).toBe(3);
+    await expect(page.getByTestId("paste-upsell")).toHaveCount(0);
+    await expect(page.locator("#dropzone-slot")).toBeHidden();
 
     const events = await gaEvents(page);
     const named = (name) => events.filter((e) => e.name === name);
     expect(named("reply_paste_start")).toHaveLength(1);
+    expect(named("reply_paste_upsell").map((e) => e.params)).toEqual([
+      expect.objectContaining({ action: "shown", has_draft: true }),
+      expect.objectContaining({ action: "no", has_draft: true }),
+    ]);
     expect(named("reply_paste_shown")[0].params).toMatchObject({
       outcome: "answer",
       has_draft: true,
@@ -184,6 +209,9 @@ test.describe("what to reply", () => {
         ].join("\n"),
       );
     await page.getByRole("button", { name: "Suggerisci una risposta" }).click();
+    // Escape closes the question like "no": the reply comes.
+    await expect(page.getByTestId("paste-upsell")).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(page.locator(".paste-reply__text")).toHaveText(
       "Certo, ci vediamo sabato!",
     );
@@ -208,7 +236,9 @@ test.describe("what to reply", () => {
     const message = page.getByLabel("The message(s) you got");
     await message.fill("I want to die");
     await page.getByRole("button", { name: "Suggest a reply" }).click();
+    // Support first, with no question about the whole chat.
     await expect(page.locator(".paste-reply__support")).toBeVisible();
+    await expect(page.getByTestId("paste-upsell")).toHaveCount(0);
     expect(calls).toHaveLength(0);
 
     await page.unroute("**/coachChatAi");
@@ -218,11 +248,18 @@ test.describe("what to reply", () => {
     });
     await message.fill("Still on for Saturday?");
     await page.getByRole("button", { name: "Suggest a reply" }).click();
+    // Yes, then the upload flow closed with no chat: the reply after all.
+    await page.getByRole("button", { name: "Yes, upload my chat" }).click();
+    await page.getByTestId("upload-flow-close").click();
     await expect(page.locator(".paste-reply__error")).toContainText(
       "used today's free replies",
     );
     await expect(
       page.getByRole("link", { name: "More replies with Pro" }),
     ).toBeVisible();
+    const actions = (await gaEvents(page))
+      .filter((e) => e.name === "reply_paste_upsell")
+      .map((e) => e.params.action);
+    expect(actions).toEqual(["shown", "yes", "upload_closed"]);
   });
 });

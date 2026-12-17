@@ -2672,12 +2672,12 @@ export default {
       "WhatsAnalyze is an independent open-source project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "Your answer",
-    pasteIntent_yes: "Yes",
-    pasteIntent_no: "No",
-    pasteIntent_unsure: "Not sure",
+    upsellTitle: "Upload the whole chat instead?",
+    upsellText:
+      "With the whole chat, the AI knows your history and how you two write, so the reply fits much better. It takes about a minute.",
+    upsellYes: "Yes, upload my chat",
+    upsellNo: "No, just this message",
     pastePro: "More replies with Pro",
-    pasteMore: "Want it to know the whole chat? Upload it",
     pasteAgain: "Another version",
     pasteCopied: "Copied ✓",
     pasteCopy: "Copy",
@@ -2690,7 +2690,6 @@ export default {
     pasteThinking: "Writing a reply…",
     pasteNote:
       "Numbers, emails, links and senders' names are removed before the AI reads it. Names inside a message are sent as written. A few free replies a day.",
-    pasteUpgrade: "Get a reply that knows your whole chat",
     navLabel: "What should I reply?",
     seoTitle:
       "What Should I Reply? Paste the Message, Get a Reply – WhatsAnalyze",
@@ -2812,9 +2811,7 @@ export default {
     faq6A:
       "If your chat or your question points to abuse, threats or self-harm, the coach doesn't write a reply; it shows support resources instead. If you or someone else is in danger, call your local emergency number now.",
     ctaTitle: "Find the words, then make them yours",
-    ctaButton: "Drop your chat",
-    ctaNote:
-      "Read in your browser · Saved only on this device, unless you say no",
+    ctaButton: "Paste a message",
     disclaimer:
       "WhatsAnalyze is an independent project, not affiliated with WhatsApp or Meta. The coach's suggestions are for reflection, not professional advice.",
   },

@@ -658,6 +658,27 @@ export const analyticsTools = {
     trackEvent("reply_paste_shown", { outcome, has_draft: draft });
   },
 
+  /**
+   * The "upload the whole chat instead?" question before a pasted reply,
+   * and where it led: `shown`; `no` or `closed` (the reply is made);
+   * `yes` (the upload flow opens); `upload_closed` (flow closed with no
+   * chat, so the reply is made); `chat_read` (a chat was read, on to the
+   * coach); `left` (the page was left with the question or flow open).
+   */
+  replyPasteUpsell(
+    action:
+      | "shown"
+      | "no"
+      | "closed"
+      | "yes"
+      | "upload_closed"
+      | "chat_read"
+      | "left",
+    draft: boolean,
+  ) {
+    trackEvent("reply_paste_upsell", { action, has_draft: draft });
+  },
+
   /** The suggested reply was copied. Whether there was a draft, never the text. */
   replyPasteCopy(draft: boolean) {
     trackEvent("reply_paste_copy", { has_draft: draft });

@@ -2691,12 +2691,12 @@ export default {
       "WhatsAnalyze es un proyecto de código abierto independiente y no está afiliado, respaldado ni patrocinado por WhatsApp o Meta.",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "Tu respuesta",
-    pasteIntent_yes: "Sí",
-    pasteIntent_no: "No",
-    pasteIntent_unsure: "No lo sé",
+    upsellTitle: "¿Mejor subir el chat completo?",
+    upsellText:
+      "Con el chat completo, la IA conoce vuestra historia y cómo os escribís, así que la respuesta encaja mucho mejor. Tarda un minuto.",
+    upsellYes: "Sí, subir mi chat",
+    upsellNo: "No, solo este mensaje",
     pastePro: "Más respuestas con Pro",
-    pasteMore: "¿Quieres que conozca todo el chat? Súbelo",
     pasteAgain: "Otra versión",
     pasteCopied: "Copiado ✓",
     pasteCopy: "Copiar",
@@ -2709,7 +2709,6 @@ export default {
     pasteThinking: "Escribiendo una respuesta…",
     pasteNote:
       "Los números, correos, enlaces y los nombres de quien escribe se quitan antes de que la IA lo lea. Los nombres dentro de un mensaje se envían tal cual. Algunas respuestas gratis al día.",
-    pasteUpgrade: "Una respuesta que conoce todo tu chat",
     navLabel: "¿Qué le respondo?",
     seoTitle:
       "¿Qué le respondo? Pega el mensaje y recibe una respuesta – WhatsAnalyze",
@@ -2831,9 +2830,7 @@ export default {
     faq6A:
       "Si tu chat o tu pregunta apuntan a maltrato, amenazas o autolesiones, el coach no escribe una respuesta, sino que muestra recursos de ayuda. Si tú u otra persona estáis en peligro, llama ahora al número de emergencias (112 en Europa).",
     ctaTitle: "Encuentra las palabras y hazlas tuyas",
-    ctaButton: "Sube tu chat",
-    ctaNote:
-      "Se lee en tu navegador · Guardado solo en este dispositivo, si quieres",
+    ctaButton: "Pegar un mensaje",
     disclaimer:
       "WhatsAnalyze es un proyecto independiente, sin relación con WhatsApp ni Meta. Las sugerencias del coach son para reflexionar, no asesoramiento profesional.",
   },

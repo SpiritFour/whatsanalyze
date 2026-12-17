@@ -495,18 +495,7 @@ export interface CoachOptions {
   excerpts?: string;
   /** The lines carry message IDs ("[m12] …"): ask for citations. */
   cite?: boolean;
-  /** A paste's reply, picked by the reader: say yes, say no, or not sure. */
-  intent?: PasteIntent;
 }
-
-export const PASTE_INTENTS = ["yes", "no", "unsure"] as const;
-export type PasteIntent = (typeof PASTE_INTENTS)[number];
-const INTENT_LINES: Record<PasteIntent, string> = {
-  yes: "The reader wants to say yes, or agree.",
-  no: "The reader wants to say no, or decline, kindly.",
-  unsure:
-    "The reader isn't sure yet: reply without committing to yes or no, and say when they'll know if it fits.",
-};
 
 /**
  * Reply help for pasted message(s) and nothing else: no chat, so nothing to
@@ -518,7 +507,6 @@ function buildPastePrompt(
   digest: ChatDigest,
   language: AiLanguage,
   history: CoachTurn[],
-  intent?: PasteIntent,
 ): { system: string; messages: CoachTurn[] } {
   const draft = history[history.length - 1]?.content.trim() ?? "";
   const system = [
@@ -534,9 +522,7 @@ function buildPastePrompt(
     draft
       ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."
       : "The reader has no draft. Start with a short, natural reply they could send as it is, in a friendly everyday tone.",
-    intent
-      ? INTENT_LINES[intent]
-      : "If they ask a yes-or-no question, assume yes, and say in the explanation that you did and that they can tap the 'No' button above for a no.",
+    "If they ask a yes-or-no question, assume yes, and say in the explanation that you did, so the reader can add a draft with a no instead.",
     "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
     `Write in ${AI_LANGUAGES[language]}.`,
@@ -574,7 +560,7 @@ export function buildCoachPrompt(
   options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
   if (kind === "paste") {
-    return buildPastePrompt(digest, language, history, options.intent);
+    return buildPastePrompt(digest, language, history);
   }
   const cite = !!options.cite;
   const system = [

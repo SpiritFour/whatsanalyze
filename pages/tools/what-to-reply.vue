@@ -6,26 +6,20 @@
       :title="t('situationWhatToReply.heroTitle')"
       :subtitle="t('situationWhatToReply.heroSubtitle')"
     >
-      <!-- No export needed for one message; the upload below is the reply
-           that knows the whole chat. -->
-      <PasteReply />
-      <h2 class="hero-upload">
-        {{ t("situationWhatToReply.pasteUpgrade") }}
-      </h2>
-      <!-- The coach lives under an AI reading on the AI page, so the upload is
-           here and the visitor goes on as soon as the chat is read. A chat
-           restored from earlier in this visit only offers the button, so
-           coming back to this page doesn't bounce anyone straight on. -->
-      <div
-        id="dropzone-slot"
-        @change.capture="acted = true"
-        @drop.capture="acted = true"
-        @click.capture="acted = true"
-      >
+      <!-- No export needed for one message. Before the first reply the paste
+           box offers the whole chat instead; a yes opens this upload box's
+           flow, shown from then on so reading the chat shows. The coach lives
+           under an AI reading on the AI page, so the visitor goes on as soon
+           as the chat is read. A chat restored from earlier in this visit
+           only offers the button, so coming back doesn't bounce anyone on. -->
+      <PasteReply ref="paste" @upload="openUpload" />
+      <div v-show="uploading" id="dropzone-slot" class="hero-upload">
         <ToolDropzone
+          ref="dropzone"
           tool-type="ai"
           title="uploadFlow.titles.whatToReply"
           @analyzed="onAnalyzed"
+          @dismiss="paste?.uploadClosed()"
         />
       </div>
       <div v-if="chatReady" class="hero-next">
@@ -142,8 +136,7 @@
     <LandingCta
       :title="t('situationWhatToReply.ctaTitle')"
       :cta-text="t('situationWhatToReply.ctaButton')"
-      cta-to="#dropzone-slot"
-      :note="t('situationWhatToReply.ctaNote')"
+      cta-to="#paste-reply"
       :disclaimer="t('situationWhatToReply.disclaimer')"
       @click="onCtaClick"
     />
@@ -151,14 +144,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
 import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
-import { scrollToDropzone } from "~/composables/useToolPage";
 import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 
 /** This page in analytics: the saved-chat offer and the CTA clicks. */
@@ -188,19 +180,32 @@ const price = computed(() => formatPrice(SUBSCRIPTION_PRICE, locale.value));
 const coachPath = computed(() =>
   localePath({ path: "/tools/ai-chat-analyzer", query: COACH_QUERY }),
 );
-const acted = ref(false);
+const paste = ref<InstanceType<typeof PasteReply> | null>(null);
+const dropzone = ref<{ chooseFile: () => void } | null>(null);
+/** Yes to the whole chat: the upload box shows, its flow open. */
+const uploading = ref(false);
 const chatReady = ref(false);
+
+async function openUpload() {
+  uploading.value = true;
+  await nextTick();
+  dropzone.value?.chooseFile();
+}
 
 // The AI page picks the parsed chat up from shared state.
 function onAnalyzed() {
   chatReady.value = true;
-  if (acted.value) navigateTo(coachPath.value);
+  if (!uploading.value) return;
+  paste.value?.chatRead();
+  navigateTo(coachPath.value);
 }
 
 const trackContinue = () => analyticsTools.ctaClick(SOURCE, "ai");
 
 function onCtaClick() {
-  scrollToDropzone();
+  document
+    .getElementById("paste-reply")
+    ?.scrollIntoView({ behavior: "smooth", block: "center" });
   analyticsTools.ctaClick(SOURCE, "other");
 }
 
@@ -276,11 +281,7 @@ useToolSchema({ faqItems: faq });
 
 <style lang="scss" scoped>
 .hero-upload {
-  margin-top: clamp(2rem, 5vw, 3rem);
-  margin-bottom: 1rem;
-  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-  font-weight: 700;
-  text-align: center;
+  margin-top: 1.5rem;
 }
 
 .hero-next {

@@ -2515,12 +2515,12 @@ export default {
       "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關，也未獲其認可或贊助。",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "你的回答",
-    pasteIntent_yes: "好",
-    pasteIntent_no: "不要",
-    pasteIntent_unsure: "還不確定",
+    upsellTitle: "改為上傳整段聊天？",
+    upsellText:
+      "有了整段聊天，AI 會了解你們的來龍去脈和說話方式，回覆會貼切得多。大約只要一分鐘。",
+    upsellYes: "好，上傳我的聊天",
+    upsellNo: "不用，只要這則訊息",
     pastePro: "用 Pro 取得更多回覆",
-    pasteMore: "想讓它了解整段聊天嗎？上傳聊天",
     pasteAgain: "換個版本",
     pasteCopied: "已複製 ✓",
     pasteCopy: "複製",
@@ -2533,7 +2533,6 @@ export default {
     pasteThinking: "正在撰寫回覆…",
     pasteNote:
       "AI 讀取前，電話號碼、電子郵件、連結和傳送者名字都會被移除。訊息內文裡的名字會照原樣傳送。每天有幾次免費回覆。",
-    pasteUpgrade: "取得了解整段聊天的回覆",
     navLabel: "我該怎麼回覆？",
     seoTitle: "我該怎麼回覆？貼上訊息，立即取得回覆 – WhatsAnalyze",
     seoDescription:
@@ -2652,8 +2651,7 @@ export default {
     faq6A:
       "如果你的聊天或問題指向辱罵、威脅或自我傷害，教練不會撰寫回覆，而是改為顯示支援資源。如果你或其他人身處危險，請立即撥打當地的緊急電話。",
     ctaTitle: "找到合適的措辭，再讓它成為你的話",
-    ctaButton: "上傳你的聊天",
-    ctaNote: "在瀏覽器中讀取 · 除非你拒絕，否則只保存在這台裝置上",
+    ctaButton: "貼上訊息",
     disclaimer:
       "WhatsAnalyze 是獨立專案，與 WhatsApp 或 Meta 無關。教練的建議僅供反思，不構成專業建議。",
   },

@@ -2642,12 +2642,12 @@ export default {
       "WhatsAnalyze è un progetto open source indipendente e non è affiliato, approvato o sponsorizzato da WhatsApp o Meta.",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "La tua risposta",
-    pasteIntent_yes: "Sì",
-    pasteIntent_no: "No",
-    pasteIntent_unsure: "Non so",
+    upsellTitle: "Vuoi caricare tutta la chat?",
+    upsellText:
+      "Con tutta la chat l'IA conosce la vostra storia e come vi scrivete, quindi la risposta è molto più adatta. Ci vuole circa un minuto.",
+    upsellYes: "Sì, carica la chat",
+    upsellNo: "No, solo questo messaggio",
     pastePro: "Più risposte con Pro",
-    pasteMore: "Vuoi che conosca tutta la chat? Caricala",
     pasteAgain: "Un'altra versione",
     pasteCopied: "Copiato ✓",
     pasteCopy: "Copia",
@@ -2660,7 +2660,6 @@ export default {
     pasteThinking: "Sto scrivendo una risposta…",
     pasteNote:
       "Numeri, email, link e i nomi di chi scrive vengono rimossi prima che l'IA lo legga. I nomi dentro un messaggio vengono inviati così come sono. Qualche risposta gratis al giorno.",
-    pasteUpgrade: "Una risposta che conosce tutta la tua chat",
     navLabel: "Cosa rispondere?",
     seoTitle:
       "Cosa rispondere? Incolla il messaggio e ricevi una risposta – WhatsAnalyze",
@@ -2783,9 +2782,7 @@ export default {
     faq6A:
       "Se la tua chat o la tua domanda fanno pensare a violenza, minacce o autolesionismo, il coach non scrive una risposta: mostra risorse di supporto. Se tu o qualcun altro siete in pericolo, chiama subito il numero di emergenza (112).",
     ctaTitle: "Trova le parole, poi falle tue",
-    ctaButton: "Carica la chat",
-    ctaNote:
-      "Letta nel tuo browser · Salvata solo su questo dispositivo, se vuoi",
+    ctaButton: "Incolla un messaggio",
     disclaimer:
       "WhatsAnalyze è un progetto indipendente, non affiliato a WhatsApp o Meta. I suggerimenti del coach servono a riflettere e non sono una consulenza professionale.",
   },

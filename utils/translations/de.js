@@ -2713,12 +2713,12 @@ export default {
       "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
   },
   situationWhatToReply: {
-    pasteIntentLabel: "Deine Antwort",
-    pasteIntent_yes: "Ja",
-    pasteIntent_no: "Nein",
-    pasteIntent_unsure: "Weiß noch nicht",
+    upsellTitle: "Lieber den ganzen Chat hochladen?",
+    upsellText:
+      "Mit dem ganzen Chat kennt die KI eure Geschichte und wie ihr schreibt, und die Antwort passt viel besser. Das dauert etwa eine Minute.",
+    upsellYes: "Ja, Chat hochladen",
+    upsellNo: "Nein, nur diese Nachricht",
     pastePro: "Mehr Antworten mit Pro",
-    pasteMore: "Soll sie den ganzen Chat kennen? Lade ihn hoch",
     pasteAgain: "Andere Version",
     pasteCopied: "Kopiert ✓",
     pasteCopy: "Kopieren",
@@ -2731,7 +2731,6 @@ export default {
     pasteThinking: "Antwort wird geschrieben…",
     pasteNote:
       "Nummern, E-Mails, Links und die Namen der Absender werden entfernt, bevor die KI liest. Namen in einer Nachricht gehen so raus, wie sie dastehen. Ein paar kostenlose Antworten pro Tag.",
-    pasteUpgrade: "Eine Antwort, die euren ganzen Chat kennt",
     navLabel: "Was soll ich antworten?",
     seoTitle:
       "Was soll ich antworten? Nachricht einfügen, Antwort bekommen – WhatsAnalyze",
@@ -2854,9 +2853,7 @@ export default {
     faq6A:
       "Wenn dein Chat oder deine Frage auf Gewalt, Drohungen oder Selbstverletzung hindeutet, schreibt der Coach keine Antwort, sondern zeigt Hilfsangebote. Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112) an.",
     ctaTitle: "Finde die Worte, und mach sie zu deinen",
-    ctaButton: "Chat hochladen",
-    ctaNote:
-      "Gelesen in deinem Browser · Nur auf diesem Gerät gespeichert, wenn du willst",
+    ctaButton: "Nachricht einfügen",
     disclaimer:
       "WhatsAnalyze ist ein unabhängiges Projekt und nicht mit WhatsApp oder Meta verbunden. Die Vorschläge des Coaches sind zum Nachdenken gedacht, nicht als professionelle Beratung.",
   },
