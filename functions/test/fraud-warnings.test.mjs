@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { optIn, warnedSale } from "./fixtures/warnings.mjs";
+import {
+  linkOptIn,
+  optIn,
+  warnedLink,
+  warnedSale,
+} from "./fixtures/warnings.mjs";
 
 const require = createRequire(import.meta.url);
 const {
@@ -20,6 +25,10 @@ test("only an explicit, mode-specific protected opt-in can enable refunds", () =
     { autoRefunds: false },
     { plainCardLiability: "unknown" },
     { plainCardLiability: undefined },
+    { linkCardLiability: "unknown" },
+    { linkCardLiability: "varies" },
+    { linkCardLiability: true },
+    { linkCardLiability: null },
     { accountId: "" },
     { inbox: "public@example.test,other@example.test" },
     { livemode: true },
@@ -63,22 +72,83 @@ test("the EUR cap is inclusive and applies to the actual captured total", async 
   assert.equal(await check(warnedSale("pdf", 0)), null);
 });
 
-test("Link, wallets, possible liability shifts and unknown coverage need review", async () => {
+test("card-funded Link requires its own liability confirmation for either integration", async () => {
+  const linkOnly = { ...linkOptIn };
+  delete linkOnly.plainCardLiability;
+  assert.equal(await check(warnedSale(), linkOnly), null);
+  for (const form of ["direct", "wallet"]) {
+    const f = warnedLink(form);
+    assert.equal(await check(f, optIn), null);
+    assert.equal((await check(f, linkOnly)).charge, f.charge.id);
+    assert.equal((await check(f, linkOptIn)).amount, 1000);
+    assert.equal(await check(f, linkOptIn, f.charge.created), null);
+    assert.equal(await check(warnedLink(form, "pdf", 1001), linkOptIn), null);
+    assert.equal(
+      await check(f, { ...linkOptIn, accountId: "acct_other" }),
+      null,
+    );
+    f.warning.actionable = false;
+    assert.equal(await check(f, linkOptIn), null);
+  }
+});
+
+test("unknown, non-card, or conflicting Link evidence goes to review even with both confirmations", async () => {
+  for (const form of ["direct", "wallet"]) {
+    for (const group of [
+      undefined,
+      null,
+      "card",
+      "lfsg_001",
+      "lfsg_002",
+      "lfsg_003",
+      "lfsg_004",
+      "lfsg_999",
+    ]) {
+      const f = warnedLink(form);
+      f.link.funding_source_group = group;
+      assert.equal(await check(f, linkOptIn), null, String(group));
+    }
+    for (const change of [
+      (f) => (f.link.three_d_secure = { result: "authenticated" }),
+      (f) => (f.link.network_token = { used: true }),
+      (f) => (f.pi.managed_payments = { enabled: true }),
+      (f) => (f.charge.payment_method_details.paypal = {}),
+    ]) {
+      const f = warnedLink(form);
+      change(f);
+      assert.equal(await check(f, linkOptIn), null, String(change));
+    }
+  }
   for (const change of [
-    (f) => {
-      f.charge.payment_method_details = {
-        type: "link",
-        link: { funding_source_group: "card" },
-      };
-      f.pi.payment_method_types.push("link");
-    },
+    (f) => (f.charge.payment_method_details.card = f.card),
+    (f) => delete f.charge.payment_method_details.link,
+    (f) => (f.pi.payment_method_types = ["card"]),
+  ]) {
+    const f = warnedLink();
+    change(f);
+    assert.equal(await check(f, linkOptIn), null, String(change));
+  }
+  for (const change of [
+    (f) => (f.charge.payment_method_details.link = f.link),
+    (f) => (f.card.wallet.type = "apple_pay"),
+    (f) => (f.card.wallet.google_pay = {}),
+    (f) => (f.card.wallet.dynamic_last4 = "0000"),
+    (f) => (f.card.brand = f.card.network = "link"),
+    (f) => (f.card.funding = "unknown"),
+    (f) => (f.card.three_d_secure = { result: "authenticated" }),
+    (f) => (f.card.network_token.used = true),
+    (f) => delete f.card.network_token,
+  ]) {
+    const f = warnedLink("wallet");
+    change(f);
+    assert.equal(await check(f, linkOptIn), null, String(change));
+  }
+});
+
+test("other wallets, possible liability shifts and unknown coverage need review", async () => {
+  for (const change of [
     (f) => (f.charge.payment_method_details.link = {}),
     (f) => (f.card.brand = f.card.network = "link"),
-    (f) =>
-      (f.card.wallet = {
-        type: "link",
-        link: { funding_source_group: "card" },
-      }),
     (f) => (f.card.wallet = { type: "link" }),
     (f) => (f.card.wallet = { type: "apple_pay" }),
     (f) => delete f.card.wallet,
@@ -96,7 +166,7 @@ test("Link, wallets, possible liability shifts and unknown coverage need review"
   ]) {
     const f = warnedSale();
     change(f);
-    assert.equal(await check(f), null, String(change));
+    assert.equal(await check(f, linkOptIn), null, String(change));
   }
 });
 

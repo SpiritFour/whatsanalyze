@@ -32,9 +32,9 @@ switch and human decision. Neither path cancels a subscription.
 
 ## Optional automatic refunds
 
-Keep this off if the team cannot establish who bears fraud liability.
-Only an administrator can opt in. In the same document, set exactly these
-fields, using the test account and a sink first.
+Only an administrator can opt in. Use the test account and a mail sink
+first. Set the following fields in `fraudSettings/current`, including at
+least one of the two independent liability confirmations.
 
 | Field | Value |
 | --- | --- |
@@ -43,14 +43,42 @@ fields, using the test account and a sink first.
 | `accountId` | Exact Stripe account ID verified against the secret key |
 | `livemode` | Boolean matching the intended environment |
 | `maxEurCents` | Optional positive integer, default `1000` (€10 inclusive) |
-| `plainCardLiability` | `merchant` only after independently confirming no applicable fraud coverage for the eligible card class on this account |
+| `plainCardLiability` | Optional `merchant` for eligible ordinary cards only |
+| `linkCardLiability` | Optional `merchant` for eligible card-funded Link payments only, including both forms below |
 
-The last field is an explicit account-level attestation. Stripe's
-[warning status](https://docs.stripe.com/api/radar/early_fraud_warnings/object)
-alone cannot establish liability. If coverage varies within this class, is
-unknown, or may change, leave automatic refunds off. Disable them before
-changing protection arrangements. Every config edit starts a new window.
-Only charges and warnings created after that edit qualify.
+Confirm with Stripe that the merchant bears fraud liability for **every**
+eligible payment in each selected class on this account and mode. Omit the
+field if coverage is unknown, may vary by payment or could shift to another
+party. Existing ordinary-card settings leave Link on manual review. A
+missing confirmation for the payment's class or an invalid configuration
+still queues a private alert. Disable automatic refunds before changing
+accounts or protection arrangements and reassess both confirmations.
+Every edit starts a new window. Both the charge and the warning must be
+newer than that edit. Redelivery cannot upgrade a previous review decision.
+
+### Recognizing card-funded Link
+
+The [Charge](https://docs.stripe.com/api/charges/object?api-version=2026-08-26.dahlia)
+on the pinned Stripe API (`2026-08-26.dahlia`) identifies the
+[funding group](https://docs.stripe.com/payments/link/link-payment-methods)
+in `payment_method_details`. Only `lfsg_000` identifies cards.
+Neither that code nor an [actionable warning](https://docs.stripe.com/api/radar/early_fraud_warnings/object)
+establishes merchant liability. The direct Link response can hide the
+underlying card and authentication details. Leave `linkCardLiability`
+unset unless the independent confirmation covers that uncertainty across
+both [Link integrations](https://docs.stripe.com/payments/link/link-payment-integrations).
+
+- For `type=link`, a `link` object with just `funding_source_group=lfsg_000`
+  and `country` can qualify. Country does not establish coverage.
+- For `type=card` with `card.wallet.type=link`, require
+  `card.wallet.link.funding_source_group=lfsg_000`, no tokenized wallet
+  number and all the card checks below. A card type or brand alone is
+  insufficient.
+- Review missing, unfamiliar or non-card groups, conflicting details,
+  possible protection and other wallets in Stripe. Removing
+  `linkCardLiability` stops new Link attempts independently of plain cards.
+
+### Checks for both classes
 
 - Check read access to the account, warnings, Checkout sessions, invoices,
   [invoice payments](https://docs.stripe.com/api/invoice-payment/list),
@@ -61,15 +89,15 @@ Only charges and warnings created after that edit qualify.
   [currency conversion](https://docs.stripe.com/payments/currencies/localize-prices/adaptive-pricing?payment-ui=stripe-hosted),
   partial or split payments, disputes and any ambiguity. Any refund on
   the charge, even a pending one, blocks automatic action.
-- Only ordinary Visa or Mastercard credit or debit cards with matching
-  network, explicit non-use of network tokens, and null wallet and
+- Ordinary cards and Link wallets require Visa or Mastercard credit or
+  debit, a matching network, explicit non-use of network tokens and null
   [3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#disputed-payments)
-  details qualify. Always review [Link](https://docs.stripe.com/payments/link/link-payment-methods),
-  including card-wallet Link, other wallets and missing evidence.
-- Test both sides of the limit, an existing customer request, a pending
-  refund, a dispute, a delayed failure and a newer renewal. Verify access,
-  the billing portal and mail delivery before any separately authorized
-  live opt-in.
+  details. Ordinary cards must also have a null wallet.
+- Test both Link forms before and after the separate opt-in. Confirm that
+  an earlier alert stays review-only. Test both sides of the limit, an
+  existing customer request, a pending refund, a dispute, a delayed failure
+  and a newer renewal. Verify access, the billing portal and mail delivery
+  before any separately authorized live opt-in.
 
 ## Recovery and rollback
 

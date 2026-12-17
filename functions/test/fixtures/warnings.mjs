@@ -9,6 +9,22 @@ export const optIn = {
   plainCardLiability: "merchant",
 };
 
+export const linkOptIn = { ...optIn, linkCardLiability: "merchant" };
+
+export function warnedLink(form = "direct", kind = "pdf", amount = 1000) {
+  const f = warnedSale(kind, amount);
+  const link = { funding_source_group: "lfsg_000" };
+  if (form === "wallet") {
+    f.card.wallet = { type: "link", link, dynamic_last4: null };
+  } else {
+    assert.equal(form, "direct");
+    link.country = "DE";
+    f.charge.payment_method_details = { type: "link", link };
+    f.pi.payment_method_types.push("link");
+  }
+  return { ...f, link };
+}
+
 export function warnedSale(kind = "pdf", amount = 1000) {
   const f = sale(kind);
   const { charge, session, pi, stripe, payment, invoice } = f;

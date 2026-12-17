@@ -19,12 +19,17 @@ const policy = z.strictObject({
     .email()
     .refine((value) => replyAddress(value) === value),
   maxEurCents: z.number().int().positive().default(1000),
-  plainCardLiability: z.literal("merchant"),
+  plainCardLiability: z.literal("merchant").optional(),
+  linkCardLiability: z.literal("merchant").optional(),
 });
 
 export function warningPolicy(data: unknown, live: boolean) {
   const config = policy.safeParse(data).data;
-  return config && config.livemode === live ? config : undefined;
+  return config &&
+    config.livemode === live &&
+    (config.plainCardLiability || config.linkCardLiability)
+    ? config
+    : undefined;
 }
 
 // Connected clients should recheck affected access even when the separate
@@ -37,24 +42,58 @@ export async function watchWarningRefunds(live: boolean) {
   }
 }
 
-// Link can be a payment method or a card wallet. Neither its funding source
-// nor missing coverage fields say who bears the loss. Exclude all wallets,
-// tokenized cards, 3DS attempts, and incomplete or unfamiliar card details.
-function plainCard(charge: Stripe.Charge) {
-  const details = charge.payment_method_details;
-  const card = details?.card;
-  return (
-    details?.type === "card" &&
-    !details.link &&
-    card?.wallet === null &&
-    card.three_d_secure === null &&
-    card.network_token?.used === false &&
-    (card.brand === "visa" || card.brand === "mastercard") &&
-    card.network === card.brand &&
-    (card.funding === "credit" || card.funding === "debit") &&
-    !card.moto &&
-    !card.installments
-  );
+// Stripe's group identifies the funding source, never liability. Direct
+// Link doesn't expose the underlying card. Review unfamiliar Link fields.
+const linkFunding = z.strictObject({
+  funding_source_group: z.literal("lfsg_000"),
+});
+const directLink = linkFunding.extend({
+  country: z
+    .string()
+    .regex(/^[A-Z]{2}$/)
+    .nullish(),
+});
+const linkWallet = z.strictObject({
+  type: z.literal("link"),
+  link: linkFunding,
+  dynamic_last4: z.null().optional(),
+});
+
+function warningMethod(
+  details: Stripe.Charge["payment_method_details"],
+  config: z.infer<typeof policy>,
+) {
+  // Stripe sends one details object named after the actual method.
+  if (
+    !details ||
+    Object.keys(details).some((key) => key !== "type" && key !== details.type)
+  )
+    return null;
+  if (details.type === "link")
+    return config.linkCardLiability === "merchant" &&
+      directLink.safeParse(details.link).success
+      ? "link"
+      : null;
+
+  const card = details.card;
+  if (
+    details.type !== "card" ||
+    !card ||
+    card.three_d_secure !== null ||
+    card.network_token?.used !== false ||
+    (card.brand !== "visa" && card.brand !== "mastercard") ||
+    card.network !== card.brand ||
+    (card.funding !== "credit" && card.funding !== "debit") ||
+    card.moto ||
+    card.installments
+  )
+    return null;
+  if (card.wallet === null)
+    return config.plainCardLiability === "merchant" ? "card" : null;
+  return config.linkCardLiability === "merchant" &&
+    linkWallet.safeParse(card.wallet).success
+    ? "card.wallet.link"
+    : null;
 }
 
 // A PaymentIntent can be attached to invoices. Never infer the payment
@@ -123,6 +162,7 @@ export async function warningPurchase(
   const verified = await webPayment(stripe, source);
   if (!verified) return null;
   const { purchase, charge, pi } = verified;
+  const method = warningMethod(charge.payment_method_details, config);
   if (
     purchase.intent !== intent ||
     charge.id !== chargeId ||
@@ -137,6 +177,7 @@ export async function warningPurchase(
     charge.presentment_details ||
     pi.presentment_details ||
     charge.amount > config.maxEurCents ||
+    pi.managed_payments?.enabled ||
     pi.application ||
     pi.review ||
     charge.application ||
@@ -144,7 +185,7 @@ export async function warningPurchase(
     charge.transfer ||
     charge.source_transfer ||
     charge.application_fee ||
-    !plainCard(charge)
+    !method
   )
     return null;
 
@@ -164,5 +205,7 @@ export async function warningPurchase(
     disputes.data.length !== 0
   )
     return null;
-  return purchase;
+  // Both ordinary cards and Link wallets have type "card". The re-read
+  // after claiming the payment must still match the original class.
+  return { ...purchase, method };
 }
