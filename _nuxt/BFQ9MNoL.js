@@ -1,0 +1,1 @@
+import{U as e,h as t,q as n}from"./C2vgeIat.js";import{t as r}from"./xJIooq-o.js";var i={};function a(r,i){return e(),t(`p`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseP`});export{o as default};
