@@ -417,10 +417,13 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   assert.match(withDraft.system, /starting with "Por qué:"/);
   assert.match(withDraft.system, /never confrontational/);
   assert.doesNotMatch(withDraft.system, /The reader wants to say/);
+  // No intent picked: a yes it says it assumed.
+  assert.match(withDraft.system, /assume yes, and say in the explanation/);
   const yes = buildCoachPrompt(pasted, "en", "paste", ask(""), {
     intent: "no",
   });
   assert.match(yes.system, /The reader wants to say no/);
+  assert.doesNotMatch(yes.system, /assume yes/);
   assert.deepEqual(withDraft.messages, [
     {
       role: "user",
