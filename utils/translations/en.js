@@ -2,6 +2,8 @@ export default {
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
+    aboutDescription:
+      "Who makes WhatsAnalyze: a group of university friends who built a chat analyzer that keeps your chat on your device.",
     homeTitle: "WhatsApp Chat Analyzer with AI – Free Stats – WhatsAnalyze",
     homeDescription:
       "Free WhatsApp chat statistics, made in your browser: who writes most, when you talk, your words and emojis. Then ask the AI about it or save it as a PDF.",

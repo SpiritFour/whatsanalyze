@@ -415,6 +415,15 @@ function forgetOrigin() {
 export default {
   name: "Subscriptions",
   setup() {
+    const { t } = useI18n();
+    // Own title, so / alone ranks for "whatsapp chat analyzer" (#710).
+    const title = () => `${t("subscribePage.title")} – WhatsAnalyze`;
+    useSeoMeta({
+      title,
+      description: () => t("subscribePage.subtitle"),
+      ogTitle: title,
+      ogDescription: () => t("subscribePage.subtitle"),
+    });
     // The page is reachable under every locale prefix, so every link out of it
     // — and the reload after logging out — has to keep the reader's language.
     return { localePath: useLocalePath() };

@@ -1,5 +1,7 @@
 export default {
   seo: {
+    aboutDescription:
+      "WhatsAnalyze 的團隊：一群大學朋友，打造了讓聊天內容留在你裝置上的聊天分析器。",
     homeTitle: "WhatsApp 聊天分析工具 AI 版 – 免費統計 – WhatsAnalyze",
     homeDescription:
       "免費的 WhatsApp 聊天統計，在您的瀏覽器中完成：誰最常發言、你們通常何時聊天、常用的字詞和表情符號。接著可以問 AI 相關問題，或存成 PDF。",

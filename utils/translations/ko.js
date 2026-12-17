@@ -1,5 +1,7 @@
 export default {
   seo: {
+    aboutDescription:
+      "WhatsAnalyze를 만든 사람들: 채팅을 기기 밖으로 보내지 않는 채팅 분석기를 만든 대학 친구들입니다.",
     homeTitle: "AI로 보는 WhatsApp 채팅 분석기 – 무료 통계 – WhatsAnalyze",
     homeDescription:
       "브라우저에서 만드는 무료 WhatsApp 채팅 통계예요. 누가 가장 많이 보내는지, 언제 대화하는지, 자주 쓰는 단어와 이모지를 확인해 보세요. 그다음 AI에게 물어보거나 PDF로 저장할 수 있어요.",
