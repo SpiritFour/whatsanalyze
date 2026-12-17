@@ -107,7 +107,7 @@ can't stand in for these: iOS fails differently there (#554) or greys out
 files the `accept` list doesn't match.
 
 When GitHub has no macOS runner free, it cancels `simulator` or `taps`
-before they start; `ios-safari-retry.yml` then reruns them, up to twice.
+before they start; `ios-safari-retry.yml` then reruns them, up to three times.
 
 ## The iOS app
 
