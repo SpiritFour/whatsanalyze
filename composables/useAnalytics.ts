@@ -593,8 +593,8 @@ export const analyticsTools = {
   },
 
   /**
-   * "Did this feel true?" under a reading, once per reading. `reason` is one
-   * of the fixed chips on a thumbs down. Never the reading's text.
+   * "Did this feel true?" under a reading: the thumb, once per reading, sent at
+   * once so a thumbs down counts even without a reason. Never the reading's text.
    */
   aiReadingRated(rating: {
     rating: "up" | "down";
