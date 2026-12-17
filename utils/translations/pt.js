@@ -1138,6 +1138,7 @@ export default {
     messages: "{count} mensagens",
   },
   uploadFlow: {
+    cloudPrivateLine: "IA na nuvem · Anonimizada",
     skip: "Pular para o envio",
     reportTitle: "Veja as estatísticas do seu chat do {messenger}",
     direct: "Clique para enviar diretamente",
@@ -2645,27 +2646,36 @@ export default {
       "O WhatsAnalyze é um projeto de código aberto independente e não tem vínculo com o WhatsApp ou a Meta.",
   },
   situationWhatToReply: {
-    pasteMessageLabel: "A mensagem que recebeu",
+    pasteIntentLabel: "A sua resposta",
+    pasteIntent_yes: "Sim",
+    pasteIntent_no: "Não",
+    pasteIntent_unsure: "Não sei",
+    pastePro: "Mais respostas com o Pro",
+    pasteMore: "Quer que conheça a conversa toda? Carregue-a",
+    pasteAgain: "Outra versão",
+    pasteCopied: "Copiado ✓",
+    pasteCopy: "Copiar",
+    pasteDraftToggle: "Já tenho um rascunho",
+    pasteMessageLabel: "A(s) mensagem(ns) que recebeu",
     pasteMessagePlaceholder: "Cole aqui a mensagem",
     pasteDraftLabel: "O seu rascunho (opcional)",
     pasteDraftPlaceholder: "O que gostaria de dizer, mais ou menos",
     pasteButton: "Sugerir resposta",
     pasteThinking: "A escrever uma resposta…",
     pasteNote:
-      "Números de telefone, emails e links são removidos antes de a IA ler. Algumas respostas grátis por dia.",
+      "Números, emails, links e os nomes de quem escreve são removidos antes de a IA ler. Os nomes dentro de uma mensagem são enviados como estão. Algumas respostas grátis por dia.",
     pasteUpgrade: "Uma resposta que conhece toda a sua conversa",
     navLabel: "O que responder?",
     seoTitle:
       "O que responder? Cole a mensagem e receba uma resposta – WhatsAnalyze",
     seoDescription:
       "Cole a mensagem que recebeu e receba logo uma sugestão de resposta, sem exportar a conversa. Junte o seu rascunho e a IA torna-o mais calmo e claro. Para uma resposta que conhece toda a sua conversa do WhatsApp, carregue a conversa.",
-    ogTitle: "O que responder? Ajuda com a sua resposta no WhatsApp",
+    ogTitle: "O que responder? Cole a mensagem e receba uma resposta",
     ogDescription:
-      "Envie sua conversa do WhatsApp e receba ajuda com a resposta: uma versão mais calma e clara do que você quer dizer, de uma IA que leu a conversa.",
+      "Cole a mensagem que recebeu e receba logo uma sugestão de resposta, sem exportar a conversa. Junte o seu rascunho e a IA torna-o mais calmo e claro. Para uma resposta que conhece toda a sua conversa do WhatsApp, carregue a conversa.",
     heroEyebrow: "Ajuda para responder",
     heroTitle: "O que responder?",
-    heroSubtitle:
-      "A mensagem está aberta e não sabe o que responder. Cole-a aqui e receba logo uma resposta sugerida, sem exportar nada. Ou junte o seu rascunho e receba-o mais calmo e claro, com uma nota sobre o porquê.",
+    heroSubtitle: "Cole a mensagem e receba uma resposta pronta a enviar.",
     heroNote: "Algumas respostas grátis na nuvem · Mais com o Pro",
     continueButton: "Pedir ajuda para responder com esta conversa",
     offerChat: "Ajuda para responder a {name}",
@@ -2699,7 +2709,7 @@ export default {
     show4Text:
       "Não sabe o que uma mensagem quer dizer? Pergunte. O coach aponta para momentos da conversa e foi feito para avisar quando a conversa não dá a resposta.",
     stepsEyebrow: "Como chegar lá",
-    stepsTitle: "Da conversa à resposta",
+    stepsTitle: "Para uma resposta que conhece toda a sua conversa",
     step1Title: "Envie a conversa",
     step1Text:
       "Exporte a conversa no WhatsApp sem mídia, depois de chegar a mensagem a que quer responder, e arraste-a para a caixa acima. É lida no seu navegador.",
@@ -2759,13 +2769,13 @@ export default {
     faqTitle: "Perguntas sobre a ajuda para responder",
     faq1Q: "A IA consegue me dizer o que responder?",
     faq1A:
-      "Pode ajudar a chegar lá. Escreva uma versão aproximada do que quer dizer e o coach responde com uma versão mais calma e clara, com a sua voz e o tom habitual da conversa, e uma nota breve sobre o que mudou. Ou pergunte-lhe primeiro sobre a mensagem. A resposta continua a ser sua: mude o que não soar a si antes de a enviar.",
+      "Sim. Cole a mensagem que recebeu na caixa no topo e receba uma resposta pronta a enviar, ou junte o seu rascunho e receba-o mais calmo e claro, com uma breve nota sobre o porquê. Para uma resposta que conhece toda a conversa, carregue-a: assim o coach trabalha com a forma como vocês falam. A resposta continua a ser sua: mude o que não soar a si antes de a enviar.",
     faq2Q: "É grátis?",
     faq2A:
-      "Sim. No seu dispositivo, a análise e o coach rodam grátis no navegador, se ele suportar WebGPU. Na nuvem, a prévia grátis mostra parte da análise e vem com algumas respostas grátis do coach por dia, em qualquer celular. Com o Pro ({price} por mês), você recebe a análise completa e mais respostas do coach por dia.",
+      "Sim. Algumas respostas a uma mensagem colada são grátis todos os dias. No seu dispositivo, a análise e o coach funcionam grátis no navegador, se este suportar WebGPU. Na nuvem, a pré-visualização grátis mostra parte da análise e inclui algumas respostas grátis do coach por dia. Com o Pro ({price} por mês) tem a análise completa e mais respostas por dia.",
     faq3Q: "A IA vê a mensagem que acabei de receber?",
     faq3A:
-      "Só se ela estiver na sua exportação, então exporte a conversa depois que a mensagem chegar. A IA lê trechos da conversa inteira e sempre inclui as mensagens mais recentes. Se você salvou a conversa antes de a mensagem chegar, exporte de novo. Você também pode colar a mensagem na sua pergunta.",
+      "Se a colar na caixa no topo, sim: é tudo o que vê, sem exportar nada. Para uma resposta com contexto, exporte a conversa depois de a mensagem chegar e carregue-a. A IA lê excertos de toda a conversa e inclui sempre as mensagens mais recentes.",
     faq4Q: "A minha conversa é enviada para algum servidor?",
     faq4A:
       "A conversa é lida no seu navegador e salva só neste dispositivo, o que você pode desfazer. Com a IA no dispositivo, nada sai dele. Com a IA na nuvem, só são enviados trechos anonimizados e o que você escreve para o coach: os nomes da conversa são substituídos e os números de telefone, e-mails, links e IBANs são removidos. O provedor de IA não os usa para treino.",

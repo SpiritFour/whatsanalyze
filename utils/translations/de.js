@@ -1520,6 +1520,7 @@ export default {
     messages: "{count} Nachrichten",
   },
   uploadFlow: {
+    cloudPrivateLine: "Cloud-KI · Anonymisiert",
     skip: "Zum Upload",
     reportTitle: "Sieh dir die Statistik deines {messenger}-Chats an",
     direct: "Klicken, um direkt hochzuladen",
@@ -2712,27 +2713,37 @@ export default {
       "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
   },
   situationWhatToReply: {
-    pasteMessageLabel: "Die Nachricht, die du bekommen hast",
+    pasteIntentLabel: "Deine Antwort",
+    pasteIntent_yes: "Ja",
+    pasteIntent_no: "Nein",
+    pasteIntent_unsure: "Weiß noch nicht",
+    pastePro: "Mehr Antworten mit Pro",
+    pasteMore: "Soll sie den ganzen Chat kennen? Lade ihn hoch",
+    pasteAgain: "Andere Version",
+    pasteCopied: "Kopiert ✓",
+    pasteCopy: "Kopieren",
+    pasteDraftToggle: "Ich habe schon einen Entwurf",
+    pasteMessageLabel: "Die Nachricht(en), die du bekommen hast",
     pasteMessagePlaceholder: "Nachricht hier einfügen",
     pasteDraftLabel: "Dein Entwurf (optional)",
     pasteDraftPlaceholder: "Was du ungefähr sagen willst",
     pasteButton: "Antwort vorschlagen",
     pasteThinking: "Antwort wird geschrieben…",
     pasteNote:
-      "Telefonnummern, E-Mails und Links werden entfernt, bevor die KI liest. Ein paar kostenlose Antworten pro Tag.",
+      "Nummern, E-Mails, Links und die Namen der Absender werden entfernt, bevor die KI liest. Namen in einer Nachricht gehen so raus, wie sie dastehen. Ein paar kostenlose Antworten pro Tag.",
     pasteUpgrade: "Eine Antwort, die euren ganzen Chat kennt",
     navLabel: "Was soll ich antworten?",
     seoTitle:
       "Was soll ich antworten? Nachricht einfügen, Antwort bekommen – WhatsAnalyze",
     seoDescription:
       "Füge die Nachricht ein, die du bekommen hast, und erhalte sofort einen Antwortvorschlag, ganz ohne Chat-Export. Mit deinem Entwurf macht die KI ihn ruhiger und klarer. Für eine Antwort, die euren ganzen WhatsApp-Chat kennt, lade den Chat hoch.",
-    ogTitle: "Was soll ich antworten? Hilfe bei deiner WhatsApp-Antwort",
+    ogTitle: "Was soll ich antworten? Nachricht einfügen, Antwort bekommen",
     ogDescription:
-      "Lade deinen WhatsApp-Chat und hol dir Hilfe bei der Antwort: eine ruhigere, klarere Fassung von dem, was du sagen willst, von einer KI, die euren Chat gelesen hat.",
+      "Füge die Nachricht ein, die du bekommen hast, und erhalte sofort einen Antwortvorschlag, ganz ohne Chat-Export. Mit deinem Entwurf macht die KI ihn ruhiger und klarer. Für eine Antwort, die euren ganzen WhatsApp-Chat kennt, lade den Chat hoch.",
     heroEyebrow: "Hilfe beim Antworten",
     heroTitle: "Was soll ich antworten?",
     heroSubtitle:
-      "Die Nachricht ist offen und du weißt nicht, was du antworten sollst. Füge sie hier ein und bekomm sofort einen Antwortvorschlag, ohne Export. Oder schreib deinen Entwurf dazu und bekomm ihn ruhiger und klarer zurück, mit einer Notiz, warum.",
+      "Füge die Nachricht ein und bekomm eine Antwort, die du abschicken kannst.",
     heroNote: "Ein paar kostenlose Cloud-Antworten · Mehr mit Pro",
     continueButton: "Mit diesem Chat Hilfe beim Antworten holen",
     offerChat: "Hilfe beim Antworten an {name}",
@@ -2766,7 +2777,7 @@ export default {
     show4Text:
       "Du weißt nicht, wie eine Nachricht gemeint ist? Frag. Der Coach verweist auf Momente in eurem Chat und soll es sagen, wenn der Chat darauf keine Antwort gibt.",
     stepsEyebrow: "So kommst du hin",
-    stepsTitle: "Vom Chat zur Antwort",
+    stepsTitle: "Für eine Antwort, die euren ganzen Chat kennt",
     step1Title: "Chat hochladen",
     step1Text:
       "Exportiere den Chat in WhatsApp ohne Medien, nachdem die Nachricht da ist, auf die du antworten willst, und zieh ihn oben in das Feld. Er wird in deinem Browser gelesen.",
@@ -2826,13 +2837,13 @@ export default {
     faqTitle: "Fragen zur Hilfe beim Antworten",
     faq1Q: "Kann mir eine KI sagen, was ich antworten soll?",
     faq1A:
-      "Sie kann dir helfen, dahin zu kommen. Schreib grob, was du sagen willst, und der Coach gibt es dir ruhiger und klarer zurück, in deinem Ton und dem üblichen Ton eures Chats, mit einer kurzen Erklärung, was sich geändert hat. Oder frag ihn zuerst zur Nachricht. Die Antwort bleibt deine: Ändere alles, was nicht nach dir klingt, bevor du sie abschickst.",
+      "Ja. Füge die Nachricht oben ins Feld ein und bekomm eine Antwort, die du abschicken kannst, oder schreib deinen Entwurf dazu und bekomm ihn ruhiger und klarer zurück, mit einer kurzen Notiz, warum. Für eine Antwort, die euren ganzen Chat kennt, lade ihn hoch: Dann arbeitet der Coach damit, wie ihr miteinander schreibt. Die Antwort bleibt deine: Ändere alles, was nicht nach dir klingt, bevor du sie abschickst.",
     faq2Q: "Ist das kostenlos?",
     faq2A:
-      "Ja. Auf deinem Gerät laufen Auswertung und Coach kostenlos im Browser, wenn er WebGPU unterstützt. In der Cloud zeigt die kostenlose Vorschau einen Teil der Auswertung und bringt ein paar kostenlose Coach-Antworten pro Tag mit, auf jedem Handy. Mit Pro ({price} im Monat) bekommst du die vollständige Auswertung und mehr Coach-Antworten pro Tag.",
+      "Ja. Ein paar Antworten auf eine eingefügte Nachricht sind jeden Tag kostenlos. Auf deinem Gerät laufen Auswertung und Coach kostenlos im Browser, wenn er WebGPU kann. In der Cloud zeigt die kostenlose Vorschau einen Teil der Auswertung, mit ein paar kostenlosen Coach-Antworten pro Tag. Mit Pro ({price} im Monat) bekommst du die ganze Auswertung und mehr Antworten pro Tag.",
     faq3Q: "Sieht die KI die Nachricht, die ich gerade bekommen habe?",
     faq3A:
-      "Nur wenn sie in deinem Export steckt. Exportiere den Chat also, nachdem die Nachricht angekommen ist. Die KI liest Ausschnitte aus dem ganzen Chat und nimmt die neuesten Nachrichten immer mit. Hast du den Chat gespeichert, bevor die Nachricht kam, exportiere ihn neu. Du kannst die Nachricht auch in deine Frage kopieren.",
+      "Wenn du sie oben ins Feld einfügst, ja: Dann sieht sie nur diese Nachricht, ganz ohne Export. Für eine Antwort mit Zusammenhang exportiere den Chat, nachdem die Nachricht angekommen ist, und lade ihn hoch. Die KI liest Ausschnitte aus dem ganzen Chat und immer die neuesten Nachrichten.",
     faq4Q: "Wird mein Chat hochgeladen?",
     faq4A:
       "Dein Chat wird in deinem Browser gelesen und nur auf diesem Gerät gespeichert, und das kannst du rückgängig machen. Mit der KI auf dem Gerät verlässt nichts dein Gerät. Mit der Cloud-KI werden nur anonymisierte Ausschnitte und deine Nachrichten an den Coach gesendet: Die Namen aus dem Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",

@@ -658,6 +658,11 @@ export const analyticsTools = {
     trackEvent("reply_paste_shown", { outcome, has_draft: draft });
   },
 
+  /** The suggested reply was copied. Whether there was a draft, never the text. */
+  replyPasteCopy(draft: boolean) {
+    trackEvent("reply_paste_copy", { has_draft: draft });
+  },
+
   /** A cited message was opened in the chat view. */
   aiCoachCitationOpen(mode: "local" | "cloud") {
     trackEvent("ai_coach_citation_open", { ai_mode: mode });

@@ -1151,6 +1151,7 @@ export default {
     messages: "{count} messages",
   },
   uploadFlow: {
+    cloudPrivateLine: "IA dans le cloud · Anonymisée",
     skip: "Passer à l’import",
     reportTitle: "Vois les statistiques de ton chat {messenger}",
     direct: "Clique pour importer directement",
@@ -2672,27 +2673,37 @@ export default {
       "WhatsAnalyze est un projet open source indépendant sans affiliation, approbation ou parrainage par WhatsApp ou Meta.",
   },
   situationWhatToReply: {
-    pasteMessageLabel: "Le message reçu",
+    pasteIntentLabel: "Votre réponse",
+    pasteIntent_yes: "Oui",
+    pasteIntent_no: "Non",
+    pasteIntent_unsure: "Je ne sais pas",
+    pastePro: "Plus de réponses avec Pro",
+    pasteMore:
+      "Vous voulez qu'elle connaisse toute la conversation ? Importez-la",
+    pasteAgain: "Une autre version",
+    pasteCopied: "Copié ✓",
+    pasteCopy: "Copier",
+    pasteDraftToggle: "J'ai déjà un brouillon",
+    pasteMessageLabel: "Le ou les messages reçus",
     pasteMessagePlaceholder: "Collez le message ici",
     pasteDraftLabel: "Votre brouillon (facultatif)",
     pasteDraftPlaceholder: "Ce que vous voulez dire, à peu près",
     pasteButton: "Suggérer une réponse",
     pasteThinking: "Rédaction de la réponse…",
     pasteNote:
-      "Les numéros de téléphone, e-mails et liens sont retirés avant que l'IA le lise. Quelques réponses gratuites par jour.",
+      "Les numéros, e-mails, liens et noms des expéditeurs sont retirés avant que l'IA le lise. Les noms écrits dans un message sont envoyés tels quels. Quelques réponses gratuites par jour.",
     pasteUpgrade: "Une réponse qui connaît toute votre conversation",
     navLabel: "Quoi répondre ?",
     seoTitle:
       "Quoi répondre ? Collez le message, recevez une réponse – WhatsAnalyze",
     seoDescription:
       "Collez le message reçu et obtenez tout de suite une suggestion de réponse, sans exporter la conversation. Ajoutez votre brouillon et l'IA le rend plus calme et plus clair. Pour une réponse qui connaît toute votre conversation WhatsApp, importez-la.",
-    ogTitle: "Quoi répondre ? De l'aide pour votre réponse WhatsApp",
+    ogTitle: "Quoi répondre ? Collez le message, recevez une réponse",
     ogDescription:
-      "Importez votre conversation WhatsApp et obtenez de l'aide pour répondre : une version plus calme et plus claire de ce que vous voulez dire, par une IA qui a lu votre conversation.",
+      "Collez le message reçu et obtenez tout de suite une suggestion de réponse, sans exporter la conversation. Ajoutez votre brouillon et l'IA le rend plus calme et plus clair. Pour une réponse qui connaît toute votre conversation WhatsApp, importez-la.",
     heroEyebrow: "De l'aide pour répondre",
     heroTitle: "Quoi répondre ?",
-    heroSubtitle:
-      "Le message est ouvert et vous ne savez pas quoi répondre. Collez-le ici et recevez tout de suite une suggestion de réponse, sans export. Ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une note expliquant pourquoi.",
+    heroSubtitle: "Collez le message et recevez une réponse prête à envoyer.",
     heroNote: "Quelques réponses cloud gratuites · Plus avec Pro",
     continueButton: "Obtenir de l'aide pour répondre avec cette conversation",
     offerChat: "De l'aide pour répondre à {name}",
@@ -2726,7 +2737,7 @@ export default {
     show4Text:
       "Vous ne savez pas ce qu'un message veut dire ? Demandez. Le coach renvoie à des moments de votre conversation, et il est conçu pour le dire quand la conversation ne répond pas.",
     stepsEyebrow: "Comment y arriver",
-    stepsTitle: "De votre conversation à une réponse",
+    stepsTitle: "Pour une réponse qui connaît toute votre conversation",
     step1Title: "Importez votre conversation",
     step1Text:
       "Exportez la conversation depuis WhatsApp sans médias, une fois arrivé le message auquel vous voulez répondre, puis déposez-la ci-dessus. Elle est lue dans votre navigateur.",
@@ -2786,13 +2797,13 @@ export default {
     faqTitle: "Questions sur l'aide pour répondre",
     faq1Q: "Une IA peut-elle me dire quoi répondre ?",
     faq1A:
-      "Elle peut vous aider à y arriver. Écrivez une première version de ce que vous voulez dire, et le coach vous la rend plus calme et plus claire, dans votre style et le ton habituel de votre conversation, avec une courte note sur ce qui a changé. Ou interrogez-le d'abord sur le message. La réponse reste la vôtre : changez ce qui ne vous ressemble pas avant de l'envoyer.",
+      "Oui. Collez le message reçu dans le champ en haut et recevez une réponse prête à envoyer, ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une courte note expliquant pourquoi. Pour une réponse qui connaît toute votre conversation, importez-la : le coach s'appuie alors sur votre façon d'échanger. La réponse reste la vôtre : changez ce qui ne vous ressemble pas avant de l'envoyer.",
     faq2Q: "Est-ce gratuit ?",
     faq2A:
-      "Oui. Sur votre appareil, l'analyse et le coach fonctionnent gratuitement dans le navigateur, s'il prend en charge WebGPU. Dans le cloud, l'aperçu gratuit montre une partie de l'analyse et inclut quelques réponses gratuites du coach par jour, sur n'importe quel téléphone. Avec Pro ({price} par mois), vous avez l'analyse complète et plus de réponses du coach chaque jour.",
+      "Oui. Quelques réponses à un message collé sont gratuites chaque jour. Sur votre appareil, l'analyse et le coach fonctionnent gratuitement dans le navigateur, s'il prend en charge WebGPU. Dans le cloud, l'aperçu gratuit montre une partie de l'analyse et inclut quelques réponses gratuites du coach par jour. Avec Pro ({price} par mois), vous avez l'analyse complète et plus de réponses chaque jour.",
     faq3Q: "L'IA voit-elle le message que je viens de recevoir ?",
     faq3A:
-      "Seulement s'il est dans votre export : exportez donc la conversation après l'arrivée du message. L'IA lit des extraits de toute la conversation et inclut toujours les messages les plus récents. Si vous avez enregistré la conversation avant l'arrivée du message, exportez-la à nouveau. Vous pouvez aussi coller le message dans votre question.",
+      "Si vous le collez dans le champ en haut, oui : c'est tout ce qu'elle voit, sans export. Pour une réponse avec le contexte, exportez la conversation après l'arrivée du message et importez-la. L'IA lit des extraits de toute la conversation et inclut toujours les messages les plus récents.",
     faq4Q: "Ma conversation est-elle envoyée quelque part ?",
     faq4A:
       "Votre conversation est lue dans votre navigateur et enregistrée uniquement sur cet appareil, ce que vous pouvez annuler. Avec l'IA sur l'appareil, rien ne le quitte. Avec l'IA dans le cloud, seuls des extraits anonymisés et ce que vous écrivez au coach sont envoyés : les noms de la conversation sont remplacés, les numéros de téléphone, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",

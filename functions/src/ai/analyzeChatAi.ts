@@ -29,6 +29,7 @@ import {
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
   MAX_QUESTION_CHARS,
+  PASTE_INTENTS,
   buildCoachPrompt,
   buildPrompt,
   checkCitations,
@@ -114,6 +115,15 @@ const aiPreviewDailyLimit = defineInt("AI_PREVIEW_DAILY_LIMIT", {
 const aiFreeCoachPerIp = defineInt("AI_FREE_COACH_PER_IP", { default: 3 });
 /** Free coach replies per UTC day across everyone, apart from the previews. */
 const aiFreeCoachDailyLimit = defineInt("AI_FREE_COACH_DAILY_LIMIT", {
+  default: 600,
+});
+/**
+ * Free replies to a pasted message (what-to-reply, no export) per visitor
+ * (by IP) and across everyone per UTC day: counted apart from the coach's,
+ * so someone who pastes first still has the coach's after uploading.
+ */
+const aiFreePastePerIp = defineInt("AI_FREE_PASTE_PER_IP", { default: 3 });
+const aiFreePasteDailyLimit = defineInt("AI_FREE_PASTE_DAILY_LIMIT", {
   default: 600,
 });
 /**
@@ -294,6 +304,12 @@ const FREE_USES = {
     perIp: aiFreeCoachPerIp,
     daily: aiFreeCoachDailyLimit,
     cap: "AI_FREE_COACH_DAILY_LIMIT",
+  },
+  paste: {
+    collection: "aiFreePasteUsage",
+    perIp: aiFreePastePerIp,
+    daily: aiFreePasteDailyLimit,
+    cap: "AI_FREE_PASTE_DAILY_LIMIT",
   },
   appPreview: {
     collection: "aiAppPreviewUsage",
@@ -535,7 +551,7 @@ const coachRequestSchema = z
     ...credentialFields,
     language: languageSchema,
     digest: digestSchema,
-    kind: z.enum(["ask", "reply"]),
+    kind: z.enum(["ask", "reply", "paste"]),
     me: optional(z.string().max(20)),
     context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
     background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
@@ -546,11 +562,14 @@ const coachRequestSchema = z
     excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
     // The lines carry message IDs, and the answer cites them.
     cite: optional(z.boolean()),
+    // A paste's yes / no / not sure.
+    intent: optional(z.enum(PASTE_INTENTS)),
     history: z
       .array(
         z.object({
           role: z.enum(["user", "assistant"]),
-          content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+          // Empty only for a paste without a draft (buildPastePrompt).
+          content: z.string().max(MAX_COACH_REPLY_CHARS),
         }),
       )
       .min(1)
@@ -583,8 +602,17 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const { language, digest, kind, me, context, background, facts, cite } =
-      parsed.data;
+    const {
+      language,
+      digest,
+      kind,
+      me,
+      context,
+      background,
+      facts,
+      cite,
+      intent,
+    } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
@@ -599,7 +627,8 @@ export const coachChatAi = onCall(
         PREVIEW_TRANSCRIPT_CHARS,
       ));
       const raw = request.rawRequest;
-      const kindOfUse = client === "ios" ? "appCoach" : "coach";
+      const kindOfUse =
+        kind === "paste" ? "paste" : client === "ios" ? "appCoach" : "coach";
       const { taken, left, visitor } = await takeFree(
         kindOfUse,
         clientIp(raw.headers["x-forwarded-for"], raw.ip),
@@ -629,7 +658,7 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite },
+        { me, context, background, facts, excerpts, cite, intent },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),

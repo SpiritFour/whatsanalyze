@@ -97,9 +97,11 @@ test.describe("what to reply", () => {
 
   test("replies to a pasted message without an export, in Spanish", async ({
     page,
+    context,
   }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const calls = await stubCallable(page, "coachChatAi", {
-      reply: "¡Claro! ¿Quedamos a las 8?\nPor qué: más claro.",
+      reply: "¡Claro! ¿Quedamos a las 8?\nPor qué: dice que sí con ganas.",
       remaining: 2,
       limit: 3,
       free: true,
@@ -107,38 +109,65 @@ test.describe("what to reply", () => {
     await page.goto(`/es${PAGE}`);
     await expect(page).toHaveTitle(/Pega el mensaje/);
     await page
-      .getByLabel("El mensaje que recibiste")
+      .getByLabel("El mensaje (o mensajes) que recibiste")
       .fill("¿Sigue en pie lo del sábado? Llámame al +34 612 345 678");
+    await page.getByText("Sí", { exact: true }).click();
+    await page.getByRole("button", { name: "Ya tengo un borrador" }).click();
     await page.getByLabel("Tu borrador (opcional)").fill("vale, a las 8");
     await page.getByRole("button", { name: "Sugerir respuesta" }).click();
-    await expect(page.locator(".paste-reply__answer")).toContainText(
-      "¿Quedamos a las 8?",
+
+    // The reply to send on its own, its explanation apart.
+    await expect(page.locator(".paste-reply__text")).toHaveText(
+      "¡Claro! ¿Quedamos a las 8?",
+    );
+    await expect(page.locator(".paste-reply__why")).toHaveText(
+      "Por qué: dice que sí con ganas.",
+    );
+    await page.getByRole("button", { name: "Copiar" }).click();
+    await expect(page.getByRole("button", { name: "Copiado ✓" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "¡Claro! ¿Quedamos a las 8?",
     );
 
-    // The coach's reply turn, anonymized like a chat, in the page's language.
+    // A paste turn, anonymized like a chat, in the page's language.
     const sent = JSON.parse(calls[0].postData()).data;
-    expect(sent).toMatchObject({ kind: "reply", language: "es" });
-    expect(sent.digest.transcript).toContain("Person A:");
-    expect(sent.digest.transcript).toContain("[phone]");
-    expect(JSON.stringify(sent)).not.toContain("612 345");
+    expect(sent).toMatchObject({
+      kind: "paste",
+      language: "es",
+      intent: "yes",
+    });
+    expect(sent.digest.transcript).toBe(
+      "Person A: ¿Sigue en pie lo del sábado? Llámame al [phone]",
+    );
     expect(sent.history).toEqual([{ role: "user", content: "vale, a las 8" }]);
+
+    // Another version: the same input again.
+    await page.getByRole("button", { name: "Otra versión" }).click();
+    await expect.poll(() => calls.length).toBe(2);
+    expect(JSON.parse(calls[1].postData()).data).toEqual(sent);
 
     // The way on to a reply that knows the whole chat.
     await page
-      .getByRole("link", { name: /Una respuesta que conoce todo tu chat/ })
+      .getByRole("link", { name: /¿Quieres que conozca todo el chat\?/ })
       .click();
     await expect(page.locator("#dropzone-slot")).toBeInViewport();
 
     const events = await gaEvents(page);
-    expect(events.filter((e) => e.name === "reply_paste_start")).toHaveLength(
-      1,
-    );
-    const [shown] = events.filter((e) => e.name === "reply_paste_shown");
-    expect(shown.params).toMatchObject({ outcome: "answer", has_draft: true });
+    const named = (name) => events.filter((e) => e.name === name);
+    expect(named("reply_paste_start")).toHaveLength(1);
+    expect(named("reply_paste_shown")[0].params).toMatchObject({
+      outcome: "answer",
+      has_draft: true,
+    });
+    expect(named("reply_paste_copy")[0].params).toMatchObject({
+      has_draft: true,
+    });
     expect(JSON.stringify(events)).not.toContain("sábado");
   });
 
-  test("replies without a draft, in Italian", async ({ page }) => {
+  test("replies to pasted WhatsApp lines without their names, in Italian", async ({
+    page,
+  }) => {
     const calls = await stubCallable(page, "coachChatAi", {
       reply: "Certo, ci vediamo sabato!",
       remaining: 2,
@@ -147,26 +176,39 @@ test.describe("what to reply", () => {
     });
     await page.goto(`/it${PAGE}`);
     await page
-      .getByLabel("Il messaggio che hai ricevuto")
-      .fill("Ci vediamo sabato?");
+      .getByLabel("Il messaggio (o i messaggi) che hai ricevuto")
+      .fill(
+        [
+          "[17/12/26, 09:14:02] Anna Müller: Ciao! Ci vediamo sabato?",
+          "[17/12/26, 09:15:10] Anna Müller: Porta anche Lisa",
+        ].join("\n"),
+      );
     await page.getByRole("button", { name: "Suggerisci una risposta" }).click();
-    await expect(page.locator(".paste-reply__answer")).toContainText(
-      "ci vediamo sabato",
+    await expect(page.locator(".paste-reply__text")).toHaveText(
+      "Certo, ci vediamo sabato!",
     );
+    // No explanation came, so none is shown.
+    await expect(page.locator(".paste-reply__why")).toHaveCount(0);
     const sent = JSON.parse(calls[0].postData()).data;
     expect(sent.language).toBe("it");
-    expect(sent.history[0].content).toMatch(/No draft yet/);
+    expect(sent.kind).toBe("paste");
+    expect(sent.digest.transcript).toBe(
+      "Person A: Ciao! Ci vediamo sabato?\nPerson A: Porta anche Lisa",
+    );
+    expect(JSON.stringify(sent)).not.toContain("Anna");
+    // No draft: nothing made up in its place.
+    expect(sent.history).toEqual([{ role: "user", content: "" }]);
   });
 
-  test("hands over to support, and says when the free replies are used", async ({
+  test("hands over to support, and offers Pro when the free replies are used", async ({
     page,
   }) => {
     const calls = await stubCallable(page, "coachChatAi", {});
     await page.goto(PAGE);
-    const message = page.getByLabel("The message you got");
+    const message = page.getByLabel("The message(s) you got");
     await message.fill("I want to die");
     await page.getByRole("button", { name: "Suggest a reply" }).click();
-    await expect(page.locator(".paste-reply__answer--support")).toBeVisible();
+    await expect(page.locator(".paste-reply__support")).toBeVisible();
     expect(calls).toHaveLength(0);
 
     await page.unroute("**/coachChatAi");
@@ -179,5 +221,8 @@ test.describe("what to reply", () => {
     await expect(page.locator(".paste-reply__error")).toContainText(
       "used today's free replies",
     );
+    await expect(
+      page.getByRole("link", { name: "More replies with Pro" }),
+    ).toBeVisible();
   });
 });

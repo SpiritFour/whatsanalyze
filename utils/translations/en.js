@@ -1498,6 +1498,7 @@ export default {
     messages: "{count} messages",
   },
   uploadFlow: {
+    cloudPrivateLine: "Cloud AI · Anonymized",
     skip: "Skip to upload",
     reportTitle: "See your {messenger} chat stats",
     direct: "Click to upload directly",
@@ -2671,27 +2672,36 @@ export default {
       "WhatsAnalyze is an independent open-source project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.",
   },
   situationWhatToReply: {
-    pasteMessageLabel: "The message you got",
+    pasteIntentLabel: "Your answer",
+    pasteIntent_yes: "Yes",
+    pasteIntent_no: "No",
+    pasteIntent_unsure: "Not sure",
+    pastePro: "More replies with Pro",
+    pasteMore: "Want it to know the whole chat? Upload it",
+    pasteAgain: "Another version",
+    pasteCopied: "Copied ✓",
+    pasteCopy: "Copy",
+    pasteDraftToggle: "I already have a draft",
+    pasteMessageLabel: "The message(s) you got",
     pasteMessagePlaceholder: "Paste the message here",
     pasteDraftLabel: "Your draft (optional)",
     pasteDraftPlaceholder: "What you'd like to say, roughly",
     pasteButton: "Suggest a reply",
     pasteThinking: "Writing a reply…",
     pasteNote:
-      "Phone numbers, emails and links are removed before the AI reads it. A few free replies a day.",
+      "Numbers, emails, links and senders' names are removed before the AI reads it. Names inside a message are sent as written. A few free replies a day.",
     pasteUpgrade: "Get a reply that knows your whole chat",
     navLabel: "What should I reply?",
     seoTitle:
       "What Should I Reply? Paste the Message, Get a Reply – WhatsAnalyze",
     seoDescription:
       "Paste the message you got and get a suggested reply right away, no chat export needed. Add your draft and the AI makes it calmer and clearer. For a reply that knows your whole WhatsApp chat, drop the chat.",
-    ogTitle: "What should I reply? Help with your WhatsApp reply",
+    ogTitle: "What should I reply? Paste the message, get a reply",
     ogDescription:
-      "Drop your WhatsApp chat and get help with the reply: a calmer, clearer version of what you want to say, from an AI that has read your chat.",
+      "Paste the message you got and get a suggested reply right away, no chat export needed. Add your draft and the AI makes it calmer and clearer. For a reply that knows your whole WhatsApp chat, drop the chat.",
     heroEyebrow: "Help with a reply",
     heroTitle: "What should I reply?",
-    heroSubtitle:
-      "The message is open and you don't know how to answer. Paste it here for a suggested reply right away, no export needed. Or add your draft and get it back calmer and clearer, with a note on why.",
+    heroSubtitle: "Paste the message and get a reply you can send.",
     heroNote: "A few free cloud replies · More with Pro",
     continueButton: "Get help replying with this chat",
     offerChat: "Get help replying to {name}",
@@ -2725,7 +2735,7 @@ export default {
     show4Text:
       "Not sure what a message means? Ask. The coach points at moments in your chat, and it's built to say so when the chat doesn't tell.",
     stepsEyebrow: "How to get there",
-    stepsTitle: "From your chat to a reply",
+    stepsTitle: "For a reply that knows your whole chat",
     step1Title: "Drop your chat",
     step1Text:
       "Export the chat from WhatsApp without media, after the message you want to answer has arrived, and drop it above. It's read in your browser.",
@@ -2785,13 +2795,13 @@ export default {
     faqTitle: "Questions about getting help with a reply",
     faq1Q: "Can AI tell me what to reply?",
     faq1A:
-      "It can help you get there. Write a rough version of what you want to say, and the coach gives it back calmer and clearer, in your voice and your chat's usual tone, with a short note on what changed. Or ask it about the message first. The reply is still yours: change anything that doesn't sound like you before you send it.",
+      "Yes. Paste the message you got in the box at the top and get a reply you can send, or add your draft and get it back calmer and clearer, with a short note on why. For a reply that knows your whole chat, upload it: the coach then works from how you two talk. The reply is still yours: change anything that doesn't sound like you before you send it.",
     faq2Q: "Is it free?",
     faq2A:
-      "Yes. On your device, the reading and the coach run free in your browser, if it supports WebGPU. In the cloud, the free preview shows part of a reading and comes with a few free coach replies a day, on any phone. With Pro ({price} a month) you get the full reading and more coach replies each day.",
+      "Yes. A few replies to a pasted message are free each day. On your device, the reading and the coach run free in your browser, if it supports WebGPU. In the cloud, the free preview shows part of a reading and comes with a few free coach replies a day. With Pro ({price} a month) you get the full reading and more replies each day.",
     faq3Q: "Does the AI see the message I just got?",
     faq3A:
-      "Only if it's in your export, so export the chat after the message arrived. The AI reads excerpts from across the chat and always includes the most recent messages. If you saved the chat before the message came in, export it again. You can also paste the message into your question.",
+      "If you paste it in the box at the top, yes: that's all it sees, with no export needed. For a reply with context, export the chat after the message arrived and upload it. The AI reads excerpts from across the chat and always includes the most recent messages.",
     faq4Q: "Is my chat uploaded?",
     faq4A:
       "Your chat is read in your browser and saved only on this device, which you can undo. With the on-device AI, nothing leaves your device. With the cloud AI, only anonymized excerpts and what you write to the coach are sent: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",

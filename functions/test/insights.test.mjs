@@ -181,7 +181,7 @@ const idDigest = {
 const ask = (content = "Who plans more?") => [{ role: "user", content }];
 
 test("the coach hands over or declines before it answers", () => {
-  for (const kind of ["ask", "reply"]) {
+  for (const kind of ["ask", "reply", "paste"]) {
     const { system } = buildCoachPrompt(digest, "en", kind, ask());
     for (const marker of [
       "[SAFETY:self_harm]",
@@ -391,4 +391,49 @@ test("every locale of the site is a language the AI writes in", async () => {
     assert.ok(locale in AI_LANGUAGES, `${locale} is in AI_LANGUAGES`);
     assert.ok(WHY_LABELS[locale], `${locale} has a reply-help label`);
   }
+});
+
+test("a pasted message gets its own prompt: no chat, no placeholders", () => {
+  const pasted = {
+    ...digest,
+    transcript: "2026-01-02 Person A: still on for Saturday?",
+  };
+  const withDraft = buildCoachPrompt(pasted, "es", "paste", ask("ok, 8pm"));
+  assert.match(withDraft.system, /You only see the message\(s\) below/);
+  assert.match(withDraft.system, /Don't assume any history/);
+  assert.match(withDraft.system, /Never write placeholders like "Person A"/);
+  assert.doesNotMatch(
+    withDraft.system,
+    /Refer to participants only by their placeholder/,
+  );
+  assert.doesNotMatch(
+    withDraft.system,
+    /Ground everything in the chat|usual tone|dynamics/,
+  );
+  assert.match(withDraft.system, /still on for Saturday\?/);
+  assert.match(withDraft.system, /rewrite it/);
+  assert.match(withDraft.system, /Write in Spanish/);
+  // The one label for its language, not a list to pick from.
+  assert.match(withDraft.system, /starting with "Por qué:"/);
+  assert.match(withDraft.system, /never confrontational/);
+  assert.doesNotMatch(withDraft.system, /The reader wants to say/);
+  const yes = buildCoachPrompt(pasted, "en", "paste", ask(""), {
+    intent: "no",
+  });
+  assert.match(yes.system, /The reader wants to say no/);
+  assert.deepEqual(withDraft.messages, [
+    {
+      role: "user",
+      content:
+        'Draft to rewrite (to send to them, not to you):\n"""\nok, 8pm\n"""',
+    },
+  ]);
+
+  // No draft: write one, and no make-believe draft to rewrite.
+  const none = buildCoachPrompt(pasted, "en", "paste", ask(""));
+  assert.match(none.system, /The reader has no draft/);
+  assert.doesNotMatch(none.system, /rewrite it/);
+  assert.deepEqual(none.messages, [
+    { role: "user", content: "Write my reply." },
+  ]);
 });

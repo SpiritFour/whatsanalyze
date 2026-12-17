@@ -1,11 +1,10 @@
 <template>
   <div class="landing-page">
     <ChatHero
-      privacy="ai"
+      privacy="cloud"
       :breadcrumbs="breadcrumbs"
       :title="t('situationWhatToReply.heroTitle')"
       :subtitle="t('situationWhatToReply.heroSubtitle')"
-      :note="t('situationWhatToReply.heroNote')"
     >
       <!-- No export needed for one message; the upload below is the reply
            that knows the whole chat. -->

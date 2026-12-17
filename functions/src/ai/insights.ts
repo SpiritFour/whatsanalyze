@@ -298,9 +298,11 @@ export function buildAnswerPrompt(
 /**
  * "Ask your chat", the follow-ups after a report: a conversation grounded in
  * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
- * message they are about to send.
+ * message they are about to send. "paste" is reply help without a chat
+ * (pages/tools/what-to-reply.vue): only the message(s) the reader pasted,
+ * and their draft if they have one (buildPastePrompt).
  */
-export type CoachKind = "ask" | "reply";
+export type CoachKind = "ask" | "reply" | "paste";
 
 export interface CoachTurn {
   role: "user" | "assistant";
@@ -459,7 +461,10 @@ const OTHER_WHY_LABELS = Object.entries(WHY_LABELS)
   .map(([, label]) => `"${label}"`)
   .join(", ");
 
-const KIND_LINES: Record<CoachKind, (_cite: boolean) => string> = {
+const KIND_LINES: Record<
+  Exclude<CoachKind, "paste">,
+  (_cite: boolean) => string
+> = {
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
   reply: (cite) =>
@@ -490,6 +495,63 @@ export interface CoachOptions {
   excerpts?: string;
   /** The lines carry message IDs ("[m12] …"): ask for citations. */
   cite?: boolean;
+  /** A paste's reply, picked by the reader: say yes, say no, or not sure. */
+  intent?: PasteIntent;
+}
+
+export const PASTE_INTENTS = ["yes", "no", "unsure"] as const;
+export type PasteIntent = (typeof PASTE_INTENTS)[number];
+const INTENT_LINES: Record<PasteIntent, string> = {
+  yes: "The reader wants to say yes, or agree.",
+  no: "The reader wants to say no, or decline, kindly.",
+  unsure:
+    "The reader isn't sure yet: reply without committing to yes or no, and say when they'll know if it fits.",
+};
+
+/**
+ * Reply help for pasted message(s) and nothing else: no chat, so nothing to
+ * ground the reply in but those lines, and no placeholders in the answer
+ * (the reader sees it as is; a pasted name is "they"). The reader's last
+ * turn is their draft, or empty when they have none.
+ */
+function buildPastePrompt(
+  digest: ChatDigest,
+  language: AiLanguage,
+  history: CoachTurn[],
+  intent?: PasteIntent,
+): { system: string; messages: CoachTurn[] } {
+  const draft = history[history.length - 1]?.content.trim() ?? "";
+  const system = [
+    "You help someone reply to a WhatsApp message they got. Be warm, honest and direct.",
+    "You only see the message(s) below, not the rest of their chat. Don't assume any history, plans, places, names or shared context the messages don't show.",
+    ...SAFETY_LINES,
+    'Call the person who wrote the message "they" and the reader "you". Never write placeholders like "Person A" or "Person B", and never name anyone.',
+    "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
+    "",
+    "What the reader got, oldest first. Several lines can come from several people, the reader's own earlier messages included; the reply answers the most recent message(s) from someone else:",
+    digest.transcript,
+    "",
+    draft
+      ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."
+      : "The reader has no draft. Start with a short, natural reply they could send as it is, in a friendly everyday tone.",
+    ...(intent ? [INTENT_LINES[intent]] : []),
+    "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
+    `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
+    `Write in ${AI_LANGUAGES[language]}.`,
+  ].join("\n");
+  return {
+    system: wellFormed(system),
+    messages: [
+      {
+        role: "user",
+        content: wellFormed(
+          draft
+            ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
+            : "Write my reply.",
+        ),
+      },
+    ],
+  };
 }
 
 /**
@@ -509,6 +571,9 @@ export function buildCoachPrompt(
   history: CoachTurn[],
   options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
+  if (kind === "paste") {
+    return buildPastePrompt(digest, language, history, options.intent);
+  }
   const cite = !!options.cite;
   const system = [
     "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
