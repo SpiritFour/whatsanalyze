@@ -130,7 +130,12 @@ export async function warningPurchase(
     !Number.isSafeInteger(charge.created) ||
     charge.created <= enabledAt ||
     charge.created > original.created ||
+    // A EUR integration amount may have been presented in another currency.
+    // Never estimate an exchange rate or use a different basis for the cap.
     charge.currency !== "eur" ||
+    verified.converted ||
+    charge.presentment_details ||
+    pi.presentment_details ||
     charge.amount > config.maxEurCents ||
     pi.application ||
     pi.review ||

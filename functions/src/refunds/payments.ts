@@ -106,6 +106,9 @@ export function invoiceSupported(invoice: Stripe.Invoice) {
   );
 }
 
+const converted = (session: Stripe.Checkout.Session) =>
+  !!(session.presentment_details || session.currency_conversion);
+
 async function sourceDetails(stripe: Stripe, source: string) {
   if (source.startsWith("cs_")) {
     const session = await stripe.checkout.sessions.retrieve(source, {
@@ -134,17 +137,15 @@ async function sourceDetails(stripe: Stripe, source: string) {
       subscription: null,
       intent: idOf(session.payment_intent),
       live: session.livemode,
+      converted: converted(session),
     };
   }
   // The invoice, not the subscription's latest_invoice, selects exactly one
   // payment. Never guess which charge to reverse on a split or credited bill.
   const invoice = await stripe.invoices.retrieve(source);
-  if (
-    invoice.id !== source ||
-    !invoiceSupported(invoice) ||
-    !(await subscriptionCheckout(stripe, invoice))
-  )
-    return null;
+  if (invoice.id !== source || !invoiceSupported(invoice)) return null;
+  const session = await subscriptionCheckout(stripe, invoice);
+  if (!session) return null;
   const payments = await stripe.invoicePayments.list({
     invoice: source,
     status: "paid",
@@ -175,6 +176,7 @@ async function sourceDetails(stripe: Stripe, source: string) {
     subscription: idOf(invoice.parent?.subscription_details?.subscription),
     intent: idOf(payment.payment.payment_intent),
     live: invoice.livemode,
+    converted: converted(session),
   };
 }
 
@@ -269,7 +271,7 @@ export async function webPayment(stripe: Stripe, source: string) {
     paidAt: charge.created,
     method: charge.payment_method_details.type,
   };
-  return { purchase, charge, pi };
+  return { purchase, charge, pi, converted: details.converted };
 }
 
 export function samePurchase(stored: Purchase, current: Purchase | null) {

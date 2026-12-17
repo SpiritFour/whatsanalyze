@@ -50,6 +50,11 @@ test("the EUR cap is inclusive and applies to the actual captured total", async 
       1001,
     );
     assert.equal(await check(f, optIn, f.charge.created), null);
+    f.session.presentment_details = {
+      presentment_currency: "cad",
+      presentment_amount: 1500,
+    };
+    assert.equal(await check(f), null);
   }
   const f = warnedSale("pdf", 1);
   f.card.brand = f.card.network = "mastercard";
@@ -115,6 +120,14 @@ test("only one verified direct payment with a fresh actionable warning, no refun
     (f) => (f.charge.captured = false),
     (f) => f.charge.amount_captured--,
     (f) => (f.session.currency = f.pi.currency = f.charge.currency = "usd"),
+    (f) => (f.session.currency_conversion = { source_currency: "usd" }),
+    ...["session", "pi", "charge"].map(
+      (key) => (f) =>
+        (f[key].presentment_details = {
+          presentment_currency: "usd",
+          presentment_amount: 900,
+        }),
+    ),
     (f) => (f.charge.transfer = "tr_transfer"),
     (f) => (f.charge.review = "prv_pending"),
     (f) => (f.pi.application = "ca_other"),

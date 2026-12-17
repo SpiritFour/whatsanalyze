@@ -81,22 +81,21 @@ export const stripeWebhook = onRequest(
       return;
     }
 
-    if (event.type === "radar.early_fraud_warning.created") {
-      try {
+    try {
+      if (event.type === "radar.early_fraud_warning.created") {
         await handleWarning(stripe, event);
-      } catch {
-        logger.warn("Could not record Stripe warning");
-        res.status(500).send("Retry warning");
-        return;
+      } else if (
+        event.type === "refund.created" ||
+        event.type === "refund.updated" ||
+        event.type === "refund.failed"
+      ) {
+        await reconcileRefund(stripe, event.data.object, event.livemode);
       }
-    }
-
-    if (
-      event.type === "refund.created" ||
-      event.type === "refund.updated" ||
-      event.type === "refund.failed"
-    ) {
-      await reconcileRefund(stripe, event.data.object, event.livemode);
+    } catch {
+      // Retry the event without logging Stripe errors or payment identifiers.
+      logger.warn("Could not process Stripe refund or warning");
+      res.status(500).send("Retry event");
+      return;
     }
 
     if (

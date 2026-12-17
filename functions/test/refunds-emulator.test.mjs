@@ -686,6 +686,15 @@ local(
       assert.equal((await mirror.get()).get("refunded"), false);
       const refund = f.refunds[0];
       refund.status = "succeeded";
+      const retrieve = f.stripe.refunds.retrieve;
+      f.stripe.refunds.retrieve = async () => {
+        throw Error("offline");
+      };
+      assert.equal(
+        await deliver("refund.updated", refund, { livemode: false }),
+        500,
+      );
+      f.stripe.refunds.retrieve = retrieve;
       await deliver("refund.updated", refund, { livemode: true });
       assert.equal((await request(f).get()).get("status"), "pending");
       await deliver("refund.updated", refund, { livemode: false });

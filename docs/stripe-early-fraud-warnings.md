@@ -57,9 +57,10 @@ Only charges and warnings created after that edit qualify.
   PaymentIntents with their charges, refunds and disputes. Refund creation
   requires write permission. Verify the web origin and the configured prices.
 - Only a fully captured EUR payment for a known direct PDF Checkout or a
-  tracked current subscription invoice can qualify. Review partial, split,
-  disputed, previously refunded or ambiguous payments. Any refund on the
-  charge, even a pending one, blocks automatic action.
+  tracked current subscription invoice can qualify. Review payments with
+  [currency conversion](https://docs.stripe.com/payments/currencies/localize-prices/adaptive-pricing?payment-ui=stripe-hosted),
+  partial or split payments, disputes and any ambiguity. Any refund on
+  the charge, even a pending one, blocks automatic action.
 - Only ordinary Visa or Mastercard credit or debit cards with matching
   network, explicit non-use of network tokens, and null wallet and
   [3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#disputed-payments)
