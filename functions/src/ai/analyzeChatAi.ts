@@ -37,6 +37,7 @@ import {
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
+import { nextUsage } from "./usage";
 
 /**
  * The cloud half of the AI chat analysis: the full report for subscribers,
@@ -237,6 +238,7 @@ function warnNearCap(cap: string, count: number, limit: number) {
 async function takeFromAllowance(
   subscriptionId: string,
   limit: number,
+  kind: "report" | "coach",
 ): Promise<number | null | "global"> {
   const ref = usageRef(subscriptionId);
   const globalRef = db.collection("aiUsageGlobal").doc("total");
@@ -246,7 +248,7 @@ async function takeFromAllowance(
     const usedByAll = usedToday(all.data());
     if (used >= limit) return null;
     if (usedByAll >= aiGlobalDailyLimit.value()) return "global";
-    tx.set(ref, { day: today(), count: used + 1 });
+    tx.set(ref, nextUsage(mine.data(), kind, today()));
     tx.set(globalRef, { day: today(), count: usedByAll + 1 });
     warnNearCap(
       "AI_GLOBAL_DAILY_LIMIT",
@@ -413,8 +415,9 @@ export const getAiAllowance = onCall(
 async function spendAllowance(
   allowanceId: string,
   limit: number,
+  kind: "report" | "coach",
 ): Promise<number> {
-  const remaining = await takeFromAllowance(allowanceId, limit);
+  const remaining = await takeFromAllowance(allowanceId, limit, kind);
   if (remaining === null) {
     throw new HttpsError("resource-exhausted", "daily_limit");
   }
@@ -473,7 +476,11 @@ export const analyzeChatAi = onCall(
         throw new HttpsError("resource-exhausted", "preview_used");
       }
     } else {
-      remaining = await spendAllowance(caller.allowanceId, dailyLimit(caller));
+      remaining = await spendAllowance(
+        caller.allowanceId,
+        dailyLimit(caller),
+        "report",
+      );
     }
     const model =
       caller.kind !== "preview" &&
@@ -619,7 +626,11 @@ export const coachChatAi = onCall(
       remaining = left;
       limit = FREE_USES[kindOfUse].perIp.value();
     } else {
-      remaining = await spendAllowance(caller.allowanceId, dailyLimit(caller));
+      remaining = await spendAllowance(
+        caller.allowanceId,
+        dailyLimit(caller),
+        "coach",
+      );
       limit = dailyLimit(caller);
     }
 
