@@ -31,7 +31,7 @@
     <!-- Before a chat is open, the hero and the features under it fill the
          first screen. -->
     <div class="home-intro" :class="{ 'home-intro--full': !isShowingChats }">
-      <LandingHero
+      <ChatHero
         :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
         :subtitle="useLandingCopy ? landingDescription : ''"
       >
@@ -62,10 +62,6 @@
           <MessengerLogos v-model="pickedMessenger" />
         </template>
         <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
-          <p class="home-upload__specs">
-            <AppIcon name="mdi-lock-outline" size="12" color="#25d366" />
-            <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
-          </p>
           <FileHandler
             ref="fileHandler"
             :offer-sample="!isShowingChats"
@@ -93,7 +89,7 @@
             <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
           </p>
         </div>
-      </LandingHero>
+      </ChatHero>
       <div
         v-if="!isShowingChats && !useLandingCopy"
         class="home-intro__features"
@@ -323,6 +319,7 @@ import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
 import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import HomeFeatures from "~/components/landing/HomeFeatures.vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 
 // The chart maths (and moment) load with the first chat, not with the page.
@@ -336,6 +333,7 @@ export default {
     MessengerExportSteps,
     MessengerLabel,
     HomeFeatures,
+    ChatHero,
   },
   props: {
     landingTitle: { type: String, default: "" },
@@ -880,56 +878,7 @@ export default {
 }
 
 .home-upload {
-  max-width: 640px;
-  margin: 0 auto;
   scroll-margin-top: 6rem;
-}
-
-// "Upload directly" is for those who have the file already: on a pointer it
-// shows when the box is hovered, out of the way at its bottom edge. On touch
-// there is no hover, and tapping the box opens the file picker anyway.
-.home-upload :deep(.chat-upload__direct) {
-  position: absolute;
-  left: 50%;
-  bottom: 0.3rem;
-  margin: 0;
-  padding: 2px 8px;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 0.2s ease;
-}
-
-.home-upload :deep(.chat-upload:hover .chat-upload__direct),
-.home-upload :deep(.chat-upload:focus-within .chat-upload__direct) {
-  opacity: 0.8;
-}
-
-@media (hover: hover) {
-  .home-upload :deep(.chat-upload) {
-    padding-bottom: max(clamp(0.8rem, 3vw, 2rem), 1.9rem);
-  }
-}
-
-@media (hover: none) {
-  .home-upload :deep(.chat-upload__direct) {
-    display: none;
-  }
-}
-
-.home-upload__specs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: $wa-ink-invert-faint;
-  opacity: 0.7;
 }
 
 .home-upload__subscriber {
@@ -1051,110 +1000,6 @@ export default {
 
   .home-intro__features {
     padding-bottom: 0.75rem;
-  }
-}
-
-// On a phone the upload and sample buttons sat below the first screen: on a
-// 375×812 screen "Select Chat File" ended at 814px, while iOS Safari shows
-// about 640px. The room comes from the padding, the subtitle (which moves
-// under the upload box), the privacy line and the box's icon; the "works
-// with" row keeps its size.
-@media (max-width: 599px) {
-  .home-landing {
-    :deep(.landing-hero) {
-      padding-top: 1.75rem;
-    }
-
-    :deep(.landing-hero__title) {
-      font-size: 1.9rem;
-    }
-
-    // The copy's children join the hero's own column, so the subtitle can
-    // follow the upload box while it stays first in the page's text.
-    :deep(.landing-hero__inner) {
-      display: flex;
-      flex-direction: column;
-    }
-
-    :deep(.landing-hero__copy) {
-      display: contents;
-    }
-
-    :deep(.landing-hero__visual) {
-      order: 1;
-      margin-top: 1.1rem;
-    }
-
-    :deep(.landing-hero__subtitle) {
-      order: 2;
-      margin-top: 1.25rem;
-      font-size: 1rem;
-    }
-
-    :deep(.chat-upload__bubble) {
-      width: 44px;
-      height: 44px;
-      margin-bottom: 0.6rem;
-    }
-
-    :deep(.chat-upload__actions) {
-      margin-top: 1.1rem;
-    }
-  }
-
-  .home-upload__specs {
-    flex-wrap: nowrap;
-    gap: 0.35rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.65rem;
-    white-space: nowrap;
-  }
-}
-
-// Tablets and small laptops: centred, with less room above the box, so the
-// whole box is on the first screen.
-@media (min-width: 600px) and (max-width: 1099px) {
-  .home-landing {
-    :deep(.landing-hero) {
-      padding-top: 2.5rem;
-    }
-
-    :deep(.landing-hero__title) {
-      font-size: clamp(2.4rem, 5vw, 3.2rem);
-    }
-
-    :deep(.landing-hero__subtitle) {
-      margin-top: 1rem;
-      font-size: 1.1rem;
-    }
-
-    :deep(.landing-hero__visual) {
-      margin-top: 1.6rem;
-    }
-  }
-}
-
-// Laptops: on a 1280×720 screen "Analyze your chat now" ended at 792px. The
-// title, the room above it and the gaps follow the screen's height, so a
-// short laptop gets a tighter hero and a tall monitor keeps the full one.
-@media (min-width: 1100px) {
-  .home-landing {
-    :deep(.landing-hero) {
-      padding-top: clamp(1.5rem, 4vh, 4rem);
-    }
-
-    :deep(.landing-hero__title) {
-      font-size: clamp(2.6rem, min(4.2vw, 6.5vh), 4.2rem);
-    }
-
-    :deep(.landing-hero__subtitle) {
-      margin-top: 1rem;
-      font-size: clamp(1.1rem, 2.6vh, 1.45rem);
-    }
-
-    :deep(.landing-hero__visual) {
-      margin-top: clamp(1rem, 3vh, 3rem);
-    }
   }
 }
 </style>

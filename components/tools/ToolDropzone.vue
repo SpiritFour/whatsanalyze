@@ -2,8 +2,9 @@
   <div class="tool-dropzone-wrapper">
     <!-- Technical Security Banner. The AI pages offer a cloud reading, so
          "zero cloud transmission" would be untrue there: they say what the
-         cloud gets instead. -->
-    <div class="tech-spec-bar">
+         cloud gets instead. Inside a ChatHero the hero says it once, above
+         the box. -->
+    <div v-if="!inChatHero" class="tech-spec-bar">
       <span class="pulse-dot"></span>
       <span class="mono-label">{{ t("toolDropzone.localEngine") }}</span>
       <span class="separator">•</span>
@@ -52,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue";
+import { computed, inject, ref, shallowRef } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import {
   chatPeople,
@@ -110,6 +111,9 @@ interface Props {
   multiple?: boolean;
   // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
   messenger?: string;
+  // The box's title as a translation key, for a page that asks its own
+  // question of a tool (who texts first, with the inactivity numbers).
+  title?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -117,6 +121,8 @@ const props = withDefaults(defineProps<Props>(), {
   multiple: false,
   messenger: "whatsapp",
 });
+
+const inChatHero = inject("chatHero", false);
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
 // They are types, not variables, and only the TypeScript-aware no-unused-vars
@@ -202,10 +208,12 @@ const currentChat = computed(() =>
 );
 
 /** The box's title and button, named after what this tool gives. */
-const titleKey = computed(() =>
-  props.toolType === "export_guide"
-    ? "uploadFlow.reportTitle"
-    : `uploadFlow.titles.${props.toolType}`,
+const titleKey = computed(
+  () =>
+    props.title ||
+    (props.toolType === "export_guide"
+      ? "uploadFlow.reportTitle"
+      : `uploadFlow.titles.${props.toolType}`),
 );
 const ctaKey = computed(() =>
   ["ai", "pdf", "court"].includes(props.toolType)

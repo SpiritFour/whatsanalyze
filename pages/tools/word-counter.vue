@@ -1,8 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsWordCounter.heroEyebrow')"
       :title="t('toolsWordCounter.heroTitle')"
       :subtitle="t('toolsWordCounter.heroSubtitle')"
       :note="t('toolsWordCounter.heroNote')"
@@ -14,7 +13,7 @@
           @reset="onReset"
         />
       </div>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Results Section (Visible when chat is parsed) -->
     <LandingSection
@@ -240,6 +239,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatMessage, ChatAttachment } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";

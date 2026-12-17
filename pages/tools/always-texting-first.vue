@@ -1,9 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('situationTextingFirst.heroEyebrow')"
       :title="t('situationTextingFirst.heroTitle')"
       :subtitle="t('situationTextingFirst.heroSubtitle')"
       :note="t('situationTextingFirst.heroNote')"
@@ -18,6 +16,7 @@
       >
         <ToolDropzone
           tool-type="inactivity"
+          title="uploadFlow.titles.textingFirst"
           @analyzed="onAnalyzed"
           @reset="onReset"
         />
@@ -33,7 +32,7 @@
           label="situationTextingFirst.offerLabel"
         />
       </ClientOnly>
-    </LandingHero>
+    </ChatHero>
 
     <LandingSection
       v-if="analysis"
@@ -179,6 +178,7 @@ import AiReport from "~/components/ai/AiReport.vue";
 import TextingFirstNumbers, {
   type TextingFirstPerson,
 } from "~/components/situations/always-texting-first/TextingFirstNumbers.vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatInactivityAnalysis } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";

@@ -24,7 +24,7 @@ test.describe("the upload flow", () => {
     page,
   }) => {
     await page.goto("/");
-    await expect(box(page)).toContainText("Get your WhatsApp analytics report");
+    await expect(box(page)).toContainText("See your WhatsApp chat stats");
     await box(page).getByTestId("upload-try-now").click();
 
     // Step 1: always shown, every app.

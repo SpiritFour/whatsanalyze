@@ -114,8 +114,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp chat to PDF",
     heroTitle: "Export a WhatsApp chat to PDF",
-    heroSubtitle:
-      "Your chat as it looks on your phone, as a PDF to print, keep or send. Pick iPhone or Android, light or dark, or a style that saves ink. Made in your browser, nothing uploaded.",
+    heroSubtitle: "Looks like your chat on your phone, just as a PDF.",
     heroCta: "Make my PDF",
     heroNote: "Free preview · Full PDF {price} once · No account",
     exampleAlt: "Pages of a PDF made from an example WhatsApp chat",
@@ -458,7 +457,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Your chat.</span><span class="landing-hero__title-line">In black and white.</span>',
     heroSubtitle:
-      "Turn a WhatsApp export into a clean, chronological PDF — every message, every sender, every timestamp. Created entirely on your device.",
+      "Every message, sender and timestamp, in order, in one clean PDF.",
     heroCta: "Create your PDF",
     heroNote: "Free preview · No account · No server upload",
     exampleBadge: "Example document · Alex and Sam are fictional",
@@ -562,12 +561,10 @@ export default {
     seoDescription:
       "Is What Brandon Thinks safe, what does it cost, is there a free version or a promo code? Answers from its own pages, next to WhatsAnalyze's free AI chat analysis.",
     heroTitle:
-      "Brandon reads your chat on his servers. We read it on your phone, for free.",
-    heroSubtitle:
-      "Get an AI read of your WhatsApp chat — the vibe, each person's role, who puts in the effort, your recurring topics — without paying per report and without uploading your chat to anyone's server.",
+      "What Brandon Thinks reads your chat on its servers. Ours can read it on your phone, for free.",
+    heroSubtitle: "See who keeps the conversation going.",
     heroCta: "Try the free AI analysis",
-    heroNote:
-      "Free on-device AI · No account · Your chat never leaves your device",
+    heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     compareEyebrow: "Side by side",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -743,7 +740,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Years of “good morning 😘”.</span><span class="landing-hero__title-line">One document.</span>',
     heroSubtitle:
-      "For visa applications and immigration interviews: turn your chat history into clear evidence of a genuine, ongoing relationship.",
+      "Your chat history as clear evidence for a visa or immigration interview.",
     heroCta: "Create your PDF",
     heroNote: "Free preview · No account · No server upload",
     uploadTitle: "Drop your export. Download your evidence.",
@@ -1502,19 +1499,25 @@ export default {
   },
   uploadFlow: {
     skip: "Skip to upload",
-    reportTitle: "Get your {messenger} analytics report",
+    reportTitle: "See your {messenger} chat stats",
     direct: "Click to upload directly",
     showSample: "Show me a sample first",
-    privateLine: "100% private – data on your device",
+    privateLine: "100% private – nothing is uploaded",
+    aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
     titles: {
       ai: "Get your {messenger} AI chat report",
       pdf: "Turn your {messenger} chat into a PDF",
       court: "Get your {messenger} chat as an evidence PDF",
-      words: "Get your {messenger} word report",
+      words: "Count words in your {messenger} chat",
       messages: "Count the messages in your {messenger} chat",
-      heatmap: "Get your {messenger} activity heatmap",
+      heatmap: "See your peak chat hours on {messenger}",
       inactivity: "Get your {messenger} inactivity report",
+      textingFirst: "See who texts first in your {messenger} chat",
+      losingInterest: "Compare your {messenger} reply times",
+      whatToReply: "Draft a reply to a {messenger} message",
+      sameFight: "Spot patterns in your {messenger} arguments",
+      brandon: "Compare your texting styles on {messenger}",
       wrapped: "Get your {messenger} Wrapped",
     },
     ctas: {
@@ -1740,9 +1743,8 @@ export default {
     heroEyebrow: "AI Chat Analysis",
     heroTitle: "AI WhatsApp Chat Analyzer",
     heroSubtitle:
-      "Upload your exported chat and let AI describe your conversation: the vibe, each person's role and style, how you interact, your recurring topics and best moments.",
-    heroNote:
-      "Anonymized on your device before any AI sees it · Free preview, no account · Or keep it all on your device",
+      "See how you each write and revisit highlights from your chat.",
+    heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     chooseEyebrow: "Your AI report",
     askedLabel: "Your question",
     askChange: "Change the question or add context",
@@ -2000,7 +2002,7 @@ export default {
     heroTitle: "Who Texted Last? Inactivity & Gap Tracker",
     heroSubtitle:
       "Discover who sent the last message, calculate elapsed silence duration, measure reply latencies, and pinpoint historical conversation gaps.",
-    heroNote: "100% client-side · Zero server upload · Free & open source",
+    heroNote: "Free · No account needed",
     reportEyebrow: "Live Chat Insights",
     reportTitle: "Conversation Inactivity Report",
     reportText:
@@ -2107,8 +2109,7 @@ export default {
     heroTitle: "Why do we keep having the same fight?",
     heroSubtitle:
       "Drop in your WhatsApp chat and the AI answers one question: how could we communicate better? It points to moments from your own messages and suggests what you could both try, without deciding who's right.",
-    heroNote:
-      "Free on your device · No account · The cloud AI only ever sees anonymized excerpts",
+    heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     continueButton: "Continue with this chat",
     exportGuide: "How do I export a WhatsApp chat?",
     showEyebrow: "What your chat can show",
@@ -2225,9 +2226,8 @@ export default {
       "Fast, 100% private WhatsApp message and line counter. Discover who texts more and your all-time busiest chat days.",
     heroEyebrow: "Free WhatsApp Tool",
     heroTitle: "WhatsApp Message & Line Counter",
-    heroSubtitle:
-      "Discover total message volume, line counts, character distributions, and see who texts the most in your conversations.",
-    heroNote: "100% client-side · Zero server upload · Free & open source",
+    heroSubtitle: "See who texts most and when.",
+    heroNote: "Free · No account needed",
     reportEyebrow: "Live Chat Metrics",
     reportTitle: "Message Volume & Line Distribution",
     reportText:
@@ -2292,9 +2292,8 @@ export default {
       "Am I always the one texting first? See who starts your WhatsApp conversations and how fast each of you replies, side by side. Free, and counted on your device.",
     heroEyebrow: "Who starts the conversation",
     heroTitle: "Always the one texting first?",
-    heroSubtitle:
-      "When it feels like every conversation starts with you, your chat can show how it really goes: who starts, and how quickly each of you replies. Side by side, counted on your device.",
-    heroNote: "Free · No account · The numbers never leave your device",
+    heroSubtitle: "Compare how quickly you each reply.",
+    heroNote: "Free · No account needed",
     offerLabel: "Ask who puts in more effort in your chat with {name}",
     resultsEyebrow: "Your chat in numbers",
     resultsTitle: "Who starts, and how fast each of you replies",
@@ -2415,9 +2414,8 @@ export default {
       "Analyze word counts, unique vocabulary, and most frequent words in your WhatsApp chats without uploading data.",
     heroEyebrow: "Free WhatsApp Tool",
     heroTitle: "WhatsApp Word & Vocabulary Counter",
-    heroSubtitle:
-      "Analyze total words, unique vocabulary richness, longest messages, and the signature words defining your conversations.",
-    heroNote: "100% client-side · Zero server upload · Free & open source",
+    heroSubtitle: "See how many distinct words you use and which come up most.",
+    heroNote: "Free · No account needed",
     reportEyebrow: "Vocabulary Metrics",
     reportTitle: "Chat Vocabulary & Word Analysis",
     reportText:
@@ -2485,7 +2483,7 @@ export default {
     heroTitle: "Are they losing interest?",
     heroSubtitle:
       "Slower replies, fewer messages, longer silences: it's easy to fear the worst. Your chat's own timestamps show what actually changed, and when, so you can look at it calmly before drawing conclusions.",
-    heroNote: "Free · No account · The numbers are worked out on your device",
+    heroNote: "Free · No account needed",
     offerLabel: "Ask the AI about your chat with {name}",
     resultEyebrow: "Your chat",
     resultTitle: "What your chat shows",
@@ -2612,8 +2610,8 @@ export default {
     heroEyebrow: "Free WhatsApp Tool",
     heroTitle: "WhatsApp Peak Chat Hours & 24h Heatmap",
     heroSubtitle:
-      "Discover when your conversations come alive throughout the 24 hours of the day. Compare daytime vs nighttime messaging patterns.",
-    heroNote: "100% client-side · Zero server upload · Free & open source",
+      "Find your busiest hours and see how often you text at night.",
+    heroNote: "Free · No account needed",
     reportEyebrow: "Activity Metrics",
     reportTitle: "24-Hour Activity & Heatmap Report",
     reportText:
@@ -2684,8 +2682,7 @@ export default {
     heroTitle: "What should I reply?",
     heroSubtitle:
       "The message is open and you don't know how to answer. Drop your chat, and an AI that has read it helps you find the words: write what you want to say and get a calmer, clearer version in your voice, with a note on why.",
-    heroNote:
-      "Free on your device · A few free cloud replies a day · More with Pro",
+    heroNote: "A few free cloud replies · More with Pro",
     continueButton: "Get help replying with this chat",
     offerChat: "Get help replying to {name}",
     offerGroup: "Get help replying in {name}",
