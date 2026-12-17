@@ -503,6 +503,32 @@ test.describe("AI chat analyzer: getting to a report", () => {
     expect(aiCalls).toHaveLength(1);
   });
 
+  test("asks once whether the reading felt true, and why not @mobile", async ({
+    page,
+  }) => {
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await openWithChat(page);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+
+    await page.getByRole("button", { name: "No, it didn't" }).click();
+    await page.getByRole("button", { name: "Too generic" }).click();
+    await expect(page.getByText("Thanks for telling us.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Too generic" })).toHaveCount(
+      0,
+    );
+
+    const rated = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_reading_rated",
+    );
+    expect(rated).toHaveLength(1);
+    expect(rated[0].params).toMatchObject({
+      rating: "down",
+      reason: "generic",
+      preview: true,
+      ran_on: "cloud",
+    });
+  });
+
   test("tells a visitor their free preview is used up, not that the cloud is down", async ({
     page,
   }) => {

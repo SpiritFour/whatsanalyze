@@ -593,6 +593,26 @@ export const analyticsTools = {
   },
 
   /**
+   * "Did this feel true?" under a reading, once per reading. `reason` is one
+   * of the fixed chips on a thumbs down. Never the reading's text.
+   */
+  aiReadingRated(rating: {
+    rating: "up" | "down";
+    reason?: string;
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+  }) {
+    trackEvent("ai_reading_rated", {
+      rating: rating.rating,
+      reason: rating.reason,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+    });
+  },
+
+  /**
    * An AI analysis ended in an error: a known code or the raw message.
    * `phase` is where, as for aiAbandoned: download, prepare, read, write or
    * cloud.

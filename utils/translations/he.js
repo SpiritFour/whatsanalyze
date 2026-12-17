@@ -1766,6 +1766,14 @@ export default {
     highlightsTitle: "רגעים בלתי נשכחים",
     reportDisclaimer:
       "ה-AI יכול לטעות בהקשר ובאירוניה. קחו את זה כפרספקטיבה כיפית, לא כפסק דין.",
+    ratingQuestion: "זה הרגיש נכון?",
+    ratingUp: "כן, זה הרגיש נכון",
+    ratingDown: "לא, זה לא הרגיש נכון",
+    ratingThanks: "תודה שסיפרתם לנו.",
+    ratingReason_generic: "כללי מדי",
+    ratingReason_wrong: "שגוי",
+    ratingReason_nothing_new: "שום דבר חדש",
+    ratingReason_too_short: "קצר מדי",
     tryCloud: "השוו עם ה-AI בענן",
     coachTitle: "שאלו את הצ'אט שלכם",
     coachText:
