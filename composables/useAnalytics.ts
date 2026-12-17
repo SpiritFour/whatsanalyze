@@ -598,13 +598,26 @@ export const analyticsTools = {
    */
   aiReadingRated(rating: {
     rating: "up" | "down";
-    reason?: string;
     preview: boolean;
     ranOn: "local" | "cloud";
     question: string;
   }) {
     trackEvent("ai_reading_rated", {
       rating: rating.rating,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+    });
+  },
+
+  /** Why a reading got a 👎, after ai_reading_rated was already sent. */
+  aiReadingRatedReason(rating: {
+    reason: string;
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+  }) {
+    trackEvent("ai_reading_rated_reason", {
       reason: rating.reason,
       preview: rating.preview,
       ran_on: rating.ranOn,

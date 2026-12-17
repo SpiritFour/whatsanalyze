@@ -1,11 +1,15 @@
 <template>
   <div class="rating">
-    <p v-if="sent" class="rating__thanks" role="status">
+    <p
+      v-if="sent && (rated === 'up' || reasoned)"
+      class="rating__thanks"
+      role="status"
+    >
       {{ t("toolsAi.ratingThanks") }}
     </p>
     <template v-else>
       <p class="rating__q">{{ t("toolsAi.ratingQuestion") }}</p>
-      <div class="rating__row">
+      <div v-if="!sent" class="rating__row">
         <button
           type="button"
           class="chip"
@@ -17,21 +21,19 @@
         <button
           type="button"
           class="chip"
-          :class="{ 'chip--on': down }"
           :aria-label="t('toolsAi.ratingDown')"
-          :aria-expanded="down"
-          @click="down = true"
+          @click="send('down')"
         >
           👎
         </button>
       </div>
-      <div v-if="down" class="rating__row">
+      <div v-else class="rating__row">
         <button
           v-for="reason in REASONS"
           :key="reason"
           type="button"
           class="chip"
-          @click="send('down', reason)"
+          @click="sendReason(reason)"
         >
           {{ t(`toolsAi.ratingReason_${reason}`) }}
         </button>
@@ -50,19 +52,27 @@ const props = defineProps<{ report: AiReport }>();
 const { t } = useI18n();
 
 const REASONS = ["generic", "wrong", "nothing_new", "too_short"] as const;
-const down = ref(false);
 const sent = ref(false);
+const rated = ref<"up" | "down" | null>(null);
+const reasoned = ref(false);
+const context = () => ({
+  preview: !!props.report.locked,
+  ranOn: props.report.ranOn,
+  question: props.report.asked?.preset ?? "none",
+});
 
-function send(rating: "up" | "down", reason?: string) {
+// The thumb is sent at once, so a 👎 counts even if no reason is picked.
+function send(rating: "up" | "down") {
   if (sent.value) return;
   sent.value = true;
-  analyticsTools.aiReadingRated({
-    rating,
-    reason,
-    preview: !!props.report.locked,
-    ranOn: props.report.ranOn,
-    question: props.report.asked?.preset ?? "none",
-  });
+  rated.value = rating;
+  analyticsTools.aiReadingRated({ rating, ...context() });
+}
+
+function sendReason(reason: string) {
+  if (reasoned.value) return;
+  reasoned.value = true;
+  analyticsTools.aiReadingRatedReason({ reason, ...context() });
 }
 </script>
 
