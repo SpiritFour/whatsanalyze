@@ -2,6 +2,8 @@ export default {
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
+    aboutDescription:
+      "Quién hace WhatsAnalyze: un grupo de amigos de la universidad que creó un analizador de chats que deja tu chat en tu dispositivo.",
     homeTitle: "WhatsAnalyze - El analizador de chats de WhatsApp",
     homeDescription:
       "El analizador de WhatsApp más popular. Descubre las estadísticas de tus chats y exporta tu conversación en PDF sin subir tus datos.",
@@ -109,8 +111,7 @@ export default {
   pdfPage: {
     navLabel: "Chat de WhatsApp a PDF",
     heroTitle: "Exportar un chat de WhatsApp a PDF",
-    heroSubtitle:
-      "Tu chat tal como se ve en tu móvil, en un PDF para imprimir, guardar o enviar. Elige iPhone o Android, claro u oscuro, o un estilo que ahorra tinta. Creado en tu navegador, sin subir nada.",
+    heroSubtitle: "Se ve como tu chat en el móvil, pero en PDF.",
     heroCta: "Crear mi PDF",
     heroNote:
       "Vista previa gratis · PDF completo por {price}, pago único · Sin cuenta",
@@ -459,7 +460,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Tu chat.</span><span class="landing-hero__title-line">Negro sobre blanco.</span>',
     heroSubtitle:
-      "Convierte tu exportación de WhatsApp en un PDF limpio y cronológico: cada mensaje, cada remitente, cada marca de tiempo. Creado íntegramente en tu dispositivo.",
+      "Cada mensaje, remitente y marca de tiempo, en orden, en un PDF limpio.",
     heroCta: "Crear tu PDF",
     heroNote: "Vista previa gratis · Sin cuenta · Sin subida a servidores",
     exampleBadge: "Documento de ejemplo · Alex y Sam son ficticios",
@@ -562,12 +563,11 @@ export default {
     seoDescription:
       "¿Es seguro What Brandon Thinks, cuánto cuesta, hay versión gratis o código? Respuestas de sus propias páginas, junto al análisis con IA gratis de WhatsAnalyze.",
     heroTitle:
-      "Brandon lee tu chat en sus servidores. Nosotros lo leemos en tu móvil, gratis.",
-    heroSubtitle:
-      "Obtén una lectura de tu chat de WhatsApp con IA (el ambiente, el papel de cada persona, quién pone más esfuerzo, vuestros temas recurrentes) sin pagar por informe y sin subir tu chat al servidor de nadie.",
+      "What Brandon Thinks lee tu chat en sus servidores. Nosotros podemos leerlo en tu móvil, gratis.",
+    heroSubtitle: "Descubre quién mantiene viva la conversación.",
     heroCta: "Probar el análisis con IA gratis",
     heroNote:
-      "IA gratis en tu dispositivo · Sin cuenta · Tu chat nunca sale de tu dispositivo",
+      "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",
     compareEyebrow: "Comparación",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -750,7 +750,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Años de «buenos días 😘».</span><span class="landing-hero__title-line">Un documento.</span>',
     heroSubtitle:
-      "Para solicitudes de visado y entrevistas de inmigración: convierte tu historial de chat en una prueba clara de una relación genuina y continua.",
+      "Tu historial de chat como prueba clara para un visado o una entrevista de inmigración.",
     heroCta: "Crear tu PDF",
     heroNote: "Vista previa gratis · Sin cuenta · Sin subida a servidores",
     uploadTitle: "Suelta tu exportación. Descarga tu prueba.",
@@ -1507,19 +1507,25 @@ export default {
   },
   uploadFlow: {
     skip: "Ir a subir",
-    reportTitle: "Obtén tu informe de análisis de {messenger}",
+    reportTitle: "Mira las estadísticas de tu chat de {messenger}",
     direct: "Haz clic para subir directamente",
     showSample: "Ver primero un ejemplo",
-    privateLine: "100 % privado – datos en tu dispositivo",
+    privateLine: "100 % privado – no se sube nada",
+    aiPrivateLine: "IA gratis en tu dispositivo · IA en la nube opcional",
     tryNow: "Analiza tu chat ahora",
     titles: {
       ai: "Obtén tu informe de IA de {messenger}",
       pdf: "Convierte tu chat de {messenger} en PDF",
       court: "Obtén tu chat de {messenger} como PDF de prueba",
-      words: "Obtén tu informe de palabras de {messenger}",
+      words: "Cuenta las palabras de tu chat de {messenger}",
       messages: "Cuenta los mensajes de tu chat de {messenger}",
-      heatmap: "Obtén tu mapa de calor de {messenger}",
+      heatmap: "Mira las horas punta de tu chat de {messenger}",
       inactivity: "Obtén tu informe de inactividad de {messenger}",
+      textingFirst: "Mira quién escribe primero en tu chat de {messenger}",
+      losingInterest: "Compara los tiempos de respuesta en {messenger}",
+      whatToReply: "Escribe una respuesta a un mensaje de {messenger}",
+      sameFight: "Detecta los patrones de las discusiones en {messenger}",
+      brandon: "Compara cómo escribe cada uno en {messenger}",
       wrapped: "Obtén tu {messenger} Wrapped",
     },
     ctas: {
@@ -1747,9 +1753,9 @@ export default {
     heroEyebrow: "Análisis de chats con IA",
     heroTitle: "Analizador de chats de WhatsApp con IA",
     heroSubtitle:
-      "Sube tu chat exportado y deja que la IA describa vuestra conversación: el ambiente, el papel y el estilo de cada persona, cómo os relacionáis, vuestros temas recurrentes y mejores momentos.",
+      "Mira cómo escribe cada uno y revive los mejores momentos de tu chat.",
     heroNote:
-      "Anonimizado en tu dispositivo antes de que lo vea una IA · Vista previa gratis, sin cuenta · O todo en tu dispositivo",
+      "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",
     chooseEyebrow: "Tu informe de IA",
     askedLabel: "Tu pregunta",
     askChange: "Cambiar la pregunta o añadir contexto",
@@ -2013,8 +2019,7 @@ export default {
     heroTitle: "¿Quién escribió al final? Rastreador de inactividad",
     heroSubtitle:
       "Descubre quién envió el último mensaje, calcula el tiempo transcurrido, mide respuestas y analiza pausas.",
-    heroNote:
-      "100 % en el navegador · Sin subida a servidores · Gratis y de código abierto",
+    heroNote: "Gratis · Sin cuenta",
     reportEyebrow: "Resultados en tiempo real",
     reportTitle: "Informe de inactividad de la conversación",
     reportText:
@@ -2122,7 +2127,7 @@ export default {
     heroSubtitle:
       "Añade tu chat de WhatsApp y la IA responde a una pregunta: ¿cómo podríamos comunicarnos mejor? Señala momentos de vuestros propios mensajes y sugiere qué podríais probar los dos, sin decidir quién tiene razón.",
     heroNote:
-      "Gratis en tu dispositivo · Sin cuenta · La IA en la nube solo ve extractos anonimizados",
+      "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",
     continueButton: "Seguir con este chat",
     exportGuide: "¿Cómo exporto un chat de WhatsApp?",
     showEyebrow: "Lo que tu chat puede mostrar",
@@ -2239,10 +2244,8 @@ export default {
       "Contador rápido y privado para WhatsApp. Descubre quién envía más mensajes y tus récords de conversación.",
     heroEyebrow: "Herramienta gratuita para WhatsApp",
     heroTitle: "Contador de mensajes y líneas de WhatsApp",
-    heroSubtitle:
-      "Descubre el volumen total de mensajes, líneas de texto, caracteres y qué participante escribe más en tus conversaciones.",
-    heroNote:
-      "100 % en el navegador · Sin subida a servidores · Gratis y de código abierto",
+    heroSubtitle: "Mira quién escribe más y cuándo.",
+    heroNote: "Gratis · Sin cuenta",
     reportEyebrow: "Métricas en tiempo real",
     reportTitle: "Volumen de mensajes y distribución de líneas",
     reportText:
@@ -2307,9 +2310,8 @@ export default {
       "¿Siempre escribo yo primero? Mira quién empieza las conversaciones en tu chat de WhatsApp y lo rápido que responde cada uno. Gratis y en tu dispositivo.",
     heroEyebrow: "Quién empieza la conversación",
     heroTitle: "¿Siempre escribes tú primero?",
-    heroSubtitle:
-      "Si sientes que todas las conversaciones empiezan por ti, tu chat puede mostrar cómo es de verdad: quién empieza y lo rápido que responde cada uno. Lado a lado, contado en tu dispositivo.",
-    heroNote: "Gratis · Sin cuenta · Los números no salen de tu dispositivo",
+    heroSubtitle: "Compara lo rápido que responde cada uno.",
+    heroNote: "Gratis · Sin cuenta",
     offerLabel: "Pregunta quién pone más empeño en tu chat con {name}",
     resultsEyebrow: "Tu chat en números",
     resultsTitle: "Quién empieza y lo rápido que responde cada uno",
@@ -2431,9 +2433,8 @@ export default {
     heroEyebrow: "Herramienta gratuita para WhatsApp",
     heroTitle: "Contador de palabras y vocabulario de WhatsApp",
     heroSubtitle:
-      "Analiza el recuento total de palabras, vocabulario único, los mensajes más largos y las palabras que definen tus conversaciones.",
-    heroNote:
-      "100 % en el navegador · Sin subida a servidores · Gratis y de código abierto",
+      "Mira cuántas palabras distintas usas y cuáles se repiten más.",
+    heroNote: "Gratis · Sin cuenta",
     reportEyebrow: "Métricas léxicas",
     reportTitle: "Análisis de palabras y vocabulario del chat",
     reportText:
@@ -2502,7 +2503,7 @@ export default {
     heroTitle: "¿Está perdiendo el interés?",
     heroSubtitle:
       "Respuestas más lentas, menos mensajes, silencios más largos: es fácil pensar lo peor. Las horas de los mensajes de tu chat muestran qué ha cambiado de verdad y cuándo, para que puedas mirarlo con calma antes de sacar conclusiones.",
-    heroNote: "Gratis · Sin cuenta · Los números se calculan en tu dispositivo",
+    heroNote: "Gratis · Sin cuenta",
     offerLabel: "Pregúntale a la IA por tu chat con {name}",
     resultEyebrow: "Tu chat",
     resultTitle: "Lo que muestra tu chat",
@@ -2629,9 +2630,8 @@ export default {
     heroEyebrow: "Herramienta gratuita para WhatsApp",
     heroTitle: "Horas pico y mapa de calor 24h de WhatsApp",
     heroSubtitle:
-      "Descubre en qué momentos del día se intensifica vuestra conversación y compara actividad diurna y nocturna de un vistazo.",
-    heroNote:
-      "100 % en el navegador · Sin subida a servidores · Gratis y de código abierto",
+      "Descubre las horas más activas y cuánto se escribe de noche.",
+    heroNote: "Gratis · Sin cuenta",
     reportEyebrow: "Métricas de actividad",
     reportTitle: "Informe de actividad 24 horas y mapa de calor",
     reportText:
@@ -2711,8 +2711,7 @@ export default {
     heroTitle: "¿Qué le respondo?",
     heroSubtitle:
       "Tienes el mensaje abierto y no sabes qué contestar. Pégalo aquí y recibe una respuesta sugerida al momento, sin exportar nada. O añade tu borrador y recíbelo más tranquilo y claro, con una nota de por qué.",
-    heroNote:
-      "Gratis en tu dispositivo, si tu navegador puede ejecutarlo · Algunas respuestas gratis en la nube al día · Más con Pro",
+    heroNote: "Algunas respuestas gratis en la nube · Más con Pro",
     continueButton: "Pedir ayuda para responder con este chat",
     offerChat: "Ayuda para responder a {name}",
     offerGroup: "Ayuda para responder en {name}",

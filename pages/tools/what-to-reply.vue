@@ -1,9 +1,8 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
+      privacy="ai"
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('situationWhatToReply.heroEyebrow')"
       :title="t('situationWhatToReply.heroTitle')"
       :subtitle="t('situationWhatToReply.heroSubtitle')"
       :note="t('situationWhatToReply.heroNote')"
@@ -24,7 +23,11 @@
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="ai" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="ai"
+          title="uploadFlow.titles.whatToReply"
+          @analyzed="onAnalyzed"
+        />
       </div>
       <div v-if="chatReady" class="hero-next">
         <LandingButton :to="coachPath" @click="trackContinue">
@@ -43,7 +46,7 @@
           :source="SOURCE"
         />
       </ClientOnly>
-    </LandingHero>
+    </ChatHero>
 
     <LandingSection
       theme="white"
@@ -150,6 +153,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
 import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";

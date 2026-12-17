@@ -1,9 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('situationLosingInterest.heroEyebrow')"
       :title="t('situationLosingInterest.heroTitle')"
       :subtitle="t('situationLosingInterest.heroSubtitle')"
       :note="t('situationLosingInterest.heroNote')"
@@ -16,7 +14,11 @@
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="inactivity" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="inactivity"
+          title="uploadFlow.titles.losingInterest"
+          @analyzed="onAnalyzed"
+        />
       </div>
       <ClientOnly>
         <LibraryOffer
@@ -27,7 +29,7 @@
           label="situationLosingInterest.offerLabel"
         />
       </ClientOnly>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Not revealed on scroll: it is what the visitor dropped a chat for. -->
     <LandingSection
@@ -150,6 +152,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import LibraryOffer from "~/components/library/LibraryOffer.vue";
 import LosingInterestResult from "~/components/situations/losing-interest/LosingInterestResult.vue";
