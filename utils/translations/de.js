@@ -404,7 +404,7 @@ export default {
       dissatisfied: "Nicht zufrieden",
       accidental: "Versehentlich gekauft",
       renewal: "Unerwartete Verlängerung",
-      unrecognized: "Ich kenne diese Zahlung nicht",
+      unrecognized: "Unbekannte Zahlung",
       other: "Sonstiges",
     },
   },

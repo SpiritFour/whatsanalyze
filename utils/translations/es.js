@@ -402,7 +402,7 @@ export default {
     renewal: "Renovación de suscripción",
     reasons: {
       technical: "Problema técnico",
-      dissatisfied: "No estoy satisfecho con la compra",
+      dissatisfied: "Compra insatisfactoria",
       accidental: "Compra por error",
       renewal: "Renovación inesperada",
       unrecognized: "No reconozco este pago",

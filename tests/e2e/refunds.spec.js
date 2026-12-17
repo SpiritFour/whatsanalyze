@@ -106,6 +106,32 @@ test("a private link needs verification and a deliberate submission @mobile @ios
   expect(sends).toHaveLength(1);
 });
 
+test("a verified PDF request can omit the note and has no renewal prompt", async ({
+  page,
+}) => {
+  await stubCallable(page, "requestRefund", { status: "sent" });
+  await page.goto(receipt);
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByLabel("Verification code").fill("123456");
+  await stubCallable(page, "requestRefund", {
+    status: "verified",
+    grant,
+    ...purchase,
+    kind: "pdf",
+  });
+  await page.getByRole("button", { name: "Verify purchase" }).click();
+  await page.getByLabel(/Why are you/).selectOption("other");
+  const portal = page.getByText(/does not cancel/);
+  await expect(portal).toHaveCount(0);
+  const sends = await stubCallable(page, "requestRefund", {
+    status: "received",
+  });
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText(/Request received/)).toBeVisible();
+  expect(sends[0].postDataJSON().data.note).toBe("");
+  await expect(portal).toHaveCount(0);
+});
+
 test("expired link recovery keeps the buyer address private @mobile", async ({
   page,
 }) => {
@@ -166,6 +192,31 @@ test("purchase-specific links appear only when returned by a paid checkout @mobi
   await expect(link).toHaveAttribute("href", receipt);
   await page.goto("/wrapped/subscription/success/?session_id=cs_subscription");
   await expect(link).toHaveAttribute("href", receipt);
+});
+
+test("restoring another subscription never reuses a previous receipt", async ({
+  page,
+}) => {
+  await stubCallable(page, "getCheckoutSession", {
+    ...paidSession,
+    mode: "subscription",
+    subscription: "sub_old",
+    refundToken: token,
+  });
+  await stubCallable(page, "verifySubscription", {
+    isValid: false,
+    message: "Subscription has expired",
+  });
+  await page.goto("/subscribe/?session_id=cs_old");
+  await expect(page.locator(".link-error")).toBeVisible();
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await page.locator("#sub-email").fill("second@example.test");
+  await page.locator("#sub-id").fill("sub_other");
+  await page.locator(".restore-form button[type=submit]").click();
+  await expect(page.locator(".active-card")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Request a refund" }),
+  ).toHaveCount(0);
 });
 
 test("a refunded subscriber can still manage renewal", async ({ page }) => {

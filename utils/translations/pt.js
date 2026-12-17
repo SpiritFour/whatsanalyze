@@ -406,7 +406,7 @@ export default {
       dissatisfied: "Insatisfação com a compra",
       accidental: "Compra por engano",
       renewal: "Renovação inesperada",
-      unrecognized: "Não reconheço este pagamento",
+      unrecognized: "Pagamento desconhecido",
       other: "Outro",
     },
   },

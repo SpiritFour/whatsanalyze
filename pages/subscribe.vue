@@ -723,8 +723,13 @@ export default {
             sessionId,
           });
           const session = res.data;
-          if (session?.payment_status === "paid")
+          if (
+            session?.mode === "subscription" &&
+            session.payment_status === "paid" &&
+            session.subscription
+          ) {
             this.refundToken = session.refundToken || "";
+          }
           if (session?.subscription) {
             this.subscriptionId = session.subscription;
           }
@@ -759,6 +764,9 @@ export default {
       this.error = "";
       this.linkError = "";
       this.refunded = false;
+      // A manual restore may be for a different payment than the checkout
+      // that brought this browser here.
+      if (!afterCheckout) this.refundToken = "";
       this.successMessage = "";
       this.loading = true;
 

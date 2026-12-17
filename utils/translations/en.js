@@ -401,7 +401,7 @@ export default {
       dissatisfied: "Not satisfied",
       accidental: "Bought by mistake",
       renewal: "Unexpected renewal",
-      unrecognized: "I don’t recognize this payment",
+      unrecognized: "Unrecognized payment",
       other: "Other",
     },
   },

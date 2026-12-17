@@ -77,7 +77,7 @@
             {{ t("refund." + error) }}
           </p>
           <div class="help">
-            <p v-if="proof?.kind !== 'pdf'">
+            <p v-if="!pdfPayment">
               {{ t("refund.cancel") }}
               <a
                 :href="localePath('/subscribe')"
@@ -142,6 +142,7 @@ const loaded = ref(false);
 const busy = ref(false);
 const sent = ref(false);
 const proof = ref(null);
+const pdfPayment = ref(false);
 const done = ref("");
 const code = ref("");
 const reason = ref("");
@@ -187,6 +188,7 @@ async function act(data) {
       code.value = "";
     } else if (result.status === "verified") {
       proof.value = result;
+      pdfPayment.value = result.kind === "pdf";
       code.value = "";
     } else if (["received", "duplicate", "recovered"].includes(result.status)) {
       done.value = result.status;
