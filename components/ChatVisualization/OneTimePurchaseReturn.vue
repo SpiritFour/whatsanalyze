@@ -247,7 +247,7 @@ export default {
         this.refundToken = session.refundToken || "";
         this.oneTimePurchase = persistOneTimePurchase(
           sessionId,
-          Boolean(this.refundToken),
+          Boolean(this.refundToken || session.checkRefund),
         );
         if (this.showReuploadHint) this.delivery = null;
       } catch (err) {

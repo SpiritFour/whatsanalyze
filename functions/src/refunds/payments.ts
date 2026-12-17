@@ -106,6 +106,9 @@ export function invoiceSupported(invoice: Stripe.Invoice) {
   );
 }
 
+const converted = (session: Stripe.Checkout.Session) =>
+  !!(session.presentment_details || session.currency_conversion);
+
 async function sourceDetails(stripe: Stripe, source: string) {
   if (source.startsWith("cs_")) {
     const session = await stripe.checkout.sessions.retrieve(source, {
@@ -134,17 +137,15 @@ async function sourceDetails(stripe: Stripe, source: string) {
       subscription: null,
       intent: idOf(session.payment_intent),
       live: session.livemode,
+      converted: converted(session),
     };
   }
   // The invoice, not the subscription's latest_invoice, selects exactly one
   // payment. Never guess which charge to reverse on a split or credited bill.
   const invoice = await stripe.invoices.retrieve(source);
-  if (
-    invoice.id !== source ||
-    !invoiceSupported(invoice) ||
-    !(await subscriptionCheckout(stripe, invoice))
-  )
-    return null;
+  if (invoice.id !== source || !invoiceSupported(invoice)) return null;
+  const session = await subscriptionCheckout(stripe, invoice);
+  if (!session) return null;
   const payments = await stripe.invoicePayments.list({
     invoice: source,
     status: "paid",
@@ -175,6 +176,7 @@ async function sourceDetails(stripe: Stripe, source: string) {
     subscription: idOf(invoice.parent?.subscription_details?.subscription),
     intent: idOf(payment.payment.payment_intent),
     live: invoice.livemode,
+    converted: converted(session),
   };
 }
 
@@ -183,7 +185,15 @@ export async function eligiblePurchase(
   secret: string,
   receipt: Pick<Receipt, "source" | "owner">,
 ): Promise<Purchase | null> {
-  const { source } = receipt;
+  const result = await webPayment(stripe, receipt.source);
+  return result && ownerOf(secret, result.purchase.email) === receipt.owner
+    ? result.purchase
+    : null;
+}
+
+// Internal payment verification shared by purchase owners and signed Stripe
+// warnings. The customer flow must additionally prove ownership above.
+export async function webPayment(stripe: Stripe, source: string) {
   const details = await sourceDetails(stripe, source);
   if (!details) return null;
   const {
@@ -199,7 +209,6 @@ export async function eligiblePurchase(
   } = details;
   if (
     !email ||
-    ownerOf(secret, email) !== receipt.owner ||
     !intent ||
     !amount ||
     !Number.isSafeInteger(amount) ||
@@ -228,8 +237,8 @@ export async function eligiblePurchase(
     idOf(charge.customer) !== customer ||
     idOf(charge.payment_intent) !== intent ||
     charge.status !== "succeeded" ||
-    !charge.paid ||
-    !charge.captured ||
+    charge.paid !== true ||
+    charge.captured !== true ||
     charge.amount_captured !== amount ||
     charge.amount !== amount ||
     charge.currency !== currency ||
@@ -247,8 +256,8 @@ export async function eligiblePurchase(
 
   // A pending refund need not yet have changed amount_refunded.
   const refunds = await stripe.refunds.list({ charge: charge.id, limit: 1 });
-  if (refunds.has_more || refunds.data.length) return null;
-  return {
+  if (refunds.has_more !== false || refunds.data.length !== 0) return null;
+  const purchase: Purchase = {
     source,
     email,
     customer,
@@ -262,6 +271,7 @@ export async function eligiblePurchase(
     paidAt: charge.created,
     method: charge.payment_method_details.type,
   };
+  return { purchase, charge, pi, converted: details.converted };
 }
 
 export function samePurchase(stored: Purchase, current: Purchase | null) {

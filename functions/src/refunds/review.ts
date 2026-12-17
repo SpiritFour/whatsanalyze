@@ -15,14 +15,22 @@ import {
   reviewerAllowed,
   reviewInput,
 } from "./access";
-import { eligiblePurchase, idOf, samePurchase } from "./payments";
+import {
+  eligiblePurchase,
+  idOf,
+  samePurchase,
+  type Purchase,
+} from "./payments";
+import { fraudSettings } from "./warningPolicy";
 import { secureConfiguration, settingsRef } from "./receipts";
 import {
   notifyBuyer,
   notifyTeam,
+  notifyWarning,
   requests,
   retention,
   type RefundRequest,
+  type WarningRefund,
 } from "./requests";
 
 const denied = () => new HttpsError("permission-denied", "review_denied");
@@ -34,8 +42,9 @@ async function claim(uid: string, input: z.infer<typeof reviewInput>) {
   return db.runTransaction(async (tx) => {
     const config = configuration((await tx.get(settingsRef())).data());
     if (!config?.reviewers.includes(uid)) throw denied();
-    const record = (await tx.get(ref)).data() as RefundRequest | undefined;
-    if (!record) throw denied();
+    const record = (await tx.get(ref)).data() as
+      RefundRequest | WarningRefund | undefined;
+    if (!record || "warning" in record) throw denied();
     if (input.action === "view" || input.action === "reconcile") return record;
     if (!input.confirm || record.status !== "requested")
       throw new HttpsError("failed-precondition", "already_reviewed");
@@ -66,12 +75,19 @@ function refundStatus(
 
 // The same transition handles the synchronous result, a later signed event,
 // and a reviewer's read-only Stripe recheck after an interrupted request.
-export async function settle(id: string, refund?: Stripe.Refund) {
+export async function settle(
+  id: string,
+  refund?: Stripe.Refund,
+  eventMode?: boolean,
+) {
   const ref = requests().doc(id);
   await db.runTransaction(async (tx) => {
-    const record = (await tx.get(ref)).data() as RefundRequest | undefined;
+    const record = (await tx.get(ref)).data() as
+      RefundRequest | WarningRefund | undefined;
+    if (!record) return;
+    const automatic = "warning" in record;
     if (
-      !record?.reviewer ||
+      (automatic ? !record.warning : !record.reviewer) ||
       record.status === "requested" ||
       record.status === "rejected"
     )
@@ -80,6 +96,9 @@ export async function settle(id: string, refund?: Stripe.Refund) {
     if (
       refund &&
       (refund.metadata?.wa_refund !== id ||
+        (automatic &&
+          eventMode !== undefined &&
+          eventMode !== record.livemode) ||
         idOf(refund.charge) !== p.charge ||
         idOf(refund.payment_intent) !== p.intent ||
         refund.amount !== p.amount ||
@@ -99,11 +118,12 @@ export async function settle(id: string, refund?: Stripe.Refund) {
     )
       return;
     const final = status === "succeeded" || status === "failed";
-    const config =
-      status === "failed" || status === "check"
+    const config = automatic
+      ? (await tx.get(fraudSettings())).data()
+      : status === "failed" || status === "check"
         ? (await tx.get(settingsRef())).data()
         : null;
-    if (p.subscription && p.customer && final) {
+    if (p.source && p.subscription && p.customer && final) {
       const mirror = db.collection("subscriptions").doc(p.customer);
       const data = (await tx.get(mirror)).data();
       if (
@@ -120,18 +140,56 @@ export async function settle(id: string, refund?: Stripe.Refund) {
       ...(refund ? { refundId: refund.id } : {}),
       ...(final ? { expireAt: retention() } : {}),
     });
-    notifyBuyer(tx, p, status);
+    if (automatic) {
+      // The initial warning already tells the team the attempt is in flight.
+      if (status !== "pending")
+        notifyWarning(tx, config?.inbox, record.livemode, p.intent, status);
+      return;
+    }
+    notifyBuyer(tx, record.purchase, status);
     const inbox = replyAddress(config?.inbox);
     if (inbox) notifyTeam(tx, inbox, id);
   });
 }
 
-export async function reconcileRefund(stripe: Stripe, event: Stripe.Refund) {
+export async function reconcileRefund(
+  stripe: Stripe,
+  event: Stripe.Refund,
+  eventMode?: boolean,
+) {
   const id = event.metadata?.wa_refund;
   const intent = idOf(event.payment_intent);
   if (!id || !intent || id !== digest(intent)) return;
   // Events may be duplicated or delivered out of order.
-  await settle(id, await stripe.refunds.retrieve(event.id));
+  await settle(id, await stripe.refunds.retrieve(event.id), eventMode);
+}
+
+// Both paths hold the same payment claim before crossing this boundary.
+// Do not mark a warning as a buyer request or add a card to a blocklist.
+export async function issueRefund(
+  stripe: Stripe,
+  id: string,
+  p: Pick<Purchase, "charge" | "amount">,
+  origin: "customer" | "warning",
+) {
+  let refund: Stripe.Refund | undefined;
+  try {
+    refund = await stripe.refunds.create(
+      {
+        charge: p.charge,
+        amount: p.amount,
+        metadata: { wa_refund: id },
+        ...(origin === "customer"
+          ? { reason: "requested_by_customer" as const }
+          : {}),
+      },
+      { idempotencyKey: `wa-refund-${id}` },
+    );
+  } catch {
+    // Stripe may already have the request. Reconcile from Stripe, never
+    // release the claim or repeat the create after an uncertain result.
+  }
+  await settle(id, refund);
 }
 
 async function approve(
@@ -150,21 +208,11 @@ async function approve(
       await settle(id);
       return;
     }
-    const refund = await stripe.refunds.create(
-      {
-        charge: p.charge,
-        amount: p.amount,
-        metadata: { wa_refund: id },
-        reason: "requested_by_customer",
-      },
-      { idempotencyKey: `wa-refund-${id}` },
-    );
-    await settle(id, refund);
   } catch {
-    // A timeout can mean Stripe received the request. Never reopen it or
-    // report failure until a matching refund has been read from Stripe.
     await settle(id);
+    return;
   }
+  await issueRefund(stripe, id, p, "customer");
 }
 
 export async function reviewAction(

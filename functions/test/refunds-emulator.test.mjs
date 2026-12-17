@@ -4,6 +4,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { emulator, sale, secret, settings, uid } from "./fixtures/refunds.mjs";
+import {
+  linkOptIn,
+  optIn,
+  warnedLink,
+  warnedSale,
+} from "./fixtures/warnings.mjs";
 
 const require = createRequire(import.meta.url);
 const { db } = require("../lib/firebase");
@@ -21,6 +27,9 @@ const {
   settingsRef,
 } = require("../lib/refunds/receipts");
 const { stripeWebhook, persistCustomer } = require("../lib/stripe/webhook");
+const { fraudSettings } = require("../lib/refunds/warningPolicy");
+const { handleWarning } = require("../lib/refunds/warnings");
+const { SUPPORT } = require("../lib/mailMessages");
 const {
   lookupSubscription,
   lookupActiveSubscriptionByEmail,
@@ -86,6 +95,8 @@ local(
       "refundLimits",
       "refundChallenges",
       "refundRequests",
+      "fraudSettings",
+      "earlyFraudWarnings",
     ]) {
       for (const [suffix, opts] of [
         ["", {}],
@@ -344,42 +355,50 @@ local(
   },
 );
 
+function signedWebhook(t, current) {
+  const Stripe = require("stripe");
+  const { webhooks } = new Stripe("offline-tests-only");
+  const common = require("../lib/stripe/common");
+  t.mock.method(common, "getStripe", () => ({ ...current().stripe, webhooks }));
+  return async function deliver(
+    type,
+    object,
+    {
+      method = "POST",
+      secret = process.env.STRIPE_WEBHOOK_SECRET,
+      ...event
+    } = {},
+  ) {
+    const payload = JSON.stringify({ ...event, type, data: { object } });
+    const signature = webhooks.generateTestHeaderString({ payload, secret });
+    const req = {
+      method,
+      headers: { "stripe-signature": signature },
+      rawBody: Buffer.from(payload),
+    };
+    const res = {
+      on() {},
+      send() {},
+      status(code) {
+        this.code = code;
+        return this;
+      },
+      sendStatus(code) {
+        this.code = code;
+      },
+    };
+    await stripeWebhook(req, res);
+    return res.code;
+  };
+}
+
 local(
   "only signed webhook POSTs send purchase receipts or reconcile refunds",
   async (t) => {
-    const Stripe = require("stripe");
-    const { webhooks } = new Stripe("offline-tests-only");
-    const common = require("../lib/stripe/common");
     const reporting = require("../lib/analytics/measurementProtocol");
     t.mock.method(reporting, "sendPurchaseEvent", async () => {});
     let f = sale();
-    t.mock.method(common, "getStripe", () => ({ ...f.stripe, webhooks }));
-    async function deliver(
-      type,
-      object,
-      { method = "POST", secret = process.env.STRIPE_WEBHOOK_SECRET } = {},
-    ) {
-      const payload = JSON.stringify({ type, data: { object } });
-      const signature = webhooks.generateTestHeaderString({ payload, secret });
-      const req = {
-        method,
-        headers: { "stripe-signature": signature },
-        rawBody: Buffer.from(payload),
-      };
-      const res = {
-        on() {},
-        send() {},
-        status(code) {
-          this.code = code;
-          return this;
-        },
-        sendStatus(code) {
-          this.code = code;
-        },
-      };
-      await stripeWebhook(req, res);
-      return res.code;
-    }
+    const deliver = signedWebhook(t, () => f);
     const paid = "checkout.session.completed";
     assert.equal(await deliver(paid, f.session, { method: "GET" }), 405);
     assert.equal(await deliver(paid, f.session, { secret: "wrong" }), 400);
@@ -482,5 +501,408 @@ local(
       );
     }
     assert.equal(transport.mock.callCount(), 2);
+  },
+);
+
+const warn = (f) => handleWarning(f.stripe, f.event);
+const notices = async (f, inbox = optIn.inbox) =>
+  (await mailTo(inbox)).filter((m) => m.text.includes(f.pi.id));
+const warningRecord = (f) =>
+  db.collection("earlyFraudWarnings").doc(digest(f.warning.id));
+
+local(
+  "only signed warning POSTs queue one private alert, with refunds off by default",
+  async (t) => {
+    await fraudSettings().delete();
+    const f = warnedSale();
+    const deliver = signedWebhook(t, () => f);
+    const post = (opts) =>
+      deliver(f.event.type, f.event.data.object, { ...f.event, ...opts });
+    assert.equal(await post({ method: "GET" }), 405);
+    assert.equal(await post({ secret: "wrong" }), 400);
+    assert.equal((await warningRecord(f).get()).exists, false);
+    assert.deepEqual(await notices(f, SUPPORT), []);
+    assert.deepEqual(
+      await Promise.all([post(), post({ id: "evt_again" })]),
+      [200, 200],
+    );
+    const alerts = await notices(f, SUPPORT);
+    assert.equal(alerts.length, 1);
+    assert.ok(
+      alerts[0].text.includes(
+        "https://dashboard.stripe.com/test/payments/" + f.pi.id,
+      ),
+    );
+    assert.ok(!JSON.stringify(alerts).includes(f.email));
+    assert.ok(!JSON.stringify(alerts).includes(f.source));
+    await fraudSettings().set(optIn);
+    assert.equal(await post(), 200);
+    assert.equal(f.calls.length, 0);
+    assert.equal((await request(f).get()).exists, false);
+    assert.deepEqual(await notices(f), []);
+  },
+);
+
+local(
+  "Link stays review-only for old settings, redeliveries and charges predating opt-in",
+  async () => {
+    await fraudSettings().set(optIn);
+    const direct = warnedLink();
+    const wallet = warnedLink("wallet");
+    await warn(direct);
+    await warn(wallet);
+    const enabled = await fraudSettings().set(linkOptIn);
+    const earlier = warnedLink();
+    earlier.charge.created = enabled.writeTime.seconds - 1;
+    const ambiguous = warnedLink();
+    delete ambiguous.link.funding_source_group;
+    for (const f of [direct, wallet, earlier, ambiguous]) {
+      await warn(f);
+      assert.equal((await warningRecord(f).get()).get("decision"), "review");
+      assert.equal((await notices(f)).length, 1);
+      assert.equal((await request(f).get()).exists, false);
+      assert.equal(f.calls.length, 0);
+    }
+  },
+);
+
+local(
+  "signed card-funded Link warnings issue one full refund and reconcile a lost response",
+  async (t) => {
+    let f;
+    const deliver = signedWebhook(t, () => f);
+    for (const form of ["direct", "wallet"]) {
+      await fraudSettings().set(linkOptIn);
+      f = warnedLink(form);
+      const post = () => deliver(f.event.type, f.warning, { livemode: false });
+      const create = f.stripe.refunds.create;
+      f.stripe.refunds.create = async (...args) => {
+        await create(...args);
+        throw Error("interrupted");
+      };
+      assert.equal(await post(), 200);
+      assert.equal((await request(f).get()).get("status"), "check");
+      await fraudSettings().set(optIn);
+      f.refunds[0].status = "succeeded";
+      assert.deepEqual(await Promise.all([post(), post()]), [200, 200]);
+      assert.equal((await request(f).get()).get("status"), "succeeded");
+      assert.deepEqual(f.calls, [
+        {
+          params: {
+            charge: f.charge.id,
+            amount: 1000,
+            metadata: { wa_refund: request(f).id },
+          },
+          options: { idempotencyKey: "wa-refund-" + request(f).id },
+        },
+      ]);
+      assert.equal((await notices(f)).length, 3);
+      assert.deepEqual(await mailTo(f.email), []);
+    }
+  },
+);
+
+local(
+  "lookup failures, inactive warnings and a switch changed mid-check go to review",
+  async () => {
+    for (const change of [
+      (f) => {
+        f.stripe.radar.earlyFraudWarnings.retrieve = async () => {
+          throw Error("offline");
+        };
+      },
+      (f) => {
+        f.warning.actionable = false;
+      },
+      (f) => {
+        f.stripe.disputes.list = async () => {
+          await fraudSettings().update({ autoRefunds: false });
+          return { data: [], has_more: false };
+        };
+      },
+      (f) => {
+        f.card.wallet = { type: "link" };
+      },
+    ]) {
+      await fraudSettings().set(optIn);
+      const f = warnedSale();
+      change(f);
+      await warn(f);
+      assert.equal((await warningRecord(f).get()).get("decision"), "review");
+      assert.equal((await notices(f)).length, 1);
+      assert.equal(f.calls.length, 0);
+      assert.equal((await request(f).get()).exists, false);
+    }
+  },
+);
+
+local(
+  "concurrent deliveries share the payment claim and cannot become customer requests",
+  async () => {
+    await fraudSettings().set(optIn);
+    const f = warnedSale();
+    const input = await challenge(f);
+    const { grant } = await buyer(f, input);
+    const second = {
+      ...f,
+      event: {
+        ...f.event,
+        data: {
+          object: { ...f.warning, id: "issfr_another" + f.warning.id.slice(6) },
+        },
+      },
+    };
+    second.stripe = {
+      ...f.stripe,
+      radar: {
+        earlyFraudWarnings: { retrieve: async () => second.event.data.object },
+      },
+    };
+    await Promise.all([warn(f), warn(f), warn(second)]);
+    await warn(f);
+    assert.equal(f.calls.length, 1);
+    assert.deepEqual(f.calls[0], {
+      params: {
+        charge: f.charge.id,
+        amount: 1000,
+        metadata: { wa_refund: request(f).id },
+      },
+      options: { idempotencyKey: "wa-refund-" + request(f).id },
+    });
+    const record = (await request(f).get()).data();
+    assert.equal(record.status, "pending");
+    assert.ok(!JSON.stringify(record).includes(f.email));
+    assert.ok(!JSON.stringify(record).includes(f.source));
+    assert.equal((await notices(f)).length, 2);
+    assert.equal((await mailTo(f.email)).length, 1); // Only the buyer's earlier code.
+    await assert.rejects(buyer(f, { ...submit, token: input.token, grant }), {
+      code: "failed-precondition",
+    });
+    for (const action of ["view", "approve", "reject", "reconcile"])
+      await assert.rejects(review(f, action), { code: "permission-denied" });
+  },
+);
+
+local(
+  "a customer claim wins over a warning, including during approval",
+  async () => {
+    await fraudSettings().set(linkOptIn);
+    const f = warnedSale();
+    await submitted(f);
+    await warn(f);
+    assert.equal((await warningRecord(f).get()).get("decision"), "conflict");
+    assert.equal(f.calls.length, 0);
+    const g = warnedLink();
+    await submitted(g);
+    await Promise.all([review(g, "approve"), warn(g)]);
+    assert.equal(g.calls.length, 1);
+    assert.equal(g.calls[0].params.reason, "requested_by_customer");
+    assert.equal(
+      g.calls[0].options.idempotencyKey,
+      "wa-refund-" + request(g).id,
+    );
+  },
+);
+
+local(
+  "a lost response never retries a create, even after rollback",
+  async () => {
+    await fraudSettings().set(optIn);
+    const f = warnedSale();
+    const create = f.stripe.refunds.create;
+    f.stripe.refunds.create = async (...args) => {
+      await create(...args);
+      throw Error("interrupted");
+    };
+    await warn(f);
+    assert.equal((await request(f).get()).get("status"), "check");
+    await fraudSettings().update({ autoRefunds: false });
+    f.refunds[0].status = "succeeded";
+    await Promise.all([warn(f), warn(f)]);
+    assert.equal((await request(f).get()).get("status"), "succeeded");
+    assert.equal(f.calls.length, 1);
+    assert.equal((await notices(f)).length, 3);
+  },
+);
+
+local(
+  "signed outcomes reconcile the exact paid period, including late failure and a newer invoice",
+  async (t) => {
+    await fraudSettings().set(linkOptIn);
+    await settingsRef().update({ enabled: false });
+    let f;
+    const deliver = signedWebhook(t, () => f);
+    for (f of [
+      warnedSale("subscription"),
+      warnedSale("renewal"),
+      warnedLink("direct", "renewal"),
+    ]) {
+      const renewal = f.invoice.billing_reason === "subscription_cycle";
+      const customer = {
+        id: f.customer,
+        email: f.email,
+        name: "Sample",
+        subscriptionId: f.subscription,
+      };
+      const mirror = db.collection("subscriptions").doc(f.customer);
+      await persistCustomer(customer, "pro", f.invoice, true);
+      assert.equal(
+        await deliver(f.event.type, f.warning, { livemode: false }),
+        200,
+      );
+      assert.equal(f.calls.length, 1);
+      assert.equal((await mirror.get()).get("refunded"), false);
+      const refund = f.refunds[0];
+      refund.status = "succeeded";
+      const retrieve = f.stripe.refunds.retrieve;
+      f.stripe.refunds.retrieve = async () => {
+        throw Error("offline");
+      };
+      assert.equal(
+        await deliver("refund.updated", refund, { livemode: false }),
+        500,
+      );
+      f.stripe.refunds.retrieve = retrieve;
+      await deliver("refund.updated", refund, { livemode: true });
+      assert.equal((await request(f).get()).get("status"), "pending");
+      await deliver("refund.updated", refund, { livemode: false });
+      await deliver(
+        "refund.created",
+        { ...refund, status: "pending" },
+        { livemode: false },
+      );
+      assert.equal((await mirror.get()).get("refunded"), true);
+      assert.equal(
+        (await lookupSubscription(f.email, f.subscription)).isValid,
+        false,
+      );
+      if (renewal) {
+        await persistCustomer(
+          customer,
+          "pro",
+          { ...f.invoice, id: "in_new", created: f.invoice.created + 1 },
+          true,
+        );
+        await mirror.update({ refunded: true }); // A separate refund on the new period.
+      }
+      refund.status = "failed";
+      await deliver("refund.failed", refund, { livemode: false });
+      await deliver("refund.failed", refund, { livemode: false });
+      assert.equal((await request(f).get()).get("status"), "failed");
+      assert.equal((await mirror.get()).get("refunded"), renewal);
+      assert.equal((await notices(f)).length, 3);
+      assert.deepEqual(await mailTo(f.email), []);
+      assert.equal(f.calls.length, 1);
+    }
+  },
+);
+
+local("an untracked or superseded subscription is review-only", async () => {
+  await fraudSettings().set(optIn);
+  for (const change of [
+    { checkRefund: false },
+    { invoiceId: "in_other" },
+    { subscriptionId: "sub_other" },
+  ]) {
+    const f = warnedSale("subscription");
+    await db
+      .collection("subscriptions")
+      .doc(f.customer)
+      .set({
+        checkRefund: true,
+        invoiceId: f.invoice.id,
+        subscriptionId: f.subscription,
+        customerId: f.customer,
+        ...change,
+      });
+    await warn(f);
+    assert.equal(f.calls.length, 0);
+    assert.equal((await warningRecord(f).get()).get("decision"), "review");
+  }
+});
+
+local(
+  "warning-only refunds invalidate paid PDF access without enabling the request form",
+  async (t) => {
+    await settingsRef().update({ enabled: false });
+    await fraudSettings().set(optIn);
+    const f = warnedSale();
+    t.mock.method(require("../lib/stripe/common"), "getStripe", () => f.stripe);
+    const access = () =>
+      getCheckoutSession.run({
+        rawRequest: { get: () => process.env.EMAIL_BASE_URL },
+        data: { sessionId: f.session.id },
+      });
+    f.session.payment_intent = f.pi;
+    const paid = await access();
+    assert.equal(paid.checkRefund, true);
+    assert.equal(paid.refundToken, undefined);
+    await warn(f);
+    f.charge.refunded = true;
+    f.charge.refunds = { data: f.refunds };
+    assert.equal((await access()).payment_status, "paid");
+    f.refunds[0].status = "succeeded";
+    assert.equal((await access()).payment_status, "refunded");
+    f.refunds[0].status = "failed";
+    assert.equal((await access()).payment_status, "paid");
+    await fraudSettings().delete();
+  },
+);
+
+local(
+  "a changed Link funding group, wallet or confirmation after the claim blocks a refund",
+  async () => {
+    for (const change of [
+      (f) => (f.link.funding_source_group = "lfsg_003"),
+      (f) => (f.card.wallet = null),
+      (f) => (f.card.network_token.used = true),
+      () => fraudSettings().set(optIn),
+    ]) {
+      await fraudSettings().set(linkOptIn);
+      const f = warnedLink("wallet");
+      const read = f.stripe.paymentIntents.retrieve;
+      f.stripe.paymentIntents.retrieve = async (...args) => {
+        if ((await request(f).get()).exists) await change(f);
+        return read(...args);
+      };
+      await warn(f);
+      await warn(f);
+      assert.equal(f.calls.length, 0, String(change));
+      assert.equal((await request(f).get()).get("status"), "check");
+      assert.equal((await notices(f)).length, 2);
+    }
+  },
+);
+
+local(
+  "a changed warning, liability, dispute, pending refund or switch after the claim stops creation",
+  async () => {
+    for (const change of [
+      (f) => {
+        f.warning.actionable = false;
+      },
+      (f) => {
+        f.card.three_d_secure = { result: "authenticated" };
+      },
+      (f) => {
+        f.charge.disputed = true;
+      },
+      (f) => f.refunds.push({ status: "pending" }),
+      () => fraudSettings().update({ autoRefunds: false }),
+    ]) {
+      await fraudSettings().set(optIn);
+      const f = warnedSale();
+      const read = f.stripe.accounts.retrieve;
+      f.stripe.accounts.retrieve = async (...args) => {
+        if ((await request(f).get()).exists) await change(f);
+        return read(...args);
+      };
+      await warn(f);
+      assert.equal(f.calls.length, 0, String(change));
+      assert.equal((await request(f).get()).get("status"), "check");
+      assert.ok(
+        (await notices(f)).some((m) => m.text.includes("could not confirm")),
+      );
+    }
   },
 );

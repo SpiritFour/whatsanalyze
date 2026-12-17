@@ -168,7 +168,9 @@ export async function customerAction(
         tx.update(challenge, { attempts: pending.attempts + 1 });
         return null;
       }
-      if ((await tx.get(request)).exists) {
+      const existing = await tx.get(request);
+      if (existing.get("warning")) throw unavailable();
+      if (existing.exists) {
         tx.delete(challenge);
         return { status: "duplicate" };
       }
@@ -191,9 +193,10 @@ export async function customerAction(
       return null;
     const config = configuration((await tx.get(settingsRef())).data());
     if (!config) throw unavailable();
-    const existing = (await tx.get(request)).exists;
+    const existing = await tx.get(request);
+    if (existing.get("warning")) throw unavailable();
     tx.delete(challenge);
-    if (existing) return { status: "duplicate" };
+    if (existing.exists) return { status: "duplicate" };
     tx.create(request, {
       purchase,
       reason: data.reason,

@@ -115,8 +115,9 @@ markers expire after 90 days. TTL removal is asynchronous. Expired
 challenges are refused independently of deletion.
 
 For private aggregate reporting, use Admin SDK count queries over the
-retained window, for example
-`(await db.collection("refundRequests").where("status", "==", "succeeded").count().get()).data().count`.
+retained window. Filter by customer `reason` to exclude separate
+[early warning claims](stripe-early-fraud-warnings.md), for example
+`(await db.collection("refundRequests").where("reason", "==", "technical").where("status", "==", "succeeded").count().get()).data().count`.
 Group separately by the fixed `reason` or `purchase.kind` values. Suppress
 small groups and never export documents, notes, identifiers or addresses.
 

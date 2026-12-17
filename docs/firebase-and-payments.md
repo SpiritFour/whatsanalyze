@@ -29,7 +29,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | --- | --- |
 | `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | records paid periods, sends receipts, reports the purchase to GA4 and reconciles refunds |
+| `stripeWebhook` | records paid periods, sends receipts, reports the purchase to GA4, handles [early fraud warnings](stripe-early-fraud-warnings.md) and reconciles refunds |
 | `requestRefund`, `reviewRefund` | optional [customer refund requests](refund-requests.md) with inbox verification and authenticated team review |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
@@ -54,6 +54,7 @@ Functions and rules follow the site. PR previews share the dev backend.
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
 | `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
 | `refundSettings`, `refundChallenges`, `refundLimits`, `refundRequests` | administrator configuration and `functions/src/refunds/` | private reviewer list, verification, rate limits and decisions |
+| `fraudSettings`, `earlyFraudWarnings` | administrators and the signed Stripe webhook | private warning policy and deduplication markers |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
 Refund review uses Firebase Authentication for team accounts. See the
