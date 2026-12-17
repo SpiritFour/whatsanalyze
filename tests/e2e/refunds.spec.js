@@ -254,28 +254,38 @@ test("a later confirmed refund closes cached access and keeps renewal management
   ).toBeVisible();
 });
 
-test("refunded PDFs stop unlocking after a return to the tab", async ({
-  page,
-}) => {
-  await stubCallable(page, "getCheckoutSession", {
-    ...paidSession,
-    refundToken: token,
-  });
-  await page.goto("/?session_id=cs_example&payment_success=true");
-  const hint = page.getByText(/Your full chat PDF is paid/);
-  await expect(hint).toBeVisible();
-  await stubCallable(page, "getCheckoutSession", {
-    ...paidSession,
-    payment_status: "refunded",
-  });
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(hint).toHaveCount(0);
-  expect(
-    await page.evaluate(() =>
-      sessionStorage.getItem("whatsanalyze_one_time_purchase"),
-    ),
-  ).not.toContain("cs_example");
-});
+for (const [source, flags] of [
+  ["customer requests", { refundToken: token }],
+  ["warning refunds without a customer form", { checkRefund: true }],
+]) {
+  test(
+    "refunded PDFs stop unlocking after a return to the tab for " +
+      source +
+      " @mobile",
+    async ({ page }) => {
+      await stubCallable(page, "getCheckoutSession", {
+        ...paidSession,
+        ...flags,
+      });
+      await page.goto("/?session_id=cs_example&payment_success=true");
+      const hint = page.getByText(/Your full chat PDF is paid/);
+      await expect(hint).toBeVisible();
+      if (!flags.refundToken)
+        await expect(page.locator('a[href*="/refund/"]')).toHaveCount(0);
+      await stubCallable(page, "getCheckoutSession", {
+        ...paidSession,
+        payment_status: "refunded",
+      });
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await expect(hint).toHaveCount(0);
+      expect(
+        await page.evaluate(() =>
+          sessionStorage.getItem("whatsanalyze_one_time_purchase"),
+        ),
+      ).not.toContain("cs_example");
+    },
+  );
+}
 
 for (const action of ["approve", "reject"]) {
   test(

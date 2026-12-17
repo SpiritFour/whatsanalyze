@@ -1,6 +1,7 @@
 import type { Transaction } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { emailBaseUrl, privateMail } from "../mail";
+import { replyAddress, SUPPORT } from "../mailMessages";
 import { DAY } from "./access";
 import type { Purchase } from "./payments";
 import { message } from "./receipts";
@@ -21,6 +22,17 @@ export type RefundRequest = {
   status: Status;
   refundId?: string;
   reviewer?: string;
+};
+
+// An automatic claim occupies the same payment slot, with no customer
+// email, receipt token, reviewer identity or buyer-supplied content.
+export type WarningRefund = {
+  warning: string;
+  livemode: boolean;
+  status: Exclude<Status, "requested" | "rejected">;
+  refundId?: string;
+  purchase: Pick<Purchase, "charge" | "intent" | "amount" | "currency"> &
+    Partial<Pick<Purchase, "source" | "customer" | "subscription">>;
 };
 
 export const requests = () => db.collection("refundRequests");
@@ -68,5 +80,41 @@ export function notifyBuyer(
   tx.create(
     db.collection("mail").doc(),
     privateMail(p.email, message("Your WhatsAnalyze refund request", text)),
+  );
+}
+
+const warningUpdates = {
+  review: "Review this warning in Stripe. No automatic refund was started.",
+  conflict:
+    "Check the existing refund record and the payment in Stripe. This warning did not start another refund.",
+  processing:
+    "An automatic refund check is running. Verify the outcome in Stripe before taking any action.",
+  check:
+    "We could not confirm a refund. Check Stripe before taking any action.",
+  succeeded: "Stripe reports the full refund succeeded.",
+  failed:
+    "Stripe reports the refund failed or was canceled. Review this payment.",
+};
+
+export function notifyWarning(
+  tx: Transaction,
+  inbox: unknown,
+  live: boolean,
+  payment: string | null,
+  status: keyof typeof warningUpdates,
+) {
+  const path =
+    payment && /^(pi|ch)_[a-zA-Z0-9]+$/.test(payment) ? `/${payment}` : "";
+  tx.create(
+    db.collection("mail").doc(),
+    privateMail(
+      (typeof inbox === "string" && replyAddress(inbox)) || SUPPORT,
+      message(
+        `${live ? "" : "[Test] "}Stripe early fraud warning`,
+        warningUpdates[status],
+        `https://dashboard.stripe.com/${live ? "" : "test/"}payments${path}`,
+        "View in Stripe",
+      ),
+    ),
   );
 }

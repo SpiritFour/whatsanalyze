@@ -91,6 +91,8 @@ service cloud.firestore {
     match /refundChallenges/{id} { allow read, write: if false; }
     match /refundLimits/{id} { allow read, write: if false; }
     match /refundRequests/{id} { allow read, write: if false; }
+    match /fraudSettings/{id} { allow read, write: if false; }
+    match /earlyFraudWarnings/{id} { allow read, write: if false; }
 
     match /{document=**} {
       allow read, write: if false;

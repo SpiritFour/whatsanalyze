@@ -1,7 +1,7 @@
 import { onNuxtReady } from "#imports";
 import { useSubscriptionStore } from "~/stores/subscription";
 
-// Only sessions issued with a refund link need a background check. Keep the
+// Recheck sessions subject to refunds when the browser returns. Keep the
 // login for the Stripe portal even if the refunded period lost paid access.
 export default defineNuxtPlugin((app) => {
   const account = useSubscriptionStore();

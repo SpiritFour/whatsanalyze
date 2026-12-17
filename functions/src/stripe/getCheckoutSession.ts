@@ -3,6 +3,7 @@ import { getStripe, stripeSecretKey, validateOrigin } from "./common";
 import * as logger from "firebase-functions/logger";
 import { appEntitlementSecret } from "../ai/credentials";
 import { checkoutLink } from "../refunds/receipts";
+import { watchWarningRefunds } from "../refunds/warningPolicy";
 
 // we use this in the FE to automatically login the user when they get redirected back from strip to us
 // strip redirects them with a sessionid; with this endpoint here we can retrieve the customer info and use it to login
@@ -37,6 +38,12 @@ export const getCheckoutSession = onCall(
         ? undefined
         : await checkoutLink(session, stripe);
 
+      const checkRefund =
+        !receipt &&
+        !refunded &&
+        session.mode === "payment" &&
+        (await watchWarningRefunds(session.livemode));
+
       // Only what the frontend needs to log the customer in and confirm the
       // payment. The session itself carries the billing address, phone number
       // and payment details, and anyone holding a session id can call this.
@@ -44,6 +51,7 @@ export const getCheckoutSession = onCall(
         mode: session.mode,
         payment_status: refunded ? "refunded" : session.payment_status,
         ...(receipt ? { refundToken: receipt.token } : {}),
+        ...(checkRefund ? { checkRefund: true } : {}),
         subscription:
           typeof session.subscription === "string"
             ? session.subscription

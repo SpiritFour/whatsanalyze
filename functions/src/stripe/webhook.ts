@@ -22,6 +22,8 @@ import {
   sendRenewalReceipt,
 } from "../refunds/receipts";
 import { reconcileRefund } from "../refunds/review";
+import { handleWarning } from "../refunds/warnings";
+import { watchWarningRefunds } from "../refunds/warningPolicy";
 import {
   ITEM_FULL_PDF,
   ITEM_PRO_SUBSCRIPTION,
@@ -79,12 +81,22 @@ export const stripeWebhook = onRequest(
       return;
     }
 
+    if (event.type === "radar.early_fraud_warning.created") {
+      try {
+        await handleWarning(stripe, event);
+      } catch {
+        logger.warn("Could not record Stripe warning");
+        res.status(500).send("Retry warning");
+        return;
+      }
+    }
+
     if (
       event.type === "refund.created" ||
       event.type === "refund.updated" ||
       event.type === "refund.failed"
     ) {
-      await reconcileRefund(stripe, event.data.object);
+      await reconcileRefund(stripe, event.data.object, event.livemode);
     }
 
     if (
@@ -368,7 +380,12 @@ export async function handleInvoiceForSubscription(
     const receipt = sendConfirmationEmail.value()
       ? await invoiceLink(getStripe(), invoice, customer.email)
       : undefined;
-    const granted = await persistCustomer(customer, plan, invoice, !!receipt);
+    const granted = await persistCustomer(
+      customer,
+      plan,
+      invoice,
+      !!receipt || (await watchWarningRefunds(invoice.livemode)),
+    );
     if (
       granted &&
       plan === "ultra" &&

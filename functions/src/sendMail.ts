@@ -5,6 +5,7 @@ import { FieldValue, type DocumentData } from "firebase-admin/firestore";
 import { createTransport } from "nodemailer";
 import { db } from "./firebase";
 import {
+  SUPPORT,
   feedbackMessage,
   replyAddress,
   type MailMessage,
@@ -26,7 +27,6 @@ const mailRegion = defineString("MAIL_REGION");
 
 const SENDER = "app@whatsanalyze.com";
 const FROM = `WhatsAnalyze <${SENDER}>`;
-const SUPPORT = "support@whatsanalyze.com";
 
 type Outgoing = MailMessage & { to: string; replyTo: string };
 

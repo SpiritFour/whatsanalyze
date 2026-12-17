@@ -183,7 +183,15 @@ export async function eligiblePurchase(
   secret: string,
   receipt: Pick<Receipt, "source" | "owner">,
 ): Promise<Purchase | null> {
-  const { source } = receipt;
+  const result = await webPayment(stripe, receipt.source);
+  return result && ownerOf(secret, result.purchase.email) === receipt.owner
+    ? result.purchase
+    : null;
+}
+
+// Internal payment verification shared by purchase owners and signed Stripe
+// warnings. The customer flow must additionally prove ownership above.
+export async function webPayment(stripe: Stripe, source: string) {
   const details = await sourceDetails(stripe, source);
   if (!details) return null;
   const {
@@ -199,7 +207,6 @@ export async function eligiblePurchase(
   } = details;
   if (
     !email ||
-    ownerOf(secret, email) !== receipt.owner ||
     !intent ||
     !amount ||
     !Number.isSafeInteger(amount) ||
@@ -228,8 +235,8 @@ export async function eligiblePurchase(
     idOf(charge.customer) !== customer ||
     idOf(charge.payment_intent) !== intent ||
     charge.status !== "succeeded" ||
-    !charge.paid ||
-    !charge.captured ||
+    charge.paid !== true ||
+    charge.captured !== true ||
     charge.amount_captured !== amount ||
     charge.amount !== amount ||
     charge.currency !== currency ||
@@ -247,8 +254,8 @@ export async function eligiblePurchase(
 
   // A pending refund need not yet have changed amount_refunded.
   const refunds = await stripe.refunds.list({ charge: charge.id, limit: 1 });
-  if (refunds.has_more || refunds.data.length) return null;
-  return {
+  if (refunds.has_more !== false || refunds.data.length !== 0) return null;
+  const purchase: Purchase = {
     source,
     email,
     customer,
@@ -262,6 +269,7 @@ export async function eligiblePurchase(
     paidAt: charge.created,
     method: charge.payment_method_details.type,
   };
+  return { purchase, charge, pi };
 }
 
 export function samePurchase(stored: Purchase, current: Purchase | null) {
