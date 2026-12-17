@@ -215,6 +215,7 @@ export const createShareImage = onCall(
     let limit: number;
     let giveBack: () => Promise<void>;
     let internal: boolean | undefined;
+    let plan: string | undefined;
     if (wrapped) {
       const ip = clientIp(
         request.rawRequest.headers["x-forwarded-for"],
@@ -240,6 +241,7 @@ export const createShareImage = onCall(
         ? INTERNAL_DAILY_LIMIT
         : aiImageDailyLimit.value();
       internal = resolved.internal;
+      plan = resolved.plan;
       const left = await takeImage(resolved.allowanceId, limit);
       if (left === null) {
         throw new HttpsError("resource-exhausted", "image_daily_limit");
@@ -286,6 +288,7 @@ export const createShareImage = onCall(
         quality: aiImageQuality.value(),
         caller,
         internal,
+        plan,
         source: parsed.data.source ?? "reading",
         // A Wrapped picture: drawn from the chat sample, or the roles alone
         from: parsed.data.chat ? "chat" : "card",
