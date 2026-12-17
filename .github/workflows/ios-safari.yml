@@ -169,4 +169,7 @@ jobs:
           test "$CHANGES" = success || { echo "Couldn't tell whether the PR needs it."; exit 1; }
           if [ "$NEEDED" != true ]; then echo "No iOS area touched."; exit 0; fi
           echo "Touches: $AREAS. Simulator: $RESULT."
+          if [ "$RESULT" = cancelled ]; then
+            echo "::error::simulator was cancelled, most often because no macOS runner was free. ios-safari-retry.yml reruns it up to three times."
+          fi
           test "$RESULT" = success
