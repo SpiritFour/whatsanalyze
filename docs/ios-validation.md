@@ -106,6 +106,9 @@ PRs that touch the PDF, file import, sharing or the AI. Desktop WebKit
 can't stand in for these: iOS fails differently there (#554) or greys out
 files the `accept` list doesn't match.
 
+When GitHub has no macOS runner free, it cancels `simulator` or `taps`
+before they start; `ios-safari-retry.yml` then reruns them, up to twice.
+
 ## The iOS app
 
 From `../whatsanalyze-ios`:
