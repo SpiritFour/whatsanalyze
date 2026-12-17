@@ -6,12 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const JSZip = require("jszip");
-const {
-  expect,
-  expectAnalysis,
-  expectAsked,
-  test,
-} = require("./fixtures");
+const { expect, expectAnalysis, expectAsked, test } = require("./fixtures");
 
 // The export the importer suite checks (tests/fixtures/importers/signal).
 const EXPORT = path.join(
