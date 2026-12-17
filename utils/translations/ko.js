@@ -551,7 +551,7 @@ export default {
       "What Brandon Thinks는 채팅을 자기 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽을 수 있어요.",
     heroSubtitle: "누가 대화를 이어 가는지 확인해 보세요.",
     heroCta: "무료 AI 분석 해 보기",
-    heroNote: "무료 · 클라우드 AI는 익명화된 발췌문만 받아요",
+    heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     compareEyebrow: "한눈에 비교",
     compareTitle: "WhatsAnalyze와 What Brandon Thinks 비교",
     compareText:
@@ -1477,12 +1477,12 @@ export default {
     reportTitle: "{messenger} 채팅 통계 보기",
     direct: "클릭해서 바로 업로드",
     showSample: "먼저 샘플 보기",
-    privateLine: "채팅은 내 기기에만 남아요",
-    aiPrivateLine: "기기 내 무료 AI · 클라우드 AI는 선택",
+    privateLine: "100% 비공개 – 아무것도 업로드되지 않아요",
+    aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
       ai: "{messenger} 채팅 AI 리포트 받기",
-      pdf: "인쇄하거나 저장할 {messenger} 채팅 고르기",
+      pdf: "{messenger} 채팅을 PDF로 만들기",
       court: "{messenger} 채팅을 증거용 PDF로 받기",
       words: "{messenger} 채팅의 단어 세기",
       messages: "{messenger} 채팅 메시지 세기",
@@ -1718,7 +1718,7 @@ export default {
     heroTitle: "AI WhatsApp 채팅 분석기",
     heroSubtitle:
       "서로 어떻게 쓰는지 보고, 채팅의 하이라이트를 다시 만나 보세요.",
-    heroNote: "무료 · 클라우드 AI는 익명화된 발췌문만 받아요",
+    heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     chooseEyebrow: "나의 AI 보고서",
     askedLabel: "내 질문",
     askChange: "질문 바꾸기 또는 배경 추가",
@@ -2082,7 +2082,7 @@ export default {
     heroTitle: "왜 우리는 계속 같은 싸움을 할까요?",
     heroSubtitle:
       "WhatsApp 대화를 올려 주세요. AI는 한 가지 질문에 답해요. 우리가 어떻게 더 잘 소통할 수 있을까요? 내 메시지에서 해당 순간을 짚고, 둘이 함께 시도해 볼 수 있는 방법을 제안하지만, 누가 옳은지는 판단하지 않아요.",
-    heroNote: "무료 · 클라우드 AI는 익명화된 발췌문만 받아요",
+    heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     continueButton: "이 대화로 계속하기",
     exportGuide: "WhatsApp 대화는 어떻게 내보내나요?",
     showEyebrow: "대화로 알 수 있는 것",

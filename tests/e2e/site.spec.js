@@ -1296,7 +1296,7 @@ test("every upload box names what the page gives, without file types", async ({
 }) => {
   for (const [path, title] of [
     ["/", "See your WhatsApp chat stats"],
-    ["/tools/whatsapp-to-pdf/", "Choose a WhatsApp chat to print or save"],
+    ["/tools/whatsapp-to-pdf/", "Turn your WhatsApp chat into a PDF"],
     ["/wrapped/?messenger=signal", "Get your Signal Wrapped"],
   ]) {
     await page.goto(path);

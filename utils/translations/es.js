@@ -564,7 +564,8 @@ export default {
       "What Brandon Thinks lee tu chat en sus servidores. Nosotros podemos leerlo en tu móvil, gratis.",
     heroSubtitle: "Descubre quién mantiene viva la conversación.",
     heroCta: "Probar el análisis con IA gratis",
-    heroNote: "Gratis · La IA en la nube solo recibe extractos anonimizados",
+    heroNote:
+      "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",
     compareEyebrow: "Comparación",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -1507,12 +1508,12 @@ export default {
     reportTitle: "Mira las estadísticas de tu chat de {messenger}",
     direct: "Haz clic para subir directamente",
     showSample: "Ver primero un ejemplo",
-    privateLine: "Tu chat se queda en tu dispositivo",
-    aiPrivateLine: "IA gratis en el dispositivo · IA en la nube opcional",
+    privateLine: "100 % privado – no se sube nada",
+    aiPrivateLine: "IA gratis en tu dispositivo · IA en la nube opcional",
     tryNow: "Analiza tu chat ahora",
     titles: {
       ai: "Obtén tu informe de IA de {messenger}",
-      pdf: "Elige un chat de {messenger} para imprimir o guardar",
+      pdf: "Convierte tu chat de {messenger} en PDF",
       court: "Obtén tu chat de {messenger} como PDF de prueba",
       words: "Cuenta las palabras de tu chat de {messenger}",
       messages: "Cuenta los mensajes de tu chat de {messenger}",
@@ -1751,7 +1752,8 @@ export default {
     heroTitle: "Analizador de chats de WhatsApp con IA",
     heroSubtitle:
       "Mira cómo escribe cada uno y revive los mejores momentos de tu chat.",
-    heroNote: "Gratis · La IA en la nube solo recibe extractos anonimizados",
+    heroNote:
+      "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",
     chooseEyebrow: "Tu informe de IA",
     askedLabel: "Tu pregunta",
     askChange: "Cambiar la pregunta o añadir contexto",
@@ -2122,7 +2124,8 @@ export default {
     heroTitle: "¿Por qué siempre discutimos por lo mismo?",
     heroSubtitle:
       "Añade tu chat de WhatsApp y la IA responde a una pregunta: ¿cómo podríamos comunicarnos mejor? Señala momentos de vuestros propios mensajes y sugiere qué podríais probar los dos, sin decidir quién tiene razón.",
-    heroNote: "Gratis · La IA en la nube solo recibe extractos anonimizados",
+    heroNote:
+      "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",
     continueButton: "Seguir con este chat",
     exportGuide: "¿Cómo exporto un chat de WhatsApp?",
     showEyebrow: "Lo que tu chat puede mostrar",

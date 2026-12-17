@@ -566,7 +566,8 @@ export default {
       "What Brandon Thinks liest deinen Chat auf seinen Servern. Wir können ihn auf deinem Handy lesen, kostenlos.",
     heroSubtitle: "Sieh, wer das Gespräch am Laufen hält.",
     heroCta: "Kostenlose KI-Analyse starten",
-    heroNote: "Kostenlos · Die Cloud-KI bekommt nur anonymisierte Auszüge",
+    heroNote:
+      "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
     compareEyebrow: "Im Vergleich",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -1521,12 +1522,12 @@ export default {
     reportTitle: "Sieh dir die Statistik deines {messenger}-Chats an",
     direct: "Klicken, um direkt hochzuladen",
     showSample: "Erst ein Beispiel ansehen",
-    privateLine: "Dein Chat bleibt auf deinem Gerät",
-    aiPrivateLine: "Kostenlose KI auf dem Gerät · Cloud-KI optional",
+    privateLine: "100 % privat – nichts wird hochgeladen",
+    aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
     titles: {
       ai: "Hol dir deinen {messenger}-KI-Chatbericht",
-      pdf: "Wähl einen {messenger}-Chat zum Drucken oder Speichern",
+      pdf: "Mach deinen {messenger}-Chat zum PDF",
       court: "Hol dir deinen {messenger}-Chat als Beweis-PDF",
       words: "Zähl die Wörter in deinem {messenger}-Chat",
       messages: "Zähl die Nachrichten in deinem {messenger}-Chat",
@@ -1766,7 +1767,8 @@ export default {
     heroTitle: "WhatsApp Chat Analyse mit KI",
     heroSubtitle:
       "Sieh, wie ihr beide schreibt, und erlebe die Highlights eures Chats noch mal.",
-    heroNote: "Kostenlos · Die Cloud-KI bekommt nur anonymisierte Auszüge",
+    heroNote:
+      "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
     chooseEyebrow: "Dein KI-Bericht",
     askedLabel: "Deine Frage",
     askChange: "Frage ändern oder Kontext ergänzen",
@@ -2137,7 +2139,8 @@ export default {
     heroTitle: "Warum streiten wir immer wieder über dasselbe?",
     heroSubtitle:
       "Leg deinen WhatsApp-Chat hier ab, und die KI beantwortet eine Frage: Wie könnten wir besser kommunizieren? Sie zeigt auf Momente aus euren eigenen Nachrichten und schlägt vor, was ihr beide versuchen könntet, ohne zu entscheiden, wer recht hat.",
-    heroNote: "Kostenlos · Die Cloud-KI bekommt nur anonymisierte Auszüge",
+    heroNote:
+      "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
     continueButton: "Mit diesem Chat weiter",
     exportGuide: "Wie exportiere ich einen WhatsApp-Chat?",
     showEyebrow: "Was dein Chat zeigen kann",

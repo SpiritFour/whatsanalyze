@@ -562,7 +562,7 @@ export default {
       "What Brandon Thinks reads your chat on its servers. Ours can read it on your phone, for free.",
     heroSubtitle: "See who keeps the conversation going.",
     heroCta: "Try the free AI analysis",
-    heroNote: "Free · Cloud AI only gets anonymized excerpts",
+    heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     compareEyebrow: "Side by side",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -1500,12 +1500,12 @@ export default {
     reportTitle: "See your {messenger} chat stats",
     direct: "Click to upload directly",
     showSample: "Show me a sample first",
-    privateLine: "Your chat stays on your device",
+    privateLine: "100% private – nothing is uploaded",
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
     titles: {
       ai: "Get your {messenger} AI chat report",
-      pdf: "Choose a {messenger} chat to print or save",
+      pdf: "Turn your {messenger} chat into a PDF",
       court: "Get your {messenger} chat as an evidence PDF",
       words: "Count words in your {messenger} chat",
       messages: "Count the messages in your {messenger} chat",
@@ -1742,7 +1742,7 @@ export default {
     heroTitle: "AI WhatsApp Chat Analyzer",
     heroSubtitle:
       "See how you each write and revisit highlights from your chat.",
-    heroNote: "Free · Cloud AI only gets anonymized excerpts",
+    heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     chooseEyebrow: "Your AI report",
     askedLabel: "Your question",
     askChange: "Change the question or add context",
@@ -2107,7 +2107,7 @@ export default {
     heroTitle: "Why do we keep having the same fight?",
     heroSubtitle:
       "Drop in your WhatsApp chat and the AI answers one question: how could we communicate better? It points to moments from your own messages and suggests what you could both try, without deciding who's right.",
-    heroNote: "Free · Cloud AI only gets anonymized excerpts",
+    heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     continueButton: "Continue with this chat",
     exportGuide: "How do I export a WhatsApp chat?",
     showEyebrow: "What your chat can show",

@@ -1140,12 +1140,12 @@ export default {
     reportTitle: "Veja as estatísticas do seu chat do {messenger}",
     direct: "Clique para enviar diretamente",
     showSample: "Ver um exemplo primeiro",
-    privateLine: "Seu chat fica no seu dispositivo",
-    aiPrivateLine: "IA grátis no dispositivo · IA na nuvem opcional",
+    privateLine: "100% privado – nada é enviado",
+    aiPrivateLine: "IA grátis no seu dispositivo · IA na nuvem opcional",
     tryNow: "Analise seu chat agora",
     titles: {
       ai: "Receba seu relatório de IA do {messenger}",
-      pdf: "Escolha um chat do {messenger} para imprimir ou guardar",
+      pdf: "Transforme seu chat do {messenger} em PDF",
       court: "Receba seu chat do {messenger} como PDF de prova",
       words: "Conte as palavras do seu chat do {messenger}",
       messages: "Conte as mensagens do seu chat do {messenger}",
@@ -1384,7 +1384,8 @@ export default {
     heroTitle: "Analisador de conversas do WhatsApp com IA",
     heroSubtitle:
       "Veja como cada um escreve e reviva os melhores momentos da conversa.",
-    heroNote: "Grátis · A IA na nuvem só recebe trechos anonimizados",
+    heroNote:
+      "IA grátis no seu dispositivo · A IA na nuvem só recebe trechos anonimizados",
     chooseEyebrow: "O seu relatório de IA",
     askedLabel: "A sua pergunta",
     askChange: "Mudar a pergunta ou acrescentar contexto",
@@ -1753,7 +1754,8 @@ export default {
     heroTitle: "Sempre a mesma briga?",
     heroSubtitle:
       "Adicione a sua conversa do WhatsApp e a IA responde a uma pergunta: como poderíamos comunicar melhor? Aponta momentos das suas próprias mensagens e sugere o que ambos podem experimentar, sem decidir quem tem razão.",
-    heroNote: "Grátis · A IA na nuvem só recebe trechos anonimizados",
+    heroNote:
+      "IA grátis no seu dispositivo · A IA na nuvem só recebe trechos anonimizados",
     continueButton: "Continuar com esta conversa",
     exportGuide: "Como exportar uma conversa do WhatsApp?",
     showEyebrow: "O que a sua conversa pode mostrar",
@@ -1980,7 +1982,8 @@ export default {
       "O What Brandon Thinks lê sua conversa nos servidores dele. Nós podemos ler no seu celular, de graça.",
     heroSubtitle: "Veja quem mantém a conversa viva.",
     heroCta: "Experimentar a análise com IA grátis",
-    heroNote: "Grátis · A IA na nuvem só recebe trechos anonimizados",
+    heroNote:
+      "IA grátis no seu dispositivo · A IA na nuvem só recebe trechos anonimizados",
     compareEyebrow: "Lado a lado",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
