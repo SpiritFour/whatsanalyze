@@ -593,6 +593,28 @@ export const analyticsTools = {
   },
 
   /**
+   * A reading came on screen: the free preview (with how many cards it left
+   * out) or the full one, and whether it is the re-run after subscribing.
+   */
+  aiReportViewed(mode: AiMode, afterUpgrade: boolean, sectionsLocked: number) {
+    trackEvent("ai_report_viewed", {
+      ai_mode: mode,
+      preview: mode === "preview",
+      after_upgrade: afterUpgrade,
+      sections_locked: sectionsLocked,
+    });
+  },
+
+  /** The end of that reading scrolled into view. */
+  aiReportReadToEnd(mode: AiMode, afterUpgrade: boolean) {
+    trackEvent("ai_report_read_to_end", {
+      ai_mode: mode,
+      preview: mode === "preview",
+      after_upgrade: afterUpgrade,
+    });
+  },
+
+  /**
    * An AI analysis ended in an error: a known code or the raw message.
    * `phase` is where, as for aiAbandoned: download, prepare, read, write or
    * cloud.

@@ -1066,9 +1066,57 @@ watch(
     if (!upgrade) return;
     // Back to the cards, where the progress and any error show.
     insights.value = null;
+    upgrading = true;
     void run("cloud");
   },
 );
+
+/** Set by the re-run after subscribing, for the reading it brings. */
+let upgrading = false;
+/**
+ * Whether the reading on screen is seen, and read to its end: once each per
+ * reading. Not for an earlier one picked from the history.
+ */
+let reportObserver: IntersectionObserver | null = null;
+watch(
+  insights,
+  (shown) => {
+    reportObserver?.disconnect();
+    reportObserver = null;
+    if (!shown || lookingBack.value) return;
+    const section = document.getElementById("ai-report");
+    const end = section?.querySelector(".report-disclaimer");
+    if (!section || !end || !("IntersectionObserver" in window)) return;
+    const mode = sampleShown.value
+      ? ranOn.value === "cloud"
+        ? "sample"
+        : "sample_local"
+      : locked.value
+        ? "preview"
+        : (ranOn.value ?? "cloud");
+    const afterUpgrade = upgrading;
+    upgrading = false;
+    const sectionsLocked = Object.values(locked.value ?? {}).reduce(
+      (sum, n) => sum + n,
+      0,
+    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (entry.target === section)
+          analyticsTools.aiReportViewed(mode, afterUpgrade, sectionsLocked);
+        else analyticsTools.aiReportReadToEnd(mode, afterUpgrade);
+      }
+    });
+    observer.observe(section);
+    observer.observe(end);
+    reportObserver = observer;
+  },
+  { flush: "post" },
+);
+onBeforeUnmount(() => reportObserver?.disconnect());
+
 const report = computed<AiReportData | null>(() =>
   insights.value
     ? {
