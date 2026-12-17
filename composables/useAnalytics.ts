@@ -10,7 +10,13 @@
  * Analytics' event_category/event_label vocabulary that GA4 has no use for —
  * ten components fired both and every action was counted twice.
  */
-import { CURRENCY, INTRO_PRICE, ONE_TIME_PRICE } from "~/utils/pricing";
+import {
+  CURRENCY,
+  INTRO_PRICE,
+  ONE_TIME_PRICE,
+  ULTRA_INTRO_PRICE,
+  ULTRA_UPGRADE_PRICE,
+} from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
 
 export { cleanPath, contentGroupFor };
@@ -150,6 +156,20 @@ export const ITEM_PRO_SUBSCRIPTION: AnalyticsItem = {
   quantity: 1,
 };
 
+// The same as Pro: priced at the first month checkout charges.
+export const ITEM_ULTRA_SUBSCRIPTION: AnalyticsItem = {
+  item_id: "ultra_subscription",
+  item_name: "WhatsAnalyze Ultra Subscription",
+  price: ULTRA_INTRO_PRICE,
+  quantity: 1,
+};
+
+/** Ultra for a Pro subscriber moving up, at the upgrade price. */
+export const ITEM_ULTRA_UPGRADE: AnalyticsItem = {
+  ...ITEM_ULTRA_SUBSCRIPTION,
+  price: ULTRA_UPGRADE_PRICE,
+};
+
 export type ContentGroup = string;
 
 /**
@@ -272,8 +292,14 @@ export const analyticsEcommerce = {
   /**
    * The price of something was put in front of the visitor: a paywall, the
    * pricing card, the subscribe page. First step of GA's Purchase journey.
+   * Several items when the page offers several plans.
    */
-  viewItem(source: string, item: AnalyticsItem, sourcePage?: string) {
+  viewItem(
+    source: string,
+    item: AnalyticsItem | AnalyticsItem[],
+    sourcePage?: string,
+  ) {
+    const items = [item].flat();
     trackEvent(
       "view_item",
       {
@@ -281,9 +307,9 @@ export const analyticsEcommerce = {
         // Where the visitor came to the price from, e.g. the AI analyzer.
         source_page: sourcePage ? cleanPath(sourcePage) : undefined,
         currency: CURRENCY,
-        value: item.price,
+        value: items.reduce((sum, i) => sum + i.price, 0),
       },
-      [item],
+      items,
     );
   },
 
@@ -303,11 +329,14 @@ export const analyticsEcommerce = {
     source: string;
     /** The page the visitor came to the price from, as for viewItem. */
     sourcePage?: string;
+    /** What is bought, when it isn't Pro or the PDF (Ultra). */
+    item?: AnalyticsItem;
   }) {
     const item =
-      options.checkoutType === "subscription"
+      options.item ??
+      (options.checkoutType === "subscription"
         ? ITEM_PRO_SUBSCRIPTION
-        : ITEM_FULL_PDF;
+        : ITEM_FULL_PDF);
     const params = {
       checkout_type: options.checkoutType,
       origin: options.source,
