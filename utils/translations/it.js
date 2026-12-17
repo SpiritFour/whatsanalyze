@@ -2683,6 +2683,7 @@ export default {
     exampleBadge: "Esempio · Mia e Tom sono inventati",
     exampleIncoming:
       "Scusa se questa settimana sono sparito, il lavoro mi ha travolto. Sabato vale ancora?",
+    exampleReplyLabel: "Risposta suggerita",
     exampleDraft: "Ah, allora sei vivo. Sì, come ti pare.",
     exampleReply:
       "Che bello sentirti! A dire il vero questa settimana mi sei mancato. Sabato va bene, al solito posto?",

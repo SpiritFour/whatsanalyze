@@ -2713,6 +2713,7 @@ export default {
     exampleBadge: "Exemple · Mia et Tom sont fictifs",
     exampleIncoming:
       "Désolé d'avoir été si silencieux cette semaine, le travail m'a débordé. Toujours partante pour samedi ?",
+    exampleReplyLabel: "Réponse suggérée",
     exampleDraft: "Ah, tu es encore en vie. Ouais, si tu veux.",
     exampleReply:
       "Contente d'avoir de tes nouvelles ! Honnêtement, tu m'as manqué cette semaine. Samedi, ça me va, au même endroit que d'habitude ?",

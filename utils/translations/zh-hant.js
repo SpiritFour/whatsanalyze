@@ -2553,6 +2553,7 @@ export default {
       "Tom 在安靜了一週後終於回覆。Mia 的第一版草稿表達了她的感受，但帶著一句諷刺。教練保留了感受，去掉了諷刺。",
     exampleBadge: "範例 · Mia 和 Tom 為虛構人物",
     exampleIncoming: "抱歉這週沒有回訊息，工作實在很忙。星期六還是照常嗎？",
+    exampleReplyLabel: "建議的回覆",
     exampleDraft: "喔，原來你還活著。好啦，隨便你。",
     exampleReply:
       "很高興收到你的訊息！老實說，這週我很想你。星期六可以，還是老地方嗎？",

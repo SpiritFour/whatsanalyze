@@ -2686,6 +2686,7 @@ export default {
     exampleBadge: "Exemplo · Mia e Tom são fictícios",
     exampleIncoming:
       "Desculpa ter andado tão calado esta semana, o trabalho foi demais. Sábado ainda está de pé?",
+    exampleReplyLabel: "Resposta sugerida",
     exampleDraft: "Olha quem apareceu. Pode ser, tanto faz.",
     exampleReply:
       "Que bom ter notícias! Para ser sincera, senti saudades esta semana. Sábado dá, no lugar de sempre?",

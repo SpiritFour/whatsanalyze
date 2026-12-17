@@ -1,7 +1,7 @@
 <!--
-  The coach's "Help me reply" (components/ai/AiCoach.vue), drawn rather than
+  Reply help on a whole chat (components/ai/AiCoach.vue), drawn rather than
   run: the message that came in, the reader's draft, and the calmer version
-  with its "Why:" line, the shape the coach's prompt asks for. The people are
+  with its "Why:" line, each labelled. The people are
   made up, and the caption says so.
 -->
 <template>
@@ -14,14 +14,15 @@
     </div>
 
     <div class="reply-example__coach">
-      <p class="reply-example__title">{{ t("toolsAi.coachTitle") }}</p>
-      <!-- The real chips' labels, so the example matches what's on screen -->
-      <div class="reply-example__kinds" aria-hidden="true">
-        <span class="chip">{{ t("toolsAi.coach_ask") }}</span>
-        <span class="chip chip--on">{{ t("toolsAi.coach_reply") }}</span>
-      </div>
+      <!-- Each bubble says what it is: her draft, then the suggestion. -->
+      <p class="reply-example__label reply-example__label--me">
+        {{ t("toolsAi.coachSampleDraft", { name: ME }) }}
+      </p>
       <p class="bubble bubble--me">
         {{ t("situationWhatToReply.exampleDraft") }}
+      </p>
+      <p class="reply-example__label">
+        {{ t("situationWhatToReply.exampleReplyLabel") }}
       </p>
       <div class="bubble">
         <p>{{ t("situationWhatToReply.exampleReply") }}</p>
@@ -40,6 +41,7 @@ const { t } = useI18n();
 
 /** The same in every language, like the names in a real chat. */
 const FROM = "Tom";
+const ME = "Mia";
 </script>
 
 <style lang="scss" scoped>
@@ -83,28 +85,14 @@ const FROM = "Tom";
   color: #1d1d1f;
 }
 
-.reply-example__title {
-  font-size: 1.1rem;
+.reply-example__label {
+  margin-bottom: -0.45rem;
+  font-size: 0.8rem;
   font-weight: 700;
-}
+  color: rgba(29, 29, 31, 0.6);
 
-.reply-example__kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.chip {
-  border: 1px solid rgba(29, 29, 31, 0.18);
-  border-radius: 100px;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.85rem;
-  background: #fff;
-
-  &--on {
-    background: #1d1d1f;
-    border-color: #1d1d1f;
-    color: #fff;
+  &--me {
+    justify-self: end;
   }
 }
 

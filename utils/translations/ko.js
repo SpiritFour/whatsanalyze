@@ -2685,6 +2685,7 @@ export default {
     exampleBadge: "예시 · Mia와 Tom은 가상의 인물이에요",
     exampleIncoming:
       "이번 주에 연락이 뜸해서 미안해, 일이 많았어. 토요일 여전히 괜찮아?",
+    exampleReplyLabel: "추천 답장",
     exampleDraft: "아, 살아 있긴 했구나. 그래, 뭐 그러든가.",
     exampleReply:
       "연락 줘서 반가워! 솔직히 이번 주에 네가 보고 싶었어. 토요일 좋아, 늘 가던 곳에서 볼까?",

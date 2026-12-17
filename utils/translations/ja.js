@@ -2722,6 +2722,7 @@ export default {
     exampleBadge: "例 · MiaとTomは架空の人物です",
     exampleIncoming:
       "今週は連絡せずにごめん、仕事がすごく忙しくて。土曜日はまだ大丈夫？",
+    exampleReplyLabel: "提案された返信",
     exampleDraft: "あー、生きてたんだ。まあ、いいけど。",
     exampleReply:
       "連絡くれて嬉しい！ 正直、今週ずっと会えなくて寂しかったよ。土曜日でいい？ いつもの場所で？",

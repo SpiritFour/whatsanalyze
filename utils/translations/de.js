@@ -2754,6 +2754,7 @@ export default {
     exampleBadge: "Beispiel · Mia und Tom sind erfunden",
     exampleIncoming:
       "Sorry, dass ich diese Woche so still war, auf der Arbeit war viel los. Steht Samstag noch?",
+    exampleReplyLabel: "Vorgeschlagene Antwort",
     exampleDraft: "Ach, du lebst ja noch. Klar, von mir aus.",
     exampleReply:
       "Schön, von dir zu hören! Ehrlich gesagt hast du mir diese Woche gefehlt. Samstag passt, am üblichen Ort?",
