@@ -11,6 +11,7 @@ const {
   analyzeChat,
   expect,
   expectAnalysis,
+  gaEvents,
   passCoachGate,
   stubCallable,
   test,
@@ -280,6 +281,65 @@ test.describe("continue where you left off", () => {
     await expect(
       page.locator(".ask__chips").first().locator(".chip--on"),
     ).toHaveText(await me.textContent());
+  });
+
+  test("tracks whether the preview and the full reading are seen and read to the end", async ({
+    page,
+  }) => {
+    const seen = async () =>
+      (await gaEvents(page))
+        .filter((e) => e.name.startsWith("ai_report_"))
+        .map((e) => ({ name: e.name, ...e.params }));
+    await stubCallable(page, "analyzeChatAi", {
+      insights,
+      locked: { people: 1, dynamics: 2, topics: 3, highlights: 2 },
+    });
+    await page.goto("/tools/ai-chat-analyzer/");
+    await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+    const report = page.locator("#ai-report");
+    await expect(report.locator(".report-card--locked")).toHaveCount(7);
+    await expect.poll(seen).toMatchObject([
+      {
+        name: "ai_report_viewed",
+        ai_mode: "preview",
+        preview: true,
+        after_upgrade: false,
+        sections_locked: 8,
+      },
+    ]);
+    await report.locator(".report-disclaimer").scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => (await seen()).map((e) => e.name))
+      .toEqual(["ai_report_viewed", "ai_report_read_to_end"]);
+
+    // Back from subscribing: the full reading that re-runs says so.
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      subscription: "sub_test123",
+      customer_details: { email: "test@example.com" },
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+    await stubCallable(page, "analyzeChatAi", {
+      insights,
+      remaining: 4,
+      limit: 10,
+    });
+    await page.goto(
+      `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
+    );
+    await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    await expect(report.locator(".library-readings__item")).toHaveCount(2);
+    await report.locator(".report-disclaimer").scrollIntoViewIfNeeded();
+    const full = { ai_mode: "cloud", preview: false, after_upgrade: true };
+    await expect
+      .poll(async () => (await seen()).filter((e) => e.after_upgrade))
+      .toMatchObject([
+        { name: "ai_report_viewed", ...full, sections_locked: 0 },
+        { name: "ai_report_read_to_end", ...full },
+      ]);
   });
 
   test("keeps every reading and the coach conversation with the saved chat", async ({
