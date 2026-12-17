@@ -438,9 +438,10 @@ async function send() {
   padding: 0;
   border: 0;
 
+  // Above the chips, so they stay on one line on a phone.
   legend {
     float: left;
-    margin-right: 0.3rem;
+    width: 100%;
   }
 
   // The chip is the radio: picked is dark, as in the coach's kind chips.

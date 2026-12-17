@@ -536,7 +536,7 @@ function buildPastePrompt(
       : "The reader has no draft. Start with a short, natural reply they could send as it is, in a friendly everyday tone.",
     intent
       ? INTENT_LINES[intent]
-      : "If they ask a yes-or-no question, assume yes, and say in the explanation that you did, so the reader can pick no instead.",
+      : "If they ask a yes-or-no question, assume yes, and say in the explanation that you did and that they can tap the 'No' button above for a no.",
     "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
     `Write in ${AI_LANGUAGES[language]}.`,
