@@ -494,6 +494,11 @@
           </button>
         </div>
         <AiReport v-if="report" :report="report" />
+        <AiReadingRating
+          v-if="report && !isSample"
+          :key="report.insights.summary"
+          :report="report"
+        />
 
         <!-- Share this analysis: right after the reading, where it is read
              to the end. For Pro, with a card drawn as soon as the reading
@@ -675,6 +680,7 @@ import { storeToRefs } from "pinia";
 import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
+import AiReadingRating from "~/components/ai/AiReadingRating.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";

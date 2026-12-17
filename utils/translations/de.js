@@ -1871,6 +1871,14 @@ export default {
     highlightsTitle: "Unvergessliche Momente",
     reportDisclaimer:
       "KI kann Zusammenhänge und Ironie falsch verstehen. Nimm das als unterhaltsame Perspektive, nicht als Urteil.",
+    ratingQuestion: "Hat sich das wahr angefühlt?",
+    ratingUp: "Ja, das passt",
+    ratingDown: "Nein, das passt nicht",
+    ratingThanks: "Danke für dein Feedback.",
+    ratingReason_generic: "Zu allgemein",
+    ratingReason_wrong: "Falsch",
+    ratingReason_nothing_new: "Nichts Neues",
+    ratingReason_too_short: "Zu kurz",
     tryCloud: "Mit der Cloud-KI vergleichen",
     coachTitle: "Frag deinen Chat",
     coachText:

@@ -593,6 +593,39 @@ export const analyticsTools = {
   },
 
   /**
+   * "Did this feel true?" under a reading: the thumb, once per reading, sent at
+   * once so a thumbs down counts even without a reason. Never the reading's text.
+   */
+  aiReadingRated(rating: {
+    rating: "up" | "down";
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+  }) {
+    trackEvent("ai_reading_rated", {
+      rating: rating.rating,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+    });
+  },
+
+  /** Why a reading got a 👎, after ai_reading_rated was already sent. */
+  aiReadingRatedReason(rating: {
+    reason: string;
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+  }) {
+    trackEvent("ai_reading_rated_reason", {
+      reason: rating.reason,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+    });
+  },
+
+  /**
    * A reading came on screen: the free preview (with how many cards it left
    * out) or the full one, and whether it is the re-run after subscribing.
    */

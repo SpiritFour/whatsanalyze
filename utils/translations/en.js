@@ -1845,6 +1845,14 @@ export default {
     highlightsTitle: "Memorable moments",
     reportDisclaimer:
       "AI can misread context and irony. Take this as a fun perspective, not a verdict.",
+    ratingQuestion: "Did this feel true?",
+    ratingUp: "Yes, it felt true",
+    ratingDown: "No, it didn't",
+    ratingThanks: "Thanks for telling us.",
+    ratingReason_generic: "Too generic",
+    ratingReason_wrong: "Wrong",
+    ratingReason_nothing_new: "Nothing new",
+    ratingReason_too_short: "Too short",
     tryCloud: "Compare with the cloud AI",
     coachTitle: "Ask your chat",
     coachText:

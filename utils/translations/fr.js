@@ -1508,6 +1508,14 @@ export default {
     highlightsTitle: "Moments mémorables",
     reportDisclaimer:
       "L'IA peut mal interpréter le contexte et l'ironie. Voyez-y un regard amusant, pas un verdict.",
+    ratingQuestion: "Est-ce que ça sonne juste ?",
+    ratingUp: "Oui, ça sonne juste",
+    ratingDown: "Non, pas vraiment",
+    ratingThanks: "Merci pour votre avis.",
+    ratingReason_generic: "Trop général",
+    ratingReason_wrong: "Faux",
+    ratingReason_nothing_new: "Rien de nouveau",
+    ratingReason_too_short: "Trop court",
     tryCloud: "Comparer avec l'IA dans le cloud",
     coachTitle: "Demande à ton chat",
     coachText:
