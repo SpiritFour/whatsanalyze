@@ -21,9 +21,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm ci-dev-build
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - uses: FirebaseExtended/action-hosting-deploy@v0
         id: firebase_deploy
         with:
