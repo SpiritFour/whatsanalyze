@@ -1888,6 +1888,10 @@ export default {
     progressSample: "AI가 샘플 채팅을 읽는 중이에요…",
     sampleReport: "이것은 샘플 채팅의 전체 분석으로, 미리 준비되었어요.",
     sampleOwnChat: "내 채팅으로 해 보기",
+    sampleMe:
+      "샘플에서 여러분은 {me} 입장이에요. 다른 쪽은 {other} 이름을 눌러 보세요.",
+    sampleWrittenTo: "{name} 입장에서 쓴 분석이에요.",
+    sampleSwitchReader: "{name} 입장 보기",
     sampleYoursTitle: "이제 여러분 차례예요. 여러분의 채팅은 무엇을 말할까요?",
     sampleYoursText:
       "WhatsApp에서 몇 번만 눌러 채팅을 내보낸 다음 파일을 고르세요. 첫 분석은 무료 미리 보기이며 약 20초 만에 준비돼요. AI가 보기 전에 채팅은 기기에서 익명화돼요.",

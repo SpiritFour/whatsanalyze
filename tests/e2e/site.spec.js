@@ -74,9 +74,13 @@ test.describe("the analyzer", () => {
     ).toBeVisible();
     await page.locator("#ask-ai").getByRole("link").first().click();
     await expect(page).toHaveURL(/\/\?ai=into/);
-    await expect(
-      page.getByTestId("ai-flow").locator("#ai-choose"),
-    ).toBeVisible();
+    // Read from Emma's side: nobody has to say which one they are first,
+    // so the question is on its way (or its card), with no names to pick.
+    const flow = page.getByTestId("ai-flow");
+    await expect(flow.locator("#ai-send, #ai-cloud")).toContainText(
+      "Is the other person into me?",
+    );
+    await expect(flow.getByTestId("ai-card-me")).toHaveCount(0);
   });
 
   // #583: the upload button has to be on the first screen, laptops included,

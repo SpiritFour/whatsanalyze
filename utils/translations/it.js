@@ -1560,6 +1560,10 @@ export default {
     sampleReport:
       "Questa è l'analisi completa della chat di esempio, preparata in anticipo.",
     sampleOwnChat: "Prova con la mia chat",
+    sampleMe:
+      "Nell'esempio sei {me}. Tocca {other} per l'altro punto di vista.",
+    sampleWrittenTo: "Scritto per {name}.",
+    sampleSwitchReader: "Vedi il punto di vista di {name}",
     sampleYoursTitle: "Tocca a te: cosa racconterebbe la tua chat?",
     sampleYoursText:
       "Esporta la tua chat da WhatsApp in pochi tocchi e scegli il file. La tua prima analisi è un'anteprima gratuita, pronta in circa 20 secondi, e la chat viene anonimizzata sul tuo dispositivo prima che un'IA la veda.",

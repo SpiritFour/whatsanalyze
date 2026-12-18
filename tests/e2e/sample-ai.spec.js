@@ -1,4 +1,11 @@
-const { EXAMPLE_CHAT, expect, stubCallable, test } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  expect,
+  expectSending,
+  gaEvents,
+  stubCallable,
+  test,
+} = require("./fixtures");
 
 /**
  * The sample chat's AI readings were made in advance (utils/ai/sample.ts):
@@ -132,24 +139,102 @@ test("the sample's reading and coach come without asking the cloud", async ({
 });
 
 test("on the sample, each side gets its own reading", async ({ page }) => {
-  await openSample(page);
+  const { aiCalls } = await openSample(page);
+  // The sample never asks who you are: it is read from Emma's side, and
+  // says so where the names are.
+  const people = page.locator("#ai-ask .ask__chips").first();
+  await expect(people.getByRole("button", { name: "Emma" })).toHaveClass(
+    /chip--on/,
+  );
+  await expect(
+    page.getByText("In the sample, you're Emma. Tap Leo for the other side."),
+  ).toBeVisible();
+
   await page
     .getByRole("button", {
       name: "Is there anything I should be worried about?",
     })
     .click();
   const show = page.getByRole("button", { name: "Show the AI reading" });
-  // Whose worries: asked first, as with any chat.
-  await expect(show).toBeDisabled();
-  await page
-    .locator(".ask__chips")
-    .getByRole("button", { name: "Emma" })
-    .click();
+  await expect(show).toBeEnabled();
   await show.click();
   await page.clock.fastForward(10_000);
+  const report = page.locator("#ai-report");
   await expect(
-    page.getByText("Leo has been pulling away since August."),
+    report.getByText("Leo has been pulling away since August."),
   ).toBeVisible();
+  await expect(report.getByText("Written to Emma.")).toBeVisible();
+
+  // Leo's side: his reading, made in advance too.
+  await report.getByRole("button", { name: "See Leo's side" }).click();
+  await expect(
+    page.getByText("The AI is reading the sample chat…"),
+  ).toBeVisible();
+  await page.clock.fastForward(10_000);
+  await expect(
+    report.getByText("Emma feels like an afterthought."),
+  ).toBeVisible();
+  await expect(report.getByText("Written to Leo.")).toBeVisible();
+  await expect(
+    report.getByRole("button", { name: "See Emma's side" }),
+  ).toBeVisible();
+
+  expect(aiCalls).toHaveLength(0);
+  const events = await gaEvents(page);
+  expect(
+    events.filter(
+      (e) => e.name === "tool_cta_click" && e.params.tool_name === "ai_sample",
+    ),
+  ).toMatchObject([{ params: { cta_type: "switch_reader" } }]);
+  expect(events.filter((e) => e.name === "ai_analysis_finished").length).toBe(
+    2,
+  );
+  // A side picked for the sample is not an answer to "Which one is you?".
+  expect(events.filter((e) => e.name === "me_answered")).toHaveLength(0);
+});
+
+// Home, the sample, then a question about "me" from its results: it used to
+// wait, greyed out, for a name chosen a screen further down.
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the sample's question about me needs no pick @mobile @phone-only", async ({
+    page,
+  }) => {
+    await page.route("**/sample/ai/en.json", (route) =>
+      route.fulfill({ json: SAMPLE_READINGS }),
+    );
+    const aiCalls = await stubCallable(page, "analyzeChatAi", {});
+    await page.clock.install();
+    await page.goto("/");
+    await page
+      .locator("#dropzone-slot")
+      .getByRole("button", { name: "See a sample chat" })
+      .click();
+    await expect(page.locator("#ask-ai")).toBeVisible();
+    await page
+      .locator("#ask-ai")
+      .getByRole("link", { name: "Is the other person into me?" })
+      .click();
+
+    const flow = page.getByTestId("ai-flow");
+    await expectSending(page, "Is the other person into me?");
+    await expect(flow.getByTestId("ai-card-me")).toHaveCount(0);
+    await page.clock.fastForward(6_000);
+    await expect(
+      flow.getByText("The AI is reading the sample chat…"),
+    ).toBeVisible();
+    await page.clock.fastForward(10_000);
+    const report = flow.locator("#ai-report");
+    await expect(
+      report.getByText("Yes, though he shows it less."),
+    ).toBeVisible();
+    await expect(report.getByText("Written to Emma.")).toBeInViewport();
+    await expect(
+      report.getByRole("button", { name: "See Leo's side" }),
+    ).toBeInViewport();
+    expect(aiCalls).toHaveLength(0);
+  });
 });
 
 test("a question of one's own needs one's own chat", async ({ page }) => {

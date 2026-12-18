@@ -127,4 +127,28 @@ test.describe("Which one is you?", () => {
     await expect(page.locator(".cover-names")).toBeVisible();
     await expect(page.getByTestId("who-are-you")).toHaveCount(0);
   });
+
+  test("never asks for the sample on home or the AI page, which read it as Emma", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .locator("#dropzone-slot")
+      .getByRole("button", { name: "See a sample chat" })
+      .click();
+    await expect(page.locator("#results")).toBeVisible();
+    await expect(page.getByTestId("who-are-you")).toHaveCount(0);
+    expect(await meAnswered(page)).toEqual([]);
+
+    await page.goto("/tools/ai-chat-analyzer/");
+    await page.getByRole("button", { name: "See a sample chat" }).click();
+    await expect(page.locator("#ai-choose")).toBeVisible();
+    await expect(
+      page.locator("#ai-ask .chip--on", { hasText: "Emma" }),
+    ).toBeVisible();
+    await expect(page.getByTestId("who-are-you")).toHaveCount(0);
+    // Emma is where the sample starts, not an answer.
+    expect(await meAnswered(page)).toEqual([]);
+    expect(await savedMe(page)).toBeNull();
+  });
 });
