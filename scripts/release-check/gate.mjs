@@ -24,6 +24,11 @@ export function decide({ facts }) {
       `GA4 events disappear: ${facts.ga4.removedEvents.join(", ")}. Reports depend on them (CLAUDE.md): keep them, or agree the removal and use the ${OVERRIDE_LABEL} label.`,
     );
   }
+  if (facts.ga4.unreadableEvents?.length) {
+    problems.push(
+      `GA4 events this gate can't see: ${facts.ga4.unreadableEvents.join("; ")}. Name each event with a literal, trackEvent("name", …), so a PR that drops one fails here.`,
+    );
+  }
   if (facts.ga4.helpersNoLongerCalled.length) {
     warnings.push(
       `Tracking helpers no longer called anywhere: ${facts.ga4.helpersNoLongerCalled.join(", ")}. Fine if they moved; otherwise their events stop.`,

@@ -1,4 +1,10 @@
-const { test, expect, analyzeChat, gaEvents } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  test,
+  expect,
+  analyzeChat,
+  gaEvents,
+} = require("./fixtures");
 
 /** The params of every event of one name the page has sent so far. */
 const sent = async (page, name) =>
@@ -54,6 +60,24 @@ test("a Telegram upload is counted as Telegram", async ({ page }) => {
   expect(await sent(page, "chat_analyzed")).toEqual([
     expect.objectContaining({ messenger: "telegram" }),
   ]);
+});
+
+test("a tool page tells an own chat read from the sample's", async ({
+  page,
+}) => {
+  await page.goto("/tools/losing-interest/");
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+  await expect(page.locator("#results")).toBeVisible();
+  await expect
+    .poll(() => sent(page, "tool_analyzed"))
+    .toEqual([expect.objectContaining({ origin: "own_upload" })]);
+
+  await page.goto("/tools/losing-interest/");
+  await page.getByTestId("upload-sample").first().click();
+  await expect(page.locator("#results")).toBeVisible();
+  await expect
+    .poll(() => sent(page, "tool_analyzed"))
+    .toEqual([expect.objectContaining({ origin: "sample" })]);
 });
 
 test("picking a messenger in the works-with row is counted", async ({
