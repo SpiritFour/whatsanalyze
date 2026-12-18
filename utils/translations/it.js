@@ -2698,7 +2698,18 @@ export default {
     heroNote: "Qualche risposta cloud gratuita · Di più con Pro",
     offerChat: "Aiuto per rispondere a {name}",
     offerGroup: "Aiuto per rispondere in {name}",
-    exampleBadge: "Esempio · Mia e Tom sono inventati",
+    exampleBadge: "Esempi · tutte le persone sono inventate",
+    exampleHeading: "Ecco come può essere una risposta",
+    example2Incoming: "Ehi! Vieni alla mia festa di compleanno venerdì? 🎉",
+    example2Reply: "Sì, volentieri! 🎉 A che ora arrivo?",
+    example2Why:
+      "Perché: a un invito affettuoso si risponde con un sì veloce e felice, e la domanda tiene viva la chat.",
+    example3Incoming: "Mi presti 200 euro fino a fine mese?",
+    example3Draft: "ehm boh, forse",
+    example3Reply:
+      "Preferisco non prestare soldi in questo momento, scusa. Spero che trovi una soluzione!",
+    example3Why:
+      "Perché: un no gentile e chiaro è più facile per entrambi di un forse che si trascina.",
     exampleIncoming:
       "Scusa se questa settimana sono sparito, il lavoro mi ha travolto. Sabato vale ancora?",
     exampleReplyLabel: "Risposta suggerita",

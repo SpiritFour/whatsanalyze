@@ -2769,7 +2769,18 @@ export default {
     heroNote: "Ein paar kostenlose Cloud-Antworten · Mehr mit Pro",
     offerChat: "Hilfe beim Antworten an {name}",
     offerGroup: "Hilfe beim Antworten in {name}",
-    exampleBadge: "Beispiel · Mia und Tom sind erfunden",
+    exampleBadge: "Beispiele · alle Personen sind erfunden",
+    exampleHeading: "So kann eine Antwort aussehen",
+    example2Incoming: "Hey! Kommst du Freitag zu meinem Geburtstag? 🎉",
+    example2Reply: "Ja, sehr gern! 🎉 Wann soll ich da sein?",
+    example2Why:
+      "Warum: Auf eine herzliche Einladung passt ein schnelles, fröhliches Ja, und die Frage hält das Gespräch am Laufen.",
+    example3Incoming: "Kannst du mir bis Monatsende 200 Euro leihen?",
+    example3Draft: "ähh keine ahnung, vielleicht",
+    example3Reply:
+      "Ich möchte gerade lieber kein Geld verleihen, sorry. Ich hoffe, du findest eine Lösung!",
+    example3Why:
+      "Warum: Ein freundliches, klares Nein ist für euch beide leichter als ein Vielleicht, das sich hinzieht.",
     exampleIncoming:
       "Sorry, dass ich diese Woche so still war, auf der Arbeit war viel los. Steht Samstag noch?",
     exampleReplyLabel: "Vorgeschlagene Antwort",

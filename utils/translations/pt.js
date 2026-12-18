@@ -2701,7 +2701,18 @@ export default {
     heroNote: "Algumas respostas grátis na nuvem · Mais com o Pro",
     offerChat: "Ajuda para responder a {name}",
     offerGroup: "Ajuda para responder em {name}",
-    exampleBadge: "Exemplo · Mia e Tom são fictícios",
+    exampleBadge: "Exemplos · todas as pessoas são fictícias",
+    exampleHeading: "Assim pode ficar uma resposta",
+    example2Incoming: "Oi! Você vem no meu aniversário na sexta? 🎉",
+    example2Reply: "Sim, com certeza! 🎉 Que horas eu chego?",
+    example2Why:
+      "Por quê: um convite carinhoso pede um sim rápido e animado, e a pergunta mantém a conversa.",
+    example3Incoming: "Você me empresta 200 euros até o fim do mês?",
+    example3Draft: "hmm sei lá, talvez",
+    example3Reply:
+      "Prefiro não emprestar dinheiro agora, desculpa. Espero que você encontre uma solução!",
+    example3Why:
+      "Por quê: um não gentil e claro é mais fácil para os dois do que um talvez que se arrasta.",
     exampleIncoming:
       "Desculpa ter andado tão calado esta semana, o trabalho foi demais. Sábado ainda está de pé?",
     exampleReplyLabel: "Resposta sugerida",

@@ -2727,7 +2727,18 @@ export default {
     heroNote: "A few free cloud replies · More with Pro",
     offerChat: "Get help replying to {name}",
     offerGroup: "Get help replying in {name}",
-    exampleBadge: "Example · Mia and Tom are fictional",
+    exampleBadge: "Examples · everyone in them is fictional",
+    exampleHeading: "What a reply can look like",
+    example2Incoming: "Hey! Are you coming to my birthday on Friday? 🎉",
+    example2Reply: "Yes, I'd love to! 🎉 What time should I be there?",
+    example2Why:
+      "Why: a warm invite deserves a quick, happy yes, and the question keeps the chat going.",
+    example3Incoming: "Can you lend me 200 euros until the end of the month?",
+    example3Draft: "uhh idk, maybe",
+    example3Reply:
+      "I'd rather not lend money right now, sorry. I hope you find a way to sort it out!",
+    example3Why:
+      "Why: a kind, clear no is easier for both of you than a maybe that drags on.",
     exampleIncoming:
       "Sorry I went quiet this week, work was a lot. Still on for Saturday?",
     exampleReplyLabel: "Suggested reply",

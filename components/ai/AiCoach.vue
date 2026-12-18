@@ -630,6 +630,8 @@ const note = computed(() => {
 const kinds: CoachKind[] = ["ask", "reply"];
 const kind = ref<CoachKind>(props.initialKind ?? "ask");
 const draft = ref("");
+/** What should I reply?: the draft box opens on "I already have a draft". */
+const draftOpen = ref(false);
 const thinking = ref(false);
 const errorKey = ref<string | null>(null);
 

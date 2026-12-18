@@ -99,6 +99,11 @@
       <!-- What the help looks like, next to the box as the PDF page shows
            its pages. -->
       <template #side>
+        <!-- Below the box on a phone, so it says what it is; beside it on a
+             wide screen, where it needs no title. -->
+        <h2 class="examples-title">
+          {{ t("situationWhatToReply.exampleHeading") }}
+        </h2>
         <ReplyExample @start="toCard" />
       </template>
     </ChatHero>
@@ -466,6 +471,19 @@ useToolSchema({ faqItems: faq });
 </script>
 
 <style lang="scss" scoped>
+.examples-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.3rem, 5vw, 1.6rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-align: center;
+
+  // Beside the box (ChatHero's wide layout).
+  @media (min-width: 1000px) {
+    display: none;
+  }
+}
+
 // Right under the hero's "Cloud AI · Anonymized", for both modes.
 // Aligned like that line: centered on a phone, left beside the example.
 .reply-note {

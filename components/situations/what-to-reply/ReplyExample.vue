@@ -1,46 +1,72 @@
 <!--
   Reply help on a whole chat (components/ai/AiCoach.vue), drawn rather than
-  run: the message that came in, the reader's draft, and the calmer version
-  with its "Why:" line, each labelled. The people are
-  made up, and the caption says so.
+  run: a few examples, stacked and a little tilted, the front one changing
+  by itself (no dots or arrows). Each shows the message that came in, the
+  reader's draft if they had one, and the suggestion with its "Why:" line.
+  The people are made up, and the caption says so.
 -->
 <template>
-  <figure class="reply-example">
-    <div class="reply-example__chat">
-      <p class="reply-example__from">{{ FROM }}</p>
-      <p class="reply-example__incoming">
-        {{ t("situationWhatToReply.exampleIncoming") }}
-      </p>
+  <figure
+    class="reply-example"
+    @mouseenter="paused = true"
+    @mouseleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
+  >
+    <div class="reply-example__stack">
+      <!-- All in one grid cell: the tallest sets the height, so turning to
+           the next one never moves the page. -->
+      <div
+        v-for="(example, i) in EXAMPLES"
+        :key="example.key"
+        class="reply-example__card"
+        :class="`reply-example__card--${place(i)}`"
+        :aria-hidden="place(i) !== 0"
+        :inert="place(i) !== 0"
+        data-testid="example-card"
+      >
+        <div class="reply-example__chat">
+          <p class="reply-example__from">{{ example.from }}</p>
+          <p class="reply-example__incoming">
+            {{ t(`situationWhatToReply.${example.key}Incoming`) }}
+          </p>
+        </div>
+
+        <div class="reply-example__coach">
+          <!-- Each bubble says what it is: the draft, then the suggestion. -->
+          <template v-if="example.draft">
+            <p class="reply-example__label reply-example__label--me">
+              {{ t("toolsAi.coachSampleDraft", { name: example.me }) }}
+            </p>
+            <p class="bubble bubble--me">
+              {{ t(`situationWhatToReply.${example.key}Draft`) }}
+            </p>
+          </template>
+          <!-- The reader's side too: what they would send, by the AI. -->
+          <p class="reply-example__label reply-example__label--me">
+            <AppIcon name="mdi-robot-outline" size="16" />
+            {{ t("situationWhatToReply.exampleReplyLabel") }}
+          </p>
+          <div class="bubble bubble--me bubble--ai">
+            <p>{{ t(`situationWhatToReply.${example.key}Reply`) }}</p>
+            <p class="bubble__why">
+              {{ t(`situationWhatToReply.${example.key}Why`) }}
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="reply-example__coach">
-      <!-- Each bubble says what it is: her draft, then the suggestion. -->
-      <p class="reply-example__label reply-example__label--me">
-        {{ t("toolsAi.coachSampleDraft", { name: ME }) }}
-      </p>
-      <p class="bubble bubble--me">
-        {{ t("situationWhatToReply.exampleDraft") }}
-      </p>
-      <!-- Mia's side too: what she would send, written by the AI. -->
-      <p class="reply-example__label reply-example__label--me">
-        <AppIcon name="mdi-robot-outline" size="16" />
-        {{ t("situationWhatToReply.exampleReplyLabel") }}
-      </p>
-      <div class="bubble bubble--me bubble--ai">
-        <p>{{ t("situationWhatToReply.exampleReply") }}</p>
-        <p class="bubble__why">{{ t("situationWhatToReply.exampleWhy") }}</p>
-      </div>
-      <!-- Under the example (below the box on a phone): back up to it. -->
-      <button
-        type="button"
-        class="reply-example__start"
-        data-testid="example-start"
-        @click="emit('start')"
-      >
-        {{ t("situationWhatToReply.exampleStart") }}
-        <AppIcon name="mdi-arrow-up" size="18" />
-      </button>
-    </div>
+    <!-- Under the examples (below the box on a phone): back up to it. -->
+    <button
+      type="button"
+      class="reply-example__start"
+      data-testid="example-start"
+      @click="emit('start')"
+    >
+      {{ t("situationWhatToReply.exampleStart") }}
+      <AppIcon name="mdi-arrow-up" size="18" />
+    </button>
 
     <figcaption class="reply-example__caption mono-label">
       {{ t("situationWhatToReply.exampleBadge") }}
@@ -49,19 +75,102 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from "vue";
+
+/** `key` prefixes the texts' keys; names stay as they are in every language. */
+const EXAMPLES = [
+  { key: "example", from: "Tom", me: "Mia", draft: true },
+  { key: "example2", from: "Jonas", me: "Lea", draft: false },
+  { key: "example3", from: "Sam", me: "Alex", draft: true },
+];
+/** Long enough to read the front one. */
+const TURN_MS = 7000;
+
 const { t } = useI18n();
 const emit = defineEmits<{ start: [] }>();
 
-/** The same in every language, like the names in a real chat. */
-const FROM = "Tom";
-const ME = "Mia";
+const front = ref(0);
+const paused = ref(false);
+/** 0 is in front, then the ones behind it. */
+const place = (i: number) =>
+  (i - front.value + EXAMPLES.length) % EXAMPLES.length;
+
+let timer: ReturnType<typeof setInterval> | undefined;
+onMounted(() => {
+  // Nothing turns by itself for someone who asked for less motion.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  timer = setInterval(() => {
+    if (!paused.value && !document.hidden) {
+      front.value = (front.value + 1) % EXAMPLES.length;
+    }
+  }, TURN_MS);
+});
+onBeforeUnmount(() => clearInterval(timer));
 </script>
 
 <style lang="scss" scoped>
 .reply-example {
+  display: grid;
   max-width: 560px;
   margin: 0 auto;
   text-align: left;
+}
+
+.reply-example__stack {
+  display: grid;
+  // Room for the tilted cards behind.
+  padding: 0.6rem 0.8rem 1rem;
+}
+
+.reply-example__card {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #f5f5f7;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.7s ease,
+    opacity 0.7s ease;
+
+  > * {
+    transition: opacity 0.4s ease;
+  }
+
+  // A shorter one sits in the middle, the sheets showing around it.
+  &--0 {
+    z-index: 3;
+    align-self: center;
+  }
+
+  // Behind: blank sheets, tilted, the full height of the stack.
+  &--1,
+  &--2 {
+    align-self: stretch;
+
+    > * {
+      opacity: 0;
+    }
+  }
+
+  &--1 {
+    z-index: 2;
+    transform: rotate(3deg) translate(0.5rem, 0.2rem) scale(0.97);
+    opacity: 0.8;
+  }
+
+  &--2 {
+    z-index: 1;
+    transform: rotate(-4deg) translate(-0.5rem, 0.4rem) scale(0.95);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reply-example__card {
+    transition: none;
+  }
 }
 
 .reply-example__chat {
@@ -90,7 +199,9 @@ const ME = "Mia";
 
 // Laid out like AiCoach.vue's panel, which sits under the AI reading.
 .reply-example__coach {
+  flex: 1;
   display: grid;
+  align-content: start;
   gap: 0.8rem;
   background: #f5f5f7;
   border-radius: 0 0 20px 20px;
@@ -138,7 +249,7 @@ const ME = "Mia";
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.4rem;
+  margin-top: 0.8rem;
   padding: 0.75em 1.6em;
   border: 0;
   border-radius: 999px;

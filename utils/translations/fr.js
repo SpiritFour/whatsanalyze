@@ -2728,7 +2728,18 @@ export default {
     heroNote: "Quelques réponses cloud gratuites · Plus avec Pro",
     offerChat: "De l'aide pour répondre à {name}",
     offerGroup: "De l'aide pour répondre dans {name}",
-    exampleBadge: "Exemple · Mia et Tom sont fictifs",
+    exampleBadge: "Exemples · toutes les personnes sont fictives",
+    exampleHeading: "À quoi peut ressembler une réponse",
+    example2Incoming: "Coucou ! Tu viens à mon anniversaire vendredi ? 🎉",
+    example2Reply: "Oui, avec plaisir ! 🎉 Je viens à quelle heure ?",
+    example2Why:
+      "Pourquoi : une invitation chaleureuse mérite un oui rapide et joyeux, et la question fait vivre la conversation.",
+    example3Incoming: "Tu peux me prêter 200 euros jusqu'à la fin du mois ?",
+    example3Draft: "euh je sais pas, peut-être",
+    example3Reply:
+      "Je préfère ne pas prêter d'argent en ce moment, désolé. J'espère que tu vas trouver une solution !",
+    example3Why:
+      "Pourquoi : un non gentil et clair est plus simple pour vous deux qu'un peut-être qui traîne.",
     exampleIncoming:
       "Désolé d'avoir été si silencieux cette semaine, le travail m'a débordé. Toujours partante pour samedi ?",
     exampleReplyLabel: "Réponse suggérée",

@@ -2700,7 +2700,17 @@ export default {
     heroNote: "몇 번의 클라우드 답장 무료 · Pro에서 더 많이",
     offerChat: "{name}님에게 보낼 답장 도움받기",
     offerGroup: "{name}에서 할 답장 도움받기",
-    exampleBadge: "예시 · Mia와 Tom은 가상의 인물이에요",
+    exampleBadge: "예시 · 등장인물은 모두 가상이에요",
+    exampleHeading: "답장은 이렇게 될 수 있어요",
+    example2Incoming: "안녕! 금요일 내 생일 파티 올 거야? 🎉",
+    example2Reply: "응, 꼭 갈게! 🎉 몇 시까지 가면 돼?",
+    example2Why:
+      "이유: 다정한 초대에는 빠르고 밝은 '응'이 잘 맞고, 질문이 대화를 이어 줘요.",
+    example3Incoming: "월말까지 200유로 빌려줄 수 있어?",
+    example3Draft: "음 잘 모르겠어, 아마도",
+    example3Reply: "미안, 지금은 돈을 빌려주기 어려워. 잘 해결되길 바랄게!",
+    example3Why:
+      "이유: 질질 끄는 '아마도'보다 다정하고 분명한 거절이 둘 다에게 더 편해요.",
     exampleIncoming:
       "이번 주에 연락이 뜸해서 미안해, 일이 많았어. 토요일 여전히 괜찮아?",
     exampleReplyLabel: "추천 답장",

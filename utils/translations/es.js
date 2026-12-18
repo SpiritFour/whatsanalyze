@@ -2746,7 +2746,18 @@ export default {
     heroNote: "Algunas respuestas gratis en la nube · Más con Pro",
     offerChat: "Ayuda para responder a {name}",
     offerGroup: "Ayuda para responder en {name}",
-    exampleBadge: "Ejemplo · Mia y Tom son ficticios",
+    exampleBadge: "Ejemplos · todas las personas son ficticias",
+    exampleHeading: "Así puede ser una respuesta",
+    example2Incoming: "¡Hola! ¿Vienes a mi cumpleaños el viernes? 🎉",
+    example2Reply: "¡Sí, me encantaría! 🎉 ¿A qué hora voy?",
+    example2Why:
+      "Por qué: a una invitación cariñosa le va un sí rápido y alegre, y la pregunta mantiene la conversación.",
+    example3Incoming: "¿Me prestas 200 euros hasta fin de mes?",
+    example3Draft: "ehh no sé, quizás",
+    example3Reply:
+      "Prefiero no prestar dinero ahora mismo, lo siento. ¡Espero que encuentres una solución!",
+    example3Why:
+      "Por qué: un no amable y claro es más fácil para los dos que un quizás que se alarga.",
     exampleIncoming:
       "Perdona que haya estado tan callado esta semana, el trabajo me ha desbordado. ¿Seguimos con lo del sábado?",
     exampleReplyLabel: "Respuesta sugerida",

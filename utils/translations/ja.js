@@ -2737,7 +2737,18 @@ export default {
     heroNote: "クラウドでの返信は数回無料 · Proならさらに",
     offerChat: "{name}への返信の手助けを受ける",
     offerGroup: "{name}での返信の手助けを受ける",
-    exampleBadge: "例 · MiaとTomは架空の人物です",
+    exampleBadge: "例 · 登場人物はすべて架空です",
+    exampleHeading: "返信の例",
+    example2Incoming: "ねえ！金曜の誕生日パーティー来る？🎉",
+    example2Reply: "うん、ぜひ行きたい！🎉 何時に行けばいい？",
+    example2Why:
+      "理由：あたたかい誘いには、すぐに明るく「行く」と返すのが一番。質問で会話も続きます。",
+    example3Incoming: "月末まで200ユーロ貸してくれない？",
+    example3Draft: "うーん、わかんない、たぶん",
+    example3Reply:
+      "ごめん、今はお金を貸すのはやめておきたいんだ。うまく解決できるといいね！",
+    example3Why:
+      "理由：だらだら続く「たぶん」より、やさしくはっきり断るほうがお互いに楽です。",
     exampleIncoming:
       "今週は連絡せずにごめん、仕事がすごく忙しくて。土曜日はまだ大丈夫？",
     exampleReplyLabel: "提案された返信",

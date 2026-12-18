@@ -133,9 +133,13 @@ test.describe("what to reply", () => {
     await coach.getByTestId("coach-change-me").click();
     await who.getByTestId("who-are-you-outsider").click();
     await expect(youAre).toContainText("I'm not in this chat");
+    // A draft, now: the link opens its box.
+    await coach.getByRole("button", { name: "I already have a draft" }).click();
+    await coach.getByLabel("Your draft (optional)").fill("see you there");
     await coach.getByTestId("reply-again").click();
     await expect.poll(() => calls.length).toBe(2);
     const outside = JSON.parse(calls[1].postData()).data;
+    expect(outside.history.at(-1).content).toBe("see you there");
     expect(outside.outsider).toBe(true);
     expect(outside.me ?? null).toBeNull();
 
@@ -153,6 +157,12 @@ test.describe("what to reply", () => {
     );
     const useChat = page.getByTestId("reply-use-chat");
     await expect(useChat).toContainText("other_chat");
+    // A few examples, stacked: only the front one is read out.
+    const cards = page.getByTestId("example-card");
+    await expect(cards).toHaveCount(3);
+    await expect(
+      page.locator("[data-testid=example-card]:not([aria-hidden=true])"),
+    ).toHaveCount(1);
     // The example's button goes back up to the paste box.
     await page.getByTestId("example-start").click();
     await expect(page.getByLabel("The message(s) you got")).toBeFocused();
