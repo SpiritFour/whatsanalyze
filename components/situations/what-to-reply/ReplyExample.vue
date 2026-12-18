@@ -21,10 +21,12 @@
       <p class="bubble bubble--me">
         {{ t("situationWhatToReply.exampleDraft") }}
       </p>
-      <p class="reply-example__label">
+      <!-- Mia's side too: what she would send, written by the AI. -->
+      <p class="reply-example__label reply-example__label--me">
+        <AppIcon name="mdi-robot-outline" size="16" />
         {{ t("situationWhatToReply.exampleReplyLabel") }}
       </p>
-      <div class="bubble">
+      <div class="bubble bubble--me bubble--ai">
         <p>{{ t("situationWhatToReply.exampleReply") }}</p>
         <p class="bubble__why">{{ t("situationWhatToReply.exampleWhy") }}</p>
       </div>
@@ -92,6 +94,9 @@ const ME = "Mia";
   color: rgba(29, 29, 31, 0.6);
 
   &--me {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
     justify-self: end;
   }
 }
@@ -108,6 +113,12 @@ const ME = "Mia";
   &--me {
     justify-self: end;
     background: #e7f6f2;
+  }
+
+  // The AI's version: white, so it stands apart from her draft.
+  &--ai {
+    background: #fff;
+    border: 1.5px solid rgba(33, 166, 141, 0.45);
   }
 }
 

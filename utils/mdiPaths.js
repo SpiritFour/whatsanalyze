@@ -96,6 +96,7 @@ import {
   mdiWhiteBalanceSunny,
   mdiCloudOutline,
   mdiCreationOutline,
+  mdiRobotOutline,
   mdiMinusCircleOutline,
   mdiEyeOutline,
 } from "@mdi/js";
@@ -104,6 +105,7 @@ export const mdiPaths = {
   "mdi-folder-marker-outline": mdiFolderMarkerOutline,
   "mdi-minus-circle-outline": mdiMinusCircleOutline,
   "mdi-creation-outline": mdiCreationOutline,
+  "mdi-robot-outline": mdiRobotOutline,
   "mdi-cloud-outline": mdiCloudOutline,
   "mdi-account-clock-outline": mdiAccountClockOutline,
   "mdi-account-multiple-outline": mdiAccountMultipleOutline,
