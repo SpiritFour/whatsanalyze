@@ -205,6 +205,7 @@ async function entitlementCaller(token: string): Promise<Caller> {
     kind: "web-app",
     allowanceId: active.subscriptionId,
     plan: active.plan,
+    internal: active.internal,
   };
 }
 
