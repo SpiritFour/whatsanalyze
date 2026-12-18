@@ -355,6 +355,8 @@ import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import {
   analyticsEcommerce,
   ITEM_PRO_SUBSCRIPTION,
+  ITEM_ULTRA_SUBSCRIPTION,
+  ITEM_ULTRA_UPGRADE,
 } from "~/composables/useAnalytics";
 const ORIGIN_KEY = "whatsanalyze_subscribe_from";
 
@@ -485,6 +487,9 @@ export default {
       };
     },
     /** Only Stripe's Pro: the upgrade ends it, which PayPal's can't be here. */
+    ultraItem() {
+      return this.canUpgrade ? ITEM_ULTRA_UPGRADE : ITEM_ULTRA_SUBSCRIPTION;
+    },
     canUpgrade() {
       return (
         this.ultraOffered &&
@@ -599,9 +604,12 @@ export default {
     if (this.$route.query.canceled) {
       analyticsEcommerce.checkoutCancelled("subscribe_page");
     } else if (!arrivedWithLink) {
+      // Every plan the page offers, so a view of Ultra counts as one.
       analyticsEcommerce.viewItem(
         "subscribe_page",
-        ITEM_PRO_SUBSCRIPTION,
+        this.ultraOffered
+          ? [ITEM_PRO_SUBSCRIPTION, this.ultraItem]
+          : ITEM_PRO_SUBSCRIPTION,
         this.origin,
       );
     }
@@ -667,6 +675,7 @@ export default {
           checkoutType: "subscription",
           source: upgrade ? "ultra_upgrade" : "subscribe_page_ultra",
           sourcePage: this.origin,
+          item: upgrade ? ITEM_ULTRA_UPGRADE : ITEM_ULTRA_SUBSCRIPTION,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               plan: "ultra",

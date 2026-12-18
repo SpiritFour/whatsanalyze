@@ -1719,6 +1719,14 @@ export default {
     highlightsTitle: "值得紀念的時刻",
     reportDisclaimer:
       "AI 可能會誤解語境與反諷。請將此視為有趣的觀點，而非定論。",
+    ratingQuestion: "這說得準嗎？",
+    ratingUp: "準，說中了",
+    ratingDown: "不準",
+    ratingThanks: "謝謝你的回饋。",
+    ratingReason_generic: "太籠統",
+    ratingReason_wrong: "不對",
+    ratingReason_nothing_new: "沒有新發現",
+    ratingReason_too_short: "太短",
     tryCloud: "與雲端 AI 比較",
     coachTitle: "詢問你的聊天",
     coachText:

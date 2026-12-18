@@ -28,6 +28,7 @@ import { parseArgs } from "node:util";
 import JSZip from "jszip";
 import {
   boot,
+  retryOnce,
   enableRemoteAutomation,
   openSafari,
   pickDevice,
@@ -846,7 +847,12 @@ if (opts["stage-fixtures"]) {
   ]);
   log(`fixtures in Files > On My iPhone (${folder})`);
 }
-await simctl("openurl", device.udid, base + opts.open);
+await retryOnce(
+  "Opening Safari in the simulator",
+  () => simctl("openurl", device.udid, base + opts.open),
+  () =>
+    simctl("terminate", device.udid, "com.apple.mobilesafari").catch(() => {}),
+);
 await sleep(4000);
 await screenshot(device.udid, join(OUT, "00-opened.png"));
 log(`opened ${base + opts.open} → ${join(OUT, "00-opened.png")}`);
@@ -861,7 +867,9 @@ if (unknown.length)
 
 const results = [];
 if (wanted.length) {
-  const driver = await startSafaridriver();
+  const driver = await retryOnce("Starting safaridriver", () =>
+    startSafaridriver(),
+  );
   try {
     for (const [index, name] of wanted.entries()) {
       log(`check ${name}…`);

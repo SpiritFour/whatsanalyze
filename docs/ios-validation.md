@@ -109,6 +109,21 @@ files the `accept` list doesn't match.
 When GitHub has no macOS runner free, it cancels `simulator` or `taps`
 before they start; `ios-safari-retry.yml` then reruns them, up to three times.
 
+What keeps the runner from failing a correct PR:
+
+- Both jobs pin Xcode (`XCODE_APP` in `ios-safari.yml`, now Xcode 26.6
+  with iOS 26.2–26.5 simulators), so an image update can't take the iOS 26
+  runtime away. To bump it, pick an Xcode from the
+  [macos-26 image readme](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)
+  that still ships an iOS 26 runtime.
+- The simulator boots (`simctl bootstatus -b`) before the site is built, so
+  it has settled before safaridriver or XCUITest starts. `safari-taps.sh`
+  also launches Safari once before the tests: its first launch is slow.
+- Starting safaridriver, opening Safari (`ios:web`) and starting Safari or
+  the test runner (`safari-taps.sh`) are retried once. When one fails
+  twice, the log has an `iOS runner infrastructure` error: that's the
+  runner, not the code, so rerun the job.
+
 ## The iOS app
 
 From `../whatsanalyze-ios`:

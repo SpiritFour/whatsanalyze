@@ -494,6 +494,11 @@
           </button>
         </div>
         <AiReport v-if="report" :report="report" />
+        <AiReadingRating
+          v-if="report && !isSample"
+          :key="report.insights.summary"
+          :report="report"
+        />
 
         <!-- Share this analysis: right after the reading, where it is read
              to the end. For Pro, with a card drawn as soon as the reading
@@ -675,6 +680,7 @@ import { storeToRefs } from "pinia";
 import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
+import AiReadingRating from "~/components/ai/AiReadingRating.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";
@@ -1066,9 +1072,72 @@ watch(
     if (!upgrade) return;
     // Back to the cards, where the progress and any error show.
     insights.value = null;
+    upgrading = true;
     void run("cloud");
   },
 );
+
+/** Set by the re-run after subscribing, for the reading it brings. */
+let upgrading = false;
+/**
+ * Whether the reading on screen is seen, and read to its end: once each per
+ * reading. Not for an earlier one picked from the history.
+ */
+let reportObserver: IntersectionObserver | null = null;
+let endTimer: ReturnType<typeof setTimeout> | undefined;
+const READ_TO_END_MS = 1500;
+watch(
+  insights,
+  (shown) => {
+    reportObserver?.disconnect();
+    reportObserver = null;
+    clearTimeout(endTimer);
+    if (!shown || lookingBack.value) return;
+    const section = document.getElementById("ai-report");
+    const end = section?.querySelector(".report-disclaimer");
+    if (!section || !end || !("IntersectionObserver" in window)) return;
+    const mode = sampleShown.value
+      ? ranOn.value === "cloud"
+        ? "sample"
+        : "sample_local"
+      : locked.value
+        ? "preview"
+        : (ranOn.value ?? "cloud");
+    const afterUpgrade = upgrading;
+    upgrading = false;
+    const sectionsLocked = Object.values(locked.value ?? {}).reduce(
+      (sum, n) => sum + n,
+      0,
+    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === section) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(section);
+          analyticsTools.aiReportViewed(mode, afterUpgrade, sectionsLocked);
+          continue;
+        }
+        // The end must stay on screen a moment: right after the reading
+        // renders it passes through view before the page scrolls to its top.
+        clearTimeout(endTimer);
+        if (!entry.isIntersecting) continue;
+        endTimer = setTimeout(() => {
+          observer.unobserve(end);
+          analyticsTools.aiReportReadToEnd(mode, afterUpgrade);
+        }, READ_TO_END_MS);
+      }
+    });
+    observer.observe(section);
+    observer.observe(end);
+    reportObserver = observer;
+  },
+  { flush: "post" },
+);
+onBeforeUnmount(() => {
+  reportObserver?.disconnect();
+  clearTimeout(endTimer);
+});
+
 const report = computed<AiReportData | null>(() =>
   insights.value
     ? {

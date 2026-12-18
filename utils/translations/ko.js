@@ -1820,6 +1820,14 @@ export default {
     highlightsTitle: "기억에 남는 순간",
     reportDisclaimer:
       "AI는 맥락과 반어법을 잘못 읽을 수 있어요. 재미있는 관점으로 참고하시고, 판결로 받아들이지는 마세요.",
+    ratingQuestion: "공감되셨나요?",
+    ratingUp: "네, 공감돼요",
+    ratingDown: "아니요, 공감 안 돼요",
+    ratingThanks: "알려 주셔서 감사해요.",
+    ratingReason_generic: "너무 일반적이에요",
+    ratingReason_wrong: "틀렸어요",
+    ratingReason_nothing_new: "새로운 게 없어요",
+    ratingReason_too_short: "너무 짧아요",
     tryCloud: "클라우드 AI와 비교하기",
     coachTitle: "채팅에게 묻기",
     coachText:

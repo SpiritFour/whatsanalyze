@@ -1835,6 +1835,14 @@ export default {
     highlightsTitle: "यादगार पल",
     reportDisclaimer:
       "AI संदर्भ और व्यंग्य को गलत समझ सकता है। इसे एक मज़ेदार नज़रिया समझें, फ़ैसला नहीं।",
+    ratingQuestion: "क्या यह सच लगा?",
+    ratingUp: "हाँ, सच लगा",
+    ratingDown: "नहीं, सच नहीं लगा",
+    ratingThanks: "बताने के लिए धन्यवाद।",
+    ratingReason_generic: "बहुत सामान्य",
+    ratingReason_wrong: "गलत",
+    ratingReason_nothing_new: "कुछ नया नहीं",
+    ratingReason_too_short: "बहुत छोटा",
     tryCloud: "क्लाउड AI से तुलना करें",
     coachTitle: "अपनी चैट से पूछें",
     coachText:

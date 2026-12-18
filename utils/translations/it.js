@@ -1489,6 +1489,14 @@ export default {
     highlightsTitle: "Momenti memorabili",
     reportDisclaimer:
       "L'IA può fraintendere contesto e ironia. Prendila come una prospettiva divertente, non come un verdetto.",
+    ratingQuestion: "Ti è sembrato vero?",
+    ratingUp: "Sì, mi è sembrato vero",
+    ratingDown: "No, non mi è sembrato",
+    ratingThanks: "Grazie per avercelo detto.",
+    ratingReason_generic: "Troppo generico",
+    ratingReason_wrong: "Sbagliato",
+    ratingReason_nothing_new: "Niente di nuovo",
+    ratingReason_too_short: "Troppo breve",
     tryCloud: "Confronta con l'IA nel cloud",
     coachTitle: "Chiedi alla tua chat",
     coachText:

@@ -1858,6 +1858,14 @@ export default {
     highlightsTitle: "Momentos memorables",
     reportDisclaimer:
       "La IA puede malinterpretar el contexto y la ironía. Tómalo como una perspectiva divertida, no como un veredicto.",
+    ratingQuestion: "¿Te pareció cierto?",
+    ratingUp: "Sí, me pareció cierto",
+    ratingDown: "No, no me lo pareció",
+    ratingThanks: "Gracias por contárnoslo.",
+    ratingReason_generic: "Demasiado genérico",
+    ratingReason_wrong: "Incorrecto",
+    ratingReason_nothing_new: "Nada nuevo",
+    ratingReason_too_short: "Demasiado corto",
     tryCloud: "Comparar con la IA en la nube",
     coachTitle: "Pregúntale a tu chat",
     coachText:

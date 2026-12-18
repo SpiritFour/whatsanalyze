@@ -1847,6 +1847,14 @@ export default {
     highlightsTitle: "印象的な瞬間",
     reportDisclaimer:
       "AIは文脈や皮肉を読み違えることがあります。これは楽しい視点の一つとして受け取ってください。判定ではありません。",
+    ratingQuestion: "しっくりきましたか？",
+    ratingUp: "はい、しっくりきた",
+    ratingDown: "いいえ、しっくりこない",
+    ratingThanks: "教えてくれてありがとう。",
+    ratingReason_generic: "ありきたり",
+    ratingReason_wrong: "間違っている",
+    ratingReason_nothing_new: "新しい発見がない",
+    ratingReason_too_short: "短すぎる",
     tryCloud: "クラウドAIと比べる",
     coachTitle: "チャットに質問する",
     coachText:

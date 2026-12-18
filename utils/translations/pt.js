@@ -1489,6 +1489,14 @@ export default {
     highlightsTitle: "Momentos memoráveis",
     reportDisclaimer:
       "A IA pode interpretar mal o contexto e a ironia. Veja isto como uma perspetiva divertida, não como um veredito.",
+    ratingQuestion: "Isso pareceu verdade?",
+    ratingUp: "Sim, pareceu verdade",
+    ratingDown: "Não, não pareceu",
+    ratingThanks: "Obrigado por nos dizer.",
+    ratingReason_generic: "Genérico demais",
+    ratingReason_wrong: "Errado",
+    ratingReason_nothing_new: "Nada de novo",
+    ratingReason_too_short: "Curto demais",
     tryCloud: "Comparar com a IA na nuvem",
     coachTitle: "Pergunte ao seu chat",
     coachText:
