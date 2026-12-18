@@ -22,6 +22,10 @@ from quietly undoing what another person decided. Decisions, numbers and
 other business context live in the private repo
 `SpiritFour/whatsanalyze-internal`; clone it next to this one
 (`../whatsanalyze-internal`) and read its `CLAUDE.md`.
+- **Issues live only in `SpiritFour/whatsanalyze-internal`.** Issues are
+  disabled in this repo; never open one here. Use `gh issue ... -R
+  SpiritFour/whatsanalyze-internal` and close from a PR with `Closes
+  SpiritFour/whatsanalyze-internal#N`.
 
 - **Keep what you didn't mean to change.** Before opening a PR, compare what
   a user could see and use before and after: buttons, sections, links, the
@@ -53,6 +57,12 @@ other business context live in the private repo
   Stripe live mode and the production Firebase project are for reading.
   Writes go to Stripe test mode and the dev Firebase project. Never paste
   customer emails, chat text or payment details into issues, PRs or chats.
+- **Never test against production AI.** No calls to a production model and
+  no production key (the prod project's `AI_API_KEY` or any other prod
+  secret) during development, PR previews or evals, not even a few, not as
+  a workaround. Tests use the dev Firebase project (`whatsanalyze-wrapped`).
+  If dev fails (spend limit reached, quota, function not deployed), stop
+  and tell a human: they raise the limit or fix it.
 - **This repo is public.** Commits, code comments, PRs, issues and review
   comments are open to anyone. Keep revenue, purchase, conversion, checkout
   and visitor figures, user feedback, legal or compliance assessments and

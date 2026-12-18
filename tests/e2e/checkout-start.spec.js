@@ -22,6 +22,29 @@ const comeBackFromCache = (page) =>
     ),
   );
 
+/**
+ * Every GA4 event, handed over the moment gtag queues it: the page is on its
+ * way out once it heads for Stripe, and its dataLayer goes with it.
+ */
+const recordEvents = async (page) => {
+  const events = [];
+  await page.exposeFunction("__gaEvent", (name, params) =>
+    events.push({ name, params }),
+  );
+  await page.addInitScript(() => {
+    const queue = (window.dataLayer = window.dataLayer || []);
+    const push = queue.push.bind(queue);
+    queue.push = (...calls) => {
+      for (const call of calls) {
+        const [command, name, params] = Array.from(call);
+        if (command === "event") window.__gaEvent(name, params);
+      }
+      return push(...calls);
+    };
+  });
+  return events;
+};
+
 test.describe("starting a checkout", () => {
   test("wakes the checkout up while the price is read, then goes to Stripe @mobile", async ({
     page,
@@ -55,23 +78,7 @@ test.describe("starting a checkout", () => {
 
   test("records how long the way to Stripe took", async ({ page }) => {
     await stubStripeCheckout(page);
-    // The page is on its way out once it heads for Stripe, so every event is
-    // handed over the moment gtag queues it.
-    const events = [];
-    await page.exposeFunction("__gaEvent", (name, params) =>
-      events.push({ name, params }),
-    );
-    await page.addInitScript(() => {
-      const queue = (window.dataLayer = window.dataLayer || []);
-      const push = queue.push.bind(queue);
-      queue.push = (...calls) => {
-        for (const call of calls) {
-          const [command, name, params] = Array.from(call);
-          if (command === "event") window.__gaEvent(name, params);
-        }
-        return push(...calls);
-      };
-    });
+    const events = await recordEvents(page);
 
     await page.goto("/subscribe");
     await page.getByRole("button", { name: "Subscribe Now" }).click();
@@ -92,6 +99,31 @@ test.describe("starting a checkout", () => {
       checkout_device: "desktop",
     });
     expect(redirect.params.wait_ms).toBeGreaterThanOrEqual(0);
+  });
+
+  test("reports Ultra as Ultra, from the price seen to the checkout", async ({
+    page,
+  }) => {
+    await stubStripeCheckout(page);
+    const events = await recordEvents(page);
+    await page.goto("/subscribe");
+    await expect.poll(() => events.map((e) => e.name)).toContain("view_item");
+    const viewed = events.find((e) => e.name === "view_item");
+    expect(viewed.params.items.map((i) => i.item_id)).toEqual([
+      "pro_subscription",
+      "ultra_subscription",
+    ]);
+
+    await page.getByRole("button", { name: "Get Ultra" }).click();
+    await expect(page).toHaveURL(STRIPE_CHECKOUT);
+    await expect
+      .poll(() => events.map((e) => e.name))
+      .toContain("begin_checkout");
+    const started = events.find((e) => e.name === "begin_checkout");
+    expect(started.params.origin).toBe("subscribe_page_ultra");
+    expect(started.params.items.map((i) => i.item_id)).toEqual([
+      "ultra_subscription",
+    ]);
   });
 
   test("can be started again after coming back from Stripe with the back gesture @mobile", async ({

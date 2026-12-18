@@ -1,5 +1,7 @@
 export default {
   seo: {
+    aboutDescription:
+      "WhatsAnalyze 的團隊：一群大學朋友，打造了讓聊天內容留在你裝置上的聊天分析器。",
     homeTitle: "WhatsApp 聊天分析工具 AI 版 – 免費統計 – WhatsAnalyze",
     homeDescription:
       "免費的 WhatsApp 聊天統計，在您的瀏覽器中完成：誰最常發言、你們通常何時聊天、常用的字詞和表情符號。接著可以問 AI 相關問題，或存成 PDF。",
@@ -101,8 +103,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp 聊天轉 PDF",
     heroTitle: "將 WhatsApp 聊天匯出為 PDF",
-    heroSubtitle:
-      "把你的聊天變成 PDF，就像在手機上看到的一樣，可以列印、保存或傳送。可選擇 iPhone 或 Android、淺色或深色，也能選省墨的樣式。在瀏覽器中製作，不會上傳任何內容。",
+    heroSubtitle: "就像手機上的聊天，只是變成 PDF。",
     heroCta: "製作我的 PDF",
     heroNote: "免費預覽 · 完整 PDF 一次性 {price} · 不需帳號",
     exampleAlt: "由範例 WhatsApp 聊天製作的 PDF 頁面",
@@ -429,7 +430,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">你的聊天。</span><span class="landing-hero__title-line">黑白分明。</span>',
     heroSubtitle:
-      "把 WhatsApp 匯出檔轉成乾淨、依時間排序的 PDF — 每則訊息、每位發送者、每個時間戳記都在內。完全在你的裝置上製作。",
+      "每則訊息、寄件者和時間戳記，依時間順序整理成一份清楚的 PDF。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     exampleBadge: "範例文件 · Alex 和 Sam 為虛構人物",
@@ -521,11 +522,10 @@ export default {
     seoDescription:
       "What Brandon Thinks 安全嗎？價格多少？有免費版本或優惠碼嗎？以下是它自己網頁上的說明，並附上 WhatsAnalyze 的免費 AI 聊天分析作為比較。",
     heroTitle:
-      "Brandon 在他的伺服器上讀取你的聊天。我們在你的手機上讀取，而且免費。",
-    heroSubtitle:
-      "取得 WhatsApp 聊天的 AI 解讀 — 整體氛圍、每個人的角色、誰比較用心、你們重複出現的話題 — 不需要按份付費，也不需要把聊天上傳到任何人的伺服器。",
+      "What Brandon Thinks 在自己的伺服器上讀取你的聊天。我們可以在你的手機上讀取，而且免費。",
+    heroSubtitle: "看看是誰讓對話一直延續。",
     heroCta: "試用免費 AI 分析",
-    heroNote: "免費裝置端 AI · 不需帳號 · 你的聊天永不離開你的裝置",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     compareEyebrow: "並排比較",
     compareTitle: "WhatsAnalyze 對比 What Brandon Thinks",
     compareText:
@@ -691,8 +691,7 @@ export default {
     heroEyebrow: "感情關係證據",
     heroTitle:
       '<span class="landing-hero__title-line">多年的「早安 😘」。</span><span class="landing-hero__title-line">一份文件。</span>',
-    heroSubtitle:
-      "適用於簽證申請和移民面談：把你的聊天紀錄變成真實、持續關係的清楚證據。",
+    heroSubtitle: "把聊天紀錄變成簽證申請或移民面談的清楚證明。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     uploadTitle: "拖曳你的匯出檔，取得你的證據。",
@@ -1400,19 +1399,25 @@ export default {
   },
   uploadFlow: {
     skip: "直接上傳",
-    reportTitle: "取得你的 {messenger} 分析報告",
+    reportTitle: "查看你的 {messenger} 聊天統計",
     direct: "點此直接上傳",
     showSample: "先看範例",
-    privateLine: "100% 私密 – 資料留在你的裝置上",
+    privateLine: "100% 私密 – 不會上傳任何內容",
+    aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
       ai: "取得你的 {messenger} AI 聊天報告",
       pdf: "把你的 {messenger} 聊天轉成 PDF",
       court: "取得你的 {messenger} 聊天證據 PDF",
-      words: "取得你的 {messenger} 用詞報告",
+      words: "計算你的 {messenger} 聊天字數",
       messages: "計算你的 {messenger} 聊天訊息",
-      heatmap: "取得你的 {messenger} 活動熱圖",
+      heatmap: "查看你在 {messenger} 上的聊天高峰時段",
       inactivity: "取得你的 {messenger} 沉默期報告",
+      textingFirst: "看看你的 {messenger} 聊天裡誰先傳訊息",
+      losingInterest: "比較你們在 {messenger} 上的回覆時間",
+      whatToReply: "為一則 {messenger} 訊息擬一個回覆",
+      sameFight: "找出你們在 {messenger} 上爭吵的模式",
+      brandon: "比較你們在 {messenger} 上的書寫風格",
       wrapped: "取得你的 {messenger} Wrapped",
     },
     ctas: {
@@ -1622,10 +1627,8 @@ export default {
       "讓 AI 閱讀你的 WhatsApp 聊天，告訴你每個人是誰、你們如何互動，以及你們聊些什麼——在你的裝置上私密處理，或在雲端處理。",
     heroEyebrow: "AI 聊天分析",
     heroTitle: "AI WhatsApp 聊天分析器",
-    heroSubtitle:
-      "上傳你匯出的聊天，讓 AI 描述你們的對話：整體氛圍、每個人的角色與風格、你們的互動方式、反覆出現的話題，以及最精彩的時刻。",
-    heroNote:
-      "AI 看到之前，內容已在你的裝置上匿名化 · 免費預覽，無需帳號 · 或全部保留在你的裝置上",
+    heroSubtitle: "看看你們各自怎麼寫，重溫聊天中的精彩時刻。",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     chooseEyebrow: "你的 AI 報告",
     askedLabel: "你的問題",
     askChange: "更改問題或補充背景",
@@ -1715,6 +1718,14 @@ export default {
     highlightsTitle: "值得紀念的時刻",
     reportDisclaimer:
       "AI 可能會誤解語境與反諷。請將此視為有趣的觀點，而非定論。",
+    ratingQuestion: "這說得準嗎？",
+    ratingUp: "準，說中了",
+    ratingDown: "不準",
+    ratingThanks: "謝謝你的回饋。",
+    ratingReason_generic: "太籠統",
+    ratingReason_wrong: "不對",
+    ratingReason_nothing_new: "沒有新發現",
+    ratingReason_too_short: "太短",
     tryCloud: "與雲端 AI 比較",
     coachTitle: "詢問你的聊天",
     coachText:
@@ -1865,7 +1876,7 @@ export default {
     heroTitle: "誰最後傳訊息？沉寂與空窗追蹤器",
     heroSubtitle:
       "找出最後一則訊息是誰傳的、計算沉寂經過的時間、測量回覆延遲，並查出歷史上的對話空窗。",
-    heroNote: "100% 在瀏覽器端處理 · 零伺服器上傳 · 免費且開放原始碼",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "即時聊天洞察",
     reportTitle: "對話沉寂報告",
     reportText: "直接根據您的時間戳記，在瀏覽器的本機記憶體中計算。",
@@ -1967,8 +1978,7 @@ export default {
     heroTitle: "為什麼我們一直吵同一件事？",
     heroSubtitle:
       "放入您的 WhatsApp 聊天，AI 會回答一個問題：我們要怎麼溝通得更好？它會指出您自己訊息中的時刻，並建議你們可以一起嘗試什麼，但不判斷誰對誰錯。",
-    heroNote:
-      "免費，在您的裝置上運作 · 無須帳號 · 雲端 AI 只會看到匿名化的摘錄",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     continueButton: "繼續使用這個聊天",
     exportGuide: "如何匯出 WhatsApp 聊天？",
     showEyebrow: "您的聊天能呈現什麼",
@@ -2083,9 +2093,8 @@ export default {
       "快速、100% 私密的 WhatsApp 訊息與行數計算器。看看誰發的訊息比較多，以及歷來最熱鬧的聊天日。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 訊息與行數計算器",
-    heroSubtitle:
-      "查看訊息總量、行數、字元分布，並看出您的對話中誰發的訊息最多。",
-    heroNote: "100% 在瀏覽器端處理 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "看看誰傳最多訊息，以及在什麼時候。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "即時聊天指標",
     reportTitle: "訊息量與行數分布",
     reportText: "直接根據您的 WhatsApp 匯出檔案，在瀏覽器的本機記憶體中計算。",
@@ -2148,9 +2157,8 @@ export default {
       "是不是每次都由我先傳訊息？並排查看誰開啟您的 WhatsApp 對話，以及你們各自回覆的速度。免費，並在您的裝置上計算。",
     heroEyebrow: "誰開啟了對話",
     heroTitle: "總是由您先傳訊息？",
-    heroSubtitle:
-      "當感覺每段對話都是您先開始時，您的聊天可以顯示實際的情況：誰先開口，以及你們各自回覆得多快。並排呈現，在您的裝置上計算。",
-    heroNote: "免費 · 無須帳號 · 數字永遠不會離開您的裝置",
+    heroSubtitle: "比較你們各自回覆得多快。",
+    heroNote: "免費 · 不需帳號",
     offerLabel: "問問看，在您與 {name} 的聊天中，誰付出的心力比較多",
     resultsEyebrow: "您的聊天數據",
     resultsTitle: "誰先開口，以及你們各自回覆多快",
@@ -2268,9 +2276,8 @@ export default {
       "分析你的 WhatsApp 聊天字數、不重複詞彙和最常用的字詞，不需上傳任何資料。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 字數與詞彙統計工具",
-    heroSubtitle:
-      "分析總字數、不重複詞彙的豐富度、最長的訊息，以及定義你們對話風格的招牌字詞。",
-    heroNote: "100% 在用戶端執行 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "看看你用了多少不同的字詞，哪些最常出現。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "詞彙指標",
     reportTitle: "聊天詞彙與字詞分析",
     reportText: "直接在你的瀏覽器本機記憶體中，根據你的對話計算而得。",
@@ -2336,7 +2343,7 @@ export default {
     heroTitle: "對方是不是失去興趣了？",
     heroSubtitle:
       "回覆變慢、訊息變少、沉默變長：人很容易往最壞的方向想。你的聊天本身的時間戳記，會顯示實際上改變了什麼、是什麼時候改變的，讓你在下結論之前能冷靜地看清楚。",
-    heroNote: "免費 · 不需帳號 · 數據在你的裝置上計算",
+    heroNote: "免費 · 不需帳號",
     offerLabel: "問 AI 關於你和 {name} 的聊天",
     resultEyebrow: "你的聊天",
     resultTitle: "你的聊天顯示了什麼",
@@ -2457,9 +2464,8 @@ export default {
       "在不上傳任何資料的情況下，發現你的 WhatsApp 對話中的聊天高峰時段，以及白天與夜晚的訊息分布。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 聊天高峰時段與 24 小時熱度圖",
-    heroSubtitle:
-      "發現你們的對話在一天 24 小時中，哪些時段最熱鬧。比較白天與夜晚的訊息模式。",
-    heroNote: "100% 在用戶端執行 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "找出最熱絡的時段，看看你們晚上聊多少。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "活動指標",
     reportTitle: "24 小時活動與熱度圖報告",
     reportText: "直接在你的瀏覽器本機記憶體中，根據你的對話時間戳記計算而得。",
@@ -2527,7 +2533,7 @@ export default {
     heroTitle: "我該怎麼回覆？",
     heroSubtitle:
       "訊息已經打開，你不知道該怎麼回。上傳你的聊天，讀過內容的 AI 會幫你找到合適的措辭：寫下你想說的話，就能得到一個更冷靜、更清楚、又像你口吻的版本，並附上原因說明。",
-    heroNote: "在你的裝置上免費 · 每天有幾次免費雲端回覆 · 使用 Pro 可獲得更多",
+    heroNote: "幾次免費雲端回覆 · 使用 Pro 可獲得更多",
     continueButton: "使用這個聊天取得回覆協助",
     offerChat: "取得回覆 {name} 的協助",
     offerGroup: "取得在 {name} 中回覆的協助",

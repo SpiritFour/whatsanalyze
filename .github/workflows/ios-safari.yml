@@ -28,6 +28,12 @@ concurrency:
 permissions:
   contents: read
 
+# One Xcode for both macOS jobs, so an image update can't swap the simulator
+# runtimes under us. 26.6 ships iOS 26.2-26.5; iOS 27 Safari has no Remote
+# Automation (docs/ios-validation.md). Bump with the runner image's readme.
+env:
+  XCODE_APP: /Applications/Xcode_26.6.app
+
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -74,6 +80,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Pin Xcode
+        run: |
+          test -d "$XCODE_APP" || { echo "::error title=iOS runner infrastructure::$XCODE_APP is not on this image: $(ls -d /Applications/Xcode_*.app | xargs)"; exit 1; }
+          sudo xcode-select -s "$XCODE_APP"
       - name: Xcode and simulators on this runner
         run: |
           xcodebuild -version
@@ -95,6 +105,9 @@ jobs:
           udid=$(xcrun simctl create "CI iPhone" "$type" "$runtime")
           echo "IOS_SIM_DEVICE=$udid" >> "$GITHUB_ENV"
           echo "Simulator $udid: $type on $runtime"
+          # Booted now, so it has settled by the time the build is done.
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
       - name: Allow WebDriver for Safari
         run: |
           sudo safaridriver --enable
@@ -137,6 +150,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: brew install xcodegen
+      - name: Pin Xcode
+        run: |
+          test -d "$XCODE_APP" || { echo "::error title=iOS runner infrastructure::$XCODE_APP is not on this image: $(ls -d /Applications/Xcode_*.app | xargs)"; exit 1; }
+          sudo xcode-select -s "$XCODE_APP"
+      - name: Boot the simulator
+        run: BOOT_ONLY=1 scripts/ios-sim/safari-taps.sh
       - name: Build the site
         env:
           NODE_OPTIONS: --max-old-space-size=6144
@@ -151,7 +170,7 @@ jobs:
           name: ios-safari-taps-${{ github.run_attempt }}
           path: |
             test-results/ios-sim/taps/screenshots/
-            test-results/ios-sim/taps/xcodebuild.log
+            test-results/ios-sim/taps/xcodebuild*.log
           retention-days: 14
 
   ios-safari:
@@ -169,4 +188,7 @@ jobs:
           test "$CHANGES" = success || { echo "Couldn't tell whether the PR needs it."; exit 1; }
           if [ "$NEEDED" != true ]; then echo "No iOS area touched."; exit 0; fi
           echo "Touches: $AREAS. Simulator: $RESULT."
+          if [ "$RESULT" = cancelled ]; then
+            echo "::error::simulator was cancelled, most often because no macOS runner was free. ios-safari-retry.yml reruns it up to three times."
+          fi
           test "$RESULT" = success

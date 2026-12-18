@@ -55,6 +55,31 @@ export async function pickDevice(wanted) {
   return iphones.find((d) => d.state === "Booted") || iphones[0];
 }
 
+/**
+ * Runs `step`, and once more if it throws: the macOS runner's simulator and
+ * safaridriver sometimes don't come up, and a second try does. Failing twice
+ * is still the runner's fault, not the code's, and the error says so.
+ */
+export async function retryOnce(what, step, beforeRetry = () => {}) {
+  try {
+    return await step();
+  } catch (error) {
+    console.warn(`[ios-sim] ${what} failed, retrying once: ${error.message}`);
+    await beforeRetry();
+    await sleep(5000);
+    try {
+      return await step();
+    } catch (again) {
+      if (process.env.GITHUB_ACTIONS)
+        console.log(
+          `::error title=iOS runner infrastructure::${what} failed twice. Not the code: rerun the job.`,
+        );
+      again.message = `infrastructure: ${what} failed twice: ${again.message}`;
+      throw again;
+    }
+  }
+}
+
 /** Boots the device unless it is up, and waits until it has finished. */
 export async function boot(device) {
   if (device.state !== "Booted") {

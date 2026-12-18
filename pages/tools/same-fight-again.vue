@@ -3,10 +3,9 @@
     <!-- The upload sits in the hero, as on the AI page this hands over to:
          someone searching for this has the chat open in the next tab and
          came to do something with it. -->
-    <LandingHero
-      align="left"
+    <ChatHero
+      privacy="ai"
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('situationSameFight.heroEyebrow')"
       :title="t('situationSameFight.heroTitle')"
       :subtitle="t('situationSameFight.heroSubtitle')"
       :note="t('situationSameFight.heroNote')"
@@ -20,7 +19,11 @@
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="ai" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="ai"
+          title="uploadFlow.titles.sameFight"
+          @analyzed="onAnalyzed"
+        />
       </div>
       <div v-if="chatReady" class="upload__next">
         <LandingButton :to="aiPath" @click="trackContinue">
@@ -40,7 +43,7 @@
           {{ t("situationSameFight.exportGuide") }} →
         </NuxtLink>
       </p>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Only what the product really computes: the AI's answer to the
          "better" question, and the inactivity and heatmap tools' numbers. -->
@@ -144,13 +147,14 @@
 import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import AiReport from "~/components/ai/AiReport.vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import { scrollToDropzone } from "~/composables/useToolPage";
 
 const SOURCE = "landing_same_fight";
 
 export default {
-  components: { AiReport, ToolDropzone },
+  components: { AiReport, ChatHero, ToolDropzone },
   setup() {
     const { t, locale } = useI18n();
     const localePath = useLocalePath();

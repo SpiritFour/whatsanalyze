@@ -1,29 +1,37 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
       :title="t('pdfPage.heroTitle')"
       :subtitle="t('pdfPage.heroSubtitle')"
-      :cta-text="t('pdfPage.heroCta')"
-      cta-to="#dropzone-slot"
       :note="t('pdfPage.heroNote', { price })"
-      @click="trackHeroCta"
     >
-      <!-- Pages of a PDF this site made, rather than a description of one. -->
-      <img
-        :src="pdfExampleImage"
-        :alt="t('pdfPage.exampleAlt')"
-        width="2430"
-        height="1132"
-        class="pdf-example"
-      />
-    </LandingHero>
+      <!-- The editor below opens once the chat is read. -->
+      <div id="dropzone-slot">
+        <ToolDropzone
+          tool-type="pdf"
+          @analyzed="pdfTool?.onChatAnalyzed($event)"
+          @me="pdfTool?.onMe($event)"
+          @reset="pdfTool?.reset()"
+        />
+      </div>
+      <template #side>
+        <!-- Pages of a PDF this site made, rather than a description of one. -->
+        <img
+          :src="pdfExampleImage"
+          :alt="t('pdfPage.exampleAlt')"
+          width="2430"
+          height="1132"
+          class="pdf-example"
+        />
+      </template>
+    </ChatHero>
 
-    <!-- The tool itself: upload, pick a look, preview, print or download.
+    <!-- The tool itself: pick a look, preview, print or download.
          The chat-with-charts PDF is still made under the analysis on the
          home page. -->
     <ChatPdfTool
+      ref="pdfTool"
       :title="t('pdfPage.uploadTitle')"
       :text="t('pdfPage.uploadText')"
       checkout-source="whatsapp_to_pdf"
@@ -99,7 +107,9 @@
 import { TRANSCRIPTION_DOWNLOAD_MB } from "~/utils/transcribe/voiceTranscripts";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ChatPdfTool from "~/components/tools/ChatPdfTool.vue";
+import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import {
   scrollToDropzone,
   useBreadcrumbSchema,
@@ -111,7 +121,7 @@ import {
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 
 export default {
-  components: { ChatPdfTool },
+  components: { ChatHero, ChatPdfTool, ToolDropzone },
   setup() {
     const { t, locale } = useI18n();
     const localePath = useLocalePath();
@@ -193,6 +203,7 @@ export default {
       t,
       localePath,
       price,
+      pdfTool: ref(null),
       pdfExampleImage,
       // The last crumb is the tool's name from the shared catalogue
       // (composables/useSiteNav.ts), as on every other tool page.
@@ -201,7 +212,6 @@ export default {
       steps,
       faq,
       analysisPath,
-      trackHeroCta: () => analyticsTools.ctaClick("pdf", "hero_dropzone"),
       trackAnalysis: () => analyticsTools.ctaClick("pdf", "full_analyzer"),
       trackCourt: () => analyticsTools.ctaClick("pdf", "court_pdf"),
       trackBottomCta: () => {

@@ -175,7 +175,11 @@ class SafariTapsCase: XCTestCase {
 
   func tapIfPresent(_ text: String, exactly: Bool = false, timeout: TimeInterval) {
     let element = query(text, exactly: exactly)
-    if element.waitForExistence(timeout: timeout) && element.isHittable {
+    // isHittable fails the test outright on an element with no frame yet
+    // (one that's still animating in): treat that as not there.
+    if element.waitForExistence(timeout: timeout) && !element.frame.isEmpty
+      && element.isHittable
+    {
       element.tap()
     }
   }

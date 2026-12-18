@@ -2,6 +2,8 @@ export default {
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
+    aboutDescription:
+      "Wer hinter WhatsAnalyze steht: eine Gruppe Studienfreunde, die eine Chat-Analyse gebaut haben, bei der dein Chat auf deinem Gerät bleibt.",
     homeTitle: "WhatsApp Chat Analyse mit KI – Statistik gratis – WhatsAnalyze",
     homeDescription:
       "Kostenlose WhatsApp-Statistik direkt im Browser: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Dann die KI fragen oder als PDF speichern.",
@@ -110,8 +112,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp-Chat als PDF",
     heroTitle: "WhatsApp-Chat als PDF exportieren",
-    heroSubtitle:
-      "Dein Chat, wie er auf deinem Handy aussieht, als PDF zum Ausdrucken, Aufbewahren oder Verschicken. Wähle iPhone oder Android, hell oder dunkel, oder einen tintensparenden Stil. Direkt im Browser erstellt, ohne Upload.",
+    heroSubtitle: "Sieht aus wie dein Chat auf dem Handy – nur als PDF.",
     heroCta: "PDF erstellen",
     heroNote:
       "Vorschau kostenlos · Vollständiges PDF einmalig {price} · Kein Konto",
@@ -460,7 +461,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Dein Chat.</span><span class="landing-hero__title-line">Schwarz auf weiß.</span>',
     heroSubtitle:
-      "Mach aus deinem WhatsApp-Export ein sauberes, chronologisches PDF – jede Nachricht, jeder Absender, jeder Zeitstempel. Erstellt komplett auf deinem Gerät.",
+      "Jede Nachricht, jeder Absender, jeder Zeitstempel – chronologisch in einem sauberen PDF.",
     heroCta: "PDF erstellen",
     heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
     exampleBadge: "Beispieldokument · Alex und Sam sind erfunden",
@@ -564,12 +565,11 @@ export default {
     seoDescription:
       "Ist What Brandon Thinks sicher, was kostet es, gibt es eine Gratis-Version oder Promo-Codes? Antworten von seinen eigenen Seiten, neben der KI-Analyse von WhatsAnalyze.",
     heroTitle:
-      "Brandon liest deinen Chat auf seinen Servern. Wir lesen ihn auf deinem Handy, kostenlos.",
-    heroSubtitle:
-      "Lass die KI deinen WhatsApp-Chat lesen – die Stimmung, die Rolle jeder Person, wer sich mehr Mühe gibt, eure wiederkehrenden Themen – ohne pro Bericht zu zahlen und ohne deinen Chat auf fremde Server hochzuladen.",
+      "What Brandon Thinks liest deinen Chat auf seinen Servern. Wir können ihn auf deinem Handy lesen, kostenlos.",
+    heroSubtitle: "Sieh, wer das Gespräch am Laufen hält.",
     heroCta: "Kostenlose KI-Analyse starten",
     heroNote:
-      "Kostenlose KI auf deinem Gerät · Kein Konto · Dein Chat verlässt nie dein Gerät",
+      "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
     compareEyebrow: "Im Vergleich",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -751,7 +751,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Jahre voller „Guter Morgen 😘“.</span><span class="landing-hero__title-line">Ein Dokument.</span>',
     heroSubtitle:
-      "Für Visumsanträge und Behördentermine: Verwandle euren Chatverlauf in einen klaren Nachweis einer echten, gelebten Beziehung.",
+      "Euer Chatverlauf als klarer Nachweis für Visum oder Behördentermin.",
     heroCta: "PDF erstellen",
     heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
     uploadTitle: "Export ablegen. Nachweis herunterladen.",
@@ -1521,19 +1521,25 @@ export default {
   },
   uploadFlow: {
     skip: "Zum Upload",
-    reportTitle: "Hol dir deinen {messenger}-Analysebericht",
+    reportTitle: "Sieh dir die Statistik deines {messenger}-Chats an",
     direct: "Klicken, um direkt hochzuladen",
     showSample: "Erst ein Beispiel ansehen",
-    privateLine: "100 % privat – Daten auf deinem Gerät",
+    privateLine: "100 % privat – nichts wird hochgeladen",
+    aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
     titles: {
       ai: "Hol dir deinen {messenger}-KI-Chatbericht",
       pdf: "Mach deinen {messenger}-Chat zum PDF",
       court: "Hol dir deinen {messenger}-Chat als Beweis-PDF",
-      words: "Hol dir deinen {messenger}-Wortbericht",
+      words: "Zähl die Wörter in deinem {messenger}-Chat",
       messages: "Zähl die Nachrichten in deinem {messenger}-Chat",
-      heatmap: "Hol dir deine {messenger}-Aktivitäts-Heatmap",
+      heatmap: "Sieh deine aktivsten Chat-Zeiten auf {messenger}",
       inactivity: "Hol dir deinen {messenger}-Pausenbericht",
+      textingFirst: "Sieh, wer in deinem {messenger}-Chat zuerst schreibt",
+      losingInterest: "Vergleich eure Antwortzeiten auf {messenger}",
+      whatToReply: "Formulier eine Antwort auf eine {messenger}-Nachricht",
+      sameFight: "Erkenne Muster in euren Streits auf {messenger}",
+      brandon: "Vergleich eure Schreibstile auf {messenger}",
       wrapped: "Hol dir dein {messenger} Wrapped",
     },
     ctas: {
@@ -1753,7 +1759,7 @@ export default {
       "Wir können nicht erkennen, ob du im WLAN bist. Die KI auf dem Gerät braucht einen einmaligen Download von etwa {gb} GB – über mobile Daten kann das dein Datenvolumen aufbrauchen oder extra kosten.",
     dataContinue: "Trotzdem laden",
     dataCancel: "Auf WLAN warten",
-    seoTitle: "WhatsApp Chat Analyse mit KI – Chat auswerten, gratis testen",
+    seoTitle: "KI WhatsApp Chat Analyse – Chat auswerten, gratis testen",
     seoDescription:
       "WhatsApp-Chat mit KI analysieren: Steht die Person auf dich, wer gibt sich mehr Mühe, was wiederholt sich? Vorher auf deinem Gerät anonymisiert. Gratis testen.",
     ogTitle: "KI WhatsApp Chat Analyse",
@@ -1762,9 +1768,9 @@ export default {
     heroEyebrow: "KI-Chat-Analyse",
     heroTitle: "WhatsApp Chat Analyse mit KI",
     heroSubtitle:
-      "Lade deinen exportierten Chat hoch und lass die KI euer Gespräch beschreiben: die Stimmung, Rolle und Stil jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und besten Momente.",
+      "Sieh, wie ihr beide schreibt, und erlebe die Highlights eures Chats noch mal.",
     heroNote:
-      "Auf deinem Gerät anonymisiert, bevor eine KI ihn sieht · Kostenlose Vorschau, ohne Konto · Oder alles auf deinem Gerät behalten",
+      "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
     chooseEyebrow: "Dein KI-Bericht",
     askedLabel: "Deine Frage",
     askChange: "Frage ändern oder Kontext ergänzen",
@@ -1865,6 +1871,14 @@ export default {
     highlightsTitle: "Unvergessliche Momente",
     reportDisclaimer:
       "KI kann Zusammenhänge und Ironie falsch verstehen. Nimm das als unterhaltsame Perspektive, nicht als Urteil.",
+    ratingQuestion: "Hat sich das wahr angefühlt?",
+    ratingUp: "Ja, das passt",
+    ratingDown: "Nein, das passt nicht",
+    ratingThanks: "Danke für dein Feedback.",
+    ratingReason_generic: "Zu allgemein",
+    ratingReason_wrong: "Falsch",
+    ratingReason_nothing_new: "Nichts Neues",
+    ratingReason_too_short: "Zu kurz",
     tryCloud: "Mit der Cloud-KI vergleichen",
     coachTitle: "Frag deinen Chat",
     coachText:
@@ -2027,7 +2041,7 @@ export default {
     heroTitle: "Wer hat zuletzt geschrieben? Inaktivitäts- & Pausen-Tracker",
     heroSubtitle:
       "Finde heraus, wer die letzte Nachricht gesendet hat, berechne Antwortzeiten und erkenne historische Funkstille-Phasen.",
-    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    heroNote: "Kostenlos · Kein Konto nötig",
     reportEyebrow: "Echtzeit-Erkenntnisse",
     reportTitle: "Bericht zu Chat-Inaktivität & Pausen",
     reportText:
@@ -2136,7 +2150,7 @@ export default {
     heroSubtitle:
       "Leg deinen WhatsApp-Chat hier ab, und die KI beantwortet eine Frage: Wie könnten wir besser kommunizieren? Sie zeigt auf Momente aus euren eigenen Nachrichten und schlägt vor, was ihr beide versuchen könntet, ohne zu entscheiden, wer recht hat.",
     heroNote:
-      "Kostenlos auf deinem Gerät · Ohne Konto · Die Cloud-KI sieht nur anonymisierte Auszüge",
+      "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
     continueButton: "Mit diesem Chat weiter",
     exportGuide: "Wie exportiere ich einen WhatsApp-Chat?",
     showEyebrow: "Was dein Chat zeigen kann",
@@ -2254,9 +2268,8 @@ export default {
       "Schneller, 100 % privater WhatsApp-Nachrichtenzähler. Finde heraus, wer mehr schreibt und entdecke euren Rekord-Tag.",
     heroEyebrow: "Kostenloses WhatsApp-Tool",
     heroTitle: "WhatsApp Nachrichten- & Zeilenzähler",
-    heroSubtitle:
-      "Erfahre das gesamte Nachrichtenvolumen, Zeilenanzahlen, Zeichenverteilungen und wer die meisten Nachrichten in deinen Chats sendet.",
-    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    heroSubtitle: "Sieh, wer am meisten schreibt und wann.",
+    heroNote: "Kostenlos · Kein Konto nötig",
     reportEyebrow: "Echtzeit-Metriken",
     reportTitle: "Nachrichtenvolumen & Zeilenverteilung",
     reportText:
@@ -2322,9 +2335,8 @@ export default {
       "Ich schreibe immer zuerst – ist die Freundschaft einseitig? Sieh, wer in deinem WhatsApp-Chat Gespräche beginnt und wie schnell ihr antwortet. Kostenlos, auf deinem Gerät.",
     heroEyebrow: "Wer das Gespräch beginnt",
     heroTitle: "Schreibst du immer zuerst?",
-    heroSubtitle:
-      "Wenn es sich anfühlt, als ginge jedes Gespräch von dir aus, zeigt dein Chat, wie es wirklich ist: wer anfängt und wie schnell ihr jeweils antwortet. Nebeneinander, auf deinem Gerät gezählt.",
-    heroNote: "Kostenlos · Ohne Konto · Die Zahlen verlassen dein Gerät nicht",
+    heroSubtitle: "Vergleich, wie schnell ihr jeweils antwortet.",
+    heroNote: "Kostenlos · Kein Konto nötig",
     offerLabel: "Frag, wer sich in deinem Chat mit {name} mehr Mühe gibt",
     resultsEyebrow: "Dein Chat in Zahlen",
     resultsTitle: "Wer anfängt und wie schnell ihr antwortet",
@@ -2447,8 +2459,8 @@ export default {
     heroEyebrow: "Kostenloses WhatsApp-Tool",
     heroTitle: "WhatsApp Wort- & Wortschatzzähler",
     heroSubtitle:
-      "Analysiere Gesamtwortzahlen, Wortschatzvielfalt, Rekordnachrichten und die prägenden Begriffe eurer Unterhaltungen.",
-    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+      "Sieh, wie viele verschiedene Wörter du benutzt und welche am häufigsten vorkommen.",
+    heroNote: "Kostenlos · Kein Konto nötig",
     reportEyebrow: "Wortschatz-Metriken",
     reportTitle: "Wort- & Wortschatz-Analyse",
     reportText:
@@ -2518,8 +2530,7 @@ export default {
     heroTitle: "Lässt das Interesse nach?",
     heroSubtitle:
       "Längere Antwortzeiten, weniger Nachrichten, längere Funkstille: Da denkt man schnell das Schlimmste. Die Zeitstempel deines Chats zeigen, was sich wirklich verändert hat und wann, damit du es dir in Ruhe ansehen kannst, bevor du Schlüsse ziehst.",
-    heroNote:
-      "Kostenlos · Kein Konto · Die Zahlen werden auf deinem Gerät berechnet",
+    heroNote: "Kostenlos · Kein Konto nötig",
     offerLabel: "Frag die KI zu deinem Chat mit {name}",
     resultEyebrow: "Dein Chat",
     resultTitle: "Was dein Chat zeigt",
@@ -2647,8 +2658,8 @@ export default {
     heroEyebrow: "Kostenloses WhatsApp-Tool",
     heroTitle: "WhatsApp Aktivitätszeiten & 24h-Heatmap",
     heroSubtitle:
-      "Entdecke, zu welchen Uhrzeiten eure Unterhaltung am lebendigsten ist. Vergleiche Tag- und Nachtmuster auf einen Blick.",
-    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+      "Finde eure aktivsten Stunden und sieh, wie oft ihr nachts schreibt.",
+    heroNote: "Kostenlos · Kein Konto nötig",
     reportEyebrow: "Aktivitäts-Metriken",
     reportTitle: "24-Stunden-Aktivität & Heatmap-Bericht",
     reportText:
@@ -2721,8 +2732,7 @@ export default {
     heroTitle: "Was soll ich antworten?",
     heroSubtitle:
       "Die Nachricht ist offen, und dir fehlen die Worte. Lade euren Chat, und eine KI, die ihn gelesen hat, hilft dir weiter: Schreib, was du sagen willst, und bekomm eine ruhigere, klarere Fassung in deinem Ton, mit einer kurzen Erklärung.",
-    heroNote:
-      "Kostenlos auf deinem Gerät, wenn dein Browser es kann · Ein paar kostenlose Cloud-Antworten pro Tag · Mehr mit Pro",
+    heroNote: "Ein paar kostenlose Cloud-Antworten · Mehr mit Pro",
     continueButton: "Mit diesem Chat Hilfe beim Antworten holen",
     offerChat: "Hilfe beim Antworten an {name}",
     offerGroup: "Hilfe beim Antworten in {name}",

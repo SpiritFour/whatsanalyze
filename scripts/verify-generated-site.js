@@ -291,7 +291,7 @@ for (const question of [
   );
 }
 const germanAi = readPage(`/de${aiPath}`);
-assert.match(titleOf(germanAi), /WhatsApp Chat Analyse mit KI/);
+assert.match(titleOf(germanAi), /KI WhatsApp Chat Analyse/);
 for (const [tag, attribute, marker] of [
   ["link", "href", 'rel="canonical"'],
   ["meta", "content", 'property="og:url"'],
