@@ -2689,7 +2689,6 @@ export default {
     wholeChat2: "Dans votre style : elle écrit comme vous écrivez d'habitude",
     wholeChat3: "Plus juste : elle sait comment l'autre réagit",
     upsellTitle: "Importer plutôt toute la conversation ?",
-    upsellText: "Cela prend environ une minute.",
     upsellYes: "Oui, importer ma conversation",
     upsellNo: "Non, juste ce message",
     pastePro: "Plus de réponses avec Pro",
@@ -2720,10 +2719,6 @@ export default {
     continueButton: "Obtenir de l'aide pour répondre avec cette conversation",
     offerChat: "De l'aide pour répondre à {name}",
     offerGroup: "De l'aide pour répondre dans {name}",
-    exampleEyebrow: "Un exemple",
-    exampleTitle: "À quoi ressemble l'aide",
-    exampleText:
-      "Tom réécrit après une semaine de silence. Le premier brouillon de Mia dit ce qu'elle ressent, avec une pique. Le coach garde le ressenti et enlève la pique.",
     exampleBadge: "Exemple · Mia et Tom sont fictifs",
     exampleIncoming:
       "Désolé d'avoir été si silencieux cette semaine, le travail m'a débordé. Toujours partante pour samedi ?",

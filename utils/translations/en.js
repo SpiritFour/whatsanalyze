@@ -2688,7 +2688,6 @@ export default {
     wholeChat2: "In your style: it writes the way you usually write",
     wholeChat3: "A better fit: it knows how they react",
     upsellTitle: "Upload the whole chat instead?",
-    upsellText: "It takes about a minute.",
     upsellYes: "Yes, upload my chat",
     upsellNo: "No, just this message",
     pastePro: "More replies with Pro",
@@ -2719,10 +2718,6 @@ export default {
     continueButton: "Get help replying with this chat",
     offerChat: "Get help replying to {name}",
     offerGroup: "Get help replying in {name}",
-    exampleEyebrow: "An example",
-    exampleTitle: "What the help looks like",
-    exampleText:
-      "Tom finally writes back after a quiet week. Mia's first draft says how she feels, with a jab. The coach keeps the feeling and drops the jab.",
     exampleBadge: "Example · Mia and Tom are fictional",
     exampleIncoming:
       "Sorry I went quiet this week, work was a lot. Still on for Saturday?",

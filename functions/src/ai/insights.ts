@@ -468,7 +468,7 @@ const KIND_LINES: Record<
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
   reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message they reply to, the reply answers that message. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message they reply to, the reply answers that message. Write the message itself in the language the chat is written in. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
@@ -527,7 +527,9 @@ function buildPastePrompt(
     "If they ask a yes-or-no question, assume yes, and say in the explanation that you did, so the reader can add a draft with a no instead.",
     "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
-    `Write in ${AI_LANGUAGES[language]}.`,
+    // The page's language can differ from the chat's: a German message gets
+    // a German reply on the English page, explained in English.
+    `Write the reply itself in the language of the message they got (in ${AI_LANGUAGES[language]} if that is unclear), and the explanation in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   return {
     system: wellFormed(system),

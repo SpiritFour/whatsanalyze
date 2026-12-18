@@ -2662,7 +2662,6 @@ export default {
     wholeChat2: "내 말투로: 평소 내가 쓰는 대로 써요",
     wholeChat3: "상대에게 더 잘 맞아요: 상대가 어떻게 반응하는지 알아요",
     upsellTitle: "대신 채팅 전체를 업로드할까요?",
-    upsellText: "1분 정도면 돼요.",
     upsellYes: "네, 채팅 업로드하기",
     upsellNo: "아니요, 이 메시지만",
     pastePro: "Pro로 더 많은 답장",
@@ -2692,10 +2691,6 @@ export default {
     continueButton: "이 채팅으로 답장 도움받기",
     offerChat: "{name}님에게 보낼 답장 도움받기",
     offerGroup: "{name}에서 할 답장 도움받기",
-    exampleEyebrow: "예시",
-    exampleTitle: "도움이 이런 모습이에요",
-    exampleText:
-      "Tom은 한 주의 침묵 끝에 마침내 답장을 보내요. Mia의 첫 초안은 감정을 드러내면서 살짝 비꼬아요. 코치는 감정은 살리고 비꼬는 말은 빼요.",
     exampleBadge: "예시 · Mia와 Tom은 가상의 인물이에요",
     exampleIncoming:
       "이번 주에 연락이 뜸해서 미안해, 일이 많았어. 토요일 여전히 괜찮아?",

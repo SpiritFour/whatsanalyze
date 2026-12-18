@@ -1,11 +1,12 @@
 <!--
   What the whole chat adds to a reply: shown in the paste box's "upload the
   whole chat instead?" question, and as a call to upload under the example's
-  suggested reply (its own title, its button in the slot).
+  suggested reply (its own title, its button in the slot). An empty title
+  leaves the title out.
 -->
 <template>
   <div class="whole-chat">
-    <p class="whole-chat__title">
+    <p v-if="title !== ''" class="whole-chat__title">
       <AppIcon name="mdi-creation-outline" size="18" color="#21a68d" />
       {{ title ?? t("situationWhatToReply.wholeChatTitle") }}
     </p>
@@ -31,6 +32,7 @@ const { t } = useI18n();
 }
 
 .whole-chat__title {
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -40,7 +42,7 @@ const { t } = useI18n();
 .whole-chat__list {
   display: grid;
   gap: 0.35rem;
-  margin: 0.5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   line-height: 1.4;

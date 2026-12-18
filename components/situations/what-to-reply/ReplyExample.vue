@@ -67,7 +67,7 @@ const ME = "Mia";
 <style lang="scss" scoped>
 .reply-example {
   max-width: 560px;
-  margin: clamp(2rem, 5vw, 3rem) auto 0;
+  margin: 0 auto;
   text-align: left;
 }
 
@@ -182,6 +182,7 @@ const ME = "Mia";
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(29, 29, 31, 0.5);
+  // On the hero's dark ground.
+  color: rgba(255, 255, 255, 0.55);
 }
 </style>

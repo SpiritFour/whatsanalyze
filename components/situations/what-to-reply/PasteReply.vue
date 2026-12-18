@@ -64,8 +64,22 @@
         <strong>{{ t(supportKey("coachSupportTitle")) }}</strong>
         <p>{{ t(supportKey("coachSupportText")) }}</p>
       </div>
+      <!-- The first answer on its way: a card where it will be. -->
+      <div
+        v-else-if="thinking && !answer"
+        class="paste-reply__answer paste-reply__pending"
+        role="status"
+      >
+        <UiProgress />
+        <p>{{ t("situationWhatToReply.pasteThinking") }}</p>
+      </div>
       <template v-else-if="answer">
-        <div class="paste-reply__answer">
+        <div
+          class="paste-reply__answer"
+          :class="{ 'paste-reply__answer--busy': thinking }"
+          :aria-busy="thinking"
+        >
+          <UiProgress v-if="thinking" class="paste-reply__busy-bar" />
           <p class="paste-reply__text">{{ answer.reply }}</p>
           <div class="paste-reply__actions">
             <button type="button" class="paste-reply__chip" @click="copy">
@@ -124,7 +138,7 @@
       data-testid="paste-upsell"
       :labelledby="upsellTitleId"
       :close-label="t('uploadFlow.close')"
-      :width="480"
+      :width="560"
       @close="answerUpsell('closed')"
     >
       <div class="paste-reply__upsell">
@@ -134,12 +148,10 @@
         <h2 :id="upsellTitleId" class="paste-reply__upsell-title">
           {{ t("situationWhatToReply.upsellTitle") }}
         </h2>
-        <WholeChatGains class="paste-reply__upsell-gains" />
-        <p class="paste-reply__upsell-text">
-          {{ t("situationWhatToReply.upsellText") }}
-        </p>
       </div>
       <footer class="paste-reply__upsell-foot">
+        <!-- What a yes gets, right above it -->
+        <WholeChatGains class="paste-reply__upsell-gains" title="" />
         <button
           type="button"
           class="paste-reply__send"
@@ -290,6 +302,7 @@ function showSupport(
   source: "keywords" | "model",
 ) {
   support.value = true;
+  answer.value = null;
   safety.value = reason;
   analyticsTools.aiCoachSafety(source, reason ?? "self_harm");
 }
@@ -302,7 +315,7 @@ const reveal = () =>
 
 async function send() {
   if (thinking.value) return;
-  answer.value = null;
+  // The last answer stays, dimmed, until the next is in: no layout shift.
   copied.value = false;
   support.value = false;
   errorKey.value = null;
@@ -353,6 +366,7 @@ async function send() {
     )
       ? code
       : "cloud";
+    answer.value = null;
     analyticsTools.error("ai", `reply_paste:${code}`);
   } finally {
     thinking.value = false;
@@ -445,6 +459,27 @@ async function send() {
   border-radius: 16px;
   background: #e7f6f2;
   line-height: 1.5;
+}
+
+.paste-reply__answer--busy {
+  position: relative;
+
+  .paste-reply__text {
+    opacity: 0.45;
+  }
+}
+
+.paste-reply__busy-bar {
+  position: absolute;
+  inset: 0 1.1rem auto;
+}
+
+.paste-reply__pending {
+  display: grid;
+  gap: 0.8rem;
+  min-height: 7rem;
+  align-content: center;
+  color: rgba(29, 29, 31, 0.65);
 }
 
 .paste-reply__text {
@@ -558,17 +593,11 @@ async function send() {
 }
 
 .paste-reply__upsell-gains {
-  max-width: 24rem;
-  margin: 1rem auto 0;
-  padding: 0.9rem 1rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.9rem 1.1rem;
   border-radius: 14px;
   background: #f0f9f6;
-}
-
-.paste-reply__upsell-text {
-  margin: 0.8rem 0 0;
-  color: rgba(29, 29, 31, 0.65);
-  line-height: 1.5;
 }
 
 .paste-reply__upsell-foot {
@@ -580,6 +609,7 @@ async function send() {
 
   .paste-reply__link {
     justify-self: auto;
+    padding: 0.7rem 1.5rem;
   }
 }
 

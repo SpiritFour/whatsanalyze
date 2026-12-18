@@ -2531,7 +2531,6 @@ export default {
     wholeChat2: "更像你：用你平常的說話方式",
     wholeChat3: "更貼切：知道對方會怎麼反應",
     upsellTitle: "改為上傳整段聊天？",
-    upsellText: "大約只要一分鐘。",
     upsellYes: "好，上傳我的聊天",
     upsellNo: "不用，只要這則訊息",
     pastePro: "用 Pro 取得更多回覆",
@@ -2561,10 +2560,6 @@ export default {
     continueButton: "使用這個聊天取得回覆協助",
     offerChat: "取得回覆 {name} 的協助",
     offerGroup: "取得在 {name} 中回覆的協助",
-    exampleEyebrow: "範例",
-    exampleTitle: "協助看起來是什麼樣子",
-    exampleText:
-      "Tom 在安靜了一週後終於回覆。Mia 的第一版草稿表達了她的感受，但帶著一句諷刺。教練保留了感受，去掉了諷刺。",
     exampleBadge: "範例 · Mia 和 Tom 為虛構人物",
     exampleIncoming: "抱歉這週沒有回訊息，工作實在很忙。星期六還是照常嗎？",
     exampleReplyLabel: "建議的回覆",

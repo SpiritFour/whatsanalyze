@@ -12,8 +12,12 @@
            under an AI reading on the AI page, so the visitor goes on as soon
            as the chat is read. A chat restored from earlier in this visit
            only offers the button, so coming back doesn't bounce anyone on. -->
-      <PasteReply ref="paste" @upload="openUpload" />
-      <div v-show="uploading" id="dropzone-slot" class="hero-upload">
+      <PasteReply v-show="!coachChat" ref="paste" @upload="openUpload" />
+      <div
+        v-show="uploading && !coachChat"
+        id="dropzone-slot"
+        class="hero-upload"
+      >
         <ToolDropzone
           ref="dropzone"
           tool-type="ai"
@@ -23,7 +27,22 @@
           @dismiss="paste?.uploadClosed()"
         />
       </div>
-      <div v-if="chatReady" class="hero-next">
+      <!-- The chat uploaded here: reply help on it right away, which asks
+           which message to answer (and, in a group, who the reader is). -->
+      <div v-if="coachChat" id="reply-coach" class="hero-coach">
+        <AiCoach
+          :chat="coachChat"
+          mode="cloud"
+          :language="aiLanguage"
+          :local-model="null"
+          :me="me"
+          summary=""
+          :free="!subscribed"
+          initial-kind="reply"
+          @update:me="me = $event"
+        />
+      </div>
+      <div v-else-if="chatReady" class="hero-next">
         <LandingButton :to="coachPath" @click="trackContinue">
           {{ t("situationWhatToReply.continueButton") }}
         </LandingButton>
@@ -40,16 +59,12 @@
           :source="SOURCE"
         />
       </ClientOnly>
+      <!-- What the help looks like, next to the box as the PDF page shows
+           its pages. -->
+      <template #side>
+        <ReplyExample @upload="uploadFromExample" />
+      </template>
     </ChatHero>
-
-    <LandingSection
-      theme="white"
-      :eyebrow="t('situationWhatToReply.exampleEyebrow')"
-      :title="t('situationWhatToReply.exampleTitle')"
-      :text="t('situationWhatToReply.exampleText')"
-    >
-      <ReplyExample @upload="uploadFromExample" />
-    </LandingSection>
 
     <LandingSection
       theme="dark"
@@ -147,7 +162,16 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
 import ChatHero from "~/components/landing/ChatHero.vue";
+import { defineAsyncComponent, shallowRef } from "vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
+import type { ChatMessage } from "~/composables/useChatTool";
+import { useSubscriptionStore } from "~/stores/subscription";
+import { AI_LANGUAGES, type AiLanguage } from "~/functions/src/ai/insights";
+
+// Loads with the first chat: most visitors only paste.
+const AiCoach = defineAsyncComponent(
+  () => import("~/components/ai/AiCoach.vue"),
+);
 import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
 import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
@@ -193,12 +217,32 @@ async function openUpload() {
   dropzone.value?.chooseFile();
 }
 
-// The AI page picks the parsed chat up from shared state.
-function onAnalyzed() {
+/** A chat uploaded on this page, for the coach under the box. */
+const coachChat = shallowRef<ChatMessage[] | null>(null);
+const me = ref<string | null>(null);
+const subscriptionStore = useSubscriptionStore();
+const subscribed = computed(
+  () => !!(subscriptionStore.getEmail && subscriptionStore.getSubscriptionId),
+);
+const aiLanguage = computed<AiLanguage>(() =>
+  locale.value in AI_LANGUAGES ? (locale.value as AiLanguage) : "en",
+);
+
+// A chat restored from earlier in this visit offers the AI page; one
+// uploaded here gets the coach right here.
+async function onAnalyzed(payload: {
+  messages: ChatMessage[];
+  me?: string | null;
+}) {
   chatReady.value = true;
   if (!uploading.value) return;
   paste.value?.chatRead();
-  navigateTo(coachPath.value);
+  me.value = payload.me ?? null;
+  coachChat.value = payload.messages;
+  await nextTick();
+  document
+    .getElementById("reply-coach")
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function uploadFromExample() {
@@ -288,6 +332,16 @@ useToolSchema({ faqItems: faq });
 <style lang="scss" scoped>
 .hero-upload {
   margin-top: 1.5rem;
+}
+
+.hero-coach {
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  border-radius: 24px;
+  background: #ffffff;
+  color: #1d1d1f;
+  text-align: start;
 }
 
 .hero-next {

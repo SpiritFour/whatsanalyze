@@ -8,7 +8,6 @@ const {
   EXAMPLE_CHAT,
   analyzeChat,
   expect,
-  expectAsked,
   gaEvents,
   otherChatFile,
   stubCallable,
@@ -66,14 +65,22 @@ test.describe("what to reply", () => {
     await page
       .locator("input.hidden-file-input")
       .setInputFiles(otherChatFile());
-    await page.waitForURL(COACH_URL);
+    // The coach opens right here, on reply help, asking only which message
+    // to answer: with two people that also says who the reader is.
+    const coach = page.locator("#reply-coach .coach");
+    await expect(coach).toBeVisible();
+    await expect(page).toHaveURL(/\/tools\/what-to-reply\/?$/);
+    await expect(page.locator("#paste-reply")).toBeHidden();
+    await expect(coach.locator(".chip--on")).toHaveText("Help me reply");
+    await expect(coach).toContainText("Which message are you replying to?");
+    await expect(coach.locator(".coach__gate")).not.toContainText(
+      "Which one is you?",
+    );
     expect(calls).toHaveLength(0);
     const actions = (await gaEvents(page))
       .filter((e) => e.name === "reply_paste_upsell")
       .map((e) => e.params.action);
     expect(actions).toEqual(["shown", "yes", "chat_read"]);
-    await expect(page.locator("#ai-choose")).toBeVisible();
-    await expectAsked(page, "How could we communicate better?");
 
     // Coming back with the chat still open offers the way on, rather than
     // bouncing straight to the AI page again.

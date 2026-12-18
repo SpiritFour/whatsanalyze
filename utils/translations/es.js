@@ -2707,7 +2707,6 @@ export default {
     wholeChat2: "Con tu estilo: escribe como sueles escribir tú",
     wholeChat3: "Más acertada: sabe cómo reacciona la otra persona",
     upsellTitle: "¿Mejor subir el chat completo?",
-    upsellText: "Tarda un minuto.",
     upsellYes: "Sí, subir mi chat",
     upsellNo: "No, solo este mensaje",
     pastePro: "Más respuestas con Pro",
@@ -2738,10 +2737,6 @@ export default {
     continueButton: "Pedir ayuda para responder con este chat",
     offerChat: "Ayuda para responder a {name}",
     offerGroup: "Ayuda para responder en {name}",
-    exampleEyebrow: "Un ejemplo",
-    exampleTitle: "Así es la ayuda",
-    exampleText:
-      "Tom vuelve a escribir tras una semana en silencio. El primer borrador de Mia dice cómo se siente, con una pulla. El coach conserva el sentimiento y quita la pulla.",
     exampleBadge: "Ejemplo · Mia y Tom son ficticios",
     exampleIncoming:
       "Perdona que haya estado tan callado esta semana, el trabajo me ha desbordado. ¿Seguimos con lo del sábado?",

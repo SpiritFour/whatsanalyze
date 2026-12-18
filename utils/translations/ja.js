@@ -2697,7 +2697,6 @@ export default {
     wholeChat2: "あなたらしく：いつものあなたの書き方で書きます",
     wholeChat3: "相手に合わせて：相手の反応の仕方を踏まえます",
     upsellTitle: "代わりにチャット全体をアップロードしますか？",
-    upsellText: "1分ほどで済みます。",
     upsellYes: "はい、アップロードする",
     upsellNo: "いいえ、このメッセージだけ",
     pastePro: "Proでもっと返信",
@@ -2729,10 +2728,6 @@ export default {
     continueButton: "このチャットで返信の手助けを受ける",
     offerChat: "{name}への返信の手助けを受ける",
     offerGroup: "{name}での返信の手助けを受ける",
-    exampleEyebrow: "例",
-    exampleTitle: "手助けの例",
-    exampleText:
-      "Tomは静かな1週間の後、ようやく返信してきました。Miaの最初の下書きには、本心と、皮肉が含まれています。コーチは気持ちを残し、皮肉を取り除きます。",
     exampleBadge: "例 · MiaとTomは架空の人物です",
     exampleIncoming:
       "今週は連絡せずにごめん、仕事がすごく忙しくて。土曜日はまだ大丈夫？",

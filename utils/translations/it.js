@@ -2658,7 +2658,6 @@ export default {
     wholeChat2: "Nel tuo stile: scrive come scrivi di solito",
     wholeChat3: "Più adatta: sa come reagisce l'altra persona",
     upsellTitle: "Vuoi caricare tutta la chat?",
-    upsellText: "Ci vuole circa un minuto.",
     upsellYes: "Sì, carica la chat",
     upsellNo: "No, solo questo messaggio",
     pastePro: "Più risposte con Pro",
@@ -2690,10 +2689,6 @@ export default {
     continueButton: "Fatti aiutare a rispondere con questa chat",
     offerChat: "Aiuto per rispondere a {name}",
     offerGroup: "Aiuto per rispondere in {name}",
-    exampleEyebrow: "Un esempio",
-    exampleTitle: "Ecco com'è l'aiuto",
-    exampleText:
-      "Tom si rifà vivo dopo una settimana di silenzio. La prima bozza di Mia dice come si sente, con una frecciatina. Il coach tiene il sentimento e toglie la frecciatina.",
     exampleBadge: "Esempio · Mia e Tom sono inventati",
     exampleIncoming:
       "Scusa se questa settimana sono sparito, il lavoro mi ha travolto. Sabato vale ancora?",

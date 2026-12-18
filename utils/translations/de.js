@@ -2729,7 +2729,6 @@ export default {
     wholeChat2: "In deinem Stil: so, wie du sonst schreibst",
     wholeChat3: "Passender: sie weiß, wie die andere Person reagiert",
     upsellTitle: "Lieber den ganzen Chat hochladen?",
-    upsellText: "Das dauert etwa eine Minute.",
     upsellYes: "Ja, Chat hochladen",
     upsellNo: "Nein, nur diese Nachricht",
     pastePro: "Mehr Antworten mit Pro",
@@ -2761,10 +2760,6 @@ export default {
     continueButton: "Mit diesem Chat Hilfe beim Antworten holen",
     offerChat: "Hilfe beim Antworten an {name}",
     offerGroup: "Hilfe beim Antworten in {name}",
-    exampleEyebrow: "Ein Beispiel",
-    exampleTitle: "So sieht die Hilfe aus",
-    exampleText:
-      "Tom meldet sich nach einer stillen Woche. Mias erster Entwurf sagt, wie es ihr geht, mit einem Seitenhieb. Der Coach behält das Gefühl und lässt den Seitenhieb weg.",
     exampleBadge: "Beispiel · Mia und Tom sind erfunden",
     exampleIncoming:
       "Sorry, dass ich diese Woche so still war, auf der Arbeit war viel los. Steht Samstag noch?",
