@@ -47,7 +47,7 @@
       :title="t('situationWhatToReply.exampleTitle')"
       :text="t('situationWhatToReply.exampleText')"
     >
-      <ReplyExample />
+      <ReplyExample @upload="uploadFromExample" />
     </LandingSection>
 
     <LandingSection
@@ -198,6 +198,11 @@ function onAnalyzed() {
   if (!uploading.value) return;
   paste.value?.chatRead();
   navigateTo(coachPath.value);
+}
+
+function uploadFromExample() {
+  analyticsTools.ctaClick(SOURCE, "hero_dropzone");
+  openUpload();
 }
 
 const trackContinue = () => analyticsTools.ctaClick(SOURCE, "ai");

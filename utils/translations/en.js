@@ -2681,6 +2681,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "What the whole chat adds",
+    exampleCtaTitle: "Want a more precise reply, worded like you?",
+    exampleCtaButton: "Upload the whole chat",
     wholeChat1: "More precise: it knows what happened between you",
     wholeChat2: "In your style: it writes the way you usually write",
     wholeChat3: "A better fit: it knows how they react",

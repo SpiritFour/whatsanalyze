@@ -30,8 +30,21 @@
         <p>{{ t("situationWhatToReply.exampleReply") }}</p>
         <p class="bubble__why">{{ t("situationWhatToReply.exampleWhy") }}</p>
       </div>
-      <!-- The reply above knows the whole chat; this says what that adds. -->
-      <WholeChatGains class="reply-example__gains" />
+      <!-- The reply above knows the whole chat: an offer to get one like it. -->
+      <WholeChatGains
+        class="reply-example__gains"
+        :title="t('situationWhatToReply.exampleCtaTitle')"
+      >
+        <button
+          type="button"
+          class="reply-example__upload"
+          data-testid="example-upload"
+          @click="emit('upload')"
+        >
+          <AppIcon name="mdi-file-upload-outline" size="18" />
+          {{ t("situationWhatToReply.exampleCtaButton") }}
+        </button>
+      </WholeChatGains>
     </div>
 
     <figcaption class="reply-example__caption mono-label">
@@ -44,6 +57,7 @@
 import WholeChatGains from "./WholeChatGains.vue";
 
 const { t } = useI18n();
+const emit = defineEmits<{ upload: [] }>();
 
 /** The same in every language, like the names in a real chat. */
 const FROM = "Tom";
@@ -133,6 +147,27 @@ const ME = "Mia";
   border: 1.5px dashed rgba(33, 166, 141, 0.5);
   border-radius: 14px;
   font-size: 0.92rem;
+}
+
+.reply-example__upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding: 0.6em 1.3em;
+  border: 0;
+  border-radius: 999px;
+  background: #21a68d;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #2ab89c;
+  }
 }
 
 .bubble__why {

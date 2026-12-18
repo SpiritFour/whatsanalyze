@@ -2682,6 +2682,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "Ce qu'apporte toute la conversation",
+    exampleCtaTitle: "Envie d'une réponse plus précise, écrite comme vous ?",
+    exampleCtaButton: "Importer toute la conversation",
     wholeChat1: "Plus précise : elle sait ce qui s'est passé entre vous",
     wholeChat2: "Dans votre style : elle écrit comme vous écrivez d'habitude",
     wholeChat3: "Plus juste : elle sait comment l'autre réagit",

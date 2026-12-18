@@ -2655,6 +2655,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "채팅 전체가 더해 주는 것",
+    exampleCtaTitle: "더 정확하고 내 말투 같은 답장을 원하나요?",
+    exampleCtaButton: "채팅 전체 업로드하기",
     wholeChat1: "더 정확해요: 두 사람 사이에 있었던 일을 알아요",
     wholeChat2: "내 말투로: 평소 내가 쓰는 대로 써요",
     wholeChat3: "상대에게 더 잘 맞아요: 상대가 어떻게 반응하는지 알아요",

@@ -1,12 +1,13 @@
 <!--
   What the whole chat adds to a reply: shown in the paste box's "upload the
-  whole chat instead?" question and under the example's suggested reply.
+  whole chat instead?" question, and as a call to upload under the example's
+  suggested reply (its own title, its button in the slot).
 -->
 <template>
   <div class="whole-chat">
     <p class="whole-chat__title">
       <AppIcon name="mdi-creation-outline" size="18" color="#21a68d" />
-      {{ t("situationWhatToReply.wholeChatTitle") }}
+      {{ title ?? t("situationWhatToReply.wholeChatTitle") }}
     </p>
     <ul class="whole-chat__list">
       <li v-for="i in 3" :key="i">
@@ -14,10 +15,12 @@
         {{ t(`situationWhatToReply.wholeChat${i}`) }}
       </li>
     </ul>
+    <slot />
   </div>
 </template>
 
 <script setup lang="ts">
+defineProps<{ title?: string }>();
 const { t } = useI18n();
 </script>
 

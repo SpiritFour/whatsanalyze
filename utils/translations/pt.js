@@ -2655,6 +2655,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "O que a conversa toda acrescenta",
+    exampleCtaTitle: "Quer uma resposta mais precisa, escrita do seu jeito?",
+    exampleCtaButton: "Carregar a conversa toda",
     wholeChat1: "Mais precisa: sabe o que se passou entre vocês",
     wholeChat2: "No seu estilo: escreve como costuma escrever",
     wholeChat3: "Mais certeira: sabe como a outra pessoa reage",

@@ -2587,6 +2587,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "מה כל הצ'אט מוסיף",
+    exampleCtaTitle: "רוצה תשובה מדויקת יותר, שנשמעת כמוך?",
+    exampleCtaButton: "להעלות את כל הצ'אט",
     wholeChat1: "מדויקת יותר: יודעת מה קרה ביניכם",
     wholeChat2: "בסגנון שלכם: כותבת כמו שאתם כותבים בדרך כלל",
     wholeChat3: "מתאימה יותר: יודעת איך הצד השני מגיב",

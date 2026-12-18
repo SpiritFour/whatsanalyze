@@ -2690,6 +2690,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "チャット全体で変わること",
+    exampleCtaTitle: "もっと的確で、自分らしい返信にしたいですか？",
+    exampleCtaButton: "チャット全体をアップロード",
     wholeChat1: "より正確に：ふたりの間に何があったかを踏まえます",
     wholeChat2: "あなたらしく：いつものあなたの書き方で書きます",
     wholeChat3: "相手に合わせて：相手の反応の仕方を踏まえます",

@@ -2524,6 +2524,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "整段聊天帶來的差別",
+    exampleCtaTitle: "想要更精準、像你會說的回覆嗎？",
+    exampleCtaButton: "上傳整段聊天",
     wholeChat1: "更精準：知道你們之間發生過什麼",
     wholeChat2: "更像你：用你平常的說話方式",
     wholeChat3: "更貼切：知道對方會怎麼反應",

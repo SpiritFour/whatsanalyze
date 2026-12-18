@@ -2700,6 +2700,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "Lo que aporta el chat completo",
+    exampleCtaTitle: "¿Quieres una respuesta más precisa, escrita como tú?",
+    exampleCtaButton: "Subir el chat completo",
     wholeChat1: "Más precisa: sabe lo que ha pasado entre vosotros",
     wholeChat2: "Con tu estilo: escribe como sueles escribir tú",
     wholeChat3: "Más acertada: sabe cómo reacciona la otra persona",

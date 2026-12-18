@@ -2681,6 +2681,8 @@ export default {
   },
   situationWhatToReply: {
     wholeChatTitle: "पूरी चैट से क्या मिलता है",
+    exampleCtaTitle: "ज़्यादा सटीक जवाब चाहिए, आपके अंदाज़ में?",
+    exampleCtaButton: "पूरी चैट अपलोड करें",
     wholeChat1: "ज़्यादा सटीक: उसे पता है आपके बीच क्या हुआ",
     wholeChat2: "आपके अंदाज़ में: जैसे आप आमतौर पर लिखते हैं",
     wholeChat3: "ज़्यादा फ़िट: उसे पता है सामने वाला कैसे जवाब देता है",

@@ -83,6 +83,10 @@ test.describe("what to reply", () => {
     });
     await expect(next).toBeVisible();
     await expect(page).toHaveURL(/\/tools\/what-to-reply\/?$/);
+    // The example's own call to upload opens the same flow.
+    await page.getByTestId("example-upload").click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
+    await page.getByTestId("upload-flow-close").click();
     await next.click();
     await page.waitForURL(COACH_URL);
     await expect(page.locator("#ai-choose")).toBeVisible();
