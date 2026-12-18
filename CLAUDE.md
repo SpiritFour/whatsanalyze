@@ -22,6 +22,10 @@ from quietly undoing what another person decided. Decisions, numbers and
 other business context live in the private repo
 `SpiritFour/whatsanalyze-internal`; clone it next to this one
 (`../whatsanalyze-internal`) and read its `CLAUDE.md`.
+- **Issues live only in `SpiritFour/whatsanalyze-internal`.** Issues are
+  disabled in this repo; never open one here. Use `gh issue ... -R
+  SpiritFour/whatsanalyze-internal` and close from a PR with `Closes
+  SpiritFour/whatsanalyze-internal#N`.
 
 - **Keep what you didn't mean to change.** Before opening a PR, compare what
   a user could see and use before and after: buttons, sections, links, the
