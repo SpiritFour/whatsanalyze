@@ -228,9 +228,40 @@ test("from What should I reply?, the coach starts on reply help", async ({
   await page.getByRole("button", { name: "Get my free AI preview" }).click();
   const coach = page.locator(".coach");
   await expect(coach.locator(".chip--on")).toHaveText("Help me reply");
-  // Two people and nobody picked as "me": the coach asks first.
-  await expect(coach.locator(".coach__gate")).toContainText(
+  await expect(coach).toBeInViewport();
+  // Two people: picking the message to answer says who "me" is, so the
+  // coach asks only that.
+  await expect(coach.locator(".coach__gate")).not.toContainText(
     "Which one is you?",
   );
-  await expect(coach).toBeInViewport();
+  await expect(coach).toContainText("Which message are you replying to?");
+  const send = coach.getByRole("button", { name: "Send" });
+  await coach.getByLabel("I'm part of this chat").click();
+  await expect(send).toBeDisabled();
+  const last = coach.locator(".coach__reply-to").last();
+  await expect(last).toContainText("Jane Doe");
+  await last.click();
+  await expect(last).toHaveAttribute("aria-pressed", "true");
+
+  const calls = await stubCallable(page, "coachChatAi", {
+    reply: "Sounds good, let's do it!\nWhy: Jane asked what then.",
+    cited: [],
+    remaining: 2,
+    limit: 3,
+    free: true,
+  });
+  // No draft needed: the picked message is enough.
+  await send.click();
+  await expect(coach.locator(".coach__bubble").nth(1)).toContainText(
+    "Sounds good",
+  );
+  const sent = JSON.parse(calls[0].postData()).data;
+  expect(sent.kind).toBe("reply");
+  expect(sent.replyTo).toMatch(/^\[m\d+\] .*Person [AB]: .*What then\?$/s);
+  expect(sent.replyTo).not.toContain("Jane");
+  expect(sent.history.at(-1).content).toBe("");
+  // Jane wrote it, so the reader is John.
+  const replyFrom = sent.replyTo.match(/(Person [AB]):/)[1];
+  expect(sent.me).toBeTruthy();
+  expect(sent.me).not.toBe(replyFrom);
 });

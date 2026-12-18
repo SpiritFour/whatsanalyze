@@ -1912,6 +1912,7 @@ export default {
     coachSupportText:
       "본인이나 다른 누군가가 위험에 처해 있다면 지금 바로 현지 응급 번호로 전화하세요. 전문 교육을 받은 사람에게 무료이고 비밀이 보장되는 도움을 받으려면, findahelpline.com에서 여러분의 나라에 맞는 상담 전화를 찾아보세요.",
     coachWhoAmI: "나는 누구인가요?",
+    coachReplyTo: "어떤 메시지에 답장하나요?",
     coachPartOf: "저는 이 채팅의 일원이에요",
     coachGateHint:
       "이 기능은 직접 참여한 채팅을 위한 것이에요. 내가 누구인지 알려 주면 AI가 내 입장에서 답할 수 있어요.",

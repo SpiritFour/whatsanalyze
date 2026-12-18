@@ -1968,6 +1968,7 @@ export default {
     coachSupportText:
       "Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112). Kostenlose, vertrauliche Hilfe bekommst du z. B. bei der Telefonseelsorge (0800 111 0 111) oder über findahelpline.com für dein Land.",
     coachWhoAmI: "Wer davon bist du?",
+    coachReplyTo: "Auf welche Nachricht antwortest du?",
     coachPartOf: "Ich bin Teil dieses Chats",
     coachGateHint:
       "Das ist für Chats, in denen du selbst schreibst. Wenn die KI weiß, wer du bist, antwortet sie aus deiner Sicht.",

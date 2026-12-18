@@ -86,6 +86,21 @@
           </div>
         </div>
         <p v-if="answer.why" class="paste-reply__why">{{ answer.why }}</p>
+        <!-- After the reply: the whole chat once more, as the example has it. -->
+        <WholeChatGains
+          class="paste-reply__again"
+          :title="t('situationWhatToReply.exampleCtaTitle')"
+        >
+          <button
+            type="button"
+            class="paste-reply__chip paste-reply__again-button"
+            data-testid="paste-upload-again"
+            @click="uploadAgain"
+          >
+            <AppIcon name="mdi-file-upload-outline" size="18" />
+            {{ t("situationWhatToReply.exampleCtaButton") }}
+          </button>
+        </WholeChatGains>
       </template>
       <template v-if="errorKey">
         <p class="paste-reply__error" role="alert">
@@ -202,7 +217,8 @@ const emit = defineEmits<{
 
 const upsellTitleId = useId();
 /** Where the "whole chat instead?" detour is; asked once per visit. */
-const stage = ref<"question" | "upload" | null>(null);
+/** "again": the upload offered under a reply, which needs no reply after. */
+const stage = ref<"question" | "upload" | "again" | null>(null);
 let asked = false;
 
 function generate() {
@@ -226,17 +242,24 @@ function answerUpsell(action: "yes" | "no" | "closed") {
   }
 }
 
+function uploadAgain() {
+  analyticsTools.replyPasteUpsell("again", hasDraft());
+  stage.value = "again";
+  emit("upload");
+}
+
 // The page's upload flow, after a yes: closed with no chat makes the reply
 // after all; a chat read goes on to the coach.
 function uploadClosed() {
-  if (stage.value !== "upload") return;
+  if (!stage.value || stage.value === "question") return;
+  const after = stage.value === "upload";
   stage.value = null;
   analyticsTools.replyPasteUpsell("upload_closed", hasDraft());
-  void send();
+  if (after) void send();
 }
 
 function chatRead() {
-  if (stage.value !== "upload") return;
+  if (!stage.value || stage.value === "question") return;
   stage.value = null;
   analyticsTools.replyPasteUpsell("chat_read", hasDraft());
 }
@@ -451,6 +474,25 @@ async function send() {
     opacity: 0.55;
     cursor: default;
   }
+}
+
+// Dashed like the example's offer: a next step, not part of the reply.
+.paste-reply__again {
+  margin-top: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px dashed rgba(33, 166, 141, 0.5);
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+
+.paste-reply__again-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  border: 0;
+  background: #21a68d;
+  color: #ffffff;
 }
 
 .paste-reply__why {

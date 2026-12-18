@@ -569,6 +569,8 @@ const coachRequestSchema = z
     excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
     // The lines carry message IDs, and the answer cites them.
     cite: optional(z.boolean()),
+    // Reply help: the chat line the reader answers, as the transcript has it.
+    replyTo: optional(z.string().max(MAX_COACH_CHARS)),
     history: z
       .array(
         z.object({
@@ -607,8 +609,17 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const { language, digest, kind, me, context, background, facts, cite } =
-      parsed.data;
+    const {
+      language,
+      digest,
+      kind,
+      me,
+      context,
+      background,
+      facts,
+      cite,
+      replyTo,
+    } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
@@ -658,7 +669,7 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite },
+        { me, context, background, facts, excerpts, cite, replyTo },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),

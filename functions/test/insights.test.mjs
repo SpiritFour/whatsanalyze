@@ -262,6 +262,17 @@ test("what stays the same every turn comes first, the question's excerpts last",
   assert.match(last, /The reader asks:\nWhen\?$/);
   // A draft keeps its marking, after the excerpts.
   assert.match(later.messages.at(-1).content, /^Draft to rewrite/);
+
+  // The message picked to reply to goes first; no draft asks for one.
+  const picked = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    replyTo: "[m1] 2026-01-01 12:05 Person B: sure",
+  });
+  assert.equal(
+    picked.messages.at(-1).content,
+    "The message they reply to:\n[m1] 2026-01-01 12:05 Person B: sure\n\nThey have no draft: write the reply they could send.",
+  );
+  assert.ok(picked.system.startsWith(prefix));
 });
 
 test("coachOutcome reads handovers, declines and answers", () => {

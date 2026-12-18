@@ -1954,6 +1954,7 @@ export default {
     coachSupportText:
       "Si tú u otra persona estáis en peligro, llama ahora al número de emergencias local (112 en Europa). Para apoyo gratuito y confidencial, busca una línea de ayuda de tu país en findahelpline.com (en España: 024).",
     coachWhoAmI: "¿Quién eres tú en este chat?",
+    coachReplyTo: "¿A qué mensaje respondes?",
     coachPartOf: "Formo parte de este chat",
     coachGateHint:
       "Esto es para chats en los que participas tú. Si la IA sabe quién eres, responde desde tu lado.",

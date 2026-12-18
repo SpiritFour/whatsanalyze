@@ -1584,6 +1584,7 @@ export default {
     coachSupportText:
       "Se você ou outra pessoa estiver em perigo, ligue agora para o número de emergência local. Para apoio gratuito e confidencial, encontre uma linha de ajuda no seu país em findahelpline.com (no Brasil, CVV: 188).",
     coachWhoAmI: "Qual deles é você?",
+    coachReplyTo: "A qual mensagem você está respondendo?",
     coachPartOf: "Eu faço parte desta conversa",
     coachGateHint:
       "Isto é para conversas das quais você participa. Sabendo quem você é, a IA responde do seu lado.",

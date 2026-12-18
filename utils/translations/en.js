@@ -1939,6 +1939,7 @@ export default {
     coachSupportText:
       "If you or someone else is in danger, call your local emergency number now. For free, confidential support from a trained person, find a helpline in your country at findahelpline.com.",
     coachWhoAmI: "Which one is you?",
+    coachReplyTo: "Which message are you replying to?",
     coachPartOf: "I'm part of this chat",
     coachGateHint:
       "This is for chats you took part in yourself. Knowing which one is you lets the AI answer from your side.",

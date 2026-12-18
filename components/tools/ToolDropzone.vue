@@ -115,12 +115,16 @@ interface Props {
   // The box's title as a translation key, for a page that asks its own
   // question of a tool (who texts first, with the inactivity numbers).
   title?: string;
+  // Leave "Which one is you?" to the page: What should I reply? asks it in
+  // the coach, where the message picked can answer it.
+  askMe?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   multiple: false,
   messenger: "whatsapp",
+  askMe: true,
 });
 
 const inChatHero = inject("chatHero", false);
@@ -314,7 +318,7 @@ async function processInput(
     saveChatSession(
       sample ? { ...parsed, sample, sourceName: fileName } : parsed,
     );
-    if (track && !sample && !me) {
+    if (track && !sample && !me && props.askMe) {
       whoAreYou.askBehind(
         { ...who, chatId: knownId ?? kept, surface },
         (name) => emit("me", name),

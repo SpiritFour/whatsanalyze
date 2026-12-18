@@ -167,6 +167,13 @@ test.describe("what to reply", () => {
     );
     expect(sent.history).toEqual([{ role: "user", content: "vale, a las 8" }]);
 
+    // Under the reply, the whole chat once more: it opens the upload flow,
+    // and closing it makes no new reply.
+    await page.getByTestId("paste-upload-again").click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
+    await page.getByTestId("upload-flow-close").click();
+    expect(calls).toHaveLength(1);
+
     // Another version: the same input again, and no second question.
     await page.getByRole("button", { name: "Otra versión" }).click();
     await expect.poll(() => calls.length).toBe(2);
@@ -175,7 +182,6 @@ test.describe("what to reply", () => {
     await page.getByRole("button", { name: "Sugerir respuesta" }).click();
     await expect.poll(() => calls.length).toBe(3);
     await expect(page.getByTestId("paste-upsell")).toHaveCount(0);
-    await expect(page.locator("#dropzone-slot")).toBeHidden();
 
     const events = await gaEvents(page);
     const named = (name) => events.filter((e) => e.name === name);
@@ -183,6 +189,8 @@ test.describe("what to reply", () => {
     expect(named("reply_paste_upsell").map((e) => e.params)).toEqual([
       expect.objectContaining({ action: "shown", has_draft: true }),
       expect.objectContaining({ action: "no", has_draft: true }),
+      expect.objectContaining({ action: "again", has_draft: true }),
+      expect.objectContaining({ action: "upload_closed", has_draft: true }),
     ]);
     expect(named("reply_paste_shown")[0].params).toMatchObject({
       outcome: "answer",

@@ -1809,6 +1809,7 @@ export default {
     coachSupportText:
       "如果你或其他人身陷危險，請立即撥打當地的緊急電話。若想獲得專業人員提供的免費、保密協助，請到 findahelpline.com 尋找你所在國家的專線。",
     coachWhoAmI: "你是哪一位？",
+    coachReplyTo: "你要回覆哪則訊息？",
     coachPartOf: "我是這段聊天的參與者",
     coachGateHint:
       "這適用於你本人參與的聊天。讓 AI 知道誰是你，才能以你的角度作答。",

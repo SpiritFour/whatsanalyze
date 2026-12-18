@@ -18,6 +18,7 @@
           ref="dropzone"
           tool-type="ai"
           title="uploadFlow.titles.whatToReply"
+          :ask-me="false"
           @analyzed="onAnalyzed"
           @dismiss="paste?.uploadClosed()"
         />

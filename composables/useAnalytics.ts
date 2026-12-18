@@ -757,7 +757,9 @@ export const analyticsTools = {
       | "yes"
       | "upload_closed"
       | "chat_read"
-      | "left",
+      | "left"
+      // The upload offered again under a reply
+      | "again",
     draft: boolean,
   ) {
     trackEvent("reply_paste_upsell", { action, has_draft: draft });

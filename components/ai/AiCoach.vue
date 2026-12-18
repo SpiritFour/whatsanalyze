@@ -114,7 +114,8 @@
     <!-- Before the first question: who the reader is, and that the chat
          is theirs. Not for the sample: its answers were made in advance. -->
     <div v-if="!sample && !confirmed" class="coach__gate">
-      <template v-if="needsMe">
+      <!-- Reply help between two people: the message picked below says it. -->
+      <template v-if="needsMe && !(kind === 'reply' && people.length === 2)">
         <p class="coach__label">{{ t("toolsAi.coachWhoAmI") }}</p>
         <div v-if="people.length <= MAX_PEOPLE_CHIPS" class="coach__kinds">
           <button
@@ -185,19 +186,45 @@
         </button>
       </div>
     </div>
+    <!-- Reply help: the message it answers, from the chat's last ones. With
+         two people that also says who the reader is; a group says it first. -->
+    <div
+      v-if="!sample && kind === 'reply' && (me || people.length === 2)"
+      class="coach__suggestions"
+    >
+      <p class="coach__label">{{ t("toolsAi.coachReplyTo") }}</p>
+      <button
+        v-for="i in replyChoices"
+        :key="i"
+        type="button"
+        class="coach__suggestion coach__reply-to"
+        :aria-pressed="replyTo === i"
+        @click="pickReplyTo(i)"
+      >
+        <span class="mono-label">{{ anonymized.sources[i].author }}</span>
+        <span class="coach__reply-text">{{
+          anonymized.sources[i].message
+        }}</span>
+      </button>
+    </div>
     <form v-if="!sample" class="coach__form" @submit.prevent="send()">
       <textarea
         v-model="draft"
         class="coach__input"
         rows="3"
         :maxlength="MAX_COACH_CHARS"
-        :aria-label="t(`toolsAi.coachPlaceholder_${kind}`)"
-        :placeholder="t(`toolsAi.coachPlaceholder_${kind}`)"
+        :aria-label="placeholder"
+        :placeholder="placeholder"
       />
       <button
         type="submit"
         class="coach__send"
-        :disabled="thinking || !draft.trim() || !confirmed || !!nudge"
+        :disabled="
+          thinking ||
+          (!draft.trim() && pickedReply === null) ||
+          !confirmed ||
+          !!nudge
+        "
       >
         {{ t("toolsAi.coachSend") }}
       </button>
@@ -234,6 +261,7 @@ import {
   ref,
   shallowReactive,
   shallowRef,
+  watch,
 } from "vue";
 import ChatPreview from "~/components/tools/ChatPreview.vue";
 import { chatViewCss, chatViewHtml } from "~/utils/pdf/chatView";
@@ -261,6 +289,7 @@ import {
 import {
   checkedReply,
   citationSegments,
+  idLine,
   messageIndex,
   sentIds,
 } from "~/utils/ai/ask/citations";
@@ -369,6 +398,44 @@ const partOf = ref(false);
 const confirmed = computed(
   () => turns.value.length > 0 || (partOf.value && !needsMe.value),
 );
+/** The last messages from someone else, oldest first, to pick the one to answer. */
+const REPLY_CHOICES = 5;
+const replyChoices = computed(() => {
+  const { sources } = anonymized.value;
+  const choices: number[] = [];
+  for (let i = sources.length - 1; i >= 0; i--) {
+    if (choices.length === REPLY_CHOICES) break;
+    if (sources[i].author !== props.me) choices.unshift(i);
+  }
+  return choices;
+});
+const replyTo = ref<number | null>(null);
+const pickedReply = computed(() =>
+  kind.value === "reply" ? replyTo.value : null,
+);
+function pickReplyTo(i: number) {
+  replyTo.value = i;
+  // Two people: whoever sent it, the reader is the other one.
+  const from = anonymized.value.sources[i].author;
+  const other = people.value.find((person) => person !== from);
+  if (people.value.length === 2 && other) emit("update:me", other);
+}
+// A group's reader said who they are: not their own message to answer.
+watch(
+  () => props.me,
+  (me) => {
+    const i = replyTo.value;
+    if (i !== null && anonymized.value.sources[i].author === me) {
+      replyTo.value = null;
+    }
+  },
+);
+const placeholder = computed(() =>
+  pickedReply.value === null
+    ? t(`toolsAi.coachPlaceholder_${kind.value}`)
+    : t("situationWhatToReply.pasteDraftLabel"),
+);
+
 function pickMe(event: Event) {
   const name = (event.target as HTMLSelectElement).value;
   if (name) emit("update:me", name);
@@ -647,7 +714,14 @@ async function askSample(turn: SampleCoachTurn) {
 
 async function send() {
   const text = draft.value.trim();
-  if (!text || thinking.value || !confirmed.value || nudge.value) return;
+  const picked = pickedReply.value;
+  if (
+    (!text && picked === null) ||
+    thinking.value ||
+    !confirmed.value ||
+    nudge.value
+  )
+    return;
   errorKey.value = null;
   analyticsTools.aiCoachMessage(
     props.mode,
@@ -667,10 +741,19 @@ async function send() {
     return;
   }
 
-  const { digest, names, anonymize } = anonymized.value;
-  const sent = readerText(anonymize, text, MAX_COACH_CHARS);
-  if (!sent) return;
-  const turn: Turn = { shown: text, sent };
+  const { digest, names, anonymize, messages, sources } = anonymized.value;
+  // No draft with a picked message: "" asks for a reply (insights.ts).
+  const sent = text ? readerText(anonymize, text, MAX_COACH_CHARS) : "";
+  if (text && !sent) return;
+  const shown = [
+    picked === null
+      ? ""
+      : `↩ ${sources[picked].author}: ${sources[picked].message}`,
+    text,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  const turn: Turn = { shown, sent: sent ?? "" };
   // Earlier exchanges that got an answer; a support handover is left out.
   const history: CoachTurn[] = buildCoachHistory(
     turns.value,
@@ -681,6 +764,10 @@ async function send() {
     me: Object.keys(names).find((alias) => names[alias] === props.me),
     context: readerText(anonymize, props.summary, MAX_COACH_REPLY_CHARS),
     background: readerText(anonymize, props.background, MAX_BACKGROUND_CHARS),
+    replyTo:
+      picked === null
+        ? undefined
+        : idLine(messages[picked], picked).slice(0, MAX_COACH_CHARS),
   };
 
   thinking.value = true;
@@ -987,6 +1074,19 @@ async function send() {
   }
 
   &__form,
+  &__reply-to[aria-pressed="true"] {
+    border-color: #21a68d;
+    box-shadow: 0 0 0 1px #21a68d;
+    background: #e7f6f2;
+  }
+
+  &__reply-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   &__suggestions {
     display: grid;
     gap: 0.6rem;

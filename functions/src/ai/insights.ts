@@ -468,7 +468,7 @@ const KIND_LINES: Record<
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
   reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed and why, pointing at the chat's dynamics.${
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message they reply to, the reply answers that message. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
@@ -495,6 +495,8 @@ export interface CoachOptions {
   excerpts?: string;
   /** The lines carry message IDs ("[m12] …"): ask for citations. */
   cite?: boolean;
+  /** Reply help: the chat line the reader answers, as the transcript has it. */
+  replyTo?: string;
 }
 
 /**
@@ -603,7 +605,14 @@ export function buildCoachPrompt(
   if (last?.role === "user") {
     const content =
       kind === "reply"
-        ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+        ? [
+            ...(options.replyTo
+              ? [`The message they reply to:\n${options.replyTo}`, ""]
+              : []),
+            last.content
+              ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+              : "They have no draft: write the reply they could send.",
+          ].join("\n")
         : last.content;
     messages[messages.length - 1] = {
       ...last,
