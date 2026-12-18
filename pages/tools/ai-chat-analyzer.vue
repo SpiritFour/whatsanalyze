@@ -26,49 +26,10 @@
       </div>
     </ChatHero>
 
-    <!-- In the AI flow, a question picked on the results goes to the cloud
-         AI on its own after a countdown, which can be cancelled; then the
-         answer. Cancelled, or it couldn't run: the choices below. -->
-    <section
-      v-if="messages && !insights && autoSending"
-      id="ai-send"
-      class="ai-send"
-      role="status"
-    >
-      <p class="ai-send__asked">
-        <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
-        {{ askedQuestion }}
-      </p>
-      <template v-if="autoLeft !== null">
-        <p class="ai-send__title">
-          {{ t("toolsAi.autoSend", { n: autoLeft }) }}
-        </p>
-        <div class="ai-send__bar" aria-hidden="true">
-          <span :style="{ animationDuration: `${AUTO_SEND_SECONDS}s` }" />
-        </div>
-        <button
-          type="button"
-          class="mode-card__btn mode-card__btn--secondary"
-          data-testid="ai-send-cancel"
-          @click="cancelAutoSend"
-        >
-          {{ t("toolsAi.autoSendCancel") }}
-        </button>
-      </template>
-      <template v-else>
-        <UiProgress />
-        <p>{{ progressText }}</p>
-        <p v-if="!sampleRunning" class="ai-progress__eta">
-          {{ t("toolsAi.progressKeepOpen") }}
-        </p>
-      </template>
-      <p class="mode-card__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
-    </section>
-
     <!-- Where to run it: the anonymized cloud AI first, the device as the
          alternative, with the trade-offs of both spelled out -->
     <LandingSection
-      v-if="messages && !insights && !autoSending"
+      v-if="messages && !insights"
       id="ai-choose"
       theme="light"
       :eyebrow="t('toolsAi.chooseEyebrow')"
@@ -493,6 +454,23 @@
             {{ t("toolsAi.sampleOwnChat") }}
           </button>
         </div>
+        <!-- A saved free preview may be shown after subscribing. Getting the
+             full report is a new cloud request, so wait for an explicit click. -->
+        <div
+          v-if="locked && isSubscriptionValid && messages && !lookingBack"
+          class="report-actions"
+        >
+          <button
+            type="button"
+            class="mode-card__btn"
+            data-testid="ai-full-report-cloud"
+            :disabled="running !== null || askBlocked || cloudSpent"
+            @click="runFullReport"
+          >
+            {{ t("toolsAi.cloudButton") }}
+          </button>
+          <p class="mode-card__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
+        </div>
         <AiReport v-if="report" :report="report" />
         <AiReadingRating
           v-if="report && !isSample"
@@ -908,7 +886,6 @@ onMounted(() => {
     if (props.ask && presets.value.some((p) => p.id === props.ask)) {
       question.value = props.ask;
       linkAsked.value = true;
-      autoArmed = true;
     }
     if (props.chat?.messages?.length) {
       void onChatLoaded({
@@ -1058,27 +1035,8 @@ function keepPicture(kept: KeptPicture) {
     // Storage blocked or full: the picture just won't survive a reload.
   }
 }
-// Back from subscribing with the preview still shown: get the full report.
-watch(
-  // Not after an error: that would retry in a loop. Not for an earlier
-  // reading picked from a saved chat's history, either: that's a look back.
-  () =>
-    !!locked.value &&
-    isSubscriptionValid.value &&
-    !running.value &&
-    !errorKey.value &&
-    !lookingBack.value,
-  (upgrade) => {
-    if (!upgrade) return;
-    // Back to the cards, where the progress and any error show.
-    insights.value = null;
-    upgrading = true;
-    void run("cloud");
-  },
-);
-
-/** Set by the re-run after subscribing, for the reading it brings. */
-let upgrading = false;
+/** Identifies the new full reading requested from a locked preview. */
+let upgradedReading: ChatInsights | null = null;
 /**
  * Whether the reading on screen is seen, and read to its end: once each per
  * reading. Not for an earlier one picked from the history.
@@ -1092,6 +1050,8 @@ watch(
     reportObserver?.disconnect();
     reportObserver = null;
     clearTimeout(endTimer);
+    const afterUpgrade = !!shown && shown === upgradedReading;
+    upgradedReading = null;
     if (!shown || lookingBack.value) return;
     const section = document.getElementById("ai-report");
     const end = section?.querySelector(".report-disclaimer");
@@ -1103,8 +1063,6 @@ watch(
       : locked.value
         ? "preview"
         : (ranOn.value ?? "cloud");
-    const afterUpgrade = upgrading;
-    upgrading = false;
     const sectionsLocked = Object.values(locked.value ?? {}).reduce(
       (sum, n) => sum + n,
       0,
@@ -1407,7 +1365,6 @@ async function onChatLoaded(payload: {
   await restoreReport();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
-  maybeAutoSend();
   // requestDevice can take a moment on some drivers: scroll first.
   void nextTick(() =>
     insights.value
@@ -1661,92 +1618,14 @@ onBeforeUnmount(() => {
   stopLocalModel();
 });
 
-/**
- * In the AI flow over the results, a question picked there is sent to the
- * cloud AI after a countdown that can be cancelled: the card the question
- * was picked on says it is anonymized and sent (components/ai/AskAiCard.vue).
- * Not a question of their own, which needs typing, nor one that needs to
- * know who "I" is until they said so.
- */
-const AUTO_SEND_SECONDS = 5;
-/**
- * A question came with the flow and nothing has been sent or cancelled, nor
- * the question changed or context added.
- */
-let autoArmed = false;
-/** The countdown's seconds left; null when it isn't counting. */
-const autoLeft = ref<number | null>(null);
-/** The countdown ran out and sent it: the answer comes here, not the choices. */
-const autoSent = ref(false);
-const autoSending = computed(
-  () =>
-    autoLeft.value !== null || (autoSent.value && running.value === "cloud"),
-);
-let autoTimer: ReturnType<typeof setInterval> | undefined;
-
-function canAutoSend() {
-  return !(
-    !messages.value ||
-    insights.value ||
-    running.value !== null ||
-    !askedQuestion.value ||
-    question.value === "custom" ||
-    askBlocked.value ||
-    sampleNeedsOwnChat.value ||
-    cloudSpent.value
-  );
+function runFullReport() {
+  if (running.value || !isSubscriptionValid.value) return;
+  insights.value = null;
+  void run("cloud", undefined, true);
 }
-
-function maybeAutoSend() {
-  if (!autoArmed || !canAutoSend()) return;
-  autoArmed = false;
-  autoLeft.value = AUTO_SEND_SECONDS;
-  autoTimer = setInterval(() => {
-    autoLeft.value = (autoLeft.value ?? 1) - 1;
-    if (autoLeft.value > 0) return;
-    clearInterval(autoTimer);
-    autoLeft.value = null;
-    // A saved reading may have come up meanwhile: nothing to send then.
-    if (!canAutoSend()) return;
-    autoSent.value = true;
-    void run("cloud").finally(() => {
-      // Only this run: a retry or the fallback shows with the choices.
-      autoSent.value = false;
-    });
-  }, 1000);
-}
-// Who "I" is, picked: now the question can go.
-watch(me, maybeAutoSend);
-// A reading on screen, e.g. a saved one restored: no countdown over it.
-watch(insights, (shown) => {
-  if (shown && autoLeft.value !== null) {
-    clearInterval(autoTimer);
-    autoLeft.value = null;
-  }
-});
-// Another question, or context added: they're asking themselves now, with
-// the button. Synchronous, so setting the flow's own question doesn't count.
-watch(
-  [question, askOpen, background],
-  () => {
-    autoArmed = false;
-  },
-  { flush: "sync" },
-);
-
-function cancelAutoSend() {
-  analyticsTools.aiCancelled(
-    question.value ?? "none",
-    source,
-    autoLeft.value ?? 0,
-  );
-  clearInterval(autoTimer);
-  autoLeft.value = null;
-}
-onBeforeUnmount(() => clearInterval(autoTimer));
 
 /** `via` "fallback": the cloud, offered when the on-device AI couldn't. */
-async function run(mode: Mode, via?: "fallback") {
+async function run(mode: Mode, via?: "fallback", fromLockedPreview = false) {
   if (!messages.value) return;
   if (mode === "cloud" && isSample.value) await sampleLookup;
   if (mode === "cloud" && sampleReadings.value) return showSampleReading(via);
@@ -1872,6 +1751,9 @@ async function run(mode: Mode, via?: "fallback") {
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
+    if (fromLockedPreview && mode === "cloud" && !preview && !locked.value) {
+      upgradedReading = insights.value;
+    }
     // The share picture is drawn from the cloud's own words, before the
     // names went back in: kept beside the reading it belongs to.
     imageCard.value =
@@ -2460,55 +2342,6 @@ useToolSchema({
     font-size: 0.75rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-  }
-}
-
-.ai-send {
-  display: grid;
-  gap: 0.75rem;
-  width: min(560px, calc(100% - 2rem));
-  margin: 2rem auto;
-  padding: 1.5rem;
-  border-radius: 20px;
-  background: #fff;
-  border: 1px solid rgba(33, 166, 141, 0.35);
-  text-align: center;
-}
-
-.ai-send__asked {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0;
-  font-weight: 600;
-}
-
-.ai-send__title {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-// Runs down from full to empty over the countdown.
-.ai-send__bar {
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(33, 166, 141, 0.15);
-  overflow: hidden;
-
-  span {
-    display: block;
-    height: 100%;
-    background: #21a68d;
-    transform-origin: left;
-    animation: ai-send-countdown linear forwards;
-  }
-}
-
-@keyframes ai-send-countdown {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0);
   }
 }
 

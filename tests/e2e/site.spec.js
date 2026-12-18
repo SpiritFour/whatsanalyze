@@ -10,7 +10,6 @@ const {
   expect,
   expectAnalysis,
   expectAsked,
-  expectSending,
   stubCallable,
   stubCallableFailure,
   test,
@@ -691,10 +690,7 @@ test.describe("the analyzer", () => {
     // Over the results, not on another page.
     await expect(page).toHaveURL(/\/\?ai=effort$/);
     await expect(page.getByTestId("ai-flow")).toBeVisible();
-    // The chat is already there, the question on its way, unless cancelled.
-    await expectSending(page, "Who puts more effort into this chat?", {
-      cancel: true,
-    });
+    // The chat is already there, and the selected question waits for a processing choice.
     await expect(page.locator("#ai-choose")).toBeVisible();
     await expectAsked(page, "Who puts more effort into this chat?");
   });
@@ -717,9 +713,6 @@ test.describe("the analyzer", () => {
       .click();
     await expect(page).toHaveURL(/\/\?ai=effort$/);
     await expect(page.getByTestId("ai-flow")).toBeVisible();
-    await expectSending(page, "Who puts more effort into this chat?", {
-      cancel: true,
-    });
     await expectAsked(page, "Who puts more effort into this chat?");
   });
 
@@ -800,8 +793,10 @@ test.describe("the analyzer", () => {
 
     // 3. Confirm hand-off to the AI flow with preset selected
     await expect(page.getByTestId("ai-flow")).toBeVisible();
-    // 4. Sent on its own once the countdown runs out
-    await expectSending(page, "Who puts more effort into this chat?");
+    // 4. Deliberately choose cloud AI before sending the selected question.
+    await expectAsked(page, "Who puts more effort into this chat?");
+    expect(aiCalls).toHaveLength(0);
+    await page.locator("#ai-cloud .mode-card__btn").first().click();
 
     // 5. Verify the report renders the answers, summary, vibe, and topics
     await expect(page.locator("#ai-report")).toBeVisible({ timeout: 15000 });
@@ -885,7 +880,7 @@ test.describe("the analyzer", () => {
     expect(aiCalls.length).toBe(1);
   });
 
-  test("runs the full report on coming back from subscribing", async ({
+  test("waits for a cloud choice after coming back from subscribing", async ({
     page,
   }) => {
     const item = (title) => ({ title, description: `${title} in detail` });
@@ -928,6 +923,11 @@ test.describe("the analyzer", () => {
     );
 
     await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    const runFullReport = report.getByTestId("ai-full-report-cloud");
+    await expect(runFullReport).toBeVisible();
+    await expect(report.locator(".report-card--locked")).toHaveCount(7);
+    expect(fullCalls).toHaveLength(0);
+    await runFullReport.click();
     await expect(report.getByText("Food", { exact: true })).toBeVisible();
     await expect(report.locator(".report-card--locked")).toHaveCount(0);
     expect(fullCalls.length).toBe(1);
