@@ -2663,6 +2663,7 @@ export default {
     wholeChatTitle: "채팅 전체가 더해 주는 것",
     exampleCtaTitle: "더 정확하고 내 말투 같은 답장을 원하나요?",
     exampleCtaButton: "채팅 전체 업로드하기",
+    exampleStart: "지금 답장 받기",
     wholeChat1: "더 정확해요: 두 사람 사이에 있었던 일을 알아요",
     wholeChat2: "내 말투로: 평소 내가 쓰는 대로 써요",
     wholeChat3: "상대에게 더 잘 맞아요: 상대가 어떻게 반응하는지 알아요",
@@ -2685,7 +2686,7 @@ export default {
     chatChange: "변경",
     pasteThinking: "답장을 쓰는 중…",
     pasteNote:
-      "AI가 읽기 전에 전화번호, 이메일, 링크, 보낸 사람 이름은 지워져요. 메시지 안에 쓴 이름은 그대로 보내져요. 하루 몇 번 무료예요.",
+      "보낸 사람 이름, 번호, 이메일, 링크는 먼저 지워져요. 하루 몇 번 무료예요.",
     navLabel: "뭐라고 답장하지?",
     seoTitle: "뭐라고 답장하지? 메시지를 붙여넣고 답장 받기 – WhatsAnalyze",
     seoDescription:

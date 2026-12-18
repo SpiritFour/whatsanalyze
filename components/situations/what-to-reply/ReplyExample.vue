@@ -30,21 +30,16 @@
         <p>{{ t("situationWhatToReply.exampleReply") }}</p>
         <p class="bubble__why">{{ t("situationWhatToReply.exampleWhy") }}</p>
       </div>
-      <!-- The reply above knows the whole chat: an offer to get one like it. -->
-      <WholeChatGains
-        class="reply-example__gains"
-        :title="t('situationWhatToReply.exampleCtaTitle')"
+      <!-- Under the example (below the box on a phone): back up to it. -->
+      <button
+        type="button"
+        class="reply-example__start"
+        data-testid="example-start"
+        @click="emit('start')"
       >
-        <button
-          type="button"
-          class="reply-example__upload"
-          data-testid="example-upload"
-          @click="emit('upload')"
-        >
-          <AppIcon name="mdi-file-upload-outline" size="18" />
-          {{ t("situationWhatToReply.exampleCtaButton") }}
-        </button>
-      </WholeChatGains>
+        {{ t("situationWhatToReply.exampleStart") }}
+        <AppIcon name="mdi-arrow-up" size="18" />
+      </button>
     </div>
 
     <figcaption class="reply-example__caption mono-label">
@@ -54,10 +49,8 @@
 </template>
 
 <script setup lang="ts">
-import WholeChatGains from "./WholeChatGains.vue";
-
 const { t } = useI18n();
-const emit = defineEmits<{ upload: [] }>();
+const emit = defineEmits<{ start: [] }>();
 
 /** The same in every language, like the names in a real chat. */
 const FROM = "Tom";
@@ -140,21 +133,13 @@ const ME = "Mia";
   }
 }
 
-.reply-example__gains {
-  justify-self: end;
-  max-width: 90%;
-  padding: 0.8rem 1rem;
-  border: 1.5px dashed rgba(33, 166, 141, 0.5);
-  border-radius: 14px;
-  font-size: 0.92rem;
-}
-
-.reply-example__upload {
+.reply-example__start {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.8rem;
-  padding: 0.6em 1.3em;
+  margin-top: 0.4rem;
+  padding: 0.75em 1.6em;
   border: 0;
   border-radius: 999px;
   background: #21a68d;

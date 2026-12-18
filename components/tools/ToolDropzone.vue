@@ -115,16 +115,16 @@ interface Props {
   // The box's title as a translation key, for a page that asks its own
   // question of a tool (who texts first, with the inactivity numbers).
   title?: string;
-  // Leave "Which one is you?" to the page: What should I reply? asks it in
-  // the coach, where the message picked can answer it.
-  askMe?: boolean;
+  // "Which one is you?" also offers "I'm not in this chat" (What should I
+  // reply? helps with chats the reader isn't in).
+  notInChat?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   multiple: false,
   messenger: "whatsapp",
-  askMe: true,
+  notInChat: false,
 });
 
 const inChatHero = inject("chatHero", false);
@@ -318,9 +318,14 @@ async function processInput(
     saveChatSession(
       sample ? { ...parsed, sample, sourceName: fileName } : parsed,
     );
-    if (track && !sample && !me && props.askMe) {
+    if (track && !sample && !me) {
       whoAreYou.askBehind(
-        { ...who, chatId: knownId ?? kept, surface },
+        {
+          ...who,
+          chatId: knownId ?? kept,
+          surface,
+          outsider: props.notInChat,
+        },
         (name) => emit("me", name),
       );
     }
@@ -542,8 +547,9 @@ async function openSaved(opened: OpenedChat) {
     saveChatSession(opened);
     void library.setLastTool(opened.chat.id, toolPath);
     if (!me) {
-      whoAreYou.askBehind({ ...who, chatId: opened.chat.id, surface }, (name) =>
-        emit("me", name),
+      whoAreYou.askBehind(
+        { ...who, chatId: opened.chat.id, surface, outsider: props.notInChat },
+        (name) => emit("me", name),
       );
     }
   } catch (err) {

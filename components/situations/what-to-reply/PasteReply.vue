@@ -52,7 +52,6 @@
           : t("situationWhatToReply.pasteButton")
       }}
     </button>
-    <p class="paste-reply__note">{{ t("situationWhatToReply.pasteNote") }}</p>
 
     <div ref="result" class="paste-reply__result" aria-live="polite">
       <div v-if="support" class="paste-reply__support">
@@ -385,12 +384,6 @@ async function send() {
     opacity: 0.55;
     cursor: default;
   }
-}
-
-.paste-reply__note {
-  font-size: 0.85rem;
-  color: rgba(29, 29, 31, 0.65);
-  text-align: center;
 }
 
 .paste-reply__result {

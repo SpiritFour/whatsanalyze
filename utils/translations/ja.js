@@ -2698,6 +2698,7 @@ export default {
     wholeChatTitle: "チャット全体で変わること",
     exampleCtaTitle: "もっと的確で、自分らしい返信にしたいですか？",
     exampleCtaButton: "チャット全体をアップロード",
+    exampleStart: "今すぐ返信を作る",
     wholeChat1: "より正確に：ふたりの間に何があったかを踏まえます",
     wholeChat2: "あなたらしく：いつものあなたの書き方で書きます",
     wholeChat3: "相手に合わせて：相手の反応の仕方を踏まえます",
@@ -2720,7 +2721,7 @@ export default {
     chatChange: "変更",
     pasteThinking: "返信を作成中…",
     pasteNote:
-      "AIが読む前に、電話番号・メール・リンク・送信者の名前は取り除かれます。メッセージ本文中の名前はそのまま送られます。1日数回まで無料です。",
+      "送信者の名前、電話番号、メール、リンクは先に取り除かれます。1日に数回まで無料。",
     navLabel: "何と返信すればいい？",
     seoTitle:
       "何と返信すればいい？メッセージを貼り付けて返信案をもらう – WhatsAnalyze",

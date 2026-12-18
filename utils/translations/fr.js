@@ -2690,6 +2690,7 @@ export default {
     wholeChatTitle: "Ce qu'apporte toute la conversation",
     exampleCtaTitle: "Envie d'une réponse plus précise, écrite comme vous ?",
     exampleCtaButton: "Importer toute la conversation",
+    exampleStart: "Obtiens ta réponse",
     wholeChat1: "Plus précise : elle sait ce qui s'est passé entre vous",
     wholeChat2: "Dans votre style : elle écrit comme vous écrivez d'habitude",
     wholeChat3: "Plus juste : elle sait comment l'autre réagit",
@@ -2712,7 +2713,7 @@ export default {
     chatChange: "Changer",
     pasteThinking: "Rédaction de la réponse…",
     pasteNote:
-      "Les numéros, e-mails, liens et noms des expéditeurs sont retirés avant que l'IA le lise. Les noms écrits dans un message sont envoyés tels quels. Quelques réponses gratuites par jour.",
+      "Les noms des expéditeurs, numéros, e-mails et liens sont retirés avant. Quelques réponses gratuites par jour.",
     navLabel: "Quoi répondre ?",
     seoTitle:
       "Quoi répondre ? Collez le message, recevez une réponse – WhatsAnalyze",

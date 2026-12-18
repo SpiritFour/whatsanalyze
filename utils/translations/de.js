@@ -2730,6 +2730,7 @@ export default {
     wholeChatTitle: "Was der ganze Chat bringt",
     exampleCtaTitle: "Du willst eine genauere Antwort, die nach dir klingt?",
     exampleCtaButton: "Ganzen Chat hochladen",
+    exampleStart: "Jetzt Antwort holen",
     wholeChat1: "Genauer: sie weiß, was zwischen euch passiert ist",
     wholeChat2: "In deinem Stil: so, wie du sonst schreibst",
     wholeChat3: "Passender: sie weiß, wie die andere Person reagiert",
@@ -2752,7 +2753,7 @@ export default {
     chatChange: "Ändern",
     pasteThinking: "Antwort wird geschrieben…",
     pasteNote:
-      "Nummern, E-Mails, Links und die Namen der Absender werden entfernt, bevor die KI liest. Namen in einer Nachricht gehen so raus, wie sie dastehen. Ein paar kostenlose Antworten pro Tag.",
+      "Namen der Absender, Nummern, E-Mails und Links werden vorher entfernt. Ein paar kostenlose Antworten pro Tag.",
     navLabel: "Was soll ich antworten?",
     seoTitle:
       "Was soll ich antworten? Nachricht einfügen, Antwort bekommen – WhatsAnalyze",

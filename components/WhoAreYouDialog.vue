@@ -48,6 +48,20 @@
         </ul>
 
         <button
+          v-if="question.outsider"
+          type="button"
+          class="who-are-you__person who-are-you__outsider"
+          data-testid="who-are-you-outsider"
+          @click="answer(NOT_IN_CHAT)"
+        >
+          <span class="who-are-you__avatar" aria-hidden="true">
+            <AppIcon name="mdi-account-off-outline" size="20" />
+          </span>
+          <span class="who-are-you__name">{{
+            t("toolsAi.coachNotInChat")
+          }}</span>
+        </button>
+        <button
           type="button"
           class="who-are-you__skip"
           data-testid="who-are-you-skip"
@@ -62,7 +76,11 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { setWhoAreYouMounted, useWhoAreYou } from "~/composables/useWhoAreYou";
+import {
+  NOT_IN_CHAT,
+  setWhoAreYouMounted,
+  useWhoAreYou,
+} from "~/composables/useWhoAreYou";
 
 const { t } = useI18n();
 const { question, answer } = useWhoAreYou();

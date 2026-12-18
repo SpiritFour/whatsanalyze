@@ -2689,6 +2689,7 @@ export default {
     wholeChatTitle: "What the whole chat adds",
     exampleCtaTitle: "Want a more precise reply, worded like you?",
     exampleCtaButton: "Upload the whole chat",
+    exampleStart: "Get your reply now",
     wholeChat1: "More precise: it knows what happened between you",
     wholeChat2: "In your style: it writes the way you usually write",
     wholeChat3: "A better fit: it knows how they react",
@@ -2711,7 +2712,7 @@ export default {
     chatChange: "Change",
     pasteThinking: "Writing a reply…",
     pasteNote:
-      "Numbers, emails, links and senders' names are removed before the AI reads it. Names inside a message are sent as written. A few free replies a day.",
+      "Senders' names, numbers, emails and links are removed first. A few free replies a day.",
     navLabel: "What should I reply?",
     seoTitle:
       "What Should I Reply? Paste the Message, Get a Reply – WhatsAnalyze",

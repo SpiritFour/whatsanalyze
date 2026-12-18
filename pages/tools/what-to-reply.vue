@@ -11,6 +11,7 @@
            the whole chat (yes opens the upload steps here). A chat from
            earlier in this visit, or saved on this device, is one line in
            paste mode, so coming back still starts with the paste box. -->
+      <p class="reply-note">{{ t("situationWhatToReply.pasteNote") }}</p>
       <div id="paste-reply" class="reply-card">
         <div class="reply-card__modes" role="tablist">
           <button
@@ -49,7 +50,8 @@
               ref="dropzone"
               tool-type="ai"
               title="uploadFlow.titles.whatToReply"
-              :ask-me="false"
+              not-in-chat
+              @me="onMe"
               @analyzed="onAnalyzed"
               @dismiss="uploadDismissed"
             />
@@ -87,7 +89,9 @@
               :free="!subscribed"
               initial-kind="reply"
               reply-only
+              :outsider="outsider"
               @update:me="setMe"
+              @change-me="changeMe"
             />
           </template>
         </div>
@@ -95,7 +99,7 @@
       <!-- What the help looks like, next to the box as the PDF page shows
            its pages. -->
       <template #side>
-        <ReplyExample @upload="uploadFromExample" />
+        <ReplyExample @start="toCard" />
       </template>
     </ChatHero>
 
@@ -208,7 +212,11 @@ import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
 import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useLibrary, useSavedChatLabels } from "~/composables/useLibrary";
-import { chatPeopleCounts } from "~/composables/useWhoAreYou";
+import {
+  NOT_IN_CHAT,
+  chatPeopleCounts,
+  useWhoAreYou,
+} from "~/composables/useWhoAreYou";
 import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 
 /** This page in analytics: the CTA clicks. */
@@ -285,6 +293,7 @@ async function useChat() {
 }
 
 function showChat(messages: ChatMessage[], name?: string | null) {
+  outsider.value = false;
   chat.value = messages;
   chatKey.value++;
   me.value = name ?? null;
@@ -321,8 +330,33 @@ async function onAnalyzed(payload: {
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/** "I'm not in this chat", said in "Which one is you?"; not saved. */
+const outsider = ref(false);
+
+/** The answer to "Which one is you?" (saved with the chat by the question). */
+function onMe(name: string) {
+  outsider.value = name === NOT_IN_CHAT;
+  if (!outsider.value) me.value = name;
+}
+
+const whoAreYou = useWhoAreYou();
+async function changeMe() {
+  const name = await whoAreYou.ask({
+    people: people.value,
+    counts: Object.fromEntries(
+      counts.value.map((person) => [person.name, person.count]),
+    ),
+    chatId: library.idFor(chat.value),
+    surface: "tool_ai",
+    outsider: true,
+    again: true,
+  });
+  if (name) onMe(name);
+}
+
 /** Who the reader is, kept with the saved chat for the next visit. */
 function setMe(name: string) {
+  outsider.value = false;
   me.value = name;
   const id = library.idFor(chat.value);
   if (id) void library.setMe(id, name);
@@ -349,9 +383,17 @@ const offerLabel = computed(() =>
     : "situationWhatToReply.offerChat",
 );
 
-function uploadFromExample() {
-  analyticsTools.ctaClick(SOURCE, "hero_dropzone");
-  void openUpload();
+/** The example's button: back up to the card, ready to paste. */
+function toCard() {
+  analyticsTools.ctaClick(SOURCE, "scroll_to_dropzone");
+  document
+    .getElementById("paste-reply")
+    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (mode.value === "paste") {
+    document
+      .getElementById("paste-reply-message")
+      ?.focus({ preventScroll: true });
+  }
 }
 
 function onCtaClick() {
@@ -424,12 +466,21 @@ useToolSchema({ faqItems: faq });
 </script>
 
 <style lang="scss" scoped>
+// Right under the hero's "Cloud AI · Anonymized", for both modes.
+// Aligned like that line: centered on a phone, left beside the example.
+.reply-note {
+  margin-top: -0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.65);
+}
+
 // White like the upload box it holds in whole-chat mode.
 .reply-card {
   display: grid;
   gap: 1rem;
   max-width: 600px;
-  margin: 2rem auto 0;
+  margin: 1.5rem auto 0;
   padding: clamp(1rem, 3vw, 1.6rem);
   border-radius: 20px;
   background: #ffffff;

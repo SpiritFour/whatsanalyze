@@ -52,6 +52,7 @@ test.describe("what to reply", () => {
       limit: 3,
       free: true,
     });
+    await page.keepWhoAreYou();
     await page.goto(PAGE);
     // Paste first; no upload box until the visitor wants one.
     await expect(page.getByTestId("reply-mode-paste")).toHaveAttribute(
@@ -77,6 +78,15 @@ test.describe("what to reply", () => {
       .locator("input.hidden-file-input")
       .setInputFiles(otherChatFile());
 
+    // The step after the upload: who the reader is, or not in the chat.
+    const who = page.getByTestId("who-are-you");
+    await expect(who).toContainText("Which one is you?");
+    await expect(who.getByTestId("who-are-you-outsider")).toHaveText(
+      "I'm not in this chat",
+    );
+    // Skipped here: with two people the messages picked say it.
+    await who.getByTestId("who-are-you-skip").click();
+
     // Reply help right here, without the coach's title, kinds or gate.
     const card = page.locator("#paste-reply");
     const coach = card.locator(".coach");
@@ -89,7 +99,7 @@ test.describe("what to reply", () => {
     // Nothing picked yet: the button waits.
     await expect(send).toBeDisabled();
     const youAre = coach.getByTestId("coach-you-are");
-    await expect(youAre).toHaveValue("");
+    await expect(youAre).toHaveText("Which one is you?");
 
     // Two picks from Alice: the reader is Bob, guessed, and can say so.
     const rows = coach.locator(".coach__reply-to");
@@ -97,7 +107,7 @@ test.describe("what to reply", () => {
     await fromAlice.last().click();
     await fromAlice.nth(-2).click();
     await expect(fromAlice.last()).toHaveAttribute("aria-pressed", "true");
-    await expect(youAre).toHaveValue("Bob Jones");
+    await expect(youAre).toContainText("You are Bob Jones");
     // His own messages are context, not something to pick.
     await expect(
       rows.filter({ hasText: "Bob Jones · you" }).first(),
@@ -120,7 +130,9 @@ test.describe("what to reply", () => {
     expect(sent.outsider ?? null).toBeNull();
 
     // Not in the chat: asked for as that, in no one's voice.
-    await youAre.selectOption({ label: "I'm not in this chat" });
+    await coach.getByTestId("coach-change-me").click();
+    await who.getByTestId("who-are-you-outsider").click();
+    await expect(youAre).toContainText("I'm not in this chat");
     await coach.getByTestId("reply-again").click();
     await expect.poll(() => calls.length).toBe(2);
     const outside = JSON.parse(calls[1].postData()).data;
@@ -141,15 +153,13 @@ test.describe("what to reply", () => {
     );
     const useChat = page.getByTestId("reply-use-chat");
     await expect(useChat).toContainText("other_chat");
-    // The example's own call to upload switches the card too.
-    await page.getByTestId("example-upload").click();
-    await expect(page.getByTestId("reply-mode-chat")).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await page.getByTestId("reply-mode-paste").click();
+    // The example's button goes back up to the paste box.
+    await page.getByTestId("example-start").click();
+    await expect(page.getByLabel("The message(s) you got")).toBeFocused();
     await useChat.click();
-    await expect(page.getByTestId("coach-you-are")).toHaveValue("Bob Jones");
+    await expect(page.getByTestId("coach-you-are")).toContainText(
+      "You are Bob Jones",
+    );
     // Another chat: the upload steps again.
     await page.getByTestId("reply-change-chat").click();
     await expect(page.getByTestId("upload-flow")).toBeVisible();

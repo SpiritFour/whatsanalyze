@@ -2663,6 +2663,7 @@ export default {
     wholeChatTitle: "O que a conversa toda acrescenta",
     exampleCtaTitle: "Quer uma resposta mais precisa, escrita do seu jeito?",
     exampleCtaButton: "Carregar a conversa toda",
+    exampleStart: "Receba sua resposta",
     wholeChat1: "Mais precisa: sabe o que se passou entre vocês",
     wholeChat2: "No seu estilo: escreve como costuma escrever",
     wholeChat3: "Mais certeira: sabe como a outra pessoa reage",
@@ -2685,7 +2686,7 @@ export default {
     chatChange: "Trocar",
     pasteThinking: "A escrever uma resposta…",
     pasteNote:
-      "Números, emails, links e os nomes de quem escreve são removidos antes de a IA ler. Os nomes dentro de uma mensagem são enviados como estão. Algumas respostas grátis por dia.",
+      "Nomes de quem enviou, números, e-mails e links são removidos antes. Algumas respostas grátis por dia.",
     navLabel: "O que responder?",
     seoTitle:
       "O que responder? Cole a mensagem e receba uma resposta – WhatsAnalyze",

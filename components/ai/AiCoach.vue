@@ -192,30 +192,38 @@
         </button>
       </div>
     </div>
-    <!-- What should I reply?: who the reader is, guessed from the messages
-         picked (with two people, whoever didn't send them), or not in the
-         chat at all. -->
-    <label v-if="replyOnly && people.length > 1" class="coach__you">
-      <span>{{ t("toolsAi.coachYouAre") }}</span>
-      <select
-        class="coach__select"
-        data-testid="coach-you-are"
-        :value="outsider ? OUTSIDER : (me ?? '')"
-        @change="pickMe"
+    <!-- What should I reply?: who the reader is, asked right after the
+         upload (or guessed from the messages picked: with two people,
+         whoever didn't send them). Change asks again. -->
+    <p
+      v-if="replyOnly && people.length > 1"
+      class="coach__you"
+      data-testid="coach-you-are"
+    >
+      <template v-if="outsider || me">
+        <span v-if="outsider">{{ t("toolsAi.coachNotInChat") }}</span>
+        <span v-else>
+          {{ t("toolsAi.coachYouAre") }} <strong>{{ me }}</strong>
+        </span>
+        <button
+          type="button"
+          class="coach__link"
+          data-testid="coach-change-me"
+          @click="emit('change-me')"
+        >
+          {{ t("situationWhatToReply.chatChange") }}
+        </button>
+      </template>
+      <button
+        v-else
+        type="button"
+        class="coach__link"
+        data-testid="coach-change-me"
+        @click="emit('change-me')"
       >
-        <option value="" disabled>
-          {{
-            people.length === 2
-              ? t("toolsAi.coachYouArePick")
-              : t("toolsAi.coachWhoAmI")
-          }}
-        </option>
-        <option v-for="person in people" :key="person" :value="person">
-          {{ person }}
-        </option>
-        <option :value="OUTSIDER">{{ t("toolsAi.coachNotInChat") }}</option>
-      </select>
-    </label>
+        {{ t("toolsAi.coachWhoAmI") }}
+      </button>
+    </p>
     <!-- Reply help: the message(s) it answers. Opens at the newest, like the
          chat; older ones 50 at a time. With two people the pick also says
          who the reader is; a group says it first on the AI page. -->
@@ -459,6 +467,8 @@ const props = defineProps<{
    * and sees the latest suggestion the way the paste box shows it.
    */
   replyOnly?: boolean;
+  /** With replyOnly: the reader said they aren't in the chat. */
+  outsider?: boolean;
   /** The preset the reading answered, for what to suggest asking next. */
   preset?: string | null;
   /** The reading's topics, real names in them: one makes a suggestion. */
@@ -468,6 +478,8 @@ const emit = defineEmits<{
   allowance: [CloudAllowance];
   /** The reader said which participant they are, in the coach. */
   "update:me": [string];
+  /** With replyOnly: the reader wants to say again who they are. */
+  "change-me": [];
 }>();
 
 const { t, locale } = useI18n();
@@ -498,9 +510,7 @@ const MAX_PEOPLE_CHIPS = 8;
 const needsMe = computed(() => !props.me && people.value.length > 1);
 const partOf = ref(false);
 /** What should I reply?: the reader said they aren't in the chat. */
-const outsider = ref(false);
-/** The "I'm not in this chat" option: no participant is called this. */
-const OUTSIDER = "\n";
+const outsider = computed(() => !!props.outsider);
 // What should I reply? asks no "part of this chat": it lets the reader say
 // they aren't, and the prompt allows that for reply help (insights.ts).
 const confirmed = computed(() =>
@@ -590,8 +600,7 @@ const placeholder = computed(() =>
 
 function pickMe(event: Event) {
   const name = (event.target as HTMLSelectElement).value;
-  outsider.value = name === OUTSIDER;
-  if (name && !outsider.value) emit("update:me", name);
+  if (name) emit("update:me", name);
 }
 
 /** What should I reply?: the latest suggestion, split from its "Why:". */
@@ -1298,15 +1307,8 @@ async function send() {
   &__you {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
-
-    .coach__select {
-      flex: 1 1 12rem;
-      font: inherit;
-      font-weight: 400;
-    }
+    align-items: baseline;
+    gap: 0.6rem;
   }
 
   &__draft-toggle {

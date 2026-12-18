@@ -2532,6 +2532,7 @@ export default {
     wholeChatTitle: "整段聊天帶來的差別",
     exampleCtaTitle: "想要更精準、像你會說的回覆嗎？",
     exampleCtaButton: "上傳整段聊天",
+    exampleStart: "立即取得回覆",
     wholeChat1: "更精準：知道你們之間發生過什麼",
     wholeChat2: "更像你：用你平常的說話方式",
     wholeChat3: "更貼切：知道對方會怎麼反應",
@@ -2553,8 +2554,7 @@ export default {
     chatMessages: "{n} 則訊息",
     chatChange: "更換",
     pasteThinking: "正在撰寫回覆…",
-    pasteNote:
-      "AI 讀取前，電話號碼、電子郵件、連結和傳送者名字都會被移除。訊息內文裡的名字會照原樣傳送。每天有幾次免費回覆。",
+    pasteNote: "寄件人名字、電話、Email 和連結會先移除。每天有幾次免費回覆。",
     navLabel: "我該怎麼回覆？",
     seoTitle: "我該怎麼回覆？貼上訊息，立即取得回覆 – WhatsAnalyze",
     seoDescription:
