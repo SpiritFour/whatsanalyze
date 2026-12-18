@@ -307,9 +307,7 @@ export const analyticsEcommerce = {
         // Where the visitor came to the price from, e.g. the AI analyzer.
         source_page: sourcePage ? cleanPath(sourcePage) : undefined,
         currency: CURRENCY,
-        // The first plan's price only, so value means the same with or
-        // without Ultra on the page.
-        value: items[0].price,
+        value: items.reduce((sum, i) => sum + i.price, 0),
       },
       items,
     );

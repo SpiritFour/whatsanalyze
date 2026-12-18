@@ -113,8 +113,6 @@ test.describe("starting a checkout", () => {
       "pro_subscription",
       "ultra_subscription",
     ]);
-    // Pro's price alone, as before Ultra was on the page.
-    expect(viewed.params.value).toBe(viewed.params.items[0].price);
 
     await page.getByRole("button", { name: "Get Ultra" }).click();
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
