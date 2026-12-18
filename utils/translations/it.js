@@ -2642,9 +2642,12 @@ export default {
       "WhatsAnalyze è un progetto open source indipendente e non è affiliato, approvato o sponsorizzato da WhatsApp o Meta.",
   },
   situationWhatToReply: {
+    wholeChatTitle: "Cosa aggiunge tutta la chat",
+    wholeChat1: "Più precisa: sa cosa è successo tra voi",
+    wholeChat2: "Nel tuo stile: scrive come scrivi di solito",
+    wholeChat3: "Più adatta: sa come reagisce l'altra persona",
     upsellTitle: "Vuoi caricare tutta la chat?",
-    upsellText:
-      "Con tutta la chat l'IA conosce la vostra storia e come vi scrivete, quindi la risposta è molto più adatta. Ci vuole circa un minuto.",
+    upsellText: "Ci vuole circa un minuto.",
     upsellYes: "Sì, carica la chat",
     upsellNo: "No, solo questo messaggio",
     pastePro: "Più risposte con Pro",

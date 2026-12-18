@@ -2681,9 +2681,12 @@ export default {
       "WhatsAnalyzeは独立したオープンソースプロジェクトであり、WhatsAppやMetaと提携、承認、後援されてはいません。",
   },
   situationWhatToReply: {
+    wholeChatTitle: "チャット全体で変わること",
+    wholeChat1: "より正確に：ふたりの間に何があったかを踏まえます",
+    wholeChat2: "あなたらしく：いつものあなたの書き方で書きます",
+    wholeChat3: "相手に合わせて：相手の反応の仕方を踏まえます",
     upsellTitle: "代わりにチャット全体をアップロードしますか？",
-    upsellText:
-      "チャット全体があれば、AIはふたりの経緯や書き方を踏まえるので、ずっとぴったりな返信になります。1分ほどで済みます。",
+    upsellText: "1分ほどで済みます。",
     upsellYes: "はい、アップロードする",
     upsellNo: "いいえ、このメッセージだけ",
     pastePro: "Proでもっと返信",

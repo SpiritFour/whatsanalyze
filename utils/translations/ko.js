@@ -2646,9 +2646,12 @@ export default {
       "WhatsAnalyze는 독립된 오픈소스 프로젝트이며, WhatsApp 또는 Meta와 제휴하거나 승인, 후원을 받지 않았어요.",
   },
   situationWhatToReply: {
+    wholeChatTitle: "채팅 전체가 더해 주는 것",
+    wholeChat1: "더 정확해요: 두 사람 사이에 있었던 일을 알아요",
+    wholeChat2: "내 말투로: 평소 내가 쓰는 대로 써요",
+    wholeChat3: "상대에게 더 잘 맞아요: 상대가 어떻게 반응하는지 알아요",
     upsellTitle: "대신 채팅 전체를 업로드할까요?",
-    upsellText:
-      "채팅 전체가 있으면 AI가 두 사람의 이야기와 말투를 알아서 훨씬 잘 맞는 답장을 써요. 1분 정도면 돼요.",
+    upsellText: "1분 정도면 돼요.",
     upsellYes: "네, 채팅 업로드하기",
     upsellNo: "아니요, 이 메시지만",
     pastePro: "Pro로 더 많은 답장",

@@ -119,6 +119,7 @@
         <h2 :id="upsellTitleId" class="paste-reply__upsell-title">
           {{ t("situationWhatToReply.upsellTitle") }}
         </h2>
+        <WholeChatGains class="paste-reply__upsell-gains" />
         <p class="paste-reply__upsell-text">
           {{ t("situationWhatToReply.upsellText") }}
         </p>
@@ -153,6 +154,7 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import { needsSupport, splitWhy } from "~/utils/ai/coach";
 import { PASTE_CHARS, pasteReplyRequest } from "~/utils/ai/pasteReply";
 import { restoreNames } from "~/utils/ai/digest";
+import WholeChatGains from "./WholeChatGains.vue";
 import { coachInCloud } from "~/utils/ai/cloudModel";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import {
@@ -513,8 +515,16 @@ async function send() {
   line-height: 1.2;
 }
 
+.paste-reply__upsell-gains {
+  max-width: 24rem;
+  margin: 1rem auto 0;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: #f0f9f6;
+}
+
 .paste-reply__upsell-text {
-  margin: 0.5rem 0 0;
+  margin: 0.8rem 0 0;
   color: rgba(29, 29, 31, 0.65);
   line-height: 1.5;
 }

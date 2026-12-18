@@ -2515,9 +2515,12 @@ export default {
       "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關，也未獲其認可或贊助。",
   },
   situationWhatToReply: {
+    wholeChatTitle: "整段聊天帶來的差別",
+    wholeChat1: "更精準：知道你們之間發生過什麼",
+    wholeChat2: "更像你：用你平常的說話方式",
+    wholeChat3: "更貼切：知道對方會怎麼反應",
     upsellTitle: "改為上傳整段聊天？",
-    upsellText:
-      "有了整段聊天，AI 會了解你們的來龍去脈和說話方式，回覆會貼切得多。大約只要一分鐘。",
+    upsellText: "大約只要一分鐘。",
     upsellYes: "好，上傳我的聊天",
     upsellNo: "不用，只要這則訊息",
     pastePro: "用 Pro 取得更多回覆",

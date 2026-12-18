@@ -30,6 +30,8 @@
         <p>{{ t("situationWhatToReply.exampleReply") }}</p>
         <p class="bubble__why">{{ t("situationWhatToReply.exampleWhy") }}</p>
       </div>
+      <!-- The reply above knows the whole chat; this says what that adds. -->
+      <WholeChatGains class="reply-example__gains" />
     </div>
 
     <figcaption class="reply-example__caption mono-label">
@@ -39,6 +41,8 @@
 </template>
 
 <script setup lang="ts">
+import WholeChatGains from "./WholeChatGains.vue";
+
 const { t } = useI18n();
 
 /** The same in every language, like the names in a real chat. */
@@ -120,6 +124,15 @@ const ME = "Mia";
     background: #fff;
     border: 1.5px solid rgba(33, 166, 141, 0.45);
   }
+}
+
+.reply-example__gains {
+  justify-self: end;
+  max-width: 90%;
+  padding: 0.8rem 1rem;
+  border: 1.5px dashed rgba(33, 166, 141, 0.5);
+  border-radius: 14px;
+  font-size: 0.92rem;
 }
 
 .bubble__why {
