@@ -1857,7 +1857,12 @@ export default {
     coachSupportText:
       "אם אתם או מישהו אחר נמצאים בסכנה, התקשרו עכשיו למספר החירום המקומי שלכם. לתמיכה חינמית וחסויה מאדם מיומן, מצאו קו סיוע במדינה שלכם ב-findahelpline.com.",
     coachWhoAmI: "מי מכם אתם?",
-    coachReplyTo: "לאיזו הודעה את/ה עונה?",
+    coachReplyTo: "לאילו הודעות את/ה עונה?",
+    coachYouAre: "את/ה",
+    coachYouArePick: "קודם לבחור הודעה",
+    coachNotInChat: "אני לא בצ'אט הזה",
+    coachYou: "את/ה",
+    coachOlder: "להציג הודעות ישנות יותר",
     coachPartOf: "אני חלק מהצ'אט הזה",
     coachGateHint:
       "זה לצ'אטים שבהם השתתפתם בעצמכם. כשיודעים מי אתם, ה-AI יכול לענות מהצד שלכם.",
@@ -2606,6 +2611,10 @@ export default {
     pasteDraftLabel: "הטיוטה שלכם (לא חובה)",
     pasteDraftPlaceholder: "מה שתרצו לומר, בערך",
     pasteButton: "הציעו לי תשובה",
+    mode_paste: "להדביק הודעה",
+    mode_chat: "כל הצ׳אט",
+    chatMessages: "{n} הודעות",
+    chatChange: "לשנות",
     pasteThinking: "כותבים תשובה…",
     pasteNote:
       "מספרים, מיילים, קישורים ושמות השולחים מוסרים לפני שה-AI קורא. שמות שכתובים בתוך הודעה נשלחים כמו שהם. כמה תשובות חינם ביום.",
@@ -2620,7 +2629,6 @@ export default {
     heroTitle: "מה כדאי לענות?",
     heroSubtitle: "הדביקו את ההודעה וקבלו תשובה שאפשר לשלוח.",
     heroNote: "כמה תשובות ענן חינמיות · יותר עם Pro",
-    continueButton: "קבלו עזרה בתשובה עם הצ'אט הזה",
     offerChat: "קבלו עזרה בתשובה ל-{name}",
     offerGroup: "קבלו עזרה בתשובה ב-{name}",
     exampleBadge: "דוגמה · מיה וטום הם דמויות בדויות",

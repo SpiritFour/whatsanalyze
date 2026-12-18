@@ -1608,7 +1608,12 @@ export default {
     coachSupportText:
       "Si toi ou quelqu'un d'autre êtes en danger, appelle tout de suite le numéro d'urgence local (112). Pour un soutien gratuit et confidentiel, trouve une ligne d'écoute dans ton pays sur findahelpline.com (en France : 3114).",
     coachWhoAmI: "Qui es-tu dans ce chat ?",
-    coachReplyTo: "À quel message répondez-vous ?",
+    coachReplyTo: "À quels messages réponds-tu ?",
+    coachYouAre: "Tu es",
+    coachYouArePick: "choisis d'abord un message",
+    coachNotInChat: "Je ne suis pas dans ce chat",
+    coachYou: "toi",
+    coachOlder: "Voir les messages plus anciens",
     coachPartOf: "Je fais partie de ce chat",
     coachGateHint:
       "C'est fait pour les chats auxquels tu participes. Si l'IA sait qui tu es, elle répond de ton point de vue.",
@@ -2701,6 +2706,10 @@ export default {
     pasteDraftLabel: "Votre brouillon (facultatif)",
     pasteDraftPlaceholder: "Ce que vous voulez dire, à peu près",
     pasteButton: "Suggérer une réponse",
+    mode_paste: "Coller un message",
+    mode_chat: "Tout le chat",
+    chatMessages: "{n} messages",
+    chatChange: "Changer",
     pasteThinking: "Rédaction de la réponse…",
     pasteNote:
       "Les numéros, e-mails, liens et noms des expéditeurs sont retirés avant que l'IA le lise. Les noms écrits dans un message sont envoyés tels quels. Quelques réponses gratuites par jour.",
@@ -2716,7 +2725,6 @@ export default {
     heroTitle: "Quoi répondre ?",
     heroSubtitle: "Collez le message et recevez une réponse prête à envoyer.",
     heroNote: "Quelques réponses cloud gratuites · Plus avec Pro",
-    continueButton: "Obtenir de l'aide pour répondre avec cette conversation",
     offerChat: "De l'aide pour répondre à {name}",
     offerGroup: "De l'aide pour répondre dans {name}",
     exampleBadge: "Exemple · Mia et Tom sont fictifs",

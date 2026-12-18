@@ -6,12 +6,7 @@
   handover as under an AI reading, with free replies counted apart.
 -->
 <template>
-  <form
-    id="paste-reply"
-    class="paste-reply"
-    @submit.prevent="generate"
-    @input.once="onStart"
-  >
+  <form class="paste-reply" @submit.prevent="generate" @input.once="onStart">
     <label class="paste-reply__label" for="paste-reply-message">
       {{ t("situationWhatToReply.pasteMessageLabel") }}
     </label>
@@ -64,44 +59,17 @@
         <strong>{{ t(supportKey("coachSupportTitle")) }}</strong>
         <p>{{ t(supportKey("coachSupportText")) }}</p>
       </div>
-      <!-- The first answer on its way: a card where it will be. -->
-      <div
-        v-else-if="thinking && !answer"
-        class="paste-reply__answer paste-reply__pending"
-        role="status"
-      >
-        <UiProgress />
-        <p>{{ t("situationWhatToReply.pasteThinking") }}</p>
-      </div>
-      <template v-else-if="answer">
-        <div
-          class="paste-reply__answer"
-          :class="{ 'paste-reply__answer--busy': thinking }"
-          :aria-busy="thinking"
-        >
-          <UiProgress v-if="thinking" class="paste-reply__busy-bar" />
-          <p class="paste-reply__text">{{ answer.reply }}</p>
-          <div class="paste-reply__actions">
-            <button type="button" class="paste-reply__chip" @click="copy">
-              {{
-                copied
-                  ? t("situationWhatToReply.pasteCopied")
-                  : t("situationWhatToReply.pasteCopy")
-              }}
-            </button>
-            <button
-              type="button"
-              class="paste-reply__chip"
-              :disabled="thinking"
-              @click="send"
-            >
-              {{ t("situationWhatToReply.pasteAgain") }}
-            </button>
-          </div>
-        </div>
-        <p v-if="answer.why" class="paste-reply__why">{{ answer.why }}</p>
+      <template v-else-if="thinking || answer">
+        <ReplyAnswer
+          :reply="answer?.reply ?? ''"
+          :why="answer?.why"
+          :thinking="thinking"
+          @again="send"
+          @copied="analyticsTools.replyPasteCopy(hasDraft())"
+        />
         <!-- After the reply: the whole chat once more, as the example has it. -->
         <WholeChatGains
+          v-if="answer"
           class="paste-reply__again"
           :title="t('situationWhatToReply.exampleCtaTitle')"
         >
@@ -181,6 +149,7 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import { needsSupport, splitWhy } from "~/utils/ai/coach";
 import { PASTE_CHARS, pasteReplyRequest } from "~/utils/ai/pasteReply";
 import { restoreNames } from "~/utils/ai/digest";
+import ReplyAnswer from "./ReplyAnswer.vue";
 import WholeChatGains from "./WholeChatGains.vue";
 import { coachInCloud } from "~/utils/ai/cloudModel";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -204,7 +173,6 @@ const draftField = ref<HTMLTextAreaElement | null>(null);
 const result = ref<HTMLElement | null>(null);
 const thinking = ref(false);
 const answer = ref<{ reply: string; why: string } | null>(null);
-const copied = ref(false);
 const support = ref(false);
 const safety = ref<SafetyReason | null>(null);
 const errorKey = ref<string | null>(null);
@@ -260,14 +228,15 @@ function uploadAgain() {
   emit("upload");
 }
 
-// The page's upload flow, after a yes: closed with no chat makes the reply
-// after all; a chat read goes on to the coach.
+// The page's upload flow, opened from here: closed with no chat, back to
+// this box (true), and after the yes, the reply comes after all.
 function uploadClosed() {
-  if (!stage.value || stage.value === "question") return;
+  if (!stage.value || stage.value === "question") return false;
   const after = stage.value === "upload";
   stage.value = null;
   analyticsTools.replyPasteUpsell("upload_closed", hasDraft());
   if (after) void send();
+  return true;
 }
 
 function chatRead() {
@@ -284,18 +253,6 @@ function onPageHide() {
 }
 onMounted(() => window.addEventListener("pagehide", onPageHide));
 onBeforeUnmount(() => window.removeEventListener("pagehide", onPageHide));
-
-async function copy() {
-  if (!answer.value) return;
-  try {
-    await navigator.clipboard.writeText(answer.value.reply);
-    copied.value = true;
-    analyticsTools.replyPasteCopy(hasDraft());
-  } catch {
-    // No clipboard (an old browser, a denied permission): the text is
-    // there to select by hand.
-  }
-}
 
 function showSupport(
   reason: SafetyReason | null,
@@ -316,7 +273,6 @@ const reveal = () =>
 async function send() {
   if (thinking.value) return;
   // The last answer stays, dimmed, until the next is in: no layout shift.
-  copied.value = false;
   support.value = false;
   errorKey.value = null;
 
@@ -376,18 +332,10 @@ async function send() {
 </script>
 
 <style lang="scss" scoped>
-// White like the upload box, which shows under it after a yes.
+// Inside the page's card, under its mode pill.
 .paste-reply {
   display: grid;
   gap: 0.6rem;
-  max-width: 560px;
-  margin: 2rem auto 0;
-  padding: clamp(1rem, 3vw, 1.6rem);
-  border-radius: 20px;
-  background: #ffffff;
-  color: #1d1d1f;
-  text-align: left;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
 }
 
 .paste-reply__label {
@@ -454,46 +402,6 @@ async function send() {
   }
 }
 
-.paste-reply__answer {
-  padding: 0.9rem 1.1rem;
-  border-radius: 16px;
-  background: #e7f6f2;
-  line-height: 1.5;
-}
-
-.paste-reply__answer--busy {
-  position: relative;
-
-  .paste-reply__text {
-    opacity: 0.45;
-  }
-}
-
-.paste-reply__busy-bar {
-  position: absolute;
-  inset: 0 1.1rem auto;
-}
-
-.paste-reply__pending {
-  display: grid;
-  gap: 0.8rem;
-  min-height: 7rem;
-  align-content: center;
-  color: rgba(29, 29, 31, 0.65);
-}
-
-.paste-reply__text {
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.paste-reply__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.8rem;
-}
-
 .paste-reply__chip {
   padding: 0.45rem 0.95rem;
   border: 1px solid rgba(29, 29, 31, 0.18);
@@ -528,13 +436,6 @@ async function send() {
   border: 0;
   background: #21a68d;
   color: #ffffff;
-}
-
-.paste-reply__why {
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: rgba(29, 29, 31, 0.65);
-  white-space: pre-line;
 }
 
 .paste-reply__support {

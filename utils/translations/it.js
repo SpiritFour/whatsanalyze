@@ -1584,7 +1584,12 @@ export default {
     coachSupportText:
       "Se tu o qualcun altro siete in pericolo, chiama subito il numero di emergenza locale (112). Per un supporto gratuito e riservato, trova una linea d'ascolto nel tuo paese su findahelpline.com (in Italia: Telefono Amico 02 2327 2327).",
     coachWhoAmI: "Chi sei tu in questa chat?",
-    coachReplyTo: "A quale messaggio stai rispondendo?",
+    coachReplyTo: "A quali messaggi stai rispondendo?",
+    coachYouAre: "Tu sei",
+    coachYouArePick: "prima scegli un messaggio",
+    coachNotInChat: "Non sono in questa chat",
+    coachYou: "tu",
+    coachOlder: "Mostra messaggi precedenti",
     coachPartOf: "Faccio parte di questa chat",
     coachGateHint:
       "È pensato per le chat a cui partecipi tu. Se l'IA sa chi sei, risponde dal tuo punto di vista.",
@@ -2670,6 +2675,10 @@ export default {
     pasteDraftLabel: "La tua bozza (facoltativa)",
     pasteDraftPlaceholder: "Cosa vorresti dire, più o meno",
     pasteButton: "Suggerisci una risposta",
+    mode_paste: "Incolla un messaggio",
+    mode_chat: "Tutta la chat",
+    chatMessages: "{n} messaggi",
+    chatChange: "Cambia",
     pasteThinking: "Sto scrivendo una risposta…",
     pasteNote:
       "Numeri, email, link e i nomi di chi scrive vengono rimossi prima che l'IA lo legga. I nomi dentro un messaggio vengono inviati così come sono. Qualche risposta gratis al giorno.",
@@ -2686,7 +2695,6 @@ export default {
     heroSubtitle:
       "Incolla il messaggio e ricevi una risposta pronta da inviare.",
     heroNote: "Qualche risposta cloud gratuita · Di più con Pro",
-    continueButton: "Fatti aiutare a rispondere con questa chat",
     offerChat: "Aiuto per rispondere a {name}",
     offerGroup: "Aiuto per rispondere in {name}",
     exampleBadge: "Esempio · Mia e Tom sono inventati",

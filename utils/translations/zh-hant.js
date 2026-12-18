@@ -1809,7 +1809,12 @@ export default {
     coachSupportText:
       "如果你或其他人身陷危險，請立即撥打當地的緊急電話。若想獲得專業人員提供的免費、保密協助，請到 findahelpline.com 尋找你所在國家的專線。",
     coachWhoAmI: "你是哪一位？",
-    coachReplyTo: "你要回覆哪則訊息？",
+    coachReplyTo: "你要回覆哪些訊息？",
+    coachYouAre: "你是",
+    coachYouArePick: "請先選一則訊息",
+    coachNotInChat: "我不在這個聊天裡",
+    coachYou: "你",
+    coachOlder: "顯示較早的訊息",
     coachPartOf: "我是這段聊天的參與者",
     coachGateHint:
       "這適用於你本人參與的聊天。讓 AI 知道誰是你，才能以你的角度作答。",
@@ -2543,6 +2548,10 @@ export default {
     pasteDraftLabel: "你的草稿（選填）",
     pasteDraftPlaceholder: "你大概想說的話",
     pasteButton: "建議回覆",
+    mode_paste: "貼上訊息",
+    mode_chat: "整個聊天",
+    chatMessages: "{n} 則訊息",
+    chatChange: "更換",
     pasteThinking: "正在撰寫回覆…",
     pasteNote:
       "AI 讀取前，電話號碼、電子郵件、連結和傳送者名字都會被移除。訊息內文裡的名字會照原樣傳送。每天有幾次免費回覆。",
@@ -2557,7 +2566,6 @@ export default {
     heroTitle: "我該怎麼回覆？",
     heroSubtitle: "貼上訊息，取得可以直接傳送的回覆。",
     heroNote: "幾次免費雲端回覆 · 使用 Pro 可獲得更多",
-    continueButton: "使用這個聊天取得回覆協助",
     offerChat: "取得回覆 {name} 的協助",
     offerGroup: "取得在 {name} 中回覆的協助",
     exampleBadge: "範例 · Mia 和 Tom 為虛構人物",

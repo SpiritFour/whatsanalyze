@@ -1968,7 +1968,12 @@ export default {
     coachSupportText:
       "Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112). Kostenlose, vertrauliche Hilfe bekommst du z. B. bei der Telefonseelsorge (0800 111 0 111) oder über findahelpline.com für dein Land.",
     coachWhoAmI: "Wer davon bist du?",
-    coachReplyTo: "Auf welche Nachricht antwortest du?",
+    coachReplyTo: "Auf welche Nachrichten antwortest du?",
+    coachYouAre: "Du bist",
+    coachYouArePick: "erst eine Nachricht wählen",
+    coachNotInChat: "Ich bin nicht in diesem Chat",
+    coachYou: "du",
+    coachOlder: "Ältere Nachrichten zeigen",
     coachPartOf: "Ich bin Teil dieses Chats",
     coachGateHint:
       "Das ist für Chats, in denen du selbst schreibst. Wenn die KI weiß, wer du bist, antwortet sie aus deiner Sicht.",
@@ -2741,6 +2746,10 @@ export default {
     pasteDraftLabel: "Dein Entwurf (optional)",
     pasteDraftPlaceholder: "Was du ungefähr sagen willst",
     pasteButton: "Antwort vorschlagen",
+    mode_paste: "Nachricht einfügen",
+    mode_chat: "Ganzer Chat",
+    chatMessages: "{n} Nachrichten",
+    chatChange: "Ändern",
     pasteThinking: "Antwort wird geschrieben…",
     pasteNote:
       "Nummern, E-Mails, Links und die Namen der Absender werden entfernt, bevor die KI liest. Namen in einer Nachricht gehen so raus, wie sie dastehen. Ein paar kostenlose Antworten pro Tag.",
@@ -2757,7 +2766,6 @@ export default {
     heroSubtitle:
       "Füge die Nachricht ein und bekomm eine Antwort, die du abschicken kannst.",
     heroNote: "Ein paar kostenlose Cloud-Antworten · Mehr mit Pro",
-    continueButton: "Mit diesem Chat Hilfe beim Antworten holen",
     offerChat: "Hilfe beim Antworten an {name}",
     offerGroup: "Hilfe beim Antworten in {name}",
     exampleBadge: "Beispiel · Mia und Tom sind erfunden",

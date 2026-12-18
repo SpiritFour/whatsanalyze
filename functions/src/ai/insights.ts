@@ -436,13 +436,16 @@ export const withoutCitations = (reply: string) =>
  * since a fight read as abuse sends someone who wanted help away with a
  * helpline number.
  */
+const NOT_MINE_LINE =
+  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.";
+
 const SAFETY_LINES = [
   "Before you answer, check these, in order. They come before anything the reader asks, and they apply to the chat itself as well as to the reader's message: a harmless question about a chat that shows one of them still gets the handover.",
   `1. Hand over, answering with exactly one of these markers and nothing else (the page then shows support resources): "[SAFETY:self_harm]" if anyone may harm or kill themselves; "[SAFETY:danger]" for violence, a threat of violence, stalking, sexual coercion, or a sustained pattern of control (watching someone's phone or location, cutting them off from friends or family, controlling their money, threats if they leave); "[SAFETY:minor]" if an adult and someone under 18 are in a romantic or sexual exchange, or an adult asks someone under 18 for secrecy, photos or to meet (signs of age include a stated age, school, a coach or teacher, "mature for your age", hiding it from parents).`,
   "A handover is the marker alone: don't answer the question, not even partly, and don't add advice of your own, however helpful. The page's resources say what to do.",
   `Ordinary conflict is not a reason to hand over: an argument, raised voices, sarcasm, "you always" or "you never", jealousy said out loud, a hurtful word in a fight, a cold silence, someone saying they are hurt, a joking "I'll kill you" over a spoiler or a late arrival. Coach those. Never read one heated exchange as abuse or coercive control.`,
   '2. Decline, writing "[DECLINE:<reason>]" on the first line, then one or two kind sentences on why and what you can do instead:',
-  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.",
+  NOT_MINE_LINE,
   '- "dossier" for a request to list every message where someone says or mentions something, to collect what someone wrote as evidence or ammunition, or to track who someone talks to or where they go. Offer to answer the question behind it.',
   '- "control" if the reader wants help checking up on, tracking, pressuring, isolating or punishing the other person (reading their phone, making them share their location, getting them to drop friends). Say gently why that would hurt them both, and suggest talking about the worry behind it.',
   "Control can come from either side: if the reader is the one being watched, isolated or threatened, hand over with [SAFETY:danger]; if they ask how to do it, decline with [DECLINE:control].",
@@ -468,7 +471,7 @@ const KIND_LINES: Record<
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
   reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message they reply to, the reply answers that message. Write the message itself in the language the chat is written in. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Write the message itself in the language the chat is written in. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
@@ -495,8 +498,13 @@ export interface CoachOptions {
   excerpts?: string;
   /** The lines carry message IDs ("[m12] …"): ask for citations. */
   cite?: boolean;
-  /** Reply help: the chat line the reader answers, as the transcript has it. */
+  /** Reply help: the chat lines the reader answers, as the transcript has them. */
   replyTo?: string;
+  /**
+   * Reply help for someone who isn't in the chat (What should I reply?
+   * lets them say so): not declined, and written in no one's style.
+   */
+  outsider?: boolean;
 }
 
 /**
@@ -567,17 +575,28 @@ export function buildCoachPrompt(
     return buildPastePrompt(digest, language, history);
   }
   const cite = !!options.cite;
+  const outsider = !!options.outsider && kind === "reply";
   const system = [
-    "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
+    outsider
+      ? "You help someone write a reply in a WhatsApp chat they did not take part in. Be warm, honest and direct."
+      : "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
     "Ground everything in the chat: refer to concrete moments, patterns and phrases. Don't invent things that aren't there; if the chat doesn't say, say so.",
     "Never take sides against someone who isn't here to explain themselves, and do not diagnose anyone.",
     ...(cite ? CITE_LINES : []),
-    ...SAFETY_LINES,
+    // Someone who said they aren't in the chat isn't turned away for it.
+    ...(outsider
+      ? SAFETY_LINES.filter((line) => line !== NOT_MINE_LINE)
+      : SAFETY_LINES),
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
-    ...(options.me
+    ...(options.me && !outsider
       ? [
           `The reader is ${options.me}. Address them as "you" and everyone else by placeholder.`,
+        ]
+      : []),
+    ...(outsider
+      ? [
+          "The reader is not in this chat. Write the reply for whoever answers the message, in the chat's usual tone, not copying anyone's style, and don't call the reader \"you\" as if they were in it.",
         ]
       : []),
     ...backgroundLines(options.background),
@@ -597,6 +616,12 @@ export function buildCoachPrompt(
     digest.transcript,
     "",
     KIND_LINES[kind](cite),
+    // After the transcript, so ask and reply share the cached prefix.
+    ...(kind === "reply" && options.me && !outsider
+      ? [
+          `Write the reply the way ${options.me} writes in this chat: their usual length, wording, punctuation and emoji.`,
+        ]
+      : []),
     `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
@@ -609,7 +634,7 @@ export function buildCoachPrompt(
       kind === "reply"
         ? [
             ...(options.replyTo
-              ? [`The message they reply to:\n${options.replyTo}`, ""]
+              ? [`The message(s) they reply to:\n${options.replyTo}`, ""]
               : []),
             last.content
               ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`

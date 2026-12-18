@@ -863,6 +863,10 @@ export const analyticsTools = {
       | "wrapped"
       // The home page's feature row: to its charts section
       | "charts"
+      // What should I reply?: its whole-chat mode, and the chat open from
+      // earlier offered in paste mode
+      | "whole_chat"
+      | "saved_chat"
       | "other",
   ) {
     trackEvent("tool_cta_click", {

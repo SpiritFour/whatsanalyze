@@ -1939,7 +1939,12 @@ export default {
     coachSupportText:
       "If you or someone else is in danger, call your local emergency number now. For free, confidential support from a trained person, find a helpline in your country at findahelpline.com.",
     coachWhoAmI: "Which one is you?",
-    coachReplyTo: "Which message are you replying to?",
+    coachReplyTo: "Which messages are you replying to?",
+    coachYouAre: "You are",
+    coachYouArePick: "pick a message first",
+    coachNotInChat: "I'm not in this chat",
+    coachYou: "you",
+    coachOlder: "Show older messages",
     coachPartOf: "I'm part of this chat",
     coachGateHint:
       "This is for chats you took part in yourself. Knowing which one is you lets the AI answer from your side.",
@@ -2700,6 +2705,10 @@ export default {
     pasteDraftLabel: "Your draft (optional)",
     pasteDraftPlaceholder: "What you'd like to say, roughly",
     pasteButton: "Suggest a reply",
+    mode_paste: "Paste a message",
+    mode_chat: "Whole chat",
+    chatMessages: "{n} messages",
+    chatChange: "Change",
     pasteThinking: "Writing a reply…",
     pasteNote:
       "Numbers, emails, links and senders' names are removed before the AI reads it. Names inside a message are sent as written. A few free replies a day.",
@@ -2715,7 +2724,6 @@ export default {
     heroTitle: "What should I reply?",
     heroSubtitle: "Paste the message and get a reply you can send.",
     heroNote: "A few free cloud replies · More with Pro",
-    continueButton: "Get help replying with this chat",
     offerChat: "Get help replying to {name}",
     offerGroup: "Get help replying in {name}",
     exampleBadge: "Example · Mia and Tom are fictional",

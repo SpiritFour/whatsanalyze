@@ -234,7 +234,7 @@ test("from What should I reply?, the coach starts on reply help", async ({
   await expect(coach.locator(".coach__gate")).not.toContainText(
     "Which one is you?",
   );
-  await expect(coach).toContainText("Which message are you replying to?");
+  await expect(coach).toContainText("Which messages are you replying to?");
   const send = coach.getByRole("button", { name: "Send" });
   await coach.getByLabel("I'm part of this chat").click();
   await expect(send).toBeDisabled();

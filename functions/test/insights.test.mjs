@@ -270,9 +270,32 @@ test("what stays the same every turn comes first, the question's excerpts last",
   });
   assert.equal(
     picked.messages.at(-1).content,
-    "The message they reply to:\n[m1] 2026-01-01 12:05 Person B: sure\n\nThey have no draft: write the reply they could send.",
+    "The message(s) they reply to:\n[m1] 2026-01-01 12:05 Person B: sure\n\nThey have no draft: write the reply they could send.",
   );
   assert.ok(picked.system.startsWith(prefix));
+
+  // The reader as a participant: the reply copies their style.
+  const mine = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    me: "Person A",
+  });
+  assert.match(mine.system, /the way Person A writes in this chat/);
+  assert.match(mine.system, /"not_mine"/);
+  // Not in the chat: no decline for it, nobody's style, "me" ignored.
+  const outside = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    me: "Person A",
+    outsider: true,
+  });
+  assert.doesNotMatch(outside.system, /not_mine|The reader is Person A/);
+  assert.match(outside.system, /The reader is not in this chat/);
+  assert.match(outside.system, /"dossier"/);
+  // Only reply help has the option.
+  const asked = buildCoachPrompt(idDigest, "en", "ask", ask("Why?"), {
+    ...options,
+    outsider: true,
+  });
+  assert.match(asked.system, /"not_mine"/);
 });
 
 test("coachOutcome reads handovers, declines and answers", () => {

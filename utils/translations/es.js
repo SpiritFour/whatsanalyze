@@ -1954,7 +1954,12 @@ export default {
     coachSupportText:
       "Si tú u otra persona estáis en peligro, llama ahora al número de emergencias local (112 en Europa). Para apoyo gratuito y confidencial, busca una línea de ayuda de tu país en findahelpline.com (en España: 024).",
     coachWhoAmI: "¿Quién eres tú en este chat?",
-    coachReplyTo: "¿A qué mensaje respondes?",
+    coachReplyTo: "¿A qué mensajes respondes?",
+    coachYouAre: "Eres",
+    coachYouArePick: "elige primero un mensaje",
+    coachNotInChat: "No estoy en este chat",
+    coachYou: "tú",
+    coachOlder: "Ver mensajes anteriores",
     coachPartOf: "Formo parte de este chat",
     coachGateHint:
       "Esto es para chats en los que participas tú. Si la IA sabe quién eres, responde desde tu lado.",
@@ -2719,6 +2724,10 @@ export default {
     pasteDraftLabel: "Tu borrador (opcional)",
     pasteDraftPlaceholder: "Lo que quieres decir, más o menos",
     pasteButton: "Sugerir respuesta",
+    mode_paste: "Pegar un mensaje",
+    mode_chat: "Todo el chat",
+    chatMessages: "{n} mensajes",
+    chatChange: "Cambiar",
     pasteThinking: "Escribiendo una respuesta…",
     pasteNote:
       "Los números, correos, enlaces y los nombres de quien escribe se quitan antes de que la IA lo lea. Los nombres dentro de un mensaje se envían tal cual. Algunas respuestas gratis al día.",
@@ -2734,7 +2743,6 @@ export default {
     heroTitle: "¿Qué le respondo?",
     heroSubtitle: "Pega el mensaje y recibe una respuesta lista para enviar.",
     heroNote: "Algunas respuestas gratis en la nube · Más con Pro",
-    continueButton: "Pedir ayuda para responder con este chat",
     offerChat: "Ayuda para responder a {name}",
     offerGroup: "Ayuda para responder en {name}",
     exampleBadge: "Ejemplo · Mia y Tom son ficticios",

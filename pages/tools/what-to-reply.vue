@@ -6,59 +6,92 @@
       :title="t('situationWhatToReply.heroTitle')"
       :subtitle="t('situationWhatToReply.heroSubtitle')"
     >
-      <!-- No export needed for one message. Before the first reply the paste
-           box offers the whole chat instead; a yes opens this upload box's
-           flow, shown from then on so reading the chat shows. The coach lives
-           under an AI reading on the AI page, so the visitor goes on as soon
-           as the chat is read. A chat restored from earlier in this visit
-           only offers the button, so coming back doesn't bounce anyone on. -->
-      <PasteReply v-show="!coachChat" ref="paste" @upload="openUpload" />
-      <div
-        v-show="uploading && !coachChat"
-        id="dropzone-slot"
-        class="hero-upload"
-      >
-        <ToolDropzone
-          ref="dropzone"
-          tool-type="ai"
-          title="uploadFlow.titles.whatToReply"
-          :ask-me="false"
-          @analyzed="onAnalyzed"
-          @dismiss="paste?.uploadClosed()"
-        />
+      <!-- One card, two modes. Paste needs no export; the whole chat gives a
+           better reply. Before the first pasted reply the paste box offers
+           the whole chat (yes opens the upload steps here). A chat from
+           earlier in this visit, or saved on this device, is one line in
+           paste mode, so coming back still starts with the paste box. -->
+      <div id="paste-reply" class="reply-card">
+        <div class="reply-card__modes" role="tablist">
+          <button
+            v-for="option in MODES"
+            :key="option"
+            type="button"
+            role="tab"
+            class="reply-card__mode"
+            :aria-selected="mode === option"
+            :data-testid="`reply-mode-${option}`"
+            @click="switchMode(option)"
+          >
+            {{ t(`situationWhatToReply.mode_${option}`) }}
+          </button>
+        </div>
+
+        <div v-show="mode === 'paste'">
+          <button
+            v-if="chat || savedChat"
+            type="button"
+            class="reply-card__offer"
+            data-testid="reply-use-chat"
+            :disabled="opening"
+            @click="useChat"
+          >
+            {{ t(offerLabel, { name: chatName }) }} →
+          </button>
+          <PasteReply ref="paste" @upload="openUpload" />
+        </div>
+
+        <div v-show="mode === 'chat'">
+          <!-- Mounted from the start: it restores the chat open in this
+               visit, which the paste mode then offers. -->
+          <div v-show="!chat" id="dropzone-slot">
+            <ToolDropzone
+              ref="dropzone"
+              tool-type="ai"
+              title="uploadFlow.titles.whatToReply"
+              :ask-me="false"
+              @analyzed="onAnalyzed"
+              @dismiss="uploadDismissed"
+            />
+          </div>
+          <template v-if="chat">
+            <div class="reply-card__chat">
+              <span>
+                <strong>{{ chatName }}</strong>
+                <span class="reply-card__count mono-label">
+                  {{
+                    t("situationWhatToReply.chatMessages", {
+                      n: messageCount.toLocaleString(locale),
+                    })
+                  }}
+                </span>
+              </span>
+              <button
+                type="button"
+                class="reply-card__change"
+                data-testid="reply-change-chat"
+                @click="changeChat"
+              >
+                {{ t("situationWhatToReply.chatChange") }}
+              </button>
+            </div>
+            <AiCoach
+              v-if="mode === 'chat'"
+              :key="chatKey"
+              :chat="chat"
+              mode="cloud"
+              :language="aiLanguage"
+              :local-model="null"
+              :me="me"
+              summary=""
+              :free="!subscribed"
+              initial-kind="reply"
+              reply-only
+              @update:me="setMe"
+            />
+          </template>
+        </div>
       </div>
-      <!-- The chat uploaded here: reply help on it right away, which asks
-           which message to answer (and, in a group, who the reader is). -->
-      <div v-if="coachChat" id="reply-coach" class="hero-coach">
-        <AiCoach
-          :chat="coachChat"
-          mode="cloud"
-          :language="aiLanguage"
-          :local-model="null"
-          :me="me"
-          summary=""
-          :free="!subscribed"
-          initial-kind="reply"
-          @update:me="me = $event"
-        />
-      </div>
-      <div v-else-if="chatReady" class="hero-next">
-        <LandingButton :to="coachPath" @click="trackContinue">
-          {{ t("situationWhatToReply.continueButton") }}
-        </LandingButton>
-      </div>
-      <!-- A chat saved on an earlier visit: one tap to the AI page, which
-           shows the chat's last reading and its coach conversation, if it
-           had one. -->
-      <ClientOnly v-else>
-        <LibraryOffer
-          class="hero-next"
-          to="/tools/ai-chat-analyzer"
-          :query="COACH_QUERY"
-          :label="offerLabel"
-          :source="SOURCE"
-        />
-      </ClientOnly>
       <!-- What the help looks like, next to the box as the PDF page shows
            its pages. -->
       <template #side>
@@ -160,32 +193,27 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, defineAsyncComponent, nextTick, ref, shallowRef } from "vue";
 import ChatHero from "~/components/landing/ChatHero.vue";
-import { defineAsyncComponent, shallowRef } from "vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { AI_LANGUAGES, type AiLanguage } from "~/functions/src/ai/insights";
 
-// Loads with the first chat: most visitors only paste.
+// Loads with whole-chat mode: most visitors only paste.
 const AiCoach = defineAsyncComponent(
   () => import("~/components/ai/AiCoach.vue"),
 );
 import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
 import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
-import { useLibrary } from "~/composables/useLibrary";
+import { useLibrary, useSavedChatLabels } from "~/composables/useLibrary";
+import { chatPeopleCounts } from "~/composables/useWhoAreYou";
 import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 
-/** This page in analytics: the saved-chat offer and the CTA clicks. */
+/** This page in analytics: the CTA clicks. */
 const SOURCE = "landing_what_to_reply";
-/**
- * The AI page with "How could we communicate better?" picked, the preset
- * closest to finding a reply. The coach opens under that reading, already
- * set to reply help, and the page goes straight to it (coach=reply).
- */
-const COACH_QUERY = { ask: "better", coach: "reply" };
+const MODES = ["paste", "chat"] as const;
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -202,24 +230,19 @@ useSeoMeta({
 
 const price = computed(() => formatPrice(SUBSCRIPTION_PRICE, locale.value));
 
-const coachPath = computed(() =>
-  localePath({ path: "/tools/ai-chat-analyzer", query: COACH_QUERY }),
-);
+const mode = ref<(typeof MODES)[number]>("paste");
 const paste = ref<InstanceType<typeof PasteReply> | null>(null);
 const dropzone = ref<{ chooseFile: () => void } | null>(null);
-/** Yes to the whole chat: the upload box shows, its flow open. */
+/** The visitor opened the upload steps (not a chat restored on load). */
 const uploading = ref(false);
-const chatReady = ref(false);
 
-async function openUpload() {
-  uploading.value = true;
-  await nextTick();
-  dropzone.value?.chooseFile();
-}
-
-/** A chat uploaded on this page, for the coach under the box. */
-const coachChat = shallowRef<ChatMessage[] | null>(null);
+/** The chat for whole-chat mode: uploaded here, or open from earlier. */
+const chat = shallowRef<ChatMessage[] | null>(null);
+/** A new chat starts its reply help fresh. */
+const chatKey = ref(0);
 const me = ref<string | null>(null);
+const library = useLibrary();
+const { name: savedName } = useSavedChatLabels();
 const subscriptionStore = useSubscriptionStore();
 const subscribed = computed(
   () => !!(subscriptionStore.getEmail && subscriptionStore.getSubscriptionId),
@@ -228,29 +251,108 @@ const aiLanguage = computed<AiLanguage>(() =>
   locale.value in AI_LANGUAGES ? (locale.value as AiLanguage) : "en",
 );
 
-// A chat restored from earlier in this visit offers the AI page; one
-// uploaded here gets the coach right here.
+function switchMode(next: (typeof MODES)[number]) {
+  if (next === mode.value) return;
+  mode.value = next;
+  if (next === "chat") analyticsTools.ctaClick(SOURCE, "whole_chat");
+}
+
+/** The whole chat, from the paste box's offers or the example. */
+async function openUpload() {
+  mode.value = "chat";
+  if (chat.value) return;
+  uploading.value = true;
+  await nextTick();
+  dropzone.value?.chooseFile();
+}
+
+/** A chat saved on this device but not open in this tab yet. */
+const savedChat = computed(() =>
+  library.ready.value ? library.lastOpened.value : null,
+);
+const opening = ref(false);
+
+async function useChat() {
+  analyticsTools.ctaClick(SOURCE, "saved_chat");
+  if (!chat.value && savedChat.value) {
+    opening.value = true;
+    const opened = await library.open(savedChat.value.id, { source: SOURCE });
+    opening.value = false;
+    if (!opened) return;
+    showChat(opened.messages, opened.chat.me);
+  }
+  mode.value = "chat";
+}
+
+function showChat(messages: ChatMessage[], name?: string | null) {
+  chat.value = messages;
+  chatKey.value++;
+  me.value = name ?? null;
+}
+
+function changeChat() {
+  chat.value = null;
+  void openUpload();
+}
+
+// The upload steps the paste box opened, closed with no chat: back to it
+// (after its yes, the reply comes there after all).
+function uploadDismissed() {
+  if (paste.value?.uploadClosed()) mode.value = "paste";
+}
+
+const counts = computed(() => chatPeopleCounts(chat.value));
+const people = computed(() => counts.value.map((person) => person.name));
+const messageCount = computed(() =>
+  counts.value.reduce((n, person) => n + person.count, 0),
+);
+
 async function onAnalyzed(payload: {
   messages: ChatMessage[];
   me?: string | null;
 }) {
-  chatReady.value = true;
+  showChat(payload.messages, payload.me);
   if (!uploading.value) return;
+  uploading.value = false;
   paste.value?.chatRead();
-  me.value = payload.me ?? null;
-  coachChat.value = payload.messages;
   await nextTick();
   document
-    .getElementById("reply-coach")
+    .getElementById("paste-reply")
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function uploadFromExample() {
-  analyticsTools.ctaClick(SOURCE, "hero_dropzone");
-  openUpload();
+/** Who the reader is, kept with the saved chat for the next visit. */
+function setMe(name: string) {
+  me.value = name;
+  const id = library.idFor(chat.value);
+  if (id) void library.setMe(id, name);
 }
 
-const trackContinue = () => analyticsTools.ctaClick(SOURCE, "ai");
+/** "Anna", "Saturday crew", or the people in it for an unsaved chat. */
+const chatName = computed(() => {
+  const saved = chat.value
+    ? library.chatById(library.idFor(chat.value))
+    : savedChat.value;
+  if (saved) return savedName(saved);
+  const others = people.value.filter((person) => person !== me.value);
+  try {
+    return new Intl.ListFormat(locale.value, { type: "conjunction" }).format(
+      others.slice(0, 3),
+    );
+  } catch {
+    return others.slice(0, 3).join(", ");
+  }
+});
+const offerLabel = computed(() =>
+  (chat.value ? people.value.length > 2 : savedChat.value?.isGroup)
+    ? "situationWhatToReply.offerGroup"
+    : "situationWhatToReply.offerChat",
+);
+
+function uploadFromExample() {
+  analyticsTools.ctaClick(SOURCE, "hero_dropzone");
+  void openUpload();
+}
 
 function onCtaClick() {
   document
@@ -258,14 +360,6 @@ function onCtaClick() {
     ?.scrollIntoView({ behavior: "smooth", block: "center" });
   analyticsTools.ctaClick(SOURCE, "other");
 }
-
-// LibraryOffer offers the chat opened last; name it the way that chat is.
-const library = useLibrary();
-const offerLabel = computed(() =>
-  library.lastOpened.value?.isGroup
-    ? "situationWhatToReply.offerGroup"
-    : "situationWhatToReply.offerChat",
-);
 
 const cards = (prefix: string, icons: string[], params = {}) =>
   icons.map((icon, i) => ({
@@ -330,23 +424,87 @@ useToolSchema({ faqItems: faq });
 </script>
 
 <style lang="scss" scoped>
-.hero-upload {
-  margin-top: 1.5rem;
-}
-
-.hero-coach {
-  max-width: 640px;
-  margin: 1.5rem auto 0;
-  padding: clamp(1rem, 4vw, 1.6rem);
-  border-radius: 24px;
+// White like the upload box it holds in whole-chat mode.
+.reply-card {
+  display: grid;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 2rem auto 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border-radius: 20px;
   background: #ffffff;
   color: #1d1d1f;
-  text-align: start;
+  text-align: left;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  scroll-margin-top: 5rem;
 }
 
-.hero-next {
-  margin-top: 1.5rem;
-  text-align: center;
+.reply-card__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: #f0f0f2;
+}
+
+.reply-card__mode {
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(29, 29, 31, 0.7);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &[aria-selected="true"] {
+    background: #ffffff;
+    color: #1d1d1f;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.reply-card__offer {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(33, 166, 141, 0.5);
+  border-radius: 14px;
+  background: #e7f6f2;
+  color: #1f7a6d;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.reply-card__chat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.1);
+}
+
+.reply-card__count {
+  margin-inline-start: 0.5rem;
+  font-size: 0.78rem;
+  color: rgba(29, 29, 31, 0.6);
+}
+
+.reply-card__change {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $c-blue-accent-dark;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .plans-title {

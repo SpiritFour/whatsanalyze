@@ -1946,6 +1946,11 @@ export default {
       "ご自身や他の誰かが危険な状況にある場合は、今すぐお住まいの地域の緊急通報番号に連絡してください。無料で秘密厳守の、訓練を受けた人によるサポートは、findahelpline.com でお住まいの国の相談窓口を探せます。",
     coachWhoAmI: "あなたはどちらですか？",
     coachReplyTo: "どのメッセージに返信しますか？",
+    coachYouAre: "あなたは",
+    coachYouArePick: "先にメッセージを選んでください",
+    coachNotInChat: "このチャットには参加していません",
+    coachYou: "あなた",
+    coachOlder: "前のメッセージを表示",
     coachPartOf: "私はこのチャットの一員です",
     coachGateHint:
       "これは、自分も参加したチャットのためのものです。どちらがあなたかがわかると、AIはあなたの側から答えられます。",
@@ -2709,6 +2714,10 @@ export default {
     pasteDraftLabel: "あなたの下書き（任意）",
     pasteDraftPlaceholder: "だいたい伝えたいこと",
     pasteButton: "返信を提案してもらう",
+    mode_paste: "メッセージを貼り付け",
+    mode_chat: "チャット全体",
+    chatMessages: "{n}件のメッセージ",
+    chatChange: "変更",
     pasteThinking: "返信を作成中…",
     pasteNote:
       "AIが読む前に、電話番号・メール・リンク・送信者の名前は取り除かれます。メッセージ本文中の名前はそのまま送られます。1日数回まで無料です。",
@@ -2725,7 +2734,6 @@ export default {
     heroSubtitle:
       "メッセージを貼り付けて、そのまま送れる返信をもらいましょう。",
     heroNote: "クラウドでの返信は数回無料 · Proならさらに",
-    continueButton: "このチャットで返信の手助けを受ける",
     offerChat: "{name}への返信の手助けを受ける",
     offerGroup: "{name}での返信の手助けを受ける",
     exampleBadge: "例 · MiaとTomは架空の人物です",

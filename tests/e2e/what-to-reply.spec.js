@@ -1,7 +1,7 @@
 /**
  * /tools/what-to-reply: paste a message and get a reply. Before the first
- * reply it offers the whole chat instead; a yes opens the upload flow, which
- * hands the chat to the AI page, where the coach opens under a reading.
+ * reply it offers the whole chat instead; a yes switches the card to the
+ * whole chat and opens the upload flow, and reply help opens right there.
  * Only synthetic chats here.
  */
 const {
@@ -16,8 +16,6 @@ const {
 } = require("./fixtures");
 
 const PAGE = "/tools/what-to-reply";
-/** The AI page with the preset this page picks. */
-const COACH_URL = /\/tools\/ai-chat-analyzer\/?\?ask=better&coach=reply$/;
 
 test.describe("what to reply", () => {
   test("renders in English and German @mobile", async ({ page }) => {
@@ -44,12 +42,22 @@ test.describe("what to reply", () => {
     await expect(page.getByText("Telefonseelsorge")).toBeVisible();
   });
 
-  test("offers the whole chat before a pasted reply, and takes it to the AI page", async ({
+  test("offers the whole chat before a pasted reply, and replies with it", async ({
     page,
   }) => {
-    const calls = await stubCallable(page, "coachChatAi", {});
+    const calls = await stubCallable(page, "coachChatAi", {
+      reply: "Sure, Saturday works!\nWhy: Alice asked about the weekend.",
+      cited: [],
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
     await page.goto(PAGE);
-    // No upload box until the visitor wants one.
+    // Paste first; no upload box until the visitor wants one.
+    await expect(page.getByTestId("reply-mode-paste")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     await expect(page.locator("#dropzone-slot")).toBeHidden();
     await page
       .getByLabel("The message(s) you got")
@@ -59,72 +67,110 @@ test.describe("what to reply", () => {
     await expect(upsell).toContainText("Upload the whole chat instead?");
     await upsell.getByRole("button", { name: "Yes, upload my chat" }).click();
     await expect(upsell).toHaveCount(0);
-    // The upload box's own flow, from its first step.
+    // The same card, switched to the whole chat, its upload flow open.
+    await expect(page.getByTestId("reply-mode-chat")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     await expect(page.getByTestId("upload-flow")).toBeVisible();
-    await expect(page.locator("#dropzone-slot")).toBeVisible();
     await page
       .locator("input.hidden-file-input")
       .setInputFiles(otherChatFile());
-    // The coach opens right here, on reply help, asking only which message
-    // to answer: with two people that also says who the reader is.
-    const coach = page.locator("#reply-coach .coach");
+
+    // Reply help right here, without the coach's title, kinds or gate.
+    const card = page.locator("#paste-reply");
+    const coach = card.locator(".coach");
     await expect(coach).toBeVisible();
     await expect(page).toHaveURL(/\/tools\/what-to-reply\/?$/);
-    await expect(page.locator("#paste-reply")).toBeHidden();
-    await expect(coach.locator(".chip--on")).toHaveText("Help me reply");
-    await expect(coach).toContainText("Which message are you replying to?");
-    await expect(coach.locator(".coach__gate")).not.toContainText(
-      "Which one is you?",
+    await expect(card).toContainText("40 messages");
+    await expect(coach.locator(".coach__kinds, .coach__gate")).toHaveCount(0);
+    await expect(coach).toContainText("Which messages are you replying to?");
+    const send = coach.getByTestId("coach-send");
+    // Nothing picked yet: the button waits.
+    await expect(send).toBeDisabled();
+    const youAre = coach.getByTestId("coach-you-are");
+    await expect(youAre).toHaveValue("");
+
+    // Two picks from Alice: the reader is Bob, guessed, and can say so.
+    const rows = coach.locator(".coach__reply-to");
+    const fromAlice = rows.filter({ hasText: "Alice Smith" });
+    await fromAlice.last().click();
+    await fromAlice.nth(-2).click();
+    await expect(fromAlice.last()).toHaveAttribute("aria-pressed", "true");
+    await expect(youAre).toHaveValue("Bob Jones");
+    // His own messages are context, not something to pick.
+    await expect(
+      rows.filter({ hasText: "Bob Jones · you" }).first(),
+    ).toBeDisabled();
+    await send.click();
+    await expect(coach.locator(".reply-answer__text")).toHaveText(
+      "Sure, Saturday works!",
     );
-    expect(calls).toHaveLength(0);
+    await expect(coach.locator(".reply-answer__why")).toHaveText(
+      "Why: Alice asked about the weekend.",
+    );
+    // The whole chat is in use: no offer to upload it under the reply.
+    await expect(page.getByTestId("paste-upload-again")).toBeHidden();
+    const sent = JSON.parse(calls[0].postData()).data;
+    expect(sent.kind).toBe("reply");
+    expect(sent.replyTo.split("\n")).toHaveLength(2);
+    expect(sent.replyTo).not.toContain("Alice");
+    expect(sent.me).toMatch(/^Person [AB]$/);
+    expect(sent.replyTo).not.toContain(`${sent.me}:`);
+    expect(sent.outsider ?? null).toBeNull();
+
+    // Not in the chat: asked for as that, in no one's voice.
+    await youAre.selectOption({ label: "I'm not in this chat" });
+    await coach.getByTestId("reply-again").click();
+    await expect.poll(() => calls.length).toBe(2);
+    const outside = JSON.parse(calls[1].postData()).data;
+    expect(outside.outsider).toBe(true);
+    expect(outside.me ?? null).toBeNull();
+
     const actions = (await gaEvents(page))
       .filter((e) => e.name === "reply_paste_upsell")
       .map((e) => e.params.action);
     expect(actions).toEqual(["shown", "yes", "chat_read"]);
 
-    // Coming back with the chat still open offers the way on, rather than
-    // bouncing straight to the AI page again.
+    // Coming back with the chat still open: paste first, the chat a line
+    // in the card, and who the reader is remembered with it.
     await page.goto(PAGE);
-    const next = page.getByRole("link", {
-      name: "Get help replying with this chat",
-    });
-    await expect(next).toBeVisible();
-    await expect(page).toHaveURL(/\/tools\/what-to-reply\/?$/);
-    // The example's own call to upload opens the same flow.
+    await expect(page.getByTestId("reply-mode-paste")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    const useChat = page.getByTestId("reply-use-chat");
+    await expect(useChat).toContainText("other_chat");
+    // The example's own call to upload switches the card too.
     await page.getByTestId("example-upload").click();
+    await expect(page.getByTestId("reply-mode-chat")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await page.getByTestId("reply-mode-paste").click();
+    await useChat.click();
+    await expect(page.getByTestId("coach-you-are")).toHaveValue("Bob Jones");
+    // Another chat: the upload steps again.
+    await page.getByTestId("reply-change-chat").click();
     await expect(page.getByTestId("upload-flow")).toBeVisible();
-    await page.getByTestId("upload-flow-close").click();
-    await next.click();
-    await page.waitForURL(COACH_URL);
-    await expect(page.locator("#ai-choose")).toBeVisible();
   });
 
   test("offers a chat saved on an earlier visit", async ({ page, context }) => {
-    // Nothing saved: no offer.
-    await page.goto(PAGE);
-    await expect(page.locator(".library-offer")).toHaveCount(0);
-
     await page.goto("/");
     await analyzeChat(page, EXAMPLE_CHAT);
     await expect(page.locator(".library-status")).toContainText(
       "Saved on this device",
     );
 
-    // Another tab, so no chat is open there yet.
+    // Another tab, so no chat is open there yet: the box finds the saved one.
     const later = await context.newPage();
     await later.goto(PAGE);
-    const offer = later.locator(".library-offer");
-    // "chat_example.txt" names nobody, so the saved chat goes by its people.
-    await expect(offer).toContainText(
-      "Get help replying to John Doe and Jane Doe",
+    const useChat = later.getByTestId("reply-use-chat");
+    await expect(useChat).toContainText("John Doe");
+    await useChat.click();
+    await expect(later.locator("#paste-reply .coach")).toContainText(
+      "Which messages are you replying to?",
     );
-    await expect(offer).toContainText("Saved on this device · no new upload");
-    await offer.getByRole("button").click();
-    await later.waitForURL(COACH_URL);
-    await expect(later.locator("#ai-choose")).toBeVisible();
-    await expect(
-      later.getByText(/messages • no new upload needed/),
-    ).toBeVisible();
   });
 
   test("replies to a pasted message without an export, in Spanish", async ({
@@ -151,10 +197,10 @@ test.describe("what to reply", () => {
     await expect(page.getByTestId("paste-upsell")).toHaveCount(0);
 
     // The reply to send on its own, its explanation apart.
-    await expect(page.locator(".paste-reply__text")).toHaveText(
+    await expect(page.locator(".reply-answer__text")).toHaveText(
       "¡Claro! ¿Quedamos a las 8?",
     );
-    await expect(page.locator(".paste-reply__why")).toHaveText(
+    await expect(page.locator(".reply-answer__why")).toHaveText(
       "Por qué: dice que sí con ganas.",
     );
     await page.getByRole("button", { name: "Copiar" }).click();
@@ -231,11 +277,11 @@ test.describe("what to reply", () => {
     // Escape closes the question like "no": the reply comes.
     await expect(page.getByTestId("paste-upsell")).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator(".paste-reply__text")).toHaveText(
+    await expect(page.locator(".reply-answer__text")).toHaveText(
       "Certo, ci vediamo sabato!",
     );
     // No explanation came, so none is shown.
-    await expect(page.locator(".paste-reply__why")).toHaveCount(0);
+    await expect(page.locator(".reply-answer__why")).toHaveCount(0);
     const sent = JSON.parse(calls[0].postData()).data;
     expect(sent.language).toBe("it");
     expect(sent.kind).toBe("paste");

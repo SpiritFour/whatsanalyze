@@ -571,6 +571,7 @@ const coachRequestSchema = z
     cite: optional(z.boolean()),
     // Reply help: the chat line the reader answers, as the transcript has it.
     replyTo: optional(z.string().max(MAX_COACH_CHARS)),
+    outsider: optional(z.boolean()),
     history: z
       .array(
         z.object({
@@ -619,6 +620,7 @@ export const coachChatAi = onCall(
       facts,
       cite,
       replyTo,
+      outsider,
     } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
@@ -669,7 +671,7 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite, replyTo },
+        { me, context, background, facts, excerpts, cite, replyTo, outsider },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),
