@@ -31,6 +31,7 @@ test("the subscription mail escapes the customer's name and keeps the facts", ()
     renewalDate: "January 13, 2027",
   });
   assert.ok(m.html.includes("&lt;b&gt;Bob"));
+  assert.ok(!m.html.includes("/refund/") && !m.text.includes("/refund/"));
   assert.ok(m.text.includes("<b>Bob</b>"), "plain text stays plain");
   for (const fact of ["€4.99", "€9.99", "January 13, 2027", "sub_1"]) {
     assert.ok(m.text.includes(fact) && m.html.includes(fact), fact);

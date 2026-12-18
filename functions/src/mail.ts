@@ -1,8 +1,34 @@
 import * as logger from "firebase-functions/logger";
 import { defineString } from "firebase-functions/params";
 import { db } from "./firebase";
-import { subscriptionConfirmationMessage } from "./mailMessages";
+import {
+  subscriptionConfirmationMessage,
+  type MailMessage,
+} from "./mailMessages";
 export const emailBaseUrl = defineString("EMAIL_BASE_URL");
+
+// Only the mail worker needs the recipient and body, and only until delivery.
+export function privateMail(to: string, message: MailMessage) {
+  return {
+    to,
+    message,
+    sensitive: true,
+    expireAt: new Date(Date.now() + 86_400_000),
+  };
+}
+
+export async function queueReceipt(
+  mailId: string,
+  to: string,
+  message: MailMessage,
+) {
+  const ref = db.collection("mail").doc(mailId);
+  await db.runTransaction(async (tx) => {
+    if (!(await tx.get(ref)).exists) {
+      tx.create(ref, { ...privateMail(to, message), receipt: true });
+    }
+  });
+}
 
 export type Customer = {
   email: string;
@@ -53,34 +79,27 @@ function buildSubscriptionLoginUrl(customer: Customer): string {
 export async function sendSubscriptionConfirmationEmail(
   customer: Customer,
   billing: SubscriptionBilling,
+  receipt?: { url: string; mailId: string },
 ): Promise<void> {
   const { email, name } = customer;
   try {
     const loginUrl = buildSubscriptionLoginUrl(customer);
-    await db.collection("mail").add({
-      to: email,
-      message: subscriptionConfirmationMessage({
-        customerName: name || "Subscriber",
-        loginUrl,
-        subscriptionId: customer.subscriptionId,
-        amountPaid: formatAmount(billing.amountPaidCents, billing.currency),
-        renewalAmount: formatAmount(
-          billing.renewalAmountCents,
-          billing.currency,
-        ),
-        renewalDate: formatDate(billing.renewsAt),
-      }),
+    const message = subscriptionConfirmationMessage({
+      refundUrl: receipt?.url,
+      customerName: name || "Subscriber",
+      loginUrl,
+      subscriptionId: customer.subscriptionId,
+      amountPaid: formatAmount(billing.amountPaidCents, billing.currency),
+      renewalAmount: formatAmount(billing.renewalAmountCents, billing.currency),
+      renewalDate: formatDate(billing.renewsAt),
     });
+    if (receipt) await queueReceipt(receipt.mailId, email, message);
+    else await db.collection("mail").add({ to: email, message });
 
-    logger.info("✉️ Subscription confirmation email queued", {
-      email,
-      name,
-    });
+    logger.info("Subscription confirmation email queued");
   } catch (error: any) {
-    logger.error("Error queuing subscription confirmation email", {
-      email,
-      error: error.message,
-    });
+    logger.error("Error queuing subscription confirmation email");
+    if (receipt) throw error;
     // Don't throw - we want to continue even if email fails
   }
 }

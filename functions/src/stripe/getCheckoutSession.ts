@@ -1,11 +1,13 @@
 import { HttpsError, onCall } from "firebase-functions/https";
 import { getStripe, stripeSecretKey, validateOrigin } from "./common";
 import * as logger from "firebase-functions/logger";
+import { appEntitlementSecret } from "../ai/credentials";
+import { checkoutLink } from "../refunds/receipts";
 
 // we use this in the FE to automatically login the user when they get redirected back from strip to us
 // strip redirects them with a sessionid; with this endpoint here we can retrieve the customer info and use it to login
 export const getCheckoutSession = onCall(
-  { secrets: [stripeSecretKey] },
+  { secrets: [stripeSecretKey, appEntitlementSecret] },
   async (request) => {
     const stripe = getStripe();
 
@@ -18,14 +20,30 @@ export const getCheckoutSession = onCall(
     }
 
     try {
-      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      const session = await stripe.checkout.sessions.retrieve(sessionId, {
+        expand: ["line_items", "payment_intent.latest_charge.refunds"],
+      });
+      const intent = session.payment_intent;
+      const charge = typeof intent === "object" ? intent?.latest_charge : null;
+      const refunded =
+        session.mode === "payment" &&
+        typeof charge === "object" &&
+        charge?.refunded &&
+        charge.refunds?.data.some(
+          (refund) =>
+            refund.status === "succeeded" && refund.amount === charge.amount,
+        );
+      const receipt = refunded
+        ? undefined
+        : await checkoutLink(session, stripe);
 
       // Only what the frontend needs to log the customer in and confirm the
       // payment. The session itself carries the billing address, phone number
       // and payment details, and anyone holding a session id can call this.
       return {
         mode: session.mode,
-        payment_status: session.payment_status,
+        payment_status: refunded ? "refunded" : session.payment_status,
+        ...(receipt ? { refundToken: receipt.token } : {}),
         subscription:
           typeof session.subscription === "string"
             ? session.subscription
@@ -35,9 +53,9 @@ export const getCheckoutSession = onCall(
           name: session.customer_details?.name,
         },
       };
-    } catch (error: any) {
-      logger.error("Error retrieving checkout session:", error);
-      throw new HttpsError("internal", error.message);
+    } catch {
+      logger.error("Error retrieving checkout session");
+      throw new HttpsError("internal", "Checkout unavailable");
     }
   },
 );

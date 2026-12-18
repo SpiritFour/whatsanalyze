@@ -15,10 +15,12 @@ export interface OneTimePurchase {
    * a later navigation does not download the file all over again.
    */
   pendingDownload: boolean;
+  checkRefund?: boolean;
 }
 
 interface StoredPurchase {
   sessionId?: string;
+  checkRefund?: boolean;
   chatFingerprint?: string | null;
 }
 
@@ -71,14 +73,42 @@ export const restoreOneTimePurchase = (): OneTimePurchase | null => {
     sessionId: stored.sessionId,
     chatFingerprint: stored.chatFingerprint ?? null,
     pendingDownload: false,
+    checkRefund: stored.checkRefund,
   };
 };
 
-export const persistOneTimePurchase = (sessionId: string): OneTimePurchase => {
+export const persistOneTimePurchase = (
+  sessionId: string,
+  checkRefund = false,
+): OneTimePurchase => {
   const chatFingerprint = readStoredPurchase()?.chatFingerprint ?? null;
-  writeStoredPurchase({ sessionId, chatFingerprint });
-  return { sessionId, chatFingerprint, pendingDownload: true };
+  writeStoredPurchase({ sessionId, chatFingerprint, checkRefund });
+  return { sessionId, chatFingerprint, checkRefund, pendingDownload: true };
 };
+
+// Only a confirmed refund removes a cached unlock. A lost connection should
+// not destroy a paid purchase, nor should a late response erase a new one.
+export async function refreshPdfAccess() {
+  const purchase = useOneTimePurchase();
+  const current = purchase.value;
+  if (!current?.checkRefund) return true;
+  try {
+    const { data } = await useNuxtApp().$firebase.callFunction(
+      "getCheckoutSession",
+      { sessionId: current.sessionId },
+    );
+    if (data.payment_status === "refunded") {
+      if (purchase.value?.sessionId === current.sessionId)
+        purchase.value = null;
+      if (readStoredPurchase()?.sessionId === current.sessionId)
+        writeStoredPurchase({});
+      return false;
+    }
+  } catch {
+    // Recheck on the next visit.
+  }
+  return true;
+}
 
 /** Does this purchase unlock the chat currently on screen? */
 export const unlocksChat = (

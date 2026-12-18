@@ -5,6 +5,8 @@ import { ignoreChunkError } from "./chunk-error-reload.client";
 // Sentry loads once the page has painted (or at the first error before
 // that), so it stays out of the JS the first paint waits for.
 export default defineNuxtPlugin((nuxtApp) => {
+  // The standalone refund form carries private purchase and review details.
+  if (/\/refund\/?$/.test(location.pathname)) return;
   const config = useRuntimeConfig();
 
   // Current share links carry a key in the fragment, older ones in the query.

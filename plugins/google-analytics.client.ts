@@ -16,6 +16,8 @@ import {
  * owns the bootstrap instead of @nuxt/scripts' registry.
  */
 export default defineNuxtPlugin(() => {
+  // The standalone refund form carries private purchase and review details.
+  if (/\/refund\/?$/.test(location.pathname)) return;
   if (useRuntimeConfig().public.local) return;
 
   window.dataLayer = window.dataLayer || [];

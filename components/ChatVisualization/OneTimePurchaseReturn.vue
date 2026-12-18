@@ -19,6 +19,7 @@
         Your full chat PDF is paid for. Upload the chat again to download it —
         it never left your device, so we cannot restore it for you.
       </p>
+      <RefundLink v-if="showReuploadHint" :token="refundToken" />
     </div>
 
     <!-- Fixed to the screen, not the page: the buyer lands wherever Stripe
@@ -54,6 +55,7 @@
                 <p v-if="detail" class="purchase-status__detail">
                   {{ detail }}
                 </p>
+                <RefundLink v-if="!isWorking" :token="refundToken" />
               </div>
               <button
                 v-if="!isWorking"
@@ -92,6 +94,7 @@
 
 <script>
 import { toRaw } from "vue";
+import { refreshPdfAccess } from "~/composables/useOneTimePurchase";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { scrollToSettled } from "~/utils/scroll";
@@ -117,6 +120,7 @@ export default {
     return {
       oneTimePurchase: useOneTimePurchase(),
       delivery: usePurchaseDelivery(),
+      refundToken: useState("pdf_refund_link", () => ""),
     };
   },
   data() {
@@ -189,12 +193,18 @@ export default {
   },
   mounted() {
     this.oneTimePurchase = restoreOneTimePurchase();
+    if (!this.$route.query.session_id) this.recheck();
+    window.addEventListener("focus", this.recheck);
     this.confirmOneTimePayment();
   },
   beforeUnmount() {
+    window.removeEventListener("focus", this.recheck);
     clearTimeout(this.dismissTimer);
   },
   methods: {
+    async recheck() {
+      if (!(await refreshPdfAccess())) this.refundToken = "";
+    },
     async confirmOneTimePayment() {
       const { payment_success: paymentSuccess, session_id: sessionId } =
         this.$route.query;
@@ -221,7 +231,7 @@ export default {
         });
         const session = res.data;
 
-        if (session?.payment_status !== "paid") {
+        if (session?.mode !== "payment" || session?.payment_status !== "paid") {
           console.warn(
             "Checkout session is not paid:",
             session?.payment_status,
@@ -234,7 +244,11 @@ export default {
         // The `purchase` event itself comes from the Stripe webhook, which sees
         // the sales this page never does: ad blockers, and buyers who close the
         // tab before it loads.
-        this.oneTimePurchase = persistOneTimePurchase(sessionId);
+        this.refundToken = session.refundToken || "";
+        this.oneTimePurchase = persistOneTimePurchase(
+          sessionId,
+          Boolean(this.refundToken),
+        );
         if (this.showReuploadHint) this.delivery = null;
       } catch (err) {
         console.error("Could not confirm the one-time payment:", err);

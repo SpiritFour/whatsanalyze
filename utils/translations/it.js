@@ -363,6 +363,51 @@ export default {
     previewTabsLabel: "Anteprima",
     previewRegion: "Anteprima della chat",
   },
+  refund: {
+    title: "Richiedi un rimborso",
+    intro:
+      "Invieremo un codice all’indirizzo usato per l’acquisto. Il nostro team esamina ogni richiesta. Il rimborso interrompe l’accesso legato a quel pagamento.",
+    send: "Ricevi un codice via email",
+    sent: "Controlla la casella usata per l’acquisto. Il codice a sei cifre è valido per 15 minuti.",
+    code: "Codice di verifica",
+    verify: "Verifica l’acquisto",
+    resend: "Invia un altro codice",
+    reason: "Perché chiedi un rimborso?",
+    select: "Scegli un motivo",
+    note: "Breve spiegazione (facoltativa)",
+    privacy:
+      "Massimo 400 caratteri. Non includere messaggi della chat, nomi o dati di pagamento.",
+    submit: "Invia richiesta",
+    received:
+      "Richiesta ricevuta. La esamineremo e ti comunicheremo la decisione via email.",
+    duplicate:
+      "Abbiamo già ricevuto una richiesta per questo pagamento. Controlla la posta per gli aggiornamenti.",
+    recovered:
+      "Il link è scaduto. Ne abbiamo inviato uno nuovo all’indirizzo usato per l’acquisto.",
+    invalid: "Controlla il codice o richiedine un altro.",
+    expired: "La verifica è scaduta. Richiedi un nuovo codice.",
+    unavailable:
+      "Per gli acquisti diretti sul sito, apri il link nell’email di conferma. Per acquisti sull’App Store o tramite PayPal, o se il link non funziona, contatta l’assistenza.",
+    retry:
+      "Impossibile confermare l’esito. Controlla la connessione e riprova.",
+    wait: "Attendi prima di chiedere un altro codice.",
+    support: "Contatta l’assistenza",
+    cancel:
+      "Il rimborso non annulla l’abbonamento. Per interrompere il rinnovo, gestisci l’abbonamento separatamente.",
+    refunded:
+      "Il rimborso ha interrotto l’accesso legato a questo pagamento. Puoi ancora gestire il rinnovo.",
+    pdf: "PDF della chat completa",
+    subscription: "Abbonamento",
+    renewal: "Rinnovo dell’abbonamento",
+    reasons: {
+      technical: "Problema tecnico",
+      dissatisfied: "Acquisto poco soddisfacente",
+      accidental: "Acquisto per errore",
+      renewal: "Rinnovo imprevisto",
+      unrecognized: "Pagamento sconosciuto",
+      other: "Altro",
+    },
+  },
   subscribePage: {
     title: "Scopri tutto quello che l'IA ha trovato nella tua chat",
     subtitle:

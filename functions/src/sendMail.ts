@@ -66,9 +66,20 @@ export const sendQueuedMail = onDocumentCreated(
     });
     if (!mail) return;
 
+    const redact = mail.sensitive
+      ? {
+          to: FieldValue.delete(),
+          message: FieldValue.delete(),
+          // Keep only the redacted receipt marker through webhook retries.
+          ...(mail.receipt
+            ? { expireAt: new Date(Date.now() + 90 * 86_400_000) }
+            : {}),
+        }
+      : {};
     const message = outgoing(mail);
     if (!message) {
       await ref.update({
+        ...redact,
         "delivery.state": "ERROR",
         "delivery.error":
           "Neither a message with a recipient nor a known template",
@@ -88,22 +99,27 @@ export const sendQueuedMail = onDocumentCreated(
         auth: { user: SENDER, pass: smtpPassword.value() },
       }).sendMail({ from: FROM, ...message });
       await ref.update({
+        ...redact,
         "delivery.state": "SUCCESS",
         "delivery.endTime": FieldValue.serverTimestamp(),
         "delivery.info": {
           messageId: info.messageId ?? null,
           accepted: info.accepted.length,
           rejected: info.rejected.length,
-          response: info.response ?? null,
+          response: mail.sensitive ? null : (info.response ?? null),
         },
       });
     } catch (error: any) {
+      const detail = mail.sensitive
+        ? "Private mail delivery failed"
+        : String(error?.message ?? error);
       await ref.update({
+        ...redact,
         "delivery.state": "ERROR",
-        "delivery.error": String(error?.message ?? error),
+        "delivery.error": detail,
         "delivery.endTime": FieldValue.serverTimestamp(),
       });
-      logger.error("✉️ Mail failed", { id: ref.id, error: error?.message });
+      logger.error("✉️ Mail failed", { id: ref.id, error: detail });
     }
   },
 );

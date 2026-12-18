@@ -5,6 +5,7 @@ import type { Plan } from "./common";
 
 export interface SubscriptionLookup {
   isValid: boolean;
+  checkRefund?: boolean;
   message?: string;
   expiresAt?: string;
   customerName?: string;
@@ -36,6 +37,7 @@ export async function lookupSubscription(
   }
 
   const data = snapshot.docs[0].data();
+  if (data.refunded) return { isValid: false, message: "refunded" };
   const expiresAt = data.expiresAt?.toDate?.();
 
   // A document without an expiry is one the webhook has not finished
@@ -53,6 +55,7 @@ export async function lookupSubscription(
 
   return {
     isValid: true,
+    checkRefund: data.checkRefund === true,
     expiresAt: expiresAt.toISOString(),
     customerName: data.customerName,
     customerId: data.customerId,
@@ -89,7 +92,8 @@ export async function lookupActiveSubscriptionByEmail(
   for (const doc of [...byLower.docs, ...byTyped.docs]) {
     const data = doc.data();
     const expiresAt: Date | undefined = data.expiresAt?.toDate?.();
-    if (!expiresAt || expiresAt <= now || !data.subscriptionId) continue;
+    if (data.refunded || !expiresAt || expiresAt <= now || !data.subscriptionId)
+      continue;
     if (!best || expiresAt > best.expiresAt) {
       best = {
         subscriptionId: data.subscriptionId,

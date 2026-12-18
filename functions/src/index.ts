@@ -13,6 +13,8 @@ import { setGlobalOptions } from "firebase-functions";
 // `maxInstances` in a function's own options.
 setGlobalOptions({ maxInstances: 1 });
 
+export { requestRefund } from "./refunds/customer";
+export { reviewRefund } from "./refunds/review";
 export { stripeWebhook } from "./stripe/webhook";
 export { getCheckoutSession } from "./stripe/getCheckoutSession";
 export { createCheckoutSession } from "./stripe/createCheckoutSession";

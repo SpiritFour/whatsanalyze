@@ -29,7 +29,8 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | --- | --- |
 | `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | the only writer of `subscriptions`; also mails and reports the purchase to GA4 |
+| `stripeWebhook` | records paid periods, sends receipts, reports the purchase to GA4 and reconciles refunds |
+| `requestRefund`, `reviewRefund` | optional [customer refund requests](refund-requests.md) with inbox verification and authenticated team review |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
@@ -41,23 +42,22 @@ Config is per project in `functions/.env.whatsanalyze-80665` and
 `STRIPE_WEBHOOK_SECRET`, `PAYPAL_SECRET`, `GA_API_SECRET`) live in Secret
 Manager and are set with `functions:secrets:set`.
 
-CI never deploys functions. Ship the frontend first, then deploy by hand:
-
-```
-pnpm deploy-functions:dev     # or :prod
-```
+See the [release process](release-process.md) for backend rollout. Production
+Functions and rules follow the site. PR previews share the dev backend.
 
 ## Firestore collections
 
 | Collection | Written by | Purpose |
 | --- | --- | --- |
 | `data` | the browser, `utils/wrapped/sharing/firestore.ts` | encrypted share payloads that public share links resolve against |
-| `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
+| `subscriptions` | the Stripe webhook and refund reconciliation, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
 | `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
+| `refundSettings`, `refundChallenges`, `refundLimits`, `refundRequests` | administrator configuration and `functions/src/refunds/` | private reviewer list, verification, rate limits and decisions |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
-No composite indexes, no field overrides, no Auth users.
+Refund review uses Firebase Authentication for team accounts. See the
+[setup and retention guide](refund-requests.md) before enabling it.
 
 ## PayPal
 

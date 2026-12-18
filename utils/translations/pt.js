@@ -364,6 +364,51 @@ export default {
     previewTabsLabel: "Pré-visualização",
     previewRegion: "Pré-visualização da conversa",
   },
+  refund: {
+    title: "Pedir reembolso",
+    intro:
+      "Vamos enviar um código para o e-mail usado na compra. Nossa equipe analisa cada pedido. O reembolso encerra o acesso referente a esse pagamento.",
+    send: "Receber código por e-mail",
+    sent: "Confira o e-mail usado na compra. O código de seis dígitos vale por 15 minutos.",
+    code: "Código de verificação",
+    verify: "Verificar compra",
+    resend: "Reenviar código",
+    reason: "Por que você quer um reembolso?",
+    select: "Escolha um motivo",
+    note: "Breve explicação (opcional)",
+    privacy:
+      "Até 400 caracteres. Não inclua mensagens da conversa, nomes ou dados de pagamento.",
+    submit: "Enviar pedido",
+    received:
+      "Recebemos seu pedido. Vamos analisá-lo e enviar nossa decisão por e-mail.",
+    duplicate:
+      "Já recebemos um pedido para este pagamento. Confira seu e-mail para ver as novidades.",
+    recovered:
+      "Seu link expirou. Enviamos outro para o e-mail usado na compra.",
+    invalid: "Confira o código ou peça outro.",
+    expired: "A verificação expirou. Peça um novo código.",
+    unavailable:
+      "Se comprou diretamente no site, abra o link do e-mail de confirmação. Para compras na App Store ou pelo PayPal, ou se o link não funcionar, fale com o suporte.",
+    retry:
+      "Não foi possível confirmar o resultado. Confira sua conexão e tente novamente.",
+    wait: "Aguarde antes de pedir outro código.",
+    support: "Falar com o suporte",
+    cancel:
+      "O reembolso não cancela a assinatura. Para interromper a renovação, gerencie a assinatura separadamente.",
+    refunded:
+      "O reembolso encerrou o acesso referente a este pagamento. Você ainda pode gerenciar a renovação.",
+    pdf: "PDF da conversa completa",
+    subscription: "Assinatura",
+    renewal: "Renovação da assinatura",
+    reasons: {
+      technical: "Problema técnico",
+      dissatisfied: "Insatisfação com a compra",
+      accidental: "Compra por engano",
+      renewal: "Renovação inesperada",
+      unrecognized: "Pagamento desconhecido",
+      other: "Outro",
+    },
+  },
   subscribePage: {
     title: "Veja tudo o que a IA encontrou na sua conversa",
     subtitle:

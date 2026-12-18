@@ -15,6 +15,13 @@ import {
   sendSubscriptionConfirmationEmail,
 } from "../mail";
 import { db } from "../firebase";
+import { appEntitlementSecret } from "../ai/credentials";
+import {
+  invoiceLink,
+  sendPdfReceipt,
+  sendRenewalReceipt,
+} from "../refunds/receipts";
+import { reconcileRefund } from "../refunds/review";
 import {
   ITEM_FULL_PDF,
   ITEM_PRO_SUBSCRIPTION,
@@ -37,7 +44,12 @@ const sendConfirmationEmail = defineBoolean("SEND_CONFIRMATION_EMAIL", {
 export const stripeWebhook = onRequest(
   {
     cors: false,
-    secrets: [stripeSecretKey, stripeWebhookSecret, gaApiSecret],
+    secrets: [
+      stripeSecretKey,
+      stripeWebhookSecret,
+      gaApiSecret,
+      appEntitlementSecret,
+    ],
   },
   async (req, res) => {
     if (req.method !== "POST") {
@@ -61,13 +73,28 @@ export const stripeWebhook = onRequest(
         signature,
         stripeWebhookSecret.value(),
       );
-    } catch (err: any) {
-      logger.error("Webhook signature verification failed:", err.message);
-      res.status(400).send(`Webhook Error: ${err.message}`);
+    } catch {
+      logger.warn("Webhook signature verification failed");
+      res.status(400).send("Webhook signature verification failed");
       return;
     }
 
-    // This event is fired when we get a payment that was successfull
+    if (
+      event.type === "refund.created" ||
+      event.type === "refund.updated" ||
+      event.type === "refund.failed"
+    ) {
+      await reconcileRefund(stripe, event.data.object);
+    }
+
+    if (
+      sendConfirmationEmail.value() &&
+      (event.type === "checkout.session.completed" ||
+        event.type === "checkout.session.async_payment_succeeded")
+    ) {
+      await sendPdfReceipt(stripe, event.data.object);
+    }
+
     if (event.type === "invoice.payment_succeeded") {
       logger.info("Payment succeeded");
       const invoice = event.data.object as Stripe.Invoice;
@@ -213,17 +240,11 @@ async function getCustomer(
     ?.subscription as string;
 
   if (!customerEmail) {
-    logger.error(
-      "We need a customer email, otherwise we can not contact them",
-      customer,
-    );
+    logger.error("Subscription email missing");
     return;
   }
   if (!subscriptionId) {
-    logger.error(
-      "This invoice seems to have been triggered not by a subscription?",
-      invoice,
-    );
+    logger.error("Subscription missing from invoice");
     return;
   }
 
@@ -287,20 +308,47 @@ async function endOtherSubscriptions(customer: Customer) {
   }
 }
 
-async function persistCustomer(customer: Customer, plan: Plan) {
-  // can we do also just an update of fields? so existing fields are not overwritten?
-  await db.collection("subscriptions").doc(customer.id).set({
-    email: customer.email,
-    // For looking a subscriber up by the address however they type it (the
-    // iOS app's unlock, lookupActiveSubscriptionByEmail). Every renewal
-    // rewrites this document, so older ones get it within a month.
-    emailLower: customer.email.trim().toLowerCase(),
-    subscriptionId: customer.subscriptionId,
-    customerId: customer.id,
-    customerName: customer.name,
-    plan,
-    expiresAt: calculateExpirationDate(),
-    createdAt: new Date(),
+export async function persistCustomer(
+  customer: Customer,
+  plan: Plan,
+  invoice: Stripe.Invoice,
+  checkRefund = false,
+) {
+  const ref = db.collection("subscriptions").doc(customer.id);
+  return db.runTransaction(async (tx) => {
+    const current = (await tx.get(ref)).data();
+    // A replay cannot restore a refunded period, replace a later invoice or
+    // cause an old upgrade to end the customer's current subscription.
+    if (
+      current &&
+      (current.invoiceId === invoice.id ||
+        current.invoiceCreated > invoice.created)
+    )
+      return false;
+    const request = await tx.get(
+      db
+        .collection("refundRequests")
+        .where("purchase.source", "==", invoice.id)
+        .limit(1),
+    );
+    tx.set(ref, {
+      invoiceId: invoice.id,
+      invoiceCreated: invoice.created,
+      checkRefund,
+      refunded: request.docs[0]?.data().status === "succeeded",
+      email: customer.email,
+      // For looking a subscriber up by the address however they type it (the
+      // iOS app's unlock, lookupActiveSubscriptionByEmail). Every renewal
+      // rewrites this document, so older ones get it within a month.
+      emailLower: customer.email.trim().toLowerCase(),
+      subscriptionId: customer.subscriptionId,
+      customerId: customer.id,
+      customerName: customer.name,
+      plan,
+      expiresAt: calculateExpirationDate(),
+      createdAt: new Date(),
+    });
+    return true;
   });
 }
 
@@ -316,24 +364,27 @@ export async function handleInvoiceForSubscription(
   const customer = await getCustomer(invoice);
 
   if (customer) {
-    // Persist subscription to Firestore
-    // if the customer was already there, we just overwrite it with a new expriation date
     const plan = invoicePlan(invoice);
-    await persistCustomer(customer, plan);
-    if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
+    const receipt = sendConfirmationEmail.value()
+      ? await invoiceLink(getStripe(), invoice, customer.email)
+      : undefined;
+    const granted = await persistCustomer(customer, plan, invoice, !!receipt);
+    if (
+      granted &&
+      plan === "ultra" &&
+      invoice.billing_reason === "subscription_create"
+    ) {
       await endOtherSubscriptions(customer);
     }
 
-    logger.info("✅ Customer persisted to Firestore", {
-      id: customer.id,
-      email: customer.email,
-    });
     if (sendSubscriptionConfirmationMail) {
-      // Send subscription confirmation email
       await sendSubscriptionConfirmationEmail(
         customer,
         summarizeBilling(invoice),
+        receipt,
       );
+    } else if (receipt && invoice.billing_reason === "subscription_cycle") {
+      await sendRenewalReceipt(receipt, customer.email);
     }
   } else {
     logger.warn("Was not able to extract customer from invoice.");

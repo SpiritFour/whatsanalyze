@@ -363,6 +363,51 @@ export default {
     previewTabsLabel: "Vista previa",
     previewRegion: "Vista previa del chat",
   },
+  refund: {
+    title: "Solicitar un reembolso",
+    intro:
+      "Enviaremos un código al correo usado para la compra. Nuestro equipo revisa cada solicitud. El reembolso pone fin al acceso asociado a ese pago.",
+    send: "Recibir un código por correo",
+    sent: "Revisa el correo usado para la compra. El código de seis cifras es válido durante 15 minutos.",
+    code: "Código de verificación",
+    verify: "Verificar la compra",
+    resend: "Reenviar el código",
+    reason: "¿Por qué quieres un reembolso?",
+    select: "Elige un motivo",
+    note: "Explicación breve (opcional)",
+    privacy:
+      "Hasta 400 caracteres. No incluyas mensajes del chat, nombres ni datos de pago.",
+    submit: "Enviar solicitud",
+    received:
+      "Hemos recibido tu solicitud. La revisaremos y te comunicaremos la decisión por correo.",
+    duplicate:
+      "Ya recibimos una solicitud para este pago. Consulta tu correo para ver las novedades.",
+    recovered:
+      "El enlace caducó. Enviamos otro al correo utilizado para la compra.",
+    invalid: "Revisa el código o solicita otro.",
+    expired: "La verificación caducó. Solicita un código nuevo.",
+    unavailable:
+      "Si compraste directamente en la web, abre el enlace del correo de confirmación. Si compraste en el App Store o por PayPal, o si el enlace falla, contacta con soporte.",
+    retry:
+      "No pudimos confirmar el resultado. Comprueba tu conexión e inténtalo de nuevo.",
+    wait: "Espera antes de solicitar otro código.",
+    support: "Contactar con soporte",
+    cancel:
+      "Un reembolso no cancela tu suscripción. Para detener la renovación, gestiónala por separado.",
+    refunded:
+      "El reembolso puso fin al acceso asociado a este pago. Aún puedes gestionar la renovación.",
+    pdf: "PDF del chat completo",
+    subscription: "Suscripción",
+    renewal: "Renovación de suscripción",
+    reasons: {
+      technical: "Problema técnico",
+      dissatisfied: "Compra insatisfactoria",
+      accidental: "Compra por error",
+      renewal: "Renovación inesperada",
+      unrecognized: "No reconozco este pago",
+      other: "Otro",
+    },
+  },
   subscribePage: {
     title: "Descubre todo lo que la IA encontró en tu chat",
     subtitle:

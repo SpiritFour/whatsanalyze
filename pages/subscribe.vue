@@ -68,6 +68,8 @@
           </div>
         </div>
 
+        <RefundLink :token="refundToken" />
+
         <!-- A Stripe Pro subscriber can move up to Ultra at a lower first month. -->
         <div v-if="canUpgrade" class="ultra-box" data-testid="ultra-upgrade">
           <strong>{{
@@ -151,7 +153,22 @@
           sales pitch: at the bottom of the page, next to the restore form,
           it sat below the fold and the page looked like ordinary pricing.
         -->
-        <div v-if="linkError" class="error-banner link-error">
+        <div
+          v-if="refunded || subscriptionStore.subscription?.refunded"
+          class="error-banner"
+        >
+          {{ $t("refund.refunded") }}
+          <button
+            type="button"
+            class="secondary-btn"
+            :disabled="isPortalLoading"
+            @click="openCustomerPortal"
+          >
+            {{ $t("subscribePage.managePortal") }}
+          </button>
+          <p v-if="portalError">{{ portalError }}</p>
+        </div>
+        <div v-else-if="linkError" class="error-banner link-error">
           <strong>{{ linkError }}</strong>
           <span>{{ $t("subscribePage.linkErrorHint") }}</span>
         </div>
@@ -442,6 +459,8 @@ export default {
       successMessage: "",
       isPortalLoading: false,
       portalError: "",
+      refundToken: "",
+      refunded: false,
       /** Back from Stripe and not verified yet: show only the progress. */
       returningFromCheckout: false,
       /** The page the visitor came to subscribe from, to send them back to. */
@@ -713,6 +732,13 @@ export default {
             sessionId,
           });
           const session = res.data;
+          if (
+            session?.mode === "subscription" &&
+            session.payment_status === "paid" &&
+            session.subscription
+          ) {
+            this.refundToken = session.refundToken || "";
+          }
           if (session?.subscription) {
             this.subscriptionId = session.subscription;
           }
@@ -746,6 +772,10 @@ export default {
 
       this.error = "";
       this.linkError = "";
+      this.refunded = false;
+      // A manual restore may be for a different payment than the checkout
+      // that brought this browser here.
+      if (!afterCheckout) this.refundToken = "";
       this.successMessage = "";
       this.loading = true;
 
@@ -773,6 +803,8 @@ export default {
           // moment on the confirmation so they see it worked.
           if (afterCheckout && this.origin) {
             this.returningToPdf = confirmSubscribeForPdf(this.origin);
+            if (this.returningToPdf)
+              useState("pdf_refund_link").value = this.refundToken;
             this.redirecting = true;
             const origin = this.origin;
             forgetOrigin();
@@ -785,6 +817,8 @@ export default {
                 ? "email_link"
                 : "manual_code",
           );
+        } else if (result.message === "refunded") {
+          this.refunded = true;
         } else {
           this.reportFailure(
             result.message || this.$t("subscribePage.errorVerifyFailed"),

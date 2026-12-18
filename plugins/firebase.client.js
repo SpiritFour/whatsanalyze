@@ -40,6 +40,21 @@ export default defineNuxtPlugin(() => {
           const { httpsCallable, functions } = await loadFunctions();
           return httpsCallable(functions, name, options)(data);
         },
+        // Team review only. The callable receives the Firebase ID token
+        // through the existing SDK. Reviewer sessions never persist on disk.
+        async signInReviewer() {
+          const {
+            getAuth,
+            setPersistence,
+            inMemoryPersistence,
+            GoogleAuthProvider,
+            signInWithPopup,
+          } = await import("firebase/auth").catch(keepPage);
+          const auth = getAuth(app);
+          await setPersistence(auth, inMemoryPersistence);
+          await signInWithPopup(auth, new GoogleAuthProvider());
+          return () => auth.signOut();
+        },
         /** Adds a document to a collection; a Date is stored as a Timestamp. */
         async addDoc(path, data) {
           const { addDoc, collection, getFirestore } =

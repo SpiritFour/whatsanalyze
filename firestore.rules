@@ -85,6 +85,13 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Purchase verification, decisions, rate limits and the reviewer list
+    // are private to the Admin SDK. Even a reviewer uses a callable.
+    match /refundSettings/{id} { allow read, write: if false; }
+    match /refundChallenges/{id} { allow read, write: if false; }
+    match /refundLimits/{id} { allow read, write: if false; }
+    match /refundRequests/{id} { allow read, write: if false; }
+
     match /{document=**} {
       allow read, write: if false;
     }
