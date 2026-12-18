@@ -495,7 +495,7 @@
         </div>
         <AiReport v-if="report" :report="report" />
         <AiReadingRating
-          v-if="report && !isSample"
+          v-if="report && !isSample && fresh"
           :key="report.insights.summary"
           :report="report"
         />
@@ -841,6 +841,14 @@ onMounted(() => void refreshAllowance());
 
 const messages = ref<ChatMessage[] | null>(null);
 const insights = ref<ChatInsights | null>(null);
+/**
+ * The reading just made here, not one reopened from the library: only it is
+ * tracked as seen and asked to be rated.
+ */
+const freshInsights = shallowRef<ChatInsights | null>(null);
+const fresh = computed(
+  () => !!insights.value && insights.value === freshInsights.value,
+);
 const ranOn = ref<Mode | null>(null);
 const running = ref<Mode | null>(null);
 const progress = ref<AiProgress | null>(null);
@@ -1081,7 +1089,7 @@ watch(
 let upgrading = false;
 /**
  * Whether the reading on screen is seen, and read to its end: once each per
- * reading. Not for an earlier one picked from the history.
+ * reading. Not for one reopened from the library.
  */
 let reportObserver: IntersectionObserver | null = null;
 let endTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1092,7 +1100,7 @@ watch(
     reportObserver?.disconnect();
     reportObserver = null;
     clearTimeout(endTimer);
-    if (!shown || lookingBack.value) return;
+    if (!shown || !fresh.value) return;
     const section = document.getElementById("ai-report");
     const end = section?.querySelector(".report-disclaimer");
     if (!section || !end || !("IntersectionObserver" in window)) return;
@@ -1872,6 +1880,7 @@ async function run(mode: Mode, via?: "fallback") {
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
+    freshInsights.value = insights.value;
     // The share picture is drawn from the cloud's own words, before the
     // names went back in: kept beside the reading it belongs to.
     imageCard.value =
@@ -1895,6 +1904,7 @@ async function run(mode: Mode, via?: "fallback") {
     await nextTick();
     showWhereNext();
   } catch (err: any) {
+    upgrading = false;
     const message = String(err?.message ?? "unknown");
     // The page went mid-run and stopped the model: abandoned, not failed.
     if (unmounted || message === "stopped") return;
@@ -2002,6 +2012,7 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
       : onDeviceLanguage(language.value)
   ) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
+  freshInsights.value = insights.value;
   imageCard.value = null;
   // What the on-device model read: its own few parts, not the cloud's sample
   const read = readings.coverage?.[key!];
