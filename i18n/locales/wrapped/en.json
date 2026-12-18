@@ -456,7 +456,7 @@
       "you": "you",
       "picture": {
         "askTitle": "A picture of your chat for the end?",
-        "askText": "An AI reads your chat and draws it as an illustration you can share at the end. It only gets anonymized excerpts: names become “Person A”, phone numbers and links are removed. They go to OpenAI and aren't stored. Free.",
+        "askText": "An AI reads your chat and draws it as an illustration you can share at the end. It only gets anonymized excerpts: names become “Person A”, phone numbers and links are removed. They are sent to OpenAI. Free.",
         "yes": "Yes, draw it",
         "no": "No thanks",
         "drawing": "Drawing your picture…",

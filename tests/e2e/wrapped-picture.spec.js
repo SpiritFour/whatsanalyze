@@ -150,7 +150,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     ]);
     expect(events.find((e) => e.name === "ai_consent").params).toMatchObject({
       surface: "wrapped",
-      consent_version: "wrapped-picture-2",
+      consent_version: "wrapped-picture-3",
     });
     expect(
       events.find((e) => e.name === "wrapped_card_shared").params,
