@@ -493,9 +493,22 @@ useToolSchema({ faqItems: faq });
   color: rgba(255, 255, 255, 0.65);
 }
 
+// Beside the card, from its top: when a mode makes the card taller or
+// shorter, only what is below it moves (centred, the title jumped).
+@media (min-width: 1000px) {
+  .landing-page :deep(.chat-hero.chat-hero--side .chat-hero__side) {
+    grid-row: 3;
+    align-self: start;
+    margin-top: clamp(1rem, 3vh, 1.75rem);
+  }
+}
+
 // White like the upload box it holds in whole-chat mode.
+// minmax(0, 1fr): the saved-chat list's one-line labels widened the card
+// past a phone's screen.
 .reply-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   max-width: 600px;
   margin: 1.5rem auto 0;

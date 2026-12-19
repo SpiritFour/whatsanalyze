@@ -163,9 +163,14 @@ test.describe("what to reply", () => {
     await expect(
       page.locator("[data-testid=example-card]:not([aria-hidden=true])"),
     ).toHaveCount(1);
-    // The example's button goes back up to the paste box.
-    await page.getByTestId("example-start").click();
-    await expect(page.getByLabel("The message(s) you got")).toBeFocused();
+    // The example's button goes back up to the paste box (below it on a
+    // phone; beside it on a wide screen, where it has none).
+    if (test.info().project.name === "desktop") {
+      await expect(page.getByTestId("example-start")).toBeHidden();
+    } else {
+      await page.getByTestId("example-start").click();
+      await expect(page.getByLabel("The message(s) you got")).toBeFocused();
+    }
     await useChat.click();
     await expect(page.getByTestId("coach-you-are")).toContainText(
       "You are Bob Jones",

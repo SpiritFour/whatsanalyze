@@ -264,6 +264,11 @@ onBeforeUnmount(() => clearInterval(timer));
   &:focus-visible {
     background: #2ab89c;
   }
+
+  // Beside the box on a wide screen: nothing to go back up to.
+  @media (min-width: 1000px) {
+    display: none;
+  }
 }
 
 .bubble__why {
