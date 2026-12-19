@@ -333,7 +333,7 @@ test("who the message is from goes into the last message, not the system prompt"
   assert.equal(work.system, plain.system);
   assert.match(
     work.messages.at(-1).content,
-    /^The reader says the person they reply to is their boss or a colleague at work\./,
+    /^In the reader's own conversation, the person they reply to is their boss or a colleague at work\./,
   );
   // "other" adds nothing.
   const other = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
@@ -348,7 +348,7 @@ test("who the message is from goes into the last message, not the system prompt"
   });
   assert.match(
     partner.messages[0].content,
-    /^The reader says the person they reply to is their partner\.\nDraft to rewrite/,
+    /^In the reader's own conversation, the person they reply to is their partner\.\nDraft to rewrite/,
   );
   assert.equal(
     partner.system,

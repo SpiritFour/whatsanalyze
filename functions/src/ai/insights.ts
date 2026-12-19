@@ -487,12 +487,16 @@ export const REPLY_FOR = [
 ] as const;
 export type ReplyFor = (typeof REPLY_FOR)[number];
 const REPLY_FOR_LINES: Record<ReplyFor, string> = {
-  // The reader's own relation to the person they answer: "the message is
-  // from a friend" read as a friend's chat, and the coach declined it.
-  partner: "The reader says the person they reply to is their partner.",
-  friend: "The reader says the person they reply to is a friend of theirs.",
-  family: "The reader says the person they reply to is in their family.",
-  work: "The reader says the person they reply to is their boss or a colleague at work.",
+  // The reader's own relation to the person they answer, said as theirs:
+  // "the message is from a friend" (and "the person they reply to is a
+  // friend") read as a friend's chat, and the coach declined it.
+  partner:
+    "In the reader's own conversation, the person they reply to is their partner.",
+  friend:
+    "In the reader's own conversation, the person they reply to is their friend.",
+  family:
+    "In the reader's own conversation, the person they reply to is in their family.",
+  work: "In the reader's own conversation, the person they reply to is their boss or a colleague at work.",
   other: "",
 };
 
