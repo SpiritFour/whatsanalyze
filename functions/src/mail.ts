@@ -4,6 +4,7 @@ import { db } from "./firebase";
 import {
   subscriptionConfirmationMessage,
   type MailMessage,
+  type PurchaseHelp,
 } from "./mailMessages";
 export const emailBaseUrl = defineString("EMAIL_BASE_URL");
 
@@ -36,6 +37,8 @@ export type Customer = {
   id: string;
   subscriptionId: string;
 };
+
+export type PurchaseReceipt = PurchaseHelp & { mailId: string };
 
 /**
  * What the customer was charged and what happens next, straight from the
@@ -79,20 +82,25 @@ function buildSubscriptionLoginUrl(customer: Customer): string {
 export async function sendSubscriptionConfirmationEmail(
   customer: Customer,
   billing: SubscriptionBilling,
-  receipt?: { url: string; mailId: string },
+  receipt?: PurchaseReceipt,
 ): Promise<void> {
   const { email, name } = customer;
   try {
     const loginUrl = buildSubscriptionLoginUrl(customer);
-    const message = subscriptionConfirmationMessage({
-      refundUrl: receipt?.url,
-      customerName: name || "Subscriber",
-      loginUrl,
-      subscriptionId: customer.subscriptionId,
-      amountPaid: formatAmount(billing.amountPaidCents, billing.currency),
-      renewalAmount: formatAmount(billing.renewalAmountCents, billing.currency),
-      renewalDate: formatDate(billing.renewsAt),
-    });
+    const message = subscriptionConfirmationMessage(
+      {
+        customerName: name || "Subscriber",
+        loginUrl,
+        subscriptionId: customer.subscriptionId,
+        amountPaid: formatAmount(billing.amountPaidCents, billing.currency),
+        renewalAmount: formatAmount(
+          billing.renewalAmountCents,
+          billing.currency,
+        ),
+        renewalDate: formatDate(billing.renewsAt),
+      },
+      receipt,
+    );
     if (receipt) await queueReceipt(receipt.mailId, email, message);
     else await db.collection("mail").add({ to: email, message });
 

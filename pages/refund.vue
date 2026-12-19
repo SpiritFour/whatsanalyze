@@ -5,21 +5,10 @@
       <section class="refund-panel" :aria-busy="busy">
         <LazyRefundReview v-if="reviewId" :request-id="reviewId" />
         <template v-else>
-          <h1 ref="heading" tabindex="-1">{{ t("refund.title") }}</h1>
+          <h1 ref="heading" tabindex="-1">{{ pageTitle }}</h1>
           <p v-if="done" role="status">{{ t("refund." + done) }}</p>
-          <template v-else-if="token">
-            <template v-if="!sent">
-              <p>{{ t("refund.intro") }}</p>
-              <button
-                type="button"
-                class="primary"
-                :disabled="busy"
-                @click="sendCode"
-              >
-                {{ t("refund.send") }}
-              </button>
-            </template>
-            <form v-else-if="!proof" @submit.prevent="verify">
+          <template v-else-if="token && sent">
+            <form v-if="!proof" @submit.prevent="verify">
               <p>{{ t("refund.sent") }}</p>
               <label for="refund-code">{{ t("refund.code") }}</label>
               <input
@@ -72,13 +61,11 @@
               </button>
             </form>
           </template>
-          <p v-else-if="loaded">{{ t("refund.unavailable") }}</p>
-          <p v-if="error" class="error" role="alert">
-            {{ t("refund." + error) }}
-          </p>
-          <div class="help">
+          <p v-else-if="loaded && !token">{{ t("refund.unavailable") }}</p>
+          <div :class="{ help: !showHelp }">
+            <p v-if="showHelp">{{ t("refund.pdfHelp") }}</p>
             <p v-if="!pdfPayment">
-              {{ t("refund.cancel") }}
+              {{ t(showHelp ? "refund.subscriptionHelp" : "refund.cancel") }}
               <a
                 :href="localePath('/subscribe')"
                 target="_blank"
@@ -93,6 +80,22 @@
               }}</a>
             </p>
           </div>
+          <template v-if="token && !sent">
+            <h2 id="refund-request">{{ t("refund.title") }}</h2>
+            <p id="refund-intro">{{ t("refund.intro") }}</p>
+            <button
+              type="button"
+              class="primary"
+              aria-describedby="refund-request refund-intro"
+              :disabled="busy"
+              @click="sendCode"
+            >
+              {{ t("refund.send") }}
+            </button>
+          </template>
+          <p v-if="error" class="error" role="alert">
+            {{ t("refund." + error) }}
+          </p>
         </template>
       </section>
     </main>
@@ -107,11 +110,19 @@ const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { $firebase } = useNuxtApp();
 
+const reviewId = ref("");
+const sent = ref(false);
+const done = ref("");
+const showHelp = computed(() => !sent.value && !done.value && !reviewId.value);
+const pageTitle = computed(() =>
+  t(showHelp.value ? "refund.help" : "refund.title"),
+);
+
 // Strip the fragment before hydration, history tracking or any third-party
 // script. This route is opened from an ordinary link, never a router push.
 useHead({
   htmlAttrs: { lang: locale },
-  title: () => t("refund.title") + " – WhatsAnalyze",
+  title: () => pageTitle.value + " – WhatsAnalyze",
   meta: [
     { name: "robots", content: "noindex,nofollow" },
     { name: "referrer", content: "no-referrer" },
@@ -137,13 +148,10 @@ const reasons = [
 ];
 const heading = ref(null);
 const token = ref("");
-const reviewId = ref("");
 const loaded = ref(false);
 const busy = ref(false);
-const sent = ref(false);
 const proof = ref(null);
 const pdfPayment = ref(false);
-const done = ref("");
 const code = ref("");
 const reason = ref("");
 const note = ref("");
@@ -242,6 +250,13 @@ const submit = () =>
       font-weight: 750;
       line-height: 1.2;
       outline: none;
+    }
+    h2 {
+      border-top: 1px solid $wa-border;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      font-size: 1.25rem;
+      font-weight: 700;
     }
     p {
       margin: 1rem 0 0;

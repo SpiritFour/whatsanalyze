@@ -52,10 +52,16 @@ or the original payment provider.
 
 ## Buyer and reviewer flow
 
-- Links in the success UI and confirmation emails carry authenticated,
-  encrypted purchase references in a fragment. The localized page strips
-  it on load and skips analytics and error recording. A link works for
-  seven days. For up to 90 days from Checkout or invoice creation an
+- The PDF, first subscription and renewal receipts end with **Help with
+  your purchase** in the checkout language, in both HTML and plain text.
+  The same secondary link follows the main actions on the success screen.
+  There is no separate invitation email. Help includes PDF download and
+  subscription access tips, a support contact and **Request a refund**
+  on the same page. Reading the tips requires no code.
+- These links carry authenticated, encrypted purchase references in a
+  fragment. The localized page strips it on load and skips analytics
+  and error recording. A link works for seven days. For up to 90 days
+  from Checkout or invoice creation an
   expired link can send its replacement to the original purchase address.
   These limits govern link access, not refund policy. Use support for
   missing or older links. Never forward a link, code, customer note or chat.
@@ -97,8 +103,8 @@ another one. Signed events re-read [Stripe's current refund state](https://docs.
 A pending refund leaves access intact. For an unmatched payment, a failed
 or canceled refund, or an undelivered message, investigate privately and
 follow up with the buyer. Never reset a claim to force a retry. The review
-page and transactional mail use English. The buyer form follows the site
-language.
+page and transactional mail bodies use English. Receipt help links, the
+help page and the buyer form follow the site language.
 
 Set `enabled=false` first to stop new links, requests and decisions.
 Keep the inbox, webhook, entitlement checks and mail worker running for
@@ -137,6 +143,7 @@ pnpm test:generated
 E2E_PREBUILT=1 pnpm exec playwright test tests/e2e/refunds.spec.js
 ```
 
+The mail tests check the last link in both formats for each purchase type.
 The integration suite runs only with a `127.0.0.1` Firestore emulator host.
 It exercises client denials, rate limiting, code and grant reuse, concurrent
 decisions, signed events, interrupted approvals, duplicate notifications,

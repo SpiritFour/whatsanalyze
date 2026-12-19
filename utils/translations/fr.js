@@ -366,6 +366,11 @@ export default {
     previewRegion: "Aperçu de la discussion",
   },
   refund: {
+    help: "Aide pour votre achat",
+    pdfHelp:
+      "Vous ne trouvez pas votre PDF ? Vérifiez vos téléchargements ou sélectionnez à nouveau le même fichier de discussion dans l’onglet du paiement.",
+    subscriptionHelp:
+      "Pour rétablir votre accès, utilisez l’adresse e-mail et l’ID d’abonnement du message de confirmation.",
     title: "Demander un remboursement",
     intro:
       "Nous enverrons un code à l’adresse utilisée pour l’achat. Notre équipe examine chaque demande. Le remboursement met fin à l’accès lié à ce paiement.",

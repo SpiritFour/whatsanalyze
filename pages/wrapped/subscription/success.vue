@@ -30,7 +30,6 @@
         <p><strong>Status:</strong> {{ result.payment_status }}</p>
       </div>
 
-      <RefundLink :token="result.refundToken" />
       <div class="flex gap-4">
         <button
           class="py-2 px-4 rounded-md text-sm border-2 text-green-500 border-green-500 hover:bg-green-500 hover:text-white text-center"
@@ -45,6 +44,7 @@
           Continue to Wrapped
         </NuxtLink>
       </div>
+      <RefundLink :token="result.refundToken" />
     </div>
 
     <!--

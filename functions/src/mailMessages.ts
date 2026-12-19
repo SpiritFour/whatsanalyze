@@ -14,6 +14,53 @@ export const escapeHtml = (value: unknown): string =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
+export type PurchaseHelp = { url: string; locale: string };
+
+// Keep the receipt footer in the same language as the page it opens.
+const helpLabels: Record<string, string> = {
+  en: "Help with your purchase",
+  de: "Hilfe zum Kauf",
+  es: "Ayuda con tu compra",
+  fr: "Aide pour votre achat",
+  pt: "Ajuda com a sua compra",
+  it: "Assistenza per il tuo acquisto",
+  ja: "購入に関するヘルプ",
+  ko: "구매 관련 도움말",
+  "zh-hant": "購買相關協助",
+  hi: "खरीदारी में मदद",
+  he: "עזרה ברכישה",
+};
+
+function helpFooter(help?: PurchaseHelp) {
+  if (!help) return { text: "", html: "" };
+  const locale = Object.prototype.hasOwnProperty.call(helpLabels, help.locale)
+    ? help.locale
+    : "en";
+  const label = helpLabels[locale];
+  return {
+    text: `\n\n${label}\n${help.url}`,
+    html: `<p style="margin-top:24px"><a href="${escapeHtml(help.url)}" lang="${locale}" dir="auto" style="display:inline-block;font-size:14px;line-height:24px;color:#485856;text-decoration:underline">${escapeHtml(label)}</a></p>`,
+  };
+}
+
+export function purchaseReceiptMessage(
+  kind: "pdf" | "renewal",
+  help: PurchaseHelp,
+): MailMessage {
+  const footer = helpFooter(help);
+  const pdf = kind === "pdf";
+  const body = pdf
+    ? "We received your payment for the full chat PDF. Return to the tab where you paid to download it. If prompted, select the same chat export again. Please keep your chat private."
+    : "Your WhatsAnalyze subscription has renewed. To cancel, open Manage Subscription on the subscription page.";
+  return {
+    subject: pdf
+      ? "Your WhatsAnalyze PDF purchase"
+      : "Your WhatsAnalyze subscription renewal",
+    text: body + footer.text,
+    html: `<p>${escapeHtml(body)}</p>${footer.html}`,
+  };
+}
+
 export type SubscriptionConfirmation = {
   customerName: string;
   loginUrl: string;
@@ -21,7 +68,6 @@ export type SubscriptionConfirmation = {
   amountPaid: string;
   renewalAmount: string;
   renewalDate: string;
-  refundUrl?: string;
 };
 
 // The plan is sold as "WhatsAnalyze Pro" on /subscribe, and the restore form
@@ -30,7 +76,9 @@ export type SubscriptionConfirmation = {
 // amount, the renewal, and the way out.
 export function subscriptionConfirmationMessage(
   d: SubscriptionConfirmation,
+  help?: PurchaseHelp,
 ): MailMessage {
+  const footer = helpFooter(help);
   const e = Object.fromEntries(
     Object.entries(d).map(([k, v]) => [k, escapeHtml(v)]),
   ) as SubscriptionConfirmation;
@@ -41,19 +89,19 @@ export function subscriptionConfirmationMessage(
       <p>Your subscription has been successfully created.</p>
       <p>Thank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.</p>
       <p><a href="${e.loginUrl}">Open your account</a></p>
-      <p><small>If the link doesn't work, copy and paste this URL into your browser:<br/>${e.loginUrl}</small></p>
+      <p style="overflow-wrap:anywhere;word-wrap:break-word"><small>If the link doesn't work, copy and paste this URL into your browser:<br/>${e.loginUrl}</small></p>
       <h3>Your billing details</h3>
       <ul>
         <li>Charged today: ${e.amountPaid}</li>
         <li>Renews on ${e.renewalDate} for ${e.renewalAmount} per month</li>
-        <li>Subscription ID: ${e.subscriptionId}</li>
+        <li style="overflow-wrap:anywhere;word-wrap:break-word">Subscription ID: ${e.subscriptionId}</li>
       </ul>
       <p>You can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.</p>
-      ${e.refundUrl ? `<p><a href="${e.refundUrl}">Request a refund for this payment</a>. A request does not cancel renewal.</p>` : ""}
       <p>If you have any questions, just reply to this email.</p>
       <p>Best regards,<br/>WhatsAnalyze Team</p>
+      ${footer.html}
     </body></html>`,
-    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.${d.refundUrl ? `\n\nRequest a refund for this payment: ${d.refundUrl}\nA request does not cancel renewal.` : ""}\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team`,
+    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team${footer.text}`,
   };
 }
 

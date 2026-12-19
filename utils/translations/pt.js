@@ -365,6 +365,11 @@ export default {
     previewRegion: "Pré-visualização da conversa",
   },
   refund: {
+    help: "Ajuda com a sua compra",
+    pdfHelp:
+      "Não encontrou o PDF? Confira seus downloads ou selecione de novo o mesmo arquivo da conversa na aba em que pagou.",
+    subscriptionHelp:
+      "Para recuperar o acesso, use o endereço de e-mail e o ID da assinatura que constam na confirmação.",
     title: "Pedir reembolso",
     intro:
       "Vamos enviar um código para o e-mail usado na compra. Nossa equipe analisa cada pedido. O reembolso encerra o acesso referente a esse pagamento.",

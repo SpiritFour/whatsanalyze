@@ -362,6 +362,11 @@ export default {
     previewRegion: "Chat preview",
   },
   refund: {
+    help: "Help with your purchase",
+    pdfHelp:
+      "Missing your PDF? Check your downloads or select the same chat export again in the tab where you paid.",
+    subscriptionHelp:
+      "To restore your subscription, use the email address and subscription ID from your confirmation.",
     title: "Request a refund",
     intro:
       "We’ll send a code to the email used at checkout. Our team reviews every request. If approved, access for the refunded payment ends.",

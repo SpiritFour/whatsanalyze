@@ -364,6 +364,11 @@ export default {
     previewRegion: "Anteprima della chat",
   },
   refund: {
+    help: "Assistenza per il tuo acquisto",
+    pdfHelp:
+      "Non trovi il PDF? Controlla i download o seleziona di nuovo lo stesso file della chat nella scheda in cui hai pagato.",
+    subscriptionHelp:
+      "Per ripristinare l’accesso, usa l’indirizzo email e l’ID abbonamento che trovi nella conferma.",
     title: "Richiedi un rimborso",
     intro:
       "Invieremo un codice all’indirizzo usato per l’acquisto. Il nostro team esamina ogni richiesta. Il rimborso interrompe l’accesso legato a quel pagamento.",

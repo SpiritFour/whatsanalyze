@@ -68,8 +68,6 @@
           </div>
         </div>
 
-        <RefundLink :token="refundToken" />
-
         <!-- A Stripe Pro subscriber can move up to Ultra at a lower first month. -->
         <div v-if="canUpgrade" class="ultra-box" data-testid="ultra-upgrade">
           <strong>{{
@@ -130,6 +128,7 @@
             {{ $t("subscribePage.logout") }}
           </button>
         </div>
+        <RefundLink :token="refundToken" />
       </div>
 
       <!--

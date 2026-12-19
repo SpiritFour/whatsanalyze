@@ -7,7 +7,13 @@ import { emulator, sale, secret, settings, uid } from "./fixtures/refunds.mjs";
 
 const require = createRequire(import.meta.url);
 const { db } = require("../lib/firebase");
-const { DAY, digest, issueLink } = require("../lib/refunds/access");
+const {
+  DAY,
+  digest,
+  issueLink,
+  ownerOf,
+  readLink,
+} = require("../lib/refunds/access");
 const { customerAction } = require("../lib/refunds/customer");
 const {
   reviewAction,
@@ -36,6 +42,23 @@ const mailTo = async (to) =>
   (await db.collection("mail").where("to", "==", to).get()).docs.map(
     (doc) => doc.data().message,
   );
+
+async function checkReceipt(f) {
+  const mail = await mailTo(f.email);
+  assert.equal(mail.length, 1);
+  const { text, html } = mail[0];
+  const url = text.split("\n").at(-1);
+  assert.match(url, /\/de\/refund\/#purchase=[\w-]+$/);
+  assert.ok(text.endsWith("Hilfe zum Kauf\n" + url));
+  assert.ok(
+    html.includes(`href="${url}"`) && html.includes(">Hilfe zum Kauf</a>"),
+  );
+  const link = readLink(secret, url.split("#purchase=")[1]);
+  assert.equal(link.source, f.source);
+  assert.equal(link.owner, ownerOf(secret, f.email));
+  return mail[0];
+}
+
 const request = (f) => db.collection("refundRequests").doc(digest(f.pi.id));
 const buyer = (f, data) => customerAction(f.stripe, secret, data, f.source);
 const review = (f, action) =>
@@ -393,7 +416,7 @@ local(
       200,
     );
     assert.equal(await deliver(paid, f.session), 200);
-    assert.equal((await mailTo(f.email)).length, 1);
+    await checkReceipt(f);
     await submitted(f);
     await review(f, "approve");
     const refund = f.refunds[0];
@@ -423,14 +446,8 @@ local(
       const event = "invoice.payment_succeeded";
       assert.equal(await deliver(event, f.invoice), 200);
       assert.equal(await deliver(event, f.invoice), 200);
-      const mail = await mailTo(f.email);
-      assert.equal(mail.length, 1);
-      assert.match(mail[0].html, /\/de\/refund\/#purchase=/);
-      assert.match(mail[0].text, /\/de\/refund\/#purchase=/);
-      assert.equal(
-        mail[0].text.includes(f.subscription),
-        kind === "subscription",
-      );
+      const mail = await checkReceipt(f);
+      assert.equal(mail.text.includes(f.subscription), kind === "subscription");
       assert.equal(f.calls.length, 0);
     }
   },

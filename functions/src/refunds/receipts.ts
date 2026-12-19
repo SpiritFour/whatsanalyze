@@ -1,8 +1,13 @@
 import type Stripe from "stripe";
 import * as logger from "firebase-functions/logger";
 import { db } from "../firebase";
-import { emailBaseUrl, queueReceipt } from "../mail";
-import { escapeHtml, replyAddress, type MailMessage } from "../mailMessages";
+import { emailBaseUrl, queueReceipt, type PurchaseReceipt } from "../mail";
+import {
+  escapeHtml,
+  purchaseReceiptMessage,
+  replyAddress,
+  type MailMessage,
+} from "../mailMessages";
 import { appEntitlementSecret } from "../ai/credentials";
 import { opaqueId } from "../app/entitlement";
 import { validateOrigin } from "../stripe/common";
@@ -70,6 +75,7 @@ function link(source: string, email: string, locale: string, created: number) {
   const token = issueLink(secret, source, email, recoverUntil);
   return {
     token,
+    locale,
     url: refundUrl(token, locale),
     mailId: opaqueId(secret, "refund-receipt", source),
   };
@@ -167,27 +173,17 @@ export async function sendPdfReceipt(
     await queueReceipt(
       receipt.mailId,
       full.customer_details!.email!,
-      message(
-        "Your WhatsAnalyze PDF purchase",
-        "Your PDF payment was received. To request a refund, verify your purchase email. Please keep your chat private.",
-        receipt.url,
-        "Request a refund for this payment",
-      ),
+      purchaseReceiptMessage("pdf", receipt),
     );
 }
 
 export async function sendRenewalReceipt(
-  receipt: { mailId: string; url: string },
+  receipt: PurchaseReceipt,
   email: string,
 ) {
   await queueReceipt(
     receipt.mailId,
     email,
-    message(
-      "Your WhatsAnalyze subscription renewal",
-      "Your subscription payment was received. A refund request does not stop future payments. To cancel, open Manage Subscription on the subscription page.",
-      receipt.url,
-      "Request a refund for this payment",
-    ),
+    purchaseReceiptMessage("renewal", receipt),
   );
 }

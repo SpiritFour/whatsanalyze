@@ -33,10 +33,26 @@ test("a private link needs verification and a deliberate submission @mobile @ios
   const code = await stubCallable(page, "requestRefund", { status: "sent" });
   await page.goto(receipt);
   await expect(page).toHaveURL(/\/refund\/$/);
+  const panel = page.locator(".refund-panel");
+  await expect(panel.getByRole("heading", { level: 1 })).toHaveText(
+    "Help with your purchase",
+  );
+  await expect(panel).toContainText("Check your downloads");
+  await expect(panel).toContainText("subscription ID");
+  await expect(
+    panel.getByRole("link", { name: "Contact support" }),
+  ).toHaveAttribute("href", "mailto:support@whatsanalyze.com");
+  await expect(panel.getByRole("heading", { level: 2 })).toHaveText(
+    "Request a refund",
+  );
+  await screenFits(page);
   expect(code).toHaveLength(0);
   expect(requests.some((url) => url.includes(token))).toBe(false);
   await expect(page.locator("select#refund-reason")).toHaveCount(0);
   await page.getByRole("button", { name: "Email me a code" }).click();
+  await expect(panel.getByRole("heading", { level: 1 })).toHaveText(
+    "Request a refund",
+  );
   await expect(page.getByLabel("Verification code")).toBeVisible();
   expect(code[0].postDataJSON().data).toEqual({
     action: "code",
@@ -132,6 +148,61 @@ test("a verified PDF request can omit the note and has no renewal prompt", async
   await expect(portal).toHaveCount(0);
 });
 
+test("German purchase help leads straight to verification on a narrow phone @phone-only @mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await stubCallable(page, "getCheckoutSession", {
+    ...paidSession,
+    refundToken: token,
+  });
+  await page.goto("/de/?session_id=cs_example&payment_success=true");
+  const link = page.getByRole("link", { name: "Hilfe zum Kauf" });
+  await expect(link).toHaveAttribute("href", "/de" + receipt);
+  await expect(link).toHaveAttribute("target", "_blank");
+  const [help] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+  const panel = help.locator(".refund-panel");
+  await expect(panel.getByRole("heading", { level: 1 })).toHaveText(
+    "Hilfe zum Kauf",
+  );
+  await expect(help).toHaveURL(/\/de\/refund\/$/);
+  await expect(
+    panel.getByRole("link", { name: "Abo verwalten" }),
+  ).toHaveAttribute("href", "/de/subscribe/");
+  await expect(
+    panel.getByRole("link", { name: "Support kontaktieren" }),
+  ).toHaveAttribute("href", "mailto:support@whatsanalyze.com");
+  await expect(panel.getByRole("heading", { level: 2 })).toHaveText(
+    "Erstattung anfragen",
+  );
+  await screenFits(help);
+  const code = await stubCallable(help, "requestRefund", { status: "sent" });
+  await help.getByRole("button", { name: "Code per E-Mail erhalten" }).click();
+  await help.getByLabel("Bestätigungscode").fill("123456");
+  expect(code[0].postDataJSON().data).toEqual({
+    token,
+    action: "code",
+    locale: "de",
+  });
+  await stubCallable(help, "requestRefund", {
+    status: "verified",
+    grant,
+    ...purchase,
+    kind: "pdf",
+  });
+  await help.getByRole("button", { name: "Kauf bestätigen" }).click();
+  await expect(panel.getByRole("heading", { level: 1 })).toHaveText(
+    "Erstattung anfragen",
+  );
+  await expect(
+    help.getByLabel("Warum möchtest du eine Erstattung?"),
+  ).toBeVisible();
+  await expect(
+    help.getByRole("button", { name: "Anfrage senden" }),
+  ).toBeVisible();
+  await screenFits(help);
+});
+
 test("expired link recovery keeps the buyer address private @mobile", async ({
   page,
 }) => {
@@ -167,7 +238,7 @@ test("missing and unsupported links never start a refund", async ({ page }) => {
 test("purchase-specific links appear only when returned by a paid checkout @mobile", async ({
   page,
 }) => {
-  const link = page.getByRole("link", { name: "Request a refund" });
+  const link = page.getByRole("link", { name: "Help with your purchase" });
   await stubCallable(page, "getCheckoutSession", paidSession);
   await page.goto("/?session_id=cs_example&payment_success=true");
   await expect(page.getByText(/Your full chat PDF is paid/)).toBeVisible();
@@ -180,6 +251,8 @@ test("purchase-specific links appear only when returned by a paid checkout @mobi
   await page.goto("/?session_id=cs_test&payment_success=true");
   await expect(link).toHaveAttribute("href", receipt);
   await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(link).toHaveCSS("text-decoration-line", "underline");
+  await expect(page.getByText("Request a refund")).toHaveCount(0);
   const session = {
     ...paidSession,
     mode: "subscription",
@@ -190,8 +263,12 @@ test("purchase-specific links appear only when returned by a paid checkout @mobi
   await stubCallable(page, "verifySubscription", activeSubscription());
   await page.goto("/subscribe/?session_id=cs_subscription");
   await expect(link).toHaveAttribute("href", receipt);
+  await expect(page.locator(".active-card > a:last-child")).toHaveText(
+    "Help with your purchase",
+  );
   await page.goto("/wrapped/subscription/success/?session_id=cs_subscription");
   await expect(link).toHaveAttribute("href", receipt);
+  await expect(page.getByText("Request a refund")).toHaveCount(0);
 });
 
 test("restoring another subscription never reuses a previous receipt", async ({
@@ -215,7 +292,7 @@ test("restoring another subscription never reuses a previous receipt", async ({
   await page.locator(".restore-form button[type=submit]").click();
   await expect(page.locator(".active-card")).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Request a refund" }),
+    page.getByRole("link", { name: "Help with your purchase" }),
   ).toHaveCount(0);
 });
 

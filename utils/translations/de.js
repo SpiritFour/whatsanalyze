@@ -363,6 +363,11 @@ export default {
     previewRegion: "Chat-Vorschau",
   },
   refund: {
+    help: "Hilfe zum Kauf",
+    pdfHelp:
+      "PDF nicht gefunden? Prüfe deine Downloads oder wähle im Tab, in dem du bezahlt hast, denselben Chat-Export erneut aus.",
+    subscriptionHelp:
+      "Mit der E-Mail-Adresse und der Abo-ID aus deiner Bestätigung kannst du deinen Zugang wiederherstellen.",
     title: "Erstattung anfragen",
     intro:
       "Wir senden einen Code an die beim Kauf verwendete E-Mail-Adresse. Unser Team prüft jede Anfrage. Bei einer Erstattung endet der Zugang für diese Zahlung.",
