@@ -6,10 +6,10 @@
  * components/situations/what-to-reply/examples.json.
  *
  *   partner, work, friend: the paste box (kind "paste", utils/ai/pasteReply)
- *   chat: reply help on the whole made-up chat
- *         tests/fixtures/reply-examples/tom-and-mia.txt, as Mia, answering
- *         Tom's last message (kind "reply"), so its "Why" only says what
- *         that chat shows
+ *   chat: reply help on the whole made-up chat, in the locale's language
+ *         (tests/fixtures/reply-examples/tom-and-mia[.<locale>].txt), as
+ *         Mia, answering Tom's last message (kind "reply"), so its "Why"
+ *         only says what that chat shows
  *
  * Redo them when the prompts change. Dev only, never production:
  *
@@ -26,7 +26,12 @@ import { esbuild, tildePlugin } from "./server.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = join(ROOT, "components/situations/what-to-reply/examples.json");
-const CHAT = join(ROOT, "tests/fixtures/reply-examples/tom-and-mia.txt");
+/** The made-up chat in the locale's language (English: no suffix). */
+const chatFile = (language) =>
+  join(
+    ROOT,
+    `tests/fixtures/reply-examples/tom-and-mia${language === "en" ? "" : `.${language}`}.txt`,
+  );
 const DEV_URL = "https://us-central1-whatsanalyze-wrapped.cloudfunctions.net";
 
 const arg = (name) => {
@@ -119,8 +124,10 @@ async function pasteExample(key, input, language) {
   return { paste, ...site.splitWhy(site.restoreNames(text, request.names)) };
 }
 
-const parsedChat = await site.parseChatFile(readFileSync(CHAT, "utf8"));
 async function chatExample(input, language) {
+  const parsedChat = await site.parseChatFile(
+    readFileSync(chatFile(language), "utf8"),
+  );
   const { digest, names, anonymize, messages } = site.buildDigest(
     parsedChat.messages,
     site.CLOUD_TRANSCRIPT_CHARS,
