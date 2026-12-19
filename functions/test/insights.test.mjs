@@ -333,7 +333,7 @@ test("who the message is from goes into the last message, not the system prompt"
   assert.equal(work.system, plain.system);
   assert.match(
     work.messages.at(-1).content,
-    /^The message is from their boss or a colleague at work\./,
+    /^The reader says the person they reply to is their boss or a colleague at work\./,
   );
   // "other" adds nothing.
   const other = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
@@ -348,7 +348,7 @@ test("who the message is from goes into the last message, not the system prompt"
   });
   assert.match(
     partner.messages[0].content,
-    /^The message is from their partner\.\nDraft to rewrite/,
+    /^The reader says the person they reply to is their partner\.\nDraft to rewrite/,
   );
   assert.equal(
     partner.system,
@@ -479,7 +479,7 @@ test("another version is asked to differ from the earlier ones, in the last mess
   assert.equal(again.system, first.system);
   assert.match(
     again.messages.at(-1).content,
-    /clearly different version than these earlier suggestions: other wording, same intent\.\n"""\nSure, I can cover it\.\n"""$/,
+    /clearly different version than these earlier suggestions: other wording, same intent\. Don't mention them in the explanation\.\n"""\nSure, I can cover it\.\n"""$/,
   );
   const pasted = {
     ...idDigest,

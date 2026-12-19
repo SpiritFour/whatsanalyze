@@ -487,10 +487,12 @@ export const REPLY_FOR = [
 ] as const;
 export type ReplyFor = (typeof REPLY_FOR)[number];
 const REPLY_FOR_LINES: Record<ReplyFor, string> = {
-  partner: "The message is from their partner.",
-  friend: "The message is from a friend.",
-  family: "The message is from a family member.",
-  work: "The message is from their boss or a colleague at work.",
+  // The reader's own relation to the person they answer: "the message is
+  // from a friend" read as a friend's chat, and the coach declined it.
+  partner: "The reader says the person they reply to is their partner.",
+  friend: "The reader says the person they reply to is a friend of theirs.",
+  family: "The reader says the person they reply to is in their family.",
+  work: "The reader says the person they reply to is their boss or a colleague at work.",
   other: "",
 };
 
@@ -535,7 +537,7 @@ const previousLines = (previous?: string[]) =>
   previous?.length
     ? [
         "",
-        "Write a clearly different version than these earlier suggestions: other wording, same intent.",
+        "Write a clearly different version than these earlier suggestions: other wording, same intent. Don't mention them in the explanation.",
         ...previous.map((reply) => `"""\n${reply}\n"""`),
       ]
     : [];
