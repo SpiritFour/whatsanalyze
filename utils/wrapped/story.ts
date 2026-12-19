@@ -50,6 +50,11 @@ export interface StoryContext {
     /** The reader's name in the chat, or null when it isn't known. */
     name: ComputedRef<string | null>;
   };
+  /**
+   * Opens the upload over somebody else's story, at the export steps, for
+   * a Wrapped of the reader's own.
+   */
+  makeYours?: () => void;
 }
 
 export const STORY_CONTROLS: InjectionKey<StoryControls> =

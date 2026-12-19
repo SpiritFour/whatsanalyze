@@ -164,7 +164,10 @@ test.describe("the Wrapped story", () => {
     await stepTo(otherPerson, makeYours);
     await expect(otherPerson.getByTestId("whatsapp-link")).toHaveCount(0);
     await makeYours.click();
-    await expect(otherPerson).toHaveURL(/\/wrapped\/$/);
+    // Their own starts over the story, at the export steps
+    // (wrapped-recipient.spec.js)
+    await expect(otherPerson.getByTestId("upload-flow")).toBeVisible();
+    await expect(otherPerson).toHaveURL(/\/wrapped\/results\/?\?.*#s=/);
   });
 
   test("copies the link before the story is uploaded", async ({ page }) => {

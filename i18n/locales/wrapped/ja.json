@@ -657,7 +657,10 @@
         "withLinkNote": "投稿を見た人は誰でも、名前やメッセージを含めてストーリーを開けます。",
         "linkCopiedHint": "iPhone では共有するときにリンクがコピーされます。画像の下に貼り付けてください。",
         "linkCopiedPaste": "リンクをコピーしました。画像の下に貼り付けてください。",
+        "sendLink": "続けてリンクを送る",
         "makeYours": "自分の Wrapped を作る",
+        "yourTurn": "次はあなたの番。どのチャットが意外な結果になりそうですか？",
+        "phoneOnly": "WhatsApp のチャットはスマホからしかエクスポートできません。チャットのあるスマホでこのリンクを開いてください。",
         "sampleNote": "これはサンプルのチャットでした。あなたのチャットも、エクスポート 1 回で作れます。",
         "shareText": "私たちの WhatsApp Wrapped {year} 👀 あなたも作ってみて：",
         "linkText": "チャットを Wrapped にしました 👀 どちらが多く送っているか当てられますか？",
@@ -746,6 +749,9 @@
     "description": "無料の WhatsApp Wrapped {year}：タップして読み進める、チャットの振り返りです。誰がよく話すか、文章の年齢、役割、連続記録、一番の絵文字を、共有できるカードとともにご覧いただけます。ブラウザ内で動作します。",
     "resultsTitle": "あなたの WhatsApp Wrapped ストーリー",
     "resultsDescription": "あなたのパーソナルな WhatsApp Wrapped、一年の振り返りストーリーをご覧ください。",
+    "shareTitle": "あなたへの WhatsApp Wrapped 👀",
+    "shareDescription": "チャットの一年をタップで振り返り：どちらが多く送るか、文章の年齢、それぞれの役割。自分の分も無料で作れます。",
+    "shareImageAlt": "WhatsApp Wrapped：チャットの一年をタップで読むストーリー",
     "h1": "WhatsApp Wrapped {year}"
   },
   "wrappedFaq": {

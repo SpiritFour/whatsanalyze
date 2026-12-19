@@ -826,7 +826,6 @@ export default {
       "WhatsAnalyze no es un asesor de inmigración ni un despacho de abogados. Los requisitos varían según el país y el caso: confírmalos siempre con tu abogado o la autoridad correspondiente.",
   },
   wrappedAiTeaser: {
-    text: "Elige una pregunta y sube la misma exportación del chat en la página siguiente.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "¿Quieres más que números? La IA lee el mismo chat y te dice quién se esfuerza más, cuál es el ambiente y qué se repite.",
