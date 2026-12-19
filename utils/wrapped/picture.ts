@@ -144,18 +144,39 @@ export function wrappedImageCard(data: Highlights): ImageCard | null {
 
 /**
  * The reader's answer, kept so they are asked once. A new version of the
- * question (what is sent, or to whom) asks again.
+ * question (what is sent, to whom, or what is promised about it) asks again.
+ * 3: no longer says the excerpts aren't stored, only that they go to OpenAI.
  */
-export const PICTURE_CONSENT_VERSION = "wrapped-picture-2";
+export const PICTURE_CONSENT_VERSION = "wrapped-picture-3";
+/** Versions of the question asked before the picture test began. */
+const EARLIER_CONSENT_VERSIONS = ["wrapped-picture-2"];
 const CONSENT_KEY = "whatsanalyze_wrapped_picture";
 
-export function readPictureConsent(): boolean | null {
+function savedPictureConsent(): { granted?: boolean; version?: string } | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null");
-    return saved?.version === PICTURE_CONSENT_VERSION ? !!saved.granted : null;
+    return JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null");
   } catch {
     return null;
   }
+}
+
+export function readPictureConsent(): boolean | null {
+  const saved = savedPictureConsent();
+  return saved?.version === PICTURE_CONSENT_VERSION ? !!saved.granted : null;
+}
+
+/**
+ * The question was answered on this device, in this version or an earlier
+ * one. The picture test keeps whoever answered before it began in their own
+ * group (utils/wrapped/pictureTest.js), whatever version they saw; asking
+ * them again does not move them into the comparison.
+ */
+export function answeredPictureBefore(): boolean {
+  const version = savedPictureConsent()?.version;
+  return (
+    version === PICTURE_CONSENT_VERSION ||
+    EARLIER_CONSENT_VERSIONS.includes(version ?? "")
+  );
 }
 
 export function rememberPictureConsent(granted: boolean) {
