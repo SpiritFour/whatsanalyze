@@ -314,11 +314,11 @@ test("a paste from two people says which side is the reader's", () => {
   };
   assert.match(
     buildCoachPrompt(two, "en", "paste", ask("")).system,
-    /the reader is the one who did not write the last line/,
+    /Reply to the newest message from the other person/,
   );
   assert.doesNotMatch(
     buildCoachPrompt(one, "en", "paste", ask("")).system,
-    /did not write the last line/,
+    /newest message from the other person/,
   );
 });
 
@@ -512,8 +512,11 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   // The one label for its language, not a list to pick from.
   assert.match(withDraft.system, /starting with "Por qué:"/);
   assert.match(withDraft.system, /never confrontational/);
-  // A yes-or-no question: a yes it says it assumed.
-  assert.match(withDraft.system, /assume yes, and say in the explanation/);
+  // A yes-or-no question: the cooperative answer, said as assumed.
+  assert.match(
+    withDraft.system,
+    /choose the friendly, cooperative answer \(yes to an invitation, no to "are you mad at me\?"\) and say in the explanation what you assumed/,
+  );
   assert.deepEqual(withDraft.messages, [
     {
       role: "user",

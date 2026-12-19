@@ -558,14 +558,14 @@ function buildPastePrompt(
     // the reader's, or the reply answers their own message.
     ...(digest.participants?.length === 2
       ? [
-          "Two people wrote these lines: the reader is the one who did not write the last line, so the other person's lines are the ones to answer.",
+          "Two people wrote these lines. Reply to the newest message from the other person (who wrote the last line), as the person who wrote the other lines: those are the reader's own messages, never the ones to answer.",
         ]
       : []),
     "",
     draft
       ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."
       : "The reader has no draft. Start with a short, natural reply they could send as it is, in a friendly everyday tone.",
-    "If they ask a yes-or-no question, assume yes, and say in the explanation that you did, so the reader can add a draft with a no instead.",
+    'For a yes-or-no question, choose the friendly, cooperative answer (yes to an invitation, no to "are you mad at me?") and say in the explanation what you assumed, so the reader can add a draft if it\'s otherwise.',
     "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
     // The page's language can differ from the chat's: a German message gets
