@@ -2744,10 +2744,8 @@ export default {
     ogTitle: "¿Qué le respondo? Pega el mensaje y recibe una respuesta",
     ogDescription:
       "Pega el mensaje que te enviaron y recibe al instante una sugerencia de respuesta, sin exportar el chat. Añade tu borrador y la IA lo hace más tranquilo y claro. Para una respuesta que conoce todo tu chat de WhatsApp, sube el chat.",
-    heroEyebrow: "Ayuda para responder",
     heroTitle: "¿Qué le respondo?",
     heroSubtitle: "Pega el mensaje y recibe una respuesta lista para enviar.",
-    heroNote: "Algunas respuestas gratis en la nube · Más con Pro",
     offerChat: "Ayuda para responder a {name}",
     offerGroup: "Ayuda para responder en {name}",
     exampleBadge: "Ejemplos · todas las personas son ficticias",
@@ -2770,99 +2768,24 @@ export default {
       "¡Qué bien saber de ti! La verdad es que te he echado de menos esta semana. El sábado me va bien, ¿en el sitio de siempre?",
     exampleWhy:
       "Por qué: tu borrador dice que te sentiste de lado, y eso vale la pena decirlo. En vuestro chat, Tom se abre cuando dices cómo te sientes, mientras que tras el sarcasmo solía venir un día de silencio. Así mantienes tu mensaje y le das algo a lo que responder.",
-    showEyebrow: "Lo que tu chat puede mostrar",
-    showTitle: "Ayuda que conoce vuestra forma de hablar",
-    showText:
-      "La IA trabaja con tu chat, no con una plantilla: fragmentos anonimizados de todo el chat, siempre con los mensajes más recientes.",
-    show1Title: "Cómo escribís",
-    show1Text:
-      "La respuesta sigue cómo escribes en este chat: tu largo habitual, tus palabras y tus emojis.",
-    show2Title: "Tu borrador, más tranquilo y claro",
-    show2Text:
-      "Escribe lo que quieres decir. El coach mantiene lo que quieres transmitir y te lo devuelve más tranquilo y claro, con tu voz.",
-    show3Title: "Una nota sobre el porqué",
-    show3Text:
-      "Cada sugerencia trae una nota breve sobre qué cambió y por qué, señalando cómo suele ir vuestro chat.",
-    show4Title: "¿No estás en el chat?",
-    show4Text:
-      "¿Ayudas a alguien con su chat? Di que no estás en él, y la respuesta se escribe para quien vaya a contestar.",
-    stepsEyebrow: "Cómo llegar",
-    stepsTitle: "Para una respuesta que conoce todo tu chat",
-    step1Title: "Sube tu chat",
-    step1Text:
-      "Exporta el chat de WhatsApp sin archivos, después de que llegue el mensaje que quieres responder, y suéltalo arriba en «{chat}». Se lee en tu navegador.",
-    step2Title: "Di quién eres",
-    step2Text:
-      "Para que la respuesta se escriba como tuya. ¿Ayudas a otra persona? Di que no estás en el chat.",
-    step3Title: "Elige el mensaje y recibe la respuesta",
-    step3Text:
-      "El mensaje que pegaste, o si no el más reciente, ya está elegido. Toca otro para cambiarlo, añade tu borrador si lo tienes y toca «{reply}».",
-    plansTitle: "Qué es gratis y qué necesita Pro",
-    plan1Title: "Un mensaje pegado: gratis",
-    plan1Text:
-      "Unas cuantas respuestas a un mensaje pegado son gratis cada día, sin exportar nada.",
-    plan2Title: "El chat completo: pruébalo gratis",
-    plan2Text:
-      "Unas cuantas respuestas al día con el chat completo también son gratis, a partir de fragmentos anonimizados.",
-    plan3Title: "Pro: {price} al mes",
-    plan3Text:
-      "Más respuestas cada día, a un mensaje pegado o con el chat completo.",
-    ownWordsEyebrow: "Tus palabras",
-    ownWordsTitle: "Envíalo con tus propias palabras",
-    ownWordsText:
-      "Una sugerencia es un punto de partida, no un guion. La gente nota cuando un mensaje no suena a quien lo envía, y una respuesta que parece escrita por una máquina puede sentar distinto. Quédate con lo que te sirva, cambia lo que no, y envíalo como tú lo dirías.",
-    limitsEyebrow: "Límites honestos",
-    limitsTitle: "Lo que no puede hacer",
-    limit1Title: "Patrones, no veredictos",
-    limit1Text:
-      "El coach puede decir cómo suele ir vuestro chat. No puede saber qué siente la otra persona ni qué hará después.",
-    limit2Title: "Solo lo que está escrito",
-    limit2Text:
-      "La IA lee fragmentos de todo tu chat, siempre con los mensajes más recientes. Las notas de voz, fotos y stickers no se leen.",
-    limit3Title: "Un chat corto dice poco",
-    limit3Text:
-      "Con pocos mensajes hay poco en qué apoyarse, y las sugerencias se acercan a consejos generales.",
-    limit4Title: "La IA se equivoca",
-    limit4Text:
-      "Puede pasar por alto la ironía, las bromas internas o cualquier cosa que pasara fuera del chat. Tu situación la conoces tú mejor que nadie.",
-    privacyEyebrow: "Privado por defecto",
-    privacyTitle: "Tu chat sigue siendo tuyo",
-    privacyText:
-      "Un chat exportado también contiene los mensajes de la otra persona, así que se trata con cuidado.",
-    privacy1Title: "Guardado solo en este dispositivo",
-    privacy1Text:
-      "Tu chat se guarda en este navegador para que puedas volver, nunca en nuestros servidores. ¿No lo quieres? Elige «{dontKeep}» bajo el cuadro de subida en «{chat}».",
-    privacy2Title: "Lo pegado es solo eso",
-    privacy2Text:
-      "Con un mensaje pegado solo se envía lo que pegas y tu borrador, quitando antes los nombres de quien escribe, números, emails y enlaces.",
-    privacy3Title: "Anonimizado para la nube",
-    privacy3Text:
-      "Con el chat completo, la IA en la nube recibe solo fragmentos anonimizados y tu borrador: los nombres del chat se sustituyen y se quitan teléfonos, emails, enlaces e IBAN. El proveedor de IA no entrena con ellos.",
-    supportEyebrow: "Cuando es serio",
-    supportTitle: "Algunos mensajes necesitan más que una buena respuesta",
-    supportText:
-      "Si un mensaje o tu borrador apunta a abuso, amenazas o autolesiones, no se escribe ninguna respuesta. En su lugar aparecen recursos de ayuda. No detecta todo, así que si no te sientes a salvo, pide ayuda ahora.",
-    supportDevice:
-      "En un dispositivo compartido, elige «{dontKeep}» bajo el cuadro de subida en «{chat}» para que el chat no se guarde en este navegador. Un chat guardado se puede olvidar en cualquier momento desde «{saved}».",
     faqTitle: "Preguntas sobre la ayuda para responder",
-    faq1Q: "¿Puede una IA decirme qué responder?",
+    privacyLine:
+      "Tu chat se lee en tu navegador y se guarda solo en este dispositivo.",
+    faq1Q: "¿La IA puede decirme qué responder?",
     faq1A:
-      "Sí. Pega el mensaje que recibiste en el cuadro de arriba y recibe una respuesta lista para enviar, o añade tu borrador y recíbelo más tranquilo y claro, con una breve nota de por qué. Para una respuesta que conoce todo tu chat, súbelo: así el coach trabaja con cómo os habláis. La respuesta sigue siendo tuya: cambia lo que no suene a ti antes de enviarla.",
+      "Sí. Pega el mensaje que recibiste y obtén una respuesta lista para enviar, con una breve explicación. Añade tu borrador y te lo devuelve más tranquilo y claro.",
     faq2Q: "¿Es gratis?",
     faq2A:
-      "Sí. Unas cuantas respuestas a un mensaje pegado son gratis cada día, y unas cuantas con el chat completo también. Con Pro ({price} al mes) tienes más respuestas cada día.",
-    faq3Q: "¿Ve la IA el mensaje que me acaba de llegar?",
+      "Sí: unas cuantas respuestas a un mensaje pegado son gratis cada día, y unas cuantas con el chat completo también. Pro ({price} al mes) te da más.",
+    faq3Q: "¿Se sube mi mensaje o mi chat?",
     faq3A:
-      "Si lo pegas en el cuadro de arriba, sí: es lo único que ve, sin exportar nada. Para una respuesta con contexto, exporta el chat después de que llegara el mensaje y súbelo. La IA lee fragmentos de todo el chat e incluye siempre los mensajes más recientes.",
-    faq4Q: "¿Se sube mi chat?",
+      "Al pegar, solo se envían el mensaje y tu borrador, quitando antes los nombres de quien escribe, números, emails y enlaces. Un chat completo se lee en tu navegador y solo van fragmentos anonimizados a la IA en la nube; el proveedor no entrena con ellos. Para no guardarlo en este dispositivo, elige «{dontKeep}» en «{chat}».",
+    faq4Q: "¿Y si el mensaje trata de algo grave?",
     faq4A:
-      "Tu chat se lee en tu navegador y se guarda solo en este dispositivo, y puedes deshacerlo. A la IA en la nube solo van fragmentos anonimizados y tu borrador: los nombres del chat se sustituyen y se quitan teléfonos, emails, enlaces e IBAN. El proveedor de IA no entrena con ellos.",
-    faq5Q: "¿Tengo que volver a subir el chat la próxima vez?",
+      "Si un mensaje o tu borrador apunta a abuso, amenazas o autolesiones, no se escribe ninguna respuesta. {support}",
+    faq5Q: "¿Tengo que exportar el chat?",
     faq5A:
-      "No. Si el chat está guardado en este dispositivo, el cuadro te lo ofrece la próxima vez. Olvida el chat y desaparece de este navegador.",
-    faq6Q: "¿Y si el mensaje trata de algo serio?",
-    faq6A:
-      "Si un mensaje o tu borrador apunta a abuso, amenazas o autolesiones, no se escribe ninguna respuesta; en su lugar aparecen recursos de ayuda. Si tú u otra persona estáis en peligro, llama ahora al número de emergencias.",
+      "No. Pega el mensaje y recibe una respuesta al momento. Sube el chat completo si quieres respuestas con tu estilo que sepan lo que pasó entre vosotros.",
     ctaTitle: "Encuentra las palabras y hazlas tuyas",
     ctaButton: "Pegar un mensaje",
     disclaimer:

@@ -109,87 +109,20 @@
       </template>
     </ChatHero>
 
-    <LandingSection
-      theme="dark"
-      :eyebrow="t('situationWhatToReply.showEyebrow')"
-      :title="t('situationWhatToReply.showTitle')"
-      :text="t('situationWhatToReply.showText')"
-    >
-      <LandingCards :items="showCards" />
-    </LandingSection>
-
-    <!-- The whole-chat tab, step by step, and what's free. -->
-    <LandingSection
-      theme="light"
-      :eyebrow="t('situationWhatToReply.stepsEyebrow')"
-      :title="t('situationWhatToReply.stepsTitle')"
-    >
-      <LandingSteps :steps="steps" />
-      <h3 class="plans-title">{{ t("situationWhatToReply.plansTitle") }}</h3>
-      <LandingCards class="plans" :items="plans" />
-      <p class="landing-page__guide-link">
+    <!-- Short on purpose: people come for the card. The questions they
+         search, and one line on privacy. -->
+    <LandingSection theme="light" :title="t('situationWhatToReply.faqTitle')">
+      <LandingFaq :items="faq" />
+      <p class="landing-page__links">
+        {{ t("situationWhatToReply.privacyLine") }}
+        <NuxtLink :to="localePath('/impressum')">
+          {{ t("nav.privacy") }} →
+        </NuxtLink>
+        <br />
         <NuxtLink :to="localePath('how-to-export-your-whatsapp-chat')">
           {{ t("toolsAi.guideLink") }} →
         </NuxtLink>
       </p>
-    </LandingSection>
-
-    <LandingSection
-      theme="white"
-      :eyebrow="t('situationWhatToReply.ownWordsEyebrow')"
-      :title="t('situationWhatToReply.ownWordsTitle')"
-      :text="t('situationWhatToReply.ownWordsText')"
-    />
-
-    <LandingSection
-      theme="light"
-      :eyebrow="t('situationWhatToReply.limitsEyebrow')"
-      :title="t('situationWhatToReply.limitsTitle')"
-    >
-      <LandingCards :items="limits" />
-    </LandingSection>
-
-    <LandingSection
-      theme="dark"
-      :eyebrow="t('situationWhatToReply.privacyEyebrow')"
-      :title="t('situationWhatToReply.privacyTitle')"
-      :text="t('situationWhatToReply.privacyText')"
-    >
-      <LandingCards :items="privacy" />
-    </LandingSection>
-
-    <!-- The coach hands over to these instead of coaching (utils/ai/coach.js):
-         the same words and helplines, so the page promises what it shows. -->
-    <LandingSection
-      theme="white"
-      :eyebrow="t('situationWhatToReply.supportEyebrow')"
-      :title="t('situationWhatToReply.supportTitle')"
-      :text="t('situationWhatToReply.supportText')"
-    >
-      <div class="support">
-        <AppIcon
-          name="mdi-shield-alert-outline"
-          size="24"
-          class="support__icon"
-        />
-        <div>
-          <strong>{{ t("toolsHub.supportTitle") }}</strong>
-          <p>{{ t("toolsHub.supportText") }}</p>
-        </div>
-      </div>
-      <p class="support__device">
-        {{
-          t("situationWhatToReply.supportDevice", {
-            dontKeep: t("library.dontKeep"),
-            saved: t("library.saved"),
-            chat: t("situationWhatToReply.mode_chat"),
-          })
-        }}
-      </p>
-    </LandingSection>
-
-    <LandingSection theme="light" :title="t('situationWhatToReply.faqTitle')">
-      <LandingFaq :items="faq" />
     </LandingSection>
 
     <LandingCta
@@ -409,69 +342,16 @@ function onCtaClick() {
   analyticsTools.ctaClick(SOURCE, "other");
 }
 
-const cards = (prefix: string, icons: string[], params = {}) =>
-  icons.map((icon, i) => ({
-    icon,
-    title: t(`situationWhatToReply.${prefix}${i + 1}Title`, params),
-    text: t(`situationWhatToReply.${prefix}${i + 1}Text`, params),
-  }));
-
-const showCards = computed(() =>
-  cards("show", [
-    "mdi-format-quote-open",
-    "mdi-reply-all-outline",
-    "mdi-information-outline",
-    "mdi-account-off-outline",
-  ]),
-);
-
-const steps = computed(() =>
-  [1, 2, 3].map((i) => ({
-    title: t(`situationWhatToReply.step${i}Title`),
-    // The card's own labels, so the steps match the screen.
-    text: t(`situationWhatToReply.step${i}Text`, {
-      reply: t("situationWhatToReply.pasteButton"),
-      chat: t("situationWhatToReply.mode_chat"),
-    }),
-  })),
-);
-
-const plans = computed(() =>
-  cards(
-    "plan",
-    [
-      "mdi-message-text-outline",
-      "mdi-cloud-outline",
-      "mdi-star-circle-outline",
-    ],
-    { price: price.value },
-  ),
-);
-
-const limits = computed(() =>
-  cards("limit", [
-    "mdi-chart-timeline-variant",
-    "mdi-text-box-search-outline",
-    "mdi-timer-sand",
-    "mdi-alert-circle-outline",
-  ]),
-);
-
-const privacy = computed(() =>
-  cards(
-    "privacy",
-    ["mdi-cellphone-lock", "mdi-shield-lock-outline", "mdi-incognito"],
-    {
+const faq = computed(() =>
+  [1, 2, 3, 4, 5].map((i) => ({
+    q: t(`situationWhatToReply.faq${i}Q`),
+    a: t(`situationWhatToReply.faq${i}A`, {
+      price: price.value,
       dontKeep: t("library.dontKeep"),
       chat: t("situationWhatToReply.mode_chat"),
-    },
-  ),
-);
-
-const faq = computed(() =>
-  [1, 2, 3, 4, 5, 6].map((i) => ({
-    q: t(`situationWhatToReply.faq${i}Q`),
-    a: t(`situationWhatToReply.faq${i}A`, { price: price.value }),
+      // The coach's own words and helplines when it hands over.
+      support: t("toolsAi.coachSupportText"),
+    }),
   })),
 );
 
@@ -597,48 +477,11 @@ useToolSchema({ faqItems: faq });
   cursor: pointer;
 }
 
-.plans-title {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  font-weight: 700;
-}
-
-// Under its own heading, not a section title: closer than the cards' default.
-.landing-cards.plans {
-  margin-top: 1.5rem;
-}
-
-.support {
-  display: flex;
-  gap: 0.9rem;
-  max-width: 640px;
+.landing-page__links {
+  max-width: 46rem;
   margin: 2rem auto 0;
-  padding: 1.2rem 1.4rem;
-  border-left: 4px solid #b45309;
-  border-radius: 16px;
-  background: #f5f5f7;
+  line-height: 1.8;
   text-align: left;
-  line-height: 1.5;
-
-  p {
-    margin-top: 0.4rem;
-  }
-}
-
-.support__icon {
-  flex: none;
-  color: #b45309;
-}
-
-.support__device {
-  max-width: 640px;
-  margin: 1.2rem auto 0;
-  font-size: 0.95rem;
-  color: rgba(29, 29, 31, 0.68);
-}
-
-.landing-page__guide-link {
-  margin-top: 2rem;
 
   a {
     color: $c-blue-accent-dark;

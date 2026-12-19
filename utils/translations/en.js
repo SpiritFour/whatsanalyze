@@ -2724,10 +2724,8 @@ export default {
     ogTitle: "What should I reply? Paste the message, get a reply",
     ogDescription:
       "Paste the message you got and get a suggested reply right away, no chat export needed. Add your draft and the AI makes it calmer and clearer. For a reply that knows your whole WhatsApp chat, drop the chat.",
-    heroEyebrow: "Help with a reply",
     heroTitle: "What should I reply?",
     heroSubtitle: "Paste the message and get a reply you can send.",
-    heroNote: "A few free cloud replies · More with Pro",
     offerChat: "Get help replying to {name}",
     offerGroup: "Get help replying in {name}",
     exampleBadge: "Examples · everyone in them is fictional",
@@ -2750,99 +2748,24 @@ export default {
       "Good to hear from you! Honestly, I missed you this week. Saturday works, same place as always?",
     exampleWhy:
       "Why: your draft says you felt left out, and that's worth saying. In your chat, Tom opens up when you say how you feel, while sarcasm has usually been followed by a quiet day. This keeps your point and gives him something to answer.",
-    showEyebrow: "What your chat can show",
-    showTitle: "Help that knows how you two talk",
-    showText:
-      "The AI works from your chat, not from a template: anonymized excerpts from across it, always including the latest messages.",
-    show1Title: "The way you write",
-    show1Text:
-      "The reply follows how you write in this chat: your usual length, wording and emoji.",
-    show2Title: "Your draft, calmer and clearer",
-    show2Text:
-      "Write what you want to say. The coach keeps what you mean and gives it back calmer and clearer, in your voice.",
-    show3Title: "A note on why",
-    show3Text:
-      "Every suggestion comes with a short note on what changed and why, pointing at how your chat usually goes.",
-    show4Title: "Not in the chat?",
-    show4Text:
-      "Helping a friend with their chat? Say you're not in it, and the reply is written for whoever answers.",
-    stepsEyebrow: "How to get there",
-    stepsTitle: "For a reply that knows your whole chat",
-    step1Title: "Drop your chat",
-    step1Text:
-      "Export the chat from WhatsApp without media, after the message you want to answer has arrived, and drop it under “{chat}” above. It's read in your browser.",
-    step2Title: "Say which one is you",
-    step2Text:
-      "So the reply is written as you. Helping someone else? Say you're not in the chat.",
-    step3Title: "Pick the message, get a reply",
-    step3Text:
-      "The message you pasted, or else the newest one, is picked for you. Tap another to change it, add your draft if you have one, and tap “{reply}”.",
-    plansTitle: "What's free, and what needs Pro",
-    plan1Title: "A pasted message: free",
-    plan1Text:
-      "A few replies to a pasted message are free each day, no export needed.",
-    plan2Title: "The whole chat: free to try",
-    plan2Text:
-      "A few replies a day from the whole chat are free too, made from anonymized excerpts.",
-    plan3Title: "Pro: {price} a month",
-    plan3Text:
-      "More replies every day, to a pasted message or from the whole chat.",
-    ownWordsEyebrow: "Your words",
-    ownWordsTitle: "Send it in your own words",
-    ownWordsText:
-      "A suggestion is a starting point, not a script. People notice when a message doesn't sound like the person who sent it, and a reply that reads as machine-written can land differently. Keep what helps, change what doesn't, and send it the way you'd say it.",
-    limitsEyebrow: "Honest limits",
-    limitsTitle: "What it can't do",
-    limit1Title: "Patterns, not verdicts",
-    limit1Text:
-      "The coach can say how your chat usually goes. It can't know what the other person feels, or what they'll do next.",
-    limit2Title: "Only what was written",
-    limit2Text:
-      "The AI reads excerpts from across your chat, always including the latest messages. Voice notes, photos and stickers aren't read.",
-    limit3Title: "A short chat says little",
-    limit3Text:
-      "With only a few messages there isn't much to go on, and suggestions come closer to general advice.",
-    limit4Title: "AI gets things wrong",
-    limit4Text:
-      "It can miss irony, inside jokes or anything that happened outside the chat. You know your situation best.",
-    privacyEyebrow: "Private by default",
-    privacyTitle: "Your chat stays yours",
-    privacyText:
-      "An exported chat holds the other person's messages too, so it's handled with care.",
-    privacy1Title: "Saved only on this device",
-    privacy1Text:
-      "Your chat is saved in this browser so you can come back to it, never on our servers. Don't want that? Choose “{dontKeep}” under the upload box in “{chat}”.",
-    privacy2Title: "A paste is only that",
-    privacy2Text:
-      "For a pasted message, only what you paste and your draft are sent, with senders' names, numbers, emails and links removed first.",
-    privacy3Title: "Anonymized for the cloud",
-    privacy3Text:
-      "From the whole chat, the cloud AI gets only anonymized excerpts and your draft: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
-    supportEyebrow: "When it's serious",
-    supportTitle: "Some messages need more than a good reply",
-    supportText:
-      "If a message or your draft points to abuse, threats or self-harm, no reply is written. Support resources show instead. It can't catch everything, so if you feel unsafe, reach out now.",
-    supportDevice:
-      "On a shared device, choose “{dontKeep}” under the upload box in “{chat}” so the chat isn't kept in this browser. A saved chat can be forgotten at any time from “{saved}”.",
     faqTitle: "Questions about getting help with a reply",
+    privacyLine:
+      "Your chat is read in your browser and saved only on this device.",
     faq1Q: "Can AI tell me what to reply?",
     faq1A:
-      "Yes. Paste the message you got in the box at the top and get a reply you can send, or add your draft and get it back calmer and clearer, with a short note on why. For a reply that knows your whole chat, upload it: the coach then works from how you two talk. The reply is still yours: change anything that doesn't sound like you before you send it.",
+      "Yes. Paste the message you got and get a reply you can send, with a short note on why. Add your draft, and you get it back calmer and clearer.",
     faq2Q: "Is it free?",
     faq2A:
-      "Yes. A few replies to a pasted message are free each day, and a few replies from the whole chat too. With Pro ({price} a month) you get more replies every day.",
-    faq3Q: "Does the AI see the message I just got?",
+      "Yes: a few replies to a pasted message are free every day, and a few replies from the whole chat too. Pro ({price} a month) gives you more.",
+    faq3Q: "Is my message or chat uploaded?",
     faq3A:
-      "If you paste it in the box at the top, yes: that's all it sees, with no export needed. For a reply with context, export the chat after the message arrived and upload it. The AI reads excerpts from across the chat and always includes the most recent messages.",
-    faq4Q: "Is my chat uploaded?",
+      "From a paste, only the message and your draft are sent, with senders' names, numbers, emails and links removed first. A whole chat is read in your browser, and only anonymized excerpts go to the cloud AI, whose provider doesn't train on them. To keep it off this device, choose “{dontKeep}” in “{chat}”.",
+    faq4Q: "What if the message is about something serious?",
     faq4A:
-      "Your chat is read in your browser and saved only on this device, which you can undo. Only anonymized excerpts and your draft go to the cloud AI: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
-    faq5Q: "Do I have to upload the chat again next time?",
+      "If a message or your draft points to abuse, threats or self-harm, no reply is written. {support}",
+    faq5Q: "Do I need to export the chat?",
     faq5A:
-      "No. If the chat is saved on this device, the box offers it next time. Forget the chat, and it's gone from this browser.",
-    faq6Q: "What if the message is about something serious?",
-    faq6A:
-      "If a message or your draft points to abuse, threats or self-harm, no reply is written; support resources show instead. If you or someone else is in danger, call your local emergency number now.",
+      "No. Paste the message and get a reply right away. Upload the whole chat if you want replies in your style that know what happened between you.",
     ctaTitle: "Find the words, then make them yours",
     ctaButton: "Paste a message",
     disclaimer:

@@ -48,8 +48,9 @@ test.describe("what to reply", () => {
     await expect(page).toHaveTitle(
       "Was soll ich antworten? Nachricht einfügen, Antwort bekommen – WhatsAnalyze",
     );
-    // The coach's own support resources, as it shows them.
-    await expect(page.getByText("Telefonseelsorge")).toBeVisible();
+    // The coach's own support resources, as it shows them, in the FAQ.
+    await page.getByText("Was, wenn es um etwas Ernstes geht?").click();
+    await expect(page.getByText(/Telefonseelsorge/)).toBeVisible();
   });
 
   test("offers the whole chat before a pasted reply, and replies with it", async ({

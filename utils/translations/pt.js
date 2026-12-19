@@ -2698,10 +2698,8 @@ export default {
     ogTitle: "O que responder? Cole a mensagem e receba uma resposta",
     ogDescription:
       "Cole a mensagem que recebeu e receba logo uma sugestão de resposta, sem exportar a conversa. Junte o seu rascunho e a IA torna-o mais calmo e claro. Para uma resposta que conhece toda a sua conversa do WhatsApp, carregue a conversa.",
-    heroEyebrow: "Ajuda para responder",
     heroTitle: "O que responder?",
     heroSubtitle: "Cole a mensagem e receba uma resposta pronta a enviar.",
-    heroNote: "Algumas respostas grátis na nuvem · Mais com o Pro",
     offerChat: "Ajuda para responder a {name}",
     offerGroup: "Ajuda para responder em {name}",
     exampleBadge: "Exemplos · todas as pessoas são fictícias",
@@ -2724,99 +2722,24 @@ export default {
       "Que bom ter notícias! Para ser sincera, senti saudades esta semana. Sábado dá, no lugar de sempre?",
     exampleWhy:
       "Porquê: o seu rascunho diz que se sentiu posta de lado, e isso merece ser dito. Na conversa, o Tom abre-se quando diz como se sente, enquanto depois do sarcasmo costumava vir um dia de silêncio. Assim a sua mensagem fica, e ele tem algo a que responder.",
-    showEyebrow: "O que a sua conversa pode mostrar",
-    showTitle: "Ajuda que conhece o tom da vossa conversa",
-    showText:
-      "A IA trabalha com a sua conversa, não com um modelo pronto: trechos anonimizados de toda a conversa, sempre com as mensagens mais recentes.",
-    show1Title: "Como escrevem",
-    show1Text:
-      "A resposta segue como você escreve nesta conversa: seu tamanho de sempre, suas palavras e seus emojis.",
-    show2Title: "O seu rascunho, mais calmo e claro",
-    show2Text:
-      "Escreva o que quer dizer. O coach mantém a sua intenção e responde com uma versão mais calma e clara, com a sua voz.",
-    show3Title: "Uma nota sobre o porquê",
-    show3Text:
-      "Cada sugestão vem com uma nota breve sobre o que mudou e porquê, com base no rumo habitual da conversa.",
-    show4Title: "Não está na conversa?",
-    show4Text:
-      "Ajudando alguém com a conversa dele? Diga que você não está nela, e a resposta é escrita para quem vai responder.",
-    stepsEyebrow: "Como chegar lá",
-    stepsTitle: "Para uma resposta que conhece toda a sua conversa",
-    step1Title: "Envie a conversa",
-    step1Text:
-      "Exporte a conversa do WhatsApp sem mídia, depois que chegar a mensagem que você quer responder, e solte-a acima em “{chat}”. Ela é lida no seu navegador.",
-    step2Title: "Diga quem é você",
-    step2Text:
-      "Para a resposta ser escrita como sua. Ajudando outra pessoa? Diga que você não está na conversa.",
-    step3Title: "Escolha a mensagem e receba a resposta",
-    step3Text:
-      "A mensagem que você colou, ou senão a mais recente, já vem escolhida. Toque em outra para trocar, adicione seu rascunho se tiver um e toque em “{reply}”.",
-    plansTitle: "O que é grátis e o que precisa do Pro",
-    plan1Title: "Uma mensagem colada: grátis",
-    plan1Text:
-      "Algumas respostas a uma mensagem colada são grátis todo dia, sem exportar nada.",
-    plan2Title: "O chat inteiro: teste grátis",
-    plan2Text:
-      "Algumas respostas por dia com o chat inteiro também são grátis, feitas de trechos anonimizados.",
-    plan3Title: "Pro: {price} por mês",
-    plan3Text:
-      "Mais respostas todo dia, a uma mensagem colada ou com o chat inteiro.",
-    ownWordsEyebrow: "As suas palavras",
-    ownWordsTitle: "Envie-a com as suas próprias palavras",
-    ownWordsText:
-      "Uma sugestão é um ponto de partida, não uma fórmula. As pessoas notam quando uma mensagem não soa a quem a envia, e uma resposta que parece escrita por uma máquina pode ser recebida de outra forma. Fique com o que ajuda, mude o que não serve e envie-a como a diria.",
-    limitsEyebrow: "Limites honestos",
-    limitsTitle: "O que ele não consegue fazer",
-    limit1Title: "Padrões, não veredictos",
-    limit1Text:
-      "O coach pode dizer como a conversa costuma acontecer. Ele não tem como saber o que a outra pessoa sente nem o que ela vai fazer em seguida.",
-    limit2Title: "Só o que foi escrito",
-    limit2Text:
-      "A IA lê trechos de toda a sua conversa, sempre com as mensagens mais recentes. Áudios, fotos e figurinhas não são lidos.",
-    limit3Title: "Uma conversa curta diz pouco",
-    limit3Text:
-      "Com poucas mensagens há pouco em que se apoiar, e as sugestões ficam mais próximas de conselhos gerais.",
-    limit4Title: "A IA também erra",
-    limit4Text:
-      "Ela pode não entender ironia, piadas internas ou tudo o que aconteceu fora da conversa. Quem conhece melhor a sua situação é você.",
-    privacyEyebrow: "Privado desde o início",
-    privacyTitle: "A sua conversa continua sua",
-    privacyText:
-      "Uma conversa exportada também contém as mensagens da outra pessoa, por isso é tratada com cuidado.",
-    privacy1Title: "Guardada só neste dispositivo",
-    privacy1Text:
-      "Sua conversa fica salva neste navegador para você voltar a ela, nunca nos nossos servidores. Não quer? Escolha “{dontKeep}” embaixo da caixa de envio em “{chat}”.",
-    privacy2Title: "Colado é só isso",
-    privacy2Text:
-      "Com uma mensagem colada, só o que você cola e seu rascunho são enviados, sem os nomes de quem escreveu, números, emails e links.",
-    privacy3Title: "Anonimizado para a nuvem",
-    privacy3Text:
-      "Com o chat inteiro, a IA na nuvem recebe só trechos anonimizados e seu rascunho: os nomes da conversa são trocados, e telefones, emails, links e IBANs removidos. O provedor de IA não treina com eles.",
-    supportEyebrow: "Quando é sério",
-    supportTitle: "Algumas mensagens precisam de mais do que uma boa resposta",
-    supportText:
-      "Se uma mensagem ou seu rascunho indicar abuso, ameaças ou autolesão, nenhuma resposta é escrita. Aparecem recursos de apoio no lugar. Nem tudo é detectado, então se você não se sente seguro, procure ajuda agora.",
-    supportDevice:
-      "Num aparelho compartilhado, escolha “{dontKeep}” embaixo da caixa de envio em “{chat}” para a conversa não ficar neste navegador. Uma conversa salva pode ser esquecida a qualquer momento em “{saved}”.",
     faqTitle: "Perguntas sobre a ajuda para responder",
-    faq1Q: "A IA consegue me dizer o que responder?",
+    privacyLine:
+      "Sua conversa é lida no seu navegador e salva só neste aparelho.",
+    faq1Q: "O que responder a uma mensagem? A IA pode me ajudar?",
     faq1A:
-      "Sim. Cole a mensagem que recebeu na caixa no topo e receba uma resposta pronta a enviar, ou junte o seu rascunho e receba-o mais calmo e claro, com uma breve nota sobre o porquê. Para uma resposta que conhece toda a conversa, carregue-a: assim o coach trabalha com a forma como vocês falam. A resposta continua a ser sua: mude o que não soar a si antes de a enviar.",
+      "Sim. Cole a mensagem que você recebeu e receba uma resposta pronta para enviar, com uma breve explicação. Adicione seu rascunho e ele volta mais calmo e claro.",
     faq2Q: "É grátis?",
     faq2A:
-      "Sim. Algumas respostas a uma mensagem colada são grátis todo dia, e algumas com o chat inteiro também. Com o Pro ({price} por mês) você tem mais respostas todo dia.",
-    faq3Q: "A IA vê a mensagem que acabei de receber?",
+      "Sim: algumas respostas a uma mensagem colada são grátis todo dia, e algumas com o chat inteiro também. O Pro ({price} por mês) dá mais.",
+    faq3Q: "Minha mensagem ou minha conversa é enviada?",
     faq3A:
-      "Se a colar na caixa no topo, sim: é tudo o que vê, sem exportar nada. Para uma resposta com contexto, exporte a conversa depois de a mensagem chegar e carregue-a. A IA lê excertos de toda a conversa e inclui sempre as mensagens mais recentes.",
-    faq4Q: "A minha conversa é enviada para algum servidor?",
+      "Ao colar, só a mensagem e seu rascunho são enviados, sem os nomes de quem escreveu, números, emails e links. Uma conversa inteira é lida no seu navegador, e só trechos anonimizados vão para a IA na nuvem; o provedor não treina com eles. Para não guardá-la neste aparelho, escolha “{dontKeep}” em “{chat}”.",
+    faq4Q: "E se a mensagem for sobre algo sério?",
     faq4A:
-      "Sua conversa é lida no seu navegador e salva só neste aparelho, e dá para desfazer. Para a IA na nuvem vão só trechos anonimizados e seu rascunho: os nomes da conversa são trocados, e telefones, emails, links e IBANs removidos. O provedor de IA não treina com eles.",
-    faq5Q: "Preciso enviar a conversa de novo da próxima vez?",
+      "Se uma mensagem ou seu rascunho indicar abuso, ameaças ou autolesão, nenhuma resposta é escrita. {support}",
+    faq5Q: "Preciso exportar a conversa?",
     faq5A:
-      "Não. Se a conversa estiver salva neste aparelho, a caixa a oferece da próxima vez. Esqueça a conversa e ela some deste navegador.",
-    faq6Q: "E se a mensagem for sobre algo sério?",
-    faq6A:
-      "Se uma mensagem ou seu rascunho indicar abuso, ameaças ou autolesão, nenhuma resposta é escrita; aparecem recursos de apoio no lugar. Se você ou outra pessoa estiver em perigo, ligue agora para o número de emergência.",
+      "Não. Cole a mensagem e receba uma resposta na hora. Envie a conversa inteira se quiser respostas no seu estilo, que sabem o que aconteceu entre vocês.",
     ctaTitle: "Encontre as palavras e torne-as suas",
     ctaButton: "Colar uma mensagem",
     disclaimer:

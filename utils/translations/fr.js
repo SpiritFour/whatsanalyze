@@ -2726,10 +2726,8 @@ export default {
     ogTitle: "Quoi répondre ? Collez le message, recevez une réponse",
     ogDescription:
       "Collez le message reçu et obtenez tout de suite une suggestion de réponse, sans exporter la conversation. Ajoutez votre brouillon et l'IA le rend plus calme et plus clair. Pour une réponse qui connaît toute votre conversation WhatsApp, importez-la.",
-    heroEyebrow: "De l'aide pour répondre",
     heroTitle: "Quoi répondre ?",
     heroSubtitle: "Collez le message et recevez une réponse prête à envoyer.",
-    heroNote: "Quelques réponses cloud gratuites · Plus avec Pro",
     offerChat: "De l'aide pour répondre à {name}",
     offerGroup: "De l'aide pour répondre dans {name}",
     exampleBadge: "Exemples · toutes les personnes sont fictives",
@@ -2752,99 +2750,24 @@ export default {
       "Contente d'avoir de tes nouvelles ! Honnêtement, tu m'as manqué cette semaine. Samedi, ça me va, au même endroit que d'habitude ?",
     exampleWhy:
       "Pourquoi : ton brouillon dit que tu t'es sentie mise de côté, et ça mérite d'être dit. Dans votre conversation, Tom s'ouvre quand tu dis ce que tu ressens, alors que le sarcasme a souvent été suivi d'une journée de silence. Ainsi, ton message reste, et il a quelque chose à quoi répondre.",
-    showEyebrow: "Ce que votre conversation peut montrer",
-    showTitle: "Une aide qui sait comment vous vous parlez",
-    showText:
-      "L’IA part de ta conversation, pas d’un modèle : des extraits anonymisés de toute la conversation, toujours avec les derniers messages.",
-    show1Title: "Votre façon d'écrire",
-    show1Text:
-      "La réponse suit ta façon d’écrire dans ce chat : ta longueur habituelle, tes mots, tes emojis.",
-    show2Title: "Votre brouillon, plus calme et plus clair",
-    show2Text:
-      "Écrivez ce que vous voulez dire. Le coach garde ce que vous voulez exprimer et vous le rend plus calme et plus clair, dans votre style.",
-    show3Title: "Une note sur le pourquoi",
-    show3Text:
-      "Chaque suggestion est suivie d'une courte note sur ce qui a changé et pourquoi, d'après la façon dont votre conversation se passe d'habitude.",
-    show4Title: "Pas dans le chat ?",
-    show4Text:
-      "Tu aides quelqu’un avec sa conversation ? Dis que tu n’en fais pas partie, et la réponse est écrite pour la personne qui répond.",
-    stepsEyebrow: "Comment y arriver",
-    stepsTitle: "Pour une réponse qui connaît toute votre conversation",
-    step1Title: "Importez votre conversation",
-    step1Text:
-      "Exporte la conversation depuis WhatsApp sans médias, après l’arrivée du message auquel tu veux répondre, et dépose-la plus haut dans « {chat} ». Elle est lue dans ton navigateur.",
-    step2Title: "Dis qui tu es",
-    step2Text:
-      "Pour que la réponse soit écrite comme la tienne. Tu aides quelqu’un d’autre ? Dis que tu n’es pas dans le chat.",
-    step3Title: "Choisis le message, reçois la réponse",
-    step3Text:
-      "Le message que tu as collé, sinon le plus récent, est déjà choisi. Touche-en un autre pour changer, ajoute ton brouillon si tu en as un, puis touche « {reply} ».",
-    plansTitle: "Ce qui est gratuit, et ce qui demande Pro",
-    plan1Title: "Un message collé : gratuit",
-    plan1Text:
-      "Quelques réponses à un message collé sont gratuites chaque jour, sans export.",
-    plan2Title: "Tout le chat : à essayer gratuitement",
-    plan2Text:
-      "Quelques réponses par jour à partir de tout le chat sont gratuites aussi, faites d’extraits anonymisés.",
-    plan3Title: "Pro : {price} par mois",
-    plan3Text:
-      "Plus de réponses chaque jour, à un message collé ou à partir de tout le chat.",
-    ownWordsEyebrow: "Vos mots",
-    ownWordsTitle: "Envoyez-la avec vos propres mots",
-    ownWordsText:
-      "Une suggestion est un point de départ, pas un texte à recopier. On remarque quand un message ne ressemble pas à la personne qui l'envoie, et une réponse qui semble écrite par une machine peut être reçue autrement. Gardez ce qui aide, changez ce qui ne vous ressemble pas, et envoyez-la comme vous la diriez.",
-    limitsEyebrow: "Des limites honnêtes",
-    limitsTitle: "Ce qu'il ne peut pas faire",
-    limit1Title: "Des tendances, pas des verdicts",
-    limit1Text:
-      "Le coach peut dire comment votre conversation se passe d'habitude. Il ne peut pas savoir ce que l'autre personne ressent, ni ce qu'elle fera ensuite.",
-    limit2Title: "Seulement ce qui a été écrit",
-    limit2Text:
-      "L’IA lit des extraits de toute ta conversation, toujours avec les derniers messages. Les messages vocaux, photos et stickers ne sont pas lus.",
-    limit3Title: "Une conversation courte en dit peu",
-    limit3Text:
-      "Avec peu de messages, il y a peu sur quoi s'appuyer, et les suggestions se rapprochent de conseils généraux.",
-    limit4Title: "L'IA se trompe aussi",
-    limit4Text:
-      "Elle peut passer à côté de l'ironie, des blagues entre vous ou de tout ce qui s'est passé en dehors de la conversation. C'est vous qui connaissez le mieux votre situation.",
-    privacyEyebrow: "Privé par défaut",
-    privacyTitle: "Votre conversation reste la vôtre",
-    privacyText:
-      "Une conversation exportée contient aussi les messages de l'autre personne, elle est donc traitée avec soin.",
-    privacy1Title: "Enregistrée uniquement sur cet appareil",
-    privacy1Text:
-      "Ta conversation est enregistrée dans ce navigateur pour que tu puisses y revenir, jamais sur nos serveurs. Tu ne veux pas ? Choisis « {dontKeep} » sous la zone d’import dans « {chat} ».",
-    privacy2Title: "Un message collé, rien de plus",
-    privacy2Text:
-      "Pour un message collé, seuls ce que tu colles et ton brouillon sont envoyés, sans les noms des expéditeurs, numéros, e-mails et liens.",
-    privacy3Title: "Anonymisé pour le cloud",
-    privacy3Text:
-      "À partir de tout le chat, l’IA dans le cloud ne reçoit que des extraits anonymisés et ton brouillon : les noms sont remplacés, les numéros de téléphone, e-mails, liens et IBAN retirés. Le fournisseur d’IA ne s’entraîne pas dessus.",
-    supportEyebrow: "Quand c'est grave",
-    supportTitle: "Certains messages demandent plus qu'une bonne réponse",
-    supportText:
-      "Si un message ou ton brouillon évoque des violences, des menaces ou de l’automutilation, aucune réponse n’est écrite. Des ressources d’aide s’affichent à la place. Tout n’est pas détecté : si tu ne te sens pas en sécurité, demande de l’aide maintenant.",
-    supportDevice:
-      "Sur un appareil partagé, choisis « {dontKeep} » sous la zone d’import dans « {chat} » pour que la conversation ne reste pas dans ce navigateur. Une conversation enregistrée peut être oubliée à tout moment depuis « {saved} ».",
     faqTitle: "Questions sur l'aide pour répondre",
-    faq1Q: "Une IA peut-elle me dire quoi répondre ?",
+    privacyLine:
+      "Ta conversation est lue dans ton navigateur et enregistrée seulement sur cet appareil.",
+    faq1Q: "Que répondre à un message ? L’IA peut-elle m’aider ?",
     faq1A:
-      "Oui. Collez le message reçu dans le champ en haut et recevez une réponse prête à envoyer, ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une courte note expliquant pourquoi. Pour une réponse qui connaît toute votre conversation, importez-la : le coach s'appuie alors sur votre façon d'échanger. La réponse reste la vôtre : changez ce qui ne vous ressemble pas avant de l'envoyer.",
-    faq2Q: "Est-ce gratuit ?",
+      "Oui. Colle le message reçu et obtiens une réponse prête à envoyer, avec une courte explication. Ajoute ton brouillon, et tu le récupères plus calme et plus clair.",
+    faq2Q: "C’est gratuit ?",
     faq2A:
-      "Oui. Quelques réponses à un message collé sont gratuites chaque jour, et quelques réponses à partir de tout le chat aussi. Avec Pro ({price} par mois), tu as plus de réponses chaque jour.",
-    faq3Q: "L'IA voit-elle le message que je viens de recevoir ?",
+      "Oui : quelques réponses à un message collé sont gratuites chaque jour, et quelques réponses à partir de tout le chat aussi. Pro ({price} par mois) t’en donne plus.",
+    faq3Q: "Mon message ou ma conversation sont-ils envoyés ?",
     faq3A:
-      "Si vous le collez dans le champ en haut, oui : c'est tout ce qu'elle voit, sans export. Pour une réponse avec le contexte, exportez la conversation après l'arrivée du message et importez-la. L'IA lit des extraits de toute la conversation et inclut toujours les messages les plus récents.",
-    faq4Q: "Ma conversation est-elle envoyée quelque part ?",
+      "Pour un message collé, seuls le message et ton brouillon sont envoyés, sans les noms des expéditeurs, numéros, e-mails et liens. Une conversation entière est lue dans ton navigateur, et seuls des extraits anonymisés vont à l’IA dans le cloud ; le fournisseur ne s’entraîne pas dessus. Pour ne pas la garder sur cet appareil, choisis « {dontKeep} » dans « {chat} ».",
+    faq4Q: "Et si le message parle de quelque chose de grave ?",
     faq4A:
-      "Ta conversation est lue dans ton navigateur et enregistrée seulement sur cet appareil, ce que tu peux annuler. Seuls des extraits anonymisés et ton brouillon vont à l’IA dans le cloud : les noms sont remplacés, les numéros de téléphone, e-mails, liens et IBAN retirés. Le fournisseur d’IA ne s’entraîne pas dessus.",
-    faq5Q: "Dois-je réimporter la conversation la prochaine fois ?",
+      "Si un message ou ton brouillon évoque des violences, des menaces ou de l’automutilation, aucune réponse n’est écrite. {support}",
+    faq5Q: "Dois-je exporter la conversation ?",
     faq5A:
-      "Non. Si la conversation est enregistrée sur cet appareil, la zone te la propose la prochaine fois. Oublie-la, et elle disparaît de ce navigateur.",
-    faq6Q: "Et si le message parle de quelque chose de grave ?",
-    faq6A:
-      "Si un message ou ton brouillon évoque des violences, des menaces ou de l’automutilation, aucune réponse n’est écrite ; des ressources d’aide s’affichent à la place. Si toi ou quelqu’un d’autre êtes en danger, appelle maintenant le numéro d’urgence.",
+      "Non. Colle le message et obtiens une réponse tout de suite. Importe toute la conversation si tu veux des réponses dans ton style, qui savent ce qui s’est passé entre vous.",
     ctaTitle: "Trouvez les mots, puis faites-les vôtres",
     ctaButton: "Coller un message",
     disclaimer:
