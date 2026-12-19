@@ -1,9 +1,11 @@
 <template>
-  <div class="coach">
-    <h3 class="coach__title">{{ t("toolsAi.coachTitle") }}</h3>
-    <p class="coach__text">{{ t("toolsAi.coachText") }}</p>
+  <div class="coach" :class="{ 'coach--reply-only': replyOnly }">
+    <template v-if="!replyOnly">
+      <h3 class="coach__title">{{ t("toolsAi.coachTitle") }}</h3>
+      <p class="coach__text">{{ t("toolsAi.coachText") }}</p>
+    </template>
 
-    <div class="coach__kinds" role="radiogroup">
+    <div v-if="!replyOnly" class="coach__kinds" role="radiogroup">
       <button
         v-for="option in kinds"
         :key="option"
@@ -18,7 +20,11 @@
       </button>
     </div>
 
-    <div v-for="(turn, i) in turns" :key="i" class="coach__turn">
+    <div
+      v-for="(turn, i) in replyOnly ? [] : turns"
+      :key="i"
+      class="coach__turn"
+    >
       <p class="coach__bubble coach__bubble--me">{{ turn.shown }}</p>
       <div
         v-if="turn.support"
@@ -98,7 +104,7 @@
       </NuxtLink>
     </div>
 
-    <div v-if="thinking" class="coach__thinking" role="status">
+    <div v-if="thinking && !replyOnly" class="coach__thinking" role="status">
       <UiProgress />
       <p>{{ t("toolsAi.coachThinking") }}</p>
     </div>
@@ -113,8 +119,9 @@
 
     <!-- Before the first question: who the reader is, and that the chat
          is theirs. Not for the sample: its answers were made in advance. -->
-    <div v-if="!sample && !confirmed" class="coach__gate">
-      <template v-if="needsMe">
+    <div v-if="!sample && !confirmed && !replyOnly" class="coach__gate">
+      <!-- Reply help between two people: the message picked below says it. -->
+      <template v-if="needsMe && !(kind === 'reply' && people.length === 2)">
         <p class="coach__label">{{ t("toolsAi.coachWhoAmI") }}</p>
         <div v-if="people.length <= MAX_PEOPLE_CHIPS" class="coach__kinds">
           <button
@@ -185,23 +192,153 @@
         </button>
       </div>
     </div>
+    <!-- What should I reply?: who the reader is, asked right after the
+         upload (or guessed from the messages picked: with two people,
+         whoever didn't send them). Change asks again. -->
+    <p
+      v-if="replyOnly && people.length > 1"
+      class="coach__you"
+      data-testid="coach-you-are"
+    >
+      <template v-if="outsider || me">
+        <span v-if="outsider">{{ t("toolsAi.coachNotInChat") }}</span>
+        <span v-else>
+          {{ t("toolsAi.coachYouAre") }} <strong>{{ me }}</strong>
+        </span>
+        <button
+          type="button"
+          class="coach__link"
+          data-testid="coach-change-me"
+          @click="emit('change-me')"
+        >
+          {{ t("situationWhatToReply.chatChange") }}
+        </button>
+      </template>
+      <button
+        v-else
+        type="button"
+        class="coach__link"
+        data-testid="coach-change-me"
+        @click="emit('change-me')"
+      >
+        {{ t("toolsAi.coachWhoAmI") }}
+      </button>
+    </p>
+    <!-- Reply help: the message(s) it answers. Opens at the newest, like the
+         chat; older ones 50 at a time. With two people the pick also says
+         who the reader is; a group says it first on the AI page. -->
+    <div
+      v-if="
+        !sample && kind === 'reply' && (replyOnly || me || people.length === 2)
+      "
+      class="coach__suggestions"
+    >
+      <p class="coach__label">{{ t("toolsAi.coachReplyTo") }}</p>
+      <!-- A group with nothing picked for it (AiCoach preselect). -->
+      <p
+        v-if="replyOnly && people.length > 2 && !picked.length"
+        class="coach__hint"
+        data-testid="coach-pick-hint"
+      >
+        {{ t("toolsAi.coachPickHint") }}
+      </p>
+      <div
+        ref="pickList"
+        class="coach__pick-list"
+        data-testid="coach-pick-list"
+      >
+        <button
+          v-if="shownFrom > 0"
+          type="button"
+          class="coach__link coach__older"
+          @click="showOlder"
+        >
+          {{ t("toolsAi.coachOlder") }}
+        </button>
+        <template v-for="row in replyChoices" :key="row.i">
+          <p v-if="row.day" class="coach__day mono-label">{{ row.day }}</p>
+          <button
+            type="button"
+            class="coach__suggestion coach__reply-to"
+            :aria-pressed="picked.includes(row.i)"
+            :disabled="row.mine"
+            @click="pickReplyTo(row.i)"
+          >
+            <span class="mono-label">
+              {{ row.author
+              }}{{ row.mine ? ` · ${t("toolsAi.coachYou")}` : "" }}
+            </span>
+            <span class="coach__reply-text">{{ row.message }}</span>
+          </button>
+        </template>
+      </div>
+    </div>
     <form v-if="!sample" class="coach__form" @submit.prevent="send()">
+      <button
+        v-if="replyOnly && !draftOpen"
+        type="button"
+        class="coach__link coach__draft-toggle"
+        @click="draftOpen = true"
+      >
+        + {{ t("situationWhatToReply.pasteDraftToggle") }}
+      </button>
       <textarea
+        v-else
         v-model="draft"
         class="coach__input"
         rows="3"
         :maxlength="MAX_COACH_CHARS"
-        :aria-label="t(`toolsAi.coachPlaceholder_${kind}`)"
-        :placeholder="t(`toolsAi.coachPlaceholder_${kind}`)"
+        :aria-label="placeholder"
+        :placeholder="placeholder"
       />
       <button
         type="submit"
         class="coach__send"
-        :disabled="thinking || !draft.trim() || !confirmed || !!nudge"
+        data-testid="coach-send"
+        :disabled="
+          thinking ||
+          (replyOnly
+            ? !pickedReply.length
+            : !draft.trim() && !pickedReply.length) ||
+          !confirmed ||
+          !!nudge
+        "
       >
-        {{ t("toolsAi.coachSend") }}
+        {{
+          replyOnly
+            ? t("situationWhatToReply.pasteButton")
+            : t("toolsAi.coachSend")
+        }}
       </button>
     </form>
+    <!-- What should I reply?: the latest answer only, as the paste box
+         shows it, so both modes look the same. -->
+    <div v-if="replyOnly" ref="answerBox" class="coach__answer">
+      <div
+        v-if="lastTurn?.support && !thinking"
+        class="coach__bubble coach__bubble--support"
+        role="alert"
+      >
+        <strong>{{
+          t(supportKey("coachSupportTitle", lastTurn.safety))
+        }}</strong>
+        <p>{{ t(supportKey("coachSupportText", lastTurn.safety)) }}</p>
+      </div>
+      <p
+        v-else-if="lastTurn?.declined && !thinking"
+        class="coach__bubble coach__bubble--declined"
+      >
+        {{ lastTurn.answer }}
+      </p>
+      <ReplyAnswer
+        v-else-if="thinking || lastAnswer"
+        :reply="thinking && !lastAnswer ? '' : (lastAnswer?.reply ?? '')"
+        :why="lastAnswer?.why"
+        :thinking="thinking"
+        mode="chat"
+        @again="send()"
+      />
+    </div>
     <p class="coach__note mono-label">
       {{ note }}
     </p>
@@ -229,11 +366,13 @@
 <script setup lang="ts">
 import {
   computed,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   ref,
   shallowReactive,
   shallowRef,
+  watch,
 } from "vue";
 import ChatPreview from "~/components/tools/ChatPreview.vue";
 import { chatViewCss, chatViewHtml } from "~/utils/pdf/chatView";
@@ -246,6 +385,8 @@ import { localErrorKey } from "~/utils/ai/localErrors";
 import { analyticsEcommerce, analyticsTools } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { participantMessages } from "~/utils/utils";
+import { guessReplyTo } from "~/utils/ai/pasteReply";
+import { useReplyFor } from "~/composables/useReplyFor";
 import {
   buildDigest,
   idLines,
@@ -257,10 +398,13 @@ import {
   buildCoachHistory,
   isUnchangedRewrite,
   needsSupport,
+  splitWhy,
 } from "~/utils/ai/coach";
+import ReplyAnswer from "~/components/situations/what-to-reply/ReplyAnswer.vue";
 import {
   checkedReply,
   citationSegments,
+  idLine,
   messageIndex,
   sentIds,
 } from "~/utils/ai/ask/citations";
@@ -328,6 +472,16 @@ const props = defineProps<{
   sample?: SampleCoachTurn[] | null;
   /** Which kind is picked to start with: reply help, for "What should I reply?". */
   initialKind?: CoachKind;
+  /**
+   * Reply help alone, for What should I reply?: no title, kinds or "part
+   * of this chat" box; the reader picks the message(s) and who they are,
+   * and sees the latest suggestion the way the paste box shows it.
+   */
+  replyOnly?: boolean;
+  /** With replyOnly: the reader said they aren't in the chat. */
+  outsider?: boolean;
+  /** With replyOnly: the message pasted before, picked in the chat if it's there. */
+  pasted?: string;
   /** The preset the reading answered, for what to suggest asking next. */
   preset?: string | null;
   /** The reading's topics, real names in them: one makes a suggestion. */
@@ -337,6 +491,8 @@ const emit = defineEmits<{
   allowance: [CloudAllowance];
   /** The reader said which participant they are, in the coach. */
   "update:me": [string];
+  /** With replyOnly: the reader wants to say again who they are. */
+  "change-me": [];
 }>();
 
 const { t, locale } = useI18n();
@@ -366,13 +522,151 @@ const MAX_PEOPLE_CHIPS = 8;
  */
 const needsMe = computed(() => !props.me && people.value.length > 1);
 const partOf = ref(false);
-const confirmed = computed(
-  () => turns.value.length > 0 || (partOf.value && !needsMe.value),
+/** What should I reply?: the reader said they aren't in the chat. */
+const outsider = computed(() => !!props.outsider);
+// What should I reply? asks no "part of this chat": it lets the reader say
+// they aren't, and the prompt allows that for reply help (insights.ts).
+const confirmed = computed(() =>
+  props.replyOnly
+    ? !needsMe.value || outsider.value
+    : turns.value.length > 0 || (partOf.value && !needsMe.value),
 );
+const mine = (i: number) =>
+  !outsider.value && anonymized.value.sources[i].author === props.me;
+
+/** Messages offered to reply to, newest last; older ones on request. */
+const PICK_PAGE = 50;
+const pages = ref(1);
+const shownFrom = computed(() =>
+  Math.max(0, anonymized.value.sources.length - PICK_PAGE * pages.value),
+);
+const replyChoices = computed(() => {
+  const { sources } = anonymized.value;
+  const day = (i: number) =>
+    new Date(sources[i].date).toLocaleDateString(locale.value, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  const rows = [];
+  for (let i = shownFrom.value; i < sources.length; i++) {
+    rows.push({
+      i,
+      author: sources[i].author,
+      message: sources[i].message,
+      mine: mine(i),
+      // A date line where the day changes, as in the chat.
+      day: i === shownFrom.value || day(i) !== day(i - 1) ? day(i) : "",
+    });
+  }
+  return rows;
+});
+const pickList = ref<HTMLElement | null>(null);
+// Opens at the newest message, like the chat.
+onMounted(() => {
+  if (pickList.value) pickList.value.scrollTop = pickList.value.scrollHeight;
+  if (props.replyOnly) void preselect();
+});
+/**
+ * What should I reply?: the message to answer, picked already (the pasted
+ * one, else the newest not the reader's), so the reply is one tap away. In
+ * a group or with no "me" it can be wrong: an ordinary pick, easy to undo.
+ */
+async function preselect() {
+  const { sources } = anonymized.value;
+  // A group's newest message is a guess too far: people sent the reply to
+  // the wrong one without noticing. There they tap it themselves.
+  const i = guessReplyTo(
+    sources,
+    props.pasted,
+    mine,
+    people.value.length === 2,
+  );
+  if (i < 0) return;
+  // As a tap: with two people, it says who the reader is too.
+  picked.value = [];
+  pickReplyTo(i);
+  pages.value = Math.max(
+    pages.value,
+    Math.ceil((sources.length - i) / PICK_PAGE),
+  );
+  await nextTick();
+  const list = pickList.value;
+  const row = list?.querySelector<HTMLElement>("[aria-pressed=true]");
+  if (list && row) {
+    list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+  }
+}
+/** 50 older ones above, keeping what was on screen in place. */
+async function showOlder() {
+  const list = pickList.value;
+  const before = list?.scrollHeight ?? 0;
+  pages.value++;
+  await nextTick();
+  if (list) list.scrollTop += list.scrollHeight - before;
+}
+
+/** The messages picked to answer, in chat order. */
+const picked = ref<number[]>([]);
+const pickedReply = computed(() =>
+  kind.value === "reply" ? picked.value : [],
+);
+function pickReplyTo(i: number) {
+  picked.value = picked.value.includes(i)
+    ? picked.value.filter((k) => k !== i)
+    : [...picked.value, i].sort((a, b) => a - b);
+  // Two people: whoever sent them, the reader is the other one.
+  const from = new Set(
+    picked.value.map((k) => anonymized.value.sources[k].author),
+  );
+  const [sender] = from;
+  const other = people.value.find((person) => person !== sender);
+  if (
+    !outsider.value &&
+    people.value.length === 2 &&
+    from.size === 1 &&
+    other &&
+    props.me !== other
+  ) {
+    emit("update:me", other);
+  }
+}
+// The reader said who they are: not their own message to answer.
+watch(
+  () => props.me,
+  () => {
+    picked.value = picked.value.filter((i) => !mine(i));
+    if (props.replyOnly && !picked.value.length) void preselect();
+  },
+);
+const placeholder = computed(() =>
+  pickedReply.value.length
+    ? t("situationWhatToReply.pasteDraftLabel")
+    : t(`toolsAi.coachPlaceholder_${kind.value}`),
+);
+
 function pickMe(event: Event) {
   const name = (event.target as HTMLSelectElement).value;
   if (name) emit("update:me", name);
 }
+
+const answerBox = ref<HTMLElement | null>(null);
+function earlierReplies(shown: string) {
+  const earlier = turns.value
+    .filter((turn) => turn.shown === shown && turn.reply && !turn.declined)
+    .map((turn) => (splitWhy(turn.reply!) as { reply: string }).reply)
+    .slice(-3);
+  return earlier.length ? earlier : undefined;
+}
+const replyFor = useReplyFor();
+/** What should I reply?: the latest suggestion, split from its "Why:". */
+const lastTurn = computed(() => turns.value.at(-1));
+const lastAnswer = computed(() => {
+  const turn = lastTurn.value;
+  return turn?.answer && !turn.declined && !turn.support
+    ? (splitWhy(turn.answer) as { reply: string; why: string })
+    : null;
+});
 
 /** Translation keys: someone under 18 gets their own support text. */
 const supportKey = (key: string, reason?: SafetyReason | null) =>
@@ -392,6 +686,8 @@ const note = computed(() => {
 const kinds: CoachKind[] = ["ask", "reply"];
 const kind = ref<CoachKind>(props.initialKind ?? "ask");
 const draft = ref("");
+/** What should I reply?: the draft box opens on "I already have a draft". */
+const draftOpen = ref(false);
 const thinking = ref(false);
 const errorKey = ref<string | null>(null);
 
@@ -422,12 +718,15 @@ onBeforeUnmount(() => {
 // still here after a reload or on the next visit.
 const library = useLibrary();
 onMounted(async () => {
+  if (props.replyOnly) return;
   const kept = await library.coachTurns(props.chat, props.summary);
   if (!unmounted && kept?.length && !turns.value.length) {
     turns.value = kept as Turn[];
   }
 });
+// What should I reply? starts fresh: an old suggestion isn't an answer.
 const keepTurns = () =>
+  props.replyOnly ||
   void library.keepCoachTurns(props.chat, props.summary, turns.value);
 
 // Built once per chat: the same excerpts and placeholders every turn, so
@@ -645,9 +944,32 @@ async function askSample(turn: SampleCoachTurn) {
   turns.value[index].answer = turn.reply;
 }
 
+/**
+ * The picked messages as the transcript has them; when they don't all fit,
+ * the newest ones, which the reply answers first.
+ */
+function replyLines(messages: unknown[], picked: number[]) {
+  const lines: string[] = [];
+  let size = 0;
+  for (const i of [...picked].reverse()) {
+    const line = idLine(messages[i], i).slice(0, MAX_COACH_CHARS);
+    size += line.length + 1;
+    if (lines.length && size > MAX_COACH_CHARS + 1) break;
+    lines.unshift(line);
+  }
+  return lines.join("\n");
+}
+
 async function send() {
   const text = draft.value.trim();
-  if (!text || thinking.value || !confirmed.value || nudge.value) return;
+  const picked = pickedReply.value;
+  if (
+    (!text && !picked.length) ||
+    thinking.value ||
+    !confirmed.value ||
+    nudge.value
+  )
+    return;
   errorKey.value = null;
   analyticsTools.aiCoachMessage(
     props.mode,
@@ -667,10 +989,17 @@ async function send() {
     return;
   }
 
-  const { digest, names, anonymize } = anonymized.value;
-  const sent = readerText(anonymize, text, MAX_COACH_CHARS);
-  if (!sent) return;
-  const turn: Turn = { shown: text, sent };
+  const { digest, names, anonymize, messages, sources } = anonymized.value;
+  // No draft with a picked message: "" asks for a reply (insights.ts).
+  const sent = text ? readerText(anonymize, text, MAX_COACH_CHARS) : "";
+  if (text && !sent) return;
+  const shown = [
+    ...picked.map((i) => `↩ ${sources[i].author}: ${sources[i].message}`),
+    text,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  const turn: Turn = { shown, sent: sent ?? "" };
   // Earlier exchanges that got an answer; a support handover is left out.
   const history: CoachTurn[] = buildCoachHistory(
     turns.value,
@@ -678,9 +1007,18 @@ async function send() {
     MAX_COACH_TURNS,
   ) as CoachTurn[];
   const options = {
-    me: Object.keys(names).find((alias) => names[alias] === props.me),
+    me: outsider.value
+      ? undefined
+      : Object.keys(names).find((alias) => names[alias] === props.me),
+    outsider: outsider.value || undefined,
     context: readerText(anonymize, props.summary, MAX_COACH_REPLY_CHARS),
     background: readerText(anonymize, props.background, MAX_BACKGROUND_CHARS),
+    replyTo: picked.length ? replyLines(messages, picked) : undefined,
+    // What should I reply?: who it's from, if the reader said.
+    for: (props.replyOnly && replyFor.value) || undefined,
+    // "Another version": the replies to this same input, to differ from
+    // (in placeholders, as the model wrote them).
+    previous: props.replyOnly ? earlierReplies(shown) : undefined,
   };
 
   thinking.value = true;
@@ -778,7 +1116,13 @@ async function send() {
     const at = turns.value.push(turn) - 1;
     if (sentNow) sentFor.set(at, sentNow);
     keepTurns();
-    draft.value = "";
+    // What should I reply? keeps the draft for "Another version".
+    if (!props.replyOnly) draft.value = "";
+    // On a phone the reply lands below the fold, as in the paste box.
+    else {
+      await nextTick();
+      answerBox.value?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   } catch (err: any) {
     const message = String(err?.message ?? "unknown");
     // The page went mid-reply and stopped the model: abandoned, not failed.
@@ -984,6 +1328,90 @@ async function send() {
 
   &__error {
     color: #b91c1c;
+  }
+
+  &__reply-to[aria-pressed="true"] {
+    border-color: #21a68d;
+    box-shadow: 0 0 0 1px #21a68d;
+    background: #e7f6f2;
+  }
+
+  // The reader's own messages: there for context, not to pick.
+  &__reply-to:disabled {
+    opacity: 0.7;
+    background: #f5f5f7;
+  }
+
+  &__reply-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__hint {
+    margin-top: -0.3rem;
+    font-size: 0.9rem;
+    color: rgba(29, 29, 31, 0.65);
+  }
+
+  // Nothing in it before the first reply: no gap for it.
+  &__answer:empty {
+    display: none;
+  }
+
+  &__pick-list {
+    // The rows' offsetTop, for scrolling to the one picked.
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    max-height: min(22rem, 55vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem;
+    border-radius: 16px;
+    background: #f5f5f7;
+  }
+
+  &__older {
+    justify-self: center;
+    font-size: 0.85rem;
+  }
+
+  &__day {
+    justify-self: center;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: rgba(29, 29, 31, 0.55);
+  }
+
+  &__you {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  &__draft-toggle {
+    justify-self: start;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &--reply-only {
+    margin-top: 0;
+
+    // The paste box's button (PasteReply.vue): the same action.
+    .coach__send {
+      justify-self: center;
+      min-width: min(100%, 15rem);
+      padding: 0.9em 2.2em;
+      background: #21a68d;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(33, 166, 141, 0.35);
+    }
   }
 
   &__form,

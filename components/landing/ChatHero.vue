@@ -19,7 +19,7 @@
     <div class="chat-hero__upload">
       <p
         class="chat-hero__privacy"
-        :class="{ 'chat-hero__privacy--ai': privacy === 'ai' }"
+        :class="{ 'chat-hero__privacy--ai': privacy !== 'local' }"
       >
         <AppIcon name="mdi-lock-outline" size="12" color="#25d366" />
         <span class="mono-label">{{ privacyLine }}</span>
@@ -52,12 +52,14 @@ const props = defineProps({
 // The box's own privacy bar would say it a second time.
 provide("chatHero", true);
 
+const PRIVACY_LINES = {
+  local: "uploadFlow.privateLine",
+  ai: "uploadFlow.aiPrivateLine",
+  // Cloud only, like what-to-reply's paste box.
+  cloud: "uploadFlow.cloudPrivateLine",
+};
 const privacyLine = computed(() =>
-  t(
-    props.privacy === "ai"
-      ? "uploadFlow.aiPrivateLine"
-      : "uploadFlow.privateLine",
-  ),
+  t(PRIVACY_LINES[props.privacy] ?? PRIVACY_LINES.local),
 );
 </script>
 
