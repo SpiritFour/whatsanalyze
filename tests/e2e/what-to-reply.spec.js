@@ -403,9 +403,11 @@ test.describe("what to reply", () => {
     // second question.
     await page.getByRole("button", { name: "Otra versión" }).click();
     await expect.poll(() => calls.length).toBe(2);
+    // The reply so far goes along, so this one differs.
     expect(JSON.parse(calls[1].postData()).data).toEqual({
       ...sent,
       for: "work",
+      previous: ["¡Claro! ¿Quedamos a las 8?"],
     });
     // Asked once a visit: the next reply comes straight.
     await page.getByRole("button", { name: "Sugerir respuesta" }).click();

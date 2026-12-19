@@ -575,6 +575,8 @@ const coachRequestSchema = z
     outsider: optional(z.boolean()),
     // Who the message is from, as the reader picked (insights.ts REPLY_FOR).
     for: optional(z.enum(REPLY_FOR)),
+    // "Another version": the replies already suggested, to differ from.
+    previous: optional(z.array(z.string().max(MAX_COACH_REPLY_CHARS)).max(3)),
     history: z
       .array(
         z.object({
@@ -625,6 +627,7 @@ export const coachChatAi = onCall(
       replyTo,
       outsider,
       for: replyFor,
+      previous,
     } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
@@ -685,6 +688,7 @@ export const coachChatAi = onCall(
           replyTo,
           outsider,
           for: replyFor,
+          previous,
         },
       );
       const { text, usage } = await generateText({

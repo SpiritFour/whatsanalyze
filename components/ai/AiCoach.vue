@@ -651,6 +651,13 @@ function pickMe(event: Event) {
 }
 
 const answerBox = ref<HTMLElement | null>(null);
+function earlierReplies(shown: string) {
+  const earlier = turns.value
+    .filter((turn) => turn.shown === shown && turn.reply && !turn.declined)
+    .map((turn) => (splitWhy(turn.reply!) as { reply: string }).reply)
+    .slice(-3);
+  return earlier.length ? earlier : undefined;
+}
 const replyFor = useReplyFor();
 /** What should I reply?: the latest suggestion, split from its "Why:". */
 const lastTurn = computed(() => turns.value.at(-1));
@@ -1009,6 +1016,9 @@ async function send() {
     replyTo: picked.length ? replyLines(messages, picked) : undefined,
     // What should I reply?: who it's from, if the reader said.
     for: (props.replyOnly && replyFor.value) || undefined,
+    // "Another version": the replies to this same input, to differ from
+    // (in placeholders, as the model wrote them).
+    previous: props.replyOnly ? earlierReplies(shown) : undefined,
   };
 
   thinking.value = true;

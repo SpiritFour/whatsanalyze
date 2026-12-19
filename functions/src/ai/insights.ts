@@ -458,20 +458,16 @@ const CITE_LINES = [
   "Summarize what the chat shows instead of listing messages: quote at most a few words of any message, and cite at most 3 messages for any one point.",
 ];
 
-/** "Warum:", "Por qué:", …: the label in each language but English. */
-const OTHER_WHY_LABELS = Object.entries(WHY_LABELS)
-  .filter(([language]) => language !== "en")
-  .map(([, label]) => `"${label}"`)
-  .join(", ");
-
 const KIND_LINES: Record<
   Exclude<CoachKind, "paste">,
-  (_cite: boolean) => string
+  (_cite: boolean, _language: AiLanguage) => string
 > = {
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
-  reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Write the message itself in the language the chat is written in. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
+  // The one label for the page's language: given a list, the model wrote
+  // "Why:" in German answers.
+  reply: (cite, language) =>
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Write the message itself in the language the chat is written in. Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
@@ -527,7 +523,22 @@ export interface CoachOptions {
   outsider?: boolean;
   /** Reply help: who the message is from, as the reader said. */
   for?: ReplyFor;
+  /**
+   * Reply help, "Another version": the replies already suggested for the
+   * same message (in placeholders), to write a different one.
+   */
+  previous?: string[];
 }
+
+/** "Another version": the same request, asked to differ from what it got. */
+const previousLines = (previous?: string[]) =>
+  previous?.length
+    ? [
+        "",
+        "Write a clearly different version than these earlier suggestions: other wording, same intent.",
+        ...previous.map((reply) => `"""\n${reply}\n"""`),
+      ]
+    : [];
 
 const forLine = (replyFor?: ReplyFor) =>
   replyFor && REPLY_FOR_LINES[replyFor] ? [REPLY_FOR_LINES[replyFor]] : [];
@@ -559,6 +570,7 @@ function buildPastePrompt(
   language: AiLanguage,
   history: CoachTurn[],
   replyFor?: ReplyFor,
+  previous?: string[],
 ): { system: string; messages: CoachTurn[] } {
   const draft = history[history.length - 1]?.content.trim() ?? "";
   const system = [
@@ -596,6 +608,7 @@ function buildPastePrompt(
             draft
               ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
               : "Write my reply.",
+            ...previousLines(previous),
           ].join("\n"),
         ),
       },
@@ -621,7 +634,13 @@ export function buildCoachPrompt(
   options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
   if (kind === "paste") {
-    return buildPastePrompt(digest, language, history, options.for);
+    return buildPastePrompt(
+      digest,
+      language,
+      history,
+      options.for,
+      options.previous,
+    );
   }
   const cite = !!options.cite;
   const outsider = !!options.outsider && kind === "reply";
@@ -664,7 +683,7 @@ export function buildCoachPrompt(
       : "Excerpts from the chat, oldest first:",
     digest.transcript,
     "",
-    KIND_LINES[kind](cite),
+    KIND_LINES[kind](cite, language),
     // After the transcript, so ask and reply share the cached prefix.
     ...(kind === "reply" && options.me && !outsider
       ? [
@@ -689,6 +708,7 @@ export function buildCoachPrompt(
             last.content
               ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
               : "They have no draft: write the reply they could send.",
+            ...previousLines(options.previous),
           ].join("\n")
         : last.content;
     messages[messages.length - 1] = {

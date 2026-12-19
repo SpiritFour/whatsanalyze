@@ -182,6 +182,9 @@ const supportKey = (key: string) =>
   `toolsAi.${key}${safety.value === "minor" ? "_minor" : ""}`;
 
 const hasDraft = () => !!draft.value.trim();
+/** The replies so far to this same input, for "Another version". */
+let previous: string[] = [];
+let lastInput = "";
 const replyFor = useReplyFor();
 const onStart = () => analyticsTools.replyPasteStart();
 
@@ -297,6 +300,10 @@ async function send() {
     MAX_COACH_CHARS,
   );
   if (!request) return;
+  // "Another version" (the same input): the earlier ones go along.
+  const input = `${message.value}\n${draft.value}`;
+  if (input !== lastInput) previous = [];
+  lastInput = input;
 
   const language = (
     locale.value in AI_LANGUAGES ? locale.value : "en"
@@ -314,9 +321,12 @@ async function send() {
         kind: "paste",
         history: request.history as CoachTurn[],
         for: replyFor.value ?? undefined,
+        previous: previous.length ? previous.slice(-3) : undefined,
       },
     );
     const outcome = coachOutcome(reply);
+    // As the model wrote it, no real names: the next version differs.
+    if (outcome.kind === "answer") previous.push(splitWhy(outcome.text).reply);
     if (outcome.kind === "safety") {
       showSupport(outcome.reason ?? null, "model");
     } else {

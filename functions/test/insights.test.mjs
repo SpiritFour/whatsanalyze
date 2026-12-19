@@ -456,15 +456,43 @@ test("reply help names the explanation's label in every language", () => {
     Object.keys(WHY_LABELS).sort(),
     Object.keys(AI_LANGUAGES).sort(),
   );
-  const { system } = buildCoachPrompt(digest, "ja", "reply", [
-    { role: "user", content: "明日は無理" },
-  ]);
-  // The six labels from before, in their order, then the new ones.
-  assert.ok(
-    system.includes(
-      '"Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:", "理由：", "이유:", "原因：", "क्यों:", "למה:")',
-    ),
+  // The page's own label, not a list to choose from (German answers came
+  // back with "Why:").
+  for (const [language, label] of Object.entries(WHY_LABELS)) {
+    const { system } = buildCoachPrompt(digest, language, "reply", [
+      { role: "user", content: "明日は無理" },
+    ]);
+    assert.ok(system.includes(`on a new line starting with "${label}"`));
+    for (const other of Object.values(WHY_LABELS)) {
+      if (other !== label) assert.ok(!system.includes(`"${other}"`), other);
+    }
+  }
+});
+
+test("another version is asked to differ from the earlier ones, in the last message", () => {
+  const replyTo = { replyTo: "Person B: can you cover saturday?" };
+  const first = buildCoachPrompt(idDigest, "en", "reply", ask(""), replyTo);
+  const again = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...replyTo,
+    previous: ["Sure, I can cover it."],
+  });
+  assert.equal(again.system, first.system);
+  assert.match(
+    again.messages.at(-1).content,
+    /clearly different version than these earlier suggestions: other wording, same intent\.\n"""\nSure, I can cover it\.\n"""$/,
   );
+  const pasted = {
+    ...idDigest,
+    transcript: "Person A: can you cover saturday?",
+  };
+  const paste = buildCoachPrompt(pasted, "en", "paste", ask(""), {
+    previous: ["Sure!", "Yes, happy to."],
+  });
+  assert.match(
+    paste.messages[0].content,
+    /^Write my reply\.\n\nWrite a clearly different version/,
+  );
+  assert.match(paste.messages[0].content, /"""\nYes, happy to\.\n"""$/);
 });
 
 function escape(text) {
