@@ -3,13 +3,14 @@
        Each page keeps its own reading of the file (FileHandler,
        ToolDropzone, wrapped/Upload); the box is what the visitor sees and
        does: drop or pick a file, try the sample, find the export steps, or
-       open a chat saved on this device. -->
+       open a chat saved on this device. With `flowOnly`, only the upload
+       flow, over the page that asked for it (a shared Wrapped). -->
   <div
-    class="chat-upload"
-    :class="{
-      'is-dragging': isDragging,
-      'is-loading': loading,
-    }"
+    :class="
+      flowOnly
+        ? 'chat-upload--flow-only'
+        : ['chat-upload', { 'is-dragging': isDragging, 'is-loading': loading }]
+    "
     @dragover.prevent="isDragging = true"
     @dragleave.prevent="isDragging = false"
     @drop.prevent="onDrop"
@@ -27,7 +28,7 @@
 
     <!-- Reading the file: over the box rather than in its place, so the box
          keeps its size and nothing under it moves. -->
-    <div v-if="loading" class="chat-upload__state" role="status">
+    <div v-if="loading && !flowOnly" class="chat-upload__state" role="status">
       <span class="chat-upload__spinner"></span>
       <h3 class="chat-upload__title">
         <slot name="loading">{{ t("toolDropzone.analyzingTitle") }}</slot>
@@ -41,6 +42,7 @@
          and the upload (components/UploadFlow.vue). A file dropped on the box
          is taken straight away. -->
     <div
+      v-if="!flowOnly"
       class="chat-upload__idle"
       :class="{ 'is-busy': loading }"
       @click.self="pickFromBox"
@@ -115,7 +117,11 @@
     </div>
 
     <!-- What went wrong, with the way to the export steps -->
-    <div v-if="error && !loading" class="chat-upload__error" role="alert">
+    <div
+      v-if="error && !loading && !flowOnly"
+      class="chat-upload__error"
+      role="alert"
+    >
       <AppIcon
         name="mdi-alert-circle-outline"
         color="#dd2c00"
@@ -134,12 +140,16 @@
         {{ t("toolDropzone.exportHelp.afterError") }}
       </button>
     </div>
-    <p v-if="shownNotice" class="chat-upload__notice" role="status">
+    <p
+      v-if="shownNotice && !flowOnly"
+      class="chat-upload__notice"
+      role="status"
+    >
       {{ shownNotice }}
     </p>
 
     <!-- The chats saved on this device, to open without a new upload -->
-    <ClientOnly>
+    <ClientOnly v-if="!flowOnly">
       <LibraryChats
         in-box
         :source="librarySource || surface"
@@ -155,6 +165,8 @@
       :input-id="fileInputId"
       :offer-sample="offerSample"
       :start-at="flowStep"
+      :trigger="flowOnly && !flowRetry ? flowTrigger : undefined"
+      :error="flowOnly && !loading ? error : ''"
       @close="closeFlow"
       @files="fromFlow"
       @sample="sampleFromFlow"
@@ -163,7 +175,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, useId } from "vue";
+import { computed, onMounted, ref, useId, watch } from "vue";
 import { useLibrary, type OpenedChat } from "~/composables/useLibrary";
 import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
@@ -194,6 +206,14 @@ const props = withDefaults(
     excludeChatId?: string | null;
     /** How analytics names opening a saved chat here (library_opened). */
     librarySource?: string;
+    /**
+     * Only the upload flow, open from the start at `flowStart`: no box, no
+     * saved chats. Closing it emits `dismiss`.
+     */
+    flowOnly?: boolean;
+    flowStart?: 1 | 2 | 3;
+    /** Why the flow opened, for analytics (upload_flow, export_help). */
+    flowTrigger?: "make_yours";
   }>(),
   {
     inputId: "",
@@ -209,6 +229,9 @@ const props = withDefaults(
     messenger: "whatsapp",
     excludeChatId: null,
     librarySource: "",
+    flowOnly: false,
+    flowStart: 1,
+    flowTrigger: undefined,
   },
 );
 
@@ -236,7 +259,20 @@ const shownNotice = computed(() => props.notice || backupNotice.value);
 const helpMessenger = computed(() => getSupportedMessenger(props.messenger));
 
 /** The step the upload flow is on when open (0: closed). */
-const flowStep = ref<0 | 1 | 2 | 3>(0);
+const flowStep = ref<0 | 1 | 2 | 3>(props.flowOnly ? props.flowStart : 0);
+/** `flowOnly`: opened again after a file that didn't open. */
+const flowRetry = ref(false);
+
+// With no box to show it in, a file that didn't open is said in the flow,
+// at the export steps, as the box's own error link does.
+watch(
+  () => [props.error, props.loading] as const,
+  ([error, loading]) => {
+    if (!props.flowOnly || !error || loading || flowStep.value) return;
+    flowRetry.value = true;
+    flowStep.value = 2;
+  },
+);
 
 function openFlow(step: 1 | 2) {
   flowStep.value = step;
@@ -368,6 +404,11 @@ defineExpose({ chooseFile: () => openFlow(1) });
 }
 
 .chat-upload__input {
+  display: none;
+}
+
+// Only the flow, which is teleported over the page: nothing of the box shows.
+.chat-upload--flow-only {
   display: none;
 }
 

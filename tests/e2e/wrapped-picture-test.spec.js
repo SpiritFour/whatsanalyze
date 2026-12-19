@@ -209,7 +209,8 @@ test.describe("Wrapped's picture test", () => {
     const makeYours = otherPerson.getByTestId("make-yours");
     await stepTo(otherPerson, makeYours);
     await makeYours.click();
-    await expect(otherPerson).toHaveURL(/\/wrapped\/$/);
+    // The upload opens over the story, at the export steps
+    await expect(otherPerson.getByTestId("upload-flow")).toBeVisible();
     expect(
       (await gaEvents(otherPerson)).find((e) => e.name === "wrapped_make_yours")
         .params,
@@ -218,7 +219,10 @@ test.describe("Wrapped's picture test", () => {
     // Their own upload: a new Wrapped, counted for that share, and their
     // story in their own group
     await otherPerson.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
-    await otherPerson.waitForURL(/wrapped\/results/);
+    // On a page of its own: the shared link's fragment is gone
+    await otherPerson.waitForURL(
+      (url) => /\/wrapped\/results/.test(url.pathname) && !url.hash,
+    );
     await expect(otherPerson.locator(".cover-names")).toHaveText("John & Jane");
     expect(await eventParams(otherPerson, "wrapped_uploaded")).toEqual([
       expect.objectContaining({ share_ref: "wp_ai_link" }),

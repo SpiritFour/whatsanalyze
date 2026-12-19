@@ -1014,7 +1014,9 @@ export const analyticsWrapped = {
    * on their own story.
    */
   storyShared(
-    method: "native" | "copy" | "whatsapp",
+    // after_card: the story's link sent after the card, which an iPhone
+    // shares alone (Finale.vue's "Now send the link")
+    method: "native" | "copy" | "whatsapp" | "after_card",
     arm?: string | null,
     link?: string | null,
   ) {
@@ -1065,10 +1067,11 @@ export const analyticsWrapped = {
   },
 
   /**
-   * "Make yours" at the end of someone else's story or the sample.
+   * "Make yours" at the end of someone else's story or the sample, and
+   * "Analyze another chat" after the visitor's own (`own`).
    * `shareRef`: the tag of the shared link the visit came in on.
    */
-  makeYours(from: "shared" | "sample", shareRef?: string | null) {
+  makeYours(from: "shared" | "sample" | "own", shareRef?: string | null) {
     trackEvent("wrapped_make_yours", { from, share_ref: shareRef });
   },
 
@@ -1215,7 +1218,8 @@ export const analyticsSite = {
     action: "open" | "cant_find" | "pick",
     messenger: string,
     source: string,
-    trigger?: "link" | "error",
+    // make_yours: opened over a shared Wrapped by "Make your own Wrapped"
+    trigger?: "link" | "error" | "make_yours",
   ) {
     trackEvent("export_help", { action, messenger, origin: source, trigger });
   },
@@ -1248,6 +1252,8 @@ export const analyticsSite = {
       entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
       /** For "chosen": a file picker or a drop. */
       method?: "picker" | "drop";
+      /** For "open": opened over a shared Wrapped by "Make your own Wrapped". */
+      trigger?: "make_yours";
     },
   ) {
     trackEvent("upload_flow", { action, messenger, surface, ...detail });
