@@ -2690,7 +2690,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Upload the whole chat",
     exampleStart: "Get your reply now",
-    exampleTry: "Try this one",
     forLabel: "Who is it from?",
     for_partner: "Partner",
     for_friend: "Friend",

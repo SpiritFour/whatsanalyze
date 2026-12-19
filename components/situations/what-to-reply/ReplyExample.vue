@@ -3,9 +3,8 @@
   the front one changing by itself (no dots or arrows) until the card is
   used. Each shows the message that came in, the reader's draft if they had
   one, and the suggestion with its "Why:" line, all of it made by the real
-  model (scripts/ai-eval/reply-examples.mjs writes examples.json). The paste
-  ones can be tried in the card. The people are made up, and the caption
-  says so.
+  model (scripts/ai-eval/reply-examples.mjs writes examples.json). The
+  people are made up, and the caption above says so.
 -->
 <template>
   <figure
@@ -15,6 +14,10 @@
     @focusin="paused = true"
     @focusout="paused = false"
   >
+    <!-- Above the stack, like the hero's "Cloud AI · Anonymized" line. -->
+    <figcaption class="reply-example__caption mono-label">
+      {{ t("situationWhatToReply.exampleBadge") }}
+    </figcaption>
     <div class="reply-example__stack">
       <!-- All in one grid cell: the tallest sets the height, so turning to
            the next one never moves the page. -->
@@ -61,15 +64,6 @@
             <p>{{ example.reply }}</p>
             <p class="bubble__why">{{ example.why }}</p>
           </div>
-          <button
-            v-if="example.paste"
-            type="button"
-            class="reply-example__try"
-            data-testid="example-try"
-            @click="emit('try', example)"
-          >
-            {{ t("situationWhatToReply.exampleTry") }}
-          </button>
         </div>
       </div>
     </div>
@@ -84,10 +78,6 @@
       {{ t("situationWhatToReply.exampleStart") }}
       <AppIcon name="mdi-arrow-up" size="18" />
     </button>
-
-    <figcaption class="reply-example__caption mono-label">
-      {{ t("situationWhatToReply.exampleBadge") }}
-    </figcaption>
   </figure>
 </template>
 
@@ -112,7 +102,7 @@ export interface ReplyExampleData {
 const TURN_MS = 7000;
 
 const { t, locale } = useI18n();
-const emit = defineEmits<{ start: []; try: [ReplyExampleData] }>();
+const emit = defineEmits<{ start: [] }>();
 
 const all = examples as Record<string, ReplyExampleData[]>;
 const EXAMPLES = computed(() => all[locale.value] ?? all.en);
@@ -183,9 +173,11 @@ onBeforeUnmount(() => {
     align-self: center;
   }
 
-  // Behind: blank sheets, tilted, the full height of the stack.
+  // Behind: blank sheets, tilted, the full height of the stack. Two show;
+  // the fourth waits unseen behind them.
   &--1,
-  &--2 {
+  &--2,
+  &--3 {
     align-self: stretch;
 
     > * {
@@ -203,6 +195,12 @@ onBeforeUnmount(() => {
     z-index: 1;
     transform: rotate(-4deg) translate(-0.5rem, 0.4rem) scale(0.95);
     opacity: 0.55;
+  }
+
+  &--3 {
+    z-index: 0;
+    transform: rotate(-4deg) translate(-0.5rem, 0.4rem) scale(0.95);
+    opacity: 0;
   }
 }
 
@@ -239,19 +237,6 @@ onBeforeUnmount(() => {
   background: #d9fdd3;
   color: #1d1d1f;
   line-height: 1.45;
-}
-
-.reply-example__try {
-  justify-self: start;
-  padding: 0.4rem 0.9rem;
-  border: 1.5px solid #21a68d;
-  border-radius: 999px;
-  background: #fff;
-  color: #1f7a6d;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
 }
 
 .reply-example__from {
@@ -352,13 +337,20 @@ onBeforeUnmount(() => {
   color: rgba(29, 29, 31, 0.72);
 }
 
+// The hero's privacy line (ChatHero.vue .chat-hero__privacy), left-aligned
+// with the cards.
 .reply-example__caption {
-  margin-top: 1rem;
-  text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  margin: 0 0 0.4rem;
+  padding-inline: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  // On the hero's dark ground.
-  color: rgba(255, 255, 255, 0.55);
+  text-align: start;
+  color: $wa-ink-invert-faint;
+  opacity: 0.7;
+
+  @media (max-width: 599px) {
+    font-size: 0.65rem;
+  }
 }
 </style>

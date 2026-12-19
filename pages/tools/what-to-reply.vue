@@ -105,7 +105,7 @@
         <h2 class="examples-title">
           {{ t("situationWhatToReply.exampleHeading") }}
         </h2>
-        <ReplyExample @start="toCard" @try="tryExample" />
+        <ReplyExample @start="toCard" />
       </template>
     </ChatHero>
 
@@ -148,9 +148,7 @@ const AiCoach = defineAsyncComponent(
   () => import("~/components/ai/AiCoach.vue"),
 );
 import PasteReply from "~/components/situations/what-to-reply/PasteReply.vue";
-import ReplyExample, {
-  type ReplyExampleData,
-} from "~/components/situations/what-to-reply/ReplyExample.vue";
+import ReplyExample from "~/components/situations/what-to-reply/ReplyExample.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useLibrary, useSavedChatLabels } from "~/composables/useLibrary";
 import {
@@ -335,20 +333,6 @@ function toCard() {
       .getElementById("paste-reply-message")
       ?.focus({ preventScroll: true });
   }
-}
-
-/** An example's "Try this one": its message in the paste box, ready to send. */
-async function tryExample(example: ReplyExampleData) {
-  if (example.key === "chat" || !example.paste) return;
-  analyticsTools.replyExampleTry(example.key);
-  mode.value = "paste";
-  paste.value?.fill(example.paste, example.draft);
-  await nextTick();
-  document
-    .getElementById("paste-reply")
-    ?.scrollIntoView({ behavior: "smooth", block: "center" });
-  // Not sent: the visitor sees what goes in, and taps it.
-  document.getElementById("paste-reply-send")?.focus({ preventScroll: true });
 }
 
 function onCtaClick() {

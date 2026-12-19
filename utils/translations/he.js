@@ -2596,7 +2596,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "להעלות את כל הצ'אט",
     exampleStart: "לקבל תשובה עכשיו",
-    exampleTry: "לנסות את זה",
     forLabel: "ממי ההודעה?",
     for_partner: "בן/בת זוג",
     for_friend: "חבר/ה",

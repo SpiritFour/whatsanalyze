@@ -2699,7 +2699,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "チャット全体をアップロード",
     exampleStart: "今すぐ返信を作る",
-    exampleTry: "これを試す",
     forLabel: "誰からのメッセージ？",
     for_partner: "パートナー",
     for_friend: "友だち",

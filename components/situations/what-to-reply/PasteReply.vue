@@ -42,7 +42,6 @@
       + {{ t("situationWhatToReply.pasteDraftToggle") }}
     </button>
     <button
-      id="paste-reply-send"
       type="submit"
       class="paste-reply__send"
       :disabled="thinking || !message.trim()"
@@ -249,15 +248,8 @@ function chatRead() {
   analyticsTools.replyPasteUpsell("chat_read", hasDraft());
 }
 
-/** An example's "Try this one": its message (and draft) in the boxes. */
-function fill(text: string, withDraft?: string) {
-  message.value = text;
-  draft.value = withDraft ?? "";
-  draftOpen.value = !!withDraft;
-}
-
 // The message pasted: the whole chat picks it there.
-defineExpose({ uploadClosed, chatRead, message, fill });
+defineExpose({ uploadClosed, chatRead, message });
 
 // Who leaves the site from the question or the upload flow.
 function onPageHide() {

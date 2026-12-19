@@ -2692,7 +2692,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Importer toute la conversation",
     exampleStart: "Obtiens ta réponse",
-    exampleTry: "Essayer celui-ci",
     forLabel: "De qui est-il ?",
     for_partner: "Partenaire",
     for_friend: "Ami·e",

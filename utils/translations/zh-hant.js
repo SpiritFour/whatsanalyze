@@ -2533,7 +2533,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "上傳整段聊天",
     exampleStart: "立即取得回覆",
-    exampleTry: "試試這個",
     forLabel: "是誰傳來的？",
     for_partner: "伴侶",
     for_friend: "朋友",

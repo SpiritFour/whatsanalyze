@@ -2690,7 +2690,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "पूरी चैट अपलोड करें",
     exampleStart: "अभी जवाब पाएँ",
-    exampleTry: "इसे आज़माएँ",
     forLabel: "किसका मैसेज है?",
     for_partner: "पार्टनर",
     for_friend: "दोस्त",

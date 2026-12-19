@@ -192,43 +192,6 @@ test.describe("what to reply", () => {
     await expect(page.getByTestId("upload-flow")).toBeVisible();
   });
 
-  test("an example can be tried in the paste box, not sent", async ({
-    page,
-  }) => {
-    const calls = await stubCallable(page, "coachChatAi", {
-      reply: "No, not at all.\nWhy: short and kind.",
-      remaining: 2,
-      limit: 3,
-      free: true,
-    });
-    await page.goto(PAGE);
-    await page.getByTestId("reply-mode-chat").click();
-    // The front example is the partner one; the whole-chat one has no try.
-    const front = page.locator(
-      "[data-testid=example-card]:not([aria-hidden=true])",
-    );
-    await expect(front).toContainText("Are you mad at me?");
-    await expect(page.getByTestId("example-try")).toHaveCount(3);
-    await front.getByTestId("example-try").click();
-    await expect(page.getByTestId("reply-mode-paste")).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await expect(page.getByLabel("The message(s) you got")).toHaveValue(
-      "Are you mad at me?",
-    );
-    await expect(
-      page.getByRole("button", { name: "Suggest a reply" }),
-    ).toBeFocused();
-    expect(calls).toHaveLength(0);
-    const tried = (await gaEvents(page)).filter(
-      (e) => e.name === "reply_example_try",
-    );
-    expect(tried.map((e) => e.params)).toEqual([
-      expect.objectContaining({ example: "partner" }),
-    ]);
-  });
-
   test("picks the pasted message in the whole chat", async ({ page }) => {
     await page.keepWhoAreYou();
     await page.goto(PAGE);

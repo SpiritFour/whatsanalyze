@@ -2664,7 +2664,6 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "채팅 전체 업로드하기",
     exampleStart: "지금 답장 받기",
-    exampleTry: "이걸로 해 보기",
     forLabel: "누구에게서 왔나요?",
     for_partner: "연인",
     for_friend: "친구",
