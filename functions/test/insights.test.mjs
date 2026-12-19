@@ -445,7 +445,15 @@ for (const [language, line] of Object.entries(NEW_LANGUAGES)) {
       const { system } = buildCoachPrompt(digest, language, kind, [
         { role: "user", content: "Who plans more?" },
       ]);
-      assert.ok(system.endsWith(`Write in ${AI_LANGUAGES[language]}.`));
+      // A reply goes into the chat: its language, only the explanation
+      // in the page's.
+      assert.ok(
+        system.endsWith(
+          kind === "ask"
+            ? `Write in ${AI_LANGUAGES[language]}.`
+            : `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`,
+        ),
+      );
       assert.doesNotMatch(system, /right to left/i);
     }
   });
@@ -535,7 +543,7 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   // The reply in the message's own language, explained in the page's.
   assert.match(
     withDraft.system,
-    /reply itself in the language of the message they got \(in Spanish if that is unclear\), and the explanation in Spanish/,
+    /reply itself in the language of the message they got, even when that differs from Spanish \(in Spanish only if that is unclear\), and the explanation in Spanish/,
   );
   // The one label for its language, not a list to pick from.
   assert.match(withDraft.system, /starting with "Por qué:"/);

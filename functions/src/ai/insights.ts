@@ -467,7 +467,7 @@ const KIND_LINES: Record<
   // The one label for the page's language: given a list, the model wrote
   // "Why:" in German answers.
   reply: (cite, language) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Write the message itself in the language the chat is written in. Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
@@ -600,7 +600,7 @@ function buildPastePrompt(
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
     // The page's language can differ from the chat's: a German message gets
     // a German reply on the English page, explained in English.
-    `Write the reply itself in the language of the message they got (in ${AI_LANGUAGES[language]} if that is unclear), and the explanation in ${AI_LANGUAGES[language]}.`,
+    `Write the reply itself in the language of the message they got, even when that differs from ${AI_LANGUAGES[language]} (in ${AI_LANGUAGES[language]} only if that is unclear), and the explanation in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   return {
     system: wellFormed(system),
@@ -696,7 +696,12 @@ export function buildCoachPrompt(
           `Write the reply the way ${options.me} writes in this chat: their usual length, wording, punctuation and emoji.`,
         ]
       : []),
-    `Write in ${AI_LANGUAGES[language]}.`,
+    // The message goes into the chat, so it is in the chat's language; only
+    // the explanation follows the page. "Write in German" alone made a
+    // German page answer an English chat in German.
+    kind === "reply"
+      ? `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`
+      : `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
   // A small model reads a bare draft as a message to itself and answers it
