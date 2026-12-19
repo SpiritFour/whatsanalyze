@@ -498,7 +498,7 @@ test("another version is asked to differ from the earlier ones, in the last mess
   });
   assert.match(
     paste.messages[0].content,
-    /^Write my reply, in the language of our conversation\.\n\nWrite a clearly different version/,
+    /^Write my reply, in the language of their message\.\n\nWrite a clearly different version/,
   );
   assert.match(paste.messages[0].content, /"""\nYes, happy to\.\n"""$/);
 });
@@ -568,7 +568,7 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   assert.deepEqual(none.messages, [
     {
       role: "user",
-      content: "Write my reply, in the language of our conversation.",
+      content: "Write my reply, in the language of their message.",
     },
   ]);
 });
