@@ -2732,6 +2732,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Ganzen Chat hochladen",
     exampleStart: "Jetzt Antwort holen",
+    exampleTry: "Ausprobieren",
+    forLabel: "Von wem ist sie?",
+    for_partner: "Partner:in",
+    for_friend: "Freund:in",
+    for_family: "Familie",
+    for_work: "Arbeit",
+    for_other: "Andere",
     exampleWholeChat: "Mit dem ganzen Chat",
     againText:
       "Diese Antwort kannte nur eine Nachricht. Mit dem ganzen Chat weiß sie, was zwischen euch passiert ist und wie du sonst schreibst.",
@@ -2773,24 +2780,7 @@ export default {
     offerGroup: "Hilfe beim Antworten in {name}",
     exampleBadge: "Beispiele · alle Personen sind erfunden",
     exampleHeading: "So kann eine Antwort aussehen",
-    example2Incoming: "Hey! Kommst du Freitag zu meinem Geburtstag? 🎉",
-    example2Reply: "Ja, sehr gern! 🎉 Wann soll ich da sein?",
-    example2Why:
-      "Warum: Auf eine herzliche Einladung passt ein schnelles, fröhliches Ja, und die Frage hält das Gespräch am Laufen.",
-    example3Incoming: "Kannst du mir bis Monatsende 200 Euro leihen?",
-    example3Draft: "ähh keine ahnung, vielleicht",
-    example3Reply:
-      "Ich möchte gerade lieber kein Geld verleihen, sorry. Ich hoffe, du findest eine Lösung!",
-    example3Why:
-      "Warum: Ein freundliches, klares Nein ist für euch beide leichter als ein Vielleicht, das sich hinzieht.",
-    exampleIncoming:
-      "Sorry, dass ich diese Woche so still war, auf der Arbeit war viel los. Steht Samstag noch?",
     exampleReplyLabel: "Vorgeschlagene Antwort",
-    exampleDraft: "Ach, du lebst ja noch. Klar, von mir aus.",
-    exampleReply:
-      "Schön, von dir zu hören! Ehrlich gesagt hast du mir diese Woche gefehlt. Samstag passt, am üblichen Ort?",
-    exampleWhy:
-      "Warum: Dein Entwurf sagt, dass du dich vergessen gefühlt hast, und das darf ruhig gesagt werden. In eurem Chat geht Tom darauf ein, wenn du sagst, wie es dir geht, während auf Sarkasmus meist ein stiller Tag folgte. So bleibt deine Botschaft, und er hat etwas, worauf er antworten kann.",
     faqTitle: "Fragen zur Hilfe beim Antworten",
     privacyLine:
       "Dein Chat wird in deinem Browser gelesen und nur auf diesem Gerät gespeichert.",

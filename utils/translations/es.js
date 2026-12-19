@@ -2710,6 +2710,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Subir el chat completo",
     exampleStart: "Consigue tu respuesta",
+    exampleTry: "Probar este",
+    forLabel: "¿De quién es?",
+    for_partner: "Pareja",
+    for_friend: "Amistad",
+    for_family: "Familia",
+    for_work: "Trabajo",
+    for_other: "Otro",
     exampleWholeChat: "Con el chat completo",
     againText:
       "Esta respuesta solo conocía un mensaje. Con el chat completo sabe lo que pasó entre vosotros y cómo sueles escribir.",
@@ -2750,24 +2757,7 @@ export default {
     offerGroup: "Ayuda para responder en {name}",
     exampleBadge: "Ejemplos · todas las personas son ficticias",
     exampleHeading: "Así puede ser una respuesta",
-    example2Incoming: "¡Hola! ¿Vienes a mi cumpleaños el viernes? 🎉",
-    example2Reply: "¡Sí, me encantaría! 🎉 ¿A qué hora voy?",
-    example2Why:
-      "Por qué: a una invitación cariñosa le va un sí rápido y alegre, y la pregunta mantiene la conversación.",
-    example3Incoming: "¿Me prestas 200 euros hasta fin de mes?",
-    example3Draft: "ehh no sé, quizás",
-    example3Reply:
-      "Prefiero no prestar dinero ahora mismo, lo siento. ¡Espero que encuentres una solución!",
-    example3Why:
-      "Por qué: un no amable y claro es más fácil para los dos que un quizás que se alarga.",
-    exampleIncoming:
-      "Perdona que haya estado tan callado esta semana, el trabajo me ha desbordado. ¿Seguimos con lo del sábado?",
     exampleReplyLabel: "Respuesta sugerida",
-    exampleDraft: "Vaya, sigues vivo. Vale, lo que sea.",
-    exampleReply:
-      "¡Qué bien saber de ti! La verdad es que te he echado de menos esta semana. El sábado me va bien, ¿en el sitio de siempre?",
-    exampleWhy:
-      "Por qué: tu borrador dice que te sentiste de lado, y eso vale la pena decirlo. En vuestro chat, Tom se abre cuando dices cómo te sientes, mientras que tras el sarcasmo solía venir un día de silencio. Así mantienes tu mensaje y le das algo a lo que responder.",
     faqTitle: "Preguntas sobre la ayuda para responder",
     privacyLine:
       "Tu chat se lee en tu navegador y se guarda solo en este dispositivo.",

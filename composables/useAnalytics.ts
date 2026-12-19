@@ -765,6 +765,16 @@ export const analyticsTools = {
     trackEvent("reply_paste_upsell", { action, has_draft: draft });
   },
 
+  /** An example's "Try this one" filled the paste box. Which example, never the text. */
+  replyExampleTry(example: "partner" | "work" | "friend") {
+    trackEvent("reply_example_try", { example });
+  },
+
+  /** Who the message is from, picked under a reply. Never the text. */
+  replyFor(replyFor: string, mode: "paste" | "chat") {
+    trackEvent("reply_for", { for: replyFor, mode });
+  },
+
   /** The suggested reply was copied. Whether there was a draft, never the text. */
   replyPasteCopy(draft: boolean) {
     trackEvent("reply_paste_copy", { has_draft: draft });

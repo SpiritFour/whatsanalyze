@@ -1,9 +1,11 @@
 <!--
-  Reply help on a whole chat (components/ai/AiCoach.vue), drawn rather than
-  run: a few examples, stacked and a little tilted, the front one changing
-  by itself (no dots or arrows). Each shows the message that came in, the
-  reader's draft if they had one, and the suggestion with its "Why:" line.
-  The people are made up, and the caption says so.
+  What the help looks like: a few examples, stacked and a little tilted,
+  the front one changing by itself (no dots or arrows) until the card is
+  used. Each shows the message that came in, the reader's draft if they had
+  one, and the suggestion with its "Why:" line, all of it made by the real
+  model (scripts/ai-eval/reply-examples.mjs writes examples.json). The paste
+  ones can be tried in the card. The people are made up, and the caption
+  says so.
 -->
 <template>
   <figure
@@ -28,16 +30,18 @@
         <div class="reply-example__chat">
           <!-- A paste can't do this one: it says where it comes from. -->
           <p
-            v-if="example.wholeChat"
+            v-if="example.key === 'chat'"
             class="reply-example__whole mono-label"
             data-testid="example-whole-chat"
           >
             {{ t("situationWhatToReply.exampleWholeChat") }}
           </p>
-          <p class="reply-example__from">{{ example.from }}</p>
-          <p class="reply-example__incoming">
-            {{ t(`situationWhatToReply.${example.key}Incoming`) }}
+          <!-- The reader's own message before it, where it matters. -->
+          <p v-if="example.before" class="reply-example__before">
+            {{ example.before }}
           </p>
+          <p class="reply-example__from">{{ example.from }}</p>
+          <p class="reply-example__incoming">{{ example.incoming }}</p>
         </div>
 
         <div class="reply-example__coach">
@@ -46,9 +50,7 @@
             <p class="reply-example__label reply-example__label--me">
               {{ t("toolsAi.coachSampleDraft", { name: example.me }) }}
             </p>
-            <p class="bubble bubble--me">
-              {{ t(`situationWhatToReply.${example.key}Draft`) }}
-            </p>
+            <p class="bubble bubble--me">{{ example.draft }}</p>
           </template>
           <!-- The reader's side too: what they would send, by the AI. -->
           <p class="reply-example__label reply-example__label--me">
@@ -56,11 +58,18 @@
             {{ t("situationWhatToReply.exampleReplyLabel") }}
           </p>
           <div class="bubble bubble--me bubble--ai">
-            <p>{{ t(`situationWhatToReply.${example.key}Reply`) }}</p>
-            <p class="bubble__why">
-              {{ t(`situationWhatToReply.${example.key}Why`) }}
-            </p>
+            <p>{{ example.reply }}</p>
+            <p class="bubble__why">{{ example.why }}</p>
           </div>
+          <button
+            v-if="example.paste"
+            type="button"
+            class="reply-example__try"
+            data-testid="example-try"
+            @click="emit('try', example)"
+          >
+            {{ t("situationWhatToReply.exampleTry") }}
+          </button>
         </div>
       </div>
     </div>
@@ -83,26 +92,36 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import examples from "./examples.json";
 
 /** `key` prefixes the texts' keys; names stay as they are in every language. */
-/** What a paste gives first; Tom's "why" needs the whole chat. */
-const EXAMPLES = [
-  { key: "example2", from: "Jonas", me: "Lea", draft: false },
-  { key: "example3", from: "Sam", me: "Alex", draft: true },
-  { key: "example", from: "Tom", me: "Mia", draft: true, wholeChat: true },
-];
+export interface ReplyExampleData {
+  key: "partner" | "work" | "friend" | "chat";
+  from: string;
+  me: string;
+  incoming: string;
+  before?: string;
+  draft?: string;
+  /** What the paste box got (paste examples only). */
+  paste?: string;
+  reply: string;
+  why: string;
+}
 /** Long enough to read the front one. */
 const TURN_MS = 7000;
 
-const { t } = useI18n();
-const emit = defineEmits<{ start: [] }>();
+const { t, locale } = useI18n();
+const emit = defineEmits<{ start: []; try: [ReplyExampleData] }>();
+
+const all = examples as Record<string, ReplyExampleData[]>;
+const EXAMPLES = computed(() => all[locale.value] ?? all.en);
 
 const front = ref(0);
 const paused = ref(false);
 /** 0 is in front, then the ones behind it. */
 const place = (i: number) =>
-  (i - front.value + EXAMPLES.length) % EXAMPLES.length;
+  (i - front.value + EXAMPLES.value.length) % EXAMPLES.value.length;
 
 let timer: ReturnType<typeof setInterval> | undefined;
 const USE = ["focusin", "input", "pointerdown"];
@@ -117,7 +136,7 @@ onMounted(() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   timer = setInterval(() => {
     if (!paused.value && !document.hidden) {
-      front.value = (front.value + 1) % EXAMPLES.length;
+      front.value = (front.value + 1) % EXAMPLES.value.length;
     }
   }, TURN_MS);
   for (const type of USE) document.addEventListener(type, stop);
@@ -208,6 +227,31 @@ onBeforeUnmount(() => {
   background: #e7f6f2;
   color: #1f7a6d;
   font-size: 0.72rem;
+}
+
+.reply-example__before {
+  justify-self: end;
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 0.6rem auto;
+  padding: 0.5rem 0.8rem;
+  border-radius: 14px 0 14px 14px;
+  background: #d9fdd3;
+  color: #1d1d1f;
+  line-height: 1.45;
+}
+
+.reply-example__try {
+  justify-self: start;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid #21a68d;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f7a6d;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .reply-example__from {

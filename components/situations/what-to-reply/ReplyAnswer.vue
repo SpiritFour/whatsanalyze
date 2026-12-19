@@ -41,17 +41,41 @@
       </div>
     </div>
     <p v-if="why" class="reply-answer__why">{{ why }}</p>
+    <!-- Optional, nothing picked: it goes with the next reply as context. -->
+    <div
+      class="reply-answer__for"
+      role="group"
+      :aria-label="t('situationWhatToReply.forLabel')"
+      data-testid="reply-for"
+    >
+      <span>{{ t("situationWhatToReply.forLabel") }}</span>
+      <button
+        v-for="option in REPLY_FOR"
+        :key="option"
+        type="button"
+        class="reply-answer__for-chip"
+        :aria-pressed="replyFor === option"
+        @click="pick(option)"
+      >
+        {{ t(`situationWhatToReply.for_${option}`) }}
+      </button>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, watch } from "vue";
+import { analyticsTools } from "~/composables/useAnalytics";
+import { useReplyFor } from "~/composables/useReplyFor";
+import { REPLY_FOR, type ReplyFor } from "~/functions/src/ai/insights";
 
 const props = defineProps<{
   /** Empty while the first one is on its way. */
   reply: string;
   why?: string;
   thinking?: boolean;
+  /** Which mode it is in, for analytics. */
+  mode: "paste" | "chat";
 }>();
 const emit = defineEmits<{ again: []; copied: [] }>();
 
@@ -61,6 +85,13 @@ watch(
   () => props.reply,
   () => (copied.value = false),
 );
+
+const replyFor = useReplyFor();
+/** Tapped again, it's unpicked. */
+function pick(option: ReplyFor) {
+  replyFor.value = replyFor.value === option ? null : option;
+  if (replyFor.value) analyticsTools.replyFor(option, props.mode);
+}
 
 async function copy() {
   try {
@@ -134,6 +165,37 @@ async function copy() {
   &:disabled {
     opacity: 0.55;
     cursor: default;
+  }
+}
+
+// Quiet and one line where it fits: it mustn't push the card down much.
+.reply-answer__for {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.35rem;
+  font-size: 0.8rem;
+  color: rgba(29, 29, 31, 0.6);
+
+  > span {
+    margin-inline-end: 0.15rem;
+  }
+}
+
+.reply-answer__for-chip {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(29, 29, 31, 0.15);
+  border-radius: 100px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    border-color: #21a68d;
+    background: #e7f6f2;
+    color: #1f7a6d;
+    font-weight: 600;
   }
 }
 

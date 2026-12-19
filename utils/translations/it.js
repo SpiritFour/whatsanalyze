@@ -2661,6 +2661,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Carica tutta la chat",
     exampleStart: "Ottieni la tua risposta",
+    exampleTry: "Prova questo",
+    forLabel: "Da chi arriva?",
+    for_partner: "Partner",
+    for_friend: "Amicizia",
+    for_family: "Famiglia",
+    for_work: "Lavoro",
+    for_other: "Altro",
     exampleWholeChat: "Con tutta la chat",
     againText:
       "Questa risposta conosceva un solo messaggio. Con tutta la chat sa cosa è successo tra voi e come scrivi di solito.",
@@ -2702,24 +2709,7 @@ export default {
     offerGroup: "Aiuto per rispondere in {name}",
     exampleBadge: "Esempi · tutte le persone sono inventate",
     exampleHeading: "Ecco come può essere una risposta",
-    example2Incoming: "Ehi! Vieni alla mia festa di compleanno venerdì? 🎉",
-    example2Reply: "Sì, volentieri! 🎉 A che ora arrivo?",
-    example2Why:
-      "Perché: a un invito affettuoso si risponde con un sì veloce e felice, e la domanda tiene viva la chat.",
-    example3Incoming: "Mi presti 200 euro fino a fine mese?",
-    example3Draft: "ehm boh, forse",
-    example3Reply:
-      "Preferisco non prestare soldi in questo momento, scusa. Spero che trovi una soluzione!",
-    example3Why:
-      "Perché: un no gentile e chiaro è più facile per entrambi di un forse che si trascina.",
-    exampleIncoming:
-      "Scusa se questa settimana sono sparito, il lavoro mi ha travolto. Sabato vale ancora?",
     exampleReplyLabel: "Risposta suggerita",
-    exampleDraft: "Ah, allora sei vivo. Sì, come ti pare.",
-    exampleReply:
-      "Che bello sentirti! A dire il vero questa settimana mi sei mancato. Sabato va bene, al solito posto?",
-    exampleWhy:
-      "Perché: la tua bozza dice che ti sei sentita messa da parte, e vale la pena dirlo. Nella vostra chat Tom si apre quando dici come ti senti, mentre dopo il sarcasmo di solito arrivava un giorno di silenzio. Così il tuo messaggio resta e lui ha qualcosa a cui rispondere.",
     faqTitle: "Domande sull'aiuto per rispondere",
     privacyLine:
       "La chat viene letta nel tuo browser e salvata solo su questo dispositivo.",

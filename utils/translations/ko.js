@@ -2664,6 +2664,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "채팅 전체 업로드하기",
     exampleStart: "지금 답장 받기",
+    exampleTry: "이걸로 해 보기",
+    forLabel: "누구에게서 왔나요?",
+    for_partner: "연인",
+    for_friend: "친구",
+    for_family: "가족",
+    for_work: "직장",
+    for_other: "기타",
     exampleWholeChat: "채팅 전체로",
     againText:
       "이 답장은 메시지 하나만 알았어요. 채팅 전체가 있으면 두 사람 사이에 무슨 일이 있었는지, 평소 어떻게 쓰는지 알 수 있어요.",
@@ -2703,23 +2710,7 @@ export default {
     offerGroup: "{name}에서 할 답장 도움받기",
     exampleBadge: "예시 · 등장인물은 모두 가상이에요",
     exampleHeading: "답장은 이렇게 될 수 있어요",
-    example2Incoming: "안녕! 금요일 내 생일 파티 올 거야? 🎉",
-    example2Reply: "응, 꼭 갈게! 🎉 몇 시까지 가면 돼?",
-    example2Why:
-      "이유: 다정한 초대에는 빠르고 밝은 '응'이 잘 맞고, 질문이 대화를 이어 줘요.",
-    example3Incoming: "월말까지 200유로 빌려줄 수 있어?",
-    example3Draft: "음 잘 모르겠어, 아마도",
-    example3Reply: "미안, 지금은 돈을 빌려주기 어려워. 잘 해결되길 바랄게!",
-    example3Why:
-      "이유: 질질 끄는 '아마도'보다 다정하고 분명한 거절이 둘 다에게 더 편해요.",
-    exampleIncoming:
-      "이번 주에 연락이 뜸해서 미안해, 일이 많았어. 토요일 여전히 괜찮아?",
     exampleReplyLabel: "추천 답장",
-    exampleDraft: "아, 살아 있긴 했구나. 그래, 뭐 그러든가.",
-    exampleReply:
-      "연락 줘서 반가워! 솔직히 이번 주에 네가 보고 싶었어. 토요일 좋아, 늘 가던 곳에서 볼까?",
-    exampleWhy:
-      "이유: 초안은 소외감을 느꼈다는 감정을 담고 있고, 그건 말할 가치가 있어요. 채팅에서 Tom은 감정을 솔직히 말하면 마음을 열었고, 비꼬는 말이 나오면 보통 조용한 날이 이어졌어요. 이 답장은 하고 싶은 말을 살리면서 상대가 답할 거리도 줘요.",
     faqTitle: "답장 도움에 관한 질문",
     privacyLine: "채팅은 브라우저 안에서 읽고 이 기기에만 저장돼요.",
     faq1Q: "이 메시지에 뭐라고 답장하지? AI가 알려 줄 수 있나요?",

@@ -42,6 +42,7 @@
       + {{ t("situationWhatToReply.pasteDraftToggle") }}
     </button>
     <button
+      id="paste-reply-send"
       type="submit"
       class="paste-reply__send"
       :disabled="thinking || !message.trim()"
@@ -63,6 +64,7 @@
           :reply="answer?.reply ?? ''"
           :why="answer?.why"
           :thinking="thinking"
+          mode="paste"
           @again="send"
           @copied="analyticsTools.replyPasteCopy(hasDraft())"
         />
@@ -147,6 +149,7 @@ import { needsSupport, splitWhy } from "~/utils/ai/coach";
 import { PASTE_CHARS, pasteReplyRequest } from "~/utils/ai/pasteReply";
 import { restoreNames } from "~/utils/ai/digest";
 import ReplyAnswer from "./ReplyAnswer.vue";
+import { useReplyFor } from "~/composables/useReplyFor";
 import WholeChatGains from "./WholeChatGains.vue";
 import { coachInCloud } from "~/utils/ai/cloudModel";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -179,6 +182,7 @@ const supportKey = (key: string) =>
   `toolsAi.${key}${safety.value === "minor" ? "_minor" : ""}`;
 
 const hasDraft = () => !!draft.value.trim();
+const replyFor = useReplyFor();
 const onStart = () => analyticsTools.replyPasteStart();
 
 async function openDraft() {
@@ -242,8 +246,15 @@ function chatRead() {
   analyticsTools.replyPasteUpsell("chat_read", hasDraft());
 }
 
+/** An example's "Try this one": its message (and draft) in the boxes. */
+function fill(text: string, withDraft?: string) {
+  message.value = text;
+  draft.value = withDraft ?? "";
+  draftOpen.value = !!withDraft;
+}
+
 // The message pasted: the whole chat picks it there.
-defineExpose({ uploadClosed, chatRead, message });
+defineExpose({ uploadClosed, chatRead, message, fill });
 
 // Who leaves the site from the question or the upload flow.
 function onPageHide() {
@@ -302,6 +313,7 @@ async function send() {
         language,
         kind: "paste",
         history: request.history as CoachTurn[],
+        for: replyFor.value ?? undefined,
       },
     );
     const outcome = coachOutcome(reply);

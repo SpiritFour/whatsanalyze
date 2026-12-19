@@ -335,6 +335,7 @@
         :reply="thinking && !lastAnswer ? '' : (lastAnswer?.reply ?? '')"
         :why="lastAnswer?.why"
         :thinking="thinking"
+        mode="chat"
         @again="send()"
       />
     </div>
@@ -385,6 +386,7 @@ import { analyticsEcommerce, analyticsTools } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { participantMessages } from "~/utils/utils";
 import { guessReplyTo } from "~/utils/ai/pasteReply";
+import { useReplyFor } from "~/composables/useReplyFor";
 import {
   buildDigest,
   idLines,
@@ -649,6 +651,7 @@ function pickMe(event: Event) {
 }
 
 const answerBox = ref<HTMLElement | null>(null);
+const replyFor = useReplyFor();
 /** What should I reply?: the latest suggestion, split from its "Why:". */
 const lastTurn = computed(() => turns.value.at(-1));
 const lastAnswer = computed(() => {
@@ -1004,6 +1007,8 @@ async function send() {
     context: readerText(anonymize, props.summary, MAX_COACH_REPLY_CHARS),
     background: readerText(anonymize, props.background, MAX_BACKGROUND_CHARS),
     replyTo: picked.length ? replyLines(messages, picked) : undefined,
+    // What should I reply?: who it's from, if the reader said.
+    for: (props.replyOnly && replyFor.value) || undefined,
   };
 
   thinking.value = true;

@@ -2664,6 +2664,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Carregar a conversa toda",
     exampleStart: "Receba sua resposta",
+    exampleTry: "Testar este",
+    forLabel: "De quem é?",
+    for_partner: "Parceiro(a)",
+    for_friend: "Amizade",
+    for_family: "Família",
+    for_work: "Trabalho",
+    for_other: "Outro",
     exampleWholeChat: "Com o chat inteiro",
     againText:
       "Esta resposta só conhecia uma mensagem. Com o chat inteiro, ela sabe o que aconteceu entre vocês e como você costuma escrever.",
@@ -2704,24 +2711,7 @@ export default {
     offerGroup: "Ajuda para responder em {name}",
     exampleBadge: "Exemplos · todas as pessoas são fictícias",
     exampleHeading: "Assim pode ficar uma resposta",
-    example2Incoming: "Oi! Você vem no meu aniversário na sexta? 🎉",
-    example2Reply: "Sim, com certeza! 🎉 Que horas eu chego?",
-    example2Why:
-      "Por quê: um convite carinhoso pede um sim rápido e animado, e a pergunta mantém a conversa.",
-    example3Incoming: "Você me empresta 200 euros até o fim do mês?",
-    example3Draft: "hmm sei lá, talvez",
-    example3Reply:
-      "Prefiro não emprestar dinheiro agora, desculpa. Espero que você encontre uma solução!",
-    example3Why:
-      "Por quê: um não gentil e claro é mais fácil para os dois do que um talvez que se arrasta.",
-    exampleIncoming:
-      "Desculpa ter andado tão calado esta semana, o trabalho foi demais. Sábado ainda está de pé?",
     exampleReplyLabel: "Resposta sugerida",
-    exampleDraft: "Olha quem apareceu. Pode ser, tanto faz.",
-    exampleReply:
-      "Que bom ter notícias! Para ser sincera, senti saudades esta semana. Sábado dá, no lugar de sempre?",
-    exampleWhy:
-      "Porquê: o seu rascunho diz que se sentiu posta de lado, e isso merece ser dito. Na conversa, o Tom abre-se quando diz como se sente, enquanto depois do sarcasmo costumava vir um dia de silêncio. Assim a sua mensagem fica, e ele tem algo a que responder.",
     faqTitle: "Perguntas sobre a ajuda para responder",
     privacyLine:
       "Sua conversa é lida no seu navegador e salva só neste aparelho.",

@@ -2690,6 +2690,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Upload the whole chat",
     exampleStart: "Get your reply now",
+    exampleTry: "Try this one",
+    forLabel: "Who is it from?",
+    for_partner: "Partner",
+    for_friend: "Friend",
+    for_family: "Family",
+    for_work: "Work",
+    for_other: "Other",
     exampleWholeChat: "With the whole chat",
     againText:
       "This reply only knew one message. With the whole chat it knows what happened between you and how you usually write.",
@@ -2730,24 +2737,7 @@ export default {
     offerGroup: "Get help replying in {name}",
     exampleBadge: "Examples · everyone in them is fictional",
     exampleHeading: "What a reply can look like",
-    example2Incoming: "Hey! Are you coming to my birthday on Friday? 🎉",
-    example2Reply: "Yes, I'd love to! 🎉 What time should I be there?",
-    example2Why:
-      "Why: a warm invite deserves a quick, happy yes, and the question keeps the chat going.",
-    example3Incoming: "Can you lend me 200 euros until the end of the month?",
-    example3Draft: "uhh idk, maybe",
-    example3Reply:
-      "I'd rather not lend money right now, sorry. I hope you find a way to sort it out!",
-    example3Why:
-      "Why: a kind, clear no is easier for both of you than a maybe that drags on.",
-    exampleIncoming:
-      "Sorry I went quiet this week, work was a lot. Still on for Saturday?",
     exampleReplyLabel: "Suggested reply",
-    exampleDraft: "Oh, so you're alive. Sure, whatever.",
-    exampleReply:
-      "Good to hear from you! Honestly, I missed you this week. Saturday works, same place as always?",
-    exampleWhy:
-      "Why: your draft says you felt left out, and that's worth saying. In your chat, Tom opens up when you say how you feel, while sarcasm has usually been followed by a quiet day. This keeps your point and gives him something to answer.",
     faqTitle: "Questions about getting help with a reply",
     privacyLine:
       "Your chat is read in your browser and saved only on this device.",

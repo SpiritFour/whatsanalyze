@@ -171,7 +171,7 @@ test.describe("what to reply", () => {
     await expect(useChat).toContainText("other_chat");
     // A few examples, stacked: only the front one is read out.
     const cards = page.getByTestId("example-card");
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
     await expect(
       page.locator("[data-testid=example-card]:not([aria-hidden=true])"),
     ).toHaveCount(1);
@@ -190,6 +190,43 @@ test.describe("what to reply", () => {
     // Another chat: the upload steps again.
     await page.getByTestId("reply-change-chat").click();
     await expect(page.getByTestId("upload-flow")).toBeVisible();
+  });
+
+  test("an example can be tried in the paste box, not sent", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "coachChatAi", {
+      reply: "No, not at all.\nWhy: short and kind.",
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await page.goto(PAGE);
+    await page.getByTestId("reply-mode-chat").click();
+    // The front example is the partner one; the whole-chat one has no try.
+    const front = page.locator(
+      "[data-testid=example-card]:not([aria-hidden=true])",
+    );
+    await expect(front).toContainText("Are you mad at me?");
+    await expect(page.getByTestId("example-try")).toHaveCount(3);
+    await front.getByTestId("example-try").click();
+    await expect(page.getByTestId("reply-mode-paste")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByLabel("The message(s) you got")).toHaveValue(
+      "Are you mad at me?",
+    );
+    await expect(
+      page.getByRole("button", { name: "Suggest a reply" }),
+    ).toBeFocused();
+    expect(calls).toHaveLength(0);
+    const tried = (await gaEvents(page)).filter(
+      (e) => e.name === "reply_example_try",
+    );
+    expect(tried.map((e) => e.params)).toEqual([
+      expect.objectContaining({ example: "partner" }),
+    ]);
   });
 
   test("picks the pasted message in the whole chat", async ({ page }) => {
@@ -352,10 +389,24 @@ test.describe("what to reply", () => {
     await page.getByTestId("upload-flow-close").click();
     expect(calls).toHaveLength(1);
 
-    // Another version: the same input again, and no second question.
+    // Who it's from: optional, nothing picked, and the next reply gets it.
+    const forRow = page.getByTestId("reply-for");
+    await expect(forRow).toContainText("¿De quién es?");
+    await expect(forRow.locator("[aria-pressed=true]")).toHaveCount(0);
+    expect(sent.for ?? null).toBeNull();
+    await forRow.getByRole("button", { name: "Trabajo" }).click();
+    await expect(
+      forRow.getByRole("button", { name: "Trabajo" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Another version: the same input again, with who it's from, and no
+    // second question.
     await page.getByRole("button", { name: "Otra versión" }).click();
     await expect.poll(() => calls.length).toBe(2);
-    expect(JSON.parse(calls[1].postData()).data).toEqual(sent);
+    expect(JSON.parse(calls[1].postData()).data).toEqual({
+      ...sent,
+      for: "work",
+    });
     // Asked once a visit: the next reply comes straight.
     await page.getByRole("button", { name: "Sugerir respuesta" }).click();
     await expect.poll(() => calls.length).toBe(3);
@@ -364,6 +415,9 @@ test.describe("what to reply", () => {
     const events = await gaEvents(page);
     const named = (name) => events.filter((e) => e.name === name);
     expect(named("reply_paste_start")).toHaveLength(1);
+    expect(named("reply_for").map((e) => e.params)).toEqual([
+      expect.objectContaining({ for: "work", mode: "paste" }),
+    ]);
     expect(named("reply_paste_upsell").map((e) => e.params)).toEqual([
       expect.objectContaining({ action: "shown", has_draft: true }),
       expect.objectContaining({ action: "no", has_draft: true }),

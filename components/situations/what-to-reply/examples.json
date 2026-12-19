@@ -1,0 +1,42 @@
+{
+  "en": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "Are you mad at me?",
+      "paste": "Are you mad at me?",
+      "reply": "A little, yeah. I’d like to talk about it when we can.",
+      "why": "Why: I assumed the answer is yes, as requested. If you’re not mad, you can change it to “No, I’m not mad at you.”"
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "Can you take the Saturday shift this week? Lisa called in sick.",
+      "draft": "no I can't",
+      "paste": "Can you take the Saturday shift this week? Lisa called in sick.",
+      "reply": "I’m sorry, I can’t take the Saturday shift this week.",
+      "why": "Why: This gives a clear no while keeping the tone polite."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "So sorry, I have to cancel tonight 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: So sorry, I have to cancel tonight 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "No worries, hope everything’s okay! We can catch up another time.",
+      "why": "Why: They had to cancel, so this keeps things friendly and leaves the door open to reschedule."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "Sorry I went quiet this week, work was a lot. Still on for Saturday?",
+      "draft": "Oh, so you're alive. Sure, whatever.",
+      "reply": "Yes, still on for Saturday. I did miss hearing from you this week, though—hope work eases up.",
+      "why": "Why: This keeps your hurt about the silence without the sarcastic edge of “so you're alive.” You’ve previously said you miss your Saturdays and felt left out, and Tom has explained that work can make them go quiet."
+    }
+  ]
+}

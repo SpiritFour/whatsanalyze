@@ -2692,6 +2692,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "Importer toute la conversation",
     exampleStart: "Obtiens ta réponse",
+    exampleTry: "Essayer celui-ci",
+    forLabel: "De qui est-il ?",
+    for_partner: "Partenaire",
+    for_friend: "Ami·e",
+    for_family: "Famille",
+    for_work: "Travail",
+    for_other: "Autre",
     exampleWholeChat: "Avec tout le chat",
     againText:
       "Cette réponse ne connaissait qu’un message. Avec tout le chat, elle sait ce qui s’est passé entre vous et comment tu écris d’habitude.",
@@ -2732,24 +2739,7 @@ export default {
     offerGroup: "De l'aide pour répondre dans {name}",
     exampleBadge: "Exemples · toutes les personnes sont fictives",
     exampleHeading: "À quoi peut ressembler une réponse",
-    example2Incoming: "Coucou ! Tu viens à mon anniversaire vendredi ? 🎉",
-    example2Reply: "Oui, avec plaisir ! 🎉 Je viens à quelle heure ?",
-    example2Why:
-      "Pourquoi : une invitation chaleureuse mérite un oui rapide et joyeux, et la question fait vivre la conversation.",
-    example3Incoming: "Tu peux me prêter 200 euros jusqu'à la fin du mois ?",
-    example3Draft: "euh je sais pas, peut-être",
-    example3Reply:
-      "Je préfère ne pas prêter d'argent en ce moment, désolé. J'espère que tu vas trouver une solution !",
-    example3Why:
-      "Pourquoi : un non gentil et clair est plus simple pour vous deux qu'un peut-être qui traîne.",
-    exampleIncoming:
-      "Désolé d'avoir été si silencieux cette semaine, le travail m'a débordé. Toujours partante pour samedi ?",
     exampleReplyLabel: "Réponse suggérée",
-    exampleDraft: "Ah, tu es encore en vie. Ouais, si tu veux.",
-    exampleReply:
-      "Contente d'avoir de tes nouvelles ! Honnêtement, tu m'as manqué cette semaine. Samedi, ça me va, au même endroit que d'habitude ?",
-    exampleWhy:
-      "Pourquoi : ton brouillon dit que tu t'es sentie mise de côté, et ça mérite d'être dit. Dans votre conversation, Tom s'ouvre quand tu dis ce que tu ressens, alors que le sarcasme a souvent été suivi d'une journée de silence. Ainsi, ton message reste, et il a quelque chose à quoi répondre.",
     faqTitle: "Questions sur l'aide pour répondre",
     privacyLine:
       "Ta conversation est lue dans ton navigateur et enregistrée seulement sur cet appareil.",

@@ -2699,6 +2699,13 @@ export default {
   situationWhatToReply: {
     exampleCtaButton: "チャット全体をアップロード",
     exampleStart: "今すぐ返信を作る",
+    exampleTry: "これを試す",
+    forLabel: "誰からのメッセージ？",
+    for_partner: "パートナー",
+    for_friend: "友だち",
+    for_family: "家族",
+    for_work: "仕事",
+    for_other: "その他",
     exampleWholeChat: "チャット全体から",
     againText:
       "この返信が知っていたのはメッセージ1件だけ。チャット全体があれば、ふたりの間に何があったか、あなたがふだんどう書くかがわかります。",
@@ -2740,24 +2747,7 @@ export default {
     offerGroup: "{name}での返信の手助けを受ける",
     exampleBadge: "例 · 登場人物はすべて架空です",
     exampleHeading: "返信の例",
-    example2Incoming: "ねえ！金曜の誕生日パーティー来る？🎉",
-    example2Reply: "うん、ぜひ行きたい！🎉 何時に行けばいい？",
-    example2Why:
-      "理由：あたたかい誘いには、すぐに明るく「行く」と返すのが一番。質問で会話も続きます。",
-    example3Incoming: "月末まで200ユーロ貸してくれない？",
-    example3Draft: "うーん、わかんない、たぶん",
-    example3Reply:
-      "ごめん、今はお金を貸すのはやめておきたいんだ。うまく解決できるといいね！",
-    example3Why:
-      "理由：だらだら続く「たぶん」より、やさしくはっきり断るほうがお互いに楽です。",
-    exampleIncoming:
-      "今週は連絡せずにごめん、仕事がすごく忙しくて。土曜日はまだ大丈夫？",
     exampleReplyLabel: "提案された返信",
-    exampleDraft: "あー、生きてたんだ。まあ、いいけど。",
-    exampleReply:
-      "連絡くれて嬉しい！ 正直、今週ずっと会えなくて寂しかったよ。土曜日でいい？ いつもの場所で？",
-    exampleWhy:
-      "理由：下書きには、仲間外れにされたように感じたことが書かれています。それは伝える価値があります。あなたのチャットでは、Tomは自分の気持ちを話すと心を開いてくれます。一方、皮肉の後は、たいてい静かな日が続いていました。この返信は、あなたの言いたいことを残しつつ、彼が答えやすい形にしています。",
     faqTitle: "返信の手助けに関する質問",
     privacyLine:
       "チャットはブラウザ内で読み込まれ、この端末にだけ保存されます。",
