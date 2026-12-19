@@ -1559,6 +1559,10 @@ export default {
     sampleReport:
       "Esta é a análise completa da conversa de exemplo, preparada antecipadamente.",
     sampleOwnChat: "Experimentar com a minha conversa",
+    sampleMe:
+      "No exemplo, você é {me}. Toque em {other} para ver o outro lado.",
+    sampleWrittenTo: "Escrito para {name}.",
+    sampleSwitchReader: "Ver o lado de {name}",
     sampleYoursTitle: "É a sua vez: o que diria a sua conversa?",
     sampleYoursText:
       "Exporte a sua conversa do WhatsApp em poucos toques e escolha o ficheiro. A sua primeira análise é uma pré-visualização grátis, pronta em cerca de 20 segundos, e a conversa é anonimizada no seu dispositivo antes de qualquer IA a ver.",

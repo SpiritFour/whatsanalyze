@@ -21,6 +21,10 @@ const scrollY = (page) => page.evaluate(() => window.scrollY);
 const atAskAi = async (page) => {
   await page.goto("/");
   await analyzeChat(page);
+  // After an analysis the page keeps itself on the results for a few
+  // seconds (utils/scroll.js, scrollToSettled) until the visitor scrolls,
+  // as a visitor would here; scrolling from a script doesn't count.
+  await page.mouse.wheel(0, 1);
   await page.locator("#ask-ai").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -80));
   // Every question in view, so a click doesn't scroll first.
@@ -201,10 +205,11 @@ test.describe("the AI flow over the results", () => {
     expect(calls).toHaveLength(0);
   });
 
-  test("asks who you are first when the question needs it, then counts down", async ({
+  test("asks who you are first when the question needs it, then counts down @mobile", async ({
     page,
   }) => {
     await stubCallable(page, "analyzeChatAi", PREVIEW);
+    // "Which one is you?" was skipped after the upload (fixtures.js).
     await atAskAi(page);
     await page
       .getByRole("link", { name: "Is the other person into me?" })
@@ -213,7 +218,33 @@ test.describe("the AI flow over the results", () => {
     const flow = page.getByTestId("ai-flow");
     await expect(flow.locator("#ai-choose")).toBeVisible();
     await expect(flow.locator("#ai-send")).toHaveCount(0);
-    await flow.locator("#ai-ask .chip").first().click();
+    // Asked on the card, under the question and above its greyed-out
+    // button, all on the first screen; not again further down.
+    const who = flow.getByTestId("ai-card-me");
+    const button = flow.locator("#ai-cloud .mode-card__btn");
+    await expect(button).toBeDisabled();
+    await expect(who.locator(".chip").first()).toBeInViewport();
+    await expect(
+      who.getByText(
+        "Pick which one is you first, so the AI knows who's asking.",
+      ),
+    ).toBeInViewport();
+    await expect(button).toBeInViewport();
+    const order = await flow.evaluate((root) =>
+      [
+        "#ai-cloud .mode-card__asked",
+        "[data-testid=ai-card-me]",
+        "#ai-cloud .mode-card__btn",
+      ].map(
+        (selector) => root.querySelector(selector).getBoundingClientRect().top,
+      ),
+    );
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    await expect(
+      flow.locator("#ai-ask").getByText("Which one is you?"),
+    ).toHaveCount(0);
+
+    await who.locator(".chip").first().click();
     await expectSending(page, "Is the other person into me?");
   });
 
@@ -226,7 +257,7 @@ test.describe("the AI flow over the results", () => {
       name: "Is the other person into me?",
     });
     const flow = page.getByTestId("ai-flow");
-    const person = flow.locator("#ai-ask .chip").first();
+    const person = flow.getByTestId("ai-card-me").locator(".chip").first();
 
     // Another question picked while it waits for who they are: one that
     // doesn't need it, so nothing is waiting any more, but nothing counts.

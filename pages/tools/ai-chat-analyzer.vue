@@ -102,7 +102,12 @@
           class="ask"
         >
           <h3 class="ask__title">{{ t("toolsAi.askTitle") }}</h3>
-          <div v-if="people.length > 1" class="ask__group">
+          <!-- Asked on the cloud card instead while it is there (whoOnCard),
+               not a second time down here -->
+          <div
+            v-if="people.length > 1 && !(askedFirst && whoOnCard)"
+            class="ask__group"
+          >
             <p class="ask__label">{{ t("toolsAi.askMeLabel") }}</p>
             <div class="ask__chips">
               <button
@@ -116,6 +121,10 @@
                 {{ person }}
               </button>
             </div>
+            <!-- The sample never asks: it starts from Emma's side -->
+            <p v-if="sampleSides" class="ask__note">
+              {{ t("toolsAi.sampleMe", sampleSides) }}
+            </p>
           </div>
           <div class="ask__group">
             <p class="ask__label">{{ t("toolsAi.askLabel") }}</p>
@@ -139,7 +148,7 @@
               :maxlength="MAX_QUESTION_CHARS"
               :placeholder="t('toolsAi.askCustomPlaceholder')"
             />
-            <p v-if="askBlocked" class="ask__hint">
+            <p v-if="askBlocked && !askedFirst" class="ask__hint">
               {{ t("toolsAi.askNeedsMe") }}
             </p>
             <!-- Why it doesn't say "you": so it can go to the other person -->
@@ -211,6 +220,31 @@
                 <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
                 {{ askedQuestion }}
               </p>
+              <!-- The question needs to know who "I" is: asked right under
+                   it, so the button below is never greyed out with its
+                   reason a screen away -->
+              <div
+                v-if="mode.id === 'cloud' && whoOnCard"
+                class="mode-card__who"
+                data-testid="ai-card-me"
+              >
+                <p class="ask__label">{{ t("toolsAi.askMeLabel") }}</p>
+                <div class="ask__chips">
+                  <button
+                    v-for="person in people"
+                    :key="person"
+                    type="button"
+                    class="chip"
+                    :class="{ 'chip--on': me === person }"
+                    @click="pickOnCard(person)"
+                  >
+                    {{ person }}
+                  </button>
+                </div>
+                <p v-if="askBlocked" class="ask__hint">
+                  {{ t("toolsAi.askNeedsMe") }}
+                </p>
+              </div>
               <div class="mode-card__head">
                 <AppIcon :name="mode.icon" size="28" :color="mode.color" />
                 <div>
@@ -489,6 +523,20 @@
             }}
           </p>
           <p v-else>{{ t("toolsAi.sampleReport") }}</p>
+          <!-- A question about "me": there is a reading for each side -->
+          <p v-if="sampleReader" class="sample-note__reader">
+            {{ t("toolsAi.sampleWrittenTo", { name: sampleReader.me }) }}
+            <button
+              type="button"
+              class="sample-note__switch"
+              data-testid="ai-sample-switch"
+              @click="switchSampleReader"
+            >
+              {{
+                t("toolsAi.sampleSwitchReader", { name: sampleReader.other })
+              }}
+            </button>
+          </p>
           <button type="button" class="mode-card__btn" @click="tryOwnChat">
             {{ t("toolsAi.sampleOwnChat") }}
           </button>
@@ -967,6 +1015,23 @@ const askBlocked = computed(
     !!presets.value.find((p) => p.id === question.value)?.needsMe,
 );
 
+/**
+ * Who "I" is, asked on the cloud card between the question and its button
+ * while the question needs it and nobody said (askBlocked). Picked there, it
+ * stays there, so the pick stays in view, until another question or chat.
+ */
+const pickedOnCard = ref(false);
+const whoOnCard = computed(
+  () => people.value.length > 1 && (askBlocked.value || pickedOnCard.value),
+);
+function pickOnCard(person: string) {
+  me.value = person;
+  pickedOnCard.value = true;
+}
+watch([question, messages], () => {
+  pickedOnCard.value = false;
+});
+
 /** The question as the reader sees it, for the top of the report. */
 const askedQuestion = computed(() =>
   question.value === "custom"
@@ -1241,6 +1306,21 @@ const sampleShown = computed(() =>
 );
 /** A made-in-advance reading is "being read": no stages, nothing to keep open. */
 const sampleRunning = ref(false);
+/**
+ * The sample, read from one side (Emma's, until the visitor picks Leo) and
+ * the other side: its questions about "me" have a reading for each.
+ */
+const sampleSides = computed(() => {
+  if (!isSample.value || !me.value || people.value.length !== 2) return null;
+  const other = people.value.find((person) => person !== me.value);
+  return other && people.value.includes(me.value)
+    ? { me: me.value, other }
+    : null;
+});
+/** A sample reading written to one side, as the questions about "me" are. */
+const sampleReader = computed(() =>
+  sampleShown.value && reportAsked.value?.toReader ? sampleSides.value : null,
+);
 /** A question of the visitor's own: the sample has no reading for it. */
 const sampleNeedsOwnChat = computed(
   () => !!sampleReadings.value && question.value === "custom",
@@ -1293,7 +1373,10 @@ const lookingBack = computed(
 
 // Which participant is "me", so the AI never asks twice.
 // Picked before the chat's save is done: written once it is.
-watch(me, async (name) => {
+watch(me, async (name, before) => {
+  // The sample is never kept, and neither is the side it is read from. A
+  // name left from another chat, cleared, was never this chat's answer.
+  if (isSample.value || !people.value.includes(name ?? before ?? "")) return;
   const chat = messages.value;
   const id = savedId.value ?? (chat ? await library.savedIdFor(chat) : null);
   if (id && messages.value === chat) void library.setMe(id, name);
@@ -1333,6 +1416,8 @@ function saveReport() {
       JSON.stringify({
         chat: chatFingerprint({ chatObject: messages.value }),
         report: report.value,
+        // The side the sample's reading was written to, for its note
+        ...(isSample.value && me.value ? { me: me.value } : {}),
       }),
     );
   } catch {
@@ -1356,6 +1441,7 @@ async function restoreReport() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(REPORT_KEY) ?? "null");
     if (saved?.chat !== chatFingerprint({ chatObject: messages.value })) return;
+    if (isSample.value && people.value.includes(saved.me)) me.value = saved.me;
     showReport(saved.report);
     if (saved.picture)
       sharePicture.value = { shown: insights.value, kept: saved.picture };
@@ -1403,6 +1489,14 @@ async function onChatLoaded(payload: {
   errorKey.value = null;
   background.value = "";
   isSample.value = !!payload.sample;
+  // Who "I" was in the chat before (the sample's Emma, say) isn't anyone here.
+  if (me.value && !people.value.includes(me.value)) me.value = null;
+  // The sample never asks "Which one is you?" (useWhoAreYou): it is read
+  // from Emma's side, who wrote the most, as the chat view and the PDF show
+  // it. Not an answer: nothing is tracked or kept.
+  if (isSample.value && !me.value && people.value.length > 1) {
+    me.value = people.value[0];
+  }
   findSampleReadings();
   await restoreReport();
   // Answered in the upload box just now; the saved chat may not have it yet.
@@ -2031,6 +2125,21 @@ function compareSample(mode: Mode) {
   void nextTick(() => run(mode));
 }
 
+/**
+ * The sample's reading of the same question for the other side, made in
+ * advance like compareSample's: shown without asking the cloud.
+ */
+function switchSampleReader() {
+  const mode = ranOn.value;
+  const other = sampleSides.value?.other;
+  if (!mode || !other) return;
+  analyticsTools.ctaClick("ai_sample", "switch_reader");
+  me.value = other;
+  insights.value = null;
+  if (mode === "local") privateOpen.value = true;
+  void nextTick(() => run(mode));
+}
+
 /** From the top of the sample's reading to the "your turn" below it. */
 function tryOwnChat() {
   analyticsTools.ctaClick("ai_sample", "scroll_to_dropzone");
@@ -2262,6 +2371,7 @@ useToolSchema({
       scroll-margin-top: 5rem;
 
       .mode-card__asked,
+      .mode-card__who,
       .mode-card__head {
         order: -1;
       }
@@ -2343,6 +2453,12 @@ useToolSchema({
       font-weight: 600;
       color: #21a68d;
     }
+  }
+
+  // Who "I" is, for a question that needs it: under the question
+  &__who {
+    display: grid;
+    gap: 0.5rem;
   }
 
   &--alt {
@@ -2788,5 +2904,17 @@ useToolSchema({
   background: #ecfdf5;
   color: #1d1d1f;
   line-height: 1.5;
+
+  &__reader {
+    margin: 0;
+  }
+
+  // Beside "Written to Emma", not a second big button beside her own chat's
+  &__switch {
+    font-weight: 600;
+    color: $c-blue-accent-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 </style>

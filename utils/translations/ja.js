@@ -1920,6 +1920,10 @@ export default {
     sampleReport:
       "これがサンプルのチャットの完全な読み取り結果で、事前に準備されたものです。",
     sampleOwnChat: "自分のチャットで試す",
+    sampleMe:
+      "サンプルでは、あなたは{me}です。{other}をタップすると、もう一方の側から読めます。",
+    sampleWrittenTo: "{name}に向けて書かれています。",
+    sampleSwitchReader: "{name}側の読み取り結果を見る",
     sampleYoursTitle: "次はあなたの番：あなたのチャットは何を語るでしょうか？",
     sampleYoursText:
       "WhatsAppから数回タップしてチャットをエクスポートし、ファイルを選んでください。最初の読み取り結果は無料プレビューで、約20秒で準備ができます。AIが見る前に、チャットはあなたのデバイス上で匿名化されます。",

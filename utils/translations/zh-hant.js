@@ -1785,6 +1785,9 @@ export default {
     progressSample: "AI 正在閱讀範例聊天……",
     sampleReport: "這是範例聊天的完整解讀，已事先準備好。",
     sampleOwnChat: "用我自己的聊天試試",
+    sampleMe: "在範例中，你是{me}。點選{other}，看另一方的角度。",
+    sampleWrittenTo: "寫給{name}的解讀。",
+    sampleSwitchReader: "看{name}的角度",
     sampleYoursTitle: "輪到你了：你的聊天會說什麼？",
     sampleYoursText:
       "只要點幾下，就能從 WhatsApp 匯出你的聊天，然後選擇檔案。你的第一份解讀是免費預覽，約 20 秒即可完成，而且聊天會先在你的裝置上匿名化，AI 才會看到。",

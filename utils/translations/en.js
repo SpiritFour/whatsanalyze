@@ -1914,6 +1914,9 @@ export default {
     sampleReport:
       "This is the sample chat's full reading, prepared in advance.",
     sampleOwnChat: "Try it with my own chat",
+    sampleMe: "In the sample, you're {me}. Tap {other} for the other side.",
+    sampleWrittenTo: "Written to {name}.",
+    sampleSwitchReader: "See {name}'s side",
     sampleYoursTitle: "Your turn: what would your chat say?",
     sampleYoursText:
       "Export your chat from WhatsApp in a few taps and pick the file. Your first reading is a free preview, ready in about 20 seconds, and the chat is anonymized on your device before any AI sees it.",

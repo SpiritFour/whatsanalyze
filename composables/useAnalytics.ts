@@ -815,6 +815,8 @@ export const analyticsTools = {
       // The sample's reading in the other mode, from the one on screen
       | "compare_local"
       | "compare_cloud"
+      // The sample's reading of a question about "me", for the other side
+      | "switch_reader"
       | "pdf_tool"
       | "wrapped"
       // The home page's feature row: to its charts section

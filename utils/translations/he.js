@@ -1833,6 +1833,9 @@ export default {
     progressSample: "ה-AI קורא את צ'אט הדוגמה…",
     sampleReport: "זו הקריאה המלאה של צ'אט הדוגמה, שהוכנה מראש.",
     sampleOwnChat: "נסו עם הצ'אט שלי",
+    sampleMe: "בדוגמה אתם {me}. הקישו על {other} כדי לראות את הצד השני.",
+    sampleWrittenTo: "נכתב עבור {name}.",
+    sampleSwitchReader: "הצגת הצד של {name}",
     sampleYoursTitle: "תורכם: מה הצ'אט שלכם היה אומר?",
     sampleYoursText:
       "ייצאו את הצ'אט מ-WhatsApp בכמה הקשות ובחרו את הקובץ. הקריאה הראשונה שלכם היא תצוגה מקדימה חינמית, מוכנה תוך כ-20 שניות, והצ'אט עובר אנונימיזציה במכשיר שלכם לפני שה-AI רואה אותו.",
