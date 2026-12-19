@@ -533,6 +533,22 @@ const forLine = (replyFor?: ReplyFor) =>
   replyFor && REPLY_FOR_LINES[replyFor] ? [REPLY_FOR_LINES[replyFor]] : [];
 
 /**
+ * A paste from two people (the reader's "sorry, I have to cancel", then
+ * "k"): which side is the reader's, by placeholder. Said in general terms
+ * the model still answered the reader's own message.
+ */
+function twoSides(digest: ChatDigest): string[] {
+  if (digest.participants?.length !== 2) return [];
+  const lines = digest.transcript.trim().split("\n");
+  const last = /^(Person [A-Z]+):/.exec(lines[lines.length - 1])?.[1];
+  const reader = digest.participants.find((p) => p.alias !== last)?.alias;
+  if (!last || !reader) return [];
+  return [
+    `The reader is ${reader}: ${reader}'s lines are the reader's own messages, never the ones to answer. Reply to ${last}'s newest message, as ${reader}.`,
+  ];
+}
+
+/**
  * Reply help for pasted message(s) and nothing else: no chat, so nothing to
  * ground the reply in but those lines, and no placeholders in the answer
  * (the reader sees it as is; a pasted name is "they"). The reader's last
@@ -556,11 +572,7 @@ function buildPastePrompt(
     digest.transcript,
     // Pasted both ways ("sorry, I have to cancel" / "k"): which side is
     // the reader's, or the reply answers their own message.
-    ...(digest.participants?.length === 2
-      ? [
-          "Two people wrote these lines. Reply to the newest message from the other person (who wrote the last line), as the person who wrote the other lines: those are the reader's own messages, never the ones to answer.",
-        ]
-      : []),
+    ...twoSides(digest),
     "",
     draft
       ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."

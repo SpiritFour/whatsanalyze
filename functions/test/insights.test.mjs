@@ -314,11 +314,11 @@ test("a paste from two people says which side is the reader's", () => {
   };
   assert.match(
     buildCoachPrompt(two, "en", "paste", ask("")).system,
-    /Reply to the newest message from the other person/,
+    /The reader is Person A: Person A's lines are the reader's own messages, never the ones to answer\. Reply to Person B's newest message, as Person A\./,
   );
   assert.doesNotMatch(
     buildCoachPrompt(one, "en", "paste", ask("")).system,
-    /newest message from the other person/,
+    /The reader is/,
   );
 });
 
