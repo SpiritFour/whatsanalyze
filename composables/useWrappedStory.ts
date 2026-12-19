@@ -25,6 +25,7 @@ import {
   useStoryControls,
 } from "~/utils/wrapped/story";
 import { refParam } from "~/utils/wrapped/pictureTest";
+import { storyOrigin } from "~/utils/wrapped/storyOrigin";
 import { wrappedPicture } from "~/utils/wrapped/picture";
 import { captionShareImage } from "~/utils/ai/shareImage";
 
@@ -221,11 +222,10 @@ export function useWrappedCard(kind: CardKind) {
   const context = useStoryContext();
   const pictureArm = () => context?.pictureArm?.value ?? null;
   const cardOrigin = () =>
-    context?.isShared?.value
-      ? "shared_link"
-      : context?.isSample?.value
-        ? "sample"
-        : "own_upload";
+    storyOrigin({
+      isShared: context?.isShared?.value,
+      isSample: context?.isSample?.value,
+    });
 
   const image = ref<Blob | null>(null);
   const previewUrl = ref("");
