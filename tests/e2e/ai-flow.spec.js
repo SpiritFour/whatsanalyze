@@ -21,6 +21,10 @@ const scrollY = (page) => page.evaluate(() => window.scrollY);
 const atAskAi = async (page) => {
   await page.goto("/");
   await analyzeChat(page);
+  // After an analysis the page keeps itself on the results for a few
+  // seconds (utils/scroll.js, scrollToSettled) until the visitor scrolls,
+  // as a visitor would here; scrolling from a script doesn't count.
+  await page.mouse.wheel(0, 1);
   await page.locator("#ask-ai").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -80));
   // Every question in view, so a click doesn't scroll first.
