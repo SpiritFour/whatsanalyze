@@ -600,7 +600,7 @@ function buildPastePrompt(
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
     // The page's language can differ from the chat's: a German message gets
     // a German reply on the English page, explained in English.
-    `The reply is sent back to them in the same conversation, so write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into ${AI_LANGUAGES[language]} because the page is (${AI_LANGUAGES[language]} only if the message's language is unclear). Write only the explanation in ${AI_LANGUAGES[language]}.`,
+    `The reply is sent back to them in the same conversation, so write it in the language of the conversation: of the message they got, or of the reader's own lines when that message doesn't show one ("k", "ok", an emoji). An English message gets an English reply, a German one a German reply, never translated into ${AI_LANGUAGES[language]} because the page is (${AI_LANGUAGES[language]} only if the conversation's language is unclear). Write only the explanation in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   return {
     system: wellFormed(system),
@@ -613,7 +613,7 @@ function buildPastePrompt(
             ...forLine(replyFor),
             draft
               ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
-              : "Write my reply, in the language of their message.",
+              : "Write my reply, in the language of our conversation.",
             ...previousLines(previous),
           ].join("\n"),
         ),

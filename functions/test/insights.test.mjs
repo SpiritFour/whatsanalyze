@@ -498,7 +498,7 @@ test("another version is asked to differ from the earlier ones, in the last mess
   });
   assert.match(
     paste.messages[0].content,
-    /^Write my reply, in the language of their message\.\n\nWrite a clearly different version/,
+    /^Write my reply, in the language of our conversation\.\n\nWrite a clearly different version/,
   );
   assert.match(paste.messages[0].content, /"""\nYes, happy to\.\n"""$/);
 });
@@ -543,7 +543,7 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   // The reply in the message's own language, explained in the page's.
   assert.match(
     withDraft.system,
-    /write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into Spanish because the page is \(Spanish only if the message's language is unclear\)\. Write only the explanation in Spanish\./,
+    /write it in the language of the conversation: of the message they got, or of the reader's own lines when that message doesn't show one \("k", "ok", an emoji\)\. An English message gets an English reply, a German one a German reply, never translated into Spanish because the page is \(Spanish only if the conversation's language is unclear\)\. Write only the explanation in Spanish\./,
   );
   // The one label for its language, not a list to pick from.
   assert.match(withDraft.system, /starting with "Por qué:"/);
@@ -568,7 +568,7 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   assert.deepEqual(none.messages, [
     {
       role: "user",
-      content: "Write my reply, in the language of their message.",
+      content: "Write my reply, in the language of our conversation.",
     },
   ]);
 });
