@@ -1,0 +1,189 @@
+{
+  "en": {
+    "partner": {
+      "incoming": "Are you mad at me?"
+    },
+    "work": {
+      "incoming": "Can you take the Saturday shift this week? Lisa called in sick.",
+      "draft": "no I can't"
+    },
+    "friend": {
+      "before": "So sorry, I have to cancel tonight 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "Sorry I went quiet this week, work was a lot. Still on for Saturday?",
+      "draft": "Oh, so you're alive. Sure, whatever."
+    }
+  },
+  "de": {
+    "partner": {
+      "incoming": "Bist du sauer auf mich?"
+    },
+    "work": {
+      "incoming": "Kannst du diese Woche die Samstagsschicht übernehmen? Lisa hat sich krankgemeldet.",
+      "draft": "nein kann ich nicht"
+    },
+    "friend": {
+      "before": "Tut mir so leid, ich muss heute Abend absagen 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "Sorry, dass ich diese Woche so still war, die Arbeit war echt viel. Steht Samstag noch?",
+      "draft": "Ach, du lebst ja noch. Klar, egal."
+    }
+  },
+  "es": {
+    "partner": {
+      "incoming": "¿Estás enfadado conmigo?"
+    },
+    "work": {
+      "incoming": "¿Puedes cubrir el turno del sábado esta semana? Lisa está de baja.",
+      "draft": "no puedo"
+    },
+    "friend": {
+      "before": "Lo siento mucho, tengo que cancelar lo de esta noche 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "Perdona que haya estado tan callado esta semana, el trabajo ha sido mucho. ¿Sigue en pie lo del sábado?",
+      "draft": "Anda, si sigues vivo. Vale, lo que sea."
+    }
+  },
+  "fr": {
+    "partner": {
+      "incoming": "Tu m’en veux ?"
+    },
+    "work": {
+      "incoming": "Tu peux prendre le service de samedi cette semaine ? Lisa est malade.",
+      "draft": "non je peux pas"
+    },
+    "friend": {
+      "before": "Désolée, je dois annuler ce soir 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "Désolé d’avoir été silencieux cette semaine, le travail m’a débordé. Toujours partante pour samedi ?",
+      "draft": "Ah, tu es vivant. Oui, si tu veux."
+    }
+  },
+  "it": {
+    "partner": {
+      "incoming": "Sei arrabbiato con me?"
+    },
+    "work": {
+      "incoming": "Puoi fare tu il turno di sabato questa settimana? Lisa è in malattia.",
+      "draft": "no non posso"
+    },
+    "friend": {
+      "before": "Scusami tanto, devo annullare stasera 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "Scusa se sono sparito questa settimana, il lavoro è stato tanto. Sabato vale ancora?",
+      "draft": "Ah, sei vivo. Sì, come vuoi."
+    }
+  },
+  "pt": {
+    "partner": {
+      "incoming": "Você está bravo comigo?"
+    },
+    "work": {
+      "incoming": "Você pode cobrir o turno de sábado esta semana? A Lisa está doente.",
+      "draft": "não posso"
+    },
+    "friend": {
+      "before": "Desculpa, vou ter que cancelar hoje à noite 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "Desculpa o sumiço esta semana, o trabalho estava pesado. Sábado ainda está de pé?",
+      "draft": "Ah, então você está vivo. Tá, tanto faz."
+    }
+  },
+  "he": {
+    "partner": {
+      "incoming": "את/ה כועס/ת עליי?"
+    },
+    "work": {
+      "incoming": "תוכל/י לקחת את משמרת שבת השבוע? ליסה חולה.",
+      "draft": "לא, אני לא יכול/ה"
+    },
+    "friend": {
+      "before": "סליחה, אני חייב/ת לבטל הערב 😕",
+      "incoming": "בסדר"
+    },
+    "chat": {
+      "incoming": "סליחה שנעלמתי השבוע, היה המון בעבודה. שבת עדיין בתוקף?",
+      "draft": "אה, אתה חי. כן, לא משנה."
+    }
+  },
+  "hi": {
+    "partner": {
+      "incoming": "क्या तुम मुझसे नाराज़ हो?"
+    },
+    "work": {
+      "incoming": "क्या तुम इस हफ़्ते शनिवार की शिफ़्ट ले सकते हो? लीसा बीमार है।",
+      "draft": "नहीं, मैं नहीं कर सकता"
+    },
+    "friend": {
+      "before": "माफ़ करना, आज रात का प्लान कैंसल करना पड़ेगा 😕",
+      "incoming": "ठीक है"
+    },
+    "chat": {
+      "incoming": "सॉरी, इस हफ़्ते चुप रहा, काम बहुत था। शनिवार अब भी पक्का है?",
+      "draft": "ओह, तो तुम ज़िंदा हो। ठीक है, जो भी।"
+    }
+  },
+  "ja": {
+    "partner": {
+      "incoming": "怒ってる？"
+    },
+    "work": {
+      "incoming": "今週の土曜のシフト、代わりに入れる？リサが体調不良で休みなんだ。",
+      "draft": "無理です"
+    },
+    "friend": {
+      "before": "ごめん、今夜キャンセルさせて😕",
+      "incoming": "りょ"
+    },
+    "chat": {
+      "incoming": "今週連絡できなくてごめん、仕事がすごく大変だった。土曜日まだ大丈夫？",
+      "draft": "あ、生きてたんだ。うん、別にいいけど。"
+    }
+  },
+  "ko": {
+    "partner": {
+      "incoming": "나한테 화났어?"
+    },
+    "work": {
+      "incoming": "이번 주 토요일 근무 대신 해 줄 수 있어요? 리사가 아파서 못 나온대요.",
+      "draft": "안 돼요"
+    },
+    "friend": {
+      "before": "정말 미안, 오늘 밤 약속 취소해야 할 것 같아 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "이번 주에 연락 못 해서 미안, 일이 너무 많았어. 토요일 아직 괜찮아?",
+      "draft": "아, 살아 있었네. 응, 뭐 그래."
+    }
+  },
+  "zh-hant": {
+    "partner": {
+      "incoming": "你在生我的氣嗎？"
+    },
+    "work": {
+      "incoming": "這週六的班你可以幫忙代嗎？Lisa 請病假了。",
+      "draft": "不行"
+    },
+    "friend": {
+      "before": "真的很抱歉，今晚我得取消了 😕",
+      "incoming": "k"
+    },
+    "chat": {
+      "incoming": "抱歉這週都沒消息，工作太多了。星期六還約嗎？",
+      "draft": "喔，原來你還活著。好啊，隨便。"
+    }
+  }
+}

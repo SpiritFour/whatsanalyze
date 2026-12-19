@@ -726,6 +726,55 @@ export const analyticsTools = {
     trackEvent("ai_coach_suggestion_click", { ai_mode: mode, suggestion });
   },
 
+  /**
+   * /tools/what-to-reply without an export: the visitor started typing or
+   * pasting into the paste box, once per page view. Never the text.
+   */
+  replyPasteStart() {
+    trackEvent("reply_paste_start");
+  },
+
+  /**
+   * The paste box showed something: a reply, a decline or support
+   * resources. Whether there was a draft, never the text.
+   */
+  replyPasteShown(outcome: "answer" | "safety" | "decline", draft: boolean) {
+    trackEvent("reply_paste_shown", { outcome, has_draft: draft });
+  },
+
+  /**
+   * The "upload the whole chat instead?" question before a pasted reply,
+   * and where it led: `shown`; `no` or `closed` (the reply is made);
+   * `yes` (the upload flow opens); `upload_closed` (flow closed with no
+   * chat, so the reply is made); `chat_read` (a chat was read, on to the
+   * coach); `left` (the page was left with the question or flow open).
+   */
+  replyPasteUpsell(
+    action:
+      | "shown"
+      | "no"
+      | "closed"
+      | "yes"
+      | "upload_closed"
+      | "chat_read"
+      | "left"
+      // The upload offered again under a reply
+      | "again",
+    draft: boolean,
+  ) {
+    trackEvent("reply_paste_upsell", { action, has_draft: draft });
+  },
+
+  /** Who the message is from, picked under a reply. Never the text. */
+  replyFor(replyFor: string, mode: "paste" | "chat") {
+    trackEvent("reply_for", { for: replyFor, mode });
+  },
+
+  /** The suggested reply was copied. Whether there was a draft, never the text. */
+  replyPasteCopy(draft: boolean) {
+    trackEvent("reply_paste_copy", { has_draft: draft });
+  },
+
   /** A cited message was opened in the chat view. */
   aiCoachCitationOpen(mode: "local" | "cloud") {
     trackEvent("ai_coach_citation_open", { ai_mode: mode });
@@ -819,6 +868,10 @@ export const analyticsTools = {
       | "wrapped"
       // The home page's feature row: to its charts section
       | "charts"
+      // What should I reply?: its whole-chat mode, and the chat open from
+      // earlier offered in paste mode
+      | "whole_chat"
+      | "saved_chat"
       | "other",
   ) {
     trackEvent("tool_cta_click", {

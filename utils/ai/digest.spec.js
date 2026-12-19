@@ -377,6 +377,32 @@ describe("restoreNames", () => {
     });
   });
 
+  test("keeps a possessive on the name: German without an apostrophe, English with", () => {
+    const names = { "Person A": "Anna", "Person B": "Tom Weber" };
+    expect(
+      restoreNames(
+        {
+          why: "Das greift Person Bs Entschuldigung und Person As Frage auf.",
+          en: "It picks up Person B's apology.",
+        },
+        names,
+      ),
+    ).toEqual({
+      why: "Das greift Tom Webers Entschuldigung und Annas Frage auf.",
+      en: "It picks up Tom Weber's apology.",
+    });
+  });
+
+  test("leaves words that only start like a placeholder alone", () => {
+    const names = { "Person A": "Anna", "Person S": "Sam" };
+    expect(
+      restoreNames(
+        { text: "Person Sam, Person Also, Person Asked, Person Bs" },
+        names,
+      ),
+    ).toEqual({ text: "Person Sam, Person Also, Person Asked, Person Bs" });
+  });
+
   test("also undoes a placeholder the model translated", () => {
     expect(
       restoreNames(
