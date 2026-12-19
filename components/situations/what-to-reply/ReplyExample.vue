@@ -26,6 +26,14 @@
         data-testid="example-card"
       >
         <div class="reply-example__chat">
+          <!-- A paste can't do this one: it says where it comes from. -->
+          <p
+            v-if="example.wholeChat"
+            class="reply-example__whole mono-label"
+            data-testid="example-whole-chat"
+          >
+            {{ t("situationWhatToReply.exampleWholeChat") }}
+          </p>
           <p class="reply-example__from">{{ example.from }}</p>
           <p class="reply-example__incoming">
             {{ t(`situationWhatToReply.${example.key}Incoming`) }}
@@ -78,10 +86,11 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 /** `key` prefixes the texts' keys; names stay as they are in every language. */
+/** What a paste gives first; Tom's "why" needs the whole chat. */
 const EXAMPLES = [
-  { key: "example", from: "Tom", me: "Mia", draft: true },
   { key: "example2", from: "Jonas", me: "Lea", draft: false },
   { key: "example3", from: "Sam", me: "Alex", draft: true },
+  { key: "example", from: "Tom", me: "Mia", draft: true, wholeChat: true },
 ];
 /** Long enough to read the front one. */
 const TURN_MS = 7000;
@@ -96,6 +105,13 @@ const place = (i: number) =>
   (i - front.value + EXAMPLES.length) % EXAMPLES.length;
 
 let timer: ReturnType<typeof setInterval> | undefined;
+const USE = ["focusin", "input", "pointerdown"];
+// Someone using the card (#paste-reply): nothing moves beside it any more.
+function stop(event: Event) {
+  if (!(event.target as Element | null)?.closest?.("#paste-reply")) return;
+  clearInterval(timer);
+  for (const type of USE) document.removeEventListener(type, stop);
+}
 onMounted(() => {
   // Nothing turns by itself for someone who asked for less motion.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -104,8 +120,12 @@ onMounted(() => {
       front.value = (front.value + 1) % EXAMPLES.length;
     }
   }, TURN_MS);
+  for (const type of USE) document.addEventListener(type, stop);
 });
-onBeforeUnmount(() => clearInterval(timer));
+onBeforeUnmount(() => {
+  clearInterval(timer);
+  for (const type of USE) document.removeEventListener(type, stop);
+});
 </script>
 
 <style lang="scss" scoped>
@@ -177,6 +197,17 @@ onBeforeUnmount(() => clearInterval(timer));
   background: #efeae2;
   border-radius: 20px 20px 0 0;
   padding: 1.2rem 1.2rem 1.6rem;
+}
+
+.reply-example__whole {
+  justify-self: start;
+  width: fit-content;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e7f6f2;
+  color: #1f7a6d;
+  font-size: 0.72rem;
 }
 
 .reply-example__from {

@@ -90,6 +90,7 @@
               initial-kind="reply"
               reply-only
               :outsider="outsider"
+              :pasted="paste?.message"
               @update:me="setMe"
               @change-me="changeMe"
             />
@@ -117,8 +118,7 @@
       <LandingCards :items="showCards" />
     </LandingSection>
 
-    <!-- The honest path to the coach: it needs a reading first, and the free
-         cloud preview doesn't come with it (pages/tools/ai-chat-analyzer.vue). -->
+    <!-- The whole-chat tab, step by step, and what's free. -->
     <LandingSection
       theme="light"
       :eyebrow="t('situationWhatToReply.stepsEyebrow')"
@@ -182,6 +182,7 @@
           t("situationWhatToReply.supportDevice", {
             dontKeep: t("library.dontKeep"),
             saved: t("library.saved"),
+            chat: t("situationWhatToReply.mode_chat"),
           })
         }}
       </p>
@@ -420,17 +421,17 @@ const showCards = computed(() =>
     "mdi-format-quote-open",
     "mdi-reply-all-outline",
     "mdi-information-outline",
-    "mdi-chat-processing-outline",
+    "mdi-account-off-outline",
   ]),
 );
 
 const steps = computed(() =>
   [1, 2, 3].map((i) => ({
     title: t(`situationWhatToReply.step${i}Title`),
-    // The coach's own button labels, so the steps match the screen.
+    // The card's own labels, so the steps match the screen.
     text: t(`situationWhatToReply.step${i}Text`, {
-      reply: t("toolsAi.coach_reply"),
-      ask: t("toolsAi.coach_ask"),
+      reply: t("situationWhatToReply.pasteButton"),
+      chat: t("situationWhatToReply.mode_chat"),
     }),
   })),
 );
@@ -438,7 +439,11 @@ const steps = computed(() =>
 const plans = computed(() =>
   cards(
     "plan",
-    ["mdi-cellphone-lock", "mdi-cloud-outline", "mdi-star-circle-outline"],
+    [
+      "mdi-message-text-outline",
+      "mdi-cloud-outline",
+      "mdi-star-circle-outline",
+    ],
     { price: price.value },
   ),
 );
@@ -456,7 +461,10 @@ const privacy = computed(() =>
   cards(
     "privacy",
     ["mdi-cellphone-lock", "mdi-shield-lock-outline", "mdi-incognito"],
-    { dontKeep: t("library.dontKeep") },
+    {
+      dontKeep: t("library.dontKeep"),
+      chat: t("situationWhatToReply.mode_chat"),
+    },
   ),
 );
 

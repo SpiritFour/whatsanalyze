@@ -1199,6 +1199,8 @@ export default {
   whoAreYou: {
     title: "Lequel, c’est toi ?",
     text: "Pour que tes messages apparaissent comme les tiens : dans le chat, le PDF, l’IA et Wrapped. Seulement sur cet appareil.",
+    textReply:
+      "Pour que la réponse soit écrite comme la tienne. Seulement sur cet appareil.",
     skip: "Passer",
   },
   library: {
@@ -2687,10 +2689,11 @@ export default {
       "WhatsAnalyze est un projet open source indépendant sans affiliation, approbation ou parrainage par WhatsApp ou Meta.",
   },
   situationWhatToReply: {
-    wholeChatTitle: "Ce qu'apporte toute la conversation",
-    exampleCtaTitle: "Envie d'une réponse plus précise, écrite comme vous ?",
     exampleCtaButton: "Importer toute la conversation",
     exampleStart: "Obtiens ta réponse",
+    exampleWholeChat: "Avec tout le chat",
+    againText:
+      "Cette réponse ne connaissait qu’un message. Avec tout le chat, elle sait ce qui s’est passé entre vous et comment tu écris d’habitude.",
     wholeChat1: "Plus précise : elle sait ce qui s'est passé entre vous",
     wholeChat2: "Dans votre style : elle écrit comme vous écrivez d'habitude",
     wholeChat3: "Plus juste : elle sait comment l'autre réagit",
@@ -2751,40 +2754,40 @@ export default {
     showEyebrow: "Ce que votre conversation peut montrer",
     showTitle: "Une aide qui sait comment vous vous parlez",
     showText:
-      "Le coach IA s'appuie sur votre conversation, pas sur un modèle tout fait : des extraits anonymisés et la lecture de l'IA sous laquelle il s'ouvre.",
+      "L’IA part de ta conversation, pas d’un modèle : des extraits anonymisés de toute la conversation, toujours avec les derniers messages.",
     show1Title: "Votre façon d'écrire",
     show1Text:
-      "La lecture décrit le ton de votre conversation et la façon dont chacun écrit, pour qu'une suggestion ressemble à votre conversation.",
+      "La réponse suit ta façon d’écrire dans ce chat : ta longueur habituelle, tes mots, tes emojis.",
     show2Title: "Votre brouillon, plus calme et plus clair",
     show2Text:
       "Écrivez ce que vous voulez dire. Le coach garde ce que vous voulez exprimer et vous le rend plus calme et plus clair, dans votre style.",
     show3Title: "Une note sur le pourquoi",
     show3Text:
       "Chaque suggestion est suivie d'une courte note sur ce qui a changé et pourquoi, d'après la façon dont votre conversation se passe d'habitude.",
-    show4Title: "Des questions sur le message",
+    show4Title: "Pas dans le chat ?",
     show4Text:
-      "Vous ne savez pas ce qu'un message veut dire ? Demandez. Le coach renvoie à des moments de votre conversation, et il est conçu pour le dire quand la conversation ne répond pas.",
+      "Tu aides quelqu’un avec sa conversation ? Dis que tu n’en fais pas partie, et la réponse est écrite pour la personne qui répond.",
     stepsEyebrow: "Comment y arriver",
     stepsTitle: "Pour une réponse qui connaît toute votre conversation",
     step1Title: "Importez votre conversation",
     step1Text:
-      "Exportez la conversation depuis WhatsApp sans médias, une fois arrivé le message auquel vous voulez répondre, puis déposez-la ci-dessus. Elle est lue dans votre navigateur.",
-    step2Title: "Obtenez une lecture",
+      "Exporte la conversation depuis WhatsApp sans médias, après l’arrivée du message auquel tu veux répondre, et dépose-la plus haut dans « {chat} ». Elle est lue dans ton navigateur.",
+    step2Title: "Dis qui tu es",
     step2Text:
-      "Le coach s'affiche sous une analyse IA de votre conversation. Utilisez-le gratuitement sur votre appareil, si votre navigateur le permet, ou dans le cloud : l'aperçu gratuit inclut quelques réponses gratuites du coach par jour, et Pro vous en donne plus.",
-    step3Title: "Posez une question ou écrivez un brouillon",
+      "Pour que la réponse soit écrite comme la tienne. Tu aides quelqu’un d’autre ? Dis que tu n’es pas dans le chat.",
+    step3Title: "Choisis le message, reçois la réponse",
     step3Text:
-      "Sous la lecture, choisissez « {reply} », écrivez ce que vous aimeriez dire et recevez une version plus calme et plus claire. Ou choisissez « {ask} » pour parler d'abord du message.",
+      "Le message que tu as collé, sinon le plus récent, est déjà choisi. Touche-en un autre pour changer, ajoute ton brouillon si tu en as un, puis touche « {reply} ».",
     plansTitle: "Ce qui est gratuit, et ce qui demande Pro",
-    plan1Title: "Sur votre appareil : gratuit",
+    plan1Title: "Un message collé : gratuit",
     plan1Text:
-      "La lecture et le coach tournent dans votre navigateur après un téléchargement unique du modèle, et rien ne quitte votre appareil. Il faut WebGPU : un ordinateur récent, la plupart des Android récents avec Chrome, ou un iPhone sous iOS 26 ou plus récent. Le modèle est petit, ses réponses sont donc plus simples.",
-    plan2Title: "Aperçu gratuit dans le cloud",
+      "Quelques réponses à un message collé sont gratuites chaque jour, sans export.",
+    plan2Title: "Tout le chat : à essayer gratuitement",
     plan2Text:
-      "Un aperçu de l'analyse par une IA plus puissante, à partir d'extraits anonymisés, avec quelques réponses gratuites du coach par jour.",
+      "Quelques réponses par jour à partir de tout le chat sont gratuites aussi, faites d’extraits anonymisés.",
     plan3Title: "Pro : {price} par mois",
     plan3Text:
-      "La lecture complète et le coach dans le cloud, sur n'importe quel téléphone. Chaque message au coach compte pour une des analyses cloud du jour.",
+      "Plus de réponses chaque jour, à un message collé ou à partir de tout le chat.",
     ownWordsEyebrow: "Vos mots",
     ownWordsTitle: "Envoyez-la avec vos propres mots",
     ownWordsText:
@@ -2796,7 +2799,7 @@ export default {
       "Le coach peut dire comment votre conversation se passe d'habitude. Il ne peut pas savoir ce que l'autre personne ressent, ni ce qu'elle fera ensuite.",
     limit2Title: "Seulement ce qui a été écrit",
     limit2Text:
-      "L'IA lit des extraits de toute la conversation, toujours avec les messages les plus récents. Elle ne lit ni les messages vocaux, ni les photos, ni les stickers, et le modèle sur l'appareil lit moins que celui du cloud.",
+      "L’IA lit des extraits de toute ta conversation, toujours avec les derniers messages. Les messages vocaux, photos et stickers ne sont pas lus.",
     limit3Title: "Une conversation courte en dit peu",
     limit3Text:
       "Avec peu de messages, il y a peu sur quoi s'appuyer, et les suggestions se rapprochent de conseils généraux.",
@@ -2809,38 +2812,38 @@ export default {
       "Une conversation exportée contient aussi les messages de l'autre personne, elle est donc traitée avec soin.",
     privacy1Title: "Enregistrée uniquement sur cet appareil",
     privacy1Text:
-      "Votre conversation est enregistrée dans ce navigateur pour que vous puissiez y revenir, jamais sur nos serveurs. Vous n'en voulez pas ? Choisissez « {dontKeep} » sous la zone d'import.",
-    privacy2Title: "L'IA sur l'appareil reste sur l'appareil",
+      "Ta conversation est enregistrée dans ce navigateur pour que tu puisses y revenir, jamais sur nos serveurs. Tu ne veux pas ? Choisis « {dontKeep} » sous la zone d’import dans « {chat} ».",
+    privacy2Title: "Un message collé, rien de plus",
     privacy2Text:
-      "Avec l'IA gratuite sur votre appareil, votre conversation, sa lecture et ce que vous écrivez au coach ne quittent jamais votre appareil.",
+      "Pour un message collé, seuls ce que tu colles et ton brouillon sont envoyés, sans les noms des expéditeurs, numéros, e-mails et liens.",
     privacy3Title: "Anonymisé pour le cloud",
     privacy3Text:
-      "L'IA dans le cloud ne reçoit que des extraits anonymisés et ce que vous écrivez au coach : les noms de la conversation sont remplacés, les numéros de téléphone, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
+      "À partir de tout le chat, l’IA dans le cloud ne reçoit que des extraits anonymisés et ton brouillon : les noms sont remplacés, les numéros de téléphone, e-mails, liens et IBAN retirés. Le fournisseur d’IA ne s’entraîne pas dessus.",
     supportEyebrow: "Quand c'est grave",
     supportTitle: "Certains messages demandent plus qu'une bonne réponse",
     supportText:
-      "Si votre conversation ou votre question évoque des violences, des menaces ou l'automutilation, le coach n'écrit pas de réponse : il affiche des ressources d'aide. Il ne repère pas tout, alors si vous ne vous sentez pas en sécurité, demandez de l'aide maintenant.",
+      "Si un message ou ton brouillon évoque des violences, des menaces ou de l’automutilation, aucune réponse n’est écrite. Des ressources d’aide s’affichent à la place. Tout n’est pas détecté : si tu ne te sens pas en sécurité, demande de l’aide maintenant.",
     supportDevice:
-      "Sur un appareil partagé, choisissez « {dontKeep} » sous la zone d'import pour que la conversation ne soit pas gardée dans ce navigateur. Une conversation enregistrée peut être oubliée à tout moment depuis « {saved} ».",
+      "Sur un appareil partagé, choisis « {dontKeep} » sous la zone d’import dans « {chat} » pour que la conversation ne reste pas dans ce navigateur. Une conversation enregistrée peut être oubliée à tout moment depuis « {saved} ».",
     faqTitle: "Questions sur l'aide pour répondre",
     faq1Q: "Une IA peut-elle me dire quoi répondre ?",
     faq1A:
       "Oui. Collez le message reçu dans le champ en haut et recevez une réponse prête à envoyer, ou ajoutez votre brouillon et récupérez-le plus calme et plus clair, avec une courte note expliquant pourquoi. Pour une réponse qui connaît toute votre conversation, importez-la : le coach s'appuie alors sur votre façon d'échanger. La réponse reste la vôtre : changez ce qui ne vous ressemble pas avant de l'envoyer.",
     faq2Q: "Est-ce gratuit ?",
     faq2A:
-      "Oui. Quelques réponses à un message collé sont gratuites chaque jour. Sur votre appareil, l'analyse et le coach fonctionnent gratuitement dans le navigateur, s'il prend en charge WebGPU. Dans le cloud, l'aperçu gratuit montre une partie de l'analyse et inclut quelques réponses gratuites du coach par jour. Avec Pro ({price} par mois), vous avez l'analyse complète et plus de réponses chaque jour.",
+      "Oui. Quelques réponses à un message collé sont gratuites chaque jour, et quelques réponses à partir de tout le chat aussi. Avec Pro ({price} par mois), tu as plus de réponses chaque jour.",
     faq3Q: "L'IA voit-elle le message que je viens de recevoir ?",
     faq3A:
       "Si vous le collez dans le champ en haut, oui : c'est tout ce qu'elle voit, sans export. Pour une réponse avec le contexte, exportez la conversation après l'arrivée du message et importez-la. L'IA lit des extraits de toute la conversation et inclut toujours les messages les plus récents.",
     faq4Q: "Ma conversation est-elle envoyée quelque part ?",
     faq4A:
-      "Votre conversation est lue dans votre navigateur et enregistrée uniquement sur cet appareil, ce que vous pouvez annuler. Avec l'IA sur l'appareil, rien ne le quitte. Avec l'IA dans le cloud, seuls des extraits anonymisés et ce que vous écrivez au coach sont envoyés : les noms de la conversation sont remplacés, les numéros de téléphone, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
-    faq5Q: "Le coach se souvient-il de notre échange ?",
+      "Ta conversation est lue dans ton navigateur et enregistrée seulement sur cet appareil, ce que tu peux annuler. Seuls des extraits anonymisés et ton brouillon vont à l’IA dans le cloud : les noms sont remplacés, les numéros de téléphone, e-mails, liens et IBAN retirés. Le fournisseur d’IA ne s’entraîne pas dessus.",
+    faq5Q: "Dois-je réimporter la conversation la prochaine fois ?",
     faq5A:
-      "Si la conversation est enregistrée sur cet appareil, l'échange est gardé avec la lecture qu'il suivait, et il est encore là quand vous revenez. Si vous oubliez la conversation, l'échange part avec elle.",
+      "Non. Si la conversation est enregistrée sur cet appareil, la zone te la propose la prochaine fois. Oublie-la, et elle disparaît de ce navigateur.",
     faq6Q: "Et si le message parle de quelque chose de grave ?",
     faq6A:
-      "Si votre conversation ou votre question évoque des violences, des menaces ou l'automutilation, le coach n'écrit pas de réponse : il affiche des ressources d'aide. Si vous ou quelqu'un d'autre êtes en danger, appelez tout de suite le numéro d'urgence local (112).",
+      "Si un message ou ton brouillon évoque des violences, des menaces ou de l’automutilation, aucune réponse n’est écrite ; des ressources d’aide s’affichent à la place. Si toi ou quelqu’un d’autre êtes en danger, appelle maintenant le numéro d’urgence.",
     ctaTitle: "Trouvez les mots, puis faites-les vôtres",
     ctaButton: "Coller un message",
     disclaimer:

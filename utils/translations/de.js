@@ -1568,6 +1568,8 @@ export default {
   whoAreYou: {
     title: "Wer von euch bist du?",
     text: "Damit deine Nachrichten als deine erscheinen: im Chat, im PDF, bei der KI und in Wrapped. Bleibt nur auf diesem Gerät.",
+    textReply:
+      "Damit die Antwort als deine geschrieben wird. Bleibt nur auf diesem Gerät.",
     skip: "Überspringen",
   },
   library: {
@@ -2727,10 +2729,11 @@ export default {
       "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
   },
   situationWhatToReply: {
-    wholeChatTitle: "Was der ganze Chat bringt",
-    exampleCtaTitle: "Du willst eine genauere Antwort, die nach dir klingt?",
     exampleCtaButton: "Ganzen Chat hochladen",
     exampleStart: "Jetzt Antwort holen",
+    exampleWholeChat: "Mit dem ganzen Chat",
+    againText:
+      "Diese Antwort kannte nur eine Nachricht. Mit dem ganzen Chat weiß sie, was zwischen euch passiert ist und wie du sonst schreibst.",
     wholeChat1: "Genauer: sie weiß, was zwischen euch passiert ist",
     wholeChat2: "In deinem Stil: so, wie du sonst schreibst",
     wholeChat3: "Passender: sie weiß, wie die andere Person reagiert",
@@ -2792,40 +2795,40 @@ export default {
     showEyebrow: "Was dein Chat zeigen kann",
     showTitle: "Hilfe, die weiß, wie ihr miteinander schreibt",
     showText:
-      "Der KI-Coach arbeitet mit eurem Chat, nicht mit einer Vorlage: mit anonymisierten Ausschnitten und der KI-Auswertung, unter der er sich öffnet.",
+      "Die KI arbeitet mit deinem Chat, nicht mit einer Vorlage: anonymisierte Auszüge aus dem ganzen Verlauf, immer mit den neuesten Nachrichten.",
     show1Title: "Wie ihr schreibt",
     show1Text:
-      "Die Auswertung beschreibt den Ton eures Chats und den Schreibstil jeder Person, damit ein Vorschlag nach eurem Chat klingt.",
+      "Die Antwort klingt, wie du in diesem Chat schreibst: deine übliche Länge, deine Wörter, deine Emojis.",
     show2Title: "Dein Entwurf, ruhiger und klarer",
     show2Text:
       "Schreib, was du sagen willst. Der Coach behält, was du meinst, und gibt es dir ruhiger und klarer zurück, in deinem Ton.",
     show3Title: "Eine kurze Erklärung",
     show3Text:
       "Zu jedem Vorschlag sagt er kurz, was sich geändert hat und warum, mit Blick darauf, wie euer Chat meistens läuft.",
-    show4Title: "Fragen zur Nachricht",
+    show4Title: "Nicht im Chat?",
     show4Text:
-      "Du weißt nicht, wie eine Nachricht gemeint ist? Frag. Der Coach verweist auf Momente in eurem Chat und soll es sagen, wenn der Chat darauf keine Antwort gibt.",
+      "Du hilfst jemandem mit seinem Chat? Sag, dass du nicht drin bist, dann wird die Antwort für die Person geschrieben, die antwortet.",
     stepsEyebrow: "So kommst du hin",
     stepsTitle: "Für eine Antwort, die euren ganzen Chat kennt",
     step1Title: "Chat hochladen",
     step1Text:
-      "Exportiere den Chat in WhatsApp ohne Medien, nachdem die Nachricht da ist, auf die du antworten willst, und zieh ihn oben in das Feld. Er wird in deinem Browser gelesen.",
-    step2Title: "Auswertung holen",
+      "Exportiere den Chat aus WhatsApp ohne Medien, nachdem die Nachricht angekommen ist, auf die du antworten willst, und zieh ihn oben unter „{chat}“ hinein. Er wird in deinem Browser gelesen.",
+    step2Title: "Sag, wer du bist",
     step2Text:
-      "Der Coach erscheint unter einer KI-Auswertung eures Chats. Lass ihn kostenlos auf deinem Gerät laufen, wenn dein Browser das kann, oder in der Cloud: Zur kostenlosen Vorschau gehören ein paar kostenlose Coach-Antworten pro Tag, mit Pro bekommst du mehr.",
-    step3Title: "Fragen oder Antwort entwerfen",
+      "Damit die Antwort als deine geschrieben wird. Du hilfst jemand anderem? Sag, dass du nicht im Chat bist.",
+    step3Title: "Nachricht wählen, Antwort holen",
     step3Text:
-      "Wähl unter der Auswertung „{reply}“, schreib, was du sagen möchtest, und bekomm eine ruhigere, klarere Fassung. Oder wähl „{ask}“, um die Nachricht erst einmal durchzusprechen.",
+      "Die eingefügte Nachricht, sonst die neueste, ist schon ausgewählt. Tippe eine andere an, um zu wechseln, füg deinen Entwurf hinzu, wenn du einen hast, und tippe auf „{reply}“.",
     plansTitle: "Was kostenlos ist und was Pro braucht",
-    plan1Title: "Auf deinem Gerät: kostenlos",
+    plan1Title: "Eingefügte Nachricht: kostenlos",
     plan1Text:
-      "Auswertung und Coach laufen nach einem einmaligen Modell-Download in deinem Browser, und nichts verlässt dein Gerät. Dafür braucht es WebGPU: einen aktuellen Computer, die meisten neueren Android-Handys mit Chrome oder ein iPhone ab iOS 26. Das Modell ist klein, seine Antworten fallen einfacher aus.",
-    plan2Title: "Kostenlose Cloud-Vorschau",
+      "Ein paar Antworten auf eine eingefügte Nachricht sind jeden Tag kostenlos, ohne Export.",
+    plan2Title: "Der ganze Chat: kostenlos testen",
     plan2Text:
-      "Ein Teil der Auswertung von einer stärkeren KI, aus anonymisierten Auszügen, dazu ein paar kostenlose Coach-Antworten pro Tag.",
+      "Auch ein paar Antworten am Tag aus dem ganzen Chat sind kostenlos, aus anonymisierten Auszügen.",
     plan3Title: "Pro: {price} im Monat",
     plan3Text:
-      "Die volle Auswertung und der Coach in der Cloud, auf jedem Handy. Jede Nachricht an den Coach zählt als eine der Cloud-Analysen des Tages.",
+      "Jeden Tag mehr Antworten, auf eingefügte Nachrichten oder aus dem ganzen Chat.",
     ownWordsEyebrow: "Deine Worte",
     ownWordsTitle: "Schick es in deinen eigenen Worten",
     ownWordsText:
@@ -2837,7 +2840,7 @@ export default {
       "Der Coach kann sagen, wie euer Chat meistens läuft. Was die andere Person fühlt oder als Nächstes tut, kann er nicht wissen.",
     limit2Title: "Nur, was geschrieben wurde",
     limit2Text:
-      "Die KI liest Ausschnitte aus dem ganzen Chat, immer mit den neuesten Nachrichten. Sprachnachrichten, Fotos und Sticker liest sie nicht, und das Modell auf dem Gerät liest weniger als das in der Cloud.",
+      "Die KI liest Auszüge aus deinem ganzen Chat, immer mit den neuesten Nachrichten. Sprachnachrichten, Fotos und Sticker werden nicht gelesen.",
     limit3Title: "Ein kurzer Chat sagt wenig",
     limit3Text:
       "Bei wenigen Nachrichten hat der Coach wenig, woran er sich halten kann, und Vorschläge werden allgemeiner.",
@@ -2850,38 +2853,38 @@ export default {
       "Ein exportierter Chat enthält auch die Nachrichten der anderen Person. Deshalb wird er sorgsam behandelt.",
     privacy1Title: "Nur auf diesem Gerät gespeichert",
     privacy1Text:
-      "Dein Chat wird in diesem Browser gespeichert, damit du wiederkommen kannst, nie auf unseren Servern. Willst du das nicht? Wähl unter dem Upload-Feld „{dontKeep}“.",
-    privacy2Title: "KI auf dem Gerät bleibt auf dem Gerät",
+      "Dein Chat wird in diesem Browser gespeichert, damit du zurückkommen kannst, nie auf unseren Servern. Willst du das nicht? Wähle „{dontKeep}“ unter dem Upload-Feld in „{chat}“.",
+    privacy2Title: "Eingefügt ist nur das",
     privacy2Text:
-      "Mit der kostenlosen KI auf deinem Gerät verlassen dein Chat, die Auswertung und was du dem Coach schreibst nie dein Gerät.",
+      "Bei einer eingefügten Nachricht wird nur gesendet, was du einfügst, und dein Entwurf, vorher ohne Namen der Absender, Nummern, E-Mails und Links.",
     privacy3Title: "Anonymisiert für die Cloud",
     privacy3Text:
-      "Die Cloud-KI bekommt nur anonymisierte Ausschnitte und was du dem Coach schreibst: Die Namen aus dem Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+      "Aus dem ganzen Chat bekommt die Cloud-KI nur anonymisierte Auszüge und deinen Entwurf: Die Namen im Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
     supportEyebrow: "Wenn es ernst ist",
     supportTitle: "Manche Nachrichten brauchen mehr als eine gute Antwort",
     supportText:
-      "Wenn dein Chat oder deine Frage auf Gewalt, Drohungen oder Selbstverletzung hindeutet, schreibt der Coach keine Antwort, sondern zeigt Hilfsangebote. Er erkennt nicht alles. Wenn du dich nicht sicher fühlst, hol dir jetzt Hilfe.",
+      "Deutet eine Nachricht oder dein Entwurf auf Gewalt, Drohungen oder Selbstverletzung hin, wird keine Antwort geschrieben. Stattdessen erscheinen Hilfsangebote. Nicht alles wird erkannt: Wenn du dich nicht sicher fühlst, hol dir jetzt Hilfe.",
     supportDevice:
-      "Auf einem geteilten Gerät wählst du unter dem Upload-Feld „{dontKeep}“, dann wird der Chat in diesem Browser nicht behalten. Einen gespeicherten Chat kannst du jederzeit über „{saved}“ vergessen.",
+      "Auf einem geteilten Gerät wähle „{dontKeep}“ unter dem Upload-Feld in „{chat}“, damit der Chat nicht in diesem Browser bleibt. Ein gespeicherter Chat lässt sich jederzeit unter „{saved}“ vergessen.",
     faqTitle: "Fragen zur Hilfe beim Antworten",
     faq1Q: "Kann mir eine KI sagen, was ich antworten soll?",
     faq1A:
       "Ja. Füge die Nachricht oben ins Feld ein und bekomm eine Antwort, die du abschicken kannst, oder schreib deinen Entwurf dazu und bekomm ihn ruhiger und klarer zurück, mit einer kurzen Notiz, warum. Für eine Antwort, die euren ganzen Chat kennt, lade ihn hoch: Dann arbeitet der Coach damit, wie ihr miteinander schreibt. Die Antwort bleibt deine: Ändere alles, was nicht nach dir klingt, bevor du sie abschickst.",
     faq2Q: "Ist das kostenlos?",
     faq2A:
-      "Ja. Ein paar Antworten auf eine eingefügte Nachricht sind jeden Tag kostenlos. Auf deinem Gerät laufen Auswertung und Coach kostenlos im Browser, wenn er WebGPU kann. In der Cloud zeigt die kostenlose Vorschau einen Teil der Auswertung, mit ein paar kostenlosen Coach-Antworten pro Tag. Mit Pro ({price} im Monat) bekommst du die ganze Auswertung und mehr Antworten pro Tag.",
+      "Ja. Ein paar Antworten auf eine eingefügte Nachricht sind jeden Tag kostenlos, ein paar Antworten aus dem ganzen Chat auch. Mit Pro ({price} im Monat) bekommst du jeden Tag mehr Antworten.",
     faq3Q: "Sieht die KI die Nachricht, die ich gerade bekommen habe?",
     faq3A:
       "Wenn du sie oben ins Feld einfügst, ja: Dann sieht sie nur diese Nachricht, ganz ohne Export. Für eine Antwort mit Zusammenhang exportiere den Chat, nachdem die Nachricht angekommen ist, und lade ihn hoch. Die KI liest Ausschnitte aus dem ganzen Chat und immer die neuesten Nachrichten.",
     faq4Q: "Wird mein Chat hochgeladen?",
     faq4A:
-      "Dein Chat wird in deinem Browser gelesen und nur auf diesem Gerät gespeichert, und das kannst du rückgängig machen. Mit der KI auf dem Gerät verlässt nichts dein Gerät. Mit der Cloud-KI werden nur anonymisierte Ausschnitte und deine Nachrichten an den Coach gesendet: Die Namen aus dem Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
-    faq5Q: "Merkt sich der Coach unser Gespräch?",
+      "Dein Chat wird in deinem Browser gelesen und nur auf diesem Gerät gespeichert, was du rückgängig machen kannst. An die Cloud-KI gehen nur anonymisierte Auszüge und dein Entwurf: Die Namen im Chat werden ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+    faq5Q: "Muss ich den Chat nächstes Mal wieder hochladen?",
     faq5A:
-      "Wenn der Chat auf diesem Gerät gespeichert ist, wird das Gespräch mit der Auswertung aufbewahrt, auf die es folgte. Es ist also noch da, wenn du wiederkommst. Vergisst du den Chat, verschwindet auch das Gespräch.",
+      "Nein. Ist der Chat auf diesem Gerät gespeichert, bietet das Feld ihn nächstes Mal an. Vergiss den Chat, und er ist aus diesem Browser weg.",
     faq6Q: "Und wenn es in der Nachricht um etwas Ernstes geht?",
     faq6A:
-      "Wenn dein Chat oder deine Frage auf Gewalt, Drohungen oder Selbstverletzung hindeutet, schreibt der Coach keine Antwort, sondern zeigt Hilfsangebote. Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112) an.",
+      "Deutet eine Nachricht oder dein Entwurf auf Gewalt, Drohungen oder Selbstverletzung hin, wird keine Antwort geschrieben; stattdessen erscheinen Hilfsangebote. Wenn du oder jemand anderes in Gefahr ist, ruf jetzt den Notruf.",
     ctaTitle: "Finde die Worte, und mach sie zu deinen",
     ctaButton: "Nachricht einfügen",
     disclaimer:

@@ -1,4 +1,4 @@
-import { pasteReplyRequest } from "./pasteReply";
+import { guessReplyTo, pasteReplyRequest } from "./pasteReply";
 
 describe("pasteReplyRequest", () => {
   it("anonymizes the message and the draft like a chat", () => {
@@ -56,5 +56,39 @@ describe("pasteReplyRequest", () => {
 
   it("has nothing to send without a message", () => {
     expect(pasteReplyRequest("  ", "hi", 1000)).toBeNull();
+  });
+});
+
+describe("guessReplyTo", () => {
+  const chat = [
+    { author: "Anna", message: "Are you coming on Saturday?" },
+    { author: "Ben", message: "Yes!" },
+    { author: "Anna", message: "Are you coming on Saturday?" },
+    { author: "Anna", message: "Bring snacks pls" },
+    { author: "Ben", message: "ok" },
+  ];
+  const ben = (i) => chat[i].author === "Ben";
+  const nobody = () => false;
+
+  it("picks the newest message the paste matches, loosely", () => {
+    expect(guessReplyTo(chat, "  are you coming on saturday ", ben)).toBe(2);
+    expect(guessReplyTo(chat, "Are you comming on Saturday??", ben)).toBe(2);
+    expect(guessReplyTo(chat, "coming on Saturday", ben)).toBe(2);
+    expect(
+      guessReplyTo(chat, "[17.12.26, 09:14:05] Anna: Bring snacks pls", ben),
+    ).toBe(3);
+  });
+
+  it("else the newest message not mine", () => {
+    expect(guessReplyTo(chat, "", ben)).toBe(3);
+    expect(guessReplyTo(chat, "something else entirely", ben)).toBe(3);
+    expect(guessReplyTo(chat, "", nobody)).toBe(4);
+    expect(guessReplyTo(chat, "", () => true)).toBe(-1);
+  });
+
+  it("doesn't take a short message for a match", () => {
+    const anna = (i) => chat[i].author === "Anna";
+    expect(guessReplyTo(chat, "Yes! See you then", anna)).toBe(4);
+    expect(guessReplyTo(chat, "Yes!", anna)).toBe(1);
   });
 });

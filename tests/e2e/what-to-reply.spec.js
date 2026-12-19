@@ -17,6 +17,16 @@ const {
 
 const PAGE = "/tools/what-to-reply";
 
+/** The row is in the pick list's visible part, not scrolled away. */
+const inPickList = (row) =>
+  row.evaluate((el) => {
+    const list = el
+      .closest("[data-testid=coach-pick-list]")
+      .getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    return box.top >= list.top - 1 && box.bottom <= list.bottom + 1;
+  });
+
 test.describe("what to reply", () => {
   test("renders in English and German @mobile", async ({ page }) => {
     await page.goto(PAGE);
@@ -96,18 +106,19 @@ test.describe("what to reply", () => {
     await expect(coach.locator(".coach__kinds, .coach__gate")).toHaveCount(0);
     await expect(coach).toContainText("Which messages are you replying to?");
     const send = coach.getByTestId("coach-send");
-    // Nothing picked yet: the button waits.
-    await expect(send).toBeDisabled();
     const youAre = coach.getByTestId("coach-you-are");
-    await expect(youAre).toHaveText("Which one is you?");
 
-    // Two picks from Alice: the reader is Bob, guessed, and can say so.
+    // The paste isn't in this chat: the newest message is picked, Alice's,
+    // so the reader is Bob, guessed, and can say otherwise.
     const rows = coach.locator(".coach__reply-to");
     const fromAlice = rows.filter({ hasText: "Alice Smith" });
-    await fromAlice.last().click();
-    await fromAlice.nth(-2).click();
+    await expect(coach.locator("[aria-pressed=true]")).toHaveCount(1);
     await expect(fromAlice.last()).toHaveAttribute("aria-pressed", "true");
+    expect(await inPickList(fromAlice.last())).toBe(true);
     await expect(youAre).toContainText("You are Bob Jones");
+    await expect(send).toBeEnabled();
+    // One more of hers.
+    await fromAlice.nth(-2).click();
     // His own messages are context, not something to pick.
     await expect(
       rows.filter({ hasText: "Bob Jones · you" }).first(),
@@ -180,6 +191,49 @@ test.describe("what to reply", () => {
     await expect(page.getByTestId("upload-flow")).toBeVisible();
   });
 
+  test("picks the pasted message in the whole chat", async ({ page }) => {
+    await page.keepWhoAreYou();
+    await page.goto(PAGE);
+    await page
+      .getByLabel("The message(s) you got")
+      .fill("  are you coming to the PARTY on friday ");
+    await page.getByRole("button", { name: "Suggest a reply" }).click();
+    await page.getByTestId("paste-upsell-yes").click();
+    const lines = [
+      "1/2/21, 09:00 - Messages and calls are end-to-end encrypted.",
+    ];
+    const said = [
+      ["Alice Smith", "Are you coming to the party on Friday?"],
+      ...Array.from({ length: 30 }, (_, i) => [
+        i % 2 ? "Alice Smith" : "Bob Jones",
+        `small talk ${i}`,
+      ]),
+      ["Alice Smith", "Can you bring the speaker?"],
+    ];
+    said.forEach(([who, text], i) =>
+      lines.push(`1/${3 + (i % 20)}/21, 10:15 - ${who}: ${text}`),
+    );
+    await page.locator("input.hidden-file-input").setInputFiles({
+      name: "party.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(lines.join("\n"), "utf-8"),
+    });
+    // Asked who the reader is, and said: Bob.
+    const who = page.getByTestId("who-are-you");
+    await expect(who).toContainText("So the reply is written as you.");
+    await who.getByRole("button", { name: /Bob Jones/ }).click();
+
+    // The pasted one, not the newest, picked and scrolled to.
+    const coach = page.locator("#paste-reply .coach");
+    const pickedRow = coach.locator(".coach__reply-to[aria-pressed=true]");
+    await expect(pickedRow).toHaveCount(1);
+    await expect(pickedRow).toContainText(
+      "Are you coming to the party on Friday?",
+    );
+    expect(await inPickList(pickedRow)).toBe(true);
+    await expect(coach.getByTestId("coach-send")).toBeEnabled();
+  });
+
   test("offers a chat saved on an earlier visit", async ({ page, context }) => {
     await page.goto("/");
     await analyzeChat(page, EXAMPLE_CHAT);
@@ -245,7 +299,12 @@ test.describe("what to reply", () => {
     );
     expect(sent.history).toEqual([{ role: "user", content: "vale, a las 8" }]);
 
-    // Under the reply, the whole chat once more: it opens the upload flow,
+    // Under the reply, the whole chat once more, in other words than the
+    // question just answered: no bullets.
+    const again = page.locator(".paste-reply__again");
+    await expect(again).toContainText("Esta respuesta solo conocía un mensaje");
+    await expect(again.locator("li")).toHaveCount(0);
+    // It opens the upload flow,
     // and closing it makes no new reply.
     await page.getByTestId("paste-upload-again").click();
     await expect(page.getByTestId("upload-flow")).toBeVisible();

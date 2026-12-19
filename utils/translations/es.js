@@ -1554,6 +1554,8 @@ export default {
   whoAreYou: {
     title: "¿Quién eres tú?",
     text: "Para que tus mensajes aparezcan como tuyos: en el chat, el PDF, la IA y Wrapped. Solo en este dispositivo.",
+    textReply:
+      "Para que la respuesta se escriba como tuya. Solo en este dispositivo.",
     skip: "Omitir",
   },
   library: {
@@ -2705,10 +2707,11 @@ export default {
       "WhatsAnalyze es un proyecto de código abierto independiente y no está afiliado, respaldado ni patrocinado por WhatsApp o Meta.",
   },
   situationWhatToReply: {
-    wholeChatTitle: "Lo que aporta el chat completo",
-    exampleCtaTitle: "¿Quieres una respuesta más precisa, escrita como tú?",
     exampleCtaButton: "Subir el chat completo",
     exampleStart: "Consigue tu respuesta",
+    exampleWholeChat: "Con el chat completo",
+    againText:
+      "Esta respuesta solo conocía un mensaje. Con el chat completo sabe lo que pasó entre vosotros y cómo sueles escribir.",
     wholeChat1: "Más precisa: sabe lo que ha pasado entre vosotros",
     wholeChat2: "Con tu estilo: escribe como sueles escribir tú",
     wholeChat3: "Más acertada: sabe cómo reacciona la otra persona",
@@ -2769,40 +2772,40 @@ export default {
     showEyebrow: "Lo que tu chat puede mostrar",
     showTitle: "Ayuda que conoce vuestra forma de hablar",
     showText:
-      "El coach de IA trabaja con tu chat, no con una plantilla: fragmentos anonimizados y la lectura de IA bajo la que se abre.",
+      "La IA trabaja con tu chat, no con una plantilla: fragmentos anonimizados de todo el chat, siempre con los mensajes más recientes.",
     show1Title: "Cómo escribís",
     show1Text:
-      "La lectura describe el tono de vuestro chat y cómo escribe cada uno, para que una sugerencia suene a vuestro chat.",
+      "La respuesta sigue cómo escribes en este chat: tu largo habitual, tus palabras y tus emojis.",
     show2Title: "Tu borrador, más tranquilo y claro",
     show2Text:
       "Escribe lo que quieres decir. El coach mantiene lo que quieres transmitir y te lo devuelve más tranquilo y claro, con tu voz.",
     show3Title: "Una nota sobre el porqué",
     show3Text:
       "Cada sugerencia trae una nota breve sobre qué cambió y por qué, señalando cómo suele ir vuestro chat.",
-    show4Title: "Preguntas sobre el mensaje",
+    show4Title: "¿No estás en el chat?",
     show4Text:
-      "¿No sabes qué quiere decir un mensaje? Pregunta. El coach señala momentos de tu chat y está hecho para decírtelo cuando el chat no da la respuesta.",
+      "¿Ayudas a alguien con su chat? Di que no estás en él, y la respuesta se escribe para quien vaya a contestar.",
     stepsEyebrow: "Cómo llegar",
     stepsTitle: "Para una respuesta que conoce todo tu chat",
     step1Title: "Sube tu chat",
     step1Text:
-      "Exporta el chat desde WhatsApp sin archivos multimedia, cuando ya haya llegado el mensaje que quieres responder, y arrástralo arriba. Se lee en tu navegador.",
-    step2Title: "Obtén una lectura",
+      "Exporta el chat de WhatsApp sin archivos, después de que llegue el mensaje que quieres responder, y suéltalo arriba en «{chat}». Se lee en tu navegador.",
+    step2Title: "Di quién eres",
     step2Text:
-      "El coach aparece debajo de un análisis con IA de vuestro chat. Úsalo gratis en tu dispositivo, si tu navegador puede, o en la nube: la vista previa gratis incluye algunas respuestas gratis del coach al día, y con Pro tienes más.",
-    step3Title: "Pregunta o escribe tu borrador",
+      "Para que la respuesta se escriba como tuya. ¿Ayudas a otra persona? Di que no estás en el chat.",
+    step3Title: "Elige el mensaje y recibe la respuesta",
     step3Text:
-      "Bajo la lectura, elige «{reply}», escribe lo que te gustaría decir y recibe una versión más tranquila y clara. O elige «{ask}» para hablar antes del mensaje.",
+      "El mensaje que pegaste, o si no el más reciente, ya está elegido. Toca otro para cambiarlo, añade tu borrador si lo tienes y toca «{reply}».",
     plansTitle: "Qué es gratis y qué necesita Pro",
-    plan1Title: "En tu dispositivo: gratis",
+    plan1Title: "Un mensaje pegado: gratis",
     plan1Text:
-      "La lectura y el coach funcionan en tu navegador tras una descarga única del modelo, y nada sale de tu dispositivo. Necesita WebGPU: un ordenador reciente, la mayoría de los Android recientes con Chrome o un iPhone con iOS 26 o posterior. El modelo es pequeño, así que sus respuestas son más sencillas.",
-    plan2Title: "Vista previa gratis en la nube",
+      "Unas cuantas respuestas a un mensaje pegado son gratis cada día, sin exportar nada.",
+    plan2Title: "El chat completo: pruébalo gratis",
     plan2Text:
-      "Una muestra del análisis de una IA más potente, hecha con fragmentos anonimizados, más algunas respuestas gratis del coach al día.",
+      "Unas cuantas respuestas al día con el chat completo también son gratis, a partir de fragmentos anonimizados.",
     plan3Title: "Pro: {price} al mes",
     plan3Text:
-      "La lectura completa y el coach en la nube, en cualquier móvil. Cada mensaje al coach usa uno de los análisis en la nube del día.",
+      "Más respuestas cada día, a un mensaje pegado o con el chat completo.",
     ownWordsEyebrow: "Tus palabras",
     ownWordsTitle: "Envíalo con tus propias palabras",
     ownWordsText:
@@ -2814,7 +2817,7 @@ export default {
       "El coach puede decir cómo suele ir vuestro chat. No puede saber qué siente la otra persona ni qué hará después.",
     limit2Title: "Solo lo que está escrito",
     limit2Text:
-      "La IA lee fragmentos de todo el chat, siempre con los mensajes más recientes. No lee notas de voz, fotos ni stickers, y el modelo del dispositivo lee menos que el de la nube.",
+      "La IA lee fragmentos de todo tu chat, siempre con los mensajes más recientes. Las notas de voz, fotos y stickers no se leen.",
     limit3Title: "Un chat corto dice poco",
     limit3Text:
       "Con pocos mensajes hay poco en qué apoyarse, y las sugerencias se acercan a consejos generales.",
@@ -2827,38 +2830,38 @@ export default {
       "Un chat exportado también contiene los mensajes de la otra persona, así que se trata con cuidado.",
     privacy1Title: "Guardado solo en este dispositivo",
     privacy1Text:
-      "Tu chat se guarda en este navegador para que puedas volver, nunca en nuestros servidores. ¿No quieres? Elige «{dontKeep}» bajo la zona de subida.",
-    privacy2Title: "La IA del dispositivo se queda en el dispositivo",
+      "Tu chat se guarda en este navegador para que puedas volver, nunca en nuestros servidores. ¿No lo quieres? Elige «{dontKeep}» bajo el cuadro de subida en «{chat}».",
+    privacy2Title: "Lo pegado es solo eso",
     privacy2Text:
-      "Con la IA gratuita en tu dispositivo, tu chat, su lectura y lo que escribes al coach nunca salen de tu dispositivo.",
+      "Con un mensaje pegado solo se envía lo que pegas y tu borrador, quitando antes los nombres de quien escribe, números, emails y enlaces.",
     privacy3Title: "Anonimizado para la nube",
     privacy3Text:
-      "La IA en la nube solo recibe fragmentos anonimizados y lo que escribes al coach: se sustituyen los nombres del chat y se eliminan teléfonos, correos, enlaces e IBAN. El proveedor de IA no entrena con ellos.",
+      "Con el chat completo, la IA en la nube recibe solo fragmentos anonimizados y tu borrador: los nombres del chat se sustituyen y se quitan teléfonos, emails, enlaces e IBAN. El proveedor de IA no entrena con ellos.",
     supportEyebrow: "Cuando es serio",
     supportTitle: "Algunos mensajes necesitan más que una buena respuesta",
     supportText:
-      "Si tu chat o tu pregunta apuntan a maltrato, amenazas o autolesiones, el coach no escribe una respuesta: muestra recursos de ayuda. No lo detecta todo, así que si no te sientes a salvo, busca ayuda ahora.",
+      "Si un mensaje o tu borrador apunta a abuso, amenazas o autolesiones, no se escribe ninguna respuesta. En su lugar aparecen recursos de ayuda. No detecta todo, así que si no te sientes a salvo, pide ayuda ahora.",
     supportDevice:
-      "En un dispositivo compartido, elige «{dontKeep}» bajo la zona de subida para que el chat no se guarde en este navegador. Un chat guardado se puede olvidar en cualquier momento desde «{saved}».",
+      "En un dispositivo compartido, elige «{dontKeep}» bajo el cuadro de subida en «{chat}» para que el chat no se guarde en este navegador. Un chat guardado se puede olvidar en cualquier momento desde «{saved}».",
     faqTitle: "Preguntas sobre la ayuda para responder",
     faq1Q: "¿Puede una IA decirme qué responder?",
     faq1A:
       "Sí. Pega el mensaje que recibiste en el cuadro de arriba y recibe una respuesta lista para enviar, o añade tu borrador y recíbelo más tranquilo y claro, con una breve nota de por qué. Para una respuesta que conoce todo tu chat, súbelo: así el coach trabaja con cómo os habláis. La respuesta sigue siendo tuya: cambia lo que no suene a ti antes de enviarla.",
     faq2Q: "¿Es gratis?",
     faq2A:
-      "Sí. Cada día tienes algunas respuestas gratis a un mensaje pegado. En tu dispositivo, el análisis y el coach funcionan gratis en el navegador, si es compatible con WebGPU. En la nube, la vista previa gratuita muestra parte del análisis e incluye algunas respuestas gratis del coach al día. Con Pro ({price} al mes) tienes el análisis completo y más respuestas cada día.",
+      "Sí. Unas cuantas respuestas a un mensaje pegado son gratis cada día, y unas cuantas con el chat completo también. Con Pro ({price} al mes) tienes más respuestas cada día.",
     faq3Q: "¿Ve la IA el mensaje que me acaba de llegar?",
     faq3A:
       "Si lo pegas en el cuadro de arriba, sí: es lo único que ve, sin exportar nada. Para una respuesta con contexto, exporta el chat después de que llegara el mensaje y súbelo. La IA lee fragmentos de todo el chat e incluye siempre los mensajes más recientes.",
     faq4Q: "¿Se sube mi chat?",
     faq4A:
-      "Tu chat se lee en tu navegador y se guarda solo en este dispositivo, y puedes deshacerlo. Con la IA del dispositivo, nada sale de él. Con la IA en la nube, solo se envían fragmentos anonimizados y lo que escribes al coach: se sustituyen los nombres del chat y se eliminan teléfonos, correos, enlaces e IBAN. El proveedor de IA no entrena con ellos.",
-    faq5Q: "¿Recuerda el coach nuestra conversación?",
+      "Tu chat se lee en tu navegador y se guarda solo en este dispositivo, y puedes deshacerlo. A la IA en la nube solo van fragmentos anonimizados y tu borrador: los nombres del chat se sustituyen y se quitan teléfonos, emails, enlaces e IBAN. El proveedor de IA no entrena con ellos.",
+    faq5Q: "¿Tengo que volver a subir el chat la próxima vez?",
     faq5A:
-      "Si el chat está guardado en este dispositivo, la conversación se guarda junto a la lectura a la que siguió, así que sigue ahí cuando vuelves. Si olvidas el chat, la conversación se va con él.",
+      "No. Si el chat está guardado en este dispositivo, el cuadro te lo ofrece la próxima vez. Olvida el chat y desaparece de este navegador.",
     faq6Q: "¿Y si el mensaje trata de algo serio?",
     faq6A:
-      "Si tu chat o tu pregunta apuntan a maltrato, amenazas o autolesiones, el coach no escribe una respuesta, sino que muestra recursos de ayuda. Si tú u otra persona estáis en peligro, llama ahora al número de emergencias (112 en Europa).",
+      "Si un mensaje o tu borrador apunta a abuso, amenazas o autolesiones, no se escribe ninguna respuesta; en su lugar aparecen recursos de ayuda. Si tú u otra persona estáis en peligro, llama ahora al número de emergencias.",
     ctaTitle: "Encuentra las palabras y hazlas tuyas",
     ctaButton: "Pegar un mensaje",
     disclaimer:

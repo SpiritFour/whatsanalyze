@@ -1547,6 +1547,7 @@ export default {
   whoAreYou: {
     title: "Which one is you?",
     text: "So your messages show as yours: in the chat, the PDF, the AI and Wrapped. Only on this device.",
+    textReply: "So the reply is written as you. Only on this device.",
     skip: "Skip",
   },
   library: {
@@ -2686,10 +2687,11 @@ export default {
       "WhatsAnalyze is an independent open-source project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.",
   },
   situationWhatToReply: {
-    wholeChatTitle: "What the whole chat adds",
-    exampleCtaTitle: "Want a more precise reply, worded like you?",
     exampleCtaButton: "Upload the whole chat",
     exampleStart: "Get your reply now",
+    exampleWholeChat: "With the whole chat",
+    againText:
+      "This reply only knew one message. With the whole chat it knows what happened between you and how you usually write.",
     wholeChat1: "More precise: it knows what happened between you",
     wholeChat2: "In your style: it writes the way you usually write",
     wholeChat3: "A better fit: it knows how they react",
@@ -2750,40 +2752,40 @@ export default {
     showEyebrow: "What your chat can show",
     showTitle: "Help that knows how you two talk",
     showText:
-      "The AI coach works from your chat, not from a template: anonymized excerpts, and the AI reading it opens under.",
+      "The AI works from your chat, not from a template: anonymized excerpts from across it, always including the latest messages.",
     show1Title: "The way you write",
     show1Text:
-      "The reading describes your chat's tone and how each of you writes, so a suggestion can sound like your chat.",
+      "The reply follows how you write in this chat: your usual length, wording and emoji.",
     show2Title: "Your draft, calmer and clearer",
     show2Text:
       "Write what you want to say. The coach keeps what you mean and gives it back calmer and clearer, in your voice.",
     show3Title: "A note on why",
     show3Text:
       "Every suggestion comes with a short note on what changed and why, pointing at how your chat usually goes.",
-    show4Title: "Questions about the message",
+    show4Title: "Not in the chat?",
     show4Text:
-      "Not sure what a message means? Ask. The coach points at moments in your chat, and it's built to say so when the chat doesn't tell.",
+      "Helping a friend with their chat? Say you're not in it, and the reply is written for whoever answers.",
     stepsEyebrow: "How to get there",
     stepsTitle: "For a reply that knows your whole chat",
     step1Title: "Drop your chat",
     step1Text:
-      "Export the chat from WhatsApp without media, after the message you want to answer has arrived, and drop it above. It's read in your browser.",
-    step2Title: "Get a reading",
+      "Export the chat from WhatsApp without media, after the message you want to answer has arrived, and drop it under “{chat}” above. It's read in your browser.",
+    step2Title: "Say which one is you",
     step2Text:
-      "The coach opens under an AI reading of your chat. Run it free on your device if your browser can, or in the cloud: the free preview comes with a few free coach replies a day, and Pro gives you more.",
-    step3Title: "Ask, or draft your reply",
+      "So the reply is written as you. Helping someone else? Say you're not in the chat.",
+    step3Title: "Pick the message, get a reply",
     step3Text:
-      "Under the reading, pick “{reply}”, write what you'd like to say and get a calmer, clearer version. Or pick “{ask}” to talk the message through first.",
+      "The message you pasted, or else the newest one, is picked for you. Tap another to change it, add your draft if you have one, and tap “{reply}”.",
     plansTitle: "What's free, and what needs Pro",
-    plan1Title: "On your device: free",
+    plan1Title: "A pasted message: free",
     plan1Text:
-      "The reading and the coach run in your browser after a one-time model download, and nothing leaves your device. It needs WebGPU: a recent computer, most recent Android phones with Chrome, or an iPhone on iOS 26 or later. The model is small, so its answers are simpler.",
-    plan2Title: "Free cloud preview",
+      "A few replies to a pasted message are free each day, no export needed.",
+    plan2Title: "The whole chat: free to try",
     plan2Text:
-      "A taste of the reading from a stronger AI, made from anonymized excerpts, plus a few free coach replies a day.",
+      "A few replies a day from the whole chat are free too, made from anonymized excerpts.",
     plan3Title: "Pro: {price} a month",
     plan3Text:
-      "The full cloud reading and the coach in the cloud, on any phone. Each message to the coach uses one of the day's cloud analyses.",
+      "More replies every day, to a pasted message or from the whole chat.",
     ownWordsEyebrow: "Your words",
     ownWordsTitle: "Send it in your own words",
     ownWordsText:
@@ -2795,7 +2797,7 @@ export default {
       "The coach can say how your chat usually goes. It can't know what the other person feels, or what they'll do next.",
     limit2Title: "Only what was written",
     limit2Text:
-      "The AI reads excerpts from across your chat, always including the latest messages. Voice notes, photos and stickers aren't read, and the on-device model reads less than the cloud one.",
+      "The AI reads excerpts from across your chat, always including the latest messages. Voice notes, photos and stickers aren't read.",
     limit3Title: "A short chat says little",
     limit3Text:
       "With only a few messages there isn't much to go on, and suggestions come closer to general advice.",
@@ -2808,38 +2810,38 @@ export default {
       "An exported chat holds the other person's messages too, so it's handled with care.",
     privacy1Title: "Saved only on this device",
     privacy1Text:
-      "Your chat is saved in this browser so you can come back to it, never on our servers. Don't want that? Choose “{dontKeep}” under the upload box.",
-    privacy2Title: "On-device AI stays on the device",
+      "Your chat is saved in this browser so you can come back to it, never on our servers. Don't want that? Choose “{dontKeep}” under the upload box in “{chat}”.",
+    privacy2Title: "A paste is only that",
     privacy2Text:
-      "With the free on-device AI, your chat, its reading and what you write to the coach never leave your device.",
+      "For a pasted message, only what you paste and your draft are sent, with senders' names, numbers, emails and links removed first.",
     privacy3Title: "Anonymized for the cloud",
     privacy3Text:
-      "The cloud AI gets only anonymized excerpts and what you write to the coach: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
+      "From the whole chat, the cloud AI gets only anonymized excerpts and your draft: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
     supportEyebrow: "When it's serious",
     supportTitle: "Some messages need more than a good reply",
     supportText:
-      "If your chat or your question points to abuse, threats or self-harm, the coach doesn't write a reply. It shows support resources instead. It can't catch everything, so if you feel unsafe, reach out now.",
+      "If a message or your draft points to abuse, threats or self-harm, no reply is written. Support resources show instead. It can't catch everything, so if you feel unsafe, reach out now.",
     supportDevice:
-      "On a shared device, choose “{dontKeep}” under the upload box so the chat isn't kept in this browser. A saved chat can be forgotten at any time from “{saved}”.",
+      "On a shared device, choose “{dontKeep}” under the upload box in “{chat}” so the chat isn't kept in this browser. A saved chat can be forgotten at any time from “{saved}”.",
     faqTitle: "Questions about getting help with a reply",
     faq1Q: "Can AI tell me what to reply?",
     faq1A:
       "Yes. Paste the message you got in the box at the top and get a reply you can send, or add your draft and get it back calmer and clearer, with a short note on why. For a reply that knows your whole chat, upload it: the coach then works from how you two talk. The reply is still yours: change anything that doesn't sound like you before you send it.",
     faq2Q: "Is it free?",
     faq2A:
-      "Yes. A few replies to a pasted message are free each day. On your device, the reading and the coach run free in your browser, if it supports WebGPU. In the cloud, the free preview shows part of a reading and comes with a few free coach replies a day. With Pro ({price} a month) you get the full reading and more replies each day.",
+      "Yes. A few replies to a pasted message are free each day, and a few replies from the whole chat too. With Pro ({price} a month) you get more replies every day.",
     faq3Q: "Does the AI see the message I just got?",
     faq3A:
       "If you paste it in the box at the top, yes: that's all it sees, with no export needed. For a reply with context, export the chat after the message arrived and upload it. The AI reads excerpts from across the chat and always includes the most recent messages.",
     faq4Q: "Is my chat uploaded?",
     faq4A:
-      "Your chat is read in your browser and saved only on this device, which you can undo. With the on-device AI, nothing leaves your device. With the cloud AI, only anonymized excerpts and what you write to the coach are sent: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
-    faq5Q: "Will the coach remember our conversation?",
+      "Your chat is read in your browser and saved only on this device, which you can undo. Only anonymized excerpts and your draft go to the cloud AI: the chat's names are replaced, and phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
+    faq5Q: "Do I have to upload the chat again next time?",
     faq5A:
-      "If the chat is saved on this device, the conversation is kept with the reading it followed, so it's still there when you come back. Forget the chat, and the conversation goes with it.",
+      "No. If the chat is saved on this device, the box offers it next time. Forget the chat, and it's gone from this browser.",
     faq6Q: "What if the message is about something serious?",
     faq6A:
-      "If your chat or your question points to abuse, threats or self-harm, the coach doesn't write a reply; it shows support resources instead. If you or someone else is in danger, call your local emergency number now.",
+      "If a message or your draft points to abuse, threats or self-harm, no reply is written; support resources show instead. If you or someone else is in danger, call your local emergency number now.",
     ctaTitle: "Find the words, then make them yours",
     ctaButton: "Paste a message",
     disclaimer:

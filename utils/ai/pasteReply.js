@@ -73,3 +73,64 @@ export function pasteReplyRequest(message, draft, maxChars) {
   const content = readerText(anonymize, draft, maxChars) ?? "";
   return { digest, names, history: [{ role: "user", content }] };
 }
+
+/** Lowercase letters and digits, single-spaced: case, punctuation, spacing don't count. */
+const plain = (text) =>
+  String(text ?? "")
+    .toLowerCase()
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/** Edits between two strings, or Infinity once past `max`. */
+function distance(a, b, max) {
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(
+        row[j] + 1,
+        next[j - 1] + 1,
+        row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    if (Math.min(...next) > max) return Infinity;
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** A chat message and a pasted one are the same, give or take a typo or a cut. */
+function same(chat, pasted) {
+  if (!chat || !pasted) return false;
+  if (chat === pasted) return true;
+  // Part of it pasted, or it pasted with others: long enough to mean it.
+  if (pasted.length >= 8 && chat.includes(pasted)) return true;
+  if (chat.length >= 8 && pasted.includes(chat)) return true;
+  const longer = Math.max(chat.length, pasted.length);
+  if (longer > 300 || Math.abs(chat.length - pasted.length) > longer * 0.2) {
+    return false;
+  }
+  const max = Math.max(1, Math.round(longer * 0.1));
+  return distance(chat, pasted, max) <= max;
+}
+
+/**
+ * Which chat message a reply is for, to pick it in the whole chat: the
+ * newest one the pasted text matches, else the newest one not `mine`.
+ * -1 when every message is mine.
+ */
+export function guessReplyTo(messages, pasted, mine) {
+  const pieces = pastedMessages(String(pasted ?? ""))
+    .map((piece) => plain(piece.message))
+    .filter(Boolean);
+  let newest = -1;
+  for (let i = messages.length - 1; i >= 0; i--) {
+    if (mine(i)) continue;
+    if (newest < 0) newest = i;
+    if (!pieces.length) break;
+    const text = plain(messages[i].message);
+    if (pieces.some((piece) => same(text, piece))) return i;
+  }
+  return newest;
+}

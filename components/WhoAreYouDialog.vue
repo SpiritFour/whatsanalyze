@@ -21,7 +21,11 @@
           {{ t("uploadFlow.read", { count: question.total.toLocaleString() }) }}
         </p>
         <h2 id="who-are-you-title">{{ t("whoAreYou.title") }}</h2>
-        <p class="who-are-you__muted">{{ t("whoAreYou.text") }}</p>
+        <!-- "Not in this chat" is What should I reply?'s: there the name
+             is for the reply, not the chat view, PDF and Wrapped. -->
+        <p class="who-are-you__muted">
+          {{ t(question.outsider ? "whoAreYou.textReply" : "whoAreYou.text") }}
+        </p>
 
         <ul class="who-are-you__list">
           <li v-for="person in question.people" :key="person">

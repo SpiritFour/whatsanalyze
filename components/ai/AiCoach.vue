@@ -305,7 +305,7 @@
     </form>
     <!-- What should I reply?: the latest answer only, as the paste box
          shows it, so both modes look the same. -->
-    <template v-if="replyOnly">
+    <div v-if="replyOnly" ref="answerBox" class="coach__answer">
       <div
         v-if="lastTurn?.support && !thinking"
         class="coach__bubble coach__bubble--support"
@@ -329,7 +329,7 @@
         :thinking="thinking"
         @again="send()"
       />
-    </template>
+    </div>
     <p class="coach__note mono-label">
       {{ note }}
     </p>
@@ -376,6 +376,7 @@ import { localErrorKey } from "~/utils/ai/localErrors";
 import { analyticsEcommerce, analyticsTools } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { participantMessages } from "~/utils/utils";
+import { guessReplyTo } from "~/utils/ai/pasteReply";
 import {
   buildDigest,
   idLines,
@@ -469,6 +470,8 @@ const props = defineProps<{
   replyOnly?: boolean;
   /** With replyOnly: the reader said they aren't in the chat. */
   outsider?: boolean;
+  /** With replyOnly: the message pasted before, picked in the chat if it's there. */
+  pasted?: string;
   /** The preset the reading answered, for what to suggest asking next. */
   preset?: string | null;
   /** The reading's topics, real names in them: one makes a suggestion. */
@@ -552,7 +555,31 @@ const pickList = ref<HTMLElement | null>(null);
 // Opens at the newest message, like the chat.
 onMounted(() => {
   if (pickList.value) pickList.value.scrollTop = pickList.value.scrollHeight;
+  if (props.replyOnly) void preselect();
 });
+/**
+ * What should I reply?: the message to answer, picked already (the pasted
+ * one, else the newest not the reader's), so the reply is one tap away. In
+ * a group or with no "me" it can be wrong: an ordinary pick, easy to undo.
+ */
+async function preselect() {
+  const { sources } = anonymized.value;
+  const i = guessReplyTo(sources, props.pasted, mine);
+  if (i < 0) return;
+  // As a tap: with two people, it says who the reader is too.
+  picked.value = [];
+  pickReplyTo(i);
+  pages.value = Math.max(
+    pages.value,
+    Math.ceil((sources.length - i) / PICK_PAGE),
+  );
+  await nextTick();
+  const list = pickList.value;
+  const row = list?.querySelector<HTMLElement>("[aria-pressed=true]");
+  if (list && row) {
+    list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+  }
+}
 /** 50 older ones above, keeping what was on screen in place. */
 async function showOlder() {
   const list = pickList.value;
@@ -590,7 +617,10 @@ function pickReplyTo(i: number) {
 // The reader said who they are: not their own message to answer.
 watch(
   () => props.me,
-  () => (picked.value = picked.value.filter((i) => !mine(i))),
+  () => {
+    picked.value = picked.value.filter((i) => !mine(i));
+    if (props.replyOnly && !picked.value.length) void preselect();
+  },
 );
 const placeholder = computed(() =>
   pickedReply.value.length
@@ -603,6 +633,7 @@ function pickMe(event: Event) {
   if (name) emit("update:me", name);
 }
 
+const answerBox = ref<HTMLElement | null>(null);
 /** What should I reply?: the latest suggestion, split from its "Why:". */
 const lastTurn = computed(() => turns.value.at(-1));
 const lastAnswer = computed(() => {
@@ -1057,6 +1088,11 @@ async function send() {
     keepTurns();
     // What should I reply? keeps the draft for "Another version".
     if (!props.replyOnly) draft.value = "";
+    // On a phone the reply lands below the fold, as in the paste box.
+    else {
+      await nextTick();
+      answerBox.value?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   } catch (err: any) {
     const message = String(err?.message ?? "unknown");
     // The page went mid-reply and stopped the model: abandoned, not failed.
@@ -1283,7 +1319,14 @@ async function send() {
     overflow: hidden;
   }
 
+  // Nothing in it before the first reply: no gap for it.
+  &__answer:empty {
+    display: none;
+  }
+
   &__pick-list {
+    // The rows' offsetTop, for scrolling to the one picked.
+    position: relative;
     display: grid;
     gap: 0.4rem;
     max-height: min(22rem, 55vh);

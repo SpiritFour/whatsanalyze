@@ -66,12 +66,10 @@
           @again="send"
           @copied="analyticsTools.replyPasteCopy(hasDraft())"
         />
-        <!-- After the reply: the whole chat once more, as the example has it. -->
-        <WholeChatGains
-          v-if="answer"
-          class="paste-reply__again"
-          :title="t('situationWhatToReply.exampleCtaTitle')"
-        >
+        <!-- After the reply: the whole chat once more, in other words than
+             the question's (someone who said no just saw those). -->
+        <div v-if="answer" class="paste-reply__again">
+          <p>{{ t("situationWhatToReply.againText") }}</p>
           <button
             type="button"
             class="paste-reply__chip paste-reply__again-button"
@@ -81,7 +79,7 @@
             <AppIcon name="mdi-file-upload-outline" size="18" />
             {{ t("situationWhatToReply.exampleCtaButton") }}
           </button>
-        </WholeChatGains>
+        </div>
       </template>
       <template v-if="errorKey">
         <p class="paste-reply__error" role="alert">
@@ -118,7 +116,7 @@
       </div>
       <footer class="paste-reply__upsell-foot">
         <!-- What a yes gets, right above it -->
-        <WholeChatGains class="paste-reply__upsell-gains" title="" />
+        <WholeChatGains class="paste-reply__upsell-gains" />
         <button
           type="button"
           class="paste-reply__send"
@@ -244,7 +242,8 @@ function chatRead() {
   analyticsTools.replyPasteUpsell("chat_read", hasDraft());
 }
 
-defineExpose({ uploadClosed, chatRead });
+// The message pasted: the whole chat picks it there.
+defineExpose({ uploadClosed, chatRead, message });
 
 // Who leaves the site from the question or the upload flow.
 function onPageHide() {
@@ -419,6 +418,8 @@ async function send() {
   border: 1.5px dashed rgba(33, 166, 141, 0.5);
   border-radius: 14px;
   font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(29, 29, 31, 0.75);
 }
 
 .paste-reply__again-button {
