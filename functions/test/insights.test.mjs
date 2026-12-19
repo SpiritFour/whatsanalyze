@@ -543,7 +543,7 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
   // The reply in the message's own language, explained in the page's.
   assert.match(
     withDraft.system,
-    /reply itself in the language of the message they got, even when that differs from Spanish \(in Spanish only if that is unclear\), and the explanation in Spanish/,
+    /write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into Spanish because the page is \(Spanish only if the message's language is unclear\)\. Write only the explanation in Spanish\./,
   );
   // The one label for its language, not a list to pick from.
   assert.match(withDraft.system, /starting with "Por qué:"/);

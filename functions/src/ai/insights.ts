@@ -600,7 +600,7 @@ function buildPastePrompt(
     `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
     // The page's language can differ from the chat's: a German message gets
     // a German reply on the English page, explained in English.
-    `Write the reply itself in the language of the message they got, even when that differs from ${AI_LANGUAGES[language]} (in ${AI_LANGUAGES[language]} only if that is unclear), and the explanation in ${AI_LANGUAGES[language]}.`,
+    `The reply is sent back to them in the same conversation, so write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into ${AI_LANGUAGES[language]} because the page is (${AI_LANGUAGES[language]} only if the message's language is unclear). Write only the explanation in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   return {
     system: wellFormed(system),
