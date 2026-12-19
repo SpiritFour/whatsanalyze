@@ -298,6 +298,40 @@ test("what stays the same every turn comes first, the question's excerpts last",
   assert.match(asked.system, /"not_mine"/);
 });
 
+test("who the message is from goes into the last message, not the system prompt", () => {
+  const options = { replyTo: "Person B: hi" };
+  const plain = buildCoachPrompt(idDigest, "en", "reply", ask(""), options);
+  const work = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    for: "work",
+  });
+  // The same system prompt, so the cache still applies.
+  assert.equal(work.system, plain.system);
+  assert.match(
+    work.messages.at(-1).content,
+    /^The message is from their boss or a colleague at work\./,
+  );
+  // "other" adds nothing.
+  const other = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    for: "other",
+  });
+  assert.deepEqual(other, plain);
+  // A paste too, before its draft.
+  const pasted = { ...idDigest, transcript: "Person A: are you mad at me?" };
+  const partner = buildCoachPrompt(pasted, "en", "paste", ask("no"), {
+    for: "partner",
+  });
+  assert.match(
+    partner.messages[0].content,
+    /^The message is from their partner\.\nDraft to rewrite/,
+  );
+  assert.equal(
+    partner.system,
+    buildCoachPrompt(pasted, "en", "paste", ask("no")).system,
+  );
+});
+
 test("coachOutcome reads handovers, declines and answers", () => {
   assert.deepEqual(coachOutcome("[SAFETY:minor]"), {
     kind: "safety",

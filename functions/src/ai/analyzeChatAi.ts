@@ -30,6 +30,7 @@ import {
   MAX_COACH_TURNS,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
+  REPLY_FOR,
   buildPrompt,
   checkCitations,
   coachOutcome,
@@ -572,6 +573,8 @@ const coachRequestSchema = z
     // Reply help: the chat line the reader answers, as the transcript has it.
     replyTo: optional(z.string().max(MAX_COACH_CHARS)),
     outsider: optional(z.boolean()),
+    // Who the message is from, as the reader picked (insights.ts REPLY_FOR).
+    for: optional(z.enum(REPLY_FOR)),
     history: z
       .array(
         z.object({
@@ -621,6 +624,7 @@ export const coachChatAi = onCall(
       cite,
       replyTo,
       outsider,
+      for: replyFor,
     } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
@@ -671,7 +675,17 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite, replyTo, outsider },
+        {
+          me,
+          context,
+          background,
+          facts,
+          excerpts,
+          cite,
+          replyTo,
+          outsider,
+          for: replyFor,
+        },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),

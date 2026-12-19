@@ -478,6 +478,26 @@ const KIND_LINES: Record<
     }`,
 };
 
+/**
+ * Who a message is from, picked by the reader on What should I reply?:
+ * one line of context for the reply ("other" adds none).
+ */
+export const REPLY_FOR = [
+  "partner",
+  "friend",
+  "family",
+  "work",
+  "other",
+] as const;
+export type ReplyFor = (typeof REPLY_FOR)[number];
+const REPLY_FOR_LINES: Record<ReplyFor, string> = {
+  partner: "The message is from their partner.",
+  friend: "The message is from a friend.",
+  family: "The message is from a family member.",
+  work: "The message is from their boss or a colleague at work.",
+  other: "",
+};
+
 export interface CoachOptions {
   /** The reader's placeholder, once they said which participant they are. */
   me?: string;
@@ -505,7 +525,12 @@ export interface CoachOptions {
    * lets them say so): not declined, and written in no one's style.
    */
   outsider?: boolean;
+  /** Reply help: who the message is from, as the reader said. */
+  for?: ReplyFor;
 }
+
+const forLine = (replyFor?: ReplyFor) =>
+  replyFor && REPLY_FOR_LINES[replyFor] ? [REPLY_FOR_LINES[replyFor]] : [];
 
 /**
  * Reply help for pasted message(s) and nothing else: no chat, so nothing to
@@ -517,6 +542,7 @@ function buildPastePrompt(
   digest: ChatDigest,
   language: AiLanguage,
   history: CoachTurn[],
+  replyFor?: ReplyFor,
 ): { system: string; messages: CoachTurn[] } {
   const draft = history[history.length - 1]?.content.trim() ?? "";
   const system = [
@@ -544,10 +570,14 @@ function buildPastePrompt(
     messages: [
       {
         role: "user",
+        // In the last message, so the system prompt stays the same.
         content: wellFormed(
-          draft
-            ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
-            : "Write my reply.",
+          [
+            ...forLine(replyFor),
+            draft
+              ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
+              : "Write my reply.",
+          ].join("\n"),
         ),
       },
     ],
@@ -572,7 +602,7 @@ export function buildCoachPrompt(
   options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
   if (kind === "paste") {
-    return buildPastePrompt(digest, language, history);
+    return buildPastePrompt(digest, language, history, options.for);
   }
   const cite = !!options.cite;
   const outsider = !!options.outsider && kind === "reply";
@@ -633,6 +663,7 @@ export function buildCoachPrompt(
     const content =
       kind === "reply"
         ? [
+            ...forLine(options.for),
             ...(options.replyTo
               ? [`The message(s) they reply to:\n${options.replyTo}`, ""]
               : []),
