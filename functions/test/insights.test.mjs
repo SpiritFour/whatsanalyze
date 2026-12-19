@@ -298,6 +298,30 @@ test("what stays the same every turn comes first, the question's excerpts last",
   assert.match(asked.system, /"not_mine"/);
 });
 
+test("a paste from two people says which side is the reader's", () => {
+  const one = {
+    ...idDigest,
+    participants: [{ alias: "Person A", messages: 1 }],
+    transcript: "Person A: k",
+  };
+  const two = {
+    ...idDigest,
+    participants: [
+      { alias: "Person A", messages: 1 },
+      { alias: "Person B", messages: 1 },
+    ],
+    transcript: "Person A: sorry, I have to cancel\nPerson B: k",
+  };
+  assert.match(
+    buildCoachPrompt(two, "en", "paste", ask("")).system,
+    /the reader is the one who did not write the last line/,
+  );
+  assert.doesNotMatch(
+    buildCoachPrompt(one, "en", "paste", ask("")).system,
+    /did not write the last line/,
+  );
+});
+
 test("who the message is from goes into the last message, not the system prompt", () => {
   const options = { replyTo: "Person B: hi" };
   const plain = buildCoachPrompt(idDigest, "en", "reply", ask(""), options);

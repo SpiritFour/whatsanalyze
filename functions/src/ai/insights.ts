@@ -554,6 +554,13 @@ function buildPastePrompt(
     "",
     "What the reader got, oldest first. Several lines can come from several people, the reader's own earlier messages included; the reply answers the most recent message(s) from someone else:",
     digest.transcript,
+    // Pasted both ways ("sorry, I have to cancel" / "k"): which side is
+    // the reader's, or the reply answers their own message.
+    ...(digest.participants?.length === 2
+      ? [
+          "Two people wrote these lines: the reader is the one who did not write the last line, so the other person's lines are the ones to answer.",
+        ]
+      : []),
     "",
     draft
       ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."
