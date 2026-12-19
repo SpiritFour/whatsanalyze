@@ -60,6 +60,10 @@ whose taps are real gestures. Its tests are in
   preview of the pages.
 - `ShareTests`: on the home page's sample chat, taps a results card's Share
   until the share sheet shows the image.
+- `WrappedShareTests`: makes a Wrapped of `chat_example`, shares the
+  finale's card (Copy in the share sheet finishes the share), then taps
+  "Now send the link" until the share sheet opens again with the story's
+  link.
 
 It needs no Remote Automation, so it runs on iOS 27 as well as 26, on its
 own "Safari Taps" simulator in English. CI runs it as the `taps` job of

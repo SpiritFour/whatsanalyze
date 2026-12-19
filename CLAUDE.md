@@ -87,8 +87,8 @@ on a macOS runner with an iOS simulator.
 - `taps`: real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
   chat picked in the native file picker, the free preview's PDF through the
   share sheet into Files (#570), Print through the share sheet to the print
-  options (#554), and a results card's Share to the share sheet with an
-  image.
+  options (#554), a results card's Share to the share sheet with an
+  image, and the Wrapped card's share followed by "Now send the link".
 
 When they pass, nothing more is needed: no hand or agent check, and no
 need to repeat them locally. When one fails, read the job summary and the
