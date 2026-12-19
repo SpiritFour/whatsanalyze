@@ -38,6 +38,8 @@ if ! xcrun simctl spawn "$udid" defaults read -g AppleLanguages 2>/dev/null | gr
   xcrun simctl bootstatus "$udid" -b >/dev/null
 fi
 echo "device: $udid"
+# CI boots it before the build, so it has settled by the time the tests run.
+[ -n "${BOOT_ONLY:-}" ] && exit 0
 
 # The site.
 if ! curl -sf "http://localhost:$PORT" >/dev/null; then
@@ -59,17 +61,38 @@ cp "$ROOT/tests/fixtures/chat_example.txt" "$storage/"
 rm -f "$storage/Downloads/"*.pdf "$storage/"*.pdf
 touch "$OUT/.started"
 
+# Safari's first launch on a fresh simulator is slow enough that XCUITest's
+# own launch times out: get it over with here.
+xcrun simctl launch "$udid" com.apple.mobilesafari >/dev/null 2>&1 || true
+sleep 5
+xcrun simctl terminate "$udid" com.apple.mobilesafari 2>/dev/null || true
+
 # The UI tests.
 cd "$ROOT/scripts/ios-sim/safari-taps"
 xcodegen generate --quiet
-rm -rf "$OUT/SafariTaps.xcresult"
-status=0
-TEST_RUNNER_SITE_URL="http://localhost:$PORT" xcodebuild test \
-  -project SafariTaps.xcodeproj -scheme SafariTaps \
-  -destination "id=$udid" -derivedDataPath "$OUT/derived" \
-  -resultBundlePath "$OUT/SafariTaps.xcresult" \
-  CODE_SIGNING_ALLOWED=YES >"$OUT/xcodebuild.log" 2>&1 || status=$?
-grep -E "^Test Case|: error:" "$OUT/xcodebuild.log" | tail -20 || true
+run_tests() {
+  rm -rf "$OUT/SafariTaps.xcresult"
+  status=0
+  TEST_RUNNER_SITE_URL="http://localhost:$PORT" xcodebuild test \
+    -project SafariTaps.xcodeproj -scheme SafariTaps \
+    -destination "id=$udid" -derivedDataPath "$OUT/derived" \
+    -resultBundlePath "$OUT/SafariTaps.xcresult" \
+    CODE_SIGNING_ALLOWED=YES >"$OUT/xcodebuild.log" 2>&1 || status=$?
+  grep -E "^Test Case|: error:" "$OUT/xcodebuild.log" | tail -20 || true
+}
+# The simulator failing to start Safari or the test runner is the runner's
+# fault, not the code's: once more, and say so if it happens again.
+infra='Failed to launch com.apple.mobilesafari|Timed out while (opening|launching)|Failed to (install|launch) the test runner|Test runner never began executing'
+run_tests
+if [ "$status" != 0 ] && grep -Eq "$infra" "$OUT/xcodebuild.log"; then
+  echo "Simulator didn't start Safari or the test runner; retrying once." >&2
+  cp "$OUT/xcodebuild.log" "$OUT/xcodebuild-1.log"
+  xcrun simctl terminate "$udid" com.apple.mobilesafari 2>/dev/null || true
+  run_tests
+  if [ "$status" != 0 ] && grep -Eq "$infra" "$OUT/xcodebuild.log"; then
+    echo "::error title=iOS runner infrastructure::The simulator didn't start Safari or the test runner, twice. Not the code: rerun the job."
+  fi
+fi
 
 # The screenshots the tests took, as PNGs.
 xcrun xcresulttool export attachments --path "$OUT/SafariTaps.xcresult" \

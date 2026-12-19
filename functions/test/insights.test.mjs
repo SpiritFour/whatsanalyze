@@ -181,7 +181,7 @@ const idDigest = {
 const ask = (content = "Who plans more?") => [{ role: "user", content }];
 
 test("the coach hands over or declines before it answers", () => {
-  for (const kind of ["ask", "reply"]) {
+  for (const kind of ["ask", "reply", "paste"]) {
     const { system } = buildCoachPrompt(digest, "en", kind, ask());
     for (const marker of [
       "[SAFETY:self_harm]",
@@ -262,6 +262,98 @@ test("what stays the same every turn comes first, the question's excerpts last",
   assert.match(last, /The reader asks:\nWhen\?$/);
   // A draft keeps its marking, after the excerpts.
   assert.match(later.messages.at(-1).content, /^Draft to rewrite/);
+
+  // The message picked to reply to goes first; no draft asks for one.
+  const picked = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    replyTo: "[m1] 2026-01-01 12:05 Person B: sure",
+  });
+  assert.equal(
+    picked.messages.at(-1).content,
+    "The message(s) they reply to:\n[m1] 2026-01-01 12:05 Person B: sure\n\nThey have no draft: write the reply they could send.",
+  );
+  assert.ok(picked.system.startsWith(prefix));
+
+  // The reader as a participant: the reply copies their style.
+  const mine = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    me: "Person A",
+  });
+  assert.match(mine.system, /the way Person A writes in this chat/);
+  assert.match(mine.system, /"not_mine"/);
+  // Not in the chat: no decline for it, nobody's style, "me" ignored.
+  const outside = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    me: "Person A",
+    outsider: true,
+  });
+  assert.doesNotMatch(outside.system, /not_mine|The reader is Person A/);
+  assert.match(outside.system, /The reader is not in this chat/);
+  assert.match(outside.system, /"dossier"/);
+  // Only reply help has the option.
+  const asked = buildCoachPrompt(idDigest, "en", "ask", ask("Why?"), {
+    ...options,
+    outsider: true,
+  });
+  assert.match(asked.system, /"not_mine"/);
+});
+
+test("a paste from two people says which side is the reader's", () => {
+  const one = {
+    ...idDigest,
+    participants: [{ alias: "Person A", messages: 1 }],
+    transcript: "Person A: k",
+  };
+  const two = {
+    ...idDigest,
+    participants: [
+      { alias: "Person A", messages: 1 },
+      { alias: "Person B", messages: 1 },
+    ],
+    transcript: "Person A: sorry, I have to cancel\nPerson B: k",
+  };
+  assert.match(
+    buildCoachPrompt(two, "en", "paste", ask("")).system,
+    /The reader is Person A: Person A's lines are the reader's own messages, never the ones to answer\. Reply to Person B's newest message, as Person A\./,
+  );
+  assert.doesNotMatch(
+    buildCoachPrompt(one, "en", "paste", ask("")).system,
+    /The reader is/,
+  );
+});
+
+test("who the message is from goes into the last message, not the system prompt", () => {
+  const options = { replyTo: "Person B: hi" };
+  const plain = buildCoachPrompt(idDigest, "en", "reply", ask(""), options);
+  const work = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    for: "work",
+  });
+  // The same system prompt, so the cache still applies.
+  assert.equal(work.system, plain.system);
+  assert.match(
+    work.messages.at(-1).content,
+    /^In the reader's own conversation, the person they reply to is their boss or a colleague at work\./,
+  );
+  // "other" adds nothing.
+  const other = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...options,
+    for: "other",
+  });
+  assert.deepEqual(other, plain);
+  // A paste too, before its draft.
+  const pasted = { ...idDigest, transcript: "Person A: are you mad at me?" };
+  const partner = buildCoachPrompt(pasted, "en", "paste", ask("no"), {
+    for: "partner",
+  });
+  assert.match(
+    partner.messages[0].content,
+    /^In the reader's own conversation, the person they reply to is their partner\.\nDraft to rewrite/,
+  );
+  assert.equal(
+    partner.system,
+    buildCoachPrompt(pasted, "en", "paste", ask("no")).system,
+  );
 });
 
 test("coachOutcome reads handovers, declines and answers", () => {
@@ -353,7 +445,15 @@ for (const [language, line] of Object.entries(NEW_LANGUAGES)) {
       const { system } = buildCoachPrompt(digest, language, kind, [
         { role: "user", content: "Who plans more?" },
       ]);
-      assert.ok(system.endsWith(`Write in ${AI_LANGUAGES[language]}.`));
+      // A reply goes into the chat: its language, only the explanation
+      // in the page's.
+      assert.ok(
+        system.endsWith(
+          kind === "ask"
+            ? `Write in ${AI_LANGUAGES[language]}.`
+            : `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`,
+        ),
+      );
       assert.doesNotMatch(system, /right to left/i);
     }
   });
@@ -364,15 +464,43 @@ test("reply help names the explanation's label in every language", () => {
     Object.keys(WHY_LABELS).sort(),
     Object.keys(AI_LANGUAGES).sort(),
   );
-  const { system } = buildCoachPrompt(digest, "ja", "reply", [
-    { role: "user", content: "明日は無理" },
-  ]);
-  // The six labels from before, in their order, then the new ones.
-  assert.ok(
-    system.includes(
-      '"Why:" in the language you answer in ("Warum:", "Por qué:", "Pourquoi :", "Porquê:", "Perché:", "理由：", "이유:", "原因：", "क्यों:", "למה:")',
-    ),
+  // The page's own label, not a list to choose from (German answers came
+  // back with "Why:").
+  for (const [language, label] of Object.entries(WHY_LABELS)) {
+    const { system } = buildCoachPrompt(digest, language, "reply", [
+      { role: "user", content: "明日は無理" },
+    ]);
+    assert.ok(system.includes(`on a new line starting with "${label}"`));
+    for (const other of Object.values(WHY_LABELS)) {
+      if (other !== label) assert.ok(!system.includes(`"${other}"`), other);
+    }
+  }
+});
+
+test("another version is asked to differ from the earlier ones, in the last message", () => {
+  const replyTo = { replyTo: "Person B: can you cover saturday?" };
+  const first = buildCoachPrompt(idDigest, "en", "reply", ask(""), replyTo);
+  const again = buildCoachPrompt(idDigest, "en", "reply", ask(""), {
+    ...replyTo,
+    previous: ["Sure, I can cover it."],
+  });
+  assert.equal(again.system, first.system);
+  assert.match(
+    again.messages.at(-1).content,
+    /clearly different version than these earlier suggestions: other wording, same intent\. Don't mention them in the explanation\.\n"""\nSure, I can cover it\.\n"""$/,
   );
+  const pasted = {
+    ...idDigest,
+    transcript: "Person A: can you cover saturday?",
+  };
+  const paste = buildCoachPrompt(pasted, "en", "paste", ask(""), {
+    previous: ["Sure!", "Yes, happy to."],
+  });
+  assert.match(
+    paste.messages[0].content,
+    /^Write my reply, in the language of their message\.\n\nWrite a clearly different version/,
+  );
+  assert.match(paste.messages[0].content, /"""\nYes, happy to\.\n"""$/);
 });
 
 function escape(text) {
@@ -391,4 +519,56 @@ test("every locale of the site is a language the AI writes in", async () => {
     assert.ok(locale in AI_LANGUAGES, `${locale} is in AI_LANGUAGES`);
     assert.ok(WHY_LABELS[locale], `${locale} has a reply-help label`);
   }
+});
+
+test("a pasted message gets its own prompt: no chat, no placeholders", () => {
+  const pasted = {
+    ...digest,
+    transcript: "2026-01-02 Person A: still on for Saturday?",
+  };
+  const withDraft = buildCoachPrompt(pasted, "es", "paste", ask("ok, 8pm"));
+  assert.match(withDraft.system, /You only see the message\(s\) below/);
+  assert.match(withDraft.system, /Don't assume any history/);
+  assert.match(withDraft.system, /Never write placeholders like "Person A"/);
+  assert.doesNotMatch(
+    withDraft.system,
+    /Refer to participants only by their placeholder/,
+  );
+  assert.doesNotMatch(
+    withDraft.system,
+    /Ground everything in the chat|usual tone|dynamics/,
+  );
+  assert.match(withDraft.system, /still on for Saturday\?/);
+  assert.match(withDraft.system, /rewrite it/);
+  // The reply in the message's own language, explained in the page's.
+  assert.match(
+    withDraft.system,
+    /write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into Spanish because the page is \(Spanish only if the message's language is unclear\)\. Write only the explanation in Spanish\./,
+  );
+  // The one label for its language, not a list to pick from.
+  assert.match(withDraft.system, /starting with "Por qué:"/);
+  assert.match(withDraft.system, /never confrontational/);
+  // A yes-or-no question: the cooperative answer, said as assumed.
+  assert.match(
+    withDraft.system,
+    /choose the friendly, cooperative answer \(yes to an invitation, no to "are you mad at me\?"\) and say in the explanation what you assumed/,
+  );
+  assert.deepEqual(withDraft.messages, [
+    {
+      role: "user",
+      content:
+        'Draft to rewrite (to send to them, not to you):\n"""\nok, 8pm\n"""',
+    },
+  ]);
+
+  // No draft: write one, and no make-believe draft to rewrite.
+  const none = buildCoachPrompt(pasted, "en", "paste", ask(""));
+  assert.match(none.system, /The reader has no draft/);
+  assert.doesNotMatch(none.system, /rewrite it/);
+  assert.deepEqual(none.messages, [
+    {
+      role: "user",
+      content: "Write my reply, in the language of their message.",
+    },
+  ]);
 });

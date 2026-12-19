@@ -2,6 +2,7 @@ import {
   analyticsEcommerce,
   cleanPath,
   getAnalyticsIds,
+  type AnalyticsItem,
 } from "~/composables/useAnalytics";
 import { currentCheckoutDevice } from "~/utils/checkoutDevice";
 
@@ -146,14 +147,22 @@ export const goToCheckout = async ({
   source,
   sourcePage,
   fetchUrl,
+  item,
 }: {
   checkoutType: "subscription" | "one_time";
   source: string;
   sourcePage?: string;
   fetchUrl: (_sourcePage: string) => Promise<string | undefined>;
+  /** What begin_checkout reports, when it isn't Pro or the PDF. */
+  item?: AnalyticsItem;
 }): Promise<void> => {
   const page = cleanPath(sourcePage || window.location.pathname);
-  analyticsEcommerce.beginCheckout({ checkoutType, source, sourcePage: page });
+  analyticsEcommerce.beginCheckout({
+    checkoutType,
+    source,
+    sourcePage: page,
+    item,
+  });
   const device = currentCheckoutDevice();
   const started = performance.now();
   try {

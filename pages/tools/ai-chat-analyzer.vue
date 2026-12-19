@@ -2,10 +2,10 @@
   <div class="landing-page" :class="{ 'landing-page--embedded': embedded }">
     <!-- In the AI flow over the results (components/ai/AiFlow.vue) the chat
          comes with it: no hero, no upload box -->
-    <LandingHero
+    <ChatHero
       v-if="!embedded"
+      privacy="ai"
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsAi.heroEyebrow')"
       :title="
         isWhatsApp
           ? t('toolsAi.heroTitle')
@@ -24,7 +24,7 @@
           @reset="reset"
         />
       </div>
-    </LandingHero>
+    </ChatHero>
 
     <!-- In the AI flow, a question picked on the results goes to the cloud
          AI on its own after a countdown, which can be cancelled; then the
@@ -494,6 +494,11 @@
           </button>
         </div>
         <AiReport v-if="report" :report="report" />
+        <AiReadingRating
+          v-if="report && !isSample && fresh"
+          :key="report.insights.summary"
+          :report="report"
+        />
 
         <!-- Share this analysis: right after the reading, where it is read
              to the end. For Pro, with a card drawn as soon as the reading
@@ -672,8 +677,10 @@ import {
 import { SUBSCRIBE_FROM } from "~/composables/useSubscribeLink";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { storeToRefs } from "pinia";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
+import AiReadingRating from "~/components/ai/AiReadingRating.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";
@@ -834,6 +841,14 @@ onMounted(() => void refreshAllowance());
 
 const messages = ref<ChatMessage[] | null>(null);
 const insights = ref<ChatInsights | null>(null);
+/**
+ * The reading just made here, not one reopened from the library: only it is
+ * tracked as seen and asked to be rated.
+ */
+const freshInsights = shallowRef<ChatInsights | null>(null);
+const fresh = computed(
+  () => !!insights.value && insights.value === freshInsights.value,
+);
 const ranOn = ref<Mode | null>(null);
 const running = ref<Mode | null>(null);
 const progress = ref<AiProgress | null>(null);
@@ -1065,9 +1080,72 @@ watch(
     if (!upgrade) return;
     // Back to the cards, where the progress and any error show.
     insights.value = null;
+    upgrading = true;
     void run("cloud");
   },
 );
+
+/** Set by the re-run after subscribing, for the reading it brings. */
+let upgrading = false;
+/**
+ * Whether the reading on screen is seen, and read to its end: once each per
+ * reading. Not for one reopened from the library.
+ */
+let reportObserver: IntersectionObserver | null = null;
+let endTimer: ReturnType<typeof setTimeout> | undefined;
+const READ_TO_END_MS = 1500;
+watch(
+  insights,
+  (shown) => {
+    reportObserver?.disconnect();
+    reportObserver = null;
+    clearTimeout(endTimer);
+    if (!shown || !fresh.value) return;
+    const section = document.getElementById("ai-report");
+    const end = section?.querySelector(".report-disclaimer");
+    if (!section || !end || !("IntersectionObserver" in window)) return;
+    const mode = sampleShown.value
+      ? ranOn.value === "cloud"
+        ? "sample"
+        : "sample_local"
+      : locked.value
+        ? "preview"
+        : (ranOn.value ?? "cloud");
+    const afterUpgrade = upgrading;
+    upgrading = false;
+    const sectionsLocked = Object.values(locked.value ?? {}).reduce(
+      (sum, n) => sum + n,
+      0,
+    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === section) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(section);
+          analyticsTools.aiReportViewed(mode, afterUpgrade, sectionsLocked);
+          continue;
+        }
+        // The end must stay on screen a moment: right after the reading
+        // renders it passes through view before the page scrolls to its top.
+        clearTimeout(endTimer);
+        if (!entry.isIntersecting) continue;
+        endTimer = setTimeout(() => {
+          observer.unobserve(end);
+          analyticsTools.aiReportReadToEnd(mode, afterUpgrade);
+        }, READ_TO_END_MS);
+      }
+    });
+    observer.observe(section);
+    observer.observe(end);
+    reportObserver = observer;
+  },
+  { flush: "post" },
+);
+onBeforeUnmount(() => {
+  reportObserver?.disconnect();
+  clearTimeout(endTimer);
+});
+
 const report = computed<AiReportData | null>(() =>
   insights.value
     ? {
@@ -1802,6 +1880,7 @@ async function run(mode: Mode, via?: "fallback") {
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
+    freshInsights.value = insights.value;
     // The share picture is drawn from the cloud's own words, before the
     // names went back in: kept beside the reading it belongs to.
     imageCard.value =
@@ -1825,6 +1904,7 @@ async function run(mode: Mode, via?: "fallback") {
     await nextTick();
     showWhereNext();
   } catch (err: any) {
+    upgrading = false;
     const message = String(err?.message ?? "unknown");
     // The page went mid-run and stopped the model: abandoned, not failed.
     if (unmounted || message === "stopped") return;
@@ -1932,6 +2012,7 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
       : onDeviceLanguage(language.value)
   ) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
+  freshInsights.value = insights.value;
   imageCard.value = null;
   // What the on-device model read: its own few parts, not the cloud's sample
   const read = readings.coverage?.[key!];

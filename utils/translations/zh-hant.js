@@ -103,8 +103,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp 聊天轉 PDF",
     heroTitle: "將 WhatsApp 聊天匯出為 PDF",
-    heroSubtitle:
-      "把你的聊天變成 PDF，就像在手機上看到的一樣，可以列印、保存或傳送。可選擇 iPhone 或 Android、淺色或深色，也能選省墨的樣式。在瀏覽器中製作，不會上傳任何內容。",
+    heroSubtitle: "就像手機上的聊天，只是變成 PDF。",
     heroCta: "製作我的 PDF",
     heroNote: "免費預覽 · 完整 PDF 一次性 {price} · 不需帳號",
     exampleAlt: "由範例 WhatsApp 聊天製作的 PDF 頁面",
@@ -469,7 +468,7 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">你的聊天。</span><span class="landing-hero__title-line">黑白分明。</span>',
     heroSubtitle:
-      "把 WhatsApp 匯出檔轉成乾淨、依時間排序的 PDF — 每則訊息、每位發送者、每個時間戳記都在內。完全在你的裝置上製作。",
+      "每則訊息、寄件者和時間戳記，依時間順序整理成一份清楚的 PDF。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     exampleBadge: "範例文件 · Alex 和 Sam 為虛構人物",
@@ -561,11 +560,10 @@ export default {
     seoDescription:
       "What Brandon Thinks 安全嗎？價格多少？有免費版本或優惠碼嗎？以下是它自己網頁上的說明，並附上 WhatsAnalyze 的免費 AI 聊天分析作為比較。",
     heroTitle:
-      "Brandon 在他的伺服器上讀取你的聊天。我們在你的手機上讀取，而且免費。",
-    heroSubtitle:
-      "取得 WhatsApp 聊天的 AI 解讀 — 整體氛圍、每個人的角色、誰比較用心、你們重複出現的話題 — 不需要按份付費，也不需要把聊天上傳到任何人的伺服器。",
+      "What Brandon Thinks 在自己的伺服器上讀取你的聊天。我們可以在你的手機上讀取，而且免費。",
+    heroSubtitle: "看看是誰讓對話一直延續。",
     heroCta: "試用免費 AI 分析",
-    heroNote: "免費裝置端 AI · 不需帳號 · 你的聊天永不離開你的裝置",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     compareEyebrow: "並排比較",
     compareTitle: "WhatsAnalyze 對比 What Brandon Thinks",
     compareText:
@@ -731,8 +729,7 @@ export default {
     heroEyebrow: "感情關係證據",
     heroTitle:
       '<span class="landing-hero__title-line">多年的「早安 😘」。</span><span class="landing-hero__title-line">一份文件。</span>',
-    heroSubtitle:
-      "適用於簽證申請和移民面談：把你的聊天紀錄變成真實、持續關係的清楚證據。",
+    heroSubtitle: "把聊天紀錄變成簽證申請或移民面談的清楚證明。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     uploadTitle: "拖曳你的匯出檔，取得你的證據。",
@@ -1439,20 +1436,27 @@ export default {
     messages: "{count} 則訊息",
   },
   uploadFlow: {
+    cloudPrivateLine: "雲端 AI · 已匿名化",
     skip: "直接上傳",
-    reportTitle: "取得你的 {messenger} 分析報告",
+    reportTitle: "查看你的 {messenger} 聊天統計",
     direct: "點此直接上傳",
     showSample: "先看範例",
-    privateLine: "100% 私密 – 資料留在你的裝置上",
+    privateLine: "100% 私密 – 不會上傳任何內容",
+    aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
       ai: "取得你的 {messenger} AI 聊天報告",
       pdf: "把你的 {messenger} 聊天轉成 PDF",
       court: "取得你的 {messenger} 聊天證據 PDF",
-      words: "取得你的 {messenger} 用詞報告",
+      words: "計算你的 {messenger} 聊天字數",
       messages: "計算你的 {messenger} 聊天訊息",
-      heatmap: "取得你的 {messenger} 活動熱圖",
+      heatmap: "查看你在 {messenger} 上的聊天高峰時段",
       inactivity: "取得你的 {messenger} 沉默期報告",
+      textingFirst: "看看你的 {messenger} 聊天裡誰先傳訊息",
+      losingInterest: "比較你們在 {messenger} 上的回覆時間",
+      whatToReply: "為一則 {messenger} 訊息擬一個回覆",
+      sameFight: "找出你們在 {messenger} 上爭吵的模式",
+      brandon: "比較你們在 {messenger} 上的書寫風格",
       wrapped: "取得你的 {messenger} Wrapped",
     },
     ctas: {
@@ -1480,6 +1484,7 @@ export default {
   whoAreYou: {
     title: "哪一位是你？",
     text: "讓你的訊息顯示為你的：在聊天、PDF、AI 和 Wrapped 中。只存在這部裝置上。",
+    textReply: "這樣回覆才會以你的身分寫。只存在這部裝置上。",
     skip: "略過",
   },
   library: {
@@ -1662,10 +1667,8 @@ export default {
       "讓 AI 閱讀你的 WhatsApp 聊天，告訴你每個人是誰、你們如何互動，以及你們聊些什麼——在你的裝置上私密處理，或在雲端處理。",
     heroEyebrow: "AI 聊天分析",
     heroTitle: "AI WhatsApp 聊天分析器",
-    heroSubtitle:
-      "上傳你匯出的聊天，讓 AI 描述你們的對話：整體氛圍、每個人的角色與風格、你們的互動方式、反覆出現的話題，以及最精彩的時刻。",
-    heroNote:
-      "AI 看到之前，內容已在你的裝置上匿名化 · 免費預覽，無需帳號 · 或全部保留在你的裝置上",
+    heroSubtitle: "看看你們各自怎麼寫，重溫聊天中的精彩時刻。",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     chooseEyebrow: "你的 AI 報告",
     askedLabel: "你的問題",
     askChange: "更改問題或補充背景",
@@ -1755,6 +1758,14 @@ export default {
     highlightsTitle: "值得紀念的時刻",
     reportDisclaimer:
       "AI 可能會誤解語境與反諷。請將此視為有趣的觀點，而非定論。",
+    ratingQuestion: "這說得準嗎？",
+    ratingUp: "準，說中了",
+    ratingDown: "不準",
+    ratingThanks: "謝謝你的回饋。",
+    ratingReason_generic: "太籠統",
+    ratingReason_wrong: "不對",
+    ratingReason_nothing_new: "沒有新發現",
+    ratingReason_too_short: "太短",
     tryCloud: "與雲端 AI 比較",
     coachTitle: "詢問你的聊天",
     coachText:
@@ -1837,6 +1848,13 @@ export default {
     coachSupportText:
       "如果你或其他人身陷危險，請立即撥打當地的緊急電話。若想獲得專業人員提供的免費、保密協助，請到 findahelpline.com 尋找你所在國家的專線。",
     coachWhoAmI: "你是哪一位？",
+    coachReplyTo: "你要回覆哪些訊息？",
+    coachPickHint: "點一下你要回覆的訊息。",
+    coachYouAre: "你是",
+    coachYouArePick: "請先選一則訊息",
+    coachNotInChat: "我不在這個聊天裡",
+    coachYou: "你",
+    coachOlder: "顯示較早的訊息",
     coachPartOf: "我是這段聊天的參與者",
     coachGateHint:
       "這適用於你本人參與的聊天。讓 AI 知道誰是你，才能以你的角度作答。",
@@ -1905,7 +1923,7 @@ export default {
     heroTitle: "誰最後傳訊息？沉寂與空窗追蹤器",
     heroSubtitle:
       "找出最後一則訊息是誰傳的、計算沉寂經過的時間、測量回覆延遲，並查出歷史上的對話空窗。",
-    heroNote: "100% 在瀏覽器端處理 · 零伺服器上傳 · 免費且開放原始碼",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "即時聊天洞察",
     reportTitle: "對話沉寂報告",
     reportText: "直接根據您的時間戳記，在瀏覽器的本機記憶體中計算。",
@@ -2007,8 +2025,7 @@ export default {
     heroTitle: "為什麼我們一直吵同一件事？",
     heroSubtitle:
       "放入您的 WhatsApp 聊天，AI 會回答一個問題：我們要怎麼溝通得更好？它會指出您自己訊息中的時刻，並建議你們可以一起嘗試什麼，但不判斷誰對誰錯。",
-    heroNote:
-      "免費，在您的裝置上運作 · 無須帳號 · 雲端 AI 只會看到匿名化的摘錄",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     continueButton: "繼續使用這個聊天",
     exportGuide: "如何匯出 WhatsApp 聊天？",
     showEyebrow: "您的聊天能呈現什麼",
@@ -2123,9 +2140,8 @@ export default {
       "快速、100% 私密的 WhatsApp 訊息與行數計算器。看看誰發的訊息比較多，以及歷來最熱鬧的聊天日。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 訊息與行數計算器",
-    heroSubtitle:
-      "查看訊息總量、行數、字元分布，並看出您的對話中誰發的訊息最多。",
-    heroNote: "100% 在瀏覽器端處理 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "看看誰傳最多訊息，以及在什麼時候。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "即時聊天指標",
     reportTitle: "訊息量與行數分布",
     reportText: "直接根據您的 WhatsApp 匯出檔案，在瀏覽器的本機記憶體中計算。",
@@ -2188,9 +2204,8 @@ export default {
       "是不是每次都由我先傳訊息？並排查看誰開啟您的 WhatsApp 對話，以及你們各自回覆的速度。免費，並在您的裝置上計算。",
     heroEyebrow: "誰開啟了對話",
     heroTitle: "總是由您先傳訊息？",
-    heroSubtitle:
-      "當感覺每段對話都是您先開始時，您的聊天可以顯示實際的情況：誰先開口，以及你們各自回覆得多快。並排呈現，在您的裝置上計算。",
-    heroNote: "免費 · 無須帳號 · 數字永遠不會離開您的裝置",
+    heroSubtitle: "比較你們各自回覆得多快。",
+    heroNote: "免費 · 不需帳號",
     offerLabel: "問問看，在您與 {name} 的聊天中，誰付出的心力比較多",
     resultsEyebrow: "您的聊天數據",
     resultsTitle: "誰先開口，以及你們各自回覆多快",
@@ -2308,9 +2323,8 @@ export default {
       "分析你的 WhatsApp 聊天字數、不重複詞彙和最常用的字詞，不需上傳任何資料。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 字數與詞彙統計工具",
-    heroSubtitle:
-      "分析總字數、不重複詞彙的豐富度、最長的訊息，以及定義你們對話風格的招牌字詞。",
-    heroNote: "100% 在用戶端執行 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "看看你用了多少不同的字詞，哪些最常出現。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "詞彙指標",
     reportTitle: "聊天詞彙與字詞分析",
     reportText: "直接在你的瀏覽器本機記憶體中，根據你的對話計算而得。",
@@ -2376,7 +2390,7 @@ export default {
     heroTitle: "對方是不是失去興趣了？",
     heroSubtitle:
       "回覆變慢、訊息變少、沉默變長：人很容易往最壞的方向想。你的聊天本身的時間戳記，會顯示實際上改變了什麼、是什麼時候改變的，讓你在下結論之前能冷靜地看清楚。",
-    heroNote: "免費 · 不需帳號 · 數據在你的裝置上計算",
+    heroNote: "免費 · 不需帳號",
     offerLabel: "問 AI 關於你和 {name} 的聊天",
     resultEyebrow: "你的聊天",
     resultTitle: "你的聊天顯示了什麼",
@@ -2497,9 +2511,8 @@ export default {
       "在不上傳任何資料的情況下，發現你的 WhatsApp 對話中的聊天高峰時段，以及白天與夜晚的訊息分布。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 聊天高峰時段與 24 小時熱度圖",
-    heroSubtitle:
-      "發現你們的對話在一天 24 小時中，哪些時段最熱鬧。比較白天與夜晚的訊息模式。",
-    heroNote: "100% 在用戶端執行 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "找出最熱絡的時段，看看你們晚上聊多少。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "活動指標",
     reportTitle: "24 小時活動與熱度圖報告",
     reportText: "直接在你的瀏覽器本機記憶體中，根據你的對話時間戳記計算而得。",
@@ -2556,127 +2569,72 @@ export default {
       "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關，也未獲其認可或贊助。",
   },
   situationWhatToReply: {
+    exampleCtaButton: "上傳整段聊天",
+    exampleStart: "立即取得回覆",
+    forLabel: "是誰傳來的？",
+    for_partner: "伴侶",
+    for_friend: "朋友",
+    for_family: "家人",
+    for_work: "工作",
+    for_other: "其他",
+    exampleWholeChat: "用整個聊天",
+    againText:
+      "這則回覆只知道一則訊息。有了整個聊天，它就知道你們之間發生過什麼，以及你平常怎麼寫。",
+    wholeChat1: "更精準：知道你們之間發生過什麼",
+    wholeChat2: "更像你：用你平常的說話方式",
+    wholeChat3: "更貼切：知道對方會怎麼反應",
+    upsellTitle: "改為上傳整段聊天？",
+    upsellYes: "好，上傳我的聊天",
+    upsellNo: "不用，只要這則訊息",
+    pastePro: "用 Pro 取得更多回覆",
+    pasteAgain: "換個版本",
+    pasteCopied: "已複製 ✓",
+    pasteCopy: "複製",
+    pasteDraftToggle: "我已經有草稿",
+    pasteMessageLabel: "你收到的訊息（可多則）",
+    pasteMessagePlaceholder: "在這裡貼上訊息",
+    pasteDraftLabel: "你的草稿（選填）",
+    pasteDraftPlaceholder: "你大概想說的話",
+    pasteButton: "建議回覆",
+    mode_paste: "貼上訊息",
+    mode_chat: "整個聊天",
+    chatMessages: "{n} 則訊息",
+    chatChange: "更換",
+    pasteThinking: "正在撰寫回覆…",
+    pasteNote: "寄件人名字、電話、Email 和連結會先移除。每天有幾次免費回覆。",
     navLabel: "我該怎麼回覆？",
-    seoTitle: "我該怎麼回覆？WhatsApp 的 AI 回覆協助 – WhatsAnalyze",
+    seoTitle: "我該怎麼回覆？貼上訊息，立即取得回覆 – WhatsAnalyze",
     seoDescription:
-      "不知道該怎麼回應這則訊息，或不知道該回什麼？讀過你 WhatsApp 聊天的 AI，會把你的草稿變成更冷靜、更清楚、又像你本人口吻的回覆。支援的裝置可免費使用。",
-    ogTitle: "我該怎麼回覆？你的 WhatsApp 回覆協助",
+      "貼上你收到的訊息，不必匯出聊天就能立刻取得回覆建議。附上你的草稿，AI 會讓它更冷靜、更清楚。想要了解整段 WhatsApp 聊天的回覆，就上傳聊天。",
+    ogTitle: "我該怎麼回覆？貼上訊息，立即取得回覆",
     ogDescription:
-      "上傳你的 WhatsApp 聊天，取得回覆的協助：由讀過你聊天的 AI 提供，把你想說的話改寫得更冷靜、更清楚。",
-    heroEyebrow: "回覆協助",
+      "貼上你收到的訊息，不必匯出聊天就能立刻取得回覆建議。附上你的草稿，AI 會讓它更冷靜、更清楚。想要了解整段 WhatsApp 聊天的回覆，就上傳聊天。",
     heroTitle: "我該怎麼回覆？",
-    heroSubtitle:
-      "訊息已經打開，你不知道該怎麼回。上傳你的聊天，讀過內容的 AI 會幫你找到合適的措辭：寫下你想說的話，就能得到一個更冷靜、更清楚、又像你口吻的版本，並附上原因說明。",
-    heroNote: "在你的裝置上免費 · 每天有幾次免費雲端回覆 · 使用 Pro 可獲得更多",
-    continueButton: "使用這個聊天取得回覆協助",
+    heroSubtitle: "貼上訊息，取得可以直接傳送的回覆。",
     offerChat: "取得回覆 {name} 的協助",
     offerGroup: "取得在 {name} 中回覆的協助",
-    exampleEyebrow: "範例",
-    exampleTitle: "協助看起來是什麼樣子",
-    exampleText:
-      "Tom 在安靜了一週後終於回覆。Mia 的第一版草稿表達了她的感受，但帶著一句諷刺。教練保留了感受，去掉了諷刺。",
-    exampleBadge: "範例 · Mia 和 Tom 為虛構人物",
-    exampleIncoming: "抱歉這週沒有回訊息，工作實在很忙。星期六還是照常嗎？",
-    exampleDraft: "喔，原來你還活著。好啦，隨便你。",
-    exampleReply:
-      "很高興收到你的訊息！老實說，這週我很想你。星期六可以，還是老地方嗎？",
-    exampleWhy:
-      "原因：你的草稿表達了你覺得被冷落，這點值得說出來。在你們的聊天中，Tom 在你說出感受時會敞開心扉，而諷刺之後通常會接著一整天的沉默。這個版本保留了你的重點，也給了他一個可以回應的空間。",
-    showEyebrow: "你的聊天能顯示什麼",
-    showTitle: "懂得你們相處方式的協助",
-    showText:
-      "AI 教練是根據你的聊天運作，而不是依照範本：使用匿名化的節錄，以及下方開啟的 AI 解讀。",
-    show1Title: "你的寫作方式",
-    show1Text:
-      "解讀會描述你們聊天的語氣，以及你們各自的寫作風格，因此建議聽起來會像你們的聊天。",
-    show2Title: "你的草稿，更冷靜、更清楚",
-    show2Text:
-      "寫下你想說的話，教練會保留你的意思，並以你的口吻，把它還給你，變得更冷靜、更清楚。",
-    show3Title: "說明原因",
-    show3Text:
-      "每則建議都附有簡短的說明，指出改了什麼、為什麼改，並參照你們平常的聊天模式。",
-    show4Title: "關於訊息的問題",
-    show4Text:
-      "不確定某則訊息是什麼意思？直接問。教練會指出聊天中的相關時刻；如果聊天內容並未提供答案，它也會明確說明。",
-    stepsEyebrow: "如何開始",
-    stepsTitle: "從你的聊天到一則回覆",
-    step1Title: "上傳你的聊天",
-    step1Text:
-      "等你想回覆的訊息送達後，從 WhatsApp 匯出不含媒體的聊天，然後拖曳到上方。檔案會在你的瀏覽器中讀取。",
-    step2Title: "取得解讀",
-    step2Text:
-      "教練會在你的聊天 AI 解讀下方開啟。如果你的瀏覽器支援，可以在裝置上免費執行；也可以使用雲端：免費預覽包含每天幾次免費教練回覆，Pro 則提供更多次數。",
-    step3Title: "提問，或草擬你的回覆",
-    step3Text:
-      "在解讀下方選擇「{reply}」，寫下你想說的話，即可得到更冷靜、更清楚的版本。或選擇「{ask}」，先和教練討論這則訊息。",
-    plansTitle: "哪些是免費的，哪些需要 Pro",
-    plan1Title: "在你的裝置上：免費",
-    plan1Text:
-      "解讀和教練會在你的瀏覽器中執行，模型只需下載一次，之後內容都不會離開你的裝置。需要 WebGPU：較新的電腦、大多數較新且使用 Chrome 的 Android 手機，或 iOS 26 以上的 iPhone。模型較小，因此回答比較簡單。",
-    plan2Title: "免費雲端預覽",
-    plan2Text:
-      "使用更強大的 AI 提供一小部分解讀內容，由匿名化的節錄製成，另外每天有幾次免費教練回覆。",
-    plan3Title: "Pro：每月 {price}",
-    plan3Text:
-      "完整的雲端解讀，以及雲端教練，適用於任何手機。每則送給教練的訊息會使用當天的一次雲端分析額度。",
-    ownWordsEyebrow: "你的話語",
-    ownWordsTitle: "用你自己的話傳送",
-    ownWordsText:
-      "建議只是起點，不是劇本。如果訊息聽起來不像寄件人本人，對方會察覺；看起來像機器寫的回覆，效果也可能不同。保留有幫助的部分，改掉不對的地方，然後用你平常說話的方式傳送。",
-    limitsEyebrow: "誠實的限制",
-    limitsTitle: "它做不到的事",
-    limit1Title: "模式，而非判決",
-    limit1Text:
-      "教練能說明你們平常的聊天大致如何。但它無法知道對方的感受，也無法預測對方接下來會怎麼做。",
-    limit2Title: "只能讀取已寫出的文字",
-    limit2Text:
-      "AI 會讀取你聊天各處的節錄，並且一定包含最新的訊息。語音訊息、照片和貼圖不會被讀取，而裝置端模型讀取的內容比雲端模型少。",
-    limit3Title: "短的聊天說明不了什麼",
-    limit3Text:
-      "如果只有幾則訊息，可以依據的內容就不多，建議也會更接近一般性的建議。",
-    limit4Title: "AI 也會出錯",
-    limit4Text:
-      "它可能會漏掉反諷、內部笑話，或聊天以外發生的事。你最了解自己的處境。",
-    privacyEyebrow: "預設即私密",
-    privacyTitle: "你的聊天仍然屬於你",
-    privacyText: "匯出的聊天也包含對方的訊息，因此我們會謹慎處理。",
-    privacy1Title: "只保存在這台裝置上",
-    privacy1Text:
-      "你的聊天會保存在這個瀏覽器中，方便你之後回來查看，但絕不會存在我們的伺服器上。不想保存？可以在上傳區下方選擇「{dontKeep}」。",
-    privacy2Title: "裝置端 AI 留在裝置上",
-    privacy2Text:
-      "使用免費的裝置端 AI 時，你的聊天、它的解讀，以及你寫給教練的內容，都不會離開你的裝置。",
-    privacy3Title: "雲端的匿名化",
-    privacy3Text:
-      "雲端 AI 只會收到匿名化的節錄，以及你寫給教練的內容：聊天中的名字會被替換，電話號碼、電子郵件、連結和 IBAN 會被移除。AI 供應商不會用它們來訓練。",
-    supportEyebrow: "情況嚴重時",
-    supportTitle: "有些訊息需要的不只是好的回覆",
-    supportText:
-      "如果你的聊天或問題指向辱罵、威脅或自我傷害，教練不會撰寫回覆，而是改為顯示支援資源。它無法涵蓋所有情況，因此如果你感到不安全，請立即尋求協助。",
-    supportDevice:
-      "如果是共用的裝置，請在上傳區下方選擇「{dontKeep}」，讓聊天不被保存在這個瀏覽器中。已保存的聊天隨時可以從「{saved}」中刪除。",
+    exampleBadge: "範例 · 人物皆為虛構",
+    exampleHeading: "回覆可以長這樣",
+    exampleReplyLabel: "建議的回覆",
     faqTitle: "關於取得回覆協助的問題",
-    faq1Q: "AI 能告訴我該怎麼回覆嗎？",
+    privacyLine: "你的聊天在瀏覽器中讀取，只存在這部裝置上。",
+    faq1Q: "這則訊息該怎麼回？AI 能幫我嗎？",
     faq1A:
-      "它能幫助你達成目標。寫下你想說的大致內容，教練會以你的口吻和你們聊天的一般語氣，把它還給你，變得更冷靜、更清楚，並附上簡短的改動說明。你也可以先問它這則訊息的意思。回覆仍然是你的：傳送前，請修改任何不像你的地方。",
+      "可以。貼上你收到的訊息，就能拿到可以直接傳送的回覆，附上簡短的理由。加上你的草稿，它會變得更冷靜、更清楚。",
     faq2Q: "免費嗎？",
     faq2A:
-      "是的。在你的裝置上，如果瀏覽器支援 WebGPU，解讀和教練都可以在瀏覽器中免費執行。在雲端方面，免費預覽會顯示部分解讀，並包含每天幾次免費教練回覆，任何手機都可以使用。使用 Pro（每月 {price}），你可以獲得完整的解讀，以及每天更多的教練回覆。",
-    faq3Q: "AI 看得到我剛收到的訊息嗎？",
+      "是的：每天有幾次免費回覆貼上的訊息，用整個聊天也有幾次。Pro（每月 {price}）可以用更多。",
+    faq3Q: "我的訊息或聊天會被上傳嗎？",
     faq3A:
-      "只有當它在你的匯出檔中時才看得到，所以請在訊息送達後再匯出聊天。AI 會讀取整個聊天的節錄，並且一定包含最新的訊息。如果你是在訊息送達前保存的聊天，請重新匯出。你也可以把訊息貼到你的問題中。",
-    faq4Q: "我的聊天會被上傳嗎？",
+      "貼上時只會送出訊息和你的草稿，並先移除寄件人名字、電話、電子郵件和連結。整個聊天在你的瀏覽器中讀取，只有匿名化的片段會送到雲端 AI，供應商不會用它們訓練。不想留在這部裝置上，就在「{chat}」裡選「{dontKeep}」。",
+    faq4Q: "如果訊息涉及嚴重的事呢？",
     faq4A:
-      "你的聊天會在瀏覽器中讀取，並且只保存在這台裝置上，你隨時可以撤銷。使用裝置端 AI 時，什麼都不會離開你的裝置。使用雲端 AI 時，只會傳送匿名化的節錄，以及你寫給教練的內容：聊天中的名字會被替換，電話號碼、電子郵件、連結和 IBAN 會被移除。AI 供應商不會用它們來訓練。",
-    faq5Q: "教練會記得我們的對話嗎？",
+      "如果訊息或你的草稿指向虐待、威脅或自我傷害，就不會寫回覆。{support}",
+    faq5Q: "需要匯出聊天嗎？",
     faq5A:
-      "如果聊天保存在這台裝置上，對話會與它所依據的解讀一起保留，因此你回來時仍然可以看到。刪除聊天，對話也會一併刪除。",
-    faq6Q: "如果訊息的內容很嚴重怎麼辦？",
-    faq6A:
-      "如果你的聊天或問題指向辱罵、威脅或自我傷害，教練不會撰寫回覆，而是改為顯示支援資源。如果你或其他人身處危險，請立即撥打當地的緊急電話。",
+      "不需要。貼上訊息就能馬上拿到回覆。如果想要照你的風格、知道你們之間發生過什麼的回覆，就上傳整個聊天。",
     ctaTitle: "找到合適的措辭，再讓它成為你的話",
-    ctaButton: "上傳你的聊天",
-    ctaNote: "在瀏覽器中讀取 · 除非你拒絕，否則只保存在這台裝置上",
+    ctaButton: "貼上訊息",
     disclaimer:
       "WhatsAnalyze 是獨立專案，與 WhatsApp 或 Meta 無關。教練的建議僅供反思，不構成專業建議。",
   },

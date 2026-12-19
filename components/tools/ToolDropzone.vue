@@ -2,8 +2,9 @@
   <div class="tool-dropzone-wrapper">
     <!-- Technical Security Banner. The AI pages offer a cloud reading, so
          "zero cloud transmission" would be untrue there: they say what the
-         cloud gets instead. -->
-    <div class="tech-spec-bar">
+         cloud gets instead. Inside a ChatHero the hero says it once, above
+         the box. -->
+    <div v-if="!inChatHero" class="tech-spec-bar">
       <span class="pulse-dot"></span>
       <span class="mono-label">{{ t("toolDropzone.localEngine") }}</span>
       <span class="separator">•</span>
@@ -37,6 +38,7 @@
       @files="handleFiles"
       @sample="loadSampleChat"
       @open="openSaved"
+      @dismiss="emit('dismiss')"
     >
     </ChatUploadBox>
 
@@ -52,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue";
+import { computed, inject, ref, shallowRef } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import {
   chatPeople,
@@ -110,13 +112,22 @@ interface Props {
   multiple?: boolean;
   // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
   messenger?: string;
+  // The box's title as a translation key, for a page that asks its own
+  // question of a tool (who texts first, with the inactivity numbers).
+  title?: string;
+  // "Which one is you?" also offers "I'm not in this chat" (What should I
+  // reply? helps with chats the reader isn't in).
+  notInChat?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   multiple: false,
   messenger: "whatsapp",
+  notInChat: false,
 });
+
+const inChatHero = inject("chatHero", false);
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
 // They are types, not variables, and only the TypeScript-aware no-unused-vars
@@ -141,6 +152,8 @@ const emit = defineEmits<{
   (e: "reset"): void;
   /** The reader, answered after the chat went on screen. */
   (e: "me", name: string): void;
+  /** The upload flow closed by the visitor, with no chat. */
+  (e: "dismiss"): void;
 }>();
 /* eslint-enable no-unused-vars */
 
@@ -202,10 +215,12 @@ const currentChat = computed(() =>
 );
 
 /** The box's title and button, named after what this tool gives. */
-const titleKey = computed(() =>
-  props.toolType === "export_guide"
-    ? "uploadFlow.reportTitle"
-    : `uploadFlow.titles.${props.toolType}`,
+const titleKey = computed(
+  () =>
+    props.title ||
+    (props.toolType === "export_guide"
+      ? "uploadFlow.reportTitle"
+      : `uploadFlow.titles.${props.toolType}`),
 );
 const ctaKey = computed(() =>
   ["ai", "pdf", "court"].includes(props.toolType)
@@ -305,7 +320,12 @@ async function processInput(
     );
     if (track && !sample && !me) {
       whoAreYou.askBehind(
-        { ...who, chatId: knownId ?? kept, surface },
+        {
+          ...who,
+          chatId: knownId ?? kept,
+          surface,
+          outsider: props.notInChat,
+        },
         (name) => emit("me", name),
       );
     }
@@ -527,8 +547,9 @@ async function openSaved(opened: OpenedChat) {
     saveChatSession(opened);
     void library.setLastTool(opened.chat.id, toolPath);
     if (!me) {
-      whoAreYou.askBehind({ ...who, chatId: opened.chat.id, surface }, (name) =>
-        emit("me", name),
+      whoAreYou.askBehind(
+        { ...who, chatId: opened.chat.id, surface, outsider: props.notInChat },
+        (name) => emit("me", name),
       );
     }
   } catch (err) {

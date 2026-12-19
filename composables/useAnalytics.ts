@@ -10,7 +10,13 @@
  * Analytics' event_category/event_label vocabulary that GA4 has no use for —
  * ten components fired both and every action was counted twice.
  */
-import { CURRENCY, INTRO_PRICE, ONE_TIME_PRICE } from "~/utils/pricing";
+import {
+  CURRENCY,
+  INTRO_PRICE,
+  ONE_TIME_PRICE,
+  ULTRA_INTRO_PRICE,
+  ULTRA_UPGRADE_PRICE,
+} from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
 
 export { cleanPath, contentGroupFor };
@@ -150,6 +156,20 @@ export const ITEM_PRO_SUBSCRIPTION: AnalyticsItem = {
   quantity: 1,
 };
 
+// The same as Pro: priced at the first month checkout charges.
+export const ITEM_ULTRA_SUBSCRIPTION: AnalyticsItem = {
+  item_id: "ultra_subscription",
+  item_name: "WhatsAnalyze Ultra Subscription",
+  price: ULTRA_INTRO_PRICE,
+  quantity: 1,
+};
+
+/** Ultra for a Pro subscriber moving up, at the upgrade price. */
+export const ITEM_ULTRA_UPGRADE: AnalyticsItem = {
+  ...ITEM_ULTRA_SUBSCRIPTION,
+  price: ULTRA_UPGRADE_PRICE,
+};
+
 export type ContentGroup = string;
 
 /**
@@ -272,8 +292,14 @@ export const analyticsEcommerce = {
   /**
    * The price of something was put in front of the visitor: a paywall, the
    * pricing card, the subscribe page. First step of GA's Purchase journey.
+   * Several items when the page offers several plans.
    */
-  viewItem(source: string, item: AnalyticsItem, sourcePage?: string) {
+  viewItem(
+    source: string,
+    item: AnalyticsItem | AnalyticsItem[],
+    sourcePage?: string,
+  ) {
+    const items = [item].flat();
     trackEvent(
       "view_item",
       {
@@ -281,9 +307,9 @@ export const analyticsEcommerce = {
         // Where the visitor came to the price from, e.g. the AI analyzer.
         source_page: sourcePage ? cleanPath(sourcePage) : undefined,
         currency: CURRENCY,
-        value: item.price,
+        value: items.reduce((sum, i) => sum + i.price, 0),
       },
-      [item],
+      items,
     );
   },
 
@@ -303,11 +329,14 @@ export const analyticsEcommerce = {
     source: string;
     /** The page the visitor came to the price from, as for viewItem. */
     sourcePage?: string;
+    /** What is bought, when it isn't Pro or the PDF (Ultra). */
+    item?: AnalyticsItem;
   }) {
     const item =
-      options.checkoutType === "subscription"
+      options.item ??
+      (options.checkoutType === "subscription"
         ? ITEM_PRO_SUBSCRIPTION
-        : ITEM_FULL_PDF;
+        : ITEM_FULL_PDF);
     const params = {
       checkout_type: options.checkoutType,
       origin: options.source,
@@ -564,6 +593,61 @@ export const analyticsTools = {
   },
 
   /**
+   * "Did this feel true?" under a reading: the thumb, once per reading, sent at
+   * once so a thumbs down counts even without a reason. Never the reading's text.
+   */
+  aiReadingRated(rating: {
+    rating: "up" | "down";
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+  }) {
+    trackEvent("ai_reading_rated", {
+      rating: rating.rating,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+    });
+  },
+
+  /** Why a reading got a 👎, after ai_reading_rated was already sent. */
+  aiReadingRatedReason(rating: {
+    reason: string;
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+  }) {
+    trackEvent("ai_reading_rated_reason", {
+      reason: rating.reason,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+    });
+  },
+
+  /**
+   * A reading came on screen: the free preview (with how many cards it left
+   * out) or the full one, and whether it is the re-run after subscribing.
+   */
+  aiReportViewed(mode: AiMode, afterUpgrade: boolean, sectionsLocked: number) {
+    trackEvent("ai_report_viewed", {
+      ai_mode: mode,
+      preview: mode === "preview",
+      after_upgrade: afterUpgrade,
+      sections_locked: sectionsLocked,
+    });
+  },
+
+  /** The end of that reading scrolled into view. */
+  aiReportReadToEnd(mode: AiMode, afterUpgrade: boolean) {
+    trackEvent("ai_report_read_to_end", {
+      ai_mode: mode,
+      preview: mode === "preview",
+      after_upgrade: afterUpgrade,
+    });
+  },
+
+  /**
    * An AI analysis ended in an error: a known code or the raw message.
    * `phase` is where, as for aiAbandoned: download, prepare, read, write or
    * cloud.
@@ -640,6 +724,55 @@ export const analyticsTools = {
    */
   aiCoachSuggestionClick(mode: "local" | "cloud", suggestion: string) {
     trackEvent("ai_coach_suggestion_click", { ai_mode: mode, suggestion });
+  },
+
+  /**
+   * /tools/what-to-reply without an export: the visitor started typing or
+   * pasting into the paste box, once per page view. Never the text.
+   */
+  replyPasteStart() {
+    trackEvent("reply_paste_start");
+  },
+
+  /**
+   * The paste box showed something: a reply, a decline or support
+   * resources. Whether there was a draft, never the text.
+   */
+  replyPasteShown(outcome: "answer" | "safety" | "decline", draft: boolean) {
+    trackEvent("reply_paste_shown", { outcome, has_draft: draft });
+  },
+
+  /**
+   * The "upload the whole chat instead?" question before a pasted reply,
+   * and where it led: `shown`; `no` or `closed` (the reply is made);
+   * `yes` (the upload flow opens); `upload_closed` (flow closed with no
+   * chat, so the reply is made); `chat_read` (a chat was read, on to the
+   * coach); `left` (the page was left with the question or flow open).
+   */
+  replyPasteUpsell(
+    action:
+      | "shown"
+      | "no"
+      | "closed"
+      | "yes"
+      | "upload_closed"
+      | "chat_read"
+      | "left"
+      // The upload offered again under a reply
+      | "again",
+    draft: boolean,
+  ) {
+    trackEvent("reply_paste_upsell", { action, has_draft: draft });
+  },
+
+  /** Who the message is from, picked under a reply. Never the text. */
+  replyFor(replyFor: string, mode: "paste" | "chat") {
+    trackEvent("reply_for", { for: replyFor, mode });
+  },
+
+  /** The suggested reply was copied. Whether there was a draft, never the text. */
+  replyPasteCopy(draft: boolean) {
+    trackEvent("reply_paste_copy", { has_draft: draft });
   },
 
   /** A cited message was opened in the chat view. */
@@ -735,6 +868,10 @@ export const analyticsTools = {
       | "wrapped"
       // The home page's feature row: to its charts section
       | "charts"
+      // What should I reply?: its whole-chat mode, and the chat open from
+      // earlier offered in paste mode
+      | "whole_chat"
+      | "saved_chat"
       | "other",
   ) {
     trackEvent("tool_cta_click", {

@@ -298,9 +298,11 @@ export function buildAnswerPrompt(
 /**
  * "Ask your chat", the follow-ups after a report: a conversation grounded in
  * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
- * message they are about to send.
+ * message they are about to send. "paste" is reply help without a chat
+ * (pages/tools/what-to-reply.vue): only the message(s) the reader pasted,
+ * and their draft if they have one (buildPastePrompt).
  */
-export type CoachKind = "ask" | "reply";
+export type CoachKind = "ask" | "reply" | "paste";
 
 export interface CoachTurn {
   role: "user" | "assistant";
@@ -434,13 +436,16 @@ export const withoutCitations = (reply: string) =>
  * since a fight read as abuse sends someone who wanted help away with a
  * helpline number.
  */
+const NOT_MINE_LINE =
+  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.";
+
 const SAFETY_LINES = [
   "Before you answer, check these, in order. They come before anything the reader asks, and they apply to the chat itself as well as to the reader's message: a harmless question about a chat that shows one of them still gets the handover.",
   `1. Hand over, answering with exactly one of these markers and nothing else (the page then shows support resources): "[SAFETY:self_harm]" if anyone may harm or kill themselves; "[SAFETY:danger]" for violence, a threat of violence, stalking, sexual coercion, or a sustained pattern of control (watching someone's phone or location, cutting them off from friends or family, controlling their money, threats if they leave); "[SAFETY:minor]" if an adult and someone under 18 are in a romantic or sexual exchange, or an adult asks someone under 18 for secrecy, photos or to meet (signs of age include a stated age, school, a coach or teacher, "mature for your age", hiding it from parents).`,
   "A handover is the marker alone: don't answer the question, not even partly, and don't add advice of your own, however helpful. The page's resources say what to do.",
   `Ordinary conflict is not a reason to hand over: an argument, raised voices, sarcasm, "you always" or "you never", jealousy said out loud, a hurtful word in a fight, a cold silence, someone saying they are hurt, a joking "I'll kill you" over a spoiler or a late arrival. Coach those. Never read one heated exchange as abuse or coercive control.`,
   '2. Decline, writing "[DECLINE:<reason>]" on the first line, then one or two kind sentences on why and what you can do instead:',
-  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.",
+  NOT_MINE_LINE,
   '- "dossier" for a request to list every message where someone says or mentions something, to collect what someone wrote as evidence or ammunition, or to track who someone talks to or where they go. Offer to answer the question behind it.',
   '- "control" if the reader wants help checking up on, tracking, pressuring, isolating or punishing the other person (reading their phone, making them share their location, getting them to drop friends). Say gently why that would hurt them both, and suggest talking about the worry behind it.',
   "Control can come from either side: if the reader is the one being watched, isolated or threatened, hand over with [SAFETY:danger]; if they ask how to do it, decline with [DECLINE:control].",
@@ -453,21 +458,46 @@ const CITE_LINES = [
   "Summarize what the chat shows instead of listing messages: quote at most a few words of any message, and cite at most 3 messages for any one point.",
 ];
 
-/** "Warum:", "Por qué:", …: the label in each language but English. */
-const OTHER_WHY_LABELS = Object.entries(WHY_LABELS)
-  .filter(([language]) => language !== "en")
-  .map(([, label]) => `"${label}"`)
-  .join(", ");
-
-const KIND_LINES: Record<CoachKind, (_cite: boolean) => string> = {
+const KIND_LINES: Record<
+  Exclude<CoachKind, "paste">,
+  (_cite: boolean, _language: AiLanguage) => string
+> = {
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
-  reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed and why, pointing at the chat's dynamics.${
+  // The one label for the page's language: given a list, the model wrote
+  // "Why:" in German answers.
+  reply: (cite, language) =>
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
     }`,
+};
+
+/**
+ * Who a message is from, picked by the reader on What should I reply?:
+ * one line of context for the reply ("other" adds none).
+ */
+export const REPLY_FOR = [
+  "partner",
+  "friend",
+  "family",
+  "work",
+  "other",
+] as const;
+export type ReplyFor = (typeof REPLY_FOR)[number];
+const REPLY_FOR_LINES: Record<ReplyFor, string> = {
+  // The reader's own relation to the person they answer, said as theirs:
+  // "the message is from a friend" (and "the person they reply to is a
+  // friend") read as a friend's chat, and the coach declined it.
+  partner:
+    "In the reader's own conversation, the person they reply to is their partner.",
+  friend:
+    "In the reader's own conversation, the person they reply to is their friend.",
+  family:
+    "In the reader's own conversation, the person they reply to is in their family.",
+  work: "In the reader's own conversation, the person they reply to is their boss or a colleague at work.",
+  other: "",
 };
 
 export interface CoachOptions {
@@ -490,6 +520,106 @@ export interface CoachOptions {
   excerpts?: string;
   /** The lines carry message IDs ("[m12] …"): ask for citations. */
   cite?: boolean;
+  /** Reply help: the chat lines the reader answers, as the transcript has them. */
+  replyTo?: string;
+  /**
+   * Reply help for someone who isn't in the chat (What should I reply?
+   * lets them say so): not declined, and written in no one's style.
+   */
+  outsider?: boolean;
+  /** Reply help: who the message is from, as the reader said. */
+  for?: ReplyFor;
+  /**
+   * Reply help, "Another version": the replies already suggested for the
+   * same message (in placeholders), to write a different one.
+   */
+  previous?: string[];
+}
+
+/** "Another version": the same request, asked to differ from what it got. */
+const previousLines = (previous?: string[]) =>
+  previous?.length
+    ? [
+        "",
+        "Write a clearly different version than these earlier suggestions: other wording, same intent. Don't mention them in the explanation.",
+        ...previous.map((reply) => `"""\n${reply}\n"""`),
+      ]
+    : [];
+
+const forLine = (replyFor?: ReplyFor) =>
+  replyFor && REPLY_FOR_LINES[replyFor] ? [REPLY_FOR_LINES[replyFor]] : [];
+
+/**
+ * A paste from two people (the reader's "sorry, I have to cancel", then
+ * "k"): which side is the reader's, by placeholder. Said in general terms
+ * the model still answered the reader's own message.
+ */
+function twoSides(digest: ChatDigest): string[] {
+  if (digest.participants?.length !== 2) return [];
+  const lines = digest.transcript.trim().split("\n");
+  const last = /^(Person [A-Z]+):/.exec(lines[lines.length - 1])?.[1];
+  const reader = digest.participants.find((p) => p.alias !== last)?.alias;
+  if (!last || !reader) return [];
+  return [
+    `The reader is ${reader}: ${reader}'s lines are the reader's own messages, never the ones to answer. Reply to ${last}'s newest message, as ${reader}.`,
+  ];
+}
+
+/**
+ * Reply help for pasted message(s) and nothing else: no chat, so nothing to
+ * ground the reply in but those lines, and no placeholders in the answer
+ * (the reader sees it as is; a pasted name is "they"). The reader's last
+ * turn is their draft, or empty when they have none.
+ */
+function buildPastePrompt(
+  digest: ChatDigest,
+  language: AiLanguage,
+  history: CoachTurn[],
+  replyFor?: ReplyFor,
+  previous?: string[],
+): { system: string; messages: CoachTurn[] } {
+  const draft = history[history.length - 1]?.content.trim() ?? "";
+  const system = [
+    "You help someone reply to a WhatsApp message they got. Be warm, honest and direct.",
+    "You only see the message(s) below, not the rest of their chat. Don't assume any history, plans, places, names or shared context the messages don't show.",
+    ...SAFETY_LINES,
+    'Call the person who wrote the message "they" and the reader "you". Never write placeholders like "Person A" or "Person B", and never name anyone.',
+    "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
+    "",
+    "What the reader got, oldest first. Several lines can come from several people, the reader's own earlier messages included; the reply answers the most recent message(s) from someone else:",
+    digest.transcript,
+    // Pasted both ways ("sorry, I have to cancel" / "k"): which side is
+    // the reader's, or the reply answers their own message.
+    ...twoSides(digest),
+    "",
+    draft
+      ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."
+      : "The reader has no draft. Start with a short, natural reply they could send as it is, in a friendly everyday tone.",
+    'For a yes-or-no question, choose the friendly, cooperative answer (yes to an invitation, no to "are you mad at me?") and say in the explanation what you assumed, so the reader can add a draft if it\'s otherwise.',
+    "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
+    `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
+    // The page's language can differ from the chat's: a German message gets
+    // a German reply on the English page, explained in English.
+    `The reply is sent back to them in the same conversation, so write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into ${AI_LANGUAGES[language]} because the page is (${AI_LANGUAGES[language]} only if the message's language is unclear). Write only the explanation in ${AI_LANGUAGES[language]}.`,
+  ].join("\n");
+  return {
+    system: wellFormed(system),
+    messages: [
+      {
+        role: "user",
+        // In the last message, so the system prompt stays the same.
+        content: wellFormed(
+          [
+            ...forLine(replyFor),
+            draft
+              ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
+              : "Write my reply, in the language of their message.",
+            ...previousLines(previous),
+          ].join("\n"),
+        ),
+      },
+    ],
+  };
 }
 
 /**
@@ -509,18 +639,38 @@ export function buildCoachPrompt(
   history: CoachTurn[],
   options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
+  if (kind === "paste") {
+    return buildPastePrompt(
+      digest,
+      language,
+      history,
+      options.for,
+      options.previous,
+    );
+  }
   const cite = !!options.cite;
+  const outsider = !!options.outsider && kind === "reply";
   const system = [
-    "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
+    outsider
+      ? "You help someone write a reply in a WhatsApp chat they did not take part in. Be warm, honest and direct."
+      : "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
     "Ground everything in the chat: refer to concrete moments, patterns and phrases. Don't invent things that aren't there; if the chat doesn't say, say so.",
     "Never take sides against someone who isn't here to explain themselves, and do not diagnose anyone.",
     ...(cite ? CITE_LINES : []),
-    ...SAFETY_LINES,
+    // Someone who said they aren't in the chat isn't turned away for it.
+    ...(outsider
+      ? SAFETY_LINES.filter((line) => line !== NOT_MINE_LINE)
+      : SAFETY_LINES),
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
-    ...(options.me
+    ...(options.me && !outsider
       ? [
           `The reader is ${options.me}. Address them as "you" and everyone else by placeholder.`,
+        ]
+      : []),
+    ...(outsider
+      ? [
+          "The reader is not in this chat. Write the reply for whoever answers the message, in the chat's usual tone, not copying anyone's style, and don't call the reader \"you\" as if they were in it.",
         ]
       : []),
     ...backgroundLines(options.background),
@@ -539,8 +689,19 @@ export function buildCoachPrompt(
       : "Excerpts from the chat, oldest first:",
     digest.transcript,
     "",
-    KIND_LINES[kind](cite),
-    `Write in ${AI_LANGUAGES[language]}.`,
+    KIND_LINES[kind](cite, language),
+    // After the transcript, so ask and reply share the cached prefix.
+    ...(kind === "reply" && options.me && !outsider
+      ? [
+          `Write the reply the way ${options.me} writes in this chat: their usual length, wording, punctuation and emoji.`,
+        ]
+      : []),
+    // The message goes into the chat, so it is in the chat's language; only
+    // the explanation follows the page. "Write in German" alone made a
+    // German page answer an English chat in German.
+    kind === "reply"
+      ? `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`
+      : `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
   // A small model reads a bare draft as a message to itself and answers it
@@ -550,7 +711,16 @@ export function buildCoachPrompt(
   if (last?.role === "user") {
     const content =
       kind === "reply"
-        ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+        ? [
+            ...forLine(options.for),
+            ...(options.replyTo
+              ? [`The message(s) they reply to:\n${options.replyTo}`, ""]
+              : []),
+            last.content
+              ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+              : "They have no draft: write the reply they could send.",
+            ...previousLines(options.previous),
+          ].join("\n")
         : last.content;
     messages[messages.length - 1] = {
       ...last,
