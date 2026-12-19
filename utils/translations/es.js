@@ -1957,6 +1957,7 @@ export default {
       "Si tú u otra persona estáis en peligro, llama ahora al número de emergencias local (112 en Europa). Para apoyo gratuito y confidencial, busca una línea de ayuda de tu país en findahelpline.com (en España: 024).",
     coachWhoAmI: "¿Quién eres tú en este chat?",
     coachReplyTo: "¿A qué mensajes respondes?",
+    coachPickHint: "Toca el mensaje al que respondes.",
     coachYouAre: "Eres",
     coachYouArePick: "elige primero un mensaje",
     coachNotInChat: "No estoy en este chat",

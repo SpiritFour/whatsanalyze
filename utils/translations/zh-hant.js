@@ -1811,6 +1811,7 @@ export default {
       "如果你或其他人身陷危險，請立即撥打當地的緊急電話。若想獲得專業人員提供的免費、保密協助，請到 findahelpline.com 尋找你所在國家的專線。",
     coachWhoAmI: "你是哪一位？",
     coachReplyTo: "你要回覆哪些訊息？",
+    coachPickHint: "點一下你要回覆的訊息。",
     coachYouAre: "你是",
     coachYouArePick: "請先選一則訊息",
     coachNotInChat: "我不在這個聊天裡",

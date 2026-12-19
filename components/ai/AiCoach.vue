@@ -234,6 +234,14 @@
       class="coach__suggestions"
     >
       <p class="coach__label">{{ t("toolsAi.coachReplyTo") }}</p>
+      <!-- A group with nothing picked for it (AiCoach preselect). -->
+      <p
+        v-if="replyOnly && people.length > 2 && !picked.length"
+        class="coach__hint"
+        data-testid="coach-pick-hint"
+      >
+        {{ t("toolsAi.coachPickHint") }}
+      </p>
       <div
         ref="pickList"
         class="coach__pick-list"
@@ -564,7 +572,14 @@ onMounted(() => {
  */
 async function preselect() {
   const { sources } = anonymized.value;
-  const i = guessReplyTo(sources, props.pasted, mine);
+  // A group's newest message is a guess too far: people sent the reply to
+  // the wrong one without noticing. There they tap it themselves.
+  const i = guessReplyTo(
+    sources,
+    props.pasted,
+    mine,
+    people.value.length === 2,
+  );
   if (i < 0) return;
   // As a tap: with two people, it says who the reader is too.
   picked.value = [];
@@ -1317,6 +1332,12 @@ async function send() {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  &__hint {
+    margin-top: -0.3rem;
+    font-size: 0.9rem;
+    color: rgba(29, 29, 31, 0.65);
   }
 
   // Nothing in it before the first reply: no gap for it.

@@ -86,6 +86,12 @@ describe("guessReplyTo", () => {
     expect(guessReplyTo(chat, "", () => true)).toBe(-1);
   });
 
+  it("without a fallback, only a match", () => {
+    expect(guessReplyTo(chat, "", ben, false)).toBe(-1);
+    expect(guessReplyTo(chat, "something else entirely", ben, false)).toBe(-1);
+    expect(guessReplyTo(chat, "bring snacks", ben, false)).toBe(3);
+  });
+
   it("doesn't take a short message for a match", () => {
     const anna = (i) => chat[i].author === "Anna";
     expect(guessReplyTo(chat, "Yes! See you then", anna)).toBe(4);

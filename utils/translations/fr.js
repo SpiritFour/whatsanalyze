@@ -1611,6 +1611,7 @@ export default {
       "Si toi ou quelqu'un d'autre êtes en danger, appelle tout de suite le numéro d'urgence local (112). Pour un soutien gratuit et confidentiel, trouve une ligne d'écoute dans ton pays sur findahelpline.com (en France : 3114).",
     coachWhoAmI: "Qui es-tu dans ce chat ?",
     coachReplyTo: "À quels messages réponds-tu ?",
+    coachPickHint: "Touche le message auquel tu réponds.",
     coachYouAre: "Tu es",
     coachYouArePick: "choisis d'abord un message",
     coachNotInChat: "Je ne suis pas dans ce chat",

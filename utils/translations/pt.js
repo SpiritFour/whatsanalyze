@@ -1586,6 +1586,7 @@ export default {
       "Se você ou outra pessoa estiver em perigo, ligue agora para o número de emergência local. Para apoio gratuito e confidencial, encontre uma linha de ajuda no seu país em findahelpline.com (no Brasil, CVV: 188).",
     coachWhoAmI: "Qual deles é você?",
     coachReplyTo: "A que mensagens você está respondendo?",
+    coachPickHint: "Toque na mensagem que você está respondendo.",
     coachYouAre: "Você é",
     coachYouArePick: "escolha uma mensagem primeiro",
     coachNotInChat: "Não estou neste chat",

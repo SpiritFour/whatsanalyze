@@ -234,6 +234,46 @@ test.describe("what to reply", () => {
     await expect(coach.getByTestId("coach-send")).toBeEnabled();
   });
 
+  test("in a group, leaves the pick to the reader", async ({ page }) => {
+    await page.keepWhoAreYou();
+    await page.goto(PAGE);
+    await page.getByTestId("reply-mode-chat").click();
+    const lines = [
+      "1/2/21, 09:00 - Messages and calls are end-to-end encrypted.",
+    ];
+    const said = [
+      ["Lena Berg", "can everyone send it by friday?"],
+      ["Bob Jones", "on it"],
+      ["Jonas Kern", "sent 👍"],
+    ];
+    said.forEach(([who, text], i) =>
+      lines.push(`1/${3 + i}/21, 10:15 - ${who}: ${text}`),
+    );
+    await page.locator("input.hidden-file-input").setInputFiles({
+      name: "group.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(lines.join("\n"), "utf-8"),
+    });
+    await page
+      .getByTestId("who-are-you")
+      .getByRole("button", { name: /Bob Jones/ })
+      .click();
+
+    // No guess: the newest message in view, nothing picked, a hint.
+    const coach = page.locator("#paste-reply .coach");
+    const rows = coach.locator(".coach__reply-to");
+    const send = coach.getByTestId("coach-send");
+    const hint = coach.getByTestId("coach-pick-hint");
+    await expect(hint).toHaveText("Tap the message you're replying to.");
+    await expect(coach.locator("[aria-pressed=true]")).toHaveCount(0);
+    await expect(send).toBeDisabled();
+    expect(await inPickList(rows.filter({ hasText: "sent 👍" }))).toBe(true);
+    // The reader's tap: ready to send.
+    await rows.filter({ hasText: "can everyone send it" }).click();
+    await expect(send).toBeEnabled();
+    await expect(hint).toBeHidden();
+  });
+
   test("offers a chat saved on an earlier visit", async ({ page, context }) => {
     await page.goto("/");
     await analyzeChat(page, EXAMPLE_CHAT);

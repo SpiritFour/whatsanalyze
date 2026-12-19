@@ -1587,6 +1587,7 @@ export default {
       "Se tu o qualcun altro siete in pericolo, chiama subito il numero di emergenza locale (112). Per un supporto gratuito e riservato, trova una linea d'ascolto nel tuo paese su findahelpline.com (in Italia: Telefono Amico 02 2327 2327).",
     coachWhoAmI: "Chi sei tu in questa chat?",
     coachReplyTo: "A quali messaggi stai rispondendo?",
+    coachPickHint: "Tocca il messaggio a cui rispondi.",
     coachYouAre: "Tu sei",
     coachYouArePick: "prima scegli un messaggio",
     coachNotInChat: "Non sono in questa chat",

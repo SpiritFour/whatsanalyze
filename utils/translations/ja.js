@@ -1947,6 +1947,7 @@ export default {
       "ご自身や他の誰かが危険な状況にある場合は、今すぐお住まいの地域の緊急通報番号に連絡してください。無料で秘密厳守の、訓練を受けた人によるサポートは、findahelpline.com でお住まいの国の相談窓口を探せます。",
     coachWhoAmI: "あなたはどちらですか？",
     coachReplyTo: "どのメッセージに返信しますか？",
+    coachPickHint: "返信するメッセージをタップしてください。",
     coachYouAre: "あなたは",
     coachYouArePick: "先にメッセージを選んでください",
     coachNotInChat: "このチャットには参加していません",

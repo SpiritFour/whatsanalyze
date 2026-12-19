@@ -117,10 +117,10 @@ function same(chat, pasted) {
 
 /**
  * Which chat message a reply is for, to pick it in the whole chat: the
- * newest one the pasted text matches, else the newest one not `mine`.
- * -1 when every message is mine.
+ * newest one the pasted text matches, else (with `fallback`) the newest one
+ * not `mine`. -1 when there's none.
  */
-export function guessReplyTo(messages, pasted, mine) {
+export function guessReplyTo(messages, pasted, mine, fallback = true) {
   const pieces = pastedMessages(String(pasted ?? ""))
     .map((piece) => plain(piece.message))
     .filter(Boolean);
@@ -132,5 +132,5 @@ export function guessReplyTo(messages, pasted, mine) {
     const text = plain(messages[i].message);
     if (pieces.some((piece) => same(text, piece))) return i;
   }
-  return newest;
+  return fallback ? newest : -1;
 }

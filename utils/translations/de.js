@@ -1971,6 +1971,7 @@ export default {
       "Wenn du oder jemand anderes in Gefahr ist, ruf sofort den Notruf (112). Kostenlose, vertrauliche Hilfe bekommst du z. B. bei der Telefonseelsorge (0800 111 0 111) oder über findahelpline.com für dein Land.",
     coachWhoAmI: "Wer davon bist du?",
     coachReplyTo: "Auf welche Nachrichten antwortest du?",
+    coachPickHint: "Tippe die Nachricht an, auf die du antwortest.",
     coachYouAre: "Du bist",
     coachYouArePick: "erst eine Nachricht wählen",
     coachNotInChat: "Ich bin nicht in diesem Chat",

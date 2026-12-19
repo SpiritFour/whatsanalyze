@@ -1914,6 +1914,7 @@ export default {
       "본인이나 다른 누군가가 위험에 처해 있다면 지금 바로 현지 응급 번호로 전화하세요. 전문 교육을 받은 사람에게 무료이고 비밀이 보장되는 도움을 받으려면, findahelpline.com에서 여러분의 나라에 맞는 상담 전화를 찾아보세요.",
     coachWhoAmI: "나는 누구인가요?",
     coachReplyTo: "어떤 메시지에 답장하나요?",
+    coachPickHint: "답장할 메시지를 탭하세요.",
     coachYouAre: "나는",
     coachYouArePick: "먼저 메시지를 고르세요",
     coachNotInChat: "이 채팅에 없어요",

@@ -1941,6 +1941,7 @@ export default {
       "If you or someone else is in danger, call your local emergency number now. For free, confidential support from a trained person, find a helpline in your country at findahelpline.com.",
     coachWhoAmI: "Which one is you?",
     coachReplyTo: "Which messages are you replying to?",
+    coachPickHint: "Tap the message you're replying to.",
     coachYouAre: "You are",
     coachYouArePick: "pick a message first",
     coachNotInChat: "I'm not in this chat",
