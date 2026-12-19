@@ -613,7 +613,7 @@ function buildPastePrompt(
             ...forLine(replyFor),
             draft
               ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
-              : "Write my reply.",
+              : "Write my reply, in the language of their message.",
             ...previousLines(previous),
           ].join("\n"),
         ),
