@@ -6,8 +6,8 @@
       "me": "Lea",
       "incoming": "Are you mad at me?",
       "paste": "Are you mad at me?",
-      "reply": "A little, yeah. I’d like to talk about it when we can.",
-      "why": "Why: I assumed the answer is yes, as requested. If you’re not mad, you can change it to “No, I’m not mad at you.”"
+      "reply": "No, I’m not mad at you 😊",
+      "why": "Why: I assumed you want a friendly, reassuring answer to their yes-or-no question."
     },
     {
       "key": "work",
@@ -16,8 +16,8 @@
       "incoming": "Can you take the Saturday shift this week? Lisa called in sick.",
       "draft": "no I can't",
       "paste": "Can you take the Saturday shift this week? Lisa called in sick.",
-      "reply": "I’m sorry, I can’t take the Saturday shift this week.",
-      "why": "Why: This gives a clear no while keeping the tone polite."
+      "reply": "Sorry, I can’t take the Saturday shift this week.",
+      "why": "Why: This gives them a clear answer while keeping the tone polite."
     },
     {
       "key": "friend",
@@ -26,8 +26,8 @@
       "before": "So sorry, I have to cancel tonight 😕",
       "incoming": "k",
       "paste": "[14.03.26, 18:02] Lea: So sorry, I have to cancel tonight 😕\n[14.03.26, 18:40] Jonas: k",
-      "reply": "No worries, hope everything’s okay! We can catch up another time.",
-      "why": "Why: They had to cancel, so this keeps things friendly and leaves the door open to reschedule."
+      "reply": "Sorry again about cancelling tonight 😕 Hope we can catch up another time.",
+      "why": "Why: Their “k” is brief, so this keeps your reply warm without assuming what they meant."
     },
     {
       "key": "chat",
@@ -35,8 +35,408 @@
       "me": "Mia",
       "incoming": "Sorry I went quiet this week, work was a lot. Still on for Saturday?",
       "draft": "Oh, so you're alive. Sure, whatever.",
-      "reply": "Yes, still on for Saturday. I did miss hearing from you this week, though—hope work eases up.",
-      "why": "Why: This keeps your hurt about the silence without the sarcastic edge of “so you're alive.” You’ve previously said you miss your Saturdays and felt left out, and Tom has explained that work can make them go quiet."
+      "reply": "Yes, still on for Saturday 🙂 And I’m glad you checked in—hope work eases up a bit.",
+      "why": "Why: This keeps your answer warm and direct, while avoiding the sarcastic “you’re alive” that could land badly; you’ve previously said when you felt left out, and Tom responded by acknowledging it and reconnecting."
+    }
+  ],
+  "de": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "Bist du sauer auf mich?",
+      "paste": "Bist du sauer auf mich?",
+      "reply": "Nein, ich bin nicht sauer auf dich 😊",
+      "why": "Warum: Ich nehme an, du möchtest die Frage freundlich mit Nein beantworten."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "Kannst du diese Woche die Samstagsschicht übernehmen? Lisa hat sich krankgemeldet.",
+      "draft": "nein kann ich nicht",
+      "paste": "Kannst du diese Woche die Samstagsschicht übernehmen? Lisa hat sich krankgemeldet.",
+      "reply": "Tut mir leid, diese Woche kann ich die Samstagsschicht leider nicht übernehmen.",
+      "why": "Warum: So sagst du klar Nein und klingst dabei freundlich."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "Tut mir so leid, ich muss heute Abend absagen 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: Tut mir so leid, ich muss heute Abend absagen 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "Tut mir echt leid 😕 Ich hoffe, wir können das bald nachholen.",
+      "why": "Warum: Das bleibt freundlich und nimmt die knappe Antwort nicht persönlich. Du zeigst, dass dir die Absage leidtut und lässt die Tür für ein anderes Mal offen."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "Sorry, dass ich diese Woche so still war, die Arbeit war echt viel. Steht Samstag noch?",
+      "draft": "Ach, du lebst ja noch. Klar, egal.",
+      "reply": "Klar, Samstag passt 😊",
+      "why": "Why: Ich habe den spitzen Einstieg und „egal“ weggelassen, damit deine Antwort klar und freundlich bleibt. Tom entschuldigt sich fürs Leisemelden und fragt, ob Samstag noch steht."
+    }
+  ],
+  "es": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "¿Estás enfadado conmigo?",
+      "paste": "¿Estás enfadado conmigo?",
+      "reply": "No, para nada 😊",
+      "why": "Por qué: Asumí que no estás enfadado, para responder de forma tranquilizadora y amable. Si no es así, puedes cambiar el borrador."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "¿Puedes cubrir el turno del sábado esta semana? Lisa está de baja.",
+      "draft": "no puedo",
+      "paste": "¿Puedes cubrir el turno del sábado esta semana? Lisa está de baja.",
+      "reply": "Lo siento, esta semana no puedo cubrir el turno del sábado.",
+      "why": "Por qué: Responde con claridad que no puedes, manteniendo un tono amable."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "Lo siento mucho, tengo que cancelar lo de esta noche 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: Lo siento mucho, tengo que cancelar lo de esta noche 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "Perdón por cancelar, gracias por entender. Ojalá podamos vernos otro día 😊",
+      "why": "Por qué: Su “k” es breve, así que una respuesta amable y sencilla mantiene el tono cordial sin presionarle."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "Perdona que haya estado tan callado esta semana, el trabajo ha sido mucho. ¿Sigue en pie lo del sábado?",
+      "draft": "Anda, si sigues vivo. Vale, lo que sea.",
+      "reply": "Sí, seguimos para el sábado 🙂 ¿Te parece el mismo sitio de siempre?",
+      "why": "Why: Cambié la pulla por una respuesta directa y amable; antes, cuando expresaste que te sentías apartada, pudieron acordar volver a quedar y Tom explicó que el trabajo le estaba pesando."
+    }
+  ],
+  "fr": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "Tu m’en veux ?",
+      "paste": "Tu m’en veux ?",
+      "reply": "Non, pas du tout 😊",
+      "why": "Pourquoi : J’ai supposé que tu voulais répondre que tu ne lui en veux pas. C’est simple et rassurant."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "Tu peux prendre le service de samedi cette semaine ? Lisa est malade.",
+      "draft": "non je peux pas",
+      "paste": "Tu peux prendre le service de samedi cette semaine ? Lisa est malade.",
+      "reply": "Désolé, je ne peux pas prendre le service de samedi cette semaine.",
+      "why": "Pourquoi : Tu déclines clairement, tout en gardant un ton poli et cordial."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "Désolée, je dois annuler ce soir 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: Désolée, je dois annuler ce soir 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "Pas de souci, désolée encore 😕",
+      "why": "Pourquoi : « k » est bref et ne donne pas d’autre indication, alors une réponse simple et chaleureuse convient sans supposer ce qu’ils ressentent."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "Désolé d’avoir été silencieux cette semaine, le travail m’a débordé. Toujours partante pour samedi ?",
+      "draft": "Ah, tu es vivant. Oui, si tu veux.",
+      "reply": "Haha, contente d’avoir de tes nouvelles. Oui, toujours partante pour samedi 🙂",
+      "why": "Pourquoi : J’ai gardé le ton léger de ton brouillon, sans la pique qui pourrait être mal reçue. Tu as déjà remarqué que le silence de Tom te faisait te sentir mise à l’écart, mais vous avez aussi repris vos samedis après en avoir parlé."
+    }
+  ],
+  "it": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "Sei arrabbiato con me?",
+      "paste": "Sei arrabbiato con me?",
+      "reply": "No, per niente, è tutto a posto 😊",
+      "why": "Perché: Ho dato per scontato che tu non sia arrabbiato con loro, come risposta rassicurante alla domanda."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "Puoi fare tu il turno di sabato questa settimana? Lisa è in malattia.",
+      "draft": "no non posso",
+      "paste": "Puoi fare tu il turno di sabato questa settimana? Lisa è in malattia.",
+      "reply": "Mi dispiace, ma questa settimana non posso fare il turno di sabato.",
+      "why": "Perché: È un no chiaro, espresso con gentilezza, in risposta alla loro richiesta."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "Scusami tanto, devo annullare stasera 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: Scusami tanto, devo annullare stasera 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "Mi dispiace davvero, spero di riuscire a rimediare presto ❤️",
+      "why": "Perché: Il loro “k” è breve, quindi una risposta gentile riconosce l’annullamento senza presumere come si sentano."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "Scusa se sono sparito questa settimana, il lavoro è stato tanto. Sabato vale ancora?",
+      "draft": "Ah, sei vivo. Sì, come vuoi.",
+      "reply": "Sì, ci sono. Mi era mancato sentirti questa settimana, però ci vediamo sabato 🙂",
+      "why": "Why: Ho mantenuto il sì a sabato e accennato con calma al fatto che ti è mancato sentirlo, invece della stoccata «sei vivo». In passato hai detto direttamente quando ti sei sentito escluso, e Tom ha accolto bene la sincerità."
+    }
+  ],
+  "pt": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "Você está bravo comigo?",
+      "paste": "Você está bravo comigo?",
+      "reply": "Não, imagina! Tá tudo bem 😊",
+      "why": "Porquê: Assumi que você não está bravo com eles, como resposta gentil e tranquilizadora."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "Você pode cobrir o turno de sábado esta semana? A Lisa está doente.",
+      "draft": "não posso",
+      "paste": "Você pode cobrir o turno de sábado esta semana? A Lisa está doente.",
+      "reply": "Desculpa, não consigo cobrir o turno de sábado esta semana. Espero que a Lisa melhore logo.",
+      "why": "Porquê: Responde com clareza que você não pode cobrir o turno, mantendo um tom cordial e demonstrando consideração pela Lisa."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "Desculpa, vou ter que cancelar hoje à noite 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: Desculpa, vou ter que cancelar hoje à noite 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "Desculpa mesmo por cancelar 😕 Podemos combinar outro dia?",
+      "why": "Porquê: Eles responderam de forma breve, então uma mensagem simples e gentil reconhece o cancelamento e deixa aberta a possibilidade de se verem em outro momento."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "Desculpa o sumiço esta semana, o trabalho estava pesado. Sábado ainda está de pé?",
+      "draft": "Ah, então você está vivo. Tá, tanto faz.",
+      "reply": "Sim, sábado ainda dá. Confesso que senti sua falta esta semana, mas espero que esteja tudo bem 🙂",
+      "why": "Why: Troquei o sarcasmo por uma forma direta de dizer que você sentiu falta de Tom, mantendo o tom acolhedor que aparece quando vocês falam sobre se sentirem deixados de lado. Também respondi à pergunta sobre sábado."
+    }
+  ],
+  "he": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "את/ה כועס/ת עליי?",
+      "paste": "את/ה כועס/ת עליי?",
+      "reply": "לא, ממש לא 😊",
+      "why": "למה: הנחתי שאת/ה לא כועס/ת, כי זו התשובה המרגיעה והנעימה לשאלה."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "תוכל/י לקחת את משמרת שבת השבוע? ליסה חולה.",
+      "draft": "לא, אני לא יכול/ה",
+      "paste": "תוכל/י לקחת את משמרת שבת השבוע? ליסה חולה.",
+      "reply": "מצטער/ת, אבל לא אוכל לקחת את משמרת שבת השבוע.",
+      "why": "למה: זו תשובה ברורה ומנומסת לבקשה, בלי להוסיף הסברים שלא ציינת."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "סליחה, אני חייב/ת לבטל הערב 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: סליחה, אני חייב/ת לבטל הערב 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "הבנתי, מצטער/ת על הביטול. מקווה שנמצא זמן אחר בקרוב.",
+      "why": "למה: ה־“k” קצר, אז עדיף לענות בחום ולהכיר בביטול בלי להניח איך הם מרגישים."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "סליחה שנעלמתי השבוע, היה המון בעבודה. שבת עדיין בתוקף?",
+      "draft": "אה, אתה חי. כן, לא משנה.",
+      "reply": "כן, עדיין מתאים לשבת. קצת היה לי חסר לשמוע ממך השבוע, אבל כיף שניפגש 🙂",
+      "why": "Why: שמרתי על כך שהשתיקה של Tom קצת צרמה לך, אבל החלפתי את העקיצה בניסוח ישיר וחם יותר, שמתאים לאופן שבו דיברתם בעבר על תחושת ריחוק."
+    }
+  ],
+  "hi": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "क्या तुम मुझसे नाराज़ हो?",
+      "paste": "क्या तुम मुझसे नाराज़ हो?",
+      "reply": "नहीं, मैं तुमसे नाराज़ नहीं हूँ 😊",
+      "why": "क्यों: मैंने मान लिया कि तुम उन्हें आश्वस्त करना चाहते हो। यह जवाब उनके सवाल का सीधा और दोस्ताना जवाब देता है।"
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "क्या तुम इस हफ़्ते शनिवार की शिफ़्ट ले सकते हो? लीसा बीमार है।",
+      "draft": "नहीं, मैं नहीं कर सकता",
+      "paste": "क्या तुम इस हफ़्ते शनिवार की शिफ़्ट ले सकते हो? लीसा बीमार है।",
+      "reply": "नहीं, माफ़ करना—मैं इस शनिवार की शिफ़्ट नहीं ले पाऊँगा।",
+      "why": "क्यों: वे पूछ रहे हैं कि क्या तुम शनिवार की शिफ़्ट ले सकते हो, और तुम्हारे मसौदे के मुताबिक़ तुम मना कर रहे हो। नरम लहजा रखते हुए जवाब साफ़ कर दिया है।"
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "माफ़ करना, आज रात का प्लान कैंसल करना पड़ेगा 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: माफ़ करना, आज रात का प्लान कैंसल करना पड़ेगा 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "कोई बात नहीं, समझने के लिए शुक्रिया। फिर कभी मिलते हैं 🙂",
+      "why": "क्यों: उनका “k” छोटा-सा जवाब है, इसलिए यह दोस्ताना ढंग से बात को सहज रखता है और दोबारा मिलने की गुंजाइश भी छोड़ता है।"
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "सॉरी, इस हफ़्ते चुप रहा, काम बहुत था। शनिवार अब भी पक्का है?",
+      "draft": "ओह, तो तुम ज़िंदा हो। ठीक है, जो भी।",
+      "reply": "हाँ, शनिवार को मिलते हैं। इस हफ्ते तुम्हारे चुप हो जाने से थोड़ा बुरा लगा, लेकिन समझती हूँ कि काम बहुत था ❤️",
+      "why": "Why: तंज़ को सीधे अपनी भावना बताने में बदला है। पहले भी तुमने कहा था कि तुम्हें थोड़ा बुरा लगा, और Tom ने काम के दबाव की बात कही थी; अब शनिवार की योजना पर भी साफ़ जवाब है।"
+    }
+  ],
+  "ja": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "怒ってる？",
+      "paste": "怒ってる？",
+      "reply": "ううん、怒ってないよ！気にかけてくれてありがとう😊",
+      "why": "理由：怒っているかを尋ねる質問なので、「怒っていない」と答える想定で、安心できるひと言を添えました。"
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "今週の土曜のシフト、代わりに入れる？リサが体調不良で休みなんだ。",
+      "draft": "無理です",
+      "paste": "今週の土曜のシフト、代わりに入れる？リサが体調不良で休みなんだ。",
+      "reply": "すみません、今週の土曜はシフトに入れません。",
+      "why": "理由：土曜のシフトに入れるか聞かれているので、断る意思を丁寧に伝える形にしました。"
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "ごめん、今夜キャンセルさせて😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: ごめん、今夜キャンセルさせて😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "ごめんね、急にキャンセルして。また改めて予定合わせられたらうれしい！",
+      "why": "理由：短い返事に対して、キャンセルをもう一度謝りつつ、次の機会につなげる言い方にしました。"
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "今週連絡できなくてごめん、仕事がすごく大変だった。土曜日まだ大丈夫？",
+      "draft": "あ、生きてたんだ。うん、別にいいけど。",
+      "reply": "うん、土曜大丈夫だよ。今週連絡なくてちょっと寂しかったけど、会えるの楽しみにしてる🙂",
+      "why": "Why: 「生きてたんだ」という皮肉は、前にもあとから言い直していたので、今回は寂しかった気持ちをまっすぐ伝える形にしました。土曜の予定には前向きに返しつつ、Tomが仕事で大変だったことも踏まえています"
+    }
+  ],
+  "ko": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "나한테 화났어?",
+      "paste": "나한테 화났어?",
+      "reply": "아니, 안 화났어. 걱정하지 마 😊",
+      "why": "이유: “나한테 화났어?”라는 질문에 안 화났다고 다정하게 답했어요. 화가 나지 않았다고 가정했으니, 실제로는 그렇지 않다면 답장을 바꿔도 좋아요."
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "이번 주 토요일 근무 대신 해 줄 수 있어요? 리사가 아파서 못 나온대요.",
+      "draft": "안 돼요",
+      "paste": "이번 주 토요일 근무 대신 해 줄 수 있어요? 리사가 아파서 못 나온대요.",
+      "reply": "죄송하지만 이번 주 토요일은 대신 근무하기 어려워요.",
+      "why": "이유: 토요일 근무를 대신할 수 없다는 뜻은 그대로 전하면서, 정중하고 부드럽게 표현했어요."
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "정말 미안, 오늘 밤 약속 취소해야 할 것 같아 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: 정말 미안, 오늘 밤 약속 취소해야 할 것 같아 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "미안해, 이해해줘서 고마워. 다시 시간 맞춰보자!",
+      "why": "이유: 짧은 답에 부드럽게 반응하면서 약속을 취소한 데 대한 미안함과 고마움을 전하는 답이에요."
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "이번 주에 연락 못 해서 미안, 일이 너무 많았어. 토요일 아직 괜찮아?",
+      "draft": "아, 살아 있었네. 응, 뭐 그래.",
+      "reply": "응, 토요일 좋아 🙂 일이 많이 바빴구나.",
+      "why": "Why: “살아 있었네”는 앞서 답이 늦었을 때 썼던 날카로운 농담과 비슷하게 들릴 수 있어요. 이번엔 Tom가 일이 많아 조용했다고 사과했으니, 토요일 약속은 반갑게 확인하면서도 평소처럼 짧고 편안한 톤으로 다듬었어요."
+    }
+  ],
+  "zh-hant": [
+    {
+      "key": "partner",
+      "from": "Noah",
+      "me": "Lea",
+      "incoming": "你在生我的氣嗎？",
+      "paste": "你在生我的氣嗎？",
+      "reply": "沒有啦，我沒有生你的氣，別擔心。",
+      "why": "原因：我先假設你沒有生氣；這樣回答能直接讓對方安心。"
+    },
+    {
+      "key": "work",
+      "from": "Daniel",
+      "me": "Lea",
+      "incoming": "這週六的班你可以幫忙代嗎？Lisa 請病假了。",
+      "draft": "不行",
+      "paste": "這週六的班你可以幫忙代嗎？Lisa 請病假了。",
+      "reply": "不好意思，這週六我沒辦法代班，希望 Lisa 早日康復。",
+      "why": "原因：保留了你無法代班的意思，語氣也更親切一些，並回應了對方提到 Lisa 請病假的情況。"
+    },
+    {
+      "key": "friend",
+      "from": "Jonas",
+      "me": "Lea",
+      "before": "真的很抱歉，今晚我得取消了 😕",
+      "incoming": "k",
+      "paste": "[14.03.26, 18:02] Lea: 真的很抱歉，今晚我得取消了 😕\n[14.03.26, 18:40] Jonas: k",
+      "reply": "真的很抱歉臨時取消，謝謝你回我。之後有機會再約！",
+      "why": "原因：對方只簡短回覆「k」，用簡單、友善的方式再次道歉並表達感謝，既不揣測他們的意思，也能自然收尾。"
+    },
+    {
+      "key": "chat",
+      "from": "Tom",
+      "me": "Mia",
+      "incoming": "抱歉這週都沒消息，工作太多了。星期六還約嗎？",
+      "draft": "喔，原來你還活著。好啊，隨便。",
+      "reply": "好啊，週六見🙂",
+      "why": "Why: 你先前曾用「看誰還記得我」表達失落，之後也為語氣道歉；這次改成直接確認週六，語氣更平和，也延續你們約吃披薩的互動"
     }
   ]
 }
