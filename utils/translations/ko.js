@@ -1834,6 +1834,7 @@ export default {
     badgeEarlier: "이전",
     badgeRecent: "최근 3개월",
     lockedQuotes: "메시지 {n}개 인용",
+    lockedMoments: "순간 {n}개 더",
     lockedWhy: "이유: {n}가지",
     lockedSteps: "해 볼 것 1 · 코치에게 물을 것 1 · 지켜볼 것 1",
     ratingQuestion: "공감되셨나요?",

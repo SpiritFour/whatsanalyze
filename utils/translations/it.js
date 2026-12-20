@@ -1504,6 +1504,7 @@ export default {
     badgeEarlier: "Prima",
     badgeRecent: "Ultimi 3 mesi",
     lockedQuotes: "1 messaggio citato | {n} messaggi citati",
+    lockedMoments: "1 altro momento | altri {n} momenti",
     lockedWhy: "Perché: {n} punti",
     lockedSteps: "1 da provare · 1 da chiedere al coach · 1 da tenere d'occhio",
     ratingQuestion: "Ti è sembrato vero?",

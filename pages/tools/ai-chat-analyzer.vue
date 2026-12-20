@@ -750,7 +750,12 @@ import {
 } from "~/utils/ai/localModel";
 import { onDeviceLanguage, sampleLanguage } from "~/utils/ai/languages";
 import { readingQuotes, sentIds } from "~/utils/ai/ask/citations";
-import { factsText, namedFacts, readingFacts } from "~/utils/ai/readingFacts";
+import {
+  factsText,
+  namedFacts,
+  notableBadges,
+  readingFacts,
+} from "~/utils/ai/readingFacts";
 import { PREVIEW_TEST, assignPreviewArm } from "~/utils/ai/previewTest";
 import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import { localErrorKey } from "~/utils/ai/localErrors";
@@ -1940,6 +1945,7 @@ async function run(mode: Mode, via?: "fallback") {
         language.value,
         ask,
         factsText(counted),
+        notableBadges(counted),
       );
       result = cloud.insights;
       if (cloud.allowance) allowance.value = cloud.allowance;

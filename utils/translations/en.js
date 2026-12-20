@@ -1860,6 +1860,7 @@ export default {
     badgeEarlier: "Earlier",
     badgeRecent: "Last 3 months",
     lockedQuotes: "1 message quoted | {n} messages quoted",
+    lockedMoments: "1 more moment | {n} more moments",
     lockedWhy: "Why: {n} points",
     lockedSteps: "1 to try · 1 to ask the coach · 1 to watch",
     ratingQuestion: "Did this feel true?",

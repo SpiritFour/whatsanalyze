@@ -1781,6 +1781,7 @@ export default {
     badgeEarlier: "קודם",
     badgeRecent: "3 החודשים האחרונים",
     lockedQuotes: "הודעה אחת מצוטטת | {n} הודעות מצוטטות",
+    lockedMoments: "עוד רגע אחד | עוד {n} רגעים",
     lockedWhy: "למה: {n} נקודות",
     lockedSteps: "1 לנסות · 1 לשאול את המאמן · 1 לשים לב",
     ratingQuestion: "זה הרגיש נכון?",

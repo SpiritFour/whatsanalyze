@@ -1,6 +1,17 @@
 <template>
   <!-- A number the page counted, drawn next to the sentence about it -->
-  <div v-if="kind === 'starts' && facts.starts.recent" class="badge">
+  <!-- Compact: one line, for a number already drawn above it -->
+  <p v-if="compact" class="badge-line">
+    <span>{{ line.label }}</span>
+    <span class="badge__thennow">
+      {{ line.who }}
+      <s v-if="line.earlier">{{ line.earlier }}</s>
+      <span v-if="line.earlier" aria-hidden="true">→</span>
+      <b>{{ line.recent }}</b>
+    </span>
+  </p>
+
+  <div v-else-if="kind === 'starts' && facts.starts.recent" class="badge">
     <div class="badge__top">
       <span>{{ t("toolsAi.badgeStarts") }}</span>
       <span class="badge__legend">
@@ -21,7 +32,10 @@
           :style="{ width: `${row.shares[name] ?? 0}%`, background: COLORS[i] }"
         />
       </span>
-      <span>{{ row.shares[facts.people[0]] ?? 0 }}%</span>
+      <span
+        >{{ first(facts.people[0]) }}
+        {{ row.shares[facts.people[0]] ?? 0 }}%</span
+      >
     </div>
   </div>
 
@@ -58,9 +72,9 @@
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <path :d="`${line} L100 26 L0 26 Z`" fill="rgba(33,166,141,.12)" />
+      <path :d="`${sparkline} L100 26 L0 26 Z`" fill="rgba(33,166,141,.12)" />
       <path
-        :d="line"
+        :d="sparkline"
         fill="none"
         stroke="#21a68d"
         stroke-width="2"
@@ -82,6 +96,8 @@ import type { ReadingFacts } from "~/utils/ai/report";
 const props = defineProps<{
   kind: string;
   facts: ReadingFacts;
+  /** One line instead of the drawing. */
+  compact?: boolean;
 }>();
 const { t, locale } = useI18n();
 
@@ -133,7 +149,46 @@ const replyRows = computed(() =>
     .filter((row) => row.recent),
 );
 
+/** The compact line: the first person's share, the reply time that moved most, or the weekly count. */
 const line = computed(() => {
+  const f = props.facts;
+  if (props.kind === "starts") {
+    const who = f.people[0];
+    const share = (s: Record<string, number> | null) =>
+      s ? `${s[who] ?? 0}%` : null;
+    return {
+      label: t("toolsAi.badgeStarts"),
+      who: first(who),
+      earlier: share(f.starts.earlier),
+      recent: share(f.starts.recent),
+    };
+  }
+  if (props.kind === "reply") {
+    const change = (name: string) => {
+      const r = f.reply[name];
+      return r?.earlier && r.recent
+        ? Math.max(r.earlier, r.recent) / Math.min(r.earlier, r.recent)
+        : 0;
+    };
+    const row = [...replyRows.value].sort(
+      (a, b) => change(b.name) - change(a.name),
+    )[0];
+    return {
+      label: t("toolsAi.badgeReply"),
+      who: row ? first(row.name) : "",
+      earlier: row?.earlier ?? null,
+      recent: row?.recent ?? "",
+    };
+  }
+  return {
+    label: t("toolsAi.badgeWeekly"),
+    who: "",
+    earlier: f.weekly.earlier === null ? null : n(f.weekly.earlier),
+    recent: n(f.weekly.recent),
+  };
+});
+
+const sparkline = computed(() => {
   const series = props.facts.weekly.series;
   const max = Math.max(1, ...series);
   return series
@@ -149,6 +204,15 @@ const line = computed(() => {
 </script>
 
 <style scoped lang="scss">
+.badge-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
 .badge {
   border: 1px solid rgba(29, 29, 31, 0.12);
   border-radius: 12px;
@@ -184,7 +248,7 @@ const line = computed(() => {
   }
   &__split {
     display: grid;
-    grid-template-columns: 6.5rem 1fr 2.2rem;
+    grid-template-columns: 6.5rem 1fr auto;
     gap: 0.4rem;
     align-items: center;
     font-size: 0.72rem;

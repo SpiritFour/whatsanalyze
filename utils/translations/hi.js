@@ -1849,6 +1849,7 @@ export default {
     badgeEarlier: "पहले",
     badgeRecent: "पिछले 3 महीने",
     lockedQuotes: "1 मैसेज उद्धृत | {n} मैसेज उद्धृत",
+    lockedMoments: "1 और पल | {n} और पल",
     lockedWhy: "क्यों: {n} बातें",
     lockedSteps: "1 आज़माने को · 1 कोच से पूछने को · 1 नज़र रखने को",
     ratingQuestion: "क्या यह सच लगा?",

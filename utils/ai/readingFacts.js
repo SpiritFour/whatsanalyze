@@ -183,3 +183,41 @@ export function namedFacts(facts, names) {
     reply: rename(facts.reply),
   };
 }
+
+/** Below these, earlier and lately read as the same: not worth a badge. */
+const NOTABLE_STARTS_POINTS = 10;
+const NOTABLE_RATIO = 1.5;
+
+/**
+ * The badges whose number changed noticeably between earlier and the last
+ * three months, biggest change first: what a free preview's one sample
+ * badge may be (functions/src/ai/preview.ts).
+ *
+ * @param {ReturnType<typeof readingFacts>} facts
+ * @returns {("starts" | "reply" | "weekly")[]}
+ */
+export function notableBadges(facts) {
+  if (!facts) return [];
+  const ratio = (a, b) =>
+    a > 0 && b > 0 ? Math.max(a, b) / Math.min(a, b) : 0;
+  const { earlier, recent } = facts.starts;
+  const scores = {
+    starts:
+      earlier && recent
+        ? Math.max(
+            ...facts.people.map((p) => Math.abs(recent[p] - earlier[p])),
+          ) / NOTABLE_STARTS_POINTS
+        : 0,
+    reply:
+      Math.max(
+        0,
+        ...facts.people.map((p) =>
+          ratio(facts.reply[p]?.earlier, facts.reply[p]?.recent),
+        ),
+      ) / NOTABLE_RATIO,
+    weekly: ratio(facts.weekly.earlier, facts.weekly.recent) / NOTABLE_RATIO,
+  };
+  return Object.keys(scores)
+    .filter((k) => scores[k] >= 1)
+    .sort((a, b) => scores[b] - scores[a]);
+}

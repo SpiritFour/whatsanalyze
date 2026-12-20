@@ -72,7 +72,7 @@
             <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
             <div>
               <strong>{{ p.name }}</strong>
-              <span class="mono-label person-role">{{ p.role }}</span>
+              <span class="mono-label person-role">{{ cap(p.role) }}</span>
             </div>
           </div>
           <p>{{ p.style }}</p>
@@ -93,7 +93,7 @@
             <div>
               <strong>{{ teaserPerson(n - 1)!.name }}</strong>
               <span class="mono-label person-role">{{
-                teaserPerson(n - 1)!.role
+                cap(teaserPerson(n - 1)!.role)
               }}</span>
             </div>
           </div>
@@ -102,7 +102,11 @@
             <strong>{{ FILLER_TITLE }}</strong>
           </div>
           <p aria-hidden="true">{{ FILLER_TEXT }}</p>
-          <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
+          <span v-if="teaserPerson(n - 1)" class="report-lockline report-named">
+            <AppIcon name="mdi-lock-outline" size="14" />
+            {{ t("toolsAi.lockedButton") }}
+          </span>
+          <AppIcon v-else name="mdi-lock-outline" class="report-locked__icon" />
         </NuxtLink>
       </div>
     </template>
@@ -184,12 +188,17 @@
         v-if="locked.highlights && named && teasers"
         v-bind="lockedLink"
       >
-        <ul class="highlights" aria-hidden="true">
-          <li v-for="n in locked.highlights" :key="n">{{ FILLER_TITLE }}</li>
-        </ul>
+        <!-- Moments have no titles to name: just how many, and what they quote -->
         <span class="report-lockline report-named">
           <AppIcon name="mdi-lock-outline" size="14" />
-          {{ quoted(teasers.highlights.reduce((a, b) => a + b, 0)) }}
+          {{
+            t(
+              "toolsAi.lockedMoments",
+              { n: locked.highlights },
+              locked.highlights,
+            )
+          }}
+          <template v-if="momentQuotes"> · {{ quoted(momentQuotes) }}</template>
         </span>
       </NuxtLink>
       <NuxtLink v-else-if="locked.highlights" v-bind="lockedLink">
@@ -230,10 +239,12 @@
             t("toolsAi.stepWatch")
           }}</span>
           <p v-bind="written">{{ steps.watch }}</p>
+          <!-- A number a card above already draws: one line here -->
           <AiFactBadge
             v-if="steps.watchBadge !== 'none' && report.facts"
             :kind="steps.watchBadge"
             :facts="report.facts"
+            :compact="badges.includes(steps.watchBadge)"
           />
           <template v-if="live">
             <p v-if="reminded" class="step__done" role="status">
@@ -320,6 +331,12 @@ const teaserPerson = (i: number) =>
 const teaserOf = (key: "dynamics" | "topics", i: number) =>
   (named.value && teasers.value?.[key][i]) || null;
 const quoted = (n: number) => t("toolsAi.lockedQuotes", { n }, n);
+const momentQuotes = computed(
+  () => teasers.value?.highlights.reduce((a, b) => a + b, 0) ?? 0,
+);
+/** Roles come back "the planner" or "The planner": shown capitalized. */
+const cap = (text: string) =>
+  text.charAt(0).toLocaleUpperCase() + text.slice(1);
 
 /** A reading from before reasons, quotes and steps shows without them. */
 const why = computed(() => insights.value.answerWhy ?? []);

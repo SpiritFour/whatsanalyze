@@ -1524,6 +1524,7 @@ export default {
     badgeEarlier: "Avant",
     badgeRecent: "3 derniers mois",
     lockedQuotes: "1 message cité | {n} messages cités",
+    lockedMoments: "1 autre moment | {n} autres moments",
     lockedWhy: "Pourquoi : {n} points",
     lockedSteps: "1 à essayer · 1 à demander au coach · 1 à surveiller",
     ratingQuestion: "Est-ce que ça sonne juste ?",

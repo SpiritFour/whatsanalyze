@@ -1,4 +1,9 @@
-import { factsText, namedFacts, readingFacts } from "./readingFacts";
+import {
+  factsText,
+  namedFacts,
+  notableBadges,
+  readingFacts,
+} from "./readingFacts";
 
 const DAY = 864e5;
 const H = 36e5;
@@ -63,5 +68,58 @@ describe("readingFacts", () => {
     expect(f.weekly.earlier).toBeNull();
     expect(factsText(f)).not.toMatch(/earlier/);
     expect(readingFacts(short.slice(0, 1), ["Person A"])).toBeNull();
+  });
+});
+
+describe("notableBadges", () => {
+  const people = ["Person A", "Person B"];
+  const facts = (over) => ({
+    people,
+    starts: {
+      earlier: { "Person A": 59, "Person B": 41 },
+      recent: { "Person A": 59, "Person B": 41 },
+    },
+    reply: {
+      "Person A": { earlier: 4 * 60e3, recent: 5 * 60e3 },
+      "Person B": { earlier: 17 * 60e3, recent: 20 * 60e3 },
+    },
+    weekly: { earlier: 46, recent: 40, series: [] },
+    ...over,
+  });
+
+  it("leaves out numbers that barely changed", () => {
+    expect(notableBadges(facts())).toEqual([]);
+    expect(notableBadges(null)).toEqual([]);
+  });
+
+  it("orders what changed by how much", () => {
+    const changed = facts({
+      starts: {
+        earlier: { "Person A": 50, "Person B": 50 },
+        recent: { "Person A": 65, "Person B": 35 },
+      },
+      weekly: { earlier: 46, recent: 19, series: [] },
+    });
+    // weekly 2.4x / 1.5 = 1.6 beats starts 15 points / 10 = 1.5
+    expect(notableBadges(changed)).toEqual(["weekly", "starts"]);
+  });
+
+  it("counts a reply time that grew 1.5x or more, either way", () => {
+    const slower = facts({
+      reply: {
+        "Person A": { earlier: 4 * 60e3, recent: 4 * 60e3 },
+        "Person B": { earlier: 17 * 60e3, recent: 3 * 36e5 },
+      },
+    });
+    expect(notableBadges(slower)).toEqual(["reply"]);
+  });
+
+  it("has nothing to compare without an earlier stretch", () => {
+    const short = facts({
+      starts: { earlier: null, recent: { "Person A": 80, "Person B": 20 } },
+      reply: { "Person A": { earlier: null, recent: 60e3 } },
+      weekly: { earlier: null, recent: 19, series: [] },
+    });
+    expect(notableBadges(short)).toEqual([]);
   });
 });

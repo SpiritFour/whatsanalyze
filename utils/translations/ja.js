@@ -1861,6 +1861,7 @@ export default {
     badgeEarlier: "以前",
     badgeRecent: "直近3か月",
     lockedQuotes: "{n}件のメッセージを引用",
+    lockedMoments: "あと{n}つの瞬間",
     lockedWhy: "理由：{n}点",
     lockedSteps: "試すこと1つ · コーチに聞くこと1つ · 見守ること1つ",
     ratingQuestion: "しっくりきましたか？",

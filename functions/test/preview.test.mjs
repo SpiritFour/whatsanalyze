@@ -94,19 +94,33 @@ test("toPreview names the locked cards: titles and how many messages they quote"
   assert.equal(plain.teasers.why, null);
 });
 
-test("toPreview's sample is the first dynamic's badge when it has one, then no quote", () => {
+test("toPreview's sample is the kept badge that changed most, else a quote", () => {
   const badged = {
     ...full,
     dynamics: [
       { ...item("A starts", ["m1", "m2"]), badge: "starts" },
-      { ...item("Warm"), badge: "replies" },
+      { ...item("Quieter", ["m3"]), badge: "weekly" },
+      { ...item("Slower"), badge: "reply" },
     ],
   };
-  const { dynamics } = toPreview(badged).insights;
-  assert.equal(dynamics[0].badge, "starts");
-  assert.deepEqual(dynamics[0].cites, []);
-  assert.equal(dynamics[1].badge, "none");
-  assert.deepEqual(dynamics[1].cites, []);
+  const sample = (notable) =>
+    toPreview(badged, notable).insights.dynamics.map((d) => [d.badge, d.cites]);
+  // The weekly pace moved most: its badge, and no quote anywhere.
+  assert.deepEqual(sample(["reply", "weekly", "starts"]), [
+    ["none", []],
+    ["weekly", []],
+  ]);
+  assert.deepEqual(sample(["starts", "weekly"]), [
+    ["starts", []],
+    ["none", []],
+  ]);
+  // Nothing changed noticeably (or only a locked card's number): a quote.
+  for (const notable of [[], ["reply"], undefined]) {
+    assert.deepEqual(sample(notable), [
+      ["none", ["m1"]],
+      ["none", []],
+    ]);
+  }
 });
 
 test("toPreview never reports negative locked findings", () => {

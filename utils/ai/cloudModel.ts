@@ -38,6 +38,8 @@ export async function analyzeInCloud(
   ask?: AiAsk,
   /** Counted over every message (utils/ai/readingFacts.js factsText). */
   facts?: string,
+  /** The badges that changed noticeably (readingFacts.js notableBadges). */
+  notable?: string[],
 ): Promise<{
   insights: ChatInsights;
   allowance: CloudAllowance | null;
@@ -58,6 +60,7 @@ export async function analyzeInCloud(
     language,
     ask,
     facts: facts || undefined,
+    notable: notable?.length ? notable : undefined,
   });
   return {
     insights: data.insights,

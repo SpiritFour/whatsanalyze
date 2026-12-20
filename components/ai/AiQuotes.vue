@@ -65,10 +65,9 @@ const shown = computed(() =>
   margin-top: 0.6rem;
 }
 .quote {
+  // Name and date on their own line under the quote: the quote gets the width.
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.5rem;
-  align-items: baseline;
+  gap: 0.15rem;
   padding: 0.4rem 0.7rem;
   border: 0;
   border-inline-start: 4px solid #21a68d;

@@ -119,13 +119,13 @@
           "title": "Person A starts more conversations",
           "description": "Person A initiated 59% of conversations both earlier and in the last three months, so the initiation balance did not shift even as the relationship felt more strained.",
           "cites": [],
-          "badge": "starts"
+          "badge": "none"
         },
         {
           "title": "Replies became less even",
           "description": "Person B's median reply time increased from 17 minutes earlier to 3 hours in the last three months, while Person A's went from 4 to 10 minutes.",
           "cites": [],
-          "badge": "none"
+          "badge": "reply"
         }
       ],
       "highlights": [

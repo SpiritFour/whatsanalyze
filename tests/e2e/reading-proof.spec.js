@@ -75,9 +75,12 @@ test("the full reading quotes the chat, draws its numbers and says what to do @m
     `${tag}-badge-reply`,
   );
 
-  // Exactly three next steps.
+  // Exactly three next steps. Watch's number is the "Who starts" card's,
+  // already drawn above: one line here, not the badge again.
   const steps = report.locator(".report-steps");
   await expect(steps.locator(".step")).toHaveCount(3);
+  await expect(steps.locator(".badge-line")).toContainText("Emma");
+  await expect(steps.locator(".badge")).toHaveCount(0);
   await shot(steps, `${tag}-steps`);
   await expect(report.locator(".report-disclaimer")).toHaveText(
     "The AI sees patterns in what you wrote, not what happened offline. Tap any quote to check it yourself.",
@@ -123,22 +126,35 @@ for (const arm of ["named", "filler"]) {
         ),
       arm,
     );
-    await stubCallable(page, "analyzeChatAi", previewAfter);
+    const calls = await stubCallable(page, "analyzeChatAi", previewAfter);
     await page.goto("/tools/ai-chat-analyzer/");
     await read(page, "Get my free AI preview");
     const report = page.locator("#ai-report .report");
 
+    // The page says which numbers changed, so the server can pick the sample.
+    expect(calls[0].postDataJSON().data.notable).toContain("weekly");
+
     // No reasons or steps in a preview, whatever the arm; one sample of
-    // proof: the first dynamic's badge, and no quote beside it.
+    // proof: the reply-time badge (its number moved most), and no quote.
     await expect(report.locator(".report-why")).toHaveCount(0);
     await expect(report.locator(".quote")).toHaveCount(0);
     await expect(report.locator(".report-steps")).toHaveCount(0);
-    await expect(report.locator(".badge__split")).toHaveCount(2);
+    await expect(report.locator(".badge")).toHaveCount(1);
+    await expect(report.locator(".badge")).toContainText("Typical reply");
     const named = report.getByText("Feeling distant and let down");
     const person = report.locator(".report-card--locked .person-role");
     if (arm === "named") {
       await expect(named).toBeVisible();
-      await expect(person).toHaveText("the affectionate planner");
+      await expect(person).toHaveText("The affectionate planner");
+      // Locked cards say so in a line at the bottom, never a centred icon;
+      // moments have no titles, so no filler bullets either.
+      await expect(report.locator(".report-locked__icon")).toHaveCount(0);
+      await expect(
+        report.locator(".report-lockline", { hasText: "more moments" }),
+      ).toHaveText(/2 more moments\s*·\s*4 messages quoted/);
+      await expect(
+        report.getByText("Something only the full report shows"),
+      ).toHaveCount(0);
       await expect(report.getByText("Why: 4 points")).toBeVisible();
       await expect(
         report.getByText("1 to try · 1 to ask the coach · 1 to watch"),

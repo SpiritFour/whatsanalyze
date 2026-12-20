@@ -1733,6 +1733,7 @@ export default {
     badgeEarlier: "之前",
     badgeRecent: "最近 3 個月",
     lockedQuotes: "引用了 {n} 則訊息",
+    lockedMoments: "還有 {n} 個時刻",
     lockedWhy: "原因：{n} 點",
     lockedSteps: "1 件可以試 · 1 個問教練 · 1 項要留意",
     ratingQuestion: "這說得準嗎？",

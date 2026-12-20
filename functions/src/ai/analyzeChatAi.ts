@@ -209,6 +209,9 @@ const requestSchema = z.object({
   ),
   // Counted on the device over every message (utils/ai/readingFacts.js).
   facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
+  // The badges whose number changed noticeably, biggest first: which one a
+  // preview may keep as its sample.
+  notable: optional(z.array(z.enum(["starts", "reply", "weekly"])).max(3)),
 });
 
 export function languageModel(spec: string, apiKey: string): LanguageModel {
@@ -464,7 +467,7 @@ export const analyzeChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed analysis request");
     }
-    const { language, digest, ask, client, facts } = parsed.data;
+    const { language, digest, ask, client, facts, notable } = parsed.data;
     const caller = await resolveCaller(parsed.data);
     const preview = caller.kind === "preview";
     // The page already sends this much; this holds for a client that doesn't.
@@ -551,7 +554,8 @@ export const analyzeChatAi = onCall(
         cited: checked.cited,
         droppedCitations: checked.dropped,
       });
-      if (preview) return { model, ...toPreview(checked.insights) };
+      if (preview)
+        return { model, ...toPreview(checked.insights, notable ?? []) };
       return {
         insights: checked.insights,
         model,
