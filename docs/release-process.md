@@ -20,8 +20,8 @@ the PR, before the merge.
 
 3. **The iOS check**, if the PR touches the PDF, file import, sharing or the
    AI: the `@ios` tests in `e2e` gate it. The real Safari in the simulator
-   (`ios-safari.yml`: scripted checks and real taps for the file picker,
-   PDF download, print and share) runs nightly on `main`; start it once on
+   (`ios-safari.yml`: real taps for the file picker, PDF download, print
+   and share) runs nightly on `main`; start it once on
    the branch by hand when the PR changes one of those flows, and don't
    rerun it. A PR that changes one of those flows changes its test too.
 4. **Backend changes** (`functions/`, `firestore.rules`): run "Deploy to

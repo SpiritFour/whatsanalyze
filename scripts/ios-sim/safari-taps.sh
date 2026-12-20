@@ -90,7 +90,7 @@ if [ "$status" != 0 ] && grep -Eq "$infra" "$OUT/xcodebuild.log"; then
   xcrun simctl terminate "$udid" com.apple.mobilesafari 2>/dev/null || true
   run_tests
   if [ "$status" != 0 ] && grep -Eq "$infra" "$OUT/xcodebuild.log"; then
-    echo "::error title=iOS runner infrastructure::The simulator didn't start Safari or the test runner, twice. Not the code: rerun the job."
+    echo "::error title=iOS runner infrastructure::The simulator didn't start Safari or the test runner, twice. Not the code."
   fi
 fi
 
