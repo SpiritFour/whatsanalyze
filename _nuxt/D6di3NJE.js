@@ -1,0 +1,1 @@
+import{U as e,p as t}from"./B23yVaCp.js";import{t as n}from"./CtvKZf14.js";var r={__name:`index`,setup(r){return(r,i)=>(e(),t(n))}};export{r as default};

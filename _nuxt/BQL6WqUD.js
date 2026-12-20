@@ -1,0 +1,1 @@
+import{t as e}from"./Bnght-3K.js";import{U as t,p as n,q as r,tt as i}from"./B23yVaCp.js";var a={__name:`ProseA`,props:{href:{type:String,default:``},target:{type:String,default:void 0,required:!1}},setup(a){let o=a;return(a,s)=>{let c=e;return t(),n(c,{href:o.href,target:o.target},{default:i(()=>[r(a.$slots,`default`)]),_:3},8,[`href`,`target`])}}};export{a as default};
