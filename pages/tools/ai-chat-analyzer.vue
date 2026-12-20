@@ -2258,6 +2258,15 @@ const modes = computed(() => [
         : t("toolsAi.cloudPro4Preview"),
     ],
     cons: [
+      // A long chat: the preview reads a sample of it, the full reading more.
+      ...(!isSubscriptionValid.value &&
+      (previewDigest.value?.chars ?? 0) > PREVIEW_TRANSCRIPT_CHARS
+        ? [
+            previewDigest.value!.chars > CLOUD_TRANSCRIPT_CHARS
+              ? t("toolsAi.previewPartialLong")
+              : t("toolsAi.previewPartial"),
+          ]
+        : []),
       ...(isSubscriptionValid.value ? [] : [t("toolsAi.cloudCon2")]),
       t("toolsAi.cloudCon1"),
     ],

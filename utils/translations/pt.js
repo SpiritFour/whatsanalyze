@@ -1439,7 +1439,16 @@ export default {
       "Já usou a pré-visualização grátis de hoje. Subscreva para ver o relatório completo ou tente novamente amanhã.",
     fallbackLocal:
       "Não precisa de esperar: execute a análise neste dispositivo. É grátis e nada sai do seu dispositivo.",
-    lockedTitle: "O relatório completo tem mais",
+    lockedTitle: "Com Pro",
+    lockedPro1: "A leitura completa, de toda a sua conversa",
+    lockedPro2: "O coach, para cada pergunta depois",
+    lockedPro3: "Ajuda para responder: o que escrever",
+    lockedPro4: "A imagem para compartilhar sua leitura",
+    lockedPro5: "Leia de novo mais tarde, conforme a conversa continua",
+    previewPartial:
+      "A prévia lê uma parte desta conversa. A leitura completa lê tudo.",
+    previewPartialLong:
+      "A prévia lê uma parte desta conversa. A leitura completa lê quatro vezes mais.",
     lockedButton: "Desbloquear o relatório completo",
     cloudConsent:
       "Nomes, números de telefone, e-mails e links são substituídos antes do envio. Não guardamos a sua conversa e o fornecedor não a usa para treino.",

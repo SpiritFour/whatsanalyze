@@ -276,6 +276,12 @@
     <div v-if="report.locked" class="report-card report-locked">
       <AppIcon name="mdi-lock-outline" size="28" color="#818cf8" />
       <strong>{{ t("toolsAi.lockedTitle") }}</strong>
+      <ul class="report-locked__pro">
+        <li v-for="n in 5" :key="n">
+          <AppIcon name="mdi-check-circle-outline" size="16" color="#21a68d" />
+          {{ t(`toolsAi.lockedPro${n}`) }}
+        </li>
+      </ul>
       <LandingButton
         :to="subscribeLink"
         @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
@@ -578,6 +584,19 @@ const coverageText = computed(() => {
   > :not(.report-locked__icon) {
     filter: blur(5px);
     user-select: none;
+  }
+}
+.report-locked__pro {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+  li {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
   }
 }
 .report-locked__icon {

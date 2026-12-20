@@ -1796,7 +1796,16 @@ export default {
       "You've used today's free preview. Subscribe for the full report, or try again tomorrow.",
     fallbackLocal:
       "No need to wait: run it on this device instead. It's free, and nothing leaves your device.",
-    lockedTitle: "The full report has more",
+    lockedTitle: "With Pro",
+    lockedPro1: "The full reading, across your whole chat",
+    lockedPro2: "The coach, for every question after it",
+    lockedPro3: "Reply help: what to write back",
+    lockedPro4: "The share picture of your reading",
+    lockedPro5: "Read it again later, as your chat goes on",
+    previewPartial:
+      "The preview reads part of this chat. The full reading reads all of it.",
+    previewPartialLong:
+      "The preview reads part of this chat. The full reading reads four times as much.",
     lockedButton: "Unlock the full report",
     cloudConsent:
       "Names, phone numbers, emails and links are replaced before sending. We don't store your chat, and the provider doesn't train on it.",

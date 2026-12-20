@@ -1439,7 +1439,16 @@ export default {
       "Hai già usato l'anteprima gratuita di oggi. Abbonati per il report completo o riprova domani.",
     fallbackLocal:
       "Non serve aspettare: avvia l'analisi su questo dispositivo. È gratis e nulla lascia il tuo dispositivo.",
-    lockedTitle: "Il report completo contiene di più",
+    lockedTitle: "Con Pro",
+    lockedPro1: "La lettura completa, su tutta la chat",
+    lockedPro2: "Il coach, per ogni domanda dopo",
+    lockedPro3: "Aiuto per rispondere: cosa scrivere",
+    lockedPro4: "L'immagine da condividere della tua lettura",
+    lockedPro5: "Rileggila più avanti, man mano che la chat continua",
+    previewPartial:
+      "L'anteprima legge una parte di questa chat. La lettura completa la legge tutta.",
+    previewPartialLong:
+      "L'anteprima legge una parte di questa chat. La lettura completa ne legge quattro volte tanto.",
     lockedButton: "Sblocca il report completo",
     cloudConsent:
       "Nomi, numeri di telefono, e-mail e link vengono sostituiti prima dell'invio. Non conserviamo la tua chat e il fornitore non la usa per l'addestramento.",

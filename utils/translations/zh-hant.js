@@ -1675,7 +1675,14 @@ export default {
       "你今天的免費預覽已用完。請訂閱以取得完整報告，或明天再試。",
     fallbackLocal:
       "不必等待：改在這台裝置上執行。它是免費的，而且內容不會離開你的裝置。",
-    lockedTitle: "完整報告還有更多內容",
+    lockedTitle: "Pro 包含",
+    lockedPro1: "完整解讀，涵蓋整個聊天",
+    lockedPro2: "教練，回答之後的每個問題",
+    lockedPro3: "回覆幫手：該回什麼",
+    lockedPro4: "你的解讀分享圖",
+    lockedPro5: "聊天繼續後，之後再讀一次",
+    previewPartial: "預覽只讀這段聊天的一部分。完整解讀會讀全部。",
+    previewPartialLong: "預覽只讀這段聊天的一部分。完整解讀會讀四倍的內容。",
     lockedButton: "解鎖完整報告",
     cloudConsent:
       "傳送前，姓名、電話號碼、電子郵件與連結都會被替換。我們不會儲存你的聊天，供應商也不會用它來訓練模型。",

@@ -121,6 +121,29 @@ test("the full reading quotes the chat, draws its numbers and says what to do @m
     await report.screenshot({ path: path.join(shots, `${tag}-full.png`) });
 });
 
+test("the cloud card says when the preview reads only part of the chat @mobile", async ({
+  page,
+}, info) => {
+  await page.goto("/tools/ai-chat-analyzer/");
+  const card = page.locator(".mode-card--featured");
+  const partial = card.getByText("The preview reads part of this chat");
+
+  // A short chat fits in the preview: no line.
+  await page
+    .locator("input.hidden-file-input")
+    .setInputFiles(path.join(__dirname, "../fixtures/chat_example.txt"));
+  await expect(card).toBeVisible();
+  await expect(partial).toHaveCount(0);
+
+  // The sample chat is longer than the preview reads.
+  await page.goto("/tools/ai-chat-analyzer/");
+  await page.locator("input.hidden-file-input").setInputFiles(CHAT);
+  await expect(partial).toHaveText(
+    "The preview reads part of this chat. The full reading reads all of it.",
+  );
+  await shot(card, `${info.project.name}-cloud-card-long`);
+});
+
 for (const arm of ["named", "filler"]) {
   test(`the preview's locked cards, ${arm} @mobile`, async ({ page }, info) => {
     await page.addInitScript(
@@ -147,6 +170,14 @@ for (const arm of ["named", "filler"]) {
     await expect(report.locator(".report-steps")).toHaveCount(0);
     await expect(report.locator(".badge")).toHaveCount(1);
     await expect(report.locator(".badge")).toContainText("Messages a week");
+    // The bottom box lists what Pro adds, in both arms.
+    const pro = report.locator(".report-locked__pro li");
+    await expect(pro).toHaveCount(5);
+    await expect(pro.nth(2)).toHaveText("Reply help: what to write back");
+    await shot(
+      report.locator(".report-locked"),
+      `${info.project.name}-locked-box-${arm}`,
+    );
     const named = report.getByText("A shared future");
     const person = report.locator(".report-card--locked .person-role");
     if (arm === "named") {

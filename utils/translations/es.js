@@ -1809,7 +1809,16 @@ export default {
       "Ya usaste la vista previa gratuita de hoy. Suscríbete para ver el informe completo o vuelve a intentarlo mañana.",
     fallbackLocal:
       "No hace falta esperar: ejecuta el análisis en este dispositivo. Es gratis y nada sale de tu dispositivo.",
-    lockedTitle: "El informe completo tiene más",
+    lockedTitle: "Con Pro",
+    lockedPro1: "La lectura completa, de todo tu chat",
+    lockedPro2: "El coach, para cada pregunta después",
+    lockedPro3: "Ayuda para responder: qué contestar",
+    lockedPro4: "La imagen para compartir tu lectura",
+    lockedPro5: "Vuelve a leerlo más adelante, a medida que sigue tu chat",
+    previewPartial:
+      "La vista previa lee una parte de este chat. La lectura completa lo lee entero.",
+    previewPartialLong:
+      "La vista previa lee una parte de este chat. La lectura completa lee cuatro veces más.",
     lockedButton: "Desbloquear el informe completo",
     cloudConsent:
       "Los nombres, teléfonos, correos y enlaces se sustituyen antes del envío. No guardamos tu chat y el proveedor no lo usa para entrenar.",

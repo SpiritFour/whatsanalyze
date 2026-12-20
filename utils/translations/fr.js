@@ -1459,7 +1459,16 @@ export default {
       "Vous avez déjà utilisé l'aperçu gratuit du jour. Abonnez-vous pour le rapport complet, ou réessayez demain.",
     fallbackLocal:
       "Inutile d'attendre : lancez plutôt l'analyse sur cet appareil. C'est gratuit, et rien ne quitte votre appareil.",
-    lockedTitle: "Le rapport complet contient plus",
+    lockedTitle: "Avec Pro",
+    lockedPro1: "La lecture complète, sur toute ta discussion",
+    lockedPro2: "Le coach, pour chaque question ensuite",
+    lockedPro3: "Aide à la réponse : quoi répondre",
+    lockedPro4: "L'image à partager de ta lecture",
+    lockedPro5: "Relis-la plus tard, quand ta discussion avance",
+    previewPartial:
+      "L'aperçu lit une partie de cette discussion. La lecture complète la lit en entier.",
+    previewPartialLong:
+      "L'aperçu lit une partie de cette discussion. La lecture complète en lit quatre fois plus.",
     lockedButton: "Débloquer le rapport complet",
     cloudConsent:
       "Les noms, numéros de téléphone, e-mails et liens sont remplacés avant l'envoi. Nous ne conservons pas votre conversation et le fournisseur ne s'en sert pas pour l'entraînement.",

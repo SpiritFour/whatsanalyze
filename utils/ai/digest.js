@@ -267,6 +267,9 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
     anonymize,
     messages: anonymized,
     sources,
+    // The whole transcript's length: more than a budget, and that budget
+    // reads only part of the chat.
+    chars: lines.join("\n").length,
     counts: sharedCounts(messages, aliasOf),
   };
 }

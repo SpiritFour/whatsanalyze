@@ -1823,7 +1823,16 @@ export default {
       "Du hast die kostenlose Vorschau für heute schon genutzt. Abonniere für den vollständigen Bericht oder versuch es morgen wieder.",
     fallbackLocal:
       "Du musst nicht warten: Führ die Analyse stattdessen auf diesem Gerät aus. Das ist kostenlos, und nichts verlässt dein Gerät.",
-    lockedTitle: "Der vollständige Bericht enthält mehr",
+    lockedTitle: "Mit Pro",
+    lockedPro1: "Die ganze Auswertung, über deinen ganzen Chat",
+    lockedPro2: "Der Coach, für jede Frage danach",
+    lockedPro3: "Antworthilfe: was du zurückschreibst",
+    lockedPro4: "Das Teilbild deiner Auswertung",
+    lockedPro5: "Lies ihn später wieder, wenn dein Chat weitergeht",
+    previewPartial:
+      "Die Vorschau liest einen Teil dieses Chats. Die ganze Auswertung liest alles.",
+    previewPartialLong:
+      "Die Vorschau liest einen Teil dieses Chats. Die ganze Auswertung liest viermal so viel.",
     lockedButton: "Vollständigen Bericht freischalten",
     cloudConsent:
       "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
