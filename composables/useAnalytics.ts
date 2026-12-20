@@ -10,6 +10,7 @@
  * Analytics' event_category/event_label vocabulary that GA4 has no use for —
  * ten components fired both and every action was counted twice.
  */
+import { storedPreviewArm } from "~/utils/ai/previewTest";
 import {
   CURRENCY,
   INTRO_PRICE,
@@ -337,11 +338,17 @@ export const analyticsEcommerce = {
       (options.checkoutType === "subscription"
         ? ITEM_PRO_SUBSCRIPTION
         : ITEM_FULL_PDF);
+    const sourcePage = options.sourcePage
+      ? cleanPath(options.sourcePage)
+      : undefined;
     const params = {
       checkout_type: options.checkoutType,
       origin: options.source,
-      source_page: options.sourcePage
-        ? cleanPath(options.sourcePage)
+      source_page: sourcePage,
+      // The visitor's group in the AI preview test, for a checkout that
+      // came from the AI analyzer (utils/ai/previewTest.js).
+      arm: sourcePage?.includes("ai-chat-analyzer")
+        ? (storedPreviewArm() ?? undefined)
         : undefined,
       currency: CURRENCY,
       value: item.price,
@@ -629,13 +636,49 @@ export const analyticsTools = {
    * A reading came on screen: the free preview (with how many cards it left
    * out) or the full one, and whether it is the re-run after subscribing.
    */
-  aiReportViewed(mode: AiMode, afterUpgrade: boolean, sectionsLocked: number) {
+  aiReportViewed(
+    mode: AiMode,
+    afterUpgrade: boolean,
+    sectionsLocked: number,
+    arm?: string | null,
+  ) {
     trackEvent("ai_report_viewed", {
       ai_mode: mode,
       preview: mode === "preview",
       after_upgrade: afterUpgrade,
       sections_locked: sectionsLocked,
+      // The preview test's group (utils/ai/previewTest.js), on a preview.
+      arm: arm ?? undefined,
     });
+  },
+
+  /**
+   * The visitor's group in the AI preview test (utils/ai/previewTest.js):
+   * kept as the user property `ai_preview_test`, and sent as an event when
+   * it is first drawn.
+   */
+  aiPreviewTest(test: string, arm: string, assigned: boolean) {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_preview_test: arm });
+    if (assigned) trackEvent("ai_preview_test_assigned", { test, arm });
+  },
+
+  /**
+   * A message a reading quotes, opened in the chat. `section`: answer,
+   * dynamics, topics or highlights.
+   */
+  aiReadingQuoteOpen(section: string) {
+    trackEvent("ai_reading_quote_open", { section });
+  },
+
+  /** "Ask the coach" in a reading's next steps: the coach opens, asked. */
+  aiReadingCoachStep() {
+    trackEvent("ai_reading_coach_step", {});
+  },
+
+  /** "Remind me in 4 weeks" in a reading's next steps, with the number watched. */
+  aiReadingRemind(badge: string) {
+    trackEvent("ai_reading_remind", { badge });
   },
 
   /** The end of that reading scrolled into view. */
@@ -873,10 +916,13 @@ export const analyticsTools = {
       | "whole_chat"
       | "saved_chat"
       | "other",
+    /** The AI preview test's group, for a subscribe from a preview. */
+    arm?: string | null,
   ) {
     trackEvent("tool_cta_click", {
       tool_name: toolName,
       cta_type: ctaType,
+      arm: arm ?? undefined,
     });
   },
 };

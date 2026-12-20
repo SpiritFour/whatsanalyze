@@ -10,6 +10,7 @@ import {
   buildPrompt,
   checkCitations,
   coachOutcome,
+  keepSentCites,
   sentMessageIds,
   withoutCitations,
 } from "../src/ai/insights.ts";
@@ -57,7 +58,7 @@ test("the report is told the background, and not to quote it as the chat", () =>
   });
   assertBackground(system);
   // Background only: no question, so no answer.
-  assert.match(system, /Leave "answer" empty/);
+  assert.match(system, /Leave "answer" and "answerWhy" empty/);
   // The excerpts stay the chat's own, with nothing of the reader's mixed in.
   assert.ok(!prompt.includes(BACKGROUND));
   assert.ok(prompt.includes(digest.transcript));
@@ -571,4 +572,68 @@ test("a pasted message gets its own prompt: no chat, no placeholders", () => {
       content: "Write my reply, in the language of their message.",
     },
   ]);
+});
+
+test("a reading cites message IDs only when its lines carry them, and gets the counted facts", () => {
+  const withIds = {
+    ...digest,
+    transcript:
+      "[m0] 2026-01-01 12:00 Person A: hi\n[m1] 2026-01-01 12:05 Person B: hey",
+  };
+  const cited = buildPrompt(
+    withIds,
+    "en",
+    undefined,
+    undefined,
+    "Who starts: Person A 80%",
+  );
+  assert.match(cited.system, /In every "cites" field/);
+  assert.match(cited.system, /Point a dynamic's "badge"/);
+  assert.match(cited.prompt, /each line starting with its message ID/);
+  assert.match(cited.prompt, /Counted by code[^]*Person A 80%/);
+
+  const plain = buildPrompt(digest, "en");
+  assert.match(
+    plain.system,
+    /Leave every "cites" and "highlightCites" list empty/,
+  );
+  assert.match(plain.system, /Set every "badge" and "watchBadge" to "none"/);
+  assert.doesNotMatch(plain.prompt, /Counted by code/);
+  // Notes carry no IDs, whatever the transcript has.
+  assert.doesNotMatch(
+    buildPrompt(withIds, "en", ["note"]).system,
+    /In every "cites" field/,
+  );
+});
+
+test("keepSentCites keeps sent IDs only, at most two per point, and counts the rest", () => {
+  const sent = new Set(["m1", "m2", "m3"]);
+  const reading = {
+    answer: "a",
+    answerWhy: [{ point: "p", cites: ["m1", "M2", "m3", "m9"] }],
+    summary: "s",
+    vibe: "v",
+    topics: [
+      { title: "t", description: "d", cites: ["m9"] },
+      { title: "u", description: "d", cites: ["m1", "m2"] },
+    ],
+    people: [],
+    dynamics: [
+      { title: "t", description: "d", cites: ["m2", "m2"], badge: "starts" },
+    ],
+    highlights: ["h1", "h2"],
+    highlightCites: [["m3"]],
+    nextSteps: { try: "", ask: "", watch: "", watchBadge: "none" },
+  };
+  const { insights, cited, dropped } = keepSentCites(reading, sent);
+  assert.deepEqual(insights.answerWhy[0].cites, ["m1", "m2"]);
+  assert.deepEqual(insights.topics[0].cites, []);
+  // One message per topic.
+  assert.deepEqual(insights.topics[1].cites, ["m1"]);
+  assert.deepEqual(insights.dynamics[0].cites, ["m2"]);
+  assert.equal(insights.dynamics[0].badge, "starts");
+  // One list per highlight, even where the model left one out.
+  assert.deepEqual(insights.highlightCites, [["m3"], []]);
+  assert.equal(cited, 5);
+  assert.equal(dropped, 5);
 });

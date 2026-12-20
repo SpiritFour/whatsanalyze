@@ -493,7 +493,15 @@
             {{ t("toolsAi.sampleOwnChat") }}
           </button>
         </div>
-        <AiReport v-if="report" :report="report" />
+        <AiReport
+          v-if="report"
+          :report="report"
+          :live="!!coach"
+          :me="me"
+          :arm="locked ? previewArm : null"
+          @quote="coach?.openCitation($event, true)"
+          @ask="coach?.prefill($event)"
+        />
         <AiReadingRating
           v-if="report && !isSample && fresh"
           :key="report.insights.summary"
@@ -530,6 +538,7 @@
              preview it runs in the cloud on a few free replies a day. -->
         <AiCoach
           v-if="messages && ranOn && (ranOn === 'cloud' || localModel)"
+          ref="coach"
           :key="report?.insights.summary"
           :chat="messages"
           :mode="ranOn"
@@ -740,6 +749,10 @@ import {
   type LocalUnavailable,
 } from "~/utils/ai/localModel";
 import { onDeviceLanguage, sampleLanguage } from "~/utils/ai/languages";
+import { readingQuotes, sentIds } from "~/utils/ai/ask/citations";
+import { factsText, namedFacts, readingFacts } from "~/utils/ai/readingFacts";
+import { PREVIEW_TEST, assignPreviewArm } from "~/utils/ai/previewTest";
+import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { rateWindow } from "~/utils/ai/loadProgress";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -1034,6 +1047,31 @@ const reportAsked = ref<AiReportData["asked"]>(null);
 const reportLanguage = ref<AiLanguage | null>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
+/** The messages the reading quotes, and the numbers its badges draw. */
+const quotes = shallowRef<AiReportData["quotes"]>(null);
+const facts = shallowRef<AiReportData["facts"]>(null);
+/**
+ * The visitor's group in the preview test (utils/ai/previewTest.js), drawn
+ * when their first preview comes on screen, before it renders.
+ */
+const previewArm = ref<string | null>(null);
+watch(
+  locked,
+  (shown) => {
+    if (!shown || previewArm.value) return;
+    const { arm, assigned } = assignPreviewArm({
+      search: window.location.search,
+    });
+    previewArm.value = arm;
+    analyticsTools.aiPreviewTest(PREVIEW_TEST, arm, assigned);
+  },
+  { flush: "sync" },
+);
+/** The coach under the reading: where a quote opens and a question goes. */
+const coach = ref<{
+  openCitation: (_id: string, _fromReading?: boolean) => void;
+  prefill: (_text: string) => void;
+} | null>(null);
 /** What the share picture is drawn from, for the reading on screen. */
 const imageCard = shallowRef<ImageCard | null>(null);
 /** The share picture made of the reading on screen, kept with it. */
@@ -1113,16 +1151,21 @@ watch(
         : (ranOn.value ?? "cloud");
     const afterUpgrade = upgrading;
     upgrading = false;
-    const sectionsLocked = Object.values(locked.value ?? {}).reduce(
-      (sum, n) => sum + n,
-      0,
-    );
+    const { people, dynamics, topics, highlights } = locked.value ?? {};
+    const sectionsLocked =
+      (people ?? 0) + (dynamics ?? 0) + (topics ?? 0) + (highlights ?? 0);
+    const arm = locked.value ? previewArm.value : null;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === section) {
           if (!entry.isIntersecting) continue;
           observer.unobserve(section);
-          analyticsTools.aiReportViewed(mode, afterUpgrade, sectionsLocked);
+          analyticsTools.aiReportViewed(
+            mode,
+            afterUpgrade,
+            sectionsLocked,
+            arm,
+          );
           continue;
         }
         // The end must stay on screen a moment: right after the reading
@@ -1159,6 +1202,8 @@ const report = computed<AiReportData | null>(() =>
         coverage: coverage.value,
         locked: locked.value,
         imageCard: imageCard.value,
+        quotes: quotes.value,
+        facts: facts.value,
       }
     : null,
 );
@@ -1277,6 +1322,8 @@ function showReport(r: AiReportData) {
   ranOn.value = r.ranOn;
   coverage.value = r.coverage ?? null;
   locked.value = r.locked ?? null;
+  quotes.value = r.quotes ?? null;
+  facts.value = r.facts ?? null;
 }
 
 function showReading(reading: SavedReading) {
@@ -1473,6 +1520,7 @@ const previewDigest = computed(() => {
       isSubscriptionValid.value
         ? CLOUD_TRANSCRIPT_CHARS
         : PREVIEW_TRANSCRIPT_CHARS,
+      { ids: true },
     );
   } catch {
     return null;
@@ -1484,9 +1532,24 @@ const previewDigest = computed(() => {
  */
 const cloudPreview = computed(() => {
   if (!previewDigest.value) return "";
-  const { digest, names, anonymize } = previewDigest.value;
+  const {
+    digest,
+    names,
+    anonymize,
+    messages: anonymized,
+  } = previewDigest.value;
   return JSON.stringify(
-    { ...digest, language: language.value, ask: askFor(names, anonymize) },
+    {
+      ...digest,
+      language: language.value,
+      ask: askFor(names, anonymize),
+      facts: factsText(
+        readingFacts(
+          anonymized,
+          digest.participants.map((p) => p.alias),
+        ),
+      ),
+    },
     null,
     2,
   );
@@ -1753,6 +1816,10 @@ function cancelAutoSend() {
 }
 onBeforeUnmount(() => clearInterval(autoTimer));
 
+const whoAreYou = useWhoAreYou();
+/** The chat "Which one are you?" was asked for on this page. */
+let meAskedFor: unknown = null;
+
 /** `via` "fallback": the cloud, offered when the on-device AI couldn't. */
 async function run(mode: Mode, via?: "fallback") {
   if (!messages.value) return;
@@ -1764,6 +1831,27 @@ async function run(mode: Mode, via?: "fallback") {
   }
   if (mode === "cloud" && !isSubscriptionValid.value && showKeptPreview()) {
     return;
+  }
+  // Still in the click: Firefox asks the visitor, and only then.
+  if (mode === "local") keepModelCached();
+  // "Which one are you?" before the reading, once per chat, so it talks to
+  // them and the next steps are theirs: unless the saved chat knows, or it
+  // was just asked after the upload.
+  if (
+    !me.value &&
+    !isSample.value &&
+    meAskedFor !== messages.value &&
+    !whoAreYou.asked(peopleOf(messages.value).people)
+  ) {
+    meAskedFor = messages.value;
+    const chat = messages.value;
+    const picked = await whoAreYou.ask({
+      ...peopleOf(chat),
+      chatId: savedId.value,
+      surface: "tool_ai",
+    });
+    if (messages.value !== chat) return;
+    if (picked) me.value = picked;
   }
   running.value = mode;
   // On-device starts with the download, or with preparing a model that is
@@ -1781,8 +1869,6 @@ async function run(mode: Mode, via?: "fallback") {
   errorKey.value = null;
   errorMode.value = null;
   localCrashed.value = false;
-  // Still in the click: Firefox asks the visitor, and only then.
-  if (mode === "local") keepModelCached();
   const preview = mode === "cloud" && !isSubscriptionValid.value;
   const trackedMode = preview ? "preview" : mode;
   const startedAt = performance.now();
@@ -1823,6 +1909,7 @@ async function run(mode: Mode, via?: "fallback") {
       names,
       anonymize,
       messages: anonymized,
+      sources,
       counts,
     } = buildDigest(
       messages.value,
@@ -1831,7 +1918,16 @@ async function run(mode: Mode, via?: "fallback") {
         : mode === "cloud"
           ? CLOUD_TRANSCRIPT_CHARS
           : localTranscriptChars(localModel.value!),
+      // The cloud's reading cites messages by these IDs.
+      { ids: mode === "cloud" },
     );
+    const counted =
+      mode === "cloud"
+        ? readingFacts(
+            anonymized,
+            digest.participants.map((p) => p.alias),
+          )
+        : null;
     const ask = askFor(names, anonymize);
     let result: ChatInsights;
     let read = countLines(digest.transcript);
@@ -1843,10 +1939,12 @@ async function run(mode: Mode, via?: "fallback") {
         digest,
         language.value,
         ask,
+        factsText(counted),
       );
       result = cloud.insights;
       if (cloud.allowance) allowance.value = cloud.allowance;
-      locked.value = cloud.locked;
+      // Locked cards' titles name people too.
+      locked.value = cloud.locked && restoreNames(cloud.locked, names);
     } else {
       const local = await analyzeLocally(
         localModel.value!,
@@ -1879,6 +1977,12 @@ async function run(mode: Mode, via?: "fallback") {
       mode === "cloud"
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
+    // The real messages behind the IDs that were sent; the rest is dropped.
+    quotes.value =
+      mode === "cloud"
+        ? readingQuotes(result, sentIds(digest.transcript), sources)
+        : null;
+    facts.value = namedFacts(counted, names);
     insights.value = tidyInsights(restoreNames(result, names));
     freshInsights.value = insights.value;
     // The share picture is drawn from the cloud's own words, before the
@@ -2025,6 +2129,8 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   };
   ranOn.value = mode;
   locked.value = null;
+  quotes.value = null;
+  facts.value = null;
   saveReport();
   analyticsTools.aiFinished(tracked, performance.now() - startedAt, from);
   await nextTick();

@@ -35,6 +35,7 @@ import {
   checkCitations,
   coachOutcome,
   insightsSchema,
+  keepSentCites,
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
@@ -206,6 +207,8 @@ const requestSchema = z.object({
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
     }),
   ),
+  // Counted on the device over every message (utils/ai/readingFacts.js).
+  facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
 });
 
 export function languageModel(spec: string, apiKey: string): LanguageModel {
@@ -461,7 +464,7 @@ export const analyzeChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed analysis request");
     }
-    const { language, digest, ask, client } = parsed.data;
+    const { language, digest, ask, client, facts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
     const preview = caller.kind === "preview";
     // The page already sends this much; this holds for a client that doesn't.
@@ -507,7 +510,13 @@ export const analyzeChatAi = onCall(
 
     const startedAt = Date.now();
     try {
-      const { system, prompt } = buildPrompt(digest, language, undefined, ask);
+      const { system, prompt } = buildPrompt(
+        digest,
+        language,
+        undefined,
+        ask,
+        facts,
+      );
       const { output, usage } = await generateText({
         model: languageModel(model, aiApiKey.value()),
         system,
@@ -525,6 +534,9 @@ export const analyzeChatAi = onCall(
           anthropic: { effort: aiReasoningEffort.value() },
         },
       });
+      // Only cited messages that were sent: counted, never the text, so how
+      // often the model makes up a source can be watched.
+      const checked = keepSentCites(output, sentMessageIds(digest.transcript));
       logger.info("AI analysis done", {
         model,
         preview,
@@ -535,10 +547,13 @@ export const analyzeChatAi = onCall(
         effort: aiReasoningEffort.value(),
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
+        facts: !!facts,
+        cited: checked.cited,
+        droppedCitations: checked.dropped,
       });
-      if (preview) return { model, ...toPreview(output) };
+      if (preview) return { model, ...toPreview(checked.insights) };
       return {
-        insights: output,
+        insights: checked.insights,
         model,
         remaining,
         limit: dailyLimit(caller),

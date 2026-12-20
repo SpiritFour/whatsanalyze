@@ -151,6 +151,8 @@ const day = (d) => stamp(d).slice(0, 10);
 /**
  * @param {import("~/composables/useChatTool").ChatMessage[]} messages
  * @param {number} maxChars transcript budget
+ * @param {{ ids?: boolean }} [options] `ids`: each transcript line starts
+ *   with its message ID ("[m412] …"), for a reading that cites them
  * @returns {{ digest: import("~/functions/src/ai/insights").ChatDigest,
  *   names: Record<string, string>, anonymize: (text: string) => string,
  *   messages: { t: number, a: string, x: string }[] }}
@@ -163,7 +165,7 @@ const day = (d) => stamp(d).slice(0, 10);
  *   is who starts conversations and the average reply, as the results
  *   page counts them (see sharedCounts).
  */
-export function buildDigest(messages, maxChars) {
+export function buildDigest(messages, maxChars, { ids = false } = {}) {
   const spoken = participantMessages(messages);
   if (!spoken.length) throw new Error("no_messages");
 
@@ -237,8 +239,13 @@ export function buildDigest(messages, maxChars) {
       .trim();
     if (!text || m.attachment || MEDIA_PLACEHOLDER.test(text)) continue;
     const x = scrub(text);
-    lines.push(`${stamp(m.date)} ${aliasOf.get(m.author)}: ${x}`);
-    anonymized.push({ t: m.date.getTime(), a: aliasOf.get(m.author), x });
+    const entry = { t: m.date.getTime(), a: aliasOf.get(m.author), x };
+    lines.push(
+      ids
+        ? idLine(entry, anonymized.length)
+        : `${stamp(m.date)} ${aliasOf.get(m.author)}: ${x}`,
+    );
+    anonymized.push(entry);
     sources.push(m);
   }
   if (!lines.length) throw new Error("no_messages");
@@ -416,19 +423,37 @@ export function tidyInsights(insights) {
       })
       .slice(0, max);
   };
-  const items = (list, max) =>
+  const ids = (list) =>
+    Array.isArray(list) ? list.filter((id) => typeof id === "string") : [];
+  const items = (list, max, extra = () => ({})) =>
     unique(
       (list ?? [])
         .map((i) => ({
           title: text(i.title),
           description: text(i.description),
+          cites: ids(i.cites),
+          ...extra(i),
         }))
         .filter((i) => i.description),
       (i) => i.description,
       max,
     );
+  // Highlights stay plain strings; their citations sit beside them.
+  const highlights = unique(
+    (insights.highlights ?? []).map((h, i) => ({
+      text: text(h),
+      cites: ids(insights.highlightCites?.[i]),
+    })),
+    (h) => h.text,
+    3,
+  );
+  const steps = insights.nextSteps;
   return {
     answer: text(insights.answer),
+    answerWhy: (insights.answerWhy ?? [])
+      .map((w) => ({ point: text(w?.point), cites: ids(w?.cites) }))
+      .filter((w) => w.point)
+      .slice(0, 4),
     summary: text(insights.summary),
     vibe: text(insights.vibe),
     topics: items(insights.topics, 5),
@@ -443,7 +468,17 @@ export function tidyInsights(insights) {
       (p) => p.name,
       8,
     ),
-    dynamics: items(insights.dynamics, 4),
-    highlights: unique((insights.highlights ?? []).map(text), (h) => h, 3),
+    dynamics: items(insights.dynamics, 4, (i) => ({
+      badge: typeof i.badge === "string" ? i.badge : "none",
+    })),
+    highlights: highlights.map((h) => h.text),
+    highlightCites: highlights.map((h) => h.cites),
+    nextSteps: {
+      try: text(steps?.try),
+      ask: text(steps?.ask),
+      watch: text(steps?.watch),
+      watchBadge:
+        typeof steps?.watchBadge === "string" ? steps.watchBadge : "none",
+    },
   };
 }

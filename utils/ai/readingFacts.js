@@ -1,0 +1,185 @@
+import { conversations } from "./onDevice/facts.js";
+
+/**
+ * The numbers a cloud reading's badges show, earlier against the last three
+ * months: who starts conversations, how fast each person replies, and
+ * messages a week. Counted here over every message, so the badge the page
+ * draws and the sentence the model writes rest on the same numbers
+ * (`factsText` goes into the prompt; insights.ts BADGES).
+ *
+ * Plain JS for Jest. A message is `{ t, a, x }` (utils/ai/digest.js).
+ */
+
+const DAY = 864e5;
+/** "Lately": the last 90 days of the chat. */
+const RECENT_DAYS = 90;
+/** Too little before that to say "earlier": no then-and-now. */
+const MIN_EARLIER_MESSAGES = 30;
+/** Replies slower than this are a new start, not an answer. */
+const REPLY_CAP_MS = 12 * 60 * 60 * 1000;
+/** Points on the messages-a-week line. */
+const MAX_POINTS = 26;
+/** People the badges name; a bigger group's quieter rest is left out. */
+const MAX_PEOPLE = 3;
+
+const median = (xs) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+/** Each person's share of the conversations started in `messages`. */
+function startShares(messages, people) {
+  const starts = new Map(people.map((p) => [p, 0]));
+  const convs = conversations(messages);
+  for (const c of convs) {
+    const a = messages[c.start].a;
+    if (starts.has(a)) starts.set(a, starts.get(a) + 1);
+  }
+  if (!convs.length) return null;
+  return Object.fromEntries(
+    people.map((p) => [p, Math.round((starts.get(p) / convs.length) * 100)]),
+  );
+}
+
+/** Each person's median reply time in `messages`, null without replies. */
+function replyMedians(messages, people) {
+  const gaps = new Map(people.map((p) => [p, []]));
+  for (let i = 1; i < messages.length; i++) {
+    const m = messages[i];
+    const gap = m.t - messages[i - 1].t;
+    if (messages[i - 1].a !== m.a && gap < REPLY_CAP_MS && gaps.has(m.a)) {
+      gaps.get(m.a).push(gap);
+    }
+  }
+  return Object.fromEntries(people.map((p) => [p, median(gaps.get(p))]));
+}
+
+/**
+ * @param {{ t: number, a: string, x: string }[]} messages oldest first
+ * @param {string[]} aliases participants, most active first
+ * @returns {null | {
+ *   people: string[],
+ *   recentFrom: number,
+ *   starts: { earlier: Record<string, number> | null,
+ *     recent: Record<string, number> | null },
+ *   reply: Record<string, { earlier: number | null, recent: number | null }>,
+ *   weekly: { earlier: number | null, recent: number, series: number[] },
+ * }} starts in percent, replies in ms, weekly in messages a week
+ */
+export function readingFacts(messages, aliases) {
+  if (messages.length < 2) return null;
+  const people = aliases.slice(0, MAX_PEOPLE);
+  const first = messages[0].t;
+  const last = messages[messages.length - 1].t;
+  const recentFrom = last - RECENT_DAYS * DAY;
+  const cut = messages.findIndex((m) => m.t >= recentFrom);
+  const earlier = cut >= MIN_EARLIER_MESSAGES ? messages.slice(0, cut) : null;
+  const recent = earlier ? messages.slice(cut) : messages;
+
+  const earlierReply = earlier ? replyMedians(earlier, people) : null;
+  const recentReply = replyMedians(recent, people);
+
+  // Messages a week over the whole chat, in at most MAX_POINTS even steps.
+  const span = Math.max(DAY, last - first);
+  const points = Math.max(
+    1,
+    Math.min(MAX_POINTS, Math.round(span / (7 * DAY))),
+  );
+  const step = span / points;
+  const counts = new Array(points).fill(0);
+  for (const m of messages) {
+    counts[Math.min(points - 1, Math.floor((m.t - first) / step))] += 1;
+  }
+  const perWeek = (n, ms) => Math.round((n / Math.max(ms, DAY)) * 7 * DAY);
+
+  return {
+    people,
+    recentFrom,
+    starts: {
+      earlier: earlier ? startShares(earlier, people) : null,
+      recent: startShares(recent, people),
+    },
+    reply: Object.fromEntries(
+      people.map((p) => [
+        p,
+        { earlier: earlierReply?.[p] ?? null, recent: recentReply[p] },
+      ]),
+    ),
+    weekly: {
+      earlier: earlier ? perWeek(earlier.length, recentFrom - first) : null,
+      recent: perWeek(recent.length, Math.min(span, RECENT_DAYS * DAY)),
+      series: counts.map((n) => perWeek(n, step)),
+    },
+  };
+}
+
+/** "4 min", "3 h", "2 days": a reply time as a person would say it. */
+export function duration(ms) {
+  if (ms === null || ms === undefined) return null;
+  const min = ms / 60_000;
+  if (min < 1) return "under 1 min";
+  if (min < 90) return `${Math.round(min)} min`;
+  const hours = min / 60;
+  if (hours < 36) return `${Math.round(hours)} h`;
+  return `${Math.round(hours / 24)} days`;
+}
+
+/** The facts as the prompt gets them: English, in placeholders. */
+export function factsText(facts) {
+  if (!facts) return "";
+  const { earlier, recent } = facts.starts;
+  const shares = (s) => facts.people.map((p) => `${p} ${s[p]}%`).join(", ");
+  const then = earlier ? "earlier" : "overall";
+  const lines = [
+    `Who starts conversations (a pause of 3 hours starts a new one): ${[
+      earlier && `earlier ${shares(earlier)}`,
+      recent && `${earlier ? "last 3 months " : ""}${shares(recent)}`,
+    ]
+      .filter(Boolean)
+      .join("; ")}.`,
+    `Typical (median) reply time: ${facts.people
+      .map((p) => {
+        const r = facts.reply[p];
+        const now = duration(r.recent);
+        const before = duration(r.earlier);
+        if (!now) return `${p} unknown`;
+        return before
+          ? `${p} ${before} earlier, ${now} in the last 3 months`
+          : `${p} ${now}`;
+      })
+      .join("; ")}.`,
+    `Messages a week: ${
+      facts.weekly.earlier !== null
+        ? `${facts.weekly.earlier} earlier, ${facts.weekly.recent} in the last 3 months`
+        : `${facts.weekly.recent} ${then}`
+    }.`,
+  ];
+  return lines.join("\n");
+}
+
+/**
+ * The facts as a report keeps them: names instead of placeholders, so the
+ * badges read the same in a share link or a saved reading.
+ *
+ * @param {ReturnType<typeof readingFacts>} facts
+ * @param {Record<string, string>} names placeholder → real name
+ */
+export function namedFacts(facts, names) {
+  if (!facts) return null;
+  const name = (alias) => names[alias] ?? alias;
+  const rename = (record) =>
+    record
+      ? Object.fromEntries(Object.entries(record).map(([k, v]) => [name(k), v]))
+      : null;
+  return {
+    ...facts,
+    people: facts.people.map(name),
+    starts: {
+      earlier: rename(facts.starts.earlier),
+      recent: rename(facts.starts.recent),
+    },
+    reply: rename(facts.reply),
+  };
+}

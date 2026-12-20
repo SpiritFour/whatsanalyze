@@ -101,18 +101,53 @@ export const MAX_QUESTION_CHARS = 300;
 /** A few sentences: enough for who they are to each other and what happened. */
 export const MAX_BACKGROUND_CHARS = 500;
 
+/**
+ * The messages a point rests on, by the IDs its transcript lines start with
+ * ("[m412] …"). The model never writes a quote itself: the page shows the
+ * real message, and drops any ID that wasn't sent (keepSentCites).
+ */
+const cites = z
+  .array(z.string())
+  .describe(
+    'The IDs (like "m12") of the 1-2 messages that show this best, copied exactly from the transcript lines. [] if the lines carry no IDs or none fits.',
+  );
+
+/** Most messages quoted under any one point of a reading. */
+export const MAX_READING_CITES = 2;
+
+/**
+ * The counted facts a dynamic or the "watch" step can point at. The page
+ * draws each one from its own numbers (utils/ai/readingFacts.js); the model
+ * only says which fits.
+ */
+export const BADGES = ["starts", "reply", "weekly", "none"] as const;
+export type Badge = (typeof BADGES)[number];
+
 const item = z.object({
   title: z.string().describe("A few words"),
   description: z
     .string()
     .describe("One or two sentences with a concrete detail from the chat"),
+  cites,
 });
 
 export const insightsSchema = z.object({
   answer: z
     .string()
     .describe(
-      "Only if the reader asked a question: a direct, honest and kind answer in 3-6 sentences, backed by specific moments from the chat. Otherwise an empty string.",
+      "Only if the reader asked a question: a direct, honest and kind answer in 3-4 sentences. Otherwise an empty string.",
+    ),
+  answerWhy: z
+    .array(
+      z.object({
+        point: z
+          .string()
+          .describe("One short sentence: one reason behind the answer"),
+        cites,
+      }),
+    )
+    .describe(
+      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one, backed by the chat or the counted facts. Otherwise [].",
     ),
   summary: z
     .string()
@@ -123,7 +158,7 @@ export const insightsSchema = z.object({
   topics: z
     .array(item)
     .describe(
-      "3-5 distinct subjects they talk about, each named after what it is about. A topic is a subject, never one person's messages.",
+      "Exactly 2 distinct subjects they talk about, each named after what it is about, each with 1 cited message. A topic is a subject, never one person's messages.",
     ),
   people: z
     .array(
@@ -145,7 +180,15 @@ export const insightsSchema = z.object({
     )
     .describe("One entry per participant, at most 8"),
   dynamics: z
-    .array(item)
+    .array(
+      item.extend({
+        badge: z
+          .enum(BADGES)
+          .describe(
+            'The counted fact this observation is about, which the page draws next to it: "starts" (who starts conversations), "reply" (reply times), "weekly" (messages a week), or "none". Each at most once across all dynamics.',
+          ),
+      }),
+    )
     .describe(
       "2-4 observations about how they interact, each about a different aspect: who initiates, balance, warmth, humour, conflict",
     ),
@@ -154,6 +197,33 @@ export const insightsSchema = z.object({
     .describe(
       "2-3 specific memorable, funny or touching moments, each saying what actually happened",
     ),
+  highlightCites: z
+    .array(cites)
+    .describe(
+      "One entry per highlight, in the same order: the IDs of the 1-2 messages where it happens.",
+    ),
+  nextSteps: z
+    .object({
+      try: z
+        .string()
+        .describe(
+          "One concrete, gentle thing the reader could try this week, following from a pattern above. One sentence.",
+        ),
+      ask: z
+        .string()
+        .describe(
+          "One question the reader could ask a coach about this chat, in their own voice (first person), one sentence.",
+        ),
+      watch: z
+        .string()
+        .describe(
+          "One sentence on one counted fact to keep an eye on: if things change, this number moves first.",
+        ),
+      watchBadge: z
+        .enum(BADGES)
+        .describe('The counted fact the "watch" sentence is about'),
+    })
+    .describe('"What to do with this": exactly these three steps'),
 });
 
 export type ChatInsights = z.infer<typeof insightsSchema>;
@@ -212,7 +282,9 @@ export function buildPrompt(
   language: AiLanguage,
   notes?: string[],
   ask?: AiAsk,
+  facts?: string,
 ): { system: string; prompt: string } {
+  const cite = !notes && LINE_ID_TEST.test(digest.transcript);
   const system = [
     "You analyze exported WhatsApp chats for the people who took part in them.",
     "Be specific: name concrete things that happen in the chat. No generic relationship advice.",
@@ -223,7 +295,13 @@ export function buildPrompt(
     ...askLines(ask),
     ask?.question
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."
-      : 'Leave "answer" empty.',
+      : 'Leave "answer" and "answerWhy" empty.',
+    cite
+      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them."
+      : 'Leave every "cites" and "highlightCites" list empty.',
+    facts
+      ? 'Use the counted facts as given and never contradict them. Point a dynamic\'s "badge" and "watchBadge" at the fact they are about; the page draws that number.'
+      : 'Set every "badge" and "watchBadge" to "none".',
     `Write every field in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
 
@@ -233,13 +311,20 @@ export function buildPrompt(
         notes.map((n, i) => `Part ${i + 1}:\n${n}`).join("\n\n"),
       ]
     : [
-        "Excerpts sampled across the whole chat, oldest first:",
+        cite
+          ? "Excerpts sampled across the whole chat, oldest first, each line starting with its message ID:"
+          : "Excerpts sampled across the whole chat, oldest first:",
         digest.transcript,
       ];
+  const counted = facts
+    ? [
+        `Counted by code over every message of the chat (exact, unlike the excerpts):\n${facts}`,
+      ]
+    : [];
 
   return {
     system: wellFormed(system),
-    prompt: wellFormed([...overview(digest), ...body].join("\n\n")),
+    prompt: wellFormed([...overview(digest), ...counted, ...body].join("\n\n")),
   };
 }
 
@@ -373,6 +458,7 @@ export const messageId = (index: number) => `m${index}`;
 export const messageIndex = (id: string) => Number(id.slice(1));
 
 const LINE_ID = /^\[(m\d{1,7})\] /gm;
+const LINE_ID_TEST = /^\[m\d{1,7}\] /m;
 
 /** The IDs the lines of these excerpts start with: what was sent. */
 export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
@@ -381,6 +467,48 @@ export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
     for (const match of (text ?? "").matchAll(LINE_ID)) ids.add(match[1]);
   }
   return ids;
+}
+
+/**
+ * A reading with only the cited IDs that were sent, at most
+ * MAX_READING_CITES per point (one per topic); the rest is the model's
+ * invention. Fields
+ * a reading from before citations lacks stay missing.
+ */
+export function keepSentCites(
+  insights: ChatInsights,
+  sent: Set<string>,
+): { insights: ChatInsights; cited: number; dropped: number } {
+  let cited = 0;
+  let dropped = 0;
+  const keep = (ids: string[] | undefined, max = MAX_READING_CITES) => {
+    if (!Array.isArray(ids)) return [];
+    const kept = [...new Set(ids.map((id) => String(id).toLowerCase()))]
+      .filter((id) => sent.has(id))
+      .slice(0, max);
+    cited += kept.length;
+    dropped += ids.length - kept.length;
+    return kept;
+  };
+  const withCites = <T extends { cites?: string[] }>(
+    list: T[] | undefined,
+    max?: number,
+  ) =>
+    (list ?? []).map((entry) => ({ ...entry, cites: keep(entry.cites, max) }));
+  return {
+    insights: {
+      ...insights,
+      answerWhy: withCites(insights.answerWhy),
+      // A topic is shown with one message.
+      topics: withCites(insights.topics, 1),
+      dynamics: withCites(insights.dynamics),
+      highlightCites: (insights.highlights ?? []).map((_, i) =>
+        keep(insights.highlightCites?.[i]),
+      ),
+    },
+    cited,
+    dropped,
+  };
 }
 
 /** Messages cited for any one point. */
