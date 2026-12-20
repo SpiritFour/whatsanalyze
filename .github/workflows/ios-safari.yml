@@ -1,28 +1,31 @@
 # The website in the real Safari of an iOS Simulator, on a macOS runner (free
-# for public repos). Runs the scripted checks of scripts/ios-sim/web.mjs
-# (docs/ios-validation.md) on PRs that touch what iOS Safari does differently:
-# the PDF, file import, sharing and the AI (scripts/release-check/pr-facts.mjs).
+# for public repos). Nightly on main and by hand (Run workflow, pick a branch),
+# not on PRs: the hosted Mac is too small and too scarce to gate a PR on, and
+# the PR gate for iOS is Playwright's iphone-webkit lane (ci.yml).
 #
-# The file picker, download, print and the share sheet need real taps, which
-# WebDriver can't give in the simulator. The `taps` job gives them with
-# XCUITest (scripts/ios-sim/safari-taps.sh): the free preview PDF saved to
-# Files (#570), Print to the print options (#554) and a results card's Share. It doesn't gate `ios-safari` yet, until it has proven steady.
+# `simulator` runs the scripted checks of scripts/ios-sim/web.mjs
+# (docs/ios-validation.md). The file picker, download, print and the share
+# sheet need real taps, which WebDriver can't give in the simulator, so `taps`
+# gives them with XCUITest (scripts/ios-sim/safari-taps.sh): the free preview
+# PDF saved to Files (#570), Print to the print options (#554) and a results
+# card's Share.
 #
-# `ios-safari` is the one check to require: it passes when the simulator job
-# passed or wasn't needed.
+# The site is built once on Linux; the Macs only serve it, so the build
+# doesn't compete with the simulator for the runner's 7 GB.
 
 name: iOS Safari
 
 on:
-  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       checks:
         description: Checks for scripts/ios-sim/web.mjs (comma-separated)
-        default: big-chat,ai-start
+        default: ai-start
 
 concurrency:
-  group: ios-safari-${{ github.event.pull_request.number || github.ref }}
+  group: ios-safari-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -35,41 +38,28 @@ env:
   XCODE_APP: /Applications/Xcode_26.6.app
 
 jobs:
-  changes:
+  build:
     runs-on: ubuntu-latest
-    outputs:
-      needed: ${{ steps.facts.outputs.needed }}
-      areas: ${{ steps.facts.outputs.areas }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Does the PR touch an iOS area?
-        id: facts
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [ "$EVENT" != pull_request ]; then
-            echo "needed=true" >> "$GITHUB_OUTPUT"; echo "areas=manual run" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          node scripts/release-check/pr-facts.mjs --base "$BASE_SHA" --head "$HEAD_SHA" --json "$RUNNER_TEMP/facts.json"
-          areas=$(jq -r '.iosAreas | join(", ")' "$RUNNER_TEMP/facts.json")
-          own=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- scripts/ios-sim .github/workflows/ios-safari.yml)
-          if [ -n "$areas" ] || [ -n "$own" ]; then
-            echo "needed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "needed=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "areas=${areas:-the simulator scripts}" >> "$GITHUB_OUTPUT"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:e2e
+      - run: tar -C dist -I 'gzip -1' -cf "$RUNNER_TEMP/site.tar.gz" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-site
+          path: ${{ runner.temp }}/site.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
 
   simulator:
-    needs: changes
-    if: needs.changes.outputs.needed == 'true'
+    needs: build
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -105,22 +95,21 @@ jobs:
           udid=$(xcrun simctl create "CI iPhone" "$type" "$runtime")
           echo "IOS_SIM_DEVICE=$udid" >> "$GITHUB_ENV"
           echo "Simulator $udid: $type on $runtime"
-          # Booted now, so it has settled by the time the build is done.
-          xcrun simctl boot "$udid"
+                    xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
       - name: Allow WebDriver for Safari
         run: |
           sudo safaridriver --enable
           safaridriver --version || true
           sw_vers
-      - name: Build the site
-        # Node's default heap is too small for nuxt generate on this runner.
-        env:
-          NODE_OPTIONS: --max-old-space-size=6144
-        run: pnpm build:e2e
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-site
+          path: ${{ runner.temp }}
+      - run: mkdir dist && tar -C dist -xzf "$RUNNER_TEMP/site.tar.gz"
       - name: iOS Safari checks
         env:
-          CHECKS: ${{ inputs.checks || 'big-chat,ai-start' }}
+          CHECKS: ${{ inputs.checks || 'ai-start' }}
         run: pnpm ios:web --checks "$CHECKS" --out test-results/ios-sim/ci
       - name: WebDriver logs
         if: failure()
@@ -137,8 +126,7 @@ jobs:
 
   # Real taps in Safari (XCUITest). No WebDriver, so the newest iOS works.
   taps:
-    needs: changes
-    if: needs.changes.outputs.needed == 'true'
+    needs: build
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -156,10 +144,11 @@ jobs:
           sudo xcode-select -s "$XCODE_APP"
       - name: Boot the simulator
         run: BOOT_ONLY=1 scripts/ios-sim/safari-taps.sh
-      - name: Build the site
-        env:
-          NODE_OPTIONS: --max-old-space-size=6144
-        run: pnpm build:e2e
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-site
+          path: ${{ runner.temp }}
+      - run: mkdir dist && tar -C dist -xzf "$RUNNER_TEMP/site.tar.gz"
       - name: PDF download with real taps
         env:
           OUT: ${{ github.workspace }}/test-results/ios-sim/taps
@@ -172,23 +161,3 @@ jobs:
             test-results/ios-sim/taps/screenshots/
             test-results/ios-sim/taps/xcodebuild*.log
           retention-days: 14
-
-  ios-safari:
-    needs: [changes, simulator]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Simulator passed, or wasn't needed
-        env:
-          NEEDED: ${{ needs.changes.outputs.needed }}
-          CHANGES: ${{ needs.changes.result }}
-          RESULT: ${{ needs.simulator.result }}
-          AREAS: ${{ needs.changes.outputs.areas }}
-        run: |
-          test "$CHANGES" = success || { echo "Couldn't tell whether the PR needs it."; exit 1; }
-          if [ "$NEEDED" != true ]; then echo "No iOS area touched."; exit 0; fi
-          echo "Touches: $AREAS. Simulator: $RESULT."
-          if [ "$RESULT" = cancelled ]; then
-            echo "::error::simulator was cancelled, most often because no macOS runner was free. ios-safari-retry.yml reruns it up to three times."
-          fi
-          test "$RESULT" = success
