@@ -4,13 +4,22 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  body-parser@1: 1.20.9
+  body-parser@2: 2.4.0
+  undici@6: 6.29.2
+  undici@8: 8.14.1
+  vite@8: 8.3.8
+  zod: 4.6.7
+  rolldown@1.2: 1.2.19
+
 patchedDependencies:
   '@mlc-ai/web-llm@0.2.89':
     hash: vuuybrt24vddcnniglnzemi6sq
     path: patches/@mlc-ai__web-llm@0.2.89.patch
-  rolldown@1.2.9:
-    hash: qzyyvwllmnhns43efduvall2x4
-    path: patches/rolldown@1.2.9.patch
+  rolldown@1.2.19:
+    hash: tiurtghi4l6b3pkxeo4tq6g3wi
+    path: patches/rolldown@1.2.19.patch
 
 dependencies:
   '@expo-google-fonts/courier-prime':
@@ -39,19 +48,19 @@ dependencies:
     version: 2.0.1
   '@nuxt/content':
     specifier: 3.16.1
-    version: 3.16.1(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+    version: 3.16.1(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
   '@nuxt/scripts':
     specifier: 1.3.9
-    version: 1.3.9(rolldown@1.2.9)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.0)(vue@3.5.43)
+    version: 1.3.9(rolldown@1.2.19)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.8)(vue@3.5.43)
   '@nuxtjs/i18n':
     specifier: 10.6.0
-    version: 10.6.0(eslint@10.11.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.0)(vue@3.5.43)
+    version: 10.6.0(eslint@10.11.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.8)(vue@3.5.43)
   '@nuxtjs/tailwindcss':
     specifier: ^6.14.0
     version: 6.14.0
   '@pinia/nuxt':
     specifier: ^1.0.2
-    version: 1.0.2(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)
+    version: 1.0.2(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)
   '@sentry/nuxt':
     specifier: 10.75.2
     version: 10.75.2(@opentelemetry/api@1.9.1)(@opentelemetry/core@2.11.0)(@opentelemetry/sdk-trace-base@2.11.0)(nuxt@4.5.2)(pinia@4.0.3)(rollup@4.63.4)(vue@3.5.43)
@@ -63,7 +72,7 @@ dependencies:
     version: 15.0.0
   '@vite-pwa/nuxt':
     specifier: 1.1.1
-    version: 1.1.1(vite@8.3.0)(workbox-build@7.4.1)(workbox-window@7.4.1)
+    version: 1.1.1(vite@8.3.8)(workbox-build@7.4.1)(workbox-window@7.4.1)
   chart.js:
     specifier: ^4.5.1
     version: 4.5.1
@@ -102,7 +111,7 @@ dependencies:
     version: 13.4.1
   nuxt:
     specifier: 4.5.2
-    version: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.0)
+    version: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.8)
   pako:
     specifier: ^3.0.2
     version: 3.0.2
@@ -115,9 +124,6 @@ dependencies:
   promise-worker:
     specifier: ^2.0.1
     version: 2.0.1
-  push-dir:
-    specifier: ^0.4.1
-    version: 0.4.1
   sass:
     specifier: ^1.105.0
     version: 1.105.0
@@ -140,8 +146,8 @@ dependencies:
     specifier: ^4.0.2
     version: 4.0.2
   zod:
-    specifier: ^4.6.5
-    version: 4.6.5
+    specifier: 4.6.7
+    version: 4.6.7
 
 devDependencies:
   '@babel/core':
@@ -1492,18 +1498,18 @@ packages:
       kuler: 2.0.0
     dev: true
 
-  /@dxup/nuxt@0.5.10(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0):
+  /@dxup/nuxt@0.5.10(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8):
     resolution: {integrity: sha512-54Vehb7LmR7qYpC6KFwjDTSm6CB1CayBu+JXdHrPLrIjjr5xAgb43jvgOU+mnB+tsRh414fSsEy0QjBMKILQ8g==}
     dependencies:
       '@dxup/unimport': 0.1.2
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       '@vue/compiler-dom': 3.5.43
       chokidar: 5.0.0
       knitwork: 1.3.0
       magic-string: 1.4.1
       pathe: 2.0.3
       tinyglobby: 0.2.17
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -1565,6 +1571,15 @@ packages:
     dev: false
     optional: true
 
+  /@emnapi/core@2.0.0-beta.2:
+    resolution: {integrity: sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==}
+    requiresBuild: true
+    dependencies:
+      '@emnapi/wasi-threads': 2.2.0
+      tslib: 2.8.1
+    dev: false
+    optional: true
+
   /@emnapi/runtime@1.10.0:
     resolution: {integrity: sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==}
     requiresBuild: true
@@ -1597,6 +1612,14 @@ packages:
     dev: false
     optional: true
 
+  /@emnapi/runtime@2.0.0-beta.2:
+    resolution: {integrity: sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==}
+    requiresBuild: true
+    dependencies:
+      tslib: 2.8.1
+    dev: false
+    optional: true
+
   /@emnapi/wasi-threads@1.2.1:
     resolution: {integrity: sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==}
     requiresBuild: true
@@ -1607,6 +1630,14 @@ packages:
 
   /@emnapi/wasi-threads@1.2.2:
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
+    requiresBuild: true
+    dependencies:
+      tslib: 2.8.1
+    dev: false
+    optional: true
+
+  /@emnapi/wasi-threads@2.2.0:
+    resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
     requiresBuild: true
     dependencies:
       tslib: 2.8.1
@@ -3370,12 +3401,12 @@ packages:
     engines: {node: '>= 22'}
     dev: false
 
-  /@intlify/unplugin-vue-i18n@11.2.5(eslint@10.11.0)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.0)(vue-i18n@11.4.12)(vue@3.5.43):
+  /@intlify/unplugin-vue-i18n@11.2.5(eslint@10.11.0)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.8)(vue-i18n@11.4.12)(vue@3.5.43):
     resolution: {integrity: sha512-wLpS0cZTNAzaNL/STjjwSFhLunuoARKzEJh7jM/G00A40cVH+GEPhdo/WsvnesPvQVoN6JfjI/mGXwDNnTbvhg==}
     engines: {node: '>= 22.13'}
     peerDependencies:
       petite-vue-i18n: '*'
-      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: 8.3.8
       vue: ^3.2.25
       vue-i18n: '*'
     peerDependenciesMeta:
@@ -3398,7 +3429,7 @@ packages:
       pathe: 2.0.3
       picocolors: 1.1.1
       unplugin: 2.3.11
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
       vue-i18n: 11.4.12(vue@3.5.43)
     transitivePeerDependencies:
@@ -3868,12 +3899,12 @@ packages:
     resolution: {integrity: sha512-0WJvW3mjotHA2NeAfaWFE2pQkOgXH9xC2U4IQOJNcioLac0k6VjSbj14jBRprt89frnPzxLo280riaEb+ZQqbg==}
     dev: false
 
-  /@modelcontextprotocol/sdk@1.30.0(zod@4.6.5):
+  /@modelcontextprotocol/sdk@1.30.0(zod@4.6.7):
     resolution: {integrity: sha512-xKd8OIzlqNzcqcNumGAa6g+PW2kjD5vrpcKOnfldAUPP3j7lnqMPwlTXQm8gF+UwH72z0lqaRbjr9hqGz0eITA==}
     engines: {node: '>=18'}
     peerDependencies:
       '@cfworker/json-schema': ^4.1.1
-      zod: ^3.25 || ^4.0
+      zod: 4.6.7
     peerDependenciesMeta:
       '@cfworker/json-schema':
         optional: true
@@ -3893,8 +3924,8 @@ packages:
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
       raw-body: 3.0.2
-      zod: 4.6.5
-      zod-to-json-schema: 3.25.2(zod@4.6.5)
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
       - supports-color
     dev: true
@@ -3908,13 +3939,13 @@ packages:
     dev: false
     optional: true
 
-  /@napi-rs/wasm-runtime@1.2.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0):
-    resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
+  /@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0):
+    resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
     requiresBuild: true
     peerDependencies:
-      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
-      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
     dependencies:
       '@emnapi/core': 1.10.0
       '@emnapi/runtime': 1.10.0
@@ -3922,13 +3953,13 @@ packages:
     dev: true
     optional: true
 
-  /@napi-rs/wasm-runtime@1.2.4(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1):
-    resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
+  /@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1):
+    resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
     requiresBuild: true
     peerDependencies:
-      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
-      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
@@ -3936,16 +3967,30 @@ packages:
     dev: false
     optional: true
 
-  /@napi-rs/wasm-runtime@1.2.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2):
-    resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
+  /@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2):
+    resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
     requiresBuild: true
     peerDependencies:
-      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
-      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
     dependencies:
       '@emnapi/core': 1.11.2
       '@emnapi/runtime': 1.11.2
+      '@tybys/wasm-util': 0.10.4
+    dev: false
+    optional: true
+
+  /@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2):
+    resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    requiresBuild: true
+    peerDependencies:
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.2
+      '@emnapi/runtime': 2.0.0-beta.2
       '@tybys/wasm-util': 0.10.4
     dev: false
     optional: true
@@ -4023,7 +4068,7 @@ packages:
       - supports-color
     dev: false
 
-  /@nuxt/content@3.16.1(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0):
+  /@nuxt/content@3.16.1(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8):
     resolution: {integrity: sha512-h+oqO9hJwvyK2jtBeCkF9ZhLq0euQUFyOOM2oCtAyd1WFL43n0tkqA6DJHnB177sQnxuO5M2pnXp4tjutSs0Gw==}
     engines: {node: '>= 20.19.0'}
     peerDependencies:
@@ -4048,8 +4093,8 @@ packages:
         optional: true
     dependencies:
       '@electric-sql/pglite': 0.3.16
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      '@nuxtjs/mdc': 0.23.1(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
+      '@nuxtjs/mdc': 0.23.1(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       '@shikijs/langs': 4.4.3
       '@sqlite.org/sqlite-wasm': 3.53.0-build1
       '@standard-schema/spec': 1.1.0
@@ -4077,7 +4122,7 @@ packages:
       micromatch: 4.0.8
       minimark: 0.2.0
       minimatch: 10.2.6
-      nuxt-component-meta: 0.18.0(rolldown@1.2.9)
+      nuxt-component-meta: 0.18.0(rolldown@1.2.19)
       nypm: 0.6.10
       ohash: 2.0.12
       pathe: 2.0.3
@@ -4090,13 +4135,13 @@ packages:
       std-env: 4.2.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
-      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       unified: 11.0.5
       unist-util-stringify-position: 4.0.0
       unist-util-visit: 5.1.0
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      zod: 3.25.76
-      zod-to-json-schema: 3.25.2(zod@3.25.76)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@oxc-project/types'
@@ -4121,14 +4166,14 @@ packages:
     resolution: {integrity: sha512-GBzP8zOc7CGWyFQS6dv1lQz8VVpz5C2yRszbXufwG/9zhStTIH50EtD87NmWbTMwXDvZLNg8GIpb1UFdH93JCA==}
     dev: false
 
-  /@nuxt/devtools-kit@3.4.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)(vite@8.3.0):
+  /@nuxt/devtools-kit@3.4.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)(vite@8.3.8):
     resolution: {integrity: sha512-TPPbmH9xrExagYxfCe6JgtbHmgchfgDdA656Yws18rn8I/oCvB+gcw3kTWBBp2sC9ipZPXsgbsW/yZnVnGNBiA==}
     peerDependencies:
-      vite: '>=6.0'
+      vite: 8.3.8
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       execa: 8.0.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - magic-string
       - magicast
@@ -4137,14 +4182,14 @@ packages:
       - unplugin
     dev: false
 
-  /@nuxt/devtools-kit@3.4.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0)(vite@8.3.0):
+  /@nuxt/devtools-kit@3.4.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.19)(unplugin@3.4.0)(vite@8.3.8):
     resolution: {integrity: sha512-TPPbmH9xrExagYxfCe6JgtbHmgchfgDdA656Yws18rn8I/oCvB+gcw3kTWBBp2sC9ipZPXsgbsW/yZnVnGNBiA==}
     peerDependencies:
-      vite: '>=6.0'
+      vite: 8.3.8
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.19)(unplugin@3.4.0)
       execa: 8.0.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - magic-string
       - magicast
@@ -4167,19 +4212,19 @@ packages:
       semver: 7.8.5
     dev: false
 
-  /@nuxt/devtools@3.4.2(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)(vite@8.3.0)(vue@3.5.43):
+  /@nuxt/devtools@3.4.2(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-Nidg0/zB710cyK89ltTkv66hMfPlIPlKA+Yb67bIrAkNm5PoTwQ1goHdFWHIAGZ9nTadcVTzATwMwa56nvl/Wg==}
     hasBin: true
     peerDependencies:
       '@vitejs/devtools': '*'
-      vite: '>=6.0'
+      vite: 8.3.8
     peerDependenciesMeta:
       '@vitejs/devtools':
         optional: true
     dependencies:
-      '@nuxt/devtools-kit': 3.4.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)(vite@8.3.0)
+      '@nuxt/devtools-kit': 3.4.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)(vite@8.3.8)
       '@nuxt/devtools-wizard': 3.4.2
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       '@vue/devtools-core': 8.2.1(vue@3.5.43)
       '@vue/devtools-kit': 8.2.1
       birpc: 4.2.0
@@ -4206,9 +4251,9 @@ packages:
       structured-clone-es: 2.0.1
       tinyglobby: 0.2.17
       unstorage: 1.17.5(db0@0.3.4)(ioredis@5.11.1)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
-      vite-plugin-inspect: 11.4.1(@nuxt/kit@4.5.2)(vite@8.3.0)
-      vite-plugin-vue-tracer: 1.5.0(vite@8.3.0)(vue@3.5.43)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
+      vite-plugin-inspect: 11.4.1(@nuxt/kit@4.5.2)(vite@8.3.8)
+      vite-plugin-vue-tracer: 1.5.0(vite@8.3.8)(vue@3.5.43)
       which: 6.0.1
       ws: 8.21.3
     transitivePeerDependencies:
@@ -4270,7 +4315,7 @@ packages:
       - magicast
     dev: false
 
-  /@nuxt/kit@4.5.2(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.9)(unplugin@2.3.11):
+  /@nuxt/kit@4.5.2(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.19)(unplugin@2.3.11):
     resolution: {integrity: sha512-l66LU9DcJYjmNwqwAj2I5UGRrUbnG2DOKGChnN70zIGtn0eq/z87gi/FRgha6eMb9/FmB1PFHgtx6PWVml1C2Q==}
     engines: {node: '>=18.12.0'}
     dependencies:
@@ -4292,7 +4337,7 @@ packages:
       scule: 1.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
-      unctx: 3.0.1(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.9)(unplugin@2.3.11)
+      unctx: 3.0.1(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.19)(unplugin@2.3.11)
       untyped: 2.0.0
       verkit: 0.3.2
     transitivePeerDependencies:
@@ -4303,7 +4348,7 @@ packages:
       - unplugin
     dev: false
 
-  /@nuxt/kit@4.5.2(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /@nuxt/kit@4.5.2(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-l66LU9DcJYjmNwqwAj2I5UGRrUbnG2DOKGChnN70zIGtn0eq/z87gi/FRgha6eMb9/FmB1PFHgtx6PWVml1C2Q==}
     engines: {node: '>=18.12.0'}
     dependencies:
@@ -4325,7 +4370,7 @@ packages:
       scule: 1.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
-      unctx: 3.0.1(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      unctx: 3.0.1(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       untyped: 2.0.0
       verkit: 0.3.2
     transitivePeerDependencies:
@@ -4336,7 +4381,7 @@ packages:
       - unplugin
     dev: false
 
-  /@nuxt/kit@4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /@nuxt/kit@4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-l66LU9DcJYjmNwqwAj2I5UGRrUbnG2DOKGChnN70zIGtn0eq/z87gi/FRgha6eMb9/FmB1PFHgtx6PWVml1C2Q==}
     engines: {node: '>=18.12.0'}
     dependencies:
@@ -4358,7 +4403,7 @@ packages:
       scule: 1.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
-      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       untyped: 2.0.0
       verkit: 0.3.2
     transitivePeerDependencies:
@@ -4369,7 +4414,7 @@ packages:
       - unplugin
     dev: false
 
-  /@nuxt/kit@4.5.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /@nuxt/kit@4.5.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-l66LU9DcJYjmNwqwAj2I5UGRrUbnG2DOKGChnN70zIGtn0eq/z87gi/FRgha6eMb9/FmB1PFHgtx6PWVml1C2Q==}
     engines: {node: '>=18.12.0'}
     dependencies:
@@ -4391,7 +4436,7 @@ packages:
       scule: 1.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
-      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.19)(unplugin@3.4.0)
       untyped: 2.0.0
       verkit: 0.3.2
     transitivePeerDependencies:
@@ -4402,7 +4447,7 @@ packages:
       - unplugin
     dev: false
 
-  /@nuxt/nitro-server@4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(typescript@6.0.3)(unplugin@3.4.0)(vite@8.3.0):
+  /@nuxt/nitro-server@4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(typescript@6.0.3)(unplugin@3.4.0)(vite@8.3.8):
     resolution: {integrity: sha512-sx/vtT8D1WIRUOMuKQz/9z8nZb7jgVWc6HWwlkXKDjYZ84otPFtYCozKqhXWv6xf3JxJvge/RUAOwh9Z7P4nQQ==}
     engines: {node: ^22.19.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
@@ -4419,8 +4464,8 @@ packages:
         optional: true
     dependencies:
       '@nuxt/devalue': 2.0.2
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      '@unhead/vue': 3.4.1(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)(vue@3.5.43)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
+      '@unhead/vue': 3.4.1(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)(vue@3.5.43)
       '@vue/shared': 3.5.43
       consola: 3.4.2
       defu: 6.1.7
@@ -4430,19 +4475,19 @@ packages:
       escape-string-regexp: 5.0.0
       exsolve: 1.1.1
       h3: 1.15.11
-      impound: 1.2.0(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      impound: 1.2.0(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       klona: 2.0.6
       mocked-exports: 0.1.1
-      nitropack: 2.13.4(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(vite@8.3.0)
+      nitropack: 2.13.4(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(vite@8.3.8)
       nostics: 1.3.0
-      nuxt: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.0)
+      nuxt: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.8)
       nypm: 0.6.10
       ohash: 2.0.12
       pathe: 2.0.3
       rou3: 0.9.2
       std-env: 4.2.0
       ufo: 1.6.4
-      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       unstorage: 1.17.5(db0@0.3.4)(ioredis@5.11.1)
       vue: 3.5.43(typescript@6.0.3)
       vue-bundle-renderer: 2.4.0
@@ -4514,7 +4559,7 @@ packages:
       std-env: 4.2.0
     dev: false
 
-  /@nuxt/scripts@1.3.9(rolldown@1.2.9)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.0)(vue@3.5.43):
+  /@nuxt/scripts@1.3.9(rolldown@1.2.19)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-6OIvXXZ736YHtF7qLueO0foxQvhLhhjJ4zifBEhxAV7ouxI/NStmLIz70pQiPdhr26/1JZqHgGVfC91vJZPZIg==}
     hasBin: true
     peerDependencies:
@@ -4547,7 +4592,7 @@ packages:
       posthog-js:
         optional: true
     dependencies:
-      '@nuxt/devtools-kit': 3.4.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0)(vite@8.3.0)
+      '@nuxt/devtools-kit': 3.4.2(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.19)(unplugin@3.4.0)(vite@8.3.8)
       '@vueuse/core': 14.4.0(vue@3.5.43)
       '@vueuse/shared': 14.4.0(vue@3.5.43)
       consola: 3.4.2
@@ -4557,15 +4602,15 @@ packages:
       ofetch: 1.5.1
       ohash: 2.0.12
       oxc-parser: 0.140.0
-      oxc-walker: 1.1.1(oxc-parser@0.140.0)(rolldown@1.2.9)
+      oxc-walker: 1.1.1(oxc-parser@0.140.0)(rolldown@1.2.19)
       pathe: 2.0.3
       pkg-types: 2.3.3
       sirv: 3.0.2
       std-env: 4.2.0
       ufo: 1.6.4
       ultrahtml: 1.7.0
-      undici: 6.28.1
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      undici: 6.29.2
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unstorage: 1.17.5(db0@0.3.4)(ioredis@5.11.1)
       valibot: 1.5.0(typescript@6.0.3)
     transitivePeerDependencies:
@@ -4611,21 +4656,21 @@ packages:
     peerDependencies:
       '@nuxt/kit': '>=3.0.0'
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       citty: 0.2.2
       consola: 3.4.2
       rc9: 3.1.0
       std-env: 4.2.0
     dev: false
 
-  /@nuxt/vite-builder@4.5.2(eslint@10.11.0)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(sass@1.105.0)(typescript@6.0.3)(unplugin@3.4.0)(vue@3.5.43):
+  /@nuxt/vite-builder@4.5.2(eslint@10.11.0)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(sass@1.105.0)(typescript@6.0.3)(unplugin@3.4.0)(vue@3.5.43):
     resolution: {integrity: sha512-fC8KUs5F1VpSEjTIjmx5pdflciMlp3FDCubx3AXElvRPLtBAPmyB69kmqVFjRnVQ8+vRHNyI7iBHUg9Se8srLA==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@babel/plugin-proposal-decorators': ^7.25.0 || ^8.0.0
       '@babel/plugin-syntax-jsx': ^7.25.0 || ^8.0.0
       nuxt: 4.5.2
-      rolldown: ^1.0.0
+      rolldown: 1.2.19
       rollup-plugin-visualizer: ^6.0.0 || ^7.0.1
       vue: ^3.3.4
     peerDependenciesMeta:
@@ -4638,9 +4683,9 @@ packages:
       rollup-plugin-visualizer:
         optional: true
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      '@vitejs/plugin-vue': 6.0.9(vite@8.3.0)(vue@3.5.43)
-      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.0)(vue@3.5.43)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
+      '@vitejs/plugin-vue': 6.0.9(vite@8.3.8)(vue@3.5.43)
+      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8)(vue@3.5.43)
       autoprefixer: 10.6.1(postcss@8.5.28)
       consola: 3.4.2
       cssnano: 8.0.10(postcss@8.5.28)
@@ -4654,20 +4699,20 @@ packages:
       knitwork: 1.3.0
       mlly: 1.8.2
       mocked-exports: 0.1.1
-      nuxt: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.0)
+      nuxt: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.8)
       nypm: 0.6.10
       pathe: 2.0.3
       pkg-types: 2.3.3
       postcss: 8.5.28
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
-      rolldown-string: 0.3.1(rolldown@1.2.9)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
+      rolldown-string: 0.3.1(rolldown@1.2.19)
       seroval: 1.6.7
       std-env: 4.2.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.24
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vite-node: 6.0.0(jiti@2.7.0)(sass@1.105.0)
-      vite-plugin-checker: 0.14.5(eslint@10.11.0)(typescript@6.0.3)(vite@8.3.0)
+      vite-plugin-checker: 0.14.5(eslint@10.11.0)(typescript@6.0.3)(vite@8.3.8)
       vue: 3.5.43(typescript@6.0.3)
       vue-bundle-renderer: 2.4.0
     transitivePeerDependencies:
@@ -4697,7 +4742,7 @@ packages:
       - yaml
     dev: false
 
-  /@nuxtjs/i18n@10.6.0(eslint@10.11.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.0)(vue@3.5.43):
+  /@nuxtjs/i18n@10.6.0(eslint@10.11.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-20YXYOcc8cSh/pSpNgj+MHAn11qUbsFR1IBJh6qYtRPVhUUmgqJ1DyMu39MB+uEYYL/fsberL2ByMYrFaROslw==}
     engines: {node: '>=20.11.1'}
     dependencies:
@@ -4705,10 +4750,10 @@ packages:
       '@intlify/h3': 0.7.4
       '@intlify/message-compiler': 11.4.12
       '@intlify/shared': 11.4.12
-      '@intlify/unplugin-vue-i18n': 11.2.5(eslint@10.11.0)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.0)(vue-i18n@11.4.12)(vue@3.5.43)
+      '@intlify/unplugin-vue-i18n': 11.2.5(eslint@10.11.0)(rollup@4.63.4)(typescript@6.0.3)(vite@8.3.8)(vue-i18n@11.4.12)(vue@3.5.43)
       '@intlify/utils': 0.14.1
       '@miyaneee/rollup-plugin-json5': 1.2.0(rollup@4.63.4)
-      '@nuxt/kit': 4.5.2(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       '@rollup/plugin-yaml': 4.1.2(rollup@4.63.4)
       '@vue/compiler-sfc': 3.5.43
       confbox: 0.2.4
@@ -4724,12 +4769,12 @@ packages:
       oxc-walker: 0.7.0(oxc-parser@0.141.0)
       pathe: 2.0.3
       ufo: 1.6.4
-      unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unhead: 3.4.1(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unrouting: 0.2.3
       unstorage: 1.17.5(db0@0.3.4)(ioredis@5.11.1)
       vue-i18n: 11.4.12(vue@3.5.43)
-      vue-router: 5.3.1(@vue/compiler-sfc@3.5.43)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)(vue@3.5.43)
+      vue-router: 5.3.1(@vue/compiler-sfc@3.5.43)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)(vue@3.5.43)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -4771,10 +4816,10 @@ packages:
       - webpack
     dev: false
 
-  /@nuxtjs/mdc@0.23.1(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /@nuxtjs/mdc@0.23.1(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-H+e/eO/Uj5Apb3YwFQs3X0e6HsIPYEm++/lEDFGuQCvPxUh89idhsZRnYQ5EQgAMge5uTS2hmSYIH4mX8xj+Hw==}
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       '@shikijs/core': 4.4.3
       '@shikijs/engine-javascript': 4.4.3
       '@shikijs/langs': 4.4.3
@@ -5389,7 +5434,7 @@ packages:
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
-      '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
     dev: false
     optional: true
 
@@ -5401,7 +5446,7 @@ packages:
     dependencies:
       '@emnapi/core': 1.11.2
       '@emnapi/runtime': 1.11.2
-      '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
     dev: false
     optional: true
 
@@ -5413,7 +5458,7 @@ packages:
     dependencies:
       '@emnapi/core': 1.11.2
       '@emnapi/runtime': 1.11.2
-      '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
     dev: false
     optional: true
 
@@ -5510,8 +5555,8 @@ packages:
     resolution: {integrity: sha512-S4as7z0j0xQkXcJlyY5ehntwK8/wRkQb9Cyqw+J/N2rkWGQGK0SxD6X6DhQTc7qsxVTBxXbxZtBJh3mr3PtIzQ==}
     dev: false
 
-  /@oxc-project/types@0.150.0:
-    resolution: {integrity: sha512-rDS5/31E9HfPl/CIzGrn0DOlvBbXFseQ5URJ9sYMfstbKLD/c6Gm9vmRzRGDdAXyOIL4zmO37lc9RIwYqVruZw==}
+  /@oxc-project/types@0.156.0:
+    resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
     dev: false
 
   /@oxc-transform/binding-android-arm-eabi@0.141.0:
@@ -5666,7 +5711,7 @@ packages:
     dependencies:
       '@emnapi/core': 1.11.2
       '@emnapi/runtime': 1.11.2
-      '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
     dev: false
     optional: true
 
@@ -5826,12 +5871,12 @@ packages:
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
 
-  /@pinia/nuxt@1.0.2(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9):
+  /@pinia/nuxt@1.0.2(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19):
     resolution: {integrity: sha512-x+G/zz7SDjLq3TUf0jpaXiOb03ZY+O3i0q8aMP76Lz3MS/NaE71SJCCZjYiF8dNsz/0oOnCPT2DKghkumXlVRw==}
     peerDependencies:
       pinia: ^4.0.3
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       pinia: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.43)
     transitivePeerDependencies:
       - magic-string
@@ -5932,8 +5977,8 @@ packages:
   /@protobufjs/utf8@1.1.2:
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
 
-  /@rolldown/binding-android-arm-eabi@1.2.9:
-    resolution: {integrity: sha512-tNISae1QEf/vkb3xkRcjV5SEdzPE97We5IVaa2Z8jSszQPZ8U60B/YCYpw4QI7VidYsBtKavczXf+DyDs9WGxw==}
+  /@rolldown/binding-android-arm-eabi@1.2.19:
+    resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
@@ -5941,8 +5986,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-android-arm64@1.2.9:
-    resolution: {integrity: sha512-YC8YsI30o606GTZi0VyzYlsDKFP8W61i/QzayHDkLbNEz/IShqAmTa+hsJRj13xTHA0H+6fk4b2UmGn+Q/cMlg==}
+  /@rolldown/binding-android-arm64@1.2.19:
+    resolution: {integrity: sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
@@ -5950,8 +5995,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-darwin-arm64@1.2.9:
-    resolution: {integrity: sha512-IwhlH3qK5urrY8hZiEgGkHKEFN901p/p2bjxCxJlr4GyNnF7wYpUvK+Y43uaRYuC4hpfjzbR3SJC3arX1jGvmw==}
+  /@rolldown/binding-darwin-arm64@1.2.19:
+    resolution: {integrity: sha512-XoMA2pwCKGTQzUjPgtRwkedH4WmXhdIPKT6l6oOxd1PUbNodGI6DcBekgN7EC//+x3pfBYX/qL1gNmZAqivw5g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
@@ -5959,8 +6004,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-darwin-x64@1.2.9:
-    resolution: {integrity: sha512-XxpJfVzFh+jilRxIXUqcfYAYcunIc/XEzIizsOL1fcJee5Sf7H3mH8WlLmfHfluz5amqR88QQo9izKtmMlavAw==}
+  /@rolldown/binding-darwin-x64@1.2.19:
+    resolution: {integrity: sha512-zo8EsSSwMZCY/e+fRnGaX02YGgvJD0yvhNi/9hpGPA2MJ9ZF8dPCw75UGfpI6OpQ/myR/dIYmogRvqiZD0TrXg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
@@ -5968,8 +6013,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-freebsd-x64@1.2.9:
-    resolution: {integrity: sha512-kSfvhmgeWyfkbT3p/1s5vSgboogoah2zkm9fX2zjg2hHxSV7T4KhMWRUUaRk4OXNqoD3QAUeRqLcs1aZOK4U1g==}
+  /@rolldown/binding-freebsd-x64@1.2.19:
+    resolution: {integrity: sha512-O8ISAOfI1nj7AuBPd30FSF47z7f7lzlk5poQVGgiikvQuGEBFYvW8ki+UEnT+YJPnNGjQzn304klt4O9FUE7mA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
@@ -5977,8 +6022,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-arm-gnueabihf@1.2.9:
-    resolution: {integrity: sha512-1RVzG17pxqbTfYLC352JlLt6kKLG+6Hr30n8DlIJqsnV5luUDd2Qdx9Ayw1Cabfyb1K9k0jXEZ7evxkRoT+uiw==}
+  /@rolldown/binding-linux-arm-gnueabihf@1.2.19:
+    resolution: {integrity: sha512-/lYCba5NO0yq4S0jGMH8QTBtkvQxoXjoQWzF5BcWp9MjB9jxVRD1GQDNofkVjcOj30DWyhLIN/4Oe60JKzaONw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
@@ -5986,8 +6031,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-arm64-gnu@1.2.9:
-    resolution: {integrity: sha512-BXqPvZ2drqVD+/Z8UpKwcs4Mp7grM+eGFku4CAEKrEtcbAsUpzREphK1sogCRZGreVPiMkiiBtw0n3TPteuqvw==}
+  /@rolldown/binding-linux-arm64-gnu@1.2.19:
+    resolution: {integrity: sha512-pm/apFMBnSbFb3O6nG5pHO1iqHhZrjGDFEjSm+ot9J17XXPvH9L90y5h+jgfHCE+Qdlsvy8qKEcU4VKxgjD+vA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
@@ -5995,8 +6040,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-arm64-musl@1.2.9:
-    resolution: {integrity: sha512-11vWvo8YDwLzukt27J3aYDWU+gg2P7J+ZOmiJ0hkF5BXZDW7pVya7r40MXDy6ya0i9KamoENSVKIugvJNgFXIA==}
+  /@rolldown/binding-linux-arm64-musl@1.2.19:
+    resolution: {integrity: sha512-K1SmQp3FFichn8oqrNIwvFoZ5wcvjC7goBzpaMNvLf9FZc+QB/QvLmnpJZgAAGHiD980tP8FZZnXk2K94rvlxg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
@@ -6004,8 +6049,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-ppc64-gnu@1.2.9:
-    resolution: {integrity: sha512-a1tijMkdwsIARtc0F39ApURROkf3NwqinI6TOiSSWCTR7dT96dffNvMUtDHnq64wKNTIZOIlzKrFvvFUznJiyw==}
+  /@rolldown/binding-linux-ppc64-gnu@1.2.19:
+    resolution: {integrity: sha512-I0xwD57jP/3A7+5UPZin2w8Y7XHEmEM5zqpYZOcQ45MlNW6tUJUziymV3yRr7rL4vwyfEcRsRksC4a7Kc08p5Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
@@ -6013,8 +6058,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-s390x-gnu@1.2.9:
-    resolution: {integrity: sha512-x6SQNdAvv4c3hWqTMaWuawzMX9myaCs/yEmlGsxJzkdClnHW7FbrjQuSiRDhuSYzEYoEMhsaJy9qHG/XNemJPQ==}
+  /@rolldown/binding-linux-s390x-gnu@1.2.19:
+    resolution: {integrity: sha512-BrtEHT24SNXj9HiXqy+s/kXiSiQGt6EKCPUlRirAoIioVxKGnbXBUEkbZASAei7iZJB0/Ynm+0JP00Ipx7AnSw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
@@ -6022,8 +6067,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-x64-gnu@1.2.9:
-    resolution: {integrity: sha512-9s0AZ8BFK5/n7B/TBoa2yJE3gI3KURrbXcPBlsAsvjU4VeJKgE90y1YtNxyEUIcHPQkg6/yfF3qihUrcM/Kf0Q==}
+  /@rolldown/binding-linux-x64-gnu@1.2.19:
+    resolution: {integrity: sha512-rm75/9DkHKeU2WnA8w4X94WGYgLlDCFCfkQC+4bguVJmC/jvDRv2B+2wLOYhyE0fVuv7//Ckk39OoOufyCu76Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
@@ -6031,8 +6076,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-linux-x64-musl@1.2.9:
-    resolution: {integrity: sha512-P7VWAmV+WdJluH7ovnRGoiv2i8To7GAZ+kGzfGup635cyL7SyYl3lSUaA3Gp5THf0n/Co5EyEqb2zbqq+nMOHQ==}
+  /@rolldown/binding-linux-x64-musl@1.2.19:
+    resolution: {integrity: sha512-irh/4+iYFM4GAzpluDErgjz89bj6NDtqqMAG/6O1LG38Ed3NpyebzCpcVNkFW8uhy+/3/BocUvnXDR33CXWe9A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
@@ -6040,8 +6085,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-openharmony-arm64@1.2.9:
-    resolution: {integrity: sha512-1qixtsE4BK8h+yS3BfmZ09UhA7O/N4IACva6YBr7EBvCJraByTuRcgOTaiA62Tm0vey3UcKXLOaoGHtYmNGEVg==}
+  /@rolldown/binding-openharmony-arm64@1.2.19:
+    resolution: {integrity: sha512-+KWTWNoPt+CfSq94CiceWu3yPE+QzkaG+phPyz9G60tmZLwfQkcA4AeksafzvJAw4pvg1mcd5a1TkUqVv0s4JA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
@@ -6049,8 +6094,20 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-win32-arm64-msvc@1.2.9:
-    resolution: {integrity: sha512-ok8IQjcEPs1AKZfuEUznVBrJw+gK4soq+bx8b1X2XoMqVClarc1q5JDmVtWXY1xfr6ZuHTAsPXHTgTrqKTZeww==}
+  /@rolldown/binding-wasm32-wasi@1.2.19:
+    resolution: {integrity: sha512-7EH+skOsl5qpWnK0vzamgJFhOv1cwxQpsxm8tI883K9fur5c27p8q87fzEO6BbBPabA2/+s/zR63/pLc137iOg==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    cpu: [wasm32]
+    requiresBuild: true
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.2
+      '@emnapi/runtime': 2.0.0-beta.2
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)
+    dev: false
+    optional: true
+
+  /@rolldown/binding-win32-arm64-msvc@1.2.19:
+    resolution: {integrity: sha512-3Q1Yg1Q7tEvBWoZf5rFvG/GKZQPgwfru+p4wBajDfJFBs0SHCpL++dfTjW9gyAKd1T7ZpIYvdaUax7Pa/IhFVQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
@@ -6058,8 +6115,8 @@ packages:
     dev: false
     optional: true
 
-  /@rolldown/binding-win32-x64-msvc@1.2.9:
-    resolution: {integrity: sha512-Ip2mXoU0hM0boq3Rf+ekuT653OROSo6aSYcPT1VHE4q52KvyxgFkQgrgb/IEsxOuvQ2fZZbs8khJAyCEPM24/g==}
+  /@rolldown/binding-win32-x64-msvc@1.2.19:
+    resolution: {integrity: sha512-y/sqRRc6d7hECzOFc5n3LSeqctmIp9mMjY1Kq4s14uLPd/LZ4z7i1zrW6fMtp2mPeuQIC4e6ULMcwQzMomqQag==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -6698,7 +6755,7 @@ packages:
       '@sentry/vite-plugin': 5.4.0(rollup@4.63.4)
       '@sentry/vue': 10.75.2(pinia@4.0.3)(vue@3.5.43)
       local-pkg: 1.2.1
-      nuxt: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.0)
+      nuxt: 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.8)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@opentelemetry/api'
@@ -7218,7 +7275,7 @@ packages:
   /@ungap/structured-clone@1.4.0:
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  /@unhead/bundler@3.4.1(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(unhead@3.4.1)(vite@8.3.0):
+  /@unhead/bundler@3.4.1(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(unhead@3.4.1)(vite@8.3.8):
     resolution: {integrity: sha512-1RLNvuZYCt6K+oIK7v0mKlbmFbTuNZRgAMrf+GdmiO5xfml2pl/ViZmBrCOxoBtLxCboDZ70hs+F9+z2YWHLuQ==}
     peerDependencies:
       '@unhead/cli': ^3.4.1
@@ -7226,9 +7283,9 @@ packages:
       esbuild: '>=0.17.0'
       lightningcss: '>=1.20.0'
       oxc-parser: '>=0.98.0'
-      rolldown: '>=1.0.0'
+      rolldown: 1.2.19
       unhead: ^3.4.1
-      vite: '>=6.4.2'
+      vite: 8.3.8
       webpack: '>=5.0.0'
     peerDependenciesMeta:
       '@unhead/cli':
@@ -7250,11 +7307,11 @@ packages:
     dependencies:
       magic-string: 1.4.1
       oxc-parser: 0.141.0
-      oxc-walker: 1.1.1(oxc-parser@0.141.0)(rolldown@1.2.9)
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
-      unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      oxc-walker: 1.1.1(oxc-parser@0.141.0)(rolldown@1.2.19)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
+      unhead: 3.4.1(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@oxc-project/types'
@@ -7265,10 +7322,10 @@ packages:
       - unloader
     dev: false
 
-  /@unhead/vue@3.4.1(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)(vue@3.5.43):
+  /@unhead/vue@3.4.1(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-FQLTdsX1+m+a7Z5SzkQde8TR/4QK6p0+NQ6BuO9zbtc5xps2fRy7W+wQ90qn177C2X88aZAPzw29mg6T4VFSdA==}
     peerDependencies:
-      vite: '>=6.4.2'
+      vite: 8.3.8
       vue: '>=3.5.18'
       webpack: '>=5.0.0'
     peerDependenciesMeta:
@@ -7277,11 +7334,11 @@ packages:
       webpack:
         optional: true
     dependencies:
-      '@unhead/bundler': 3.4.1(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(unhead@3.4.1)(vite@8.3.0)
+      '@unhead/bundler': 3.4.1(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(unhead@3.4.1)(vite@8.3.8)
       hookable: 6.1.2
-      unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      unhead: 3.4.1(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -7451,7 +7508,7 @@ packages:
     dependencies:
       '@emnapi/core': 1.10.0
       '@emnapi/runtime': 1.10.0
-      '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
     dev: true
     optional: true
 
@@ -7502,7 +7559,7 @@ packages:
       - supports-color
     dev: false
 
-  /@vite-pwa/nuxt@1.1.1(vite@8.3.0)(workbox-build@7.4.1)(workbox-window@7.4.1):
+  /@vite-pwa/nuxt@1.1.1(vite@8.3.8)(workbox-build@7.4.1)(workbox-window@7.4.1):
     resolution: {integrity: sha512-8RkdxNJ3NubtwmS96bPVvDclFmysH3VADKWqlaBaUu6PLsoHM3Wq7ThdYBsAT6EpqzWS+iFC2SF6lkJ4xDhKLA==}
     peerDependencies:
       '@vite-pwa/assets-generator': ^1.0.0
@@ -7513,7 +7570,7 @@ packages:
       '@nuxt/kit': 3.21.11
       pathe: 1.1.2
       ufo: 1.6.4
-      vite-plugin-pwa: 1.3.0(vite@8.3.0)(workbox-build@7.4.1)(workbox-window@7.4.1)
+      vite-plugin-pwa: 1.3.0(vite@8.3.8)(workbox-build@7.4.1)(workbox-window@7.4.1)
     transitivePeerDependencies:
       - magicast
       - supports-color
@@ -7522,11 +7579,11 @@ packages:
       - workbox-window
     dev: false
 
-  /@vitejs/plugin-vue-jsx@5.1.6(vite@8.3.0)(vue@3.5.43):
+  /@vitejs/plugin-vue-jsx@5.1.6(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-YXvi4as2clxt6DFw5+a0tTA97ntiQXm/raR8ofNj3aNwwdlVGTiG2gp7EvfZW17P50acL/9bP0ccF4XnqNmlgA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: 8.3.8
       vue: ^3.0.0
     dependencies:
       '@babel/core': 7.29.7
@@ -7534,21 +7591,21 @@ packages:
       '@babel/plugin-transform-typescript': 7.29.9(@babel/core@7.29.7)
       '@rolldown/pluginutils': 1.0.1
       '@vue/babel-plugin-jsx': 2.0.1(@babel/core@7.29.7)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /@vitejs/plugin-vue@6.0.9(vite@8.3.0)(vue@3.5.43):
+  /@vitejs/plugin-vue@6.0.9(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-rD/MORlhaZMlXWW0rEn4FB4wMinWC0z/D7Ye160S5+Rs1mC8ZDAdcDp4SjKfUhG5t8q1ktcPVw4xuTkPRlzrSA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: 8.3.8
       vue: ^3.2.25
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     dev: false
 
@@ -8372,8 +8429,8 @@ packages:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  /body-parser@1.20.8:
-    resolution: {integrity: sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==}
+  /body-parser@1.20.9:
+    resolution: {integrity: sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==}
     engines: {node: '>= 0.8', npm: 1.2.8000 || >= 1.4.16}
     dependencies:
       bytes: 3.1.2
@@ -8392,8 +8449,8 @@ packages:
       - supports-color
     dev: true
 
-  /body-parser@2.3.0:
-    resolution: {integrity: sha512-2cGmJupaNgg+QUwVLAucDuWuoMZ6EX9iHDRswZ5lsNYEmwPaRknMPCLZz07yTzVq/83p4o/wzbDZbBrTvGGTIw==}
+  /body-parser@2.4.0:
+    resolution: {integrity: sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==}
     engines: {node: '>=18'}
     dependencies:
       bytes: 3.1.2
@@ -8402,7 +8459,7 @@ packages:
       http-errors: 2.0.1
       iconv-lite: 0.7.3
       on-finished: 2.4.1
-      qs: 6.16.0
+      qs: 6.17.2
       raw-body: 3.0.2
       type-is: 2.1.0
     transitivePeerDependencies:
@@ -10331,7 +10388,7 @@ packages:
       '@apidevtools/json-schema-ref-parser': 9.1.2
       ajv: 8.20.0
       ajv-formats: 2.1.1(ajv@8.20.0)
-      body-parser: 1.20.8
+      body-parser: 1.20.9
       content-type: 1.0.5
       deep-freeze: 0.0.1
       events-listener: 1.1.0
@@ -10394,7 +10451,7 @@ packages:
     dependencies:
       accepts: 1.3.8
       array-flatten: 1.1.1
-      body-parser: 1.20.8
+      body-parser: 1.20.9
       content-disposition: 0.5.4
       content-type: 1.0.5
       cookie: 0.7.2
@@ -10432,7 +10489,7 @@ packages:
     engines: {node: '>= 18'}
     dependencies:
       accepts: 2.0.0
-      body-parser: 2.3.0
+      body-parser: 2.4.0
       content-disposition: 1.1.0
       content-type: 1.0.5
       cookie: 0.7.2
@@ -10673,13 +10730,13 @@ packages:
       '@google-cloud/cloud-sql-connector': 1.12.0
       '@google-cloud/pubsub': 5.3.1
       '@inquirer/prompts': 7.10.1
-      '@modelcontextprotocol/sdk': 1.30.0(zod@4.6.5)
+      '@modelcontextprotocol/sdk': 1.30.0(zod@4.6.7)
       abort-controller: 3.0.0
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       archiver: 7.0.1
       async-lock: 1.4.1
-      body-parser: 1.20.8
+      body-parser: 1.20.9
       chokidar: 3.6.0
       cjson: 0.3.3
       cli-table3: 0.6.5
@@ -10729,14 +10786,14 @@ packages:
       tcp-port-used: 1.0.3
       tmp: 0.2.7
       triple-beam: 1.4.1
-      undici: 6.28.1
+      undici: 6.29.2
       universal-analytics: 0.5.4
       update-notifier-cjs: 5.1.7
       winston: 3.19.0
       winston-transport: 4.9.0
       ws: 8.21.3
       yaml: 2.9.1
-      zod: 4.6.5
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - '@types/node'
@@ -11911,13 +11968,13 @@ packages:
       resolve-cwd: 3.0.0
     dev: true
 
-  /impound@1.2.0(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0):
+  /impound@1.2.0(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8):
     resolution: {integrity: sha512-hbFh2WURN+XQ364SbblzubhEEj/B3qZCe80l/EHXPWM6/kZP2mvOllxwRBBWNxe4gLbqXZL0fxOZwoDCSlJZQw==}
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       es-module-lexer: 2.3.2
       pathe: 2.0.3
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unplugin-utils: 0.3.2
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -14352,6 +14409,12 @@ packages:
     hasBin: true
     dev: false
 
+  /nanoid@3.3.20:
+    resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
+    engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
+    hasBin: true
+    dev: false
+
   /nanotar@0.3.0:
     resolution: {integrity: sha512-Kv2JYYiCzt16Kt5QwAc9BFG89xfPNBx+oQL4GQXD9nLqPkZBiNaqaCWtwnbk/q7UVsTYevvM1b0UF8zmEI4pCg==}
     dev: false
@@ -14399,7 +14462,7 @@ packages:
     engines: {node: '>= 0.4.0'}
     dev: true
 
-  /nitropack@2.13.4(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(vite@8.3.0):
+  /nitropack@2.13.4(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(vite@8.3.8):
     resolution: {integrity: sha512-tX7bT6zxNeMwkc6hxHiZeUoTOjVrcjoh1Z3cmxOlodIqjl4HISgqfGOmkWSayky3Nv9Z5+KQH52F8nmXJY5AAA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
@@ -14460,7 +14523,7 @@ packages:
       pretty-bytes: 7.1.3
       radix3: 1.1.2
       rollup: 4.63.4
-      rollup-plugin-visualizer: 7.1.1(rolldown@1.2.9)(rollup@4.63.4)
+      rollup-plugin-visualizer: 7.1.1(rolldown@1.2.19)(rollup@4.63.4)
       scule: 1.3.0
       semver: 7.8.5
       serve-placeholder: 2.0.2
@@ -14472,7 +14535,7 @@ packages:
       uncrypto: 0.1.3
       unctx: 2.5.0
       unenv: 2.0.0-rc.24
-      unimport: 6.5.0(esbuild@0.28.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unimport: 6.5.0(esbuild@0.28.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unplugin-utils: 0.3.2
       unstorage: 1.17.5(db0@0.3.4)(ioredis@5.11.1)
       untyped: 2.0.0
@@ -14594,7 +14657,7 @@ packages:
       semver: 7.8.6
       tar: 7.5.22
       tinyglobby: 0.2.17
-      undici: 8.11.0
+      undici: 8.14.1
       which: 7.0.0
     dev: true
     optional: true
@@ -14664,11 +14727,11 @@ packages:
     dependencies:
       boolbase: 1.0.0
 
-  /nuxt-component-meta@0.18.0(rolldown@1.2.9):
+  /nuxt-component-meta@0.18.0(rolldown@1.2.19):
     resolution: {integrity: sha512-Lo++ctinehNtQvU1SdYdIfYvhUqFtP5nOQsMvbrpFYh53TqwoS97BrS/tjWQe68cfXQaerzhKPFY1Xb1EH4mJg==}
     hasBin: true
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.9)(unplugin@2.3.11)
+      '@nuxt/kit': 4.5.2(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.19)(unplugin@2.3.11)
       citty: 0.2.2
       defu: 6.1.7
       jiti: 2.7.0
@@ -14676,7 +14739,7 @@ packages:
       mlly: 1.8.2
       ohash: 2.0.12
       oxc-parser: 0.139.0
-      oxc-walker: 1.1.1(oxc-parser@0.139.0)(rolldown@1.2.9)
+      oxc-walker: 1.1.1(oxc-parser@0.139.0)(rolldown@1.2.19)
       pathe: 2.0.3
       scule: 1.3.0
       typescript: 5.9.3
@@ -14693,29 +14756,29 @@ packages:
     resolution: {integrity: sha512-CYZ2WjU+KCyCDVzjYUM4eEpMF0rkPmkpiFrybTqqQCRpUbPt2h3snswWIpFPXTi+osRCY6Og0W/XLAQgDL4FfQ==}
     dev: false
 
-  /nuxt@4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.0):
+  /nuxt@4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(eslint@10.11.0)(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(sass@1.105.0)(typescript@6.0.3)(vite@8.3.8):
     resolution: {integrity: sha512-tR3fcqeHlHmmkLMpIg3V7Y+1ltr302lW8djMw/iy+myfo7QSSz+BVJDuQhg5j73b9oteSyBfOKTDYTgvMtj6TA==}
     engines: {node: ^22.19.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@parcel/watcher': ^2.1.0
       '@types/node': '>=18.12.0'
-      rolldown: ~1.2.1
+      rolldown: 1.2.19
     peerDependenciesMeta:
       '@parcel/watcher':
         optional: true
       '@types/node':
         optional: true
     dependencies:
-      '@dxup/nuxt': 0.5.10(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      '@dxup/nuxt': 0.5.10(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       '@nuxt/cli': 3.37.0(@nuxt/schema@4.5.2)
-      '@nuxt/devtools': 3.4.2(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)(vite@8.3.0)(vue@3.5.43)
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      '@nuxt/nitro-server': 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(typescript@6.0.3)(unplugin@3.4.0)(vite@8.3.0)
+      '@nuxt/devtools': 3.4.2(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)(vite@8.3.8)(vue@3.5.43)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
+      '@nuxt/nitro-server': 4.5.2(@electric-sql/pglite@0.3.16)(better-sqlite3@12.11.1)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(typescript@6.0.3)(unplugin@3.4.0)(vite@8.3.8)
       '@nuxt/schema': 4.5.2
       '@nuxt/telemetry': 2.9.1(@nuxt/kit@4.5.2)
-      '@nuxt/vite-builder': 4.5.2(eslint@10.11.0)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(sass@1.105.0)(typescript@6.0.3)(unplugin@3.4.0)(vue@3.5.43)
-      '@unhead/vue': 3.4.1(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)(vue@3.5.43)
+      '@nuxt/vite-builder': 4.5.2(eslint@10.11.0)(magic-string@1.4.1)(nuxt@4.5.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(sass@1.105.0)(typescript@6.0.3)(unplugin@3.4.0)(vue@3.5.43)
+      '@unhead/vue': 3.4.1(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)(vue@3.5.43)
       '@vue/shared': 3.5.43
       chokidar: 5.0.0
       compatx: 0.2.0
@@ -14729,7 +14792,7 @@ packages:
       fnv1a-64: 0.1.2
       hookable: 6.1.2
       ignore: 7.0.10
-      impound: 1.2.0(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      impound: 1.2.0(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       jiti: 2.7.0
       klona: 2.0.6
       knitwork: 1.3.0
@@ -14742,13 +14805,13 @@ packages:
       ofetch: 1.5.1
       ohash: 2.0.12
       on-change: 6.0.2
-      oxc-walker: 1.1.1(oxc-parser@0.141.0)(rolldown@1.2.9)
+      oxc-walker: 1.1.1(oxc-parser@0.141.0)(rolldown@1.2.19)
       pathe: 2.0.3
       perfect-debounce: 2.1.0
       picomatch: 4.0.7
       pkg-types: 2.3.3
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
-      rolldown-string: 0.3.1(rolldown@1.2.9)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
+      rolldown-string: 0.3.1(rolldown@1.2.19)
       rou3: 0.9.2
       scule: 1.3.0
       std-env: 4.2.0
@@ -14756,17 +14819,17 @@ packages:
       ufo: 1.6.4
       ultrahtml: 1.7.0
       uncrypto: 0.1.3
-      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      undici: 8.11.0
-      unhead: 3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      unimport: 6.5.0(esbuild@0.28.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unctx: 3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
+      undici: 8.14.1
+      unhead: 3.4.1(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      unimport: 6.5.0(esbuild@0.28.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unrouting: 0.2.3
       untyped: 2.0.0
       verkit: 0.3.2
       vue: 3.5.43(typescript@6.0.3)
       vue-component-type-helpers: 3.3.11
-      vue-router: 5.3.1(@vue/compiler-sfc@3.5.43)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)(vue@3.5.43)
+      vue-router: 5.3.1(@vue/compiler-sfc@3.5.43)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)(vue@3.5.43)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -15187,12 +15250,12 @@ packages:
       oxc-parser: 0.141.0
     dev: false
 
-  /oxc-walker@1.1.1(oxc-parser@0.139.0)(rolldown@1.2.9):
+  /oxc-walker@1.1.1(oxc-parser@0.139.0)(rolldown@1.2.19):
     resolution: {integrity: sha512-Hwd7dq28zu/Er99+bpWp16CGwFrhyalJh0W3JOB7XpPvgWo3MqMi2ksWGKuzzA9zt50mJ2pIUwR5lpAdZ9ACNQ==}
     peerDependencies:
       '@oxc-project/types': '>=0.98.0'
       oxc-parser: '>=0.98.0'
-      rolldown: '>=1.0.0'
+      rolldown: 1.2.19
     peerDependenciesMeta:
       '@oxc-project/types':
         optional: true
@@ -15202,15 +15265,15 @@ packages:
         optional: true
     dependencies:
       oxc-parser: 0.139.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
     dev: false
 
-  /oxc-walker@1.1.1(oxc-parser@0.140.0)(rolldown@1.2.9):
+  /oxc-walker@1.1.1(oxc-parser@0.140.0)(rolldown@1.2.19):
     resolution: {integrity: sha512-Hwd7dq28zu/Er99+bpWp16CGwFrhyalJh0W3JOB7XpPvgWo3MqMi2ksWGKuzzA9zt50mJ2pIUwR5lpAdZ9ACNQ==}
     peerDependencies:
       '@oxc-project/types': '>=0.98.0'
       oxc-parser: '>=0.98.0'
-      rolldown: '>=1.0.0'
+      rolldown: 1.2.19
     peerDependenciesMeta:
       '@oxc-project/types':
         optional: true
@@ -15220,15 +15283,15 @@ packages:
         optional: true
     dependencies:
       oxc-parser: 0.140.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
     dev: false
 
-  /oxc-walker@1.1.1(oxc-parser@0.141.0)(rolldown@1.2.9):
+  /oxc-walker@1.1.1(oxc-parser@0.141.0)(rolldown@1.2.19):
     resolution: {integrity: sha512-Hwd7dq28zu/Er99+bpWp16CGwFrhyalJh0W3JOB7XpPvgWo3MqMi2ksWGKuzzA9zt50mJ2pIUwR5lpAdZ9ACNQ==}
     peerDependencies:
       '@oxc-project/types': '>=0.98.0'
       oxc-parser: '>=0.98.0'
-      rolldown: '>=1.0.0'
+      rolldown: 1.2.19
     peerDependenciesMeta:
       '@oxc-project/types':
         optional: true
@@ -15238,7 +15301,7 @@ packages:
         optional: true
     dependencies:
       oxc-parser: 0.141.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
     dev: false
 
   /p-defer@3.0.0:
@@ -15589,8 +15652,8 @@ packages:
       pinia:
         optional: true
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
-      '@pinia/nuxt': 1.0.2(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.9)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
+      '@pinia/nuxt': 1.0.2(oxc-parser@0.141.0)(pinia@4.0.3)(rolldown@1.2.19)
       defu: 6.1.7
       pinia: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.43)
     dev: false
@@ -16062,6 +16125,15 @@ packages:
       source-map-js: 1.2.1
     dev: false
 
+  /postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
+    engines: {node: ^10 || ^12 || >=14}
+    dependencies:
+      nanoid: 3.3.20
+      picocolors: 1.1.1
+      source-map-js: 1.3.0
+    dev: false
+
   /postgres-array@2.0.0:
     resolution: {integrity: sha512-VpZrUqU5A69eQyW2c5CA1jtLecCsN2U/bD6VilrFDWq5+5UIEVO7nazS3TEcHf1zuPYO/sqGvUvW62g86RXZuA==}
     engines: {node: '>=4'}
@@ -16266,14 +16338,6 @@ packages:
     resolution: {integrity: sha512-oTUZM/NAZS8p7ANR3SHh30kXB+zK2r2BPcEn/awJIbOvq82WoMN4p62AWWp3Hhw50G0xMsw1mhIBLqHw64EcNQ==}
     dev: true
 
-  /push-dir@0.4.1:
-    resolution: {integrity: sha512-Nrrsly0c3kCfu725Jnif/s5adHpBwKCGWBttHVxTndF4iyGBSFtNi/pduFxHF5ks0kWtHcbA3XXP5MEra6iiCA==}
-    engines: {node: '>=0.12'}
-    hasBin: true
-    dependencies:
-      minimist: 1.2.8
-    dev: false
-
   /qified@0.10.1:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
@@ -16282,6 +16346,14 @@ packages:
 
   /qs@6.16.0:
     resolution: {integrity: sha512-h6fhOIaRrID2CbEY2fqs+7t+UXZo+MLAnU5gRIq85uFtdiUPCdsApMlHhXogKVM4HM2DVbIjGNTTYH2OcmP1vA==}
+    engines: {node: '>=0.6'}
+    dependencies:
+      es-define-property: 1.0.1
+      side-channel: 1.1.1
+    dev: true
+
+  /qs@6.17.2:
+    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
     dependencies:
       es-define-property: 1.0.1
@@ -16823,51 +16895,52 @@ packages:
       glob: 10.5.0
     dev: true
 
-  /rolldown-string@0.3.1(rolldown@1.2.9):
+  /rolldown-string@0.3.1(rolldown@1.2.19):
     resolution: {integrity: sha512-dv8GOXkYqUQdI0rsXB8hmzO95pKWSuX2eg5/JSJa9czfEVIFuKNR7ZJDfat8LlmD35RAhWY+evS7/wXXqFDfSg==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
-      rolldown: '*'
+      rolldown: 1.2.19
     peerDependenciesMeta:
       rolldown:
         optional: true
     dependencies:
       magic-string: 1.4.1
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
     dev: false
 
-  /rolldown@1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4):
-    resolution: {integrity: sha512-hx/Pv0N1haXRb11qkfnK5MXB/iqr7i0yjWQqmO9uHqZpBgQSqzc8UsSnEpalsh+j1I8qQ2CkXAkJC8Br3dKSlg==}
+  /rolldown@1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi):
+    resolution: {integrity: sha512-QIiV1J9d0pzN4jeeTH4sjPy0AZ6cAy2cG0ExeoE1+U8Rvj+hR3gYkokx0YbeUNGlZqiQJJ2utcETe0oKXwzsuA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     dependencies:
-      '@oxc-project/types': 0.150.0
+      '@oxc-project/types': 0.156.0
       '@rolldown/pluginutils': 1.0.1
     optionalDependencies:
-      '@rolldown/binding-android-arm-eabi': 1.2.9
-      '@rolldown/binding-android-arm64': 1.2.9
-      '@rolldown/binding-darwin-arm64': 1.2.9
-      '@rolldown/binding-darwin-x64': 1.2.9
-      '@rolldown/binding-freebsd-x64': 1.2.9
-      '@rolldown/binding-linux-arm-gnueabihf': 1.2.9
-      '@rolldown/binding-linux-arm64-gnu': 1.2.9
-      '@rolldown/binding-linux-arm64-musl': 1.2.9
-      '@rolldown/binding-linux-ppc64-gnu': 1.2.9
-      '@rolldown/binding-linux-s390x-gnu': 1.2.9
-      '@rolldown/binding-linux-x64-gnu': 1.2.9
-      '@rolldown/binding-linux-x64-musl': 1.2.9
-      '@rolldown/binding-openharmony-arm64': 1.2.9
-      '@rolldown/binding-win32-arm64-msvc': 1.2.9
-      '@rolldown/binding-win32-x64-msvc': 1.2.9
+      '@rolldown/binding-android-arm-eabi': 1.2.19
+      '@rolldown/binding-android-arm64': 1.2.19
+      '@rolldown/binding-darwin-arm64': 1.2.19
+      '@rolldown/binding-darwin-x64': 1.2.19
+      '@rolldown/binding-freebsd-x64': 1.2.19
+      '@rolldown/binding-linux-arm-gnueabihf': 1.2.19
+      '@rolldown/binding-linux-arm64-gnu': 1.2.19
+      '@rolldown/binding-linux-arm64-musl': 1.2.19
+      '@rolldown/binding-linux-ppc64-gnu': 1.2.19
+      '@rolldown/binding-linux-s390x-gnu': 1.2.19
+      '@rolldown/binding-linux-x64-gnu': 1.2.19
+      '@rolldown/binding-linux-x64-musl': 1.2.19
+      '@rolldown/binding-openharmony-arm64': 1.2.19
+      '@rolldown/binding-wasm32-wasi': 1.2.19
+      '@rolldown/binding-win32-arm64-msvc': 1.2.19
+      '@rolldown/binding-win32-x64-msvc': 1.2.19
     dev: false
     patched: true
 
-  /rollup-plugin-visualizer@7.1.1(rolldown@1.2.9)(rollup@4.63.4):
+  /rollup-plugin-visualizer@7.1.1(rolldown@1.2.19)(rollup@4.63.4):
     resolution: {integrity: sha512-ThaGiHTU8XW02OkK80TrTHATraJmM9OAduU4otal+7gyXLpYEtmGBLfx5kW+EHvvLwn03YGW2NnwKUIqsYlJAA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
-      rolldown: 1.x || ^1.0.0-beta || ^1.0.0-rc
+      rolldown: 1.2.19
       rollup: 2.x || 3.x || 4.x
     peerDependenciesMeta:
       rolldown:
@@ -16877,7 +16950,7 @@ packages:
     dependencies:
       open: 11.0.4
       picomatch: 4.0.7
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
       rollup: 4.63.4
       source-map: 0.8.0
       yargs: 18.2.0
@@ -17454,6 +17527,11 @@ packages:
   /source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
+    dev: false
+
+  /source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
     dev: false
 
   /source-map-support@0.5.21:
@@ -18325,12 +18403,12 @@ packages:
       unplugin: 2.3.11
     dev: false
 
-  /unctx@3.0.1(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.9)(unplugin@2.3.11):
+  /unctx@3.0.1(magic-string@0.30.21)(oxc-parser@0.139.0)(rolldown@1.2.19)(unplugin@2.3.11):
     resolution: {integrity: sha512-5RAt2etv7g362RXyd33R82gm9u/kbtQlpoaOs9Bgm4E32GRMJ0xjbZyvdxUTmiuHk3V1IQb1aUNrp5IWY+JaWw==}
     peerDependencies:
       magic-string: '>=0.30.21'
       oxc-parser: '>=0.140.0'
-      rolldown: ^1.1.5
+      rolldown: 1.2.19
       unplugin: ^3.3.0
     peerDependenciesMeta:
       magic-string:
@@ -18344,16 +18422,16 @@ packages:
     dependencies:
       magic-string: 0.30.21
       oxc-parser: 0.139.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
       unplugin: 2.3.11
     dev: false
 
-  /unctx@3.0.1(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /unctx@3.0.1(magic-string@0.30.21)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-5RAt2etv7g362RXyd33R82gm9u/kbtQlpoaOs9Bgm4E32GRMJ0xjbZyvdxUTmiuHk3V1IQb1aUNrp5IWY+JaWw==}
     peerDependencies:
       magic-string: '>=0.30.21'
       oxc-parser: '>=0.140.0'
-      rolldown: ^1.1.5
+      rolldown: 1.2.19
       unplugin: ^3.3.0
     peerDependenciesMeta:
       magic-string:
@@ -18367,16 +18445,16 @@ packages:
     dependencies:
       magic-string: 0.30.21
       oxc-parser: 0.141.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
     dev: false
 
-  /unctx@3.0.1(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /unctx@3.0.1(magic-string@1.4.1)(oxc-parser@0.140.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-5RAt2etv7g362RXyd33R82gm9u/kbtQlpoaOs9Bgm4E32GRMJ0xjbZyvdxUTmiuHk3V1IQb1aUNrp5IWY+JaWw==}
     peerDependencies:
       magic-string: '>=0.30.21'
       oxc-parser: '>=0.140.0'
-      rolldown: ^1.1.5
+      rolldown: 1.2.19
       unplugin: ^3.3.0
     peerDependenciesMeta:
       magic-string:
@@ -18390,16 +18468,16 @@ packages:
     dependencies:
       magic-string: 1.4.1
       oxc-parser: 0.140.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
     dev: false
 
-  /unctx@3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0):
+  /unctx@3.0.1(magic-string@1.4.1)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0):
     resolution: {integrity: sha512-5RAt2etv7g362RXyd33R82gm9u/kbtQlpoaOs9Bgm4E32GRMJ0xjbZyvdxUTmiuHk3V1IQb1aUNrp5IWY+JaWw==}
     peerDependencies:
       magic-string: '>=0.30.21'
       oxc-parser: '>=0.140.0'
-      rolldown: ^1.1.5
+      rolldown: 1.2.19
       unplugin: ^3.3.0
     peerDependenciesMeta:
       magic-string:
@@ -18413,19 +18491,19 @@ packages:
     dependencies:
       magic-string: 1.4.1
       oxc-parser: 0.141.0
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
     dev: false
 
   /undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  /undici@6.28.1:
-    resolution: {integrity: sha512-zWpdTVD54H48CIybL0rWQ3ukpb9d23wM7eH5RtfdmeP70cWHNjtfo7P4vZX+5CoDcO53J4Pu5uXp7lNfjc6DRA==}
+  /undici@6.29.2:
+    resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
     engines: {node: '>=18.17'}
 
-  /undici@8.11.0:
-    resolution: {integrity: sha512-AdzuGcAkzhbha3GgCSoUBx2P0quwym6qdFNCQz/fDGZc8w9XJ741wHUbt2kTmfPz+ZIOMkySFkiY7RXmiDDC8w==}
+  /undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
   /unenv@2.0.0-rc.24:
@@ -18434,17 +18512,17 @@ packages:
       pathe: 2.0.3
     dev: false
 
-  /unhead@3.4.1(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0):
+  /unhead@3.4.1(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8):
     resolution: {integrity: sha512-P1lDTwwMMICFQ84BXA1ac5CF/DPRCcrARQOGwblQFpHOekbBWq/724BV42C8ptH39NvyrUQLOwyt6qSd76GKPQ==}
     peerDependencies:
-      vite: '>=6.4.2'
+      vite: 8.3.8
     peerDependenciesMeta:
       vite:
         optional: true
     dependencies:
       hookable: 6.1.2
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -18502,12 +18580,12 @@ packages:
       vfile: 6.0.3
     dev: false
 
-  /unimport@6.5.0(esbuild@0.28.2)(oxc-parser@0.141.0)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0):
+  /unimport@6.5.0(esbuild@0.28.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8):
     resolution: {integrity: sha512-t0KLJLRbebz3f7NrQe+vy2ObeugVeM1XqI2oeYnauddmHSglYj3U6bxOJ65IbXmOFkcAGFJK2OyGH7aqHPM6Ug==}
     engines: {node: '>=18.12.0'}
     peerDependencies:
       oxc-parser: '*'
-      rolldown: ^1.0.0
+      rolldown: 1.2.19
     peerDependenciesMeta:
       oxc-parser:
         optional: true
@@ -18524,11 +18602,11 @@ packages:
       pathe: 2.0.3
       picomatch: 4.0.7
       pkg-types: 2.3.3
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
       scule: 1.3.0
       strip-literal: 4.0.0
       tinyglobby: 0.2.17
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unplugin-utils: 0.3.2
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -18636,7 +18714,7 @@ packages:
       webpack-virtual-modules: 0.6.2
     dev: false
 
-  /unplugin@3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0):
+  /unplugin@3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8):
     resolution: {integrity: sha512-9skdIFlCsPdFV7wUfZxNsFInlW+7nJmGu2gkTu0OUhF56aXGsHab9x52/QhdJ4lC7ZDPWTxbiC4ANqVlsuaW3w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
@@ -18645,10 +18723,10 @@ packages:
       '@rspack/core': '*'
       bun-types-no-globals: '*'
       esbuild: '*'
-      rolldown: '*'
+      rolldown: 1.2.19
       rollup: '*'
       unloader: '*'
-      vite: '*'
+      vite: 8.3.8
       webpack: '*'
     peerDependenciesMeta:
       '@farmfe/core':
@@ -18675,9 +18753,9 @@ packages:
       '@jridgewell/remapping': 2.3.5
       esbuild: 0.28.2
       picomatch: 4.0.7
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
       rollup: 4.63.4
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       webpack-virtual-modules: 0.6.2
     dev: false
 
@@ -18961,22 +19039,22 @@ packages:
       vfile-message: 4.0.3
     dev: false
 
-  /vite-dev-rpc@2.0.0(vite@8.3.0):
+  /vite-dev-rpc@2.0.0(vite@8.3.8):
     resolution: {integrity: sha512-yKwbTwdHKSD2k/aGqyWpPHepo45OQc8lH3/6IfT4ZqeKE26ooKvi4WIEKzqWav8v+9Is8u1k8q54hvOmqASazA==}
     peerDependencies:
-      vite: ^2.9.0 || ^3.0.0-0 || ^4.0.0-0 || ^5.0.0-0 || ^6.0.1 || ^7.0.0-0 || ^8.0.0
+      vite: 8.3.8
     dependencies:
       birpc: 4.2.0
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
-      vite-hot-client: 2.2.0(vite@8.3.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
+      vite-hot-client: 2.2.0(vite@8.3.8)
     dev: false
 
-  /vite-hot-client@2.2.0(vite@8.3.0):
+  /vite-hot-client@2.2.0(vite@8.3.8):
     resolution: {integrity: sha512-76Zs9zrHbH7M7wqeyooGQKdX+yg0pQ0xuQ1PbFp4z5a0Lzn2e5IPFoCswnmqZ4GiwqB4Jo3WcDAMO9jARTJl8w==}
     peerDependencies:
-      vite: ^2.6.0 || ^3.0.0 || ^4.0.0 || ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0 || ^8.0.0
+      vite: 8.3.8
     dependencies:
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     dev: false
 
   /vite-node@6.0.0(jiti@2.7.0)(sass@1.105.0):
@@ -18988,7 +19066,7 @@ packages:
       es-module-lexer: 2.3.2
       obug: 2.2.1
       pathe: 2.0.3
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
@@ -19004,7 +19082,7 @@ packages:
       - yaml
     dev: false
 
-  /vite-plugin-checker@0.14.5(eslint@10.11.0)(typescript@6.0.3)(vite@8.3.0):
+  /vite-plugin-checker@0.14.5(eslint@10.11.0)(typescript@6.0.3)(vite@8.3.8):
     resolution: {integrity: sha512-c9lQ92eisUO+F7Fd93aelojmiOS+NQpPgQ1XR2LTQHox1/laZf4yAoQj+L3RA9Vgh10e2nFd9b8r2LLyYZsbpA==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
@@ -19015,7 +19093,7 @@ packages:
       oxlint: '>=1'
       stylelint: '>=16.26.1'
       typescript: '*'
-      vite: '>=5.4.21'
+      vite: 8.3.8
       vue-tsc: ~2.2.10 || ^3.0.0
     peerDependenciesMeta:
       '@biomejs/biome':
@@ -19044,20 +19122,20 @@ packages:
       proper-lockfile: 4.1.2
       tiny-invariant: 1.3.3
       typescript: 6.0.3
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
     dev: false
 
-  /vite-plugin-inspect@11.4.1(@nuxt/kit@4.5.2)(vite@8.3.0):
+  /vite-plugin-inspect@11.4.1(@nuxt/kit@4.5.2)(vite@8.3.8):
     resolution: {integrity: sha512-ShOFe2PURXGvRS5OrgmOLZOCwDTD7dEBVt0tMpFPKb9AsvqXKCRGM8QgKrUbRbJYFXScHvDPpGRd28rYidC0tA==}
     engines: {node: '>=14'}
     peerDependencies:
       '@nuxt/kit': '*'
-      vite: ^6.0.0 || ^7.0.0-0 || ^8.0.0-0
+      vite: 8.3.8
     peerDependenciesMeta:
       '@nuxt/kit':
         optional: true
     dependencies:
-      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.9)(unplugin@3.4.0)
+      '@nuxt/kit': 4.5.2(magic-string@1.4.1)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.4.0)
       ansis: 4.4.0
       error-stack-parser-es: 1.0.5
       obug: 2.2.1
@@ -19066,16 +19144,16 @@ packages:
       perfect-debounce: 2.1.0
       sirv: 3.0.2
       unplugin-utils: 0.3.2
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
-      vite-dev-rpc: 2.0.0(vite@8.3.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
+      vite-dev-rpc: 2.0.0(vite@8.3.8)
     dev: false
 
-  /vite-plugin-pwa@1.3.0(vite@8.3.0)(workbox-build@7.4.1)(workbox-window@7.4.1):
+  /vite-plugin-pwa@1.3.0(vite@8.3.8)(workbox-build@7.4.1)(workbox-window@7.4.1):
     resolution: {integrity: sha512-c5kMgN+ITrOtHXp8PAtk2uOIEea6XjP/unCGxOWWBzQ6qa65qj/awHg0wf+QF9E/2u9vh86LqxPwzEPNbM2r5A==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       '@vite-pwa/assets-generator': ^1.0.0
-      vite: ^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: 8.3.8
       workbox-build: ^7.4.1
       workbox-window: ^7.4.1
     peerDependenciesMeta:
@@ -19085,17 +19163,17 @@ packages:
       debug: 4.4.3
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.17
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       workbox-build: 7.4.1
       workbox-window: 7.4.1
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /vite-plugin-vue-tracer@1.5.0(vite@8.3.0)(vue@3.5.43):
+  /vite-plugin-vue-tracer@1.5.0(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-G2aQ676fLBPnYhRi5lsARoL4hbtc/sx6fVzO7p44AB+1xQXo2UuiRgv7K26UdijrNzmuQprmJ121n3rdjBk1CA==}
     peerDependencies:
-      vite: ^6.0.0 || ^7.0.0 || ^8.0.0-0
+      vite: 8.3.8
       vue: ^3.5.0
     dependencies:
       estree-walker: 3.0.3
@@ -19103,17 +19181,17 @@ packages:
       magic-string: 1.4.1
       pathe: 2.0.3
       source-map-js: 1.2.1
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     dev: false
 
-  /vite@8.3.0(jiti@2.7.0)(sass@1.105.0):
-    resolution: {integrity: sha512-lhZBVvEHefgE+HQZC9O7EBJgCU/nVzFNl7vkS4RE0APtWLP02/8QVIkQtzBxPquh7lq5/78NHipTj7ODQ6XuyQ==}
+  /vite@8.3.8(jiti@2.7.0)(sass@1.105.0):
+    resolution: {integrity: sha512-LzOn3h9rG/0vhLdXrV4yJ4QFA9eEoqCl+Yx+kGJd7aB9w6nfNgVHKSYwLPZUHrz4ZGa+t+kXjV9itvcHDLQouA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
       '@types/node': ^20.19.0 || >=22.12.0
-      '@vitejs/devtools': ^0.7.1
+      '@vitejs/devtools': ^0.7.1 || ^0.8.0
       esbuild: ^0.27.0 || ^0.28.0
       jiti: '>=1.21.0'
       less: ^4.0.0
@@ -19153,8 +19231,8 @@ packages:
       jiti: 2.7.0
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.28
-      rolldown: 1.2.9(patch_hash=qzyyvwllmnhns43efduvall2x4)
+      postcss: 8.5.35
+      rolldown: 1.2.19(patch_hash=tiurtghi4l6b3pkxeo4tq6g3wi)
       sass: 1.105.0
       tinyglobby: 0.2.17
     optionalDependencies:
@@ -19233,13 +19311,13 @@ packages:
       vue: 3.5.43(typescript@6.0.3)
     dev: false
 
-  /vue-router@5.3.1(@vue/compiler-sfc@3.5.43)(pinia@4.0.3)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)(vue@3.5.43):
+  /vue-router@5.3.1(@vue/compiler-sfc@3.5.43)(pinia@4.0.3)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)(vue@3.5.43):
     resolution: {integrity: sha512-GDBZzgmILxA/kFnkFbJjQZdZ2QQbngnIMMuoUcjhZIfH1RGMaPjPwX5ASnV38qamuA9uhO0RDjSBHTDNG2uXyQ==}
     peerDependencies:
       '@pinia/colada': '>=0.21.2'
       '@vue/compiler-sfc': ^3.5.34 || ^4.0.0
       pinia: ^3.0.4 || ^4.0.2
-      vite: ^7.3.0 || ^8.0.0
+      vite: 8.3.8
       vue: ^3.5.34 || ^4.0.0
     peerDependenciesMeta:
       '@pinia/colada':
@@ -19267,9 +19345,9 @@ packages:
       pinia: 4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.43)
       scule: 1.3.0
       tinyglobby: 0.2.17
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.9)(rollup@4.63.4)(vite@8.3.0)
+      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.63.4)(vite@8.3.8)
       unplugin-utils: 0.3.2
-      vite: 8.3.0(jiti@2.7.0)(sass@1.105.0)
+      vite: 8.3.8(jiti@2.7.0)(sass@1.105.0)
       vue: 3.5.43(typescript@6.0.3)
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -19836,28 +19914,15 @@ packages:
       compress-commons: 6.0.2
       readable-stream: 4.7.0
 
-  /zod-to-json-schema@3.25.2(zod@3.25.76):
+  /zod-to-json-schema@3.25.2(zod@4.6.7):
     resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
     peerDependencies:
-      zod: ^3.25.28 || ^4
+      zod: 4.6.7
     dependencies:
-      zod: 3.25.76
-    dev: false
+      zod: 4.6.7
 
-  /zod-to-json-schema@3.25.2(zod@4.6.5):
-    resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
-    peerDependencies:
-      zod: ^3.25.28 || ^4
-    dependencies:
-      zod: 4.6.5
-    dev: true
-
-  /zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
-    dev: false
-
-  /zod@4.6.5:
-    resolution: {integrity: sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==}
+  /zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   /zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}

@@ -508,7 +508,7 @@ export default defineNuxtConfig({
   },
 
   devServer: {
-    host: "0.0.0.0",
+    host: "localhost",
     https: local
       ? {
           key: fs.readFileSync(resolve("./localhost-key.pem")).toString(),

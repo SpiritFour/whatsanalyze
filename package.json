@@ -26,8 +26,6 @@
     "ios:web": "node scripts/ios-sim/web.mjs",
     "local": "pnpm build:e2e && NUXT_ENV_LOCAL=1 nuxt preview",
     "ci-dev-build": "pnpm build:e2e",
-    "deploy": "pnpm generate && push-dir --dir=dist --branch=gh-pages --cleanup",
-    "deploy-sebi": "pnpm generate && rm dist/CNAME && push-dir --remote=https://github.com/fellnerse/fellnerse.github.io.git --dir=dist --branch=gh-pages --cleanup",
     "format": "prettier . --write --ignore-unknown",
     "format:check": "prettier . --check --ignore-unknown",
     "lint": "eslint . --cache && node scripts/check-mdi-icons.mjs",
@@ -75,7 +73,6 @@
     "pinia": "^4.0.3",
     "pinia-plugin-persistedstate": "^4.7.1",
     "promise-worker": "^2.0.1",
-    "push-dir": "^0.4.1",
     "sass": "^1.105.0",
     "stopwords-de": "^0.3.0",
     "stopwords-en": "^0.3.0",
@@ -83,7 +80,7 @@
     "vue": "3.5.43",
     "vue-chartjs": "^5.3.4",
     "whatsapp-chat-parser": "^4.0.2",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -107,8 +104,17 @@
   },
   "pnpm": {
     "patchedDependencies": {
-      "rolldown@1.2.9": "patches/rolldown@1.2.9.patch",
-      "@mlc-ai/web-llm@0.2.89": "patches/@mlc-ai__web-llm@0.2.89.patch"
+      "@mlc-ai/web-llm@0.2.89": "patches/@mlc-ai__web-llm@0.2.89.patch",
+      "rolldown@1.2.19": "patches/rolldown@1.2.19.patch"
+    },
+    "overrides": {
+      "body-parser@1": "1.20.9",
+      "body-parser@2": "2.4.0",
+      "undici@6": "6.29.2",
+      "undici@8": "8.14.1",
+      "vite@8": "8.3.8",
+      "zod": "4.6.7",
+      "rolldown@1.2": "1.2.19"
     }
   }
 }
