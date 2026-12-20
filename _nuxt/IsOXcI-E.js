@@ -1,0 +1,52 @@
+import{D as e,at as t,ft as n,it as r,mt as i,w as a}from"./DQMvVTeJ.js";var o=Error.captureStackTrace,s=class e extends Error{name;code;docs;fix;sources;data;get why(){return this.message}constructor(t,n=e){super(t.why,{cause:t.cause}),this.code=this.name=t.code,this.fix=t.fix,this.docs=t.docs,this.sources=t.sources,this.data=t.data,o?.(this,n)}toJSON(){return{name:this.name,why:this.why,fix:this.fix,docs:this.docs,sources:this.sources,cause:this.cause,data:this.data,stack:this.stack}}};function c(e,t){return typeof e==`string`?`${e}/${t.toLowerCase()}`:e?.(t)}function l(e={}){let{docsBase:t,reporters:n=[]}=e;return new Proxy({},{get(e,r){if(typeof r!=`string`)return;let i=(e={},a={})=>{let o=c(t,r),l=new s({code:r,why:o??``,docs:o,cause:e.cause,sources:e.sources},i);for(let e of n)e(l,a);return l};return i}})}function u(e){return`https://nuxt.com/docs/4.x/errors/${e.replace(`NUXT_`,``).toLowerCase()}`}var d=[e=>{console.error(`[${e.name}]`)}],f=l({docsBase:u,reporters:d}),p=globalThis.__nuxt_app_ctx__||={};function m(e){return p[e]||=(()=>{let e;return{use:()=>{if(e===void 0)throw Error(`Context is not available`);return e},tryUse:()=>e??null,set:t=>{e=t},unset:()=>{e=void 0},call:(t,n)=>(e=t,n()),callAsync:(t,n)=>(e=t,Promise.resolve(n()))}})()}function h(e,t){return m(e)}function g(e,t={},n){for(let r in e){let i=e[r],a=n?`${n}:${r}`:r;typeof i==`object`&&i?g(i,t,a):typeof i==`function`&&(t[a]=i)}return t}var _=(()=>{if(console.createTask)return console.createTask;let e={run:e=>e()};return()=>e})();function v(e,t,n,r){for(let i=n;i<e.length;i+=1)try{let n=r?r.run(()=>e[i](...t)):e[i](...t);if(n&&typeof n.then==`function`)return Promise.resolve(n).then(()=>v(e,t,i+1,r))}catch(e){return Promise.reject(e)}}function y(e,t,n){if(e.length>0)return v(e,t,0,_(n))}function b(e,t,n){if(e.length>0){let r=_(n);return Promise.all(e.map(e=>r.run(()=>e(...t))))}}function x(e,t){for(let n of[...e])n(t)}var S=class{_hooks;_before;_after;_deprecatedHooks;_deprecatedMessages;constructor(){this._hooks={},this._before=void 0,this._after=void 0,this._deprecatedMessages=void 0,this._deprecatedHooks={},this.hook=this.hook.bind(this),this.callHook=this.callHook.bind(this),this.callHookWith=this.callHookWith.bind(this)}hook(e,t,n={}){if(!e||typeof t!=`function`)return()=>{};let r=e,i;for(;this._deprecatedHooks[e];)i=this._deprecatedHooks[e],e=i.to;if(i&&!n.allowDeprecated){let e=i.message;e||=`${r} hook has been deprecated`+(i.to?`, please use ${i.to}`:``),this._deprecatedMessages||=new Set,this._deprecatedMessages.has(e)||(console.warn(e),this._deprecatedMessages.add(e))}if(!t.name)try{Object.defineProperty(t,"name",{get:()=>`_`+e.replace(/\W+/g,`_`)+`_hook_cb`,configurable:!0})}catch{}return this._hooks[e]=this._hooks[e]||[],this._hooks[e].push(t),()=>{t&&=(this.removeHook(e,t),void 0)}}hookOnce(e,t){let n,r=(...e)=>(typeof n==`function`&&n(),n=void 0,r=void 0,t(...e));return n=this.hook(e,r),n}removeHook(e,t){let n=this._hooks[e];if(n){let r=n.indexOf(t);r!==-1&&n.splice(r,1),n.length===0&&(this._hooks[e]=void 0)}}clearHook(e){this._hooks[e]=void 0}deprecateHook(e,t){this._deprecatedHooks[e]=typeof t==`string`?{to:t}:t;let n=this._hooks[e]||[];this._hooks[e]=void 0;for(let t of n)this.hook(e,t)}deprecateHooks(e){for(let t in e)this.deprecateHook(t,e[t])}addHooks(e){let t=g(e),n=Object.keys(t).map(e=>this.hook(e,t[e]));return()=>{for(let e of n)e();n.length=0}}removeHooks(e){let t=g(e);for(let e in t)this.removeHook(e,t[e])}removeAllHooks(){this._hooks={}}callHook(e,...t){return this.callHookWith(y,e,t)}callHookParallel(e,...t){return this.callHookWith(b,e,t)}callHookWith(e,t,n){let r=this._before||this._after?{name:t,args:n,context:{}}:void 0;this._before&&x(this._before,r);let i=e(this._hooks[t]?[...this._hooks[t]]:[],n,t);return i instanceof Promise?i.finally(()=>{this._after&&r&&x(this._after,r)}):(this._after&&r&&x(this._after,r),i)}beforeEach(e){return this._before=this._before||[],this._before.push(e),()=>{if(this._before!==void 0){let t=this._before.indexOf(e);t!==-1&&this._before.splice(t,1)}}}afterEach(e){return this._after=this._after||[],this._after.push(e),()=>{if(this._after!==void 0){let t=this._after.indexOf(e);t!==-1&&this._after.splice(t,1)}}}};function C(){return new S}var w=class{_hooks;constructor(){this._hooks={}}hook(e,t){return!e||typeof t!=`function`?()=>{}:(this._hooks[e]=this._hooks[e]||[],this._hooks[e].push(t),()=>{t&&=(this.removeHook(e,t),void 0)})}removeHook(e,t){let n=this._hooks[e];if(n){let r=n.indexOf(t);r!==-1&&n.splice(r,1),n.length===0&&(this._hooks[e]=void 0)}}callHook(e,...t){let n=this._hooks[e];if(n&&n.length!==0)return v(n.slice(),t,0)}},T={meta:[{charset:`utf-8`},{name:`viewport`,content:`width=device-width, initial-scale=1`},{name:`msvalidate.01`,content:`E04DE33CC93C0FF892248C9E70A9A918`},{name:`google-site-verification`,content:`Gaakq2LQGLFwM3Owtab9R1xYBbT50f8k-i0GkTPFjMk`},{property:`og:title`,content:`WhatsAnalyze - The WhatsApp Chat Analyzer`},{property:`og:description`,content:`Drop in a WhatsApp export and see who talks most, when you write and what you write about. Everything runs in your browser.`},{property:`og:type`,content:`website`},{name:`twitter:card`,content:`summary_large_image`},{property:`og:image`,content:`https://whatsanalyze.com/sharePreview.png?v=2`},{property:`og:image:width`,content:`1200`},{property:`og:image:height`,content:`630`}],link:[{rel:`icon`,href:`/favicon.ico`},{rel:`apple-touch-icon`,href:`/favicon.ico`}],style:[],script:[{innerHTML:`(function installStaleAssetReload(param, windowMs) {
+var key = "wa:stale-reload";
+var reloadedAt = 0;
+try {
+var url = new URL(location.href);
+if (url.searchParams.has(param)) {
+reloadedAt = Number(url.searchParams.get(param)) || 0;
+url.searchParams.delete(param);
+history.replaceState(
+history.state,
+"",
+url.pathname + url.search + url.hash,
+);
+}
+} catch (_error) {
+}
+function reload(path) {
+var last = reloadedAt;
+try {
+last = Math.max(last, Number(sessionStorage.getItem(key)) || 0);
+} catch (_error) {
+}
+var now = Date.now();
+if (now - last < windowMs) return false;
+try {
+sessionStorage.setItem(key, String(now));
+} catch (_error) {
+}
+var target = new URL(path || location.href, location.href);
+target.searchParams.set(param, String(now));
+location.replace(target.href);
+return true;
+}
+window.__waReloadStale = reload;
+window.addEventListener(
+"error",
+function (event) {
+var el = event.target;
+if (!el || !el.tagName || document.documentElement.dataset.hydrated) {
+return;
+}
+var src =
+el.tagName === "SCRIPT"
+? el.src
+: el.tagName === "LINK" && /stylesheet|modulepreload/.test(el.rel)
+? el.href
+: "";
+if (src && src.indexOf("/_nuxt/") !== -1) reload();
+},
+true,
+);
+})("_reload",30000)`,tagPosition:`head`,tagPriority:`critical`}],noscript:[],title:`WhatsAnalyze - The WhatsApp Chat Analyzer`,htmlAttrs:{lang:`en`}},E={id:`__nuxt-loader`},D={componentName:`NuxtLink`,prefetch:!0,prefetchOn:{visibility:!0}},O={deep:!1},k={},A=`#__nuxt`,j=`nuxt-app`,M=`vite:preloadError`;function N(e=`nuxt-app`){return h(e,{asyncContext:!1})}var P=`__nuxt_plugin`;function F(e){let a=0,o={_id:e.id||`nuxt-app`,_scope:r(),provide:void 0,versions:{get nuxt(){return`4.6.4`},get vue(){return o.vueApp.version}},payload:i({...e.ssrContext?.payload||{},data:i({}),state:n({}),once:new Set,_errors:i({})}),static:{data:{}},runWithContext(e){return o._scope.active&&!t()?o._scope.run(()=>H(o,e)):H(o,e)},isHydrating:!0,deferHydration(){if(!o.isHydrating)return()=>{};a++;let e=!1;return()=>{if(!e&&(e=!0,a--,a===0))return o.isHydrating=!1,o.callHook(`app:suspense:resolve`)}},_asyncDataPromises:{},_asyncData:i({}),_state:i({}),_payloadRevivers:{},...e};{let e=window.__NUXT__;if(e)for(let t in e)switch(t){case`data`:case`state`:case`_errors`:Object.assign(o.payload[t],e[t]);break;default:o.payload[t]=e[t]}}o.hooks=C(),o.hook=o.hooks.hook;{let e=o.hooks.callHook;o.hooks.callHook=(t,...n)=>Promise.resolve().then(()=>e(t,...n))}o.callHook=o.hooks.callHook,o.provide=(e,t)=>{let n=`$`+e;K(o,n,t),K(o.vueApp.config.globalProperties,n,t)},K(o.vueApp,`$nuxt`,o),K(o.vueApp.config.globalProperties,`$nuxt`,o);{window.addEventListener(M,e=>{o.callHook(`app:chunkError`,{error:e.payload}),e.payload?.message?.includes(`Unable to preload CSS`)&&e.preventDefault()}),window.useNuxtApp||=W;let e=o.hook(`app:error`,(...e)=>{f.NUXT_E1005({cause:e.length>1?e:e[0]})});o.hook(`app:mounted`,e)}let s=o.payload.config;return o.provide(`config`,s),o}function I(e,t){t.hooks&&e.hooks.addHooks(t.hooks)}async function L(e,t){if(typeof t==`function`){let{provide:n}=await e.runWithContext(()=>t(e))||{};if(n&&typeof n==`object`)for(let t in n)e.provide(t,n[t])}}async function R(e,t){return z(e,t)}async function z(e,t){let n=new Set,r=[],i=[],a,o=0;async function s(c){let l=c.dependsOn?.filter(e=>t.some(t=>t._name===e)&&!n.has(e))??[];if(l.length>0)r.push([new Set(l),c]);else{let t=L(e,c).then(async()=>{c._name&&(n.add(c._name),await Promise.all(r.map(async([e,t])=>{e.has(c._name)&&(e.delete(c._name),e.size===0&&(o++,await s(t)))})))}).catch(t=>{if(!c.parallel&&!e.payload.error)throw t;a||=t});c.parallel?i.push(t):await t}}for(let n of t)I(e,n);for(let e of t)await s(e);if(await Promise.all(i),o)for(let e=0;e<o;e++)await Promise.all(i);if(a)throw e.payload.error||a}function B(e){if(typeof e==`function`)return e;let t=e._name||e.name;return delete e.name,Object.assign(e.setup||(()=>{}),e,{[P]:!0,_name:t})}var V=B;function H(e,t,n){return N(e._id).set(e),e.vueApp.runWithContext(()=>n?t(...n):t())}function U(t){let n;return e()&&(n=a()?.appContext.app.$nuxt),n||=N(t).tryUse(),n||null}function W(e){let t=U(e);if(!t)throw f.NUXT_E1001();return t}function G(e){return W().$config}function K(e,t,n){Object.defineProperty(e,t,{get:()=>n})}export{u as _,U as a,T as c,O as d,k as f,f as g,w as h,V as i,j as l,A as m,F as n,W as o,D as p,B as r,G as s,R as t,E as u,d as v,l as y};

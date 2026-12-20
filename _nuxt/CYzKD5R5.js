@@ -1,1 +1,0 @@
-import{d as e}from"./CZbAZi37.js";import{ct as t}from"./DPVEYSPB.js";import{n}from"./Dox2OVZp.js";function r(){let r=n(),i=t();return e(()=>r({path:`/subscribe`,query:{from:i.path}}))}export{r as t};

@@ -1,1 +1,0 @@
-import{I as e,S as t,c as n,l as r,w as i}from"./M6s3LGeM.js";var a=[`x-small`,`small`,`default`,`large`,`x-large`],o=r({size:{type:[String,Number],default:`default`}},`size`);function s(r,o=n()){return i(()=>{let n=r.size,i,s;return e(a,n)?i=`${o}--size-${n}`:n&&(s={width:t(n),height:t(n)}),{sizeClasses:i,sizeStyles:s}})}export{s as n,o as t};

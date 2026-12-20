@@ -1,0 +1,1 @@
+import{U as e,h as t,q as n}from"./DQMvVTeJ.js";import{t as r}from"./C7e5wSm0.js";var i={};function a(r,i){return e(),t(`tbody`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseTbody`});export{o as default};

@@ -1,1 +1,0 @@
-import{G as e,p as t}from"./CZbAZi37.js";import{t as n}from"./BPzFFnFj.js";var r={__name:`signal-chat-analyzer`,setup(r){return(r,i)=>(e(),t(n,{messenger:`signal`,"fallback-title":`Signal Chat Analyzer`,"seo-key":`signalAnalyzer`,checked:`2026-12-05`}))}};export{r as default};
