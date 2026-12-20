@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@8.15.8",
   "engines": {
-    "node": ">=22.19 <23",
+    "node": ">=22.22.3 <23",
     "pnpm": "8.15.8"
   },
   "scripts": {
@@ -68,7 +68,7 @@
     "jszip": "^3.10.2",
     "moment": "^2.31.0",
     "motion": "^13.4.1",
-    "nuxt": "4.5.2",
+    "nuxt": "4.6.4",
     "pako": "^3.0.2",
     "pinia": "^4.0.3",
     "pinia-plugin-persistedstate": "^4.7.1",
@@ -77,7 +77,7 @@
     "stopwords-de": "^0.3.0",
     "stopwords-en": "^0.3.0",
     "uuid": "^14.0.2",
-    "vue": "3.5.43",
+    "vue": "3.5.48",
     "vue-chartjs": "^5.3.4",
     "whatsapp-chat-parser": "^4.0.2",
     "zod": "^4.6.7"
@@ -94,13 +94,14 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-vue": "^10.11.0",
     "fake-indexeddb": "^6.2.7",
-    "firebase-tools": "^15.30.2",
+    "firebase-tools": "^16.0.1",
     "globals": "^17.12.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "lint-staged": "^10.5.4",
     "prettier": "3.9.8",
-    "serve": "^14.2.6"
+    "serve": "^14.2.6",
+    "tailwindcss": "3.4.19"
   },
   "pnpm": {
     "patchedDependencies": {
@@ -109,8 +110,9 @@
     },
     "overrides": {
       "@grpc/grpc-js@<1.13.6": "1.14.7",
-      "basic-ftp@5": "6.2.6",
       "compression@1": "1.8.2",
+      "glob@<14.0.6": "14.0.9",
+      "minimatch@>=7 <11.0.8": "11.0.19",
       "rolldown@1.2": "1.2.19",
       "tar@7": "8.1.10",
       "ws@8": "8.23.4",
