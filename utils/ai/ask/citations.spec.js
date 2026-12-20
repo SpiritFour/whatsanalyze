@@ -3,6 +3,7 @@ import {
   citationSegments,
   messageId,
   messageIndex,
+  readingQuotes,
   sentIds,
   withoutCitations,
 } from "./citations";
@@ -91,5 +92,48 @@ describe("citationSegments", () => {
       cited: [],
       dropped: 0,
     });
+  });
+});
+
+describe("readingQuotes", () => {
+  const chat = [
+    { date: new Date(2026, 0, 1, 12, 0), author: "Anna", message: "hi" },
+    { date: new Date(2026, 0, 1, 12, 5), author: "Ben", message: "hey Anna" },
+    {
+      date: new Date(2026, 0, 2, 9, 0),
+      author: "Anna",
+      message: "x".repeat(400),
+    },
+  ];
+
+  it("shows the real message, with the real name, for every ID that was sent", () => {
+    const { digest, sources } = buildDigest(chat, 10_000, { ids: true });
+    expect(digest.transcript.split("\n")[1]).toMatch(
+      /^\[m1\] .* Person B: hey Person A$/,
+    );
+    const quotes = readingQuotes(
+      {
+        dynamics: [{ cites: ["m1", "m9"] }],
+        answerWhy: [{ cites: ["m2"] }],
+        highlightCites: [["m0"]],
+      },
+      sentIds(digest.transcript),
+      sources,
+    );
+    // m9 was never sent: the model made it up.
+    expect(Object.keys(quotes).sort()).toEqual(["m0", "m1", "m2"]);
+    expect(quotes.m1).toEqual({
+      author: "Ben",
+      text: "hey Anna",
+      t: chat[1].date.getTime(),
+    });
+    expect(quotes.m2.text.length).toBeLessThanOrEqual(240);
+  });
+
+  it("drops an ID the transcript didn't carry, even if the chat has it", () => {
+    const { sources } = buildDigest(chat, 10_000, { ids: true });
+    expect(
+      readingQuotes({ topics: [{ cites: ["m1"] }] }, new Set(["m0"]), sources),
+    ).toEqual({});
   });
 });

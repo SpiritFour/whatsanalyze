@@ -20,6 +20,32 @@
         {{ report.question }}
       </span>
       <p>{{ insights.answer }}</p>
+      <!-- Why: the full reading's reasons, each with the messages behind it -->
+      <template v-if="why.length">
+        <span class="report-sub mono-label">{{ t("toolsAi.whyTitle") }}</span>
+        <ul class="report-why">
+          <li v-for="(w, i) in why" :key="i">
+            {{ w.point }}
+            <AiQuotes
+              :ids="w.cites"
+              :quotes="report.quotes"
+              :me="me"
+              :live="live"
+              @open="openQuote($event, 'answer')"
+            />
+          </li>
+        </ul>
+      </template>
+      <NuxtLink
+        v-else-if="named && teasers?.why"
+        :to="subscribeLink"
+        class="report-lockline"
+        @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+      >
+        <AppIcon name="mdi-lock-outline" size="14" />
+        {{ t("toolsAi.lockedWhy", { n: teasers.why.points }) }} ·
+        {{ quoted(teasers.why.quotes) }}
+      </NuxtLink>
     </div>
 
     <div class="report-card report-summary">
@@ -46,7 +72,7 @@
             <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
             <div>
               <strong>{{ p.name }}</strong>
-              <span class="mono-label person-role">{{ p.role }}</span>
+              <span class="mono-label person-role">{{ cap(p.role) }}</span>
             </div>
           </div>
           <p>{{ p.style }}</p>
@@ -56,12 +82,31 @@
           :key="`locked-${n}`"
           v-bind="lockedLink"
         >
-          <div class="person-head" aria-hidden="true">
+          <div
+            v-if="teaserPerson(n - 1)"
+            class="person-head report-named"
+            v-bind="written"
+          >
+            <span class="avatar-circle">{{
+              teaserPerson(n - 1)!.name.charAt(0)
+            }}</span>
+            <div>
+              <strong>{{ teaserPerson(n - 1)!.name }}</strong>
+              <span class="mono-label person-role">{{
+                cap(teaserPerson(n - 1)!.role)
+              }}</span>
+            </div>
+          </div>
+          <div v-else class="person-head" aria-hidden="true">
             <span class="avatar-circle">?</span>
             <strong>{{ FILLER_TITLE }}</strong>
           </div>
           <p aria-hidden="true">{{ FILLER_TEXT }}</p>
-          <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
+          <span v-if="teaserPerson(n - 1)" class="report-lockline report-named">
+            <AppIcon name="mdi-lock-outline" size="14" />
+            {{ t("toolsAi.lockedButton") }}
+          </span>
+          <AppIcon v-else name="mdi-lock-outline" class="report-locked__icon" />
         </NuxtLink>
       </div>
     </template>
@@ -71,22 +116,51 @@
         <h3 class="report-heading">{{ t(section.title) }}</h3>
         <div class="report-grid">
           <div
-            v-for="item in section.items"
+            v-for="(item, i) in section.items"
             :key="item.title"
             class="report-card"
             v-bind="written"
           >
             <strong>{{ item.title }}</strong>
             <p>{{ item.description }}</p>
+            <AiFactBadge
+              v-if="section.key === 'dynamics' && badges[i] && report.facts"
+              :kind="badges[i]!"
+              :facts="report.facts"
+            />
+            <AiQuotes
+              :ids="item.cites"
+              :quotes="report.quotes"
+              :me="me"
+              :live="live"
+              @open="openQuote($event, section.key)"
+            />
           </div>
           <NuxtLink
             v-for="n in locked[section.key]"
             :key="`locked-${n}`"
             v-bind="lockedLink"
           >
-            <strong aria-hidden="true">{{ FILLER_TITLE }}</strong>
-            <p aria-hidden="true">{{ FILLER_TEXT }}</p>
-            <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
+            <!-- Named: its real title and what it quotes, the body still
+                 cut on the server -->
+            <template v-if="teaserOf(section.key, n - 1)">
+              <strong class="report-named" v-bind="written">{{
+                teaserOf(section.key, n - 1)!.title
+              }}</strong>
+              <p aria-hidden="true">{{ FILLER_TEXT }}</p>
+              <span
+                v-if="teaserOf(section.key, n - 1)!.quotes"
+                class="report-lockline report-named"
+              >
+                <AppIcon name="mdi-lock-outline" size="14" />
+                {{ quoted(teaserOf(section.key, n - 1)!.quotes) }}
+              </span>
+            </template>
+            <template v-else>
+              <strong aria-hidden="true">{{ FILLER_TITLE }}</strong>
+              <p aria-hidden="true">{{ FILLER_TEXT }}</p>
+              <AppIcon name="mdi-lock-outline" class="report-locked__icon" />
+            </template>
           </NuxtLink>
         </div>
       </template>
@@ -99,9 +173,35 @@
         class="report-card highlights"
         v-bind="written"
       >
-        <li v-for="h in insights.highlights" :key="h">{{ h }}</li>
+        <li v-for="(h, i) in insights.highlights" :key="h">
+          {{ h }}
+          <AiQuotes
+            :ids="insights.highlightCites?.[i]"
+            :quotes="report.quotes"
+            :me="me"
+            :live="live"
+            @open="openQuote($event, 'highlights')"
+          />
+        </li>
       </ul>
-      <NuxtLink v-if="locked.highlights" v-bind="lockedLink">
+      <NuxtLink
+        v-if="locked.highlights && named && teasers"
+        v-bind="lockedLink"
+      >
+        <!-- Moments have no titles to name: just how many, and what they quote -->
+        <span class="report-lockline report-named">
+          <AppIcon name="mdi-lock-outline" size="14" />
+          {{
+            t(
+              "toolsAi.lockedMoments",
+              { n: locked.highlights },
+              locked.highlights,
+            )
+          }}
+          <template v-if="momentQuotes"> · {{ quoted(momentQuotes) }}</template>
+        </span>
+      </NuxtLink>
+      <NuxtLink v-else-if="locked.highlights" v-bind="lockedLink">
         <ul class="highlights" aria-hidden="true">
           <li v-for="n in locked.highlights" :key="n">{{ FILLER_TITLE }}</li>
         </ul>
@@ -109,13 +209,82 @@
       </NuxtLink>
     </template>
 
+    <!-- What to do with this: one thing to try, one to ask, one to watch -->
+    <template v-if="steps">
+      <h3 class="report-heading">{{ t("toolsAi.nextStepsTitle") }}</h3>
+      <div class="report-card report-steps">
+        <div class="step">
+          <span class="step__kind step__kind--try">{{
+            t("toolsAi.stepTry")
+          }}</span>
+          <p v-bind="written">{{ steps.try }}</p>
+        </div>
+        <div class="step">
+          <span class="step__kind step__kind--ask">{{
+            t("toolsAi.stepAsk")
+          }}</span>
+          <p v-bind="written">“{{ steps.ask }}”</p>
+          <button
+            v-if="live"
+            type="button"
+            class="step__btn"
+            data-testid="reading-ask-coach"
+            @click="askCoach"
+          >
+            {{ t("toolsAi.stepAsk") }} ›
+          </button>
+        </div>
+        <div class="step">
+          <span class="step__kind step__kind--watch">{{
+            t("toolsAi.stepWatch")
+          }}</span>
+          <p v-bind="written">{{ steps.watch }}</p>
+          <!-- A number a card above already draws: one line here -->
+          <AiFactBadge
+            v-if="steps.watchBadge !== 'none' && report.facts"
+            :kind="steps.watchBadge"
+            :facts="report.facts"
+            :compact="badges.includes(steps.watchBadge)"
+          />
+          <template v-if="live">
+            <p v-if="reminded" class="step__done" role="status">
+              {{ t("toolsAi.remindDone") }}
+            </p>
+            <button
+              v-else
+              type="button"
+              class="step__btn step__btn--outline"
+              data-testid="reading-remind"
+              @click="remind"
+            >
+              <AppIcon name="mdi-bell-outline" size="16" />
+              {{ t("toolsAi.remindButton") }}
+            </button>
+          </template>
+        </div>
+      </div>
+    </template>
+    <NuxtLink v-else-if="named && teasers?.steps" v-bind="lockedLink">
+      <strong class="report-named">{{ t("toolsAi.nextStepsTitle") }}</strong>
+      <span class="report-lockline">
+        <AppIcon name="mdi-lock-outline" size="14" />
+        {{ t("toolsAi.lockedSteps") }}
+      </span>
+    </NuxtLink>
+
     <!-- A free preview: what the full report adds, and how to get it -->
     <div v-if="report.locked" class="report-card report-locked">
       <AppIcon name="mdi-lock-outline" size="28" color="#818cf8" />
       <strong>{{ t("toolsAi.lockedTitle") }}</strong>
+      <ul class="report-locked__pro">
+        <li v-for="n in 5" :key="n">
+          <AppIcon name="mdi-check-circle-outline" size="16" color="#21a68d" />
+          {{ t(`toolsAi.lockedPro${n}`) }}
+        </li>
+      </ul>
       <LandingButton
         :to="subscribeLink"
-        @click="analyticsTools.ctaClick('ai', 'subscribe')"
+        @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
       >
         {{ t("toolsAi.lockedButton") }}
       </LandingButton>
@@ -126,8 +295,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import type { AiReport } from "~/utils/ai/report";
+import { namesLocks } from "~/utils/ai/previewTest";
+
+/** Reminders opted into, until there is a way to send them. */
+const REMINDERS_KEY = "ai-reading-reminders";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { htmlLang, textDirection } from "~/utils/ai/languages";
 
@@ -135,9 +308,89 @@ import { htmlLang, textDirection } from "~/utils/ai/languages";
  * An AI chat report, as the analyzer shows it and as a share link opens it
  * (pages/s.vue): one component, so a friend sees what the sender saw.
  */
-const props = defineProps<{ report: AiReport }>();
+const props = defineProps<{
+  report: AiReport;
+  /**
+   * The chat is on this page (the analyzer): a quote opens it, "Ask the
+   * coach" asks, and the reminder can be set. Not in a share link.
+   */
+  live?: boolean;
+  /** The reader's real name, if known: whose quotes are theirs. */
+  me?: string | null;
+  /** The preview test's group (utils/ai/previewTest.js), on a preview. */
+  arm?: string | null;
+}>();
+const emit = defineEmits<{
+  /** A quote tapped: open the chat at this message. */
+  quote: [string];
+  /** "Ask the coach": the question, to ask there. */
+  ask: [string];
+}>();
 const { t, locale } = useI18n();
 const subscribeLink = useSubscribeLink();
+
+/** The preview's locked cards name what they hold, for this group. */
+const named = computed(() => namesLocks(props.arm));
+const teasers = computed(() => props.report.locked?.teasers ?? null);
+const teaserPerson = (i: number) =>
+  (named.value && teasers.value?.people[i]) || null;
+const teaserOf = (key: "dynamics" | "topics", i: number) =>
+  (named.value && teasers.value?.[key][i]) || null;
+const quoted = (n: number) => t("toolsAi.lockedQuotes", { n }, n);
+const momentQuotes = computed(
+  () => teasers.value?.highlights.reduce((a, b) => a + b, 0) ?? 0,
+);
+/** Roles come back "the planner" or "The planner": shown capitalized. */
+const cap = (text: string) =>
+  text.charAt(0).toLocaleUpperCase() + text.slice(1);
+
+/** A reading from before reasons, quotes and steps shows without them. */
+const why = computed(() => insights.value.answerWhy ?? []);
+const steps = computed(() => {
+  const s = insights.value.nextSteps;
+  return s?.try && s.ask && s.watch ? s : null;
+});
+/** Each dynamic's badge, each kind on its first card only. */
+const badges = computed(() => {
+  const seen = new Set<string>();
+  return insights.value.dynamics.map((d) => {
+    const badge = (d as { badge?: string }).badge;
+    if (!badge || badge === "none" || seen.has(badge)) return null;
+    seen.add(badge);
+    return badge;
+  });
+});
+
+function openQuote(id: string, section: string) {
+  analyticsTools.aiReadingQuoteOpen(section);
+  emit("quote", id);
+}
+function askCoach() {
+  analyticsTools.aiReadingCoachStep();
+  emit("ask", steps.value!.ask);
+}
+
+/**
+ * "Remind me in 4 weeks": the opt-in is kept on this device, with the
+ * number to compare, until reminders can be sent.
+ */
+const reminded = ref(false);
+function remind() {
+  const badge = steps.value?.watchBadge ?? "none";
+  analyticsTools.aiReadingRemind(badge);
+  reminded.value = true;
+  try {
+    const kept = JSON.parse(localStorage.getItem(REMINDERS_KEY) ?? "[]");
+    kept.push({
+      due: new Date(Date.now() + 28 * 864e5).toISOString(),
+      badge,
+      facts: props.report.facts ?? null,
+    });
+    localStorage.setItem(REMINDERS_KEY, JSON.stringify(kept.slice(-20)));
+  } catch {
+    // Storage blocked: the opt-in is still counted.
+  }
+}
 
 /** What the free preview left out: that many blurred cards per section. */
 const locked = computed(
@@ -150,9 +403,12 @@ const FILLER_TEXT =
   "A closer look at this chat, with the moments that show it and what it says about the two of you.";
 const lockedLink = computed(() => ({
   to: subscribeLink.value,
-  class: "report-card report-card--locked",
+  class: [
+    "report-card report-card--locked",
+    { "report-card--named": named.value && !!teasers.value },
+  ],
   "aria-label": t("toolsAi.lockedButton"),
-  onClick: () => analyticsTools.ctaClick("ai", "subscribe"),
+  onClick: () => analyticsTools.ctaClick("ai", "subscribe", props.arm),
 }));
 
 const insights = computed(() => props.report.insights);
@@ -330,11 +586,116 @@ const coverageText = computed(() => {
     user-select: none;
   }
 }
+.report-locked__pro {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+  li {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
+  }
+}
 .report-locked__icon {
   position: absolute !important;
   inset: 0;
   margin: auto;
   color: #818cf8 !important;
+}
+.report-sub {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(29, 29, 31, 0.68);
+}
+.report-why {
+  margin-top: 0.4rem;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.report-lockline {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #5b63d3;
+  text-decoration: none;
+}
+// Named locks: the title and the count readable, only the body blurred.
+.report-card--named {
+  border: 2px dashed rgba(129, 140, 248, 0.5);
+
+  > .report-named,
+  > .report-lockline {
+    filter: none;
+    user-select: auto;
+  }
+}
+.report-steps {
+  display: grid;
+  gap: 0.6rem;
+}
+.step {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #f5f5f7;
+
+  p {
+    margin: 0;
+  }
+  &__kind {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+
+    &--try {
+      color: #157a67;
+    }
+    &--ask {
+      color: #5b63d3;
+    }
+    &--watch {
+      color: #cf4a30;
+    }
+  }
+  &__btn {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+    border-radius: 100px;
+    background: #e7f6f2;
+    color: #1f7a6d;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+
+    &--outline {
+      background: #fff;
+      color: #1d1d1f;
+      border: 1px solid rgba(29, 29, 31, 0.18);
+      font-weight: 500;
+    }
+  }
+  &__done {
+    font-size: 0.85rem;
+    color: rgba(29, 29, 31, 0.68);
+  }
 }
 .report-disclaimer {
   font-size: 0.82rem;

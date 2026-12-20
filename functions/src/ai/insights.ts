@@ -101,18 +101,60 @@ export const MAX_QUESTION_CHARS = 300;
 /** A few sentences: enough for who they are to each other and what happened. */
 export const MAX_BACKGROUND_CHARS = 500;
 
+/**
+ * The messages a point rests on, by the IDs its transcript lines start with
+ * ("[m412] …"). The model never writes a quote itself: the page shows the
+ * real message, and drops any ID that wasn't sent (keepSentCites).
+ */
+const cites = z
+  .array(z.string())
+  .describe(
+    'The IDs (like "m12") of the 1-2 messages that show this best, copied exactly from the transcript lines. [] if the lines carry no IDs or none fits.',
+  );
+
+/** Most messages quoted under any one point of a reading. */
+export const MAX_READING_CITES = 2;
+
+/**
+ * The counted facts a dynamic or the "watch" step can point at. The page
+ * draws each one from its own numbers (utils/ai/readingFacts.js); the model
+ * only says which fits.
+ */
+export const BADGES = ["starts", "reply", "weekly", "none"] as const;
+export type Badge = (typeof BADGES)[number];
+/** How the prompt names each badge's number. */
+const BADGE_NAMES: Record<Badge, string> = {
+  starts: '"starts" (who starts conversations)',
+  reply: '"reply" (reply times)',
+  weekly: '"weekly" (messages a week)',
+  none: "none",
+};
+
 const item = z.object({
   title: z.string().describe("A few words"),
   description: z
     .string()
     .describe("One or two sentences with a concrete detail from the chat"),
+  cites,
 });
 
 export const insightsSchema = z.object({
   answer: z
     .string()
     .describe(
-      "Only if the reader asked a question: a direct, honest and kind answer in 3-6 sentences, backed by specific moments from the chat. Otherwise an empty string.",
+      "Only if the reader asked a question: a direct, honest and kind answer in 3-4 sentences. Otherwise an empty string.",
+    ),
+  answerWhy: z
+    .array(
+      z.object({
+        point: z
+          .string()
+          .describe("One short sentence: one reason behind the answer"),
+        cites,
+      }),
+    )
+    .describe(
+      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one. Each reason needs proof: at least one cited message, or one of the numbers written in its sentence. Otherwise [].",
     ),
   summary: z
     .string()
@@ -123,7 +165,7 @@ export const insightsSchema = z.object({
   topics: z
     .array(item)
     .describe(
-      "3-5 distinct subjects they talk about, each named after what it is about. A topic is a subject, never one person's messages.",
+      "Exactly 2 distinct subjects they talk about, each named after what it is about, each with 1 cited message. A topic is a subject, never one person's messages.",
     ),
   people: z
     .array(
@@ -145,7 +187,15 @@ export const insightsSchema = z.object({
     )
     .describe("One entry per participant, at most 8"),
   dynamics: z
-    .array(item)
+    .array(
+      item.extend({
+        badge: z
+          .enum(BADGES)
+          .describe(
+            'The number this observation is about, which the page draws next to it: "starts" (who starts conversations), "reply" (reply times), "weekly" (messages a week), or "none". Each at most once across all dynamics.',
+          ),
+      }),
+    )
     .describe(
       "2-4 observations about how they interact, each about a different aspect: who initiates, balance, warmth, humour, conflict",
     ),
@@ -154,6 +204,33 @@ export const insightsSchema = z.object({
     .describe(
       "2-3 specific memorable, funny or touching moments, each saying what actually happened",
     ),
+  highlightCites: z
+    .array(cites)
+    .describe(
+      "One entry per highlight, in the same order: the ID of the 1 message where it happens.",
+    ),
+  nextSteps: z
+    .object({
+      try: z
+        .string()
+        .describe(
+          "One concrete, gentle thing the reader could try this week, following from a pattern above. One sentence.",
+        ),
+      ask: z
+        .string()
+        .describe(
+          "One question the reader could ask a coach about this chat, in their own voice (first person), one sentence.",
+        ),
+      watch: z
+        .string()
+        .describe(
+          "One sentence on one number to keep an eye on: if things change, this number moves first.",
+        ),
+      watchBadge: z
+        .enum(BADGES)
+        .describe('The number the "watch" sentence is about'),
+    })
+    .describe('"What to do with this": exactly these three steps'),
 });
 
 export type ChatInsights = z.infer<typeof insightsSchema>;
@@ -212,7 +289,11 @@ export function buildPrompt(
   language: AiLanguage,
   notes?: string[],
   ask?: AiAsk,
+  facts?: string,
+  /** The numbers that changed noticeably, biggest change first. */
+  notable: Badge[] = [],
 ): { system: string; prompt: string } {
+  const cite = !notes && LINE_ID_TEST.test(digest.transcript);
   const system = [
     "You analyze exported WhatsApp chats for the people who took part in them.",
     "Be specific: name concrete things that happen in the chat. No generic relationship advice.",
@@ -223,7 +304,18 @@ export function buildPrompt(
     ...askLines(ask),
     ask?.question
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."
-      : 'Leave "answer" empty.',
+      : 'Leave "answer" and "answerWhy" empty.',
+    cite
+      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them. Cite each message at most once in the whole reading: pick a different message for each point."
+      : 'Leave every "cites" and "highlightCites" list empty.',
+    ...(facts
+      ? [
+          'Use the numbers as given and never contradict them. Write them in plain words, as a friend would ("Person A started 59% of the conversations"); never say "counted", "median" or "the data". Point a dynamic\'s "badge" and "watchBadge" at the number they are about; the page draws it.',
+          notable.length
+            ? `The numbers that changed most between earlier and the last 3 months, biggest first: ${notable.map((b) => BADGE_NAMES[b]).join(", ")}. Base "watch" and "watchBadge" on the first one.`
+            : 'None of the numbers changed much: base "watch" on the one that best shows how they are doing.',
+        ]
+      : ['Set every "badge" and "watchBadge" to "none".']),
     `Write every field in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
 
@@ -233,13 +325,20 @@ export function buildPrompt(
         notes.map((n, i) => `Part ${i + 1}:\n${n}`).join("\n\n"),
       ]
     : [
-        "Excerpts sampled across the whole chat, oldest first:",
+        cite
+          ? "Excerpts sampled across the whole chat, oldest first, each line starting with its message ID:"
+          : "Excerpts sampled across the whole chat, oldest first:",
         digest.transcript,
       ];
+  const counted = facts
+    ? [
+        `Exact numbers over every message of the chat (the excerpts are only a sample):\n${facts}`,
+      ]
+    : [];
 
   return {
     system: wellFormed(system),
-    prompt: wellFormed([...overview(digest), ...body].join("\n\n")),
+    prompt: wellFormed([...overview(digest), ...counted, ...body].join("\n\n")),
   };
 }
 
@@ -373,6 +472,7 @@ export const messageId = (index: number) => `m${index}`;
 export const messageIndex = (id: string) => Number(id.slice(1));
 
 const LINE_ID = /^\[(m\d{1,7})\] /gm;
+const LINE_ID_TEST = /^\[m\d{1,7}\] /m;
 
 /** The IDs the lines of these excerpts start with: what was sent. */
 export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
@@ -381,6 +481,82 @@ export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
     for (const match of (text ?? "").matchAll(LINE_ID)) ids.add(match[1]);
   }
   return ids;
+}
+
+/**
+ * A reading with only the cited IDs that were sent, at most
+ * MAX_READING_CITES per point (one per topic and highlight); the rest is
+ * the model's invention. Each message is quoted once: its first use in
+ * reading order (why, dynamics, topics, highlights) keeps it. Fields a
+ * reading from before citations lacks stay missing.
+ */
+export function keepSentCites(
+  insights: ChatInsights,
+  sent: Set<string>,
+): {
+  insights: ChatInsights;
+  cited: number;
+  dropped: number;
+  repeated: number;
+} {
+  let cited = 0;
+  let dropped = 0;
+  let repeated = 0;
+  const used = new Set<string>();
+  const keep = (ids: string[] | undefined, max = MAX_READING_CITES) => {
+    if (!Array.isArray(ids)) return [];
+    // The model sometimes copies the line's brackets too: "[m12]".
+    const real = [
+      ...new Set(
+        ids.map((id) =>
+          String(id)
+            .toLowerCase()
+            .replace(/[[\]\s]/g, ""),
+        ),
+      ),
+    ].filter((id) => sent.has(id));
+    dropped += ids.length - real.length;
+    const fresh = real.filter((id) => !used.has(id));
+    repeated += real.length - fresh.length;
+    const kept = fresh.slice(0, max);
+    kept.forEach((id) => used.add(id));
+    cited += kept.length;
+    return kept;
+  };
+  const withCites = <T extends { cites?: string[] }>(
+    list: T[] | undefined,
+    max?: number,
+  ) =>
+    (list ?? []).map((entry) => ({ ...entry, cites: keep(entry.cites, max) }));
+  // In reading order, so a message stays where it's first read.
+  const answerWhy = provenOnly(withCites(insights.answerWhy));
+  const dynamics = withCites(insights.dynamics);
+  // A topic and a highlight are each shown with one message.
+  const topics = withCites(insights.topics, 1);
+  const highlightCites = (insights.highlights ?? []).map((_, i) =>
+    keep(insights.highlightCites?.[i], 1),
+  );
+  return {
+    insights: { ...insights, answerWhy, dynamics, topics, highlightCites },
+    cited,
+    dropped,
+    repeated,
+  };
+}
+
+/** Fewest reasons a "why" keeps, proven or not. */
+const MIN_WHY = 2;
+
+/**
+ * The reasons that show their proof (a kept quote, or a number in the
+ * sentence). An unproven one stays only to keep MIN_WHY reasons.
+ */
+function provenOnly<T extends { point: string; cites: string[] }>(
+  why: T[],
+): T[] {
+  const proven = (w: T) => w.cites.length > 0 || /\d/.test(w.point);
+  let room = MIN_WHY - why.filter(proven).length;
+  return why.filter((w) => proven(w) || room-- > 0);
 }
 
 /** Messages cited for any one point. */

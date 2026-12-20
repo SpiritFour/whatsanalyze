@@ -60,6 +60,8 @@ interface Question {
 
 // Asked in the browser only, one question for the whole page.
 const question = shallowRef<Question | null>(null);
+/** Chats asked about in this tab, answered or skipped, by their people. */
+const askedAbout = new Set<string>();
 /** The dialog is on the page (SiteHeader mounts it); without it, never ask. */
 let dialogMounted = false;
 export const setWhoAreYouMounted = (mounted: boolean) => {
@@ -119,6 +121,7 @@ export function useWhoAreYou() {
       question.value = mine;
     });
     if (question.value === mine) question.value = null;
+    askedAbout.add(people.join("\n"));
 
     const picked = findPerson(people, answer);
     analyticsChat.meAnswered(!!picked, people.length, surface);
@@ -162,6 +165,8 @@ export function useWhoAreYou() {
     ask,
     saved,
     askBehind,
+    /** This chat was asked about in this tab already, answered or skipped. */
+    asked: (people: string[]) => askedAbout.has(people.join("\n")),
     /** The question on screen, for the dialog. */
     question,
     answer: (name: string | null) => question.value?.resolve(name),

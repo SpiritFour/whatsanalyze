@@ -132,3 +132,48 @@ export const checkedReply = (reply, sent) =>
     )
     .join("")
     .replace(/^ /, "");
+
+/** The longest quote a reading keeps of a message. */
+const MAX_QUOTE_CHARS = 240;
+
+/** Every message ID a reading cites, in the order it shows them. */
+export function readingCites(insights) {
+  const all = [
+    ...(insights?.answerWhy ?? []).flatMap((w) => w.cites ?? []),
+    ...(insights?.dynamics ?? []).flatMap((d) => d.cites ?? []),
+    ...(insights?.topics ?? []).flatMap((d) => d.cites ?? []),
+    ...(insights?.highlightCites ?? []).flat(),
+  ];
+  return [...new Set(all)];
+}
+
+/**
+ * The messages a reading quotes, by ID, as the chat has them: real names,
+ * the real text. Only IDs that were sent (`sent`) count. Kept with the
+ * report, so a saved reading or a share link shows them without the chat.
+ *
+ * @param {object} insights a reading with `cites`
+ * @param {Set<string>} sent the IDs its transcript carried
+ * @param {{ author: string, message: string, date: Date }[]} sources
+ *   buildDigest's `sources`: the chat message behind each ID
+ * @returns {Record<string, { author: string, text: string, t: number }>}
+ */
+export function readingQuotes(insights, sent, sources) {
+  const quotes = {};
+  for (const id of readingCites(insights)) {
+    const source = sent.has(id) ? sources[messageIndex(id)] : undefined;
+    if (!source) continue;
+    const text = String(source.message ?? "")
+      .replace(/‎/g, "")
+      .trim();
+    quotes[id] = {
+      author: source.author,
+      text:
+        text.length > MAX_QUOTE_CHARS
+          ? `${text.slice(0, MAX_QUOTE_CHARS - 1)}…`
+          : text,
+      t: new Date(source.date).getTime(),
+    };
+  }
+  return quotes;
+}

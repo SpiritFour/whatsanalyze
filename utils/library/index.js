@@ -52,6 +52,7 @@ export {
   keepArtifact,
   listArtifacts,
   putArtifacts,
+  updateArtifactData,
 } from "./artifacts";
 export { DEFAULT_SETTINGS, readSettings, writeSettings } from "./settings";
 export {

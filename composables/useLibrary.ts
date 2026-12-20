@@ -98,6 +98,8 @@ export interface SavedReading {
   id: string;
   createdAt: number;
   report: AiReport;
+  /** The 👍/👎 given to it, once: then it is never asked again. */
+  rated?: "up" | "down";
 }
 
 /** A chat to keep: what the parser produced, and the name it was uploaded under. */
@@ -606,6 +608,7 @@ export function useLibrary() {
           id: artifact.id,
           createdAt: artifact.createdAt,
           report: artifact.data.report,
+          rated: artifact.data.rated,
         }));
     } catch (error) {
       console.warn("Could not read the saved readings:", error);
@@ -636,6 +639,15 @@ export function useLibrary() {
     } catch (error) {
       console.warn("Could not keep the reading:", error);
       return null;
+    }
+  }
+
+  /** Keep the vote on a saved reading, so it is never asked again. */
+  async function rateReading(readingId: string, rating: "up" | "down") {
+    try {
+      await (await library()).updateArtifactData(readingId, { rated: rating });
+    } catch (error) {
+      console.warn("Could not keep the rating:", error);
     }
   }
 
@@ -893,6 +905,7 @@ export function useLibrary() {
     markWrapped,
     readings,
     addReading,
+    rateReading,
     coachTurns,
     keepCoachTurns,
     sharePicture,

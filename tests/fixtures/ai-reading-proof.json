@@ -1,0 +1,156 @@
+{
+  "fullAfter": {
+    "insights": {
+      "answer": "There are signs that Person B still cares, but the chat can’t tell us exactly what he feels now. He has said he thinks about you and, in the latest message, asks to talk in person about the relationship. At the same time, his replies and effort have become much less consistent, and you’ve repeatedly felt let down. I’d read this as care possibly still being there, alongside a real need to hear what he wants and whether he’s ready to show it more reliably.",
+      "answerWhy": [
+        {
+          "point": "Person B said he still thinks about you, while acknowledging he hasn’t been showing it well.",
+          "cites": ["m2260"]
+        },
+        {
+          "point": "His latest message asks to talk in person about the two of you, which suggests he wants to address the relationship rather than leave things unsaid.",
+          "cites": ["m2327"]
+        }
+      ],
+      "summary": "The conversation begins with playful flirting and grows into a loving, shared everyday life, including family visits and a Lisbon trip. Later, Person A describes feeling deprioritized and misses the closeness, while Person B’s replies become shorter and less timely; the overall tone shifts from warm and easy to strained and uncertain.",
+      "vibe": "Pigeons, Plans & Pivots",
+      "topics": [
+        {
+          "title": "Feeling overlooked",
+          "description": "Person A says repeated missed plans and work disruptions make them feel like they are not a priority, and asks for change rather than another apology.",
+          "cites": ["m2068"]
+        },
+        {
+          "title": "A shared future",
+          "description": "They planned a Lisbon trip together, with Person B booking flights and making a list of places to visit.",
+          "cites": ["m1283"]
+        }
+      ],
+      "people": [
+        {
+          "name": "Person A",
+          "role": "the connection-seeker",
+          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short."
+        },
+        {
+          "name": "Person B",
+          "role": "the practical planner",
+          "style": "Person B often offers practical care and shared plans, but later gives shorter replies and says work is taking a lot out of them."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Contact has thinned",
+          "description": "Messages a week fell from 46 earlier to 19 in the last three months, while Person A still tends to reach out and ask about plans.",
+          "cites": ["m2255"],
+          "badge": "weekly"
+        },
+        {
+          "title": "Care and follow-through don’t always match",
+          "description": "Person B says they want to be there, but a forgotten cinema plan brought up the same recurring conflict about reliability.",
+          "cites": ["m2071"],
+          "badge": "none"
+        },
+        {
+          "title": "Reply times are the clearest early signal",
+          "description": "Person B’s typical reply time shifted from 17 minutes earlier to 3 hours in the last three months, a noticeable change alongside the shorter exchanges.",
+          "cites": [],
+          "badge": "reply"
+        }
+      ],
+      "highlights": [
+        "Person B first says “I love you” nervously, and Person A replies that they love him too and had wanted to say it for two weeks.",
+        "Before the Lisbon trip, Person B buys Person A a croissant as “emotional support” while they’re stuck in the security line."
+      ],
+      "highlightCites": [["m639"], ["m1659"]],
+      "nextSteps": {
+        "try": "When you talk in person, ask one clear question: what does Person B want to do differently so you can feel considered in everyday life?",
+        "ask": "How can I tell whether his wish to talk is leading to real follow-through, not just reassurance?",
+        "watch": "Person B’s typical reply time has risen to 3 hours; if it keeps increasing or starts improving, that may be the first sign the current pattern is shifting.",
+        "watchBadge": "reply"
+      }
+    },
+    "remaining": 9,
+    "limit": 10,
+    "model": "x"
+  },
+  "previewAfter": {
+    "model": "x",
+    "insights": {
+      "answer": "There are signs that Person B still cares, but the chat can’t tell us exactly what he feels now. He has said he thinks about you and, in the latest message, asks to talk in person about the relationship. At the same time, his replies and effort have become much less consistent, and you’ve repeatedly felt let down. I’d read this as care possibly still being there, alongside a real need to hear what he wants and whether he’s ready to show it more reliably.",
+      "answerWhy": [],
+      "summary": "The conversation begins with playful flirting and grows into a loving, shared everyday life, including family visits and a Lisbon trip. Later, Person A describes feeling deprioritized and misses the closeness, while Person B’s replies become shorter and less timely; the overall tone shifts from warm and easy to strained and uncertain.",
+      "vibe": "Pigeons, Plans & Pivots",
+      "topics": [
+        {
+          "title": "Feeling overlooked",
+          "description": "Person A says repeated missed plans and work disruptions make them feel like they are not a priority, and asks for change rather than another apology.",
+          "cites": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Person A",
+          "role": "the connection-seeker",
+          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short."
+        }
+      ],
+      "dynamics": [
+        {
+          "title": "Contact has thinned",
+          "description": "Messages a week fell from 46 earlier to 19 in the last three months, while Person A still tends to reach out and ask about plans.",
+          "cites": [],
+          "badge": "weekly"
+        },
+        {
+          "title": "Care and follow-through don’t always match",
+          "description": "Person B says they want to be there, but a forgotten cinema plan brought up the same recurring conflict about reliability.",
+          "cites": [],
+          "badge": "none"
+        }
+      ],
+      "highlights": [
+        "Person B first says “I love you” nervously, and Person A replies that they love him too and had wanted to say it for two weeks."
+      ],
+      "highlightCites": [[]],
+      "nextSteps": {
+        "try": "",
+        "ask": "",
+        "watch": "",
+        "watchBadge": "none"
+      }
+    },
+    "locked": {
+      "people": 1,
+      "dynamics": 1,
+      "topics": 1,
+      "highlights": 1,
+      "teasers": {
+        "people": [
+          {
+            "name": "Person B",
+            "role": "the practical planner"
+          }
+        ],
+        "dynamics": [
+          {
+            "title": "Reply times are the clearest early signal",
+            "quotes": 0
+          }
+        ],
+        "topics": [
+          {
+            "title": "A shared future",
+            "quotes": 1
+          }
+        ],
+        "highlights": [1],
+        "why": {
+          "points": 2,
+          "quotes": 2
+        },
+        "steps": true
+      }
+    }
+  }
+}
