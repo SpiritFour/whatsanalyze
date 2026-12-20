@@ -97,10 +97,12 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await expect.poll(() => calls.length).toBe(1);
   const card = page.getByRole("region", { name: "Share this analysis" });
   await card.scrollIntoViewIfNeeded();
-  const picture = card.getByRole("img", {
+  // The card is the reading's cover, on top: not shown again down here.
+  const picture = page.locator("#ai-report .cover").getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
-  await expect(picture).toBeVisible();
+  await expect(picture).toBeAttached();
+  await expect(card.getByRole("img")).toHaveCount(0);
   // Before anyone shares, the card says who draws it and that, once shared,
   // the card is the link's public preview for 30 days.
   await expect(
@@ -210,6 +212,8 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       name: "An illustration of the chat: Travel buddies",
     }),
   ).toBeVisible();
+  // There the whole card, title and funny line included: no cover crop.
+  await expect(otherPerson.locator(".cover")).toHaveCount(0);
 
   // The last card of the day: then the limit shows, and no more styles.
   await stubStreamingCallable(page, "createShareImage", {
@@ -298,14 +302,15 @@ test("a picture once made is kept with the reading, not drawn again", async ({
   await page.getByRole("button", { name: "Get my AI report" }).click();
   const card = page.getByRole("region", { name: "Share this analysis" });
   await card.scrollIntoViewIfNeeded();
-  const picture = card.getByRole("img", {
+  // The card is the reading's cover, on top: not shown again down here.
+  const picture = page.locator("#ai-report .cover").getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
-  await expect(picture).toBeVisible();
+  await expect(picture).toBeAttached();
+  await expect(card.getByRole("img")).toHaveCount(0);
 
   await page.reload();
-  await card.scrollIntoViewIfNeeded();
-  await expect(picture).toBeVisible();
+  await expect(picture).toBeAttached();
   expect(calls).toHaveLength(1);
 
   // The chat's row in "Your chats" shows its card.

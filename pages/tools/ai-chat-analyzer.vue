@@ -500,12 +500,14 @@
           :me="me"
           :arm="locked ? previewArm : null"
           :picture="keptPicture?.image ?? samplePicture"
-          :drawing="
-            pictureDrawing
-              ? 'drawing'
-              : (report.imageCard && isSubscriptionValid) || samplePicture
-                ? 'still'
-                : null
+          :cover="
+            locked
+              ? 'locked'
+              : pictureDrawing
+                ? 'drawing'
+                : (report.imageCard && isSubscriptionValid) || samplePicture
+                  ? 'still'
+                  : null
           "
           :shareable="!!keptPicture"
           @share="shareBlock?.share()"

@@ -7,37 +7,11 @@
       {{ card ? t("toolsAi.shareTextCard") : t("toolsAi.shareTextPlain") }}
     </p>
 
-    <!-- Pro: the card the link shows as its preview. Drawn as soon as the
-         reading is there; the rough versions show while it is drawn. -->
-    <template v-if="card">
-      <div v-if="shown" class="share__frame">
-        <img
-          class="share__image"
-          :class="{ 'share__image--rough': busy }"
-          :src="shown"
-          :alt="
-            busy
-              ? t('toolsAi.shareDrawing')
-              : t('toolsAi.imageAlt', { vibe: report.insights.vibe })
-          "
-          width="1080"
-          height="1620"
-        />
-        <span v-if="busy" class="share__drawing" aria-hidden="true">
-          {{ t("toolsAi.shareDrawing") }}
-        </span>
-      </div>
-      <!-- At low quality the model rarely sends a rough version first: an
-           empty frame filling up instead, so the wait shows progress -->
-      <div
-        v-else-if="busy"
-        class="share__frame share__frame--waiting"
-        role="status"
-        :aria-label="t('toolsAi.shareDrawing')"
-      >
-        <span class="share__progress" />
-      </div>
-    </template>
+    <!-- Pro: the card itself is the reading's cover, on top
+         (AiCover.vue); here only that it is being drawn -->
+    <p v-if="card && busy" class="share__drawing" role="status">
+      {{ t("toolsAi.shareDrawing") }}
+    </p>
 
     <!-- One action on every device: the link. The card travels as its
          preview, not as a file. -->
@@ -147,10 +121,6 @@ let variant = IMAGE_STYLES.findIndex((s) => s.id === style) + 1;
 let caption: string | null = props.kept?.caption ?? null;
 const { sharePictureBase } = useRuntimeConfig().public;
 
-/** The latest rough version while the card is drawn. */
-const rough = ref<string | null>(null);
-const shown = computed(() => (busy.value && rough.value) || picture.value);
-
 const canTryAnother = computed(
   () =>
     !!picture.value &&
@@ -206,7 +176,6 @@ async function create(trigger: "auto" | "button" | "again") {
   const card = props.card;
   if (!card || busy.value) return;
   busy.value = true;
-  rough.value = null;
   errorKey.value = null;
   retry.value = false;
   try {
@@ -214,7 +183,6 @@ async function create(trigger: "auto" | "button" | "again") {
       useNuxtApp().$functions,
       props.credentials(),
       { card, language: props.language, variant },
-      (partial) => (rough.value = `data:image/jpeg;base64,${partial}`),
     );
     variant += 1;
     style = result.style;
@@ -412,76 +380,9 @@ function share() {
   font-weight: 700;
 }
 
-.share__frame {
-  position: relative;
-  width: 100%;
-  max-width: 22rem;
-}
-
-.share__frame--waiting {
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: 14px;
-  background: linear-gradient(160deg, #e6f4f1, #f5f5f7);
-}
-
-/* Fills over ~20 s, about how long a low-quality card takes, and stops
-   short of the end until the card is there. */
-.share__progress {
-  position: absolute;
-  inset: auto 1rem 1rem;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(34, 115, 115, 0.15);
-}
-
-.share__progress::after {
-  content: "";
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background: #21a68d;
-  animation: share-fill 20s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
-}
-
-@keyframes share-fill {
-  to {
-    width: 92%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .share__progress::after {
-    animation: none;
-    width: 50%;
-  }
-}
-
-.share__image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-  transition: filter 0.4s ease;
-
-  &--rough {
-    filter: blur(6px) saturate(0.9);
-  }
-}
-
 .share__drawing {
-  position: absolute;
-  inset: auto 0 1rem;
-  margin: 0 auto;
-  width: max-content;
-  padding: 0.35rem 0.9rem;
-  border-radius: 100px;
-  background: rgba(2, 46, 64, 0.75);
-  color: #fff;
+  color: #127a67;
   font-weight: 600;
-  font-size: 0.9rem;
 }
 
 .share__side {

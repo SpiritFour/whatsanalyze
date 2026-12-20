@@ -1,11 +1,12 @@
 <template>
   <div class="report">
-    <!-- The share picture opens the reading; a free preview's is locked -->
+    <!-- The analyzer: the share picture opens the reading as its cover; a
+         free preview's is locked -->
     <AiCover
-      v-if="coverPicture || coverState"
+      v-if="cover"
       :key="insights.summary"
-      :picture="coverPicture"
-      :state="coverState ?? 'still'"
+      :picture="picture ?? null"
+      :state="cover"
       :vibe="insights.vibe"
       :people="insights.people.map((p) => p.name)"
       :written="written"
@@ -13,6 +14,16 @@
       :subscribe-to="subscribeLink"
       @share="emit('share')"
       @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+    />
+    <!-- A share link: the whole card, title and funny line included, as it
+         was shared -->
+    <img
+      v-else-if="image"
+      class="report-image"
+      :src="image"
+      :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
+      width="1080"
+      height="1620"
     />
 
     <!-- What the AI wrote carries its language, so it reads in its own
@@ -325,10 +336,10 @@ const props = defineProps<{
   me?: string | null;
   /** The preview test's group (utils/ai/previewTest.js), on a preview. */
   arm?: string | null;
-  /** Its share picture, when the page has one apart from the reading. */
+  /** The analyzer's cover on top, and what it says until its picture is there. */
+  cover?: "drawing" | "still" | "locked" | null;
+  /** The cover's picture, once drawn. */
   picture?: string | null;
-  /** The picture is being drawn, or was meant to be: the cover stands in. */
-  drawing?: "drawing" | "still" | null;
   /** The cover's share icon shares the reading (emits share). */
   shareable?: boolean;
 }>();
@@ -434,11 +445,6 @@ const image = computed(() =>
     : null,
 );
 
-const coverPicture = computed(() => props.picture ?? image.value);
-const coverState = computed(() =>
-  props.report.locked ? "locked" : (props.drawing ?? null),
-);
-
 /**
  * The language and direction of the AI's own text: a Hebrew reading right
  * to left, a Traditional Chinese one in its own glyphs, even on a page in
@@ -489,6 +495,15 @@ const coverageText = computed(() => {
 </script>
 
 <style scoped lang="scss">
+.report-image {
+  justify-self: center;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
 .report {
   text-align: start;
   display: grid;
