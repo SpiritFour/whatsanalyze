@@ -25,7 +25,7 @@ export const PREVIEW_KEEP = {
  * visitor's group in the preview test (utils/ai/previewTest.js).
  */
 export interface PreviewTeasers {
-  people: string[];
+  people: { name: string; role: string }[];
   dynamics: { title: string; quotes: number }[];
   topics: { title: string; quotes: number }[];
   highlights: number[];
@@ -53,7 +53,9 @@ const NO_STEPS: ChatInsights["nextSteps"] = {
 
 /**
  * The free preview: the kept cards without their quotes or badges, and the
- * answer without its reasons. The proof and the next steps are the full reading's.
+ * answer without its reasons. The proof and the next steps are the full
+ * reading's, but for one sample, so a preview shows what proof looks like:
+ * the first dynamic keeps its badge if it has one, else its first quote.
  */
 export function toPreview(insights: ChatInsights): {
   insights: ChatInsights;
@@ -75,10 +77,14 @@ export function toPreview(insights: ChatInsights): {
       answerWhy: [],
       people: insights.people.slice(0, people),
       // No badges either: the numbers are the full reading's proof too.
-      dynamics: uncited(insights.dynamics.slice(0, dynamics)).map((d) => ({
-        ...d,
-        badge: "none" as const,
-      })),
+      dynamics: insights.dynamics.slice(0, dynamics).map((d, i) => {
+        const sample = i === 0 && (d.badge ?? "none") !== "none";
+        return {
+          ...d,
+          badge: sample ? d.badge : ("none" as const),
+          cites: i === 0 && !sample ? (d.cites ?? []).slice(0, 1) : [],
+        };
+      }),
       topics: uncited(insights.topics.slice(0, topics)),
       highlights: insights.highlights.slice(0, highlights),
       highlightCites: insights.highlights.slice(0, highlights).map(() => []),
@@ -90,7 +96,9 @@ export function toPreview(insights: ChatInsights): {
       topics: Math.max(0, insights.topics.length - topics),
       highlights: Math.max(0, insights.highlights.length - highlights),
       teasers: {
-        people: insights.people.slice(people).map((p) => p.name),
+        people: insights.people
+          .slice(people)
+          .map((p) => ({ name: p.name, role: p.role })),
         dynamics: insights.dynamics.slice(dynamics).map(teaser),
         topics: insights.topics.slice(topics).map(teaser),
         highlights: insights.highlights

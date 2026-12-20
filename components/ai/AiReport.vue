@@ -82,9 +82,20 @@
           :key="`locked-${n}`"
           v-bind="lockedLink"
         >
-          <div v-if="teaserName(n - 1)" class="person-head report-named">
-            <span class="avatar-circle">{{ teaserName(n - 1).charAt(0) }}</span>
-            <strong>{{ teaserName(n - 1) }}</strong>
+          <div
+            v-if="teaserPerson(n - 1)"
+            class="person-head report-named"
+            v-bind="written"
+          >
+            <span class="avatar-circle">{{
+              teaserPerson(n - 1)!.name.charAt(0)
+            }}</span>
+            <div>
+              <strong>{{ teaserPerson(n - 1)!.name }}</strong>
+              <span class="mono-label person-role">{{
+                teaserPerson(n - 1)!.role
+              }}</span>
+            </div>
           </div>
           <div v-else class="person-head" aria-hidden="true">
             <span class="avatar-circle">?</span>
@@ -304,8 +315,8 @@ const subscribeLink = useSubscribeLink();
 /** The preview's locked cards name what they hold, for this group. */
 const named = computed(() => namesLocks(props.arm));
 const teasers = computed(() => props.report.locked?.teasers ?? null);
-const teaserName = (i: number) =>
-  (named.value && teasers.value?.people[i]) || "";
+const teaserPerson = (i: number) =>
+  (named.value && teasers.value?.people[i]) || null;
 const teaserOf = (key: "dynamics" | "topics", i: number) =>
   (named.value && teasers.value?.[key][i]) || null;
 const quoted = (n: number) => t("toolsAi.lockedQuotes", { n }, n);

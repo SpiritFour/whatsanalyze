@@ -119,7 +119,7 @@
           "title": "Person A starts more conversations",
           "description": "Person A initiated 59% of conversations both earlier and in the last three months, so the initiation balance did not shift even as the relationship felt more strained.",
           "cites": [],
-          "badge": "none"
+          "badge": "starts"
         },
         {
           "title": "Replies became less even",
@@ -145,7 +145,12 @@
       "topics": 1,
       "highlights": 2,
       "teasers": {
-        "people": ["Person B"],
+        "people": [
+          {
+            "name": "Person B",
+            "role": "the affectionate planner"
+          }
+        ],
         "dynamics": [
           {
             "title": "The chat quieted down",

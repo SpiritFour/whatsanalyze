@@ -56,7 +56,9 @@ test("toPreview keeps the verdict and a taste of each section, and counts the re
 test("toPreview cuts the proof and the next steps: reasons, quotes and steps are paid", () => {
   const { insights } = toPreview(full);
   assert.deepEqual(insights.answerWhy, []);
-  for (const entry of [...insights.dynamics, ...insights.topics]) {
+  // One sample of proof: the first dynamic's first quote (it has no badge).
+  assert.deepEqual(insights.dynamics[0].cites, ["m1"]);
+  for (const entry of [...insights.dynamics.slice(1), ...insights.topics]) {
     assert.deepEqual(entry.cites, []);
   }
   assert.ok(insights.dynamics.every((d) => d.badge === "none"));
@@ -81,7 +83,7 @@ test("toPreview cuts the proof and the next steps: reasons, quotes and steps are
 
 test("toPreview names the locked cards: titles and how many messages they quote", () => {
   const { teasers } = toPreview(full).locked;
-  assert.deepEqual(teasers.people, ["Person B"]);
+  assert.deepEqual(teasers.people, [{ name: "Person B", role: "Joker" }]);
   assert.deepEqual(teasers.dynamics, [{ title: "Teasing", quotes: 2 }]);
   assert.deepEqual(teasers.topics, [{ title: "Food", quotes: 0 }]);
   assert.deepEqual(teasers.highlights, [2]);
@@ -90,6 +92,21 @@ test("toPreview names the locked cards: titles and how many messages they quote"
   // A reading without a question, or from before reasons: no "why".
   const plain = toPreview({ ...full, answer: "", answerWhy: [] }).locked;
   assert.equal(plain.teasers.why, null);
+});
+
+test("toPreview's sample is the first dynamic's badge when it has one, then no quote", () => {
+  const badged = {
+    ...full,
+    dynamics: [
+      { ...item("A starts", ["m1", "m2"]), badge: "starts" },
+      { ...item("Warm"), badge: "replies" },
+    ],
+  };
+  const { dynamics } = toPreview(badged).insights;
+  assert.equal(dynamics[0].badge, "starts");
+  assert.deepEqual(dynamics[0].cites, []);
+  assert.equal(dynamics[1].badge, "none");
+  assert.deepEqual(dynamics[1].cites, []);
 });
 
 test("toPreview never reports negative locked findings", () => {

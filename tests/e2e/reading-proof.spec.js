@@ -128,19 +128,24 @@ for (const arm of ["named", "filler"]) {
     await read(page, "Get my free AI preview");
     const report = page.locator("#ai-report .report");
 
-    // No reasons, quotes or steps in a preview, whatever the arm.
+    // No reasons or steps in a preview, whatever the arm; one sample of
+    // proof: the first dynamic's badge, and no quote beside it.
     await expect(report.locator(".report-why")).toHaveCount(0);
     await expect(report.locator(".quote")).toHaveCount(0);
     await expect(report.locator(".report-steps")).toHaveCount(0);
+    await expect(report.locator(".badge__split")).toHaveCount(2);
     const named = report.getByText("Feeling distant and let down");
+    const person = report.locator(".report-card--locked .person-role");
     if (arm === "named") {
       await expect(named).toBeVisible();
+      await expect(person).toHaveText("the affectionate planner");
       await expect(report.getByText("Why: 4 points")).toBeVisible();
       await expect(
         report.getByText("1 to try · 1 to ask the coach · 1 to watch"),
       ).toBeVisible();
     } else {
       await expect(named).toHaveCount(0);
+      await expect(person).toHaveCount(0);
       await expect(report.getByText(/Why: \d points/)).toHaveCount(0);
     }
     if (shots) {
