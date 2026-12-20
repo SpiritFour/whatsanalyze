@@ -473,7 +473,7 @@
         </div>
         <AiReport v-if="report" :report="report" />
         <AiReadingRating
-          v-if="report && !isSample"
+          v-if="report && !isSample && fresh"
           :key="report.insights.summary"
           :report="report"
         />
@@ -819,6 +819,14 @@ onMounted(() => void refreshAllowance());
 
 const messages = ref<ChatMessage[] | null>(null);
 const insights = ref<ChatInsights | null>(null);
+/**
+ * The reading just made here, not one reopened from the library: only it is
+ * tracked as seen and asked to be rated.
+ */
+const freshInsights = shallowRef<ChatInsights | null>(null);
+const fresh = computed(
+  () => !!insights.value && insights.value === freshInsights.value,
+);
 const ranOn = ref<Mode | null>(null);
 const running = ref<Mode | null>(null);
 const progress = ref<AiProgress | null>(null);
@@ -1039,7 +1047,7 @@ function keepPicture(kept: KeptPicture) {
 let upgradedReading: ChatInsights | null = null;
 /**
  * Whether the reading on screen is seen, and read to its end: once each per
- * reading. Not for an earlier one picked from the history.
+ * reading. Not for one reopened from the library.
  */
 let reportObserver: IntersectionObserver | null = null;
 let endTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1052,7 +1060,7 @@ watch(
     clearTimeout(endTimer);
     const afterUpgrade = !!shown && shown === upgradedReading;
     upgradedReading = null;
-    if (!shown || lookingBack.value) return;
+    if (!shown || !fresh.value) return;
     const section = document.getElementById("ai-report");
     const end = section?.querySelector(".report-disclaimer");
     if (!section || !end || !("IntersectionObserver" in window)) return;
@@ -1751,6 +1759,7 @@ async function run(mode: Mode, via?: "fallback", fromLockedPreview = false) {
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
     insights.value = tidyInsights(restoreNames(result, names));
+    freshInsights.value = insights.value;
     if (fromLockedPreview && mode === "cloud" && !preview && !locked.value) {
       upgradedReading = insights.value;
     }
@@ -1884,6 +1893,7 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
       : onDeviceLanguage(language.value)
   ) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
+  freshInsights.value = insights.value;
   imageCard.value = null;
   // What the on-device model read: its own few parts, not the cloud's sample
   const read = readings.coverage?.[key!];

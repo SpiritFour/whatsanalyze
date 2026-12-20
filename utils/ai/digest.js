@@ -356,16 +356,17 @@ export function sample(lines, maxChars) {
 /**
  * Put the real names back wherever the model wrote a placeholder — including
  * where it translated "Person" into the language it was asked to answer in,
- * then with or without a space ("人物A", "사람 A", "אדם A").
+ * then with or without a space ("人物A", "사람 A", "אדם A"). German writes
+ * the possessive without an apostrophe ("Person Bs Entschuldigung"): the
+ * "s" stays, on the name.
  */
 const PLACEHOLDER =
-  /(?:\b(?:Person|Persona|Personne|Pessoa)\s+|(?:人物|パーソン|사람|인물|व्यक्ति|אדם) ?)([A-Z]{1,2})\b/g;
+  /(?:\b(?:Person|Persona|Personne|Pessoa)\s+|(?:人物|パーソン|사람|인물|व्यक्ति|אדם) ?)([A-Z]{1,2})(s?)\b/g;
 
 export function restoreNames(insights, names) {
   const restore = (text) =>
-    text.replace(
-      PLACEHOLDER,
-      (match, label) => names[`Person ${label}`] ?? match,
+    text.replace(PLACEHOLDER, (match, label, s) =>
+      names[`Person ${label}`] ? names[`Person ${label}`] + s : match,
     );
   return JSON.parse(JSON.stringify(insights), (_key, value) =>
     typeof value === "string" ? restore(value) : value,

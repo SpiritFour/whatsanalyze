@@ -285,6 +285,7 @@ test.describe("continue where you left off", () => {
 
   test("tracks whether the preview and the full reading are seen and read to the end", async ({
     page,
+    context,
   }) => {
     const seen = async () =>
       (await gaEvents(page))
@@ -334,7 +335,11 @@ test.describe("continue where you left off", () => {
     const fullReport = report.getByTestId("ai-full-report-cloud");
     await expect(fullReport).toBeVisible();
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
+    await report.locator(".report-disclaimer").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2000); // past READ_TO_END_MS
     expect(cloud).toHaveLength(0);
+    expect(await seen()).toEqual([]);
+    await expect(page.getByText("Did this feel true?")).toHaveCount(0);
 
     await fullReport.click();
     await expect(report.locator(".library-readings__item")).toHaveCount(2);
@@ -347,6 +352,29 @@ test.describe("continue where you left off", () => {
         { name: "ai_report_viewed", ...full, sections_locked: 0 },
         { name: "ai_report_read_to_end", ...full },
       ]);
+    await expect(page.getByText("Did this feel true?")).toBeVisible();
+
+    // Reopened later: seen before, so neither tracked nor asked again.
+    const later = await context.newPage();
+    await stubCallable(later, "getAiAllowance", { remaining: 4, limit: 10 });
+    await stubCallable(later, "verifySubscription", activeSubscription());
+    const reopened = await stubCallable(later, "analyzeChatAi", { insights });
+    await later.goto("/tools/ai-chat-analyzer/");
+    await later
+      .locator(".library-chats")
+      .getByRole("button", { name: "Open", exact: true })
+      .click();
+    const again = later.locator("#ai-report");
+    await expect(again.locator(".library-readings__item")).toHaveCount(2);
+    await again.locator(".report-disclaimer").scrollIntoViewIfNeeded();
+    await later.waitForTimeout(2000); // past READ_TO_END_MS
+    // Events do reach this tab's dataLayer, just not these.
+    expect((await gaEvents(later)).length).toBeGreaterThan(0);
+    expect(
+      (await gaEvents(later)).filter((e) => e.name.startsWith("ai_report_")),
+    ).toEqual([]);
+    await expect(later.getByText("Did this feel true?")).toHaveCount(0);
+    expect(reopened).toHaveLength(0);
   });
 
   test("keeps every reading and the coach conversation with the saved chat", async ({

@@ -42,8 +42,16 @@ export function findPerson(people: string[], name: string | null | undefined) {
   return people.find((person) => plain(person) === plain(name)) ?? null;
 }
 
+/**
+ * The answer "I'm not in this chat", where a page offers it (What should I
+ * reply? helps people reply in chats they aren't in). No name is this.
+ */
+export const NOT_IN_CHAT = "\n";
+
 interface Question {
   people: string[];
+  /** Offer "I'm not in this chat" too. */
+  outsider?: boolean;
   /** Each person's messages, for the list; the chat's total, read already. */
   counts?: Record<string, number>;
   total?: number;
@@ -82,8 +90,14 @@ export function useWhoAreYou() {
     sample = false,
     counts,
     total,
+    outsider = false,
+    again = false,
   }: {
     people: string[];
+    /** Offer "I'm not in this chat" too (it isn't saved with the chat). */
+    outsider?: boolean;
+    /** Ask even when the chat has a saved answer: the reader changes it. */
+    again?: boolean;
     chatId?: string | null | Promise<string | null>;
     surface: string;
     sample?: boolean;
@@ -95,19 +109,20 @@ export function useWhoAreYou() {
 
     const knownId = typeof chatId === "string" ? chatId : null;
     const saved = findPerson(people, library.chatById(knownId)?.me);
-    if (saved) return saved;
+    if (saved && !again) return saved;
 
     // One question at a time: a second upload replaces the first's.
     question.value?.resolve(null);
     let mine: Question | null = null;
     const answer = await new Promise<string | null>((resolve) => {
-      mine = { people, counts, total, resolve };
+      mine = { people, counts, total, outsider, resolve };
       question.value = mine;
     });
     if (question.value === mine) question.value = null;
 
     const picked = findPerson(people, answer);
     analyticsChat.meAnswered(!!picked, people.length, surface);
+    if (answer === NOT_IN_CHAT && outsider) return NOT_IN_CHAT;
     if (picked) {
       void Promise.resolve(chatId ?? null).then((id) => {
         if (!id) return;

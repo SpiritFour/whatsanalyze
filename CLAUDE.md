@@ -79,8 +79,9 @@ other business context live in the private repo
 Anything that touches printing, PDF download, the share sheet, file import,
 big chats or the on-device AI behaves differently in iOS Safari.
 
-CI checks it: for every PR that touches those areas, `ios-safari.yml` runs
-on a macOS runner with an iOS simulator.
+On a PR, the `@ios` tests in Playwright's `iphone-webkit` lane (`e2e`) are
+the gate. `ios-safari.yml` runs the real Safari of an iOS simulator on a
+macOS runner nightly on `main`, not on PRs:
 
 - `simulator`: the scripted checks (`big-chat`, `ai-start`) through
   WebDriver.
@@ -90,10 +91,13 @@ on a macOS runner with an iOS simulator.
   options (#554), and a results card's Share to the share sheet with an
   image.
 
-When they pass, nothing more is needed: no hand or agent check, and no
-need to repeat them locally. When one fails, read the job summary and the
-screenshots in the `ios-safari-*` artifacts. Run them locally only to debug
-a failure or to iterate before you push:
+When a PR changes one of the tapped flows, start it once on the branch
+(`gh workflow run ios-safari.yml --ref <branch>`) and link the run in the
+PR. Never rerun it: the hosted Mac often fails for its own reasons. A
+failure with an `iOS runner infrastructure` error or a test that can't find
+the screen it expects is the runner; say so in the PR and move on. A failed
+nightly is looked at by whoever gets GitHub's mail about it. Run the checks
+locally only to debug a failure or to iterate:
 
 ```bash
 pnpm build:e2e && pnpm ios:web --checks big-chat,ai-start

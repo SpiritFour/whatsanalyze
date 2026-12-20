@@ -101,11 +101,5 @@ function sendReason(reason: string) {
   color: #1d1d1f;
   background: #fff;
   cursor: pointer;
-
-  &--on {
-    background: #1d1d1f;
-    border-color: #1d1d1f;
-    color: #fff;
-  }
 }
 </style>
