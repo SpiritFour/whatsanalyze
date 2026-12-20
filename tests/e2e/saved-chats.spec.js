@@ -343,7 +343,8 @@ test.describe("continue where you left off", () => {
       ]);
     await expect(page.getByText("Did this feel true?")).toBeVisible();
 
-    // Reopened later: seen before, so neither tracked nor asked again.
+    // Reopened later: seen before, so not tracked again; not rated yet, so
+    // still asked.
     const later = await context.newPage();
     await stubCallable(later, "getAiAllowance", { remaining: 4, limit: 10 });
     await stubCallable(later, "verifySubscription", activeSubscription());
@@ -361,7 +362,7 @@ test.describe("continue where you left off", () => {
     expect(
       (await gaEvents(later)).filter((e) => e.name.startsWith("ai_report_")),
     ).toEqual([]);
-    await expect(later.getByText("Did this feel true?")).toHaveCount(0);
+    await expect(later.getByText("Did this feel true?")).toBeVisible();
   });
 
   test("keeps every reading and the coach conversation with the saved chat", async ({
