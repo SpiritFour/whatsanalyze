@@ -139,7 +139,7 @@ export function factsText(facts) {
     ]
       .filter(Boolean)
       .join("; ")}.`,
-    `Typical (median) reply time: ${facts.people
+    `Typical reply time: ${facts.people
       .map((p) => {
         const r = facts.reply[p];
         const now = duration(r.recent);

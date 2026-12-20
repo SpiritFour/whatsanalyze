@@ -1543,17 +1543,17 @@ const cloudPreview = computed(() => {
     anonymize,
     messages: anonymized,
   } = previewDigest.value;
+  const counted = readingFacts(
+    anonymized,
+    digest.participants.map((p) => p.alias),
+  );
   return JSON.stringify(
     {
       ...digest,
       language: language.value,
       ask: askFor(names, anonymize),
-      facts: factsText(
-        readingFacts(
-          anonymized,
-          digest.participants.map((p) => p.alias),
-        ),
-      ),
+      facts: factsText(counted),
+      notable: notableBadges(counted),
     },
     null,
     2,

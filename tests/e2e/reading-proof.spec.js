@@ -58,28 +58,33 @@ test("the full reading quotes the chat, draws its numbers and says what to do @m
   // The answer's reasons, each with the real messages it rests on.
   const answer = report.locator(".report-answer");
   await expect(answer.getByText("Why we think so")).toBeVisible();
-  await expect(answer.locator(".report-why > li")).toHaveCount(4);
+  await expect(answer.locator(".report-why > li")).toHaveCount(3);
   await expect(
     answer.getByRole("button", { name: /Open the message from Leo/ }).first(),
-  ).toContainText("I love you");
+  ).toContainText("I do think about you");
   await shot(answer, `${tag}-answer`);
 
-  // A dynamic with the page's own badge: who starts, earlier and lately.
-  const starts = report.locator(".report-grid .report-card", {
-    hasText: "Who starts",
+  // A dynamic with the page's own badge: messages a week, as a line.
+  const weekly = report.locator(".report-grid .report-card", {
+    hasText: "Messages a week",
   });
-  await expect(starts.locator(".badge__split")).toHaveCount(2);
-  await shot(starts.first(), `${tag}-badge-starts`);
+  await expect(weekly.locator(".badge svg")).toHaveCount(1);
+  await shot(weekly.first(), `${tag}-badge-weekly`);
+  // Each message is quoted once in the whole reading.
+  const ids = await report
+    .locator("button.quote")
+    .evaluateAll((quotes) => quotes.map((q) => q.textContent));
+  expect(new Set(ids).size).toBe(ids.length);
   await shot(
     report.locator(".report-card", { hasText: "Typical reply" }).first(),
     `${tag}-badge-reply`,
   );
 
-  // Exactly three next steps. Watch's number is the "Who starts" card's,
+  // Exactly three next steps. Watch's number is the reply-time card's,
   // already drawn above: one line here, not the badge again.
   const steps = report.locator(".report-steps");
   await expect(steps.locator(".step")).toHaveCount(3);
-  await expect(steps.locator(".badge-line")).toContainText("Emma");
+  await expect(steps.locator(".badge-line")).toContainText("Leo");
   await expect(steps.locator(".badge")).toHaveCount(0);
   await shot(steps, `${tag}-steps`);
   await expect(report.locator(".report-disclaimer")).toHaveText(
@@ -135,27 +140,28 @@ for (const arm of ["named", "filler"]) {
     expect(calls[0].postDataJSON().data.notable).toContain("weekly");
 
     // No reasons or steps in a preview, whatever the arm; one sample of
-    // proof: the reply-time badge (its number moved most), and no quote.
+    // proof: the kept card's badge that moved most (messages a week; reply
+    // time moved more, but its card is locked), and no quote.
     await expect(report.locator(".report-why")).toHaveCount(0);
     await expect(report.locator(".quote")).toHaveCount(0);
     await expect(report.locator(".report-steps")).toHaveCount(0);
     await expect(report.locator(".badge")).toHaveCount(1);
-    await expect(report.locator(".badge")).toContainText("Typical reply");
-    const named = report.getByText("Feeling distant and let down");
+    await expect(report.locator(".badge")).toContainText("Messages a week");
+    const named = report.getByText("A shared future");
     const person = report.locator(".report-card--locked .person-role");
     if (arm === "named") {
       await expect(named).toBeVisible();
-      await expect(person).toHaveText("The affectionate planner");
+      await expect(person).toHaveText("The practical planner");
       // Locked cards say so in a line at the bottom, never a centred icon;
       // moments have no titles, so no filler bullets either.
       await expect(report.locator(".report-locked__icon")).toHaveCount(0);
       await expect(
-        report.locator(".report-lockline", { hasText: "more moments" }),
-      ).toHaveText(/2 more moments\s*·\s*4 messages quoted/);
+        report.locator(".report-lockline", { hasText: "more moment" }),
+      ).toHaveText(/1 more moment\s*·\s*1 message quoted/);
       await expect(
         report.getByText("Something only the full report shows"),
       ).toHaveCount(0);
-      await expect(report.getByText("Why: 4 points")).toBeVisible();
+      await expect(report.getByText("Why: 3 points")).toBeVisible();
       await expect(
         report.getByText("1 to try · 1 to ask the coach · 1 to watch"),
       ).toBeVisible();

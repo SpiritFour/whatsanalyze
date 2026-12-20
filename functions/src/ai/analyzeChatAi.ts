@@ -519,6 +519,7 @@ export const analyzeChatAi = onCall(
         undefined,
         ask,
         facts,
+        notable ?? [],
       );
       const { output, usage } = await generateText({
         model: languageModel(model, aiApiKey.value()),
@@ -553,6 +554,7 @@ export const analyzeChatAi = onCall(
         facts: !!facts,
         cited: checked.cited,
         droppedCitations: checked.dropped,
+        repeatedCitations: checked.repeated,
       });
       if (preview)
         return { model, ...toPreview(checked.insights, notable ?? []) };

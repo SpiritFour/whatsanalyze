@@ -1,92 +1,77 @@
 {
   "fullAfter": {
     "insights": {
-      "answer": "There are real signs Person B has cared about you: he said he loved you, called you his girlfriend, made plans with you, and shared a trip and everyday life. But the later messages show a meaningful change: he became much less responsive, and you repeatedly told him you felt he was distant and not making you a priority. His last message asking to talk in person means something important is on his mind, but it doesn’t tell us whether he wants to repair things or end them. So the honest answer is: he has shown care, but this chat can’t confirm how he feels now; that conversation should give you more clarity.",
+      "answer": "There are signs that Person B still cares, but the chat can’t tell us exactly what he feels now. He has said he thinks about you and, in the latest message, asks to talk in person about the relationship. At the same time, his replies and effort have become much less consistent, and you’ve repeatedly felt let down. I’d read this as care possibly still being there, alongside a real need to hear what he wants and whether he’s ready to show it more reliably.",
       "answerWhy": [
         {
-          "point": "Person B directly said he loved Person A and embraced being called her partner.",
-          "cites": ["m639", "m1187"]
+          "point": "Person B said he still thinks about you, while acknowledging he hasn’t been showing it well.",
+          "cites": ["m2260"]
         },
         {
-          "point": "They built shared plans and routines, including booking a Lisbon trip together.",
-          "cites": ["m1281", "m1283"]
-        },
-        {
-          "point": "Person A described feeling deprioritized, and Person B acknowledged he had been poor at showing care.",
-          "cites": ["m1571", "m1572"]
-        },
-        {
-          "point": "The final message asks to talk about the relationship in person but does not explain what Person B intends.",
+          "point": "His latest message asks to talk in person about the two of you, which suggests he wants to address the relationship rather than leave things unsaid.",
           "cites": ["m2327"]
+        },
+        {
+          "point": "The chat also shows a substantial drop in contact and much slower replies from Person B recently.",
+          "cites": []
         }
       ],
-      "summary": "The chat starts as playful, affectionate dating and grows into a shared relationship with family visits, routines, and a Lisbon trip. Over time, Person A raises concerns about Person B forgetting plans and seeming distant, while his replies become shorter; the final message asks for an in-person conversation, leaving the relationship’s direction unresolved.",
-      "vibe": "Pigeons and Plot Twists",
+      "summary": "The conversation begins with playful flirting and grows into a loving, shared everyday life, including family visits and a Lisbon trip. Later, Person A describes feeling deprioritized and misses the closeness, while Person B’s replies become shorter and less timely; the overall tone shifts from warm and easy to strained and uncertain.",
+      "vibe": "Pigeons, Plans & Pivots",
       "topics": [
         {
-          "title": "Building a life together",
-          "description": "They move from a ramen date to saying they love each other, meeting family, and planning a Lisbon trip.",
-          "cites": ["m725"]
+          "title": "Feeling overlooked",
+          "description": "Person A says repeated missed plans and work disruptions make them feel like they are not a priority, and asks for change rather than another apology.",
+          "cites": ["m2068"]
         },
         {
-          "title": "Feeling distant and let down",
-          "description": "Person A says Person B has seemed far away and points to repeated forgotten plans and missed moments as a pattern.",
-          "cites": ["m2199"]
+          "title": "A shared future",
+          "description": "They planned a Lisbon trip together, with Person B booking flights and making a list of places to visit.",
+          "cites": ["m1283"]
         }
       ],
       "people": [
         {
           "name": "Person A",
-          "role": "the relationship initiator",
-          "style": "Often starts check-ins and makes plans, with playful callbacks like the sleepyhead routine and Gerald the pigeon; later becomes direct about wanting more effort."
+          "role": "the connection-seeker",
+          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short."
         },
         {
           "name": "Person B",
-          "role": "the affectionate planner",
-          "style": "Uses teasing and practical gestures—like bringing pizza, buying a croissant, and organizing the Lisbon list—though later messages are often brief and delayed."
+          "role": "the practical planner",
+          "style": "Person B often offers practical care and shared plans, but later gives shorter replies and says work is taking a lot out of them."
         }
       ],
       "dynamics": [
         {
-          "title": "Person A starts more conversations",
-          "description": "Person A initiated 59% of conversations both earlier and in the last three months, so the initiation balance did not shift even as the relationship felt more strained.",
-          "cites": ["m2255", "m2257"],
-          "badge": "starts"
-        },
-        {
-          "title": "Replies became less even",
-          "description": "Person B's median reply time increased from 17 minutes earlier to 3 hours in the last three months, while Person A's went from 4 to 10 minutes.",
-          "cites": ["m2255", "m2258"],
-          "badge": "reply"
-        },
-        {
-          "title": "The chat quieted down",
-          "description": "Messages fell from 46 a week earlier to 19 a week in the last three months, matching the sparser late-chat exchanges.",
-          "cites": ["m2309", "m2327"],
+          "title": "Contact has thinned",
+          "description": "Messages a week fell from 46 earlier to 19 in the last three months, while Person A still tends to reach out and ask about plans.",
+          "cites": ["m2255"],
           "badge": "weekly"
         },
         {
-          "title": "Care was once openly expressed",
-          "description": "Person B's early declaration of love and the later shared trip show warmth and commitment; that contrasts with the increasingly terse replies near the end.",
-          "cites": ["m639", "m1665"],
+          "title": "Care and follow-through don’t always match",
+          "description": "Person B says they want to be there, but a forgotten cinema plan brought up the same recurring conflict about reliability.",
+          "cites": ["m2071"],
           "badge": "none"
+        },
+        {
+          "title": "Reply times are the clearest early signal",
+          "description": "Person B’s typical reply time shifted from 17 minutes earlier to 3 hours in the last three months, a noticeable change alongside the shorter exchanges.",
+          "cites": [],
+          "badge": "reply"
         }
       ],
       "highlights": [
-        "Person B confessed he loved Person A, and she replied that she had wanted to say it for two weeks.",
-        "They booked flights to Lisbon on the spot, then planned a pastel de nata tour and counted how many they ate.",
-        "After Person A said the repeated missed plans were wearing her down, Person B promised to use calendar reminders; the final message asks to talk in person."
+        "Person B first says “I love you” nervously, and Person A replies that they love him too and had wanted to say it for two weeks.",
+        "Before the Lisbon trip, Person B buys Person A a croissant as “emotional support” while they’re stuck in the security line."
       ],
-      "highlightCites": [
-        ["m639", "m641"],
-        ["m1281", "m1676"],
-        ["m1879", "m2327"]
-      ],
+      "highlightCites": [["m639"], ["m1659"]],
       "nextSteps": {
-        "try": "When you talk, ask Person B directly what he wants for the relationship and what concrete change he is willing to make about missed plans and staying in touch.",
-        "ask": "How can I hear what Person B says tomorrow without treating his past affection as proof of what he wants now?",
-        "watch": "Conversation starts are a useful early signal: Person A has started 59% both earlier and in the last three months, so watch whether Person B begins reaching out more consistently.",
-        "watchBadge": "starts"
+        "try": "When you talk in person, ask one clear question: what does Person B want to do differently so you can feel considered in everyday life?",
+        "ask": "How can I tell whether his wish to talk is leading to real follow-through, not just reassurance?",
+        "watch": "Person B’s typical reply time has risen to 3 hours; if it keeps increasing or starts improving, that may be the first sign the current pattern is shifting.",
+        "watchBadge": "reply"
       }
     },
     "remaining": 9,
@@ -96,40 +81,40 @@
   "previewAfter": {
     "model": "x",
     "insights": {
-      "answer": "There are real signs Person B has cared about you: he said he loved you, called you his girlfriend, made plans with you, and shared a trip and everyday life. But the later messages show a meaningful change: he became much less responsive, and you repeatedly told him you felt he was distant and not making you a priority. His last message asking to talk in person means something important is on his mind, but it doesn’t tell us whether he wants to repair things or end them. So the honest answer is: he has shown care, but this chat can’t confirm how he feels now; that conversation should give you more clarity.",
+      "answer": "There are signs that Person B still cares, but the chat can’t tell us exactly what he feels now. He has said he thinks about you and, in the latest message, asks to talk in person about the relationship. At the same time, his replies and effort have become much less consistent, and you’ve repeatedly felt let down. I’d read this as care possibly still being there, alongside a real need to hear what he wants and whether he’s ready to show it more reliably.",
       "answerWhy": [],
-      "summary": "The chat starts as playful, affectionate dating and grows into a shared relationship with family visits, routines, and a Lisbon trip. Over time, Person A raises concerns about Person B forgetting plans and seeming distant, while his replies become shorter; the final message asks for an in-person conversation, leaving the relationship’s direction unresolved.",
-      "vibe": "Pigeons and Plot Twists",
+      "summary": "The conversation begins with playful flirting and grows into a loving, shared everyday life, including family visits and a Lisbon trip. Later, Person A describes feeling deprioritized and misses the closeness, while Person B’s replies become shorter and less timely; the overall tone shifts from warm and easy to strained and uncertain.",
+      "vibe": "Pigeons, Plans & Pivots",
       "topics": [
         {
-          "title": "Building a life together",
-          "description": "They move from a ramen date to saying they love each other, meeting family, and planning a Lisbon trip.",
+          "title": "Feeling overlooked",
+          "description": "Person A says repeated missed plans and work disruptions make them feel like they are not a priority, and asks for change rather than another apology.",
           "cites": []
         }
       ],
       "people": [
         {
           "name": "Person A",
-          "role": "the relationship initiator",
-          "style": "Often starts check-ins and makes plans, with playful callbacks like the sleepyhead routine and Gerald the pigeon; later becomes direct about wanting more effort."
+          "role": "the connection-seeker",
+          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short."
         }
       ],
       "dynamics": [
         {
-          "title": "Person A starts more conversations",
-          "description": "Person A initiated 59% of conversations both earlier and in the last three months, so the initiation balance did not shift even as the relationship felt more strained.",
+          "title": "Contact has thinned",
+          "description": "Messages a week fell from 46 earlier to 19 in the last three months, while Person A still tends to reach out and ask about plans.",
           "cites": [],
-          "badge": "none"
+          "badge": "weekly"
         },
         {
-          "title": "Replies became less even",
-          "description": "Person B's median reply time increased from 17 minutes earlier to 3 hours in the last three months, while Person A's went from 4 to 10 minutes.",
+          "title": "Care and follow-through don’t always match",
+          "description": "Person B says they want to be there, but a forgotten cinema plan brought up the same recurring conflict about reliability.",
           "cites": [],
-          "badge": "reply"
+          "badge": "none"
         }
       ],
       "highlights": [
-        "Person B confessed he loved Person A, and she replied that she had wanted to say it for two weeks."
+        "Person B first says “I love you” nervously, and Person A replies that they love him too and had wanted to say it for two weeks."
       ],
       "highlightCites": [[]],
       "nextSteps": {
@@ -141,36 +126,32 @@
     },
     "locked": {
       "people": 1,
-      "dynamics": 2,
+      "dynamics": 1,
       "topics": 1,
-      "highlights": 2,
+      "highlights": 1,
       "teasers": {
         "people": [
           {
             "name": "Person B",
-            "role": "the affectionate planner"
+            "role": "the practical planner"
           }
         ],
         "dynamics": [
           {
-            "title": "The chat quieted down",
-            "quotes": 2
-          },
-          {
-            "title": "Care was once openly expressed",
-            "quotes": 2
+            "title": "Reply times are the clearest early signal",
+            "quotes": 0
           }
         ],
         "topics": [
           {
-            "title": "Feeling distant and let down",
+            "title": "A shared future",
             "quotes": 1
           }
         ],
-        "highlights": [2, 2],
+        "highlights": [1],
         "why": {
-          "points": 4,
-          "quotes": 7
+          "points": 3,
+          "quotes": 2
         },
         "steps": true
       }

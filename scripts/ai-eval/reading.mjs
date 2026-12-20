@@ -67,7 +67,11 @@ const bundled = async (contents) => {
 const site = await bundled(`
   export { parseChatFile } from "~/composables/useChatTool";
   export { buildDigest, readerText } from "~/utils/ai/digest";
-  export { factsText, readingFacts } from "~/utils/ai/readingFacts";
+  export {
+    factsText,
+    notableBadges,
+    readingFacts,
+  } from "~/utils/ai/readingFacts";
   export { readingQuotes, sentIds } from "~/utils/ai/ask/citations";
   export * from "~/functions/src/ai/insights";`);
 // The old prompt and schema, as the ref has them.
@@ -91,13 +95,14 @@ const model = (provider === "anthropic" ? createAnthropic : createOpenAI)({
 })(modelId);
 
 /** One reading, called as analyzeChatAi.ts calls it. */
-async function read(lib, digest, ask, facts) {
+async function read(lib, digest, ask, facts, notable) {
   const { system, prompt } = lib.buildPrompt(
     digest,
     "en",
     undefined,
     ask,
     facts,
+    notable,
   );
   const started = Date.now();
   const { output, usage } = await generateText({
@@ -131,24 +136,41 @@ for (const file of chats) {
   const ask = question
     ? { question: site.readerText(ided.anonymize, question, 300) }
     : undefined;
-  const facts = site.factsText(
-    site.readingFacts(
-      ided.messages,
-      ided.digest.participants.map((p) => p.alias),
-    ),
+  const counted = site.readingFacts(
+    ided.messages,
+    ided.digest.participants.map((p) => p.alias),
   );
+  const facts = site.factsText(counted);
+  // A ref that already cites (has keepSentCites) gets what the page sends it.
+  const oldCites = !!old.keepSentCites;
   const [a, b] = await Promise.all([
-    read(old, plain.digest, ask),
-    read(site, ided.digest, ask, facts),
+    oldCites
+      ? read(old, ided.digest, ask, facts)
+      : read(old, plain.digest, ask),
+    read(site, ided.digest, ask, facts, site.notableBadges(counted)),
   ]);
   const sent = site.sentIds(ided.digest.transcript);
   const checked = site.keepSentCites(b.output, sent);
   const quotes = site.readingQuotes(checked.insights, sent, ided.sources);
+  /** Quotes the page would show more than once, after the server's check. */
+  const repeats = (insights) => {
+    const all = [
+      ...(insights.answerWhy ?? []).flatMap((w) => w.cites ?? []),
+      ...(insights.dynamics ?? []).flatMap((d) => d.cites ?? []),
+      ...(insights.topics ?? []).flatMap((d) => d.cites ?? []),
+      ...(insights.highlightCites ?? []).flat(),
+    ];
+    return all.length - new Set(all).size;
+  };
+  const shownBefore = oldCites
+    ? repeats(old.keepSentCites(a.output, sent).insights)
+    : 0;
   results.push({ file, before: a, after: { ...b, ...checked, quotes } });
   console.log(
-    `${file}\n  before: ${a.outputTokens} output tokens (${a.reasoningTokens ?? "?"} reasoning), ${a.inputTokens} input, ${a.ms} ms` +
-      `\n  after:  ${b.outputTokens} output tokens (${b.reasoningTokens ?? "?"} reasoning), ${b.inputTokens} input, ${b.ms} ms` +
-      `\n          ${checked.cited} cited, ${checked.dropped} dropped, ${Object.keys(quotes).length} quotes shown, steps: ${b.output.nextSteps?.try ? "yes" : "no"}`,
+    `${file}\n  before: ${a.outputTokens} output tokens (${a.reasoningTokens ?? "?"} reasoning), ${a.inputTokens} input, ${a.ms} ms, ${shownBefore} repeated quotes shown` +
+      `\n  after:  ${b.outputTokens} output tokens (${b.reasoningTokens ?? "?"} reasoning), ${b.inputTokens} input, ${b.ms} ms, ${repeats(checked.insights)} repeated quotes shown (${checked.repeated ?? "?"} repeats from the model cut)` +
+      `\n          ${checked.cited} cited, ${checked.dropped} dropped, ${Object.keys(quotes).length} quotes shown, steps: ${b.output.nextSteps?.try ? "yes" : "no"}` +
+      `\n          watch: ${b.output.nextSteps?.watchBadge} (notable: ${site.notableBadges(counted).join(", ") || "none"}); "counted" in text: ${/\bcounted\b/i.test(JSON.stringify(b.output))}`,
   );
 }
 

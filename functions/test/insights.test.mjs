@@ -590,7 +590,23 @@ test("a reading cites message IDs only when its lines carry them, and gets the c
   assert.match(cited.system, /In every "cites" field/);
   assert.match(cited.system, /Point a dynamic's "badge"/);
   assert.match(cited.prompt, /each line starting with its message ID/);
-  assert.match(cited.prompt, /Counted by code[^]*Person A 80%/);
+  assert.match(cited.prompt, /Exact numbers[^]*Person A 80%/);
+  assert.match(cited.system, /Cite each message at most once/);
+  // Numbers in plain words: nothing for the model to parrot.
+  assert.doesNotMatch(cited.system + cited.prompt, /counted by|Counted/);
+  assert.match(cited.system, /None of the numbers changed much/);
+  const ranked = buildPrompt(
+    withIds,
+    "en",
+    undefined,
+    undefined,
+    "Who starts: Person A 80%",
+    ["reply", "weekly"],
+  );
+  assert.match(
+    ranked.system,
+    /biggest first: "reply" \(reply times\), "weekly" \(messages a week\)\. Base "watch" and "watchBadge" on the first one/,
+  );
 
   const plain = buildPrompt(digest, "en");
   assert.match(
@@ -598,7 +614,8 @@ test("a reading cites message IDs only when its lines carry them, and gets the c
     /Leave every "cites" and "highlightCites" list empty/,
   );
   assert.match(plain.system, /Set every "badge" and "watchBadge" to "none"/);
-  assert.doesNotMatch(plain.prompt, /Counted by code/);
+  assert.doesNotMatch(plain.prompt, /Exact numbers/);
+  assert.doesNotMatch(plain.system, /changed most|changed much/);
   // Notes carry no IDs, whatever the transcript has.
   assert.doesNotMatch(
     buildPrompt(withIds, "en", ["note"]).system,
@@ -606,8 +623,8 @@ test("a reading cites message IDs only when its lines carry them, and gets the c
   );
 });
 
-test("keepSentCites keeps sent IDs only, at most two per point, and counts the rest", () => {
-  const sent = new Set(["m1", "m2", "m3"]);
+test("keepSentCites keeps sent IDs only, at most two per point, each message once", () => {
+  const sent = new Set(["m1", "m2", "m3", "m4", "m5", "m6"]);
   const reading = {
     answer: "a",
     answerWhy: [{ point: "p", cites: ["m1", "M2", "m3", "m9"] }],
@@ -615,25 +632,30 @@ test("keepSentCites keeps sent IDs only, at most two per point, and counts the r
     vibe: "v",
     topics: [
       { title: "t", description: "d", cites: ["m9"] },
-      { title: "u", description: "d", cites: ["m1", "m2"] },
+      // As the line has it, brackets and all.
+      { title: "u", description: "d", cites: ["m1", "[m4]", "m5"] },
     ],
     people: [],
     dynamics: [
-      { title: "t", description: "d", cites: ["m2", "m2"], badge: "starts" },
+      { title: "t", description: "d", cites: ["m2", "m3"], badge: "starts" },
     ],
     highlights: ["h1", "h2"],
-    highlightCites: [["m3"]],
+    highlightCites: [["m1", "m5", "m6"]],
     nextSteps: { try: "", ask: "", watch: "", watchBadge: "none" },
   };
-  const { insights, cited, dropped } = keepSentCites(reading, sent);
+  const { insights, cited, dropped, repeated } = keepSentCites(reading, sent);
   assert.deepEqual(insights.answerWhy[0].cites, ["m1", "m2"]);
-  assert.deepEqual(insights.topics[0].cites, []);
-  // One message per topic.
-  assert.deepEqual(insights.topics[1].cites, ["m1"]);
-  assert.deepEqual(insights.dynamics[0].cites, ["m2"]);
+  // Already quoted under the answer: only what's new is kept, in reading
+  // order (why, dynamics, topics, highlights).
+  assert.deepEqual(insights.dynamics[0].cites, ["m3"]);
   assert.equal(insights.dynamics[0].badge, "starts");
-  // One list per highlight, even where the model left one out.
-  assert.deepEqual(insights.highlightCites, [["m3"], []]);
+  assert.deepEqual(insights.topics[0].cites, []);
+  // One message per topic and per highlight.
+  assert.deepEqual(insights.topics[1].cites, ["m4"]);
+  // m5 went unshown under the topic, so the highlight may use it.
+  assert.deepEqual(insights.highlightCites, [["m5"], []]);
   assert.equal(cited, 5);
-  assert.equal(dropped, 5);
+  assert.equal(dropped, 2);
+  // m2 under the dynamic, m1 under the topic and m1 under the highlight.
+  assert.equal(repeated, 3);
 });

@@ -122,6 +122,13 @@ export const MAX_READING_CITES = 2;
  */
 export const BADGES = ["starts", "reply", "weekly", "none"] as const;
 export type Badge = (typeof BADGES)[number];
+/** How the prompt names each badge's number. */
+const BADGE_NAMES: Record<Badge, string> = {
+  starts: '"starts" (who starts conversations)',
+  reply: '"reply" (reply times)',
+  weekly: '"weekly" (messages a week)',
+  none: "none",
+};
 
 const item = z.object({
   title: z.string().describe("A few words"),
@@ -147,7 +154,7 @@ export const insightsSchema = z.object({
       }),
     )
     .describe(
-      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one, backed by the chat or the counted facts. Otherwise [].",
+      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one, backed by the chat or the numbers. Otherwise [].",
     ),
   summary: z
     .string()
@@ -185,7 +192,7 @@ export const insightsSchema = z.object({
         badge: z
           .enum(BADGES)
           .describe(
-            'The counted fact this observation is about, which the page draws next to it: "starts" (who starts conversations), "reply" (reply times), "weekly" (messages a week), or "none". Each at most once across all dynamics.',
+            'The number this observation is about, which the page draws next to it: "starts" (who starts conversations), "reply" (reply times), "weekly" (messages a week), or "none". Each at most once across all dynamics.',
           ),
       }),
     )
@@ -200,7 +207,7 @@ export const insightsSchema = z.object({
   highlightCites: z
     .array(cites)
     .describe(
-      "One entry per highlight, in the same order: the IDs of the 1-2 messages where it happens.",
+      "One entry per highlight, in the same order: the ID of the 1 message where it happens.",
     ),
   nextSteps: z
     .object({
@@ -217,11 +224,11 @@ export const insightsSchema = z.object({
       watch: z
         .string()
         .describe(
-          "One sentence on one counted fact to keep an eye on: if things change, this number moves first.",
+          "One sentence on one number to keep an eye on: if things change, this number moves first.",
         ),
       watchBadge: z
         .enum(BADGES)
-        .describe('The counted fact the "watch" sentence is about'),
+        .describe('The number the "watch" sentence is about'),
     })
     .describe('"What to do with this": exactly these three steps'),
 });
@@ -283,6 +290,8 @@ export function buildPrompt(
   notes?: string[],
   ask?: AiAsk,
   facts?: string,
+  /** The numbers that changed noticeably, biggest change first. */
+  notable: Badge[] = [],
 ): { system: string; prompt: string } {
   const cite = !notes && LINE_ID_TEST.test(digest.transcript);
   const system = [
@@ -297,11 +306,16 @@ export function buildPrompt(
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."
       : 'Leave "answer" and "answerWhy" empty.',
     cite
-      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them."
+      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them. Cite each message at most once in the whole reading: pick a different message for each point."
       : 'Leave every "cites" and "highlightCites" list empty.',
-    facts
-      ? 'Use the counted facts as given and never contradict them. Point a dynamic\'s "badge" and "watchBadge" at the fact they are about; the page draws that number.'
-      : 'Set every "badge" and "watchBadge" to "none".',
+    ...(facts
+      ? [
+          'Use the numbers as given and never contradict them. Write them in plain words, as a friend would ("Person A started 59% of the conversations"); never say "counted", "median" or "the data". Point a dynamic\'s "badge" and "watchBadge" at the number they are about; the page draws it.',
+          notable.length
+            ? `The numbers that changed most between earlier and the last 3 months, biggest first: ${notable.map((b) => BADGE_NAMES[b]).join(", ")}. Base "watch" and "watchBadge" on the first one.`
+            : 'None of the numbers changed much: base "watch" on the one that best shows how they are doing.',
+        ]
+      : ['Set every "badge" and "watchBadge" to "none".']),
     `Write every field in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
 
@@ -318,7 +332,7 @@ export function buildPrompt(
       ];
   const counted = facts
     ? [
-        `Counted by code over every message of the chat (exact, unlike the excerpts):\n${facts}`,
+        `Exact numbers over every message of the chat (the excerpts are only a sample):\n${facts}`,
       ]
     : [];
 
@@ -471,23 +485,42 @@ export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
 
 /**
  * A reading with only the cited IDs that were sent, at most
- * MAX_READING_CITES per point (one per topic); the rest is the model's
- * invention. Fields
- * a reading from before citations lacks stay missing.
+ * MAX_READING_CITES per point (one per topic and highlight); the rest is
+ * the model's invention. Each message is quoted once: its first use in
+ * reading order (why, dynamics, topics, highlights) keeps it. Fields a
+ * reading from before citations lacks stay missing.
  */
 export function keepSentCites(
   insights: ChatInsights,
   sent: Set<string>,
-): { insights: ChatInsights; cited: number; dropped: number } {
+): {
+  insights: ChatInsights;
+  cited: number;
+  dropped: number;
+  repeated: number;
+} {
   let cited = 0;
   let dropped = 0;
+  let repeated = 0;
+  const used = new Set<string>();
   const keep = (ids: string[] | undefined, max = MAX_READING_CITES) => {
     if (!Array.isArray(ids)) return [];
-    const kept = [...new Set(ids.map((id) => String(id).toLowerCase()))]
-      .filter((id) => sent.has(id))
-      .slice(0, max);
+    // The model sometimes copies the line's brackets too: "[m12]".
+    const real = [
+      ...new Set(
+        ids.map((id) =>
+          String(id)
+            .toLowerCase()
+            .replace(/[[\]\s]/g, ""),
+        ),
+      ),
+    ].filter((id) => sent.has(id));
+    dropped += ids.length - real.length;
+    const fresh = real.filter((id) => !used.has(id));
+    repeated += real.length - fresh.length;
+    const kept = fresh.slice(0, max);
+    kept.forEach((id) => used.add(id));
     cited += kept.length;
-    dropped += ids.length - kept.length;
     return kept;
   };
   const withCites = <T extends { cites?: string[] }>(
@@ -495,19 +528,19 @@ export function keepSentCites(
     max?: number,
   ) =>
     (list ?? []).map((entry) => ({ ...entry, cites: keep(entry.cites, max) }));
+  // In reading order, so a message stays where it's first read.
+  const answerWhy = withCites(insights.answerWhy);
+  const dynamics = withCites(insights.dynamics);
+  // A topic and a highlight are each shown with one message.
+  const topics = withCites(insights.topics, 1);
+  const highlightCites = (insights.highlights ?? []).map((_, i) =>
+    keep(insights.highlightCites?.[i], 1),
+  );
   return {
-    insights: {
-      ...insights,
-      answerWhy: withCites(insights.answerWhy),
-      // A topic is shown with one message.
-      topics: withCites(insights.topics, 1),
-      dynamics: withCites(insights.dynamics),
-      highlightCites: (insights.highlights ?? []).map((_, i) =>
-        keep(insights.highlightCites?.[i]),
-      ),
-    },
+    insights: { ...insights, answerWhy, dynamics, topics, highlightCites },
     cited,
     dropped,
+    repeated,
   };
 }
 
