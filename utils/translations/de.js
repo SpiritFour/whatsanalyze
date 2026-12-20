@@ -1690,6 +1690,11 @@ export default {
     sharePreviewAbout:
       "Eine KI hat unseren Chat gelesen: wer wer ist, wie wir schreiben und worüber. Tippen für die ganze Analyse.",
     imageKicker: "Unser Chat laut KI",
+    coverDrawing: "Dein Bild ist unterwegs…",
+    coverReady: "Dein Bild ist fertig",
+    coverWhole: "Ganz ansehen",
+    coverLocked: "Dein Bild gibt es mit Pro",
+    coverShare: "Teilen",
     imageAlt: "Eine Illustration des Chats: {vibe}",
     sendFineprint:
       "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",

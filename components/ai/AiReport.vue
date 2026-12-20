@@ -1,12 +1,18 @@
 <template>
   <div class="report">
-    <img
-      v-if="image"
-      class="report-image"
-      :src="image"
-      :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
-      width="1080"
-      height="1620"
+    <!-- The share picture opens the reading; a free preview's is locked -->
+    <AiCover
+      v-if="coverPicture || coverState"
+      :key="insights.summary"
+      :picture="coverPicture"
+      :state="coverState ?? 'still'"
+      :vibe="insights.vibe"
+      :people="insights.people.map((p) => p.name)"
+      :written="written"
+      :shareable="shareable"
+      :subscribe-to="subscribeLink"
+      @share="emit('share')"
+      @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
     />
 
     <!-- What the AI wrote carries its language, so it reads in its own
@@ -319,12 +325,20 @@ const props = defineProps<{
   me?: string | null;
   /** The preview test's group (utils/ai/previewTest.js), on a preview. */
   arm?: string | null;
+  /** Its share picture, when the page has one apart from the reading. */
+  picture?: string | null;
+  /** The picture is being drawn, or was meant to be: the cover stands in. */
+  drawing?: "drawing" | "still" | null;
+  /** The cover's share icon shares the reading (emits share). */
+  shareable?: boolean;
 }>();
 const emit = defineEmits<{
   /** A quote tapped: open the chat at this message. */
   quote: [string];
   /** "Ask the coach": the question, to ask there. */
   ask: [string];
+  /** The cover's share icon: share the reading, as its Share block does. */
+  share: [];
 }>();
 const { t, locale } = useI18n();
 const subscribeLink = useSubscribeLink();
@@ -420,6 +434,11 @@ const image = computed(() =>
     : null,
 );
 
+const coverPicture = computed(() => props.picture ?? image.value);
+const coverState = computed(() =>
+  props.report.locked ? "locked" : (props.drawing ?? null),
+);
+
 /**
  * The language and direction of the AI's own text: a Hebrew reading right
  * to left, a Traditional Chinese one in its own glyphs, even on a page in
@@ -470,15 +489,6 @@ const coverageText = computed(() => {
 </script>
 
 <style scoped lang="scss">
-.report-image {
-  justify-self: center;
-  width: 100%;
-  max-width: 24rem;
-  height: auto;
-  border-radius: 16px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-}
-
 .report {
   text-align: start;
   display: grid;

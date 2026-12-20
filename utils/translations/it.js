@@ -1305,6 +1305,11 @@ export default {
     sharePreviewAbout:
       "Un'IA ha letto la nostra chat: chi è chi, come parliamo e di cosa. Tocca per l'analisi completa.",
     imageKicker: "La nostra chat, secondo l'IA",
+    coverDrawing: "La tua immagine sta arrivando…",
+    coverReady: "La tua immagine è pronta",
+    coverWhole: "Vedila intera",
+    coverLocked: "La tua immagine è inclusa in Pro",
+    coverShare: "Condividi",
     imageAlt: "Un'illustrazione della chat: {vibe}",
     sendFineprint:
       "Il link è cifrato: solo chi ha il link completo può aprirlo. Contiene questa analisi, non la chat stessa.",

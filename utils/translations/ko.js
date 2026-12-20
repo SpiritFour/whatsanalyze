@@ -1640,6 +1640,11 @@ export default {
     sharePreviewAbout:
       "AI가 우리 채팅을 읽었어요: 누가 어떤 역할인지, 어떻게 대화하는지, 무엇에 대해 이야기하는지. 탭해서 전체 분석 보기.",
     imageKicker: "AI가 본 우리 채팅",
+    coverDrawing: "그림을 그리는 중…",
+    coverReady: "그림이 완성됐어요",
+    coverWhole: "전체 보기",
+    coverLocked: "그림은 Pro에 포함돼요",
+    coverShare: "공유",
     imageAlt: "채팅 일러스트: {vibe}",
     sendFineprint:
       "링크는 암호화되어 있어서 전체 링크를 가진 사람만 열 수 있어요. 채팅 자체가 아니라 이 분석 결과만 담고 있어요.",

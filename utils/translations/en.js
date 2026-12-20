@@ -1666,6 +1666,11 @@ export default {
     sharePreviewAbout:
       "An AI read our chat: who's who, how we talk and what about. Tap for the full analysis.",
     imageKicker: "Our chat, according to AI",
+    coverDrawing: "Your picture is on its way…",
+    coverReady: "Your picture is ready",
+    coverWhole: "See it whole",
+    coverLocked: "Your picture comes with Pro",
+    coverShare: "Share",
     imageAlt: "An illustration of the chat: {vibe}",
     sendFineprint:
       "The link is encrypted, so only someone with the whole link can open it. It holds this reading, not the chat itself.",

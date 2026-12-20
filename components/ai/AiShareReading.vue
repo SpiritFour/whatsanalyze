@@ -122,11 +122,16 @@ const props = defineProps<{
   /** A card already made of this reading: shown, not drawn again. */
   kept?: KeptPicture | null;
 }>();
-const emit = defineEmits<{ created: [picture: KeptPicture] }>();
+const emit = defineEmits<{
+  created: [picture: KeptPicture];
+  /** Drawing or not: the reading's cover stands in meanwhile. */
+  drawing: [busy: boolean];
+}>();
 const { t } = useI18n();
 const localePath = useLocalePath();
 
 const busy = ref(false);
+watch(busy, (now) => emit("drawing", now));
 const picture = ref<string | null>(props.kept?.image ?? null);
 const allowance = ref<CloudAllowance | null>(null);
 const errorKey = ref<string | null>(null);
@@ -341,6 +346,9 @@ function shared(
   );
   if (withCard) analyticsTools.aiImageShared(method);
 }
+
+/** The cover's share icon shares through here too. */
+defineExpose({ share });
 
 /** No await before navigator.share or the clipboard: see `prepare`. */
 function share() {

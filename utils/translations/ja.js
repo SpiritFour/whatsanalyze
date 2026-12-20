@@ -1665,6 +1665,11 @@ export default {
     sharePreviewAbout:
       "AIが私たちのチャットを読みました：誰がどんな役か、どう話しているか、何について話しているか。タップして分析全文を見る。",
     imageKicker: "AIが見た私たちのチャット",
+    coverDrawing: "あなたの絵を描いています…",
+    coverReady: "あなたの絵ができました",
+    coverWhole: "全体を見る",
+    coverLocked: "あなたの絵はProで見られます",
+    coverShare: "共有",
     imageAlt: "チャットのイラスト：{vibe}",
     sendFineprint:
       "リンクは暗号化されているので、リンク全体を持っている人だけが開けます。含まれるのはこの分析であり、チャットそのものではありません。",

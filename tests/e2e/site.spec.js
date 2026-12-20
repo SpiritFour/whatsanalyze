@@ -810,7 +810,9 @@ test.describe("the analyzer", () => {
         "Both participants communicate actively, with Alex initiating conversations slightly more often.",
       ),
     ).toBeVisible();
-    await expect(page.getByText("Warm and cheerful")).toBeVisible();
+    await expect(
+      page.locator(".vibe-pill", { hasText: "Warm and cheerful" }),
+    ).toBeVisible();
     await expect(
       page.getByText(
         "A close, friendly exchange discussing daily plans and shared interests.",

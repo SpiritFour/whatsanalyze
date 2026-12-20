@@ -1557,6 +1557,11 @@ export default {
     sharePreviewAbout:
       "AI 讀了我們的聊天：誰是誰、我們怎麼聊、聊些什麼。點開看完整分析。",
     imageKicker: "AI 眼中的我們的聊天",
+    coverDrawing: "你的圖片正在路上…",
+    coverReady: "你的圖片好了",
+    coverWhole: "查看完整圖片",
+    coverLocked: "圖片包含在 Pro 中",
+    coverShare: "分享",
     imageAlt: "聊天插圖：{vibe}",
     sendFineprint:
       "連結已加密，只有擁有完整連結的人才能開啟。它包含這份解讀，而非聊天本身。",
