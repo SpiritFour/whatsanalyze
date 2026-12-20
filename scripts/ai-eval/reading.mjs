@@ -170,6 +170,7 @@ for (const file of chats) {
     `${file}\n  before: ${a.outputTokens} output tokens (${a.reasoningTokens ?? "?"} reasoning), ${a.inputTokens} input, ${a.ms} ms, ${shownBefore} repeated quotes shown` +
       `\n  after:  ${b.outputTokens} output tokens (${b.reasoningTokens ?? "?"} reasoning), ${b.inputTokens} input, ${b.ms} ms, ${repeats(checked.insights)} repeated quotes shown (${checked.repeated ?? "?"} repeats from the model cut)` +
       `\n          ${checked.cited} cited, ${checked.dropped} dropped, ${Object.keys(quotes).length} quotes shown, steps: ${b.output.nextSteps?.try ? "yes" : "no"}` +
+      `\n          why: ${b.output.answerWhy?.length ?? 0} from the model, ${checked.insights.answerWhy?.length ?? 0} kept, unproven kept: ${(checked.insights.answerWhy ?? []).filter((w) => !w.cites.length && !/\d/.test(w.point)).length}` +
       `\n          watch: ${b.output.nextSteps?.watchBadge} (notable: ${site.notableBadges(counted).join(", ") || "none"}); "counted" in text: ${/\bcounted\b/i.test(JSON.stringify(b.output))}`,
   );
 }

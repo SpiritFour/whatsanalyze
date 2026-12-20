@@ -10,10 +10,6 @@
         {
           "point": "His latest message asks to talk in person about the two of you, which suggests he wants to address the relationship rather than leave things unsaid.",
           "cites": ["m2327"]
-        },
-        {
-          "point": "The chat also shows a substantial drop in contact and much slower replies from Person B recently.",
-          "cites": []
         }
       ],
       "summary": "The conversation begins with playful flirting and grows into a loving, shared everyday life, including family visits and a Lisbon trip. Later, Person A describes feeling deprioritized and misses the closeness, while Person B’s replies become shorter and less timely; the overall tone shifts from warm and easy to strained and uncertain.",
@@ -150,7 +146,7 @@
         ],
         "highlights": [1],
         "why": {
-          "points": 3,
+          "points": 2,
           "quotes": 2
         },
         "steps": true

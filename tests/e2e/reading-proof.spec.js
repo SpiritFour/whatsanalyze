@@ -58,7 +58,7 @@ test("the full reading quotes the chat, draws its numbers and says what to do @m
   // The answer's reasons, each with the real messages it rests on.
   const answer = report.locator(".report-answer");
   await expect(answer.getByText("Why we think so")).toBeVisible();
-  await expect(answer.locator(".report-why > li")).toHaveCount(3);
+  await expect(answer.locator(".report-why > li")).toHaveCount(2);
   await expect(
     answer.getByRole("button", { name: /Open the message from Leo/ }).first(),
   ).toContainText("I do think about you");
@@ -161,7 +161,7 @@ for (const arm of ["named", "filler"]) {
       await expect(
         report.getByText("Something only the full report shows"),
       ).toHaveCount(0);
-      await expect(report.getByText("Why: 3 points")).toBeVisible();
+      await expect(report.getByText("Why: 2 points")).toBeVisible();
       await expect(
         report.getByText("1 to try · 1 to ask the coach · 1 to watch"),
       ).toBeVisible();

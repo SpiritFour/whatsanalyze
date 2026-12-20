@@ -154,7 +154,7 @@ export const insightsSchema = z.object({
       }),
     )
     .describe(
-      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one, backed by the chat or the numbers. Otherwise [].",
+      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one. Each reason needs proof: at least one cited message, or one of the numbers written in its sentence. Otherwise [].",
     ),
   summary: z
     .string()
@@ -529,7 +529,7 @@ export function keepSentCites(
   ) =>
     (list ?? []).map((entry) => ({ ...entry, cites: keep(entry.cites, max) }));
   // In reading order, so a message stays where it's first read.
-  const answerWhy = withCites(insights.answerWhy);
+  const answerWhy = provenOnly(withCites(insights.answerWhy));
   const dynamics = withCites(insights.dynamics);
   // A topic and a highlight are each shown with one message.
   const topics = withCites(insights.topics, 1);
@@ -542,6 +542,21 @@ export function keepSentCites(
     dropped,
     repeated,
   };
+}
+
+/** Fewest reasons a "why" keeps, proven or not. */
+const MIN_WHY = 2;
+
+/**
+ * The reasons that show their proof (a kept quote, or a number in the
+ * sentence). An unproven one stays only to keep MIN_WHY reasons.
+ */
+function provenOnly<T extends { point: string; cites: string[] }>(
+  why: T[],
+): T[] {
+  const proven = (w: T) => w.cites.length > 0 || /\d/.test(w.point);
+  let room = MIN_WHY - why.filter(proven).length;
+  return why.filter((w) => proven(w) || room-- > 0);
 }
 
 /** Messages cited for any one point. */

@@ -623,6 +623,34 @@ test("a reading cites message IDs only when its lines carry them, and gets the c
   );
 });
 
+test("keepSentCites drops a reason without proof, keeping at least two", () => {
+  const sent = new Set(["m1", "m2"]);
+  const why = (...points) => ({
+    nextSteps: { try: "", ask: "", watch: "", watchBadge: "none" },
+    highlights: [],
+    answerWhy: points.map(([point, cites]) => ({ point, cites })),
+  });
+  const points = (reading) =>
+    keepSentCites(reading, sent).insights.answerWhy.map((w) => w.point);
+  // A quote or a number is proof; a made-up ID is not.
+  assert.deepEqual(
+    points(
+      why(
+        ["quoted", ["m1"]],
+        ["bare", []],
+        ["fell from 46 to 19 a week", []],
+        ["invented", ["m9"]],
+      ),
+    ),
+    ["quoted", "fell from 46 to 19 a week"],
+  );
+  // Too few proven ones: the first unproven ones stay, in order.
+  assert.deepEqual(
+    points(why(["bare first", []], ["quoted", ["m2"]], ["bare second", []])),
+    ["bare first", "quoted"],
+  );
+});
+
 test("keepSentCites keeps sent IDs only, at most two per point, each message once", () => {
   const sent = new Set(["m1", "m2", "m3", "m4", "m5", "m6"]);
   const reading = {
