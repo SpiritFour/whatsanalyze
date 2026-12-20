@@ -503,9 +503,13 @@
           @ask="coach?.prefill($event)"
         />
         <AiReadingRating
-          v-if="report && !isSample && fresh"
+          v-if="
+            report && !isSample && (fresh || (savedReading && !ratedBefore))
+          "
           :key="report.insights.summary"
           :report="report"
+          :reopened="!fresh"
+          @rated="keepRating"
         />
 
         <!-- Share this analysis: right after the reading, where it is read
@@ -1331,8 +1335,31 @@ function showReport(r: AiReportData) {
   facts.value = r.facts ?? null;
 }
 
+/** The saved reading on screen, if any. */
+const savedReading = computed(
+  () => readings.value.find((r) => r.id === readingId.value) ?? null,
+);
+/**
+ * Rated before it was shown: no thumbs. Set when a reading is shown, so a
+ * vote given now keeps its thanks and reasons on screen.
+ */
+const ratedBefore = ref(false);
+/** A vote on a fresh reading the library hasn't kept yet. */
+let pendingRating: { summary: string; rating: "up" | "down" } | null = null;
+
+function keepRating(rating: "up" | "down") {
+  const kept = savedReading.value;
+  if (kept) {
+    kept.rated = rating;
+    void library.rateReading(kept.id, rating);
+  } else if (report.value) {
+    pendingRating = { summary: report.value.insights.summary, rating };
+  }
+}
+
 function showReading(reading: SavedReading) {
   readingId.value = reading.id;
+  ratedBefore.value = !!reading.rated;
   showReport(reading.report);
   const shown = insights.value;
   const chat = messages.value;
@@ -1382,6 +1409,11 @@ function saveReport() {
   if (savedId.value && report.value) {
     void library.addReading(savedId.value, report.value).then((reading) => {
       if (!reading) return;
+      if (pendingRating?.summary === reading.report.insights.summary) {
+        reading.rated = pendingRating.rating;
+        void library.rateReading(reading.id, pendingRating.rating);
+      }
+      pendingRating = null;
       readings.value = [reading, ...readings.value];
       readingId.value = reading.id;
     });

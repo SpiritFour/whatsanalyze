@@ -608,12 +608,14 @@ export const analyticsTools = {
     preview: boolean;
     ranOn: "local" | "cloud";
     question: string;
+    reopened: boolean;
   }) {
     trackEvent("ai_reading_rated", {
       rating: rating.rating,
       preview: rating.preview,
       ran_on: rating.ranOn,
       ai_question: rating.question,
+      reopened: rating.reopened,
     });
   },
 
@@ -623,12 +625,14 @@ export const analyticsTools = {
     preview: boolean;
     ranOn: "local" | "cloud";
     question: string;
+    reopened: boolean;
   }) {
     trackEvent("ai_reading_rated_reason", {
       reason: rating.reason,
       preview: rating.preview,
       ran_on: rating.ranOn,
       ai_question: rating.question,
+      reopened: rating.reopened,
     });
   },
 
