@@ -108,13 +108,13 @@
       "rolldown@1.2.19": "patches/rolldown@1.2.19.patch"
     },
     "overrides": {
-      "body-parser@1": "1.20.9",
-      "body-parser@2": "2.4.0",
-      "undici@6": "6.29.2",
-      "undici@8": "8.14.1",
-      "vite@8": "8.3.8",
-      "zod": "4.6.7",
-      "rolldown@1.2": "1.2.19"
+      "@grpc/grpc-js@<1.13.6": "1.14.7",
+      "basic-ftp@5": "6.2.6",
+      "compression@1": "1.8.2",
+      "rolldown@1.2": "1.2.19",
+      "tar@7": "8.1.10",
+      "ws@8": "8.23.4",
+      "zod@3": "4.6.7"
     }
   }
 }
