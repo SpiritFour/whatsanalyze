@@ -443,6 +443,12 @@ export default {
     emailFieldLabel: "Adresse e-mail",
     verifying: "Vérification…",
     verifyCta: "Vérifier l'accès",
+    forgotIdLink: "ID d'abonnement oublié ? Me l'envoyer par e-mail",
+    forgotIdNeedEmail:
+      "Saisis ton e-mail ci-dessus, puis touche à nouveau « ID d'abonnement oublié ? ».",
+    forgotIdSent:
+      "Si nous trouvons un abonnement pour cet e-mail, nous venons d'y envoyer son ID et le lien de connexion. Vérifie aussi tes spams.",
+    forgotIdTooMany: "Trop de demandes. Réessaie dans une heure.",
     verifySuccess: "Abonnement vérifié avec succès !",
     errorMissingFields:
       "Veuillez saisir votre e-mail et votre ID d'abonnement.",
@@ -1459,7 +1465,16 @@ export default {
       "Vous avez déjà utilisé l'aperçu gratuit du jour. Abonnez-vous pour le rapport complet, ou réessayez demain.",
     fallbackLocal:
       "Inutile d'attendre : lancez plutôt l'analyse sur cet appareil. C'est gratuit, et rien ne quitte votre appareil.",
-    lockedTitle: "Le rapport complet contient plus",
+    lockedTitle: "Avec Pro",
+    lockedPro1: "La lecture complète, sur toute ta discussion",
+    lockedPro2: "Le coach, pour chaque question ensuite",
+    lockedPro3: "Aide à la réponse : quoi répondre",
+    lockedPro4: "L'image à partager de ta lecture",
+    lockedPro5: "Relis-la plus tard, quand ta discussion avance",
+    previewPartial:
+      "L'aperçu lit une partie de cette discussion. La lecture complète la lit en entier.",
+    previewPartialLong:
+      "L'aperçu lit une partie de cette discussion. La lecture complète en lit quatre fois plus.",
     lockedButton: "Débloquer le rapport complet",
     cloudConsent:
       "Les noms, numéros de téléphone, e-mails et liens sont remplacés avant l'envoi. Nous ne conservons pas votre conversation et le fournisseur ne s'en sert pas pour l'entraînement.",
@@ -1510,7 +1525,23 @@ export default {
     topicsTitle: "Vos sujets de conversation",
     highlightsTitle: "Moments mémorables",
     reportDisclaimer:
-      "L'IA peut mal interpréter le contexte et l'ironie. Voyez-y un regard amusant, pas un verdict.",
+      "L'IA voit des tendances dans ce que vous avez écrit, pas dans ce qui s'est passé hors ligne. Touchez une citation pour la vérifier vous-même.",
+    whyTitle: "Pourquoi nous le pensons",
+    nextStepsTitle: "Qu'en faire",
+    stepTry: "Essayer",
+    stepAsk: "Demander au coach",
+    stepWatch: "Surveiller",
+    remindButton: "Me le rappeler dans 4 semaines",
+    remindDone: "C'est noté. Les rappels arrivent bientôt.",
+    badgeStarts: "Qui commence",
+    badgeReply: "Réponse typique",
+    badgeWeekly: "Messages par semaine",
+    badgeEarlier: "Avant",
+    badgeRecent: "3 derniers mois",
+    lockedQuotes: "1 message cité | {n} messages cités",
+    lockedMoments: "1 autre moment | {n} autres moments",
+    lockedWhy: "Pourquoi : {n} points",
+    lockedSteps: "1 à essayer · 1 à demander au coach · 1 à surveiller",
     ratingQuestion: "Est-ce que ça sonne juste ?",
     ratingUp: "Oui, ça sonne juste",
     ratingDown: "Non, pas vraiment",

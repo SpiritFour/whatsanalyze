@@ -7,6 +7,24 @@ import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
  * Real names are already back in, so this is only ever built in the
  * reader's browser and shared on their say-so.
  */
+export interface ReadingQuote {
+  author: string;
+  text: string;
+  /** When it was sent, in ms. */
+  t: number;
+}
+
+export interface ReadingFacts {
+  people: string[];
+  recentFrom: number;
+  starts: {
+    earlier: Record<string, number> | null;
+    recent: Record<string, number> | null;
+  };
+  reply: Record<string, { earlier: number | null; recent: number | null }>;
+  weekly: { earlier: number | null; recent: number; series: number[] };
+}
+
 export interface AiReport {
   kind: "ai";
   version: 1;
@@ -43,6 +61,14 @@ export interface AiReport {
   ranOn: "local" | "cloud";
   /** Set on a free cloud preview: what the full report would add. */
   locked?: PreviewLocked | null;
+  /**
+   * The messages the reading cites, by ID, as the chat has them
+   * (utils/ai/ask/citations.js readingQuotes): a saved reading and a share
+   * link show them without the chat. Missing before readings cited.
+   */
+  quotes?: Record<string, ReadingQuote> | null;
+  /** The numbers its badges draw, names in (utils/ai/readingFacts.js). */
+  facts?: ReadingFacts | null;
   coverage: {
     total: number;
     from: string;

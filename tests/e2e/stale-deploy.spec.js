@@ -214,6 +214,11 @@ test.describe("a page from before a deploy", () => {
     });
 
     await page.goto("/");
+    // This test starts with a working analysis. Wait for the sample button's
+    // handler before simulating a deploy that breaks the later prefetch.
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
     await page
       .locator("#dropzone-slot .file-handler")
       .getByRole("button", { name: "See a sample chat" })

@@ -3,14 +3,13 @@
 # not on PRs: the hosted Mac is too small and too scarce to gate a PR on, and
 # the PR gate for iOS is Playwright's iphone-webkit lane (ci.yml).
 #
-# `simulator` runs the scripted checks of scripts/ios-sim/web.mjs
-# (docs/ios-validation.md). The file picker, download, print and the share
-# sheet need real taps, which WebDriver can't give in the simulator, so `taps`
-# gives them with XCUITest (scripts/ios-sim/safari-taps.sh): the free preview
-# PDF saved to Files (#570), Print to the print options (#554) and a results
-# card's Share.
+# `taps` gives real taps with XCUITest (scripts/ios-sim/safari-taps.sh): the
+# chat picked in the file picker, the free preview PDF saved to Files (#570),
+# Print to the print options (#554) and a results card's Share. The WebDriver
+# checks of scripts/ios-sim/web.mjs run locally only: safaridriver rarely
+# starts on the hosted Mac.
 #
-# The site is built once on Linux; the Macs only serve it, so the build
+# The site is built once on Linux; the Mac only serves it, so the build
 # doesn't compete with the simulator for the runner's 7 GB.
 
 name: iOS Safari
@@ -19,10 +18,6 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
-    inputs:
-      checks:
-        description: Checks for scripts/ios-sim/web.mjs (comma-separated)
-        default: ai-start
 
 concurrency:
   group: ios-safari-${{ github.ref }}
@@ -31,9 +26,8 @@ concurrency:
 permissions:
   contents: read
 
-# One Xcode for both macOS jobs, so an image update can't swap the simulator
-# runtimes under us. 26.6 ships iOS 26.2-26.5; iOS 27 Safari has no Remote
-# Automation (docs/ios-validation.md). Bump with the runner image's readme.
+# One Xcode, so an image update can't swap the simulator runtimes under us.
+# Bump with the runner image's readme.
 env:
   XCODE_APP: /Applications/Xcode_26.6.app
 
@@ -57,72 +51,6 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
-
-  simulator:
-    needs: build
-    runs-on: macos-26
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - name: Pin Xcode
-        run: |
-          test -d "$XCODE_APP" || { echo "::error title=iOS runner infrastructure::$XCODE_APP is not on this image: $(ls -d /Applications/Xcode_*.app | xargs)"; exit 1; }
-          sudo xcode-select -s "$XCODE_APP"
-      - name: Xcode and simulators on this runner
-        run: |
-          xcodebuild -version
-          xcrun simctl list runtimes
-      # Scripted checks need Safari with Remote Automation, which iOS 27
-      # simulators no longer offer (docs/ios-validation.md): an iOS 26 iPhone.
-      - name: An iOS 26 iPhone
-        run: |
-          runtime=$(xcrun simctl list runtimes -j \
-            | jq -r '[.runtimes[] | select(.isAvailable and .platform == "iOS" and (.version | startswith("26.")))] | sort_by(.version) | last | .identifier // empty')
-          if [ -z "$runtime" ]; then
-            echo "::error::No iOS 26 simulator runtime on this runner image. Pin an image or Xcode that has one (see 'Xcode and simulators' above)."
-            exit 1
-          fi
-          # The newest "iPhone NN Pro" (the device the docs check on).
-          type=$(xcrun simctl list devicetypes -j \
-            | jq -r '[.devicetypes[] | select(.name | test("^iPhone [0-9]+ Pro$"))]
-                | sort_by(.name | capture("(?<n>[0-9]+)").n | tonumber) | last | .identifier')
-          udid=$(xcrun simctl create "CI iPhone" "$type" "$runtime")
-          echo "IOS_SIM_DEVICE=$udid" >> "$GITHUB_ENV"
-          echo "Simulator $udid: $type on $runtime"
-                    xcrun simctl boot "$udid"
-          xcrun simctl bootstatus "$udid" -b
-      - name: Allow WebDriver for Safari
-        run: |
-          sudo safaridriver --enable
-          safaridriver --version || true
-          sw_vers
-      - uses: actions/download-artifact@v4
-        with:
-          name: ios-site
-          path: ${{ runner.temp }}
-      - run: mkdir dist && tar -C dist -xzf "$RUNNER_TEMP/site.tar.gz"
-      - name: iOS Safari checks
-        env:
-          CHECKS: ${{ inputs.checks || 'ai-start' }}
-        run: pnpm ios:web --checks "$CHECKS" --out test-results/ios-sim/ci
-      - name: WebDriver logs
-        if: failure()
-        run: tail -n 80 ~/Library/Logs/com.apple.WebDriver/* 2>/dev/null || echo "no WebDriver logs"
-      - name: Report
-        if: always()
-        run: cat test-results/ios-sim/ci/report.md >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ios-safari-${{ github.run_attempt }}
-          path: test-results/ios-sim/ci/
-          retention-days: 14
 
   # Real taps in Safari (XCUITest). No WebDriver, so the newest iOS works.
   taps:

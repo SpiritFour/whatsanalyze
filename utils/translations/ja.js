@@ -434,6 +434,13 @@ export default {
     emailFieldLabel: "メールアドレス",
     verifying: "確認中...",
     verifyCta: "アクセスを確認",
+    forgotIdLink: "サブスクリプションIDをお忘れですか?メールで送る",
+    forgotIdNeedEmail:
+      "上にメールアドレスを入力してから、もう一度「サブスクリプションIDをお忘れですか?」をタップしてください。",
+    forgotIdSent:
+      "このメールアドレスのサブスクリプションが見つかった場合、IDとログインリンクを送信しました。迷惑メールフォルダもご確認ください。",
+    forgotIdTooMany:
+      "リクエストが多すぎます。1時間後にもう一度お試しください。",
     verifySuccess: "サブスクリプションを確認できました！",
     errorMissingFields:
       "メールアドレスとサブスクリプションIDの両方を入力してください。",
@@ -1797,7 +1804,16 @@ export default {
       "今日の無料プレビューは使い切りました。完全なレポートを購読するか、明日もう一度お試しください。",
     fallbackLocal:
       "待つ必要はありません：代わりにこのデバイスで実行してください。無料で、何も端末の外に出ません。",
-    lockedTitle: "完全なレポートにはもっとあります",
+    lockedTitle: "Proなら",
+    lockedPro1: "チャット全体にわたる完全なリーディング",
+    lockedPro2: "その後のどんな質問にもコーチ",
+    lockedPro3: "返信ヘルプ：何と返すか",
+    lockedPro4: "リーディングのシェア画像",
+    lockedPro5: "チャットが続いたら、あとでもう一度読める",
+    previewPartial:
+      "プレビューはこのチャットの一部を読みます。完全なリーディングはすべてを読みます。",
+    previewPartialLong:
+      "プレビューはこのチャットの一部を読みます。完全なリーディングはその4倍を読みます。",
     lockedButton: "完全なレポートをロック解除",
     cloudConsent:
       "送信する前に、名前、電話番号、メールアドレス、リンクは置き換えられます。チャットは保存せず、プロバイダーはそれで学習しません。",
@@ -1847,7 +1863,23 @@ export default {
     topicsTitle: "話している内容",
     highlightsTitle: "印象的な瞬間",
     reportDisclaimer:
-      "AIは文脈や皮肉を読み違えることがあります。これは楽しい視点の一つとして受け取ってください。判定ではありません。",
+      "AIが読み取るのは書かれた内容のパターンで、チャットの外で起きたことではありません。引用をタップして、ご自身で確かめてください。",
+    whyTitle: "そう考える理由",
+    nextStepsTitle: "これをどう活かすか",
+    stepTry: "試す",
+    stepAsk: "コーチに聞く",
+    stepWatch: "見守る",
+    remindButton: "4週間後にリマインド",
+    remindDone: "記録しました。リマインダーは近日公開です。",
+    badgeStarts: "会話を始める人",
+    badgeReply: "いつもの返信時間",
+    badgeWeekly: "週あたりのメッセージ",
+    badgeEarlier: "以前",
+    badgeRecent: "直近3か月",
+    lockedQuotes: "{n}件のメッセージを引用",
+    lockedMoments: "あと{n}つの瞬間",
+    lockedWhy: "理由：{n}点",
+    lockedSteps: "試すこと1つ · コーチに聞くこと1つ · 見守ること1つ",
     ratingQuestion: "しっくりきましたか？",
     ratingUp: "はい、しっくりきた",
     ratingDown: "いいえ、しっくりこない",

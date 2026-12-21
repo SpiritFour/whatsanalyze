@@ -40,7 +40,9 @@ const formatDate = (epochSeconds: number): string =>
     day: "numeric",
   });
 
-function buildSubscriptionLoginUrl(customer: Customer): string {
+export function buildSubscriptionLoginUrl(
+  customer: Pick<Customer, "email" | "subscriptionId">,
+): string {
   const params = new URLSearchParams({
     token: customer.subscriptionId,
     email: customer.email,

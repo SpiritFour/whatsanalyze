@@ -276,6 +276,15 @@ export default defineNuxtConfig({
     "@sentry/nuxt/module",
   ],
 
+  // Nuxt 4.6 resolves PostCSS plugins as ESM. Use Tailwind 3's file entry
+  // because the module's default directory import skips CSS nesting.
+  postcss: {
+    plugins: {
+      "tailwindcss/nesting": false,
+      "tailwindcss/nesting/index.js": {},
+    },
+  },
+
   tailwindcss: {
     // assets/tailwind.css is in `css` above, after the reset.
     cssPath: false,

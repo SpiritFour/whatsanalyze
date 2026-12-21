@@ -55,7 +55,9 @@ test.describe("what to reply", () => {
 
   test("offers the whole chat before a pasted reply, and replies with it", async ({
     page,
+    context,
   }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const calls = await stubCallable(page, "coachChatAi", {
       reply: "Sure, Saturday works!\nWhy: Alice asked about the weekend.",
       cited: [],
@@ -131,6 +133,7 @@ test.describe("what to reply", () => {
     await expect(coach.locator(".reply-answer__why")).toHaveText(
       "Why: Alice asked about the weekend.",
     );
+    await coach.getByRole("button", { name: "Copy" }).click();
     // The whole chat is in use: no offer to upload it under the reply.
     await expect(page.getByTestId("paste-upload-again")).toBeHidden();
     const sent = JSON.parse(calls[0].postData()).data;
@@ -159,6 +162,17 @@ test.describe("what to reply", () => {
       .filter((e) => e.name === "reply_paste_upsell")
       .map((e) => e.params.action);
     expect(actions).toEqual(["shown", "yes", "chat_read"]);
+    // Measured apart from the pasted replies: shown per answer, and the copy.
+    await expect
+      .poll(async () =>
+        (await gaEvents(page))
+          .filter((e) => e.name === "reply_chat_shown")
+          .map((e) => e.params.outcome),
+      )
+      .toEqual(["answer", "answer"]);
+    expect(
+      (await gaEvents(page)).filter((e) => e.name === "reply_chat_copy"),
+    ).toHaveLength(1);
 
     // Coming back with the chat still open: paste first, the chat a line
     // in the card, and who the reader is remembered with it.

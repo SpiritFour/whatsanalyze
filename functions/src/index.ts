@@ -18,6 +18,7 @@ export { getCheckoutSession } from "./stripe/getCheckoutSession";
 export { createCheckoutSession } from "./stripe/createCheckoutSession";
 export { createCustomerPortal } from "./stripe/createCustomerPortal";
 export { verifySubscription } from "./stripe/verifySubscription";
+export { resendSubscriptionId } from "./stripe/resendSubscriptionId";
 
 export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 

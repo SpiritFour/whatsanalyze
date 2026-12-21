@@ -339,7 +339,6 @@ test.describe("continue where you left off", () => {
     await page.waitForTimeout(2000); // past READ_TO_END_MS
     expect(cloud).toHaveLength(0);
     expect(await seen()).toEqual([]);
-    await expect(page.getByText("Did this feel true?")).toHaveCount(0);
 
     await fullReport.click();
     await expect(report.locator(".library-readings__item")).toHaveCount(2);
@@ -354,7 +353,8 @@ test.describe("continue where you left off", () => {
       ]);
     await expect(page.getByText("Did this feel true?")).toBeVisible();
 
-    // Reopened later: seen before, so neither tracked nor asked again.
+    // Reopened later: seen before, so not tracked again; not rated yet, so
+    // still asked.
     const later = await context.newPage();
     await stubCallable(later, "getAiAllowance", { remaining: 4, limit: 10 });
     await stubCallable(later, "verifySubscription", activeSubscription());
@@ -373,7 +373,7 @@ test.describe("continue where you left off", () => {
     expect(
       (await gaEvents(later)).filter((e) => e.name.startsWith("ai_report_")),
     ).toEqual([]);
-    await expect(later.getByText("Did this feel true?")).toHaveCount(0);
+    await expect(later.getByText("Did this feel true?")).toBeVisible();
     expect(reopened).toHaveLength(0);
   });
 

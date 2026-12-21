@@ -59,6 +59,11 @@ pnpm deploy-functions:dev     # or :prod
 
 No composite indexes, no field overrides, no Auth users.
 
+When a mail can't be sent, the Cloud Monitoring alert "✉️ App mail failed"
+emails within minutes, at most once an hour. `scripts/mail-failed-alert.sh`
+creates it. To resend a failed mail, add a new `mail` doc with the old one's
+fields minus `delivery`: `sendQueuedMail` only fires on create.
+
 ## PayPal
 
 Subscriptions were sold through PayPal until the move to Stripe. Nothing new

@@ -72,7 +72,7 @@ export async function retryOnce(what, step, beforeRetry = () => {}) {
     } catch (again) {
       if (process.env.GITHUB_ACTIONS)
         console.log(
-          `::error title=iOS runner infrastructure::${what} failed twice. Not the code: rerun the job.`,
+          `::error title=iOS runner infrastructure::${what} failed twice. Not the code.`,
         );
       again.message = `infrastructure: ${what} failed twice: ${again.message}`;
       throw again;

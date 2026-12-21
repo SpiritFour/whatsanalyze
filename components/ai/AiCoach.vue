@@ -1,5 +1,5 @@
 <template>
-  <div class="coach" :class="{ 'coach--reply-only': replyOnly }">
+  <div ref="root" class="coach" :class="{ 'coach--reply-only': replyOnly }">
     <template v-if="!replyOnly">
       <h3 class="coach__title">{{ t("toolsAi.coachTitle") }}</h3>
       <p class="coach__text">{{ t("toolsAi.coachText") }}</p>
@@ -284,6 +284,7 @@
       </button>
       <textarea
         v-else
+        ref="draftBox"
         v-model="draft"
         class="coach__input"
         rows="3"
@@ -337,6 +338,7 @@
         :thinking="thinking"
         mode="chat"
         @again="send()"
+        @copied="analyticsTools.replyChatCopy()"
       />
     </div>
     <p class="coach__note mono-label">
@@ -878,12 +880,15 @@ const cited = shallowRef<{ html: string; css: string; focus: number } | null>(
   null,
 );
 
-/** Open the chat view at a cited message, the way the PDF tool draws it. */
-function openCitation(id: string) {
+/**
+ * Open the chat view at a cited message, the way the PDF tool draws it.
+ * The reading's quotes open it too (the page calls this), counted there.
+ */
+function openCitation(id: string, fromReading = false) {
   const source = anonymized.value.sources[messageIndex(id)];
   const at = source ? props.chat.indexOf(source) : -1;
   if (at < 0) return;
-  analyticsTools.aiCoachCitationOpen(props.mode);
+  if (!fromReading) analyticsTools.aiCoachCitationOpen(props.mode);
   const from = Math.max(0, at - AROUND);
   const shown = props.chat.slice(from, at + AROUND + 1);
   const options = {
@@ -920,6 +925,19 @@ function openCitation(id: string) {
   };
   viewing.value = true;
 }
+
+const root = ref<HTMLElement | null>(null);
+const draftBox = ref<HTMLTextAreaElement | null>(null);
+/** A reading's "Ask the coach": its question in the box, the coach in view. */
+function prefill(text: string) {
+  kind.value = "ask";
+  draft.value = text.slice(0, MAX_COACH_CHARS);
+  void nextTick(() => {
+    root.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+    draftBox.value?.focus({ preventScroll: true });
+  });
+}
+defineExpose({ openCitation, prefill });
 
 /** The sample's suggestions for the kind picked, and which were tried. */
 const sampleTurns = computed(
@@ -1105,6 +1123,7 @@ async function send() {
       );
       if (outcome.kind === "decline") turn.declined = outcome.reason ?? "other";
     }
+    if (props.replyOnly) analyticsTools.replyChatShown(outcome.kind);
     analyticsTools.aiCoachAnswer({
       mode: props.mode,
       outcome: outcome.kind,

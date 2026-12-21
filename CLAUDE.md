@@ -81,15 +81,12 @@ big chats or the on-device AI behaves differently in iOS Safari.
 
 On a PR, the `@ios` tests in Playwright's `iphone-webkit` lane (`e2e`) are
 the gate. `ios-safari.yml` runs the real Safari of an iOS simulator on a
-macOS runner nightly on `main`, not on PRs:
-
-- `simulator`: the scripted checks (`big-chat`, `ai-start`) through
-  WebDriver.
-- `taps`: real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
+macOS runner nightly on `main`, not on PRs. Its `taps` job gives real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
   chat picked in the native file picker, the free preview's PDF through the
   share sheet into Files (#570), Print through the share sheet to the print
   options (#554), and a results card's Share to the share sheet with an
-  image.
+  image. The WebDriver checks (`pnpm ios:web`: `big-chat`, `ai-start`) run
+  locally only.
 
 When a PR changes one of the tapped flows, start it once on the branch
 (`gh workflow run ios-safari.yml --ref <branch>`) and link the run in the

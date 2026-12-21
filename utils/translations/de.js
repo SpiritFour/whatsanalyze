@@ -441,6 +441,13 @@ export default {
     emailFieldLabel: "E-Mail-Adresse",
     verifying: "Wird geprüft …",
     verifyCta: "Zugang prüfen",
+    forgotIdLink: "Abo-ID vergessen? Per E-Mail zusenden",
+    forgotIdNeedEmail:
+      "Gib oben deine E-Mail ein und tippe dann erneut auf „Abo-ID vergessen?“.",
+    forgotIdSent:
+      "Falls wir ein Abo zu dieser E-Mail finden, haben wir dir gerade die ID und den Login-Link geschickt. Schau auch im Spam-Ordner nach.",
+    forgotIdTooMany:
+      "Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.",
     verifySuccess: "Abo erfolgreich verifiziert!",
     errorMissingFields: "Bitte gib E-Mail und Abo-ID ein.",
     errorVerifyFailed: "Das Abo konnte nicht verifiziert werden.",
@@ -1823,7 +1830,16 @@ export default {
       "Du hast die kostenlose Vorschau für heute schon genutzt. Abonniere für den vollständigen Bericht oder versuch es morgen wieder.",
     fallbackLocal:
       "Du musst nicht warten: Führ die Analyse stattdessen auf diesem Gerät aus. Das ist kostenlos, und nichts verlässt dein Gerät.",
-    lockedTitle: "Der vollständige Bericht enthält mehr",
+    lockedTitle: "Mit Pro",
+    lockedPro1: "Die ganze Auswertung, über deinen ganzen Chat",
+    lockedPro2: "Der Coach, für jede Frage danach",
+    lockedPro3: "Antworthilfe: was du zurückschreibst",
+    lockedPro4: "Das Teilbild deiner Auswertung",
+    lockedPro5: "Lies ihn später wieder, wenn dein Chat weitergeht",
+    previewPartial:
+      "Die Vorschau liest einen Teil dieses Chats. Die ganze Auswertung liest alles.",
+    previewPartialLong:
+      "Die Vorschau liest einen Teil dieses Chats. Die ganze Auswertung liest viermal so viel.",
     lockedButton: "Vollständigen Bericht freischalten",
     cloudConsent:
       "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
@@ -1873,7 +1889,23 @@ export default {
     topicsTitle: "Worüber ihr redet",
     highlightsTitle: "Unvergessliche Momente",
     reportDisclaimer:
-      "KI kann Zusammenhänge und Ironie falsch verstehen. Nimm das als unterhaltsame Perspektive, nicht als Urteil.",
+      "Die KI erkennt Muster in dem, was ihr geschrieben habt, nicht in dem, was offline passiert ist. Tippe auf ein Zitat, um es selbst zu prüfen.",
+    whyTitle: "Warum wir das denken",
+    nextStepsTitle: "Was du damit machen kannst",
+    stepTry: "Ausprobieren",
+    stepAsk: "Frag den Coach",
+    stepWatch: "Im Blick behalten",
+    remindButton: "In 4 Wochen erinnern",
+    remindDone: "Notiert. Erinnerungen kommen bald.",
+    badgeStarts: "Wer anfängt",
+    badgeReply: "Typische Antwortzeit",
+    badgeWeekly: "Nachrichten pro Woche",
+    badgeEarlier: "Früher",
+    badgeRecent: "Letzte 3 Monate",
+    lockedQuotes: "1 Nachricht zitiert | {n} Nachrichten zitiert",
+    lockedMoments: "1 weiterer Moment | {n} weitere Momente",
+    lockedWhy: "Warum: {n} Punkte",
+    lockedSteps: "1 zum Ausprobieren · 1 für den Coach · 1 zum Beobachten",
     ratingQuestion: "Hat sich das wahr angefühlt?",
     ratingUp: "Ja, das passt",
     ratingDown: "Nein, das passt nicht",
