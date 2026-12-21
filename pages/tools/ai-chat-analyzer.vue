@@ -499,6 +499,20 @@
           :live="!!coach"
           :me="me"
           :arm="locked ? previewArm : null"
+          :picture="keptPicture?.image ?? samplePicture"
+          :cover="
+            locked
+              ? 'locked'
+              : pictureDrawing
+                ? 'drawing'
+                : (report.imageCard && isSubscriptionValid) || samplePicture
+                  ? 'still'
+                  : null
+          "
+          :shareable="!!keptPicture"
+          :failed="pictureFailed"
+          @share="shareBlock?.share()"
+          @retry="shareBlock?.retry()"
           @quote="coach?.openCitation($event, true)"
           @ask="coach?.prefill($event)"
         />
@@ -518,6 +532,7 @@
         <AiShareReading
           v-if="report && pictureLooked"
           :key="report.insights.summary"
+          ref="shareBlock"
           :report="report"
           :card="
             report.imageCard && isSubscriptionValid ? report.imageCard : null
@@ -525,18 +540,23 @@
           :credentials="cloudCredentials"
           :language="language"
           :kept="keptPicture"
+          :sending="canSend"
+          :send-to="sendTo"
           @created="keepPicture"
-        />
-
-        <!-- A reading about the two of them, not one side: offered to send
-             to the other person, who can then get their own -->
-        <AiSendReading
-          v-if="report && !isSample && canSendReading(report)"
-          :key="report.insights.summary"
-          :report="report"
-          :people="people"
-          :me="me"
-        />
+          @drawing="pictureDrawing = $event"
+          @failed="pictureFailed = $event"
+        >
+          <!-- A reading about the two of them, not one side: offered to
+               send to the other person, who can then get their own -->
+          <AiSendReading
+            v-if="canSend"
+            :report="report"
+            :people="people"
+            :me="me"
+            @to="sendTo = $event"
+            @me="onMe"
+          />
+        </AiShareReading>
 
         <!-- Ask your chat: follow-up questions and reply help. After a free
              preview it runs in the cloud on a few free replies a day. -->
@@ -700,7 +720,11 @@ import AiShareReading from "~/components/ai/AiShareReading.vue";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
-import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
+import {
+  captionShareImage,
+  imageCardFor,
+  imageCardFromNamed,
+} from "~/utils/ai/shareImage";
 import type {
   ChatMessage,
   Messenger,
@@ -728,6 +752,7 @@ import {
   writeToReader,
 } from "~/utils/ai/sendReading";
 import {
+  SAMPLE_PICTURE_URL,
   SAMPLE_READING_MS,
   loadSampleReadings,
   matchesSample,
@@ -1092,6 +1117,26 @@ const keptPicture = computed(() =>
     ? sharePicture.value.kept
     : null,
 );
+/** The Share block, whose link the cover's share icon shares. */
+const shareBlock = ref<{ share: () => void; retry: () => void } | null>(null);
+/** The share picture is being drawn: the reading's cover stands in. */
+const pictureDrawing = ref(false);
+/** Drawing it failed, and why: the cover says so. */
+const pictureFailed = ref<"retry" | "limit" | "refused" | null>(null);
+watch(insights, () => {
+  pictureDrawing.value = false;
+  pictureFailed.value = null;
+});
+/** The reading can go to the other person too, from the share card. */
+const canSend = computed(
+  () =>
+    !!report.value &&
+    !isSample.value &&
+    people.value.length === 2 &&
+    canSendReading(report.value),
+);
+/** Who that is, once the reader has said which side they are. */
+const sendTo = ref<string | null>(null);
 /** False while a saved reading's picture is looked up: not drawn twice. */
 const pictureLooked = ref(true);
 
@@ -1300,6 +1345,30 @@ const sampleShown = computed(() =>
     : ranOn.value === "local"
       ? sampleLocalReadings.value
       : null,
+);
+/**
+ * The sample's cloud readings open with one picture made in advance (on the
+ * dev project, never production), captioned here with each reading's vibe.
+ */
+const samplePicture = ref<string | null>(null);
+watch(
+  () =>
+    (sampleShown.value && ranOn.value === "cloud" && insights.value) || null,
+  (shown) => {
+    samplePicture.value = null;
+    if (!shown) return;
+    captionShareImage(SAMPLE_PICTURE_URL, {
+      title: shown.vibe,
+      kicker: t("toolsAi.imageKicker"),
+      footer: "whatsanalyze.com",
+    }).then(
+      (picture) => {
+        if (insights.value === shown) samplePicture.value = picture;
+      },
+      // No picture is still a whole reading.
+      (error) => console.warn("Could not caption the sample picture", error),
+    );
+  },
 );
 /** A made-in-advance reading is "being read": no stages, nothing to keep open. */
 const sampleRunning = ref(false);

@@ -102,6 +102,9 @@ import {
   mdiRobotOutline,
   mdiMinusCircleOutline,
   mdiEyeOutline,
+  mdiShareVariant,
+  mdiCheckAll,
+  mdiArrowExpand,
 } from "@mdi/js";
 
 export const mdiPaths = {
@@ -115,6 +118,9 @@ export const mdiPaths = {
   "mdi-account-off-outline": mdiAccountOffOutline,
   "mdi-account-multiple-plus-outline": mdiAccountMultiplePlusOutline,
   "mdi-eye-outline": mdiEyeOutline,
+  "mdi-share-variant": mdiShareVariant,
+  "mdi-check-all": mdiCheckAll,
+  "mdi-arrow-expand": mdiArrowExpand,
   "mdi-account-outline": mdiAccountOutline,
   "mdi-alert-circle-outline": mdiAlertCircleOutline,
   "mdi-arrow-left": mdiArrowLeft,

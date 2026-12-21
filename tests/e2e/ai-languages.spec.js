@@ -147,7 +147,8 @@ test.describe("the AI in the site's newer languages", () => {
     await page
       .context()
       .grantPermissions(["clipboard-read", "clipboard-write"]);
-    await report.locator(".share").getByRole("button").first().click();
+    // The link: the card's last button (Send, when offered, comes first).
+    await report.locator(".share__actions > button").last().click();
     await expect(report.locator(".share__done")).toBeVisible();
     const link = await page.evaluate(() => navigator.clipboard.readText());
     expect(link).toMatch(/\/he\/s\/?#/);

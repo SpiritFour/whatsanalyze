@@ -1,7 +1,26 @@
 <template>
   <div class="report">
+    <!-- The analyzer: the share picture opens the reading as its cover; a
+         free preview's is locked -->
+    <AiCover
+      v-if="cover"
+      :key="insights.summary"
+      :picture="picture ?? null"
+      :state="cover"
+      :vibe="insights.vibe"
+      :people="insights.people.map((p) => p.name)"
+      :written="written"
+      :shareable="shareable"
+      :failed="failed"
+      :subscribe-to="subscribeLink"
+      @share="emit('share')"
+      @retry="emit('retry')"
+      @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+    />
+    <!-- A share link: the whole card, title and funny line included, as it
+         was shared -->
     <img
-      v-if="image"
+      v-else-if="image"
       class="report-image"
       :src="image"
       :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
@@ -319,12 +338,24 @@ const props = defineProps<{
   me?: string | null;
   /** The preview test's group (utils/ai/previewTest.js), on a preview. */
   arm?: string | null;
+  /** The analyzer's cover on top, and what it says until its picture is there. */
+  cover?: "drawing" | "still" | "locked" | null;
+  /** The cover's picture, once drawn. */
+  picture?: string | null;
+  /** Drawing it failed: why, for the cover to say (and offer a retry). */
+  failed?: "retry" | "limit" | "refused" | null;
+  /** The cover's share icon shares the reading (emits share). */
+  shareable?: boolean;
 }>();
 const emit = defineEmits<{
   /** A quote tapped: open the chat at this message. */
   quote: [string];
   /** "Ask the coach": the question, to ask there. */
   ask: [string];
+  /** The cover's share icon: share the reading, as its Share block does. */
+  share: [];
+  /** The cover's "Try again": draw the picture again. */
+  retry: [];
 }>();
 const { t, locale } = useI18n();
 const subscribeLink = useSubscribeLink();
