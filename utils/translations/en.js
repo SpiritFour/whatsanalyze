@@ -1668,6 +1668,7 @@ export default {
     passOnLink: "Share the link with anyone: they see exactly this reading.",
     coverFailed: "The picture couldn't be drawn.",
     coverNoMore: "You've drawn today's pictures. More tomorrow.",
+    bubbleNow: "now",
     coverDrawnBy:
       "OpenAI draws it from the reading's roles, vibe, topics and one moment, never from names or the chat's messages.",
     imageAlt: "An illustration of the chat: {vibe}",

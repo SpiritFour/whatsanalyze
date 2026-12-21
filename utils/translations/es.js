@@ -1677,6 +1677,7 @@ export default {
       "Comparte el enlace con quien quieras: verá exactamente este análisis.",
     coverFailed: "No se pudo dibujar la imagen.",
     coverNoMore: "Ya has dibujado las imágenes de hoy. Mañana, más.",
+    bubbleNow: "ahora",
     coverDrawnBy:
       "OpenAI la dibuja a partir de los roles, el ambiente, los temas y un momento del análisis, nunca de nombres ni mensajes del chat.",
     imageAlt: "Una ilustración del chat: {vibe}",

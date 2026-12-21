@@ -1309,6 +1309,7 @@ export default {
     passOnLink: "Partilhe o link com quem quiser: vê exatamente esta análise.",
     coverFailed: "Não foi possível desenhar a imagem.",
     coverNoMore: "Já desenhou as imagens de hoje. Mais amanhã.",
+    bubbleNow: "agora",
     coverDrawnBy:
       "A OpenAI desenha-a a partir dos papéis, do ambiente, dos temas e de um momento da análise, nunca de nomes nem de mensagens do chat.",
     imageAlt: "Uma ilustração do chat: {vibe}",

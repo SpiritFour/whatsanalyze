@@ -1667,6 +1667,7 @@ export default {
       "リンクを誰とでもシェアできます。この分析がそのまま見られます。",
     coverFailed: "絵を描けませんでした。",
     coverNoMore: "今日の絵はすべて描きました。また明日。",
+    bubbleNow: "今",
     coverDrawnBy:
       "絵はOpenAIが分析の役割・雰囲気・話題・ひとつの場面から描き、名前やトークのメッセージは使いません。",
     imageAlt: "チャットのイラスト：{vibe}",

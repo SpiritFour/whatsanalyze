@@ -1559,6 +1559,7 @@ export default {
     passOnLink: "把連結分享給任何人：對方會看到完全相同的解讀。",
     coverFailed: "無法繪製圖片。",
     coverNoMore: "今天的圖片已經畫完了，明天再來。",
+    bubbleNow: "現在",
     coverDrawnBy:
       "OpenAI 依據解讀中的角色、氛圍、話題和一個時刻來繪製，從不使用名字或聊天訊息。",
     imageAlt: "聊天插圖：{vibe}",

@@ -1323,6 +1323,7 @@ export default {
       "Partagez le lien avec qui vous voulez : on y voit exactement cette analyse.",
     coverFailed: "L'image n'a pas pu être dessinée.",
     coverNoMore: "Vous avez dessiné les images du jour. D'autres demain.",
+    bubbleNow: "maintenant",
     coverDrawnBy:
       "OpenAI la dessine à partir des rôles, de l'ambiance, des sujets et d'un moment de l'analyse, jamais des noms ni des messages du chat.",
     imageAlt: "Une illustration du chat : {vibe}",

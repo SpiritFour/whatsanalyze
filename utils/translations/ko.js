@@ -1642,6 +1642,7 @@ export default {
     passOnLink: "링크를 누구와든 공유하세요. 이 분석을 그대로 볼 수 있어요.",
     coverFailed: "그림을 그리지 못했어요.",
     coverNoMore: "오늘의 그림을 모두 그렸어요. 내일 또 만나요.",
+    bubbleNow: "지금",
     coverDrawnBy:
       "OpenAI가 분석의 역할, 분위기, 주제, 한 장면으로 그리며, 이름이나 채팅 메시지는 절대 사용하지 않아요.",
     imageAlt: "채팅 일러스트: {vibe}",

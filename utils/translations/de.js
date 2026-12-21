@@ -1692,6 +1692,7 @@ export default {
       "Teile den Link mit wem du willst: Man sieht genau diese Auswertung.",
     coverFailed: "Das Bild konnte nicht gezeichnet werden.",
     coverNoMore: "Die Bilder für heute sind gezeichnet. Morgen gibt es neue.",
+    bubbleNow: "jetzt",
     coverDrawnBy:
       "OpenAI zeichnet es aus Rollen, Vibe, Themen und einem Moment der Auswertung, nie aus Namen oder Nachrichten des Chats.",
     imageAlt: "Eine Illustration des Chats: {vibe}",

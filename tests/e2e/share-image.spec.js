@@ -97,12 +97,15 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
   await expect.poll(() => calls.length).toBe(1);
   const card = page.getByRole("region", { name: "Pass this reading on" });
   await card.scrollIntoViewIfNeeded();
-  // The card is the reading's cover, on top: not shown again down here.
+  // The card is the reading's cover, on top; down here it is the link as it
+  // arrives, a sent bubble with the picture as its preview (decorative).
   const picture = page.locator("#ai-report .cover").getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
   await expect(picture).toBeAttached();
   await expect(card.getByRole("img")).toHaveCount(0);
+  await expect(card.locator(".share__bubble img")).toBeVisible();
+  await expect(card.locator(".share__bubble")).toContainText("Travel buddies");
   // Before anyone shares, the card says who draws it and that, once shared,
   // the card is the link's public preview for 30 days.
   await expect(
@@ -110,7 +113,7 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       /Anyone with the link sees the picture and its line for 30 days/,
     ),
   ).toBeVisible();
-  // What the link shows, small: the picture and where it's from.
+  // What the link shows: the picture and where it's from.
   await expect(card.getByText("Our chat, according to AI")).toBeVisible();
   await expect(card.getByRole("button", { name: /another style/ })).toHaveCount(
     0,
@@ -289,12 +292,15 @@ test("a picture once made is kept with the reading, not drawn again", async ({
   await page.getByRole("button", { name: "Get my AI report" }).click();
   const card = page.getByRole("region", { name: "Pass this reading on" });
   await card.scrollIntoViewIfNeeded();
-  // The card is the reading's cover, on top: not shown again down here.
+  // The card is the reading's cover, on top; down here it is the link as it
+  // arrives, a sent bubble with the picture as its preview (decorative).
   const picture = page.locator("#ai-report .cover").getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
   await expect(picture).toBeAttached();
   await expect(card.getByRole("img")).toHaveCount(0);
+  await expect(card.locator(".share__bubble img")).toBeVisible();
+  await expect(card.locator(".share__bubble")).toContainText("Travel buddies");
 
   await page.reload();
   await expect(picture).toBeAttached();
