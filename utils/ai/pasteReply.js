@@ -84,18 +84,28 @@ const plain = (text) =>
 
 /** Edits between two strings, or Infinity once past `max`. */
 function distance(a, b, max) {
-  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  if (Math.abs(a.length - b.length) > max) return Infinity;
+  // Only cells within `max` of the diagonal can stay under `max`, so only
+  // those are counted, in two rows reused: O(length · max), no garbage.
+  const far = max + 1;
+  let row = new Uint16Array(b.length + 1).map((_, j) => Math.min(j, far));
+  let next = new Uint16Array(b.length + 1);
   for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) {
+    const lo = Math.max(1, i - max);
+    const hi = Math.min(b.length, i + max);
+    next[lo - 1] = lo === 1 ? Math.min(i, far) : far;
+    let best = next[lo - 1];
+    for (let j = lo; j <= hi; j++) {
       next[j] = Math.min(
         row[j] + 1,
         next[j - 1] + 1,
         row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
       );
+      if (next[j] < best) best = next[j];
     }
-    if (Math.min(...next) > max) return Infinity;
-    row = next;
+    if (hi < b.length) next[hi + 1] = far;
+    if (best > max) return Infinity;
+    [row, next] = [next, row];
   }
   return row[b.length];
 }
@@ -115,6 +125,9 @@ function same(chat, pasted) {
   return distance(chat, pasted, max) <= max;
 }
 
+/** How far back a pasted message is looked for: it's nearly always recent. */
+const LOOK_BACK = 2_000;
+
 /**
  * Which chat message a reply is for, to pick it in the whole chat: the
  * newest one the pasted text matches, else (with `fallback`) the newest one
@@ -125,10 +138,11 @@ export function guessReplyTo(messages, pasted, mine, fallback = true) {
     .map((piece) => plain(piece.message))
     .filter(Boolean);
   let newest = -1;
+  const oldest = Math.max(0, messages.length - LOOK_BACK);
   for (let i = messages.length - 1; i >= 0; i--) {
     if (mine(i)) continue;
     if (newest < 0) newest = i;
-    if (!pieces.length) break;
+    if (!pieces.length || i < oldest) break;
     const text = plain(messages[i].message);
     if (pieces.some((piece) => same(text, piece))) return i;
   }
