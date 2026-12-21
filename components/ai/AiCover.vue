@@ -117,7 +117,7 @@ const props = defineProps<{
 const emit = defineEmits<{ share: []; subscribe: []; retry: [] }>();
 const FAILED = {
   retry: "toolsAi.coverFailed",
-  limit: "toolsAi.shareNoMore",
+  limit: "toolsAi.coverNoMore",
   refused: "toolsAi.shareCardRefused",
 } as const;
 const { t } = useI18n();

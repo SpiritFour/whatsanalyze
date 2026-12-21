@@ -1645,7 +1645,6 @@ export default {
       "リンクをコピーしました。チャットに貼り付けると、カードがプレビューに表示されます。",
     shareDrawing: "カードを描いています…",
     shareRetry: "もう一度試す",
-    shareNoMore: "また明日カードを作れます",
     shareCardRefused: "このチャットは描けませんが、リンクは使えます。",
     sharePrivacyCard:
       "リンクを知っている人は30日間、絵とその一言を見られます。分析結果そのものはエンドツーエンドで暗号化されたままです。",
@@ -1667,6 +1666,7 @@ export default {
     passOnLink:
       "リンクを誰とでもシェアできます。この分析がそのまま見られます。",
     coverFailed: "絵を描けませんでした。",
+    coverNoMore: "今日の絵はすべて描きました。また明日。",
     coverDrawnBy:
       "絵はOpenAIが分析の役割・雰囲気・話題・ひとつの場面から描き、名前やトークのメッセージは使いません。",
     imageAlt: "チャットのイラスト：{vibe}",

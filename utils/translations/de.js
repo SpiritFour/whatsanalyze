@@ -1669,7 +1669,6 @@ export default {
       "Link kopiert. Füg ihn in einen Chat ein, dann erscheint die Karte als Vorschau.",
     shareDrawing: "Deine Karte wird gezeichnet…",
     shareRetry: "Nochmal versuchen",
-    shareNoMore: "Morgen gibt es neue Karten",
     shareCardRefused:
       "Dieser Chat lässt sich nicht zeichnen, aber der Link funktioniert.",
     sharePrivacyCard:
@@ -1692,6 +1691,7 @@ export default {
     passOnLink:
       "Teile den Link mit wem du willst: Man sieht genau diese Auswertung.",
     coverFailed: "Das Bild konnte nicht gezeichnet werden.",
+    coverNoMore: "Die Bilder für heute sind gezeichnet. Morgen gibt es neue.",
     coverDrawnBy:
       "OpenAI zeichnet es aus Rollen, Vibe, Themen und einem Moment der Auswertung, nie aus Namen oder Nachrichten des Chats.",
     imageAlt: "Eine Illustration des Chats: {vibe}",

@@ -1647,7 +1647,6 @@ export default {
       "Link copied. Paste it in a chat and the card shows as its preview.",
     shareDrawing: "Drawing your card…",
     shareRetry: "Try again",
-    shareNoMore: "More cards tomorrow",
     shareCardRefused: "This chat can't be drawn, but the link works.",
     sharePrivacyCard:
       "Anyone with the link sees the picture and its line for 30 days. The reading itself stays end-to-end encrypted.",
@@ -1668,6 +1667,7 @@ export default {
       "Send it to the other person, who sees exactly this reading and can get their own. Or share the link with anyone.",
     passOnLink: "Share the link with anyone: they see exactly this reading.",
     coverFailed: "The picture couldn't be drawn.",
+    coverNoMore: "You've drawn today's pictures. More tomorrow.",
     coverDrawnBy:
       "OpenAI draws it from the reading's roles, vibe, topics and one moment, never from names or the chat's messages.",
     imageAlt: "An illustration of the chat: {vibe}",

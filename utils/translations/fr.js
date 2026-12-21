@@ -1300,7 +1300,6 @@ export default {
       "Lien copié. Colle-le dans un chat et la carte s'affichera en aperçu.",
     shareDrawing: "Ta carte est en train d'être dessinée…",
     shareRetry: "Réessayer",
-    shareNoMore: "D'autres cartes demain",
     shareCardRefused:
       "Ce chat ne peut pas être dessiné, mais le lien fonctionne.",
     sharePrivacyCard:
@@ -1323,6 +1322,7 @@ export default {
     passOnLink:
       "Partagez le lien avec qui vous voulez : on y voit exactement cette analyse.",
     coverFailed: "L'image n'a pas pu être dessinée.",
+    coverNoMore: "Vous avez dessiné les images du jour. D'autres demain.",
     coverDrawnBy:
       "OpenAI la dessine à partir des rôles, de l'ambiance, des sujets et d'un moment de l'analyse, jamais des noms ni des messages du chat.",
     imageAlt: "Une illustration du chat : {vibe}",

@@ -1283,7 +1283,6 @@ export default {
       "Link copiato. Incollalo in una chat e la card apparirà come anteprima.",
     shareDrawing: "Sto disegnando la tua card…",
     shareRetry: "Riprova",
-    shareNoMore: "Altre card domani",
     shareCardRefused:
       "Questa chat non può essere disegnata, ma il link funziona.",
     sharePrivacyCard:
@@ -1306,6 +1305,7 @@ export default {
     passOnLink:
       "Condividi il link con chi vuoi: vedrà esattamente questa analisi.",
     coverFailed: "Non è stato possibile disegnare l'immagine.",
+    coverNoMore: "Hai disegnato le immagini di oggi. Altre domani.",
     coverDrawnBy:
       "OpenAI la disegna dai ruoli, dall'atmosfera, dagli argomenti e da un momento dell'analisi, mai da nomi o messaggi della chat.",
     imageAlt: "Un'illustrazione della chat: {vibe}",

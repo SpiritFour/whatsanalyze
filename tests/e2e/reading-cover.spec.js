@@ -252,7 +252,9 @@ test("the day's pictures used up: the cover says so, with nothing to tap", async
   await subscriber(page);
   await page.getByRole("button", { name: "Get my AI report" }).click();
   const cover = page.locator("#ai-report .cover");
-  await expect(cover.getByText("More cards tomorrow")).toBeVisible();
+  await expect(
+    cover.getByText("You've drawn today's pictures. More tomorrow."),
+  ).toBeVisible();
   await expect(cover.getByRole("button", { name: "Try again" })).toHaveCount(0);
 });
 

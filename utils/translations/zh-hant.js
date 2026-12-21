@@ -1539,7 +1539,6 @@ export default {
     shareCopiedCard: "已複製連結。貼到聊天中，卡片就會顯示為預覽。",
     shareDrawing: "正在繪製你的卡片…",
     shareRetry: "再試一次",
-    shareNoMore: "明天可以再做更多卡片",
     shareCardRefused: "這段聊天無法繪製，但連結可以使用。",
     sharePrivacyCard:
       "任何擁有連結的人都能在 30 天內看到圖片和它的那句話。解讀本身維持端對端加密。",
@@ -1559,6 +1558,7 @@ export default {
       "傳給對方，對方會看到完全相同的解讀，也能取得自己的。或把連結分享給任何人。",
     passOnLink: "把連結分享給任何人：對方會看到完全相同的解讀。",
     coverFailed: "無法繪製圖片。",
+    coverNoMore: "今天的圖片已經畫完了，明天再來。",
     coverDrawnBy:
       "OpenAI 依據解讀中的角色、氛圍、話題和一個時刻來繪製，從不使用名字或聊天訊息。",
     imageAlt: "聊天插圖：{vibe}",
