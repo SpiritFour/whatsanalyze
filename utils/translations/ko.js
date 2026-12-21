@@ -1603,7 +1603,6 @@ export default {
   toolsAi: {
     autoSend: "{n}초 후 AI로 전송",
     autoSendCancel: "취소",
-    sendWho: "나는 누구인가요?",
     sendButton: "{name}님께 보내기",
     sendButtonAnyone: "이 분석 결과 보내기",
     sendPreparing: "비공개 링크를 만드는 중이에요…",

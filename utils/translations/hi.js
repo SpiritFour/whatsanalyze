@@ -1620,7 +1620,6 @@ export default {
   toolsAi: {
     autoSend: "{n} सेकंड में AI को भेजा जा रहा है",
     autoSendCancel: "रद्द करें",
-    sendWho: "आप कौन हैं?",
     sendButton: "यह {name} को भेजें",
     sendButtonAnyone: "यह रीडिंग भेजें",
     sendPreparing: "निजी लिंक बनाया जा रहा है…",

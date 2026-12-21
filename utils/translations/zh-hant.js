@@ -1523,7 +1523,6 @@ export default {
   toolsAi: {
     autoSend: "{n} 秒後傳送給 AI",
     autoSendCancel: "取消",
-    sendWho: "你是哪一位？",
     sendButton: "傳送給{name}",
     sendButtonAnyone: "傳送這份解讀",
     sendPreparing: "正在建立私密連結……",

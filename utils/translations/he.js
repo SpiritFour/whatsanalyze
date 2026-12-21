@@ -1565,7 +1565,6 @@ export default {
   toolsAi: {
     autoSend: "נשלח ל-AI בעוד {n} שניות",
     autoSendCancel: "ביטול",
-    sendWho: "מי מכם אתם?",
     sendButton: "שלחו את זה ל-{name}",
     sendButtonAnyone: "שלחו את הקריאה הזו",
     sendPreparing: "יוצרים את הקישור הפרטי…",

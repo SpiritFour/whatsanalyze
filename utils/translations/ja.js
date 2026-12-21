@@ -1627,7 +1627,6 @@ export default {
   toolsAi: {
     autoSend: "{n}秒後にAIへ送信します",
     autoSendCancel: "キャンセル",
-    sendWho: "あなたはどちらですか？",
     sendButton: "この分析を {name} に送る",
     sendButtonAnyone: "この分析を送る",
     sendPreparing: "プライベートなリンクを作成しています…",

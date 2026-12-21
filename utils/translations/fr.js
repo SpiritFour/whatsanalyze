@@ -1282,7 +1282,6 @@ export default {
     autoSend: "Envoi à l'IA dans {n} s",
     autoSendCancel: "Annuler",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
-    sendWho: "Lequel est vous ?",
     sendButton: "Envoyer à {name}",
     sendButtonAnyone: "Envoyer cette analyse",
     sendPreparing: "Création du lien privé…",

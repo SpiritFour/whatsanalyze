@@ -4,30 +4,10 @@
   <div v-if="people.length === 2 && canSendReading(report)" class="send">
     <template v-if="!preview">
       <!-- The reading wasn't written to anyone, so it doesn't know who is
-           sending it. Asked here, not on the page: a reading made knowing
-           who "I" am is written to "you", and can't be sent. -->
-      <div class="send__who">
-        <p class="send__label">{{ t("toolsAi.sendWho") }}</p>
-        <div
-          class="send__chips"
-          role="radiogroup"
-          :aria-label="t('toolsAi.sendWho')"
-        >
-          <button
-            v-for="person in people"
-            :key="person"
-            type="button"
-            role="radio"
-            class="send__chip"
-            :class="{ 'send__chip--on': from === person }"
-            :aria-checked="from === person"
-            @click="from = person"
-          >
-            {{ person }}
-          </button>
-        </div>
-      </div>
-      <UiButton :disabled="!parties" :loading="busy" @click="prepare">
+           sending it: asked on the tap, in the upload's "Which one are
+           you?" sheet. A reading made knowing who "I" am is written to
+           "you", and can't be sent. -->
+      <UiButton :loading="busy" @click="send">
         {{
           busy
             ? t("toolsAi.sendPreparing")
@@ -87,6 +67,7 @@ import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { buildShareLinkUrl } from "~/utils/social/shareLink";
 import { storeSharedAnalysis } from "~/utils/social/shareLinkStore";
+import { useWhoAreYou } from "~/composables/useWhoAreYou";
 import {
   canSendReading,
   readingToSend,
@@ -134,6 +115,21 @@ const preview = shallowRef<{
 const links = new Map<string, string>();
 
 const question = computed(() => sentQuestion(props.report));
+
+const whoAreYou = useWhoAreYou();
+
+/** Who is sending, asked first when it isn't known yet. */
+async function send() {
+  if (!parties.value) {
+    const picked = await whoAreYou.ask({
+      people: props.people,
+      surface: "tool_ai_send",
+    });
+    if (!picked) return;
+    from.value = picked;
+  }
+  await prepare();
+}
 
 async function prepare() {
   const who = parties.value;
@@ -184,8 +180,8 @@ function back() {
 </script>
 
 <style scoped lang="scss">
-// Its parts sit in the share card's row of buttons; the chips and the
-// preview take a whole row each, the preview after the buttons.
+// Its parts sit in the share card's row of buttons; the preview takes a
+// whole row, after the buttons.
 .send {
   display: contents;
   color: #1d1d1f;
@@ -196,7 +192,6 @@ function back() {
   }
 }
 
-.send__who,
 .send__error,
 .send-preview {
   flex-basis: 100%;
@@ -204,38 +199,6 @@ function back() {
 
 .send-preview {
   order: 1;
-}
-
-.send__who {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.send__label {
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-.send__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.send__chip {
-  border: 1px solid rgba(29, 29, 31, 0.18);
-  border-radius: 100px;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.9rem;
-  color: #1d1d1f;
-  background: #fff;
-  overflow-wrap: anywhere;
-
-  &--on {
-    background: #1d1d1f;
-    border-color: #1d1d1f;
-    color: #fff;
-  }
 }
 
 .send__error {
