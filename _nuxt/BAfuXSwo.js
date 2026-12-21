@@ -1,0 +1,1 @@
+import{U as e,h as t,q as n}from"./DQMvVTeJ.js";import{t as r}from"./h3MODVNx.js";var i={};function a(r,i){return e(),t(`table`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseTable`});export{o as default};
