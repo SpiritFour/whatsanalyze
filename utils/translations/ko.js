@@ -1603,10 +1603,6 @@ export default {
   toolsAi: {
     autoSend: "{n}초 후 AI로 전송",
     autoSendCancel: "취소",
-    sendTitle: "이 분석 결과를 {name}님께 보내기",
-    sendTitleAnyone: "이 분석 결과를 상대방에게 보내기",
-    sendText:
-      "두 사람이 대화하는 방식에 관한 내용이라 한쪽만의 이야기가 아니므로 함께 공유해도 좋아요. 상대는 이 분석 결과를 그대로 보게 되며, 이후 자신의 분석 결과도 받을 수 있어요.",
     sendWho: "나는 누구인가요?",
     sendButton: "{name}님께 보내기",
     sendButtonAnyone: "이 분석 결과 보내기",
@@ -1617,23 +1613,18 @@ export default {
     sendBack: "뒤로",
     sendDone:
       "WhatsApp이 열려요. 거기에서 {name}님과의 채팅을 선택해 보내세요.",
-    shareTitle: "이 분석 공유하기",
-    shareTextCard: "내 분석을 카드로, 전체 분석 링크와 함께.",
+    shareTitle: "이 분석을 전해 보세요",
     shareTextPlain: "전체 분석을 비공개 링크로 보내세요.",
     shareButton: "링크 공유",
     shareCopy: "링크 복사",
     shareCopiedCard:
       "링크를 복사했어요. 채팅에 붙여넣으면 카드가 미리보기로 보여요.",
     shareDrawing: "카드를 그리는 중…",
-    shareTryStyle: "다른 스타일 써보기",
     shareRetry: "다시 시도",
-    shareLastPicture: "오늘의 마지막 카드예요",
-    sharePicturesLeft: "오늘 {left}장 남았어요",
     shareNoMore: "내일 더 만들 수 있어요",
-    shareCardFailed: "카드를 그리지 못했어요. 링크는 카드 없이도 작동해요.",
     shareCardRefused: "이 채팅은 그릴 수 없지만 링크는 작동해요.",
     sharePrivacyCard:
-      "카드는 OpenAI가 분석 결과의 역할, 분위기, 주제, 한 장면으로 그리고, 이름이나 대화 메시지는 사용하지 않아요. 공유하면 카드와 한 줄 문구가 링크 미리보기가 되어, 링크가 있는 사람은 누구나 30일 동안 볼 수 있어요. 분석 내용 자체는 계속 종단간 암호화돼요.",
+      "링크가 있는 사람은 누구나 30일 동안 그림과 한 줄 문구를 볼 수 있어요. 분석 결과 자체는 종단 간 암호화된 상태로 유지돼요.",
     sharePrivacyPlain:
       "링크는 종단간 암호화되어 있어요. 전체 링크를 가진 사람만 열 수 있어요.",
     shareMessage: "AI가 본 우리 채팅:",
@@ -1645,6 +1636,14 @@ export default {
     coverWhole: "전체 보기",
     coverLocked: "그림은 Pro에 포함돼요",
     coverShare: "공유",
+    passOnText:
+      "{name}님께 보내면 이 분석을 그대로 보고 자신의 분석도 받을 수 있어요. 또는 링크를 누구와든 공유하세요.",
+    passOnTextAnyone:
+      "상대에게 보내면 이 분석을 그대로 보고 자신의 분석도 받을 수 있어요. 또는 링크를 누구와든 공유하세요.",
+    passOnLink: "링크를 누구와든 공유하세요. 이 분석을 그대로 볼 수 있어요.",
+    coverFailed: "그림을 그리지 못했어요.",
+    coverDrawnBy:
+      "OpenAI가 분석의 역할, 분위기, 주제, 한 장면으로 그리며, 이름이나 채팅 메시지는 절대 사용하지 않아요.",
     imageAlt: "채팅 일러스트: {vibe}",
     sendFineprint:
       "링크는 암호화되어 있어서 전체 링크를 가진 사람만 열 수 있어요. 채팅 자체가 아니라 이 분석 결과만 담고 있어요.",

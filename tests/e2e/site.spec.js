@@ -827,7 +827,7 @@ test.describe("the analyzer", () => {
     // One share block, one button: no separate link button below it. In
     // the flow: the results behind it have share buttons of their own.
     const flow = page.getByTestId("ai-flow");
-    const share = flow.getByRole("region", { name: "Share this analysis" });
+    const share = flow.getByRole("region", { name: "Pass this reading on" });
     await expect(
       share.getByRole("button", { name: "Copy link" }),
     ).toBeVisible();
@@ -870,10 +870,10 @@ test.describe("the analyzer", () => {
     // The locked rest shows as blurred cards: 1 + 2 + 3, and one for moments.
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
     expect(JSON.parse(aiCalls[0].postData()).data.email).toBeUndefined();
-    // Without Pro: the same share block, with the plain link and no card.
-    const share = page.getByRole("region", { name: "Share this analysis" });
+    // Without Pro: the same share card, with the plain link and no picture.
+    const share = page.getByRole("region", { name: "Pass this reading on" });
     await expect(
-      share.getByText("Send the full analysis as a private link."),
+      share.getByText(/Or share the link with anyone\.$/),
     ).toBeVisible();
     await expect(
       share.getByRole("button", { name: "Copy link" }),

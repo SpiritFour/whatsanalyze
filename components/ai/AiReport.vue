@@ -11,8 +11,10 @@
       :people="insights.people.map((p) => p.name)"
       :written="written"
       :shareable="shareable"
+      :failed="failed"
       :subscribe-to="subscribeLink"
       @share="emit('share')"
+      @retry="emit('retry')"
       @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
     />
     <!-- A share link: the whole card, title and funny line included, as it
@@ -340,6 +342,8 @@ const props = defineProps<{
   cover?: "drawing" | "still" | "locked" | null;
   /** The cover's picture, once drawn. */
   picture?: string | null;
+  /** Drawing it failed: why, for the cover to say (and offer a retry). */
+  failed?: "retry" | "limit" | "refused" | null;
   /** The cover's share icon shares the reading (emits share). */
   shareable?: boolean;
 }>();
@@ -350,6 +354,8 @@ const emit = defineEmits<{
   ask: [string];
   /** The cover's share icon: share the reading, as its Share block does. */
   share: [];
+  /** The cover's "Try again": draw the picture again. */
+  retry: [];
 }>();
 const { t, locale } = useI18n();
 const subscribeLink = useSubscribeLink();

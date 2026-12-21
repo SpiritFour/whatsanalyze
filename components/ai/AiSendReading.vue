@@ -1,18 +1,7 @@
 <template>
-  <section
-    v-if="people.length === 2 && canSendReading(report)"
-    class="send"
-    aria-labelledby="send-title"
-  >
-    <h3 id="send-title" class="send__title">
-      {{
-        parties
-          ? t("toolsAi.sendTitle", { name: parties.to })
-          : t("toolsAi.sendTitleAnyone")
-      }}
-    </h3>
-    <p>{{ t("toolsAi.sendText") }}</p>
-
+  <!-- Inside the share card (AiShareReading.vue), whose title and line say
+       what this does: only who sends it, the button and the preview -->
+  <div v-if="people.length === 2 && canSendReading(report)" class="send">
     <template v-if="!preview">
       <!-- The reading wasn't written to anyone, so it doesn't know who is
            sending it. Asked here, not on the page: a reading made knowing
@@ -87,11 +76,11 @@
       </p>
       <p class="send__fineprint">{{ t("toolsAi.sendFineprint") }}</p>
     </div>
-  </section>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue";
+import { computed, ref, shallowRef, watch } from "vue";
 import * as Sentry from "~/utils/sentry";
 import AiSentReading from "~/components/ai/AiSentReading.vue";
 import type { AiReport } from "~/utils/ai/report";
@@ -126,6 +115,12 @@ const from = ref<string | null>(
   props.me && props.people.includes(props.me) ? props.me : null,
 );
 const parties = computed(() => sendParties(props.people, from.value));
+const emit = defineEmits<{ to: [name: string | null] }>();
+watch(
+  () => parties.value?.to ?? null,
+  (name) => emit("to", name),
+  { immediate: true },
+);
 
 const busy = ref(false);
 const failed = ref(false);
@@ -189,14 +184,10 @@ function back() {
 </script>
 
 <style scoped lang="scss">
+// Its parts sit in the share card's row of buttons; the chips and the
+// preview take a whole row each, the preview after the buttons.
 .send {
-  display: grid;
-  gap: 0.9rem;
-  justify-items: start;
-  padding: 1.4rem 1.3rem;
-  border-radius: 18px;
-  background: #fff;
-  border: 1px solid rgba(33, 166, 141, 0.35);
+  display: contents;
   color: #1d1d1f;
   line-height: 1.5;
 
@@ -205,11 +196,14 @@ function back() {
   }
 }
 
-.send__title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+.send__who,
+.send__error,
+.send-preview {
+  flex-basis: 100%;
+}
+
+.send-preview {
+  order: 1;
 }
 
 .send__who {

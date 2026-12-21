@@ -118,11 +118,15 @@ test("a Pro reading opens with its picture, without a jump @mobile", async ({
   // Tapped, it opens whole.
   await cover.getByRole("button", { name: "See it whole" }).click();
   await expect(page.locator("dialog[open] img")).toBeVisible();
+  // How it's drawn, under the whole picture.
+  await expect(
+    page.locator("dialog[open]").getByText(/^OpenAI draws it from/),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   // The share icon on its corner; the Share block stays at the end.
   await expect(cover.getByRole("button", { name: "Share" })).toBeVisible();
   await expect(
-    page.getByRole("region", { name: "Share this analysis" }),
+    page.getByRole("region", { name: "Pass this reading on" }),
   ).toBeVisible();
 });
 
@@ -153,7 +157,7 @@ test("the picture arriving off screen says so, and brings the reader back up", a
   await expect(cover.getByText("Your picture is on its way…")).toBeVisible();
 
   await page
-    .getByRole("region", { name: "Share this analysis" })
+    .getByRole("region", { name: "Pass this reading on" })
     .scrollIntoViewIfNeeded();
   release();
   const toast = page.getByRole("button", { name: "Your picture is ready" });
@@ -197,4 +201,74 @@ test("the sample's reading opens with its picture made in advance", async ({
   const cover = page.locator("#ai-report .cover");
   await expect(cover.getByRole("img")).toBeVisible();
   expect(drawn).toHaveLength(0);
+});
+
+/** A subscriber back from checkout, with a reading of `chat` on the way. */
+async function subscriber(page, chat = EXAMPLE_CHAT) {
+  await stubCallable(page, "getCheckoutSession", {
+    mode: "subscription",
+    payment_status: "paid",
+    subscription: "sub_test123",
+    customer_details: { email: "test@example.com" },
+  });
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+  await stubCallable(page, "analyzeChatAi", {
+    insights,
+    remaining: 4,
+    limit: 10,
+  });
+  await page.goto(
+    `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
+  );
+  await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+  await page.locator("input.hidden-file-input").setInputFiles(chat);
+}
+
+test("the day's pictures used up: the cover says so, with nothing to tap", async ({
+  page,
+}) => {
+  // A streamed call fails inside its stream, as the function does.
+  await page.route("**/createShareImage", (route) =>
+    route.request().method() === "OPTIONS"
+      ? route.fulfill({
+          status: 204,
+          headers: {
+            "access-control-allow-origin": "*",
+            "access-control-allow-headers": "*",
+          },
+        })
+      : route.fulfill({
+          contentType: "text/event-stream",
+          headers: { "access-control-allow-origin": "*" },
+          body: `data: ${JSON.stringify({
+            error: {
+              status: "RESOURCE_EXHAUSTED",
+              message: "image_daily_limit",
+            },
+          })}\n\n`,
+        }),
+  );
+  await subscriber(page);
+  await page.getByRole("button", { name: "Get my AI report" }).click();
+  const cover = page.locator("#ai-report .cover");
+  await expect(cover.getByText("More cards tomorrow")).toBeVisible();
+  await expect(cover.getByRole("button", { name: "Try again" })).toHaveCount(0);
+});
+
+test("in a group chat, the share card offers only the link", async ({
+  page,
+}) => {
+  await heldPicture(page);
+  await subscriber(
+    page,
+    path.join(__dirname, "../fixtures/wrapped_group_ios.txt"),
+  );
+  await page.getByRole("button", { name: "Get my AI report" }).click();
+  const card = page.getByRole("region", { name: "Pass this reading on" });
+  await expect(
+    card.getByRole("button", { name: /Copy link|Share link/ }),
+  ).toBeVisible();
+  await expect(card.getByRole("button", { name: /^Send/ })).toHaveCount(0);
+  await expect(card.getByText(/^Share the link with anyone/)).toBeVisible();
 });

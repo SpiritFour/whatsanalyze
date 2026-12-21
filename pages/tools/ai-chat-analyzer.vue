@@ -510,7 +510,9 @@
                   : null
           "
           :shareable="!!keptPicture"
+          :failed="pictureFailed"
           @share="shareBlock?.share()"
+          @retry="shareBlock?.retry()"
           @quote="coach?.openCitation($event, true)"
           @ask="coach?.prefill($event)"
         />
@@ -538,19 +540,22 @@
           :credentials="cloudCredentials"
           :language="language"
           :kept="keptPicture"
+          :sending="canSend"
+          :send-to="sendTo"
           @created="keepPicture"
           @drawing="pictureDrawing = $event"
-        />
-
-        <!-- A reading about the two of them, not one side: offered to send
-             to the other person, who can then get their own -->
-        <AiSendReading
-          v-if="report && !isSample && canSendReading(report)"
-          :key="report.insights.summary"
-          :report="report"
-          :people="people"
-          :me="me"
-        />
+          @failed="pictureFailed = $event"
+        >
+          <!-- A reading about the two of them, not one side: offered to
+               send to the other person, who can then get their own -->
+          <AiSendReading
+            v-if="canSend"
+            :report="report"
+            :people="people"
+            :me="me"
+            @to="sendTo = $event"
+          />
+        </AiShareReading>
 
         <!-- Ask your chat: follow-up questions and reply help. After a free
              preview it runs in the cloud on a few free replies a day. -->
@@ -1112,10 +1117,25 @@ const keptPicture = computed(() =>
     : null,
 );
 /** The Share block, whose link the cover's share icon shares. */
-const shareBlock = ref<{ share: () => void } | null>(null);
+const shareBlock = ref<{ share: () => void; retry: () => void } | null>(null);
 /** The share picture is being drawn: the reading's cover stands in. */
 const pictureDrawing = ref(false);
-watch(insights, () => (pictureDrawing.value = false));
+/** Drawing it failed, and why: the cover says so. */
+const pictureFailed = ref<"retry" | "limit" | "refused" | null>(null);
+watch(insights, () => {
+  pictureDrawing.value = false;
+  pictureFailed.value = null;
+});
+/** The reading can go to the other person too, from the share card. */
+const canSend = computed(
+  () =>
+    !!report.value &&
+    !isSample.value &&
+    people.value.length === 2 &&
+    canSendReading(report.value),
+);
+/** Who that is, once the reader has said which side they are. */
+const sendTo = ref<string | null>(null);
 /** False while a saved reading's picture is looked up: not drawn twice. */
 const pictureLooked = ref(true);
 

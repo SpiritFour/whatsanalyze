@@ -1,50 +1,38 @@
 <template>
+  <!-- Pass the reading on: send it to the other person (the slot,
+       AiSendReading.vue), or share the link with anyone. -->
   <section class="share" aria-labelledby="share-title">
     <h3 id="share-title" class="share__title">
       {{ t("toolsAi.shareTitle") }}
     </h3>
-    <p>
-      {{ card ? t("toolsAi.shareTextCard") : t("toolsAi.shareTextPlain") }}
-    </p>
+    <p>{{ line }}</p>
 
-    <!-- Pro: the card itself is the reading's cover, on top
-         (AiCover.vue); here only that it is being drawn -->
-    <p v-if="card && busy" class="share__drawing" role="status">
-      {{ t("toolsAi.shareDrawing") }}
-    </p>
+    <!-- What the link shows as its preview: the picture, small. The picture
+         itself is the reading's cover (AiCover.vue). -->
+    <div v-if="card && picture" class="share__tile">
+      <img :src="picture" alt="" width="72" height="72" />
+      <span>
+        <strong>{{ t("toolsAi.imageKicker") }}</strong>
+        <span class="share__hint">whatsanalyze.com</span>
+      </span>
+    </div>
 
-    <!-- One action on every device: the link. The card travels as its
-         preview, not as a file. -->
-    <UiButton :loading="!prepared" :disabled="!prepared" @click="share">
-      {{ canNativeShare ? t("toolsAi.shareButton") : t("toolsAi.shareCopy") }}
-    </UiButton>
+    <div class="share__actions">
+      <slot />
+      <!-- One action on every device: the link. The card travels as its
+           preview, not as a file. -->
+      <UiButton
+        :variant="sending ? 'secondary' : 'primary'"
+        :loading="!prepared"
+        :disabled="!prepared"
+        @click="share"
+      >
+        {{ canNativeShare ? t("toolsAi.shareButton") : t("toolsAi.shareCopy") }}
+      </UiButton>
+    </div>
     <p v-if="statusKey" class="share__done" role="status">
       {{ t(statusKey) }}
     </p>
-
-    <div
-      v-if="card && (canTryAnother || limitHint || retry)"
-      class="share__side"
-    >
-      <button
-        v-if="retry"
-        type="button"
-        class="share__link"
-        @click="create('button')"
-      >
-        {{ t("toolsAi.shareRetry") }}
-      </button>
-      <button
-        v-else-if="canTryAnother"
-        type="button"
-        class="share__link"
-        @click="create('again')"
-      >
-        {{ t("toolsAi.shareTryStyle") }}
-      </button>
-      <span v-if="limitHint" class="share__hint">{{ limitHint }}</span>
-    </div>
-
     <p v-if="errorKey" class="share__error" role="alert">{{ t(errorKey) }}</p>
     <p class="share__note">
       {{
@@ -69,7 +57,6 @@ import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import {
   publishSharePictureInCloud,
   shareImageInCloud,
-  type CloudAllowance,
 } from "~/utils/ai/cloudModel";
 import { captionShareImage, previewCopy } from "~/utils/ai/shareImage";
 import {
@@ -95,11 +82,17 @@ const props = defineProps<{
   language: AiLanguage;
   /** A card already made of this reading: shown, not drawn again. */
   kept?: KeptPicture | null;
+  /** Sending to the other person is offered too (the slot). */
+  sending?: boolean;
+  /** Who it would go to, once known. */
+  sendTo?: string | null;
 }>();
 const emit = defineEmits<{
   created: [picture: KeptPicture];
   /** Drawing or not: the reading's cover stands in meanwhile. */
   drawing: [busy: boolean];
+  /** Drawing failed: a retry may help, the day's are used up, or refused. */
+  failed: [why: "retry" | "limit" | "refused" | null];
 }>();
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -107,10 +100,8 @@ const localePath = useLocalePath();
 const busy = ref(false);
 watch(busy, (now) => emit("drawing", now));
 const picture = ref<string | null>(props.kept?.image ?? null);
-const allowance = ref<CloudAllowance | null>(null);
+/** The link's errors; the card's go to the cover (`failed`). */
 const errorKey = ref<string | null>(null);
-/** Drawing failed for a reason a second try may fix. */
-const retry = ref(false);
 const statusKey = ref<string | null>(null);
 const canNativeShare = ref(false);
 /** The style of the card on screen. */
@@ -121,26 +112,13 @@ let variant = IMAGE_STYLES.findIndex((s) => s.id === style) + 1;
 let caption: string | null = props.kept?.caption ?? null;
 const { sharePictureBase } = useRuntimeConfig().public;
 
-const canTryAnother = computed(
-  () =>
-    !!picture.value &&
-    !busy.value &&
-    (!allowance.value || allowance.value.remaining > 0),
-);
-
-/**
- * The day's allowance, only once it runs low: from 20% left, and at the
- * latest when one is left. Most never get there.
- */
-const limitHint = computed(() => {
-  const left = allowance.value?.remaining;
-  const limit = allowance.value?.limit ?? 0;
-  if (left === undefined || busy.value) return null;
-  if (left <= 0) return t("toolsAi.shareNoMore");
-  if (left > Math.max(1, Math.floor(limit * 0.2))) return null;
-  return left === 1
-    ? t("toolsAi.shareLastPicture")
-    : t("toolsAi.sharePicturesLeft", { left });
+const line = computed(() => {
+  if (props.sending) {
+    return props.sendTo
+      ? t("toolsAi.passOnText", { name: props.sendTo })
+      : t("toolsAi.passOnTextAnyone");
+  }
+  return props.card ? t("toolsAi.passOnLink") : t("toolsAi.shareTextPlain");
 });
 
 onMounted(() => {
@@ -167,17 +145,16 @@ onMounted(() => {
   if (props.card && !picture.value) void create("auto");
 });
 
-const ERRORS: Record<string, string> = {
-  image_daily_limit: "toolsAi.shareNoMore",
-  image_refused: "toolsAi.shareCardRefused",
-};
+const FAILED = {
+  image_daily_limit: "limit",
+  image_refused: "refused",
+} as const;
 
-async function create(trigger: "auto" | "button" | "again") {
+async function create(trigger: "auto" | "button") {
   const card = props.card;
   if (!card || busy.value) return;
   busy.value = true;
-  errorKey.value = null;
-  retry.value = false;
+  emit("failed", null);
   try {
     const result = await shareImageInCloud(
       useNuxtApp().$functions,
@@ -187,7 +164,6 @@ async function create(trigger: "auto" | "button" | "again") {
     variant += 1;
     style = result.style;
     caption = result.caption;
-    allowance.value = result.allowance;
     picture.value = await captionShareImage(
       `data:${result.mediaType};base64,${result.image}`,
       {
@@ -200,13 +176,9 @@ async function create(trigger: "auto" | "button" | "again") {
     emit("created", { image: picture.value, caption, style });
     analyticsTools.aiImageCreated(card.people.length, trigger);
   } catch (error: any) {
-    const code = callableErrorCode(error?.message);
-    if (code === "image_daily_limit" && allowance.value) {
-      allowance.value = { ...allowance.value, remaining: 0 };
-    }
-    errorKey.value = ERRORS[code] ?? "toolsAi.shareCardFailed";
-    retry.value = !ERRORS[code];
-    if (!ERRORS[code]) Sentry.captureException(error);
+    const code = callableErrorCode(error?.message) as keyof typeof FAILED;
+    emit("failed", FAILED[code] ?? "retry");
+    if (!FAILED[code]) Sentry.captureException(error);
   } finally {
     busy.value = false;
   }
@@ -315,8 +287,8 @@ function shared(
   if (withCard) analyticsTools.aiImageShared(method);
 }
 
-/** The cover's share icon shares through here too. */
-defineExpose({ share });
+/** The cover's share icon shares through here, and its "Try again" draws. */
+defineExpose({ share, retry: () => create("button") });
 
 /** No await before navigator.share or the clipboard: see `prepare`. */
 function share() {
@@ -380,27 +352,37 @@ function share() {
   font-weight: 700;
 }
 
-.share__drawing {
-  color: #127a67;
-  font-weight: 600;
+.share__tile {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.6rem;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 14px;
+  background: #f5f5f7;
+  line-height: 1.3;
+
+  img {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  > span {
+    display: grid;
+    gap: 2px;
+  }
 }
 
-.share__side {
+.share__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  align-items: baseline;
-}
-
-.share__link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #227373;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
 }
 
 .share__hint,

@@ -1282,10 +1282,6 @@ export default {
     autoSend: "Envoi à l'IA dans {n} s",
     autoSendCancel: "Annuler",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
-    sendTitle: "Envoyer cette analyse à {name}",
-    sendTitleAnyone: "Envoyer cette analyse à l'autre personne",
-    sendText:
-      "Elle porte sur votre façon de vous parler tous les deux, pas sur un seul côté : vous pouvez donc la partager. L'autre personne voit exactement cette analyse, puis peut obtenir la sienne.",
     sendWho: "Lequel est vous ?",
     sendButton: "Envoyer à {name}",
     sendButtonAnyone: "Envoyer cette analyse",
@@ -1296,26 +1292,19 @@ export default {
     sendBack: "Retour",
     sendDone:
       "WhatsApp s'ouvre : choisissez-y votre conversation avec {name} et envoyez.",
-    shareTitle: "Partager cette analyse",
-    shareTextCard:
-      "Ta lecture sous forme de carte, avec un lien vers l'analyse complète.",
+    shareTitle: "Faites suivre cette analyse",
     shareTextPlain: "Envoie l'analyse complète par un lien privé.",
     shareButton: "Partager le lien",
     shareCopy: "Copier le lien",
     shareCopiedCard:
       "Lien copié. Colle-le dans un chat et la carte s'affichera en aperçu.",
     shareDrawing: "Ta carte est en train d'être dessinée…",
-    shareTryStyle: "Essayer un autre style",
     shareRetry: "Réessayer",
-    shareLastPicture: "Dernière carte pour aujourd'hui",
-    sharePicturesLeft: "Encore {left} cartes aujourd'hui",
     shareNoMore: "D'autres cartes demain",
-    shareCardFailed:
-      "La carte n'a pas pu être dessinée. Ton lien fonctionne sans elle.",
     shareCardRefused:
       "Ce chat ne peut pas être dessiné, mais le lien fonctionne.",
     sharePrivacyCard:
-      "OpenAI dessine la carte à partir de l'analyse : rôles, ambiance, sujets et un moment, jamais les noms ni les messages du chat. Quand vous partagez, la carte et sa phrase deviennent l'aperçu du lien : toute personne ayant le lien peut les voir pendant 30 jours. L'analyse elle-même reste chiffrée de bout en bout.",
+      "Toute personne ayant le lien voit l'image et sa phrase pendant 30 jours. L'analyse elle-même reste chiffrée de bout en bout.",
     sharePrivacyPlain:
       "Le lien est chiffré de bout en bout : seule une personne qui a le lien complet peut l'ouvrir.",
     shareMessage: "Ce qu'une IA voit dans notre chat :",
@@ -1327,6 +1316,15 @@ export default {
     coverWhole: "La voir en entier",
     coverLocked: "Ton image est incluse dans Pro",
     coverShare: "Partager",
+    passOnText:
+      "Envoyez-la à {name}, qui verra exactement cette analyse et pourra obtenir la sienne. Ou partagez le lien avec qui vous voulez.",
+    passOnTextAnyone:
+      "Envoyez-la à l'autre personne, qui verra exactement cette analyse et pourra obtenir la sienne. Ou partagez le lien avec qui vous voulez.",
+    passOnLink:
+      "Partagez le lien avec qui vous voulez : on y voit exactement cette analyse.",
+    coverFailed: "L'image n'a pas pu être dessinée.",
+    coverDrawnBy:
+      "OpenAI la dessine à partir des rôles, de l'ambiance, des sujets et d'un moment de l'analyse, jamais des noms ni des messages du chat.",
     imageAlt: "Une illustration du chat : {vibe}",
     sendFineprint:
       "Le lien est chiffré : seule une personne disposant du lien complet peut l'ouvrir. Il contient cette analyse, pas la conversation elle-même.",

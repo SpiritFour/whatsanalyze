@@ -1651,10 +1651,6 @@ export default {
     autoSend: "Wird in {n} s an die KI gesendet",
     autoSendCancel: "Abbrechen",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
-    sendTitle: "Schick diese Auswertung an {name}",
-    sendTitleAnyone: "Schick diese Auswertung an die andere Person",
-    sendText:
-      "Sie handelt davon, wie ihr beide miteinander redet, nicht von einer Seite – deshalb kannst du sie teilen. Die andere Person sieht genau diese Auswertung und kann danach ihre eigene bekommen.",
     sendWho: "Wer davon bist du?",
     sendButton: "An {name} schicken",
     sendButtonAnyone: "Auswertung schicken",
@@ -1665,25 +1661,19 @@ export default {
     sendBack: "Zurück",
     sendDone:
       "WhatsApp öffnet sich: Wähl dort deinen Chat mit {name} und schick sie ab.",
-    shareTitle: "Diese Analyse teilen",
-    shareTextCard: "Deine Auswertung als Karte, mit Link zur ganzen Analyse.",
+    shareTitle: "Gib diese Auswertung weiter",
     shareTextPlain: "Schick die ganze Analyse als privaten Link.",
     shareButton: "Link teilen",
     shareCopy: "Link kopieren",
     shareCopiedCard:
       "Link kopiert. Füg ihn in einen Chat ein, dann erscheint die Karte als Vorschau.",
     shareDrawing: "Deine Karte wird gezeichnet…",
-    shareTryStyle: "Anderen Stil ausprobieren",
     shareRetry: "Nochmal versuchen",
-    shareLastPicture: "Letzte Karte für heute",
-    sharePicturesLeft: "Noch {left} Karten heute",
     shareNoMore: "Morgen gibt es neue Karten",
-    shareCardFailed:
-      "Die Karte konnte nicht gezeichnet werden. Dein Link funktioniert auch ohne.",
     shareCardRefused:
       "Dieser Chat lässt sich nicht zeichnen, aber der Link funktioniert.",
     sharePrivacyCard:
-      "OpenAI zeichnet die Karte aus der Auswertung: Rollen, Vibe, Themen und ein Moment, nie Namen oder Nachrichten aus dem Chat. Wenn du teilst, werden Karte und Zeile zur Vorschau des Links: Jeder mit dem Link kann sie 30 Tage lang sehen. Die Auswertung selbst bleibt Ende-zu-Ende-verschlüsselt.",
+      "Jeder mit dem Link sieht das Bild und seine Zeile 30 Tage lang. Die Auswertung selbst bleibt Ende-zu-Ende-verschlüsselt.",
     sharePrivacyPlain:
       "Der Link ist Ende-zu-Ende-verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen.",
     shareMessage: "Was eine KI in unserem Chat sieht:",
@@ -1695,6 +1685,15 @@ export default {
     coverWhole: "Ganz ansehen",
     coverLocked: "Dein Bild gibt es mit Pro",
     coverShare: "Teilen",
+    passOnText:
+      "Schick sie an {name}, dann sieht die andere Seite genau diese Auswertung und kann eine eigene bekommen. Oder teile den Link mit wem du willst.",
+    passOnTextAnyone:
+      "Schick sie der anderen Person: Sie sieht genau diese Auswertung und kann eine eigene bekommen. Oder teile den Link mit wem du willst.",
+    passOnLink:
+      "Teile den Link mit wem du willst: Man sieht genau diese Auswertung.",
+    coverFailed: "Das Bild konnte nicht gezeichnet werden.",
+    coverDrawnBy:
+      "OpenAI zeichnet es aus Rollen, Vibe, Themen und einem Moment der Auswertung, nie aus Namen oder Nachrichten des Chats.",
     imageAlt: "Eine Illustration des Chats: {vibe}",
     sendFineprint:
       "Der Link ist verschlüsselt: Nur wer den ganzen Link hat, kann ihn öffnen. Er enthält diese Auswertung, nicht den Chat selbst.",

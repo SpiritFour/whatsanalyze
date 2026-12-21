@@ -1637,10 +1637,6 @@ export default {
     autoSend: "Enviando a la IA en {n} s",
     autoSendCancel: "Cancelar",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
-    sendTitle: "Envía este análisis a {name}",
-    sendTitleAnyone: "Envía este análisis a la otra persona",
-    sendText:
-      "Trata de cómo habláis los dos, no de una sola parte, así que puedes compartirlo. La otra persona ve exactamente este análisis y después puede obtener el suyo.",
     sendWho: "¿Quién de ellos eres tú?",
     sendButton: "Enviar a {name}",
     sendButtonAnyone: "Enviar este análisis",
@@ -1651,25 +1647,18 @@ export default {
     sendBack: "Volver",
     sendDone:
       "Se está abriendo WhatsApp: elige allí tu chat con {name} y envíalo.",
-    shareTitle: "Comparte este análisis",
-    shareTextCard:
-      "Tu lectura como tarjeta, con un enlace al análisis completo.",
+    shareTitle: "Pasa este análisis",
     shareTextPlain: "Envía el análisis completo como enlace privado.",
     shareButton: "Compartir enlace",
     shareCopy: "Copiar enlace",
     shareCopiedCard:
       "Enlace copiado. Pégalo en un chat y la tarjeta aparecerá como vista previa.",
     shareDrawing: "Dibujando tu tarjeta…",
-    shareTryStyle: "Probar otro estilo",
     shareRetry: "Reintentar",
-    shareLastPicture: "Última tarjeta de hoy",
-    sharePicturesLeft: "Te quedan {left} tarjetas hoy",
     shareNoMore: "Más tarjetas mañana",
-    shareCardFailed:
-      "No se pudo dibujar la tarjeta. Tu enlace funciona sin ella.",
     shareCardRefused: "Este chat no se puede dibujar, pero el enlace funciona.",
     sharePrivacyCard:
-      "OpenAI dibuja la tarjeta a partir del análisis: roles, ambiente, temas y un momento, nunca nombres ni mensajes del chat. Cuando compartes, la tarjeta y su frase son la vista previa del enlace: cualquiera con el enlace puede verlas durante 30 días. El análisis sigue cifrado de extremo a extremo.",
+      "Cualquiera con el enlace ve la imagen y su frase durante 30 días. El análisis en sí sigue cifrado de extremo a extremo.",
     sharePrivacyPlain:
       "El enlace está cifrado de extremo a extremo: solo quien tenga el enlace completo puede abrirlo.",
     shareMessage: "Lo que una IA ve en nuestro chat:",
@@ -1681,6 +1670,15 @@ export default {
     coverWhole: "Verla entera",
     coverLocked: "Tu imagen viene con Pro",
     coverShare: "Compartir",
+    passOnText:
+      "Envíaselo a {name}, que verá exactamente este análisis y podrá obtener el suyo. O comparte el enlace con quien quieras.",
+    passOnTextAnyone:
+      "Envíaselo a la otra persona, que verá exactamente este análisis y podrá obtener el suyo. O comparte el enlace con quien quieras.",
+    passOnLink:
+      "Comparte el enlace con quien quieras: verá exactamente este análisis.",
+    coverFailed: "No se pudo dibujar la imagen.",
+    coverDrawnBy:
+      "OpenAI la dibuja a partir de los roles, el ambiente, los temas y un momento del análisis, nunca de nombres ni mensajes del chat.",
     imageAlt: "Una ilustración del chat: {vibe}",
     sendFineprint:
       "El enlace está cifrado: solo quien tenga el enlace completo puede abrirlo. Contiene este análisis, no el chat en sí.",

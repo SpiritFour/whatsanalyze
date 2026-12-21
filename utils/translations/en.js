@@ -1629,12 +1629,8 @@ export default {
     autoSend: "Sending to the AI in {n} s",
     autoSendCancel: "Cancel",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
-    sendTitle: "Send this reading to {name}",
-    sendTitleAnyone: "Send this reading to the other person",
-    sendText:
-      "It's about how you both talk, not about one side, so it's one you can share. They see exactly this reading, and can then get their own.",
     sendWho: "Which one are you?",
-    sendButton: "Send this to {name}",
+    sendButton: "Send to {name}",
     sendButtonAnyone: "Send this reading",
     sendPreparing: "Making the private link…",
     sendPreviewMessage: "Your WhatsApp message to {name}",
@@ -1643,23 +1639,18 @@ export default {
     sendBack: "Back",
     sendDone:
       "WhatsApp is opening: pick your chat with {name} there and send it.",
-    shareTitle: "Share this analysis",
-    shareTextCard: "Your reading as a card, with a link to the full analysis.",
+    shareTitle: "Pass this reading on",
     shareTextPlain: "Send the full analysis as a private link.",
     shareButton: "Share link",
     shareCopy: "Copy link",
     shareCopiedCard:
       "Link copied. Paste it in a chat and the card shows as its preview.",
     shareDrawing: "Drawing your card…",
-    shareTryStyle: "Try another style",
     shareRetry: "Try again",
-    shareLastPicture: "Last card for today",
-    sharePicturesLeft: "{left} cards left today",
     shareNoMore: "More cards tomorrow",
-    shareCardFailed: "The card couldn't be drawn. Your link works without it.",
     shareCardRefused: "This chat can't be drawn, but the link works.",
     sharePrivacyCard:
-      "OpenAI draws the card from the reading: roles, the vibe, topics and one moment, never names or the chat's messages. When you share, the card and its line become the link's preview: anyone with the link can see them for 30 days. The reading itself stays end-to-end encrypted.",
+      "Anyone with the link sees the picture and its line for 30 days. The reading itself stays end-to-end encrypted.",
     sharePrivacyPlain:
       "The link is end-to-end encrypted: only someone with the whole link can open it.",
     shareMessage: "What an AI sees in our chat:",
@@ -1671,6 +1662,14 @@ export default {
     coverWhole: "See it whole",
     coverLocked: "Your picture comes with Pro",
     coverShare: "Share",
+    passOnText:
+      "Send it to {name}, who sees exactly this reading and can get their own. Or share the link with anyone.",
+    passOnTextAnyone:
+      "Send it to the other person, who sees exactly this reading and can get their own. Or share the link with anyone.",
+    passOnLink: "Share the link with anyone: they see exactly this reading.",
+    coverFailed: "The picture couldn't be drawn.",
+    coverDrawnBy:
+      "OpenAI draws it from the reading's roles, vibe, topics and one moment, never from names or the chat's messages.",
     imageAlt: "An illustration of the chat: {vibe}",
     sendFineprint:
       "The link is encrypted, so only someone with the whole link can open it. It holds this reading, not the chat itself.",

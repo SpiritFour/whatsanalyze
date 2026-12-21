@@ -52,7 +52,7 @@ const getReading = async (page) => {
 };
 
 const sendCard = (page) =>
-  page.getByRole("region", { name: /^Send this reading to/ });
+  page.getByRole("region", { name: "Pass this reading on" });
 
 test("sends a reading about the two of them, and the other person gets their own", async ({
   page,
@@ -68,16 +68,14 @@ test("sends a reading about the two of them, and the other person gets their own
 
   // Who is sending: the reading wasn't written to either of them.
   const send = sendCard(page);
-  await expect(
-    send.getByRole("heading", {
-      name: "Send this reading to the other person",
-    }),
-  ).toBeVisible();
+  // One card: send it to the other person, or share the link.
+  await expect(send.getByText(/^Send it to the other person/)).toBeVisible();
   await expect(
     send.getByRole("button", { name: "Send this reading" }),
   ).toBeDisabled();
   await send.getByRole("radio", { name: "Jane Doe" }).click();
-  await send.getByRole("button", { name: "Send this to John Doe" }).click();
+  await expect(send.getByText(/^Send it to John Doe/)).toBeVisible();
+  await send.getByRole("button", { name: "Send to John Doe" }).click();
 
   // Exactly what John gets, before anything is sent: the message...
   await expect(
@@ -238,7 +236,7 @@ test("the other person can try the sample before their own chat", async ({
   await getReading(page);
   const send = sendCard(page);
   await send.getByRole("radio", { name: "John Doe" }).click();
-  await send.getByRole("button", { name: "Send this to Jane Doe" }).click();
+  await send.getByRole("button", { name: "Send to Jane Doe" }).click();
   const href = await send
     .getByRole("link", { name: "Send in WhatsApp" })
     .getAttribute("href");
@@ -281,7 +279,7 @@ test("a reading with no question can be sent too", async ({ page }) => {
 
   const send = sendCard(page);
   await send.getByRole("radio", { name: "John Doe" }).click();
-  await send.getByRole("button", { name: "Send this to Jane Doe" }).click();
+  await send.getByRole("button", { name: "Send to Jane Doe" }).click();
   await expect(send.locator(".send-preview__bubble")).toContainText(
     "I had an AI read our WhatsApp chat. This is what it saw: ",
   );
@@ -323,14 +321,12 @@ test("saying who you are still lets a reading about both of you go", async ({
 
   // ...and the reader is already the sender.
   const send = sendCard(page);
-  await expect(
-    send.getByRole("heading", { name: "Send this reading to John Doe" }),
-  ).toBeVisible();
+  await expect(send.getByText(/^Send it to John Doe/)).toBeVisible();
   await expect(send.getByRole("radio", { name: "Jane Doe" })).toHaveAttribute(
     "aria-checked",
     "true",
   );
-  await send.getByRole("button", { name: "Send this to John Doe" }).click();
+  await send.getByRole("button", { name: "Send to John Doe" }).click();
   await expect(
     send.getByText("Your WhatsApp message to John Doe"),
   ).toBeVisible();
@@ -395,10 +391,12 @@ test.describe("one-sided readings stay with the reader", () => {
       // The ordinary share link is still there; sending to them is not.
       await expect(
         page
-          .getByRole("region", { name: "Share this analysis" })
+          .getByRole("region", { name: "Pass this reading on" })
           .getByRole("button", { name: /^(Copy|Share) link$/ }),
       ).toBeVisible();
-      await expect(sendCard(page)).toHaveCount(0);
+      await expect(
+        page.getByRole("button", { name: /^Send (to|this)/ }),
+      ).toHaveCount(0);
       await expect(
         page.getByRole("button", { name: /^Send this/ }),
       ).toHaveCount(0);
@@ -427,7 +425,9 @@ test.describe("one-sided readings stay with the reader", () => {
       .getByRole("button", { name: "How could we communicate better?" })
       .click();
     await getReading(page);
-    await expect(sendCard(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /^Send (to|this)/ }),
+    ).toHaveCount(0);
   });
 
   test("the sample chat isn't anyone's to send", async ({ page }) => {
@@ -443,7 +443,9 @@ test.describe("one-sided readings stay with the reader", () => {
     await expect(
       page.getByText("This is the sample chat's full reading"),
     ).toBeVisible();
-    await expect(sendCard(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /^Send (to|this)/ }),
+    ).toHaveCount(0);
   });
 });
 
@@ -458,7 +460,7 @@ test("the preview fits a phone @mobile", async ({ page }) => {
 
   const send = sendCard(page);
   await send.getByRole("radio", { name: "Jane Doe" }).click();
-  await send.getByRole("button", { name: "Send this to John Doe" }).click();
+  await send.getByRole("button", { name: "Send to John Doe" }).click();
   await expect(
     send.getByRole("link", { name: "Send in WhatsApp" }),
   ).toBeVisible();

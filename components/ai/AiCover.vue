@@ -12,6 +12,17 @@
       <span v-else-if="state === 'drawing'" class="cover__status" role="status">
         {{ t("toolsAi.coverDrawing") }}
       </span>
+      <span v-else-if="failed" class="cover__status" role="status">
+        {{ t(FAILED[failed]) }}
+        <button
+          v-if="failed === 'retry'"
+          type="button"
+          class="cover__retry"
+          @click="emit('retry')"
+        >
+          {{ t("toolsAi.shareRetry") }}
+        </button>
+      </span>
     </div>
     <NuxtLink
       v-if="state === 'locked'"
@@ -64,6 +75,7 @@
         height="1620"
         @click="whole = false"
       />
+      <p class="cover__note">{{ t("toolsAi.coverDrawnBy") }}</p>
     </UiDialog>
 
     <!-- The picture arrived after the reader scrolled on: say so, once -->
@@ -96,11 +108,18 @@ const props = defineProps<{
   people: string[];
   /** The reading's own lang/dir, for the vibe. */
   written: Record<string, string>;
+  /** Drawing failed, and why. */
+  failed?: "retry" | "limit" | "refused" | null;
   /** The share icon on the corner: only where there is a link to share. */
   shareable?: boolean;
   subscribeTo?: string;
 }>();
-const emit = defineEmits<{ share: []; subscribe: [] }>();
+const emit = defineEmits<{ share: []; subscribe: []; retry: [] }>();
+const FAILED = {
+  retry: "toolsAi.coverFailed",
+  limit: "toolsAi.shareNoMore",
+  refused: "toolsAi.shareCardRefused",
+} as const;
 const { t } = useI18n();
 
 const root = ref<HTMLElement | null>(null);
@@ -184,6 +203,16 @@ function backUp() {
   opacity: 0.85;
 }
 
+.cover__retry {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .cover__open {
   position: absolute;
   inset: 0;
@@ -250,6 +279,16 @@ function backUp() {
   height: auto;
   border-radius: 14px;
   cursor: zoom-out;
+}
+
+.cover__note {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: #fff;
+  color: rgba(29, 29, 31, 0.7);
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .cover__toast {
