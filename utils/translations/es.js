@@ -441,6 +441,12 @@ export default {
     emailFieldLabel: "Correo electrónico",
     verifying: "Verificando…",
     verifyCta: "Verificar acceso",
+    forgotIdLink: "¿Olvidaste tu ID de suscripción? Envíamelo por correo",
+    forgotIdNeedEmail:
+      "Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu ID de suscripción?».",
+    forgotIdSent:
+      "Si encontramos una suscripción con este correo, te acabamos de enviar su ID y el enlace de acceso. Revisa también la carpeta de spam.",
+    forgotIdTooMany: "Demasiadas solicitudes. Inténtalo de nuevo en una hora.",
     verifySuccess: "¡Suscripción verificada correctamente!",
     errorMissingFields: "Introduce el correo y el ID de suscripción.",
     errorVerifyFailed: "No se ha podido verificar la suscripción.",

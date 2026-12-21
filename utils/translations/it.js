@@ -441,6 +441,12 @@ export default {
     emailFieldLabel: "Indirizzo email",
     verifying: "Verifica in corso…",
     verifyCta: "Verifica accesso",
+    forgotIdLink: "Hai dimenticato l'ID dell'abbonamento? Inviamelo via email",
+    forgotIdNeedEmail:
+      "Inserisci la tua email qui sopra, poi tocca di nuovo «Hai dimenticato l'ID dell'abbonamento?».",
+    forgotIdSent:
+      "Se troviamo un abbonamento per questa email, ti abbiamo appena inviato lì l'ID e il link di accesso. Controlla anche lo spam.",
+    forgotIdTooMany: "Troppe richieste. Riprova tra un'ora.",
     verifySuccess: "Abbonamento verificato con successo!",
     errorMissingFields: "Inserisci email e ID abbonamento.",
     errorVerifyFailed: "Non è stato possibile verificare l'abbonamento.",

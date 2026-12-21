@@ -434,6 +434,13 @@ export default {
     emailFieldLabel: "メールアドレス",
     verifying: "確認中...",
     verifyCta: "アクセスを確認",
+    forgotIdLink: "サブスクリプションIDをお忘れですか?メールで送る",
+    forgotIdNeedEmail:
+      "上にメールアドレスを入力してから、もう一度「サブスクリプションIDをお忘れですか?」をタップしてください。",
+    forgotIdSent:
+      "このメールアドレスのサブスクリプションが見つかった場合、IDとログインリンクを送信しました。迷惑メールフォルダもご確認ください。",
+    forgotIdTooMany:
+      "リクエストが多すぎます。1時間後にもう一度お試しください。",
     verifySuccess: "サブスクリプションを確認できました！",
     errorMissingFields:
       "メールアドレスとサブスクリプションIDの両方を入力してください。",

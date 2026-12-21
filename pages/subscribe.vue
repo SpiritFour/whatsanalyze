@@ -325,6 +325,15 @@
                   : $t("subscribePage.verifyCta")
               }}
             </button>
+            <button
+              type="button"
+              class="forgot-id-link"
+              :disabled="loading"
+              data-sub-forgot-id
+              @click="mailSubscriptionId"
+            >
+              {{ $t("subscribePage.forgotIdLink") }}
+            </button>
           </form>
         </div>
       </div>
@@ -806,6 +815,33 @@ export default {
      * one from a link they clicked goes to the top of the page, where they are
      * looking, instead of below the pricing they never asked to see.
      */
+    /** "Forgot your subscription ID?": mails it to the email field's address. */
+    async mailSubscriptionId() {
+      this.error = "";
+      this.successMessage = "";
+      if (!this.email) {
+        this.error = this.$t("subscribePage.forgotIdNeedEmail");
+        return;
+      }
+      this.loading = true;
+      try {
+        await useNuxtApp().$firebase.callFunction("resendSubscriptionId", {
+          email: this.email,
+        });
+        // The same whether or not there is a subscription: no enumeration.
+        this.successMessage = this.$t("subscribePage.forgotIdSent");
+      } catch (err) {
+        this.error = this.$t(
+          err?.code === "functions/resource-exhausted"
+            ? "subscribePage.forgotIdTooMany"
+            : err?.code === "functions/invalid-argument"
+              ? "subscribePage.forgotIdNeedEmail"
+              : "subscribePage.errorUnexpected",
+        );
+      } finally {
+        this.loading = false;
+      }
+    },
     reportFailure(message, fromLink) {
       if (fromLink) this.linkError = message;
       else this.error = message;
@@ -1316,6 +1352,17 @@ export default {
   }
 }
 
+.forgot-id-link {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.75;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9em;
+}
 .success-banner {
   padding: 0.75rem 1rem;
   border-radius: 10px;

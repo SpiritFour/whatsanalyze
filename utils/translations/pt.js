@@ -442,6 +442,12 @@ export default {
     emailFieldLabel: "Endereço de e-mail",
     verifying: "Verificando…",
     verifyCta: "Verificar acesso",
+    forgotIdLink: "Esqueceu o ID da assinatura? Enviar por e-mail",
+    forgotIdNeedEmail:
+      "Digite seu e-mail acima e toque novamente em “Esqueceu o ID da assinatura?”.",
+    forgotIdSent:
+      "Se encontrarmos uma assinatura para este e-mail, acabamos de enviar o ID e o link de acesso para ele. Confira também a pasta de spam.",
+    forgotIdTooMany: "Muitas solicitações. Tente novamente em uma hora.",
     verifySuccess: "Assinatura verificada com sucesso!",
     errorMissingFields: "Digite o e-mail e o ID da assinatura.",
     errorVerifyFailed: "Não foi possível verificar a assinatura.",

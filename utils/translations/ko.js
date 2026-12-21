@@ -428,6 +428,12 @@ export default {
     emailFieldLabel: "이메일 주소",
     verifying: "확인하는 중...",
     verifyCta: "이용권 확인",
+    forgotIdLink: "구독 ID를 잊으셨나요? 이메일로 받기",
+    forgotIdNeedEmail:
+      "위에 이메일을 입력한 뒤 „구독 ID를 잊으셨나요?”를 다시 누르세요.",
+    forgotIdSent:
+      "이 이메일로 된 구독이 있으면 방금 ID와 로그인 링크를 보냈습니다. 스팸함도 확인해 주세요.",
+    forgotIdTooMany: "요청이 너무 많습니다. 한 시간 후에 다시 시도해 주세요.",
     verifySuccess: "구독이 확인되었어요!",
     errorMissingFields: "이메일과 구독 ID를 모두 입력해 주세요.",
     errorVerifyFailed: "구독을 확인할 수 없었어요.",

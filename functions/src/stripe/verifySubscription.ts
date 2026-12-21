@@ -62,6 +62,14 @@ export async function lookupSubscription(
   };
 }
 
+export interface ActiveSubscription {
+  subscriptionId: string;
+  /** As stored, which is what the login (lookupSubscription) matches. */
+  email: string;
+  expiresAt: Date;
+  plan: Plan;
+}
+
 /**
  * The paid-up Stripe subscription for an email, if there is one: the one
  * paid furthest ahead. For the iOS app's unlock (app/unlock.ts), which knows
@@ -72,7 +80,7 @@ export async function lookupSubscription(
  */
 export async function lookupActiveSubscriptionByEmail(
   email: string,
-): Promise<{ subscriptionId: string; expiresAt: Date; plan: Plan } | null> {
+): Promise<ActiveSubscription | null> {
   const trimmed = email.trim();
   const forms = [...new Set([trimmed, trimmed.toLowerCase()])];
   const subscriptions = db.collection("subscriptions");
@@ -84,8 +92,7 @@ export async function lookupActiveSubscriptionByEmail(
     subscriptions.where("email", "in", forms).limit(20).get(),
   ]);
   const now = new Date();
-  let best: { subscriptionId: string; expiresAt: Date; plan: Plan } | null =
-    null;
+  let best: ActiveSubscription | null = null;
   for (const doc of [...byLower.docs, ...byTyped.docs]) {
     const data = doc.data();
     const expiresAt: Date | undefined = data.expiresAt?.toDate?.();
@@ -93,6 +100,7 @@ export async function lookupActiveSubscriptionByEmail(
     if (!best || expiresAt > best.expiresAt) {
       best = {
         subscriptionId: data.subscriptionId,
+        email: data.email,
         expiresAt,
         plan: data.plan === "ultra" ? "ultra" : "pro",
       };

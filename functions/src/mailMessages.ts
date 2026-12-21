@@ -55,6 +55,27 @@ export function subscriptionConfirmationMessage(
   };
 }
 
+/** "Forgot your subscription ID?" on /subscribe: the ID and the login link again. */
+export function subscriptionIdMessage(d: {
+  loginUrl: string;
+  subscriptionId: string;
+}): MailMessage {
+  const url = escapeHtml(d.loginUrl);
+  const id = escapeHtml(d.subscriptionId);
+  return {
+    subject: "Your Subscription ID - WhatsAnalyze Pro",
+    html: `<html><body>
+      <p>Here is your WhatsAnalyze subscription, as asked for on our website.</p>
+      <p><a href="${url}">Open your account</a></p>
+      <p><small>If the link doesn't work, copy and paste this URL into your browser:<br/>${url}</small></p>
+      <p>Subscription ID: ${id}</p>
+      <p>If you didn't ask for this, you can ignore this email.</p>
+      <p>Best regards,<br/>WhatsAnalyze Team</p>
+    </body></html>`,
+    text: `Here is your WhatsAnalyze subscription, as asked for on our website.\n\nOpen your account: ${d.loginUrl}\n\nSubscription ID: ${d.subscriptionId}\n\nIf you didn't ask for this, you can ignore this email.\n\nBest regards,\nWhatsAnalyze Team`,
+  };
+}
+
 /** The site's feedback form, written to `mail` by the browser. */
 export function feedbackMessage(data: Record<string, unknown>): MailMessage {
   const name = String(data.name ?? "").slice(0, 200);
