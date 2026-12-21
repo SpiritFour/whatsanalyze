@@ -412,6 +412,11 @@ export default {
     emailFieldLabel: "電子郵件地址",
     verifying: "驗證中…",
     verifyCta: "驗證權限",
+    forgotIdLink: "忘記訂閱 ID 了嗎?寄到我的信箱",
+    forgotIdNeedEmail: "請先在上方輸入電子郵件,再點一次「忘記訂閱 ID 了嗎?」。",
+    forgotIdSent:
+      "如果我們找到此電子郵件的訂閱,已將 ID 與登入連結寄到該信箱。也請檢查垃圾郵件匣。",
+    forgotIdTooMany: "請求次數過多,請一小時後再試。",
     verifySuccess: "訂閱驗證成功！",
     errorMissingFields: "請輸入電子郵件和訂閱編號。",
     errorVerifyFailed: "無法驗證訂閱。",

@@ -438,6 +438,12 @@ export default {
     emailFieldLabel: "Email Address",
     verifying: "Verifying...",
     verifyCta: "Verify Access",
+    forgotIdLink: "Forgot your subscription ID? Email it to me",
+    forgotIdNeedEmail:
+      "Enter your email above, then tap “Forgot your subscription ID?” again.",
+    forgotIdSent:
+      "If we find a subscription for this email, we just sent its ID and login link there. Check your spam folder too.",
+    forgotIdTooMany: "Too many requests. Please try again in an hour.",
     verifySuccess: "Subscription successfully verified!",
     errorMissingFields: "Please enter both email and subscription ID.",
     errorVerifyFailed: "Subscription could not be verified.",

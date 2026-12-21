@@ -423,6 +423,12 @@ export default {
     emailFieldLabel: "כתובת אימייל",
     verifying: "מאמתים...",
     verifyCta: "אימות גישה",
+    forgotIdLink: "שכחת את מזהה המנוי? שלחו לי במייל",
+    forgotIdNeedEmail:
+      "הזינו את האימייל למעלה ולחצו שוב על „שכחת את מזהה המנוי?”.",
+    forgotIdSent:
+      "אם מצאנו מנוי לאימייל הזה, שלחנו אליו עכשיו את המזהה ואת קישור הכניסה. כדאי לבדוק גם בתיקיית הספאם.",
+    forgotIdTooMany: "יותר מדי בקשות. נסו שוב בעוד שעה.",
     verifySuccess: "המנוי אומת בהצלחה!",
     errorMissingFields: "נא להזין גם אימייל וגם מזהה מנוי.",
     errorVerifyFailed: "לא ניתן היה לאמת את המנוי.",

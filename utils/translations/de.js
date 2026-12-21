@@ -441,6 +441,13 @@ export default {
     emailFieldLabel: "E-Mail-Adresse",
     verifying: "Wird geprüft …",
     verifyCta: "Zugang prüfen",
+    forgotIdLink: "Abo-ID vergessen? Per E-Mail zusenden",
+    forgotIdNeedEmail:
+      "Gib oben deine E-Mail ein und tippe dann erneut auf „Abo-ID vergessen?“.",
+    forgotIdSent:
+      "Falls wir ein Abo zu dieser E-Mail finden, haben wir dir gerade die ID und den Login-Link geschickt. Schau auch im Spam-Ordner nach.",
+    forgotIdTooMany:
+      "Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.",
     verifySuccess: "Abo erfolgreich verifiziert!",
     errorMissingFields: "Bitte gib E-Mail und Abo-ID ein.",
     errorVerifyFailed: "Das Abo konnte nicht verifiziert werden.",

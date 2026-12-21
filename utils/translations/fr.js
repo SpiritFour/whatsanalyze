@@ -443,6 +443,12 @@ export default {
     emailFieldLabel: "Adresse e-mail",
     verifying: "Vérification…",
     verifyCta: "Vérifier l'accès",
+    forgotIdLink: "ID d'abonnement oublié ? Me l'envoyer par e-mail",
+    forgotIdNeedEmail:
+      "Saisis ton e-mail ci-dessus, puis touche à nouveau « ID d'abonnement oublié ? ».",
+    forgotIdSent:
+      "Si nous trouvons un abonnement pour cet e-mail, nous venons d'y envoyer son ID et le lien de connexion. Vérifie aussi tes spams.",
+    forgotIdTooMany: "Trop de demandes. Réessaie dans une heure.",
     verifySuccess: "Abonnement vérifié avec succès !",
     errorMissingFields:
       "Veuillez saisir votre e-mail et votre ID d'abonnement.",
