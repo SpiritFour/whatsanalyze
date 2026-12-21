@@ -338,6 +338,7 @@
         :thinking="thinking"
         mode="chat"
         @again="send()"
+        @copied="analyticsTools.replyChatCopy()"
       />
     </div>
     <p class="coach__note mono-label">
@@ -1122,6 +1123,7 @@ async function send() {
       );
       if (outcome.kind === "decline") turn.declined = outcome.reason ?? "other";
     }
+    if (props.replyOnly) analyticsTools.replyChatShown(outcome.kind);
     analyticsTools.aiCoachAnswer({
       mode: props.mode,
       outcome: outcome.kind,

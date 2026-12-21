@@ -822,6 +822,19 @@ export const analyticsTools = {
     trackEvent("reply_paste_copy", { has_draft: draft });
   },
 
+  /**
+   * What should I reply? with the whole chat: the coach showed an answer,
+   * a decline or support resources. Like reply_paste_shown, never the text.
+   */
+  replyChatShown(outcome: "answer" | "safety" | "decline") {
+    trackEvent("reply_chat_shown", { outcome });
+  },
+
+  /** What should I reply? with the whole chat: the reply was copied. */
+  replyChatCopy() {
+    trackEvent("reply_chat_copy");
+  },
+
   /** A cited message was opened in the chat view. */
   aiCoachCitationOpen(mode: "local" | "cloud") {
     trackEvent("ai_coach_citation_open", { ai_mode: mode });
