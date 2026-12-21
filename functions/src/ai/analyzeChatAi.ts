@@ -602,7 +602,7 @@ const coachRequestSchema = z
       .array(
         z.object({
           role: z.enum(["user", "assistant"]),
-          // Empty only for a paste without a draft (buildPastePrompt).
+          // Empty only for a paste without a draft (refined below).
           content: z.string().max(MAX_COACH_REPLY_CHARS),
         }),
       )
@@ -617,6 +617,11 @@ const coachRequestSchema = z
     ({ digest, excerpts }) =>
       digest.transcript.length + (excerpts?.length ?? 0) <=
       CLOUD_TRANSCRIPT_CHARS,
+  )
+  // An empty turn only for a paste without a draft.
+  .refine(
+    ({ kind, history }) =>
+      kind === "paste" || history.every((turn) => turn.content.length),
   );
 
 /**

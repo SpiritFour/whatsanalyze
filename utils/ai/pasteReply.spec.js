@@ -97,4 +97,19 @@ describe("guessReplyTo", () => {
     expect(guessReplyTo(chat, "Yes! See you then", anna)).toBe(4);
     expect(guessReplyTo(chat, "Yes!", anna)).toBe(1);
   });
+
+  it("stays fast on a big chat with no match, and looks back only so far", () => {
+    // Same-length lines that never match: each one reaches the edit distance.
+    const big = Array.from({ length: 100_000 }, (_, i) => ({
+      author: "Anna",
+      message: `${"abcdefghij".repeat(25)} ${i}`.split("").reverse().join(""),
+    }));
+    const started = Date.now();
+    expect(guessReplyTo(big, "zyxwvutsrq".repeat(25), nobody, false)).toBe(-1);
+    expect(Date.now() - started).toBeLessThan(5_000);
+    big[0].message = "Are you coming on Saturday?";
+    expect(guessReplyTo(big, "Are you comming on Saturday?", nobody)).toBe(
+      big.length - 1,
+    );
+  });
 });
