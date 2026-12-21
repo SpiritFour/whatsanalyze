@@ -554,6 +554,7 @@
             :people="people"
             :me="me"
             @to="sendTo = $event"
+            @me="onMe"
           />
         </AiShareReading>
 

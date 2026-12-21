@@ -3,6 +3,7 @@ const {
   expect,
   expectAsked,
   gaEvents,
+  savedMe,
   stubCallable,
   stubShareStore,
   test,
@@ -278,6 +279,23 @@ test("the other person can try the sample before their own chat", async ({
       }),
     },
   ]);
+});
+
+test("who is sending, picked on the tap, is kept with the chat", async ({
+  page,
+}) => {
+  await stubShareStore(page.context());
+  await stubCallable(page, "analyzeChatAi", READING);
+  await openWithChat(page);
+  await getReading(page);
+
+  await sendAs(page, "Jane Doe");
+  const send = sendCard(page);
+  await send.getByRole("button", { name: "Back" }).click();
+  await expect(
+    send.getByRole("button", { name: "Send to John Doe" }),
+  ).toBeVisible();
+  await expect.poll(() => savedMe(page)).toBe("Jane Doe");
 });
 
 test("a reading with no question can be sent too", async ({ page }) => {

@@ -96,7 +96,11 @@ const from = ref<string | null>(
   props.me && props.people.includes(props.me) ? props.me : null,
 );
 const parties = computed(() => sendParties(props.people, from.value));
-const emit = defineEmits<{ to: [name: string | null] }>();
+const emit = defineEmits<{
+  to: [name: string | null];
+  /** Who the reader said they are, asked on the tap: kept by the page. */
+  me: [name: string];
+}>();
 watch(
   () => parties.value?.to ?? null,
   (name) => emit("to", name),
@@ -127,6 +131,7 @@ async function send() {
     });
     if (!picked) return;
     from.value = picked;
+    emit("me", picked);
   }
   await prepare();
 }
