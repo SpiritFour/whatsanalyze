@@ -1,4 +1,4 @@
-import { chartFacts, chartText } from "./chartFacts.js";
+import { NOTABLE_POINTS, chartFacts, chartText } from "./chartFacts.js";
 import { conversations } from "./onDevice/facts.js";
 
 /**
@@ -252,7 +252,6 @@ export function namedFacts(facts, names) {
 }
 
 /** Below these, earlier and lately read as the same: not worth a badge. */
-const NOTABLE_STARTS_POINTS = 10;
 const NOTABLE_RATIO = 1.5;
 
 /**
@@ -273,7 +272,7 @@ export function notableBadges(facts) {
       earlier && recent
         ? Math.max(
             ...facts.people.map((p) => Math.abs(recent[p] - earlier[p])),
-          ) / NOTABLE_STARTS_POINTS
+          ) / NOTABLE_POINTS
         : 0,
     reply:
       Math.max(

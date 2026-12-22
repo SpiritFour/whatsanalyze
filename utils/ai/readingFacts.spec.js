@@ -77,7 +77,9 @@ describe("readingFacts", () => {
     expect(text).toMatch(/earlier Person A \d+%.*last 3 months Person A 9\d%/);
     expect(text).toMatch(/Person B \d+ min earlier, 3 h in the last 3 months/);
     // And who does how much of what, for the balance board's line.
-    expect(text).toMatch(/Person A's share .* starts 9\d% lately, 5\d% before/);
+    expect(text).toMatch(
+      /Person A's share .* starts 9\d% lately, 5\d% before; messages 50%, about the same as before/,
+    );
     expect(text.split("\n")).toHaveLength(4);
   });
 

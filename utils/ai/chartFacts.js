@@ -31,6 +31,9 @@ const FULL_EMOJI = 0.5;
 /** The reply scale, on a log axis: a minute to half a day. */
 const SLOWEST_REPLY_MIN = 720;
 
+/** A smaller move than this reads as no change (readingFacts.js too). */
+export const NOTABLE_POINTS = 10;
+
 const EMOJI = /\p{Extended_Pictographic}/u;
 const clamp = (n) => Math.round(Math.min(100, Math.max(0, n)));
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -255,7 +258,13 @@ export function chartText(charts, person) {
       `${person}'s share of what the two do (the rest is the other's): ${charts.balance
         .map(
           (r) =>
-            `${r.key} ${r.now}%${r.before === null ? " overall" : ` lately, ${r.before}% before`}`,
+            `${r.key} ${r.now}%${
+              r.before === null
+                ? " overall"
+                : Math.abs(r.now - r.before) < NOTABLE_POINTS
+                  ? ", about the same as before"
+                  : ` lately, ${r.before}% before`
+            }`,
         )
         .join("; ")}.`,
     );
