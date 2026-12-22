@@ -4,18 +4,21 @@
  * model's readings of the sample chat (readings.mjs) into the ones the site
  * shows. One reading per point of view (nobody's, Emma's, Leo's) carries the
  * answer to each question; the coach's answers go with its suggestions
- * (coach.mjs).
+ * (coach.mjs). The reasons behind each answer and the next steps are polished
+ * the same way; which messages they quote is in proof.mjs, for all languages.
  *
  * Running readings.mjs again replaces these with the model's own; run this
  * afterwards to keep the polished ones.
  *
- * usage: node scripts/sample-chat/polish.mjs [language…]
+ * usage: node scripts/sample-chat/polish.mjs [language…] &&
+ *   pnpm prettier --write static/sample/ai
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SAMPLE_COACH } from "./coach.mjs";
+import { ASK, DYNAMICS, HIGHLIGHTS, REASONS, TOPICS } from "./proof.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const LANGUAGES = [
@@ -68,7 +71,25 @@ for (const language of process.argv.slice(2).length
     const me = key.includes(":") ? key.split(":")[1] : "none";
     const { summary, vibe, topics, people, dynamics, highlights } =
       polished.bases[me];
-    return { answer, summary, vibe, topics, people, dynamics, highlights };
+    return {
+      answer,
+      answerWhy: (polished.reasons[key] ?? []).map((point, i) => ({
+        point,
+        cites: REASONS[key][i],
+      })),
+      summary,
+      vibe,
+      topics: topics.map((topic, i) => ({ ...topic, cites: [TOPICS[i]] })),
+      people,
+      dynamics: dynamics.map((dynamic, i) => ({ ...dynamic, ...DYNAMICS[i] })),
+      highlights,
+      highlightCites: HIGHLIGHTS.map((id) => [id]),
+      nextSteps: {
+        ...polished.steps[me],
+        ask: SAMPLE_COACH.find((turn) => turn.id === ASK[me]).prompt[language],
+        watchBadge: "reply",
+      },
+    };
   };
   const readings = {
     none: reading("none", ""),

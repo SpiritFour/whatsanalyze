@@ -24,7 +24,7 @@ export default {
         {
           title: "Wer sich meldet",
           description:
-            "In den ersten Monaten fangen beide etwa gleich oft ein Gespräch an. Seit August beginnt Emma fast vier von fünf, und Leos typische Antwortzeit ist von ein paar Minuten auf rund drei Stunden gewachsen.",
+            "In den ersten Monaten fangen beide etwa gleich oft ein Gespräch an. Seit August beginnt Emma fast vier von fünf, und Leos typische Antwortzeit ist von 17 Minuten auf rund drei Stunden gewachsen.",
         },
         {
           title: "Derselbe Streit, viermal",
@@ -97,7 +97,7 @@ export default {
         {
           title: "Wer sich meldet",
           description:
-            "In den ersten Monaten fangt ihr etwa gleich oft ein Gespräch an. Seit August beginnst du fast vier von fünf, und Leos typische Antwortzeit ist von ein paar Minuten auf rund drei Stunden gewachsen.",
+            "In den ersten Monaten fangt ihr etwa gleich oft ein Gespräch an. Seit August beginnst du fast vier von fünf, und Leos typische Antwortzeit ist von 17 Minuten auf rund drei Stunden gewachsen.",
         },
         {
           title: "Derselbe Streit, viermal",
@@ -170,7 +170,7 @@ export default {
         {
           title: "Wer sich meldet",
           description:
-            "In den ersten Monaten fangt ihr etwa gleich oft ein Gespräch an. Seit August beginnt Emma fast vier von fünf, und deine typische Antwortzeit ist von ein paar Minuten auf rund drei Stunden gewachsen.",
+            "In den ersten Monaten fangt ihr etwa gleich oft ein Gespräch an. Seit August beginnt Emma fast vier von fünf, und deine typische Antwortzeit ist von 17 Minuten auf rund drei Stunden gewachsen.",
         },
         {
           title: "Derselbe Streit, viermal",
@@ -228,7 +228,7 @@ export default {
     arguments:
       "Keiner gewinnt nach Punkten, weil die beiden über Verschiedenes streiten. Leo argumentiert mit den Umständen („Der Kunde hat wieder alles geändert“, „Der Zug stand wirklich“, „Ich mache das auch für uns“), und jedes davon stimmt. Emma argumentiert mit dem Muster („Es ist immer nur ein Meeting“, „Es geht nicht um den Zug“), und das hält über vier Streits stand. Am überzeugendsten ist Leo, wenn er aufhört, sich zu verteidigen, und zustimmt: „Du hast recht, dass es ein Muster ist. Ich will nicht, dass es eins ist.“ Der stärkste Satz im ganzen Chat ist zugleich der einfachste: „Ich will einfach manchmal Priorität sein.“",
     effort:
-      "In den ersten Monaten ist es ausgeglichen: Beide schreiben ähnlich viel und fangen etwa gleich oft ein Gespräch an. Seit August hat sich das Gewicht verschoben: Emma beginnt fast vier von fünf Gesprächen, und Leos typische Antwort dauert inzwischen rund drei Stunden statt ein paar Minuten. Emma merkt es und sagt es, erst „Du wirkst in letzter Zeit so weit weg“, dann, nach einer Woche, in der sie absichtlich nicht zuerst geschrieben hat, „Ich vermisse es, jemand zu sein, an den du tagsüber denkst.“ Leos Einsatz zeigt sich an anderen Stellen (er hat das Lissabon-Meeting verschoben, ihr einen Schlüssel gemacht, und er ist es, der jetzt reden will), aber im Chat selbst trägt Emma zuletzt mehr.",
+      "In den ersten Monaten ist es ausgeglichen: Beide schreiben ähnlich viel und fangen etwa gleich oft ein Gespräch an. Seit August hat sich das Gewicht verschoben: Emma beginnt fast vier von fünf Gesprächen, und Leos typische Antwort dauert inzwischen rund drei Stunden statt 17 Minuten. Emma merkt es und sagt es, erst „Du wirkst in letzter Zeit so weit weg“, dann, nach einer Woche, in der sie absichtlich nicht zuerst geschrieben hat, „Ich vermisse es, jemand zu sein, an den du tagsüber denkst.“ Leos Einsatz zeigt sich an anderen Stellen (er hat das Lissabon-Meeting verschoben, ihr einen Schlüssel gemacht, und er ist es, der jetzt reden will), aber im Chat selbst trägt Emma zuletzt mehr.",
     "into:Emma":
       "Ja, der Chat zeigt echte Gefühle von Leo, auch jetzt noch. Er hat zuerst „Ich liebe dich“ gesagt, dir einen Schlüssel gemacht, sich an deine gelben Blumen erinnert und in Lissabon „Ich liebe dich hier. So.“ geschrieben; im Oktober meldet er sich noch mit Gerald und Pancakes. Was sich geändert hat, ist, wie viel davon bei dir ankommt: Seit August antwortet er langsamer und kürzer, und er gibt zu, dass er „gerade schlecht darin ist, es zu zeigen“. Sein „Ich denke in letzter Zeit viel über uns nach“ kann vieles heißen, also frag ihn morgen, was ihm durch den Kopf geht, und sag ihm, was du brauchst, um dich gesehen zu fühlen.",
     "into:Leo":
@@ -241,6 +241,72 @@ export default {
       "Etwas, das Leo zurück in eure gemeinsame Welt holt, nicht etwas Teures. Ein kleiner Druck oder eine Figur einer Taube (Gerald, natürlich) würde treffen, gerade jetzt, wo „Gerald zurück ist“. Oder ein Erlebnis: ein Pancake-Frühstück am Sonntag, das du komplett planst, oder ein gerahmtes Foto aus Lissabon, der Reise, auf der er „Ich liebe dich hier. So.“ geschrieben hat. Er „ertrinkt in Arbeit“, also zählt alles, was ihm einen entspannten Abend mit dir schenkt, mehr als eine große Überraschung.",
     "gift:Leo":
       "Wieder gelbe Blumen: Sie hat es geliebt, dass du sie dir am Valentinstag gemerkt hast. Noch besser mit etwas, das zeigt, dass du ihr zugehört hast, etwa ein Date im Kalender, das du versprichst nicht zu verschieben, unterschrieben mit deinem eigenen Satz: „Ich bin um Viertel vor acht da. Nicht mal zu spät.“ Ein gerahmtes Lissabon-Foto holt die Tage zurück, die sie „so behalten“ will, und eine Tüte Brezeln für ihre nächste Nachtschicht bringt sie zum Lachen. Was auch immer du wählst: Schenk es nach dem Gespräch morgen, nicht stattdessen.",
+  },
+  reasons: {
+    better: [
+      "Die Nachricht kommt zu spät: Am 9. April hat Emma schon eine Stunde gewartet.",
+      "Die Lösung liegt schon auf dem Tisch: Leo hat versprochen zu schreiben, wenn er zu spät dran ist.",
+      "Offen sagen wirkt besser als testen: Auf Emmas ehrlichen Satz kam noch am selben Tag eine ehrliche Antwort.",
+    ],
+    arguments: [
+      "Leos Gründe stimmen, aber jeder erklärt nur diesen einen Abend.",
+      "Emmas Punkt gilt für alle Abende: Es geht um das Muster, nicht um die Ausrede.",
+      "Am Ende gibt Leo ihr selbst recht.",
+    ],
+    effort: [
+      "Leos typische Antwortzeit ist von 17 Minuten auf 3 Stunden gestiegen, Emmas nur von 4 auf 10 Minuten.",
+      "Emma spürt den Unterschied und sagt es auch.",
+      "Leos Einsatz zeigt sich in dem, was er tut: Er hat für Lissabon ein Meeting verschoben und ihr einen Schlüssel gemacht.",
+    ],
+    "into:Emma": [
+      "Er hat dir als Erster gesagt, dass er dich liebt.",
+      "Er merkt sich die kleinen Dinge, die du ihm erzählst.",
+      "Du bist ihm wichtig, und er weiß, dass er es gerade schlecht zeigt.",
+    ],
+    "into:Leo": [
+      "Wenn du still wirst, fragt sie nach, statt sich zurückzuziehen.",
+      "Ihr tut weh, dass sie zu wenig von dir bekommt, nicht zu viel.",
+      "Als du im Oktober Pancakes angeboten hast, kam ihr Ja eine Minute später.",
+    ],
+    "worried:Emma": [
+      "Leos typische Antwortzeit ist von 17 Minuten auf 3 Stunden gestiegen, als Grund nennt er die Arbeit.",
+      "Im September hast du fünf Tage lang nichts von ihm gehört.",
+      "Er will über euch reden und hat nicht gesagt, warum.",
+      "Ein gutes Zeichen: Er sieht das Muster selbst und will es ändern.",
+    ],
+    "worried:Leo": [
+      "Ihr geht es nicht um einen Abend, sondern darum, wie oft es passiert.",
+      "Noch eine Entschuldigung allein reicht nicht mehr.",
+      "Sie vermisst es, dass du tagsüber an sie denkst.",
+      "Ein gutes Zeichen: Sie freut sich immer noch, von dir zu hören.",
+    ],
+    "gift:Emma": [
+      "Gerald ist einer eurer ältesten Insiderwitze, schon aus dem ersten Monat.",
+      "In Lissabon hat er viel Liebe gesteckt, samt Liste.",
+      "Er ist erschöpft, da hilft ein leichter Abend mehr als eine große Überraschung.",
+    ],
+    "gift:Leo": [
+      "Die gelben Blumen haben sie berührt, weil du sie dir gemerkt hattest.",
+      "Sie will, dass du da sein willst: Auch eine Verabredung, die du einhältst, ist ein Geschenk.",
+      "Lissabon ist die Nähe, die sie mit nach Hause nehmen wollte.",
+    ],
+  },
+  steps: {
+    none: {
+      try: "Wenn das nächste Mal ein Plan wackelt, schreib sofort eine Zeile, bevor der andere wartet.",
+      watch:
+        "Leos typische Antwortzeit: Wird es zwischen den beiden leichter, sinkt diese Zahl zuerst.",
+    },
+    Emma: {
+      try: "Sag Leo morgen eine kleine Sache, bei der du merkst, dass er an dich denkt, zum Beispiel eine Nachricht am Tag.",
+      watch:
+        "Leos typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
+    },
+    Leo: {
+      try: "Such dir diese Woche einen Abend aus, trag ihn in den Kalender ein und verschieb ihn nicht für die Arbeit.",
+      watch:
+        "Deine typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
+    },
   },
   coach: {
     plans:

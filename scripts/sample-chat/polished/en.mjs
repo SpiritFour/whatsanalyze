@@ -29,7 +29,7 @@ export default {
         {
           title: "Who reaches out",
           description:
-            "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from a few minutes to about three hours.",
+            "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from 17 minutes to about three hours.",
         },
         {
           title: "The same fight, four times",
@@ -102,7 +102,7 @@ export default {
         {
           title: "Who reaches out",
           description:
-            "In the first months you two start conversations almost equally. Since August you’ve started nearly four in five, and Leo’s typical reply has gone from a few minutes to about three hours.",
+            "In the first months you two start conversations almost equally. Since August you’ve started nearly four in five, and Leo’s typical reply has gone from 17 minutes to about three hours.",
         },
         {
           title: "The same fight, four times",
@@ -175,7 +175,7 @@ export default {
         {
           title: "Who reaches out",
           description:
-            "In the first months you two start conversations almost equally. Since August Emma has started nearly four in five, and your typical reply has gone from a few minutes to about three hours.",
+            "In the first months you two start conversations almost equally. Since August Emma has started nearly four in five, and your typical reply has gone from 17 minutes to about three hours.",
         },
         {
           title: "The same fight, four times",
@@ -233,7 +233,7 @@ export default {
     arguments:
       "Neither wins on points, because they’re arguing about different things. Leo argues the circumstances (“the client changed everything again”, “the train really was stuck”, “I’m doing this for us too”), and each of those is true. Emma argues the pattern (“it’s always one meeting”, “it’s not about the train”), and that holds up across four fights. Leo is most convincing when he stops defending and agrees: “you’re right that it’s a pattern. I don’t want it to be.” The strongest line in the whole chat is also the simplest: “I just want to be a priority sometimes.”",
     effort:
-      "For the first months it’s an even match: they write a similar amount and start conversations about equally. Since August the balance has tipped: Emma has started nearly four in five conversations, and Leo’s typical reply now takes about three hours instead of a few minutes. Emma notices and says so, first “you just seem far away lately”, then, after a week of deliberately not texting first, “I just miss being someone you think about during the day.” Leo’s effort shows in other places (he moved the Lisbon meeting, made her a key, and he’s the one asking to talk now), but in the chat itself Emma is carrying more of it lately.",
+      "For the first months it’s an even match: they write a similar amount and start conversations about equally. Since August the balance has tipped: Emma has started nearly four in five conversations, and Leo’s typical reply now takes about three hours instead of 17 minutes. Emma notices and says so, first “you just seem far away lately”, then, after a week of deliberately not texting first, “I just miss being someone you think about during the day.” Leo’s effort shows in other places (he moved the Lisbon meeting, made her a key, and he’s the one asking to talk now), but in the chat itself Emma is carrying more of it lately.",
     "into:Emma":
       "Yes, the chat shows real feeling from Leo, even now. He said “I love you” first, made you a key, remembered your yellow flowers and wrote “I love you here. like this” in Lisbon; in October he still reaches out with Gerald and pancakes. What has changed is how much of it reaches you: since August his replies are slower and shorter, and he admits he’s “bad at showing it right now.” His “I’ve been thinking a lot about us lately” could mean several things, so ask him tomorrow what he’s been thinking, and tell him what you need to feel thought of.",
     "into:Leo":
@@ -246,6 +246,72 @@ export default {
       "Something that pulls Leo back into your shared world, not something expensive. A small print or figure of a pigeon (Gerald, obviously) would land, especially now that “Gerald is back.” Or make it an experience: a Sunday pancake breakfast that you plan entirely, or a framed photo from Lisbon, the trip where he wrote “I love you here. like this.” He’s been “drowning at work”, so anything that gives him an easy evening with you will count for more than a big surprise.",
     "gift:Leo":
       "Yellow flowers again: she loved that you remembered them on Valentine’s Day. Better still, pair them with something that shows you’ve heard her, like a date in the calendar that you promise not to move, signed with your own line: “I’ll be there at 7:45. not even late.” A framed Lisbon photo would bring back the days she wants to “keep like this”, and a bag of pretzels for her next night shift would make her laugh. Whatever you choose, give it after tomorrow’s talk, not instead of it.",
+  },
+  reasons: {
+    better: [
+      "The news comes too late: on April 9 Emma had already been waiting for an hour.",
+      "The fix is already on the table: Leo promised a text whenever he runs late.",
+      "Saying it plainly works better than testing: Emma’s honest sentence got an honest answer the same day.",
+    ],
+    arguments: [
+      "Leo’s reasons are real, but each one only explains that one evening.",
+      "Emma’s point holds across all of them: it’s about the pattern, not the excuse.",
+      "In the end Leo agrees with her himself.",
+    ],
+    effort: [
+      "Leo’s typical reply went from 17 minutes to 3 hours, Emma’s only from 4 to 10 minutes.",
+      "Emma feels the difference and says so.",
+      "Leo’s effort shows in what he does: he moved a meeting for Lisbon and made her a key.",
+    ],
+    "into:Emma": [
+      "He was the first to say he loves you.",
+      "He remembers the small things you tell him.",
+      "He cares, and he knows he isn’t showing it well right now.",
+    ],
+    "into:Leo": [
+      "When you go quiet, she asks instead of pulling away.",
+      "What hurts her is getting too little of you, not too much.",
+      "When you offered pancakes in October, she said yes a minute later.",
+    ],
+    "worried:Emma": [
+      "Leo’s typical reply went from 17 minutes to 3 hours, and work is the reason he gives.",
+      "In September you didn’t hear from him for five days.",
+      "He wants to talk about the two of you and hasn’t said why.",
+      "A good sign: he sees the pattern himself and wants to change it.",
+    ],
+    "worried:Leo": [
+      "For her it isn’t about one evening, it’s about how often it happens.",
+      "Another apology on its own won’t be enough any more.",
+      "She misses being on your mind during the day.",
+      "A good sign: she’s still happy to hear from you.",
+    ],
+    "gift:Emma": [
+      "Gerald is one of your oldest shared jokes, from the very first month.",
+      "He put real care into Lisbon, list included.",
+      "He’s worn out, so an easy evening helps more than a big surprise.",
+    ],
+    "gift:Leo": [
+      "The yellow flowers touched her because you had remembered.",
+      "She wants you to want to be there, so a date you keep is a gift too.",
+      "Lisbon is the closeness she wanted to take home.",
+    ],
+  },
+  steps: {
+    none: {
+      try: "The next time a plan wobbles, send one line right away, before the other one is waiting.",
+      watch:
+        "Leo’s typical reply time: if things get easier between them, this number drops first.",
+    },
+    Emma: {
+      try: "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
+      watch:
+        "Leo’s typical reply time: if things get easier between you, this number drops first.",
+    },
+    Leo: {
+      try: "Pick one evening this week, put it in the calendar and don’t move it for work.",
+      watch:
+        "Your typical reply time: if things get easier between you, this number drops first.",
+    },
   },
   coach: {
     plans:

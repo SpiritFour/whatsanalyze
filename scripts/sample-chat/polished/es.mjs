@@ -24,7 +24,7 @@ export default {
         {
           title: "Quién escribe primero",
           description:
-            "En los primeros meses ambos empiezan las conversaciones casi por igual. Desde agosto Emma empieza casi cuatro de cada cinco, y la respuesta típica de Leo ha pasado de unos minutos a unas tres horas.",
+            "En los primeros meses ambos empiezan las conversaciones casi por igual. Desde agosto Emma empieza casi cuatro de cada cinco, y la respuesta típica de Leo ha pasado de 17 minutos a unas tres horas.",
         },
         {
           title: "La misma pelea, cuatro veces",
@@ -97,7 +97,7 @@ export default {
         {
           title: "Quién escribe primero",
           description:
-            "En los primeros meses los dos empezáis las conversaciones casi por igual. Desde agosto tú empiezas casi cuatro de cada cinco, y la respuesta típica de Leo ha pasado de unos minutos a unas tres horas.",
+            "En los primeros meses los dos empezáis las conversaciones casi por igual. Desde agosto tú empiezas casi cuatro de cada cinco, y la respuesta típica de Leo ha pasado de 17 minutos a unas tres horas.",
         },
         {
           title: "La misma pelea, cuatro veces",
@@ -170,7 +170,7 @@ export default {
         {
           title: "Quién escribe primero",
           description:
-            "En los primeros meses los dos empezáis las conversaciones casi por igual. Desde agosto Emma empieza casi cuatro de cada cinco, y tu respuesta típica ha pasado de unos minutos a unas tres horas.",
+            "En los primeros meses los dos empezáis las conversaciones casi por igual. Desde agosto Emma empieza casi cuatro de cada cinco, y tu respuesta típica ha pasado de 17 minutos a unas tres horas.",
         },
         {
           title: "La misma pelea, cuatro veces",
@@ -228,7 +228,7 @@ export default {
     arguments:
       "Ninguno gana por puntos, porque discuten sobre cosas distintas. Leo argumenta con las circunstancias («el cliente lo ha cambiado todo otra vez», «el tren estaba parado de verdad», «también lo hago por nosotros») y cada una es cierta. Emma argumenta con el patrón («siempre es solo una reunión», «no es por el tren») y eso se sostiene a lo largo de cuatro peleas. Leo convence más cuando deja de defenderse y le da la razón: «tienes razón en que es un patrón. no quiero que lo sea». La frase más fuerte de todo el chat es también la más sencilla: «solo quiero ser una prioridad a veces».",
     effort:
-      "Los primeros meses están igualados: escriben una cantidad parecida y empiezan las conversaciones más o menos por igual. Desde agosto la balanza se ha inclinado: Emma empieza casi cuatro de cada cinco conversaciones y la respuesta típica de Leo tarda ahora unas tres horas en lugar de unos minutos. Emma lo nota y lo dice, primero «últimamente te noto lejos» y luego, tras una semana sin escribir primero a propósito, «echo de menos ser alguien en quien piensas durante el día». El esfuerzo de Leo se ve en otros sitios (movió la reunión de Lisboa, le hizo una llave y es él quien pide hablar ahora), pero en el chat, últimamente, Emma carga con más.",
+      "Los primeros meses están igualados: escriben una cantidad parecida y empiezan las conversaciones más o menos por igual. Desde agosto la balanza se ha inclinado: Emma empieza casi cuatro de cada cinco conversaciones y la respuesta típica de Leo tarda ahora unas tres horas en lugar de 17 minutos. Emma lo nota y lo dice, primero «últimamente te noto lejos» y luego, tras una semana sin escribir primero a propósito, «echo de menos ser alguien en quien piensas durante el día». El esfuerzo de Leo se ve en otros sitios (movió la reunión de Lisboa, le hizo una llave y es él quien pide hablar ahora), pero en el chat, últimamente, Emma carga con más.",
     "into:Emma":
       "Sí, el chat muestra sentimientos reales de Leo, incluso ahora. Él dijo «te quiero» primero, te hizo una llave, se acordó de tus flores amarillas y en Lisboa escribió «te quiero aquí. así»; en octubre todavía se acerca con Gerald y tortitas. Lo que ha cambiado es cuánto de eso te llega: desde agosto responde más tarde y más corto, y admite que ahora mismo «se le da mal demostrarlo». Su «últimamente he pensado mucho en nosotros» puede significar varias cosas, así que pregúntale mañana qué ha estado pensando y dile qué necesitas para sentirte presente en su día.",
     "into:Leo":
@@ -241,6 +241,72 @@ export default {
       "Algo que devuelva a Leo a vuestro mundo compartido, no algo caro. Una lámina o una figurita de una paloma (Gerald, por supuesto) acertaría, sobre todo ahora que «Gerald ha vuelto». O que sea una experiencia: un desayuno de tortitas un domingo que organices tú entera, o una foto enmarcada de Lisboa, el viaje en el que él escribió «te quiero aquí. así». Está «ahogado de trabajo», así que cualquier cosa que le regale una tarde tranquila contigo contará más que una gran sorpresa.",
     "gift:Leo":
       "Otra vez flores amarillas: le encantó que te acordaras de ellas en San Valentín. Mejor aún si las acompañas de algo que demuestre que la has escuchado, como una cita en el calendario que prometes no mover, firmada con tu propia frase: «estaré a las ocho menos cuarto. ni siquiera tarde». Una foto enmarcada de Lisboa le devolverá los días que quiere «guardar así», y una bolsa de pretzels para su próximo turno de noche la hará reír. Elijas lo que elijas, dáselo después de la conversación de mañana, no en su lugar.",
+  },
+  reasons: {
+    better: [
+      "El aviso llega tarde: el 9 de abril Emma ya llevaba una hora esperando.",
+      "La solución ya está sobre la mesa: Leo prometió escribir cuando llegue tarde.",
+      "Decirlo claro funciona mejor que poner a prueba: la frase sincera de Emma tuvo una respuesta sincera el mismo día.",
+    ],
+    arguments: [
+      "Los motivos de Leo son ciertos, pero cada uno solo explica esa noche.",
+      "Lo que dice Emma vale para todas: se trata del patrón, no de la excusa.",
+      "Al final, el propio Leo le da la razón.",
+    ],
+    effort: [
+      "La respuesta típica de Leo pasó de 17 minutos a 3 horas; la de Emma, solo de 4 a 10 minutos.",
+      "Emma nota la diferencia y lo dice.",
+      "El esfuerzo de Leo se ve en lo que hace: movió una reunión por Lisboa y le hizo una llave.",
+    ],
+    "into:Emma": [
+      "Fue el primero en decir que te quiere.",
+      "Se acuerda de las pequeñas cosas que le cuentas.",
+      "Le importas, y sabe que ahora mismo no lo demuestra bien.",
+    ],
+    "into:Leo": [
+      "Cuando te quedas callado, ella pregunta en vez de alejarse.",
+      "Lo que le duele es tener demasiado poco de ti, no demasiado.",
+      "Cuando en octubre le propusiste tortitas, dijo que sí un minuto después.",
+    ],
+    "worried:Emma": [
+      "La respuesta típica de Leo pasó de 17 minutos a 3 horas, y el motivo que da es el trabajo.",
+      "En septiembre pasaste cinco días sin saber de él.",
+      "Quiere hablar de vosotros y no ha dicho por qué.",
+      "Buena señal: él mismo ve el patrón y quiere cambiarlo.",
+    ],
+    "worried:Leo": [
+      "Para ella no se trata de una noche, sino de cuántas veces pasa.",
+      "Otra disculpa, por sí sola, ya no bastará.",
+      "Echa de menos que pienses en ella durante el día.",
+      "Buena señal: todavía se alegra de saber de ti.",
+    ],
+    "gift:Emma": [
+      "Gerald es una de vuestras bromas más antiguas, ya del primer mes.",
+      "Puso mucho cariño en Lisboa, lista incluida.",
+      "Está agotado: una noche fácil ayuda más que una gran sorpresa.",
+    ],
+    "gift:Leo": [
+      "Las flores amarillas la emocionaron porque te habías acordado.",
+      "Quiere que tú quieras estar: una cita que cumples también es un regalo.",
+      "Lisboa es la cercanía que quería llevarse a casa.",
+    ],
+  },
+  steps: {
+    none: {
+      try: "La próxima vez que un plan se tambalee, escribe una línea enseguida, antes de que el otro esté esperando.",
+      watch:
+        "La respuesta típica de Leo: si las cosas mejoran entre ellos, este número baja primero.",
+    },
+    Emma: {
+      try: "Mañana dile a Leo una cosa pequeña con la que sentirías que piensa en ti, como un mensaje durante el día.",
+      watch:
+        "La respuesta típica de Leo: si las cosas mejoran entre vosotros, este número baja primero.",
+    },
+    Leo: {
+      try: "Elige una noche de esta semana, apúntala en el calendario y no la muevas por trabajo.",
+      watch:
+        "Tu respuesta típica: si las cosas mejoran entre vosotros, este número baja primero.",
+    },
   },
   coach: {
     plans:

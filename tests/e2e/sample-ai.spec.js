@@ -55,10 +55,12 @@ const SAMPLE_READINGS = {
   ],
 };
 
-const openSample = async (page) => {
-  await page.route("**/sample/ai/en.json", (route) =>
-    route.fulfill({ json: SAMPLE_READINGS }),
-  );
+const openSample = async (page, { shipped = false } = {}) => {
+  if (!shipped) {
+    await page.route("**/sample/ai/en.json", (route) =>
+      route.fulfill({ json: SAMPLE_READINGS }),
+    );
+  }
   const aiCalls = await stubCallable(page, "analyzeChatAi", {});
   const coachCalls = await stubCallable(page, "coachChatAi", {});
   await page.clock.install();
@@ -129,6 +131,45 @@ test("the sample's reading and coach come without asking the cloud", async ({
   await expect(
     page.getByText("Your turn: what would your chat say?"),
   ).toHaveCount(0);
+});
+
+test("the shipped reading shows its quotes, numbers and next steps @mobile", async ({
+  page,
+}) => {
+  const { aiCalls, coachCalls } = await openSample(page, { shipped: true });
+  await page
+    .getByRole("button", { name: "How could we communicate better?" })
+    .click();
+  await page.getByRole("button", { name: "Show the AI reading" }).click();
+  await expect(
+    page.getByText("The AI is reading the sample chat…"),
+  ).toBeVisible();
+  await page.clock.fastForward(10_000);
+
+  const report = page.locator("#ai-report .report");
+  const reasons = report.locator(".report-why > li");
+  await expect(reasons).toHaveCount(3);
+  for (const reason of await reasons.all()) {
+    await expect(reason.locator(".quote").first()).toBeVisible();
+  }
+  await expect(reasons.first()).toContainText("you could have texted");
+  await expect(report.locator(".highlights .quote")).toHaveCount(3);
+  await expect(report.locator(".report-grid .badge")).toHaveCount(2);
+  const quotes = await report.locator(".quote").allTextContents();
+  expect(new Set(quotes).size).toBe(quotes.length);
+
+  // The coach has no box here: the question it says to ask is answered.
+  const steps = report.locator(".report-steps");
+  await expect(steps.locator(".step")).toHaveCount(3);
+  await steps.getByTestId("reading-ask-coach").click();
+  await page.clock.fastForward(3_000);
+  await expect(
+    page
+      .locator(".coach")
+      .getByText("Because work keeps winning the last-minute decisions"),
+  ).toBeVisible();
+  expect(aiCalls).toHaveLength(0);
+  expect(coachCalls).toHaveLength(0);
 });
 
 test("on the sample, each side gets its own reading", async ({ page }) => {

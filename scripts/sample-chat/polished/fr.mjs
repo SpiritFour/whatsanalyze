@@ -27,7 +27,7 @@ export default {
         {
           title: "Qui écrit en premier",
           description:
-            "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de quelques minutes à environ trois heures.",
+            "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
         },
         {
           title: "La même dispute, quatre fois",
@@ -100,7 +100,7 @@ export default {
         {
           title: "Qui écrit en premier",
           description:
-            "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, vous en lancez près de quatre sur cinq, et la réponse habituelle de Leo est passée de quelques minutes à environ trois heures.",
+            "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, vous en lancez près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
         },
         {
           title: "La même dispute, quatre fois",
@@ -173,7 +173,7 @@ export default {
         {
           title: "Qui écrit en premier",
           description:
-            "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et votre réponse habituelle est passée de quelques minutes à environ trois heures.",
+            "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et votre réponse habituelle est passée de 17 minutes à environ trois heures.",
         },
         {
           title: "La même dispute, quatre fois",
@@ -231,7 +231,7 @@ export default {
     arguments:
       "Aucun ne gagne aux points, parce qu’ils ne se disputent pas sur la même chose. Leo argumente avec les circonstances (« le client a encore tout changé », « le train était vraiment bloqué », « je fais ça pour nous aussi »), et chacune est vraie. Emma argumente avec le schéma (« c’est toujours juste une réunion », « ce n’est pas une question de train »), et celui-ci tient sur quatre disputes. Leo est le plus convaincant quand il cesse de se défendre et lui donne raison : « tu as raison, c’est un schéma. je ne veux pas que ça en soit un ». La phrase la plus forte de toute la conversation est aussi la plus simple : « je veux juste être une priorité de temps en temps ».",
     effort:
-      "Les premiers mois sont équilibrés : ils écrivent à peu près autant et lancent les conversations à peu près à parts égales. Depuis août, la balance a basculé : Emma lance près de quatre conversations sur cinq, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de quelques minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, « ça me manque d’être quelqu’un à qui tu penses dans la journée ». L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
+      "Les premiers mois sont équilibrés : ils écrivent à peu près autant et lancent les conversations à peu près à parts égales. Depuis août, la balance a basculé : Emma lance près de quatre conversations sur cinq, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, « ça me manque d’être quelqu’un à qui tu penses dans la journée ». L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
     "into:Emma":
       "Oui, la conversation montre de vrais sentiments chez Leo, même maintenant. Il a dit « je t’aime » en premier, vous a fait une clé, s’est souvenu de vos fleurs jaunes et a écrit « je t’aime ici. comme ça » à Lisbonne ; en octobre, il revient encore avec Gerald et des pancakes. Ce qui a changé, c’est la part qui vous parvient : depuis août, il répond plus tard et plus court, et il reconnaît qu’il est « nul pour le montrer en ce moment ». Son « je pense beaucoup à nous ces derniers temps » peut vouloir dire plusieurs choses ; demandez-lui demain à quoi il pense, et dites-lui ce dont vous avez besoin pour vous sentir présente dans ses journées.",
     "into:Leo":
@@ -244,6 +244,72 @@ export default {
       "Quelque chose qui ramène Leo dans votre monde à deux, pas quelque chose de cher. Une petite affiche ou une figurine de pigeon (Gerald, évidemment) ferait mouche, surtout maintenant que « Gerald est revenu ». Ou offrez une expérience : un brunch pancakes un dimanche que vous organisez entièrement, ou une photo encadrée de Lisbonne, le voyage où il a écrit « je t’aime ici. comme ça ». Il est « noyé sous le travail » : tout ce qui lui offre une soirée tranquille avec vous comptera plus qu’une grande surprise.",
     "gift:Leo":
       "Des fleurs jaunes, encore : elle a adoré que vous vous en souveniez à la Saint-Valentin. Encore mieux, accompagnez-les de quelque chose qui montre que vous l’avez écoutée, comme un rendez-vous dans l’agenda que vous promettez de ne pas déplacer, signé de votre propre phrase : « je serai là à 19h45. même pas en retard ». Une photo encadrée de Lisbonne lui rendra les jours qu’elle veut « garder comme ça », et un sachet de bretzels pour sa prochaine garde de nuit la fera rire. Quoi que vous choisissiez, offrez-le après la discussion de demain, pas à sa place.",
+  },
+  reasons: {
+    better: [
+      "La nouvelle arrive trop tard : le 9 avril, Emma attendait déjà depuis une heure.",
+      "La solution est déjà sur la table : Leo a promis d’écrire quand il est en retard.",
+      "Le dire clairement marche mieux que tester : la phrase sincère d’Emma a reçu une réponse sincère le jour même.",
+    ],
+    arguments: [
+      "Les raisons de Leo sont vraies, mais chacune n’explique que ce soir-là.",
+      "L’argument d’Emma vaut pour tous les soirs : il s’agit du schéma, pas de l’excuse.",
+      "À la fin, Leo lui donne lui-même raison.",
+    ],
+    effort: [
+      "La réponse habituelle de Leo est passée de 17 minutes à 3 heures, celle d’Emma seulement de 4 à 10 minutes.",
+      "Emma sent la différence et le dit.",
+      "L’effort de Leo se voit dans ce qu’il fait : il a déplacé une réunion pour Lisbonne et lui a fait une clé.",
+    ],
+    "into:Emma": [
+      "Il a été le premier à dire qu’il vous aime.",
+      "Il retient les petites choses que vous lui racontez.",
+      "Il tient à vous, et il sait qu’il le montre mal en ce moment.",
+    ],
+    "into:Leo": [
+      "Quand vous vous taisez, elle demande au lieu de s’éloigner.",
+      "Ce qui la blesse, c’est d’avoir trop peu de vous, pas trop.",
+      "Quand vous avez proposé des pancakes en octobre, elle a dit oui une minute plus tard.",
+    ],
+    "worried:Emma": [
+      "La réponse habituelle de Leo est passée de 17 minutes à 3 heures, et il l’explique par le travail.",
+      "En septembre, vous n’avez pas eu de nouvelles de lui pendant cinq jours.",
+      "Il veut parler de vous deux et n’a pas dit pourquoi.",
+      "Bon signe : il voit le schéma lui-même et veut le changer.",
+    ],
+    "worried:Leo": [
+      "Pour elle, il ne s’agit pas d’un soir, mais du nombre de fois où ça arrive.",
+      "Des excuses de plus, seules, ne suffiront plus.",
+      "Ça lui manque que vous pensiez à elle dans la journée.",
+      "Bon signe : elle est toujours contente d’avoir de vos nouvelles.",
+    ],
+    "gift:Emma": [
+      "Gerald est l’une de vos plus vieilles blagues, dès le premier mois.",
+      "Il a mis beaucoup de soin dans Lisbonne, liste comprise.",
+      "Il est épuisé : une soirée facile aide plus qu’une grande surprise.",
+    ],
+    "gift:Leo": [
+      "Les fleurs jaunes l’ont touchée parce que vous vous en étiez souvenu.",
+      "Elle veut que vous ayez envie d’être là : un rendez-vous tenu est aussi un cadeau.",
+      "Lisbonne, c’est la proximité qu’elle voulait ramener à la maison.",
+    ],
+  },
+  steps: {
+    none: {
+      try: "La prochaine fois qu’un projet vacille, envoyez une ligne tout de suite, avant que l’autre attende.",
+      watch:
+        "La réponse habituelle de Leo : si ça va mieux entre eux, c’est ce chiffre qui baisse en premier.",
+    },
+    Emma: {
+      try: "Demain, dites à Leo une petite chose qui vous ferait sentir qu’il pense à vous, comme un message dans la journée.",
+      watch:
+        "La réponse habituelle de Leo : si ça va mieux entre vous, c’est ce chiffre qui baisse en premier.",
+    },
+    Leo: {
+      try: "Choisissez un soir cette semaine, notez-le dans le calendrier et ne le déplacez pas pour le travail.",
+      watch:
+        "Votre réponse habituelle : si ça va mieux entre vous, c’est ce chiffre qui baisse en premier.",
+    },
   },
   coach: {
     plans:
