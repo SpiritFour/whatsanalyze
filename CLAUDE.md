@@ -48,6 +48,10 @@ other business context live in the private repo
   In the PR, write in words what you expect to move.
 - **Don't remove or rename GA4 events or their parameters.** Add new ones
   instead. The release gate fails when an event disappears.
+- **A new event parameter needs no GA4 setup.** Reuse an existing generic
+  name (`arm`, `outcome`, `from`, `reason`, `mode`, `step`, `origin`) before
+  inventing one. Don't ask for a GA4 custom dimension: parameters are read
+  from the BigQuery export (`../whatsanalyze-internal/metrics/tracking.md`).
 - **Decisions live in `../whatsanalyze-internal/decisions/decisions.md`.**
   Don't reverse one in code; raise it with the others.
 - **Anyone can decide, if the PR carries the case.** There are no code
