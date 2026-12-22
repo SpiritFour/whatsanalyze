@@ -265,7 +265,7 @@
             :facts="report.facts"
             :compact="badges.includes(steps.watchBadge)"
           />
-          <template v-if="live">
+          <template v-if="live && !sample">
             <p v-if="reminded" class="step__done" role="status">
               {{ t("toolsAi.remindDone") }}
             </p>
@@ -334,6 +334,8 @@ const props = defineProps<{
    * coach" asks, and the reminder can be set. Not in a share link.
    */
   live?: boolean;
+  /** The sample chat: no reminder about people who don't exist. */
+  sample?: boolean;
   /** The reader's real name, if known: whose quotes are theirs. */
   me?: string | null;
   /** The preview test's group (utils/ai/previewTest.js), on a preview. */

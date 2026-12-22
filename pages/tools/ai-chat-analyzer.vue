@@ -498,6 +498,7 @@
           :report="report"
           :live="!!coach"
           :me="me"
+          :sample="isSample"
           :arm="locked ? previewArm : null"
           :picture="keptPicture?.image ?? samplePicture"
           :cover="
@@ -2210,7 +2211,12 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   running.value = null;
   sampleRunning.value = false;
   if (unmounted || messages.value !== chat) return;
-  const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
+  const {
+    digest,
+    names,
+    messages: anonymized,
+    sources,
+  } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS, { ids: mode === "cloud" });
   reportQuestion.value = askedQuestion.value;
   reportAsked.value = {
     preset: askedQuestion.value ? question.value : null,
@@ -2236,8 +2242,22 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   };
   ranOn.value = mode;
   locked.value = null;
-  quotes.value = null;
-  facts.value = null;
+  // As on a real run: the cloud's reading cites messages of this chat, and
+  // its badges draw this chat's numbers.
+  quotes.value =
+    mode === "cloud"
+      ? readingQuotes(reading, sentIds(digest.transcript), sources)
+      : null;
+  facts.value =
+    mode === "cloud"
+      ? namedFacts(
+          readingFacts(
+            anonymized,
+            digest.participants.map((p) => p.alias),
+          ),
+          names,
+        )
+      : null;
   saveReport();
   analyticsTools.aiFinished(tracked, performance.now() - startedAt, from);
   await nextTick();

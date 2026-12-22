@@ -24,7 +24,7 @@ export default {
         {
           title: "Chi scrive per primo",
           description:
-            "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da pochi minuti a circa tre ore.",
+            "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
         },
         {
           title: "La stessa lite, quattro volte",
@@ -49,24 +49,9 @@ export default {
             "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
         },
         {
-          title: "Programmi e puntualità",
-          description:
-            "Ristoranti, voli, biglietti del cinema e chi arriva in ritardo a cosa: l’argomento più pratico della chat è anche il più doloroso.",
-        },
-        {
           title: "Lisbona",
           description:
             "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-        },
-        {
-          title: "Lavoro e turni",
-          description:
-            "I turni di notte di Emma in reparto e le presentazioni e i progetti di Leo decidono quando possono parlarsi e, ultimamente, se lo fanno.",
-        },
-        {
-          title: "Famiglia e amici",
-          description:
-            "Jana, che li ha presentati, un Natale dai genitori di Emma (torta al limone, troppo calcio) e Max con il suo divano la sera del cinema.",
         },
       ],
       highlights: [
@@ -97,7 +82,7 @@ export default {
         {
           title: "Chi scrive per primo",
           description:
-            "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto ne avvii tu quasi quattro su cinque, e la risposta tipica di Leo è passata da pochi minuti a circa tre ore.",
+            "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto ne avvii tu quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
         },
         {
           title: "La stessa lite, quattro volte",
@@ -122,24 +107,9 @@ export default {
             "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
         },
         {
-          title: "Programmi e puntualità",
-          description:
-            "Ristoranti, voli, biglietti del cinema e chi arriva in ritardo a cosa: l’argomento più pratico della vostra chat è anche il più doloroso.",
-        },
-        {
           title: "Lisbona",
           description:
             "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-        },
-        {
-          title: "Lavoro e turni",
-          description:
-            "I tuoi turni di notte in reparto e le presentazioni e i progetti di Leo decidono quando potete parlarvi e, ultimamente, se lo fate.",
-        },
-        {
-          title: "Famiglia e amici",
-          description:
-            "Jana, che vi ha presentati, il Natale dai tuoi genitori (torta al limone, troppo calcio) e Max con il suo divano la sera del cinema.",
         },
       ],
       highlights: [
@@ -170,7 +140,7 @@ export default {
         {
           title: "Chi scrive per primo",
           description:
-            "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la tua risposta tipica è passata da pochi minuti a circa tre ore.",
+            "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la tua risposta tipica è passata da 17 minuti a circa tre ore.",
         },
         {
           title: "La stessa lite, quattro volte",
@@ -195,24 +165,9 @@ export default {
             "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
         },
         {
-          title: "Programmi e puntualità",
-          description:
-            "Ristoranti, voli, biglietti del cinema e chi arriva in ritardo a cosa: l’argomento più pratico della vostra chat è anche il più doloroso.",
-        },
-        {
           title: "Lisbona",
           description:
             "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-        },
-        {
-          title: "Lavoro e turni",
-          description:
-            "Le tue presentazioni e i tuoi progetti e i turni di notte di Emma in reparto decidono quando potete parlarvi e, ultimamente, se lo fate.",
-        },
-        {
-          title: "Famiglia e amici",
-          description:
-            "Jana, che vi ha presentati, il Natale dai genitori di Emma (torta al limone, troppo calcio) e Max con il suo divano la sera del cinema.",
         },
       ],
       highlights: [
@@ -224,23 +179,89 @@ export default {
   },
   answers: {
     better:
-      "Lo schema su cui lavorare è chiaro, e si può sistemare: un programma cambia, nessuno lo sa in tempo e le scuse arrivano dopo la delusione. Il 9 aprile Emma ha aspettato un’ora («potevi scrivermi»), e a giugno Leo ha promesso proprio questo: «ti scrivo quando sono in ritardo. come un adulto». Trasformate quella promessa in una regola che rispettate entrambi: appena un programma vacilla, ditelo prima che l’altro stia aspettando. E dite i bisogni ad alta voce invece di metterli alla prova: la settimana in cui Emma non ha scritto per prima ha mostrato qualcosa a lei, ma «mi manca essere qualcuno a cui pensi durante il giorno» ha detto molto di più a Leo. Il suo «possiamo parlare domani?» è l’occasione; andateci con un desiderio concreto a testa, non con un elenco.",
+      "Lo schema su cui lavorare è chiaro, e si può sistemare: un programma cambia, nessuno lo sa in tempo e le scuse arrivano dopo la delusione. Il 9 aprile Emma ha aspettato un’ora senza una parola da Leo, e a giugno lui ha promesso di avvisare d’ora in poi. Trasformate quella promessa in una regola che rispettate entrambi: appena un programma vacilla, ditelo prima che l’altro stia aspettando. E dite i bisogni ad alta voce invece di metterli alla prova: la settimana in cui Emma non ha scritto per prima ha mostrato qualcosa a lei, ma dire chiaramente a Leo che cosa le mancava ha ottenuto molto di più. Il suo «possiamo parlare domani?» è l’occasione; andateci con un desiderio concreto a testa, non con un elenco.",
     arguments:
-      "Nessuno vince ai punti, perché discutono di cose diverse. Leo argomenta con le circostanze («il cliente ha cambiato di nuovo tutto», «il treno era davvero fermo», «lo faccio anche per noi»), e ognuna è vera. Emma argomenta con lo schema («è sempre solo una riunione», «non è per il treno»), e quello regge per quattro litigi. Leo è più convincente quando smette di difendersi e le dà ragione: «hai ragione, è uno schema. non voglio che lo sia». La frase più forte di tutta la chat è anche la più semplice: «voglio solo essere una priorità ogni tanto».",
+      "Nessuno vince ai punti, perché discutono di cose diverse. Leo argomenta con le circostanze (un cliente difficile, un treno fermo, un lavoro che dice di fare anche per loro due), e ognuna è vera. Emma argomenta con lo schema (c’è sempre un motivo in più), e quello regge per quattro litigi. Leo è più convincente quando smette di difendersi e le dà ragione. La frase più forte di tutta la chat è anche la più semplice: «voglio solo essere una priorità ogni tanto».",
     effort:
-      "Nei primi mesi è una gara alla pari: scrivono più o meno lo stesso e avviano le conversazioni più o meno ugualmente. Da agosto l’equilibrio si è spostato: Emma avvia quasi quattro conversazioni su cinque, e la risposta tipica di Leo ora arriva dopo circa tre ore invece che dopo pochi minuti. Emma se ne accorge e lo dice, prima «ultimamente sembri così lontano», poi, dopo una settimana passata apposta senza scrivere per prima, «mi manca essere qualcuno a cui pensi durante il giorno». L’impegno di Leo si vede altrove (ha spostato la riunione di Lisbona, le ha fatto una chiave, ed è lui a chiedere di parlare adesso), ma nella chat, ultimamente, è Emma a portare di più.",
+      "Nei primi mesi è una gara alla pari: scrivono più o meno lo stesso e avviano le conversazioni più o meno ugualmente. Da agosto l’equilibrio si è spostato: Emma avvia quasi quattro conversazioni su cinque, e la risposta tipica di Leo ora arriva dopo circa tre ore invece che dopo 17 minuti. Emma se ne accorge e lo dice, prima «ultimamente sembri così lontano», poi, dopo una settimana passata apposta senza scrivere per prima, che le manca essere nei suoi pensieri. L’impegno di Leo si vede altrove (ha spostato la riunione di Lisbona, le ha fatto una chiave, ed è lui a chiedere di parlare adesso), ma nella chat, ultimamente, è Emma a portare di più.",
     "into:Emma":
-      "Sì, la chat mostra sentimenti veri da parte di Leo, anche adesso. Ha detto «ti amo» per primo, ti ha fatto una chiave, si è ricordato dei tuoi fiori gialli e a Lisbona ha scritto «ti amo qui. così»; a ottobre si riavvicina ancora con Gerald e i pancake. Quello che è cambiato è quanto di tutto questo ti arriva: da agosto risponde più tardi e più breve, e ammette di essere «una frana a dimostrarlo in questo periodo». Il suo «ultimamente penso molto a noi» può voler dire tante cose, quindi chiedigli domani a cosa ha pensato e digli di cosa hai bisogno per sentirti presente nelle sue giornate.",
+      "Sì, la chat mostra sentimenti veri da parte di Leo, anche adesso. Si è dichiarato per primo, ti ha fatto una chiave, si è ricordato dei tuoi fiori gialli e a Lisbona ha scritto «ti amo qui. così»; a ottobre si riavvicina ancora con Gerald e i pancake. Quello che è cambiato è quanto di tutto questo ti arriva: da agosto risponde più tardi e più breve, e ammette di fare fatica a dimostrarlo in questo periodo. Il suo «ultimamente penso molto a noi» può voler dire tante cose, quindi chiedigli domani a cosa ha pensato e digli di cosa hai bisogno per sentirti presente nelle sue giornate.",
     "into:Leo":
-      "Chiaramente sì. Emma continua a cercarti anche quando ti chiudi nel silenzio: avvia la maggior parte delle vostre conversazioni, chiede «va tutto bene tra noi?» e, quando si trattiene per una settimana, è per vedere se vai tu verso di lei. I suoi messaggi più duri chiedono più di te, non meno: «voglio solo essere una priorità ogni tanto», «voglio che tu voglia esserci». Quando a ottobre hai proposto i pancake, ha detto sì in pochi minuti. Il discorso di domani è la tua occasione per mostrarle che va in entrambe le direzioni: porta qualcosa di concreto, non solo delle scuse.",
+      "Chiaramente sì. Emma continua a cercarti anche quando ti chiudi nel silenzio: avvia la maggior parte delle vostre conversazioni, chiede come state voi due e, quando si trattiene per una settimana, è per vedere se vai tu verso di lei. I suoi messaggi più duri chiedono più di te, non meno. Quando a ottobre hai proposto i pancake, ha detto sì in pochi minuti. Il discorso di domani è la tua occasione per mostrarle che va in entrambe le direzioni: porta qualcosa di concreto, non solo delle scuse.",
     "worried:Emma":
-      "In parte sì, e l’hai già detto tu: da agosto Leo non avvia quasi più conversazioni, la sua risposta tipica si è allungata a circa tre ore e a settembre sei rimasta cinque giorni senza sue notizie. Aggiungi la lite che torna sempre (la cena, Lisbona, il brindisi del tuo compleanno, il cinema) e il suo «ultimamente penso molto a noi», e la tua inquietudine ha senso. Ma ci sono anche buoni segnali: riconosce lo schema («non voglio che lo sia»), lo attribuisce al lavoro e non a te, e torna ancora con Gerald e i pancake. La chat non può dirti cosa dirà domani; vai con calma, lascia che sia lui a dire per primo cosa ha in mente e sii chiara su ciò di cui hai bisogno.",
+      "In parte sì, e l’hai già detto tu: da agosto Leo non avvia quasi più conversazioni, la sua risposta tipica si è allungata a circa tre ore e a settembre sei rimasta cinque giorni senza sue notizie. Aggiungi la lite che torna sempre (la cena, Lisbona, il brindisi del tuo compleanno, il cinema) e la sua richiesta di parlare domani, e la tua inquietudine ha senso. Ma ci sono anche buoni segnali: riconosce lo schema, lo attribuisce al lavoro e non a te, e torna ancora con Gerald e i pancake. La chat non può dirti cosa dirà domani; vai con calma, lascia che sia lui a dire per primo cosa ha in mente e sii chiara su ciò di cui hai bisogno.",
     "worried:Leo":
-      "Sì, e vale la pena prenderlo sul serio prima di domani. Emma ti ha detto la stessa cosa in tanti modi («c’è sempre qualcosa», «voglio che tu voglia esserci», «mi manca essere qualcuno a cui pensi durante il giorno»), e per quattro volte uno dei tuoi programmi è saltato all’ultimo minuto. Da agosto avvia lei quasi ogni conversazione e la tua risposta tipica arriva dopo circa tre ore: dal suo lato, la chat si è fatta silenziosa. Non si è arresa: chiede ancora «va tutto bene tra noi?» e ha detto sì ai pancake in pochi minuti. Qualunque cosa tu abbia pensato su «noi», porta un cambiamento concreto al discorso che hai chiesto tu, non solo delle scuse.",
+      "Sì, e vale la pena prenderlo sul serio prima di domani. Emma ti ha detto la stessa cosa in tanti modi: spunta sempre un imprevisto, e lei vuole contare per te anche nei giorni normali. Per quattro volte uno dei tuoi programmi è saltato all’ultimo minuto. Da agosto avvia lei quasi ogni conversazione e la tua risposta tipica arriva dopo circa tre ore: dal suo lato, la chat si è fatta silenziosa. Non si è arresa: chiede ancora «va tutto bene tra noi?» e ha detto sì ai pancake in pochi minuti. Qualunque cosa tu abbia pensato su «noi», porta un cambiamento concreto al discorso che hai chiesto tu, non solo delle scuse.",
     "gift:Emma":
-      "Qualcosa che riporti Leo nel vostro mondo, non qualcosa di costoso. Una stampa o una statuina di un piccione (Gerald, ovviamente) farebbe centro, soprattutto ora che «Gerald è tornato». Oppure regala un’esperienza: una colazione con i pancake la domenica organizzata interamente da te, o una foto incorniciata di Lisbona, il viaggio in cui lui ha scritto «ti amo qui. così». È «sommerso dal lavoro», quindi qualsiasi cosa gli regali una serata tranquilla con te conterà più di una grande sorpresa.",
+      "Qualcosa che riporti Leo nel vostro mondo, non qualcosa di costoso. Una stampa o una statuina di un piccione (Gerald, ovviamente) farebbe centro, soprattutto ora che «Gerald è tornato». Oppure regala un’esperienza: una colazione con i pancake la domenica organizzata interamente da te, o una foto incorniciata di Lisbona, il viaggio in cui lui ha scritto «ti amo qui. così». Il lavoro lo sta sfinendo, quindi qualsiasi cosa gli regali una serata tranquilla con te conterà più di una grande sorpresa.",
     "gift:Leo":
-      "Di nuovo fiori gialli: le è piaciuto tantissimo che te ne fossi ricordato a San Valentino. Ancora meglio se li accompagni con qualcosa che mostri che l’hai ascoltata, come un appuntamento in agenda che prometti di non spostare, firmato con la tua stessa frase: «sarò lì alle otto meno un quarto. neanche in ritardo». Una foto incorniciata di Lisbona le restituirà i giorni che vuole «tenere così», e un sacchetto di pretzel per il suo prossimo turno di notte la farà ridere. Qualunque cosa scegli, regalala dopo il discorso di domani, non al suo posto.",
+      "Di nuovo fiori gialli: le è piaciuto tantissimo che te ne fossi ricordato a San Valentino. Ancora meglio se li accompagni con qualcosa che mostri che l’hai ascoltata, come un appuntamento in agenda che prometti di non spostare, firmato con la tua stessa frase: «sarò lì alle otto meno un quarto. neanche in ritardo». Una foto incorniciata di Lisbona le restituirà i giorni che vorrebbe conservare, e un sacchetto di pretzel per il suo prossimo turno di notte la farà ridere. Qualunque cosa scegli, regalala dopo il discorso di domani, non al suo posto.",
+  },
+  reasons: {
+    better: [
+      "L’avviso arriva tardi: il 9 aprile Emma aspettava già da un’ora.",
+      "La soluzione è già sul tavolo: Leo ha promesso di scrivere quando è in ritardo.",
+      "Dirlo chiaramente funziona meglio che mettere alla prova: la frase sincera di Emma ha avuto una risposta sincera lo stesso giorno.",
+    ],
+    arguments: [
+      "Le ragioni di Leo sono vere, ma ognuna spiega solo quella sera.",
+      "Il punto di Emma vale per tutte: si tratta dello schema, non della scusa.",
+      "Alla fine è Leo stesso a darle ragione.",
+    ],
+    effort: [
+      "La risposta tipica di Leo è passata da 17 minuti a 3 ore, quella di Emma solo da 4 a 10 minuti.",
+      "Emma sente la differenza e lo dice.",
+      "L’impegno di Leo si vede in quello che fa: ha spostato una riunione per Lisbona e le ha fatto una chiave.",
+    ],
+    "into:Emma": [
+      "È stato il primo a dire che ti ama.",
+      "Si ricorda le piccole cose che gli racconti.",
+      "Ci tiene a te, e sa che in questo periodo non lo dimostra bene.",
+    ],
+    "into:Leo": [
+      "Quando ti chiudi nel silenzio, lei chiede invece di allontanarsi.",
+      "Quello che la ferisce è avere troppo poco di te, non troppo.",
+      "Quando a ottobre hai proposto i pancake, ha detto sì un minuto dopo.",
+    ],
+    "worried:Emma": [
+      "La risposta tipica di Leo è passata da 17 minuti a 3 ore, e il motivo che dà è il lavoro.",
+      "A settembre non l’hai sentito per cinque giorni.",
+      "Vuole parlare di voi due e non ha detto perché.",
+      "Un buon segno: vede lui stesso lo schema e vuole cambiarlo.",
+    ],
+    "worried:Leo": [
+      "Per lei non si tratta di una sera, ma di quante volte succede.",
+      "Un’altra scusa, da sola, non basterà più.",
+      "Le manca che tu pensi a lei durante il giorno.",
+      "Un buon segno: è ancora felice di sentirti.",
+    ],
+    "gift:Emma": [
+      "Gerald è uno dei vostri scherzi più vecchi, già dal primo mese.",
+      "Ha messo molta cura in Lisbona, lista compresa.",
+      "È sfinito: una serata facile aiuta più di una grande sorpresa.",
+    ],
+    "gift:Leo": [
+      "I fiori gialli l’hanno toccata perché te n’eri ricordato.",
+      "Vuole che tu voglia esserci: anche un appuntamento mantenuto è un regalo.",
+      "Lisbona è la vicinanza che voleva portare a casa.",
+    ],
+  },
+  steps: {
+    none: {
+      try: "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
+      watch:
+        "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
+    },
+    Emma: {
+      try: "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
+      watch:
+        "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
+    },
+    Leo: {
+      try: "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
+      watch:
+        "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",
+    },
   },
   coach: {
     plans:

@@ -928,10 +928,18 @@ function openCitation(id: string, fromReading = false) {
 
 const root = ref<HTMLElement | null>(null);
 const draftBox = ref<HTMLTextAreaElement | null>(null);
-/** A reading's "Ask the coach": its question in the box, the coach in view. */
+/**
+ * A reading's "Ask the coach": its question in the box, the coach in view.
+ * The sample has no box: its question is one answered in advance.
+ */
 function prefill(text: string) {
   kind.value = "ask";
-  draft.value = text.slice(0, MAX_COACH_CHARS);
+  if (props.sample) {
+    const turn = props.sample.find((t) => t.prompt === text);
+    if (turn && !asked.value.has(turn.id)) void askSample(turn);
+  } else {
+    draft.value = text.slice(0, MAX_COACH_CHARS);
+  }
   void nextTick(() => {
     root.value?.scrollIntoView({ behavior: "smooth", block: "start" });
     draftBox.value?.focus({ preventScroll: true });
