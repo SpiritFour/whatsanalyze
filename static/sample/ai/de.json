@@ -76,16 +76,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als ihre schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -112,34 +108,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -148,17 +135,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt Leo, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma Leo die Fotos, während sie direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Wenn das nächste Mal ein Plan wackelt, schreib sofort eine Zeile, bevor der andere wartet.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen den beiden leichter, sinkt diese Zahl zuerst.",
@@ -171,22 +148,15 @@
       "answerWhy": [
         {
           "point": "Die Nachricht kommt zu spät: Am 9. April hat Emma schon eine Stunde gewartet.",
-          "cites": [
-            "m1423"
-          ]
+          "cites": ["m1423"]
         },
         {
           "point": "Die Lösung liegt schon auf dem Tisch: Leo hat versprochen zu schreiben, wenn er zu spät dran ist.",
-          "cites": [
-            "m1879"
-          ]
+          "cites": ["m1879"]
         },
         {
           "point": "Offen sagen wirkt besser als testen: Auf Emmas ehrlichen Satz kam noch am selben Tag eine ehrliche Antwort.",
-          "cites": [
-            "m2259",
-            "m2260"
-          ]
+          "cites": ["m2259", "m2260"]
         }
       ],
       "answerShort": "Sagt es, sobald ein Plan wackelt, bevor der andere wartet.",
@@ -256,16 +226,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als ihre schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -292,34 +258,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -328,17 +285,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt Leo, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma Leo die Fotos, während sie direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Wenn das nächste Mal ein Plan wackelt, schreib sofort eine Zeile, bevor der andere wartet.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen den beiden leichter, sinkt diese Zahl zuerst.",
@@ -351,23 +298,15 @@
       "answerWhy": [
         {
           "point": "Leos Gründe stimmen, aber jeder erklärt nur diesen einen Abend.",
-          "cites": [
-            "m1422",
-            "m1837"
-          ]
+          "cites": ["m1422", "m1837"]
         },
         {
           "point": "Emmas Punkt gilt für alle Abende: Es geht um das Muster, nicht um die Ausrede.",
-          "cites": [
-            "m1566",
-            "m1838"
-          ]
+          "cites": ["m1566", "m1838"]
         },
         {
           "point": "Am Ende gibt Leo ihr selbst recht.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Keiner gewinnt nach Punkten, weil die beiden über Verschiedenes streiten.",
@@ -437,16 +376,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als ihre schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -473,34 +408,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -509,17 +435,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt Leo, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma Leo die Fotos, während sie direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Wenn das nächste Mal ein Plan wackelt, schreib sofort eine Zeile, bevor der andere wartet.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen den beiden leichter, sinkt diese Zahl zuerst.",
@@ -532,22 +448,15 @@
       "answerWhy": [
         {
           "point": "Leos typische Antwortzeit ist von 17 Minuten auf 3 Stunden gestiegen, Emmas nur von 4 auf 10 Minuten.",
-          "cites": [
-            "m2193"
-          ]
+          "cites": ["m2193"]
         },
         {
           "point": "Emma spürt den Unterschied und sagt es auch.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "Leos Einsatz zeigt sich in dem, was er tut: Er hat für Lissabon ein Meeting verschoben und ihr einen Schlüssel gemacht.",
-          "cites": [
-            "m1569",
-            "m950"
-          ]
+          "cites": ["m1569", "m950"]
         }
       ],
       "answerShort": "Emma, und zuletzt etwas mehr als früher.",
@@ -617,16 +526,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als ihre schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -653,34 +558,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -689,17 +585,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt Leo, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma Leo die Fotos, während sie direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Wenn das nächste Mal ein Plan wackelt, schreib sofort eine Zeile, bevor der andere wartet.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen den beiden leichter, sinkt diese Zahl zuerst.",
@@ -712,21 +598,15 @@
       "answerWhy": [
         {
           "point": "Er hat dir als Erster gesagt, dass er dich liebt.",
-          "cites": [
-            "m639"
-          ]
+          "cites": ["m639"]
         },
         {
           "point": "Er merkt sich die kleinen Dinge, die du ihm erzählst.",
-          "cites": [
-            "m1078"
-          ]
+          "cites": ["m1078"]
         },
         {
           "point": "Du bist ihm wichtig, und er weiß, dass er es gerade schlecht zeigt.",
-          "cites": [
-            "m2260"
-          ]
+          "cites": ["m2260"]
         }
       ],
       "answerShort": "Ja, der Chat zeigt echte Gefühle von Leo, auch jetzt noch.",
@@ -796,16 +676,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als eure schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -832,34 +708,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -868,17 +735,7 @@
         "In einer Nachtschicht macht dir ein Patient einen Antrag. Du erzählst Leo, du hättest gesagt, du seist vergeben, fürchtest, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickst du Leo die Fotos, während du direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Sag Leo morgen eine kleine Sache, bei der du merkst, dass er an dich denkt, zum Beispiel eine Nachricht am Tag.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
@@ -891,22 +748,15 @@
       "answerWhy": [
         {
           "point": "Wenn du still wirst, fragt sie nach, statt sich zurückzuziehen.",
-          "cites": [
-            "m2197"
-          ]
+          "cites": ["m2197"]
         },
         {
           "point": "Ihr tut weh, dass sie zu wenig von dir bekommt, nicht zu viel.",
-          "cites": [
-            "m1571",
-            "m2070"
-          ]
+          "cites": ["m1571", "m2070"]
         },
         {
           "point": "Als du im Oktober Pancakes angeboten hast, kam ihr Ja eine Minute später.",
-          "cites": [
-            "m2300"
-          ]
+          "cites": ["m2300"]
         }
       ],
       "answerShort": "Ganz klar, ja.",
@@ -976,16 +826,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf deinem Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als eure schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1012,34 +858,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1048,17 +885,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt dir, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und du antwortest: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma dir die Fotos, während sie direkt neben dir sitzt, „als Backup“, und du schreibst: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Such dir diese Woche einen Abend aus, trag ihn in den Kalender ein und verschieb ihn nicht für die Arbeit.",
         "watch": "Deine typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
@@ -1071,27 +898,19 @@
       "answerWhy": [
         {
           "point": "Leos typische Antwortzeit ist von 17 Minuten auf 3 Stunden gestiegen, als Grund nennt er die Arbeit.",
-          "cites": [
-            "m2200"
-          ]
+          "cites": ["m2200"]
         },
         {
           "point": "Im September hast du fünf Tage lang nichts von ihm gehört.",
-          "cites": [
-            "m2257"
-          ]
+          "cites": ["m2257"]
         },
         {
           "point": "Er will über euch reden und hat nicht gesagt, warum.",
-          "cites": [
-            "m2327"
-          ]
+          "cites": ["m2327"]
         },
         {
           "point": "Ein gutes Zeichen: Er sieht das Muster selbst und will es ändern.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Zum Teil ja, und du hast es schon benannt.",
@@ -1161,16 +980,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als eure schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1197,34 +1012,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1233,17 +1039,7 @@
         "In einer Nachtschicht macht dir ein Patient einen Antrag. Du erzählst Leo, du hättest gesagt, du seist vergeben, fürchtest, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickst du Leo die Fotos, während du direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Sag Leo morgen eine kleine Sache, bei der du merkst, dass er an dich denkt, zum Beispiel eine Nachricht am Tag.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
@@ -1256,27 +1052,19 @@
       "answerWhy": [
         {
           "point": "Ihr geht es nicht um einen Abend, sondern darum, wie oft es passiert.",
-          "cites": [
-            "m1840"
-          ]
+          "cites": ["m1840"]
         },
         {
           "point": "Noch eine Entschuldigung allein reicht nicht mehr.",
-          "cites": [
-            "m2068"
-          ]
+          "cites": ["m2068"]
         },
         {
           "point": "Sie vermisst es, dass du tagsüber an sie denkst.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "Ein gutes Zeichen: Sie freut sich immer noch, von dir zu hören.",
-          "cites": [
-            "m2298"
-          ]
+          "cites": ["m2298"]
         }
       ],
       "answerShort": "Ja, und das solltest du vor morgen ernst nehmen.",
@@ -1346,16 +1134,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf deinem Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als eure schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1382,34 +1166,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1418,17 +1193,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt dir, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und du antwortest: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma dir die Fotos, während sie direkt neben dir sitzt, „als Backup“, und du schreibst: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Such dir diese Woche einen Abend aus, trag ihn in den Kalender ein und verschieb ihn nicht für die Arbeit.",
         "watch": "Deine typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
@@ -1441,21 +1206,15 @@
       "answerWhy": [
         {
           "point": "Gerald ist einer eurer ältesten Insiderwitze, schon aus dem ersten Monat.",
-          "cites": [
-            "m157"
-          ]
+          "cites": ["m157"]
         },
         {
           "point": "In Lissabon hat er viel Liebe gesteckt, samt Liste.",
-          "cites": [
-            "m1285"
-          ]
+          "cites": ["m1285"]
         },
         {
           "point": "Er ist erschöpft, da hilft ein leichter Abend mehr als eine große Überraschung.",
-          "cites": [
-            "m2258"
-          ]
+          "cites": ["m2258"]
         }
       ],
       "answerShort": "Etwas, das Leo zurück in eure gemeinsame Welt holt, nicht etwas Teures.",
@@ -1525,16 +1284,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf Leos Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als eure schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1561,34 +1316,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1597,17 +1343,7 @@
         "In einer Nachtschicht macht dir ein Patient einen Antrag. Du erzählst Leo, du hättest gesagt, du seist vergeben, fürchtest, das sei zu früh, und er antwortet: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickst du Leo die Fotos, während du direkt neben ihm sitzt, „als Backup“, und er schreibt: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Sag Leo morgen eine kleine Sache, bei der du merkst, dass er an dich denkt, zum Beispiel eine Nachricht am Tag.",
         "watch": "Leos typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",
@@ -1620,21 +1356,15 @@
       "answerWhy": [
         {
           "point": "Die gelben Blumen haben sie berührt, weil du sie dir gemerkt hattest.",
-          "cites": [
-            "m1077"
-          ]
+          "cites": ["m1077"]
         },
         {
           "point": "Sie will, dass du da sein willst: Auch eine Verabredung, die du einhältst, ist ein Geschenk.",
-          "cites": [
-            "m2070"
-          ]
+          "cites": ["m2070"]
         },
         {
           "point": "Lissabon ist die Nähe, die sie mit nach Hause nehmen wollte.",
-          "cites": [
-            "m1666"
-          ]
+          "cites": ["m1666"]
         }
       ],
       "answerShort": "Wieder gelbe Blumen.",
@@ -1704,16 +1434,12 @@
         {
           "title": "Gerald, die Taube",
           "description": "Die Taube auf deinem Balkon wird zur festen Figur: Sie bewertet das Frühstück, hat Ansprüche an den Kaffee und verschwindet eine Weile, bevor sie im Oktober zurückkommt, „älter aussehend“.",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lissabon",
           "description": "Im März gebucht, wochenlang heruntergezählt und als eure schönsten Tage in Erinnerung: elf Pastéis de Nata, eine Tram, die senkrecht fährt, und „Ich liebe dich hier. So.“",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1740,34 +1466,25 @@
         {
           "title": "Wer sich meldet",
           "description": "Wer anfängt, hat sich nicht verschoben, aber Antworten von einer Seite dauern jetzt Stunden.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "Derselbe Streit, viermal",
           "description": "Ein Plan platzt, es tut weh, eine Entschuldigung folgt. Viermal.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Versöhnung mit Pancakes",
           "description": "Nach einem Streit kommt immer dasselbe Friedensangebot: Pancakes am Sonntag.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humor als Kitt",
           "description": "Gerald und das Ramen-Ei überstehen sogar die stillen Monate.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1776,17 +1493,7 @@
         "In einer Nachtschicht macht ein Patient Emma einen Antrag. Sie erzählt dir, sie habe gesagt, sie sei vergeben, fürchtet, das sei zu früh, und du antwortest: „Nein. Mir gefällt das. Sehr ❤️“",
         "In Lissabon schickt Emma dir die Fotos, während sie direkt neben dir sitzt, „als Backup“, und du schreibst: „Ich liebe dich hier. So.“"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Such dir diese Woche einen Abend aus, trag ihn in den Kalender ein und verschieb ihn nicht für die Arbeit.",
         "watch": "Deine typische Antwortzeit: Wird es zwischen euch leichter, sinkt diese Zahl zuerst.",

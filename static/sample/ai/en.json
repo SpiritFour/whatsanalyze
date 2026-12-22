@@ -76,16 +76,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -112,34 +108,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -148,17 +135,7 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -171,22 +148,15 @@
       "answerWhy": [
         {
           "point": "The news comes too late: on April 9 Emma had already been waiting for an hour.",
-          "cites": [
-            "m1423"
-          ]
+          "cites": ["m1423"]
         },
         {
           "point": "The fix is already on the table: Leo promised a text whenever he runs late.",
-          "cites": [
-            "m1879"
-          ]
+          "cites": ["m1879"]
         },
         {
           "point": "Saying it plainly works better than testing: Emma’s honest sentence got an honest answer the same day.",
-          "cites": [
-            "m2259",
-            "m2260"
-          ]
+          "cites": ["m2259", "m2260"]
         }
       ],
       "answerShort": "Say so the moment a plan wobbles, before the other one is waiting.",
@@ -256,16 +226,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -292,34 +258,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -328,17 +285,7 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -351,23 +298,15 @@
       "answerWhy": [
         {
           "point": "Leo’s reasons are real, but each one only explains that one evening.",
-          "cites": [
-            "m1422",
-            "m1837"
-          ]
+          "cites": ["m1422", "m1837"]
         },
         {
           "point": "Emma’s point holds across all of them: it’s about the pattern, not the excuse.",
-          "cites": [
-            "m1566",
-            "m1838"
-          ]
+          "cites": ["m1566", "m1838"]
         },
         {
           "point": "In the end Leo agrees with her himself.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Neither wins on points, because they’re arguing about different things.",
@@ -437,16 +376,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -473,34 +408,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -509,17 +435,7 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -532,22 +448,15 @@
       "answerWhy": [
         {
           "point": "Leo’s typical reply went from 17 minutes to 3 hours, Emma’s only from 4 to 10 minutes.",
-          "cites": [
-            "m2193"
-          ]
+          "cites": ["m2193"]
         },
         {
           "point": "Emma feels the difference and says so.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "Leo’s effort shows in what he does: he moved a meeting for Lisbon and made her a key.",
-          "cites": [
-            "m1569",
-            "m950"
-          ]
+          "cites": ["m1569", "m950"]
         }
       ],
       "answerShort": "Emma does, and lately a little more than before.",
@@ -617,16 +526,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -653,34 +558,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -689,17 +585,7 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -712,21 +598,15 @@
       "answerWhy": [
         {
           "point": "He was the first to say he loves you.",
-          "cites": [
-            "m639"
-          ]
+          "cites": ["m639"]
         },
         {
           "point": "He remembers the small things you tell him.",
-          "cites": [
-            "m1078"
-          ]
+          "cites": ["m1078"]
         },
         {
           "point": "He cares, and he knows he isn’t showing it well right now.",
-          "cites": [
-            "m2260"
-          ]
+          "cites": ["m2260"]
         }
       ],
       "answerShort": "Yes, the chat shows real feeling from Leo, even now.",
@@ -796,16 +676,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -832,34 +708,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -868,17 +735,7 @@
         "On a night shift a patient proposes to you. You tell Leo you said you’re taken, worry that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon you send Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
         "watch": "Leo’s typical reply time: if things get easier between you, this number drops first.",
@@ -891,22 +748,15 @@
       "answerWhy": [
         {
           "point": "When you go quiet, she asks instead of pulling away.",
-          "cites": [
-            "m2197"
-          ]
+          "cites": ["m2197"]
         },
         {
           "point": "What hurts her is getting too little of you, not too much.",
-          "cites": [
-            "m1571",
-            "m2070"
-          ]
+          "cites": ["m1571", "m2070"]
         },
         {
           "point": "When you offered pancakes in October, she said yes a minute later.",
-          "cites": [
-            "m2300"
-          ]
+          "cites": ["m2300"]
         }
       ],
       "answerShort": "Clearly, yes.",
@@ -976,16 +826,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Your balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1012,34 +858,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1048,17 +885,7 @@
         "On a night shift a patient proposes to Emma. She tells you she said she’s taken, worries that was too soon, and you answer: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends you the photos while sitting right next to you, as a “backup”, and you write: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Pick one evening this week, put it in the calendar and don’t move it for work.",
         "watch": "Your typical reply time: if things get easier between you, this number drops first.",
@@ -1071,27 +898,19 @@
       "answerWhy": [
         {
           "point": "Leo’s typical reply went from 17 minutes to 3 hours, and work is the reason he gives.",
-          "cites": [
-            "m2200"
-          ]
+          "cites": ["m2200"]
         },
         {
           "point": "In September you didn’t hear from him for five days.",
-          "cites": [
-            "m2257"
-          ]
+          "cites": ["m2257"]
         },
         {
           "point": "He wants to talk about the two of you and hasn’t said why.",
-          "cites": [
-            "m2327"
-          ]
+          "cites": ["m2327"]
         },
         {
           "point": "A good sign: he sees the pattern himself and wants to change it.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Some of it, yes, and you’ve already named it.",
@@ -1161,16 +980,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1197,34 +1012,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1233,17 +1039,7 @@
         "On a night shift a patient proposes to you. You tell Leo you said you’re taken, worry that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon you send Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
         "watch": "Leo’s typical reply time: if things get easier between you, this number drops first.",
@@ -1256,27 +1052,19 @@
       "answerWhy": [
         {
           "point": "For her it isn’t about one evening, it’s about how often it happens.",
-          "cites": [
-            "m1840"
-          ]
+          "cites": ["m1840"]
         },
         {
           "point": "Another apology on its own won’t be enough any more.",
-          "cites": [
-            "m2068"
-          ]
+          "cites": ["m2068"]
         },
         {
           "point": "She misses being on your mind during the day.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "A good sign: she’s still happy to hear from you.",
-          "cites": [
-            "m2298"
-          ]
+          "cites": ["m2298"]
         }
       ],
       "answerShort": "Yes, and it’s worth taking seriously before tomorrow.",
@@ -1346,16 +1134,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Your balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1382,34 +1166,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1418,17 +1193,7 @@
         "On a night shift a patient proposes to Emma. She tells you she said she’s taken, worries that was too soon, and you answer: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends you the photos while sitting right next to you, as a “backup”, and you write: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Pick one evening this week, put it in the calendar and don’t move it for work.",
         "watch": "Your typical reply time: if things get easier between you, this number drops first.",
@@ -1441,21 +1206,15 @@
       "answerWhy": [
         {
           "point": "Gerald is one of your oldest shared jokes, from the very first month.",
-          "cites": [
-            "m157"
-          ]
+          "cites": ["m157"]
         },
         {
           "point": "He put real care into Lisbon, list included.",
-          "cites": [
-            "m1285"
-          ]
+          "cites": ["m1285"]
         },
         {
           "point": "He’s worn out, so an easy evening helps more than a big surprise.",
-          "cites": [
-            "m2258"
-          ]
+          "cites": ["m2258"]
         }
       ],
       "answerShort": "Something that pulls Leo back into your shared world, not something expensive.",
@@ -1525,16 +1284,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1561,34 +1316,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1597,17 +1343,7 @@
         "On a night shift a patient proposes to you. You tell Leo you said you’re taken, worry that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon you send Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
         "watch": "Leo’s typical reply time: if things get easier between you, this number drops first.",
@@ -1620,21 +1356,15 @@
       "answerWhy": [
         {
           "point": "The yellow flowers touched her because you had remembered.",
-          "cites": [
-            "m1077"
-          ]
+          "cites": ["m1077"]
         },
         {
           "point": "She wants you to want to be there, so a date you keep is a gift too.",
-          "cites": [
-            "m2070"
-          ]
+          "cites": ["m2070"]
         },
         {
           "point": "Lisbon is the closeness she wanted to take home.",
-          "cites": [
-            "m1666"
-          ]
+          "cites": ["m1666"]
         }
       ],
       "answerShort": "Yellow flowers again.",
@@ -1704,16 +1434,12 @@
         {
           "title": "Gerald the pigeon",
           "description": "Your balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1740,34 +1466,25 @@
         {
           "title": "Who reaches out",
           "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
           "description": "A plan slips, it hurts, an apology follows. Four times.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
           "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
           "description": "Gerald and the ramen egg survive even the quiet months.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1776,17 +1493,7 @@
         "On a night shift a patient proposes to Emma. She tells you she said she’s taken, worries that was too soon, and you answer: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends you the photos while sitting right next to you, as a “backup”, and you write: “I love you here. like this.”"
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Pick one evening this week, put it in the calendar and don’t move it for work.",
         "watch": "Your typical reply time: if things get easier between you, this number drops first.",

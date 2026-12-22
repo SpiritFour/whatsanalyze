@@ -76,16 +76,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -112,34 +108,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -148,17 +135,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -171,22 +148,15 @@
       "answerWhy": [
         {
           "point": "L’avviso arriva tardi: il 9 aprile Emma aspettava già da un’ora.",
-          "cites": [
-            "m1423"
-          ]
+          "cites": ["m1423"]
         },
         {
           "point": "La soluzione è già sul tavolo: Leo ha promesso di scrivere quando è in ritardo.",
-          "cites": [
-            "m1879"
-          ]
+          "cites": ["m1879"]
         },
         {
           "point": "Dirlo chiaramente funziona meglio che mettere alla prova: la frase sincera di Emma ha avuto una risposta sincera lo stesso giorno.",
-          "cites": [
-            "m2259",
-            "m2260"
-          ]
+          "cites": ["m2259", "m2260"]
         }
       ],
       "answerShort": "Ditelo appena un programma vacilla, prima che l’altro stia aspettando.",
@@ -256,16 +226,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -292,34 +258,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -328,17 +285,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -351,23 +298,15 @@
       "answerWhy": [
         {
           "point": "Le ragioni di Leo sono vere, ma ognuna spiega solo quella sera.",
-          "cites": [
-            "m1422",
-            "m1837"
-          ]
+          "cites": ["m1422", "m1837"]
         },
         {
           "point": "Il punto di Emma vale per tutte: si tratta dello schema, non della scusa.",
-          "cites": [
-            "m1566",
-            "m1838"
-          ]
+          "cites": ["m1566", "m1838"]
         },
         {
           "point": "Alla fine è Leo stesso a darle ragione.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Nessuno vince ai punti, perché discutono di cose diverse.",
@@ -437,16 +376,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -473,34 +408,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -509,17 +435,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -532,22 +448,15 @@
       "answerWhy": [
         {
           "point": "La risposta tipica di Leo è passata da 17 minuti a 3 ore, quella di Emma solo da 4 a 10 minuti.",
-          "cites": [
-            "m2193"
-          ]
+          "cites": ["m2193"]
         },
         {
           "point": "Emma sente la differenza e lo dice.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "L’impegno di Leo si vede in quello che fa: ha spostato una riunione per Lisbona e le ha fatto una chiave.",
-          "cites": [
-            "m1569",
-            "m950"
-          ]
+          "cites": ["m1569", "m950"]
         }
       ],
       "answerShort": "Emma, e ultimamente un po’ più di prima.",
@@ -617,16 +526,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -653,34 +558,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -689,17 +585,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -712,21 +598,15 @@
       "answerWhy": [
         {
           "point": "È stato il primo a dire che ti ama.",
-          "cites": [
-            "m639"
-          ]
+          "cites": ["m639"]
         },
         {
           "point": "Si ricorda le piccole cose che gli racconti.",
-          "cites": [
-            "m1078"
-          ]
+          "cites": ["m1078"]
         },
         {
           "point": "Ci tiene a te, e sa che in questo periodo non lo dimostra bene.",
-          "cites": [
-            "m2260"
-          ]
+          "cites": ["m2260"]
         }
       ],
       "answerShort": "Sì, la chat mostra sentimenti veri da parte di Leo, anche adesso.",
@@ -796,16 +676,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -832,34 +708,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -868,17 +735,7 @@
         "Durante un turno di notte un paziente ti chiede di sposarlo. Racconti a Leo di avergli detto che sei impegnata, temi che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona mandi a Leo le foto mentre sei seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
         "watch": "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -891,22 +748,15 @@
       "answerWhy": [
         {
           "point": "Quando ti chiudi nel silenzio, lei chiede invece di allontanarsi.",
-          "cites": [
-            "m2197"
-          ]
+          "cites": ["m2197"]
         },
         {
           "point": "Quello che la ferisce è avere troppo poco di te, non troppo.",
-          "cites": [
-            "m1571",
-            "m2070"
-          ]
+          "cites": ["m1571", "m2070"]
         },
         {
           "point": "Quando a ottobre hai proposto i pancake, ha detto sì un minuto dopo.",
-          "cites": [
-            "m2300"
-          ]
+          "cites": ["m2300"]
         }
       ],
       "answerShort": "Chiaramente sì.",
@@ -976,16 +826,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1012,34 +858,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1048,17 +885,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei ti racconta di avergli detto che è impegnata, teme che sia troppo presto, e tu rispondi: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma ti manda le foto mentre è seduta proprio accanto a te, «come backup», e tu scrivi: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
         "watch": "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -1071,27 +898,19 @@
       "answerWhy": [
         {
           "point": "La risposta tipica di Leo è passata da 17 minuti a 3 ore, e il motivo che dà è il lavoro.",
-          "cites": [
-            "m2200"
-          ]
+          "cites": ["m2200"]
         },
         {
           "point": "A settembre non l’hai sentito per cinque giorni.",
-          "cites": [
-            "m2257"
-          ]
+          "cites": ["m2257"]
         },
         {
           "point": "Vuole parlare di voi due e non ha detto perché.",
-          "cites": [
-            "m2327"
-          ]
+          "cites": ["m2327"]
         },
         {
           "point": "Un buon segno: vede lui stesso lo schema e vuole cambiarlo.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "In parte sì, e l’hai già detto tu.",
@@ -1161,16 +980,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1197,34 +1012,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1233,17 +1039,7 @@
         "Durante un turno di notte un paziente ti chiede di sposarlo. Racconti a Leo di avergli detto che sei impegnata, temi che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona mandi a Leo le foto mentre sei seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
         "watch": "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -1256,27 +1052,19 @@
       "answerWhy": [
         {
           "point": "Per lei non si tratta di una sera, ma di quante volte succede.",
-          "cites": [
-            "m1840"
-          ]
+          "cites": ["m1840"]
         },
         {
           "point": "Un’altra scusa, da sola, non basterà più.",
-          "cites": [
-            "m2068"
-          ]
+          "cites": ["m2068"]
         },
         {
           "point": "Le manca che tu pensi a lei durante il giorno.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "Un buon segno: è ancora felice di sentirti.",
-          "cites": [
-            "m2298"
-          ]
+          "cites": ["m2298"]
         }
       ],
       "answerShort": "Sì, e vale la pena prenderlo sul serio prima di domani.",
@@ -1346,16 +1134,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1382,34 +1166,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1418,17 +1193,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei ti racconta di avergli detto che è impegnata, teme che sia troppo presto, e tu rispondi: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma ti manda le foto mentre è seduta proprio accanto a te, «come backup», e tu scrivi: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
         "watch": "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -1441,21 +1206,15 @@
       "answerWhy": [
         {
           "point": "Gerald è uno dei vostri scherzi più vecchi, già dal primo mese.",
-          "cites": [
-            "m157"
-          ]
+          "cites": ["m157"]
         },
         {
           "point": "Ha messo molta cura in Lisbona, lista compresa.",
-          "cites": [
-            "m1285"
-          ]
+          "cites": ["m1285"]
         },
         {
           "point": "È sfinito: una serata facile aiuta più di una grande sorpresa.",
-          "cites": [
-            "m2258"
-          ]
+          "cites": ["m2258"]
         }
       ],
       "answerShort": "Qualcosa che riporti Leo nel vostro mondo, non qualcosa di costoso.",
@@ -1525,16 +1284,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1561,34 +1316,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1597,17 +1343,7 @@
         "Durante un turno di notte un paziente ti chiede di sposarlo. Racconti a Leo di avergli detto che sei impegnata, temi che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona mandi a Leo le foto mentre sei seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
         "watch": "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -1620,21 +1356,15 @@
       "answerWhy": [
         {
           "point": "I fiori gialli l’hanno toccata perché te n’eri ricordato.",
-          "cites": [
-            "m1077"
-          ]
+          "cites": ["m1077"]
         },
         {
           "point": "Vuole che tu voglia esserci: anche un appuntamento mantenuto è un regalo.",
-          "cites": [
-            "m2070"
-          ]
+          "cites": ["m2070"]
         },
         {
           "point": "Lisbona è la vicinanza che voleva portare a casa.",
-          "cites": [
-            "m1666"
-          ]
+          "cites": ["m1666"]
         }
       ],
       "answerShort": "Di nuovo fiori gialli.",
@@ -1704,16 +1434,12 @@
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1740,34 +1466,25 @@
         {
           "title": "Chi scrive per primo",
           "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
           "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
           "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
           "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1776,17 +1493,7 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei ti racconta di avergli detto che è impegnata, teme che sia troppo presto, e tu rispondi: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma ti manda le foto mentre è seduta proprio accanto a te, «come backup», e tu scrivi: «ti amo qui. così»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
         "watch": "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",

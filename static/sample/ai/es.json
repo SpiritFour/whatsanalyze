@@ -76,16 +76,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como sus mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -112,34 +108,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -148,17 +135,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella le cuenta a Leo que le dijo que estaba pillada, teme que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma le manda a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La próxima vez que un plan se tambalee, escribe una línea enseguida, antes de que el otro esté esperando.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre ellos, este número baja primero.",
@@ -171,22 +148,15 @@
       "answerWhy": [
         {
           "point": "El aviso llega tarde: el 9 de abril Emma ya llevaba una hora esperando.",
-          "cites": [
-            "m1423"
-          ]
+          "cites": ["m1423"]
         },
         {
           "point": "La solución ya está sobre la mesa: Leo prometió escribir cuando llegue tarde.",
-          "cites": [
-            "m1879"
-          ]
+          "cites": ["m1879"]
         },
         {
           "point": "Decirlo claro funciona mejor que poner a prueba: la frase sincera de Emma tuvo una respuesta sincera el mismo día.",
-          "cites": [
-            "m2259",
-            "m2260"
-          ]
+          "cites": ["m2259", "m2260"]
         }
       ],
       "answerShort": "Decidlo en cuanto un plan se tambalee, antes de que el otro esté esperando.",
@@ -256,16 +226,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como sus mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -292,34 +258,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -328,17 +285,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella le cuenta a Leo que le dijo que estaba pillada, teme que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma le manda a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La próxima vez que un plan se tambalee, escribe una línea enseguida, antes de que el otro esté esperando.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre ellos, este número baja primero.",
@@ -351,23 +298,15 @@
       "answerWhy": [
         {
           "point": "Los motivos de Leo son ciertos, pero cada uno solo explica esa noche.",
-          "cites": [
-            "m1422",
-            "m1837"
-          ]
+          "cites": ["m1422", "m1837"]
         },
         {
           "point": "Lo que dice Emma vale para todas: se trata del patrón, no de la excusa.",
-          "cites": [
-            "m1566",
-            "m1838"
-          ]
+          "cites": ["m1566", "m1838"]
         },
         {
           "point": "Al final, el propio Leo le da la razón.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Ninguno gana por puntos, porque discuten sobre cosas distintas.",
@@ -437,16 +376,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como sus mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -473,34 +408,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -509,17 +435,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella le cuenta a Leo que le dijo que estaba pillada, teme que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma le manda a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La próxima vez que un plan se tambalee, escribe una línea enseguida, antes de que el otro esté esperando.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre ellos, este número baja primero.",
@@ -532,22 +448,15 @@
       "answerWhy": [
         {
           "point": "La respuesta típica de Leo pasó de 17 minutos a 3 horas; la de Emma, solo de 4 a 10 minutos.",
-          "cites": [
-            "m2193"
-          ]
+          "cites": ["m2193"]
         },
         {
           "point": "Emma nota la diferencia y lo dice.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "El esfuerzo de Leo se ve en lo que hace: movió una reunión por Lisboa y le hizo una llave.",
-          "cites": [
-            "m1569",
-            "m950"
-          ]
+          "cites": ["m1569", "m950"]
         }
       ],
       "answerShort": "Emma, y últimamente un poco más que antes.",
@@ -617,16 +526,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como sus mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -653,34 +558,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -689,17 +585,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella le cuenta a Leo que le dijo que estaba pillada, teme que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma le manda a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "La próxima vez que un plan se tambalee, escribe una línea enseguida, antes de que el otro esté esperando.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre ellos, este número baja primero.",
@@ -712,21 +598,15 @@
       "answerWhy": [
         {
           "point": "Fue el primero en decir que te quiere.",
-          "cites": [
-            "m639"
-          ]
+          "cites": ["m639"]
         },
         {
           "point": "Se acuerda de las pequeñas cosas que le cuentas.",
-          "cites": [
-            "m1078"
-          ]
+          "cites": ["m1078"]
         },
         {
           "point": "Le importas, y sabe que ahora mismo no lo demuestra bien.",
-          "cites": [
-            "m2260"
-          ]
+          "cites": ["m2260"]
         }
       ],
       "answerShort": "Sí, el chat muestra sentimientos reales de Leo, incluso ahora.",
@@ -796,16 +676,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -832,34 +708,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -868,17 +735,7 @@
         "En un turno de noche, un paciente te pide matrimonio. Le cuentas a Leo que le dijiste que estabas pillada, temes que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa le mandas a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Mañana dile a Leo una cosa pequeña con la que sentirías que piensa en ti, como un mensaje durante el día.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre vosotros, este número baja primero.",
@@ -891,22 +748,15 @@
       "answerWhy": [
         {
           "point": "Cuando te quedas callado, ella pregunta en vez de alejarse.",
-          "cites": [
-            "m2197"
-          ]
+          "cites": ["m2197"]
         },
         {
           "point": "Lo que le duele es tener demasiado poco de ti, no demasiado.",
-          "cites": [
-            "m1571",
-            "m2070"
-          ]
+          "cites": ["m1571", "m2070"]
         },
         {
           "point": "Cuando en octubre le propusiste tortitas, dijo que sí un minuto después.",
-          "cites": [
-            "m2300"
-          ]
+          "cites": ["m2300"]
         }
       ],
       "answerShort": "Clarísimamente, sí.",
@@ -976,16 +826,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma de tu balcón se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1012,34 +858,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1048,17 +885,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella te cuenta que le dijo que estaba pillada, teme que haya sido demasiado pronto, y tú respondes: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma te manda las fotos sentada justo a tu lado, «de copia de seguridad», y tú escribes: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Elige una noche de esta semana, apúntala en el calendario y no la muevas por trabajo.",
         "watch": "Tu respuesta típica: si las cosas mejoran entre vosotros, este número baja primero.",
@@ -1071,27 +898,19 @@
       "answerWhy": [
         {
           "point": "La respuesta típica de Leo pasó de 17 minutos a 3 horas, y el motivo que da es el trabajo.",
-          "cites": [
-            "m2200"
-          ]
+          "cites": ["m2200"]
         },
         {
           "point": "En septiembre pasaste cinco días sin saber de él.",
-          "cites": [
-            "m2257"
-          ]
+          "cites": ["m2257"]
         },
         {
           "point": "Quiere hablar de vosotros y no ha dicho por qué.",
-          "cites": [
-            "m2327"
-          ]
+          "cites": ["m2327"]
         },
         {
           "point": "Buena señal: él mismo ve el patrón y quiere cambiarlo.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "En parte sí, y ya lo has nombrado.",
@@ -1161,16 +980,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1197,34 +1012,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1233,17 +1039,7 @@
         "En un turno de noche, un paciente te pide matrimonio. Le cuentas a Leo que le dijiste que estabas pillada, temes que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa le mandas a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Mañana dile a Leo una cosa pequeña con la que sentirías que piensa en ti, como un mensaje durante el día.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre vosotros, este número baja primero.",
@@ -1256,27 +1052,19 @@
       "answerWhy": [
         {
           "point": "Para ella no se trata de una noche, sino de cuántas veces pasa.",
-          "cites": [
-            "m1840"
-          ]
+          "cites": ["m1840"]
         },
         {
           "point": "Otra disculpa, por sí sola, ya no bastará.",
-          "cites": [
-            "m2068"
-          ]
+          "cites": ["m2068"]
         },
         {
           "point": "Echa de menos que pienses en ella durante el día.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "Buena señal: todavía se alegra de saber de ti.",
-          "cites": [
-            "m2298"
-          ]
+          "cites": ["m2298"]
         }
       ],
       "answerShort": "Sí, y conviene tomárselo en serio antes de mañana.",
@@ -1346,16 +1134,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma de tu balcón se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1382,34 +1166,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1418,17 +1193,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella te cuenta que le dijo que estaba pillada, teme que haya sido demasiado pronto, y tú respondes: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma te manda las fotos sentada justo a tu lado, «de copia de seguridad», y tú escribes: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Elige una noche de esta semana, apúntala en el calendario y no la muevas por trabajo.",
         "watch": "Tu respuesta típica: si las cosas mejoran entre vosotros, este número baja primero.",
@@ -1441,21 +1206,15 @@
       "answerWhy": [
         {
           "point": "Gerald es una de vuestras bromas más antiguas, ya del primer mes.",
-          "cites": [
-            "m157"
-          ]
+          "cites": ["m157"]
         },
         {
           "point": "Puso mucho cariño en Lisboa, lista incluida.",
-          "cites": [
-            "m1285"
-          ]
+          "cites": ["m1285"]
         },
         {
           "point": "Está agotado: una noche fácil ayuda más que una gran sorpresa.",
-          "cites": [
-            "m2258"
-          ]
+          "cites": ["m2258"]
         }
       ],
       "answerShort": "Algo que devuelva a Leo a vuestro mundo compartido, no algo caro.",
@@ -1525,16 +1284,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1561,34 +1316,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1597,17 +1343,7 @@
         "En un turno de noche, un paciente te pide matrimonio. Le cuentas a Leo que le dijiste que estabas pillada, temes que haya sido demasiado pronto, y él responde: «no. me gusta. mucho ❤️».",
         "En Lisboa le mandas a Leo las fotos sentada justo a su lado, «de copia de seguridad», y él escribe: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Mañana dile a Leo una cosa pequeña con la que sentirías que piensa en ti, como un mensaje durante el día.",
         "watch": "La respuesta típica de Leo: si las cosas mejoran entre vosotros, este número baja primero.",
@@ -1620,21 +1356,15 @@
       "answerWhy": [
         {
           "point": "Las flores amarillas la emocionaron porque te habías acordado.",
-          "cites": [
-            "m1077"
-          ]
+          "cites": ["m1077"]
         },
         {
           "point": "Quiere que tú quieras estar: una cita que cumples también es un regalo.",
-          "cites": [
-            "m2070"
-          ]
+          "cites": ["m2070"]
         },
         {
           "point": "Lisboa es la cercanía que quería llevarse a casa.",
-          "cites": [
-            "m1666"
-          ]
+          "cites": ["m1666"]
         }
       ],
       "answerShort": "Otra vez flores amarillas.",
@@ -1704,16 +1434,12 @@
         {
           "title": "Gerald, la paloma",
           "description": "La paloma de tu balcón se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1740,34 +1466,25 @@
         {
           "title": "Quién escribe primero",
           "description": "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La misma pelea, cuatro veces",
           "description": "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Reconciliarse con tortitas",
           "description": "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "El humor como pegamento",
           "description": "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1776,17 +1493,7 @@
         "En un turno de noche, un paciente le pide matrimonio a Emma. Ella te cuenta que le dijo que estaba pillada, teme que haya sido demasiado pronto, y tú respondes: «no. me gusta. mucho ❤️».",
         "En Lisboa, Emma te manda las fotos sentada justo a tu lado, «de copia de seguridad», y tú escribes: «te quiero aquí. así»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Elige una noche de esta semana, apúntala en el calendario y no la muevas por trabajo.",
         "watch": "Tu respuesta típica: si las cosas mejoran entre vosotros, este número baja primero.",

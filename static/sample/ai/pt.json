@@ -76,16 +76,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os melhores dias deles: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -112,34 +108,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -148,17 +135,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Da próxima vez que um plano vacilar, envie logo uma linha, antes de o outro estar à espera.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre eles, este número desce primeiro.",
@@ -171,22 +148,15 @@
       "answerWhy": [
         {
           "point": "O aviso chega tarde: a 9 de abril a Emma já estava à espera há uma hora.",
-          "cites": [
-            "m1423"
-          ]
+          "cites": ["m1423"]
         },
         {
           "point": "A solução já está em cima da mesa: o Leo prometeu escrever quando se atrasar.",
-          "cites": [
-            "m1879"
-          ]
+          "cites": ["m1879"]
         },
         {
           "point": "Dizê-lo às claras funciona melhor do que testar: a frase sincera da Emma teve uma resposta sincera no mesmo dia.",
-          "cites": [
-            "m2259",
-            "m2260"
-          ]
+          "cites": ["m2259", "m2260"]
         }
       ],
       "answerShort": "Digam-no assim que um plano vacilar, antes de o outro estar à espera.",
@@ -256,16 +226,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os melhores dias deles: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -292,34 +258,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -328,17 +285,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Da próxima vez que um plano vacilar, envie logo uma linha, antes de o outro estar à espera.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre eles, este número desce primeiro.",
@@ -351,23 +298,15 @@
       "answerWhy": [
         {
           "point": "As razões do Leo são verdadeiras, mas cada uma só explica aquela noite.",
-          "cites": [
-            "m1422",
-            "m1837"
-          ]
+          "cites": ["m1422", "m1837"]
         },
         {
           "point": "O argumento da Emma vale para todas: trata-se do padrão, não da desculpa.",
-          "cites": [
-            "m1566",
-            "m1838"
-          ]
+          "cites": ["m1566", "m1838"]
         },
         {
           "point": "No fim, o próprio Leo dá-lhe razão.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Nenhum ganha aos pontos, porque estão a discutir coisas diferentes.",
@@ -437,16 +376,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os melhores dias deles: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -473,34 +408,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -509,17 +435,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Da próxima vez que um plano vacilar, envie logo uma linha, antes de o outro estar à espera.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre eles, este número desce primeiro.",
@@ -532,22 +448,15 @@
       "answerWhy": [
         {
           "point": "A resposta típica do Leo passou de 17 minutos para 3 horas; a da Emma, só de 4 para 10 minutos.",
-          "cites": [
-            "m2193"
-          ]
+          "cites": ["m2193"]
         },
         {
           "point": "A Emma sente a diferença e di-lo.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "O esforço do Leo vê-se no que faz: mudou uma reunião por causa de Lisboa e fez-lhe uma chave.",
-          "cites": [
-            "m1569",
-            "m950"
-          ]
+          "cites": ["m1569", "m950"]
         }
       ],
       "answerShort": "A Emma, e ultimamente um pouco mais do que antes.",
@@ -617,16 +526,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os melhores dias deles: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -653,34 +558,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -689,17 +585,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Da próxima vez que um plano vacilar, envie logo uma linha, antes de o outro estar à espera.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre eles, este número desce primeiro.",
@@ -712,21 +598,15 @@
       "answerWhy": [
         {
           "point": "Foi o primeiro a dizer que a ama.",
-          "cites": [
-            "m639"
-          ]
+          "cites": ["m639"]
         },
         {
           "point": "Lembra-se das pequenas coisas que lhe conta.",
-          "cites": [
-            "m1078"
-          ]
+          "cites": ["m1078"]
         },
         {
           "point": "Gosta de si, e sabe que neste momento não o mostra bem.",
-          "cites": [
-            "m2260"
-          ]
+          "cites": ["m2260"]
         }
       ],
       "answerShort": "Sim, a conversa mostra sentimentos verdadeiros do Leo, mesmo agora.",
@@ -796,16 +676,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os vossos melhores dias: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -832,34 +708,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -868,17 +735,7 @@
         "Num turno da noite, um doente pede-a em casamento. Conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Amanhã, diga ao Leo uma coisa pequena que a faria sentir que ele pensa em si, como uma mensagem durante o dia.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre vocês, este número desce primeiro.",
@@ -891,22 +748,15 @@
       "answerWhy": [
         {
           "point": "Quando fica calado, ela pergunta em vez de se afastar.",
-          "cites": [
-            "m2197"
-          ]
+          "cites": ["m2197"]
         },
         {
           "point": "O que a magoa é ter pouco de si, não demasiado.",
-          "cites": [
-            "m1571",
-            "m2070"
-          ]
+          "cites": ["m1571", "m2070"]
         },
         {
           "point": "Quando propôs panquecas em outubro, ela disse que sim um minuto depois.",
-          "cites": [
-            "m2300"
-          ]
+          "cites": ["m2300"]
         }
       ],
       "answerShort": "Claramente, sim.",
@@ -976,16 +826,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da sua varanda torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os vossos melhores dias: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1012,34 +858,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1048,17 +885,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta-lhe que disse que estava comprometida, receia que tenha sido cedo demais, e você responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia-lhe as fotos sentada mesmo ao seu lado, «como cópia de segurança», e você escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Escolha uma noite desta semana, marque-a no calendário e não a mude por causa do trabalho.",
         "watch": "A sua resposta típica: se as coisas melhorarem entre vocês, este número desce primeiro.",
@@ -1071,27 +898,19 @@
       "answerWhy": [
         {
           "point": "A resposta típica do Leo passou de 17 minutos para 3 horas, e a razão que ele dá é o trabalho.",
-          "cites": [
-            "m2200"
-          ]
+          "cites": ["m2200"]
         },
         {
           "point": "Em setembro passou cinco dias sem notícias dele.",
-          "cites": [
-            "m2257"
-          ]
+          "cites": ["m2257"]
         },
         {
           "point": "Ele quer falar sobre vocês e não disse porquê.",
-          "cites": [
-            "m2327"
-          ]
+          "cites": ["m2327"]
         },
         {
           "point": "Bom sinal: ele próprio vê o padrão e quer mudá-lo.",
-          "cites": [
-            "m1843"
-          ]
+          "cites": ["m1843"]
         }
       ],
       "answerShort": "Em parte, sim, e já lhe deu nome.",
@@ -1161,16 +980,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os vossos melhores dias: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1197,34 +1012,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1233,17 +1039,7 @@
         "Num turno da noite, um doente pede-a em casamento. Conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Amanhã, diga ao Leo uma coisa pequena que a faria sentir que ele pensa em si, como uma mensagem durante o dia.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre vocês, este número desce primeiro.",
@@ -1256,27 +1052,19 @@
       "answerWhy": [
         {
           "point": "Para ela não se trata de uma noite, mas de quantas vezes acontece.",
-          "cites": [
-            "m1840"
-          ]
+          "cites": ["m1840"]
         },
         {
           "point": "Mais um pedido de desculpa, só por si, já não chega.",
-          "cites": [
-            "m2068"
-          ]
+          "cites": ["m2068"]
         },
         {
           "point": "Ela tem saudades de que pense nela durante o dia.",
-          "cites": [
-            "m2259"
-          ]
+          "cites": ["m2259"]
         },
         {
           "point": "Bom sinal: ela ainda gosta de ter notícias suas.",
-          "cites": [
-            "m2298"
-          ]
+          "cites": ["m2298"]
         }
       ],
       "answerShort": "Sim, e vale a pena levar isto a sério antes de amanhã.",
@@ -1346,16 +1134,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da sua varanda torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os vossos melhores dias: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1382,34 +1166,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1418,17 +1193,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta-lhe que disse que estava comprometida, receia que tenha sido cedo demais, e você responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia-lhe as fotos sentada mesmo ao seu lado, «como cópia de segurança», e você escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Escolha uma noite desta semana, marque-a no calendário e não a mude por causa do trabalho.",
         "watch": "A sua resposta típica: se as coisas melhorarem entre vocês, este número desce primeiro.",
@@ -1441,21 +1206,15 @@
       "answerWhy": [
         {
           "point": "O Gerald é uma das vossas piadas mais antigas, logo do primeiro mês.",
-          "cites": [
-            "m157"
-          ]
+          "cites": ["m157"]
         },
         {
           "point": "Ele pôs muito carinho em Lisboa, lista incluída.",
-          "cites": [
-            "m1285"
-          ]
+          "cites": ["m1285"]
         },
         {
           "point": "Ele está esgotado: uma noite tranquila ajuda mais do que uma grande surpresa.",
-          "cites": [
-            "m2258"
-          ]
+          "cites": ["m2258"]
         }
       ],
       "answerShort": "Algo que traga o Leo de volta ao vosso mundo, não algo caro.",
@@ -1525,16 +1284,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da varanda do Leo torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os vossos melhores dias: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1561,34 +1316,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1597,17 +1343,7 @@
         "Num turno da noite, um doente pede-a em casamento. Conta ao Leo que lhe disse que estava comprometida, receia que tenha sido cedo demais, e ele responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, envia as fotos ao Leo sentada mesmo ao lado dele, «como cópia de segurança», e ele escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Amanhã, diga ao Leo uma coisa pequena que a faria sentir que ele pensa em si, como uma mensagem durante o dia.",
         "watch": "A resposta típica do Leo: se as coisas melhorarem entre vocês, este número desce primeiro.",
@@ -1620,21 +1356,15 @@
       "answerWhy": [
         {
           "point": "As flores amarelas tocaram-na porque se tinha lembrado.",
-          "cites": [
-            "m1077"
-          ]
+          "cites": ["m1077"]
         },
         {
           "point": "Ela quer que queira estar lá: um encontro que cumpre também é um presente.",
-          "cites": [
-            "m2070"
-          ]
+          "cites": ["m2070"]
         },
         {
           "point": "Lisboa é a proximidade que ela queria levar para casa.",
-          "cites": [
-            "m1666"
-          ]
+          "cites": ["m1666"]
         }
       ],
       "answerShort": "Flores amarelas outra vez.",
@@ -1704,16 +1434,12 @@
         {
           "title": "Gerald, o pombo",
           "description": "O pombo da sua varanda torna-se uma personagem fixa: julga os pequenos-almoços, tem padrões para o café e desaparece durante um tempo antes de voltar em outubro, «com ar mais velho».",
-          "cites": [
-            "m160"
-          ]
+          "cites": ["m160"]
         },
         {
           "title": "Lisboa",
           "description": "Reservada em março, contada ao dia durante semanas e lembrada como os vossos melhores dias: onze pastéis de nata, um elétrico que sobe na vertical e «amo-te aqui. assim».",
-          "cites": [
-            "m1664"
-          ]
+          "cites": ["m1664"]
         }
       ],
       "people": [
@@ -1740,34 +1466,25 @@
         {
           "title": "Quem escreve primeiro",
           "description": "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
-          "cites": [
-            "m2255"
-          ],
+          "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "A mesma discussão, quatro vezes",
           "description": "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
-          "cites": [
-            "m2062"
-          ],
+          "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Fazer as pazes com panquecas",
           "description": "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
-          "cites": [
-            "m1428",
-            "m2299"
-          ],
+          "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "O humor como cola",
           "description": "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
-          "cites": [
-            "m2297"
-          ],
+          "cites": ["m2297"],
           "badge": "weekly"
         }
       ],
@@ -1776,17 +1493,7 @@
         "Num turno da noite, um doente pede a Emma em casamento. Ela conta-lhe que disse que estava comprometida, receia que tenha sido cedo demais, e você responde: «não. gosto disso. muito ❤️».",
         "Em Lisboa, a Emma envia-lhe as fotos sentada mesmo ao seu lado, «como cópia de segurança», e você escreve: «amo-te aqui. assim»."
       ],
-      "highlightCites": [
-        [
-          "m2"
-        ],
-        [
-          "m372"
-        ],
-        [
-          "m1662"
-        ]
-      ],
+      "highlightCites": [["m2"], ["m372"], ["m1662"]],
       "nextSteps": {
         "try": "Escolha uma noite desta semana, marque-a no calendário e não a mude por causa do trabalho.",
         "watch": "A sua resposta típica: se as coisas melhorarem entre vocês, este número desce primeiro.",
