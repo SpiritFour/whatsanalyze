@@ -8,7 +8,7 @@
       :picture="picture ?? null"
       :state="cover"
       :vibe="insights.vibe"
-      :people="insights.people.map((p) => p.name)"
+      :people="names"
       :written="written"
       :shareable="shareable"
       :failed="failed"
@@ -30,43 +30,16 @@
 
     <!-- What the AI wrote carries its language, so it reads in its own
          direction and script whatever the page's locale -->
-    <div
-      v-if="insights.answer"
-      class="report-card report-answer"
-      v-bind="written"
-    >
-      <span v-if="report.question" class="mono-label report-answer__q">
-        {{ report.question }}
-      </span>
-      <p>{{ insights.answer }}</p>
-      <!-- Why: the full reading's reasons, each with the messages behind it -->
-      <template v-if="why.length">
-        <span class="report-sub mono-label">{{ t("toolsAi.whyTitle") }}</span>
-        <ul class="report-why">
-          <li v-for="(w, i) in why" :key="i">
-            {{ w.point }}
-            <AiQuotes
-              :ids="w.cites"
-              :quotes="report.quotes"
-              :me="me"
-              :live="live"
-              @open="openQuote($event, 'answer')"
-            />
-          </li>
-        </ul>
-      </template>
-      <NuxtLink
-        v-else-if="named && teasers?.why"
-        :to="subscribeLink"
-        class="report-lockline"
-        @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
-      >
-        <AppIcon name="mdi-lock-outline" size="14" />
-        {{ t("toolsAi.lockedWhy", { n: teasers.why.points }) }} ·
-        {{ quoted(teasers.why.quotes) }}
-      </NuxtLink>
-    </div>
-
+    <!-- A reading without the answer in one line (on-device, or from before
+         the charts) opens with the whole answer -->
+    <AiAnswer
+      v-if="insights.answer && !insights.answerShort"
+      :report="report"
+      :live="live"
+      :me="me"
+      :written="written"
+      @quote="openQuote($event, 'answer')"
+    />
     <div class="report-card report-summary">
       <span v-if="insights.vibe" class="vibe-pill" v-bind="written">
         <AppIcon name="mdi-creation-outline" size="16" />
@@ -76,10 +49,61 @@
       <p v-if="coverageText" class="report-coverage mono-label">
         {{ coverageText }}
       </p>
+      <div v-if="insights.answerShort" class="report-short" v-bind="written">
+        <span v-if="report.question" class="mono-label report-short__q">
+          {{ report.question }}
+        </span>
+        <p>
+          <b>{{ insights.answerShort }}</b>
+          {{ " " }}
+          <button
+            v-if="insights.answer"
+            type="button"
+            class="report-short__more"
+            @click="toAnswer"
+          >
+            {{ t("toolsAi.answerFull") }} ↓
+          </button>
+        </p>
+      </div>
     </div>
+
+    <template v-if="report.facts && charts">
+      <StoryTimeline
+        v-if="charts.timeline"
+        :story="insights.timeline"
+        :facts="report.facts"
+        :charts="charts"
+        :around="report.moments"
+        :locked="!!report.locked"
+        :written="written"
+      />
+      <!-- A free preview: the way to the full report, right after the
+           first chart -->
+      <div v-if="report.locked" class="report-unlock">
+        <LandingButton
+          :to="subscribeLink"
+          @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+        >
+          {{ t("toolsAi.lockedButton") }}
+        </LandingButton>
+      </div>
+      <MoodChart
+        v-if="charts.mood"
+        :mood="charts.mood"
+        :caption="insights.captions?.mood"
+        :locked="!!report.locked"
+        :written="written"
+      />
+    </template>
 
     <template v-if="insights.people.length || locked.people">
       <h3 class="report-heading">{{ t("toolsAi.peopleTitle") }}</h3>
+      <PairScore
+        v-if="charts?.score"
+        :charts="charts"
+        :people="report.facts!.people"
+      />
       <div class="report-grid">
         <div
           v-for="p in insights.people"
@@ -88,13 +112,27 @@
           v-bind="written"
         >
           <div class="person-head">
-            <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
+            <span
+              class="avatar-circle"
+              :style="{ background: colorOf(p.name) }"
+              >{{ p.name.charAt(0) }}</span
+            >
             <div>
               <strong>{{ p.name }}</strong>
               <span class="mono-label person-role">{{ cap(p.role) }}</span>
             </div>
           </div>
           <p>{{ p.style }}</p>
+          <p
+            v-if="attachment(p)"
+            class="person-attachment"
+            :style="{ background: `${colorOf(p.name)}1f` }"
+          >
+            <b>{{ attachment(p) }}</b>
+            <template v-if="p.attachmentLine">
+              · {{ p.attachmentLine }}</template
+            >
+          </p>
         </div>
         <NuxtLink
           v-for="n in locked.people"
@@ -106,9 +144,11 @@
             class="person-head report-named"
             v-bind="written"
           >
-            <span class="avatar-circle">{{
-              teaserPerson(n - 1)!.name.charAt(0)
-            }}</span>
+            <span
+              class="avatar-circle"
+              :style="{ background: colorOf(teaserPerson(n - 1)!.name) }"
+              >{{ teaserPerson(n - 1)!.name.charAt(0) }}</span
+            >
             <div>
               <strong>{{ teaserPerson(n - 1)!.name }}</strong>
               <span class="mono-label person-role">{{
@@ -128,12 +168,31 @@
           <AppIcon v-else name="mdi-lock-outline" class="report-locked__icon" />
         </NuxtLink>
       </div>
+      <TextingScales
+        v-if="charts?.scales"
+        :people="report.facts!.people"
+        :scales="charts.scales"
+        :read="
+          insights.people.length ? insights.people : (teasers?.people ?? [])
+        "
+      />
     </template>
 
     <template v-for="section in sections" :key="section.key">
       <template v-if="section.items.length || locked[section.key]">
         <h3 class="report-heading">{{ t(section.title) }}</h3>
-        <div class="report-grid">
+        <BalanceBoard
+          v-if="section.key === 'dynamics' && charts?.balance"
+          :rows="charts.balance"
+          :people="report.facts!.people"
+          :caption="insights.captions?.balance"
+          :locked="!!report.locked"
+          :written="written"
+        />
+        <div
+          class="report-grid"
+          :class="{ 'report-grid--two': section.key === 'dynamics' }"
+        >
           <div
             v-for="(item, i) in section.items"
             :key="item.title"
@@ -143,7 +202,12 @@
             <strong>{{ item.title }}</strong>
             <p>{{ item.description }}</p>
             <AiFactBadge
-              v-if="section.key === 'dynamics' && badges[i] && report.facts"
+              v-if="
+                section.key === 'dynamics' &&
+                badges[i] &&
+                report.facts &&
+                !charts?.balance
+              "
               :kind="badges[i]!"
               :facts="report.facts"
             />
@@ -182,6 +246,102 @@
             </template>
           </NuxtLink>
         </div>
+      </template>
+
+      <!-- Between how they interact and what they talk about: what changed,
+           the whole answer, what to do with it, and asking on -->
+      <template v-if="section.key === 'dynamics'">
+        <ChangedLately
+          v-if="charts && report.facts!.weekly.earlier !== null"
+          :facts="report.facts!"
+        />
+        <AiAnswer
+          v-if="insights.answer && insights.answerShort"
+          ref="fullAnswer"
+          :report="report"
+          :live="live"
+          :me="me"
+          :written="written"
+          @quote="openQuote($event, 'answer')"
+        >
+          <NuxtLink
+            v-if="named && teasers?.why"
+            :to="subscribeLink"
+            class="report-lockline"
+            @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+          >
+            <AppIcon name="mdi-lock-outline" size="14" />
+            {{ t("toolsAi.lockedWhy", { n: teasers.why.points }) }} ·
+            {{ quoted(teasers.why.quotes) }}
+          </NuxtLink>
+        </AiAnswer>
+        <!-- What to do with this: one thing to try, one to ask, one to watch -->
+        <template v-if="steps">
+          <h3 class="report-heading">{{ t("toolsAi.nextStepsTitle") }}</h3>
+          <div class="report-card report-steps">
+            <div class="step">
+              <span class="step__kind step__kind--try">{{
+                t("toolsAi.stepTry")
+              }}</span>
+              <p v-bind="written">{{ steps.try }}</p>
+            </div>
+            <div class="step">
+              <span class="step__kind step__kind--ask">{{
+                t("toolsAi.stepAsk")
+              }}</span>
+              <p v-bind="written">“{{ steps.ask }}”</p>
+              <button
+                v-if="live"
+                type="button"
+                class="step__btn"
+                data-testid="reading-ask-coach"
+                @click="askCoach"
+              >
+                {{ t("toolsAi.stepAsk") }} ›
+              </button>
+            </div>
+            <div class="step">
+              <span class="step__kind step__kind--watch">{{
+                t("toolsAi.stepWatch")
+              }}</span>
+              <p v-bind="written">{{ steps.watch }}</p>
+              <!-- A number a card above already draws: one line here -->
+              <AiFactBadge
+                v-if="steps.watchBadge !== 'none' && report.facts"
+                :kind="steps.watchBadge"
+                :facts="report.facts"
+                :compact="
+                  !!charts?.balance || badges.includes(steps.watchBadge)
+                "
+              />
+              <template v-if="live && !sample">
+                <p v-if="reminded" class="step__done" role="status">
+                  {{ t("toolsAi.remindDone") }}
+                </p>
+                <button
+                  v-else
+                  type="button"
+                  class="step__btn step__btn--outline"
+                  data-testid="reading-remind"
+                  @click="remind"
+                >
+                  <AppIcon name="mdi-bell-outline" size="16" />
+                  {{ t("toolsAi.remindButton") }}
+                </button>
+              </template>
+            </div>
+          </div>
+        </template>
+        <NuxtLink v-else-if="named && teasers?.steps" v-bind="lockedLink">
+          <strong class="report-named">{{
+            t("toolsAi.nextStepsTitle")
+          }}</strong>
+          <span class="report-lockline">
+            <AppIcon name="mdi-lock-outline" size="14" />
+            {{ t("toolsAi.lockedSteps") }}
+          </span>
+        </NuxtLink>
+        <slot name="coach" />
       </template>
     </template>
 
@@ -228,69 +388,6 @@
       </NuxtLink>
     </template>
 
-    <!-- What to do with this: one thing to try, one to ask, one to watch -->
-    <template v-if="steps">
-      <h3 class="report-heading">{{ t("toolsAi.nextStepsTitle") }}</h3>
-      <div class="report-card report-steps">
-        <div class="step">
-          <span class="step__kind step__kind--try">{{
-            t("toolsAi.stepTry")
-          }}</span>
-          <p v-bind="written">{{ steps.try }}</p>
-        </div>
-        <div class="step">
-          <span class="step__kind step__kind--ask">{{
-            t("toolsAi.stepAsk")
-          }}</span>
-          <p v-bind="written">“{{ steps.ask }}”</p>
-          <button
-            v-if="live"
-            type="button"
-            class="step__btn"
-            data-testid="reading-ask-coach"
-            @click="askCoach"
-          >
-            {{ t("toolsAi.stepAsk") }} ›
-          </button>
-        </div>
-        <div class="step">
-          <span class="step__kind step__kind--watch">{{
-            t("toolsAi.stepWatch")
-          }}</span>
-          <p v-bind="written">{{ steps.watch }}</p>
-          <!-- A number a card above already draws: one line here -->
-          <AiFactBadge
-            v-if="steps.watchBadge !== 'none' && report.facts"
-            :kind="steps.watchBadge"
-            :facts="report.facts"
-            :compact="badges.includes(steps.watchBadge)"
-          />
-          <template v-if="live && !sample">
-            <p v-if="reminded" class="step__done" role="status">
-              {{ t("toolsAi.remindDone") }}
-            </p>
-            <button
-              v-else
-              type="button"
-              class="step__btn step__btn--outline"
-              data-testid="reading-remind"
-              @click="remind"
-            >
-              <AppIcon name="mdi-bell-outline" size="16" />
-              {{ t("toolsAi.remindButton") }}
-            </button>
-          </template>
-        </div>
-      </div>
-    </template>
-    <NuxtLink v-else-if="named && teasers?.steps" v-bind="lockedLink">
-      <strong class="report-named">{{ t("toolsAi.nextStepsTitle") }}</strong>
-      <span class="report-lockline">
-        <AppIcon name="mdi-lock-outline" size="14" />
-        {{ t("toolsAi.lockedSteps") }}
-      </span>
-    </NuxtLink>
-
     <!-- A free preview: what the full report adds, and how to get it -->
     <div v-if="report.locked" class="report-card report-locked">
       <AppIcon name="mdi-lock-outline" size="28" color="#818cf8" />
@@ -315,8 +412,16 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import type { ComponentPublicInstance } from "vue";
 import type { AiReport } from "~/utils/ai/report";
 import { namesLocks } from "~/utils/ai/previewTest";
+import { PERSON_COLORS } from "~/utils/ai/chartFacts";
+import StoryTimeline from "~/components/ai/charts/StoryTimeline.vue";
+import MoodChart from "~/components/ai/charts/MoodChart.vue";
+import ChangedLately from "~/components/ai/charts/ChangedLately.vue";
+import BalanceBoard from "~/components/ai/charts/BalanceBoard.vue";
+import PairScore from "~/components/ai/charts/PairScore.vue";
+import TextingScales from "~/components/ai/charts/TextingScales.vue";
 
 /** Reminders opted into, until there is a way to send them. */
 const REMINDERS_KEY = "ai-reading-reminders";
@@ -377,8 +482,35 @@ const momentQuotes = computed(
 const cap = (text: string) =>
   text.charAt(0).toLocaleUpperCase() + text.slice(1);
 
-/** A reading from before reasons, quotes and steps shows without them. */
-const why = computed(() => insights.value.answerWhy ?? []);
+/** What the charts draw; a reading from before them, or one made on the
+ * device, shows without. */
+const charts = computed(() => props.report.facts?.charts ?? null);
+/** A preview's people are cut to their names and roles (preview.ts). */
+const names = computed(() =>
+  (insights.value.people.length
+    ? insights.value.people
+    : (teasers.value?.people ?? [])
+  ).map((p) => p.name),
+);
+const colorOf = (name: string) =>
+  PERSON_COLORS[
+    charts.value?.score ? props.report.facts!.people.indexOf(name) : 0
+  ] ?? PERSON_COLORS[0];
+const ATTACHMENTS = ["secure", "anxious", "avoidant"];
+/** The style's name in the page's language, between two people only. */
+const attachment = (p: { attachment?: string }) =>
+  charts.value?.score && ATTACHMENTS.includes(p.attachment ?? "")
+    ? t(`toolsAi.attachment_${p.attachment}`)
+    : "";
+
+const fullAnswer = ref<ComponentPublicInstance[]>([]);
+const toAnswer = () =>
+  fullAnswer.value[0]?.$el.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
+
+/** A reading from before the next steps shows without them. */
 const steps = computed(() => {
   const s = insights.value.nextSteps;
   return s?.try && s.ask && s.watch ? s : null;
@@ -527,6 +659,11 @@ const coverageText = computed(() => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
+
+  // Four one-line cards: two and two, never three and one.
+  &--two {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  }
 }
 .report-card {
   background: #fff;
@@ -542,17 +679,23 @@ const coverageText = computed(() => {
     line-height: 1.5;
   }
 }
-.report-answer {
-  border: 2px solid rgba(33, 166, 141, 0.45);
+.report-short {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
 
   &__q {
     font-size: 0.78rem;
     color: #157a67;
   }
-
-  p {
-    font-size: 1.05rem;
+  &__more {
+    color: #147a67;
+    text-decoration: underline;
+    cursor: pointer;
   }
+}
+.report-unlock {
+  justify-self: center;
 }
 .report-coverage {
   font-size: 0.78rem !important;
@@ -583,6 +726,12 @@ const coverageText = computed(() => {
 .person-role {
   font-size: 0.72rem;
   color: rgba(29, 29, 31, 0.55);
+}
+.person-attachment {
+  margin-top: 0.8rem !important;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
 }
 .avatar-circle {
   width: 36px;
@@ -637,20 +786,6 @@ const coverageText = computed(() => {
   inset: 0;
   margin: auto;
   color: #818cf8 !important;
-}
-.report-sub {
-  display: block;
-  margin-top: 0.9rem;
-  font-size: 0.72rem !important;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(29, 29, 31, 0.68);
-}
-.report-why {
-  margin-top: 0.4rem;
-  padding-inline-start: 1.2rem;
-  display: grid;
-  gap: 0.6rem;
 }
 .report-lockline {
   display: flex;

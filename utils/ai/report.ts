@@ -1,4 +1,4 @@
-import type { AiLanguage, ChatInsights } from "~/functions/src/ai/insights";
+import type { AiLanguage, PlacedInsights } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
 
@@ -14,6 +14,36 @@ export interface ReadingQuote {
   t: number;
 }
 
+export type BalanceKey =
+  "starts" | "messages" | "questions" | "sorry" | "laughs";
+
+/** What the charts draw (utils/ai/chartFacts.js). */
+export interface ChartFacts {
+  /** First and last message, in ms. */
+  from: number;
+  to: number;
+  /** Long enough for a line over time. */
+  timeline: boolean;
+  mood: { from: string; laugh: number; warm: number; sorry: number }[] | null;
+  /** Laughs a month. */
+  laughs: { earlier: number; recent: number } | null;
+  /** The first person's share, in percent. */
+  balance:
+    | { key: BalanceKey; now: number; before: number | null; whole: boolean }[]
+    | null;
+  score: {
+    total: number;
+    warmth: { score: number; pct: number };
+    repair: { score: number; n: number; total: number } | null;
+    balance: { score: number; row: BalanceKey } | null;
+  } | null;
+  /** Where each person stands, 0-100. */
+  scales: {
+    reply: Record<string, number | null>;
+    emoji: Record<string, number>;
+  } | null;
+}
+
 export interface ReadingFacts {
   people: string[];
   recentFrom: number;
@@ -23,12 +53,14 @@ export interface ReadingFacts {
   };
   reply: Record<string, { earlier: number | null; recent: number | null }>;
   weekly: { earlier: number | null; recent: number; series: number[] };
+  /** Missing on readings from before the charts. */
+  charts?: ChartFacts;
 }
 
 export interface AiReport {
   kind: "ai";
   version: 1;
-  insights: ChatInsights;
+  insights: PlacedInsights;
   /** The question as the reader asked it, if they asked one. */
   question: string;
   /**
@@ -67,7 +99,9 @@ export interface AiReport {
    * link show them without the chat. Missing before readings cited.
    */
   quotes?: Record<string, ReadingQuote> | null;
-  /** The numbers its badges draw, names in (utils/ai/readingFacts.js). */
+  /** The messages around the story's moments (citations.js momentMessages). */
+  moments?: Record<string, { at: number; messages: ReadingQuote[] }> | null;
+  /** The numbers its badges and charts draw, names in (utils/ai/readingFacts.js). */
   facts?: ReadingFacts | null;
   coverage: {
     total: number;

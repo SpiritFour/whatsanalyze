@@ -4,6 +4,9 @@
  * blurred filler? Split like Wrapped's picture test
  * (utils/wrapped/pictureTest.js): once per device, half and half.
  *
+ * It ended when the preview's charts opened (December 2026): they come with
+ * readable titles, so everyone is in `named`.
+ *
  * - `named`: locked cards show their titles and counts;
  * - `filler`: blurred filler, as before.
  *
@@ -12,9 +15,9 @@
  * set FILLER_SHARE to 0 and change PREVIEW_TEST.
  */
 
-export const PREVIEW_TEST = "ai_preview_named_1";
+export const PREVIEW_TEST = "ai_preview_charts_1";
 /** The share of new visitors who keep the filler. */
-export const FILLER_SHARE = 0.5;
+export const FILLER_SHARE = 0;
 
 const ARM_KEY = "whatsanalyze_ai_preview_test";
 const ARMS = ["named", "filler", "qa_named", "qa_filler"];

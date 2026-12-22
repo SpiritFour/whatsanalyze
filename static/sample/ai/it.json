@@ -9,55 +9,137 @@
     "none": {
       "answer": "",
       "answerWhy": [],
-      "summary": "Una storia d’amore raccontata per messaggi: inizia con una discussione persa sulla pizza all’ananas e un appuntamento al ramen, cresce con una chiave, un Natale dai genitori di Emma e un viaggio a Lisbona, e vive di battute interne su un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le risposte di Leo si accorciano e la chat finisce su un messaggio che non ha ancora avuto risposta.",
+      "answerShort": "",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del compleanno di Emma, il cinema a luglio: ogni volta che un programma salta, Emma dice come la fa sentire e Leo si scusa, finché lei non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le loro riappacificazioni hanno un rituale. Dopo la lite di aprile arriva «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -66,7 +148,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -75,70 +167,159 @@
       }
     },
     "better": {
-      "answer": "Lo schema su cui lavorare è chiaro, e si può sistemare: un programma cambia, nessuno lo sa in tempo e le scuse arrivano dopo la delusione. Il 9 aprile Emma ha aspettato un’ora senza una parola da Leo, e a giugno lui ha promesso di avvisare d’ora in poi. Trasformate quella promessa in una regola che rispettate entrambi: appena un programma vacilla, ditelo prima che l’altro stia aspettando. E dite i bisogni ad alta voce invece di metterli alla prova: la settimana in cui Emma non ha scritto per prima ha mostrato qualcosa a lei, ma dire chiaramente a Leo che cosa le mancava ha ottenuto molto di più. Il suo «possiamo parlare domani?» è l’occasione; andateci con un desiderio concreto a testa, non con un elenco.",
+      "answer": "Lo schema su cui lavorare è chiaro, e si può sistemare: un programma cambia, nessuno lo sa in tempo e le scuse arrivano dopo la delusione. Il 9 aprile Emma ha aspettato un’ora senza una parola da Leo, e a giugno lui ha promesso di avvisare d’ora in poi. Fatene una regola che rispettate entrambi. E dite i bisogni ad alta voce invece di metterli alla prova: la settimana in cui Emma non ha scritto per prima ha mostrato qualcosa a lei, ma dire chiaramente a Leo che cosa le mancava ha ottenuto molto di più. Il suo «possiamo parlare domani?» è l’occasione; andateci con un desiderio concreto a testa, non con un elenco.",
       "answerWhy": [
         {
           "point": "L’avviso arriva tardi: il 9 aprile Emma aspettava già da un’ora.",
-          "cites": ["m1423"]
+          "cites": [
+            "m1423"
+          ]
         },
         {
           "point": "La soluzione è già sul tavolo: Leo ha promesso di scrivere quando è in ritardo.",
-          "cites": ["m1879"]
+          "cites": [
+            "m1879"
+          ]
         },
         {
           "point": "Dirlo chiaramente funziona meglio che mettere alla prova: la frase sincera di Emma ha avuto una risposta sincera lo stesso giorno.",
-          "cites": ["m2259", "m2260"]
+          "cites": [
+            "m2259",
+            "m2260"
+          ]
         }
       ],
-      "summary": "Una storia d’amore raccontata per messaggi: inizia con una discussione persa sulla pizza all’ananas e un appuntamento al ramen, cresce con una chiave, un Natale dai genitori di Emma e un viaggio a Lisbona, e vive di battute interne su un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le risposte di Leo si accorciano e la chat finisce su un messaggio che non ha ancora avuto risposta.",
+      "answerShort": "Ditelo appena un programma vacilla, prima che l’altro stia aspettando.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del compleanno di Emma, il cinema a luglio: ogni volta che un programma salta, Emma dice come la fa sentire e Leo si scusa, finché lei non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le loro riappacificazioni hanno un rituale. Dopo la lite di aprile arriva «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -147,7 +328,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -160,66 +351,156 @@
       "answerWhy": [
         {
           "point": "Le ragioni di Leo sono vere, ma ognuna spiega solo quella sera.",
-          "cites": ["m1422", "m1837"]
+          "cites": [
+            "m1422",
+            "m1837"
+          ]
         },
         {
           "point": "Il punto di Emma vale per tutte: si tratta dello schema, non della scusa.",
-          "cites": ["m1566", "m1838"]
+          "cites": [
+            "m1566",
+            "m1838"
+          ]
         },
         {
           "point": "Alla fine è Leo stesso a darle ragione.",
-          "cites": ["m1843"]
+          "cites": [
+            "m1843"
+          ]
         }
       ],
-      "summary": "Una storia d’amore raccontata per messaggi: inizia con una discussione persa sulla pizza all’ananas e un appuntamento al ramen, cresce con una chiave, un Natale dai genitori di Emma e un viaggio a Lisbona, e vive di battute interne su un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le risposte di Leo si accorciano e la chat finisce su un messaggio che non ha ancora avuto risposta.",
+      "answerShort": "Nessuno vince ai punti, perché discutono di cose diverse.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del compleanno di Emma, il cinema a luglio: ogni volta che un programma salta, Emma dice come la fa sentire e Leo si scusa, finché lei non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le loro riappacificazioni hanno un rituale. Dopo la lite di aprile arriva «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -228,7 +509,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -237,70 +528,159 @@
       }
     },
     "effort": {
-      "answer": "Nei primi mesi è una gara alla pari: scrivono più o meno lo stesso e avviano le conversazioni più o meno ugualmente. Da agosto l’equilibrio si è spostato: Emma avvia quasi quattro conversazioni su cinque, e la risposta tipica di Leo ora arriva dopo circa tre ore invece che dopo 17 minuti. Emma se ne accorge e lo dice, prima «ultimamente sembri così lontano», poi, dopo una settimana passata apposta senza scrivere per prima, che le manca essere nei suoi pensieri. L’impegno di Leo si vede altrove (ha spostato la riunione di Lisbona, le ha fatto una chiave, ed è lui a chiedere di parlare adesso), ma nella chat, ultimamente, è Emma a portare di più.",
+      "answer": "All’inizio è quasi alla pari: scrivono più o meno lo stesso, ed Emma avvia sei conversazioni su dieci. Da agosto l’equilibrio si è spostato: Emma fa quasi tre domande su quattro, e la risposta tipica di Leo ora arriva dopo circa tre ore invece che dopo 17 minuti. Emma se ne accorge e lo dice, prima «ultimamente sembri così lontano», poi, dopo una settimana passata apposta senza scrivere per prima, che le manca essere nei suoi pensieri. L’impegno di Leo si vede altrove (ha spostato la riunione di Lisbona, le ha fatto una chiave, ed è lui a chiedere di parlare adesso), ma nella chat, ultimamente, è Emma a portare di più.",
       "answerWhy": [
         {
           "point": "La risposta tipica di Leo è passata da 17 minuti a 3 ore, quella di Emma solo da 4 a 10 minuti.",
-          "cites": ["m2193"]
+          "cites": [
+            "m2193"
+          ]
         },
         {
           "point": "Emma sente la differenza e lo dice.",
-          "cites": ["m2259"]
+          "cites": [
+            "m2259"
+          ]
         },
         {
           "point": "L’impegno di Leo si vede in quello che fa: ha spostato una riunione per Lisbona e le ha fatto una chiave.",
-          "cites": ["m1569", "m950"]
+          "cites": [
+            "m1569",
+            "m950"
+          ]
         }
       ],
-      "summary": "Una storia d’amore raccontata per messaggi: inizia con una discussione persa sulla pizza all’ananas e un appuntamento al ramen, cresce con una chiave, un Natale dai genitori di Emma e un viaggio a Lisbona, e vive di battute interne su un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le risposte di Leo si accorciano e la chat finisce su un messaggio che non ha ancora avuto risposta.",
+      "answerShort": "Emma, e ultimamente un po’ più di prima.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i loro giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del compleanno di Emma, il cinema a luglio: ogni volta che un programma salta, Emma dice come la fa sentire e Leo si scusa, finché lei non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le loro riappacificazioni hanno un rituale. Dopo la lite di aprile arriva «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -309,7 +689,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei racconta a Leo di avergli detto che è impegnata, teme che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma manda a Leo le foto mentre è seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "La prossima volta che un programma vacilla, scrivi subito una riga, prima che l’altro stia aspettando.",
         "watch": "La risposta tipica di Leo: se tra loro le cose migliorano, questo numero scende per primo.",
@@ -322,66 +712,154 @@
       "answerWhy": [
         {
           "point": "È stato il primo a dire che ti ama.",
-          "cites": ["m639"]
+          "cites": [
+            "m639"
+          ]
         },
         {
           "point": "Si ricorda le piccole cose che gli racconti.",
-          "cites": ["m1078"]
+          "cites": [
+            "m1078"
+          ]
         },
         {
           "point": "Ci tiene a te, e sa che in questo periodo non lo dimostra bene.",
-          "cites": ["m2260"]
+          "cites": [
+            "m2260"
+          ]
         }
       ],
-      "summary": "La tua chat con Leo è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai tuoi genitori e Lisbona, tutto tenuto insieme da un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le sue risposte si accorciano e la chat finisce sul suo messaggio, che aspetta ancora la tua risposta.",
+      "answerShort": "Sì, la chat mostra sentimenti veri da parte di Leo, anche adesso.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvii la maggior parte delle conversazioni, dici chiaramente di cosa hai bisogno («voglio solo essere una priorità ogni tanto») e tieni vive le battute anche quando c’è tensione."
+          "style": "Avvii la maggior parte delle conversazioni, dici chiaramente di cosa hai bisogno («voglio solo essere una priorità ogni tanto») e tieni vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto ne avvii tu quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del tuo compleanno, il cinema a luglio: ogni volta che un programma salta, tu dici come ti fa sentire e lui si scusa, finché non lo dici chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile proponi «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -390,7 +868,17 @@
         "Durante un turno di notte un paziente ti chiede di sposarlo. Racconti a Leo di avergli detto che sei impegnata, temi che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona mandi a Leo le foto mentre sei seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
         "watch": "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -403,66 +891,155 @@
       "answerWhy": [
         {
           "point": "Quando ti chiudi nel silenzio, lei chiede invece di allontanarsi.",
-          "cites": ["m2197"]
+          "cites": [
+            "m2197"
+          ]
         },
         {
           "point": "Quello che la ferisce è avere troppo poco di te, non troppo.",
-          "cites": ["m1571", "m2070"]
+          "cites": [
+            "m1571",
+            "m2070"
+          ]
         },
         {
           "point": "Quando a ottobre hai proposto i pancake, ha detto sì un minuto dopo.",
-          "cites": ["m2300"]
+          "cites": [
+            "m2300"
+          ]
         }
       ],
-      "summary": "La tua chat con Emma è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai suoi genitori e Lisbona, tutto tenuto insieme dal tuo piccione Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le tue risposte si accorciano e la chat finisce sul tuo messaggio che le chiede di parlare.",
+      "answerShort": "Chiaramente sì.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Sei divertente e tenero quando ci sei («mi ricordo tutto quello che mi dici») e, ultimamente, scrivi molto meno: spesso una parola, spesso ore dopo."
+          "style": "Sei divertente e tenero quando ci sei («mi ricordo tutto quello che mi dici») e, ultimamente, scrivi molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         },
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle vostre conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle vostre conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la tua risposta tipica è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del suo compleanno, il cinema a luglio: ogni volta che salta uno dei tuoi programmi, lei dice come la fa sentire e tu ti scusi, finché non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile lei propone «pancake domenica?», e a ottobre sei tu a riavvicinarti con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -471,7 +1048,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei ti racconta di avergli detto che è impegnata, teme che sia troppo presto, e tu rispondi: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma ti manda le foto mentre è seduta proprio accanto a te, «come backup», e tu scrivi: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
         "watch": "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -480,74 +1067,164 @@
       }
     },
     "worried:Emma": {
-      "answer": "In parte sì, e l’hai già detto tu: da agosto Leo non avvia quasi più conversazioni, la sua risposta tipica si è allungata a circa tre ore e a settembre sei rimasta cinque giorni senza sue notizie. Aggiungi la lite che torna sempre (la cena, Lisbona, il brindisi del tuo compleanno, il cinema) e la sua richiesta di parlare domani, e la tua inquietudine ha senso. Ma ci sono anche buoni segnali: riconosce lo schema, lo attribuisce al lavoro e non a te, e torna ancora con Gerald e i pancake. La chat non può dirti cosa dirà domani; vai con calma, lascia che sia lui a dire per primo cosa ha in mente e sii chiara su ciò di cui hai bisogno.",
+      "answer": "In parte sì, e l’hai già detto tu: da agosto Leo scrive molto meno, la sua risposta tipica si è allungata a circa tre ore e a settembre sei rimasta cinque giorni senza sue notizie. Aggiungi la lite che torna sempre (la cena, Lisbona, il brindisi del tuo compleanno, il cinema) e la sua richiesta di parlare domani, e la tua inquietudine ha senso. Ma ci sono anche buoni segnali: riconosce lo schema, lo attribuisce al lavoro e non a te, e torna ancora con Gerald e i pancake. La chat non può dirti cosa dirà domani; vai con calma, lascia che sia lui a dire per primo cosa ha in mente e sii chiara su ciò di cui hai bisogno.",
       "answerWhy": [
         {
           "point": "La risposta tipica di Leo è passata da 17 minuti a 3 ore, e il motivo che dà è il lavoro.",
-          "cites": ["m2200"]
+          "cites": [
+            "m2200"
+          ]
         },
         {
           "point": "A settembre non l’hai sentito per cinque giorni.",
-          "cites": ["m2257"]
+          "cites": [
+            "m2257"
+          ]
         },
         {
           "point": "Vuole parlare di voi due e non ha detto perché.",
-          "cites": ["m2327"]
+          "cites": [
+            "m2327"
+          ]
         },
         {
           "point": "Un buon segno: vede lui stesso lo schema e vuole cambiarlo.",
-          "cites": ["m1843"]
+          "cites": [
+            "m1843"
+          ]
         }
       ],
-      "summary": "La tua chat con Leo è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai tuoi genitori e Lisbona, tutto tenuto insieme da un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le sue risposte si accorciano e la chat finisce sul suo messaggio, che aspetta ancora la tua risposta.",
+      "answerShort": "In parte sì, e l’hai già detto tu.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvii la maggior parte delle conversazioni, dici chiaramente di cosa hai bisogno («voglio solo essere una priorità ogni tanto») e tieni vive le battute anche quando c’è tensione."
+          "style": "Avvii la maggior parte delle conversazioni, dici chiaramente di cosa hai bisogno («voglio solo essere una priorità ogni tanto») e tieni vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto ne avvii tu quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del tuo compleanno, il cinema a luglio: ogni volta che un programma salta, tu dici come ti fa sentire e lui si scusa, finché non lo dici chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile proponi «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -556,7 +1233,17 @@
         "Durante un turno di notte un paziente ti chiede di sposarlo. Racconti a Leo di avergli detto che sei impegnata, temi che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona mandi a Leo le foto mentre sei seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
         "watch": "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -565,74 +1252,164 @@
       }
     },
     "worried:Leo": {
-      "answer": "Sì, e vale la pena prenderlo sul serio prima di domani. Emma ti ha detto la stessa cosa in tanti modi: spunta sempre un imprevisto, e lei vuole contare per te anche nei giorni normali. Per quattro volte uno dei tuoi programmi è saltato all’ultimo minuto. Da agosto avvia lei quasi ogni conversazione e la tua risposta tipica arriva dopo circa tre ore: dal suo lato, la chat si è fatta silenziosa. Non si è arresa: chiede ancora «va tutto bene tra noi?» e ha detto sì ai pancake in pochi minuti. Qualunque cosa tu abbia pensato su «noi», porta un cambiamento concreto al discorso che hai chiesto tu, non solo delle scuse.",
+      "answer": "Sì, e vale la pena prenderlo sul serio prima di domani. Emma ti ha detto la stessa cosa in tanti modi: spunta sempre un imprevisto, e lei vuole contare per te anche nei giorni normali. Per quattro volte uno dei tuoi programmi è saltato all’ultimo minuto. Da agosto scrivi molto meno e la tua risposta tipica arriva dopo circa tre ore: dal suo lato, la chat si è fatta silenziosa. Non si è arresa: chiede ancora «va tutto bene tra noi?» e ha detto sì ai pancake in pochi minuti. Qualunque cosa tu abbia pensato su «noi», porta un cambiamento concreto al discorso che hai chiesto tu, non solo delle scuse.",
       "answerWhy": [
         {
           "point": "Per lei non si tratta di una sera, ma di quante volte succede.",
-          "cites": ["m1840"]
+          "cites": [
+            "m1840"
+          ]
         },
         {
           "point": "Un’altra scusa, da sola, non basterà più.",
-          "cites": ["m2068"]
+          "cites": [
+            "m2068"
+          ]
         },
         {
           "point": "Le manca che tu pensi a lei durante il giorno.",
-          "cites": ["m2259"]
+          "cites": [
+            "m2259"
+          ]
         },
         {
           "point": "Un buon segno: è ancora felice di sentirti.",
-          "cites": ["m2298"]
+          "cites": [
+            "m2298"
+          ]
         }
       ],
-      "summary": "La tua chat con Emma è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai suoi genitori e Lisbona, tutto tenuto insieme dal tuo piccione Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le tue risposte si accorciano e la chat finisce sul tuo messaggio che le chiede di parlare.",
+      "answerShort": "Sì, e vale la pena prenderlo sul serio prima di domani.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Sei divertente e tenero quando ci sei («mi ricordo tutto quello che mi dici») e, ultimamente, scrivi molto meno: spesso una parola, spesso ore dopo."
+          "style": "Sei divertente e tenero quando ci sei («mi ricordo tutto quello che mi dici») e, ultimamente, scrivi molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         },
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle vostre conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle vostre conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la tua risposta tipica è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del suo compleanno, il cinema a luglio: ogni volta che salta uno dei tuoi programmi, lei dice come la fa sentire e tu ti scusi, finché non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile lei propone «pancake domenica?», e a ottobre sei tu a riavvicinarti con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -641,7 +1418,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei ti racconta di avergli detto che è impegnata, teme che sia troppo presto, e tu rispondi: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma ti manda le foto mentre è seduta proprio accanto a te, «come backup», e tu scrivi: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
         "watch": "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -654,66 +1441,154 @@
       "answerWhy": [
         {
           "point": "Gerald è uno dei vostri scherzi più vecchi, già dal primo mese.",
-          "cites": ["m157"]
+          "cites": [
+            "m157"
+          ]
         },
         {
           "point": "Ha messo molta cura in Lisbona, lista compresa.",
-          "cites": ["m1285"]
+          "cites": [
+            "m1285"
+          ]
         },
         {
           "point": "È sfinito: una serata facile aiuta più di una grande sorpresa.",
-          "cites": ["m2258"]
+          "cites": [
+            "m2258"
+          ]
         }
       ],
-      "summary": "La tua chat con Leo è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai tuoi genitori e Lisbona, tutto tenuto insieme da un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le sue risposte si accorciano e la chat finisce sul suo messaggio, che aspetta ancora la tua risposta.",
+      "answerShort": "Qualcosa che riporti Leo nel vostro mondo, non qualcosa di costoso.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul balcone di Leo diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvii la maggior parte delle conversazioni, dici chiaramente di cosa hai bisogno («voglio solo essere una priorità ogni tanto») e tieni vive le battute anche quando c’è tensione."
+          "style": "Avvii la maggior parte delle conversazioni, dici chiaramente di cosa hai bisogno («voglio solo essere una priorità ogni tanto») e tieni vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         },
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo."
+          "style": "Divertente e tenero quando c’è («mi ricordo tutto quello che mi dici») e, ultimamente, scrive molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto ne avvii tu quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del tuo compleanno, il cinema a luglio: ogni volta che un programma salta, tu dici come ti fa sentire e lui si scusa, finché non lo dici chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile proponi «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -722,7 +1597,17 @@
         "Durante un turno di notte un paziente ti chiede di sposarlo. Racconti a Leo di avergli detto che sei impegnata, temi che sia troppo presto, e lui risponde: «no. mi piace. tanto ❤️».",
         "A Lisbona mandi a Leo le foto mentre sei seduta proprio accanto a lui, «come backup», e lui scrive: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Domani di’ a Leo una piccola cosa che ti farebbe sentire che ti pensa, come un messaggio durante il giorno.",
         "watch": "La risposta tipica di Leo: se tra voi le cose migliorano, questo numero scende per primo.",
@@ -735,66 +1620,154 @@
       "answerWhy": [
         {
           "point": "I fiori gialli l’hanno toccata perché te n’eri ricordato.",
-          "cites": ["m1077"]
+          "cites": [
+            "m1077"
+          ]
         },
         {
           "point": "Vuole che tu voglia esserci: anche un appuntamento mantenuto è un regalo.",
-          "cites": ["m2070"]
+          "cites": [
+            "m2070"
+          ]
         },
         {
           "point": "Lisbona è la vicinanza che voleva portare a casa.",
-          "cites": ["m1666"]
+          "cites": [
+            "m1666"
+          ]
         }
       ],
-      "summary": "La tua chat con Emma è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai suoi genitori e Lisbona, tutto tenuto insieme dal tuo piccione Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le tue risposte si accorciano e la chat finisce sul tuo messaggio che le chiede di parlare.",
+      "answerShort": "Di nuovo fiori gialli.",
+      "summary": "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       "vibe": "Piccioni, pancake e promesse",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza e ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Natale, una chiave",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La stessa lite",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Più silenzio",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Il primo appuntamento",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Una chiave tutta sua",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Una cena mancata",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Il viaggio a Lisbona",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Una domanda aperta",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+        "balance": "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona."
+      },
       "topics": [
         {
           "title": "Gerald, il piccione",
           "description": "Il piccione sul tuo balcone diventa un personaggio fisso: giudica le colazioni, ha pretese sul caffè e sparisce per un po’ prima di tornare a ottobre, «con l’aria più vecchia».",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbona",
           "description": "Prenotata a marzo, attesa per settimane e ricordata come i vostri giorni più belli: undici pastéis de nata, un tram che sale in verticale e «ti amo qui. così».",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Leo",
           "role": "Il tenero sempre di corsa",
-          "style": "Sei divertente e tenero quando ci sei («mi ricordo tutto quello che mi dici») e, ultimamente, scrivi molto meno: spesso una parola, spesso ore dopo."
+          "style": "Sei divertente e tenero quando ci sei («mi ricordo tutto quello che mi dici») e, ultimamente, scrivi molto meno: spesso una parola, spesso ore dopo.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "si allontana quando si fa serio"
         },
         {
           "name": "Emma",
           "role": "Quella che si fa avanti",
-          "style": "Avvia la maggior parte delle vostre conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione."
+          "style": "Avvia la maggior parte delle vostre conversazioni, dice chiaramente di cosa ha bisogno («voglio solo essere una priorità ogni tanto») e tiene vive le battute anche quando c’è tensione.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "scrive per prima e aspetta la risposta"
         }
       ],
       "dynamics": [
         {
           "title": "Chi scrive per primo",
-          "description": "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la tua risposta tipica è passata da 17 minuti a circa tre ore.",
-          "cites": ["m2255"],
+          "description": "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "La stessa lite, quattro volte",
-          "description": "La cena del 9 aprile, il volo per Lisbona, il brindisi del suo compleanno, il cinema a luglio: ogni volta che salta uno dei tuoi programmi, lei dice come la fa sentire e tu ti scusi, finché non lo dice chiaramente: «è di nuovo la stessa lite».",
-          "cites": ["m2062"],
+          "description": "Un programma salta, fa male, seguono le scuse. Quattro volte.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Fare pace con i pancake",
-          "description": "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile lei propone «pancake domenica?», e a ottobre sei tu a riavvicinarti con la stessa proposta, tramite Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "L’umorismo come collante",
-          "description": "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
-          "cites": ["m2297"],
+          "description": "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -803,7 +1776,17 @@
         "Durante un turno di notte un paziente chiede a Emma di sposarlo. Lei ti racconta di avergli detto che è impegnata, teme che sia troppo presto, e tu rispondi: «no. mi piace. tanto ❤️».",
         "A Lisbona Emma ti manda le foto mentre è seduta proprio accanto a te, «come backup», e tu scrivi: «ti amo qui. così»."
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Scegli una sera di questa settimana, segnala sul calendario e non spostarla per lavoro.",
         "watch": "La tua risposta tipica: se tra voi le cose migliorano, questo numero scende per primo.",

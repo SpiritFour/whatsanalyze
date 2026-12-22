@@ -47,7 +47,7 @@ const { parseChatFile } = await jiti.import(
   join(ROOT, "composables/useChatTool.ts"),
 );
 const { buildDigest } = await jiti.import(join(ROOT, "utils/ai/digest.js"));
-const { digest } = buildDigest(
+const { digest, messages } = buildDigest(
   (
     await parseChatFile(
       readFileSync(join(ROOT, "static/sample/chat.txt"), "utf8"),
@@ -61,11 +61,53 @@ const chat = {
   to: digest.lastDate,
 };
 
+/** The story's five moments: the message each happens in, and if it hurt. */
+const MOMENTS = [
+  ["would you want to get ramen", false],
+  ["I made you a key", false],
+  ["you could have texted", true],
+  ["I love you here. like this", false],
+  ["can we talk tomorrow? in person", true],
+].map(([text, tense]) => {
+  const i = messages.findIndex((m) => m.x.includes(text));
+  if (i < 0) throw new Error(`Not in the sample chat: ${text}`);
+  return {
+    cite: `m${i}`,
+    date: new Date(messages[i].t).toLocaleDateString("sv"),
+    tense,
+  };
+});
+const PERIODS = [
+  ["2025-09-12", "2025-11-14"],
+  ["2025-12-05", "2026-01-25"],
+  ["2026-04-05", "2026-07-25"],
+  ["2026-08-01", "2026-10-24"],
+];
+/** Attachment style, straight/hints and planned/spontaneous. */
+const PEOPLE = {
+  Emma: { attachment: "anxious", direct: 18, planner: 30 },
+  Leo: { attachment: "avoidant", direct: 62, planner: 60 },
+};
+/** An answer's opening: its first sentence, or two after a bare "Yes." */
+const opening = (answer) => {
+  const [first, second = ""] = answer.match(/[^.:。：।]+[.:。：।]/gu);
+  const text = first.length < 5 ? first + second : first;
+  const stop = answer.match(/[.。।]/u)[0];
+  return text.replace(/\s?[:：]$/u, stop);
+};
+
 for (const language of process.argv.slice(2).length
   ? process.argv.slice(2)
   : LANGUAGES) {
   const { default: polished } = await import(`./polished/${language}.mjs`);
   const out = join(ROOT, `static/sample/ai/${language}.json`);
+
+  const { short, periods, moments, captions, attachmentLines } =
+    polished.charts;
+  const timeline = {
+    periods: PERIODS.map(([from, to], i) => ({ title: periods[i], from, to })),
+    moments: MOMENTS.map((moment, i) => ({ title: moments[i], ...moment })),
+  };
 
   const reading = (key, answer) => {
     const me = key.includes(":") ? key.split(":")[1] : "none";
@@ -77,10 +119,17 @@ for (const language of process.argv.slice(2).length
         point,
         cites: REASONS[key][i],
       })),
+      answerShort: answer && (short[key] ?? opening(answer)),
       summary,
       vibe,
+      timeline,
+      captions,
       topics: topics.map((topic, i) => ({ ...topic, cites: [TOPICS[i]] })),
-      people,
+      people: people.map((p) => ({
+        ...p,
+        ...PEOPLE[p.name],
+        attachmentLine: attachmentLines[p.name],
+      })),
       dynamics: dynamics.map((dynamic, i) => ({ ...dynamic, ...DYNAMICS[i] })),
       highlights,
       highlightCites: HIGHLIGHTS.map((id) => [id]),

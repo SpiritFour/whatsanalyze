@@ -516,7 +516,32 @@
           @retry="shareBlock?.retry()"
           @quote="coach?.openCitation($event, true)"
           @ask="coach?.prefill($event)"
-        />
+        >
+          <template #coach>
+            <!-- Ask your chat: follow-up questions and reply help. After a free
+                 preview it runs in the cloud on a few free replies a day. -->
+            <AiCoach
+              v-if="messages && ranOn && (ranOn === 'cloud' || localModel)"
+              ref="coach"
+              :key="report?.insights.summary"
+              :chat="messages"
+              :mode="ranOn"
+              :language="language"
+              :local-model="localModel"
+              :me="me"
+              :summary="insights.summary"
+              :background="background"
+              :free="!!locked"
+              :sample="sampleShown?.coach ?? null"
+              :initial-kind="coachFirst ? 'reply' : 'ask'"
+              :preset="reportAsked?.preset"
+              :topics="locked?.teasers?.topics ?? insights.topics"
+              @allowance="allowance = $event"
+              @update:me="me = $event"
+              @own-chat="chooseOwnChat"
+            />
+          </template>
+        </AiReport>
         <AiReadingRating
           v-if="
             report && !isSample && (fresh || (savedReading && !ratedBefore))
@@ -559,28 +584,6 @@
           />
         </AiShareReading>
 
-        <!-- Ask your chat: follow-up questions and reply help. After a free
-             preview it runs in the cloud on a few free replies a day. -->
-        <AiCoach
-          v-if="messages && ranOn && (ranOn === 'cloud' || localModel)"
-          ref="coach"
-          :key="report?.insights.summary"
-          :chat="messages"
-          :mode="ranOn"
-          :language="language"
-          :local-model="localModel"
-          :me="me"
-          :summary="insights.summary"
-          :background="background"
-          :free="!!locked"
-          :sample="sampleShown?.coach ?? null"
-          :initial-kind="coachFirst ? 'reply' : 'ask'"
-          :preset="reportAsked?.preset"
-          :topics="insights.topics"
-          @allowance="allowance = $event"
-          @update:me="me = $event"
-        />
-
         <!-- After the sample: the visitor's own chat, one tap from here -->
         <div v-if="sampleShown" id="sample-yours" class="sample-yours">
           <h3 class="sample-yours__title">
@@ -597,6 +600,14 @@
           >
             {{ t("toolsAi.sampleYoursGuide") }} →
           </NuxtLink>
+        </div>
+        <!-- After their own: the next one -->
+        <div v-else class="sample-yours" data-testid="another-chat">
+          <h3 class="sample-yours__title">{{ t("toolsAi.anotherTitle") }}</h3>
+          <p>{{ t("toolsAi.anotherText") }}</p>
+          <button type="button" class="mode-card__btn" @click="chooseAnother">
+            {{ t("toolsAi.anotherButton") }}
+          </button>
         </div>
 
         <!-- A saved chat's earlier readings, with their dates -->
@@ -779,7 +790,11 @@ import {
   type LocalUnavailable,
 } from "~/utils/ai/localModel";
 import { onDeviceLanguage, sampleLanguage } from "~/utils/ai/languages";
-import { readingQuotes, sentIds } from "~/utils/ai/ask/citations";
+import {
+  momentMessages,
+  readingQuotes,
+  sentIds,
+} from "~/utils/ai/ask/citations";
 import {
   factsText,
   namedFacts,
@@ -1085,6 +1100,8 @@ const locked = ref<PreviewLocked | null>(null);
 /** The messages the reading quotes, and the numbers its badges draw. */
 const quotes = shallowRef<AiReportData["quotes"]>(null);
 const facts = shallowRef<AiReportData["facts"]>(null);
+/** The messages around the story's moments. */
+const moments = shallowRef<AiReportData["moments"]>(null);
 /**
  * The visitor's group in the preview test (utils/ai/previewTest.js), drawn
  * when their first preview comes on screen, before it renders.
@@ -1259,6 +1276,7 @@ const report = computed<AiReportData | null>(() =>
         imageCard: imageCard.value,
         quotes: quotes.value,
         facts: facts.value,
+        moments: moments.value,
       }
     : null,
 );
@@ -1403,6 +1421,7 @@ function showReport(r: AiReportData) {
   locked.value = r.locked ?? null;
   quotes.value = r.quotes ?? null;
   facts.value = r.facts ?? null;
+  moments.value = r.moments ?? null;
 }
 
 /** The saved reading on screen, if any. */
@@ -2090,6 +2109,10 @@ async function run(mode: Mode, via?: "fallback") {
       mode === "cloud"
         ? readingQuotes(result, sentIds(digest.transcript), sources)
         : null;
+    moments.value =
+      mode === "cloud"
+        ? momentMessages(result, sentIds(digest.transcript), sources)
+        : null;
     facts.value = namedFacts(counted, names);
     insights.value = tidyInsights(restoreNames(result, names));
     freshInsights.value = insights.value;
@@ -2248,6 +2271,10 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
     mode === "cloud"
       ? readingQuotes(reading, sentIds(digest.transcript), sources)
       : null;
+  moments.value =
+    mode === "cloud"
+      ? momentMessages(reading, sentIds(digest.transcript), sources)
+      : null;
   facts.value =
     mode === "cloud"
       ? namedFacts(
@@ -2290,6 +2317,13 @@ const dropzone = ref<{
 /** The file picker straight away: the sample makes way for their chat. */
 function chooseOwnChat() {
   analyticsTools.ctaClick("ai_sample", "hero_dropzone");
+  if (props.embedded) emit("ownChat");
+  else dropzone.value?.chooseFile();
+}
+
+/** Another chat, after a reading of their own. */
+function chooseAnother() {
+  analyticsTools.ctaClick("ai", "another_chat");
   if (props.embedded) emit("ownChat");
   else dropzone.value?.chooseFile();
 }
@@ -3035,7 +3069,8 @@ useToolSchema({
 .sample-note {
   display: grid;
   gap: 0.8rem;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   padding: 1rem 1.1rem;
   border-radius: 14px;
   background: #ecfdf5;

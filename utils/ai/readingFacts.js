@@ -1,3 +1,4 @@
+import { chartFacts, chartText } from "./chartFacts.js";
 import { conversations } from "./onDevice/facts.js";
 
 /**
@@ -18,7 +19,7 @@ const MIN_EARLIER_MESSAGES = 30;
 /** Replies slower than this are a new start, not an answer. */
 const REPLY_CAP_MS = 12 * 60 * 60 * 1000;
 /** Points on the messages-a-week line. */
-const MAX_POINTS = 26;
+const MAX_POINTS = 60;
 /** People the badges name; a bigger group's quieter rest is left out. */
 const MAX_PEOPLE = 3;
 
@@ -66,6 +67,7 @@ function replyMedians(messages, people) {
  *     recent: Record<string, number> | null },
  *   reply: Record<string, { earlier: number | null, recent: number | null }>,
  *   weekly: { earlier: number | null, recent: number, series: number[] },
+ *   charts: ReturnType<typeof chartFacts>,
  * }} starts in percent, replies in ms, weekly in messages a week
  */
 export function readingFacts(messages, aliases) {
@@ -80,6 +82,16 @@ export function readingFacts(messages, aliases) {
 
   const earlierReply = earlier ? replyMedians(earlier, people) : null;
   const recentReply = replyMedians(recent, people);
+  const starts = {
+    earlier: earlier ? startShares(earlier, people) : null,
+    recent: startShares(recent, people),
+  };
+  const reply = Object.fromEntries(
+    people.map((p) => [
+      p,
+      { earlier: earlierReply?.[p] ?? null, recent: recentReply[p] },
+    ]),
+  );
 
   // Messages a week over the whole chat, in at most MAX_POINTS even steps.
   const span = Math.max(DAY, last - first);
@@ -97,21 +109,26 @@ export function readingFacts(messages, aliases) {
   return {
     people,
     recentFrom,
-    starts: {
-      earlier: earlier ? startShares(earlier, people) : null,
-      recent: startShares(recent, people),
-    },
-    reply: Object.fromEntries(
-      people.map((p) => [
-        p,
-        { earlier: earlierReply?.[p] ?? null, recent: recentReply[p] },
-      ]),
-    ),
+    starts,
+    reply,
     weekly: {
       earlier: earlier ? perWeek(earlier.length, recentFrom - first) : null,
       recent: perWeek(recent.length, Math.min(span, RECENT_DAYS * DAY)),
       series: counts.map((n) => perWeek(n, step)),
     },
+    charts: chartFacts({
+      messages,
+      earlier,
+      recent,
+      aliases,
+      starts: { ...starts, whole: startShares(messages, people) },
+      chats: {
+        whole: conversations(messages).length,
+        earlier: earlier ? conversations(earlier).length : 0,
+        recent: conversations(recent).length,
+      },
+      reply,
+    }),
   };
 }
 
@@ -124,6 +141,23 @@ export function duration(ms) {
   const hours = min / 60;
   if (hours < 36) return `${Math.round(hours)} h`;
   return `${Math.round(hours / 24)} days`;
+}
+
+/** The same in the page's language: "5 min", "3 hr", "2 days". */
+export function localDuration(ms, locale) {
+  if (ms === null || ms === undefined) return null;
+  const min = ms / 60_000;
+  const [value, unit] =
+    min < 90
+      ? [Math.max(1, Math.round(min)), "minute"]
+      : min < 36 * 60
+        ? [Math.round(min / 60), "hour"]
+        : [Math.round(min / 1440), "day"];
+  return new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit,
+    unitDisplay: "short",
+  }).format(value);
 }
 
 /** The facts as the prompt gets them: English, in placeholders. */
@@ -155,6 +189,7 @@ export function factsText(facts) {
         ? `${facts.weekly.earlier} earlier, ${facts.weekly.recent} in the last 3 months`
         : `${facts.weekly.recent} ${then}`
     }.`,
+    ...chartText(facts.charts, facts.people[0]),
   ];
   return lines.join("\n");
 }
@@ -181,6 +216,13 @@ export function namedFacts(facts, names) {
       recent: rename(facts.starts.recent),
     },
     reply: rename(facts.reply),
+    charts: {
+      ...facts.charts,
+      scales: facts.charts.scales && {
+        reply: rename(facts.charts.scales.reply),
+        emoji: rename(facts.charts.scales.emoji),
+      },
+    },
   };
 }
 

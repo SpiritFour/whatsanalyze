@@ -3,6 +3,7 @@ import {
   citationSegments,
   messageId,
   messageIndex,
+  momentMessages,
   readingQuotes,
   sentIds,
   withoutCitations,
@@ -135,5 +136,42 @@ describe("readingQuotes", () => {
     expect(
       readingQuotes({ topics: [{ cites: ["m1"] }] }, new Set(["m0"]), sources),
     ).toEqual({});
+  });
+});
+
+describe("the messages around the story's moments", () => {
+  const at = (h, author, message) => ({
+    date: new Date(2026, 0, 1, h),
+    author,
+    message,
+  });
+  const sources = [
+    at(1, "Ben", "hours before"),
+    at(10, "Anna", "you there?"),
+    at(11, "Ben", "I made you a key"),
+    at(12, "Anna", "I love it"),
+    at(20, "Ben", "much later"),
+  ];
+  const story = (...cites) => ({
+    timeline: { moments: cites.map((cite) => ({ cite })) },
+  });
+
+  it("come from the same conversation only, with the cited one marked", () => {
+    const all = new Set(["m2", "m4"]);
+    const { m2, m4 } = momentMessages(story("m2", "m4"), all, sources);
+    expect(m2.messages.map((m) => m.text)).toEqual([
+      "you there?",
+      "I made you a key",
+      "I love it",
+    ]);
+    expect(m2.messages[m2.at].author).toBe("Ben");
+    expect(m4).toMatchObject({ at: 0, messages: [{ text: "much later" }] });
+  });
+
+  it("are left out where the message wasn't sent, or a preview cut it", () => {
+    expect(momentMessages(story("m9", ""), new Set(["m2"]), sources)).toEqual(
+      {},
+    );
+    expect(momentMessages({}, new Set(), sources)).toEqual({});
   });
 });

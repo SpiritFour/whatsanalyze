@@ -130,6 +130,12 @@ const BADGE_NAMES: Record<Badge, string> = {
   none: "none",
 };
 
+/** The attachment styles a person card can name; the page translates them. */
+export const ATTACHMENTS = ["secure", "anxious", "avoidant", "none"] as const;
+
+/** Most moments the story timeline shows. */
+export const MAX_MOMENTS = 5;
+
 const item = z.object({
   title: z.string().describe("A few words"),
   description: z
@@ -142,7 +148,12 @@ export const insightsSchema = z.object({
   answer: z
     .string()
     .describe(
-      "Only if the reader asked a question: a direct, honest and kind answer in 3-4 sentences. Otherwise an empty string.",
+      "Only if the reader asked a question: a direct, honest and kind answer in 3-4 short sentences. Otherwise an empty string.",
+    ),
+  answerShort: z
+    .string()
+    .describe(
+      "The heart of that answer in one short sentence, at most 15 words, shown at the top. An empty string without a question.",
     ),
   answerWhy: z
     .array(
@@ -159,9 +170,59 @@ export const insightsSchema = z.object({
   summary: z
     .string()
     .describe(
-      "2-3 sentences: what this chat is about and its overall tone. No message counts or dates.",
+      "Exactly 2 short sentences: what this chat is about and how it stands now. No message counts or dates.",
     ),
   vibe: z.string().describe("A playful label for this chat, 2-4 words"),
+  timeline: z
+    .object({
+      periods: z
+        .array(
+          z.object({
+            title: z.string().describe('1-3 words, e.g. "The first dates"'),
+            from: z.string().describe("Its first day, YYYY-MM-DD"),
+            to: z.string().describe("Its last day, YYYY-MM-DD"),
+          }),
+        )
+        .describe("2-4 chapters of the chat, oldest first, not overlapping"),
+      moments: z
+        .array(
+          z.object({
+            title: z
+              .string()
+              .describe(
+                "What happened, 2-6 words that make sense without the message",
+              ),
+            cite: z
+              .string()
+              .describe(
+                "The ID of the 1 message that shows it best, copied exactly from the transcript lines",
+              ),
+            tense: z
+              .boolean()
+              .describe("true for a fight, a hurt or an open question"),
+          }),
+        )
+        .describe(
+          `${MAX_MOMENTS} turning points spread over the whole chat, oldest first, good and hard ones`,
+        ),
+    })
+    .describe(
+      "The chat's story over time, which the page draws. Both lists empty if the lines carry no IDs or the chat covers only a few weeks.",
+    ),
+  captions: z
+    .object({
+      mood: z
+        .string()
+        .describe(
+          "What stands out in the mood by month, one short sentence. Empty without those numbers.",
+        ),
+      balance: z
+        .string()
+        .describe(
+          "What stands out in who does what, one short sentence. Empty without those numbers.",
+        ),
+    })
+    .describe("One line for each of the page's charts"),
   topics: z
     .array(item)
     .describe(
@@ -181,14 +242,35 @@ export const insightsSchema = z.object({
         style: z
           .string()
           .describe(
-            "One sentence on how they write that sets them apart from the others",
+            "2 short sentences on how they write that set them apart from the others",
           ),
+        attachment: z
+          .enum(ATTACHMENTS)
+          .describe(
+            'The attachment style their texting is closest to, "none" if it shows none',
+          ),
+        attachmentLine: z
+          .string()
+          .describe(
+            'How that shows in their texts, playful and kind, 3-8 words without a name (e.g. "texts first, waits for the reply"). Empty for "none".',
+          ),
+        direct: z
+          .number()
+          .describe("0 = says it straight, 100 = drops hints, whole number"),
+        planner: z
+          .number()
+          .describe("0 = plans ahead, 100 = spontaneous, whole number"),
       }),
     )
     .describe("One entry per participant, at most 8"),
   dynamics: z
     .array(
       item.extend({
+        description: z
+          .string()
+          .describe(
+            "One short sentence, at most 15 words, with a concrete detail",
+          ),
         badge: z
           .enum(BADGES)
           .describe(
@@ -234,6 +316,15 @@ export const insightsSchema = z.object({
 });
 
 export type ChatInsights = z.infer<typeof insightsSchema>;
+
+/** A moment of the story with the day it happened, "YYYY-MM-DD". */
+export type Moment = ChatInsights["timeline"]["moments"][number] & {
+  date: string;
+};
+/** A reading as the page gets it: its moments dated (placeMoments). */
+export type PlacedInsights = Omit<ChatInsights, "timeline"> & {
+  timeline: Omit<ChatInsights["timeline"], "moments"> & { moments: Moment[] };
+};
 
 /**
  * Half an emoji, a UTF-16 surrogate without its partner, is what cutting text
@@ -299,6 +390,9 @@ export function buildPrompt(
     "Be specific: name concrete things that happen in the chat. No generic relationship advice.",
     "Every item must add something new. Never repeat a point, and never write the same item once per person.",
     "Be warm and a little playful, never judgmental. Do not diagnose anyone.",
+    digest.participants.length === 2
+      ? 'Each person\'s "attachment" is a playful read of how they text, never a diagnosis or a judgement: keep its line kind.'
+      : 'Set every "attachment" to "none".',
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
     ...askLines(ask),
@@ -306,8 +400,8 @@ export function buildPrompt(
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."
       : 'Leave "answer" and "answerWhy" empty.',
     cite
-      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them. Cite each message at most once in the whole reading: pick a different message for each point."
-      : 'Leave every "cites" and "highlightCites" list empty.',
+      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them. Cite each message at most once in the whole reading: pick a different message for each point. The timeline's moments may use any message."
+      : 'Leave every "cites" and "highlightCites" list and both "timeline" lists empty.',
     ...(facts
       ? [
           'Use the numbers as given and never contradict them. Write them in plain words, as a friend would ("Person A started 59% of the conversations"); never say "counted", "median" or "the data". Point a dynamic\'s "badge" and "watchBadge" at the number they are about; the page draws it.',
@@ -541,6 +635,41 @@ export function keepSentCites(
     cited,
     dropped,
     repeated,
+  };
+}
+
+/**
+ * The story's moments with the day of the message each one cites, read from
+ * the transcript itself, oldest first. One that cites nothing that was sent
+ * is dropped: the page would have nowhere to put it.
+ */
+export function placeMoments(
+  insights: ChatInsights,
+  transcript: string,
+): PlacedInsights {
+  const days = new Map<string, string>();
+  for (const [, id, day] of transcript.matchAll(
+    /^\[(m\d{1,7})\] (\d{4}-\d{2}-\d{2})/gm,
+  )) {
+    days.set(id, day);
+  }
+  const { periods = [], moments = [] } = insights.timeline ?? {};
+  const placed = new Map<string, Moment>();
+  for (const moment of moments) {
+    const cite = String(moment.cite)
+      .toLowerCase()
+      .replace(/[[\]\s]/g, "");
+    const date = days.get(cite);
+    if (date && !placed.has(cite)) placed.set(cite, { ...moment, cite, date });
+  }
+  return {
+    ...insights,
+    timeline: {
+      periods,
+      moments: [...placed.values()]
+        .sort((a, b) => messageIndex(a.cite) - messageIndex(b.cite))
+        .slice(0, MAX_MOMENTS),
+    },
   };
 }
 

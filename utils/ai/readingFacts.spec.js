@@ -42,7 +42,7 @@ describe("readingFacts", () => {
   });
 
   it("draws messages a week as a line, and averages it then and now", () => {
-    expect(facts.weekly.series.length).toBe(26);
+    expect(facts.weekly.series.length).toBe(52);
     expect(facts.weekly.earlier).toBe(14);
     expect(facts.weekly.recent).toBe(14);
   });
@@ -51,7 +51,9 @@ describe("readingFacts", () => {
     const text = factsText(facts);
     expect(text).toMatch(/earlier Person A \d+%.*last 3 months Person A 9\d%/);
     expect(text).toMatch(/Person B \d+ min earlier, 3 h in the last 3 months/);
-    expect(text.split("\n")).toHaveLength(3);
+    // And who does how much of what, for the balance board's line.
+    expect(text).toMatch(/Person A's share .* starts 9\d% lately, 5\d% before/);
+    expect(text.split("\n")).toHaveLength(4);
   });
 
   it("puts the real names in for the report", () => {

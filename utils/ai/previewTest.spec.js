@@ -1,5 +1,4 @@
 import {
-  FILLER_SHARE,
   assignPreviewArm,
   forgetPreviewArm,
   namesLocks,
@@ -23,15 +22,11 @@ afterAll(() => {
 });
 
 describe("the preview test's groups", () => {
-  it("splits new visitors half and half", () => {
-    expect(FILLER_SHARE).toBe(0.5);
-    expect(assignPreviewArm({ random: () => 0.2 })).toEqual({
-      arm: "filler",
+  it("puts every new visitor in named, now that the test has ended", () => {
+    expect(assignPreviewArm({ random: () => 0 })).toEqual({
+      arm: "named",
       assigned: true,
     });
-    forgetPreviewArm();
-    global.window.localStorage = fakeStorage();
-    expect(assignPreviewArm({ random: () => 0.7 }).arm).toBe("named");
   });
 
   it("keeps a visitor's group on the device", () => {

@@ -451,8 +451,13 @@ export function tidyInsights(insights) {
     3,
   );
   const steps = insights.nextSteps;
+  // Fields a reading from before the charts lacks stay out of it.
+  const position = (value) =>
+    Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
+  const { timeline, captions } = insights;
   return {
     answer: text(insights.answer),
+    answerShort: text(insights.answerShort),
     answerWhy: (insights.answerWhy ?? [])
       .map((w) => ({ point: text(w?.point), cites: ids(w?.cites) }))
       .filter((w) => w.point)
@@ -466,11 +471,31 @@ export function tidyInsights(insights) {
           name: text(p.name),
           role: text(p.role),
           style: text(p.style),
+          attachment: text(p.attachment) || "none",
+          attachmentLine: text(p.attachmentLine),
+          direct: position(p.direct),
+          planner: position(p.planner),
         }))
         .filter((p) => p.name),
       (p) => p.name,
       8,
     ),
+    timeline: {
+      periods: (timeline?.periods ?? []).map((p) => ({
+        title: text(p.title),
+        from: text(p.from),
+        to: text(p.to),
+      })),
+      moments: (timeline?.moments ?? [])
+        .map((m) => ({
+          title: text(m.title),
+          cite: text(m.cite),
+          date: text(m.date),
+          tense: !!m.tense,
+        }))
+        .filter((m) => m.title && m.date),
+    },
+    captions: { mood: text(captions?.mood), balance: text(captions?.balance) },
     dynamics: items(insights.dynamics, 4, (i) => ({
       badge: typeof i.badge === "string" ? i.badge : "none",
     })),

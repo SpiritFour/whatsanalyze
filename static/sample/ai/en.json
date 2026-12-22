@@ -9,55 +9,137 @@
     "none": {
       "answer": "",
       "answerWhy": [],
-      "summary": "A love story told in texts: it starts with a lost argument about pineapple pizza and a ramen date, grows into a key, a Christmas with Emma’s parents and a trip to Lisbon, and runs on in-jokes about a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, Leo’s replies get shorter, and the chat ends on a message that hasn’t been answered yet.",
+      "answerShort": "",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "Starts most of the conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when things are tense."
+          "style": "Starts most of the conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when things are tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, Emma’s birthday toast, the cinema in July: each time a plan slips, Emma says how it lands and Leo apologises, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Their repairs have a ritual. After the April fight it’s “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -66,7 +148,17 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -75,70 +167,159 @@
       }
     },
     "better": {
-      "answer": "The pattern to work on is clear, and it’s fixable: a plan changes, nobody hears about it until it’s late, and the apology arrives after the hurt. On April 9 Emma waited an hour without a word from Leo, and in June he promised to let her know in future. Turn that promise into a rule you both keep: the moment a plan wobbles, say so, before the other person is waiting. And say needs out loud instead of testing for them: Emma’s week of not texting first told her something, but telling Leo plainly what she missed did far more. His “can we talk tomorrow?” is the opening; go into it with one concrete wish each, not a list.",
+      "answer": "The pattern to work on is clear, and it’s fixable: a plan changes, nobody hears about it until it’s late, and the apology arrives after the hurt. On April 9 Emma waited an hour without a word from Leo, and in June he promised to let her know in future. Turn that into a rule you both keep. And say needs out loud instead of testing for them: Emma’s week of not texting first told her something, but telling Leo plainly what she missed did far more. His “can we talk tomorrow?” is the opening; go into it with one concrete wish each, not a list.",
       "answerWhy": [
         {
           "point": "The news comes too late: on April 9 Emma had already been waiting for an hour.",
-          "cites": ["m1423"]
+          "cites": [
+            "m1423"
+          ]
         },
         {
           "point": "The fix is already on the table: Leo promised a text whenever he runs late.",
-          "cites": ["m1879"]
+          "cites": [
+            "m1879"
+          ]
         },
         {
           "point": "Saying it plainly works better than testing: Emma’s honest sentence got an honest answer the same day.",
-          "cites": ["m2259", "m2260"]
+          "cites": [
+            "m2259",
+            "m2260"
+          ]
         }
       ],
-      "summary": "A love story told in texts: it starts with a lost argument about pineapple pizza and a ramen date, grows into a key, a Christmas with Emma’s parents and a trip to Lisbon, and runs on in-jokes about a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, Leo’s replies get shorter, and the chat ends on a message that hasn’t been answered yet.",
+      "answerShort": "Say so the moment a plan wobbles, before the other one is waiting.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "Starts most of the conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when things are tense."
+          "style": "Starts most of the conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when things are tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, Emma’s birthday toast, the cinema in July: each time a plan slips, Emma says how it lands and Leo apologises, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Their repairs have a ritual. After the April fight it’s “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -147,7 +328,17 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -160,66 +351,156 @@
       "answerWhy": [
         {
           "point": "Leo’s reasons are real, but each one only explains that one evening.",
-          "cites": ["m1422", "m1837"]
+          "cites": [
+            "m1422",
+            "m1837"
+          ]
         },
         {
           "point": "Emma’s point holds across all of them: it’s about the pattern, not the excuse.",
-          "cites": ["m1566", "m1838"]
+          "cites": [
+            "m1566",
+            "m1838"
+          ]
         },
         {
           "point": "In the end Leo agrees with her himself.",
-          "cites": ["m1843"]
+          "cites": [
+            "m1843"
+          ]
         }
       ],
-      "summary": "A love story told in texts: it starts with a lost argument about pineapple pizza and a ramen date, grows into a key, a Christmas with Emma’s parents and a trip to Lisbon, and runs on in-jokes about a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, Leo’s replies get shorter, and the chat ends on a message that hasn’t been answered yet.",
+      "answerShort": "Neither wins on points, because they’re arguing about different things.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "Starts most of the conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when things are tense."
+          "style": "Starts most of the conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when things are tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, Emma’s birthday toast, the cinema in July: each time a plan slips, Emma says how it lands and Leo apologises, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Their repairs have a ritual. After the April fight it’s “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -228,7 +509,17 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -237,70 +528,159 @@
       }
     },
     "effort": {
-      "answer": "For the first months it’s an even match: they write a similar amount and start conversations about equally. Since August the balance has tipped: Emma has started nearly four in five conversations, and Leo’s typical reply now takes about three hours instead of 17 minutes. Emma notices and says so, first “you just seem far away lately”, then, after a week of deliberately not texting first, that she misses being on his mind. Leo’s effort shows in other places (he moved the Lisbon meeting, made her a key, and he’s the one asking to talk now), but in the chat itself Emma is carrying more of it lately.",
+      "answer": "At first it’s close: they write a similar amount, and Emma starts six in ten conversations. Since August the balance has tipped: Emma asks nearly three in four of the questions, and Leo’s typical reply now takes about three hours instead of 17 minutes. Emma notices and says so, first “you just seem far away lately”, then, after a week of deliberately not texting first, that she misses being on his mind. Leo’s effort shows in other places (he moved the Lisbon meeting, made her a key, and he’s the one asking to talk now), but in the chat itself Emma is carrying more of it lately.",
       "answerWhy": [
         {
           "point": "Leo’s typical reply went from 17 minutes to 3 hours, Emma’s only from 4 to 10 minutes.",
-          "cites": ["m2193"]
+          "cites": [
+            "m2193"
+          ]
         },
         {
           "point": "Emma feels the difference and says so.",
-          "cites": ["m2259"]
+          "cites": [
+            "m2259"
+          ]
         },
         {
           "point": "Leo’s effort shows in what he does: he moved a meeting for Lisbon and made her a key.",
-          "cites": ["m1569", "m950"]
+          "cites": [
+            "m1569",
+            "m950"
+          ]
         }
       ],
-      "summary": "A love story told in texts: it starts with a lost argument about pineapple pizza and a ramen date, grows into a key, a Christmas with Emma’s parents and a trip to Lisbon, and runs on in-jokes about a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, Leo’s replies get shorter, and the chat ends on a message that hasn’t been answered yet.",
+      "answerShort": "Emma does, and lately a little more than before.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as their best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "Starts most of the conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when things are tense."
+          "style": "Starts most of the conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when things are tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, Emma’s birthday toast, the cinema in July: each time a plan slips, Emma says how it lands and Leo apologises, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Their repairs have a ritual. After the April fight it’s “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -309,7 +689,17 @@
         "On a night shift a patient proposes to Emma. She tells Leo she said she’s taken, worries that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "The next time a plan wobbles, send one line right away, before the other one is waiting.",
         "watch": "Leo’s typical reply time: if things get easier between them, this number drops first.",
@@ -322,66 +712,154 @@
       "answerWhy": [
         {
           "point": "He was the first to say he loves you.",
-          "cites": ["m639"]
+          "cites": [
+            "m639"
+          ]
         },
         {
           "point": "He remembers the small things you tell him.",
-          "cites": ["m1078"]
+          "cites": [
+            "m1078"
+          ]
         },
         {
           "point": "He cares, and he knows he isn’t showing it well right now.",
-          "cites": ["m2260"]
+          "cites": [
+            "m2260"
+          ]
         }
       ],
-      "summary": "Your chat with Leo is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with your parents and Lisbon, all held together by a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, his replies get shorter, and the chat ends on his message, still waiting for your answer.",
+      "answerShort": "Yes, the chat shows real feeling from Leo, even now.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "You start most of the conversations, say plainly what you need (“I just want to be a priority sometimes”), and keep the jokes alive even when it’s tense."
+          "style": "You start most of the conversations and say plainly what you need: “I just want to be a priority sometimes.” Even when it’s tense, you keep the jokes alive.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately he writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months you two start conversations almost equally. Since August you’ve started nearly four in five, and Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, your birthday toast, the cinema in July: each time a plan slips, you say how it lands and he apologises, until you name it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Your repairs have a ritual. After the April fight it’s your “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -390,7 +868,17 @@
         "On a night shift a patient proposes to you. You tell Leo you said you’re taken, worry that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon you send Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
         "watch": "Leo’s typical reply time: if things get easier between you, this number drops first.",
@@ -403,66 +891,155 @@
       "answerWhy": [
         {
           "point": "When you go quiet, she asks instead of pulling away.",
-          "cites": ["m2197"]
+          "cites": [
+            "m2197"
+          ]
         },
         {
           "point": "What hurts her is getting too little of you, not too much.",
-          "cites": ["m1571", "m2070"]
+          "cites": [
+            "m1571",
+            "m2070"
+          ]
         },
         {
           "point": "When you offered pancakes in October, she said yes a minute later.",
-          "cites": ["m2300"]
+          "cites": [
+            "m2300"
+          ]
         }
       ],
-      "summary": "Your chat with Emma is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with her parents and Lisbon, all held together by your pigeon Gerald. Then the same fight about late and cancelled plans keeps coming back, your replies get shorter, and the chat ends on your own message asking her to talk.",
+      "answerShort": "Clearly, yes.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Your balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "You’re funny and tender when you’re present (“I remember everything you tell me”), and lately you write far less: often one word, often hours later."
+          "style": "You’re funny and tender when you’re present: “I remember everything you tell me.” Lately you write far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         },
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "She starts most of your conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when it’s tense."
+          "style": "She starts most of your conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when it’s tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months you two start conversations almost equally. Since August Emma has started nearly four in five, and your typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, her birthday toast, the cinema in July: each time one of your plans slips, she says how it lands and you apologise, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Your repairs have a ritual. After the April fight she offers “pancakes on sunday?”, and in October you reach back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -471,7 +1048,17 @@
         "On a night shift a patient proposes to Emma. She tells you she said she’s taken, worries that was too soon, and you answer: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends you the photos while sitting right next to you, as a “backup”, and you write: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Pick one evening this week, put it in the calendar and don’t move it for work.",
         "watch": "Your typical reply time: if things get easier between you, this number drops first.",
@@ -480,74 +1067,164 @@
       }
     },
     "worried:Emma": {
-      "answer": "Some of it, yes, and you’ve already named it: since August Leo rarely starts a conversation, his typical reply has stretched to about three hours, and in September you went five days without hearing from him. Add the fight that keeps coming back (the dinner, Lisbon, your birthday toast, the cinema) and his request to talk tomorrow, and your unease makes sense. But there are good signs too: he admits the pattern, blames his workload rather than you, and still comes back with Gerald and pancakes. The chat can’t tell you what he’ll say tomorrow; go in calm, let him say what’s on his mind first, and be clear about what you need.",
+      "answer": "Some of it, yes, and you’ve already named it: since August Leo writes far less, his typical reply has stretched to about three hours, and in September you went five days without hearing from him. Add the fight that keeps coming back (the dinner, Lisbon, your birthday toast, the cinema) and his request to talk tomorrow, and your unease makes sense. But there are good signs too: he admits the pattern, blames his workload rather than you, and still comes back with Gerald and pancakes. The chat can’t tell you what he’ll say tomorrow; go in calm, let him say what’s on his mind first, and be clear about what you need.",
       "answerWhy": [
         {
           "point": "Leo’s typical reply went from 17 minutes to 3 hours, and work is the reason he gives.",
-          "cites": ["m2200"]
+          "cites": [
+            "m2200"
+          ]
         },
         {
           "point": "In September you didn’t hear from him for five days.",
-          "cites": ["m2257"]
+          "cites": [
+            "m2257"
+          ]
         },
         {
           "point": "He wants to talk about the two of you and hasn’t said why.",
-          "cites": ["m2327"]
+          "cites": [
+            "m2327"
+          ]
         },
         {
           "point": "A good sign: he sees the pattern himself and wants to change it.",
-          "cites": ["m1843"]
+          "cites": [
+            "m1843"
+          ]
         }
       ],
-      "summary": "Your chat with Leo is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with your parents and Lisbon, all held together by a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, his replies get shorter, and the chat ends on his message, still waiting for your answer.",
+      "answerShort": "Some of it, yes, and you’ve already named it.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "You start most of the conversations, say plainly what you need (“I just want to be a priority sometimes”), and keep the jokes alive even when it’s tense."
+          "style": "You start most of the conversations and say plainly what you need: “I just want to be a priority sometimes.” Even when it’s tense, you keep the jokes alive.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately he writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months you two start conversations almost equally. Since August you’ve started nearly four in five, and Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, your birthday toast, the cinema in July: each time a plan slips, you say how it lands and he apologises, until you name it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Your repairs have a ritual. After the April fight it’s your “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -556,7 +1233,17 @@
         "On a night shift a patient proposes to you. You tell Leo you said you’re taken, worry that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon you send Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
         "watch": "Leo’s typical reply time: if things get easier between you, this number drops first.",
@@ -565,74 +1252,164 @@
       }
     },
     "worried:Leo": {
-      "answer": "Yes, and it’s worth taking seriously before tomorrow. Emma has told you the same thing in many ways: something always gets in the way, and she wants to matter to you on ordinary days too. Four times one of your plans slipped at the last minute. Since August she starts almost every conversation and your typical reply takes about three hours, so from her side the chat has gone quiet. She hasn’t given up: she still asks “are we ok?” and said yes to pancakes within minutes. Whatever you’ve been thinking about “us”, bring one concrete change to the talk you asked for, not only an apology.",
+      "answer": "Yes, and it’s worth taking seriously before tomorrow. Emma has told you the same thing in many ways: something always gets in the way, and she wants to matter to you on ordinary days too. Four times one of your plans slipped at the last minute. Since August you write far less and your typical reply takes about three hours, so from her side the chat has gone quiet. She hasn’t given up: she still asks “are we ok?” and said yes to pancakes within minutes. Whatever you’ve been thinking about “us”, bring one concrete change to the talk you asked for, not only an apology.",
       "answerWhy": [
         {
           "point": "For her it isn’t about one evening, it’s about how often it happens.",
-          "cites": ["m1840"]
+          "cites": [
+            "m1840"
+          ]
         },
         {
           "point": "Another apology on its own won’t be enough any more.",
-          "cites": ["m2068"]
+          "cites": [
+            "m2068"
+          ]
         },
         {
           "point": "She misses being on your mind during the day.",
-          "cites": ["m2259"]
+          "cites": [
+            "m2259"
+          ]
         },
         {
           "point": "A good sign: she’s still happy to hear from you.",
-          "cites": ["m2298"]
+          "cites": [
+            "m2298"
+          ]
         }
       ],
-      "summary": "Your chat with Emma is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with her parents and Lisbon, all held together by your pigeon Gerald. Then the same fight about late and cancelled plans keeps coming back, your replies get shorter, and the chat ends on your own message asking her to talk.",
+      "answerShort": "Yes, and it’s worth taking seriously before tomorrow.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Your balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "You’re funny and tender when you’re present (“I remember everything you tell me”), and lately you write far less: often one word, often hours later."
+          "style": "You’re funny and tender when you’re present: “I remember everything you tell me.” Lately you write far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         },
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "She starts most of your conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when it’s tense."
+          "style": "She starts most of your conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when it’s tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months you two start conversations almost equally. Since August Emma has started nearly four in five, and your typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, her birthday toast, the cinema in July: each time one of your plans slips, she says how it lands and you apologise, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Your repairs have a ritual. After the April fight she offers “pancakes on sunday?”, and in October you reach back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -641,7 +1418,17 @@
         "On a night shift a patient proposes to Emma. She tells you she said she’s taken, worries that was too soon, and you answer: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends you the photos while sitting right next to you, as a “backup”, and you write: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Pick one evening this week, put it in the calendar and don’t move it for work.",
         "watch": "Your typical reply time: if things get easier between you, this number drops first.",
@@ -654,66 +1441,154 @@
       "answerWhy": [
         {
           "point": "Gerald is one of your oldest shared jokes, from the very first month.",
-          "cites": ["m157"]
+          "cites": [
+            "m157"
+          ]
         },
         {
           "point": "He put real care into Lisbon, list included.",
-          "cites": ["m1285"]
+          "cites": [
+            "m1285"
+          ]
         },
         {
           "point": "He’s worn out, so an easy evening helps more than a big surprise.",
-          "cites": ["m2258"]
+          "cites": [
+            "m2258"
+          ]
         }
       ],
-      "summary": "Your chat with Leo is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with your parents and Lisbon, all held together by a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, his replies get shorter, and the chat ends on his message, still waiting for your answer.",
+      "answerShort": "Something that pulls Leo back into your shared world, not something expensive.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Leo’s balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "You start most of the conversations, say plainly what you need (“I just want to be a priority sometimes”), and keep the jokes alive even when it’s tense."
+          "style": "You start most of the conversations and say plainly what you need: “I just want to be a priority sometimes.” Even when it’s tense, you keep the jokes alive.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         },
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "Funny and tender when he’s present (“I remember everything you tell me”), and lately he writes far less: often one word, often hours later."
+          "style": "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months you two start conversations almost equally. Since August you’ve started nearly four in five, and Leo’s typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, your birthday toast, the cinema in July: each time a plan slips, you say how it lands and he apologises, until you name it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Your repairs have a ritual. After the April fight it’s your “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -722,7 +1597,17 @@
         "On a night shift a patient proposes to you. You tell Leo you said you’re taken, worry that was too soon, and he answers: “no. I like it. a lot ❤️”",
         "In Lisbon you send Leo the photos while sitting right next to him, as a “backup”, and he writes: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Tomorrow, tell Leo one small thing that would make you feel thought of, like a message during the day.",
         "watch": "Leo’s typical reply time: if things get easier between you, this number drops first.",
@@ -735,66 +1620,154 @@
       "answerWhy": [
         {
           "point": "The yellow flowers touched her because you had remembered.",
-          "cites": ["m1077"]
+          "cites": [
+            "m1077"
+          ]
         },
         {
           "point": "She wants you to want to be there, so a date you keep is a gift too.",
-          "cites": ["m2070"]
+          "cites": [
+            "m2070"
+          ]
         },
         {
           "point": "Lisbon is the closeness she wanted to take home.",
-          "cites": ["m1666"]
+          "cites": [
+            "m1666"
+          ]
         }
       ],
-      "summary": "Your chat with Emma is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with her parents and Lisbon, all held together by your pigeon Gerald. Then the same fight about late and cancelled plans keeps coming back, your replies get shorter, and the chat ends on your own message asking her to talk.",
+      "answerShort": "Yellow flowers again.",
+      "summary": "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       "vibe": "Pigeons, Pancakes & Promises",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+        "balance": "Lately nearly three in four questions come from the same person."
+      },
       "topics": [
         {
           "title": "Gerald the pigeon",
           "description": "Your balcony pigeon becomes a running character: he judges breakfasts, has standards about coffee, and disappears for a while before coming back in October, “looking older.”",
-          "cites": ["m160"]
+          "cites": [
+            "m160"
+          ]
         },
         {
           "title": "Lisbon",
           "description": "Booked in March, counted down for weeks and remembered as your best days: eleven pastéis de nata, a tram that goes vertically and “I love you here. like this.”",
-          "cites": ["m1664"]
+          "cites": [
+            "m1664"
+          ]
         }
       ],
       "people": [
         {
           "name": "Leo",
           "role": "The warm, busy one",
-          "style": "You’re funny and tender when you’re present (“I remember everything you tell me”), and lately you write far less: often one word, often hours later."
+          "style": "You’re funny and tender when you’re present: “I remember everything you tell me.” Lately you write far less, often one word, often hours later.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "pulls back when it gets serious"
         },
         {
           "name": "Emma",
           "role": "The one who reaches out",
-          "style": "She starts most of your conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when it’s tense."
+          "style": "She starts most of your conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when it’s tense, she keeps the jokes going.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "texts first, waits for the reply"
         }
       ],
       "dynamics": [
         {
           "title": "Who reaches out",
-          "description": "In the first months you two start conversations almost equally. Since August Emma has started nearly four in five, and your typical reply has gone from 17 minutes to about three hours.",
-          "cites": ["m2255"],
+          "description": "The balance of who starts hasn’t moved, but replies from one side now take hours.",
+          "cites": [
+            "m2255"
+          ],
           "badge": "reply"
         },
         {
           "title": "The same fight, four times",
-          "description": "The dinner on April 9, the Lisbon flight, her birthday toast, the cinema in July: each time one of your plans slips, she says how it lands and you apologise, until she names it: “this is the same fight again.”",
-          "cites": ["m2062"],
+          "description": "A plan slips, it hurts, an apology follows. Four times.",
+          "cites": [
+            "m2062"
+          ],
           "badge": "none"
         },
         {
           "title": "Making up with pancakes",
-          "description": "Your repairs have a ritual. After the April fight she offers “pancakes on sunday?”, and in October you reach back out with the same offer, via Gerald.",
-          "cites": ["m1428", "m2299"],
+          "description": "After a fight, the peace offer is always the same: pancakes on Sunday.",
+          "cites": [
+            "m1428",
+            "m2299"
+          ],
           "badge": "none"
         },
         {
           "title": "Humour as glue",
-          "description": "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
-          "cites": ["m2297"],
+          "description": "Gerald and the ramen egg survive even the quiet months.",
+          "cites": [
+            "m2297"
+          ],
           "badge": "weekly"
         }
       ],
@@ -803,7 +1776,17 @@
         "On a night shift a patient proposes to Emma. She tells you she said she’s taken, worries that was too soon, and you answer: “no. I like it. a lot ❤️”",
         "In Lisbon Emma sends you the photos while sitting right next to you, as a “backup”, and you write: “I love you here. like this.”"
       ],
-      "highlightCites": [["m2"], ["m372"], ["m1662"]],
+      "highlightCites": [
+        [
+          "m2"
+        ],
+        [
+          "m372"
+        ],
+        [
+          "m1662"
+        ]
+      ],
       "nextSteps": {
         "try": "Pick one evening this week, put it in the calendar and don’t move it for work.",
         "watch": "Your typical reply time: if things get easier between you, this number drops first.",

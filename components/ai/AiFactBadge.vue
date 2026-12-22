@@ -86,6 +86,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { localDuration } from "~/utils/ai/readingFacts";
 import type { ReadingFacts } from "~/utils/ai/report";
 
 /**
@@ -120,22 +121,7 @@ const startRows = computed(() => {
   ];
 });
 
-/** "5 min", "3 h", "2 days", in the page's language. */
-function duration(ms: number | null) {
-  if (ms === null) return null;
-  const min = ms / 60_000;
-  const [value, unit] =
-    min < 90
-      ? [Math.max(1, Math.round(min)), "minute"]
-      : min < 36 * 60
-        ? [Math.round(min / 60), "hour"]
-        : [Math.round(min / 1440), "day"];
-  return new Intl.NumberFormat(locale.value, {
-    style: "unit",
-    unit,
-    unitDisplay: "short",
-  }).format(value);
-}
+const duration = (ms: number | null) => localDuration(ms, locale.value);
 
 /** The two most active people, then and now. */
 const replyRows = computed(() =>
