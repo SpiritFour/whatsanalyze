@@ -247,7 +247,7 @@ export const insightsSchema = z.object({
         attachment: z
           .enum(ATTACHMENTS)
           .describe(
-            'The attachment style their texting is closest to, "none" if it shows none',
+            'The attachment style their texting is closest to: always one of the three for two people who are close, "none" for both in a purely practical chat',
           ),
         attachmentLine: z
           .string()
@@ -279,7 +279,7 @@ export const insightsSchema = z.object({
       }),
     )
     .describe(
-      "2-4 observations about how they interact, each about a different aspect: who initiates, balance, warmth, humour, conflict",
+      "3-4 observations about how they interact, each about a different aspect: warmth, humour, conflict, making up, care, balance. At most one is about who starts, reply times or how much they write: the page draws those numbers already. The others say what the messages show.",
     ),
   highlights: z
     .array(z.string())
@@ -395,6 +395,7 @@ export function buildPrompt(
       : 'Set every "attachment" to "none".',
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
+    'Speak of "the chat", never of excerpts, samples or a transcript.',
     ...askLines(ask),
     ask?.question
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."

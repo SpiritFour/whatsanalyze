@@ -114,6 +114,7 @@
             :is="around(m) ? 'button' : 'div'"
             :type="around(m) ? 'button' : undefined"
             class="story__row"
+            :class="{ 'story__row--years': long }"
             :aria-expanded="around(m) ? open === i : undefined"
             @click="show(i, width <= 600)"
           >
@@ -346,6 +347,10 @@ function ticks(width: number) {
     line-height: 1.4;
     text-align: start;
     overflow-wrap: anywhere;
+
+    &--years {
+      grid-template-columns: 1.1rem 4.7rem 1fr;
+    }
 
     &[aria-expanded="true"] {
       background: rgba(33, 166, 141, 0.1);
