@@ -251,3 +251,123 @@ test("the preview opens every chart and locks the AI's words @mobile", async ({
     )?.params.arm,
   ).toBe("named");
 });
+
+const SPARSE = path.join(__dirname, "../fixtures/sparse-chat.txt");
+
+/** A Pro reading of `chat`, answered by the function with `insights`. */
+async function readAsPro(page, chat, insights) {
+  await stubCallable(page, "getCheckoutSession", {
+    mode: "subscription",
+    payment_status: "paid",
+    subscription: "sub_test123",
+    customer_details: { email: "test@example.com" },
+  });
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+  await stubCallable(page, "analyzeChatAi", { ...fullAfter, insights });
+  await page.goto(
+    `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
+  );
+  await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+  await page.locator("input.hidden-file-input").setInputFiles(chat);
+  await page.getByRole("button", { name: "Get my AI report" }).click();
+  await expect(page.locator("#ai-report .report-disclaimer")).toBeVisible();
+  return page.locator("#ai-report .report");
+}
+
+/** Every label of the chart is inside its picture. */
+async function expectLabelsInside(chart) {
+  const cut = await chart.locator("svg.chart").evaluate((svg) => {
+    const box = svg.getBoundingClientRect();
+    return [...svg.querySelectorAll("text")]
+      .map((text) => [text.textContent.trim(), text.getBoundingClientRect()])
+      .filter(([, r]) => r.left < box.left - 0.5 || r.right > box.right + 0.5)
+      .map(([label]) => label);
+  });
+  expect(cut).toEqual([]);
+}
+
+test("a few messages over four years: the story by the quarter, nothing cut off @mobile", async ({
+  page,
+}, info) => {
+  const moment = (title, cite, date, tense = false) => ({
+    title,
+    cite,
+    date,
+    tense,
+  });
+  const report = await readAsPro(page, SPARSE, {
+    ...fullAfter.insights,
+    timeline: {
+      periods: [
+        { title: "Climbing buddies", from: "2022-01-15", to: "2022-07-02" },
+        { title: "Two cities", from: "2022-11-12", to: "2024-04-13" },
+        { title: "Close again", from: "2024-04-14", to: "2026-05-02" },
+      ],
+      moments: [
+        moment("Tom moves away", "m9", "2022-06-19", true),
+        moment("The visit at last", "m35", "2024-04-13"),
+        moment("The Alps", "m52", "2025-07-18"),
+      ],
+    },
+  });
+  const story = report.locator(".chart-card", { hasText: "Your story so far" });
+  await expect(story).toContainText("Messages a quarter");
+  await expect(story).not.toContainText("Messages a week");
+  await expect(story).toContainText("Two cities");
+  await expect(story).toContainText("Apr 2024");
+  await expectLabelsInside(story);
+  await story.getByRole("button", { name: /The visit at last/ }).click();
+  await expect(story.getByTestId("story-chat")).toContainText("arriving 15:40");
+  // The same unit further down, and nothing drawn from too few messages.
+  await expect(
+    report.locator(".chart-card", { hasText: "What changed lately" }),
+  ).toContainText("Messages a quarter");
+  await expect(report.getByText("You two", { exact: true })).toHaveCount(0);
+  await expect(report.locator(".board")).toHaveCount(0);
+  await expect(report.getByText("month by month")).toHaveCount(0);
+  if (shots)
+    await report.screenshot({
+      path: path.join(shots, `${info.project.name}-sparse.png`),
+    });
+});
+
+test("an answer from the functions before the charts still reads as a whole @mobile", async ({
+  page,
+}, info) => {
+  // As the live functions answer until they are deployed after the site.
+  const {
+    answerShort: _short,
+    timeline: _timeline,
+    captions: _captions,
+    ...old
+  } = fullAfter.insights;
+  const report = await readAsPro(page, SPARSE, {
+    ...old,
+    people: old.people.map(({ name, role, style }) => ({ name, role, style })),
+  });
+  // The whole answer opens it: there is no short one to send people down.
+  await expect(report.locator(".report-answer")).toHaveCount(1);
+  await expect(report.getByText("Read the full answer")).toHaveCount(0);
+  await expect(report.locator(".report-card").first()).toHaveClass(
+    /report-answer/,
+  );
+  // The line is a chart of its own, not a story with nothing told in it.
+  await expect(report.getByText("Your story so far")).toHaveCount(0);
+  await expect(report.getByText("tap a moment")).toHaveCount(0);
+  const line = report
+    .locator(".chart-card", { hasText: "Messages a quarter" })
+    .first();
+  await expectLabelsInside(line);
+  // No room left above it for chapters there aren't.
+  const height = await line
+    .locator("svg.chart")
+    .evaluate((svg) => svg.getBoundingClientRect().height);
+  expect(height).toBeLessThan(150);
+  await expect(report.locator(".person-attachment")).toHaveCount(0);
+  await expect(report).not.toContainText("undefined");
+  if (shots)
+    await report.screenshot({
+      path: path.join(shots, `${info.project.name}-old-schema.png`),
+    });
+});

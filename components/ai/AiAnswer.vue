@@ -21,7 +21,15 @@
         </li>
       </ul>
     </template>
-    <slot v-else />
+    <NuxtLink
+      v-else-if="whyLocked"
+      :to="subscribeLink"
+      class="report-lockline"
+      @click="emit('subscribe')"
+    >
+      <AppIcon name="mdi-lock-outline" size="14" />
+      {{ whyLocked }}
+    </NuxtLink>
   </div>
 </template>
 
@@ -35,9 +43,12 @@ const props = defineProps<{
   me?: string | null;
   /** The language and direction the AI wrote in. */
   written: Record<string, string>;
+  /** A free preview: what the cut reasons hold. */
+  whyLocked?: string;
 }>();
-const emit = defineEmits<{ quote: [string] }>();
+const emit = defineEmits<{ quote: [string]; subscribe: [] }>();
 const { t } = useI18n();
+const subscribeLink = useSubscribeLink();
 
 /** A reading from before reasons shows without them. */
 const why = computed(() => props.report.insights.answerWhy ?? []);
@@ -71,5 +82,15 @@ const why = computed(() => props.report.insights.answerWhy ?? []);
   padding-inline-start: 1.2rem;
   display: grid;
   gap: 0.6rem;
+}
+.report-lockline {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #5b63d3;
+  text-decoration: none;
 }
 </style>

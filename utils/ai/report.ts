@@ -52,7 +52,13 @@ export interface ReadingFacts {
     recent: Record<string, number> | null;
   };
   reply: Record<string, { earlier: number | null; recent: number | null }>;
-  weekly: { earlier: number | null; recent: number; series: number[] };
+  weekly: {
+    /** What it counts by; a week on readings from before it could vary. */
+    step?: "week" | "month" | "quarter";
+    earlier: number | null;
+    recent: number;
+    series: number[];
+  };
   /** Missing on readings from before the charts. */
   charts?: ChartFacts;
 }

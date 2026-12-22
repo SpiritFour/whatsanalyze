@@ -38,7 +38,9 @@
       :live="live"
       :me="me"
       :written="written"
+      :why-locked="whyLocked"
       @quote="openQuote($event, 'answer')"
+      @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
     />
     <div class="report-card report-summary">
       <span v-if="insights.vibe" class="vibe-pill" v-bind="written">
@@ -262,19 +264,10 @@
           :live="live"
           :me="me"
           :written="written"
+          :why-locked="whyLocked"
           @quote="openQuote($event, 'answer')"
-        >
-          <NuxtLink
-            v-if="named && teasers?.why"
-            :to="subscribeLink"
-            class="report-lockline"
-            @click="analyticsTools.ctaClick('ai', 'subscribe', arm)"
-          >
-            <AppIcon name="mdi-lock-outline" size="14" />
-            {{ t("toolsAi.lockedWhy", { n: teasers.why.points }) }} ·
-            {{ quoted(teasers.why.quotes) }}
-          </NuxtLink>
-        </AiAnswer>
+          @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+        />
         <!-- What to do with this: one thing to try, one to ask, one to watch -->
         <template v-if="steps">
           <h3 class="report-heading">{{ t("toolsAi.nextStepsTitle") }}</h3>
@@ -475,6 +468,13 @@ const teaserPerson = (i: number) =>
 const teaserOf = (key: "dynamics" | "topics", i: number) =>
   (named.value && teasers.value?.[key][i]) || null;
 const quoted = (n: number) => t("toolsAi.lockedQuotes", { n }, n);
+/** What a preview says of the answer's reasons: how many, and their quotes. */
+const whyLocked = computed(() => {
+  const cut = named.value && teasers.value?.why;
+  return cut
+    ? `${t("toolsAi.lockedWhy", { n: cut.points })} · ${quoted(cut.quotes)}`
+    : "";
+});
 const momentQuotes = computed(
   () => teasers.value?.highlights.reduce((a, b) => a + b, 0) ?? 0,
 );
@@ -494,7 +494,9 @@ const names = computed(() =>
 );
 const colorOf = (name: string) =>
   PERSON_COLORS[
-    charts.value?.score ? props.report.facts!.people.indexOf(name) : 0
+    charts.value && props.report.facts!.people.length === 2
+      ? props.report.facts!.people.indexOf(name)
+      : 0
   ] ?? PERSON_COLORS[0];
 const ATTACHMENTS = ["secure", "anxious", "avoidant"];
 /** The style's name in the page's language, between two people only. */

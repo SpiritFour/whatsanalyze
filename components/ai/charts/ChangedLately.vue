@@ -46,9 +46,9 @@ const rows = computed(() => {
         ]
       : [];
   });
-  if (weekly.earlier !== null)
+  if (weekly.earlier !== null && (weekly.earlier || weekly.recent))
     out.push({
-      label: t("toolsAi.badgeWeekly"),
+      label: t(`toolsAi.pace_${weekly.step ?? "week"}`),
       before: n(weekly.earlier),
       now: n(weekly.recent),
       less: weekly.recent < weekly.earlier,

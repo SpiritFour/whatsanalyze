@@ -33,7 +33,7 @@
         />
         <text
           v-if="bar.label"
-          :x="bar.x + bar.w / 2"
+          :x="Math.min(width - 13, Math.max(13, bar.x + bar.w / 2))"
           :y="HEIGHT - 6"
           text-anchor="middle"
           fill="rgba(29,29,31,.62)"

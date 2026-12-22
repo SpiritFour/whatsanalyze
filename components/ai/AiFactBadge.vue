@@ -56,7 +56,7 @@
     class="badge"
   >
     <div class="badge__top">
-      <span>{{ t("toolsAi.badgeWeekly") }}</span>
+      <span>{{ paceLabel }}</span>
       <span class="badge__thennow">
         <s v-if="facts.weekly.earlier !== null">{{
           n(facts.weekly.earlier)
@@ -103,6 +103,9 @@ const props = defineProps<{
 const { t, locale } = useI18n();
 
 const COLORS = ["#21a68d", "#ffa35c", "#818cf8"];
+const paceLabel = computed(() =>
+  t(`toolsAi.pace_${props.facts.weekly.step ?? "week"}`),
+);
 const first = (name: string) => name.split(/\s+/)[0];
 const n = (value: number) => value.toLocaleString(locale.value);
 
@@ -167,7 +170,7 @@ const line = computed(() => {
     };
   }
   return {
-    label: t("toolsAi.badgeWeekly"),
+    label: paceLabel.value,
     who: "",
     earlier: f.weekly.earlier === null ? null : n(f.weekly.earlier),
     recent: n(f.weekly.recent),

@@ -1,11 +1,13 @@
 <template>
   <ChartCard
     v-slot="{ width }"
-    :title="t('toolsAi.storyTitle')"
+    :title="moments.length ? t('toolsAi.storyTitle') : pace"
     :sub="
       openable
-        ? `${t('toolsAi.badgeWeekly')} · ${t('toolsAi.storyTap')}`
-        : t('toolsAi.badgeWeekly')
+        ? `${pace} · ${t('toolsAi.storyTap')}`
+        : moments.length
+          ? pace
+          : t('toolsAi.moodSub')
     "
   >
     <svg
@@ -14,7 +16,7 @@
       :width="width"
       :height="HEIGHT"
       role="img"
-      :aria-label="`${t('toolsAi.badgeWeekly')}: ${series[0]} → ${series.at(-1)}`"
+      :aria-label="`${pace}: ${series[0]} → ${series.at(-1)}`"
     >
       <g v-for="(p, i) in chapters(width)" :key="i">
         <rect
@@ -174,10 +176,15 @@ const props = defineProps<{
 }>();
 const { t, locale } = useI18n();
 
-const HEIGHT = 172;
-const TOP = 44;
-const BASE = HEIGHT - 24;
 const PAD = 8;
+/** The plot under the chapters' two lines of titles, if there are any. */
+const TOP = props.story?.periods.length ? 44 : 14;
+const BASE = TOP + 104;
+const HEIGHT = BASE + 24;
+
+const pace = computed(() =>
+  t(`toolsAi.pace_${props.facts.weekly.step ?? "week"}`),
+);
 
 const series = computed(() => props.facts.weekly.series);
 const time = (iso: string) => new Date(`${iso}T12:00`).getTime();
@@ -217,11 +224,15 @@ function show(i: number, toggle = false) {
 
 const first = (name: string) => name.split(/\s+/)[0];
 const color = (m: Moment) => (m.tense ? "#c2570a" : "#147a67");
+/** The day; in a chat of years, which year it was says more. */
+const long = props.charts.to - props.charts.from > 2 * 365 * 864e5;
 const day = (iso: string) =>
-  new Date(time(iso)).toLocaleDateString(locale.value, {
-    day: "numeric",
-    month: "short",
-  });
+  new Date(time(iso)).toLocaleDateString(
+    locale.value,
+    long
+      ? { month: "short", year: "numeric" }
+      : { day: "numeric", month: "short" },
+  );
 
 /** The dots, on the line at their day, pushed apart where they would touch. */
 function dots(width: number) {
@@ -233,10 +244,16 @@ function dots(width: number) {
     xs[i] = Math.min(xs[i], i < xs.length - 1 ? xs[i + 1] - GAP : width - 10);
   return xs.map((x) => ({
     x,
-    y: yOf(
-      series.value[
-        Math.round(((x - PAD) / (width - 2 * PAD)) * (series.value.length - 1))
-      ] ?? 0,
+    // Clear of the axis, where it would cover a month.
+    y: Math.min(
+      BASE - 9,
+      yOf(
+        series.value[
+          Math.round(
+            ((x - PAD) / (width - 2 * PAD)) * (series.value.length - 1),
+          )
+        ] ?? 0,
+      ),
     ),
   }));
 }
@@ -278,16 +295,20 @@ function ticks(width: number) {
     if (d.getTime() > to) break;
     months.push(d);
   }
-  const years = (to - from) / (365 * 864e5) > 2;
   return months
     .filter((_, i) => i % Math.ceil(months.length / 5) === 0)
-    .map((d) => ({
-      x: Math.min(width - 14, Math.max(14, xOf(d.getTime(), width))),
-      label: d.toLocaleDateString(
+    .map((d) => {
+      const label = d.toLocaleDateString(
         locale.value,
-        years ? { month: "short", year: "2-digit" } : { month: "short" },
-      ),
-    }));
+        long ? { month: "short", year: "2-digit" } : { month: "short" },
+      );
+      // Never past the edge, where it would be cut off.
+      const half = textWidth(label) / 2 + 1;
+      return {
+        x: Math.min(width - half, Math.max(half, xOf(d.getTime(), width))),
+        label,
+      };
+    });
 }
 </script>
 

@@ -170,7 +170,7 @@ export const insightsSchema = z.object({
   summary: z
     .string()
     .describe(
-      "Exactly 2 short sentences: what this chat is about and how it stands now. No message counts or dates.",
+      "Exactly 2 short sentences, at most 40 words together: what this chat is about and how it stands now. No message counts or dates.",
     ),
   vibe: z.string().describe("A playful label for this chat, 2-4 words"),
   timeline: z
@@ -214,12 +214,12 @@ export const insightsSchema = z.object({
       mood: z
         .string()
         .describe(
-          "What stands out in the mood by month, one short sentence. Empty without those numbers.",
+          'What stands out in the mood by month, one short sentence without figures: the chart under it shows them. Empty without the "Mood by month" numbers.',
         ),
       balance: z
         .string()
         .describe(
-          "What stands out in who does what, one short sentence. Empty without those numbers.",
+          'The most one-sided or most changed row of who does what, one short sentence without figures: the chart under it shows them. Empty without the "share of what the two do" numbers.',
         ),
     })
     .describe("One line for each of the page's charts"),
