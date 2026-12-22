@@ -193,7 +193,7 @@ test.describe("the AI in the site's newer languages", () => {
     await expect(summary).toHaveAttribute("lang", "ja");
     await expect(summary).toContainText("Geraldという名前のハト");
     await expect(page.locator("#ai-report .report-answer")).toContainText(
-      "大人らしく",
+      "二人で守るルール",
     );
     expect(aiCalls).toHaveLength(0);
     expect(fetched).toEqual(["/sample/ai/ja.json"]);
