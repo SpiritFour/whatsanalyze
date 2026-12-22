@@ -1,1 +1,0 @@
-import{U as e,p as t}from"./C2vgeIat.js";import{t as n}from"./D9xLw0XJ.js";var r={__name:`line-chat-analyzer`,setup(r){return(r,i)=>(e(),t(n,{messenger:`line`,"fallback-title":`LINE Chat Analyzer`}))}};export{r as default};
