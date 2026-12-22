@@ -161,6 +161,8 @@ test("the shipped reading shows its quotes, numbers and next steps @mobile", asy
   // The coach has no box here: the question it says to ask is answered.
   const steps = report.locator(".report-steps");
   await expect(steps.locator(".step")).toHaveCount(3);
+  await expect(steps.locator(".badge-line")).toContainText("Leo");
+  await expect(steps.getByTestId("reading-remind")).toHaveCount(0);
   await steps.getByTestId("reading-ask-coach").click();
   await page.clock.fastForward(3_000);
   await expect(

@@ -85,6 +85,8 @@ describe("the sample chat's readings", () => {
       fs.readFileSync(`static/sample/ai/${lang}.json`, "utf8"),
     );
     for (const [key, reading] of Object.entries(readings)) {
+      // As many topics as a real reading has (insights.ts).
+      expect(reading.topics).toHaveLength(2);
       // Reasons go with an answer, each with a real message under it.
       expect(reading.answerWhy.length).toBeGreaterThanOrEqual(
         key === "none" ? 0 : 3,
@@ -112,6 +114,38 @@ describe("the sample chat's readings", () => {
       expect(watchBadge).toBe("reply");
       // The coach has the answer to what it says to ask.
       expect(coach.map((turn) => turn.prompt)).toContain(ask);
+    }
+  });
+
+  test("a message quoted under a point isn't quoted in the text above too", () => {
+    const { readings } = JSON.parse(
+      fs.readFileSync("static/sample/ai/en.json", "utf8"),
+    );
+    const letters = (text) => text.toLowerCase().replace(/[^a-z]/g, "");
+    for (const reading of Object.values(readings)) {
+      const shown = readingQuotes(reading, sent, sources);
+      const pairs = [
+        [reading.answer, reading.answerWhy.flatMap((why) => why.cites)],
+        ...[...reading.dynamics, ...reading.topics].map((card) => [
+          card.description,
+          card.cites,
+        ]),
+        ...reading.highlights.map((text, i) => [
+          text,
+          reading.highlightCites[i],
+        ]),
+      ];
+      for (const [text, cites] of pairs) {
+        const quoted = [...text.matchAll(/“([^”]+)”/g)].map((m) =>
+          letters(m[1]),
+        );
+        for (const id of cites) {
+          const message = letters(shown[id].text);
+          expect(
+            quoted.filter((q) => q.length > 4 && message.includes(q)),
+          ).toEqual([]);
+        }
+      }
     }
   });
 

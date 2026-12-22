@@ -12,7 +12,7 @@ export const DYNAMICS = [
   { cites: ["m1428", "m2299"], badge: "none" },
   { cites: ["m2297"], badge: "weekly" },
 ];
-export const TOPICS = ["m160", "m1421", "m1664", "m2147", "m726"];
+export const TOPICS = ["m160", "m1664"];
 export const HIGHLIGHTS = ["m2", "m372", "m1662"];
 
 /** Under each reason of "Why we think so", by reading. */

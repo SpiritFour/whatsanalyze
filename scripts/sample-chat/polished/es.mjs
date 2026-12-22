@@ -49,24 +49,9 @@ export default {
             "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
         },
         {
-          title: "Planes y puntualidad",
-          description:
-            "Restaurantes, vuelos, entradas de cine y quién llega tarde a qué: el tema más práctico del chat es también el más doloroso.",
-        },
-        {
           title: "Lisboa",
           description:
             "Reservado en marzo, con cuenta atrás durante semanas y recordado como sus mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-        },
-        {
-          title: "Trabajo y turnos",
-          description:
-            "Los turnos de noche de Emma en la planta y las presentaciones y proyectos de Leo deciden cuándo pueden hablar y, últimamente, si lo hacen.",
-        },
-        {
-          title: "Familia y amigos",
-          description:
-            "Jana, que los presentó, una Navidad con los padres de Emma (tarta de limón, demasiado fútbol) y Max con su sofá la noche del cine.",
         },
       ],
       highlights: [
@@ -122,24 +107,9 @@ export default {
             "La paloma del balcón de Leo se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
         },
         {
-          title: "Planes y puntualidad",
-          description:
-            "Restaurantes, vuelos, entradas de cine y quién llega tarde a qué: el tema más práctico de vuestro chat es también el más doloroso.",
-        },
-        {
           title: "Lisboa",
           description:
             "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-        },
-        {
-          title: "Trabajo y turnos",
-          description:
-            "Tus turnos de noche en la planta y las presentaciones y proyectos de Leo deciden cuándo podéis hablar y, últimamente, si lo hacéis.",
-        },
-        {
-          title: "Familia y amigos",
-          description:
-            "Jana, que os presentó, la Navidad con tus padres (tarta de limón, demasiado fútbol) y Max con su sofá la noche del cine.",
         },
       ],
       highlights: [
@@ -195,24 +165,9 @@ export default {
             "La paloma de tu balcón se convierte en personaje fijo: juzga los desayunos, tiene exigencias con el café y desaparece un tiempo antes de volver en octubre, «más mayor».",
         },
         {
-          title: "Planes y puntualidad",
-          description:
-            "Restaurantes, vuelos, entradas de cine y quién llega tarde a qué: el tema más práctico de vuestro chat es también el más doloroso.",
-        },
-        {
           title: "Lisboa",
           description:
             "Reservado en marzo, con cuenta atrás durante semanas y recordado como vuestros mejores días: once pastéis de nata, un tranvía que sube en vertical y «te quiero aquí. así».",
-        },
-        {
-          title: "Trabajo y turnos",
-          description:
-            "Tus presentaciones y proyectos y los turnos de noche de Emma en la planta deciden cuándo podéis hablar y, últimamente, si lo hacéis.",
-        },
-        {
-          title: "Familia y amigos",
-          description:
-            "Jana, que os presentó, la Navidad con los padres de Emma (tarta de limón, demasiado fútbol) y Max con su sofá la noche del cine.",
         },
       ],
       highlights: [
@@ -224,23 +179,23 @@ export default {
   },
   answers: {
     better:
-      "El patrón en el que trabajar está claro y tiene arreglo: un plan cambia, nadie se entera a tiempo y la disculpa llega después del disgusto. El 9 de abril Emma esperó una hora («podrías haber escrito») y en junio Leo prometió justo eso: «te escribiré cuando llegue tarde. como un adulto». Convertid esa promesa en una regla que los dos cumpláis: en cuanto un plan se tambalee, decidlo antes de que el otro esté esperando. Y decid las necesidades en voz alta en lugar de ponerlas a prueba: la semana en que Emma no escribió primero le mostró algo a ella, pero «echo de menos ser alguien en quien piensas durante el día» le dijo mucho más a Leo. Su «¿podemos hablar mañana?» es la oportunidad; id con un deseo concreto cada uno, no con una lista.",
+      "El patrón en el que trabajar está claro y tiene arreglo: un plan cambia, nadie se entera a tiempo y la disculpa llega después del disgusto. El 9 de abril Emma esperó una hora sin noticias de Leo, y en junio él prometió avisar en adelante. Convertid esa promesa en una regla que los dos cumpláis: en cuanto un plan se tambalee, decidlo antes de que el otro esté esperando. Y decid las necesidades en voz alta en lugar de ponerlas a prueba: la semana en que Emma no escribió primero le mostró algo a ella, pero decirle claramente a Leo lo que echaba en falta consiguió mucho más. Su «¿podemos hablar mañana?» es la oportunidad; id con un deseo concreto cada uno, no con una lista.",
     arguments:
-      "Ninguno gana por puntos, porque discuten sobre cosas distintas. Leo argumenta con las circunstancias («el cliente lo ha cambiado todo otra vez», «el tren estaba parado de verdad», «también lo hago por nosotros») y cada una es cierta. Emma argumenta con el patrón («siempre es solo una reunión», «no es por el tren») y eso se sostiene a lo largo de cuatro peleas. Leo convence más cuando deja de defenderse y le da la razón: «tienes razón en que es un patrón. no quiero que lo sea». La frase más fuerte de todo el chat es también la más sencilla: «solo quiero ser una prioridad a veces».",
+      "Ninguno gana por puntos, porque discuten sobre cosas distintas. Leo argumenta con las circunstancias (un cliente difícil, un tren parado, un trabajo que dice hacer también por los dos) y cada una es cierta. Emma argumenta con el patrón (siempre hay algún motivo más) y eso se sostiene a lo largo de cuatro peleas. Leo convence más cuando deja de defenderse y le da la razón. La frase más fuerte de todo el chat es también la más sencilla: «solo quiero ser una prioridad a veces».",
     effort:
-      "Los primeros meses están igualados: escriben una cantidad parecida y empiezan las conversaciones más o menos por igual. Desde agosto la balanza se ha inclinado: Emma empieza casi cuatro de cada cinco conversaciones y la respuesta típica de Leo tarda ahora unas tres horas en lugar de 17 minutos. Emma lo nota y lo dice, primero «últimamente te noto lejos» y luego, tras una semana sin escribir primero a propósito, «echo de menos ser alguien en quien piensas durante el día». El esfuerzo de Leo se ve en otros sitios (movió la reunión de Lisboa, le hizo una llave y es él quien pide hablar ahora), pero en el chat, últimamente, Emma carga con más.",
+      "Los primeros meses están igualados: escriben una cantidad parecida y empiezan las conversaciones más o menos por igual. Desde agosto la balanza se ha inclinado: Emma empieza casi cuatro de cada cinco conversaciones y la respuesta típica de Leo tarda ahora unas tres horas en lugar de 17 minutos. Emma lo nota y lo dice, primero «últimamente te noto lejos» y luego, tras una semana sin escribir primero a propósito, que echa en falta estar en sus pensamientos. El esfuerzo de Leo se ve en otros sitios (movió la reunión de Lisboa, le hizo una llave y es él quien pide hablar ahora), pero en el chat, últimamente, Emma carga con más.",
     "into:Emma":
-      "Sí, el chat muestra sentimientos reales de Leo, incluso ahora. Él dijo «te quiero» primero, te hizo una llave, se acordó de tus flores amarillas y en Lisboa escribió «te quiero aquí. así»; en octubre todavía se acerca con Gerald y tortitas. Lo que ha cambiado es cuánto de eso te llega: desde agosto responde más tarde y más corto, y admite que ahora mismo «se le da mal demostrarlo». Su «últimamente he pensado mucho en nosotros» puede significar varias cosas, así que pregúntale mañana qué ha estado pensando y dile qué necesitas para sentirte presente en su día.",
+      "Sí, el chat muestra sentimientos reales de Leo, incluso ahora. Él te confesó su amor primero, te hizo una llave, se acordó de tus flores amarillas y en Lisboa escribió «te quiero aquí. así»; en octubre todavía se acerca con Gerald y tortitas. Lo que ha cambiado es cuánto de eso te llega: desde agosto responde más tarde y más corto, y admite que ahora mismo le cuesta demostrarlo. Su «últimamente he pensado mucho en nosotros» puede significar varias cosas, así que pregúntale mañana qué ha estado pensando y dile qué necesitas para sentirte presente en su día.",
     "into:Leo":
-      "Clarísimamente, sí. Emma sigue acercándose aunque tú te quedes callado: empieza la mayoría de vuestras conversaciones, pregunta «¿estamos bien?» y, cuando se contiene una semana, es para ver si vas tú hacia ella. Sus mensajes más duros piden más de ti, no menos: «solo quiero ser una prioridad a veces», «quiero que tú quieras estar». Cuando le propusiste tortitas en octubre, dijo que sí en minutos. La conversación de mañana es tu oportunidad de demostrar que va en los dos sentidos: lleva algo concreto, no solo una disculpa.",
+      "Clarísimamente, sí. Emma sigue acercándose aunque tú te quedes callado: empieza la mayoría de vuestras conversaciones, pregunta cómo estáis y, cuando se contiene una semana, es para ver si vas tú hacia ella. Sus mensajes más duros piden más de ti, no menos. Cuando le propusiste tortitas en octubre, dijo que sí en minutos. La conversación de mañana es tu oportunidad de demostrar que va en los dos sentidos: lleva algo concreto, no solo una disculpa.",
     "worried:Emma":
-      "En parte sí, y ya lo has nombrado: desde agosto Leo casi no empieza conversaciones, su respuesta típica se ha alargado a unas tres horas y en septiembre pasaste cinco días sin saber de él. Súmale la pelea que siempre vuelve (la cena, Lisboa, el brindis de tu cumpleaños, el cine) y su «últimamente he pensado mucho en nosotros», y tu inquietud tiene sentido. Pero también hay buenas señales: reconoce el patrón («no quiero que lo sea»), lo achaca a su trabajo y no a ti, y sigue volviendo con Gerald y tortitas. El chat no puede decirte qué dirá mañana; ve con calma, deja que él cuente primero lo que le ronda la cabeza y ten claro lo que necesitas.",
+      "En parte sí, y ya lo has nombrado: desde agosto Leo casi no empieza conversaciones, su respuesta típica se ha alargado a unas tres horas y en septiembre pasaste cinco días sin saber de él. Súmale la pelea que siempre vuelve (la cena, Lisboa, el brindis de tu cumpleaños, el cine) y su petición de hablar mañana, y tu inquietud tiene sentido. Pero también hay buenas señales: reconoce el patrón, lo achaca a su trabajo y no a ti, y sigue volviendo con Gerald y tortitas. El chat no puede decirte qué dirá mañana; ve con calma, deja que él cuente primero lo que le ronda la cabeza y ten claro lo que necesitas.",
     "worried:Leo":
-      "Sí, y conviene tomárselo en serio antes de mañana. Emma te ha dicho lo mismo de muchas formas («siempre hay algo», «quiero que tú quieras estar», «echo de menos ser alguien en quien piensas durante el día») y cuatro veces uno de tus planes se cayó en el último minuto. Desde agosto ella empieza casi todas las conversaciones y tu respuesta típica tarda unas tres horas, así que, desde su lado, el chat se ha quedado en silencio. No se ha rendido: todavía pregunta «¿estamos bien?» y dijo que sí a las tortitas en minutos. Pienses lo que pienses sobre «nosotros», lleva un cambio concreto a la conversación que tú pediste, no solo una disculpa.",
+      "Sí, y conviene tomárselo en serio antes de mañana. Emma te ha dicho lo mismo de muchas formas: siempre se cruza algo, y quiere importarte también en los días normales. Cuatro veces uno de tus planes se cayó en el último minuto. Desde agosto ella empieza casi todas las conversaciones y tu respuesta típica tarda unas tres horas, así que, desde su lado, el chat se ha quedado en silencio. No se ha rendido: todavía pregunta «¿estamos bien?» y dijo que sí a las tortitas en minutos. Pienses lo que pienses sobre «nosotros», lleva un cambio concreto a la conversación que tú pediste, no solo una disculpa.",
     "gift:Emma":
-      "Algo que devuelva a Leo a vuestro mundo compartido, no algo caro. Una lámina o una figurita de una paloma (Gerald, por supuesto) acertaría, sobre todo ahora que «Gerald ha vuelto». O que sea una experiencia: un desayuno de tortitas un domingo que organices tú entera, o una foto enmarcada de Lisboa, el viaje en el que él escribió «te quiero aquí. así». Está «ahogado de trabajo», así que cualquier cosa que le regale una tarde tranquila contigo contará más que una gran sorpresa.",
+      "Algo que devuelva a Leo a vuestro mundo compartido, no algo caro. Una lámina o una figurita de una paloma (Gerald, por supuesto) acertaría, sobre todo ahora que «Gerald ha vuelto». O que sea una experiencia: un desayuno de tortitas un domingo que organices tú entera, o una foto enmarcada de Lisboa, el viaje en el que él escribió «te quiero aquí. así». El trabajo lo tiene agotado, así que cualquier cosa que le regale una tarde tranquila contigo contará más que una gran sorpresa.",
     "gift:Leo":
-      "Otra vez flores amarillas: le encantó que te acordaras de ellas en San Valentín. Mejor aún si las acompañas de algo que demuestre que la has escuchado, como una cita en el calendario que prometes no mover, firmada con tu propia frase: «estaré a las ocho menos cuarto. ni siquiera tarde». Una foto enmarcada de Lisboa le devolverá los días que quiere «guardar así», y una bolsa de pretzels para su próximo turno de noche la hará reír. Elijas lo que elijas, dáselo después de la conversación de mañana, no en su lugar.",
+      "Otra vez flores amarillas: le encantó que te acordaras de ellas en San Valentín. Mejor aún si las acompañas de algo que demuestre que la has escuchado, como una cita en el calendario que prometes no mover, firmada con tu propia frase: «estaré a las ocho menos cuarto. ni siquiera tarde». Una foto enmarcada de Lisboa le devolverá los días que le gustaría conservar, y una bolsa de pretzels para su próximo turno de noche la hará reír. Elijas lo que elijas, dáselo después de la conversación de mañana, no en su lugar.",
   },
   reasons: {
     better: [

@@ -52,24 +52,9 @@ export default {
             "Le pigeon du balcon de Leo devient un personnage récurrent : il juge les petits-déjeuners, a des exigences sur le café et disparaît un moment avant de revenir en octobre, « l’air plus vieux ».",
         },
         {
-          title: "Projets et ponctualité",
-          description:
-            "Restaurants, vols, places de cinéma et qui est en retard pour quoi : le sujet le plus pratique de la conversation est aussi le plus douloureux.",
-        },
-        {
           title: "Lisbonne",
           description:
             "Réservé en mars, attendu pendant des semaines et resté leurs plus beaux jours : onze pastéis de nata, un tram qui grimpe à la verticale et « je t’aime ici. comme ça ».",
-        },
-        {
-          title: "Travail et gardes",
-          description:
-            "Les gardes de nuit d’Emma à l’hôpital et les présentations et projets de Leo décident quand ils peuvent se parler, et ces derniers temps s’ils le font.",
-        },
-        {
-          title: "Famille et amis",
-          description:
-            "Jana, qui les a présentés, un Noël chez les parents d’Emma (gâteau au citron, trop de foot) et Max avec son canapé le soir du cinéma.",
         },
       ],
       highlights: [
@@ -125,24 +110,9 @@ export default {
             "Le pigeon du balcon de Leo devient un personnage récurrent : il juge les petits-déjeuners, a des exigences sur le café et disparaît un moment avant de revenir en octobre, « l’air plus vieux ».",
         },
         {
-          title: "Projets et ponctualité",
-          description:
-            "Restaurants, vols, places de cinéma et qui est en retard pour quoi : le sujet le plus pratique de votre conversation est aussi le plus douloureux.",
-        },
-        {
           title: "Lisbonne",
           description:
             "Réservé en mars, attendu pendant des semaines et resté vos plus beaux jours : onze pastéis de nata, un tram qui grimpe à la verticale et « je t’aime ici. comme ça ».",
-        },
-        {
-          title: "Travail et gardes",
-          description:
-            "Vos gardes de nuit à l’hôpital et les présentations et projets de Leo décident quand vous pouvez vous parler, et ces derniers temps si vous le faites.",
-        },
-        {
-          title: "Famille et amis",
-          description:
-            "Jana, qui vous a présentés, Noël chez vos parents (gâteau au citron, trop de foot) et Max avec son canapé le soir du cinéma.",
         },
       ],
       highlights: [
@@ -198,24 +168,9 @@ export default {
             "Le pigeon de votre balcon devient un personnage récurrent : il juge les petits-déjeuners, a des exigences sur le café et disparaît un moment avant de revenir en octobre, « l’air plus vieux ».",
         },
         {
-          title: "Projets et ponctualité",
-          description:
-            "Restaurants, vols, places de cinéma et qui est en retard pour quoi : le sujet le plus pratique de votre conversation est aussi le plus douloureux.",
-        },
-        {
           title: "Lisbonne",
           description:
             "Réservé en mars, attendu pendant des semaines et resté vos plus beaux jours : onze pastéis de nata, un tram qui grimpe à la verticale et « je t’aime ici. comme ça ».",
-        },
-        {
-          title: "Travail et gardes",
-          description:
-            "Vos présentations et projets et les gardes de nuit d’Emma à l’hôpital décident quand vous pouvez vous parler, et ces derniers temps si vous le faites.",
-        },
-        {
-          title: "Famille et amis",
-          description:
-            "Jana, qui vous a présentés, Noël chez les parents d’Emma (gâteau au citron, trop de foot) et Max avec son canapé le soir du cinéma.",
         },
       ],
       highlights: [
@@ -227,23 +182,23 @@ export default {
   },
   answers: {
     better:
-      "Le schéma à travailler est clair, et il se corrige : un projet change, personne ne le sait à temps, et les excuses arrivent après la déception. Le 9 avril, Emma a attendu une heure (« tu aurais pu écrire »), et en juin Leo a promis exactement ça : « j’écrirai quand je suis en retard. comme un adulte ». Faites de cette promesse une règle que vous tenez tous les deux : dès qu’un projet vacille, dites-le avant que l’autre attende. Et dites vos besoins au lieu de les tester : la semaine où Emma n’a pas écrit en premier lui a appris quelque chose, mais « ça me manque d’être quelqu’un à qui tu penses dans la journée » en a dit bien plus à Leo. Son « on peut parler demain ? » est l’ouverture ; venez-y avec un souhait concret chacun, pas une liste.",
+      "Le schéma à travailler est clair, et il se corrige : un projet change, personne ne le sait à temps, et les excuses arrivent après la déception. Le 9 avril, Emma a attendu une heure sans un mot de Leo, et en juin il a promis de prévenir désormais. Faites de cette promesse une règle que vous tenez tous les deux : dès qu’un projet vacille, dites-le avant que l’autre attende. Et dites vos besoins au lieu de les tester : la semaine où Emma n’a pas écrit en premier lui a appris quelque chose, mais dire clairement à Leo ce qui lui manquait a fait bien plus. Son « on peut parler demain ? » est l’ouverture ; venez-y avec un souhait concret chacun, pas une liste.",
     arguments:
-      "Aucun ne gagne aux points, parce qu’ils ne se disputent pas sur la même chose. Leo argumente avec les circonstances (« le client a encore tout changé », « le train était vraiment bloqué », « je fais ça pour nous aussi »), et chacune est vraie. Emma argumente avec le schéma (« c’est toujours juste une réunion », « ce n’est pas une question de train »), et celui-ci tient sur quatre disputes. Leo est le plus convaincant quand il cesse de se défendre et lui donne raison : « tu as raison, c’est un schéma. je ne veux pas que ça en soit un ». La phrase la plus forte de toute la conversation est aussi la plus simple : « je veux juste être une priorité de temps en temps ».",
+      "Aucun ne gagne aux points, parce qu’ils ne se disputent pas sur la même chose. Leo argumente avec les circonstances (un client difficile, un train bloqué, un travail qu’il dit faire aussi pour eux deux), et chacune est vraie. Emma argumente avec le schéma (il y a toujours une raison de plus), et celui-ci tient sur quatre disputes. Leo est le plus convaincant quand il cesse de se défendre et lui donne raison. La phrase la plus forte de toute la conversation est aussi la plus simple : « je veux juste être une priorité de temps en temps ».",
     effort:
-      "Les premiers mois sont équilibrés : ils écrivent à peu près autant et lancent les conversations à peu près à parts égales. Depuis août, la balance a basculé : Emma lance près de quatre conversations sur cinq, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, « ça me manque d’être quelqu’un à qui tu penses dans la journée ». L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
+      "Les premiers mois sont équilibrés : ils écrivent à peu près autant et lancent les conversations à peu près à parts égales. Depuis août, la balance a basculé : Emma lance près de quatre conversations sur cinq, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, que ça lui manque d’être dans ses pensées. L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
     "into:Emma":
-      "Oui, la conversation montre de vrais sentiments chez Leo, même maintenant. Il a dit « je t’aime » en premier, vous a fait une clé, s’est souvenu de vos fleurs jaunes et a écrit « je t’aime ici. comme ça » à Lisbonne ; en octobre, il revient encore avec Gerald et des pancakes. Ce qui a changé, c’est la part qui vous parvient : depuis août, il répond plus tard et plus court, et il reconnaît qu’il est « nul pour le montrer en ce moment ». Son « je pense beaucoup à nous ces derniers temps » peut vouloir dire plusieurs choses ; demandez-lui demain à quoi il pense, et dites-lui ce dont vous avez besoin pour vous sentir présente dans ses journées.",
+      "Oui, la conversation montre de vrais sentiments chez Leo, même maintenant. Il vous a déclaré son amour en premier, vous a fait une clé, s’est souvenu de vos fleurs jaunes et a écrit « je t’aime ici. comme ça » à Lisbonne ; en octobre, il revient encore avec Gerald et des pancakes. Ce qui a changé, c’est la part qui vous parvient : depuis août, il répond plus tard et plus court, et il reconnaît qu’il a du mal à le montrer en ce moment. Son « je pense beaucoup à nous ces derniers temps » peut vouloir dire plusieurs choses ; demandez-lui demain à quoi il pense, et dites-lui ce dont vous avez besoin pour vous sentir présente dans ses journées.",
     "into:Leo":
-      "Clairement, oui. Emma continue de venir vers vous même quand vous vous taisez : elle lance la plupart de vos conversations, demande « ça va entre nous ? », et quand elle se retient une semaine, c’est pour voir si vous viendrez vers elle. Ses messages les plus durs demandent plus de vous, pas moins : « je veux juste être une priorité de temps en temps », « je veux que tu aies envie d’être là ». Quand vous avez proposé des pancakes en octobre, elle a dit oui en quelques minutes. La discussion de demain est l’occasion de montrer que ça va dans les deux sens : venez avec quelque chose de concret, pas seulement des excuses.",
+      "Clairement, oui. Emma continue de venir vers vous même quand vous vous taisez : elle lance la plupart de vos conversations, demande où vous en êtes tous les deux, et quand elle se retient une semaine, c’est pour voir si vous viendrez vers elle. Ses messages les plus durs demandent plus de vous, pas moins. Quand vous avez proposé des pancakes en octobre, elle a dit oui en quelques minutes. La discussion de demain est l’occasion de montrer que ça va dans les deux sens : venez avec quelque chose de concret, pas seulement des excuses.",
     "worried:Emma":
-      "En partie, oui, et vous l’avez déjà nommé : depuis août, Leo ne lance presque plus de conversations, sa réponse habituelle s’est allongée à environ trois heures, et en septembre vous êtes restée cinq jours sans nouvelles. Ajoutez la dispute qui revient toujours (le dîner, Lisbonne, votre toast d’anniversaire, le cinéma) et son « je pense beaucoup à nous ces derniers temps », et votre inquiétude se comprend. Mais il y a aussi de bons signes : il reconnaît le schéma (« je ne veux pas que ça en soit un »), met ça sur le compte de son travail plutôt que sur vous, et revient encore avec Gerald et des pancakes. La conversation ne peut pas vous dire ce qu’il dira demain ; allez-y calmement, laissez-le d’abord dire ce qui le préoccupe, et soyez claire sur ce dont vous avez besoin.",
+      "En partie, oui, et vous l’avez déjà nommé : depuis août, Leo ne lance presque plus de conversations, sa réponse habituelle s’est allongée à environ trois heures, et en septembre vous êtes restée cinq jours sans nouvelles. Ajoutez la dispute qui revient toujours (le dîner, Lisbonne, votre toast d’anniversaire, le cinéma) et sa demande de parler demain, et votre inquiétude se comprend. Mais il y a aussi de bons signes : il reconnaît le schéma, met ça sur le compte de son travail plutôt que sur vous, et revient encore avec Gerald et des pancakes. La conversation ne peut pas vous dire ce qu’il dira demain ; allez-y calmement, laissez-le d’abord dire ce qui le préoccupe, et soyez claire sur ce dont vous avez besoin.",
     "worried:Leo":
-      "Oui, et ça mérite d’être pris au sérieux avant demain. Emma vous a dit la même chose de bien des façons (« il y a toujours quelque chose », « je veux que tu aies envie d’être là », « ça me manque d’être quelqu’un à qui tu penses dans la journée »), et quatre fois un de vos projets est tombé à l’eau à la dernière minute. Depuis août, elle lance presque toutes les conversations et votre réponse habituelle prend environ trois heures : de son côté, la conversation s’est tue. Elle n’a pas renoncé : elle demande encore « ça va entre nous ? » et a dit oui aux pancakes en quelques minutes. Quoi que vous ayez pensé de « nous », apportez un changement concret à la discussion que vous avez demandée, pas seulement des excuses.",
+      "Oui, et ça mérite d’être pris au sérieux avant demain. Emma vous a dit la même chose de bien des façons : un imprévu passe toujours avant, et elle veut compter pour vous les jours ordinaires aussi. Quatre fois un de vos projets est tombé à l’eau à la dernière minute. Depuis août, elle lance presque toutes les conversations et votre réponse habituelle prend environ trois heures : de son côté, la conversation s’est tue. Elle n’a pas renoncé : elle demande encore « ça va entre nous ? » et a dit oui aux pancakes en quelques minutes. Quoi que vous ayez pensé de « nous », apportez un changement concret à la discussion que vous avez demandée, pas seulement des excuses.",
     "gift:Emma":
-      "Quelque chose qui ramène Leo dans votre monde à deux, pas quelque chose de cher. Une petite affiche ou une figurine de pigeon (Gerald, évidemment) ferait mouche, surtout maintenant que « Gerald est revenu ». Ou offrez une expérience : un brunch pancakes un dimanche que vous organisez entièrement, ou une photo encadrée de Lisbonne, le voyage où il a écrit « je t’aime ici. comme ça ». Il est « noyé sous le travail » : tout ce qui lui offre une soirée tranquille avec vous comptera plus qu’une grande surprise.",
+      "Quelque chose qui ramène Leo dans votre monde à deux, pas quelque chose de cher. Une petite affiche ou une figurine de pigeon (Gerald, évidemment) ferait mouche, surtout maintenant que « Gerald est revenu ». Ou offrez une expérience : un brunch pancakes un dimanche que vous organisez entièrement, ou une photo encadrée de Lisbonne, le voyage où il a écrit « je t’aime ici. comme ça ». Le travail l’épuise en ce moment : tout ce qui lui offre une soirée tranquille avec vous comptera plus qu’une grande surprise.",
     "gift:Leo":
-      "Des fleurs jaunes, encore : elle a adoré que vous vous en souveniez à la Saint-Valentin. Encore mieux, accompagnez-les de quelque chose qui montre que vous l’avez écoutée, comme un rendez-vous dans l’agenda que vous promettez de ne pas déplacer, signé de votre propre phrase : « je serai là à 19h45. même pas en retard ». Une photo encadrée de Lisbonne lui rendra les jours qu’elle veut « garder comme ça », et un sachet de bretzels pour sa prochaine garde de nuit la fera rire. Quoi que vous choisissiez, offrez-le après la discussion de demain, pas à sa place.",
+      "Des fleurs jaunes, encore : elle a adoré que vous vous en souveniez à la Saint-Valentin. Encore mieux, accompagnez-les de quelque chose qui montre que vous l’avez écoutée, comme un rendez-vous dans l’agenda que vous promettez de ne pas déplacer, signé de votre propre phrase : « je serai là à 19h45. même pas en retard ». Une photo encadrée de Lisbonne lui rendra les jours qu’elle aimerait retenir, et un sachet de bretzels pour sa prochaine garde de nuit la fera rire. Quoi que vous choisissiez, offrez-le après la discussion de demain, pas à sa place.",
   },
   reasons: {
     better: [

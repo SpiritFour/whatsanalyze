@@ -498,6 +498,7 @@
           :report="report"
           :live="!!coach"
           :me="me"
+          :sample="isSample"
           :arm="locked ? previewArm : null"
           :picture="keptPicture?.image ?? samplePicture"
           :cover="
