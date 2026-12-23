@@ -149,10 +149,14 @@ test.describe("Wrapped's last slide on one screen", () => {
       await toLastSlide(page);
       await expect(page.getByTestId("share-card")).toBeInViewport();
       await expect(page.getByTestId("ai-pro")).toBeInViewport({ ratio: 1 });
-      const over = await page
-        .locator(".story-slide__body")
-        .evaluate((slide) => slide.scrollHeight - slide.clientHeight);
-      expect(over).toBeLessThanOrEqual(1);
+      // Once everything has slid in.
+      await expect
+        .poll(() =>
+          page
+            .locator(".story-slide__body")
+            .evaluate((slide) => slide.scrollHeight - slide.clientHeight),
+        )
+        .toBeLessThanOrEqual(1);
     });
   }
 });

@@ -61,6 +61,15 @@ const setLogin = (subscription) =>
 const subscription = () => ({ ...activeSubscription(), ...LOGIN });
 const logIn = (page) => page.addInitScript(setLogin, subscription());
 
+/** The tap, and the countdown that can still be cancelled, run out. */
+const reveal = async (page) => {
+  await page.getByTestId("ai-make").click();
+  await expect(page.getByTestId("ai-send")).toContainText(
+    /Sending to the AI in \d s/,
+  );
+  await expect(page.getByTestId("ai-send")).toHaveCount(0);
+};
+
 const steps = async (page) =>
   (await gaEvents(page))
     .filter((event) => event.name === "wrapped_ai_slides")
@@ -79,6 +88,8 @@ test.describe("Wrapped's AI slides", () => {
     await stepTo(page, page.getByTestId("save-image"));
     const offer = page.getByTestId("ai-offer");
     await expect(offer).toContainText("Your awards");
+    // Someone in the chat, by name.
+    await expect(offer).toContainText("What award does Jane get?");
     await expect(offer).toContainText("€4.99 first month · then €9.99");
     await expect(page.getByTestId("ai-make")).toHaveCount(0);
     // One way to the AI, not two.
@@ -92,7 +103,7 @@ test.describe("Wrapped's AI slides", () => {
     // Subscribed, and back on the story: where they left, ready to go.
     await page.evaluate(setLogin, subscription());
     await page.goto("/wrapped/results/");
-    await page.getByTestId("ai-make").click();
+    await reveal(page);
     await expect(page.getByTestId("ai-awards")).toBeVisible();
     expect(slides).toHaveLength(1);
   });
@@ -107,8 +118,9 @@ test.describe("Wrapped's AI slides", () => {
     await openOwnStory(page);
     await stepTo(page, page.getByTestId("ai-make"));
     await expect(page.getByTestId("ai-pro")).toHaveCount(0);
-    // What goes where, before the tap.
-    await expect(page.getByTestId("ai-offer")).toContainText("OpenAI");
+    await expect(page.getByTestId("ai-offer")).toContainText(
+      "Included in your Pro",
+    );
     // Not before they ask for it.
     expect(slides).toHaveLength(0);
     await page.getByTestId("ai-make").click();
@@ -138,17 +150,46 @@ test.describe("Wrapped's AI slides", () => {
     expect(slides).toHaveLength(1);
   });
 
+  test("the countdown says what goes where, and cancelled nothing is sent @mobile", async ({
+    page,
+  }) => {
+    await logIn(page);
+    const slides = await stubCallable(page, "createWrappedSlides", {
+      slides: SLIDES,
+    });
+    await openOwnStory(page);
+    await stepTo(page, page.getByTestId("ai-make"));
+
+    const send = page.getByTestId("ai-send");
+    await page.getByTestId("ai-make").click();
+    await expect(send).toContainText("OpenAI");
+    await page.getByTestId("ai-send-cancel").click();
+    await expect(send).toHaveCount(0);
+
+    // Escape is a no as well.
+    await page.getByTestId("ai-make").click();
+    await expect(send).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(send).toHaveCount(0);
+
+    // Longer than the countdown.
+    await page.waitForTimeout(6_000);
+    expect(slides).toHaveLength(0);
+    await expect(page.getByTestId("ai-make")).toBeVisible();
+    expect(await steps(page)).toEqual(["cancelled", "cancelled"]);
+  });
+
   test("a run that fails can be tried again", async ({ page }) => {
     await logIn(page);
     await stubCallableFailure(page, "createWrappedSlides", "analysis_failed");
     await openOwnStory(page);
     await stepTo(page, page.getByTestId("ai-make"));
-    await page.getByTestId("ai-make").click();
+    await reveal(page);
     await expect(page.getByTestId("ai-offer").getByRole("alert")).toBeVisible();
 
     await page.unroute("**/createWrappedSlides");
     await stubCallable(page, "createWrappedSlides", { slides: SLIDES });
-    await page.getByTestId("ai-make").click();
+    await reveal(page);
     await expect(page.getByTestId("ai-awards")).toBeVisible();
   });
 
@@ -162,7 +203,7 @@ test.describe("Wrapped's AI slides", () => {
     });
     await openOwnStory(page);
     await stepTo(page, page.getByTestId("ai-make"));
-    await page.getByTestId("ai-make").click();
+    await reveal(page);
     await expect(page.getByTestId("ai-offer").getByRole("alert")).toContainText(
       "Come back tomorrow",
     );
@@ -180,7 +221,7 @@ test.describe("Wrapped's AI slides", () => {
     });
     await page.reload();
     await stepTo(page, page.getByTestId("ai-make"));
-    await page.getByTestId("ai-make").click();
+    await reveal(page);
     await expect(page.getByTestId("ai-offer").getByRole("alert")).toContainText(
       "no longer in this browser",
     );
