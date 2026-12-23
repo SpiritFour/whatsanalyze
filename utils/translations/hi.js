@@ -1532,6 +1532,7 @@ export default {
     },
     ctaAnother: "दूसरी चैट इस्तेमाल करें",
     sample: "सैंपल चैट देखें",
+    sampleWrapped: "सैंपल Wrapped देखें",
     progress: "{total} में से {step}",
     back: "वापस",
     close: "बंद करें",

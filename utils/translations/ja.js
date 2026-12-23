@@ -1539,6 +1539,7 @@ export default {
     },
     ctaAnother: "別のチャットを使う",
     sample: "サンプルを見る",
+    sampleWrapped: "Wrappedのサンプルを見る",
     progress: "{step} / {total}",
     back: "戻る",
     close: "閉じる",

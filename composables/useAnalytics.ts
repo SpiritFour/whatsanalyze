@@ -1237,9 +1237,12 @@ export const analyticsWrapped = {
     trackEvent("wrapped_guess", { question, correct });
   },
 
-  /** The made-up chat's story, opened from the landing page. */
-  sampleOpened() {
-    trackEvent("wrapped_sample_opened");
+  /**
+   * The made-up chat's story, opened from the landing page: with the button
+   * in the upload box, or by tapping the story cards next to it.
+   */
+  sampleOpened(from: "button" | "cards") {
+    trackEvent("wrapped_sample_opened", { from });
   },
 
   /**

@@ -1178,6 +1178,7 @@ export default {
     },
     ctaAnother: "Usar outro chat",
     sample: "Ver uma conversa de exemplo",
+    sampleWrapped: "Ver um Wrapped de exemplo",
     progress: "{step} de {total}",
     back: "Voltar",
     close: "Fechar",

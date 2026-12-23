@@ -1,65 +1,28 @@
 <template>
-  <section
-    id="top"
-    class="relative overflow-hidden pb-0"
-    :style="messengerStyle"
-  >
-    <WrappedStylePolygon />
-    <div class="card card--flush container w-full h-full">
-      <div class="flex flex-col gap-8">
-        <div>
-          <!-- What people search for ("WhatsApp Wrapped 2026", in Brazil
-               "Retrospectiva do WhatsApp 2026") is the heading; the line
-               that used to be it says what the story is. -->
-          <h1
-            class="text-4xl md:text-6xl font-extrabold mb-3 tracking-tight text-green-400"
-          >
-            <template v-if="isWhatsApp">{{
-              t("wrappedSeo.h1", seoYear)
-            }}</template>
-            <MessengerLabel
-              v-else
-              label="wrappedPromo.title"
-              :name="messenger.name"
-              :year="seoYear.year"
-            />
-          </h1>
-          <p
-            class="text-2xl md:text-4xl font-extrabold mb-4 tracking-tight text-white"
-          >
-            {{ heroCopy.headline }}
-          </p>
-          <p
-            v-if="heroDescriptionMobile"
-            class="text-lg text-gray-300 mb-6 lg:hidden"
-          >
-            {{ heroDescriptionMobile }}
-          </p>
-          <p
-            v-if="heroDescriptionDesktop"
-            class="hidden lg:block text-lg md:text-xl text-gray-300 mb-6"
-          >
-            {{ heroDescriptionDesktop }}
-          </p>
-          <div class="flex flex-wrap gap-3 text-sm text-gray-400">
-            <span
-              v-for="highlight in heroCopy.highlights"
-              :key="highlight"
-              class="rounded-full border border-gray-700/80 px-3 py-1"
-            >
-              {{ highlight }}
-            </span>
-          </div>
-        </div>
-        <div class="w-full">
-          <WrappedUpload :messenger="messenger" />
-          <p class="text-sm text-center text-gray-500">
-            {{ $t("home.hero.usedBy") }}
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- The hero every page that takes a chat shares. What people search for
+       ("WhatsApp Wrapped 2026", in Brazil "Retrospectiva do WhatsApp 2026")
+       is the heading; the line under it says what the story is. -->
+  <div id="top" class="wrapped-hero">
+    <ChatHero
+      :title="heroTitle"
+      :subtitle="t('home.hero.english.headline')"
+      :note="t('home.hero.usedBy')"
+    >
+      <template #title>
+        <span
+          >{{ brandedTitle.before
+          }}<span :style="{ color: messenger.color }">{{
+            brandedTitle.name
+          }}</span
+          >{{ brandedTitle.after }}</span
+        >
+      </template>
+      <WrappedUpload ref="upload" :messenger="messenger" />
+      <template #side>
+        <WrappedStoryPreview @open="upload?.openSample('cards')" />
+      </template>
+    </ChatHero>
+  </div>
   <section v-if="pressQuotes.length" class="container card py-8">
     <div class="text-center mb-8">
       <p class="text-sm uppercase tracking-widest text-green-400 font-semibold">
@@ -114,6 +77,9 @@
 
       <p class="text-lg md:text-xl text-green-400">
         {{ $t("home.sections.whatIsSubheading") }}
+      </p>
+      <p class="mx-auto mt-6 max-w-3xl text-base md:text-lg text-gray-300">
+        {{ storyDescription }}
       </p>
     </div>
 
@@ -290,6 +256,7 @@ import {
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import MessengerExportSteps from "~/components/landing/MessengerExportSteps.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
@@ -301,6 +268,7 @@ definePageMeta({
 const { t, tm } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
+const upload = ref<{ openSample: (_from: "cards") => void } | null>(null);
 // Apply query strings after hydration. The static page is generated once,
 // with the default messenger.
 const mounted = ref(false);
@@ -331,16 +299,6 @@ useSeoMeta({
   ogDescription: () => t("wrappedSeo.description", seoYear),
 });
 
-interface HeroCopy {
-  date?: string;
-  tagline: string;
-  headline: string;
-  description?: string;
-  descriptionMobile?: string;
-  descriptionDesktop?: string;
-  highlights: string[];
-}
-
 interface PressQuote {
   quote: string;
   source: string;
@@ -358,30 +316,23 @@ interface SimpleCard {
   description: string;
 }
 
-const heroCopy = computed<HeroCopy>(() => {
-  const raw = tm("home.hero.english") as HeroCopy;
-  if (!raw || !raw.tagline) {
-    return {
-      tagline: `YOUR CHATS WRAPPED ${getTargetYear()}`,
-      headline: "Your WhatsApp year, told like a story",
-      highlights: ["100% Private", "No Server Upload", "Free"],
-    };
-  }
-  return {
-    ...raw,
-    tagline: raw.tagline.replace("{year}", getTargetYear().toString()),
-  };
-});
-
-const heroDescriptionMobile = computed(() =>
+const heroTitle = computed(() =>
   isWhatsApp.value
-    ? (heroCopy.value.descriptionMobile ?? heroCopy.value.description)
-    : t("wrappedPromo.text"),
+    ? t("wrappedSeo.h1", seoYear)
+    : t("wrappedPromo.title", { ...seoYear, messenger: messenger.value.name }),
 );
 
-const heroDescriptionDesktop = computed(() =>
+/** The heading with the messenger's name apart, to set in its own colour. */
+const brandedTitle = computed(() => {
+  const [before, ...after] = heroTitle.value.split(messenger.value.name);
+  return after.length
+    ? { before, name: messenger.value.name, after: after.join("") }
+    : { before, name: "", after: "" };
+});
+
+const storyDescription = computed(() =>
   isWhatsApp.value
-    ? (heroCopy.value.descriptionDesktop ?? heroCopy.value.description)
+    ? t("home.hero.english.descriptionDesktop")
     : t("wrappedPromo.text"),
 );
 
@@ -458,3 +409,18 @@ const explanations = computed(() => [
   },
 ]);
 </script>
+
+<style scoped>
+/* The hero brings its own padding, so it takes back the layout's. And the
+   site's own font: Wrapped sets another one for its slides. */
+.wrapped-hero {
+  margin: -2rem -1rem 0;
+  font-family: "Roboto", sans-serif;
+}
+
+@media (min-width: 768px) {
+  .wrapped-hero {
+    margin: -3rem 0 0;
+  }
+}
+</style>

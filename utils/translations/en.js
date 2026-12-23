@@ -1538,6 +1538,7 @@ export default {
     // With a chat already on screen: for another one
     ctaAnother: "Use another chat",
     sample: "See a sample chat",
+    sampleWrapped: "See an example Wrapped",
     progress: "{step} of {total}",
     back: "Back",
     close: "Close",

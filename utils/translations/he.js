@@ -1478,6 +1478,7 @@ export default {
     },
     ctaAnother: "להשתמש בצ'אט אחר",
     sample: "צפו בצ'אט לדוגמה",
+    sampleWrapped: "צפו ב־Wrapped לדוגמה",
     progress: "{step} מתוך {total}",
     back: "חזרה",
     close: "סגירה",

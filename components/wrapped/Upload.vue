@@ -7,12 +7,13 @@
     surface="wrapped"
     title="uploadFlow.titles.wrapped"
     cta="uploadFlow.ctas.wrapped"
+    sample-label="uploadFlow.sampleWrapped"
     library-source="wrapped"
     :loading="isLoading"
     :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"
     :messenger="messenger.id"
     @files="openFiles"
-    @sample="openSample"
+    @sample="openSample('button')"
     @open="openSaved"
   >
   </ChatUploadBox>
@@ -199,12 +200,13 @@ function openResults(messenger?: Messenger) {
  * is nobody's upload: it is not saved on the device, and it does not spend
  * the day's free analysis.
  */
-async function openSample() {
+async function openSample(from: "button" | "cards") {
+  if (isLoading.value) return;
   sampleFailed.value = false;
   openFailed.value = "";
   statsStore.$reset();
   isLoading.value = true;
-  analyticsWrapped.sampleOpened();
+  analyticsWrapped.sampleOpened(from);
   rememberWrappedChat(null);
   try {
     const response = await fetch(SAMPLE_CHAT_URL);
@@ -223,6 +225,9 @@ async function openSample() {
     isLoading.value = false;
   }
 }
+
+// For the page: the cards next to the box open the sample too.
+defineExpose({ openSample });
 
 /**
  * Saved on this device by default, like every upload. The story above came

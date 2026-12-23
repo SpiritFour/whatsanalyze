@@ -1514,6 +1514,7 @@ export default {
     },
     ctaAnother: "다른 채팅 사용하기",
     sample: "샘플 채팅 보기",
+    sampleWrapped: "샘플 Wrapped 보기",
     progress: "{step} / {total}",
     back: "뒤로",
     close: "닫기",
