@@ -449,6 +449,11 @@ export function countBucket(n: number, edges: number[]): string {
  */
 type AiMode = "local" | "cloud" | "preview" | "sample" | "sample_local";
 
+/** Where a PDF is made: the analysis, the WhatsApp-to-PDF tool or court. */
+type PdfPlace = "analyzer" | "pdf_tool" | "court";
+type PdfFileType =
+  "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat";
+
 /**
  * Standalone Tools (/tools/* and ToolDropzone)
  */
@@ -463,6 +468,17 @@ export const analyticsTools = {
       value: String(value),
       pro,
     });
+  },
+  /**
+   * A tab opened in the WhatsApp-to-PDF tool: one of the settings ("look",
+   * "design", "content") or of the preview ("chat", "cover").
+   */
+  pdfToolTab(mode: "settings" | "preview", step: string) {
+    trackEvent("pdf_tool_tab", { mode, step });
+  },
+  /** The design was set back to how it starts. */
+  pdfDesignReset() {
+    trackEvent("pdf_design_reset");
   },
   /** The "Pro design is in the full PDF" note was shown, and where. */
   pdfProNote(where: "panel" | "download") {
@@ -507,8 +523,8 @@ export const analyticsTools = {
     });
   },
   /** The Print button printed the PDF, the free preview or the whole chat. */
-  pdfPrint(full: boolean) {
-    trackEvent("pdf_print", { full });
+  pdfPrint(full: boolean, where?: PdfPlace) {
+    trackEvent("pdf_print", { full, where });
   },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
@@ -1061,10 +1077,12 @@ export const analyticsChat = {
       | "pdf_full_chat"
       | "chart_image",
     chartName?: string,
+    where?: PdfPlace,
   ) {
     trackEvent("file_download", {
       file_type: fileType,
       chart_name: chartName,
+      where,
     });
   },
 
@@ -1074,11 +1092,7 @@ export const analyticsChat = {
    * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
    * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
    */
-  pdfScriptUnsupported(
-    where: "analyzer" | "pdf_tool" | "court",
-    scripts: string[],
-    messenger?: string,
-  ) {
+  pdfScriptUnsupported(where: PdfPlace, scripts: string[], messenger?: string) {
     trackEvent("pdf_script_unsupported", {
       where,
       pdf_scripts: scripts.join(",") || "unknown",
@@ -1086,22 +1100,70 @@ export const analyticsChat = {
     });
   },
 
-  /** The PDF was built and handed to the browser to save. */
+  /**
+   * The PDF was built and handed to the browser to save. On iPhone it still
+   * takes a second tap: see pdfHandedOver.
+   */
   pdfGenerated(
-    fileType: "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat",
+    fileType: PdfFileType,
     /** The chat tool's design, which shows what ends up in real PDFs. */
-    design?: { style: string; font: string; paper: string; pro: boolean },
+    design?: {
+      style: string;
+      font: string;
+      paper: string;
+      pro: boolean;
+      /** "none", "photo" or the pattern's name. */
+      background: string;
+      book: boolean;
+      customCover: boolean;
+      avatars: boolean;
+      analysis: boolean;
+    },
+    build: { where?: PdfPlace; durationMs?: number } = {},
   ) {
     trackEvent("pdf_generated", {
       file_type: fileType,
+      where: build.where,
+      duration_ms:
+        build.durationMs === undefined
+          ? undefined
+          : Math.round(build.durationMs),
       ...(design
         ? {
             pdf_style: design.style,
             pdf_font: design.font,
             pdf_paper: design.paper,
             pdf_pro_design: design.pro,
+            pdf_background: design.background,
+            pdf_book: design.book,
+            pdf_custom_cover: design.customCover,
+            pdf_avatars: design.avatars,
+            pdf_analysis: design.analysis,
           }
         : {}),
+    });
+  },
+
+  /** iPhone and iPad: the finished PDF was tapped a second time, to save it. */
+  pdfHandedOver(fileType: PdfFileType, where: PdfPlace) {
+    trackEvent("pdf_handed_over", { file_type: fileType, where });
+  },
+
+  /**
+   * The PDF could not be made. `step` is where: preparing, charts or pages.
+   * Only the error's type is sent; its message stays in Sentry.
+   */
+  pdfFailed(details: {
+    where: PdfPlace;
+    job: string | null;
+    step: string | null;
+    reason: string;
+  }) {
+    trackEvent("pdf_failed", {
+      where: details.where,
+      mode: details.job,
+      step: details.step,
+      reason: details.reason,
     });
   },
 };

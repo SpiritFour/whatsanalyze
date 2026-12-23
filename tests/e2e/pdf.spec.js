@@ -203,6 +203,30 @@ const downloadPreview = async (page) => {
 };
 
 test.describe("the PDF export", () => {
+  test("names the file after the chat on the cover and counts its messages like the site", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    // 536 messages, and the encryption notice nobody wrote.
+    await page.goto("/");
+    await analyzeChat(page);
+    const downloadPromise = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: /Download free preview PDF/i })
+      .click();
+    const download = await downloadPromise;
+    const text = pdfText(await fs.readFile(await download.path()));
+
+    // The file and the chat's header name the same person.
+    const [, name] = download
+      .suggestedFilename()
+      .match(/^WhatsAnalyze - (J\w+ Doe)\.pdf$/);
+    expect(text).toMatch(new RegExp(`${name}\\s+536 messages`));
+    expect(text).not.toContain("537");
+    // The preview holds 100 messages besides the notice.
+    expect(text).toContain("436");
+  });
+
   // Also on a phone: the export lays out in a fixed-width offscreen frame, and
   // a mobile browser deciding to reflow or inflate it would move every word.
   test("exports a searchable PDF with emoji and charts without uploading the chat @mobile", async ({

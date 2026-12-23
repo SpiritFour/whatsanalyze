@@ -347,6 +347,18 @@ compressed.
 - **Charts are raster.** They are snapshots of `<canvas>` elements, so they
   cannot be anything else.
 
+## Example pictures
+
+The pages of a PDF shown on the site (the landing pages, the tool, the PDF
+dialog, the export guide, the home page's PDF card and the tool's link
+preview) are printed by the site itself, from its sample chat. After changing
+the PDF's look, make them again:
+
+```bash
+pnpm build:e2e && pnpm serve:e2e        # in one terminal
+node scripts/pdf-example/generate.mjs   # needs pdftoppm (poppler)
+```
+
 ## Testing
 
 `tests/e2e/pdf.spec.js` exports both documents. The analyzer's export test uses a chat covering every emoji shape in the

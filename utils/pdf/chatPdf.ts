@@ -19,6 +19,7 @@ import {
   filterChatMessages,
   prepareChatMessages,
 } from "~/utils/pdf/chatView";
+import { pageStarts, writtenMessages } from "~/utils/pdf/chatCount";
 import { charactersOf, fontsFor, loadChatFont } from "~/utils/pdf/chatFonts";
 import { loadScriptFonts, localeSamples } from "~/utils/pdf/scriptFonts";
 import {
@@ -74,7 +75,10 @@ export interface RenderChatViewPdfOptions {
   attachments: AttachmentSource[];
   options: ChatViewOptions;
   title: string;
-  /** Builds the labels once the number of messages printed is known. */
+  /**
+   * Builds the labels once the number of messages printed is known: written
+   * ones, without notices (utils/pdf/chatCount.js).
+   */
   labels: (_printed: number, _total: number) => ChatViewLabels;
   locale: string;
   isSample?: boolean;
@@ -126,7 +130,9 @@ export async function renderChatViewPdf(
   const participants = Object.keys(colors);
   // The content filters first: the sample is the first 100 of what is left.
   const all = filterChatMessages(chat.chatObject, options, participants);
-  const messages = isSample ? all.slice(0, CHAT_SAMPLE_COUNT) : all;
+  const messages = isSample
+    ? all.slice(0, pageStarts(all, participants, CHAT_SAMPLE_COUNT)[1])
+    : all;
   // A font that lacks some of these letters would print gaps: such a chat is
   // printed in the default font, whatever was chosen.
   const fontId = fontsFor(
@@ -144,7 +150,10 @@ export async function renderChatViewPdf(
   // Everything the document will say, for the fonts its letters need beyond
   // the default one (Japanese, Korean, Chinese, Hebrew): the chat, and the
   // words around it in the reader's language, dates and times included.
-  const documentLabels = labels(messages.length, all.length);
+  const documentLabels = labels(
+    writtenMessages(messages, participants).length,
+    writtenMessages(all, participants).length,
+  );
   const scriptFonts = await loadScriptFonts(
     [
       ...messages.map((message: any) => message.message),

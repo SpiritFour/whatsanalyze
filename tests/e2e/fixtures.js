@@ -462,6 +462,7 @@ const expectSending = async (page, question, { cancel = false } = {}) => {
 };
 
 module.exports = {
+  preparePage,
   savedMe,
   expectAsked,
   expectSending,
