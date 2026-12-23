@@ -1255,6 +1255,17 @@ export default {
     itemPictureTitle: "A imagem da sua análise",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} criado",
+    known: "O que sabemos até agora",
+    knownText:
+      "Usado em cada resposta e leitura na nuvem desta conversa, anonimizado como a conversa. Pode corrigir ou remover.",
+    knownEmpty:
+      "Ainda nada. O que uma leitura da IA descobrir sobre esta conversa aparece aqui.",
+    knownManage: "Gerir",
+    knownDone: "Concluído",
+    knownFromReading: "Da leitura de {date}",
+    knownByYou: "Adicionado por si",
+    knownRemove: "Remover",
+    knownEdit: "Corrigir esta conclusão",
   },
   library: {
     saved: "Guardado neste dispositivo",
@@ -1520,6 +1531,11 @@ export default {
     lockedButton: "Desbloquear o relatório completo",
     cloudConsent:
       "Nomes, números de telefone, e-mails e links são substituídos antes do envio. Não guardamos a sua conversa e o fornecedor não a usa para treino.",
+    cloudConsentKnown:
+      "O que as leituras anteriores desta conversa encontraram também é enviado, anonimizado da mesma forma. Pode remover qualquer parte em «As suas conversas».",
+    builtOn:
+      "Baseia-se em 1 conclusão de leituras anteriores | Baseia-se em {n} conclusões de leituras anteriores",
+    coachSentKnown: "Conclusões de leituras anteriores, enviadas também:",
     previewToggle: "Ver exatamente o que a IA na nuvem receberia",
     previewText:
       "Isto é tudo o que é enviado. Os nomes reais são repostos no seu dispositivo quando chega a resposta.",

@@ -55,6 +55,14 @@ export {
   updateArtifactData,
 } from "./artifacts";
 export { activityCounts, chatActivity, groupByDay } from "./activity";
+export {
+  KNOWN,
+  findingsOf,
+  mergeKnown,
+  tidyFact,
+  withFactText,
+  withoutFact,
+} from "./known";
 export { DEFAULT_SETTINGS, readSettings, writeSettings } from "./settings";
 export {
   BACKUP_FORMAT,
