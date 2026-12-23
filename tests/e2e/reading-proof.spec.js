@@ -404,8 +404,9 @@ test("too quiet lately, but a long chat: the board stays, and the cards draw wha
   await expect(report.getByText("What changed lately")).toHaveCount(0);
   await expect(
     report.locator(".report-grid .badge", { hasText: "Typical reply" }),
-  ).toHaveCount(1);
+  ).not.toContainText("→");
+  // The fall in messages is the one then and now that two messages can show.
   await expect(
     report.locator(".report-grid .badge", { hasText: "Messages a" }),
-  ).toHaveCount(1);
+  ).toContainText(/\d+\s*→\s*1/);
 });

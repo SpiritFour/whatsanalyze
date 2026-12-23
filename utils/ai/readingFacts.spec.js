@@ -124,19 +124,50 @@ describe("too few messages lately to compare with before", () => {
     expect(notableBadges(facts(20))).toContain("starts");
   });
 
-  it("gives the whole chat's numbers below that, and says why", () => {
+  it("gives the whole chat's numbers below that, but for the fall in messages", () => {
     const lines = text(19).split("\n");
-    expect(lines.pop()).toMatch(/^These numbers are for the whole chat/);
-    expect(lines.join("\n")).not.toMatch(/earlier|last 3 months|before/);
-    expect(lines[0]).toMatch(/Person A 5\d%, Person B 4\d%/);
-    // 519 messages in 50 weeks, not in the last 90 days.
-    expect(lines[2]).toBe("Messages a week: 10 overall.");
-    // No number to call changed, and none the page would draw as changed.
-    expect(notableBadges(facts(19))).toEqual([]);
-    const { starts, reply, weekly } = facts(19);
-    expect([starts.earlier, weekly.earlier, reply["Person B"].earlier]).toEqual(
-      [null, null, null],
+    expect(lines.pop()).toMatch(/^The fall in messages a week is the one/);
+    expect(lines[0]).toMatch(/Person A 5\d%, Person B 4\d%\.$/);
+    expect(lines[1]).not.toMatch(/earlier|last 3 months/);
+    // 500 messages in 37 weeks before, 19 in 13 weeks lately.
+    expect(lines[2]).toBe(
+      "Messages a week: 13 earlier, 1 in the last 3 months.",
     );
+    // The page draws what the AI was given, and "watch" may point at it.
+    const { starts, reply, weekly, charts } = facts(19);
+    expect(weekly).toMatchObject({ earlier: 13, recent: 1 });
+    expect([starts.earlier, reply["Person B"].earlier]).toEqual([null, null]);
+    expect(notableBadges(facts(19))).toEqual(["weekly"]);
+    expect(charts.changed).toBe(false);
+  });
+
+  it("never says none where a few came", () => {
+    expect(facts(1).weekly.recent).toBe(1);
+  });
+
+  it("tells no fall or rise of a chat that was always quiet", () => {
+    // One message every `days`, a gap of 100 days, and one more.
+    const every = (days, n) => {
+      const messages = Array.from({ length: n }, (_, i) => ({
+        t: Date.UTC(2022, 0, 1) + i * days * DAY,
+        a: people[i % 2],
+        x: "hi",
+      }));
+      const last = messages.at(-1).t;
+      return readingFacts(
+        [...messages, { t: last + 100 * DAY, a: people[0], x: "hi" }],
+        people,
+      );
+    };
+    // 29 or so in three months before isn't enough for a fall; 31 is.
+    expect(every(3.1, 200).weekly.earlier).toBeNull();
+    expect(every(2.9, 200).weekly.earlier).not.toBeNull();
+    const text = factsText(every(9, 100));
+    expect(text).toMatch(/It rarely has many messages in any 3 months/);
+    expect(text.split("\n").slice(0, -1).join()).not.toMatch(
+      /earlier|last 3 months/,
+    );
+    expect(notableBadges(every(9, 100))).toEqual([]);
   });
 });
 
