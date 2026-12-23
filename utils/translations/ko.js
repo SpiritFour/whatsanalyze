@@ -1566,6 +1566,7 @@ export default {
     chipReadings: "분석 {n}개",
     chipQuestions: "질문 {n}개",
     chipPictures: "이미지 {n}개",
+    chipPdfs: "PDF {n}개",
     addTitle: "채팅 추가",
     addText:
       "채팅 내보내기 파일을 놓아 주세요. 다른 업로드와 마찬가지로 이 기기에 저장돼요.",
@@ -1600,6 +1601,14 @@ export default {
     itemPictureTitle: "분석 결과 이미지",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} 만듦",
+    itemPdf: "PDF",
+    itemCourt: "법원 제출용 문서",
+    itemVisa: "비자용 문서",
+    itemPdfPreview: "무료 미리보기, {range}",
+    itemPdfFull: "전체 PDF, {range}",
+    itemVoice: "음성 메시지",
+    itemVoiceTitle: "텍스트로 옮김",
+    itemReplyTitle: "채팅 전체를 바탕으로 한 답장 도움",
   },
   library: {
     saved: "이 기기에 저장됨",

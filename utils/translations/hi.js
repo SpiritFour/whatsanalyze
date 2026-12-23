@@ -1584,6 +1584,7 @@ export default {
     chipReadings: "1 रीडिंग | {n} रीडिंग",
     chipQuestions: "1 सवाल | {n} सवाल",
     chipPictures: "1 तस्वीर | {n} तस्वीरें",
+    chipPdfs: "1 PDF | {n} PDF",
     addTitle: "चैट जोड़ें",
     addText:
       "चैट का एक्सपोर्ट यहाँ छोड़ें। हर अपलोड की तरह यह इसी डिवाइस पर सेव होता है।",
@@ -1618,6 +1619,14 @@ export default {
     itemPictureTitle: "आपकी रीडिंग की तस्वीर",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} बनाया गया",
+    itemPdf: "PDF",
+    itemCourt: "अदालत का दस्तावेज़",
+    itemVisa: "वीज़ा का दस्तावेज़",
+    itemPdfPreview: "मुफ़्त प्रीव्यू, {range}",
+    itemPdfFull: "पूरी PDF, {range}",
+    itemVoice: "वॉइस मैसेज",
+    itemVoiceTitle: "टेक्स्ट में लिखे गए",
+    itemReplyTitle: "पूरी चैट से जवाब में मदद",
   },
   library: {
     saved: "इस डिवाइस पर सेव है",

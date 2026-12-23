@@ -1591,6 +1591,7 @@ export default {
     chipReadings: "読み取り {n}件",
     chipQuestions: "質問 {n}件",
     chipPictures: "画像 {n}件",
+    chipPdfs: "PDF {n}件",
     addTitle: "チャットを追加",
     addText:
       "チャットのエクスポートをドロップしてください。ほかのアップロードと同じく、このデバイスに保存されます。",
@@ -1625,6 +1626,14 @@ export default {
     itemPictureTitle: "読み取り結果の画像",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} を作成",
+    itemPdf: "PDF",
+    itemCourt: "裁判用の文書",
+    itemVisa: "ビザ用の文書",
+    itemPdfPreview: "無料プレビュー、{range}",
+    itemPdfFull: "フルPDF、{range}",
+    itemVoice: "ボイスメッセージ",
+    itemVoiceTitle: "テキストに書き起こし",
+    itemReplyTitle: "チャット全体からの返信サポート",
   },
   library: {
     saved: "このデバイスに保存済み",

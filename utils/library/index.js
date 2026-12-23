@@ -52,6 +52,7 @@ export {
   keepArtifact,
   listArtifacts,
   putArtifacts,
+  recordActivity,
   updateArtifactData,
 } from "./artifacts";
 export { activityCounts, chatActivity, groupByDay } from "./activity";

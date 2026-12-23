@@ -1590,6 +1590,7 @@ export default {
     chipReadings: "1 reading | {n} readings",
     chipQuestions: "1 question | {n} questions",
     chipPictures: "1 picture | {n} pictures",
+    chipPdfs: "1 PDF | {n} PDFs",
     addTitle: "Add a chat",
     addText:
       "Drop a chat export. It is saved on this device, like every upload.",
@@ -1625,6 +1626,14 @@ export default {
     itemPictureTitle: "The picture of your reading",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} made",
+    itemPdf: "PDF",
+    itemCourt: "Court document",
+    itemVisa: "Visa document",
+    itemPdfPreview: "Free preview, {range}",
+    itemPdfFull: "Full PDF, {range}",
+    itemVoice: "Voice messages",
+    itemVoiceTitle: "Written out as text",
+    itemReplyTitle: "Reply help from the whole chat",
   },
   library: {
     saved: "Saved on this device",

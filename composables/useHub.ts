@@ -23,6 +23,24 @@ const ITEM_ICONS: Record<ChatActivity["kind"], string> = {
   coach: "mdi-message-text-outline",
   picture: "mdi-star-four-points-outline",
   wrapped: "mdi-star-four-points-outline",
+  pdf: "mdi-file-pdf-box",
+  court: "mdi-file-pdf-box",
+  visa: "mdi-file-pdf-box",
+  voice: "mdi-file-pdf-box",
+  reply: "mdi-message-text-outline",
+  "texting-first": "mdi-chart-box-outline",
+  "losing-interest": "mdi-chart-box-outline",
+};
+
+/** Where a tool that recorded what it made opens the chat again. */
+const ITEM_PATHS: Partial<Record<ChatActivity["kind"], string>> = {
+  pdf: HUB_TOOLS.pdf.path,
+  voice: HUB_TOOLS.pdf.path,
+  court: "/tools/court-evidence",
+  visa: "/tools/proof-of-relationship",
+  reply: "/tools/what-to-reply",
+  "texting-first": "/tools/always-texting-first",
+  "losing-interest": "/tools/losing-interest",
 };
 
 /**
@@ -67,6 +85,13 @@ export function useHub() {
             coach: "hub.itemCoach",
             picture: "hub.itemPicture",
             wrapped: "hub.itemWrapped",
+            pdf: "hub.itemPdf",
+            court: "hub.itemCourt",
+            visa: "hub.itemVisa",
+            voice: "hub.itemVoice",
+            reply: "situationWhatToReply.navLabel",
+            "texting-first": "hub.itemCoach",
+            "losing-interest": "hub.itemCoach",
           }[item.kind],
         );
 
@@ -86,6 +111,23 @@ export function useHub() {
         return `“${item.question}”`;
       case "picture":
         return item.caption || t("hub.itemPictureTitle");
+      case "pdf":
+      case "court":
+      case "visa":
+        return t(item.full ? "hub.itemPdfFull" : "hub.itemPdfPreview", {
+          range: labels.range({
+            firstDate: item.firstDate ?? null,
+            lastDate: item.lastDate ?? null,
+          }),
+        });
+      case "voice":
+        return t("hub.itemVoiceTitle");
+      case "reply":
+        return t("hub.itemReplyTitle");
+      case "texting-first":
+        return t("situationTextingFirst.navLabel");
+      case "losing-interest":
+        return t("situationLosingInterest.navLabel");
       default:
         return t("hub.itemWrappedTitle", { year: item.year });
     }
@@ -148,6 +190,10 @@ export function useHub() {
     analyticsLibrary.hubItemOpened(item.kind, origin);
     if (item.kind === "upload") return navigateTo(chatLink(chat.id));
     if (item.kind === "wrapped") return openIn(chat, HUB_TOOLS.wrapped.path);
+    const path = ITEM_PATHS[item.kind];
+    // The reply help is on the page's "whole chat" side.
+    if (path)
+      return openIn(chat, path, item.kind === "reply" ? { mode: "chat" } : {});
     return openIn(chat, HUB_TOOLS.reading.path, {
       ...(item.readingId ? { reading: item.readingId } : {}),
       ...(item.kind === "coach" ? { coach: "open" } : {}),
