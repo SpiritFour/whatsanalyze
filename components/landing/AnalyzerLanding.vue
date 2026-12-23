@@ -195,6 +195,8 @@
         <img
           :src="pdfExampleImage"
           alt=""
+          width="2430"
+          height="1132"
           class="home-pdf__image"
           loading="lazy"
         />
@@ -313,7 +315,7 @@ import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
 import { parseChatFile, useSharedChat } from "~/composables/useChatTool";
 import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
-import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
+import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import HomeFeatures from "~/components/landing/HomeFeatures.vue";
 import ChatHero from "~/components/landing/ChatHero.vue";
@@ -911,6 +913,7 @@ export default {
 .home-pdf__image {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 720px;
   margin: clamp(2.2rem, 5vw, 3.6rem) auto 0;
   border-radius: $wa-radius-xl;

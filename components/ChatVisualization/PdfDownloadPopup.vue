@@ -46,7 +46,7 @@
         </p>
 
         <!-- The styled chat PDF has its live preview right above, so the
-             example of the chart-style PDF would only mislead there. -->
+             example pages would only distract there. -->
         <img
           v-if="!court && !chatView && !scriptGap"
           :src="pdfExampleImage"
