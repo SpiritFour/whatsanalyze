@@ -1,4 +1,9 @@
-import { NOTABLE_POINTS, chartFacts, chartText } from "./chartFacts.js";
+import {
+  MIN_ROW_RECENT,
+  NOTABLE_POINTS,
+  chartFacts,
+  chartText,
+} from "./chartFacts.js";
 import { conversations } from "./onDevice/facts.js";
 
 /**
@@ -109,7 +114,12 @@ export function readingFacts(messages, aliases) {
   const last = messages[messages.length - 1].t;
   const recentFrom = last - RECENT_DAYS * DAY;
   const cut = messages.findIndex((m) => m.t >= recentFrom);
-  const earlier = cut >= MIN_EARLIER_MESSAGES ? messages.slice(0, cut) : null;
+  // Hardly anything lately to hold against before: every number is the whole
+  // chat's then, on the page and in the prompt.
+  const quiet =
+    cut >= MIN_EARLIER_MESSAGES && messages.length - cut < MIN_ROW_RECENT;
+  const earlier =
+    cut >= MIN_EARLIER_MESSAGES && !quiet ? messages.slice(0, cut) : null;
   const recent = earlier ? messages.slice(cut) : messages;
 
   const earlierReply = earlier ? replyMedians(earlier, people) : null;
@@ -138,13 +148,17 @@ export function readingFacts(messages, aliases) {
     weekly: {
       step,
       earlier: earlier ? perStep(earlier.length, recentFrom - first) : null,
-      recent: perStep(recent.length, Math.min(span, RECENT_DAYS * DAY)),
+      recent: perStep(
+        recent.length,
+        quiet ? span : Math.min(span, RECENT_DAYS * DAY),
+      ),
       series,
     },
     charts: chartFacts({
       messages,
       earlier,
       recent,
+      quiet,
       aliases,
       starts: { ...starts, whole: startShares(messages, people) },
       chats: {
@@ -215,6 +229,11 @@ export function factsText(facts) {
         : `${facts.weekly.recent} ${then}`
     }.`,
     ...chartText(facts.charts, facts.people[0]),
+    ...(facts.charts.quiet
+      ? [
+          "These numbers are for the whole chat. Hardly any messages came in the last 3 months, too few to count apart: don't say how replies, starts or shares changed lately.",
+        ]
+      : []),
   ];
   return lines.join("\n");
 }

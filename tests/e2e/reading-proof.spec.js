@@ -332,6 +332,9 @@ test("a few messages over four years: the story by the quarter, nothing cut off 
     report.locator(".report-grid .badge", { hasText: "Typical reply" }),
   ).toHaveCount(1);
   await expect(report.locator(".report-steps .badge-line")).toHaveCount(1);
+  // They are the whole chat's: no then and now from four messages.
+  for (const badge of await report.locator(".badge, .badge-line").all())
+    await expect(badge).not.toContainText("→");
   await expect(report.getByText("You two", { exact: true })).toHaveCount(0);
   await expect(report.locator(".board")).toHaveCount(0);
   await expect(report.getByText("month by month")).toHaveCount(0);

@@ -18,9 +18,10 @@ const MIN_MOOD_MONTHS = 3;
 const MAX_MOOD_BARS = 24;
 /**
  * Fewer than this in the last three months: a balance row shows the whole
- * chat, and there is no "What changed lately".
+ * chat. Fewer messages of any kind: every number does (readingFacts.js), and
+ * there is no "What changed lately".
  */
-const MIN_ROW_RECENT = 20;
+export const MIN_ROW_RECENT = 20;
 /** Fewer than this in the whole chat: no row. */
 const MIN_ROW = 10;
 /** The score and scales need this many messages between two people. */
@@ -77,7 +78,15 @@ function moodByMonth(messages) {
  * Who carries what: the first person's share of the two's, lately and
  * before. Too few lately, and it is the whole chat's, without a "before".
  */
-function balanceRows({ messages, earlier, recent, person, starts, chats }) {
+function balanceRows({
+  messages,
+  earlier,
+  recent,
+  quiet,
+  person,
+  starts,
+  chats,
+}) {
   const share = (list, test) => {
     const hits = list.filter((m) => test(m.x));
     return {
@@ -98,7 +107,7 @@ function balanceRows({ messages, earlier, recent, person, starts, chats }) {
         whole: false,
       };
     if (whole.n < MIN_ROW) return null;
-    return { key, now: whole.pct, before: null, whole: !!then };
+    return { key, now: whole.pct, before: null, whole: quiet || !!then };
   };
   const counted = (key, test) =>
     row(
@@ -186,7 +195,9 @@ export function pairScore(messages, rows) {
  * @param {object} counted
  * @param {{ t: number, a: string, x: string }[]} counted.messages oldest first
  * @param {typeof counted.messages | null} counted.earlier before "lately"
- * @param {typeof counted.messages} counted.recent
+ * @param {typeof counted.messages} counted.recent the whole chat without an
+ *   `earlier`
+ * @param {boolean} counted.quiet too few lately to compare with before
  * @param {string[]} counted.aliases everyone in the chat, most active first
  * @param {Record<"whole" | "earlier" | "recent", Record<string, number> | null>} counted.starts
  * @param {Record<"whole" | "earlier" | "recent", number>} counted.chats
@@ -194,7 +205,7 @@ export function pairScore(messages, rows) {
  * @param {Record<string, { recent: number | null }>} counted.reply
  */
 export function chartFacts(counted) {
-  const { messages, earlier, recent, aliases, reply } = counted;
+  const { messages, earlier, recent, quiet, aliases, reply } = counted;
   const from = messages[0].t;
   const to = messages.at(-1).t;
   const laughs = (list, days) =>
@@ -215,7 +226,8 @@ export function chartFacts(counted) {
       to - from >= MIN_TIMELINE_DAYS * DAY &&
       messages.length >= MIN_TIMELINE_MESSAGES,
     mood: moodByMonth(messages),
-    changed: !!earlier && recent.length >= MIN_ROW_RECENT,
+    changed: !!earlier,
+    quiet,
     laughs: earlier
       ? {
           earlier: laughs(earlier, (recent[0].t - from) / DAY),

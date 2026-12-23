@@ -30,6 +30,8 @@ export interface ChartFacts {
    * decided here: those show it.
    */
   changed?: boolean;
+  /** Too few messages lately: every number is the whole chat's. */
+  quiet?: boolean;
   /** Laughs a month. */
   laughs: { earlier: number; recent: number } | null;
   /** The first person's share, in percent. */
