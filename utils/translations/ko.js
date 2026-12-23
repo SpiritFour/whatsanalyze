@@ -1601,6 +1601,15 @@ export default {
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} 만듦",
   },
+  chatUpdate: {
+    title: "{name} 님과의 채팅이네요",
+    text: "{date} 이후 새 메시지 {count}개. | {date} 이후 새 메시지 {count}개.",
+    kept: "분석, 대화, 이미지는 그대로 남아요.",
+    renamed:
+      "“{name}”은(는) 저장된 채팅의 “{saved}”와(과) 같은 사람이며, 그 이름을 유지해요.",
+    update: "{name} 업데이트",
+    separate: "별도의 채팅으로 저장",
+  },
   library: {
     saved: "이 기기에 저장됨",
     dontKeep: "저장하지 않기",

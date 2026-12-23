@@ -1634,6 +1634,15 @@ export default {
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} creado",
   },
+  chatUpdate: {
+    title: "Este es tu chat con {name}",
+    text: "{count} mensaje nuevo desde el {date}. | {count} mensajes nuevos desde el {date}.",
+    kept: "Tus análisis, conversaciones e imágenes se conservan.",
+    renamed:
+      "«{name}» es «{saved}» en el chat guardado: la misma persona, y conserva ese nombre.",
+    update: "Actualizar {name}",
+    separate: "Guardar como chat aparte",
+  },
   library: {
     saved: "Guardado en este dispositivo",
     dontKeep: "No guardar",

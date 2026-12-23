@@ -1619,6 +1619,15 @@ export default {
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} बनाया गया",
   },
+  chatUpdate: {
+    title: "यह {name} के साथ आपकी चैट है",
+    text: "{date} के बाद {count} नया संदेश। | {date} के बाद {count} नए संदेश।",
+    kept: "आपके विश्लेषण, बातचीत और तस्वीरें बनी रहेंगी।",
+    renamed:
+      "“{name}” सहेजी गई चैट में “{saved}” है: वही व्यक्ति, और वही नाम रहेगा।",
+    update: "{name} अपडेट करें",
+    separate: "अलग चैट के रूप में रखें",
+  },
   library: {
     saved: "इस डिवाइस पर सेव है",
     dontKeep: "सेव न करें",

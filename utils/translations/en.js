@@ -1626,6 +1626,15 @@ export default {
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} made",
   },
+  chatUpdate: {
+    title: "This is your chat with {name}",
+    text: "{count} new message since {date}. | {count} new messages since {date}.",
+    kept: "Your readings, conversations and pictures stay.",
+    renamed:
+      "“{name}” is “{saved}” in the saved chat: the same person, and keeps that name.",
+    update: "Update {name}",
+    separate: "Keep as a separate chat",
+  },
   library: {
     saved: "Saved on this device",
     dontKeep: "Don't keep",

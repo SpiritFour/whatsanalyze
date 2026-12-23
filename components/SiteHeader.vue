@@ -86,6 +86,8 @@
           <ChatChooser />
           <!-- "Which one is you?" after an upload or a saved chat. -->
           <WhoAreYouDialog />
+          <!-- "Update this chat?" for a newer export of a saved chat. -->
+          <ChatUpdateDialog />
         </ClientOnly>
         <LanguageSwitcher />
         <button

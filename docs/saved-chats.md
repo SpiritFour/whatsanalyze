@@ -182,6 +182,26 @@ history than WhatsApp will export again**.
   exporter's contacts, so "Anna" can come back as "Anna ❤️". Ask once ("Is Anna
   ❤️ the same person as Anna?") and store the alias.
 
+**Built so far** (`utils/library/merge.js`, `composables/useChatUpdate.ts`):
+
+- The upload boxes of the homepage and the tools ask "This is your chat with
+  …" before the results show, with "Update …" and "Keep as a separate chat".
+  Wrapped's upload doesn't ask yet and saves a chat of its own.
+- **Saved messages never move or change.** Only what comes after the last
+  saved message is added, and in the overlap the saved version wins. A
+  citation names a message by its place in the chat (`m12`), so readings and
+  coach answers kept with the chat keep opening the right message.
+- For the same reason an export that reaches further back than the saved chat
+  does not add its older messages, and one that adds nothing newer is not an
+  update: it is saved as before. Putting messages in front needs citations
+  that name the message instead of its place.
+- Candidates are the saved chats that end earlier and share a person; the
+  overlap decides (20 messages in common, or all of a shorter chat). Two
+  exports without overlap are separate chats, without a question.
+- A renamed contact is recognized from the overlap (the same messages under
+  another name). The question says so, the alias is stored with the chat, and
+  the added messages carry the saved name.
+
 ## Group chats
 
 Group chats are saved by default, like any other chat:
@@ -377,7 +397,7 @@ New events in `composables/useAnalytics.ts`, never with chat content:
 | `library_saved`    | a chat is saved                                     |
 | `library_not_kept` | the visitor opts out, or the browser refuses storage |
 | `library_opened`   | a saved chat is opened, with days since last opened |
-| `library_updated`  | an export is merged, with messages added            |
+| `library_updated`  | an update is offered: merged (with messages added) or kept separate |
 | `library_forgotten` | a chat or everything is forgotten, by hand or after 90 days |
 | `library_locked`   | a lock is set                                       |
 | `library_backup`   | a backup is downloaded or restored                  |
