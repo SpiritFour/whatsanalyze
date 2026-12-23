@@ -89,6 +89,23 @@ describe("what is known about a chat", () => {
     expect(data.seen).toEqual(["r1", "r2"]);
   });
 
+  it("lets a reading of the same question replace the earlier one's facts", () => {
+    const again = reading("r3", 3000, {
+      dynamics: [
+        { title: "Plans", description: "Mia plans nearly everything." },
+      ],
+      highlights: [],
+    });
+    let data = mergeKnown(null, [second]);
+    const reworded = data.facts.find((fact) => fact.text.includes("mornings"));
+    data = withFactText(data, reworded.id, "Tom writes first on weekdays.");
+    data = mergeKnown(data, [second, again]);
+    expect(data.facts.map((fact) => fact.text).sort()).toEqual([
+      "Mia plans nearly everything.",
+      "Tom writes first on weekdays.",
+    ]);
+  });
+
   it("is the same data when no reading is new", () => {
     const data = mergeKnown(undefined, [first]);
     expect(mergeKnown(data, [first])).toBe(data);
@@ -114,6 +131,7 @@ describe("what is known about a chat", () => {
     expect(withFactText(data, fact.id, " Mia plans\nmore. ").facts[0]).toEqual({
       ...fact,
       text: "Mia plans more.",
+      edited: true,
     });
     expect(withFactText(data, fact.id, "  ").facts).toHaveLength(3);
   });
