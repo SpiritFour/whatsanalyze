@@ -1600,6 +1600,17 @@ export default {
     itemPictureTitle: "분석 결과 이미지",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} 만듦",
+    known: "지금까지 알게 된 것",
+    knownText:
+      "이 채팅의 모든 클라우드 답변과 분석에 채팅처럼 익명화되어 사용돼요. 고치거나 지울 수 있어요.",
+    knownEmpty:
+      "아직 없어요. AI 분석이 이 채팅에서 찾아낸 내용이 여기에 표시돼요.",
+    knownManage: "관리",
+    knownDone: "완료",
+    knownFromReading: "{date} 분석에서",
+    knownByYou: "직접 추가함",
+    knownRemove: "삭제",
+    knownEdit: "이 내용 고치기",
   },
   library: {
     saved: "이 기기에 저장됨",
@@ -1863,6 +1874,10 @@ export default {
     lockedButton: "전체 보고서 잠금 해제",
     cloudConsent:
       "전송 전에 이름, 전화번호, 이메일, 링크가 바뀌어요. 저희는 채팅을 저장하지 않으며, 제공업체는 이를 학습에 사용하지 않아요.",
+    cloudConsentKnown:
+      "이 채팅의 이전 분석에서 찾아낸 내용도 같은 방식으로 익명화되어 함께 전송돼요. “내 채팅”에서 언제든 지울 수 있어요.",
+    builtOn: "이전 분석에서 찾아낸 {n}가지를 바탕으로 했어요",
+    coachSentKnown: "함께 전송된 이전 분석 내용:",
     previewToggle: "클라우드 AI가 받게 될 내용 자세히 보기",
     previewText:
       "이것은 전송되는 모든 내용이에요. 답변이 도착하면 실제 이름은 기기에서 다시 채워져요.",

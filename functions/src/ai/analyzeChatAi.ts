@@ -36,6 +36,7 @@ import {
   coachOutcome,
   insightsSchema,
   keepSentCites,
+  knownSchema,
   placeMoments,
   sentMessageIds,
 } from "./insights";
@@ -206,6 +207,8 @@ const requestSchema = z.object({
       me: optional(z.string().max(20)),
       // What the reader says the chat doesn't show, anonymized like it.
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+      // What earlier readings of this chat found, kept on the device.
+      known: optional(knownSchema),
     }),
   ),
   // Counted on the device over every message (utils/ai/readingFacts.js).
@@ -553,6 +556,7 @@ export const analyzeChatAi = onCall(
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
         facts: !!facts,
+        known: ask?.known?.length ?? 0,
         cited: checked.cited,
         droppedCitations: checked.dropped,
         repeatedCitations: checked.repeated,
@@ -585,6 +589,8 @@ const coachRequestSchema = z
     me: optional(z.string().max(20)),
     context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
     background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+    // What earlier readings of this chat found, kept on the device.
+    known: optional(knownSchema),
     // Counted on the device over every message (utils/ai/ask).
     facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
     // Picked for this question by the on-device search: within the same
@@ -649,6 +655,7 @@ export const coachChatAi = onCall(
       me,
       context,
       background,
+      known,
       facts,
       cite,
       replyTo,
@@ -709,6 +716,7 @@ export const coachChatAi = onCall(
           me,
           context,
           background,
+          known,
           facts,
           excerpts,
           cite,
@@ -760,6 +768,7 @@ export const coachChatAi = onCall(
         outcome: outcome.kind,
         reason: outcome.kind === "answer" ? undefined : outcome.reason,
         excerpts: !!excerpts,
+        known: known?.length ?? 0,
         cited: checked.cited.length,
         droppedCitations: checked.dropped,
       });

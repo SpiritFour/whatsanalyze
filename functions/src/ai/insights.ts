@@ -95,11 +95,37 @@ export interface AiAsk {
   question?: string;
   me?: string;
   background?: string;
+  /** What earlier readings of this chat found (knownSchema). */
+  known?: string[];
 }
 
 export const MAX_QUESTION_CHARS = 300;
 /** A few sentences: enough for who they are to each other and what happened. */
 export const MAX_BACKGROUND_CHARS = 500;
+
+/**
+ * What earlier readings of the same chat found, kept on the reader's device
+ * (utils/library/known.js) and sent along so an answer builds on them: a few
+ * short one-line facts, anonymized like everything else the reader sends.
+ */
+export const MAX_KNOWN_FACTS = 12;
+export const MAX_KNOWN_FACT_CHARS = 200;
+/** All of them together. */
+export const MAX_KNOWN_CHARS = 1500;
+export const knownSchema = z
+  .array(
+    z
+      .string()
+      .min(1)
+      .max(MAX_KNOWN_FACT_CHARS)
+      // One line of plain text each: no line breaks or control characters.
+      .refine((fact) => !/\p{Cc}|[\u2028\u2029]/u.test(fact)),
+  )
+  .max(MAX_KNOWN_FACTS)
+  .refine(
+    (facts) =>
+      facts.reduce((sum, fact) => sum + fact.length, 0) <= MAX_KNOWN_CHARS,
+  );
 
 /**
  * The messages a point rests on, by the IDs its transcript lines start with
@@ -360,6 +386,18 @@ const backgroundLines = (background: string | undefined) =>
       ]
     : [];
 
+/**
+ * What earlier readings found. Like the background, it helps read the chat
+ * but is no message from it, so it is never quoted or cited.
+ */
+const knownLines = (known: string[] | undefined) =>
+  known?.length
+    ? [
+        `Earlier readings of this same chat found:\n${known.map((fact) => `- ${fact}`).join("\n")}`,
+        'Build on these findings: go further instead of repeating them, and where a point follows from one, say that it was found before (e.g. "as your earlier reading found"). If the chat now clearly shows otherwise, say what changed. They are not messages from the chat: never quote or cite them.',
+      ]
+    : [];
+
 const askLines = (ask: AiAsk | undefined) => [
   ...(ask?.me
     ? [
@@ -368,6 +406,7 @@ const askLines = (ask: AiAsk | undefined) => [
     : []),
   ...(ask?.question ? [`The reader asks: "${ask.question}"`] : []),
   ...backgroundLines(ask?.background),
+  ...knownLines(ask?.known),
 ];
 
 /**
@@ -813,6 +852,8 @@ export interface CoachOptions {
   context?: string;
   /** What the reader says the chat doesn't show (AiAsk). */
   background?: string;
+  /** What earlier readings of this chat found (knownSchema). */
+  known?: string[];
   /**
    * Counted by code over every message on the device (who writes how much,
    * starts conversations, replies how fast): exact where excerpts are not.
@@ -980,6 +1021,7 @@ export function buildCoachPrompt(
         ]
       : []),
     ...backgroundLines(options.background),
+    ...knownLines(options.known),
     "",
     ...overview(digest),
     ...(options.facts

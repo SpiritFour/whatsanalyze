@@ -1625,6 +1625,17 @@ export default {
     itemPictureTitle: "The picture of your reading",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} made",
+    known: "What we know so far",
+    knownText:
+      "Used by every cloud answer and reading for this chat, anonymized like the chat. You can correct or remove it.",
+    knownEmpty:
+      "Nothing yet. What an AI reading finds about this chat shows up here.",
+    knownManage: "Manage",
+    knownDone: "Done",
+    knownFromReading: "From the reading on {date}",
+    knownByYou: "Added by you",
+    knownRemove: "Remove",
+    knownEdit: "Correct this finding",
   },
   library: {
     saved: "Saved on this device",
@@ -1889,6 +1900,11 @@ export default {
     lockedButton: "Unlock the full report",
     cloudConsent:
       "Names, phone numbers, emails and links are replaced before sending. We don't store your chat, and the provider doesn't train on it.",
+    cloudConsentKnown:
+      "What earlier readings of this chat found is sent along, anonymized the same way. You can remove any of it under “Your chats”.",
+    builtOn:
+      "Built on 1 finding from earlier readings | Built on {n} findings from earlier readings",
+    coachSentKnown: "Findings from earlier readings, sent along:",
     previewToggle: "See exactly what the cloud AI would receive",
     previewText:
       "This is everything that is sent. Real names are swapped back in on your device once the answer arrives.",
