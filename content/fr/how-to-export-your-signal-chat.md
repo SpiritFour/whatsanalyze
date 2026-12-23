@@ -30,6 +30,16 @@ Dans Signal Desktop, ouvre **Paramètres → Discussions → Exporter l’histor
 
 Choisis une conversation dans la liste. Ce choix limite l’analyse. Le fichier d’origine contient toujours les autres conversations. Le navigateur lit l’export sur ton appareil. Si tu choisis l’IA dans le cloud, seul un extrait anonymisé de la conversation sélectionnée est envoyé.
 
+## [Enregistrer une conversation Signal en PDF]{#pdf}
+
+L’export de Signal est un fichier de données qui contient toutes tes conversations. Le PDF ne contient que celle que tu choisis : c’est aussi la meilleure façon de transmettre une seule discussion.
+
+1. Exporte depuis Signal, avec les médias si le PDF doit montrer les photos. Compresse ensuite tout le dossier, ou utilise seulement `main.jsonl` pour le texte.
+2. Ouvre le fichier dans [l’outil PDF](/fr/tools/whatsapp-to-pdf/) et choisis la conversation.
+3. Choisis un style, puis enregistre le PDF ou imprime-le.
+
+L’aperçu avec les 100 premiers messages est gratuit et le PDF complet est un achat unique. Il est créé dans ton navigateur : tes messages ne sont pas envoyés sur un serveur. Pour un avocat ou un tribunal, utilise le [PDF de preuve judiciaire](/fr/tools/court-evidence/) : lignes numérotées, horodatages exacts et empreinte de ton export.
+
 ## [Que faire avec la conversation]{#next}
 
 Consulte les statistiques, pose une question à l’IA ou crée un [PDF de la conversation](/fr/tools/whatsapp-to-pdf/) pour conserver cette discussion séparément. Avec Pro, tu peux [transcrire les messages vocaux](/fr/tools/voice-message-transcription/) à partir de l’audio inclus. Le modèle se télécharge à la première utilisation et la transcription se fait dans le navigateur.

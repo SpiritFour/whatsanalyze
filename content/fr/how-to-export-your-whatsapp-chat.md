@@ -5,6 +5,8 @@ description: "Pas à pas sur iPhone, Android, WhatsApp Web, Windows et Mac, pour
 
 WhatsApp peut enregistrer n'importe quelle discussion, individuelle ou de groupe, sous forme de fichier : une copie texte de tous les messages avec leur date, leur heure et leur expéditeur, et, si vous le souhaitez, les photos et autres médias. Voici comment faire sur chaque appareil, et ce que vous pouvez faire du fichier ensuite.
 
+Vous le voulez seulement sur papier ou en document ? Allez directement à [exporter une discussion WhatsApp en PDF](#pdf).
+
 ## [À quoi sert « Exporter la discussion » ?]{#what-is-export-chat}
 
 **Exporter la discussion** enregistre une copie d'une discussion dans un fichier : un fichier texte avec tous les messages, leur date, leur heure et leur expéditeur, et si vous le souhaitez les photos et autres médias. La discussion reste dans WhatsApp telle qu'elle était : l'export ne supprime rien. On s'en sert pour garder une copie, s'envoyer une conversation ou l'envoyer à quelqu'un, l'imprimer en PDF ou en voir les statistiques.

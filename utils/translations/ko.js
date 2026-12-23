@@ -8,7 +8,7 @@ export default {
     exportGuideTitle: "WhatsApp 채팅 내보내기 방법: iPhone, Android, 웹 & PDF",
     exportGuideDescription:
       "iPhone, Android, WhatsApp Web, Windows, Mac에서 몇 번만 탭하면 어떤 WhatsApp 채팅이든 내보낼 수 있어요. 채팅 내보내기가 무엇을 하는지, 상대방에게 알림이 가는지, 채팅이 보이지 않을 때 어떻게 할지도 알려 드려요.",
-    pdfGuideTitle: "WhatsApp 채팅을 PDF로 내보내기 – 사진 포함, 무료 미리보기",
+    pdfGuideTitle: "WhatsApp 채팅을 PDF로 내보내기 – 저장과 인쇄, 사진 포함",
     pdfGuideDescription:
       "내보낸 WhatsApp 채팅을 모든 메시지, 사진, 채팅 통계와 함께 PDF로 만들어 보세요. 브라우저에서 만들어지며 아무것도 업로드되지 않아요. 무료 미리보기도 있어요.",
     signalTitle: "WhatsAnalyze - WhatsApp에서 Signal로 옮기는 방법",
@@ -158,6 +158,12 @@ export default {
     faq5Q: "그룹 채팅과 iPhone에서도 되나요?",
     faq5A:
       "네. 1:1 채팅이든 그룹 채팅이든 모두 돼요. iPhone, Android, WhatsApp 웹, Windows, Mac에서 내보낸 파일을 쓸 수 있어요.",
+    faq6Q: "WhatsApp 채팅은 어떻게 인쇄하나요?",
+    faq6A:
+      "채팅을 내보내고 여기에서 파일을 연 다음 인쇄를 선택하세요. PDF와 같은 페이지가 인쇄돼요. 처음 100개 메시지는 무료로 인쇄할 수 있고, 잉크 절약 스타일은 종이에 맞춰 만들었어요.",
+    faq7Q: "휴대폰에서 WhatsApp 채팅을 PDF로 저장하려면 어떻게 하나요?",
+    faq7A:
+      "WhatsApp에서 채팅을 열고 채팅 내보내기를 선택해 파일을 휴대폰에 저장하세요. 그런 다음 휴대폰 브라우저에서 이 페이지를 열고 파일을 선택해 PDF를 저장하세요. 앱은 필요 없어요.",
     ctaTitle: "내 채팅을 PDF로",
     ctaButton: "내 PDF 만들기",
     ctaNote: "무료 미리보기 · 브라우저에서 만들어져요",
@@ -540,6 +546,9 @@ export default {
     faq4Q: "그룹 채팅도 내보낼 수 있나요?",
     faq4A:
       "네. 각 참여자가 따로 구분되고, 모든 메시지가 정확한 시간순으로 배치돼요.",
+    faq5Q: "법원 제출용으로 WhatsApp 메시지를 인쇄하려면 어떻게 하나요?",
+    faq5A:
+      "WhatsApp에서 채팅을 내보내고 여기에서 파일을 열어 PDF를 인쇄하거나, 저장해서 변호사에게 보내세요. 모든 줄에 번호가 있어 특정 메시지를 가리킬 수 있어요. 법원에 무엇을 제출해야 하는지는 변호사에게 확인하세요.",
     faqCostQ: "비용은 얼마인가요?",
     faqCostA:
       "채팅 분석과 PDF 미리보기는 무료예요. 전체 문서 다운로드는 {price}, 한 번만 결제하면 돼요. 구독도 계정도 필요 없어요.",
@@ -810,6 +819,9 @@ export default {
     faq4Q: "우리 채팅이 어딘가에 업로드되나요?",
     faq4A:
       "아니요. 모든 것이 브라우저에서 기기 안에 실행돼요. 메시지는 기기를 떠나지 않아요. 프로젝트는 오픈소스예요.",
+    faq5Q: "비자 신청용으로 WhatsApp 메시지를 인쇄하려면 어떻게 하나요?",
+    faq5A:
+      "채팅을 내보내고 여기에서 파일을 열어 PDF를 인쇄하세요. 모든 메시지에 보낸 사람, 날짜, 시간이 표시돼요. 전체 채팅보다 일부만 요구하는 기관도 많으니 제출할 곳의 요건을 확인하세요.",
     faqCostQ: "비용은 얼마인가요?",
     faqCostA:
       "채팅 분석과 PDF 미리보기는 무료예요. 전체 문서 다운로드는 {price}, 한 번만 결제하면 돼요. 구독도 계정도 필요 없어요.",

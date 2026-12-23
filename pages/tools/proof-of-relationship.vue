@@ -115,7 +115,7 @@ export default {
     // had no cost question at all, so a visa applicant could not find out
     // that the download is paid.
     const faq = computed(() => [
-      ...[1, 2, 3, 4].map((i) => ({
+      ...[1, 2, 3, 4, 5].map((i) => ({
         q: t(`relationshipProof.faq${i}Q`),
         a: t(`relationshipProof.faq${i}A`),
       })),

@@ -17,6 +17,16 @@ Sieh, wer am meisten schreibt, wann eure Unterhaltung am aktivsten ist und welch
 
 Öffne die ZIP-Datei im [Instagram-Analyzer](#dropzone-slot) und wähle einen Chat. Für eine reine Textanalyse kannst du alle nummerierten JSON-Dateien dieses Chats zusammen öffnen, etwa `message_1.json` und `message_2.json`.
 
+## [Instagram-DMs als PDF speichern]{#pdf}
+
+Instagram hat keinen PDF-Export. Du bekommst JSON- oder HTML-Dateien mit allen Unterhaltungen. WhatsAnalyze macht aus einer davon ein PDF zum Lesen, Aufbewahren und Drucken.
+
+1. Exportiere deine Nachrichten wie oben beschrieben als JSON. Behalte die Original-ZIP, wenn das PDF die Fotos zeigen soll.
+2. Öffne die Datei im [Chat-PDF-Tool](/de/tools/whatsapp-to-pdf/) und wähle die Unterhaltung aus.
+3. Such dir ein Design aus und speichere oder drucke das PDF.
+
+Die Vorschau mit den ersten 100 Nachrichten ist kostenlos, das vollständige PDF ein Einmalkauf. Es entsteht in deinem Browser, deine Nachrichten werden nicht hochgeladen. Für Anwälte und Gerichte gibt es das [Beweis-PDF](/de/tools/court-evidence/): nummerierte Zeilen, genaue Zeitstempel und ein Fingerabdruck deines Exports.
+
 ## Sprachnachrichten einbinden und transkribieren
 
 Verwende die Original-ZIP mit den Medienordnern. Wenn du den Export neu packst, behalte die Pfade und Dateinamen bei. Für die Wiedergabe braucht der Analyzer die Audiodateien. Mit einer einzelnen JSON-Datei kannst du den Text analysieren.
