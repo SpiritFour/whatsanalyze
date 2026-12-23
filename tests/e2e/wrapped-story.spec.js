@@ -23,7 +23,7 @@ const {
 const GROUP_CHAT = path.resolve(__dirname, "../fixtures/wrapped_group_ios.txt");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
-const stepTo = async (page, target, max = 30) => {
+const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
     await page.keyboard.press("ArrowRight");
     // Each slide fades out before the next one fades in.

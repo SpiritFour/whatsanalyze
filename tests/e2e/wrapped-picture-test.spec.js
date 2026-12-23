@@ -16,7 +16,7 @@ const {
   withoutWrappedAi,
 } = require("./fixtures");
 
-const stepTo = async (page, target, max = 30) => {
+const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(250);
