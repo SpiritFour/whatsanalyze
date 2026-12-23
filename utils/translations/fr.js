@@ -2011,10 +2011,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "Vos fichiers multimédias ne sont pas chargés : la discussion a été restaurée depuis cette session du navigateur, qui ne conserve que les messages. Déposez à nouveau l'export .zip pour que l'index des pièces les inclue et calcule leur empreinte.",
-    seoTitle:
-      "Conversation WhatsApp comme preuve en justice – Export PDF clair – WhatsAnalyze",
+    seoTitle: "Conversation WhatsApp comme preuve en justice : PDF numéroté",
     seoDescription:
-      "Transformez un échange WhatsApp en un PDF chronologique propre avec chaque message et horodatage. 100 % dans le navigateur, sans envoi.",
+      "Votre conversation WhatsApp en PDF : lignes numérotées, horodatage exact, page de garde avec empreinte SHA-256, index des pièces. Aperçu gratuit, sans envoi.",
     heroEyebrow: "Export de discussion certifié",
     heroTitle:
       '<span class="landing-hero__title-line">Votre chat.</span><span class="landing-hero__title-line">Noir sur blanc.</span>',
@@ -2022,6 +2021,11 @@ export default {
       "Chaque message, expéditeur et horodatage, dans l'ordre, dans un PDF propre.",
     heroCta: "Créer votre PDF",
     heroNote: "Aperçu gratuit · Sans inscription · Sans envoi sur un serveur",
+    heroFeature1: "Lignes numérotées",
+    heroFeature2: "Horodatage exact",
+    heroFeature3: "Empreinte SHA-256",
+    heroFeature4: "Index des pièces",
+    heroFeature5: "Page de garde",
     exampleBadge: "Document d'exemple · Alex et Sam sont fictifs",
     uploadTitle: "Déposez votre export. Téléchargez le PDF.",
     pillar1Title: "Rien ne quitte votre appareil",
@@ -2120,9 +2124,9 @@ export default {
     exampleSummary:
       "Anna et Ben se tiennent au courant toute la journée, entre projets du week-end et blagues récurrentes. Le ton est chaleureux et taquin, et les petits désaccords se règlent vite.",
     navLabel: "Alternative à What Brandon Thinks",
-    seoTitle: "What Brandon Thinks est-il sûr ? Prix, codes et alternative",
+    seoTitle: "What Brandon Thinks est-il sûr ? Avis, prix et alternative",
     seoDescription:
-      "What Brandon Thinks est-il sûr, quel est son prix, y a-t-il une version gratuite ou un code promo ? Réponses tirées de ses pages, avec l'IA de WhatsAnalyze.",
+      "Une société française le gère. Votre conversation va sur ses serveurs et est supprimée dans les 7 jours après votre dernier rapport. Avis, prix et alternative gratuite.",
     heroTitle:
       "What Brandon Thinks lit votre conversation sur ses serveurs. Nous pouvons la lire sur votre téléphone, gratuitement.",
     heroSubtitle: "Voyez qui fait vivre la conversation.",
@@ -2240,6 +2244,9 @@ export default {
     faq4Q: "Quelles conversations puis-je analyser ?",
     faq4A:
       "Toute conversation WhatsApp que vous exportez, depuis iPhone ou Android, individuelle ou de groupe, dans n'importe quelle langue. Exportez-la sans médias et déposez le fichier .zip ou .txt dans l'analyseur.",
+    faq5Q: "Que disent les avis sur What Brandon Thinks ?",
+    faq5A:
+      "Son propre site montre des captures d'écran envoyées par des utilisateurs. Sur les pages que nous y avons lues, nous n'avons trouvé ni note en étoiles ni lien vers un site d'avis indépendant. Avant de payer, cherchez aussi des avis ailleurs et lisez le début gratuit de votre rapport.",
     ctaTitle: "Analysez votre conversation en privé, gratuitement",
     ctaButton: "Lancer l'analyse IA",
     ctaNote: "Sans compte · Aucun envoi en mode sur l'appareil",
@@ -2259,6 +2266,10 @@ export default {
     heroCta: "Créer votre PDF",
     heroNote: "Aperçu gratuit · Sans compte · Sans envoi sur un serveur",
     uploadTitle: "Déposez votre export. Téléchargez votre preuve.",
+    lawyersTitle: "Pour les avocats en droit des étrangers",
+    lawyersText:
+      "C'est le même document que notre PDF de preuve en justice : lignes numérotées, horodatage exact, empreinte SHA-256 et index des pièces, pour citer un message précis dans un dossier.",
+    lawyersLink: "Voir le PDF de preuve en justice",
     statsEyebrow: "La vue d'ensemble",
     statsTitle: "Une constance impossible à inventer.",
     statsText:
@@ -2333,12 +2344,12 @@ export default {
   pageNameRelationship: "Prouver votre relation avec vos chats",
   pageNameInactivity: "Suivi d'inactivité et dernier message",
   toolsMessageCounter: {
-    seoTitle: "Compteur de messages et de lignes WhatsApp – WhatsAnalyze",
+    seoTitle: "Compteur de messages et statistiques WhatsApp – WhatsAnalyze",
     seoDescription:
-      "Comptez les messages, lignes et caractères de votre chat WhatsApp. Découvrez qui écrit le plus et votre jour le plus actif, 100 % privé.",
-    ogTitle: "Compteur de messages et de lignes WhatsApp – WhatsAnalyze",
+      "Statistiques WhatsApp gratuites : messages par personne, part de chacun, messages par jour, lignes et jour le plus actif. Dans votre navigateur, sans envoi.",
+    ogTitle: "Compteur de messages et statistiques WhatsApp – WhatsAnalyze",
     ogDescription:
-      "Compteur WhatsApp rapide et 100 % privé. Découvrez qui envoie le plus de messages et vos records de discussion.",
+      "Statistiques WhatsApp gratuites : messages par personne, part de chacun, messages par jour, lignes et jour le plus actif. Dans votre navigateur, sans envoi.",
     heroEyebrow: "Outil WhatsApp gratuit",
     heroTitle: "Compteur de messages et de lignes WhatsApp",
     heroSubtitle: "Voyez qui écrit le plus, et quand.",

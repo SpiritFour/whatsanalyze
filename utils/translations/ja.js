@@ -456,10 +456,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "メディアファイルは読み込まれていません。このチャットは、メッセージのみを保持するこのブラウザのセッションから復元されました。証拠の一覧に含めてハッシュ化できるよう、.zipの書き出しファイルをもう一度ドロップしてください。",
-    seoTitle:
-      "証拠としてのWhatsAppチャット – きれいなPDF書き出し – WhatsAnalyze",
+    seoTitle: "WhatsAppチャットを裁判の証拠に：番号付きPDFとSHA-256",
     seoDescription:
-      "WhatsAppのチャットを、すべてのメッセージとタイムスタンプ入りの、時系列の整ったPDFに変換します。すべてブラウザ内で100%処理。アップロードもアカウントも不要です。",
+      "WhatsAppのチャットをPDFの記録に。行番号、正確な日時、SHA-256フィンガープリント入りの表紙、証拠一覧付き。プレビュー無料、アップロード不要。",
     heroEyebrow: "裁判に使えるチャットの書き出し",
     heroTitle:
       '<span class="landing-hero__title-line">あなたのチャット。</span><span class="landing-hero__title-line">白黒で。</span>',
@@ -467,6 +466,11 @@ export default {
       "すべてのメッセージ、送信者、タイムスタンプを時系列で1つのPDFに。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · アカウント不要 · サーバーにアップロードなし",
+    heroFeature1: "行番号",
+    heroFeature2: "正確な日時",
+    heroFeature3: "SHA-256フィンガープリント",
+    heroFeature4: "証拠一覧",
+    heroFeature5: "表紙",
     exampleBadge: "サンプル文書 · AlexとSamは架空の人物です",
     uploadTitle: "書き出しファイルをドロップして、PDFをダウンロード。",
     pillar1Title: "データは端末の外に出ません",
@@ -563,9 +567,9 @@ export default {
     exampleSummary:
       "AnnaとBenは一日中お互いの近況を伝え合い、週末の予定と、続いている冗談を織り交ぜています。口調は温かく、からかい合いもあり、小さな意見の食い違いの後はすぐに仲直りしています。",
     navLabel: "What Brandon Thinksの代わりになるサービス",
-    seoTitle: "What Brandon Thinksは安全？ 料金、コード、無料の代替手段",
+    seoTitle: "What Brandon Thinksは安全？ 口コミ、料金、無料の代替手段",
     seoDescription:
-      "What Brandon Thinksは安全ですか？ 料金は？ 無料版やプロモーションコードはありますか？ 同社のページからの回答と、WhatsAnalyzeの無料のAIチャット分析をご紹介します。",
+      "運営はフランスの会社です。チャットは同社のサーバーに送られ、最新のレポートから7日以内に削除されます。口コミと料金、無料で使えるWhatsAnalyzeも紹介します。",
     heroTitle:
       "What Brandon Thinksはチャットを自社サーバーで読みます。私たちはあなたのスマホで、無料で読めます。",
     heroSubtitle: "会話を続けているのは誰かが分かります。",
@@ -673,6 +677,9 @@ export default {
     faq4Q: "どのチャットを分析できますか？",
     faq4A:
       "iPhoneまたはAndroidから書き出したWhatsAppのチャットなら、1対1でもグループでも、どの言語でも分析できます。メディアなしで書き出し、.zipまたは.txtファイルを分析ツールにドロップしてください。",
+    faq5Q: "What Brandon Thinksの口コミは？",
+    faq5A:
+      "同社のサイトには、ユーザーから届いたスクリーンショットが掲載されています。私たちが読んだページには、星評価も独立した口コミサイトへのリンクも見つかりませんでした。支払う前にほかの場所でも口コミを探し、レポートの無料部分を読んでみてください。",
     ctaTitle: "チャットをプライベートに、無料で分析",
     ctaButton: "AI分析を開始",
     ctaNote: "アカウント不要 · 端末内モードではアップロードなし",
@@ -748,6 +755,10 @@ export default {
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · アカウント不要 · サーバーにアップロードなし",
     uploadTitle: "書き出しファイルをドロップして、証拠をダウンロード。",
+    lawyersTitle: "移民専門の弁護士の方へ",
+    lawyersText:
+      "当サイトの裁判証拠用PDFと同じ文書です。行番号、正確な日時、SHA-256フィンガープリント、証拠一覧が付くので、申請書類で特定のメッセージを示せます。",
+    lawyersLink: "裁判証拠用PDFを見る",
     statsEyebrow: "全体像",
     statsTitle: "偽ることのできない継続性。",
     statsText:
@@ -2344,12 +2355,12 @@ export default {
   },
   pageNameInactivity: "WhatsApp の無反応・最後のメッセージトラッカー",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp のメッセージ・行数カウンター – WhatsAnalyze",
+    seoTitle: "WhatsApp メッセージ数カウンターとトーク統計 – WhatsAnalyze",
     seoDescription:
-      "WhatsApp のトークの総メッセージ数、行数、文字数を数えます。発言の割合や最も盛り上がったチャット日を、ブラウザ内で100%非公開で確認できます。",
-    ogTitle: "WhatsApp のメッセージ・行数カウンター – WhatsAnalyze",
+      "無料のWhatsApp統計。1人ごとのメッセージ数と割合、1日あたりの件数、行数、最も盛り上がった日が分かります。ブラウザ内で集計し、アップロードはありません。",
+    ogTitle: "WhatsApp メッセージ数カウンターとトーク統計 – WhatsAnalyze",
     ogDescription:
-      "素早く、100% 非公開で WhatsApp のメッセージと行数を数えます。誰がよく送っているか、そして過去最も盛り上がったチャット日が分かります。",
+      "無料のWhatsApp統計。1人ごとのメッセージ数と割合、1日あたりの件数、行数、最も盛り上がった日が分かります。ブラウザ内で集計し、アップロードはありません。",
     heroEyebrow: "無料の WhatsApp ツール",
     heroTitle: "WhatsApp のメッセージ・行数カウンター",
     heroSubtitle: "誰が一番多く、いつ送っているかが分かります。",

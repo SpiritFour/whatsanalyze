@@ -1984,10 +1984,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "I tuoi file multimediali non sono caricati: la chat è stata ripristinata da questa sessione del browser, che conserva solo i messaggi. Trascina di nuovo l'esportazione .zip perché l'indice degli allegati li includa e ne calcoli l'hash.",
-    seoTitle:
-      "Chat di WhatsApp come prova legale – Esportazione PDF pulita – WhatsAnalyze",
+    seoTitle: "Chat WhatsApp come prova in tribunale: PDF numerato, SHA-256",
     seoDescription:
-      "Trasforma una chat di WhatsApp in un PDF cronologico e chiaro con ogni messaggio e timestamp. 100% nel browser, nessun caricamento.",
+      "La tua chat WhatsApp in PDF: righe numerate, data e ora esatte, copertina con impronta SHA-256 e indice degli allegati. Anteprima gratis, senza caricamento.",
     heroEyebrow: "Esportazione chat per uso legale",
     heroTitle:
       '<span class="landing-hero__title-line">La tua chat.</span><span class="landing-hero__title-line">Nero su bianco.</span>',
@@ -1995,6 +1994,11 @@ export default {
       "Ogni messaggio, mittente e orario, in ordine, in un PDF pulito.",
     heroCta: "Crea il tuo PDF",
     heroNote: "Anteprima gratuita · Nessun account · Nessun upload su server",
+    heroFeature1: "Righe numerate",
+    heroFeature2: "Data e ora esatte",
+    heroFeature3: "Impronta SHA-256",
+    heroFeature4: "Indice degli allegati",
+    heroFeature5: "Copertina",
     exampleBadge: "Documento di esempio · Alex e Sam sono di fantasia",
     uploadTitle: "Trascina l'esportazione. Scarica il PDF.",
     pillar1Title: "Nulla lascia il tuo dispositivo",
@@ -2092,9 +2096,9 @@ export default {
     exampleSummary:
       "Anna e Ben si aggiornano tutto il giorno, tra piani per il weekend e battute ricorrenti. Il tono è affettuoso e scherzoso, e i piccoli disaccordi si risolvono subito.",
     navLabel: "Alternativa a What Brandon Thinks",
-    seoTitle: "What Brandon Thinks è sicuro? Prezzo, codici e alternativa",
+    seoTitle: "What Brandon Thinks è sicuro? Recensioni, prezzo, alternativa",
     seoDescription:
-      "What Brandon Thinks è sicuro, quanto costa, c'è una versione gratis o un codice promo? Risposte dalle sue pagine, accanto all'analisi chat con IA di WhatsAnalyze.",
+      "Lo gestisce una società francese. La chat va sui suoi server e viene eliminata entro 7 giorni dall'ultimo report. Recensioni, prezzo e alternativa gratis.",
     heroTitle:
       "What Brandon Thinks legge la tua chat sui suoi server. Noi possiamo leggerla sul tuo telefono, gratis.",
     heroSubtitle: "Scopri chi tiene viva la conversazione.",
@@ -2209,6 +2213,9 @@ export default {
     faq4Q: "Quali chat posso analizzare?",
     faq4A:
       "Qualsiasi chat WhatsApp che esporti, da iPhone o Android, singola o di gruppo, in qualsiasi lingua. Esportala senza media e trascina il file .zip o .txt nell'analizzatore.",
+    faq5Q: "Cosa dicono le recensioni di What Brandon Thinks?",
+    faq5A:
+      "Il suo sito mostra screenshot inviati dagli utenti. Nelle pagine che abbiamo letto non abbiamo trovato una valutazione a stelle né un link a un sito di recensioni indipendente. Prima di pagare, cerca recensioni anche altrove e leggi l'inizio gratuito del tuo report.",
     ctaTitle: "Analizza la tua chat in privato, gratis",
     ctaButton: "Avvia l'analisi IA",
     ctaNote: "Nessun account · Nessun caricamento in modalità dispositivo",
@@ -2228,6 +2235,10 @@ export default {
     heroCta: "Crea il tuo PDF",
     heroNote: "Anteprima gratuita · Nessun account · Nessun upload su server",
     uploadTitle: "Trascina l'esportazione. Scarica la tua prova.",
+    lawyersTitle: "Per avvocati dell'immigrazione",
+    lawyersText:
+      "È lo stesso documento del nostro PDF per il tribunale: righe numerate, data e ora esatte, impronta SHA-256 e indice degli allegati, per citare un singolo messaggio in una pratica.",
+    lawyersLink: "Vedi il PDF per il tribunale",
     statsEyebrow: "Il quadro completo",
     statsTitle: "Una costanza che non si può fingere.",
     statsText:
@@ -2302,12 +2313,12 @@ export default {
   pageNameRelationship: "Dimostra la tua relazione con le chat",
   pageNameInactivity: "Tracker di inattività e ultimo messaggio",
   toolsMessageCounter: {
-    seoTitle: "Contatore di messaggi e righe WhatsApp – WhatsAnalyze",
+    seoTitle: "Contatore di messaggi e statistiche WhatsApp – WhatsAnalyze",
     seoDescription:
-      "Conta messaggi, righe e caratteri della tua chat di WhatsApp. Scopri chi scrive di più e il giorno più attivo, 100% privato nel browser.",
-    ogTitle: "Contatore di messaggi e righe WhatsApp – WhatsAnalyze",
+      "Statistiche WhatsApp gratis: messaggi per persona, quota di ciascuno, messaggi al giorno, righe e il giorno più attivo. Nel browser, senza caricare nulla.",
+    ogTitle: "Contatore di messaggi e statistiche WhatsApp – WhatsAnalyze",
     ogDescription:
-      "Contatore rapido e privato per WhatsApp. Scopri chi invia più messaggi e i tuoi record di conversazione.",
+      "Statistiche WhatsApp gratis: messaggi per persona, quota di ciascuno, messaggi al giorno, righe e il giorno più attivo. Nel browser, senza caricare nulla.",
     heroEyebrow: "Strumento WhatsApp gratuito",
     heroTitle: "Contatore di messaggi e righe WhatsApp",
     heroSubtitle: "Scopri chi scrive di più e quando.",

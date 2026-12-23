@@ -430,9 +430,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "媒體檔案未載入：此聊天是從這個瀏覽器工作階段還原的，該工作階段只保留訊息。請重新拖曳 .zip 匯出檔，讓證物索引能包含並計算媒體的雜湊值。",
-    seoTitle: "WhatsApp 聊天作為法庭證據 – 乾淨的 PDF 匯出 – WhatsAnalyze",
+    seoTitle: "WhatsApp 聊天作為法庭證據：編號 PDF 與 SHA-256",
     seoDescription:
-      "把 WhatsApp 聊天轉成乾淨、依時間排序的 PDF，每則訊息和時間戳記都會保留。100% 在你的瀏覽器中處理 — 不上傳，也不需帳號。",
+      "把 WhatsApp 聊天轉成 PDF 紀錄：逐行編號、精確時間、附 SHA-256 指紋的封面，以及證物索引。免費預覽，無須上傳。",
     heroEyebrow: "適合法庭使用的聊天匯出",
     heroTitle:
       '<span class="landing-hero__title-line">你的聊天。</span><span class="landing-hero__title-line">黑白分明。</span>',
@@ -440,6 +440,11 @@ export default {
       "每則訊息、寄件者和時間戳記，依時間順序整理成一份清楚的 PDF。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
+    heroFeature1: "逐行編號",
+    heroFeature2: "精確時間",
+    heroFeature3: "SHA-256 指紋",
+    heroFeature4: "證物索引",
+    heroFeature5: "封面",
     exampleBadge: "範例文件 · Alex 和 Sam 為虛構人物",
     uploadTitle: "拖曳你的匯出檔，下載 PDF。",
     pillar1Title: "沒有任何內容離開你的裝置",
@@ -525,9 +530,9 @@ export default {
     exampleSummary:
       "Anna 和 Ben 整天都互相分享近況，週末計畫和常見的玩笑穿插其中。語氣溫暖又帶點調侃，小小的爭執後很快就會和好。",
     navLabel: "What Brandon Thinks 替代方案",
-    seoTitle: "What Brandon Thinks 安全嗎？價格、優惠碼與免費替代方案",
+    seoTitle: "What Brandon Thinks 安全嗎？評價、價格與免費替代方案",
     seoDescription:
-      "What Brandon Thinks 安全嗎？價格多少？有免費版本或優惠碼嗎？以下是它自己網頁上的說明，並附上 WhatsAnalyze 的免費 AI 聊天分析作為比較。",
+      "由一家法國公司經營。你的聊天會傳到它的伺服器，並在最新一份報告後 7 天內刪除。一次看懂評價、價格，以及免費替代方案 WhatsAnalyze。",
     heroTitle:
       "What Brandon Thinks 在自己的伺服器上讀取你的聊天。我們可以在你的手機上讀取，而且免費。",
     heroSubtitle: "看看是誰讓對話一直延續。",
@@ -635,6 +640,9 @@ export default {
     faq4Q: "我可以分析哪些聊天？",
     faq4A:
       "任何你從 iPhone 或 Android 匯出的 WhatsApp 聊天，無論一對一或群組、任何語言都可以。匯出時不含媒體，然後把 .zip 或 .txt 檔案拖曳到分析工具中即可。",
+    faq5Q: "What Brandon Thinks 的評價如何？",
+    faq5A:
+      "它自己的網站展示了用戶傳來的截圖。在我們讀過的頁面上，沒有找到星級評分，也沒有連到獨立評價網站的連結。付款前，也請到其他地方找找評價，並先讀報告的免費開頭。",
     ctaTitle: "私密地分析你的聊天，免費",
     ctaButton: "開始 AI 分析",
     ctaNote: "不需帳號 · 裝置端模式不上傳",
@@ -702,6 +710,10 @@ export default {
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     uploadTitle: "拖曳你的匯出檔，取得你的證據。",
+    lawyersTitle: "給移民律師",
+    lawyersText:
+      "這與我們的法庭證據 PDF 是同一份文件：逐行編號、精確時間、SHA-256 指紋和證物索引，方便在申請文件中引用某一則訊息。",
+    lawyersLink: "查看法庭證據 PDF",
     statsEyebrow: "完整全貌",
     statsTitle: "做不了假的持續聯繫。",
     statsText:
@@ -2187,12 +2199,12 @@ export default {
   },
   pageNameInactivity: "WhatsApp 沉寂與最後訊息追蹤器",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp 訊息與行數計算器 – WhatsAnalyze",
+    seoTitle: "WhatsApp 訊息計數器與聊天統計 – WhatsAnalyze",
     seoDescription:
-      "計算您 WhatsApp 聊天中的訊息總數、行數與字元數。在瀏覽器中 100% 私密地檢視發言比例與最熱鬧的聊天日。",
-    ogTitle: "WhatsApp 訊息與行數計算器 – WhatsAnalyze",
+      "免費 WhatsApp 統計：每個人的訊息數與比例、每日平均訊息、行數，以及最熱鬧的一天。在瀏覽器中計算，不會上傳任何內容。",
+    ogTitle: "WhatsApp 訊息計數器與聊天統計 – WhatsAnalyze",
     ogDescription:
-      "快速、100% 私密的 WhatsApp 訊息與行數計算器。看看誰發的訊息比較多，以及歷來最熱鬧的聊天日。",
+      "免費 WhatsApp 統計：每個人的訊息數與比例、每日平均訊息、行數，以及最熱鬧的一天。在瀏覽器中計算，不會上傳任何內容。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 訊息與行數計算器",
     heroSubtitle: "看看誰傳最多訊息，以及在什麼時候。",

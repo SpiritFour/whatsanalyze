@@ -457,10 +457,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "Your media files are not loaded: the chat was restored from this browser session, which keeps only the messages. Drop the .zip export again so the exhibit index can include and hash them.",
-    seoTitle:
-      "WhatsApp Chat as Court Evidence – Clean PDF Export – WhatsAnalyze",
+    seoTitle: "WhatsApp Chat as Court Evidence: Numbered PDF with SHA-256",
     seoDescription:
-      "Turn a WhatsApp chat into a clean, chronological PDF with every message and timestamp. Processed 100% in your browser — no upload, no account.",
+      "WhatsApp chat as a PDF transcript: numbered lines, exact timestamps, a cover page with a SHA-256 fingerprint and an exhibit index. Free preview, no upload.",
     heroEyebrow: "Court-ready chat export",
     heroTitle:
       '<span class="landing-hero__title-line">Your chat.</span><span class="landing-hero__title-line">In black and white.</span>',
@@ -468,6 +467,11 @@ export default {
       "Every message, sender and timestamp, in order, in one clean PDF.",
     heroCta: "Create your PDF",
     heroNote: "Free preview · No account · No server upload",
+    heroFeature1: "Numbered lines",
+    heroFeature2: "Exact timestamps",
+    heroFeature3: "SHA-256 fingerprint",
+    heroFeature4: "Exhibit index",
+    heroFeature5: "Cover page",
     exampleBadge: "Example document · Alex and Sam are fictional",
     uploadTitle: "Drop your export. Download the PDF.",
     pillar1Title: "Nothing leaves your device",
@@ -565,9 +569,9 @@ export default {
     exampleSummary:
       "Anna and Ben keep each other up to date all day, mixing weekend plans with running jokes. The tone is warm and teasing, with quick make-ups after small disagreements.",
     navLabel: "What Brandon Thinks alternative",
-    seoTitle: "Is What Brandon Thinks Safe? Price, Codes & a Free Alternative",
+    seoTitle: "Is What Brandon Thinks Safe? Reviews, Price, Free Alternative",
     seoDescription:
-      "Is What Brandon Thinks safe, what does it cost, is there a free version or a promo code? Answers from its own pages, next to WhatsAnalyze's free AI chat analysis.",
+      "A French company runs it. Your chat goes to its servers and is deleted within 7 days of your last report. Reviews, price and WhatsAnalyze, a free alternative.",
     heroTitle:
       "What Brandon Thinks reads your chat on its servers. Ours can read it on your phone, for free.",
     heroSubtitle: "See who keeps the conversation going.",
@@ -676,6 +680,9 @@ export default {
     faq4Q: "Which chats can I analyze?",
     faq4A:
       "Any WhatsApp chat you export, from iPhone or Android, one-on-one or group, in any language. Export it without media and drop the .zip or .txt file into the analyzer.",
+    faq5Q: "What do reviews of What Brandon Thinks say?",
+    faq5A:
+      "Its own site shows screenshots sent in by users. On the pages we read there, we found no star rating and no link to an independent review site. Before you pay, look for reviews elsewhere too, and read the free start of your report.",
     ctaTitle: "Analyze your chat privately, for free",
     ctaButton: "Start the AI analysis",
     ctaNote: "No account · No upload in on-device mode",
@@ -752,6 +759,10 @@ export default {
     heroCta: "Create your PDF",
     heroNote: "Free preview · No account · No server upload",
     uploadTitle: "Drop your export. Download your evidence.",
+    lawyersTitle: "For immigration lawyers",
+    lawyersText:
+      "This is the same document as our court evidence PDF: numbered lines, exact timestamps, a SHA-256 fingerprint and an exhibit index, so a filing can point to a single message.",
+    lawyersLink: "See the court evidence PDF",
     statsEyebrow: "The full picture",
     statsTitle: "Consistency you can't fake.",
     statsText:
@@ -2334,12 +2345,12 @@ export default {
   },
   pageNameInactivity: "WhatsApp Inactivity & Last Message Tracker",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp Message & Line Counter – WhatsAnalyze",
+    seoTitle: "WhatsApp Message Counter & Chat Statistics – WhatsAnalyze",
     seoDescription:
-      "Count total messages, lines, and characters in your WhatsApp chat. Inspect speech shares and busiest chat days 100% privately in your browser.",
-    ogTitle: "WhatsApp Message & Line Counter – WhatsAnalyze",
+      "Free WhatsApp statistics: messages per person, each person's share, messages a day, lines, and your busiest day. Counted in your browser, nothing uploaded.",
+    ogTitle: "WhatsApp Message Counter & Chat Statistics – WhatsAnalyze",
     ogDescription:
-      "Fast, 100% private WhatsApp message and line counter. Discover who texts more and your all-time busiest chat days.",
+      "Free WhatsApp statistics: messages per person, each person's share, messages a day, lines, and your busiest day. Counted in your browser, nothing uploaded.",
     heroEyebrow: "Free WhatsApp Tool",
     heroTitle: "WhatsApp Message & Line Counter",
     heroSubtitle: "See who texts most and when.",
