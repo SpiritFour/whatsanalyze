@@ -5,7 +5,12 @@ test("the feedback form fits a narrow screen after keyboard submission @mobile",
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Write Us!" }).click();
+  // On a phone the button waits for the first scroll: nothing lies over the
+  // first screen.
+  const button = page.getByRole("button", { name: "Write Us!" });
+  await expect(page.locator(".bottom-right .tab")).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await button.click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox", { name: "E-mail" }).press("Enter");
   await expect(dialog.getByRole("alert")).toHaveCount(3);
