@@ -1367,6 +1367,18 @@ export const analyticsLibrary = {
     });
   },
 
+  /**
+   * A newer export of a saved chat was offered as an update: added to the
+   * chat (with how many messages), or kept as a separate chat.
+   */
+  updated(source: string, outcome: "updated" | "separate", added: number) {
+    trackEvent("library_updated", {
+      origin: source,
+      outcome,
+      messages_added: added,
+    });
+  },
+
   /** One chat or everything forgotten by hand, or old chats after 90 days. */
   forgotten(scope: "chat" | "all" | "expired", count: number) {
     trackEvent("library_forgotten", { scope, chat_count: count });
@@ -1375,6 +1387,28 @@ export const analyticsLibrary = {
   /** A backup file was downloaded, or one was restored. */
   backup(action: "download" | "restore", count: number) {
     trackEvent("library_backup", { action, chat_count: count });
+  },
+
+  /** The hub (pages/chats.vue) came on screen, with how many chats are saved. */
+  hubOpened(savedChats: number) {
+    trackEvent("hub_opened", { saved_chats: savedChats });
+  },
+
+  /** One chat's page in the hub came on screen. */
+  hubChatOpened(isGroup: boolean) {
+    trackEvent("hub_chat_opened", { chat_type: isGroup ? "group" : "pair" });
+  },
+
+  /**
+   * Something was opened from the hub: `mode` is what (a reading, a coach
+   * conversation, a tool, a typed question; never its text), `origin` is
+   * where in the hub it was tapped.
+   */
+  hubItemOpened(
+    mode: string,
+    origin: "left_off" | "timeline" | "tile" | "ask",
+  ) {
+    trackEvent("hub_item_opened", { mode, origin });
   },
 };
 

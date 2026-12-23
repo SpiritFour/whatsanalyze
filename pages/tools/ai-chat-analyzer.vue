@@ -62,7 +62,7 @@
           {{ t("toolsAi.progressKeepOpen") }}
         </p>
       </template>
-      <p class="mode-card__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
+      <p class="mode-card__fineprint">{{ cloudConsent }}</p>
     </section>
 
     <!-- Where to run it: the anonymized cloud AI first, the device as the
@@ -386,7 +386,7 @@
                   }}
                 </button>
                 <p class="mode-card__fineprint">
-                  {{ t("toolsAi.cloudConsent") }}
+                  {{ cloudConsent }}
                 </p>
               </div>
               <!-- Required by the Llama 3.2 licence wherever it is offered -->
@@ -409,7 +409,7 @@
                 {{ t("toolsAi.cloudAllowance", allowance) }}
               </p>
               <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
-                {{ t("toolsAi.cloudConsent") }}
+                {{ cloudConsent }}
               </p>
             </div>
           </template>
@@ -462,7 +462,7 @@
             {{ t("toolsAi.dataUseCloud") }}
           </button>
         </div>
-        <p class="data-dialog__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
+        <p class="data-dialog__fineprint">{{ cloudConsent }}</p>
       </div>
     </UiDialog>
 
@@ -512,6 +512,7 @@
           "
           :shareable="!!keptPicture"
           :failed="pictureFailed"
+          :built-on="savedReading?.builtOn"
           @share="shareBlock?.share()"
           @retry="shareBlock?.retry()"
           @quote="coach?.openCitation($event, true)"
@@ -531,6 +532,7 @@
               :me="me"
               :summary="insights.summary"
               :background="background"
+              :known="knownTexts"
               :free="!!locked"
               :sample="sampleShown?.coach ?? null"
               :initial-kind="coachFirst ? 'reply' : 'ask'"
@@ -751,6 +753,7 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import {
   buildDigest,
   countLines,
+  knownFacts,
   readerText,
   restoreNames,
   tidyInsights,
@@ -816,13 +819,20 @@ import {
   CLOUD_TRANSCRIPT_CHARS,
   PREVIEW_TRANSCRIPT_CHARS,
   MAX_BACKGROUND_CHARS,
+  MAX_KNOWN_CHARS,
+  MAX_KNOWN_FACT_CHARS,
+  MAX_KNOWN_FACTS,
   MAX_QUESTION_CHARS,
   type AiAsk,
   type AiLanguage,
   type ChatInsights,
 } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
-import { useLibrary, type SavedReading } from "~/composables/useLibrary";
+import {
+  useLibrary,
+  type KnownFact,
+  type SavedReading,
+} from "~/composables/useLibrary";
 import {
   forgetLocalAiFailure,
   rememberLocalAiFailure,
@@ -1003,6 +1013,10 @@ onMounted(() => {
     source = from;
   }
   coachFirst.value = coach === "reply";
+  // Typed into "Ask your chat" in the hub (pages/chats.vue), handed over in
+  // memory: a question of their own, and it leads rather than the chat's
+  // last reading.
+  if (hubQuestion.value) askAsReading(hubQuestion.value);
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
     linkAsked.value = true;
@@ -1025,6 +1039,17 @@ onMounted(() => {
   // ?try=sample, from a sent reading's "Try the sample first"
   if (attempt === "sample") dropzone.value?.loadSample();
 });
+
+const hubQuestion = useState<string | null>("hub_question", () => null);
+/** A hub question for the coach of the reading on screen, until the coach is there. */
+const forCoach = ref<string | null>(null);
+
+/** A typed question that leads: the next reading answers it. */
+function askAsReading(asked: string) {
+  question.value = "custom";
+  customQuestion.value = asked;
+  linkAsked.value = true;
+}
 
 /** The question came with the link, so the page leads with answering it. */
 const linkAsked = ref(false);
@@ -1077,8 +1102,15 @@ function askFor(
       : undefined,
     question: readerText(anonymize, askedQuestion.value, MAX_QUESTION_CHARS),
     background: readerText(anonymize, background.value, MAX_BACKGROUND_CHARS),
+    known: knownFacts(anonymize, knownTexts.value, {
+      count: MAX_KNOWN_FACTS,
+      chars: MAX_KNOWN_FACT_CHARS,
+      total: MAX_KNOWN_CHARS,
+    }),
   };
-  return ask.me || ask.question || ask.background ? ask : undefined;
+  return ask.me || ask.question || ask.background || ask.known
+    ? ask
+    : undefined;
 }
 /** What the report is based on, counted by us rather than said by the model. */
 const coverage = ref<{
@@ -1124,6 +1156,12 @@ const coach = ref<{
   openCitation: (_id: string, _fromReading?: boolean) => void;
   prefill: (_text: string) => void;
 } | null>(null);
+// The hub's question goes into the coach's box once the coach is on screen.
+watch(coach, (shown) => {
+  if (!shown || !forCoach.value) return;
+  shown.prefill(forCoach.value);
+  forCoach.value = null;
+});
 /** What the share picture is drawn from, for the reading on screen. */
 const imageCard = shallowRef<ImageCard | null>(null);
 /** The share picture made of the reading on screen, kept with it. */
@@ -1404,6 +1442,21 @@ const savedId = ref<string | null>(null);
 /** Its readings, newest first, and which of them is shown. */
 const readings = ref<SavedReading[]>([]);
 const readingId = ref<string | null>(null);
+/**
+ * What its earlier readings found, minus what the reader removed in the hub
+ * (utils/library/known.js): sent along with the next cloud request, so it
+ * builds on them.
+ */
+const known = ref<KnownFact[]>([]);
+const knownTexts = computed(() => known.value.map((fact) => fact.text));
+/** The earlier findings the reading being saved was sent with, names in. */
+let sentKnown: string[] = [];
+/** Before a cloud request: what is replaced, and what is sent along. */
+const cloudConsent = computed(() =>
+  knownTexts.value.length
+    ? `${t("toolsAi.cloudConsent")} ${t("toolsAi.cloudConsentKnown")}`
+    : t("toolsAi.cloudConsent"),
+);
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
@@ -1485,6 +1538,7 @@ watch(
     savedId.value = null;
     readings.value = [];
     readingId.value = null;
+    known.value = [];
     if (insights.value) saveReport();
   },
 );
@@ -1496,8 +1550,13 @@ const REPORT_KEY = "ai-report";
 
 function saveReport() {
   if (savedId.value && report.value) {
-    void library.addReading(savedId.value, report.value).then((reading) => {
+    const id = savedId.value;
+    void library.addReading(id, report.value, sentKnown).then((reading) => {
       if (!reading) return;
+      // What this reading found is known from here on.
+      void library.known(id).then((facts) => {
+        if (savedId.value === id) known.value = facts;
+      });
       if (pendingRating?.summary === reading.report.insights.summary) {
         reading.rated = pendingRating.rating;
         void library.rateReading(reading.id, pendingRating.rating);
@@ -1525,13 +1584,29 @@ async function restoreReport() {
   const chat = messages.value;
   savedId.value = await library.savedIdFor(chat);
   if (messages.value !== chat) return;
+  const asked = hubQuestion.value;
+  hubQuestion.value = null;
   readings.value = [];
   readingId.value = null;
+  known.value = [];
   if (savedId.value) {
+    known.value = await library.known(savedId.value);
     const remembered = library.chatById(savedId.value)?.me;
     if (remembered && people.value.includes(remembered)) me.value = remembered;
     readings.value = await library.readings(savedId.value);
-    if (readings.value.length) showReading(readings.value[0]);
+    // ?reading=<id>, from the hub: that one rather than the newest.
+    const wanted = router.currentRoute.value.query.reading;
+    const reading =
+      readings.value.find((r) => r.id === wanted) ?? readings.value[0];
+    if (reading) showReading(reading);
+    // Asked in the hub about a chat that has a reading: the conversation goes
+    // on in its coach, rather than a second reading of the same chat.
+    if (reading && asked) {
+      forCoach.value = asked;
+      question.value = null;
+      customQuestion.value = "";
+      linkAsked.value = false;
+    }
     return;
   }
   try {
@@ -1562,9 +1637,13 @@ function onMe(name: string) {
 
 /** A reading is on screen: show it, or the coach for whoever came for it. */
 function showWhereNext() {
-  const target = coachFirst.value
-    ? document.querySelector(".coach")
-    : document.getElementById("ai-report");
+  // ?coach=open, from a conversation in the hub: back to where it was held.
+  const target =
+    coachFirst.value ||
+    forCoach.value ||
+    router.currentRoute.value.query.coach === "open"
+      ? document.querySelector(".coach")
+      : document.getElementById("ai-report");
   (target ?? document.getElementById("ai-report"))?.scrollIntoView({
     behavior: "smooth",
     block: "start",
@@ -2055,6 +2134,10 @@ async function run(mode: Mode, via?: "fallback") {
           )
         : null;
     const ask = askFor(names, anonymize);
+    // shortcut: only the cloud builds on earlier findings; the on-device
+    // model's small context has no room for them. Upgrade with its budget.
+    const localAsk = ask && { ...ask, known: undefined };
+    sentKnown = mode === "cloud" ? restoreNames(ask?.known ?? [], names) : [];
     let result: ChatInsights;
     let read = countLines(digest.transcript);
     let parts = 1;
@@ -2079,7 +2162,7 @@ async function run(mode: Mode, via?: "fallback") {
         onDeviceLanguage(language.value) as AiLanguage,
         onLocalProgress,
         // The preset picks which counts and excerpt answer it.
-        ask && { ...ask, preset: askedPreset.value },
+        localAsk && { ...localAsk, preset: askedPreset.value },
         anonymized,
         // So the reading's numbers match the results page's.
         counts,

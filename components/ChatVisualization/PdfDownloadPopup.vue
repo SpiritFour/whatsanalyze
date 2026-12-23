@@ -829,6 +829,7 @@ import { chatMessenger, chatMessengerName } from "~/utils/messengers/supported";
 import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
 import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
+import { useLibrary } from "~/composables/useLibrary";
 import {
   chooseVoiceModel,
   countVoiceMessages,
@@ -884,6 +885,7 @@ export default {
       subscribeLink: useSubscribeLink(),
       localePath: useLocalePath(),
       sharedChat: useSharedChat(),
+      library: useLibrary(),
       baseUrl: useRuntimeConfig().public.baseUrl,
       pdfExampleImage,
       analyticsEcommerce,
@@ -1532,6 +1534,12 @@ export default {
           onPlan: (ready) => (running = ready),
         });
         this.voiceSeconds = null;
+        if (this.voiceResult.transcribed) {
+          void this.library.recordActivity(
+            toRaw(this.chat).chatObject,
+            "voice",
+          );
+        }
         analyticsTools.voiceTranscribe("finished", {
           transcribed: this.voiceResult.transcribed,
           failed: this.voiceResult.failed,
@@ -1683,6 +1691,7 @@ export default {
               onProgress,
               paper: this.courtPaper,
             });
+        if (blob) this.recordPdf(chat, view, isSample);
         return this.isUnmounted ? null : blob;
       } catch (error) {
         this.pdfErrorHandler(error);
@@ -1693,6 +1702,28 @@ export default {
         this.phase = null;
         this.progress = 0;
       }
+    },
+    /** For the hub: which document was made, and the days it covers. */
+    recordPdf(chat, view, isSample) {
+      const messages = chat.chatObject || [];
+      const printed = view
+        ? filterChatMessages(
+            messages,
+            view.options,
+            Object.keys(chat.personColorMap || {}),
+          )
+        : messages;
+      const day = (message) => (message ? +new Date(message.date) : null);
+      const tool = !this.court
+        ? "pdf"
+        : this.$route.path.includes("proof-of-relationship")
+          ? "visa"
+          : "court";
+      void this.library.recordActivity(messages, tool, {
+        version: isSample ? "preview" : "full",
+        firstDate: day(printed[0]),
+        lastDate: day(printed.at(-1)),
+      });
     },
     /**
      * Makes the PDF and saves it. `button` is the one tapped, "full" or

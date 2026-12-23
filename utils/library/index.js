@@ -37,6 +37,7 @@ export {
   forgetChats,
   listChats,
   findSavedChat,
+  findUpdate,
   matchSavedChat,
   newId,
   openChat,
@@ -45,15 +46,27 @@ export {
   sameStream,
   saveChat,
   updateChat,
+  updateSavedChat,
   writeMessages,
 } from "./chats";
+export { mergeMessages } from "./merge";
 export {
   addArtifact,
   keepArtifact,
   listArtifacts,
   putArtifacts,
+  recordActivity,
   updateArtifactData,
 } from "./artifacts";
+export { activityCounts, chatActivity, groupByDay } from "./activity";
+export {
+  KNOWN,
+  findingsOf,
+  mergeKnown,
+  tidyFact,
+  withFactText,
+  withoutFact,
+} from "./known";
 export { DEFAULT_SETTINGS, readSettings, writeSettings } from "./settings";
 export {
   BACKUP_FORMAT,
