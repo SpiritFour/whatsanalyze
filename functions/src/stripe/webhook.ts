@@ -15,6 +15,8 @@ import {
   sendSubscriptionConfirmationEmail,
 } from "../mail";
 import { db } from "../firebase";
+import { handleWarning } from "../fraud/warnings";
+import { reconcileRefund } from "../fraud/outcomes";
 import {
   ITEM_FULL_PDF,
   ITEM_PRO_SUBSCRIPTION,
@@ -61,9 +63,27 @@ export const stripeWebhook = onRequest(
         signature,
         stripeWebhookSecret.value(),
       );
-    } catch (err: any) {
-      logger.error("Webhook signature verification failed:", err.message);
-      res.status(400).send(`Webhook Error: ${err.message}`);
+    } catch {
+      logger.warn("Webhook signature verification failed");
+      res.status(400).send("Webhook signature verification failed");
+      return;
+    }
+
+    try {
+      if (event.type === "radar.early_fraud_warning.created") {
+        await handleWarning(stripe, event);
+      } else if (
+        event.type === "refund.created" ||
+        event.type === "refund.updated" ||
+        event.type === "refund.failed"
+      ) {
+        if (!event.account && !event.context)
+          await reconcileRefund(stripe, event.data.object, event.livemode);
+      }
+    } catch {
+      // Retry the event without logging Stripe errors or payment identifiers.
+      logger.warn("Could not process Stripe refund or warning");
+      res.status(500).send("Retry event");
       return;
     }
 
@@ -287,20 +307,32 @@ async function endOtherSubscriptions(customer: Customer) {
   }
 }
 
-async function persistCustomer(customer: Customer, plan: Plan) {
-  // can we do also just an update of fields? so existing fields are not overwritten?
-  await db.collection("subscriptions").doc(customer.id).set({
-    email: customer.email,
-    // For looking a subscriber up by the address however they type it (the
-    // iOS app's unlock, lookupActiveSubscriptionByEmail). Every renewal
-    // rewrites this document, so older ones get it within a month.
-    emailLower: customer.email.trim().toLowerCase(),
-    subscriptionId: customer.subscriptionId,
-    customerId: customer.id,
-    customerName: customer.name,
-    plan,
-    expiresAt: calculateExpirationDate(),
-    createdAt: new Date(),
+export async function persistCustomer(
+  customer: Customer,
+  plan: Plan,
+  invoice: Stripe.Invoice,
+) {
+  const ref = db.collection("subscriptions").doc(customer.id);
+  return db.runTransaction(async (tx) => {
+    const current = (await tx.get(ref)).data();
+    // Never let an older invoice or a retry reopen a refunded period.
+    // A retry of the current paid invoice can still finish upgrade work.
+    if (current?.invoiceId === invoice.id) return !current?.refunded;
+    if (current && current.invoiceCreated >= invoice.created) return false;
+    tx.set(ref, {
+      invoiceId: invoice.id,
+      invoiceCreated: invoice.created,
+      refunded: false,
+      email: customer.email,
+      emailLower: customer.email.trim().toLowerCase(),
+      subscriptionId: customer.subscriptionId,
+      customerId: customer.id,
+      customerName: customer.name,
+      plan,
+      expiresAt: calculateExpirationDate(),
+      createdAt: new Date(),
+    });
+    return true;
   });
 }
 
@@ -316,10 +348,8 @@ export async function handleInvoiceForSubscription(
   const customer = await getCustomer(invoice);
 
   if (customer) {
-    // Persist subscription to Firestore
-    // if the customer was already there, we just overwrite it with a new expriation date
     const plan = invoicePlan(invoice);
-    await persistCustomer(customer, plan);
+    if (!(await persistCustomer(customer, plan, invoice))) return;
     if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
       await endOtherSubscriptions(customer);
     }
