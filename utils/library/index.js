@@ -54,6 +54,7 @@ export {
   putArtifacts,
   updateArtifactData,
 } from "./artifacts";
+export { activityCounts, chatActivity, groupByDay } from "./activity";
 export { DEFAULT_SETTINGS, readSettings, writeSettings } from "./settings";
 export {
   BACKUP_FORMAT,

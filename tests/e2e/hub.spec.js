@@ -1,0 +1,178 @@
+/**
+ * The hub (pages/chats.vue): every chat saved on this device and everything
+ * done with it, reached from the header. Playwright gives every test a fresh
+ * browser context, so each one starts with no saved chats.
+ */
+const {
+  EXAMPLE_CHAT,
+  analyzeChat,
+  expect,
+  expectAnalysis,
+  expectAsked,
+  gaEvents,
+  stubCallable,
+  test,
+} = require("./fixtures");
+
+const insights = {
+  summary: "Two friends planning trips.",
+  vibe: "Travel buddies",
+  people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
+  dynamics: [],
+  topics: [],
+  highlights: [],
+};
+
+const card = (page) => page.getByTestId("hub-chat-card");
+const chat = (page) => page.getByTestId("hub-chat");
+const everything = (page) => page.getByTestId("hub-everything");
+
+test.describe("the hub", () => {
+  test("an uploaded chat is in the hub, with its first upload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("header-your-chats")).toHaveCount(0);
+    await analyzeChat(page);
+
+    // The header link appears once a chat is saved.
+    await page.getByTestId("header-your-chats").click();
+    await page.waitForURL((url) => url.pathname.includes("/chats"));
+    await expect(
+      page.getByRole("heading", { name: "Your chats", level: 1 }),
+    ).toBeVisible();
+    await expect(page.locator("head meta[name=robots]")).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    await expect(card(page)).toHaveCount(1);
+    await expect(card(page)).toContainText("Jane Doe");
+    await expect(card(page)).toContainText("messages");
+    await expect(card(page)).toContainText("First upload");
+
+    await card(page).click();
+    await expect(page).toHaveURL(/[?&]chat=/);
+    await expect(chat(page).getByRole("heading", { level: 2 })).toContainText(
+      "Jane Doe",
+    );
+    await expect(everything(page)).toContainText("Everything so far");
+    await expect(everything(page).locator("[data-kind=upload]")).toContainText(
+      "First upload",
+    );
+    // Only the tools that exist.
+    await expect(chat(page).locator(".hub-chat__tile")).toHaveCount(4);
+
+    // Counted, without anything of the chat in it.
+    const events = (await gaEvents(page)).filter((e) =>
+      e.name.startsWith("hub_"),
+    );
+    expect(events).toMatchObject([
+      { name: "hub_opened", params: { saved_chats: 1 } },
+      { name: "hub_chat_opened", params: { chat_type: "pair" } },
+    ]);
+    expect(events).toHaveLength(2);
+
+    // A tile opens this chat in its tool, without a new upload.
+    await page.getByTestId("hub-tool-stats").click();
+    await expectAnalysis(page);
+  });
+
+  test("a reading is listed, opens again where it was made, and a question goes to the AI", async ({
+    page,
+  }) => {
+    const runs = await stubCallable(page, "analyzeChatAi", {
+      insights,
+      locked: { people: 1, dynamics: 0, topics: 0, highlights: 0 },
+    });
+    await page.goto("/tools/ai-chat-analyzer/");
+    await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+    await expect(page.locator("#ai-report")).toContainText("Travel buddies");
+
+    // In the hub: counted on the chat's card, and listed on its page.
+    await page.goto("/chats/");
+    await expect(card(page)).toContainText("1 reading");
+    await card(page).click();
+    const reading = everything(page).locator("[data-kind=reading]");
+    await expect(reading).toContainText("General reading");
+    await expect(reading).toContainText("Cloud preview");
+
+    // It opens again where it was made, without running again.
+    await reading.click();
+    await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    await expect(page.locator("#ai-report")).toContainText("Travel buddies");
+    expect(new URL(page.url()).searchParams.get("reading")).toBeTruthy();
+    await page.goBack();
+
+    // "Ask your chat" hands the question to the AI page, on this chat.
+    await chat(page).getByLabel("Your question").fill("Who plans more?");
+    await chat(page).getByRole("button", { name: "Ask", exact: true }).click();
+    await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    await expectAsked(page, "Who plans more?");
+    // The question is never in the address, and nothing ran again.
+    expect(page.url()).not.toContain("plans");
+    expect(runs.length).toBe(1);
+    expect(
+      (await gaEvents(page)).filter((e) => e.name === "hub_item_opened"),
+    ).toMatchObject([
+      { params: { mode: "reading", origin: "timeline" } },
+      { params: { mode: "question", origin: "ask" } },
+    ]);
+  });
+
+  test("without saved chats: one line and the upload box, which saves into the hub", async ({
+    page,
+  }) => {
+    await page.goto("/chats/");
+    const empty = page.getByTestId("hub-empty");
+    await expect(empty).toContainText("No chats are saved on this device yet");
+    await expect(page.getByTestId("header-your-chats")).toHaveCount(0);
+
+    await empty.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+    await expect(page).toHaveURL(/[?&]chat=/);
+    await expect(everything(page)).toContainText("First upload");
+    await expect(page.getByTestId("header-your-chats")).toBeVisible();
+  });
+
+  test("on a phone: from the menu to the last reading, and the list or one chat @mobile @phone-only", async ({
+    page,
+  }) => {
+    await stubCallable(page, "analyzeChatAi", {
+      insights,
+      locked: { people: 1, dynamics: 0, topics: 0, highlights: 0 },
+    });
+    await page.goto("/tools/ai-chat-analyzer/");
+    await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+    await expect(page.locator("#ai-report")).toContainText("Travel buddies");
+
+    // Menu, "Your chats", Continue: back at the reading.
+    await page.goto("/");
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await page.getByRole("link", { name: "Your chats" }).click();
+    await page.waitForURL((url) => url.pathname.includes("/chats"));
+    const leftOff = page.getByTestId("hub-left-off");
+    await expect(leftOff).toContainText("Reading");
+    await leftOff.getByRole("button", { name: "Continue" }).click();
+    await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    await expect(page.locator("#ai-report")).toContainText("Travel buddies");
+
+    // The list alone, then the chat alone.
+    await page.goto("/chats/");
+    await expect(card(page)).toBeVisible();
+    await expect(chat(page)).toBeHidden();
+    await card(page).click();
+    await expect(chat(page)).toBeVisible();
+    await expect(card(page)).toBeHidden();
+    await expect(everything(page)).toContainText("First upload");
+    // Nothing wider than the screen.
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+
+    await chat(page).getByRole("link", { name: "Your chats" }).click();
+    await expect(card(page)).toBeVisible();
+  });
+});

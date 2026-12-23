@@ -116,6 +116,29 @@ export interface LibrarySettings {
   autoForget: boolean;
 }
 
+/** One thing done with a saved chat, for the hub (utils/library/activity.js). */
+export interface ChatActivity {
+  id: string;
+  kind: "upload" | "reading" | "coach" | "picture" | "wrapped";
+  /** When it happened; null where that wasn't kept (a Wrapped year). */
+  at: number | null;
+  /** upload */
+  first?: boolean;
+  messages?: number;
+  firstDate?: number | null;
+  lastDate?: number | null;
+  /** reading, and the reading a conversation or picture goes with */
+  readingId?: string | null;
+  question?: string | null;
+  ranOn?: "local" | "cloud" | "preview";
+  /** coach: how many questions were asked in it */
+  questions?: number;
+  /** picture */
+  caption?: string | null;
+  /** wrapped */
+  year?: number;
+}
+
 /** One turn of a coach conversation (components/ai/AiCoach.vue), kept as JSON. */
 export type CoachTurnRecord = Record<string, unknown>;
 
@@ -598,6 +621,22 @@ export function useLibrary() {
     await update(id, { wrappedYears: [...(chat.wrappedYears ?? []), year] });
   }
 
+  /**
+   * Everything done with a saved chat, newest first: its uploads, readings,
+   * coach conversations, share pictures and Wrapped years.
+   */
+  async function activity(id: string): Promise<ChatActivity[]> {
+    const chat = chatById(id);
+    if (!chat) return [];
+    try {
+      const lib = await library();
+      return lib.chatActivity(chat, await lib.listArtifacts(id));
+    } catch (error) {
+      console.warn("Could not read what the chat keeps:", error);
+      return [];
+    }
+  }
+
   /** A saved chat's AI readings, newest first, each as it was shown. */
   async function readings(id: string): Promise<SavedReading[]> {
     try {
@@ -903,6 +942,7 @@ export function useLibrary() {
     setMe,
     setLastTool,
     markWrapped,
+    activity,
     readings,
     addReading,
     rateReading,
@@ -950,7 +990,18 @@ export function useSavedChatLabels() {
 
   const name = (chat: SavedChat) => chat.title || people(chat, 2);
 
-  const range = (chat: SavedChat) => {
+  /** Up to two letters for an avatar: the first two people's, or the name's. */
+  const initials = (chat: SavedChat) => {
+    const words = chat.participants.length
+      ? chat.participants.slice(0, 2)
+      : name(chat).split(/\s+/).slice(0, 2);
+    return words
+      .map((word) => [...word.trim()][0] ?? "")
+      .join("")
+      .toUpperCase();
+  };
+
+  const range = (chat: Pick<SavedChat, "firstDate" | "lastDate">) => {
     if (!chat.firstDate || !chat.lastDate) return "";
     const format = new Intl.DateTimeFormat(locale.value, {
       month: "short",
@@ -963,19 +1014,21 @@ export function useSavedChatLabels() {
       : `${format.format(from)} – ${format.format(to)}`;
   };
 
-  const openedAgo = (chat: SavedChat, now = Date.now()) => {
-    const days = Math.max(0, Math.floor((now - chat.lastOpenedAt) / DAY));
+  /** "today", "3 days ago", "2 months ago". */
+  const ago = (time: number, now = Date.now()) => {
+    const days = Math.max(0, Math.floor((now - time) / DAY));
     const relative = new Intl.RelativeTimeFormat(locale.value, {
       numeric: "auto",
     });
-    const time =
-      days < 30
-        ? relative.format(-days, "day")
-        : days < 365
-          ? relative.format(-Math.floor(days / 30), "month")
-          : relative.format(-Math.floor(days / 365), "year");
-    return t("library.openedAgo", { time });
+    return days < 30
+      ? relative.format(-days, "day")
+      : days < 365
+        ? relative.format(-Math.floor(days / 30), "month")
+        : relative.format(-Math.floor(days / 365), "year");
   };
 
-  return { name, people, range, openedAgo };
+  const openedAgo = (chat: SavedChat, now = Date.now()) =>
+    t("library.openedAgo", { time: ago(chat.lastOpenedAt, now) });
+
+  return { name, people, range, ago, openedAgo, initials };
 }

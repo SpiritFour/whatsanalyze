@@ -1003,6 +1003,16 @@ onMounted(() => {
     source = from;
   }
   coachFirst.value = coach === "reply";
+  // Typed into "Ask your chat" in the hub (pages/chats.vue), handed over in
+  // memory: a question of their own, and it leads rather than the chat's
+  // last reading.
+  if (hubQuestion.value) {
+    question.value = "custom";
+    customQuestion.value = hubQuestion.value;
+    linkAsked.value = true;
+    askedInHub = true;
+    hubQuestion.value = null;
+  }
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
     linkAsked.value = true;
@@ -1025,6 +1035,9 @@ onMounted(() => {
   // ?try=sample, from a sent reading's "Try the sample first"
   if (attempt === "sample") dropzone.value?.loadSample();
 });
+
+const hubQuestion = useState<string | null>("hub_question", () => null);
+let askedInHub = false;
 
 /** The question came with the link, so the page leads with answering it. */
 const linkAsked = ref(false);
@@ -1531,7 +1544,12 @@ async function restoreReport() {
     const remembered = library.chatById(savedId.value)?.me;
     if (remembered && people.value.includes(remembered)) me.value = remembered;
     readings.value = await library.readings(savedId.value);
-    if (readings.value.length) showReading(readings.value[0]);
+    // ?reading=<id>, from the hub: that one rather than the newest.
+    const wanted = router.currentRoute.value.query.reading;
+    const reading =
+      readings.value.find((r) => r.id === wanted) ?? readings.value[0];
+    if (reading && !askedInHub) showReading(reading);
+    askedInHub = false;
     return;
   }
   try {
@@ -1562,9 +1580,11 @@ function onMe(name: string) {
 
 /** A reading is on screen: show it, or the coach for whoever came for it. */
 function showWhereNext() {
-  const target = coachFirst.value
-    ? document.querySelector(".coach")
-    : document.getElementById("ai-report");
+  // ?coach=open, from a conversation in the hub: back to where it was held.
+  const target =
+    coachFirst.value || router.currentRoute.value.query.coach === "open"
+      ? document.querySelector(".coach")
+      : document.getElementById("ai-report");
   (target ?? document.getElementById("ai-report"))?.scrollIntoView({
     behavior: "smooth",
     block: "start",
