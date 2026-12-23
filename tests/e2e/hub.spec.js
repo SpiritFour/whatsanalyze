@@ -109,7 +109,9 @@ test.describe("the hub", () => {
     await chat(page).getByRole("button", { name: "Ask", exact: true }).click();
     await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
     await expect(page.locator("#ai-report")).toContainText("Travel buddies");
-    await expect(page.locator(".coach textarea")).toHaveValue("Who plans more?");
+    await expect(page.locator(".coach textarea")).toHaveValue(
+      "Who plans more?",
+    );
     // The question is never in the address, and nothing ran again.
     expect(page.url()).not.toContain("plans");
     expect(runs.length).toBe(1);
