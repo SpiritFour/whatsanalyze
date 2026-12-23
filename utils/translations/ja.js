@@ -1634,6 +1634,17 @@ export default {
     itemVoice: "ボイスメッセージ",
     itemVoiceTitle: "テキストに書き起こし",
     itemReplyTitle: "チャット全体からの返信サポート",
+    known: "これまでにわかっていること",
+    knownText:
+      "このチャットのクラウドでの回答と分析のたびに、チャットと同じく匿名化して使われます。修正も削除もできます。",
+    knownEmpty:
+      "まだ何もありません。AI分析がこのチャットについて見つけたことがここに表示されます。",
+    knownManage: "管理",
+    knownDone: "完了",
+    knownFromReading: "{date} の分析より",
+    knownByYou: "あなたが追加",
+    knownRemove: "削除",
+    knownEdit: "この内容を修正",
   },
   chatUpdate: {
     title: "{name} とのチャットです",
@@ -1908,6 +1919,10 @@ export default {
     lockedButton: "完全なレポートをロック解除",
     cloudConsent:
       "送信する前に、名前、電話番号、メールアドレス、リンクは置き換えられます。チャットは保存せず、プロバイダーはそれで学習しません。",
+    cloudConsentKnown:
+      "このチャットの以前の分析でわかったことも、同じように匿名化して一緒に送信されます。「あなたのチャット」でいつでも削除できます。",
+    builtOn: "以前の分析でわかった {n} 件をもとにしています",
+    coachSentKnown: "一緒に送信された、以前の分析でわかったこと:",
     previewToggle: "クラウドAIが受け取る内容を正確に見る",
     previewText:
       "これが送信されるすべてです。AIの答えが届くと、実際の名前はあなたのデバイス上で元に戻されます。",

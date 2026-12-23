@@ -107,15 +107,68 @@
         </li>
       </ol>
     </section>
+
+    <!-- What the readings found, kept with the chat and sent along with the
+         next cloud request (utils/library/known.js). -->
+    <section class="hub-chat__card" data-testid="hub-known">
+      <div class="hub-chat__known-head">
+        <h3 class="hub-chat__title">{{ t("hub.known") }}</h3>
+        <button
+          v-if="known.length"
+          type="button"
+          class="hub-chat__manage"
+          :aria-pressed="managing"
+          @click="managing = !managing"
+        >
+          {{ managing ? t("hub.knownDone") : t("hub.knownManage") }}
+        </button>
+      </div>
+      <p class="hub-chat__text">
+        {{ known.length ? t("hub.knownText") : t("hub.knownEmpty") }}
+      </p>
+      <ul v-if="known.length" class="hub-chat__facts">
+        <li v-for="fact in known" :key="fact.id" class="hub-chat__fact">
+          <template v-if="managing">
+            <input
+              class="hub-chat__fact-input"
+              type="text"
+              :value="fact.text"
+              :maxlength="MAX_FACT_CHARS"
+              :aria-label="t('hub.knownEdit')"
+              @change="
+                changeKnown(fact, ($event.target as HTMLInputElement).value)
+              "
+            />
+            <button
+              type="button"
+              class="hub-chat__manage"
+              @click="changeKnown(fact, null)"
+            >
+              {{ t("hub.knownRemove") }}
+            </button>
+          </template>
+          <template v-else>
+            <span class="hub-chat__fact-text">{{ fact.text }}</span>
+            <span class="hub-chat__item-note">{{
+              fact.by === "you"
+                ? t("hub.knownByYou")
+                : t("hub.knownFromReading", { date: date(fact.at) })
+            }}</span>
+          </template>
+        </li>
+      </ul>
+    </section>
   </article>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useId } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import { HUB_TOOLS, useHub, type HubTool } from "~/composables/useHub";
 import {
+  useLibrary,
   useSavedChatLabels,
   type ChatActivity,
+  type KnownFact,
   type SavedChat,
 } from "~/composables/useLibrary";
 import { groupByDay } from "~/utils/library/activity";
@@ -177,6 +230,25 @@ const days = computed(
   () =>
     groupByDay(props.items) as { day: number | null; items: ChatActivity[] }[],
 );
+
+// As long as one fact may be (MAX_FACT_CHARS in utils/library/known.js, not
+// imported: the library loads on first use).
+const MAX_FACT_CHARS = 200;
+const library = useLibrary();
+const known = ref<KnownFact[]>([]);
+const managing = ref(false);
+const loadKnown = async () => {
+  known.value = await library.known(props.chat.id);
+  if (!known.value.length) managing.value = false;
+};
+// Again whenever something was done with the chat: a new reading adds to it.
+watch(() => props.items, loadKnown, { immediate: true });
+
+/** Reword a fact, or remove it for good with null. */
+async function changeKnown(fact: KnownFact, text: string | null) {
+  await library.changeKnown(props.chat.id, fact.id, text);
+  await loadKnown();
+}
 </script>
 
 <style lang="scss" scoped>
@@ -414,5 +486,64 @@ button.hub-chat__item {
 .hub-chat__item-open {
   align-self: center;
   color: $wa-ink-faint;
+}
+
+.hub-chat__known-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hub-chat__manage {
+  flex: none;
+  min-height: 44px;
+  color: $wa-accent-dark;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hub-chat__facts {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.hub-chat__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid $wa-border;
+  overflow-wrap: anywhere;
+
+  // Managing: the fact to reword, and "Remove" beside it.
+  &:has(input) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+  }
+}
+
+.hub-chat__fact-text {
+  line-height: 1.35;
+}
+
+.hub-chat__fact-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid rgba(29, 29, 31, 0.3);
+  border-radius: $wa-radius-sm;
+  // 16px: iOS Safari zooms into anything smaller.
+  font-size: 1rem;
+  color: $wa-ink;
+
+  &:focus {
+    border-color: $wa-accent;
+    outline: 0;
+  }
 }
 </style>

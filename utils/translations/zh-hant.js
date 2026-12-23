@@ -1529,6 +1529,16 @@ export default {
     itemVoice: "語音訊息",
     itemVoiceTitle: "已轉成文字",
     itemReplyTitle: "根據整段聊天的回覆建議",
+    known: "目前已知的內容",
+    knownText:
+      "這個聊天的每次雲端回答與分析都會用到，並像聊天一樣先匿名化。你可以修改或移除。",
+    knownEmpty: "目前還沒有。AI 分析在這個聊天中發現的內容會顯示在這裡。",
+    knownManage: "管理",
+    knownDone: "完成",
+    knownFromReading: "來自 {date} 的分析",
+    knownByYou: "由你新增",
+    knownRemove: "移除",
+    knownEdit: "修改這項發現",
   },
   chatUpdate: {
     title: "這是你和 {name} 的聊天",
@@ -1780,6 +1790,10 @@ export default {
     lockedButton: "解鎖完整報告",
     cloudConsent:
       "傳送前，姓名、電話號碼、電子郵件與連結都會被替換。我們不會儲存你的聊天，供應商也不會用它來訓練模型。",
+    cloudConsentKnown:
+      "這個聊天先前分析的發現也會一併傳送，並以同樣方式匿名化。你可以在「你的聊天」中移除任何一項。",
+    builtOn: "以先前分析的 {n} 項發現為基礎",
+    coachSentKnown: "一併傳送的先前分析發現：",
     previewToggle: "查看雲端 AI 會收到的確切內容",
     previewText:
       "這是所有被傳送的內容。收到答案後，真實姓名會在你的裝置上換回來。",

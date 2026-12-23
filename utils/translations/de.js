@@ -1659,6 +1659,17 @@ export default {
     itemVoice: "Sprachnachrichten",
     itemVoiceTitle: "Als Text ausgeschrieben",
     itemReplyTitle: "Antworthilfe aus dem ganzen Chat",
+    known: "Was wir bisher wissen",
+    knownText:
+      "Wird bei jeder Cloud-Antwort und jeder Cloud-Analyse zu diesem Chat mitgeschickt, anonymisiert wie der Chat. Du kannst es korrigieren oder entfernen.",
+    knownEmpty:
+      "Noch nichts. Was eine KI-Analyse über diesen Chat herausfindet, steht dann hier.",
+    knownManage: "Verwalten",
+    knownDone: "Fertig",
+    knownFromReading: "Aus der Analyse vom {date}",
+    knownByYou: "Von dir hinzugefügt",
+    knownRemove: "Entfernen",
+    knownEdit: "Diese Erkenntnis korrigieren",
   },
   chatUpdate: {
     title: "Das ist dein Chat mit {name}",
@@ -1937,6 +1948,11 @@ export default {
     lockedButton: "Vollständigen Bericht freischalten",
     cloudConsent:
       "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
+    cloudConsentKnown:
+      "Was frühere Analysen dieses Chats ergeben haben, wird mitgeschickt, genauso anonymisiert. Unter „Deine Chats“ kannst du alles davon entfernen.",
+    builtOn:
+      "Baut auf 1 Erkenntnis aus früheren Analysen auf | Baut auf {n} Erkenntnissen aus früheren Analysen auf",
+    coachSentKnown: "Erkenntnisse aus früheren Analysen, mitgeschickt:",
     previewToggle: "Genau ansehen, was die Cloud-KI bekommen würde",
     previewText:
       "Das ist alles, was gesendet wird. Die echten Namen werden erst auf deinem Gerät wieder eingesetzt, wenn die Antwort da ist.",

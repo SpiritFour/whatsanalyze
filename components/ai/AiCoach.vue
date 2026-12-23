@@ -85,6 +85,10 @@
             <p class="mono-label">{{ t("toolsAi.coachSentExcerpts") }}</p>
             <pre>{{ sentFor.get(i)?.excerpts }}</pre>
           </template>
+          <template v-if="sentFor.get(i)?.known?.length">
+            <p class="mono-label">{{ t("toolsAi.coachSentKnown") }}</p>
+            <pre>{{ sentFor.get(i)?.known?.join("\n") }}</pre>
+          </template>
           <p class="mono-label">{{ t("toolsAi.coachSentSample") }}</p>
           <pre class="coach__sent-sample">{{ sentFor.get(i)?.sample }}</pre>
         </div>
@@ -397,6 +401,7 @@ import { guessReplyTo } from "~/utils/ai/pasteReply";
 import { useReplyFor } from "~/composables/useReplyFor";
 import {
   buildDigest,
+  knownFacts,
   idLines,
   readerText,
   restoreNames,
@@ -437,6 +442,9 @@ import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import {
   CLOUD_TRANSCRIPT_CHARS,
   MAX_BACKGROUND_CHARS,
+  MAX_KNOWN_CHARS,
+  MAX_KNOWN_FACT_CHARS,
+  MAX_KNOWN_FACTS,
   MAX_COACH_CHARS,
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
@@ -468,6 +476,11 @@ const props = defineProps<{
    * the coach is told the same, anonymized the same way.
    */
   background?: string;
+  /**
+   * What earlier readings of this saved chat found, with real names: sent
+   * along with a cloud question, anonymized the same way.
+   */
+  known?: string[];
   /**
    * After a free cloud preview: no subscription, so each cloud reply is one
    * of the few free ones a visitor gets a day.
@@ -687,10 +700,15 @@ const freeLeft = ref<number | null>(null);
 const note = computed(() => {
   if (props.sample) return t("toolsAi.coachNoteSample");
   if (props.mode !== "cloud") return t("toolsAi.coachNoteLocal");
-  if (!props.free) return t("toolsAi.coachNoteCloud");
-  return freeLeft.value === null
-    ? t("toolsAi.coachNoteFree")
-    : t("toolsAi.coachNoteFreeLeft", { n: freeLeft.value });
+  const cloud = !props.free
+    ? t("toolsAi.coachNoteCloud")
+    : freeLeft.value === null
+      ? t("toolsAi.coachNoteFree")
+      : t("toolsAi.coachNoteFreeLeft", { n: freeLeft.value });
+  // Said before a question goes: earlier findings are sent along with it.
+  return props.known?.length
+    ? `${cloud} ${t("toolsAi.cloudConsentKnown")}`
+    : cloud;
 });
 
 const kinds: CoachKind[] = ["ask", "reply"];
@@ -829,7 +847,7 @@ onBeforeUnmount(() => search?.dispose());
  * only ever added), for "see what was sent". Not kept with the chat.
  */
 const sentFor = shallowReactive(
-  new Map<number, { sample: string; excerpts: string }>(),
+  new Map<number, { sample: string; excerpts: string; known?: string[] }>(),
 );
 const showing = ref<number | null>(null);
 
@@ -1063,7 +1081,8 @@ async function send() {
 
   thinking.value = true;
   let found: AskResult | null = null;
-  let sentNow: { sample: string; excerpts: string } | null = null;
+  let sentNow: { sample: string; excerpts: string; known?: string[] } | null =
+    null;
   try {
     let reply: string;
     let sent = new Set<string>();
@@ -1078,6 +1097,13 @@ async function send() {
       const excerpts = found.excerpts || undefined;
       sent = sentIds(transcript, excerpts);
       turn.read = found.read;
+      // shortcut: cloud only, like the reading (the on-device model's
+      // context has no room for them).
+      const known = knownFacts(anonymize, props.known, {
+        count: MAX_KNOWN_FACTS,
+        chars: MAX_KNOWN_FACT_CHARS,
+        total: MAX_KNOWN_CHARS,
+      });
       const cloud = await coachInCloud(
         useNuxtApp().$functions,
         props.free
@@ -1094,11 +1120,12 @@ async function send() {
           cite: true,
           facts: facts.value,
           excerpts,
+          known,
           ...options,
         },
       );
       reply = cloud.reply;
-      sentNow = { sample: transcript, excerpts: excerpts ?? "" };
+      sentNow = { sample: transcript, excerpts: excerpts ?? "", known };
       if (cloud.free) freeLeft.value = cloud.allowance.remaining;
       else emit("allowance", cloud.allowance);
     } else {

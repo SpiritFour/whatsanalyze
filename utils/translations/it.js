@@ -1259,6 +1259,17 @@ export default {
     itemVoice: "Messaggi vocali",
     itemVoiceTitle: "Trascritti in testo",
     itemReplyTitle: "Aiuto per rispondere da tutta la chat",
+    known: "Cosa sappiamo finora",
+    knownText:
+      "Usato per ogni risposta e lettura nel cloud di questa chat, anonimizzato come la chat. Puoi correggerlo o rimuoverlo.",
+    knownEmpty:
+      "Ancora niente. Quello che una lettura dell'IA scopre su questa chat comparirà qui.",
+    knownManage: "Gestisci",
+    knownDone: "Fatto",
+    knownFromReading: "Dalla lettura del {date}",
+    knownByYou: "Aggiunto da te",
+    knownRemove: "Rimuovi",
+    knownEdit: "Correggi questo risultato",
   },
   chatUpdate: {
     title: "Questa è la tua chat con {name}",
@@ -1538,6 +1549,11 @@ export default {
     lockedButton: "Sblocca il report completo",
     cloudConsent:
       "Nomi, numeri di telefono, e-mail e link vengono sostituiti prima dell'invio. Non conserviamo la tua chat e il fornitore non la usa per l'addestramento.",
+    cloudConsentKnown:
+      "Viene inviato anche ciò che hanno trovato le letture precedenti di questa chat, anonimizzato allo stesso modo. Puoi rimuovere ogni elemento in «Le tue chat».",
+    builtOn:
+      "Si basa su 1 risultato di letture precedenti | Si basa su {n} risultati di letture precedenti",
+    coachSentKnown: "Risultati di letture precedenti, inviati insieme:",
     previewToggle: "Vedi esattamente cosa riceverebbe l'IA nel cloud",
     previewText:
       "Questo è tutto ciò che viene inviato. I nomi reali vengono rimessi sul tuo dispositivo quando arriva la risposta.",

@@ -3,6 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   AI_LANGUAGES,
+  MAX_KNOWN_CHARS,
+  MAX_KNOWN_FACT_CHARS,
+  MAX_KNOWN_FACTS,
   WHY_LABELS,
   buildAnswerPrompt,
   buildCoachPrompt,
@@ -11,6 +14,7 @@ import {
   checkCitations,
   coachOutcome,
   keepSentCites,
+  knownSchema,
   placeMoments,
   sentMessageIds,
   withoutCitations,
@@ -732,4 +736,92 @@ test("attachment styles are for two people only", () => {
     buildPrompt(group, "en").system,
     /Set every "attachment" to "none"/,
   );
+});
+
+/**
+ * What earlier readings of the same chat found travels with a later request
+ * (knownSchema): a few short one-line facts, checked like every other field.
+ */
+const KNOWN = [
+  "Person A suggests most of the plans.",
+  "The trip to Lisbon in May.",
+];
+
+test("earlier findings: a few short lines of plain text are accepted", () => {
+  assert.ok(knownSchema.safeParse(KNOWN).success);
+  assert.ok(knownSchema.safeParse([]).success);
+  assert.ok(
+    knownSchema.safeParse(
+      Array.from({ length: MAX_KNOWN_FACTS }, (_, i) => `Fact ${i}`),
+    ).success,
+  );
+});
+
+test("earlier findings: too many, too long or malformed is rejected", () => {
+  const rejected = (value) => !knownSchema.safeParse(value).success;
+  // Too many.
+  assert.ok(
+    rejected(
+      Array.from({ length: MAX_KNOWN_FACTS + 1 }, (_, i) => `Fact ${i}`),
+    ),
+  );
+  // One too long.
+  assert.ok(rejected(["x".repeat(MAX_KNOWN_FACT_CHARS + 1)]));
+  // Each within its length, but too much together.
+  const full = Array.from({ length: MAX_KNOWN_FACTS }, () =>
+    "x".repeat(MAX_KNOWN_FACT_CHARS),
+  );
+  assert.ok(full.join("").length > MAX_KNOWN_CHARS);
+  assert.ok(rejected(full));
+  // Not plain one-line text.
+  assert.ok(rejected(["two\nlines"]));
+  assert.ok(rejected(["a\u0000b"]));
+  assert.ok(rejected(["a\u2028b"]));
+  assert.ok(rejected([""]));
+  // Not a list of strings.
+  assert.ok(rejected("Person A plans"));
+  assert.ok(rejected([{ text: "Person A plans" }]));
+  assert.ok(rejected([42]));
+});
+
+test("earlier findings reach the reading and the coach, never as chat", () => {
+  const reading = buildPrompt(digest, "en", undefined, { known: KNOWN });
+  const coach = buildCoachPrompt(
+    digest,
+    "en",
+    "ask",
+    [{ role: "user", content: "What changed?" }],
+    { known: KNOWN },
+  );
+  for (const system of [reading.system, coach.system]) {
+    for (const fact of KNOWN) assert.ok(system.includes(`- ${fact}`));
+    assert.match(system, /Earlier readings of this same chat found/);
+    assert.match(system, /never quote or cite them/);
+  }
+  // A reading says what it built on.
+  assert.match(reading.system, /say that it was found before/);
+  // In the instructions, not among the messages.
+  assert.ok(!reading.prompt.includes(KNOWN[0]));
+  assert.ok(coach.messages.every((m) => !m.content.includes(KNOWN[0])));
+});
+
+test("without earlier findings nothing about them is said", () => {
+  for (const known of [undefined, []]) {
+    assert.doesNotMatch(
+      buildPrompt(digest, "en", undefined, { known }).system,
+      /Earlier readings/,
+    );
+    assert.doesNotMatch(
+      buildCoachPrompt(
+        digest,
+        "en",
+        "ask",
+        [{ role: "user", content: "Hi?" }],
+        {
+          known,
+        },
+      ).system,
+      /Earlier readings/,
+    );
+  }
 });

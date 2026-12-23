@@ -1642,6 +1642,17 @@ export default {
     itemVoice: "Mensajes de voz",
     itemVoiceTitle: "Transcritos a texto",
     itemReplyTitle: "Ayuda para responder con todo el chat",
+    known: "Lo que sabemos hasta ahora",
+    knownText:
+      "Se usa en cada respuesta y lectura en la nube de este chat, anonimizado como el chat. Puedes corregirlo o quitarlo.",
+    knownEmpty:
+      "Todavía nada. Lo que una lectura de IA descubra sobre este chat aparecerá aquí.",
+    knownManage: "Gestionar",
+    knownDone: "Listo",
+    knownFromReading: "De la lectura del {date}",
+    knownByYou: "Añadido por ti",
+    knownRemove: "Quitar",
+    knownEdit: "Corregir este hallazgo",
   },
   chatUpdate: {
     title: "Este es tu chat con {name}",
@@ -1919,6 +1930,11 @@ export default {
     lockedButton: "Desbloquear el informe completo",
     cloudConsent:
       "Los nombres, teléfonos, correos y enlaces se sustituyen antes del envío. No guardamos tu chat y el proveedor no lo usa para entrenar.",
+    cloudConsentKnown:
+      "También se envía lo que encontraron las lecturas anteriores de este chat, anonimizado de la misma forma. Puedes quitar cualquier parte en «Tus chats».",
+    builtOn:
+      "Se basa en 1 hallazgo de lecturas anteriores | Se basa en {n} hallazgos de lecturas anteriores",
+    coachSentKnown: "Hallazgos de lecturas anteriores, enviados también:",
     previewToggle: "Ver exactamente lo que recibiría la IA en la nube",
     previewText:
       "Esto es todo lo que se envía. Los nombres reales se vuelven a poner en tu dispositivo cuando llega la respuesta.",

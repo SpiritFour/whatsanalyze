@@ -104,6 +104,23 @@ chat is saved.
   tool that starts keeping something adds its artifact kind there, and its
   line and link in `composables/useHub.ts`. A Wrapped year is kept without a
   date, so it is listed last, without a day.
+- **"What we know so far"** lists what the chat's readings found
+  (`utils/library/known.js`): the answer to a question, how the people
+  interact and the moments a reading picked, each with the reading it comes
+  from. They are taken from what a reading already says, so keeping them
+  costs no extra AI request, and they live in one `known` artifact, on the
+  device only. "Manage" rewords or removes one; a reading is harvested once,
+  so a removed fact doesn't come back from it. A fact with `by: "you"` shows
+  as added by the reader.
+- **Later cloud requests build on them.** A reading (`ask.known`) and a coach
+  question (`known`) for a saved chat carry the kept facts, newest first:
+  through the chat's own anonymizer like the reader's question, and at most
+  12 facts of 200 characters, 1,500 in all, which the functions check again
+  (`knownSchema` in `functions/src/ai/insights.ts`). The text under the cloud
+  button and under the coach says so whenever there is something to send, and
+  "See exactly what the cloud AI would receive" shows it. A reading keeps
+  what it was sent with (`builtOn`) and shows it under its summary. The
+  on-device AI doesn't get them: its context has no room.
 - A reading opens on the AI page with `?reading=<id>`, a coach conversation
   with `&coach=open`, and Wrapped opens a saved chat with `/wrapped?chat=<id>`.
 - Events, never with chat content: `hub_opened`, `hub_chat_opened`,

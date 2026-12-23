@@ -1278,6 +1278,17 @@ export default {
     itemVoice: "Messages vocaux",
     itemVoiceTitle: "Transcrits en texte",
     itemReplyTitle: "Aide à la réponse avec toute la conversation",
+    known: "Ce que nous savons jusqu'ici",
+    knownText:
+      "Utilisé pour chaque réponse et chaque lecture dans le cloud de cette conversation, anonymisé comme elle. Vous pouvez le corriger ou le retirer.",
+    knownEmpty:
+      "Rien pour l'instant. Ce qu'une lecture par l'IA découvre sur cette conversation apparaîtra ici.",
+    knownManage: "Gérer",
+    knownDone: "Terminé",
+    knownFromReading: "De la lecture du {date}",
+    knownByYou: "Ajouté par vous",
+    knownRemove: "Retirer",
+    knownEdit: "Corriger ce constat",
   },
   chatUpdate: {
     title: "C'est ta discussion avec {name}",
@@ -1560,6 +1571,11 @@ export default {
     lockedButton: "Débloquer le rapport complet",
     cloudConsent:
       "Les noms, numéros de téléphone, e-mails et liens sont remplacés avant l'envoi. Nous ne conservons pas votre conversation et le fournisseur ne s'en sert pas pour l'entraînement.",
+    cloudConsentKnown:
+      "Ce que les lectures précédentes de cette conversation ont trouvé est envoyé avec, anonymisé de la même façon. Vous pouvez en retirer chaque élément dans « Vos conversations ».",
+    builtOn:
+      "S'appuie sur 1 constat de lectures précédentes | S'appuie sur {n} constats de lectures précédentes",
+    coachSentKnown: "Constats de lectures précédentes, envoyés avec :",
     previewToggle: "Voir exactement ce que recevrait l'IA dans le cloud",
     previewText:
       "Voici tout ce qui est envoyé. Les vrais noms sont remis en place sur votre appareil à l'arrivée de la réponse.",

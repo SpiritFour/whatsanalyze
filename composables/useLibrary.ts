@@ -100,6 +100,18 @@ export interface SavedReading {
   report: AiReport;
   /** The 👍/👎 given to it, once: then it is never asked again. */
   rated?: "up" | "down";
+  /** The earlier findings that were sent along when it was made. */
+  builtOn?: string[];
+}
+
+/** One thing known about a saved chat (utils/library/known.js). */
+export interface KnownFact {
+  id: string;
+  text: string;
+  /** Found by a reading, or added by the reader themself. */
+  by: "reading" | "you";
+  readingId: string | null;
+  at: number;
 }
 
 /** A chat to keep: what the parser produced, and the name it was uploaded under. */
@@ -685,6 +697,7 @@ export function useLibrary() {
           createdAt: artifact.createdAt,
           report: artifact.data.report,
           rated: artifact.data.rated,
+          builtOn: artifact.data.builtOn,
         }));
     } catch (error) {
       console.warn("Could not read the saved readings:", error);
@@ -695,6 +708,7 @@ export function useLibrary() {
   async function addReading(
     id: string,
     report: AiReport,
+    builtOn?: string[],
   ): Promise<SavedReading | null> {
     try {
       const artifact = await (
@@ -702,7 +716,7 @@ export function useLibrary() {
       ).addArtifact(
         id,
         READING,
-        { report: plain(report) },
+        { report: plain(report), ...(builtOn?.length ? { builtOn } : {}) },
         { now: Date.now() },
       );
       return artifact
@@ -710,11 +724,52 @@ export function useLibrary() {
             id: artifact.id,
             createdAt: artifact.createdAt,
             report: artifact.data.report,
+            builtOn: artifact.data.builtOn,
           }
         : null;
     } catch (error) {
       console.warn("Could not keep the reading:", error);
       return null;
+    }
+  }
+
+  /**
+   * What is known about a saved chat, newest first: what its readings found,
+   * minus what the reader removed. Readings not gone through yet are
+   * harvested here, so it is current whenever it is asked for.
+   */
+  async function known(id: string): Promise<KnownFact[]> {
+    try {
+      const lib = await library();
+      const [kept] = await lib.listArtifacts(id, lib.KNOWN);
+      const data = lib.mergeKnown(kept?.data, await readings(id));
+      if (data !== kept?.data && (kept || data.seen.length)) {
+        await lib.keepArtifact(id, lib.KNOWN, null, data, { now: Date.now() });
+      }
+      return data.facts;
+    } catch (error) {
+      console.warn("Could not read what is known about the chat:", error);
+      return [];
+    }
+  }
+
+  /** Reword a known fact, or remove it for good with `text` null. */
+  async function changeKnown(id: string, factId: string, text: string | null) {
+    try {
+      const lib = await library();
+      const [kept] = await lib.listArtifacts(id, lib.KNOWN);
+      if (!kept) return;
+      await lib.keepArtifact(
+        id,
+        lib.KNOWN,
+        null,
+        text === null
+          ? lib.withoutFact(kept.data, factId)
+          : lib.withFactText(kept.data, factId, text),
+        { now: Date.now() },
+      );
+    } catch (error) {
+      console.warn("Could not change what is known about the chat:", error);
     }
   }
 
@@ -983,6 +1038,8 @@ export function useLibrary() {
     activity,
     readings,
     addReading,
+    known,
+    changeKnown,
     rateReading,
     coachTurns,
     keepCoachTurns,

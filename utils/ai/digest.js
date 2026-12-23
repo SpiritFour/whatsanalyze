@@ -327,6 +327,31 @@ export function readerText(anonymize, text, maxChars) {
 }
 
 /**
+ * What earlier readings of this chat found (utils/library/known.js), as a
+ * later request may carry it: each fact through the chat's own `anonymize`
+ * like everything else the reader sends, then as many as fit the limits,
+ * in the order given. Undefined when there is nothing to send.
+ *
+ * @param {(text: string) => string} anonymize from buildDigest
+ * @param {string[] | null | undefined} facts
+ * @param {{ count: number, chars: number, total: number }} limits the
+ *   server's (MAX_KNOWN_* in functions/src/ai/insights.ts)
+ * @returns {string[] | undefined}
+ */
+export function knownFacts(anonymize, facts, { count, chars, total }) {
+  const out = [];
+  let used = 0;
+  for (const fact of facts ?? []) {
+    const line = readerText(anonymize, fact.replace(/\s+/g, " "), chars);
+    if (!line || used + line.length > total) continue;
+    out.push(line);
+    used += line.length;
+    if (out.length === count) break;
+  }
+  return out.length ? out : undefined;
+}
+
+/**
  * Whole conversations from across the chat rather than its first N lines:
  * evenly spaced windows of consecutive messages, the last one always ending
  * on the most recent message.
