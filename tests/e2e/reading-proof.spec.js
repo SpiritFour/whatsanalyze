@@ -1,3 +1,4 @@
+const fs = require("node:fs");
 const path = require("node:path");
 const {
   activeSubscription,
@@ -319,10 +320,18 @@ test("a few messages over four years: the story by the quarter, nothing cut off 
   await expectLabelsInside(story);
   await story.getByRole("button", { name: /The visit at last/ }).click();
   await expect(story.getByTestId("story-chat")).toContainText("arriving 15:40");
-  // The same unit further down, and nothing drawn from too few messages.
+  // Nothing drawn from too few messages: only four in the last three months.
+  await expect(report.getByText("What changed lately")).toHaveCount(0);
+  // So the cards that speak of a number draw it, in the same unit, and
+  // "watch" says it in one line.
+  await expect(report.locator(".report-grid .badge")).toHaveCount(2);
   await expect(
-    report.locator(".chart-card", { hasText: "What changed lately" }),
-  ).toContainText("Messages a quarter");
+    report.locator(".report-grid .badge", { hasText: "Messages a quarter" }),
+  ).toHaveCount(1);
+  await expect(
+    report.locator(".report-grid .badge", { hasText: "Typical reply" }),
+  ).toHaveCount(1);
+  await expect(report.locator(".report-steps .badge-line")).toHaveCount(1);
   await expect(report.getByText("You two", { exact: true })).toHaveCount(0);
   await expect(report.locator(".board")).toHaveCount(0);
   await expect(report.getByText("month by month")).toHaveCount(0);
@@ -370,4 +379,30 @@ test("an answer from the functions before the charts still reads as a whole @mob
     await report.screenshot({
       path: path.join(shots, `${info.project.name}-old-schema.png`),
     });
+});
+
+test("too quiet lately, but a long chat: the board stays, and the cards draw what it doesn't show", async ({
+  page,
+}) => {
+  // The sample chat, then four months of silence and two messages.
+  const chat = fs.readFileSync(CHAT, "utf8").trim();
+  const report = await readAsPro(
+    page,
+    {
+      name: "chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        `${chat}\n3/1/27, 12:00 - Emma: how are you these days?\n3/1/27, 12:20 - Leo: good! you?\n`,
+      ),
+    },
+    fullAfter.insights,
+  );
+  await expect(report.locator(".board")).toBeVisible();
+  await expect(report.getByText("What changed lately")).toHaveCount(0);
+  await expect(
+    report.locator(".report-grid .badge", { hasText: "Typical reply" }),
+  ).toHaveCount(1);
+  await expect(
+    report.locator(".report-grid .badge", { hasText: "Messages a" }),
+  ).toHaveCount(1);
 });

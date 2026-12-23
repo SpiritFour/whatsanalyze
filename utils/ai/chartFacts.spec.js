@@ -112,6 +112,26 @@ describe("who carries what", () => {
   });
 });
 
+describe("what changed lately", () => {
+  // Forty messages in January, then `lately` in the last three months.
+  const quiet = (lately) =>
+    charts([
+      ...year().slice(0, 40),
+      ...Array.from({ length: lately }, (_, i) =>
+        msg(300 + i, "Person A", "hi"),
+      ),
+    ]);
+
+  it("needs twenty messages in the last three months", () => {
+    expect(quiet(19).changed).toBe(false);
+    expect(quiet(20).changed).toBe(true);
+  });
+
+  it("needs an earlier time to compare with", () => {
+    expect(charts(year().slice(0, 100)).changed).toBe(false);
+  });
+});
+
 describe("the score", () => {
   const rows = (now) => [
     { key: "starts", now, before: null, whole: false },

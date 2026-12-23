@@ -208,7 +208,7 @@
                 section.key === 'dynamics' &&
                 badges[i] &&
                 report.facts &&
-                !charts?.balance
+                !charted(badges[i]!)
               "
               :kind="badges[i]!"
               :facts="report.facts"
@@ -253,10 +253,7 @@
       <!-- Between how they interact and what they talk about: what changed,
            the whole answer, what to do with it, and asking on -->
       <template v-if="section.key === 'dynamics'">
-        <ChangedLately
-          v-if="charts && report.facts!.weekly.earlier !== null"
-          :facts="report.facts!"
-        />
+        <ChangedLately v-if="changed" :facts="report.facts!" />
         <AiAnswer
           v-if="insights.answer && insights.answerShort"
           ref="fullAnswer"
@@ -304,7 +301,7 @@
                 :kind="steps.watchBadge"
                 :facts="report.facts"
                 :compact="
-                  !!charts?.balance || badges.includes(steps.watchBadge)
+                  charted(steps.watchBadge) || badges.includes(steps.watchBadge)
                 "
               />
               <template v-if="live && !sample">
@@ -504,6 +501,23 @@ const attachment = (p: { attachment?: string }) =>
   charts.value?.score && ATTACHMENTS.includes(p.attachment ?? "")
     ? t(`toolsAi.attachment_${p.attachment}`)
     : "";
+
+/** "What changed lately" is on the page (chartFacts.js decides). */
+const changed = computed(
+  () =>
+    !!charts.value &&
+    charts.value.changed !== false &&
+    props.report.facts!.weekly.earlier !== null,
+);
+/**
+ * A chart on the page shows this badge's number already, so a card doesn't
+ * draw it again. In a group, only the badge has everyone's starts.
+ */
+const charted = (badge: string) =>
+  badge === "starts"
+    ? !!charts.value?.balance ||
+      (changed.value && props.report.facts!.people.length === 2)
+    : changed.value;
 
 const fullAnswer = ref<ComponentPublicInstance[]>([]);
 const toAnswer = () =>
