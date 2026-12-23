@@ -4,6 +4,8 @@
  * before it lands in HTML.
  */
 
+export const SUPPORT = "support@whatsanalyze.com";
+
 export type MailMessage = { subject: string; text: string; html: string };
 
 export const escapeHtml = (value: unknown): string =>

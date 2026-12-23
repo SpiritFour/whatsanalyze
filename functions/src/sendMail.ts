@@ -5,6 +5,7 @@ import { FieldValue, type DocumentData } from "firebase-admin/firestore";
 import { createTransport } from "nodemailer";
 import { db } from "./firebase";
 import {
+  SUPPORT,
   feedbackMessage,
   replyAddress,
   type MailMessage,
@@ -26,7 +27,6 @@ const mailRegion = defineString("MAIL_REGION");
 
 const SENDER = "app@whatsanalyze.com";
 const FROM = `WhatsAnalyze <${SENDER}>`;
-const SUPPORT = "support@whatsanalyze.com";
 
 type Outgoing = MailMessage & { to: string; replyTo: string };
 
@@ -66,9 +66,16 @@ export const sendQueuedMail = onDocumentCreated(
     });
     if (!mail) return;
 
+    const redact = mail.sensitive
+      ? {
+          to: FieldValue.delete(),
+          message: FieldValue.delete(),
+        }
+      : {};
     const message = outgoing(mail);
     if (!message) {
       await ref.update({
+        ...redact,
         "delivery.state": "ERROR",
         "delivery.error":
           "Neither a message with a recipient nor a known template",
@@ -88,22 +95,27 @@ export const sendQueuedMail = onDocumentCreated(
         auth: { user: SENDER, pass: smtpPassword.value() },
       }).sendMail({ from: FROM, ...message });
       await ref.update({
+        ...redact,
         "delivery.state": "SUCCESS",
         "delivery.endTime": FieldValue.serverTimestamp(),
         "delivery.info": {
           messageId: info.messageId ?? null,
           accepted: info.accepted.length,
           rejected: info.rejected.length,
-          response: info.response ?? null,
+          response: mail.sensitive ? null : (info.response ?? null),
         },
       });
     } catch (error: any) {
+      const detail = mail.sensitive
+        ? "Private mail delivery failed"
+        : String(error?.message ?? error);
       await ref.update({
+        ...redact,
         "delivery.state": "ERROR",
-        "delivery.error": String(error?.message ?? error),
+        "delivery.error": detail,
         "delivery.endTime": FieldValue.serverTimestamp(),
       });
-      logger.error("✉️ Mail failed", { id: ref.id, error: error?.message });
+      logger.error("✉️ Mail failed", { id: ref.id, error: detail });
     }
   },
 );
