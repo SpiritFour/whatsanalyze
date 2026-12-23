@@ -742,17 +742,21 @@
         "chapters": "{year} in Kapiteln",
         "gag": "Euer Running Gag",
         "forecast": "Die Prognose für {year}",
-        "pro": "Mit Pro freischalten",
-        "make": "KI-Seiten schreiben lassen",
         "retry": "Nochmal versuchen",
         "consent": "Dafür gehen anonymisierte Auszüge aus eurem Chat an OpenAI: Namen werden zu „Person A“, Telefonnummern und Links fallen weg. Wir speichern sie nicht.",
         "working": "Die Jury liest euren Chat …",
         "workingText": "Das dauert einen Moment.",
-        "failed": "Die KI-Seiten haben diesmal nicht geklappt. Bitte versuch es nochmal.",
+        "failed": "Die KI-Karten haben diesmal nicht geklappt. Bitte versuch es nochmal.",
         "limit": "Du hast deine KI-Analysen für heute aufgebraucht. Komm morgen wieder.",
-        "noChat": "Dein Chat ist nicht mehr in diesem Browser. Lade ihn nochmal hoch, um die KI-Seiten zu bekommen.",
-        "offerTitle": "Euer Jahr, von der KI erzählt",
-        "awards": "Eure Preise"
+        "noChat": "Dein Chat ist nicht mehr in diesem Browser. Lade ihn nochmal hoch, um die KI-Karten zu bekommen.",
+        "awards": "Eure Preise",
+        "more": "Da kommt noch was!",
+        "want": "Ich will mehr Karten",
+        "reveal": "Meine KI-Karten zeigen",
+        "included": "In deinem Pro enthalten",
+        "whichAward": "Welchen Preis bekommt {name}?",
+        "yourForecast": "Eure Prognose für {year}",
+        "withPro": "Mit Pro:"
       }
     }
   },

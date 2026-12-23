@@ -1231,10 +1231,11 @@ export const analyticsWrapped = {
 
   /**
    * The AI slides (utils/wrapped/aiSlides.ts): the way to Pro for them was
-   * on screen, a subscriber started them, and how that ended.
+   * on screen, a subscriber started them or took it back during the
+   * countdown, and how that ended.
    */
   aiSlides(
-    step: "offered" | "started" | "ready" | "failed",
+    step: "offered" | "cancelled" | "started" | "ready" | "failed",
     reason?: string,
     durationMs?: number,
   ) {

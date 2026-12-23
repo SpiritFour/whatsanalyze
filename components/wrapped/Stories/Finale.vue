@@ -73,6 +73,7 @@
         data-testid="share-image"
         @click="sharesInSheet ? shareCard() : handleCopy()"
       >
+        <AppIcon name="mdi-share-variant" size="20" />
         {{
           pictureDrawing && sharesInSheet
             ? t("results.story.picture.wait")
@@ -120,28 +121,47 @@
         </button>
       </p>
 
-      <div class="finale-actions story-in" style="--i: 6">
-        <button
-          type="button"
-          :disabled="!card.ready.value"
-          data-testid="save-image"
-          @click="card.save"
-        >
-          <span><SvgIcon :path="mdiDownload" /></span>
-          {{ t("results.story.finale.saveImage") }}
-        </button>
-        <button
-          type="button"
-          data-testid="another-chat"
-          @click="handleAnalyzeAnother"
-        >
-          <span><SvgIcon :path="mdiPlus" /></span>
-          {{ t("results.story.finale.newChat") }}
-        </button>
-      </div>
-
-      <WrappedAiOffer v-if="aiOffered" />
-      <WrappedAskAiTeaser v-else own />
+      <WrappedAiOffer v-if="aiOffered" class="story-in" style="--i: 6">
+        <template #start>
+          <WrappedFinaleAction
+            :icon="mdiDownload"
+            :disabled="!card.ready.value"
+            data-testid="save-image"
+            @click="card.save"
+          >
+            {{ t("results.story.finale.saveImage") }}
+          </WrappedFinaleAction>
+        </template>
+        <template #end>
+          <WrappedFinaleAction
+            :icon="mdiPlus"
+            data-testid="another-chat"
+            @click="handleAnalyzeAnother"
+          >
+            {{ t("results.story.finale.newChat") }}
+          </WrappedFinaleAction>
+        </template>
+      </WrappedAiOffer>
+      <template v-else>
+        <div class="finale-actions story-in" style="--i: 6">
+          <WrappedFinaleAction
+            :icon="mdiDownload"
+            :disabled="!card.ready.value"
+            data-testid="save-image"
+            @click="card.save"
+          >
+            {{ t("results.story.finale.saveImage") }}
+          </WrappedFinaleAction>
+          <WrappedFinaleAction
+            :icon="mdiPlus"
+            data-testid="another-chat"
+            @click="handleAnalyzeAnother"
+          >
+            {{ t("results.story.finale.newChat") }}
+          </WrappedFinaleAction>
+        </div>
+        <WrappedAskAiTeaser own />
+      </template>
 
       <UiDialog v-model="optionsOpen" width="400">
         <div class="finale-options" data-testid="share-options-dialog">
@@ -823,6 +843,12 @@ const handleAnalyzeAnother = async () => {
 
 /* One screen: whatever the rest needs comes off the card, the one part that
    can be any size. */
+.finale--one-screen {
+  --s-bg: #0b1110;
+  --s-blob-a: #1d5a3c;
+  --s-blob-b: #123b30;
+}
+
 .finale--one-screen :deep(.story-slide__body) {
   padding-top: calc(var(--story-top, 0px) + 1.4rem);
   padding-bottom: 0.75rem;
@@ -847,9 +873,22 @@ const handleAnalyzeAnother = async () => {
   min-height: 6rem;
 }
 
-.wrapped-scope .finale-share {
+/* Behind the AI offer's solid button: the same green, as an outline. */
+.wrapped-scope .story-btn.finale-share {
   width: 100%;
-  max-width: 21rem;
+  max-width: 21.5rem;
+  border: 1.5px solid #21a68d;
+  background: rgb(33 166 141 / 0.18);
+  color: #5fe0c6;
+  box-shadow: none;
+}
+
+.wrapped-scope .story-btn.finale-share.finale-waiting {
+  background: linear-gradient(
+    90deg,
+    rgb(33 166 141 / 0.55) var(--fill, 0%),
+    rgb(33 166 141 / 0.12) var(--fill, 0%)
+  );
 }
 
 .finale-line {
@@ -869,32 +908,6 @@ const handleAnalyzeAnother = async () => {
   display: flex;
   justify-content: center;
   gap: 2rem;
-}
-
-.finale-actions button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  min-width: 5rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.finale-actions button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.finale-actions span {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 9999px;
-  background: var(--s-card);
-  border: 1px solid var(--s-line);
 }
 
 /* In <body>, away from the slide and its colours. */
@@ -934,7 +947,7 @@ const handleAnalyzeAnother = async () => {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.05rem 0 0;
-  accent-color: #d6ff3f;
+  accent-color: #21a68d;
 }
 
 .finale-options b {
@@ -946,8 +959,8 @@ const handleAnalyzeAnother = async () => {
   padding: 0.7rem 1.1rem;
   border: 0;
   border-radius: 9999px;
-  background: #d6ff3f;
-  color: #10210f;
+  background: #21a68d;
+  color: #fff;
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;

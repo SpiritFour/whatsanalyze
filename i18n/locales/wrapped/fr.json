@@ -742,17 +742,21 @@
         "chapters": "{year} en chapitres",
         "gag": "Votre blague récurrente",
         "forecast": "Les prévisions pour {year}",
-        "pro": "Débloquer avec Pro",
-        "make": "Écrire mes pages IA",
         "retry": "Réessayer",
         "consent": "Pour cela, des extraits anonymisés de votre chat sont envoyés à OpenAI : les noms deviennent « Person A », les numéros et les liens sont retirés. Nous ne les conservons pas.",
         "working": "Le jury lit votre chat…",
         "workingText": "Cela prend un instant.",
-        "failed": "Les pages IA n'ont pas fonctionné cette fois. Veuillez réessayer.",
+        "failed": "Les cartes IA n'ont pas fonctionné cette fois. Veuillez réessayer.",
         "limit": "Vous avez utilisé toutes vos analyses IA du jour. Revenez demain.",
-        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les pages IA.",
-        "offerTitle": "Votre année, écrite par l'IA",
-        "awards": "Vos prix"
+        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les cartes IA.",
+        "awards": "Vos prix",
+        "more": "Et ce n'est pas fini !",
+        "want": "Je veux plus de cartes",
+        "reveal": "Révéler mes cartes IA",
+        "included": "Inclus dans votre Pro",
+        "whichAward": "Quel prix pour {name} ?",
+        "yourForecast": "Vos prévisions pour {year}",
+        "withPro": "Avec Pro :"
       }
     }
   },

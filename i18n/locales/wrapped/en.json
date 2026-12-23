@@ -742,17 +742,21 @@
         "chapters": "{year} in chapters",
         "gag": "Your running joke",
         "forecast": "The forecast for {year}",
-        "pro": "Unlock with Pro",
-        "make": "Write my AI slides",
         "retry": "Try again",
         "consent": "For this, anonymized excerpts of your chat go to OpenAI: names become “Person A”, phone numbers and links are removed. We don't store them.",
         "working": "The jury is reading your chat…",
         "workingText": "This takes a moment.",
-        "failed": "The AI slides didn't work this time. Please try again.",
+        "failed": "The AI cards didn't work this time. Please try again.",
         "limit": "You've used all your AI analyses for today. Come back tomorrow.",
-        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI slides.",
-        "offerTitle": "Your year, written by AI",
-        "awards": "Your awards"
+        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI cards.",
+        "awards": "Your awards",
+        "more": "Wait, there's more!",
+        "want": "I want more cards",
+        "reveal": "Reveal my AI cards",
+        "included": "Included in your Pro",
+        "whichAward": "What award does {name} get?",
+        "yourForecast": "Your {year} forecast",
+        "withPro": "With Pro:"
       }
     }
   },

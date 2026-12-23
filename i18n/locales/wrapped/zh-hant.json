@@ -742,17 +742,21 @@
         "chapters": "{year} 年分章回顧",
         "gag": "你們的老哏",
         "forecast": "{year} 年預報",
-        "pro": "以 Pro 解鎖",
-        "make": "撰寫我的 AI 頁面",
         "retry": "再試一次",
         "consent": "為此，聊天的匿名片段會傳送至 OpenAI：姓名會變成「Person A」，電話號碼和連結會移除。我們不會儲存。",
         "working": "評審正在讀你們的聊天……",
         "workingText": "請稍候片刻。",
-        "failed": "這次沒能產生 AI 頁面，請再試一次。",
+        "failed": "這次沒能產生 AI 卡片，請再試一次。",
         "limit": "你今天的 AI 分析次數已用完，明天再來吧。",
-        "noChat": "你的聊天已不在這個瀏覽器中。請重新上傳以取得 AI 頁面。",
-        "offerTitle": "AI 寫下你們的一年",
-        "awards": "你們的獎項"
+        "noChat": "你的聊天已不在這個瀏覽器中。請重新上傳以取得 AI 卡片。",
+        "awards": "你們的獎項",
+        "more": "等等，還有更多！",
+        "want": "我要更多卡片",
+        "reveal": "揭曉我的 AI 卡片",
+        "included": "已包含在你的 Pro 中",
+        "whichAward": "{name}會得到什麼獎？",
+        "yourForecast": "你們的 {year} 年預報",
+        "withPro": "使用 Pro："
       }
     }
   },
