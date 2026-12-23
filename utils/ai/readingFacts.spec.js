@@ -61,7 +61,7 @@ describe("readingFacts", () => {
     expect(paced(every(10, 73))).toMatchObject({ step: "month", recent: 3 });
     // One every fifty days for over four years.
     const quiet = paced(every(50, 32));
-    expect(quiet).toMatchObject({ step: "quarter", earlier: 2 });
+    expect(quiet).toMatchObject({ step: "quarter", recent: 2 });
     expect(quiet.series).toHaveLength(17);
     expect(Math.min(...quiet.series)).toBeGreaterThan(0);
     // Busy, but too long to draw by the week.
@@ -69,7 +69,7 @@ describe("readingFacts", () => {
     // The prompt says which it is.
     expect(
       factsText(readingFacts(every(50, 32), ["Person A", "Person B"])),
-    ).toMatch(/Messages a quarter: 2 overall|Messages a quarter: 2 earlier/);
+    ).toMatch(/Messages a quarter: 2 overall/);
   });
 
   it("says it all in one short block for the prompt, in placeholders", () => {
@@ -97,6 +97,77 @@ describe("readingFacts", () => {
     expect(f.weekly.earlier).toBeNull();
     expect(factsText(f)).not.toMatch(/earlier/);
     expect(readingFacts(short.slice(0, 1), ["Person A"])).toBeNull();
+  });
+});
+
+describe("too few messages lately to compare with before", () => {
+  const people = ["Person A", "Person B"];
+  // Ten months of a chat, then `lately` messages, all of them A's openings.
+  const facts = (lately) =>
+    readingFacts(
+      [
+        ...chat().slice(0, 500),
+        ...Array.from({ length: lately }, (_, i) => ({
+          t: Date.UTC(2025, 11, 1) + i * DAY,
+          a: "Person A",
+          x: "hi",
+        })),
+      ],
+      people,
+    );
+  const text = (lately) => factsText(facts(lately));
+
+  it("keeps the comparison from twenty messages on", () => {
+    expect(text(20)).toMatch(/last 3 months Person A 100%, Person B 0%/);
+    expect(text(20)).toMatch(/Messages a week: \d+ earlier, \d+ in the last/);
+    expect(text(20)).not.toMatch(/whole chat/);
+    expect(notableBadges(facts(20))).toContain("starts");
+  });
+
+  it("gives the whole chat's numbers below that, but for the fall in messages", () => {
+    const lines = text(19).split("\n");
+    expect(lines.pop()).toMatch(/^The fall in messages a week is the one/);
+    expect(lines[0]).toMatch(/Person A 5\d%, Person B 4\d%\.$/);
+    expect(lines[1]).not.toMatch(/earlier|last 3 months/);
+    // 500 messages in 37 weeks before, 19 in 13 weeks lately.
+    expect(lines[2]).toBe(
+      "Messages a week: 13 earlier, 1 in the last 3 months.",
+    );
+    // The page draws what the AI was given, and "watch" may point at it.
+    const { starts, reply, weekly, charts } = facts(19);
+    expect(weekly).toMatchObject({ earlier: 13, recent: 1 });
+    expect([starts.earlier, reply["Person B"].earlier]).toEqual([null, null]);
+    expect(notableBadges(facts(19))).toEqual(["weekly"]);
+    expect(charts.changed).toBe(false);
+  });
+
+  it("never says none where a few came", () => {
+    expect(facts(1).weekly.recent).toBe(1);
+  });
+
+  it("tells no fall or rise of a chat that was always quiet", () => {
+    // One message every `days`, a gap of 100 days, and one more.
+    const every = (days, n) => {
+      const messages = Array.from({ length: n }, (_, i) => ({
+        t: Date.UTC(2022, 0, 1) + i * days * DAY,
+        a: people[i % 2],
+        x: "hi",
+      }));
+      const last = messages.at(-1).t;
+      return readingFacts(
+        [...messages, { t: last + 100 * DAY, a: people[0], x: "hi" }],
+        people,
+      );
+    };
+    // 29 or so in three months before isn't enough for a fall; 31 is.
+    expect(every(3.1, 200).weekly.earlier).toBeNull();
+    expect(every(2.9, 200).weekly.earlier).not.toBeNull();
+    const text = factsText(every(9, 100));
+    expect(text).toMatch(/It rarely has many messages in any 3 months/);
+    expect(text.split("\n").slice(0, -1).join()).not.toMatch(
+      /earlier|last 3 months/,
+    );
+    expect(notableBadges(every(9, 100))).toEqual([]);
   });
 });
 
