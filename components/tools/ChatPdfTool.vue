@@ -634,6 +634,9 @@ function pick(source, keys) {
 
 function resetDesign() {
   Object.assign(options, startingOptions());
+  analyticsTools.pdfDesignReset();
+  // One tap, not a change for every option it sets back.
+  trackDesignFromHere();
 }
 
 // ----- date shortcuts: the last month, three months or year of the chat
@@ -887,8 +890,16 @@ const previewTab = ref("chat");
 const controlTabs = ["look", "design", "content"];
 const controlTab = ref("look");
 const previewTabs = ["chat", "cover"];
-const setControlTab = (tab) => (controlTab.value = tab);
-const setPreviewTab = (tab) => (previewTab.value = tab);
+function setControlTab(tab) {
+  if (controlTab.value === tab) return;
+  controlTab.value = tab;
+  analyticsTools.pdfToolTab("settings", tab);
+}
+function setPreviewTab(tab) {
+  if (previewTab.value === tab) return;
+  previewTab.value = tab;
+  analyticsTools.pdfToolTab("preview", tab);
+}
 
 /**
  * Arrow keys, Home and End move between tabs, and focus follows, as in any
@@ -934,6 +945,11 @@ const designSignature = computed(() => ({
   hide_system: options.hideSystem,
   analysis: options.analysis,
   date_range: !!(options.from || options.to),
+  show_times: options.showTimes,
+  show_media: options.showMedia,
+  show_names: options.showNames,
+  // which participant is on the right, by position: never the name
+  point_of_view: participants.value.indexOf(options.me),
 }));
 const PRO_OPTIONS = new Set([
   "font",
@@ -945,6 +961,11 @@ const PRO_OPTIONS = new Set([
 ]);
 let trackedDesign = null;
 let designTimer = null;
+/** What the next change is compared with: the design as it is now. */
+function trackDesignFromHere() {
+  clearTimeout(designTimer);
+  trackedDesign = designSignature.value;
+}
 watch(designSignature, (signature) => {
   if (!chat.value) return;
   clearTimeout(designTimer);
@@ -982,6 +1003,16 @@ watch(
     if (!shown || proNoteTracked) return;
     proNoteTracked = true;
     analyticsTools.pdfProNote("download");
+  },
+);
+// The same note at the top of the design settings, once it is in sight.
+let panelNoteTracked = false;
+watch(
+  () => proNoteShown.value && controlTab.value === "design",
+  (shown) => {
+    if (!shown || panelNoteTracked) return;
+    panelNoteTracked = true;
+    analyticsTools.pdfProNote("panel");
   },
 );
 const wallpaperUrl = ref("");
@@ -1386,11 +1417,13 @@ watch(
 
 /** The reader, answered after the chat went on screen: the PDF's side. */
 function onMe(name) {
-  if (participants.value.includes(name)) options.me = name;
+  if (!participants.value.includes(name)) return;
+  options.me = name;
+  // The answer to "Which one is you?" is no change made here.
+  trackDesignFromHere();
 }
 
 function onChatAnalyzed(payload) {
-  trackedDesign = null;
   chat.value = markRaw(new Chat(payload.messages));
   // Which app it came from, for the PDF (utils/messengers chatMessenger).
   chat.value.messenger = payload.messenger;
@@ -1404,6 +1437,8 @@ function onChatAnalyzed(payload) {
     options.me = chat.value.messagesPerPerson[0]?.name || participants.value[0];
   }
   options.showNames = participants.value.length > 2;
+  // From here on, so that the first thing changed counts too.
+  trackDesignFromHere();
   void collectChatImages();
   nextTick(() => scrollToSettled("#chat-pdf-tool", { offset: 80 }));
 }

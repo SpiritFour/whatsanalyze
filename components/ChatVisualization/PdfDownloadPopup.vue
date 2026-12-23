@@ -822,7 +822,7 @@ import {
   printInFrame,
   removePrintFrame,
 } from "~/utils/pdf/printPdf";
-import { isPremiumDesign } from "~/utils/pdf/chatDesign";
+import { hasCustomCover, isPremiumDesign } from "~/utils/pdf/chatDesign";
 import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
 import { scriptNames } from "~/utils/pdf/scriptGap";
 import { chatMessenger, chatMessengerName } from "~/utils/messengers/supported";
@@ -1129,6 +1129,11 @@ export default {
         time: this.voiceDurationText(Math.max(10, this.voiceSeconds * pace)),
       });
     },
+    /** Where this section is, for analytics. */
+    pdfPlace() {
+      if (this.court) return "court";
+      return this.chatView ? "pdf_tool" : "analyzer";
+    },
     /** What a full download is reported as. */
     fullFileType() {
       if (this.chatView) return "pdf_full_chat";
@@ -1270,7 +1275,7 @@ export default {
         if (this.scriptGapTracked === fingerprint) return;
         this.scriptGapTracked = fingerprint;
         analyticsChat.pdfScriptUnsupported(
-          this.court ? "court" : this.chatView ? "pdf_tool" : "analyzer",
+          this.pdfPlace,
           gap.scripts,
           chatMessenger(toRaw(this.chat)),
         );
@@ -1435,7 +1440,8 @@ export default {
       // a second tap on iPhone hands over the PDF, it starts no new one
       const handOver = this.saveReady === "sample";
       this.downloadSample();
-      if (!handOver) analyticsChat.download("pdf_sample");
+      if (!handOver)
+        analyticsChat.download("pdf_sample", undefined, this.pdfPlace);
     },
     /**
      * The full PDF, from its buttons: a chat with voice messages that have
@@ -1587,7 +1593,8 @@ export default {
     },
     /** Resolves to whether the PDF was made and handed to the browser. */
     downloadFull() {
-      if (this.saveReady !== "full") analyticsChat.download(this.fullFileType);
+      if (this.saveReady !== "full")
+        analyticsChat.download(this.fullFileType, undefined, this.pdfPlace);
       this.showDownloadPopup = false;
       return this.download(false);
     },
@@ -1700,13 +1707,16 @@ export default {
     async download(isSample = false, button = isSample ? "sample" : "full") {
       if (this.saveReady === button && this.saveBlob) {
         // Straight from the tap: anything awaited first loses it.
+        analyticsChat.pdfHandedOver(this.pdfFileType, this.pdfPlace);
         await openPreparedPdf(this.saveBlob, this.saveUrl, this.fileName);
         return true;
       }
       if (this.isLoading) return false;
       this.pdfFileType = isSample ? "pdf_sample" : this.fullFileType;
+      const startedAt = performance.now();
       const blob = await this.buildPdf(isSample, button);
       if (!blob) return false;
+      const durationMs = performance.now() - startedAt;
       if (isIOS()) {
         this.releaseSave();
         this.saveBlob = blob;
@@ -1716,17 +1726,27 @@ export default {
         FileSaver.saveAs(blob, this.fileName);
       }
       // file_download fires when the build starts; this proves it finished
+      const printed = this.chatView?.options;
       analyticsChat.pdfGenerated(
         this.pdfFileType,
-        this.chatView
+        printed
           ? {
-              style: this.chatView.options.style,
-              font: this.chatView.options.font,
-              paper: this.chatView.options.paper,
+              style: printed.style,
+              font: printed.font,
+              paper: printed.paper,
               // what was printed: Pro parts only with full access
-              pro: isPremiumDesign(this.chatView.options),
+              pro: isPremiumDesign(printed),
+              background:
+                printed.wallpaper.kind === "pattern"
+                  ? printed.wallpaper.pattern
+                  : printed.wallpaper.kind,
+              book: printed.book,
+              customCover: hasCustomCover(printed),
+              avatars: printed.avatars.length > 0,
+              analysis: printed.analysis,
             }
           : undefined,
+        { where: this.pdfPlace, durationMs },
       );
       return true;
     },
@@ -1737,7 +1757,7 @@ export default {
      */
     async printPdf() {
       if (this.printReady && this.printBlob) {
-        analyticsTools.pdfPrint(this.hasFullAccess);
+        analyticsTools.pdfPrint(this.hasFullAccess, this.pdfPlace);
         await openPreparedPdf(this.printBlob, this.printUrl, this.fileName);
         return;
       }
@@ -1750,7 +1770,7 @@ export default {
         this.printBlob = blob;
         this.printReady = true;
       } else {
-        analyticsTools.pdfPrint(this.hasFullAccess);
+        analyticsTools.pdfPrint(this.hasFullAccess, this.pdfPlace);
         printInFrame(this.printUrl);
       }
     },
@@ -1847,6 +1867,12 @@ export default {
     },
     pdfErrorHandler(error) {
       console.error("PDF generation failed", error);
+      analyticsChat.pdfFailed({
+        where: this.pdfPlace,
+        job: this.job,
+        step: this.phase,
+        reason: error?.name || "unknown",
+      });
       this.$sentry?.captureException(error);
     },
   },
