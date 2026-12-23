@@ -26,6 +26,7 @@ export const localeCodes = [
 export const localizedPages = [
   "",
   "about",
+  "chats",
   "how-to-export-your-telegram-chat",
   "how-to-export-your-facebook-messenger-chat",
   "how-to-export-your-instagram-chat",
@@ -70,6 +71,7 @@ export const localizedPages = [
  * either: Search Console reports that as an error.
  */
 const notIndexable = new Set([
+  "chats",
   "pwa-results",
   "wrapped/results",
   "wrapped/subscription/success",

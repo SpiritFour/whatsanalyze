@@ -80,6 +80,35 @@ people has to start over to come back. The number this exists to move is
 Open tabs stay in step through a `BroadcastChannel`, so a chat saved or
 forgotten in one tab updates the list in the others.
 
+## The hub
+
+`/chats` (`pages/chats.vue`) is the one place for every saved chat and
+everything done with it. It is rendered in the browser only, is not indexed,
+and shows nothing but what this device keeps. The header links to it once a
+chat is saved.
+
+- **The list** (`components/library/LibraryHubList.vue`): one card per chat
+  with its message count, date range, chips for what exists and the latest
+  activity; "Where you left off" (the newest item of the chat used last);
+  "Add a chat" (the shared upload box, `LibraryHubAdd.vue`); the backup and
+  the storage panel.
+- **One chat**, `/chats?chat=<id>` (`LibraryHubChat.vue`): "Ask your chat"
+  hands the typed question to the AI page in memory, never in the address;
+  a tile per tool opens the chat there without a new upload; "Everything so
+  far" lists what was done, newest first, by day. Wide screens show the list
+  and the chosen chat side by side.
+- **"Everything so far"** is built by `chatActivity`
+  (`utils/library/activity.js`) from what is stored already: the chat's
+  `sources` and `wrappedYears`, and its artifacts (readings, coach
+  conversations, share pictures). `useLibrary().activity(id)` reads it. A
+  tool that starts keeping something adds its artifact kind there, and its
+  line and link in `composables/useHub.ts`. A Wrapped year is kept without a
+  date, so it is listed last, without a day.
+- A reading opens on the AI page with `?reading=<id>`, a coach conversation
+  with `&coach=open`, and Wrapped opens a saved chat with `/wrapped?chat=<id>`.
+- Events, never with chat content: `hub_opened`, `hub_chat_opened`,
+  `hub_item_opened` (`mode`: what was opened, `origin`: where in the hub).
+
 ## Storage
 
 One IndexedDB database, `whatsanalyze_library`. Nothing in it is ever sent

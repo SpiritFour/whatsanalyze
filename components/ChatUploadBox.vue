@@ -141,6 +141,7 @@
     <!-- The chats saved on this device, to open without a new upload -->
     <ClientOnly>
       <LibraryChats
+        v-if="savedChats"
         in-box
         :source="librarySource || surface"
         :exclude="excludeChatId"
@@ -196,6 +197,8 @@ const props = withDefaults(
     excludeChatId?: string | null;
     /** How analytics names opening a saved chat here (library_opened). */
     librarySource?: string;
+    /** Off where the page lists the saved chats itself (the hub). */
+    savedChats?: boolean;
   }>(),
   {
     inputId: "",
@@ -212,6 +215,7 @@ const props = withDefaults(
     messenger: "whatsapp",
     excludeChatId: null,
     librarySource: "",
+    savedChats: true,
   },
 );
 

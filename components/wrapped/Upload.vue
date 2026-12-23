@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import {
   messengerQuery,
   type getSupportedMessenger,
@@ -203,6 +203,16 @@ async function openSample(from: "button" | "cards") {
 
 // For the page: the cards next to the box open the sample too.
 defineExpose({ openSample });
+
+// ?chat=<id>, from the hub (pages/chats.vue): that saved chat's Wrapped,
+// under the same rules as picking it in the box.
+const route = useRoute();
+onMounted(async () => {
+  const id = route.query.chat;
+  if (typeof id !== "string") return;
+  const opened = await library.open(id, { source: "hub" });
+  if (opened) await openSaved(opened);
+});
 
 /**
  * Saved on this device by default, like every upload. The story above came
