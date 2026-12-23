@@ -1006,13 +1006,7 @@ onMounted(() => {
   // Typed into "Ask your chat" in the hub (pages/chats.vue), handed over in
   // memory: a question of their own, and it leads rather than the chat's
   // last reading.
-  if (hubQuestion.value) {
-    question.value = "custom";
-    customQuestion.value = hubQuestion.value;
-    linkAsked.value = true;
-    askedInHub = true;
-    hubQuestion.value = null;
-  }
+  if (hubQuestion.value) askAsReading(hubQuestion.value);
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
     linkAsked.value = true;
@@ -1037,7 +1031,15 @@ onMounted(() => {
 });
 
 const hubQuestion = useState<string | null>("hub_question", () => null);
-let askedInHub = false;
+/** A hub question for the coach of the reading on screen, until the coach is there. */
+const forCoach = ref<string | null>(null);
+
+/** A typed question that leads: the next reading answers it. */
+function askAsReading(asked: string) {
+  question.value = "custom";
+  customQuestion.value = asked;
+  linkAsked.value = true;
+}
 
 /** The question came with the link, so the page leads with answering it. */
 const linkAsked = ref(false);
@@ -1137,6 +1139,12 @@ const coach = ref<{
   openCitation: (_id: string, _fromReading?: boolean) => void;
   prefill: (_text: string) => void;
 } | null>(null);
+// The hub's question goes into the coach's box once the coach is on screen.
+watch(coach, (shown) => {
+  if (!shown || !forCoach.value) return;
+  shown.prefill(forCoach.value);
+  forCoach.value = null;
+});
 /** What the share picture is drawn from, for the reading on screen. */
 const imageCard = shallowRef<ImageCard | null>(null);
 /** The share picture made of the reading on screen, kept with it. */
@@ -1538,6 +1546,8 @@ async function restoreReport() {
   const chat = messages.value;
   savedId.value = await library.savedIdFor(chat);
   if (messages.value !== chat) return;
+  const asked = hubQuestion.value;
+  hubQuestion.value = null;
   readings.value = [];
   readingId.value = null;
   if (savedId.value) {
@@ -1548,8 +1558,15 @@ async function restoreReport() {
     const wanted = router.currentRoute.value.query.reading;
     const reading =
       readings.value.find((r) => r.id === wanted) ?? readings.value[0];
-    if (reading && !askedInHub) showReading(reading);
-    askedInHub = false;
+    if (reading) showReading(reading);
+    // Asked in the hub about a chat that has a reading: the conversation goes
+    // on in its coach, rather than a second reading of the same chat.
+    if (reading && asked) {
+      forCoach.value = asked;
+      question.value = null;
+      customQuestion.value = "";
+      linkAsked.value = false;
+    }
     return;
   }
   try {
@@ -1582,7 +1599,9 @@ function onMe(name: string) {
 function showWhereNext() {
   // ?coach=open, from a conversation in the hub: back to where it was held.
   const target =
-    coachFirst.value || router.currentRoute.value.query.coach === "open"
+    coachFirst.value ||
+    forCoach.value ||
+    router.currentRoute.value.query.coach === "open"
       ? document.querySelector(".coach")
       : document.getElementById("ai-report");
   (target ?? document.getElementById("ai-report"))?.scrollIntoView({
