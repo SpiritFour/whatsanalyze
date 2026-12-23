@@ -1073,6 +1073,12 @@ export default {
     title: "Transcribe mensajes de voz de tus chats",
     description:
       "Transcribe notas de voz de WhatsApp, Signal, Telegram, Facebook Messenger e Instagram con Pro. Lee las transcripciones en la vista previa y guárdalas en el PDF.",
+    heroSubtitle:
+      "Lee las notas de voz de tu chat como texto y guárdalas en el PDF. Con Pro.",
+    example: {
+      first: "Ya estoy en la estación. ¿Llevo algo para la cena?",
+      second: "Solo un poco de pan, por favor. ¡La pasta está casi lista!",
+    },
     pdfLink: "Transcripción de mensajes de voz",
     cta: "Abrir la herramienta de PDF",
     stepsTitle: "Cómo transcribir mensajes de voz",
@@ -1523,6 +1529,8 @@ export default {
     aiPrivateLine: "IA gratis en tu dispositivo · IA en la nube opcional",
     tryNow: "Analiza tu chat ahora",
     titles: {
+      beforeSwitch: "Guarda tu chat de {messenger} en PDF antes de cambiarte",
+      voice: "Convierte tus notas de voz de {messenger} en texto",
       ai: "Obtén tu informe de IA de {messenger}",
       pdf: "Convierte tu chat de {messenger} en PDF",
       court: "Obtén tu chat de {messenger} como PDF de prueba",
@@ -1538,6 +1546,8 @@ export default {
       wrapped: "Obtén tu {messenger} Wrapped",
     },
     ctas: {
+      beforeSwitch: "Guardar mi chat en PDF",
+      voice: "Transcribir mis notas de voz",
       ai: "Analizar mi chat con IA",
       pdf: "Crear mi PDF",
       court: "Crear mi PDF de prueba",
@@ -1545,6 +1555,7 @@ export default {
     },
     ctaAnother: "Usar otro chat",
     sample: "Ver un chat de ejemplo",
+    sampleWrapped: "Ver un Wrapped de ejemplo",
     progress: "{step} de {total}",
     back: "Atrás",
     close: "Cerrar",

@@ -1,6 +1,24 @@
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner">
+      <!-- The one place on every page to write to us; on phones the menu has
+           it too. -->
+      <section class="site-footer__feedback">
+        <AppIcon
+          name="mdi-message-text-outline"
+          size="28"
+          class="site-footer__feedback-icon"
+        />
+        <p class="site-footer__feedback-text">{{ $t("cardText") }}</p>
+        <button
+          type="button"
+          class="site-footer__feedback-button"
+          @click="openFeedback"
+        >
+          {{ $t("writeUs") }}
+        </button>
+      </section>
+
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <NuxtLink :to="localePath('/')" class="site-footer__brand-link">
@@ -95,10 +113,12 @@
 
 <script setup>
 import { computed } from "vue";
+import { useFeedback } from "~/composables/useFeedback";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
 const { allTools } = useToolsNav();
+const { openFeedback } = useFeedback();
 
 const guides = computed(() => [
   {
@@ -166,6 +186,55 @@ const company = computed(() => [
   max-width: $wa-shell-width;
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 4.5rem) 1.5rem 2.5rem;
+}
+
+.site-footer__feedback {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  padding: 1.4rem 1.6rem;
+  border: 1px solid $wa-border-invert;
+  border-radius: $wa-radius-lg;
+  background: $wa-surface-dark-raised;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 0.9rem;
+    text-align: center;
+  }
+}
+
+.site-footer__feedback-icon {
+  flex: none;
+  color: $wa-accent-light;
+}
+
+.site-footer__feedback-text {
+  flex: 1;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: $wa-ink-invert;
+}
+
+.site-footer__feedback-button {
+  flex: none;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: $wa-radius-pill;
+  background: #21a68d;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #1b8b76;
+  }
 }
 
 .site-footer__top {

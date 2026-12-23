@@ -50,16 +50,8 @@
       "subtitle": "L’histoire de vos relations, racontée à partir de vos données de chat WhatsApp",
       "usedBy": "Utilisé par des milliers de personnes.",
       "english": {
-        "tagline": "WhatsApp Wrapped {year} est arrivé",
         "headline": "Votre chat, raconté comme une histoire",
-        "descriptionMobile": "Transformez un export WhatsApp en une story à faire défiler : qui écrit le plus, votre âge de texto, les rôles de la discussion et une carte pour votre statut. Vos messages ne quittent jamais le navigateur.",
-        "descriptionDesktop": "Transformez un export WhatsApp en une story à faire défiler, comme votre propre rétrospective privée de l'année. Devinez qui écrit le plus, découvrez votre âge de texto et qui est l'oiseau de nuit, puis publiez la carte dans votre statut. Tout est calculé sur votre appareil ; vos messages ne quittent jamais le navigateur.",
-        "highlights": [
-          "Confidentiel par conception",
-          "Cartes pour votre statut",
-          "Liens de partage chiffrés",
-          "Enregistré uniquement sur votre appareil"
-        ]
+        "descriptionDesktop": "Transformez un export WhatsApp en une story à faire défiler, comme votre propre rétrospective privée de l'année. Devinez qui écrit le plus, découvrez votre âge de texto et qui est l'oiseau de nuit, puis publiez la carte dans votre statut. Tout est calculé sur votre appareil ; vos messages ne quittent jamais le navigateur."
       }
     },
     "sections": {

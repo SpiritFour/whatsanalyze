@@ -1048,6 +1048,12 @@ export default {
     title: "채팅 음성 메시지 텍스트 변환",
     description:
       "Pro로 WhatsApp, Signal, Telegram, Facebook Messenger, Instagram의 음성 메시지를 텍스트로 변환하세요. 채팅 미리 보기에서 변환문을 읽고 PDF에 저장할 수 있어요.",
+    heroSubtitle:
+      "채팅의 음성 메시지를 텍스트로 읽고 PDF에 저장하세요. Pro 기능이에요.",
+    example: {
+      first: "나 지금 역이야. 저녁거리 뭐 좀 사 갈까?",
+      second: "빵만 조금 부탁해. 파스타 거의 다 됐어!",
+    },
     pdfLink: "음성 메시지 텍스트 변환",
     cta: "채팅 PDF 도구 열기",
     stepsTitle: "음성 메시지를 텍스트로 변환하는 방법",
@@ -1492,6 +1498,8 @@ export default {
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
+      voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
       pdf: "{messenger} 채팅을 PDF로 만들기",
       court: "{messenger} 채팅을 증거용 PDF로 받기",
@@ -1507,6 +1515,8 @@ export default {
       wrapped: "나의 {messenger} Wrapped 받기",
     },
     ctas: {
+      beforeSwitch: "채팅을 PDF로 저장",
+      voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
       pdf: "PDF 만들기",
       court: "증거용 PDF 만들기",
@@ -1514,6 +1524,7 @@ export default {
     },
     ctaAnother: "다른 채팅 사용하기",
     sample: "샘플 채팅 보기",
+    sampleWrapped: "샘플 Wrapped 보기",
     progress: "{step} / {total}",
     back: "뒤로",
     close: "닫기",

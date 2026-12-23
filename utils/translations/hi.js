@@ -1064,6 +1064,12 @@ export default {
     title: "चैट के वॉइस मैसेज को टेक्स्ट में बदलें",
     description:
       "Pro के साथ WhatsApp, Signal, Telegram, Facebook Messenger और Instagram के वॉइस नोट्स को टेक्स्ट में बदलें। चैट प्रीव्यू में ट्रांसक्रिप्ट पढ़ें और उन्हें अपनी PDF में सेव करें।",
+    heroSubtitle:
+      "अपनी चैट के वॉइस मैसेज टेक्स्ट में पढ़ें और उन्हें अपनी PDF में सेव करें। Pro के साथ।",
+    example: {
+      first: "मैं स्टेशन पर हूँ। डिनर के लिए कुछ लेती आऊँ?",
+      second: "बस थोड़ी ब्रेड ले आना। पास्ता लगभग तैयार है!",
+    },
     pdfLink: "वॉइस मैसेज ट्रांसक्रिप्शन",
     cta: "चैट PDF टूल खोलें",
     stepsTitle: "वॉइस मैसेज को टेक्स्ट में कैसे बदलें",
@@ -1510,6 +1516,8 @@ export default {
     aiPrivateLine: "आपके डिवाइस पर मुफ़्त AI · क्लाउड AI वैकल्पिक",
     tryNow: "अभी अपनी चैट का विश्लेषण करें",
     titles: {
+      beforeSwitch: "बदलने से पहले अपनी {messenger} चैट PDF में सेव करें",
+      voice: "अपने {messenger} वॉइस मैसेज को टेक्स्ट में बदलें",
       ai: "अपनी {messenger} चैट की AI रिपोर्ट पाएँ",
       pdf: "अपनी {messenger} चैट को PDF बनाएँ",
       court: "अपनी {messenger} चैट का सबूत PDF पाएँ",
@@ -1525,6 +1533,8 @@ export default {
       wrapped: "अपना {messenger} Wrapped पाएँ",
     },
     ctas: {
+      beforeSwitch: "चैट PDF में सेव करें",
+      voice: "मेरे वॉइस मैसेज ट्रांसक्राइब करें",
       ai: "AI से चैट का विश्लेषण",
       pdf: "मेरा PDF बनाएँ",
       court: "सबूत PDF बनाएँ",
@@ -1532,6 +1542,7 @@ export default {
     },
     ctaAnother: "दूसरी चैट इस्तेमाल करें",
     sample: "सैंपल चैट देखें",
+    sampleWrapped: "सैंपल Wrapped देखें",
     progress: "{total} में से {step}",
     back: "वापस",
     close: "बंद करें",

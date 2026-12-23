@@ -1,14 +1,27 @@
 <template>
   <div class="landing-page">
-    <LandingHero
+    <!-- The transcripts are made in the PDF tool, so the box hands the chat on
+         to it. The sample chat has no voice notes, so it isn't offered. -->
+    <ChatHero
       :breadcrumbs="breadcrumbs"
       :title="t('voicePage.title')"
-      :subtitle="t('voicePage.description')"
-      :cta-text="t('voicePage.cta')"
-      :cta-to="pdfTool"
-    />
+      :subtitle="t('voicePage.heroSubtitle')"
+    >
+      <PdfUpload
+        title="uploadFlow.titles.voice"
+        cta="uploadFlow.ctas.voice"
+        :offer-sample="false"
+      />
+      <template #side>
+        <VoicePreview />
+      </template>
+    </ChatHero>
 
-    <LandingSection theme="light" :title="t('voicePage.stepsTitle')">
+    <LandingSection
+      theme="light"
+      :title="t('voicePage.stepsTitle')"
+      :text="t('voicePage.description')"
+    >
       <LandingSteps :steps="steps" />
       <NuxtLink :to="localePath('/how-to-export-your-facebook-messenger-chat')">
         {{ t("homeLanding.howToExport", { messenger: "Messenger" }) }} →
@@ -33,6 +46,9 @@
 </template>
 
 <script setup>
+import ChatHero from "~/components/landing/ChatHero.vue";
+import VoicePreview from "~/components/landing/VoicePreview.vue";
+import PdfUpload from "~/components/tools/PdfUpload.vue";
 import {
   useBreadcrumbSchema,
   useToolBreadcrumbs,
@@ -44,9 +60,6 @@ const localePath = useLocalePath();
 const { baseUrl } = useRuntimeConfig().public;
 const route = "/tools/voice-message-transcription";
 const breadcrumbs = useToolBreadcrumbs("voicePage.pdfLink");
-const pdfTool = computed(
-  () => `${localePath("/tools/whatsapp-to-pdf")}#dropzone-slot`,
-);
 const steps = computed(() =>
   ["export", "transcribe", "review"].map((action) => ({
     title: t(`voicePage.steps.${action}.title`),

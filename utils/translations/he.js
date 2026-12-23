@@ -1022,6 +1022,12 @@ export default {
     title: "תמלול הודעות קוליות בצ'אט",
     description:
       "תמללו הודעות קוליות מ-WhatsApp, Signal, Telegram, Facebook Messenger ו-Instagram עם Pro. קראו את התמלולים בתצוגה המקדימה של הצ'אט ושמרו אותם ב-PDF שלכם.",
+    heroSubtitle:
+      "קראו את ההודעות הקוליות מהצ'אט כטקסט ושמרו אותן ב-PDF. עם Pro.",
+    example: {
+      first: "אני בתחנה עכשיו. להביא משהו לארוחת הערב?",
+      second: "רק קצת לחם, בבקשה. הפסטה כמעט מוכנה!",
+    },
     pdfLink: "תמלול הודעות קוליות",
     cta: "פתחו את כלי ה-PDF של הצ'אט",
     stepsTitle: "איך מתמללים הודעות קוליות",
@@ -1456,6 +1462,8 @@ export default {
     aiPrivateLine: "AI חינמי במכשיר שלכם · AI בענן לבחירה",
     tryNow: "נתחו את הצ׳אט עכשיו",
     titles: {
+      beforeSwitch: "שמרו את הצ׳אט ב־{messenger} כ־PDF לפני המעבר",
+      voice: "הפכו את ההודעות הקוליות ב־{messenger} לטקסט",
       ai: "קבלו דוח AI על הצ׳אט ב־{messenger}",
       pdf: "הפכו את הצ׳אט ב־{messenger} ל־PDF",
       court: "קבלו את הצ׳אט ב־{messenger} כ־PDF לראיה",
@@ -1471,6 +1479,8 @@ export default {
       wrapped: "קבלו את ה־{messenger} Wrapped שלכם",
     },
     ctas: {
+      beforeSwitch: "שמירת הצ׳אט כ־PDF",
+      voice: "תמלול ההודעות הקוליות שלי",
       ai: "ניתוח הצ׳אט עם AI",
       pdf: "יצירת ה־PDF שלי",
       court: "יצירת PDF לראיה",
@@ -1478,6 +1488,7 @@ export default {
     },
     ctaAnother: "להשתמש בצ'אט אחר",
     sample: "צפו בצ'אט לדוגמה",
+    sampleWrapped: "צפו ב־Wrapped לדוגמה",
     progress: "{step} מתוך {total}",
     back: "חזרה",
     close: "סגירה",

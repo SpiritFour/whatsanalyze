@@ -90,10 +90,7 @@
           </p>
         </div>
       </ChatHero>
-      <div
-        v-if="!isShowingChats && !useLandingCopy"
-        class="home-intro__features"
-      >
+      <div v-if="!isShowingChats" class="home-intro__features">
         <HomeFeatures @choose="uploadFor" />
       </div>
     </div>
