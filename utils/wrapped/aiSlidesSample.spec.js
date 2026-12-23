@@ -32,6 +32,8 @@ describe("slidesSample", () => {
       "Itinerary.xlsx Dokument weggelassen",
       "Missed voice call",
       "Videoanruf, 12 Min.",
+      "Stummgeschalteter Sprachanruf. Fokusstatus",
+      "\u200eLlamada de voz. \u200e5 min",
     ].map((message) => at("2026-02-04", "Emma", message));
     const { transcript } = slidesSample(
       [...chat, ...notSaid],
