@@ -16,7 +16,10 @@ const MIN_MOOD_MARKS = 20;
 const MIN_MOOD_MONTHS = 3;
 /** Bars the mood chart has room for; a longer chat gets wider steps. */
 const MAX_MOOD_BARS = 24;
-/** Fewer than this in the last three months: the row shows the whole chat. */
+/**
+ * Fewer than this in the last three months: a balance row shows the whole
+ * chat, and there is no "What changed lately".
+ */
 const MIN_ROW_RECENT = 20;
 /** Fewer than this in the whole chat: no row. */
 const MIN_ROW = 10;
@@ -212,6 +215,7 @@ export function chartFacts(counted) {
       to - from >= MIN_TIMELINE_DAYS * DAY &&
       messages.length >= MIN_TIMELINE_MESSAGES,
     mood: moodByMonth(messages),
+    changed: !!earlier && recent.length >= MIN_ROW_RECENT,
     laughs: earlier
       ? {
           earlier: laughs(earlier, (recent[0].t - from) / DAY),

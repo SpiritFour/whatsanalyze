@@ -25,6 +25,11 @@ export interface ChartFacts {
   /** Long enough for a line over time. */
   timeline: boolean;
   mood: { from: string; laugh: number; warm: number; sorry: number }[] | null;
+  /**
+   * Enough lately to say what changed. Missing on readings made before it was
+   * decided here: those show it.
+   */
+  changed?: boolean;
   /** Laughs a month. */
   laughs: { earlier: number; recent: number } | null;
   /** The first person's share, in percent. */
