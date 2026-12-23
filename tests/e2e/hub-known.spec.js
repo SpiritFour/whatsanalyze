@@ -102,43 +102,17 @@ test("a reading's findings are kept, shown in the hub, and sent with the next re
   await expect(facts).toHaveCount(1);
   await expect(known(page)).not.toContainText("passport");
 
-  // The next reading: told before it is sent, and it carries the kept fact
-  // in placeholders, without the removed one.
-  const second = await stubCallable(
-    page,
-    "analyzeChatAi",
-    reading(
-      "Person B now writes first most mornings.",
-      "Person A booked the flights to Oslo.",
-    ),
-  );
+  // A question from the hub goes on in the coach of the reading the chat
+  // has: told before it is sent, and it carries the kept fact in
+  // placeholders, without the removed one.
   await page.getByTestId("hub-chat").getByLabel("Your question").fill("Who?");
   await page
     .getByTestId("hub-chat")
     .getByRole("button", { name: "Ask", exact: true })
     .click();
   await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
-  await expect(page.locator("#ai-cloud")).toContainText(CONSENT);
-  await expect(page.locator(".sent-preview pre")).toContainText(
-    "Person A plans every trip.",
-  );
-  await page.getByRole("button", { name: "Get my AI report" }).click();
-  await expect(page.locator("#ai-report")).toContainText("Travel buddies");
-  expect(second).toHaveLength(1);
-  expect(sent(second).ask.known).toEqual(["Person A plans every trip."]);
-  expect(JSON.stringify(sent(second))).not.toMatch(/passport|John Doe/);
-
-  // The reading says what it built on.
-  const builtOn = page.getByTestId("reading-built-on");
-  await expect(builtOn).toContainText(
-    "Built on 1 finding from earlier readings",
-  );
-  await builtOn.locator("summary").click();
-  await expect(builtOn).toContainText("John Doe plans every trip.");
-
-  // A question to the coach carries what is known now, this reading's too,
-  // and still not the removed fact.
   const coach = page.locator("#ai-report .coach");
+  await expect(coach.locator("textarea")).toHaveValue("Who?");
   await expect(coach).toContainText(CONSENT);
   await passCoachGate(coach);
   const asked = await stubCallable(page, "coachChatAi", {
@@ -146,20 +120,15 @@ test("a reading's findings are kept, shown in the hub, and sent with the next re
     remaining: 3,
     limit: 10,
   });
-  await coach.locator(".coach__suggest").first().click();
+  await coach.locator('button[type="submit"]').click();
   await expect(coach).toContainText("Mostly");
-  expect(sent(asked).known).toEqual(
-    expect.arrayContaining([
-      "Person A plans every trip.",
-      "Person B now writes first most mornings.",
-      "Person A booked the flights to Oslo.",
-    ]),
-  );
+  expect(first).toHaveLength(1);
+  expect(sent(asked).known).toEqual(["Person A plans every trip."]);
   expect(JSON.stringify(sent(asked).known)).not.toMatch(/passport|Doe/);
 
-  // And the hub lists the new findings, the removed one still gone.
+  // And the hub still lists the one kept finding.
   await page.goto("/chats/");
   await page.getByTestId("hub-chat-card").click();
-  await expect(facts).toHaveCount(3);
+  await expect(facts).toHaveCount(1);
   await expect(known(page)).not.toContainText("passport");
 });
