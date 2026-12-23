@@ -23,7 +23,7 @@
       </template>
     </ChatHero>
   </div>
-  <WrappedAiCards v-if="aiCards" />
+  <WrappedAiCards v-if="aiCards" @create="upload?.openUpload()" />
   <section v-if="pressQuotes.length" class="container card py-8">
     <div class="text-center mb-8">
       <p class="text-sm uppercase tracking-widest text-green-400 font-semibold">
@@ -272,7 +272,10 @@ const { t, tm, locale } = useI18n();
 const aiCards = useRuntimeConfig().public.wrappedAi;
 const route = useRoute();
 const localePath = useLocalePath();
-const upload = ref<{ openSample: (_from: "cards") => void } | null>(null);
+const upload = ref<{
+  openSample: (_from: "cards") => void;
+  openUpload: () => void;
+} | null>(null);
 // Apply query strings after hydration. The static page is generated once,
 // with the default messenger.
 const mounted = ref(false);

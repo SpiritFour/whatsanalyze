@@ -323,7 +323,9 @@
         "tagline": "Two people, one shopping list and a lot of “something sweet”.",
         "role1": "Is up before the sun",
         "role2": "Is awake. Almost."
-      }
+      },
+      "buy": "Get your Pro Wrapped",
+      "included": "Included in your subscription"
     }
   },
   "upload": {

@@ -3,6 +3,7 @@
        the chats saved on this device in it. Wrapped reads the file itself:
        the story's worker, below. -->
   <ChatUploadBox
+    ref="box"
     input-id="dropzone-file"
     surface="wrapped"
     title="uploadFlow.titles.wrapped"
@@ -201,8 +202,11 @@ async function openSample(from: "button" | "cards") {
   if (await loadSample(from)) openResults();
 }
 
-// For the page: the cards next to the box open the sample too.
-defineExpose({ openSample });
+const box = ref<{ chooseFile: () => void } | null>(null);
+
+// For the page: the cards next to the box open the sample too, and the
+// button further down opens the upload as the box's own does.
+defineExpose({ openSample, openUpload: () => box.value?.chooseFile() });
 
 /**
  * Saved on this device by default, like every upload. The story above came

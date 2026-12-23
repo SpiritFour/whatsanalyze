@@ -14,6 +14,7 @@ const {
   gaEvents,
   stubCallable,
   stubCallableFailure,
+  stubStripeCheckout,
   test,
   withoutWrappedAi,
   zipExport,
@@ -1165,15 +1166,44 @@ test.describe("wrapped", () => {
       .allTextContents();
     expect(faq.join()).toContain("What do the AI cards for my Wrapped cost?");
 
-    await section.getByRole("link", { name: /Create my free/ }).click();
-    await expect(page).toHaveURL(/#top$/);
-    await section.getByTestId("wrapped-ai-cards-pro").click();
-    await page.waitForURL(/\/subscribe/);
+    // For free: the same upload window as the box opens.
+    await section.getByRole("button", { name: /Create my free/ }).click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
     expect(
       (await gaEvents(page))
         .filter((event) => event.name === "tool_cta_click")
         .map((event) => event.params.cta_type),
-    ).toEqual(["scroll_to_dropzone", "subscribe"]);
+    ).toEqual(["upload"]);
+  });
+
+  test("sells Pro next to the AI cards, straight at Stripe", async ({
+    page,
+  }) => {
+    const checkout = await stubStripeCheckout(page);
+    await page.goto("/wrapped/");
+    await page.getByTestId("wrapped-ai-cards-buy").click();
+    await page.waitForURL("https://checkout.stripe.test/**");
+    const { mode, successUrl } = checkout.at(-1).postDataJSON().data;
+    expect(mode).toBe("subscription");
+    expect(successUrl).toContain("/wrapped/subscription/success");
+  });
+
+  test("offers a subscriber no second subscription there", async ({ page }) => {
+    await page.addInitScript(
+      (subscription) =>
+        localStorage.setItem(
+          "subscription",
+          JSON.stringify({ subscription, isVerified: true }),
+        ),
+      activeSubscription(),
+    );
+    await page.goto("/wrapped/");
+    const actions = page.getByTestId("wrapped-ai-cards-actions");
+    await expect(actions).toContainText("Included in your subscription");
+    await expect(page.getByTestId("wrapped-ai-cards-buy")).toHaveCount(0);
+    await expect(actions).not.toContainText("€");
+    await actions.getByRole("button", { name: "Create my Wrapped" }).click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
   });
 
   test("leaves the deck still for those who asked for less motion", async ({

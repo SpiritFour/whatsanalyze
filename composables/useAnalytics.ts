@@ -918,6 +918,7 @@ export const analyticsTools = {
       | "subscribe"
       | "ai"
       | "scroll_to_dropzone"
+      | "upload"
       | "private_mode"
       | "hero_dropzone"
       | "sample"
