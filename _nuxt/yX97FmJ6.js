@@ -1,0 +1,1 @@
+var e=new URL(`whatsapp-to-pdf-example.7J6qXGyv.webp`,import.meta.url).href;export{e as t};
