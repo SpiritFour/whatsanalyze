@@ -1145,7 +1145,13 @@ async function send() {
       );
       if (outcome.kind === "decline") turn.declined = outcome.reason ?? "other";
     }
-    if (props.replyOnly) analyticsTools.replyChatShown(outcome.kind);
+    if (props.replyOnly) {
+      analyticsTools.replyChatShown(outcome.kind);
+      // For the hub: that reply help was given, not what it said.
+      if (!turn.support && !turn.declined) {
+        void library.recordActivity(props.chat, "reply");
+      }
+    }
     analyticsTools.aiCoachAnswer({
       mode: props.mode,
       outcome: outcome.kind,

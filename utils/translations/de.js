@@ -1615,6 +1615,7 @@ export default {
     chipReadings: "1 Auswertung | {n} Auswertungen",
     chipQuestions: "1 Frage | {n} Fragen",
     chipPictures: "1 Bild | {n} Bilder",
+    chipPdfs: "1 PDF | {n} PDFs",
     addTitle: "Chat hinzufügen",
     addText:
       "Lege einen Chat-Export ab. Er wird wie jeder Upload auf diesem Gerät gespeichert.",
@@ -1650,6 +1651,14 @@ export default {
     itemPictureTitle: "Das Bild zu deiner Auswertung",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} erstellt",
+    itemPdf: "PDF",
+    itemCourt: "Gerichtsdokument",
+    itemVisa: "Visumsdokument",
+    itemPdfPreview: "Kostenlose Vorschau, {range}",
+    itemPdfFull: "Vollständiges PDF, {range}",
+    itemVoice: "Sprachnachrichten",
+    itemVoiceTitle: "Als Text ausgeschrieben",
+    itemReplyTitle: "Antworthilfe aus dem ganzen Chat",
   },
   library: {
     saved: "Auf diesem Gerät gespeichert",

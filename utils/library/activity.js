@@ -5,12 +5,26 @@ import { hashText } from "./identity";
  * hub (pages/chats.vue), newest first. Built from what is stored already: the
  * chat record's uploads and Wrapped years, and its artifacts.
  *
- * A new kind of artifact gets its line here, in `fromArtifact`.
+ * A new kind of artifact gets its line here, in `fromArtifact`; a tool that
+ * records what it made (recordActivity) only needs its name in `TOOLS`.
  */
 
 /** A reading's key as coach conversations and share pictures carry it (`ref`). */
 const readingRef = (artifact) =>
   hashText(artifact.data?.report?.insights?.summary);
+
+/** The tools that record what they made (recordActivity in ./artifacts). */
+const TOOLS = [
+  "pdf",
+  "court",
+  "visa",
+  "voice",
+  "wrapped",
+  "reply",
+  "texting-first",
+  "losing-interest",
+];
+const dateOrNull = (value) => (Number.isFinite(value) ? value : null);
 
 function fromArtifact(artifact, readingByRef) {
   const base = { id: artifact.id, at: artifact.createdAt ?? null };
@@ -52,6 +66,18 @@ function fromArtifact(artifact, readingByRef) {
         readingId: readingByRef.get(artifact.ref) ?? null,
         caption: typeof data.caption === "string" ? data.caption : null,
       };
+    case "activity":
+      if (!TOOLS.includes(data.tool)) return null;
+      return {
+        ...base,
+        // Made again, it is the same line: its place is the last time.
+        at: artifact.updatedAt ?? base.at,
+        kind: data.tool,
+        full: data.version === "full",
+        firstDate: dateOrNull(data.firstDate),
+        lastDate: dateOrNull(data.lastDate),
+        year: dateOrNull(data.year),
+      };
     default:
       return null;
   }
@@ -64,6 +90,12 @@ export function chatActivity(chat, artifacts = []) {
       .filter((artifact) => artifact?.kind === "ai-reading")
       .map((artifact) => [readingRef(artifact), artifact.id]),
   );
+  const made = artifacts
+    .map((artifact) => fromArtifact(artifact, readingByRef))
+    .filter(Boolean);
+  const dated = new Set(
+    made.filter((item) => item.kind === "wrapped").map((item) => item.year),
+  );
   const items = [
     ...(chat.sources ?? []).map((source, index) => ({
       id: `upload-${index}`,
@@ -74,28 +106,28 @@ export function chatActivity(chat, artifacts = []) {
       firstDate: source.firstDate ?? null,
       lastDate: source.lastDate ?? null,
     })),
-    ...artifacts
-      .map((artifact) => fromArtifact(artifact, readingByRef))
-      .filter(Boolean),
-    // shortcut: a Wrapped year is kept without its date, so it sorts last and
-    // has no day; give it one once Wrapped writes its own artifact.
-    ...(chat.wrappedYears ?? []).map((year) => ({
-      id: `wrapped-${year}`,
-      kind: "wrapped",
-      at: null,
-      year,
-    })),
+    ...made,
+    // A year unwrapped before Wrapped recorded when: no date, so it sorts last.
+    ...(chat.wrappedYears ?? [])
+      .filter((year) => !dated.has(year))
+      .map((year) => ({
+        id: `wrapped-${year}`,
+        kind: "wrapped",
+        at: null,
+        year,
+      })),
   ];
   return items.sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
 }
 
 /** How many of each kind, for a chat's chips. */
 export function activityCounts(items) {
-  const counts = { readings: 0, questions: 0, pictures: 0 };
+  const counts = { readings: 0, questions: 0, pictures: 0, pdfs: 0 };
   for (const item of items) {
     if (item.kind === "reading") counts.readings += 1;
     if (item.kind === "coach") counts.questions += item.questions;
     if (item.kind === "picture") counts.pictures += 1;
+    if (["pdf", "court", "visa"].includes(item.kind)) counts.pdfs += 1;
   }
   return counts;
 }
