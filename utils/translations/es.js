@@ -1598,6 +1598,7 @@ export default {
     chipReadings: "1 análisis | {n} análisis",
     chipQuestions: "1 pregunta | {n} preguntas",
     chipPictures: "1 imagen | {n} imágenes",
+    chipPdfs: "1 PDF | {n} PDF",
     addTitle: "Añadir un chat",
     addText:
       "Suelta un chat exportado. Se guarda en este dispositivo, como cada subida.",
@@ -1633,6 +1634,14 @@ export default {
     itemPictureTitle: "La imagen de tu análisis",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} creado",
+    itemPdf: "PDF",
+    itemCourt: "Documento judicial",
+    itemVisa: "Documento para el visado",
+    itemPdfPreview: "Vista previa gratis, {range}",
+    itemPdfFull: "PDF completo, {range}",
+    itemVoice: "Mensajes de voz",
+    itemVoiceTitle: "Transcritos a texto",
+    itemReplyTitle: "Ayuda para responder con todo el chat",
   },
   chatUpdate: {
     title: "Este es tu chat con {name}",

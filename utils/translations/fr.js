@@ -1234,6 +1234,7 @@ export default {
     chipReadings: "1 analyse | {n} analyses",
     chipQuestions: "1 question | {n} questions",
     chipPictures: "1 image | {n} images",
+    chipPdfs: "1 PDF | {n} PDF",
     addTitle: "Ajouter une conversation",
     addText:
       "Déposez un export de conversation. Il est enregistré sur cet appareil, comme chaque import.",
@@ -1269,6 +1270,14 @@ export default {
     itemPictureTitle: "L'image de votre analyse",
     itemWrapped: "Wrapped",
     itemWrappedTitle: "Wrapped {year} créé",
+    itemPdf: "PDF",
+    itemCourt: "Document pour le tribunal",
+    itemVisa: "Document pour le visa",
+    itemPdfPreview: "Aperçu gratuit, {range}",
+    itemPdfFull: "PDF complet, {range}",
+    itemVoice: "Messages vocaux",
+    itemVoiceTitle: "Transcrits en texte",
+    itemReplyTitle: "Aide à la réponse avec toute la conversation",
   },
   chatUpdate: {
     title: "C'est ta discussion avec {name}",

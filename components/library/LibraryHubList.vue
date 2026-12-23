@@ -122,6 +122,7 @@ function chips(chat: SavedChat) {
     counts.readings && t("hub.chipReadings", counts.readings),
     counts.questions && t("hub.chipQuestions", counts.questions),
     counts.pictures && t("hub.chipPictures", counts.pictures),
+    counts.pdfs && t("hub.chipPdfs", counts.pdfs),
     ...(chat.wrappedYears ?? []).map((year) => `Wrapped ${year}`),
   ].filter(Boolean) as string[];
 }

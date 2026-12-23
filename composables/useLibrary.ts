@@ -119,12 +119,25 @@ export interface LibrarySettings {
 /** One thing done with a saved chat, for the hub (utils/library/activity.js). */
 export interface ChatActivity {
   id: string;
-  kind: "upload" | "reading" | "coach" | "picture" | "wrapped";
-  /** When it happened; null where that wasn't kept (a Wrapped year). */
+  kind:
+    | "upload"
+    | "reading"
+    | "coach"
+    | "picture"
+    | "wrapped"
+    | "pdf"
+    | "court"
+    | "visa"
+    | "voice"
+    | "reply"
+    | "texting-first"
+    | "losing-interest";
+  /** When it happened; null where that wasn't kept (an old Wrapped year). */
   at: number | null;
   /** upload */
   first?: boolean;
   messages?: number;
+  /** upload, and the days a PDF covers */
   firstDate?: number | null;
   lastDate?: number | null;
   /** reading, and the reading a conversation or picture goes with */
@@ -136,7 +149,9 @@ export interface ChatActivity {
   /** picture */
   caption?: string | null;
   /** wrapped */
-  year?: number;
+  year?: number | null;
+  /** pdf, court, visa: the whole document, not the free preview */
+  full?: boolean;
 }
 
 /** One turn of a coach conversation (components/ai/AiCoach.vue), kept as JSON. */
@@ -615,7 +630,29 @@ export function useLibrary() {
   const setLastTool = (id: string, path: string) =>
     update(id, { lastTool: path });
 
+  /**
+   * Note that a tool made something from a chat, for the hub: the tool and a
+   * few plain facts, never the result's content. Nothing for a chat that is
+   * not saved, which the sample never is.
+   */
+  async function recordActivity(
+    chat: string | ChatMessage[] | null | undefined,
+    tool: ChatActivity["kind"],
+    detail: Record<string, string | number | null> = {},
+  ) {
+    try {
+      const id = typeof chat === "string" ? chat : await savedIdFor(chat);
+      if (!id) return;
+      await (
+        await library()
+      ).recordActivity(id, tool, detail, { now: Date.now() });
+    } catch (error) {
+      console.warn("Could not note what was made:", error);
+    }
+  }
+
   async function markWrapped(id: string, year: number) {
+    void recordActivity(id, "wrapped", { year });
     const chat = chatById(id);
     if (!chat || chat.wrappedYears?.includes(year)) return;
     await update(id, { wrappedYears: [...(chat.wrappedYears ?? []), year] });
@@ -942,6 +979,7 @@ export function useLibrary() {
     setMe,
     setLastTool,
     markWrapped,
+    recordActivity,
     activity,
     readings,
     addReading,

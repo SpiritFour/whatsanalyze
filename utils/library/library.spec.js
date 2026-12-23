@@ -26,6 +26,7 @@ import {
   parseBackup,
   readChat,
   readSettings,
+  recordActivity,
   revive,
   sameStream,
   saveChat,
@@ -467,6 +468,45 @@ describe("forgetting", () => {
     await forgetChat(chat.id);
     expect(await addArtifact(chat.id, "ai-reading", {})).toBeNull();
     expect(await keepArtifact(chat.id, "coach", "r", {})).toBeNull();
+  });
+});
+
+describe("what a tool made", () => {
+  test("is recorded with the chat: the tool and its facts, at that time", async () => {
+    const { chat } = await saveChat({ messages: syntheticChat() });
+    const detail = { version: "preview", firstDate: 1, lastDate: 2 };
+    await recordActivity(chat.id, "pdf", detail, { now: 1000 });
+    await recordActivity(chat.id, "wrapped", { year: 2026 }, { now: 2000 });
+
+    const kept = await listArtifacts(chat.id, "activity");
+    expect(kept.map((a) => a.data)).toEqual([
+      { tool: "wrapped", year: 2026 },
+      { tool: "pdf", ...detail },
+    ]);
+    expect(kept[1]).toMatchObject({ createdAt: 1000, updatedAt: 1000 });
+  });
+
+  test("made again, it stays one record and moves to now", async () => {
+    const { chat } = await saveChat({ messages: syntheticChat() });
+    await recordActivity(chat.id, "pdf", { version: "preview" }, { now: 1000 });
+    await recordActivity(chat.id, "pdf", { version: "preview" }, { now: 5000 });
+    await recordActivity(chat.id, "pdf", { version: "full" }, { now: 6000 });
+
+    const kept = await listArtifacts(chat.id, "activity");
+    expect(kept).toHaveLength(2);
+    expect(kept.find((a) => a.data.version === "preview")).toMatchObject({
+      createdAt: 1000,
+      updatedAt: 5000,
+    });
+  });
+
+  test("nothing is recorded for a chat that is not kept, and it goes with the chat", async () => {
+    const { chat } = await saveChat({ messages: syntheticChat() });
+    await recordActivity(chat.id, "voice");
+    await forgetChat(chat.id);
+    expect(await listArtifacts(chat.id)).toEqual([]);
+    expect(await recordActivity(chat.id, "voice")).toBeNull();
+    expect(await recordActivity("never-saved", "pdf")).toBeNull();
   });
 });
 
