@@ -3,14 +3,12 @@
  * (components/ai/AiFlow.vue): full screen on a phone, a dialog on bigger
  * screens. Back, the close button and Escape all return to the results,
  * where they were, without analyzing the chat again. In the flow the
- * question counts down to being sent, then the answer shows.
+ * question waits for an explicit processing choice.
  */
 const {
   analyzeChat,
   expect,
   expectAsked,
-  expectSending,
-  gaEvents,
   stubCallable,
   test,
 } = require("./fixtures");
@@ -28,7 +26,7 @@ const atAskAi = async (page) => {
   await page.locator("#ask-ai").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -80));
   // Every question in view, so a click doesn't scroll first.
-  await page.locator(".ask-ai__sent").scrollIntoViewIfNeeded();
+  await page.locator(".ask-ai__chips").scrollIntoViewIfNeeded();
   const y = await scrollY(page);
   expect(y).toBeGreaterThan(100);
   return y;
@@ -85,9 +83,7 @@ test.describe("the AI flow over the results", () => {
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
     await expect(page).toHaveURL(/\/\?ai=effort$/);
-    await expectSending(page, "Who puts more effort into this chat?", {
-      cancel: true,
-    });
+    await expectAsked(page, "Who puts more effort into this chat?");
   });
 
   test("closes with its close button and with Escape", async ({ page }) => {
@@ -112,9 +108,10 @@ test.describe("the AI flow over the results", () => {
     await expect.poll(() => scrollY(page)).toBe(y);
   });
 
-  test("opens again after a reload, and closes to the results", async ({
+  test("waits for a fresh choice after reload and reopening @ios", async ({
     page,
   }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
     await atAskAi(page);
     await page
       .getByRole("link", { name: "Who puts more effort into this chat?" })
@@ -122,11 +119,21 @@ test.describe("the AI flow over the results", () => {
     await expect(page.getByTestId("ai-flow")).toBeVisible();
 
     await page.reload();
-    await expectSending(page, "Who puts more effort into this chat?");
-    await page.getByTestId("ai-flow-close").click();
-    await expect(page.getByTestId("ai-flow")).toHaveCount(0);
+    const flow = page.getByTestId("ai-flow");
+    await expectAsked(page, "Who puts more effort into this chat?");
+    // Advance beyond the former countdown without making a processing choice.
+    await page.waitForTimeout(5500);
+    expect(calls).toHaveLength(0);
+
+    await flow.getByTestId("ai-flow-close").click();
+    await expect(flow).toHaveCount(0);
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator("#ask-ai")).toBeVisible();
+    await page
+      .getByRole("link", { name: "Who puts more effort into this chat?" })
+      .click();
+    await expectAsked(page, "Who puts more effort into this chat?");
+    await page.waitForTimeout(5500);
+    expect(calls).toHaveLength(0);
   });
 
   test("sends a new subscriber back to the AI page, where the preview is", async ({
@@ -139,6 +146,7 @@ test.describe("the AI flow over the results", () => {
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
     const flow = page.getByTestId("ai-flow");
+    await flow.locator("#ai-cloud .mode-card__btn").first().click();
     await expect(
       flow.locator("#ai-report").getByText("Weekend plans", { exact: true }),
     ).toBeVisible({ timeout: 15000 });
@@ -150,7 +158,7 @@ test.describe("the AI flow over the results", () => {
     );
   });
 
-  test("sends the question after the countdown and shows the answer @mobile", async ({
+  test("sends exactly once after choosing cloud AI @mobile", async ({
     page,
   }) => {
     const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
@@ -160,8 +168,9 @@ test.describe("the AI flow over the results", () => {
       .click();
 
     const flow = page.getByTestId("ai-flow");
-    await expectSending(page, "Who puts more effort into this chat?");
+    await expectAsked(page, "Who puts more effort into this chat?");
     expect(calls).toHaveLength(0);
+    await flow.locator("#ai-cloud .mode-card__btn").first().click();
     await expect(flow.getByText("Both of you, in turns.")).toBeVisible({
       timeout: 15000,
     });
@@ -171,44 +180,10 @@ test.describe("the AI flow over the results", () => {
     );
   });
 
-  test("sends nothing when cancelled or closed during the countdown", async ({
+  test("selecting a participant still requires a processing choice @mobile", async ({
     page,
   }) => {
     const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
-    await atAskAi(page);
-    const question = page.getByRole("link", {
-      name: "Who puts more effort into this chat?",
-    });
-
-    await question.click();
-    await expectSending(page, "Who puts more effort into this chat?", {
-      cancel: true,
-    });
-    await expectAsked(page, "Who puts more effort into this chat?");
-    const cancelled = (await gaEvents(page)).filter(
-      (e) => e.name === "ai_analysis_cancelled",
-    );
-    expect(cancelled).toHaveLength(1);
-    expect(cancelled[0].params).toMatchObject({
-      ai_question: "effort",
-      origin: "results",
-    });
-    expect(cancelled[0].params.seconds_left).toBeGreaterThan(0);
-
-    await page.getByTestId("ai-flow-close").click();
-    await question.click();
-    await expectSending(page, "Who puts more effort into this chat?");
-    await page.getByTestId("ai-flow-close").click();
-
-    // Past the countdown: nothing went out.
-    await page.waitForTimeout(6000);
-    expect(calls).toHaveLength(0);
-  });
-
-  test("asks who you are first when the question needs it, then counts down", async ({
-    page,
-  }) => {
-    await stubCallable(page, "analyzeChatAi", PREVIEW);
     await atAskAi(page);
     await page
       .getByRole("link", { name: "Is the other person into me?" })
@@ -216,12 +191,19 @@ test.describe("the AI flow over the results", () => {
 
     const flow = page.getByTestId("ai-flow");
     await expect(flow.locator("#ai-choose")).toBeVisible();
-    await expect(flow.locator("#ai-send")).toHaveCount(0);
+    const cloud = flow.locator("#ai-cloud .mode-card__btn").first();
+    await expect(cloud).toBeDisabled();
     await flow.locator("#ai-ask .chip").first().click();
-    await expectSending(page, "Is the other person into me?");
+    await expect(cloud).toBeEnabled();
+    await expect(flow.locator(".private-mode__toggle")).toBeVisible();
+    await page.waitForTimeout(5500);
+    expect(calls).toHaveLength(0);
+    await cloud.click();
+    await expect(flow.getByText("Both of you, in turns.")).toBeVisible();
+    expect(calls).toHaveLength(1);
   });
 
-  test("counts down no more once they change the question or add context", async ({
+  test("does not send after changing the question or adding context", async ({
     page,
   }) => {
     const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
@@ -232,8 +214,7 @@ test.describe("the AI flow over the results", () => {
     const flow = page.getByTestId("ai-flow");
     const person = flow.locator("#ai-ask .chip").first();
 
-    // Another question picked while it waits for who they are: one that
-    // doesn't need it, so nothing is waiting any more, but nothing counts.
+    // Switching to a question that needs no participant still must not send.
     await into.click();
     await flow
       .locator("#ai-ask .chip", {
@@ -241,19 +222,17 @@ test.describe("the AI flow over the results", () => {
       })
       .click();
     await expect(flow.locator("#ai-choose")).toBeVisible();
-    await expect(flow.locator("#ai-send")).toHaveCount(0);
     await page.getByTestId("ai-flow-close").click();
 
     // Context typed before saying who they are
     await into.click();
     await flow.locator("#ai-background").fill("We met last summer.");
     await person.click();
-    await expect(flow.locator("#ai-send")).toHaveCount(0);
     await expect(flow.locator("#ai-background")).toHaveValue(
       "We met last summer.",
     );
 
-    // Past the countdown: nothing went out.
+    // Longer than the former countdown: nothing went out.
     await page.waitForTimeout(6000);
     expect(calls).toHaveLength(0);
   });

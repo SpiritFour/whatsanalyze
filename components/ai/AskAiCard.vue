@@ -18,12 +18,6 @@
         {{ t(id === "custom" ? "toolsAi.askCustom" : `toolsAi.ask_${id}`) }}
       </NuxtLink>
     </div>
-    <!-- Picking a question sends it (components/ai/AiFlow.vue), after a
-         countdown that can be cancelled: said before the pick. -->
-    <p class="ask-ai__sent">
-      <AppIcon name="mdi-shield-lock-outline" size="16" color="#21a68d" />
-      {{ t("askAiCard.sent") }}
-    </p>
   </div>
 </template>
 
@@ -80,15 +74,6 @@ function handOver() {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 1rem;
-  }
-
-  &__sent {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
-    margin: 0.85rem 0 0;
-    font-size: 0.85rem;
-    color: #4a5568;
   }
 
   &__chip {

@@ -314,7 +314,7 @@ test.describe("continue where you left off", () => {
       .poll(async () => (await seen()).map((e) => e.name))
       .toEqual(["ai_report_viewed", "ai_report_read_to_end"]);
 
-    // Back from subscribing: the full reading that re-runs says so.
+    // Checkout restores the preview; only a new Cloud choice starts the full reading.
     await stubCallable(page, "getCheckoutSession", {
       mode: "subscription",
       payment_status: "paid",
@@ -323,7 +323,7 @@ test.describe("continue where you left off", () => {
     });
     await stubCallable(page, "verifySubscription", activeSubscription());
     await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
-    await stubCallable(page, "analyzeChatAi", {
+    const cloud = await stubCallable(page, "analyzeChatAi", {
       insights,
       remaining: 4,
       limit: 10,
@@ -332,7 +332,17 @@ test.describe("continue where you left off", () => {
       `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
     );
     await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    const fullReport = report.getByTestId("ai-full-report-cloud");
+    await expect(fullReport).toBeVisible();
+    await expect(report.locator(".report-card--locked")).toHaveCount(7);
+    await report.locator(".report-disclaimer").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2000); // past READ_TO_END_MS
+    expect(cloud).toHaveLength(0);
+    expect(await seen()).toEqual([]);
+
+    await fullReport.click();
     await expect(report.locator(".library-readings__item")).toHaveCount(2);
+    expect(cloud).toHaveLength(1);
     await report.locator(".report-disclaimer").scrollIntoViewIfNeeded();
     const full = { ai_mode: "cloud", preview: false, after_upgrade: true };
     await expect
@@ -348,6 +358,7 @@ test.describe("continue where you left off", () => {
     const later = await context.newPage();
     await stubCallable(later, "getAiAllowance", { remaining: 4, limit: 10 });
     await stubCallable(later, "verifySubscription", activeSubscription());
+    const reopened = await stubCallable(later, "analyzeChatAi", { insights });
     await later.goto("/tools/ai-chat-analyzer/");
     await later
       .locator(".library-chats")
@@ -363,6 +374,7 @@ test.describe("continue where you left off", () => {
       (await gaEvents(later)).filter((e) => e.name.startsWith("ai_report_")),
     ).toEqual([]);
     await expect(later.getByText("Did this feel true?")).toBeVisible();
+    expect(reopened).toHaveLength(0);
   });
 
   test("keeps every reading and the coach conversation with the saved chat", async ({
@@ -379,7 +391,7 @@ test.describe("continue where you left off", () => {
     const report = page.locator("#ai-report");
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
 
-    // Subscribed: the full report runs, and both readings are kept.
+    // Subscribing restores the preview, but a fresh choice runs the full report.
     await stubCallable(page, "getCheckoutSession", {
       mode: "subscription",
       payment_status: "paid",
@@ -397,6 +409,12 @@ test.describe("continue where you left off", () => {
       `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
     );
     await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+    const fullReport = report.getByTestId("ai-full-report-cloud");
+    await expect(fullReport).toBeVisible();
+    await expect(report.locator(".report-card--locked")).toHaveCount(7);
+    expect(full).toHaveLength(0);
+
+    await fullReport.click();
     await expect(report.getByText("Food", { exact: true })).toBeVisible();
     const readings = report.locator(".library-readings__item");
     await expect(readings).toHaveCount(2);

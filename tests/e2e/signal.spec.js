@@ -6,13 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const JSZip = require("jszip");
-const {
-  expect,
-  expectAnalysis,
-  expectAsked,
-  expectSending,
-  test,
-} = require("./fixtures");
+const { expect, expectAnalysis, expectAsked, test } = require("./fixtures");
 
 // The export the importer suite checks (tests/fixtures/importers/signal).
 const EXPORT = path.join(
@@ -156,9 +150,6 @@ test.describe("a Signal export", () => {
       // The AI flow opens over the results, with the same chat.
       await expect(page).toHaveURL(/signal-chat-analyzer\/\?ai=effort$/);
       const flow = page.getByTestId("ai-flow");
-      await expectSending(page, "Who puts more effort into this chat?", {
-        cancel: true,
-      });
       await expectAsked(page, "Who puts more effort into this chat?");
       await flow
         .getByRole("button", { name: "Change the question or add context" })
@@ -171,9 +162,6 @@ test.describe("a Signal export", () => {
 
       if (entry === "Ask AI") {
         await page.reload();
-        await expectSending(page, "Who puts more effort into this chat?", {
-          cancel: true,
-        });
         await expectAsked(page, "Who puts more effort into this chat?");
         await flow
           .getByRole("button", { name: "Change the question or add context" })
