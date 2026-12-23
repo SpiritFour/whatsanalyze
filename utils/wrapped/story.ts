@@ -41,6 +41,16 @@ export interface StoryContext {
    * their own story; null on someone else's story or the sample.
    */
   pictureArm?: ComputedRef<string | null>;
+  /** The AI slides on the reader's own story (utils/wrapped/aiSlides.ts). */
+  ai?: {
+    /** Pro or Ultra: made with their login, nothing to buy. */
+    subscribed: ComputedRef<boolean>;
+    /** Already paid for this story. */
+    purchased: () => boolean;
+    make: () => void;
+    /** Keeps what the slides are made from; false when the chat is gone. */
+    prepare: () => Promise<boolean>;
+  };
   /**
    * Who the reader is in their own chat, so the story marks them as "you".
    * Answered in the upload box ("Which one is you?"); never for a shared

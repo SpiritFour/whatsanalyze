@@ -10,7 +10,9 @@ import {
   ultraPriceId,
   ultraUpgradeCouponId,
   validateOrigin,
+  wrappedPriceId,
 } from "./common";
+import { WRAPPED_PRODUCT } from "./wrappedPurchase";
 import { lookupSubscription } from "./verifySubscription";
 import * as logger from "firebase-functions/logger";
 import { analyticsMetadata, type CheckoutAnalytics } from "./checkoutMetadata";
@@ -18,6 +20,8 @@ import { analyticsMetadata, type CheckoutAnalytics } from "./checkoutMetadata";
 interface CreateCheckoutSessionRequest {
   priceId?: string;
   mode?: "subscription" | "payment";
+  /** What a one-time payment buys; the full PDF unless "wrapped". */
+  product?: "pdf" | "wrapped";
   /** Which subscription; Pro unless "ultra". */
   plan?: "pro" | "ultra";
   /**
@@ -52,15 +56,16 @@ export const createCheckoutSession = onCall(
     // this endpoint, and access is granted per paid invoice regardless of what
     // was paid, so a caller picking the price picks what Pro costs.
     const ultra = mode === "subscription" && data.plan === "ultra";
+    const wrapped = mode === "payment" && data.product === "wrapped";
     const price =
       mode === "payment"
-        ? oneTimePriceId.value()
+        ? (wrapped ? wrappedPriceId : oneTimePriceId).value()
         : ultra
           ? ultraPriceId.value()
           : proPriceId.value();
 
     if (!price) {
-      logger.error("No price configured for checkout mode", { mode });
+      logger.error("No price configured for checkout mode", { mode, wrapped });
       throw new HttpsError("failed-precondition", "No price configured.");
     }
 
@@ -114,6 +119,8 @@ export const createCheckoutSession = onCall(
       ensureSameOrigin(data.cancelUrl, origin, "cancelUrl") || defaultCancelUrl;
 
     const metadata = analyticsMetadata(data.analytics);
+    // For the webhook, and so the PDF's unlock can turn this session down.
+    if (wrapped) metadata.product = WRAPPED_PRODUCT;
 
     try {
       const session = await stripe.checkout.sessions.create({

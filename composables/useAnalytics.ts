@@ -15,6 +15,7 @@ import {
   CURRENCY,
   INTRO_PRICE,
   ONE_TIME_PRICE,
+  WRAPPED_AI_PRICE,
   ULTRA_INTRO_PRICE,
   ULTRA_UPGRADE_PRICE,
 } from "~/utils/pricing";
@@ -146,6 +147,13 @@ export const ITEM_FULL_PDF: AnalyticsItem = {
   item_id: "full_chat_pdf",
   item_name: "Full Chat PDF",
   price: ONE_TIME_PRICE,
+  quantity: 1,
+};
+
+export const ITEM_WRAPPED_AI: AnalyticsItem = {
+  item_id: "wrapped_ai_slides",
+  item_name: "Wrapped AI Slides",
+  price: WRAPPED_AI_PRICE,
   quantity: 1,
 };
 
@@ -1226,6 +1234,25 @@ export const analyticsWrapped = {
       duration_ms: Math.round(durationMs),
       from,
       reason,
+    });
+  },
+
+  /**
+   * The AI slides (utils/wrapped/aiSlides.ts): the offer was on screen, they
+   * were started, and how that ended. `mode`: with a login or bought once.
+   */
+  aiSlides(
+    step: "offered" | "started" | "ready" | "failed",
+    mode?: "pro" | "purchase",
+    reason?: string,
+    durationMs?: number,
+  ) {
+    trackEvent("wrapped_ai_slides", {
+      step,
+      mode,
+      reason,
+      duration_ms:
+        durationMs === undefined ? undefined : Math.round(durationMs),
     });
   },
 

@@ -27,6 +27,7 @@ export { sendQueuedMail } from "./sendMail";
 
 export { analyzeChatAi, coachChatAi, getAiAllowance } from "./ai/analyzeChatAi";
 export { createShareImage } from "./ai/shareImage";
+export { createWrappedSlides } from "./ai/wrappedSlides";
 export {
   publishSharePicture,
   sharePicture,

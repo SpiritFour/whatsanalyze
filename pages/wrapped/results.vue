@@ -26,7 +26,12 @@
       class="mb-4"
     />
 
-    <WrappedStoryCarousel v-if="result" :slides="slides" :duration="6500" />
+    <WrappedStoryCarousel
+      v-if="result"
+      :slides="slides"
+      :duration="6500"
+      :start-at="startAt"
+    />
 
     <!-- Without an analysis the carousel used to play all eleven slides empty —
        an emoji card with two quote marks and nothing between them, a dangling
@@ -34,7 +39,11 @@
     <div v-else-if="isEmpty" class="no-story" data-testid="wrapped-empty">
       <div class="no-story__copy">
         <h1 class="no-story__title">{{ t("results.status.emptyTitle") }}</h1>
-        <p class="no-story__text">{{ t("results.status.emptyText") }}</p>
+        <!-- Paid for the AI slides, but this tab has no story any more. -->
+        <p v-if="paidWithoutStory" class="no-story__text" role="status">
+          {{ t("results.story.ai.saved") }}
+        </p>
+        <p v-else class="no-story__text">{{ t("results.status.emptyText") }}</p>
         <LandingButton
           :to="localePath(wrappedLandingLocation(route.query.messenger))"
         >
@@ -66,7 +75,6 @@ import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
 import { useI18n } from "vue-i18n";
-import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { useWrappedSample } from "~/composables/useWrappedSample";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
@@ -98,7 +106,23 @@ import SoftSide from "~/components/wrapped/Stories/SoftSide.vue";
 import LeftOnRead from "~/components/wrapped/Stories/LeftOnRead.vue";
 import Chemistry from "~/components/wrapped/Stories/Chemistry.vue";
 import Stuff from "~/components/wrapped/Stories/Stuff.vue";
+import AiAwards from "~/components/wrapped/Stories/AiAwards.vue";
+import AiChapters from "~/components/wrapped/Stories/AiChapters.vue";
+import AiForecast from "~/components/wrapped/Stories/AiForecast.vue";
 import Finale from "~/components/wrapped/Stories/Finale.vue";
+import { useSubscriptionStore } from "~/stores/subscription";
+import {
+  aiSlidesState,
+  makeSlides,
+  openStorySlides,
+  prepareSample,
+  rememberSlidesPurchase,
+  slidesPurchase,
+} from "~/utils/wrapped/aiSlides";
+import {
+  analyticsEcommerce,
+  analyticsWrapped,
+} from "~/composables/useAnalytics";
 
 definePageMeta({
   layout: "wrapped",
@@ -129,6 +153,12 @@ const shareLoading = ref(false);
 const shareErrorKey = ref<string | null>(null);
 const shareErrorMessage = computed(() =>
   shareErrorKey.value ? t(shareErrorKey.value) : "",
+);
+
+// Off on the live site for now (nuxt.config.js).
+const { wrappedAi } = useRuntimeConfig().public;
+const aiOffered = computed(
+  () => !!wrappedAi && !isSharedStory.value && !isSample.value,
 );
 
 // Nothing to tell a story about: no analysis in the store, and no share link
@@ -178,6 +208,9 @@ provide(STORY_CONTEXT, {
   },
   get pictureArm() {
     return ownArm;
+  },
+  get ai() {
+    return ai;
   },
   get me() {
     return reader;
@@ -264,6 +297,16 @@ const slides = computed<StorySlide[]>(() => {
   }
   if (months.some((perMonth) => Object.keys(perMonth).length)) {
     add("Rhythm", Rhythm, { duration: 8000 });
+  }
+  // The AI's slides, or what they are and cost, after everything that is
+  // free. Only on the reader's own story.
+  if (highlights && aiOffered.value) {
+    const ready = aiSlidesState.value === "ready";
+    add("AiAwards", AiAwards, { duration: 14000 });
+    if (ready) {
+      add("AiChapters", AiChapters, { duration: 14000 });
+      add("AiForecast", AiForecast, { duration: 12000 });
+    }
   }
   add("Finale", Finale);
   return list;
@@ -370,6 +413,82 @@ const picture = {
     if (granted) drawPicture();
   },
 };
+
+// The AI slides (utils/wrapped/aiSlides.ts), for Pro or bought once.
+const subscriptionStore = useSubscriptionStore();
+const { isSubscriptionValid } = storeToRefs(subscriptionStore);
+const highlightsNow = () => result.value?.getHighlights ?? null;
+const runSlides = (bought = false) => {
+  const highlights = highlightsNow();
+  if (!highlights || !ownStory.value) return;
+  const { getEmail: email, getSubscriptionId: subscriptionId } =
+    subscriptionStore;
+  // Just paid for: use that, even with a login.
+  const login =
+    !bought && isSubscriptionValid.value && email && subscriptionId
+      ? { email, subscriptionId }
+      : null;
+  void makeSlides(
+    $functions,
+    highlights,
+    locale.value,
+    login,
+    onDevice.chat,
+    bought,
+  );
+};
+const ai = {
+  subscribed: computed(() => isSubscriptionValid.value),
+  purchased: () => !!slidesPurchase(highlightsNow()),
+  make: () => runSlides(),
+  prepare: async () => {
+    const highlights = highlightsNow();
+    return !!highlights && !!(await prepareSample(highlights, onDevice.chat));
+  },
+};
+if (import.meta.client) {
+  watch(
+    result,
+    () => {
+      const highlights = highlightsNow();
+      if (highlights && ownStory.value) openStorySlides(highlights);
+    },
+    { immediate: true },
+  );
+}
+// Back from Stripe, paid or not: on to the slide the checkout began on.
+// Watched, not read once: this prerendered page starts without its query,
+// which comes back only after hydration.
+const startAt = ref("");
+const paid = ref(false);
+const paidWithoutStory = computed(() => paid.value && isEmpty.value);
+if (import.meta.client) {
+  watch(
+    () => [route.query.wrapped_session, route.query.wrapped_ai],
+    ([session, back]) => {
+      if (typeof session === "string" && session) {
+        // The query can come back once more while the page hydrates.
+        if (paid.value) return;
+        startAt.value = "AiAwards";
+        paid.value = true;
+        rememberSlidesPurchase(session);
+        runSlides(true);
+      } else if (back === "back") {
+        startAt.value = "AiAwards";
+        analyticsEcommerce.checkoutCancelled("wrapped_ai");
+      } else {
+        return;
+      }
+      // Not left in the address: a reload would run it again, and the session
+      // is the proof of payment.
+      const query = { ...route.query };
+      delete query.wrapped_session;
+      delete query.wrapped_ai;
+      router.replace({ query, hash: route.hash });
+    },
+    { immediate: true },
+  );
+}
 
 // Who the reader is, as they answered "Which one is you?" in the upload box,
 // so the slides can mark them as "you". Never on a shared story or the

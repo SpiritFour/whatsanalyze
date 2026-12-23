@@ -728,6 +728,30 @@
         "edited": "{count} mensagem editada | {count} mensagens editadas",
         "deletedOne": "Foi {name} que a apagou.",
         "deletedAllBy": "Todas apagadas por {name}."
+      },
+      "ai": {
+        "eyebrow": "Escrito pela IA",
+        "title": "E o prémio vai para…",
+        "awardsFor": "Um prémio para {names}",
+        "awardsAll": "Um prémio para cada pessoa do chat",
+        "chapters": "{year} em capítulos",
+        "gag": "A vossa piada recorrente",
+        "forecast": "A previsão para {year}",
+        "buy": "Desbloquear por {price}",
+        "oneTime": "Um único pagamento por este Wrapped. Sem subscrição.",
+        "pro": "Incluído no Pro",
+        "make": "Escrever as minhas páginas com IA",
+        "retry": "Tentar de novo",
+        "consent": "Para isto, excertos anonimizados do teu chat vão para a OpenAI: os nomes passam a “Person A” e os números e links são removidos. Não os guardamos.",
+        "working": "O júri está a ler o teu chat…",
+        "workingText": "Demora um momento.",
+        "failed": "As páginas com IA não funcionaram desta vez. Tentar de novo não custa nada.",
+        "used": "Esta compra já foi totalmente usada.",
+        "limit": "Já usaste todas as tuas análises com IA de hoje. Volta amanhã.",
+        "unpaid": "Não conseguimos confirmar o pagamento.",
+        "noChat": "O teu chat já não está neste navegador. Carrega-o de novo para obteres as páginas com IA.",
+        "checkoutFailed": "A página de pagamento não abriu. Tenta de novo.",
+        "saved": "Carrega de novo o mesmo chat para obteres as páginas com IA que pagaste."
       }
     }
   },

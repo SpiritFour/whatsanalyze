@@ -90,7 +90,7 @@ function chatSoon(ms = 6000): Promise<ChatMessage[] | null> {
  * seconds at most; otherwise, after a reload, the chat saved on this device,
  * if it is this story's. Null draws the picture from the roles alone.
  */
-async function storyMessages(
+export async function storyMessages(
   data: Highlights,
   savedChat?: () => Promise<ChatMessage[] | null>,
 ): Promise<ChatMessage[] | null> {

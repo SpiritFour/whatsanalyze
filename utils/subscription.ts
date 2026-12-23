@@ -57,6 +57,8 @@ export const getSubscriptionParams = () => {
 export const fetchSubscriptionCheckoutUrl = async (options?: {
   priceId?: string;
   mode?: "subscription" | "payment";
+  /** What a one-time payment buys; the full PDF unless "wrapped". */
+  product?: "wrapped";
   successUrl?: string;
   cancelUrl?: string;
   /** The page the checkout started from, as begin_checkout's source_page. */
@@ -75,8 +77,10 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
       : config.public.stripePriceId;
 
   const response = await createCheckoutSession({
-    priceId: options?.priceId || defaultPriceId,
+    // Wrapped's price is only known to the function.
+    priceId: options?.product ? undefined : options?.priceId || defaultPriceId,
     mode: options?.mode || "subscription",
+    product: options?.product,
     plan: options?.plan,
     email: options?.email,
     subscriptionId: options?.subscriptionId,
@@ -115,6 +119,24 @@ export const fetchWrappedCheckoutUrl = async (
       "/wrapped/subscription/success",
     )}?session_id={CHECKOUT_SESSION_ID}`,
     cancelUrl: `${origin}${localePath("/wrapped/subscription/canceled")}`,
+    sourcePage,
+  });
+};
+
+/**
+ * Wrapped's AI slides, bought once. Both ways back lead to the story, on the
+ * slide they were bought from (pages/wrapped/results.vue).
+ */
+export const fetchWrappedSlidesCheckoutUrl = async (
+  resultsPath: string,
+  sourcePage?: string,
+): Promise<string | undefined> => {
+  const back = `${window.location.origin}${resultsPath}`;
+  return fetchSubscriptionCheckoutUrl({
+    mode: "payment",
+    product: "wrapped",
+    successUrl: `${back}?wrapped_session={CHECKOUT_SESSION_ID}`,
+    cancelUrl: `${back}?wrapped_ai=back`,
     sourcePage,
   });
 };

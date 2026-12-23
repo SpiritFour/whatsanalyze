@@ -14,6 +14,9 @@ export const CURRENCY = "EUR";
 /** The full chat PDF, bought once. */
 export const ONE_TIME_PRICE = 7.99;
 
+/** Wrapped's AI slides, bought once for one story: WRAPPED_PRICE_ID. */
+export const WRAPPED_AI_PRICE = 0.99;
+
 /** What the one-time PDF is discounted from. */
 export const ONE_TIME_LIST_PRICE = 15;
 

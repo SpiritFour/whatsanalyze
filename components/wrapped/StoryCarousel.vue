@@ -42,7 +42,10 @@
              leave before rendering the next, and a burst of taps left it
              showing a stale slide with nothing on it. -->
         <transition name="story-fade">
-          <div :key="activeIndex" class="w-full h-full">
+          <div
+            :key="slides[activeIndex]?.name ?? activeIndex"
+            class="w-full h-full"
+          >
             <component
               :is="slides[activeIndex].component"
               v-if="slides[activeIndex]"
@@ -79,6 +82,14 @@ const props = defineProps({
     type: Number,
     default: 6000,
   },
+  /**
+   * The slide to open on, by name; the first one unless it is there. Set
+   * later, the story jumps to it.
+   */
+  startAt: {
+    type: String,
+    default: "",
+  },
   // Off unless asked for: a story that stops whenever the pointer rests on
   // it never plays on a computer. Holding pauses it, as on a phone.
   pauseOnHover: {
@@ -87,7 +98,9 @@ const props = defineProps({
   },
 });
 
-const activeIndex = ref(0);
+const indexOf = (name?: string) =>
+  props.slides.findIndex((slide) => slide.name === name);
+const activeIndex = ref(Math.max(0, indexOf(props.startAt || undefined)));
 const progress = ref(0);
 // Everything that is holding the story right now: the pointer resting on it,
 // a finger held down, a slide waiting for a guess.
@@ -257,6 +270,16 @@ function progressStyle(index: number) {
   return { transform: `scaleX(${progress.value})` };
 }
 
+// Slides can join while the story plays (the AI's, once written): stay on the
+// one that is on screen. Before the count's own watcher, which would restart.
+watch(
+  () => props.slides,
+  (now, before) => {
+    const at = indexOf(before[activeIndex.value]?.name);
+    if (at >= 0) activeIndex.value = at;
+  },
+);
+
 watch(
   storyCount,
   (count) => {
@@ -277,17 +300,28 @@ watch(
   { immediate: true },
 );
 
+watch(
+  () => props.startAt,
+  (name) => {
+    const at = indexOf(name);
+    if (name && at >= 0) goTo(at);
+  },
+);
+
 // Each slide under its own name: the list is built from what a chat has to
 // show (pages/wrapped/results.vue), so an index alone says nothing.
 function trackSlide(index: number) {
   const slideName = props.slides[index]?.name || `Slide${index}`;
   analyticsWrapped.slideView(slideName, index);
 }
-watch(activeIndex, trackSlide);
+watch(
+  () => props.slides[activeIndex.value]?.name,
+  () => trackSlide(activeIndex.value),
+);
 
 onMounted(() => {
   startLoop();
-  trackSlide(0);
+  trackSlide(activeIndex.value);
   window.addEventListener("keydown", onKey);
   document.addEventListener("visibilitychange", onVisibility);
 });

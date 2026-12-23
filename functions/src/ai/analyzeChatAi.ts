@@ -89,7 +89,13 @@ const aiUltraModelPerDay = defineInt("AI_ULTRA_MODEL_PER_DAY", { default: 3 });
 const aiUltraModelDailyLimit = defineInt("AI_ULTRA_MODEL_DAILY_LIMIT", {
   default: 100,
 });
-const dailyLimit = ({ plan, internal }: { plan: Plan; internal?: boolean }) =>
+export const dailyLimit = ({
+  plan,
+  internal,
+}: {
+  plan: Plan;
+  internal?: boolean;
+}) =>
   internal
     ? INTERNAL_DAILY_LIMIT
     : (plan === "ultra" ? aiUltraDailyLimit : aiDailyLimit).value();
@@ -435,7 +441,7 @@ export const getAiAllowance = onCall(
  * Take one from today's allowance or throw what the page shows for it.
  * Shared by the report and every coach turn: both cost a model call.
  */
-async function spendAllowance(
+export async function spendAllowance(
   allowanceId: string,
   limit: number,
   kind: "report" | "coach",

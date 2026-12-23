@@ -7,6 +7,11 @@ export const stripeWebhookSecret = defineSecret("STRIPE_WEBHOOK_SECRET");
 export const stripePublishableKey = defineString("STRIPE_PUBLISHABLE_KEY");
 export const proPriceId = defineString("PRO_PRICE_ID");
 export const oneTimePriceId = defineString("ONE_TIME_PRICE_ID");
+// Wrapped's AI slides, bought once (WRAPPED_AI_PRICE in utils/pricing.ts).
+// Empty: not sold, and no session unlocks them.
+export const wrappedPriceId = defineString("WRAPPED_PRICE_ID", {
+  default: "",
+});
 // Stripe coupon that turns the recurring PRO_PRICE_ID into the advertised
 // reduced first month. Trial Offers configured on the product cannot be
 // attached to a Checkout Session, so the intro price is a first-invoice

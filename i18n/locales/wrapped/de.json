@@ -728,6 +728,30 @@
         "edited": "{count} bearbeitete Nachricht | {count} bearbeitete Nachrichten",
         "deletedOne": "{name} hat sie gelöscht.",
         "deletedAllBy": "Alle von {name}."
+      },
+      "ai": {
+        "eyebrow": "Von der KI geschrieben",
+        "title": "Und der Preis geht an …",
+        "awardsFor": "Ein Preis für {names}",
+        "awardsAll": "Ein Preis für alle im Chat",
+        "chapters": "{year} in Kapiteln",
+        "gag": "Euer Running Gag",
+        "forecast": "Die Prognose für {year}",
+        "buy": "Für {price} freischalten",
+        "oneTime": "Einmal zahlen für dieses Wrapped. Kein Abo.",
+        "pro": "In Pro enthalten",
+        "make": "KI-Seiten schreiben lassen",
+        "retry": "Nochmal versuchen",
+        "consent": "Dafür gehen anonymisierte Auszüge aus eurem Chat an OpenAI: Namen werden zu „Person A“, Telefonnummern und Links fallen weg. Wir speichern sie nicht.",
+        "working": "Die Jury liest euren Chat …",
+        "workingText": "Das dauert einen Moment.",
+        "failed": "Die KI-Seiten haben diesmal nicht geklappt. Ein neuer Versuch kostet nichts.",
+        "used": "Dieser Kauf ist aufgebraucht.",
+        "limit": "Du hast deine KI-Analysen für heute aufgebraucht. Komm morgen wieder.",
+        "unpaid": "Wir konnten die Zahlung nicht bestätigen.",
+        "noChat": "Dein Chat ist nicht mehr in diesem Browser. Lade ihn nochmal hoch, um die KI-Seiten zu bekommen.",
+        "checkoutFailed": "Die Kasse hat sich nicht geöffnet. Bitte versuch es nochmal.",
+        "saved": "Lade denselben Chat nochmal hoch, um die bezahlten KI-Seiten zu bekommen."
       }
     }
   },

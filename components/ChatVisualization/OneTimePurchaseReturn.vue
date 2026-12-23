@@ -221,6 +221,13 @@ export default {
         });
         const session = res.data;
 
+        // Another one-time product (Wrapped's AI slides) is not this PDF.
+        if (session?.product) {
+          console.warn("Checkout session bought something else");
+          this.delivery = null;
+          return;
+        }
+
         if (session?.payment_status !== "paid") {
           console.warn(
             "Checkout session is not paid:",
