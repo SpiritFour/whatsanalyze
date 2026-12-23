@@ -63,6 +63,7 @@ import {
   peopleOf,
   useWhoAreYou,
 } from "~/composables/useWhoAreYou";
+import { useChatUpdate } from "~/composables/useChatUpdate";
 
 const { t } = useI18n();
 import {
@@ -180,6 +181,7 @@ const shownChat = shallowRef<{
 const sharedChat = useSharedChat();
 const library = useLibrary();
 const whoAreYou = useWhoAreYou();
+const chatUpdate = useChatUpdate();
 
 /** The reader as saved with this chat, for a chat that isn't asked again. */
 async function savedMe(messages: ParsedChat["messages"]) {
@@ -264,9 +266,12 @@ async function processInput(
   errorMessage.value = null;
 
   try {
-    const parsed = Array.isArray(fileOrText)
+    const upload = Array.isArray(fileOrText)
       ? await parseSharedFiles(fileOrText)
       : await parseChatFile(fileOrText);
+    // A newer export of a saved chat: asked whether to add it to that chat,
+    // which is then the chat shown and kept.
+    const parsed = sample ? upload : await chatUpdate.offer(upload, surface);
     if (keepsUpload) {
       if (parsed.messenger && parsed.messenger !== "whatsapp") {
         await saveSelectedMedia(

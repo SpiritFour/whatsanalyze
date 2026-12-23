@@ -1478,6 +1478,15 @@ export default {
     textReply: "這樣回覆才會以你的身分寫。只存在這部裝置上。",
     skip: "略過",
   },
+  chatUpdate: {
+    title: "這是你和 {name} 的聊天",
+    text: "自 {date} 起有 {count} 則新訊息。 | 自 {date} 起有 {count} 則新訊息。",
+    kept: "你的分析、對話和圖片都會保留。",
+    renamed:
+      "「{name}」就是已儲存聊天中的「{saved}」：同一個人，並沿用該名稱。",
+    update: "更新 {name}",
+    separate: "另存為獨立的聊天",
+  },
   library: {
     saved: "已儲存在這台裝置上",
     dontKeep: "不保留",

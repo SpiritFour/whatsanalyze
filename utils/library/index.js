@@ -37,6 +37,7 @@ export {
   forgetChats,
   listChats,
   findSavedChat,
+  findUpdate,
   matchSavedChat,
   newId,
   openChat,
@@ -45,8 +46,10 @@ export {
   sameStream,
   saveChat,
   updateChat,
+  updateSavedChat,
   writeMessages,
 } from "./chats";
+export { mergeMessages } from "./merge";
 export {
   addArtifact,
   keepArtifact,

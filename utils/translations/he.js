@@ -1521,6 +1521,14 @@ export default {
     textReply: "כדי שהתשובה תיכתב כשלך. נשמר רק במכשיר הזה.",
     skip: "דלג",
   },
+  chatUpdate: {
+    title: "זה הצ'אט שלך עם {name}",
+    text: "הודעה חדשה {count} מאז {date}. | {count} הודעות חדשות מאז {date}.",
+    kept: "הניתוחים, השיחות והתמונות שלך נשארים.",
+    renamed: "“{name}” הוא “{saved}” בצ'אט השמור: אותו אדם, והשם הזה נשמר.",
+    update: "עדכון {name}",
+    separate: "לשמור כצ'אט נפרד",
+  },
   library: {
     saved: "נשמר במכשיר הזה",
     dontKeep: "לא לשמור",
