@@ -8,7 +8,9 @@
  * English, in placeholders, and the same for every turn about one chat, so
  * it sits in the cached part of the prompt (insights.ts buildCoachPrompt).
  */
+import { MIN_ROW_RECENT } from "../chartFacts.js";
 import { chatFacts } from "../onDevice/facts.js";
+import { lately } from "../readingFacts.js";
 
 /** Whatever fits the cloud's field; insights.ts MAX_COACH_FACTS_CHARS. */
 const MAX_FACTS_CHARS = 4_000;
@@ -43,9 +45,27 @@ export function duration(ms) {
 export function factLines(messages, aliases, counts = null) {
   if (!messages.length) return "";
   const f = chatFacts(messages, aliases, counts);
+  // The reading's rule: hardly anything lately to hold against before.
+  const { cut, thin, faded } = lately(messages);
+  const quiet = cut > 0 && thin;
+  // "Early" and "lately" below are the chat's first and last third.
+  const thirds = !quiet && Math.floor(f.messages / 3) >= MIN_ROW_RECENT;
   const lines = [
     `${f.messages} text messages from ${day(f.first)} to ${day(f.last)}, in ${f.conversations} conversations.`,
-    `Messages a week: ${f.perWeek.toFixed(1)} on average, ${f.recentPerWeek.toFixed(1)} in the last 90 days.`,
+    `Messages a week: ${f.perWeek.toFixed(1)} on average${
+      quiet && !faded
+        ? ""
+        : `, ${f.recentPerWeek.toFixed(1)} in the last 90 days`
+    }.`,
+    ...(quiet
+      ? [
+          `Only a few messages came in the last 90 days, too few to compare with before${
+            faded
+              ? ", but for the fall in messages itself. All other numbers here are"
+              : ". All numbers here are"
+          } for the whole chat. If asked how replies, starts, warmth or effort changed lately, say plainly that there is too little recent chat to tell, and don't make a trend of a few messages.`,
+        ]
+      : []),
   ];
   for (const p of f.people.slice(0, MAX_PEOPLE)) {
     const reply = duration(p.avgReplyMs ?? p.replyMedianMs);
@@ -58,7 +78,7 @@ export function factLines(messages, aliases, counts = null) {
       ...(reply
         ? [
             `replies in ${reply}${p.avgReplyMs ? " on average" : " (median)"}${
-              early && late && early !== late
+              thirds && early && late && early !== late
                 ? `, ${early} early in the chat and ${late} lately`
                 : ""
             }`,

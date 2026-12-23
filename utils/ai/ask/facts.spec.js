@@ -43,6 +43,54 @@ describe("factLines", () => {
     );
   });
 
+  describe("too few messages in the last 90 days", () => {
+    const DAY = 1440 * MIN;
+    // `n` days of a message and a reply after `minutes(day)`, then `recent`
+    // messages after a gap of 100 days.
+    const chat = (n, recent, gap = 1) => {
+      const messages = Array.from({ length: n }, (_, d) => [
+        { t: t0 + d * gap * DAY, a: "Person A", x: "hi" },
+        {
+          t: t0 + d * gap * DAY + (d < n / 2 ? 2 : 50) * MIN,
+          a: "Person B",
+          x: "ok",
+        },
+      ]).flat();
+      const from = messages.at(-1).t + 100 * DAY;
+      for (let i = 0; i < recent; i++)
+        messages.push({ t: from + i * DAY, a: "Person A", x: "hi" });
+      return factLines(messages, ["Person A", "Person B"]);
+    };
+
+    it("compares from twenty messages on", () => {
+      const text = chat(200, 20);
+      expect(text).toMatch(/on average, 1\.6 in the last 90 days\./);
+      expect(text).toMatch(/2 min early in the chat and 50 min lately/);
+      expect(text).not.toMatch(/too few/);
+    });
+
+    it("tells only the fall in messages below that", () => {
+      const text = chat(200, 19);
+      expect(text).toMatch(/on average, 1\.5 in the last 90 days\./);
+      expect(text).toMatch(/but for the fall in messages itself/);
+      expect(text).toMatch(/say plainly that there is too little recent chat/);
+      expect(text).not.toMatch(/early in the chat/);
+    });
+
+    it("tells no change at all of a chat that was always quiet", () => {
+      const text = chat(40, 3, 20);
+      expect(text).toMatch(/Messages a week: \d\.\d on average\./);
+      expect(text).toMatch(/too few to compare with before\. All numbers/);
+      expect(text).not.toMatch(/early in the chat/);
+    });
+
+    it("holds the chat's first and last third to the same minimum", () => {
+      // 60 messages make thirds of twenty, 58 don't. All of them recent.
+      expect(chat(30, 0)).toMatch(/early in the chat/);
+      expect(chat(29, 0)).not.toMatch(/early in the chat|too few/);
+    });
+  });
+
   it("says nothing for an empty chat", () => {
     expect(factLines([], [])).toBe("");
   });
