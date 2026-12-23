@@ -36,6 +36,7 @@ import {
   coachOutcome,
   insightsSchema,
   keepSentCites,
+  placeMoments,
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
@@ -209,8 +210,8 @@ const requestSchema = z.object({
   ),
   // Counted on the device over every message (utils/ai/readingFacts.js).
   facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
-  // The badges whose number changed noticeably, biggest first: which one a
-  // preview may keep as its sample.
+  // The badges whose number changed noticeably, biggest first: what "watch"
+  // is based on.
   notable: optional(z.array(z.enum(["starts", "reply", "weekly"])).max(3)),
 });
 
@@ -556,10 +557,10 @@ export const analyzeChatAi = onCall(
         droppedCitations: checked.dropped,
         repeatedCitations: checked.repeated,
       });
-      if (preview)
-        return { model, ...toPreview(checked.insights, notable ?? []) };
+      const insights = placeMoments(checked.insights, digest.transcript);
+      if (preview) return { model, ...toPreview(insights) };
       return {
-        insights: checked.insights,
+        insights,
         model,
         remaining,
         limit: dailyLimit(caller),

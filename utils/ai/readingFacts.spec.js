@@ -42,16 +42,45 @@ describe("readingFacts", () => {
   });
 
   it("draws messages a week as a line, and averages it then and now", () => {
-    expect(facts.weekly.series.length).toBe(26);
+    expect(facts.weekly.series.length).toBe(52);
     expect(facts.weekly.earlier).toBe(14);
     expect(facts.weekly.recent).toBe(14);
+  });
+
+  it("counts a long, quiet chat by the month or quarter, not flat by the week", () => {
+    const every = (days, n) =>
+      Array.from({ length: n }, (_, i) => ({
+        t: Date.UTC(2022, 0, 1) + i * days * DAY,
+        a: i % 2 ? "Person B" : "Person A",
+        x: "hi",
+      }));
+    const paced = (messages) =>
+      readingFacts(messages, ["Person A", "Person B"]).weekly;
+    expect(facts.weekly.step).toBe("week");
+    // One message every ten days for two years.
+    expect(paced(every(10, 73))).toMatchObject({ step: "month", recent: 3 });
+    // One every fifty days for over four years.
+    const quiet = paced(every(50, 32));
+    expect(quiet).toMatchObject({ step: "quarter", earlier: 2 });
+    expect(quiet.series).toHaveLength(17);
+    expect(Math.min(...quiet.series)).toBeGreaterThan(0);
+    // Busy, but too long to draw by the week.
+    expect(paced(every(1, 1500)).step).toBe("month");
+    // The prompt says which it is.
+    expect(
+      factsText(readingFacts(every(50, 32), ["Person A", "Person B"])),
+    ).toMatch(/Messages a quarter: 2 overall|Messages a quarter: 2 earlier/);
   });
 
   it("says it all in one short block for the prompt, in placeholders", () => {
     const text = factsText(facts);
     expect(text).toMatch(/earlier Person A \d+%.*last 3 months Person A 9\d%/);
     expect(text).toMatch(/Person B \d+ min earlier, 3 h in the last 3 months/);
-    expect(text.split("\n")).toHaveLength(3);
+    // And who does how much of what, for the balance board's line.
+    expect(text).toMatch(
+      /Person A's share .* starts 9\d% lately, 5\d% before; messages 50%, about the same as before/,
+    );
+    expect(text.split("\n")).toHaveLength(4);
   });
 
   it("puts the real names in for the report", () => {

@@ -11,6 +11,7 @@ import {
   checkCitations,
   coachOutcome,
   keepSentCites,
+  placeMoments,
   sentMessageIds,
   withoutCitations,
 } from "../src/ai/insights.ts";
@@ -611,7 +612,7 @@ test("a reading cites message IDs only when its lines carry them, and gets the c
   const plain = buildPrompt(digest, "en");
   assert.match(
     plain.system,
-    /Leave every "cites" and "highlightCites" list empty/,
+    /Leave every "cites" and "highlightCites" list and both "timeline" lists empty/,
   );
   assert.match(plain.system, /Set every "badge" and "watchBadge" to "none"/);
   assert.doesNotMatch(plain.prompt, /Exact numbers/);
@@ -686,4 +687,49 @@ test("keepSentCites keeps sent IDs only, at most two per point, each message onc
   assert.equal(dropped, 2);
   // m2 under the dynamic, m1 under the topic and m1 under the highlight.
   assert.equal(repeated, 3);
+});
+
+test("placeMoments dates each moment by the message it cites, and drops made-up ones", () => {
+  const transcript = [
+    "[m1] 2026-01-01 12:00 Person A: hi",
+    "[m2] 2026-02-01 12:00 Person B: [m7] 2026-09-09 is the day",
+    "[m3] 2026-03-01 12:00 Person A: bye",
+  ].join("\n");
+  const moment = (title, cite) => ({ title, cite, tense: false });
+  const { timeline } = placeMoments(
+    {
+      timeline: {
+        periods: [],
+        moments: [
+          moment("last", "[M3]"),
+          moment("first", "m1"),
+          moment("made up", "m9"),
+          moment("inside a message", "m7"),
+          moment("twice", "m3"),
+        ],
+      },
+    },
+    transcript,
+  );
+  assert.deepEqual(
+    timeline.moments.map((m) => [m.title, m.cite, m.date]),
+    [
+      ["first", "m1", "2026-01-01"],
+      ["last", "m3", "2026-03-01"],
+    ],
+  );
+  // A reading without a story stays readable.
+  assert.deepEqual(placeMoments({}, transcript).timeline.moments, []);
+});
+
+test("attachment styles are for two people only", () => {
+  assert.match(buildPrompt(digest, "en").system, /never a diagnosis/);
+  const group = {
+    ...digest,
+    participants: [...digest.participants, { alias: "Person C", messages: 1 }],
+  };
+  assert.match(
+    buildPrompt(group, "en").system,
+    /Set every "attachment" to "none"/,
+  );
 });

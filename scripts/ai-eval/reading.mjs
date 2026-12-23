@@ -151,6 +151,10 @@ for (const file of chats) {
   ]);
   const sent = site.sentIds(ided.digest.transcript);
   const checked = site.keepSentCites(b.output, sent);
+  const { periods, moments } = site.placeMoments(
+    checked.insights,
+    ided.digest.transcript,
+  ).timeline;
   const quotes = site.readingQuotes(checked.insights, sent, ided.sources);
   /** Quotes the page would show more than once, after the server's check. */
   const repeats = (insights) => {
@@ -171,6 +175,7 @@ for (const file of chats) {
       `\n  after:  ${b.outputTokens} output tokens (${b.reasoningTokens ?? "?"} reasoning), ${b.inputTokens} input, ${b.ms} ms, ${repeats(checked.insights)} repeated quotes shown (${checked.repeated ?? "?"} repeats from the model cut)` +
       `\n          ${checked.cited} cited, ${checked.dropped} dropped, ${Object.keys(quotes).length} quotes shown, steps: ${b.output.nextSteps?.try ? "yes" : "no"}` +
       `\n          why: ${b.output.answerWhy?.length ?? 0} from the model, ${checked.insights.answerWhy?.length ?? 0} kept, unproven kept: ${(checked.insights.answerWhy ?? []).filter((w) => !w.cites.length && !/\d/.test(w.point)).length}` +
+      `\n          story: ${periods.length} chapters, ${moments.length} of ${b.output.timeline.moments.length} moments placed; styles: ${b.output.people.map((p) => p.attachment).join(", ")}; captions: ${JSON.stringify(b.output.captions)}` +
       `\n          watch: ${b.output.nextSteps?.watchBadge} (notable: ${site.notableBadges(counted).join(", ") || "none"}); "counted" in text: ${/\bcounted\b/i.test(JSON.stringify(b.output))}`,
   );
 }

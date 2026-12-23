@@ -10,41 +10,41 @@ export default {
     none: {
       vibe: "Pigeons, Pancakes & Promises",
       summary:
-        "A love story told in texts: it starts with a lost argument about pineapple pizza and a ramen date, grows into a key, a Christmas with Emma’s parents and a trip to Lisbon, and runs on in-jokes about a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, Leo’s replies get shorter, and the chat ends on a message that hasn’t been answered yet.",
+        "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       people: [
         {
           name: "Emma",
           role: "The one who reaches out",
           style:
-            "Starts most of the conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when things are tense.",
+            "Starts most of the conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when things are tense, she keeps the jokes going.",
         },
         {
           name: "Leo",
           role: "The warm, busy one",
           style:
-            "Funny and tender when he’s present (“I remember everything you tell me”), and lately writes far less: often one word, often hours later.",
+            "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
         },
       ],
       dynamics: [
         {
           title: "Who reaches out",
           description:
-            "In the first months they start conversations almost equally. Since August Emma has started nearly four in five, while Leo’s typical reply has gone from 17 minutes to about three hours.",
+            "The balance of who starts hasn’t moved, but replies from one side now take hours.",
         },
         {
           title: "The same fight, four times",
           description:
-            "The dinner on April 9, the Lisbon flight, Emma’s birthday toast, the cinema in July: each time a plan slips, Emma says how it lands and Leo apologises, until she names it: “this is the same fight again.”",
+            "A plan slips, it hurts, an apology follows. Four times.",
         },
         {
           title: "Making up with pancakes",
           description:
-            "Their repairs have a ritual. After the April fight it’s “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
+            "After a fight, the peace offer is always the same: pancakes on Sunday.",
         },
         {
           title: "Humour as glue",
           description:
-            "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
+            "Gerald and the ramen egg survive even the quiet months.",
         },
       ],
       topics: [
@@ -68,41 +68,41 @@ export default {
     Emma: {
       vibe: "Pigeons, Pancakes & Promises",
       summary:
-        "Your chat with Leo is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with your parents and Lisbon, all held together by a pigeon called Gerald. Then the same fight about late and cancelled plans keeps coming back, his replies get shorter, and the chat ends on his message, still waiting for your answer.",
+        "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       people: [
         {
           name: "Emma",
           role: "The one who reaches out",
           style:
-            "You start most of the conversations, say plainly what you need (“I just want to be a priority sometimes”), and keep the jokes alive even when it’s tense.",
+            "You start most of the conversations and say plainly what you need: “I just want to be a priority sometimes.” Even when it’s tense, you keep the jokes alive.",
         },
         {
           name: "Leo",
           role: "The warm, busy one",
           style:
-            "Funny and tender when he’s present (“I remember everything you tell me”), and lately he writes far less: often one word, often hours later.",
+            "Funny and tender when he’s present: “I remember everything you tell me.” Lately he writes far less, often one word, often hours later.",
         },
       ],
       dynamics: [
         {
           title: "Who reaches out",
           description:
-            "In the first months you two start conversations almost equally. Since August you’ve started nearly four in five, and Leo’s typical reply has gone from 17 minutes to about three hours.",
+            "The balance of who starts hasn’t moved, but replies from one side now take hours.",
         },
         {
           title: "The same fight, four times",
           description:
-            "The dinner on April 9, the Lisbon flight, your birthday toast, the cinema in July: each time a plan slips, you say how it lands and he apologises, until you name it: “this is the same fight again.”",
+            "A plan slips, it hurts, an apology follows. Four times.",
         },
         {
           title: "Making up with pancakes",
           description:
-            "Your repairs have a ritual. After the April fight it’s your “pancakes on sunday?”, and in October Leo reaches back out with the same offer, via Gerald.",
+            "After a fight, the peace offer is always the same: pancakes on Sunday.",
         },
         {
           title: "Humour as glue",
           description:
-            "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
+            "Gerald and the ramen egg survive even the quiet months.",
         },
       ],
       topics: [
@@ -126,41 +126,41 @@ export default {
     Leo: {
       vibe: "Pigeons, Pancakes & Promises",
       summary:
-        "Your chat with Emma is a love story told in texts: a lost argument about pineapple pizza, a ramen date, a key, Christmas with her parents and Lisbon, all held together by your pigeon Gerald. Then the same fight about late and cancelled plans keeps coming back, your replies get shorter, and the chat ends on your own message asking her to talk.",
+        "A love story told in texts, from a lost argument about pineapple pizza to a key, a family Christmas and a trip to Lisbon. Lately the same fight about late plans keeps coming back, and the last message is still unanswered.",
       people: [
         {
           name: "Leo",
           role: "The warm, busy one",
           style:
-            "You’re funny and tender when you’re present (“I remember everything you tell me”), and lately you write far less: often one word, often hours later.",
+            "You’re funny and tender when you’re present: “I remember everything you tell me.” Lately you write far less, often one word, often hours later.",
         },
         {
           name: "Emma",
           role: "The one who reaches out",
           style:
-            "She starts most of your conversations, says plainly what she needs (“I just want to be a priority sometimes”), and keeps the jokes going even when it’s tense.",
+            "She starts most of your conversations and says plainly what she needs: “I just want to be a priority sometimes.” Even when it’s tense, she keeps the jokes going.",
         },
       ],
       dynamics: [
         {
           title: "Who reaches out",
           description:
-            "In the first months you two start conversations almost equally. Since August Emma has started nearly four in five, and your typical reply has gone from 17 minutes to about three hours.",
+            "The balance of who starts hasn’t moved, but replies from one side now take hours.",
         },
         {
           title: "The same fight, four times",
           description:
-            "The dinner on April 9, the Lisbon flight, her birthday toast, the cinema in July: each time one of your plans slips, she says how it lands and you apologise, until she names it: “this is the same fight again.”",
+            "A plan slips, it hurts, an apology follows. Four times.",
         },
         {
           title: "Making up with pancakes",
           description:
-            "Your repairs have a ritual. After the April fight she offers “pancakes on sunday?”, and in October you reach back out with the same offer, via Gerald.",
+            "After a fight, the peace offer is always the same: pancakes on Sunday.",
         },
         {
           title: "Humour as glue",
           description:
-            "Gerald, the “five more minutes” mornings and the egg at the ramen place keep coming back, and they’re still there when everything else gets quieter.",
+            "Gerald and the ramen egg survive even the quiet months.",
         },
       ],
       topics: [
@@ -182,21 +182,45 @@ export default {
       ],
     },
   },
+  charts: {
+    short: {
+      better:
+        "Say so the moment a plan wobbles, before the other one is waiting.",
+      effort: "Emma does, and lately a little more than before.",
+    },
+    periods: ["Pizza & ramen", "Christmas, a key", "The same fight", "Quieter"],
+    moments: [
+      "The first date plan",
+      "A key of her own",
+      "A missed dinner",
+      "The trip to Lisbon",
+      "A question still open",
+    ],
+    captions: {
+      mood: "Nearly half of the sorrys fall between April and July, while the laughs fade.",
+      balance:
+        "Lately nearly three in four questions come from the same person.",
+    },
+    attachmentLines: {
+      Emma: "texts first, waits for the reply",
+      Leo: "pulls back when it gets serious",
+    },
+  },
   answers: {
     better:
-      "The pattern to work on is clear, and it’s fixable: a plan changes, nobody hears about it until it’s late, and the apology arrives after the hurt. On April 9 Emma waited an hour without a word from Leo, and in June he promised to let her know in future. Turn that promise into a rule you both keep: the moment a plan wobbles, say so, before the other person is waiting. And say needs out loud instead of testing for them: Emma’s week of not texting first told her something, but telling Leo plainly what she missed did far more. His “can we talk tomorrow?” is the opening; go into it with one concrete wish each, not a list.",
+      "The pattern to work on is clear, and it’s fixable: a plan changes, nobody hears about it until it’s late, and the apology arrives after the hurt. On April 9 Emma waited an hour without a word from Leo, and in June he promised to let her know in future. Turn that into a rule you both keep. And say needs out loud instead of testing for them: Emma’s week of not texting first told her something, but telling Leo plainly what she missed did far more. His “can we talk tomorrow?” is the opening; go into it with one concrete wish each, not a list.",
     arguments:
       "Neither wins on points, because they’re arguing about different things. Leo argues the circumstances (a difficult client, a stuck train, work he says he does for them both), and each of those is true. Emma argues the pattern (there is always one more reason), and that holds up across four fights. Leo is most convincing when he stops defending and admits that she’s right. The strongest line in the whole chat is also the simplest: “I just want to be a priority sometimes.”",
     effort:
-      "For the first months it’s an even match: they write a similar amount and start conversations about equally. Since August the balance has tipped: Emma has started nearly four in five conversations, and Leo’s typical reply now takes about three hours instead of 17 minutes. Emma notices and says so, first “you just seem far away lately”, then, after a week of deliberately not texting first, that she misses being on his mind. Leo’s effort shows in other places (he moved the Lisbon meeting, made her a key, and he’s the one asking to talk now), but in the chat itself Emma is carrying more of it lately.",
+      "At first it’s close: they write a similar amount, and Emma starts six in ten conversations. Since August the balance has tipped: Emma asks nearly three in four of the questions, and Leo’s typical reply now takes about three hours instead of 17 minutes. Emma notices and says so, first “you just seem far away lately”, then, after a week of deliberately not texting first, that she misses being on his mind. Leo’s effort shows in other places (he moved the Lisbon meeting, made her a key, and he’s the one asking to talk now), but in the chat itself Emma is carrying more of it lately.",
     "into:Emma":
       "Yes, the chat shows real feeling from Leo, even now. He said he loves you first, made you a key, remembered your yellow flowers and wrote “I love you here. like this” in Lisbon; in October he still reaches out with Gerald and pancakes. What has changed is how much of it reaches you: since August his replies are slower and shorter, and he admits he’s struggling to show it. His “I’ve been thinking a lot about us lately” could mean several things, so ask him tomorrow what he’s been thinking, and tell him what you need to feel thought of.",
     "into:Leo":
       "Clearly, yes. Emma keeps reaching out even when you go quiet: she starts most of your conversations, checks in on the two of you, and when she holds back for a week it’s to see whether you’ll come towards her. Her hardest messages are about wanting more of you, not less. When you offered pancakes in October, she said yes within minutes. Tomorrow’s talk is your chance to show it goes both ways: bring something concrete, not only an apology.",
     "worried:Emma":
-      "Some of it, yes, and you’ve already named it: since August Leo rarely starts a conversation, his typical reply has stretched to about three hours, and in September you went five days without hearing from him. Add the fight that keeps coming back (the dinner, Lisbon, your birthday toast, the cinema) and his request to talk tomorrow, and your unease makes sense. But there are good signs too: he admits the pattern, blames his workload rather than you, and still comes back with Gerald and pancakes. The chat can’t tell you what he’ll say tomorrow; go in calm, let him say what’s on his mind first, and be clear about what you need.",
+      "Some of it, yes, and you’ve already named it: since August Leo writes far less, his typical reply has stretched to about three hours, and in September you went five days without hearing from him. Add the fight that keeps coming back (the dinner, Lisbon, your birthday toast, the cinema) and his request to talk tomorrow, and your unease makes sense. But there are good signs too: he admits the pattern, blames his workload rather than you, and still comes back with Gerald and pancakes. The chat can’t tell you what he’ll say tomorrow; go in calm, let him say what’s on his mind first, and be clear about what you need.",
     "worried:Leo":
-      "Yes, and it’s worth taking seriously before tomorrow. Emma has told you the same thing in many ways: something always gets in the way, and she wants to matter to you on ordinary days too. Four times one of your plans slipped at the last minute. Since August she starts almost every conversation and your typical reply takes about three hours, so from her side the chat has gone quiet. She hasn’t given up: she still asks “are we ok?” and said yes to pancakes within minutes. Whatever you’ve been thinking about “us”, bring one concrete change to the talk you asked for, not only an apology.",
+      "Yes, and it’s worth taking seriously before tomorrow. Emma has told you the same thing in many ways: something always gets in the way, and she wants to matter to you on ordinary days too. Four times one of your plans slipped at the last minute. Since August you write far less and your typical reply takes about three hours, so from her side the chat has gone quiet. She hasn’t given up: she still asks “are we ok?” and said yes to pancakes within minutes. Whatever you’ve been thinking about “us”, bring one concrete change to the talk you asked for, not only an apology.",
     "gift:Emma":
       "Something that pulls Leo back into your shared world, not something expensive. A small print or figure of a pigeon (Gerald, obviously) would land, especially now that “Gerald is back.” Or make it an experience: a Sunday pancake breakfast that you plan entirely, or a framed photo from Lisbon, the trip where he wrote “I love you here. like this.” Work is taking a lot out of him, so anything that gives him an easy evening with you will count for more than a big surprise.",
     "gift:Leo":
@@ -272,7 +296,7 @@ export default {
     plans:
       "Because work keeps winning the last-minute decisions, and the news arrives late. The dinner on April 9, the Lisbon morning, the birthday toast and the cinema in July all follow the same shape: a plan is set, something comes up for Leo, and Emma finds out when she’s already waiting. Each apology is sincere (“I hate when we end the day like this”, “I mean it this time”), but the habit underneath doesn’t change, which is why it feels like the same fight every time. One small rule would break the shape: a message the moment a plan is at risk, and one evening a week that neither of you moves.",
     distance:
-      "Probably both, and the chat can’t fully separate them. He told you the new project would be intense until October and says he’s “drowning at work”, which is stress. But the drop goes beyond work hours: since August he rarely starts a conversation, often answers in one word, and in September you went five days without a message from him. He still reaches back (Gerald, pancakes, “I’m right here”), so he hasn’t checked out; ask him tomorrow what’s been on his mind, and whether the project is the whole story.",
+      "Probably both, and the chat can’t fully separate them. He told you the new project would be intense until October and says he’s “drowning at work”, which is stress. But the drop goes beyond work hours: since August he writes far less, often answers in one word, and in September you went five days without a message from him. He still reaches back (Gerald, pancakes, “I’m right here”), so he hasn’t checked out; ask him tomorrow what’s been on his mind, and whether the project is the whole story.",
     talk: "Start by making it easy for him to be honest: “I’m glad you want to talk. Tell me what’s been on your mind, and then I’d like to tell you what’s been on mine.” Let him go first, since he asked, and hear him out before you answer. When it’s your turn, name one or two things, concretely: you want to hear from him when a plan changes, and you want to feel thought of during the day. Leave “always” and “never” out of it; you’ll both hear the specifics better.",
     breakup:
       "Ok, tomorrow works. Honestly, that message made me nervous. Can you tell me roughly what it’s about, or is it something we should only talk about in person?\n\n{why} Your draft jumps to the worst case and dares him to say it, which makes an honest answer harder. This keeps your feeling in it (“nervous”) and asks for what you actually want to know, without accusing him of something he hasn’t said.",

@@ -359,7 +359,6 @@ import {
   ULTRA_UPGRADE_PRICE,
   formatPrice,
 } from "~/utils/pricing";
-import { PREVIEW_KEEP } from "~/functions/src/ai/preview";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import {
   analyticsEcommerce,
@@ -529,11 +528,17 @@ export default {
     compareRows() {
       const all = this.$t("subscribePage.compareAll");
       return [
-        ...["people", "dynamics", "topics", "highlights"].map((key) => ({
+        // What the free preview leaves readable (functions/src/ai/preview.ts)
+        ...[
+          ["people", "compareChartsFree"],
+          ["dynamics", "compareChartsFree"],
+          ["topics", "compareTitlesFree"],
+        ].map(([key, free]) => ({
           key,
-          free: String(PREVIEW_KEEP[key]),
+          free: this.$t(`subscribePage.${free}`),
           pro: all,
         })),
+        { key: "highlights", free: "–", pro: all },
         {
           key: "coach",
           free: this.$t("subscribePage.compareCoachFree"),

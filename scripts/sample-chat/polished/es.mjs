@@ -5,7 +5,7 @@ export default {
     none: {
       vibe: "Palomas, tortitas y promesas",
       summary:
-        "Una historia de amor contada en mensajes: empieza con una discusión perdida sobre la pizza con piña y una cita de ramen, crece con una llave, una Navidad con los padres de Emma y un viaje a Lisboa, y vive de bromas internas sobre una paloma llamada Gerald. Luego la misma pelea por planes que llegan tarde o se cancelan vuelve una y otra vez, las respuestas de Leo se acortan y el chat termina con un mensaje que aún no tiene respuesta.",
+        "Una historia de amor contada en mensajes, desde una discusión perdida sobre la pizza con piña hasta una llave, una Navidad en familia y un viaje a Lisboa. Últimamente vuelve una y otra vez la misma pelea por los planes que se retrasan, y el último mensaje sigue sin respuesta.",
       people: [
         {
           name: "Emma",
@@ -24,22 +24,22 @@ export default {
         {
           title: "Quién escribe primero",
           description:
-            "En los primeros meses ambos empiezan las conversaciones casi por igual. Desde agosto Emma empieza casi cuatro de cada cinco, y la respuesta típica de Leo ha pasado de 17 minutos a unas tres horas.",
+            "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
         },
         {
           title: "La misma pelea, cuatro veces",
           description:
-            "La cena del 9 de abril, el vuelo a Lisboa, el brindis del cumpleaños de Emma, el cine en julio: cada vez que un plan se cae, Emma dice cómo le sienta y Leo se disculpa, hasta que ella lo nombra: «esta es otra vez la misma pelea».",
+            "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
         },
         {
           title: "Reconciliarse con tortitas",
           description:
-            "Sus reconciliaciones tienen un ritual. Tras la pelea de abril llega «¿tortitas el domingo?», y en octubre Leo vuelve a acercarse con la misma oferta, a través de Gerald.",
+            "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
         },
         {
           title: "El humor como pegamento",
           description:
-            "Gerald, las mañanas de «cinco minutos más» y el huevo del sitio de ramen vuelven una y otra vez, y siguen ahí cuando todo lo demás se apaga.",
+            "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
         },
       ],
       topics: [
@@ -63,7 +63,7 @@ export default {
     Emma: {
       vibe: "Palomas, tortitas y promesas",
       summary:
-        "Tu chat con Leo es una historia de amor contada en mensajes: una discusión perdida sobre la pizza con piña, una cita de ramen, una llave, la Navidad con tus padres y Lisboa, todo unido por una paloma llamada Gerald. Luego la misma pelea por planes que llegan tarde o se cancelan vuelve una y otra vez, sus respuestas se acortan y el chat termina con su mensaje, que aún espera tu respuesta.",
+        "Una historia de amor contada en mensajes, desde una discusión perdida sobre la pizza con piña hasta una llave, una Navidad en familia y un viaje a Lisboa. Últimamente vuelve una y otra vez la misma pelea por los planes que se retrasan, y el último mensaje sigue sin respuesta.",
       people: [
         {
           name: "Emma",
@@ -82,22 +82,22 @@ export default {
         {
           title: "Quién escribe primero",
           description:
-            "En los primeros meses los dos empezáis las conversaciones casi por igual. Desde agosto tú empiezas casi cuatro de cada cinco, y la respuesta típica de Leo ha pasado de 17 minutos a unas tres horas.",
+            "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
         },
         {
           title: "La misma pelea, cuatro veces",
           description:
-            "La cena del 9 de abril, el vuelo a Lisboa, el brindis de tu cumpleaños, el cine en julio: cada vez que un plan se cae, tú dices cómo te sienta y él se disculpa, hasta que lo nombras: «esta es otra vez la misma pelea».",
+            "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
         },
         {
           title: "Reconciliarse con tortitas",
           description:
-            "Vuestras reconciliaciones tienen un ritual. Tras la pelea de abril propones «¿tortitas el domingo?», y en octubre Leo vuelve a acercarse con la misma oferta, a través de Gerald.",
+            "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
         },
         {
           title: "El humor como pegamento",
           description:
-            "Gerald, las mañanas de «cinco minutos más» y el huevo del sitio de ramen vuelven una y otra vez, y siguen ahí cuando todo lo demás se apaga.",
+            "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
         },
       ],
       topics: [
@@ -121,7 +121,7 @@ export default {
     Leo: {
       vibe: "Palomas, tortitas y promesas",
       summary:
-        "Tu chat con Emma es una historia de amor contada en mensajes: una discusión perdida sobre la pizza con piña, una cita de ramen, una llave, la Navidad con sus padres y Lisboa, todo unido por tu paloma Gerald. Luego la misma pelea por planes que llegan tarde o se cancelan vuelve una y otra vez, tus respuestas se acortan y el chat termina con tu propio mensaje pidiéndole hablar.",
+        "Una historia de amor contada en mensajes, desde una discusión perdida sobre la pizza con piña hasta una llave, una Navidad en familia y un viaje a Lisboa. Últimamente vuelve una y otra vez la misma pelea por los planes que se retrasan, y el último mensaje sigue sin respuesta.",
       people: [
         {
           name: "Leo",
@@ -140,22 +140,22 @@ export default {
         {
           title: "Quién escribe primero",
           description:
-            "En los primeros meses los dos empezáis las conversaciones casi por igual. Desde agosto Emma empieza casi cuatro de cada cinco, y tu respuesta típica ha pasado de 17 minutos a unas tres horas.",
+            "Quién empieza no ha cambiado, pero las respuestas de un lado ahora tardan horas.",
         },
         {
           title: "La misma pelea, cuatro veces",
           description:
-            "La cena del 9 de abril, el vuelo a Lisboa, el brindis de su cumpleaños, el cine en julio: cada vez que se cae uno de tus planes, ella dice cómo le sienta y tú te disculpas, hasta que lo nombra: «esta es otra vez la misma pelea».",
+            "Un plan se cae, duele y llega una disculpa. Cuatro veces.",
         },
         {
           title: "Reconciliarse con tortitas",
           description:
-            "Vuestras reconciliaciones tienen un ritual. Tras la pelea de abril ella propone «¿tortitas el domingo?», y en octubre tú vuelves a acercarte con la misma oferta, a través de Gerald.",
+            "Tras una pelea, la oferta de paz es siempre la misma: tortitas el domingo.",
         },
         {
           title: "El humor como pegamento",
           description:
-            "Gerald, las mañanas de «cinco minutos más» y el huevo del sitio de ramen vuelven una y otra vez, y siguen ahí cuando todo lo demás se apaga.",
+            "Gerald y el huevo del ramen sobreviven incluso a los meses callados.",
         },
       ],
       topics: [
@@ -177,21 +177,50 @@ export default {
       ],
     },
   },
+  charts: {
+    short: {
+      better:
+        "Decidlo en cuanto un plan se tambalee, antes de que el otro esté esperando.",
+      effort: "Emma, y últimamente un poco más que antes.",
+    },
+    periods: [
+      "Pizza y ramen",
+      "Navidad, una llave",
+      "La misma pelea",
+      "Más callados",
+    ],
+    moments: [
+      "El primer plan de cita",
+      "Una llave propia",
+      "Una cena perdida",
+      "El viaje a Lisboa",
+      "Una pregunta abierta",
+    ],
+    captions: {
+      mood: "Casi la mitad de las disculpas caen entre abril y julio, mientras las risas se apagan.",
+      balance:
+        "Últimamente casi tres de cada cuatro preguntas vienen de la misma persona.",
+    },
+    attachmentLines: {
+      Emma: "escribe primero y espera la respuesta",
+      Leo: "se aleja cuando la cosa se pone seria",
+    },
+  },
   answers: {
     better:
-      "El patrón en el que trabajar está claro y tiene arreglo: un plan cambia, nadie se entera a tiempo y la disculpa llega después del disgusto. El 9 de abril Emma esperó una hora sin noticias de Leo, y en junio él prometió avisar en adelante. Convertid esa promesa en una regla que los dos cumpláis: en cuanto un plan se tambalee, decidlo antes de que el otro esté esperando. Y decid las necesidades en voz alta en lugar de ponerlas a prueba: la semana en que Emma no escribió primero le mostró algo a ella, pero decirle claramente a Leo lo que echaba en falta consiguió mucho más. Su «¿podemos hablar mañana?» es la oportunidad; id con un deseo concreto cada uno, no con una lista.",
+      "El patrón en el que trabajar está claro y tiene arreglo: un plan cambia, nadie se entera a tiempo y la disculpa llega después del disgusto. El 9 de abril Emma esperó una hora sin noticias de Leo, y en junio él prometió avisar en adelante. Convertid eso en una regla que los dos cumpláis. Y decid las necesidades en voz alta en lugar de ponerlas a prueba: la semana en que Emma no escribió primero le mostró algo a ella, pero decirle claramente a Leo lo que echaba en falta consiguió mucho más. Su «¿podemos hablar mañana?» es la oportunidad; id con un deseo concreto cada uno, no con una lista.",
     arguments:
       "Ninguno gana por puntos, porque discuten sobre cosas distintas. Leo argumenta con las circunstancias (un cliente difícil, un tren parado, un trabajo que dice hacer también por los dos) y cada una es cierta. Emma argumenta con el patrón (siempre hay algún motivo más) y eso se sostiene a lo largo de cuatro peleas. Leo convence más cuando deja de defenderse y le da la razón. La frase más fuerte de todo el chat es también la más sencilla: «solo quiero ser una prioridad a veces».",
     effort:
-      "Los primeros meses están igualados: escriben una cantidad parecida y empiezan las conversaciones más o menos por igual. Desde agosto la balanza se ha inclinado: Emma empieza casi cuatro de cada cinco conversaciones y la respuesta típica de Leo tarda ahora unas tres horas en lugar de 17 minutos. Emma lo nota y lo dice, primero «últimamente te noto lejos» y luego, tras una semana sin escribir primero a propósito, que echa en falta estar en sus pensamientos. El esfuerzo de Leo se ve en otros sitios (movió la reunión de Lisboa, le hizo una llave y es él quien pide hablar ahora), pero en el chat, últimamente, Emma carga con más.",
+      "Al principio van muy parejos: escriben una cantidad parecida y Emma empieza seis de cada diez conversaciones. Desde agosto la balanza se ha inclinado: Emma hace casi tres de cada cuatro preguntas y la respuesta típica de Leo tarda ahora unas tres horas en lugar de 17 minutos. Emma lo nota y lo dice, primero «últimamente te noto lejos» y luego, tras una semana sin escribir primero a propósito, que echa en falta estar en sus pensamientos. El esfuerzo de Leo se ve en otros sitios (movió la reunión de Lisboa, le hizo una llave y es él quien pide hablar ahora), pero en el chat, últimamente, Emma carga con más.",
     "into:Emma":
       "Sí, el chat muestra sentimientos reales de Leo, incluso ahora. Él te confesó su amor primero, te hizo una llave, se acordó de tus flores amarillas y en Lisboa escribió «te quiero aquí. así»; en octubre todavía se acerca con Gerald y tortitas. Lo que ha cambiado es cuánto de eso te llega: desde agosto responde más tarde y más corto, y admite que ahora mismo le cuesta demostrarlo. Su «últimamente he pensado mucho en nosotros» puede significar varias cosas, así que pregúntale mañana qué ha estado pensando y dile qué necesitas para sentirte presente en su día.",
     "into:Leo":
       "Clarísimamente, sí. Emma sigue acercándose aunque tú te quedes callado: empieza la mayoría de vuestras conversaciones, pregunta cómo estáis y, cuando se contiene una semana, es para ver si vas tú hacia ella. Sus mensajes más duros piden más de ti, no menos. Cuando le propusiste tortitas en octubre, dijo que sí en minutos. La conversación de mañana es tu oportunidad de demostrar que va en los dos sentidos: lleva algo concreto, no solo una disculpa.",
     "worried:Emma":
-      "En parte sí, y ya lo has nombrado: desde agosto Leo casi no empieza conversaciones, su respuesta típica se ha alargado a unas tres horas y en septiembre pasaste cinco días sin saber de él. Súmale la pelea que siempre vuelve (la cena, Lisboa, el brindis de tu cumpleaños, el cine) y su petición de hablar mañana, y tu inquietud tiene sentido. Pero también hay buenas señales: reconoce el patrón, lo achaca a su trabajo y no a ti, y sigue volviendo con Gerald y tortitas. El chat no puede decirte qué dirá mañana; ve con calma, deja que él cuente primero lo que le ronda la cabeza y ten claro lo que necesitas.",
+      "En parte sí, y ya lo has nombrado: desde agosto Leo escribe mucho menos, su respuesta típica se ha alargado a unas tres horas y en septiembre pasaste cinco días sin saber de él. Súmale la pelea que siempre vuelve (la cena, Lisboa, el brindis de tu cumpleaños, el cine) y su petición de hablar mañana, y tu inquietud tiene sentido. Pero también hay buenas señales: reconoce el patrón, lo achaca a su trabajo y no a ti, y sigue volviendo con Gerald y tortitas. El chat no puede decirte qué dirá mañana; ve con calma, deja que él cuente primero lo que le ronda la cabeza y ten claro lo que necesitas.",
     "worried:Leo":
-      "Sí, y conviene tomárselo en serio antes de mañana. Emma te ha dicho lo mismo de muchas formas: siempre se cruza algo, y quiere importarte también en los días normales. Cuatro veces uno de tus planes se cayó en el último minuto. Desde agosto ella empieza casi todas las conversaciones y tu respuesta típica tarda unas tres horas, así que, desde su lado, el chat se ha quedado en silencio. No se ha rendido: todavía pregunta «¿estamos bien?» y dijo que sí a las tortitas en minutos. Pienses lo que pienses sobre «nosotros», lleva un cambio concreto a la conversación que tú pediste, no solo una disculpa.",
+      "Sí, y conviene tomárselo en serio antes de mañana. Emma te ha dicho lo mismo de muchas formas: siempre se cruza algo, y quiere importarte también en los días normales. Cuatro veces uno de tus planes se cayó en el último minuto. Desde agosto escribes mucho menos y tu respuesta típica tarda unas tres horas, así que, desde su lado, el chat se ha quedado en silencio. No se ha rendido: todavía pregunta «¿estamos bien?» y dijo que sí a las tortitas en minutos. Pienses lo que pienses sobre «nosotros», lleva un cambio concreto a la conversación que tú pediste, no solo una disculpa.",
     "gift:Emma":
       "Algo que devuelva a Leo a vuestro mundo compartido, no algo caro. Una lámina o una figurita de una paloma (Gerald, por supuesto) acertaría, sobre todo ahora que «Gerald ha vuelto». O que sea una experiencia: un desayuno de tortitas un domingo que organices tú entera, o una foto enmarcada de Lisboa, el viaje en el que él escribió «te quiero aquí. así». El trabajo lo tiene agotado, así que cualquier cosa que le regale una tarde tranquila contigo contará más que una gran sorpresa.",
     "gift:Leo":
@@ -267,7 +296,7 @@ export default {
     plans:
       "Porque el trabajo gana las decisiones de última hora y el aviso llega tarde. La cena del 9 de abril, la mañana de Lisboa, el brindis del cumpleaños y el cine en julio siguen la misma forma: hay un plan, a Leo le surge algo y Emma se entera cuando ya está esperando. Cada disculpa es sincera («odio cuando terminamos el día así», «esta vez lo digo en serio»), pero el hábito de fondo no cambia, por eso cada vez se siente como la misma pelea. Una regla pequeña rompería esa forma: un mensaje en cuanto un plan esté en riesgo y una tarde a la semana que ninguno de los dos mueva.",
     distance:
-      "Probablemente las dos cosas, y el chat no puede separarlas del todo. Te dijo que el nuevo proyecto sería intenso hasta octubre y escribe que está «ahogado de trabajo», y eso es estrés. Pero la caída va más allá del horario: desde agosto casi no empieza conversaciones, a menudo contesta con una palabra y en septiembre pasaste cinco días sin un mensaje suyo. Aun así vuelve a acercarse (Gerald, las tortitas, «estoy aquí»), así que no se ha desconectado; pregúntale mañana qué le ronda la cabeza y si el proyecto es toda la historia.",
+      "Probablemente las dos cosas, y el chat no puede separarlas del todo. Te dijo que el nuevo proyecto sería intenso hasta octubre y escribe que está «ahogado de trabajo», y eso es estrés. Pero la caída va más allá del horario: desde agosto escribe mucho menos, a menudo contesta con una palabra y en septiembre pasaste cinco días sin un mensaje suyo. Aun así vuelve a acercarse (Gerald, las tortitas, «estoy aquí»), así que no se ha desconectado; pregúntale mañana qué le ronda la cabeza y si el proyecto es toda la historia.",
     talk: "Ponle fácil ser sincero: «me alegra que quieras hablar. cuéntame lo que tienes en la cabeza y luego me gustaría contarte lo que tengo yo». Deja que empiece él, ya que fue quien lo pidió, y escúchalo hasta el final antes de responder. Cuando te toque, nombra una o dos cosas, en concreto: quieres saber de él cuando un plan cambia y quieres sentirte presente en su día. Deja fuera el «siempre» y el «nunca»; los dos escucharéis mejor lo concreto.",
     breakup:
       "Vale, mañana me viene bien. Sinceramente, tu mensaje me ha puesto nerviosa. ¿Me puedes decir más o menos de qué se trata, o es algo que mejor hablamos solo en persona?\n\n{why} Tu borrador salta al peor escenario y lo desafía a decirlo, lo que hace más difícil una respuesta sincera. Así mantienes tu sentimiento («nerviosa») y preguntas lo que de verdad quieres saber, sin acusarlo de algo que no ha dicho.",

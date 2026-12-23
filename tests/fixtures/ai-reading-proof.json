@@ -30,12 +30,20 @@
         {
           "name": "Person A",
           "role": "the connection-seeker",
-          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short."
+          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short.",
+          "attachment": "anxious",
+          "attachmentLine": "texts first, waits for the reply",
+          "direct": 18,
+          "planner": 30
         },
         {
           "name": "Person B",
           "role": "the practical planner",
-          "style": "Person B often offers practical care and shared plans, but later gives shorter replies and says work is taking a lot out of them."
+          "style": "Person B often offers practical care and shared plans, but later gives shorter replies and says work is taking a lot out of them.",
+          "attachment": "avoidant",
+          "attachmentLine": "pulls back when it gets serious",
+          "direct": 62,
+          "planner": 60
         }
       ],
       "dynamics": [
@@ -68,6 +76,67 @@
         "ask": "How can I tell whether his wish to talk is leading to real follow-through, not just reassurance?",
         "watch": "Person B’s typical reply time has risen to 3 hours; if it keeps increasing or starts improving, that may be the first sign the current pattern is shifting.",
         "watchBadge": "reply"
+      },
+      "answerShort": "Yes, he still cares, but he shows it less reliably.",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Christmas, a key",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "The same fight",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Quieter",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "The laughs fade after spring, while the sorrys pile up.",
+        "balance": "Lately Person A asks most of the questions."
       }
     },
     "remaining": 9,
@@ -78,41 +147,75 @@
     "model": "x",
     "insights": {
       "answer": "There are signs that Person B still cares, but the chat can’t tell us exactly what he feels now. He has said he thinks about you and, in the latest message, asks to talk in person about the relationship. At the same time, his replies and effort have become much less consistent, and you’ve repeatedly felt let down. I’d read this as care possibly still being there, alongside a real need to hear what he wants and whether he’s ready to show it more reliably.",
-      "answerWhy": [],
+      "answerShort": "Yes, he still cares, but he shows it less reliably.",
       "summary": "The conversation begins with playful flirting and grows into a loving, shared everyday life, including family visits and a Lisbon trip. Later, Person A describes feeling deprioritized and misses the closeness, while Person B’s replies become shorter and less timely; the overall tone shifts from warm and easy to strained and uncertain.",
       "vibe": "Pigeons, Plans & Pivots",
-      "topics": [
-        {
-          "title": "Feeling overlooked",
-          "description": "Person A says repeated missed plans and work disruptions make them feel like they are not a priority, and asks for change rather than another apology.",
-          "cites": []
-        }
-      ],
-      "people": [
-        {
-          "name": "Person A",
-          "role": "the connection-seeker",
-          "style": "Person A often starts check-ins, shares affection directly, and names the hurt when plans or attention fall short."
-        }
-      ],
-      "dynamics": [
-        {
-          "title": "Contact has thinned",
-          "description": "Messages a week fell from 46 earlier to 19 in the last three months, while Person A still tends to reach out and ask about plans.",
-          "cites": [],
-          "badge": "weekly"
-        },
-        {
-          "title": "Care and follow-through don’t always match",
-          "description": "Person B says they want to be there, but a forgotten cinema plan brought up the same recurring conflict about reliability.",
-          "cites": [],
-          "badge": "none"
-        }
-      ],
-      "highlights": [
-        "Person B first says “I love you” nervously, and Person A replies that they love him too and had wanted to say it for two weeks."
-      ],
-      "highlightCites": [[]],
+      "answerWhy": [],
+      "timeline": {
+        "periods": [
+          {
+            "title": "",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "The first date plan",
+            "cite": "",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "A key of her own",
+            "cite": "",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "A missed dinner",
+            "cite": "",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "The trip to Lisbon",
+            "cite": "",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "A question still open",
+            "cite": "",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "",
+        "balance": ""
+      },
+      "people": [],
+      "dynamics": [],
+      "topics": [],
+      "highlights": [],
+      "highlightCites": [],
       "nextSteps": {
         "try": "",
         "ask": "",
@@ -121,18 +224,34 @@
       }
     },
     "locked": {
-      "people": 1,
-      "dynamics": 1,
-      "topics": 1,
-      "highlights": 1,
+      "people": 2,
+      "dynamics": 3,
+      "topics": 2,
+      "highlights": 2,
       "teasers": {
         "people": [
           {
+            "name": "Person A",
+            "role": "the connection-seeker",
+            "direct": 18,
+            "planner": 30
+          },
+          {
             "name": "Person B",
-            "role": "the practical planner"
+            "role": "the practical planner",
+            "direct": 62,
+            "planner": 60
           }
         ],
         "dynamics": [
+          {
+            "title": "Contact has thinned",
+            "quotes": 1
+          },
+          {
+            "title": "Care and follow-through don’t always match",
+            "quotes": 1
+          },
           {
             "title": "Reply times are the clearest early signal",
             "quotes": 0
@@ -140,11 +259,15 @@
         ],
         "topics": [
           {
+            "title": "Feeling overlooked",
+            "quotes": 1
+          },
+          {
             "title": "A shared future",
             "quotes": 1
           }
         ],
-        "highlights": [1],
+        "highlights": [1, 1],
         "why": {
           "points": 2,
           "quotes": 2

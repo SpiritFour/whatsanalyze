@@ -1,31 +1,20 @@
-import type { Badge, ChatInsights } from "./insights";
+import type { PlacedInsights } from "./insights";
 
 /**
  * The free cloud preview for visitors without a subscription: the verdict
- * (summary, vibe, the answer to their question) plus a taste of each section,
- * enough to feel real. The rest is cut here, on the server, so it never
- * reaches the browser; only how much was cut, and the cut cards' titles and
- * quote counts, go back, so the page can show that many locked cards.
+ * (summary, vibe, the answer to their question), and what the charts need to
+ * be drawn whole. The rest of the AI's words are cut here, on the server, so
+ * they never reach the browser; only the cut cards' titles, how many messages
+ * they quote and when the story's moments happened go back.
  *
  * Kept free of Firebase imports so it can be tested on its own
  * (preview.test.ts).
  */
 
-/** How many of each section the preview keeps. */
-export const PREVIEW_KEEP = {
-  people: 1,
-  dynamics: 2,
-  topics: 1,
-  highlights: 1,
-};
-
-/**
- * What a locked card may say without its body: its title and how many
- * messages it quotes. The page shows these or blurred filler, by the
- * visitor's group in the preview test (utils/ai/previewTest.js).
- */
+/** What a locked card may say without its body. */
 export interface PreviewTeasers {
-  people: { name: string; role: string }[];
+  /** `direct` and `planner`: where they stand on the texting scales. */
+  people: { name: string; role: string; direct?: number; planner?: number }[];
   dynamics: { title: string; quotes: number }[];
   topics: { title: string; quotes: number }[];
   highlights: number[];
@@ -44,78 +33,61 @@ export interface PreviewLocked {
   teasers?: PreviewTeasers;
 }
 
-const NO_STEPS: ChatInsights["nextSteps"] = {
+const NO_STEPS: PlacedInsights["nextSteps"] = {
   try: "",
   ask: "",
   watch: "",
   watchBadge: "none",
 };
 
-/**
- * The free preview: the kept cards without their quotes or badges, and the
- * answer without its reasons. The proof and the next steps are the full
- * reading's, but for one sample, so a preview shows what proof looks like:
- * the kept dynamic whose badge changed most (`notable`, counted by the page,
- * biggest change first), else the first kept dynamic's first quote.
- */
-export function toPreview(
-  insights: ChatInsights,
-  notable: Badge[] = [],
-): {
-  insights: ChatInsights;
+export function toPreview(insights: PlacedInsights): {
+  insights: PlacedInsights;
   locked: PreviewLocked;
 } {
-  const { people, dynamics, topics, highlights } = PREVIEW_KEEP;
-  const quotes = (entry: { cites?: string[] }) => entry.cites?.length ?? 0;
-  const uncited = <T extends { cites?: string[] }>(list: T[]) =>
-    list.map((entry) => ({ ...entry, cites: [] }));
   const teaser = (entry: { title: string; cites?: string[] }) => ({
     title: entry.title,
-    quotes: quotes(entry),
+    quotes: entry.cites?.length ?? 0,
   });
-  const kept = insights.dynamics.slice(0, dynamics);
-  // A client's `notable` only picks which kept badge shows: nothing more.
-  const rank = (d: { badge?: Badge }) =>
-    d.badge && d.badge !== "none" && notable.includes(d.badge)
-      ? notable.indexOf(d.badge)
-      : Infinity;
-  const best = Math.min(...kept.map(rank));
-  const badged = best < Infinity ? kept.findIndex((d) => rank(d) === best) : -1;
-  const quoted = badged < 0 ? kept.findIndex((d) => quotes(d) > 0) : -1;
   const why = insights.answerWhy ?? [];
   const steps = insights.nextSteps;
   return {
+    // Named one by one, so a field added to the reading is cut by default.
     insights: {
-      ...insights,
+      answer: insights.answer,
+      answerShort: insights.answerShort,
+      summary: insights.summary,
+      vibe: insights.vibe,
       answerWhy: [],
-      people: insights.people.slice(0, people),
-      // No badges either: the numbers are the full reading's proof too.
-      dynamics: kept.map((d, i) => ({
-        ...d,
-        badge: i === badged ? d.badge : ("none" as const),
-        cites: i === quoted ? d.cites!.slice(0, 1) : [],
-      })),
-      topics: uncited(insights.topics.slice(0, topics)),
-      highlights: insights.highlights.slice(0, highlights),
-      highlightCites: insights.highlights.slice(0, highlights).map(() => []),
+      timeline: {
+        periods: insights.timeline.periods.map((p) => ({ ...p, title: "" })),
+        // Without its ID: the page has the chat, and could show the message.
+        moments: insights.timeline.moments.map((m) => ({ ...m, cite: "" })),
+      },
+      captions: { mood: "", balance: "" },
+      people: [],
+      dynamics: [],
+      topics: [],
+      highlights: [],
+      highlightCites: [],
       nextSteps: NO_STEPS,
     },
     locked: {
-      people: Math.max(0, insights.people.length - people),
-      dynamics: Math.max(0, insights.dynamics.length - dynamics),
-      topics: Math.max(0, insights.topics.length - topics),
-      highlights: Math.max(0, insights.highlights.length - highlights),
+      people: insights.people.length,
+      dynamics: insights.dynamics.length,
+      topics: insights.topics.length,
+      highlights: insights.highlights.length,
       teasers: {
-        people: insights.people
-          .slice(people)
-          .map((p) => ({ name: p.name, role: p.role })),
-        dynamics: insights.dynamics.slice(dynamics).map(teaser),
-        topics: insights.topics.slice(topics).map(teaser),
-        highlights: insights.highlights
-          .slice(highlights)
-          .map(
-            (_, i) => insights.highlightCites?.[highlights + i]?.length ?? 0,
-          ),
+        people: insights.people.map(({ name, role, direct, planner }) => ({
+          name,
+          role,
+          direct,
+          planner,
+        })),
+        dynamics: insights.dynamics.map(teaser),
+        topics: insights.topics.map(teaser),
+        highlights: insights.highlights.map(
+          (_, i) => insights.highlightCites?.[i]?.length ?? 0,
+        ),
         why: why.length
           ? {
               points: why.length,

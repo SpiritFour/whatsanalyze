@@ -8,7 +8,7 @@ export default {
     none: {
       vibe: "Pigeons, pancakes et promesses",
       summary:
-        "Une histoire d’amour racontée en messages : elle commence par une dispute perdue sur la pizza à l’ananas et un rendez-vous ramen, grandit avec une clé, un Noël chez les parents d’Emma et un voyage à Lisbonne, et vit de blagues internes sur un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, les réponses de Leo raccourcissent, et la conversation s’arrête sur un message resté sans réponse.",
+        "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       people: [
         {
           name: "Emma",
@@ -27,22 +27,22 @@ export default {
         {
           title: "Qui écrit en premier",
           description:
-            "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+            "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
         },
         {
           title: "La même dispute, quatre fois",
           description:
-            "Le dîner du 9 avril, le vol pour Lisbonne, le toast d’anniversaire d’Emma, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, Emma dit ce que ça lui fait et Leo s’excuse, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+            "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
         },
         {
           title: "Se réconcilier avec des pancakes",
           description:
-            "Leurs réconciliations ont un rituel. Après la dispute d’avril, c’est « pancakes dimanche ? », et en octobre Leo revient vers elle avec la même proposition, via Gerald.",
+            "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
         },
         {
           title: "L’humour comme ciment",
           description:
-            "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+            "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
         },
       ],
       topics: [
@@ -66,7 +66,7 @@ export default {
     Emma: {
       vibe: "Pigeons, pancakes et promesses",
       summary:
-        "Votre conversation avec Leo est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez vos parents et Lisbonne, le tout tenu par un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, ses réponses raccourcissent, et la conversation s’arrête sur son message, qui attend encore votre réponse.",
+        "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       people: [
         {
           name: "Emma",
@@ -85,22 +85,22 @@ export default {
         {
           title: "Qui écrit en premier",
           description:
-            "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, vous en lancez près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+            "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
         },
         {
           title: "La même dispute, quatre fois",
           description:
-            "Le dîner du 9 avril, le vol pour Lisbonne, votre toast d’anniversaire, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, vous dites ce que ça vous fait et il s’excuse, jusqu’à ce que vous le nommiez : « c’est encore la même dispute ».",
+            "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
         },
         {
           title: "Se réconcilier avec des pancakes",
           description:
-            "Vos réconciliations ont un rituel. Après la dispute d’avril, vous proposez « pancakes dimanche ? », et en octobre Leo revient vers vous avec la même proposition, via Gerald.",
+            "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
         },
         {
           title: "L’humour comme ciment",
           description:
-            "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+            "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
         },
       ],
       topics: [
@@ -124,7 +124,7 @@ export default {
     Leo: {
       vibe: "Pigeons, pancakes et promesses",
       summary:
-        "Votre conversation avec Emma est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez ses parents et Lisbonne, le tout tenu par votre pigeon Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, vos réponses raccourcissent, et la conversation s’arrête sur votre propre message lui demandant de parler.",
+        "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       people: [
         {
           name: "Leo",
@@ -143,22 +143,22 @@ export default {
         {
           title: "Qui écrit en premier",
           description:
-            "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et votre réponse habituelle est passée de 17 minutes à environ trois heures.",
+            "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
         },
         {
           title: "La même dispute, quatre fois",
           description:
-            "Le dîner du 9 avril, le vol pour Lisbonne, son toast d’anniversaire, le cinéma en juillet : chaque fois qu’un de vos projets tombe à l’eau, elle dit ce que ça lui fait et vous vous excusez, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+            "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
         },
         {
           title: "Se réconcilier avec des pancakes",
           description:
-            "Vos réconciliations ont un rituel. Après la dispute d’avril, elle propose « pancakes dimanche ? », et en octobre vous revenez vers elle avec la même proposition, via Gerald.",
+            "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
         },
         {
           title: "L’humour comme ciment",
           description:
-            "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+            "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
         },
       ],
       topics: [
@@ -180,21 +180,49 @@ export default {
       ],
     },
   },
+  charts: {
+    short: {
+      better: "Dites-le dès qu’un projet vacille, avant que l’autre attende.",
+      effort: "Emma, et ces derniers temps un peu plus qu’avant.",
+    },
+    periods: [
+      "Pizza & ramen",
+      "Noël, une clé",
+      "La même dispute",
+      "Plus calme",
+    ],
+    moments: [
+      "Le premier rendez-vous",
+      "Une clé à elle",
+      "Un dîner manqué",
+      "Le voyage à Lisbonne",
+      "Une question en suspens",
+    ],
+    captions: {
+      mood: "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+      balance:
+        "Ces derniers temps, près de trois questions sur quatre viennent de la même personne.",
+    },
+    attachmentLines: {
+      Emma: "écrit en premier, attend la réponse",
+      Leo: "prend ses distances quand ça devient sérieux",
+    },
+  },
   answers: {
     better:
-      "Le schéma à travailler est clair, et il se corrige : un projet change, personne ne le sait à temps, et les excuses arrivent après la déception. Le 9 avril, Emma a attendu une heure sans un mot de Leo, et en juin il a promis de prévenir désormais. Faites de cette promesse une règle que vous tenez tous les deux : dès qu’un projet vacille, dites-le avant que l’autre attende. Et dites vos besoins au lieu de les tester : la semaine où Emma n’a pas écrit en premier lui a appris quelque chose, mais dire clairement à Leo ce qui lui manquait a fait bien plus. Son « on peut parler demain ? » est l’ouverture ; venez-y avec un souhait concret chacun, pas une liste.",
+      "Le schéma à travailler est clair, et il se corrige : un projet change, personne ne le sait à temps, et les excuses arrivent après la déception. Le 9 avril, Emma a attendu une heure sans un mot de Leo, et en juin il a promis de prévenir désormais. Faites-en une règle que vous tenez tous les deux. Et dites vos besoins au lieu de les tester : la semaine où Emma n’a pas écrit en premier lui a appris quelque chose, mais dire clairement à Leo ce qui lui manquait a fait bien plus. Son « on peut parler demain ? » est l’ouverture ; venez-y avec un souhait concret chacun, pas une liste.",
     arguments:
       "Aucun ne gagne aux points, parce qu’ils ne se disputent pas sur la même chose. Leo argumente avec les circonstances (un client difficile, un train bloqué, un travail qu’il dit faire aussi pour eux deux), et chacune est vraie. Emma argumente avec le schéma (il y a toujours une raison de plus), et celui-ci tient sur quatre disputes. Leo est le plus convaincant quand il cesse de se défendre et lui donne raison. La phrase la plus forte de toute la conversation est aussi la plus simple : « je veux juste être une priorité de temps en temps ».",
     effort:
-      "Les premiers mois sont équilibrés : ils écrivent à peu près autant et lancent les conversations à peu près à parts égales. Depuis août, la balance a basculé : Emma lance près de quatre conversations sur cinq, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, que ça lui manque d’être dans ses pensées. L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
+      "Au début, c’est serré : ils écrivent à peu près autant, et Emma lance six conversations sur dix. Depuis août, la balance a basculé : Emma pose près de trois questions sur quatre, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, que ça lui manque d’être dans ses pensées. L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
     "into:Emma":
       "Oui, la conversation montre de vrais sentiments chez Leo, même maintenant. Il vous a déclaré son amour en premier, vous a fait une clé, s’est souvenu de vos fleurs jaunes et a écrit « je t’aime ici. comme ça » à Lisbonne ; en octobre, il revient encore avec Gerald et des pancakes. Ce qui a changé, c’est la part qui vous parvient : depuis août, il répond plus tard et plus court, et il reconnaît qu’il a du mal à le montrer en ce moment. Son « je pense beaucoup à nous ces derniers temps » peut vouloir dire plusieurs choses ; demandez-lui demain à quoi il pense, et dites-lui ce dont vous avez besoin pour vous sentir présente dans ses journées.",
     "into:Leo":
       "Clairement, oui. Emma continue de venir vers vous même quand vous vous taisez : elle lance la plupart de vos conversations, demande où vous en êtes tous les deux, et quand elle se retient une semaine, c’est pour voir si vous viendrez vers elle. Ses messages les plus durs demandent plus de vous, pas moins. Quand vous avez proposé des pancakes en octobre, elle a dit oui en quelques minutes. La discussion de demain est l’occasion de montrer que ça va dans les deux sens : venez avec quelque chose de concret, pas seulement des excuses.",
     "worried:Emma":
-      "En partie, oui, et vous l’avez déjà nommé : depuis août, Leo ne lance presque plus de conversations, sa réponse habituelle s’est allongée à environ trois heures, et en septembre vous êtes restée cinq jours sans nouvelles. Ajoutez la dispute qui revient toujours (le dîner, Lisbonne, votre toast d’anniversaire, le cinéma) et sa demande de parler demain, et votre inquiétude se comprend. Mais il y a aussi de bons signes : il reconnaît le schéma, met ça sur le compte de son travail plutôt que sur vous, et revient encore avec Gerald et des pancakes. La conversation ne peut pas vous dire ce qu’il dira demain ; allez-y calmement, laissez-le d’abord dire ce qui le préoccupe, et soyez claire sur ce dont vous avez besoin.",
+      "En partie, oui, et vous l’avez déjà nommé : depuis août, Leo écrit beaucoup moins, sa réponse habituelle s’est allongée à environ trois heures, et en septembre vous êtes restée cinq jours sans nouvelles. Ajoutez la dispute qui revient toujours (le dîner, Lisbonne, votre toast d’anniversaire, le cinéma) et sa demande de parler demain, et votre inquiétude se comprend. Mais il y a aussi de bons signes : il reconnaît le schéma, met ça sur le compte de son travail plutôt que sur vous, et revient encore avec Gerald et des pancakes. La conversation ne peut pas vous dire ce qu’il dira demain ; allez-y calmement, laissez-le d’abord dire ce qui le préoccupe, et soyez claire sur ce dont vous avez besoin.",
     "worried:Leo":
-      "Oui, et ça mérite d’être pris au sérieux avant demain. Emma vous a dit la même chose de bien des façons : un imprévu passe toujours avant, et elle veut compter pour vous les jours ordinaires aussi. Quatre fois un de vos projets est tombé à l’eau à la dernière minute. Depuis août, elle lance presque toutes les conversations et votre réponse habituelle prend environ trois heures : de son côté, la conversation s’est tue. Elle n’a pas renoncé : elle demande encore « ça va entre nous ? » et a dit oui aux pancakes en quelques minutes. Quoi que vous ayez pensé de « nous », apportez un changement concret à la discussion que vous avez demandée, pas seulement des excuses.",
+      "Oui, et ça mérite d’être pris au sérieux avant demain. Emma vous a dit la même chose de bien des façons : un imprévu passe toujours avant, et elle veut compter pour vous les jours ordinaires aussi. Quatre fois un de vos projets est tombé à l’eau à la dernière minute. Depuis août, vous écrivez beaucoup moins et votre réponse habituelle prend environ trois heures : de son côté, la conversation s’est tue. Elle n’a pas renoncé : elle demande encore « ça va entre nous ? » et a dit oui aux pancakes en quelques minutes. Quoi que vous ayez pensé de « nous », apportez un changement concret à la discussion que vous avez demandée, pas seulement des excuses.",
     "gift:Emma":
       "Quelque chose qui ramène Leo dans votre monde à deux, pas quelque chose de cher. Une petite affiche ou une figurine de pigeon (Gerald, évidemment) ferait mouche, surtout maintenant que « Gerald est revenu ». Ou offrez une expérience : un brunch pancakes un dimanche que vous organisez entièrement, ou une photo encadrée de Lisbonne, le voyage où il a écrit « je t’aime ici. comme ça ». Le travail l’épuise en ce moment : tout ce qui lui offre une soirée tranquille avec vous comptera plus qu’une grande surprise.",
     "gift:Leo":
@@ -270,7 +298,7 @@ export default {
     plans:
       "Parce que le travail gagne les décisions de dernière minute, et que la nouvelle arrive tard. Le dîner du 9 avril, le matin de Lisbonne, le toast d’anniversaire et le cinéma en juillet suivent la même forme : un projet est fixé, Leo a un imprévu, et Emma l’apprend quand elle attend déjà. Chaque excuse est sincère (« je déteste quand on finit la journée comme ça », « cette fois je suis sérieux »), mais l’habitude derrière ne change pas, c’est pour ça que ça ressemble chaque fois à la même dispute. Une petite règle casserait cette forme : un message dès qu’un projet est menacé, et une soirée par semaine que personne ne déplace.",
     distance:
-      "Sans doute les deux, et la conversation ne permet pas de les séparer complètement. Il t’a dit que le nouveau projet serait intense jusqu’en octobre et il écrit qu’il est « noyé sous le travail » : ça, c’est du stress. Mais la baisse va au-delà des horaires : depuis août, il ne lance presque plus de conversations, répond souvent en un mot, et en septembre tu es restée cinq jours sans message de lui. Il revient quand même vers toi (Gerald, les pancakes, « je suis là »), donc il n’a pas décroché ; demande-lui demain ce qui le préoccupe, et si le projet explique tout.",
+      "Sans doute les deux, et la conversation ne permet pas de les séparer complètement. Il t’a dit que le nouveau projet serait intense jusqu’en octobre et il écrit qu’il est « noyé sous le travail » : ça, c’est du stress. Mais la baisse va au-delà des horaires : depuis août, il écrit beaucoup moins, répond souvent en un mot, et en septembre tu es restée cinq jours sans message de lui. Il revient quand même vers toi (Gerald, les pancakes, « je suis là »), donc il n’a pas décroché ; demande-lui demain ce qui le préoccupe, et si le projet explique tout.",
     talk: "Rends-lui l’honnêteté facile : « je suis contente que tu veuilles parler. dis-moi ce qui te trotte dans la tête, et ensuite j’aimerais te dire ce qui me trotte dans la mienne. » Laisse-le commencer, puisque c’est lui qui l’a demandé, et écoute-le jusqu’au bout avant de répondre. Quand c’est ton tour, nomme une ou deux choses, concrètement : tu veux avoir de ses nouvelles quand un projet change, et tu veux te sentir présente dans ses journées. Laisse « toujours » et « jamais » de côté ; le concret passera mieux pour vous deux.",
     breakup:
       "D’accord, demain ça marche. Honnêtement, ton message m’a rendue nerveuse. Tu peux me dire en gros de quoi il s’agit, ou c’est quelque chose dont on doit parler seulement en vrai ?\n\n{why} Ton brouillon saute au pire scénario et le met au défi de le dire, ce qui rend une réponse honnête plus difficile. Ici, tu gardes ton ressenti (« nerveuse ») et tu demandes ce que tu veux vraiment savoir, sans l’accuser de quelque chose qu’il n’a pas dit.",

@@ -191,7 +191,7 @@ test.describe("the AI in the site's newer languages", () => {
     await page.clock.fastForward(10_000);
     const summary = page.locator("#ai-report .report-summary p").first();
     await expect(summary).toHaveAttribute("lang", "ja");
-    await expect(summary).toContainText("Geraldという名前のハト");
+    await expect(summary).toContainText("メッセージでつづられた恋の物語");
     await expect(page.locator("#ai-report .report-answer")).toContainText(
       "二人で守るルール",
     );

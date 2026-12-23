@@ -8,7 +8,7 @@ export default {
     none: {
       vibe: "Pombos, panquecas e promessas",
       summary:
-        "Uma história de amor contada em mensagens: começa com uma discussão perdida sobre pizza com ananás e um encontro de ramen, cresce com uma chave, um Natal com os pais da Emma e uma viagem a Lisboa, e vive de piadas internas sobre um pombo chamado Gerald. Depois, a mesma discussão sobre planos atrasados ou cancelados volta vezes sem conta, as respostas do Leo encurtam e a conversa acaba numa mensagem que ainda não teve resposta.",
+        "Uma história de amor contada em mensagens, de uma discussão perdida sobre pizza com ananás a uma chave, um Natal em família e uma viagem a Lisboa. Ultimamente volta sempre a mesma discussão sobre planos atrasados, e a última mensagem ainda não tem resposta.",
       people: [
         {
           name: "Emma",
@@ -27,22 +27,22 @@ export default {
         {
           title: "Quem escreve primeiro",
           description:
-            "Nos primeiros meses, os dois começam as conversas quase por igual. Desde agosto, a Emma começa quase quatro em cada cinco, e a resposta típica do Leo passou de 17 minutos para cerca de três horas.",
+            "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
         },
         {
           title: "A mesma discussão, quatro vezes",
           description:
-            "O jantar de 9 de abril, o voo para Lisboa, o brinde de aniversário da Emma, o cinema em julho: sempre que um plano cai, a Emma diz como isso lhe chega e o Leo pede desculpa, até ela dizer o nome da coisa: «esta é outra vez a mesma discussão».",
+            "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
         },
         {
           title: "Fazer as pazes com panquecas",
           description:
-            "As reconciliações deles têm um ritual. Depois da discussão de abril vem «panquecas no domingo?», e em outubro o Leo volta a aproximar-se com a mesma oferta, através do Gerald.",
+            "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
         },
         {
           title: "O humor como cola",
           description:
-            "O Gerald, as manhãs de «só mais cinco minutos» e o ovo do restaurante de ramen voltam sempre, e continuam lá quando tudo o resto fica mais calado.",
+            "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
         },
       ],
       topics: [
@@ -66,7 +66,7 @@ export default {
     Emma: {
       vibe: "Pombos, panquecas e promessas",
       summary:
-        "A sua conversa com o Leo é uma história de amor contada em mensagens: uma discussão perdida sobre pizza com ananás, um encontro de ramen, uma chave, o Natal com os seus pais e Lisboa, tudo unido por um pombo chamado Gerald. Depois, a mesma discussão sobre planos atrasados ou cancelados volta vezes sem conta, as respostas dele encurtam e a conversa acaba na mensagem dele, que ainda espera a sua resposta.",
+        "Uma história de amor contada em mensagens, de uma discussão perdida sobre pizza com ananás a uma chave, um Natal em família e uma viagem a Lisboa. Ultimamente volta sempre a mesma discussão sobre planos atrasados, e a última mensagem ainda não tem resposta.",
       people: [
         {
           name: "Emma",
@@ -85,22 +85,22 @@ export default {
         {
           title: "Quem escreve primeiro",
           description:
-            "Nos primeiros meses, os dois começam as conversas quase por igual. Desde agosto, é você que começa quase quatro em cada cinco, e a resposta típica do Leo passou de 17 minutos para cerca de três horas.",
+            "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
         },
         {
           title: "A mesma discussão, quatro vezes",
           description:
-            "O jantar de 9 de abril, o voo para Lisboa, o seu brinde de aniversário, o cinema em julho: sempre que um plano cai, você diz como isso lhe chega e ele pede desculpa, até você dizer o nome da coisa: «esta é outra vez a mesma discussão».",
+            "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
         },
         {
           title: "Fazer as pazes com panquecas",
           description:
-            "As vossas reconciliações têm um ritual. Depois da discussão de abril, propõe «panquecas no domingo?», e em outubro o Leo volta a aproximar-se com a mesma oferta, através do Gerald.",
+            "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
         },
         {
           title: "O humor como cola",
           description:
-            "O Gerald, as manhãs de «só mais cinco minutos» e o ovo do restaurante de ramen voltam sempre, e continuam lá quando tudo o resto fica mais calado.",
+            "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
         },
       ],
       topics: [
@@ -124,7 +124,7 @@ export default {
     Leo: {
       vibe: "Pombos, panquecas e promessas",
       summary:
-        "A sua conversa com a Emma é uma história de amor contada em mensagens: uma discussão perdida sobre pizza com ananás, um encontro de ramen, uma chave, o Natal com os pais dela e Lisboa, tudo unido pelo seu pombo Gerald. Depois, a mesma discussão sobre planos atrasados ou cancelados volta vezes sem conta, as suas respostas encurtam e a conversa acaba na sua própria mensagem a pedir para falarem.",
+        "Uma história de amor contada em mensagens, de uma discussão perdida sobre pizza com ananás a uma chave, um Natal em família e uma viagem a Lisboa. Ultimamente volta sempre a mesma discussão sobre planos atrasados, e a última mensagem ainda não tem resposta.",
       people: [
         {
           name: "Leo",
@@ -143,22 +143,22 @@ export default {
         {
           title: "Quem escreve primeiro",
           description:
-            "Nos primeiros meses, os dois começam as conversas quase por igual. Desde agosto, a Emma começa quase quatro em cada cinco, e a sua resposta típica passou de 17 minutos para cerca de três horas.",
+            "Quem começa não mudou, mas as respostas de um dos lados demoram agora horas.",
         },
         {
           title: "A mesma discussão, quatro vezes",
           description:
-            "O jantar de 9 de abril, o voo para Lisboa, o brinde de aniversário dela, o cinema em julho: sempre que um dos seus planos cai, ela diz como isso lhe chega e você pede desculpa, até ela dizer o nome da coisa: «esta é outra vez a mesma discussão».",
+            "Um plano falha, magoa, segue-se um pedido de desculpa. Quatro vezes.",
         },
         {
           title: "Fazer as pazes com panquecas",
           description:
-            "As vossas reconciliações têm um ritual. Depois da discussão de abril, ela propõe «panquecas no domingo?», e em outubro é você que volta a aproximar-se com a mesma oferta, através do Gerald.",
+            "Depois de uma discussão, a oferta de paz é sempre a mesma: panquecas no domingo.",
         },
         {
           title: "O humor como cola",
           description:
-            "O Gerald, as manhãs de «só mais cinco minutos» e o ovo do restaurante de ramen voltam sempre, e continuam lá quando tudo o resto fica mais calado.",
+            "O Gerald e o ovo do ramen sobrevivem até aos meses calados.",
         },
       ],
       topics: [
@@ -180,21 +180,50 @@ export default {
       ],
     },
   },
+  charts: {
+    short: {
+      better:
+        "Digam-no assim que um plano vacilar, antes de o outro estar à espera.",
+      effort: "A Emma, e ultimamente um pouco mais do que antes.",
+    },
+    periods: [
+      "Pizza e ramen",
+      "Natal, uma chave",
+      "A mesma discussão",
+      "Mais calados",
+    ],
+    moments: [
+      "O primeiro encontro marcado",
+      "Uma chave só dela",
+      "Um jantar perdido",
+      "A viagem a Lisboa",
+      "Uma pergunta em aberto",
+    ],
+    captions: {
+      mood: "Quase metade das desculpas cai entre abril e julho, enquanto os risos vão desaparecendo.",
+      balance:
+        "Ultimamente quase três em cada quatro perguntas vêm da mesma pessoa.",
+    },
+    attachmentLines: {
+      Emma: "escreve primeiro e espera pela resposta",
+      Leo: "afasta-se quando o assunto fica sério",
+    },
+  },
   answers: {
     better:
-      "O padrão a trabalhar é claro e tem solução: um plano muda, ninguém sabe a tempo e o pedido de desculpa chega depois da mágoa. A 9 de abril a Emma esperou uma hora sem uma palavra do Leo, e em junho ele prometeu passar a avisar. Transformem essa promessa numa regra que os dois cumprem: assim que um plano vacilar, digam-no antes de o outro estar à espera. E digam as necessidades em voz alta em vez de as testar: a semana em que a Emma não escreveu primeiro mostrou-lhe algo a ela, mas dizer claramente ao Leo o que lhe fazia falta conseguiu muito mais. O «podemos falar amanhã?» dele é a abertura; vão com um desejo concreto cada um, não com uma lista.",
+      "O padrão a trabalhar é claro e tem solução: um plano muda, ninguém sabe a tempo e o pedido de desculpa chega depois da mágoa. A 9 de abril a Emma esperou uma hora sem uma palavra do Leo, e em junho ele prometeu passar a avisar. Transformem isso numa regra que os dois cumprem. E digam as necessidades em voz alta em vez de as testar: a semana em que a Emma não escreveu primeiro mostrou-lhe algo a ela, mas dizer claramente ao Leo o que lhe fazia falta conseguiu muito mais. O «podemos falar amanhã?» dele é a abertura; vão com um desejo concreto cada um, não com uma lista.",
     arguments:
       "Nenhum ganha aos pontos, porque estão a discutir coisas diferentes. O Leo argumenta com as circunstâncias (um cliente difícil, um comboio parado, um trabalho que diz fazer também pelos dois), e cada uma é verdade. A Emma argumenta com o padrão (há sempre mais um motivo), e isso aguenta-se ao longo de quatro discussões. O Leo convence mais quando deixa de se defender e lhe dá razão. A frase mais forte de toda a conversa é também a mais simples: «só quero ser uma prioridade às vezes».",
     effort:
-      "Nos primeiros meses está equilibrado: escrevem uma quantidade parecida e começam as conversas mais ou menos por igual. Desde agosto a balança inclinou-se: a Emma começa quase quatro em cada cinco conversas, e a resposta típica do Leo demora agora cerca de três horas em vez de 17 minutos. A Emma repara e di-lo, primeiro «ultimamente pareces tão longe», depois, após uma semana sem escrever primeiro de propósito, que sente falta de estar nos pensamentos dele. O esforço do Leo aparece noutros sítios (mudou a reunião de Lisboa, fez-lhe uma chave e é ele quem pede para falar agora), mas na conversa em si é a Emma quem tem carregado mais ultimamente.",
+      "No início está renhido: escrevem uma quantidade parecida, e a Emma começa seis em cada dez conversas. Desde agosto a balança inclinou-se: a Emma faz quase três em cada quatro perguntas, e a resposta típica do Leo demora agora cerca de três horas em vez de 17 minutos. A Emma repara e di-lo, primeiro «ultimamente pareces tão longe», depois, após uma semana sem escrever primeiro de propósito, que sente falta de estar nos pensamentos dele. O esforço do Leo aparece noutros sítios (mudou a reunião de Lisboa, fez-lhe uma chave e é ele quem pede para falar agora), mas na conversa em si é a Emma quem tem carregado mais ultimamente.",
     "into:Emma":
       "Sim, a conversa mostra sentimentos verdadeiros do Leo, mesmo agora. Foi ele quem se declarou primeiro, fez-lhe uma chave, lembrou-se das suas flores amarelas e escreveu «amo-te aqui. assim» em Lisboa; em outubro ainda se aproxima com o Gerald e panquecas. O que mudou foi quanto disso lhe chega: desde agosto responde mais tarde e mais curto, e admite que agora lhe custa mostrá-lo. O «ultimamente tenho pensado muito em nós» dele pode querer dizer várias coisas; pergunte-lhe amanhã o que tem pensado e diga-lhe do que precisa para se sentir presente no dia dele.",
     "into:Leo":
       "Claramente, sim. A Emma continua a aproximar-se mesmo quando você fica calado: começa a maioria das vossas conversas, pergunta como estão os dois e, quando se retrai uma semana, é para ver se é você que vai ter com ela. As mensagens mais difíceis dela pedem mais de si, não menos. Quando propôs panquecas em outubro, ela disse que sim em minutos. A conversa de amanhã é a sua oportunidade de mostrar que vai nos dois sentidos: leve algo concreto, não só um pedido de desculpa.",
     "worried:Emma":
-      "Em parte, sim, e já lhe deu nome: desde agosto o Leo quase não começa conversas, a resposta típica dele estendeu-se para cerca de três horas e em setembro passou cinco dias sem notícias dele. Junte a discussão que volta sempre (o jantar, Lisboa, o seu brinde de aniversário, o cinema) e o pedido dele para falarem amanhã, e a sua inquietação faz sentido. Mas também há bons sinais: ele reconhece o padrão, atribui-o ao trabalho e não a si, e continua a voltar com o Gerald e panquecas. A conversa não lhe pode dizer o que ele vai dizer amanhã; vá com calma, deixe-o dizer primeiro o que o preocupa e seja clara sobre aquilo de que precisa.",
+      "Em parte, sim, e já lhe deu nome: desde agosto o Leo escreve muito menos, a resposta típica dele estendeu-se para cerca de três horas e em setembro passou cinco dias sem notícias dele. Junte a discussão que volta sempre (o jantar, Lisboa, o seu brinde de aniversário, o cinema) e o pedido dele para falarem amanhã, e a sua inquietação faz sentido. Mas também há bons sinais: ele reconhece o padrão, atribui-o ao trabalho e não a si, e continua a voltar com o Gerald e panquecas. A conversa não lhe pode dizer o que ele vai dizer amanhã; vá com calma, deixe-o dizer primeiro o que o preocupa e seja clara sobre aquilo de que precisa.",
     "worried:Leo":
-      "Sim, e vale a pena levar isto a sério antes de amanhã. A Emma disse-lhe o mesmo de muitas formas: aparece sempre um imprevisto, e ela quer ser importante para si também nos dias normais. Quatro vezes um dos seus planos caiu à última hora. Desde agosto ela começa quase todas as conversas e a sua resposta típica demora cerca de três horas; do lado dela, a conversa ficou em silêncio. Ela não desistiu: ainda pergunta «estamos bem?» e disse que sim às panquecas em minutos. Pense o que pensar sobre «nós», leve uma mudança concreta para a conversa que você pediu, não só um pedido de desculpa.",
+      "Sim, e vale a pena levar isto a sério antes de amanhã. A Emma disse-lhe o mesmo de muitas formas: aparece sempre um imprevisto, e ela quer ser importante para si também nos dias normais. Quatro vezes um dos seus planos caiu à última hora. Desde agosto escreve muito menos e a sua resposta típica demora cerca de três horas; do lado dela, a conversa ficou em silêncio. Ela não desistiu: ainda pergunta «estamos bem?» e disse que sim às panquecas em minutos. Pense o que pensar sobre «nós», leve uma mudança concreta para a conversa que você pediu, não só um pedido de desculpa.",
     "gift:Emma":
       "Algo que traga o Leo de volta ao vosso mundo, não algo caro. Uma gravura ou uma figura de um pombo (o Gerald, claro) acertaria em cheio, sobretudo agora que «o Gerald voltou». Ou ofereça uma experiência: um pequeno-almoço de panquecas ao domingo planeado por si do início ao fim, ou uma foto emoldurada de Lisboa, a viagem em que ele escreveu «amo-te aqui. assim». O trabalho anda a desgastá-lo, por isso tudo o que lhe ofereça uma noite tranquila consigo vale mais do que uma grande surpresa.",
     "gift:Leo":
@@ -270,7 +299,7 @@ export default {
     plans:
       "Porque o trabalho ganha as decisões de última hora e o aviso chega tarde. O jantar de 9 de abril, a manhã de Lisboa, o brinde de aniversário e o cinema em julho seguem a mesma forma: há um plano, surge algo ao Leo e a Emma só sabe quando já está à espera. Cada pedido de desculpa é sincero («odeio quando acabamos o dia assim», «desta vez é a sério»), mas o hábito por baixo não muda, e é por isso que parece sempre a mesma discussão. Uma regra pequena quebrava essa forma: uma mensagem assim que um plano estiver em risco, e uma noite por semana que nenhum dos dois muda.",
     distance:
-      "Provavelmente as duas coisas, e a conversa não as separa por completo. Ele disse-lhe que o novo projeto seria intenso até outubro e escreve que está «a afogar-se em trabalho», e isso é stress. Mas a queda vai além do horário: desde agosto quase não começa conversas, responde muitas vezes com uma palavra e em setembro você passou cinco dias sem uma mensagem dele. Mesmo assim ele volta a aproximar-se (o Gerald, as panquecas, «estou aqui»), por isso não se desligou; pergunte-lhe amanhã o que o preocupa e se o projeto é a história toda.",
+      "Provavelmente as duas coisas, e a conversa não as separa por completo. Ele disse-lhe que o novo projeto seria intenso até outubro e escreve que está «a afogar-se em trabalho», e isso é stress. Mas a queda vai além do horário: desde agosto escreve muito menos, responde muitas vezes com uma palavra e em setembro você passou cinco dias sem uma mensagem dele. Mesmo assim ele volta a aproximar-se (o Gerald, as panquecas, «estou aqui»), por isso não se desligou; pergunte-lhe amanhã o que o preocupa e se o projeto é a história toda.",
     talk: "Facilite-lhe a honestidade: «ainda bem que queres falar. diz-me o que te anda na cabeça, e depois gostava de te dizer o que anda na minha». Deixe-o começar, já que foi ele quem pediu, e ouça-o até ao fim antes de responder. Quando for a sua vez, diga uma ou duas coisas, em concreto: quer saber dele quando um plano muda, e quer sentir-se presente no dia dele. Deixe de fora o «sempre» e o «nunca»; os dois vão ouvir melhor o que é concreto.",
     breakup:
       "Ok, amanhã dá. Para ser sincera, a tua mensagem deixou-me nervosa. Consegues dizer-me mais ou menos do que se trata, ou é algo que é melhor falarmos só pessoalmente?\n\n{why} O seu rascunho salta para o pior cenário e desafia-o a dizê-lo, o que torna uma resposta honesta mais difícil. Assim mantém o seu sentimento («nervosa») e pergunta o que quer mesmo saber, sem o acusar de algo que ele não disse.",

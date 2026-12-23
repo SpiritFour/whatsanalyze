@@ -154,8 +154,8 @@
       </label>
       <p class="coach__hint">{{ t("toolsAi.coachGateHint") }}</p>
     </div>
-    <!-- The sample chat: its answers were made in advance, so these instead
-         of a box anything could be typed into -->
+    <!-- The sample chat: its answers were made in advance. The box below
+         takes a question of the visitor's own, for their own chat -->
     <div v-if="sample" class="coach__suggestions">
       <p class="coach__text">{{ t("toolsAi.coachSampleIntro") }}</p>
       <button
@@ -273,7 +273,7 @@
         </template>
       </div>
     </div>
-    <form v-if="!sample" class="coach__form" @submit.prevent="send()">
+    <form class="coach__form" @submit.prevent="send()">
       <button
         v-if="replyOnly && !draftOpen"
         type="button"
@@ -301,7 +301,7 @@
           (replyOnly
             ? !pickedReply.length
             : !draft.trim() && !pickedReply.length) ||
-          !confirmed ||
+          (!sample && !confirmed) ||
           !!nudge
         "
       >
@@ -312,6 +312,12 @@
         }}
       </button>
     </form>
+    <div v-if="sample && ownNeeded" class="coach__own" role="status">
+      <p>{{ t("toolsAi.sampleCustom") }}</p>
+      <button type="button" class="coach__send" @click="emit('own-chat')">
+        {{ t("toolsAi.sampleOwnChat") }}
+      </button>
+    </div>
     <!-- What should I reply?: the latest answer only, as the paste box
          shows it, so both modes look the same. -->
     <div v-if="replyOnly" ref="answerBox" class="coach__answer">
@@ -495,6 +501,8 @@ const emit = defineEmits<{
   "update:me": [string];
   /** With replyOnly: the reader wants to say again who they are. */
   "change-me": [];
+  /** A question of the visitor's own, typed on the sample: their chat next. */
+  "own-chat": [];
 }>();
 
 const { t, locale } = useI18n();
@@ -691,6 +699,8 @@ const draft = ref("");
 /** What should I reply?: the draft box opens on "I already have a draft". */
 const draftOpen = ref(false);
 const thinking = ref(false);
+/** They typed a question of their own on the sample, which can't answer it. */
+const ownNeeded = ref(false);
 const errorKey = ref<string | null>(null);
 
 interface Turn {
@@ -942,7 +952,7 @@ function prefill(text: string) {
   }
   void nextTick(() => {
     root.value?.scrollIntoView({ behavior: "smooth", block: "start" });
-    draftBox.value?.focus({ preventScroll: true });
+    if (!props.sample) draftBox.value?.focus({ preventScroll: true });
   });
 }
 defineExpose({ openCitation, prefill });
@@ -992,13 +1002,17 @@ async function send() {
   if (
     (!text && !picked.length) ||
     thinking.value ||
-    !confirmed.value ||
+    (!props.sample && !confirmed.value) ||
     nudge.value
   )
     return;
   errorKey.value = null;
+  if (props.sample && !needsSupport(text)) {
+    ownNeeded.value = true;
+    return;
+  }
   analyticsTools.aiCoachMessage(
-    props.mode,
+    props.sample ? "sample" : props.mode,
     kind.value,
     !!props.background?.trim(),
   );
@@ -1441,6 +1455,7 @@ async function send() {
     }
   }
 
+  &__own,
   &__form,
   &__suggestions {
     display: grid;

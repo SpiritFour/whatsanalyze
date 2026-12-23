@@ -5,7 +5,7 @@ export default {
     none: {
       vibe: "Piccioni, pancake e promesse",
       summary:
-        "Una storia d’amore raccontata per messaggi: inizia con una discussione persa sulla pizza all’ananas e un appuntamento al ramen, cresce con una chiave, un Natale dai genitori di Emma e un viaggio a Lisbona, e vive di battute interne su un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le risposte di Leo si accorciano e la chat finisce su un messaggio che non ha ancora avuto risposta.",
+        "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       people: [
         {
           name: "Emma",
@@ -24,22 +24,22 @@ export default {
         {
           title: "Chi scrive per primo",
           description:
-            "Nei primi mesi avviano le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
+            "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
         },
         {
           title: "La stessa lite, quattro volte",
           description:
-            "La cena del 9 aprile, il volo per Lisbona, il brindisi del compleanno di Emma, il cinema a luglio: ogni volta che un programma salta, Emma dice come la fa sentire e Leo si scusa, finché lei non lo dice chiaramente: «è di nuovo la stessa lite».",
+            "Un programma salta, fa male, seguono le scuse. Quattro volte.",
         },
         {
           title: "Fare pace con i pancake",
           description:
-            "Le loro riappacificazioni hanno un rituale. Dopo la lite di aprile arriva «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
+            "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
         },
         {
           title: "L’umorismo come collante",
           description:
-            "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
+            "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
         },
       ],
       topics: [
@@ -63,7 +63,7 @@ export default {
     Emma: {
       vibe: "Piccioni, pancake e promesse",
       summary:
-        "La tua chat con Leo è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai tuoi genitori e Lisbona, tutto tenuto insieme da un piccione di nome Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le sue risposte si accorciano e la chat finisce sul suo messaggio, che aspetta ancora la tua risposta.",
+        "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       people: [
         {
           name: "Emma",
@@ -82,22 +82,22 @@ export default {
         {
           title: "Chi scrive per primo",
           description:
-            "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto ne avvii tu quasi quattro su cinque, e la risposta tipica di Leo è passata da 17 minuti a circa tre ore.",
+            "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
         },
         {
           title: "La stessa lite, quattro volte",
           description:
-            "La cena del 9 aprile, il volo per Lisbona, il brindisi del tuo compleanno, il cinema a luglio: ogni volta che un programma salta, tu dici come ti fa sentire e lui si scusa, finché non lo dici chiaramente: «è di nuovo la stessa lite».",
+            "Un programma salta, fa male, seguono le scuse. Quattro volte.",
         },
         {
           title: "Fare pace con i pancake",
           description:
-            "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile proponi «pancake domenica?», e a ottobre Leo si riavvicina con la stessa proposta, tramite Gerald.",
+            "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
         },
         {
           title: "L’umorismo come collante",
           description:
-            "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
+            "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
         },
       ],
       topics: [
@@ -121,7 +121,7 @@ export default {
     Leo: {
       vibe: "Piccioni, pancake e promesse",
       summary:
-        "La tua chat con Emma è una storia d’amore raccontata per messaggi: una discussione persa sulla pizza all’ananas, un appuntamento al ramen, una chiave, il Natale dai suoi genitori e Lisbona, tutto tenuto insieme dal tuo piccione Gerald. Poi la stessa lite sui programmi in ritardo o annullati torna di continuo, le tue risposte si accorciano e la chat finisce sul tuo messaggio che le chiede di parlare.",
+        "Una storia d’amore raccontata in messaggi, da una discussione persa sulla pizza con l’ananas a una chiave, un Natale in famiglia e un viaggio a Lisbona. Ultimamente torna sempre la stessa lite sui programmi in ritardo, e l’ultimo messaggio è ancora senza risposta.",
       people: [
         {
           name: "Leo",
@@ -140,22 +140,22 @@ export default {
         {
           title: "Chi scrive per primo",
           description:
-            "Nei primi mesi avviate le conversazioni quasi alla pari. Da agosto Emma ne avvia quasi quattro su cinque, e la tua risposta tipica è passata da 17 minuti a circa tre ore.",
+            "Chi inizia non è cambiato, ma le risposte di uno dei due ora arrivano dopo ore.",
         },
         {
           title: "La stessa lite, quattro volte",
           description:
-            "La cena del 9 aprile, il volo per Lisbona, il brindisi del suo compleanno, il cinema a luglio: ogni volta che salta uno dei tuoi programmi, lei dice come la fa sentire e tu ti scusi, finché non lo dice chiaramente: «è di nuovo la stessa lite».",
+            "Un programma salta, fa male, seguono le scuse. Quattro volte.",
         },
         {
           title: "Fare pace con i pancake",
           description:
-            "Le vostre riappacificazioni hanno un rituale. Dopo la lite di aprile lei propone «pancake domenica?», e a ottobre sei tu a riavvicinarti con la stessa proposta, tramite Gerald.",
+            "Dopo una lite, l’offerta di pace è sempre la stessa: pancake la domenica.",
         },
         {
           title: "L’umorismo come collante",
           description:
-            "Gerald, le mattine da «altri cinque minuti» e l’uovo del locale di ramen tornano di continuo, e restano lì anche quando tutto il resto si fa più silenzioso.",
+            "Gerald e l’uovo del ramen sopravvivono anche ai mesi silenziosi.",
         },
       ],
       topics: [
@@ -177,21 +177,50 @@ export default {
       ],
     },
   },
+  charts: {
+    short: {
+      better:
+        "Ditelo appena un programma vacilla, prima che l’altro stia aspettando.",
+      effort: "Emma, e ultimamente un po’ più di prima.",
+    },
+    periods: [
+      "Pizza e ramen",
+      "Natale, una chiave",
+      "La stessa lite",
+      "Più silenzio",
+    ],
+    moments: [
+      "Il primo appuntamento",
+      "Una chiave tutta sua",
+      "Una cena mancata",
+      "Il viaggio a Lisbona",
+      "Una domanda aperta",
+    ],
+    captions: {
+      mood: "Quasi metà delle scuse cade tra aprile e luglio, mentre le risate si spengono.",
+      balance:
+        "Ultimamente quasi tre domande su quattro arrivano dalla stessa persona.",
+    },
+    attachmentLines: {
+      Emma: "scrive per prima e aspetta la risposta",
+      Leo: "si allontana quando si fa serio",
+    },
+  },
   answers: {
     better:
-      "Lo schema su cui lavorare è chiaro, e si può sistemare: un programma cambia, nessuno lo sa in tempo e le scuse arrivano dopo la delusione. Il 9 aprile Emma ha aspettato un’ora senza una parola da Leo, e a giugno lui ha promesso di avvisare d’ora in poi. Trasformate quella promessa in una regola che rispettate entrambi: appena un programma vacilla, ditelo prima che l’altro stia aspettando. E dite i bisogni ad alta voce invece di metterli alla prova: la settimana in cui Emma non ha scritto per prima ha mostrato qualcosa a lei, ma dire chiaramente a Leo che cosa le mancava ha ottenuto molto di più. Il suo «possiamo parlare domani?» è l’occasione; andateci con un desiderio concreto a testa, non con un elenco.",
+      "Lo schema su cui lavorare è chiaro, e si può sistemare: un programma cambia, nessuno lo sa in tempo e le scuse arrivano dopo la delusione. Il 9 aprile Emma ha aspettato un’ora senza una parola da Leo, e a giugno lui ha promesso di avvisare d’ora in poi. Fatene una regola che rispettate entrambi. E dite i bisogni ad alta voce invece di metterli alla prova: la settimana in cui Emma non ha scritto per prima ha mostrato qualcosa a lei, ma dire chiaramente a Leo che cosa le mancava ha ottenuto molto di più. Il suo «possiamo parlare domani?» è l’occasione; andateci con un desiderio concreto a testa, non con un elenco.",
     arguments:
       "Nessuno vince ai punti, perché discutono di cose diverse. Leo argomenta con le circostanze (un cliente difficile, un treno fermo, un lavoro che dice di fare anche per loro due), e ognuna è vera. Emma argomenta con lo schema (c’è sempre un motivo in più), e quello regge per quattro litigi. Leo è più convincente quando smette di difendersi e le dà ragione. La frase più forte di tutta la chat è anche la più semplice: «voglio solo essere una priorità ogni tanto».",
     effort:
-      "Nei primi mesi è una gara alla pari: scrivono più o meno lo stesso e avviano le conversazioni più o meno ugualmente. Da agosto l’equilibrio si è spostato: Emma avvia quasi quattro conversazioni su cinque, e la risposta tipica di Leo ora arriva dopo circa tre ore invece che dopo 17 minuti. Emma se ne accorge e lo dice, prima «ultimamente sembri così lontano», poi, dopo una settimana passata apposta senza scrivere per prima, che le manca essere nei suoi pensieri. L’impegno di Leo si vede altrove (ha spostato la riunione di Lisbona, le ha fatto una chiave, ed è lui a chiedere di parlare adesso), ma nella chat, ultimamente, è Emma a portare di più.",
+      "All’inizio è quasi alla pari: scrivono più o meno lo stesso, ed Emma avvia sei conversazioni su dieci. Da agosto l’equilibrio si è spostato: Emma fa quasi tre domande su quattro, e la risposta tipica di Leo ora arriva dopo circa tre ore invece che dopo 17 minuti. Emma se ne accorge e lo dice, prima «ultimamente sembri così lontano», poi, dopo una settimana passata apposta senza scrivere per prima, che le manca essere nei suoi pensieri. L’impegno di Leo si vede altrove (ha spostato la riunione di Lisbona, le ha fatto una chiave, ed è lui a chiedere di parlare adesso), ma nella chat, ultimamente, è Emma a portare di più.",
     "into:Emma":
       "Sì, la chat mostra sentimenti veri da parte di Leo, anche adesso. Si è dichiarato per primo, ti ha fatto una chiave, si è ricordato dei tuoi fiori gialli e a Lisbona ha scritto «ti amo qui. così»; a ottobre si riavvicina ancora con Gerald e i pancake. Quello che è cambiato è quanto di tutto questo ti arriva: da agosto risponde più tardi e più breve, e ammette di fare fatica a dimostrarlo in questo periodo. Il suo «ultimamente penso molto a noi» può voler dire tante cose, quindi chiedigli domani a cosa ha pensato e digli di cosa hai bisogno per sentirti presente nelle sue giornate.",
     "into:Leo":
       "Chiaramente sì. Emma continua a cercarti anche quando ti chiudi nel silenzio: avvia la maggior parte delle vostre conversazioni, chiede come state voi due e, quando si trattiene per una settimana, è per vedere se vai tu verso di lei. I suoi messaggi più duri chiedono più di te, non meno. Quando a ottobre hai proposto i pancake, ha detto sì in pochi minuti. Il discorso di domani è la tua occasione per mostrarle che va in entrambe le direzioni: porta qualcosa di concreto, non solo delle scuse.",
     "worried:Emma":
-      "In parte sì, e l’hai già detto tu: da agosto Leo non avvia quasi più conversazioni, la sua risposta tipica si è allungata a circa tre ore e a settembre sei rimasta cinque giorni senza sue notizie. Aggiungi la lite che torna sempre (la cena, Lisbona, il brindisi del tuo compleanno, il cinema) e la sua richiesta di parlare domani, e la tua inquietudine ha senso. Ma ci sono anche buoni segnali: riconosce lo schema, lo attribuisce al lavoro e non a te, e torna ancora con Gerald e i pancake. La chat non può dirti cosa dirà domani; vai con calma, lascia che sia lui a dire per primo cosa ha in mente e sii chiara su ciò di cui hai bisogno.",
+      "In parte sì, e l’hai già detto tu: da agosto Leo scrive molto meno, la sua risposta tipica si è allungata a circa tre ore e a settembre sei rimasta cinque giorni senza sue notizie. Aggiungi la lite che torna sempre (la cena, Lisbona, il brindisi del tuo compleanno, il cinema) e la sua richiesta di parlare domani, e la tua inquietudine ha senso. Ma ci sono anche buoni segnali: riconosce lo schema, lo attribuisce al lavoro e non a te, e torna ancora con Gerald e i pancake. La chat non può dirti cosa dirà domani; vai con calma, lascia che sia lui a dire per primo cosa ha in mente e sii chiara su ciò di cui hai bisogno.",
     "worried:Leo":
-      "Sì, e vale la pena prenderlo sul serio prima di domani. Emma ti ha detto la stessa cosa in tanti modi: spunta sempre un imprevisto, e lei vuole contare per te anche nei giorni normali. Per quattro volte uno dei tuoi programmi è saltato all’ultimo minuto. Da agosto avvia lei quasi ogni conversazione e la tua risposta tipica arriva dopo circa tre ore: dal suo lato, la chat si è fatta silenziosa. Non si è arresa: chiede ancora «va tutto bene tra noi?» e ha detto sì ai pancake in pochi minuti. Qualunque cosa tu abbia pensato su «noi», porta un cambiamento concreto al discorso che hai chiesto tu, non solo delle scuse.",
+      "Sì, e vale la pena prenderlo sul serio prima di domani. Emma ti ha detto la stessa cosa in tanti modi: spunta sempre un imprevisto, e lei vuole contare per te anche nei giorni normali. Per quattro volte uno dei tuoi programmi è saltato all’ultimo minuto. Da agosto scrivi molto meno e la tua risposta tipica arriva dopo circa tre ore: dal suo lato, la chat si è fatta silenziosa. Non si è arresa: chiede ancora «va tutto bene tra noi?» e ha detto sì ai pancake in pochi minuti. Qualunque cosa tu abbia pensato su «noi», porta un cambiamento concreto al discorso che hai chiesto tu, non solo delle scuse.",
     "gift:Emma":
       "Qualcosa che riporti Leo nel vostro mondo, non qualcosa di costoso. Una stampa o una statuina di un piccione (Gerald, ovviamente) farebbe centro, soprattutto ora che «Gerald è tornato». Oppure regala un’esperienza: una colazione con i pancake la domenica organizzata interamente da te, o una foto incorniciata di Lisbona, il viaggio in cui lui ha scritto «ti amo qui. così». Il lavoro lo sta sfinendo, quindi qualsiasi cosa gli regali una serata tranquilla con te conterà più di una grande sorpresa.",
     "gift:Leo":
@@ -267,7 +296,7 @@ export default {
     plans:
       "Perché il lavoro vince le decisioni dell’ultimo minuto e la notizia arriva tardi. La cena del 9 aprile, la mattina di Lisbona, il brindisi del compleanno e il cinema a luglio seguono la stessa forma: c’è un programma, a Leo capita un imprevisto ed Emma lo scopre quando sta già aspettando. Ogni scusa è sincera («odio quando finiamo la giornata così», «stavolta dico sul serio»), ma l’abitudine sotto non cambia, ed è per questo che ogni volta sembra la stessa lite. Una piccola regola romperebbe questa forma: un messaggio appena un programma è a rischio, e una sera a settimana che nessuno dei due sposta.",
     distance:
-      "Probabilmente entrambe le cose, e la chat non riesce a separarle del tutto. Ti ha detto che il nuovo progetto sarebbe stato intenso fino a ottobre e scrive di essere «sommerso dal lavoro», e questo è stress. Ma il calo va oltre l’orario di lavoro: da agosto non avvia quasi più conversazioni, risponde spesso con una parola e a settembre sei rimasta cinque giorni senza un suo messaggio. Eppure torna a cercarti (Gerald, i pancake, «sono qui»), quindi non si è disconnesso; domani chiedigli cosa ha in mente e se il progetto è tutta la storia.",
+      "Probabilmente entrambe le cose, e la chat non riesce a separarle del tutto. Ti ha detto che il nuovo progetto sarebbe stato intenso fino a ottobre e scrive di essere «sommerso dal lavoro», e questo è stress. Ma il calo va oltre l’orario di lavoro: da agosto scrive molto meno, risponde spesso con una parola e a settembre sei rimasta cinque giorni senza un suo messaggio. Eppure torna a cercarti (Gerald, i pancake, «sono qui»), quindi non si è disconnesso; domani chiedigli cosa ha in mente e se il progetto è tutta la storia.",
     talk: "Rendigli facile essere sincero: «sono contenta che tu voglia parlare. dimmi cosa ti passa per la testa, e poi vorrei dirti cosa passa per la mia». Lascia che cominci lui, visto che l’ha chiesto, e ascoltalo fino in fondo prima di rispondere. Quando tocca a te, nomina una o due cose, concrete: vuoi sentirlo quando un programma cambia, e vuoi sentirti presente nelle sue giornate. Lascia fuori «sempre» e «mai»; le cose concrete arriveranno meglio a entrambi.",
     breakup:
       "Ok, domani va bene. Sinceramente, il tuo messaggio mi ha messo un po’ in ansia. Mi dici più o meno di cosa si tratta, o è qualcosa di cui è meglio parlare solo di persona?\n\n{why} La tua bozza salta subito al caso peggiore e lo sfida a dirlo, e questo rende più difficile una risposta sincera. Così tieni dentro quello che senti («in ansia») e chiedi quello che vuoi davvero sapere, senza accusarlo di qualcosa che non ha detto.",
