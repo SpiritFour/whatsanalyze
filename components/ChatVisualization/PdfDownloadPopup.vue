@@ -1135,12 +1135,20 @@ export default {
       return this.court ? "pdf_full_court" : "pdf_full";
     },
     fileName() {
-      if (this.chatView) {
-        // a file name, not a path: no slashes from a group's name
-        const title = String(this.chatView.title).replace(/[\\/:*?"<>|]/g, "-");
-        return `${chatMessengerName(toRaw(this.chat))} Chat - ${title.trim()}.pdf`;
+      if (this.court) {
+        return `WhatsAnalyze Court Transcript - ${String(this.ego).trim()}.pdf`;
       }
-      return `${this.court ? "WhatsAnalyze Court Transcript" : "WhatsAnalyze"} - ${String(this.ego).trim()}.pdf`;
+      // Named after the chat, like its cover: the other person or the group.
+      const participants = Object.keys(toRaw(this.chat).personColorMap || {});
+      const title =
+        this.chatView?.title ?? chatTitleFor(participants, this.ego);
+      // a file name, not a path: no slashes from a group's name
+      const safe = String(title)
+        .replace(/[\\/:*?"<>|]/g, "-")
+        .trim();
+      return this.chatView
+        ? `${chatMessengerName(toRaw(this.chat))} Chat - ${safe}.pdf`
+        : `WhatsAnalyze - ${safe}.pdf`;
     },
     /** Identifies the chat on screen, to tie a single payment to it. */
     currentChatFingerprint() {

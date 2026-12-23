@@ -347,7 +347,7 @@
                   t("pdfTool.previewRange", {
                     start: previewStart + 1,
                     end: previewEnd,
-                    total: filteredMessages.length,
+                    total: writtenCount,
                   })
                 }}
               </p>
@@ -476,6 +476,7 @@ import {
   filterChatMessages,
   prepareChatMessages,
 } from "~/utils/pdf/chatView";
+import { pageStarts, writtenMessages } from "~/utils/pdf/chatCount";
 import { CHAT_SAMPLE_COUNT, chatGeometry } from "~/utils/pdf/chatPdf";
 import {
   coverPhoto as prepareCoverPhoto,
@@ -593,6 +594,11 @@ const filteredMessages = computed(() =>
       participants.value,
     ),
   ),
+);
+
+/** How many of them somebody wrote: what every output says it shows. */
+const writtenCount = computed(
+  () => writtenMessages(filteredMessages.value, participants.value).length,
 );
 
 /** The chat's first and last day, as bounds for the date range. */
@@ -770,14 +776,13 @@ const previewPage = ref(0);
 const previewMessages = shallowRef([]);
 const previewStart = computed(() => previewPage.value * CHAT_SAMPLE_COUNT);
 const previewEnd = computed(() =>
-  Math.min(
-    previewStart.value + CHAT_SAMPLE_COUNT,
-    filteredMessages.value.length,
-  ),
+  Math.min(previewStart.value + CHAT_SAMPLE_COUNT, writtenCount.value),
 );
-const previewPages = computed(() =>
-  Math.ceil(filteredMessages.value.length / CHAT_SAMPLE_COUNT),
+// Where each page starts among the messages, notices included.
+const previewStarts = computed(() =>
+  pageStarts(filteredMessages.value, participants.value, CHAT_SAMPLE_COUNT),
 );
+const previewPages = computed(() => previewStarts.value.length);
 
 const firstMediaPage = computed(() => {
   if (previewPages.value < 2) return -1;
@@ -796,7 +801,7 @@ const firstMediaPage = computed(() => {
         (/\.(jpe?g|png)$/i.test(fileName) && photoNames.has(fileName)),
     ),
   );
-  return Math.floor(index / CHAT_SAMPLE_COUNT);
+  return previewStarts.value.findLastIndex((start) => start <= index);
 });
 
 watch(filteredMessages, () => {
@@ -834,7 +839,10 @@ watch(
       stale = true;
     });
     const messages = await prepareChatMessages(
-      filteredMessages.value.slice(previewStart.value, previewEnd.value),
+      filteredMessages.value.slice(
+        previewStarts.value[previewPage.value],
+        previewStarts.value[previewPage.value + 1],
+      ),
       toRaw(attachments.value),
       participants.value,
       {
@@ -848,7 +856,7 @@ watch(
 );
 
 function documentHtml(messages, design = options) {
-  const total = filteredMessages.value.length;
+  const total = writtenCount.value;
   return chatViewHtml(
     {
       title: chatTitle.value,
@@ -1181,7 +1189,7 @@ provide("chatPdfDesign", {
 // where it is tried out).
 const coverPreviewHtml = computed(() => {
   if (!chat.value) return "";
-  const total = filteredMessages.value.length;
+  const total = writtenCount.value;
   const printed = hasFullAccess.value
     ? total
     : Math.min(total, CHAT_SAMPLE_COUNT);
