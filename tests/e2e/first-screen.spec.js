@@ -45,6 +45,13 @@ test("the messenger pages show the PDF, the AI and the charts, and take the chat
 
 test("the Signal page keeps the WhatsApp chat as a PDF", async ({ page }) => {
   await page.goto("/switch-from-whatsapp-to-signal/");
+  await expect(page.getByTestId("signal-switch")).toBeVisible();
+  await expect(page.locator("#dropzone-slot")).toContainText(
+    "Save your WhatsApp chat as a PDF before you switch",
+  );
+  await expect(page.getByTestId("upload-try-now")).toHaveText(
+    /Save my chat as PDF/,
+  );
   const input = page.locator("#dropzone-slot input[type=file]");
   await input.setInputFiles(EXAMPLE_CHAT);
   await expect(page).toHaveURL(PDF_TOOL);

@@ -1462,6 +1462,7 @@ export default {
     aiPrivateLine: "AI חינמי במכשיר שלכם · AI בענן לבחירה",
     tryNow: "נתחו את הצ׳אט עכשיו",
     titles: {
+      beforeSwitch: "שמרו את הצ׳אט ב־{messenger} כ־PDF לפני המעבר",
       voice: "הפכו את ההודעות הקוליות ב־{messenger} לטקסט",
       ai: "קבלו דוח AI על הצ׳אט ב־{messenger}",
       pdf: "הפכו את הצ׳אט ב־{messenger} ל־PDF",
@@ -1478,6 +1479,7 @@ export default {
       wrapped: "קבלו את ה־{messenger} Wrapped שלכם",
     },
     ctas: {
+      beforeSwitch: "שמירת הצ׳אט כ־PDF",
       voice: "תמלול ההודעות הקוליות שלי",
       ai: "ניתוח הצ׳אט עם AI",
       pdf: "יצירת ה־PDF שלי",

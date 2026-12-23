@@ -1521,6 +1521,7 @@ export default {
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
     titles: {
+      beforeSwitch: "Save your {messenger} chat as a PDF before you switch",
       voice: "Turn your {messenger} voice notes into text",
       ai: "Get your {messenger} AI chat report",
       pdf: "Turn your {messenger} chat into a PDF",
@@ -1537,6 +1538,7 @@ export default {
       wrapped: "Get your {messenger} Wrapped",
     },
     ctas: {
+      beforeSwitch: "Save my chat as PDF",
       voice: "Transcribe my voice notes",
       ai: "Analyze my chat with AI",
       pdf: "Create my PDF",

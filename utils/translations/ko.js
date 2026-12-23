@@ -1498,6 +1498,7 @@ export default {
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
       voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
       pdf: "{messenger} 채팅을 PDF로 만들기",
@@ -1514,6 +1515,7 @@ export default {
       wrapped: "나의 {messenger} Wrapped 받기",
     },
     ctas: {
+      beforeSwitch: "채팅을 PDF로 저장",
       voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
       pdf: "PDF 만들기",

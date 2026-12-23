@@ -1545,6 +1545,8 @@ export default {
     aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
     titles: {
+      beforeSwitch:
+        "Sichere deinen {messenger}-Chat als PDF, bevor du wechselst",
       voice: "Mach deine {messenger}-Sprachnachrichten zu Text",
       ai: "Hol dir deinen {messenger}-KI-Chatbericht",
       pdf: "Mach deinen {messenger}-Chat zum PDF",
@@ -1561,6 +1563,7 @@ export default {
       wrapped: "Hol dir dein {messenger} Wrapped",
     },
     ctas: {
+      beforeSwitch: "Chat als PDF sichern",
       voice: "Sprachnachrichten transkribieren",
       ai: "Chat mit KI analysieren",
       pdf: "PDF erstellen",

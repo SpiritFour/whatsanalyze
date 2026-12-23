@@ -1516,6 +1516,7 @@ export default {
     aiPrivateLine: "आपके डिवाइस पर मुफ़्त AI · क्लाउड AI वैकल्पिक",
     tryNow: "अभी अपनी चैट का विश्लेषण करें",
     titles: {
+      beforeSwitch: "बदलने से पहले अपनी {messenger} चैट PDF में सेव करें",
       voice: "अपने {messenger} वॉइस मैसेज को टेक्स्ट में बदलें",
       ai: "अपनी {messenger} चैट की AI रिपोर्ट पाएँ",
       pdf: "अपनी {messenger} चैट को PDF बनाएँ",
@@ -1532,6 +1533,7 @@ export default {
       wrapped: "अपना {messenger} Wrapped पाएँ",
     },
     ctas: {
+      beforeSwitch: "चैट PDF में सेव करें",
       voice: "मेरे वॉइस मैसेज ट्रांसक्राइब करें",
       ai: "AI से चैट का विश्लेषण",
       pdf: "मेरा PDF बनाएँ",

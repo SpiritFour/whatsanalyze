@@ -1523,6 +1523,7 @@ export default {
     aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
     titles: {
+      beforeSwitch: "乗り換える前に{messenger}のチャットをPDFで保存",
       voice: "{messenger}のボイスメッセージを文字に",
       ai: "{messenger}チャットのAIレポートを見る",
       pdf: "{messenger}のチャットをPDFに",
@@ -1539,6 +1540,7 @@ export default {
       wrapped: "あなたの{messenger} Wrappedを見る",
     },
     ctas: {
+      beforeSwitch: "チャットをPDFで保存",
       voice: "ボイスメッセージを文字起こし",
       ai: "AIでチャットを分析",
       pdf: "PDFを作成",

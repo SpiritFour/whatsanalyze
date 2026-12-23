@@ -1161,6 +1161,8 @@ export default {
     aiPrivateLine: "IA grátis no seu dispositivo · IA na nuvem opcional",
     tryNow: "Analise seu chat agora",
     titles: {
+      beforeSwitch:
+        "Guarda a tua conversa do {messenger} em PDF antes de mudares",
       voice: "Transforma as tuas mensagens de voz do {messenger} em texto",
       ai: "Receba seu relatório de IA do {messenger}",
       pdf: "Transforme seu chat do {messenger} em PDF",
@@ -1178,6 +1180,7 @@ export default {
       wrapped: "Receba seu {messenger} Wrapped",
     },
     ctas: {
+      beforeSwitch: "Guardar a conversa em PDF",
       voice: "Transcrever as minhas mensagens",
       ai: "Analisar com IA",
       pdf: "Criar meu PDF",

@@ -1419,6 +1419,7 @@ export default {
     aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
+      beforeSwitch: "換到 Signal 之前，先把 {messenger} 聊天存成 PDF",
       voice: "把你的 {messenger} 語音訊息轉成文字",
       ai: "取得你的 {messenger} AI 聊天報告",
       pdf: "把你的 {messenger} 聊天轉成 PDF",
@@ -1435,6 +1436,7 @@ export default {
       wrapped: "取得你的 {messenger} Wrapped",
     },
     ctas: {
+      beforeSwitch: "將聊天存成 PDF",
       voice: "轉錄我的語音訊息",
       ai: "用 AI 分析聊天",
       pdf: "建立我的 PDF",

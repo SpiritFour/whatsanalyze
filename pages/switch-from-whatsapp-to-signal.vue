@@ -10,15 +10,12 @@
     >
       <!-- Signal can't import a WhatsApp chat, so keeping it as a PDF is the
            part of the move that happens here. -->
-      <PdfUpload />
+      <PdfUpload
+        title="uploadFlow.titles.beforeSwitch"
+        cta="uploadFlow.ctas.beforeSwitch"
+      />
       <template #side>
-        <img
-          :src="pdfExampleImage"
-          :alt="$t('pdfPage.exampleAlt')"
-          width="2430"
-          height="1132"
-          class="signal-page__example"
-        />
+        <SignalSwitch />
       </template>
     </ChatHero>
     <Content :page="page" />
@@ -37,12 +34,12 @@
 <script>
 import ChatHero from "~/components/landing/ChatHero.vue";
 import PdfUpload from "~/components/tools/PdfUpload.vue";
-import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
+import SignalSwitch from "~/components/landing/SignalSwitch.vue";
 import { useMessengerContent } from "~/composables/useMessengerContent";
 
 export default {
   name: "SwitchFromWhatsappToSignal",
-  components: { ChatHero, PdfUpload },
+  components: { ChatHero, PdfUpload, SignalSwitch },
   async setup() {
     const { t } = useI18n();
 
@@ -59,21 +56,15 @@ export default {
     const { data: page } = await useMessengerContent("/whatsapp-signal");
     return {
       page,
-      pdfExampleImage,
       localePath,
     };
   },
 };
 </script>
 
-<style lang="scss" scoped>
-.signal-page__example {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin: 0 auto;
-  border-radius: $wa-radius-lg;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+<style scoped>
+/* The box's title is a sentence here: no last word on a line of its own. */
+:deep(.chat-upload__title) {
+  text-wrap: balance;
 }
 </style>
