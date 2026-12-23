@@ -387,7 +387,7 @@ test.describe("the Wrapped story", () => {
     for (let i = 0; i < 9; i += 1) await page.keyboard.press("ArrowRight");
     // The sample's tenth slide, and only it, once the fade is over.
     await expect(page.locator(".story-slide")).toHaveCount(1);
-    await expect(page.locator(".story-eyebrow")).toHaveText("Texting age");
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
   });
 
   test("steps one slide per tap, and holds while pressed", async ({ page }) => {

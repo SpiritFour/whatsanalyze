@@ -1,8 +1,8 @@
 import fs from "fs";
 
 /**
- * The example Wrapped's AI cards ship with the site: seven in a file for each
- * language, four from the landing page's strings (aiSampleSlides.ts).
+ * The example Wrapped's AI cards ship with the site: four in a file for each
+ * language, seven from the landing page's strings (aiSampleSlides.ts).
  */
 const read = (path) => JSON.parse(fs.readFileSync(path, "utf8"));
 const languages = fs

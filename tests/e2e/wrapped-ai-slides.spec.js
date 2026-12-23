@@ -340,23 +340,29 @@ test.describe("Wrapped's AI slides", () => {
     // On through the rest, to the way to one's own.
     for (const kind of [
       "dictionary",
-      "message",
       "chapters",
+      "message",
       "gag",
-      "movie",
-      "powers",
       "names",
+      "movie",
       "forecast",
+      "powers",
     ]) {
       await stepTo(page, page.getByTestId(`ai-${kind}`));
     }
     await stepTo(page, page.getByTestId("make-yours"));
+    // One at a time: a free slide always comes between two of Pro's.
+    const seen = (await gaEvents(page))
+      .filter((event) => event.name === "story_slide_view")
+      .map((event) => event.params.slide_name);
+    expect(seen[0]).toBe("AiEmojis");
+    expect(seen.join(" ")).not.toMatch(/Ai\w+ Ai/);
 
     // After a reload they are still there. No AI was asked.
     await page.reload();
     await expect(page.locator(".cover-names")).toBeVisible();
-    await stepTo(page, page.getByTestId("ai-awards"));
     await stepTo(page, page.getByTestId("ai-typical"));
+    await stepTo(page, page.getByTestId("ai-awards"));
     expect(calls).toHaveLength(0);
   });
 

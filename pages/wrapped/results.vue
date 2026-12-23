@@ -116,6 +116,7 @@ import {
 } from "~/utils/wrapped/aiSlides";
 import {
   loadSampleSlides,
+  mixIntoStory,
   sampleSlides,
   takeSampleStart,
 } from "~/utils/wrapped/aiSampleSlides";
@@ -303,13 +304,18 @@ const slides = computed<StorySlide[]>(() => {
     : aiOffered.value && aiSlidesState.value === "ready"
       ? aiSlides.value
       : null;
-  if (highlights && cards) {
-    for (const { name, kind, duration } of filledCards(cards)) {
-      add(name, AiCard, { props: { kind, sample }, duration });
-    }
-  }
-  add("Finale", Finale);
-  return list;
+  const aiCards = (highlights && cards ? filledCards(cards) : []).map(
+    ({ name, kind, duration }) => ({
+      kind,
+      slide: { name, component: AiCard, props: { kind, sample }, duration },
+    }),
+  );
+  // The sample's come one by one between the free slides, one's own at the
+  // end: they are written while the reader is on the last slide.
+  const story = sample
+    ? mixIntoStory(list, aiCards)
+    : [...list, ...aiCards.map(({ slide }) => slide)];
+  return [...story, { name: "Finale", component: Finale }];
 });
 
 const loadSharedStory = async () => {

@@ -49,7 +49,6 @@
       "text": "Il tram sale in verticale, e le foto vengono mandate al posto accanto."
     }
   ],
-  "gag": "Gerald, il piccione. Giudica la colazione, si siede sulla bici, rovescia il basilico. E non gli dispiace nemmeno.",
   "powers": [
     {
       "alias": "Emma",
@@ -63,7 +62,5 @@
       "power": "Ricorda tutto quello che dici",
       "weakness": "che ore sono"
     }
-  ],
-  "names": ["Pancake domenica", "Shakshuka o zuppa?", "Team Gerald"],
-  "forecast": "Ci sarà un nuovo basilico. Non vedrà marzo."
+  ]
 }

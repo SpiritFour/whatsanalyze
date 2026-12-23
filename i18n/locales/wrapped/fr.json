@@ -322,7 +322,12 @@
         "film": "Encore cinq minutes",
         "tagline": "Deux personnes, une liste de courses et beaucoup de « truc sucré ».",
         "role1": "Est debout avant le soleil",
-        "role2": "Est réveillé. Presque."
+        "role2": "Est réveillé. Presque.",
+        "gag": "Gerald, le pigeon. Juge le petit-déjeuner, s'assoit sur le vélo, renverse le basilic. Et n'est même pas désolé.",
+        "forecast": "Il y aura un nouveau basilic. Il ne verra pas le mois de mars.",
+        "name1": "Crêpes dimanche",
+        "name2": "Shakshuka ou soupe ?",
+        "name3": "Team Gerald"
       },
       "buy": "Obtenir mon Wrapped Pro",
       "included": "Inclus dans ton abonnement"

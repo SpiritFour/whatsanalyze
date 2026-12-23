@@ -312,9 +312,9 @@
       "answer": "Forman parte de WhatsAnalyze Pro: {price}. Puedes cancelar cuando quieras. El Wrapped sigue siendo gratis.",
       "sample": {
         "award1": "Despertador del año",
-        "reason1": "«Ha salido el sol, así que arriba», cada mañana.",
-        "award2": "Leyenda del «luego me levanto»",
-        "reason2": "Dice que no y luego pide cinco minutos más.",
+        "reason1": "«Ha salido el sol, arriba», cada mañana.",
+        "award2": "Leyenda del remoloneo",
+        "reason2": "Dice que no y pide cinco minutos más.",
         "emoji1": "Turnos de madrugada y «bueeenos días», todos los días.",
         "emoji2": "Reserva los vuelos y luego no cabe en la maleta.",
         "quote": "«algo dulce» da para mucho",
@@ -322,7 +322,12 @@
         "film": "Cinco minutos más",
         "tagline": "Dos personas, una lista de la compra y mucho «algo dulce».",
         "role1": "Se levanta antes que el sol",
-        "role2": "Está despierto. Casi."
+        "role2": "Está despierto. Casi.",
+        "gag": "Gerald, la paloma. Juzga el desayuno, se sienta en la bici, tira la albahaca. Y ni siquiera lo siente.",
+        "forecast": "Habrá una albahaca nueva. No llegará a marzo.",
+        "name1": "Tortitas el domingo",
+        "name2": "¿Shakshuka o sopa?",
+        "name3": "Equipo Gerald"
       },
       "buy": "Consigue tu Wrapped Pro",
       "included": "Incluido en tu suscripción"

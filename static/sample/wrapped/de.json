@@ -49,7 +49,6 @@
       "text": "Die Tram fährt senkrecht, und Fotos werden an den Nebensitz geschickt."
     }
   ],
-  "gag": "Gerald, die Taube. Bewertet das Frühstück, sitzt auf dem Fahrrad, wirft das Basilikum um. Und es tut ihm nicht mal leid.",
   "powers": [
     {
       "alias": "Emma",
@@ -63,7 +62,5 @@
       "power": "Merkt sich alles, was du sagst",
       "weakness": "die Uhrzeit"
     }
-  ],
-  "names": ["Pfannkuchen am Sonntag", "Shakshuka oder Suppe?", "Team Gerald"],
-  "forecast": "Es wird ein neues Basilikum geben. Den März erlebt es nicht."
+  ]
 }

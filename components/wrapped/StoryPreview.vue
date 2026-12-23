@@ -227,6 +227,40 @@
         </WrappedStoryContainer>
 
         <WrappedStoryContainer
+          v-else-if="card === 'ai-gag' || card === 'ai-forecast'"
+          :theme="card === 'ai-gag' ? 'rose' : 'night'"
+          eyebrow="Pro"
+        >
+          <p class="story-title">
+            {{ aiCardTitle(card === "ai-gag" ? "gag" : "forecast", year, t) }}
+          </p>
+          <span class="story-preview__clap">{{
+            card === "ai-gag" ? "🤡" : "🔮"
+          }}</span>
+          <p class="story-preview__verdict">
+            {{
+              t(`home.aiCards.sample.${card === "ai-gag" ? "gag" : "forecast"}`)
+            }}
+          </p>
+        </WrappedStoryContainer>
+
+        <WrappedStoryContainer
+          v-else-if="card === 'ai-names'"
+          theme="lime"
+          eyebrow="Pro"
+        >
+          <p class="story-title">{{ t("results.story.ai.names") }}</p>
+          <p class="story-preview__chat-name">
+            {{ t("home.aiCards.sample.name1") }}
+          </p>
+          <p class="story-preview__small">
+            {{ t("results.story.ai.namesAlso") }}
+          </p>
+          <span class="story-chip">{{ t("home.aiCards.sample.name2") }}</span>
+          <span class="story-chip">{{ t("home.aiCards.sample.name3") }}</span>
+        </WrappedStoryContainer>
+
+        <WrappedStoryContainer
           v-else
           theme="lime"
           :eyebrow="t('results.story.total.eyebrow')"
@@ -269,7 +303,8 @@
 
 <script lang="ts" setup>
 import { computed, onMounted, ref } from "vue";
-import type { AiCardKind } from "~/utils/wrapped/aiCards";
+import { aiCardTitle, type AiCardKind } from "~/utils/wrapped/aiCards";
+import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { formatCount } from "~/utils/wrapped/story";
 
 defineEmits<{
@@ -288,6 +323,7 @@ const FREE = [
   "left",
   "total",
 ] as const;
+// One free, one of Pro's.
 const WITH_AI = [
   "age",
   "ai-emojis",
@@ -296,10 +332,13 @@ const WITH_AI = [
   "roles",
   "ai-message",
   "podium",
+  "ai-gag",
+  "left",
+  "ai-names",
   "soft",
   "ai-movie",
   "total",
-  "left",
+  "ai-forecast",
 ] as const;
 // The AI cards aren't for everyone yet (nuxt.config.js).
 const CARDS: readonly (typeof WITH_AI)[number][] = useRuntimeConfig().public
@@ -364,6 +403,7 @@ const SAMPLE = {
 };
 
 const { t, locale } = useI18n();
+const year = getTargetYear();
 const aiAwards = computed(() =>
   [
     ["Emma", "📣", 1],
@@ -739,6 +779,12 @@ function place(index: number) {
   line-height: 1.25;
   text-align: start;
   transform: rotate(-2deg);
+}
+
+.story-preview__chat-name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 .story-preview__clap {

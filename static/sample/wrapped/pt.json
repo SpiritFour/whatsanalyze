@@ -49,7 +49,6 @@
       "text": "O bonde sobe na vertical, e as fotos são enviadas para o assento ao lado."
     }
   ],
-  "gag": "Gerald, o pombo. Julga o café da manhã, senta na bicicleta, derruba o manjericão. E nem pede desculpa.",
   "powers": [
     {
       "alias": "Emma",
@@ -63,7 +62,5 @@
       "power": "Lembra de tudo o que você diz",
       "weakness": "que horas são"
     }
-  ],
-  "names": ["Panquecas no domingo", "Shakshuka ou sopa?", "Time Gerald"],
-  "forecast": "Vai ter um manjericão novo. Ele não chega a março."
+  ]
 }

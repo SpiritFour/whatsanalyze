@@ -49,7 +49,6 @@
       "text": "Le tram monte à la verticale, et les photos sont envoyées au siège d'à côté."
     }
   ],
-  "gag": "Gerald, le pigeon. Juge le petit-déjeuner, s'assoit sur le vélo, renverse le basilic. Et n'est même pas désolé.",
   "powers": [
     {
       "alias": "Emma",
@@ -63,7 +62,5 @@
       "power": "Retient tout ce que tu dis",
       "weakness": "l'heure qu'il est"
     }
-  ],
-  "names": ["Crêpes dimanche", "Shakshuka ou soupe ?", "Team Gerald"],
-  "forecast": "Il y aura un nouveau basilic. Il ne verra pas le mois de mars."
+  ]
 }

@@ -1099,9 +1099,16 @@ test.describe("wrapped", () => {
     }
     // Next to them, what the AI adds with Pro.
     const ai = preview.locator("[data-card^=ai-]");
-    await expect(ai).toHaveCount(4);
+    await expect(ai).toHaveCount(ids.length);
     for (const card of await ai.all()) await expect(card).toContainText("Pro");
-    await expect(preview.locator("[data-card]")).toHaveCount(ids.length + 4);
+    await expect(preview.locator("[data-card]")).toHaveCount(ids.length * 2);
+    // One free, one of Pro's.
+    const order = await preview
+      .locator("[data-card]")
+      .evaluateAll((nodes) => nodes.map((node) => node.dataset.card));
+    expect(order.map((card) => card.startsWith("ai-"))).toEqual(
+      order.map((_, index) => index % 2 === 1),
+    );
     // The message of the year is a real one, there as well.
     const quote = await preview
       .locator("[data-card=ai-message] .story-preview__quote")

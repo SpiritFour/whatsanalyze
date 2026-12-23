@@ -49,7 +49,6 @@
       "text": "El tranvía sube en vertical y las fotos se envían al asiento de al lado."
     }
   ],
-  "gag": "Gerald, la paloma. Juzga el desayuno, se sienta en la bici, tira la albahaca. Y ni siquiera lo siente.",
   "powers": [
     {
       "alias": "Emma",
@@ -63,7 +62,5 @@
       "power": "Recuerda todo lo que le cuentas",
       "weakness": "qué hora es"
     }
-  ],
-  "names": ["Tortitas el domingo", "¿Shakshuka o sopa?", "Equipo Gerald"],
-  "forecast": "Habrá una albahaca nueva. No llegará a marzo."
+  ]
 }

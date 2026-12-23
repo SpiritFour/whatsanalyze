@@ -312,9 +312,9 @@
       "answer": "Eles fazem parte do WhatsAnalyze Pro: {price}. Você pode cancelar quando quiser. O Wrapped em si continua grátis.",
       "sample": {
         "award1": "Despertador do ano",
-        "reason1": "“O sol já nasceu, então levanta”, todas as manhãs.",
+        "reason1": "“O sol já nasceu, levanta”, toda manhã.",
         "award2": "Lenda da soneca",
-        "reason2": "Diz que não e depois pede mais cinco minutos.",
+        "reason2": "Diz que não e pede mais cinco minutos.",
         "emoji1": "Turno da manhã e “bom diaaa”, todo santo dia.",
         "emoji2": "Compra as passagens e depois não cabe na mala.",
         "quote": "“algo doce” rende muito assunto",
@@ -322,7 +322,12 @@
         "film": "Mais cinco minutos",
         "tagline": "Duas pessoas, uma lista de compras e muito “algo doce”.",
         "role1": "Levanta antes do sol",
-        "role2": "Está acordado. Quase."
+        "role2": "Está acordado. Quase.",
+        "gag": "Gerald, o pombo. Julga o café da manhã, senta na bicicleta, derruba o manjericão. E nem pede desculpa.",
+        "forecast": "Vai ter um manjericão novo. Ele não chega a março.",
+        "name1": "Panquecas no domingo",
+        "name2": "Shakshuka ou sopa?",
+        "name3": "Time Gerald"
       },
       "buy": "Quero meu Wrapped Pro",
       "included": "Incluído na sua assinatura"

@@ -49,7 +49,6 @@
       "text": "The tram goes straight up, and photos get sent to the next seat."
     }
   ],
-  "gag": "Gerald the pigeon. Judges the breakfast, sits on the bike, knocks over the basil. And isn't even sorry.",
   "powers": [
     {
       "alias": "Emma",
@@ -63,7 +62,5 @@
       "power": "Remembers everything you say",
       "weakness": "what time it is"
     }
-  ],
-  "names": ["Pancakes on Sunday", "Shakshuka or Soup?", "Team Gerald"],
-  "forecast": "There will be a new basil plant. It won't see March."
+  ]
 }
