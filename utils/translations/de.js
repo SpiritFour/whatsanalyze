@@ -1084,6 +1084,13 @@ export default {
     title: "Sprachnachrichten aus Chats transkribieren",
     description:
       "Transkribiere Sprachnachrichten aus WhatsApp, Signal, Telegram, Facebook Messenger und Instagram mit Pro. Lies die Transkripte in der Chatvorschau und speichere sie im PDF.",
+    heroSubtitle:
+      "Lies die Sprachnachrichten aus deinem Chat als Text und speichere sie im PDF. Mit Pro.",
+    example: {
+      first:
+        "Ich bin jetzt am Bahnhof. Soll ich noch was fürs Abendessen mitbringen?",
+      second: "Nur etwas Brot, bitte. Die Nudeln sind fast fertig!",
+    },
     pdfLink: "Sprachnachrichten transkribieren",
     cta: "Chat-PDF-Tool öffnen",
     stepsTitle: "So transkribierst du Sprachnachrichten",
@@ -1538,6 +1545,7 @@ export default {
     aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
     titles: {
+      voice: "Mach deine {messenger}-Sprachnachrichten zu Text",
       ai: "Hol dir deinen {messenger}-KI-Chatbericht",
       pdf: "Mach deinen {messenger}-Chat zum PDF",
       court: "Hol dir deinen {messenger}-Chat als Beweis-PDF",
@@ -1553,6 +1561,7 @@ export default {
       wrapped: "Hol dir dein {messenger} Wrapped",
     },
     ctas: {
+      voice: "Sprachnachrichten transkribieren",
       ai: "Chat mit KI analysieren",
       pdf: "PDF erstellen",
       court: "Beweis-PDF erstellen",

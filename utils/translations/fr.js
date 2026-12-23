@@ -712,6 +712,13 @@ export default {
     title: "Transcrire les messages vocaux de tes conversations",
     description:
       "Transcris les messages vocaux de WhatsApp, Signal, Telegram, Facebook Messenger et Instagram avec Pro. Lis les transcriptions dans l’aperçu et enregistre-les dans le PDF.",
+    heroSubtitle:
+      "Lis les messages vocaux de ta conversation en texte et enregistre-les dans ton PDF. Avec Pro.",
+    example: {
+      first: "Je suis à la gare. Je prends quelque chose pour le dîner ?",
+      second:
+        "Juste un peu de pain, s’il te plaît. Les pâtes sont presque prêtes !",
+    },
     pdfLink: "Transcription des messages vocaux",
     cta: "Ouvrir l’outil PDF",
     stepsTitle: "Comment transcrire les messages vocaux",
@@ -1168,6 +1175,7 @@ export default {
     aiPrivateLine: "IA gratuite sur ton appareil · IA cloud en option",
     tryNow: "Analyse ton chat",
     titles: {
+      voice: "Transforme tes messages vocaux {messenger} en texte",
       ai: "Obtiens ton rapport IA {messenger}",
       pdf: "Transforme ton chat {messenger} en PDF",
       court: "Obtiens ton chat {messenger} en PDF de preuve",
@@ -1183,6 +1191,7 @@ export default {
       wrapped: "Obtiens ton {messenger} Wrapped",
     },
     ctas: {
+      voice: "Transcrire mes vocaux",
       ai: "Analyser avec l’IA",
       pdf: "Créer mon PDF",
       court: "Créer mon PDF de preuve",

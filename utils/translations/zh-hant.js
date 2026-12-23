@@ -988,6 +988,11 @@ export default {
     title: "將聊天中的語音訊息轉成文字",
     description:
       "使用 Pro，將 WhatsApp、Signal、Telegram、Facebook Messenger 與 Instagram 的語音訊息轉成文字。你可以在聊天預覽中閱讀逐字稿，並將它們儲存在你的 PDF 中。",
+    heroSubtitle: "把聊天中的語音訊息變成文字閱讀，並存進 PDF。需要 Pro。",
+    example: {
+      first: "我到車站了，要帶點什麼回去當晚餐嗎？",
+      second: "帶點麵包就好，義大利麵快煮好了！",
+    },
     pdfLink: "語音訊息轉文字",
     cta: "開啟聊天 PDF 工具",
     stepsTitle: "如何將語音訊息轉成文字",
@@ -1414,6 +1419,7 @@ export default {
     aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
+      voice: "把你的 {messenger} 語音訊息轉成文字",
       ai: "取得你的 {messenger} AI 聊天報告",
       pdf: "把你的 {messenger} 聊天轉成 PDF",
       court: "取得你的 {messenger} 聊天證據 PDF",
@@ -1429,6 +1435,7 @@ export default {
       wrapped: "取得你的 {messenger} Wrapped",
     },
     ctas: {
+      voice: "轉錄我的語音訊息",
       ai: "用 AI 分析聊天",
       pdf: "建立我的 PDF",
       court: "建立證據 PDF",

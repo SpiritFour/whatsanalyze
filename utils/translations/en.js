@@ -1067,6 +1067,12 @@ export default {
     title: "Transcribe chat voice messages",
     description:
       "Transcribe voice notes from WhatsApp, Signal, Telegram, Facebook Messenger and Instagram with Pro. Read the transcripts in the chat preview and save them in your PDF.",
+    heroSubtitle:
+      "Read the voice notes in your chat as text, and save them in your PDF. With Pro.",
+    example: {
+      first: "I'm at the station now. Should I bring anything for dinner?",
+      second: "Just some bread, please. The pasta is almost ready!",
+    },
     pdfLink: "Voice message transcription",
     cta: "Open the chat PDF tool",
     stepsTitle: "How to transcribe voice messages",
@@ -1515,6 +1521,7 @@ export default {
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
     titles: {
+      voice: "Turn your {messenger} voice notes into text",
       ai: "Get your {messenger} AI chat report",
       pdf: "Turn your {messenger} chat into a PDF",
       court: "Get your {messenger} chat as an evidence PDF",
@@ -1530,6 +1537,7 @@ export default {
       wrapped: "Get your {messenger} Wrapped",
     },
     ctas: {
+      voice: "Transcribe my voice notes",
       ai: "Analyze my chat with AI",
       pdf: "Create my PDF",
       court: "Create my evidence PDF",

@@ -1063,6 +1063,12 @@ export default {
     title: "チャットのボイスメッセージを文字起こし",
     description:
       "Proを使えば、WhatsApp、Signal、Telegram、Facebook Messenger、Instagramのボイスメッセージを文字起こしできます。チャットのプレビューで文字起こしを読み、PDFに保存できます。",
+    heroSubtitle:
+      "チャットのボイスメッセージを文字で読み、PDFに保存できます。Proの機能です。",
+    example: {
+      first: "いま駅に着いたよ。夕飯に何か買って帰ろうか？",
+      second: "パンだけお願い。パスタはもうすぐできるよ！",
+    },
     pdfLink: "ボイスメッセージの文字起こし",
     cta: "チャットPDFツールを開く",
     stepsTitle: "ボイスメッセージを文字起こしする方法",
@@ -1517,6 +1523,7 @@ export default {
     aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
     titles: {
+      voice: "{messenger}のボイスメッセージを文字に",
       ai: "{messenger}チャットのAIレポートを見る",
       pdf: "{messenger}のチャットをPDFに",
       court: "{messenger}のチャットを証拠用PDFに",
@@ -1532,6 +1539,7 @@ export default {
       wrapped: "あなたの{messenger} Wrappedを見る",
     },
     ctas: {
+      voice: "ボイスメッセージを文字起こし",
       ai: "AIでチャットを分析",
       pdf: "PDFを作成",
       court: "証拠用PDFを作成",

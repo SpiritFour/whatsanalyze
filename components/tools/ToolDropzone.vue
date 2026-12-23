@@ -29,7 +29,8 @@
       :multiple="multiple"
       :loading="loading"
       :title="titleKey"
-      :cta="ctaKey"
+      :cta="cta || ctaKey"
+      :offer-sample="offerSample"
       :current="currentChat"
       :error="errorMessage ?? ''"
       :messenger="messenger"
@@ -115,6 +116,10 @@ interface Props {
   // The box's title as a translation key, for a page that asks its own
   // question of a tool (who texts first, with the inactivity numbers).
   title?: string;
+  // The button's text as a translation key, likewise.
+  cta?: string;
+  // Off where the sample chat has nothing to show (it has no voice notes).
+  offerSample?: boolean;
   // "Which one is you?" also offers "I'm not in this chat" (What should I
   // reply? helps with chats the reader isn't in).
   notInChat?: boolean;
@@ -125,6 +130,7 @@ const props = withDefaults(defineProps<Props>(), {
   multiple: false,
   messenger: "whatsapp",
   notInChat: false,
+  offerSample: true,
 });
 
 const inChatHero = inject("chatHero", false);
