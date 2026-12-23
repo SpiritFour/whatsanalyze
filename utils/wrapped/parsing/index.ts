@@ -20,7 +20,11 @@ import { z } from "zod";
 import { getFirstMessages } from "~/utils/wrapped/parsing/analyzer/firstMessagesAnalyzer";
 import { getEmojiOverTime } from "~/utils/wrapped/parsing/analyzer/emojiOverTimeAnalyzer";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
-import { isSystemMessage } from "~/utils/systemMessages";
+import {
+  SYSTEM_AUTHOR,
+  isSystemMessage,
+  markSystemMessages,
+} from "~/utils/systemMessages";
 import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
 import { isSignalExport } from "~/utils/messengers/signal";
@@ -31,7 +35,6 @@ import {
   parseKakaoTalkExport,
 } from "~/utils/messengers/kakaotalk";
 import type { WrappedAiSlides } from "~/functions/src/ai/wrappedSlidesPrompt";
-import { SYSTEM_AUTHOR } from "~/utils/systemMessages";
 
 export interface ParserResult {
   getMostUsedEmojis: EmojiAnalysis;
@@ -80,19 +83,14 @@ class Parser {
     if (textExport) {
       const [chat] = textExport(textData);
       if (!chat) throw new Error("no_messages");
-      // Wrapped reads notices authorless, as whatsapp-chat-parser gives them.
-      return this.analyze(
-        chat.messages.map((message: Message) =>
-          message.author === SYSTEM_AUTHOR
-            ? { ...message, author: null }
-            : message,
-        ),
-      );
+      return this.analyze(chat.messages);
     }
     const messages = await whatsapp.parseString(textData, {
       parseAttachments: true,
     });
-    return this.analyze(messages);
+    // As on every other page: iOS writes a group's own events under the
+    // group's name, and Meta AI is no member either.
+    return this.analyze(markSystemMessages(messages));
   }
 
   /**
@@ -146,7 +144,7 @@ class Parser {
     const ignoredMessagePatterns = [/is a contact\.$/i];
 
     const nonIgnored = messages.filter((msg) => {
-      if (msg.author === null) return false;
+      if (msg.author === null || msg.author === SYSTEM_AUTHOR) return false;
       if (isSystemMessage(msg.message)) return false;
       const normalizedMessage = msg.message.replace(/\u200e/g, "").trim();
       return !ignoredMessagePatterns.some((pattern) =>

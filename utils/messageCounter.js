@@ -1,5 +1,10 @@
 import { chatDurationInDays, participantMessages } from "~/utils/utils";
 
+const pad = (value) => String(value).padStart(2, "0");
+/** YYYY-MM-DD on the wall clock, which is what the parser builds dates from. */
+const localDay = (date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
 export function analyzeMessages(messages, parseDurationMs = 0) {
   const validMessages = participantMessages(messages);
 
@@ -27,8 +32,9 @@ export function analyzeMessages(messages, parseDurationMs = 0) {
     totalLines += lines;
     totalChars += chars;
 
-    // Day bucket for busiest day (YYYY-MM-DD)
-    const dayKey = msg.date.toISOString().split("T")[0];
+    // Day bucket for busiest day, by the export's own clock: read as UTC, a
+    // message sent just after midnight counted for the day before.
+    const dayKey = localDay(msg.date);
     dayCounts.set(dayKey, (dayCounts.get(dayKey) || 0) + 1);
 
     if (!participantMap.has(msg.author)) {

@@ -125,6 +125,8 @@ local(
       };
       f.invoice.parent.subscription_details.metadata = { ga_client_id: "mock" };
       f.invoice.subtotal = f.invoice.amount_paid;
+      const periodEnd = f.invoice.created + 31 * 86_400;
+      f.invoice.lines.data[0].period = { end: periodEnd };
       assert.equal(await deliver("invoice.payment_succeeded", f.invoice), 200);
       const emails = await mailTo(f.email);
       assert.equal(emails.length, kind === "subscription" ? 1 : 0);
@@ -133,10 +135,10 @@ local(
         assert.doesNotMatch(emails[0].text, /refund/i);
       }
       assert.equal(f.calls.length, 0);
-      assert.equal(
-        (await lookupSubscription(f.email, f.subscription)).isValid,
-        true,
-      );
+      const found = await lookupSubscription(f.email, f.subscription);
+      assert.equal(found.isValid, true);
+      // Open for the whole month paid for, not 30 days.
+      assert.ok(Date.parse(found.expiresAt) > periodEnd * 1000);
     }
     assert.equal(reports.mock.callCount(), 3);
   },

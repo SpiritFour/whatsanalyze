@@ -40,6 +40,7 @@ import {
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import {
   chatMessenger,
@@ -160,6 +161,10 @@ export default {
         const chatObject = multiple
           ? await parseSharedFiles(files)
           : await parseChatFile(files[0]);
+        // Not a chat export: say so, instead of an empty analysis.
+        if (!participantMessages(chatObject.messages).length) {
+          throw new Error("no_messages");
+        }
         // Saved on this device by default. Started before the page is handed
         // the chat, so anything there that asks whether it is saved waits for
         // the answer instead of seeing an unsaved chat.

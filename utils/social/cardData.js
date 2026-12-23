@@ -19,7 +19,7 @@ const EMOJI_PRESENTATION = /\p{Emoji_Presentation}/u;
  * two cannot disagree about who used what.
  */
 function countEmojis(freqDict) {
-  const counts = {};
+  const counts = Object.create(null);
   Object.entries(freqDict).forEach(([word, freq]) => {
     const emojis = onlyEmoji(word);
     if (!Array.isArray(emojis)) return;
@@ -79,7 +79,8 @@ function freqDictOf(messages) {
   return Chat.createSortedFreqDict(messages).reduce((dict, [word, freq]) => {
     dict[word] = freq;
     return dict;
-  }, {});
+    // No prototype, as in createSortedFreqDict: "constructor" is a word too.
+  }, Object.create(null));
 }
 
 /**
@@ -117,7 +118,7 @@ export function collectSocialStats(chat) {
   const perPersonFreq = chat.messagesPerPerson.map((person) =>
     freqDictOf(person.messages),
   );
-  const overallFreq = {};
+  const overallFreq = Object.create(null);
   perPersonFreq.forEach((freqDict) => {
     Object.entries(freqDict).forEach(([word, freq]) => {
       overallFreq[word] = (overallFreq[word] || 0) + freq;

@@ -58,4 +58,11 @@ describe("analyzeMessages", () => {
 
     expect(analyzeMessages(messages).totalDays).toBe(2);
   });
+
+  it("puts a message just after midnight on its own day", () => {
+    const messages = [
+      { date: new Date(2026, 0, 2, 0, 30), author: "Alice", message: "hi" },
+    ];
+    expect(analyzeMessages(messages).busiestDay.dateStr).toBe("2026-01-02");
+  });
 });

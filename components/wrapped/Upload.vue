@@ -162,7 +162,11 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       // A new Wrapped, counted for the shared link this visit came in on.
       analyticsWrapped.uploaded(arrivalRef());
     } else {
+      // Not a chat export: say so, and leave today's free analysis unused.
+      result.value = undefined;
       analyticsChat.parsedError("no_messages");
+      openFailed.value = t("upload.openFailed");
+      return;
     }
 
     // Recorded with the gate off too, so switching it back on counts today.

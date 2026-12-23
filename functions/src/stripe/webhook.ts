@@ -15,6 +15,7 @@ import {
   sendSubscriptionConfirmationEmail,
 } from "../mail";
 import { db } from "../firebase";
+import { paidUntil, periodEnd } from "./paidUntil";
 import { handleWarning } from "../fraud/warnings";
 import { reconcileRefund } from "../fraud/outcomes";
 import {
@@ -211,12 +212,6 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
   });
 }
 
-function calculateExpirationDate(): Date {
-  const date = new Date();
-  date.setDate(date.getDate() + 30);
-  return date;
-}
-
 async function getCustomer(
   invoice: Stripe.Invoice,
 ): Promise<Customer | undefined> {
@@ -261,7 +256,8 @@ async function getCustomer(
  * `amount_paid` is the reduced first month while the line's unit amount is
  * what renews — the two are read off the same invoice so they cannot drift
  * apart. If Stripe sends an invoice without line detail we fall back to the
- * undiscounted total and the same 30 days the subscription is stored with.
+ * undiscounted total and the same 30 days the subscription is stored with
+ * (paidUntil.ts).
  */
 function summarizeBilling(invoice: Stripe.Invoice): SubscriptionBilling {
   const line = invoice.lines?.data?.[0];
@@ -272,9 +268,7 @@ function summarizeBilling(invoice: Stripe.Invoice): SubscriptionBilling {
     renewalAmountCents:
       recurringAmount != null ? Number(recurringAmount) : invoice.subtotal,
     currency: invoice.currency,
-    renewsAt:
-      line?.period?.end ??
-      Math.floor(calculateExpirationDate().getTime() / 1000),
+    renewsAt: Math.floor(periodEnd(invoice).getTime() / 1000),
   };
 }
 
@@ -329,7 +323,7 @@ export async function persistCustomer(
       customerId: customer.id,
       customerName: customer.name,
       plan,
-      expiresAt: calculateExpirationDate(),
+      expiresAt: paidUntil(invoice),
       createdAt: new Date(),
     });
     return true;
