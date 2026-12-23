@@ -461,7 +461,25 @@ const expectSending = async (page, question, { cancel = false } = {}) => {
   }
 };
 
+/**
+ * The site with `wrappedAi` off, as it is live (nuxt.config.js): Wrapped's
+ * last slide with a button per way of sharing, and no AI slides. The test
+ * build has it on. Goes with the switch, once that is on for everyone.
+ */
+const withoutWrappedAi = (page) =>
+  page.route(/\/wrapped\//, async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = await response.text();
+    expect(body).toContain("wrappedAi:true");
+    return route.fulfill({
+      response,
+      body: body.replace("wrappedAi:true", "wrappedAi:false"),
+    });
+  });
+
 module.exports = {
+  withoutWrappedAi,
   savedMe,
   expectAsked,
   expectSending,

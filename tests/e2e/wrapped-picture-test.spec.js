@@ -13,6 +13,7 @@ const {
   stubShareStore,
   stubStreamingCallable,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 const stepTo = async (page, target, max = 30) => {
@@ -24,6 +25,7 @@ const stepTo = async (page, target, max = 30) => {
 };
 
 const openOwnStory = async (page, from = "/wrapped/") => {
+  await withoutWrappedAi(page);
   await page.goto(from);
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);

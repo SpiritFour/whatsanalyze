@@ -13,6 +13,7 @@ const {
   stubShareStore,
   stubStreamingCallable,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
@@ -70,6 +71,7 @@ const STORY_LINK =
   /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)&ref=wp_ai_\1#\S+/;
 
 const openOwnStory = async (page) => {
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
@@ -392,6 +394,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     page,
   }) => {
     await fakeShareSheet(page);
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/");
     const image = await illustration(page);
     // Held until the test lets it go: the reader is at the finale first

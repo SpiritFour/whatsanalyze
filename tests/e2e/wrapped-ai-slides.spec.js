@@ -76,11 +76,10 @@ test.describe("Wrapped's AI slides", () => {
       slides: SLIDES,
     });
     await openOwnStory(page);
-    await stepTo(page, page.getByTestId("copy-link"));
+    await stepTo(page, page.getByTestId("save-image"));
     const offer = page.getByTestId("ai-offer");
-    await expect(offer).toContainText("An award for John and Jane");
+    await expect(offer).toContainText("Your awards");
     await expect(offer).toContainText("€4.99 first month · then €9.99");
-    await expect(offer).toContainText("OpenAI");
     await expect(page.getByTestId("ai-make")).toHaveCount(0);
     // One way to the AI, not two.
     await expect(page.getByTestId("ai-year")).toHaveCount(0);
@@ -108,6 +107,8 @@ test.describe("Wrapped's AI slides", () => {
     await openOwnStory(page);
     await stepTo(page, page.getByTestId("ai-make"));
     await expect(page.getByTestId("ai-pro")).toHaveCount(0);
+    // What goes where, before the tap.
+    await expect(page.getByTestId("ai-offer")).toContainText("OpenAI");
     // Not before they ask for it.
     expect(slides).toHaveLength(0);
     await page.getByTestId("ai-make").click();
@@ -126,7 +127,7 @@ test.describe("Wrapped's AI slides", () => {
 
     await stepTo(page, page.getByTestId("ai-chapters"));
     await stepTo(page, page.getByTestId("ai-forecast"));
-    await stepTo(page, page.getByTestId("copy-link"));
+    await stepTo(page, page.getByTestId("save-image"));
     await expect(page.getByTestId("ai-offer")).toHaveCount(0);
     await expect(page.getByTestId("ai-year")).toBeVisible();
     expect(await steps(page)).toEqual(["started", "ready"]);

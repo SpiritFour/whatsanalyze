@@ -658,7 +658,14 @@
         "copyLink": "Copiar enlace",
         "uploadFailed": "La historia no se subió, así que el enlace aún no se abre.",
         "retry": "Reintentar",
-        "uploaded": "Listo. El enlace ya funciona."
+        "uploaded": "Listo. El enlace ya funciona.",
+        "goesOutLink": "Con el enlace a nuestra historia, nombres incluidos",
+        "goesOutImage": "Solo la imagen, con nombres",
+        "goesOutNoNames": "Solo la imagen, sin nombres",
+        "change": "Cambiar",
+        "optionsTitle": "¿Qué compartes?",
+        "newChat": "Otro chat",
+        "done": "Listo"
       },
       "funniest": {
         "eyebrow": "La mayor carcajada",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "Escrito por la IA",
         "title": "Y el premio es para…",
-        "awardsFor": "Un premio para {names}",
-        "awardsAll": "Un premio para cada persona del chat",
         "chapters": "{year} en capítulos",
         "gag": "Vuestra broma recurrente",
         "forecast": "El pronóstico para {year}",
@@ -745,7 +750,9 @@
         "workingText": "Tarda un momento.",
         "failed": "Las páginas con IA no han funcionado esta vez. Inténtalo de nuevo.",
         "limit": "Ya has usado todos tus análisis con IA de hoy. Vuelve mañana.",
-        "noChat": "Tu chat ya no está en este navegador. Súbelo otra vez para obtener las páginas con IA."
+        "noChat": "Tu chat ya no está en este navegador. Súbelo otra vez para obtener las páginas con IA.",
+        "offerTitle": "Vuestro año, escrito por la IA",
+        "awards": "Vuestros premios"
       }
     }
   },

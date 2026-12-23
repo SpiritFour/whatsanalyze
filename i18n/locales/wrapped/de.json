@@ -658,7 +658,14 @@
         "copyLink": "Link kopieren",
         "uploadFailed": "Die Story wurde nicht hochgeladen, der Link öffnet sich deshalb noch nicht.",
         "retry": "Nochmal versuchen",
-        "uploaded": "Erledigt. Der Link funktioniert jetzt."
+        "uploaded": "Erledigt. Der Link funktioniert jetzt.",
+        "goesOutLink": "Mit Link zu unserer Story, samt Namen",
+        "goesOutImage": "Nur das Bild, mit Namen",
+        "goesOutNoNames": "Nur das Bild, ohne Namen",
+        "change": "Ändern",
+        "optionsTitle": "Was teilst du?",
+        "newChat": "Neuer Chat",
+        "done": "Fertig"
       },
       "funniest": {
         "eyebrow": "Der größte Lacher",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "Von der KI geschrieben",
         "title": "Und der Preis geht an …",
-        "awardsFor": "Ein Preis für {names}",
-        "awardsAll": "Ein Preis für alle im Chat",
         "chapters": "{year} in Kapiteln",
         "gag": "Euer Running Gag",
         "forecast": "Die Prognose für {year}",
@@ -745,7 +750,9 @@
         "workingText": "Das dauert einen Moment.",
         "failed": "Die KI-Seiten haben diesmal nicht geklappt. Bitte versuch es nochmal.",
         "limit": "Du hast deine KI-Analysen für heute aufgebraucht. Komm morgen wieder.",
-        "noChat": "Dein Chat ist nicht mehr in diesem Browser. Lade ihn nochmal hoch, um die KI-Seiten zu bekommen."
+        "noChat": "Dein Chat ist nicht mehr in diesem Browser. Lade ihn nochmal hoch, um die KI-Seiten zu bekommen.",
+        "offerTitle": "Euer Jahr, von der KI erzählt",
+        "awards": "Eure Preise"
       }
     }
   },

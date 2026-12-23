@@ -658,7 +658,14 @@
         "copyLink": "Copy link",
         "uploadFailed": "The story didn't upload, so the link won't open yet.",
         "retry": "Try again",
-        "uploaded": "Done. The link works now."
+        "uploaded": "Done. The link works now.",
+        "goesOutLink": "With the link to our story, names included",
+        "goesOutImage": "Only the image, with names",
+        "goesOutNoNames": "Only the image, without names",
+        "change": "Change",
+        "optionsTitle": "What do you share?",
+        "newChat": "New chat",
+        "done": "Done"
       },
       "funniest": {
         "eyebrow": "The biggest laugh",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "Written by AI",
         "title": "And the award goes to…",
-        "awardsFor": "An award for {names}",
-        "awardsAll": "An award for everyone in the chat",
         "chapters": "{year} in chapters",
         "gag": "Your running joke",
         "forecast": "The forecast for {year}",
@@ -745,7 +750,9 @@
         "workingText": "This takes a moment.",
         "failed": "The AI slides didn't work this time. Please try again.",
         "limit": "You've used all your AI analyses for today. Come back tomorrow.",
-        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI slides."
+        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI slides.",
+        "offerTitle": "Your year, written by AI",
+        "awards": "Your awards"
       }
     }
   },

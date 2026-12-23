@@ -12,6 +12,7 @@ const {
   gaEvents,
   stubShareStore,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 /**
@@ -32,6 +33,7 @@ const stepTo = async (page, target, max = 30) => {
 };
 
 const openOwnStory = async (page) => {
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);

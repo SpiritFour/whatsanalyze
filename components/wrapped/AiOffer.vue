@@ -2,9 +2,6 @@
   <!-- After the story and the sharing: the slides the AI can add to it. A
        subscriber has them written here, everyone else gets the way to Pro. -->
   <div class="ai-offer" data-testid="ai-offer">
-    <p class="story-eyebrow">{{ t("results.story.ai.eyebrow") }}</p>
-    <p class="ai-offer__title">{{ t("results.story.ai.title") }}</p>
-
     <div
       v-if="aiSlidesState === 'working'"
       class="ai-working"
@@ -17,7 +14,8 @@
     </div>
 
     <template v-else>
-      <ul class="ai-offer__list story-card">
+      <p class="ai-offer__title">{{ t("results.story.ai.offerTitle") }}</p>
+      <ul class="ai-offer__list">
         <li v-for="[emoji, line] in inside" :key="emoji">
           <span aria-hidden="true">{{ emoji }}</span> {{ line }}
         </li>
@@ -27,7 +25,7 @@
         {{ problem }}
       </p>
 
-      <template v-if="!subscribed">
+      <div v-if="!subscribed" class="ai-offer__way">
         <NuxtLink
           :to="subscribePath"
           class="story-btn no-underline"
@@ -36,24 +34,27 @@
         >
           {{ t("results.story.ai.pro") }}
         </NuxtLink>
-        <p class="story-muted text-xs">{{ price }}</p>
-      </template>
-      <button
+        <small>{{ price }}</small>
+      </div>
+      <template
         v-else-if="aiSlidesState === 'offer' || aiSlidesState === 'failed'"
-        type="button"
-        class="story-btn"
-        data-testid="ai-make"
-        @click="ai?.make()"
       >
-        {{
-          t(
-            aiSlidesState === "failed"
-              ? "results.story.ai.retry"
-              : "results.story.ai.make",
-          )
-        }}
-      </button>
-      <p class="ai-offer__consent">{{ t("results.story.ai.consent") }}</p>
+        <button
+          type="button"
+          class="story-btn"
+          data-testid="ai-make"
+          @click="ai?.make()"
+        >
+          {{
+            t(
+              aiSlidesState === "failed"
+                ? "results.story.ai.retry"
+                : "results.story.ai.make",
+            )
+          }}
+        </button>
+        <p class="ai-offer__consent">{{ t("results.story.ai.consent") }}</p>
+      </template>
     </template>
   </div>
 </template>
@@ -66,7 +67,7 @@ import { INTRO_PRICE, SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 import { aiSlidesState, leaveForPro } from "~/utils/wrapped/aiSlides";
 import { useStoryContext, useStoryControls } from "~/utils/wrapped/story";
 
-const { people, isGroup, year, t } = useWrappedStory();
+const { year, t } = useWrappedStory();
 const { locale } = useI18n();
 const localePath = useLocalePath();
 const ai = useStoryContext()?.ai;
@@ -74,16 +75,7 @@ const controls = useStoryControls();
 const subscribed = computed(() => !!ai?.subscribed.value);
 
 const inside = computed(() => [
-  [
-    "🏆",
-    isGroup.value
-      ? t("results.story.ai.awardsAll")
-      : t("results.story.ai.awardsFor", {
-          names: new Intl.ListFormat(locale.value).format(
-            people.value.map((person) => person.short),
-          ),
-        }),
-  ],
+  ["🏆", t("results.story.ai.awards")],
   ["📖", t("results.story.ai.chapters", { year: year.value })],
   ["🤡", t("results.story.ai.gag")],
   ["🔮", t("results.story.ai.forecast", { year: Number(year.value) + 1 })],
@@ -136,15 +128,22 @@ onMounted(() => {
 
 <style scoped>
 .ai-offer {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgb(255 255 255 / 0.15);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
+  align-items: flex-start;
+  gap: 0.5rem;
   width: 100%;
-  max-width: 20rem;
+  max-width: 21rem;
+  margin-top: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(214 255 63 / 0.4);
+  border-radius: 1.1rem;
+  background: linear-gradient(
+    135deg,
+    rgb(214 255 63 / 0.15),
+    rgb(37 211 102 / 0.08)
+  );
+  text-align: start;
 }
 
 .ai-offer p {
@@ -152,33 +151,47 @@ onMounted(() => {
 }
 
 .ai-offer p.ai-offer__title {
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 900;
   line-height: 1.15;
 }
 
 .ai-offer__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  width: 100%;
-  margin: 0.2rem 0 0.4rem;
-  padding: 0.95rem 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 0.25rem 0.8rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  text-align: start;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
+.ai-offer__way {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ai-offer__way .story-btn {
+  flex: none;
+}
+
+.ai-offer__way small {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--s-muted);
+}
+
 .ai-offer__problem {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .ai-offer__consent {
   font-size: 0.68rem;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--s-muted);
 }
 
@@ -187,6 +200,8 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
+  width: 100%;
+  text-align: center;
 }
 
 .ai-working p {
@@ -194,7 +209,7 @@ onMounted(() => {
 }
 
 .ai-working__emoji {
-  font-size: 4rem;
+  font-size: 2.5rem;
   line-height: 1.2;
   animation: ai-wobble 1.2s ease-in-out infinite alternate;
 }

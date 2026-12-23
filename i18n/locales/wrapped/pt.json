@@ -658,7 +658,14 @@
         "copyLink": "Copiar ligação",
         "uploadFailed": "A história não foi carregada, por isso a ligação ainda não abre.",
         "retry": "Tentar de novo",
-        "uploaded": "Feito. A ligação já funciona."
+        "uploaded": "Feito. A ligação já funciona.",
+        "goesOutLink": "Com a ligação para a nossa história, nomes incluídos",
+        "goesOutImage": "Só a imagem, com nomes",
+        "goesOutNoNames": "Só a imagem, sem nomes",
+        "change": "Alterar",
+        "optionsTitle": "O que partilhas?",
+        "newChat": "Outro chat",
+        "done": "Concluído"
       },
       "funniest": {
         "eyebrow": "A maior gargalhada",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "Escrito pela IA",
         "title": "E o prémio vai para…",
-        "awardsFor": "Um prémio para {names}",
-        "awardsAll": "Um prémio para cada pessoa do chat",
         "chapters": "{year} em capítulos",
         "gag": "A vossa piada recorrente",
         "forecast": "A previsão para {year}",
@@ -745,7 +750,9 @@
         "workingText": "Demora um momento.",
         "failed": "As páginas com IA não funcionaram desta vez. Tenta de novo.",
         "limit": "Já usaste todas as tuas análises com IA de hoje. Volta amanhã.",
-        "noChat": "O teu chat já não está neste navegador. Carrega-o de novo para obteres as páginas com IA."
+        "noChat": "O teu chat já não está neste navegador. Carrega-o de novo para obteres as páginas com IA.",
+        "offerTitle": "O vosso ano, escrito pela IA",
+        "awards": "Os vossos prémios"
       }
     }
   },

@@ -15,6 +15,7 @@ const {
   stubCallable,
   stubCallableFailure,
   test,
+  withoutWrappedAi,
   zipExport,
 } = require("./fixtures");
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
@@ -1184,6 +1185,7 @@ test.describe("wrapped", () => {
   test("sends 'Analyze another chat' back to the Wrapped upload", async ({
     page,
   }) => {
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/");
     await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
     await page.waitForURL(/wrapped\/results/);

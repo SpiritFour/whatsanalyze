@@ -658,7 +658,14 @@
         "copyLink": "Copier le lien",
         "uploadFailed": "L'histoire n'a pas été envoyée, le lien ne s'ouvre donc pas encore.",
         "retry": "Réessayer",
-        "uploaded": "C'est fait. Le lien fonctionne."
+        "uploaded": "C'est fait. Le lien fonctionne.",
+        "goesOutLink": "Avec le lien vers notre histoire, noms compris",
+        "goesOutImage": "Seulement l'image, avec les noms",
+        "goesOutNoNames": "Seulement l'image, sans les noms",
+        "change": "Modifier",
+        "optionsTitle": "Que partagez-vous ?",
+        "newChat": "Autre chat",
+        "done": "Terminé"
       },
       "funniest": {
         "eyebrow": "Le plus gros fou rire",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "Écrit par l'IA",
         "title": "Et le prix revient à…",
-        "awardsFor": "Un prix pour {names}",
-        "awardsAll": "Un prix pour chaque membre du chat",
         "chapters": "{year} en chapitres",
         "gag": "Votre blague récurrente",
         "forecast": "Les prévisions pour {year}",
@@ -745,7 +750,9 @@
         "workingText": "Cela prend un instant.",
         "failed": "Les pages IA n'ont pas fonctionné cette fois. Veuillez réessayer.",
         "limit": "Vous avez utilisé toutes vos analyses IA du jour. Revenez demain.",
-        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les pages IA."
+        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les pages IA.",
+        "offerTitle": "Votre année, écrite par l'IA",
+        "awards": "Vos prix"
       }
     }
   },

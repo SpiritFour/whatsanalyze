@@ -12,6 +12,7 @@ const {
   expectAsked,
   expectSending,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 // The export the importer suite checks (tests/fixtures/importers/signal).
@@ -210,6 +211,7 @@ test.describe("a Signal export", () => {
   test("opens Wrapped from main.jsonl alone and keeps the entry point", async ({
     page,
   }) => {
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/?messenger=signal");
     await page.locator("#dropzone-file").setInputFiles({
       name: "main.jsonl",

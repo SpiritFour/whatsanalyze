@@ -658,7 +658,14 @@
         "copyLink": "링크 복사",
         "uploadFailed": "스토리를 업로드하지 못해서 링크가 아직 열리지 않아요.",
         "retry": "다시 시도",
-        "uploaded": "완료. 이제 링크가 작동해요."
+        "uploaded": "완료. 이제 링크가 작동해요.",
+        "goesOutLink": "스토리 링크 포함, 이름도 보여요",
+        "goesOutImage": "이미지만, 이름 포함",
+        "goesOutNoNames": "이미지만, 이름 없이",
+        "change": "변경",
+        "optionsTitle": "무엇을 공유할까요?",
+        "newChat": "다른 채팅",
+        "done": "완료"
       },
       "funniest": {
         "eyebrow": "가장 큰 웃음",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "AI가 썼어요",
         "title": "수상자는…",
-        "awardsFor": "{names}에게 주는 상",
-        "awardsAll": "채팅방 모두에게 주는 상",
         "chapters": "챕터로 보는 {year}년",
         "gag": "우리만의 단골 농담",
         "forecast": "{year}년 예보",
@@ -745,7 +750,9 @@
         "workingText": "잠시만 기다려 주세요.",
         "failed": "이번에는 AI 페이지를 만들지 못했어요. 다시 시도해 주세요.",
         "limit": "오늘의 AI 분석을 모두 사용했어요. 내일 다시 오세요.",
-        "noChat": "채팅이 이 브라우저에 더 이상 없어요. AI 페이지를 만들려면 다시 업로드해 주세요."
+        "noChat": "채팅이 이 브라우저에 더 이상 없어요. AI 페이지를 만들려면 다시 업로드해 주세요.",
+        "offerTitle": "AI가 쓴 우리의 한 해",
+        "awards": "우리의 상"
       }
     }
   },

@@ -658,7 +658,14 @@
         "copyLink": "複製連結",
         "uploadFailed": "故事沒有上傳成功，所以連結還無法開啟。",
         "retry": "再試一次",
-        "uploaded": "完成。連結現在可以開啟了。"
+        "uploaded": "完成。連結現在可以開啟了。",
+        "goesOutLink": "附上故事連結，包含名字",
+        "goesOutImage": "只有圖片，顯示名字",
+        "goesOutNoNames": "只有圖片，不顯示名字",
+        "change": "變更",
+        "optionsTitle": "要分享什麼？",
+        "newChat": "其他聊天",
+        "done": "完成"
       },
       "funniest": {
         "eyebrow": "最大的笑點",
@@ -732,8 +739,6 @@
       "ai": {
         "eyebrow": "由 AI 撰寫",
         "title": "得獎的是……",
-        "awardsFor": "頒給{names}的獎",
-        "awardsAll": "聊天室裡人人有獎",
         "chapters": "{year} 年分章回顧",
         "gag": "你們的老哏",
         "forecast": "{year} 年預報",
@@ -745,7 +750,9 @@
         "workingText": "請稍候片刻。",
         "failed": "這次沒能產生 AI 頁面，請再試一次。",
         "limit": "你今天的 AI 分析次數已用完，明天再來吧。",
-        "noChat": "你的聊天已不在這個瀏覽器中。請重新上傳以取得 AI 頁面。"
+        "noChat": "你的聊天已不在這個瀏覽器中。請重新上傳以取得 AI 頁面。",
+        "offerTitle": "AI 寫下你們的一年",
+        "awards": "你們的獎項"
       }
     }
   },

@@ -1,7 +1,8 @@
 <template>
   <WrappedStoryContainer
     theme="ink"
-    :eyebrow="t('results.story.finale.eyebrow')"
+    :class="{ 'finale--one-screen': oneScreen }"
+    :eyebrow="oneScreen ? '' : t('results.story.finale.eyebrow')"
     :title="t('results.story.finale.title', { year })"
   >
     <!-- The reader's picture, still being drawn: where the card will be,
@@ -51,193 +52,322 @@
     >
       {{ t("results.story.picture.failed") }}
     </p>
-    <p v-if="score" class="finale-score story-in" style="--i: 4">
+    <p v-if="score && !oneScreen" class="finale-score story-in" style="--i: 4">
       🎯 {{ score }}
     </p>
 
-    <div class="flex w-full max-w-xs flex-col gap-2">
-      <!-- Somebody else's story, or the sample: the next step is their own. -->
+    <!-- The reader's own story, with the AI slides on (runtime config
+         `wrappedAi`): everything on one screen, one way to share. -->
+    <template v-if="oneScreen">
       <button
-        v-if="isGuest"
         type="button"
-        class="story-btn story-in"
-        style="--i: 5"
-        data-testid="make-yours"
-        @click="handleAnalyzeAnother"
-      >
-        {{ t("results.story.finale.makeYours") }}
-      </button>
-
-      <!-- The image: to a status, a story, a chat. -->
-      <button
-        v-if="card.ready.value && !isSample"
-        type="button"
-        class="story-btn story-in"
-        :class="{
-          'story-btn--ghost': isGuest,
-          'finale-waiting': pictureDrawing,
-        }"
+        class="story-btn finale-share story-in"
+        :class="{ 'finale-waiting': pictureDrawing }"
         :style="
           pictureDrawing
             ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
             : undefined
         "
         style="--i: 5"
-        :disabled="card.busy.value || pictureDrawing"
+        :disabled="!canShare"
         data-testid="share-image"
-        @click="shareCard"
+        @click="sharesInSheet ? shareCard() : handleCopy()"
       >
-        <!-- Somebody else's story is not "my Wrapped". -->
         {{
-          pictureDrawing
+          pictureDrawing && sharesInSheet
             ? t("results.story.picture.wait")
-            : t(
-                isGuest
-                  ? "results.story.card.share"
-                  : "results.story.finale.shareImage",
-              )
+            : t("results.story.finale.shareImage")
         }}
       </button>
-      <!-- Not waiting for the picture: the classic card, now. -->
+
+      <!-- What goes out, in one line; how the sharing went, in its place. -->
+      <p
+        v-if="shareErrorText"
+        class="finale-status finale-status--error"
+        role="alert"
+      >
+        {{ shareErrorText }}
+        <button
+          v-if="uploadFailed"
+          type="button"
+          class="finale-retry"
+          @click="retryUpload"
+        >
+          {{ t("results.story.finale.retry") }}
+        </button>
+      </p>
+      <p v-else-if="statusText" class="finale-status" role="status">
+        {{ statusText }}
+      </p>
       <button
-        v-if="pictureDrawing && card.ready.value"
+        v-else-if="pictureDrawing && sharesInSheet && card.ready.value"
         type="button"
-        class="story-btn story-btn--ghost story-btn--small story-in"
-        style="--i: 5"
+        class="finale-retry finale-line"
         data-testid="share-without-picture"
         @click="shareCard"
       >
         {{ t("results.story.picture.withoutPicture") }}
       </button>
-
-      <!-- The whole story, guesses included, to the people who are in it:
-           straight into WhatsApp, where the chat it is about lives. A real
-           link, worked out before the tap, so a phone hands it to the app in
-           one tap; the encrypted story uploads as WhatsApp opens. -->
-      <template v-if="isOwn">
-        <a
-          v-if="whatsappHref"
-          :href="whatsappHref"
-          target="_blank"
-          rel="noopener"
-          class="story-btn finale-whatsapp story-in"
-          style="--i: 6"
-          data-testid="whatsapp-link"
-          @click="handleWhatsapp"
-        >
-          <WhatsappGlyph />
-          {{ t("results.story.finale.whatsapp") }}
-        </a>
+      <p v-else class="finale-line story-in" style="--i: 5">
+        {{ t(goesOutKey) }} ·
         <button
-          v-else
           type="button"
-          class="story-btn finale-whatsapp story-in"
-          style="--i: 6"
-          disabled
+          class="finale-retry finale-change"
+          data-testid="share-options"
+          @click="optionsOpen = true"
         >
-          <WhatsappGlyph />
-          {{ t("results.share.preparing") }}
+          {{ t("results.story.finale.change") }}
         </button>
-      </template>
+      </p>
 
-      <div v-if="!isSample && card.ready.value" class="flex gap-2">
+      <div class="finale-actions story-in" style="--i: 6">
         <button
           type="button"
-          class="story-btn story-btn--ghost story-btn--small story-in flex-1"
-          style="--i: 7"
+          :disabled="!card.ready.value"
           data-testid="save-image"
           @click="card.save"
         >
+          <span><SvgIcon :path="mdiDownload" /></span>
           {{ t("results.story.finale.saveImage") }}
         </button>
         <button
-          v-if="isOwn"
           type="button"
-          class="story-btn story-btn--ghost story-btn--small story-in flex-1"
-          style="--i: 7"
-          :disabled="!prepared"
-          data-testid="copy-link"
-          @click="handleCopy"
+          data-testid="another-chat"
+          @click="handleAnalyzeAnother"
         >
-          🔒 {{ t("results.story.finale.copyLink") }}
+          <span><SvgIcon :path="mdiPlus" /></span>
+          {{ t("results.story.finale.newChat") }}
         </button>
       </div>
-    </div>
 
-    <!-- The story's link goes with the image unless unticked. Whoever sees
-         the post can open the whole story, which the note says. -->
-    <div
-      v-if="card.ready.value && isOwn && prepared"
-      class="finale-link story-in"
-      style="--i: 8"
-    >
-      <label class="finale-toggle">
-        <input
-          v-model="withLink"
-          type="checkbox"
-          data-testid="share-with-link"
-        />
-        {{ t("results.story.finale.withLink") }}
-      </label>
-      <p v-if="withLink" class="finale-link__note">
-        {{ t("results.story.finale.withLinkNote") }}
-        <template v-if="onIOS">
-          {{ t("results.story.finale.linkCopiedHint") }}
+      <WrappedAiOffer v-if="aiOffered" />
+      <WrappedAskAiTeaser v-else own />
+
+      <UiDialog v-model="optionsOpen" width="400">
+        <div class="finale-options" data-testid="share-options-dialog">
+          <h3>{{ t("results.story.finale.optionsTitle") }}</h3>
+          <!-- Without a share screen, the link is what is shared. -->
+          <label v-if="sharesInSheet">
+            <input
+              v-model="withLink"
+              type="checkbox"
+              data-testid="share-with-link"
+            />
+            <span>
+              <b>{{ t("results.story.finale.withLink") }}</b>
+              {{ t("results.story.finale.withLinkNote") }}
+              <template v-if="onIOS">
+                {{ t("results.story.finale.linkCopiedHint") }}
+              </template>
+            </span>
+          </label>
+          <p v-else>{{ t("results.story.finale.withLinkNote") }}</p>
+          <label>
+            <input
+              v-model="hideNames"
+              type="checkbox"
+              data-testid="hide-names"
+            />
+            <span>
+              <b>{{ t("results.story.finale.hideNames") }}</b>
+            </span>
+          </label>
+          <button
+            type="button"
+            class="finale-options__done"
+            data-testid="share-options-done"
+            @click="optionsOpen = false"
+          >
+            {{ t("results.story.finale.done") }}
+          </button>
+        </div>
+      </UiDialog>
+    </template>
+
+    <template v-else>
+      <div class="flex w-full max-w-xs flex-col gap-2">
+        <!-- Somebody else's story, or the sample: the next step is their own. -->
+        <button
+          v-if="isGuest"
+          type="button"
+          class="story-btn story-in"
+          style="--i: 5"
+          data-testid="make-yours"
+          @click="handleAnalyzeAnother"
+        >
+          {{ t("results.story.finale.makeYours") }}
+        </button>
+
+        <!-- The image: to a status, a story, a chat. -->
+        <button
+          v-if="card.ready.value && !isSample"
+          type="button"
+          class="story-btn story-in"
+          :class="{
+            'story-btn--ghost': isGuest,
+            'finale-waiting': pictureDrawing,
+          }"
+          :style="
+            pictureDrawing
+              ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
+              : undefined
+          "
+          style="--i: 5"
+          :disabled="card.busy.value || pictureDrawing"
+          data-testid="share-image"
+          @click="shareCard"
+        >
+          <!-- Somebody else's story is not "my Wrapped". -->
+          {{
+            pictureDrawing
+              ? t("results.story.picture.wait")
+              : t(
+                  isGuest
+                    ? "results.story.card.share"
+                    : "results.story.finale.shareImage",
+                )
+          }}
+        </button>
+        <!-- Not waiting for the picture: the classic card, now. -->
+        <button
+          v-if="pictureDrawing && card.ready.value"
+          type="button"
+          class="story-btn story-btn--ghost story-btn--small story-in"
+          style="--i: 5"
+          data-testid="share-without-picture"
+          @click="shareCard"
+        >
+          {{ t("results.story.picture.withoutPicture") }}
+        </button>
+
+        <!-- The whole story, guesses included, to the people who are in it:
+           straight into WhatsApp, where the chat it is about lives. A real
+           link, worked out before the tap, so a phone hands it to the app in
+           one tap; the encrypted story uploads as WhatsApp opens. -->
+        <template v-if="isOwn">
+          <a
+            v-if="whatsappHref"
+            :href="whatsappHref"
+            target="_blank"
+            rel="noopener"
+            class="story-btn finale-whatsapp story-in"
+            style="--i: 6"
+            data-testid="whatsapp-link"
+            @click="handleWhatsapp"
+          >
+            <SvgIcon :path="mdiWhatsapp" />
+            {{ t("results.story.finale.whatsapp") }}
+          </a>
+          <button
+            v-else
+            type="button"
+            class="story-btn finale-whatsapp story-in"
+            style="--i: 6"
+            disabled
+          >
+            <SvgIcon :path="mdiWhatsapp" />
+            {{ t("results.share.preparing") }}
+          </button>
         </template>
-      </p>
-    </div>
 
-    <label
-      v-if="card.ready.value && !isSample"
-      class="finale-toggle story-in"
-      style="--i: 8"
-    >
-      <input v-model="hideNames" type="checkbox" />
-      {{ t("results.story.finale.hideNames") }}
-    </label>
+        <div v-if="!isSample && card.ready.value" class="flex gap-2">
+          <button
+            type="button"
+            class="story-btn story-btn--ghost story-btn--small story-in flex-1"
+            style="--i: 7"
+            data-testid="save-image"
+            @click="card.save"
+          >
+            {{ t("results.story.finale.saveImage") }}
+          </button>
+          <button
+            v-if="isOwn"
+            type="button"
+            class="story-btn story-btn--ghost story-btn--small story-in flex-1"
+            style="--i: 7"
+            :disabled="!prepared"
+            data-testid="copy-link"
+            @click="handleCopy"
+          >
+            🔒 {{ t("results.story.finale.copyLink") }}
+          </button>
+        </div>
+      </div>
 
-    <p v-if="isSample" class="story-muted story-in text-sm" style="--i: 6">
-      {{ t("results.story.finale.sampleNote") }}
-    </p>
-
-    <p v-if="statusText" class="finale-status" role="status">
-      {{ statusText }}
-    </p>
-    <p
-      v-if="shareErrorText"
-      class="finale-status finale-status--error"
-      role="alert"
-    >
-      {{ shareErrorText }}
-      <button
-        v-if="uploadFailed"
-        type="button"
-        class="finale-retry"
-        @click="retryUpload"
+      <!-- The story's link goes with the image unless unticked. Whoever sees
+         the post can open the whole story, which the note says. -->
+      <div
+        v-if="card.ready.value && isOwn && prepared"
+        class="finale-link story-in"
+        style="--i: 8"
       >
-        {{ t("results.story.finale.retry") }}
+        <label class="finale-toggle">
+          <input
+            v-model="withLink"
+            type="checkbox"
+            data-testid="share-with-link"
+          />
+          {{ t("results.story.finale.withLink") }}
+        </label>
+        <p v-if="withLink" class="finale-link__note">
+          {{ t("results.story.finale.withLinkNote") }}
+          <template v-if="onIOS">
+            {{ t("results.story.finale.linkCopiedHint") }}
+          </template>
+        </p>
+      </div>
+
+      <label
+        v-if="card.ready.value && !isSample"
+        class="finale-toggle story-in"
+        style="--i: 8"
+      >
+        <input v-model="hideNames" type="checkbox" />
+        {{ t("results.story.finale.hideNames") }}
+      </label>
+
+      <p v-if="isSample" class="story-muted story-in text-sm" style="--i: 6">
+        {{ t("results.story.finale.sampleNote") }}
+      </p>
+
+      <p v-if="statusText" class="finale-status" role="status">
+        {{ statusText }}
+      </p>
+      <p
+        v-if="shareErrorText"
+        class="finale-status finale-status--error"
+        role="alert"
+      >
+        {{ shareErrorText }}
+        <button
+          v-if="uploadFailed"
+          type="button"
+          class="finale-retry"
+          @click="retryUpload"
+        >
+          {{ t("results.story.finale.retry") }}
+        </button>
+      </p>
+
+      <button
+        v-if="isOwn"
+        type="button"
+        class="finale-again story-in"
+        style="--i: 9"
+        @click="handleAnalyzeAnother"
+      >
+        {{ t("results.share.buttons.analyzeAnother") }}
       </button>
-    </p>
 
-    <button
-      v-if="isOwn"
-      type="button"
-      class="finale-again story-in"
-      style="--i: 9"
-      @click="handleAnalyzeAnother"
-    >
-      {{ t("results.share.buttons.analyzeAnother") }}
-    </button>
-
-    <!-- After the story, never in front of it: the way on to the AI. -->
-    <WrappedAiOffer v-if="aiOffered" />
-    <WrappedAskAiTeaser v-else-if="!isSample" :own="isOwn" />
+      <!-- After the story, never in front of it: the way on to the AI. -->
+      <WrappedAskAiTeaser v-if="!isSample" :own="isOwn" />
+    </template>
   </WrappedStoryContainer>
 </template>
 
 <script lang="ts" setup>
 import { computed, h, onMounted, ref, shallowRef } from "vue";
-import { mdiWhatsapp } from "@mdi/js";
+import { mdiDownload, mdiPlus, mdiWhatsapp } from "@mdi/js";
 import { wrappedLandingLocation } from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
@@ -265,8 +395,8 @@ const route = useRoute();
 
 const runtimeConfig = useRuntimeConfig();
 
-/** WhatsApp's mark, drawn in the button's own colour. */
-const WhatsappGlyph = () =>
+/** An icon from @mdi/js, drawn in the button's own colour. */
+const SvgIcon = ({ path }: { path: string }) =>
   h(
     "svg",
     {
@@ -276,18 +406,19 @@ const WhatsappGlyph = () =>
       fill: "currentColor",
       "aria-hidden": "true",
     },
-    [h("path", { d: mdiWhatsapp })],
+    [h("path", { d: path })],
   );
+SvgIcon.props = ["path"];
 
 const isSample = computed(() => context?.isSample.value ?? false);
 const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
-/** The AI slides, where the story can have them and doesn't yet. */
-const aiOffered = computed(
-  () => isOwn.value && !!context?.ai && aiSlidesState.value !== "ready",
-);
+/** The reader's own story, where it can have the AI slides. */
+const oneScreen = computed(() => isOwn.value && !!context?.ai);
+/** The AI slides, where the story doesn't have them yet. */
+const aiOffered = computed(() => aiSlidesState.value !== "ready");
 /** The reader's group in the picture test, on their own story. */
 const pictureArm = computed(() => context?.pictureArm?.value ?? null);
 /** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
@@ -423,8 +554,25 @@ const handleWhatsapp = () => {
  */
 const withLink = ref(true);
 const onIOS = ref(false);
+/** On a phone or tablet: the share screen. On a computer: the link, copied. */
+const sharesInSheet = ref(true);
 onMounted(() => {
   onIOS.value = isIOS();
+  sharesInSheet.value = window.matchMedia("(pointer: coarse)").matches;
+});
+const optionsOpen = ref(false);
+const canShare = computed(() =>
+  sharesInSheet.value
+    ? card.ready.value && !card.busy.value && !pictureDrawing.value
+    : !!prepared.value,
+);
+const goesOutKey = computed(() => {
+  if (!sharesInSheet.value || withLink.value) {
+    return "results.story.finale.goesOutLink";
+  }
+  return hideNames.value
+    ? "results.story.finale.goesOutNoNames"
+    : "results.story.finale.goesOutImage";
 });
 const shareCard = () => {
   shareErrorKey.value = null;
@@ -670,6 +818,138 @@ const handleAnalyzeAnother = async () => {
   color: var(--s-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* One screen: whatever the rest needs comes off the card, the one part that
+   can be any size. */
+.finale--one-screen :deep(.story-slide__body) {
+  padding-top: calc(var(--story-top, 0px) + 1.4rem);
+  padding-bottom: 0.75rem;
+}
+
+.finale--one-screen :deep(.story-slide__inner) {
+  gap: 0.45rem;
+  max-height: 100%;
+}
+
+.finale--one-screen :deep(.story-slide__inner > *) {
+  flex-shrink: 0;
+}
+
+.finale--one-screen :deep(.story-title) {
+  margin-bottom: 0;
+}
+
+.finale--one-screen :deep(.story-slide__inner > .finale-card) {
+  flex: 0 1 15.1rem;
+  width: auto;
+  min-height: 6rem;
+}
+
+.wrapped-scope .finale-share {
+  width: 100%;
+  max-width: 21rem;
+}
+
+.finale-line {
+  margin: 0;
+  max-width: 21rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--s-muted);
+}
+
+.wrapped-scope .finale-change {
+  margin: 0;
+  color: var(--s-fg);
+}
+
+.finale-actions {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.finale-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.finale-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.finale-actions span {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+}
+
+/* In <body>, away from the slide and its colours. */
+.finale-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: 1.4rem;
+  background: #16211c;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  text-align: start;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.finale-options h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.finale-options p {
+  margin: 0;
+}
+
+.finale-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.finale-options input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.05rem 0 0;
+  accent-color: #d6ff3f;
+}
+
+.finale-options b {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.finale-options__done {
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #d6ff3f;
+  color: #10210f;
+  font-size: 0.9rem;
+  font-weight: 800;
   cursor: pointer;
 }
 </style>
