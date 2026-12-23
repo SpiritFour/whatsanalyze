@@ -409,6 +409,9 @@ export default {
     wrappedTitle: "WhatsApp Wrappedの完全版",
     wrappedText:
       "すべてのWrappedスライド、感情分析、よく使うフレーズ、共有できるストーリーをご利用いただけます。",
+    wrappedAiTitle: "Wrapped用のAIカード{cards}枚",
+    wrappedAiText:
+      "あなたを絵文字にすると、今年のベストメッセージ、1年を映画にしたら。AIがあなたのチャットから書きます。作成するすべてのWrappedで使えます。",
     privacyTitle: "設計段階からプライバシー重視",
     privacyText:
       "チャットはブラウザ内で読み込まれます。AIに送る前に、名前、電話番号、メールアドレス、リンクを置き換えます。チャットは保存せず、AIプロバイダーはそれを学習に使用しません。",

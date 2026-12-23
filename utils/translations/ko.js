@@ -403,6 +403,9 @@ export default {
     wrappedTitle: "완전한 WhatsApp Wrapped 경험",
     wrappedText:
       "모든 Wrapped 슬라이드, 감정 분석, 자주 쓰는 표현, 공유용 이야기를 열어 보세요.",
+    wrappedAiTitle: "Wrapped용 AI 카드 {cards}장",
+    wrappedAiText:
+      "나를 이모지로 하면, 올해의 메시지, 영화가 된 우리의 한 해. AI가 내 채팅으로 써 드려요. 만드는 모든 Wrapped에 포함돼요.",
     privacyTitle: "설계부터 비공개예요",
     privacyText:
       "채팅은 브라우저에서 읽혀요. AI에 보내기 전에 이름, 전화번호, 이메일, 링크를 먼저 바꿔요. 채팅은 저장하지 않으며, AI 제공업체는 이 데이터로 학습하지 않아요.",

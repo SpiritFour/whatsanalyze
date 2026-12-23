@@ -21,8 +21,8 @@ import { storyMessages } from "~/utils/wrapped/picture";
 import type { Highlights } from "~/utils/wrapped/parsing/types";
 
 /**
- * Wrapped's AI slides (createWrappedSlides): an award for everyone, the year
- * in chapters, the running joke and a forecast, for Pro. Nothing is sent
+ * Wrapped's AI cards (createWrappedSlides), 11 of them
+ * (utils/wrapped/aiCards.ts), for Pro. Nothing is sent
  * before the reader taps the button that says what goes where.
  *
  * Kept in this tab: the slides, and before a trip to the checkout the

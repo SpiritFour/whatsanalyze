@@ -387,6 +387,9 @@ export default {
     wrappedTitle: "完整的 WhatsApp Wrapped 體驗",
     wrappedText:
       "解鎖所有 Wrapped 投影片、情緒分析、常用語句，以及可分享的故事。",
+    wrappedAiTitle: "Wrapped 專屬的 {cards} 張 AI 卡片",
+    wrappedAiText:
+      "你是哪個表情符號、年度訊息、把這一年拍成電影：由 AI 根據你們的聊天撰寫，每次製作 Wrapped 都有。",
     privacyTitle: "以私隱為設計核心",
     privacyText:
       "你的聊天在瀏覽器中讀取。傳送給 AI 之前，會先替換名字、電話號碼、電子郵件和連結。我們不儲存你的聊天，AI 供應商也不會用它來訓練模型。",

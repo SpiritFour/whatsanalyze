@@ -46,7 +46,7 @@
             data-testid="ai-pro"
             @click="goPro"
           >
-            {{ t("results.story.ai.want") }}
+            {{ t("results.story.ai.want", { n: AI_CARD_COUNT }) }}
             <AppIcon name="mdi-arrow-right" size="18" />
           </NuxtLink>
           <p class="ai-offer__note">
@@ -67,6 +67,7 @@
                 aiSlidesState === "failed"
                   ? "results.story.ai.retry"
                   : "results.story.ai.reveal",
+                { n: AI_CARD_COUNT },
               )
             }}
             <AppIcon name="mdi-arrow-right" size="18" />
@@ -118,6 +119,7 @@ import { analyticsTools, analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedStory } from "~/composables/useWrappedStory";
 import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
 import { INTRO_PRICE, SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
+import { AI_CARD_COUNT } from "~/utils/wrapped/aiCards";
 import { aiSlidesState, leaveForPro } from "~/utils/wrapped/aiSlides";
 import { useStoryContext, useStoryControls } from "~/utils/wrapped/story";
 
@@ -130,7 +132,7 @@ const subscribed = computed(() => !!ai?.subscribed.value);
 
 const inside = computed(() => [
   ["🏆", t("results.story.ai.awards")],
-  ["📖", t("results.story.ai.chapters", { year: year.value })],
+  ["🫵", t("results.story.ai.emojis")],
   ["🔮", t("results.story.ai.yourForecast", { year: Number(year.value) + 1 })],
 ]);
 

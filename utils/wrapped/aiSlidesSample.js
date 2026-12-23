@@ -11,6 +11,20 @@ export const storyKey = ({ year, totals, peopleCount }) =>
   [year, peopleCount, totals.messages, totals.daysActive].join("-");
 
 /**
+ * What an export writes in place of a picture, a file or a call. The cards
+ * would joke about it, and it takes the room of real messages.
+ */
+const NOT_SAID =
+  /(omitted|omitid[oa]|omise?s?|weggelassen|ausgeschlossen|omess[oia]|ocultad[oa]|oculto|non incluse?s?|nicht einbezogen)>?$|^(missed )?((group )?(voice|video)|group) call|^(verpasster )?(sprach|video|gruppen)anruf/i;
+const isSaid = ({ message }) => {
+  // Exports put invisible direction marks around these lines.
+  const text = (message ?? "")
+    .replace(/[\u200e\u200f\u202a-\u202e]/g, "")
+    .trim();
+  return !!text && !(text.length < 90 && NOT_SAID.test(text));
+};
+
+/**
  * The anonymized sample of the story's year that the AI slides are made from,
  * and which name each placeholder stands for, which is never sent. Null when
  * the year has nothing to read.
@@ -24,7 +38,7 @@ export const storyKey = ({ year, totals, peopleCount }) =>
  */
 export function slidesSample(messages, year, { maxChars, maxPeople }) {
   const ofYear = messages.filter(
-    (m) => new Date(m.date).getFullYear() === year,
+    (m) => new Date(m.date).getFullYear() === year && isSaid(m),
   );
   if (!ofYear.length) return null;
   const { digest, names } = buildDigest(ofYear, maxChars);

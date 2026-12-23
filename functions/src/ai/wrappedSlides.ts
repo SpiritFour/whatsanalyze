@@ -21,9 +21,9 @@ import {
 } from "./wrappedSlidesPrompt";
 
 /**
- * Wrapped's AI slides (an award for everyone, the year in chapters, the
- * running joke and a forecast), for Pro and Ultra out of their daily
- * analyses. Nobody else: there is no free run.
+ * Wrapped's 11 AI cards (utils/wrapped/aiCards.ts), written in one run, for
+ * Pro and Ultra out of their daily analyses. Nobody else: there is no free
+ * run.
  */
 
 const requestSchema = z.object({
@@ -62,7 +62,7 @@ export const createWrappedSlides = onCall(
         system,
         prompt,
         output: Output.object({ schema: slidesDraftSchema }),
-        maxOutputTokens: 6_000,
+        maxOutputTokens: 12_000,
         providerOptions: {
           openai: { reasoningEffort: "low", store: false },
           anthropic: { effort: "low" },
@@ -77,8 +77,11 @@ export const createWrappedSlides = onCall(
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
-        awards: slides.awards.length,
-        chapters: slides.chapters.length,
+        people: chat.people.length,
+        // Cards the run left empty, so a weak spot shows up here.
+        empty: Object.entries(slides)
+          .filter(([, card]) => !card || (Array.isArray(card) && !card.length))
+          .map(([name]) => name),
       });
       return { slides };
     } catch (error: any) {

@@ -415,6 +415,9 @@ export default {
     wrappedTitle: "La experiencia completa de WhatsApp Wrapped",
     wrappedText:
       "Desbloquea todas las diapositivas, el análisis emocional, las frases top y las historias para compartir.",
+    wrappedAiTitle: "{cards} tarjetas de IA para tu Wrapped",
+    wrappedAiText:
+      "Qué emoji eres, vuestro mensaje del año, vuestro año como película: escrito por la IA a partir de vuestro chat, para cada Wrapped que hagas.",
     privacyTitle: "Privado desde el diseño",
     privacyText:
       "Tu chat se lee en tu navegador. Para la IA, los nombres, teléfonos, correos y enlaces se sustituyen antes de enviar nada. No guardamos tu chat y el proveedor de IA no lo usa para entrenar.",

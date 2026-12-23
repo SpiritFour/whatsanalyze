@@ -24,6 +24,23 @@ describe("slidesSample", () => {
     expect(Object.values(names).sort()).toEqual(["Emma", "Leo"]);
   });
 
+  it("leaves out what an export writes for media and calls", () => {
+    const notSaid = [
+      "\u200eBild weggelassen",
+      "GIF omitted",
+      "<Multimedia omitido>",
+      "Itinerary.xlsx Dokument weggelassen",
+      "Missed voice call",
+      "Videoanruf, 12 Min.",
+    ].map((message) => at("2026-02-04", "Emma", message));
+    const { transcript } = slidesSample(
+      [...chat, ...notSaid],
+      2026,
+      LIMITS,
+    ).chat;
+    expect(transcript.split("\n")).toHaveLength(3);
+  });
+
   it("has nothing to send for a year without messages", () => {
     expect(slidesSample(chat, 2024, LIMITS)).toBeNull();
   });

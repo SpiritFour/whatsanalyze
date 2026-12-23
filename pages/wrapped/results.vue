@@ -102,12 +102,12 @@ import SoftSide from "~/components/wrapped/Stories/SoftSide.vue";
 import LeftOnRead from "~/components/wrapped/Stories/LeftOnRead.vue";
 import Chemistry from "~/components/wrapped/Stories/Chemistry.vue";
 import Stuff from "~/components/wrapped/Stories/Stuff.vue";
-import AiAwards from "~/components/wrapped/Stories/AiAwards.vue";
-import AiChapters from "~/components/wrapped/Stories/AiChapters.vue";
-import AiForecast from "~/components/wrapped/Stories/AiForecast.vue";
+import AiCard from "~/components/wrapped/Stories/AiCard.vue";
 import Finale from "~/components/wrapped/Stories/Finale.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
+import { filledCards } from "~/utils/wrapped/aiCards";
 import {
+  aiSlides,
   aiSlidesState,
   backFromPro,
   makeSlides,
@@ -290,11 +290,11 @@ const slides = computed<StorySlide[]>(() => {
   if (months.some((perMonth) => Object.keys(perMonth).length)) {
     add("Rhythm", Rhythm, { duration: 8000 });
   }
-  // The AI's slides, once a subscriber had them written on the last slide.
+  // The AI's cards, once a subscriber had them written on the last slide.
   if (highlights && aiOffered.value && aiSlidesState.value === "ready") {
-    add("AiAwards", AiAwards, { duration: 14000 });
-    add("AiChapters", AiChapters, { duration: 14000 });
-    add("AiForecast", AiForecast, { duration: 12000 });
+    for (const { name, kind, duration } of filledCards(aiSlides.value!)) {
+      add(name, AiCard, { props: { kind }, duration });
+    }
   }
   add("Finale", Finale);
   return list;

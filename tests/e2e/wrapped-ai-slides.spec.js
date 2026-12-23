@@ -32,6 +32,27 @@ const SLIDES = {
     { when: "January", title: "The big plan", text: "Nobody knew the date." },
     { when: "March", title: "The sequel", text: "Now with a date." },
   ],
+  typical: [
+    { alias: "Person A", text: "are you there yet?" },
+    { alias: "Person B", text: "define there" },
+  ],
+  emojis: [
+    { alias: "Person A", emoji: "🧭", reason: "Knows the way." },
+    { alias: "Person B", emoji: "🐌", reason: "Is on the way." },
+  ],
+  dictionary: [{ word: "on my way", meaning: "Still at home." }],
+  message: { alias: "Person B", quote: "I did leave", why: "Did not." },
+  movie: {
+    title: "Nearly There",
+    genre: "Slow thriller",
+    tagline: "The table was booked.",
+    starring: [{ alias: "Person A", role: "Waits" }],
+  },
+  powers: [
+    { alias: "Person A", emoji: "⏰", power: "Is early", weakness: "Trains" },
+    { alias: "Person B", emoji: "🛌", power: "Sleeps", weakness: "Doorbells" },
+  ],
+  names: ["Table for two", "On my way", "Where are you"],
   gag: "Whether Person B has left the house yet.",
   forecast: "Person A will send a calendar invite for lunch.",
 };
@@ -88,6 +109,7 @@ test.describe("Wrapped's AI slides", () => {
     await stepTo(page, page.getByTestId("save-image"));
     const offer = page.getByTestId("ai-offer");
     await expect(offer).toContainText("Your awards");
+    await expect(page.getByTestId("ai-pro")).toHaveText(/I want 11 more cards/);
     // Someone in the chat, by name.
     await expect(offer).toContainText("What award does Jane get?");
     await expect(offer).toContainText("€4.99 first month · then €9.99");
@@ -97,6 +119,7 @@ test.describe("Wrapped's AI slides", () => {
 
     await page.getByTestId("ai-pro").click();
     await page.waitForURL(/\/subscribe\/?\?from=/);
+    await expect(page.getByText("11 AI cards for your Wrapped")).toBeVisible();
     expect(slides).toHaveLength(0);
     expect(await steps(page)).toEqual(["offered"]);
 
@@ -137,8 +160,24 @@ test.describe("Wrapped's AI slides", () => {
     expect(sent.chat.people).toEqual(["Person A", "Person B"]);
     expect(JSON.stringify(sent.chat)).not.toMatch(/John|Jane/);
 
-    await stepTo(page, page.getByTestId("ai-chapters"));
-    await stepTo(page, page.getByTestId("ai-forecast"));
+    // The other ten, in their order.
+    for (const [card, text] of [
+      ["typical", "define there"],
+      ["emojis", "🐌"],
+      ["dictionary", "Still at home."],
+      ["message", "I did leave"],
+      ["chapters", "The sequel"],
+      ["gag", "left the house"],
+      ["movie", "Waits"],
+      ["powers", "Weakness: Doorbells"],
+      ["names", "Table for two"],
+      ["forecast", "calendar invite"],
+    ]) {
+      await page.keyboard.press("ArrowRight");
+      const shown = page.getByTestId(`ai-${card}`);
+      await expect(shown).toContainText(text);
+      await expect(shown).not.toContainText("Person");
+    }
     await stepTo(page, page.getByTestId("save-image"));
     await expect(page.getByTestId("ai-offer")).toHaveCount(0);
     await expect(page.getByTestId("ai-year")).toBeVisible();
@@ -177,6 +216,22 @@ test.describe("Wrapped's AI slides", () => {
     expect(slides).toHaveLength(0);
     await expect(page.getByTestId("ai-make")).toBeVisible();
     expect(await steps(page)).toEqual(["cancelled", "cancelled"]);
+  });
+
+  test("a card the AI had nothing for is left out", async ({ page }) => {
+    await logIn(page);
+    await stubCallable(page, "createWrappedSlides", {
+      slides: { ...SLIDES, message: null, typical: [] },
+    });
+    await openOwnStory(page);
+    await stepTo(page, page.getByTestId("ai-make"));
+    await reveal(page);
+    await expect(page.getByTestId("ai-awards")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
+    await stepTo(page, page.getByTestId("ai-dictionary"));
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("ai-chapters")).toBeVisible();
   });
 
   test("a run that fails can be tried again", async ({ page }) => {
