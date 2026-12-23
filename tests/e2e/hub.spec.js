@@ -8,7 +8,6 @@ const {
   analyzeChat,
   expect,
   expectAnalysis,
-  expectAsked,
   gaEvents,
   stubCallable,
   test,
