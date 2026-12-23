@@ -737,21 +737,15 @@
         "chapters": "{year} en capítulos",
         "gag": "Vuestra broma recurrente",
         "forecast": "El pronóstico para {year}",
-        "buy": "Desbloquear por {price}",
-        "oneTime": "Un solo pago por este Wrapped. Sin suscripción.",
-        "pro": "Incluido en Pro",
+        "pro": "Desbloquear con Pro",
         "make": "Escribir mis páginas con IA",
         "retry": "Intentar de nuevo",
         "consent": "Para esto, fragmentos anonimizados de tu chat van a OpenAI: los nombres pasan a ser «Person A» y se quitan teléfonos y enlaces. No los guardamos.",
         "working": "El jurado está leyendo tu chat…",
         "workingText": "Tarda un momento.",
-        "failed": "Las páginas con IA no han funcionado esta vez. Volver a intentarlo no cuesta nada.",
-        "used": "Esta compra ya se ha usado del todo.",
+        "failed": "Las páginas con IA no han funcionado esta vez. Inténtalo de nuevo.",
         "limit": "Ya has usado todos tus análisis con IA de hoy. Vuelve mañana.",
-        "unpaid": "No hemos podido confirmar el pago.",
-        "noChat": "Tu chat ya no está en este navegador. Súbelo otra vez para obtener las páginas con IA.",
-        "checkoutFailed": "No se ha abierto la página de pago. Inténtalo de nuevo.",
-        "saved": "Sube otra vez el mismo chat para obtener las páginas con IA que has pagado."
+        "noChat": "Tu chat ya no está en este navegador. Súbelo otra vez para obtener las páginas con IA."
       }
     }
   },

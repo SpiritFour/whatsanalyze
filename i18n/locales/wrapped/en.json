@@ -737,21 +737,15 @@
         "chapters": "{year} in chapters",
         "gag": "Your running joke",
         "forecast": "The forecast for {year}",
-        "buy": "Unlock for {price}",
-        "oneTime": "One payment for this Wrapped. No subscription.",
-        "pro": "Included in Pro",
+        "pro": "Unlock with Pro",
         "make": "Write my AI slides",
         "retry": "Try again",
         "consent": "For this, anonymized excerpts of your chat go to OpenAI: names become “Person A”, phone numbers and links are removed. We don't store them.",
         "working": "The jury is reading your chat…",
         "workingText": "This takes a moment.",
-        "failed": "The AI slides didn't work this time. Trying again costs nothing.",
-        "used": "This purchase has been used up.",
+        "failed": "The AI slides didn't work this time. Please try again.",
         "limit": "You've used all your AI analyses for today. Come back tomorrow.",
-        "unpaid": "We couldn't confirm the payment.",
-        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI slides.",
-        "checkoutFailed": "The checkout didn't open. Please try again.",
-        "saved": "Upload the same chat again to get the AI slides you paid for."
+        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI slides."
       }
     }
   },

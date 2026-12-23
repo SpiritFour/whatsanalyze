@@ -165,6 +165,11 @@ function next() {
   goTo(activeIndex.value + 1);
 }
 
+function open(name: string) {
+  const at = indexOf(name);
+  if (at >= 0) goTo(at);
+}
+
 function prev() {
   if (activeIndex.value === 0) {
     resetProgress();
@@ -177,6 +182,7 @@ provide(STORY_CONTROLS, {
   pause: (reason: string) => pauses.add(reason),
   resume: (reason: string) => pauses.delete(reason),
   next,
+  open,
 });
 
 const INTERACTIVE = "button, a, input, select, textarea, label";
@@ -279,6 +285,10 @@ watch(
     if (at >= 0) activeIndex.value = at;
   },
 );
+watch(
+  () => props.startAt,
+  (name) => name && open(name),
+);
 
 watch(
   storyCount,
@@ -298,14 +308,6 @@ watch(
     if (import.meta.client) startLoop();
   },
   { immediate: true },
-);
-
-watch(
-  () => props.startAt,
-  (name) => {
-    const at = indexOf(name);
-    if (name && at >= 0) goTo(at);
-  },
 );
 
 // Each slide under its own name: the list is built from what a chat has to

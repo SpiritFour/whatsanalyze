@@ -257,9 +257,8 @@ export default defineNuxtConfig({
       sharePictureBase: local
         ? "https://whatsanalyze-share-dev.web.app"
         : "https://share.whatsanalyze.com",
-      // Wrapped's AI slides (utils/wrapped/aiSlides.ts), for Pro or bought
-      // once. Off on the live site until the picture test has been read and
-      // WRAPPED_PRICE_ID is set in functions/.env.whatsanalyze-80665.
+      // Wrapped's AI slides for Pro (utils/wrapped/aiSlides.ts). Off on the
+      // live site until the picture test has been read.
       wrappedAi: local,
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"

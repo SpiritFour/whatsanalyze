@@ -7,7 +7,6 @@ import {
   slidesDraftSchema,
   tidySlides,
 } from "../src/ai/wrappedSlidesPrompt.ts";
-import { wrappedPurchaseProblem } from "../src/stripe/wrappedPurchase.ts";
 
 const chat = slidesChatSchema.parse({
   transcript: "2026-03-04 18:12 Person A: who took my charger",
@@ -91,35 +90,4 @@ test("a joined emoji stays whole", () => {
 test("nothing to show is a failed run", () => {
   assert.equal(tidySlides(draft({ awards: [] }), chat), null);
   assert.equal(tidySlides(draft({ chapters: [] }), chat), null);
-});
-
-const session = (extra = {}) => ({
-  mode: "payment",
-  status: "complete",
-  payment_status: "paid",
-  line_items: { data: [{ price: { id: "price_wrapped" } }] },
-  payment_intent: { latest_charge: { refunded: false, disputed: false } },
-  ...extra,
-});
-
-test("only a paid session for the slides' own price unlocks them", () => {
-  const problem = (s, price = "price_wrapped") =>
-    wrappedPurchaseProblem(s, price);
-  assert.equal(problem(session()), null);
-  assert.equal(problem(session({ payment_status: "unpaid" })), "not_paid");
-  assert.equal(problem(session({ status: "open" })), "not_paid");
-  assert.equal(problem(session({ mode: "subscription" })), "other_product");
-  assert.equal(
-    problem(session({ line_items: { data: [{ price: { id: "pdf" } }] } })),
-    "other_product",
-  );
-  assert.equal(
-    problem(session({ payment_intent: { latest_charge: { refunded: true } } })),
-    "refunded",
-  );
-  // Not sold yet: an empty price must not match a line without one.
-  assert.equal(
-    problem(session({ line_items: { data: [{ price: { id: "" } }] } }), ""),
-    "other_product",
-  );
 });

@@ -737,21 +737,15 @@
         "chapters": "{year} en chapitres",
         "gag": "Votre blague récurrente",
         "forecast": "Les prévisions pour {year}",
-        "buy": "Débloquer pour {price}",
-        "oneTime": "Un seul paiement pour ce Wrapped. Sans abonnement.",
-        "pro": "Inclus dans Pro",
+        "pro": "Débloquer avec Pro",
         "make": "Écrire mes pages IA",
         "retry": "Réessayer",
         "consent": "Pour cela, des extraits anonymisés de votre chat sont envoyés à OpenAI : les noms deviennent « Person A », les numéros et les liens sont retirés. Nous ne les conservons pas.",
         "working": "Le jury lit votre chat…",
         "workingText": "Cela prend un instant.",
-        "failed": "Les pages IA n'ont pas fonctionné cette fois. Réessayer ne coûte rien.",
-        "used": "Cet achat a été entièrement utilisé.",
+        "failed": "Les pages IA n'ont pas fonctionné cette fois. Veuillez réessayer.",
         "limit": "Vous avez utilisé toutes vos analyses IA du jour. Revenez demain.",
-        "unpaid": "Nous n'avons pas pu confirmer le paiement.",
-        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les pages IA.",
-        "checkoutFailed": "La page de paiement ne s'est pas ouverte. Veuillez réessayer.",
-        "saved": "Importez à nouveau le même chat pour obtenir les pages IA que vous avez payées."
+        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les pages IA."
       }
     }
   },

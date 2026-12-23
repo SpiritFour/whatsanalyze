@@ -9,7 +9,6 @@ import {
   stripeWebhookSecret,
   type Plan,
 } from "./common";
-import { WRAPPED_PRODUCT } from "./wrappedPurchase";
 import {
   Customer,
   SubscriptionBilling,
@@ -20,7 +19,6 @@ import { handleWarning } from "../fraud/warnings";
 import { reconcileRefund } from "../fraud/outcomes";
 import {
   ITEM_FULL_PDF,
-  ITEM_WRAPPED_AI,
   ITEM_PRO_SUBSCRIPTION,
   ITEM_ULTRA_SUBSCRIPTION,
   gaApiSecret,
@@ -124,10 +122,7 @@ export const stripeWebhook = onRequest(
             transactionId: session.id,
             amountMinorUnits: session.amount_total,
             currency: session.currency,
-            item:
-              session.metadata?.product === WRAPPED_PRODUCT
-                ? ITEM_WRAPPED_AI
-                : ITEM_FULL_PDF,
+            item: ITEM_FULL_PDF,
             metadata: session.metadata,
             billingReason: "one_time",
           });

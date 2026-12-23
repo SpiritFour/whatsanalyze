@@ -44,8 +44,6 @@ export const getCheckoutSession = onCall(
       // and payment details, and anyone holding a session id can call this.
       return {
         mode: session.mode,
-        // What a one-time payment bought; none on the full PDF's.
-        product: session.metadata?.product,
         payment_status: refunded ? "refunded" : session.payment_status,
         subscription:
           typeof session.subscription === "string"

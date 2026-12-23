@@ -17,6 +17,8 @@ export interface StoryControls {
   pause(_reason: string): void;
   resume(_reason: string): void;
   next(): void;
+  /** Jump to the slide of this name, if the story has it. */
+  open(_name: string): void;
 }
 
 /** What the results page tells every slide about this story. */
@@ -43,10 +45,8 @@ export interface StoryContext {
   pictureArm?: ComputedRef<string | null>;
   /** The AI slides on the reader's own story (utils/wrapped/aiSlides.ts). */
   ai?: {
-    /** Pro or Ultra: made with their login, nothing to buy. */
+    /** Pro or Ultra: made with their login. */
     subscribed: ComputedRef<boolean>;
-    /** Already paid for this story. */
-    purchased: () => boolean;
     make: () => void;
     /** Keeps what the slides are made from; false when the chat is gone. */
     prepare: () => Promise<boolean>;
@@ -70,6 +70,7 @@ const noControls: StoryControls = {
   pause() {},
   resume() {},
   next() {},
+  open() {},
 };
 
 /** The carousel's controls; harmless outside one. */

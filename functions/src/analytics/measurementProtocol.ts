@@ -12,10 +12,6 @@ const MP_ENDPOINT = "https://www.google-analytics.com/mp/collect";
 
 /** The two things that can be bought, as GA4 items. */
 export const ITEM_FULL_PDF = { id: "full_chat_pdf", name: "Full Chat PDF" };
-export const ITEM_WRAPPED_AI = {
-  id: "wrapped_ai_slides",
-  name: "Wrapped AI Slides",
-};
 export const ITEM_PRO_SUBSCRIPTION = {
   id: "pro_subscription",
   name: "WhatsAnalyze Pro Subscription",

@@ -27,8 +27,8 @@ export type SlidesChat = z.infer<typeof slidesChatSchema>;
 
 /**
  * What the model writes. No limits here: they are applied after
- * (`tidySlides`), so a word too many shortens a line instead of failing a
- * reading someone paid for.
+ * (`tidySlides`), so a word too many shortens a line instead of failing the
+ * whole run.
  */
 export const slidesDraftSchema = z.object({
   awards: z

@@ -230,7 +230,8 @@
     </button>
 
     <!-- After the story, never in front of it: the way on to the AI. -->
-    <WrappedAskAiTeaser v-if="!isSample" :own="isOwn" />
+    <WrappedAiOffer v-if="aiOffered" />
+    <WrappedAskAiTeaser v-else-if="!isSample" :own="isOwn" />
   </WrappedStoryContainer>
 </template>
 
@@ -246,6 +247,7 @@ import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
 import { isIOS } from "~/utils/wrapped/shareCard";
+import { aiSlidesState } from "~/utils/wrapped/aiSlides";
 import { arrivalRef, refParam } from "~/utils/wrapped/pictureTest";
 import {
   wrappedPicturePartial,
@@ -282,6 +284,10 @@ const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
+/** The AI slides, where the story can have them and doesn't yet. */
+const aiOffered = computed(
+  () => isOwn.value && !!context?.ai && aiSlidesState.value !== "ready",
+);
 /** The reader's group in the picture test, on their own story. */
 const pictureArm = computed(() => context?.pictureArm?.value ?? null);
 /** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
