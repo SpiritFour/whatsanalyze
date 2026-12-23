@@ -163,6 +163,69 @@
           </p>
         </WrappedStoryContainer>
 
+        <!-- With Pro: the AI's cards, as it wrote them for the sample chat. -->
+        <WrappedStoryContainer
+          v-else-if="card === 'ai-awards' || card === 'ai-emojis'"
+          :theme="card === 'ai-awards' ? 'lime' : 'violet'"
+          eyebrow="Pro"
+        >
+          <p class="story-title">
+            {{
+              t(`results.story.ai.${card === "ai-awards" ? "title" : "emojis"}`)
+            }}
+          </p>
+          <div
+            v-for="row in card === 'ai-awards' ? aiAwards : aiEmojis"
+            :key="row.name"
+            class="story-preview__row story-card"
+          >
+            <span class="story-preview__emoji">{{ row.emoji }}</span>
+            <span class="story-preview__text">
+              <span v-if="row.label" class="story-preview__label">{{
+                row.label
+              }}</span>
+              <span class="story-preview__role">{{ row.name }}</span>
+              <span class="story-preview__small">{{ row.reason }}</span>
+            </span>
+          </div>
+        </WrappedStoryContainer>
+
+        <WrappedStoryContainer
+          v-else-if="card === 'ai-message'"
+          theme="sunset"
+          eyebrow="Pro"
+        >
+          <p class="story-title">{{ t("results.story.ai.message") }}</p>
+          <p class="story-preview__quote">
+            {{ t("home.aiCards.sample.quote") }}
+          </p>
+          <p class="story-preview__verdict">Leo</p>
+          <p class="story-preview__small">{{ t("home.aiCards.sample.why") }}</p>
+        </WrappedStoryContainer>
+
+        <WrappedStoryContainer
+          v-else-if="card === 'ai-movie'"
+          theme="ink"
+          eyebrow="Pro"
+        >
+          <p class="story-preview__small">{{ t("results.story.ai.movie") }}</p>
+          <p class="story-title">{{ t("home.aiCards.sample.film") }}</p>
+          <span class="story-preview__clap">🎬</span>
+          <p class="story-preview__verdict">
+            {{ t("home.aiCards.sample.tagline") }}
+          </p>
+          <p
+            v-for="[name, role] in [
+              ['Emma', 'role1'],
+              ['Leo', 'role2'],
+            ]"
+            :key="name"
+            class="story-preview__star story-card"
+          >
+            <b>{{ name }}</b> {{ t(`home.aiCards.sample.${role}`) }}
+          </p>
+        </WrappedStoryContainer>
+
         <WrappedStoryContainer
           v-else
           theme="lime"
@@ -212,7 +275,7 @@ defineEmits<{ open: [] }>();
 
 // The order they come to the front in: the ones people talk about first, and
 // no two alike in colour side by side.
-const CARDS = [
+const FREE = [
   "age",
   "chemistry",
   "roles",
@@ -221,6 +284,24 @@ const CARDS = [
   "left",
   "total",
 ] as const;
+const WITH_AI = [
+  "age",
+  "ai-emojis",
+  "chemistry",
+  "ai-awards",
+  "roles",
+  "ai-message",
+  "podium",
+  "soft",
+  "ai-movie",
+  "total",
+  "left",
+] as const;
+// The AI cards aren't for everyone yet (nuxt.config.js).
+const CARDS: readonly (typeof WITH_AI)[number][] = useRuntimeConfig().public
+  .wrappedAi
+  ? WITH_AI
+  : FREE;
 
 // What the sample chat's story says (static/sample/chat.txt). The e2e test
 // "shows the sample's own story in the hero" compares the two.
@@ -279,6 +360,28 @@ const SAMPLE = {
 };
 
 const { t, locale } = useI18n();
+const aiAwards = computed(() =>
+  [
+    ["Emma", "📣", 1],
+    ["Leo", "😴", 2],
+  ].map(([label, emoji, n]) => ({
+    label,
+    emoji,
+    name: t(`home.aiCards.sample.award${n}`),
+    reason: t(`home.aiCards.sample.reason${n}`),
+  })),
+);
+const aiEmojis = computed(() =>
+  [
+    ["Emma", "🌅", 1],
+    ["Leo", "🧳", 2],
+  ].map(([name, emoji, n]) => ({
+    label: "",
+    emoji,
+    name,
+    reason: t(`home.aiCards.sample.emoji${n}`),
+  })),
+);
 const fmt = (value: number) => formatCount(value, locale.value);
 const waited = computed(() =>
   t("results.story.time.hours", { count: SAMPLE.waitedHours }),
@@ -615,6 +718,36 @@ function place(index: number) {
     margin-top: 0.3rem;
     font-size: 0.95rem;
     font-weight: 900;
+  }
+}
+
+.story-preview__quote {
+  padding: 0.8rem 1rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: #ffffff;
+  color: #3a0d1c;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: start;
+  transform: rotate(-2deg);
+}
+
+.story-preview__clap {
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.story-preview__star {
+  width: 100%;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+
+  b {
+    color: var(--s-accent);
   }
 }
 

@@ -285,7 +285,46 @@
         "title": "Karten zum Teilen",
         "description": "Speichere dein Wrapped als Bild im Format für den WhatsApp-Status oder eine Instagram-Story"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "{n} KI-Karten für dein WhatsApp Wrapped",
+      "intro": "Dein Wrapped ist kostenlos: Textalter, Rollen, Rekorde und mehr. Mit Pro liest eine KI auch euer Jahr und schreibt {n} weitere Karten, für euch zwei oder die ganze Gruppe.",
+      "cards": {
+        "awards": "Ein witziger Preis für alle im Chat, samt Begründung.",
+        "typical": "Ein erfundener Dialog, der direkt aus eurem Chat stammen könnte.",
+        "emojis": "Ein Emoji für jeden von euch, und warum es passt.",
+        "dictionary": "Die Wörter, die nur ihr benutzt, endlich erklärt.",
+        "message": "Eine echte Nachricht aus dem Chat, die einen Rahmen verdient.",
+        "chapters": "Die Abschnitte eures Jahres, jeder mit eigener Überschrift.",
+        "gag": "Der Witz, der immer wiederkommt.",
+        "movie": "Titel, Werbespruch und wer wen spielt.",
+        "powers": "Was ihr am besten könnt, und die eine Schwäche.",
+        "names": "Drei Namen, die euer Chat schon längst haben sollte.",
+        "forecast": "Was das nächste Jahr bringt, wenn es so weitergeht."
+      },
+      "howTitle": "So bekommst du sie",
+      "how": "Lade deinen Chat hoch und tippe dich durch dein kostenloses Wrapped. Auf der letzten Seite warten die {n} KI-Karten. Mit Pro reicht ein Klick, dann werden sie geschrieben und kommen in deine Story. Jedes Mal zählt als eine deiner KI-Analysen für den Tag.",
+      "privacyTitle": "Was die KI zu sehen bekommt",
+      "privacy": "Nichts geht an die KI, bevor du darauf tippst. Dann gehen Auszüge aus den Nachrichten des Jahres an OpenAI. Die Namen aller im Chat werden zu „Person A“, Telefonnummern und Links werden entfernt. Andere Namen in euren Nachrichten bleiben stehen. Wir speichern sie nicht.",
+      "cta": "Mein kostenloses Wrapped erstellen",
+      "pro": "Alles in Pro ansehen",
+      "question": "Was kosten die KI-Karten für mein Wrapped?",
+      "answer": "Sie gehören zu WhatsAnalyze Pro: {price}. Du kannst jederzeit kündigen. Das Wrapped selbst bleibt kostenlos.",
+      "sample": {
+        "award1": "Weckdienst des Jahres",
+        "reason1": "„Die Sonne ist wach, also du auch.“",
+        "award2": "Legende der Schlummertaste",
+        "reason2": "Sagt Nein und bittet dann um fünf Minuten.",
+        "emoji1": "Frühschicht und „Moooorgen“, jeden einzelnen Tag.",
+        "emoji2": "Bucht die Flüge und passt dann nicht in den Koffer.",
+        "quote": "„was Süßes“ ist hier ganz schön dehnbar",
+        "why": "Ein Punkt auf der Einkaufsliste, eine lange Debatte.",
+        "film": "Noch fünf Minuten",
+        "tagline": "Zwei Menschen, eine Einkaufsliste und sehr viel „was Süßes“.",
+        "role1": "Ist vor der Sonne wach",
+        "role2": "Ist wach. Fast."
+      }
+    }
   },
   "upload": {
     "dragDrop": "Klicke zum Hochladen oder ziehe deinen WhatsApp-Export hierher.",
@@ -737,7 +776,6 @@
         "deletedAllBy": "Alle von {name}."
       },
       "ai": {
-        "eyebrow": "Von der KI geschrieben",
         "title": "Und der Preis geht an …",
         "chapters": "{year} in Kapiteln",
         "gag": "Euer Running Gag",
@@ -761,13 +799,13 @@
         "typicalNote": "Frei erfunden. Aber mal ehrlich.",
         "emojis": "Welches Emoji bist du?",
         "message": "Nachricht des Jahres",
-        "picked": "Von der KI ausgesucht",
         "dictionary": "Euer Wörterbuch",
         "movie": "Demnächst im Kino",
         "powers": "Eure Superkräfte",
         "weakness": "Schwäche: {what}",
         "names": "So sollte euer Chat heißen",
-        "namesAlso": "Auch im Rennen"
+        "namesAlso": "Auch im Rennen",
+        "film": "Euer Jahr als Film"
       }
     }
   },

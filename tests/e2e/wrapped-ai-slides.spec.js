@@ -218,6 +218,33 @@ test.describe("Wrapped's AI slides", () => {
     expect(await steps(page)).toEqual(["cancelled", "cancelled"]);
   });
 
+  test("while they are written, the card and the share button make way for a big sign", async ({
+    page,
+  }) => {
+    await logIn(page);
+    await stubCallable(page, "createWrappedSlides", { slides: SLIDES });
+    let answer;
+    const held = new Promise((resolve) => (answer = resolve));
+    await page.route("**/createWrappedSlides", async (route) => {
+      if (route.request().method() === "POST") await held;
+      return route.fallback();
+    });
+    await openOwnStory(page);
+    await stepTo(page, page.getByTestId("ai-make"));
+    await expect(page.getByTestId("share-image")).toBeVisible();
+    await reveal(page);
+
+    const sign = page.getByTestId("ai-working");
+    await expect(sign).toContainText("The jury is reading your chat");
+    await expect(page.getByTestId("share-image")).toHaveCount(0);
+    await expect(page.getByTestId("share-card")).toHaveCount(0);
+    await expect(page.getByTestId("ai-make")).toHaveCount(0);
+
+    answer();
+    await expect(page.getByTestId("ai-awards")).toBeVisible();
+    await expect(sign).toHaveCount(0);
+  });
+
   test("a card the AI had nothing for is left out", async ({ page }) => {
     await logIn(page);
     await stubCallable(page, "createWrappedSlides", {

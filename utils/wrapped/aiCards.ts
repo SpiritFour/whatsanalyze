@@ -31,6 +31,33 @@ export const AI_CARDS: AiCard[] = [
 
 export const AI_CARD_COUNT = AI_CARDS.length;
 
+/** The emoji a card goes by where the card itself isn't shown. */
+export const AI_CARD_EMOJIS: Record<AiCardKind, string> = {
+  awards: "🏆",
+  typical: "💬",
+  emojis: "🫵",
+  dictionary: "📖",
+  message: "💌",
+  chapters: "📅",
+  gag: "🤡",
+  movie: "🎬",
+  powers: "🦸",
+  names: "🏷️",
+  forecast: "🔮",
+};
+
+/** What a card is called there. */
+export function aiCardTitle(
+  kind: AiCardKind,
+  year: number,
+  t: (_key: string, _named: Record<string, unknown>) => string,
+) {
+  const key = kind === "movie" ? "film" : kind;
+  return t(`results.story.ai.${key}`, {
+    year: kind === "forecast" ? year + 1 : year,
+  });
+}
+
 /** The cards a run has something for: a quote that isn't real is left out. */
 export const filledCards = (slides: WrappedAiSlides) =>
   AI_CARDS.filter(({ kind }) => {

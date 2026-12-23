@@ -285,7 +285,46 @@
         "title": "分享卡片",
         "description": "把你的 Wrapped 儲存成適合 WhatsApp 狀態或 Instagram 限時動態的圖片"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "為你的 WhatsApp Wrapped 加上 {n} 張 AI 卡片",
+      "intro": "Wrapped 免費：聊天年齡、角色、紀錄等等。有了 Pro，AI 還會讀你們這一年的對話，再寫 {n} 張卡片，兩人聊天或整個群組都可以。",
+      "cards": {
+        "awards": "聊天室裡每個人都有一個好笑的獎，附得獎理由。",
+        "typical": "一段虛構的對話，卻像直接出自你們的聊天。",
+        "emojis": "每人一個表情符號，還有理由。",
+        "dictionary": "只有你們會用的詞，終於有了解釋。",
+        "message": "一則值得裱框的真實訊息。",
+        "chapters": "把這一年分成幾章，每章都有標題。",
+        "gag": "那個一再出現的老哏。",
+        "movie": "片名、宣傳語，還有誰演誰。",
+        "powers": "每個人最拿手的事，和唯一的弱點。",
+        "names": "三個你們的聊天室早該取的名字。",
+        "forecast": "從今年看來，明年會怎樣。"
+      },
+      "howTitle": "如何取得",
+      "how": "上傳聊天，滑完免費的 Wrapped。最後一頁會出現 {n} 張 AI 卡片。有 Pro 的話，點一下就會寫好並加進你的故事。每次會用掉當天的一次 AI 分析。",
+      "privacyTitle": "AI 會看到什麼",
+      "privacy": "在你點下去之前，不會有任何內容送到 AI。之後，當年訊息的部分摘錄會送到 OpenAI。聊天成員的名字會變成「Person A」，電話號碼和連結會移除。訊息中提到的其他名字會保留。我們不會儲存。",
+      "cta": "免費製作我的 Wrapped",
+      "pro": "查看 Pro 的所有內容",
+      "question": "Wrapped 的 AI 卡片要多少錢？",
+      "answer": "包含在 WhatsAnalyze Pro 中：{price}。隨時可以取消。Wrapped 本身一直免費。",
+      "sample": {
+        "award1": "年度人體鬧鐘",
+        "reason1": "「太陽都起來了，你也該起來」，每天早上都說。",
+        "award2": "賴床傳奇",
+        "reason2": "先說不要，再拜託多睡五分鐘。",
+        "emoji1": "早班加上「早安安安」，天天如此。",
+        "emoji2": "機票訂好了，行李箱卻塞不下。",
+        "quote": "「甜的東西」這範圍也太大",
+        "why": "購物清單上的一行，引發一場長談。",
+        "film": "再五分鐘",
+        "tagline": "兩個人、一張購物清單，還有很多「甜的東西」。",
+        "role1": "比太陽還早起",
+        "role2": "醒了。差不多。"
+      }
+    }
   },
   "upload": {
     "dragDrop": "點選即可上傳，或把你的 WhatsApp 匯出檔拖放到這裡。",
@@ -737,7 +776,6 @@
         "deletedAllBy": "全部都是 {name} 刪的。"
       },
       "ai": {
-        "eyebrow": "由 AI 撰寫",
         "title": "得獎的是……",
         "chapters": "{year} 年分章回顧",
         "gag": "你們的老哏",
@@ -761,13 +799,13 @@
         "typicalNote": "純屬虛構，但你們心裡有數。",
         "emojis": "你是哪個表情符號？",
         "message": "年度訊息",
-        "picked": "由 AI 挑選",
         "dictionary": "你們的專屬辭典",
         "movie": "即將上映",
         "powers": "你們的超能力",
         "weakness": "弱點：{what}",
         "names": "這個聊天室該叫什麼",
-        "namesAlso": "其他候選"
+        "namesAlso": "其他候選",
+        "film": "把你們的一年拍成電影"
       }
     }
   },

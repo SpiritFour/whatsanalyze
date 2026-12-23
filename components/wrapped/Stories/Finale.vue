@@ -5,10 +5,12 @@
     :eyebrow="oneScreen ? '' : t('results.story.finale.eyebrow')"
     :title="t('results.story.finale.title', { year })"
   >
+    <!-- The AI is writing: nothing else here until it is done. -->
+    <WrappedAiLoading v-if="aiWorking" />
     <!-- The reader's picture, still being drawn: where the card will be,
          its rough versions as they come and how far along it is. -->
     <div
-      v-if="pictureDrawing"
+      v-else-if="pictureDrawing"
       class="finale-card finale-card--drawing story-pop"
       style="--i: 2"
       data-testid="picture-drawing"
@@ -40,12 +42,16 @@
       style="--i: 2"
       data-testid="share-card"
     />
-    <p v-if="pictureDrawing" class="finale-drawing story-in" style="--i: 3">
+    <p
+      v-if="pictureDrawing && !aiWorking"
+      class="finale-drawing story-in"
+      style="--i: 3"
+    >
       🎨 {{ t("results.story.picture.drawing") }}
     </p>
     <!-- Asked for, but not drawn: say so, the classic card is shared -->
     <p
-      v-else-if="pictureFailed"
+      v-else-if="pictureFailed && !aiWorking"
       class="finale-drawing story-in"
       style="--i: 3"
       data-testid="picture-failed"
@@ -59,67 +65,69 @@
     <!-- The reader's own story, with the AI slides on (runtime config
          `wrappedAi`): everything on one screen, one way to share. -->
     <template v-if="oneScreen">
-      <button
-        type="button"
-        class="story-btn finale-share story-in"
-        :class="{ 'finale-waiting': pictureDrawing }"
-        :style="
-          pictureDrawing
-            ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
-            : undefined
-        "
-        style="--i: 5"
-        :disabled="!canShare"
-        data-testid="share-image"
-        @click="sharesInSheet ? shareCard() : handleCopy()"
-      >
-        <AppIcon name="mdi-share-variant" size="20" />
-        {{
-          pictureDrawing && sharesInSheet
-            ? t("results.story.picture.wait")
-            : t("results.story.finale.shareImage")
-        }}
-      </button>
+      <template v-if="!aiWorking">
+        <button
+          type="button"
+          class="story-btn finale-share story-in"
+          :class="{ 'finale-waiting': pictureDrawing }"
+          :style="
+            pictureDrawing
+              ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
+              : undefined
+          "
+          style="--i: 5"
+          :disabled="!canShare"
+          data-testid="share-image"
+          @click="sharesInSheet ? shareCard() : handleCopy()"
+        >
+          <AppIcon name="mdi-share-variant" size="20" />
+          {{
+            pictureDrawing && sharesInSheet
+              ? t("results.story.picture.wait")
+              : t("results.story.finale.shareImage")
+          }}
+        </button>
 
-      <!-- What goes out, in one line; how the sharing went, in its place. -->
-      <p
-        v-if="shareErrorText"
-        class="finale-status finale-status--error"
-        role="alert"
-      >
-        {{ shareErrorText }}
-        <button
-          v-if="uploadFailed"
-          type="button"
-          class="finale-retry"
-          @click="retryUpload"
+        <!-- What goes out, in one line; how the sharing went, in its place. -->
+        <p
+          v-if="shareErrorText"
+          class="finale-status finale-status--error"
+          role="alert"
         >
-          {{ t("results.story.finale.retry") }}
-        </button>
-      </p>
-      <p v-else-if="statusText" class="finale-status" role="status">
-        {{ statusText }}
-      </p>
-      <button
-        v-else-if="pictureDrawing && sharesInSheet && card.ready.value"
-        type="button"
-        class="finale-retry finale-line"
-        data-testid="share-without-picture"
-        @click="shareCard"
-      >
-        {{ t("results.story.picture.withoutPicture") }}
-      </button>
-      <p v-else class="finale-line story-in" style="--i: 5">
-        {{ t(goesOutKey) }} ·
+          {{ shareErrorText }}
+          <button
+            v-if="uploadFailed"
+            type="button"
+            class="finale-retry"
+            @click="retryUpload"
+          >
+            {{ t("results.story.finale.retry") }}
+          </button>
+        </p>
+        <p v-else-if="statusText" class="finale-status" role="status">
+          {{ statusText }}
+        </p>
         <button
+          v-else-if="pictureDrawing && sharesInSheet && card.ready.value"
           type="button"
-          class="finale-retry finale-change"
-          data-testid="share-options"
-          @click="optionsOpen = true"
+          class="finale-retry finale-line"
+          data-testid="share-without-picture"
+          @click="shareCard"
         >
-          {{ t("results.story.finale.change") }}
+          {{ t("results.story.picture.withoutPicture") }}
         </button>
-      </p>
+        <p v-else class="finale-line story-in" style="--i: 5">
+          {{ t(goesOutKey) }} ·
+          <button
+            type="button"
+            class="finale-retry finale-change"
+            data-testid="share-options"
+            @click="optionsOpen = true"
+          >
+            {{ t("results.story.finale.change") }}
+          </button>
+        </p>
+      </template>
 
       <WrappedAiOffer v-if="aiOffered" class="story-in" style="--i: 6">
         <template #start>
@@ -439,6 +447,9 @@ const isOwn = computed(() => !isGuest.value);
 const oneScreen = computed(() => isOwn.value && !!context?.ai);
 /** The AI slides, where the story doesn't have them yet. */
 const aiOffered = computed(() => aiSlidesState.value !== "ready");
+const aiWorking = computed(
+  () => oneScreen.value && aiSlidesState.value === "working",
+);
 /** The reader's group in the picture test, on their own story. */
 const pictureArm = computed(() => context?.pictureArm?.value ?? null);
 /** The reader's picture is still being drawn (utils/wrapped/picture.ts). */

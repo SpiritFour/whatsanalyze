@@ -23,6 +23,7 @@
       </template>
     </ChatHero>
   </div>
+  <WrappedAiCards v-if="aiCards" />
   <section v-if="pressQuotes.length" class="container card py-8">
     <div class="text-center mb-8">
       <p class="text-sm uppercase tracking-widest text-green-400 font-semibold">
@@ -253,6 +254,7 @@ import {
   LightBulbIcon,
   LockClosedIcon,
 } from "@heroicons/vue/24/solid";
+import { proPriceLine } from "~/utils/pricing";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
@@ -265,7 +267,9 @@ definePageMeta({
   layout: "wrapped",
 });
 
-const { t, tm } = useI18n();
+const { t, tm, locale } = useI18n();
+// The AI cards aren't for everyone yet (nuxt.config.js).
+const aiCards = useRuntimeConfig().public.wrappedAi;
 const route = useRoute();
 const localePath = useLocalePath();
 const upload = ref<{ openSample: (_from: "cards") => void } | null>(null);
@@ -362,7 +366,15 @@ const faqItems = computed<FaqItem[]>(() => {
     ];
   }
   const list = tm("wrappedFaq.items") as FaqItem[];
-  return Array.isArray(list) ? list : [];
+  if (!Array.isArray(list)) return [];
+  if (!aiCards) return list;
+  return [
+    ...list,
+    {
+      q: t("home.aiCards.question"),
+      a: t("home.aiCards.answer", { price: proPriceLine(t, locale.value) }),
+    },
+  ];
 });
 
 // The same questions as structured data, for search engines and AI answers.

@@ -1096,7 +1096,17 @@ test.describe("wrapped", () => {
       expect(texts.length).toBeGreaterThan(3);
       cards.push(texts);
     }
-    await expect(preview.locator("[data-card]")).toHaveCount(ids.length);
+    // Next to them, what the AI adds with Pro.
+    const ai = preview.locator("[data-card^=ai-]");
+    await expect(ai).toHaveCount(4);
+    for (const card of await ai.all()) await expect(card).toContainText("Pro");
+    await expect(preview.locator("[data-card]")).toHaveCount(ids.length + 4);
+    // The message of the year is a real one, there as well.
+    const quote = await preview
+      .locator("[data-card=ai-message] .story-preview__quote")
+      .textContent();
+    const sample = await (await page.request.get("/sample/chat.txt")).text();
+    expect(sample).toContain(`Leo: ${quote.trim()}`);
 
     await expect(page.getByTestId("upload-sample")).toHaveText(
       "See an example Wrapped",
@@ -1130,8 +1140,40 @@ test.describe("wrapped", () => {
     await page.goto("/wrapped/");
     const front = page.locator(".story-preview__card--front");
     await expect(front).toHaveAttribute("data-card", "age");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
     await expect(front).toHaveAttribute("data-card", "chemistry");
-    await expect(front).toHaveAttribute("data-card", "roles");
+  });
+
+  test("says what the AI cards are, above the press quotes", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const section = page.getByTestId("wrapped-ai-cards");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      "11 AI cards for your WhatsApp Wrapped",
+    );
+    await expect(section.getByRole("listitem")).toHaveCount(11);
+    await expect(section).toContainText("OpenAI");
+    await expect(section).toContainText("€4.99 first month · then €9.99");
+    await expect(
+      page.locator('[data-testid="wrapped-ai-cards"] + section'),
+    ).toContainText("Press & community love");
+
+    // Asked in the FAQ too, and there for search engines.
+    const faq = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(faq.join()).toContain("What do the AI cards for my Wrapped cost?");
+
+    await section.getByRole("link", { name: /Create my free/ }).click();
+    await expect(page).toHaveURL(/#top$/);
+    await section.getByTestId("wrapped-ai-cards-pro").click();
+    await page.waitForURL(/\/subscribe/);
+    expect(
+      (await gaEvents(page))
+        .filter((event) => event.name === "tool_cta_click")
+        .map((event) => event.params.cta_type),
+    ).toEqual(["scroll_to_dropzone", "subscribe"]);
   });
 
   test("leaves the deck still for those who asked for less motion", async ({

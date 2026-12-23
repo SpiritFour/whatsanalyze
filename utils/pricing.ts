@@ -58,3 +58,15 @@ export const formatPrice = (amount: number, locale = "en"): string =>
     // Round amounts read as "€15", not "€15.00"; 9.99 keeps its cents.
     minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
   }).format(amount);
+
+/** "€4.99 first month · then €9.99 / month", for Wrapped's texts. */
+export const proPriceLine = (
+  t: (_key: string, _named: Record<string, unknown>) => string,
+  locale: string,
+) =>
+  `${formatPrice(INTRO_PRICE, locale)} ${t(
+    "home.subscriptionAd.pro.introSuffix",
+    {},
+  )} · ${t("home.subscriptionAd.pro.followOn", {
+    price: formatPrice(SUBSCRIPTION_PRICE, locale),
+  })}`;

@@ -285,7 +285,46 @@
         "title": "Tarjetas para compartir",
         "description": "Guarda tu Wrapped como imagen hecha para un estado de WhatsApp o una historia de Instagram"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "{n} tarjetas de IA para tu WhatsApp Wrapped",
+      "intro": "Tu Wrapped es gratis: edad al escribir, roles, récords y más. Con Pro, una IA también lee vuestro año y escribe {n} tarjetas más, para vosotros dos o para todo el grupo.",
+      "cards": {
+        "awards": "Un premio divertido para cada persona del chat, y por qué lo gana.",
+        "typical": "Un diálogo inventado que podría salir de vuestro chat.",
+        "emojis": "Un emoji para cada uno, con su motivo.",
+        "dictionary": "Las palabras que solo usáis vosotros, por fin explicadas.",
+        "message": "Un mensaje real del chat que merece un marco.",
+        "chapters": "Las etapas de vuestro año, cada una con su titular.",
+        "gag": "La broma que siempre vuelve.",
+        "movie": "Título, eslogan y quién hace de quién.",
+        "powers": "Lo que mejor se le da a cada uno, y su punto débil.",
+        "names": "Tres nombres que vuestro chat debería tener desde hace tiempo.",
+        "forecast": "Lo que traerá el próximo año, visto este."
+      },
+      "howTitle": "Cómo conseguirlas",
+      "how": "Sube tu chat y recorre tu Wrapped gratis. La última pantalla ofrece las {n} tarjetas de IA. Con Pro basta un toque para que se escriban y se sumen a tu historia. Cada vez cuenta como uno de tus análisis de IA del día.",
+      "privacyTitle": "Qué ve la IA",
+      "privacy": "Nada llega a la IA hasta que tocas el botón. Entonces se envían a OpenAI fragmentos de los mensajes de ese año. Los nombres de quienes están en el chat pasan a ser «Person A», y se quitan los números de teléfono y los enlaces. Otros nombres que aparezcan en los mensajes se quedan. No los guardamos.",
+      "cta": "Crear mi Wrapped gratis",
+      "pro": "Ver todo lo que incluye Pro",
+      "question": "¿Cuánto cuestan las tarjetas de IA para mi Wrapped?",
+      "answer": "Forman parte de WhatsAnalyze Pro: {price}. Puedes cancelar cuando quieras. El Wrapped sigue siendo gratis.",
+      "sample": {
+        "award1": "Despertador del año",
+        "reason1": "«Ha salido el sol, así que arriba», cada mañana.",
+        "award2": "Leyenda del «luego me levanto»",
+        "reason2": "Dice que no y luego pide cinco minutos más.",
+        "emoji1": "Turnos de madrugada y «bueeenos días», todos los días.",
+        "emoji2": "Reserva los vuelos y luego no cabe en la maleta.",
+        "quote": "«algo dulce» da para mucho",
+        "why": "Una cosa en la lista de la compra, un largo debate.",
+        "film": "Cinco minutos más",
+        "tagline": "Dos personas, una lista de la compra y mucho «algo dulce».",
+        "role1": "Se levanta antes que el sol",
+        "role2": "Está despierto. Casi."
+      }
+    }
   },
   "upload": {
     "dragDrop": "Haz clic para subir o arrastra aquí tu exportación de WhatsApp.",
@@ -737,7 +776,6 @@
         "deletedAllBy": "Todos los eliminó {name}."
       },
       "ai": {
-        "eyebrow": "Escrito por la IA",
         "title": "Y el premio es para…",
         "chapters": "{year} en capítulos",
         "gag": "Vuestra broma recurrente",
@@ -761,13 +799,13 @@
         "typicalNote": "Inventado. Pero sabéis que es verdad.",
         "emojis": "¿Qué emoji eres?",
         "message": "El mensaje del año",
-        "picked": "Elegido por la IA",
         "dictionary": "Vuestro diccionario",
         "movie": "Próximamente en cines",
         "powers": "Vuestros superpoderes",
         "weakness": "Punto débil: {what}",
         "names": "Así debería llamarse este chat",
-        "namesAlso": "También en la lista"
+        "namesAlso": "También en la lista",
+        "film": "Vuestro año en una película"
       }
     }
   },

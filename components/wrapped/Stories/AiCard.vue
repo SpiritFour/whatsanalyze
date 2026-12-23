@@ -161,12 +161,10 @@ const { year, t } = useWrappedStory();
 const testid = `ai-${props.kind}`;
 const theme = AI_CARDS.find((card) => card.kind === props.kind)?.theme;
 
-const eyebrow = computed(() => {
-  if (props.kind === "movie") return t("results.story.ai.movie");
-  // The message is somebody's own, the AI only chose it.
-  if (props.kind === "message") return t("results.story.ai.picked");
-  return t("results.story.ai.eyebrow");
-});
+/** A film is announced; the other cards start with their title. */
+const eyebrow = computed(() =>
+  props.kind === "movie" ? t("results.story.ai.movie") : "",
+);
 
 const title = computed(() => {
   switch (props.kind) {

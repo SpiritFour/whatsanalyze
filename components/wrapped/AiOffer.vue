@@ -14,68 +14,61 @@
     </div>
 
     <div ref="panel" class="ai-offer__panel">
-      <div
-        v-if="aiSlidesState === 'working'"
-        class="ai-working"
-        role="status"
-        data-testid="ai-working"
+      <ul
+        class="ai-offer__cards"
+        :class="{ 'is-working': aiSlidesState === 'working' }"
       >
-        <span class="ai-working__emoji" aria-hidden="true">🏆</span>
-        <p class="ai-offer__title">{{ t("results.story.ai.working") }}</p>
-        <p class="ai-offer__note">{{ t("results.story.ai.workingText") }}</p>
-      </div>
+        <li v-for="[emoji, line] in inside" :key="emoji">
+          <span aria-hidden="true">{{ emoji }}</span> {{ line }}
+        </li>
+      </ul>
 
-      <template v-else>
-        <ul class="ai-offer__cards">
-          <li v-for="[emoji, line] in inside" :key="emoji">
-            <span aria-hidden="true">{{ emoji }}</span> {{ line }}
-          </li>
-        </ul>
+      <p v-if="problem" class="ai-offer__title" role="alert">
+        {{ problem }}
+      </p>
+      <p
+        v-else-if="winner && aiSlidesState !== 'working'"
+        class="ai-offer__title ai-offer__tease"
+      >
+        {{ t("results.story.ai.whichAward", { name: winner }) }}
+      </p>
 
-        <p v-if="problem" class="ai-offer__title" role="alert">
-          {{ problem }}
-        </p>
-        <p v-else-if="winner" class="ai-offer__title ai-offer__tease">
-          {{ t("results.story.ai.whichAward", { name: winner }) }}
-        </p>
-
-        <template v-if="!subscribed">
-          <NuxtLink
-            :to="subscribePath"
-            class="ai-offer__cta"
-            data-testid="ai-pro"
-            @click="goPro"
-          >
-            {{ t("results.story.ai.want", { n: AI_CARD_COUNT }) }}
-            <AppIcon name="mdi-arrow-right" size="18" />
-          </NuxtLink>
-          <p class="ai-offer__note">
-            <b>{{ t("results.story.ai.withPro") }}</b> {{ price }}
-          </p>
-        </template>
-        <template
-          v-else-if="aiSlidesState === 'offer' || aiSlidesState === 'failed'"
+      <template v-if="!subscribed">
+        <NuxtLink
+          :to="subscribePath"
+          class="ai-offer__cta"
+          data-testid="ai-pro"
+          @click="goPro"
         >
-          <button
-            type="button"
-            class="ai-offer__cta"
-            data-testid="ai-make"
-            @click="count"
-          >
-            {{
-              t(
-                aiSlidesState === "failed"
-                  ? "results.story.ai.retry"
-                  : "results.story.ai.reveal",
-                { n: AI_CARD_COUNT },
-              )
-            }}
-            <AppIcon name="mdi-arrow-right" size="18" />
-          </button>
-          <p class="ai-offer__note">
-            <b>✓ {{ t("results.story.ai.included") }}</b>
-          </p>
-        </template>
+          {{ t("results.story.ai.want", { n: AI_CARD_COUNT }) }}
+          <AppIcon name="mdi-arrow-right" size="18" />
+        </NuxtLink>
+        <p class="ai-offer__note">
+          <b>{{ t("results.story.ai.withPro") }}</b> {{ price }}
+        </p>
+      </template>
+      <template
+        v-else-if="aiSlidesState === 'offer' || aiSlidesState === 'failed'"
+      >
+        <button
+          type="button"
+          class="ai-offer__cta"
+          data-testid="ai-make"
+          @click="count"
+        >
+          {{
+            t(
+              aiSlidesState === "failed"
+                ? "results.story.ai.retry"
+                : "results.story.ai.reveal",
+              { n: AI_CARD_COUNT },
+            )
+          }}
+          <AppIcon name="mdi-arrow-right" size="18" />
+        </button>
+        <p class="ai-offer__note">
+          <b>✓ {{ t("results.story.ai.included") }}</b>
+        </p>
       </template>
     </div>
 
@@ -118,7 +111,7 @@ import {
 import { analyticsTools, analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedStory } from "~/composables/useWrappedStory";
 import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
-import { INTRO_PRICE, SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
+import { proPriceLine } from "~/utils/pricing";
 import { AI_CARD_COUNT } from "~/utils/wrapped/aiCards";
 import { aiSlidesState, leaveForPro } from "~/utils/wrapped/aiSlides";
 import { useStoryContext, useStoryControls } from "~/utils/wrapped/story";
@@ -144,14 +137,7 @@ const winner = computed(() => {
   return (known ? others[0] : others[1])?.short ?? "";
 });
 
-const price = computed(() => {
-  const intro = formatPrice(INTRO_PRICE, locale.value);
-  const full = formatPrice(SUBSCRIPTION_PRICE, locale.value);
-  return `${intro} ${t("home.subscriptionAd.pro.introSuffix")} · ${t(
-    "home.subscriptionAd.pro.followOn",
-    { price: full },
-  )}`;
-});
+const price = computed(() => proPriceLine(t, locale.value));
 
 const problem = computed(() =>
   ["failed", "limit", "noChat"].includes(aiSlidesState.value)
@@ -415,31 +401,8 @@ onBeforeUnmount(() => sizes?.disconnect());
   color: rgb(29 29 31 / 0.65);
 }
 
-.ai-working {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.ai-working__emoji {
-  font-size: 2.5rem;
-  line-height: 1.2;
-  animation: ai-wobble 1.2s ease-in-out infinite alternate;
-}
-
-@keyframes ai-wobble {
-  from {
-    rotate: -8deg;
-  }
-  to {
-    rotate: 8deg;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-working__emoji {
-    animation: none;
-  }
+/* Being written: the big sign for that is where the card was (AiLoading). */
+.ai-offer__cards.is-working {
+  opacity: 0.55;
 }
 </style>
