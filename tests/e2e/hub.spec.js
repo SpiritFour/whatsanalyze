@@ -8,7 +8,6 @@ const {
   analyzeChat,
   expect,
   expectAnalysis,
-  expectAsked,
   gaEvents,
   stubCallable,
   test,
@@ -77,7 +76,7 @@ test.describe("the hub", () => {
     await expectAnalysis(page);
   });
 
-  test("a reading is listed, opens again where it was made, and a question goes to the AI", async ({
+  test("a reading is listed, opens again where it was made, and a question goes to its coach", async ({
     page,
   }) => {
     const runs = await stubCallable(page, "analyzeChatAi", {
@@ -104,11 +103,13 @@ test.describe("the hub", () => {
     expect(new URL(page.url()).searchParams.get("reading")).toBeTruthy();
     await page.goBack();
 
-    // "Ask your chat" hands the question to the AI page, on this chat.
+    // "Ask your chat" goes on in the coach of the reading the chat already
+    // has: the reading is back on screen and the question is in the coach's box.
     await chat(page).getByLabel("Your question").fill("Who plans more?");
     await chat(page).getByRole("button", { name: "Ask", exact: true }).click();
     await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
-    await expectAsked(page, "Who plans more?");
+    await expect(page.locator("#ai-report")).toContainText("Travel buddies");
+    await expect(page.locator(".coach textarea")).toHaveValue("Who plans more?");
     // The question is never in the address, and nothing ran again.
     expect(page.url()).not.toContain("plans");
     expect(runs.length).toBe(1);
