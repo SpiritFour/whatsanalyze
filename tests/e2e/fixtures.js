@@ -480,6 +480,7 @@ const withoutWrappedAi = (page) =>
 
 module.exports = {
   withoutWrappedAi,
+  preparePage,
   savedMe,
   expectAsked,
   expectSending,

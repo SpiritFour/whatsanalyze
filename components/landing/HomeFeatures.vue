@@ -91,7 +91,7 @@
 
 <script setup>
 import { analyticsTools } from "~/composables/useAnalytics";
-// A page of the PDF and the sample's charts, cut small (3 kB each).
+// A page of the PDF and the sample's charts, cut small (a few kB each).
 import pdfThumb from "~/assets/img/home-feature-pdf.webp";
 import chartsThumb from "~/assets/img/home-feature-charts.webp";
 
