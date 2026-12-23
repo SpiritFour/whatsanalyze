@@ -6,7 +6,8 @@
  *
  * `data` is `{ facts, seen }`. `seen` lists the readings already gone
  * through: a reading is only ever harvested once, so a fact the reader
- * removed doesn't come back from it.
+ * removed doesn't come back from it. A later reading of the same question
+ * replaces the earlier one's facts instead of piling up beside them.
  */
 export const KNOWN = "known";
 
@@ -53,14 +54,26 @@ export function mergeKnown(data, readings) {
   const fresh = readings.filter((reading) => !seen.includes(reading.id));
   if (!fresh.length) return data ?? { facts, seen };
 
-  const have = new Set(facts.map((fact) => fact.text.toLowerCase()));
-  const added = [];
+  // The question a reading answered; "" for a general one.
+  const asked = (report) => (report?.question ?? "").trim().toLowerCase();
+  const questionOf = new Map(readings.map((r) => [r.id, asked(r.report)]));
+  let kept = facts;
   // Oldest first, so a fact two readings share is credited to the first.
   for (const reading of [...fresh].sort((a, b) => a.createdAt - b.createdAt)) {
+    // Asking the same thing again says the same in other words: the newer
+    // reading's facts take the place of the older one's, except what the
+    // reader reworded themself.
+    kept = kept.filter(
+      (fact) =>
+        fact.by !== "reading" ||
+        fact.edited ||
+        questionOf.get(fact.readingId) !== asked(reading.report),
+    );
+    const have = new Set(kept.map((fact) => fact.text.toLowerCase()));
     for (const [index, text] of findingsOf(reading.report).entries()) {
       if (have.has(text.toLowerCase())) continue;
       have.add(text.toLowerCase());
-      added.push({
+      kept.push({
         // The same whoever harvests it: two tabs doing so at once agree.
         id: `${reading.id}:${index}`,
         text,
@@ -72,7 +85,7 @@ export function mergeKnown(data, readings) {
     }
   }
   return {
-    facts: [...facts, ...added].sort((a, b) => b.at - a.at).slice(0, MAX_KEPT),
+    facts: [...kept].sort((a, b) => b.at - a.at).slice(0, MAX_KEPT),
     seen: [...seen, ...fresh.map((reading) => reading.id)],
   };
 }
@@ -90,7 +103,7 @@ export function withFactText(data, factId, text) {
   return {
     ...data,
     facts: data.facts.map((fact) =>
-      fact.id === factId ? { ...fact, text: tidy } : fact,
+      fact.id === factId ? { ...fact, text: tidy, edited: true } : fact,
     ),
   };
 }
