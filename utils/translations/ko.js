@@ -447,10 +447,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "미디어 파일이 로드되지 않았어요. 이 채팅은 메시지만 저장하는 이 브라우저 세션에서 복원되었어요. 증거 색인에 미디어를 넣고 해시를 계산하려면 .zip 내보내기 파일을 다시 놓으세요.",
-    seoTitle:
-      "법정 증거로 쓰는 WhatsApp 채팅 – 깔끔한 PDF 내보내기 – WhatsAnalyze",
+    seoTitle: "WhatsApp 채팅을 법정 증거로: 번호가 붙은 PDF와 SHA-256",
     seoDescription:
-      "WhatsApp 채팅을 모든 메시지와 시간 기록이 담긴 깔끔한 시간순 PDF로 만들어 보세요. 100% 브라우저에서 처리되며, 업로드도 계정도 필요 없어요.",
+      "WhatsApp 채팅을 PDF 기록으로 만들어요. 줄 번호, 정확한 시간, SHA-256 지문이 담긴 표지, 증거 색인까지. 미리보기는 무료, 업로드는 없어요.",
     heroEyebrow: "법정 제출용 채팅 내보내기",
     heroTitle:
       '<span class="landing-hero__title-line">내 채팅.</span><span class="landing-hero__title-line">흑백으로.</span>',
@@ -458,6 +457,11 @@ export default {
       "모든 메시지, 보낸 사람, 타임스탬프를 시간순으로 깔끔한 PDF 하나에.",
     heroCta: "PDF 만들기",
     heroNote: "무료 미리보기 · 계정 필요 없음 · 서버 업로드 없음",
+    heroFeature1: "줄 번호",
+    heroFeature2: "정확한 시간",
+    heroFeature3: "SHA-256 지문",
+    heroFeature4: "증거 색인",
+    heroFeature5: "표지",
     exampleBadge: "예시 문서 · Alex와 Sam은 가상의 인물이에요",
     uploadTitle: "내보낸 파일을 놓고 PDF를 받으세요.",
     pillar1Title: "기기 밖으로 나가지 않아요",
@@ -554,9 +558,9 @@ export default {
     exampleSummary:
       "Anna와 Ben은 하루 종일 서로의 소식을 주고받아요. 주말 계획과 반복되는 농담이 섞여 있어요. 분위기는 따뜻하고 장난스러우며, 작은 의견 차이 뒤에도 금방 화해해요.",
     navLabel: "What Brandon Thinks 대안",
-    seoTitle: "What Brandon Thinks는 안전한가요? 가격, 코드, 무료 대안",
+    seoTitle: "What Brandon Thinks는 안전한가요? 후기, 가격, 무료 대안",
     seoDescription:
-      "What Brandon Thinks는 안전한가요? 비용은 얼마이고, 무료 버전이나 프로모션 코드가 있나요? 공식 페이지의 답을 WhatsAnalyze의 무료 AI 채팅 분석과 나란히 보여 드려요.",
+      "프랑스 회사가 운영해요. 채팅은 그 회사 서버로 전송되고 마지막 리포트 후 7일 안에 삭제돼요. 후기와 가격, 무료 대안 WhatsAnalyze도 확인해 보세요.",
     heroTitle:
       "What Brandon Thinks는 채팅을 자기 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽을 수 있어요.",
     heroSubtitle: "누가 대화를 이어 가는지 확인해 보세요.",
@@ -668,6 +672,9 @@ export default {
     faq4Q: "어떤 채팅을 분석할 수 있나요?",
     faq4A:
       "iPhone 또는 Android에서 내보낸 WhatsApp 채팅이라면 1:1이든 그룹이든, 어떤 언어든 가능해요. 미디어를 제외하고 내보낸 뒤 .zip 또는 .txt 파일을 분석기에 놓으세요.",
+    faq5Q: "What Brandon Thinks 후기는 어떤가요?",
+    faq5A:
+      "공식 사이트에는 사용자가 보낸 스크린샷이 있어요. 저희가 읽은 페이지에서는 별점이나 독립적인 후기 사이트로 가는 링크를 찾지 못했어요. 결제하기 전에 다른 곳의 후기도 찾아보고, 리포트의 무료 앞부분을 읽어 보세요.",
     ctaTitle: "채팅을 비공개로, 무료로 분석하세요",
     ctaButton: "AI 분석 시작하기",
     ctaNote: "계정 필요 없음 · 기기 내 모드에서는 업로드 없음",
@@ -742,6 +749,10 @@ export default {
     heroCta: "PDF 만들기",
     heroNote: "무료 미리보기 · 계정 필요 없음 · 서버 업로드 없음",
     uploadTitle: "내보낸 파일을 놓고 증거를 받으세요.",
+    lawyersTitle: "이민 전문 변호사를 위해",
+    lawyersText:
+      "법정 증거 PDF와 같은 문서예요. 줄 번호, 정확한 시간, SHA-256 지문, 증거 색인이 있어서 서류에서 특정 메시지를 가리킬 수 있어요.",
+    lawyersLink: "법정 증거 PDF 보기",
     statsEyebrow: "전체 그림",
     statsTitle: "꾸며낼 수 없는 꾸준함.",
     statsText:
@@ -2309,12 +2320,12 @@ export default {
   },
   pageNameInactivity: "WhatsApp 비활동 및 마지막 메시지 추적기",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp 메시지 및 줄 수 세기 – WhatsAnalyze",
+    seoTitle: "WhatsApp 메시지 수 세기와 채팅 통계 – WhatsAnalyze",
     seoDescription:
-      "WhatsApp 대화의 전체 메시지 수, 줄 수, 글자 수를 세어 보세요. 발언 비율과 가장 바쁜 대화 날짜를 브라우저에서 100% 비공개로 확인할 수 있어요.",
-    ogTitle: "WhatsApp 메시지 및 줄 수 세기 – WhatsAnalyze",
+      "무료 WhatsApp 통계: 사람별 메시지 수와 비율, 하루 평균 메시지, 줄 수, 가장 활발했던 날. 브라우저에서 계산하고 아무것도 업로드하지 않아요.",
+    ogTitle: "WhatsApp 메시지 수 세기와 채팅 통계 – WhatsAnalyze",
     ogDescription:
-      "빠르고 100% 비공개인 WhatsApp 메시지 및 줄 수 계산기예요. 누가 더 많이 보내는지, 대화가 가장 활발했던 날은 언제인지 알아보세요.",
+      "무료 WhatsApp 통계: 사람별 메시지 수와 비율, 하루 평균 메시지, 줄 수, 가장 활발했던 날. 브라우저에서 계산하고 아무것도 업로드하지 않아요.",
     heroEyebrow: "무료 WhatsApp 도구",
     heroTitle: "WhatsApp 메시지 및 줄 수 세기",
     heroSubtitle: "누가 가장 많이, 언제 보내는지 확인해 보세요.",

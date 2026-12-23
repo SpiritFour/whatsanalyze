@@ -462,10 +462,9 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "Deine Mediendateien sind nicht geladen: Der Chat wurde aus dieser Browser-Sitzung wiederhergestellt, die nur die Nachrichten behält. Zieh den .zip-Export noch einmal hinein, damit das Beweismittelverzeichnis sie aufnehmen und prüfen kann.",
-    seoTitle:
-      "WhatsApp-Chat als Beweismittel vor Gericht – sauberes PDF – WhatsAnalyze",
+    seoTitle: "WhatsApp-Chat als Beweis vor Gericht: nummeriertes PDF",
     seoDescription:
-      "Verwandle deinen WhatsApp-Chat in ein sauberes, chronologisches PDF – jede Nachricht mit Absender und Zeitstempel. 100 % im Browser, ohne Upload.",
+      "WhatsApp-Chat als PDF-Protokoll: nummerierte Zeilen, genaue Zeitstempel, Deckblatt mit SHA-256-Prüfsumme und Anlagenverzeichnis. Gratis-Vorschau, ohne Upload.",
     heroEyebrow: "Gerichtsfester Chat-Export",
     heroTitle:
       '<span class="landing-hero__title-line">Dein Chat.</span><span class="landing-hero__title-line">Schwarz auf weiß.</span>',
@@ -473,6 +472,11 @@ export default {
       "Jede Nachricht, jeder Absender, jeder Zeitstempel – chronologisch in einem sauberen PDF.",
     heroCta: "PDF erstellen",
     heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
+    heroFeature1: "Nummerierte Zeilen",
+    heroFeature2: "Genaue Zeitstempel",
+    heroFeature3: "SHA-256-Prüfsumme",
+    heroFeature4: "Anlagenverzeichnis",
+    heroFeature5: "Deckblatt",
     exampleBadge: "Beispieldokument · Alex und Sam sind erfunden",
     uploadTitle: "Export ablegen. PDF herunterladen.",
     pillar1Title: "Nichts verlässt dein Gerät",
@@ -570,9 +574,9 @@ export default {
     exampleSummary:
       "Anna und Ben halten sich den ganzen Tag auf dem Laufenden und mischen Wochenendpläne mit Running Gags. Der Ton ist herzlich und neckisch, kleine Meinungsverschiedenheiten sind schnell vergessen.",
     navLabel: "What Brandon Thinks Alternative",
-    seoTitle: "Ist What Brandon Thinks sicher? Preis, Codes & Alternative",
+    seoTitle: "Ist What Brandon Thinks sicher? Bewertung, Preis, Alternative",
     seoDescription:
-      "Ist What Brandon Thinks sicher, was kostet es, gibt es eine Gratis-Version oder Promo-Codes? Antworten von seinen eigenen Seiten, neben der KI-Analyse von WhatsAnalyze.",
+      "Von einer französischen Firma. Dein Chat geht auf ihre Server und wird binnen 7 Tagen nach dem letzten Bericht gelöscht. Bewertungen, Preis, Gratis-Alternative.",
     heroTitle:
       "What Brandon Thinks liest deinen Chat auf seinen Servern. Wir können ihn auf deinem Handy lesen, kostenlos.",
     heroSubtitle: "Sieh, wer das Gespräch am Laufen hält.",
@@ -688,6 +692,9 @@ export default {
     faq4Q: "Welche Chats kann ich analysieren?",
     faq4A:
       "Jeden WhatsApp-Chat, den du exportierst, von iPhone oder Android, Einzel- oder Gruppenchat, in jeder Sprache. Exportiere ihn ohne Medien und zieh die .zip- oder .txt-Datei in den Analyzer.",
+    faq5Q: "Was sagen Bewertungen über What Brandon Thinks?",
+    faq5A:
+      "Die eigene Website zeigt Screenshots, die Nutzer geschickt haben. Auf den Seiten, die wir dort gelesen haben, fanden wir keine Sternebewertung und keinen Link zu einem unabhängigen Bewertungsportal. Such vor dem Bezahlen auch anderswo nach Bewertungen und lies den kostenlosen Anfang deines Berichts.",
     ctaTitle: "Analysiere deinen Chat privat und kostenlos",
     ctaButton: "KI-Analyse starten",
     ctaNote: "Kein Konto · Kein Upload im Gerätemodus",
@@ -764,6 +771,10 @@ export default {
     heroCta: "PDF erstellen",
     heroNote: "Kostenlose Vorschau · Kein Konto · Kein Server-Upload",
     uploadTitle: "Export ablegen. Nachweis herunterladen.",
+    lawyersTitle: "Für Anwälte im Migrationsrecht",
+    lawyersText:
+      "Das ist dasselbe Dokument wie unser Beweis-PDF fürs Gericht: nummerierte Zeilen, genaue Zeitstempel, SHA-256-Prüfsumme und Anlagenverzeichnis. So lässt sich in einem Antrag auf eine einzelne Nachricht verweisen.",
+    lawyersLink: "Zum Beweis-PDF fürs Gericht",
     statsEyebrow: "Das ganze Bild",
     statsTitle: "Beständigkeit kann man nicht faken.",
     statsText:
@@ -2372,12 +2383,12 @@ export default {
   },
   pageNameInactivity: "WhatsApp Inaktivität & Letzte Nachricht",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp Nachrichten- & Zeilenzähler – WhatsAnalyze",
+    seoTitle: "WhatsApp Nachrichtenzähler & Chat-Statistik – WhatsAnalyze",
     seoDescription:
-      "Zähle Nachrichten, Zeilen und Zeichen in deinem WhatsApp-Chat. Erfahre, wer mehr schreibt und wann euer aktivster Tag war – 100 % privat im Browser.",
-    ogTitle: "WhatsApp Nachrichten- & Zeilenzähler – WhatsAnalyze",
+      "Kostenlose WhatsApp-Statistik: Nachrichten pro Person, Anteile, Nachrichten pro Tag, Zeilen und euer aktivster Tag. Im Browser gezählt, nichts wird hochgeladen.",
+    ogTitle: "WhatsApp Nachrichtenzähler & Chat-Statistik – WhatsAnalyze",
     ogDescription:
-      "Schneller, 100 % privater WhatsApp-Nachrichtenzähler. Finde heraus, wer mehr schreibt und entdecke euren Rekord-Tag.",
+      "Kostenlose WhatsApp-Statistik: Nachrichten pro Person, Anteile, Nachrichten pro Tag, Zeilen und euer aktivster Tag. Im Browser gezählt, nichts wird hochgeladen.",
     heroEyebrow: "Kostenloses WhatsApp-Tool",
     heroTitle: "WhatsApp Nachrichten- & Zeilenzähler",
     heroSubtitle: "Sieh, wer am meisten schreibt und wann.",

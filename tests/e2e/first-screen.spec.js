@@ -125,3 +125,20 @@ for (const from of ["cards", "button"]) {
     expect(opened[0].params.from).toBe(from);
   });
 }
+
+test("the court page names what the PDF has on the first screen @mobile", async ({
+  page,
+}) => {
+  await page.goto("/tools/court-evidence/");
+  const features = page.locator(".court-features li");
+  await expect(features).toHaveCount(5);
+  await expect(features.last()).toBeInViewport();
+});
+
+test("immigration lawyers get from the relationship page to the court PDF", async ({
+  page,
+}) => {
+  await page.goto("/tools/proof-of-relationship/");
+  await page.getByRole("link", { name: "See the court evidence PDF" }).click();
+  await expect(page).toHaveURL(/\/tools\/court-evidence\/?$/);
+});
