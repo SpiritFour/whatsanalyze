@@ -71,6 +71,7 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { useWrappedSample } from "~/composables/useWrappedSample";
+import type { AiCardKind } from "~/utils/wrapped/aiCards";
 import { arrivalRef } from "~/utils/wrapped/pictureTest";
 import {
   expectWrappedChat,
@@ -196,10 +197,10 @@ function openResults(messenger?: Messenger) {
   );
 }
 
-async function openSample(from: "button" | "cards") {
+async function openSample(from: "button" | "cards", card?: AiCardKind) {
   if (isLoading.value) return;
   openFailed.value = "";
-  if (await loadSample(from)) openResults();
+  if (await loadSample(from, card)) openResults();
 }
 
 const box = ref<{ chooseFile: () => void } | null>(null);

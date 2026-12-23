@@ -11,6 +11,7 @@ const {
   stubCallable,
   stubCallableFailure,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 const SLIDES = {
@@ -58,7 +59,7 @@ const SLIDES = {
 };
 
 /** Steps on until `target` is on screen, as the arrow key does. */
-const stepTo = async (page, target, max = 30) => {
+const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(250);
@@ -317,5 +318,63 @@ test.describe("Wrapped's AI slides", () => {
       .click();
     await stepTo(page, page.getByTestId("make-yours"));
     await expect(page.getByTestId("ai-offer")).toHaveCount(0);
+  });
+
+  test("shows Pro's cards in the example, from the one that was tapped", async ({
+    page,
+  }) => {
+    const calls = [];
+    page.on("request", (request) => {
+      if (request.url().includes("createWrappedSlides")) calls.push(request);
+    });
+    await page.goto("/wrapped/");
+    await expect(page.locator(".story-preview__card--front")).toHaveAttribute(
+      "data-card",
+      "ai-emojis",
+    );
+    await page.getByTestId("wrapped-preview-open").click();
+    await page.waitForURL(/wrapped\/results/);
+    const slide = page.locator(".story-slide");
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
+    await expect(slide).toContainText("Pro");
+    // On through the rest, to the way to one's own.
+    for (const kind of [
+      "dictionary",
+      "message",
+      "chapters",
+      "gag",
+      "movie",
+      "powers",
+      "names",
+      "forecast",
+    ]) {
+      await stepTo(page, page.getByTestId(`ai-${kind}`));
+    }
+    await stepTo(page, page.getByTestId("make-yours"));
+
+    // After a reload they are still there. No AI was asked.
+    await page.reload();
+    await expect(page.locator(".cover-names")).toBeVisible();
+    await stepTo(page, page.getByTestId("ai-awards"));
+    await stepTo(page, page.getByTestId("ai-typical"));
+    expect(calls).toHaveLength(0);
+  });
+
+  test("leaves them out of the example while they are off", async ({
+    page,
+  }) => {
+    await withoutWrappedAi(page);
+    await page.goto("/wrapped/results/");
+    await page
+      .getByTestId("wrapped-empty")
+      .locator(".no-story__sample")
+      .click();
+    await expect(page.locator(".cover-names")).toBeVisible();
+    for (let step = 0; step < 40; step++) {
+      await expect(page.locator("[data-testid^=ai-]")).toHaveCount(0);
+      if (await page.getByTestId("make-yours").count()) return;
+      await page.keyboard.press("ArrowRight");
+    }
+    throw new Error("the story never ended");
   });
 });

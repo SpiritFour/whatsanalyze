@@ -19,7 +19,7 @@
       </template>
       <WrappedUpload ref="upload" :messenger="messenger" />
       <template #side>
-        <WrappedStoryPreview @open="upload?.openSample('cards')" />
+        <WrappedStoryPreview @open="upload?.openSample('cards', $event)" />
       </template>
     </ChatHero>
   </div>
@@ -246,6 +246,7 @@
 </template>
 
 <script lang="ts" setup>
+import type { AiCardKind } from "~/utils/wrapped/aiCards";
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "#imports";
 import {
@@ -273,7 +274,7 @@ const aiCards = useRuntimeConfig().public.wrappedAi;
 const route = useRoute();
 const localePath = useLocalePath();
 const upload = ref<{
-  openSample: (_from: "cards") => void;
+  openSample: (_from: "cards", _card?: AiCardKind) => void;
   openUpload: () => void;
 } | null>(null);
 // Apply query strings after hydration. The static page is generated once,

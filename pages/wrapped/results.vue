@@ -58,7 +58,7 @@
           {{ t("upload.sampleFailed") }}
         </p>
       </div>
-      <WrappedStoryPreview @open="loadSample('cards')" />
+      <WrappedStoryPreview @open="loadSample('cards', $event)" />
     </div>
   </ClientOnly>
 </template>
@@ -114,6 +114,11 @@ import {
   openStorySlides,
   prepareSample,
 } from "~/utils/wrapped/aiSlides";
+import {
+  loadSampleSlides,
+  sampleSlides,
+  takeSampleStart,
+} from "~/utils/wrapped/aiSampleSlides";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 
 definePageMeta({
@@ -291,9 +296,16 @@ const slides = computed<StorySlide[]>(() => {
     add("Rhythm", Rhythm, { duration: 8000 });
   }
   // The AI's cards, once a subscriber had them written on the last slide.
-  if (highlights && aiOffered.value && aiSlidesState.value === "ready") {
-    for (const { name, kind, duration } of filledCards(aiSlides.value!)) {
-      add(name, AiCard, { props: { kind }, duration });
+  // The sample's story has them too, to show what Pro adds.
+  const sample = !!wrappedAi && isSample.value && !isSharedStory.value;
+  const cards = sample
+    ? sampleSlides.value
+    : aiOffered.value && aiSlidesState.value === "ready"
+      ? aiSlides.value
+      : null;
+  if (highlights && cards) {
+    for (const { name, kind, duration } of filledCards(cards)) {
+      add(name, AiCard, { props: { kind, sample }, duration });
     }
   }
   add("Finale", Finale);
@@ -432,10 +444,19 @@ if (import.meta.client) {
   watch(
     result,
     () => {
+      startAt.value = isSample.value ? takeSampleStart() : "";
       const highlights = highlightsNow();
       if (!highlights || !ownStory.value) return;
       openStorySlides(highlights);
       if (aiOffered.value && backFromPro()) startAt.value = "Finale";
+    },
+    { immediate: true },
+  );
+  // After a reload, or in another language: the sample's AI cards again.
+  watch(
+    [isSample, locale],
+    () => {
+      if (wrappedAi && isSample.value) void loadSampleSlides(locale.value, t);
     },
     { immediate: true },
   );

@@ -254,7 +254,7 @@
         class="story-preview__open"
         data-testid="wrapped-preview-open"
         :aria-label="t('uploadFlow.sampleWrapped')"
-        @click="$emit('open')"
+        @click="$emit('open', aiCard)"
       >
         <span class="story-preview__play">
           <AppIcon name="mdi-play" size="26" />
@@ -269,9 +269,13 @@
 
 <script lang="ts" setup>
 import { computed, onMounted, ref } from "vue";
+import type { AiCardKind } from "~/utils/wrapped/aiCards";
 import { formatCount } from "~/utils/wrapped/story";
 
-defineEmits<{ open: [] }>();
+defineEmits<{
+  /** With the AI's card in front, for the story to open on it. */
+  open: [card?: AiCardKind];
+}>();
 
 // The order they come to the front in: the ones people talk about first, and
 // no two alike in colour side by side.
@@ -393,6 +397,10 @@ const ageReasons = computed(() =>
 );
 
 const active = ref(0);
+const aiCard = computed(() => {
+  const card = CARDS[active.value];
+  return card.startsWith("ai-") ? (card.slice(3) as AiCardKind) : undefined;
+});
 // The first bar starts with the page's script, not before it: one that
 // filled up unheard would leave the deck standing.
 const playing = ref(false);

@@ -150,20 +150,31 @@ import { computed } from "vue";
 import type { PropType } from "vue";
 import { useWrappedStory } from "~/composables/useWrappedStory";
 import { AI_CARDS, type AiCardKind } from "~/utils/wrapped/aiCards";
-import { aiSlides } from "~/utils/wrapped/aiSlides";
+import { sampleSlides } from "~/utils/wrapped/aiSampleSlides";
+import { aiSlides as ownSlides } from "~/utils/wrapped/aiSlides";
 
 /** One of the AI's cards (utils/wrapped/aiCards.ts). */
 const props = defineProps({
   kind: { type: String as PropType<AiCardKind>, required: true },
+  /** The sample chat's, marked as what Pro adds. */
+  sample: { type: Boolean, default: false },
 });
 
 const { year, t } = useWrappedStory();
+const aiSlides = computed(() =>
+  props.sample ? sampleSlides.value : ownSlides.value,
+);
 const testid = `ai-${props.kind}`;
 const theme = AI_CARDS.find((card) => card.kind === props.kind)?.theme;
 
 /** A film is announced; the other cards start with their title. */
 const eyebrow = computed(() =>
-  props.kind === "movie" ? t("results.story.ai.movie") : "",
+  [
+    props.sample ? "Pro" : "",
+    props.kind === "movie" ? t("results.story.ai.movie") : "",
+  ]
+    .filter(Boolean)
+    .join(" · "),
 );
 
 const title = computed(() => {
