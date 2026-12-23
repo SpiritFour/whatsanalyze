@@ -9,8 +9,69 @@
     "none": {
       "answer": "",
       "answerWhy": [],
-      "summary": "Une histoire d’amour racontée en messages : elle commence par une dispute perdue sur la pizza à l’ananas et un rendez-vous ramen, grandit avec une clé, un Noël chez les parents d’Emma et un voyage à Lisbonne, et vit de blagues internes sur un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, les réponses de Leo raccourcissent, et la conversation s’arrête sur un message resté sans réponse.",
+      "answerShort": "",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -27,36 +88,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, le toast d’anniversaire d’Emma, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, Emma dit ce que ça lui fait et Leo s’excuse, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Leurs réconciliations ont un rituel. Après la dispute d’avril, c’est « pancakes dimanche ? », et en octobre Leo revient vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -75,7 +144,7 @@
       }
     },
     "better": {
-      "answer": "Le schéma à travailler est clair, et il se corrige : un projet change, personne ne le sait à temps, et les excuses arrivent après la déception. Le 9 avril, Emma a attendu une heure sans un mot de Leo, et en juin il a promis de prévenir désormais. Faites de cette promesse une règle que vous tenez tous les deux : dès qu’un projet vacille, dites-le avant que l’autre attende. Et dites vos besoins au lieu de les tester : la semaine où Emma n’a pas écrit en premier lui a appris quelque chose, mais dire clairement à Leo ce qui lui manquait a fait bien plus. Son « on peut parler demain ? » est l’ouverture ; venez-y avec un souhait concret chacun, pas une liste.",
+      "answer": "Le schéma à travailler est clair, et il se corrige : un projet change, personne ne le sait à temps, et les excuses arrivent après la déception. Le 9 avril, Emma a attendu une heure sans un mot de Leo, et en juin il a promis de prévenir désormais. Faites-en une règle que vous tenez tous les deux. Et dites vos besoins au lieu de les tester : la semaine où Emma n’a pas écrit en premier lui a appris quelque chose, mais dire clairement à Leo ce qui lui manquait a fait bien plus. Son « on peut parler demain ? » est l’ouverture ; venez-y avec un souhait concret chacun, pas une liste.",
       "answerWhy": [
         {
           "point": "La nouvelle arrive trop tard : le 9 avril, Emma attendait déjà depuis une heure.",
@@ -90,8 +159,69 @@
           "cites": ["m2259", "m2260"]
         }
       ],
-      "summary": "Une histoire d’amour racontée en messages : elle commence par une dispute perdue sur la pizza à l’ananas et un rendez-vous ramen, grandit avec une clé, un Noël chez les parents d’Emma et un voyage à Lisbonne, et vit de blagues internes sur un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, les réponses de Leo raccourcissent, et la conversation s’arrête sur un message resté sans réponse.",
+      "answerShort": "Dites-le dès qu’un projet vacille, avant que l’autre attende.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -108,36 +238,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, le toast d’anniversaire d’Emma, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, Emma dit ce que ça lui fait et Leo s’excuse, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Leurs réconciliations ont un rituel. Après la dispute d’avril, c’est « pancakes dimanche ? », et en octobre Leo revient vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -171,8 +309,69 @@
           "cites": ["m1843"]
         }
       ],
-      "summary": "Une histoire d’amour racontée en messages : elle commence par une dispute perdue sur la pizza à l’ananas et un rendez-vous ramen, grandit avec une clé, un Noël chez les parents d’Emma et un voyage à Lisbonne, et vit de blagues internes sur un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, les réponses de Leo raccourcissent, et la conversation s’arrête sur un message resté sans réponse.",
+      "answerShort": "Aucun ne gagne aux points, parce qu’ils ne se disputent pas sur la même chose.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -189,36 +388,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, le toast d’anniversaire d’Emma, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, Emma dit ce que ça lui fait et Leo s’excuse, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Leurs réconciliations ont un rituel. Après la dispute d’avril, c’est « pancakes dimanche ? », et en octobre Leo revient vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -237,7 +444,7 @@
       }
     },
     "effort": {
-      "answer": "Les premiers mois sont équilibrés : ils écrivent à peu près autant et lancent les conversations à peu près à parts égales. Depuis août, la balance a basculé : Emma lance près de quatre conversations sur cinq, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, que ça lui manque d’être dans ses pensées. L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
+      "answer": "Au début, c’est serré : ils écrivent à peu près autant, et Emma lance six conversations sur dix. Depuis août, la balance a basculé : Emma pose près de trois questions sur quatre, et la réponse habituelle de Leo prend désormais environ trois heures au lieu de 17 minutes. Emma le remarque et le dit, d’abord « tu as l’air loin ces temps-ci », puis, après une semaine sans écrire en premier exprès, que ça lui manque d’être dans ses pensées. L’effort de Leo se voit ailleurs (il a déplacé la réunion de Lisbonne, lui a fait une clé, et c’est lui qui demande à parler maintenant), mais dans la conversation elle-même, c’est Emma qui porte le plus ces derniers temps.",
       "answerWhy": [
         {
           "point": "La réponse habituelle de Leo est passée de 17 minutes à 3 heures, celle d’Emma seulement de 4 à 10 minutes.",
@@ -252,8 +459,69 @@
           "cites": ["m1569", "m950"]
         }
       ],
-      "summary": "Une histoire d’amour racontée en messages : elle commence par une dispute perdue sur la pizza à l’ananas et un rendez-vous ramen, grandit avec une clé, un Noël chez les parents d’Emma et un voyage à Lisbonne, et vit de blagues internes sur un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, les réponses de Leo raccourcissent, et la conversation s’arrête sur un message resté sans réponse.",
+      "answerShort": "Emma, et ces derniers temps un peu plus qu’avant.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -270,36 +538,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Lance la plupart des conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, ils lancent les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, le toast d’anniversaire d’Emma, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, Emma dit ce que ça lui fait et Leo s’excuse, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Leurs réconciliations ont un rituel. Après la dispute d’avril, c’est « pancakes dimanche ? », et en octobre Leo revient vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -333,8 +609,69 @@
           "cites": ["m2260"]
         }
       ],
-      "summary": "Votre conversation avec Leo est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez vos parents et Lisbonne, le tout tenu par un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, ses réponses raccourcissent, et la conversation s’arrête sur son message, qui attend encore votre réponse.",
+      "answerShort": "Oui, la conversation montre de vrais sentiments chez Leo, même maintenant.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -351,36 +688,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Vous lancez la plupart des conversations, dites clairement ce dont vous avez besoin (« je veux juste être une priorité de temps en temps ») et gardez les blagues vivantes même quand c’est tendu."
+          "style": "Vous lancez la plupart des conversations, dites clairement ce dont vous avez besoin (« je veux juste être une priorité de temps en temps ») et gardez les blagues vivantes même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, vous en lancez près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, votre toast d’anniversaire, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, vous dites ce que ça vous fait et il s’excuse, jusqu’à ce que vous le nommiez : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Vos réconciliations ont un rituel. Après la dispute d’avril, vous proposez « pancakes dimanche ? », et en octobre Leo revient vers vous avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -414,8 +759,69 @@
           "cites": ["m2300"]
         }
       ],
-      "summary": "Votre conversation avec Emma est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez ses parents et Lisbonne, le tout tenu par votre pigeon Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, vos réponses raccourcissent, et la conversation s’arrête sur votre propre message lui demandant de parler.",
+      "answerShort": "Clairement, oui.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -432,36 +838,44 @@
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Vous êtes drôle et tendre quand vous êtes là (« je me souviens de tout ce que tu me dis »), et ces derniers temps vous écrivez beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Vous êtes drôle et tendre quand vous êtes là (« je me souviens de tout ce que tu me dis »), et ces derniers temps vous écrivez beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         },
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Elle lance la plupart de vos conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Elle lance la plupart de vos conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et votre réponse habituelle est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, son toast d’anniversaire, le cinéma en juillet : chaque fois qu’un de vos projets tombe à l’eau, elle dit ce que ça lui fait et vous vous excusez, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Vos réconciliations ont un rituel. Après la dispute d’avril, elle propose « pancakes dimanche ? », et en octobre vous revenez vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -480,7 +894,7 @@
       }
     },
     "worried:Emma": {
-      "answer": "En partie, oui, et vous l’avez déjà nommé : depuis août, Leo ne lance presque plus de conversations, sa réponse habituelle s’est allongée à environ trois heures, et en septembre vous êtes restée cinq jours sans nouvelles. Ajoutez la dispute qui revient toujours (le dîner, Lisbonne, votre toast d’anniversaire, le cinéma) et sa demande de parler demain, et votre inquiétude se comprend. Mais il y a aussi de bons signes : il reconnaît le schéma, met ça sur le compte de son travail plutôt que sur vous, et revient encore avec Gerald et des pancakes. La conversation ne peut pas vous dire ce qu’il dira demain ; allez-y calmement, laissez-le d’abord dire ce qui le préoccupe, et soyez claire sur ce dont vous avez besoin.",
+      "answer": "En partie, oui, et vous l’avez déjà nommé : depuis août, Leo écrit beaucoup moins, sa réponse habituelle s’est allongée à environ trois heures, et en septembre vous êtes restée cinq jours sans nouvelles. Ajoutez la dispute qui revient toujours (le dîner, Lisbonne, votre toast d’anniversaire, le cinéma) et sa demande de parler demain, et votre inquiétude se comprend. Mais il y a aussi de bons signes : il reconnaît le schéma, met ça sur le compte de son travail plutôt que sur vous, et revient encore avec Gerald et des pancakes. La conversation ne peut pas vous dire ce qu’il dira demain ; allez-y calmement, laissez-le d’abord dire ce qui le préoccupe, et soyez claire sur ce dont vous avez besoin.",
       "answerWhy": [
         {
           "point": "La réponse habituelle de Leo est passée de 17 minutes à 3 heures, et il l’explique par le travail.",
@@ -499,8 +913,69 @@
           "cites": ["m1843"]
         }
       ],
-      "summary": "Votre conversation avec Leo est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez vos parents et Lisbonne, le tout tenu par un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, ses réponses raccourcissent, et la conversation s’arrête sur son message, qui attend encore votre réponse.",
+      "answerShort": "En partie, oui, et vous l’avez déjà nommé.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -517,36 +992,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Vous lancez la plupart des conversations, dites clairement ce dont vous avez besoin (« je veux juste être une priorité de temps en temps ») et gardez les blagues vivantes même quand c’est tendu."
+          "style": "Vous lancez la plupart des conversations, dites clairement ce dont vous avez besoin (« je veux juste être une priorité de temps en temps ») et gardez les blagues vivantes même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, vous en lancez près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, votre toast d’anniversaire, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, vous dites ce que ça vous fait et il s’excuse, jusqu’à ce que vous le nommiez : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Vos réconciliations ont un rituel. Après la dispute d’avril, vous proposez « pancakes dimanche ? », et en octobre Leo revient vers vous avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -565,7 +1048,7 @@
       }
     },
     "worried:Leo": {
-      "answer": "Oui, et ça mérite d’être pris au sérieux avant demain. Emma vous a dit la même chose de bien des façons : un imprévu passe toujours avant, et elle veut compter pour vous les jours ordinaires aussi. Quatre fois un de vos projets est tombé à l’eau à la dernière minute. Depuis août, elle lance presque toutes les conversations et votre réponse habituelle prend environ trois heures : de son côté, la conversation s’est tue. Elle n’a pas renoncé : elle demande encore « ça va entre nous ? » et a dit oui aux pancakes en quelques minutes. Quoi que vous ayez pensé de « nous », apportez un changement concret à la discussion que vous avez demandée, pas seulement des excuses.",
+      "answer": "Oui, et ça mérite d’être pris au sérieux avant demain. Emma vous a dit la même chose de bien des façons : un imprévu passe toujours avant, et elle veut compter pour vous les jours ordinaires aussi. Quatre fois un de vos projets est tombé à l’eau à la dernière minute. Depuis août, vous écrivez beaucoup moins et votre réponse habituelle prend environ trois heures : de son côté, la conversation s’est tue. Elle n’a pas renoncé : elle demande encore « ça va entre nous ? » et a dit oui aux pancakes en quelques minutes. Quoi que vous ayez pensé de « nous », apportez un changement concret à la discussion que vous avez demandée, pas seulement des excuses.",
       "answerWhy": [
         {
           "point": "Pour elle, il ne s’agit pas d’un soir, mais du nombre de fois où ça arrive.",
@@ -584,8 +1067,69 @@
           "cites": ["m2298"]
         }
       ],
-      "summary": "Votre conversation avec Emma est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez ses parents et Lisbonne, le tout tenu par votre pigeon Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, vos réponses raccourcissent, et la conversation s’arrête sur votre propre message lui demandant de parler.",
+      "answerShort": "Oui, et ça mérite d’être pris au sérieux avant demain.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -602,36 +1146,44 @@
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Vous êtes drôle et tendre quand vous êtes là (« je me souviens de tout ce que tu me dis »), et ces derniers temps vous écrivez beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Vous êtes drôle et tendre quand vous êtes là (« je me souviens de tout ce que tu me dis »), et ces derniers temps vous écrivez beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         },
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Elle lance la plupart de vos conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Elle lance la plupart de vos conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et votre réponse habituelle est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, son toast d’anniversaire, le cinéma en juillet : chaque fois qu’un de vos projets tombe à l’eau, elle dit ce que ça lui fait et vous vous excusez, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Vos réconciliations ont un rituel. Après la dispute d’avril, elle propose « pancakes dimanche ? », et en octobre vous revenez vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -665,8 +1217,69 @@
           "cites": ["m2258"]
         }
       ],
-      "summary": "Votre conversation avec Leo est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez vos parents et Lisbonne, le tout tenu par un pigeon nommé Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, ses réponses raccourcissent, et la conversation s’arrête sur son message, qui attend encore votre réponse.",
+      "answerShort": "Quelque chose qui ramène Leo dans votre monde à deux, pas quelque chose de cher.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -683,36 +1296,44 @@
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Vous lancez la plupart des conversations, dites clairement ce dont vous avez besoin (« je veux juste être une priorité de temps en temps ») et gardez les blagues vivantes même quand c’est tendu."
+          "style": "Vous lancez la plupart des conversations, dites clairement ce dont vous avez besoin (« je veux juste être une priorité de temps en temps ») et gardez les blagues vivantes même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         },
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Drôle et tendre quand il est là (« je me souviens de tout ce que tu me dis »), et ces derniers temps il écrit beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, vous en lancez près de quatre sur cinq, et la réponse habituelle de Leo est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, votre toast d’anniversaire, le cinéma en juillet : chaque fois qu’un projet tombe à l’eau, vous dites ce que ça vous fait et il s’excuse, jusqu’à ce que vous le nommiez : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Vos réconciliations ont un rituel. Après la dispute d’avril, vous proposez « pancakes dimanche ? », et en octobre Leo revient vers vous avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -746,8 +1367,69 @@
           "cites": ["m1666"]
         }
       ],
-      "summary": "Votre conversation avec Emma est une histoire d’amour racontée en messages : une dispute perdue sur la pizza à l’ananas, un rendez-vous ramen, une clé, Noël chez ses parents et Lisbonne, le tout tenu par votre pigeon Gerald. Puis la même dispute sur des projets en retard ou annulés revient sans cesse, vos réponses raccourcissent, et la conversation s’arrête sur votre propre message lui demandant de parler.",
+      "answerShort": "Des fleurs jaunes, encore.",
+      "summary": "Une histoire d’amour racontée en messages, d’une dispute perdue sur la pizza à l’ananas à une clé, un Noël en famille et un voyage à Lisbonne. Ces derniers temps, la même dispute sur les projets en retard revient sans cesse, et le dernier message attend encore une réponse.",
       "vibe": "Pigeons, pancakes et promesses",
+      "timeline": {
+        "periods": [
+          {
+            "title": "Pizza & ramen",
+            "from": "2025-09-12",
+            "to": "2025-11-14"
+          },
+          {
+            "title": "Noël, une clé",
+            "from": "2025-12-05",
+            "to": "2026-01-25"
+          },
+          {
+            "title": "La même dispute",
+            "from": "2026-04-05",
+            "to": "2026-07-25"
+          },
+          {
+            "title": "Plus calme",
+            "from": "2026-08-01",
+            "to": "2026-10-24"
+          }
+        ],
+        "moments": [
+          {
+            "title": "Le premier rendez-vous",
+            "cite": "m6",
+            "date": "2025-09-12",
+            "tense": false
+          },
+          {
+            "title": "Une clé à elle",
+            "cite": "m950",
+            "date": "2026-01-17",
+            "tense": false
+          },
+          {
+            "title": "Un dîner manqué",
+            "cite": "m1423",
+            "date": "2026-04-09",
+            "tense": true
+          },
+          {
+            "title": "Le voyage à Lisbonne",
+            "cite": "m1665",
+            "date": "2026-05-17",
+            "tense": false
+          },
+          {
+            "title": "Une question en suspens",
+            "cite": "m2327",
+            "date": "2026-10-24",
+            "tense": true
+          }
+        ]
+      },
+      "captions": {
+        "mood": "Près de la moitié des excuses tombent entre avril et juillet, tandis que les rires s’estompent.",
+        "balance": "Ces derniers temps, près de trois questions sur quatre viennent de la même personne."
+      },
       "topics": [
         {
           "title": "Gerald, le pigeon",
@@ -764,36 +1446,44 @@
         {
           "name": "Leo",
           "role": "Le tendre débordé",
-          "style": "Vous êtes drôle et tendre quand vous êtes là (« je me souviens de tout ce que tu me dis »), et ces derniers temps vous écrivez beaucoup moins : souvent un mot, souvent des heures plus tard."
+          "style": "Vous êtes drôle et tendre quand vous êtes là (« je me souviens de tout ce que tu me dis »), et ces derniers temps vous écrivez beaucoup moins : souvent un mot, souvent des heures plus tard.",
+          "attachment": "avoidant",
+          "direct": 62,
+          "planner": 60,
+          "attachmentLine": "prend ses distances quand ça devient sérieux"
         },
         {
           "name": "Emma",
           "role": "Celle qui écrit d’abord",
-          "style": "Elle lance la plupart de vos conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu."
+          "style": "Elle lance la plupart de vos conversations, dit clairement ce dont elle a besoin (« je veux juste être une priorité de temps en temps ») et entretient les blagues même quand c’est tendu.",
+          "attachment": "anxious",
+          "direct": 18,
+          "planner": 30,
+          "attachmentLine": "écrit en premier, attend la réponse"
         }
       ],
       "dynamics": [
         {
           "title": "Qui écrit en premier",
-          "description": "Les premiers mois, vous lancez les conversations presque à parts égales. Depuis août, Emma en lance près de quatre sur cinq, et votre réponse habituelle est passée de 17 minutes à environ trois heures.",
+          "description": "Qui lance la conversation n’a pas changé, mais les réponses d’un côté prennent des heures.",
           "cites": ["m2255"],
           "badge": "reply"
         },
         {
           "title": "La même dispute, quatre fois",
-          "description": "Le dîner du 9 avril, le vol pour Lisbonne, son toast d’anniversaire, le cinéma en juillet : chaque fois qu’un de vos projets tombe à l’eau, elle dit ce que ça lui fait et vous vous excusez, jusqu’à ce qu’elle le nomme : « c’est encore la même dispute ».",
+          "description": "Un projet tombe à l’eau, ça blesse, des excuses suivent. Quatre fois.",
           "cites": ["m2062"],
           "badge": "none"
         },
         {
           "title": "Se réconcilier avec des pancakes",
-          "description": "Vos réconciliations ont un rituel. Après la dispute d’avril, elle propose « pancakes dimanche ? », et en octobre vous revenez vers elle avec la même proposition, via Gerald.",
+          "description": "Après une dispute, l’offre de paix est toujours la même : des pancakes dimanche.",
           "cites": ["m1428", "m2299"],
           "badge": "none"
         },
         {
           "title": "L’humour comme ciment",
-          "description": "Gerald, les matins « encore cinq minutes » et l’œuf du restaurant de ramen reviennent sans cesse, et ils sont toujours là quand tout le reste se tait.",
+          "description": "Gerald et l’œuf du ramen survivent même aux mois silencieux.",
           "cites": ["m2297"],
           "badge": "weekly"
         }
@@ -825,7 +1515,7 @@
       "kind": "ask",
       "me": "Emma",
       "prompt": "Est-ce que Leo prend ses distances, ou est-il juste stressé ?",
-      "reply": "Sans doute les deux, et la conversation ne permet pas de les séparer complètement. Il t’a dit que le nouveau projet serait intense jusqu’en octobre et il écrit qu’il est « noyé sous le travail » : ça, c’est du stress. Mais la baisse va au-delà des horaires : depuis août, il ne lance presque plus de conversations, répond souvent en un mot, et en septembre tu es restée cinq jours sans message de lui. Il revient quand même vers toi (Gerald, les pancakes, « je suis là »), donc il n’a pas décroché ; demande-lui demain ce qui le préoccupe, et si le projet explique tout."
+      "reply": "Sans doute les deux, et la conversation ne permet pas de les séparer complètement. Il t’a dit que le nouveau projet serait intense jusqu’en octobre et il écrit qu’il est « noyé sous le travail » : ça, c’est du stress. Mais la baisse va au-delà des horaires : depuis août, il écrit beaucoup moins, répond souvent en un mot, et en septembre tu es restée cinq jours sans message de lui. Il revient quand même vers toi (Gerald, les pancakes, « je suis là »), donc il n’a pas décroché ; demande-lui demain ce qui le préoccupe, et si le projet explique tout."
     },
     {
       "id": "talk",
