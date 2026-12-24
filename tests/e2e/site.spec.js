@@ -1211,6 +1211,10 @@ test.describe("wrapped", () => {
     page,
   }) => {
     await page.goto("/wrapped/");
+    // The AI is only for who asks for it, and the first screen says so.
+    await expect(page.locator(".chat-hero__privacy")).toHaveText(
+      "Private on device – optional cloud AI",
+    );
     const section = page.getByTestId("wrapped-ai-cards");
     await expect(section.getByRole("heading", { level: 2 })).toHaveText(
       "11 AI cards for your WhatsApp Wrapped",

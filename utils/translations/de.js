@@ -426,7 +426,7 @@ export default {
       "Welches Emoji bist du, eure Nachricht des Jahres, euer Jahr als Film: von der KI aus eurem Chat geschrieben, für jedes Wrapped, das du machst.",
     privacyTitle: "Privat von Grund auf",
     privacyText:
-      "Dein Chat wird in deinem Browser gelesen. Für die KI werden Namen, Telefonnummern, E-Mails und Links ersetzt, bevor etwas gesendet wird. Wir speichern deinen Chat nicht, und der KI-Anbieter trainiert nicht damit.",
+      "Dein Chat wird in deinem Browser gelesen. Für die KI werden die Namen aller im Chat, Telefonnummern, E-Mails und Links ersetzt, bevor etwas gesendet wird. Andere Namen in Nachrichten bleiben stehen. Wir speichern deinen Chat nicht, und der KI-Anbieter trainiert nicht damit.",
     compareTitle: "Kostenlose Vorschau oder Pro",
     compareFree: "Vorschau",
     comparePro: "Pro",
@@ -1566,6 +1566,7 @@ export default {
     reportTitle: "Sieh dir die Statistik deines {messenger}-Chats an",
     direct: "Klicken, um direkt hochzuladen",
     showSample: "Erst ein Beispiel ansehen",
+    optionalAiPrivateLine: "Privat auf dem Gerät – Cloud-KI optional",
     privateLine: "100 % privat – nichts wird hochgeladen",
     aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",

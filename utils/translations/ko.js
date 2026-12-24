@@ -414,7 +414,7 @@ export default {
       "나를 이모지로 하면, 올해의 메시지, 영화가 된 우리의 한 해. AI가 내 채팅으로 써 드려요. 만드는 모든 Wrapped에 포함돼요.",
     privacyTitle: "설계부터 비공개예요",
     privacyText:
-      "채팅은 브라우저에서 읽혀요. AI에 보내기 전에 이름, 전화번호, 이메일, 링크를 먼저 바꿔요. 채팅은 저장하지 않으며, AI 제공업체는 이 데이터로 학습하지 않아요.",
+      "채팅은 브라우저에서 읽혀요. AI에 보내기 전에 채팅 참여자의 이름, 전화번호, 이메일, 링크를 먼저 바꿔요. 메시지 속 다른 이름은 그대로 남아요. 채팅은 저장하지 않으며, AI 제공업체는 이 데이터로 학습하지 않아요.",
     compareTitle: "무료 미리보기와 Pro 비교",
     compareFree: "무료 미리보기",
     comparePro: "Pro",
@@ -1519,6 +1519,7 @@ export default {
     reportTitle: "{messenger} 채팅 통계 보기",
     direct: "클릭해서 바로 업로드",
     showSample: "먼저 샘플 보기",
+    optionalAiPrivateLine: "기기 안에서 비공개 – 클라우드 AI는 선택",
     privateLine: "100% 비공개 – 아무것도 업로드되지 않아요",
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",

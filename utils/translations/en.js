@@ -424,7 +424,7 @@ export default {
       "What emoji are you, your message of the year, your year as a film: written by AI from your own chat, for every Wrapped you make.",
     privacyTitle: "Private by design",
     privacyText:
-      "Your chat is read in your browser. For the AI, names, phone numbers, emails and links are replaced before anything is sent. We don't store your chat, and the AI provider doesn't train on it.",
+      "Your chat is read in your browser. For the AI, the names of everyone in the chat, phone numbers, emails and links are replaced before anything is sent. Other names in messages stay in. We don't store your chat, and the AI provider doesn't train on it.",
     compareTitle: "Free preview or Pro",
     compareFree: "Free preview",
     comparePro: "Pro",
@@ -1542,6 +1542,7 @@ export default {
     reportTitle: "See your {messenger} chat stats",
     direct: "Click to upload directly",
     showSample: "Show me a sample first",
+    optionalAiPrivateLine: "Private on device – optional cloud AI",
     privateLine: "100% private – nothing is uploaded",
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",

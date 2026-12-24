@@ -429,7 +429,7 @@ export default {
       "Quel emoji es-tu, votre message de l’année, votre année en film : écrit par l’IA à partir de votre chat, pour chaque Wrapped que tu crées.",
     privacyTitle: "Privé par conception",
     privacyText:
-      "Votre conversation est lue dans votre navigateur. Pour l'IA, les noms, numéros, e-mails et liens sont remplacés avant tout envoi. Nous ne stockons pas votre conversation, et le fournisseur d'IA ne s'en sert pas pour s'entraîner.",
+      "Votre conversation est lue dans votre navigateur. Pour l'IA, les noms des participants, numéros, e-mails et liens sont remplacés avant tout envoi. Les autres noms cités dans les messages restent. Nous ne stockons pas votre conversation, et le fournisseur d'IA ne s'en sert pas pour s'entraîner.",
     compareTitle: "Aperçu gratuit ou Pro",
     compareFree: "Aperçu",
     comparePro: "Pro",
@@ -1180,6 +1180,7 @@ export default {
     reportTitle: "Vois les statistiques de ton chat {messenger}",
     direct: "Clique pour importer directement",
     showSample: "Voir d’abord un exemple",
+    optionalAiPrivateLine: "Privé sur l'appareil – IA cloud en option",
     privateLine: "100 % privé – rien n'est mis en ligne",
     aiPrivateLine: "IA gratuite sur ton appareil · IA cloud en option",
     tryNow: "Analyse ton chat",

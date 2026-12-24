@@ -7,6 +7,7 @@
       :title="heroTitle"
       :subtitle="t('home.hero.english.headline')"
       :note="t('home.hero.usedBy')"
+      :privacy="aiCards ? 'optionalAi' : 'local'"
     >
       <template #title>
         <span
