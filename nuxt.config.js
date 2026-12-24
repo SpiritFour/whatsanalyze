@@ -212,10 +212,12 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    sentryAuthToken: process.env.SENTRY_AUTH_TOKEN,
     public: {
       local,
       baseUrl,
+      // The commit, which is also the release deployment-live.yml uploads the
+      // source maps to: Sentry finds an event's source maps by this name.
+      sentryRelease: process.env.GITHUB_SHA,
       // One project per environment. Firestore and the functions have to come
       // from the same project: the functions charge in the Stripe mode of the
       // project they run in, so a local build paying in test mode must not
@@ -485,17 +487,6 @@ export default defineNuxtConfig({
 
   // Google Analytics is bootstrapped in plugins/google-analytics.client.ts
   // rather than @nuxt/scripts' registry, whose `config` call takes no params.
-
-  sentry: process.env.SENTRY_AUTH_TOKEN
-    ? {
-        sourceMapsUploadOptions: {
-          authToken: process.env.SENTRY_AUTH_TOKEN,
-          org: "whatsanalyze",
-          project: "whatsanalyze",
-          telemetry: false,
-        },
-      }
-    : {},
 
   sourcemap: {
     client: "hidden",

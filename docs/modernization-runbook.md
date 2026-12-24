@@ -127,8 +127,10 @@ Localization is provided by `@nuxtjs/i18n`.
   precache manifest.
 - Analytics scripts are configured through Nuxt Scripts. Application events
   are pushed to `dataLayer` by `utils/gtagValues.js`.
-- Sentry uses `@sentry/nuxt`. Local builds without an auth token warn that no
-  release or source maps will be uploaded; this is expected.
+- Sentry uses `@sentry/nuxt`, started in `plugins/sentry.client.js`. The module
+  only uploads source maps when a `sentry.client.config` file exists, so the
+  "Sentry Release" step in `deployment-live.yml` does it. Events find them
+  through `release`, the commit (`sentryRelease` in `nuxt.config.js`).
 
 ### Firebase client
 
