@@ -114,6 +114,7 @@ import {
   assignPictureArm,
   getsPicture,
 } from "~/utils/wrapped/pictureTest";
+import { storyOrigin } from "~/utils/wrapped/storyOrigin";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -475,7 +476,10 @@ onMounted(() => {
   // with a shared story: a new Wrapped is counted at its upload.
   // A legacy link may still be on its way from the query to the hash.
   analyticsWrapped.resultsViewed(
-    !!(buildSearchFromHash() || route.query.key),
+    storyOrigin({
+      isShared: !!(buildSearchFromHash() || route.query.key),
+      isSample: isSample.value,
+    }),
     ownArm.value,
     arrivalRef(),
   );

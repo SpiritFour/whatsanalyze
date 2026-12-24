@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { decide } from "./gate.mjs";
-import { iosAreasOf } from "./pr-facts.mjs";
+import { eventCallsIn, iosAreasOf } from "./pr-facts.mjs";
 
 const facts = (ga4 = {}) => ({
   ga4: { removedEvents: [], helpersNoLongerCalled: [], ...ga4 },
@@ -32,6 +32,37 @@ test("a disappearing GA4 event fails, a helper that stops being called warns", (
   });
   assert.match(problems[0], /share_click/);
   assert.match(warnings[0], /analyticsSite\.x/);
+});
+
+test("an event name that isn't a literal fails: no diff could see it go", () => {
+  const { problems } = decide({
+    facts: facts({
+      unreadableEvents: ["composables/x.ts: trackEvent(`voice_${outcome}`"],
+    }),
+  });
+  assert.match(problems[0], /voice_\$\{outcome\}/);
+});
+
+test("trackEvent calls: literal names are read, other names are flagged", () => {
+  const text = [
+    "export function trackEvent(name, params) {}",
+    "// trackEvent(name) in a comment is no call",
+    'trackEvent("share_click");',
+    "trackEvent(",
+    "  'view_item',",
+    "  {},",
+    ");",
+    "trackEvent(`pdf_print`, { full });",
+    "trackEvent(`voice_transcribe_${outcome}`, params);",
+    "trackEvent(eventName, params);",
+  ].join("\n");
+  assert.deepEqual(eventCallsIn(text), {
+    names: ["share_click", "view_item", "pdf_print"],
+    unreadable: [
+      "trackEvent(`voice_transcribe_${outcome}`",
+      "trackEvent(eventName",
+    ],
+  });
 });
 
 test("iOS areas: product code counts, its tests don't", () => {
@@ -78,6 +109,7 @@ test("PR facts detect an iOS change and distinguish deleted tracking from moved 
     'trackEvent("pdf_script_unsupported");\ntrackEvent("pdf_open");\nanalyticsSite.open();\n',
   );
   write("utils/pdf/scriptGap.spec.js", 'trackEvent("test_only");\n');
+  write("utils/voice.js", "trackEvent(`voice_${outcome}`, {});\n");
   const head = commit("PDF change and tracking move");
 
   const script = fileURLToPath(new URL("./pr-facts.mjs", import.meta.url));
@@ -95,4 +127,7 @@ test("PR facts detect an iOS change and distinguish deleted tracking from moved 
   assert.deepEqual(report.ga4.addedEvents, ["pdf_script_unsupported"]);
   assert.deepEqual(report.ga4.removedEvents, ["share_click"]);
   assert.deepEqual(report.ga4.helpersNoLongerCalled, ["analyticsSite.close"]);
+  assert.deepEqual(report.ga4.unreadableEvents, [
+    "utils/voice.js: trackEvent(`voice_${outcome}`",
+  ]);
 });
