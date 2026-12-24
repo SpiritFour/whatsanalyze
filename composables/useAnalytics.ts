@@ -506,7 +506,7 @@ export const analyticsTools = {
       device?: string;
     } = {},
   ) {
-    trackEvent(`voice_transcribe_${outcome}`, {
+    const params = {
       voice_count: details.count,
       transcribed: details.transcribed,
       failed: details.failed,
@@ -520,7 +520,15 @@ export const analyticsTools = {
       reason: details.reason?.slice(0, 100),
       voice_model: details.model,
       voice_device: details.device,
-    });
+    };
+    // One literal name per outcome, so the release gate sees all four
+    // (scripts/release-check/pr-facts.mjs reads trackEvent("…") calls).
+    if (outcome === "started") trackEvent("voice_transcribe_started", params);
+    else if (outcome === "finished")
+      trackEvent("voice_transcribe_finished", params);
+    else if (outcome === "stopped")
+      trackEvent("voice_transcribe_stopped", params);
+    else trackEvent("voice_transcribe_failed", params);
   },
   /** The Print button printed the PDF, the free preview or the whole chat. */
   pdfPrint(full: boolean, where?: PdfPlace) {
@@ -557,17 +565,25 @@ export const analyticsTools = {
     trackEvent("tool_sample_loaded", { tool_name: toolName });
   },
 
+  /**
+   * A chat was read on a tool page: an upload or the sample (a saved chat
+   * opened again sends nothing). `origin` tells them apart since
+   * 2026-12-24, the values Wrapped uses: `file_parsed_success` on home never
+   * counts the sample, so "own chat read" on a tool is `origin` own_upload.
+   */
   analyzed(
     toolName: string,
     messageCount: number,
     durationMs?: number,
     messenger?: string,
+    origin: "own_upload" | "sample" = "own_upload",
   ) {
     trackEvent("tool_analyzed", {
       tool_name: toolName,
       message_count: messageCount,
       duration_ms: durationMs ? Math.round(durationMs) : undefined,
       messenger,
+      origin,
     });
   },
 
@@ -1308,20 +1324,22 @@ export const analyticsWrapped = {
   },
 
   /**
-   * A story opened. `arm`: the reader's group in the picture test, on their
-   * own story. `shareRef`: on a shared story, the tag of the link it came
-   * from. An own story's view never carries it: the sample or a saved chat
-   * opened again would count as new Wrappeds (`uploaded` counts those).
+   * A story opened. `origin`: whose story it is (utils/wrapped/storyOrigin.js):
+   * `sample` for the made-up chat's since 2026-12-24, which counted as
+   * `own_upload` before. `arm`: the reader's group in the picture test, on
+   * their own story. `shareRef`: on a shared story, the tag of the link it
+   * came from. An own story's view never carries it: the sample or a saved
+   * chat opened again would count as new Wrappeds (`uploaded` counts those).
    */
   resultsViewed(
-    isShared: boolean,
+    origin: "own_upload" | "shared_link" | "sample",
     arm?: string | null,
     shareRef?: string | null,
   ) {
     trackEvent("wrapped_results_viewed", {
-      origin: isShared ? "shared_link" : "own_upload",
+      origin,
       picture_arm: arm,
-      share_ref: isShared ? shareRef : undefined,
+      share_ref: origin === "shared_link" ? shareRef : undefined,
     });
   },
 };

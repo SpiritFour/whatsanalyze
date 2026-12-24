@@ -341,6 +341,7 @@ async function processInput(
       parsedMessageCount.value,
       parseDurationMs.value,
       chatMessenger(parsed),
+      sample ? "sample" : "own_upload",
     );
   } catch (err) {
     // Closing the "which chat?" dialog is no failure.

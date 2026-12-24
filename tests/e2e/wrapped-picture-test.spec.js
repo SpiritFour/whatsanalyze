@@ -237,12 +237,16 @@ test.describe("Wrapped's picture test", () => {
       "/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=picture&ref=wp_ai_picture",
     );
 
-    // The sample: nobody's story
+    // The sample: nobody's story, and told apart from an own one
     await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
-    await expect.poll(() => ownView(page)).toBeTruthy();
-    expect(await ownView(page)).not.toHaveProperty("share_ref");
+    const sampleViews = () => eventParams(page, "wrapped_results_viewed");
+    await expect.poll(sampleViews).toHaveLength(1);
+    const [sampleView] = await sampleViews();
+    expect(sampleView).toMatchObject({ origin: "sample" });
+    expect(sampleView).not.toHaveProperty("share_ref");
+    expect(sampleView).not.toHaveProperty("picture_arm");
     expect(await eventParams(page, "wrapped_uploaded")).toEqual([]);
 
     // An upload later in the visit: counted, with the link's tag
