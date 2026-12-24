@@ -568,7 +568,7 @@ export const analyticsTools = {
   /**
    * A chat was read on a tool page: an upload or the sample (a saved chat
    * opened again sends nothing). `origin` tells them apart since
-   * 2026-12-18, the values Wrapped uses: `file_parsed_success` on home never
+   * 2026-12-24, the values Wrapped uses: `file_parsed_success` on home never
    * counts the sample, so "own chat read" on a tool is `origin` own_upload.
    */
   analyzed(
@@ -1325,7 +1325,7 @@ export const analyticsWrapped = {
 
   /**
    * A story opened. `origin`: whose story it is (utils/wrapped/storyOrigin.js):
-   * `sample` for the made-up chat's since 2026-12-18, which counted as
+   * `sample` for the made-up chat's since 2026-12-24, which counted as
    * `own_upload` before. `arm`: the reader's group in the picture test, on
    * their own story. `shareRef`: on a shared story, the tag of the link it
    * came from. An own story's view never carries it: the sample or a saved
