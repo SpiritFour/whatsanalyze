@@ -187,7 +187,7 @@ export default {
     );
 
     const faq = computed(() =>
-      [1, 2, 3, 4, 5].map((i) => ({
+      [1, 6, 7, 2, 3, 4, 5].map((i) => ({
         q: t(`pdfPage.faq${i}Q`),
         a: t(`pdfPage.faq${i}A`, { price: price.value }),
       })),

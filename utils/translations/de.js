@@ -11,7 +11,7 @@ export default {
       "WhatsApp-Chat exportieren: iPhone, Android, PC, Web & PDF",
     exportGuideDescription:
       "WhatsApp-Chat exportieren auf iPhone, Android, WhatsApp Web, Windows oder Mac: Was „Chat exportieren“ macht, ob jemand davon erfährt und was hilft, wenn es fehlt.",
-    pdfGuideTitle: "WhatsApp-Chat als PDF exportieren – mit Fotos",
+    pdfGuideTitle: "WhatsApp-Chat als PDF exportieren, speichern und drucken",
     pdfGuideDescription:
       "Mach aus einem exportierten WhatsApp-Chat ein PDF mit allen Nachrichten, Fotos und Statistiken. Direkt im Browser, ohne Upload. Vorschau kostenlos.",
     signalTitle: "WhatsAnalyze - Von WhatsApp zu Signal wechseln",
@@ -163,6 +163,12 @@ export default {
     faq5Q: "Geht das auch mit Gruppenchats und auf dem iPhone?",
     faq5A:
       "Ja. Jeder Einzel- oder Gruppenchat geht, exportiert auf iPhone, Android, WhatsApp Web, Windows oder Mac.",
+    faq6Q: "Wie drucke ich einen WhatsApp-Chat aus?",
+    faq6A:
+      "Exportiere den Chat, öffne die Datei hier und wähle „Drucken“: Dein Drucker bekommt dieselben Seiten wie das PDF. Die ersten 100 Nachrichten druckst du kostenlos, und der tintensparende Stil ist für Papier gemacht.",
+    faq7Q: "Wie speichere ich einen WhatsApp-Chat am Handy als PDF?",
+    faq7A:
+      "Öffne den Chat in WhatsApp, wähle „Chat exportieren“ und speichere die Datei auf dem Handy. Öffne dann diese Seite im Browser deines Handys, wähle die Datei aus und speichere das PDF. Eine App brauchst du nicht.",
     ctaTitle: "Dein Chat als PDF",
     ctaButton: "PDF erstellen",
     ctaNote: "Vorschau kostenlos · Im Browser erstellt",
@@ -556,6 +562,9 @@ export default {
     faq4Q: "Kann ich einen Gruppenchat exportieren?",
     faq4A:
       "Ja. Jede Person wird einzeln erkannt und alle Nachrichten stehen in exakter zeitlicher Reihenfolge.",
+    faq5Q: "Wie drucke ich WhatsApp-Nachrichten fürs Gericht aus?",
+    faq5A:
+      "Exportiere den Chat aus WhatsApp, öffne die Datei hier und drucke das PDF, oder speichere es und schick es deiner Anwältin oder deinem Anwalt. Jede Zeile ist nummeriert, so kannst du auf eine einzelne Nachricht verweisen. Kläre anwaltlich, was das Gericht bekommen soll.",
     faqCostQ: "Was kostet das?",
     faqCostA:
       "Chat analysieren und PDF-Vorschau sind kostenlos. Der Download des kompletten Dokuments ist ein Einmalkauf für {price} – ohne Abo, ohne Konto.",
@@ -837,6 +846,9 @@ export default {
     faq4Q: "Wird unser Chat irgendwohin hochgeladen?",
     faq4A:
       "Nein. Alles läuft lokal in eurem Browser – eure Nachrichten verlassen euer Gerät nie. Das Projekt ist Open Source.",
+    faq5Q: "Wie drucke ich WhatsApp-Nachrichten für einen Visumsantrag aus?",
+    faq5A:
+      "Exportiere den Chat, öffne die Datei hier und drucke das PDF. Bei jeder Nachricht stehen Absender, Datum und Uhrzeit. Viele Behörden wollen eher eine Auswahl als den ganzen Chat, prüfe also, was deine verlangt.",
     faqCostQ: "Was kostet das?",
     faqCostA:
       "Chat analysieren und PDF-Vorschau sind kostenlos. Der Download des kompletten Dokuments ist ein Einmalkauf für {price} – ohne Abo, ohne Konto.",

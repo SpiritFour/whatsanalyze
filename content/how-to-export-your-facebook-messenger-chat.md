@@ -29,6 +29,16 @@ Open each download separately in WhatsAnalyze. It can open the readable JSON, in
 
 [Messenger Help Center instructions for downloading encrypted chat history](https://www.facebook.com/help/messenger-app/677912386869109)
 
+## [Save a Messenger chat as a PDF]{#pdf}
+
+Facebook's download contains JSON or HTML files, not a PDF. WhatsAnalyze turns one conversation from it into a PDF you can read, keep and print.
+
+1. Export your messages as JSON. End-to-end encrypted chats come in their own download, so make their PDF from that file.
+2. Open the file in the [chat PDF tool](/tools/whatsapp-to-pdf/) and choose the conversation.
+3. Pick a look, then save the PDF or print it.
+
+The preview with the first 100 messages is free, and the full PDF is a one-time purchase. It is made in your browser, so your messages aren't uploaded. For a lawyer or a court, use the [court evidence PDF](/tools/court-evidence/): numbered lines, exact timestamps and a fingerprint of your export.
+
 ## Include and transcribe Messenger audio
 
 Upload the original ZIP with its media folders. If you rezip an extracted export, preserve the filenames and folder paths. A standalone JSON file contains attachment references and text. The audio player needs the audio files, which Messenger sometimes saves as audio-only `.mp4` files.

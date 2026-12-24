@@ -11,7 +11,7 @@ export default {
       "Exportar conversa do WhatsApp: iPhone, Android, Web e PDF",
     exportGuideDescription:
       "Exporte uma conversa do WhatsApp no iPhone, Android, WhatsApp Web, Windows ou Mac: o que faz «Exportar conversa», se alguém é avisado e o que fazer se faltar.",
-    pdfGuideTitle: "Exportar conversa do WhatsApp para PDF, com fotos",
+    pdfGuideTitle: "Exportar conversa do WhatsApp para PDF: salvar e imprimir",
     pdfGuideDescription:
       "Transforme uma conversa exportada do WhatsApp em um PDF com todas as mensagens, as fotos e estatísticas. Criado no seu navegador, sem upload. Prévia grátis.",
     signalTitle: "WhatsAnalyze - Como mudar do WhatsApp para o Signal",
@@ -164,6 +164,12 @@ export default {
     faq5Q: "Funciona com grupos e no iPhone?",
     faq5A:
       "Sim. Qualquer conversa individual ou em grupo, exportada do iPhone, Android, WhatsApp Web, Windows ou Mac.",
+    faq6Q: "Como imprimo uma conversa do WhatsApp?",
+    faq6A:
+      "Exporte a conversa, abra o arquivo aqui e escolha Imprimir: a impressora recebe as mesmas páginas do PDF. As primeiras 100 mensagens são grátis para imprimir, e o estilo que economiza tinta foi feito para papel.",
+    faq7Q: "Como salvo uma conversa do WhatsApp em PDF no celular?",
+    faq7A:
+      "No WhatsApp, abra a conversa, escolha Exportar conversa e salve o arquivo no celular. Depois abra esta página no navegador do celular, escolha o arquivo e salve o PDF. Você não precisa de nenhum aplicativo.",
     ctaTitle: "Sua conversa em PDF",
     ctaButton: "Criar meu PDF",
     ctaNote: "Prévia grátis · Criado no seu navegador",
@@ -2071,6 +2077,9 @@ export default {
     faq4Q: "Posso exportar conversas de grupo?",
     faq4A:
       "Sim, o sistema identifica todos os participantes do grupo e organiza as falas em sequência temporal exata.",
+    faq5Q: "Como imprimo mensagens do WhatsApp para um processo judicial?",
+    faq5A:
+      "Exporte a conversa do WhatsApp, abra o arquivo aqui e imprima o PDF, ou salve e envie ao seu advogado. Cada linha é numerada, então dá para apontar uma mensagem específica. Pergunte ao seu advogado o que o tribunal deve receber.",
     faqCostQ: "Quanto custa?",
     faqCostA:
       "Analisar a tua conversa e ver a pré-visualização do PDF é grátis. Descarregar o documento completo é uma compra única de {price} — sem subscrição e sem conta.",
@@ -2298,6 +2307,9 @@ export default {
     faq4Q: "Quanto tempo demora para gerar?",
     faq4A:
       "Apenas alguns segundos, mesmo para conversas com dezenas de milhares de mensagens.",
+    faq5Q: "Como imprimo mensagens do WhatsApp para um pedido de visto?",
+    faq5A:
+      "Exporte a conversa, abra o arquivo aqui e imprima o PDF. Cada mensagem traz remetente, data e hora. Muitas autoridades preferem uma seleção em vez da conversa inteira, então confira o que a sua pede.",
     faqCostQ: "Quanto custa?",
     faqCostA:
       "Analisar a tua conversa e ver a pré-visualização do PDF é grátis. Descarregar o documento completo é uma compra única de {price} — sem subscrição e sem conta.",

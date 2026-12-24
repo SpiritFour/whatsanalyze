@@ -5,6 +5,8 @@ description: "Passo a passo no iPhone, Android, WhatsApp Web, Windows e Mac, par
 
 O WhatsApp pode salvar qualquer conversa, individual ou em grupo, como um arquivo: uma cópia em texto de todas as mensagens com data, hora e remetente e, se você quiser, também as fotos e outras mídias. Veja como fazer em cada aparelho e o que dá para fazer com o arquivo depois.
 
+Só quer a conversa em papel ou como documento? Vá direto para [exportar uma conversa do WhatsApp para PDF](#pdf).
+
 ## [O que faz "Exportar conversa"?]{#what-is-export-chat}
 
 **Exportar conversa** salva uma cópia de uma conversa como arquivo: um arquivo de texto com todas as mensagens, com data, hora e remetente e, se você quiser, também as fotos e outras mídias. A conversa continua no WhatsApp do jeito que estava: exportar não apaga nada. Serve para guardar uma cópia, mandar a conversa para você mesmo ou para outra pessoa, imprimir em PDF ou ver as estatísticas.

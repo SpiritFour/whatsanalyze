@@ -17,6 +17,16 @@ See who sends the most messages, when your Instagram DMs are most active, and wh
 
 Open the ZIP in the [Instagram analyzer](#dropzone-slot) and choose a conversation. For text only, you can select all the numbered JSON files for that chat together, such as `message_1.json` and `message_2.json`.
 
+## [Save Instagram DMs as a PDF]{#pdf}
+
+Instagram has no PDF export. Its download is a set of JSON or HTML files, with all your conversations in it. WhatsAnalyze turns one of them into a PDF you can read, keep and print.
+
+1. Export your messages as JSON, as described above. Keep the original ZIP if the PDF should show the photos.
+2. Open the file in the [chat PDF tool](/tools/whatsapp-to-pdf/) and choose the conversation.
+3. Pick a look, then save the PDF or print it.
+
+The preview with the first 100 messages is free, and the full PDF is a one-time purchase. It is made in your browser, so your messages aren't uploaded. For a lawyer or a court, use the [court evidence PDF](/tools/court-evidence/): numbered lines, exact timestamps and a fingerprint of your export.
+
 ## Include and transcribe Instagram voice messages
 
 Keep the original ZIP so the analyzer can find the photos, videos and audio files. If you rezip an extracted export, keep the original paths and filenames. A standalone JSON file contains message text and attachment references. The voice player needs the audio files.

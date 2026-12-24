@@ -17,6 +17,16 @@ Découvre qui écrit le plus, quand la conversation est la plus active et quels 
 
 Ouvre le ZIP dans [l’analyseur Instagram](#dropzone-slot) et choisis une discussion. Pour analyser le texte seul, ouvre ensemble tous les fichiers JSON numérotés de la discussion, comme `message_1.json` et `message_2.json`.
 
+## [Enregistrer tes messages Instagram en PDF]{#pdf}
+
+Instagram n’exporte pas en PDF. Le téléchargement contient des fichiers JSON ou HTML avec toutes tes conversations. WhatsAnalyze transforme l’une d’elles en un PDF à lire, à conserver et à imprimer.
+
+1. Exporte tes messages en JSON comme expliqué plus haut. Garde le ZIP d’origine si le PDF doit montrer les photos.
+2. Ouvre le fichier dans [l’outil PDF](/fr/tools/whatsapp-to-pdf/) et choisis la conversation.
+3. Choisis un style, puis enregistre le PDF ou imprime-le.
+
+L’aperçu avec les 100 premiers messages est gratuit et le PDF complet est un achat unique. Il est créé dans ton navigateur : tes messages ne sont pas envoyés sur un serveur. Pour un avocat ou un tribunal, utilise le [PDF de preuve judiciaire](/fr/tools/court-evidence/) : lignes numérotées, horodatages exacts et empreinte de ton export.
+
 ## Inclure et transcrire les messages vocaux
 
 Garde le ZIP original avec ses dossiers de médias. Si tu refais le ZIP, conserve les noms et les chemins. Un fichier JSON seul permet d’analyser le texte. La lecture des messages vocaux nécessite les fichiers audio.
