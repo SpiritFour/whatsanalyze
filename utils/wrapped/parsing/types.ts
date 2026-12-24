@@ -172,6 +172,8 @@ export interface Highlights {
   };
   /** Most messages first, eight at most. */
   people: HighlightPerson[];
+  /** The chat's most used words. Missing from stories shared before it. */
+  cloud?: WordUsageStats[];
   /** Messages per hour of the day, 0 to 23. */
   hours: number[];
   weekdays: number[];

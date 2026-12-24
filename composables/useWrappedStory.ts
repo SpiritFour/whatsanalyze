@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch, type Ref } from "vue";
 import { storeToRefs } from "pinia";
 import { useI18n } from "vue-i18n";
 import { useStatsStore } from "~/stores/wrapped/stats";
@@ -58,7 +58,7 @@ export const meFirst = <T extends { isMe: boolean }>(list: T[]): T[] => [
   ...list.filter((person) => !person.isMe),
 ];
 
-export type CardKind = "summary" | "age" | "roles" | "sync";
+export type CardKind = "summary" | "age" | "roles" | "sync" | "cloud";
 
 /** A link to send with a share image, and the caption it goes in. */
 export interface ShareOptions {
@@ -212,8 +212,10 @@ export function useWrappedStory() {
 /**
  * The share image for one slide, rendered ahead of the tap: Safari only
  * opens the share sheet straight from a gesture, with nothing awaited first.
+ * `start`: drawn once this turns true, for a slide that is busy with an
+ * entrance of its own until then.
  */
-export function useWrappedCard(kind: CardKind) {
+export function useWrappedCard(kind: CardKind, start?: Ref<boolean>) {
   const story = useWrappedStory();
   const { t, highlights, people, year, fmt, hideNames } = story;
   const runtimeConfig = useRuntimeConfig();
@@ -316,6 +318,19 @@ export function useWrappedCard(kind: CardKind) {
       };
     }
 
+    if (kind === "cloud") {
+      if (!data.cloud?.length) return null;
+      return {
+        ...base,
+        theme: "violet",
+        eyebrow: `${t("results.story.cloud.title")} · Wrapped ${year.value}`,
+        cloud: data.cloud.map(({ word, count }) => ({
+          text: word,
+          value: count,
+        })),
+      };
+    }
+
     const top = people.value[0];
     const ages = people.value
       .filter((person) => person.age !== null)
@@ -378,6 +393,7 @@ export function useWrappedCard(kind: CardKind) {
   const render = async () => {
     const current = ++renderId;
     if (!import.meta.client || !spec.value) return;
+    if (start && !start.value) return;
     try {
       // The finale shares the illustrated picture once it is drawn.
       const picture = kind === "summary" ? wrappedPicture.value : null;
@@ -400,7 +416,9 @@ export function useWrappedCard(kind: CardKind) {
       image.value = null;
     }
   };
-  watch([spec, wrappedPicture], render, { immediate: true });
+  watch([spec, wrappedPicture, () => start?.value], render, {
+    immediate: true,
+  });
   onBeforeUnmount(() => {
     renderId += 1;
     if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);

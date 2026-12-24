@@ -617,6 +617,9 @@
         "eyebrow": "Palabras estrella",
         "title": "Las palabras que más se repitieron"
       },
+      "cloud": {
+        "title": "El año en palabras"
+      },
       "rhythm": {
         "eyebrow": "Mes a mes"
       },

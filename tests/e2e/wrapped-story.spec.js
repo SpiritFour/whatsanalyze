@@ -117,6 +117,50 @@ test.describe("the Wrapped story", () => {
     expect(new Set(titles).size).toBe(2);
   });
 
+  test("draws the year's words as a heart @mobile", async ({ page }) => {
+    await openOwnStory(page);
+
+    const cloud = page.getByTestId("wrapped-word-cloud");
+    await stepTo(page, cloud);
+    await expect(
+      page.getByRole("heading", { name: "Your year in words" }),
+    ).toBeVisible();
+    await expect(cloud.getByRole("img")).toHaveAttribute(
+      "aria-label",
+      /^Word Cloud: .*tomorrow/,
+    );
+    // The words fall in on a second canvas, which goes once they have landed.
+    await expect(cloud.locator("canvas")).toHaveCount(1);
+    // Drawn, not only there: the middle of the canvas has more than one colour.
+    await expect
+      .poll(() =>
+        cloud.locator("canvas").evaluate((canvas) => {
+          const { width, height } = canvas;
+          const { data } = canvas
+            .getContext("2d")
+            .getImageData(width / 4, height / 4, width / 2, height / 4);
+          return new Set(new Uint32Array(data.buffer)).size;
+        }),
+      )
+      .toBeGreaterThan(50);
+
+    // Its share image: saved where the browser has no share sheet.
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByTestId("share-cloud").click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(
+      /^whatsapp-wrapped-\d{4}-cloud\.jpg$/,
+    );
+    await expect
+      .poll(
+        async () =>
+          (await gaEvents(page)).find((e) => e.name === "wrapped_card_shared")
+            ?.params.card,
+      )
+      .toBe("cloud");
+  });
+
   test("sends the story on WhatsApp in one tap, and it opens for the other person", async ({
     page,
     otherPerson,
