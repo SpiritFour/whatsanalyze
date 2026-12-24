@@ -1,0 +1,66 @@
+{
+  "genre": "A comedy with a pigeon",
+  "typical": [
+    {
+      "alias": "Leo",
+      "text": "one more episode?"
+    },
+    {
+      "alias": "Emma",
+      "text": "one. I have an early shift"
+    },
+    {
+      "alias": "Leo",
+      "text": "obviously. one"
+    },
+    {
+      "alias": "Emma",
+      "text": "it's 1:40. so who did it?"
+    }
+  ],
+  "dictionary": [
+    {
+      "word": "5 min late",
+      "meaning": "A unit of time. Its length varies."
+    },
+    {
+      "word": "morniiing",
+      "meaning": "Good morning. The more i's, the earlier the shift."
+    },
+    {
+      "word": "the place downstairs",
+      "meaning": "Where dinner comes from when cooking goes badly."
+    }
+  ],
+  "chapters": [
+    {
+      "when": "January",
+      "title": "The key",
+      "text": "Leo hands over a key. “Don't make it weird.” It gets very weird."
+    },
+    {
+      "when": "March",
+      "title": "The list",
+      "text": "Flights to Lisbon are booked, and there is a list just for the pastéis de nata."
+    },
+    {
+      "when": "May",
+      "title": "Lisbon",
+      "text": "The tram goes straight up, and photos get sent to the next seat."
+    }
+  ],
+  "powers": [
+    {
+      "alias": "Emma",
+      "emoji": "🌙",
+      "power": "Good mood on a night shift",
+      "weakness": "the vending machine that eats the coins"
+    },
+    {
+      "alias": "Leo",
+      "emoji": "🧠",
+      "power": "Remembers everything you say",
+      "weakness": "what time it is"
+    }
+  ]
+}

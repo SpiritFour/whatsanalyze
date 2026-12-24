@@ -1,0 +1,66 @@
+{
+  "genre": "Una comedia con paloma",
+  "typical": [
+    {
+      "alias": "Leo",
+      "text": "¿otro capítulo?"
+    },
+    {
+      "alias": "Emma",
+      "text": "uno. entro temprano"
+    },
+    {
+      "alias": "Leo",
+      "text": "claro. uno"
+    },
+    {
+      "alias": "Emma",
+      "text": "es la 1:40. bueno, ¿quién fue?"
+    }
+  ],
+  "dictionary": [
+    {
+      "word": "llego 5 min tarde",
+      "meaning": "Una unidad de tiempo. Su duración varía."
+    },
+    {
+      "word": "bueeenos días",
+      "meaning": "Buenos días. Cuantas más «e», más temprano el turno."
+    },
+    {
+      "word": "el sitio de abajo",
+      "meaning": "De ahí sale la cena cuando cocinar sale mal."
+    }
+  ],
+  "chapters": [
+    {
+      "when": "Enero",
+      "title": "La llave",
+      "text": "Leo entrega una llave. «No lo hagas raro». Se vuelve muy raro."
+    },
+    {
+      "when": "Marzo",
+      "title": "La lista",
+      "text": "Hay vuelos a Lisboa y una lista solo para los pastéis de nata."
+    },
+    {
+      "when": "Mayo",
+      "title": "Lisboa",
+      "text": "El tranvía sube en vertical y las fotos se envían al asiento de al lado."
+    }
+  ],
+  "powers": [
+    {
+      "alias": "Emma",
+      "emoji": "🌙",
+      "power": "Buen humor en el turno de noche",
+      "weakness": "la máquina que se traga las monedas"
+    },
+    {
+      "alias": "Leo",
+      "emoji": "🧠",
+      "power": "Recuerda todo lo que le cuentas",
+      "weakness": "qué hora es"
+    }
+  ]
+}
