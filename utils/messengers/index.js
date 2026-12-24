@@ -12,7 +12,6 @@
  * `importChatText` (or an entry in TEXT_EXPORTS for a one-chat text export), its file name in `pickChatFile`, and a fixture folder in
  * tests/fixtures/importers/<app>/ (see the README there).
  */
-import { parseString } from "whatsapp-chat-parser";
 import { markSystemMessages } from "../systemMessages";
 import {
   isSignalExport,
@@ -20,6 +19,7 @@ import {
   resolveSignalLongText,
 } from "./signal";
 import { readTelegramExport, parseTelegramExport } from "./telegram";
+import { parseWhatsAppExport } from "./whatsapp";
 import { isLineExport, parseLineExport } from "./line";
 import { isKakaoTalkExport, parseKakaoTalkExport } from "./kakaotalk";
 import {
@@ -209,7 +209,7 @@ export async function importChatText(text, options = {}) {
   } else {
     if (/^\s*(?:<!doctype html|<html\b)/i.test(text))
       throw new Error(TELEGRAM_JSON_REQUIRED);
-    messages = await parseString(text, { parseAttachments: true });
+    messages = await parseWhatsAppExport(text);
   }
 
   if (!telegram && !meta) markSystemMessages(messages);

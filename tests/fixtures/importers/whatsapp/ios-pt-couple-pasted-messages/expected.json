@@ -1,0 +1,44 @@
+{
+  "description": "iPhone, Brazilian Portuguese, two people. Messages copied from other chats are pasted in, once on their own and once after a line of text; the people in them are no members.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Ana Souza", "Rui Alves"],
+        "messages": 6,
+        "systemMessages": 1,
+        "byAuthor": {
+          "Ana Souza": 3,
+          "Rui Alves": 3
+        },
+        "first": "2026-03-14 09:00:00",
+        "last": "2026-03-16 08:01:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 0,
+          "deleted": 0,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Ana Souza",
+          "message": "[14/03/2026, 18:00:05] Bruno Lima: Quem leva o bolo?\n[14/03/2026, 18:01:00] Carla Dias: Eu levo\nde chocolate\n[14/03/2026, 18:02:30] Ana Souza: Boa!"
+        },
+        {
+          "author": "Rui Alves",
+          "message": "Olha o que me mandaram:\n[13/03/2026, 12:00:00] Rui Alves: Fechado?\n[13/03/2026, 12:05:00] Bruno Lima: Fechado"
+        }
+      ]
+    }
+  ]
+}

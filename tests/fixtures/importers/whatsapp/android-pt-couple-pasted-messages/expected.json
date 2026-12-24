@@ -1,0 +1,44 @@
+{
+  "description": "Android, Brazilian Portuguese, two people. Messages copied from another chat are pasted in, and a message has a line starting with an appointment's date; neither adds a member.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Ana Souza", "Rui Alves"],
+        "messages": 6,
+        "systemMessages": 1,
+        "byAuthor": {
+          "Ana Souza": 3,
+          "Rui Alves": 3
+        },
+        "first": "2026-03-14 09:00:00",
+        "last": "2026-03-14 21:13:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 0,
+          "deleted": 0,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "Ana Souza",
+          "message": "Olha a conversa:\n[14/03/2026, 18:00:05] Bruno Lima: Quem leva o bolo?\n[14/03/2026, 18:01:00] Carla Dias: Eu levo"
+        },
+        {
+          "author": "Ana Souza",
+          "message": "Anota aí:\n20/03/2026 às 14:00 consulta: levar exames"
+        }
+      ]
+    }
+  ]
+}
