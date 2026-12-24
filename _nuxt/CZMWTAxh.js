@@ -1,0 +1,1 @@
+import{U as e,h as t,q as n}from"./DQMvVTeJ.js";import{t as r}from"./CVMyrIAI.js";var i={};function a(r,i){return e(),t(`blockquote`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseBlockquote`});export{o as default};

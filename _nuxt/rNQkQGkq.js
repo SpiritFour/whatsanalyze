@@ -1,0 +1,1 @@
+import{U as e,p as t}from"./DQMvVTeJ.js";import{t as n}from"./CDvYOAT_.js";var r={__name:`instagram-chat-analyzer`,setup(r){return(r,i)=>(e(),t(n,{messenger:`instagram`,"fallback-title":`Instagram DM Analyzer`}))}};export{r as default};
