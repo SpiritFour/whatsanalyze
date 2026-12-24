@@ -11,16 +11,20 @@
  * `?picture_test=ai|control` (`qa_ai`, `qa_control`). Both are left out of
  * the comparison.
  *
- * Every link a reader shares carries `ref=wp_<group>_<what>` (what: the
+ * This is the second round, from the release that brought the AI cards and
+ * the new last slide (both groups have them). The first round's links carry
+ * `wp_` instead of `wp2_`: still read, so their visits count for that round.
+ *
+ * Every link a reader shares carries `ref=wp2_<group>_<what>` (what: the
  * picture, the plain card, or the story link alone), and a visitor who
  * arrives with one keeps it for the visit, so their own Wrapped, if they make
  * one, counts for the share that brought them.
  *
  * To end the test, set CONTROL_SHARE to 0 and change PICTURE_TEST: groups
- * kept under the old name are then drawn again.
+ * kept under the old name are then drawn again, a team member's pick aside.
  */
 
-export const PICTURE_TEST = "wrapped_picture_1";
+export const PICTURE_TEST = "wrapped_picture_2";
 /** The share of new readers who get no picture. */
 export const CONTROL_SHARE = 0.5;
 
@@ -32,7 +36,7 @@ const ARRIVAL_KEY = "whatsanalyze_wrapped_ref";
 
 const ARMS = ["ai", "control", "before", "qa_ai", "qa_control"];
 const KINDS = ["picture", "plain", "link"];
-const REF = new RegExp(`^wp_(${ARMS.join("|")})_(${KINDS.join("|")})$`);
+const REF = new RegExp(`^wp2?_(${ARMS.join("|")})_(${KINDS.join("|")})$`);
 
 /** Where storage is blocked (private mode): stable for the tab at least. */
 let memo = null;
@@ -52,7 +56,9 @@ export function storedPictureArm() {
     const saved = JSON.parse(
       storage("localStorage")?.getItem(ARM_KEY) ?? "null",
     );
-    if (saved?.test === PICTURE_TEST && ARMS.includes(saved.arm)) {
+    const current =
+      saved?.test === PICTURE_TEST || saved?.arm?.startsWith?.("qa_");
+    if (current && ARMS.includes(saved.arm)) {
       memo = saved.arm;
       return memo;
     }
@@ -120,7 +126,7 @@ export const getsPicture = (arm) => arm !== "control" && arm !== "qa_control";
  * @param {ShareKind} kind
  */
 export const shareRef = (arm, kind) =>
-  arm && ARMS.includes(arm) && KINDS.includes(kind) ? `wp_${arm}_${kind}` : "";
+  arm && ARMS.includes(arm) && KINDS.includes(kind) ? `wp2_${arm}_${kind}` : "";
 
 /** `&ref=…` for a link's query, or nothing outside the test. */
 export const refParam = (arm, kind) => {
