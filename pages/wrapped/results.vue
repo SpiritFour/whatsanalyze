@@ -26,12 +26,23 @@
       class="mb-4"
     />
 
-    <WrappedStoryCarousel v-if="result" :slides="slides" :duration="6500" />
+    <!-- Keyed by whose story it is: one made with "Make your own Wrapped"
+         over somebody else's starts afresh at its cover. -->
+    <WrappedStoryCarousel
+      v-if="result && !readingOwnChat"
+      :key="isSharedStory ? 'shared' : 'own'"
+      :slides="slides"
+      :duration="6500"
+    />
 
     <!-- Without an analysis the carousel used to play all eleven slides empty —
        an emoji card with two quote marks and nothing between them, a dangling
        "from". Say so, with the way to the upload, and show what it makes. -->
-    <div v-else-if="isEmpty" class="no-story" data-testid="wrapped-empty">
+    <div
+      v-else-if="isEmpty && !makingOwn"
+      class="no-story"
+      data-testid="wrapped-empty"
+    >
       <div class="no-story__copy">
         <h1 class="no-story__title">{{ t("results.status.emptyTitle") }}</h1>
         <p class="no-story__text">{{ t("results.status.emptyText") }}</p>
@@ -55,13 +66,34 @@
       </div>
       <WrappedStoryPreview @open="loadSample('cards')" />
     </div>
+
+    <!-- "Make your own Wrapped" at the end of somebody else's story: the
+         upload flow over it, at the export steps. Their own story then
+         opens on this page, as from the Wrapped page. -->
+    <WrappedUpload
+      v-if="makingOwn"
+      in-place
+      :messenger="ownMessenger"
+      @dismiss="closeMakeYours"
+    />
   </ClientOnly>
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, provide, reactive, ref, watch } from "vue";
+import {
+  computed,
+  onMounted,
+  provide,
+  reactive,
+  ref,
+  shallowRef,
+  watch,
+} from "vue";
 import { storeToRefs } from "pinia";
-import { wrappedLandingLocation } from "~/utils/messengers/supported";
+import {
+  getSupportedMessenger,
+  wrappedLandingLocation,
+} from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
@@ -118,9 +150,25 @@ const { activeId } = library;
 const { t } = useI18n();
 const localePath = useLocalePath();
 
+// The preview a chat app shows for a story link, from the prerendered page
+// of the link's language: its own title, text and picture rather than the
+// analyzer's. It can't name anyone, as the story is in the fragment, which
+// never reaches the server. The picture's emoji are Twemoji (CC-BY 4.0).
+const { baseUrl } = useRuntimeConfig().public;
+const previewImage = `${baseUrl}/wrapped-share-preview.jpg?v=1`;
 useSeoMeta({
   title: () => t("wrappedSeo.resultsTitle"),
   description: () => t("wrappedSeo.resultsDescription"),
+  ogTitle: () => t("wrappedSeo.shareTitle"),
+  ogDescription: () => t("wrappedSeo.shareDescription"),
+  ogSiteName: "WhatsAnalyze",
+  ogImage: previewImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t("wrappedSeo.shareImageAlt"),
+  twitterTitle: () => t("wrappedSeo.shareTitle"),
+  twitterDescription: () => t("wrappedSeo.shareDescription"),
+  twitterImage: previewImage,
   // Someone's own story, from their own upload: nothing for a search engine.
   // The sitemap leaves it out already (config/routes.js).
   robots: "noindex, follow",
@@ -169,10 +217,43 @@ const moveLegacyKeyToHash = () => {
   return true;
 };
 
+/**
+ * "Make your own Wrapped" on somebody else's story: the upload flow opens
+ * over it (WrappedUpload, in place). The shared story is kept, so closing
+ * the flow, or a file that didn't open, leaves it as it was.
+ */
+const makingOwn = ref(false);
+const sharedResult = shallowRef<typeof result.value>(undefined);
+const ownMessenger = computed(() =>
+  getSupportedMessenger(route.query.messenger),
+);
+/**
+ * Their chat is being read, or read and on its way to its own page: the
+ * store no longer holds the shared story, and the new one is not shown
+ * under the shared link.
+ */
+const readingOwnChat = computed(
+  () =>
+    makingOwn.value && (isLoading.value || result.value !== sharedResult.value),
+);
+const openMakeYours = () => {
+  sharedResult.value = result.value;
+  makingOwn.value = true;
+};
+const closeMakeYours = () => {
+  makingOwn.value = false;
+  if (!result.value && sharedResult.value && isSharedStory.value) {
+    result.value = sharedResult.value;
+    isSample.value = false;
+    me.value = null;
+  }
+};
+
 provide(STORY_CONTEXT, {
   isShared: isSharedStory,
   isSample: computed(() => isSample.value),
   guesses: reactive({}),
+  makeYours: openMakeYours,
   // Declared below, with the picture it asks about; read once a slide mounts.
   get picture() {
     return picture;
@@ -342,8 +423,10 @@ const drawPicture = () => {
     void startWrappedPicture($functions, highlights, locale.value, onDevice);
   }
 };
+// Also when the reader's own story replaces somebody else's on this page
+// ("Make your own Wrapped"): the result came first, under the shared link.
 watch(
-  result,
+  [result, ownStory],
   () => {
     if (!import.meta.client || !ownStory.value) return;
     pictureConsent.value = readPictureConsent();
@@ -378,6 +461,14 @@ const picture = {
 const reader = {
   name: computed(() => (ownStory.value ? me.value : null)),
 };
+
+// Their own story, made over somebody else's, counts as viewed like one
+// opened from the Wrapped page, with its own group and no share ref.
+watch(ownStory, (own, was) => {
+  if (!own || was !== false || !makingOwn.value) return;
+  makingOwn.value = false;
+  analyticsWrapped.resultsViewed("own_upload", ownArm.value, arrivalRef());
+});
 
 onMounted(() => {
   // `arrivalRef`: the tag of the shared link this visit came in on, kept

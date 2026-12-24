@@ -649,7 +649,10 @@
         "withLinkNote": "Anyone who sees the post can open the story, names and messages included.",
         "linkCopiedHint": "On an iPhone the link is copied when you share: paste it under the picture.",
         "linkCopiedPaste": "Link copied: paste it under the picture.",
+        "sendLink": "Now send the link",
         "makeYours": "Make your own Wrapped",
+        "yourTurn": "Your turn: which of your chats would surprise you?",
+        "phoneOnly": "WhatsApp exports chats only on the phone. Open this link on the phone that has the chat.",
         "sampleNote": "That was a sample chat. Yours is one export away.",
         "shareText": "Our WhatsApp Wrapped {year} 👀 Make yours:",
         "linkText": "I wrapped our chat 👀 Can you guess who texts more?",
@@ -738,6 +741,9 @@
     "description": "Your free WhatsApp Wrapped {year}: a chat recap you tap through. Who texts more, your texting age, roles, streaks and top emoji, with cards to share. Runs in your browser.",
     "resultsTitle": "Your WhatsApp Wrapped Story",
     "resultsDescription": "View your personalized WhatsApp Wrapped year in review story.",
+    "shareTitle": "A WhatsApp Wrapped for you 👀",
+    "shareDescription": "Tap through your chat's year: who texts more, your texting age, your roles. Make your own, free.",
+    "shareImageAlt": "WhatsApp Wrapped: a chat's year as a story you tap through",
     "h1": "WhatsApp Wrapped {year}"
   },
   "wrappedFaq": {

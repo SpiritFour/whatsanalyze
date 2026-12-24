@@ -458,7 +458,6 @@ export default {
     errorPortalFailed: "Impossibile aprire il portale clienti.",
   },
   wrappedAiTeaser: {
-    text: "Scegli una domanda e carica la stessa esportazione della chat nella pagina successiva.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "Vuoi più dei numeri? L'IA legge la stessa chat e ti dice chi si impegna di più, che atmosfera c'è e cosa si ripete.",

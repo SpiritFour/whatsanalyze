@@ -55,28 +55,46 @@
       🎯 {{ score }}
     </p>
 
+    <!-- Somebody else's story: why they would want one of their own. -->
+    <p
+      v-if="isRecipient"
+      class="finale-turn story-in"
+      style="--i: 4"
+      data-testid="your-turn"
+    >
+      {{ t("results.story.finale.yourTurn") }}
+    </p>
+
     <div class="flex w-full max-w-xs flex-col gap-2">
-      <!-- Somebody else's story, or the sample: the next step is their own. -->
+      <!-- Somebody else's story, or the sample: the next step is their own,
+           and the only one. Forwarding someone else's card, saving it or
+           asking the AI about a chat that isn't theirs is left out. -->
       <button
         v-if="isGuest"
         type="button"
         class="story-btn story-in"
         style="--i: 5"
         data-testid="make-yours"
-        @click="handleAnalyzeAnother"
+        @click="handleMakeYours"
       >
         {{ t("results.story.finale.makeYours") }}
       </button>
+      <!-- WhatsApp exports a chat only on the phone. -->
+      <p
+        v-if="isRecipient && onComputer"
+        class="finale-link__note story-in"
+        style="--i: 6"
+        data-testid="phone-only"
+      >
+        {{ t("results.story.finale.phoneOnly") }}
+      </p>
 
       <!-- The image: to a status, a story, a chat. -->
       <button
-        v-if="card.ready.value && !isSample"
+        v-if="card.ready.value && isOwn"
         type="button"
         class="story-btn story-in"
-        :class="{
-          'story-btn--ghost': isGuest,
-          'finale-waiting': pictureDrawing,
-        }"
+        :class="{ 'finale-waiting': pictureDrawing }"
         :style="
           pictureDrawing
             ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
@@ -87,15 +105,10 @@
         data-testid="share-image"
         @click="shareCard"
       >
-        <!-- Somebody else's story is not "my Wrapped". -->
         {{
           pictureDrawing
             ? t("results.story.picture.wait")
-            : t(
-                isGuest
-                  ? "results.story.card.share"
-                  : "results.story.finale.shareImage",
-              )
+            : t("results.story.finale.shareImage")
         }}
       </button>
       <!-- Not waiting for the picture: the classic card, now. -->
@@ -140,7 +153,7 @@
         </button>
       </template>
 
-      <div v-if="!isSample && card.ready.value" class="flex gap-2">
+      <div v-if="isOwn && card.ready.value" class="flex gap-2">
         <button
           type="button"
           class="story-btn story-btn--ghost story-btn--small story-in flex-1"
@@ -151,7 +164,6 @@
           {{ t("results.story.finale.saveImage") }}
         </button>
         <button
-          v-if="isOwn"
           type="button"
           class="story-btn story-btn--ghost story-btn--small story-in flex-1"
           style="--i: 7"
@@ -188,7 +200,7 @@
     </div>
 
     <label
-      v-if="card.ready.value && !isSample"
+      v-if="card.ready.value && isOwn"
       class="finale-toggle story-in"
       style="--i: 8"
     >
@@ -203,6 +215,17 @@
     <p v-if="statusText" class="finale-status" role="status">
       {{ statusText }}
     </p>
+    <!-- On an iPhone the card went alone (shareImage): its link, in one
+         tap more, to the same app or anywhere else. -->
+    <button
+      v-if="linkAfterCard"
+      type="button"
+      class="story-btn story-btn--small finale-after-card"
+      data-testid="send-link-after-card"
+      @click="sendLinkAfterCard"
+    >
+      {{ t("results.story.finale.sendLink") }}
+    </button>
     <p
       v-if="shareErrorText"
       class="finale-status finale-status--error"
@@ -230,7 +253,7 @@
     </button>
 
     <!-- After the story, never in front of it: the way on to the AI. -->
-    <WrappedAskAiTeaser v-if="!isSample" :own="isOwn" />
+    <WrappedAskAiTeaser v-if="isOwn" />
   </WrappedStoryContainer>
 </template>
 
@@ -246,6 +269,7 @@ import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
 import { isIOS } from "~/utils/wrapped/shareCard";
+import { isMobileDevice } from "~/utils/wrapped/device";
 import { arrivalRef, refParam } from "~/utils/wrapped/pictureTest";
 import {
   wrappedPicturePartial,
@@ -282,6 +306,8 @@ const isShared = computed(() => context?.isShared.value ?? false);
 /** Not the visitor's own chat: what they want next is one of their own. */
 const isGuest = computed(() => isSample.value || isShared.value);
 const isOwn = computed(() => !isGuest.value);
+/** Opened from someone's link: the sample is nobody's. */
+const isRecipient = computed(() => isShared.value && !isSample.value);
 /** The reader's group in the picture test, on their own story. */
 const pictureArm = computed(() => context?.pictureArm?.value ?? null);
 /** The reader's picture is still being drawn (utils/wrapped/picture.ts). */
@@ -417,12 +443,18 @@ const handleWhatsapp = () => {
  */
 const withLink = ref(true);
 const onIOS = ref(false);
+/** A computer, where WhatsApp can't export a chat. */
+const onComputer = ref(false);
 onMounted(() => {
   onIOS.value = isIOS();
+  onComputer.value = !isMobileDevice();
 });
-const shareCard = () => {
+/** The story link that didn't go with the card just shared on an iPhone. */
+const linkAfterCard = ref("");
+const shareCard = async () => {
   shareErrorKey.value = null;
   shareMessageKey.value = null;
+  linkAfterCard.value = "";
   const link =
     isOwn.value && withLink.value && prepared.value
       ? buildShareUrl("card")
@@ -432,7 +464,35 @@ const shareCard = () => {
       console.error("Could not upload the shared story", error),
     );
   }
-  void card.share(link ? { link, text: `${linkText()}\n${link}` } : undefined);
+  const outcome = await card.share(
+    link ? { link, text: `${linkText()}\n${link}` } : undefined,
+  );
+  if (link && outcome === "shared" && isIOS()) linkAfterCard.value = link;
+};
+
+/**
+ * The same link as the card's (copied in that tap too), with its message,
+ * through the share sheet: WhatsApp, or wherever the card went. It is
+ * counted as the card's link, so its visits count for that share.
+ */
+const sendLinkAfterCard = async () => {
+  const link = linkAfterCard.value;
+  if (!link) return;
+  const text = `${linkText()}\n${link}`;
+  try {
+    if (typeof navigator.share === "function") {
+      await navigator.share({ text });
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  } catch (error) {
+    if ((error as Error)?.name !== "AbortError") {
+      console.error("Could not share the story link", error);
+    }
+    return;
+  }
+  linkAfterCard.value = "";
+  analyticsWrapped.storyShared("after_card", pictureArm.value, link);
 };
 
 /**
@@ -494,14 +554,33 @@ const retryUpload = async () => {
   }
 };
 
-const handleAnalyzeAnother = async () => {
+/** Back to the Wrapped upload, not the analyzer's home page. */
+const toWrappedUpload = async () => {
+  statsStore.$reset();
+  await navigateTo(localePath(wrappedLandingLocation(route.query.messenger)));
+};
+
+/**
+ * "Make your own Wrapped", after somebody else's story or the sample. On
+ * somebody else's, the upload opens over the story, at the export steps
+ * (pages/wrapped/results.vue); closed, the story is still there.
+ */
+const handleMakeYours = async () => {
   analyticsWrapped.makeYours(
     isShared.value ? "shared" : "sample",
     arrivalRef(),
   );
-  statsStore.$reset();
-  // Back to the Wrapped upload, not the analyzer's home page.
-  await navigateTo(localePath(wrappedLandingLocation(route.query.messenger)));
+  if (isRecipient.value && context?.makeYours) {
+    context.makeYours();
+    return;
+  }
+  await toWrappedUpload();
+};
+
+/** "Analyze another chat", after the visitor's own story. */
+const handleAnalyzeAnother = async () => {
+  analyticsWrapped.makeYours("own", arrivalRef());
+  await toWrappedUpload();
 };
 </script>
 
@@ -656,6 +735,18 @@ const handleAnalyzeAnother = async () => {
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
+}
+
+.finale-turn {
+  margin: 0 0 0.2rem;
+  max-width: 20rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.finale-after-card {
+  margin-top: 0.1rem;
 }
 
 .finale-again {

@@ -88,9 +88,10 @@ the gate. `ios-safari.yml` runs the real Safari of an iOS simulator on a
 macOS runner nightly on `main`, not on PRs. Its `taps` job gives real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
   chat picked in the native file picker, the free preview's PDF through the
   share sheet into Files (#570), Print through the share sheet to the print
-  options (#554), and a results card's Share to the share sheet with an
-  image. The WebDriver checks (`pnpm ios:web`: `big-chat`, `ai-start`) run
-  locally only.
+  options (#554), a results card's Share to the share sheet with an
+  image, and the Wrapped card's share followed by "Now send the link". The
+  WebDriver checks (`pnpm ios:web`: `big-chat`, `ai-start`) run locally
+  only.
 
 When a PR changes one of the tapped flows, start it once on the branch
 (`gh workflow run ios-safari.yml --ref <branch>`) and link the run in the

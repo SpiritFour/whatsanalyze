@@ -833,9 +833,8 @@ export default {
     disclaimer:
       "WhatsAnalyze is not an immigration adviser or law firm. Requirements vary by country and case — always confirm them with your lawyer or the relevant authority.",
   },
-  // The closing slide of /wrapped/results, leading on to the AI analyzer.
+  // Wrapped's pointers to the AI analyzer.
   wrappedAiTeaser: {
-    text: "Pick a question, then add the same chat export on the next page.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "Want more than numbers? The AI reads the same chat and tells you who puts in more effort, the vibe and what keeps coming up.",

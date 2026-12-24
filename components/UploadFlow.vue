@@ -45,6 +45,17 @@
       </button>
     </template>
 
+    <!-- A file that didn't open, said where the next try happens -->
+    <p
+      v-if="error"
+      class="upload-flow__error"
+      role="alert"
+      data-testid="upload-flow-error"
+    >
+      <AppIcon name="mdi-alert-circle-outline" color="#dd2c00" size="18" />
+      <span>{{ error }}</span>
+    </p>
+
     <!-- 1 · Which app -->
     <div v-if="step === 1" class="upload-flow__body">
       <h2 :id="titleId" class="upload-flow__title">
@@ -195,8 +206,18 @@ const props = withDefaults(
     offerSample?: boolean;
     /** Where to start: 2 after a file that wasn't a chat. */
     startAt?: 1 | 2 | 3;
+    /** Why it opened, for analytics, when that isn't the upload box. */
+    trigger?: "make_yours";
+    /** What went wrong with the last file, shown above the step. */
+    error?: string;
   }>(),
-  { messenger: "whatsapp", offerSample: true, startAt: 1 },
+  {
+    messenger: "whatsapp",
+    offerSample: true,
+    startAt: 1,
+    trigger: undefined,
+    error: "",
+  },
 );
 
 const emit = defineEmits<{
@@ -276,7 +297,9 @@ watch(
   (now, before) => {
     if (now === 2) {
       const trigger =
-        before === undefined && props.startAt === 2 ? "error" : "link";
+        before === undefined && props.startAt === 2
+          ? (props.trigger ?? "error")
+          : "link";
       analyticsSite.exportHelp("open", chosen.value.id, props.surface, trigger);
     }
     void nextTick(() => panel.value?.focus());
@@ -287,6 +310,7 @@ watch(
 onMounted(() => {
   analyticsSite.uploadFlow("open", preselected.value.id, props.surface, {
     step: props.startAt,
+    ...(props.trigger ? { trigger: props.trigger } : {}),
   });
 });
 </script>
@@ -344,6 +368,18 @@ onMounted(() => {
   font-size: 0.85rem;
   color: $wa-ink-muted;
   white-space: nowrap;
+}
+
+.upload-flow__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.7rem 1.4rem;
+  background: #fff4f0;
+  color: #9a2600;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .upload-flow__body {

@@ -649,7 +649,10 @@
         "withLinkNote": "כל מי שרואה את הפוסט יכול לפתוח את הסיפור, כולל שמות והודעות.",
         "linkCopiedHint": "באייפון הקישור מועתק בזמן השיתוף: הדביקו אותו מתחת לתמונה.",
         "linkCopiedPaste": "הקישור הועתק: הדביקו אותו מתחת לתמונה.",
+        "sendLink": "עכשיו שלחו את הקישור",
         "makeYours": "צרו Wrapped משלכם",
+        "yourTurn": "תורכם: איזה מהצ'אטים שלכם היה מפתיע אתכם?",
+        "phoneOnly": "WhatsApp מייצא צ'אטים רק מהטלפון. פתחו את הקישור הזה בטלפון שבו נמצא הצ'אט.",
         "sampleNote": "זה היה צ'אט לדוגמה. שלכם נמצא במרחק ייצוא אחד.",
         "shareText": "ה-WhatsApp Wrapped שלנו {year} 👀 צרו משלכם:",
         "linkText": "עטפתי את הצ'אט שלנו 👀 תנחשו מי כותב יותר?",
@@ -738,6 +741,9 @@
     "description": "ה-WhatsApp Wrapped {year} החינמי שלכם: סיכום צ'אט שעוברים בלחיצות. מי כותב יותר, גיל הכתיבה שלכם, תפקידים, רצפים ואימוג'י מוביל, עם כרטיסים לשיתוף. רץ בדפדפן שלכם.",
     "resultsTitle": "סיפור ה-WhatsApp Wrapped שלכם",
     "resultsDescription": "צפו בסיפור האישי שלכם של WhatsApp Wrapped, סיכום השנה.",
+    "shareTitle": "WhatsApp Wrapped בשבילכם 👀",
+    "shareDescription": "עברו בלחיצות על השנה של הצ'אט: מי כותב יותר, גיל הכתיבה, התפקידים. צרו Wrapped משלכם, בחינם.",
+    "shareImageAlt": "WhatsApp Wrapped: השנה של צ'אט כסיפור שעוברים בלחיצות",
     "h1": "WhatsApp Wrapped {year}"
   },
   "wrappedFaq": {
