@@ -1,3 +1,4 @@
+import { openShareSheet } from "~/utils/wrapped/shareSheet";
 /**
  * The image people post: a 1080×1920 card, the size of a WhatsApp status or
  * an Instagram story, drawn on a canvas.
@@ -450,7 +451,7 @@ export async function shareImage(
     navigator.canShare?.({ files: [file] })
   ) {
     try {
-      await navigator.share(
+      await openShareSheet(
         isIOS() || !text ? { files: [file] } : { files: [file], text },
       );
       return "shared";

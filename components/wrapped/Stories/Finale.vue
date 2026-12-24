@@ -403,7 +403,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, h, onMounted, ref, shallowRef } from "vue";
+import { computed, h, onMounted, ref, shallowRef, watch } from "vue";
 import { mdiDownload, mdiPlus, mdiWhatsapp } from "@mdi/js";
 import { wrappedLandingLocation } from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
@@ -414,8 +414,9 @@ import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
 import { canShareImages, isIOS } from "~/utils/wrapped/shareCard";
+import { openShareSheet } from "~/utils/wrapped/shareSheet";
 import { isMobileDevice } from "~/utils/wrapped/device";
-import { aiSlidesState } from "~/utils/wrapped/aiSlides";
+import { aiSlides, aiSlidesState } from "~/utils/wrapped/aiSlides";
 import { arrivalRef, refParam } from "~/utils/wrapped/pictureTest";
 import {
   wrappedPicturePartial,
@@ -545,15 +546,27 @@ const whatsappHref = computed(() => {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 });
 
-onMounted(async () => {
+const prepareLink = async () => {
   if (!isOwn.value || !result.value) return;
+  // The AI's cards go along, once there are any.
+  const cards = context?.ai ? aiSlides.value : null;
+  prepared.value = null;
+  upload = null;
   try {
-    prepared.value = await userDataStore.prepareShare(result.value);
+    const story = await userDataStore.prepareShare({
+      ...result.value,
+      ...(cards ? { aiSlides: cards } : {}),
+    });
+    // They came in meanwhile: the link with them is on its way.
+    if (cards === (context?.ai ? aiSlides.value : null)) prepared.value = story;
   } catch (error) {
     console.error("Could not prepare the story link", error);
     shareErrorKey.value = "results.share.messages.unableToPrepare";
   }
-});
+};
+onMounted(prepareLink);
+// Read from this device while the last slide is already up.
+watch(aiSlides, prepareLink);
 
 /** Uploads the prepared story, once; a failed upload can be tried again. */
 const startUpload = () => {
@@ -640,7 +653,7 @@ const shareStory = async () => {
     console.error("Could not upload the shared story", error),
   );
   try {
-    await navigator.share({ text: `${linkText()}\n${link}` });
+    await openShareSheet({ text: `${linkText()}\n${link}` });
   } catch (error) {
     if ((error as Error)?.name === "AbortError") return;
     // Refused (an in-app browser, a policy): the link, copied.
@@ -683,7 +696,7 @@ const sendLinkAfterCard = async () => {
   const text = `${linkText()}\n${link}`;
   try {
     if (typeof navigator.share === "function") {
-      await navigator.share({ text });
+      await openShareSheet({ text });
     } else {
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }

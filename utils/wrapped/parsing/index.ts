@@ -30,6 +30,7 @@ import {
   isKakaoTalkExport,
   parseKakaoTalkExport,
 } from "~/utils/messengers/kakaotalk";
+import type { WrappedAiSlides } from "~/functions/src/ai/wrappedSlidesPrompt";
 import { SYSTEM_AUTHOR } from "~/utils/systemMessages";
 
 export interface ParserResult {
@@ -45,6 +46,8 @@ export interface ParserResult {
    * existed, which then plays the slides that do without them.
    */
   getHighlights?: Highlights | null;
+  /** The AI's cards, only in a story shared by someone who has them. */
+  aiSlides?: WrappedAiSlides | null;
 }
 
 class Parser {
@@ -60,6 +63,7 @@ class Parser {
       getFirstMessages: z.custom<FirstMessageAnalytics>(),
       getEmojiOverTime: z.custom<EmojiOverTimeAnalysis>(),
       getHighlights: z.custom<Highlights | null>().optional(),
+      aiSlides: z.custom<WrappedAiSlides | null>().optional(),
     }) as z.ZodType<ParserResult>;
   }
 

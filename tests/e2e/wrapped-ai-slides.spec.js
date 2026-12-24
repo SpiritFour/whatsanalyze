@@ -10,6 +10,7 @@ const {
   gaEvents,
   stubCallable,
   stubCallableFailure,
+  stubShareStore,
   test,
   withoutWrappedAi,
 } = require("./fixtures");
@@ -188,6 +189,60 @@ test.describe("Wrapped's AI slides", () => {
     await page.reload();
     await stepTo(page, awards);
     expect(slides).toHaveLength(1);
+  });
+
+  test("the same chat opened again shows its cards without another run", async ({
+    page,
+  }) => {
+    await logIn(page);
+    const slides = await stubCallable(page, "createWrappedSlides", {
+      slides: SLIDES,
+    });
+    await openOwnStory(page);
+    await stepTo(page, page.getByTestId("ai-make"));
+    await reveal(page);
+    await expect(page.getByTestId("ai-awards")).toBeVisible();
+
+    // Another day: the tab's own storage is gone, the saved chat is not.
+    await page.evaluate(() => sessionStorage.clear());
+    await openOwnStory(page);
+    await stepTo(page, page.getByTestId("ai-awards"));
+    await expect(page.getByTestId("ai-awards")).toContainText(
+      "Calendar Whisperer",
+    );
+    expect(slides).toHaveLength(1);
+  });
+
+  test("a shared link has the cards in it", async ({ page, otherPerson }) => {
+    const docs = await stubShareStore(page.context());
+    await stubShareStore(otherPerson.context(), docs);
+    await page
+      .context()
+      .grantPermissions(["clipboard-read", "clipboard-write"]);
+    await logIn(page);
+    await stubCallable(page, "createWrappedSlides", { slides: SLIDES });
+    const asked = await stubCallable(otherPerson, "createWrappedSlides", {
+      slides: SLIDES,
+    });
+    await openOwnStory(page);
+    await stepTo(page, page.getByTestId("ai-make"));
+    await reveal(page);
+    await expect(page.getByTestId("ai-awards")).toBeVisible();
+    await stepTo(page, page.getByTestId("save-image"));
+    await page.getByTestId("share-image").click();
+    await expect(
+      page.getByText("Secure link copied to your clipboard."),
+    ).toBeVisible();
+
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    await otherPerson.goto(link.replace(/^https?:\/\/[^/]+/, ""));
+    await expect(otherPerson.locator(".cover-names")).toHaveText("John & Jane");
+    await stepTo(otherPerson, otherPerson.getByTestId("ai-awards"));
+    await expect(otherPerson.getByTestId("ai-awards")).toContainText(
+      "Calendar Whisperer",
+    );
+    await stepTo(otherPerson, otherPerson.getByTestId("ai-forecast"));
+    expect(asked).toHaveLength(0);
   });
 
   test("the countdown says what goes where, and cancelled nothing is sent @mobile", async ({

@@ -148,6 +148,35 @@ test.describe("Wrapped's last slide on one screen", () => {
     expect(await sharedOnce(page)).toEqual({ text: null, files: 1 });
   });
 
+  test("the tap that closes the share screen doesn't step the story back", async ({
+    page,
+  }) => {
+    await stubShareStore(page.context());
+    await onPhone(page);
+    await page.addInitScript(() => {
+      navigator.share = () =>
+        new Promise((_, reject) => {
+          window.__dismiss = () => reject(new DOMException("", "AbortError"));
+        });
+    });
+    const share = await toLastSlide(page);
+    const box = await page.locator(".story-frame").boundingBox();
+    const tapLeft = () => page.mouse.click(box.x + 20, box.y + 60);
+
+    // iOS hands it to the page before the sheet reports closed, or after.
+    await share.click();
+    await page.waitForFunction(() => window.__dismiss);
+    await tapLeft();
+    await page.evaluate(() => window.__dismiss());
+    await tapLeft();
+    await page.waitForTimeout(800);
+    await expect(share).toBeVisible();
+
+    // The next one is the reader's.
+    await tapLeft();
+    await expect(share).toHaveCount(0);
+  });
+
   test("a phone browser without a share screen copies the link", async ({
     page,
   }) => {

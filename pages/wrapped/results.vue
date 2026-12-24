@@ -142,6 +142,7 @@ import {
   makeSlides,
   openStorySlides,
   prepareSample,
+  type SlidesOnDevice,
 } from "~/utils/wrapped/aiSlides";
 import {
   loadSampleSlides,
@@ -379,9 +380,11 @@ const slides = computed<StorySlide[]>(() => {
   const sample = !!wrappedAi && isSample.value && !isSharedStory.value;
   const cards = sample
     ? sampleSlides.value
-    : aiOffered.value && aiSlidesState.value === "ready"
-      ? aiSlides.value
-      : null;
+    : wrappedAi && isSharedStory.value
+      ? data.aiSlides
+      : aiOffered.value && aiSlidesState.value === "ready"
+        ? aiSlides.value
+        : null;
   const aiCards = (highlights && cards ? filledCards(cards) : []).map(
     ({ name, kind, duration }) => ({
       kind,
@@ -455,11 +458,14 @@ const ownArm = computed(() => (ownStory.value ? pictureArm.value : null));
 // "Don't keep". The picture reads it only if it is this story's chat, and
 // is kept with it once drawn, so a reload shows it again instead of
 // drawing another.
-const onDevice: StoryOnDevice = {
+const onDevice: StoryOnDevice & SlidesOnDevice = {
   chat: async () => (await library.restoreActive())?.messages ?? null,
   picture: (messages, key) => library.sharePicture(messages, key),
   keep: (messages, key, picture) =>
     void library.keepSharePicture(messages, key, picture),
+  slides: (messages, key) => library.wrappedCards(messages, key),
+  keepSlides: (messages, key, slides) =>
+    void library.keepWrappedCards(messages, key, slides),
 };
 const drawPicture = () => {
   const highlights = result.value?.getHighlights;
@@ -516,7 +522,7 @@ const ai = {
       highlights,
       locale.value,
       { email, subscriptionId },
-      onDevice.chat,
+      onDevice,
     );
   },
   prepare: async () => {
@@ -533,7 +539,7 @@ if (import.meta.client) {
       startAt.value = isSample.value ? takeSampleStart() : "";
       const highlights = highlightsNow();
       if (!highlights || !ownStory.value) return;
-      openStorySlides(highlights);
+      void openStorySlides(highlights, onDevice);
       if (aiOffered.value && backFromPro()) startAt.value = "Finale";
     },
     { immediate: true },

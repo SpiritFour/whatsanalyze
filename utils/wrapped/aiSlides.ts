@@ -25,9 +25,10 @@ import type { Highlights } from "~/utils/wrapped/parsing/types";
  * (utils/wrapped/aiCards.ts), for Pro. Nothing is sent
  * before the reader taps the button that says what goes where.
  *
- * Kept in this tab: the slides, and before a trip to the checkout the
- * anonymized sample, since the page is gone by the time they are back and a
- * chat that wasn't saved is gone with it.
+ * The slides are kept with the chat saved on this device, so the same story
+ * shows them again without another run, and are forgotten with it. This tab
+ * keeps them too, for a chat that isn't saved, and before a trip to the
+ * checkout the anonymized sample: the page is gone by the time they are back.
  */
 
 export type AiSlidesState =
@@ -75,6 +76,25 @@ interface Sample {
 }
 type SavedChat = () => Promise<ChatMessage[] | null>;
 
+/** What this device keeps with the chat (composables/useLibrary.ts). */
+export interface SlidesOnDevice {
+  chat: SavedChat;
+  slides: (
+    _messages: ChatMessage[],
+    _story: string,
+  ) => Promise<WrappedAiSlides | null>;
+  keepSlides: (
+    _messages: ChatMessage[],
+    _story: string,
+    _slides: WrappedAiSlides,
+  ) => void;
+}
+
+async function savedSlides(data: Highlights, onDevice: SlidesOnDevice) {
+  const messages = await storyMessages(data, onDevice.chat);
+  return messages ? onDevice.slides(messages, storyKey(data)) : null;
+}
+
 /** The story's sample, kept in the tab: also called before a checkout. */
 export async function prepareSample(
   data: Highlights,
@@ -104,8 +124,11 @@ export function backFromPro(): boolean {
   return back;
 }
 
-/** A story opened: its slides if this tab has them, or the offer. */
-export function openStorySlides(data: Highlights) {
+/** A story opened: its slides if this device has them, or the offer. */
+export async function openStorySlides(
+  data: Highlights,
+  onDevice: SlidesOnDevice,
+) {
   const key = storyKey(data);
   // The chat was missing before: it may be here again now.
   if (current === key && aiSlidesState.value !== "noChat") return;
@@ -113,6 +136,11 @@ export function openStorySlides(data: Highlights) {
   const kept = read<{ key: string; slides: WrappedAiSlides }>(SLIDES_KEY);
   aiSlides.value = kept?.key === key ? kept.slides : null;
   aiSlidesState.value = aiSlides.value ? "ready" : "offer";
+  if (aiSlides.value) return;
+  const saved = await savedSlides(data, onDevice).catch(() => null);
+  if (!saved || current !== key || aiSlidesState.value !== "offer") return;
+  aiSlides.value = saved;
+  aiSlidesState.value = "ready";
 }
 
 /** Makes the slides, out of the subscriber's analyses for today. */
@@ -121,7 +149,7 @@ export async function makeSlides(
   data: Highlights,
   locale: string,
   login: { email: string; subscriptionId: string },
-  savedChat?: SavedChat,
+  onDevice: SlidesOnDevice,
 ) {
   if (aiSlidesState.value === "working") return;
   const key = storyKey(data);
@@ -141,7 +169,13 @@ export async function makeSlides(
   };
 
   try {
-    const sample = await prepareSample(data, savedChat);
+    // Tapped before the ones kept here were read: no second run.
+    const saved = await savedSlides(data, onDevice).catch(() => null);
+    if (saved) {
+      if (current === key) aiSlides.value = saved;
+      return end("ready", "kept");
+    }
+    const sample = await prepareSample(data, onDevice.chat);
     if (!sample) return end("noChat", "no_chat");
     const callable = httpsCallable<unknown, { slides: WrappedAiSlides }>(
       await functions(),
@@ -158,6 +192,8 @@ export async function makeSlides(
       slideNames(sample.names, shortName),
     );
     write(SLIDES_KEY, { key, slides });
+    const messages = await storyMessages(data, onDevice.chat);
+    if (messages) onDevice.keepSlides(messages, key, slides);
     if (current === key) aiSlides.value = slides;
     end("ready");
   } catch (error: any) {

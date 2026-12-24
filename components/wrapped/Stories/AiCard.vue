@@ -152,6 +152,7 @@ import { useWrappedStory } from "~/composables/useWrappedStory";
 import { AI_CARDS, type AiCardKind } from "~/utils/wrapped/aiCards";
 import { sampleSlides } from "~/utils/wrapped/aiSampleSlides";
 import { aiSlides as ownSlides } from "~/utils/wrapped/aiSlides";
+import { useStoryContext } from "~/utils/wrapped/story";
 
 /** One of the AI's cards (utils/wrapped/aiCards.ts). */
 const props = defineProps({
@@ -160,9 +161,14 @@ const props = defineProps({
   sample: { type: Boolean, default: false },
 });
 
-const { year, t } = useWrappedStory();
+const { result, year, t } = useWrappedStory();
+const context = useStoryContext();
 const aiSlides = computed(() =>
-  props.sample ? sampleSlides.value : ownSlides.value,
+  props.sample
+    ? sampleSlides.value
+    : context?.isShared.value
+      ? (result.value?.aiSlides ?? null)
+      : ownSlides.value,
 );
 const testid = `ai-${props.kind}`;
 const theme = AI_CARDS.find((card) => card.kind === props.kind)?.theme;

@@ -71,6 +71,7 @@ import {
 } from "vue";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { STORY_CONTROLS, type StorySlide } from "~/utils/wrapped/story";
+import { isShareSheetTap } from "~/utils/wrapped/shareSheet";
 import { doubleTapGuard } from "~/utils/wrapped/doubleTap";
 
 const props = defineProps({
@@ -198,6 +199,7 @@ let press: { id: number; x: number; y: number; at: number } | null = null;
 function onPress(event: PointerEvent) {
   if (!event.isPrimary || event.button > 0) return;
   if ((event.target as HTMLElement).closest(INTERACTIVE)) return;
+  if (isShareSheetTap()) return;
   press = {
     id: event.pointerId,
     x: event.clientX,
