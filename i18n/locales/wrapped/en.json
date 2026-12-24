@@ -50,16 +50,8 @@
       "subtitle": "The story of your relationships, told through your WhatsApp chat data",
       "usedBy": "Used by 1000s of people.",
       "english": {
-        "tagline": "{year} WhatsApp Wrapped is here",
         "headline": "Your Chat, Told Like a Story",
-        "descriptionMobile": "Turn a WhatsApp export into a story you tap through: who texts more, your texting age, your chat's roles and a card for your status. Your messages never leave the browser.",
-        "descriptionDesktop": "Turn a WhatsApp export into a story you tap through: your chat, wrapped, like your own private year in review. Guess who texts more, find out your texting age and who the night owl is, then post the card to your status. Everything is worked out on your device; your messages never leave your browser.",
-        "highlights": [
-          "Private by design",
-          "Share cards for your status",
-          "Encrypted share-links",
-          "Saved only on your device"
-        ]
+        "descriptionDesktop": "Turn a WhatsApp export into a story you tap through: your chat, wrapped, like your own private year in review. Guess who texts more, find out your texting age and who the night owl is, then post the card to your status. Everything is worked out on your device; your messages never leave your browser."
       }
     },
     "sections": {

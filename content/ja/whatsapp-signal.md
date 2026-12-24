@@ -3,8 +3,6 @@ title: "WhatsApp から Signal へ乗り換える"
 description: "Signal に移行し、グループチャットも一緒に持ち出す方法。WhatsApp の履歴は PDF として保存できます。"
 ---
 
-![](https://whatsanalyze.com/whatsapp-vs-signal.jpg)
-
 本当にプライバシーを重視したメッセンジャーを使いたいなら、Signal がおすすめです。[エドワード・スノーデン氏も毎日使っています](https://www.signal.org/)！
 
 #### Signal の特徴：

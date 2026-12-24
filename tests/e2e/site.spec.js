@@ -11,6 +11,7 @@ const {
   expectAnalysis,
   expectAsked,
   expectSending,
+  gaEvents,
   stubCallable,
   stubCallableFailure,
   test,
@@ -810,7 +811,9 @@ test.describe("the analyzer", () => {
         "Both participants communicate actively, with Alex initiating conversations slightly more often.",
       ),
     ).toBeVisible();
-    await expect(page.getByText("Warm and cheerful")).toBeVisible();
+    await expect(
+      page.locator(".vibe-pill", { hasText: "Warm and cheerful" }),
+    ).toBeVisible();
     await expect(
       page.getByText(
         "A close, friendly exchange discussing daily plans and shared interests.",
@@ -825,7 +828,7 @@ test.describe("the analyzer", () => {
     // One share block, one button: no separate link button below it. In
     // the flow: the results behind it have share buttons of their own.
     const flow = page.getByTestId("ai-flow");
-    const share = flow.getByRole("region", { name: "Share this analysis" });
+    const share = flow.getByRole("region", { name: "Pass this reading on" });
     await expect(
       share.getByRole("button", { name: "Copy link" }),
     ).toBeVisible();
@@ -868,10 +871,10 @@ test.describe("the analyzer", () => {
     // The locked rest shows as blurred cards: 1 + 2 + 3, and one for moments.
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
     expect(JSON.parse(aiCalls[0].postData()).data.email).toBeUndefined();
-    // Without Pro: the same share block, with the plain link and no card.
-    const share = page.getByRole("region", { name: "Share this analysis" });
+    // Without Pro: the same share card, with the plain link and no picture.
+    const share = page.getByRole("region", { name: "Pass this reading on" });
     await expect(
-      share.getByText("Send the full analysis as a private link."),
+      share.getByText(/Or share the link with anyone\.$/),
     ).toBeVisible();
     await expect(
       share.getByRole("button", { name: "Copy link" }),
@@ -1053,6 +1056,93 @@ test.describe("wrapped", () => {
     await expect(
       page.getByRole("heading", { name: "Is WhatsApp Wrapped free?" }),
     ).toBeVisible();
+  });
+
+  test("starts with the upload on the first screen @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const height = page.viewportSize().height;
+    for (const id of ["upload-try-now", "upload-sample"]) {
+      const box = await page.getByTestId(id).first().boundingBox();
+      expect(box.y + box.height).toBeLessThan(height);
+    }
+  });
+
+  test("shows the sample's own story in the hero", async ({ page }) => {
+    await page.goto("/wrapped/");
+    const preview = page.getByTestId("wrapped-preview");
+    // In the order the story tells them.
+    const ids = [
+      "total",
+      "podium",
+      "age",
+      "soft",
+      "left",
+      "chemistry",
+      "roles",
+    ];
+    const cards = [];
+    for (const id of ids) {
+      const texts = await preview
+        .locator(`[data-card=${id}] .story-slide :is(p, span)`)
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((node) => !node.children.length)
+            .map((node) => node.textContent.trim())
+            .filter(Boolean),
+        );
+      expect(texts.length).toBeGreaterThan(3);
+      cards.push(texts);
+    }
+    await expect(preview.locator("[data-card]")).toHaveCount(ids.length);
+
+    await expect(page.getByTestId("upload-sample")).toHaveText(
+      "See an example Wrapped",
+    );
+    // A tap on the cards opens the whole story.
+    await page
+      .getByTestId("wrapped-preview")
+      .getByRole("button", { name: "See an example Wrapped" })
+      .click();
+    await page.waitForURL(/wrapped\/results/);
+    expect(
+      (await gaEvents(page))
+        .filter((event) => event.name === "wrapped_sample_opened")
+        .map((event) => event.params.from),
+    ).toEqual(["cards"]);
+
+    // And every text on a card is one the story's slide has.
+    for (const [eyebrow, ...texts] of cards) {
+      const slide = page.locator(".story-slide", { hasText: eyebrow });
+      for (let step = 0; step < 25 && !(await slide.count()); step++) {
+        await page.keyboard.press("ArrowRight");
+        await page.waitForTimeout(50);
+      }
+      for (const text of texts) await expect(slide).toContainText(text);
+    }
+  });
+
+  test("brings a new card to the front of the hero's deck", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const front = page.locator(".story-preview__card--front");
+    await expect(front).toHaveAttribute("data-card", "age");
+    await expect(front).toHaveAttribute("data-card", "chemistry");
+    await expect(front).toHaveAttribute("data-card", "roles");
+  });
+
+  test("leaves the deck still for those who asked for less motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    await page.waitForTimeout(6000);
+    await expect(page.locator(".story-preview__card--front")).toHaveAttribute(
+      "data-card",
+      "age",
+    );
   });
 
   test("walks the export guide to the upload", async ({ page }) => {

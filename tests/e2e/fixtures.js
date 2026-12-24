@@ -44,6 +44,14 @@ const preparePage = async (page) => {
         JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
       );
     }
+    // The AI preview test (utils/ai/previewTest.js) the same way: it has
+    // ended, and everyone is in "named".
+    if (!localStorage.getItem("whatsanalyze_ai_preview_test")) {
+      localStorage.setItem(
+        "whatsanalyze_ai_preview_test",
+        JSON.stringify({ test: "ai_preview_charts_1", arm: "named" }),
+      );
+    }
   });
   // The context too, for the tests that open a second tab in it.
   await blockThirdParty(page.context());
@@ -454,6 +462,7 @@ const expectSending = async (page, question, { cancel = false } = {}) => {
 };
 
 module.exports = {
+  preparePage,
   savedMe,
   expectAsked,
   expectSending,

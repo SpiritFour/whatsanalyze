@@ -8,6 +8,7 @@
     surface="wrapped"
     title="uploadFlow.titles.wrapped"
     cta="uploadFlow.ctas.wrapped"
+    sample-label="uploadFlow.sampleWrapped"
     library-source="wrapped"
     :loading="isLoading"
     :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"
@@ -17,7 +18,7 @@
     :flow-start="inPlace ? 2 : 1"
     :flow-trigger="inPlace ? 'make_yours' : undefined"
     @files="openFiles"
-    @sample="openSample"
+    @sample="openSample('button')"
     @open="openSaved"
     @dismiss="emit('dismiss')"
   >
@@ -74,7 +75,7 @@ import type { ChatMessage } from "~/composables/useChatTool";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
-import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import { useWrappedSample } from "~/composables/useWrappedSample";
 import { arrivalRef } from "~/utils/wrapped/pictureTest";
 import {
   expectWrappedChat,
@@ -100,8 +101,8 @@ const statsStore = useStatsStore();
 const subscriptionStore = useSubscriptionStore();
 const uploadAccessStore = useUploadAccessStore();
 
-const { result, isLoading, isSample, me } = storeToRefs(statsStore);
-const sampleFailed = ref(false);
+const { result, isLoading, me } = storeToRefs(statsStore);
+const { loadSample, sampleFailed } = useWrappedSample();
 /** An upload or saved chat that didn't open: said, not just logged. */
 const openFailed = ref("");
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
@@ -206,35 +207,14 @@ function openResults(messenger?: Messenger) {
   );
 }
 
-/**
- * The sample chat's story (Emma and Leo, made up from start to finish). It
- * is nobody's upload: it is not saved on the device, and it does not spend
- * the day's free analysis.
- */
-async function openSample() {
-  sampleFailed.value = false;
+async function openSample(from: "button" | "cards") {
+  if (isLoading.value) return;
   openFailed.value = "";
-  statsStore.$reset();
-  isLoading.value = true;
-  analyticsWrapped.sampleOpened();
-  rememberWrappedChat(null);
-  try {
-    const response = await fetch(SAMPLE_CHAT_URL);
-    if (!response.ok) throw new Error(`sample_http_${response.status}`);
-    const file = new File([await response.text()], "sample-chat.txt", {
-      type: "text/plain",
-    });
-    result.value = (await sendFile(file)) ?? undefined;
-    if (!result.value) throw new Error("sample_empty");
-    isSample.value = true;
-    openResults();
-  } catch (err) {
-    console.error("Failed to open the sample story:", err);
-    sampleFailed.value = true;
-  } finally {
-    isLoading.value = false;
-  }
+  if (await loadSample(from)) openResults();
 }
+
+// For the page: the cards next to the box open the sample too.
+defineExpose({ openSample });
 
 /**
  * Saved on this device by default, like every upload. The story above came

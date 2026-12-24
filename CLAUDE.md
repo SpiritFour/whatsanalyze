@@ -48,6 +48,10 @@ other business context live in the private repo
   In the PR, write in words what you expect to move.
 - **Don't remove or rename GA4 events or their parameters.** Add new ones
   instead. The release gate fails when an event disappears.
+- **A new event parameter needs no GA4 setup.** Reuse an existing generic
+  name (`arm`, `outcome`, `from`, `reason`, `mode`, `step`, `origin`) before
+  inventing one. Don't ask for a GA4 custom dimension: parameters are read
+  from the BigQuery export (`../whatsanalyze-internal/metrics/tracking.md`).
 - **Decisions live in `../whatsanalyze-internal/decisions/decisions.md`.**
   Don't reverse one in code; raise it with the others.
 - **Anyone can decide, if the PR carries the case.** There are no code
@@ -79,21 +83,23 @@ other business context live in the private repo
 Anything that touches printing, PDF download, the share sheet, file import,
 big chats or the on-device AI behaves differently in iOS Safari.
 
-CI checks it: for every PR that touches those areas, `ios-safari.yml` runs
-on a macOS runner with an iOS simulator.
-
-- `simulator`: the scripted checks (`big-chat`, `ai-start`) through
-  WebDriver.
-- `taps`: real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
+On a PR, the `@ios` tests in Playwright's `iphone-webkit` lane (`e2e`) are
+the gate. `ios-safari.yml` runs the real Safari of an iOS simulator on a
+macOS runner nightly on `main`, not on PRs. Its `taps` job gives real taps with XCUITest (`scripts/ios-sim/safari-taps.sh`): the
   chat picked in the native file picker, the free preview's PDF through the
   share sheet into Files (#570), Print through the share sheet to the print
   options (#554), a results card's Share to the share sheet with an
-  image, and the Wrapped card's share followed by "Now send the link".
+  image, and the Wrapped card's share followed by "Now send the link". The
+  WebDriver checks (`pnpm ios:web`: `big-chat`, `ai-start`) run locally
+  only.
 
-When they pass, nothing more is needed: no hand or agent check, and no
-need to repeat them locally. When one fails, read the job summary and the
-screenshots in the `ios-safari-*` artifacts. Run them locally only to debug
-a failure or to iterate before you push:
+When a PR changes one of the tapped flows, start it once on the branch
+(`gh workflow run ios-safari.yml --ref <branch>`) and link the run in the
+PR. Never rerun it: the hosted Mac often fails for its own reasons. A
+failure with an `iOS runner infrastructure` error or a test that can't find
+the screen it expects is the runner; say so in the PR and move on. A failed
+nightly is looked at by whoever gets GitHub's mail about it. Run the checks
+locally only to debug a failure or to iterate:
 
 ```bash
 pnpm build:e2e && pnpm ios:web --checks big-chat,ai-start

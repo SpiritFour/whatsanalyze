@@ -377,6 +377,32 @@ describe("restoreNames", () => {
     });
   });
 
+  test("keeps a possessive on the name: German without an apostrophe, English with", () => {
+    const names = { "Person A": "Anna", "Person B": "Tom Weber" };
+    expect(
+      restoreNames(
+        {
+          why: "Das greift Person Bs Entschuldigung und Person As Frage auf.",
+          en: "It picks up Person B's apology.",
+        },
+        names,
+      ),
+    ).toEqual({
+      why: "Das greift Tom Webers Entschuldigung und Annas Frage auf.",
+      en: "It picks up Tom Weber's apology.",
+    });
+  });
+
+  test("leaves words that only start like a placeholder alone", () => {
+    const names = { "Person A": "Anna", "Person S": "Sam" };
+    expect(
+      restoreNames(
+        { text: "Person Sam, Person Also, Person Asked, Person Bs" },
+        names,
+      ),
+    ).toEqual({ text: "Person Sam, Person Also, Person Asked, Person Bs" });
+  });
+
   test("also undoes a placeholder the model translated", () => {
     expect(
       restoreNames(
@@ -448,9 +474,29 @@ describe("tidyInsights", () => {
       highlights: ["a", "", "a", "b", "c", "d"],
     });
     expect(tidy.answer).toBe("yes");
-    expect(tidy.topics).toEqual([{ title: "Trip", description: "Lisbon" }]);
+    expect(tidy.topics).toEqual([
+      { title: "Trip", description: "Lisbon", cites: [] },
+    ]);
     expect(tidy.people).toHaveLength(1);
     expect(tidy.dynamics).toEqual([]);
     expect(tidy.highlights).toEqual(["a", "b", "c"]);
+    // A reading from before reasons and steps: none to show.
+    expect(tidy.answerWhy).toEqual([]);
+    expect(tidy.nextSteps.try).toBe("");
+  });
+
+  it("keeps each highlight's citations beside it through the tidying", () => {
+    const tidy = tidyInsights({
+      highlights: ["a", "a", "b"],
+      highlightCites: [["m1"], ["m2"], ["m3", 4]],
+      dynamics: [
+        { title: "x", description: "y", cites: ["m5"], badge: "reply" },
+      ],
+      answerWhy: [{ point: "p", cites: ["m6"] }, { point: " " }],
+    });
+    expect(tidy.highlights).toEqual(["a", "b"]);
+    expect(tidy.highlightCites).toEqual([["m1"], ["m3"]]);
+    expect(tidy.dynamics[0]).toMatchObject({ cites: ["m5"], badge: "reply" });
+    expect(tidy.answerWhy).toEqual([{ point: "p", cites: ["m6"] }]);
   });
 });

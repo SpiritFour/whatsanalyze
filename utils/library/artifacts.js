@@ -76,6 +76,26 @@ export async function keepArtifact(chatId, kind, ref, data, options = {}) {
   });
 }
 
+/**
+ * Merge fields into one artifact's data, such as the vote on a reading.
+ * Null when it is gone.
+ */
+export async function updateArtifactData(id, fields, options = {}) {
+  const { now = Date.now() } = options;
+  return transact([STORES.artifacts], "readwrite", async (tx) => {
+    const store = tx.objectStore(STORES.artifacts);
+    const known = await request(store.get(id));
+    if (!known) return null;
+    const artifact = {
+      ...known,
+      data: { ...known.data, ...fields },
+      updatedAt: now,
+    };
+    store.put(artifact);
+    return artifact;
+  });
+}
+
 /** Put artifacts back as they were, e.g. from a backup. */
 export async function putArtifacts(artifacts) {
   if (!artifacts.length) return;

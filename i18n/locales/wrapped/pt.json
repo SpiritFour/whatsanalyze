@@ -50,16 +50,8 @@
       "subtitle": "A história das tuas relações, contada através dos teus dados de chat do WhatsApp",
       "usedBy": "Utilizado por milhares de pessoas.",
       "english": {
-        "tagline": "Chegou a Retrospectiva do WhatsApp {year}",
         "headline": "Seu chat, contado como uma história",
-        "descriptionMobile": "Transforme uma exportação do WhatsApp em stories para ir passando: quem manda mais mensagem, a idade de vocês no chat, os papéis da conversa e um card para o seu status. Suas mensagens nunca saem do navegador.",
-        "descriptionDesktop": "Transforme uma exportação do WhatsApp em stories para ir passando, como a sua própria retrospectiva do ano, só que privada. Adivinhe quem manda mais mensagem, descubra a idade de vocês no chat e quem é a coruja da noite, e poste o card no seu status. É o Zap Wrapped de vocês, de graça: tudo é calculado no seu aparelho e suas mensagens nunca saem do navegador.",
-        "highlights": [
-          "Privado por design",
-          "Cards para o seu status",
-          "Links de compartilhamento criptografados",
-          "Salvo só no seu aparelho"
-        ]
+        "descriptionDesktop": "Transforme uma exportação do WhatsApp em stories para ir passando, como a sua própria retrospectiva do ano, só que privada. Adivinhe quem manda mais mensagem, descubra a idade de vocês no chat e quem é a coruja da noite, e poste o card no seu status. É o Zap Wrapped de vocês, de graça: tudo é calculado no seu aparelho e suas mensagens nunca saem do navegador."
       }
     },
     "sections": {

@@ -37,23 +37,34 @@
 
     <!-- Without an analysis the carousel used to play all eleven slides empty —
        an emoji card with two quote marks and nothing between them, a dangling
-       "from". Send people back to the upload instead. -->
+       "from". Say so, with the way to the upload, and show what it makes. -->
     <div
       v-else-if="isEmpty && !makingOwn"
-      class="mx-auto mt-16 mb-24 max-w-lg rounded-2xl border border-white/15 bg-white/5 px-6 py-10 text-center"
+      class="no-story"
+      data-testid="wrapped-empty"
     >
-      <p class="text-2xl font-bold text-white">
-        {{ t("results.status.emptyTitle") }}
-      </p>
-      <p class="mt-3 text-sm text-slate-300">
-        {{ t("results.status.emptyText") }}
-      </p>
-      <NuxtLink
-        :to="localePath(wrappedLandingLocation(route.query.messenger))"
-        class="mt-8 inline-block rounded-full bg-emerald-400 px-6 py-3 font-semibold text-black no-underline shadow-lg shadow-emerald-500/40 transition-colors hover:bg-emerald-300"
-      >
-        {{ t("results.status.emptyCta") }}
-      </NuxtLink>
+      <div class="no-story__copy">
+        <h1 class="no-story__title">{{ t("results.status.emptyTitle") }}</h1>
+        <p class="no-story__text">{{ t("results.status.emptyText") }}</p>
+        <LandingButton
+          :to="localePath(wrappedLandingLocation(route.query.messenger))"
+        >
+          {{ t("results.status.emptyCta") }}
+        </LandingButton>
+        <button
+          type="button"
+          class="no-story__sample"
+          :disabled="isLoading"
+          @click="loadSample('button')"
+        >
+          <AppIcon name="mdi-play-circle-outline" size="18" />
+          {{ t("uploadFlow.sampleWrapped") }}
+        </button>
+        <p v-if="sampleFailed" class="no-story__error" role="alert">
+          {{ t("upload.sampleFailed") }}
+        </p>
+      </div>
+      <WrappedStoryPreview @open="loadSample('cards')" />
     </div>
 
     <!-- "Make your own Wrapped" at the end of somebody else's story: the
@@ -89,6 +100,7 @@ import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
 import { useI18n } from "vue-i18n";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
+import { useWrappedSample } from "~/composables/useWrappedSample";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
 import {
   readPictureConsent,
@@ -128,7 +140,8 @@ const route = useRoute();
 const router = useRouter();
 
 const statsStore = useStatsStore();
-const { result, isSample, me, isLoading } = storeToRefs(statsStore);
+const { result, isLoading, isSample, me } = storeToRefs(statsStore);
+const { loadSample, sampleFailed } = useWrappedSample();
 const userDataStore = useUserDataStore();
 const library = useLibrary();
 const { activeId } = library;
@@ -468,3 +481,72 @@ onMounted(() => {
   );
 });
 </script>
+
+<style scoped>
+.no-story {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+  text-align: center;
+}
+
+.no-story__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.no-story__title {
+  margin: 0;
+  color: #f5f5f7;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.no-story__text {
+  max-width: 28rem;
+  margin: 0.75rem 0 1.5rem;
+  color: rgba(245, 245, 247, 0.7);
+}
+
+.no-story__sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: none;
+  color: #60d8bd;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.no-story__sample:disabled {
+  opacity: 0.5;
+}
+
+.no-story__error {
+  color: #ffb4a8;
+}
+
+@media (min-width: 900px) {
+  .no-story {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 3rem 0 4rem;
+    text-align: start;
+  }
+
+  .no-story__copy {
+    align-items: flex-start;
+  }
+
+  .no-story__sample {
+    padding-inline-start: 0;
+  }
+}
+</style>

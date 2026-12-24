@@ -347,7 +347,7 @@
                   t("pdfTool.previewRange", {
                     start: previewStart + 1,
                     end: previewEnd,
-                    total: filteredMessages.length,
+                    total: writtenCount,
                   })
                 }}
               </p>
@@ -476,6 +476,7 @@ import {
   filterChatMessages,
   prepareChatMessages,
 } from "~/utils/pdf/chatView";
+import { pageStarts, writtenMessages } from "~/utils/pdf/chatCount";
 import { CHAT_SAMPLE_COUNT, chatGeometry } from "~/utils/pdf/chatPdf";
 import {
   coverPhoto as prepareCoverPhoto,
@@ -595,6 +596,11 @@ const filteredMessages = computed(() =>
   ),
 );
 
+/** How many of them somebody wrote: what every output says it shows. */
+const writtenCount = computed(
+  () => writtenMessages(filteredMessages.value, participants.value).length,
+);
+
 /** The chat's first and last day, as bounds for the date range. */
 const chatDays = computed(() => {
   const messages = chat.value?.chatObject || [];
@@ -628,6 +634,9 @@ function pick(source, keys) {
 
 function resetDesign() {
   Object.assign(options, startingOptions());
+  analyticsTools.pdfDesignReset();
+  // One tap, not a change for every option it sets back.
+  trackDesignFromHere();
 }
 
 // ----- date shortcuts: the last month, three months or year of the chat
@@ -770,14 +779,13 @@ const previewPage = ref(0);
 const previewMessages = shallowRef([]);
 const previewStart = computed(() => previewPage.value * CHAT_SAMPLE_COUNT);
 const previewEnd = computed(() =>
-  Math.min(
-    previewStart.value + CHAT_SAMPLE_COUNT,
-    filteredMessages.value.length,
-  ),
+  Math.min(previewStart.value + CHAT_SAMPLE_COUNT, writtenCount.value),
 );
-const previewPages = computed(() =>
-  Math.ceil(filteredMessages.value.length / CHAT_SAMPLE_COUNT),
+// Where each page starts among the messages, notices included.
+const previewStarts = computed(() =>
+  pageStarts(filteredMessages.value, participants.value, CHAT_SAMPLE_COUNT),
 );
+const previewPages = computed(() => previewStarts.value.length);
 
 const firstMediaPage = computed(() => {
   if (previewPages.value < 2) return -1;
@@ -796,7 +804,7 @@ const firstMediaPage = computed(() => {
         (/\.(jpe?g|png)$/i.test(fileName) && photoNames.has(fileName)),
     ),
   );
-  return Math.floor(index / CHAT_SAMPLE_COUNT);
+  return previewStarts.value.findLastIndex((start) => start <= index);
 });
 
 watch(filteredMessages, () => {
@@ -834,7 +842,10 @@ watch(
       stale = true;
     });
     const messages = await prepareChatMessages(
-      filteredMessages.value.slice(previewStart.value, previewEnd.value),
+      filteredMessages.value.slice(
+        previewStarts.value[previewPage.value],
+        previewStarts.value[previewPage.value + 1],
+      ),
       toRaw(attachments.value),
       participants.value,
       {
@@ -848,7 +859,7 @@ watch(
 );
 
 function documentHtml(messages, design = options) {
-  const total = filteredMessages.value.length;
+  const total = writtenCount.value;
   return chatViewHtml(
     {
       title: chatTitle.value,
@@ -879,8 +890,16 @@ const previewTab = ref("chat");
 const controlTabs = ["look", "design", "content"];
 const controlTab = ref("look");
 const previewTabs = ["chat", "cover"];
-const setControlTab = (tab) => (controlTab.value = tab);
-const setPreviewTab = (tab) => (previewTab.value = tab);
+function setControlTab(tab) {
+  if (controlTab.value === tab) return;
+  controlTab.value = tab;
+  analyticsTools.pdfToolTab("settings", tab);
+}
+function setPreviewTab(tab) {
+  if (previewTab.value === tab) return;
+  previewTab.value = tab;
+  analyticsTools.pdfToolTab("preview", tab);
+}
 
 /**
  * Arrow keys, Home and End move between tabs, and focus follows, as in any
@@ -926,6 +945,11 @@ const designSignature = computed(() => ({
   hide_system: options.hideSystem,
   analysis: options.analysis,
   date_range: !!(options.from || options.to),
+  show_times: options.showTimes,
+  show_media: options.showMedia,
+  show_names: options.showNames,
+  // which participant is on the right, by position: never the name
+  point_of_view: participants.value.indexOf(options.me),
 }));
 const PRO_OPTIONS = new Set([
   "font",
@@ -937,6 +961,11 @@ const PRO_OPTIONS = new Set([
 ]);
 let trackedDesign = null;
 let designTimer = null;
+/** What the next change is compared with: the design as it is now. */
+function trackDesignFromHere() {
+  clearTimeout(designTimer);
+  trackedDesign = designSignature.value;
+}
 watch(designSignature, (signature) => {
   if (!chat.value) return;
   clearTimeout(designTimer);
@@ -974,6 +1003,16 @@ watch(
     if (!shown || proNoteTracked) return;
     proNoteTracked = true;
     analyticsTools.pdfProNote("download");
+  },
+);
+// The same note at the top of the design settings, once it is in sight.
+let panelNoteTracked = false;
+watch(
+  () => proNoteShown.value && controlTab.value === "design",
+  (shown) => {
+    if (!shown || panelNoteTracked) return;
+    panelNoteTracked = true;
+    analyticsTools.pdfProNote("panel");
   },
 );
 const wallpaperUrl = ref("");
@@ -1181,7 +1220,7 @@ provide("chatPdfDesign", {
 // where it is tried out).
 const coverPreviewHtml = computed(() => {
   if (!chat.value) return "";
-  const total = filteredMessages.value.length;
+  const total = writtenCount.value;
   const printed = hasFullAccess.value
     ? total
     : Math.min(total, CHAT_SAMPLE_COUNT);
@@ -1378,11 +1417,13 @@ watch(
 
 /** The reader, answered after the chat went on screen: the PDF's side. */
 function onMe(name) {
-  if (participants.value.includes(name)) options.me = name;
+  if (!participants.value.includes(name)) return;
+  options.me = name;
+  // The answer to "Which one is you?" is no change made here.
+  trackDesignFromHere();
 }
 
 function onChatAnalyzed(payload) {
-  trackedDesign = null;
   chat.value = markRaw(new Chat(payload.messages));
   // Which app it came from, for the PDF (utils/messengers chatMessenger).
   chat.value.messenger = payload.messenger;
@@ -1396,6 +1437,8 @@ function onChatAnalyzed(payload) {
     options.me = chat.value.messagesPerPerson[0]?.name || participants.value[0];
   }
   options.showNames = participants.value.length > 2;
+  // From here on, so that the first thing changed counts too.
+  trackDesignFromHere();
   void collectChatImages();
   nextTick(() => scrollToSettled("#chat-pdf-tool", { offset: 80 }));
 }

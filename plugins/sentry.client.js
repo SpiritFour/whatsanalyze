@@ -24,6 +24,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         Sentry.init({
           dsn: "https://48bdeb273a134a8095aef20174fdadcb@o824314.ingest.sentry.io/5810773",
           enabled: !config.public.local,
+          release: config.public.sentryRelease,
           integrations: [
             Sentry.browserTracingIntegration({
               router: nuxtApp.$router,

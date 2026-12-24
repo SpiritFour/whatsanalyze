@@ -1,3 +1,4 @@
+import { isSystemMessage } from "~/utils/courtEvidence";
 import {
   messageAttachments,
   withoutAttachmentMarker,
@@ -146,10 +147,7 @@ export async function prepareChatMessages(
       })),
   ]);
   for (const message of viewMessages) {
-    const isSystem =
-      !message.author ||
-      message.author.toLowerCase() === "system" ||
-      (known.size > 0 && !known.has(message.author));
+    const isSystem = isSystemMessage(message, known);
     let media: ChatViewMessage["media"] = null;
     let text: string = message.message || "";
     text = mediaLabels[text] ?? text;
@@ -328,14 +326,7 @@ export function filterChatMessages<
   const { hideSystem, from, to } = options;
   if (!hideSystem && !from && !to) return messages;
   return messages.filter((message) => {
-    if (hideSystem) {
-      const author = message.author;
-      const system =
-        !author ||
-        author.toLowerCase() === "system" ||
-        (known.size > 0 && !known.has(author));
-      if (system) return false;
-    }
+    if (hideSystem && isSystemMessage(message, known)) return false;
     const day = isoDay(message.date);
     if (from && day < from) return false;
     if (to && day > to) return false;

@@ -24,6 +24,19 @@
       checkout-source="proof_of_relationship_pdf"
     />
 
+    <!-- The court page covers the document itself in more depth. -->
+    <LandingSection
+      theme="white"
+      :title="t('relationshipProof.lawyersTitle')"
+      :text="t('relationshipProof.lawyersText')"
+    >
+      <p class="landing-page__guide-link">
+        <NuxtLink :to="courtPath">
+          {{ t("relationshipProof.lawyersLink") }} →
+        </NuxtLink>
+      </p>
+    </LandingSection>
+
     <LandingSection
       theme="light"
       :eyebrow="t('relationshipProof.statsEyebrow')"
@@ -158,6 +171,7 @@ export default {
     return {
       t,
       breadcrumbs,
+      courtPath: computed(() => localePath("/tools/court-evidence")),
       exportGuidePath: computed(() =>
         localePath("how-to-export-your-whatsapp-chat"),
       ),

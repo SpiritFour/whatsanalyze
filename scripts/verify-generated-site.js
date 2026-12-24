@@ -328,6 +328,12 @@ verifyHeadings(wrappedPt, "/pt/wrapped/", [
   [/^Retrospectiva do WhatsApp 20\d\d$/, 1],
 ]);
 const home = readPage("/");
+if (process.env.GITHUB_SHA) {
+  assert(
+    home.includes(`sentryRelease:"${process.env.GITHUB_SHA}"`),
+    "Missing Sentry release: crash reports would not find their source maps",
+  );
+}
 assert.match(
   home,
   /<a\b(?=[^>]*data-testid="home-wrapped")(?=[^>]*href="\/wrapped\/")[^>]*>/,
@@ -518,6 +524,16 @@ for (const page of ["index.html", "200.html", "404.html", "de/index.html"]) {
     `Stale-asset recovery comes after the entry script in ${page}`,
   );
 }
+
+// Safari before 16.4 has no import maps: a chunk importing "#entry" fails to load there (#709).
+const entryImporter = generatedAssets.find(
+  (file) =>
+    file.endsWith(".js") &&
+    fs
+      .readFileSync(path.join(distDirectory, "_nuxt", file), "utf8")
+      .includes('"#entry"'),
+);
+assert(!entryImporter, `${entryImporter} imports "#entry" (import map)`);
 
 console.log(
   `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, required PWA assets, and a ${precached.length}-file precache.`,

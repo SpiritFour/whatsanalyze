@@ -10,6 +10,7 @@
  * Analytics' event_category/event_label vocabulary that GA4 has no use for —
  * ten components fired both and every action was counted twice.
  */
+import { storedPreviewArm } from "~/utils/ai/previewTest";
 import {
   CURRENCY,
   INTRO_PRICE,
@@ -337,11 +338,17 @@ export const analyticsEcommerce = {
       (options.checkoutType === "subscription"
         ? ITEM_PRO_SUBSCRIPTION
         : ITEM_FULL_PDF);
+    const sourcePage = options.sourcePage
+      ? cleanPath(options.sourcePage)
+      : undefined;
     const params = {
       checkout_type: options.checkoutType,
       origin: options.source,
-      source_page: options.sourcePage
-        ? cleanPath(options.sourcePage)
+      source_page: sourcePage,
+      // The visitor's group in the AI preview test, for a checkout that
+      // came from the AI analyzer (utils/ai/previewTest.js).
+      arm: sourcePage?.includes("ai-chat-analyzer")
+        ? (storedPreviewArm() ?? undefined)
         : undefined,
       currency: CURRENCY,
       value: item.price,
@@ -442,6 +449,11 @@ export function countBucket(n: number, edges: number[]): string {
  */
 type AiMode = "local" | "cloud" | "preview" | "sample" | "sample_local";
 
+/** Where a PDF is made: the analysis, the WhatsApp-to-PDF tool or court. */
+type PdfPlace = "analyzer" | "pdf_tool" | "court";
+type PdfFileType =
+  "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat";
+
 /**
  * Standalone Tools (/tools/* and ToolDropzone)
  */
@@ -456,6 +468,17 @@ export const analyticsTools = {
       value: String(value),
       pro,
     });
+  },
+  /**
+   * A tab opened in the WhatsApp-to-PDF tool: one of the settings ("look",
+   * "design", "content") or of the preview ("chat", "cover").
+   */
+  pdfToolTab(mode: "settings" | "preview", step: string) {
+    trackEvent("pdf_tool_tab", { mode, step });
+  },
+  /** The design was set back to how it starts. */
+  pdfDesignReset() {
+    trackEvent("pdf_design_reset");
   },
   /** The "Pro design is in the full PDF" note was shown, and where. */
   pdfProNote(where: "panel" | "download") {
@@ -500,8 +523,8 @@ export const analyticsTools = {
     });
   },
   /** The Print button printed the PDF, the free preview or the whole chat. */
-  pdfPrint(full: boolean) {
-    trackEvent("pdf_print", { full });
+  pdfPrint(full: boolean, where?: PdfPlace) {
+    trackEvent("pdf_print", { full, where });
   },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
@@ -601,12 +624,14 @@ export const analyticsTools = {
     preview: boolean;
     ranOn: "local" | "cloud";
     question: string;
+    reopened: boolean;
   }) {
     trackEvent("ai_reading_rated", {
       rating: rating.rating,
       preview: rating.preview,
       ran_on: rating.ranOn,
       ai_question: rating.question,
+      reopened: rating.reopened,
     });
   },
 
@@ -616,12 +641,14 @@ export const analyticsTools = {
     preview: boolean;
     ranOn: "local" | "cloud";
     question: string;
+    reopened: boolean;
   }) {
     trackEvent("ai_reading_rated_reason", {
       reason: rating.reason,
       preview: rating.preview,
       ran_on: rating.ranOn,
       ai_question: rating.question,
+      reopened: rating.reopened,
     });
   },
 
@@ -629,13 +656,49 @@ export const analyticsTools = {
    * A reading came on screen: the free preview (with how many cards it left
    * out) or the full one, and whether it is the re-run after subscribing.
    */
-  aiReportViewed(mode: AiMode, afterUpgrade: boolean, sectionsLocked: number) {
+  aiReportViewed(
+    mode: AiMode,
+    afterUpgrade: boolean,
+    sectionsLocked: number,
+    arm?: string | null,
+  ) {
     trackEvent("ai_report_viewed", {
       ai_mode: mode,
       preview: mode === "preview",
       after_upgrade: afterUpgrade,
       sections_locked: sectionsLocked,
+      // The preview test's group (utils/ai/previewTest.js), on a preview.
+      arm: arm ?? undefined,
     });
+  },
+
+  /**
+   * The visitor's group in the AI preview test (utils/ai/previewTest.js):
+   * kept as the user property `ai_preview_test`, and sent as an event when
+   * it is first drawn.
+   */
+  aiPreviewTest(test: string, arm: string, assigned: boolean) {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_preview_test: arm });
+    if (assigned) trackEvent("ai_preview_test_assigned", { test, arm });
+  },
+
+  /**
+   * A message a reading quotes, opened in the chat. `section`: answer,
+   * dynamics, topics or highlights.
+   */
+  aiReadingQuoteOpen(section: string) {
+    trackEvent("ai_reading_quote_open", { section });
+  },
+
+  /** "Ask the coach" in a reading's next steps: the coach opens, asked. */
+  aiReadingCoachStep() {
+    trackEvent("ai_reading_coach_step", {});
+  },
+
+  /** "Remind me in 4 weeks" in a reading's next steps, with the number watched. */
+  aiReadingRemind(badge: string) {
+    trackEvent("ai_reading_remind", { badge });
   },
 
   /** The end of that reading scrolled into view. */
@@ -724,6 +787,68 @@ export const analyticsTools = {
    */
   aiCoachSuggestionClick(mode: "local" | "cloud", suggestion: string) {
     trackEvent("ai_coach_suggestion_click", { ai_mode: mode, suggestion });
+  },
+
+  /**
+   * /tools/what-to-reply without an export: the visitor started typing or
+   * pasting into the paste box, once per page view. Never the text.
+   */
+  replyPasteStart() {
+    trackEvent("reply_paste_start");
+  },
+
+  /**
+   * The paste box showed something: a reply, a decline or support
+   * resources. Whether there was a draft, never the text.
+   */
+  replyPasteShown(outcome: "answer" | "safety" | "decline", draft: boolean) {
+    trackEvent("reply_paste_shown", { outcome, has_draft: draft });
+  },
+
+  /**
+   * The "upload the whole chat instead?" question before a pasted reply,
+   * and where it led: `shown`; `no` or `closed` (the reply is made);
+   * `yes` (the upload flow opens); `upload_closed` (flow closed with no
+   * chat, so the reply is made); `chat_read` (a chat was read, on to the
+   * coach); `left` (the page was left with the question or flow open).
+   */
+  replyPasteUpsell(
+    action:
+      | "shown"
+      | "no"
+      | "closed"
+      | "yes"
+      | "upload_closed"
+      | "chat_read"
+      | "left"
+      // The upload offered again under a reply
+      | "again",
+    draft: boolean,
+  ) {
+    trackEvent("reply_paste_upsell", { action, has_draft: draft });
+  },
+
+  /** Who the message is from, picked under a reply. Never the text. */
+  replyFor(replyFor: string, mode: "paste" | "chat") {
+    trackEvent("reply_for", { for: replyFor, mode });
+  },
+
+  /** The suggested reply was copied. Whether there was a draft, never the text. */
+  replyPasteCopy(draft: boolean) {
+    trackEvent("reply_paste_copy", { has_draft: draft });
+  },
+
+  /**
+   * What should I reply? with the whole chat: the coach showed an answer,
+   * a decline or support resources. Like reply_paste_shown, never the text.
+   */
+  replyChatShown(outcome: "answer" | "safety" | "decline") {
+    trackEvent("reply_chat_shown", { outcome });
+  },
+
+  /** What should I reply? with the whole chat: the reply was copied. */
+  replyChatCopy() {
+    trackEvent("reply_chat_copy");
   },
 
   /** A cited message was opened in the chat view. */
@@ -819,11 +944,18 @@ export const analyticsTools = {
       | "wrapped"
       // The home page's feature row: to its charts section
       | "charts"
+      // What should I reply?: its whole-chat mode, and the chat open from
+      // earlier offered in paste mode
+      | "whole_chat"
+      | "saved_chat"
       | "other",
+    /** The AI preview test's group, for a subscribe from a preview. */
+    arm?: string | null,
   ) {
     trackEvent("tool_cta_click", {
       tool_name: toolName,
       cta_type: ctaType,
+      arm: arm ?? undefined,
     });
   },
 };
@@ -945,10 +1077,12 @@ export const analyticsChat = {
       | "pdf_full_chat"
       | "chart_image",
     chartName?: string,
+    where?: PdfPlace,
   ) {
     trackEvent("file_download", {
       file_type: fileType,
       chart_name: chartName,
+      where,
     });
   },
 
@@ -958,11 +1092,7 @@ export const analyticsChat = {
    * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
    * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
    */
-  pdfScriptUnsupported(
-    where: "analyzer" | "pdf_tool" | "court",
-    scripts: string[],
-    messenger?: string,
-  ) {
+  pdfScriptUnsupported(where: PdfPlace, scripts: string[], messenger?: string) {
     trackEvent("pdf_script_unsupported", {
       where,
       pdf_scripts: scripts.join(",") || "unknown",
@@ -970,22 +1100,70 @@ export const analyticsChat = {
     });
   },
 
-  /** The PDF was built and handed to the browser to save. */
+  /**
+   * The PDF was built and handed to the browser to save. On iPhone it still
+   * takes a second tap: see pdfHandedOver.
+   */
   pdfGenerated(
-    fileType: "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat",
+    fileType: PdfFileType,
     /** The chat tool's design, which shows what ends up in real PDFs. */
-    design?: { style: string; font: string; paper: string; pro: boolean },
+    design?: {
+      style: string;
+      font: string;
+      paper: string;
+      pro: boolean;
+      /** "none", "photo" or the pattern's name. */
+      background: string;
+      book: boolean;
+      customCover: boolean;
+      avatars: boolean;
+      analysis: boolean;
+    },
+    build: { where?: PdfPlace; durationMs?: number } = {},
   ) {
     trackEvent("pdf_generated", {
       file_type: fileType,
+      where: build.where,
+      duration_ms:
+        build.durationMs === undefined
+          ? undefined
+          : Math.round(build.durationMs),
       ...(design
         ? {
             pdf_style: design.style,
             pdf_font: design.font,
             pdf_paper: design.paper,
             pdf_pro_design: design.pro,
+            pdf_background: design.background,
+            pdf_book: design.book,
+            pdf_custom_cover: design.customCover,
+            pdf_avatars: design.avatars,
+            pdf_analysis: design.analysis,
           }
         : {}),
+    });
+  },
+
+  /** iPhone and iPad: the finished PDF was tapped a second time, to save it. */
+  pdfHandedOver(fileType: PdfFileType, where: PdfPlace) {
+    trackEvent("pdf_handed_over", { file_type: fileType, where });
+  },
+
+  /**
+   * The PDF could not be made. `step` is where: preparing, charts or pages.
+   * Only the error's type is sent; its message stays in Sentry.
+   */
+  pdfFailed(details: {
+    where: PdfPlace;
+    job: string | null;
+    step: string | null;
+    reason: string;
+  }) {
+    trackEvent("pdf_failed", {
+      where: details.where,
+      mode: details.job,
+      step: details.step,
+      reason: details.reason,
     });
   },
 };
@@ -1124,9 +1302,12 @@ export const analyticsWrapped = {
     trackEvent("wrapped_guess", { question, correct });
   },
 
-  /** The made-up chat's story, opened from the landing page. */
-  sampleOpened() {
-    trackEvent("wrapped_sample_opened");
+  /**
+   * The made-up chat's story, opened from the landing page: with the button
+   * in the upload box, or by tapping the story cards next to it.
+   */
+  sampleOpened(from: "button" | "cards") {
+    trackEvent("wrapped_sample_opened", { from });
   },
 
   /**

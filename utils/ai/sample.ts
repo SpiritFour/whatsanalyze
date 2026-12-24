@@ -17,6 +17,8 @@ import { AI_QUESTIONS } from "~/utils/ai/questions";
 // for copies of the site cached before then: they still fetch it. It can go
 // once those have updated, after January 2027.
 export const SAMPLE_CHAT_URL = "/sample/chat.txt";
+/** The share picture of its cloud readings, drawn once on the dev project. */
+export const SAMPLE_PICTURE_URL = "/sample/ai/picture.jpg";
 export const SAMPLE_CHAT_NAME = "Sample WhatsApp Chat (Emma & Leo)";
 
 export interface SampleCoachTurn {

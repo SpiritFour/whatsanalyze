@@ -1,0 +1,255 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+
+const origin = "https://shop.example.test";
+export const emulator = /^127\.0\.0\.1:\d+$/.test(
+  process.env.FIRESTORE_EMULATOR_HOST || "",
+);
+
+// No credentials and no production endpoints, even if a mock is missing.
+Object.assign(process.env, {
+  GCLOUD_PROJECT: "demo-refunds",
+  FIRESTORE_EMULATOR_HOST: emulator
+    ? process.env.FIRESTORE_EMULATOR_HOST
+    : "127.0.0.1:1",
+  ONE_TIME_PRICE_ID: "price_pdf",
+  PRO_PRICE_ID: "price_pro",
+  ULTRA_PRICE_ID: "price_ultra",
+  EMAIL_BASE_URL: origin,
+  ALLOWED_ORIGINS: origin,
+  SEND_CONFIRMATION_EMAIL: "true",
+  STRIPE_WEBHOOK_SECRET: "offline-only",
+  SMTP_PASSWORD: "mock-transport-only",
+});
+
+function sale(kind = "pdf") {
+  const suffix = randomUUID().replaceAll("-", "");
+  const pdf = kind === "pdf";
+  const created = Math.floor(Date.now() / 1000);
+  const email = `buyer${suffix}@example.test`;
+  const amount = 1234;
+  const customer = pdf ? null : "cus_" + suffix;
+  const subscription = pdf ? null : "sub_" + suffix;
+  const charge = {
+    id: "ch_" + suffix,
+    customer,
+    amount,
+    amount_captured: amount,
+    amount_refunded: 0,
+    currency: "eur",
+    created,
+    paid: true,
+    captured: true,
+    livemode: false,
+    status: "succeeded",
+    payment_intent: "pi_" + suffix,
+    disputed: false,
+    refunded: false,
+    payment_method_details: { type: "card" },
+    payment_method: "pm_" + suffix,
+  };
+  const pi = {
+    id: charge.payment_intent,
+    amount,
+    amount_received: amount,
+    currency: "eur",
+    customer,
+    status: "succeeded",
+    latest_charge: charge,
+    payment_method: charge.payment_method,
+    payment_method_types: ["card"],
+    livemode: false,
+  };
+  const invoice = {
+    id: "in_" + suffix,
+    status: "paid",
+    billing_reason:
+      kind === "renewal" ? "subscription_cycle" : "subscription_create",
+    amount_paid: amount,
+    amount_due: amount,
+    created,
+    currency: "eur",
+    customer_email: email,
+    customer,
+    livemode: false,
+    parent: { subscription_details: { subscription } },
+    lines: {
+      has_more: false,
+      data: [{ pricing: { price_details: { price: "price_pro" } } }],
+    },
+  };
+  const payment = {
+    invoice: invoice.id,
+    payment: { type: "payment_intent", payment_intent: pi.id },
+    status: "paid",
+    amount_paid: amount,
+    currency: "eur",
+    livemode: false,
+  };
+  const session = {
+    id: "cs_" + suffix,
+    created,
+    success_url: origin + "/de/subscribe/",
+    mode: pdf ? "payment" : "subscription",
+    customer,
+    customer_details: { email },
+    payment_intent: pdf ? pi.id : null,
+    invoice: pdf ? null : kind === "renewal" ? "in_first" : invoice.id,
+    subscription,
+    line_items: {
+      data: [{ price: { id: pdf ? "price_pdf" : "price_pro" } }],
+      has_more: false,
+    },
+    status: "complete",
+    payment_status: "paid",
+    amount_total: amount,
+    currency: "eur",
+    livemode: false,
+  };
+  const source = pdf ? session.id : invoice.id;
+  const refunds = [];
+  const calls = [];
+  const stripe = {
+    checkout: {
+      sessions: {
+        retrieve: async () => session,
+        list: async () => ({ data: [session], has_more: false }),
+      },
+    },
+    invoices: { retrieve: async () => invoice },
+    invoicePayments: {
+      list: async () => ({ data: [payment], has_more: false }),
+    },
+    paymentIntents: { retrieve: async () => pi },
+    refunds: {
+      list: async () => ({ data: refunds, has_more: false }),
+      retrieve: async (id) => refunds.find((r) => r.id === id),
+      create: async (params, options) => {
+        calls.push({ params, options });
+        const refund = {
+          id: "re_" + suffix,
+          object: "refund",
+          ...params,
+          currency: "eur",
+          payment_intent: pi.id,
+          status: "pending",
+        };
+        refunds.push(refund);
+        return refund;
+      },
+    },
+  };
+  return {
+    stripe,
+    source,
+    customer,
+    subscription,
+    charge,
+    invoice,
+    payment,
+    session,
+    pi,
+    email,
+    refunds,
+    calls,
+  };
+}
+
+export const cardSettings = {
+  accountId: "acct_synthetic",
+  livemode: false,
+  inbox: "radar@example.test",
+  plainCardLiability: "merchant",
+};
+
+export const bothSettings = { ...cardSettings, linkCardLiability: "merchant" };
+
+export function warnedLink(form = "direct", kind = "pdf", amount = 1000) {
+  const f = warnedSale(kind, amount);
+  const link = { funding_source_group: "lfsg_000" };
+  if (form === "wallet") {
+    f.card.wallet = { type: "link", link, dynamic_last4: null };
+  } else {
+    assert.equal(form, "direct");
+    link.country = "DE";
+    f.charge.payment_method_details = { type: "link", link };
+    f.pi.payment_method_types.push("link");
+  }
+  return { ...f, link };
+}
+
+export function warnedSale(kind = "pdf", amount = 1000) {
+  const f = sale(kind);
+  const { charge, session, pi, stripe, payment, invoice } = f;
+  // Represent a payment after the emulator's latest settings change.
+  charge.created += 2;
+  session.amount_total =
+    invoice.amount_paid =
+    invoice.amount_due =
+    payment.amount_paid =
+    pi.amount =
+    pi.amount_received =
+    charge.amount =
+    charge.amount_captured =
+      amount;
+  charge.payment_method_details.card = {
+    brand: "visa",
+    network: "visa",
+    funding: "credit",
+    wallet: null,
+    three_d_secure: null,
+    network_token: { used: false },
+  };
+  const warning = {
+    id: "issfr_" + pi.id.slice(3),
+    object: "radar.early_fraud_warning",
+    actionable: true,
+    created: charge.created,
+    charge: charge.id,
+    payment_intent: pi.id,
+    livemode: false,
+  };
+  const event = {
+    id: "evt_" + pi.id.slice(3),
+    object: "event",
+    api_version: "2025-11-17.clover",
+    type: "radar.early_fraud_warning.created",
+    livemode: false,
+    data: { object: { ...warning } },
+  };
+  const list = (...data) => ({ data, has_more: false });
+  stripe.accounts = {
+    retrieve: async (account) => {
+      assert.equal(account, null);
+      return { id: cardSettings.accountId };
+    },
+  };
+  stripe.radar = { earlyFraudWarnings: { retrieve: async () => warning } };
+  stripe.checkout.sessions.list = async (q) => {
+    if (q.subscription) {
+      assert.equal(
+        q.subscription,
+        invoice.parent.subscription_details.subscription,
+      );
+      return list(session);
+    }
+    assert.equal(q.payment_intent, pi.id);
+    return kind === "pdf" ? list(session) : list();
+  };
+  stripe.invoicePayments.list = async (q) => {
+    if (q.invoice) assert.equal(q.invoice, invoice.id);
+    else
+      assert.deepEqual(q.payment, {
+        type: "payment_intent",
+        payment_intent: pi.id,
+      });
+    return kind === "pdf" ? list() : list(payment);
+  };
+  stripe.disputes = {
+    list: async (q) => {
+      assert.equal(q.charge, charge.id);
+      return list();
+    },
+  };
+  return { ...f, event, warning, card: charge.payment_method_details.card };
+}

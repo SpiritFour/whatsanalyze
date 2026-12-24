@@ -4,6 +4,8 @@
  * before it lands in HTML.
  */
 
+export const SUPPORT = "support@whatsanalyze.com";
+
 export type MailMessage = { subject: string; text: string; html: string };
 
 export const escapeHtml = (value: unknown): string =>
@@ -52,6 +54,27 @@ export function subscriptionConfirmationMessage(
       <p>Best regards,<br/>WhatsAnalyze Team</p>
     </body></html>`,
     text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team`,
+  };
+}
+
+/** "Forgot your subscription ID?" on /subscribe: the ID and the login link again. */
+export function subscriptionIdMessage(d: {
+  loginUrl: string;
+  subscriptionId: string;
+}): MailMessage {
+  const url = escapeHtml(d.loginUrl);
+  const id = escapeHtml(d.subscriptionId);
+  return {
+    subject: "Your Subscription ID - WhatsAnalyze Pro",
+    html: `<html><body>
+      <p>Here is your WhatsAnalyze subscription, as asked for on our website.</p>
+      <p><a href="${url}">Open your account</a></p>
+      <p><small>If the link doesn't work, copy and paste this URL into your browser:<br/>${url}</small></p>
+      <p>Subscription ID: ${id}</p>
+      <p>If you didn't ask for this, you can ignore this email.</p>
+      <p>Best regards,<br/>WhatsAnalyze Team</p>
+    </body></html>`,
+    text: `Here is your WhatsAnalyze subscription, as asked for on our website.\n\nOpen your account: ${d.loginUrl}\n\nSubscription ID: ${d.subscriptionId}\n\nIf you didn't ask for this, you can ignore this email.\n\nBest regards,\nWhatsAnalyze Team`,
   };
 }
 

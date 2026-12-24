@@ -3,6 +3,8 @@ import {
   citationSegments,
   messageId,
   messageIndex,
+  momentMessages,
+  readingQuotes,
   sentIds,
   withoutCitations,
 } from "./citations";
@@ -91,5 +93,85 @@ describe("citationSegments", () => {
       cited: [],
       dropped: 0,
     });
+  });
+});
+
+describe("readingQuotes", () => {
+  const chat = [
+    { date: new Date(2026, 0, 1, 12, 0), author: "Anna", message: "hi" },
+    { date: new Date(2026, 0, 1, 12, 5), author: "Ben", message: "hey Anna" },
+    {
+      date: new Date(2026, 0, 2, 9, 0),
+      author: "Anna",
+      message: "x".repeat(400),
+    },
+  ];
+
+  it("shows the real message, with the real name, for every ID that was sent", () => {
+    const { digest, sources } = buildDigest(chat, 10_000, { ids: true });
+    expect(digest.transcript.split("\n")[1]).toMatch(
+      /^\[m1\] .* Person B: hey Person A$/,
+    );
+    const quotes = readingQuotes(
+      {
+        dynamics: [{ cites: ["m1", "m9"] }],
+        answerWhy: [{ cites: ["m2"] }],
+        highlightCites: [["m0"]],
+      },
+      sentIds(digest.transcript),
+      sources,
+    );
+    // m9 was never sent: the model made it up.
+    expect(Object.keys(quotes).sort()).toEqual(["m0", "m1", "m2"]);
+    expect(quotes.m1).toEqual({
+      author: "Ben",
+      text: "hey Anna",
+      t: chat[1].date.getTime(),
+    });
+    expect(quotes.m2.text.length).toBeLessThanOrEqual(240);
+  });
+
+  it("drops an ID the transcript didn't carry, even if the chat has it", () => {
+    const { sources } = buildDigest(chat, 10_000, { ids: true });
+    expect(
+      readingQuotes({ topics: [{ cites: ["m1"] }] }, new Set(["m0"]), sources),
+    ).toEqual({});
+  });
+});
+
+describe("the messages around the story's moments", () => {
+  const at = (h, author, message) => ({
+    date: new Date(2026, 0, 1, h),
+    author,
+    message,
+  });
+  const sources = [
+    at(1, "Ben", "hours before"),
+    at(10, "Anna", "you there?"),
+    at(11, "Ben", "I made you a key"),
+    at(12, "Anna", "I love it"),
+    at(20, "Ben", "much later"),
+  ];
+  const story = (...cites) => ({
+    timeline: { moments: cites.map((cite) => ({ cite })) },
+  });
+
+  it("come from the same conversation only, with the cited one marked", () => {
+    const all = new Set(["m2", "m4"]);
+    const { m2, m4 } = momentMessages(story("m2", "m4"), all, sources);
+    expect(m2.messages.map((m) => m.text)).toEqual([
+      "you there?",
+      "I made you a key",
+      "I love it",
+    ]);
+    expect(m2.messages[m2.at].author).toBe("Ben");
+    expect(m4).toMatchObject({ at: 0, messages: [{ text: "much later" }] });
+  });
+
+  it("are left out where the message wasn't sent, or a preview cut it", () => {
+    expect(momentMessages(story("m9", ""), new Set(["m2"]), sources)).toEqual(
+      {},
+    );
+    expect(momentMessages({}, new Set(), sources)).toEqual({});
   });
 });

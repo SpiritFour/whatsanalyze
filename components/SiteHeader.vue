@@ -66,6 +66,11 @@
             <AppIcon name="mdi-shield-lock-outline" size="20" />
           </button>
           <LazyLibraryPanel v-if="libraryPanel.open" />
+          <!-- Loaded only when asked for, so it costs other pages nothing. -->
+          <LazyFeedbackDialog
+            v-if="feedbackOpen"
+            @close="feedbackOpen = false"
+          />
           <!-- "Which chat?" for an export holding several (Signal's). -->
           <ChatChooser />
           <!-- "Which one is you?" after an upload or a saved chat. -->
@@ -104,6 +109,13 @@
         <AppIcon v-if="link.icon" :name="link.icon" size="18" />
         {{ link.label }}
       </NuxtLink>
+      <button
+        type="button"
+        class="site-header__mobile-link site-header__mobile-link--support"
+        @click="writeUs"
+      >
+        {{ $t("writeUs") }}
+      </button>
     </nav>
   </header>
 </template>
@@ -114,6 +126,7 @@ import { storeToRefs } from "pinia";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
+import { useFeedback } from "~/composables/useFeedback";
 import { useLibrary } from "~/composables/useLibrary";
 import {
   getSupportedMessenger,
@@ -145,6 +158,13 @@ const {
 } = useLibrary();
 
 const menuOpen = ref(false);
+const { feedbackOpen, openFeedback } = useFeedback();
+
+/** From the phone's menu, which would stay open behind the dialog. */
+function writeUs() {
+  menuOpen.value = false;
+  openFeedback();
+}
 
 /** Which of the three products the reader is in right now. */
 const currentProduct = computed(() => {
@@ -483,6 +503,15 @@ watch(
   font-weight: 600;
   color: $wa-ink-invert-muted;
   text-decoration: none;
+
+  // "Write us" opens a dialog, so it is a button.
+  &:is(button) {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
 
   &:hover {
     background: $wa-surface-dark-raised;

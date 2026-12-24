@@ -50,16 +50,8 @@
       "subtitle": "Die Geschichte deiner Beziehungen - erzählt durch deine WhatsApp-Chats",
       "usedBy": "Bereits von Tausenden genutzt.",
       "english": {
-        "tagline": "{year} WhatsApp Wrapped ist da",
         "headline": "Dein Chat, erzählt wie eine Geschichte",
-        "descriptionMobile": "Mach aus einem WhatsApp-Export eine Story zum Durchtippen: wer mehr schreibt, euer Texting-Alter, die Rollen im Chat und eine Karte für deinen Status. Deine Nachrichten verlassen nie den Browser.",
-        "descriptionDesktop": "Mach aus einem WhatsApp-Export eine Story zum Durchtippen, wie dein eigener privater Jahresrückblick. Rate, wer mehr schreibt, finde euer Texting-Alter heraus und wer die Nachteule ist, und poste die Karte in deinem Status. Alles wird auf deinem Gerät berechnet; deine Nachrichten verlassen nie den Browser.",
-        "highlights": [
-          "Privatsphäre by Design",
-          "Karten für deinen Status",
-          "Verschlüsselte Teil-Links",
-          "Nur auf deinem Gerät gespeichert"
-        ]
+        "descriptionDesktop": "Mach aus einem WhatsApp-Export eine Story zum Durchtippen, wie dein eigener privater Jahresrückblick. Rate, wer mehr schreibt, finde euer Texting-Alter heraus und wer die Nachteule ist, und poste die Karte in deinem Status. Alles wird auf deinem Gerät berechnet; deine Nachrichten verlassen nie den Browser."
       }
     },
     "sections": {

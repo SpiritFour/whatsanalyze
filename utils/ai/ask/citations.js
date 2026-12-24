@@ -132,3 +132,86 @@ export const checkedReply = (reply, sent) =>
     )
     .join("")
     .replace(/^ /, "");
+
+/** Messages of the chat shown around one of the story's moments. */
+const MOMENT_BEFORE = 1;
+const MOMENT_AFTER = 3;
+/** Further apart than this, they aren't the same conversation. */
+const MOMENT_GAP_MS = 3 * 60 * 60 * 1000;
+
+/** The longest quote a reading keeps of a message. */
+const MAX_QUOTE_CHARS = 240;
+
+/** Every message ID a reading cites, in the order it shows them. */
+export function readingCites(insights) {
+  const all = [
+    ...(insights?.answerWhy ?? []).flatMap((w) => w.cites ?? []),
+    ...(insights?.dynamics ?? []).flatMap((d) => d.cites ?? []),
+    ...(insights?.topics ?? []).flatMap((d) => d.cites ?? []),
+    ...(insights?.highlightCites ?? []).flat(),
+  ];
+  return [...new Set(all)];
+}
+
+/**
+ * The messages a reading quotes, by ID, as the chat has them: real names,
+ * the real text. Only IDs that were sent (`sent`) count. Kept with the
+ * report, so a saved reading or a share link shows them without the chat.
+ *
+ * @param {object} insights a reading with `cites`
+ * @param {Set<string>} sent the IDs its transcript carried
+ * @param {{ author: string, message: string, date: Date }[]} sources
+ *   buildDigest's `sources`: the chat message behind each ID
+ * @returns {Record<string, { author: string, text: string, t: number }>}
+ */
+export function readingQuotes(insights, sent, sources) {
+  const quotes = {};
+  for (const id of readingCites(insights)) {
+    const source = sent.has(id) ? sources[messageIndex(id)] : undefined;
+    if (source) quotes[id] = quoteOf(source);
+  }
+  return quotes;
+}
+
+/** A chat message as a reading keeps it. */
+function quoteOf(source) {
+  const text = String(source.message ?? "")
+    .replace(/‎/g, "")
+    .trim();
+  return {
+    author: source.author,
+    text:
+      text.length > MAX_QUOTE_CHARS
+        ? `${text.slice(0, MAX_QUOTE_CHARS - 1)}…`
+        : text,
+    t: new Date(source.date).getTime(),
+  };
+}
+
+/**
+ * The messages around each of the story's moments, by the ID it cites: what
+ * the timeline opens. `at` is the cited one's place among them.
+ *
+ * @returns {Record<string, { at: number,
+ *   messages: { author: string, text: string, t: number }[] }>}
+ */
+export function momentMessages(insights, sent, sources) {
+  const out = {};
+  for (const { cite } of insights?.timeline?.moments ?? []) {
+    const i = sent.has(cite) ? messageIndex(cite) : -1;
+    if (!sources[i]) continue;
+    const near = (j) =>
+      sources[j] &&
+      Math.abs(new Date(sources[j].date) - new Date(sources[i].date)) <
+        MOMENT_GAP_MS;
+    let from = i;
+    let to = i;
+    while (i - from < MOMENT_BEFORE && near(from - 1)) from -= 1;
+    while (to - i < MOMENT_AFTER && near(to + 1)) to += 1;
+    out[cite] = {
+      at: i - from,
+      messages: sources.slice(from, to + 1).map(quoteOf),
+    };
+  }
+  return out;
+}

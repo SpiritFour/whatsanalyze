@@ -1,8 +1,8 @@
-diff --git a/dist/shared/error-CGhV1ebk.mjs b/dist/shared/error-CGhV1ebk.mjs
+diff --git a/dist/shared/error-CLo6EJKG.mjs b/dist/shared/error-CLo6EJKG.mjs
 index c213acd8e3e5c75912063645424627969acc6110..0985911686f0059586d5c0b435c2e424f69231f4 100644
---- a/dist/shared/error-CGhV1ebk.mjs
-+++ b/dist/shared/error-CGhV1ebk.mjs
-@@ -58,8 +58,9 @@ function aggregateBindingErrorsIntoJsError(rawErrors) {
+--- a/dist/shared/error-CLo6EJKG.mjs
++++ b/dist/shared/error-CLo6EJKG.mjs
+@@ -62,8 +62,9 @@ function aggregateBindingErrorsIntoJsError(rawErrors) {
  	});
  	return wrapper;
  }
@@ -13,7 +13,7 @@ index c213acd8e3e5c75912063645424627969acc6110..0985911686f0059586d5c0b435c2e424
  	let s = "";
  	if (e.plugin) s += `[plugin ${e.plugin}]`;
  	const id = e.id ?? e.loc?.file;
-@@ -72,9 +73,10 @@ function getErrorMessage(e) {
+@@ -76,9 +77,10 @@ function getErrorMessage(e) {
  	s += message;
  	if (e.frame) s = joinNewLine(s, e.frame);
  	if (e.stack) s = joinNewLine(s, e.stack.replace(message, ""));

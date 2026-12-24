@@ -3,8 +3,6 @@ title: "從 WhatsApp 切換到 Signal"
 description: "改用 Signal，帶走你的群組聊天，並把你的 WhatsApp 聊天紀錄保存為 PDF。"
 ---
 
-![](https://whatsanalyze.com/whatsapp-vs-signal.jpg)
-
 準備好改用真正重視隱私的通訊軟體了嗎？Signal 就是最好的選擇。連[愛德華·史諾登每天都在用](https://www.signal.org/)！
 
 #### Signal 提供的功能：

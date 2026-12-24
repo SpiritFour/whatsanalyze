@@ -29,7 +29,8 @@
       :multiple="multiple"
       :loading="loading"
       :title="titleKey"
-      :cta="ctaKey"
+      :cta="cta || ctaKey"
+      :offer-sample="offerSample"
       :current="currentChat"
       :error="errorMessage ?? ''"
       :messenger="messenger"
@@ -38,6 +39,7 @@
       @files="handleFiles"
       @sample="loadSampleChat"
       @open="openSaved"
+      @dismiss="emit('dismiss')"
     >
     </ChatUploadBox>
 
@@ -114,12 +116,21 @@ interface Props {
   // The box's title as a translation key, for a page that asks its own
   // question of a tool (who texts first, with the inactivity numbers).
   title?: string;
+  // The button's text as a translation key, likewise.
+  cta?: string;
+  // Off where the sample chat has nothing to show (it has no voice notes).
+  offerSample?: boolean;
+  // "Which one is you?" also offers "I'm not in this chat" (What should I
+  // reply? helps with chats the reader isn't in).
+  notInChat?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   multiple: false,
   messenger: "whatsapp",
+  notInChat: false,
+  offerSample: true,
 });
 
 const inChatHero = inject("chatHero", false);
@@ -147,6 +158,8 @@ const emit = defineEmits<{
   (e: "reset"): void;
   /** The reader, answered after the chat went on screen. */
   (e: "me", name: string): void;
+  /** The upload flow closed by the visitor, with no chat. */
+  (e: "dismiss"): void;
 }>();
 /* eslint-enable no-unused-vars */
 
@@ -313,7 +326,12 @@ async function processInput(
     );
     if (track && !sample && !me) {
       whoAreYou.askBehind(
-        { ...who, chatId: knownId ?? kept, surface },
+        {
+          ...who,
+          chatId: knownId ?? kept,
+          surface,
+          outsider: props.notInChat,
+        },
         (name) => emit("me", name),
       );
     }
@@ -535,8 +553,9 @@ async function openSaved(opened: OpenedChat) {
     saveChatSession(opened);
     void library.setLastTool(opened.chat.id, toolPath);
     if (!me) {
-      whoAreYou.askBehind({ ...who, chatId: opened.chat.id, surface }, (name) =>
-        emit("me", name),
+      whoAreYou.askBehind(
+        { ...who, chatId: opened.chat.id, surface, outsider: props.notInChat },
+        (name) => emit("me", name),
       );
     }
   } catch (err) {

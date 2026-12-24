@@ -50,16 +50,8 @@
       "subtitle": "La storia delle tue relazioni, raccontata dai tuoi dati chat di WhatsApp",
       "usedBy": "Usato da migliaia di persone.",
       "english": {
-        "tagline": "È arrivato WhatsApp Wrapped {year}",
         "headline": "La tua chat, raccontata come una storia",
-        "descriptionMobile": "Trasforma un'esportazione di WhatsApp in una storia da scorrere a tocchi: chi scrive di più, la vostra età da chat, i ruoli della chat e una card per il tuo stato. I tuoi messaggi non lasciano mai il browser.",
-        "descriptionDesktop": "Trasforma un'esportazione di WhatsApp in una storia da scorrere a tocchi, come il tuo riepilogo privato dell'anno. Indovina chi scrive di più, scopri la vostra età da chat e chi è il gufo notturno, poi pubblica la card nel tuo stato. Tutto viene calcolato sul tuo dispositivo; i tuoi messaggi non lasciano mai il browser.",
-        "highlights": [
-          "Privacy by design",
-          "Card per il tuo stato",
-          "Link di condivisione crittografati",
-          "Salvato solo sul tuo dispositivo"
-        ]
+        "descriptionDesktop": "Trasforma un'esportazione di WhatsApp in una storia da scorrere a tocchi, come il tuo riepilogo privato dell'anno. Indovina chi scrive di più, scopri la vostra età da chat e chi è il gufo notturno, poi pubblica la card nel tuo stato. Tutto viene calcolato sul tuo dispositivo; i tuoi messaggi non lasciano mai il browser."
       }
     },
     "sections": {

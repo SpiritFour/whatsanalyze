@@ -3,8 +3,6 @@ title: מעבר מ-WhatsApp ל-Signal
 description: עברו ל-Signal, קחו איתכם את קבוצות הצ'אט ושמרו את היסטוריית ה-WhatsApp שלכם כ-PDF.
 ---
 
-![](https://whatsanalyze.com/whatsapp-vs-signal.jpg)
-
 מוכנים להשתמש במסנג'ר אמיתי שמתמקד בפרטיות? Signal הוא הדרך לעשות את זה. אפילו [אדוארד סנודן משתמש בו מדי יום](https://www.signal.org/)!
 
 #### מה Signal מציע:
