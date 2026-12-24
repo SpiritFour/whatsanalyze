@@ -695,7 +695,10 @@
         "withLinkNote": "게시물을 보는 사람은 누구나 이름과 메시지를 포함한 스토리를 열 수 있어요.",
         "linkCopiedHint": "iPhone에서는 공유할 때 링크가 복사돼요. 이미지 아래에 붙여 넣으세요.",
         "linkCopiedPaste": "링크를 복사했어요. 이미지 아래에 붙여 넣으세요.",
+        "sendLink": "이제 링크 보내기",
         "makeYours": "나만의 Wrapped 만들기",
+        "yourTurn": "이제 여러분 차례예요. 어떤 채팅이 가장 놀라울까요?",
+        "phoneOnly": "WhatsApp 채팅은 휴대폰에서만 내보낼 수 있어요. 채팅이 있는 휴대폰에서 이 링크를 여세요.",
         "sampleNote": "샘플 채팅이었어요. 여러분의 채팅은 내보내기 한 번이면 준비돼요.",
         "shareText": "우리의 WhatsApp Wrapped {year} 👀 당신의 것도 만들어 보세요:",
         "linkText": "우리 채팅을 Wrapped로 만들었어요 👀 누가 더 많이 보내는지 맞혀 볼래요?",
@@ -823,6 +826,9 @@
     "description": "무료 WhatsApp Wrapped {year}: 탭하며 넘겨 보는 채팅 정리. 누가 더 많이 보내는지, 문자 나이, 역할, 연속 대화 기록과 가장 많이 쓴 이모지를 공유 카드로 만나 보세요. 브라우저에서 실행돼요.",
     "resultsTitle": "나의 WhatsApp Wrapped 스토리",
     "resultsDescription": "개인화된 WhatsApp Wrapped 한 해 돌아보기 스토리를 확인하세요.",
+    "shareTitle": "당신을 위한 WhatsApp Wrapped 👀",
+    "shareDescription": "탭하며 채팅의 한 해를 넘겨 보세요. 누가 더 많이 보내는지, 문자 나이, 각자의 역할까지. 나만의 Wrapped도 무료로 만들어 보세요.",
+    "shareImageAlt": "WhatsApp Wrapped: 탭하며 넘겨 보는 채팅의 한 해",
     "h1": "WhatsApp Wrapped {year}"
   },
   "wrappedFaq": {

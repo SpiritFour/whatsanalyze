@@ -68,7 +68,7 @@ const fakeShareSheet = async (page) => {
  * sharer's group in the picture test (the suite's: `ai`).
  */
 const STORY_LINK =
-  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)&ref=wp_ai_\1#\S+/;
+  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)&ref=wp2_ai_\1#\S+/;
 
 const openOwnStory = async (page) => {
   await withoutWrappedAi(page);
@@ -130,7 +130,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     // encrypted story is uploaded so the link opens
     expect(shared.text).toContain("I wrapped our chat");
     expect(shared.text).toMatch(STORY_LINK);
-    expect(shared.text).toContain("utm_content=picture&ref=wp_ai_picture#");
+    expect(shared.text).toContain("utm_content=picture&ref=wp2_ai_picture#");
     await expect.poll(() => docs.size).toBeGreaterThan(0);
 
     const events = await gaEvents(page);

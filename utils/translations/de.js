@@ -850,7 +850,6 @@ export default {
       "WhatsAnalyze ist keine Migrationsberatung und keine Kanzlei. Die Anforderungen unterscheiden sich je nach Land und Fall – klärt sie immer mit eurer Anwältin, eurem Anwalt oder der zuständigen Behörde.",
   },
   wrappedAiTeaser: {
-    text: "Wähle eine Frage und lade auf der nächsten Seite denselben Chat-Export hoch.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "Mehr als Zahlen? Die KI liest denselben Chat und sagt dir, wer sich mehr Mühe gibt, wie die Stimmung ist und was immer wieder Thema ist.",

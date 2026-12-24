@@ -464,7 +464,6 @@ export default {
     errorPortalFailed: "Impossible d'ouvrir le portail client.",
   },
   wrappedAiTeaser: {
-    text: "Choisissez une question, puis ajoutez le même export de la conversation à la page suivante.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "Envie de plus que des chiffres ? L'IA lit la même conversation et vous dit qui fait le plus d'efforts, quelle est l'ambiance et ce qui revient.",

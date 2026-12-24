@@ -2,7 +2,7 @@
  * The last slide of the reader's own Wrapped with the AI slides on
  * (`wrappedAi`): everything on one screen, and one button to share, which
  * opens the share screen on a phone and copies the link on a computer.
- * The slide as it is live is in wrapped-story.spec.js.
+ * The earlier slide, behind the switch, is in wrapped-story.spec.js.
  */
 const {
   EXAMPLE_CHAT,

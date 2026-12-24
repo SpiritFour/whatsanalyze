@@ -1,7 +1,8 @@
 <template>
   <!-- The upload box every page shares (components/ChatUploadBox.vue), with
        the chats saved on this device in it. Wrapped reads the file itself:
-       the story's worker, below. -->
+       the story's worker, below. `inPlace`: only its upload flow, over
+       somebody else's story, open at the export steps with no sample. -->
   <ChatUploadBox
     ref="box"
     input-id="dropzone-file"
@@ -13,9 +14,14 @@
     :loading="isLoading"
     :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"
     :messenger="messenger.id"
+    :offer-sample="!inPlace"
+    :flow-only="inPlace"
+    :flow-start="inPlace ? 2 : 1"
+    :flow-trigger="inPlace ? 'make_yours' : undefined"
     @files="openFiles"
     @sample="openSample('button')"
     @open="openSaved"
+    @dismiss="emit('dismiss')"
   >
   </ChatUploadBox>
 
@@ -80,6 +86,12 @@ import {
 const localePath = useLocalePath();
 const props = defineProps<{
   messenger: ReturnType<typeof getSupportedMessenger>;
+  /** Over somebody else's story: the upload flow alone (pages/wrapped/results.vue). */
+  inPlace?: boolean;
+}>();
+const emit = defineEmits<{
+  /** The upload flow closed with no chat. */
+  dismiss: [];
 }>();
 const { t } = useI18n();
 const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;

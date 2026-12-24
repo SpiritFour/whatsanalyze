@@ -779,7 +779,6 @@ export default {
       "WhatsAnalyze 並非移民顧問或律師事務所。各國和個案的要求不同 — 請務必與你的律師或相關機關確認。",
   },
   wrappedAiTeaser: {
-    text: "選一個問題，然後在下一頁加入同一份聊天匯出檔。",
     landingLead:
       "想要的不只是數字嗎？AI 會讀取同一段聊天，告訴你誰比較用心、整體氛圍如何，以及哪些話題一再出現。",
     landingLink: "AI WhatsApp 聊天分析工具",

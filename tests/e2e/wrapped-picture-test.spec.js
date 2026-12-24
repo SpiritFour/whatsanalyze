@@ -2,7 +2,7 @@
  * Wrapped's picture test (utils/wrapped/pictureTest.js): half of the readers
  * of their own story get the picture question, half don't and share the
  * plain card. Every shared link carries the sharer's group and what went out
- * (`ref=wp_<group>_<what>`), and a visitor who comes in on one keeps it, so
+ * (`ref=wp2_<group>_<what>`), and a visitor who comes in on one keeps it, so
  * "Make yours" and a new upload count for that share. The sample and a saved
  * chat opened again are no new Wrapped.
  */
@@ -47,7 +47,7 @@ const inGroup = (page, arm) =>
   page.addInitScript((arm) => {
     localStorage.setItem(
       "whatsanalyze_wrapped_test",
-      JSON.stringify({ test: "wrapped_picture_1", arm }),
+      JSON.stringify({ test: "wrapped_picture_2", arm }),
     );
   }, arm);
 
@@ -92,7 +92,7 @@ test.describe("Wrapped's picture test", () => {
       .toBe(1);
     const [shared] = await page.evaluate(() => window.__shared);
     expect(shared.text).toMatch(
-      /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=plain&ref=wp_control_plain#s=/,
+      /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=plain&ref=wp2_control_plain#s=/,
     );
     expect(calls).toHaveLength(0);
 
@@ -127,7 +127,7 @@ test.describe("Wrapped's picture test", () => {
     expect(
       (await gaEvents(page)).find((e) => e.name === "wrapped_test_assigned")
         .params,
-    ).toMatchObject({ test: "wrapped_picture_1", arm: "control" });
+    ).toMatchObject({ test: "wrapped_picture_2", arm: "control" });
 
     // The next story: the same group, not drawn again
     await openOwnStory(page);
@@ -186,7 +186,7 @@ test.describe("Wrapped's picture test", () => {
       await whatsapp.getAttribute("href"),
     ).searchParams.get("text");
     const storyUrl = message.match(/https?:\/\/\S+/)[0];
-    expect(storyUrl).toContain("&ref=wp_ai_link#");
+    expect(storyUrl).toContain("&ref=wp2_ai_link#");
     const popup = page.waitForEvent("popup");
     await whatsapp.click();
     await popup;
@@ -205,25 +205,29 @@ test.describe("Wrapped's picture test", () => {
       (await gaEvents(otherPerson)).find(
         (e) => e.name === "wrapped_results_viewed",
       ).params,
-    ).toMatchObject({ origin: "shared_link", share_ref: "wp_ai_link" });
+    ).toMatchObject({ origin: "shared_link", share_ref: "wp2_ai_link" });
 
     // "Make yours", counted for that share
     const makeYours = otherPerson.getByTestId("make-yours");
     await stepTo(otherPerson, makeYours);
     await makeYours.click();
-    await expect(otherPerson).toHaveURL(/\/wrapped\/$/);
+    // The upload opens over the story, at the export steps
+    await expect(otherPerson.getByTestId("upload-flow")).toBeVisible();
     expect(
       (await gaEvents(otherPerson)).find((e) => e.name === "wrapped_make_yours")
         .params,
-    ).toMatchObject({ from: "shared", share_ref: "wp_ai_link" });
+    ).toMatchObject({ from: "shared", share_ref: "wp2_ai_link" });
 
     // Their own upload: a new Wrapped, counted for that share, and their
     // story in their own group
     await otherPerson.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
-    await otherPerson.waitForURL(/wrapped\/results/);
+    // On a page of its own: the shared link's fragment is gone
+    await otherPerson.waitForURL(
+      (url) => /\/wrapped\/results/.test(url.pathname) && !url.hash,
+    );
     await expect(otherPerson.locator(".cover-names")).toHaveText("John & Jane");
     expect(await eventParams(otherPerson, "wrapped_uploaded")).toEqual([
-      expect.objectContaining({ share_ref: "wp_ai_link" }),
+      expect.objectContaining({ share_ref: "wp2_ai_link" }),
     ]);
     await expect.poll(() => ownView(otherPerson)).toBeTruthy();
     const view = await ownView(otherPerson);
@@ -236,15 +240,19 @@ test.describe("Wrapped's picture test", () => {
   }) => {
     // A shared card's own link lands on the upload page
     await page.goto(
-      "/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=picture&ref=wp_ai_picture",
+      "/wrapped/?utm_source=wrapped_share&utm_medium=card&utm_content=picture&ref=wp2_ai_picture",
     );
 
-    // The sample: nobody's story
+    // The sample: nobody's story, and told apart from an own one
     await page.getByTestId("upload-sample").click();
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("Emma & Leo");
-    await expect.poll(() => ownView(page)).toBeTruthy();
-    expect(await ownView(page)).not.toHaveProperty("share_ref");
+    const sampleViews = () => eventParams(page, "wrapped_results_viewed");
+    await expect.poll(sampleViews).toHaveLength(1);
+    const [sampleView] = await sampleViews();
+    expect(sampleView).toMatchObject({ origin: "sample" });
+    expect(sampleView).not.toHaveProperty("share_ref");
+    expect(sampleView).not.toHaveProperty("picture_arm");
     expect(await eventParams(page, "wrapped_uploaded")).toEqual([]);
 
     // An upload later in the visit: counted, with the link's tag
@@ -253,7 +261,7 @@ test.describe("Wrapped's picture test", () => {
     await page.waitForURL(/wrapped\/results/);
     await expect(page.locator(".cover-names")).toHaveText("John & Jane");
     expect(await eventParams(page, "wrapped_uploaded")).toEqual([
-      expect.objectContaining({ share_ref: "wp_ai_picture" }),
+      expect.objectContaining({ share_ref: "wp2_ai_picture" }),
     ]);
     await expect.poll(() => ownView(page)).toBeTruthy();
     expect(await ownView(page)).not.toHaveProperty("share_ref");

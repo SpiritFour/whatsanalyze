@@ -145,7 +145,7 @@ test.describe("the Wrapped story", () => {
     const storyUrl = message.match(/https?:\/\/\S+/)[0];
     // Tagged with the sharer's group in the picture test, and as a link
     // without an image
-    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp_ai_link#s=");
+    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp2_ai_link#s=");
     // The key travels in the fragment, short enough not to swamp the chat.
     expect(new URL(storyUrl).hash.length).toBeLessThan(110);
 
@@ -166,7 +166,10 @@ test.describe("the Wrapped story", () => {
     await stepTo(otherPerson, makeYours);
     await expect(otherPerson.getByTestId("whatsapp-link")).toHaveCount(0);
     await makeYours.click();
-    await expect(otherPerson).toHaveURL(/\/wrapped\/$/);
+    // Their own starts over the story, at the export steps
+    // (wrapped-recipient.spec.js)
+    await expect(otherPerson.getByTestId("upload-flow")).toBeVisible();
+    await expect(otherPerson).toHaveURL(/\/wrapped\/results\/?\?.*#s=/);
   });
 
   test("copies the link before the story is uploaded", async ({ page }) => {

@@ -463,7 +463,6 @@ export default {
   },
   analyzeYourChat: "Começar",
   wrappedAiTeaser: {
-    text: "Escolha uma pergunta e envie a mesma exportação da conversa na página seguinte.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "Quer mais do que números? A IA lê a mesma conversa e diz-lhe quem se esforça mais, qual é o ambiente e o que se repete.",

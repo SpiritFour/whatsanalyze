@@ -250,7 +250,10 @@ function onCancel() {
 function onKey(event: KeyboardEvent) {
   // Not always an element: a key event can be aimed at the window itself.
   const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest("input, textarea, select")) return;
+  // Nor in a dialog over the story (the upload flow of "Make yours").
+  if (target?.closest('input, textarea, select, [role="dialog"], dialog')) {
+    return;
+  }
   if (event.key === "ArrowRight") next();
   else if (event.key === "ArrowLeft") prev();
 }

@@ -24,8 +24,6 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm generate
           echo "build_id=$(jq -r .id dist/_nuxt/builds/latest.json)" >> "$GITHUB_OUTPUT"
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       # Before the next step adds earlier builds' scripts to dist, so the
       # release only gets this build's files.
       - name: Sentry Release
@@ -37,6 +35,9 @@ jobs:
         with:
           environment: live
           sourcemaps: "./dist"
+          # Sentry looks scripts up as ~/_nuxt/x.js. Without the prefix they
+          # are stored as /_nuxt/x.js and never match.
+          url_prefix: "~"
       # GitHub Pages lets browsers keep a page's HTML for 10 minutes, and open
       # tabs keep it for as long as they are open. That HTML names the scripts
       # and translations of the build it came from, so those stay on the site
