@@ -4,6 +4,7 @@
        the story's worker, below. `inPlace`: only its upload flow, over
        somebody else's story, open at the export steps with no sample. -->
   <ChatUploadBox
+    ref="box"
     input-id="dropzone-file"
     surface="wrapped"
     title="uploadFlow.titles.wrapped"
@@ -76,6 +77,7 @@ import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { useWrappedSample } from "~/composables/useWrappedSample";
+import type { AiCardKind } from "~/utils/wrapped/aiCards";
 import { arrivalRef } from "~/utils/wrapped/pictureTest";
 import {
   expectWrappedChat,
@@ -207,14 +209,17 @@ function openResults(messenger?: Messenger) {
   );
 }
 
-async function openSample(from: "button" | "cards") {
+async function openSample(from: "button" | "cards", card?: AiCardKind) {
   if (isLoading.value) return;
   openFailed.value = "";
-  if (await loadSample(from)) openResults();
+  if (await loadSample(from, card)) openResults();
 }
 
-// For the page: the cards next to the box open the sample too.
-defineExpose({ openSample });
+const box = ref<{ chooseFile: () => void } | null>(null);
+
+// For the page: the cards next to the box open the sample too, and the
+// button further down opens the upload as the box's own does.
+defineExpose({ openSample, openUpload: () => box.value?.chooseFile() });
 
 /**
  * Saved on this device by default, like every upload. The story above came

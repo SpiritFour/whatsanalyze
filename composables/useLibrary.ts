@@ -12,6 +12,7 @@ import {
   type LibraryNotKeptReason,
 } from "~/composables/useAnalytics";
 import { isAiReport, type AiReport } from "~/utils/ai/report";
+import type { WrappedAiSlides } from "~/functions/src/ai/wrappedSlidesPrompt";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { clearChatSession, loadChatSession } from "~/utils/chatSession";
 import { clearUpload, loadUpload } from "~/utils/uploadStore";
@@ -130,6 +131,8 @@ const READING = "ai-reading";
 const COACH = "coach";
 /** The share picture made of a reading, kept beside it (AiShareReading.vue). */
 const PICTURE = "share-picture";
+/** The AI's cards of a Wrapped, one record per story (utils/wrapped/aiSlides.ts). */
+const WRAPPED_CARDS = "wrapped-cards";
 const DAY = 86_400_000;
 /** The tab's active chat: which saved chat a reload in this tab reopens. */
 const ACTIVE_KEY = "whatsanalyze_library_active";
@@ -740,6 +743,42 @@ export function useLibrary() {
     }
   }
 
+  /** The AI's cards written before for this chat's Wrapped, or null. */
+  async function wrappedCards(
+    messages: ChatMessage[],
+    story: string,
+  ): Promise<WrappedAiSlides | null> {
+    const id = await savedIdFor(messages);
+    if (!id) return null;
+    try {
+      const found = (
+        await (await library()).listArtifacts(id, WRAPPED_CARDS)
+      ).find((artifact: any) => artifact.ref === story);
+      return found?.data ?? null;
+    } catch (error) {
+      console.warn("Could not read the Wrapped cards:", error);
+      return null;
+    }
+  }
+
+  async function keepWrappedCards(
+    messages: ChatMessage[],
+    story: string,
+    cards: WrappedAiSlides,
+  ) {
+    const id = await savedIdFor(messages);
+    if (!id) return;
+    try {
+      await (
+        await library()
+      ).keepArtifact(id, WRAPPED_CARDS, story, plain(cards), {
+        now: Date.now(),
+      });
+    } catch (error) {
+      console.warn("Could not keep the Wrapped cards:", error);
+    }
+  }
+
   // -- forgetting -----------------------------------------------------------
 
   /**
@@ -911,6 +950,8 @@ export function useLibrary() {
     sharePicture,
     keepSharePicture,
     latestSharePicture,
+    wrappedCards,
+    keepWrappedCards,
     dontKeep,
     forget,
     forgetEverything,

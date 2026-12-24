@@ -33,6 +33,7 @@
       :key="isSharedStory ? 'shared' : 'own'"
       :slides="slides"
       :duration="6500"
+      :start-at="startAt"
     />
 
     <!-- Without an analysis the carousel used to play all eleven slides empty —
@@ -64,7 +65,7 @@
           {{ t("upload.sampleFailed") }}
         </p>
       </div>
-      <WrappedStoryPreview @open="loadSample('cards')" />
+      <WrappedStoryPreview @open="loadSample('cards', $event)" />
     </div>
 
     <!-- "Make your own Wrapped" at the end of somebody else's story: the
@@ -98,7 +99,6 @@ import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
 import { useI18n } from "vue-i18n";
-import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
 import { useWrappedSample } from "~/composables/useWrappedSample";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
@@ -131,7 +131,26 @@ import SoftSide from "~/components/wrapped/Stories/SoftSide.vue";
 import LeftOnRead from "~/components/wrapped/Stories/LeftOnRead.vue";
 import Chemistry from "~/components/wrapped/Stories/Chemistry.vue";
 import Stuff from "~/components/wrapped/Stories/Stuff.vue";
+import AiCard from "~/components/wrapped/Stories/AiCard.vue";
 import Finale from "~/components/wrapped/Stories/Finale.vue";
+import { useSubscriptionStore } from "~/stores/subscription";
+import { filledCards } from "~/utils/wrapped/aiCards";
+import {
+  aiSlides,
+  aiSlidesState,
+  backFromPro,
+  makeSlides,
+  openStorySlides,
+  prepareSample,
+  type SlidesOnDevice,
+} from "~/utils/wrapped/aiSlides";
+import {
+  loadSampleSlides,
+  mixIntoStory,
+  sampleSlides,
+  takeSampleStart,
+} from "~/utils/wrapped/aiSampleSlides";
+import { analyticsWrapped } from "~/composables/useAnalytics";
 
 definePageMeta({
   layout: "wrapped",
@@ -178,6 +197,12 @@ const shareLoading = ref(false);
 const shareErrorKey = ref<string | null>(null);
 const shareErrorMessage = computed(() =>
   shareErrorKey.value ? t(shareErrorKey.value) : "",
+);
+
+// The switch for the AI slides (nuxt.config.js).
+const { wrappedAi } = useRuntimeConfig().public;
+const aiOffered = computed(
+  () => !!wrappedAi && !isSharedStory.value && !isSample.value,
 );
 
 // Nothing to tell a story about: no analysis in the store, and no share link
@@ -260,6 +285,9 @@ provide(STORY_CONTEXT, {
   },
   get pictureArm() {
     return ownArm;
+  },
+  get ai() {
+    return aiOffered.value ? ai : undefined;
   },
   get me() {
     return reader;
@@ -347,8 +375,28 @@ const slides = computed<StorySlide[]>(() => {
   if (months.some((perMonth) => Object.keys(perMonth).length)) {
     add("Rhythm", Rhythm, { duration: 8000 });
   }
-  add("Finale", Finale);
-  return list;
+  // The AI's cards, once a subscriber had them written on the last slide.
+  // The sample's story has them too, to show what Pro adds.
+  const sample = !!wrappedAi && isSample.value && !isSharedStory.value;
+  const cards = sample
+    ? sampleSlides.value
+    : wrappedAi && isSharedStory.value
+      ? data.aiSlides
+      : aiOffered.value && aiSlidesState.value === "ready"
+        ? aiSlides.value
+        : null;
+  const aiCards = (highlights && cards ? filledCards(cards) : []).map(
+    ({ name, kind, duration }) => ({
+      kind,
+      slide: { name, component: AiCard, props: { kind, sample }, duration },
+    }),
+  );
+  // The sample's come one by one between the free slides, one's own at the
+  // end: they are written while the reader is on the last slide.
+  const story = sample
+    ? mixIntoStory(list, aiCards)
+    : [...list, ...aiCards.map(({ slide }) => slide)];
+  return [...story, { name: "Finale", component: Finale }];
 });
 
 const loadSharedStory = async () => {
@@ -410,11 +458,14 @@ const ownArm = computed(() => (ownStory.value ? pictureArm.value : null));
 // "Don't keep". The picture reads it only if it is this story's chat, and
 // is kept with it once drawn, so a reload shows it again instead of
 // drawing another.
-const onDevice: StoryOnDevice = {
+const onDevice: StoryOnDevice & SlidesOnDevice = {
   chat: async () => (await library.restoreActive())?.messages ?? null,
   picture: (messages, key) => library.sharePicture(messages, key),
   keep: (messages, key, picture) =>
     void library.keepSharePicture(messages, key, picture),
+  slides: (messages, key) => library.wrappedCards(messages, key),
+  keepSlides: (messages, key, slides) =>
+    void library.keepWrappedCards(messages, key, slides),
 };
 const drawPicture = () => {
   const highlights = result.value?.getHighlights;
@@ -454,6 +505,54 @@ const picture = {
     if (granted) drawPicture();
   },
 };
+
+// The AI slides (utils/wrapped/aiSlides.ts), for Pro.
+const subscriptionStore = useSubscriptionStore();
+const { isSubscriptionValid } = storeToRefs(subscriptionStore);
+const highlightsNow = () => result.value?.getHighlights ?? null;
+const ai = {
+  subscribed: computed(() => isSubscriptionValid.value),
+  make: () => {
+    const highlights = highlightsNow();
+    const { getEmail: email, getSubscriptionId: subscriptionId } =
+      subscriptionStore;
+    if (!highlights || !email || !subscriptionId) return;
+    void makeSlides(
+      $functions,
+      highlights,
+      locale.value,
+      { email, subscriptionId },
+      onDevice,
+    );
+  },
+  prepare: async () => {
+    const highlights = highlightsNow();
+    return !!highlights && !!(await prepareSample(highlights, onDevice.chat));
+  },
+};
+// Back from the subscribe page: on to the last slide, where they left.
+const startAt = ref("");
+if (import.meta.client) {
+  watch(
+    result,
+    () => {
+      startAt.value = isSample.value ? takeSampleStart() : "";
+      const highlights = highlightsNow();
+      if (!highlights || !ownStory.value) return;
+      void openStorySlides(highlights, onDevice);
+      if (aiOffered.value && backFromPro()) startAt.value = "Finale";
+    },
+    { immediate: true },
+  );
+  // After a reload, or in another language: the sample's AI cards again.
+  watch(
+    [isSample, locale],
+    () => {
+      if (wrappedAi && isSample.value) void loadSampleSlides(locale.value, t);
+    },
+    { immediate: true },
+  );
+}
 
 // Who the reader is, as they answered "Which one is you?" in the upload box,
 // so the slides can mark them as "you". Never on a shared story or the

@@ -171,13 +171,16 @@ test.describe("starting a checkout", () => {
     await stubCallableFailure(page, "createCheckoutSession", "Stripe is down");
     await page.goto("/subscribe");
 
-    const alerted = page.waitForEvent("dialog");
-    await page.getByRole("button", { name: "Subscribe Now" }).click();
-    const dialog = await alerted;
-    expect(dialog.message()).toBe(
-      "Unable to start checkout. Please try again.",
+    // Closed the moment it opens: the alert holds the page, and with it a
+    // click that has not returned yet.
+    const alerted = new Promise((resolve) =>
+      page.once("dialog", async (dialog) => {
+        await dialog.dismiss();
+        resolve(dialog.message());
+      }),
     );
-    await dialog.dismiss();
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    expect(await alerted).toBe("Unable to start checkout. Please try again.");
 
     await expect(
       page.getByRole("button", { name: "Subscribe Now" }),

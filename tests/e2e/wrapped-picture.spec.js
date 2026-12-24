@@ -13,10 +13,11 @@ const {
   stubShareStore,
   stubStreamingCallable,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
-const stepTo = async (page, target, max = 30) => {
+const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(250);
@@ -67,9 +68,10 @@ const fakeShareSheet = async (page) => {
  * sharer's group in the picture test (the suite's: `ai`).
  */
 const STORY_LINK =
-  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)&ref=wp_ai_\1#\S+/;
+  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=(picture|plain)&ref=wp2_ai_\1#\S+/;
 
 const openOwnStory = async (page) => {
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
@@ -128,7 +130,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     // encrypted story is uploaded so the link opens
     expect(shared.text).toContain("I wrapped our chat");
     expect(shared.text).toMatch(STORY_LINK);
-    expect(shared.text).toContain("utm_content=picture&ref=wp_ai_picture#");
+    expect(shared.text).toContain("utm_content=picture&ref=wp2_ai_picture#");
     await expect.poll(() => docs.size).toBeGreaterThan(0);
 
     const events = await gaEvents(page);
@@ -392,6 +394,7 @@ test.describe("Wrapped's illustrated share picture", () => {
     page,
   }) => {
     await fakeShareSheet(page);
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/");
     const image = await illustration(page);
     // Held until the test lets it go: the reader is at the finale first

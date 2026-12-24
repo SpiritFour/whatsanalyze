@@ -422,9 +422,12 @@ export default {
     wrappedTitle: "L'esperienza completa di WhatsApp Wrapped",
     wrappedText:
       "Sblocca tutte le slide, l'analisi delle emozioni, le frasi più usate e le storie da condividere.",
+    wrappedAiTitle: "{cards} card IA per il tuo Wrapped",
+    wrappedAiText:
+      "Che emoji sei, il vostro messaggio dell’anno, il vostro anno come film: scritto dall’IA a partire dalla vostra chat, per ogni Wrapped che crei.",
     privacyTitle: "Privato per scelta",
     privacyText:
-      "La tua chat viene letta nel tuo browser. Per l'IA, nomi, numeri di telefono, email e link vengono sostituiti prima di qualsiasi invio. Non conserviamo la tua chat e il fornitore di IA non la usa per l'addestramento.",
+      "La tua chat viene letta nel tuo browser. Per l'IA, i nomi dei partecipanti alla chat, numeri di telefono, email e link vengono sostituiti prima di qualsiasi invio. Gli altri nomi nei messaggi restano. Non conserviamo la tua chat e il fornitore di IA non la usa per l'addestramento.",
     compareTitle: "Anteprima gratuita o Pro",
     compareFree: "Anteprima",
     comparePro: "Pro",
@@ -1158,6 +1161,7 @@ export default {
     reportTitle: "Guarda le statistiche della tua chat {messenger}",
     direct: "Clicca per caricare direttamente",
     showSample: "Mostrami prima un esempio",
+    optionalAiPrivateLine: "Privato sul dispositivo – IA cloud facoltativa",
     privateLine: "100% privato – non si carica nulla",
     aiPrivateLine: "IA gratuita sul tuo dispositivo · IA cloud facoltativa",
     tryNow: "Analizza la tua chat ora",

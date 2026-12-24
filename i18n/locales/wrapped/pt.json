@@ -285,7 +285,53 @@
         "title": "Cartões para partilhar",
         "description": "Guarda o teu Wrapped como imagem feita para um estado do WhatsApp ou uma story do Instagram"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "{n} cartões de IA para o seu WhatsApp Wrapped",
+      "intro": "O seu Wrapped é grátis: idade ao digitar, papéis, recordes e mais. Com o Pro, uma IA também lê o ano de vocês e escreve mais {n} cartões, para vocês dois ou para o grupo todo.",
+      "cards": {
+        "awards": "Um prêmio divertido para cada pessoa da conversa, e o motivo.",
+        "typical": "Um diálogo inventado que poderia ser da conversa de vocês.",
+        "emojis": "Um emoji para cada um, com o porquê.",
+        "dictionary": "As palavras que só vocês usam, enfim explicadas.",
+        "message": "Uma mensagem real da conversa que merece moldura.",
+        "chapters": "As fases do ano de vocês, cada uma com seu título.",
+        "gag": "A piada que sempre volta.",
+        "movie": "Título, slogan e quem faz qual papel.",
+        "powers": "O que cada um faz de melhor, e o ponto fraco.",
+        "names": "Três nomes que a conversa de vocês já deveria ter.",
+        "forecast": "O que vem no ano que vem, a julgar por este."
+      },
+      "howTitle": "Como conseguir",
+      "how": "Envie a sua conversa e veja o seu Wrapped grátis. A última tela oferece os {n} cartões de IA. Com o Pro, basta um toque para que sejam escritos e entrem na sua história. Cada vez conta como uma das suas análises de IA do dia.",
+      "privacyTitle": "O que a IA vê",
+      "privacy": "Nada vai para a IA antes do seu toque. Depois, trechos das mensagens do ano vão para a OpenAI. Os nomes de quem está na conversa viram “Person A”, e números de telefone e links são removidos. Outros nomes citados nas mensagens ficam. Nós não guardamos nada disso.",
+      "cta": "Criar meu Wrapped grátis",
+      "pro": "Ver tudo que o Pro inclui",
+      "question": "Quanto custam os cartões de IA do meu Wrapped?",
+      "answer": "Eles fazem parte do WhatsAnalyze Pro: {price}. Você pode cancelar quando quiser. O Wrapped em si continua grátis.",
+      "sample": {
+        "award1": "Despertador do ano",
+        "reason1": "“O sol já nasceu, levanta”, toda manhã.",
+        "award2": "Lenda da soneca",
+        "reason2": "Diz que não e pede mais cinco minutos.",
+        "emoji1": "Turno da manhã e “bom diaaa”, todo santo dia.",
+        "emoji2": "Compra as passagens e depois não cabe na mala.",
+        "quote": "“algo doce” rende muito assunto",
+        "why": "Um item na lista de compras, um longo debate.",
+        "film": "Mais cinco minutos",
+        "tagline": "Duas pessoas, uma lista de compras e muito “algo doce”.",
+        "role1": "Levanta antes do sol",
+        "role2": "Está acordado. Quase.",
+        "gag": "Gerald, o pombo. Julga o café da manhã, senta na bicicleta, derruba o manjericão. E nem pede desculpa.",
+        "forecast": "Vai ter um manjericão novo. Ele não chega a março.",
+        "name1": "Panquecas no domingo",
+        "name2": "Shakshuka ou sopa?",
+        "name3": "Time Gerald"
+      },
+      "buy": "Quero meu Wrapped Pro",
+      "included": "Incluído na sua assinatura"
+    }
   },
   "upload": {
     "dragDrop": "Clica para carregar ou arrasta e larga a tua exportação do WhatsApp.",
@@ -661,7 +707,12 @@
         "copyLink": "Copiar ligação",
         "uploadFailed": "A história não foi carregada, por isso a ligação ainda não abre.",
         "retry": "Tentar de novo",
-        "uploaded": "Feito. A ligação já funciona."
+        "uploaded": "Feito. A ligação já funciona.",
+        "goesOutLink": "Com a ligação para a nossa história, nomes incluídos",
+        "change": "Alterar",
+        "optionsTitle": "O que partilhas?",
+        "newChat": "Outro chat",
+        "done": "Concluído"
       },
       "funniest": {
         "eyebrow": "A maior gargalhada",
@@ -731,6 +782,38 @@
         "edited": "{count} mensagem editada | {count} mensagens editadas",
         "deletedOne": "Foi {name} que a apagou.",
         "deletedAllBy": "Todas apagadas por {name}."
+      },
+      "ai": {
+        "title": "E o prémio vai para…",
+        "chapters": "{year} em capítulos",
+        "gag": "A vossa piada recorrente",
+        "forecast": "A previsão para {year}",
+        "retry": "Tentar de novo",
+        "consent": "Para isto, excertos do teu chat vão para a OpenAI. Os nomes de todos os que estão no chat passam a “Person A” e os números e links são removidos. Outros nomes nas vossas mensagens ficam. Não guardamos os excertos.",
+        "working": "O júri está a ler o teu chat…",
+        "workingText": "Demora um momento.",
+        "failed": "Os cartões com IA não funcionaram desta vez. Tenta de novo.",
+        "limit": "Já usaste todas as tuas análises com IA de hoje. Volta amanhã.",
+        "noChat": "O teu chat já não está neste navegador. Carrega-o de novo para obteres os cartões com IA.",
+        "awards": "Os vossos prémios",
+        "more": "Espera, há mais!",
+        "want": "Quero mais {n} cartões",
+        "reveal": "Ver os meus {n} cartões de IA",
+        "included": "Incluído no teu Pro",
+        "whichAward": "Que prémio ganha {name}?",
+        "yourForecast": "A vossa previsão para {year}",
+        "withPro": "Com o Pro:",
+        "typical": "É assim que vocês soam",
+        "typicalNote": "Inventado. Mas sabem que é verdade.",
+        "emojis": "Que emoji és tu?",
+        "message": "A mensagem do ano",
+        "dictionary": "O vosso dicionário",
+        "movie": "Brevemente nos cinemas",
+        "powers": "Os vossos superpoderes",
+        "weakness": "Ponto fraco: {what}",
+        "names": "Como este chat se devia chamar",
+        "namesAlso": "Também na corrida",
+        "film": "O ano de vocês em filme"
       }
     }
   },

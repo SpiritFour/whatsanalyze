@@ -40,12 +40,7 @@
         {{ askedQuestion }}
       </p>
       <template v-if="autoLeft !== null">
-        <p class="ai-send__title">
-          {{ t("toolsAi.autoSend", { n: autoLeft }) }}
-        </p>
-        <div class="ai-send__bar" aria-hidden="true">
-          <span :style="{ animationDuration: `${AUTO_SEND_SECONDS}s` }" />
-        </div>
+        <AiSendCountdown :left="autoLeft" :seconds="AI_SEND_SECONDS" />
         <button
           type="button"
           class="mode-card__btn mode-card__btn--secondary"
@@ -729,6 +724,7 @@ import AiReadingRating from "~/components/ai/AiReadingRating.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";
+import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
@@ -1865,7 +1861,6 @@ onBeforeUnmount(() => {
  * Not a question of their own, which needs typing, nor one that needs to
  * know who "I" is until they said so.
  */
-const AUTO_SEND_SECONDS = 5;
 /**
  * A question came with the flow and nothing has been sent or cancelled, nor
  * the question changed or context added.
@@ -1897,7 +1892,7 @@ function canAutoSend() {
 function maybeAutoSend() {
   if (!autoArmed || !canAutoSend()) return;
   autoArmed = false;
-  autoLeft.value = AUTO_SEND_SECONDS;
+  autoLeft.value = AI_SEND_SECONDS;
   autoTimer = setInterval(() => {
     autoLeft.value = (autoLeft.value ?? 1) - 1;
     if (autoLeft.value > 0) return;
@@ -2767,36 +2762,6 @@ useToolSchema({
   gap: 0.25rem;
   margin: 0;
   font-weight: 600;
-}
-
-.ai-send__title {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-// Runs down from full to empty over the countdown.
-.ai-send__bar {
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(33, 166, 141, 0.15);
-  overflow: hidden;
-
-  span {
-    display: block;
-    height: 100%;
-    background: #21a68d;
-    transform-origin: left;
-    animation: ai-send-countdown linear forwards;
-  }
-}
-
-@keyframes ai-send-countdown {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0);
-  }
 }
 
 .ai-progress {

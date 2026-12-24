@@ -285,7 +285,53 @@
         "title": "Share cards",
         "description": "Save your Wrapped as an image made for a WhatsApp status or an Instagram story"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "{n} AI cards for your WhatsApp Wrapped",
+      "intro": "Your Wrapped is free: texting age, roles, records and more. With Pro, an AI also reads your year and writes {n} more cards, for the two of you or the whole group.",
+      "cards": {
+        "awards": "A funny award for everyone in the chat, and what they won it for.",
+        "typical": "A made-up exchange that could be straight from your chat.",
+        "emojis": "One emoji for each of you, with the reason why.",
+        "dictionary": "The words only you use, finally explained.",
+        "message": "One real message from the chat that deserves a frame.",
+        "chapters": "The parts of your year, each with its own headline.",
+        "gag": "The joke that keeps coming back.",
+        "movie": "Title, tagline and who plays whom.",
+        "powers": "What each of you does best, and the one weakness.",
+        "names": "Three names your chat should have had all along.",
+        "forecast": "What next year holds, going by this one."
+      },
+      "howTitle": "How to get them",
+      "how": "Upload your chat and tap through your free Wrapped. The last slide offers the {n} AI cards. With Pro, one tap has them written, and they join your story. Each time counts as one of your AI analyses for the day.",
+      "privacyTitle": "What the AI gets to see",
+      "privacy": "Nothing goes to the AI until you tap. Then excerpts of that year's messages go to OpenAI. The names of everyone in the chat become “Person A”, and phone numbers and links are removed. Other names in your messages stay. We don't store them.",
+      "cta": "Create my free Wrapped",
+      "pro": "See everything in Pro",
+      "question": "What do the AI cards for my Wrapped cost?",
+      "answer": "They are part of WhatsAnalyze Pro: {price}. You can cancel anytime. The Wrapped itself stays free.",
+      "sample": {
+        "award1": "Wake-Up Champion",
+        "reason1": "“The sun is up, so you're up”, every single morning.",
+        "award2": "Snooze Legend",
+        "reason2": "Says no, then asks for five more minutes.",
+        "emoji1": "Early shifts and “morniiing”, every single day.",
+        "emoji2": "Books the flights, then doesn't fit in the suitcase.",
+        "quote": "'something sweet' is doing a lot of work",
+        "why": "One item on the shopping list, one long debate.",
+        "film": "Five More Minutes",
+        "tagline": "Two people, one shopping list and a lot of “something sweet”.",
+        "role1": "Is up before the sun",
+        "role2": "Is awake. Almost.",
+        "gag": "Gerald the pigeon. Judges the breakfast, sits on the bike, knocks over the basil. And isn't even sorry.",
+        "forecast": "There will be a new basil plant. It won't see March.",
+        "name1": "Pancakes on Sunday",
+        "name2": "Shakshuka or Soup?",
+        "name3": "Team Gerald"
+      },
+      "buy": "Get your Pro Wrapped",
+      "included": "Included in your subscription"
+    }
   },
   "upload": {
     "dragDrop": "Click to upload or drag and drop your WhatsApp export.",
@@ -661,7 +707,12 @@
         "copyLink": "Copy link",
         "uploadFailed": "The story didn't upload, so the link won't open yet.",
         "retry": "Try again",
-        "uploaded": "Done. The link works now."
+        "uploaded": "Done. The link works now.",
+        "goesOutLink": "With the link to our story, names included",
+        "change": "Change",
+        "optionsTitle": "What do you share?",
+        "newChat": "New chat",
+        "done": "Done"
       },
       "funniest": {
         "eyebrow": "The biggest laugh",
@@ -731,6 +782,38 @@
         "edited": "{count} edited message | {count} edited messages",
         "deletedOne": "{name} deleted it.",
         "deletedAllBy": "All of them by {name}."
+      },
+      "ai": {
+        "title": "And the award goes to…",
+        "chapters": "{year} in chapters",
+        "gag": "Your running joke",
+        "forecast": "The forecast for {year}",
+        "retry": "Try again",
+        "consent": "For this, excerpts of your chat go to OpenAI. The names of everyone in the chat become “Person A”, phone numbers and links are removed. Other names in your messages stay. We don't store them.",
+        "working": "The jury is reading your chat…",
+        "workingText": "This takes a moment.",
+        "failed": "The AI cards didn't work this time. Please try again.",
+        "limit": "You've used all your AI analyses for today. Come back tomorrow.",
+        "noChat": "Your chat is no longer in this browser. Upload it again to get the AI cards.",
+        "awards": "Your awards",
+        "more": "Wait, there's more!",
+        "want": "I want {n} more cards",
+        "reveal": "Reveal my {n} AI cards",
+        "included": "Included in your Pro",
+        "whichAward": "What award does {name} get?",
+        "yourForecast": "Your {year} forecast",
+        "withPro": "With Pro:",
+        "typical": "This is how you sound",
+        "typicalNote": "Made up. But you know it’s true.",
+        "emojis": "What emoji are you?",
+        "message": "Message of the year",
+        "dictionary": "Your own dictionary",
+        "movie": "Coming to a cinema near you",
+        "powers": "Your superpowers",
+        "weakness": "Weakness: {what}",
+        "names": "What this chat should be called",
+        "namesAlso": "Also in the running",
+        "film": "Your year as a film"
       }
     }
   },

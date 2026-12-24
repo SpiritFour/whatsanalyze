@@ -42,7 +42,10 @@
              leave before rendering the next, and a burst of taps left it
              showing a stale slide with nothing on it. -->
         <transition name="story-fade">
-          <div :key="activeIndex" class="w-full h-full">
+          <div
+            :key="slides[activeIndex]?.name ?? activeIndex"
+            class="w-full h-full"
+          >
             <component
               :is="slides[activeIndex].component"
               v-if="slides[activeIndex]"
@@ -68,6 +71,7 @@ import {
 } from "vue";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { STORY_CONTROLS, type StorySlide } from "~/utils/wrapped/story";
+import { isShareSheetTap } from "~/utils/wrapped/shareSheet";
 import { doubleTapGuard } from "~/utils/wrapped/doubleTap";
 
 const props = defineProps({
@@ -79,6 +83,14 @@ const props = defineProps({
     type: Number,
     default: 6000,
   },
+  /**
+   * The slide to open on, by name; the first one unless it is there. Set
+   * later, the story jumps to it.
+   */
+  startAt: {
+    type: String,
+    default: "",
+  },
   // Off unless asked for: a story that stops whenever the pointer rests on
   // it never plays on a computer. Holding pauses it, as on a phone.
   pauseOnHover: {
@@ -87,7 +99,9 @@ const props = defineProps({
   },
 });
 
-const activeIndex = ref(0);
+const indexOf = (name?: string) =>
+  props.slides.findIndex((slide) => slide.name === name);
+const activeIndex = ref(Math.max(0, indexOf(props.startAt || undefined)));
 const progress = ref(0);
 // Everything that is holding the story right now: the pointer resting on it,
 // a finger held down, a slide waiting for a guess.
@@ -152,6 +166,11 @@ function next() {
   goTo(activeIndex.value + 1);
 }
 
+function open(name: string) {
+  const at = indexOf(name);
+  if (at >= 0) goTo(at);
+}
+
 function prev() {
   if (activeIndex.value === 0) {
     resetProgress();
@@ -164,6 +183,7 @@ provide(STORY_CONTROLS, {
   pause: (reason: string) => pauses.add(reason),
   resume: (reason: string) => pauses.delete(reason),
   next,
+  open,
 });
 
 const INTERACTIVE = "button, a, input, select, textarea, label";
@@ -179,6 +199,7 @@ let press: { id: number; x: number; y: number; at: number } | null = null;
 function onPress(event: PointerEvent) {
   if (!event.isPrimary || event.button > 0) return;
   if ((event.target as HTMLElement).closest(INTERACTIVE)) return;
+  if (isShareSheetTap()) return;
   press = {
     id: event.pointerId,
     x: event.clientX,
@@ -260,6 +281,20 @@ function progressStyle(index: number) {
   return { transform: `scaleX(${progress.value})` };
 }
 
+// Slides can join while the story plays (the AI's, once written): stay on the
+// one that is on screen. Before the count's own watcher, which would restart.
+watch(
+  () => props.slides,
+  (now, before) => {
+    const at = indexOf(before[activeIndex.value]?.name);
+    if (at >= 0) activeIndex.value = at;
+  },
+);
+watch(
+  () => props.startAt,
+  (name) => name && open(name),
+);
+
 watch(
   storyCount,
   (count) => {
@@ -286,11 +321,14 @@ function trackSlide(index: number) {
   const slideName = props.slides[index]?.name || `Slide${index}`;
   analyticsWrapped.slideView(slideName, index);
 }
-watch(activeIndex, trackSlide);
+watch(
+  () => props.slides[activeIndex.value]?.name,
+  () => trackSlide(activeIndex.value),
+);
 
 onMounted(() => {
   startLoop();
-  trackSlide(0);
+  trackSlide(activeIndex.value);
   window.addEventListener("keydown", onKey);
   document.addEventListener("visibilitychange", onVisibility);
 });

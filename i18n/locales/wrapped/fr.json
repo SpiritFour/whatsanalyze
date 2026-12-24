@@ -285,7 +285,53 @@
         "title": "Cartes à partager",
         "description": "Enregistrez votre Wrapped en image au format d'un statut WhatsApp ou d'une story Instagram"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "{n} cartes IA pour ton WhatsApp Wrapped",
+      "intro": "Ton Wrapped est gratuit : âge d'écriture, rôles, records et plus encore. Avec Pro, une IA lit aussi votre année et écrit {n} cartes de plus, pour vous deux ou tout le groupe.",
+      "cards": {
+        "awards": "Un prix amusant pour chaque personne du chat, et pourquoi.",
+        "typical": "Un échange inventé qui pourrait sortir de votre chat.",
+        "emojis": "Un emoji pour chacun, avec la raison.",
+        "dictionary": "Les mots que vous seuls utilisez, enfin expliqués.",
+        "message": "Un vrai message du chat qui mérite un cadre.",
+        "chapters": "Les étapes de votre année, chacune avec son titre.",
+        "gag": "La blague qui revient toujours.",
+        "movie": "Le titre, l'accroche et qui joue qui.",
+        "powers": "Ce que chacun fait le mieux, et son point faible.",
+        "names": "Trois noms que votre chat aurait dû porter depuis longtemps.",
+        "forecast": "Ce que réserve l'année prochaine, au vu de celle-ci."
+      },
+      "howTitle": "Comment les obtenir",
+      "how": "Importe ton chat et parcours ton Wrapped gratuit. Le dernier écran propose les {n} cartes IA. Avec Pro, il suffit d'un appui pour qu'elles soient écrites et rejoignent ta story. Chaque fois compte comme une de tes analyses IA du jour.",
+      "privacyTitle": "Ce que voit l'IA",
+      "privacy": "Rien ne part vers l'IA avant ton appui. Ensuite, des extraits des messages de l'année sont envoyés à OpenAI. Les noms des personnes du chat deviennent « Person A », les numéros de téléphone et les liens sont supprimés. Les autres noms cités dans les messages restent. Nous ne les conservons pas.",
+      "cta": "Créer mon Wrapped gratuit",
+      "pro": "Voir tout ce que Pro contient",
+      "question": "Combien coûtent les cartes IA de mon Wrapped ?",
+      "answer": "Elles font partie de WhatsAnalyze Pro : {price}. Tu peux résilier à tout moment. Le Wrapped lui-même reste gratuit.",
+      "sample": {
+        "award1": "Réveil de l'année",
+        "reason1": "« Le soleil est levé, donc toi aussi », chaque matin.",
+        "award2": "Légende du « encore un peu »",
+        "reason2": "Dit non, puis demande encore cinq minutes.",
+        "emoji1": "Service du matin et « coucouuu », tous les jours.",
+        "emoji2": "Réserve les vols, puis ne rentre pas dans la valise.",
+        "quote": "« un truc sucré », c'est vaste",
+        "why": "Une ligne sur la liste de courses, un long débat.",
+        "film": "Encore cinq minutes",
+        "tagline": "Deux personnes, une liste de courses et beaucoup de « truc sucré ».",
+        "role1": "Est debout avant le soleil",
+        "role2": "Est réveillé. Presque.",
+        "gag": "Gerald, le pigeon. Juge le petit-déjeuner, s'assoit sur le vélo, renverse le basilic. Et n'est même pas désolé.",
+        "forecast": "Il y aura un nouveau basilic. Il ne verra pas le mois de mars.",
+        "name1": "Crêpes dimanche",
+        "name2": "Shakshuka ou soupe ?",
+        "name3": "Team Gerald"
+      },
+      "buy": "Obtenir mon Wrapped Pro",
+      "included": "Inclus dans ton abonnement"
+    }
   },
   "upload": {
     "dragDrop": "Cliquez pour téléverser ou glissez-déposez votre export WhatsApp.",
@@ -661,7 +707,12 @@
         "copyLink": "Copier le lien",
         "uploadFailed": "L'histoire n'a pas été envoyée, le lien ne s'ouvre donc pas encore.",
         "retry": "Réessayer",
-        "uploaded": "C'est fait. Le lien fonctionne."
+        "uploaded": "C'est fait. Le lien fonctionne.",
+        "goesOutLink": "Avec le lien vers notre histoire, noms compris",
+        "change": "Modifier",
+        "optionsTitle": "Que partagez-vous ?",
+        "newChat": "Autre chat",
+        "done": "Terminé"
       },
       "funniest": {
         "eyebrow": "Le plus gros fou rire",
@@ -731,6 +782,38 @@
         "edited": "{count} message modifié | {count} messages modifiés",
         "deletedOne": "{name} l'a supprimé.",
         "deletedAllBy": "Tous supprimés par {name}."
+      },
+      "ai": {
+        "title": "Et le prix revient à…",
+        "chapters": "{year} en chapitres",
+        "gag": "Votre blague récurrente",
+        "forecast": "Les prévisions pour {year}",
+        "retry": "Réessayer",
+        "consent": "Pour cela, des extraits de votre chat sont envoyés à OpenAI. Les noms de tous les membres du chat deviennent « Person A », les numéros et les liens sont retirés. Les autres noms cités dans vos messages restent. Nous ne conservons pas ces extraits.",
+        "working": "Le jury lit votre chat…",
+        "workingText": "Cela prend un instant.",
+        "failed": "Les cartes IA n'ont pas fonctionné cette fois. Veuillez réessayer.",
+        "limit": "Vous avez utilisé toutes vos analyses IA du jour. Revenez demain.",
+        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les cartes IA.",
+        "awards": "Vos prix",
+        "more": "Et ce n'est pas fini !",
+        "want": "Je veux {n} cartes de plus",
+        "reveal": "Voir mes {n} cartes IA",
+        "included": "Inclus dans votre Pro",
+        "whichAward": "Quel prix pour {name} ?",
+        "yourForecast": "Vos prévisions pour {year}",
+        "withPro": "Avec Pro :",
+        "typical": "Voilà comment vous parlez",
+        "typicalNote": "Inventé. Mais avouez que c’est vrai.",
+        "emojis": "Quel emoji es-tu ?",
+        "message": "Le message de l’année",
+        "dictionary": "Votre dictionnaire",
+        "movie": "Bientôt au cinéma",
+        "powers": "Vos superpouvoirs",
+        "weakness": "Point faible : {what}",
+        "names": "Le vrai nom de ce chat",
+        "namesAlso": "Aussi en lice",
+        "film": "Votre année en film"
       }
     }
   },

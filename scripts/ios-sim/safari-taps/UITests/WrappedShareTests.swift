@@ -1,11 +1,10 @@
 import XCTest
 
-/// The Wrapped finale with real taps: "Share my Wrapped" hands the card to
-/// the share sheet alone (an iPhone drops a text that goes with an image),
-/// so "Now send the link" then opens the share sheet again with the story's
-/// link (components/wrapped/Stories/Finale.vue).
+/// The Wrapped finale with real taps: "Share my Wrapped" opens the share
+/// sheet with the story's link, and "Save image" opens it with the image
+/// alone (components/wrapped/Stories/Finale.vue).
 final class WrappedShareTests: SafariTapsCase {
-  func testCardThenItsLink() throws {
+  func testLinkThenImage() throws {
     // The plain card: no picture question, nothing for an AI to draw.
     open("/wrapped/?picture_test=control")
     shot("opened")
@@ -38,26 +37,24 @@ final class WrappedShareTests: SafariTapsCase {
       page.coordinate(withNormalizedOffset: CGVector(dx: 0.88, dy: 0.22)).tap()
       usleep(450_000)
     }
-    // The story's link is worked out once the finale is up: the WhatsApp
-    // button says so. Shared before that, the card would go without one.
-    _ = find("Send the story on WhatsApp", timeout: 30)
+    // The story's link is worked out once the finale is up. Until then the
+    // button is disabled, so tapUntilShareSheet taps again.
     shot("finale")
 
-    guard let copyCard = tapUntilShareSheet(share, shows: "Copy") else {
-      shot("missing-card-share-sheet")
-      return XCTFail("no share sheet for the card:\n\(safari.debugDescription)")
-    }
-    shot("card-share-sheet")
-    // Copy finishes the share, as sending it to an app would.
-    copyCard.tap()
-
-    let sendLink = find("Now send the link", exactly: true, timeout: 30)
-    shot("send-link")
-    guard tapUntilShareSheet(sendLink, shows: "Copy") != nil else {
+    guard let copyLink = tapUntilShareSheet(share, shows: "Copy") else {
       shot("missing-link-share-sheet")
       return XCTFail("no share sheet for the link:\n\(safari.debugDescription)")
     }
     shot("link-share-sheet")
+    // Copy finishes the share, as sending it to an app would.
+    copyLink.tap()
+
+    let saveImage = find("Save image", exactly: true, timeout: 30)
+    guard tapUntilShareSheet(saveImage, shows: "Save Image") != nil else {
+      shot("missing-image-share-sheet")
+      return XCTFail("no share sheet for the image:\n\(safari.debugDescription)")
+    }
+    shot("image-share-sheet")
     closeShareSheet()
   }
 }

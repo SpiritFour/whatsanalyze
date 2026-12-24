@@ -55,6 +55,8 @@ provide("chatHero", true);
 const PRIVACY_LINES = {
   local: "uploadFlow.privateLine",
   ai: "uploadFlow.aiPrivateLine",
+  // Done on the device, with cloud AI only for who asks for it (Wrapped).
+  optionalAi: "uploadFlow.optionalAiPrivateLine",
   // Cloud only, like what-to-reply's paste box.
   cloud: "uploadFlow.cloudPrivateLine",
 };
@@ -198,11 +200,14 @@ const privacyLine = computed(() =>
     text-align: center;
 
     > * {
+      // Wrapped's base styles make an icon a block.
+      display: inline-block;
       margin-right: 0.35rem;
       vertical-align: middle;
     }
 
     > span {
+      display: inline;
       margin-right: 0;
     }
   }

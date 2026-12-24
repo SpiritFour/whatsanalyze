@@ -41,7 +41,7 @@ const preparePage = async (page) => {
     if (!localStorage.getItem("whatsanalyze_wrapped_test")) {
       localStorage.setItem(
         "whatsanalyze_wrapped_test",
-        JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
+        JSON.stringify({ test: "wrapped_picture_2", arm: "ai" }),
       );
     }
     // The AI preview test (utils/ai/previewTest.js) the same way: it has
@@ -461,7 +461,25 @@ const expectSending = async (page, question, { cancel = false } = {}) => {
   }
 };
 
+/**
+ * The site with `wrappedAi` off (nuxt.config.js), the way back: Wrapped's
+ * last slide with a button per way of sharing, and no AI slides. Goes with
+ * the switch, once that is removed.
+ */
+const withoutWrappedAi = (page) =>
+  page.route(/\/wrapped\//, async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = await response.text();
+    expect(body).toContain("wrappedAi:true");
+    return route.fulfill({
+      response,
+      body: body.replace("wrappedAi:true", "wrappedAi:false"),
+    });
+  });
+
 module.exports = {
+  withoutWrappedAi,
   preparePage,
   savedMe,
   expectAsked,

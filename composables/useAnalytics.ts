@@ -950,6 +950,7 @@ export const analyticsTools = {
       | "subscribe"
       | "ai"
       | "scroll_to_dropzone"
+      | "upload"
       | "private_mode"
       | "hero_dropzone"
       | "sample"
@@ -1307,6 +1308,24 @@ export const analyticsWrapped = {
       duration_ms: Math.round(durationMs),
       from,
       reason,
+    });
+  },
+
+  /**
+   * The AI slides (utils/wrapped/aiSlides.ts): the way to Pro for them was
+   * on screen, a subscriber started them or took it back during the
+   * countdown, and how that ended.
+   */
+  aiSlides(
+    step: "offered" | "cancelled" | "started" | "ready" | "failed",
+    reason?: string,
+    durationMs?: number,
+  ) {
+    trackEvent("wrapped_ai_slides", {
+      step,
+      reason,
+      duration_ms:
+        durationMs === undefined ? undefined : Math.round(durationMs),
     });
   },
 

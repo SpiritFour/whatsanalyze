@@ -1,0 +1,66 @@
+{
+  "genre": "Uma comédia com pombo",
+  "typical": [
+    {
+      "alias": "Leo",
+      "text": "mais um episódio?"
+    },
+    {
+      "alias": "Emma",
+      "text": "um só. entro cedo"
+    },
+    {
+      "alias": "Leo",
+      "text": "claro. um só"
+    },
+    {
+      "alias": "Emma",
+      "text": "é 1h40. então, quem foi?"
+    }
+  ],
+  "dictionary": [
+    {
+      "word": "5 min atrasado",
+      "meaning": "Uma unidade de tempo. A duração varia."
+    },
+    {
+      "word": "bom diaaa",
+      "meaning": "Bom dia. Quanto mais “a”, mais cedo começa o turno."
+    },
+    {
+      "word": "o lugar lá de baixo",
+      "meaning": "De onde vem o jantar quando cozinhar dá errado."
+    }
+  ],
+  "chapters": [
+    {
+      "when": "Janeiro",
+      "title": "A chave",
+      "text": "Leo entrega uma chave. “Não deixa isso estranho.” Fica muito estranho."
+    },
+    {
+      "when": "Março",
+      "title": "A lista",
+      "text": "As passagens para Lisboa estão compradas, e há uma lista só para os pastéis de nata."
+    },
+    {
+      "when": "Maio",
+      "title": "Lisboa",
+      "text": "O bonde sobe na vertical, e as fotos são enviadas para o assento ao lado."
+    }
+  ],
+  "powers": [
+    {
+      "alias": "Emma",
+      "emoji": "🌙",
+      "power": "Bom humor no turno da noite",
+      "weakness": "a máquina que engole as moedas"
+    },
+    {
+      "alias": "Leo",
+      "emoji": "🧠",
+      "power": "Lembra de tudo o que você diz",
+      "weakness": "que horas são"
+    }
+  ]
+}

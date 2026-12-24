@@ -14,7 +14,9 @@ const {
   gaEvents,
   stubCallable,
   stubCallableFailure,
+  stubStripeCheckout,
   test,
+  withoutWrappedAi,
   zipExport,
 } = require("./fixtures");
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
@@ -1095,7 +1097,24 @@ test.describe("wrapped", () => {
       expect(texts.length).toBeGreaterThan(3);
       cards.push(texts);
     }
-    await expect(preview.locator("[data-card]")).toHaveCount(ids.length);
+    // Next to them, what the AI adds with Pro.
+    const ai = preview.locator("[data-card^=ai-]");
+    await expect(ai).toHaveCount(ids.length);
+    for (const card of await ai.all()) await expect(card).toContainText("Pro");
+    await expect(preview.locator("[data-card]")).toHaveCount(ids.length * 2);
+    // One free, one of Pro's.
+    const order = await preview
+      .locator("[data-card]")
+      .evaluateAll((nodes) => nodes.map((node) => node.dataset.card));
+    expect(order.map((card) => card.startsWith("ai-"))).toEqual(
+      order.map((_, index) => index % 2 === 1),
+    );
+    // The message of the year is a real one, there as well.
+    const quote = await preview
+      .locator("[data-card=ai-message] .story-preview__quote")
+      .textContent();
+    const sample = await (await page.request.get("/sample/chat.txt")).text();
+    expect(sample).toContain(`Leo: ${quote.trim()}`);
 
     await expect(page.getByTestId("upload-sample")).toHaveText(
       "See an example Wrapped",
@@ -1129,8 +1148,128 @@ test.describe("wrapped", () => {
     await page.goto("/wrapped/");
     const front = page.locator(".story-preview__card--front");
     await expect(front).toHaveAttribute("data-card", "age");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
     await expect(front).toHaveAttribute("data-card", "chemistry");
-    await expect(front).toHaveAttribute("data-card", "roles");
+  });
+
+  test("switches the deck's cards with a click, and opens the example only from the play button", async ({
+    page,
+  }) => {
+    // Nothing moves on its own
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    const front = page.locator(".story-preview__card--front");
+    const box = await page.locator(".story-preview__fan").boundingBox();
+    const middle = box.x + box.width / 2;
+    const y = box.y + box.height * 0.4;
+    await page.mouse.click(middle, y);
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await page.waitForTimeout(700);
+    // The one behind on the left goes back
+    const left = await page.locator(".story-preview__card--left").boundingBox();
+    await page.mouse.click(left.x + 45, y);
+    await expect(front).toHaveAttribute("data-card", "age");
+    // A swipe is one step, not a step and a click
+    await page.mouse.move(middle + 50, y);
+    await page.mouse.down();
+    await page.mouse.move(middle - 50, y, { steps: 4 });
+    await page.mouse.up();
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(page).toHaveURL(/\/wrapped\/$/);
+
+    await page.getByTestId("wrapped-preview-open").click();
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
+  });
+
+  test("on a phone, a swipe switches the deck's cards and a scroll doesn't @mobile @ios @phone-only", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    const fan = page.locator(".story-preview__fan");
+    const front = page.locator(".story-preview__card--front");
+    await expect(fan).toHaveClass(/is-playing/);
+    const swipe = async (dx, end) => {
+      const touch = { pointerType: "touch", bubbles: true, clientY: 300 };
+      await fan.dispatchEvent("pointerdown", { ...touch, clientX: 200 });
+      await fan.dispatchEvent(end, { ...touch, clientX: 200 + dx });
+    };
+    await swipe(-80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await swipe(-80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "chemistry");
+    await swipe(80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    // The browser takes an up-and-down move for scrolling
+    await swipe(-80, "pointercancel");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(fan).toHaveCSS("touch-action", "pan-y");
+  });
+
+  test("says what the AI cards are, above the press quotes", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    // The AI is only for who asks for it, and the first screen says so.
+    await expect(page.locator(".chat-hero__privacy")).toHaveText(
+      "Private on device – optional cloud AI",
+    );
+    const section = page.getByTestId("wrapped-ai-cards");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      "11 AI cards for your WhatsApp Wrapped",
+    );
+    await expect(section.getByRole("listitem")).toHaveCount(11);
+    await expect(section).toContainText("OpenAI");
+    await expect(section).toContainText("€4.99 first month · then €9.99");
+    await expect(
+      page.locator('[data-testid="wrapped-ai-cards"] + section'),
+    ).toContainText("Press & community love");
+
+    // Asked in the FAQ too, and there for search engines.
+    const faq = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(faq.join()).toContain("What do the AI cards for my Wrapped cost?");
+
+    // For free: the same upload window as the box opens.
+    await section.getByRole("button", { name: /Create my free/ }).click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
+    expect(
+      (await gaEvents(page))
+        .filter((event) => event.name === "tool_cta_click")
+        .map((event) => event.params.cta_type),
+    ).toEqual(["upload"]);
+  });
+
+  test("sells Pro next to the AI cards, straight at Stripe", async ({
+    page,
+  }) => {
+    const checkout = await stubStripeCheckout(page);
+    await page.goto("/wrapped/");
+    await page.getByTestId("wrapped-ai-cards-buy").click();
+    await page.waitForURL("https://checkout.stripe.test/**");
+    const { mode, successUrl } = checkout.at(-1).postDataJSON().data;
+    expect(mode).toBe("subscription");
+    expect(successUrl).toContain("/wrapped/subscription/success");
+  });
+
+  test("offers a subscriber no second subscription there", async ({ page }) => {
+    await page.addInitScript(
+      (subscription) =>
+        localStorage.setItem(
+          "subscription",
+          JSON.stringify({ subscription, isVerified: true }),
+        ),
+      activeSubscription(),
+    );
+    await page.goto("/wrapped/");
+    const actions = page.getByTestId("wrapped-ai-cards-actions");
+    await expect(actions).toContainText("Included in your subscription");
+    await expect(page.getByTestId("wrapped-ai-cards-buy")).toHaveCount(0);
+    await expect(actions).not.toContainText("€");
+    await actions.getByRole("button", { name: "Create my Wrapped" }).click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
   });
 
   test("leaves the deck still for those who asked for less motion", async ({
@@ -1184,6 +1323,7 @@ test.describe("wrapped", () => {
   test("sends 'Analyze another chat' back to the Wrapped upload", async ({
     page,
   }) => {
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/");
     await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
     await page.waitForURL(/wrapped\/results/);

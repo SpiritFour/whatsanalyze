@@ -74,6 +74,14 @@ describe("the picture test's groups", () => {
     expect(assignPictureArm({ random: () => 0.9 }).arm).toBe("ai");
   });
 
+  it("keeps a team member's pick when the test has a new name", () => {
+    window.localStorage.setItem(
+      "whatsanalyze_wrapped_test",
+      JSON.stringify({ test: "an_earlier_test", arm: "qa_control" }),
+    );
+    expect(storedPictureArm()).toBe("qa_control");
+  });
+
   it("keeps the picture for who answered the question before the test", () => {
     expect(assignPictureArm({ answeredBefore: true, random: () => 0 })).toEqual(
       { arm: "before", assigned: true },
@@ -118,9 +126,9 @@ describe("the picture test's groups", () => {
 
 describe("the shared link's tag", () => {
   it("names the sharer's group and what went out", () => {
-    expect(shareRef("ai", "picture")).toBe("wp_ai_picture");
-    expect(shareRef("control", "plain")).toBe("wp_control_plain");
-    expect(refParam("ai", "link")).toBe("&ref=wp_ai_link");
+    expect(shareRef("ai", "picture")).toBe("wp2_ai_picture");
+    expect(shareRef("control", "plain")).toBe("wp2_control_plain");
+    expect(refParam("ai", "link")).toBe("&ref=wp2_ai_link");
   });
 
   it("is left off outside the test", () => {
@@ -130,22 +138,27 @@ describe("the shared link's tag", () => {
   });
 
   it("is read back only when it is one of ours", () => {
-    expect(readShareRef("?utm_source=wrapped_share&ref=wp_control_plain")).toBe(
-      "wp_control_plain",
-    );
-    expect(readShareRef("?ref=wp_qa_ai_link")).toBe("wp_qa_ai_link");
+    expect(
+      readShareRef("?utm_source=wrapped_share&ref=wp2_control_plain"),
+    ).toBe("wp2_control_plain");
+    expect(readShareRef("?ref=wp2_qa_ai_link")).toBe("wp2_qa_ai_link");
     expect(readShareRef("?ref=newsletter")).toBeNull();
-    expect(readShareRef("?ref=wp_ai_picture%20me%40example.com")).toBeNull();
+    expect(readShareRef("?ref=wp2_ai_picture%20me%40example.com")).toBeNull();
     expect(readShareRef("")).toBeNull();
+  });
+
+  it("still reads the first round's links, as that round's", () => {
+    expect(readShareRef("?ref=wp_ai_link")).toBe("wp_ai_link");
+    expect(readShareRef("?ref=wp3_ai_link")).toBeNull();
   });
 
   it("is kept for the visit that came in on it", () => {
     expect(arrivalRef()).toBeNull();
-    rememberArrival("?ref=wp_ai_picture");
+    rememberArrival("?ref=wp2_ai_picture");
     // A later page without it keeps the first one
     rememberArrival("?messenger=telegram");
-    expect(arrivalRef()).toBe("wp_ai_picture");
+    expect(arrivalRef()).toBe("wp2_ai_picture");
     rememberArrival("?ref=nonsense");
-    expect(arrivalRef()).toBe("wp_ai_picture");
+    expect(arrivalRef()).toBe("wp2_ai_picture");
   });
 });

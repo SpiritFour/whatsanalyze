@@ -191,7 +191,9 @@
             <div v-for="key in features" :key="key" class="feature-item">
               <div class="check-icon">✓</div>
               <div>
-                <strong>{{ $t(`subscribePage.${key}Title`) }}</strong>
+                <strong>{{
+                  $t(`subscribePage.${key}Title`, featureParams)
+                }}</strong>
                 <p>{{ $t(`subscribePage.${key}Text`, featureParams) }}</p>
               </div>
             </div>
@@ -360,6 +362,7 @@ import {
   formatPrice,
 } from "~/utils/pricing";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
+import { AI_CARD_COUNT } from "~/utils/wrapped/aiCards";
 import {
   analyticsEcommerce,
   ITEM_PRO_SUBSCRIPTION,
@@ -519,11 +522,13 @@ export default {
         "aiCoach",
         "pdf",
         ...(WRAPPED_PAYWALL_ENABLED ? ["wrapped"] : []),
+        // What Pro adds to the free Wrapped, once it is on (nuxt.config.js).
+        ...(this.$config.public.wrappedAi ? ["wrappedAi"] : []),
         "privacy",
       ];
     },
     featureParams() {
-      return { n: AI_PER_DAY };
+      return { n: AI_PER_DAY, cards: AI_CARD_COUNT };
     },
     compareRows() {
       const all = this.$t("subscribePage.compareAll");

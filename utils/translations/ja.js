@@ -414,9 +414,12 @@ export default {
     wrappedTitle: "WhatsApp Wrappedの完全版",
     wrappedText:
       "すべてのWrappedスライド、感情分析、よく使うフレーズ、共有できるストーリーをご利用いただけます。",
+    wrappedAiTitle: "Wrapped用のAIカード{cards}枚",
+    wrappedAiText:
+      "あなたを絵文字にすると、今年のベストメッセージ、1年を映画にしたら。AIがあなたのチャットから書きます。作成するすべてのWrappedで使えます。",
     privacyTitle: "設計段階からプライバシー重視",
     privacyText:
-      "チャットはブラウザ内で読み込まれます。AIに送る前に、名前、電話番号、メールアドレス、リンクを置き換えます。チャットは保存せず、AIプロバイダーはそれを学習に使用しません。",
+      "チャットはブラウザ内で読み込まれます。AIに送る前に、チャット参加者の名前、電話番号、メールアドレス、リンクを置き換えます。メッセージ内のほかの名前はそのまま残ります。チャットは保存せず、AIプロバイダーはそれを学習に使用しません。",
     compareTitle: "無料プレビューかPro",
     compareFree: "無料プレビュー",
     comparePro: "Pro",
@@ -1540,6 +1543,7 @@ export default {
     reportTitle: "{messenger}トークの統計を見る",
     direct: "クリックして直接アップロード",
     showSample: "先にサンプルを見る",
+    optionalAiPrivateLine: "端末内でプライベート – クラウドAIは任意",
     privateLine: "100%プライベート – 何もアップロードされません",
     aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",

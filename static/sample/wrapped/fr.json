@@ -1,0 +1,66 @@
+{
+  "genre": "Une comédie avec pigeon",
+  "typical": [
+    {
+      "alias": "Leo",
+      "text": "encore un épisode ?"
+    },
+    {
+      "alias": "Emma",
+      "text": "un seul. je commence tôt"
+    },
+    {
+      "alias": "Leo",
+      "text": "évidemment. un seul"
+    },
+    {
+      "alias": "Emma",
+      "text": "il est 1h40. alors, c'était qui ?"
+    }
+  ],
+  "dictionary": [
+    {
+      "word": "5 min de retard",
+      "meaning": "Une unité de temps. Sa durée varie."
+    },
+    {
+      "word": "coucouuu",
+      "meaning": "Bonjour. Plus il y a de « u », plus la journée commence tôt."
+    },
+    {
+      "word": "le resto d'en bas",
+      "meaning": "D'où vient le dîner quand la cuisine tourne mal."
+    }
+  ],
+  "chapters": [
+    {
+      "when": "Janvier",
+      "title": "La clé",
+      "text": "Leo offre une clé. « N'en fais pas un truc bizarre. » Ça devient très bizarre."
+    },
+    {
+      "when": "Mars",
+      "title": "La liste",
+      "text": "Les vols pour Lisbonne sont pris, et il y a une liste rien que pour les pastéis de nata."
+    },
+    {
+      "when": "Mai",
+      "title": "Lisbonne",
+      "text": "Le tram monte à la verticale, et les photos sont envoyées au siège d'à côté."
+    }
+  ],
+  "powers": [
+    {
+      "alias": "Emma",
+      "emoji": "🌙",
+      "power": "De bonne humeur en service de nuit",
+      "weakness": "le distributeur qui avale les pièces"
+    },
+    {
+      "alias": "Leo",
+      "emoji": "🧠",
+      "power": "Retient tout ce que tu dis",
+      "weakness": "l'heure qu'il est"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ const {
   gaEvents,
   stubShareStore,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
@@ -28,6 +29,8 @@ const stepTo = async (page, target, max = 30) => {
 
 /** The reader's own story, the picture question answered no. */
 const openOwnStory = async (page) => {
+  // The earlier last slide has the WhatsApp button these tests send with
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
@@ -137,7 +140,7 @@ test.describe("someone who opens a shared Wrapped", () => {
     await expect(otherPerson).toHaveURL(/\/wrapped\/results\/?\?.*#s=/);
 
     expect(await eventParams(otherPerson, "wrapped_make_yours")).toEqual([
-      expect.objectContaining({ from: "shared", share_ref: "wp_ai_link" }),
+      expect.objectContaining({ from: "shared", share_ref: "wp2_ai_link" }),
     ]);
     expect(
       (await eventParams(otherPerson, "upload_flow")).find(
@@ -228,10 +231,10 @@ const fakeShareSheet = async (page) => {
 
 /** The story's link as it goes with the plain card (the suite's group: ai). */
 const CARD_LINK =
-  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=plain&ref=wp_ai_plain#\S+/;
+  /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=plain&ref=wp2_ai_plain#\S+/;
 
 test.describe("the sender's card and its link", () => {
-  test("on an iPhone, offers the story's link in one tap after the card, which went alone @ios", async ({
+  test("on an iPhone, the earlier last slide offers the story's link in one tap after the card, which went alone @ios", async ({
     page,
     browserName,
   }) => {

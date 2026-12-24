@@ -12,6 +12,7 @@ const {
   gaEvents,
   stubShareStore,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 /**
@@ -22,7 +23,7 @@ const {
 const GROUP_CHAT = path.resolve(__dirname, "../fixtures/wrapped_group_ios.txt");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
-const stepTo = async (page, target, max = 30) => {
+const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
     await page.keyboard.press("ArrowRight");
     // Each slide fades out before the next one fades in.
@@ -32,6 +33,7 @@ const stepTo = async (page, target, max = 30) => {
 };
 
 const openOwnStory = async (page) => {
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
@@ -143,7 +145,7 @@ test.describe("the Wrapped story", () => {
     const storyUrl = message.match(/https?:\/\/\S+/)[0];
     // Tagged with the sharer's group in the picture test, and as a link
     // without an image
-    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp_ai_link#s=");
+    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp2_ai_link#s=");
     // The key travels in the fragment, short enough not to swamp the chat.
     expect(new URL(storyUrl).hash.length).toBeLessThan(110);
 
@@ -388,7 +390,7 @@ test.describe("the Wrapped story", () => {
     for (let i = 0; i < 9; i += 1) await page.keyboard.press("ArrowRight");
     // The sample's tenth slide, and only it, once the fade is over.
     await expect(page.locator(".story-slide")).toHaveCount(1);
-    await expect(page.locator(".story-eyebrow")).toHaveText("Texting age");
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
   });
 
   test("steps one slide per tap, and holds while pressed", async ({ page }) => {
