@@ -69,20 +69,20 @@
         <button
           type="button"
           class="story-btn finale-share story-in"
-          :class="{ 'finale-waiting': pictureDrawing }"
+          :class="{ 'finale-waiting': waitsForPicture }"
           :style="
-            pictureDrawing
+            waitsForPicture
               ? { '--fill': `${Math.round(pictureProgress * 100)}%` }
               : undefined
           "
           style="--i: 5"
           :disabled="!canShare"
           data-testid="share-image"
-          @click="sharesInSheet ? shareCard() : handleCopy()"
+          @click="shareStory"
         >
           <AppIcon name="mdi-share-variant" size="20" />
           {{
-            pictureDrawing && sharesInSheet
+            waitsForPicture
               ? t("results.story.picture.wait")
               : t("results.story.finale.shareImage")
           }}
@@ -104,21 +104,11 @@
             {{ t("results.story.finale.retry") }}
           </button>
         </p>
-        <!-- On an iPhone the card went alone: its link, in one tap more. -->
-        <button
-          v-else-if="linkAfterCard"
-          type="button"
-          class="finale-retry finale-line"
-          data-testid="send-link-after-card"
-          @click="sendLinkAfterCard"
-        >
-          {{ t("results.story.finale.sendLink") }}
-        </button>
         <p v-else-if="statusText" class="finale-status" role="status">
           {{ statusText }}
         </p>
         <button
-          v-else-if="pictureDrawing && sharesInSheet && card.ready.value"
+          v-else-if="waitsForPicture && card.ready.value"
           type="button"
           class="finale-retry finale-line"
           data-testid="share-without-picture"
@@ -127,7 +117,7 @@
           {{ t("results.story.picture.withoutPicture") }}
         </button>
         <p v-else class="finale-line story-in" style="--i: 5">
-          {{ t(goesOutKey) }} ·
+          {{ t("results.story.finale.goesOutLink") }} ·
           <button
             type="button"
             class="finale-retry finale-change"
@@ -145,7 +135,7 @@
             :icon="mdiDownload"
             :disabled="!card.ready.value"
             data-testid="save-image"
-            @click="card.save"
+            @click="saveCard"
           >
             {{ t("results.story.finale.saveImage") }}
           </WrappedFinaleAction>
@@ -166,7 +156,7 @@
             :icon="mdiDownload"
             :disabled="!card.ready.value"
             data-testid="save-image"
-            @click="card.save"
+            @click="saveCard"
           >
             {{ t("results.story.finale.saveImage") }}
           </WrappedFinaleAction>
@@ -184,22 +174,8 @@
       <UiDialog v-model="optionsOpen" width="400">
         <div class="finale-options" data-testid="share-options-dialog">
           <h3>{{ t("results.story.finale.optionsTitle") }}</h3>
-          <!-- Without a share screen, the link is what is shared. -->
-          <label v-if="sharesInSheet">
-            <input
-              v-model="withLink"
-              type="checkbox"
-              data-testid="share-with-link"
-            />
-            <span>
-              <b>{{ t("results.story.finale.withLink") }}</b>
-              {{ t("results.story.finale.withLinkNote") }}
-              <template v-if="onIOS">
-                {{ t("results.story.finale.linkCopiedHint") }}
-              </template>
-            </span>
-          </label>
-          <p v-else>{{ t("results.story.finale.withLinkNote") }}</p>
+          <!-- The link always goes; the image alone is "Save image". -->
+          <p>{{ t("results.story.finale.withLinkNote") }}</p>
           <label>
             <input
               v-model="hideNames"
@@ -437,7 +413,7 @@ import type { PreparedShare } from "~/utils/wrapped/sharing/firestore";
 import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useWrappedCard, useWrappedStory } from "~/composables/useWrappedStory";
 import { useStoryContext } from "~/utils/wrapped/story";
-import { isIOS } from "~/utils/wrapped/shareCard";
+import { canShareImages, isIOS } from "~/utils/wrapped/shareCard";
 import { isMobileDevice } from "~/utils/wrapped/device";
 import { aiSlidesState } from "~/utils/wrapped/aiSlides";
 import { arrivalRef, refParam } from "~/utils/wrapped/pictureTest";
@@ -514,7 +490,6 @@ const score = computed(() => {
 const prepared = shallowRef<PreparedShare | null>(null);
 let upload: Promise<void> | null = null;
 const uploadFailed = ref(false);
-const prepareFailed = ref(false);
 const shareMessageKey = ref<string | null>(null);
 const shareErrorKey = ref<string | null>(null);
 
@@ -576,7 +551,6 @@ onMounted(async () => {
     prepared.value = await userDataStore.prepareShare(result.value);
   } catch (error) {
     console.error("Could not prepare the story link", error);
-    prepareFailed.value = true;
     shareErrorKey.value = "results.share.messages.unableToPrepare";
   }
 });
@@ -623,33 +597,60 @@ const handleWhatsapp = () => {
  */
 const withLink = ref(true);
 const onIOS = ref(false);
-/** On a phone or tablet: the share screen. On a computer: the link, copied. */
-const sharesInSheet = ref(true);
+/** A phone or tablet: it has a share screen. A computer copies the link. */
+const onTouch = ref(true);
+/**
+ * The share screen takes the image and the link together. Not on an iPhone:
+ * WhatsApp there keeps one of the two, so the link goes alone.
+ */
+const sharesBoth = ref(false);
 /** A computer, where WhatsApp can't export a chat. */
 const onComputer = ref(false);
 onMounted(() => {
   onIOS.value = isIOS();
   onComputer.value = !isMobileDevice();
-  sharesInSheet.value = window.matchMedia("(pointer: coarse)").matches;
+  onTouch.value = window.matchMedia("(pointer: coarse)").matches;
+  sharesBoth.value = onTouch.value && !onIOS.value && canShareImages();
 });
 const optionsOpen = ref(false);
-const canShare = computed(() =>
-  sharesInSheet.value
-    ? card.ready.value &&
-      !card.busy.value &&
-      !pictureDrawing.value &&
-      // Not before the link that goes with it is worked out
-      (!withLink.value || !!prepared.value || prepareFailed.value)
-    : !!prepared.value,
+const waitsForPicture = computed(
+  () => sharesBoth.value && pictureDrawing.value,
 );
-const goesOutKey = computed(() => {
-  if (!sharesInSheet.value || withLink.value) {
-    return "results.story.finale.goesOutLink";
+// Never before the link is worked out: it is what gets shared.
+const canShare = computed(
+  () =>
+    !!prepared.value &&
+    (!sharesBoth.value ||
+      (card.ready.value && !card.busy.value && !pictureDrawing.value)),
+);
+/**
+ * The one share button of the reader's own story: always the story's link,
+ * with the image where both arrive.
+ */
+const shareStory = async () => {
+  if (sharesBoth.value) return shareCard();
+  if (!onTouch.value || typeof navigator.share !== "function") {
+    return handleCopy();
   }
-  return hideNames.value
-    ? "results.story.finale.goesOutNoNames"
-    : "results.story.finale.goesOutImage";
-});
+  shareErrorKey.value = null;
+  shareMessageKey.value = null;
+  const link = buildShareUrl("social");
+  if (!link) return;
+  startUpload().catch((error) =>
+    console.error("Could not upload the shared story", error),
+  );
+  try {
+    await navigator.share({ text: `${linkText()}\n${link}` });
+  } catch (error) {
+    if ((error as Error)?.name === "AbortError") return;
+    // Refused (an in-app browser, a policy): the link, copied.
+    console.warn("No share screen, copying the link", error);
+    return handleCopy();
+  }
+  analyticsWrapped.storyShared("native", pictureArm.value, link);
+};
+/** On a phone the image's own share screen, which can save it to the photos. */
+const saveCard = () => (onTouch.value ? card.shareAlone() : card.save());
 /** The story link that didn't go with the card just shared on an iPhone. */
 const linkAfterCard = ref("");
 const shareCard = async () => {

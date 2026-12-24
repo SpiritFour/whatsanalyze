@@ -1152,6 +1152,61 @@ test.describe("wrapped", () => {
     await expect(front).toHaveAttribute("data-card", "chemistry");
   });
 
+  test("switches the deck's cards with a click, and opens the example only from the play button", async ({
+    page,
+  }) => {
+    // Nothing moves on its own
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    const front = page.locator(".story-preview__card--front");
+    const box = await page.locator(".story-preview__fan").boundingBox();
+    const middle = box.x + box.width / 2;
+    const y = box.y + box.height * 0.4;
+    await page.mouse.click(middle, y);
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await page.waitForTimeout(700);
+    // The one behind on the left goes back
+    const left = await page.locator(".story-preview__card--left").boundingBox();
+    await page.mouse.click(left.x + 45, y);
+    await expect(front).toHaveAttribute("data-card", "age");
+    // A swipe is one step, not a step and a click
+    await page.mouse.move(middle + 50, y);
+    await page.mouse.down();
+    await page.mouse.move(middle - 50, y, { steps: 4 });
+    await page.mouse.up();
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(page).toHaveURL(/\/wrapped\/$/);
+
+    await page.getByTestId("wrapped-preview-open").click();
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
+  });
+
+  test("on a phone, a swipe switches the deck's cards and a scroll doesn't @mobile @ios @phone-only", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    const fan = page.locator(".story-preview__fan");
+    const front = page.locator(".story-preview__card--front");
+    await expect(fan).toHaveClass(/is-playing/);
+    const swipe = async (dx, end) => {
+      const touch = { pointerType: "touch", bubbles: true, clientY: 300 };
+      await fan.dispatchEvent("pointerdown", { ...touch, clientX: 200 });
+      await fan.dispatchEvent(end, { ...touch, clientX: 200 + dx });
+    };
+    await swipe(-80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await swipe(-80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "chemistry");
+    await swipe(80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    // The browser takes an up-and-down move for scrolling
+    await swipe(-80, "pointercancel");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(fan).toHaveCSS("touch-action", "pan-y");
+  });
+
   test("says what the AI cards are, above the press quotes", async ({
     page,
   }) => {

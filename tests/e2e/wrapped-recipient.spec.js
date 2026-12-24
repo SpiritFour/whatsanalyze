@@ -28,9 +28,9 @@ const stepTo = async (page, target, max = 30) => {
 };
 
 /** The reader's own story, the picture question answered no. */
-const openOwnStory = async (page, { oneScreen = false } = {}) => {
+const openOwnStory = async (page) => {
   // The earlier last slide has the WhatsApp button these tests send with
-  if (!oneScreen) await withoutWrappedAi(page);
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
@@ -234,51 +234,46 @@ const CARD_LINK =
   /\/wrapped\/results\/?\?utm_source=wrapped_share&utm_medium=card&utm_content=plain&ref=wp2_ai_plain#\S+/;
 
 test.describe("the sender's card and its link", () => {
-  for (const [slide, oneScreen] of [
-    ["the last slide", true],
-    ["the earlier last slide", false],
-  ]) {
-    test(`on an iPhone, ${slide} offers the story's link in one tap after the card, which went alone @ios`, async ({
-      page,
-      browserName,
-    }) => {
-      test.skip(browserName !== "webkit", "about iOS Safari");
-      const docs = await fakeShareSheet(page);
-      await openOwnStory(page, { oneScreen });
-      const share = page.getByTestId("share-image");
-      await stepTo(page, share);
-      await share.click();
+  test("on an iPhone, the earlier last slide offers the story's link in one tap after the card, which went alone @ios", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "webkit", "about iOS Safari");
+    const docs = await fakeShareSheet(page);
+    await openOwnStory(page);
+    const share = page.getByTestId("share-image");
+    await stepTo(page, share);
+    await share.click();
 
-      const next = page.getByTestId("send-link-after-card");
-      await expect(next).toHaveText("Now send the link");
-      await next.click();
-      await expect
-        .poll(() => page.evaluate(() => window.__shared.length))
-        .toBe(2);
-      const [card, link] = await page.evaluate(() => window.__shared);
-      expect(card.files).toHaveLength(1);
-      expect(card.text).toBeNull();
-      // The link alone, with its line: the same link the card's tap copied
-      expect(link.files).toEqual([]);
-      expect(link.text).toContain("I wrapped our chat 👀");
-      const [copied] = await page.evaluate(() => window.__copied);
-      expect(copied).toMatch(CARD_LINK);
-      expect(link.text).toContain(copied);
-      await expect(next).toHaveCount(0);
-      await expect.poll(() => docs.size).toBeGreaterThan(0);
+    const next = page.getByTestId("send-link-after-card");
+    await expect(next).toHaveText("Now send the link");
+    await next.click();
+    await expect
+      .poll(() => page.evaluate(() => window.__shared.length))
+      .toBe(2);
+    const [card, link] = await page.evaluate(() => window.__shared);
+    expect(card.files).toHaveLength(1);
+    expect(card.text).toBeNull();
+    // The link alone, with its line: the same link the card's tap copied
+    expect(link.files).toEqual([]);
+    expect(link.text).toContain("I wrapped our chat 👀");
+    const [copied] = await page.evaluate(() => window.__copied);
+    expect(copied).toMatch(CARD_LINK);
+    expect(link.text).toContain(copied);
+    await expect(next).toHaveCount(0);
+    await expect.poll(() => docs.size).toBeGreaterThan(0);
 
-      // Counted as the card's link, so its visits count for that share
-      const cardShared = (await eventParams(page, "wrapped_card_shared"))[0];
-      expect(await eventParams(page, "story_shared")).toEqual([
-        expect.objectContaining({
-          method: "after_card",
-          picture_arm: "ai",
-          share_id: cardShared.share_id,
-        }),
-      ]);
-      expect(cardShared.share_id).toBeTruthy();
-    });
-  }
+    // Counted as the card's link, so its visits count for that share
+    const cardShared = (await eventParams(page, "wrapped_card_shared"))[0];
+    expect(await eventParams(page, "story_shared")).toEqual([
+      expect.objectContaining({
+        method: "after_card",
+        picture_arm: "ai",
+        share_id: cardShared.share_id,
+      }),
+    ]);
+    expect(cardShared.share_id).toBeTruthy();
+  });
 
   test("elsewhere the card's caption carries its link: nothing more to send", async ({
     page,

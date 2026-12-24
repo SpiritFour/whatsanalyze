@@ -1,12 +1,19 @@
 <template>
   <!-- What a Wrapped looks like, for the page's first screen: slides of the
        sample chat's story as a fan of cards. A new one comes to the front
-       every few seconds, and a tap opens the whole story. The cards are
+       every few seconds, or with a click or a swipe; the play button opens
+       the whole story. The cards are
        built from the story's own slide styles and strings, so they follow the
        page's language, but read no store: the first three are in the
        prerendered HTML. -->
   <figure class="story-preview" data-testid="wrapped-preview">
-    <div class="story-preview__fan" :class="{ 'is-playing': playing }">
+    <div
+      class="story-preview__fan"
+      :class="{ 'is-playing': playing }"
+      @pointerdown="pressed"
+      @pointerup="released"
+      @click="switchCard"
+    >
       <div
         v-for="(card, index) in CARDS"
         :key="card"
@@ -285,14 +292,13 @@
 
       <button
         type="button"
-        class="story-preview__open"
+        class="story-preview__play"
         data-testid="wrapped-preview-open"
         :aria-label="t('uploadFlow.sampleWrapped')"
-        @click="$emit('open', aiCard)"
+        @pointerdown.stop
+        @click.stop="$emit('open', aiCard)"
       >
-        <span class="story-preview__play">
-          <AppIcon name="mdi-play" size="26" />
-        </span>
+        <AppIcon name="mdi-play" size="26" />
       </button>
     </div>
     <figcaption class="story-preview__caption mono-label">
@@ -448,8 +454,34 @@ onMounted(() => {
   playing.value = true;
 });
 
-function next() {
-  active.value = (active.value + 1) % CARDS.length;
+function step(by: 1 | -1) {
+  active.value = (active.value + by + CARDS.length) % CARDS.length;
+}
+const next = () => step(1);
+
+// A swipe steps like the cards move: to the left brings the one on the right.
+const SWIPE = 30;
+let pressedAt: number | null = null;
+let swiped = false;
+function pressed(event: PointerEvent) {
+  pressedAt = event.clientX;
+  swiped = false;
+}
+function released(event: PointerEvent) {
+  const moved = pressedAt === null ? 0 : event.clientX - pressedAt;
+  pressedAt = null;
+  if (Math.abs(moved) < SWIPE) return;
+  swiped = true;
+  step(moved < 0 ? 1 : -1);
+}
+/** A click on the card behind on the left goes back, any other one on. */
+function switchCard(event: MouseEvent) {
+  if (swiped) {
+    swiped = false;
+    return;
+  }
+  const back = (event.target as Element).closest(".story-preview__card--left");
+  step(back ? -1 : 1);
 }
 
 /** Where a card lies: the next one waits on the right, the last one left. */
@@ -474,6 +506,10 @@ function place(index: number) {
 .story-preview__fan {
   position: relative;
   height: calc(var(--card) * 1.72);
+  cursor: pointer;
+  user-select: none;
+  // Sideways is a swipe, up and down still scrolls the page.
+  touch-action: pan-y;
 }
 
 // Only transform and opacity change, so the page never moves with the deck.
@@ -512,24 +548,13 @@ function place(index: number) {
   transform: translateX(-50%) rotate(-1.5deg);
 }
 
-.story-preview__open {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  cursor: pointer;
-  border-radius: 1.5rem;
-
-  &:focus-visible {
-    outline: 3px solid #60d8bd;
-    outline-offset: 4px;
-  }
-}
-
 .story-preview__play {
   position: absolute;
   bottom: 0;
   left: 50%;
+  z-index: 4;
   display: grid;
+  cursor: pointer;
   place-items: center;
   width: 56px;
   height: 56px;
@@ -540,8 +565,13 @@ function place(index: number) {
   transform: translateX(-50%);
   transition: transform 0.2s ease;
 
-  .story-preview__open:hover & {
+  &:hover {
     transform: translateX(-50%) scale(1.1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #60d8bd;
+    outline-offset: 4px;
   }
 }
 

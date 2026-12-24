@@ -709,8 +709,6 @@
         "retry": "もう一度試す",
         "uploaded": "完了しました。リンクが開けるようになりました。",
         "goesOutLink": "ストーリーへのリンク付き（名前を含む）",
-        "goesOutImage": "画像のみ、名前あり",
-        "goesOutNoNames": "画像のみ、名前なし",
         "change": "変更",
         "optionsTitle": "何を共有しますか？",
         "newChat": "別のチャット",

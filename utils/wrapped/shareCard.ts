@@ -364,6 +364,17 @@ export async function renderCard(spec: CardSpec): Promise<Blob> {
   });
 }
 
+/** The browser hands images to the share screen. */
+export function canShareImages() {
+  return (
+    typeof navigator !== "undefined" &&
+    typeof navigator.share === "function" &&
+    !!navigator.canShare?.({
+      files: [new File([""], `card.${CARD_EXTENSION}`, { type: CARD_TYPE })],
+    })
+  );
+}
+
 export type ShareOutcome = "shared" | "saved" | "cancelled";
 
 function saveBlob(image: Blob, fileName: string) {
@@ -425,7 +436,7 @@ export function copyInGesture(text: string): boolean {
  * (and Messages) takes one of the two, often the text, and the card never
  * arrives. The card names the site itself, and a link that should go with
  * it is copied in the same tap (copyInGesture, useWrappedCard). Android
- * sends the text along as the picture's caption.
+ * sends the text along as the picture's caption, if there is one.
  */
 export async function shareImage(
   image: Blob,
@@ -440,7 +451,7 @@ export async function shareImage(
   ) {
     try {
       await navigator.share(
-        isIOS() ? { files: [file] } : { files: [file], text },
+        isIOS() || !text ? { files: [file] } : { files: [file], text },
       );
       return "shared";
     } catch (error) {

@@ -709,8 +709,6 @@
         "retry": "다시 시도",
         "uploaded": "완료. 이제 링크가 작동해요.",
         "goesOutLink": "스토리 링크 포함, 이름도 보여요",
-        "goesOutImage": "이미지만, 이름 포함",
-        "goesOutNoNames": "이미지만, 이름 없이",
         "change": "변경",
         "optionsTitle": "무엇을 공유할까요?",
         "newChat": "다른 채팅",

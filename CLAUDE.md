@@ -89,7 +89,7 @@ macOS runner nightly on `main`, not on PRs. Its `taps` job gives real taps with 
   chat picked in the native file picker, the free preview's PDF through the
   share sheet into Files (#570), Print through the share sheet to the print
   options (#554), a results card's Share to the share sheet with an
-  image, and the Wrapped card's share followed by "Now send the link". The
+  image, and the Wrapped story's link and its image, each to the share sheet. The
   WebDriver checks (`pnpm ios:web`: `big-chat`, `ai-start`) run locally
   only.
 

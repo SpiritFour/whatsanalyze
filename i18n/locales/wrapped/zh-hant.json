@@ -709,8 +709,6 @@
         "retry": "再試一次",
         "uploaded": "完成。連結現在可以開啟了。",
         "goesOutLink": "附上故事連結，包含名字",
-        "goesOutImage": "只有圖片，顯示名字",
-        "goesOutNoNames": "只有圖片，不顯示名字",
         "change": "變更",
         "optionsTitle": "要分享什麼？",
         "newChat": "其他聊天",

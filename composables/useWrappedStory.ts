@@ -497,6 +497,36 @@ export function useWrappedCard(kind: CardKind) {
     );
   };
 
+  /**
+   * The image alone to the phone's share screen: into the photos, a status,
+   * a chat. Saved as a file where there is none.
+   */
+  const shareAlone = async () => {
+    if (!image.value) {
+      status.value = "failed";
+      return;
+    }
+    busy.value = true;
+    status.value = "";
+    controls.pause("share");
+    try {
+      const outcome = await shareImage(image.value, fileName.value, "");
+      if (outcome === "cancelled") return;
+      status.value = outcome;
+      analyticsWrapped.cardShared(
+        kind,
+        outcome === "shared" ? "native" : "download",
+        isPicture.value,
+        false,
+        pictureArm(),
+        cardOrigin(),
+      );
+    } finally {
+      busy.value = false;
+      controls.resume("share");
+    }
+  };
+
   const statusText = computed(() =>
     status.value === "linkCopied"
       ? t("results.story.finale.linkCopiedPaste")
@@ -513,6 +543,7 @@ export function useWrappedCard(kind: CardKind) {
     busy,
     isPicture,
     share,
+    shareAlone,
     save,
     statusText,
   };

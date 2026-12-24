@@ -1,7 +1,8 @@
 /**
  * The last slide of the reader's own Wrapped with the AI slides on
  * (`wrappedAi`): everything on one screen, and one button to share, which
- * opens the share screen on a phone and copies the link on a computer.
+ * opens the share screen on a phone and copies the link on a computer. The
+ * story's link always goes out; "Save image" has the image alone.
  * The earlier slide, behind the switch, is in wrapped-story.spec.js.
  */
 const {
@@ -26,18 +27,25 @@ const toLastSlide = async (page) => {
   return share;
 };
 
-/** A phone with a share screen, answered by the test. */
-const onPhone = (page) =>
-  page.addInitScript(() => {
+/**
+ * A phone with a share screen, answered by the test. `refuses`: an in-app
+ * browser that doesn't open it.
+ */
+const onPhone = (page, { refuses = false } = {}) =>
+  page.addInitScript((refuses) => {
     const match = window.matchMedia.bind(window);
     window.matchMedia = (query) =>
       match(query === "(pointer: coarse)" ? "all" : query);
     window.__shared = [];
-    navigator.canShare = () => true;
+    navigator.canShare = () => !refuses;
     navigator.share = async (data) => {
-      window.__shared.push({ text: data.text ?? null });
+      if (refuses) throw new DOMException("no", "NotAllowedError");
+      window.__shared.push({
+        text: data.text ?? null,
+        files: (data.files ?? []).length,
+      });
     };
-  });
+  }, refuses);
 
 const event = async (page, name) =>
   (await gaEvents(page)).find((e) => e.name === name)?.params;
@@ -74,37 +82,84 @@ test.describe("Wrapped's last slide on one screen", () => {
     await expect(otherPerson.locator(".cover-names")).toHaveText("John & Jane");
   });
 
-  test("on a phone, sharing opens the share screen, with the link unless unticked", async ({
+  const sharedOnce = async (page) => {
+    await expect
+      .poll(() => page.evaluate(() => window.__shared.length))
+      .toBe(1);
+    return page.evaluate(() => window.__shared.pop());
+  };
+
+  test("on Android, sharing sends the image and the link at once, and Save image the image alone", async ({
     page,
   }) => {
     const docs = await stubShareStore(page.context());
     await onPhone(page);
     const share = await toLastSlide(page);
 
+    // The image alone, to the photos or an app: nothing is uploaded
+    await page.getByTestId("save-image").click();
+    expect(await sharedOnce(page)).toEqual({ text: null, files: 1 });
+    expect(docs.size).toBe(0);
+    expect(await event(page, "wrapped_card_shared")).toMatchObject({
+      method: "native",
+      link: false,
+    });
+
     await page.getByTestId("share-options").click();
     const options = page.getByTestId("share-options-dialog");
     await expect(options).toContainText(
       "Anyone who sees the post can open the story",
     );
-    await page.getByTestId("share-with-link").uncheck();
+    await expect(page.getByTestId("share-with-link")).toHaveCount(0);
     await page.getByTestId("hide-names").check();
     await page.getByTestId("share-options-done").click();
     await expect(options).toHaveCount(0);
-    await expect(page.getByText("Only the image, without names")).toBeVisible();
 
-    const shared = (index) =>
-      page.evaluate((index) => window.__shared[index]?.text, index);
+    await expect(share).toBeEnabled();
     await share.click();
-    await expect.poll(() => shared(0)).toContain("utm_content=plain");
-    expect(await shared(0)).not.toContain("#s=");
-    expect(docs.size).toBe(0);
-
-    await page.getByTestId("share-options").click();
-    await page.getByTestId("share-with-link").check();
-    await page.getByTestId("share-options-done").click();
-    await share.click();
-    await expect.poll(() => shared(1)).toContain("#s=");
+    const shared = await sharedOnce(page);
+    expect(shared.files).toBe(1);
+    expect(shared.text).toMatch(/utm_content=plain&ref=wp2_ai_plain#s=/);
     await expect.poll(() => docs.size).toBe(1);
+  });
+
+  test("on an iPhone, sharing sends the link, and Save image opens the share screen @ios", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "webkit", "about iOS Safari");
+    const docs = await stubShareStore(page.context());
+    await onPhone(page);
+    const share = await toLastSlide(page);
+    await share.click();
+    const shared = await sharedOnce(page);
+    // WhatsApp there keeps one of the two, so the link goes without the image
+    expect(shared.files).toBe(0);
+    expect(shared.text).toContain("I wrapped our chat");
+    expect(shared.text).toMatch(/&ref=wp2_ai_link#s=/);
+    await expect.poll(() => docs.size).toBe(1);
+    await expect(page.getByTestId("send-link-after-card")).toHaveCount(0);
+    expect(await event(page, "story_shared")).toMatchObject({
+      method: "native",
+      picture_arm: "ai",
+    });
+
+    await page.getByTestId("save-image").click();
+    expect(await sharedOnce(page)).toEqual({ text: null, files: 1 });
+  });
+
+  test("a phone browser without a share screen copies the link", async ({
+    page,
+  }) => {
+    await stubShareStore(page.context());
+    await page
+      .context()
+      .grantPermissions(["clipboard-read", "clipboard-write"]);
+    await onPhone(page, { refuses: true });
+    await (await toLastSlide(page)).click();
+    await expect(
+      page.getByText("Secure link copied to your clipboard."),
+    ).toBeVisible();
   });
 
   test("a story that didn't upload can be tried again", async ({ page }) => {
