@@ -1,0 +1,1 @@
+import{U as e,h as t,q as n}from"./DQMvVTeJ.js";import{t as r}from"./D-L1t1bi.js";var i={};function a(r,i){return e(),t(`em`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseEm`});export{o as default};
