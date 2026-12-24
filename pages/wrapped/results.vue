@@ -467,7 +467,7 @@ const reader = {
 watch(ownStory, (own, was) => {
   if (!own || was !== false || !makingOwn.value) return;
   makingOwn.value = false;
-  analyticsWrapped.resultsViewed(false, ownArm.value, arrivalRef());
+  analyticsWrapped.resultsViewed("own_upload", ownArm.value, arrivalRef());
 });
 
 onMounted(() => {
