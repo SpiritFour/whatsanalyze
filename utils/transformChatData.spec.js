@@ -232,6 +232,13 @@ describe("colours", () => {
     }
   });
 
+  it("keeps the colour of Others for Others when more people are named", () => {
+    const chat = group([12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    chat.groupAfter = 10;
+    const grey = chat.messagesPerPerson.filter((p) => p.color === "#64748b");
+    expect(grey.map((p) => p.name)).toEqual(["Others"]);
+  });
+
   it("keeps the order people first wrote in where the colours suffice", () => {
     const chat = group([1, 5]);
     expect(Object.keys(chat.personColorMap)).toEqual(["P0", "P1"]);

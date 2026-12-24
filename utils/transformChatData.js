@@ -241,9 +241,14 @@ export class Chat {
     });
     if (messagesTemp.length > chatColors.length) {
       // More people than colours: whoever writes most gets a colour first, so
-      // the people the charts name never share one. The ninth, whom the
-      // charts still name in a chat of nine, takes the neutral one.
-      const palette = [...chatColors, othersColor];
+      // the people the charts name don't share one. In a chat of nine they
+      // name the ninth too, who takes the neutral colour. With ten or more
+      // that one belongs to "Others", so colours repeat past the eighth, who
+      // is named only when the reader turns the grouping up.
+      const palette =
+        messagesTemp.length === chatColors.length + 1
+          ? [...chatColors, othersColor]
+          : chatColors;
       [...messagesTemp]
         .sort((a, b) => b[1].length - a[1].length)
         .forEach(([name], rank) => {

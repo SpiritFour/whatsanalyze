@@ -31,7 +31,8 @@ export function getWordUsage(messages: Message[]): WordUsageAnalysis {
   let globalLongestLength = 0;
   let totalWordCount = 0;
   const globalWordFreq = new Map<string, number>();
-  const authorStats: Record<string, AuthorStats> = {};
+  // No prototype: a contact saved as "constructor" is a name like any other.
+  const authorStats: Record<string, AuthorStats> = Object.create(null);
 
   for (const msgObj of messages) {
     const { author, message } = msgObj;

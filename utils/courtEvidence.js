@@ -216,7 +216,8 @@ export function buildMonthlyCounts(messages, participants = []) {
     if (Number.isNaN(date.getTime())) return;
     const month = moment(date).format("YYYY-MM");
     if (!people.includes(message.author)) people.push(message.author);
-    const row = counts.get(month) || {};
+    // No prototype: a contact saved as "constructor" is a name like any other.
+    const row = counts.get(month) || Object.create(null);
     row[message.author] = (row[message.author] || 0) + 1;
     counts.set(month, row);
   });
@@ -231,7 +232,7 @@ export function buildMonthlyCounts(messages, participants = []) {
     cursor.add(1, "month")
   ) {
     const month = cursor.format("YYYY-MM");
-    const row = counts.get(month) || {};
+    const row = counts.get(month) || Object.create(null);
     const perPerson = people.map((person) => row[person] || 0);
     months.push({
       month,

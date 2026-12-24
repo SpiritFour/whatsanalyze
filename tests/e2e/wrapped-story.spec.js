@@ -105,6 +105,25 @@ test.describe("the Wrapped upload's analytics", () => {
       )
       .toEqual(["Mia Roth", "Noah Weber", "Leo Brandt"]);
   });
+
+  test("tells the story of a chat with someone called constructor", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        [
+          "07/03/2026, 10:00 - constructor: Lunch? 🥗",
+          "07/03/2026, 10:01 - Mia Roth: Yes 😀",
+          "07/03/2026, 10:02 - constructor: See you there 🥗",
+        ].join("\n"),
+      ),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toContainText("constructor");
+  });
 });
 
 test.describe("the Wrapped story", () => {
