@@ -11,7 +11,7 @@ export default {
       "How to Export a WhatsApp Chat: iPhone, Android, Web & PDF",
     exportGuideDescription:
       "Export any WhatsApp chat in a few taps on iPhone, Android, WhatsApp Web, Windows or Mac. What Export chat does, if anyone is told, and what to do if it's missing.",
-    pdfGuideTitle: "Export WhatsApp Chat to PDF – with Photos, Free Preview",
+    pdfGuideTitle: "Export WhatsApp Chat to PDF: Save or Print, with Photos",
     pdfGuideDescription:
       "Turn an exported WhatsApp chat into a PDF with every message, the photos and chat statistics. Made in your browser, nothing uploaded. Free preview.",
     signalTitle: "WhatsAnalyze - How to switch from WhatsApp to Signal",
@@ -164,6 +164,12 @@ export default {
     faq5Q: "Does it work for group chats and on iPhone?",
     faq5A:
       "Yes. Any one-on-one or group chat works, exported from iPhone, Android, WhatsApp Web, Windows or Mac.",
+    faq6Q: "How do I print a WhatsApp chat?",
+    faq6A:
+      "Export the chat, open the file here and choose Print: your printer gets the same pages as the PDF. The first 100 messages are free to print, and the ink-saving style is made for paper.",
+    faq7Q: "How do I save a WhatsApp chat as a PDF on my phone?",
+    faq7A:
+      "In WhatsApp, open the chat, choose Export chat and save the file on your phone. Then open this page in your phone's browser, pick the file and save the PDF. You don't need an app.",
     ctaTitle: "Your chat, as a PDF",
     ctaButton: "Make my PDF",
     ctaNote: "Free preview · Made in your browser",
@@ -554,6 +560,9 @@ export default {
     faq4Q: "Can I export a group chat?",
     faq4A:
       "Yes. Every participant is identified separately and all messages are laid out in exact chronological order.",
+    faq5Q: "How do I print WhatsApp messages for court?",
+    faq5A:
+      "Export the chat from WhatsApp, open the file here and print the PDF, or save it and send it to your lawyer. Every line is numbered, so you can point to a single message. Ask your lawyer what the court wants to receive.",
     faqCostQ: "What does it cost?",
     faqCostA:
       "Analyzing your chat and previewing the PDF is free. Downloading the complete document is a one-time purchase of {price} — no subscription, no account.",
@@ -827,6 +836,9 @@ export default {
     faq4Q: "Is our chat uploaded anywhere?",
     faq4A:
       "No. Everything runs locally in your browser — your messages never leave your device. The project is open source.",
+    faq5Q: "How do I print WhatsApp messages for a visa application?",
+    faq5A:
+      "Export the chat, open the file here and print the PDF. Every message has its sender, date and time. Many authorities want a selection rather than the whole chat, so check what yours asks for.",
     faqCostQ: "What does it cost?",
     faqCostA:
       "Analyzing your chat and previewing the PDF is free. Downloading the complete document is a one-time purchase of {price} — no subscription, no account.",

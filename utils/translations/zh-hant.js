@@ -8,7 +8,7 @@ export default {
     exportGuideTitle: "如何匯出 WhatsApp 聊天：iPhone、Android、網頁版與 PDF",
     exportGuideDescription:
       "在 iPhone、Android、WhatsApp Web、Windows 或 Mac 上，幾個步驟就能匯出任何 WhatsApp 聊天。說明「匯出聊天」會做什麼、對方會不會收到通知，以及找不到檔案時該怎麼辦。",
-    pdfGuideTitle: "將 WhatsApp 聊天匯出為 PDF – 含照片，免費預覽",
+    pdfGuideTitle: "將 WhatsApp 聊天匯出為 PDF – 儲存與列印，含照片",
     pdfGuideDescription:
       "把匯出的 WhatsApp 聊天轉成 PDF，保留每則訊息、照片和聊天統計。在瀏覽器中製作，不會上傳任何內容。提供免費預覽。",
     signalTitle: "WhatsAnalyze - 如何從 WhatsApp 換到 Signal",
@@ -151,6 +151,12 @@ export default {
     faq5Q: "群組聊天和 iPhone 也適用嗎？",
     faq5A:
       "適用。一對一或群組聊天都可以，從 iPhone、Android、WhatsApp 網頁版、Windows 或 Mac 匯出的都行。",
+    faq6Q: "如何列印 WhatsApp 聊天？",
+    faq6A:
+      "匯出聊天，在這裡開啟檔案並選擇「列印」：印出的頁面與 PDF 相同。前 100 則訊息可免費列印，省墨樣式專為紙本設計。",
+    faq7Q: "如何在手機上將 WhatsApp 聊天存成 PDF？",
+    faq7A:
+      "在 WhatsApp 開啟聊天，選擇「匯出聊天」並將檔案存到手機。接著用手機瀏覽器開啟本頁，選擇檔案並儲存 PDF。不需要安裝 App。",
     ctaTitle: "你的聊天，製成 PDF",
     ctaButton: "製作我的 PDF",
     ctaNote: "免費預覽 · 在瀏覽器中製作",
@@ -515,6 +521,9 @@ export default {
       "不會。分析和 PDF 都在你的瀏覽器中本地產生。你的訊息從不會經過我們的伺服器 — 此專案為開放原始碼，任何人都可以驗證這一點。",
     faq4Q: "可以匯出群組聊天嗎？",
     faq4A: "可以。每位參與者都會被分別標示，所有訊息都會依精確的時間順序排列。",
+    faq5Q: "如何為法庭列印 WhatsApp 訊息？",
+    faq5A:
+      "從 WhatsApp 匯出聊天，在這裡開啟檔案並列印 PDF，或儲存後寄給你的律師。每一行都有編號，方便指出特定訊息。請向律師確認法院需要收到什麼。",
     faqCostQ: "費用是多少？",
     faqCostA:
       "分析你的聊天和預覽 PDF 是免費的。下載完整文件為一次性購買，費用 {price} — 無訂閱，也不需帳號。",
@@ -769,6 +778,9 @@ export default {
     faq4Q: "我們的聊天會被上傳到任何地方嗎？",
     faq4A:
       "不會。一切都在你的瀏覽器中本地執行 — 你的訊息從不會離開你的裝置。此專案為開放原始碼。",
+    faq5Q: "如何為簽證申請列印 WhatsApp 訊息？",
+    faq5A:
+      "匯出聊天，在這裡開啟檔案並列印 PDF。每則訊息都有傳送者、日期和時間。許多主管機關要的是節錄而非整份聊天，請先確認你的申請要求。",
     faqCostQ: "費用是多少？",
     faqCostA:
       "分析你的聊天和預覽 PDF 是免費的。下載完整文件為一次性購買，費用 {price} — 無訂閱，也不需帳號。",

@@ -29,6 +29,16 @@ Fehlen Nachrichten oder ganze Unterhaltungen, öffne [Messenger auf Facebook am 
 
 [Messenger-Hilfe zum Download verschlüsselter Chats](https://www.facebook.com/help/messenger-app/677912386869109)
 
+## [Messenger-Chat als PDF speichern]{#pdf}
+
+Der Download von Facebook enthält JSON- oder HTML-Dateien, kein PDF. WhatsAnalyze macht aus einer Unterhaltung ein PDF zum Lesen, Aufbewahren und Drucken.
+
+1. Exportiere deine Nachrichten als JSON. Ende-zu-Ende-verschlüsselte Chats kommen in einem eigenen Download, erstelle ihr PDF also aus dieser Datei.
+2. Öffne die Datei im [Chat-PDF-Tool](/de/tools/whatsapp-to-pdf/) und wähle die Unterhaltung aus.
+3. Such dir ein Design aus und speichere oder drucke das PDF.
+
+Die Vorschau mit den ersten 100 Nachrichten ist kostenlos, das vollständige PDF ein Einmalkauf. Es entsteht in deinem Browser, deine Nachrichten werden nicht hochgeladen. Für Anwälte und Gerichte gibt es das [Beweis-PDF](/de/tools/court-evidence/): nummerierte Zeilen, genaue Zeitstempel und ein Fingerabdruck deines Exports.
+
 ## Sprachnachrichten abspielen und transkribieren
 
 Lade die ZIP mit ihren ursprünglichen Medienordnern hoch. Eine JSON-Datei allein enthält nur Text und Verweise auf die Audiodateien. Der Analyzer spielt verfügbare Audiodateien ab, auch wenn Messenger sie als `.mp4` gespeichert hat.

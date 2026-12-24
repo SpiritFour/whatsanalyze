@@ -20,6 +20,16 @@ Telegram 聊天分析工具會讀取從 Telegram Desktop 匯出的聊天。它�
 
 [Telegram 的聊天匯出說明](https://telegram.org/blog/export-and-more)
 
+## [將 Telegram 聊天存成 PDF]{#pdf}
+
+Telegram Desktop 只能將聊天匯出為 HTML 或 JSON，不能匯出為 PDF。WhatsAnalyze 會用 JSON 製作 PDF，每則訊息都有傳送者、日期和時間。
+
+1. 將聊天匯出為 JSON，如果 PDF 要顯示照片，也請選取照片，然後壓縮整個資料夾。
+2. 在[聊天 PDF 工具](/zh-hant/tools/whatsapp-to-pdf/)中開啟檔案，並選擇對話。
+3. 選擇樣式，然後儲存或列印 PDF。
+
+前 100 則訊息的預覽免費，完整 PDF 只需購買一次。PDF 在你的瀏覽器中製作，訊息不會上傳。若要交給律師或法院，請使用[法庭證據 PDF](/zh-hant/tools/court-evidence/)：包含行號、精確時間戳記和匯出檔的指紋。
+
 ## 播放與轉錄 Telegram 語音訊息
 
 在分析工具的聊天視窗中，可以播放匯出檔中包含的語音訊息。Telegram Desktop 通常會把它們匯出為 `.ogg` 檔。JSON 會記錄這些檔案所屬的位置，因此 ZIP 需要包含音訊本身。

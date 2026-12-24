@@ -30,6 +30,16 @@ En Signal Desktop, abre **Ajustes → Chats → Exportar historial de chats**. E
 
 Elige una conversación en el selector. La elección solo afecta al análisis: el archivo original conserva los demás chats. El navegador lee la exportación en tu dispositivo. Si eliges la IA en la nube, se envía un extracto anonimizado de la conversación seleccionada.
 
+## [Guardar un chat de Signal en PDF]{#pdf}
+
+La exportación de Signal es un archivo de datos con todos tus chats. El PDF contiene solo la conversación que elijas, así que también es la mejor forma de compartir un único chat.
+
+1. Exporta desde Signal, con archivos multimedia si el PDF debe mostrar las fotos. Después comprime toda la carpeta o usa solo `main.jsonl` para el texto.
+2. Abre el archivo en la [herramienta de PDF](/es/tools/whatsapp-to-pdf/) y elige la conversación.
+3. Elige un diseño y guarda el PDF o imprímelo.
+
+La vista previa con los primeros 100 mensajes es gratis y el PDF completo es una compra única. Se crea en tu navegador, así que tus mensajes no se suben. Para un abogado o un juzgado, usa el [PDF de prueba judicial](/es/tools/court-evidence/): líneas numeradas, marcas de tiempo exactas y una huella de tu exportación.
+
 ## [Qué puedes hacer con el chat]{#next}
 
 Consulta sus estadísticas, haz una pregunta a la IA o exporta un [PDF del chat](/es/tools/whatsapp-to-pdf/) para guardar esa conversación por separado. Con Pro puedes [transcribir las notas de voz](/es/tools/voice-message-transcription/) si incluiste el audio. El modelo se descarga la primera vez y la transcripción se hace en el navegador.

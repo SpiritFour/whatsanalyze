@@ -20,6 +20,16 @@ For an account export, choose **Settings → Advanced → Export Telegram data**
 
 [Telegram’s instructions for exporting chats](https://telegram.org/blog/export-and-more)
 
+## [Save a Telegram chat as a PDF]{#pdf}
+
+Telegram Desktop exports a chat as HTML or JSON, not as a PDF. WhatsAnalyze makes the PDF from the JSON export, with sender, date and time on every message.
+
+1. Export the chat as JSON, with **Photos** selected if the PDF should show them, and zip the whole folder.
+2. Open the file in the [chat PDF tool](/tools/whatsapp-to-pdf/) and choose the conversation.
+3. Pick a look, then save the PDF or print it.
+
+The preview with the first 100 messages is free, and the full PDF is a one-time purchase. It is made in your browser, so your messages aren't uploaded. For a lawyer or a court, use the [court evidence PDF](/tools/court-evidence/): numbered lines, exact timestamps and a fingerprint of your export.
+
 ## Play and transcribe Telegram voice messages
 
 Play included voice notes in the analyzer chat window. Telegram Desktop commonly exports them as `.ogg` files. The JSON records where those files belong, so the ZIP needs to contain the audio itself.

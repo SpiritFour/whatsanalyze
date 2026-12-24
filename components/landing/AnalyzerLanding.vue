@@ -200,6 +200,18 @@
           class="home-pdf__image"
           loading="lazy"
         />
+        <!-- A link rather than the upload: the PDF page shows what it makes
+             and has its own upload, and search engines can follow it. -->
+        <p class="home-pdf__action">
+          <LandingButton
+            :to="pdfToolLink"
+            data-testid="home-pdf-cta"
+            @click="trackPdfTool"
+          >
+            {{ $t("pdfPage.heroCta") }}
+          </LandingButton>
+        </p>
+        <p class="home-pdf__note">{{ $t("pdfPage.ctaNote") }}</p>
       </LandingSection>
 
       <LandingSection
@@ -416,6 +428,13 @@ export default {
       wrappedYear: getTargetYear(),
       wrappedLink,
       trackWrappedPromo: () => analyticsTools.ctaClick("home", "wrapped"),
+      pdfToolLink: computed(() =>
+        localePath({
+          path: "/tools/whatsapp-to-pdf",
+          query: messengerQuery(selectedMessenger.value.id),
+        }),
+      ),
+      trackPdfTool: () => analyticsTools.ctaClick("home", "pdf_tool"),
       library: useLibrary(),
       sharedChat: useSharedChat(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
@@ -923,6 +942,12 @@ export default {
 
 .home-pdf__action {
   margin-top: 2.2rem;
+}
+
+.home-pdf__note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: $wa-ink-muted;
 }
 
 .home-press {

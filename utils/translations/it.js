@@ -10,7 +10,7 @@ export default {
     exportGuideTitle: "Esportare una chat WhatsApp: iPhone, Android, Web e PDF",
     exportGuideDescription:
       "Esporta una chat WhatsApp su iPhone, Android, WhatsApp Web, Windows o Mac: cosa fa «Esporta chat», se l'altra persona lo scopre e cosa fare se l'opzione manca.",
-    pdfGuideTitle: "Esportare una chat WhatsApp in PDF, con le foto",
+    pdfGuideTitle: "Esportare una chat WhatsApp in PDF: salvare e stampare",
     pdfGuideDescription:
       "Trasforma una chat WhatsApp esportata in un PDF con tutti i messaggi, le foto e le statistiche. Creato nel tuo browser, senza caricare nulla. Anteprima gratuita.",
     signalTitle: "WhatsAnalyze - Come passare da WhatsApp a Signal",
@@ -163,6 +163,12 @@ export default {
     faq5Q: "Funziona con le chat di gruppo e su iPhone?",
     faq5A:
       "Sì. Qualsiasi chat singola o di gruppo, esportata da iPhone, Android, WhatsApp Web, Windows o Mac.",
+    faq6Q: "Come stampo una chat WhatsApp?",
+    faq6A:
+      "Esporta la chat, apri qui il file e scegli Stampa: la stampante riceve le stesse pagine del PDF. I primi 100 messaggi si stampano gratis, e lo stile che risparmia inchiostro è pensato per la carta.",
+    faq7Q: "Come salvo una chat WhatsApp in PDF sul telefono?",
+    faq7A:
+      "In WhatsApp apri la chat, scegli Esporta chat e salva il file sul telefono. Poi apri questa pagina nel browser del telefono, scegli il file e salva il PDF. Non serve nessuna app.",
     ctaTitle: "La tua chat in PDF",
     ctaButton: "Crea il mio PDF",
     ctaNote: "Anteprima gratuita · Creato nel tuo browser",
@@ -2074,6 +2080,9 @@ export default {
     faq4Q: "Posso esportare conversazioni di gruppo?",
     faq4A:
       "Sì, il nostro sistema riconosce tutti i membri del gruppo e dispone gli interventi in ordine temporale preciso.",
+    faq5Q: "Come stampo i messaggi WhatsApp per il tribunale?",
+    faq5A:
+      "Esporta la chat da WhatsApp, apri qui il file e stampa il PDF, oppure salvalo e invialo al tuo avvocato. Ogni riga è numerata, così puoi indicare un singolo messaggio. Chiedi al tuo avvocato che cosa deve ricevere il tribunale.",
     faqCostQ: "Quanto costa?",
     faqCostA:
       "Analizzare la chat e vedere l'anteprima del PDF è gratis. Scaricare il documento completo è un acquisto singolo da {price}: nessun abbonamento, nessun account.",
@@ -2298,6 +2307,9 @@ export default {
     faq4Q: "Quanto tempo richiede la creazione?",
     faq4A:
       "Solo pochi secondi, anche per conversazioni comprendenti decine di migliaia di messaggi.",
+    faq5Q: "Come stampo i messaggi WhatsApp per una richiesta di visto?",
+    faq5A:
+      "Esporta la chat, apri qui il file e stampa il PDF. Ogni messaggio riporta mittente, data e ora. Molte autorità preferiscono una selezione all'intera chat, quindi verifica che cosa chiede la tua.",
     faqCostQ: "Quanto costa?",
     faqCostA:
       "Analizzare la chat e vedere l'anteprima del PDF è gratis. Scaricare il documento completo è un acquisto singolo da {price}: nessun abbonamento, nessun account.",
