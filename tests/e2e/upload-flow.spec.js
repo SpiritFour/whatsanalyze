@@ -20,6 +20,20 @@ const openSteps = async (page, app) => {
 };
 
 test.describe("the upload flow", () => {
+  test("says so when the file is no chat export", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "expected.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"notes": ["Buy milk"]}'),
+    });
+    await expect(box(page)).toContainText("Wrong file format!");
+    await expect(page.locator("#chat")).toHaveCount(0);
+    expect(
+      (await gaEvents(page)).find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({ error_code: "no_messages" });
+  });
+
   test("goes app → steps → upload and reads the picked file @mobile @ios", async ({
     page,
   }) => {

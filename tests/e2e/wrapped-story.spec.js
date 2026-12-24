@@ -73,6 +73,56 @@ test.describe("the Wrapped upload's analytics", () => {
     expect(
       events.find((e) => e.name === "file_parsed_error").params,
     ).toMatchObject({ error_code: "no_messages" });
+    // Said in the box, and today's free analysis is still there to use.
+    await expect(page.locator(".chat-upload")).toContainText(
+      "This chat couldn't be opened.",
+    );
+    await expect(page).toHaveURL(/\/wrapped\/$/);
+    expect(
+      await page.evaluate(() => localStorage.getItem("uploadAccess") ?? ""),
+    ).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+  });
+
+  test("names the people of an iOS group, not the group or Meta AI", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    await page
+      .locator("#dropzone-file")
+      .setInputFiles(
+        path.resolve(
+          __dirname,
+          "../fixtures/importers/whatsapp/ios-en-group-without-media/export/_chat.txt",
+        ),
+      );
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            sessionStorage.getItem("stats") ?? "null",
+          )?.result?.getHighlights?.people.map((person) => person.name),
+        ),
+      )
+      .toEqual(["Mia Roth", "Noah Weber", "Leo Brandt"]);
+  });
+
+  test("tells the story of a chat with someone called constructor", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        [
+          "07/03/2026, 10:00 - constructor: Lunch? 🥗",
+          "07/03/2026, 10:01 - Mia Roth: Yes 😀",
+          "07/03/2026, 10:02 - constructor: See you there 🥗",
+        ].join("\n"),
+      ),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toContainText("constructor");
   });
 });
 

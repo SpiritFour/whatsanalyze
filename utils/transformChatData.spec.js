@@ -164,3 +164,84 @@ describe("Chat.getAllWords", () => {
     );
   });
 });
+
+const said = (date, author, message = "hi") => ({ date, author, message });
+
+describe("the timeline", () => {
+  it("counts the last day when its messages came earlier in the day", async () => {
+    const chat = new Chat([
+      said(new Date(2026, 0, 1, 23), "Jane"),
+      said(new Date(2026, 0, 3, 8), "John"),
+      said(new Date(2026, 0, 3, 9), "John"),
+    ]);
+    const { labels, datasets } = await chat.getLineGraphData();
+    expect(labels).toEqual(["2026-01-01", "2026-01-02", "2026-01-03"]);
+    expect(datasets[0].data).toEqual([1, 0, 2]);
+  });
+
+  it("counts a chat of one message", async () => {
+    const chat = new Chat([said(new Date(2026, 0, 1, 23), "Jane")]);
+    const { datasets } = await chat.getLineGraphData();
+    expect(datasets[0].data).toEqual([1]);
+  });
+});
+
+describe("words and names that are also object properties", () => {
+  it("counts the word constructor like any other", () => {
+    const freq = Chat.createSortedFreqDict([
+      { message: "constructor points constructor" },
+      { message: "constructor points title" },
+    ]);
+    expect(freq.filter(([word]) => word)).toEqual([
+      ["constructor", 3],
+      ["points", 2],
+      ["title", 1],
+    ]);
+  });
+
+  it("reads a chat with someone called constructor", () => {
+    const chat = new Chat([
+      said(new Date(2026, 0, 1), "constructor"),
+      said(new Date(2026, 0, 1), "__proto__"),
+    ]);
+    expect(chat.messagesPerPerson.map((person) => person.name)).toEqual([
+      "constructor",
+      "__proto__",
+    ]);
+  });
+});
+
+describe("colours", () => {
+  /** `counts[i]` messages from person i, in the order they first wrote. */
+  const group = (counts) =>
+    new Chat(
+      counts.flatMap((count, i) =>
+        Array.from({ length: count }, () =>
+          said(new Date(2026, 0, 1, 10, i), `P${i}`),
+        ),
+      ),
+    );
+
+  it("gives nobody the charts name the same colour", () => {
+    for (const counts of [
+      [20, 1, 2, 3, 4, 5, 6, 7, 30, 8, 9, 10],
+      [9, 8, 7, 6, 5, 4, 3, 2, 1],
+    ]) {
+      const colors = group(counts).messagesPerPerson.map((p) => p.color);
+      expect(new Set(colors).size).toBe(9);
+    }
+  });
+
+  it("keeps the colour of Others for Others when more people are named", () => {
+    const chat = group([12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    chat.groupAfter = 10;
+    const grey = chat.messagesPerPerson.filter((p) => p.color === "#64748b");
+    expect(grey.map((p) => p.name)).toEqual(["Others"]);
+  });
+
+  it("keeps the order people first wrote in where the colours suffice", () => {
+    const chat = group([1, 5]);
+    expect(Object.keys(chat.personColorMap)).toEqual(["P0", "P1"]);
+    expect(chat.personColorMap.P0).toBe("#21a68d");
+  });
+});

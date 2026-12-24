@@ -103,10 +103,11 @@ export class Chat {
   }
 
   static groupBy(chatObject, key) {
+    // No prototype: a contact saved as "constructor" is a name like any other.
     return chatObject.reduce(function (rv, x) {
       (rv[x[key]] = rv[x[key]] || []).push(x);
       return rv;
-    }, {});
+    }, Object.create(null));
   }
 
   static getTotalNumberOfWords(chatObject) {
@@ -164,7 +165,9 @@ export class Chat {
       // separately split their frequency three ways and stopped any of them
       // from ever matching the stopword list.
       .map(normalizeWord);
-    let distribution = {};
+    // No prototype: "constructor" is a word people type (Formula 1, code), and
+    // on a plain object it starts out as a function instead of 0.
+    let distribution = Object.create(null);
     message_array.map(function (item) {
       distribution[item] = (distribution[item] || 0) + 1;
     });
@@ -231,11 +234,27 @@ export class Chat {
       Chat.getMessagesPerPerson(this.filterdChatObject),
     );
     this.numPersonsInChat = messagesTemp.length;
-    // All persons
-    this.personColorMap = {};
+    // All persons, in the order they first wrote.
+    this.personColorMap = Object.create(null);
     messagesTemp.forEach((item, idx) => {
       this.personColorMap[item[0]] = chatColors[idx % chatColors.length];
     });
+    if (messagesTemp.length > chatColors.length) {
+      // More people than colours: whoever writes most gets a colour first, so
+      // the people the charts name don't share one. In a chat of nine they
+      // name the ninth too, who takes the neutral colour. With ten or more
+      // that one belongs to "Others", so colours repeat past the eighth, who
+      // is named only when the reader turns the grouping up.
+      const palette =
+        messagesTemp.length === chatColors.length + 1
+          ? [...chatColors, othersColor]
+          : chatColors;
+      [...messagesTemp]
+        .sort((a, b) => b[1].length - a[1].length)
+        .forEach(([name], rank) => {
+          this.personColorMap[name] = palette[rank % palette.length];
+        });
+    }
 
     // frequencies for all words in chat (excluding system)
     this._sortedFreqList = null;
@@ -458,7 +477,13 @@ export class Chat {
   _getLineGraphData() {
     let getDaysArray = function (s, e) {
       let initDateDict = {};
-      for (let m = moment(s); m.isBefore(e); m.add(1, "days")) {
+      // From midnight: counted from the first message's own time, the last day
+      // was missing whenever its messages came earlier in the day.
+      for (
+        let m = moment(s).startOf("day");
+        m.isSameOrBefore(e);
+        m.add(1, "days")
+      ) {
         initDateDict[m.format("YYYY-MM-DD")] = 0;
       }
       return initDateDict;
