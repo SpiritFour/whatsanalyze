@@ -1407,6 +1407,18 @@ export const analyticsLibrary = {
     });
   },
 
+  /**
+   * A newer export of a saved chat was offered as an update: added to the
+   * chat (with how many messages), or kept as a separate chat.
+   */
+  updated(source: string, outcome: "updated" | "separate", added: number) {
+    trackEvent("library_updated", {
+      origin: source,
+      outcome,
+      messages_added: added,
+    });
+  },
+
   /** One chat or everything forgotten by hand, or old chats after 90 days. */
   forgotten(scope: "chat" | "all" | "expired", count: number) {
     trackEvent("library_forgotten", { scope, chat_count: count });

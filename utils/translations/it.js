@@ -1214,6 +1214,15 @@ export default {
       "Così la risposta viene scritta come tua. Solo su questo dispositivo.",
     skip: "Salta",
   },
+  chatUpdate: {
+    title: "Questa è la tua chat con {name}",
+    text: "{count} nuovo messaggio dal {date}. | {count} nuovi messaggi dal {date}.",
+    kept: "Le tue analisi, conversazioni e immagini restano.",
+    renamed:
+      "«{name}» è «{saved}» nella chat salvata: la stessa persona, e mantiene quel nome.",
+    update: "Aggiorna {name}",
+    separate: "Tieni come chat separata",
+  },
   library: {
     saved: "Salvata su questo dispositivo",
     dontKeep: "Non salvare",

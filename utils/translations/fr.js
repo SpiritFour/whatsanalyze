@@ -1234,6 +1234,15 @@ export default {
       "Pour que la réponse soit écrite comme la tienne. Seulement sur cet appareil.",
     skip: "Passer",
   },
+  chatUpdate: {
+    title: "C'est ta discussion avec {name}",
+    text: "{count} nouveau message depuis le {date}. | {count} nouveaux messages depuis le {date}.",
+    kept: "Tes analyses, conversations et images restent.",
+    renamed:
+      "« {name} » s'appelle « {saved} » dans la discussion enregistrée : la même personne, qui garde ce nom.",
+    update: "Mettre à jour {name}",
+    separate: "Garder comme discussion séparée",
+  },
   library: {
     saved: "Enregistré sur cet appareil",
     dontKeep: "Ne pas garder",

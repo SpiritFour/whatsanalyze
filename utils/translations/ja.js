@@ -1595,6 +1595,15 @@ export default {
     textReply: "返信をあなたとして書くためです。この端末にだけ保存されます。",
     skip: "スキップ",
   },
+  chatUpdate: {
+    title: "{name} とのチャットです",
+    text: "{date} 以降の新しいメッセージ {count} 件。 | {date} 以降の新しいメッセージ {count} 件。",
+    kept: "分析、会話、画像はそのまま残ります。",
+    renamed:
+      "「{name}」は保存済みチャットの「{saved}」と同じ人で、その名前のままになります。",
+    update: "{name} を更新",
+    separate: "別のチャットとして保存",
+  },
   library: {
     saved: "このデバイスに保存済み",
     dontKeep: "保存しない",
