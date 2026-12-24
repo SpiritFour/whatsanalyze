@@ -1,0 +1,1 @@
+import{n as e}from"./CT5YP-G9.js";import{t}from"./DBMt4K6k.js";import{t as n}from"./DPGsgc8r.js";function r(r){let{locale:i}=e();return t(()=>`messenger-content-`+r+`-`+i.value,async()=>{let e=n(`pages`),t=i.value===`en`?r:`/`+i.value+r;return await e.path(t).first()??(t===r?null:n(`pages`).path(r).first())},`$7QRtE2sTqC`)}export{r as t};
