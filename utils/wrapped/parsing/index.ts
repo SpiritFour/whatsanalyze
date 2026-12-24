@@ -15,7 +15,6 @@ import { getTimeData } from "~/utils/wrapped/parsing/analyzer/timeDeltaAnalyzer"
 import { getActiveDates } from "~/utils/wrapped/parsing/analyzer/activeDatesAnalyzer";
 import { getNumberOfMessagesPerMonth } from "~/utils/wrapped/parsing/analyzer/messagesPerMonthAnalyzer";
 import JSZip from "jszip";
-import * as whatsapp from "whatsapp-chat-parser";
 import { z } from "zod";
 import { getFirstMessages } from "~/utils/wrapped/parsing/analyzer/firstMessagesAnalyzer";
 import { getEmojiOverTime } from "~/utils/wrapped/parsing/analyzer/emojiOverTimeAnalyzer";
@@ -29,6 +28,7 @@ import { getHighlights } from "~/utils/wrapped/highlights";
 import { readZipChatText } from "~/utils/zipChatText";
 import { isSignalExport } from "~/utils/messengers/signal";
 import { pickChatFile } from "~/utils/messengers";
+import { parseWhatsAppExport } from "~/utils/messengers/whatsapp";
 import { isLineExport, parseLineExport } from "~/utils/messengers/line";
 import {
   isKakaoTalkExport,
@@ -85,9 +85,7 @@ class Parser {
       if (!chat) throw new Error("no_messages");
       return this.analyze(chat.messages);
     }
-    const messages = await whatsapp.parseString(textData, {
-      parseAttachments: true,
-    });
+    const messages = await parseWhatsAppExport(textData);
     // As on every other page: iOS writes a group's own events under the
     // group's name, and Meta AI is no member either.
     return this.analyze(markSystemMessages(messages));
