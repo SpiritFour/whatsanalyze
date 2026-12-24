@@ -328,6 +328,12 @@ verifyHeadings(wrappedPt, "/pt/wrapped/", [
   [/^Retrospectiva do WhatsApp 20\d\d$/, 1],
 ]);
 const home = readPage("/");
+if (process.env.GITHUB_SHA) {
+  assert(
+    home.includes(`sentryRelease:"${process.env.GITHUB_SHA}"`),
+    "Missing Sentry release: crash reports would not find their source maps",
+  );
+}
 assert.match(
   home,
   /<a\b(?=[^>]*data-testid="home-wrapped")(?=[^>]*href="\/wrapped\/")[^>]*>/,
