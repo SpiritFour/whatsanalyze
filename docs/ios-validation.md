@@ -99,30 +99,30 @@ Limits:
 - The scripted checks put the chat in from a script, not through the native
   file picker. `safari-taps.sh` goes through the real picker.
 
-The cheap layer stays in CI: Playwright's e2e tests (`pnpm test:e2e`) run on
-every PR, and `ios-safari.yml` runs the scripted simulator checks
-(`big-chat`, `ai-start`) and the real taps (`taps`) on a macOS runner for
-PRs that touch the PDF, file import, sharing or the AI. Desktop WebKit
-can't stand in for these: iOS fails differently there (#554) or greys out
-files the `accept` list doesn't match.
+Playwright's e2e tests (`pnpm test:e2e`, with the `@ios` tests in the
+`iphone-webkit` lane) run on every PR and are its gate. `ios-safari.yml`
+runs the real taps (`taps`) on a macOS runner nightly on `main`, and by hand on a branch (`gh workflow
+run ios-safari.yml --ref <branch>`). Desktop WebKit can't stand in for
+these: iOS fails differently there (#554) or greys out files the `accept`
+list doesn't match. They're off the PR path because the free hosted Mac
+(3 cores, 7 GB) fails too often for its own reasons: safaridriver doesn't
+start, XCUITest can't find the screen, or no runner is free. The site is
+built once on Linux and the Mac only serves it. The scripted WebDriver
+checks (`pnpm ios:web`) run locally only: safaridriver rarely starts on the
+hosted Mac, and `big-chat`'s memory budget means nothing on a 7 GB runner.
 
-When GitHub has no macOS runner free, it cancels `simulator` or `taps`
-before they start; `ios-safari-retry.yml` then reruns them, up to three times.
+What keeps the runner from failing:
 
-What keeps the runner from failing a correct PR:
-
-- Both jobs pin Xcode (`XCODE_APP` in `ios-safari.yml`, now Xcode 26.6
-  with iOS 26.2–26.5 simulators), so an image update can't take the iOS 26
-  runtime away. To bump it, pick an Xcode from the
-  [macos-26 image readme](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)
-  that still ships an iOS 26 runtime.
-- The simulator boots (`simctl bootstatus -b`) before the site is built, so
-  it has settled before safaridriver or XCUITest starts. `safari-taps.sh`
+- The job pins Xcode (`XCODE_APP` in `ios-safari.yml`, now Xcode 26.6),
+  so an image update can't swap the simulator runtime. To bump it, pick an
+  Xcode from the
+  [macos-26 image readme](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md).
+- The simulator boots (`simctl bootstatus -b`) before XCUITest starts. `safari-taps.sh`
   also launches Safari once before the tests: its first launch is slow.
 - Starting safaridriver, opening Safari (`ios:web`) and starting Safari or
   the test runner (`safari-taps.sh`) are retried once. When one fails
   twice, the log has an `iOS runner infrastructure` error: that's the
-  runner, not the code, so rerun the job.
+  runner, not the code.
 
 ## The iOS app
 
@@ -145,10 +145,11 @@ runner, before anything reaches `main` and TestFlight.
 
 ## For Claude
 
-The scripted checks (`big-chat`, `ai-start`) and the real taps (file
-picker, PDF download, print, share) run in CI (`ios-safari.yml`, jobs
-`simulator` and `taps`). When they pass, they need no further check. When
-one fails, read the job summary and the screenshots in the `ios-safari-*`
+The real taps (file picker, PDF download, print, share) run nightly on
+`main` (`ios-safari.yml`, job `taps`); the scripted WebDriver checks run
+locally only. When a PR changes one of the tapped flows, start
+the workflow once on its branch and link the run; never rerun it. When one
+fails, read the job summary and the screenshots in the `ios-safari-*`
 artifacts. Run them locally only to debug a failure.
 
 When a PR changes one of the tapped flows, change its test in

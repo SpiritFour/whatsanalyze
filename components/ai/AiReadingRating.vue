@@ -47,8 +47,13 @@ import { ref } from "vue";
 import type { AiReport } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
 
-/** Under a reading on the analyzer (not a share link): did it land? */
-const props = defineProps<{ report: AiReport }>();
+/**
+ * Under a reading on the analyzer (not a share link): did it land? Once per
+ * reading: a saved one keeps its vote (`rated`), so a reopened reading is
+ * asked only until it is rated.
+ */
+const props = defineProps<{ report: AiReport; reopened: boolean }>();
+const emit = defineEmits<{ rated: ["up" | "down"] }>();
 const { t } = useI18n();
 
 const REASONS = ["generic", "wrong", "nothing_new", "too_short"] as const;
@@ -59,6 +64,7 @@ const context = () => ({
   preview: !!props.report.locked,
   ranOn: props.report.ranOn,
   question: props.report.asked?.preset ?? "none",
+  reopened: props.reopened,
 });
 
 // The thumb is sent at once, so a 👎 counts even if no reason is picked.
@@ -67,6 +73,7 @@ function send(rating: "up" | "down") {
   sent.value = true;
   rated.value = rating;
   analyticsTools.aiReadingRated({ rating, ...context() });
+  emit("rated", rating);
 }
 
 function sendReason(reason: string) {
@@ -101,11 +108,5 @@ function sendReason(reason: string) {
   color: #1d1d1f;
   background: #fff;
   cursor: pointer;
-
-  &--on {
-    background: #1d1d1f;
-    border-color: #1d1d1f;
-    color: #fff;
-  }
 }
 </style>

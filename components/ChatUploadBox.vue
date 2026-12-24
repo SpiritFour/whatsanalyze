@@ -98,7 +98,7 @@
         @click="sampleFromBox"
       >
         <AppIcon name="mdi-play-circle-outline" size="18" />
-        {{ t("uploadFlow.sample") }}
+        {{ t(sampleLabel) }}
       </button>
 
       <!-- Straight to the file picker, for those who have the file already.
@@ -184,6 +184,8 @@ const props = withDefaults(
     /** The chat on screen below the box, named in it (the tools). */
     current?: { name: string; meta: string } | null;
     offerSample?: boolean;
+    /** The sample button's text, on a page whose sample is more than a chat. */
+    sampleLabel?: string;
     error?: string;
     /** `error` is our own translated HTML (with a link), not plain text. */
     errorHtml?: boolean;
@@ -203,6 +205,7 @@ const props = withDefaults(
     cta: "uploadFlow.tryNow",
     current: null,
     offerSample: true,
+    sampleLabel: "uploadFlow.sample",
     error: "",
     errorHtml: false,
     notice: "",

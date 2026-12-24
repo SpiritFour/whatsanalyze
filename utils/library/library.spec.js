@@ -17,6 +17,7 @@ import {
   importLibrary,
   isBackupName,
   keepArtifact,
+  updateArtifactData,
   libraryExists,
   listArtifacts,
   listChats,
@@ -466,6 +467,17 @@ describe("forgetting", () => {
     await forgetChat(chat.id);
     expect(await addArtifact(chat.id, "ai-reading", {})).toBeNull();
     expect(await keepArtifact(chat.id, "coach", "r", {})).toBeNull();
+  });
+});
+
+describe("a reading's vote", () => {
+  test("is merged into the kept reading, which keeps its report", async () => {
+    const { chat } = await saveChat({ messages: syntheticChat() });
+    const reading = await addArtifact(chat.id, "ai-reading", { report: 1 });
+    await updateArtifactData(reading.id, { rated: "down" });
+    const [kept] = await listArtifacts(chat.id, "ai-reading");
+    expect(kept.data).toEqual({ report: 1, rated: "down" });
+    expect(await updateArtifactData("gone", { rated: "up" })).toBeNull();
   });
 });
 

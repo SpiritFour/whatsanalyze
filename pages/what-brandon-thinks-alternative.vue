@@ -244,7 +244,8 @@ export default {
     );
 
     const faq = computed(() =>
-      [1, 2, 3, 4].map((i) => ({
+      // 5 is about reviews: second, next to "is it safe".
+      [1, 2, 5, 3, 4].map((i) => ({
         q: t(`brandonAlt.faq${i}Q`),
         a: t(`brandonAlt.faq${i}A`, {
           price: formatPrice(SUBSCRIPTION_PRICE, locale.value),

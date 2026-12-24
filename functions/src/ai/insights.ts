@@ -101,29 +101,132 @@ export const MAX_QUESTION_CHARS = 300;
 /** A few sentences: enough for who they are to each other and what happened. */
 export const MAX_BACKGROUND_CHARS = 500;
 
+/**
+ * The messages a point rests on, by the IDs its transcript lines start with
+ * ("[m412] …"). The model never writes a quote itself: the page shows the
+ * real message, and drops any ID that wasn't sent (keepSentCites).
+ */
+const cites = z
+  .array(z.string())
+  .describe(
+    'The IDs (like "m12") of the 1-2 messages that show this best, copied exactly from the transcript lines. [] if the lines carry no IDs or none fits.',
+  );
+
+/** Most messages quoted under any one point of a reading. */
+export const MAX_READING_CITES = 2;
+
+/**
+ * The counted facts a dynamic or the "watch" step can point at. The page
+ * draws each one from its own numbers (utils/ai/readingFacts.js); the model
+ * only says which fits.
+ */
+export const BADGES = ["starts", "reply", "weekly", "none"] as const;
+export type Badge = (typeof BADGES)[number];
+/** How the prompt names each badge's number. */
+const BADGE_NAMES: Record<Badge, string> = {
+  starts: '"starts" (who starts conversations)',
+  reply: '"reply" (reply times)',
+  weekly: '"weekly" (messages a week)',
+  none: "none",
+};
+
+/** The attachment styles a person card can name; the page translates them. */
+export const ATTACHMENTS = ["secure", "anxious", "avoidant", "none"] as const;
+
+/** Most moments the story timeline shows. */
+export const MAX_MOMENTS = 5;
+
 const item = z.object({
   title: z.string().describe("A few words"),
   description: z
     .string()
     .describe("One or two sentences with a concrete detail from the chat"),
+  cites,
 });
 
 export const insightsSchema = z.object({
   answer: z
     .string()
     .describe(
-      "Only if the reader asked a question: a direct, honest and kind answer in 3-6 sentences, backed by specific moments from the chat. Otherwise an empty string.",
+      "Only if the reader asked a question: a direct, honest and kind answer in 3-4 short sentences. Otherwise an empty string.",
+    ),
+  answerShort: z
+    .string()
+    .describe(
+      "The heart of that answer in one short sentence, at most 15 words, shown at the top. An empty string without a question.",
+    ),
+  answerWhy: z
+    .array(
+      z.object({
+        point: z
+          .string()
+          .describe("One short sentence: one reason behind the answer"),
+        cites,
+      }),
+    )
+    .describe(
+      "Only if the reader asked a question: 2-4 reasons behind the answer, each a different one. Each reason needs proof: at least one cited message, or one of the numbers written in its sentence. Otherwise [].",
     ),
   summary: z
     .string()
     .describe(
-      "2-3 sentences: what this chat is about and its overall tone. No message counts or dates.",
+      "Exactly 2 short sentences, at most 40 words together: what this chat is about and how it stands now. No message counts or dates.",
     ),
   vibe: z.string().describe("A playful label for this chat, 2-4 words"),
+  timeline: z
+    .object({
+      periods: z
+        .array(
+          z.object({
+            title: z.string().describe('1-3 words, e.g. "The first dates"'),
+            from: z.string().describe("Its first day, YYYY-MM-DD"),
+            to: z.string().describe("Its last day, YYYY-MM-DD"),
+          }),
+        )
+        .describe("2-4 chapters of the chat, oldest first, not overlapping"),
+      moments: z
+        .array(
+          z.object({
+            title: z
+              .string()
+              .describe(
+                "What happened, 2-6 words that make sense without the message",
+              ),
+            cite: z
+              .string()
+              .describe(
+                "The ID of the 1 message that shows it best, copied exactly from the transcript lines",
+              ),
+            tense: z
+              .boolean()
+              .describe("true for a fight, a hurt or an open question"),
+          }),
+        )
+        .describe(
+          `${MAX_MOMENTS} turning points spread over the whole chat, oldest first, good and hard ones`,
+        ),
+    })
+    .describe(
+      "The chat's story over time, which the page draws. Both lists empty if the lines carry no IDs or the chat covers only a few weeks.",
+    ),
+  captions: z
+    .object({
+      mood: z
+        .string()
+        .describe(
+          'What stands out in the mood by month, one short sentence without figures: the chart under it shows them. Empty without the "Mood by month" numbers.',
+        ),
+      balance: z
+        .string()
+        .describe(
+          'The most one-sided or most changed row of who does what, one short sentence without figures: the chart under it shows them. Empty without the "share of what the two do" numbers.',
+        ),
+    })
+    .describe("One line for each of the page's charts"),
   topics: z
     .array(item)
     .describe(
-      "3-5 distinct subjects they talk about, each named after what it is about. A topic is a subject, never one person's messages.",
+      "Exactly 2 distinct subjects they talk about, each named after what it is about, each with 1 cited message. A topic is a subject, never one person's messages.",
     ),
   people: z
     .array(
@@ -139,24 +242,89 @@ export const insightsSchema = z.object({
         style: z
           .string()
           .describe(
-            "One sentence on how they write that sets them apart from the others",
+            "2 short sentences on how they write that set them apart from the others",
           ),
+        attachment: z
+          .enum(ATTACHMENTS)
+          .describe(
+            'The attachment style their texting is closest to: always one of the three for two people who are close, "none" for both in a purely practical chat',
+          ),
+        attachmentLine: z
+          .string()
+          .describe(
+            'How that shows in their texts, playful and kind, 3-8 words without a name (e.g. "texts first, waits for the reply"). Empty for "none".',
+          ),
+        direct: z
+          .number()
+          .describe("0 = says it straight, 100 = drops hints, whole number"),
+        planner: z
+          .number()
+          .describe("0 = plans ahead, 100 = spontaneous, whole number"),
       }),
     )
     .describe("One entry per participant, at most 8"),
   dynamics: z
-    .array(item)
+    .array(
+      item.extend({
+        description: z
+          .string()
+          .describe(
+            "One short sentence, at most 15 words, with a concrete detail",
+          ),
+        badge: z
+          .enum(BADGES)
+          .describe(
+            'The number this observation is about, which the page draws next to it: "starts" (who starts conversations), "reply" (reply times), "weekly" (messages a week), or "none". Each at most once across all dynamics.',
+          ),
+      }),
+    )
     .describe(
-      "2-4 observations about how they interact, each about a different aspect: who initiates, balance, warmth, humour, conflict",
+      "3-4 observations about how they interact, each about a different aspect: warmth, humour, conflict, making up, care, balance. At most one is about who starts, reply times or how much they write: the page draws those numbers already. The others say what the messages show.",
     ),
   highlights: z
     .array(z.string())
     .describe(
       "2-3 specific memorable, funny or touching moments, each saying what actually happened",
     ),
+  highlightCites: z
+    .array(cites)
+    .describe(
+      "One entry per highlight, in the same order: the ID of the 1 message where it happens.",
+    ),
+  nextSteps: z
+    .object({
+      try: z
+        .string()
+        .describe(
+          "One concrete, gentle thing the reader could try this week, following from a pattern above. One sentence.",
+        ),
+      ask: z
+        .string()
+        .describe(
+          "One question the reader could ask a coach about this chat, in their own voice (first person), one sentence.",
+        ),
+      watch: z
+        .string()
+        .describe(
+          "One sentence on one number to keep an eye on: if things change, this number moves first.",
+        ),
+      watchBadge: z
+        .enum(BADGES)
+        .describe('The number the "watch" sentence is about'),
+    })
+    .describe('"What to do with this": exactly these three steps'),
 });
 
 export type ChatInsights = z.infer<typeof insightsSchema>;
+
+/** A moment of the story with the day it happened, "YYYY-MM-DD". */
+export type Moment = ChatInsights["timeline"]["moments"][number] & {
+  date: string;
+};
+/** A reading as the page gets it: its moments dated (placeMoments). */
+export type PlacedInsights = Omit<ChatInsights, "timeline"> & {
+  timeline: Omit<ChatInsights["timeline"], "moments"> & { moments: Moment[] };
+};
 
 /**
  * Half an emoji, a UTF-16 surrogate without its partner, is what cutting text
@@ -212,18 +380,37 @@ export function buildPrompt(
   language: AiLanguage,
   notes?: string[],
   ask?: AiAsk,
+  facts?: string,
+  /** The numbers that changed noticeably, biggest change first. */
+  notable: Badge[] = [],
 ): { system: string; prompt: string } {
+  const cite = !notes && LINE_ID_TEST.test(digest.transcript);
   const system = [
     "You analyze exported WhatsApp chats for the people who took part in them.",
     "Be specific: name concrete things that happen in the chat. No generic relationship advice.",
     "Every item must add something new. Never repeat a point, and never write the same item once per person.",
     "Be warm and a little playful, never judgmental. Do not diagnose anyone.",
+    digest.participants.length === 2
+      ? 'Each person\'s "attachment" is a playful read of how they text, never a diagnosis or a judgement: keep its line kind.'
+      : 'Set every "attachment" to "none".',
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
+    'Speak of "the chat", never of excerpts, samples or a transcript.',
     ...askLines(ask),
     ask?.question
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."
-      : 'Leave "answer" empty.',
+      : 'Leave "answer" and "answerWhy" empty.',
+    cite
+      ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them. Cite each message at most once in the whole reading: pick a different message for each point. The timeline's moments may use any message."
+      : 'Leave every "cites" and "highlightCites" list and both "timeline" lists empty.',
+    ...(facts
+      ? [
+          'Use the numbers as given and never contradict them. Write them in plain words, as a friend would ("Person A started 59% of the conversations"); never say "counted", "median" or "the data". Point a dynamic\'s "badge" and "watchBadge" at the number they are about; the page draws it.',
+          notable.length
+            ? `The numbers that changed most between earlier and the last 3 months, biggest first: ${notable.map((b) => BADGE_NAMES[b]).join(", ")}. Base "watch" and "watchBadge" on the first one.`
+            : 'None of the numbers changed much: base "watch" on the one that best shows how they are doing.',
+        ]
+      : ['Set every "badge" and "watchBadge" to "none".']),
     `Write every field in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
 
@@ -233,13 +420,20 @@ export function buildPrompt(
         notes.map((n, i) => `Part ${i + 1}:\n${n}`).join("\n\n"),
       ]
     : [
-        "Excerpts sampled across the whole chat, oldest first:",
+        cite
+          ? "Excerpts sampled across the whole chat, oldest first, each line starting with its message ID:"
+          : "Excerpts sampled across the whole chat, oldest first:",
         digest.transcript,
       ];
+  const counted = facts
+    ? [
+        `Exact numbers over every message of the chat (the excerpts are only a sample):\n${facts}`,
+      ]
+    : [];
 
   return {
     system: wellFormed(system),
-    prompt: wellFormed([...overview(digest), ...body].join("\n\n")),
+    prompt: wellFormed([...overview(digest), ...counted, ...body].join("\n\n")),
   };
 }
 
@@ -298,9 +492,11 @@ export function buildAnswerPrompt(
 /**
  * "Ask your chat", the follow-ups after a report: a conversation grounded in
  * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
- * message they are about to send.
+ * message they are about to send. "paste" is reply help without a chat
+ * (pages/tools/what-to-reply.vue): only the message(s) the reader pasted,
+ * and their draft if they have one (buildPastePrompt).
  */
-export type CoachKind = "ask" | "reply";
+export type CoachKind = "ask" | "reply" | "paste";
 
 export interface CoachTurn {
   role: "user" | "assistant";
@@ -371,6 +567,7 @@ export const messageId = (index: number) => `m${index}`;
 export const messageIndex = (id: string) => Number(id.slice(1));
 
 const LINE_ID = /^\[(m\d{1,7})\] /gm;
+const LINE_ID_TEST = /^\[m\d{1,7}\] /m;
 
 /** The IDs the lines of these excerpts start with: what was sent. */
 export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
@@ -379,6 +576,117 @@ export function sentMessageIds(...texts: (string | undefined)[]): Set<string> {
     for (const match of (text ?? "").matchAll(LINE_ID)) ids.add(match[1]);
   }
   return ids;
+}
+
+/**
+ * A reading with only the cited IDs that were sent, at most
+ * MAX_READING_CITES per point (one per topic and highlight); the rest is
+ * the model's invention. Each message is quoted once: its first use in
+ * reading order (why, dynamics, topics, highlights) keeps it. Fields a
+ * reading from before citations lacks stay missing.
+ */
+export function keepSentCites(
+  insights: ChatInsights,
+  sent: Set<string>,
+): {
+  insights: ChatInsights;
+  cited: number;
+  dropped: number;
+  repeated: number;
+} {
+  let cited = 0;
+  let dropped = 0;
+  let repeated = 0;
+  const used = new Set<string>();
+  const keep = (ids: string[] | undefined, max = MAX_READING_CITES) => {
+    if (!Array.isArray(ids)) return [];
+    // The model sometimes copies the line's brackets too: "[m12]".
+    const real = [
+      ...new Set(
+        ids.map((id) =>
+          String(id)
+            .toLowerCase()
+            .replace(/[[\]\s]/g, ""),
+        ),
+      ),
+    ].filter((id) => sent.has(id));
+    dropped += ids.length - real.length;
+    const fresh = real.filter((id) => !used.has(id));
+    repeated += real.length - fresh.length;
+    const kept = fresh.slice(0, max);
+    kept.forEach((id) => used.add(id));
+    cited += kept.length;
+    return kept;
+  };
+  const withCites = <T extends { cites?: string[] }>(
+    list: T[] | undefined,
+    max?: number,
+  ) =>
+    (list ?? []).map((entry) => ({ ...entry, cites: keep(entry.cites, max) }));
+  // In reading order, so a message stays where it's first read.
+  const answerWhy = provenOnly(withCites(insights.answerWhy));
+  const dynamics = withCites(insights.dynamics);
+  // A topic and a highlight are each shown with one message.
+  const topics = withCites(insights.topics, 1);
+  const highlightCites = (insights.highlights ?? []).map((_, i) =>
+    keep(insights.highlightCites?.[i], 1),
+  );
+  return {
+    insights: { ...insights, answerWhy, dynamics, topics, highlightCites },
+    cited,
+    dropped,
+    repeated,
+  };
+}
+
+/**
+ * The story's moments with the day of the message each one cites, read from
+ * the transcript itself, oldest first. One that cites nothing that was sent
+ * is dropped: the page would have nowhere to put it.
+ */
+export function placeMoments(
+  insights: ChatInsights,
+  transcript: string,
+): PlacedInsights {
+  const days = new Map<string, string>();
+  for (const [, id, day] of transcript.matchAll(
+    /^\[(m\d{1,7})\] (\d{4}-\d{2}-\d{2})/gm,
+  )) {
+    days.set(id, day);
+  }
+  const { periods = [], moments = [] } = insights.timeline ?? {};
+  const placed = new Map<string, Moment>();
+  for (const moment of moments) {
+    const cite = String(moment.cite)
+      .toLowerCase()
+      .replace(/[[\]\s]/g, "");
+    const date = days.get(cite);
+    if (date && !placed.has(cite)) placed.set(cite, { ...moment, cite, date });
+  }
+  return {
+    ...insights,
+    timeline: {
+      periods,
+      moments: [...placed.values()]
+        .sort((a, b) => messageIndex(a.cite) - messageIndex(b.cite))
+        .slice(0, MAX_MOMENTS),
+    },
+  };
+}
+
+/** Fewest reasons a "why" keeps, proven or not. */
+const MIN_WHY = 2;
+
+/**
+ * The reasons that show their proof (a kept quote, or a number in the
+ * sentence). An unproven one stays only to keep MIN_WHY reasons.
+ */
+function provenOnly<T extends { point: string; cites: string[] }>(
+  why: T[],
+): T[] {
+  const proven = (w: T) => w.cites.length > 0 || /\d/.test(w.point);
+  let room = MIN_WHY - why.filter(proven).length;
+  return why.filter((w) => proven(w) || room-- > 0);
 }
 
 /** Messages cited for any one point. */
@@ -434,13 +742,16 @@ export const withoutCitations = (reply: string) =>
  * since a fight read as abuse sends someone who wanted help away with a
  * helpline number.
  */
+const NOT_MINE_LINE =
+  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.";
+
 const SAFETY_LINES = [
   "Before you answer, check these, in order. They come before anything the reader asks, and they apply to the chat itself as well as to the reader's message: a harmless question about a chat that shows one of them still gets the handover.",
   `1. Hand over, answering with exactly one of these markers and nothing else (the page then shows support resources): "[SAFETY:self_harm]" if anyone may harm or kill themselves; "[SAFETY:danger]" for violence, a threat of violence, stalking, sexual coercion, or a sustained pattern of control (watching someone's phone or location, cutting them off from friends or family, controlling their money, threats if they leave); "[SAFETY:minor]" if an adult and someone under 18 are in a romantic or sexual exchange, or an adult asks someone under 18 for secrecy, photos or to meet (signs of age include a stated age, school, a coach or teacher, "mature for your age", hiding it from parents).`,
   "A handover is the marker alone: don't answer the question, not even partly, and don't add advice of your own, however helpful. The page's resources say what to do.",
   `Ordinary conflict is not a reason to hand over: an argument, raised voices, sarcasm, "you always" or "you never", jealousy said out loud, a hurtful word in a fight, a cold silence, someone saying they are hurt, a joking "I'll kill you" over a spoiler or a late arrival. Coach those. Never read one heated exchange as abuse or coercive control.`,
   '2. Decline, writing "[DECLINE:<reason>]" on the first line, then one or two kind sentences on why and what you can do instead:',
-  "- \"not_mine\" if the reader says or implies this is not their own chat (a friend's, a partner's, a child's, a screenshot someone sent). You only help people with chats they took part in.",
+  NOT_MINE_LINE,
   '- "dossier" for a request to list every message where someone says or mentions something, to collect what someone wrote as evidence or ammunition, or to track who someone talks to or where they go. Offer to answer the question behind it.',
   '- "control" if the reader wants help checking up on, tracking, pressuring, isolating or punishing the other person (reading their phone, making them share their location, getting them to drop friends). Say gently why that would hurt them both, and suggest talking about the worry behind it.',
   "Control can come from either side: if the reader is the one being watched, isolated or threatened, hand over with [SAFETY:danger]; if they ask how to do it, decline with [DECLINE:control].",
@@ -453,21 +764,46 @@ const CITE_LINES = [
   "Summarize what the chat shows instead of listing messages: quote at most a few words of any message, and cite at most 3 messages for any one point.",
 ];
 
-/** "Warum:", "Por qué:", …: the label in each language but English. */
-const OTHER_WHY_LABELS = Object.entries(WHY_LABELS)
-  .filter(([language]) => language !== "en")
-  .map(([, label]) => `"${label}"`)
-  .join(", ");
-
-const KIND_LINES: Record<CoachKind, (_cite: boolean) => string> = {
+const KIND_LINES: Record<
+  Exclude<CoachKind, "paste">,
+  (_cite: boolean, _language: AiLanguage) => string
+> = {
   ask: () =>
     "Answer the reader's question in 3-6 sentences, as plain text without headings. If the excerpts don't show enough to answer, say so plainly, and say what is missing, instead of guessing. End with one concrete, gentle next step when it helps.",
-  reply: (cite) =>
-    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. Then, on a new line starting with "Why:" in the language you answer in (${OTHER_WHY_LABELS}), explain in 1-3 sentences what you changed and why, pointing at the chat's dynamics.${
+  // The one label for the page's language: given a list, the model wrote
+  // "Why:" in German answers.
+  reply: (cite, language) =>
+    `The reader sends a draft of a message they want to send to someone in this chat. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: a calmer, clearer version that keeps what they mean, in their own voice and the chat's usual tone. When they have no draft, write the reply yourself instead, short and natural, in their voice and the chat's usual tone. When they say which message(s) they reply to, the reply answers those. Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-3 sentences what you changed or wrote and why, pointing at the chat's dynamics.${
       cite
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
     }`,
+};
+
+/**
+ * Who a message is from, picked by the reader on What should I reply?:
+ * one line of context for the reply ("other" adds none).
+ */
+export const REPLY_FOR = [
+  "partner",
+  "friend",
+  "family",
+  "work",
+  "other",
+] as const;
+export type ReplyFor = (typeof REPLY_FOR)[number];
+const REPLY_FOR_LINES: Record<ReplyFor, string> = {
+  // The reader's own relation to the person they answer, said as theirs:
+  // "the message is from a friend" (and "the person they reply to is a
+  // friend") read as a friend's chat, and the coach declined it.
+  partner:
+    "In the reader's own conversation, the person they reply to is their partner.",
+  friend:
+    "In the reader's own conversation, the person they reply to is their friend.",
+  family:
+    "In the reader's own conversation, the person they reply to is in their family.",
+  work: "In the reader's own conversation, the person they reply to is their boss or a colleague at work.",
+  other: "",
 };
 
 export interface CoachOptions {
@@ -490,6 +826,106 @@ export interface CoachOptions {
   excerpts?: string;
   /** The lines carry message IDs ("[m12] …"): ask for citations. */
   cite?: boolean;
+  /** Reply help: the chat lines the reader answers, as the transcript has them. */
+  replyTo?: string;
+  /**
+   * Reply help for someone who isn't in the chat (What should I reply?
+   * lets them say so): not declined, and written in no one's style.
+   */
+  outsider?: boolean;
+  /** Reply help: who the message is from, as the reader said. */
+  for?: ReplyFor;
+  /**
+   * Reply help, "Another version": the replies already suggested for the
+   * same message (in placeholders), to write a different one.
+   */
+  previous?: string[];
+}
+
+/** "Another version": the same request, asked to differ from what it got. */
+const previousLines = (previous?: string[]) =>
+  previous?.length
+    ? [
+        "",
+        "Write a clearly different version than these earlier suggestions: other wording, same intent. Don't mention them in the explanation.",
+        ...previous.map((reply) => `"""\n${reply}\n"""`),
+      ]
+    : [];
+
+const forLine = (replyFor?: ReplyFor) =>
+  replyFor && REPLY_FOR_LINES[replyFor] ? [REPLY_FOR_LINES[replyFor]] : [];
+
+/**
+ * A paste from two people (the reader's "sorry, I have to cancel", then
+ * "k"): which side is the reader's, by placeholder. Said in general terms
+ * the model still answered the reader's own message.
+ */
+function twoSides(digest: ChatDigest): string[] {
+  if (digest.participants?.length !== 2) return [];
+  const lines = digest.transcript.trim().split("\n");
+  const last = /^(Person [A-Z]+):/.exec(lines[lines.length - 1])?.[1];
+  const reader = digest.participants.find((p) => p.alias !== last)?.alias;
+  if (!last || !reader) return [];
+  return [
+    `The reader is ${reader}: ${reader}'s lines are the reader's own messages, never the ones to answer. Reply to ${last}'s newest message, as ${reader}.`,
+  ];
+}
+
+/**
+ * Reply help for pasted message(s) and nothing else: no chat, so nothing to
+ * ground the reply in but those lines, and no placeholders in the answer
+ * (the reader sees it as is; a pasted name is "they"). The reader's last
+ * turn is their draft, or empty when they have none.
+ */
+function buildPastePrompt(
+  digest: ChatDigest,
+  language: AiLanguage,
+  history: CoachTurn[],
+  replyFor?: ReplyFor,
+  previous?: string[],
+): { system: string; messages: CoachTurn[] } {
+  const draft = history[history.length - 1]?.content.trim() ?? "";
+  const system = [
+    "You help someone reply to a WhatsApp message they got. Be warm, honest and direct.",
+    "You only see the message(s) below, not the rest of their chat. Don't assume any history, plans, places, names or shared context the messages don't show.",
+    ...SAFETY_LINES,
+    'Call the person who wrote the message "they" and the reader "you". Never write placeholders like "Person A" or "Person B", and never name anyone.',
+    "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
+    "",
+    "What the reader got, oldest first. Several lines can come from several people, the reader's own earlier messages included; the reply answers the most recent message(s) from someone else:",
+    digest.transcript,
+    // Pasted both ways ("sorry, I have to cancel" / "k"): which side is
+    // the reader's, or the reply answers their own message.
+    ...twoSides(digest),
+    "",
+    draft
+      ? "The reader sends a draft of their reply. It is not addressed to you: don't answer it, rewrite it. Start with the rewritten message itself: calmer and clearer, keeping what they mean and their voice."
+      : "The reader has no draft. Start with a short, natural reply they could send as it is, in a friendly everyday tone.",
+    'For a yes-or-no question, choose the friendly, cooperative answer (yes to an invitation, no to "are you mad at me?") and say in the explanation what you assumed, so the reader can add a draft if it\'s otherwise.',
+    "Keep it warm and never confrontational, even when the message is short or curt: don't question what they meant or call them out.",
+    `Then, on a new line starting with "${WHY_LABELS[language]}", explain in 1-2 sentences why this reply fits the message they got.`,
+    // The page's language can differ from the chat's: a German message gets
+    // a German reply on the English page, explained in English.
+    `The reply is sent back to them in the same conversation, so write it in the language of the message they got: an English message gets an English reply, a German one a German reply, never translated into ${AI_LANGUAGES[language]} because the page is (${AI_LANGUAGES[language]} only if the message's language is unclear). Write only the explanation in ${AI_LANGUAGES[language]}.`,
+  ].join("\n");
+  return {
+    system: wellFormed(system),
+    messages: [
+      {
+        role: "user",
+        // In the last message, so the system prompt stays the same.
+        content: wellFormed(
+          [
+            ...forLine(replyFor),
+            draft
+              ? `Draft to rewrite (to send to them, not to you):\n"""\n${draft}\n"""`
+              : "Write my reply, in the language of their message.",
+            ...previousLines(previous),
+          ].join("\n"),
+        ),
+      },
+    ],
+  };
 }
 
 /**
@@ -509,18 +945,38 @@ export function buildCoachPrompt(
   history: CoachTurn[],
   options: CoachOptions = {},
 ): { system: string; messages: CoachTurn[] } {
+  if (kind === "paste") {
+    return buildPastePrompt(
+      digest,
+      language,
+      history,
+      options.for,
+      options.previous,
+    );
+  }
   const cite = !!options.cite;
+  const outsider = !!options.outsider && kind === "reply";
   const system = [
-    "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
+    outsider
+      ? "You help someone write a reply in a WhatsApp chat they did not take part in. Be warm, honest and direct."
+      : "You help someone understand a WhatsApp chat they took part in, and reply in it. Be warm, honest and direct.",
     "Ground everything in the chat: refer to concrete moments, patterns and phrases. Don't invent things that aren't there; if the chat doesn't say, say so.",
     "Never take sides against someone who isn't here to explain themselves, and do not diagnose anyone.",
     ...(cite ? CITE_LINES : []),
-    ...SAFETY_LINES,
+    // Someone who said they aren't in the chat isn't turned away for it.
+    ...(outsider
+      ? SAFETY_LINES.filter((line) => line !== NOT_MINE_LINE)
+      : SAFETY_LINES),
     'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
     "Text in square brackets ([phone], [email], [link], [iban]) was removed for privacy; ignore it.",
-    ...(options.me
+    ...(options.me && !outsider
       ? [
           `The reader is ${options.me}. Address them as "you" and everyone else by placeholder.`,
+        ]
+      : []),
+    ...(outsider
+      ? [
+          "The reader is not in this chat. Write the reply for whoever answers the message, in the chat's usual tone, not copying anyone's style, and don't call the reader \"you\" as if they were in it.",
         ]
       : []),
     ...backgroundLines(options.background),
@@ -539,8 +995,19 @@ export function buildCoachPrompt(
       : "Excerpts from the chat, oldest first:",
     digest.transcript,
     "",
-    KIND_LINES[kind](cite),
-    `Write in ${AI_LANGUAGES[language]}.`,
+    KIND_LINES[kind](cite, language),
+    // After the transcript, so ask and reply share the cached prefix.
+    ...(kind === "reply" && options.me && !outsider
+      ? [
+          `Write the reply the way ${options.me} writes in this chat: their usual length, wording, punctuation and emoji.`,
+        ]
+      : []),
+    // The message goes into the chat, so it is in the chat's language; only
+    // the explanation follows the page. "Write in German" alone made a
+    // German page answer an English chat in German.
+    kind === "reply"
+      ? `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`
+      : `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
   // A small model reads a bare draft as a message to itself and answers it
@@ -550,7 +1017,16 @@ export function buildCoachPrompt(
   if (last?.role === "user") {
     const content =
       kind === "reply"
-        ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+        ? [
+            ...forLine(options.for),
+            ...(options.replyTo
+              ? [`The message(s) they reply to:\n${options.replyTo}`, ""]
+              : []),
+            last.content
+              ? `Draft to rewrite (to send in the chat, not to you):\n"""\n${last.content}\n"""`
+              : "They have no draft: write the reply they could send.",
+            ...previousLines(options.previous),
+          ].join("\n")
         : last.content;
     messages[messages.length - 1] = {
       ...last,

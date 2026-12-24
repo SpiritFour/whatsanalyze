@@ -15,14 +15,15 @@ the PR, before the merge.
    | --- | --- | --- |
    | `ci` | `ci.yml` | Formatting, lint, frontend and release-script tests, Firebase Functions build and tests, and generated-site verification |
    | `e2e` | `ci.yml` | All three Chromium shards (desktop and `@mobile`) and the iPhone WebKit job (`@ios`) passed against the verified build |
-   | `ios-safari` | `ios-safari.yml` | For PRs touching the PDF, file import, sharing or the AI: the scripted checks in a real iOS Simulator's Safari on a macOS runner |
    | `release-gate` | `release-gate.yml` | No GA4 event disappears |
    | preview | `deployment-pr.yml` | A Firebase preview of the PR, linked in the PR (dev project, Stripe test mode) |
 
 3. **The iOS check**, if the PR touches the PDF, file import, sharing or the
-   AI: the scripted checks and the real taps (`taps`: file picker, PDF
-   download, print, share) run in CI. When they pass, nothing more is
-   needed. A PR that changes one of those flows changes its test too.
+   AI: the `@ios` tests in `e2e` gate it. The real Safari in the simulator
+   (`ios-safari.yml`: real taps for the file picker, PDF download, print
+   and share) runs nightly on `main`; start it once on
+   the branch by hand when the PR changes one of those flows, and don't
+   rerun it. A PR that changes one of those flows changes its test too.
 4. **Backend changes** (`functions/`, `firestore.rules`): run "Deploy to
    Firebase Hosting on merge" (`deployment-dev.yml`) by hand on the PR's
    branch, so the preview uses the PR's functions. Say so in the team chat:
@@ -78,8 +79,7 @@ The ruleset is in `.github/rulesets/main.json`:
 
 - changes come in through a PR, with no force pushes or deletion; merge
   commits and squashes allowed, rebase merges not;
-- required checks: `ci`, `e2e` and `release-gate`; `ios-safari` once it
-  has proven stable;
+- required checks: `ci`, `e2e` and `release-gate`;
 - no approvals required; you can still ask for a second look;
 - "branch must be up to date" is off: each PR's checks ran against its own
   base, and `main` runs CI again after every merge;

@@ -29,7 +29,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | --- | --- |
 | `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | the only writer of `subscriptions`; also mails and reports the purchase to GA4 |
+| `stripeWebhook` | writes `subscriptions`, mails and reports purchases to GA4, and handles [early fraud warnings and refund outcomes](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
@@ -41,23 +41,27 @@ Config is per project in `functions/.env.whatsanalyze-80665` and
 `STRIPE_WEBHOOK_SECRET`, `PAYPAL_SECRET`, `GA_API_SECRET`) live in Secret
 Manager and are set with `functions:secrets:set`.
 
-CI never deploys functions. Ship the frontend first, then deploy by hand:
-
-```
-pnpm deploy-functions:dev     # or :prod
-```
+The [release workflows](release-process.md) deploy changed Functions after
+the site. Check the deployed handler before adding webhook subscriptions.
 
 ## Firestore collections
 
 | Collection | Written by | Purpose |
 | --- | --- | --- |
 | `data` | the browser, `utils/wrapped/sharing/firestore.ts` | encrypted share payloads that public share links resolve against |
+| `fraudSettings/current` | an administrator | [early warning policy](stripe-early-fraud-warnings.md) for automatic refunds, absent for alerts only |
+| `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
-| `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
+| `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
 No composite indexes, no field overrides, no Auth users.
+
+When a mail can't be sent, the Cloud Monitoring alert "✉️ App mail failed"
+emails within minutes, at most once an hour. `scripts/mail-failed-alert.sh`
+creates it. To resend a failed mail, add a new `mail` doc with the old one's
+fields minus `delivery`: `sendQueuedMail` only fires on create.
 
 ## PayPal
 

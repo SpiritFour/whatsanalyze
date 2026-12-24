@@ -3,6 +3,7 @@ const {
   expect,
   expectAsked,
   gaEvents,
+  savedMe,
   stubCallable,
   stubShareStore,
   test,
@@ -52,7 +53,19 @@ const getReading = async (page) => {
 };
 
 const sendCard = (page) =>
-  page.getByRole("region", { name: /^Send this reading to/ });
+  page.getByRole("region", { name: "Pass this reading on" });
+
+/** "Send this reading", then who is sending, in the "Which one are you?" sheet. */
+const sendAs = async (page, name) => {
+  await page.keepWhoAreYou();
+  await sendCard(page)
+    .getByRole("button", { name: "Send this reading" })
+    .click();
+  await page
+    .getByTestId("who-are-you")
+    .getByRole("button", { name, exact: true })
+    .click();
+};
 
 test("sends a reading about the two of them, and the other person gets their own", async ({
   page,
@@ -68,16 +81,15 @@ test("sends a reading about the two of them, and the other person gets their own
 
   // Who is sending: the reading wasn't written to either of them.
   const send = sendCard(page);
-  await expect(
-    send.getByRole("heading", {
-      name: "Send this reading to the other person",
-    }),
-  ).toBeVisible();
-  await expect(
-    send.getByRole("button", { name: "Send this reading" }),
-  ).toBeDisabled();
-  await send.getByRole("radio", { name: "Jane Doe" }).click();
-  await send.getByRole("button", { name: "Send this to John Doe" }).click();
+  // One card: send it to the other person, or share the link.
+  await expect(send.getByText(/^Send it to the other person/)).toBeVisible();
+  // Asked on the tap, in the upload's sheet; skipping it sends nothing.
+  await page.keepWhoAreYou();
+  await send.getByRole("button", { name: "Send this reading" }).click();
+  await page.getByTestId("who-are-you-skip").click();
+  await expect(send.locator(".send-preview")).toHaveCount(0);
+  await sendAs(page, "Jane Doe");
+  await expect(send.getByText(/^Send it to John Doe/)).toBeVisible();
 
   // Exactly what John gets, before anything is sent: the message...
   await expect(
@@ -237,8 +249,7 @@ test("the other person can try the sample before their own chat", async ({
     .click();
   await getReading(page);
   const send = sendCard(page);
-  await send.getByRole("radio", { name: "John Doe" }).click();
-  await send.getByRole("button", { name: "Send this to Jane Doe" }).click();
+  await sendAs(page, "John Doe");
   const href = await send
     .getByRole("link", { name: "Send in WhatsApp" })
     .getAttribute("href");
@@ -270,6 +281,23 @@ test("the other person can try the sample before their own chat", async ({
   ]);
 });
 
+test("who is sending, picked on the tap, is kept with the chat", async ({
+  page,
+}) => {
+  await stubShareStore(page.context());
+  await stubCallable(page, "analyzeChatAi", READING);
+  await openWithChat(page);
+  await getReading(page);
+
+  await sendAs(page, "Jane Doe");
+  const send = sendCard(page);
+  await send.getByRole("button", { name: "Back" }).click();
+  await expect(
+    send.getByRole("button", { name: "Send to John Doe" }),
+  ).toBeVisible();
+  await expect.poll(() => savedMe(page)).toBe("Jane Doe");
+});
+
 test("a reading with no question can be sent too", async ({ page }) => {
   await stubShareStore(page.context());
   await stubCallable(page, "analyzeChatAi", {
@@ -280,8 +308,7 @@ test("a reading with no question can be sent too", async ({ page }) => {
   await getReading(page);
 
   const send = sendCard(page);
-  await send.getByRole("radio", { name: "John Doe" }).click();
-  await send.getByRole("button", { name: "Send this to Jane Doe" }).click();
+  await sendAs(page, "John Doe");
   await expect(send.locator(".send-preview__bubble")).toContainText(
     "I had an AI read our WhatsApp chat. This is what it saw: ",
   );
@@ -323,14 +350,8 @@ test("saying who you are still lets a reading about both of you go", async ({
 
   // ...and the reader is already the sender.
   const send = sendCard(page);
-  await expect(
-    send.getByRole("heading", { name: "Send this reading to John Doe" }),
-  ).toBeVisible();
-  await expect(send.getByRole("radio", { name: "Jane Doe" })).toHaveAttribute(
-    "aria-checked",
-    "true",
-  );
-  await send.getByRole("button", { name: "Send this to John Doe" }).click();
+  await expect(send.getByText(/^Send it to John Doe/)).toBeVisible();
+  await send.getByRole("button", { name: "Send to John Doe" }).click();
   await expect(
     send.getByText("Your WhatsApp message to John Doe"),
   ).toBeVisible();
@@ -395,10 +416,12 @@ test.describe("one-sided readings stay with the reader", () => {
       // The ordinary share link is still there; sending to them is not.
       await expect(
         page
-          .getByRole("region", { name: "Share this analysis" })
+          .getByRole("region", { name: "Pass this reading on" })
           .getByRole("button", { name: /^(Copy|Share) link$/ }),
       ).toBeVisible();
-      await expect(sendCard(page)).toHaveCount(0);
+      await expect(
+        page.getByRole("button", { name: /^Send (to|this)/ }),
+      ).toHaveCount(0);
       await expect(
         page.getByRole("button", { name: /^Send this/ }),
       ).toHaveCount(0);
@@ -427,7 +450,9 @@ test.describe("one-sided readings stay with the reader", () => {
       .getByRole("button", { name: "How could we communicate better?" })
       .click();
     await getReading(page);
-    await expect(sendCard(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /^Send (to|this)/ }),
+    ).toHaveCount(0);
   });
 
   test("the sample chat isn't anyone's to send", async ({ page }) => {
@@ -443,7 +468,9 @@ test.describe("one-sided readings stay with the reader", () => {
     await expect(
       page.getByText("This is the sample chat's full reading"),
     ).toBeVisible();
-    await expect(sendCard(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /^Send (to|this)/ }),
+    ).toHaveCount(0);
   });
 });
 
@@ -457,8 +484,7 @@ test("the preview fits a phone @mobile", async ({ page }) => {
   await getReading(page);
 
   const send = sendCard(page);
-  await send.getByRole("radio", { name: "Jane Doe" }).click();
-  await send.getByRole("button", { name: "Send this to John Doe" }).click();
+  await sendAs(page, "Jane Doe");
   await expect(
     send.getByRole("link", { name: "Send in WhatsApp" }),
   ).toBeVisible();

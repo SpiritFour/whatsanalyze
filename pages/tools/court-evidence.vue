@@ -14,6 +14,16 @@
         />
       </div>
       <template #side>
+        <ul class="court-features">
+          <li v-for="i in 5" :key="i">
+            <AppIcon
+              name="mdi-check-circle-outline"
+              size="18"
+              color="#25d366"
+            />
+            {{ t(`courtEvidence.heroFeature${i}`) }}
+          </li>
+        </ul>
         <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
       </template>
     </ChatHero>
@@ -217,6 +227,30 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+// What the PDF has that a screenshot doesn't, on the first screen.
+.court-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: $wa-ink-invert;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  @media (min-width: 1000px) {
+    margin-bottom: 1.75rem;
+  }
+}
+
 .landing-page__guide-link {
   margin-top: 2rem;
 

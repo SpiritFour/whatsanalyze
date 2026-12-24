@@ -5,6 +5,7 @@ import {
   feedbackMessage,
   replyAddress,
   subscriptionConfirmationMessage,
+  subscriptionIdMessage,
 } from "../src/mailMessages.ts";
 
 test("feedback from the site can't inject HTML or headers", () => {
@@ -48,4 +49,14 @@ test("replyAddress keeps a plain address and drops anything that could add recip
   assert.equal(replyAddress("Eve <a@b.co>"), undefined);
   assert.equal(replyAddress("nope"), undefined);
   assert.equal(replyAddress(undefined), undefined);
+});
+
+test("the forgotten-ID mail carries the ID and the escaped login link", () => {
+  const m = subscriptionIdMessage({
+    loginUrl: "https://whatsanalyze.com/subscribe?token=sub_1&email=a%40b.c",
+    subscriptionId: "sub_1",
+  });
+  assert.ok(m.text.includes("sub_1"));
+  assert.ok(m.text.includes("token=sub_1&email=a%40b.c"));
+  assert.ok(m.html.includes("token=sub_1&amp;email=a%40b.c"));
 });

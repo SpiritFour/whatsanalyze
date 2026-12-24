@@ -3,49 +3,126 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { capToPreview, clientIp, toPreview } from "../src/ai/preview.ts";
 
-const item = (title) => ({ title, description: `${title} detail` });
+const item = (title, cites = ["m1"]) => ({
+  title,
+  description: `${title} detail`,
+  cites,
+});
 const full = {
   answer: "Yes, they are.",
+  answerShort: "Yes.",
+  later: "a field added later",
+  timeline: {
+    periods: [
+      { title: "The first trips", from: "2026-01-01", to: "2026-02-01" },
+    ],
+    moments: [
+      {
+        title: "The lost passport",
+        cite: "m9",
+        date: "2026-02-03",
+        tense: true,
+      },
+    ],
+  },
+  captions: { mood: "Laughs peak in May", balance: "A asks more" },
+  answerWhy: [
+    { point: "A starts most chats", cites: ["m1", "m2"] },
+    { point: "B replies fast", cites: ["m2", "m3"] },
+  ],
   summary: "Two friends planning trips.",
   vibe: "Travel buddies",
-  topics: [item("Trips"), item("Food"), item("Work")],
+  topics: [item("Trips"), item("Food", [])],
   people: [
-    { name: "Person A", role: "Planner", style: "Long messages." },
-    { name: "Person B", role: "Joker", style: "Memes." },
+    {
+      name: "Person A",
+      role: "Planner",
+      style: "Long messages.",
+      attachment: "anxious",
+      attachmentLine: "texts first",
+      direct: 20,
+      planner: 10,
+    },
+    {
+      name: "Person B",
+      role: "Joker",
+      style: "Memes.",
+      attachment: "none",
+      attachmentLine: "",
+      direct: 70,
+      planner: 90,
+    },
   ],
-  dynamics: [item("A starts"), item("Warm"), item("Teasing")],
+  dynamics: [item("A starts"), item("Warm"), item("Teasing", ["m4", "m5"])],
   highlights: ["The lost passport", "The birthday cake"],
+  highlightCites: [["m6"], ["m7", "m8"]],
+  nextSteps: {
+    try: "Ask B first",
+    ask: "How do I say it?",
+    watch: "Who starts",
+    watchBadge: "starts",
+  },
 };
 
-test("toPreview keeps the verdict and a taste of each section, and counts the rest", () => {
+test("toPreview keeps the verdict and what the charts need, and counts the rest", () => {
   const { insights, locked } = toPreview(full);
   assert.equal(insights.answer, full.answer);
+  assert.equal(insights.answerShort, full.answerShort);
   assert.equal(insights.summary, full.summary);
   assert.equal(insights.vibe, full.vibe);
-  assert.deepEqual(insights.dynamics, full.dynamics.slice(0, 2));
-  assert.deepEqual(insights.people, full.people.slice(0, 1));
-  assert.deepEqual(insights.topics, full.topics.slice(0, 2));
-  assert.deepEqual(insights.highlights, full.highlights.slice(0, 1));
-  assert.deepEqual(locked, {
-    people: 1,
-    dynamics: 1,
-    topics: 1,
-    highlights: 1,
-  });
+  // The story's moments: what happened and when, not which message.
+  assert.deepEqual(insights.timeline.moments, [
+    { title: "The lost passport", date: "2026-02-03", tense: true, cite: "" },
+  ]);
+  assert.deepEqual(insights.timeline.periods, [
+    { title: "", from: "2026-01-01", to: "2026-02-01" },
+  ]);
+  assert.equal(locked.people, 2);
+  assert.equal(locked.dynamics, 3);
+  assert.equal(locked.topics, 2);
+  assert.equal(locked.highlights, 2);
 });
 
-test("toPreview never reports negative locked findings", () => {
-  const { locked } = toPreview({
-    ...full,
-    people: [],
-    dynamics: [item("Only one")],
-    topics: [],
-    highlights: [],
-  });
-  assert.equal(locked.people, 0);
-  assert.equal(locked.dynamics, 0);
-  assert.equal(locked.topics, 0);
-  assert.equal(locked.highlights, 0);
+test("toPreview cuts every other word of the AI's on the server", () => {
+  const sent = JSON.stringify(toPreview(full));
+  for (const cut of [
+    "A starts detail",
+    "Teasing detail",
+    "Trips detail",
+    "B replies fast",
+    "Ask B first",
+    "Long messages.",
+    "texts first",
+    "anxious",
+    "The first trips",
+    "Laughs peak in May",
+    "A asks more",
+    "The birthday cake",
+    "m9",
+    "a field added later",
+  ]) {
+    assert.ok(!sent.includes(cut), cut);
+  }
+});
+
+test("toPreview names the locked cards: titles and how many messages they quote", () => {
+  const { teasers } = toPreview(full).locked;
+  // The scale positions are numbers a chart draws, not words.
+  assert.deepEqual(teasers.people, [
+    { name: "Person A", role: "Planner", direct: 20, planner: 10 },
+    { name: "Person B", role: "Joker", direct: 70, planner: 90 },
+  ]);
+  assert.deepEqual(teasers.dynamics.at(-1), { title: "Teasing", quotes: 2 });
+  assert.deepEqual(teasers.topics, [
+    { title: "Trips", quotes: 1 },
+    { title: "Food", quotes: 0 },
+  ]);
+  assert.deepEqual(teasers.highlights, [1, 2]);
+  assert.deepEqual(teasers.why, { points: 2, quotes: 3 });
+  assert.equal(teasers.steps, true);
+  // A reading without a question, or from before reasons: no "why".
+  const plain = toPreview({ ...full, answer: "", answerWhy: [] }).locked;
+  assert.equal(plain.teasers.why, null);
 });
 
 test("clientIp takes the hop Google appended, not a spoofed one", () => {

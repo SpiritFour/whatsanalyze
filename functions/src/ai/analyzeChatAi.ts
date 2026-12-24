@@ -30,10 +30,13 @@ import {
   MAX_COACH_TURNS,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
+  REPLY_FOR,
   buildPrompt,
   checkCitations,
   coachOutcome,
   insightsSchema,
+  keepSentCites,
+  placeMoments,
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
@@ -118,6 +121,15 @@ const aiFreeCoachDailyLimit = defineInt("AI_FREE_COACH_DAILY_LIMIT", {
   default: 600,
 });
 /**
+ * Free replies to a pasted message (what-to-reply, no export) per visitor
+ * (by IP) and across everyone per UTC day: counted apart from the coach's,
+ * so someone who pastes first still has the coach's after uploading.
+ */
+const aiFreePastePerIp = defineInt("AI_FREE_PASTE_PER_IP", { default: 3 });
+const aiFreePasteDailyLimit = defineInt("AI_FREE_PASTE_DAILY_LIMIT", {
+  default: 600,
+});
+/**
  * Wrapped's illustrated share pictures (createShareImage, shareImage.ts):
  * free for everyone who says yes to them, so counted per visitor (by IP)
  * and across everyone per UTC day, apart from the readings' and the
@@ -196,6 +208,11 @@ const requestSchema = z.object({
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
     }),
   ),
+  // Counted on the device over every message (utils/ai/readingFacts.js).
+  facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
+  // The badges whose number changed noticeably, biggest first: what "watch"
+  // is based on.
+  notable: optional(z.array(z.enum(["starts", "reply", "weekly"])).max(3)),
 });
 
 export function languageModel(spec: string, apiKey: string): LanguageModel {
@@ -296,6 +313,12 @@ const FREE_USES = {
     perIp: aiFreeCoachPerIp,
     daily: aiFreeCoachDailyLimit,
     cap: "AI_FREE_COACH_DAILY_LIMIT",
+  },
+  paste: {
+    collection: "aiFreePasteUsage",
+    perIp: aiFreePastePerIp,
+    daily: aiFreePasteDailyLimit,
+    cap: "AI_FREE_PASTE_DAILY_LIMIT",
   },
   appPreview: {
     collection: "aiAppPreviewUsage",
@@ -445,7 +468,7 @@ export const analyzeChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed analysis request");
     }
-    const { language, digest, ask, client } = parsed.data;
+    const { language, digest, ask, client, facts, notable } = parsed.data;
     const caller = await resolveCaller(parsed.data);
     const preview = caller.kind === "preview";
     // The page already sends this much; this holds for a client that doesn't.
@@ -491,7 +514,14 @@ export const analyzeChatAi = onCall(
 
     const startedAt = Date.now();
     try {
-      const { system, prompt } = buildPrompt(digest, language, undefined, ask);
+      const { system, prompt } = buildPrompt(
+        digest,
+        language,
+        undefined,
+        ask,
+        facts,
+        notable ?? [],
+      );
       const { output, usage } = await generateText({
         model: languageModel(model, aiApiKey.value()),
         system,
@@ -509,6 +539,9 @@ export const analyzeChatAi = onCall(
           anthropic: { effort: aiReasoningEffort.value() },
         },
       });
+      // Only cited messages that were sent: counted, never the text, so how
+      // often the model makes up a source can be watched.
+      const checked = keepSentCites(output, sentMessageIds(digest.transcript));
       logger.info("AI analysis done", {
         model,
         preview,
@@ -519,10 +552,15 @@ export const analyzeChatAi = onCall(
         effort: aiReasoningEffort.value(),
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
+        facts: !!facts,
+        cited: checked.cited,
+        droppedCitations: checked.dropped,
+        repeatedCitations: checked.repeated,
       });
-      if (preview) return { model, ...toPreview(output) };
+      const insights = placeMoments(checked.insights, digest.transcript);
+      if (preview) return { model, ...toPreview(insights) };
       return {
-        insights: output,
+        insights,
         model,
         remaining,
         limit: dailyLimit(caller),
@@ -543,7 +581,7 @@ const coachRequestSchema = z
     ...credentialFields,
     language: languageSchema,
     digest: digestSchema,
-    kind: z.enum(["ask", "reply"]),
+    kind: z.enum(["ask", "reply", "paste"]),
     me: optional(z.string().max(20)),
     context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
     background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
@@ -554,11 +592,19 @@ const coachRequestSchema = z
     excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
     // The lines carry message IDs, and the answer cites them.
     cite: optional(z.boolean()),
+    // Reply help: the chat line the reader answers, as the transcript has it.
+    replyTo: optional(z.string().max(MAX_COACH_CHARS)),
+    outsider: optional(z.boolean()),
+    // Who the message is from, as the reader picked (insights.ts REPLY_FOR).
+    for: optional(z.enum(REPLY_FOR)),
+    // "Another version": the replies already suggested, to differ from.
+    previous: optional(z.array(z.string().max(MAX_COACH_REPLY_CHARS)).max(3)),
     history: z
       .array(
         z.object({
           role: z.enum(["user", "assistant"]),
-          content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+          // Empty only for a paste without a draft (refined below).
+          content: z.string().max(MAX_COACH_REPLY_CHARS),
         }),
       )
       .min(1)
@@ -572,6 +618,11 @@ const coachRequestSchema = z
     ({ digest, excerpts }) =>
       digest.transcript.length + (excerpts?.length ?? 0) <=
       CLOUD_TRANSCRIPT_CHARS,
+  )
+  // An empty turn only for a paste without a draft.
+  .refine(
+    ({ kind, history }) =>
+      kind === "paste" || history.every((turn) => turn.content.length),
   );
 
 /**
@@ -591,8 +642,20 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const { language, digest, kind, me, context, background, facts, cite } =
-      parsed.data;
+    const {
+      language,
+      digest,
+      kind,
+      me,
+      context,
+      background,
+      facts,
+      cite,
+      replyTo,
+      outsider,
+      for: replyFor,
+      previous,
+    } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
@@ -607,7 +670,8 @@ export const coachChatAi = onCall(
         PREVIEW_TRANSCRIPT_CHARS,
       ));
       const raw = request.rawRequest;
-      const kindOfUse = client === "ios" ? "appCoach" : "coach";
+      const kindOfUse =
+        kind === "paste" ? "paste" : client === "ios" ? "appCoach" : "coach";
       const { taken, left, visitor } = await takeFree(
         kindOfUse,
         clientIp(raw.headers["x-forwarded-for"], raw.ip),
@@ -641,7 +705,18 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite },
+        {
+          me,
+          context,
+          background,
+          facts,
+          excerpts,
+          cite,
+          replyTo,
+          outsider,
+          for: replyFor,
+          previous,
+        },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),

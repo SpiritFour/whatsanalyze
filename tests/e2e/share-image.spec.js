@@ -95,21 +95,27 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
 
   // Drawn as soon as the reading is there: no tap, no scrolling.
   await expect.poll(() => calls.length).toBe(1);
-  const card = page.getByRole("region", { name: "Share this analysis" });
+  const card = page.getByRole("region", { name: "Pass this reading on" });
   await card.scrollIntoViewIfNeeded();
-  const picture = card.getByRole("img", {
+  // The card is the reading's cover, on top; down here it is the link as it
+  // arrives, a sent bubble with the picture as its preview (decorative).
+  const picture = page.locator("#ai-report .cover").getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
-  await expect(picture).toBeVisible();
+  await expect(picture).toBeAttached();
+  await expect(card.getByRole("img")).toHaveCount(0);
+  await expect(card.locator(".share__bubble img")).toBeVisible();
+  await expect(card.locator(".share__bubble")).toContainText("Travel buddies");
   // Before anyone shares, the card says who draws it and that, once shared,
   // the card is the link's public preview for 30 days.
   await expect(
     card.getByText(
-      /OpenAI draws the card.*anyone with the link can see them for 30 days/,
+      /Anyone with the link sees the picture and its line for 30 days/,
     ),
   ).toBeVisible();
-  // Two of three left: the limit isn't mentioned yet.
-  await expect(card.getByText(/left today|Last card|More cards/)).toHaveCount(
+  // What the link shows: the picture and where it's from.
+  await expect(card.getByText("Our chat, according to AI")).toBeVisible();
+  await expect(card.getByRole("button", { name: /another style/ })).toHaveCount(
     0,
   );
 
@@ -210,21 +216,8 @@ test("a subscriber makes a picture of the reading and shares it with the link", 
       name: "An illustration of the chat: Travel buddies",
     }),
   ).toBeVisible();
-
-  // The last card of the day: then the limit shows, and no more styles.
-  await stubStreamingCallable(page, "createShareImage", {
-    image,
-    mediaType: "image/jpeg",
-    caption: null,
-    style: "creatures",
-    remaining: 0,
-    limit: 3,
-  });
-  await card.getByRole("button", { name: "Try another style" }).click();
-  await expect(card.getByText("More cards tomorrow")).toBeVisible();
-  await expect(
-    card.getByRole("button", { name: "Try another style" }),
-  ).toHaveCount(0);
+  // There the whole card, title and funny line included: no cover crop.
+  await expect(otherPerson.locator(".cover")).toHaveCount(0);
 });
 
 test("the picture card is still there after a reload", async ({ page }) => {
@@ -252,11 +245,12 @@ test("the picture card is still there after a reload", async ({ page }) => {
   });
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
-  const card = page.getByRole("region", { name: "Share this analysis" });
+  const card = page.getByRole("region", { name: "Pass this reading on" });
   await expect(card).toBeAttached();
-  await expect(
-    card.getByText("The card couldn't be drawn. Your link works without it."),
-  ).toBeVisible();
+  // The cover says so, with "Try again"; the link still works.
+  const cover = page.locator("#ai-report .cover");
+  await expect(cover.getByText("The picture couldn't be drawn.")).toBeVisible();
+  await expect(cover.getByRole("button", { name: "Try again" })).toBeVisible();
   await expect(card.getByRole("button", { name: "Copy link" })).toBeEnabled();
 
   // Reloaded before any card was made: the reading comes back from
@@ -296,16 +290,20 @@ test("a picture once made is kept with the reading, not drawn again", async ({
   });
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
-  const card = page.getByRole("region", { name: "Share this analysis" });
+  const card = page.getByRole("region", { name: "Pass this reading on" });
   await card.scrollIntoViewIfNeeded();
-  const picture = card.getByRole("img", {
+  // The card is the reading's cover, on top; down here it is the link as it
+  // arrives, a sent bubble with the picture as its preview (decorative).
+  const picture = page.locator("#ai-report .cover").getByRole("img", {
     name: "An illustration of the chat: Travel buddies",
   });
-  await expect(picture).toBeVisible();
+  await expect(picture).toBeAttached();
+  await expect(card.getByRole("img")).toHaveCount(0);
+  await expect(card.locator(".share__bubble img")).toBeVisible();
+  await expect(card.locator(".share__bubble")).toContainText("Travel buddies");
 
   await page.reload();
-  await card.scrollIntoViewIfNeeded();
-  await expect(picture).toBeVisible();
+  await expect(picture).toBeAttached();
   expect(calls).toHaveLength(1);
 
   // The chat's row in "Your chats" shows its card.

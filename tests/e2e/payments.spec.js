@@ -635,9 +635,9 @@ test.describe("the subscribe page sells the AI", () => {
     await expect(page.locator(".feature-list strong").first()).toHaveText(
       "The full AI reading",
     );
-    // The preview's numbers, from what the server cuts it to.
+    // What the preview shows of it: the charts, the words are Pro's.
     const people = page.locator(".compare tr", { hasText: "Who's who" });
-    await expect(people.locator("td")).toHaveText(["1", "All"]);
+    await expect(people.locator("td")).toHaveText(["Charts", "All"]);
     await expect(page.locator(".compare")).toContainText("€7.99 each");
 
     // Paying still takes them back to the reading afterwards.

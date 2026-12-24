@@ -55,10 +55,12 @@ const SAMPLE_READINGS = {
   ],
 };
 
-const openSample = async (page) => {
-  await page.route("**/sample/ai/en.json", (route) =>
-    route.fulfill({ json: SAMPLE_READINGS }),
-  );
+const openSample = async (page, { shipped = false } = {}) => {
+  if (!shipped) {
+    await page.route("**/sample/ai/en.json", (route) =>
+      route.fulfill({ json: SAMPLE_READINGS }),
+    );
+  }
   const aiCalls = await stubCallable(page, "analyzeChatAi", {});
   const coachCalls = await stubCallable(page, "coachChatAi", {});
   await page.clock.install();
@@ -93,9 +95,19 @@ test("the sample's reading and coach come without asking the cloud", async ({
     report.getByText("This is the sample chat's full reading"),
   ).toBeVisible();
 
-  // The coach offers what it has answers for, not a box to type into.
+  // The charts count the sample chat itself.
+  await expect(
+    report.locator(".chart-card", { hasText: "What changed lately" }),
+  ).toContainText("Leo’s typical reply");
+
+  // The coach offers what it has answers for. A question of the visitor's
+  // own can be typed, and says it needs their own chat.
   const coach = page.locator(".coach");
-  await expect(coach.locator("textarea")).toHaveCount(0);
+  await coach.locator("textarea").fill("Will they stay together?");
+  await coach.getByRole("button", { name: "Send" }).click();
+  await expect(
+    coach.getByText("Your own question needs your own chat."),
+  ).toBeVisible();
   await coach
     .getByRole("button", { name: "Why do our plans keep falling through?" })
     .click();
@@ -129,6 +141,49 @@ test("the sample's reading and coach come without asking the cloud", async ({
   await expect(
     page.getByText("Your turn: what would your chat say?"),
   ).toHaveCount(0);
+});
+
+test("the shipped reading shows its quotes, numbers and next steps @mobile", async ({
+  page,
+}) => {
+  const { aiCalls, coachCalls } = await openSample(page, { shipped: true });
+  await page
+    .getByRole("button", { name: "How could we communicate better?" })
+    .click();
+  await page.getByRole("button", { name: "Show the AI reading" }).click();
+  await expect(
+    page.getByText("The AI is reading the sample chat…"),
+  ).toBeVisible();
+  await page.clock.fastForward(10_000);
+
+  const report = page.locator("#ai-report .report");
+  const reasons = report.locator(".report-why > li");
+  await expect(reasons).toHaveCount(3);
+  for (const reason of await reasons.all()) {
+    await expect(reason.locator(".quote").first()).toBeVisible();
+  }
+  await expect(reasons.first()).toContainText("you could have texted");
+  await expect(report.locator(".highlights .quote")).toHaveCount(3);
+  // The numbers are in the charts, not drawn again on the cards.
+  await expect(report.locator(".board")).toContainText("Asks questions");
+  await expect(report.locator(".report-grid .badge")).toHaveCount(0);
+  const quotes = await report.locator(".quote").allTextContents();
+  expect(new Set(quotes).size).toBe(quotes.length);
+
+  // The question it says to ask is one the coach has answered already.
+  const steps = report.locator(".report-steps");
+  await expect(steps.locator(".step")).toHaveCount(3);
+  await expect(steps.locator(".badge-line")).toContainText("Leo");
+  await expect(steps.getByTestId("reading-remind")).toHaveCount(0);
+  await steps.getByTestId("reading-ask-coach").click();
+  await page.clock.fastForward(3_000);
+  await expect(
+    page
+      .locator(".coach")
+      .getByText("Because work keeps winning the last-minute decisions"),
+  ).toBeVisible();
+  expect(aiCalls).toHaveLength(0);
+  expect(coachCalls).toHaveLength(0);
 });
 
 test("on the sample, each side gets its own reading", async ({ page }) => {

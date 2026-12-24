@@ -176,9 +176,8 @@ What groups need on top:
 - The AI reading names at most eight people (`insightsSchema` in
   `functions/src/ai/insights.ts`). Which participant is "me" matters more in a
   group, so it's asked once and kept.
-- How many uploads are groups isn't in the data yet. `chat_analyzed` already
-  sends `chat_type` (`group` or `pair`), but it isn't registered as a GA4 custom
-  dimension. Register it to see the share, and how often groups come back.
+- `chat_analyzed` sends `chat_type` (`group` or `pair`): the share of groups,
+  and how often they come back.
 
 ## Keeping it in the browser
 

@@ -147,7 +147,8 @@ test.describe("the AI in the site's newer languages", () => {
     await page
       .context()
       .grantPermissions(["clipboard-read", "clipboard-write"]);
-    await report.locator(".share").getByRole("button").first().click();
+    // The link: the card's last button (Send, when offered, comes first).
+    await report.locator(".share__actions > button").last().click();
     await expect(report.locator(".share__done")).toBeVisible();
     const link = await page.evaluate(() => navigator.clipboard.readText());
     expect(link).toMatch(/\/he\/s\/?#/);
@@ -190,9 +191,9 @@ test.describe("the AI in the site's newer languages", () => {
     await page.clock.fastForward(10_000);
     const summary = page.locator("#ai-report .report-summary p").first();
     await expect(summary).toHaveAttribute("lang", "ja");
-    await expect(summary).toContainText("Geraldという名前のハト");
+    await expect(summary).toContainText("メッセージでつづられた恋の物語");
     await expect(page.locator("#ai-report .report-answer")).toContainText(
-      "大人らしく",
+      "二人で守るルール",
     );
     expect(aiCalls).toHaveLength(0);
     expect(fetched).toEqual(["/sample/ai/ja.json"]);

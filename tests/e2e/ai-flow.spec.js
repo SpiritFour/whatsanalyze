@@ -21,6 +21,10 @@ const scrollY = (page) => page.evaluate(() => window.scrollY);
 const atAskAi = async (page) => {
   await page.goto("/");
   await analyzeChat(page);
+  // The results keep following "#results" for a few seconds after an
+  // upload (scrollToSettled) until the visitor scrolls, taps or types. The
+  // scrolls below are a script's, so take the page back like a visitor does.
+  await page.keyboard.press("Shift");
   await page.locator("#ask-ai").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -80));
   // Every question in view, so a click doesn't scroll first.

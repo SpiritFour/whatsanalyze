@@ -27,7 +27,7 @@ Please report bugs in the github issues.
 # Running whatsanalyze locally
 
 ## Build Setup
-We use Node.js 22 and pnpm 8.15.8. The project also needs Python 3.11 because some legacy build dependencies compile native modules.
+Use Node.js 22.22.3 or a later 22.x release with pnpm 8.15.8. The project also needs Python 3.11 because some legacy build dependencies compile native modules.
 
 ### With Nix (recommended)
 

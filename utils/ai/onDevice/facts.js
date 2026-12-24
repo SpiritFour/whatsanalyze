@@ -20,17 +20,22 @@ const REPLY_CAP_MS = 12 * 60 * 60 * 1000;
 
 const EMOJI = /\p{Extended_Pictographic}/gu;
 
-/** Words and signs that mark a message, in the site's six languages. */
+/**
+ * Words and signs that mark a message. Laughs, warm words and sorrys cover
+ * every language a reading is written in (insights.ts AI_LANGUAGES); the rest
+ * the six the on-device reading knows. "\b" only knows Latin letters, so the
+ * other scripts stand outside it.
+ */
 export const MARKERS = {
   laugh:
-    /(?:\b(?:ha(?:ha)+h?|he(?:he)+|hihi+|lol+|lmao|lmfao|rofl|xd+|ja(?:ja)+|je(?:je)+|mdr|ptdr|kkk+|rsrs+|ah(?:ah)+|hah(?:a)+)\b|😂|🤣|😆|😹)/iu,
-  warm: /(?:❤|♥|😘|🥰|😍|💕|💖|💗|💓|💞|😚|🤗|\b(?:love you|luv u|ily|miss you|miss u|proud of you|hab dich (?:lieb|gern)|liebe dich|vermiss(?:e)? dich|stolz auf dich|te quiero|te amo|te echo de menos|je t'aime|tu me manques|ti amo|ti voglio bene|mi manchi|amo-te|amo você|saudades?)\b)/iu,
+    /(?:\b(?:ha(?:ha)+h?|he(?:he)+|hihi+|lol+|lmao|lmfao|rofl|xd+|ja(?:ja)+|je(?:je)+|mdr|ptdr|kkk+|rsrs+|ah(?:ah)+|hah(?:a)+)\b|😂|🤣|😆|😹|笑|ｗ|(?:^|[^a-z])w{2,}(?![a-z.])|うける|ウケる|ㅋㅋ|ㅎㅎ|하하|哈哈|हाहा|हा हा|חחח)/iu,
+  warm: /(?:❤|♥|😘|🥰|😍|💕|💖|💗|💓|💞|😚|🤗|\b(?:love you|luv u|ily|miss you|miss u|proud of you|hab dich (?:lieb|gern)|liebe dich|vermiss(?:e)? dich|stolz auf dich|te quiero|te amo|te echo de menos|je t'aime|tu me manques|ti amo|ti voglio bene|mi manchi|amo-te|saudades?)\b|amo você|大好き|だいすき|愛してる|会いたい|사랑해|보고 ?싶|좋아해|[愛爱想]你|喜[歡欢]你|抱抱|प्यार करत|लव यू|याद आ रह|אוהבת? אות[ךם]|מתגעגע|נשיקות)/iu,
   tense:
     /(?:😡|😠|🙄|😤|💢|\?!|!\?|\b(?:why do you|why did you|you always|you never|whatever|forget it|leave me|seriously|i'm done|not fair|unfair|annoy(?:ed|ing)|upset|angry|pissed|hurt me|your fault|stop it|warum (?:hast|bist|machst|kannst|musst)|du immer|du nie|immer wenn|egal|vergiss es|lass mich|ernsthaft|nicht fair|genervt|nervt|sauer|wütend|verletzt|deine schuld|por qué (?:no|me|siempre)|siempre (?:haces|igual)|nunca (?:me|haces)|olvídalo|déjame|enfadad[oa]|molest[oa]|tu culpa|pourquoi tu|tu (?:fais )?toujours|laisse[- ]moi|n'importe quoi|énervée?|fâchée?|ta faute|perché (?:non|mi|sempre)|lascia(?:mi| stare)|arrabbiat[oa]|colpa tua|por que (?:você|tu)|deixa(?:-me)? em paz|chatead[oa]|sua culpa)\b)/iu,
   sorry:
-    /\b(?:sorry|i'm sorry|apologi[sz]e|tut mir leid|entschuldig\w*|lo siento|perdón|perdona|désolée?|pardon|scusa(?:mi)?|mi dispiace|desculpa|perdão)\b/iu,
+    /(?:\b(?:sorry|i'm sorry|apologi[sz]e|tut mir leid|entschuldig\w*|lo siento|perdón|perdona|pardon|scusa(?:mi)?|mi dispiace|desculpa|perdão)\b|désolé|ごめん|すみません|すまん|申し訳|미안|죄송|[對对]不起|抱歉|不好意思|माफ़?\s?कर|माफ़ी|माफी|सॉरी|סליחה|מצטער)/iu,
   plan: /\b(?:tomorrow|tonight|weekend|at \d{1,2}(?::\d{2})?|o'clock|meet|morgen|heute abend|wochenende|um \d{1,2}|uhr|treffen|mañana|esta noche|finde|quedamos|demain|ce soir|week-end|on se voit|domani|stasera|ci vediamo|amanhã|hoje à noite|fim de semana)\b/iu,
-  question: /\?\s*\p{Extended_Pictographic}*\s*$/u,
+  question: /[?？؟]\s*\p{Extended_Pictographic}*\s*$/u,
 };
 
 const wordCount = (text) => (text.match(/[\p{L}\p{N}']+/gu) ?? []).length;
