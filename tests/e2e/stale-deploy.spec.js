@@ -279,14 +279,47 @@ test.describe("a page from before a deploy", () => {
 
     await page.goto("/");
     await expect.poll(() => documents.length).toBe(2);
-    // The second time it gives up and comes to life, keys and all, rather
-    // than reload in a loop.
-    await page.waitForFunction(
-      () => document.documentElement.dataset.hydrated === "true",
-    );
+    // Neither a loop of reloads nor a page of keys: the texts the page came
+    // with stay on screen.
     await page.waitForTimeout(3000);
 
     expect(documents).toHaveLength(2);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await expect(page.locator("footer")).not.toContainText(/footer\./);
+  });
+
+  test("waits out a connection that drops, without a reload or keys @ios", async ({
+    page,
+  }) => {
+    let online = false;
+    let asked = 0;
+    const documents = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "document") documents.push(request.url());
+    });
+    await page.route("**/_i18n/**", (route) => {
+      asked++;
+      return online ? route.fallback() : route.abort("connectionreset");
+    });
+
+    await page.goto("/");
+    // The app's own tries, and at least two of the recovery's.
+    await expect.poll(() => asked).toBeGreaterThan(3);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await expect(page.locator("footer")).not.toContainText(/footer\./);
+    expect(await isHydrated(page)).toBe(false);
+
+    online = true;
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+    expect(documents).toHaveLength(1);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await page
+      .locator("#dropzone-slot .file-handler")
+      .getByRole("button", { name: "See a sample chat" })
+      .click();
+    await expectAnalysis(page);
   });
 
   test("loads a page again whose new language's translations are gone", async ({
