@@ -154,7 +154,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import type { Moment, PlacedInsights } from "~/functions/src/ai/insights";
 import type { AiReport, ChartFacts, ReadingFacts } from "~/utils/ai/report";
 import { analyticsTools } from "~/composables/useAnalytics";
@@ -210,8 +210,16 @@ const moments = computed(() =>
 const around = (m: Moment) => (m.cite && props.around?.[m.cite]) || null;
 const quote = (m: Moment) => around(m)!.messages[around(m)!.at];
 const openable = computed(() => moments.value.some(around));
-const firstOpen = moments.value.findIndex(around);
-const open = ref<number | null>(firstOpen < 0 ? null : firstOpen);
+const firstOpen = () => {
+  const i = moments.value.findIndex(around);
+  return i < 0 ? null : i;
+};
+const open = ref(firstOpen());
+// Another saved reading reuses this component: its moments are not these.
+watch(
+  [() => props.story, () => props.around],
+  () => (open.value = firstOpen()),
+);
 /** `toggle`: a second tap closes it, where it opens in the list. */
 function show(i: number, toggle = false) {
   if (!around(moments.value[i])) return;

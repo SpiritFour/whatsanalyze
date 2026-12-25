@@ -28,6 +28,7 @@ import {
   MAX_COACH_FACTS_CHARS,
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
+  coachTurnsFilled,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
   REPLY_FOR,
@@ -625,11 +626,7 @@ const coachRequestSchema = z
       digest.transcript.length + (excerpts?.length ?? 0) <=
       CLOUD_TRANSCRIPT_CHARS,
   )
-  // An empty turn only for a paste without a draft.
-  .refine(
-    ({ kind, history }) =>
-      kind === "paste" || history.every((turn) => turn.content.length),
-  );
+  .refine(coachTurnsFilled);
 
 /**
  * Follow-up questions and reply help after a report, one turn per call. The

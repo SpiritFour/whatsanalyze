@@ -410,3 +410,36 @@ test("too quiet lately, but a long chat: the board stays, and the cards draw wha
     report.locator(".report-grid .badge", { hasText: "Messages a" }),
   ).toContainText(/\d+\s*→\s*1/);
 });
+
+test("switching to a saved reading without quotes does not crash the story", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(e.message));
+  await stubCallable(page, "analyzeChatAi", previewAfter);
+  await page.goto("/tools/ai-chat-analyzer/");
+  await read(page, "Get my free AI preview");
+
+  await stubCallable(page, "getCheckoutSession", {
+    mode: "subscription",
+    payment_status: "paid",
+    subscription: "sub_test123",
+    customer_details: { email: "test@example.com" },
+  });
+  await stubCallable(page, "verifySubscription", activeSubscription());
+  await stubCallable(page, "getAiAllowance", { remaining: 5, limit: 10 });
+  await stubCallable(page, "analyzeChatAi", fullAfter);
+  await page.goto(
+    `/subscribe?session_id=cs_test_subscription&from=${encodeURIComponent("/tools/ai-chat-analyzer/")}`,
+  );
+  await page.waitForURL((url) => url.pathname.includes("/ai-chat-analyzer"));
+  const report = page.locator("#ai-report");
+  const readings = report.locator(".library-readings__item");
+  await expect(readings).toHaveCount(2);
+  await expect(report.getByTestId("story-chat")).toBeVisible();
+
+  await readings.nth(1).click();
+  await expect(report.getByTestId("story-chat")).toHaveCount(0);
+  expect(errors.filter((e) => e.includes("messages"))).toEqual([]);
+});
