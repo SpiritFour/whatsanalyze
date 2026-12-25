@@ -494,7 +494,7 @@
       "you": "tu",
       "picture": {
         "askTitle": "Un'immagine della vostra chat per il finale?",
-        "askText": "Un'IA legge la tua chat e la disegna come un'illustrazione da condividere alla fine. Riceve solo estratti anonimizzati: i nomi diventano “Persona A”, numeri di telefono e link vengono rimossi. Vanno a OpenAI e non vengono conservati. Gratis.",
+        "askText": "Un'IA legge la tua chat e la disegna come un'illustrazione da condividere alla fine. Riceve solo estratti anonimizzati: i nomi diventano “Persona A”, numeri di telefono e link vengono rimossi. Vengono inviati a OpenAI. Gratis.",
         "yes": "Sì, disegnala",
         "no": "No, grazie",
         "drawing": "Sto disegnando la tua immagine…",

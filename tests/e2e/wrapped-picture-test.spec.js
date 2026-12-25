@@ -160,6 +160,12 @@ test.describe("Wrapped's picture test", () => {
       (await gaEvents(page)).find((e) => e.name === "wrapped_test_assigned")
         .params.arm,
     ).toBe("before");
+    // The question changed since (it no longer says the excerpts aren't
+    // stored), so they are asked again, with the new text, in their group.
+    const consent = page.getByTestId("picture-consent");
+    await expect(consent).toBeVisible();
+    await expect(consent).toContainText("They are sent to OpenAI.");
+    await expect(consent).not.toContainText("stored");
   });
 
   test("a visitor on a shared link carries its tag to Make yours and to their own upload", async ({
