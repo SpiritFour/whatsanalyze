@@ -509,6 +509,23 @@ export const MAX_COACH_CHARS = 1_000;
 export const MAX_COACH_REPLY_CHARS = 2_000;
 /** Turns kept per request, oldest dropped first. Odd, so it starts on the reader. */
 export const MAX_COACH_TURNS = 11;
+
+/** An empty turn is only a missing draft: a paste, or the reply to picked messages. */
+export const coachTurnsFilled = ({
+  kind,
+  replyTo,
+  history,
+}: {
+  kind: string;
+  replyTo?: string;
+  history: { content: string }[];
+}) =>
+  kind === "paste" ||
+  history.every(
+    (turn, i) =>
+      turn.content.length ||
+      (kind === "reply" && !!replyTo && i === history.length - 1),
+  );
 /** The counted facts about the whole chat: a few lines per person. */
 export const MAX_COACH_FACTS_CHARS = 4_000;
 

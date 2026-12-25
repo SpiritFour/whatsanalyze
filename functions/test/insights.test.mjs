@@ -10,6 +10,7 @@ import {
   buildPrompt,
   checkCitations,
   coachOutcome,
+  coachTurnsFilled,
   keepSentCites,
   placeMoments,
   sentMessageIds,
@@ -732,4 +733,12 @@ test("attachment styles are for two people only", () => {
     buildPrompt(group, "en").system,
     /Set every "attachment" to "none"/,
   );
+});
+
+test("a reply to picked messages needs no draft", () => {
+  const history = [{ content: "" }];
+  assert.ok(coachTurnsFilled({ kind: "paste", history }));
+  assert.ok(coachTurnsFilled({ kind: "reply", replyTo: "[m1] hi", history }));
+  assert.ok(!coachTurnsFilled({ kind: "reply", history }));
+  assert.ok(!coachTurnsFilled({ kind: "ask", replyTo: "[m1] hi", history }));
 });
