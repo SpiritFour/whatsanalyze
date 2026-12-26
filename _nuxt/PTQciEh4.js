@@ -1,0 +1,1 @@
+import{U as e,h as t}from"./DQMvVTeJ.js";import{t as n}from"./Dasr7J-4.js";var r={};function i(n,r){return e(),t(`hr`)}var a=Object.assign(n(r,[[`render`,i]]),{__name:`ProseHr`});export{a as default};

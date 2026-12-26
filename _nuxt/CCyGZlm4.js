@@ -1,1 +1,0 @@
-import{U as e,h as t,q as n}from"./C2vgeIat.js";import{t as r}from"./DksfgKrz.js";var i={};function a(r,i){return e(),t(`code`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseCode`});export{o as default};
