@@ -3,6 +3,7 @@
  * export from it, then the upload with the sample. Also the box's direct
  * file link, "Skip to upload", and the export help after a wrong file.
  */
+const JSZip = require("jszip");
 const { expect, gaEvents, test } = require("./fixtures");
 
 const CHAT =
@@ -32,6 +33,42 @@ test.describe("the upload flow", () => {
     expect(
       (await gaEvents(page)).find((e) => e.name === "file_parsed_error").params,
     ).toMatchObject({ error_code: "no_messages" });
+  });
+
+  test("opens a zip that Android hands over without its name's ending @mobile", async ({
+    page,
+  }) => {
+    // Picked from Drive or Files, Android often drops ".zip" and the type.
+    const zip = new JSZip();
+    zip.file("WhatsApp Chat with Morgan.txt", CHAT);
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "WhatsApp Chat with Morgan",
+      mimeType: "application/octet-stream",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await expect(page.locator("#chat")).toContainText("Found the file.");
+    const names = (await gaEvents(page)).map((e) => e.name);
+    expect(names).toContain("file_parsed_success");
+    expect(names).not.toContain("file_parsed_error");
+  });
+
+  test("says which kind of file failed, without its name", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "IMG-20261224-WA0001",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46]),
+    });
+    await expect(box(page)).toContainText("Wrong file format!");
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({
+      error_code: "unsupported_file_type",
+      file_type: "none|octet-stream|binary",
+    });
+    expect(JSON.stringify(events)).not.toContain("IMG-2026");
   });
 
   test("goes app → steps → upload and reads the picked file @mobile @ios", async ({

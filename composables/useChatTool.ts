@@ -7,7 +7,13 @@ import {
   TELEGRAM_FILE,
   TELEGRAM_HTML,
   TELEGRAM_JSON_REQUIRED,
+  UNSUPPORTED_FILE_TYPE,
 } from "~/utils/messengers/names";
+import {
+  hasChatEnding,
+  sniffFileKind,
+  withRecognizedName,
+} from "~/utils/fileKind";
 import { chooseChat } from "~/composables/useChatChooser";
 
 // The importers, JSZip and moment load once a chat is dropped, not with the
@@ -292,8 +298,18 @@ export async function parseChatFile(
     return { ...done(imported.messages), ...fromImport(imported) };
   }
 
+  // Android often hands over an export without its name's ending or a type.
+  fileOrText = await withRecognizedName(fileOrText);
   if (!isZipFile(fileOrText)) {
     if (META_HTML.test(fileOrText.name)) throw new Error(META_JSON_REQUIRED);
+    // A picture, voice note or PDF read as text finds no messages; say what
+    // it is. Only a file without a chat's name ending is looked into.
+    if (
+      !hasChatEnding(fileOrText.name) &&
+      (await sniffFileKind(fileOrText)) === "binary"
+    ) {
+      throw new Error(UNSUPPORTED_FILE_TYPE);
+    }
     const imported = await importChatText(await fileOrText.text(), {
       ...importOptions,
       sourcePath: fileOrText.webkitRelativePath || fileOrText.name,

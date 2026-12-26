@@ -56,7 +56,7 @@
           type="button"
           class="no-story__sample"
           :disabled="isLoading"
-          @click="loadSample('button')"
+          @click="openSample('button')"
         >
           <AppIcon name="mdi-play-circle-outline" size="18" />
           {{ t("uploadFlow.sampleWrapped") }}
@@ -65,7 +65,7 @@
           {{ t("upload.sampleFailed") }}
         </p>
       </div>
-      <WrappedStoryPreview @open="loadSample('cards', $event)" />
+      <WrappedStoryPreview @open="openSample('cards', $event)" />
     </div>
 
     <!-- "Make your own Wrapped" at the end of somebody else's story: the
@@ -569,6 +569,17 @@ watch(ownStory, (own, was) => {
   analyticsWrapped.resultsViewed("own_upload", ownArm.value, arrivalRef());
 });
 
+/**
+ * The sample, opened from the page without a story: it stays on this page,
+ * so its view is counted here, as the sample's, once the story is in.
+ */
+const openSample = async (
+  from: "button" | "cards",
+  card?: Parameters<typeof loadSample>[1],
+) => {
+  if (await loadSample(from, card)) analyticsWrapped.resultsViewed("sample");
+};
+
 onMounted(() => {
   // `arrivalRef`: the tag of the shared link this visit came in on, kept
   // as the app started (plugins/wrapped-share-ref.client.js). Sent only
@@ -578,6 +589,8 @@ onMounted(() => {
     storyOrigin({
       isShared: !!(buildSearchFromHash() || route.query.key),
       isSample: isSample.value,
+      // "No Wrapped yet": nobody saw a story, least of all their own.
+      isEmpty: !result.value,
     }),
     ownArm.value,
     arrivalRef(),

@@ -5,7 +5,9 @@
  * The example chat is John Doe and Jane Doe, 2021: John sends more, John
  * answers faster, and both have enough messages for an age and a role.
  */
+const fs = require("fs");
 const path = require("path");
+const JSZip = require("jszip");
 const {
   EXAMPLE_CHAT,
   expect,
@@ -65,6 +67,25 @@ test.describe("the Wrapped upload's analytics", () => {
       events.find((e) => e.name === "file_parsed_error").params,
     ).toMatchObject({ error_code: "unreadable_zip" });
     expect(JSON.stringify(events)).not.toContain("Jane");
+  });
+
+  test("opens a zip that Android hands over without its name's ending", async ({
+    page,
+  }) => {
+    const zip = new JSZip();
+    zip.file(
+      "WhatsApp Chat with Jane Doe.txt",
+      fs.readFileSync(EXAMPLE_CHAT, "utf8"),
+    );
+    await withoutWrappedAi(page);
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "WhatsApp Chat with Jane Doe",
+      mimeType: "application/octet-stream",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
   });
 
   test("does not count a file without messages as read", async ({ page }) => {
