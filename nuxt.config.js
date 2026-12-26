@@ -253,6 +253,10 @@ export default defineNuxtConfig({
       stripeUltraPriceId: local
         ? "price_1UmEci74KJ57kF2wv9vxSOQJ"
         : "price_1UmGgdL4rDqbYfloxQmBQxT2",
+      // Both plans paid once a year (PRO_YEARLY_PRICE_ID and
+      // ULTRA_YEARLY_PRICE_ID in functions/.env.*): Empty: /subscribe offers no yearly choice.
+      stripeYearlyPriceId: local ? "price_1Uqths74KJ57kF2whqHng5MJ" : "price_1UqtfIL4rDqbYflo6EOOjEMo",
+      stripeUltraYearlyPriceId: local ? "price_1Uqtht74KJ57kF2wcFQQLGZC" : "price_1UqtdeL4rDqbYfloycXdjoG0",
       // Where a share picture's page lives, so a link to a reading can show
       // the picture as its preview (functions/src/ai/sharePicture.ts). The
       // site itself is static and can't serve one per link (firebase.share.json).

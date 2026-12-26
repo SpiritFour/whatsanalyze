@@ -396,6 +396,13 @@ export default {
     planTier: "Accesso Pro",
     firstMonth: "primo mese",
     followOn: "poi {price} / mese",
+    billing: "Fatturazione",
+    monthly: "Mensile",
+    yearly: "Annuale",
+    yearlySave: "risparmi fino al {percent}%",
+    perYear: "per un anno",
+    yearlyNote:
+      "{month} al mese, il {percent}% in meno rispetto al pagamento mensile. Dopo l'anno, {price} al mese finché non disdici.",
     planLabel: "Piano",
     ultraTitle: "La nostra IA più potente",
     ultraText:

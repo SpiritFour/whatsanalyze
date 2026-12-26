@@ -286,6 +286,24 @@ test("only one verified direct payment with a fresh actionable warning, no refun
   assert.equal(await check(f), null);
 });
 
+test("a plan paid once a year is ours too", async () => {
+  for (const price of ["price_pro_year", "price_ultra_year"]) {
+    const f = warnedSale("subscription");
+    f.invoice.lines.data[0].pricing.price_details.price = price;
+    assert.equal((await check(f))?.price, price);
+  }
+});
+
+test("a yearly price sells its plan, and an empty id sells nothing", () => {
+  const { isYearlyPrice, planOfPrice } = require("../lib/stripe/common");
+  assert.equal(planOfPrice("price_ultra_year"), "ultra");
+  assert.equal(planOfPrice("price_pro_year"), "pro");
+  assert.equal(isYearlyPrice("price_pro_year"), true);
+  assert.equal(isYearlyPrice("price_ultra_year"), true);
+  assert.equal(isYearlyPrice("price_ultra"), false);
+  assert.equal(isYearlyPrice(""), false);
+});
+
 test("manual, split and mismatched subscription payments are ineligible", async () => {
   for (const change of [
     (f) => (f.invoice.billing_reason = "manual"),

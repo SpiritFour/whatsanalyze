@@ -171,6 +171,32 @@
           <span>{{ $t("subscribePage.fromPdfText") }}</span>
         </div>
 
+        <!-- Monthly first: its cheap first month is the main offer. -->
+        <fieldset v-if="yearlyOffered" class="billing-switch">
+          <legend class="sr-only">{{ $t("subscribePage.billing") }}</legend>
+          <label :class="{ 'is-selected': !yearly }">
+            <input
+              v-model="yearly"
+              type="radio"
+              :value="false"
+              class="sr-only"
+            />
+            {{ $t("subscribePage.monthly") }}
+          </label>
+          <label :class="{ 'is-selected': yearly }">
+            <input
+              v-model="yearly"
+              type="radio"
+              :value="true"
+              class="sr-only"
+            />
+            {{ $t("subscribePage.yearly") }}
+            <span class="billing-switch__save">{{
+              $t("subscribePage.yearlySave", { percent: proOffer.saving })
+            }}</span>
+          </label>
+        </fieldset>
+
         <!-- Pricing / Plan Tier Card -->
         <div class="apple-card highlight-card">
           <div class="plan-header">
@@ -179,11 +205,9 @@
               <h2 class="plan-name">WhatsAnalyze All-Access</h2>
             </div>
             <div class="plan-price">
-              <span class="amount">{{ introPrice }}</span>
-              <span class="interval">{{ $t("subscribePage.firstMonth") }}</span>
-              <div class="follow-on">
-                {{ $t("subscribePage.followOn", { price: subscriptionPrice }) }}
-              </div>
+              <span class="amount">{{ proOffer.amount }}</span>
+              <span class="interval">{{ proOffer.interval }}</span>
+              <div class="follow-on">{{ proOffer.followOn }}</div>
             </div>
           </div>
 
@@ -223,11 +247,9 @@
               <h2 class="plan-name">{{ $t("subscribePage.ultraTitle") }}</h2>
             </div>
             <div class="plan-price">
-              <span class="amount">{{ ultraIntroPrice }}</span>
-              <span class="interval">{{ $t("subscribePage.firstMonth") }}</span>
-              <div class="follow-on">
-                {{ $t("subscribePage.followOn", { price: ultraPrice }) }}
-              </div>
+              <span class="amount">{{ ultraOffer.amount }}</span>
+              <span class="interval">{{ ultraOffer.interval }}</span>
+              <div class="follow-on">{{ ultraOffer.followOn }}</div>
             </div>
           </div>
           <p class="card-subtext">
@@ -359,15 +381,20 @@ import {
   ULTRA_INTRO_PRICE,
   ULTRA_PRICE,
   ULTRA_UPGRADE_PRICE,
+  ULTRA_YEARLY_PRICE,
+  YEARLY_PRICE,
   formatPrice,
+  yearlySavingPercent,
 } from "~/utils/pricing";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { AI_CARD_COUNT } from "~/utils/wrapped/aiCards";
 import {
   analyticsEcommerce,
   ITEM_PRO_SUBSCRIPTION,
+  ITEM_PRO_YEARLY,
   ITEM_ULTRA_SUBSCRIPTION,
   ITEM_ULTRA_UPGRADE,
+  ITEM_ULTRA_YEARLY,
 } from "~/composables/useAnalytics";
 const ORIGIN_KEY = "whatsanalyze_subscribe_from";
 
@@ -447,6 +474,8 @@ export default {
       subscriptionId: "",
       loading: false,
       isCheckoutLoading: false,
+      /** Billed once a year instead of monthly. */
+      yearly: false,
       error: "",
       /** Why a link from an email or a checkout return did not let them in. */
       linkError: "",
@@ -468,20 +497,25 @@ export default {
     subscriptionStore() {
       return useSubscriptionStore();
     },
-    introPrice() {
-      return formatPrice(INTRO_PRICE, this.$i18n.locale);
+    /** Both plans or neither, so the switch means the same on each card. */
+    yearlyOffered() {
+      const { stripeYearlyPriceId, stripeUltraYearlyPriceId } =
+        this.$config.public;
+      return Boolean(
+        stripeYearlyPriceId && (stripeUltraYearlyPriceId || !this.ultraOffered),
+      );
     },
-    subscriptionPrice() {
-      return formatPrice(SUBSCRIPTION_PRICE, this.$i18n.locale);
+    proOffer() {
+      return this.offer(INTRO_PRICE, SUBSCRIPTION_PRICE, YEARLY_PRICE);
+    },
+    ultraOffer() {
+      return this.offer(ULTRA_INTRO_PRICE, ULTRA_PRICE, ULTRA_YEARLY_PRICE);
     },
     ultraOffered() {
       return Boolean(useRuntimeConfig().public.stripeUltraPriceId);
     },
     ultraPrice() {
       return formatPrice(ULTRA_PRICE, this.$i18n.locale);
-    },
-    ultraIntroPrice() {
-      return formatPrice(ULTRA_INTRO_PRICE, this.$i18n.locale);
     },
     ultraUpgradePrice() {
       return formatPrice(ULTRA_UPGRADE_PRICE, this.$i18n.locale);
@@ -502,6 +536,10 @@ export default {
       return this.canUpgrade ? ITEM_ULTRA_UPGRADE : ITEM_ULTRA_SUBSCRIPTION;
     },
     canUpgrade() {
+      // Not for a year paid ahead: the Ultra month would replace it, and the
+      // rest of the year would be lost (one subscription per customer).
+      const paidUntil = new Date(this.subscriptionStore.getExpiresAt || 0);
+      if (paidUntil - Date.now() > 40 * 86400000) return false;
       return (
         this.ultraOffered &&
         !this.subscriptionStore.isUltra &&
@@ -638,6 +676,30 @@ export default {
     this.stopBackListener?.();
   },
   methods: {
+    /** How a plan's card quotes its price, for the billing chosen. */
+    offer(intro, monthly, yearly) {
+      const price = (amount) => formatPrice(amount, this.$i18n.locale);
+      const saving = yearlySavingPercent(yearly, monthly, intro);
+      return this.yearly
+        ? {
+            saving,
+            amount: price(yearly),
+            interval: this.$t("subscribePage.perYear"),
+            followOn: this.$t("subscribePage.yearlyNote", {
+              month: price(yearly / 12),
+              percent: saving,
+              price: price(monthly),
+            }),
+          }
+        : {
+            saving,
+            amount: price(intro),
+            interval: this.$t("subscribePage.firstMonth"),
+            followOn: this.$t("subscribePage.followOn", {
+              price: price(monthly),
+            }),
+          };
+    },
     formatDate(dateString) {
       if (!dateString) return "";
       return new Date(dateString).toLocaleDateString(this.$i18n.locale, {
@@ -662,8 +724,10 @@ export default {
           checkoutType: "subscription",
           source: "subscribe_page",
           sourcePage: this.origin,
+          item: this.yearly ? ITEM_PRO_YEARLY : ITEM_PRO_SUBSCRIPTION,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
+              yearly: this.yearly,
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
               cancelUrl: `${returnPath}?canceled=true${from}`,
               sourcePage,
@@ -690,14 +754,18 @@ export default {
               subscriptionId: this.subscriptionStore.getSubscriptionId,
             }
           : {};
+        // The upgrade box only offers the monthly price.
+        const yearly = this.yearly && !upgrade;
+        const item = yearly ? ITEM_ULTRA_YEARLY : ITEM_ULTRA_SUBSCRIPTION;
         await goToCheckout({
           checkoutType: "subscription",
           source: upgrade ? "ultra_upgrade" : "subscribe_page_ultra",
           sourcePage: this.origin,
-          item: upgrade ? ITEM_ULTRA_UPGRADE : ITEM_ULTRA_SUBSCRIPTION,
+          item: upgrade ? ITEM_ULTRA_UPGRADE : item,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               plan: "ultra",
+              yearly,
               ...login,
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}`,
               cancelUrl: `${returnPath}?canceled=true`,
@@ -1015,6 +1083,46 @@ export default {
   padding: 12px 16px;
   font-size: 0.95rem;
   text-align: center;
+}
+
+.billing-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 1.25rem;
+  border: 0;
+  border-radius: 14px;
+  background: #e5e7eb;
+}
+
+.billing-switch label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: 11px;
+  text-align: center;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.billing-switch label.is-selected {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.billing-switch label:focus-within {
+  outline: 2px solid #21a68d;
+}
+
+.billing-switch__save {
+  display: block;
+  font-size: 0.82rem;
+  color: #1b8a73;
 }
 
 .plan-price .follow-on {

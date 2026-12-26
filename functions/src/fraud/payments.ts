@@ -2,7 +2,9 @@ import type Stripe from "stripe";
 import {
   oneTimePriceId,
   proPriceId,
+  proYearlyPriceId,
   ultraPriceId,
+  ultraYearlyPriceId,
   validateOrigin,
 } from "../stripe/common";
 
@@ -72,7 +74,9 @@ function supportedPrice(
   if (mode === "payment") return price === oneTimePriceId.value();
   return (
     mode === "subscription" &&
-    (price === proPriceId.value() || price === ultraPriceId.value())
+    [proPriceId, ultraPriceId, proYearlyPriceId, ultraYearlyPriceId].some(
+      (id) => id.value() === price,
+    )
   );
 }
 

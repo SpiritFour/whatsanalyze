@@ -15,6 +15,8 @@ Object.assign(process.env, {
   ONE_TIME_PRICE_ID: "price_pdf",
   PRO_PRICE_ID: "price_pro",
   ULTRA_PRICE_ID: "price_ultra",
+  PRO_YEARLY_PRICE_ID: "price_pro_year",
+  ULTRA_YEARLY_PRICE_ID: "price_ultra_year",
   EMAIL_BASE_URL: origin,
   ALLOWED_ORIGINS: origin,
   SEND_CONFIRMATION_EMAIL: "true",

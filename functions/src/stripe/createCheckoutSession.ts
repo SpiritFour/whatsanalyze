@@ -5,10 +5,12 @@ import {
   introCouponId,
   oneTimePriceId,
   proPriceId,
+  proYearlyPriceId,
   stripeSecretKey,
   ultraIntroCouponId,
   ultraPriceId,
   ultraUpgradeCouponId,
+  ultraYearlyPriceId,
   validateOrigin,
 } from "./common";
 import { lookupSubscription } from "./verifySubscription";
@@ -20,6 +22,8 @@ interface CreateCheckoutSessionRequest {
   mode?: "subscription" | "payment";
   /** Which subscription; Pro unless "ultra". */
   plan?: "pro" | "ultra";
+  /** Paid once a year instead of every month. */
+  yearly?: boolean;
   /**
    * A Pro subscriber's login, for Ultra's upgrade price. Checked here; the
    * Pro subscription then ends with its paid month (webhook.ts).
@@ -52,12 +56,17 @@ export const createCheckoutSession = onCall(
     // this endpoint, and access is granted per paid invoice regardless of what
     // was paid, so a caller picking the price picks what Pro costs.
     const ultra = mode === "subscription" && data.plan === "ultra";
-    const price =
-      mode === "payment"
-        ? oneTimePriceId.value()
-        : ultra
-          ? ultraPriceId.value()
-          : proPriceId.value();
+    const yearly = mode === "subscription" && data.yearly === true;
+    const subscriptionPrice = yearly
+      ? ultra
+        ? ultraYearlyPriceId
+        : proYearlyPriceId
+      : ultra
+        ? ultraPriceId
+        : proPriceId;
+    const price = (
+      mode === "payment" ? oneTimePriceId : subscriptionPrice
+    ).value();
 
     if (!price) {
       logger.error("No price configured for checkout mode", { mode });
@@ -75,8 +84,9 @@ export const createCheckoutSession = onCall(
     // not applied by Checkout — it only supports free trials via trial_end —
     // so the advertised intro month is a first-invoice coupon on the full
     // price. Renewals then bill the full price as a normal subscription_cycle.
+    // The coupons are for a first month, so a year never gets one.
     let introCoupon =
-      mode === "subscription"
+      mode === "subscription" && !yearly
         ? (ultra ? ultraIntroCouponId : introCouponId).value().trim()
         : "";
 
@@ -85,6 +95,7 @@ export const createCheckoutSession = onCall(
     let customer: string | undefined;
     if (
       ultra &&
+      !yearly &&
       typeof data.email === "string" &&
       typeof data.subscriptionId === "string"
     ) {
@@ -95,7 +106,7 @@ export const createCheckoutSession = onCall(
       }
     }
 
-    if (mode === "subscription" && !introCoupon) {
+    if (mode === "subscription" && !yearly && !introCoupon) {
       logger.error(
         "INTRO_COUPON_ID is not set: subscribing at full price while the site advertises a reduced first month.",
       );

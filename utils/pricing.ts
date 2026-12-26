@@ -37,6 +37,23 @@ export const ULTRA_PRICE = 29.99;
 export const ULTRA_INTRO_PRICE = 9.99;
 export const ULTRA_UPGRADE_PRICE = 4.99;
 
+/**
+ * Pro and Ultra paid for a year, then monthly at the prices above: PRO_YEARLY_PRICE_ID, ULTRA_YEARLY_PRICE_ID.
+ * No first-month coupon applies.
+ */
+export const YEARLY_PRICE = 39.99;
+export const ULTRA_YEARLY_PRICE = 149.99;
+
+/**
+ * What a year saves on twelve months paid monthly, whose first is the cheaper
+ * intro month: the saving a new customer really has. Rounded down.
+ */
+export const yearlySavingPercent = (
+  yearly: number,
+  monthly: number,
+  intro: number,
+): number => Math.floor((1 - yearly / (intro + 11 * monthly)) * 100);
+
 /** Rounded from the real prices, so the badge cannot drift from them. */
 export const ONE_TIME_DISCOUNT_PERCENT = Math.round(
   (1 - ONE_TIME_PRICE / ONE_TIME_LIST_PRICE) * 100,
