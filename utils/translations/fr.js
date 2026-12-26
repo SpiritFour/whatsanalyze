@@ -675,6 +675,8 @@ export default {
     "Il n'existe actuellement aucun moyen simple de transférer vos chats entre les systèmes d'exploitation. Le plus simple est d'archiver les chats que vous souhaitez conserver au format PDF et d'en recommencer un nouveau.",
   fileWrong:
     "<strong>Mauvais format de ficher !</strong> <br />\n          Formats autorisés <strong>.txt</strong> or<strong>.zip</strong> \n          que vous obtenez lorsque vous exportez votre chat!",
+  shareTargetMissing:
+    "<strong>La discussion partagée n'est pas arrivée.</strong> <br />Partagez-la à nouveau depuis WhatsApp ou importez ici le fichier <strong>.txt</strong> ou <strong>.zip</strong> exporté.",
   fileDrop: "Déposez votre fichier maintenant !",
   fileDone: "<strong>C'est fait!</strong> Regardez votre analyse ci-dessous.",
   fileSuccess:

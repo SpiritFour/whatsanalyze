@@ -978,6 +978,8 @@ export default {
     "目前沒有簡單的方法可以在兩種作業系統之間轉移聊天。最簡單的做法是將你想保留的聊天封存為 PDF，然後重新開始。",
   fileWrong:
     "<strong>檔案格式錯誤！</strong> <br />\n          請上傳你匯出聊天時取得的 <strong>.txt</strong> 或 <strong>.zip</strong> 檔案！",
+  shareTargetMissing:
+    "<strong>分享的聊天沒有送達。</strong> <br />請從 WhatsApp 再分享一次，或在這裡上傳匯出的 <strong>.txt</strong> 或 <strong>.zip</strong> 檔案。",
   fileDrop: "現在放開即可上傳檔案！",
   fileDone: "<strong>完成！</strong>請查看下方的分析結果。",
   fileSuccess: "<strong>拖曳</strong>或<strong>選擇</strong>",

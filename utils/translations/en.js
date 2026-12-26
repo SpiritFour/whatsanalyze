@@ -1052,6 +1052,8 @@ export default {
     "There is currently no easy way to transfer your chats between the operating systems, the easiest is to archive your chats you would like to keep as PDF and start new.",
   fileWrong:
     "<strong>Wrong file format!</strong> <br />\n          Please upload the <strong>.txt</strong> or<strong>.zip</strong> file\n          you get when exporting your chat!",
+  shareTargetMissing:
+    "<strong>The shared chat didn't arrive.</strong> <br />Share it from WhatsApp once more, or upload the exported <strong>.txt</strong> or <strong>.zip</strong> file here.",
   fileDrop: "Drop file now!",
   fileDone: "<strong>Done!</strong> Look at your analysis below.",
   fileSuccess: "<strong>Drag</strong> or <strong>select</strong>",

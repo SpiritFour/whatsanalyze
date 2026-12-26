@@ -53,6 +53,10 @@ import {
   saveUpload,
 } from "~/utils/uploadStore";
 
+// No files came with a share into the installed app. (Also the analytics
+// error code, as it has always been.)
+const SHARED_FILE_MISSING = "_undefined_shared_file";
+
 export default {
   name: "FileHandler",
   props: {
@@ -130,6 +134,17 @@ export default {
       }
     },
     /**
+     * A chat shared into the installed app (pages/pwa-results.vue): the box
+     * shows it is busy while the service worker hands the files over, so the
+     * visitor never sees an empty upload box in between.
+     */
+    async receiveShared(filesPromise) {
+      this.processing = true;
+      this.wrongFile = false;
+      const files = await filesPromise.catch(() => []);
+      return this.processFileList(files, true);
+    },
+    /**
      * Parsing happens in composables/useChatTool, which is also what the
      * /tools pages use — one answer to what a WhatsApp export contains,
      * whichever box the file was dropped into.
@@ -152,7 +167,7 @@ export default {
       this.wrongFile = false;
       this.fileErrorKey = "fileWrong";
 
-      if (!files.length) return this.showErrorMessage("_undefined_shared_file");
+      if (!files.length) return this.showErrorMessage(SHARED_FILE_MISSING);
 
       const multiple = shared || files.length > 1;
       if (!multiple) {
@@ -245,11 +260,13 @@ export default {
     showErrorMessage(text = undefined) {
       this.wrongFile = true;
       this.fileErrorKey =
-        text === META_JSON_REQUIRED
-          ? "metaJsonRequired"
-          : text === TELEGRAM_JSON_REQUIRED
-            ? "telegramJsonRequired"
-            : "fileWrong";
+        text === SHARED_FILE_MISSING
+          ? "shareTargetMissing"
+          : text === META_JSON_REQUIRED
+            ? "metaJsonRequired"
+            : text === TELEGRAM_JSON_REQUIRED
+              ? "telegramJsonRequired"
+              : "fileWrong";
       this.processing = false;
       this.isSuccess = false;
       const errorCode = text ? String(text).replace(/\s+/g, "_") : "unknown";

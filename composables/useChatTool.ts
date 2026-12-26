@@ -384,7 +384,11 @@ export async function parseSharedFiles(
   fileList: FileList | File[],
 ): Promise<ParsedChat> {
   const startTime = performance.now();
-  const files = Array.from(fileList);
+  // Android can share the chat file without its ".txt": named by its content,
+  // importFiles finds it among the media. Pictures and named files stay as they are.
+  const files = await Promise.all(
+    Array.from(fileList).map((file) => withRecognizedName(file)),
+  );
 
   if (files.length === 1) return parseChatFile(files[0]);
   const { importFiles } = await importer();
