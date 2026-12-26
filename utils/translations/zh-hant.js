@@ -369,6 +369,13 @@ export default {
     planTier: "Pro 權限",
     firstMonth: "第一個月",
     followOn: "之後每月 {price}",
+    billing: "付款週期",
+    monthly: "月繳",
+    yearly: "年繳",
+    yearlySave: "最多省 {percent}%",
+    perYear: "/ 一年",
+    yearlyNote:
+      "相當於每月 {month}，比月繳省 {percent}%。一年後每月 {price}，直到你取消為止。",
     planLabel: "方案",
     ultraTitle: "我們最強大的 AI",
     ultraText:

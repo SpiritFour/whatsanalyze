@@ -28,10 +28,25 @@ export const ultraUpgradeCouponId = defineString("ULTRA_UPGRADE_COUPON_ID", {
   default: "",
 });
 
+// The same plans paid once a year, at full price: no coupon applies
+// (YEARLY_PRICE, ULTRA_YEARLY_PRICE in utils/pricing.ts). Empty: not sold.
+export const proYearlyPriceId = defineString("PRO_YEARLY_PRICE_ID", {
+  default: "",
+});
+export const ultraYearlyPriceId = defineString("ULTRA_YEARLY_PRICE_ID", {
+  default: "",
+});
+
 export type Plan = "pro" | "ultra";
 /** The plan a subscription's price sells. Anything that isn't Ultra is Pro. */
 export const planOfPrice = (priceId?: string | null): Plan =>
-  priceId && priceId === ultraPriceId.value() ? "ultra" : "pro";
+  priceId &&
+  [ultraPriceId.value(), ultraYearlyPriceId.value()].includes(priceId)
+    ? "ultra"
+    : "pro";
+export const isYearlyPrice = (priceId?: string | null): boolean =>
+  !!priceId &&
+  [proYearlyPriceId.value(), ultraYearlyPriceId.value()].includes(priceId);
 export const appName = defineString("APP_NAME");
 const allowedOrigins = defineString("ALLOWED_ORIGINS");
 

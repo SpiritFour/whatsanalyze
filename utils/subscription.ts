@@ -63,21 +63,30 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   sourcePage?: string;
   /** Ultra instead of Pro; with a Pro login, at the upgrade price. */
   plan?: "pro" | "ultra";
+  /** Paid once a year instead of every month. */
+  yearly?: boolean;
   email?: string;
   subscriptionId?: string;
 }): Promise<string | undefined> => {
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
-  const defaultPriceId = isOneTime
-    ? config.public.stripeOneTimePriceId
-    : options?.plan === "ultra"
+  const ultra = options?.plan === "ultra";
+  const subscriptionPriceId = options?.yearly
+    ? ultra
+      ? config.public.stripeUltraYearlyPriceId
+      : config.public.stripeYearlyPriceId
+    : ultra
       ? config.public.stripeUltraPriceId
       : config.public.stripePriceId;
+  const defaultPriceId = isOneTime
+    ? config.public.stripeOneTimePriceId
+    : subscriptionPriceId;
 
   const response = await createCheckoutSession({
     priceId: options?.priceId || defaultPriceId,
     mode: options?.mode || "subscription",
     plan: options?.plan,
+    yearly: options?.yearly,
     email: options?.email,
     subscriptionId: options?.subscriptionId,
     successUrl: options?.successUrl,

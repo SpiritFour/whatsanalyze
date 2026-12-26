@@ -388,6 +388,13 @@ export default {
     planTier: "Proアクセス",
     firstMonth: "初月",
     followOn: "その後は月額{price}",
+    billing: "お支払い",
+    monthly: "月払い",
+    yearly: "年払い",
+    yearlySave: "最大{percent}%お得",
+    perYear: "/ 1年間",
+    yearlyNote:
+      "月あたり{month}、月払いより{percent}%お得。1年後は、解約するまで月額{price}です。",
     planLabel: "プラン",
     ultraTitle: "最も高性能なAI",
     ultraText:

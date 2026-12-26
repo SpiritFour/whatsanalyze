@@ -380,6 +380,13 @@ export default {
     planTier: "גישת Pro",
     firstMonth: "החודש הראשון",
     followOn: "ואז {price} לחודש",
+    billing: "חיוב",
+    monthly: "חודשי",
+    yearly: "שנתי",
+    yearlySave: "עד {percent}% חיסכון",
+    perYear: "לשנה אחת",
+    yearlyNote:
+      "{month} לחודש, {percent}% פחות מתשלום חודשי. אחרי השנה, {price} לחודש עד לביטול.",
     planLabel: "תוכנית",
     ultraTitle: "ה-AI החזק ביותר שלנו",
     ultraText:

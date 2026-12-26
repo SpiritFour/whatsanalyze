@@ -126,6 +126,52 @@ test.describe("starting a checkout", () => {
     ]);
   });
 
+  test.describe("with yearly prices set up", () => {
+    // Offered only with Stripe's price ids, so the test brings its own.
+    test.beforeEach(({ page }) =>
+      page.route(/\/subscribe\/?$/, async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text())
+          .replace(/stripeYearlyPriceId:"\w*"/, 'stripeYearlyPriceId:"p_y"')
+          .replace(
+            /stripeUltraYearlyPriceId:"\w*"/,
+            'stripeUltraYearlyPriceId:"u_y"',
+          );
+        await route.fulfill({ response, body });
+      }),
+    );
+
+    for (const [button, plan, priceId, item, value] of [
+      ["Subscribe Now", null, "p_y", "pro_subscription_yearly", 39.99],
+      ["Get Ultra", "ultra", "u_y", "ultra_subscription_yearly", 149.99],
+    ]) {
+      test(`sells a year from "${button}" @mobile`, async ({ page }) => {
+        const checkout = await stubStripeCheckout(page);
+        const events = await recordEvents(page);
+        await page.goto("/subscribe/");
+        const price = page.locator(".highlight-card .plan-price");
+        // Monthly stays the first offer.
+        await expect(price).toContainText("€4.99");
+        await page.getByText("Yearly", { exact: false }).first().click();
+        await expect(price.locator(".amount")).toHaveText("€39.99");
+        await expect(price).toContainText("€3.33 a month");
+        await expect(price).toContainText("After the year, €9.99 a month");
+
+        await page.getByRole("button", { name: button }).click();
+        await expect(page).toHaveURL(STRIPE_CHECKOUT);
+        const { data } = checkout[0].postDataJSON();
+        expect(data).toMatchObject({ priceId, yearly: true });
+        expect(data.plan).toBe(plan);
+        await expect
+          .poll(() => events.map((e) => e.name))
+          .toContain("begin_checkout");
+        const { params } = events.find((e) => e.name === "begin_checkout");
+        expect(params.items[0].item_id).toBe(item);
+        expect(params.value).toBe(value);
+      });
+    }
+  });
+
   test("can be started again after coming back from Stripe with the back gesture @mobile", async ({
     page,
   }) => {

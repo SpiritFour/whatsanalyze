@@ -395,6 +395,13 @@ export default {
     planTier: "Pro-Zugang",
     firstMonth: "erster Monat",
     followOn: "danach {price} / Monat",
+    billing: "Abrechnung",
+    monthly: "Monatlich",
+    yearly: "Jährlich",
+    yearlySave: "bis zu {percent} % sparen",
+    perYear: "für ein Jahr",
+    yearlyNote:
+      "{month} im Monat, {percent} % weniger als bei monatlicher Zahlung. Nach dem Jahr {price} im Monat, bis du kündigst.",
     planLabel: "Tarif",
     ultraTitle: "Unsere stärkste KI",
     ultraText:

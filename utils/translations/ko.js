@@ -384,6 +384,13 @@ export default {
     planTier: "Pro 이용권",
     firstMonth: "첫 달",
     followOn: "그다음부터 월 {price}",
+    billing: "결제 주기",
+    monthly: "월간",
+    yearly: "연간",
+    yearlySave: "최대 {percent}% 할인",
+    perYear: "/ 1년",
+    yearlyNote:
+      "한 달 {month}꼴로, 매달 결제할 때보다 {percent}% 저렴해요. 1년이 지나면 해지할 때까지 월 {price}이에요.",
     planLabel: "플랜",
     ultraTitle: "가장 뛰어난 AI",
     ultraText:

@@ -4,9 +4,12 @@ import Stripe from "stripe";
 import * as logger from "firebase-functions/logger";
 import {
   getStripe,
+  isYearlyPrice,
   planOfPrice,
+  proPriceId,
   stripeSecretKey,
   stripeWebhookSecret,
+  ultraPriceId,
   type Plan,
 } from "./common";
 import {
@@ -16,12 +19,12 @@ import {
 } from "../mail";
 import { db } from "../firebase";
 import { paidUntil, periodEnd } from "./paidUntil";
+import { continueMonthly, endWithPeriod } from "./yearThenMonthly";
 import { handleWarning } from "../fraud/warnings";
 import { reconcileRefund } from "../fraud/outcomes";
 import {
   ITEM_FULL_PDF,
-  ITEM_PRO_SUBSCRIPTION,
-  ITEM_ULTRA_SUBSCRIPTION,
+  subscriptionItem,
   gaApiSecret,
   invoiceBillingReason,
   sendPurchaseEvent,
@@ -203,10 +206,10 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
     // reduced price and the renewals as the full one.
     amountMinorUnits: invoice.amount_paid,
     currency: invoice.currency,
-    item:
-      invoicePlan(invoice) === "ultra"
-        ? ITEM_ULTRA_SUBSCRIPTION
-        : ITEM_PRO_SUBSCRIPTION,
+    item: subscriptionItem(
+      invoicePlan(invoice),
+      isYearlyPrice(invoicePrice(invoice)),
+    ),
     metadata,
     billingReason: invoiceBillingReason(invoice.billing_reason),
   });
@@ -272,11 +275,14 @@ function summarizeBilling(invoice: Stripe.Invoice): SubscriptionBilling {
   };
 }
 
-/** The plan an invoice bills, by the price on its subscription line. */
-function invoicePlan(invoice: Stripe.Invoice): Plan {
+/** The price on an invoice's subscription line. */
+function invoicePrice(invoice: Stripe.Invoice): string | undefined {
   const price = invoice.lines?.data?.[0]?.pricing?.price_details?.price;
-  return planOfPrice(typeof price === "string" ? price : price?.id);
+  return typeof price === "string" ? price : price?.id;
 }
+
+const invoicePlan = (invoice: Stripe.Invoice): Plan =>
+  planOfPrice(invoicePrice(invoice));
 
 /**
  * A Pro subscriber who bought Ultra keeps Pro to the end of the month they
@@ -291,9 +297,7 @@ async function endOtherSubscriptions(customer: Customer) {
   for (const subscription of data) {
     if (subscription.id === customer.subscriptionId) continue;
     if (subscription.cancel_at_period_end) continue;
-    await stripe.subscriptions.update(subscription.id, {
-      cancel_at_period_end: true,
-    });
+    await endWithPeriod(stripe, subscription);
     logger.info("Ended the subscription Ultra replaces", {
       customerId: customer.id,
       subscriptionId: subscription.id,
@@ -347,6 +351,15 @@ export async function handleInvoiceForSubscription(
     if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
       await endOtherSubscriptions(customer);
     }
+    const billing = summarizeBilling(invoice);
+    if (isYearlyPrice(invoicePrice(invoice))) {
+      const stripe = getStripe();
+      const monthly = (plan === "ultra" ? ultraPriceId : proPriceId).value();
+      await continueMonthly(stripe, customer.subscriptionId, monthly);
+      // The mail names what is charged next: the month after the year.
+      const { unit_amount } = await stripe.prices.retrieve(monthly);
+      billing.renewalAmountCents = unit_amount ?? billing.renewalAmountCents;
+    }
 
     logger.info("✅ Customer persisted to Firestore", {
       id: customer.id,
@@ -354,10 +367,7 @@ export async function handleInvoiceForSubscription(
     });
     if (sendSubscriptionConfirmationMail) {
       // Send subscription confirmation email
-      await sendSubscriptionConfirmationEmail(
-        customer,
-        summarizeBilling(invoice),
-      );
+      await sendSubscriptionConfirmationEmail(customer, billing);
     }
   } else {
     logger.warn("Was not able to extract customer from invoice.");

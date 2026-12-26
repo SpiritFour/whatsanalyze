@@ -384,6 +384,13 @@ export default {
     planTier: "Pro एक्सेस",
     firstMonth: "पहला महीना",
     followOn: "फिर {price} / महीना",
+    billing: "बिलिंग",
+    monthly: "मासिक",
+    yearly: "सालाना",
+    yearlySave: "{percent}% तक की बचत",
+    perYear: "एक साल के लिए",
+    yearlyNote:
+      "{month} प्रति माह, हर महीने भुगतान करने से {percent}% कम। साल पूरा होने के बाद, रद्द करने तक {price} प्रति माह।",
     planLabel: "प्लान",
     ultraTitle: "हमारा सबसे सक्षम AI",
     ultraText:

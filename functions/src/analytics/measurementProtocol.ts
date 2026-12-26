@@ -21,6 +21,15 @@ export const ITEM_ULTRA_SUBSCRIPTION = {
   name: "WhatsAnalyze Ultra Subscription",
 };
 
+/** A year is its own item, as in the browser's events (useAnalytics.ts). */
+export const subscriptionItem = (plan: "pro" | "ultra", yearly: boolean) => {
+  const item =
+    plan === "ultra" ? ITEM_ULTRA_SUBSCRIPTION : ITEM_PRO_SUBSCRIPTION;
+  return yearly
+    ? { id: `${item.id}_yearly`, name: `${item.name} (yearly)` }
+    : item;
+};
+
 export interface PurchaseEvent {
   /** Stripe id of what was paid — the invoice or the checkout session. */
   transactionId: string;

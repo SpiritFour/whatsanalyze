@@ -17,6 +17,8 @@ import {
   ONE_TIME_PRICE,
   ULTRA_INTRO_PRICE,
   ULTRA_UPGRADE_PRICE,
+  ULTRA_YEARLY_PRICE,
+  YEARLY_PRICE,
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
 
@@ -170,6 +172,19 @@ export const ITEM_ULTRA_UPGRADE: AnalyticsItem = {
   ...ITEM_ULTRA_SUBSCRIPTION,
   price: ULTRA_UPGRADE_PRICE,
 };
+
+/** A plan paid once a year, as the webhook's `purchase` names it too. */
+const yearlyItem = (item: AnalyticsItem, price: number): AnalyticsItem => ({
+  ...item,
+  item_id: `${item.item_id}_yearly`,
+  item_name: `${item.item_name} (yearly)`,
+  price,
+});
+export const ITEM_PRO_YEARLY = yearlyItem(ITEM_PRO_SUBSCRIPTION, YEARLY_PRICE);
+export const ITEM_ULTRA_YEARLY = yearlyItem(
+  ITEM_ULTRA_SUBSCRIPTION,
+  ULTRA_YEARLY_PRICE,
+);
 
 export type ContentGroup = string;
 

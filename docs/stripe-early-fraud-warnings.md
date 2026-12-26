@@ -34,7 +34,8 @@ Customer requests remain manual. A warning never cancels a subscription.
    [PaymentIntent](https://docs.stripe.com/api/radar/early_fraud_warnings/object?api-version=2025-11-17.clover)
    goes to review. Verify the existing `STRIPE_SECRET_KEY`,
    `STRIPE_WEBHOOK_SECRET`, `GA_API_SECRET`, `APP_NAME`, `ALLOWED_ORIGINS`,
-   `ONE_TIME_PRICE_ID`, `PRO_PRICE_ID` and, if offered, `ULTRA_PRICE_ID`.
+   `ONE_TIME_PRICE_ID`, `PRO_PRICE_ID` and, if offered, `ULTRA_PRICE_ID`,
+   `PRO_YEARLY_PRICE_ID` and `ULTRA_YEARLY_PRICE_ID`.
    Confirm read access to the account, warnings, Checkout sessions,
    invoices, [invoice payments](https://docs.stripe.com/api/invoice-payment/list),
    PaymentIntents, charges, refunds and disputes, plus refund creation.
