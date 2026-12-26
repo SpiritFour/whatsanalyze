@@ -1498,8 +1498,9 @@ test.describe("tools and navigation", () => {
     // The support links share the class, so the products are only the ones in
     // the bar that carries the label.
     const nav = page.locator(".site-header__nav[aria-label='Products']");
-    // The two products you are not in, as plain links rather than a dropdown.
-    await expect(nav.locator("a")).toHaveCount(2);
+    // All three products, as plain links rather than a dropdown, the same
+    // on every page (whatsanalyze-internal#170).
+    await expect(nav.locator("a")).toHaveCount(3);
     await expect(page.locator(".site-header__dropdown")).toHaveCount(0);
     // A "start the analyzer" button on the analyzer itself is not a call to
     // action — the homepage header has none.
@@ -1509,10 +1510,12 @@ test.describe("tools and navigation", () => {
     await page.waitForURL(/.*\/tools\/$/);
     await expect(page.locator(".tools-directory")).toBeVisible();
 
-    // The product you are in drops out of the bar and the analyzer takes its
-    // slot, so there are always two ways on to the other two.
-    await expect(nav.locator("a")).toHaveCount(2);
-    await expect(nav.locator("a[href='/tools/']")).toHaveCount(0);
+    // The product you are in stays in the bar, marked as the current page.
+    await expect(nav.locator("a")).toHaveCount(3);
+    await expect(nav.locator("a[href='/tools/']")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     await expect(nav.locator("a[href='/']")).toHaveCount(1);
 
     await nav.locator("a[href='/wrapped/']").click();
