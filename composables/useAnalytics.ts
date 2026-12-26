@@ -976,6 +976,8 @@ export const analyticsTools = {
       | "wrapped"
       // The home page's feature row: to its charts section
       | "charts"
+      // The home page's feature row in late December: New Year's resolutions
+      | "new_year"
       // What should I reply?: its whole-chat mode, and the chat open from
       // earlier offered in paste mode
       | "whole_chat"
@@ -983,11 +985,14 @@ export const analyticsTools = {
       | "other",
     /** The AI preview test's group, for a subscribe from a preview. */
     arm?: string | null,
+    /** What it was clicked from, e.g. "newyear": the Pro-only question's gate. */
+    from?: string,
   ) {
     trackEvent("tool_cta_click", {
       tool_name: toolName,
       cta_type: ctaType,
       arm: arm ?? undefined,
+      from,
     });
   },
 };

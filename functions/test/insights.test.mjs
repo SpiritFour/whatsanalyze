@@ -12,6 +12,9 @@ import {
   coachOutcome,
   coachTurnsFilled,
   keepSentCites,
+  newYearInsightsSchema,
+  insightsSchema,
+  PRO_ONLY_PRESETS,
   placeMoments,
   sentMessageIds,
   withoutCitations,
@@ -741,4 +744,25 @@ test("a reply to picked messages needs no draft", () => {
   assert.ok(coachTurnsFilled({ kind: "reply", replyTo: "[m1] hi", history }));
   assert.ok(!coachTurnsFilled({ kind: "reply", history }));
   assert.ok(!coachTurnsFilled({ kind: "ask", replyTo: "[m1] hi", history }));
+});
+
+test("the New Year's preset asks for the list of resolutions, other readings don't", () => {
+  const { system } = buildPrompt(digest, "en", undefined, {
+    question: "Which New Year's resolutions does our chat need?",
+    preset: "newyear",
+  });
+  assert.match(system, /list them in "resolutions"/);
+  assert.match(system, /Keep "answer" to 1-2 sentences/);
+  const plain = buildPrompt(digest, "en", undefined, { question: "Why?" });
+  assert.doesNotMatch(plain.system, /resolutions/);
+});
+
+test("only the New Year's schema has resolutions, and it is Pro only", () => {
+  assert.ok("resolutions" in newYearInsightsSchema.shape);
+  assert.ok(!("resolutions" in insightsSchema.shape));
+  const item = { who: "together", title: "Book the trip", description: "x" };
+  assert.deepEqual(newYearInsightsSchema.shape.resolutions.parse([item]), [
+    item,
+  ]);
+  assert.ok(PRO_ONLY_PRESETS.includes("newyear"));
 });

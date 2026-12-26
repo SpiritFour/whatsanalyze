@@ -508,5 +508,21 @@ export function tidyInsights(insights) {
       watchBadge:
         typeof steps?.watchBadge === "string" ? steps.watchBadge : "none",
     },
+    // Only the New Year's reading has a list of resolutions.
+    ...(Array.isArray(insights.resolutions)
+      ? {
+          resolutions: unique(
+            insights.resolutions
+              .map((r) => ({
+                who: text(r?.who),
+                title: text(r?.title),
+                description: text(r?.description),
+              }))
+              .filter((r) => r.title),
+            (r) => r.title,
+            8,
+          ),
+        }
+      : {}),
   };
 }

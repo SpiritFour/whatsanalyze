@@ -459,6 +459,22 @@ describe("splitParts", () => {
 });
 
 describe("tidyInsights", () => {
+  it("keeps the New Year's resolutions, tidied, and adds none elsewhere", () => {
+    const tidy = tidyInsights({
+      resolutions: [
+        { who: "Mia", title: " Book the trip ", description: "Six times." },
+        { who: "Mia", title: "Book the trip", description: "Again." },
+        { who: "together", title: "", description: "No title" },
+        { who: "together", title: "Ask more", description: "" },
+      ],
+    });
+    expect(tidy.resolutions).toEqual([
+      { who: "Mia", title: "Book the trip", description: "Six times." },
+      { who: "together", title: "Ask more", description: "" },
+    ]);
+    expect("resolutions" in tidyInsights({})).toBe(false);
+  });
+
   test("drops blanks and repeats, and caps the lists", () => {
     const tidy = tidyInsights({
       answer: "  yes ",

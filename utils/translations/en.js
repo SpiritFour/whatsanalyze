@@ -1375,6 +1375,8 @@ export default {
       "Reply times, the longest silences and where things stand, laid out calmly.",
     toolWhatToReplyText:
       "Turn your draft into a calmer, clearer reply that still sounds like you.",
+    toolNewYearText:
+      "A list of resolutions for each of you and for you together, from what your chat really shows.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
@@ -1416,6 +1418,9 @@ export default {
       aiCta: "Ask the AI",
       chartsTitle: "Charts & stats",
       chartsText: "Who writes most, when, and about what.",
+      newYearEyebrow: "AI New Year check",
+      newYearQuestion: "Which New Year's resolutions does your chat need?",
+      newYearCta: "Ask the AI",
     },
   },
   metaJsonRequired:
@@ -1571,6 +1576,7 @@ export default {
       sameFight: "Spot patterns in your {messenger} arguments",
       brandon: "Compare your texting styles on {messenger}",
       wrapped: "Get your {messenger} Wrapped",
+      newYear: "Find New Year's resolutions in your {messenger} chat",
     },
     ctas: {
       beforeSwitch: "Save my chat as PDF",
@@ -2137,6 +2143,20 @@ export default {
     ctaTitle: "Ready to see your chat through the eyes of AI?",
     ctaButton: "Upload your chat",
     ctaNote: "Private by design · You choose where the AI runs",
+    ask_newyear: "Which New Year's resolutions does our chat need?",
+    prompt_newyear:
+      "Which New Year's resolutions does our chat need? Look at: are reach-outs answered, how good news is met, who starts, plans we never did, recurring friction, thanks and support, best moments, goals someone mentions. Suggest resolutions for each of us and for us together.",
+    suggest_newyear_1: "What did we plan this year and never do?",
+    suggest_newyear_2: "When did we feel closest this year?",
+    suggest_newyear_3: "What should we leave behind this year?",
+    sampleSeasonal:
+      "This question needs your own chat: the sample's readings were made for the other questions.",
+    proOnlyTag: "PRO ONLY · FULL READING",
+    proOnlyNote:
+      "The New Year's reading is part of Pro. There is no free preview for this question.",
+    proOnlyButton: "Unlock with Pro",
+    resolutionsTogether: "Together",
+    error_pro_only: "This question is part of Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2247,6 +2267,102 @@ export default {
     hookCard4Title: "WhatsApp Wrapped Story",
     hookCard4Text:
       "Turn your chat into an Instagram-story style retrospective to share with friends.",
+  },
+  situationNewYear: {
+    navLabel: "New Year's resolutions",
+    seoTitle: "New Year's Resolutions From Your Chat for {year} | WhatsAnalyze",
+    seoDescription:
+      "Let AI read your WhatsApp chat and list New Year's resolutions for each of you and for you together: personal goals and goals for your relationship. Part of Pro, anonymized for the AI.",
+    ogTitle: "Which resolutions does your chat need for {year}?",
+    ogDescription:
+      "Seven questions from relationship research, answered from your chat, with a list of resolutions for each of you and for you together.",
+    heroTitle: "Which resolutions does your chat need for {year}?",
+    heroSubtitle:
+      "The AI reads your chat for seven things that keep a relationship or friendship good, then lists resolutions for each of you and for you together: personal goals from what you talk about, and goals for how you treat each other.",
+    heroNote:
+      "Part of Pro · About both of you, so you can send it · The AI only gets anonymized excerpts",
+    continueButton: "Find our resolutions",
+    exportGuide: "How do I export a WhatsApp chat?",
+    checksEyebrow: "What the AI checks",
+    checksTitle: "Seven questions, answered from your chat",
+    checksText:
+      "Each comes from relationship research or a classic year-end review, and each is something a chat really shows. The AI looks for it, then leaves you a question to think about.",
+    asksYou: "Then it asks you",
+    check1Title: "Are reach-outs answered?",
+    check1Text:
+      "When one of you shares something or asks for attention, does the other respond? Couples who turn toward these small bids stay together far more often (Gottman).",
+    check1Ask: "Which of their messages did I leave hanging this year?",
+    check2Title: "How is good news met?",
+    check2Text:
+      "Meeting the other's good news with real interest builds closeness, beyond support in hard times (Gable and Reis).",
+    check2Ask: "When they shared something great, did I ask more about it?",
+    check3Title: "Who starts?",
+    check3Text:
+      "Who opens the conversations, and whether that balance shifted during the year.",
+    check3Ask: "Should I be the one who reaches out first more often?",
+    check4Title: "Plans that never happened",
+    check4Text:
+      "“We should really…”: the trips, calls and meetups you talked about and never did.",
+    check4Ask: "Which of these do we actually want to do next year?",
+    check5Title: "What keeps coming back",
+    check5Text:
+      "A topic that turns into friction again and again is worth a resolution of its own.",
+    check5Ask: "What would we do differently the next time it comes up?",
+    check6Title: "Thanks and support",
+    check6Text:
+      "How often you thank and praise each other, and who was there in the hard moments.",
+    check6Ask: "What do I want to thank them for before the year ends?",
+    check7Title: "The best moments",
+    check7Text:
+      "When you laughed most and felt closest: what works is worth doing more of.",
+    check7Ask: "How do we get more moments like these next year?",
+    exampleEyebrow: "Example",
+    exampleTitle: "What a reading looks like",
+    exampleText:
+      "A made-up chat in the real layout: resolutions for each of you and for you together, each from something the chat shows.",
+    exampleAnswer:
+      "Your chat is warm and full of jokes, but plans keep slipping. Four resolutions for next year: which one do you start with?",
+    exampleVibe: "Lots of laughs, too many postponed plans",
+    exampleSummary:
+      "Two people who clearly enjoy each other, answer fast and joke a lot, and who talked about the same weekend trip six times without booking it.",
+    exampleResolution1Title: "Sign up for the half marathon",
+    exampleResolution1Text:
+      "Mia brought it up in April, May and September. Registration opens in January.",
+    exampleResolution2Title: "Write first one evening a week",
+    exampleResolution2Text:
+      "Mia started most conversations in the autumn. One evening a week, Sam opens.",
+    exampleResolution3Title: "Book the lake weekend",
+    exampleResolution3Text:
+      "It came up six times between March and October. Pick a date in January.",
+    exampleBadge: "Made-up example",
+    faqTitle: "Questions about the New Year's check",
+    faq1Q: "How does the AI find resolutions in a chat?",
+    faq1A:
+      "It reads your chat for the seven points above and lists resolutions for each of you and for you together: personal goals you mention in the chat, and goals for how you treat each other. Each comes from something the chat shows. If the chat doesn't show enough, it says so instead of guessing.",
+    faq2Q: "Can I send the result to the other person?",
+    faq2A:
+      "Yes, in a chat between two people. The reading is written about both of you by name rather than to one side, so you can send it to the other person on WhatsApp.",
+    faq3Q: "Does it work for friends and family too?",
+    faq3A:
+      "Yes. The seven checks work for any chat: a partner, a best friend, a parent or a sibling, and group chats too.",
+    faq4Q: "Is my chat uploaded?",
+    faq4A:
+      "Your chat stays on your device. For the reading, only anonymized excerpts are sent to the cloud AI (names replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them.",
+    faq5Q: "Is it free?",
+    faq5A:
+      "No: the New Year's reading is part of Pro ({price}/month) and Ultra. The chat statistics stay free, and so does the free preview for the other AI questions.",
+    ctaTitle: "Start the new year with a look back, together",
+    ctaButton: "Find our resolutions",
+    ctaNote: "Part of Pro · About both of you · Anonymized for the AI",
+    exampleResolution4Title: "Ask one more question",
+    exampleResolution4Text:
+      "Good news often got a quick “nice!” and nothing more. One follow-up question turns it into a conversation.",
+    privacy2Title: "The statistics stay here",
+    privacy2Text:
+      "The charts and numbers are counted in your browser. Nothing they read leaves your device.",
+    privacy3Title: "Anonymized for the AI",
+    privacy3Text:
+      "For the reading, only anonymized excerpts go to the cloud AI: names replaced; phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
   },
   situationSameFight: {
     navLabel: "Same fight again?",
