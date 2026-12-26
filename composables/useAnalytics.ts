@@ -1368,13 +1368,15 @@ export const analyticsWrapped = {
   /**
    * A story opened. `origin`: whose story it is (utils/wrapped/storyOrigin.js):
    * `sample` for the made-up chat's since 2026-12-24, which counted as
-   * `own_upload` before. `arm`: the reader's group in the picture test, on
+   * `own_upload` before. `empty` for the page without a story ("No Wrapped
+   * yet") since 2026-12-27, which counted as `own_upload` before; the sample
+   * opened from there then sends its own view as `sample`. `arm`: the reader's group in the picture test, on
    * their own story. `shareRef`: on a shared story, the tag of the link it
    * came from. An own story's view never carries it: the sample or a saved
    * chat opened again would count as new Wrappeds (`uploaded` counts those).
    */
   resultsViewed(
-    origin: "own_upload" | "shared_link" | "sample",
+    origin: "own_upload" | "shared_link" | "sample" | "empty",
     arm?: string | null,
     shareRef?: string | null,
   ) {
