@@ -1043,9 +1043,14 @@ export const analyticsChat = {
     });
   },
 
-  parsedError(errorCode: string) {
+  /**
+   * `fileType`: the picked file without its name, as
+   * "<ending>|<type>|<zip, text, binary or empty>" (utils/fileKind).
+   */
+  parsedError(errorCode: string, fileType?: string) {
     trackEvent("file_parsed_error", {
       error_code: sanitizeEventName(errorCode),
+      file_type: fileType,
     });
   },
 
