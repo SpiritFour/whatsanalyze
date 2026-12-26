@@ -1045,6 +1045,8 @@ export default {
     "現在、OS間でチャットを移す簡単な方法はありません。一番簡単なのは、残したいチャットをPDFとしてアーカイブしてから、新しく始めることです。",
   fileWrong:
     "<strong>ファイル形式が正しくありません！</strong> <br />\n          チャットをエクスポートしたときに得られる<strong>.txt</strong>または<strong>.zip</strong>ファイルをアップロードしてください！",
+  shareTargetMissing:
+    "<strong>共有されたチャットが届きませんでした。</strong> <br />WhatsAppからもう一度共有するか、エクスポートした<strong>.txt</strong>または<strong>.zip</strong>ファイルをここでアップロードしてください。",
   fileDrop: "今すぐファイルをドロップ！",
   fileDone: "<strong>完了！</strong> 下の分析結果をご覧ください。",
   fileSuccess: "<strong>ドラッグ</strong>または<strong>選択</strong>",

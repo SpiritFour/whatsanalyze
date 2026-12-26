@@ -1011,6 +1011,8 @@ export default {
     "כרגע אין דרך קלה להעביר צ'אטים בין מערכות ההפעלה. הדרך הפשוטה ביותר היא לארכב את הצ'אטים שרוצים לשמור כ-PDF ולהתחיל מחדש.",
   fileWrong:
     "<strong>פורמט קובץ שגוי!</strong> <br />\n          נא להעלות את קובץ ה-<strong>.txt</strong> או ה-<strong>.zip</strong> שאתם מקבלים\n          בעת ייצוא הצ'אט!",
+  shareTargetMissing:
+    "<strong>הצ'אט ששיתפתם לא הגיע.</strong> <br />שתפו אותו שוב מוואטסאפ, או העלו כאן את קובץ ה-<strong>.txt</strong> או ה-<strong>.zip</strong> שייצאתם.",
   fileDrop: "שחררו את הקובץ עכשיו!",
   fileDone: "<strong>סיימנו!</strong> הניתוח שלכם מופיע למטה.",
   fileSuccess: "<strong>גררו</strong> או <strong>בחרו</strong>",

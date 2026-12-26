@@ -1049,6 +1049,8 @@ export default {
     "अभी ऑपरेटिंग सिस्टम के बीच चैट ट्रांसफ़र करने का कोई आसान तरीका नहीं है। सबसे आसान रास्ता यह है कि जो चैट रखनी हैं उन्हें PDF के रूप में आर्काइव करें और नई शुरुआत करें।",
   fileWrong:
     "<strong>गलत फ़ाइल फ़ॉर्मेट!</strong> <br />\n          कृपया चैट एक्सपोर्ट करने पर मिलने वाली <strong>.txt</strong> या<strong>.zip</strong> फ़ाइल अपलोड करें!",
+  shareTargetMissing:
+    "<strong>शेयर की गई चैट नहीं पहुँची।</strong> <br />WhatsApp से इसे फिर से शेयर करें, या एक्सपोर्ट की गई <strong>.txt</strong> या <strong>.zip</strong> फ़ाइल यहाँ अपलोड करें।",
   fileDrop: "अभी फ़ाइल छोड़ें!",
   fileDone: "<strong>हो गया!</strong> नीचे अपना विश्लेषण देखें।",
   fileSuccess: "<strong>खींचें</strong> या <strong>चुनें</strong>",

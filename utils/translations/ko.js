@@ -1033,6 +1033,8 @@ export default {
     "현재로서는 운영체제 사이에서 채팅을 쉽게 옮길 방법이 없어요. 가장 쉬운 방법은 남기고 싶은 채팅을 PDF로 보관한 다음 새로 시작하는 거예요.",
   fileWrong:
     "<strong>잘못된 파일 형식이에요!</strong> <br />\n          채팅을 내보낼 때 받은 <strong>.txt</strong> 또는 <strong>.zip</strong> 파일을 업로드해 주세요!",
+  shareTargetMissing:
+    "<strong>공유한 채팅이 도착하지 않았어요.</strong> <br />WhatsApp에서 다시 공유하거나, 내보낸 <strong>.txt</strong> 또는 <strong>.zip</strong> 파일을 여기에 업로드해 주세요.",
   fileDrop: "지금 파일을 놓으세요!",
   fileDone: "<strong>완료!</strong> 아래에서 분석 결과를 확인하세요.",
   fileSuccess: "<strong>끌어다 놓거나</strong> <strong>선택하세요</strong>",

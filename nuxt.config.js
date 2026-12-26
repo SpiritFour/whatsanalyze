@@ -198,6 +198,10 @@ export default defineNuxtConfig({
       link: [
         { rel: "icon", href: "/favicon.ico" },
         { rel: "apple-touch-icon", href: "/favicon.ico" },
+        // Without it Chrome finds no manifest, offers no installation, and
+        // WhatsAnalyze never appears in Android's share sheet
+        // (manifest.share_target below).
+        { rel: "manifest", href: "/manifest.webmanifest" },
       ],
       // Ahead of every script: reloads the page once if its scripts are gone
       // from the server (config/stale-asset-reload.js).
@@ -357,16 +361,38 @@ export default defineNuxtConfig({
     manifest: {
       name: "WhatsAnalyze - The WhatsApp Chat Analyzer",
       short_name: "WhatsAnalyze",
+      id: "/",
       start_url: "/",
+      scope: "/",
       display: "standalone",
       background_color: "#21a68d",
       theme_color: "#000000",
       lang: "en",
+      // Chrome installs an app only with a 192 px and a 512 px PNG icon; with
+      // the favicon alone there was no installation and so no share target.
       icons: [
         {
           src: "/favicon.ico",
           sizes: "any",
           type: "image/x-icon",
+        },
+        {
+          src: "/icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
         },
       ],
       share_target: {

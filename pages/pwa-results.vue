@@ -36,6 +36,7 @@
 <script>
 import { markRaw } from "vue";
 import { Chat } from "~/utils/transformChatData";
+import { isReceivingShare, receiveSharedFiles } from "~/utils/shareTarget";
 
 export default {
   name: "PwaResults",
@@ -60,10 +61,10 @@ export default {
       attachments: undefined,
     };
   },
-  created() {
-    if (import.meta.client) {
-      this.setupWorkBox();
-    }
+  mounted() {
+    // A chat shared from WhatsApp (Export chat -> WhatsAnalyze): the service
+    // worker sent us here and holds the files until we ask for them.
+    if (isReceivingShare(this.$route.query)) this.receiveShare();
   },
   methods: {
     /** The reader, answered after the chat went on screen. */
@@ -85,23 +86,12 @@ export default {
         this.chat.me = chatObject.me ?? chatObject.chat?.me ?? null;
       }
     },
-    setupWorkBox() {
-      let _this = this;
-      if (window.$workbox !== undefined) {
-        window.$workbox.then((workbox) => {
-          if (workbox) {
-            workbox.addEventListener("message", (m) => {
-              // eslint-disable-next-line no-prototype-builtins
-              if (_this.$route.query.hasOwnProperty("receiving-file-share")) {
-                let files = m.data.file;
-                // The handler accepts one ZIP or the export and its loose files.
-                _this.$refs.filehandler.processFileList(files, true);
-              }
-            });
-            workbox.messageSW("SHARE_READY");
-          }
-        });
-      }
+    async receiveShare() {
+      await this.$refs.filehandler.receiveShared(receiveSharedFiles());
+      // A reload would ask the worker again for files it no longer has.
+      const query = { ...this.$route.query };
+      delete query["receiving-file-share"];
+      this.$router.replace({ query });
     },
   },
 };
