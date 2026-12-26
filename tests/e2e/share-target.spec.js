@@ -102,6 +102,25 @@ test.describe("sharing a chat into the installed app", () => {
     await expectAnalysis(page);
   });
 
+  test("opens a chat shared with its media, its file without the .txt", async ({
+    page,
+  }) => {
+    await page.goto("/pwa-results/");
+    await waitForWorker(page);
+
+    // "Export chat" with media shares loose files; Android may drop the
+    // chat file's ending and type.
+    await shareFiles(page, [
+      { ...chatTxt(), name: "WhatsApp Chat with Jane Doe", type: "" },
+      {
+        name: "IMG-20210101-WA0001.jpg",
+        type: "image/jpeg",
+        buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46]),
+      },
+    ]);
+    await expectAnalysis(page);
+  });
+
   test("offers the picker when the shared chat never arrives", async ({
     page,
   }) => {
