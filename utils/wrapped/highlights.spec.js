@@ -260,6 +260,29 @@ describe("getHighlights", () => {
     });
   });
 
+  test("counts everyone's words together for the cloud", () => {
+    const { cloud } = getHighlights([
+      ...many(3, 1, "10:00", "Ana", "pizza and the weather"),
+      ...many(2, 1, "11:00", "Ben", "Pizza! https://example.com"),
+      at(1, "12:00", "Ben", "once"),
+      at(1, "12:01", "Ana", "<Media omitted>"),
+    ]);
+
+    // Most used first; no stopwords, links or words said only once.
+    expect(cloud).toEqual([
+      { word: "pizza", count: 5 },
+      { word: "weather", count: 3 },
+    ]);
+  });
+
+  test("keeps the cloud to the 80 most used words", () => {
+    const words = Array.from({ length: 100 }, (_, i) => `zebra${i}x`);
+    const { cloud } = getHighlights(
+      many(2, 1, "10:00", "Ana", words.join(" ")),
+    );
+    expect(cloud).toHaveLength(80);
+  });
+
   test("picks the words one person says and the other does not", () => {
     const result = getHighlights([
       ...many(30, 1, "13:00", "Ana", "pizza tonight, pizza tomorrow"),

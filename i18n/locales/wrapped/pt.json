@@ -663,6 +663,9 @@
         "eyebrow": "Palavras de assinatura",
         "title": "As palavras que não saíam da conversa"
       },
+      "cloud": {
+        "title": "O ano em palavras"
+      },
       "rhythm": {
         "eyebrow": "Mês a mês"
       },

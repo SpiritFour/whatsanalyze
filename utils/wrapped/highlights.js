@@ -32,6 +32,8 @@ const MAX_PEOPLE = 8;
 /** Under this many written messages a person gets no age and no role. */
 const MIN_MESSAGES_FOR_PROFILE = 25;
 const MIN_REPLIES = 5;
+/** Words the cloud slide draws at most: as many as fit its heart. */
+const CLOUD_WORDS = 80;
 
 const EMOJI = /\p{Extended_Pictographic}/gu;
 const LETTER = /\p{L}/u;
@@ -391,6 +393,15 @@ function signatureWords(person, totals, limit) {
     .map(({ word, count }) => ({ word, count }));
 }
 
+/** The whole chat's most used words, for the word cloud. */
+function cloudWords(totals) {
+  return [...totals.entries()]
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, CLOUD_WORDS)
+    .map(([word, count]) => ({ word, count }));
+}
+
 function chronotypeOf(hours, total, peakHour) {
   const lateNight =
     [22, 23, 0, 1, 2, 3].reduce((sum, hour) => sum + hours[hour], 0) / total;
@@ -572,6 +583,7 @@ export function getHighlights(messages) {
       topEmoji: topEmoji ? topEmoji[0] : null,
     },
     people,
+    cloud: cloudWords(wordTotals),
     hours,
     weekdays,
     peakHour,

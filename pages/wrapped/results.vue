@@ -125,6 +125,7 @@ import TextingAge from "~/components/wrapped/Stories/TextingAge.vue";
 import Records from "~/components/wrapped/Stories/Records.vue";
 import Roles from "~/components/wrapped/Stories/Roles.vue";
 import Words from "~/components/wrapped/Stories/Words.vue";
+import WordHeart from "~/components/wrapped/Stories/WordHeart.vue";
 import Rhythm from "~/components/wrapped/Stories/Rhythm.vue";
 import Funniest from "~/components/wrapped/Stories/Funniest.vue";
 import SoftSide from "~/components/wrapped/Stories/SoftSide.vue";
@@ -361,6 +362,10 @@ const slides = computed<StorySlide[]>(() => {
     }
     if (people.some((person) => person.words3.length)) {
       add("Words", Words, { duration: 8000 });
+    }
+    // Fewer words than this and the heart is the same few over and over.
+    if ((highlights.cloud?.length ?? 0) >= 8) {
+      add("WordCloud", WordHeart, { duration: 8000 });
     }
     const stuff = highlights.stuff;
     if (stuff) {

@@ -663,6 +663,9 @@
         "eyebrow": "Lieblingswörter",
         "title": "Diese Wörter konntet ihr nicht lassen"
       },
+      "cloud": {
+        "title": "Euer Jahr in Worten"
+      },
       "rhythm": {
         "eyebrow": "Monat für Monat"
       },

@@ -1251,7 +1251,7 @@ export const analyticsWrapped = {
    * `origin`: whose story the card is of. `url`: the story link sent with it.
    */
   cardShared(
-    card: "summary" | "age" | "roles" | "sync",
+    card: "summary" | "age" | "roles" | "sync" | "cloud",
     method: "native" | "download",
     picture = false,
     link = false,

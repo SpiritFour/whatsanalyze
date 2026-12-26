@@ -10,6 +10,9 @@ import { openShareSheet } from "~/utils/wrapped/shareSheet";
  * knows a language.
  */
 
+import { GLASS } from "~/utils/heartCloud";
+import { drawHeartCloud, HEART_RATIO } from "~/utils/heartCloudCanvas";
+
 export type CardTheme = "ink" | "sunset" | "violet" | "mint";
 
 export interface CardRow {
@@ -32,6 +35,8 @@ export interface CardSpec {
   hero?: { value: string; label: string };
   tiles?: CardTile[];
   rows?: CardRow[];
+  /** Words and how often they were used, drawn as the heart word cloud. */
+  cloud?: { text: string; value: number }[];
   /** "Make yours free at" */
   footer: string;
   /** "whatsanalyze.com/wrapped" */
@@ -334,6 +339,24 @@ export function drawCard(canvas: HTMLCanvasElement, spec: CardSpec) {
       }
     });
     ctx.textAlign = "center";
+  }
+
+  if (spec.cloud?.length) {
+    // The slide's own arrangement, made bigger. Without one, laid out at half
+    // the size: placing words at full size takes far longer, looks the same.
+    const zoom = 2;
+    const width = Math.min(INNER, (footerTop - y) * HEART_RATIO);
+    const height = width / HEART_RATIO;
+    ctx.save();
+    ctx.translate(center - width / 2, y + (footerTop - y - height) / 2);
+    ctx.scale(zoom, zoom);
+    drawHeartCloud(ctx, spec.cloud, {
+      width: width / zoom,
+      height: height / zoom,
+      look: GLASS,
+      reuse: true,
+    });
+    ctx.restore();
   }
 
   // Footer: where the next person makes theirs.
