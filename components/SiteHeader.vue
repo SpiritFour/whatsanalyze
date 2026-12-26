@@ -12,10 +12,13 @@
 
       <nav class="site-header__nav" aria-label="Products">
         <NuxtLink
-          v-for="product in otherProducts"
-          :key="product.to"
+          v-for="product in products"
+          :key="product.key"
           :to="product.to"
           class="site-header__link site-header__link--product"
+          :class="{ 'site-header__link--current': product.current }"
+          :aria-current="product.current ? 'page' : undefined"
+          :data-product="product.key"
         >
           <AppIcon :name="product.icon" size="16" />
           {{ product.label }}
@@ -91,10 +94,13 @@
 
     <nav v-if="menuOpen" class="site-header__mobile">
       <NuxtLink
-        v-for="product in otherProducts"
-        :key="product.to"
+        v-for="product in products"
+        :key="product.key"
         :to="product.to"
         class="site-header__mobile-link"
+        :class="{ 'site-header__mobile-link--current': product.current }"
+        :aria-current="product.current ? 'page' : undefined"
+        :data-product="product.key"
       >
         <AppIcon :name="product.icon" size="18" />
         {{ product.label }}
@@ -199,9 +205,9 @@ const PRODUCT_ROOTS = {
 };
 
 /**
- * True only on the product's own landing page. One level deeper — a single
- * tool, the Wrapped story — the link back up is the way out of that page, not
- * noise, and it used to be missing: only the breadcrumb led back to /tools.
+ * True only on the product's own landing page. For the analyzer that is the
+ * only place it is "current": /subscribe, the imprint and the like fall under
+ * it in currentProduct but are not the analyzer.
  */
 const atProductRoot = computed(
   () =>
@@ -213,10 +219,11 @@ const atProductRoot = computed(
 const PRODUCT_ORDER = ["analyzer", "wrapped", "tools"];
 
 /**
- * The header leads with the products you are not using. The order is fixed, so
- * the bar does not reshuffle itself as you move around the site.
+ * The same three products on every page, in a fixed order, with the one you
+ * are in highlighted. The bar used to drop the current product, so it showed
+ * a different set on every page and readers could not tell where they were.
  */
-const otherProducts = computed(() => {
+const products = computed(() => {
   const products = {
     analyzer: {
       to: localePath(selectedMessenger.value.analyzer),
@@ -235,9 +242,13 @@ const otherProducts = computed(() => {
     },
   };
 
-  return PRODUCT_ORDER.filter(
-    (key) => key !== currentProduct.value || !atProductRoot.value,
-  ).map((key) => products[key]);
+  return PRODUCT_ORDER.map((key) => ({
+    key,
+    ...products[key],
+    current:
+      key === currentProduct.value &&
+      (key !== "analyzer" || atProductRoot.value),
+  }));
 });
 
 /**
@@ -264,10 +275,11 @@ const supportLinks = computed(() => {
       active: hasActiveSubscription.value,
     },
     {
-      // The main site keeps its privacy statement inside the imprint page.
+      // The main site keeps its privacy statement inside the imprint page,
+      // so jump straight to it rather than landing readers on the imprint.
       to: onWrapped
         ? localePath(wrappedLandingLocation(messenger, "#privacy"))
-        : localePath("/impressum"),
+        : localePath({ path: "/impressum", hash: "#datenschutz" }),
       label: t("nav.privacy"),
     },
     {
@@ -310,7 +322,10 @@ watch(
   min-height: var(--wa-header-height);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  // From 1200px the bar is as wide as the page shell and stops growing. These
+  // gaps and the link padding below leave room for every link in French,
+  // Portuguese and Japanese next to the saved-chats button (#219).
+  gap: 1.25rem;
 
   @media (max-width: 600px) {
     padding: 0.6rem 1rem;
@@ -354,7 +369,10 @@ watch(
   gap: 0.35rem;
   margin-right: auto;
 
-  @media (max-width: 1024px) {
+  // All three products are always in the bar, so German, Portuguese or
+  // Japanese labels no longer fit next to the support links at 1025px. Below
+  // 1200px the burger takes over (and the LanguageSwitcher drops its name).
+  @media (max-width: 1199px) {
     display: none;
   }
 }
@@ -369,7 +387,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.6rem;
   border-radius: $wa-radius-sm;
   font-size: 0.92rem;
   font-weight: 600;
@@ -392,6 +410,12 @@ watch(
   &--active,
   &--active:hover {
     color: $c-green-accent;
+  }
+
+  /* The product you are in: still a link, marked rather than hidden. */
+  &--current {
+    background: $wa-surface-dark-raised;
+    box-shadow: inset 0 -2px 0 $c-green-accent;
   }
 }
 
@@ -476,7 +500,7 @@ watch(
   background: transparent;
   cursor: pointer;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1199px) {
     display: inline-flex;
   }
 }
@@ -488,7 +512,7 @@ watch(
   padding: 0.5rem 1rem 1rem;
   border-top: 1px solid $wa-border-invert;
 
-  @media (min-width: 1025px) {
+  @media (min-width: 1200px) {
     display: none;
   }
 }
@@ -527,6 +551,12 @@ watch(
 
   &--active {
     color: $c-green-accent;
+  }
+
+  &--current {
+    background: $wa-surface-dark-raised;
+    color: $wa-ink-invert;
+    box-shadow: inset 2px 0 0 $c-green-accent;
   }
 }
 </style>

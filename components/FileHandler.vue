@@ -41,6 +41,7 @@ import {
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
 import { participantMessages } from "~/utils/utils";
+import { describeFileForAnalytics, withRecognizedName } from "~/utils/fileKind";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import {
   chatMessenger,
@@ -153,6 +154,10 @@ export default {
     async processFileList(fileList, how = "picker") {
       const files = Array.from(fileList || []);
       const shared = how === true;
+      // Android often hands over an export without its name's ending or a
+      // type; named by its content, it counts and saves as what it is.
+      if (files.length === 1) files[0] = await withRecognizedName(files[0]);
+      this.pickedFile = files.length === 1 ? files[0] : null;
 
       this.sampleRequest?.abort();
       this.sampleRequest = null;
@@ -223,6 +228,7 @@ export default {
     },
 
     updateMessages(chatObject) {
+      this.pickedFile = null;
       this.$emit("new_messages", chatObject);
       this.$emit("hide_explanation", true);
       this.processing = false;
@@ -264,7 +270,13 @@ export default {
       this.processing = false;
       this.isSuccess = false;
       const errorCode = text ? String(text).replace(/\s+/g, "_") : "unknown";
-      analyticsChat.parsedError(errorCode);
+      // What kind of file failed (never its name), to tell a format we can't
+      // read from a file that is no chat.
+      const picked = this.pickedFile;
+      this.pickedFile = null;
+      describeFileForAnalytics(picked)
+        .catch(() => undefined)
+        .then((fileType) => analyticsChat.parsedError(errorCode, fileType));
     },
   },
 };

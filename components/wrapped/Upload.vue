@@ -75,6 +75,7 @@ import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
+import { describeFileForAnalytics, withRecognizedName } from "~/utils/fileKind";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { useWrappedSample } from "~/composables/useWrappedSample";
 import type { AiCardKind } from "~/utils/wrapped/aiCards";
@@ -117,8 +118,16 @@ watch(isSubscriptionValid, (isValid) => {
 });
 
 async function openFiles(files: File[], method: "picker" | "drop") {
-  const file = files[0];
-  if (!file || isLoading.value) return;
+  if (!files[0] || isLoading.value) return;
+  // Android often hands over an export without its name's ending or a type:
+  // named by its content, it opens as what it is.
+  const file =
+    files.length === 1 ? await withRecognizedName(files[0]) : files[0];
+  // Why it failed, with what kind of file it was (never its name).
+  const reportFailure = (code: string) =>
+    describeFileForAnalytics(files.length === 1 ? file : null)
+      .catch(() => undefined)
+      .then((fileType) => analyticsChat.parsedError(code, fileType));
   const isFreeUpload = !isSubscriptionValid.value;
   if (
     WRAPPED_PAYWALL_ENABLED &&
@@ -164,7 +173,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     } else {
       // Not a chat export: say so, and leave today's free analysis unused.
       result.value = undefined;
-      analyticsChat.parsedError("no_messages");
+      void reportFailure("no_messages");
       openFailed.value = t("upload.openFailed");
       return;
     }
@@ -191,7 +200,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
-    analyticsChat.parsedError(uploadErrorCode(err));
+    void reportFailure(uploadErrorCode(err));
     openFailed.value = t(
       (err as Error)?.message === META_JSON_REQUIRED
         ? "metaJsonRequired"
