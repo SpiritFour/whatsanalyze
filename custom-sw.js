@@ -1,3 +1,19 @@
+// Chats shared into the installed app (manifest.share_target in
+// nuxt.config.js). Android posts the shared files to
+// /pwa-results/?share-target=1; this worker answers with a redirect to the
+// page and holds the files until the page asks for them
+// (utils/shareTarget.js). They stay in this worker's memory on the device.
+//
+// The page asks with "SHARE_READY" and gets the files back on the same
+// message channel (event.source), so it does not matter which client id the
+// redirected navigation ends up with. If the worker was stopped in between
+// and the files are gone, the page gets an empty list and offers the picker.
+
+// The share being handed over, as a promise of its files.
+let pendingShare = null;
+// Let go of the files if the page never asks for them.
+const SHARE_HOLD_MS = 60_000;
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
@@ -10,29 +26,29 @@ self.addEventListener("fetch", (event) => {
     event.request.method === "POST"
   ) {
     serveShareTarget(event);
-    return;
   }
 });
 
-function serveShareTarget(event, wait = true) {
-  const dataPromise = event.request.formData();
+function serveShareTarget(event) {
+  const share = event.request
+    .formData()
+    .then((data) => data.getAll("file").filter((file) => file instanceof File))
+    .catch(() => []);
+  pendingShare = share;
 
   // Redirect so the user can refresh the page without resending data.
-  event.respondWith(Response.redirect("/pwa-results/?receiving-file-share=1"));
+  event.respondWith(
+    Response.redirect("/pwa-results/?receiving-file-share=1", 303),
+  );
 
+  // Keep the worker, and with it the files, alive until the page took them.
   event.waitUntil(
-    (async function () {
-      // The page sends this message to tell the service worker it's ready to receive the file.
-      console.log("wait for share ready");
-      if (wait) await nextMessage("SHARE_READY");
-
-      const client = await self.clients.get(
-        event.resultingClientId || event.clientId,
-      );
-      const data = await dataPromise;
-      const file = data.getAll("file");
-      client.postMessage({ file });
-    })(),
+    Promise.race([
+      nextMessage("SHARE_TAKEN"),
+      new Promise((resolve) => setTimeout(resolve, SHARE_HOLD_MS)),
+    ]).then(() => {
+      if (pendingShare === share) pendingShare = null;
+    }),
   );
 }
 
@@ -52,10 +68,24 @@ function nextMessage(dataVal) {
   });
 }
 
-self.addEventListener("message", (event) => {
-  const resolvers = nextMessageResolveMap.get(event.data);
-  console.log("here are the resolvers", resolvers);
+function resolveMessage(dataVal) {
+  const resolvers = nextMessageResolveMap.get(dataVal);
   if (!resolvers) return;
-  nextMessageResolveMap.delete(event.data);
+  nextMessageResolveMap.delete(dataVal);
   for (const resolve of resolvers) resolve();
+}
+
+self.addEventListener("message", (event) => {
+  if (event.data === "SHARE_READY") {
+    const share = pendingShare || Promise.resolve([]);
+    event.waitUntil(
+      share.then((files) => {
+        event.source?.postMessage({ type: "SHARED_FILES", file: files });
+        if (pendingShare === share) pendingShare = null;
+        resolveMessage("SHARE_TAKEN");
+      }),
+    );
+    return;
+  }
+  resolveMessage(event.data);
 });
