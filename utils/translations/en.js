@@ -1376,7 +1376,7 @@ export default {
     toolWhatToReplyText:
       "Turn your draft into a calmer, clearer reply that still sounds like you.",
     toolNewYearText:
-      "Resolutions for the two of you, from what your chat really shows.",
+      "A list of resolutions for each of you and for you together, from what your chat really shows.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
@@ -2145,12 +2145,18 @@ export default {
     ctaNote: "Private by design · You choose where the AI runs",
     ask_newyear: "Which New Year's resolutions does our chat need?",
     prompt_newyear:
-      "Which New Year's resolutions does our chat need? Check: are reach-outs answered, how good news is met, who starts, plans we never did, what keeps causing friction, thanks and support, best moments. Give each resolution for both of us with its message. End with one question for us.",
+      "Which New Year's resolutions does our chat need? Look at: are reach-outs answered, how good news is met, who starts, plans we never did, recurring friction, thanks and support, best moments, goals someone mentions. Suggest resolutions for each of us and for us together.",
     suggest_newyear_1: "What did we plan this year and never do?",
     suggest_newyear_2: "When did we feel closest this year?",
     suggest_newyear_3: "What should we leave behind this year?",
     sampleSeasonal:
       "This question needs your own chat: the sample's readings were made for the other questions.",
+    proOnlyTag: "PRO ONLY · FULL READING",
+    proOnlyNote:
+      "The New Year's reading is part of Pro. There is no free preview for this question.",
+    proOnlyButton: "Unlock with Pro",
+    resolutionsTogether: "Together",
+    error_pro_only: "This question is part of Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2266,15 +2272,15 @@ export default {
     navLabel: "New Year's resolutions",
     seoTitle: "New Year's Resolutions From Your Chat for {year} | WhatsAnalyze",
     seoDescription:
-      "Let AI read your WhatsApp chat and suggest New Year's resolutions for both of you, each backed by a real message. Free on your device, anonymized in the cloud.",
+      "Let AI read your WhatsApp chat and list New Year's resolutions for each of you and for you together: personal goals and goals for your relationship. Part of Pro, anonymized for the AI.",
     ogTitle: "Which resolutions does your chat need for {year}?",
     ogDescription:
-      "Seven questions from relationship research, answered from your chat, with resolutions for both of you.",
+      "Seven questions from relationship research, answered from your chat, with a list of resolutions for each of you and for you together.",
     heroTitle: "Which resolutions does your chat need for {year}?",
     heroSubtitle:
-      "The AI reads your chat for seven things that keep a relationship or friendship good, then suggests resolutions for both of you, each backed by a real message.",
+      "The AI reads your chat for seven things that keep a relationship or friendship good, then lists resolutions for each of you and for you together: personal goals from what you talk about, and goals for how you treat each other.",
     heroNote:
-      "About both of you, so you can send it · Cloud AI only gets anonymized excerpts",
+      "Part of Pro · About both of you, so you can send it · The AI only gets anonymized excerpts",
     continueButton: "Find our resolutions",
     exportGuide: "How do I export a WhatsApp chat?",
     checksEyebrow: "What the AI checks",
@@ -2313,26 +2319,26 @@ export default {
     exampleEyebrow: "Example",
     exampleTitle: "What a reading looks like",
     exampleText:
-      "A made-up chat in the real layout: resolutions for both of you, each from something the chat shows.",
+      "A made-up chat in the real layout: resolutions for each of you and for you together, each from something the chat shows.",
     exampleAnswer:
-      "Your chat is warm and full of jokes, but plans keep slipping. For next year: fewer “we should”, more dates in the calendar, and one more question whenever the other shares good news. Which plan will you actually book first?",
+      "Your chat is warm and full of jokes, but plans keep slipping. Four resolutions for next year: which one do you start with?",
     exampleVibe: "Lots of laughs, too many postponed plans",
     exampleSummary:
       "Two people who clearly enjoy each other, answer fast and joke a lot, and who talked about the same weekend trip six times without booking it.",
-    exampleResolution1Title: "Book the trip",
+    exampleResolution1Title: "Sign up for the half marathon",
     exampleResolution1Text:
-      "The lake weekend came up six times between March and October. Pick a date in January.",
-    exampleResolution2Title: "Ask one more question",
+      "Mia brought it up in April, May and September. Registration opens in January.",
+    exampleResolution2Title: "Write first one evening a week",
     exampleResolution2Text:
-      "Good news often got a quick “nice!” and nothing more. One follow-up question turns it into a conversation.",
-    exampleResolution3Title: "Take turns starting",
+      "Mia started most conversations in the autumn. One evening a week, Sam opens.",
+    exampleResolution3Title: "Book the lake weekend",
     exampleResolution3Text:
-      "Mia started most conversations in the autumn. Next year, Sam opens one evening a week.",
+      "It came up six times between March and October. Pick a date in January.",
     exampleBadge: "Made-up example",
     faqTitle: "Questions about the New Year's check",
     faq1Q: "How does the AI find resolutions in a chat?",
     faq1A:
-      "It reads your chat for the seven points above and suggests resolutions for both of you, each with the message it comes from. It ends with a question for the two of you. If the chat doesn't show enough, it says so instead of guessing.",
+      "It reads your chat for the seven points above and lists resolutions for each of you and for you together: personal goals you mention in the chat, and goals for how you treat each other. Each comes from something the chat shows. If the chat doesn't show enough, it says so instead of guessing.",
     faq2Q: "Can I send the result to the other person?",
     faq2A:
       "Yes, in a chat between two people. The reading is written about both of you by name rather than to one side, so you can send it to the other person on WhatsApp.",
@@ -2341,13 +2347,22 @@ export default {
       "Yes. The seven checks work for any chat: a partner, a best friend, a parent or a sibling, and group chats too.",
     faq4Q: "Is my chat uploaded?",
     faq4A:
-      "Not for the on-device AI: it runs in your browser, and nothing it reads leaves your device. If you choose the cloud AI, only anonymized excerpts are sent (names replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them.",
+      "Your chat stays on your device. For the reading, only anonymized excerpts are sent to the cloud AI (names replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them.",
     faq5Q: "Is it free?",
     faq5A:
-      "The on-device AI reading is free, with no account. Without a subscription you can also try a short free cloud preview. The full cloud reading and more follow-up questions each day are part of Pro ({price}/month).",
+      "No: the New Year's reading is part of Pro ({price}/month) and Ultra. The chat statistics stay free, and so does the free preview for the other AI questions.",
     ctaTitle: "Start the new year with a look back, together",
     ctaButton: "Find our resolutions",
-    ctaNote: "Free on your device · No account · About both of you",
+    ctaNote: "Part of Pro · About both of you · Anonymized for the AI",
+    exampleResolution4Title: "Ask one more question",
+    exampleResolution4Text:
+      "Good news often got a quick “nice!” and nothing more. One follow-up question turns it into a conversation.",
+    privacy2Title: "The statistics stay here",
+    privacy2Text:
+      "The charts and numbers are counted in your browser. Nothing they read leaves your device.",
+    privacy3Title: "Anonymized for the AI",
+    privacy3Text:
+      "For the reading, only anonymized excerpts go to the cloud AI: names replaced; phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
   },
   situationSameFight: {
     navLabel: "Same fight again?",

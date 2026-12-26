@@ -1013,7 +1013,7 @@ export default {
     toolWhatToReplyText:
       "Transformez votre brouillon en une réponse plus calme et plus claire, qui vous ressemble.",
     toolNewYearText:
-      "Des résolutions pour vous deux, d'après ce que votre conversation montre vraiment.",
+      "Une liste de résolutions pour chacun de vous et pour vous deux, d'après ce que votre chat montre vraiment.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
@@ -1801,7 +1801,7 @@ export default {
     ctaNote: "Confidentiel par conception · Vous choisissez où tourne l'IA",
     ask_newyear: "Quelles bonnes résolutions pour notre conversation ?",
     prompt_newyear:
-      "Quelles bonnes résolutions pour notre conversation ? Vérifie : répond-on à l'autre, accueil des bonnes nouvelles, qui commence, projets oubliés, frictions récurrentes, merci et soutien, meilleurs moments. Chaque résolution pour nous deux avec son message. Finis par une question pour nous.",
+      "Quelles bonnes résolutions pour notre chat ? Regarde : répond-on quand l'autre nous sollicite, comment on accueille les bonnes nouvelles, qui commence, projets jamais faits, frictions récurrentes, merci et soutien, meilleurs moments, objectifs cités. Des résolutions pour chacun et ensemble.",
     suggest_newyear_1:
       "Qu'avions-nous prévu cette année sans jamais le faire ?",
     suggest_newyear_2:
@@ -1809,6 +1809,12 @@ export default {
     suggest_newyear_3: "Que devrions-nous laisser derrière nous cette année ?",
     sampleSeasonal:
       "Cette question demande votre propre conversation : les analyses de l'exemple ont été préparées pour les autres questions.",
+    proOnlyTag: "AVEC PRO · LECTURE COMPLÈTE",
+    proOnlyNote:
+      "La lecture du Nouvel An fait partie de Pro. Pas d'aperçu gratuit pour cette question.",
+    proOnlyButton: "Débloquer avec Pro",
+    resolutionsTogether: "Ensemble",
+    error_pro_only: "Cette question fait partie de Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1926,15 +1932,15 @@ export default {
     seoTitle:
       "Bonnes résolutions {year} d'après votre conversation | WhatsAnalyze",
     seoDescription:
-      "Laissez une IA lire votre conversation WhatsApp et suggérer de bonnes résolutions pour vous deux, chacune appuyée par un vrai message. Gratuit sur votre appareil, anonymisé dans le cloud.",
+      "Laisse l'IA lire ton chat WhatsApp et lister des résolutions du Nouvel An pour chacun de vous et pour vous deux : objectifs personnels et objectifs pour votre relation. Avec Pro, anonymisé pour l'IA.",
     ogTitle: "Quelles résolutions pour votre conversation en {year} ?",
     ogDescription:
-      "Sept questions issues de la recherche sur les relations, avec les réponses de votre conversation et des résolutions pour vous deux.",
+      "Sept questions issues de la recherche sur les relations, répondues à partir de votre chat, avec une liste de résolutions pour chacun de vous et pour vous deux.",
     heroTitle: "Quelles résolutions pour votre conversation en {year} ?",
     heroSubtitle:
-      "L'IA cherche dans votre conversation sept choses qui font durer une relation ou une amitié, puis suggère des résolutions pour vous deux, chacune appuyée par un vrai message.",
+      "L'IA lit votre chat à la recherche de sept choses qui font durer une relation ou une amitié, puis liste des résolutions pour chacun de vous et pour vous deux : des objectifs personnels tirés de ce dont vous parlez, et des objectifs pour la façon dont vous vous traitez.",
     heroNote:
-      "Sur vous deux, pour que vous puissiez l'envoyer · L'IA cloud ne reçoit que des extraits anonymisés",
+      "Avec Pro · Sur vous deux, pour que tu puisses l'envoyer · L'IA ne reçoit que des extraits anonymisés",
     continueButton: "Trouver nos résolutions",
     exportGuide: "Comment exporter une conversation WhatsApp ?",
     checksEyebrow: "Ce que l'IA vérifie",
@@ -1975,26 +1981,26 @@ export default {
     exampleEyebrow: "Exemple",
     exampleTitle: "À quoi ressemble une analyse",
     exampleText:
-      "Une conversation inventée dans la vraie mise en page : des résolutions pour vous deux, chacune tirée de ce que montre la conversation.",
+      "Un chat inventé dans la vraie mise en page : des résolutions pour chacun de vous et pour vous deux, chacune tirée de ce que montre le chat.",
     exampleAnswer:
-      "Votre conversation est chaleureuse et pleine de blagues, mais les projets glissent sans cesse. Pour l'an prochain : moins de « il faudrait qu'on », plus de dates dans l'agenda, et une question de plus chaque fois que l'autre partage une bonne nouvelle. Quel projet allez-vous vraiment réserver en premier ?",
+      "Votre chat est chaleureux et plein de blagues, mais les projets glissent toujours. Quatre résolutions pour l'année prochaine : par laquelle commencez-vous ?",
     exampleVibe: "Beaucoup de rires, trop de projets reportés",
     exampleSummary:
       "Deux personnes qui s'apprécient visiblement, répondent vite et plaisantent beaucoup, et qui ont parlé six fois du même week-end sans jamais le réserver.",
-    exampleResolution1Title: "Réserver le week-end",
+    exampleResolution1Title: "S'inscrire au semi-marathon",
     exampleResolution1Text:
-      "Le week-end au lac est revenu six fois entre mars et octobre. Fixez une date en janvier.",
-    exampleResolution2Title: "Poser une question de plus",
+      "Mia en a parlé en avril, en mai et en septembre. Les inscriptions ouvrent en janvier.",
+    exampleResolution2Title: "Écrire en premier un soir par semaine",
     exampleResolution2Text:
-      "Les bonnes nouvelles recevaient souvent un rapide « top ! » et rien de plus. Une question de suivi en fait une vraie conversation.",
-    exampleResolution3Title: "Commencer chacun son tour",
+      "À l'automne, c'est surtout Mia qui lançait les conversations. Un soir par semaine, c'est Sam qui commence.",
+    exampleResolution3Title: "Réserver le week-end au lac",
     exampleResolution3Text:
-      "À l'automne, c'est surtout Mia qui lançait les conversations. L'an prochain, Sam commence un soir par semaine.",
+      "Il est revenu six fois entre mars et octobre. Choisissez une date en janvier.",
     exampleBadge: "Exemple inventé",
     faqTitle: "Questions sur le bilan du Nouvel An",
     faq1Q: "Comment l'IA trouve-t-elle des résolutions dans une conversation ?",
     faq1A:
-      "Elle lit votre conversation à la lumière des sept points ci-dessus et suggère des résolutions pour vous deux, chacune avec le message dont elle vient. Elle termine par une question pour vous deux. Si la conversation n'en montre pas assez, elle le dit au lieu de deviner.",
+      "Elle lit votre chat selon les sept points ci-dessus et liste des résolutions pour chacun de vous et pour vous deux : des objectifs personnels que vous évoquez dans le chat, et des objectifs pour la façon dont vous vous traitez. Chacune vient de ce que montre le chat. Si le chat n'en montre pas assez, elle le dit au lieu de deviner.",
     faq2Q: "Puis-je envoyer le résultat à l'autre personne ?",
     faq2A:
       "Oui, dans une conversation à deux. L'analyse parle de vous deux en vous nommant plutôt que de s'adresser à un seul côté, vous pouvez donc l'envoyer à l'autre personne sur WhatsApp.",
@@ -2003,13 +2009,22 @@ export default {
       "Oui. Les sept questions conviennent à toute conversation : un partenaire, un meilleur ami, un parent, un frère ou une sœur, et aussi les groupes.",
     faq4Q: "Ma conversation est-elle envoyée en ligne ?",
     faq4A:
-      "Pas pour l'IA sur l'appareil : elle fonctionne dans votre navigateur et rien de ce qu'elle lit ne quitte votre appareil. Si vous choisissez l'IA dans le cloud, seuls des extraits anonymisés sont envoyés (noms remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés), et notre fournisseur d'IA ne s'en sert pas pour l'entraînement.",
+      "Ton chat reste sur ton appareil. Pour la lecture, seuls des extraits anonymisés sont envoyés à l'IA dans le cloud (noms remplacés ; numéros, e-mails, liens et IBAN supprimés), et notre fournisseur d'IA ne s'en sert pas pour l'entraînement.",
     faq5Q: "Est-ce gratuit ?",
     faq5A:
-      "L'analyse IA sur l'appareil est gratuite et sans compte. Sans abonnement, vous pouvez aussi essayer un court aperçu gratuit dans le cloud. L'analyse complète dans le cloud et plus de questions de suivi chaque jour font partie de Pro ({price}/mois).",
+      "Non : la lecture du Nouvel An fait partie de Pro ({price}/mois) et d'Ultra. Les statistiques du chat restent gratuites, tout comme l'aperçu gratuit pour les autres questions à l'IA.",
     ctaTitle: "Commencez la nouvelle année par un regard en arrière, ensemble",
     ctaButton: "Trouver nos résolutions",
-    ctaNote: "Gratuit sur votre appareil · Sans compte · Sur vous deux",
+    ctaNote: "Avec Pro · Sur vous deux · Anonymisé pour l'IA",
+    exampleResolution4Title: "Poser une question de plus",
+    exampleResolution4Text:
+      "Les bonnes nouvelles recevaient souvent un rapide « top ! » et rien de plus. Une question de plus en fait une conversation.",
+    privacy2Title: "Les statistiques restent ici",
+    privacy2Text:
+      "Les graphiques et les chiffres sont calculés dans ton navigateur. Rien de ce qu'ils lisent ne quitte ton appareil.",
+    privacy3Title: "Anonymisé pour l'IA",
+    privacy3Text:
+      "Pour la lecture, seuls des extraits anonymisés partent vers l'IA dans le cloud : noms remplacés ; numéros, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
   },
   situationSameFight: {
     navLabel: "Toujours la même dispute ?",

@@ -114,22 +114,11 @@ test("the home page's present asks for a gift idea", async ({ page }) => {
 });
 
 // From 20 December to 15 January the home page's AI card asks the New
-// Year's question (?ask=newyear): the reader sees the short question, the
-// model gets it with what to check in the chat.
+// Year's question (?ask=newyear), which is for Pro only: no free preview
+// goes out, the cloud card leads to Pro.
 test("the home page's New Year card asks for resolutions", async ({ page }) => {
   test.skip(!newYearSeason(), "only from 20 December to 15 January");
-  const calls = await stubCallable(page, "analyzeChatAi", {
-    insights: {
-      answer: "Book the trip you keep planning. What will you book first?",
-      summary: "Two friends planning trips.",
-      vibe: "Travel buddies",
-      people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
-      dynamics: [],
-      topics: [],
-      highlights: [],
-    },
-    locked: { people: 1, dynamics: 0, topics: 0, highlights: 0 },
-  });
+  const calls = await stubCallable(page, "analyzeChatAi", { insights: {} });
 
   await page.goto("/");
   await expect(page.getByTestId("home-feature-ai")).toHaveCount(0);
@@ -139,12 +128,9 @@ test("the home page's New Year card asks for resolutions", async ({ page }) => {
   await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=newyear$/);
   await expectAsked(page, "Which New Year's resolutions does our chat need?");
 
-  await page.getByRole("button", { name: "Get my free AI preview" }).click();
-  await expect(page.locator(".report-answer")).toContainText("Book the trip");
-  const sent = JSON.parse(calls[0].postData()).data;
-  expect(sent.ask.question).toMatch(
-    /^Which New Year's resolutions does our chat need\? Check: .+ End with one question for us\.$/,
-  );
-  // About both of them: who "I" is doesn't go to the model.
-  expect(sent.ask.me ?? null).toBeNull();
+  await expect(page.getByTestId("ai-pro-only")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Unlock with Pro" }),
+  ).toBeVisible();
+  expect(calls).toHaveLength(0);
 });

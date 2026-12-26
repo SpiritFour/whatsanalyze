@@ -35,7 +35,10 @@ import {
   buildPrompt,
   checkCitations,
   coachOutcome,
+  AI_PRESETS,
   insightsSchema,
+  newYearInsightsSchema,
+  PRO_ONLY_PRESETS,
   keepSentCites,
   placeMoments,
   sentMessageIds,
@@ -213,6 +216,8 @@ const requestSchema = z.object({
       me: optional(z.string().max(20)),
       // What the reader says the chat doesn't show, anonymized like it.
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+      // A preset the reading is shaped for (insights.ts AI_PRESETS).
+      preset: optional(z.enum(AI_PRESETS)),
     }),
   ),
   // Counted on the device over every message (utils/ai/readingFacts.js).
@@ -483,6 +488,11 @@ export const analyzeChatAi = onCall(
       digest.transcript = digest.transcript.slice(-PREVIEW_TRANSCRIPT_CHARS);
     }
 
+    // Before a free use is taken: the page offers these to subscribers only.
+    if (preview && ask?.preset && PRO_ONLY_PRESETS.includes(ask.preset)) {
+      throw new HttpsError("permission-denied", "pro_only");
+    }
+
     let remaining: number | null = null;
     if (caller.kind === "preview") {
       const raw = request.rawRequest;
@@ -533,7 +543,10 @@ export const analyzeChatAi = onCall(
         model: languageModel(model, aiApiKey.value()),
         system,
         prompt,
-        output: Output.object({ schema: insightsSchema }),
+        output: Output.object({
+          schema:
+            ask?.preset === "newyear" ? newYearInsightsSchema : insightsSchema,
+        }),
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         providerOptions: {
           openai: {

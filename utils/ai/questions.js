@@ -32,6 +32,11 @@ export const AI_QUESTIONS = [
  * longer than the label the reader sees (`toolsAi.ask_<id>`): the things to
  * check in the chat before answering.
  *
+ * `pro`: subscribers only, with no free preview and no on-device reading.
+ * The function knows it by its id (AiAsk.preset in functions/src/ai/
+ * insights.ts) and shapes the reading for it: newyear adds a list of
+ * resolutions, for each person and for them together.
+ *
  * newyear: a year-end look at the chat, about both people so it can be sent.
  * What it checks follows relationship research and year-end review practice:
  * whether a reach-out is answered ("turning toward" a bid, Gottman), how good
@@ -45,9 +50,14 @@ export const SEASONAL_QUESTIONS = [
     needsMe: false,
     sendable: true,
     prompt: true,
+    pro: true,
     season: { from: [12, 20], until: [1, 15] },
   },
 ];
+
+/** Whether a question is for subscribers only (`pro`). */
+export const isProQuestion = (id) =>
+  ALL_QUESTIONS.some((q) => q.id === id && q.pro);
 
 /** Every question with a label of its own, seasonal ones included. */
 export const ALL_QUESTIONS = [...AI_QUESTIONS, ...SEASONAL_QUESTIONS];

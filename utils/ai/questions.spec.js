@@ -3,6 +3,7 @@ import {
   ALL_QUESTIONS,
   SEASONAL_QUESTIONS,
   inSeason,
+  isProQuestion,
   isSeasonalQuestion,
   seasonalQuestionIds,
 } from "./questions";
@@ -71,4 +72,33 @@ describe("the New Year's question", () => {
       }
     },
   );
+});
+
+describe("Pro questions", () => {
+  it("the New Year's question is for subscribers only, the others aren't", () => {
+    expect(isProQuestion("newyear")).toBe(true);
+    for (const q of ALL_QUESTIONS.filter((q) => q.id !== "newyear")) {
+      expect(isProQuestion(q.id)).toBe(false);
+    }
+    expect(isProQuestion("custom")).toBe(false);
+    expect(isProQuestion(null)).toBe(false);
+  });
+
+  it("every language has the Pro gate's texts and the resolutions' heading", () => {
+    for (const [lang, m] of Object.entries(messages)) {
+      for (const key of [
+        "proOnlyTag",
+        "proOnlyNote",
+        "proOnlyButton",
+        "resolutionsTogether",
+        "error_pro_only",
+      ]) {
+        expect([lang, key, typeof m.toolsAi[key]]).toEqual([
+          lang,
+          key,
+          "string",
+        ]);
+      }
+    }
+  });
 });

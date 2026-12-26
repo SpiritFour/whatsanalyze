@@ -167,16 +167,19 @@ export default {
       kind: "ai",
       version: 1,
       question: t("toolsAi.ask_newyear"),
-      ranOn: "local",
+      ranOn: "cloud",
       coverage: null,
       insights: {
         answer: t("situationNewYear.exampleAnswer"),
         vibe: t("situationNewYear.exampleVibe"),
         summary: t("situationNewYear.exampleSummary"),
         people: [],
-        dynamics: [1, 2, 3].map((i) => ({
-          title: t(`situationNewYear.exampleResolution${i}Title`),
-          description: t(`situationNewYear.exampleResolution${i}Text`),
+        dynamics: [],
+        // Mia's, Sam's, then two together (AiAnswer groups them).
+        resolutions: ["Mia", "Sam", "together", "together"].map((who, i) => ({
+          who,
+          title: t(`situationNewYear.exampleResolution${i + 1}Title`),
+          description: t(`situationNewYear.exampleResolution${i + 1}Text`),
         })),
         topics: [],
         highlights: [],
@@ -184,11 +187,17 @@ export default {
     }));
 
     const pillars = computed(() =>
-      ["mdi-cellphone-lock", "mdi-shield-lock-outline", "mdi-incognito"].map(
+      ["mdi-cellphone-lock", "mdi-chart-box-outline", "mdi-incognito"].map(
         (icon, i) => ({
           icon,
-          title: t(`situationSameFight.privacy${i + 1}Title`),
-          text: t(`situationSameFight.privacy${i + 1}Text`),
+          // Kept on this device, as everywhere; then this page's own two:
+          // no on-device reading and no free preview for this question.
+          title: t(
+            `${i ? "situationNewYear" : "situationSameFight"}.privacy${i + 1}Title`,
+          ),
+          text: t(
+            `${i ? "situationNewYear" : "situationSameFight"}.privacy${i + 1}Text`,
+          ),
         }),
       ),
     );

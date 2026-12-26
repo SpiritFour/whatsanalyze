@@ -996,7 +996,7 @@ export default {
     toolWhatToReplyText:
       "Trasforma la tua bozza in una risposta più calma e chiara, che suoni ancora come te.",
     toolNewYearText:
-      "Buoni propositi per voi due, da ciò che la vostra chat mostra davvero.",
+      "Un elenco di propositi per ciascuno di voi e per voi due insieme, da ciò che la vostra chat mostra davvero.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
@@ -1773,13 +1773,19 @@ export default {
     ctaNote: "Privata per progettazione · Scegli tu dove gira l'IA",
     ask_newyear: "Di quali buoni propositi ha bisogno la nostra chat?",
     prompt_newyear:
-      "Di quali buoni propositi ha bisogno la nostra chat? Controlla: se rispondiamo all'altro, come accogliamo le belle notizie, chi inizia, piani mai fatti, attriti ricorrenti, grazie e sostegno, momenti migliori. Ogni proposito per entrambi col suo messaggio. Chiudi con una domanda per noi.",
+      "Quali buoni propositi servono alla nostra chat? Guarda: rispondiamo quando l'altro cerca contatto, come accogliamo le buone notizie, chi inizia, piani mai fatti, attriti ricorrenti, grazie e sostegno, momenti migliori, obiettivi citati. Propositi per ciascuno di noi e insieme.",
     suggest_newyear_1:
       "Cosa avevamo in programma quest'anno e non abbiamo mai fatto?",
     suggest_newyear_2: "Quando ci siamo sentiti più vicini quest'anno?",
     suggest_newyear_3: "Cosa dovremmo lasciarci alle spalle quest'anno?",
     sampleSeasonal:
       "Questa domanda richiede la tua chat: le analisi dell'esempio sono state preparate per le altre domande.",
+    proOnlyTag: "SOLO CON PRO · LETTURA COMPLETA",
+    proOnlyNote:
+      "La lettura di Capodanno fa parte di Pro. Per questa domanda non c'è un'anteprima gratuita.",
+    proOnlyButton: "Sblocca con Pro",
+    resolutionsTogether: "Insieme",
+    error_pro_only: "Questa domanda fa parte di Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1897,15 +1903,15 @@ export default {
     navLabel: "Buoni propositi",
     seoTitle: "Buoni propositi per il {year} dalla vostra chat | WhatsAnalyze",
     seoDescription:
-      "Lascia che un'IA legga la vostra chat WhatsApp e suggerisca buoni propositi per entrambi, ognuno supportato da un messaggio reale. Gratis sul tuo dispositivo, anonimizzato nel cloud.",
+      "Lascia che l'IA legga la tua chat di WhatsApp ed elenchi i buoni propositi per ciascuno di voi e per voi due insieme: obiettivi personali e obiettivi per la vostra relazione. Con Pro, anonimizzato per l'IA.",
     ogTitle: "Di quali propositi ha bisogno la vostra chat per il {year}?",
     ogDescription:
-      "Sette domande dalla ricerca sulle relazioni, con le risposte della vostra chat e buoni propositi per entrambi.",
+      "Sette domande dalla ricerca sulle relazioni, con risposte dalla vostra chat e un elenco di propositi per ciascuno di voi e per voi due insieme.",
     heroTitle: "Di quali propositi ha bisogno la vostra chat per il {year}?",
     heroSubtitle:
-      "L'IA cerca nella vostra chat sette cose che fanno stare bene una relazione o un'amicizia, poi suggerisce buoni propositi per entrambi, ognuno supportato da un messaggio reale.",
+      "L'IA legge la vostra chat cercando sette cose che fanno stare bene una relazione o un'amicizia, poi elenca propositi per ciascuno di voi e per voi due insieme: obiettivi personali da ciò di cui parlate e obiettivi per come vi trattate.",
     heroNote:
-      "Su entrambi, così puoi inviarlo · L'IA nel cloud riceve solo estratti anonimizzati",
+      "Con Pro · Su entrambi, così puoi inviarlo · L'IA riceve solo estratti anonimizzati",
     continueButton: "Trova i nostri propositi",
     exportGuide: "Come si esporta una chat di WhatsApp?",
     checksEyebrow: "Cosa controlla l'IA",
@@ -1945,26 +1951,26 @@ export default {
     exampleEyebrow: "Esempio",
     exampleTitle: "Com'è un'analisi",
     exampleText:
-      "Una chat inventata nel layout reale: buoni propositi per entrambi, ognuno da qualcosa che la chat mostra.",
+      "Una chat inventata nel layout reale: propositi per ciascuno di voi e per voi due insieme, ognuno da qualcosa che la chat mostra.",
     exampleAnswer:
-      "La vostra chat è affettuosa e piena di battute, ma i piani continuano a slittare. Per l'anno prossimo: meno «dovremmo», più date in calendario e una domanda in più ogni volta che l'altro condivide una bella notizia. Quale piano prenoterete davvero per primo?",
+      "La vostra chat è calda e piena di battute, ma i piani continuano a slittare. Quattro propositi per il prossimo anno: da quale iniziate?",
     exampleVibe: "Tante risate, troppi piani rimandati",
     exampleSummary:
       "Due persone che si vogliono chiaramente bene, rispondono in fretta e scherzano molto, e che hanno parlato sei volte dello stesso weekend fuori senza mai prenotarlo.",
-    exampleResolution1Title: "Prenotare il weekend",
+    exampleResolution1Title: "Iscriversi alla mezza maratona",
     exampleResolution1Text:
-      "Il weekend al lago è saltato fuori sei volte tra marzo e ottobre. Fissate una data a gennaio.",
-    exampleResolution2Title: "Fare una domanda in più",
+      "Mia ne ha parlato ad aprile, maggio e settembre. Le iscrizioni aprono a gennaio.",
+    exampleResolution2Title: "Scrivere per primo una sera a settimana",
     exampleResolution2Text:
-      "Le belle notizie ricevevano spesso un rapido «grande!» e nient'altro. Una domanda in più trasforma lo scambio in una conversazione.",
-    exampleResolution3Title: "Iniziare a turno",
+      "In autunno è stata soprattutto Mia ad aprire le conversazioni. Una sera a settimana inizia Sam.",
+    exampleResolution3Title: "Prenotare il weekend al lago",
     exampleResolution3Text:
-      "In autunno era Mia a iniziare quasi tutte le conversazioni. L'anno prossimo Sam apre una sera a settimana.",
+      "È saltato fuori sei volte tra marzo e ottobre. Scegliete una data a gennaio.",
     exampleBadge: "Esempio inventato",
     faqTitle: "Domande sul check di Capodanno",
     faq1Q: "Come trova l'IA i buoni propositi in una chat?",
     faq1A:
-      "Legge la vostra chat alla luce dei sette punti qui sopra e suggerisce propositi per entrambi, ognuno con il messaggio da cui nasce. Chiude con una domanda per voi due. Se la chat non mostra abbastanza, lo dice invece di tirare a indovinare.",
+      "Legge la vostra chat secondo i sette punti sopra ed elenca propositi per ciascuno di voi e per voi due insieme: obiettivi personali che citate nella chat e obiettivi per come vi trattate. Ognuno viene da qualcosa che la chat mostra. Se la chat non mostra abbastanza, lo dice invece di tirare a indovinare.",
     faq2Q: "Posso inviare il risultato all'altra persona?",
     faq2A:
       "Sì, in una chat tra due persone. L'analisi parla di entrambi per nome invece di rivolgersi a una sola parte, così puoi inviarla all'altra persona su WhatsApp.",
@@ -1973,13 +1979,22 @@ export default {
       "Sì. Le sette domande valgono per qualsiasi chat: partner, migliore amico, un genitore o un fratello, e anche le chat di gruppo.",
     faq4Q: "La mia chat viene caricata?",
     faq4A:
-      "Non per l'IA sul dispositivo: funziona nel tuo browser e niente di ciò che legge lascia il tuo dispositivo. Se scegli l'IA nel cloud, vengono inviati solo estratti anonimizzati (nomi sostituiti; numeri di telefono, e-mail, link e IBAN rimossi), e il nostro fornitore di IA non li usa per l'addestramento.",
+      "La tua chat resta sul tuo dispositivo. Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati (nomi sostituiti; numeri di telefono, email, link e IBAN rimossi) e il nostro fornitore di IA non li usa per l'addestramento.",
     faq5Q: "È gratis?",
     faq5A:
-      "L'analisi con IA sul dispositivo è gratuita e senza account. Senza abbonamento puoi anche provare una breve anteprima gratuita nel cloud. L'analisi completa nel cloud e più domande di approfondimento ogni giorno fanno parte di Pro ({price}/mese).",
+      "No: la lettura di Capodanno fa parte di Pro ({price}/mese) e di Ultra. Le statistiche della chat restano gratuite, come l'anteprima gratuita per le altre domande all'IA.",
     ctaTitle: "Inizia l'anno nuovo guardando indietro, insieme",
     ctaButton: "Trova i nostri propositi",
-    ctaNote: "Gratis sul tuo dispositivo · Senza account · Su entrambi",
+    ctaNote: "Con Pro · Su entrambi · Anonimizzato per l'IA",
+    exampleResolution4Title: "Fare una domanda in più",
+    exampleResolution4Text:
+      "Le belle notizie spesso ricevevano solo un veloce «bello!». Una domanda in più le trasforma in una conversazione.",
+    privacy2Title: "Le statistiche restano qui",
+    privacy2Text:
+      "Grafici e numeri vengono calcolati nel tuo browser. Niente di ciò che leggono lascia il tuo dispositivo.",
+    privacy3Title: "Anonimizzato per l'IA",
+    privacy3Text:
+      "Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati: nomi sostituiti; numeri di telefono, email, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
   },
   situationSameFight: {
     navLabel: "Sempre la stessa lite?",

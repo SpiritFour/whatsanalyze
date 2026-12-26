@@ -1400,7 +1400,7 @@ export default {
     toolWhatToReplyText:
       "Mach aus deinem Entwurf eine ruhigere, klarere Antwort, die trotzdem nach dir klingt.",
     toolNewYearText:
-      "Gute Vorsätze für euch beide, aus dem, was euer Chat wirklich zeigt.",
+      "Eine Liste guter Vorsätze für jeden von euch und für euch zusammen, aus dem, was euer Chat wirklich zeigt.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
@@ -2180,12 +2180,18 @@ export default {
     ctaNote: "Privat by Design · Du entscheidest, wo die KI läuft",
     ask_newyear: "Welche guten Vorsätze braucht unser Chat?",
     prompt_newyear:
-      "Welche guten Vorsätze braucht unser Chat? Prüfe: Antworten wir auf Kontaktversuche, wie kommen gute Nachrichten an, wer fängt an, nie umgesetzte Pläne, was immer wieder reibt, Dank und Rückhalt, beste Momente. Jeder Vorsatz für uns beide mit seiner Nachricht. Ende mit einer Frage an uns.",
+      "Welche guten Vorsätze braucht unser Chat? Prüfe: Antworten wir auf Kontaktversuche, wie kommen gute Nachrichten an, wer fängt an, nie umgesetzte Pläne, was immer wieder reibt, Dank und Rückhalt, beste Momente, genannte Ziele. Vorsätze für jeden von uns und für uns zusammen.",
     suggest_newyear_1: "Was hatten wir dieses Jahr vor und nie gemacht?",
     suggest_newyear_2: "Wann waren wir uns dieses Jahr am nächsten?",
     suggest_newyear_3: "Was sollten wir in diesem Jahr zurücklassen?",
     sampleSeasonal:
       "Diese Frage braucht deinen eigenen Chat: Die Auswertungen des Beispiels wurden für die anderen Fragen erstellt.",
+    proOnlyTag: "NUR MIT PRO · VOLLE AUSWERTUNG",
+    proOnlyNote:
+      "Die Neujahrs-Auswertung gehört zu Pro. Für diese Frage gibt es keine kostenlose Vorschau.",
+    proOnlyButton: "Mit Pro freischalten",
+    resolutionsTogether: "Gemeinsam",
+    error_pro_only: "Diese Frage gehört zu Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2302,15 +2308,15 @@ export default {
     navLabel: "Gute Vorsätze",
     seoTitle: "Gute Vorsätze aus eurem Chat für {year} | WhatsAnalyze",
     seoDescription:
-      "Lass eine KI euren WhatsApp-Chat lesen und gute Vorsätze für euch beide vorschlagen, jeder mit einer echten Nachricht belegt. Kostenlos auf deinem Gerät, anonymisiert in der Cloud.",
+      "Lass die KI deinen WhatsApp-Chat lesen und gute Vorsätze für jeden von euch und für euch zusammen auflisten: persönliche Ziele und Ziele für eure Beziehung. Mit Pro, anonymisiert für die KI.",
     ogTitle: "Welche Vorsätze braucht euer Chat für {year}?",
     ogDescription:
-      "Sieben Fragen aus der Beziehungsforschung, beantwortet aus eurem Chat, mit guten Vorsätzen für euch beide.",
+      "Sieben Fragen aus der Beziehungsforschung, beantwortet aus eurem Chat, mit einer Liste von Vorsätzen für jeden von euch und für euch zusammen.",
     heroTitle: "Welche Vorsätze braucht euer Chat für {year}?",
     heroSubtitle:
-      "Die KI liest euren Chat auf sieben Dinge hin, die eine Beziehung oder Freundschaft gut halten, und schlägt dann Vorsätze für euch beide vor, jeder mit einer echten Nachricht belegt.",
+      "Die KI liest euren Chat auf sieben Dinge hin, die eine Beziehung oder Freundschaft gut halten, und listet dann Vorsätze für jeden von euch und für euch zusammen auf: persönliche Ziele aus dem, worüber ihr schreibt, und Ziele dafür, wie ihr miteinander umgeht.",
     heroNote:
-      "Über euch beide, damit du es weiterschicken kannst · Die Cloud-KI bekommt nur anonymisierte Auszüge",
+      "Mit Pro · Über euch beide, damit du es weiterschicken kannst · Die KI bekommt nur anonymisierte Auszüge",
     continueButton: "Unsere Vorsätze finden",
     exportGuide: "Wie exportiere ich einen WhatsApp-Chat?",
     checksEyebrow: "Was die KI prüft",
@@ -2351,26 +2357,26 @@ export default {
     exampleEyebrow: "Beispiel",
     exampleTitle: "So sieht eine Auswertung aus",
     exampleText:
-      "Ein erfundener Chat im echten Layout: gute Vorsätze für euch beide, jeder aus etwas, das der Chat zeigt.",
+      "Ein ausgedachter Chat im echten Layout: Vorsätze für jeden von euch und für euch zusammen, jeder aus etwas, das der Chat zeigt.",
     exampleAnswer:
-      "Euer Chat ist herzlich und voller Witze, aber Pläne rutschen immer wieder nach hinten. Fürs nächste Jahr: weniger „wir sollten mal“, mehr Termine im Kalender und eine Nachfrage mehr, wenn der andere gute Neuigkeiten teilt. Welchen Plan bucht ihr als Erstes wirklich?",
+      "Euer Chat ist herzlich und voller Witze, aber Pläne rutschen immer wieder. Vier Vorsätze fürs nächste Jahr: Mit welchem fangt ihr an?",
     exampleVibe: "Viel Gelächter, zu viele verschobene Pläne",
     exampleSummary:
       "Zwei, die sich sichtlich mögen, schnell antworten und viel herumalbern und die sechsmal über denselben Wochenendausflug gesprochen haben, ohne ihn zu buchen.",
-    exampleResolution1Title: "Den Ausflug buchen",
+    exampleResolution1Title: "Für den Halbmarathon anmelden",
     exampleResolution1Text:
-      "Das Wochenende am See kam zwischen März und Oktober sechsmal zur Sprache. Legt im Januar ein Datum fest.",
-    exampleResolution2Title: "Eine Frage mehr stellen",
+      "Mia hat ihn im April, Mai und September erwähnt. Die Anmeldung startet im Januar.",
+    exampleResolution2Title: "Einen Abend pro Woche zuerst schreiben",
     exampleResolution2Text:
-      "Auf gute Nachrichten kam oft nur ein schnelles „cool!“ und sonst nichts. Eine Nachfrage macht daraus ein Gespräch.",
-    exampleResolution3Title: "Abwechselnd anfangen",
+      "Im Herbst hat meistens Mia die Gespräche begonnen. An einem Abend pro Woche fängt Sam an.",
+    exampleResolution3Title: "Das Wochenende am See buchen",
     exampleResolution3Text:
-      "Im Herbst hat meistens Mia die Gespräche begonnen. Nächstes Jahr fängt Sam an einem Abend pro Woche an.",
+      "Es kam zwischen März und Oktober sechsmal zur Sprache. Legt im Januar ein Datum fest.",
     exampleBadge: "Erfundenes Beispiel",
     faqTitle: "Fragen zum Neujahrscheck",
     faq1Q: "Wie findet die KI gute Vorsätze in einem Chat?",
     faq1A:
-      "Sie liest euren Chat auf die sieben Punkte oben hin und schlägt Vorsätze für euch beide vor, jeweils mit der Nachricht, aus der sie stammen. Am Ende steht eine Frage an euch beide. Wenn der Chat nicht genug zeigt, sagt sie das, statt zu raten.",
+      "Sie liest euren Chat auf die sieben Punkte oben hin und listet Vorsätze für jeden von euch und für euch zusammen auf: persönliche Ziele, die ihr im Chat erwähnt, und Ziele dafür, wie ihr miteinander umgeht. Jeder kommt aus etwas, das der Chat zeigt. Zeigt der Chat zu wenig, sagt sie das, statt zu raten.",
     faq2Q: "Kann ich das Ergebnis der anderen Person schicken?",
     faq2A:
       "Ja, in einem Chat zwischen zwei Personen. Die Auswertung ist über euch beide mit Namen geschrieben statt an eine Seite gerichtet, sodass du sie der anderen Person auf WhatsApp schicken kannst.",
@@ -2379,13 +2385,22 @@ export default {
       "Ja. Die sieben Checks passen zu jedem Chat: Partner, beste Freundin, Eltern oder Geschwister, und auch zu Gruppenchats.",
     faq4Q: "Wird mein Chat hochgeladen?",
     faq4A:
-      "Nicht für die KI auf dem Gerät: Sie läuft in deinem Browser, und nichts, was sie liest, verlässt dein Gerät. Wenn du die Cloud-KI wählst, werden nur anonymisierte Auszüge gesendet (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit.",
+      "Dein Chat bleibt auf deinem Gerät. Für die Auswertung gehen nur anonymisierte Auszüge an die Cloud-KI (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit.",
     faq5Q: "Ist es kostenlos?",
     faq5A:
-      "Die KI-Auswertung auf dem Gerät ist kostenlos und ohne Konto. Ohne Abo kannst du außerdem eine kurze kostenlose Cloud-Vorschau ausprobieren. Die vollständige Cloud-Auswertung und mehr Rückfragen pro Tag gehören zu Pro ({price}/Monat).",
+      "Nein: Die Neujahrs-Auswertung gehört zu Pro ({price}/Monat) und Ultra. Die Chat-Statistiken bleiben kostenlos, ebenso die kostenlose Vorschau für die anderen KI-Fragen.",
     ctaTitle: "Startet das neue Jahr mit einem gemeinsamen Rückblick",
     ctaButton: "Unsere Vorsätze finden",
-    ctaNote: "Kostenlos auf deinem Gerät · Ohne Konto · Über euch beide",
+    ctaNote: "Mit Pro · Über euch beide · Anonymisiert für die KI",
+    exampleResolution4Title: "Eine Frage mehr stellen",
+    exampleResolution4Text:
+      "Auf gute Nachrichten kam oft nur ein schnelles „cool!“. Eine Nachfrage macht daraus ein Gespräch.",
+    privacy2Title: "Die Statistiken bleiben hier",
+    privacy2Text:
+      "Diagramme und Zahlen werden in deinem Browser berechnet. Nichts davon verlässt dein Gerät.",
+    privacy3Title: "Anonymisiert für die KI",
+    privacy3Text:
+      "Für die Auswertung gehen nur anonymisierte Auszüge an die Cloud-KI: Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
   },
   situationSameFight: {
     navLabel: "Immer der gleiche Streit?",

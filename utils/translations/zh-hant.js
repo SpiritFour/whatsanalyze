@@ -1283,7 +1283,7 @@ export default {
       "回覆時間、最長的沉默，以及目前的狀況，冷靜地呈現在你眼前。",
     toolWhatToReplyText:
       "將你的草稿改寫成更冷靜、更清楚，又仍然像你本人的回覆。",
-    toolNewYearText: "從聊天真正呈現的內容，為你們兩人找出新年新希望。",
+    toolNewYearText: "從聊天真正呈現的內容，列出你們各自和一起的新年新希望。",
   },
   homeLanding: {
     heroTitle: "幾秒鐘分析你的 {messenger}",
@@ -2006,11 +2006,16 @@ export default {
     ctaNote: "以隱私為設計核心・由你選擇 AI 在哪裡執行",
     ask_newyear: "我們的聊天需要哪些新年新希望？",
     prompt_newyear:
-      "我們的聊天需要哪些新年新希望？請檢查：主動找對方時有沒有得到回應、怎麼回應好消息、誰先開口、說了沒做的計畫、反覆起摩擦的事、感謝與支持、最美好的時刻。為我們兩人各給出新希望，並附上對應的訊息。最後問我們一個問題。",
+      "我們的聊天需要哪些新年新希望？檢查：對方找我們時有沒有回應、怎麼回應好消息、誰先開口、沒實現的計畫、反覆的摩擦、感謝與支持、最美好的時刻、提過的目標。為我們各自和一起提出新希望。",
     suggest_newyear_1: "今年我們計畫了卻一直沒做的是什麼？",
     suggest_newyear_2: "今年我們什麼時候感覺最親近？",
     suggest_newyear_3: "今年有什麼該放下，不帶進新的一年？",
     sampleSeasonal: "這個問題需要你自己的聊天：範例的解讀是為其他問題準備的。",
+    proOnlyTag: "PRO 專屬 · 完整解讀",
+    proOnlyNote: "新年解讀是 Pro 的功能。這個問題沒有免費預覽。",
+    proOnlyButton: "用 Pro 解鎖",
+    resolutionsTogether: "一起",
+    error_pro_only: "這個問題是 Pro 的功能。",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2120,14 +2125,14 @@ export default {
     navLabel: "新年新希望",
     seoTitle: "從聊天找出 {year} 新年新希望 | WhatsAnalyze",
     seoDescription:
-      "讓 AI 讀您的 WhatsApp 聊天，為你們兩人提出新年新希望，每一項都有真實訊息為依據。在您的裝置上免費，在雲端則經過匿名化。",
+      "讓 AI 讀你的 WhatsApp 聊天，列出你們各自和一起的新年新希望：個人目標，以及關係的目標。Pro 功能，傳給 AI 前先匿名化。",
     ogTitle: "{year} 年，您的聊天需要哪些新希望？",
     ogDescription:
-      "七個來自關係研究的問題，從您的聊天中找到答案，並附上給你們兩人的新希望。",
+      "七個來自關係研究的問題，從你們的聊天中回答，並列出你們各自和一起的新年新希望。",
     heroTitle: "{year} 年，您的聊天需要哪些新希望？",
     heroSubtitle:
-      "AI 會從您的聊天中檢視七件讓感情或友誼保持美好的事，再為你們兩人提出新希望，每一項都有真實訊息為依據。",
-    heroNote: "寫的是你們兩人，可以直接傳給對方 · 雲端 AI 只會收到匿名化的摘錄",
+      "AI 依照讓感情或友誼維持良好的七件事來讀你們的聊天，再列出你們各自和一起的新年新希望：從聊天話題看出的個人目標，以及彼此相處的目標。",
+    heroNote: "Pro 功能 · 關於你們兩個，可以傳給對方 · AI 只收到匿名化的片段",
     continueButton: "找出我們的新希望",
     exportGuide: "如何匯出 WhatsApp 聊天？",
     checksEyebrow: "AI 檢視的內容",
@@ -2161,26 +2166,24 @@ export default {
     exampleEyebrow: "範例",
     exampleTitle: "一份解讀的樣子",
     exampleText:
-      "以真實版面呈現的虛構聊天：給你們兩人的新希望，每一項都來自聊天中呈現的內容。",
+      "以真實版面呈現的虛構聊天：你們各自和一起的新年新希望，每一項都來自聊天中的內容。",
     exampleAnswer:
-      "你們的聊天溫暖又充滿玩笑，但計畫總是一延再延。明年：少一點「改天吧」，多一點寫進行事曆的日期；對方分享好消息時，再多問一個問題。你們會先真正預訂哪個計畫？",
+      "你們的聊天溫暖又充滿玩笑，但計畫總是一延再延。明年的四個新希望：要先從哪一個開始？",
     exampleVibe: "笑聲很多，延後的計畫也太多",
     exampleSummary:
       "兩個明顯很享受彼此陪伴的人，回覆很快、常開玩笑，卻把同一趟週末旅行聊了六次都沒預訂。",
-    exampleResolution1Title: "預訂那趟旅行",
-    exampleResolution1Text:
-      "湖邊週末從三月到十月被提了六次。一月就選個日期吧。",
-    exampleResolution2Title: "多問一個問題",
+    exampleResolution1Title: "報名半程馬拉松",
+    exampleResolution1Text: "Mia 在四月、五月和九月都提過。報名一月開始。",
+    exampleResolution2Title: "每週有一晚先傳訊息",
     exampleResolution2Text:
-      "好消息常常只換來一句很快的「讚！」就沒了。多問一個問題，就能變成一段對話。",
-    exampleResolution3Title: "輪流開啟話題",
-    exampleResolution3Text:
-      "秋天大多是 Mia 先開口。明年每週有一個晚上由 Sam 先開口。",
+      "秋天大多是 Mia 先開啟對話。每週有一晚換 Sam 先開口。",
+    exampleResolution3Title: "訂下湖邊的週末",
+    exampleResolution3Text: "三月到十月之間提了六次。一月就把日期定下來。",
     exampleBadge: "虛構範例",
     faqTitle: "關於新年檢視的問題",
     faq1Q: "AI 如何從聊天中找出新希望？",
     faq1A:
-      "它會依上面七個重點閱讀您的聊天，為你們兩人提出新希望，每一項都附上它所依據的訊息，最後留給你們一個問題。如果聊天內容不足，它會直接說明，而不是猜測。",
+      "它依照上面七個重點讀你們的聊天，列出你們各自和一起的新年新希望：聊天中提到的個人目標，以及彼此相處的目標。每一項都來自聊天中的內容。如果聊天內容不夠，它會直說，而不是用猜的。",
     faq2Q: "可以把結果傳給對方嗎？",
     faq2A:
       "可以，只要是兩人之間的聊天。解讀會用兩人的名字描述你們雙方，而不是只對其中一方說話，所以您可以直接在 WhatsApp 上傳給對方。",
@@ -2189,13 +2192,22 @@ export default {
       "適用。這七項檢視適用於任何聊天：伴侶、好朋友、父母或兄弟姊妹，群組聊天也可以。",
     faq4Q: "我的聊天會被上傳嗎？",
     faq4A:
-      "裝置端 AI 不會上傳：它在您的瀏覽器中運作，它讀取的任何內容都不會離開您的裝置。如果您選擇雲端 AI，只會傳送匿名化的摘錄（姓名會被替換，電話號碼、電子郵件、連結和 IBAN 會被移除），而我們的 AI 供應商不會用它們訓練模型。",
+      "你的聊天留在你的裝置上。解讀時只會把匿名化的片段傳給雲端 AI（名字已替換；電話、電子郵件、連結和 IBAN 已移除），我們的 AI 供應商也不會用來訓練。",
     faq5Q: "免費嗎？",
     faq5A:
-      "裝置端 AI 解讀是免費的，無須帳號。沒有訂閱的話，您也可以試用簡短的免費雲端預覽。完整的雲端解讀以及每天更多的後續問題，則屬於 Pro（每月 {price}）的功能。",
+      "不是：新年解讀是 Pro（每月 {price}）和 Ultra 的功能。聊天統計仍然免費，其他 AI 問題的免費預覽也一樣。",
     ctaTitle: "一起回顧這一年，迎接新的一年",
     ctaButton: "找出我們的新希望",
-    ctaNote: "免費，在您的裝置上運作 · 無須帳號 · 寫的是你們兩人",
+    ctaNote: "Pro 功能 · 關於你們兩個 · 傳給 AI 前先匿名化",
+    exampleResolution4Title: "多問一個問題",
+    exampleResolution4Text:
+      "好消息常常只換來一句快速的「讚！」。多問一句，就變成一段對話。",
+    privacy2Title: "統計留在這裡",
+    privacy2Text:
+      "圖表和數字在你的瀏覽器裡計算。它們讀到的內容都不會離開你的裝置。",
+    privacy3Title: "傳給 AI 前先匿名化",
+    privacy3Text:
+      "解讀時只會把匿名化的片段傳給雲端 AI：名字已替換；電話、電子郵件、連結和 IBAN 已移除。AI 供應商不會用來訓練。",
   },
   situationSameFight: {
     navLabel: "又吵同一件事？",

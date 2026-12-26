@@ -1385,7 +1385,7 @@ export default {
     toolWhatToReplyText:
       "Convierte tu borrador en una respuesta más tranquila y clara que siga sonando a ti.",
     toolNewYearText:
-      "Propósitos para los dos, a partir de lo que vuestro chat muestra de verdad.",
+      "Una lista de propósitos para cada uno y para los dos juntos, a partir de lo que vuestro chat muestra de verdad.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
@@ -2163,12 +2163,18 @@ export default {
     ctaNote: "Privado por diseño · Tú eliges dónde se ejecuta la IA",
     ask_newyear: "¿Qué propósitos de Año Nuevo necesita nuestro chat?",
     prompt_newyear:
-      "¿Qué propósitos de Año Nuevo necesita nuestro chat? Revisa: si respondemos al otro, cómo recibimos buenas noticias, quién empieza, planes nunca hechos, roces recurrentes, gratitud y apoyo, mejores momentos. Cada propósito para ambos con su mensaje. Acaba con una pregunta para nosotros.",
+      "¿Qué propósitos de Año Nuevo necesita nuestro chat? Mira: si respondemos cuando el otro busca contacto, cómo recibimos las buenas noticias, quién empieza, planes nunca hechos, roces repetidos, gratitud y apoyo, mejores momentos, metas mencionadas. Propósitos para cada uno y juntos.",
     suggest_newyear_1: "¿Qué planeamos este año y nunca hicimos?",
     suggest_newyear_2: "¿Cuándo nos sentimos más cerca este año?",
     suggest_newyear_3: "¿Qué deberíamos dejar atrás este año?",
     sampleSeasonal:
       "Esta pregunta necesita tu propio chat: los análisis del ejemplo se prepararon para las otras preguntas.",
+    proOnlyTag: "SOLO CON PRO · LECTURA COMPLETA",
+    proOnlyNote:
+      "La lectura de Año Nuevo es parte de Pro. Para esta pregunta no hay vista previa gratuita.",
+    proOnlyButton: "Desbloquear con Pro",
+    resolutionsTogether: "Juntos",
+    error_pro_only: "Esta pregunta es parte de Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2285,15 +2291,15 @@ export default {
     seoTitle:
       "Propósitos de Año Nuevo desde vuestro chat para {year} | WhatsAnalyze",
     seoDescription:
-      "Deja que una IA lea vuestro chat de WhatsApp y proponga propósitos de Año Nuevo para los dos, cada uno respaldado por un mensaje real. Gratis en tu dispositivo, anonimizado en la nube.",
+      "Deja que la IA lea tu chat de WhatsApp y haga una lista de propósitos de Año Nuevo para cada uno y para los dos juntos: metas personales y metas para vuestra relación. Con Pro, anonimizado para la IA.",
     ogTitle: "¿Qué propósitos necesita vuestro chat para {year}?",
     ogDescription:
-      "Siete preguntas de la investigación sobre relaciones, respondidas a partir de vuestro chat, con propósitos para los dos.",
+      "Siete preguntas de la investigación sobre relaciones, respondidas desde vuestro chat, con una lista de propósitos para cada uno y para los dos juntos.",
     heroTitle: "¿Qué propósitos necesita vuestro chat para {year}?",
     heroSubtitle:
-      "La IA lee vuestro chat buscando siete cosas que mantienen bien una relación o una amistad y luego propone propósitos para los dos, cada uno respaldado por un mensaje real.",
+      "La IA lee vuestro chat buscando siete cosas que mantienen bien una relación o una amistad, y luego hace una lista de propósitos para cada uno y para los dos juntos: metas personales de lo que habláis y metas para cómo os tratáis.",
     heroNote:
-      "Sobre los dos, para que puedas enviarlo · La IA en la nube solo recibe extractos anonimizados",
+      "Con Pro · Sobre los dos, para que puedas enviarlo · La IA solo recibe fragmentos anonimizados",
     continueButton: "Encontrar nuestros propósitos",
     exportGuide: "¿Cómo exporto un chat de WhatsApp?",
     checksEyebrow: "Qué revisa la IA",
@@ -2332,26 +2338,26 @@ export default {
     exampleEyebrow: "Ejemplo",
     exampleTitle: "Así es un análisis",
     exampleText:
-      "Un chat inventado con el diseño real: propósitos para los dos, cada uno a partir de algo que muestra el chat.",
+      "Un chat inventado con el diseño real: propósitos para cada uno y para los dos juntos, cada uno a partir de algo que muestra el chat.",
     exampleAnswer:
-      "Vuestro chat es cariñoso y está lleno de bromas, pero los planes se siguen aplazando. Para el año que viene: menos «tenemos que», más fechas en el calendario y una pregunta más cada vez que el otro comparta una buena noticia. ¿Qué plan vais a reservar primero de verdad?",
+      "Vuestro chat es cálido y lleno de bromas, pero los planes siempre se aplazan. Cuatro propósitos para el próximo año: ¿con cuál empezáis?",
     exampleVibe: "Muchas risas, demasiados planes aplazados",
     exampleSummary:
       "Dos personas que claramente disfrutan juntas, responden rápido y bromean mucho, y que hablaron seis veces del mismo viaje de fin de semana sin reservarlo.",
-    exampleResolution1Title: "Reservar el viaje",
+    exampleResolution1Title: "Inscribirse en la media maratón",
     exampleResolution1Text:
-      "El fin de semana en el lago salió seis veces entre marzo y octubre. Elegid una fecha en enero.",
-    exampleResolution2Title: "Hacer una pregunta más",
+      "Mia la mencionó en abril, mayo y septiembre. Las inscripciones abren en enero.",
+    exampleResolution2Title: "Escribir primero una noche por semana",
     exampleResolution2Text:
-      "Las buenas noticias solían recibir un rápido «¡qué bien!» y nada más. Una pregunta de seguimiento lo convierte en una conversación.",
-    exampleResolution3Title: "Empezar por turnos",
+      "En otoño, Mia empezó la mayoría de las conversaciones. Una noche por semana, empieza Sam.",
+    exampleResolution3Title: "Reservar el fin de semana en el lago",
     exampleResolution3Text:
-      "En otoño, Mia empezó la mayoría de las conversaciones. El año que viene, Sam abre una noche a la semana.",
+      "Salió seis veces entre marzo y octubre. Elegid una fecha en enero.",
     exampleBadge: "Ejemplo inventado",
     faqTitle: "Preguntas sobre el repaso de Año Nuevo",
     faq1Q: "¿Cómo encuentra la IA propósitos en un chat?",
     faq1A:
-      "Lee vuestro chat buscando los siete puntos de arriba y propone propósitos para los dos, cada uno con el mensaje del que sale. Termina con una pregunta para ambos. Si el chat no muestra lo suficiente, lo dice en lugar de adivinar.",
+      "Lee vuestro chat buscando los siete puntos de arriba y hace una lista de propósitos para cada uno y para los dos juntos: metas personales que mencionáis en el chat y metas para cómo os tratáis. Cada uno sale de algo que muestra el chat. Si el chat no muestra suficiente, lo dice en lugar de adivinar.",
     faq2Q: "¿Puedo enviar el resultado a la otra persona?",
     faq2A:
       "Sí, en un chat entre dos personas. El análisis habla de los dos por vuestro nombre en lugar de dirigirse a una sola parte, así que puedes enviárselo a la otra persona por WhatsApp.",
@@ -2360,13 +2366,22 @@ export default {
       "Sí. Las siete preguntas sirven para cualquier chat: tu pareja, tu mejor amigo, tu madre o tu padre, un hermano, y también los chats de grupo.",
     faq4Q: "¿Se sube mi chat?",
     faq4A:
-      "No para la IA en tu dispositivo: funciona en tu navegador y nada de lo que lee sale de tu dispositivo. Si eliges la IA en la nube, solo se envían extractos anonimizados (nombres sustituidos; teléfonos, correos, enlaces e IBAN eliminados), y nuestro proveedor de IA no entrena con ellos.",
+      "Tu chat se queda en tu dispositivo. Para la lectura, solo se envían fragmentos anonimizados a la IA en la nube (nombres sustituidos; teléfonos, correos, enlaces e IBAN eliminados), y nuestro proveedor de IA no entrena con ellos.",
     faq5Q: "¿Es gratis?",
     faq5A:
-      "El análisis con IA en tu dispositivo es gratis y sin cuenta. Sin suscripción también puedes probar una breve vista previa gratis en la nube. El análisis completo en la nube y más preguntas de seguimiento cada día forman parte de Pro ({price}/mes).",
+      "No: la lectura de Año Nuevo es parte de Pro ({price}/mes) y Ultra. Las estadísticas del chat siguen siendo gratis, igual que la vista previa gratuita para las demás preguntas de IA.",
     ctaTitle: "Empezad el año nuevo mirando atrás, juntos",
     ctaButton: "Encontrar nuestros propósitos",
-    ctaNote: "Gratis en tu dispositivo · Sin cuenta · Sobre los dos",
+    ctaNote: "Con Pro · Sobre los dos · Anonimizado para la IA",
+    exampleResolution4Title: "Hacer una pregunta más",
+    exampleResolution4Text:
+      "Las buenas noticias solían recibir un rápido «¡genial!» y nada más. Una pregunta de seguimiento lo convierte en una conversación.",
+    privacy2Title: "Las estadísticas se quedan aquí",
+    privacy2Text:
+      "Los gráficos y las cifras se calculan en tu navegador. Nada de lo que leen sale de tu dispositivo.",
+    privacy3Title: "Anonimizado para la IA",
+    privacy3Text:
+      "Para la lectura, solo se envían fragmentos anonimizados a la IA en la nube: nombres sustituidos; teléfonos, correos, enlaces e IBAN eliminados. El proveedor de IA no entrena con ellos.",
   },
   situationSameFight: {
     navLabel: "¿Siempre la misma discusión?",

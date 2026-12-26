@@ -257,10 +257,24 @@
                       ? sampleNeedsOwnChat
                       : allowance?.remaining === 0))
                 "
-                @click="mode.id === 'local' ? startLocal() : run(mode.id)"
+                @click="
+                  mode.id === 'local'
+                    ? startLocal()
+                    : proLocked
+                      ? unlockPro()
+                      : run(mode.id)
+                "
               >
                 {{ mode.button }}
               </button>
+              <!-- A Pro-only question: no free preview to run -->
+              <p
+                v-if="mode.id === 'cloud' && proLocked && !sampleReadings"
+                class="mode-card__sample"
+                data-testid="ai-pro-only"
+              >
+                {{ t("toolsAi.proOnlyNote") }}
+              </p>
               <!-- The sample's readings were made in advance: free, and the
                visitor's own free preview stays theirs -->
               <p
@@ -280,7 +294,10 @@
               <!-- Not subscribed: the button above runs the free preview -->
               <NuxtLink
                 v-if="
-                  mode.id === 'cloud' && !isSubscriptionValid && !cloudFallback
+                  mode.id === 'cloud' &&
+                  !isSubscriptionValid &&
+                  !cloudFallback &&
+                  !proLocked
                 "
                 :to="subscribeLink"
                 class="mode-card__link"
@@ -761,6 +778,7 @@ import { participantMessages } from "~/utils/utils";
 import {
   AI_QUESTIONS,
   SEASONAL_QUESTIONS,
+  isProQuestion,
   isSeasonalQuestion,
 } from "~/utils/ai/questions";
 import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
@@ -1026,6 +1044,19 @@ onMounted(() => {
   }
   coachFirst.value = coach === "reply";
   offerLinked(ask);
+  // Back from subscribing for a Pro question: it stays picked.
+  let proAsk: string | null = null;
+  try {
+    proAsk = sessionStorage.getItem(PRO_ASK_KEY);
+    sessionStorage.removeItem(PRO_ASK_KEY);
+  } catch {
+    // Storage blocked: nothing kept.
+  }
+  if (!ask && proAsk && isProQuestion(proAsk)) {
+    offerLinked(proAsk);
+    question.value = proAsk;
+    linkAsked.value = true;
+  }
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
     linkAsked.value = true;
@@ -1081,6 +1112,27 @@ const modelQuestion = computed(() =>
 const askedFirst = computed(
   () => linkAsked.value && !!askedQuestion.value && !sampleNeedsOwnChat.value,
 );
+/**
+ * A question for subscribers only (utils/ai/questions.js `pro`): no free
+ * preview and no on-device reading. `proLocked`: picked by someone who isn't
+ * subscribed, so the cloud button leads to Pro.
+ */
+const proQuestion = computed(() => isProQuestion(question.value));
+const proLocked = computed(
+  () => proQuestion.value && !isSubscriptionValid.value,
+);
+/** Kept across the trip to /subscribe, which only takes the bare path back. */
+const PRO_ASK_KEY = "ai-pro-ask";
+function unlockPro() {
+  try {
+    sessionStorage.setItem(PRO_ASK_KEY, question.value ?? "");
+  } catch {
+    // Storage blocked: they pick the question again when they're back.
+  }
+  analyticsTools.ctaClick("ai", "subscribe", null, question.value ?? undefined);
+  void router.push(subscribeLink.value);
+}
+
 /** What was asked, as a report keeps it: the preset's id, or null for none. */
 const askedPreset = computed(() =>
   askedQuestion.value ? question.value : null,
@@ -1110,6 +1162,8 @@ function askFor(
       : undefined,
     question: readerText(anonymize, modelQuestion.value, MAX_QUESTION_CHARS),
     background: readerText(anonymize, background.value, MAX_BACKGROUND_CHARS),
+    // A Pro question is one the function shapes the reading for by its id.
+    preset: proQuestion.value ? (question.value as AiAsk["preset"]) : undefined,
   };
   return ask.me || ask.question || ask.background ? ask : undefined;
 }
@@ -1926,6 +1980,7 @@ function canAutoSend() {
     question.value === "custom" ||
     askBlocked.value ||
     sampleNeedsOwnChat.value ||
+    proLocked.value ||
     cloudSpent.value
   );
 }
@@ -1985,6 +2040,8 @@ let meAskedFor: unknown = null;
 /** `via` "fallback": the cloud, offered when the on-device AI couldn't. */
 async function run(mode: Mode, via?: "fallback") {
   if (!messages.value) return;
+  // A Pro question has no free preview and no on-device reading.
+  if (proQuestion.value && (mode === "local" || proLocked.value)) return;
   if (mode === "cloud" && isSample.value) await sampleLookup;
   if (mode === "cloud" && sampleReadings.value) return showSampleReading(via);
   if (mode === "local" && isSample.value) await sampleLocalLookup;
@@ -2430,27 +2487,33 @@ const privateSummary = computed(() =>
  * report, everyone else the free preview. On-device only runs when picked:
  * far fewer of its runs finish than the preview's.
  */
-const modes = computed(() => [
+const modes = computed(() =>
+  allModes.value.filter((mode) => !(proQuestion.value && mode.id === "local")),
+);
+const allModes = computed(() => [
   {
     id: "cloud" as Mode,
     icon: "mdi-cloud-outline",
     color: "#818cf8",
     title: t("toolsAi.cloudTitle"),
-    tag: isSubscriptionValid.value
-      ? t("toolsAi.cloudTag")
-      : t("toolsAi.cloudTagPreview"),
+    tag: proLocked.value
+      ? t("toolsAi.proOnlyTag")
+      : isSubscriptionValid.value
+        ? t("toolsAi.cloudTag")
+        : t("toolsAi.cloudTagPreview"),
     pros: [
       t("toolsAi.cloudPro1"),
       t("toolsAi.cloudPro2"),
       t("toolsAi.cloudPro3"),
       // The preview reads a quarter of what the full report does.
-      isSubscriptionValid.value
+      isSubscriptionValid.value || proLocked.value
         ? t("toolsAi.cloudPro4")
         : t("toolsAi.cloudPro4Preview"),
     ],
     cons: [
       // A long chat: the preview reads a sample of it, the full reading more.
       ...(!isSubscriptionValid.value &&
+      !proLocked.value &&
       (previewDigest.value?.chars ?? 0) > PREVIEW_TRANSCRIPT_CHARS
         ? [
             previewDigest.value!.chars > CLOUD_TRANSCRIPT_CHARS
@@ -2458,16 +2521,20 @@ const modes = computed(() => [
               : t("toolsAi.previewPartial"),
           ]
         : []),
-      ...(isSubscriptionValid.value ? [] : [t("toolsAi.cloudCon2")]),
+      ...(isSubscriptionValid.value || proLocked.value
+        ? []
+        : [t("toolsAi.cloudCon2")]),
       t("toolsAi.cloudCon1"),
     ],
     crashed: "",
     offerCloud: false,
     button: sampleReadings.value
       ? t("toolsAi.sampleButton")
-      : isSubscriptionValid.value
-        ? t("toolsAi.cloudButton")
-        : t("toolsAi.cloudPreviewButton"),
+      : proLocked.value
+        ? t("toolsAi.proOnlyButton")
+        : isSubscriptionValid.value
+          ? t("toolsAi.cloudButton")
+          : t("toolsAi.cloudPreviewButton"),
     unavailable: "",
   },
   {
