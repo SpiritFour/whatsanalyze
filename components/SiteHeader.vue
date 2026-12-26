@@ -322,7 +322,10 @@ watch(
   min-height: var(--wa-header-height);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  // From 1200px the bar is as wide as the page shell and stops growing. These
+  // gaps and the link padding below leave room for every link in French,
+  // Portuguese and Japanese next to the saved-chats button (#219).
+  gap: 1.25rem;
 
   @media (max-width: 600px) {
     padding: 0.6rem 1rem;
@@ -384,7 +387,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.6rem;
   border-radius: $wa-radius-sm;
   font-size: 0.92rem;
   font-weight: 600;
