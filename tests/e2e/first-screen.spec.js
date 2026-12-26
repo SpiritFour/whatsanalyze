@@ -123,6 +123,13 @@ for (const from of ["cards", "button"]) {
     );
     expect(opened).toHaveLength(1);
     expect(opened[0].params.from).toBe(from);
+    // The empty page is nobody's Wrapped; the example opened on it is the
+    // sample's, never an own one.
+    const views = async () =>
+      (await gaEvents(page))
+        .filter(({ name }) => name === "wrapped_results_viewed")
+        .map(({ params }) => params.origin);
+    await expect.poll(views).toEqual(["empty", "sample"]);
   });
 }
 
