@@ -5,7 +5,13 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const JSZip = require("jszip");
-const { EXAMPLE_CHAT, expect, gaEvents, test } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  expect,
+  gaEvents,
+  newYearSeason,
+  test,
+} = require("./fixtures");
 
 const TONE = fs.readFileSync(path.join(__dirname, "../fixtures/tone.opus"));
 const PDF_TOOL = /\/tools\/whatsapp-to-pdf\/?$/;
@@ -34,7 +40,12 @@ test("the messenger pages show the PDF, the AI and the charts, and take the chat
   page,
 }) => {
   await page.goto("/telegram-chat-analyzer/");
-  await expect(page.getByTestId("home-feature-ai")).toBeVisible();
+  // In late December the AI card asks the New Year's question instead.
+  await expect(
+    page.getByTestId(
+      newYearSeason() ? "home-feature-newyear" : "home-feature-ai",
+    ),
+  ).toBeVisible();
   await expect(page.getByTestId("home-feature-charts")).toBeVisible();
   await page.getByTestId("home-feature-pdf").click();
   await expect(page.getByTestId("upload-flow")).toBeVisible();

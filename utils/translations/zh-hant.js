@@ -1283,6 +1283,7 @@ export default {
       "回覆時間、最長的沉默，以及目前的狀況，冷靜地呈現在你眼前。",
     toolWhatToReplyText:
       "將你的草稿改寫成更冷靜、更清楚，又仍然像你本人的回覆。",
+    toolNewYearText: "從聊天真正呈現的內容，為你們兩人找出新年新希望。",
   },
   homeLanding: {
     heroTitle: "幾秒鐘分析你的 {messenger}",
@@ -1321,6 +1322,9 @@ export default {
       aiCta: "問問 AI",
       chartsTitle: "圖表與統計",
       chartsText: "誰傳最多、什麼時候、聊些什麼。",
+      newYearEyebrow: "AI 新年檢視",
+      newYearQuestion: "你的聊天需要哪些新年新希望？",
+      newYearCta: "問問 AI",
     },
   },
   metaJsonRequired:
@@ -1470,6 +1474,7 @@ export default {
       sameFight: "找出你們在 {messenger} 上爭吵的模式",
       brandon: "比較你們在 {messenger} 上的書寫風格",
       wrapped: "取得你的 {messenger} Wrapped",
+      newYear: "在你的 {messenger} 聊天中找出新年新希望",
     },
     ctas: {
       beforeSwitch: "將聊天存成 PDF",
@@ -1999,6 +2004,13 @@ export default {
     ctaTitle: "準備好以 AI 的角度看你的聊天了嗎？",
     ctaButton: "上傳你的聊天",
     ctaNote: "以隱私為設計核心・由你選擇 AI 在哪裡執行",
+    ask_newyear: "我們的聊天需要哪些新年新希望？",
+    prompt_newyear:
+      "我們的聊天需要哪些新年新希望？請檢查：主動找對方時有沒有得到回應、怎麼回應好消息、誰先開口、說了沒做的計畫、反覆起摩擦的事、感謝與支持、最美好的時刻。為我們兩人各給出新希望，並附上對應的訊息。最後問我們一個問題。",
+    suggest_newyear_1: "今年我們計畫了卻一直沒做的是什麼？",
+    suggest_newyear_2: "今年我們什麼時候感覺最親近？",
+    suggest_newyear_3: "今年有什麼該放下，不帶進新的一年？",
+    sampleSeasonal: "這個問題需要你自己的聊天：範例的解讀是為其他問題準備的。",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2103,6 +2115,87 @@ export default {
     hookCard4Title: "WhatsApp Wrapped 故事",
     hookCard4Text:
       "把您的聊天變成仿 Instagram 限時動態風格的回顧，與朋友分享。",
+  },
+  situationNewYear: {
+    navLabel: "新年新希望",
+    seoTitle: "從聊天找出 {year} 新年新希望 | WhatsAnalyze",
+    seoDescription:
+      "讓 AI 讀您的 WhatsApp 聊天，為你們兩人提出新年新希望，每一項都有真實訊息為依據。在您的裝置上免費，在雲端則經過匿名化。",
+    ogTitle: "{year} 年，您的聊天需要哪些新希望？",
+    ogDescription:
+      "七個來自關係研究的問題，從您的聊天中找到答案，並附上給你們兩人的新希望。",
+    heroTitle: "{year} 年，您的聊天需要哪些新希望？",
+    heroSubtitle:
+      "AI 會從您的聊天中檢視七件讓感情或友誼保持美好的事，再為你們兩人提出新希望，每一項都有真實訊息為依據。",
+    heroNote: "寫的是你們兩人，可以直接傳給對方 · 雲端 AI 只會收到匿名化的摘錄",
+    continueButton: "找出我們的新希望",
+    exportGuide: "如何匯出 WhatsApp 聊天？",
+    checksEyebrow: "AI 檢視的內容",
+    checksTitle: "七個問題，從您的聊天中找答案",
+    checksText:
+      "每一個都來自關係研究或經典的年終回顧，而且都是聊天真正能呈現的事。AI 會找出它，再留給您一個值得思考的問題。",
+    asksYou: "接著它會問您",
+    check1Title: "主動找對方時，有得到回應嗎？",
+    check1Text:
+      "當其中一人分享某件事或想得到關注時，另一人會回應嗎？會回應這些小小邀請的伴侶，長久在一起的機率高出許多（Gottman）。",
+    check1Ask: "今年我讓對方的哪些訊息落了空？",
+    check2Title: "怎麼回應好消息？",
+    check2Text:
+      "以真誠的興趣回應對方的好消息，能拉近彼此距離，效果不只來自困難時的支持（Gable 與 Reis）。",
+    check2Ask: "對方分享好事時，我有多問幾句嗎？",
+    check3Title: "誰先開口？",
+    check3Text: "誰開啟對話，以及這個平衡在這一年中是否有所改變。",
+    check3Ask: "我是不是該更常主動先聯絡？",
+    check4Title: "沒實現的計畫",
+    check4Text: "「我們真的該找一天…」：那些聊過卻從沒成行的旅行、通話和聚會。",
+    check4Ask: "其中哪些是我們明年真的想做的？",
+    check5Title: "反覆出現的事",
+    check5Text: "一再引起摩擦的話題，值得為它單獨定一個新希望。",
+    check5Ask: "下次再聊到這件事時，我們要怎麼做得不一樣？",
+    check6Title: "感謝與支持",
+    check6Text: "你們多常感謝、稱讚彼此，以及在困難的時刻是誰陪在身邊。",
+    check6Ask: "在今年結束前，我想感謝對方什麼？",
+    check7Title: "最美好的時刻",
+    check7Text: "什麼時候笑得最多、感覺最親近：行得通的事，值得多做。",
+    check7Ask: "明年要怎麼擁有更多這樣的時刻？",
+    exampleEyebrow: "範例",
+    exampleTitle: "一份解讀的樣子",
+    exampleText:
+      "以真實版面呈現的虛構聊天：給你們兩人的新希望，每一項都來自聊天中呈現的內容。",
+    exampleAnswer:
+      "你們的聊天溫暖又充滿玩笑，但計畫總是一延再延。明年：少一點「改天吧」，多一點寫進行事曆的日期；對方分享好消息時，再多問一個問題。你們會先真正預訂哪個計畫？",
+    exampleVibe: "笑聲很多，延後的計畫也太多",
+    exampleSummary:
+      "兩個明顯很享受彼此陪伴的人，回覆很快、常開玩笑，卻把同一趟週末旅行聊了六次都沒預訂。",
+    exampleResolution1Title: "預訂那趟旅行",
+    exampleResolution1Text:
+      "湖邊週末從三月到十月被提了六次。一月就選個日期吧。",
+    exampleResolution2Title: "多問一個問題",
+    exampleResolution2Text:
+      "好消息常常只換來一句很快的「讚！」就沒了。多問一個問題，就能變成一段對話。",
+    exampleResolution3Title: "輪流開啟話題",
+    exampleResolution3Text:
+      "秋天大多是 Mia 先開口。明年每週有一個晚上由 Sam 先開口。",
+    exampleBadge: "虛構範例",
+    faqTitle: "關於新年檢視的問題",
+    faq1Q: "AI 如何從聊天中找出新希望？",
+    faq1A:
+      "它會依上面七個重點閱讀您的聊天，為你們兩人提出新希望，每一項都附上它所依據的訊息，最後留給你們一個問題。如果聊天內容不足，它會直接說明，而不是猜測。",
+    faq2Q: "可以把結果傳給對方嗎？",
+    faq2A:
+      "可以，只要是兩人之間的聊天。解讀會用兩人的名字描述你們雙方，而不是只對其中一方說話，所以您可以直接在 WhatsApp 上傳給對方。",
+    faq3Q: "也適用於朋友和家人嗎？",
+    faq3A:
+      "適用。這七項檢視適用於任何聊天：伴侶、好朋友、父母或兄弟姊妹，群組聊天也可以。",
+    faq4Q: "我的聊天會被上傳嗎？",
+    faq4A:
+      "裝置端 AI 不會上傳：它在您的瀏覽器中運作，它讀取的任何內容都不會離開您的裝置。如果您選擇雲端 AI，只會傳送匿名化的摘錄（姓名會被替換，電話號碼、電子郵件、連結和 IBAN 會被移除），而我們的 AI 供應商不會用它們訓練模型。",
+    faq5Q: "免費嗎？",
+    faq5A:
+      "裝置端 AI 解讀是免費的，無須帳號。沒有訂閱的話，您也可以試用簡短的免費雲端預覽。完整的雲端解讀以及每天更多的後續問題，則屬於 Pro（每月 {price}）的功能。",
+    ctaTitle: "一起回顧這一年，迎接新的一年",
+    ctaButton: "找出我們的新希望",
+    ctaNote: "免費，在您的裝置上運作 · 無須帳號 · 寫的是你們兩人",
   },
   situationSameFight: {
     navLabel: "又吵同一件事？",

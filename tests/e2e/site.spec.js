@@ -12,6 +12,7 @@ const {
   expectAsked,
   expectSending,
   gaEvents,
+  newYearSeason,
   stubCallable,
   stubCallableFailure,
   stubStripeCheckout,
@@ -1453,8 +1454,10 @@ test.describe("tools and navigation", () => {
 
     const groups = page.locator(".tools-group");
     await expect(groups).toHaveCount(3);
-    // The situation pages
-    await expect(groups.nth(0).locator(".tool-card")).toHaveCount(4);
+    // The situation pages, the New Year's one first while it is in season
+    await expect(groups.nth(0).locator(".tool-card")).toHaveCount(
+      newYearSeason() ? 5 : 4,
+    );
     // Chat Analytics, the AI analyzer included
     await expect(groups.nth(1).locator(".tool-card")).toHaveCount(5);
     // The PDF tools: WhatsApp to PDF, then the two court documents

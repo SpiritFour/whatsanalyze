@@ -1,4 +1,4 @@
-import { AI_QUESTIONS } from "~/utils/ai/questions";
+import { ALL_QUESTIONS } from "~/utils/ai/questions";
 
 /**
  * Sending an AI reading to the other person in the chat, through WhatsApp
@@ -20,7 +20,7 @@ export const sentQuestion = (report) => report?.asked?.preset ?? "none";
 
 /** No question at all, or one about how the two of them talk. */
 const aboutBoth = (preset) =>
-  preset === null || !!AI_QUESTIONS.find((q) => q.id === preset)?.sendable;
+  preset === null || !!ALL_QUESTIONS.find((q) => q.id === preset)?.sendable;
 
 /**
  * Can this reading go to the other person? Only one about the two of them,

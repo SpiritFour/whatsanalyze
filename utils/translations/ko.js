@@ -1356,6 +1356,8 @@ export default {
       "답장 시간, 가장 긴 침묵, 그리고 현재 상황을 차분하게 정리해 보여 드려요.",
     toolWhatToReplyText:
       "초안을 더 차분하고 명확하면서도 여전히 나다운 답장으로 바꿔 보세요.",
+    toolNewYearText:
+      "대화가 실제로 보여 주는 것에서 찾은, 두 사람을 위한 새해 다짐.",
   },
   homeLanding: {
     heroTitle: "몇 초 만에 {messenger} 분석하기",
@@ -1394,6 +1396,9 @@ export default {
       aiCta: "AI에게 물어보기",
       chartsTitle: "차트와 통계",
       chartsText: "누가 가장 많이, 언제, 무엇에 대해 쓰는지.",
+      newYearEyebrow: "AI 새해 점검",
+      newYearQuestion: "이 채팅에 필요한 새해 다짐은 뭘까요?",
+      newYearCta: "AI에게 물어보기",
     },
   },
   metaJsonRequired:
@@ -1548,6 +1553,7 @@ export default {
       sameFight: "{messenger} 다툼의 패턴 찾기",
       brandon: "{messenger}에서 서로의 말투 비교하기",
       wrapped: "나의 {messenger} Wrapped 받기",
+      newYear: "{messenger} 대화에서 새해 다짐 찾기",
     },
     ctas: {
       beforeSwitch: "채팅을 PDF로 저장",
@@ -2111,6 +2117,14 @@ export default {
     ctaButton: "채팅 업로드하기",
     ctaNote:
       "비공개를 기본으로 설계되었어요 · AI를 어디에서 실행할지 직접 선택하세요",
+    ask_newyear: "우리 채팅에 필요한 새해 다짐은 뭘까요?",
+    prompt_newyear:
+      "우리 채팅에 필요한 새해 다짐은 뭘까요? 확인할 것: 말을 걸면 응답하는지, 좋은 소식에 어떻게 반응하는지, 누가 먼저 연락하는지, 하지 못한 계획, 반복되는 갈등, 고마움과 응원, 최고의 순간. 우리 둘 각자의 다짐을 근거 메시지와 함께 알려 주세요. 마지막엔 우리에게 질문 하나를 해 주세요.",
+    suggest_newyear_1: "올해 계획만 하고 못 한 건 뭘까요?",
+    suggest_newyear_2: "올해 우리가 가장 가까웠던 때는 언제일까요?",
+    suggest_newyear_3: "올해에 두고 가야 할 건 뭘까요?",
+    sampleSeasonal:
+      "이 질문에는 나만의 채팅이 필요해요. 샘플의 분석 결과는 다른 질문들을 위해 만들어졌어요.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2222,6 +2236,91 @@ export default {
     hookCard4Title: "WhatsApp Wrapped 스토리",
     hookCard4Text:
       "대화를 인스타그램 스토리 스타일의 회고로 만들어 친구들과 공유해 보세요.",
+  },
+  situationNewYear: {
+    navLabel: "새해 다짐",
+    seoTitle: "대화에서 찾는 {year} 새해 다짐 | WhatsAnalyze",
+    seoDescription:
+      "AI가 WhatsApp 대화를 읽고 두 사람 모두를 위한 새해 다짐을 제안해요. 다짐마다 실제 메시지가 근거로 붙어요. 기기에서는 무료, 클라우드에서는 익명화돼요.",
+    ogTitle: "{year}년, 우리 대화에 필요한 다짐은?",
+    ogDescription:
+      "관계 연구에서 나온 일곱 가지 질문에 대화로 답하고, 두 사람 모두를 위한 다짐을 알려 드려요.",
+    heroTitle: "{year}년, 우리 대화에 필요한 다짐은?",
+    heroSubtitle:
+      "AI가 대화를 읽으며 연인이나 친구 관계를 좋게 지켜 주는 일곱 가지를 살펴봐요. 그런 다음 두 사람 모두를 위한 다짐을 제안하고, 다짐마다 실제 메시지를 근거로 보여 줘요.",
+    heroNote:
+      "두 사람에 대한 내용이라 상대에게 보낼 수 있어요 · 클라우드 AI는 익명화된 발췌문만 받아요",
+    continueButton: "우리의 다짐 찾기",
+    exportGuide: "WhatsApp 대화는 어떻게 내보내나요?",
+    checksEyebrow: "AI가 살펴보는 것",
+    checksTitle: "일곱 가지 질문, 대화로 답해요",
+    checksText:
+      "모두 관계 연구나 고전적인 연말 회고에서 가져왔고, 대화에 실제로 드러나는 것들이에요. AI는 그것을 찾아본 뒤, 생각해 볼 질문을 하나 남겨요.",
+    asksYou: "그리고 이렇게 물어요",
+    check1Title: "말을 걸면 응답하나요?",
+    check1Text:
+      "한 사람이 무언가를 나누거나 관심을 바랄 때, 다른 사람이 반응하나요? 이런 작은 신호에 다가가는 커플이 훨씬 더 오래 함께해요(Gottman).",
+    check1Ask: "올해 내가 답하지 않고 넘긴 상대의 메시지는 무엇일까요?",
+    check2Title: "좋은 소식을 어떻게 맞이하나요?",
+    check2Text:
+      "상대의 좋은 소식에 진심으로 관심을 보이는 것은, 힘들 때의 응원과는 또 다르게 친밀감을 쌓아요(Gable과 Reis).",
+    check2Ask: "상대가 기쁜 일을 나눴을 때, 나는 더 물어봤나요?",
+    check3Title: "누가 먼저 시작하나요?",
+    check3Text: "누가 대화를 여는지, 그리고 그 균형이 한 해 동안 바뀌었는지.",
+    check3Ask: "내가 먼저 연락하는 일이 더 많아야 할까요?",
+    check4Title: "이루지 못한 계획",
+    check4Text: "“우리 꼭 한번…”: 이야기만 하고 하지 못한 여행, 통화, 만남.",
+    check4Ask: "이 중에서 내년에 정말 하고 싶은 건 뭘까요?",
+    check5Title: "자꾸 되풀이되는 것",
+    check5Text:
+      "몇 번이고 갈등으로 번지는 주제라면, 그것만으로도 다짐 하나를 세울 만해요.",
+    check5Ask: "다음에 그 이야기가 나오면 무엇을 다르게 해 볼까요?",
+    check6Title: "고마움과 응원",
+    check6Text:
+      "서로 얼마나 자주 고마워하고 칭찬하는지, 그리고 힘든 순간에 누가 곁에 있었는지.",
+    check6Ask: "올해가 가기 전에 상대에게 무엇을 고마워하고 싶나요?",
+    check7Title: "최고의 순간",
+    check7Text:
+      "가장 많이 웃고 가장 가깝게 느꼈던 때: 잘 되는 것은 더 많이 할 가치가 있어요.",
+    check7Ask: "내년에 이런 순간을 더 많이 만들려면 어떻게 해야 할까요?",
+    exampleEyebrow: "예시",
+    exampleTitle: "분석 결과는 이런 모습이에요",
+    exampleText:
+      "실제 화면 구성으로 보는 가상의 대화: 두 사람 모두를 위한 다짐을, 대화에 드러난 것에서 찾아요.",
+    exampleAnswer:
+      "두 분의 대화는 따뜻하고 농담이 가득하지만, 계획은 자꾸 미뤄져요. 내년에는 “언제 한번…”은 줄이고 달력에 날짜를 더 넣고, 상대가 좋은 소식을 전하면 질문을 하나 더 해 보세요. 어떤 계획부터 정말 예약할 건가요?",
+    exampleVibe: "웃음은 많고, 미뤄진 계획도 너무 많아요",
+    exampleSummary:
+      "서로를 분명히 즐거워하고, 답장이 빠르고, 농담을 많이 하는 두 사람. 그런데 같은 주말여행 이야기를 여섯 번이나 하고도 예약은 하지 않았어요.",
+    exampleResolution1Title: "여행 예약하기",
+    exampleResolution1Text:
+      "호숫가 주말 이야기가 3월부터 10월까지 여섯 번 나왔어요. 1월에 날짜를 정해 보세요.",
+    exampleResolution2Title: "질문 하나 더 하기",
+    exampleResolution2Text:
+      "좋은 소식에 짧은 “좋다!”만 돌아오고 끝날 때가 많았어요. 질문 하나만 더 하면 대화가 돼요.",
+    exampleResolution3Title: "번갈아 먼저 말 걸기",
+    exampleResolution3Text:
+      "가을에는 미아가 대부분의 대화를 시작했어요. 내년에는 일주일에 하루 저녁은 샘이 먼저 말을 걸어요.",
+    exampleBadge: "가상의 예시",
+    faqTitle: "새해 점검에 대한 질문",
+    faq1Q: "AI는 대화에서 어떻게 다짐을 찾나요?",
+    faq1A:
+      "위의 일곱 가지를 중심으로 대화를 읽고, 두 사람 모두를 위한 다짐을 그 근거가 된 메시지와 함께 제안해요. 마지막에는 두 사람에게 질문을 하나 남겨요. 대화에 충분히 드러나지 않으면 추측하지 않고 그렇다고 말해요.",
+    faq2Q: "결과를 상대에게 보내도 되나요?",
+    faq2A:
+      "네, 두 사람의 대화라면요. 분석은 한쪽을 향해서가 아니라 두 사람의 이름을 들어 쓰이기 때문에, WhatsApp으로 상대에게 그대로 보낼 수 있어요.",
+    faq3Q: "친구나 가족과의 대화에도 쓸 수 있나요?",
+    faq3A:
+      "네. 일곱 가지 점검은 어떤 대화에도 통해요. 연인, 절친, 부모님, 형제자매와의 대화는 물론 그룹 대화도 괜찮아요.",
+    faq4Q: "대화가 업로드되나요?",
+    faq4A:
+      "기기 내 AI는 해당되지 않아요. 브라우저에서 실행되고, 읽은 내용은 기기 밖으로 나가지 않아요. 클라우드 AI를 선택하면 익명화된 발췌문만 전송돼요(이름은 바뀌고, 전화번호, 이메일, 링크, IBAN은 삭제돼요). AI 제공업체는 이 데이터로 학습하지 않아요.",
+    faq5Q: "무료인가요?",
+    faq5A:
+      "기기 내 AI 분석은 계정 없이 무료예요. 구독하지 않아도 짧은 무료 클라우드 미리보기를 써 볼 수 있어요. 전체 클라우드 분석과 하루에 더 많은 추가 질문은 Pro({price}/월)에 포함돼요.",
+    ctaTitle: "함께 돌아보며 새해를 시작해 보세요",
+    ctaButton: "우리의 다짐 찾기",
+    ctaNote: "기기에서 무료 · 계정 불필요 · 두 사람에 대한 내용",
   },
   situationSameFight: {
     navLabel: "같은 싸움이 또 나요?",

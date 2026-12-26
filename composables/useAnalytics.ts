@@ -976,6 +976,8 @@ export const analyticsTools = {
       | "wrapped"
       // The home page's feature row: to its charts section
       | "charts"
+      // The home page's feature row in late December: New Year's resolutions
+      | "new_year"
       // What should I reply?: its whole-chat mode, and the chat open from
       // earlier offered in paste mode
       | "whole_chat"
