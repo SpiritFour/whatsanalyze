@@ -198,13 +198,26 @@ describe("who talks the most in a group", () => {
     expect(column(card, "rank").slice(0, 8)).toEqual([..."12345678"]);
   });
 
+  it("ranks who Others are for Show all, on the same scale", () => {
+    const card = groupCard({ ...crowd(50), P51: 51 });
+    expect(card.showAll).toBe("socialCardShowAll");
+    expect(card.rest).toHaveLength(43);
+    expect(card.rest[0]).toMatchObject({ name: "P9", rank: "9", value: "92" });
+    // P50 and P51 wrote 51 messages each.
+    expect(card.rest.slice(-2).map(({ rank }) => rank)).toEqual(["50", "50"]);
+    expect(card.rest[0].width).toBeLessThan(card.ranking.people[7].width);
+    expect(groupCard(crowd(9))).toMatchObject({ rest: [], showAll: "" });
+  });
+
   it("names Others without a number on a link from before there was one", () => {
     const messages = Object.entries(crowd(12)).flatMap(([name, count]) =>
       Array.from({ length: count }, () => message(name, "2025-01-01", "hi")),
     );
     const stats = collectSocialStats(buildChat(messages));
     delete stats.totalPeople;
+    delete stats.rest;
     const card = buildSocialCards(stats, { t, locale: "en" })[1];
+    expect(card).toMatchObject({ rest: [], showAll: "" });
     expect(column(card, "name").at(-1)).toBe("pdfTool.analysis.others");
   });
 
