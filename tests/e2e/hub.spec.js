@@ -8,7 +8,6 @@ const {
   EXAMPLE_CHAT,
   analyzeChat,
   expect,
-  expectAnalysis,
   gaEvents,
   stubCallable,
   test,
@@ -75,7 +74,11 @@ test.describe("the hub", () => {
     // A tile opens this chat in its tool, without a new upload.
     await page.getByTestId("hub-tool-stats").click();
     await page.waitForURL((url) => url.pathname.includes("/results"));
-    await expectAnalysis(page);
+    await expect(
+      page
+        .locator("#results")
+        .getByRole("heading", { name: "Chat Timeline", exact: true }),
+    ).toBeVisible();
   });
 
   test("a reading is listed, opens again where it was made, and a question goes to its coach", async ({

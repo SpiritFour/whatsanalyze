@@ -220,13 +220,21 @@ async function show() {
   );
 }
 
-onMounted(show);
-watch(wanted, (id) => {
-  // Not when Stripe's parameters are taken out of the address, nor for the
-  // chat that is on screen already.
-  if (id && id !== opened.value?.chat?.id) void show();
+const router = useRouter();
+let leave = () => {};
+onMounted(async () => {
+  // The prerendered page mounts before the address's ?chat= is on the route.
+  await router.isReady();
+  void show();
+  // Another chat's address; not when Stripe's parameters are taken out of it.
+  leave = watch(wanted, (id) => {
+    if (id) void show();
+  });
 });
-onBeforeUnmount(() => (run += 1));
+onBeforeUnmount(() => {
+  run += 1;
+  leave();
+});
 </script>
 
 <style lang="scss" scoped>

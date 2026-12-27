@@ -7,10 +7,19 @@ const {
   EXAMPLE_CHAT,
   analyzeChat,
   expect,
-  expectAnalysis,
   gaEvents,
   test,
 } = require("./fixtures");
+
+/** The charts of the chat, laid out and no longer behind the placeholder. */
+async function expectCharts(page) {
+  await expect(
+    page
+      .locator("#results")
+      .getByRole("heading", { name: "Chat Timeline", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByTestId("results-loading")).toHaveCount(0);
+}
 
 const name = (page) => page.getByRole("heading", { level: 1 });
 
@@ -25,7 +34,7 @@ test("results have an address: reload, new tab, and back from a tool @mobile", a
   await back.click();
   await page.waitForURL(/\/results\/?\?chat=/);
   await expect(name(page)).toContainText("Jane Doe");
-  await expectAnalysis(page);
+  await expectCharts(page);
   await expect(page.locator("head meta[name=robots]")).toHaveAttribute(
     "content",
     "noindex",
@@ -40,12 +49,12 @@ test("results have an address: reload, new tab, and back from a tool @mobile", a
 
   await page.reload();
   await expect(name(page)).toContainText("Jane Doe");
-  await expectAnalysis(page);
+  await expectCharts(page);
 
   const tab = await context.newPage();
   await tab.goto(page.url());
   await expect(name(tab)).toContainText("Jane Doe");
-  await expectAnalysis(tab);
+  await expectCharts(tab);
   expect(
     (await gaEvents(tab)).filter((e) => e.name === "library_opened"),
   ).toHaveLength(1);
@@ -68,7 +77,7 @@ test("the bare address shows the chat this tab has open, as after a payment", as
   await expect(page.getByTestId("to-results")).toHaveCount(0);
   await page.goto("/results/");
   await expect(name(page)).toContainText("Jane Doe");
-  await expectAnalysis(page);
+  await expectCharts(page);
 });
 
 test("a chat that isn't saved here says so, without showing another one", async ({

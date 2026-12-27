@@ -65,9 +65,13 @@
             :to="localePath('/chats')"
             class="site-header__link site-header__link--chats"
             data-testid="header-your-chats"
+            :aria-label="$t('library.yourChats')"
+            :title="$t('library.yourChats')"
           >
             <AppIcon name="mdi-message-text-outline" size="16" />
-            {{ $t("library.yourChats") }}
+            <span class="site-header__chats-label">{{
+              $t("library.yourChats")
+            }}</span>
           </NuxtLink>
           <button
             v-if="savedChats.length"
@@ -496,6 +500,28 @@ watch(
   color: $wa-ink-invert;
 
   @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+// With every link in the bar there is no room for it and the language's name:
+// the flag stays, as on smaller screens. In French, Portuguese and Japanese
+// the links are so long that only the icon fits.
+@media (min-width: 1200px) {
+  .site-header__actions:has(.site-header__link--chats)
+    :deep(.language-switcher__name) {
+    display: none;
+  }
+
+  .site-header__inner:has(.site-header__link--chats) {
+    gap: 0.9rem;
+
+    .site-header__link {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  .site-header__chats-label:is(:lang(fr), :lang(pt), :lang(ja)) {
     display: none;
   }
 }
