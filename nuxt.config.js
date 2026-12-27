@@ -417,7 +417,7 @@ export default defineNuxtConfig({
       // these; manifestTransforms keeps only the two pages' payloads.)
       globPatterns: [
         "_nuxt/**/*.{js,css}",
-        "favicon.svg",
+        "whatsanalyze.svg",
         "index.html",
         "pwa-results/index.html",
       ],

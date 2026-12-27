@@ -2,7 +2,11 @@
   <header class="site-header">
     <div class="site-header__inner">
       <NuxtLink :to="localePath('/')" class="site-header__brand">
-        <img alt="" class="site-header__logo" src="/favicon.svg" />
+        <img
+          alt="WhatsAnalyze logo"
+          class="site-header__logo"
+          src="/whatsanalyze.svg"
+        />
         <span class="site-header__wordmark">WhatsAnalyze</span>
       </NuxtLink>
 
@@ -338,7 +342,6 @@ watch(
 }
 
 .site-header__logo {
-  filter: brightness(0) invert(1);
   height: 30px;
   width: auto;
   display: block;
