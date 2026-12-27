@@ -11,17 +11,22 @@
  * side is utils/pdf/pdfScriptGap.ts.
  */
 
+import { rangesClass, tooManyNameless } from "./printedNames";
+
 /**
- * A chat counts when this share of its messages, or any of its names, has
- * letters the PDF can't draw. A German chat with one Japanese word still gets
- * its PDF; a Japanese one does not.
+ * A chat counts when this share of its messages has letters the PDF can't
+ * draw. A German chat with one Amharic word still gets its PDF; an Amharic
+ * one does not. Names count only when too many people would be left without
+ * theirs (utils/pdf/printedNames.js).
  */
 export const GAP_SHARE = 0.01;
 
 /**
  * What the missing letters are written in, as a language where the script
  * names one (kana is Japanese, Hangul Korean, Han without kana Chinese) and as
- * an ISO 15924 script code otherwise. Scripts not listed stay unnamed.
+ * an ISO 15924 script code otherwise. Beside living languages, the scripts
+ * people take letters from to decorate a name (Cherokee, Canadian syllabics,
+ * Lisu). Scripts not listed stay unnamed.
  */
 const SCRIPTS = [
   ["ja", /[\p{Script=Hiragana}\p{Script=Katakana}]/u],
@@ -47,6 +52,29 @@ const SCRIPTS = [
   ["Tibt", /\p{Script=Tibetan}/u],
   ["Syrc", /\p{Script=Syriac}/u],
   ["Thaa", /\p{Script=Thaana}/u],
+  ["Orya", /\p{Script=Oriya}/u],
+  ["Olck", /\p{Script=Ol_Chiki}/u],
+  ["Mtei", /\p{Script=Meetei_Mayek}/u],
+  ["Cakm", /\p{Script=Chakma}/u],
+  ["Tfng", /\p{Script=Tifinagh}/u],
+  ["Nkoo", /\p{Script=Nko}/u],
+  ["Adlm", /\p{Script=Adlam}/u],
+  ["Vaii", /\p{Script=Vai}/u],
+  ["Mong", /\p{Script=Mongolian}/u],
+  ["Java", /\p{Script=Javanese}/u],
+  ["Bali", /\p{Script=Balinese}/u],
+  ["Sund", /\p{Script=Sundanese}/u],
+  ["Yiii", /\p{Script=Yi}/u],
+  ["Lisu", /\p{Script=Lisu}/u],
+  ["Cher", /\p{Script=Cherokee}/u],
+  ["Cans", /\p{Script=Canadian_Aboriginal}/u],
+  ["Copt", /\p{Script=Coptic}/u],
+  ["Goth", /\p{Script=Gothic}/u],
+  ["Runr", /\p{Script=Runic}/u],
+  ["Geor", /\p{Script=Georgian}/u],
+  ["Grek", /\p{Script=Greek}/u],
+  ["Cyrl", /\p{Script=Cyrillic}/u],
+  ["Latn", /\p{Script=Latin}/u],
 ];
 
 /** The language-or-script code of one character, or "" if unknown. */
@@ -57,8 +85,6 @@ export function scriptOf(character) {
   return "";
 }
 
-const hex = (point) => `\\u{${point.toString(16)}}`;
-
 /**
  * Letters of a real script that none of the ranges covers. Common and
  * Inherited characters are left out: punctuation, digits, emoji and the
@@ -66,13 +92,8 @@ const hex = (point) => `\\u{${point.toString(16)}}`;
  * letters some people put in their names. Those are not a language.
  */
 export function missingLettersPattern(ranges, flags = "u") {
-  const covered = ranges
-    .map(([first, last]) =>
-      first === last ? hex(first) : `${hex(first)}-${hex(last)}`,
-    )
-    .join("");
   return new RegExp(
-    `(?=[\\p{L}\\p{M}])(?![\\p{Script=Common}\\p{Script=Inherited}])[^${covered}]`,
+    `(?=[\\p{L}\\p{M}])(?![\\p{Script=Common}\\p{Script=Inherited}])[^${rangesClass(ranges)}]`,
     flags,
   );
 }
@@ -85,7 +106,7 @@ export function missingLettersPattern(ranges, flags = "u") {
  *
  * Returns `{ scripts, messages, total, names }`: the language or script codes
  * found, most used first; how many messages have such letters, out of how
- * many with text; and whether a name has them.
+ * many with text; and whether the names are a reason.
  */
 export function findScriptGap({ messages, names = [] }, ranges) {
   const test = missingLettersPattern(ranges);
@@ -98,25 +119,27 @@ export function findScriptGap({ messages, names = [] }, ranges) {
     }
   };
 
+  // "@አበበ" in an English message is that name again, not a language: it
+  // prints as the name does.
+  const mentioned = names.filter((name) => name && test.test(name));
+
   let total = 0;
   let missing = 0;
-  for (const text of messages) {
-    if (!text) continue;
+  for (const message of messages) {
+    if (!message) continue;
     total++;
+    let text = message;
+    for (const name of mentioned) text = text.replaceAll(name, "");
     if (test.test(text)) {
       missing++;
       count(text);
     }
   }
-  let namesMissing = false;
-  for (const name of names) {
-    if (name && test.test(name)) {
-      namesMissing = true;
-      count(name);
-    }
-  }
+  const namesMissing = tooManyNameless(names, ranges);
 
   if (!namesMissing && (!missing || missing < total * GAP_SHARE)) return null;
+
+  for (const name of names) if (name) count(name);
 
   // Han in a chat with kana is Japanese.
   if (counts.has("ja") && counts.has("zh")) {

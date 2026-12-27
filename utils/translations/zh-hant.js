@@ -904,6 +904,7 @@ export default {
     imageHint: "把結果存成圖片可以正常使用：請點上方的「{button}」。",
     toolNote:
       "下方預覽看起來正常，但 PDF 會把你的訊息印成空白，所以這段聊天暫時不提供下載。",
+    names: "PDF 字型缺少這些名字中的部分字元，因此 PDF 會顯示為：{names}",
   },
   pdfStyleCourtHint:
     "樸素的黑白逐字稿，附帶完整性雜湊、附件索引與簽名頁，專為法院與主管機關設計。",

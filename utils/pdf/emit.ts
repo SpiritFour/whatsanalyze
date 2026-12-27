@@ -1,5 +1,6 @@
 import jsPDF from "jspdf";
 import {
+  BOLD_FALLBACK_FAMILY,
   DEFAULT_FONT,
   PDF_FONT_FAMILY,
   registerPdfFonts,
@@ -12,14 +13,13 @@ import {
   pdfTextString,
   restoreGlyphText,
 } from "~/utils/pdf/glyphs";
-import type {
-  MeasuredBlock,
-  RenderItem,
-  TextItem,
-  TextRun,
-} from "~/utils/pdf/measure";
+import type { GlyphLetters } from "~/utils/pdf/glyphs";
+import type { MeasuredBlock, RenderItem, TextItem } from "~/utils/pdf/measure";
 import { contentHeightPx, mm, pt, px } from "~/utils/pdf/page";
 import type { PageGeometry } from "~/utils/pdf/page";
+
+/** The stroke that makes a regular letter bold: what bold stems have more. */
+const BOLD_STROKE_EM = 0.035;
 
 /**
  * Turns measured boxes into a real PDF.
@@ -545,20 +545,30 @@ export class PdfWriter {
     // its font, which the layout measured from the same bytes. Already in
     // visual order, so jsPDF's own reordering is told to leave them be.
     if (item.runs) {
-      let x = mm(left + item.x);
       const y = mm(top + item.baseline);
       const options = {
         baseline: "alphabetic",
         isInputVisual: true,
         isOutputVisual: true,
       };
+      const em = pt(item.fontSize) / this.doc.internal.scaleFactor;
+      let x = mm(left + item.x);
       for (const run of item.runs) {
+        if (run.family === BOLD_FALLBACK_FAMILY) this.registerBoldFallback();
         this.doc.setFont(run.family, item.bold ? "bold" : "normal");
         if (run.glyphs) {
-          x += this.drawShaped(run, x, y, pt(item.fontSize), options);
+          drawGlyphs(this.doc, run, x, y, em, options, this.textMarker);
+          x += (run.advance ?? 0) * em;
           continue;
         }
-        this.doc.text(run.text, x, y, options);
+        if (run.family === BOLD_FALLBACK_FAMILY) {
+          this.doc.setDrawColor(r, g, b);
+          this.doc.setLineWidth(em * BOLD_STROKE_EM);
+          this.doc.text(run.text, x, y, {
+            ...options,
+            renderingMode: "fillThenStroke",
+          } as object);
+        } else this.doc.text(run.text, x, y, options);
         x += this.doc.getTextWidth(run.text);
       }
       return;
@@ -582,26 +592,26 @@ export class PdfWriter {
     if (spread) this.doc.restoreGraphicsState();
   }
 
-  /**
-   * A Thai or Devanagari run, as the glyphs its shaper picked (in the run's
-   * font, already set). A reader copying or searching it gets the letters:
-   * the glyphs are marked with them (ActualText). Returns its width, mm.
-   */
-  private drawShaped(
-    run: TextRun,
-    x: number,
-    y: number,
-    sizePt: number,
-    options: object,
-  ): number {
-    const em = sizePt / this.doc.internal.scaleFactor;
+  /** jsPDF embeds every font it knows, so this one only once it is drawn. */
+  private registerBoldFallback(): void {
+    const file = `${BOLD_FALLBACK_FAMILY}.ttf`;
+    if (this.doc.existsFileInVFS(file)) return;
+    this.doc.addFileToVFS(file, DEFAULT_FONT.normal);
+    this.doc.addFont(file, BOLD_FALLBACK_FAMILY, "bold");
+  }
+
+  /** A reader copying or searching shaped glyphs gets their letters. */
+  private textMarker = {
+    begin: (text: string) =>
+      this.writeOperator(`/Span <</ActualText ${pdfTextString(text)}>> BDC`),
+    end: () => this.writeOperator("EMC"),
+  };
+
+  private writeOperator(line: string): void {
     const internal = this.doc.internal as unknown as {
       write: (_line: string) => void;
     };
-    internal.write(`/Span <</ActualText ${pdfTextString(run.text)}>> BDC`);
-    drawGlyphs(this.doc, run, x, y, em, options);
-    internal.write("EMC");
-    return (run.advance ?? 0) * em;
+    internal.write(line);
   }
 
   /**
@@ -609,7 +619,11 @@ export class PdfWriter {
    * to the end because "Page X of Y" needs the total, which is only known once
    * the last block is placed.
    */
-  finish(title: string, furniture: (_context: FurnitureContext) => void): Blob {
+  finish(
+    title: string,
+    furniture: (_context: FurnitureContext) => void,
+    letters: () => GlyphLetters = () => ({}),
+  ): Blob {
     const total = this.pageChapters.length;
 
     for (let page = 1; page <= total; page++) {
@@ -626,7 +640,7 @@ export class PdfWriter {
     }
 
     this.doc.setProperties({ title });
-    restoreGlyphText(this.doc, this.fonts);
+    restoreGlyphText(this.doc, this.fonts, letters());
     return this.doc.output("blob");
   }
 
@@ -635,14 +649,18 @@ export class PdfWriter {
    * of drawing calls per page (see utils/pdf/furniture.ts). Returns the file's
    * bytes, which the worker can hand back without copying.
    */
-  finishRecorded(title: string, pages: FurnitureOp[][]): ArrayBuffer {
+  finishRecorded(
+    title: string,
+    pages: FurnitureOp[][],
+    letters: GlyphLetters = {},
+  ): ArrayBuffer {
     pages.forEach((ops, index) => {
       this.doc.setPage(index + 1);
       this.doc.setFont(PDF_FONT_FAMILY, "normal");
       replayFurniture(this.doc, ops);
     });
     this.doc.setProperties({ title });
-    restoreGlyphText(this.doc, this.fonts);
+    restoreGlyphText(this.doc, this.fonts, letters);
     return this.doc.output("arraybuffer");
   }
 }

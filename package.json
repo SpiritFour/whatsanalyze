@@ -56,6 +56,7 @@
     "@twemoji/api": "^17.0.3",
     "@twemoji/svg": "15",
     "@vite-pwa/nuxt": "1.1.1",
+    "bidi-js": "1.1.0",
     "chart.js": "^4.5.1",
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.4.0",

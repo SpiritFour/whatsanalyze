@@ -5,6 +5,7 @@ import type { ChatAnalysisLabels } from "~/utils/pdf/chatAnalysis";
 import type { ChatViewOptions } from "~/utils/pdf/chatStyles";
 import { chatDurationInDays } from "~/utils/utils";
 import { writtenMessages } from "~/utils/pdf/chatCount";
+import type { PrintedNames } from "~/utils/pdf/pdfScriptGap";
 import { DELETED, MEDIA_MARKERS } from "~/utils/messengers/textExport";
 
 /**
@@ -24,6 +25,8 @@ export interface PdfLabelContext {
 
 export interface PdfChatFacts {
   participants: string[];
+  /** Names the PDF prints differently (utils/pdf/printedNames.js). */
+  names?: PrintedNames;
   /** The chat's title: the other person, or the group's members. */
   title: string;
   /** The messages after the content filters: what the document shows. */
@@ -32,10 +35,19 @@ export interface PdfChatFacts {
   app?: string;
 }
 
-/** The other person in a one-on-one chat, or the group's members. */
-export function chatTitleFor(participants: string[], me: string): string {
-  const others = participants.filter((name) => name !== me);
-  if (others.length === 0) return me || "WhatsApp";
+/**
+ * The other person in a one-on-one chat, or the group's members, by the names
+ * the PDF prints.
+ */
+export function chatTitleFor(
+  participants: string[],
+  me: string,
+  names: PrintedNames = {},
+): string {
+  const others = participants
+    .filter((name) => name !== me)
+    .map((name) => names[name] ?? name);
+  if (others.length === 0) return names[me] ?? (me || "WhatsApp");
   if (others.length === 1) return others[0];
   const shown = others.slice(0, 3).join(", ");
   return others.length > 3 ? `${shown} +${others.length - 3}` : shown;
@@ -72,7 +84,7 @@ export function chatCoverContent(
   const { t, locale } = ctx;
   const count = counter(locale);
   const { first, last } = periodOf(chat);
-  const people = chat.participants;
+  const people = chat.participants.map((name) => chat.names?.[name] ?? name);
   const members =
     people.length > 12
       ? `${people.slice(0, 12).join(", ")} +${people.length - 12}`

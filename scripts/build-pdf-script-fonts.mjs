@@ -1,6 +1,7 @@
 /**
  * Builds the PDF's fonts for the scripts its default font has no letters
- * for: Japanese, Korean, Chinese, Hebrew, Thai and Devanagari (Hindi), from
+ * for: Japanese, Korean, Chinese, Hebrew, Thai, Devanagari (Hindi) and Arabic
+ * (with Persian and Urdu), and the Latin and Cyrillic letters it lacks, from
  * Google's Noto Sans (SIL Open Font License), as published on npm by Expo.
  *
  * Writes:
@@ -13,8 +14,8 @@
  * - utils/pdf/scriptFontCoverage.ts: every character the slices have, for
  *   the check whether the PDF can print a chat (utils/pdf/scriptGap.js).
  *
- * Thai and Devanagari need shaping: vowel signs that move before their
- * consonant, marks stacked over each other, conjuncts. jsPDF draws one glyph
+ * Thai, Devanagari and Arabic need shaping: vowel signs that move before their
+ * consonant, marks stacked over each other, conjuncts, joined letters. jsPDF draws one glyph
  * per character and can't, so the page shapes those runs with HarfBuzz
  * (utils/pdf/shaper.ts) and the writer draws the glyphs it picked. A font
  * marked `shaped` is written whole with its layout tables, every glyph also
@@ -24,6 +25,9 @@
  * the coverage file:
  *   node scripts/build-pdf-script-fonts.mjs
  *   npx prettier --write utils/pdf/scriptFontCoverage.ts
+ * With ids, only those fonts are built and the others stay as they are (a
+ * newer Node knows other emoji, which can move a sign in or out of a slice):
+ *   node scripts/build-pdf-script-fonts.mjs arab latn
  */
 import { execFileSync } from "node:child_process";
 import {
@@ -174,6 +178,33 @@ const FONTS = [
     whole: true,
     shaped: true,
   },
+  {
+    id: "arab",
+    name: "Noto Sans Arabic",
+    package: "@expo-google-fonts/noto-sans-arabic@0.4.3",
+    file: (w) =>
+      `${w === 400 ? "400Regular" : "700Bold"}/NotoSansArabic_${w === 400 ? "400Regular" : "700Bold"}.ttf`,
+    whole: true,
+    shaped: true,
+  },
+  {
+    // Latin and Cyrillic the default font lacks: Hausa's ƙ, and the small
+    // capitals and raised letters people write their names in (ᴀɴɴᴀ, ᴬⁿⁿᵃ).
+    id: "latn",
+    name: "Noto Sans",
+    package: "@expo-google-fonts/noto-sans@0.4.2",
+    file: (w) =>
+      `${w === 400 ? "400Regular" : "700Bold"}/NotoSans_${w === 400 ? "400Regular" : "700Bold"}.ttf`,
+    tiers: () => [
+      new Set(
+        span(0x100, 0xfffd).filter((code) =>
+          /(?=[\p{L}\p{M}])[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]/u.test(
+            String.fromCodePoint(code),
+          ),
+        ),
+      ),
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------- input
@@ -216,13 +247,16 @@ function unpack(spec, into) {
 // ---------------------------------------------------------------- build
 
 const temp = mkdtempSync(join(tmpdir(), "pdf-fonts-"));
-rmSync(OUT, { recursive: true, force: true });
+const only = process.argv.slice(2);
+if (!only.length) rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-const manifest = { version: VERSION, puaBase: PUA_BASE, fonts: {} };
-const allCovered = new Set();
+const manifest = only.length
+  ? JSON.parse(readFileSync(join(OUT, "manifest.json"), "utf8"))
+  : { version: VERSION, puaBase: PUA_BASE, fonts: {} };
 
 try {
   for (const spec of FONTS) {
+    if (only.length && !only.includes(spec.id)) continue;
     const folder = unpack(spec.package, temp);
     const regular = readFont(readFileSync(join(folder, spec.file(400))));
     const bold = readFont(readFileSync(join(folder, spec.file(700))));
@@ -276,7 +310,6 @@ try {
       shaped: Boolean(spec.shaped),
       slices: slices.map((codes) => String.fromCodePoint(...codes)),
     };
-    for (const codes of slices) codes.forEach((code) => allCovered.add(code));
     writeFileSync(
       join(OUT, `${spec.id}-OFL.txt`),
       readFileSync(join(folder, "LICENSE_FONT")),
@@ -291,17 +324,32 @@ try {
 
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest));
 
+/** Covered characters, in groups: see the ranges below. */
+const allCovered = new Map();
+for (const [id, font] of Object.entries(manifest.fonts)) {
+  const group = ["arab", "latn"].includes(id) ? id : "";
+  if (!allCovered.has(group)) allCovered.set(group, new Set());
+  for (const character of font.slices.join(""))
+    allCovered.get(group).add(character.codePointAt(0));
+}
+
 // Coarse on purpose: the check only asks whether a script prints, and a
 // gap of a few unassigned code points costs it nothing but bytes in every
-// page that loads the PDF dialog.
+// page that loads the PDF dialog. A gap is only closed between characters of
+// one group: between two scripts lie the letters of a third.
 const GAP = 64;
-const sorted = [...allCovered].sort((a, b) => a - b);
-const ranges = [];
-for (const code of sorted) {
-  const last = ranges[ranges.length - 1];
-  if (last && code <= last[1] + GAP && !inDefault(last[1] + 1)) last[1] = code;
-  else ranges.push([code, code]);
-}
+const ranges = [...allCovered.values()]
+  .flatMap((codes) => {
+    const found = [];
+    for (const code of [...codes].sort((a, b) => a - b)) {
+      const last = found[found.length - 1];
+      if (last && code <= last[1] + GAP && !inDefault(last[1] + 1))
+        last[1] = code;
+      else found.push([code, code]);
+    }
+    return found;
+  })
+  .sort((a, b) => a[0] - b[0]);
 writeFileSync(
   join(ROOT, "utils/pdf/scriptFontCoverage.ts"),
   `// Generated by scripts/build-pdf-script-fonts.mjs. Do not edit by hand.
@@ -314,4 +362,6 @@ writeFileSync(
 export const SCRIPT_FONT_COVERAGE: Array<[number, number]> = ${JSON.stringify(ranges)};
 `,
 );
-console.log(`${sorted.length} characters in ${ranges.length} ranges`);
+console.log(
+  `${union(...allCovered.values()).size} characters in ${ranges.length} ranges`,
+);

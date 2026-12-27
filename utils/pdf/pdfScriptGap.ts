@@ -1,11 +1,13 @@
 import { toRaw } from "vue";
 import { FONT_COVERAGE } from "~/utils/pdf/chatFontCoverage";
 import { SCRIPT_FONT_COVERAGE } from "~/utils/pdf/scriptFontCoverage";
+import { printedNames } from "~/utils/pdf/printedNames";
 import { findScriptGap } from "~/utils/pdf/scriptGap";
 
 /**
- * Where the PDF can't print a chat's letters (utils/pdf/scriptGap.js), for
- * the PDF dialog and the WhatsApp-to-PDF tool.
+ * Where the PDF can't print a chat's letters (utils/pdf/scriptGap.js), and the
+ * names it prints differently (utils/pdf/printedNames.js), for the PDF dialog
+ * and the WhatsApp-to-PDF tool.
  */
 
 export interface ScriptGap {
@@ -14,13 +16,13 @@ export interface ScriptGap {
   /** Messages with letters the PDF can't draw, of `total` with text. */
   messages: number;
   total: number;
-  /** A name has them: it would be missing from the cover and the bubbles. */
+  /** Too many of the people would be left without their name. */
   names: boolean;
 }
 
 /**
  * What every PDF can draw: the default font, and the script fonts loaded for
- * the chats that need them (Japanese, Korean, Chinese, Hebrew; see
+ * the chats that need them (Japanese, Korean, Chinese, Hebrew, Arabic, …; see
  * utils/pdf/scriptFonts.ts). The chat tool's other fonts are only offered
  * when they cover the chat (utils/pdf/chatFonts.ts), and fall back to these.
  */
@@ -46,4 +48,32 @@ export function pdfScriptGap(chat: any): ScriptGap | null {
   ) as ScriptGap | null;
   cache.set(raw, gap);
   return gap;
+}
+
+/** Names the PDF prints differently, as { name: printed name }. */
+export type PrintedNames = Record<string, string>;
+
+/**
+ * The chat's names the PDF can't draw as they are, with what it prints
+ * instead. `person` is the reader's word for "Person" ("Person 2").
+ */
+export function pdfPrintedNames(chat: any, person: string): PrintedNames {
+  const raw = chat && toRaw(chat);
+  return printedNames(Object.keys(raw?.personColorMap || {}), DRAWABLE, person);
+}
+
+/**
+ * The messages under those names, for the charts the PDF shows as pictures;
+ * the same array where no name changes.
+ */
+export function withPrintedNames<T extends { author?: string }>(
+  messages: T[],
+  names: PrintedNames,
+): T[] {
+  if (!Object.keys(names).length) return messages;
+  return messages.map((message) =>
+    message.author && names[message.author]
+      ? { ...message, author: names[message.author] }
+      : message,
+  );
 }
