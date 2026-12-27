@@ -1,5 +1,6 @@
 import { onlyEmoji } from "emoji-aware";
 import moment from "moment";
+import { othersColor } from "~/utils/colors";
 import { Chat, isNoiseWord } from "~/utils/transformChatData";
 
 // WhatsApp exports reference voice notes either by attachment file name or by
@@ -147,6 +148,7 @@ export function collectSocialStats(chat) {
 
   return {
     totalMessages: messages.length,
+    totalPeople: chat.numPersonsInChat,
     totalDays,
     activeDays: activeDays.size,
     averagePerDay: messages.length / totalDays,
@@ -181,6 +183,73 @@ function percentSplit(values) {
   const total = values.reduce((sum, value) => sum + value, 0);
   if (!total) return values.map(() => 0);
   return values.map((value) => Math.round((value / total) * 100));
+}
+
+/**
+ * The entry Chat pools everyone past the eighth person in. Told by its colour
+ * too, so a contact saved as "Others" stays a person. Share links made before
+ * have nothing else to go by.
+ */
+function isOthers(person) {
+  return person.name === "Others" && person.color === othersColor;
+}
+
+/**
+ * Everyone in a group by messages, "Others" last and without a rank. Equal
+ * counts share a rank, and the next one skips: 1, 1, 3.
+ */
+function rankPeople(stats, { t, formatNumber }) {
+  const others = stats.people.find(isOthers);
+  const named = stats.people
+    .filter((person) => person !== others)
+    .sort((a, b) => b.messages - a.messages);
+  const listed = others ? [...named, others] : named;
+  const total = listed.reduce((sum, person) => sum + person.messages, 0);
+  const most = Math.max(...listed.map((person) => person.messages));
+  const withVoiceNotes = listed.some((person) => person.voiceNotes > 0);
+
+  const nameOf = (person) => {
+    if (person !== others) return person.name;
+    const label = t("pdfTool.analysis.others");
+    return stats.totalPeople
+      ? `${label} (${formatNumber(stats.totalPeople - named.length)})`
+      : label;
+  };
+  const percentOf = ({ messages }) => {
+    const percent = Math.round((messages / total) * 100);
+    // Someone who wrote is never at zero.
+    return messages && !percent ? "<1%" : `${percent}%`;
+  };
+
+  return listed.map((person) => ({
+    rank:
+      person === others
+        ? ""
+        : String(
+            named.findIndex(({ messages }) => messages === person.messages) + 1,
+          ),
+    name: nameOf(person),
+    color: person.color,
+    percent: percentOf(person),
+    value: formatNumber(person.messages),
+    // The bars compare people with each other: in a big group everyone's
+    // share of the whole chat would be a sliver.
+    width: (person.messages / most) * 100,
+    details: [
+      {
+        label: t("totalWords").replace(/\s*[:：]$/, ""),
+        value: formatNumber(person.words),
+      },
+      ...(withVoiceNotes
+        ? [
+            {
+              label: t("socialCardVoiceNotes"),
+              value: formatNumber(person.voiceNotes),
+            },
+          ]
+        : []),
+    ],
+  }));
 }
 
 /**
@@ -228,7 +297,20 @@ export function buildSocialCards(stats, { t, locale }) {
     accent: first?.color,
   });
 
-  if (second) {
+  if (people.length > 2) {
+    // Still the "duel" card, so its image and its shares keep their name.
+    cards.push({
+      id: "duel",
+      type: "duel",
+      kicker: t("socialCardRankingKicker"),
+      title: t("socialCardRankingTitle"),
+      ranking: {
+        label: t("socialCardMessages"),
+        people: rankPeople(stats, { t, formatNumber }),
+      },
+      accent: first.color,
+    });
+  } else if (second) {
     const rows = [
       {
         label: t("socialCardMessages"),

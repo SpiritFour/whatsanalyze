@@ -1,4 +1,36 @@
-const { analyzeChat, expect, test } = require("./fixtures");
+const fs = require("fs");
+const path = require("path");
+const {
+  analyzeChat,
+  expect,
+  gaEvents,
+  stubShareStore,
+  test,
+} = require("./fixtures");
+
+/** Three people: Tariq writes most, then Mia, then Jonas. */
+const GROUP_CHAT = path.resolve(__dirname, "../fixtures/wrapped_group_ios.txt");
+
+/** `size` people, P1 writing most, day by day as an Android export. */
+const crowdChat = (size) => {
+  const lines = [];
+  for (let day = 0; day < 2 * size; day += 1) {
+    const date = new Date(Date.UTC(2021, 0, 1 + day));
+    const stamp = `${date.getUTCMonth() + 1}/${date.getUTCDate()}/21`;
+    for (let i = 0; i < size && day < 2 * size - i; i += 1) {
+      const name =
+        i === 1
+          ? "Maximiliane Konstantinopolskaya-Featherstonehaugh"
+          : `P${i + 1}`;
+      lines.push(`${stamp}, 10:${10 + i} - ${name}: hi all`);
+    }
+  }
+  return {
+    name: "crowd.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from(lines.join("\n")),
+  };
+};
 
 const HIGHLIGHT_TITLES = [
   "Who talks more?",
@@ -38,6 +70,93 @@ test.describe("chat highlights", () => {
       .getByRole("button", { name: "Download Results" })
       .click();
     expect((await download).suggestedFilename()).toContain("highlight-duel");
+  });
+});
+
+test.describe("who talks the most in a group", () => {
+  test("lists everyone, on the page and in the image @mobile", async ({
+    page,
+  }, testInfo) => {
+    // A download is something a test can open; a share sheet isn't.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+      // The text html2canvas draws, one word or letter at a time.
+      window.__drawn = "";
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+        window.__drawn += text;
+        return fillText.call(this, text, ...rest);
+      };
+    });
+    await page.goto("/");
+    await analyzeChat(page, GROUP_CHAT);
+
+    await expect(
+      page.getByRole("heading", { name: "Who talks the most?", exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText("The duel", { exact: true })).toHaveCount(0);
+    const card = page.locator("#highlight-duel");
+    await expect(card.getByRole("listitem")).toHaveText([
+      /1\s*Tariq\s*37% · 261/,
+      /2\s*Mia\s*34% · 243/,
+      /3\s*Jonas\s*29% · 209/,
+    ]);
+
+    await page.evaluate(() => (window.__drawn = ""));
+    const download = page.waitForEvent("download");
+    await card.getByRole("button", { name: "Download Results" }).click();
+    const image = await download;
+    expect(image.suggestedFilename()).toContain("highlight-duel");
+    const file = testInfo.outputPath("group.png");
+    await image.saveAs(file);
+    expect(fs.statSync(file).size).toBeGreaterThan(10_000);
+    const drawn = (await page.evaluate(() => window.__drawn)).replace(
+      /\s/g,
+      "",
+    );
+    for (const text of ["Whotalksthemost?", "Tariq", "Mia", "Jonas", "209"])
+      expect(drawn).toContain(text);
+
+    // The same names as before in the statistics.
+    await expect
+      .poll(async () =>
+        (await gaEvents(page)).some(({ params }) =>
+          Object.values(params || {}).includes("highlight-duel"),
+        ),
+      )
+      .toBe(true);
+  });
+
+  test("sums up the rest of a big group, on a share link too @mobile", async ({
+    page,
+    otherPerson,
+  }) => {
+    const docs = await stubShareStore(page.context());
+    await stubShareStore(otherPerson.context(), docs);
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "share", { value: undefined }),
+    );
+    await page.goto("/");
+    await analyzeChat(page, crowdChat(50));
+
+    const check = async (reader) => {
+      const card = reader.locator("#highlight-duel");
+      const rows = card.getByRole("listitem");
+      await expect(rows).toHaveCount(9);
+      await expect(rows.first()).toContainText("P1");
+      await expect(rows.last()).toContainText("Others (42)");
+      // The long name wraps instead of pushing the card wider.
+      expect(
+        await card.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(0);
+    };
+    await check(page);
+
+    await page.getByRole("button", { name: "Create link and copy" }).click();
+    const link = page.getByText(/\/s\/?#\S+$/);
+    await expect(link).toBeVisible();
+    await otherPerson.goto((await link.textContent()).trim());
+    await check(otherPerson);
   });
 });
 

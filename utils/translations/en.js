@@ -1233,6 +1233,8 @@ export default {
   socialCardPerDay: "Per day",
   socialCardDuelKicker: "The duel",
   socialCardDuelTitle: "Who talks more?",
+  socialCardRankingKicker: "The ranking",
+  socialCardRankingTitle: "Who talks the most?",
   socialCardVoiceNotes: "Voice notes",
   socialCardClockKicker: "Around the clock",
   socialCardClockTitle: "Night owl vs. early bird",

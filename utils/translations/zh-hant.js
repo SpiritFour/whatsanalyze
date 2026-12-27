@@ -1148,6 +1148,8 @@ export default {
   socialCardPerDay: "每天",
   socialCardDuelKicker: "對決",
   socialCardDuelTitle: "誰比較愛說話？",
+  socialCardRankingKicker: "排行榜",
+  socialCardRankingTitle: "誰最愛說話？",
   socialCardVoiceNotes: "語音訊息",
   socialCardClockKicker: "全天候",
   socialCardClockTitle: "夜貓子 vs. 早起鳥",

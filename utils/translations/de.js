@@ -1257,6 +1257,8 @@ export default {
   socialCardPerDay: "Pro Tag",
   socialCardDuelKicker: "Das Duell",
   socialCardDuelTitle: "Wer schreibt mehr?",
+  socialCardRankingKicker: "Die Rangliste",
+  socialCardRankingTitle: "Wer schreibt am meisten?",
   socialCardVoiceNotes: "Sprachnachrichten",
   socialCardClockKicker: "Rund um die Uhr",
   socialCardClockTitle: "Nachteule gegen Frühaufsteher",
