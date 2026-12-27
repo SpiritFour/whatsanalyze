@@ -8,13 +8,15 @@
  *
  * Resolves to the shared files, or to an empty list when none arrive (no
  * worker, the worker lost them, or no answer within `timeoutMs`), so the page
- * can offer the picker instead.
+ * can offer the picker instead. An empty list says why in `reason`:
+ * "no_service_worker", "no_active_worker", "no_files" or "timeout".
  */
 export function receiveSharedFiles({
   serviceWorker = globalThis.navigator?.serviceWorker,
   timeoutMs = 15_000,
 } = {}) {
-  if (!serviceWorker) return Promise.resolve([]);
+  const none = (reason) => Object.assign([], { reason });
+  if (!serviceWorker) return Promise.resolve(none("no_service_worker"));
 
   return new Promise((resolve) => {
     let timer;
@@ -25,13 +27,14 @@ export function receiveSharedFiles({
     };
     function onMessage(event) {
       if (event.data?.type !== "SHARED_FILES") return;
-      finish(Array.from(event.data.file || []));
+      const files = Array.from(event.data.file || []);
+      finish(files.length ? files : none("no_files"));
     }
 
     serviceWorker.addEventListener("message", onMessage);
     // Messages from the worker wait in a queue until the page says it listens.
     serviceWorker.startMessages?.();
-    timer = setTimeout(() => finish([]), timeoutMs);
+    timer = setTimeout(() => finish(none("timeout")), timeoutMs);
 
     // The worker that answered the share controls this page. Should the page
     // have come up uncontrolled (a hard reload), the active one still has them.
@@ -42,9 +45,9 @@ export function receiveSharedFiles({
         .then((registration) => {
           const active = registration?.active;
           if (active) active.postMessage("SHARE_READY");
-          else finish([]);
+          else finish(none("no_active_worker"));
         })
-        .catch(() => finish([]));
+        .catch(() => finish(none("no_active_worker")));
   });
 }
 

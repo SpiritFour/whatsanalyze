@@ -88,12 +88,31 @@ test.describe("the Wrapped upload's analytics", () => {
     await expect(page.locator(".cover-names")).toHaveText("John & Jane");
   });
 
+  test("opens a zip saved under the chat file's .txt name", async ({
+    page,
+  }) => {
+    const zip = new JSZip();
+    zip.file(
+      "WhatsApp Chat with Jane Doe.txt",
+      fs.readFileSync(EXAMPLE_CHAT, "utf8"),
+    );
+    await withoutWrappedAi(page);
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "WhatsApp Chat with Jane Doe.txt",
+      mimeType: "text/plain",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+  });
+
   test("does not count a file without messages as read", async ({ page }) => {
     const events = await upload(page, "notes.txt", "text/plain", "Buy milk");
     expect(events.map((e) => e.name)).not.toContain("file_parsed_success");
     expect(
       events.find((e) => e.name === "file_parsed_error").params,
-    ).toMatchObject({ error_code: "no_messages" });
+    ).toMatchObject({ error_code: "no_messages", reason: "a a" });
     // Said in the box, and today's free analysis is still there to use.
     await expect(page.locator(".chat-upload")).toContainText(
       "This chat couldn't be opened.",

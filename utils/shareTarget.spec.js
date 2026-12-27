@@ -150,16 +150,20 @@ describe("receiveSharedFiles", () => {
 
   test("resolves to no files when the worker does not answer", async () => {
     const container = fakeContainer();
-    await expect(
-      receiveSharedFiles({ serviceWorker: container, timeoutMs: 10 }),
-    ).resolves.toEqual([]);
+    const files = await receiveSharedFiles({
+      serviceWorker: container,
+      timeoutMs: 10,
+    });
+    expect(files).toHaveLength(0);
+    // Why, for analytics: the visitor sees the same message either way.
+    expect(files.reason).toBe("timeout");
     expect(container.listenerCount()).toBe(0);
   });
 
   test("resolves to no files without service workers", async () => {
-    await expect(
-      receiveSharedFiles({ serviceWorker: undefined }),
-    ).resolves.toEqual([]);
+    const files = await receiveSharedFiles({ serviceWorker: undefined });
+    expect(files).toHaveLength(0);
+    expect(files.reason).toBe("no_service_worker");
   });
 });
 

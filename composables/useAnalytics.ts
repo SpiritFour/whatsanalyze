@@ -1,3 +1,4 @@
+import { tryUseNuxtApp } from "#imports";
 /**
  * Every analytics event the site sends.
  *
@@ -267,6 +268,16 @@ export function setCameViaShare(location: Location): void {
     came_via_share: came.kind,
     came_via_share_id: came.id,
   });
+}
+
+/**
+ * This release, short: the commit it was built from (sentryRelease), or the
+ * Nuxt build id in a local build.
+ */
+function releaseId(): string | undefined {
+  const config = tryUseNuxtApp()?.$config;
+  const sha = config?.public?.sentryRelease as string | undefined;
+  return sha ? sha.slice(0, 7) : (config?.app?.buildId as string | undefined);
 }
 
 /**
@@ -1052,10 +1063,24 @@ export const analyticsChat = {
    * `fileType`: the picked file without its name, as
    * "<ending>|<type>|<zip, text, binary or empty>" (utils/fileKind).
    */
-  parsedError(errorCode: string, fileType?: string) {
+  /**
+   * An upload that didn't open. `from`: how it came (picker, drop, share);
+   * `reason`: for a text file with no messages, its first line's shape
+   * (utils/fileKind.js firstLineShape), or why a share brought no file.
+   * `build`: the release that sent it, to tell an old open tab from the
+   * current code.
+   */
+  parsedError(
+    errorCode: string,
+    fileType?: string,
+    { from, reason }: { from?: string; reason?: string } = {},
+  ) {
     trackEvent("file_parsed_error", {
       error_code: sanitizeEventName(errorCode),
       file_type: fileType,
+      from,
+      reason,
+      build: releaseId(),
     });
   },
 

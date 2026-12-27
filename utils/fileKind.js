@@ -74,3 +74,54 @@ export async function describeFileForAnalytics(file) {
     .slice(0, 40);
   return `${ending?.toLowerCase() ?? "none"}|${type}|${await sniffFileKind(file)}`;
 }
+
+const TEXT_ENDING = /\.(?:txt|jsonl?|html?|csv)$/i;
+
+/** The same file as a zip: its name ending ".zip", its type a zip's. */
+export const renamedAsZip = (file) =>
+  new File([file], `${file.name.replace(TEXT_ENDING, "") || "chat"}.zip`, {
+    type: "application/zip",
+    lastModified: file.lastModified,
+  });
+
+/**
+ * A zip whose name says text ("WhatsApp Chat with Ana.txt"), as a zip: some
+ * Android apps keep the chat file's name for the export they saved. Read only
+ * when asked, so a text file that reads fine costs nothing. Anything else
+ * comes back as it was.
+ */
+export async function asZipIfNamedAsText(file) {
+  if (!file || !TEXT_ENDING.test(file.name ?? "")) return file;
+  return (await sniffFileKind(file)) === "zip" ? renamedAsZip(file) : file;
+}
+
+/**
+ * The first line of a text file that gave no messages, as its shape only:
+ * every digit a 9, every word an "a", an emoji a "*", invisible marks a "^",
+ * the rest of the
+ * punctuation as it is. "[26.08.19, 17:47:03] Jane Doe: hi" becomes
+ * "[99.99.99, 99:99:99] a a: a": enough to see a date format the parser
+ * doesn't know, and nothing anyone wrote.
+ */
+export async function firstLineShape(file) {
+  if (!file?.size) return undefined;
+  let text;
+  try {
+    text = await file.slice(0, SNIFF_BYTES).text();
+  } catch {
+    return undefined;
+  }
+  const line = text
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .find((l) => l.trim());
+  if (!line) return undefined;
+  return line
+    .replace(/\p{Nd}/gu, "9")
+    .replace(/[\p{L}\p{M}]+/gu, "a")
+    .replace(/\p{Extended_Pictographic}/gu, "*")
+    .replace(/\p{Cf}/gu, "^")
+    .replace(/[^\s9a^\p{P}\p{S}]/gu, "?")
+    .replace(/\s+/g, " ")
+    .slice(0, 60);
+}

@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import JSZip from "jszip";
 import {
+  asZipIfNamedAsText,
   describeFileForAnalytics,
+  firstLineShape,
   sniffFileKind,
   withRecognizedName,
 } from "./fileKind";
@@ -82,5 +84,43 @@ describe("describeFileForAnalytics", () => {
       ),
     ).toBe("jpg|image/jpeg|binary");
     expect(await describeFileForAnalytics(null)).toBeUndefined();
+  });
+});
+
+describe("asZipIfNamedAsText", () => {
+  it("opens a zip saved under the chat file's .txt name as a zip", async () => {
+    const file = new File([await zipped()], "WhatsApp Chat with Jane.txt", {
+      type: "text/plain",
+    });
+    const zip = await asZipIfNamedAsText(file);
+    expect(zip.name).toBe("WhatsApp Chat with Jane.zip");
+    expect(zip.type).toBe("application/zip");
+    expect(zip.size).toBe(file.size);
+  });
+
+  it("leaves a real text file and a real zip as they are", async () => {
+    const text = new File([chatText()], "chat.txt", { type: "text/plain" });
+    expect(await asZipIfNamedAsText(text)).toBe(text);
+    const zip = new File([await zipped()], "chat.zip");
+    expect(await asZipIfNamedAsText(zip)).toBe(zip);
+  });
+});
+
+describe("firstLineShape", () => {
+  it("keeps the line's format and none of its words or numbers", async () => {
+    const file = new File(
+      ["\uFEFF\n[26.08.19, 17:47:03] Jane Doe: Привет 😀\nsecond line"],
+      "chat.txt",
+    );
+    expect(await firstLineShape(file)).toBe("[99.99.99, 99:99:99] a a: a *");
+  });
+
+  it("marks the invisible direction mark iOS puts in front", async () => {
+    const file = new File(["\u200e8/26/19, 17:47 - Jäne: hi"], "chat.txt");
+    expect(await firstLineShape(file)).toBe("^9/99/99, 99:99 - a: a");
+  });
+
+  it("says nothing for an empty file", async () => {
+    expect(await firstLineShape(new File([""], "chat.txt"))).toBeUndefined();
   });
 });
