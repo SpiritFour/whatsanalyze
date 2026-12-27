@@ -233,6 +233,20 @@ test.describe("the emoji, word and clock cards of a group", () => {
     ).toHaveCount(0);
   });
 
+  test("count the rest in the PDF's cards, where nothing opens", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page, crowdChat(50));
+    // Near the download section the PDF's cards are drawn, off screen.
+    await page.locator("#payButton").scrollIntoViewIfNeeded();
+    const cards = page.locator("[data-pdf-split]");
+    await expect(cards.getByText("+42 more")).toHaveCount(CARDS.length);
+    for (const line of await cards.getByText("+42 more").all())
+      await expect(line).toBeVisible();
+    await expect(cards.getByText(/^Show all/)).toHaveCount(0);
+  });
+
   test("show a group of eight without a button", async ({ page }) => {
     await page.goto("/");
     await analyzeChat(page, crowdChat(8));
