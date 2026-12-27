@@ -5,6 +5,31 @@
       {{ report.question }}
     </span>
     <p>{{ report.insights.answer }}</p>
+    <!-- The New Year's reading: its resolutions, by person, then together -->
+    <div
+      v-for="group in resolutionGroups"
+      :key="group.who"
+      class="report-resolutions"
+      data-testid="ai-resolutions"
+    >
+      <span class="report-sub mono-label">{{ group.label }}</span>
+      <ul>
+        <li v-for="(r, i) in group.items" :key="i">
+          <AppIcon
+            name="mdi-check-circle-outline"
+            size="18"
+            color="#21a68d"
+            class="report-resolutions__icon"
+          />
+          <span>
+            <strong>{{ r.title }}</strong>
+            <span v-if="r.description" class="report-resolutions__why">
+              {{ r.description }}
+            </span>
+          </span>
+        </li>
+      </ul>
+    </div>
     <!-- Why: the full reading's reasons, each with the messages behind it -->
     <template v-if="why.length">
       <span class="report-sub mono-label">{{ t("toolsAi.whyTitle") }}</span>
@@ -50,6 +75,36 @@ const emit = defineEmits<{ quote: [string]; subscribe: [] }>();
 const { t } = useI18n();
 const subscribeLink = useSubscribeLink();
 
+/**
+ * The resolutions, one group per person in the order they come, and the
+ * shared ones last. The model writes "together" for those, in English, as
+ * its schema asks; anything that is no one's name counts as shared too.
+ */
+const resolutionGroups = computed(() => {
+  const list = props.report.insights.resolutions ?? [];
+  const names = new Set(
+    (props.report.insights.people ?? []).map((p) => p.name),
+  );
+  const shares = (who: string) =>
+    !who ||
+    /^(together|both|all)$/i.test(who) ||
+    who === t("toolsAi.resolutionsTogether") ||
+    (names.size > 0 && !names.has(who));
+  const groups = new Map<string, NonNullable<typeof list>>();
+  for (const r of list) {
+    const who = shares(r.who) ? "" : r.who;
+    groups.set(who, [...(groups.get(who) ?? []), r]);
+  }
+  const shared = groups.get("");
+  groups.delete("");
+  return [
+    ...[...groups].map(([who, items]) => ({ who, label: who, items })),
+    ...(shared?.length
+      ? [{ who: "", label: t("toolsAi.resolutionsTogether"), items: shared }]
+      : []),
+  ];
+});
+
 /** A reading from before reasons shows without them. */
 const why = computed(() => props.report.insights.answerWhy ?? []);
 </script>
@@ -82,6 +137,32 @@ const why = computed(() => props.report.insights.answerWhy ?? []);
   padding-inline-start: 1.2rem;
   display: grid;
   gap: 0.6rem;
+}
+.report-resolutions {
+  ul {
+    margin-top: 0.4rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  &__why {
+    display: block;
+    color: rgba(29, 29, 31, 0.72);
+  }
 }
 .report-lockline {
   display: flex;

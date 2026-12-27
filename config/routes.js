@@ -44,6 +44,7 @@ export const localizedPages = [
   "tools",
   "tools/ai-chat-analyzer",
   "tools/same-fight-again",
+  "tools/new-year-resolutions",
   "tools/court-evidence",
   "tools/inactivity",
   "tools/always-texting-first",

@@ -604,7 +604,12 @@ export default {
             ? { path: "/tools/whatsapp-to-pdf", query: messenger }
             : {
                 path: "/tools/ai-chat-analyzer",
-                query: { ask: "present", ...messenger },
+                // The present on the home page asks a typed question; in
+                // late December it asks the New Year's one instead.
+                query: {
+                  ask: stop === "newyear" ? "newyear" : "present",
+                  ...messenger,
+                },
               },
         ),
       );
@@ -702,7 +707,7 @@ export default {
     uploadedMessages(chatObject) {
       const stop = this.nextStop;
       this.nextStop = null;
-      if (stop === "pdf" || stop === "ai")
+      if (stop === "pdf" || stop === "ai" || stop === "newyear")
         return this.openTool(stop, chatObject);
       this.sharedChat = null;
       this.newChat = !this.library.idFor(chatObject.messages);

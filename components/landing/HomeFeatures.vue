@@ -27,7 +27,56 @@
       }}</span>
     </button>
 
+    <!-- In late December the AI card asks the New Year's question instead
+         (utils/ai/questions.js, SEASONAL_QUESTIONS), same place and size. -->
     <button
+      v-if="newYear"
+      type="button"
+      class="home-feature home-feature--ai"
+      data-testid="home-feature-newyear"
+      @click="choose('newyear', 'new_year')"
+    >
+      <span class="home-feature__glow" aria-hidden="true"></span>
+      <span class="home-feature__eyebrow mono-label">
+        <AppIcon name="mdi-creation-outline" size="14" />
+        {{ t("homeLanding.features.newYearEyebrow") }}
+      </span>
+      <span class="home-gift home-year" aria-hidden="true">
+        <span class="home-gift__spark home-gift__spark--1">✦</span>
+        <span class="home-gift__spark home-gift__spark--2">✦</span>
+        <span class="home-gift__spark home-gift__spark--3">✧</span>
+        <svg viewBox="0 0 64 64" class="home-gift__svg">
+          <g class="home-year__burst" stroke-linecap="round" stroke-width="3">
+            <path d="M32 6v9M32 49v9M6 32h9M49 32h9" stroke="#ffd166" />
+            <path
+              d="M14 14l6 6M44 44l6 6M14 50l6-6M44 20l6-6"
+              stroke="#25d366"
+            />
+          </g>
+          <circle cx="32" cy="32" r="13" fill="#21a68d" />
+          <text
+            x="32"
+            y="36.5"
+            text-anchor="middle"
+            font-size="11"
+            font-weight="700"
+            fill="#fff"
+          >
+            {{ comingYear }}
+          </text>
+        </svg>
+      </span>
+      <span class="home-feature__question">{{
+        t("homeLanding.features.newYearQuestion")
+      }}</span>
+      <span class="home-feature__cta">
+        {{ t("homeLanding.features.newYearCta") }}
+        <AppIcon name="mdi-arrow-right" size="16" />
+      </span>
+    </button>
+
+    <button
+      v-else
       type="button"
       class="home-feature home-feature--ai"
       data-testid="home-feature-ai"
@@ -91,6 +140,7 @@
 
 <script setup>
 import { analyticsTools } from "~/composables/useAnalytics";
+import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
 // A page of the PDF and the sample's charts, cut small (a few kB each).
 import pdfThumb from "~/assets/img/home-feature-pdf.webp";
 import chartsThumb from "~/assets/img/home-feature-charts.webp";
@@ -98,7 +148,17 @@ import chartsThumb from "~/assets/img/home-feature-charts.webp";
 const emit = defineEmits(["choose"]);
 const { t } = useI18n();
 
-/** "pdf", "ai" or "charts": where the chat goes once it is uploaded. */
+// Decided when the page is rendered, so the prerendered page and the
+// browser agree (composables/useSeasonalQuestions.ts).
+const seasonal = useSeasonalQuestions();
+const newYear = computed(() => seasonal.value.includes("newyear"));
+/** The year the resolutions are for: next year until it has begun. */
+const comingYear = useState("home-coming-year", () => {
+  const now = new Date();
+  return now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
+});
+
+/** "pdf", "ai", "newyear" or "charts": where the chat goes once it is uploaded. */
 function choose(next, cta) {
   analyticsTools.ctaClick("home_features", cta);
   emit("choose", next);
@@ -250,6 +310,24 @@ function choose(next, cta) {
   overflow: visible;
 }
 
+// The New Year card's firework: its rays pulse like the present's sparks.
+.home-year__burst {
+  transform-origin: 32px 32px;
+  animation: home-year-burst 3s ease-in-out infinite;
+}
+
+@keyframes home-year-burst {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
 .home-gift__lid {
   transform-box: fill-box;
   transform-origin: 20% 100%;
@@ -373,6 +451,7 @@ function choose(next, cta) {
   .home-gift,
   .home-gift__lid,
   .home-gift__spark,
+  .home-year__burst,
   .home-feature__question {
     animation: none;
   }

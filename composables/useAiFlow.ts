@@ -1,5 +1,5 @@
 import { computed } from "vue";
-import { AI_QUESTIONS } from "~/utils/ai/questions";
+import { ALL_QUESTIONS } from "~/utils/ai/questions";
 
 /**
  * The AI flow over the analyzer's results (components/ai/AiFlow.vue): open
@@ -8,8 +8,8 @@ import { AI_QUESTIONS } from "~/utils/ai/questions";
  */
 export const AI_FLOW_QUERY = "ai";
 
-/** The questions it opens with: the AI page's presets and a typed one. */
-const ASKS = new Set<string>([...AI_QUESTIONS.map((q) => q.id), "custom"]);
+/** The questions it opens with: the AI page's presets, seasonal ones and a typed one. */
+const ASKS = new Set<string>([...ALL_QUESTIONS.map((q) => q.id), "custom"]);
 
 export function useAiFlow() {
   const route = useRoute();

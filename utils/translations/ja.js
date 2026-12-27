@@ -1378,6 +1378,8 @@ export default {
       "返信の時間、いちばん長い沈黙、そして今の状況を、落ち着いて整理して見せます。",
     toolWhatToReplyText:
       "下書きを、より落ち着いて明確で、それでもあなたらしい返信に整えます。",
+    toolNewYearText:
+      "チャットが実際に示すことから、一人ひとりと二人一緒の抱負をリストに。",
   },
   homeLanding: {
     heroTitle: "{messenger}を数秒で分析",
@@ -1416,6 +1418,9 @@ export default {
       aiCta: "AIに聞く",
       chartsTitle: "グラフと統計",
       chartsText: "誰がいちばん、いつ、何について書いているか。",
+      newYearEyebrow: "AIの新年チェック",
+      newYearQuestion: "このチャットに必要な新年の抱負は？",
+      newYearCta: "AIに聞く",
     },
   },
   metaJsonRequired:
@@ -1572,6 +1577,7 @@ export default {
       sameFight: "{messenger}でのケンカのパターンを見つける",
       brandon: "{messenger}での書き方を比べる",
       wrapped: "あなたの{messenger} Wrappedを見る",
+      newYear: "{messenger}のトークから新年の抱負を見つける",
     },
     ctas: {
       beforeSwitch: "チャットをPDFで保存",
@@ -2145,6 +2151,20 @@ export default {
     ctaTitle: "AIの目を通して、自分のチャットを見てみませんか？",
     ctaButton: "チャットをアップロード",
     ctaNote: "設計段階からのプライバシー · AIがどこで動くかはあなたが選べます",
+    ask_newyear: "私たちのチャットに必要な新年の抱負は？",
+    prompt_newyear:
+      "私たちのチャットに必要な新年の抱負は？確認：呼びかけに応えているか、良い知らせへの反応、誰から始めるか、実現しなかった計画、繰り返す摩擦、感謝と支え、最高の瞬間、話に出た目標。一人ひとりと二人一緒の抱負を。",
+    suggest_newyear_1: "今年計画したのに、やらなかったことは？",
+    suggest_newyear_2: "今年いちばん近くに感じたのはいつ？",
+    suggest_newyear_3: "今年で終わりにしたいことは？",
+    sampleSeasonal:
+      "この質問には自分のチャットが必要です。サンプルの読み取り結果は、ほかの質問のために作られています。",
+    proOnlyTag: "PRO限定 · 完全版",
+    proOnlyNote:
+      "新年の診断はProの機能です。この質問には無料プレビューはありません。",
+    proOnlyButton: "Proで利用する",
+    resolutionsTogether: "二人で",
+    error_pro_only: "この質問はProの機能です。",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -2256,6 +2276,102 @@ export default {
     hookCard4Title: "WhatsApp Wrapped ストーリー",
     hookCard4Text:
       "チャットを、友達と共有できるインスタのストーリー風の振り返りに変換します。",
+  },
+  situationNewYear: {
+    navLabel: "新年の抱負",
+    seoTitle: "トークから見つける{year}年の新年の抱負 | WhatsAnalyze",
+    seoDescription:
+      "AIがWhatsAppのチャットを読み、一人ひとりと二人一緒の新年の抱負をリストにします。個人の目標も、関係のための目標も。Proで利用でき、AIには匿名化して送信。",
+    ogTitle: "{year}年、二人のトークに必要な抱負は？",
+    ogDescription:
+      "関係性の研究から生まれた7つの問いにチャットから答え、一人ひとりと二人一緒の抱負をリストにします。",
+    heroTitle: "{year}年、二人のトークに必要な抱負は？",
+    heroSubtitle:
+      "AIは関係や友情を良く保つ7つのポイントでチャットを読み、一人ひとりと二人一緒の抱負をリストにします。話題から見える個人の目標と、お互いの接し方の目標です。",
+    heroNote:
+      "Proで利用 · 二人についての内容なので送れます · AIには匿名化した抜粋だけ",
+    continueButton: "私たちの抱負を見つける",
+    exportGuide: "WhatsApp のトークはどうやってエクスポートしますか？",
+    checksEyebrow: "AI が確かめること",
+    checksTitle: "7つの問いに、トークから答えます",
+    checksText:
+      "どれも人間関係の研究か、昔ながらの一年の振り返りから選んだもので、トークにはっきり表れることばかりです。AI はそれを探し、あなたが考えるための問いを一つ残します。",
+    asksYou: "そして、あなたに問いかけます",
+    check1Title: "呼びかけに応えている？",
+    check1Text:
+      "どちらかが何かを話したり、気にかけてほしいと示したりしたとき、もう一方は応えているでしょうか。こうした小さな呼びかけに向き合うカップルは、ずっと長続きしやすいことが分かっています（Gottman）。",
+    check1Ask: "今年、相手のどのメッセージを放ったままにしてしまった？",
+    check2Title: "良い知らせにどう応えている？",
+    check2Text:
+      "相手の良い知らせに心から関心を向けることは、つらいときの支えとは別に、親密さを育てます（Gable と Reis）。",
+    check2Ask: "相手が嬉しいことを話してくれたとき、もっと詳しく聞いた？",
+    check3Title: "どちらから話しかける？",
+    check3Text:
+      "会話を始めるのはどちらか、そしてそのバランスが一年の間に変わったかどうか。",
+    check3Ask: "もっと自分から先に連絡したほうがいい？",
+    check4Title: "実現しなかった計画",
+    check4Text:
+      "「今度こそ…しようね」：話題にしたのに実現しなかった旅行、電話、会う約束。",
+    check4Ask: "このうち、来年本当にやりたいのはどれ？",
+    check5Title: "何度も戻ってくること",
+    check5Text:
+      "何度も摩擦になる話題には、それだけで一つの抱負を立てる価値があります。",
+    check5Ask: "次にその話題になったら、何を変えてみる？",
+    check6Title: "感謝と支え",
+    check6Text:
+      "お互いにどれくらい感謝し、褒め合っているか。そしてつらいとき、誰がそばにいたか。",
+    check6Ask: "年が終わる前に、相手に何を感謝したい？",
+    check7Title: "最高の瞬間",
+    check7Text:
+      "いちばん笑って、いちばん近くに感じたのはいつか。うまくいっていることは、もっと増やす価値があります。",
+    check7Ask: "来年、こんな瞬間をもっと増やすには？",
+    exampleEyebrow: "例",
+    exampleTitle: "読み解きの結果はこんな感じです",
+    exampleText:
+      "架空のチャットを実際のレイアウトで：一人ひとりと二人一緒の抱負。どれもチャットに表れていることから。",
+    exampleAnswer:
+      "温かくて冗談の多いチャットですが、計画はいつも先送り。来年の抱負を4つ：どれから始めますか？",
+    exampleVibe: "笑いがいっぱい、先延ばしの計画も多め",
+    exampleSummary:
+      "お互いといるのを明らかに楽しんでいて、返信が速く、冗談も多い二人。でも同じ週末旅行の話を6回もしながら、一度も予約していません。",
+    exampleResolution1Title: "ハーフマラソンに申し込む",
+    exampleResolution1Text:
+      "Miaは4月、5月、9月に話題にしていました。申し込みは1月に始まります。",
+    exampleResolution2Title: "週に一晩は自分から送る",
+    exampleResolution2Text:
+      "秋はほとんどMiaから会話を始めていました。週に一晩はSamから。",
+    exampleResolution3Title: "湖の週末を予約する",
+    exampleResolution3Text:
+      "3月から10月までに6回話題に。1月に日にちを決めましょう。",
+    exampleBadge: "架空の例",
+    faqTitle: "新年チェックについての質問",
+    faq1Q: "AI はどうやってトークから抱負を見つけるのですか？",
+    faq1A:
+      "上の7つのポイントでチャットを読み、一人ひとりと二人一緒の抱負をリストにします。チャットに出てくる個人の目標と、お互いの接し方の目標です。どれもチャットに表れていることから。材料が足りなければ、推測せずにそう伝えます。",
+    faq2Q: "結果を相手に送ってもいいですか？",
+    faq2A:
+      "はい、二人のトークであれば。読み解きはどちらか一方に向けてではなく、二人の名前を挙げて書かれるので、そのまま WhatsApp で相手に送れます。",
+    faq3Q: "友達や家族とも使えますか？",
+    faq3A:
+      "はい。7つのチェックはどんなトークにも使えます。パートナー、親友、親、兄弟姉妹、そしてグループチャットも対象です。",
+    faq4Q: "トークはアップロードされますか？",
+    faq4A:
+      "チャットはあなたの端末に残ります。診断のためにクラウドAIへ送るのは匿名化した抜粋だけで（名前は置き換え、電話番号・メール・リンク・IBANは削除）、AIプロバイダーは学習に使いません。",
+    faq5Q: "無料ですか？",
+    faq5A:
+      "いいえ。新年の診断はPro（月額{price}）とUltraの機能です。チャットの統計は無料のまま、ほかのAI質問の無料プレビューも無料です。",
+    ctaTitle: "新しい年を、二人で振り返ることから始めましょう",
+    ctaButton: "私たちの抱負を見つける",
+    ctaNote: "Proで利用 · 二人について · AIには匿名化",
+    exampleResolution4Title: "もう一つ質問する",
+    exampleResolution4Text:
+      "良い知らせには「いいね！」だけのことが多め。もう一つ質問すれば会話になります。",
+    privacy2Title: "統計はここに残ります",
+    privacy2Text:
+      "グラフと数字はブラウザの中で計算されます。読み取った内容が端末の外に出ることはありません。",
+    privacy3Title: "AIには匿名化して",
+    privacy3Text:
+      "診断のためクラウドAIへ送るのは匿名化した抜粋だけ：名前は置き換え、電話番号・メール・リンク・IBANは削除。AIプロバイダーは学習に使いません。",
   },
   situationSameFight: {
     navLabel: "同じケンカを繰り返す？",

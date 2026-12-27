@@ -478,7 +478,18 @@ const withoutWrappedAi = (page) =>
     });
   });
 
+/**
+ * Whether the New Year's question is in season today (utils/ai/questions.js:
+ * 20 December to 15 January). The site decides when it is built, and the
+ * tests run against a build from the same day.
+ */
+const newYearSeason = (date = new Date()) => {
+  const day = (date.getMonth() + 1) * 100 + date.getDate();
+  return day >= 1220 || day <= 115;
+};
+
 module.exports = {
+  newYearSeason,
   withoutWrappedAi,
   preparePage,
   savedMe,

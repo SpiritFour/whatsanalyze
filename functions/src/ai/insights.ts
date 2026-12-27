@@ -95,7 +95,18 @@ export interface AiAsk {
   question?: string;
   me?: string;
   background?: string;
+  /**
+   * A preset the function shapes the reading for itself: "newyear" adds the
+   * list of resolutions (newYearInsightsSchema), and is Pro only.
+   */
+  preset?: AiPreset;
 }
+
+/** The presets the function knows by name (AiAsk.preset). */
+export const AI_PRESETS = ["newyear"] as const;
+export type AiPreset = (typeof AI_PRESETS)[number];
+/** Presets with no free preview: subscribers only. */
+export const PRO_ONLY_PRESETS: readonly AiPreset[] = ["newyear"];
 
 export const MAX_QUESTION_CHARS = 300;
 /** A few sentences: enough for who they are to each other and what happened. */
@@ -315,7 +326,43 @@ export const insightsSchema = z.object({
     .describe('"What to do with this": exactly these three steps'),
 });
 
-export type ChatInsights = z.infer<typeof insightsSchema>;
+/**
+ * The New Year's reading's list: resolutions for each person and for them
+ * together, a personal goal or one for how they treat each other.
+ */
+export const resolutionsSchema = z
+  .array(
+    z.object({
+      who: z
+        .string()
+        .describe(
+          'Whose resolution: one placeholder exactly as written ("Person A"), or "together" for one they share',
+        ),
+      title: z
+        .string()
+        .describe(
+          'The resolution itself, a few words, phrased as one ("Book the lake weekend in January")',
+        ),
+      description: z
+        .string()
+        .describe(
+          "One sentence: what in the chat it comes from, with a concrete detail",
+        ),
+    }),
+  )
+  .describe(
+    'The New Year\'s resolutions, 4-8 of them: at least one for each person who writes a lot (by placeholder) and 1-3 "together". Mix personal goals someone mentions in the chat (a plan, a wish, a habit they want to change) with goals for how they treat each other.',
+  );
+
+export const newYearInsightsSchema = insightsSchema.extend({
+  resolutions: resolutionsSchema,
+});
+
+export type Resolution = z.infer<typeof resolutionsSchema>[number];
+/** Only the New Year's reading has `resolutions`. */
+export type ChatInsights = z.infer<typeof insightsSchema> & {
+  resolutions?: Resolution[];
+};
 
 /** A moment of the story with the day it happened, "YYYY-MM-DD". */
 export type Moment = ChatInsights["timeline"]["moments"][number] & {
@@ -400,6 +447,11 @@ export function buildPrompt(
     ask?.question
       ? "Answer the reader's question in \"answer\". If the chat doesn't give enough to go on, say so honestly."
       : 'Leave "answer" and "answerWhy" empty.',
+    ...(ask?.preset === "newyear"
+      ? [
+          'The reader wants New Year\'s resolutions: list them in "resolutions", each concrete, doable and rooted in something that happened in the chat. Keep "answer" to 1-2 sentences that introduce the list and end with one question for them; don\'t repeat the list there.',
+        ]
+      : []),
     cite
       ? "Each line of the chat starts with its message ID in square brackets, like [m12]. In every \"cites\" field, give the IDs of the 1-2 messages that show the point best, copied exactly from those lines; never make one up, and never cite the reader's background. Don't quote messages or write IDs in the text fields: the page shows the cited messages under them. Cite each message at most once in the whole reading: pick a different message for each point. The timeline's moments may use any message."
       : 'Leave every "cites" and "highlightCites" list and both "timeline" lists empty.',

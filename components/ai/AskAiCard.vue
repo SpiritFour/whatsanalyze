@@ -9,7 +9,7 @@
     </div>
     <div class="ask-ai__chips">
       <NuxtLink
-        v-for="id in PRESETS"
+        v-for="id in presets"
         :key="id"
         :to="aiFlow.to(id)"
         class="ask-ai__chip"
@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
+import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
 import type { SharedChatState } from "~/composables/useChatTool";
 
 const props = defineProps<{ chatData: SharedChatState }>();
@@ -38,6 +39,12 @@ const props = defineProps<{ chatData: SharedChatState }>();
 // into 1,911 runs, effort 887, worried 601, better 296). "into" and
 // "worried" need to know who "I" is; the AI page asks that first.
 const PRESETS = ["into", "effort", "worried", "better", "custom"] as const;
+// A seasonal question (New Year's resolutions) leads while it is in season,
+// for the reader's own chat: the sample has no reading for it.
+const inSeason = useSeasonalQuestions();
+const presets = computed(() =>
+  props.chatData?.sample ? PRESETS : [...inSeason.value, ...PRESETS],
+);
 
 const { t } = useI18n();
 const sharedChat = useSharedChat();
