@@ -1233,6 +1233,8 @@ export default {
   socialCardPerDay: "1日あたり",
   socialCardDuelKicker: "対決",
   socialCardDuelTitle: "どちらがよく話す？",
+  socialCardRankingKicker: "ランキング",
+  socialCardRankingTitle: "一番よく話すのは誰？",
   socialCardVoiceNotes: "ボイスメッセージ",
   socialCardClockKicker: "24時間",
   socialCardClockTitle: "夜型 vs 朝型",

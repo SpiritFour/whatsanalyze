@@ -1186,6 +1186,8 @@ export default {
   socialCardPerDay: "ליום",
   socialCardDuelKicker: "הדו-קרב",
   socialCardDuelTitle: "מי מדבר יותר?",
+  socialCardRankingKicker: "הדירוג",
+  socialCardRankingTitle: "מי מדבר הכי הרבה?",
   socialCardVoiceNotes: "הודעות קוליות",
   socialCardClockKicker: "סביב השעון",
   socialCardClockTitle: "ינשוף לילה מול ציפור שחר",

@@ -1241,6 +1241,8 @@ export default {
   socialCardPerDay: "Al día",
   socialCardDuelKicker: "El duelo",
   socialCardDuelTitle: "¿Quién habla más?",
+  socialCardRankingKicker: "La clasificación",
+  socialCardRankingTitle: "¿Quién habla más?",
   socialCardVoiceNotes: "Notas de voz",
   socialCardClockKicker: "A todas horas",
   socialCardClockTitle: "Búho nocturno vs. madrugador",

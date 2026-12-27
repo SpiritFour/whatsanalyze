@@ -851,6 +851,8 @@ export default {
   socialCardPerDay: "Al giorno",
   socialCardDuelKicker: "La sfida",
   socialCardDuelTitle: "Chi parla di più?",
+  socialCardRankingKicker: "La classifica",
+  socialCardRankingTitle: "Chi parla di più?",
   socialCardVoiceNotes: "Note vocali",
   socialCardClockKicker: "A tutte le ore",
   socialCardClockTitle: "Nottambulo vs. mattiniero",

@@ -129,3 +129,112 @@ describe("buildSocialCards", () => {
     ]);
   });
 });
+
+describe("who talks the most in a group", () => {
+  /** `counts[name]` messages from each person, in the order given. */
+  const groupCard = (counts, extra = []) => {
+    const messages = Object.entries(counts).flatMap(([name, count], i) =>
+      Array.from({ length: count }, (_, n) =>
+        message(name, 1735725600000 + n * 86400000 + i * 60000, "two words"),
+      ),
+    );
+    const stats = collectSocialStats(buildChat([...messages, ...extra]));
+    return buildSocialCards(stats, { t, locale: "en" }).find(
+      (card) => card.id === "duel",
+    );
+  };
+  const crowd = (size) =>
+    Object.fromEntries(
+      Array.from({ length: size }, (_, i) => [`P${i + 1}`, 2 * size - i]),
+    );
+  const column = (card, key) => card.ranking.people.map((row) => row[key]);
+
+  it("leaves a chat of two as a duel", () => {
+    const card = groupCard({ Mia: 3, Tariq: 1 });
+    expect(card.ranking).toBeUndefined();
+    expect(card.title).toBe("socialCardDuelTitle");
+    expect(card.contenders).toHaveLength(2);
+  });
+
+  it("lists all three, most messages first", () => {
+    const card = groupCard({ Jonas: 1, Mia: 2, Tariq: 5 });
+    // The image's file name and the share event are made from these.
+    expect([card.id, card.type]).toEqual(["duel", "duel"]);
+    expect(card.title).toBe("socialCardRankingTitle");
+    expect(card.kicker).toBe("socialCardRankingKicker");
+    expect(column(card, "name")).toEqual(["Tariq", "Mia", "Jonas"]);
+    expect(column(card, "rank")).toEqual(["1", "2", "3"]);
+    expect(column(card, "percent")).toEqual(["63%", "25%", "13%"]);
+    expect(column(card, "width")).toEqual([100, 40, 20]);
+    expect(card.ranking.people[0].details).toEqual([
+      { label: "totalWords", value: "10" },
+    ]);
+  });
+
+  it("gives equal counts the same rank", () => {
+    const card = groupCard({ Ana: 4, Ben: 4, Cem: 1 });
+    expect(column(card, "rank")).toEqual(["1", "1", "3"]);
+  });
+
+  it("lists eight and nine people without Others", () => {
+    for (const size of [8, 9]) {
+      expect(column(groupCard(crowd(size)), "name")).toEqual(
+        Object.keys(crowd(size)),
+      );
+    }
+  });
+
+  it("sums up everyone past the eighth of 50 people, last and unranked", () => {
+    const card = groupCard(crowd(50));
+    const { people } = card.ranking;
+    expect(people).toHaveLength(9);
+    expect(people[8]).toMatchObject({
+      name: "pdfTool.analysis.others (42)",
+      rank: "",
+      // 51 + 52 + ... + 92 messages, more than anyone above it.
+      value: "3,003",
+      width: 100,
+    });
+    expect(column(card, "rank").slice(0, 8)).toEqual([..."12345678"]);
+  });
+
+  it("names Others without a number on a link from before there was one", () => {
+    const messages = Object.entries(crowd(12)).flatMap(([name, count]) =>
+      Array.from({ length: count }, () => message(name, "2025-01-01", "hi")),
+    );
+    const stats = collectSocialStats(buildChat(messages));
+    delete stats.totalPeople;
+    const card = buildSocialCards(stats, { t, locale: "en" })[1];
+    expect(column(card, "name").at(-1)).toBe("pdfTool.analysis.others");
+  });
+
+  it("ranks a contact saved as Others like anyone else", () => {
+    const card = groupCard({ Others: 5, Mia: 2, Tariq: 1 });
+    expect(column(card, "name")).toEqual(["Others", "Mia", "Tariq"]);
+    expect(column(card, "rank")).toEqual(["1", "2", "3"]);
+  });
+
+  it("never says 0% of someone who wrote", () => {
+    const card = groupCard({ Mia: 400, Tariq: 300, Jonas: 1 });
+    expect(column(card, "percent")).toEqual(["57%", "43%", "<1%"]);
+  });
+
+  it("shows voice notes for everyone once anyone sent one", () => {
+    const card = groupCard({ Mia: 3, Tariq: 2, Jonas: 1 }, [
+      message("Jonas", "2025-02-01T10:00:00", "PTT-20250201.opus"),
+    ]);
+    expect(card.ranking.people.map((row) => row.details[1]?.value)).toEqual([
+      "0",
+      "0",
+      "1",
+    ]);
+  });
+
+  it("leaves WhatsApp's own notices out", () => {
+    const notices = Array.from({ length: 9 }, () =>
+      message("System", "2025-01-01T09:00:00", "Lena joined"),
+    );
+    const card = groupCard({ Mia: 3, Tariq: 2, Jonas: 1 }, notices);
+    expect(column(card, "name")).toEqual(["Mia", "Tariq", "Jonas"]);
+  });
+});
