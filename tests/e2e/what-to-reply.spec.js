@@ -27,6 +27,24 @@ const inPickList = (row) =>
     return box.top >= list.top - 1 && box.bottom <= list.bottom + 1;
   });
 
+/** Selects the text and copies it with the keyboard. */
+async function copyByHand(page, text) {
+  await text.evaluate((el) => document.getSelection().selectAllChildren(el));
+  await page.keyboard.press("ControlOrMeta+c");
+}
+
+/** The Copy button's clipboard says no, as a denied permission does. */
+const refuseClipboard = (page) =>
+  page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("denied"));
+  });
+
+/** The names of the events about copying a reply, in order. */
+const copyEvents = (events, mode) =>
+  events
+    .map((e) => e.name)
+    .filter((name) => name.startsWith(`reply_${mode}_copy`));
+
 test.describe("what to reply", () => {
   test("renders in English and German @mobile", async ({ page }) => {
     await page.goto(PAGE);
@@ -58,13 +76,14 @@ test.describe("what to reply", () => {
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    const calls = await stubCallable(page, "coachChatAi", {
+    const answer = {
       reply: "Sure, Saturday works!\nWhy: Alice asked about the weekend.",
       cited: [],
       remaining: 2,
       limit: 3,
       free: true,
-    });
+    };
+    const calls = await stubCallable(page, "coachChatAi", answer);
     await page.keepWhoAreYou();
     await page.goto(PAGE);
     // Paste first; no upload box until the visitor wants one.
@@ -134,6 +153,9 @@ test.describe("what to reply", () => {
       "Why: Alice asked about the weekend.",
     );
     await coach.getByRole("button", { name: "Copy" }).click();
+    // Copied by hand as well: still one copy of this reply.
+    await expect(coach.getByRole("button", { name: "Copied" })).toBeVisible();
+    await copyByHand(page, coach.locator(".reply-answer__text"));
     // The whole chat is in use: no offer to upload it under the reply.
     await expect(page.getByTestId("paste-upload-again")).toBeHidden();
     const sent = JSON.parse(calls[0].postData()).data;
@@ -151,6 +173,7 @@ test.describe("what to reply", () => {
     // A draft, now: the link opens its box.
     await coach.getByRole("button", { name: "I already have a draft" }).click();
     await coach.getByLabel("Your draft (optional)").fill("see you there");
+    answer.reply = "They can do Saturday.";
     await coach.getByTestId("reply-again").click();
     await expect.poll(() => calls.length).toBe(2);
     const outside = JSON.parse(calls[1].postData()).data;
@@ -173,6 +196,24 @@ test.describe("what to reply", () => {
     expect(
       (await gaEvents(page)).filter((e) => e.name === "reply_chat_copy"),
     ).toHaveLength(1);
+    expect(
+      (await gaEvents(page)).filter((e) => e.name === "reply_chat_copy_manual"),
+    ).toHaveLength(0);
+
+    // The second reply: the button is refused, then copied by hand.
+    await refuseClipboard(page);
+    await coach.getByRole("button", { name: "Copy" }).click();
+    await expect
+      .poll(async () => copyEvents(await gaEvents(page), "chat"))
+      .toEqual(["reply_chat_copy", "reply_chat_copy_failed"]);
+    await page.keyboard.press("ControlOrMeta+c");
+    await expect
+      .poll(async () => copyEvents(await gaEvents(page), "chat"))
+      .toEqual([
+        "reply_chat_copy",
+        "reply_chat_copy_failed",
+        "reply_chat_copy_manual",
+      ]);
 
     // Coming back with the chat still open: paste first, the chat a line
     // in the card, and who the reader is remembered with it.
@@ -411,6 +452,63 @@ test.describe("what to reply", () => {
       has_draft: true,
     });
     expect(JSON.stringify(events)).not.toContain("sábado");
+  });
+
+  test("counts a pasted reply's copy once, by button or by hand", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    const answer = { reply: "Sure, at 8!", remaining: 2, limit: 3, free: true };
+    await stubCallable(page, "coachChatAi", answer);
+    await page.goto(PAGE);
+    await page.getByLabel("The message(s) you got").fill("Saturday?");
+    await page.getByRole("button", { name: "Suggest a reply" }).click();
+    await page.getByTestId("paste-upsell-no").click();
+    const reply = page.locator(".reply-answer__text");
+    await expect(reply).toHaveText("Sure, at 8!");
+    const copies = async () => copyEvents(await gaEvents(page), "paste");
+
+    // Something else on the page copied: not the reply.
+    await copyByHand(page, page.locator("h1"));
+    expect(await copies()).toEqual([]);
+
+    // Refused: the reply is selected, so the copy shortcut takes it.
+    const writeText = await page.evaluateHandle(() =>
+      navigator.clipboard.writeText.bind(navigator.clipboard),
+    );
+    await refuseClipboard(page);
+    const button = page.getByRole("button", { name: "Copy", exact: true });
+    await button.click();
+    await expect.poll(copies).toEqual(["reply_paste_copy_failed"]);
+    await page.keyboard.press("ControlOrMeta+c");
+    const once = ["reply_paste_copy_failed", "reply_paste_copy_manual"];
+    await expect.poll(copies).toEqual(once);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "Sure, at 8!",
+    );
+
+    // By hand again, then the button, working now: still that one copy.
+    await copyByHand(page, reply);
+    await writeText.evaluate((write) => {
+      navigator.clipboard.writeText = write;
+    });
+    await button.click();
+    await expect(page.getByRole("button", { name: "Copied ✓" })).toBeVisible();
+    expect(await copies()).toEqual(once);
+
+    // Another version is a new reply. The button, then by hand: one copy.
+    answer.reply = "Yes, see you!";
+    await page.getByTestId("reply-again").click();
+    await expect(reply).toHaveText("Yes, see you!");
+    await button.click();
+    await expect(page.getByRole("button", { name: "Copied ✓" })).toBeVisible();
+    await copyByHand(page, reply);
+    expect(await copies()).toEqual([...once, "reply_paste_copy"]);
+    // Never the text.
+    expect(JSON.stringify(await gaEvents(page))).not.toMatch(
+      /Saturday|at 8|see you/,
+    );
   });
 
   test("replies to pasted WhatsApp lines without their names, in Italian", async ({
