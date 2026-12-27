@@ -4,7 +4,14 @@
     <span v-if="report.question" class="mono-label report-answer__q">
       {{ report.question }}
     </span>
-    <p>{{ report.insights.answer }}</p>
+    <!-- In one line first, or its opening words in bold if they say it -->
+    <p v-if="short && !opening" class="report-answer__short">
+      <b>{{ short }}</b>
+    </p>
+    <p>
+      <b v-if="opening">{{ opening }}</b
+      >{{ report.insights.answer.slice(opening.length) }}
+    </p>
     <!-- The New Year's reading: its resolutions, by person, then together -->
     <div
       v-for="group in resolutionGroups"
@@ -105,6 +112,19 @@ const resolutionGroups = computed(() => {
   ];
 });
 
+/** The answer in one line; on-device readings and older ones have none. */
+const short = computed(() => props.report.insights.answerShort ?? "");
+/** That line where the whole answer opens with it, not to say it twice. */
+const opening = computed(() => {
+  const words = short.value.replace(/[.!…。！]+$/u, "");
+  const { answer } = props.report.insights;
+  return words &&
+    answer.startsWith(words) &&
+    !/^\p{L}/u.test(answer.slice(words.length))
+    ? words
+    : "";
+});
+
 /** A reading from before reasons shows without them. */
 const why = computed(() => props.report.insights.answerWhy ?? []);
 </script>
@@ -122,6 +142,10 @@ const why = computed(() => props.report.insights.answerWhy ?? []);
     margin-top: 0.4rem;
     font-size: 1.05rem;
     line-height: 1.5;
+  }
+
+  &__short {
+    font-size: 1.2rem !important;
   }
 }
 .report-sub {

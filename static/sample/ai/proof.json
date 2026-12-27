@@ -1,0 +1,518 @@
+{
+  "coverage": {
+    "total": 2389,
+    "from": "2025-09-12",
+    "to": "2026-10-24",
+    "read": 2328,
+    "parts": 1
+  },
+  "quotes": {
+    "m2255": {
+      "author": "Emma",
+      "text": "I didn't text first all week on purpose. I wanted to see if you would",
+      "t": 1790586900000
+    },
+    "m2062": {
+      "author": "Leo",
+      "text": "ah no, I completely forgot, I told Max I'd help him move his couch tonight",
+      "t": 1784749620000
+    },
+    "m1428": {
+      "author": "Leo",
+      "text": "I hate when we end the day like this",
+      "t": 1775778600000
+    },
+    "m2299": {
+      "author": "Leo",
+      "text": "he says come over sunday? pancakes?",
+      "t": 1791631200000
+    },
+    "m2297": {
+      "author": "Leo",
+      "text": "Gerald is back. he looks older. I think he missed you",
+      "t": 1791630300000
+    },
+    "m160": {
+      "author": "Emma",
+      "text": "Gerald has standards 😂",
+      "t": 1758960720000
+    },
+    "m1664": {
+      "author": "Leo",
+      "text": "this tram is going vertically and I've accepted it",
+      "t": 1779031500000
+    },
+    "m2": {
+      "author": "Emma",
+      "text": "I'm glad you texted though",
+      "t": 1757721060000
+    },
+    "m372": {
+      "author": "Emma",
+      "text": "long. a patient asked me to marry him. I said I'm taken",
+      "t": 1761032400000
+    },
+    "m1662": {
+      "author": "Leo",
+      "text": "we're literally sitting next to each other",
+      "t": 1779031500000
+    },
+    "m1423": {
+      "author": "Emma",
+      "text": "you could have texted",
+      "t": 1775765760000
+    },
+    "m1879": {
+      "author": "Leo",
+      "text": "me too. I'll text when I'm running late. like an adult",
+      "t": 1781997360000
+    },
+    "m2259": {
+      "author": "Emma",
+      "text": "I know. I just miss being someone you think about during the day",
+      "t": 1790599440000
+    },
+    "m2260": {
+      "author": "Leo",
+      "text": "I do think about you. I'm just bad at showing it right now",
+      "t": 1790618520000
+    },
+    "m1422": {
+      "author": "Leo",
+      "text": "I know. I'm really sorry. the client changed everything again",
+      "t": 1775765760000
+    },
+    "m1837": {
+      "author": "Leo",
+      "text": "I know. I'm sorry. the train really was stuck",
+      "t": 1781393520000
+    },
+    "m1566": {
+      "author": "Emma",
+      "text": "it's always one meeting",
+      "t": 1777743840000
+    },
+    "m1838": {
+      "author": "Emma",
+      "text": "I know. it's not about the train",
+      "t": 1781393520000
+    },
+    "m1843": {
+      "author": "Leo",
+      "text": "I've been thinking about what you said. you're right that it's a pattern. I don't want it to be",
+      "t": 1781424600000
+    },
+    "m2193": {
+      "author": "Leo",
+      "text": "busy, later",
+      "t": 1787956020000
+    },
+    "m1569": {
+      "author": "Leo",
+      "text": "ok. I'll move it. I'll tell them I'm off",
+      "t": 1777746600000
+    },
+    "m950": {
+      "author": "Leo",
+      "text": "I made you a key. don't make it weird",
+      "t": 1768671000000
+    },
+    "m639": {
+      "author": "Leo",
+      "text": "I know saying this over text is cowardly but I love you",
+      "t": 1764376440000
+    },
+    "m1078": {
+      "author": "Leo",
+      "text": "I remember everything you tell me",
+      "t": 1771088040000
+    },
+    "m2197": {
+      "author": "Emma",
+      "text": "are we ok?",
+      "t": 1788124440000
+    },
+    "m1571": {
+      "author": "Emma",
+      "text": "I'm not trying to be difficult. I just want to be a priority sometimes",
+      "t": 1777746780000
+    },
+    "m2070": {
+      "author": "Emma",
+      "text": "I don't want to be your secretary. I want you to want to be there",
+      "t": 1784759400000
+    },
+    "m2300": {
+      "author": "Emma",
+      "text": "🥞 yes",
+      "t": 1791631260000
+    },
+    "m2200": {
+      "author": "Leo",
+      "text": "just tired. work is a lot",
+      "t": 1788135120000
+    },
+    "m2257": {
+      "author": "Emma",
+      "text": "maybe. but you didn't text for five days, Leo",
+      "t": 1790599260000
+    },
+    "m2327": {
+      "author": "Leo",
+      "text": "can we talk tomorrow? in person. I've been thinking a lot about us lately",
+      "t": 1792882080000
+    },
+    "m1840": {
+      "author": "Emma",
+      "text": "it's that it's always something",
+      "t": 1781393580000
+    },
+    "m2068": {
+      "author": "Emma",
+      "text": "saying sorry and then doing it again isn't the same as changing",
+      "t": 1784749920000
+    },
+    "m2298": {
+      "author": "Emma",
+      "text": "tell him I miss him too",
+      "t": 1791631200000
+    },
+    "m157": {
+      "author": "Leo",
+      "text": "oh no. he's definitely a Gerald",
+      "t": 1758960540000
+    },
+    "m1285": {
+      "author": "Leo",
+      "text": "pastel de nata tour. I made a list",
+      "t": 1774040880000
+    },
+    "m2258": {
+      "author": "Leo",
+      "text": "I've been drowning at work, you know that",
+      "t": 1790599320000
+    },
+    "m1077": {
+      "author": "Emma",
+      "text": "you remembered the yellow ones",
+      "t": 1771088040000
+    },
+    "m1666": {
+      "author": "Emma",
+      "text": "let's keep it like this when we're home",
+      "t": 1779058140000
+    }
+  },
+  "moments": {
+    "m6": {
+      "at": 1,
+      "messages": [
+        {
+          "author": "Emma",
+          "text": "(a little bit true)",
+          "t": 1757721240000
+        },
+        {
+          "author": "Leo",
+          "text": "😄 so… would you want to get ramen sometime? as a peace offering",
+          "t": 1757721360000
+        },
+        {
+          "author": "Emma",
+          "text": "only if you admit pineapple is fine",
+          "t": 1757721420000
+        },
+        {
+          "author": "Leo",
+          "text": "never. but I'll pay",
+          "t": 1757721480000
+        },
+        {
+          "author": "Emma",
+          "text": "deal. thursday?",
+          "t": 1757721480000
+        }
+      ]
+    },
+    "m950": {
+      "at": 0,
+      "messages": [
+        {
+          "author": "Leo",
+          "text": "I made you a key. don't make it weird",
+          "t": 1768671000000
+        },
+        {
+          "author": "Emma",
+          "text": "it's very weird. I love it 🔑",
+          "t": 1768671120000
+        },
+        {
+          "author": "Leo",
+          "text": "Gerald approves",
+          "t": 1768671240000
+        },
+        {
+          "author": "Emma",
+          "text": "then it's official",
+          "t": 1768671360000
+        }
+      ]
+    },
+    "m1423": {
+      "at": 1,
+      "messages": [
+        {
+          "author": "Leo",
+          "text": "I know. I'm really sorry. the client changed everything again",
+          "t": 1775765760000
+        },
+        {
+          "author": "Emma",
+          "text": "you could have texted",
+          "t": 1775765760000
+        },
+        {
+          "author": "Leo",
+          "text": "I didn't see the time, I said I'm sorry",
+          "t": 1775765880000
+        },
+        {
+          "author": "Emma",
+          "text": "I'm going home",
+          "t": 1775766060000
+        },
+        {
+          "author": "Leo",
+          "text": "can I come over later?",
+          "t": 1775767200000
+        }
+      ]
+    },
+    "m1665": {
+      "at": 0,
+      "messages": [
+        {
+          "author": "Leo",
+          "text": "I love you here. like this",
+          "t": 1779058020000
+        },
+        {
+          "author": "Emma",
+          "text": "let's keep it like this when we're home",
+          "t": 1779058140000
+        },
+        {
+          "author": "Leo",
+          "text": "promise",
+          "t": 1779058200000
+        }
+      ]
+    },
+    "m2327": {
+      "at": 1,
+      "messages": [
+        {
+          "author": "Leo",
+          "text": "are you awake?",
+          "t": 1792882020000
+        },
+        {
+          "author": "Leo",
+          "text": "can we talk tomorrow? in person. I've been thinking a lot about us lately",
+          "t": 1792882080000
+        }
+      ]
+    }
+  },
+  "facts": {
+    "people": ["Emma", "Leo"],
+    "recentFrom": 1785106080000,
+    "starts": {
+      "earlier": {
+        "Emma": 59,
+        "Leo": 41
+      },
+      "recent": {
+        "Emma": 59,
+        "Leo": 41
+      }
+    },
+    "reply": {
+      "Emma": {
+        "earlier": 240000,
+        "recent": 600000
+      },
+      "Leo": {
+        "earlier": 1020000,
+        "recent": 9090000
+      }
+    },
+    "weekly": {
+      "step": "week",
+      "earlier": 46,
+      "recent": 19,
+      "series": [
+        91, 64, 65, 56, 67, 58, 66, 44, 38, 44, 51, 39, 45, 48, 48, 46, 37, 40,
+        20, 42, 37, 27, 53, 36, 46, 39, 43, 38, 43, 65, 33, 47, 44, 56, 45, 41,
+        52, 56, 22, 43, 44, 29, 46, 47, 42, 43, 12, 20, 21, 15, 20, 11, 23, 6,
+        21, 26, 5, 22
+      ]
+    },
+    "charts": {
+      "from": 1757720880000,
+      "to": 1792882080000,
+      "timeline": true,
+      "mood": [
+        {
+          "from": "2025-09",
+          "laugh": 14,
+          "warm": 19,
+          "sorry": 4
+        },
+        {
+          "from": "2025-10",
+          "laugh": 25,
+          "warm": 38,
+          "sorry": 2
+        },
+        {
+          "from": "2025-11",
+          "laugh": 5,
+          "warm": 19,
+          "sorry": 2
+        },
+        {
+          "from": "2025-12",
+          "laugh": 17,
+          "warm": 18,
+          "sorry": 4
+        },
+        {
+          "from": "2026-01",
+          "laugh": 7,
+          "warm": 15,
+          "sorry": 0
+        },
+        {
+          "from": "2026-02",
+          "laugh": 7,
+          "warm": 22,
+          "sorry": 2
+        },
+        {
+          "from": "2026-03",
+          "laugh": 10,
+          "warm": 15,
+          "sorry": 2
+        },
+        {
+          "from": "2026-04",
+          "laugh": 8,
+          "warm": 15,
+          "sorry": 4
+        },
+        {
+          "from": "2026-05",
+          "laugh": 7,
+          "warm": 22,
+          "sorry": 2
+        },
+        {
+          "from": "2026-06",
+          "laugh": 7,
+          "warm": 15,
+          "sorry": 6
+        },
+        {
+          "from": "2026-07",
+          "laugh": 3,
+          "warm": 8,
+          "sorry": 7
+        },
+        {
+          "from": "2026-08",
+          "laugh": 2,
+          "warm": 3,
+          "sorry": 2
+        },
+        {
+          "from": "2026-09",
+          "laugh": 0,
+          "warm": 9,
+          "sorry": 0
+        },
+        {
+          "from": "2026-10",
+          "laugh": 1,
+          "warm": 4,
+          "sorry": 2
+        }
+      ],
+      "changed": true,
+      "quiet": false,
+      "laughs": {
+        "earlier": 10,
+        "recent": 1
+      },
+      "balance": [
+        {
+          "key": "starts",
+          "now": 59,
+          "before": 59,
+          "whole": false
+        },
+        {
+          "key": "messages",
+          "now": 60,
+          "before": 56,
+          "whole": false
+        },
+        {
+          "key": "questions",
+          "now": 73,
+          "before": 55,
+          "whole": false
+        },
+        {
+          "key": "sorry",
+          "now": 28,
+          "before": null,
+          "whole": true
+        },
+        {
+          "key": "laughs",
+          "now": 58,
+          "before": null,
+          "whole": true
+        }
+      ],
+      "score": {
+        "total": 66,
+        "warmth": {
+          "score": 72,
+          "pct": 14
+        },
+        "repair": {
+          "score": 54,
+          "n": 21,
+          "total": 39
+        },
+        "balance": {
+          "score": 72,
+          "row": "questions"
+        }
+      },
+      "scales": {
+        "reply": {
+          "Emma": 35,
+          "Leo": 76
+        },
+        "emoji": {
+          "Emma": 58,
+          "Leo": 73
+        }
+      }
+    }
+  }
+}

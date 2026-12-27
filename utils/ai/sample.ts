@@ -1,5 +1,7 @@
 import type { ChatInsights, CoachKind } from "~/functions/src/ai/insights";
+import type { AiReport } from "~/utils/ai/report";
 import { AI_QUESTIONS } from "~/utils/ai/questions";
+import { sampleLanguage } from "~/utils/ai/languages";
 
 /**
  * The sample chat ("Try With Sample Chat"): Emma and Leo, made up from start
@@ -112,3 +114,100 @@ export const matchesSample = (
 /** How long the sample "reads": long enough to feel what the real wait is. */
 export const SAMPLE_READING_MS = 9_000;
 export const SAMPLE_COACH_MS = 2_500;
+
+/**
+ * The messages, moments and numbers behind the sample's readings, worked out
+ * in advance (scripts/sample-chat/example-proof.mjs), for a page that shows
+ * a reading without having the chat.
+ */
+type SampleProof = Required<
+  Pick<AiReport, "coverage" | "quotes" | "moments" | "facts">
+>;
+
+let proof: Promise<SampleProof | null> | null = null;
+function loadSampleProof() {
+  proof ??= fetch("/sample/ai/proof.json")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((found: SampleProof | null) => found && onLocalClock(found))
+    .catch(() => null);
+  return proof;
+}
+
+/**
+ * The export's clock times were read as UTC when the proof was made: back on
+ * this device's clock, a message sent at 23:50 stays on its day.
+ */
+function onLocalClock(found: SampleProof): SampleProof {
+  const local = (t: number) => {
+    const d = new Date(t);
+    return new Date(
+      d.getUTCFullYear(),
+      d.getUTCMonth(),
+      d.getUTCDate(),
+      d.getUTCHours(),
+      d.getUTCMinutes(),
+      d.getUTCSeconds(),
+    ).getTime();
+  };
+  for (const quote of Object.values(found.quotes ?? {})) {
+    quote.t = local(quote.t);
+  }
+  for (const { messages } of Object.values(found.moments ?? {})) {
+    for (const message of messages) message.t = local(message.t);
+  }
+  if (found.facts) {
+    found.facts.recentFrom = local(found.facts.recentFrom);
+    const charts = found.facts.charts;
+    if (charts) {
+      charts.from = local(charts.from);
+      charts.to = local(charts.to);
+    }
+  }
+  return found;
+}
+
+/** Whose side an example that needs a "me" is read from. */
+export const SAMPLE_READER = "Emma";
+
+/**
+ * The sample's full reading for one ready-made question, as a report, for
+ * the examples on the landing pages, which say the question themselves; null
+ * if it can't be loaded.
+ */
+export async function loadSampleReport(
+  language: string,
+  question: string,
+): Promise<AiReport | null> {
+  const written = sampleLanguage(language);
+  const [readings, found] = await Promise.all([
+    loadSampleReadings(written),
+    loadSampleProof(),
+  ]);
+  const key = sampleReadingKey(question, SAMPLE_READER);
+  const insights = key ? readings?.readings[key] : undefined;
+  if (!insights || !found) {
+    // Offline for a moment: the next pick asks again.
+    if (!readings) loaded.delete(`/sample/ai/${written}.json`);
+    if (!found) proof = null;
+    return null;
+  }
+  return {
+    kind: "ai",
+    version: 1,
+    insights: insights as AiReport["insights"],
+    question: "",
+    language: written as AiReport["language"],
+    ranOn: "cloud",
+    ...found,
+  };
+}
+
+/** The follow-up questions to the sample answered in advance, for the same. */
+export async function loadSampleQuestions(
+  language: string,
+): Promise<SampleCoachTurn[]> {
+  const readings = await loadSampleReadings(sampleLanguage(language));
+  return (readings?.coach ?? []).filter(
+    ({ kind, me }) => kind === "ask" && (!me || me === SAMPLE_READER),
+  );
+}

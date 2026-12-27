@@ -557,7 +557,7 @@ export default {
     "Obtenez votre chat sous la forme d'un magnifique PDF avec des informations révélatrices et des faits intéressants. Smileys les plus utilisés, partage de la parole, et bien plus encore ...",
   analyzeMyChat: "Analyser mon chat",
   analyzeYourOwnWhatsapp: "Analysez vos propres données WhatsApp",
-  analyzeInSeconds: "Analysez votre chat WhatsApp en quelques secondes",
+  analyzeInSeconds: "Analysez votre chat WhatsApp",
   revealInsights:
     "Obtenez des informations sur <strong>vos chats</strong> - Désormais avec des graphiques plus intéressants, des <strong>statistiques gratuites</strong> et l'exportation complète au <strong>format PDF</strong>",
   interestedAbout:
@@ -1019,7 +1019,7 @@ export default {
     // The hero title; {messenger} is heroMessenger, a line of its own
     // that names each supported app in turn
     // (components/landing/MessengerWord.vue).
-    heroTitle: "Analysez votre {messenger} en quelques secondes",
+    heroTitle: "Analysez votre {messenger}",
     heroMessenger: "chat {messenger}",
     worksWith: "Fonctionne avec",
     howToExport: "Comment exporter une discussion {messenger}",
@@ -1033,9 +1033,22 @@ export default {
     sampleResultsTitle: "Analyse de la conversation d’exemple",
     sampleOwnChat: "Essayer avec votre conversation",
     previewEyebrow: "Ce que vous obtenez",
-    previewTitle: "Des graphiques qui racontent votre conversation",
+    previewTitle: "Ces graphiques racontent votre histoire",
+    previewFree: "Gratuit, 100 % privé sur votre appareil.",
     previewText:
-      "Messages par heure, temps de parole, nuages de mots et anecdotes. Une vraie conversation, analysée exactement comme le sera la vôtre.",
+      "Messages par heure, temps de parole, nuages de mots, anecdotes et plus encore.",
+    statsHowTitle: "Les statistiques de votre conversation, sans l'envoyer",
+    statsHowText:
+      "Votre navigateur lit le fichier et fait tous les calculs. Votre conversation reste sur votre appareil.",
+    statsHow1Title: "Calculé sur votre appareil",
+    statsHow1Text:
+      "Votre conversation est ouverte et analysée directement dans votre navigateur. Pour les statistiques, aucun serveur et aucune IA ne la lit.",
+    statsHow2Title: "Tous les graphiques gratuits",
+    statsHow2Text:
+      "Qui écrit le plus, à quels moments, vos mots et emojis, des anecdotes et plus encore. Sans compte.",
+    statsHow3Title: "Pour toutes les conversations",
+    statsHow3Text:
+      "Couples, meilleurs amis, famille ou groupes, depuis WhatsApp, Instagram, Telegram et d'autres messageries.",
     wrappedEyebrow: "Nouveau cette année",
     pdfEyebrow: "Export PDF",
     pdfText:
@@ -1056,7 +1069,7 @@ export default {
       chartsTitle: "Graphiques et stats",
       chartsText: "Qui écrit le plus, quand et sur quoi.",
       newYearEyebrow: "Bilan du Nouvel An par l'IA",
-      newYearQuestion: "Quelles bonnes résolutions pour ta conversation ?",
+      newYearQuestion: "Créer de bonnes résolutions pour votre relation",
       newYearCta: "Demande à l'IA",
     },
   },
@@ -1194,7 +1207,7 @@ export default {
     reportTitle: "Vois les statistiques de ton chat {messenger}",
     direct: "Clique pour importer directement",
     showSample: "Voir d’abord un exemple",
-    optionalAiPrivateLine: "Privé sur l'appareil – IA cloud en option",
+    optionalAiPrivateLine: "Privé sur l'appareil · IA cloud en option",
     privateLine: "100 % privé – rien n'est mis en ligne",
     aiPrivateLine: "IA gratuite sur ton appareil · IA cloud en option",
     tryNow: "Analyse ton chat",
@@ -1313,6 +1326,25 @@ export default {
     ranLocal: "Sur cet appareil",
     ranCloud: "Cloud",
     ranPreview: "Aperçu cloud",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "Vous lui plaisez ? Demandez à votre conversation.",
+    text: "Conversation d'exemple ci-dessous.",
+    where:
+      "L'analyse IA se fait gratuitement sur votre appareil ou avec l'IA cloud, plus puissante (Pro).",
+    pick: "Choisissez une question",
+    asks: "{name} demande",
+    sample: "Conversation d'exemple",
+    open: "Afficher l'analyse complète",
+    openCharts: "Afficher tous les graphiques",
+    note: "Voici une lecture Pro complète de l'IA cloud. Sans Pro, vous recevez un aperçu gratuit, avec la réponse et les premiers graphiques, ou une lecture complète mais plus simple avec l'IA sur votre appareil.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "Vos résultats",
+    statistics: "Statistiques",
+    ai: "Analyse IA",
   },
   askAiCard: {
     sent: "Choisir une question envoie la discussion à l'IA (Anthropic ou OpenAI), anonymisée d'abord sur ton appareil.",
@@ -1597,7 +1629,6 @@ export default {
     ratingReason_too_short: "Trop court",
     tryCloud: "Comparer avec l'IA dans le cloud",
     // The reading's charts
-    answerFull: "Lire la réponse complète",
     storyTitle: "Votre histoire jusqu’ici",
     storyTap: "touchez un moment",
     moodTitle: "L’ambiance, mois par mois",
@@ -1711,7 +1742,7 @@ export default {
     progressSample: "L'IA lit la conversation d'exemple…",
     sampleReport:
       "Voici l'analyse complète de la conversation d'exemple, préparée à l'avance.",
-    sampleOwnChat: "Essayer avec ma propre conversation",
+    sampleOwnChat: "Essayer avec votre conversation",
     sampleYoursTitle: "À vous : que raconterait votre conversation ?",
     sampleYoursText:
       "Exportez votre conversation depuis WhatsApp en quelques gestes et choisissez le fichier. Votre première analyse est un aperçu gratuit, prêt en 20 secondes environ, et la conversation est anonymisée sur votre appareil avant qu'une IA ne la voie.",
@@ -1799,7 +1830,7 @@ export default {
     ctaTitle: "Prêt à voir votre conversation avec les yeux de l'IA ?",
     ctaButton: "Importer votre conversation",
     ctaNote: "Confidentiel par conception · Vous choisissez où tourne l'IA",
-    ask_newyear: "Quelles bonnes résolutions pour notre conversation ?",
+    ask_newyear: "Créer de bonnes résolutions pour votre relation",
     prompt_newyear:
       "Quelles bonnes résolutions pour notre chat ? Regarde : répond-on quand l'autre nous sollicite, comment on accueille les bonnes nouvelles, qui commence, projets jamais faits, frictions récurrentes, merci et soutien, meilleurs moments, objectifs cités. Des résolutions pour chacun et ensemble.",
     suggest_newyear_1:
@@ -1933,10 +1964,10 @@ export default {
       "Bonnes résolutions {year} d'après votre conversation | WhatsAnalyze",
     seoDescription:
       "Laisse l'IA lire ton chat WhatsApp et lister des résolutions du Nouvel An pour chacun de vous et pour vous deux : objectifs personnels et objectifs pour votre relation. Avec Pro, anonymisé pour l'IA.",
-    ogTitle: "Quelles résolutions pour votre conversation en {year} ?",
+    ogTitle: "Créer de bonnes résolutions pour votre relation",
     ogDescription:
       "Sept questions issues de la recherche sur les relations, répondues à partir de votre chat, avec une liste de résolutions pour chacun de vous et pour vous deux.",
-    heroTitle: "Quelles résolutions pour votre conversation en {year} ?",
+    heroTitle: "Créer de bonnes résolutions pour votre relation",
     heroSubtitle:
       "L'IA lit votre chat à la recherche de sept choses qui font durer une relation ou une amitié, puis liste des résolutions pour chacun de vous et pour vous deux : des objectifs personnels tirés de ce dont vous parlez, et des objectifs pour la façon dont vous vous traitez.",
     heroNote:

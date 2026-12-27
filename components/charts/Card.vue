@@ -6,7 +6,7 @@
     cut off rather than scrollable.
   -->
   <section
-    class="wa-scope min-w-0 rounded-token-lg border border-solid border-[rgba(29,29,31,0.08)] bg-wa-surface-white p-5 text-left shadow-card md:p-6"
+    class="wa-scope min-w-0 rounded-token-lg border border-solid border-[rgba(29,29,31,0.08)] bg-wa-surface-white p-4 text-left shadow-card md:p-6"
   >
     <header v-if="title" class="mb-5 flex items-start justify-between gap-3">
       <div>

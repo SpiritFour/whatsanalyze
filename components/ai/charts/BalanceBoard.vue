@@ -70,6 +70,10 @@ const note = computed(() => {
   color: #1d1d1f;
   min-width: 0;
 
+  @media (max-width: 599px) {
+    padding: 1rem;
+  }
+
   &__head,
   &__label {
     display: flex;

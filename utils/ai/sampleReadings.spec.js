@@ -2,7 +2,13 @@ import fs from "node:fs";
 import { parseString } from "whatsapp-chat-parser";
 import { markSystemMessages } from "../systemMessages";
 import { buildDigest } from "./digest";
-import { readingCites, readingQuotes, sentIds } from "./ask/citations";
+import {
+  momentMessages,
+  readingCites,
+  readingQuotes,
+  sentIds,
+} from "./ask/citations";
+import { namedFacts, readingFacts } from "./readingFacts";
 import { AI_QUESTIONS } from "./questions";
 import { SAMPLE_LANGUAGES } from "./languages";
 import { LANGUAGES as ON_DEVICE_LANGUAGES } from "./onDevice/language";
@@ -26,6 +32,7 @@ let digest;
 let people;
 let sources;
 let sent;
+let facts;
 beforeAll(async () => {
   const text = fs.readFileSync("static/sample/chat.txt", "utf8");
   const messages = markSystemMessages(await parseString(text)).map((m) => ({
@@ -37,6 +44,13 @@ beforeAll(async () => {
   people = Object.values(built.names);
   sources = built.sources;
   sent = sentIds(digest.transcript);
+  facts = namedFacts(
+    readingFacts(
+      built.messages,
+      digest.participants.map((p) => p.alias),
+    ),
+    built.names,
+  );
 });
 
 /** Every reading the page can ask for (utils/ai/sample.ts, sampleReadingKey). */
@@ -165,6 +179,44 @@ describe("the sample chat's readings", () => {
       ]),
     );
     expect(texts("into:Leo")).toContain("🥞 yes");
+  });
+});
+
+describe("the landing pages' examples", () => {
+  // Out of date: node scripts/sample-chat/example-proof.mjs
+  const said = ({ author, text }) => `${author}: ${text}`;
+
+  test.each(LANGUAGES)("%s: every message shown is in proof.json", (lang) => {
+    const proof = JSON.parse(
+      fs.readFileSync("static/sample/ai/proof.json", "utf8"),
+    );
+    const { readings } = JSON.parse(
+      fs.readFileSync(`static/sample/ai/${lang}.json`, "utf8"),
+    );
+    for (const reading of Object.values(readings)) {
+      const quotes = readingQuotes(reading, sent, sources);
+      for (const [id, quote] of Object.entries(quotes)) {
+        expect(said(proof.quotes[id])).toBe(said(quote));
+      }
+      const moments = momentMessages(reading, sent, sources);
+      for (const [id, moment] of Object.entries(moments)) {
+        expect(proof.moments[id].at).toBe(moment.at);
+        expect(proof.moments[id].messages.map(said)).toEqual(
+          moment.messages.map(said),
+        );
+      }
+    }
+  });
+
+  test("the charts draw this chat's numbers", () => {
+    const proof = JSON.parse(
+      fs.readFileSync("static/sample/ai/proof.json", "utf8"),
+    );
+    expect(proof.coverage.total).toBe(digest.totalMessages);
+    expect(proof.facts.people).toEqual(facts.people);
+    expect(proof.facts.starts).toEqual(facts.starts);
+    expect(proof.facts.charts.mood).toEqual(facts.charts.mood);
+    expect(proof.facts.charts.balance).toEqual(facts.charts.balance);
   });
 });
 

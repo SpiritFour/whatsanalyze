@@ -929,7 +929,7 @@ export default {
     "チャットを、鋭いインサイトと面白い事実付きの美しいPDFにしましょう。よく使われるスマイリー、発言の割合など、もっと多くを掲載します。",
   analyzeMyChat: "チャットを分析",
   analyzeYourOwnWhatsapp: "自分のWhatsAppデータを分析",
-  analyzeInSeconds: "WhatsAppチャットを数秒で分析",
+  analyzeInSeconds: "WhatsAppチャットを分析",
   revealInsights:
     "<strong>即時のインサイト：</strong> <b>誰が最もよくメッセージを送っているか</b>を見つけ、アクティブな時間帯のピークを確認し、<b>隠れたパターン</b>を<b>友達との会話履歴</b>の中で<b>明らかにしましょう</b>。",
   infoSec:
@@ -1382,7 +1382,7 @@ export default {
       "チャットが実際に示すことから、一人ひとりと二人一緒の抱負をリストに。",
   },
   homeLanding: {
-    heroTitle: "{messenger}を数秒で分析",
+    heroTitle: "{messenger}を分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
     howToExport: "{messenger} チャットのエクスポート方法",
@@ -1396,9 +1396,22 @@ export default {
     sampleResultsTitle: "サンプルのチャット分析",
     sampleOwnChat: "自分のチャットで試す",
     previewEyebrow: "得られるもの",
-    previewTitle: "チャットのストーリーを語るグラフ",
+    previewTitle: "あなたのストーリーを語るグラフ",
+    previewFree: "無料、お使いのデバイス上で100%プライベート。",
     previewText:
-      "1時間ごとのメッセージ数、発言の割合、ワードクラウド、面白い事実。これは実際のチャットで、あなたのチャットと同じ方法で分析されています。",
+      "1時間ごとのメッセージ数、発言の割合、ワードクラウド、面白い事実など。",
+    statsHowTitle: "チャットをアップロードせずに統計を見る",
+    statsHowText:
+      "ブラウザがファイルを読み、すべてを集計します。チャットはあなたのデバイスに残ります。",
+    statsHow1Title: "デバイス上で集計",
+    statsHow1Text:
+      "チャットはブラウザ内で開かれ、集計されます。統計のためにサーバーやAIがチャットを読むことはありません。",
+    statsHow2Title: "すべてのグラフが無料",
+    statsHow2Text:
+      "誰が一番書いているか、いつ書いているか、よく使う言葉や絵文字、面白い事実など。アカウントは不要です。",
+    statsHow3Title: "どんなチャットにも",
+    statsHow3Text:
+      "カップル、親友、家族、グループ。WhatsApp、Instagram、Telegramなどのメッセンジャーに対応しています。",
     wrappedEyebrow: "今年の新機能",
     pdfEyebrow: "PDFエクスポート",
     pdfText:
@@ -1419,7 +1432,7 @@ export default {
       chartsTitle: "グラフと統計",
       chartsText: "誰がいちばん、いつ、何について書いているか。",
       newYearEyebrow: "AIの新年チェック",
-      newYearQuestion: "このチャットに必要な新年の抱負は？",
+      newYearQuestion: "ふたりの関係のために新年の抱負を作ろう",
       newYearCta: "AIに聞く",
     },
   },
@@ -1557,7 +1570,7 @@ export default {
     reportTitle: "{messenger}トークの統計を見る",
     direct: "クリックして直接アップロード",
     showSample: "先にサンプルを見る",
-    optionalAiPrivateLine: "端末内でプライベート – クラウドAIは任意",
+    optionalAiPrivateLine: "端末内でプライベート · クラウドAIは任意",
     privateLine: "100%プライベート – 何もアップロードされません",
     aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
@@ -1674,6 +1687,25 @@ export default {
     ranLocal: "このデバイス上",
     ranCloud: "クラウド",
     ranPreview: "クラウドのプレビュー",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "相手はあなたに気がある？チャットに聞いてみましょう",
+    text: "サンプルチャットは以下をご覧ください。",
+    where:
+      "AI分析は、お使いのデバイス上で無料で、またはより強力なクラウドAI（Pro）で実行できます。",
+    pick: "質問を選ぶ",
+    asks: "{name}の質問",
+    sample: "サンプルのチャット",
+    open: "分析をすべて表示",
+    openCharts: "すべてのグラフを表示",
+    note: "これはクラウドAIによるProの完全な分析です。Proがなくても、答えと最初のグラフが見られる無料プレビュー、またはデバイス上のAIによる、よりシンプルな全体の分析を利用できます。",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "あなたの結果",
+    statistics: "統計",
+    ai: "AI分析",
   },
   askAiCard: {
     sent: "質問を選ぶと、チャットはお使いの端末で匿名化されてからAI（AnthropicまたはOpenAI）に送られます。",
@@ -1949,7 +1981,6 @@ export default {
     ratingReason_too_short: "短すぎる",
     tryCloud: "クラウドAIと比べる",
     // The reading's charts
-    answerFull: "回答をすべて読む",
     storyTitle: "これまでのふたりの物語",
     storyTap: "気になる場面をタップ",
     moodTitle: "月ごとの雰囲気",
@@ -2151,7 +2182,7 @@ export default {
     ctaTitle: "AIの目を通して、自分のチャットを見てみませんか？",
     ctaButton: "チャットをアップロード",
     ctaNote: "設計段階からのプライバシー · AIがどこで動くかはあなたが選べます",
-    ask_newyear: "私たちのチャットに必要な新年の抱負は？",
+    ask_newyear: "ふたりの関係のために新年の抱負を作ろう",
     prompt_newyear:
       "私たちのチャットに必要な新年の抱負は？確認：呼びかけに応えているか、良い知らせへの反応、誰から始めるか、実現しなかった計画、繰り返す摩擦、感謝と支え、最高の瞬間、話に出た目標。一人ひとりと二人一緒の抱負を。",
     suggest_newyear_1: "今年計画したのに、やらなかったことは？",
@@ -2282,10 +2313,10 @@ export default {
     seoTitle: "トークから見つける{year}年の新年の抱負 | WhatsAnalyze",
     seoDescription:
       "AIがWhatsAppのチャットを読み、一人ひとりと二人一緒の新年の抱負をリストにします。個人の目標も、関係のための目標も。Proで利用でき、AIには匿名化して送信。",
-    ogTitle: "{year}年、二人のトークに必要な抱負は？",
+    ogTitle: "ふたりの関係のために新年の抱負を作ろう",
     ogDescription:
       "関係性の研究から生まれた7つの問いにチャットから答え、一人ひとりと二人一緒の抱負をリストにします。",
-    heroTitle: "{year}年、二人のトークに必要な抱負は？",
+    heroTitle: "ふたりの関係のために新年の抱負を作ろう",
     heroSubtitle:
       "AIは関係や友情を良く保つ7つのポイントでチャットを読み、一人ひとりと二人一緒の抱負をリストにします。話題から見える個人の目標と、お互いの接し方の目標です。",
     heroNote:

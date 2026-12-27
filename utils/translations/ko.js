@@ -921,7 +921,7 @@ export default {
     "통찰력 있는 분석과 흥미로운 사실을 담은 아름다운 PDF로 채팅을 받아보세요. 가장 많이 쓴 이모티콘, 발언 비율 등 더 많은 내용이 있어요 ...",
   analyzeMyChat: "내 채팅 분석하기",
   analyzeYourOwnWhatsapp: "내 WhatsApp 데이터 분석하기",
-  analyzeInSeconds: "몇 초 만에 WhatsApp 채팅 분석하기",
+  analyzeInSeconds: "WhatsApp 채팅 분석하기",
   revealInsights:
     "<strong>즉각적인 인사이트:</strong> <b>누가 가장 많이</b> 메시지를 보내는지 찾고, 활동이 가장 활발한 시간을 확인하고, <b>친구와 나눈 대화 기록</b> 속 <b>숨은 패턴</b>을 발견해 보세요.",
   infoSec:
@@ -1360,7 +1360,7 @@ export default {
       "채팅이 실제로 보여주는 것에서 나온, 각자와 두 사람 함께의 다짐 목록.",
   },
   homeLanding: {
-    heroTitle: "몇 초 만에 {messenger} 분석하기",
+    heroTitle: "{messenger} 분석하기",
     heroMessenger: "{messenger} 채팅",
     worksWith: "지원하는 서비스:",
     howToExport: "{messenger} 채팅을 내보내는 방법",
@@ -1374,9 +1374,22 @@ export default {
     sampleResultsTitle: "채팅 분석 샘플",
     sampleOwnChat: "내 채팅으로 해 보기",
     previewEyebrow: "받을 수 있는 것",
-    previewTitle: "채팅의 이야기를 들려주는 차트",
+    previewTitle: "여러분의 이야기를 들려주는 차트",
+    previewFree: "무료, 내 기기에서 100% 비공개.",
     previewText:
-      "시간당 메시지 수, 발언 비율, 워드 클라우드와 재미있는 사실을 보여 드려요. 이것은 실제 채팅을 여러분의 채팅과 똑같은 방식으로 분석한 예시예요.",
+      "시간당 메시지 수, 발언 비율, 워드 클라우드, 재미있는 사실 등을 보여 드려요.",
+    statsHowTitle: "채팅을 업로드하지 않고 보는 채팅 통계",
+    statsHowText:
+      "브라우저가 파일을 읽고 모든 것을 계산해요. 채팅은 내 기기에 그대로 남아요.",
+    statsHow1Title: "기기에서 계산",
+    statsHow1Text:
+      "채팅은 브라우저에서 바로 열리고 계산돼요. 통계를 위해 서버나 AI가 채팅을 읽지 않아요.",
+    statsHow2Title: "모든 차트 무료",
+    statsHow2Text:
+      "누가 가장 많이 쓰는지, 언제 쓰는지, 자주 쓰는 단어와 이모지, 재미있는 사실 등을 볼 수 있어요. 계정은 필요 없어요.",
+    statsHow3Title: "어떤 채팅이든",
+    statsHow3Text:
+      "커플, 친한 친구, 가족, 그룹 채팅까지. WhatsApp, Instagram, Telegram 등 여러 메신저를 지원해요.",
     wrappedEyebrow: "올해의 새 기능",
     pdfEyebrow: "PDF 내보내기",
     pdfText:
@@ -1397,7 +1410,7 @@ export default {
       chartsTitle: "차트와 통계",
       chartsText: "누가 가장 많이, 언제, 무엇에 대해 쓰는지.",
       newYearEyebrow: "AI 새해 점검",
-      newYearQuestion: "이 채팅에 필요한 새해 다짐은 뭘까요?",
+      newYearQuestion: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
       newYearCta: "AI에게 물어보기",
     },
   },
@@ -1533,7 +1546,7 @@ export default {
     reportTitle: "{messenger} 채팅 통계 보기",
     direct: "클릭해서 바로 업로드",
     showSample: "먼저 샘플 보기",
-    optionalAiPrivateLine: "기기 안에서 비공개 – 클라우드 AI는 선택",
+    optionalAiPrivateLine: "기기 안에서 비공개 · 클라우드 AI는 선택",
     privateLine: "100% 비공개 – 아무것도 업로드되지 않아요",
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
@@ -1650,6 +1663,25 @@ export default {
     ranLocal: "이 기기에서",
     ranCloud: "클라우드",
     ranPreview: "클라우드 미리 보기",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "나에게 호감이 있을까요? 채팅에 물어보세요",
+    text: "아래는 샘플 채팅이에요.",
+    where:
+      "AI 분석은 내 기기에서 무료로, 또는 더 강력한 클라우드 AI(Pro)로 할 수 있어요.",
+    pick: "질문 고르기",
+    asks: "{name}의 질문",
+    sample: "샘플 채팅",
+    open: "전체 분석 보기",
+    openCharts: "모든 차트 보기",
+    note: "클라우드 AI의 전체 Pro 분석이에요. Pro가 없어도 답변과 첫 차트가 담긴 무료 미리보기를 받거나, 기기의 AI로 더 간단하지만 전체적인 분석을 볼 수 있어요.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "내 결과",
+    statistics: "통계",
+    ai: "AI 분석",
   },
   askAiCard: {
     sent: "질문을 고르면 채팅이 기기에서 먼저 익명화된 뒤 AI(Anthropic 또는 OpenAI)로 전송돼요.",
@@ -1922,7 +1954,6 @@ export default {
     ratingReason_too_short: "너무 짧아요",
     tryCloud: "클라우드 AI와 비교하기",
     // The reading's charts
-    answerFull: "전체 답변 읽기",
     storyTitle: "지금까지의 이야기",
     storyTap: "순간을 눌러 보세요",
     moodTitle: "달마다 어떤 분위기였나",
@@ -2117,7 +2148,7 @@ export default {
     ctaButton: "채팅 업로드하기",
     ctaNote:
       "비공개를 기본으로 설계되었어요 · AI를 어디에서 실행할지 직접 선택하세요",
-    ask_newyear: "우리 채팅에 필요한 새해 다짐은 뭘까요?",
+    ask_newyear: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
     prompt_newyear:
       "우리 채팅에 필요한 새해 다짐은? 확인할 것: 상대의 연락에 답하는지, 좋은 소식에 어떻게 반응하는지, 누가 먼저 시작하는지, 하지 못한 계획, 반복되는 갈등, 감사와 지지, 최고의 순간, 언급된 목표. 각자의 다짐과 함께하는 다짐을 제안해 줘.",
     suggest_newyear_1: "올해 계획만 하고 못 한 건 뭘까요?",
@@ -2248,10 +2279,10 @@ export default {
     seoTitle: "대화에서 찾는 {year} 새해 다짐 | WhatsAnalyze",
     seoDescription:
       "AI가 WhatsApp 채팅을 읽고 각자와 두 사람 함께의 새해 다짐을 목록으로 정리합니다. 개인 목표와 관계를 위한 목표까지. Pro로 이용, AI에는 익명화해서 전송.",
-    ogTitle: "{year}년, 우리 대화에 필요한 다짐은?",
+    ogTitle: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
     ogDescription:
       "관계 연구에서 나온 일곱 가지 질문에 채팅으로 답하고, 각자와 두 사람 함께의 다짐을 목록으로 보여줍니다.",
-    heroTitle: "{year}년, 우리 대화에 필요한 다짐은?",
+    heroTitle: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
     heroSubtitle:
       "AI가 관계나 우정을 좋게 지켜주는 일곱 가지를 기준으로 채팅을 읽고, 각자와 두 사람 함께의 다짐을 목록으로 정리합니다. 나누는 이야기에서 보이는 개인 목표와, 서로를 대하는 방식에 대한 목표예요.",
     heroNote:
