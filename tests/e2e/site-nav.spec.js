@@ -81,3 +81,46 @@ test("the product bar is the same on every page, with the current one marked", a
     }
   }
 });
+
+test("the header keeps its type and positions across layouts @mobile @ios", async ({
+  page,
+  isMobile,
+}) => {
+  const header = page.locator(".site-header");
+  const nav = header.locator(
+    isMobile
+      ? ".site-header__mobile"
+      : ".site-header__nav[aria-label='Products']",
+  );
+  async function measure(current) {
+    if (isMobile) await header.locator(".site-header__burger").click();
+    await expect(
+      nav.locator("[data-product][aria-current=page]"),
+    ).toHaveAttribute("data-product", current);
+    return header
+      .locator(
+        ".site-header__inner, .site-header__logo, .site-header__wordmark, .language-switcher, [data-product]:visible, [data-product]:visible svg",
+      )
+      .evaluateAll((elements) =>
+        elements.map((el) => {
+          const { fontFamily, fontSize, lineHeight } = getComputedStyle(el);
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return { fontFamily, fontSize, lineHeight, x, y, width, height };
+        }),
+      );
+  }
+
+  await page.goto("/fr/");
+  const initial = await measure("analyzer");
+  for (const product of ["wrapped", "tools", "analyzer"]) {
+    await nav.locator(`[data-product="${product}"]`).click();
+    await expect(
+      header.locator(`.site-header__nav [data-product="${product}"]`),
+    ).toHaveAttribute("aria-current", "page");
+    expect(await measure(product)).toEqual(initial);
+  }
+  for (const product of ["wrapped", "tools"]) {
+    await page.goto(`/fr/${product}/`);
+    expect(await measure(product)).toEqual(initial);
+  }
+});

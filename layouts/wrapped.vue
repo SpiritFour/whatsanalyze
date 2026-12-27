@@ -1,14 +1,15 @@
 <template>
-  <div
-    class="wrapped-scope bg-surface-dark w-full h-full min-h-screen text-gray-300"
-  >
+  <div class="bg-surface-dark w-full h-full min-h-screen text-gray-300">
     <SiteHeader />
 
-    <main class="text-white font-sans px-4 md:px-0 pt-8 md:pt-12">
-      <slot />
-    </main>
+    <!-- Keep Wrapped's font and reset out of the shared navigation. -->
+    <div class="wrapped-scope">
+      <main class="text-white font-sans px-4 md:px-0 pt-8 md:pt-12">
+        <slot />
+      </main>
 
-    <SiteFooter />
+      <SiteFooter />
+    </div>
   </div>
 </template>
 

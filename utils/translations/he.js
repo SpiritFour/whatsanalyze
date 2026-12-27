@@ -1283,6 +1283,8 @@ export default {
     toolHeatmapTitle: "שעות שיא בצ'אט ומפת חום",
     toolHeatmapText:
       "נתחו מתי הפעילות בשיחה מגיעה לשיא לאורך 24 שעות. השוו בין דפוסי השיחה ביום ובלילה.",
+    previousTool: "הכלי הקודם ({group})",
+    nextTool: "הכלי הבא ({group})",
     openTool: "פתיחת הכלי",
     comingSoon: "בקרוב",
     sectionPillarsEyebrow: "פרטיות מובנית",

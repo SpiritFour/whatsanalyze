@@ -1314,6 +1314,8 @@ export default {
     toolHeatmapTitle: "채팅 피크 시간 및 히트맵",
     toolHeatmapText:
       "24시간 동안 대화가 언제 가장 활발한지 분석하세요. 낮과 밤의 대화 패턴을 비교해 보세요.",
+    previousTool: "이전 도구 ({group})",
+    nextTool: "다음 도구 ({group})",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",

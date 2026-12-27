@@ -1342,6 +1342,8 @@ export default {
     toolHeatmapTitle: "Horas pico y mapa de calor",
     toolHeatmapText:
       "Analiza cuándo se concentran los mensajes a lo largo de las 24 horas y compara patrones de día y noche.",
+    previousTool: "Herramienta anterior ({group})",
+    nextTool: "Herramienta siguiente ({group})",
     openTool: "Abrir herramienta",
     comingSoon: "Próximamente",
     sectionPillarsEyebrow: "Privacidad por diseño",

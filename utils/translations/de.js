@@ -1357,6 +1357,8 @@ export default {
     toolHeatmapTitle: "Aktivitätszeiten & Heatmap",
     toolHeatmapText:
       "Analysiere, wann die Aktivität im 24-Stunden-Verlauf am höchsten ist. Vergleiche Tag- und Nachtmuster.",
+    previousTool: "Vorheriges Tool ({group})",
+    nextTool: "Nächstes Tool ({group})",
     openTool: "Tool öffnen",
     comingSoon: "In Kürze verfügbar",
     sectionPillarsEyebrow: "Privatsphäre an erster Stelle",

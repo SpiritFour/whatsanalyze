@@ -1333,6 +1333,8 @@ export default {
     toolHeatmapTitle: "Peak Chat Hours & Heatmap",
     toolHeatmapText:
       "Analyze when conversation activity peaks throughout 24 hours. Compare day vs night talk patterns.",
+    previousTool: "Previous tool ({group})",
+    nextTool: "Next tool ({group})",
     openTool: "Open Tool",
     comingSoon: "Coming Soon",
     sectionPillarsEyebrow: "Private By Design",

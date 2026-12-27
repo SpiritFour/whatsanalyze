@@ -956,6 +956,8 @@ export default {
     toolHeatmapTitle: "Horários de pico e mapa de calor",
     toolHeatmapText:
       "Analise em quais horários a conversa tem mais picos nas 24 horas do dia.",
+    previousTool: "Ferramenta anterior ({group})",
+    nextTool: "Próxima ferramenta ({group})",
     openTool: "Abrir ferramenta",
     comingSoon: "Em breve",
     sectionPillarsEyebrow: "Privacidade por padrão",

@@ -969,6 +969,8 @@ export default {
     toolHeatmapTitle: "Heures de pointe et carte thermique",
     toolHeatmapText:
       "Analysez les moments les plus actifs sur 24 heures et comparez les habitudes de jour et de nuit.",
+    previousTool: "Outil précédent ({group})",
+    nextTool: "Outil suivant ({group})",
     openTool: "Ouvrir l'outil",
     comingSoon: "Bientôt disponible",
     sectionPillarsEyebrow: "Confidentialité dès la conception",

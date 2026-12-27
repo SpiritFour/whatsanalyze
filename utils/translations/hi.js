@@ -1331,6 +1331,8 @@ export default {
     toolHeatmapTitle: "व्यस्त चैट समय और हीटमैप",
     toolHeatmapText:
       "24 घंटों में बातचीत कब सबसे ज़्यादा होती है, यह देखें। दिन और रात की बातचीत के पैटर्न की तुलना करें।",
+    previousTool: "पिछला टूल ({group})",
+    nextTool: "अगला टूल ({group})",
     openTool: "टूल खोलें",
     comingSoon: "जल्द आ रहा है",
     sectionPillarsEyebrow: "डिज़ाइन से निजी",

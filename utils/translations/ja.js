@@ -1336,6 +1336,8 @@ export default {
     toolHeatmapTitle: "チャットのピーク時間＆ヒートマップ",
     toolHeatmapText:
       "24時間のうち、やり取りがいつ最も活発になるかを分析します。昼と夜のやり取りのパターンを比べられます。",
+    previousTool: "前のツール ({group})",
+    nextTool: "次のツール ({group})",
     openTool: "ツールを開く",
     comingSoon: "近日公開",
     sectionPillarsEyebrow: "設計段階からのプライバシー",

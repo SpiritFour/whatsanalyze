@@ -1244,6 +1244,8 @@ export default {
     toolHeatmapTitle: "聊天高峰時段與熱度圖",
     toolHeatmapText:
       "分析 24 小時內聊天活動的高峰時段，比較白天與夜間的對話模式。",
+    previousTool: "上一個工具 ({group})",
+    nextTool: "下一個工具 ({group})",
     openTool: "開啟工具",
     comingSoon: "即將推出",
     sectionPillarsEyebrow: "隱私優先的設計",

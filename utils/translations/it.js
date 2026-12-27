@@ -952,6 +952,8 @@ export default {
     toolHeatmapTitle: "Orari di punta e mappa termica",
     toolHeatmapText:
       "Analizza quando l'attività raggiunge il picco nell'arco delle 24 ore e confronta i ritmi giorno/notte.",
+    previousTool: "Strumento precedente ({group})",
+    nextTool: "Strumento successivo ({group})",
     openTool: "Apri strumento",
     comingSoon: "In arrivo",
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",
