@@ -407,17 +407,17 @@ test.describe("the analyzer's PDF", () => {
  * it is not sold for such a chat (utils/pdf/scriptGap.js).
  */
 test.describe("a chat in a language the PDF can't print yet", () => {
-  // The PDF has no Arabic font yet (see scripts/build-pdf-script-fonts.mjs).
-  // A made-up chat.
-  const arabicChat = {
-    name: "arabic_chat.txt",
+  // The PDF has no Ethiopic font (see scripts/build-pdf-script-fonts.mjs).
+  // A made-up chat in Amharic.
+  const amharicChat = {
+    name: "amharic_chat.txt",
     mimeType: "text/plain",
     buffer: Buffer.from(
       [
         "1/2/21, 09:00 - Messages and calls are end-to-end encrypted.",
-        "1/2/21, 09:01 - Omar: مرحبا، هل أنت متفرغ اليوم؟",
-        "1/2/21, 09:02 - Lina: نعم، لنذهب لتناول الغداء",
-        "1/2/21, 09:03 - Omar: حسنا، أراك عند الظهر",
+        "1/2/21, 09:01 - Abel: ሰላም፣ ዛሬ ጊዜ አለህ?",
+        "1/2/21, 09:02 - Lina: አዎ፣ ምሳ እንብላ",
+        "1/2/21, 09:03 - Abel: እሺ፣ ቀትር ላይ እንገናኝ",
       ].join("\n"),
       "utf-8",
     ),
@@ -444,14 +444,14 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     page,
   }) => {
     await page.goto("/");
-    await analyzeChat(page, arabicChat);
+    await analyzeChat(page, amharicChat);
 
     const notice = page.locator("[data-pdf-script-guard]");
     await notice.scrollIntoViewIfNeeded();
     await expect(notice).toContainText(
       "The PDF can't print this chat's language yet",
     );
-    await expect(notice).toContainText("Arabic");
+    await expect(notice).toContainText("Ethiopic");
     await expectNothingForSale(page);
 
     // The results as an image don't go through the PDF's font: still there
@@ -464,7 +464,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     expect(await scriptEvents(page)).toEqual([
       expect.objectContaining({
         where: "analyzer",
-        pdf_scripts: "Arab",
+        pdf_scripts: "Ethi",
         messenger: "whatsapp",
       }),
     ]);
@@ -476,7 +476,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await page.goto("/tools/whatsapp-to-pdf");
     await page
       .locator("#dropzone-slot input[type=file]")
-      .setInputFiles(arabicChat);
+      .setInputFiles(amharicChat);
     await expect(page.locator("#chat-pdf-tool")).toBeVisible();
 
     await expect(page.locator("[data-pdf-script-note]")).toContainText(
@@ -490,7 +490,7 @@ test.describe("a chat in a language the PDF can't print yet", () => {
     await expect(page.locator("[data-pro-download-note]")).toHaveCount(0);
 
     expect(await scriptEvents(page)).toEqual([
-      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "Arab" }),
+      expect.objectContaining({ where: "pdf_tool", pdf_scripts: "Ethi" }),
     ]);
   });
 
@@ -532,10 +532,10 @@ test.describe("a chat in a language the PDF can't print yet", () => {
 });
 
 /**
- * Japanese, Korean, Chinese, Hebrew, Thai and Hindi get fonts of their own
- * (utils/pdf/scriptFonts.ts): their letters are in the PDF as text, under
- * fonts the reader's copy maps back to the same characters. Thai and Hindi
- * are shaped first, by HarfBuzz, which only their chats download.
+ * Japanese, Korean, Chinese, Hebrew, Thai, Hindi and Arabic get fonts of
+ * their own (utils/pdf/scriptFonts.ts): their letters are in the PDF as text,
+ * under fonts the reader's copy maps back to the same characters. Thai, Hindi
+ * and Arabic are shaped first, by HarfBuzz, which only their chats download.
  */
 test.describe("a chat in another script", () => {
   const FIXTURES = path.resolve(__dirname, "../fixtures/importers");
@@ -554,6 +554,18 @@ test.describe("a chat in another script", () => {
   const hindiWhatsApp = path.join(
     FIXTURES,
     "whatsapp/ios-hi-group-without-media/export/_chat.txt",
+  );
+  const arabicWhatsApp = path.join(
+    FIXTURES,
+    "whatsapp/android-ar-couple-without-media/export/WhatsApp Chat with سارة.txt",
+  );
+  const mixedWhatsApp = path.join(
+    FIXTURES,
+    "whatsapp/ios-ar-en-group-without-media/export/_chat.txt",
+  );
+  const decorativeNames = path.join(
+    FIXTURES,
+    "whatsapp/android-en-group-decorative-names/export/WhatsApp Chat with Book club.txt",
   );
   /** HarfBuzz's wasm, which only the text shaper loads (utils/pdf/shaper.ts). */
   const isShaper = (url) => /\/_nuxt\/harfbuzz\.[\w-]+\.wasm$/.test(url);
@@ -669,6 +681,146 @@ test.describe("a chat in another script", () => {
       fonts.every((url) => /\/(manifest\.json|deva-0-[47]00\.ttf)$/.test(url)),
     ).toBe(true);
     expect(shaper).toHaveLength(1);
+  });
+
+  /**
+   * Arabic is drawn, and so read here, left to right: the letters of a word in
+   * reverse, in pieces. A reader puts them back in order by itself.
+   */
+  const drawn = (words) => [...words.replace(/\s/g, "")].reverse().join("");
+  const joined = (text) => text.replace(/\s/g, "");
+
+  test("shapes the Arabic text of a WhatsApp chat into the PDF @mobile", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { name, text, glyphs, fonts, shaper } = await previewOf(
+      page,
+      arabicWhatsApp,
+    );
+
+    expect(name).toMatch(/^WhatsApp Chat - (سارة|يوسف)\.pdf$/);
+    for (const words of [
+      "السلام عليكم، هل أنت متفرغ اليوم؟",
+      "وصلت، أنا أجلس قرب النافذة",
+      "الأسئلة الآن: لماذا، ولأي سبب، وإلى أين؟",
+      "سارة",
+      "يوسف",
+    ]) {
+      expect(joined(text)).toContain(drawn(words));
+    }
+    // Numbers and links run left to right inside the line.
+    for (const words of [
+      "https://example.com/cafe?table=12&lang=ar",
+      "3:30",
+      "12/05/2026",
+      "١٢٫٥٠",
+    ]) {
+      expect(text).toContain(words);
+    }
+    expect(glyphs).not.toMatch(/[\ue000-\uf8ff]/);
+    expect(
+      fonts.every((url) => /\/(manifest\.json|arab-0-[47]00\.ttf)$/.test(url)),
+    ).toBe(true);
+    expect(shaper).toHaveLength(1);
+    // The font would turn the brackets around a second time on screen.
+    await expect(page.locator(".chat-preview .cv-root")).toHaveCSS(
+      "font-feature-settings",
+      '"rtla" 0',
+    );
+  });
+
+  test("prints lines that mix Arabic, Persian, Urdu and English", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { text } = await previewOf(page, mixedWhatsApp);
+    // Each stretch in its place on the line, from the left.
+    expect(joined(text)).toContain(
+      joined(`Hi all! Who is coming to ${drawn("دبي")} next week?`),
+    );
+    expect(joined(text)).toContain(
+      joined(`I'm in! ${drawn("حجزت الفندق")} already, room 204 (`),
+    );
+    for (const words of ["عمر", "ٹھیک ہوں", "ژاکت"]) {
+      expect(joined(text)).toContain(drawn(words));
+    }
+    for (const words of ["Emirates", "EK-0045", "+971 50 000 0000"]) {
+      expect(text).toContain(words);
+    }
+  });
+
+  test("prints a chat despite names its fonts can't draw", async ({ page }) => {
+    test.setTimeout(180_000);
+    const { text, fonts } = await previewOf(page, decorativeNames);
+
+    // Said before anyone pays, and shown the same way in the preview.
+    const note = page.locator("[data-pdf-printed-names]");
+    await expect(note).toContainText("Person 3");
+    await expect(note).toContainText("Sarah 2");
+    const shown = await page
+      .locator(".chat-preview .cv-name")
+      .allTextContents();
+    expect([...new Set(shown)].sort()).toEqual(
+      ["Ben", "Person 3", "Sarah 2", "ᴀɴɴᴀ"].sort(),
+    );
+
+    for (const name of ["Sarah 2", "Ben", "Person 3"]) {
+      expect(text).toContain(name);
+    }
+    // In two fonts, and in bold too: above a bubble it stands between them.
+    expect(joined(text)).toContain("ᴀɴɴᴀIvoteforthattoo");
+    // The mention under that name too, and fancy letters in a message.
+    expect(text).toContain("Great, @Person 3 brings");
+    expect(text).toContain("Me too, that one!");
+    expect(
+      fonts.every((url) => /\/(manifest\.json|latn-0-[47]00\.ttf)$/.test(url)),
+    ).toBe(true);
+  });
+
+  test("prints bold names in letters the bold font lacks", async ({ page }) => {
+    test.setTimeout(180_000);
+    const { text, fonts } = await previewOf(page, {
+      name: "names.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        [
+          "09/03/2026, 08:31 - Ben: Hello",
+          "09/03/2026, 08:32 - Анна Петрова: Привет",
+          "09/03/2026, 08:33 - Łukasz Żak: Cześć",
+          "09/03/2026, 08:34 - Σοφία: Καλημέρα",
+        ].join("\n"),
+      ),
+    });
+    // The name above the bubble is bold, the message is not.
+    for (const words of [
+      "АннаПетроваПривет",
+      "ŁukaszŻakCześć",
+      "ΣοφίαΚαλημέρα",
+    ]) {
+      expect(joined(text)).toContain(words);
+    }
+    // From the font that is there anyway.
+    expect(fonts).toEqual([]);
+  });
+
+  test("keeps times and percentages in order in a Hebrew line", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const { text } = await previewOf(page, {
+      name: "hebrew.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        [
+          "09/03/2026, 08:31 - נועה: נפגשים ב-10:30?",
+          "09/03/2026, 08:33 - איתי: כן, יש 25% הנחה",
+        ].join("\n"),
+      ),
+    });
+    // Each stretch as one piece, its digits and signs from the left.
+    expect(text).toContain(" 10:30 ");
+    expect(text).toContain(" 25% ");
   });
 
   test("writes the Korean text of a KakaoTalk chat into the PDF", async ({

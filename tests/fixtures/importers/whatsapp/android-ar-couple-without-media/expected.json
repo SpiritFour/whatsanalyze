@@ -1,0 +1,44 @@
+{
+  "description": "Android in English (dd/mm/yyyy, 24-hour), two people writing Arabic: joined letters, lam-alef (لا, الآن), vowel marks, Arabic-Indic digits, and lines with numbers, a percentage, brackets, a link and emoji in them, which the PDF draws right to left (utils/pdf/bidi.js, utils/pdf/shaper.ts). Made up.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["سارة", "يوسف"],
+        "messages": 12,
+        "systemMessages": 1,
+        "byAuthor": {
+          "سارة": 6,
+          "يوسف": 6
+        },
+        "first": "2026-03-09 08:30:00",
+        "last": "2026-03-10 13:25:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 1,
+          "deleted": 0,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "يوسف",
+          "message": "وعليكم السلام! نعم، بعد الساعة 3:30 مساءً 😊"
+        },
+        {
+          "author": "سارة",
+          "message": "لا أستطيع قبل ذلك أيضاً (عندي اجتماع)، فلنلتقِ في المقهى الجديد بجانب المكتبة، ثم نذهب لنتناول الغداء معاً إن شاء الله"
+        }
+      ]
+    }
+  ]
+}

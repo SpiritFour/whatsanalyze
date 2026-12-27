@@ -1,0 +1,47 @@
+{
+  "description": "Android in English, a group chatting in English whose names use letters the PDF's fonts lack or that decorate a name: mathematical letters in Javanese ornaments, small capitals with a Canadian syllabic, an Amharic name, and two people whose names are the same once in plain letters (utils/pdf/printedNames.js). Made up.",
+  "messenger": "whatsapp",
+  "chats": [
+    {
+      "summary": {
+        "participants": ["Ben", "አበበ", "ᴀɴɴᴀ ᗰ", "꧁𝓢𝓪𝓻𝓪𝓱꧂", "𝐒𝐚𝐫𝐚𝐡"],
+        "messages": 9,
+        "systemMessages": 1,
+        "byAuthor": {
+          "꧁𝓢𝓪𝓻𝓪𝓱꧂": 2,
+          "Ben": 2,
+          "አበበ": 2,
+          "ᴀɴɴᴀ ᗰ": 2,
+          "𝐒𝐚𝐫𝐚𝐡": 1
+        },
+        "first": "2026-03-09 08:30:00",
+        "last": "2026-03-10 12:03:00",
+        "stuff": {
+          "photo": 0,
+          "voice": 0,
+          "video": 0,
+          "sticker": 0,
+          "gif": 0,
+          "document": 0,
+          "contact": 0,
+          "other": 0,
+          "links": 0,
+          "deleted": 0,
+          "edited": 0
+        },
+        "attachments": 0,
+        "attachmentsFound": 0
+      },
+      "samples": [
+        {
+          "author": "꧁𝓢𝓪𝓻𝓪𝓱꧂",
+          "message": "Which book do we read next?"
+        },
+        {
+          "author": "ᴀɴɴᴀ ᗰ",
+          "message": "I vote for that too"
+        }
+      ]
+    }
+  ]
+}

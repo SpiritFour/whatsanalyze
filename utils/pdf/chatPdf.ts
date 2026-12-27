@@ -39,6 +39,7 @@ import {
 } from "~/utils/pdf/chatPages";
 import logo from "~/assets/whatsanalyze-logo-green-PWA.png";
 import type { AttachmentSource } from "~/utils/attachments";
+import type { PrintedNames } from "~/utils/pdf/pdfScriptGap";
 
 /**
  * The WhatsApp-to-PDF export: the chat as it looks on a phone, in the style
@@ -103,6 +104,8 @@ export interface RenderChatViewPdfOptions {
    * under each voice message. Only passed with Pro access.
    */
   transcripts?: Record<string, string>;
+  /** Names printed differently, for want of letters (pdfPrintedNames). */
+  names?: PrintedNames;
 }
 
 export async function renderChatViewPdf(
@@ -120,6 +123,7 @@ export async function renderChatViewPdf(
     assets = {},
     analytics = [],
     transcripts = {},
+    names = {},
   } = input;
   // May fall back to the default font below; never mutates the caller's.
   let options = requested;
@@ -148,7 +152,7 @@ export async function renderChatViewPdf(
   const font = await loadChatFont(fontId);
 
   // Everything the document will say, for the fonts its letters need beyond
-  // the default one (Japanese, Korean, Chinese, Hebrew): the chat, and the
+  // the default one (Japanese, Hebrew, Arabic, …): the chat, and the
   // words around it in the reader's language, dates and times included.
   const documentLabels = labels(
     writtenMessages(messages, participants).length,
@@ -158,6 +162,7 @@ export async function renderChatViewPdf(
     [
       ...messages.map((message: any) => message.message),
       ...participants,
+      ...Object.values(names),
       title,
       options.cover?.title,
       options.cover?.dedication,
@@ -212,7 +217,7 @@ export async function renderChatViewPdf(
           builder.sprite,
           coverFacesHtml(
             participants,
-            { colors, avatars: assets.avatars ?? {} },
+            { colors, avatars: assets.avatars ?? {}, names },
             options,
             builder.sprite,
           ),
@@ -236,6 +241,7 @@ export async function renderChatViewPdf(
               locale,
               options,
               builder.sprite,
+              names,
             ),
       );
     }
@@ -250,6 +256,7 @@ export async function renderChatViewPdf(
           showMedia: options.showMedia,
           transcripts,
           mediaLabels: documentLabels.media,
+          names,
         },
       );
       const isFirst = start === 0;
@@ -266,6 +273,7 @@ export async function renderChatViewPdf(
           colors,
           locale,
           avatars: assets.avatars ?? {},
+          names,
           monthCounts,
         },
         options,

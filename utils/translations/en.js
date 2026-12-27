@@ -974,6 +974,8 @@ export default {
     imageHint: "Saving your results as an image works: use “{button}” above.",
     toolNote:
       "The preview below looks right, but the PDF would print your messages blank, so the download isn't offered for this chat yet.",
+    names:
+      "The PDF font lacks some letters in these names, so the PDF prints: {names}",
   },
   pdfStyleCourtHint:
     "Sober black-and-white transcript with integrity hash, exhibit index and signature page — made for courts and authorities.",

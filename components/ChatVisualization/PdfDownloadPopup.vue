@@ -125,6 +125,14 @@
             </dd>
           </template>
         </dl>
+        <!-- Before anyone pays: names with letters no PDF font has. -->
+        <p
+          v-if="printedNamesList"
+          class="m-0 mt-4 text-sm text-wa-ink-muted"
+          data-pdf-printed-names
+        >
+          {{ $t("pdfScript.names", { names: printedNamesList }) }}
+        </p>
         <!-- Before anyone pays: a chat exported without media gives a PDF
              that can list its photos but not show them. -->
         <p
@@ -789,7 +797,7 @@
 // renders this component on the server, which 500s the whole prerender.
 import { messageAttachments } from "~/utils/messageAttachments";
 import FileSaver from "file-saver";
-import { toRaw } from "vue";
+import { markRaw, toRaw } from "vue";
 import {
   analyticsChat,
   analyticsEcommerce,
@@ -823,7 +831,12 @@ import {
   removePrintFrame,
 } from "~/utils/pdf/printPdf";
 import { hasCustomCover, isPremiumDesign } from "~/utils/pdf/chatDesign";
-import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
+import { Chat } from "~/utils/transformChatData";
+import {
+  pdfPrintedNames,
+  pdfScriptGap,
+  withPrintedNames,
+} from "~/utils/pdf/pdfScriptGap";
 import { scriptNames } from "~/utils/pdf/scriptGap";
 import { chatMessenger, chatMessengerName } from "~/utils/messengers/supported";
 import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
@@ -1146,7 +1159,8 @@ export default {
       // Named after the chat, like its cover: the other person or the group.
       const participants = Object.keys(toRaw(this.chat).personColorMap || {});
       const title =
-        this.chatView?.title ?? chatTitleFor(participants, this.ego);
+        this.chatView?.title ??
+        chatTitleFor(participants, this.ego, this.printedNames);
       // a file name, not a path: no slashes from a group's name
       const safe = String(title)
         .replace(/[\\/:*?"<>|]/g, "-")
@@ -1170,6 +1184,32 @@ export default {
      */
     scriptGap() {
       return pdfScriptGap(this.chat);
+    },
+    /** Names the PDF prints differently (utils/pdf/printedNames.js). */
+    printedNames() {
+      return pdfPrintedNames(
+        this.chat,
+        // the court transcript is in English
+        this.court ? "Person" : this.$t("person"),
+      );
+    },
+    /** The chat for the PDF's charts, with its people named as in the PDF. */
+    chartsChat() {
+      const chat = toRaw(this.chat);
+      const messages = withPrintedNames(chat.chatObject, this.printedNames);
+      return messages === chat.chatObject ? chat : markRaw(new Chat(messages));
+    },
+    /** The first few of them, "𝓢𝓪𝓻𝓪𝓱 → Sarah", said before anyone pays. */
+    printedNamesList() {
+      const changed = Object.entries(this.printedNames);
+      const shown = changed
+        .slice(0, 5)
+        // Isolated, so an Arabic name doesn't turn the arrow's sides around.
+        .map(
+          ([name, printed]) => `\u2068${name}\u2069 → \u2068${printed}\u2069`,
+        )
+        .join(", ");
+      return changed.length > 5 ? `${shown} +${changed.length - 5}` : shown;
     },
     /** "Japanese and Korean", in the reader's language; "" if unnamed. */
     scriptGapLanguages() {
@@ -1662,6 +1702,7 @@ export default {
               attachments,
               options: { ...view.options },
               title: view.title,
+              names: view.names,
               labels: view.labels,
               locale: view.locale,
               assets: view.currentAssets
@@ -1803,7 +1844,8 @@ export default {
       const participants = Object.keys(chat.personColorMap || {});
       const facts = {
         participants,
-        title: chatTitleFor(participants, this.ego),
+        names: this.printedNames,
+        title: chatTitleFor(participants, this.ego, this.printedNames),
         messages: filterChatMessages(chat.chatObject, options, participants),
         app: chatMessengerName(chat),
       };
@@ -1822,6 +1864,7 @@ export default {
       return {
         options,
         title: facts.title,
+        names: facts.names,
         locale,
         labels: (printed, total) =>
           chatPdfLabels(context, facts, options, printed, total),
@@ -1838,7 +1881,7 @@ export default {
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
           this.warmObserver.disconnect();
-          this.$refs.analyticsCapture?.warm(toRaw(this.chat));
+          this.$refs.analyticsCapture?.warm(this.chartsChat);
         },
         { rootMargin: "600px 0px" },
       );
@@ -1848,7 +1891,7 @@ export default {
     async captureAnalytics(options) {
       return (
         (await this.$refs.analyticsCapture?.capture({
-          chat: toRaw(this.chat),
+          chat: this.chartsChat,
           background: resolveStyle(options).page,
         })) ?? []
       );

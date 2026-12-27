@@ -6,6 +6,7 @@ import {
   toDataUrl,
 } from "~/utils/pdf/builder";
 import { messageToHtml } from "~/utils/pdf/emoji";
+import { pdfPrintedNames } from "~/utils/pdf/pdfScriptGap";
 import { loadScriptFonts } from "~/utils/pdf/scriptFonts";
 import { block, emojiText, words, wrapWords } from "~/utils/pdf/html";
 import type { BlockOptions } from "~/utils/pdf/html";
@@ -160,6 +161,15 @@ const COURT_CSS = `
 
 const pad = (lineNumber: number) => String(lineNumber).padStart(4, "0");
 
+/** "U+12A0 U+1260": characters by number, where the font has no glyph. */
+const codePoints = (text: string) =>
+  Array.from(text)
+    .map(
+      (character) =>
+        `U+${(character.codePointAt(0) as number).toString(16).toUpperCase().padStart(4, "0")}`,
+    )
+    .join(" ");
+
 function courtBlock(html: string, options: BlockOptions = {}): string {
   return block(CHAPTER, html, options);
 }
@@ -242,6 +252,10 @@ export async function renderCourtPdf(
     : chat.chatObject;
   const { rows, exhibits, stats } = buildTranscript(messages, participants);
   const roster = buildRoster(messages, participants);
+  // Names with letters no PDF font has: printed as said in the roster, which
+  // gives those letters by number, so the record stays complete.
+  const names = pdfPrintedNames(chat, "Person");
+  const printed = (name: string) => names[name] ?? name;
 
   // The source file is the better fingerprint, but it is gone once the chat
   // comes back from the browser session (e.g. after the Stripe redirect). The
@@ -345,7 +359,11 @@ export async function renderCourtPdf(
 
     html += heading("2. Participant roster");
     html += courtBlock(
-      `<div class="c-caption">${words("Names and numbers exactly as contained in the WhatsApp export.")}</div>`,
+      `<div class="c-caption">${words(
+        Object.keys(names).length
+          ? "Names and numbers as contained in the WhatsApp export. A name with characters this document's font cannot print is followed by its exact Unicode code points."
+          : "Names and numbers exactly as contained in the WhatsApp export.",
+      )}</div>`,
       { keepWithNext: true },
     );
     html += tableHeader("roster", "c-roster", [
@@ -357,7 +375,14 @@ export async function renderCourtPdf(
     for (const person of roster) {
       html += courtBlock(
         `<div class="c-row c-rule c-roster">${cells([
-          { html: emojiText(person.name, builder.sprite), className: "c-wrap" },
+          {
+            html:
+              emojiText(printed(person.name), builder.sprite) +
+              (names[person.name]
+                ? `<div>${words(`exported as ${codePoints(person.name)}`)}</div>`
+                : ""),
+            className: "c-wrap",
+          },
           { html: words(String(person.messages)), className: "c-meta c-right" },
           { html: words(person.first), className: "c-meta c-nowrap" },
           { html: words(person.last), className: "c-meta c-nowrap" },
@@ -403,12 +428,15 @@ export async function renderCourtPdf(
             },
             { html: words(row.timestamp), className: "c-meta c-time c-nowrap" },
             {
-              html: emojiText(row.speaker, builder.sprite),
+              html: emojiText(printed(row.speaker), builder.sprite),
               className: "c-meta c-sender",
             },
             {
               html:
-                wrapWords(messageToHtml(row.text, builder.sprite)) + exhibitRef,
+                // Its own direction: a Hebrew or Arabic message runs from the
+                // right, the reference below it stays English.
+                `<div dir="auto">${wrapWords(messageToHtml(row.text, builder.sprite))}</div>` +
+                exhibitRef,
               className: "c-message",
             },
           ])}</div>
@@ -462,7 +490,7 @@ export async function renderCourtPdf(
             { html: words(pad(exhibit.lineNumber)), className: "c-nowrap" },
             { html: words(exhibit.timestamp), className: "c-nowrap" },
             {
-              html: emojiText(exhibit.sender, builder.sprite),
+              html: emojiText(printed(exhibit.sender), builder.sprite),
               className: "c-wrap",
             },
             { html: words(exhibit.fileName), className: "c-wrap" },
@@ -490,7 +518,7 @@ export async function renderCourtPdf(
                <div class="c-figure-caption">
                  <div class="c-figure-label">${words(exhibit.label)}</div>
                  <div class="c-figure-text">${words(
-                   `line ${pad(exhibit.lineNumber)} · ${exhibit.timestamp} · ${exhibit.sender} · ${exhibit.fileName}`,
+                   `line ${pad(exhibit.lineNumber)} · ${exhibit.timestamp} · ${printed(exhibit.sender)} · ${exhibit.fileName}`,
                  )}</div>
                </div>
                <img src="${dataUrl}" data-format="${isPng ? "PNG" : "JPEG"}" alt="">
@@ -526,7 +554,7 @@ export async function renderCourtPdf(
           { html: words("Month") },
           { html: words("Total"), className: "c-right" },
           ...(perPerson ? people : []).map((person: string) => ({
-            html: words(person),
+            html: words(printed(person)),
             className: "c-right c-month-name",
           })),
         ])}</div>`,
@@ -589,11 +617,11 @@ export async function renderCourtPdf(
     await paintFrame();
 
     //   ----- RUNNING HEADER AND FOOTER ON EVERY SHEET
-    const names = roster.map((person) => person.name);
+    const senders = roster.map((person) => printed(person.name));
     const participantsLabel =
-      names.length > 3
-        ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`
-        : names.join(", ") || "WhatsApp chat";
+      senders.length > 3
+        ? `${senders.slice(0, 3).join(", ")} and ${senders.length - 3} more`
+        : senders.join(", ") || "WhatsApp chat";
     const hashSnippet = documentHash
       ? `SHA-256 ${documentHash.slice(0, 16)}…`
       : "";
