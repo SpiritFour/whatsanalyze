@@ -164,6 +164,28 @@ test("the home page has the sample's statistics in the other tab @mobile @ios", 
   ]);
 });
 
+for (const route of ["/", "/tools/ai-chat-analyzer/"]) {
+  test(`${route} says how the AI works without the chat @mobile`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const how = page.getByTestId("ai-how");
+    await how.scrollIntoViewIfNeeded();
+    await expect(
+      how.getByRole("heading", {
+        name: "AI insights without handing over your chat",
+      }),
+    ).toBeVisible();
+    await expect(how).toContainText("Anonymized on your device");
+    if (route === "/") {
+      // Right below the export guide.
+      await expect(
+        page.locator("#export-guide + [data-testid=ai-how]"),
+      ).toHaveCount(1);
+    }
+  });
+}
+
 test("an example's question goes to the visitor's own chat, in the AI tab", async ({
   page,
 }) => {

@@ -246,6 +246,8 @@
         </p>
       </LandingSection>
 
+      <LazyAiHowItWorks v-if="!useLandingCopy" hydrate-on-visible />
+
       <LandingSection
         v-if="!useLandingCopy"
         theme="light"

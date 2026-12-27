@@ -708,14 +708,7 @@
     </LandingSection>
 
     <template v-if="!embedded">
-      <LandingSection
-        theme="white"
-        :eyebrow="t('toolsAi.howEyebrow')"
-        :title="t('toolsAi.howTitle')"
-        :text="t('toolsAi.howText')"
-      >
-        <LandingCards :items="howCards" />
-      </LandingSection>
+      <AiHowItWorks />
 
       <LandingSection
         theme="light"
@@ -2654,24 +2647,6 @@ const cloudFallback = computed<string | null>(() => {
   if (cloudSpent.value) return "toolsAi.cloudAllowanceOut";
   return null;
 });
-
-const howCards = computed(() => [
-  {
-    icon: "mdi-shield-lock-outline",
-    title: t("toolsAi.how1Title"),
-    text: t("toolsAi.how1Text"),
-  },
-  {
-    icon: "mdi-creation-outline",
-    title: t("toolsAi.how2Title"),
-    text: t("toolsAi.how2Text"),
-  },
-  {
-    icon: "mdi-account-multiple-outline",
-    title: t("toolsAi.how3Title"),
-    text: t("toolsAi.how3Text"),
-  },
-]);
 
 const exportSteps = computed(() => [
   { title: t("toolsAi.step1Title"), text: t("toolsAi.step1Text") },
