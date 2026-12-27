@@ -5,7 +5,7 @@
       <article
         v-for="(person, idx) in data"
         :key="idx"
-        class="rounded-token-lg border border-solid border-[rgba(29,29,31,0.08)] bg-wa-surface-white p-5"
+        class="min-w-0 rounded-token-lg border border-solid border-[rgba(29,29,31,0.08)] bg-wa-surface-white p-5"
       >
         <header class="flex items-center gap-3">
           <span
@@ -15,8 +15,10 @@
           >
             {{ initial(person.name) }}
           </span>
+          <!-- Long names wrap: kept on one line they pushed the card past the
+               right edge of a phone, and out of its image. -->
           <h4
-            class="m-0 truncate text-base font-bold leading-tight text-wa-ink"
+            class="m-0 min-w-0 break-words text-base font-bold leading-tight text-wa-ink"
             :title="person.name"
           >
             {{ person.name }}
@@ -142,6 +144,20 @@ export default {
         this.renderCanvas();
       });
     },
+    /** Sets a font the name fits `width` in; past the smallest, it is cut. */
+    fitName(ctx, name, width) {
+      for (let size = 24; size >= 14; size -= 1) {
+        ctx.font = `bold ${size}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+        if (ctx.measureText(name).width <= width) return name;
+      }
+      const letters = Array.from(name);
+      while (
+        letters.length &&
+        ctx.measureText(`${letters.join("")}…`).width > width
+      )
+        letters.pop();
+      return `${letters.join("").trimEnd()}…`;
+    },
     renderCanvas() {
       const canvas = this.$refs.canvas;
       if (!canvas || !this.data || !this.data.length) return;
@@ -195,11 +211,13 @@ export default {
 
         // Person Name
         ctx.fillStyle = "#ffffff";
-        ctx.font =
-          "bold 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(person.name || "", x + cardWidth / 2, y + 38);
+        ctx.fillText(
+          this.fitName(ctx, person.name || "", cardWidth - 32),
+          x + cardWidth / 2,
+          y + 38,
+        );
 
         // Stats rows
         ctx.textAlign = "left";

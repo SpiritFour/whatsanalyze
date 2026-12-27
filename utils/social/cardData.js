@@ -197,7 +197,8 @@ function isOthers(person) {
 
 /**
  * Everyone in a group by messages, "Others" last and without a rank. Equal
- * counts share a rank, and the next one skips: 1, 1, 3.
+ * counts share a rank, and the next one skips: 1, 1, 3. `rest` is who
+ * "Others" are, for "Show all"; a share link doesn't have them.
  */
 function rankPeople(stats, { t, formatNumber }) {
   const others = stats.people.find(isOthers);
@@ -205,6 +206,8 @@ function rankPeople(stats, { t, formatNumber }) {
     .filter((person) => person !== others)
     .sort((a, b) => b.messages - a.messages);
   const listed = others ? [...named, others] : named;
+  const rest = (others && stats.rest) || [];
+  const everyone = [...named, ...rest];
   const total = listed.reduce((sum, person) => sum + person.messages, 0);
   const most = Math.max(...listed.map((person) => person.messages));
   const withVoiceNotes = listed.some((person) => person.voiceNotes > 0);
@@ -222,12 +225,14 @@ function rankPeople(stats, { t, formatNumber }) {
     return messages && !percent ? "<1%" : `${percent}%`;
   };
 
-  return listed.map((person) => ({
+  const row = (person) => ({
+    others: person === others,
     rank:
       person === others
         ? ""
         : String(
-            named.findIndex(({ messages }) => messages === person.messages) + 1,
+            everyone.findIndex(({ messages }) => messages === person.messages) +
+              1,
           ),
     name: nameOf(person),
     color: person.color,
@@ -250,7 +255,15 @@ function rankPeople(stats, { t, formatNumber }) {
           ]
         : []),
     ],
-  }));
+  });
+
+  return {
+    ranking: { label: t("socialCardMessages"), people: listed.map(row) },
+    rest: rest.map(row),
+    showAll: rest.length
+      ? t("socialCardShowAll", { count: formatNumber(everyone.length) })
+      : "",
+  };
 }
 
 /** Up to this many people are all listed; of more, the first MAX_LISTED. */
@@ -369,10 +382,7 @@ export function buildSocialCards(stats, { t, locale }) {
       type: "duel",
       kicker: t("socialCardRankingKicker"),
       title: t("socialCardRankingTitle"),
-      ranking: {
-        label: t("socialCardMessages"),
-        people: rankPeople(stats, { t, formatNumber }),
-      },
+      ...rankPeople(stats, { t, formatNumber }),
       accent: first.color,
     });
   } else if (second) {

@@ -7,7 +7,7 @@
       :subtitle="card.kicker"
     >
       <Share :id="`highlight-${card.id}`" :title="card.title">
-        <HighlightsBody :card="card" />
+        <HighlightsBody :card="{ ...card, open: opened.includes(card.id) }" />
         <!-- On the page the button below says it. -->
         <p
           v-if="card.more"
@@ -22,9 +22,10 @@
       <HighlightsMore
         v-if="card.showAll && !picture"
         :card="card"
-        :chat="chat"
+        :open="opened.includes(card.id)"
         data-html2canvas-ignore
         remove-height-in-html2-canvas
+        @open="opened.push(card.id)"
       />
     </ChartsCard>
   </div>
@@ -47,12 +48,21 @@ export default {
     /** Drawn for a picture (the PDF), where nothing can be tapped. */
     picture: { type: Boolean, default: false },
   },
+  data() {
+    /** The cards that show everyone, by id. */
+    return { opened: [] };
+  },
   computed: {
     cards() {
       return buildSocialCards(socialStatsFor(this.chat), {
         t: this.$t.bind(this),
         locale: this.$i18n.locale,
       }).filter((card) => !this.exclude.includes(card.id));
+    },
+  },
+  watch: {
+    chat() {
+      this.opened = [];
     },
   },
 };

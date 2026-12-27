@@ -203,6 +203,70 @@ test.describe("who talks the most in a group", () => {
   });
 });
 
+test.describe("a big group's ranking", () => {
+  test("shows all 50 on a tap, and Others in the image @mobile", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+      window.__drawn = "";
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+        window.__drawn += text;
+        return fillText.call(this, text, ...rest);
+      };
+    });
+    await page.goto("/");
+    await analyzeChat(page, crowdChat(50));
+
+    const card = page
+      .locator("section", { has: page.locator("#highlight-duel") })
+      .last();
+    await expect(card.getByRole("listitem")).toHaveCount(9);
+    await expect(card.getByText("Others (42)")).toBeVisible();
+    await card.getByRole("button", { name: "Show all (50)" }).click();
+    // Others are listed one by one now, so their sum is gone.
+    await expect(card.getByText("Others (42)")).toBeHidden();
+    await expect(card.getByRole("listitem")).toHaveCount(50);
+    await expect(card.getByRole("listitem").last()).toContainText(/50\s*P50/);
+    await expect(card.getByRole("button", { name: /Show all/ })).toHaveCount(0);
+
+    await page.evaluate(() => (window.__drawn = ""));
+    const download = page.waitForEvent("download");
+    await card.getByRole("button", { name: "Download Results" }).click();
+    expect((await download).suggestedFilename()).toContain("highlight-duel");
+    const drawn = (await page.evaluate(() => window.__drawn)).replace(
+      /\s/g,
+      "",
+    );
+    expect(drawn).toContain("Others(42)");
+    expect(drawn).not.toContain("P9");
+  });
+});
+
+test("the fun facts keep a very long name inside the card @mobile", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await analyzeChat(page, crowdChat(3));
+  const facts = page.locator("#fun-facts");
+  await expect(facts.getByRole("heading").nth(1)).toHaveText(
+    "Maximiliane Konstantinopolskaya-Featherstonehaugh",
+  );
+  // Nothing sticks out, and no name is cut off.
+  expect(
+    await facts.evaluate((el) => {
+      const right = el.getBoundingClientRect().right;
+      return [...el.querySelectorAll("article, article *")].filter(
+        (child) =>
+          child.getBoundingClientRect().right > right + 1 ||
+          (child.scrollWidth > child.clientWidth + 1 &&
+            getComputedStyle(child).display !== "inline"),
+      ).length;
+    }),
+  ).toBe(0);
+});
+
 test.describe("the emoji, word and clock cards of a group", () => {
   const CARDS = ["clock", "emoji", "words"];
   /** The names a card shows: P1, P3 and so on. */
