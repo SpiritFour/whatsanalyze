@@ -1230,6 +1230,8 @@ export default {
   socialCardPerDay: "प्रति दिन",
   socialCardDuelKicker: "मुकाबला",
   socialCardDuelTitle: "कौन ज़्यादा बोलता है?",
+  socialCardRankingKicker: "रैंकिंग",
+  socialCardRankingTitle: "सबसे ज़्यादा कौन बोलता है?",
   socialCardVoiceNotes: "वॉइस नोट्स",
   socialCardClockKicker: "पूरे दिन भर",
   socialCardClockTitle: "रात का उल्लू बनाम सुबह जल्दी उठने वाला",

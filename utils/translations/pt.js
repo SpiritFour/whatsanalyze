@@ -853,6 +853,8 @@ export default {
   socialCardPerDay: "Por dia",
   socialCardDuelKicker: "O duelo",
   socialCardDuelTitle: "Quem fala mais?",
+  socialCardRankingKicker: "O ranking",
+  socialCardRankingTitle: "Quem fala mais?",
   socialCardVoiceNotes: "Áudios",
   socialCardClockKicker: "24 horas por dia",
   socialCardClockTitle: "Coruja vs. madrugador",

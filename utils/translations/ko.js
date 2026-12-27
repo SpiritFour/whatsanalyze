@@ -1215,6 +1215,8 @@ export default {
   socialCardPerDay: "하루 기준",
   socialCardDuelKicker: "대결",
   socialCardDuelTitle: "누가 더 많이 말할까요?",
+  socialCardRankingKicker: "순위",
+  socialCardRankingTitle: "누가 가장 많이 말할까요?",
   socialCardVoiceNotes: "음성 메시지",
   socialCardClockKicker: "하루 종일",
   socialCardClockTitle: "올빼미형 vs. 아침형",

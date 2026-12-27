@@ -6,6 +6,7 @@
 import HighlightsClock from "~/components/highlights/Clock.vue";
 import HighlightsDuel from "~/components/highlights/Duel.vue";
 import HighlightsEmojiPodium from "~/components/highlights/EmojiPodium.vue";
+import HighlightsRanking from "~/components/highlights/Ranking.vue";
 import HighlightsSignatureWords from "~/components/highlights/SignatureWords.vue";
 import HighlightsStats from "~/components/highlights/Stats.vue";
 
@@ -29,6 +30,8 @@ export default {
   },
   computed: {
     bodyComponent() {
+      // The duel of a group: the same card, with everyone in it.
+      if (this.card.ranking) return HighlightsRanking;
       return BODIES[this.card.type] || null;
     },
   },

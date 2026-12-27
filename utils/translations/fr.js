@@ -867,6 +867,8 @@ export default {
   socialCardPerDay: "Par jour",
   socialCardDuelKicker: "Le duel",
   socialCardDuelTitle: "Qui parle le plus ?",
+  socialCardRankingKicker: "Le classement",
+  socialCardRankingTitle: "Qui parle le plus ?",
   socialCardVoiceNotes: "Messages vocaux",
   socialCardClockKicker: "Tout au long du jour",
   socialCardClockTitle: "Couche-tard contre lève-tôt",
