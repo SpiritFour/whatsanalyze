@@ -869,6 +869,16 @@ export const analyticsTools = {
     trackEvent("reply_paste_copy", { has_draft: draft });
   },
 
+  /** The reply was selected and copied by hand, not with the button. */
+  replyPasteCopyManual(draft: boolean) {
+    trackEvent("reply_paste_copy_manual", { has_draft: draft });
+  },
+
+  /** The Copy button was refused the clipboard; once per tap. */
+  replyPasteCopyFailed(draft: boolean) {
+    trackEvent("reply_paste_copy_failed", { has_draft: draft });
+  },
+
   /**
    * What should I reply? with the whole chat: the coach showed an answer,
    * a decline or support resources. Like reply_paste_shown, never the text.
@@ -880,6 +890,16 @@ export const analyticsTools = {
   /** What should I reply? with the whole chat: the reply was copied. */
   replyChatCopy() {
     trackEvent("reply_chat_copy");
+  },
+
+  /** Like reply_paste_copy_manual, with the whole chat. */
+  replyChatCopyManual() {
+    trackEvent("reply_chat_copy_manual");
+  },
+
+  /** Like reply_paste_copy_failed, with the whole chat. */
+  replyChatCopyFailed() {
+    trackEvent("reply_chat_copy_failed");
   },
 
   /** A cited message was opened in the chat view. */

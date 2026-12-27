@@ -345,6 +345,8 @@
         mode="chat"
         @again="send()"
         @copied="analyticsTools.replyChatCopy()"
+        @copied-manual="analyticsTools.replyChatCopyManual()"
+        @copy-failed="analyticsTools.replyChatCopyFailed()"
       />
     </div>
     <p class="coach__note mono-label">

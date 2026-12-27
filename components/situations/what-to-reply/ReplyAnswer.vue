@@ -20,7 +20,7 @@
       :aria-busy="thinking"
     >
       <UiProgress v-if="thinking" class="reply-answer__busy-bar" />
-      <p class="reply-answer__text">{{ reply }}</p>
+      <p ref="text" class="reply-answer__text">{{ reply }}</p>
       <div class="reply-answer__actions">
         <button type="button" class="reply-answer__chip" @click="copy">
           {{
@@ -64,7 +64,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useReplyFor } from "~/composables/useReplyFor";
 import { REPLY_FOR, type ReplyFor } from "~/functions/src/ai/insights";
@@ -77,14 +77,49 @@ const props = defineProps<{
   /** Which mode it is in, for analytics. */
   mode: "paste" | "chat";
 }>();
-const emit = defineEmits<{ again: []; copied: [] }>();
+const emit = defineEmits<{
+  again: [];
+  /** By the button or by hand: at most one of the two per reply shown. */
+  copied: [];
+  "copied-manual": [];
+  "copy-failed": [];
+}>();
 
 const { t } = useI18n();
+const text = ref<HTMLElement | null>(null);
 const copied = ref(false);
+/** This reply's copy is counted already. */
+let counted = false;
 watch(
   () => props.reply,
-  () => (copied.value = false),
+  () => {
+    copied.value = false;
+    counted = false;
+  },
 );
+
+function countCopy(how: "copied" | "copied-manual") {
+  if (counted) return;
+  counted = true;
+  if (how === "copied") emit("copied");
+  else emit("copied-manual");
+}
+
+// On the document: with "select all", or the Copy button focused, the event
+// doesn't come from the reply. offsetParent: not the page's hidden mode.
+function onCopy() {
+  const selection = document.getSelection();
+  if (
+    text.value?.offsetParent &&
+    selection &&
+    !selection.isCollapsed &&
+    selection.containsNode(text.value, true)
+  ) {
+    countCopy("copied-manual");
+  }
+}
+onMounted(() => document.addEventListener("copy", onCopy));
+onBeforeUnmount(() => document.removeEventListener("copy", onCopy));
 
 const replyFor = useReplyFor();
 /** Tapped again, it's unpicked. */
@@ -97,10 +132,12 @@ async function copy() {
   try {
     await navigator.clipboard.writeText(props.reply);
     copied.value = true;
-    emit("copied");
+    countCopy("copied");
   } catch {
     // No clipboard (an old browser, a denied permission): the text is
-    // there to select by hand.
+    // selected, ready to copy by hand.
+    if (text.value) document.getSelection()?.selectAllChildren(text.value);
+    emit("copy-failed");
   }
 }
 </script>

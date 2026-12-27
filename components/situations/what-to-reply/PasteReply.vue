@@ -66,6 +66,8 @@
           mode="paste"
           @again="send"
           @copied="analyticsTools.replyPasteCopy(hasDraft())"
+          @copied-manual="analyticsTools.replyPasteCopyManual(hasDraft())"
+          @copy-failed="analyticsTools.replyPasteCopyFailed(hasDraft())"
         />
         <!-- After the reply: the whole chat once more, in other words than
              the question's (someone who said no just saw those). -->
