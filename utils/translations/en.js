@@ -1244,6 +1244,8 @@ export default {
   socialCardEmojiTitle: "Most used emojis",
   socialCardWordsKicker: "Signature words",
   socialCardWordsTitle: "Words only they use",
+  socialCardShowAll: "Show all ({count})",
+  socialCardMore: "+{count} more",
   lookingFor: "Looking for",
   pdfDownload: "PDF download",
   loadingMedia:

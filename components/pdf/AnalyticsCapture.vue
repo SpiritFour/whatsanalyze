@@ -22,7 +22,7 @@
 
         <!-- Each highlight is a row of its own, like the other cards. -->
         <div data-pdf-split class="pdf-capture__column">
-          <HighlightsSection :chat="chat" :exclude="['overview']" />
+          <HighlightsSection :chat="chat" :exclude="['overview']" picture />
         </div>
 
         <div data-pdf-card="fun-facts">

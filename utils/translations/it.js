@@ -862,6 +862,8 @@ export default {
   socialCardEmojiTitle: "Emoji più usate",
   socialCardWordsKicker: "Parole tipiche",
   socialCardWordsTitle: "Parole che usano solo loro",
+  socialCardShowAll: "Mostra tutti ({count})",
+  socialCardMore: "+{count} altri",
   lookingFor: "Cercando",
   pdfDownload: "Download PDF",
   loadingMedia:

@@ -8,7 +8,24 @@
     >
       <Share :id="`highlight-${card.id}`" :title="card.title">
         <HighlightsBody :card="card" />
+        <!-- On the page the button below says it. -->
+        <p
+          v-if="card.more"
+          class="wa-scope m-0 mt-5 text-sm text-wa-ink-faint"
+          :class="{
+            'only-visible-to-html2canvas': card.showAll && !picture,
+          }"
+        >
+          {{ card.more }}
+        </p>
       </Share>
+      <HighlightsMore
+        v-if="card.showAll && !picture"
+        :card="card"
+        :chat="chat"
+        data-html2canvas-ignore
+        remove-height-in-html2-canvas
+      />
     </ChartsCard>
   </div>
 </template>
@@ -27,6 +44,8 @@ export default {
     chat: { type: Object, required: true },
     // The overview duplicates ChartsTextStats above it on the results page.
     exclude: { type: Array, default: () => [] },
+    /** Drawn for a picture (the PDF), where nothing can be tapped. */
+    picture: { type: Boolean, default: false },
   },
   computed: {
     cards() {

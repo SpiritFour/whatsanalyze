@@ -229,6 +229,9 @@ export default {
               if (clonedDoc.body) {
                 clonedDoc.body.style.backgroundColor = "#ffffff";
               }
+              clonedDoc
+                .querySelectorAll(".only-visible-to-html2canvas")
+                .forEach((el) => (el.style.display = "block"));
             },
           });
           return this.createBrandedChartCanvas(

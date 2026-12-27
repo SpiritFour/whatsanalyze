@@ -1159,6 +1159,8 @@ export default {
   socialCardEmojiTitle: "最常用的表情符號",
   socialCardWordsKicker: "招牌用語",
   socialCardWordsTitle: "只有他們會用的字詞",
+  socialCardShowAll: "顯示全部（{count}）",
+  socialCardMore: "還有 {count} 人",
   lookingFor: "正在尋找",
   pdfDownload: "PDF 下載",
   loadingMedia:

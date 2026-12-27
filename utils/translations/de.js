@@ -1268,6 +1268,8 @@ export default {
   socialCardEmojiTitle: "Meistgenutzte Emojis",
   socialCardWordsKicker: "Typische Wörter",
   socialCardWordsTitle: "Wörter, die nur sie nutzen",
+  socialCardShowAll: "Alle anzeigen ({count})",
+  socialCardMore: "+{count} weitere",
   lookingFor: "Suche nach",
   pdfDownload: "PDF-Download",
   loadingMedia:

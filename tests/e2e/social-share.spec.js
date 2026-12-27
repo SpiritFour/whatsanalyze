@@ -22,7 +22,9 @@ const crowdChat = (size) => {
         i === 1
           ? "Maximiliane Konstantinopolskaya-Featherstonehaugh"
           : `P${i + 1}`;
-      lines.push(`${stamp}, 10:${10 + i} - ${name}: hi all`);
+      lines.push(
+        `${stamp}, 10:${10 + i} - ${name}: hi 😂 ${name.toLowerCase()}word`,
+      );
     }
   }
   return {
@@ -157,6 +159,101 @@ test.describe("who talks the most in a group", () => {
     await expect(link).toBeVisible();
     await otherPerson.goto((await link.textContent()).trim());
     await check(otherPerson);
+  });
+});
+
+test.describe("the emoji, word and clock cards of a group", () => {
+  const CARDS = ["clock", "emoji", "words"];
+  /** The names a card shows: P1, P3 and so on. */
+  const namesOn = async (card) =>
+    new Set((await card.innerText()).match(/\bP\d+\b/g));
+
+  test("show all 50 on a tap, and count the rest elsewhere @mobile", async ({
+    page,
+    otherPerson,
+  }) => {
+    const docs = await stubShareStore(page.context());
+    await stubShareStore(otherPerson.context(), docs);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+      window.__drawn = "";
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+        window.__drawn += text;
+        return fillText.call(this, text, ...rest);
+      };
+    });
+    await page.goto("/");
+    await analyzeChat(page, crowdChat(50));
+
+    for (const id of CARDS) {
+      const card = page
+        .locator("section", {
+          has: page.locator(`#highlight-${id}`),
+        })
+        .last();
+      await expect(card.getByText("+42 more")).toBeHidden();
+      // P2 goes by a long name.
+      expect((await namesOn(card)).size).toBe(7);
+      await card.getByRole("button", { name: "Show all (50)" }).click();
+      await expect.poll(async () => (await namesOn(card)).size).toBe(49);
+      await expect(card.getByRole("button", { name: /Show all/ })).toHaveCount(
+        0,
+      );
+      expect(
+        await card.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(0);
+
+      // The image has eight and says how many more, also when all are open.
+      await page.evaluate(() => (window.__drawn = ""));
+      const download = page.waitForEvent("download");
+      await card.getByRole("button", { name: "Download Results" }).click();
+      expect((await download).suggestedFilename()).toContain(`highlight-${id}`);
+      const drawn = (await page.evaluate(() => window.__drawn)).replace(
+        /\s/g,
+        "",
+      );
+      expect(drawn).toContain("P8");
+      expect(drawn).not.toContain("P9");
+      expect(drawn).toContain("+42more");
+      expect(drawn).not.toContain("Showall");
+    }
+
+    await page.getByRole("button", { name: "Create link and copy" }).click();
+    const link = page.getByText(/\/s\/?#\S+$/);
+    await expect(link).toBeVisible();
+    await otherPerson.goto((await link.textContent()).trim());
+    for (const id of CARDS) {
+      const card = otherPerson.locator(`#highlight-${id}`);
+      await expect(card.getByText("+42 more")).toBeVisible();
+      expect((await namesOn(card)).size).toBe(7);
+    }
+    await expect(
+      otherPerson.getByRole("button", { name: /Show all/ }),
+    ).toHaveCount(0);
+  });
+
+  test("count the rest in the PDF's cards, where nothing opens", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page, crowdChat(50));
+    // Near the download section the PDF's cards are drawn, off screen.
+    await page.locator("#payButton").scrollIntoViewIfNeeded();
+    const cards = page.locator("[data-pdf-split]");
+    await expect(cards.getByText("+42 more")).toHaveCount(CARDS.length);
+    for (const line of await cards.getByText("+42 more").all())
+      await expect(line).toBeVisible();
+    await expect(cards.getByText(/^Show all/)).toHaveCount(0);
+  });
+
+  test("show a group of eight without a button", async ({ page }) => {
+    await page.goto("/");
+    await analyzeChat(page, crowdChat(8));
+    for (const id of CARDS)
+      expect((await namesOn(page.locator(`#highlight-${id}`))).size).toBe(7);
+    await expect(page.getByRole("button", { name: /Show all/ })).toHaveCount(0);
+    await expect(page.getByText(/^\+\d+ more$/)).toHaveCount(0);
   });
 });
 
