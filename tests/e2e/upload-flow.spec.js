@@ -101,13 +101,14 @@ test.describe("the upload flow", () => {
       mimeType: "application/octet-stream",
       buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46]),
     });
-    await expect(box(page)).toContainText("Wrong file format!");
+    await expect(box(page)).toContainText("That's a photo or screenshot");
     const events = await gaEvents(page);
     expect(
       events.find((e) => e.name === "file_parsed_error").params,
     ).toMatchObject({
       error_code: "unsupported_file_type",
       file_type: "none|octet-stream|binary",
+      reason: "photo",
     });
     expect(JSON.stringify(events)).not.toContain("IMG-2026");
   });
@@ -235,7 +236,7 @@ test.describe("the upload flow", () => {
         mimeType: "application/zip",
         buffer: Buffer.from("PK\u0003\u0004 not really a zip"),
       });
-    await expect(box(page)).toContainText("Wrong file format!");
+    await expect(box(page)).toContainText("This ZIP file can't be opened.");
     await box(page)
       .getByRole("button", { name: /See how to export it/ })
       .click();

@@ -13,6 +13,7 @@
     library-source="wrapped"
     :loading="isLoading"
     :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"
+    :problem="problem"
     :messenger="messenger.id"
     :offer-sample="!inPlace"
     :flow-only="inPlace"
@@ -44,7 +45,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from "vue";
+import { ref, shallowRef, watch } from "vue";
 import {
   messengerQuery,
   type getSupportedMessenger,
@@ -81,6 +82,7 @@ import {
   firstLineShape,
   withRecognizedName,
 } from "~/utils/fileKind";
+import { wrongFileOf, type WrongFile } from "~/utils/wrongFile";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { useWrappedSample } from "~/composables/useWrappedSample";
 import type { AiCardKind } from "~/utils/wrapped/aiCards";
@@ -113,6 +115,8 @@ const { result, isLoading, me } = storeToRefs(statsStore);
 const { loadSample, sampleFailed } = useWrappedSample();
 /** An upload or saved chat that didn't open: said, not just logged. */
 const openFailed = ref("");
+/** What was picked instead of a chat, where it shows (utils/wrongFile.js). */
+const problem = shallowRef<WrongFile | null>(null);
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
 const showPaywall = ref(false);
 
@@ -132,8 +136,9 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       ? await asZipIfNamedAsText(await withRecognizedName(files[0]))
       : files[0];
   // Why it failed, with what kind of file it was (never its name), and for
-  // a text file that held no chat, its first line's shape.
-  const reportFailure = (code: string) =>
+  // a text file that held no chat, its first line's shape; otherwise what
+  // was picked instead of a chat.
+  const reportFailure = (code: string, kind?: string) =>
     Promise.all([
       describeFileForAnalytics(files.length === 1 ? file : null),
       code === "no_messages" && files.length === 1
@@ -144,7 +149,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       .then(([fileType, shape]) =>
         analyticsChat.parsedError(code, fileType, {
           from: method,
-          reason: shape,
+          reason: shape ?? kind,
         }),
       );
   const isFreeUpload = !isSubscriptionValid.value;
@@ -163,6 +168,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
 
   statsStore.$reset();
   openFailed.value = "";
+  problem.value = null;
   isLoading.value = true;
 
   // A new story: the last one's chat is not its picture's.
@@ -193,6 +199,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       // Not a chat export: say so, and leave today's free analysis unused.
       result.value = undefined;
       void reportFailure("no_messages");
+      problem.value = await wrongFileOf(new Error("no_messages"), files);
       openFailed.value = t("upload.openFailed");
       return;
     }
@@ -219,7 +226,9 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
-    void reportFailure(uploadErrorCode(err));
+    const wrong = await wrongFileOf(err, files);
+    void reportFailure(uploadErrorCode(err), wrong?.kind);
+    problem.value = wrong;
     openFailed.value = t(
       (err as Error)?.message === META_JSON_REQUIRED
         ? "metaJsonRequired"
@@ -244,6 +253,7 @@ function openResults(messenger?: Messenger) {
 async function openSample(from: "button" | "cards", card?: AiCardKind) {
   if (isLoading.value) return;
   openFailed.value = "";
+  problem.value = null;
   if (await loadSample(from, card)) openResults();
 }
 
@@ -334,6 +344,7 @@ async function openSaved(opened: OpenedChat) {
 
   statsStore.$reset();
   openFailed.value = "";
+  problem.value = null;
   isLoading.value = true;
   try {
     result.value = (await sendMessages(opened.messages)) ?? undefined;

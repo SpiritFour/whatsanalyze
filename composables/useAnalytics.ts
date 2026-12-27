@@ -983,10 +983,12 @@ export const analyticsTools = {
     trackEvent("ai_share_converted", { ai_mode: mode, ai_question: question });
   },
 
-  error(toolName: string, errorCode: string) {
+  /** `reason`: what was picked instead of a chat (utils/wrongFile.js). */
+  error(toolName: string, errorCode: string, reason?: string) {
     trackEvent("tool_error", {
       tool_name: toolName,
       error_code: errorCode,
+      reason,
     });
   },
 
@@ -1550,8 +1552,8 @@ export const analyticsSite = {
       from_step?: number;
       /** Where the sample was opened: the box, the export steps or the upload step. */
       from?: "box" | "steps" | "upload";
-      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, or a drop on it. */
-      entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
+      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, "Pick another file" after a wrong one, or a drop on it. */
+      entry?: "flow" | "direct" | "box_icon" | "box_space" | "retry" | "drop";
       /** For "chosen": a file picker or a drop. */
       method?: "picker" | "drop";
       /** For "open": opened over a shared Wrapped by "Make your own Wrapped". */

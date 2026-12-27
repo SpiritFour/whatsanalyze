@@ -1343,6 +1343,24 @@ export default {
     "在 Facebook、Messenger 或 Instagram 中請求匯出時，請選擇 JSON，然後開啟 JSON 檔案或 ZIP。",
   telegramJsonRequired:
     "在 Telegram Desktop 中選擇「機器可讀取的 JSON」，然後上傳 result.json 或壓縮的匯出資料夾。",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "這是照片或螢幕截圖，不是聊天檔案。",
+    video: "這是影片，不是聊天檔案。",
+    audio: "這是音訊檔，不是聊天檔案。",
+    pdf: "這是 PDF，不是聊天檔案。",
+    metaHtml: "這份匯出檔是 HTML 格式，我們需要 JSON。",
+    metaHtmlNext:
+      "請重新匯出：「匯出你的資訊」→「建立匯出檔案」→「匯出到裝置」。開始匯出前，請將格式設為 JSON，不要選 HTML。",
+    brokenZip: "無法開啟這個 ZIP 檔，檔案可能不完整。",
+    brokenZipNext: "請再匯出一次聊天，等檔案完全儲存後，再到這裡選擇。",
+    noChatZip: "這個 ZIP 檔裡沒有聊天。",
+    nextWhatsapp:
+      "在 WhatsApp 開啟聊天，選擇「匯出聊天」，儲存檔案後在這裡選擇。",
+    next: "從 {messenger} 匯出聊天，儲存檔案後在這裡選擇。",
+    showSteps: "看看怎麼匯出",
+    pickAnother: "選擇其他檔案",
+  },
   toolDropzone: {
     localEngine: "本機引擎",
     zeroCloud: "零雲端傳輸",
@@ -1384,6 +1402,8 @@ export default {
         phone: "在手機上",
         computer: "在電腦上",
       },
+      jsonFormat:
+        "請將格式設為 JSON，不要選 HTML。我們無法開啟 HTML 匯出檔，重新匯出可能需要好幾天。",
       guides: {
         signal: {
           iphone: [
@@ -1416,8 +1436,8 @@ export default {
           any: [
             "在 Facebook 的設定中開啟「帳號中心」，或在瀏覽器前往 accountscenter.facebook.com。",
             "選擇「你的資訊和權限」→「匯出你的資訊」。部分帳號會顯示「下載你的資訊」。",
-            "選擇你的 Facebook 個人檔案，然後選擇「匯出到裝置」。",
-            "勾選「訊息」，選擇日期範圍，並將格式設為 JSON。開始匯出。",
+            "選擇「建立匯出檔案」、你的 Facebook 個人檔案，然後選擇「匯出到裝置」。",
+            "勾選「訊息」並選擇日期範圍，將格式設為 JSON，不要選 HTML。然後選擇「開始匯出」。",
             "Facebook 會準備檔案，完成後通知你，可能需要一段時間。之後下載 ZIP 檔。",
             "回到這裡，選擇 ZIP 檔，再選擇對話。",
           ],
@@ -1426,8 +1446,8 @@ export default {
           any: [
             "在 Instagram 開啟你的個人檔案，點選 ☰ 並開啟「帳號中心」，或在瀏覽器前往 accountscenter.instagram.com。",
             "選擇「你的資訊和權限」→「匯出你的資訊」。部分帳號會顯示「下載你的資訊」。",
-            "選擇你的 Instagram 個人檔案，然後選擇「匯出到裝置」。",
-            "勾選「訊息」，選擇日期範圍，並將格式設為 JSON。開始匯出。",
+            "選擇「建立匯出檔案」、你的 Instagram 個人檔案，然後選擇「匯出到裝置」。",
+            "勾選「訊息」並選擇日期範圍，將格式設為 JSON，不要選 HTML。然後選擇「開始匯出」。",
             "Instagram 會準備檔案，完成後通知你，可能需要一段時間。之後下載 ZIP 檔。",
             "回到這裡，選擇 ZIP 檔，再選擇對話。",
           ],

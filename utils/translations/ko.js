@@ -1418,6 +1418,25 @@ export default {
     "Facebook, Messenger 또는 Instagram에서 내보내기를 요청할 때 JSON을 선택한 다음, JSON 파일 또는 ZIP을 여세요.",
   telegramJsonRequired:
     "Telegram Desktop에서 기계 판독 가능 JSON(Machine-readable JSON)을 선택하고 result.json 또는 압축된 내보내기 폴더를 업로드하세요.",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "채팅 파일이 아니라 사진이나 스크린샷이에요.",
+    video: "채팅 파일이 아니라 동영상이에요.",
+    audio: "채팅 파일이 아니라 오디오 파일이에요.",
+    pdf: "채팅 파일이 아니라 PDF예요.",
+    metaHtml: "이 파일은 HTML 형식이에요. JSON 형식이 필요해요.",
+    metaHtmlNext:
+      "다시 요청해 주세요: 내 정보 내보내기 → 내보내기 만들기 → 기기로 내보내기. 시작하기 전에 형식을 HTML이 아닌 JSON으로 설정하세요.",
+    brokenZip: "이 ZIP 파일을 열 수 없어요. 파일이 완전하지 않을 수 있어요.",
+    brokenZipNext:
+      "채팅을 다시 내보내고, 파일이 끝까지 저장된 뒤 여기에서 선택하세요.",
+    noChatZip: "이 ZIP 파일에는 채팅이 없어요.",
+    nextWhatsapp:
+      "WhatsApp에서 채팅을 열고 채팅 내보내기를 선택해 파일을 저장한 뒤 여기에서 선택하세요.",
+    next: "{messenger}에서 채팅을 내보내 파일을 저장한 뒤 여기에서 선택하세요.",
+    showSteps: "내보내는 방법 보기",
+    pickAnother: "다른 파일 선택",
+  },
   toolDropzone: {
     localEngine: "로컬 클라이언트 엔진",
     zeroCloud: "클라우드 전송 제로",
@@ -1463,6 +1482,8 @@ export default {
         phone: "휴대폰에서",
         computer: "컴퓨터에서",
       },
+      jsonFormat:
+        "형식을 HTML이 아닌 JSON으로 설정하세요. HTML 파일은 열 수 없고, 다시 요청하면 며칠이 걸릴 수 있어요.",
       guides: {
         signal: {
           iphone: [
@@ -1494,9 +1515,9 @@ export default {
         facebook: {
           any: [
             "Facebook 설정에서 계정 센터를 열거나, 브라우저에서 accountscenter.facebook.com을 여세요.",
-            "회원님의 정보 및 권한 → 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
-            "Facebook 프로필을 고른 뒤 기기로 내보내기를 선택하세요.",
-            "메시지를 고르고 날짜 범위를 정한 뒤 형식을 JSON으로 설정하세요. 내보내기를 시작하세요.",
+            "내 정보 및 권한 → 내 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
+            "내보내기 만들기를 고르고 Facebook 프로필을 선택한 뒤 기기로 내보내기를 선택하세요.",
+            "메시지와 날짜 범위를 고르고 형식을 HTML이 아닌 JSON으로 설정하세요. 그다음 내보내기 시작을 누르세요.",
             "Facebook이 파일을 준비하고 준비되면 알려 줘요. 시간이 걸릴 수 있어요. 그다음 ZIP을 내려받으세요.",
             "이 페이지로 돌아와 ZIP을 고르고 대화를 고르세요.",
           ],
@@ -1504,9 +1525,9 @@ export default {
         instagram: {
           any: [
             "Instagram에서 프로필을 열고 ☰를 탭한 뒤 계정 센터를 열거나, 브라우저에서 accountscenter.instagram.com을 여세요.",
-            "회원님의 정보 및 권한 → 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
-            "Instagram 프로필을 고른 뒤 기기로 내보내기를 선택하세요.",
-            "메시지를 고르고 날짜 범위를 정한 뒤 형식을 JSON으로 설정하세요. 내보내기를 시작하세요.",
+            "내 정보 및 권한 → 내 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
+            "내보내기 만들기를 고르고 Instagram 프로필을 선택한 뒤 기기로 내보내기를 선택하세요.",
+            "메시지와 날짜 범위를 고르고 형식을 HTML이 아닌 JSON으로 설정하세요. 그다음 내보내기 시작을 누르세요.",
             "Instagram이 파일을 준비하고 준비되면 알려 줘요. 시간이 걸릴 수 있어요. 그다음 ZIP을 내려받으세요.",
             "이 페이지로 돌아와 ZIP을 고르고 대화를 고르세요.",
           ],

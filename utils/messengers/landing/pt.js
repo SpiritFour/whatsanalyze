@@ -28,7 +28,7 @@ export default {
     ],
     meta: [
       "Abra a Central de Contas no {messenger} e escolha Suas informações e permissões → Exportar suas informações.",
-      "Escolha seu perfil do {messenger}, exporte para seu dispositivo e inclua Mensagens. Escolha o período e o formato JSON.",
+      "Escolha seu perfil do {messenger}, exporte para seu dispositivo e inclua Mensagens. Escolha o período e o formato JSON, não HTML.",
       "Abra o ZIP baixado e escolha uma conversa. Mantenha o ZIP com suas pastas para incluir fotos e áudio.",
     ],
     line: [

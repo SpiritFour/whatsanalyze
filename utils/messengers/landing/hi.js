@@ -28,7 +28,7 @@ export default {
     ],
     meta: [
       "{messenger} में Accounts Center खोलें, फिर Your information and permissions → Export your information चुनें।",
-      "अपनी {messenger} प्रोफ़ाइल चुनें, अपने डिवाइस पर एक्सपोर्ट करें, और Messages चुनें। तारीख की सीमा तय करें और JSON चुनें।",
+      "अपनी {messenger} प्रोफ़ाइल चुनें, अपने डिवाइस पर एक्सपोर्ट करें, और Messages चुनें। तारीख की सीमा तय करें और HTML नहीं, JSON चुनें।",
       "डाउनलोड की गई ZIP खोलें और एक बातचीत चुनें। फ़ोटो और ऑडियो शामिल रखने के लिए ZIP और उसके फ़ोल्डर सुरक्षित रखें।",
     ],
     line: [
