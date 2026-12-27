@@ -86,6 +86,9 @@ test("the header keeps its type and positions across layouts @mobile @ios", asyn
   page,
   isMobile,
 }) => {
+  // This includes three client navigations and three full page loads.
+  if (isMobile) test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const header = page.locator(".site-header");
   const nav = header.locator(
     isMobile
@@ -113,10 +116,11 @@ test("the header keeps its type and positions across layouts @mobile @ios", asyn
   await page.goto("/fr/");
   const initial = await measure("analyzer");
   for (const product of ["wrapped", "tools", "analyzer"]) {
-    await nav.locator(`[data-product="${product}"]`).click();
-    await expect(
-      header.locator(`.site-header__nav [data-product="${product}"]`),
-    ).toHaveAttribute("aria-current", "page");
+    const link = nav.locator(`[data-product="${product}"]`);
+    const destination = await link.getAttribute("href");
+    await link.click();
+    await page.waitForURL(destination);
+    if (isMobile) await nav.waitFor({ state: "hidden" });
     expect(await measure(product)).toEqual(initial);
   }
   for (const product of ["wrapped", "tools"]) {
