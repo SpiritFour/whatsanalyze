@@ -1020,6 +1020,18 @@ export default {
     previewFree: "Gratis, 100% privato sul tuo dispositivo.",
     previewText:
       "Messaggi per ora, quota di conversazione, nuvole di parole, curiosità e altro.",
+    statsHowTitle: "Le statistiche della tua chat senza caricarla",
+    statsHowText:
+      "Il tuo browser legge il file e fa tutti i calcoli. La tua chat resta sul tuo dispositivo.",
+    statsHow1Title: "Calcolato sul tuo dispositivo",
+    statsHow1Text:
+      "La tua chat viene aperta e analizzata direttamente nel browser. Per le statistiche non la legge nessun server e nessuna IA.",
+    statsHow2Title: "Tutti i grafici gratis",
+    statsHow2Text:
+      "Chi scrive di più, quando scrivete, le vostre parole ed emoji, curiosità e altro. Senza account.",
+    statsHow3Title: "Per ogni chat",
+    statsHow3Text:
+      "Coppie, migliori amici, famiglia o gruppi, da WhatsApp, Instagram, Telegram e altre app di messaggistica.",
     wrappedEyebrow: "Novità di quest'anno",
     pdfEyebrow: "Esportazione PDF",
     pdfText:

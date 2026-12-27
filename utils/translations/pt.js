@@ -1023,6 +1023,18 @@ export default {
     previewFree: "Grátis, 100% privado no seu dispositivo.",
     previewText:
       "Mensagens por hora, partilha da conversa, nuvens de palavras, curiosidades e muito mais.",
+    statsHowTitle: "Estatísticas da sua conversa sem a enviar",
+    statsHowText:
+      "O seu navegador lê o ficheiro e faz todas as contas. A sua conversa fica no seu dispositivo.",
+    statsHow1Title: "Calculado no seu dispositivo",
+    statsHow1Text:
+      "A sua conversa é aberta e analisada diretamente no navegador. Para as estatísticas, nenhum servidor e nenhuma IA a lê.",
+    statsHow2Title: "Todos os gráficos grátis",
+    statsHow2Text:
+      "Quem escreve mais, quando escrevem, as vossas palavras e emojis, curiosidades e muito mais. Sem precisar de conta.",
+    statsHow3Title: "Para qualquer conversa",
+    statsHow3Text:
+      "Casais, melhores amigos, família ou grupos, do WhatsApp, Instagram, Telegram e outras apps de mensagens.",
     wrappedEyebrow: "Novo este ano",
     pdfEyebrow: "Exportação em PDF",
     pdfText:

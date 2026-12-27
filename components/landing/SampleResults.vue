@@ -20,7 +20,10 @@
         ><br />
         {{ t("aiExamples.text") }}
       </p>
-      <AiExamples @own-chat="emit('ownChat', $event)" />
+      <AiExamples
+        @own-chat="emit('ownChat', $event)"
+        @picked="emit('picked', $event)"
+      />
     </div>
     <div
       v-show="tab === 'statistics'"
@@ -94,6 +97,9 @@ import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 const emit = defineEmits<{
   /** Their own chat, with this question; without one, for its statistics. */
   ownChat: [question?: string];
+  /** Another tab is open, or another example picked in the AI's. */
+  tab: [tab: ResultsTab];
+  picked: [question: string];
 }>();
 const { t } = useI18n();
 
@@ -109,6 +115,7 @@ const track = (type: "example_open" | "own_chat") =>
 
 function openTab(id: ResultsTab) {
   tab.value = id;
+  emit("tab", id);
   analyticsTools.ctaClick(
     "ai_examples",
     id === "ai" ? "tab_ai" : "tab_statistics",

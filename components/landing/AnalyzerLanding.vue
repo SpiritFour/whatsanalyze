@@ -143,8 +143,19 @@
         <LazyLandingSampleResults
           :hydrate-on-visible="{ rootMargin: '200px' }"
           @own-chat="askOwnChat"
+          @tab="sampleTab = $event"
+          @picked="samplePicked = $event"
         />
       </LandingSection>
+      <!-- For the tab open above, and its button starts what that one would -->
+      <AiHowItWorks
+        v-if="!useLandingCopy"
+        cta
+        :statistics="sampleTab === 'statistics'"
+        @own-chat="
+          askOwnChat(sampleTab === 'statistics' ? undefined : samplePicked)
+        "
+      />
 
       <!-- Wrapped season (WRAPPED_HOME_PROMO in config/wrapped.js) -->
       <LandingSection
@@ -245,8 +256,6 @@
           </NuxtLink>
         </p>
       </LandingSection>
-
-      <LazyAiHowItWorks v-if="!useLandingCopy" hydrate-on-visible />
 
       <LandingSection
         v-if="!useLandingCopy"
@@ -454,6 +463,9 @@ export default {
       // chat on screen was for: its results open on the AI tab with it.
       nextAsk: undefined,
       ask: undefined,
+      // What the sample above shows: its tab, and the AI example picked.
+      sampleTab: "ai",
+      samplePicked: "into",
       // On the way to a tool: the results here are not built.
       leaving: false,
       chat: undefined,

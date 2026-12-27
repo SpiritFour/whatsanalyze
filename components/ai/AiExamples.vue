@@ -131,6 +131,8 @@ const AiReport = defineAsyncComponent(() =>
 const emit = defineEmits<{
   /** Their own chat, with this question. */
   ownChat: [question: string];
+  /** Another example is on screen. */
+  picked: [question: string];
 }>();
 
 /** In the order of the results' Ask AI card (AskAiCard), most asked first. */
@@ -173,6 +175,7 @@ function pick(id: string) {
     analyticsTools.ctaClick("ai_examples", "example", null, id);
   } else if (!failed.value) return;
   question.value = id;
+  emit("picked", id);
   void load();
 }
 

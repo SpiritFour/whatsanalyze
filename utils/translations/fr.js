@@ -1037,6 +1037,18 @@ export default {
     previewFree: "Gratuit, 100 % privé sur votre appareil.",
     previewText:
       "Messages par heure, temps de parole, nuages de mots, anecdotes et plus encore.",
+    statsHowTitle: "Les statistiques de votre conversation, sans l'envoyer",
+    statsHowText:
+      "Votre navigateur lit le fichier et fait tous les calculs. Votre conversation reste sur votre appareil.",
+    statsHow1Title: "Calculé sur votre appareil",
+    statsHow1Text:
+      "Votre conversation est ouverte et analysée directement dans votre navigateur. Pour les statistiques, aucun serveur et aucune IA ne la lit.",
+    statsHow2Title: "Tous les graphiques gratuits",
+    statsHow2Text:
+      "Qui écrit le plus, à quels moments, vos mots et emojis, des anecdotes et plus encore. Sans compte.",
+    statsHow3Title: "Pour toutes les conversations",
+    statsHow3Text:
+      "Couples, meilleurs amis, famille ou groupes, depuis WhatsApp, Instagram, Telegram et d'autres messageries.",
     wrappedEyebrow: "Nouveau cette année",
     pdfEyebrow: "Export PDF",
     pdfText:

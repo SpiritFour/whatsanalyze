@@ -1303,6 +1303,18 @@ export default {
     previewTitle: "這些圖表訴說你的故事",
     previewFree: "免費，在你的裝置上 100% 私密。",
     previewText: "每小時訊息數、發言佔比、文字雲、有趣事實等等。",
+    statsHowTitle: "不必上傳聊天，也能看聊天統計",
+    statsHowText:
+      "你的瀏覽器會讀取檔案並完成所有計算。聊天內容會留在你的裝置上。",
+    statsHow1Title: "在你的裝置上計算",
+    statsHow1Text:
+      "聊天會直接在你的瀏覽器中開啟並計算。統計過程中，沒有伺服器或 AI 會讀取它。",
+    statsHow2Title: "所有圖表免費",
+    statsHow2Text:
+      "誰寫得最多、什麼時候聊天、你們的用詞與表情符號、有趣事實等等。不需要帳號。",
+    statsHow3Title: "適用於任何聊天",
+    statsHow3Text:
+      "情侶、好友、家人或群組，支援 WhatsApp、Instagram、Telegram 和其他通訊軟體。",
     wrappedEyebrow: "今年新推出",
     pdfEyebrow: "PDF 匯出",
     pdfText:

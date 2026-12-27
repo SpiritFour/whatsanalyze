@@ -1400,6 +1400,18 @@ export default {
     previewFree: "無料、お使いのデバイス上で100%プライベート。",
     previewText:
       "1時間ごとのメッセージ数、発言の割合、ワードクラウド、面白い事実など。",
+    statsHowTitle: "チャットをアップロードせずに統計を見る",
+    statsHowText:
+      "ブラウザがファイルを読み、すべてを集計します。チャットはあなたのデバイスに残ります。",
+    statsHow1Title: "デバイス上で集計",
+    statsHow1Text:
+      "チャットはブラウザ内で開かれ、集計されます。統計のためにサーバーやAIがチャットを読むことはありません。",
+    statsHow2Title: "すべてのグラフが無料",
+    statsHow2Text:
+      "誰が一番書いているか、いつ書いているか、よく使う言葉や絵文字、面白い事実など。アカウントは不要です。",
+    statsHow3Title: "どんなチャットにも",
+    statsHow3Text:
+      "カップル、親友、家族、グループ。WhatsApp、Instagram、Telegramなどのメッセンジャーに対応しています。",
     wrappedEyebrow: "今年の新機能",
     pdfEyebrow: "PDFエクスポート",
     pdfText:

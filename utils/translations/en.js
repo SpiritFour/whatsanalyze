@@ -1400,6 +1400,18 @@ export default {
     previewFree: "Free, 100% private on your device.",
     previewText:
       "Messages per hour, share of speech, word clouds, fun facts and more.",
+    statsHowTitle: "Chat statistics without uploading your chat",
+    statsHowText:
+      "Your browser reads the file and does all the counting. Your chat stays on your device.",
+    statsHow1Title: "Counted on your device",
+    statsHow1Text:
+      "Your chat is opened and counted right in your browser. No server and no AI reads it for the statistics.",
+    statsHow2Title: "All charts for free",
+    statsHow2Text:
+      "Who writes most, when you write, your words and emojis, fun facts and more. No account needed.",
+    statsHow3Title: "Made for any chat",
+    statsHow3Text:
+      "Couples, best friends, family or groups, from WhatsApp, Instagram, Telegram and other messengers.",
     wrappedEyebrow: "New This Year",
     pdfEyebrow: "PDF Export",
     pdfText:

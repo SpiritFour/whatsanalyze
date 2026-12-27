@@ -1378,6 +1378,18 @@ export default {
     previewFree: "무료, 내 기기에서 100% 비공개.",
     previewText:
       "시간당 메시지 수, 발언 비율, 워드 클라우드, 재미있는 사실 등을 보여 드려요.",
+    statsHowTitle: "채팅을 업로드하지 않고 보는 채팅 통계",
+    statsHowText:
+      "브라우저가 파일을 읽고 모든 것을 계산해요. 채팅은 내 기기에 그대로 남아요.",
+    statsHow1Title: "기기에서 계산",
+    statsHow1Text:
+      "채팅은 브라우저에서 바로 열리고 계산돼요. 통계를 위해 서버나 AI가 채팅을 읽지 않아요.",
+    statsHow2Title: "모든 차트 무료",
+    statsHow2Text:
+      "누가 가장 많이 쓰는지, 언제 쓰는지, 자주 쓰는 단어와 이모지, 재미있는 사실 등을 볼 수 있어요. 계정은 필요 없어요.",
+    statsHow3Title: "어떤 채팅이든",
+    statsHow3Text:
+      "커플, 친한 친구, 가족, 그룹 채팅까지. WhatsApp, Instagram, Telegram 등 여러 메신저를 지원해요.",
     wrappedEyebrow: "올해의 새 기능",
     pdfEyebrow: "PDF 내보내기",
     pdfText:

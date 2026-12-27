@@ -177,14 +177,59 @@ for (const route of ["/", "/tools/ai-chat-analyzer/"]) {
       }),
     ).toBeVisible();
     await expect(how).toContainText("Anonymized on your device");
-    if (route === "/") {
-      // Right below the export guide.
-      await expect(
-        page.locator("#export-guide + [data-testid=ai-how]"),
-      ).toHaveCount(1);
-    }
   });
 }
+
+test("how it works is below the sample, for the tab open there @mobile", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#ai-examples + [data-testid=ai-how]")).toHaveCount(
+    1,
+  );
+  await page.locator("#ai-examples").scrollIntoViewIfNeeded();
+  await expect(page.locator("#ai-examples .vibe-pill")).toBeVisible();
+  await page.getByTestId("sample-tab-statistics").click();
+  const how = page.locator("#ai-examples + [data-testid=statistics-how]");
+  await expect(how).toContainText(
+    "Chat statistics without uploading your chat",
+  );
+  await expect(page.getByTestId("ai-how")).toHaveCount(0);
+
+  await how.getByTestId("how-own").click();
+  await uploadInFlow(page);
+  await expect(page.getByTestId("results-tab-statistics")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  expect(
+    (await gaEvents(page)).some(
+      ({ name, params }) =>
+        name === "tool_cta_click" &&
+        params.cta_type === "own_chat" &&
+        params.from === "how_statistics",
+    ),
+  ).toBe(true);
+});
+
+test("the AI's how it works asks the example's question of their own chat", async ({
+  page,
+}) => {
+  await stubCallable(page, "analyzeChatAi", PREVIEW);
+  await page.goto("/");
+  await page.locator("#ai-examples").scrollIntoViewIfNeeded();
+  await expect(page.locator("#ai-examples .vibe-pill")).toBeVisible();
+  await page.getByTestId("ai-example-better").click();
+  await page.getByTestId("ai-how").getByTestId("how-own").click();
+  await uploadInFlow(page);
+  await expect(page.getByTestId("results-tab-ai")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.locator("#ai-cloud")).toContainText(
+    "How could we communicate better?",
+  );
+});
 
 test("an example's question goes to the visitor's own chat, in the AI tab", async ({
   page,

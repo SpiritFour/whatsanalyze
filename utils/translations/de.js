@@ -1424,6 +1424,18 @@ export default {
     previewFree: "Kostenlos, 100 % privat auf deinem Gerät.",
     previewText:
       "Nachrichten pro Stunde, Redeanteile, Wortwolken, Fun Facts und mehr.",
+    statsHowTitle: "Chat-Statistiken, ohne deinen Chat hochzuladen",
+    statsHowText:
+      "Dein Browser liest die Datei und zählt alles selbst. Dein Chat bleibt auf deinem Gerät.",
+    statsHow1Title: "Auf deinem Gerät gezählt",
+    statsHow1Text:
+      "Dein Chat wird direkt in deinem Browser geöffnet und ausgezählt. Für die Statistik liest ihn kein Server und keine KI.",
+    statsHow2Title: "Alle Diagramme kostenlos",
+    statsHow2Text:
+      "Wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis, Fun Facts und mehr. Ganz ohne Konto.",
+    statsHow3Title: "Für jeden Chat",
+    statsHow3Text:
+      "Paare, beste Freunde, Familie oder Gruppen, aus WhatsApp, Instagram, Telegram und anderen Messengern.",
     wrappedEyebrow: "Neu in diesem Jahr",
     pdfEyebrow: "PDF-Export",
     pdfText:
