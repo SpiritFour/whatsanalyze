@@ -132,7 +132,9 @@ Localization is provided by `@nuxtjs/i18n`.
   "Sentry Release" step in `deployment-live.yml` does it. Events find them
   through `release`, the commit (`sentryRelease` in `nuxt.config.js`).
   `utils/sentryEvent.js` redacts share-link keys and drops the errors of
-  scripts that the Google apps on iOS run inside the page.
+  scripts that the Google apps on iOS run inside the page. When Vue
+  can't move or remove a node, `utils/domConflict.js` adds `dom.*` tags that
+  tell a translated page from an extension or a bug of ours.
 
 ### Firebase client
 

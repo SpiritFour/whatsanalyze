@@ -1,4 +1,5 @@
 import { onNuxtReady } from "#imports";
+import { domConflictLog } from "~/utils/domConflict";
 import { captureException, setSentryLoader } from "~/utils/sentry";
 import { isInjectedScriptError, scrubEvent } from "~/utils/sentryEvent";
 import { ignoreChunkError } from "./chunk-error-reload.client";
@@ -7,6 +8,8 @@ import { ignoreChunkError } from "./chunk-error-reload.client";
 // that), so it stays out of the JS the first paint waits for.
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig();
+
+  const domConflicts = domConflictLog(nuxtApp);
 
   let sentry;
   const load = () =>
@@ -25,13 +28,13 @@ export default defineNuxtPlugin((nuxtApp) => {
           // 100% exhausted the monthly span quota by mid-month (Dec 2026).
           tracesSampleRate: 0.1,
           beforeSendTransaction: scrubEvent,
-          beforeSend: (event) =>
+          beforeSend: (event, hint) =>
             isInjectedScriptError(event, {
               userAgent: navigator.userAgent,
               host: location.host,
             })
               ? null
-              : scrubEvent(event),
+              : scrubEvent(domConflicts.addTo(event, hint?.originalException)),
         });
         return Sentry;
       })
@@ -44,7 +47,10 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   // What @sentry/nuxt's own client plugin reported: Vue and Nuxt errors,
   // without the 3xx/4xx Nuxt errors (a missing page is not a bug).
-  nuxtApp.hook("vue:error", captureException);
+  nuxtApp.hook("vue:error", (error, instance, info) => {
+    domConflicts.note(error, instance, info);
+    captureException(error);
+  });
   nuxtApp.hook("app:error", (error) => {
     const status = error?.statusCode;
     if (status >= 300 && status < 500) return;

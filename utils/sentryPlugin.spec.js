@@ -32,6 +32,7 @@ const overflow = (filename) => ({
   },
 });
 
+const hooks = {};
 let options;
 beforeAll(async () => {
   const stub = (name, value) =>
@@ -40,7 +41,9 @@ beforeAll(async () => {
   stub("useRuntimeConfig", () => ({ public: { local: false } }));
   stub("navigator", { userAgent: GOOGLE_APP });
   stub("location", new URL(PAGE));
-  require("../plugins/sentry.client").default({ hook: jest.fn() });
+  require("../plugins/sentry.client").default({
+    hook: (name, handler) => (hooks[name] = handler),
+  });
   await mockLoad();
   options = mockSdk.init.mock.calls[0][0];
 });
@@ -61,4 +64,40 @@ test("page-load traces are redacted too", () => {
   expect(options.beforeSendTransaction(event).request.url).toBe(
     `${PAGE}?key=[redacted]`,
   );
+});
+
+test("a DOM conflict is captured with the component Vue names", () => {
+  // Without a DOM there are no facts to add, and the report survives that.
+  const error = Object.assign(
+    new Error("Failed to execute 'insertBefore' on 'Node'"),
+    { name: "NotFoundError" },
+  );
+  const thrown = { type: error.name, value: error.message };
+  const event = { event_id: "2", exception: { values: [thrown] } };
+  hooks["vue:error"](error, null, "scheduler flush");
+  expect(require("~/utils/sentry").captureException).toHaveBeenCalledWith(
+    error,
+  );
+  expect(options.beforeSend(event, { originalException: error })).toEqual(
+    event,
+  );
+
+  const page = {
+    documentElement: { className: "translated-ltr", lang: "es", dataset: {} },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  };
+  Object.defineProperty(globalThis, "document", {
+    value: page,
+    configurable: true,
+  });
+  const instance = { $options: { name: "SiteHeader" } };
+  hooks["vue:error"](error, instance, "scheduler flush");
+  expect(
+    options.beforeSend(event, { originalException: error }).tags,
+  ).toMatchObject({
+    "dom.component": "SiteHeader",
+    "dom.translated": "google",
+    "dom.hydrated": "no",
+  });
 });
