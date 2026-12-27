@@ -2,6 +2,7 @@ import { PdfWriter } from "~/utils/pdf/emit";
 import type { WriterOptions } from "~/utils/pdf/emit";
 import type { MeasuredBlock } from "~/utils/pdf/measure";
 import type { FurnitureOp } from "~/utils/pdf/furniture";
+import type { GlyphLetters } from "~/utils/pdf/glyphs";
 
 /**
  * Writes the PDF off the page.
@@ -21,7 +22,11 @@ type Message =
   | {
       id: number;
       type: "finish";
-      payload: { title: string; pages: FurnitureOp[][] };
+      payload: {
+        title: string;
+        pages: FurnitureOp[][];
+        letters: GlyphLetters;
+      };
     };
 
 let writer: PdfWriter | null = null;
@@ -52,6 +57,7 @@ scope.onmessage = ({ data }) => {
       const bytes = writer.finishRecorded(
         data.payload.title,
         data.payload.pages,
+        data.payload.letters,
       );
       writer = null;
       // Transferred, not copied: a long chat's PDF is tens of megabytes.

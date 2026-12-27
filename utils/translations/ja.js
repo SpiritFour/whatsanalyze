@@ -967,6 +967,8 @@ export default {
       "結果を画像として保存する機能は使えます。上の「{button}」からどうぞ。",
     toolNote:
       "下のプレビューは正しく表示されますが、PDFではメッセージが空白になってしまうため、このチャットのダウンロードはまだご提供していません。",
+    names:
+      "これらの名前にはPDFのフォントにない文字があるため、PDFでは次のように表示されます：{names}",
   },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
@@ -1244,6 +1246,8 @@ export default {
   socialCardEmojiTitle: "よく使う絵文字",
   socialCardWordsKicker: "特徴的な言葉",
   socialCardWordsTitle: "その人だけが使う言葉",
+  socialCardShowAll: "すべて表示（{count}）",
+  socialCardMore: "他{count}人",
   lookingFor: "探しているもの",
   pdfDownload: "PDFのダウンロード",
   loadingMedia:

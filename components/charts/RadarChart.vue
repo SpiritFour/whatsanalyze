@@ -10,7 +10,7 @@ import "~/utils/chartSetup";
 import { Chat } from "~/utils/transformChatData";
 import { chartLabels } from "~/utils/chartLabels";
 import { updateAlpha } from "~/utils/colors";
-import { radarOptions } from "~/utils/chartTheme";
+import { radarOptions, SURFACE } from "~/utils/chartTheme";
 
 export default {
   components: { Radar },
@@ -62,7 +62,7 @@ export default {
           ...dataset,
           backgroundColor: updateAlpha(dataset.backgroundColor, 0.12),
           pointBackgroundColor: dataset.borderColor,
-          pointBorderColor: "#ffffff",
+          pointBorderColor: SURFACE,
           pointBorderWidth: 1.5,
         })),
       };

@@ -593,6 +593,8 @@ export default {
       "Enregistrer vos résultats en image fonctionne : utilisez « {button} » plus haut.",
     toolNote:
       "L'aperçu ci-dessous s'affiche bien, mais le PDF imprimerait vos messages vides. Le téléchargement n'est donc pas encore proposé pour cette discussion.",
+    names:
+      "Il manque à la police du PDF des lettres de ces noms. Le PDF affiche donc : {names}",
   },
   pdfStyleCourtHint:
     "Transcription sobre en noir et blanc avec empreinte d'intégrité, index des pièces et bloc de signature : pour les tribunaux et les administrations.",
@@ -878,6 +880,8 @@ export default {
   socialCardEmojiTitle: "Emojis les plus utilisés",
   socialCardWordsKicker: "Mots signatures",
   socialCardWordsTitle: "Les mots qu'eux seuls utilisent",
+  socialCardShowAll: "Tout afficher ({count})",
+  socialCardMore: "+{count} de plus",
   lookingFor: "Recherche de",
   pdfDownload: "Téléchargement PDF",
   loadingMedia:

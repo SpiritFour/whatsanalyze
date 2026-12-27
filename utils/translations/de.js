@@ -987,6 +987,8 @@ export default {
       "Deine Ergebnisse als Bild zu speichern funktioniert: nutze dafür „{button}“ weiter oben.",
     toolNote:
       "Die Vorschau unten sieht richtig aus, aber im PDF wären deine Nachrichten leer. Deshalb gibt es den Download für diesen Chat noch nicht.",
+    names:
+      "Der PDF-Schrift fehlen Buchstaben in diesen Namen. Im PDF steht deshalb: {names}",
   },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
@@ -1268,6 +1270,8 @@ export default {
   socialCardEmojiTitle: "Meistgenutzte Emojis",
   socialCardWordsKicker: "Typische Wörter",
   socialCardWordsTitle: "Wörter, die nur sie nutzen",
+  socialCardShowAll: "Alle anzeigen ({count})",
+  socialCardMore: "+{count} weitere",
   lookingFor: "Suche nach",
   pdfDownload: "PDF-Download",
   loadingMedia:

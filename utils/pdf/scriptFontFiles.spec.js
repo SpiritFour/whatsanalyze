@@ -61,19 +61,21 @@ const glyphOf = (cmap, code) => {
 };
 
 describe("the PDF's script fonts", () => {
-  it("are Japanese, Korean, Chinese, Hebrew, Thai and Devanagari", () => {
+  it("are for the scripts the default font lacks", () => {
     expect(Object.keys(manifest.fonts).sort()).toEqual([
+      "arab",
       "deva",
       "he",
       "ja",
       "ko",
+      "latn",
       "th",
       "zh",
     ]);
   });
 
-  it("keep Thai's and Devanagari's shaping, and name every glyph", () => {
-    for (const id of ["th", "deva"]) {
+  it("keep the shaping of Thai, Devanagari and Arabic, and name every glyph", () => {
+    for (const id of ["th", "deva", "arab"]) {
       expect(manifest.fonts[id].shaped).toBe(true);
       for (const weight of [400, 700]) {
         const tables = tablesOf(

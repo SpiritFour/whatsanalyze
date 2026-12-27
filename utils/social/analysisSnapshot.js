@@ -38,6 +38,9 @@ export async function captureAnalysis(chat) {
   ]);
 
   const messages = chat.filterdChatObject;
+  // The people "Others" stands for stay on this device, by name and by number.
+  // eslint-disable-next-line no-unused-vars
+  const { rest, ...socialStats } = socialStatsFor(chat) || {};
 
   return {
     version: SNAPSHOT_VERSION,
@@ -64,7 +67,7 @@ export async function captureAnalysis(chat) {
     daily,
     weekly,
     shareOfSpeech,
-    socialStats: socialStatsFor(chat),
+    socialStats: socialStatsFor(chat) && socialStats,
   };
 }
 

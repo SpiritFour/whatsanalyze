@@ -502,7 +502,11 @@ import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import logo from "~/assets/whatsanalyze-logo-green-PWA.png";
 import { pdfFontFaceCss } from "~/utils/pdf/fonts";
 import { charactersOf, fontsFor } from "~/utils/pdf/chatFonts";
-import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
+import {
+  pdfPrintedNames,
+  pdfScriptGap,
+  withPrintedNames,
+} from "~/utils/pdf/pdfScriptGap";
 import { anyEmoji } from "~/utils/pdf/builder";
 import { defaultPaper } from "~/utils/pdf/paperDefault";
 import { analyticsTools } from "~/composables/useAnalytics";
@@ -570,7 +574,12 @@ const mediaNotLoaded = computed(
 );
 
 /** The other person in a one-on-one chat, or the group's members. */
-const chatTitle = computed(() => chatTitleFor(participants.value, options.me));
+const chatTitle = computed(() =>
+  chatTitleFor(participants.value, options.me, names.value),
+);
+
+/** Names the PDF prints differently: the preview shows them the same way. */
+const names = computed(() => pdfPrintedNames(chat.value, t("person")));
 
 /**
  * A link printed in the PDF: clickable with campaign parameters, so visits
@@ -684,6 +693,7 @@ const labelContext = computed(() => ({
 }));
 const chatFacts = computed(() => ({
   participants: participants.value,
+  names: names.value,
   title: chatTitle.value,
   messages: filteredMessages.value,
   app: chatMessengerName(chat.value),
@@ -737,8 +747,12 @@ const printableAssets = computed(() =>
 const analyticsCapture = shallowRef(null);
 const analyticsSource = computed(() => {
   if (!chat.value) return null;
-  return options.hideSystem || options.from || options.to
-    ? markRaw(new Chat(toRaw(filteredMessages.value)))
+  const messages = withPrintedNames(toRaw(filteredMessages.value), names.value);
+  return options.hideSystem ||
+    options.from ||
+    options.to ||
+    messages !== toRaw(filteredMessages.value)
+    ? markRaw(new Chat(messages))
     : toRaw(chat.value);
 });
 async function captureAnalytics(design) {
@@ -768,6 +782,7 @@ const chatView = computed(() => ({
   captureAnalytics,
   title: chatTitle.value,
   labels,
+  names: names.value,
   locale: locale.value,
   assets: printableAssets.value,
   // the popup awaits this, so a pending background change is included
@@ -852,6 +867,7 @@ watch(
         showMedia: options.showMedia,
         transcripts: voiceTranscripts.value,
         mediaLabels: chatMediaLabels(labelContext.value, chatFacts.value.app),
+        names: names.value,
       },
     );
     if (!stale) previewMessages.value = markRaw(messages);
@@ -869,6 +885,7 @@ function documentHtml(messages, design = options) {
       },
       messages,
       colors: chat.value?.personColorMap || {},
+      names: names.value,
       locale: locale.value,
       // the preview shows the whole design; what prints is decided by
       // printableAssets
@@ -1231,7 +1248,11 @@ const coverPreviewHtml = computed(() => {
     emojiSprite.value,
     coverFacesHtml(
       participants.value,
-      { colors: chat.value.personColorMap || {}, avatars: shownAvatars.value },
+      {
+        colors: chat.value.personColorMap || {},
+        avatars: shownAvatars.value,
+        names: names.value,
+      },
       options,
       emojiSprite.value,
     ),

@@ -22,6 +22,8 @@ const EMOJI_PRESENTATION = /\p{Emoji_Presentation}/u;
 function countEmojis(freqDict) {
   const counts = Object.create(null);
   Object.entries(freqDict).forEach(([word, freq]) => {
+    // Most words hold none, and asking onlyEmoji is the slow part.
+    if (!EMOJI_PRESENTATION.test(word)) return;
     const emojis = onlyEmoji(word);
     if (!Array.isArray(emojis)) return;
     emojis.forEach((emoji) => {
@@ -126,9 +128,8 @@ export function collectSocialStats(chat) {
     });
   });
 
-  const enrichedPeople = chat.messagesPerPerson.map((person, index) => {
+  const enrich = (person, personFreq) => {
     const hourly = Chat.hourlyDataFromChat(person.messages);
-    const personFreq = perPersonFreq[index];
     return {
       name: person.name,
       color: person.color,
@@ -144,7 +145,25 @@ export function collectSocialStats(chat) {
       earlyShare: shareOfHours(hourly, 5, 11),
       signatureWords: signatureWords(personFreq, overallFreq, 3),
     };
-  });
+  };
+  const enrichedPeople = chat.messagesPerPerson.map((person, index) =>
+    enrich(person, perPersonFreq[index]),
+  );
+
+  // Who "Others" are, one by one, for "Show all". In the grey of Others: the
+  // colours are taken.
+  const others = chat.messagesPerPerson.find(isOthers);
+  const rest = Object.entries(
+    Chat.getMessagesPerPerson(others ? others.messages : []),
+  )
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([name, theirs]) =>
+      enrich(
+        { name, color: othersColor, messages: theirs },
+        freqDictOf(theirs),
+      ),
+    );
+  const everyone = [...enrichedPeople.filter((p) => !isOthers(p)), ...rest];
 
   return {
     totalMessages: messages.length,
@@ -155,8 +174,15 @@ export function collectSocialStats(chat) {
     start,
     end,
     people: enrichedPeople,
+    rest,
+    // Numbers only: a share link has these, and not `rest` with its names.
+    peopleWithEmojis: everyone.filter(hasEmojis).length,
+    peopleWithWords: everyone.filter(hasWords).length,
   };
 }
+
+const hasEmojis = (person) => person.emojis.length > 0;
+const hasWords = (person) => person.signatureWords.length > 0;
 
 const STATS_BY_CHAT = new WeakMap();
 
@@ -252,6 +278,63 @@ function rankPeople(stats, { t, formatNumber }) {
   }));
 }
 
+/** Up to this many people are all listed; of more, the first MAX_LISTED. */
+const MAX_WHOLE_GROUP = 9;
+const MAX_LISTED = 8;
+
+/**
+ * The people a card lists, most active first: the ones it shows, the `rest`
+ * behind "Show all", and `more`, the line that counts the rest where there is
+ * nothing to tap (an image, a share link). `total` is how many there are in
+ * all, for a share link, which doesn't have the rest. Links from before
+ * don't know it: they say "+ Others".
+ */
+function listPeople(stats, { t, formatNumber, has = () => true, total }) {
+  const everyone = [
+    ...stats.people.filter((person) => !isOthers(person)),
+    ...(stats.rest || []),
+  ].filter(has);
+  const shown =
+    everyone.length > MAX_WHOLE_GROUP
+      ? everyone.slice(0, MAX_LISTED)
+      : everyone;
+  const rest = everyone.slice(shown.length);
+
+  let more = "";
+  if (stats.rest || !stats.people.some(isOthers)) {
+    if (rest.length)
+      more = t("socialCardMore", { count: formatNumber(rest.length) });
+  } else if (total === undefined) {
+    more = `+ ${t("pdfTool.analysis.others")}`;
+  } else if (total > shown.length) {
+    more = t("socialCardMore", { count: formatNumber(total - shown.length) });
+  }
+
+  return {
+    shown,
+    rest,
+    more,
+    showAll: rest.length
+      ? t("socialCardShowAll", { count: formatNumber(everyone.length) })
+      : "",
+  };
+}
+
+/** Fewer messages than this say little about someone's hours. */
+const MIN_CLOCK_MESSAGES = 10;
+
+/**
+ * Who competes for "Night owl" and "Early bird". In a bigger group only
+ * people who write enough: one message at 3 am would take the title.
+ */
+function clockContenders(people) {
+  if (people.length <= 4) return people;
+  const regulars = people.filter(
+    ({ messages }) => messages >= MIN_CLOCK_MESSAGES,
+  );
+  return regulars.length > 1 ? regulars : people.slice(0, 4);
+}
+
 /**
  * Turns raw stats into the renderable card descriptors, applying the privacy
  * choices (name masking, hiding absolute counts) on the way. Cards without
@@ -274,6 +357,13 @@ export function buildSocialCards(stats, { t, locale }) {
   const formatHour = (hour) => `${String(hour).padStart(2, "0")}:00`;
   // The chart labels carry a trailing colon, which reads wrong as a card label.
   const label = (key) => t(key).replace(/\s*:$/, "");
+  // The rows of a card that lists people.
+  const listed = ({ shown, rest, more, showAll }, row) => ({
+    people: shown.map(row),
+    rest: rest.map(row),
+    more,
+    showAll,
+  });
   const cards = [];
 
   const overviewStats = [
@@ -339,15 +429,21 @@ export function buildSocialCards(stats, { t, locale }) {
     });
   }
 
-  const clockPeople = people.slice(0, 4);
+  const clock = listPeople(stats, {
+    t,
+    formatNumber,
+    total: stats.totalPeople,
+  });
+  const clockPeople = clock.shown;
   if (clockPeople.some((person) => person.messages > 0)) {
     // The card promises a contrast, so the badges are handed out by comparing
     // people against each other rather than against a fixed hour. The night owl
     // is settled first, so the same person cannot take both titles.
-    const nightOwl = clockPeople.reduce((owl, person) =>
+    const contenders = clockContenders(clockPeople);
+    const nightOwl = contenders.reduce((owl, person) =>
       person.lateShare > owl.lateShare ? person : owl,
     );
-    const earlyBird = clockPeople
+    const earlyBird = contenders
       .filter((person) => person !== nightOwl)
       .reduce(
         (bird, person) =>
@@ -360,7 +456,7 @@ export function buildSocialCards(stats, { t, locale }) {
       type: "clock",
       kicker: t("socialCardClockKicker"),
       title: t("socialCardClockTitle"),
-      people: clockPeople.map((person) => ({
+      ...listed(clock, (person) => ({
         name: person.name,
         color: person.color,
         hourly: person.hourly,
@@ -377,16 +473,20 @@ export function buildSocialCards(stats, { t, locale }) {
     });
   }
 
-  const emojiPeople = people
-    .filter((person) => person.emojis.length)
-    .slice(0, 3);
+  const emoji = listPeople(stats, {
+    t,
+    formatNumber,
+    has: hasEmojis,
+    total: stats.peopleWithEmojis,
+  });
+  const emojiPeople = emoji.shown;
   if (emojiPeople.length) {
     cards.push({
       id: "emoji",
       type: "emoji",
       kicker: t("socialCardEmojiKicker"),
       title: t("socialCardEmojiTitle"),
-      people: emojiPeople.map((person) => ({
+      ...listed(emoji, (person) => ({
         name: person.name,
         color: person.color,
         emojis: person.emojis.map((entry) => ({
@@ -398,16 +498,20 @@ export function buildSocialCards(stats, { t, locale }) {
     });
   }
 
-  const wordPeople = people
-    .filter((person) => person.signatureWords.length)
-    .slice(0, 3);
+  const words = listPeople(stats, {
+    t,
+    formatNumber,
+    has: hasWords,
+    total: stats.peopleWithWords,
+  });
+  const wordPeople = words.shown;
   if (wordPeople.length) {
     cards.push({
       id: "words",
       type: "words",
       kicker: t("socialCardWordsKicker"),
       title: t("socialCardWordsTitle"),
-      people: wordPeople.map((person) => ({
+      ...listed(words, (person) => ({
         name: person.name,
         color: person.color,
         words: person.signatureWords.map((entry) => ({

@@ -68,9 +68,26 @@ describe("findScriptGap", () => {
     expect(gap(messages)).toMatchObject({ messages: 3, total: 203 });
   });
 
-  it("counts a name the font can't draw, whatever the messages", () => {
+  it("prints a chat despite one name the font can't draw", () => {
     const messages = Array.from({ length: 200 }, (_, i) => `Hallo ${i}`);
-    expect(gap(messages, ["Anna", "金子"])).toMatchObject({ names: true });
+    expect(gap(messages, ["Anna", "金子"])).toBeNull();
+    // Mentions of it are that name too, not messages in another language.
+    expect(
+      gap(["Hallo", "@\u2068金子\u2069 kommt"], ["Anna", "金子"]),
+    ).toBeNull();
+    // With nobody's name left, no one could tell who wrote what.
+    expect(gap(messages, ["春香", "金子"])).toMatchObject({
+      names: true,
+      messages: 0,
+      scripts: ["zh"],
+    });
+  });
+
+  it("names the letters people decorate names with", () => {
+    expect(gap(["ᏚᎪᎡᎪ"]).scripts).toEqual(["Cher"]);
+    expect(gap(["ᗩᑎᑎᗩ"]).scripts).toEqual(["Cans"]);
+    expect(gap(["ꓮꓠꓠꓮ"]).scripts).toEqual(["Lisu"]);
+    expect(gap(["ᴀɴɴᴀ"]).scripts).toEqual(["Latn"]);
   });
 
   it("is not a language: fancy letters, symbols and emoji", () => {
@@ -95,8 +112,17 @@ describe("with the script fonts", () => {
     expect(printable(["नमस्ते, क्या हाल है? ठीक हूँ।"], ["प्रिया"])).toBeNull();
   });
 
-  it("still can't print Arabic, Bengali or Tamil", () => {
-    expect(printable(["مرحبا"]).scripts).toEqual(["Arab"]);
+  it("prints Arabic, Persian and Urdu, shaped", () => {
+    expect(printable(["مرحباً، هل أنت هنا؟ ١٢٣"], ["سارة"])).toBeNull();
+    expect(printable(["می‌آیم؛ گچ و پژو", "ٹھیک ہے"], ["رضا"])).toBeNull();
+  });
+
+  it("prints small capitals, raised letters and Hausa", () => {
+    expect(printable(["ᴀɴɴᴀ", "ᴬⁿⁿᵃ", "ƙarami ƴaƴa"])).toBeNull();
+  });
+
+  it("still can't print Amharic, Bengali or Tamil", () => {
+    expect(printable(["ሰላም"]).scripts).toEqual(["Ethi"]);
     expect(printable(["নমস্কার"]).scripts).toEqual(["Beng"]);
     expect(printable(["வணக்கம்"]).scripts).toEqual(["Taml"]);
   });

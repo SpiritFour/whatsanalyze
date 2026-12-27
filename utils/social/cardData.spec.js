@@ -238,3 +238,113 @@ describe("who talks the most in a group", () => {
     expect(column(card, "name")).toEqual(["Mia", "Tariq", "Jonas"]);
   });
 });
+
+describe("the emoji, word and clock cards of a group", () => {
+  /** `size` people, P1 writing most, day by day; `text(i)` is what they say. */
+  const groupStats = (size, text = (i) => `😂 own${i}word`) =>
+    collectSocialStats(
+      buildChat(
+        Array.from({ length: size }, (_, i) =>
+          Array.from({ length: size - i + 3 }, (_, n) =>
+            message(`P${i + 1}`, 1735725600000 + n * 86400000 + i, text(i)),
+          ),
+        ).flat(),
+      ),
+    );
+  const translate = (key, params) => (params ? `${key} ${params.count}` : key);
+  const cardsOf = (stats) =>
+    Object.fromEntries(
+      buildSocialCards(stats, { t: translate, locale: "en" }).map((card) => [
+        card.id,
+        card,
+      ]),
+    );
+  const names = (people) => people.map((person) => person.name);
+  const range = (from, to) =>
+    Array.from({ length: to - from + 1 }, (_, i) => `P${from + i}`);
+  /** As a share link hands the stats over. */
+  const onLink = ({ rest: _rest, ...stats }) =>
+    JSON.parse(JSON.stringify(stats));
+
+  it("lists everyone in a group of up to nine", () => {
+    for (const size of [2, 3, 8, 9]) {
+      const { clock, emoji, words } = cardsOf(groupStats(size));
+      for (const card of [clock, emoji, words]) {
+        expect(names(card.people)).toEqual(range(1, size));
+        expect(card.rest).toEqual([]);
+        expect(card.more).toBe("");
+        expect(card.showAll).toBe("");
+      }
+    }
+  });
+
+  it("lists eight of 50, the rest behind a button that says how many", () => {
+    const { clock, emoji, words } = cardsOf(groupStats(50));
+    for (const card of [clock, emoji, words]) {
+      expect(names(card.people)).toEqual(range(1, 8));
+      expect(names(card.rest)).toEqual(range(9, 50));
+      expect(card.more).toBe("socialCardMore 42");
+      expect(card.showAll).toBe("socialCardShowAll 50");
+    }
+    expect(clock.rest[0]).toMatchObject({ badge: "", color: "#64748b" });
+  });
+
+  it("leaves people without emojis or words out, and doesn't count them", () => {
+    // Every other person writes nothing but a filler word.
+    const { clock, emoji, words } = cardsOf(
+      groupStats(50, (i) => (i % 2 ? "ok" : `😂 own${i}word`)),
+    );
+    expect(emoji.showAll).toBe("socialCardShowAll 25");
+    expect(names(emoji.people)[1]).toBe("P3");
+    expect(words.people.every((person) => person.words.length)).toBe(true);
+    expect(clock.showAll).toBe("socialCardShowAll 50");
+  });
+
+  it("drops the emoji card when nobody uses one", () => {
+    expect(cardsOf(groupStats(12, () => "hello there")).emoji).toBeUndefined();
+  });
+
+  it("counts the rest on a share link, which doesn't name them", () => {
+    const { clock, emoji, words } = cardsOf(onLink(groupStats(50)));
+    for (const card of [clock, emoji, words]) {
+      expect(names(card.people)).toEqual(range(1, 8));
+      expect(card.rest).toEqual([]);
+      expect(card.showAll).toBe("");
+      expect(card.more).toBe("socialCardMore 42");
+    }
+  });
+
+  it("says there are others on a link from before they were counted", () => {
+    const old = onLink(groupStats(50));
+    delete old.totalPeople;
+    delete old.peopleWithEmojis;
+    delete old.peopleWithWords;
+    const { clock, emoji, words } = cardsOf(old);
+    for (const card of [clock, emoji, words]) {
+      expect(names(card.people)).toEqual(range(1, 8));
+      expect(card.more).toBe("+ pdfTool.analysis.others");
+    }
+  });
+
+  it("gives no title for a single late message in a bigger group", () => {
+    const stats = collectSocialStats(
+      buildChat([
+        ...range(1, 5).flatMap((name, i) =>
+          Array.from({ length: 12 }, (_, n) =>
+            message(
+              name,
+              new Date(2025, 0, 1 + n, i === 1 ? 20 : 8 + i),
+              "hello",
+            ),
+          ),
+        ),
+        message("P6", new Date(2025, 0, 1, 3), "hello"),
+      ]),
+    );
+    const badges = Object.fromEntries(
+      cardsOf(stats).clock.people.map(({ name, badge }) => [name, badge]),
+    );
+    expect(badges.P2).toBe("socialCardNightOwl");
+    expect(badges.P6).toBe("");
+  });
+});

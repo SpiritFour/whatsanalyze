@@ -976,6 +976,8 @@ export default {
       "Guardar tus resultados como imagen sí funciona: usa «{button}» más arriba.",
     toolNote:
       "La vista previa de abajo se ve bien, pero el PDF imprimiría tus mensajes en blanco, así que todavía no ofrecemos la descarga para este chat.",
+    names:
+      "A la fuente del PDF le faltan letras de estos nombres, así que el PDF pone: {names}",
   },
   pdfStyleCourtHint:
     "Transcripción sobria en blanco y negro con hash de integridad, índice de anexos y espacio para la firma: para juzgados y autoridades.",
@@ -1252,6 +1254,8 @@ export default {
   socialCardEmojiTitle: "Emojis más usados",
   socialCardWordsKicker: "Palabras propias",
   socialCardWordsTitle: "Palabras que solo usan ellos",
+  socialCardShowAll: "Ver todos ({count})",
+  socialCardMore: "+{count} más",
   lookingFor: "Buscando",
   pdfDownload: "Descarga de PDF",
   loadingMedia:

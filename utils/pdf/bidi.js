@@ -1,113 +1,104 @@
 /**
- * Right-to-left text in the order it is drawn.
+ * Right-to-left text, in the order it is drawn.
  *
- * The browser lays out Hebrew (and Arabic) right to left; jsPDF draws each
- * string left to right, glyph after glyph. So a run with right-to-left letters
- * is handed to jsPDF in visual order: the Unicode bidirectional algorithm,
- * cut down to what a chat line needs (no explicit embeddings or isolates).
- * Letters with their combining marks move as one, so a point stays on its
- * letter, and brackets are mirrored inside right-to-left text.
+ * The browser lays out Hebrew and Arabic right to left, with the Latin words
+ * and the numbers in them left to right; the PDF writer draws each string
+ * left to right. So the page asks the Unicode bidirectional algorithm which
+ * way every character of a paragraph runs (bidi-js, the whole algorithm with
+ * WhatsApp's own direction marks around names and numbers), and cuts the
+ * text where the direction changes. A stretch that runs one way is measured
+ * where the browser put it and drawn as one.
+ *
+ * bidi-js loads with the script fonts, only for text that needs it
+ * (utils/pdf/scriptFonts.ts): `loadBidi()` first, then the rest is
+ * synchronous. Until then all text counts as left to right.
  *
  * Plain JS so Jest can test it.
  */
 
-const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
-const STRONG_RTL =
-  /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u;
-const LETTER = /[\p{L}\p{Nl}]/u;
-const DIGIT = /\p{Nd}/u;
+const RTL =
+  /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\u0660-\u0669\u060c\u061b\u061f\u200f\u202b\u202e\u2067]/u;
 const MARK = /[\p{M}\u200c\u200d]/u;
-const MIRROR = {
-  "(": ")",
-  ")": "(",
-  "[": "]",
-  "]": "[",
-  "{": "}",
-  "}": "{",
-  "<": ">",
-  ">": "<",
-  "«": "»",
-  "»": "«",
-};
 
-/** Does this text hold any right-to-left letters? */
+let bidi = null;
+let loading = null;
+
+export function loadBidi() {
+  loading ??= import("bidi-js").then((module) => {
+    bidi = module.default();
+  });
+  // A failed download may be retried with the next export.
+  loading.catch(() => (loading = null));
+  return loading;
+}
+
+/** Does this text hold anything that runs right to left? */
 export function hasRtl(text) {
   return RTL.test(text);
 }
 
-/** Letters with the marks that follow them, as units. */
-function clusters(text) {
-  const units = [];
-  for (const character of text) {
-    if (units.length && MARK.test(character))
-      units[units.length - 1] += character;
-    else units.push(character);
-  }
-  return units;
-}
-
-function typeOf(unit) {
-  const first = String.fromCodePoint(unit.codePointAt(0));
-  if (STRONG_RTL.test(first)) return "R";
-  if (DIGIT.test(first)) return "EN";
-  if (LETTER.test(first)) return "L";
-  return "N";
+/**
+ * The embedding level of every UTF-16 unit of `text`: odd ones run right to
+ * left. `rtl` is the paragraph's own direction (CSS `direction`). Null for
+ * text that runs left to right throughout.
+ */
+export function bidiLevels(text, rtl) {
+  if (!bidi || (!rtl && !hasRtl(text))) return null;
+  return bidi.getEmbeddingLevels(text, rtl ? "rtl" : "ltr").levels;
 }
 
 /**
- * `text` (logical order) in visual order, for a paragraph that runs right to
- * left (`rtl`) or left to right.
+ * The stretches of `text` between `from` and `to` that run one way, in
+ * reading order, as [from, to, level].
  */
-export function visualOrder(text, rtl) {
-  if (!hasRtl(text)) return text;
-  const units = clusters(text);
-  const types = units.map(typeOf);
-  const base = rtl ? "R" : "L";
-
-  // Neutrals take the direction of the strong letters on both sides when
-  // those agree (numbers count as right-to-left here), else the paragraph's.
-  const strong = (type) => (type === "EN" ? "R" : type);
-  for (let i = 0; i < types.length; i++) {
-    if (types[i] !== "N") continue;
-    let end = i;
-    while (end < types.length && types[end] === "N") end++;
-    const before = i > 0 ? strong(types[i - 1]) : base;
-    const after = end < types.length ? strong(types[end]) : base;
-    const resolved = before === after ? before : base;
-    for (let j = i; j < end; j++) types[j] = resolved;
-    i = end - 1;
+export function stretches(levels, from, to) {
+  const found = [];
+  for (let i = from; i < to; i++) {
+    const last = found[found.length - 1];
+    if (last && last[2] === levels[i]) last[1] = i + 1;
+    else found.push([i, i + 1, levels[i]]);
   }
+  return found;
+}
 
-  // Embedding levels, then reverse every run at each odd level and above.
-  const levels = types.map((type) => {
-    if (!rtl) return type === "R" ? 1 : type === "EN" ? 2 : 0;
-    return type === "R" ? 1 : 2;
-  });
-  // A number in left-to-right text keeps level 0 unless it follows RTL.
-  if (!rtl) {
-    for (let i = 0; i < types.length; i++) {
-      if (types[i] !== "EN") continue;
-      let j = i - 1;
-      while (j >= 0 && types[j] === "EN") j--;
-      if (j < 0 || types[j] !== "R") levels[i] = 0;
-    }
-  }
-  const order = units.map((_, i) => i);
-  const highest = Math.max(...levels);
+/**
+ * One line as the parts it is drawn in, left to right, each running one way:
+ * `{ text, rtl }`, the text in reading order.
+ */
+export function visualParts(text, rtl = false) {
+  const levels = bidiLevels(text, rtl);
+  if (!levels) return [{ text, rtl: false }];
+  const parts = stretches(levels, 0, text.length);
+  const highest = Math.max(...parts.map(([, , level]) => level));
+  // Reverse every run at each level and above, highest first (rule L2).
   for (let level = highest; level >= 1; level--) {
-    for (let i = 0; i < order.length; i++) {
-      if (levels[order[i]] < level) continue;
+    for (let i = 0; i < parts.length; i++) {
+      if (parts[i][2] < level) continue;
       let end = i;
-      while (end < order.length && levels[order[end]] >= level) end++;
-      const reversed = order.slice(i, end).reverse();
-      order.splice(i, end - i, ...reversed);
-      i = end - 1;
+      while (end < parts.length && parts[end][2] >= level) end++;
+      parts.splice(i, end - i, ...parts.slice(i, end).reverse());
+      i = end;
     }
   }
-  return order
-    .map((index) => {
-      const unit = units[index];
-      return levels[index] % 2 === 1 && MIRROR[unit] ? MIRROR[unit] : unit;
-    })
-    .join("");
+  return parts.map(([from, to, level]) => ({
+    text: text.slice(from, to),
+    rtl: level % 2 === 1,
+  }));
+}
+
+/**
+ * Right-to-left text for a writer that draws one glyph per character, left
+ * to right: reversed, with brackets mirrored and every mark still behind its
+ * letter. Not for Arabic, whose letters join (utils/pdf/shaper.ts).
+ */
+export function reversed(text) {
+  const units = [];
+  for (const character of text) {
+    if (units.length && MARK.test(character)) {
+      units[units.length - 1] += character;
+    } else {
+      units.push(bidi?.getMirroredCharacter(character) ?? character);
+    }
+  }
+  return units.reverse().join("");
 }

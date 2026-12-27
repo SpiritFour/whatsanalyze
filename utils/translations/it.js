@@ -590,6 +590,8 @@ export default {
       "Salvare i tuoi risultati come immagine funziona: usa «{button}» qui sopra.",
     toolNote:
       "L'anteprima qui sotto appare corretta, ma il PDF stamperebbe i tuoi messaggi vuoti, quindi il download per questa chat non è ancora disponibile.",
+    names:
+      "Al carattere del PDF mancano alcune lettere di questi nomi, quindi nel PDF si legge: {names}",
   },
   pdfStyleCourtHint:
     "Trascrizione sobria in bianco e nero con hash di integrità, indice degli allegati e spazio per la firma: per tribunali e autorità.",
@@ -862,6 +864,8 @@ export default {
   socialCardEmojiTitle: "Emoji più usate",
   socialCardWordsKicker: "Parole tipiche",
   socialCardWordsTitle: "Parole che usano solo loro",
+  socialCardShowAll: "Mostra tutti ({count})",
+  socialCardMore: "+{count} altri",
   lookingFor: "Cercando",
   pdfDownload: "Download PDF",
   loadingMedia:

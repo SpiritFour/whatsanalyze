@@ -935,6 +935,7 @@ export default {
     imageHint: 'שמירת התוצאות כתמונה עובדת: השתמשו בכפתור "{button}" למעלה.',
     toolNote:
       "התצוגה המקדימה למטה נראית תקינה, אבל ב-PDF ההודעות שלכם היו יוצאות ריקות, ולכן ההורדה עדיין לא זמינה לצ'אט הזה.",
+    names: "בגופן של ה-PDF חסרות אותיות מהשמות האלה, ולכן ב-PDF יופיע: {names}",
   },
   pdfStyleCourtHint:
     "תמליל שחור-לבן ומפוכח עם חתימת גיבוב לשלמות, אינדקס נספחים ועמוד חתימה — נוצר לבתי משפט ולרשויות.",
@@ -1197,6 +1198,8 @@ export default {
   socialCardEmojiTitle: "האימוג׳ים הכי משומשים",
   socialCardWordsKicker: "מילות חתימה",
   socialCardWordsTitle: "מילים שרק הם משתמשים בהן",
+  socialCardShowAll: "הצגת הכול ({count})",
+  socialCardMore: "ועוד {count}",
   lookingFor: "מחפשים",
   pdfDownload: "הורדת PDF",
   loadingMedia:

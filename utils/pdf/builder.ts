@@ -11,6 +11,7 @@ import type {
 import { hasEmoji, loadEmojiSprite, rasterizeEmoji } from "~/utils/pdf/emoji";
 import { FurnitureRecorder } from "~/utils/pdf/furniture";
 import type { FurnitureOp } from "~/utils/pdf/furniture";
+import type { GlyphLetters } from "~/utils/pdf/glyphs";
 import type { PageGeometry } from "~/utils/pdf/page";
 import {
   DEFAULT_FONT,
@@ -40,7 +41,12 @@ type Furniture = (_context: FurnitureContext) => void;
 interface Writer {
   addEmoji(_pngs: Record<string, string>): Promise<void>;
   place(_blocks: MeasuredBlock[]): Promise<void>;
-  finish(_title: string, _furniture: Furniture): Promise<Blob>;
+  /** `letters` is asked for once everything is drawn: it grows with it. */
+  finish(
+    _title: string,
+    _furniture: Furniture,
+    _letters: () => GlyphLetters,
+  ): Promise<Blob>;
   dispose(): void;
 }
 
@@ -59,8 +65,12 @@ class PageWriter implements Writer {
     this.writer.place(blocks);
   }
 
-  async finish(title: string, furniture: Furniture) {
-    return this.writer.finish(title, furniture);
+  async finish(
+    title: string,
+    furniture: Furniture,
+    letters: () => GlyphLetters,
+  ) {
+    return this.writer.finish(title, furniture, letters);
   }
 
   dispose() {}
@@ -115,10 +125,18 @@ class WorkerWriter implements Writer {
     return this.call<void>("place", blocks);
   }
 
-  async finish(title: string, furniture: Furniture) {
+  async finish(
+    title: string,
+    furniture: Furniture,
+    letters: () => GlyphLetters,
+  ) {
     const chapters = await this.call<string[]>("chapters");
     const pages = recordFurniture(this.options, chapters, furniture);
-    const bytes = await this.call<ArrayBuffer>("finish", { title, pages });
+    const bytes = await this.call<ArrayBuffer>("finish", {
+      title,
+      pages,
+      letters: letters(),
+    });
     return new Blob([bytes], { type: "application/pdf" });
   }
 
@@ -261,6 +279,7 @@ export class PdfBuilder {
         ? (context) =>
             furniture({ ...context, doc: withScriptRuns(context.doc, picker) })
         : furniture,
+      () => picker.glyphLetters(),
     );
   }
 

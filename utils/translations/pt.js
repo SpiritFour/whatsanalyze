@@ -583,6 +583,8 @@ export default {
       "Salvar os seus resultados como imagem funciona: use “{button}” mais acima.",
     toolNote:
       "A pré-visualização abaixo aparece certa, mas o PDF imprimiria as suas mensagens em branco, por isso o download ainda não está disponível para esta conversa.",
+    names:
+      "Faltam letras destes nomes no tipo de letra do PDF, por isso o PDF mostra: {names}",
   },
   pdfStyleCourtHint:
     "Transcrição sóbria a preto e branco com hash de integridade, índice de anexos e campo de assinatura: para tribunais e autoridades.",
@@ -864,6 +866,8 @@ export default {
   socialCardEmojiTitle: "Emojis mais usados",
   socialCardWordsKicker: "Palavras típicas",
   socialCardWordsTitle: "Palavras que só eles usam",
+  socialCardShowAll: "Ver todos ({count})",
+  socialCardMore: "+{count} outros",
   lookingFor: "Procurando por",
   pdfDownload: "Download de PDF",
   loadingMedia:
