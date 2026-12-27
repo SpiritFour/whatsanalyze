@@ -209,7 +209,7 @@ function rankPeople(stats, { t, formatNumber }) {
   const rest = (others && stats.rest) || [];
   const everyone = [...named, ...rest];
   const total = listed.reduce((sum, person) => sum + person.messages, 0);
-  const most = Math.max(...listed.map((person) => person.messages));
+  const most = Math.max(...named.map((person) => person.messages));
   const withVoiceNotes = listed.some((person) => person.voiceNotes > 0);
 
   const nameOf = (person) => {
@@ -239,8 +239,10 @@ function rankPeople(stats, { t, formatNumber }) {
     percent: percentOf(person),
     value: formatNumber(person.messages),
     // The bars compare people with each other: in a big group everyone's
-    // share of the whole chat would be a sliver.
-    width: (person.messages / most) * 100,
+    // share of the whole chat would be a sliver. "Others" isn't a person:
+    // their sum would dwarf everyone, and cut off at the top person's length
+    // it would lie, so they have no bar, only the numbers.
+    width: person === others ? null : (person.messages / most) * 100,
     details: [
       {
         label: t("totalWords").replace(/\s*[:：]$/, ""),

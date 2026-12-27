@@ -63,6 +63,44 @@ test.describe("Which one is you?", () => {
     await expect(dialog).toHaveCount(0);
   });
 
+  test("the circles take a letter from the name, not a bracket or an emoji", async ({
+    page,
+  }) => {
+    const names = ["Omar (عمر)", "Łukasz Żak", "🌻 Emma", "+49 151 2345678"];
+    const chat = names.concat(names).map((name, i) => {
+      return `1/${1 + i}/21, 10:0${i} - ${name}: hello ${i}`;
+    });
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "names.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(chat.join("\n")),
+    });
+    const dialog = page.getByTestId("who-are-you");
+    await expect(dialog).toBeVisible();
+    const circles = (scope) =>
+      scope
+        .locator("[aria-hidden=true]")
+        .evaluateAll((all) => all.map((el) => el.textContent.trim()));
+    expect(
+      (await circles(dialog.locator(".who-are-you__list"))).sort(),
+    ).toEqual(["41", "E", "O", "ŁŻ"].sort());
+
+    await dialog.getByRole("button", { name: "Omar" }).click();
+    const facts = page.locator("#fun-facts article header");
+    await expect(facts).toHaveCount(4);
+    expect((await circles(facts)).sort()).toEqual(["4", "E", "O", "Ł"].sort());
+
+    // The PDF draws its own circles.
+    await page.goto("/tools/whatsapp-to-pdf/");
+    await page.locator('[data-tab="cover"]').click();
+    const faces = page.locator(".cover-preview .cp-face");
+    await expect(faces).toHaveCount(4);
+    expect((await faces.allTextContents()).sort()).toEqual(
+      ["41", "E", "O", "ŁŻ"].sort(),
+    );
+  });
+
   test("a tool asks after an upload, and the PDF starts from the answer", async ({
     page,
   }) => {

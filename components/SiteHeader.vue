@@ -559,4 +559,61 @@ watch(
     box-shadow: inset 2px 0 0 $c-green-accent;
   }
 }
+
+// The narrowest phones, where the bar ran off the edge once a chat was saved.
+// Everything stays: first the gaps shrink, then the wordmark and the language
+// picker, and below 360px, next to a subscriber's badge, the buttons a little too.
+@mixin smaller-names($wordmark) {
+  .site-header__wordmark {
+    font-size: $wordmark;
+  }
+
+  :deep(.language-switcher__current) {
+    padding-left: 0.4rem;
+    padding-right: 1.4rem;
+  }
+
+  :deep(.language-switcher__chevron) {
+    right: 0.25rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .site-header__inner {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .site-header__brand,
+  .site-header__actions {
+    gap: 0.4rem;
+  }
+
+  .site-header__inner:has(.site-header__pro) {
+    @include smaller-names(0.95rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header__inner {
+    @include smaller-names(0.9rem);
+  }
+
+  .site-header__inner:has(.site-header__pro) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    gap: 0.25rem;
+    @include smaller-names(0.8rem);
+
+    .site-header__actions {
+      gap: 0.25rem;
+    }
+
+    .site-header__library,
+    .site-header__burger {
+      width: 36px;
+    }
+  }
+}
 </style>

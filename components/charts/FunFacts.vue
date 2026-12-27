@@ -57,6 +57,8 @@
 </template>
 
 <script>
+import { firstLetter } from "~/utils/initials";
+
 export default {
   props: ["chartdata"],
   data() {
@@ -88,7 +90,7 @@ export default {
   methods: {
     /** First letter of the name, for the colour chip that identifies them. */
     initial(name) {
-      return (name || "?").trim().charAt(0).toUpperCase();
+      return firstLetter(name).toUpperCase();
     },
     /** The four counts, shown as tiles. */
     numberRows(person) {

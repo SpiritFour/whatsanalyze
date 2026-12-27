@@ -85,6 +85,7 @@ import {
   setWhoAreYouMounted,
   useWhoAreYou,
 } from "~/composables/useWhoAreYou";
+import { initials } from "~/utils/initials";
 
 const { t } = useI18n();
 const { question, answer } = useWhoAreYou();
@@ -92,13 +93,6 @@ const sheet = ref<HTMLElement | null>(null);
 
 // Exports mark names with invisible direction characters.
 const shown = (name: string) => name.replace(/‎/g, "").trim();
-const initials = (name: string) =>
-  shown(name)
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => [...word][0] ?? "")
-    .join("")
-    .toUpperCase();
 
 watch(sheet, (panel) => panel?.focus(), { flush: "post" });
 

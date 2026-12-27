@@ -17,7 +17,7 @@
               insetInlineStart: `calc(${at}% - 11px)`,
               background: PERSON_COLORS[i],
             }"
-            >{{ people[i].charAt(0) }}</span
+            >{{ firstLetter(people[i]) }}</span
           >
         </div>
       </div>
@@ -29,6 +29,7 @@
 import { computed } from "vue";
 import type { ChartFacts } from "~/utils/ai/report";
 import { PERSON_COLORS } from "~/utils/ai/chartFacts";
+import { firstLetter } from "~/utils/initials";
 import ChartCard from "~/components/ai/charts/ChartCard.vue";
 
 /**

@@ -41,6 +41,7 @@
             </div>
 
             <div
+              v-if="person.width !== null"
               class="mt-1.5 h-3 rounded-full"
               aria-hidden="true"
               :style="{

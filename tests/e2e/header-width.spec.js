@@ -3,7 +3,7 @@
  * menu button, the header ran off the edge in seven languages, and with
  * saved chats also on wide screens in French, Portuguese and Japanese.
  * Checked with a saved chat, so the saved-chats button takes its room too:
- * the widest the header gets.
+ * the widest the header gets. The smallest phones have the same problem.
  */
 const { analyzeChat, expect, test } = require("./fixtures");
 
@@ -24,6 +24,7 @@ const LOCALES = [
 // now (1200), the width from which the bar stops growing, and beyond it.
 const WIDTHS = [1025, 1040, 1199, 1200, 1280, 1440];
 const PAGES = ["/tools/whatsapp-to-pdf/", "/wrapped/results/"];
+const PHONE_PAGES = ["/", "/tools/whatsapp-to-pdf/", "/wrapped/"];
 
 /** How far anything in the header reaches past its padding, in pixels. */
 const overflow = (page) =>
@@ -72,5 +73,48 @@ for (const locale of LOCALES) {
         ).toBeLessThanOrEqual(0);
       }
     }
+  });
+
+  test(`the header fits the smallest phones in ${locale}`, async ({ page }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+    await expect(page.locator(".library-status")).toContainText(
+      "Saved on this device",
+    );
+
+    const check = async (parts, widths) => {
+      await page.setViewportSize({ width: 375, height: 640 });
+      for (const path of PHONE_PAGES) {
+        await page.goto(`${locale === "en" ? "" : `/${locale}`}${path}`);
+        for (const part of parts)
+          await expect(page.locator(`.site-header__${part}`)).toBeVisible();
+
+        for (const width of widths) {
+          await page.setViewportSize({ width, height: 640 });
+          expect(
+            await overflow(page),
+            `${path} at ${width}px`,
+          ).toBeLessThanOrEqual(0);
+        }
+      }
+    };
+    const parts = ["logo", "wordmark", "library", "burger"];
+    await check(parts, [320, 340, 359, 360, 374, 375]);
+
+    // A subscriber has a badge in there too.
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "subscription",
+        JSON.stringify({
+          subscription: {
+            email: "subscriber@example.com",
+            subscriptionId: "sub_test_subscriber",
+            expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
+          },
+          isVerified: true,
+        }),
+      ),
+    );
+    await check([...parts, "pro"], [320, 340, 359, 360, 374]);
   });
 }
