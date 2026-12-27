@@ -104,7 +104,7 @@
             <span
               class="avatar-circle"
               :style="{ background: colorOf(p.name) }"
-              >{{ p.name.charAt(0) }}</span
+              >{{ firstLetter(p.name) }}</span
             >
             <div>
               <strong>{{ p.name }}</strong>
@@ -136,7 +136,7 @@
             <span
               class="avatar-circle"
               :style="{ background: colorOf(teaserPerson(n - 1)!.name) }"
-              >{{ teaserPerson(n - 1)!.name.charAt(0) }}</span
+              >{{ firstLetter(teaserPerson(n - 1)!.name) }}</span
             >
             <div>
               <strong>{{ teaserPerson(n - 1)!.name }}</strong>
@@ -380,6 +380,7 @@ import { computed, ref } from "vue";
 import type { AiReport } from "~/utils/ai/report";
 import { namesLocks } from "~/utils/ai/previewTest";
 import { PERSON_COLORS } from "~/utils/ai/chartFacts";
+import { firstLetter } from "~/utils/initials";
 import StoryTimeline from "~/components/ai/charts/StoryTimeline.vue";
 import MoodChart from "~/components/ai/charts/MoodChart.vue";
 import ChangedLately from "~/components/ai/charts/ChangedLately.vue";

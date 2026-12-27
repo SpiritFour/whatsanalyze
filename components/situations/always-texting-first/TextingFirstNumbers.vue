@@ -24,7 +24,7 @@
       >
         <div class="texting-first__head">
           <span class="texting-first__avatar" aria-hidden="true">
-            {{ person.name.charAt(0) }}
+            {{ firstLetter(person.name) }}
           </span>
           <strong class="texting-first__name">{{ person.name }}</strong>
         </div>
@@ -94,6 +94,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { firstLetter } from "~/utils/initials";
 
 export interface TextingFirstPerson {
   name: string;

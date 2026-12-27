@@ -168,9 +168,7 @@
                 :src="design.avatarUrls.value[name]"
                 alt=""
               />
-              <span v-else class="design__peek-face">{{
-                initialsOf(name)
-              }}</span>
+              <span v-else class="design__peek-face">{{ initials(name) }}</span>
             </template>
           </span>
           <span>{{ t("pdfTool.design.avatarsPeek") }}</span>
@@ -196,7 +194,7 @@
             class="design__face design__face--initials"
             aria-hidden="true"
           >
-            {{ initialsOf(name) }}
+            {{ initials(name) }}
           </span>
           <span class="design__person-name">{{ name }}</span>
           <label class="design__file design__file--small">
@@ -352,6 +350,7 @@ import {
   isPremiumDesign,
   mutedOn,
 } from "~/utils/pdf/chatDesign";
+import { initials } from "~/utils/initials";
 import { CHAT_FONT_IDS, chatFontFamily } from "~/utils/pdf/chatFonts";
 
 const { t } = useI18n();
@@ -404,19 +403,6 @@ function pickAvatar(name, event) {
   const file = event.target.files?.[0];
   if (file) design.setAvatar(name, file);
   event.target.value = "";
-}
-
-/** Up to two initials, as the chat header shows them. */
-function initialsOf(name) {
-  return (
-    String(name)
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => Array.from(part)[0] || "")
-      .join("")
-      .toUpperCase() || "?"
-  );
 }
 
 function pickCover(event) {

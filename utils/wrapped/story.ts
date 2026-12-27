@@ -1,5 +1,6 @@
 import type { Component, ComputedRef, InjectionKey } from "vue";
 import { inject } from "vue";
+import { initialLetters } from "~/utils/initials";
 
 /** One slide of the story, as pages/wrapped/results.vue lines them up. */
 export interface StorySlide {
@@ -96,7 +97,7 @@ export function shortName(name: string): string {
 
 /** "E." — for a card that should not name anyone. */
 export function initial(name: string): string {
-  const letter = [...shortName(name)].find((char) => /\p{L}|\p{N}/u.test(char));
+  const [letter] = initialLetters(name, 1);
   return letter ? `${letter.toUpperCase()}.` : "?";
 }
 

@@ -188,6 +188,17 @@ test.describe("who talks the most in a group", () => {
       await expect(rows).toHaveCount(9);
       await expect(rows.first()).toContainText("P1");
       await expect(rows.last()).toContainText("Others (42)");
+      // The bars compare people: the top one is full, a sum has none.
+      const bars = card.locator("li [style*='width']");
+      await expect(bars).toHaveCount(8);
+      expect(
+        await bars.evaluateAll((all) =>
+          [all[0], all[7]].map((bar) =>
+            Math.round(parseFloat(bar.style.width)),
+          ),
+        ),
+      ).toEqual([100, 93]);
+      await expect(rows.last().locator("[style*='width']")).toHaveCount(0);
       // The long name wraps instead of pushing the card wider.
       expect(
         await card.evaluate((el) => el.scrollWidth - el.clientWidth),

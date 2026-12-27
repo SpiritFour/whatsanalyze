@@ -193,8 +193,11 @@ describe("who talks the most in a group", () => {
       rank: "",
       // 51 + 52 + ... + 92 messages, more than anyone above it.
       value: "3,003",
-      width: 100,
+      // A sum of 42 people is no bar next to one person's.
+      width: null,
     });
+    expect(people[0].width).toBe(100);
+    expect(people[7].width).toBeCloseTo(93);
     expect(column(card, "rank").slice(0, 8)).toEqual([..."12345678"]);
   });
 
@@ -205,7 +208,8 @@ describe("who talks the most in a group", () => {
     expect(card.rest[0]).toMatchObject({ name: "P9", rank: "9", value: "92" });
     // P50 and P51 wrote 51 messages each.
     expect(card.rest.slice(-2).map(({ rank }) => rank)).toEqual(["50", "50"]);
-    expect(card.rest[0].width).toBeLessThan(card.ranking.people[7].width);
+    expect(card.rest[0].width).toBeCloseTo(92);
+    expect(card.rest.at(-1).width).toBeCloseTo(51);
     expect(groupCard(crowd(9))).toMatchObject({ rest: [], showAll: "" });
   });
 
@@ -219,6 +223,8 @@ describe("who talks the most in a group", () => {
     const card = buildSocialCards(stats, { t, locale: "en" })[1];
     expect(card).toMatchObject({ rest: [], showAll: "" });
     expect(column(card, "name").at(-1)).toBe("pdfTool.analysis.others");
+    expect(column(card, "width")[0]).toBe(100);
+    expect(column(card, "width").at(-1)).toBeNull();
   });
 
   it("ranks a contact saved as Others like anyone else", () => {
