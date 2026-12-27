@@ -1,6 +1,6 @@
-import { onlyEmoji } from "emoji-aware";
 import moment from "moment";
 import { othersColor } from "~/utils/colors";
+import { rankEmojis } from "~/utils/emoji";
 import { Chat, isNoiseWord } from "~/utils/transformChatData";
 
 // WhatsApp exports reference voice notes either by attachment file name or by
@@ -8,35 +8,6 @@ import { Chat, isNoiseWord } from "~/utils/transformChatData";
 // honest across locales without parsing the attachment archive.
 const VOICE_NOTE_PATTERN =
   /\.(opus|m4a|mp3|aac|ogg)\b|\b(ptt|audio)\b[^\n]*\b(omitted|weggelassen|omesso|omitido|omis|ausgeschlossen)\b/i;
-
-const EMOJI_PRESENTATION = /\p{Emoji_Presentation}/u;
-
-/**
- * Counted off the word frequencies rather than the messages themselves.
- *
- * `onlyEmoji` costs around 4ms per call, so running it over 30,000 messages
- * took two minutes and froze the page; over the few thousand distinct words
- * behind them it is instant, and it is also how the emoji cloud counts, so the
- * two cannot disagree about who used what.
- */
-function countEmojis(freqDict) {
-  const counts = Object.create(null);
-  Object.entries(freqDict).forEach(([word, freq]) => {
-    // Most words hold none, and asking onlyEmoji is the slow part.
-    if (!EMOJI_PRESENTATION.test(word)) return;
-    const emojis = onlyEmoji(word);
-    if (!Array.isArray(emojis)) return;
-    emojis.forEach((emoji) => {
-      // Skip text-presentation glyphs (©, ™, digits with keycaps) which read as
-      // noise on a share card.
-      if (!EMOJI_PRESENTATION.test(emoji)) return;
-      counts[emoji] = (counts[emoji] || 0) + freq;
-    });
-  });
-  return Object.entries(counts)
-    .sort((a, b) => b[1] - a[1])
-    .map(([emoji, count]) => ({ emoji, count }));
-}
 
 function countVoiceNotes(messages) {
   return messages.filter(({ message }) =>
@@ -136,7 +107,7 @@ export function collectSocialStats(chat) {
       messages: person.messages.length,
       words: Chat.getTotalNumberOfWords(person.messages),
       voiceNotes: countVoiceNotes(person.messages),
-      emojis: countEmojis(personFreq).slice(0, 5),
+      emojis: rankEmojis(Object.entries(personFreq)).slice(0, 5),
       hourly,
       peakHour: peakHourOf(hourly),
       // Late evening and the small hours both count as "up late", which a plain

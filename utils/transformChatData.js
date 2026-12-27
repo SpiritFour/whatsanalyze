@@ -4,19 +4,10 @@ import {
   hexToRgbA,
   othersColor,
 } from "~/utils/colors";
-import { onlyEmoji } from "emoji-aware";
 import moment from "moment";
+import { rankEmojis } from "~/utils/emoji";
 import { participantMessages } from "~/utils/utils";
 import { COMMON_STOPWORDS, normalizeWord } from "~/utils/stopwords";
-
-/**
- * `onlyEmoji` returns `false` (not an array) when parsing fails on unpaired
- * surrogates or unhandled Unicode characters. Normalize to an array.
- */
-function safeOnlyEmoji(text) {
-  const emojis = typeof text === "string" ? onlyEmoji(text) : [];
-  return Array.isArray(emojis) ? emojis : [];
-}
 
 /**
  * Words that say nothing about the conversation.
@@ -125,19 +116,13 @@ export class Chat {
     return chat_distribution.filter(singleOccurrence);
   }
 
-  static match_emojys(chat_distribution, terminationCondition = 3) {
-    let mostUsedEmojis = new Set();
-    const regexpEmojiPresentation = /\p{Emoji_Presentation}/gu;
-    for (let entry of chat_distribution) {
-      if (mostUsedEmojis.size === terminationCondition) {
-        return mostUsedEmojis;
-      }
-      let emojis = safeOnlyEmoji(entry[0]);
-      if (emojis.length !== 0 && emojis[0].match(regexpEmojiPresentation)) {
-        mostUsedEmojis.add(emojis[0]);
-      }
-    }
-    return mostUsedEmojis;
+  /** The most used emojis: the first ones of the emoji card, too. */
+  static match_emojys(chat_distribution, limit = 3) {
+    return new Set(
+      rankEmojis(chat_distribution)
+        .slice(0, limit)
+        .map(({ emoji }) => emoji),
+    );
   }
 
   static get_longest_message(chat_object) {
@@ -560,18 +545,9 @@ export class Chat {
 
   getEmojiCloudData() {
     return this._allWords.then((words) => {
-      const emojiFrequencies = {};
-
-      words.forEach(({ word, freq }) => {
-        safeOnlyEmoji(word).forEach((emoji) => {
-          emojiFrequencies[emoji] = (emojiFrequencies[emoji] || 0) + freq;
-        });
-      });
-
-      return Object.entries(emojiFrequencies)
-        .sort((a, b) => b[1] - a[1])
+      return rankEmojis(words.map(({ word, freq }) => [word, freq]))
         .slice(0, this._maxWordsEmojiCloud)
-        .map(([word, freq]) => ({ word, freq }));
+        .map(({ emoji, count }) => ({ word: emoji, freq: count }));
     });
   }
 }
