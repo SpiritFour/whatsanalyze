@@ -30,6 +30,9 @@ function shareOfHours(hourly, from, to) {
   return inRange / total;
 }
 
+/** Flags belong on the emoji card, not among the words. */
+const FLAGS = /^(?:\p{Regional_Indicator}|\u{1F3F4}[\u{E0020}-\u{E007F}])/u;
+
 /**
  * Picks the words a person uses far more often than everybody else in the chat.
  * Score is the person's share of all uses of that word, weighted by how often
@@ -38,7 +41,8 @@ function shareOfHours(hourly, from, to) {
 function signatureWords(personFreq, overallFreq, limit) {
   return Object.entries(personFreq)
     .filter(
-      ([word, freq]) => freq >= 3 && word.length > 2 && !isNoiseWord(word),
+      ([word, freq]) =>
+        freq >= 3 && word.length > 2 && !isNoiseWord(word) && !FLAGS.test(word),
     )
     .map(([word, freq]) => ({
       word,

@@ -102,4 +102,17 @@ describe("a couple whose favourite emoji is the red heart", () => {
     const [first] = await chat.getEmojiCloudData();
     expect(first.word).toBe("❤️");
   });
+
+  it("doesn't take a flag for a word only one person uses", () => {
+    const flags = new Chat(
+      Array.from({ length: 5 }, (_, i) => ({
+        author: i % 2 ? "Mia" : "Ben",
+        date: new Date(2025, 0, 1 + i),
+        message: "caipirinha 🇧🇷 🇧🇷🇧🇷 🇧🇷 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      })),
+    );
+    const [ben] = collectSocialStats(flags).people;
+    expect(ben.signatureWords.map(({ word }) => word)).toEqual(["caipirinha"]);
+    expect(ben.emojis[0]).toEqual({ emoji: "🇧🇷", count: 12 });
+  });
 });
