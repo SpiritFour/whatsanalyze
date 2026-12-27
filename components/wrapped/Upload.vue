@@ -75,7 +75,12 @@ import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
-import { describeFileForAnalytics, withRecognizedName } from "~/utils/fileKind";
+import {
+  asZipIfNamedAsText,
+  describeFileForAnalytics,
+  firstLineShape,
+  withRecognizedName,
+} from "~/utils/fileKind";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
 import { useWrappedSample } from "~/composables/useWrappedSample";
 import type { AiCardKind } from "~/utils/wrapped/aiCards";
@@ -121,13 +126,27 @@ async function openFiles(files: File[], method: "picker" | "drop") {
   if (!files[0] || isLoading.value) return;
   // Android often hands over an export without its name's ending or a type:
   // named by its content, it opens as what it is.
+  // A zip saved under a text name (".txt") opens as the zip it is.
   const file =
-    files.length === 1 ? await withRecognizedName(files[0]) : files[0];
-  // Why it failed, with what kind of file it was (never its name).
+    files.length === 1
+      ? await asZipIfNamedAsText(await withRecognizedName(files[0]))
+      : files[0];
+  // Why it failed, with what kind of file it was (never its name), and for
+  // a text file that held no chat, its first line's shape.
   const reportFailure = (code: string) =>
-    describeFileForAnalytics(files.length === 1 ? file : null)
-      .catch(() => undefined)
-      .then((fileType) => analyticsChat.parsedError(code, fileType));
+    Promise.all([
+      describeFileForAnalytics(files.length === 1 ? file : null),
+      code === "no_messages" && files.length === 1
+        ? firstLineShape(file)
+        : undefined,
+    ])
+      .catch(() => [undefined, undefined])
+      .then(([fileType, shape]) =>
+        analyticsChat.parsedError(code, fileType, {
+          from: method,
+          reason: shape,
+        }),
+      );
   const isFreeUpload = !isSubscriptionValid.value;
   if (
     WRAPPED_PAYWALL_ENABLED &&

@@ -41,7 +41,11 @@ import {
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
 import { participantMessages } from "~/utils/utils";
-import { describeFileForAnalytics, withRecognizedName } from "~/utils/fileKind";
+import {
+  describeFileForAnalytics,
+  firstLineShape,
+  withRecognizedName,
+} from "~/utils/fileKind";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import {
   chatMessenger,
@@ -142,6 +146,8 @@ export default {
       this.processing = true;
       this.wrongFile = false;
       const files = await filesPromise.catch(() => []);
+      // Why none came, if none did (utils/shareTarget.js), for analytics.
+      this.shareMissingReason = files.reason ?? null;
       return this.processFileList(files, true);
     },
     /**
@@ -158,6 +164,7 @@ export default {
       // type; named by its content, it counts and saves as what it is.
       if (files.length === 1) files[0] = await withRecognizedName(files[0]);
       this.pickedFile = files.length === 1 ? files[0] : null;
+      this.pickedHow = shared ? "share" : how;
 
       this.sampleRequest?.abort();
       this.sampleRequest = null;
@@ -167,7 +174,12 @@ export default {
       this.wrongFile = false;
       this.fileErrorKey = "fileWrong";
 
-      if (!files.length) return this.showErrorMessage(SHARED_FILE_MISSING);
+      if (!files.length) {
+        return this.showErrorMessage(
+          SHARED_FILE_MISSING,
+          this.shareMissingReason ?? undefined,
+        );
+      }
 
       const multiple = shared || files.length > 1;
       if (!multiple) {
@@ -257,7 +269,9 @@ export default {
       }
     },
 
-    showErrorMessage(text = undefined) {
+    // `reason`: what analytics gets to say why, when it isn't the file's
+    // first line (no_messages) that does.
+    showErrorMessage(text = undefined, reason = undefined) {
       this.wrongFile = true;
       this.fileErrorKey =
         text === SHARED_FILE_MISSING
@@ -273,10 +287,24 @@ export default {
       // What kind of file failed (never its name), to tell a format we can't
       // read from a file that is no chat.
       const picked = this.pickedFile;
+      const from = this.pickedHow ?? undefined;
       this.pickedFile = null;
-      describeFileForAnalytics(picked)
-        .catch(() => undefined)
-        .then((fileType) => analyticsChat.parsedError(errorCode, fileType));
+      this.pickedHow = null;
+      // A text file with no messages: its first line's shape, never its
+      // words, to see which date format we don't read yet.
+      Promise.all([
+        describeFileForAnalytics(picked),
+        reason === undefined &&
+        text === "no_messages" &&
+        picked &&
+        !isZipFile(picked)
+          ? firstLineShape(picked)
+          : reason,
+      ])
+        .catch(() => [undefined, reason])
+        .then(([fileType, why]) =>
+          analyticsChat.parsedError(errorCode, fileType, { from, reason: why }),
+        );
     },
   },
 };

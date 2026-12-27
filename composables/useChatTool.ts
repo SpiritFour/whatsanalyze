@@ -13,6 +13,7 @@ import {
   hasChatEnding,
   sniffFileKind,
   withRecognizedName,
+  renamedAsZip,
 } from "~/utils/fileKind";
 import { chooseChat } from "~/composables/useChatChooser";
 
@@ -310,7 +311,16 @@ export async function parseChatFile(
     ) {
       throw new Error(UNSUPPORTED_FILE_TYPE);
     }
-    const imported = await importChatText(await fileOrText.text(), {
+    const text = await fileOrText.text();
+    // A zip saved under a text name (".txt"): its first bytes say so, read
+    // from the text already in hand. Opened as the zip it is.
+    if (
+      text.startsWith("PK\u0003\u0004") ||
+      text.startsWith("PK\u0005\u0006")
+    ) {
+      return parseChatFile(renamedAsZip(fileOrText));
+    }
+    const imported = await importChatText(text, {
       ...importOptions,
       sourcePath: fileOrText.webkitRelativePath || fileOrText.name,
     });

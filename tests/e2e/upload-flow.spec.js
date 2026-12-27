@@ -53,6 +53,47 @@ test.describe("the upload flow", () => {
     expect(names).not.toContain("file_parsed_error");
   });
 
+  test("opens a zip saved under the chat file's .txt name @mobile", async ({
+    page,
+  }) => {
+    // Some Android apps keep the chat file's name for the export they save.
+    const zip = new JSZip();
+    zip.file("WhatsApp Chat with Morgan.txt", CHAT);
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "WhatsApp Chat with Morgan.txt",
+      mimeType: "text/plain",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await expect(page.locator("#chat")).toContainText("Found the file.");
+    const names = (await gaEvents(page)).map((e) => e.name);
+    expect(names).toContain("file_parsed_success");
+    expect(names).not.toContain("file_parsed_error");
+  });
+
+  test("tells analytics a text file's first line's shape, not its words", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "notes.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Shopping 24.12.: Milk, 2 eggs\nBread"),
+    });
+    await expect(box(page)).toContainText("Wrong file format!");
+    const events = await gaEvents(page);
+    const params = events.find((e) => e.name === "file_parsed_error").params;
+    expect(params).toMatchObject({
+      error_code: "no_messages",
+      file_type: "txt|text/plain|text",
+      from: "picker",
+      reason: "a 99.99.: a, 9 a",
+    });
+    // Which release sent it, to tell an old open tab from the current code.
+    expect(params.build).toBeTruthy();
+    expect(JSON.stringify(events)).not.toMatch(/Milk|Shopping|eggs/);
+  });
+
   test("says which kind of file failed, without its name", async ({ page }) => {
     await page.goto("/");
     await page.locator("#uploadmytextfile").setInputFiles({
