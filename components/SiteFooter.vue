@@ -22,11 +22,7 @@
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <NuxtLink :to="localePath('/')" class="site-footer__brand-link">
-            <img
-              alt="WhatsAnalyze logo"
-              class="site-footer__logo"
-              src="~/assets/whatsanalyze-logo-white.png"
-            />
+            <img alt="" class="site-footer__logo" src="/favicon.svg" />
             <span class="site-footer__wordmark">WhatsAnalyze</span>
           </NuxtLink>
           <p class="site-footer__tagline">{{ $t("footer.madeBy") }}</p>
@@ -255,6 +251,7 @@ const company = computed(() => [
 }
 
 .site-footer__logo {
+  filter: brightness(0) invert(1);
   height: 28px;
   width: auto;
 }
