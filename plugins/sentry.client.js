@@ -1,21 +1,12 @@
 import { onNuxtReady } from "#imports";
 import { captureException, setSentryLoader } from "~/utils/sentry";
+import { isInjectedScriptError, scrubEvent } from "~/utils/sentryEvent";
 import { ignoreChunkError } from "./chunk-error-reload.client";
 
 // Sentry loads once the page has painted (or at the first error before
 // that), so it stays out of the JS the first paint waits for.
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig();
-
-  // Current share links carry a key in the fragment, older ones in the query.
-  // Sentry copies the page URL into the request, breadcrumbs, spans and trace
-  // data. Rather than chase every field, redact it across the whole event.
-  const scrubEvent = (event) =>
-    JSON.parse(
-      JSON.stringify(event)
-        .replace(/\b(key|iv)=[^&#\s"]*/g, "$1=[redacted]")
-        .replace(/#[\w\-.=%]{20,}/g, "#[redacted]"),
-    );
 
   let sentry;
   const load = () =>
@@ -34,13 +25,13 @@ export default defineNuxtPlugin((nuxtApp) => {
           // 100% exhausted the monthly span quota by mid-month (Dec 2026).
           tracesSampleRate: 0.1,
           beforeSendTransaction: scrubEvent,
-          beforeSend(rawEvent) {
-            const event = scrubEvent(rawEvent);
-            if (!config.public.local && event.exception) {
-              Sentry.showReportDialog({ eventId: event.event_id });
-            }
-            return event;
-          },
+          beforeSend: (event) =>
+            isInjectedScriptError(event, {
+              userAgent: navigator.userAgent,
+              host: location.host,
+            })
+              ? null
+              : scrubEvent(event),
         });
         return Sentry;
       })
