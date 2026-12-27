@@ -75,6 +75,47 @@ test.describe("chat highlights", () => {
   });
 });
 
+/** A couple that mostly sends hearts, some phones without U+FE0F. */
+const HEARTS_CHAT = {
+  name: "hearts.txt",
+  mimeType: "text/plain",
+  buffer: Buffer.from(
+    Array.from({ length: 28 }, (_, i) => [
+      `1/${i + 1}/24, 09:00 - Mia: good morning ${i % 2 ? "❤️" : "❤"}`,
+      `1/${i + 1}/24, 21:00 - Ben: sleep well ${i % 3 ? "❤️❤️" : "😂 ☺️"}`,
+    ])
+      .flat()
+      .join("\n"),
+  ),
+};
+
+test("the red heart comes first where it is used most, in the image too", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { value: undefined });
+    window.__drawn = "";
+    const { fillText } = CanvasRenderingContext2D.prototype;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+      window.__drawn += text;
+      return fillText.call(this, text, ...rest);
+    };
+  });
+  await page.goto("/");
+  await analyzeChat(page, HEARTS_CHAT);
+
+  const card = page.locator("#highlight-emoji");
+  await expect(card).toContainText(/Ben\s*❤️\s*36\s*(😂|☺️)\s*10/);
+  await expect(card).toContainText(/Mia\s*❤️\s*28/);
+  await expect(page.locator("#fun-facts")).toContainText("❤️");
+
+  await page.evaluate(() => (window.__drawn = ""));
+  const download = page.waitForEvent("download");
+  await card.getByRole("button", { name: "Download Results" }).click();
+  await download;
+  expect(await page.evaluate(() => window.__drawn)).toContain("❤️");
+});
+
 test.describe("who talks the most in a group", () => {
   test("lists everyone, on the page and in the image @mobile", async ({
     page,

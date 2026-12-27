@@ -24,8 +24,13 @@ describe("normalizeWord", () => {
     expect(normalizeWord("\ud83d")).toBe("");
     expect(normalizeWord("\udc00")).toBe("");
     expect(normalizeWord("\ud83da\udc00")).toBe("a");
-    expect(normalizeWord("\u{1F1E6}\u{1F1E7}")).toBe("");
-    expect(normalizeWord("\u{1F1E6}hello\u{1F1E7}")).toBe("hello");
+    expect(normalizeWord("\u{1D100}\u{1D101}")).toBe("");
+    expect(normalizeWord("\u{1D100}hello\u{1D101}")).toBe("hello");
+  });
+
+  it("keeps flags whole", () => {
+    expect(normalizeWord("🇧🇷!")).toBe("🇧🇷");
+    expect(normalizeWord("(🏴󠁧󠁢󠁥󠁮󠁧󠁿)")).toBe("🏴󠁧󠁢󠁥󠁮󠁧󠁿");
   });
 
   it("does not overflow the RegExp backtrack stack on huge non-word runs (WHATSANALYZE-11V)", () => {
