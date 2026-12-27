@@ -79,6 +79,10 @@ watch(() => props.background, applyBackground);
 
 <style lang="scss" scoped>
 .chat-preview {
+  // Inherited styles cross into the shadow root; the PDF has none of the
+  // page's, and the preview breaks lines where the PDF does.
+  word-break: normal;
+  overflow-wrap: normal;
   /* phones: leave room for the controls under it */
   max-height: 55vh;
 

@@ -59,6 +59,23 @@
   }
 }
 
+// Korean breaks between words; browsers break inside them unless told not to.
+// Not Chinese and Japanese, which have no spaces to break at. Set on <html>
+// so that it is only inherited, and a component's own `word-break` or
+// `overflow-wrap` wins. `anywhere` keeps long names, links and "ㅋㅋㅋ" inside
+// their boxes; with `break-word` they would widen a flex or grid item.
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+// The browser's own print of the chat PDF (components/tools/ChatPdfTool.vue)
+// breaks lines as the PDF does, which is laid out without the page's styles.
+#cv-print-root {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 .only-visible-to-html2canvas {
   display: none;
 }

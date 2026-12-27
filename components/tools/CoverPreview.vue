@@ -73,6 +73,8 @@ watch(() => [props.html, props.css], render);
   /* inherited styles cross into the shadow root: reset what the page sets */
   text-align: left;
   line-height: normal;
+  word-break: normal;
+  overflow-wrap: normal;
   position: absolute;
   top: 0;
   left: 0;

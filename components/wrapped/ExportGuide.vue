@@ -227,8 +227,10 @@ onMounted(() => {
   if (/android/i.test(navigator.userAgent)) changeSystemTo("Android");
 });
 
+// `overflow-wrap: normal`: a row this tight would shrink Korean labels to one
+// syllable a line (assets/variables.scss).
 const navButton =
-  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950";
+  "[overflow-wrap:normal] inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950";
 
 // Back · Step x of n · Next — and on the last step, the way to the upload.
 // Rendered twice (under the open step on phones, under the list on
