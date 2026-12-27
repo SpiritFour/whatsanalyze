@@ -65,11 +65,14 @@ test("the full reading quotes the chat, draws its numbers and says what to do @m
   ).toContainText("I do think about you");
   await shot(answer, `${tag}-answer`);
 
-  // Two short sentences, then the answer in one, with the way down to it.
-  const summary = report.locator(".report-summary");
-  await expect(summary).toContainText("Yes, he still cares");
-  await summary.getByRole("button", { name: "Read the full answer" }).click();
-  await expect(answer).toBeInViewport();
+  // First the answer, in one line and whole, and asking on; then the rest.
+  await expect(answer).toContainText("Yes, he still cares");
+  const order = await report.evaluate((el) =>
+    [".report-answer", ".coach", ".report-summary", ".chart-card"].map(
+      (part) => el.querySelector(part).getBoundingClientRect().top,
+    ),
+  );
+  expect(order).toEqual([...order].sort((a, b) => a - b));
 
   // The charts, drawn from the page's own count of the chat.
   const story = report.locator(".chart-card", { hasText: "Your story so far" });
@@ -104,7 +107,6 @@ test("the full reading quotes the chat, draws its numbers and says what to do @m
   ).toContainText(/Messages a week\s*46\s*→\s*19/);
   // The board shows the numbers, so the cards don't draw them again.
   await expect(report.locator(".report-grid .badge")).toHaveCount(0);
-  // Asking on sits in the reading, before what they talk about.
   await expect(report.locator(".coach")).toHaveCount(1);
   // Each message is quoted once in the whole reading.
   const ids = await report
@@ -358,9 +360,9 @@ test("an answer from the functions before the charts still reads as a whole @mob
     ...old,
     people: old.people.map(({ name, role, style }) => ({ name, role, style })),
   });
-  // The whole answer opens it: there is no short one to send people down.
+  // The whole answer opens it, without a short one.
   await expect(report.locator(".report-answer")).toHaveCount(1);
-  await expect(report.getByText("Read the full answer")).toHaveCount(0);
+  await expect(report.locator(".report-answer__short")).toHaveCount(0);
   await expect(report.locator(".report-card").first()).toHaveClass(
     /report-answer/,
   );

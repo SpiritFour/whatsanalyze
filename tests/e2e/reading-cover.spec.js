@@ -90,7 +90,7 @@ test("a Pro reading opens with its picture, without a jump @mobile", async ({
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
   await page.getByRole("button", { name: "Get my AI report" }).click();
 
-  // First the cover made from the reading, above the answer.
+  // First the cover made from the reading, above what the chat is about.
   const cover = page.locator("#ai-report .cover");
   await expect(cover.getByText("Your picture is on its way…")).toBeVisible();
   await expect(cover.getByText("Travel buddies")).toBeVisible();
@@ -99,7 +99,7 @@ test("a Pro reading opens with its picture, without a jump @mobile", async ({
     page.evaluate(
       () =>
         document
-          .querySelector("#ai-report .report-answer")
+          .querySelector("#ai-report .report-summary")
           .getBoundingClientRect().top -
         document.querySelector("#ai-report .cover").getBoundingClientRect().top,
     );
@@ -112,7 +112,7 @@ test("a Pro reading opens with its picture, without a jump @mobile", async ({
   });
   await expect(picture).toBeVisible();
   await expect(cover.getByText("Your picture is on its way…")).toHaveCount(0);
-  // Same height: the answer stays where it was.
+  // Same height: what is under it stays where it was.
   expect(await gap()).toBe(before);
 
   // Tapped, it opens whole.

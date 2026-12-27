@@ -952,7 +952,7 @@ export default {
     "Erhalte deinen Chat als schönes PDF mit aufschlussreichen Einblicken und interessanten Fakten. Meistverwendete Smileys, Share of Speech und vieles mehr ...",
   analyzeMyChat: "Chat jetzt Analysieren",
   analyzeYourOwnWhatsapp: "Analysiere deinen eigenen WhatsApp-Daten",
-  analyzeInSeconds: "Analysiere dein WhatsApp Chat in Sekunden",
+  analyzeInSeconds: "Analysiere deinen WhatsApp-Chat",
   revealInsights:
     "Erhalte Einblicke in <strong>deine Chats</strong> - Jetzt mit noch mehr Graphen, <strong>gratis Statistiken</strong> und kompleten <strong>PDF export</strong>",
   interestedAbout:
@@ -1406,7 +1406,7 @@ export default {
     // The hero title; {messenger} is heroMessenger, a line of its own
     // that names each supported app in turn
     // (components/landing/MessengerWord.vue).
-    heroTitle: "Analysiere deinen {messenger} in Sekunden",
+    heroTitle: "Analysiere deinen {messenger}",
     heroMessenger: "{messenger}-Chat",
     worksWith: "Funktioniert mit",
     howToExport: "So exportierst du einen {messenger}-Chat",
@@ -1420,9 +1420,10 @@ export default {
     sampleResultsTitle: "Analyse des Beispiel-Chats",
     sampleOwnChat: "Mit deinem Chat ausprobieren",
     previewEyebrow: "Das bekommst du",
-    previewTitle: "Analysiere deine Chats",
+    previewTitle: "Diese Diagramme erzählen eure Geschichte",
+    previewFree: "Kostenlos, 100 % privat auf deinem Gerät.",
     previewText:
-      "Nachrichten pro Stunde, Redeanteile, Wortwolken und Fun Facts und vieles mehr.",
+      "Nachrichten pro Stunde, Redeanteile, Wortwolken, Fun Facts und mehr.",
     wrappedEyebrow: "Neu in diesem Jahr",
     pdfEyebrow: "PDF-Export",
     pdfText:
@@ -1443,7 +1444,7 @@ export default {
       chartsTitle: "Diagramme & Statistiken",
       chartsText: "Wer am meisten schreibt, wann und worüber.",
       newYearEyebrow: "KI-Neujahrscheck",
-      newYearQuestion: "Welche guten Vorsätze braucht dein Chat?",
+      newYearQuestion: "Erstelle gute Vorsätze für eure Beziehung",
       newYearCta: "Frag die KI",
     },
   },
@@ -1580,7 +1581,7 @@ export default {
     reportTitle: "Sieh dir die Statistik deines {messenger}-Chats an",
     direct: "Klicken, um direkt hochzuladen",
     showSample: "Erst ein Beispiel ansehen",
-    optionalAiPrivateLine: "Privat auf dem Gerät – Cloud-KI optional",
+    optionalAiPrivateLine: "Privat auf dem Gerät · Cloud-KI optional",
     privateLine: "100 % privat – nichts wird hochgeladen",
     aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
@@ -1699,6 +1700,25 @@ export default {
     ranLocal: "Auf diesem Gerät",
     ranCloud: "Cloud",
     ranPreview: "Cloud-Vorschau",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "Steht da jemand auf dich? Frag deinen Chat.",
+    text: "Beispiel-Chat unten.",
+    where:
+      "Die KI-Analyse läuft kostenlos auf deinem Gerät oder mit der stärkeren Cloud-KI (Pro).",
+    pick: "Wähle eine Frage",
+    asks: "{name} fragt",
+    sample: "Beispiel-Chat",
+    open: "Ganze Auswertung zeigen",
+    openCharts: "Alle Diagramme zeigen",
+    note: "Das ist eine vollständige Pro-Auswertung der Cloud-KI. Ohne Pro bekommst du eine kostenlose Vorschau mit der Antwort und den ersten Diagrammen oder eine vollständige, aber einfachere Auswertung mit KI auf deinem Gerät.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "Deine Ergebnisse",
+    statistics: "Statistiken",
+    ai: "KI-Analyse",
   },
   askAiCard: {
     sent: "Eine Frage wählen schickt den Chat an die KI (Anthropic oder OpenAI), vorher auf deinem Gerät anonymisiert.",
@@ -1978,7 +1998,6 @@ export default {
     ratingReason_too_short: "Zu kurz",
     tryCloud: "Mit der Cloud-KI vergleichen",
     // The reading's charts
-    answerFull: "Ganze Antwort lesen",
     storyTitle: "Eure Geschichte bisher",
     storyTap: "tippe auf einen Moment",
     moodTitle: "Wie es sich angefühlt hat, Monat für Monat",
@@ -2089,7 +2108,7 @@ export default {
     progressSample: "Die KI liest den Beispiel-Chat …",
     sampleReport:
       "Das ist die vollständige Auswertung des Beispiel-Chats, vorab erstellt.",
-    sampleOwnChat: "Mit meinem eigenen Chat ausprobieren",
+    sampleOwnChat: "Mit deinem Chat ausprobieren",
     sampleYoursTitle: "Jetzt du: Was würde dein Chat erzählen?",
     sampleYoursText:
       "Exportiere deinen Chat mit ein paar Fingertipps aus WhatsApp und wähle die Datei aus. Deine erste Auswertung ist eine kostenlose Vorschau, fertig in etwa 20 Sekunden, und der Chat wird auf deinem Gerät anonymisiert, bevor eine KI ihn sieht.",
@@ -2178,7 +2197,7 @@ export default {
     ctaTitle: "Bereit, deinen Chat mit den Augen der KI zu sehen?",
     ctaButton: "Chat hochladen",
     ctaNote: "Privat by Design · Du entscheidest, wo die KI läuft",
-    ask_newyear: "Welche guten Vorsätze braucht unser Chat?",
+    ask_newyear: "Erstelle gute Vorsätze für eure Beziehung",
     prompt_newyear:
       "Welche guten Vorsätze braucht unser Chat? Prüfe: Antworten wir auf Kontaktversuche, wie kommen gute Nachrichten an, wer fängt an, nie umgesetzte Pläne, was immer wieder reibt, Dank und Rückhalt, beste Momente, genannte Ziele. Vorsätze für jeden von uns und für uns zusammen.",
     suggest_newyear_1: "Was hatten wir dieses Jahr vor und nie gemacht?",
@@ -2309,10 +2328,10 @@ export default {
     seoTitle: "Gute Vorsätze aus eurem Chat für {year} | WhatsAnalyze",
     seoDescription:
       "Lass die KI deinen WhatsApp-Chat lesen und gute Vorsätze für jeden von euch und für euch zusammen auflisten: persönliche Ziele und Ziele für eure Beziehung. Mit Pro, anonymisiert für die KI.",
-    ogTitle: "Welche Vorsätze braucht euer Chat für {year}?",
+    ogTitle: "Erstelle gute Vorsätze für eure Beziehung",
     ogDescription:
       "Sieben Fragen aus der Beziehungsforschung, beantwortet aus eurem Chat, mit einer Liste von Vorsätzen für jeden von euch und für euch zusammen.",
-    heroTitle: "Welche Vorsätze braucht euer Chat für {year}?",
+    heroTitle: "Erstelle gute Vorsätze für eure Beziehung",
     heroSubtitle:
       "Die KI liest euren Chat auf sieben Dinge hin, die eine Beziehung oder Freundschaft gut halten, und listet dann Vorsätze für jeden von euch und für euch zusammen auf: persönliche Ziele aus dem, worüber ihr schreibt, und Ziele dafür, wie ihr miteinander umgeht.",
     heroNote:

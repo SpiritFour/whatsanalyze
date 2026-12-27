@@ -40,11 +40,13 @@ declare global {
 /* eslint-enable no-unused-vars */
 
 /**
- * Where an AI analysis was asked for: the AI tool page, the analyzer's
- * results, the cloud offered after the on-device AI couldn't run, or a
- * reading someone sent (pages/s.vue), or the last slide of a Wrapped story.
+ * Where an AI analysis was asked for: the AI tool page, a question on the
+ * analyzer's results, the results' AI tab, the cloud offered after the
+ * on-device AI couldn't run, or a reading someone sent (pages/s.vue), or the
+ * last slide of a Wrapped story.
  */
-export type AiSource = "tool" | "results" | "fallback" | "shared" | "wrapped";
+export type AiSource =
+  "tool" | "results" | "results_tab" | "fallback" | "shared" | "wrapped";
 
 export interface EventParams {
   [key: string]: string | number | boolean | null | undefined;
@@ -1013,6 +1015,16 @@ export const analyticsTools = {
       // earlier offered in paste mode
       | "whole_chat"
       | "saved_chat"
+      // The analyzer's results (`results`) and the sample's on the home page
+      // (`ai_examples`): their two tabs
+      | "tab_ai"
+      | "tab_statistics"
+      // The landing pages' AI examples (`ai_examples`, `from`: the question):
+      // another question (`ask_…`: a follow-up), the whole reading, their own
+      // chat for it; "statistics": the same for the sample's charts
+      | "example"
+      | "example_open"
+      | "own_chat"
       | "other",
     /** The AI preview test's group, for a subscribe from a preview. */
     arm?: string | null,

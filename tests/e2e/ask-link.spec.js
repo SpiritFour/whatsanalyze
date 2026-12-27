@@ -126,7 +126,10 @@ test("the home page's New Year card asks for resolutions", async ({ page }) => {
   await expect(page.getByTestId("upload-flow")).toBeVisible();
   await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
   await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=newyear$/);
-  await expectAsked(page, "Which New Year's resolutions does our chat need?");
+  await expectAsked(
+    page,
+    "Create New Year's resolutions for your relationship",
+  );
 
   await expect(page.getByTestId("ai-pro-only")).toBeVisible();
   await expect(

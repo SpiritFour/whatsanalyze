@@ -17,16 +17,14 @@ const {
 } = require("./fixtures");
 
 const PAGE = "/tools/new-year-resolutions";
-const QUESTION = "Which New Year's resolutions does our chat need?";
+const QUESTION = "Create New Year's resolutions for your relationship";
 
 test.describe("New Year's resolutions", () => {
   test("shows the seven checks, each with its question, in English and German", async ({
     page,
   }) => {
     await page.goto(PAGE);
-    await expect(page.locator("h1")).toContainText(
-      "Which resolutions does your chat need for 20",
-    );
+    await expect(page.locator("h1")).toHaveText(QUESTION);
     await expect(page.locator(".check")).toHaveCount(7);
     await expect(page.locator(".check__ask").first()).toContainText(
       "Which of their messages did I leave hanging this year?",

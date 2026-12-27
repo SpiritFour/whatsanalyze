@@ -1,5 +1,12 @@
 <template>
-  <div class="landing-page" :class="{ 'landing-page--embedded': embedded }">
+  <div
+    ref="root"
+    class="landing-page"
+    :class="{
+      'landing-page--embedded': embedded,
+      'landing-page--inline': inline,
+    }"
+  >
     <!-- In the AI flow over the results (components/ai/AiFlow.vue) the chat
          comes with it: no hero, no upload box -->
     <ChatHero
@@ -25,6 +32,24 @@
         />
       </div>
     </ChatHero>
+
+    <!-- What a reading looks like, before there is a chat to read -->
+    <LandingSection
+      v-if="!embedded && !messages"
+      id="ai-examples"
+      theme="light"
+      :title="t('aiExamples.title')"
+    >
+      <template #text>
+        <u>{{ t("aiExamples.where") }}</u
+        ><br />
+        {{ t("aiExamples.text") }}
+      </template>
+      <LazyAiExamples
+        :hydrate-on-visible="{ rootMargin: '200px' }"
+        @own-chat="ownChatFor"
+      />
+    </LandingSection>
 
     <!-- In the AI flow, a question picked on the results goes to the cloud
          AI on its own after a countdown, which can be cancelled; then the
@@ -862,6 +887,12 @@ const props = defineProps<{
    * chat on screen there and the question picked.
    */
   embedded?: boolean;
+  /**
+   * With `embedded`: the AI tab of the results (components/charts/Results.vue)
+   * rather than the flow over them. Nothing is sent on its own there, and
+   * the page stays where it is when the tab opens.
+   */
+  inline?: boolean;
   ask?: string;
   chat?: SharedChatState;
   /** Who the reader is, if the analyzer asked already. */
@@ -872,10 +903,19 @@ const emit = defineEmits<{
   close: [];
   /** "Choose your chat" after the sample, in the AI flow. */
   ownChat: [];
+  /** A reading is being made, or no longer: don't take the page away. */
+  busy: [boolean];
 }>();
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
+/**
+ * This analyzer's own markup: the results' AI tab and the flow over it can
+ * both be on the page, with the same ids.
+ */
+const root = ref<HTMLElement | null>(null);
+const find = (selector: string) =>
+  root.value?.querySelector<HTMLElement>(selector) ?? null;
 // In the AI flow the page it is on is the analyzer, but a new subscriber
 // comes back here, to the free preview they paid for (pages/subscribe.vue),
 // as from this page. The report's and the coach's links too.
@@ -1014,12 +1054,12 @@ const coachFirst = ref(false);
 onMounted(() => {
   mounted.value = true;
   if (props.embedded) {
-    source = "results";
+    source = props.inline ? "results_tab" : "results";
     offerLinked(props.ask);
     if (props.ask && presets.value.some((p) => p.id === props.ask)) {
       question.value = props.ask;
       linkAsked.value = true;
-      autoArmed = true;
+      autoArmed = !props.inline;
     }
     if (props.chat?.messages?.length) {
       void onChatLoaded({
@@ -1298,7 +1338,7 @@ watch(
     reportObserver = null;
     clearTimeout(endTimer);
     if (!shown || !fresh.value) return;
-    const section = document.getElementById("ai-report");
+    const section = find("#ai-report");
     const end = section?.querySelector(".report-disclaimer");
     if (!section || !end || !("IntersectionObserver" in window)) return;
     const mode = sampleShown.value
@@ -1650,13 +1690,20 @@ function showKeptPreview() {
 function onMe(name: string) {
   if (people.value.includes(name)) me.value = name;
 }
+// In the results' tab the question is asked over the results, with the tab
+// open already.
+watch(
+  () => props.reader,
+  (name) => {
+    if (props.inline && name && !me.value) onMe(name);
+  },
+);
+watch(running, (mode) => emit("busy", mode !== null));
 
 /** A reading is on screen: show it, or the coach for whoever came for it. */
 function showWhereNext() {
-  const target = coachFirst.value
-    ? document.querySelector(".coach")
-    : document.getElementById("ai-report");
-  (target ?? document.getElementById("ai-report"))?.scrollIntoView({
+  const target = coachFirst.value ? find(".coach") : find("#ai-report");
+  (target ?? find("#ai-report"))?.scrollIntoView({
     behavior: "smooth",
     block: "start",
   });
@@ -1681,13 +1728,17 @@ async function onChatLoaded(payload: {
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
   maybeAutoSend();
   // requestDevice can take a moment on some drivers: scroll first.
-  void nextTick(() =>
-    insights.value
-      ? showWhereNext()
-      : document
-          .getElementById(askedFirst.value ? "ai-cloud" : "ai-choose")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
-  );
+  // The results' AI tab opens where the reader already is.
+  if (!props.inline) {
+    void nextTick(() =>
+      insights.value
+        ? showWhereNext()
+        : find(askedFirst.value ? "#ai-cloud" : "#ai-choose")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          }),
+    );
+  }
   // Before anyone clicks: a device that can't run it is pointed at the cloud
   // now, not after a download (utils/ai/localCheck.js).
   const check = await checkLocalModel();
@@ -2117,9 +2168,10 @@ async function run(mode: Mode, via?: "fallback") {
     .catch(() => null);
   // On a phone the button sits near the bottom edge; bring the progress up.
   nextTick(() =>
-    document
-      .querySelector(".ai-progress")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    find(".ai-progress")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    }),
   );
 
   try {
@@ -2319,9 +2371,10 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   const tracked = mode === "cloud" ? "sample" : "sample_local";
   analyticsTools.aiStarted(tracked, question.value ?? "none", from, false);
   nextTick(() =>
-    document
-      .querySelector(".ai-progress")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    find(".ai-progress")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    }),
   );
   await new Promise((resolve) => setTimeout(resolve, SAMPLE_READING_MS));
   running.value = null;
@@ -2398,9 +2451,10 @@ function compareSample(mode: Mode) {
 /** From the top of the sample's reading to the "your turn" below it. */
 function tryOwnChat() {
   analyticsTools.ctaClick("ai_sample", "scroll_to_dropzone");
-  document
-    .getElementById("sample-yours")
-    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  find("#sample-yours")?.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
 }
 
 const dropzone = ref<{
@@ -2412,6 +2466,13 @@ function chooseOwnChat() {
   analyticsTools.ctaClick("ai_sample", "hero_dropzone");
   if (props.embedded) emit("ownChat");
   else dropzone.value?.chooseFile();
+}
+
+/** An example's question, for the chat they pick next. */
+function ownChatFor(id: string) {
+  question.value = id;
+  linkAsked.value = true;
+  dropzone.value?.chooseFile();
 }
 
 /** Another chat, after a reading of their own. */
@@ -2635,9 +2696,15 @@ useToolSchema({
 </script>
 
 <style scoped lang="scss">
+// In the results' tab the results' own section has the padding already.
+.landing-page--inline :deep(.landing-section) {
+  padding: 1.5rem 0 2rem;
+}
+
 // One column: the cloud card is the way, the device card the alternative.
 .choose {
   display: flex;
+  margin-top: 1.75rem;
   flex-direction: column;
 
   // Asked from a link: answer it first, change it after
@@ -3111,6 +3178,7 @@ useToolSchema({
 
 .report-wrap {
   text-align: start;
+  margin-top: 1.75rem;
   display: grid;
   gap: 1.5rem;
 }

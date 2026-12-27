@@ -552,7 +552,7 @@ export default {
     "Obtenha seu bate-papo como um belo PDF com informações reveladoras e fatos interessantes. Smileys mais usados, compartilhamento de fala e muito mais...",
   analyzeMyChat: "Analise meu bate-papo",
   analyzeYourOwnWhatsapp: "Analyze your own WhatsApp data",
-  analyzeInSeconds: "Analise seu bate-papo do WhatsApp em segundos",
+  analyzeInSeconds: "Analise seu bate-papo do WhatsApp",
   revealInsights:
     "Obtenha informações sobre <strong>seus bate-papos</strong> - Agora com gráficos mais interessantes, <strong>estatísticas gratuitas</strong> e completo<strong> Exportação de PDF</strong>",
   interestedAbout:
@@ -1005,7 +1005,7 @@ export default {
     // The hero title; {messenger} is heroMessenger, a line of its own
     // that names each supported app in turn
     // (components/landing/MessengerWord.vue).
-    heroTitle: "Analise seu {messenger} em segundos",
+    heroTitle: "Analise seu {messenger}",
     heroMessenger: "bate-papo do {messenger}",
     worksWith: "Funciona com",
     howToExport: "Como exportar uma conversa do {messenger}",
@@ -1017,11 +1017,12 @@ export default {
     resultsEyebrow: "A sua conversa",
     resultsTitle: "A sua análise",
     sampleResultsTitle: "Análise da conversa de exemplo",
-    sampleOwnChat: "Experimentar com a tua conversa",
+    sampleOwnChat: "Experimentar com a sua conversa",
     previewEyebrow: "O que você recebe",
-    previewTitle: "Gráficos que contam a história da sua conversa",
+    previewTitle: "Estes gráficos contam a sua história",
+    previewFree: "Grátis, 100% privado no seu dispositivo.",
     previewText:
-      "Mensagens por hora, partilha da conversa, nuvens de palavras e curiosidades. É uma conversa real, analisada tal como a sua será.",
+      "Mensagens por hora, partilha da conversa, nuvens de palavras, curiosidades e muito mais.",
     wrappedEyebrow: "Novo este ano",
     pdfEyebrow: "Exportação em PDF",
     pdfText:
@@ -1043,7 +1044,7 @@ export default {
       chartsTitle: "Gráficos e estatísticas",
       chartsText: "Quem escreve mais, quando e sobre o quê.",
       newYearEyebrow: "Balanço de Ano Novo com IA",
-      newYearQuestion: "De quais resoluções de Ano Novo sua conversa precisa?",
+      newYearQuestion: "Crie resoluções de Ano Novo para o seu relacionamento",
       newYearCta: "Pergunte à IA",
     },
   },
@@ -1179,7 +1180,7 @@ export default {
     reportTitle: "Veja as estatísticas do seu chat do {messenger}",
     direct: "Clique para enviar diretamente",
     showSample: "Ver um exemplo primeiro",
-    optionalAiPrivateLine: "Privado no aparelho – IA na nuvem opcional",
+    optionalAiPrivateLine: "Privado no aparelho · IA na nuvem opcional",
     privateLine: "100% privado – nada é enviado",
     aiPrivateLine: "IA grátis no seu dispositivo · IA na nuvem opcional",
     tryNow: "Analise seu chat agora",
@@ -1299,6 +1300,25 @@ export default {
     ranLocal: "Neste dispositivo",
     ranCloud: "Nuvem",
     ranPreview: "Pré-visualização na nuvem",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "Será que gosta de si? Pergunte à sua conversa.",
+    text: "Conversa de exemplo abaixo.",
+    where:
+      "A análise com IA é feita gratuitamente no seu dispositivo ou com a IA na nuvem, mais potente (Pro).",
+    pick: "Escolha uma pergunta",
+    asks: "{name} pergunta",
+    sample: "Conversa de exemplo",
+    open: "Mostrar a análise completa",
+    openCharts: "Mostrar todos os gráficos",
+    note: "Esta é uma leitura Pro completa da IA na nuvem. Sem Pro, recebe uma pré-visualização gratuita, com a resposta e os primeiros gráficos, ou uma leitura completa mas mais simples com IA no seu dispositivo.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "Os seus resultados",
+    statistics: "Estatísticas",
+    ai: "Análise com IA",
   },
   askAiCard: {
     sent: "Ao escolher uma pergunta, a conversa é enviada à IA (Anthropic ou OpenAI), anonimizada antes no seu dispositivo.",
@@ -1573,7 +1593,6 @@ export default {
     ratingReason_too_short: "Curto demais",
     tryCloud: "Comparar com a IA na nuvem",
     // The reading's charts
-    answerFull: "Ler a resposta completa",
     storyTitle: "A história de vocês até agora",
     storyTap: "toque num momento",
     moodTitle: "Como foi, mês a mês",
@@ -1683,7 +1702,7 @@ export default {
     progressSample: "A IA está a ler a conversa de exemplo…",
     sampleReport:
       "Esta é a análise completa da conversa de exemplo, preparada antecipadamente.",
-    sampleOwnChat: "Experimentar com a minha conversa",
+    sampleOwnChat: "Experimentar com a sua conversa",
     sampleYoursTitle: "É a sua vez: o que diria a sua conversa?",
     sampleYoursText:
       "Exporte a sua conversa do WhatsApp em poucos toques e escolha o ficheiro. A sua primeira análise é uma pré-visualização grátis, pronta em cerca de 20 segundos, e a conversa é anonimizada no seu dispositivo antes de qualquer IA a ver.",
@@ -1773,7 +1792,7 @@ export default {
     ctaTitle: "Pronto para ver a sua conversa pelos olhos da IA?",
     ctaButton: "Carregar a conversa",
     ctaNote: "Privado por conceção · Escolhe onde a IA corre",
-    ask_newyear: "De quais resoluções de Ano Novo nossa conversa precisa?",
+    ask_newyear: "Crie resoluções de Ano Novo para o seu relacionamento",
     prompt_newyear:
       "Que resoluções de Ano Novo precisa o nosso chat? Vê: respondemos quando o outro procura contacto, como recebemos boas notícias, quem começa, planos nunca feitos, atritos repetidos, gratidão e apoio, melhores momentos, metas referidas. Resoluções para cada um e juntos.",
     suggest_newyear_1: "O que planejamos este ano e nunca fizemos?",
@@ -1904,10 +1923,10 @@ export default {
       "Resoluções de Ano Novo para {year} a partir da sua conversa | WhatsAnalyze",
     seoDescription:
       "Deixa a IA ler o teu chat do WhatsApp e listar resoluções de Ano Novo para cada um de vocês e para os dois juntos: metas pessoais e metas para a vossa relação. Com Pro, anonimizado para a IA.",
-    ogTitle: "De quais resoluções a sua conversa precisa para {year}?",
+    ogTitle: "Crie resoluções de Ano Novo para o seu relacionamento",
     ogDescription:
       "Sete perguntas da investigação sobre relações, respondidas a partir do vosso chat, com uma lista de resoluções para cada um de vocês e para os dois juntos.",
-    heroTitle: "De quais resoluções a sua conversa precisa para {year}?",
+    heroTitle: "Crie resoluções de Ano Novo para o seu relacionamento",
     heroSubtitle:
       "A IA lê o vosso chat à procura de sete coisas que mantêm bem uma relação ou uma amizade e depois lista resoluções para cada um de vocês e para os dois juntos: metas pessoais a partir do que falam e metas para a forma como se tratam.",
     heroNote:

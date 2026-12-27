@@ -1,5 +1,32 @@
 <template>
   <div class="report">
+    <!-- A share link: the whole card, title and funny line included, as it
+         was shared -->
+    <img
+      v-if="image && !cover"
+      class="report-image"
+      :src="image"
+      :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
+      width="1080"
+      height="1620"
+    />
+
+    <!-- What the AI wrote carries its language, so it reads in its own
+         direction and script whatever the page's locale -->
+    <!-- First what was asked: the whole answer, and asking on. The rest of
+         the reading is much the same whatever the question. -->
+    <AiAnswer
+      v-if="insights.answer"
+      :report="report"
+      :live="live"
+      :me="me"
+      :written="written"
+      :why-locked="whyLocked"
+      @quote="openQuote($event, 'answer')"
+      @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
+    />
+    <slot v-if="insights.answer" name="coach" :written="written" />
+
     <!-- The analyzer: the share picture opens the reading as its cover; a
          free preview's is locked -->
     <AiCover
@@ -17,31 +44,6 @@
       @retry="emit('retry')"
       @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
     />
-    <!-- A share link: the whole card, title and funny line included, as it
-         was shared -->
-    <img
-      v-else-if="image"
-      class="report-image"
-      :src="image"
-      :alt="t('toolsAi.imageAlt', { vibe: insights.vibe })"
-      width="1080"
-      height="1620"
-    />
-
-    <!-- What the AI wrote carries its language, so it reads in its own
-         direction and script whatever the page's locale -->
-    <!-- A reading without the answer in one line (on-device, or from before
-         the charts) opens with the whole answer -->
-    <AiAnswer
-      v-if="insights.answer && !insights.answerShort"
-      :report="report"
-      :live="live"
-      :me="me"
-      :written="written"
-      :why-locked="whyLocked"
-      @quote="openQuote($event, 'answer')"
-      @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
-    />
     <div class="report-card report-summary">
       <span v-if="insights.vibe" class="vibe-pill" v-bind="written">
         <AppIcon name="mdi-creation-outline" size="16" />
@@ -51,24 +53,9 @@
       <p v-if="coverageText" class="report-coverage mono-label">
         {{ coverageText }}
       </p>
-      <div v-if="insights.answerShort" class="report-short" v-bind="written">
-        <span v-if="report.question" class="mono-label report-short__q">
-          {{ report.question }}
-        </span>
-        <p>
-          <b>{{ insights.answerShort }}</b>
-          {{ " " }}
-          <button
-            v-if="insights.answer"
-            type="button"
-            class="report-short__more"
-            @click="toAnswer"
-          >
-            {{ t("toolsAi.answerFull") }} ↓
-          </button>
-        </p>
-      </div>
     </div>
+    <!-- Nothing was asked: asking comes after what the chat is about -->
+    <slot v-if="!insights.answer" name="coach" :written="written" />
 
     <template v-if="report.facts && charts">
       <StoryTimeline
@@ -250,21 +237,10 @@
         </div>
       </template>
 
-      <!-- Between how they interact and what they talk about: what changed,
-           the whole answer, what to do with it, and asking on -->
+      <!-- Between how they interact and what they talk about: what changed
+           and what to do with it -->
       <template v-if="section.key === 'dynamics'">
         <ChangedLately v-if="changed" :facts="report.facts!" />
-        <AiAnswer
-          v-if="insights.answer && insights.answerShort"
-          ref="fullAnswer"
-          :report="report"
-          :live="live"
-          :me="me"
-          :written="written"
-          :why-locked="whyLocked"
-          @quote="openQuote($event, 'answer')"
-          @subscribe="analyticsTools.ctaClick('ai', 'subscribe', arm)"
-        />
         <!-- What to do with this: one thing to try, one to ask, one to watch -->
         <template v-if="steps">
           <h3 class="report-heading">{{ t("toolsAi.nextStepsTitle") }}</h3>
@@ -331,7 +307,6 @@
             {{ t("toolsAi.lockedSteps") }}
           </span>
         </NuxtLink>
-        <slot name="coach" />
       </template>
     </template>
 
@@ -402,7 +377,6 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import type { ComponentPublicInstance } from "vue";
 import type { AiReport } from "~/utils/ai/report";
 import { namesLocks } from "~/utils/ai/previewTest";
 import { PERSON_COLORS } from "~/utils/ai/chartFacts";
@@ -518,13 +492,6 @@ const charted = (badge: string) =>
     ? !!charts.value?.balance ||
       (changed.value && props.report.facts!.people.length === 2)
     : changed.value;
-
-const fullAnswer = ref<ComponentPublicInstance[]>([]);
-const toAnswer = () =>
-  fullAnswer.value[0]?.$el.scrollIntoView({
-    behavior: "smooth",
-    block: "center",
-  });
 
 /** A reading from before the next steps shows without them. */
 const steps = computed(() => {
@@ -690,24 +657,13 @@ const coverageText = computed(() => {
   min-width: 0;
   overflow-wrap: anywhere;
 
+  @media (max-width: 599px) {
+    padding: 1rem;
+  }
+
   p {
     margin-top: 0.4rem;
     line-height: 1.5;
-  }
-}
-.report-short {
-  margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(29, 29, 31, 0.12);
-
-  &__q {
-    font-size: 0.78rem;
-    color: #157a67;
-  }
-  &__more {
-    color: #147a67;
-    text-decoration: underline;
-    cursor: pointer;
   }
 }
 .report-unlock {

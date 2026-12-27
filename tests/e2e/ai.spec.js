@@ -590,6 +590,8 @@ test.describe("AI chat analyzer: getting to a report", () => {
       page.getByRole("button", { name: "Too generic" }),
     ).toBeVisible();
 
+    // The vote is saved in the background; no one reloads within milliseconds.
+    await page.waitForTimeout(1000);
     await page.reload();
     await expect(
       page.locator("#ai-report").getByText("Weekend plans", { exact: true }),

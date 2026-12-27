@@ -196,7 +196,11 @@ test.describe("the AI in the site's newer languages", () => {
       "二人で守るルール",
     );
     expect(aiCalls).toHaveLength(0);
-    expect(fetched).toEqual(["/sample/ai/ja.json"]);
+    // One language's readings only, never all of them. proof.json holds what
+    // the examples on the page quote, the same for every language.
+    expect(fetched.filter((path) => !path.endsWith("/proof.json"))).toEqual([
+      "/sample/ai/ja.json",
+    ]);
   });
 
   test("private mode says it reads in English where the device model can't write the language", async ({

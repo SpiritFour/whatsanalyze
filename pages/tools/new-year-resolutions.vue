@@ -6,7 +6,7 @@
     <ChatHero
       privacy="ai"
       :breadcrumbs="breadcrumbs"
-      :title="t('situationNewYear.heroTitle', { year: comingYear })"
+      :title="t('situationNewYear.heroTitle')"
       :subtitle="t('situationNewYear.heroSubtitle')"
       :note="t('situationNewYear.heroNote')"
     >
@@ -145,7 +145,7 @@ export default {
     useSeoMeta({
       title: () => t("situationNewYear.seoTitle", { year: comingYear.value }),
       description: () => t("situationNewYear.seoDescription"),
-      ogTitle: () => t("situationNewYear.ogTitle", { year: comingYear.value }),
+      ogTitle: () => t("situationNewYear.ogTitle"),
       ogDescription: () => t("situationNewYear.ogDescription"),
       ogType: "website",
       ogUrl: () =>
@@ -224,7 +224,6 @@ export default {
 
     return {
       t,
-      comingYear,
       breadcrumbs: useToolBreadcrumbs("situationNewYear.navLabel"),
       exportGuidePath: computed(() =>
         localePath("how-to-export-your-whatsapp-chat"),

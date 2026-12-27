@@ -30,7 +30,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Analyze your WhatsApp Chat in Seconds",
+        name: "Analyze your WhatsApp Chat",
       }),
     ).toBeVisible();
     await expect(page.locator("#uploadmytextfile")).toBeAttached();
@@ -104,7 +104,7 @@ test.describe("the analyzer", () => {
         .getByRole("button", { name: "Analyze your chat now" });
       await expect(cta).toBeInViewport({ ratio: 1 });
       const next = page.getByRole("heading", {
-        name: "Charts That Tell the Story of Your Chat",
+        name: "Is this a crush? Ask your chat.",
       });
       await expect(next).toBeAttached();
       await expect(next).not.toBeInViewport();
@@ -287,12 +287,12 @@ test.describe("the analyzer", () => {
     });
     await expect(instagram.locator("svg")).toBeVisible();
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
-    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat");
 
     // The previous homepage switched the highlighted brand every 3.2 seconds.
     await page.clock.runFor(3500);
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
-    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat");
 
     for (const [app, id, instructions, color] of [
       ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
@@ -317,7 +317,7 @@ test.describe("the analyzer", () => {
       else await button.click();
       await expect(button).toHaveAttribute("aria-pressed", "true");
       await expect(apps.locator('[aria-pressed="true"]')).toHaveCount(1);
-      await expect(title).toHaveText(`Analyze your ${app} Chat in Seconds`);
+      await expect(title).toHaveText(`Analyze your ${app} Chat`);
       await expect(title.locator(".messenger-word__current")).toHaveCSS(
         "color",
         color,
@@ -978,7 +978,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /^Analysiere deinen (WhatsApp|Signal)-Chat in Sekunden$/,
+        name: /^Analysiere deinen (WhatsApp|Signal)-Chat$/,
       }),
     ).toBeVisible();
   });
@@ -1214,7 +1214,7 @@ test.describe("wrapped", () => {
     await page.goto("/wrapped/");
     // The AI is only for who asks for it, and the first screen says so.
     await expect(page.locator(".chat-hero__privacy")).toHaveText(
-      "Private on device – optional cloud AI",
+      "Private on device · Optional cloud AI",
     );
     const section = page.getByTestId("wrapped-ai-cards");
     await expect(section.getByRole("heading", { level: 2 })).toHaveText(
@@ -1606,19 +1606,21 @@ test.describe("painting before hydration", () => {
     });
   }
 
-  test("reserves the space the example charts will fill", async ({
+  test("reserves the space the sample's results will fill", async ({
     browser,
   }, testInfo) => {
     const { context, page } = await withoutJavaScript(browser, testInfo, "/");
 
-    // The example charts fetch their data in the browser, so with scripting
-    // off they can never arrive. The block they will occupy is still the full
-    // height, which is what stops the page jumping when they do.
-    const preview = page.locator(".home-preview").first();
-    await expect(preview).toBeVisible();
-    const box = await preview.boundingBox();
-    expect(box.height).toBeGreaterThan(300);
-    await expect(preview.locator(".skeleton").first()).toBeVisible();
+    // The sample's reading loads in the browser, so with scripting off it can
+    // never arrive. The block it will occupy is still the full height, which
+    // is what stops the page jumping when it does.
+    const example = page.getByTestId("ai-example");
+    await expect(example).toBeVisible();
+    expect((await example.boundingBox()).height).toBeGreaterThan(600);
+    // The other tab's words are in the page for search engines.
+    await expect(page.locator("#sample-panel-statistics")).toContainText(
+      "These Charts Tell Your Story",
+    );
 
     await context.close();
   });

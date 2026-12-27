@@ -34,6 +34,7 @@
       <ChatHero
         :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
         :subtitle="useLandingCopy ? landingDescription : ''"
+        privacy="optionalAi"
       >
         <template #title>
           <span v-if="useLandingCopy"
@@ -71,7 +72,7 @@
             @new_messages="uploadedMessages"
             @open="openSaved"
             @me="setMe"
-            @flow_closed="nextStop = null"
+            @flow_closed="flowClosed"
           >
           </FileHandler>
 
@@ -125,8 +126,10 @@
           :messenger="chatMessenger"
           :sample="isSample"
           :is-valid-subscription="isSubscriptionValid"
+          :ask="ask"
           @rendered="preparing = false"
           @own-chat="clearSample"
+          @another-chat="$refs.fileHandler?.chooseFile()"
         />
       </div>
     </LandingSection>
@@ -136,13 +139,11 @@
     </div>
 
     <template v-if="!isShowingChats">
-      <LandingSection
-        v-if="!useLandingCopy"
-        theme="light"
-        :title="$t('homeLanding.previewTitle')"
-        :text="$t('homeLanding.previewText')"
-      >
-        <LazyChartsExampleGraphs class="home-preview" />
+      <LandingSection v-if="!useLandingCopy" id="ai-examples" theme="light">
+        <LazyLandingSampleResults
+          :hydrate-on-visible="{ rootMargin: '200px' }"
+          @own-chat="askOwnChat"
+        />
       </LandingSection>
 
       <!-- Wrapped season (WRAPPED_HOME_PROMO in config/wrapped.js) -->
@@ -447,6 +448,10 @@ export default {
       // Where a chat goes once uploaded, picked in the feature row: "pdf"
       // and "ai" open that tool with it, "charts" these results.
       nextStop: null,
+      // The AI example whose question the next chat is for, and the one the
+      // chat on screen was for: its results open on the AI tab with it.
+      nextAsk: undefined,
+      ask: undefined,
       // On the way to a tool: the results here are not built.
       leaving: false,
       chat: undefined,
@@ -584,8 +589,20 @@ export default {
     this.restored = true;
   },
   methods: {
+    /** An AI example's question, for the visitor's own chat. */
+    askOwnChat(question) {
+      this.nextStop = null;
+      this.nextAsk = question;
+      this.$refs.fileHandler?.chooseFile();
+    },
+    /** Closed without a chat: the next one is for nothing in particular. */
+    flowClosed() {
+      this.nextStop = null;
+      this.nextAsk = undefined;
+    },
     /** The upload, as "Analyze your chat now" opens it, for a feature. */
     uploadFor(stop) {
+      this.nextAsk = undefined;
       this.nextStop = stop;
       this.$refs.fileHandler?.chooseFile();
     },
@@ -624,6 +641,7 @@ export default {
       if (this.sharedChat?.sample) this.sharedChat = null;
       clearChatSession();
       this.isShowingChats = false;
+      this.ask = undefined;
       this.isSample = false;
       this.preparing = false;
       this.chat = undefined;
@@ -723,6 +741,8 @@ export default {
      * chat, and nothing painted before it is seen until it is done.
      */
     async showChat(chatObject, { scroll = false } = {}) {
+      this.ask = this.nextAsk;
+      this.nextAsk = undefined;
       this.isShowingChats = true;
       // Now, not with the chat: the saved-chat line above the results keeps
       // its room from the start, and a sample has none.
@@ -914,6 +934,11 @@ export default {
   font-size: 0.9rem;
   color: $wa-ink-invert-muted;
 
+  // On a phone the header's "Pro active" says it.
+  @media (max-width: 599px) {
+    display: none;
+  }
+
   a {
     color: $wa-accent-light;
     font-weight: 600;
@@ -923,10 +948,6 @@ export default {
       text-decoration: underline;
     }
   }
-}
-
-.home-preview {
-  margin-top: clamp(2.2rem, 5vw, 3.6rem);
 }
 
 .home-wrapped__action {

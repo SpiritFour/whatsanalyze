@@ -868,7 +868,7 @@ export default {
     "將你的聊天製作成精美的 PDF，附帶深入洞察與有趣事實，包括最常用的表情符號、發言佔比等等……",
   analyzeMyChat: "分析我的聊天",
   analyzeYourOwnWhatsapp: "分析你自己的 WhatsApp 資料",
-  analyzeInSeconds: "幾秒鐘分析你的 WhatsApp 聊天",
+  analyzeInSeconds: "分析你的 WhatsApp 聊天",
   revealInsights:
     "<strong>即時洞察：</strong>發現<b>誰傳最多</b>訊息，查看<b>高峰活動時段</b>，並<b>揭露隱藏的模式</b>，了解<b>你和朋友之間的</b>對話歷史。",
   infoSec:
@@ -1286,7 +1286,7 @@ export default {
     toolNewYearText: "從聊天真正呈現的內容，列出你們各自和一起的新年新希望。",
   },
   homeLanding: {
-    heroTitle: "幾秒鐘分析你的 {messenger}",
+    heroTitle: "分析你的 {messenger}",
     heroMessenger: "{messenger} 聊天",
     worksWith: "支援",
     howToExport: "如何匯出你的 {messenger} 聊天",
@@ -1300,9 +1300,9 @@ export default {
     sampleResultsTitle: "範例聊天分析",
     sampleOwnChat: "用你自己的聊天試試",
     previewEyebrow: "你會得到什麼",
-    previewTitle: "用圖表訴說你的聊天故事",
-    previewText:
-      "每小時訊息數、發言佔比、文字雲與有趣事實。這是一段真實的聊天，分析方式與你的完全相同。",
+    previewTitle: "這些圖表訴說你的故事",
+    previewFree: "免費，在你的裝置上 100% 私密。",
+    previewText: "每小時訊息數、發言佔比、文字雲、有趣事實等等。",
     wrappedEyebrow: "今年新推出",
     pdfEyebrow: "PDF 匯出",
     pdfText:
@@ -1323,7 +1323,7 @@ export default {
       chartsTitle: "圖表與統計",
       chartsText: "誰傳最多、什麼時候、聊些什麼。",
       newYearEyebrow: "AI 新年檢視",
-      newYearQuestion: "你的聊天需要哪些新年新希望？",
+      newYearQuestion: "為你們的關係訂下新年新希望",
       newYearCta: "問問 AI",
     },
   },
@@ -1454,7 +1454,7 @@ export default {
     reportTitle: "查看你的 {messenger} 聊天統計",
     direct: "點此直接上傳",
     showSample: "先看範例",
-    optionalAiPrivateLine: "在裝置上保持私密 – 雲端 AI 可自由選用",
+    optionalAiPrivateLine: "在裝置上保持私密 · 雲端 AI 可自由選用",
     privateLine: "100% 私密 – 不會上傳任何內容",
     aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
@@ -1568,6 +1568,24 @@ export default {
     ranLocal: "在這台裝置上",
     ranCloud: "雲端",
     ranPreview: "雲端預覽",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "對方喜歡你嗎？問問你的聊天",
+    text: "範例聊天如下。",
+    where: "AI 分析可在你的裝置上免費執行，或使用更強大的雲端 AI（Pro）。",
+    pick: "選一個問題",
+    asks: "{name} 想問",
+    sample: "範例聊天",
+    open: "顯示完整解讀",
+    openCharts: "顯示所有圖表",
+    note: "這是雲端 AI 的完整 Pro 分析。沒有 Pro 時，你可獲得包含答案和部分圖表的免費預覽，或由裝置上的 AI 進行完整但較簡單的分析。",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "你的結果",
+    statistics: "統計資料",
+    ai: "AI 分析",
   },
   askAiCard: {
     sent: "選擇問題後，聊天會先在你的裝置上匿名化，再傳送給 AI（Anthropic 或 OpenAI）。",
@@ -1817,7 +1835,6 @@ export default {
     ratingReason_too_short: "太短",
     tryCloud: "與雲端 AI 比較",
     // The reading's charts
-    answerFull: "閱讀完整回答",
     storyTitle: "你們至今的故事",
     storyTap: "點選一個時刻",
     moodTitle: "每個月的氣氛",
@@ -1920,7 +1937,7 @@ export default {
       "你自己的問題需要你自己的聊天。使用範例時，請從上方選擇一個問題。",
     progressSample: "AI 正在閱讀範例聊天……",
     sampleReport: "這是範例聊天的完整解讀，已事先準備好。",
-    sampleOwnChat: "用我自己的聊天試試",
+    sampleOwnChat: "用你自己的聊天試試",
     sampleYoursTitle: "輪到你了：你的聊天會說什麼？",
     sampleYoursText:
       "只要點幾下，就能從 WhatsApp 匯出你的聊天，然後選擇檔案。你的第一份解讀是免費預覽，約 20 秒即可完成，而且聊天會先在你的裝置上匿名化，AI 才會看到。",
@@ -2004,7 +2021,7 @@ export default {
     ctaTitle: "準備好以 AI 的角度看你的聊天了嗎？",
     ctaButton: "上傳你的聊天",
     ctaNote: "以隱私為設計核心・由你選擇 AI 在哪裡執行",
-    ask_newyear: "我們的聊天需要哪些新年新希望？",
+    ask_newyear: "為你們的關係訂下新年新希望",
     prompt_newyear:
       "我們的聊天需要哪些新年新希望？檢查：對方找我們時有沒有回應、怎麼回應好消息、誰先開口、沒實現的計畫、反覆的摩擦、感謝與支持、最美好的時刻、提過的目標。為我們各自和一起提出新希望。",
     suggest_newyear_1: "今年我們計畫了卻一直沒做的是什麼？",
@@ -2126,10 +2143,10 @@ export default {
     seoTitle: "從聊天找出 {year} 新年新希望 | WhatsAnalyze",
     seoDescription:
       "讓 AI 讀你的 WhatsApp 聊天，列出你們各自和一起的新年新希望：個人目標，以及關係的目標。Pro 功能，傳給 AI 前先匿名化。",
-    ogTitle: "{year} 年，您的聊天需要哪些新希望？",
+    ogTitle: "為你們的關係訂下新年新希望",
     ogDescription:
       "七個來自關係研究的問題，從你們的聊天中回答，並列出你們各自和一起的新年新希望。",
-    heroTitle: "{year} 年，您的聊天需要哪些新希望？",
+    heroTitle: "為你們的關係訂下新年新希望",
     heroSubtitle:
       "AI 依照讓感情或友誼維持良好的七件事來讀你們的聊天，再列出你們各自和一起的新年新希望：從聊天話題看出的個人目標，以及彼此相處的目標。",
     heroNote: "Pro 功能 · 關於你們兩個，可以傳給對方 · AI 只收到匿名化的片段",

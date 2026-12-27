@@ -1,7 +1,10 @@
 <template>
   <!-- The right gutter keeps the last peak hour clear of the share button the
        card frame floats in this corner. -->
-  <div class="wa-scope grid gap-4 pr-11 md:grid-cols-2">
+  <div
+    class="wa-scope grid gap-4 md:grid-cols-2"
+    :class="{ 'pr-11': !chartsToLookAt }"
+  >
     <div
       v-for="person in card.people"
       :key="person.name"
@@ -45,6 +48,8 @@
 <script>
 export default {
   name: "HighlightsClock",
+  // Room for the share button, where there is one (components/Share.vue).
+  inject: { chartsToLookAt: { default: false } },
   props: {
     card: { type: Object, required: true },
   },

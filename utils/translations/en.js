@@ -937,7 +937,7 @@ export default {
     "Get your chat as a beautiful PDF with Revealing insight and interesting facts. Most Used Smileys, Share of speech, and much more ...",
   analyzeMyChat: "Analyze my chat",
   analyzeYourOwnWhatsapp: "Analyze your own WhatsApp data",
-  analyzeInSeconds: "Analyze your WhatsApp Chat in Seconds",
+  analyzeInSeconds: "Analyze your WhatsApp Chat",
   revealInsights:
     "<strong>Instant Insights:</strong> Discover <b>who’s texting</b>  the <b>most</b>  messages, see peak activity times, and <b>uncover hidden patterns</b> in <b>your friends conversation</b> history.",
   infoSec:
@@ -1382,7 +1382,7 @@ export default {
     // The hero title; {messenger} is heroMessenger, a line of its own
     // that names the selected app
     // (components/landing/MessengerWord.vue).
-    heroTitle: "Analyze your {messenger} in Seconds",
+    heroTitle: "Analyze your {messenger}",
     heroMessenger: "{messenger} Chat",
     worksWith: "Works with",
     howToExport: "How to export your {messenger} chat",
@@ -1396,9 +1396,10 @@ export default {
     sampleResultsTitle: "Sample chat analysis",
     sampleOwnChat: "Try with your chat",
     previewEyebrow: "What You Get",
-    previewTitle: "Charts That Tell the Story of Your Chat",
+    previewTitle: "These Charts Tell Your Story",
+    previewFree: "Free, 100% private on your device.",
     previewText:
-      "Messages per hour, share of speech, word clouds and fun facts. This is a real chat, analyzed exactly the way yours will be.",
+      "Messages per hour, share of speech, word clouds, fun facts and more.",
     wrappedEyebrow: "New This Year",
     pdfEyebrow: "PDF Export",
     pdfText:
@@ -1419,7 +1420,7 @@ export default {
       chartsTitle: "Charts & stats",
       chartsText: "Who writes most, when, and about what.",
       newYearEyebrow: "AI New Year check",
-      newYearQuestion: "Which New Year's resolutions does your chat need?",
+      newYearQuestion: "Create New Year's resolutions for your relationship",
       newYearCta: "Ask the AI",
     },
   },
@@ -1556,7 +1557,7 @@ export default {
     reportTitle: "See your {messenger} chat stats",
     direct: "Click to upload directly",
     showSample: "Show me a sample first",
-    optionalAiPrivateLine: "Private on device – optional cloud AI",
+    optionalAiPrivateLine: "Private on device · Optional cloud AI",
     privateLine: "100% private – nothing is uploaded",
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
@@ -1674,6 +1675,25 @@ export default {
     ranLocal: "On this device",
     ranCloud: "Cloud",
     ranPreview: "Cloud preview",
+  },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "Is this a crush? Ask your chat.",
+    text: "Sample chat below.",
+    where:
+      "AI analysis runs for free on your device or with the stronger cloud AI (Pro).",
+    pick: "Pick a question",
+    asks: "{name} asks",
+    sample: "Sample chat",
+    open: "Show the whole reading",
+    openCharts: "Show all charts",
+    note: "This is a full Pro reading by cloud AI. Without Pro, you get a free preview, with the answer and the first charts, or a full but simpler reading with AI on your device.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "Your results",
+    statistics: "Statistics",
+    ai: "AI analysis",
   },
   askAiCard: {
     sent: "Picking a question sends the chat to the AI (Anthropic or OpenAI), anonymized on your device first.",
@@ -1948,7 +1968,6 @@ export default {
     ratingReason_too_short: "Too short",
     tryCloud: "Compare with the cloud AI",
     // The reading's charts
-    answerFull: "Read the full answer",
     storyTitle: "Your story so far",
     storyTap: "tap a moment",
     moodTitle: "How it felt, month by month",
@@ -2055,7 +2074,7 @@ export default {
     progressSample: "The AI is reading the sample chat…",
     sampleReport:
       "This is the sample chat's full reading, prepared in advance.",
-    sampleOwnChat: "Try it with my own chat",
+    sampleOwnChat: "Try with your chat",
     sampleYoursTitle: "Your turn: what would your chat say?",
     sampleYoursText:
       "Export your chat from WhatsApp in a few taps and pick the file. Your first reading is a free preview, ready in about 20 seconds, and the chat is anonymized on your device before any AI sees it.",
@@ -2143,7 +2162,7 @@ export default {
     ctaTitle: "Ready to see your chat through the eyes of AI?",
     ctaButton: "Upload your chat",
     ctaNote: "Private by design · You choose where the AI runs",
-    ask_newyear: "Which New Year's resolutions does our chat need?",
+    ask_newyear: "Create New Year's resolutions for your relationship",
     prompt_newyear:
       "Which New Year's resolutions does our chat need? Look at: are reach-outs answered, how good news is met, who starts, plans we never did, recurring friction, thanks and support, best moments, goals someone mentions. Suggest resolutions for each of us and for us together.",
     suggest_newyear_1: "What did we plan this year and never do?",
@@ -2273,10 +2292,10 @@ export default {
     seoTitle: "New Year's Resolutions From Your Chat for {year} | WhatsAnalyze",
     seoDescription:
       "Let AI read your WhatsApp chat and list New Year's resolutions for each of you and for you together: personal goals and goals for your relationship. Part of Pro, anonymized for the AI.",
-    ogTitle: "Which resolutions does your chat need for {year}?",
+    ogTitle: "Create New Year's resolutions for your relationship",
     ogDescription:
       "Seven questions from relationship research, answered from your chat, with a list of resolutions for each of you and for you together.",
-    heroTitle: "Which resolutions does your chat need for {year}?",
+    heroTitle: "Create New Year's resolutions for your relationship",
     heroSubtitle:
       "The AI reads your chat for seven things that keep a relationship or friendship good, then lists resolutions for each of you and for you together: personal goals from what you talk about, and goals for how you treat each other.",
     heroNote:
