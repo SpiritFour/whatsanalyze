@@ -40,7 +40,7 @@
               'library-chats__avatar--group': chat.participants.length > 2,
             }"
             aria-hidden="true"
-            >{{ chatInitials(chat) }}</span
+            >{{ initials(chat) }}</span
           >
           <div class="library-chats__info">
             <strong class="library-chats__name">{{ name(chat) }}</strong>
@@ -129,7 +129,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { cleanPath } from "~/utils/cleanPath";
-import { firstLetter, initials } from "~/utils/initials";
 import {
   useLibrary,
   useSavedChatLabels,
@@ -159,7 +158,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const library = useLibrary();
 const { chats, ready, openPanel } = library;
-const { name, range, openedAgo } = useSavedChatLabels();
+const { name, range, openedAgo, initials } = useSavedChatLabels();
 const { allTools } = useToolsNav();
 const sharedChat = useSharedChat();
 
@@ -189,13 +188,6 @@ onBeforeUnmount(() => {
   document.removeEventListener("click", closeMenu);
   document.removeEventListener("keydown", closeOnEscape);
 });
-
-/** Up to two letters for a row: the first two people's, or the name's. */
-function chatInitials(chat: SavedChat) {
-  return chat.participants.length
-    ? chat.participants.slice(0, 2).map(firstLetter).join("").toUpperCase()
-    : initials(name(chat));
-}
 
 /** Each shown chat's newest share card, looked up once per chat. */
 const pictures = ref<Record<string, string | null>>({});

@@ -58,6 +58,17 @@
               $t("nav.subscriptionActive", { plan })
             }}</span>
           </NuxtLink>
+          <!-- The hub (pages/chats.vue): every saved chat and what was done
+               with it. -->
+          <NuxtLink
+            v-if="savedChats.length"
+            :to="localePath('/chats')"
+            class="site-header__link site-header__link--chats"
+            data-testid="header-your-chats"
+          >
+            <AppIcon name="mdi-message-text-outline" size="16" />
+            {{ $t("library.yourChats") }}
+          </NuxtLink>
           <button
             v-if="savedChats.length"
             type="button"
@@ -78,6 +89,8 @@
           <ChatChooser />
           <!-- "Which one is you?" after an upload or a saved chat. -->
           <WhoAreYouDialog />
+          <!-- "Update this chat?" for a newer export of a saved chat. -->
+          <ChatUpdateDialog />
         </ClientOnly>
         <LanguageSwitcher />
         <button
@@ -93,6 +106,14 @@
     </div>
 
     <nav v-if="menuOpen" class="site-header__mobile">
+      <NuxtLink
+        v-if="savedChats.length"
+        :to="localePath('/chats')"
+        class="site-header__mobile-link"
+      >
+        <AppIcon name="mdi-message-text-outline" size="18" />
+        {{ $t("library.yourChats") }}
+      </NuxtLink>
       <NuxtLink
         v-for="product in products"
         :key="product.key"
@@ -470,6 +491,15 @@ watch(
   display: none;
 }
 
+// On narrow screens it is in the menu, with the other links.
+.site-header__link--chats {
+  color: $wa-ink-invert;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
 .site-header__library {
   display: inline-flex;
   align-items: center;
@@ -578,7 +608,7 @@ watch(
   }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 375px) {
   .site-header__inner {
     padding-left: 0.75rem;
     padding-right: 0.75rem;

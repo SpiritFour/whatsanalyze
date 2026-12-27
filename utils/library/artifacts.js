@@ -77,6 +77,21 @@ export async function keepArtifact(chatId, kind, ref, data, options = {}) {
 }
 
 /**
+ * Note that a tool made something from a saved chat: which tool and a few
+ * plain facts about the result (a PDF's version and days, a Wrapped year).
+ * Never the export, its media or the result itself. Making the same thing
+ * again moves its one record to now instead of adding a second.
+ */
+export const recordActivity = (chatId, tool, detail = {}, options) =>
+  keepArtifact(
+    chatId,
+    "activity",
+    `${tool}:${JSON.stringify(detail)}`,
+    { tool, ...detail },
+    options,
+  );
+
+/**
  * Merge fields into one artifact's data, such as the vote on a reading.
  * Null when it is gone.
  */

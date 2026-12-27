@@ -115,6 +115,6 @@ for (const locale of LOCALES) {
         }),
       ),
     );
-    await check([...parts, "pro"], [320, 340, 359, 360, 374]);
+    await check([...parts, "pro"], [320, 340, 359, 360, 374, 375]);
   });
 }

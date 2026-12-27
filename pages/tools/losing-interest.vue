@@ -156,7 +156,11 @@ import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import LibraryOffer from "~/components/library/LibraryOffer.vue";
 import LosingInterestResult from "~/components/situations/losing-interest/LosingInterestResult.vue";
-import type { ChatInactivityAnalysis } from "~/composables/useChatTool";
+import type {
+  ChatInactivityAnalysis,
+  ChatMessage,
+} from "~/composables/useChatTool";
+import { useLibrary } from "~/composables/useLibrary";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { scrollToDropzone } from "~/composables/useToolPage";
 
@@ -190,12 +194,18 @@ useToolSchema({
   },
 });
 
+const library = useLibrary();
 const analysis = ref<ChatInactivityAnalysis | null>(null);
 /** Whether the visitor dropped or picked a chat, rather than it being restored. */
 const acted = ref(false);
 
-async function onAnalyzed(payload: { analysis: unknown }) {
+async function onAnalyzed(payload: {
+  analysis: unknown;
+  messages: ChatMessage[];
+}) {
   analysis.value = payload.analysis as ChatInactivityAnalysis;
+  // For the hub: this chat got its answer here.
+  void library.recordActivity(payload.messages, "losing-interest");
   // A chat restored from earlier in this visit stays where it is; one the
   // visitor just added scrolls into view, since on a wide screen it lands
   // below the hero.

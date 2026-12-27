@@ -180,7 +180,11 @@ import TextingFirstNumbers, {
 } from "~/components/situations/always-texting-first/TextingFirstNumbers.vue";
 import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
-import type { ChatInactivityAnalysis } from "~/composables/useChatTool";
+import type {
+  ChatInactivityAnalysis,
+  ChatMessage,
+} from "~/composables/useChatTool";
+import { useLibrary } from "~/composables/useLibrary";
 import { analyticsTools } from "~/composables/useAnalytics";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
@@ -226,6 +230,7 @@ useToolSchema({
 
 // -- the visitor's chat -------------------------------------------------------
 
+const library = useLibrary();
 const analysis = ref<ChatInactivityAnalysis | null>(null);
 /** Set by a pick or a drop, so a chat restored on arrival doesn't scroll. */
 const acted = ref(false);
@@ -256,8 +261,13 @@ const people = computed<TextingFirstPerson[]>(() =>
     })),
 );
 
-async function onAnalyzed(payload: { analysis: unknown }) {
+async function onAnalyzed(payload: {
+  analysis: unknown;
+  messages: ChatMessage[];
+}) {
   analysis.value = payload.analysis as ChatInactivityAnalysis;
+  // For the hub: this chat got its answer here.
+  void library.recordActivity(payload.messages, "texting-first");
   if (!acted.value) return;
   acted.value = false;
   await nextTick();
