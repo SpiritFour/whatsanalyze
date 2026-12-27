@@ -1066,6 +1066,26 @@ export default {
     "Seleciona JSON ao pedir a exportação no Facebook, Messenger ou Instagram e abre o ficheiro JSON ou ZIP.",
   telegramJsonRequired:
     "Escolhe o formato JSON no Telegram Desktop e carrega result.json ou a pasta de exportação em ZIP.",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "Isso é uma foto ou captura de tela, não um arquivo de conversa.",
+    video: "Isso é um vídeo, não um arquivo de conversa.",
+    audio: "Isso é um áudio, não um arquivo de conversa.",
+    pdf: "Isso é um PDF, não um arquivo de conversa.",
+    metaHtml: "Esta exportação está em HTML, mas precisamos de JSON.",
+    metaHtmlNext:
+      "Peça de novo: Exportar suas informações → Criar exportação → Exportar para o dispositivo. Defina o formato como JSON, não HTML, antes de iniciar a exportação.",
+    brokenZip:
+      "Não foi possível abrir este arquivo ZIP. Ele pode estar incompleto.",
+    brokenZipNext:
+      "Exporte a conversa de novo, espere o arquivo ser salvo por completo e escolha-o aqui.",
+    noChatZip: "Não há nenhuma conversa neste arquivo ZIP.",
+    nextWhatsapp:
+      "No WhatsApp, abra a conversa, escolha Exportar conversa, salve o arquivo e escolha-o aqui.",
+    next: "Exporte a conversa do {messenger}, salve o arquivo e escolha-o aqui.",
+    showSteps: "Veja como exportar",
+    pickAnother: "Escolher outro arquivo",
+  },
   toolDropzone: {
     localEngine: "MOTOR LOCAL NO NAVEGADOR",
     zeroCloud: "SEM TRANSMISSÃO PARA NUVEM",
@@ -1111,6 +1131,8 @@ export default {
         phone: "No celular",
         computer: "No computador",
       },
+      jsonFormat:
+        "Defina o formato como JSON, não HTML. Não conseguimos abrir uma exportação em HTML, e uma nova pode levar dias.",
       guides: {
         signal: {
           iphone: [
@@ -1143,8 +1165,8 @@ export default {
           any: [
             "No Facebook, abra a Central de Contas pelas configurações, ou acesse accountscenter.facebook.com no navegador.",
             "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
-            "Escolha seu perfil do Facebook e a opção de exportar para o dispositivo.",
-            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "Escolha Criar exportação, seu perfil do Facebook e depois Exportar para o dispositivo.",
+            "Selecione Mensagens e o período, e defina o formato como JSON, não HTML. Depois escolha Iniciar a exportação.",
             "O Facebook prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
             "Volte aqui, escolha o ZIP e depois a conversa.",
           ],
@@ -1153,8 +1175,8 @@ export default {
           any: [
             "No Instagram, abra seu perfil, toque em ☰ e abra a Central de Contas, ou acesse accountscenter.instagram.com no navegador.",
             "Escolha Suas informações e permissões → Exportar suas informações. Algumas contas mostram Baixar suas informações.",
-            "Escolha seu perfil do Instagram e a opção de exportar para o dispositivo.",
-            "Selecione Mensagens, o período e o formato JSON. Inicie a exportação.",
+            "Escolha Criar exportação, seu perfil do Instagram e depois Exportar para o dispositivo.",
+            "Selecione Mensagens e o período, e defina o formato como JSON, não HTML. Depois escolha Iniciar a exportação.",
             "O Instagram prepara o arquivo e avisa quando estiver pronto, o que pode demorar. Depois baixe o ZIP.",
             "Volte aqui, escolha o ZIP e depois a conversa.",
           ],

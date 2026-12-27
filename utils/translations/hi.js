@@ -1437,6 +1437,25 @@ export default {
     "Facebook, Messenger या Instagram में अपना एक्सपोर्ट माँगते समय JSON चुनें, फिर JSON फ़ाइल या ZIP खोलें।",
   telegramJsonRequired:
     "Telegram Desktop में Machine-readable JSON चुनें और result.json या ज़िप किया हुआ एक्सपोर्ट फ़ोल्डर अपलोड करें।",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "यह फ़ोटो या स्क्रीनशॉट है, चैट फ़ाइल नहीं।",
+    video: "यह वीडियो है, चैट फ़ाइल नहीं।",
+    audio: "यह ऑडियो फ़ाइल है, चैट फ़ाइल नहीं।",
+    pdf: "यह PDF है, चैट फ़ाइल नहीं।",
+    metaHtml: "यह एक्सपोर्ट HTML में है, लेकिन हमें JSON चाहिए।",
+    metaHtmlNext:
+      "इसे फिर से माँगें: अपनी जानकारी एक्सपोर्ट करें → एक्सपोर्ट बनाएँ → डिवाइस पर एक्सपोर्ट करें। एक्सपोर्ट शुरू करने से पहले फ़ॉर्मेट HTML नहीं, JSON चुनें।",
+    brokenZip: "यह ZIP फ़ाइल नहीं खुल रही। शायद यह अधूरी है।",
+    brokenZipNext:
+      "चैट को फिर से एक्सपोर्ट करें, फ़ाइल पूरी सेव होने तक रुकें, फिर उसे यहाँ चुनें।",
+    noChatZip: "इस ZIP फ़ाइल में कोई चैट नहीं है।",
+    nextWhatsapp:
+      "WhatsApp में चैट खोलें, Export chat चुनें, फ़ाइल सेव करें और उसे यहाँ चुनें।",
+    next: "{messenger} से चैट एक्सपोर्ट करें, फ़ाइल सेव करें और उसे यहाँ चुनें।",
+    showSteps: "देखें कैसे एक्सपोर्ट करें",
+    pickAnother: "दूसरी फ़ाइल चुनें",
+  },
   toolDropzone: {
     localEngine: "लोकल क्लाइंट इंजन",
     zeroCloud: "शून्य क्लाउड ट्रांसमिशन",
@@ -1482,6 +1501,8 @@ export default {
         phone: "फ़ोन पर",
         computer: "कंप्यूटर पर",
       },
+      jsonFormat:
+        "फ़ॉर्मेट HTML नहीं, JSON चुनें। HTML एक्सपोर्ट यहाँ नहीं खुलता, और नया एक्सपोर्ट मिलने में कई दिन लग सकते हैं।",
       guides: {
         signal: {
           iphone: [
@@ -1513,9 +1534,9 @@ export default {
         facebook: {
           any: [
             "Facebook में Settings से Accounts Center खोलें, या ब्राउज़र में accountscenter.facebook.com पर जाएँ।",
-            "Your information and permissions → Export your information चुनें। कुछ अकाउंट में Download your information दिखता है।",
-            "अपना Facebook profile चुनें, फिर Export to device।",
-            "Messages, तारीख की सीमा और फ़ॉर्मेट JSON चुनें। एक्सपोर्ट शुरू करें।",
+            "आपकी जानकारी और परमिशन → अपनी जानकारी एक्सपोर्ट करें चुनें। कुछ अकाउंट में Download your information दिखता है।",
+            "एक्सपोर्ट बनाएँ चुनें, फिर अपनी Facebook प्रोफ़ाइल और डिवाइस पर एक्सपोर्ट करें।",
+            "Messages और तारीख की सीमा चुनें, और फ़ॉर्मेट HTML नहीं, JSON चुनें। फिर एक्सपोर्ट शुरू करें चुनें।",
             "Facebook फ़ाइल तैयार करता है और तैयार होने पर बताता है, इसमें समय लग सकता है। फिर ZIP डाउनलोड करें।",
             "यहाँ वापस आएँ, ZIP चुनें और फिर बातचीत।",
           ],
@@ -1523,9 +1544,9 @@ export default {
         instagram: {
           any: [
             "Instagram में अपनी प्रोफ़ाइल खोलें, ☰ पर टैप करें और Accounts Center खोलें, या ब्राउज़र में accountscenter.instagram.com पर जाएँ।",
-            "Your information and permissions → Export your information चुनें। कुछ अकाउंट में Download your information दिखता है।",
-            "अपनी Instagram profile चुनें, फिर Export to device।",
-            "Messages, तारीख की सीमा और फ़ॉर्मेट JSON चुनें। एक्सपोर्ट शुरू करें।",
+            "आपकी जानकारी और परमिशन → अपनी जानकारी एक्सपोर्ट करें चुनें। कुछ अकाउंट में Download your information दिखता है।",
+            "एक्सपोर्ट बनाएँ चुनें, फिर अपनी Instagram प्रोफ़ाइल और डिवाइस पर एक्सपोर्ट करें।",
+            "Messages और तारीख की सीमा चुनें, और फ़ॉर्मेट HTML नहीं, JSON चुनें। फिर एक्सपोर्ट शुरू करें चुनें।",
             "Instagram फ़ाइल तैयार करता है और तैयार होने पर बताता है, इसमें समय लग सकता है। फिर ZIP डाउनलोड करें।",
             "यहाँ वापस आएँ, ZIP चुनें और फिर बातचीत।",
           ],

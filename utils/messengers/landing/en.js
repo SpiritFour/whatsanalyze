@@ -28,7 +28,7 @@ export default {
     ],
     meta: [
       "Open Accounts Center in {messenger}, then choose Your information and permissions → Export your information.",
-      "Select your {messenger} profile, export to your device, and choose Messages. Set the date range and choose JSON.",
+      "Select your {messenger} profile, export to your device, and choose Messages. Set the date range and choose JSON, not HTML.",
       "Open the downloaded ZIP and choose a conversation. Keep the ZIP and its folders to include photos and audio.",
     ],
     line: [

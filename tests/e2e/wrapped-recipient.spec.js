@@ -178,7 +178,9 @@ test.describe("someone who opens a shared Wrapped", () => {
       mimeType: "application/zip",
       buffer: Buffer.from("not a zip"),
     });
-    await expect(otherPerson.getByTestId("upload-flow-error")).toBeVisible();
+    await expect(otherPerson.getByTestId("upload-flow-error")).toContainText(
+      "It may be incomplete. Export the chat again",
+    );
     // Back at the export steps, to try again
     await expect(otherPerson.getByTestId("export-help")).toBeVisible();
 

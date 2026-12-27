@@ -13,6 +13,7 @@
       :offer-sample="offerSample"
       :error="errorText"
       :error-html="wrongFile"
+      :problem="problem"
       :messenger="messengerId"
       @files="processFileList"
       @sample="loadSample"
@@ -46,6 +47,7 @@ import {
   firstLineShape,
   withRecognizedName,
 } from "~/utils/fileKind";
+import { wrongFileOf } from "~/utils/wrongFile";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import {
   chatMessenger,
@@ -84,6 +86,8 @@ export default {
     return {
       wrongFile: false,
       fileErrorKey: "fileWrong",
+      // What was picked instead of a chat, where it shows (utils/wrongFile.js).
+      problem: null,
       processing: false,
       isSuccess: false,
       sampleRequest: null,
@@ -145,6 +149,7 @@ export default {
     async receiveShared(filesPromise) {
       this.processing = true;
       this.wrongFile = false;
+      this.problem = null;
       const files = await filesPromise.catch(() => []);
       // Why none came, if none did (utils/shareTarget.js), for analytics.
       this.shareMissingReason = files.reason ?? null;
@@ -172,6 +177,7 @@ export default {
       this.processing = true;
       this.isSuccess = false;
       this.wrongFile = false;
+      this.problem = null;
       this.fileErrorKey = "fileWrong";
 
       if (!files.length) {
@@ -235,7 +241,8 @@ export default {
           return;
         }
         console.error("Chat parsing failed", error);
-        this.showErrorMessage(error?.message);
+        this.problem = await wrongFileOf(error, files);
+        this.showErrorMessage(error?.message, this.problem?.kind);
       }
     },
 
@@ -269,8 +276,9 @@ export default {
       }
     },
 
-    // `reason`: what analytics gets to say why, when it isn't the file's
-    // first line (no_messages) that does.
+    // `reason`: what analytics gets to say why (what was picked, why a share
+    // brought nothing). A text file with no messages sends its first line's
+    // shape instead.
     showErrorMessage(text = undefined, reason = undefined) {
       this.wrongFile = true;
       this.fileErrorKey =
@@ -294,10 +302,7 @@ export default {
       // words, to see which date format we don't read yet.
       Promise.all([
         describeFileForAnalytics(picked),
-        reason === undefined &&
-        text === "no_messages" &&
-        picked &&
-        !isZipFile(picked)
+        text === "no_messages" && picked && !isZipFile(picked)
           ? firstLineShape(picked)
           : reason,
       ])

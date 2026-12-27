@@ -1055,7 +1055,7 @@ export default {
   howToTransferToIphoneLong:
     "Actualmente no existe una manera fácil de transferir sus chats entre los sistemas operativos, la más fácil es archivar los chats que le gustaría conservar como PDF y comenzar de nuevo.",
   fileWrong:
-    "<strong>¡Formato de archivo incorrecto!</strong> <br />\n          Please upload the <strong>.txt</strong> or<strong>.zip</strong> file\n          you get when exporting your chat!",
+    "<strong>¡Formato de archivo incorrecto!</strong> <br />Sube el archivo <strong>.txt</strong> o <strong>.zip</strong> que obtienes al exportar tu chat.",
   shareTargetMissing:
     "<strong>El chat compartido no llegó.</strong> <br />Compártelo de nuevo desde WhatsApp o sube aquí el archivo <strong>.txt</strong> o <strong>.zip</strong> exportado.",
   fileDrop: "¡Soltar archivo ahora!",
@@ -1451,6 +1451,25 @@ export default {
     "Selecciona JSON al solicitar la exportación en Facebook, Messenger o Instagram y abre el archivo JSON o ZIP.",
   telegramJsonRequired:
     "Elige el formato JSON en Telegram Desktop y sube result.json o la carpeta de exportación comprimida.",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "Eso es una foto o captura de pantalla, no un archivo de chat.",
+    video: "Eso es un vídeo, no un archivo de chat.",
+    audio: "Eso es un audio, no un archivo de chat.",
+    pdf: "Eso es un PDF, no un archivo de chat.",
+    metaHtml: "Esta exportación es HTML, pero necesitamos JSON.",
+    metaHtmlNext:
+      "Solicítala de nuevo: Exportar tu información → Crear exportación → Exportar al dispositivo. Pon el formato en JSON, no en HTML, antes de iniciar la exportación.",
+    brokenZip: "Este archivo ZIP no se puede abrir. Puede que esté incompleto.",
+    brokenZipNext:
+      "Exporta el chat de nuevo, espera a que el archivo se guarde del todo y elígelo aquí.",
+    noChatZip: "En este archivo ZIP no hay ningún chat.",
+    nextWhatsapp:
+      "En WhatsApp, abre el chat, elige Exportar chat, guarda el archivo y elígelo aquí.",
+    next: "Exporta el chat desde {messenger}, guarda el archivo y elígelo aquí.",
+    showSteps: "Mira cómo exportarlo",
+    pickAnother: "Elegir otro archivo",
+  },
   toolDropzone: {
     localEngine: "MOTOR LOCAL EN NAVEGADOR",
     zeroCloud: "SIN TRANSMISIÓN A LA NUBE",
@@ -1496,6 +1515,8 @@ export default {
         phone: "En el móvil",
         computer: "En el ordenador",
       },
+      jsonFormat:
+        "Pon el formato en JSON, no en HTML. No podemos abrir una exportación en HTML, y una nueva puede tardar días.",
       guides: {
         signal: {
           iphone: [
@@ -1528,8 +1549,8 @@ export default {
           any: [
             "En Facebook, abre el Centro de cuentas desde la configuración, o ve a accountscenter.facebook.com en el navegador.",
             "Elige Tu información y permisos → Exportar tu información. Algunas cuentas muestran Descargar tu información.",
-            "Elige tu perfil de Facebook y la opción de exportar al dispositivo.",
-            "Selecciona Mensajes, el intervalo de fechas y el formato JSON. Inicia la exportación.",
+            "Elige Crear exportación, tu perfil de Facebook y luego Exportar al dispositivo.",
+            "Selecciona Mensajes y el intervalo de fechas, y pon el formato en JSON, no en HTML. Después elige Iniciar exportación.",
             "Facebook prepara el archivo y te avisa cuando está listo, lo que puede tardar. Después descarga el ZIP.",
             "Vuelve aquí, elige el ZIP y luego la conversación.",
           ],
@@ -1538,8 +1559,8 @@ export default {
           any: [
             "En Instagram, abre tu perfil, toca ☰ y abre el Centro de cuentas, o ve a accountscenter.instagram.com en el navegador.",
             "Elige Tu información y permisos → Exportar tu información. Algunas cuentas muestran Descargar tu información.",
-            "Elige tu perfil de Instagram y la opción de exportar al dispositivo.",
-            "Selecciona Mensajes, el intervalo de fechas y el formato JSON. Inicia la exportación.",
+            "Elige Crear exportación, tu perfil de Instagram y luego Exportar al dispositivo.",
+            "Selecciona Mensajes y el intervalo de fechas, y pon el formato en JSON, no en HTML. Después elige Iniciar exportación.",
             "Instagram prepara el archivo y te avisa cuando está listo, lo que puede tardar. Después descarga el ZIP.",
             "Vuelve aquí, elige el ZIP y luego la conversación.",
           ],

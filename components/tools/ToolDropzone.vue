@@ -33,6 +33,8 @@
       :offer-sample="offerSample"
       :current="currentChat"
       :error="errorMessage ?? ''"
+      :error-html="fileFailed"
+      :problem="problem"
       :messenger="messenger"
       :exclude-chat-id="library.idFor(shownChat?.messages)"
       library-source="picker"
@@ -89,6 +91,7 @@ import {
   type ChatAttachment,
   type ChatSource,
 } from "~/composables/useChatTool";
+import { wrongFileOf, type WrongFile } from "~/utils/wrongFile";
 import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import { chatMessenger } from "~/utils/messengers/supported";
@@ -169,6 +172,9 @@ const hasLoadedFile = ref(false);
 const parsedMessageCount = ref(0);
 const parseDurationMs = ref(0);
 const errorMessage = ref<string | null>(null);
+/** The error is about a file, and what it was where that shows (utils/wrongFile.js). */
+const fileFailed = ref(false);
+const problem = shallowRef<WrongFile | null>(null);
 /** The chat on screen, for the saved-chat line under the box. */
 const shownChat = shallowRef<{
   messages: ChatMessage[];
@@ -234,8 +240,14 @@ const ctaKey = computed(() =>
     : "uploadFlow.tryNow",
 );
 
-function triggerFileDialog() {
+function clearError() {
   errorMessage.value = null;
+  fileFailed.value = false;
+  problem.value = null;
+}
+
+function triggerFileDialog() {
+  clearError();
   box.value?.chooseFile();
 }
 // For the page: the AI page's "your turn" after the sample's reading, and
@@ -261,7 +273,7 @@ async function processInput(
 ) {
   if (track) visitorChose = true;
   loading.value = true;
-  errorMessage.value = null;
+  clearError();
 
   try {
     const parsed = Array.isArray(fileOrText)
@@ -350,13 +362,19 @@ async function processInput(
       err instanceof Error
         ? err.message
         : "Failed to parse WhatsApp chat export.";
-    errorMessage.value =
+    const files = [fileOrText].flat().filter((f) => f instanceof File);
+    problem.value = await wrongFileOf(err, files);
+    fileFailed.value = true;
+    errorMessage.value = t(
       msg === META_JSON_REQUIRED
-        ? t("metaJsonRequired")
+        ? "metaJsonRequired"
         : msg === TELEGRAM_JSON_REQUIRED
-          ? t("telegramJsonRequired")
-          : msg;
-    analyticsTools.error(props.toolType, msg);
+          ? "telegramJsonRequired"
+          : sample
+            ? "toolDropzone.sampleFailed"
+            : "fileWrong",
+    );
+    analyticsTools.error(props.toolType, msg, problem.value?.kind);
   } finally {
     loading.value = false;
   }
@@ -536,7 +554,7 @@ onMounted(async () => {
 /** A saved chat picked in "Your chats", opened already by the box. */
 async function openSaved(opened: OpenedChat) {
   visitorChose = true;
-  errorMessage.value = null;
+  clearError();
   const who = peopleOf(opened.messages);
   const me = whoAreYou.saved(who.people, opened.chat.id);
   try {
@@ -574,7 +592,7 @@ async function handleFiles(files: File[], method: "picker" | "drop") {
 
 async function loadSampleChat() {
   loading.value = true;
-  errorMessage.value = null;
+  clearError();
   analyticsTools.sampleLoaded(props.toolType);
   try {
     const response = await fetch(SAMPLE_CHAT_URL);
