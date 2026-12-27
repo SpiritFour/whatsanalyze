@@ -103,6 +103,7 @@ import { useLibrary } from "~/composables/useLibrary";
 import { useWrappedSample } from "~/composables/useWrappedSample";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
 import {
+  answeredPictureBefore,
   readPictureConsent,
   rememberPictureConsent,
   startWrappedPicture,
@@ -482,9 +483,9 @@ watch(
     if (!import.meta.client || !ownStory.value) return;
     pictureConsent.value = readPictureConsent();
     // Drawn on the first own story; who answered the question before the
-    // test keeps the picture.
+    // test keeps the picture, also when the question changed since.
     const { arm, assigned } = assignPictureArm({
-      answeredBefore: pictureConsent.value !== null,
+      answeredBefore: answeredPictureBefore(),
     });
     pictureArm.value = arm;
     analyticsWrapped.pictureTest(PICTURE_TEST, arm, assigned);
