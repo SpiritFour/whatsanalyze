@@ -166,6 +166,28 @@ test.describe("a file that is no chat export", () => {
     await page.getByTestId("export-help-open").click();
     await expect(page.getByTestId("export-help-json")).toContainText("JSON");
   });
+
+  test("breaks Korean between words, Chinese and Japanese anywhere", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const [locale, wordBreak] of [
+      ["ko", "keep-all"],
+      ["ja", "normal"],
+      ["zh-hant", "normal"],
+    ]) {
+      await page.goto(`/${locale}/`);
+      await input(page).setInputFiles(
+        await metaExport("your_instagram_activity"),
+      );
+      await expect(problem(page)).toHaveCSS("word-break", wordBreak);
+      expect(
+        await problem(page)
+          .getByRole("alert")
+          .evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(0);
+    }
+  });
 });
 
 test.describe("an HTML export from Meta", () => {

@@ -590,6 +590,13 @@ defineExpose({ chooseFile: () => openFlow(1) });
   justify-content: center;
 }
 
+// Korean breaks between words; browsers break inside them unless told not to.
+// Not for Chinese and Japanese, which have no spaces to break at.
+.chat-upload__problem:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 .chat-upload__problem-close {
   position: absolute;
   top: -0.3rem;
