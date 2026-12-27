@@ -71,7 +71,10 @@ test("a Korean page keeps long names, links and other languages in the box", asy
       2,
     ),
   ];
-  const names = ["가나다라마바사아자차카타파하".repeat(3), "M".repeat(40)];
+  const names = [
+    "가나다라마바사아자차카타파하".repeat(3),
+    "사랑하는우리엄마항상건강하세요",
+  ];
   const chat = Array.from(
     { length: 30 },
     (_, i) =>
@@ -91,6 +94,14 @@ test("a Korean page keeps long names, links and other languages in the box", asy
   await expect(chips.first()).toBeAttached();
   for (const box of await chips.all()) {
     const { x, width } = await box.boundingBox();
+    expect(x + width).toBeLessThanOrEqual(390);
+  }
+  const hours = page
+    .locator(".wa-scope .rounded-token-lg")
+    .getByText(/^\d\d:00$/);
+  await expect(hours.first()).toBeAttached();
+  for (const hour of await hours.all()) {
+    const { x, width } = await hour.boundingBox();
     expect(x + width).toBeLessThanOrEqual(390);
   }
   // The chat's own rule stands.

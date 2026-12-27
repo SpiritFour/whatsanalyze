@@ -12,8 +12,10 @@
       :class="{ 'max-md:px-4 max-md:py-2.5': group }"
     >
       <div class="flex items-baseline justify-between gap-3">
+        <!-- Korean: `break-words` would let a long name widen the card, as its
+             words don't break elsewhere (assets/variables.scss). -->
         <span
-          class="min-w-0 break-words text-base font-bold"
+          class="min-w-0 break-words [&:lang(ko)]:[overflow-wrap:anywhere] text-base font-bold"
           :style="{ color: person.color }"
         >
           {{ person.name }}
