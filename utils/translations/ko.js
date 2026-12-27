@@ -1226,6 +1226,8 @@ export default {
   socialCardEmojiTitle: "가장 많이 쓴 이모지",
   socialCardWordsKicker: "시그니처 단어",
   socialCardWordsTitle: "오직 그들만 쓰는 단어",
+  socialCardShowAll: "모두 보기 ({count})",
+  socialCardMore: "외 {count}명",
   lookingFor: "찾는 것:",
   pdfDownload: "PDF 다운로드",
   loadingMedia:

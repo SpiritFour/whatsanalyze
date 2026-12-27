@@ -878,6 +878,8 @@ export default {
   socialCardEmojiTitle: "Emojis les plus utilisés",
   socialCardWordsKicker: "Mots signatures",
   socialCardWordsTitle: "Les mots qu'eux seuls utilisent",
+  socialCardShowAll: "Tout afficher ({count})",
+  socialCardMore: "+{count} de plus",
   lookingFor: "Recherche de",
   pdfDownload: "Téléchargement PDF",
   loadingMedia:

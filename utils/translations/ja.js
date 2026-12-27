@@ -1244,6 +1244,8 @@ export default {
   socialCardEmojiTitle: "よく使う絵文字",
   socialCardWordsKicker: "特徴的な言葉",
   socialCardWordsTitle: "その人だけが使う言葉",
+  socialCardShowAll: "すべて表示（{count}）",
+  socialCardMore: "他{count}人",
   lookingFor: "探しているもの",
   pdfDownload: "PDFのダウンロード",
   loadingMedia:

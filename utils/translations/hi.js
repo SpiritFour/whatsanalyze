@@ -1241,6 +1241,8 @@ export default {
   socialCardEmojiTitle: "सबसे ज़्यादा इस्तेमाल हुए इमोजी",
   socialCardWordsKicker: "खास शब्द",
   socialCardWordsTitle: "ऐसे शब्द जो सिर्फ़ वे इस्तेमाल करते हैं",
+  socialCardShowAll: "सभी देखें ({count})",
+  socialCardMore: "+{count} और",
   lookingFor: "खोज रहे हैं",
   pdfDownload: "PDF डाउनलोड",
   loadingMedia:

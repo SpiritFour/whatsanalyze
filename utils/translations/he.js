@@ -1197,6 +1197,8 @@ export default {
   socialCardEmojiTitle: "האימוג׳ים הכי משומשים",
   socialCardWordsKicker: "מילות חתימה",
   socialCardWordsTitle: "מילים שרק הם משתמשים בהן",
+  socialCardShowAll: "הצגת הכול ({count})",
+  socialCardMore: "ועוד {count}",
   lookingFor: "מחפשים",
   pdfDownload: "הורדת PDF",
   loadingMedia:
