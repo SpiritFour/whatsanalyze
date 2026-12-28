@@ -88,6 +88,7 @@ test("the 30px header chart keeps all 18 squares sharp at 1x", async ({
   await page.goto("/");
   const logo = page.locator(".site-header__logo");
   await expect(logo).toHaveCSS("height", "30px");
+  await expect(logo).toHaveCSS("width", "30px");
 
   // Test the actual header raster. A correct SVG path can still leave
   // half-painted pixels or different widths when scaled down to 30px.

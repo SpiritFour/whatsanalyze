@@ -10,12 +10,12 @@ chart='M5 10h2v2H5z M5 13h2v2H5z M5 16h2v2H5z M5 19h2v2H5z
     M14 13h2v2H14z M14 16h2v2H14z M14 19h2v2H14z
     M17 10h2v2H17z M17 13h2v2H17z M17 16h2v2H17z M17 19h2v2H17z'
 
-# Keep the original intrinsic ratio for layout. Snap the shared chart to
-# the pixel grid instead of shrinking the old 507 x 508 bitmap coordinates.
+# A square viewport matters here. With the old 507:508 intrinsic ratio,
+# a centered 30px image can round to 29 device pixels wide at 100% zoom.
 # A 1440-unit canvas gives 60 units per pixel at 24px, 48 at 30px.
 # Offset the grid so all 18 cutouts round alike at common display scales.
 cat > static/whatsanalyze.svg <<EOF_MARK
-<svg xmlns="http://www.w3.org/2000/svg" width="507" height="508" viewBox="0 0 1440 1440" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 1440 1440" shape-rendering="crispEdges">
   <style>
     /* Four pixels between centers in the 28px footer and 30px header.
        The SVG viewport is the image size, independent of page width. */
@@ -23,10 +23,10 @@ cat > static/whatsanalyze.svg <<EOF_MARK
       path { transform: translate(-78px, -108px) scale(68.57); }
     }
     @media (min-width: 29px) {
-      path { transform: translate(-36px, -68px) scale(64); }
+      path { transform: translate(-33px, -50px) scale(64); }
     }
   </style>
-  <path fill="white" fill-rule="evenodd" transform="translate(-18 -21) scale(62)" d="M0 0H24V24H0Z
+  <path fill="white" fill-rule="evenodd" transform="translate(-18 -22) scale(62)" d="M0 0H24V24H0Z
     $chart"/>
 </svg>
 EOF_MARK
