@@ -35,6 +35,22 @@
     />
 
     <LandingSection theme="white">
+      <!-- The voiceover and captions are English, so only that page has it. -->
+      <figure v-if="locale === 'en'" class="court-video">
+        <video
+          controls
+          playsinline
+          preload="none"
+          width="720"
+          height="1280"
+          poster="/video/court-evidence-en.webp"
+          src="/video/court-evidence-en.mp4"
+          aria-label="How a WhatsApp chat becomes a numbered PDF"
+          @play.once="trackVideo('play')"
+          @ended.once="trackVideo('end')"
+        ></video>
+        <figcaption>AI-generated video. The person is not real.</figcaption>
+      </figure>
       <LandingCards :items="pillars" />
     </LandingSection>
 
@@ -120,6 +136,8 @@ export default {
       scrollToDropzone();
       analyticsTools.ctaClick("court_evidence", "scroll_to_dropzone");
     }
+
+    const trackVideo = (step) => analyticsTools.video("court_evidence", step);
 
     useSeoMeta({
       title: () => t("courtEvidence.seoTitle"),
@@ -208,6 +226,7 @@ export default {
 
     return {
       t,
+      locale,
       transcriptionPath: localePath("/tools/voice-message-transcription"),
       breadcrumbs,
       exportGuidePath: computed(() =>
@@ -221,6 +240,7 @@ export default {
       faq,
       courtPdf: ref(null),
       trackBottomCta,
+      trackVideo,
     };
   },
 };
@@ -248,6 +268,26 @@ export default {
 
   @media (min-width: 1000px) {
     margin-bottom: 1.75rem;
+  }
+}
+
+.court-video {
+  max-width: 320px;
+  margin: 0 auto 2.5rem;
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    background: #000;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--landing-muted);
   }
 }
 
