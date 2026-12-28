@@ -68,7 +68,7 @@ people has to start over to come back. The number this exists to move is
    in `nuxt.config.js` and `static/custom-sw.js` already exists. A "Since last
    time" card shows what changed.
 5. **Privacy panel.** It opens from a "Saved on this device" chip next to the
-   chat's name and shows:
+   chat's name and from "Your chats" (the hub), and shows:
    - storage used, and whether the browser keeps it reliably;
    - Add to Home Screen, on iOS;
    - set a lock;
@@ -90,8 +90,10 @@ chat is saved.
 - **The list** (`components/library/LibraryHubList.vue`): one card per chat
   with its message count, date range, chips for what exists and the latest
   activity; "Where you left off" (the newest item of the chat used last);
-  "Add a chat" (the shared upload box, `LibraryHubAdd.vue`); the backup and
-  the storage panel.
+  "Add a chat" (the shared upload box, `LibraryHubAdd.vue`); the backup. The
+  line under the title ("2 chats, saved on this device") opens the privacy
+  panel, and so does the chip under a chat's name, there with "Forget this
+  chat".
 - **One chat**, `/chats?chat=<id>` (`LibraryHubChat.vue`): "Ask your chat"
   hands the typed question to the AI page in memory, never in the address;
   a tile per tool opens the chat there without a new upload; "Everything so
@@ -300,7 +302,8 @@ things worse.
 
 - "Saved on this device" is visible wherever a saved chat is open, with "Don't
   keep" one tap away.
-- "Forget everything" sits in the header menu and needs one confirmation. It
+- "Forget everything" is in the privacy panel, one tap from "Your chats" and
+  from every "Saved on this device" chip, and needs one confirmation. It
   deletes the database, not just the list.
 - **Forget after 90 days** is offered in the privacy panel and is off by
   default, because Wrapped brings people back once a year and disputes run for

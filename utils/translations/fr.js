@@ -1394,7 +1394,6 @@ export default {
     runOnChat: "Essayez avec votre conversation avec {name}",
     runOnGroup: "Essayez avec {name}",
     offerNote: "Enregistrée sur cet appareil · sans nouvel import",
-    headerButton: "Vos conversations sur cet appareil",
     panelTitle: "Enregistré sur cet appareil",
     panelIntro:
       "Vos conversations restent dans ce navigateur pour que vous puissiez y revenir sans les importer à nouveau. Elles ne quittent jamais cet appareil et ne sont jamais stockées sur nos serveurs.",

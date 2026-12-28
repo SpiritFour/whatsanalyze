@@ -1779,7 +1779,6 @@ export default {
     runOnChat: "Für deinen Chat mit {name} ausprobieren",
     runOnGroup: "Für {name} ausprobieren",
     offerNote: "Auf diesem Gerät gespeichert · kein neuer Upload",
-    headerButton: "Deine Chats auf diesem Gerät",
     panelTitle: "Auf diesem Gerät gespeichert",
     panelIntro:
       "Deine Chats bleiben in diesem Browser, damit du ohne neuen Upload zu ihnen zurückkommen kannst. Sie verlassen dieses Gerät nie und werden nie auf unseren Servern gespeichert.",

@@ -1753,7 +1753,6 @@ export default {
     runOnChat: "Run this on your chat with {name}",
     runOnGroup: "Run this on {name}",
     offerNote: "Saved on this device · no new upload",
-    headerButton: "Your chats on this device",
     panelTitle: "Saved on this device",
     panelIntro:
       "Your chats are kept in this browser so you can come back to them without uploading again. They never leave this device and are never stored on our servers.",

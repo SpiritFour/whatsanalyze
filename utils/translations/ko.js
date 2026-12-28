@@ -1728,7 +1728,6 @@ export default {
     runOnChat: "{name}님과의 채팅에 이 기능 실행하기",
     runOnGroup: "{name}에서 이 기능 실행하기",
     offerNote: "이 기기에 저장됨 · 새로 업로드하지 않음",
-    headerButton: "이 기기의 나의 채팅",
     panelTitle: "이 기기에 저장됨",
     panelIntro:
       "채팅은 이 브라우저에 보관되어, 다시 업로드하지 않고도 언제든 돌아올 수 있어요. 채팅은 기기 밖으로 나가지 않으며 저희 서버에 저장되지도 않아요.",

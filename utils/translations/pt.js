@@ -1378,7 +1378,6 @@ export default {
     runOnChat: "Experimente com a sua conversa com {name}",
     runOnGroup: "Experimente com {name}",
     offerNote: "Guardada neste dispositivo · sem novo carregamento",
-    headerButton: "As suas conversas neste dispositivo",
     panelTitle: "Guardado neste dispositivo",
     panelIntro:
       "As suas conversas ficam guardadas neste navegador para que possa voltar a elas sem as carregar de novo. Nunca saem deste dispositivo e nunca são guardadas nos nossos servidores.",

@@ -5,10 +5,17 @@
   <div class="hub-list">
     <header class="hub-list__head">
       <h1 class="hub-list__title">{{ t("library.yourChats") }}</h1>
-      <p class="hub-list__lead">
-        <AppIcon name="mdi-lock-outline" size="16" />
+      <!-- What that means, and how to forget them: the storage panel. -->
+      <button
+        type="button"
+        class="hub-list__lead"
+        :title="t('library.panelOpen')"
+        data-testid="hub-saved"
+        @click="library.openPanel()"
+      >
+        <AppIcon name="mdi-shield-check-outline" size="18" />
         {{ t("hub.lead", chats.length) }}
-      </p>
+      </button>
     </header>
 
     <section
@@ -151,12 +158,21 @@ const leftOff = computed(() => {
 }
 
 .hub-list__lead {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 0.35rem;
-  margin-top: 0.4rem;
+  min-height: 44px;
+  color: $wa-accent-dark;
   font-size: 0.95rem;
-  color: $wa-ink-muted;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
 }
 
 .hub-list__left-off {

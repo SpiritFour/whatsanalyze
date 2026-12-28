@@ -1641,7 +1641,6 @@ export default {
     runOnChat: "對你與 {name} 的聊天執行此操作",
     runOnGroup: "對 {name} 執行此操作",
     offerNote: "已儲存在這台裝置上 · 無需重新上傳",
-    headerButton: "你在這台裝置上的聊天",
     panelTitle: "已儲存在這台裝置上",
     panelIntro:
       "你的聊天保存在此瀏覽器中，讓你無需再次上傳即可回來查看。它們絕不會離開這台裝置，也絕不會儲存在我們的伺服器上。",

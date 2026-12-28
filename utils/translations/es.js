@@ -1761,7 +1761,6 @@ export default {
     runOnChat: "Pruébalo con tu chat con {name}",
     runOnGroup: "Pruébalo con {name}",
     offerNote: "Guardado en este dispositivo · sin volver a subirlo",
-    headerButton: "Tus chats en este dispositivo",
     panelTitle: "Guardado en este dispositivo",
     panelIntro:
       "Tus chats se guardan en este navegador para que puedas volver a ellos sin subirlos de nuevo. Nunca salen de este dispositivo y nunca se guardan en nuestros servidores.",

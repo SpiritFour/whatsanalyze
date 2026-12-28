@@ -2,7 +2,7 @@
  * #219: on small laptops, just above the width where the links move into the
  * menu button, the header ran off the edge in seven languages, and with
  * saved chats also on wide screens in French, Portuguese and Japanese.
- * Checked with a saved chat, so the saved-chats button takes its room too:
+ * Checked with a saved chat, so "Your chats" takes its room too:
  * the widest the header gets. The smallest phones have the same problem.
  */
 const { analyzeChat, expect, test } = require("./fixtures");
@@ -52,7 +52,7 @@ for (const locale of LOCALES) {
 
     for (const path of PAGES) {
       await page.goto(`${locale === "en" ? "" : `/${locale}`}${path}`);
-      await expect(page.locator(".site-header__library")).toBeVisible();
+      await expect(page.getByTestId("header-your-chats")).toBeVisible();
 
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
@@ -98,7 +98,7 @@ for (const locale of LOCALES) {
         }
       }
     };
-    const parts = ["logo", "wordmark", "library", "burger"];
+    const parts = ["logo", "wordmark", "burger"];
     await check(parts, [320, 340, 359, 360, 374, 375]);
 
     // A subscriber has a badge in there too.

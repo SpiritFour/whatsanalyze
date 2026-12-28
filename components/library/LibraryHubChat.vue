@@ -15,6 +15,17 @@
       <div class="hub-chat__names">
         <h2 class="hub-chat__name">{{ name(chat) }}</h2>
         <p class="hub-chat__meta">{{ meta }}</p>
+        <!-- The storage panel, with "Forget this chat" -->
+        <button
+          type="button"
+          class="hub-chat__saved"
+          :title="t('library.panelOpen')"
+          data-testid="hub-chat-saved"
+          @click="library.openPanel(chat.id)"
+        >
+          <AppIcon name="mdi-shield-check-outline" size="18" />
+          {{ t("library.saved") }}
+        </button>
       </div>
     </header>
 
@@ -312,6 +323,24 @@ async function changeKnown(fact: KnownFact, text: string | null) {
   font-size: 0.88rem;
   line-height: 1.35;
   color: $wa-ink-muted;
+}
+
+.hub-chat__saved {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: $wa-accent-dark;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
 }
 
 .hub-chat__card {

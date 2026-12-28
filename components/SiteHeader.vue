@@ -39,9 +39,6 @@
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <!-- Chats saved on this device, and "Forget everything", one tap
-             away on every page (docs/saved-chats.md, "Safety"). Only for a
-             visitor who has some, so only ever in the browser. -->
         <ClientOnly>
           <!-- A subscriber sees at a glance, on every width, that Pro is on.
                The state lives in localStorage, so only in the browser. -->
@@ -58,8 +55,9 @@
               $t("nav.subscriptionActive", { plan })
             }}</span>
           </NuxtLink>
-          <!-- The hub (pages/chats.vue): every saved chat and what was done
-               with it. -->
+          <!-- The hub (pages/chats.vue): every saved chat, what was done with
+               it, and how to forget it. Only for a visitor who has some, so
+               only ever in the browser. -->
           <NuxtLink
             v-if="savedChats.length"
             :to="localePath('/chats')"
@@ -73,16 +71,9 @@
               $t("library.yourChats")
             }}</span>
           </NuxtLink>
-          <button
-            v-if="savedChats.length"
-            type="button"
-            class="site-header__library"
-            :aria-label="$t('library.headerButton')"
-            :title="$t('library.headerButton')"
-            @click="openPanel()"
-          >
-            <AppIcon name="mdi-shield-lock-outline" size="20" />
-          </button>
+          <!-- What is kept on this device, and "Forget everything". Opened
+               from "Your chats" and from every "Saved on this device" chip;
+               mounted here so there is one on every page. -->
           <LazyLibraryPanel v-if="libraryPanel.open" />
           <!-- Loaded only when asked for, so it costs other pages nothing. -->
           <LazyFeedbackDialog
@@ -181,12 +172,7 @@ onMounted(() => {
 const hasActiveSubscription = computed(
   () => mounted.value && isSubscriptionValid.value,
 );
-const {
-  chats: savedChats,
-  panel: libraryPanel,
-  openPanel,
-  closePanel,
-} = useLibrary();
+const { chats: savedChats, panel: libraryPanel, closePanel } = useLibrary();
 
 const menuOpen = ref(false);
 const { feedbackOpen, openFeedback } = useFeedback();
@@ -294,9 +280,7 @@ const supportLinks = computed(() => {
       label: hasActiveSubscription.value
         ? t("nav.subscriptionActive", { plan: plan.value })
         : t("nav.subscription"),
-      icon: hasActiveSubscription.value
-        ? "mdi-check-decagram"
-        : "mdi-information-outline",
+      icon: hasActiveSubscription.value ? "mdi-check-decagram" : undefined,
       active: hasActiveSubscription.value,
     },
     {
@@ -505,8 +489,7 @@ watch(
 }
 
 // With every link in the bar there is no room for it and the language's name:
-// the flag stays, as on smaller screens. In French, Portuguese and Japanese
-// the links are so long that only the icon fits.
+// the flag stays, as on smaller screens.
 @media (min-width: 1200px) {
   .site-header__actions:has(.site-header__link--chats)
     :deep(.language-switcher__name) {
@@ -519,28 +502,6 @@ watch(
     .site-header__link {
       padding-inline: 0.5rem;
     }
-  }
-
-  .site-header__chats-label:is(:lang(fr), :lang(pt), :lang(ja)) {
-    display: none;
-  }
-}
-
-.site-header__library {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: $wa-radius-sm;
-  border: 1px solid $wa-border-invert;
-  color: $wa-ink-invert;
-  background: transparent;
-  cursor: pointer;
-
-  &:hover,
-  &:focus-visible {
-    border-color: $wa-accent;
   }
 }
 
@@ -666,7 +627,6 @@ watch(
       gap: 0.25rem;
     }
 
-    .site-header__library,
     .site-header__burger {
       width: 36px;
     }

@@ -81,6 +81,43 @@ test.describe("the hub", () => {
     ).toBeVisible();
   });
 
+  test("what is kept on this device, and forgetting it, is in the hub and not in the header", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await analyzeChat(page);
+    await expect(page.getByTestId("header-your-chats")).toBeVisible();
+    await expect(page.locator(".site-header").getByRole("button")).toHaveCount(
+      0,
+    );
+    // The way to Pro is words only; its icon is for those who have it.
+    await expect(
+      page.locator(".site-header__nav--support a[href*=subscribe]"),
+    ).toBeVisible();
+    await expect(
+      page.locator(".site-header__nav--support a[href*=subscribe] svg"),
+    ).toHaveCount(0);
+    await page.getByTestId("header-your-chats").click();
+
+    // For all chats, from the list...
+    const panel = page.getByRole("dialog");
+    await page.getByTestId("hub-saved").click();
+    await expect(panel).toContainText("Forget everything");
+    await expect(
+      panel.getByRole("button", { name: "Forget this chat" }),
+    ).toHaveCount(0);
+    await panel.getByRole("button", { name: "Close" }).click();
+    await expect(panel).toHaveCount(0);
+
+    // ...and for one, from its page.
+    await card(page).click();
+    await page.getByTestId("hub-chat-saved").click();
+    await expect(panel).toContainText("Jane Doe");
+    await panel.getByRole("button", { name: "Forget this chat" }).click();
+    await expect(page.getByTestId("hub-empty")).toBeVisible();
+    await expect(page.getByTestId("header-your-chats")).toHaveCount(0);
+  });
+
   test("a reading is listed, opens again where it was made, and a question goes to its coach", async ({
     page,
   }) => {
@@ -206,6 +243,7 @@ test.describe("the hub", () => {
     await card(page).click();
     await expect(chat(page)).toBeVisible();
     await expect(card(page)).toBeHidden();
+    await expect(page.getByTestId("hub-chat-saved")).toBeVisible();
     await expect(everything(page)).toContainText("First upload");
     // Nothing wider than the screen.
     expect(

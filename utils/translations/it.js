@@ -1373,7 +1373,6 @@ export default {
     runOnChat: "Provalo sulla tua chat con {name}",
     runOnGroup: "Provalo su {name}",
     offerNote: "Salvata su questo dispositivo · senza nuovo caricamento",
-    headerButton: "Le tue chat su questo dispositivo",
     panelTitle: "Salvate su questo dispositivo",
     panelIntro:
       "Le tue chat restano in questo browser, così puoi tornarci senza caricarle di nuovo. Non lasciano mai questo dispositivo e non vengono mai salvate sui nostri server.",
