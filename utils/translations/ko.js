@@ -461,6 +461,9 @@ export default {
     errorPortalFailed: "고객 포털을 열지 못했어요.",
   },
   courtEvidence: {
+    videoLabel: "WhatsApp 채팅이 줄 번호가 있는 PDF가 되는 과정",
+    videoNote:
+      "AI로 만든 영상이에요(영어 음성, 한국어 자막). 등장인물은 실존 인물이 아니에요.",
     mediaNotLoaded:
       "미디어 파일이 로드되지 않았어요. 이 채팅은 메시지만 저장하는 이 브라우저 세션에서 복원되었어요. 증거 색인에 미디어를 넣고 해시를 계산하려면 .zip 내보내기 파일을 다시 놓으세요.",
     seoTitle: "WhatsApp 채팅을 법정 증거로: 번호가 붙은 PDF와 SHA-256",

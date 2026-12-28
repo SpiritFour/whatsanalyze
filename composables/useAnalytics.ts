@@ -992,8 +992,8 @@ export const analyticsTools = {
     });
   },
 
-  /** A page's video was started or watched to its end, once each per visit. */
-  video(toolName: string, step: "play" | "end") {
+  /** A page's video came half into view, was started, or watched to its end: once each per visit. */
+  video(toolName: string, step: "view" | "play" | "end") {
     trackEvent("tool_video", { tool_name: toolName, step });
   },
 

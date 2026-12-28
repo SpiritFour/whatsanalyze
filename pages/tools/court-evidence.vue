@@ -35,21 +35,23 @@
     />
 
     <LandingSection theme="white">
-      <!-- The voiceover and captions are English, so only that page has it. -->
-      <figure v-if="locale === 'en'" class="court-video">
+      <!-- One file per language: the captions are part of the picture, the
+           voice is English in all of them. -->
+      <figure ref="videoFigure" class="court-video">
         <video
+          :key="locale"
           controls
           playsinline
           preload="none"
           width="720"
           height="1280"
-          poster="/video/court-evidence-en.webp"
-          src="/video/court-evidence-en.mp4"
-          aria-label="How a WhatsApp chat becomes a numbered PDF"
+          :poster="`/video/court-evidence-${locale}.webp`"
+          :src="`/video/court-evidence-${locale}.mp4`"
+          :aria-label="t('courtEvidence.videoLabel')"
           @play.once="trackVideo('play')"
           @ended.once="trackVideo('end')"
         ></video>
-        <figcaption>AI-generated video. The person is not real.</figcaption>
+        <figcaption>{{ t("courtEvidence.videoNote") }}</figcaption>
       </figure>
       <LandingCards :items="pillars" />
     </LandingSection>
@@ -120,6 +122,7 @@
 </template>
 
 <script>
+import { onBeforeUnmount } from "vue";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import ChatHero from "~/components/landing/ChatHero.vue";
@@ -138,6 +141,21 @@ export default {
     }
 
     const trackVideo = (step) => analyticsTools.video("court_evidence", step);
+    const videoFigure = ref(null);
+    let videoSeen;
+    onMounted(() => {
+      if (!("IntersectionObserver" in window)) return;
+      videoSeen = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          videoSeen.disconnect();
+          trackVideo("view");
+        },
+        { threshold: 0.5 },
+      );
+      videoSeen.observe(videoFigure.value);
+    });
+    onBeforeUnmount(() => videoSeen?.disconnect());
 
     useSeoMeta({
       title: () => t("courtEvidence.seoTitle"),
@@ -241,6 +259,7 @@ export default {
       courtPdf: ref(null),
       trackBottomCta,
       trackVideo,
+      videoFigure,
     };
   },
 };
