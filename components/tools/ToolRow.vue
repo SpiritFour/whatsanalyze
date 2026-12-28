@@ -4,73 +4,78 @@
     :class="{ 'tools-group--court': court }"
     :aria-label="title"
   >
-    <div class="tools-group__header">
-      <h2
-        class="tools-group__tag"
-        :class="{ 'tools-group__tag--court': court }"
+    <h2 class="tools-group__tag" :class="{ 'tools-group__tag--court': court }">
+      <AppIcon :name="icon" size="14" :color="color" />
+      {{ title }}
+    </h2>
+    <div class="tools-group__row">
+      <button
+        ref="previous"
+        type="button"
+        :aria-label="t('toolsHub.previousTool', { group: title })"
+        class="tools-group__arrow tools-group__arrow--previous"
+        :disabled="!canBack"
+        @click="move(-1)"
       >
-        <AppIcon :name="icon" size="14" :color="color" />
-        {{ title }}
-      </h2>
-      <div v-if="canBack || canForward" class="tools-group__controls">
-        <button
-          type="button"
-          :aria-label="t('toolsHub.previousTool', { group: title })"
-          :aria-disabled="!canBack"
-          @click="canBack && move(-1)"
-        >
-          <AppIcon name="mdi-chevron-left" size="22" />
-        </button>
-        <button
-          type="button"
-          :aria-label="t('toolsHub.nextTool', { group: title })"
-          :aria-disabled="!canForward"
-          @click="canForward && move(1)"
-        >
-          <AppIcon name="mdi-chevron-right" size="22" />
-        </button>
-      </div>
-    </div>
-    <div ref="track" class="tools-group__track" @scroll.passive="updateEdges">
-      <NuxtLink
-        v-for="tool in tools"
-        :key="tool.to"
-        :to="tool.to"
-        class="tool-card"
-        :class="{ 'tool-card--court': court }"
-        @click="tracker.hubClick(tool.title)"
+        <AppIcon name="mdi-chevron-left" size="22" />
+      </button>
+      <button
+        ref="next"
+        type="button"
+        :aria-label="t('toolsHub.nextTool', { group: title })"
+        class="tools-group__arrow tools-group__arrow--next"
+        :disabled="!canForward"
+        @click="move(1)"
       >
-        <div class="tool-card__header">
-          <div class="tool-card__icon-wrap" :style="{ background: tool.bg }">
-            <AppIcon
-              :name="tool.icon"
-              :color="tool.color"
-              :size="court ? 24 : 22"
-            />
+        <AppIcon name="mdi-chevron-right" size="22" />
+      </button>
+      <div
+        ref="track"
+        class="tools-group__track"
+        :style="{ '--tool-count': tools.length }"
+        @scroll.passive="updateEdges"
+      >
+        <NuxtLink
+          v-for="tool in tools"
+          :key="tool.to"
+          :to="tool.to"
+          class="tool-card"
+          :class="{ 'tool-card--court': court }"
+          @focus="revealCard"
+          @click="tracker.hubClick(tool.title)"
+        >
+          <div class="tool-card__header">
+            <div class="tool-card__icon-wrap" :style="{ background: tool.bg }">
+              <AppIcon
+                :name="tool.icon"
+                :color="tool.color"
+                :size="court ? 24 : 22"
+              />
+            </div>
+            <span v-if="court" class="tool-card__court-badge">
+              <AppIcon
+                name="mdi-file-certificate-outline"
+                size="12"
+                class="mr-1"
+              />
+              PDF
+            </span>
           </div>
-          <span v-if="court" class="tool-card__court-badge">
-            <AppIcon
-              name="mdi-file-certificate-outline"
-              size="12"
-              class="mr-1"
-            />
-            PDF
-          </span>
-        </div>
 
-        <h3 class="tool-card__title">{{ tool.title }}</h3>
-        <p class="tool-card__desc">{{ tool.text }}</p>
+          <h3 class="tool-card__title">{{ tool.title }}</h3>
+          <p class="tool-card__desc">{{ tool.text }}</p>
 
-        <div class="tool-card__footer">
-          <span
-            class="tool-card__action"
-            :class="{ 'tool-card__action--court': court }"
-          >
-            {{ t("toolsHub.openTool") }}
-            <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
-          </span>
-        </div>
-      </NuxtLink>
+          <div class="tool-card__footer">
+            <span
+              class="tool-card__action"
+              :class="{ 'tool-card__action--court': court }"
+            >
+              {{ t("toolsHub.openTool") }}
+              <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
+            </span>
+          </div>
+        </NuxtLink>
+      </div>
     </div>
   </section>
 </template>
@@ -90,6 +95,8 @@ defineProps<{
 
 const { t } = useI18n();
 const track = ref<HTMLElement>();
+const previous = ref<HTMLButtonElement>();
+const next = ref<HTMLButtonElement>();
 const canBack = ref(false);
 const canForward = ref(false);
 let observer: ResizeObserver;
@@ -100,6 +107,30 @@ function updateEdges() {
   const offset = Math.abs(row.scrollLeft);
   canBack.value = offset > 1;
   canForward.value = offset < row.scrollWidth - row.clientWidth - 1;
+
+  // A disappearing arrow must not send keyboard focus back to the page.
+  if (!canBack.value && previous.value?.matches(":focus-visible")) {
+    row
+      .querySelector<HTMLAnchorElement>("a:first-child")
+      ?.focus({ preventScroll: true });
+  }
+  if (!canForward.value && next.value?.matches(":focus-visible")) {
+    row
+      .querySelector<HTMLAnchorElement>("a:last-child")
+      ?.focus({ preventScroll: true });
+  }
+}
+
+// Tabbing to a partially visible link does not scroll it in every browser.
+function revealCard(event: FocusEvent) {
+  const card = event.currentTarget as HTMLElement;
+  if (card.matches(":focus-visible")) {
+    card.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+      behavior: "instant",
+    });
+  }
 }
 
 function move(direction: number) {
@@ -130,15 +161,8 @@ onUnmounted(() => observer.disconnect());
   }
 }
 
-.tools-group__header {
-  justify-content: space-between;
-  min-height: 40px;
-  gap: 0.75rem;
-  display: flex;
-  align-items: center;
-}
-
 .tools-group__tag {
+  align-self: flex-start;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -160,40 +184,67 @@ onUnmounted(() => observer.disconnect());
   }
 }
 
-.tools-group__controls {
-  display: flex;
-  gap: 0.5rem;
+.tools-group__row {
+  position: relative;
+}
 
-  button {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid $wa-border-invert;
-    background: $wa-surface-dark-raised;
-    color: $wa-ink-invert;
+.tools-group__arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  margin-top: -20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: $wa-ink-invert;
+  color: $wa-surface-dark;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
 
-    &[aria-disabled="true"] {
-      opacity: 0.4;
-    }
+  &--previous {
+    inset-inline-start: -18px;
+  }
 
-    &[aria-disabled="false"]:hover,
-    &:focus-visible {
-      color: $wa-accent-light;
-      border-color: currentColor;
-    }
+  &--next {
+    inset-inline-end: -18px;
   }
 
   &:dir(rtl) .app-icon {
     transform: scaleX(-1);
   }
+
+  &:disabled {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tools-group__row:hover & {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &:hover {
+      background: $wa-accent-light;
+    }
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    outline: 2px solid $wa-accent-light;
+    outline-offset: 2px;
+  }
 }
 
 .tools-group__track {
+  // Fractional columns hint at the next card only when the row overflows.
+  --columns: min(var(--tool-count), 4.45);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 3rem) / 4);
+  grid-auto-columns: calc((100% + 1rem) / var(--columns) - 1rem);
   gap: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -209,22 +260,15 @@ onUnmounted(() => observer.disconnect());
     scroll-behavior: smooth;
   }
 
-  .tools-group--court & {
-    grid-auto-columns: calc((100% - 2rem) / 3);
-  }
-
   @media (max-width: 1080px) {
-    &,
-    .tools-group--court & {
-      grid-auto-columns: calc((100% - 1rem) / 2);
-    }
+    --columns: 2.4;
   }
 
   @media (max-width: 700px) {
-    &,
-    .tools-group--court & {
-      grid-auto-columns: 100%;
-    }
+    --columns: 1.3;
+    // Show the preview to the screen edge and keep the last card inset.
+    margin-inline-end: -1.5rem;
+    padding-inline-end: 1.5rem;
   }
 }
 
@@ -232,6 +276,7 @@ onUnmounted(() => observer.disconnect());
   min-width: 0;
   overflow-wrap: anywhere;
   scroll-snap-align: start;
+  scroll-margin-top: calc(var(--wa-header-height) + 1rem);
 
   &:focus-visible {
     outline: 2px solid $wa-accent-light;
