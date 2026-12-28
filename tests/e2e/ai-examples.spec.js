@@ -180,6 +180,48 @@ for (const route of ["/", "/tools/ai-chat-analyzer/"]) {
   });
 }
 
+test("the AI page has the film, in English only @mobile", async ({ page }) => {
+  const steps = async () =>
+    (await gaEvents(page))
+      .filter(({ name }) => name === "tool_video")
+      .map(({ params }) => [params.tool_name, params.step]);
+  await page.goto("/tools/ai-chat-analyzer/");
+  const film = page.locator("#ai-video");
+  const video = film.locator("video");
+  // Nothing of the film loads before someone presses play.
+  await expect(video).toHaveAttribute("preload", "none");
+  await expect(film.locator("figcaption")).toContainText("AI-generated video");
+  for (const [name, type] of [
+    ["src", "video/mp4"],
+    ["poster", "image/webp"],
+  ]) {
+    const file = await page.request.head(await video.getAttribute(name));
+    expect(file.headers()["content-type"]).toBe(type);
+  }
+  expect(await steps()).toEqual([]);
+
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(steps).toEqual([["ai", "view"]]);
+  // Playing again after a pause is still one view.
+  for (const event of ["play", "play", "ended"])
+    await video.dispatchEvent(event);
+  await expect.poll(steps).toEqual([
+    ["ai", "view"],
+    ["ai", "play"],
+    ["ai", "end"],
+  ]);
+  const { scroll, client } = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(scroll).toBeLessThanOrEqual(client);
+
+  // The voice and the captions are English.
+  await page.goto("/de/tools/ai-chat-analyzer/");
+  await expect(page.locator("#ai-examples")).toBeVisible();
+  await expect(film).toHaveCount(0);
+});
+
 test("how it works is below the sample, for the tab open there @mobile", async ({
   page,
 }) => {
