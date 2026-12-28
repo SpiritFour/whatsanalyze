@@ -1337,12 +1337,21 @@
               Antwortzeiten), die gewählte Sprache, Ihre Frage an die KI und,
               falls Sie ihn angeben, Ihr Hintergrund zum Chat; Frage,
               Hintergrund und Nachrichten an den KI-Coach werden auf dieselbe
-              Weise anonymisiert. Hat die Website zu einem gespeicherten Chat
-              schon Auswertungen, werden auch kurze Erkenntnisse daraus
-              mitgesendet, ebenso anonymisiert; Sie können sie unter „Deine
-              Chats“ entfernen. Die Auszüge können trotzdem Angaben enthalten,
-              die Rückschlüsse auf Personen zulassen, etwa Namen weiterer
-              Personen, Orte oder Ereignisse, die im Chat erwähnt werden.
+              Weise anonymisiert. Gibt es zu einem gespeicherten Chat schon
+              Auswertungen, werden auch kurze Erkenntnisse daraus mitgesendet,
+              ebenso anonymisiert; Sie können sie auf der Website unter „Deine
+              Chats“ und in der App im Menü des Chats entfernen. Die Auszüge
+              können trotzdem Angaben enthalten, die Rückschlüsse auf Personen
+              zulassen, etwa Namen weiterer Personen, Orte oder Ereignisse, die
+              im Chat erwähnt werden.
+            </p>
+            <p>
+              In WhatsApp Wrapped können Sie zusätzlich ein Bild Ihres Chats
+              zeichnen lassen. Nur wenn Sie dem zustimmen, werden auf dieselbe
+              Weise anonymisierte Auszüge aus den Nachrichten des Jahres über
+              unsere Cloud Function an OpenAI gesendet, das daraus die Szene
+              beschreibt und das Bild zeichnet. Auch diese Auszüge und das Bild
+              speichern wir dabei nicht.
             </p>
             <p>
               Die Daten gehen an unsere Cloud Function bei Google Cloud (Google
