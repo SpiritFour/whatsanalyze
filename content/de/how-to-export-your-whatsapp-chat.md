@@ -5,6 +5,8 @@ description: "Schritt für Schritt auf iPhone, Android, WhatsApp Web, Windows un
 
 WhatsApp kann jeden Chat, ob Einzel- oder Gruppenchat, als Datei speichern: eine Textkopie aller Nachrichten mit Datum, Uhrzeit und Absender, auf Wunsch samt Fotos und anderen Medien. So geht es auf jedem Gerät – und das kannst du danach mit der Datei machen.
 
+Du willst den Chat nur ausdrucken oder als Dokument? Dann geh direkt zu [WhatsApp-Chat als PDF exportieren](#pdf).
+
 ## [Was macht „Chat exportieren“?]{#what-is-export-chat}
 
 **Chat exportieren** speichert eine Kopie eines Chats als Datei: eine Textdatei mit allen Nachrichten samt Datum, Uhrzeit und Absender, auf Wunsch mit Fotos und anderen Medien. Der Chat selbst bleibt in WhatsApp genau so, wie er war: Beim Exportieren wird nichts gelöscht. So behältst du eine Kopie, schickst ein Gespräch an dich selbst oder an jemand anderen, druckst es als PDF oder siehst dir seine Statistik an.

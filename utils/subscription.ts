@@ -2,6 +2,7 @@ import {
   analyticsEcommerce,
   cleanPath,
   getAnalyticsIds,
+  type AnalyticsItem,
 } from "~/composables/useAnalytics";
 import { currentCheckoutDevice } from "~/utils/checkoutDevice";
 
@@ -60,16 +61,34 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   cancelUrl?: string;
   /** The page the checkout started from, as begin_checkout's source_page. */
   sourcePage?: string;
+  /** Ultra instead of Pro; with a Pro login, at the upgrade price. */
+  plan?: "pro" | "ultra";
+  /** Paid once a year instead of every month. */
+  yearly?: boolean;
+  email?: string;
+  subscriptionId?: string;
 }): Promise<string | undefined> => {
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
+  const ultra = options?.plan === "ultra";
+  const subscriptionPriceId = options?.yearly
+    ? ultra
+      ? config.public.stripeUltraYearlyPriceId
+      : config.public.stripeYearlyPriceId
+    : ultra
+      ? config.public.stripeUltraPriceId
+      : config.public.stripePriceId;
   const defaultPriceId = isOneTime
     ? config.public.stripeOneTimePriceId
-    : config.public.stripePriceId;
+    : subscriptionPriceId;
 
   const response = await createCheckoutSession({
     priceId: options?.priceId || defaultPriceId,
     mode: options?.mode || "subscription",
+    plan: options?.plan,
+    yearly: options?.yearly,
+    email: options?.email,
+    subscriptionId: options?.subscriptionId,
     successUrl: options?.successUrl,
     cancelUrl: options?.cancelUrl,
     // Sent along so the webhook can attribute the sale it reports. This is the
@@ -137,14 +156,22 @@ export const goToCheckout = async ({
   source,
   sourcePage,
   fetchUrl,
+  item,
 }: {
   checkoutType: "subscription" | "one_time";
   source: string;
   sourcePage?: string;
   fetchUrl: (_sourcePage: string) => Promise<string | undefined>;
+  /** What begin_checkout reports, when it isn't Pro or the PDF. */
+  item?: AnalyticsItem;
 }): Promise<void> => {
   const page = cleanPath(sourcePage || window.location.pathname);
-  analyticsEcommerce.beginCheckout({ checkoutType, source, sourcePage: page });
+  analyticsEcommerce.beginCheckout({
+    checkoutType,
+    source,
+    sourcePage: page,
+    item,
+  });
   const device = currentCheckoutDevice();
   const started = performance.now();
   try {

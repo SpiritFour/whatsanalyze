@@ -336,8 +336,11 @@ export function chatAnalysisHtml(
   locale: string,
   options: ChatViewOptions,
   sprite: Map<string, string> = new Map(),
+  /** Names printed differently (utils/pdf/printedNames.js). */
+  names: Record<string, string> = {},
 ): string {
   if (!analysis.total) return "";
+  const printed = (name: string) => emojiText(names[name] ?? name, sprite);
   const accent = analysisAccent(options);
 
   // Title and the three headline numbers.
@@ -377,7 +380,7 @@ export function chatAnalysisHtml(
   const rest = analysis.people.slice(MAX_PEOPLE);
   const rows = [
     ...listed.map((person) => ({
-      name: emojiText(person.name, sprite),
+      name: printed(person.name),
       count: person.messages,
       color: personColor(colors, person.name, accent),
     })),
@@ -464,7 +467,7 @@ export function chatAnalysisHtml(
          colors,
          person.name,
          accent,
-       )}"></span>${emojiText(person.name, sprite)}</div>
+       )}"></span>${printed(person.name)}</div>
        ${line(format(locale, person.words), labels.words)}
        ${line(format(locale, person.words / Math.max(1, person.messages), 1), labels.wordsPerMessage)}
        ${line(format(locale, person.uniqueWords), labels.uniqueWords)}

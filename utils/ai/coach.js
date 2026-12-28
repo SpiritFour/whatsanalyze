@@ -85,6 +85,17 @@ const words = (text) =>
     .trim();
 
 /**
+ * Reply help's answer as the rewrite to send and its explanation (the
+ * "Why: …" part, label included), "" when there is none.
+ */
+export const splitWhy = (reply) => {
+  const text = String(reply ?? "");
+  const at = text.search(WHY);
+  if (at < 0) return { reply: text.trim(), why: "" };
+  return { reply: text.slice(0, at).trim(), why: text.slice(at).trim() };
+};
+
+/**
  * Did reply help hand the draft back as it was? A small on-device model
  * sometimes repeats it word for word, then explains a change it never made.
  * Nothing before the explanation counts as unchanged too.

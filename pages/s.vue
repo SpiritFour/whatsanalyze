@@ -145,10 +145,10 @@ onMounted(async () => {
     const payload = await loadSharedPayload(fragment);
     if (isAiReport(payload)) aiReport.value = payload;
     else analysis.value = new SharedAnalysis(reviveSnapshot(payload));
-    analyticsChat.sharedHighlightsOpened();
+    analyticsChat.sharedHighlightsOpened(fragment);
     if (sentFrom.value) {
       const question = sentQuestion(aiReport.value);
-      analyticsTools.aiShareOpened(question);
+      analyticsTools.aiShareOpened(question, fragment);
       // So their own reading, whenever it comes, counts as converted
       rememberSentOpened(question);
     }

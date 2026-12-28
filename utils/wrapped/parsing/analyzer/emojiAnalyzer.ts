@@ -9,7 +9,8 @@ export function getMostUsedEmojis(messages: Message[]): EmojiAnalysis {
   const globalEmojiCountMap = new Map<string, number>();
   let globalMaxEmojiCount = 0;
   let globalMessageWithMostEmojis: Message | null = null;
-  const authorEmojiData: Record<string, AuthorEmojiData> = {};
+  // No prototype: a contact saved as "constructor" is a name like any other.
+  const authorEmojiData: Record<string, AuthorEmojiData> = Object.create(null);
 
   for (const message of messages) {
     const { author, message: text } = message;

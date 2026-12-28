@@ -11,13 +11,15 @@ export default {
     currentDenied: "目前：已拒絕。",
   },
   seo: {
+    aboutDescription:
+      "WhatsAnalyze 的團隊：一群大學朋友，打造了讓聊天內容留在你裝置上的聊天分析器。",
     homeTitle: "WhatsApp 聊天分析工具 AI 版 – 免費統計 – WhatsAnalyze",
     homeDescription:
       "免費的 WhatsApp 聊天統計，在您的瀏覽器中完成：誰最常發言、你們通常何時聊天、常用的字詞和表情符號。接著可以問 AI 相關問題，或存成 PDF。",
     exportGuideTitle: "如何匯出 WhatsApp 聊天：iPhone、Android、網頁版與 PDF",
     exportGuideDescription:
       "在 iPhone、Android、WhatsApp Web、Windows 或 Mac 上，幾個步驟就能匯出任何 WhatsApp 聊天。說明「匯出聊天」會做什麼、對方會不會收到通知，以及找不到檔案時該怎麼辦。",
-    pdfGuideTitle: "將 WhatsApp 聊天匯出為 PDF – 含照片，免費預覽",
+    pdfGuideTitle: "將 WhatsApp 聊天匯出為 PDF – 儲存與列印，含照片",
     pdfGuideDescription:
       "把匯出的 WhatsApp 聊天轉成 PDF，保留每則訊息、照片和聊天統計。在瀏覽器中製作，不會上傳任何內容。提供免費預覽。",
     signalTitle: "WhatsAnalyze - 如何從 WhatsApp 換到 Signal",
@@ -112,8 +114,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp 聊天轉 PDF",
     heroTitle: "將 WhatsApp 聊天匯出為 PDF",
-    heroSubtitle:
-      "把你的聊天變成 PDF，就像在手機上看到的一樣，可以列印、保存或傳送。可選擇 iPhone 或 Android、淺色或深色，也能選省墨的樣式。在瀏覽器中製作，不會上傳任何內容。",
+    heroSubtitle: "就像手機上的聊天，只是變成 PDF。",
     heroCta: "製作我的 PDF",
     heroNote: "免費預覽 · 完整 PDF 一次性 {price} · 不需帳號",
     exampleAlt: "由範例 WhatsApp 聊天製作的 PDF 頁面",
@@ -161,6 +162,12 @@ export default {
     faq5Q: "群組聊天和 iPhone 也適用嗎？",
     faq5A:
       "適用。一對一或群組聊天都可以，從 iPhone、Android、WhatsApp 網頁版、Windows 或 Mac 匯出的都行。",
+    faq6Q: "如何列印 WhatsApp 聊天？",
+    faq6A:
+      "匯出聊天，在這裡開啟檔案並選擇「列印」：印出的頁面與 PDF 相同。前 100 則訊息可免費列印，省墨樣式專為紙本設計。",
+    faq7Q: "如何在手機上將 WhatsApp 聊天存成 PDF？",
+    faq7A:
+      "在 WhatsApp 開啟聊天，選擇「匯出聊天」並將檔案存到手機。接著用手機瀏覽器開啟本頁，選擇檔案並儲存 PDF。不需要安裝 App。",
     ctaTitle: "你的聊天，製成 PDF",
     ctaButton: "製作我的 PDF",
     ctaNote: "免費預覽 · 在瀏覽器中製作",
@@ -373,6 +380,21 @@ export default {
     planTier: "Pro 權限",
     firstMonth: "第一個月",
     followOn: "之後每月 {price}",
+    billing: "付款週期",
+    monthly: "月繳",
+    yearly: "年繳",
+    yearlySave: "最多省 {percent}%",
+    perYear: "/ 一年",
+    yearlyNote:
+      "相當於每月 {month}，比月繳省 {percent}%。一年後每月 {price}，直到你取消為止。",
+    planLabel: "方案",
+    ultraTitle: "我們最強大的 AI",
+    ultraText:
+      "包含 Pro 的所有功能，每天 {n} 次 AI 分析和教練回覆。每天前 {strong} 次分析由我們最強大的 AI 模型撰寫。",
+    ultraCta: "取得 Ultra",
+    upgradeTitle: "第一個月只要 {price} 試用 Ultra",
+    upgradeText:
+      "Pro 訂閱者可享 {off} 折扣，之後每月 {price}。你的 Pro 會在已付費的月份結束後終止，不會續訂。",
     fromAiTitle: "你的解讀正在等你",
     fromAiText: "訂閱後就能直接回到解讀，完整報告會立即製作。",
     fromPdfTitle: "你的 PDF 正在等你",
@@ -389,12 +411,17 @@ export default {
     wrappedTitle: "完整的 WhatsApp Wrapped 體驗",
     wrappedText:
       "解鎖所有 Wrapped 投影片、情緒分析、常用語句，以及可分享的故事。",
+    wrappedAiTitle: "Wrapped 專屬的 {cards} 張 AI 卡片",
+    wrappedAiText:
+      "你是哪個表情符號、年度訊息、把這一年拍成電影：由 AI 根據你們的聊天撰寫，每次製作 Wrapped 都有。",
     privacyTitle: "以私隱為設計核心",
     privacyText:
-      "你的聊天在瀏覽器中讀取。傳送給 AI 之前，會先替換名字、電話號碼、電子郵件和連結。我們不儲存你的聊天，AI 供應商也不會用它來訓練模型。",
+      "你的聊天在瀏覽器中讀取。傳送給 AI 之前，會先替換聊天參與者的名字、電話號碼、電子郵件和連結。訊息中提到的其他名字會保留。我們不儲存你的聊天，AI 供應商也不會用它來訓練模型。",
     compareTitle: "免費預覽或 Pro",
     compareFree: "免費預覽",
     comparePro: "Pro",
+    compareChartsFree: "圖表",
+    compareTitlesFree: "標題",
     compare_people: "人物一覽",
     compare_dynamics: "你們的互動方式",
     compare_topics: "你們聊什麼",
@@ -414,6 +441,11 @@ export default {
     emailFieldLabel: "電子郵件地址",
     verifying: "驗證中…",
     verifyCta: "驗證權限",
+    forgotIdLink: "忘記訂閱 ID 了嗎?寄到我的信箱",
+    forgotIdNeedEmail: "請先在上方輸入電子郵件,再點一次「忘記訂閱 ID 了嗎?」。",
+    forgotIdSent:
+      "如果我們找到此電子郵件的訂閱,已將 ID 與登入連結寄到該信箱。也請檢查垃圾郵件匣。",
+    forgotIdTooMany: "請求次數過多,請一小時後再試。",
     verifySuccess: "訂閱驗證成功！",
     errorMissingFields: "請輸入電子郵件和訂閱編號。",
     errorVerifyFailed: "無法驗證訂閱。",
@@ -425,16 +457,21 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "媒體檔案未載入：此聊天是從這個瀏覽器工作階段還原的，該工作階段只保留訊息。請重新拖曳 .zip 匯出檔，讓證物索引能包含並計算媒體的雜湊值。",
-    seoTitle: "WhatsApp 聊天作為法庭證據 – 乾淨的 PDF 匯出 – WhatsAnalyze",
+    seoTitle: "WhatsApp 聊天作為法庭證據：編號 PDF 與 SHA-256",
     seoDescription:
-      "把 WhatsApp 聊天轉成乾淨、依時間排序的 PDF，每則訊息和時間戳記都會保留。100% 在你的瀏覽器中處理 — 不上傳，也不需帳號。",
+      "把 WhatsApp 聊天轉成 PDF 紀錄：逐行編號、精確時間、附 SHA-256 指紋的封面，以及證物索引。免費預覽，無須上傳。",
     heroEyebrow: "適合法庭使用的聊天匯出",
     heroTitle:
       '<span class="landing-hero__title-line">你的聊天。</span><span class="landing-hero__title-line">黑白分明。</span>',
     heroSubtitle:
-      "把 WhatsApp 匯出檔轉成乾淨、依時間排序的 PDF — 每則訊息、每位發送者、每個時間戳記都在內。完全在你的裝置上製作。",
+      "每則訊息、寄件者和時間戳記，依時間順序整理成一份清楚的 PDF。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
+    heroFeature1: "逐行編號",
+    heroFeature2: "精確時間",
+    heroFeature3: "SHA-256 指紋",
+    heroFeature4: "證物索引",
+    heroFeature5: "封面",
     exampleBadge: "範例文件 · Alex 和 Sam 為虛構人物",
     uploadTitle: "拖曳你的匯出檔，下載 PDF。",
     pillar1Title: "沒有任何內容離開你的裝置",
@@ -502,6 +539,9 @@ export default {
       "不會。分析和 PDF 都在你的瀏覽器中本地產生。你的訊息從不會經過我們的伺服器 — 此專案為開放原始碼，任何人都可以驗證這一點。",
     faq4Q: "可以匯出群組聊天嗎？",
     faq4A: "可以。每位參與者都會被分別標示，所有訊息都會依精確的時間順序排列。",
+    faq5Q: "如何為法庭列印 WhatsApp 訊息？",
+    faq5A:
+      "從 WhatsApp 匯出聊天，在這裡開啟檔案並列印 PDF，或儲存後寄給你的律師。每一行都有編號，方便指出特定訊息。請向律師確認法院需要收到什麼。",
     faqCostQ: "費用是多少？",
     faqCostA:
       "分析你的聊天和預覽 PDF 是免費的。下載完整文件為一次性購買，費用 {price} — 無訂閱，也不需帳號。",
@@ -520,15 +560,15 @@ export default {
     exampleSummary:
       "Anna 和 Ben 整天都互相分享近況，週末計畫和常見的玩笑穿插其中。語氣溫暖又帶點調侃，小小的爭執後很快就會和好。",
     navLabel: "What Brandon Thinks 替代方案",
-    seoTitle: "What Brandon Thinks 安全嗎？價格、優惠碼與免費替代方案",
+    seoTitle: "What Brandon Thinks 安全嗎？評價、價格與免費替代方案",
     seoDescription:
-      "What Brandon Thinks 安全嗎？價格多少？有免費版本或優惠碼嗎？以下是它自己網頁上的說明，並附上 WhatsAnalyze 的免費 AI 聊天分析作為比較。",
+      "由一家法國公司經營。你的聊天會傳到它的伺服器，並在最新一份報告後 7 天內刪除。一次看懂評價、價格，以及免費替代方案 WhatsAnalyze。",
     heroTitle:
-      "Brandon 在他的伺服器上讀取你的聊天。我們在你的手機上讀取，而且免費。",
+      "What Brandon Thinks 在自己的伺服器上讀取你的聊天。我們可以在你的手機上讀取，而且免費。",
     heroSubtitle:
-      "取得 WhatsApp 聊天的 AI 解讀 — 整體氛圍、每個人的角色、誰比較用心、你們重複出現的話題 — 不需要按份付費，也不需要把聊天上傳到任何人的伺服器。",
+      "免費替代方案：AI 從你的 WhatsApp 聊天解讀整體氛圍、每個人的角色，以及誰比較用心，不需要按份付費。",
     heroCta: "試用免費 AI 分析",
-    heroNote: "免費裝置端 AI · 不需帳號 · 你的聊天永不離開你的裝置",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     compareEyebrow: "並排比較",
     compareTitle: "WhatsAnalyze 對比 What Brandon Thinks",
     compareText:
@@ -631,6 +671,9 @@ export default {
     faq4Q: "我可以分析哪些聊天？",
     faq4A:
       "任何你從 iPhone 或 Android 匯出的 WhatsApp 聊天，無論一對一或群組、任何語言都可以。匯出時不含媒體，然後把 .zip 或 .txt 檔案拖曳到分析工具中即可。",
+    faq5Q: "What Brandon Thinks 的評價如何？",
+    faq5A:
+      "它自己的網站展示了用戶傳來的截圖。在我們讀過的頁面上，沒有找到星級評分，也沒有連到獨立評價網站的連結。付款前，也請到其他地方找找評價，並先讀報告的免費開頭。",
     ctaTitle: "私密地分析你的聊天，免費",
     ctaButton: "開始 AI 分析",
     ctaNote: "不需帳號 · 裝置端模式不上傳",
@@ -694,11 +737,14 @@ export default {
     heroEyebrow: "感情關係證據",
     heroTitle:
       '<span class="landing-hero__title-line">多年的「早安 😘」。</span><span class="landing-hero__title-line">一份文件。</span>',
-    heroSubtitle:
-      "適用於簽證申請和移民面談：把你的聊天紀錄變成真實、持續關係的清楚證據。",
+    heroSubtitle: "把聊天紀錄變成簽證申請或移民面談的清楚證明。",
     heroCta: "製作你的 PDF",
     heroNote: "免費預覽 · 不需帳號 · 不上傳至伺服器",
     uploadTitle: "拖曳你的匯出檔，取得你的證據。",
+    lawyersTitle: "給移民律師",
+    lawyersText:
+      "這與我們的法庭證據 PDF 是同一份文件：逐行編號、精確時間、SHA-256 指紋和證物索引，方便在申請文件中引用某一則訊息。",
+    lawyersLink: "查看法庭證據 PDF",
     statsEyebrow: "完整全貌",
     statsTitle: "做不了假的持續聯繫。",
     statsText:
@@ -751,6 +797,9 @@ export default {
     faq4Q: "我們的聊天會被上傳到任何地方嗎？",
     faq4A:
       "不會。一切都在你的瀏覽器中本地執行 — 你的訊息從不會離開你的裝置。此專案為開放原始碼。",
+    faq5Q: "如何為簽證申請列印 WhatsApp 訊息？",
+    faq5A:
+      "匯出聊天，在這裡開啟檔案並列印 PDF。每則訊息都有傳送者、日期和時間。許多主管機關要的是節錄而非整份聊天，請先確認你的申請要求。",
     faqCostQ: "費用是多少？",
     faqCostA:
       "分析你的聊天和預覽 PDF 是免費的。下載完整文件為一次性購買，費用 {price} — 無訂閱，也不需帳號。",
@@ -761,7 +810,6 @@ export default {
       "WhatsAnalyze 並非移民顧問或律師事務所。各國和個案的要求不同 — 請務必與你的律師或相關機關確認。",
   },
   wrappedAiTeaser: {
-    text: "選一個問題，然後在下一頁加入同一份聊天匯出檔。",
     landingLead:
       "想要的不只是數字嗎？AI 會讀取同一段聊天，告訴你誰比較用心、整體氛圍如何，以及哪些話題一再出現。",
     landingLink: "AI WhatsApp 聊天分析工具",
@@ -832,7 +880,7 @@ export default {
     "將你的聊天製作成精美的 PDF，附帶深入洞察與有趣事實，包括最常用的表情符號、發言佔比等等……",
   analyzeMyChat: "分析我的聊天",
   analyzeYourOwnWhatsapp: "分析你自己的 WhatsApp 資料",
-  analyzeInSeconds: "幾秒鐘分析你的 WhatsApp 聊天",
+  analyzeInSeconds: "分析你的 WhatsApp 聊天",
   revealInsights:
     "<strong>即時洞察：</strong>發現<b>誰傳最多</b>訊息，查看<b>高峰活動時段</b>，並<b>揭露隱藏的模式</b>，了解<b>你和朋友之間的</b>對話歷史。",
   infoSec:
@@ -868,6 +916,7 @@ export default {
     imageHint: "把結果存成圖片可以正常使用：請點上方的「{button}」。",
     toolNote:
       "下方預覽看起來正常，但 PDF 會把你的訊息印成空白，所以這段聊天暫時不提供下載。",
+    names: "PDF 字型缺少這些名字中的部分字元，因此 PDF 會顯示為：{names}",
   },
   pdfStyleCourtHint:
     "樸素的黑白逐字稿，附帶完整性雜湊、附件索引與簽名頁，專為法院與主管機關設計。",
@@ -942,6 +991,8 @@ export default {
     "目前沒有簡單的方法可以在兩種作業系統之間轉移聊天。最簡單的做法是將你想保留的聊天封存為 PDF，然後重新開始。",
   fileWrong:
     "<strong>檔案格式錯誤！</strong> <br />\n          請上傳你匯出聊天時取得的 <strong>.txt</strong> 或 <strong>.zip</strong> 檔案！",
+  shareTargetMissing:
+    "<strong>分享的聊天沒有送達。</strong> <br />請從 WhatsApp 再分享一次，或在這裡上傳匯出的 <strong>.txt</strong> 或 <strong>.zip</strong> 檔案。",
   fileDrop: "現在放開即可上傳檔案！",
   fileDone: "<strong>完成！</strong>請查看下方的分析結果。",
   fileSuccess: "<strong>拖曳</strong>或<strong>選擇</strong>",
@@ -985,6 +1036,11 @@ export default {
     title: "將聊天中的語音訊息轉成文字",
     description:
       "使用 Pro，將 WhatsApp、Signal、Telegram、Facebook Messenger 與 Instagram 的語音訊息轉成文字。你可以在聊天預覽中閱讀逐字稿，並將它們儲存在你的 PDF 中。",
+    heroSubtitle: "把聊天中的語音訊息變成文字閱讀，並存進 PDF。需要 Pro。",
+    example: {
+      first: "我到車站了，要帶點什麼回去當晚餐嗎？",
+      second: "帶點麵包就好，義大利麵快煮好了！",
+    },
     pdfLink: "語音訊息轉文字",
     cta: "開啟聊天 PDF 工具",
     stepsTitle: "如何將語音訊息轉成文字",
@@ -1105,6 +1161,8 @@ export default {
   socialCardPerDay: "每天",
   socialCardDuelKicker: "對決",
   socialCardDuelTitle: "誰比較愛說話？",
+  socialCardRankingKicker: "排行榜",
+  socialCardRankingTitle: "誰最愛說話？",
   socialCardVoiceNotes: "語音訊息",
   socialCardClockKicker: "全天候",
   socialCardClockTitle: "夜貓子 vs. 早起鳥",
@@ -1114,6 +1172,8 @@ export default {
   socialCardEmojiTitle: "最常用的表情符號",
   socialCardWordsKicker: "招牌用語",
   socialCardWordsTitle: "只有他們會用的字詞",
+  socialCardShowAll: "顯示全部（{count}）",
+  socialCardMore: "還有 {count} 人",
   lookingFor: "正在尋找",
   pdfDownload: "PDF 下載",
   loadingMedia:
@@ -1240,12 +1300,12 @@ export default {
       "回覆時間、最長的沉默，以及目前的狀況，冷靜地呈現在你眼前。",
     toolWhatToReplyText:
       "將你的草稿改寫成更冷靜、更清楚，又仍然像你本人的回覆。",
+    toolNewYearText: "從聊天真正呈現的內容，列出你們各自和一起的新年新希望。",
   },
   homeLanding: {
-    heroTitle: "幾秒鐘分析你的 {messenger}",
+    heroTitle: "分析你的 {messenger}",
     heroMessenger: "{messenger} 聊天",
     worksWith: "支援",
-    moreMessengers: "顯示另外 {count} 個應用程式",
     howToExport: "如何匯出你的 {messenger} 聊天",
     wrappedButton: "查看你的故事",
     wrappedNav: "年度回顧 — 將聊天化為故事",
@@ -1257,9 +1317,21 @@ export default {
     sampleResultsTitle: "範例聊天分析",
     sampleOwnChat: "用你自己的聊天試試",
     previewEyebrow: "你會得到什麼",
-    previewTitle: "用圖表訴說你的聊天故事",
-    previewText:
-      "每小時訊息數、發言佔比、文字雲與有趣事實。這是一段真實的聊天，分析方式與你的完全相同。",
+    previewTitle: "這些圖表訴說你的故事",
+    previewFree: "免費，在你的裝置上 100% 私密。",
+    previewText: "每小時訊息數、發言佔比、文字雲、有趣事實等等。",
+    statsHowTitle: "不必上傳聊天，也能看聊天統計",
+    statsHowText:
+      "你的瀏覽器會讀取檔案並完成所有計算。聊天內容會留在你的裝置上。",
+    statsHow1Title: "在你的裝置上計算",
+    statsHow1Text:
+      "聊天會直接在你的瀏覽器中開啟並計算。統計過程中，沒有伺服器或 AI 會讀取它。",
+    statsHow2Title: "所有圖表免費",
+    statsHow2Text:
+      "誰寫得最多、什麼時候聊天、你們的用詞與表情符號、有趣事實等等。不需要帳號。",
+    statsHow3Title: "適用於任何聊天",
+    statsHow3Text:
+      "情侶、好友、家人或群組，支援 WhatsApp、Instagram、Telegram 和其他通訊軟體。",
     wrappedEyebrow: "今年新推出",
     pdfEyebrow: "PDF 匯出",
     pdfText:
@@ -1268,11 +1340,44 @@ export default {
     faqEyebrow: "你應該知道的事",
     aboutEyebrow: "我們是誰",
     ctaTitle: "準備好查看你自己的聊天了嗎？",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "你會得到什麼",
+      pdfTitle: "聊天轉成 PDF",
+      pdfText: "每一則訊息，都能列印保存。",
+      aiEyebrow: "AI 禮物點子",
+      aiQuestion: "送給聊天對象最好的禮物會是什麼？",
+      aiCta: "問問 AI",
+      chartsTitle: "圖表與統計",
+      chartsText: "誰傳最多、什麼時候、聊些什麼。",
+      newYearEyebrow: "AI 新年檢視",
+      newYearQuestion: "為你們的關係訂下新年新希望",
+      newYearCta: "問問 AI",
+    },
   },
   metaJsonRequired:
     "在 Facebook、Messenger 或 Instagram 中請求匯出時，請選擇 JSON，然後開啟 JSON 檔案或 ZIP。",
   telegramJsonRequired:
     "在 Telegram Desktop 中選擇「機器可讀取的 JSON」，然後上傳 result.json 或壓縮的匯出資料夾。",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "這是照片或螢幕截圖，不是聊天檔案。",
+    video: "這是影片，不是聊天檔案。",
+    audio: "這是音訊檔，不是聊天檔案。",
+    pdf: "這是 PDF，不是聊天檔案。",
+    metaHtml: "這份匯出檔是 HTML 格式，我們需要 JSON。",
+    metaHtmlNext:
+      "請重新匯出：「匯出你的資訊」→「建立匯出檔案」→「匯出到裝置」。開始匯出前，請將格式設為 JSON，不要選 HTML。",
+    brokenZip: "無法開啟這個 ZIP 檔，檔案可能不完整。",
+    brokenZipNext: "請再匯出一次聊天，等檔案完全儲存後，再到這裡選擇。",
+    noChatZip: "這個 ZIP 檔裡沒有聊天。",
+    nextWhatsapp:
+      "在 WhatsApp 開啟聊天，選擇「匯出聊天」，儲存檔案後在這裡選擇。",
+    next: "從 {messenger} 匯出聊天，儲存檔案後在這裡選擇。",
+    showSteps: "看看怎麼匯出",
+    pickAnother: "選擇其他檔案",
+  },
   toolDropzone: {
     localEngine: "本機引擎",
     zeroCloud: "零雲端傳輸",
@@ -1314,6 +1419,8 @@ export default {
         phone: "在手機上",
         computer: "在電腦上",
       },
+      jsonFormat:
+        "請將格式設為 JSON，不要選 HTML。我們無法開啟 HTML 匯出檔，重新匯出可能需要好幾天。",
       guides: {
         signal: {
           iphone: [
@@ -1346,8 +1453,8 @@ export default {
           any: [
             "在 Facebook 的設定中開啟「帳號中心」，或在瀏覽器前往 accountscenter.facebook.com。",
             "選擇「你的資訊和權限」→「匯出你的資訊」。部分帳號會顯示「下載你的資訊」。",
-            "選擇你的 Facebook 個人檔案，然後選擇「匯出到裝置」。",
-            "勾選「訊息」，選擇日期範圍，並將格式設為 JSON。開始匯出。",
+            "選擇「建立匯出檔案」、你的 Facebook 個人檔案，然後選擇「匯出到裝置」。",
+            "勾選「訊息」並選擇日期範圍，將格式設為 JSON，不要選 HTML。然後選擇「開始匯出」。",
             "Facebook 會準備檔案，完成後通知你，可能需要一段時間。之後下載 ZIP 檔。",
             "回到這裡，選擇 ZIP 檔，再選擇對話。",
           ],
@@ -1356,8 +1463,8 @@ export default {
           any: [
             "在 Instagram 開啟你的個人檔案，點選 ☰ 並開啟「帳號中心」，或在瀏覽器前往 accountscenter.instagram.com。",
             "選擇「你的資訊和權限」→「匯出你的資訊」。部分帳號會顯示「下載你的資訊」。",
-            "選擇你的 Instagram 個人檔案，然後選擇「匯出到裝置」。",
-            "勾選「訊息」，選擇日期範圍，並將格式設為 JSON。開始匯出。",
+            "選擇「建立匯出檔案」、你的 Instagram 個人檔案，然後選擇「匯出到裝置」。",
+            "勾選「訊息」並選擇日期範圍，將格式設為 JSON，不要選 HTML。然後選擇「開始匯出」。",
             "Instagram 會準備檔案，完成後通知你，可能需要一段時間。之後下載 ZIP 檔。",
             "回到這裡，選擇 ZIP 檔，再選擇對話。",
           ],
@@ -1391,29 +1498,44 @@ export default {
     messages: "{count} 則訊息",
   },
   uploadFlow: {
+    cloudPrivateLine: "雲端 AI · 已匿名化",
     skip: "直接上傳",
-    reportTitle: "取得你的 {messenger} 分析報告",
+    reportTitle: "查看你的 {messenger} 聊天統計",
     direct: "點此直接上傳",
     showSample: "先看範例",
-    privateLine: "100% 私密 – 資料留在你的裝置上",
+    optionalAiPrivateLine: "在裝置上保持私密 · 雲端 AI 可自由選用",
+    privateLine: "100% 私密 – 不會上傳任何內容",
+    aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
+      beforeSwitch: "換到 Signal 之前，先把 {messenger} 聊天存成 PDF",
+      voice: "把你的 {messenger} 語音訊息轉成文字",
       ai: "取得你的 {messenger} AI 聊天報告",
       pdf: "把你的 {messenger} 聊天轉成 PDF",
       court: "取得你的 {messenger} 聊天證據 PDF",
-      words: "取得你的 {messenger} 用詞報告",
+      words: "計算你的 {messenger} 聊天字數",
       messages: "計算你的 {messenger} 聊天訊息",
-      heatmap: "取得你的 {messenger} 活動熱圖",
+      heatmap: "查看你在 {messenger} 上的聊天高峰時段",
       inactivity: "取得你的 {messenger} 沉默期報告",
+      textingFirst: "看看你的 {messenger} 聊天裡誰先傳訊息",
+      losingInterest: "比較你們在 {messenger} 上的回覆時間",
+      whatToReply: "為一則 {messenger} 訊息擬一個回覆",
+      sameFight: "找出你們在 {messenger} 上爭吵的模式",
+      brandon: "比較你們在 {messenger} 上的書寫風格",
       wrapped: "取得你的 {messenger} Wrapped",
+      newYear: "在你的 {messenger} 聊天中找出新年新希望",
     },
     ctas: {
+      beforeSwitch: "將聊天存成 PDF",
+      voice: "轉錄我的語音訊息",
       ai: "用 AI 分析聊天",
       pdf: "建立我的 PDF",
       court: "建立證據 PDF",
       wrapped: "建立我的 Wrapped",
     },
+    ctaAnother: "改用其他聊天",
     sample: "看看範例聊天",
+    sampleWrapped: "看看範例 Wrapped",
     progress: "第 {step} 步，共 {total} 步",
     back: "返回",
     close: "關閉",
@@ -1431,9 +1553,83 @@ export default {
   whoAreYou: {
     title: "哪一位是你？",
     text: "讓你的訊息顯示為你的：在聊天、PDF、AI 和 Wrapped 中。只存在這部裝置上。",
+    textReply: "這樣回覆才會以你的身分寫。只存在這部裝置上。",
     skip: "略過",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing: "這個聊天沒有儲存在這部裝置上。請重新上傳以查看結果。",
+    seoTitle: "你的聊天",
+    lead: "已儲存在這台裝置上的聊天：{n} 個",
+    leftOff: "上次看到這裡",
+    continue: "繼續",
+    messages: "{count} 則訊息",
+    chipReadings: "{n} 份解讀",
+    chipQuestions: "{n} 個問題",
+    chipPictures: "{n} 張圖片",
+    chipPdfs: "{n} 份 PDF",
+    addTitle: "新增聊天",
+    addText: "把匯出的聊天拖放到這裡。和每次上傳一樣，它會儲存在這台裝置上。",
+    storage: "儲存空間與隱私",
+    empty: "這台裝置上還沒有儲存任何聊天。上傳一個，它就會顯示在這裡。",
+    youAre: "你是 {name}",
+    askTitle: "向你的聊天提問",
+    askText: "你的問題會開啟這個聊天的 AI 分析。",
+    askLabel: "你的問題",
+    askPlaceholder: "我們是什麼時候…",
+    askButton: "提問",
+    tileReading: "AI 解讀",
+    tileReadingLatest: "最新一份：{date}",
+    tileReadingNone: "讓 AI 讀這個聊天",
+    tileStats: "數據",
+    tileStatsText: "圖表與統計",
+    tilePdf: "PDF",
+    tilePdfText: "把聊天變成文件",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "把你的一年變成故事",
+    everything: "到目前為止的一切",
+    everythingText: "任何一項都可以再次開啟。",
+    undated: "沒有記錄日期",
+    itemFirstUpload: "第一次上傳",
+    itemUpload: "新的匯出",
+    itemUploadTitle: "{count} 則訊息，{range}",
+    itemReading: "解讀",
+    itemCoach: "問題",
+    itemCoachMore: "這段對話中還有 {n} 個問題",
+    itemPicture: "分享用圖片",
+    itemPictureTitle: "你的解讀圖片",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "已製作 Wrapped {year}",
+    itemPdf: "PDF",
+    itemCourt: "法庭文件",
+    itemVisa: "簽證文件",
+    itemPdfPreview: "免費預覽，{range}",
+    itemPdfFull: "完整 PDF，{range}",
+    itemVoice: "語音訊息",
+    itemVoiceTitle: "已轉成文字",
+    itemReplyTitle: "根據整段聊天的回覆建議",
+    known: "目前已知的內容",
+    knownText:
+      "這個聊天的每次雲端回答與分析都會用到，並像聊天一樣先匿名化。你可以修改或移除。",
+    knownEmpty: "目前還沒有。AI 分析在這個聊天中發現的內容會顯示在這裡。",
+    knownManage: "管理",
+    knownDone: "完成",
+    knownFromReading: "來自 {date} 的分析",
+    knownByYou: "由你新增",
+    knownRemove: "移除",
+    knownEdit: "修改這項發現",
+  },
+  chatUpdate: {
+    title: "這是你和 {name} 的聊天",
+    text: "自 {date} 起有 {count} 則新訊息。 | 自 {date} 起有 {count} 則新訊息。",
+    kept: "你的分析、對話和圖片都會保留。",
+    renamed:
+      "「{name}」就是已儲存聊天中的「{saved}」：同一個人，並沿用該名稱。",
+    update: "更新 {name}",
+    separate: "另存為獨立的聊天",
+  },
   library: {
+    toResults: "查看所有結果",
     saved: "已儲存在這台裝置上",
     dontKeep: "不保留",
     notKept: "未保存在這台裝置上",
@@ -1457,7 +1653,6 @@ export default {
     runOnChat: "對你與 {name} 的聊天執行此操作",
     runOnGroup: "對 {name} 執行此操作",
     offerNote: "已儲存在這台裝置上 · 無需重新上傳",
-    headerButton: "你在這台裝置上的聊天",
     panelTitle: "已儲存在這台裝置上",
     panelIntro:
       "你的聊天保存在此瀏覽器中，讓你無需再次上傳即可回來查看。它們絕不會離開這台裝置，也絕不會儲存在我們的伺服器上。",
@@ -1495,7 +1690,26 @@ export default {
     ranCloud: "雲端",
     ranPreview: "雲端預覽",
   },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "對方喜歡你嗎？問問你的聊天",
+    text: "範例聊天如下。",
+    where: "AI 分析可在你的裝置上免費執行，或使用更強大的雲端 AI（Pro）。",
+    pick: "選一個問題",
+    asks: "{name} 想問",
+    sample: "範例聊天",
+    open: "顯示完整解讀",
+    openCharts: "顯示所有圖表",
+    note: "這是雲端 AI 的完整 Pro 分析。沒有 Pro 時，你可獲得包含答案和部分圖表的免費預覽，或由裝置上的 AI 進行完整但較簡單的分析。",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "你的結果",
+    statistics: "統計資料",
+    ai: "AI 分析",
+  },
   askAiCard: {
+    sent: "選擇問題後，聊天會先在你的裝置上匿名化，再傳送給 AI（Anthropic 或 OpenAI）。",
     title: "向 AI 詢問這段聊天",
     text: "超越數字：讓 AI 閱讀這段聊天並回答你的問題。內容會先在你的裝置上匿名化，且無需重新上傳。",
   },
@@ -1504,11 +1718,8 @@ export default {
     text: "根據每則訊息的發送時間作答，並在你的裝置上計算。",
   },
   toolsAi: {
-    sendTitle: "將這份解讀傳送給{name}",
-    sendTitleAnyone: "將這份解讀傳送給對方",
-    sendText:
-      "這是關於你們兩人如何交談的內容，而非針對哪一方，因此可以分享。對方會看到完全相同的解讀，之後也可以取得自己的解讀。",
-    sendWho: "你是哪一位？",
+    autoSend: "{n} 秒後傳送給 AI",
+    autoSendCancel: "取消",
     sendButton: "傳送給{name}",
     sendButtonAnyone: "傳送這份解讀",
     sendPreparing: "正在建立私密連結……",
@@ -1517,27 +1728,36 @@ export default {
     sendWhatsApp: "在 WhatsApp 中傳送",
     sendBack: "返回",
     sendDone: "WhatsApp 正在開啟：請在那裡選擇你與{name}的聊天並傳送。",
-    shareTitle: "分享這份分析",
-    shareTextCard: "把你的解讀做成卡片，附上完整分析的連結。",
+    shareTitle: "把這份解讀傳出去",
     shareTextPlain: "用私人連結傳送完整分析。",
     shareButton: "分享連結",
     shareCopy: "複製連結",
     shareCopiedCard: "已複製連結。貼到聊天中，卡片就會顯示為預覽。",
     shareDrawing: "正在繪製你的卡片…",
-    shareTryStyle: "試試其他風格",
     shareRetry: "再試一次",
-    shareLastPicture: "今天的最後一張卡片",
-    sharePicturesLeft: "今天還剩 {left} 張",
-    shareNoMore: "明天可以再做更多卡片",
-    shareCardFailed: "卡片無法繪製。沒有卡片，連結也能使用。",
     shareCardRefused: "這段聊天無法繪製，但連結可以使用。",
     sharePrivacyCard:
-      "卡片由 OpenAI 根據分析中的角色、氛圍、話題和一個時刻繪製，絕不使用名字或聊天訊息。分享後，卡片和那句話會成為連結的預覽：任何拿到連結的人都能在 30 天內看到。分析內容本身仍然是端對端加密。",
+      "任何擁有連結的人都能在 30 天內看到圖片和它的那句話。解讀本身維持端對端加密。",
     sharePrivacyPlain: "連結經過端對端加密：只有擁有完整連結的人才能打開。",
     shareMessage: "AI 眼中的我們的聊天：",
     sharePreviewAbout:
       "AI 讀了我們的聊天：誰是誰、我們怎麼聊、聊些什麼。點開看完整分析。",
     imageKicker: "AI 眼中的我們的聊天",
+    coverDrawing: "你的圖片正在路上…",
+    coverReady: "你的圖片好了",
+    coverWhole: "查看完整圖片",
+    coverLocked: "圖片包含在 Pro 中",
+    coverShare: "分享",
+    passOnText:
+      "傳給{name}，對方會看到完全相同的解讀，也能取得自己的。或把連結分享給任何人。",
+    passOnTextAnyone:
+      "傳給對方，對方會看到完全相同的解讀，也能取得自己的。或把連結分享給任何人。",
+    passOnLink: "把連結分享給任何人：對方會看到完全相同的解讀。",
+    coverFailed: "無法繪製圖片。",
+    coverNoMore: "今天的圖片已經畫完了，明天再來。",
+    bubbleNow: "現在",
+    coverDrawnBy:
+      "OpenAI 依據解讀中的角色、氛圍、話題和一個時刻來繪製，從不使用名字或聊天訊息。",
     imageAlt: "聊天插圖：{vibe}",
     sendFineprint:
       "連結已加密，只有擁有完整連結的人才能開啟。它包含這份解讀，而非聊天本身。",
@@ -1610,11 +1830,11 @@ export default {
       "讓 AI 閱讀你的 WhatsApp 聊天，告訴你每個人是誰、你們如何互動，以及你們聊些什麼——在你的裝置上私密處理，或在雲端處理。",
     heroEyebrow: "AI 聊天分析",
     heroTitle: "AI WhatsApp 聊天分析器",
-    heroSubtitle:
-      "上傳你匯出的聊天，讓 AI 描述你們的對話：整體氛圍、每個人的角色與風格、你們的互動方式、反覆出現的話題，以及最精彩的時刻。",
-    heroNote:
-      "AI 看到之前，內容已在你的裝置上匿名化 · 免費預覽，無需帳號 · 或全部保留在你的裝置上",
-    chooseEyebrow: "第 2 步・你的 AI 報告",
+    heroSubtitle: "看看你們各自怎麼寫，重溫聊天中的精彩時刻。",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
+    chooseEyebrow: "你的 AI 報告",
+    askedLabel: "你的問題",
+    askChange: "更改問題或補充背景",
     chooseTitle: "讓 AI 閱讀你的聊天",
     chooseText:
       "在傳送任何內容之前，你的瀏覽器會先將聊天匿名化。雲端 AI 可在任何手機上運作，並提供最深入的解讀。若希望資料完全不離開你的裝置，請使用下方的私密模式。",
@@ -1656,10 +1876,21 @@ export default {
       "你今天的免費預覽已用完。請訂閱以取得完整報告，或明天再試。",
     fallbackLocal:
       "不必等待：改在這台裝置上執行。它是免費的，而且內容不會離開你的裝置。",
-    lockedTitle: "完整報告還有更多內容",
+    lockedTitle: "Pro 包含",
+    lockedPro1: "完整解讀，涵蓋整個聊天",
+    lockedPro2: "教練，回答之後的每個問題",
+    lockedPro3: "回覆幫手：該回什麼",
+    lockedPro4: "你的解讀分享圖",
+    lockedPro5: "聊天繼續後，之後再讀一次",
+    previewPartial: "預覽只讀這段聊天的一部分。完整解讀會讀全部。",
+    previewPartialLong: "預覽只讀這段聊天的一部分。完整解讀會讀四倍的內容。",
     lockedButton: "解鎖完整報告",
     cloudConsent:
       "傳送前，姓名、電話號碼、電子郵件與連結都會被替換。我們不會儲存你的聊天，供應商也不會用它來訓練模型。",
+    cloudConsentKnown:
+      "這個聊天先前分析的發現也會一併傳送，並以同樣方式匿名化。你可以在「你的聊天」中移除任何一項。",
+    builtOn: "以先前分析的 {n} 項發現為基礎",
+    coachSentKnown: "一併傳送的先前分析發現：",
     previewToggle: "查看雲端 AI 會收到的確切內容",
     previewText:
       "這是所有被傳送的內容。收到答案後，真實姓名會在你的裝置上換回來。",
@@ -1700,8 +1931,80 @@ export default {
     topicsTitle: "你們聊些什麼",
     highlightsTitle: "值得紀念的時刻",
     reportDisclaimer:
-      "AI 可能會誤解語境與反諷。請將此視為有趣的觀點，而非定論。",
+      "AI 看到的是你們寫下的內容中的模式，而不是線下發生的事。點一下任何引用，親自確認。",
+    whyTitle: "我們這樣認為的原因",
+    nextStepsTitle: "接下來可以怎麼做",
+    stepTry: "試試看",
+    stepAsk: "問問教練",
+    stepWatch: "留意",
+    remindButton: "4 週後提醒我",
+    remindDone: "已記下。提醒功能即將推出。",
+    badgeStarts: "誰先開口",
+    badgeReply: "一般回覆時間",
+    pace_week: "每週訊息數",
+    pace_month: "每月訊息",
+    pace_quarter: "每季訊息",
+    badgeEarlier: "之前",
+    badgeRecent: "最近 3 個月",
+    lockedQuotes: "引用了 {n} 則訊息",
+    lockedMoments: "還有 {n} 個時刻",
+    lockedWhy: "原因：{n} 點",
+    lockedSteps: "1 件可以試 · 1 個問教練 · 1 項要留意",
+    ratingQuestion: "這說得準嗎？",
+    ratingUp: "準，說中了",
+    ratingDown: "不準",
+    ratingThanks: "謝謝你的回饋。",
+    ratingReason_generic: "太籠統",
+    ratingReason_wrong: "不對",
+    ratingReason_nothing_new: "沒有新發現",
+    ratingReason_too_short: "太短",
     tryCloud: "與雲端 AI 比較",
+    // The reading's charts
+    storyTitle: "你們至今的故事",
+    storyTap: "點選一個時刻",
+    moodTitle: "每個月的氣氛",
+    moodSub: "從你們寫下的話統計",
+    moodLaughs: "笑聲",
+    moodWarm: "溫暖的話",
+    moodSorrys: "道歉",
+    changedTitle: "最近的變化",
+    changedSub: "最近 3 個月與之前相比",
+    changedSame: "不變，",
+    changedReply: "{name} 平常的回覆時間",
+    changedLaughs: "每月笑聲",
+    changedStarts: "由 {name} 開始的對話",
+    scoreTitle: "你們倆",
+    scoreSub: "從傳訊方式看契合度",
+    scoreLabel: "契合度：100 分中的 {n} 分",
+    scoreWarmth: "溫暖",
+    scoreWarmthWhy: "{n}% 的訊息裡有溫暖的話或笑聲",
+    scoreRepair: "和好",
+    scoreRepairWhy: "{total} 次道歉中，有 {n} 次在一天內接著溫暖的話或笑聲",
+    scoreBalance: "平衡",
+    scalesTitle: "傳訊風格",
+    scalesSub: "從你們的傳訊方式",
+    scale_direct_from: "有話直說",
+    scale_direct_to: "話中有話",
+    scale_reply_from: "秒回",
+    scale_reply_to: "慢回",
+    scale_planner_from: "提前計畫",
+    scale_planner_to: "隨興",
+    scale_emoji_from: "很多表情符號",
+    scale_emoji_to: "純文字",
+    balanceTitle: "誰付出了什麼",
+    balance_starts: "開啟對話",
+    balance_messages: "訊息",
+    balance_questions: "提問",
+    balance_sorry: "道歉",
+    balance_laughs: "笑",
+    balanceNote: "最近 3 個月；黑色標記是之前。",
+    balanceWhole: "最近太少，以整段對話統計：{rows}。",
+    attachment_secure: "安全型",
+    attachment_anxious: "焦慮型",
+    attachment_avoidant: "逃避型",
+    anotherTitle: "試試另一個聊天",
+    anotherText: "好朋友、家人、永遠熱鬧的群組：每段聊天都有自己的故事。",
+    anotherButton: "選擇另一個聊天",
     coachTitle: "詢問你的聊天",
     coachText:
       "針對這段聊天提出任何問題，並查看每個答案來自哪些訊息。或貼上你即將傳送的訊息，取得更冷靜、更清楚的版本。",
@@ -1759,7 +2062,7 @@ export default {
       "你自己的問題需要你自己的聊天。使用範例時，請從上方選擇一個問題。",
     progressSample: "AI 正在閱讀範例聊天……",
     sampleReport: "這是範例聊天的完整解讀，已事先準備好。",
-    sampleOwnChat: "用我自己的聊天試試",
+    sampleOwnChat: "用你自己的聊天試試",
     sampleYoursTitle: "輪到你了：你的聊天會說什麼？",
     sampleYoursText:
       "只要點幾下，就能從 WhatsApp 匯出你的聊天，然後選擇檔案。你的第一份解讀是免費預覽，約 20 秒即可完成，而且聊天會先在你的裝置上匿名化，AI 才會看到。",
@@ -1783,6 +2086,13 @@ export default {
     coachSupportText:
       "如果你或其他人身陷危險，請立即撥打當地的緊急電話。若想獲得專業人員提供的免費、保密協助，請到 findahelpline.com 尋找你所在國家的專線。",
     coachWhoAmI: "你是哪一位？",
+    coachReplyTo: "你要回覆哪些訊息？",
+    coachPickHint: "點一下你要回覆的訊息。",
+    coachYouAre: "你是",
+    coachYouArePick: "請先選一則訊息",
+    coachNotInChat: "我不在這個聊天裡",
+    coachYou: "你",
+    coachOlder: "顯示較早的訊息",
     coachPartOf: "我是這段聊天的參與者",
     coachGateHint:
       "這適用於你本人參與的聊天。讓 AI 知道誰是你，才能以你的角度作答。",
@@ -1836,6 +2146,18 @@ export default {
     ctaTitle: "準備好以 AI 的角度看你的聊天了嗎？",
     ctaButton: "上傳你的聊天",
     ctaNote: "以隱私為設計核心・由你選擇 AI 在哪裡執行",
+    ask_newyear: "為你們的關係訂下新年新希望",
+    prompt_newyear:
+      "我們的聊天需要哪些新年新希望？檢查：對方找我們時有沒有回應、怎麼回應好消息、誰先開口、沒實現的計畫、反覆的摩擦、感謝與支持、最美好的時刻、提過的目標。為我們各自和一起提出新希望。",
+    suggest_newyear_1: "今年我們計畫了卻一直沒做的是什麼？",
+    suggest_newyear_2: "今年我們什麼時候感覺最親近？",
+    suggest_newyear_3: "今年有什麼該放下，不帶進新的一年？",
+    sampleSeasonal: "這個問題需要你自己的聊天：範例的解讀是為其他問題準備的。",
+    proOnlyTag: "PRO 專屬 · 完整解讀",
+    proOnlyNote: "新年解讀是 Pro 的功能。這個問題沒有免費預覽。",
+    proOnlyButton: "用 Pro 解鎖",
+    resolutionsTogether: "一起",
+    error_pro_only: "這個問題是 Pro 的功能。",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1851,7 +2173,7 @@ export default {
     heroTitle: "誰最後傳訊息？沉寂與空窗追蹤器",
     heroSubtitle:
       "找出最後一則訊息是誰傳的、計算沉寂經過的時間、測量回覆延遲，並查出歷史上的對話空窗。",
-    heroNote: "100% 在瀏覽器端處理 · 零伺服器上傳 · 免費且開放原始碼",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "即時聊天洞察",
     reportTitle: "對話沉寂報告",
     reportText: "直接根據您的時間戳記，在瀏覽器的本機記憶體中計算。",
@@ -1941,6 +2263,94 @@ export default {
     hookCard4Text:
       "把您的聊天變成仿 Instagram 限時動態風格的回顧，與朋友分享。",
   },
+  situationNewYear: {
+    navLabel: "新年新希望",
+    seoTitle: "從聊天找出 {year} 新年新希望 | WhatsAnalyze",
+    seoDescription:
+      "讓 AI 讀你的 WhatsApp 聊天，列出你們各自和一起的新年新希望：個人目標，以及關係的目標。Pro 功能，傳給 AI 前先匿名化。",
+    ogTitle: "為你們的關係訂下新年新希望",
+    ogDescription:
+      "七個來自關係研究的問題，從你們的聊天中回答，並列出你們各自和一起的新年新希望。",
+    heroTitle: "為你們的關係訂下新年新希望",
+    heroSubtitle:
+      "AI 依照讓感情或友誼維持良好的七件事來讀你們的聊天，再列出你們各自和一起的新年新希望：從聊天話題看出的個人目標，以及彼此相處的目標。",
+    heroNote: "Pro 功能 · 關於你們兩個，可以傳給對方 · AI 只收到匿名化的片段",
+    continueButton: "找出我們的新希望",
+    exportGuide: "如何匯出 WhatsApp 聊天？",
+    checksEyebrow: "AI 檢視的內容",
+    checksTitle: "七個問題，從您的聊天中找答案",
+    checksText:
+      "每一個都來自關係研究或經典的年終回顧，而且都是聊天真正能呈現的事。AI 會找出它，再留給您一個值得思考的問題。",
+    asksYou: "接著它會問您",
+    check1Title: "主動找對方時，有得到回應嗎？",
+    check1Text:
+      "當其中一人分享某件事或想得到關注時，另一人會回應嗎？會回應這些小小邀請的伴侶，長久在一起的機率高出許多（Gottman）。",
+    check1Ask: "今年我讓對方的哪些訊息落了空？",
+    check2Title: "怎麼回應好消息？",
+    check2Text:
+      "以真誠的興趣回應對方的好消息，能拉近彼此距離，效果不只來自困難時的支持（Gable 與 Reis）。",
+    check2Ask: "對方分享好事時，我有多問幾句嗎？",
+    check3Title: "誰先開口？",
+    check3Text: "誰開啟對話，以及這個平衡在這一年中是否有所改變。",
+    check3Ask: "我是不是該更常主動先聯絡？",
+    check4Title: "沒實現的計畫",
+    check4Text: "「我們真的該找一天…」：那些聊過卻從沒成行的旅行、通話和聚會。",
+    check4Ask: "其中哪些是我們明年真的想做的？",
+    check5Title: "反覆出現的事",
+    check5Text: "一再引起摩擦的話題，值得為它單獨定一個新希望。",
+    check5Ask: "下次再聊到這件事時，我們要怎麼做得不一樣？",
+    check6Title: "感謝與支持",
+    check6Text: "你們多常感謝、稱讚彼此，以及在困難的時刻是誰陪在身邊。",
+    check6Ask: "在今年結束前，我想感謝對方什麼？",
+    check7Title: "最美好的時刻",
+    check7Text: "什麼時候笑得最多、感覺最親近：行得通的事，值得多做。",
+    check7Ask: "明年要怎麼擁有更多這樣的時刻？",
+    exampleEyebrow: "範例",
+    exampleTitle: "一份解讀的樣子",
+    exampleText:
+      "以真實版面呈現的虛構聊天：你們各自和一起的新年新希望，每一項都來自聊天中的內容。",
+    exampleAnswer:
+      "你們的聊天溫暖又充滿玩笑，但計畫總是一延再延。明年的四個新希望：要先從哪一個開始？",
+    exampleVibe: "笑聲很多，延後的計畫也太多",
+    exampleSummary:
+      "兩個明顯很享受彼此陪伴的人，回覆很快、常開玩笑，卻把同一趟週末旅行聊了六次都沒預訂。",
+    exampleResolution1Title: "報名半程馬拉松",
+    exampleResolution1Text: "Mia 在四月、五月和九月都提過。報名一月開始。",
+    exampleResolution2Title: "每週有一晚先傳訊息",
+    exampleResolution2Text:
+      "秋天大多是 Mia 先開啟對話。每週有一晚換 Sam 先開口。",
+    exampleResolution3Title: "訂下湖邊的週末",
+    exampleResolution3Text: "三月到十月之間提了六次。一月就把日期定下來。",
+    exampleBadge: "虛構範例",
+    faqTitle: "關於新年檢視的問題",
+    faq1Q: "AI 如何從聊天中找出新希望？",
+    faq1A:
+      "它依照上面七個重點讀你們的聊天，列出你們各自和一起的新年新希望：聊天中提到的個人目標，以及彼此相處的目標。每一項都來自聊天中的內容。如果聊天內容不夠，它會直說，而不是用猜的。",
+    faq2Q: "可以把結果傳給對方嗎？",
+    faq2A:
+      "可以，只要是兩人之間的聊天。解讀會用兩人的名字描述你們雙方，而不是只對其中一方說話，所以您可以直接在 WhatsApp 上傳給對方。",
+    faq3Q: "也適用於朋友和家人嗎？",
+    faq3A:
+      "適用。這七項檢視適用於任何聊天：伴侶、好朋友、父母或兄弟姊妹，群組聊天也可以。",
+    faq4Q: "我的聊天會被上傳嗎？",
+    faq4A:
+      "你的聊天留在你的裝置上。解讀時只會把匿名化的片段傳給雲端 AI（名字已替換；電話、電子郵件、連結和 IBAN 已移除），我們的 AI 供應商也不會用來訓練。",
+    faq5Q: "免費嗎？",
+    faq5A:
+      "不是：新年解讀是 Pro（每月 {price}）和 Ultra 的功能。聊天統計仍然免費，其他 AI 問題的免費預覽也一樣。",
+    ctaTitle: "一起回顧這一年，迎接新的一年",
+    ctaButton: "找出我們的新希望",
+    ctaNote: "Pro 功能 · 關於你們兩個 · 傳給 AI 前先匿名化",
+    exampleResolution4Title: "多問一個問題",
+    exampleResolution4Text:
+      "好消息常常只換來一句快速的「讚！」。多問一句，就變成一段對話。",
+    privacy2Title: "統計留在這裡",
+    privacy2Text:
+      "圖表和數字在你的瀏覽器裡計算。它們讀到的內容都不會離開你的裝置。",
+    privacy3Title: "傳給 AI 前先匿名化",
+    privacy3Text:
+      "解讀時只會把匿名化的片段傳給雲端 AI：名字已替換；電話、電子郵件、連結和 IBAN 已移除。AI 供應商不會用來訓練。",
+  },
   situationSameFight: {
     navLabel: "又吵同一件事？",
     seoTitle: "一直吵同一件事？了解您的 WhatsApp 聊天",
@@ -1953,8 +2363,7 @@ export default {
     heroTitle: "為什麼我們一直吵同一件事？",
     heroSubtitle:
       "放入您的 WhatsApp 聊天，AI 會回答一個問題：我們要怎麼溝通得更好？它會指出您自己訊息中的時刻，並建議你們可以一起嘗試什麼，但不判斷誰對誰錯。",
-    heroNote:
-      "免費，在您的裝置上運作 · 無須帳號 · 雲端 AI 只會看到匿名化的摘錄",
+    heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     continueButton: "繼續使用這個聊天",
     exportGuide: "如何匯出 WhatsApp 聊天？",
     showEyebrow: "您的聊天能呈現什麼",
@@ -2061,17 +2470,16 @@ export default {
   },
   pageNameInactivity: "WhatsApp 沉寂與最後訊息追蹤器",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp 訊息與行數計算器 – WhatsAnalyze",
+    seoTitle: "WhatsApp 訊息計數器與聊天統計 – WhatsAnalyze",
     seoDescription:
-      "計算您 WhatsApp 聊天中的訊息總數、行數與字元數。在瀏覽器中 100% 私密地檢視發言比例與最熱鬧的聊天日。",
-    ogTitle: "WhatsApp 訊息與行數計算器 – WhatsAnalyze",
+      "免費 WhatsApp 統計：每個人的訊息數與比例、每日平均訊息、行數，以及最熱鬧的一天。在瀏覽器中計算，不會上傳任何內容。",
+    ogTitle: "WhatsApp 訊息計數器與聊天統計 – WhatsAnalyze",
     ogDescription:
-      "快速、100% 私密的 WhatsApp 訊息與行數計算器。看看誰發的訊息比較多，以及歷來最熱鬧的聊天日。",
+      "免費 WhatsApp 統計：每個人的訊息數與比例、每日平均訊息、行數，以及最熱鬧的一天。在瀏覽器中計算，不會上傳任何內容。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 訊息與行數計算器",
-    heroSubtitle:
-      "查看訊息總量、行數、字元分布，並看出您的對話中誰發的訊息最多。",
-    heroNote: "100% 在瀏覽器端處理 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "看看誰傳最多訊息，以及在什麼時候。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "即時聊天指標",
     reportTitle: "訊息量與行數分布",
     reportText: "直接根據您的 WhatsApp 匯出檔案，在瀏覽器的本機記憶體中計算。",
@@ -2134,9 +2542,8 @@ export default {
       "是不是每次都由我先傳訊息？並排查看誰開啟您的 WhatsApp 對話，以及你們各自回覆的速度。免費，並在您的裝置上計算。",
     heroEyebrow: "誰開啟了對話",
     heroTitle: "總是由您先傳訊息？",
-    heroSubtitle:
-      "當感覺每段對話都是您先開始時，您的聊天可以顯示實際的情況：誰先開口，以及你們各自回覆得多快。並排呈現，在您的裝置上計算。",
-    heroNote: "免費 · 無須帳號 · 數字永遠不會離開您的裝置",
+    heroSubtitle: "比較你們各自回覆得多快。",
+    heroNote: "免費 · 不需帳號",
     offerLabel: "問問看，在您與 {name} 的聊天中，誰付出的心力比較多",
     resultsEyebrow: "您的聊天數據",
     resultsTitle: "誰先開口，以及你們各自回覆多快",
@@ -2254,9 +2661,8 @@ export default {
       "分析你的 WhatsApp 聊天字數、不重複詞彙和最常用的字詞，不需上傳任何資料。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 字數與詞彙統計工具",
-    heroSubtitle:
-      "分析總字數、不重複詞彙的豐富度、最長的訊息，以及定義你們對話風格的招牌字詞。",
-    heroNote: "100% 在用戶端執行 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "看看你用了多少不同的字詞，哪些最常出現。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "詞彙指標",
     reportTitle: "聊天詞彙與字詞分析",
     reportText: "直接在你的瀏覽器本機記憶體中，根據你的對話計算而得。",
@@ -2322,7 +2728,7 @@ export default {
     heroTitle: "對方是不是失去興趣了？",
     heroSubtitle:
       "回覆變慢、訊息變少、沉默變長：人很容易往最壞的方向想。你的聊天本身的時間戳記，會顯示實際上改變了什麼、是什麼時候改變的，讓你在下結論之前能冷靜地看清楚。",
-    heroNote: "免費 · 不需帳號 · 數據在你的裝置上計算",
+    heroNote: "免費 · 不需帳號",
     offerLabel: "問 AI 關於你和 {name} 的聊天",
     resultEyebrow: "你的聊天",
     resultTitle: "你的聊天顯示了什麼",
@@ -2443,9 +2849,8 @@ export default {
       "在不上傳任何資料的情況下，發現你的 WhatsApp 對話中的聊天高峰時段，以及白天與夜晚的訊息分布。",
     heroEyebrow: "免費 WhatsApp 工具",
     heroTitle: "WhatsApp 聊天高峰時段與 24 小時熱度圖",
-    heroSubtitle:
-      "發現你們的對話在一天 24 小時中，哪些時段最熱鬧。比較白天與夜晚的訊息模式。",
-    heroNote: "100% 在用戶端執行 · 零伺服器上傳 · 免費且開放原始碼",
+    heroSubtitle: "找出最熱絡的時段，看看你們晚上聊多少。",
+    heroNote: "免費 · 不需帳號",
     reportEyebrow: "活動指標",
     reportTitle: "24 小時活動與熱度圖報告",
     reportText: "直接在你的瀏覽器本機記憶體中，根據你的對話時間戳記計算而得。",
@@ -2502,127 +2907,72 @@ export default {
       "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關，也未獲其認可或贊助。",
   },
   situationWhatToReply: {
+    exampleCtaButton: "上傳整段聊天",
+    exampleStart: "立即取得回覆",
+    forLabel: "是誰傳來的？",
+    for_partner: "伴侶",
+    for_friend: "朋友",
+    for_family: "家人",
+    for_work: "工作",
+    for_other: "其他",
+    exampleWholeChat: "用整個聊天",
+    againText:
+      "這則回覆只知道一則訊息。有了整個聊天，它就知道你們之間發生過什麼，以及你平常怎麼寫。",
+    wholeChat1: "更精準：知道你們之間發生過什麼",
+    wholeChat2: "更像你：用你平常的說話方式",
+    wholeChat3: "更貼切：知道對方會怎麼反應",
+    upsellTitle: "改為上傳整段聊天？",
+    upsellYes: "好，上傳我的聊天",
+    upsellNo: "不用，只要這則訊息",
+    pastePro: "用 Pro 取得更多回覆",
+    pasteAgain: "換個版本",
+    pasteCopied: "已複製 ✓",
+    pasteCopy: "複製",
+    pasteDraftToggle: "我已經有草稿",
+    pasteMessageLabel: "你收到的訊息（可多則）",
+    pasteMessagePlaceholder: "在這裡貼上訊息",
+    pasteDraftLabel: "你的草稿（選填）",
+    pasteDraftPlaceholder: "你大概想說的話",
+    pasteButton: "建議回覆",
+    mode_paste: "貼上訊息",
+    mode_chat: "整個聊天",
+    chatMessages: "{n} 則訊息",
+    chatChange: "更換",
+    pasteThinking: "正在撰寫回覆…",
+    pasteNote: "寄件人名字、電話、Email 和連結會先移除。每天有幾次免費回覆。",
     navLabel: "我該怎麼回覆？",
-    seoTitle: "我該怎麼回覆？WhatsApp 的 AI 回覆協助 – WhatsAnalyze",
+    seoTitle: "我該怎麼回覆？貼上訊息，立即取得回覆 – WhatsAnalyze",
     seoDescription:
-      "不知道該怎麼回應這則訊息，或不知道該回什麼？讀過你 WhatsApp 聊天的 AI，會把你的草稿變成更冷靜、更清楚、又像你本人口吻的回覆。支援的裝置可免費使用。",
-    ogTitle: "我該怎麼回覆？你的 WhatsApp 回覆協助",
+      "貼上你收到的訊息，不必匯出聊天就能立刻取得回覆建議。附上你的草稿，AI 會讓它更冷靜、更清楚。想要了解整段 WhatsApp 聊天的回覆，就上傳聊天。",
+    ogTitle: "我該怎麼回覆？貼上訊息，立即取得回覆",
     ogDescription:
-      "上傳你的 WhatsApp 聊天，取得回覆的協助：由讀過你聊天的 AI 提供，把你想說的話改寫得更冷靜、更清楚。",
-    heroEyebrow: "回覆協助",
+      "貼上你收到的訊息，不必匯出聊天就能立刻取得回覆建議。附上你的草稿，AI 會讓它更冷靜、更清楚。想要了解整段 WhatsApp 聊天的回覆，就上傳聊天。",
     heroTitle: "我該怎麼回覆？",
-    heroSubtitle:
-      "訊息已經打開，你不知道該怎麼回。上傳你的聊天，讀過內容的 AI 會幫你找到合適的措辭：寫下你想說的話，就能得到一個更冷靜、更清楚、又像你口吻的版本，並附上原因說明。",
-    heroNote: "在你的裝置上免費 · 每天有幾次免費雲端回覆 · 使用 Pro 可獲得更多",
-    continueButton: "使用這個聊天取得回覆協助",
+    heroSubtitle: "貼上訊息，取得可以直接傳送的回覆。",
     offerChat: "取得回覆 {name} 的協助",
     offerGroup: "取得在 {name} 中回覆的協助",
-    exampleEyebrow: "範例",
-    exampleTitle: "協助看起來是什麼樣子",
-    exampleText:
-      "Tom 在安靜了一週後終於回覆。Mia 的第一版草稿表達了她的感受，但帶著一句諷刺。教練保留了感受，去掉了諷刺。",
-    exampleBadge: "範例 · Mia 和 Tom 為虛構人物",
-    exampleIncoming: "抱歉這週沒有回訊息，工作實在很忙。星期六還是照常嗎？",
-    exampleDraft: "喔，原來你還活著。好啦，隨便你。",
-    exampleReply:
-      "很高興收到你的訊息！老實說，這週我很想你。星期六可以，還是老地方嗎？",
-    exampleWhy:
-      "原因：你的草稿表達了你覺得被冷落，這點值得說出來。在你們的聊天中，Tom 在你說出感受時會敞開心扉，而諷刺之後通常會接著一整天的沉默。這個版本保留了你的重點，也給了他一個可以回應的空間。",
-    showEyebrow: "你的聊天能顯示什麼",
-    showTitle: "懂得你們相處方式的協助",
-    showText:
-      "AI 教練是根據你的聊天運作，而不是依照範本：使用匿名化的節錄，以及下方開啟的 AI 解讀。",
-    show1Title: "你的寫作方式",
-    show1Text:
-      "解讀會描述你們聊天的語氣，以及你們各自的寫作風格，因此建議聽起來會像你們的聊天。",
-    show2Title: "你的草稿，更冷靜、更清楚",
-    show2Text:
-      "寫下你想說的話，教練會保留你的意思，並以你的口吻，把它還給你，變得更冷靜、更清楚。",
-    show3Title: "說明原因",
-    show3Text:
-      "每則建議都附有簡短的說明，指出改了什麼、為什麼改，並參照你們平常的聊天模式。",
-    show4Title: "關於訊息的問題",
-    show4Text:
-      "不確定某則訊息是什麼意思？直接問。教練會指出聊天中的相關時刻；如果聊天內容並未提供答案，它也會明確說明。",
-    stepsEyebrow: "如何開始",
-    stepsTitle: "從你的聊天到一則回覆",
-    step1Title: "上傳你的聊天",
-    step1Text:
-      "等你想回覆的訊息送達後，從 WhatsApp 匯出不含媒體的聊天，然後拖曳到上方。檔案會在你的瀏覽器中讀取。",
-    step2Title: "取得解讀",
-    step2Text:
-      "教練會在你的聊天 AI 解讀下方開啟。如果你的瀏覽器支援，可以在裝置上免費執行；也可以使用雲端：免費預覽包含每天幾次免費教練回覆，Pro 則提供更多次數。",
-    step3Title: "提問，或草擬你的回覆",
-    step3Text:
-      "在解讀下方選擇「{reply}」，寫下你想說的話，即可得到更冷靜、更清楚的版本。或選擇「{ask}」，先和教練討論這則訊息。",
-    plansTitle: "哪些是免費的，哪些需要 Pro",
-    plan1Title: "在你的裝置上：免費",
-    plan1Text:
-      "解讀和教練會在你的瀏覽器中執行，模型只需下載一次，之後內容都不會離開你的裝置。需要 WebGPU：較新的電腦、大多數較新且使用 Chrome 的 Android 手機，或 iOS 26 以上的 iPhone。模型較小，因此回答比較簡單。",
-    plan2Title: "免費雲端預覽",
-    plan2Text:
-      "使用更強大的 AI 提供一小部分解讀內容，由匿名化的節錄製成，另外每天有幾次免費教練回覆。",
-    plan3Title: "Pro：每月 {price}",
-    plan3Text:
-      "完整的雲端解讀，以及雲端教練，適用於任何手機。每則送給教練的訊息會使用當天的一次雲端分析額度。",
-    ownWordsEyebrow: "你的話語",
-    ownWordsTitle: "用你自己的話傳送",
-    ownWordsText:
-      "建議只是起點，不是劇本。如果訊息聽起來不像寄件人本人，對方會察覺；看起來像機器寫的回覆，效果也可能不同。保留有幫助的部分，改掉不對的地方，然後用你平常說話的方式傳送。",
-    limitsEyebrow: "誠實的限制",
-    limitsTitle: "它做不到的事",
-    limit1Title: "模式，而非判決",
-    limit1Text:
-      "教練能說明你們平常的聊天大致如何。但它無法知道對方的感受，也無法預測對方接下來會怎麼做。",
-    limit2Title: "只能讀取已寫出的文字",
-    limit2Text:
-      "AI 會讀取你聊天各處的節錄，並且一定包含最新的訊息。語音訊息、照片和貼圖不會被讀取，而裝置端模型讀取的內容比雲端模型少。",
-    limit3Title: "短的聊天說明不了什麼",
-    limit3Text:
-      "如果只有幾則訊息，可以依據的內容就不多，建議也會更接近一般性的建議。",
-    limit4Title: "AI 也會出錯",
-    limit4Text:
-      "它可能會漏掉反諷、內部笑話，或聊天以外發生的事。你最了解自己的處境。",
-    privacyEyebrow: "預設即私密",
-    privacyTitle: "你的聊天仍然屬於你",
-    privacyText: "匯出的聊天也包含對方的訊息，因此我們會謹慎處理。",
-    privacy1Title: "只保存在這台裝置上",
-    privacy1Text:
-      "你的聊天會保存在這個瀏覽器中，方便你之後回來查看，但絕不會存在我們的伺服器上。不想保存？可以在上傳區下方選擇「{dontKeep}」。",
-    privacy2Title: "裝置端 AI 留在裝置上",
-    privacy2Text:
-      "使用免費的裝置端 AI 時，你的聊天、它的解讀，以及你寫給教練的內容，都不會離開你的裝置。",
-    privacy3Title: "雲端的匿名化",
-    privacy3Text:
-      "雲端 AI 只會收到匿名化的節錄，以及你寫給教練的內容：聊天中的名字會被替換，電話號碼、電子郵件、連結和 IBAN 會被移除。AI 供應商不會用它們來訓練。",
-    supportEyebrow: "情況嚴重時",
-    supportTitle: "有些訊息需要的不只是好的回覆",
-    supportText:
-      "如果你的聊天或問題指向辱罵、威脅或自我傷害，教練不會撰寫回覆，而是改為顯示支援資源。它無法涵蓋所有情況，因此如果你感到不安全，請立即尋求協助。",
-    supportDevice:
-      "如果是共用的裝置，請在上傳區下方選擇「{dontKeep}」，讓聊天不被保存在這個瀏覽器中。已保存的聊天隨時可以從「{saved}」中刪除。",
+    exampleBadge: "範例 · 人物皆為虛構",
+    exampleHeading: "回覆可以長這樣",
+    exampleReplyLabel: "建議的回覆",
     faqTitle: "關於取得回覆協助的問題",
-    faq1Q: "AI 能告訴我該怎麼回覆嗎？",
+    privacyLine: "你的聊天在瀏覽器中讀取，只存在這部裝置上。",
+    faq1Q: "這則訊息該怎麼回？AI 能幫我嗎？",
     faq1A:
-      "它能幫助你達成目標。寫下你想說的大致內容，教練會以你的口吻和你們聊天的一般語氣，把它還給你，變得更冷靜、更清楚，並附上簡短的改動說明。你也可以先問它這則訊息的意思。回覆仍然是你的：傳送前，請修改任何不像你的地方。",
+      "可以。貼上你收到的訊息，就能拿到可以直接傳送的回覆，附上簡短的理由。加上你的草稿，它會變得更冷靜、更清楚。",
     faq2Q: "免費嗎？",
     faq2A:
-      "是的。在你的裝置上，如果瀏覽器支援 WebGPU，解讀和教練都可以在瀏覽器中免費執行。在雲端方面，免費預覽會顯示部分解讀，並包含每天幾次免費教練回覆，任何手機都可以使用。使用 Pro（每月 {price}），你可以獲得完整的解讀，以及每天更多的教練回覆。",
-    faq3Q: "AI 看得到我剛收到的訊息嗎？",
+      "是的：每天有幾次免費回覆貼上的訊息，用整個聊天也有幾次。Pro（每月 {price}）可以用更多。",
+    faq3Q: "我的訊息或聊天會被上傳嗎？",
     faq3A:
-      "只有當它在你的匯出檔中時才看得到，所以請在訊息送達後再匯出聊天。AI 會讀取整個聊天的節錄，並且一定包含最新的訊息。如果你是在訊息送達前保存的聊天，請重新匯出。你也可以把訊息貼到你的問題中。",
-    faq4Q: "我的聊天會被上傳嗎？",
+      "貼上時只會送出訊息和你的草稿，並先移除寄件人名字、電話、電子郵件和連結。整個聊天在你的瀏覽器中讀取，只有匿名化的片段會送到雲端 AI，供應商不會用它們訓練。不想留在這部裝置上，就在「{chat}」裡選「{dontKeep}」。",
+    faq4Q: "如果訊息涉及嚴重的事呢？",
     faq4A:
-      "你的聊天會在瀏覽器中讀取，並且只保存在這台裝置上，你隨時可以撤銷。使用裝置端 AI 時，什麼都不會離開你的裝置。使用雲端 AI 時，只會傳送匿名化的節錄，以及你寫給教練的內容：聊天中的名字會被替換，電話號碼、電子郵件、連結和 IBAN 會被移除。AI 供應商不會用它們來訓練。",
-    faq5Q: "教練會記得我們的對話嗎？",
+      "如果訊息或你的草稿指向虐待、威脅或自我傷害，就不會寫回覆。{support}",
+    faq5Q: "需要匯出聊天嗎？",
     faq5A:
-      "如果聊天保存在這台裝置上，對話會與它所依據的解讀一起保留，因此你回來時仍然可以看到。刪除聊天，對話也會一併刪除。",
-    faq6Q: "如果訊息的內容很嚴重怎麼辦？",
-    faq6A:
-      "如果你的聊天或問題指向辱罵、威脅或自我傷害，教練不會撰寫回覆，而是改為顯示支援資源。如果你或其他人身處危險，請立即撥打當地的緊急電話。",
+      "不需要。貼上訊息就能馬上拿到回覆。如果想要照你的風格、知道你們之間發生過什麼的回覆，就上傳整個聊天。",
     ctaTitle: "找到合適的措辭，再讓它成為你的話",
-    ctaButton: "上傳你的聊天",
-    ctaNote: "在瀏覽器中讀取 · 除非你拒絕，否則只保存在這台裝置上",
+    ctaButton: "貼上訊息",
     disclaimer:
       "WhatsAnalyze 是獨立專案，與 WhatsApp 或 Meta 無關。教練的建議僅供反思，不構成專業建議。",
   },

@@ -1,9 +1,9 @@
 <template>
   <div class="flex min-h-screen flex-col">
     <SiteHeader />
+    <WrappedBanner />
 
     <main class="flex-[1_0_auto] overflow-x-hidden">
-      <FeedbackBtn />
       <slot />
     </main>
 

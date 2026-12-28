@@ -68,7 +68,7 @@ people has to start over to come back. The number this exists to move is
    in `nuxt.config.js` and `static/custom-sw.js` already exists. A "Since last
    time" card shows what changed.
 5. **Privacy panel.** It opens from a "Saved on this device" chip next to the
-   chat's name and shows:
+   chat's name and from "Your chats" (the hub), and shows:
    - storage used, and whether the browser keeps it reliably;
    - Add to Home Screen, on iOS;
    - set a lock;
@@ -80,6 +80,68 @@ people has to start over to come back. The number this exists to move is
 Open tabs stay in step through a `BroadcastChannel`, so a chat saved or
 forgotten in one tab updates the list in the others.
 
+## The hub
+
+`/chats` (`pages/chats.vue`) is the one place for every saved chat and
+everything done with it. It is rendered in the browser only, is not indexed,
+and shows nothing but what this device keeps. The header links to it once a
+chat is saved.
+
+- **The list** (`components/library/LibraryHubList.vue`): one card per chat
+  with its message count, date range, chips for what exists and the latest
+  activity; "Where you left off" (the newest item of the chat used last);
+  "Add a chat" (the shared upload box, `LibraryHubAdd.vue`); the backup. The
+  line under the title ("2 chats, saved on this device") opens the privacy
+  panel, and so does the chip under a chat's name, there with "Forget this
+  chat".
+- **One chat**, `/chats?chat=<id>` (`LibraryHubChat.vue`): "Ask your chat"
+  hands the typed question to the AI page in memory, never in the address;
+  a tile per tool opens the chat there without a new upload; "Everything so
+  far" lists what was done, newest first, by day. Wide screens show the list
+  and the chosen chat side by side.
+- **"Everything so far"** is built by `chatActivity`
+  (`utils/library/activity.js`) from what is stored already: the chat's
+  `sources` and `wrappedYears`, and its artifacts (readings, coach
+  conversations, share pictures). `useLibrary().activity(id)` reads it. A
+  tool that starts keeping something adds its artifact kind there, and its
+  line and link in `composables/useHub.ts`. A Wrapped year is kept without a
+  date, so it is listed last, without a day.
+- **"What we know so far"** lists what the chat's readings found
+  (`utils/library/known.js`): the answer to a question, how the people
+  interact and the moments a reading picked, each with the reading it comes
+  from. They are taken from what a reading already says, so keeping them
+  costs no extra AI request, and they live in one `known` artifact, on the
+  device only. "Manage" rewords or removes one; a reading is harvested once,
+  so a removed fact doesn't come back from it. A fact with `by: "you"` shows
+  as added by the reader.
+- **Later cloud requests build on them.** A reading (`ask.known`) and a coach
+  question (`known`) for a saved chat carry the kept facts, newest first:
+  through the chat's own anonymizer like the reader's question, and at most
+  12 facts of 200 characters, 1,500 in all, which the functions check again
+  (`knownSchema` in `functions/src/ai/insights.ts`). The text under the cloud
+  button and under the coach says so whenever there is something to send, and
+  "See exactly what the cloud AI would receive" shows it. A reading keeps
+  what it was sent with (`builtOn`) and shows it under its summary. The
+  on-device AI doesn't get them: its context has no room.
+- A reading opens on the AI page with `?reading=<id>`, a coach conversation
+  with `&coach=open`, and Wrapped opens a saved chat with `/wrapped?chat=<id>`.
+- Events, never with chat content: `hub_opened`, `hub_chat_opened`,
+  `hub_item_opened` (`mode`: what was opened, `origin`: where in the hub).
+
+## The results page
+
+`/results?chat=<id>` (`pages/results.vue`) shows one saved chat's results on
+a page of their own: it can be reloaded, bookmarked and opened in a new tab.
+Like the hub it is rendered in the browser only and not indexed. The hub's
+"Numbers" tile opens it, and so does "All results", the line under the upload
+box of every tool with a saved chat open (`LibraryStatus.vue`). An upload on
+the home page still shows its results there, and does not lead here.
+
+Without `?chat=` it shows the chat this tab has open. Stripe sends a buyer
+back to the bare path, so that case has to keep working. A chat that isn't
+saved on this device (forgotten, or a link opened elsewhere) gets a line
+saying so and the way to the hub.
+
 ## Storage
 
 One IndexedDB database, `whatsanalyze_library`. Nothing in it is ever sent
@@ -90,7 +152,7 @@ anywhere.
 | `chats`     | chat id (random UUID)                | title, participants and their aliases, which one is "me", first and last date, counts, created / updated / last opened, last tool, locked, the exports it was built from |
 | `months`    | chat id, `YYYY-MM`                   | that month's messages, gzipped JSON (`pako` is already a dependency)                                                                                                     |
 | `derived`   | chat id, month, kind, version        | the per-month numbers the over-time views need: messages and conversation starts per person, median reply time, emoji markers                                            |
-| `artifacts` | id, indexed by chat id               | AI readings, coach conversations, notes and pinned messages, purchases                                                                                                   |
+| `artifacts` | id, indexed by chat id               | AI readings, coach conversations, a Wrapped's AI cards, notes and pinned messages, purchases                                                                                                   |
 | `memory`    | chat id, period, kind, model         | what the on-device AI worked out (step 5)                                                                                                                                |
 | `media`     | chat id                              | the export file, for court evidence chats only                                                                                                                           |
 | `meta`      | name                                 | settings; the lock's salt and check value                                                                                                                                |
@@ -153,6 +215,26 @@ history than WhatsApp will export again**.
   exporter's contacts, so "Anna" can come back as "Anna ❤️". Ask once ("Is Anna
   ❤️ the same person as Anna?") and store the alias.
 
+**Built so far** (`utils/library/merge.js`, `composables/useChatUpdate.ts`):
+
+- The upload boxes of the homepage and the tools ask "This is your chat with
+  …" before the results show, with "Update …" and "Keep as a separate chat".
+  Wrapped's upload doesn't ask yet and saves a chat of its own.
+- **Saved messages never move or change.** Only what comes after the last
+  saved message is added, and in the overlap the saved version wins. A
+  citation names a message by its place in the chat (`m12`), so readings and
+  coach answers kept with the chat keep opening the right message.
+- For the same reason an export that reaches further back than the saved chat
+  does not add its older messages, and one that adds nothing newer is not an
+  update: it is saved as before. Putting messages in front needs citations
+  that name the message instead of its place.
+- Candidates are the saved chats that end earlier and share a person; the
+  overlap decides (20 messages in common, or all of a shorter chat). Two
+  exports without overlap are separate chats, without a question.
+- A renamed contact is recognized from the overlap (the same messages under
+  another name). The question says so, the alias is stored with the chat, and
+  the added messages carry the saved name.
+
 ## Group chats
 
 Group chats are saved by default, like any other chat:
@@ -176,9 +258,8 @@ What groups need on top:
 - The AI reading names at most eight people (`insightsSchema` in
   `functions/src/ai/insights.ts`). Which participant is "me" matters more in a
   group, so it's asked once and kept.
-- How many uploads are groups isn't in the data yet. `chat_analyzed` already
-  sends `chat_type` (`group` or `pair`), but it isn't registered as a GA4 custom
-  dimension. Register it to see the share, and how often groups come back.
+- `chat_analyzed` sends `chat_type` (`group` or `pair`): the share of groups,
+  and how often they come back.
 
 ## Keeping it in the browser
 
@@ -221,7 +302,8 @@ things worse.
 
 - "Saved on this device" is visible wherever a saved chat is open, with "Don't
   keep" one tap away.
-- "Forget everything" sits in the header menu and needs one confirmation. It
+- "Forget everything" is in the privacy panel, one tap from "Your chats" and
+  from every "Saved on this device" chip, and needs one confirmation. It
   deletes the database, not just the list.
 - **Forget after 90 days** is offered in the privacy panel and is off by
   default, because Wrapped brings people back once a year and disputes run for
@@ -349,7 +431,7 @@ New events in `composables/useAnalytics.ts`, never with chat content:
 | `library_saved`    | a chat is saved                                     |
 | `library_not_kept` | the visitor opts out, or the browser refuses storage |
 | `library_opened`   | a saved chat is opened, with days since last opened |
-| `library_updated`  | an export is merged, with messages added            |
+| `library_updated`  | an update is offered: merged (with messages added) or kept separate |
 | `library_forgotten` | a chat or everything is forgotten, by hand or after 90 days |
 | `library_locked`   | a lock is set                                       |
 | `library_backup`   | a backup is downloaded or restored                  |

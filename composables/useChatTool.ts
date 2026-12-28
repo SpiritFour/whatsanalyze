@@ -1,11 +1,5 @@
-import JSZip from "jszip";
-import { sha256Hex } from "~/utils/courtEvidence";
+import type JSZip from "jszip";
 import {
-  importChatText,
-  importFiles,
-  importZip,
-  importMetaArchive,
-  mightBeMetaArchive,
   META_HTML,
   META_JSON_REQUIRED,
   NO_CHAT_CHOSEN,
@@ -13,9 +7,21 @@ import {
   TELEGRAM_FILE,
   TELEGRAM_HTML,
   TELEGRAM_JSON_REQUIRED,
-} from "~/utils/messengers";
-import { listZipEntryNames, openZipEntries } from "~/utils/zipChatText";
+  UNSUPPORTED_FILE_TYPE,
+} from "~/utils/messengers/names";
+import {
+  hasChatEnding,
+  sniffFileKind,
+  withRecognizedName,
+  renamedAsZip,
+} from "~/utils/fileKind";
 import { chooseChat } from "~/composables/useChatChooser";
+
+// The importers, JSZip and moment load once a chat is dropped, not with the
+// page. A failed download rejects the parse, which the caller reports.
+const importer = () => import("~/utils/messengers");
+const zipReader = () => import("~/utils/zipChatText");
+
 export interface ChatMessage {
   date: Date;
   author: string;
@@ -156,9 +162,9 @@ async function fingerprint(
     return {
       name: file.name,
       size: file.size,
-      sha256: await sha256Hex(
-        new Uint8Array(bytes || (await file.arrayBuffer())),
-      ),
+      sha256: await (
+        await import("~/utils/courtEvidence")
+      ).sha256Hex(new Uint8Array(bytes || (await file.arrayBuffer()))),
     };
   } catch (err) {
     // Losing the fingerprint only costs the court PDF its strongest hash;
@@ -224,7 +230,7 @@ export async function isSignalUpload(file: File): Promise<boolean> {
   if (SIGNAL_FILE.test(file.name) || /\.jsonl$/i.test(file.name)) return true;
   if (!isZipFile(file)) return false;
   try {
-    const names = await listZipEntryNames(file);
+    const names = await (await zipReader()).listZipEntryNames(file);
     return Boolean(names?.some((name) => SIGNAL_FILE.test(name)));
   } catch {
     return false;
@@ -241,7 +247,8 @@ export async function isStructuredChatUpload(file: File): Promise<boolean> {
     return true;
   if (!isZipFile(file)) return false;
   try {
-    const names = await listZipEntryNames(file);
+    const names = await (await zipReader()).listZipEntryNames(file);
+    const { mightBeMetaArchive } = await importer();
     return Boolean(
       names &&
       (mightBeMetaArchive(names) ||
@@ -285,14 +292,35 @@ export async function parseChatFile(
     durationMs: Math.round(performance.now() - startTime),
   });
 
+  const { importChatText, importMetaArchive, importZip, mightBeMetaArchive } =
+    await importer();
   if (typeof fileOrText === "string") {
     const imported = await importChatText(fileOrText, importOptions);
     return { ...done(imported.messages), ...fromImport(imported) };
   }
 
+  // Android often hands over an export without its name's ending or a type.
+  fileOrText = await withRecognizedName(fileOrText);
   if (!isZipFile(fileOrText)) {
     if (META_HTML.test(fileOrText.name)) throw new Error(META_JSON_REQUIRED);
-    const imported = await importChatText(await fileOrText.text(), {
+    // A picture, voice note or PDF read as text finds no messages; say what
+    // it is. Only a file without a chat's name ending is looked into.
+    if (
+      !hasChatEnding(fileOrText.name) &&
+      (await sniffFileKind(fileOrText)) === "binary"
+    ) {
+      throw new Error(UNSUPPORTED_FILE_TYPE);
+    }
+    const text = await fileOrText.text();
+    // A zip saved under a text name (".txt"): its first bytes say so, read
+    // from the text already in hand. Opened as the zip it is.
+    if (
+      text.startsWith("PK\u0003\u0004") ||
+      text.startsWith("PK\u0005\u0006")
+    ) {
+      return parseChatFile(renamedAsZip(fileOrText));
+    }
+    const imported = await importChatText(text, {
       ...importOptions,
       sourcePath: fileOrText.webkitRelativePath || fileOrText.name,
     });
@@ -302,6 +330,7 @@ export async function parseChatFile(
     };
   }
 
+  const { openZipEntries } = await zipReader();
   const entries = await openZipEntries(fileOrText).catch(() => null);
   if (entries && mightBeMetaArchive(entries.map(({ name }) => name))) {
     const imported = await importMetaArchive(entries, importOptions);
@@ -330,6 +359,7 @@ export async function parseChatFile(
     throw new Error("empty_zip");
   }
 
+  const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(arrayBuffer);
   const imported = await importZip(zip, importOptions);
   const prefix =
@@ -364,9 +394,14 @@ export async function parseSharedFiles(
   fileList: FileList | File[],
 ): Promise<ParsedChat> {
   const startTime = performance.now();
-  const files = Array.from(fileList);
+  // Android can share the chat file without its ".txt": named by its content,
+  // importFiles finds it among the media. Pictures and named files stay as they are.
+  const files = await Promise.all(
+    Array.from(fileList).map((file) => withRecognizedName(file)),
+  );
 
   if (files.length === 1) return parseChatFile(files[0]);
+  const { importFiles } = await importer();
   const imported = await importFiles(files, importOptions);
   const chatFile = imported.chatFile as File;
   const archivePath = chatFile.webkitRelativePath || chatFile.name;

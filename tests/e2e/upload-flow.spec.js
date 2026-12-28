@@ -3,6 +3,7 @@
  * export from it, then the upload with the sample. Also the box's direct
  * file link, "Skip to upload", and the export help after a wrong file.
  */
+const JSZip = require("jszip");
 const { expect, gaEvents, test } = require("./fixtures");
 
 const CHAT =
@@ -20,11 +21,103 @@ const openSteps = async (page, app) => {
 };
 
 test.describe("the upload flow", () => {
+  test("says so when the file is no chat export", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "expected.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"notes": ["Buy milk"]}'),
+    });
+    await expect(box(page)).toContainText("Wrong file format!");
+    await expect(page.locator("#chat")).toHaveCount(0);
+    expect(
+      (await gaEvents(page)).find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({ error_code: "no_messages" });
+  });
+
+  test("opens a zip that Android hands over without its name's ending @mobile", async ({
+    page,
+  }) => {
+    // Picked from Drive or Files, Android often drops ".zip" and the type.
+    const zip = new JSZip();
+    zip.file("WhatsApp Chat with Morgan.txt", CHAT);
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "WhatsApp Chat with Morgan",
+      mimeType: "application/octet-stream",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await expect(page.locator("#chat")).toContainText("Found the file.");
+    const names = (await gaEvents(page)).map((e) => e.name);
+    expect(names).toContain("file_parsed_success");
+    expect(names).not.toContain("file_parsed_error");
+  });
+
+  test("opens a zip saved under the chat file's .txt name @mobile", async ({
+    page,
+  }) => {
+    // Some Android apps keep the chat file's name for the export they save.
+    const zip = new JSZip();
+    zip.file("WhatsApp Chat with Morgan.txt", CHAT);
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "WhatsApp Chat with Morgan.txt",
+      mimeType: "text/plain",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await expect(page.locator("#chat")).toContainText("Found the file.");
+    const names = (await gaEvents(page)).map((e) => e.name);
+    expect(names).toContain("file_parsed_success");
+    expect(names).not.toContain("file_parsed_error");
+  });
+
+  test("tells analytics a text file's first line's shape, not its words", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "notes.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Shopping 24.12.: Milk, 2 eggs\nBread"),
+    });
+    await expect(box(page)).toContainText("Wrong file format!");
+    const events = await gaEvents(page);
+    const params = events.find((e) => e.name === "file_parsed_error").params;
+    expect(params).toMatchObject({
+      error_code: "no_messages",
+      file_type: "txt|text/plain|text",
+      from: "picker",
+      reason: "a 99.99.: a, 9 a",
+    });
+    // Which release sent it, to tell an old open tab from the current code.
+    expect(params.build).toBeTruthy();
+    expect(JSON.stringify(events)).not.toMatch(/Milk|Shopping|eggs/);
+  });
+
+  test("says which kind of file failed, without its name", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#uploadmytextfile").setInputFiles({
+      name: "IMG-20261224-WA0001",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46]),
+    });
+    await expect(box(page)).toContainText("That's a photo or screenshot");
+    const events = await gaEvents(page);
+    expect(
+      events.find((e) => e.name === "file_parsed_error").params,
+    ).toMatchObject({
+      error_code: "unsupported_file_type",
+      file_type: "none|octet-stream|binary",
+      reason: "photo",
+    });
+    expect(JSON.stringify(events)).not.toContain("IMG-2026");
+  });
+
   test("goes app → steps → upload and reads the picked file @mobile @ios", async ({
     page,
   }) => {
     await page.goto("/");
-    await expect(box(page)).toContainText("Get your WhatsApp analytics report");
+    await expect(box(page)).toContainText("See your WhatsApp chat stats");
     await box(page).getByTestId("upload-try-now").click();
 
     // Step 1: always shown, every app.
@@ -143,7 +236,7 @@ test.describe("the upload flow", () => {
         mimeType: "application/zip",
         buffer: Buffer.from("PK\u0003\u0004 not really a zip"),
       });
-    await expect(box(page)).toContainText("Wrong file format!");
+    await expect(box(page)).toContainText("This ZIP file can't be opened.");
     await box(page)
       .getByRole("button", { name: /See how to export it/ })
       .click();

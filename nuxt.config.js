@@ -91,6 +91,8 @@ export default defineNuxtConfig({
     emitRouteChunkError: "manual",
     // That hourly look for a new build only fed the reload above.
     checkOutdatedBuildInterval: false,
+    // Safari before 16.4 has no import maps, so chunks importing a bare "#entry" fail there.
+    entryImportMap: false,
   },
 
   nitro: {
@@ -194,8 +196,13 @@ export default defineNuxtConfig({
         { property: "og:image:height", content: "630" },
       ],
       link: [
-        { rel: "icon", href: "/favicon.ico" },
-        { rel: "apple-touch-icon", href: "/favicon.ico" },
+        { rel: "icon", href: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+        // Without it Chrome finds no manifest, offers no installation, and
+        // WhatsAnalyze never appears in Android's share sheet
+        // (manifest.share_target below).
+        { rel: "manifest", href: "/manifest.webmanifest" },
       ],
       // Ahead of every script: reloads the page once if its scripts are gone
       // from the server (config/stale-asset-reload.js).
@@ -210,10 +217,12 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    sentryAuthToken: process.env.SENTRY_AUTH_TOKEN,
     public: {
       local,
       baseUrl,
+      // The commit, which is also the release deployment-live.yml uploads the
+      // source maps to: Sentry finds an event's source maps by this name.
+      sentryRelease: process.env.GITHUB_SHA,
       // One project per environment. Firestore and the functions have to come
       // from the same project: the functions charge in the Stripe mode of the
       // project they run in, so a local build paying in test mode must not
@@ -245,12 +254,23 @@ export default defineNuxtConfig({
       stripePriceId: local
         ? "price_1UGehh74KJ57kF2woEzDq1UR"
         : "price_1UGedRL4rDqbYflomrrqwaYy",
+      // Ultra (ULTRA_PRICE_ID in functions/.env.*). Empty: Ultra isn't offered.
+      stripeUltraPriceId: local
+        ? "price_1UmEci74KJ57kF2wv9vxSOQJ"
+        : "price_1UmGgdL4rDqbYfloxQmBQxT2",
+      // Both plans paid once a year (PRO_YEARLY_PRICE_ID and
+      // ULTRA_YEARLY_PRICE_ID in functions/.env.*): Empty: /subscribe offers no yearly choice.
+      stripeYearlyPriceId: local ? "price_1Uqths74KJ57kF2whqHng5MJ" : "price_1UqtfIL4rDqbYflo6EOOjEMo",
+      stripeUltraYearlyPriceId: local ? "price_1Uqtht74KJ57kF2wcFQQLGZC" : "price_1UqtdeL4rDqbYfloycXdjoG0",
       // Where a share picture's page lives, so a link to a reading can show
       // the picture as its preview (functions/src/ai/sharePicture.ts). The
       // site itself is static and can't serve one per link (firebase.share.json).
       sharePictureBase: local
         ? "https://whatsanalyze-share-dev.web.app"
         : "https://share.whatsanalyze.com",
+      // Wrapped's AI slides for Pro (utils/wrapped/aiSlides.ts) and the last
+      // slide on one screen. `false` brings the earlier last slide back.
+      wrappedAi: true,
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"
         : "price_1UEjQ4L4rDqbYflo33cJS7RR",
@@ -269,6 +289,15 @@ export default defineNuxtConfig({
     "@nuxt/scripts",
     "@sentry/nuxt/module",
   ],
+
+  // Nuxt 4.6 resolves PostCSS plugins as ESM. Use Tailwind 3's file entry
+  // because the module's default directory import skips CSS nesting.
+  postcss: {
+    plugins: {
+      "tailwindcss/nesting": false,
+      "tailwindcss/nesting/index.js": {},
+    },
+  },
 
   tailwindcss: {
     // assets/tailwind.css is in `css` above, after the reset.
@@ -333,18 +362,29 @@ export default defineNuxtConfig({
     manifest: {
       name: "WhatsAnalyze - The WhatsApp Chat Analyzer",
       short_name: "WhatsAnalyze",
+      id: "/",
       start_url: "/",
+      scope: "/",
       display: "standalone",
       background_color: "#21a68d",
       theme_color: "#000000",
       lang: "en",
-      icons: [
+      // Chrome installs an app only with a 192 px and a 512 px PNG icon; with
+      // the favicon alone there was no installation and so no share target.
+      icons: [192, 512].flatMap((size) => [
         {
-          src: "/favicon.ico",
-          sizes: "any",
-          type: "image/x-icon",
+          src: `/icon-${size}.png?v=2`,
+          sizes: `${size}x${size}`,
+          type: "image/png",
+          purpose: "any",
         },
-      ],
+        {
+          src: `/icon-maskable-${size}.png`,
+          sizes: `${size}x${size}`,
+          type: "image/png",
+          purpose: "maskable",
+        },
+      ]),
       share_target: {
         action: "/pwa-results/?share-target=1",
         method: "POST",
@@ -377,6 +417,7 @@ export default defineNuxtConfig({
       // these; manifestTransforms keeps only the two pages' payloads.)
       globPatterns: [
         "_nuxt/**/*.{js,css}",
+        "whatsanalyze.svg",
         "index.html",
         "pwa-results/index.html",
       ],
@@ -471,17 +512,6 @@ export default defineNuxtConfig({
   // Google Analytics is bootstrapped in plugins/google-analytics.client.ts
   // rather than @nuxt/scripts' registry, whose `config` call takes no params.
 
-  sentry: process.env.SENTRY_AUTH_TOKEN
-    ? {
-        sourceMapsUploadOptions: {
-          authToken: process.env.SENTRY_AUTH_TOKEN,
-          org: "whatsanalyze",
-          project: "whatsanalyze",
-          telemetry: false,
-        },
-      }
-    : {},
-
   sourcemap: {
     client: "hidden",
   },
@@ -502,7 +532,7 @@ export default defineNuxtConfig({
   },
 
   devServer: {
-    host: "0.0.0.0",
+    host: "localhost",
     https: local
       ? {
           key: fs.readFileSync(resolve("./localhost-key.pem")).toString(),

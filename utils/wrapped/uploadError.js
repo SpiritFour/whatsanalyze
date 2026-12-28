@@ -3,7 +3,7 @@
 const CODES = [
   [/^(telegram|meta)_json_required$/, "json_required"],
   [/^signal_chat_not_selected$/, "signal_chat_not_selected"],
-  [/unsupported file type/i, "unsupported_file_type"],
+  [/unsupported[ _]file[ _]type/i, "unsupported_file_type"],
   [/no chat export found|no_chat_file|empty_zip/i, "no_chat_in_zip"],
   [/^no_messages$/, "no_messages"],
   [/json|unexpected token/i, "invalid_json"],

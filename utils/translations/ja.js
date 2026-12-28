@@ -11,6 +11,8 @@ export default {
     currentDenied: "現在：拒否済み。",
   },
   seo: {
+    aboutDescription:
+      "WhatsAnalyzeを作っているのは大学時代の友人グループです。チャットを端末の外に出さないチャット分析ツールを作りました。",
     homeTitle: "AIでWhatsAppチャットを分析 – 無料の統計 – WhatsAnalyze",
     homeDescription:
       "WhatsAppチャットの統計を無料で。誰がよく書くか、いつ話すか、よく使う言葉や絵文字まで、ブラウザ内で作成します。そのあとAIに質問するか、PDFとして保存できます。",
@@ -18,8 +20,7 @@ export default {
       "WhatsAppのチャットを書き出す方法：iPhone、Android、Web、PDF",
     exportGuideDescription:
       "iPhone、Android、WhatsApp Web、Windows、Macで、数タップでチャットを書き出せます。「チャットを書き出す」の動作、相手への通知の有無、見当たらないときの対処法。",
-    pdfGuideTitle:
-      "WhatsAppのチャットをPDFに書き出す – 写真つき、無料プレビュー",
+    pdfGuideTitle: "WhatsAppのチャットをPDFに書き出す – 保存も印刷も、写真つき",
     pdfGuideDescription:
       "書き出したWhatsAppのチャットを、すべてのメッセージ、写真、チャット統計つきのPDFに変換します。ブラウザ内で作成され、アップロードはされません。無料プレビューあり。",
     signalTitle: "WhatsAnalyze - WhatsAppからSignalへの乗り換え方法",
@@ -118,8 +119,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsAppのチャットをPDFに",
     heroTitle: "WhatsAppのチャットをPDFに書き出す",
-    heroSubtitle:
-      "スマホに表示されているとおりのチャットを、印刷、保存、送信できるPDFにします。iPhoneかAndroidか、ライトかダークかを選んだり、インクを節約するスタイルを選んだりできます。ブラウザ内で作成され、アップロードはされません。",
+    heroSubtitle: "スマホで見たままのチャットを、そのままPDFに。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · フルPDFは{price}（1回払い） · アカウント不要",
     exampleAlt: "サンプルのWhatsAppチャットから作成したPDFのページ",
@@ -169,6 +169,12 @@ export default {
     faq5Q: "グループチャットやiPhoneでも使えますか？",
     faq5A:
       "はい。1対1でもグループでも、iPhone、Android、WhatsApp Web、Windows、Macから書き出したチャットに対応しています。",
+    faq6Q: "WhatsAppのチャットを印刷するには？",
+    faq6A:
+      "チャットを書き出し、ここでファイルを開いて「印刷」を選びます。PDFと同じページが印刷されます。最初の100件のメッセージは無料で印刷でき、インクを節約するスタイルは紙向けに作られています。",
+    faq7Q: "スマートフォンでWhatsAppのチャットをPDFに保存するには？",
+    faq7A:
+      "WhatsAppでチャットを開き、「チャットを書き出す」を選んでファイルをスマートフォンに保存します。次に、スマートフォンのブラウザでこのページを開き、ファイルを選んでPDFを保存します。アプリは必要ありません。",
     ctaTitle: "チャットをPDFで",
     ctaButton: "PDFを作成",
     ctaNote: "無料プレビュー · ブラウザ内で作成",
@@ -393,6 +399,21 @@ export default {
     planTier: "Proアクセス",
     firstMonth: "初月",
     followOn: "その後は月額{price}",
+    billing: "お支払い",
+    monthly: "月払い",
+    yearly: "年払い",
+    yearlySave: "最大{percent}%お得",
+    perYear: "/ 1年間",
+    yearlyNote:
+      "月あたり{month}、月払いより{percent}%お得。1年後は、解約するまで月額{price}です。",
+    planLabel: "プラン",
+    ultraTitle: "最も高性能なAI",
+    ultraText:
+      "Proのすべてに加え、1日{n}回のAI分析とコーチの回答。毎日最初の{strong}回の分析は、最も高性能なAIモデルが書きます。",
+    ultraCta: "Ultraにする",
+    upgradeTitle: "最初の1か月は{price}でUltraをお試し",
+    upgradeText:
+      "Pro会員は{off}割引、その後は月額{price}。Proは支払い済みの月の終わりに終了し、更新されません。",
     fromAiTitle: "AIによる読み取りが待っています",
     fromAiText:
       "購読すると、すぐに読み取りへ戻れます。完全なレポートはすぐに作成されます。",
@@ -411,12 +432,17 @@ export default {
     wrappedTitle: "WhatsApp Wrappedの完全版",
     wrappedText:
       "すべてのWrappedスライド、感情分析、よく使うフレーズ、共有できるストーリーをご利用いただけます。",
+    wrappedAiTitle: "Wrapped用のAIカード{cards}枚",
+    wrappedAiText:
+      "あなたを絵文字にすると、今年のベストメッセージ、1年を映画にしたら。AIがあなたのチャットから書きます。作成するすべてのWrappedで使えます。",
     privacyTitle: "設計段階からプライバシー重視",
     privacyText:
-      "チャットはブラウザ内で読み込まれます。AIに送る前に、名前、電話番号、メールアドレス、リンクを置き換えます。チャットは保存せず、AIプロバイダーはそれを学習に使用しません。",
+      "チャットはブラウザ内で読み込まれます。AIに送る前に、チャット参加者の名前、電話番号、メールアドレス、リンクを置き換えます。メッセージ内のほかの名前はそのまま残ります。チャットは保存せず、AIプロバイダーはそれを学習に使用しません。",
     compareTitle: "無料プレビューかPro",
     compareFree: "無料プレビュー",
     comparePro: "Pro",
+    compareChartsFree: "グラフ",
+    compareTitlesFree: "見出し",
     compare_people: "登場人物",
     compare_dynamics: "やり取りのスタイル",
     compare_topics: "話している内容",
@@ -436,6 +462,13 @@ export default {
     emailFieldLabel: "メールアドレス",
     verifying: "確認中...",
     verifyCta: "アクセスを確認",
+    forgotIdLink: "サブスクリプションIDをお忘れですか?メールで送る",
+    forgotIdNeedEmail:
+      "上にメールアドレスを入力してから、もう一度「サブスクリプションIDをお忘れですか?」をタップしてください。",
+    forgotIdSent:
+      "このメールアドレスのサブスクリプションが見つかった場合、IDとログインリンクを送信しました。迷惑メールフォルダもご確認ください。",
+    forgotIdTooMany:
+      "リクエストが多すぎます。1時間後にもう一度お試しください。",
     verifySuccess: "サブスクリプションを確認できました！",
     errorMissingFields:
       "メールアドレスとサブスクリプションIDの両方を入力してください。",
@@ -449,17 +482,21 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "メディアファイルは読み込まれていません。このチャットは、メッセージのみを保持するこのブラウザのセッションから復元されました。証拠の一覧に含めてハッシュ化できるよう、.zipの書き出しファイルをもう一度ドロップしてください。",
-    seoTitle:
-      "証拠としてのWhatsAppチャット – きれいなPDF書き出し – WhatsAnalyze",
+    seoTitle: "WhatsAppチャットを裁判の証拠に：番号付きPDFとSHA-256",
     seoDescription:
-      "WhatsAppのチャットを、すべてのメッセージとタイムスタンプ入りの、時系列の整ったPDFに変換します。すべてブラウザ内で100%処理。アップロードもアカウントも不要です。",
+      "WhatsAppのチャットをPDFの記録に。行番号、正確な日時、SHA-256フィンガープリント入りの表紙、証拠一覧付き。プレビュー無料、アップロード不要。",
     heroEyebrow: "裁判に使えるチャットの書き出し",
     heroTitle:
       '<span class="landing-hero__title-line">あなたのチャット。</span><span class="landing-hero__title-line">白黒で。</span>',
     heroSubtitle:
-      "WhatsAppの書き出しを、きれいな時系列のPDFに変換します。すべてのメッセージ、すべての送信者、すべてのタイムスタンプ。すべて端末内で作成されます。",
+      "すべてのメッセージ、送信者、タイムスタンプを時系列で1つのPDFに。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · アカウント不要 · サーバーにアップロードなし",
+    heroFeature1: "行番号",
+    heroFeature2: "正確な日時",
+    heroFeature3: "SHA-256フィンガープリント",
+    heroFeature4: "証拠一覧",
+    heroFeature5: "表紙",
     exampleBadge: "サンプル文書 · AlexとSamは架空の人物です",
     uploadTitle: "書き出しファイルをドロップして、PDFをダウンロード。",
     pillar1Title: "データは端末の外に出ません",
@@ -538,6 +575,9 @@ export default {
     faq4Q: "グループチャットも書き出せますか？",
     faq4A:
       "はい。参加者それぞれを個別に識別し、すべてのメッセージを正確な時系列で並べます。",
+    faq5Q: "裁判用にWhatsAppのメッセージを印刷するには？",
+    faq5A:
+      "WhatsAppからチャットを書き出し、ここでファイルを開いてPDFを印刷するか、保存して弁護士に送ります。すべての行に番号が付くため、特定のメッセージを指し示せます。裁判所に何を提出すべきかは、弁護士に確認してください。",
     faqCostQ: "料金はいくらですか？",
     faqCostA:
       "チャットの分析とPDFのプレビューは無料です。完全な文書のダウンロードは{price}の買い切りです。定期購読もアカウントも不要です。",
@@ -556,16 +596,15 @@ export default {
     exampleSummary:
       "AnnaとBenは一日中お互いの近況を伝え合い、週末の予定と、続いている冗談を織り交ぜています。口調は温かく、からかい合いもあり、小さな意見の食い違いの後はすぐに仲直りしています。",
     navLabel: "What Brandon Thinksの代わりになるサービス",
-    seoTitle: "What Brandon Thinksは安全？ 料金、コード、無料の代替手段",
+    seoTitle: "What Brandon Thinksは安全？ 口コミ、料金、無料の代替手段",
     seoDescription:
-      "What Brandon Thinksは安全ですか？ 料金は？ 無料版やプロモーションコードはありますか？ 同社のページからの回答と、WhatsAnalyzeの無料のAIチャット分析をご紹介します。",
+      "運営はフランスの会社です。チャットは同社のサーバーに送られ、最新のレポートから7日以内に削除されます。口コミと料金、無料で使えるWhatsAnalyzeも紹介します。",
     heroTitle:
-      "Brandonはチャットをサーバーで読みます。私たちは、あなたのスマホで、無料で読みます。",
+      "What Brandon Thinksはチャットを自社サーバーで読みます。私たちはあなたのスマホで、無料で読めます。",
     heroSubtitle:
-      "WhatsAppのチャットをAIで読み取り、雰囲気、一人ひとりの役割、努力の偏り、繰り返し出てくる話題を確認できます。レポートごとに料金を払う必要も、チャットを誰かのサーバーにアップロードする必要もありません。",
+      "無料の代替手段：AIがWhatsAppのチャットから雰囲気、一人ひとりの役割、努力の偏りを読み取ります。レポートごとの料金はかかりません。",
     heroCta: "無料のAI分析を試す",
-    heroNote:
-      "端末内の無料AI · アカウント不要 · チャットが端末の外に出ることはありません",
+    heroNote: "端末内の無料AI · クラウドAIに届くのは匿名化された抜粋だけ",
     compareEyebrow: "比較",
     compareTitle: "WhatsAnalyze と What Brandon Thinks の比較",
     compareText:
@@ -668,6 +707,9 @@ export default {
     faq4Q: "どのチャットを分析できますか？",
     faq4A:
       "iPhoneまたはAndroidから書き出したWhatsAppのチャットなら、1対1でもグループでも、どの言語でも分析できます。メディアなしで書き出し、.zipまたは.txtファイルを分析ツールにドロップしてください。",
+    faq5Q: "What Brandon Thinksの口コミは？",
+    faq5A:
+      "同社のサイトには、ユーザーから届いたスクリーンショットが掲載されています。私たちが読んだページには、星評価も独立した口コミサイトへのリンクも見つかりませんでした。支払う前にほかの場所でも口コミを探し、レポートの無料部分を読んでみてください。",
     ctaTitle: "チャットをプライベートに、無料で分析",
     ctaButton: "AI分析を開始",
     ctaNote: "アカウント不要 · 端末内モードではアップロードなし",
@@ -739,10 +781,14 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">何年分もの「おはよう 😘」。</span><span class="landing-hero__title-line">ひとつの文書に。</span>',
     heroSubtitle:
-      "ビザの申請や入国審査のために、チャット履歴を、継続的で本物の関係を示す分かりやすい証拠に変えます。",
+      "チャット履歴を、ビザ申請や入国審査のための分かりやすい証拠に。",
     heroCta: "PDFを作成",
     heroNote: "無料プレビュー · アカウント不要 · サーバーにアップロードなし",
     uploadTitle: "書き出しファイルをドロップして、証拠をダウンロード。",
+    lawyersTitle: "移民専門の弁護士の方へ",
+    lawyersText:
+      "当サイトの裁判証拠用PDFと同じ文書です。行番号、正確な日時、SHA-256フィンガープリント、証拠一覧が付くので、申請書類で特定のメッセージを示せます。",
+    lawyersLink: "裁判証拠用PDFを見る",
     statsEyebrow: "全体像",
     statsTitle: "偽ることのできない継続性。",
     statsText:
@@ -801,6 +847,9 @@ export default {
     faq4Q: "チャットがどこかにアップロードされますか？",
     faq4A:
       "いいえ。すべてブラウザ内のローカルで処理されます。メッセージが端末の外に出ることはありません。プロジェクトはオープンソースです。",
+    faq5Q: "ビザ申請用にWhatsAppのメッセージを印刷するには？",
+    faq5A:
+      "チャットを書き出し、ここでファイルを開いてPDFを印刷します。すべてのメッセージに送信者と日時が入ります。チャット全体ではなく抜粋を求める当局も多いため、提出先の要件を確認してください。",
     faqCostQ: "料金はいくらですか？",
     faqCostA:
       "チャットの分析とPDFのプレビューは無料です。完全な文書のダウンロードは{price}の買い切りです。定期購読もアカウントも不要です。",
@@ -811,7 +860,6 @@ export default {
       "WhatsAnalyzeは移民のアドバイザーでも法律事務所でもありません。要件は国や案件によって異なるため、必ず弁護士または関係当局に確認してください。",
   },
   wrappedAiTeaser: {
-    text: "質問を選んで、次のページで同じチャットのエクスポートを追加してください。",
     landingLead:
       "数字だけでは物足りませんか？AIが同じチャットを読んで、誰がより多く努力しているか、全体の雰囲気、よく出てくる話題を教えてくれます。",
     landingLink: "AI WhatsAppチャット分析ツール",
@@ -893,7 +941,7 @@ export default {
     "チャットを、鋭いインサイトと面白い事実付きの美しいPDFにしましょう。よく使われるスマイリー、発言の割合など、もっと多くを掲載します。",
   analyzeMyChat: "チャットを分析",
   analyzeYourOwnWhatsapp: "自分のWhatsAppデータを分析",
-  analyzeInSeconds: "WhatsAppチャットを数秒で分析",
+  analyzeInSeconds: "WhatsAppチャットを分析",
   revealInsights:
     "<strong>即時のインサイト：</strong> <b>誰が最もよくメッセージを送っているか</b>を見つけ、アクティブな時間帯のピークを確認し、<b>隠れたパターン</b>を<b>友達との会話履歴</b>の中で<b>明らかにしましょう</b>。",
   infoSec:
@@ -931,6 +979,8 @@ export default {
       "結果を画像として保存する機能は使えます。上の「{button}」からどうぞ。",
     toolNote:
       "下のプレビューは正しく表示されますが、PDFではメッセージが空白になってしまうため、このチャットのダウンロードはまだご提供していません。",
+    names:
+      "これらの名前にはPDFのフォントにない文字があるため、PDFでは次のように表示されます：{names}",
   },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
@@ -1009,6 +1059,8 @@ export default {
     "現在、OS間でチャットを移す簡単な方法はありません。一番簡単なのは、残したいチャットをPDFとしてアーカイブしてから、新しく始めることです。",
   fileWrong:
     "<strong>ファイル形式が正しくありません！</strong> <br />\n          チャットをエクスポートしたときに得られる<strong>.txt</strong>または<strong>.zip</strong>ファイルをアップロードしてください！",
+  shareTargetMissing:
+    "<strong>共有されたチャットが届きませんでした。</strong> <br />WhatsAppからもう一度共有するか、エクスポートした<strong>.txt</strong>または<strong>.zip</strong>ファイルをここでアップロードしてください。",
   fileDrop: "今すぐファイルをドロップ！",
   fileDone: "<strong>完了！</strong> 下の分析結果をご覧ください。",
   fileSuccess: "<strong>ドラッグ</strong>または<strong>選択</strong>",
@@ -1058,6 +1110,12 @@ export default {
     title: "チャットのボイスメッセージを文字起こし",
     description:
       "Proを使えば、WhatsApp、Signal、Telegram、Facebook Messenger、Instagramのボイスメッセージを文字起こしできます。チャットのプレビューで文字起こしを読み、PDFに保存できます。",
+    heroSubtitle:
+      "チャットのボイスメッセージを文字で読み、PDFに保存できます。Proの機能です。",
+    example: {
+      first: "いま駅に着いたよ。夕飯に何か買って帰ろうか？",
+      second: "パンだけお願い。パスタはもうすぐできるよ！",
+    },
     pdfLink: "ボイスメッセージの文字起こし",
     cta: "チャットPDFツールを開く",
     stepsTitle: "ボイスメッセージを文字起こしする方法",
@@ -1189,6 +1247,8 @@ export default {
   socialCardPerDay: "1日あたり",
   socialCardDuelKicker: "対決",
   socialCardDuelTitle: "どちらがよく話す？",
+  socialCardRankingKicker: "ランキング",
+  socialCardRankingTitle: "一番よく話すのは誰？",
   socialCardVoiceNotes: "ボイスメッセージ",
   socialCardClockKicker: "24時間",
   socialCardClockTitle: "夜型 vs 朝型",
@@ -1198,6 +1258,8 @@ export default {
   socialCardEmojiTitle: "よく使う絵文字",
   socialCardWordsKicker: "特徴的な言葉",
   socialCardWordsTitle: "その人だけが使う言葉",
+  socialCardShowAll: "すべて表示（{count}）",
+  socialCardMore: "他{count}人",
   lookingFor: "探しているもの",
   pdfDownload: "PDFのダウンロード",
   loadingMedia:
@@ -1334,12 +1396,13 @@ export default {
       "返信の時間、いちばん長い沈黙、そして今の状況を、落ち着いて整理して見せます。",
     toolWhatToReplyText:
       "下書きを、より落ち着いて明確で、それでもあなたらしい返信に整えます。",
+    toolNewYearText:
+      "チャットが実際に示すことから、一人ひとりと二人一緒の抱負をリストに。",
   },
   homeLanding: {
-    heroTitle: "{messenger}を数秒で分析",
+    heroTitle: "{messenger}を分析",
     heroMessenger: "{messenger} チャット",
     worksWith: "対応サービス：",
-    moreMessengers: "ほかの{count}個のアプリを表示",
     howToExport: "{messenger} チャットのエクスポート方法",
     wrappedButton: "自分のストーリーを見る",
     wrappedNav: "Wrapped — ストーリーとしてのチャット",
@@ -1351,9 +1414,22 @@ export default {
     sampleResultsTitle: "サンプルのチャット分析",
     sampleOwnChat: "自分のチャットで試す",
     previewEyebrow: "得られるもの",
-    previewTitle: "チャットのストーリーを語るグラフ",
+    previewTitle: "あなたのストーリーを語るグラフ",
+    previewFree: "無料、お使いのデバイス上で100%プライベート。",
     previewText:
-      "1時間ごとのメッセージ数、発言の割合、ワードクラウド、面白い事実。これは実際のチャットで、あなたのチャットと同じ方法で分析されています。",
+      "1時間ごとのメッセージ数、発言の割合、ワードクラウド、面白い事実など。",
+    statsHowTitle: "チャットをアップロードせずに統計を見る",
+    statsHowText:
+      "ブラウザがファイルを読み、すべてを集計します。チャットはあなたのデバイスに残ります。",
+    statsHow1Title: "デバイス上で集計",
+    statsHow1Text:
+      "チャットはブラウザ内で開かれ、集計されます。統計のためにサーバーやAIがチャットを読むことはありません。",
+    statsHow2Title: "すべてのグラフが無料",
+    statsHow2Text:
+      "誰が一番書いているか、いつ書いているか、よく使う言葉や絵文字、面白い事実など。アカウントは不要です。",
+    statsHow3Title: "どんなチャットにも",
+    statsHow3Text:
+      "カップル、親友、家族、グループ。WhatsApp、Instagram、Telegramなどのメッセンジャーに対応しています。",
     wrappedEyebrow: "今年の新機能",
     pdfEyebrow: "PDFエクスポート",
     pdfText:
@@ -1362,11 +1438,45 @@ export default {
     faqEyebrow: "知っておきたいこと",
     aboutEyebrow: "私たちについて",
     ctaTitle: "自分のチャットを見てみますか？",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "できること",
+      pdfTitle: "チャットをPDFに",
+      pdfText: "すべてのメッセージを、印刷して残せる形に。",
+      aiEyebrow: "AIのプレゼント案",
+      aiQuestion: "チャット相手への最高のプレゼントは何？",
+      aiCta: "AIに聞く",
+      chartsTitle: "グラフと統計",
+      chartsText: "誰がいちばん、いつ、何について書いているか。",
+      newYearEyebrow: "AIの新年チェック",
+      newYearQuestion: "ふたりの関係のために新年の抱負を作ろう",
+      newYearCta: "AIに聞く",
+    },
   },
   metaJsonRequired:
     "Facebook、Messenger、Instagramでは、エクスポートを依頼するときに JSON を選択し、JSONファイルまたはZIPを開いてください。",
   telegramJsonRequired:
     "Telegram Desktopで「機械可読のJSON」を選び、result.json またはzip化されたエクスポートフォルダーをアップロードしてください。",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "これは写真かスクリーンショットで、チャットファイルではありません。",
+    video: "これは動画で、チャットファイルではありません。",
+    audio: "これは音声ファイルで、チャットファイルではありません。",
+    pdf: "これはPDFで、チャットファイルではありません。",
+    metaHtml: "このエクスポートはHTML形式です。JSON形式が必要です。",
+    metaHtmlNext:
+      "もう一度依頼してください：「あなたの情報をエクスポート」→「エクスポートを作成」→「デバイスにエクスポート」。開始する前に、フォーマットをHTMLではなくJSONにします。",
+    brokenZip: "このZIPファイルを開けません。不完全な可能性があります。",
+    brokenZipNext:
+      "チャットをもう一度書き出し、ファイルの保存が終わってからここで選んでください。",
+    noChatZip: "このZIPファイルにチャットは入っていません。",
+    nextWhatsapp:
+      "WhatsAppでチャットを開き、「チャットを書き出す」を選んでファイルを保存し、ここで選んでください。",
+    next: "{messenger}からチャットをエクスポートしてファイルを保存し、ここで選んでください。",
+    showSteps: "エクスポート方法を見る",
+    pickAnother: "別のファイルを選ぶ",
+  },
   toolDropzone: {
     localEngine: "ローカルクライアントエンジン",
     zeroCloud: "クラウドへの送信はゼロ",
@@ -1414,6 +1524,8 @@ export default {
         phone: "スマホの場合",
         computer: "パソコンの場合",
       },
+      jsonFormat:
+        "フォーマットはHTMLではなくJSONにしてください。HTMLのエクスポートは開けず、もう一度依頼すると数日かかることがあります。",
       guides: {
         signal: {
           iphone: [
@@ -1445,9 +1557,9 @@ export default {
         facebook: {
           any: [
             "Facebook の設定からアカウントセンターを開くか、ブラウザで accountscenter.facebook.com を開きます。",
-            "「お客様の情報と権限」→「情報をエクスポート」を選びます。アカウントによっては「情報をダウンロード」と表示されます。",
-            "Facebook プロフィールを選び、「デバイスにエクスポート」を選びます。",
-            "「メッセージ」を選び、期間を指定して、形式を JSON にします。エクスポートを開始します。",
+            "「あなたの情報とアクセス許可」→「あなたの情報をエクスポート」を選びます。アカウントによっては「情報をダウンロード」と表示されます。",
+            "「エクスポートを作成」を選び、Facebook プロフィール、「デバイスにエクスポート」の順に選びます。",
+            "「メッセージ」と期間を選び、フォーマットをHTMLではなくJSONにします。そのあと「エクスポートを開始」を選びます。",
             "Facebook がファイルを準備し、完了すると知らせてくれます。時間がかかることがあります。そのあと ZIP をダウンロードします。",
             "このページに戻り、ZIP を選んでから会話を選びます。",
           ],
@@ -1455,9 +1567,9 @@ export default {
         instagram: {
           any: [
             "Instagram でプロフィールを開き、☰ をタップしてアカウントセンターを開くか、ブラウザで accountscenter.instagram.com を開きます。",
-            "「お客様の情報と権限」→「情報をエクスポート」を選びます。アカウントによっては「情報をダウンロード」と表示されます。",
-            "Instagram プロフィールを選び、「デバイスにエクスポート」を選びます。",
-            "「メッセージ」を選び、期間を指定して、形式を JSON にします。エクスポートを開始します。",
+            "「あなたの情報とアクセス許可」→「あなたの情報をエクスポート」を選びます。アカウントによっては「情報をダウンロード」と表示されます。",
+            "「エクスポートを作成」を選び、Instagram プロフィール、「デバイスにエクスポート」の順に選びます。",
+            "「メッセージ」と期間を選び、フォーマットをHTMLではなくJSONにします。そのあと「エクスポートを開始」を選びます。",
             "Instagram がファイルを準備し、完了すると知らせてくれます。時間がかかることがあります。そのあと ZIP をダウンロードします。",
             "このページに戻り、ZIP を選んでから会話を選びます。",
           ],
@@ -1492,29 +1604,44 @@ export default {
     messages: "{count} 件のメッセージ",
   },
   uploadFlow: {
+    cloudPrivateLine: "クラウドAI · 匿名化",
     skip: "アップロードへ進む",
-    reportTitle: "{messenger}の分析レポートを見る",
+    reportTitle: "{messenger}トークの統計を見る",
     direct: "クリックして直接アップロード",
     showSample: "先にサンプルを見る",
-    privateLine: "100%プライベート – データはあなたの端末に",
+    optionalAiPrivateLine: "端末内でプライベート · クラウドAIは任意",
+    privateLine: "100%プライベート – 何もアップロードされません",
+    aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
     titles: {
+      beforeSwitch: "乗り換える前に{messenger}のチャットをPDFで保存",
+      voice: "{messenger}のボイスメッセージを文字に",
       ai: "{messenger}チャットのAIレポートを見る",
       pdf: "{messenger}のチャットをPDFに",
       court: "{messenger}のチャットを証拠用PDFに",
-      words: "{messenger}の単語レポートを見る",
+      words: "{messenger}のトークの単語を数える",
       messages: "{messenger}チャットのメッセージを数える",
-      heatmap: "{messenger}のアクティビティヒートマップを見る",
+      heatmap: "{messenger}で盛り上がる時間帯を見る",
       inactivity: "{messenger}の無言期間レポートを見る",
+      textingFirst: "{messenger}のトークで先に送るのは誰か見る",
+      losingInterest: "{messenger}の返信時間を比べる",
+      whatToReply: "{messenger}のメッセージへの返信を考える",
+      sameFight: "{messenger}でのケンカのパターンを見つける",
+      brandon: "{messenger}での書き方を比べる",
       wrapped: "あなたの{messenger} Wrappedを見る",
+      newYear: "{messenger}のトークから新年の抱負を見つける",
     },
     ctas: {
+      beforeSwitch: "チャットをPDFで保存",
+      voice: "ボイスメッセージを文字起こし",
       ai: "AIでチャットを分析",
       pdf: "PDFを作成",
       court: "証拠用PDFを作成",
       wrapped: "Wrappedを作成",
     },
+    ctaAnother: "別のチャットを使う",
     sample: "サンプルを見る",
+    sampleWrapped: "Wrappedのサンプルを見る",
     progress: "{step} / {total}",
     back: "戻る",
     close: "閉じる",
@@ -1532,9 +1659,87 @@ export default {
   whoAreYou: {
     title: "あなたはどちら？",
     text: "あなたのメッセージをあなたのものとして表示します：チャット、PDF、AI、Wrappedで。この端末にだけ保存されます。",
+    textReply: "返信をあなたとして書くためです。この端末にだけ保存されます。",
     skip: "スキップ",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "このチャットはこの端末に保存されていません。結果を見るには、もう一度アップロードしてください。",
+    seoTitle: "あなたのチャット",
+    lead: "このデバイスに保存済みのチャット: {n}件",
+    leftOff: "前回の続き",
+    continue: "続ける",
+    messages: "{count}件のメッセージ",
+    chipReadings: "読み取り {n}件",
+    chipQuestions: "質問 {n}件",
+    chipPictures: "画像 {n}件",
+    chipPdfs: "PDF {n}件",
+    addTitle: "チャットを追加",
+    addText:
+      "チャットのエクスポートをドロップしてください。ほかのアップロードと同じく、このデバイスに保存されます。",
+    storage: "ストレージとプライバシー",
+    empty:
+      "このデバイスにはまだチャットが保存されていません。アップロードすると、ここに表示されます。",
+    youAre: "あなたは{name}さんです",
+    askTitle: "チャットに質問する",
+    askText: "質問すると、このチャットのAI分析が開きます。",
+    askLabel: "あなたの質問",
+    askPlaceholder: "私たちはいつ…",
+    askButton: "質問する",
+    tileReading: "AIの読み取り",
+    tileReadingLatest: "最新: {date}",
+    tileReadingNone: "AIにこのチャットを読んでもらう",
+    tileStats: "数字",
+    tileStatsText: "グラフと統計",
+    tilePdf: "PDF",
+    tilePdfText: "チャットを文書に",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "1年をストーリーで",
+    everything: "これまでのすべて",
+    everythingText: "どれでももう一度開けます。",
+    undated: "日付の記録なし",
+    itemFirstUpload: "最初のアップロード",
+    itemUpload: "新しいエクスポート",
+    itemUploadTitle: "{count}件のメッセージ、{range}",
+    itemReading: "読み取り",
+    itemCoach: "質問",
+    itemCoachMore: "この会話にはほかに{n}件の質問があります",
+    itemPicture: "共有用の画像",
+    itemPictureTitle: "読み取り結果の画像",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} を作成",
+    itemPdf: "PDF",
+    itemCourt: "裁判用の文書",
+    itemVisa: "ビザ用の文書",
+    itemPdfPreview: "無料プレビュー、{range}",
+    itemPdfFull: "フルPDF、{range}",
+    itemVoice: "ボイスメッセージ",
+    itemVoiceTitle: "テキストに書き起こし",
+    itemReplyTitle: "チャット全体からの返信サポート",
+    known: "これまでにわかっていること",
+    knownText:
+      "このチャットのクラウドでの回答と分析のたびに、チャットと同じく匿名化して使われます。修正も削除もできます。",
+    knownEmpty:
+      "まだ何もありません。AI分析がこのチャットについて見つけたことがここに表示されます。",
+    knownManage: "管理",
+    knownDone: "完了",
+    knownFromReading: "{date} の分析より",
+    knownByYou: "あなたが追加",
+    knownRemove: "削除",
+    knownEdit: "この内容を修正",
+  },
+  chatUpdate: {
+    title: "{name} とのチャットです",
+    text: "{date} 以降の新しいメッセージ {count} 件。 | {date} 以降の新しいメッセージ {count} 件。",
+    kept: "分析、会話、画像はそのまま残ります。",
+    renamed:
+      "「{name}」は保存済みチャットの「{saved}」と同じ人で、その名前のままになります。",
+    update: "{name} を更新",
+    separate: "別のチャットとして保存",
+  },
   library: {
+    toResults: "すべての結果",
     saved: "このデバイスに保存済み",
     dontKeep: "保存しない",
     notKept: "このデバイスには保存されていません",
@@ -1559,7 +1764,6 @@ export default {
     runOnChat: "{name} とのチャットでこれを実行",
     runOnGroup: "{name} でこれを実行",
     offerNote: "このデバイスに保存済み · 新たなアップロードなし",
-    headerButton: "このデバイスのあなたのチャット",
     panelTitle: "このデバイスに保存",
     panelIntro:
       "チャットはこのブラウザに保存されるので、もう一度アップロードしなくても戻ってこられます。デバイスの外に出ることはなく、私たちのサーバーに保存されることも一切ありません。",
@@ -1599,7 +1803,27 @@ export default {
     ranCloud: "クラウド",
     ranPreview: "クラウドのプレビュー",
   },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "相手はあなたに気がある？チャットに聞いてみましょう",
+    text: "サンプルチャットは以下をご覧ください。",
+    where:
+      "AI分析は、お使いのデバイス上で無料で、またはより強力なクラウドAI（Pro）で実行できます。",
+    pick: "質問を選ぶ",
+    asks: "{name}の質問",
+    sample: "サンプルのチャット",
+    open: "分析をすべて表示",
+    openCharts: "すべてのグラフを表示",
+    note: "これはクラウドAIによるProの完全な分析です。Proがなくても、答えと最初のグラフが見られる無料プレビュー、またはデバイス上のAIによる、よりシンプルな全体の分析を利用できます。",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "あなたの結果",
+    statistics: "統計",
+    ai: "AI分析",
+  },
   askAiCard: {
+    sent: "質問を選ぶと、チャットはお使いの端末で匿名化されてからAI（AnthropicまたはOpenAI）に送られます。",
     title: "このチャットについてAIに質問",
     text: "数字の先へ：AIにこのチャットを読ませて、あなたの質問に答えてもらいましょう。まずお使いのデバイス上で匿名化され、新たなアップロードはありません。",
   },
@@ -1608,11 +1832,8 @@ export default {
     text: "各メッセージが送られた時刻から答えを導き、お使いのデバイス上で数えています。",
   },
   toolsAi: {
-    sendTitle: "この分析を {name} に送る",
-    sendTitleAnyone: "この分析を相手に送る",
-    sendText:
-      "これはあなたたち二人のやり取りの仕方についてのもので、どちらか一方についてではないので、共有しても問題ありません。相手はまさにこの分析を見ることができ、その後は自分用の分析も取得できます。",
-    sendWho: "あなたはどちらですか？",
+    autoSend: "{n}秒後にAIへ送信します",
+    autoSendCancel: "キャンセル",
     sendButton: "この分析を {name} に送る",
     sendButtonAnyone: "この分析を送る",
     sendPreparing: "プライベートなリンクを作成しています…",
@@ -1622,30 +1843,39 @@ export default {
     sendBack: "戻る",
     sendDone:
       "WhatsAppが開きます。そこで {name} とのチャットを選んで送信してください。",
-    shareTitle: "この分析をシェア",
-    shareTextCard: "診断結果をカードに。分析全文へのリンク付き。",
+    shareTitle: "この分析を誰かに渡す",
     shareTextPlain: "分析全文を非公開リンクで送れます。",
     shareButton: "リンクをシェア",
     shareCopy: "リンクをコピー",
     shareCopiedCard:
       "リンクをコピーしました。チャットに貼り付けると、カードがプレビューに表示されます。",
     shareDrawing: "カードを描いています…",
-    shareTryStyle: "別のスタイルを試す",
     shareRetry: "もう一度試す",
-    shareLastPicture: "今日最後のカードです",
-    sharePicturesLeft: "今日はあと{left}枚",
-    shareNoMore: "また明日カードを作れます",
-    shareCardFailed:
-      "カードを描けませんでした。リンクはカードなしでも使えます。",
     shareCardRefused: "このチャットは描けませんが、リンクは使えます。",
     sharePrivacyCard:
-      "カードはOpenAIが診断結果の役割・雰囲気・話題・ひとつの場面から描き、名前やトークのメッセージは使いません。共有すると、カードと一言がリンクのプレビューになり、リンクを知っている人なら30日間見られます。診断結果そのものはエンドツーエンドで暗号化されたままです。",
+      "リンクを知っている人は30日間、絵とその一言を見られます。分析結果そのものはエンドツーエンドで暗号化されたままです。",
     sharePrivacyPlain:
       "リンクはエンドツーエンドで暗号化されています。リンク全体を持つ人だけが開けます。",
     shareMessage: "AIが見た私たちのチャット：",
     sharePreviewAbout:
       "AIが私たちのチャットを読みました：誰がどんな役か、どう話しているか、何について話しているか。タップして分析全文を見る。",
     imageKicker: "AIが見た私たちのチャット",
+    coverDrawing: "あなたの絵を描いています…",
+    coverReady: "あなたの絵ができました",
+    coverWhole: "全体を見る",
+    coverLocked: "あなたの絵はProで見られます",
+    coverShare: "共有",
+    passOnText:
+      "{name}に送れば、この分析をそのまま見て、自分の分析も受け取れます。リンクを誰かとシェアすることもできます。",
+    passOnTextAnyone:
+      "相手に送れば、この分析をそのまま見て、自分の分析も受け取れます。リンクを誰かとシェアすることもできます。",
+    passOnLink:
+      "リンクを誰とでもシェアできます。この分析がそのまま見られます。",
+    coverFailed: "絵を描けませんでした。",
+    coverNoMore: "今日の絵はすべて描きました。また明日。",
+    bubbleNow: "今",
+    coverDrawnBy:
+      "絵はOpenAIが分析の役割・雰囲気・話題・ひとつの場面から描き、名前やトークのメッセージは使いません。",
     imageAlt: "チャットのイラスト：{vibe}",
     sendFineprint:
       "リンクは暗号化されているので、リンク全体を持っている人だけが開けます。含まれるのはこの分析であり、チャットそのものではありません。",
@@ -1728,11 +1958,11 @@ export default {
       "AIにWhatsAppチャットを読ませて、誰がどんな人か、どうやり取りしているか、何について話しているかを教えてもらいましょう。デバイス上で、またはクラウドで、プライベートに。",
     heroEyebrow: "AIによるチャット分析",
     heroTitle: "AI WhatsAppチャット分析ツール",
-    heroSubtitle:
-      "エクスポートしたチャットをアップロードして、AIに会話を説明させましょう：雰囲気、それぞれの人の役割と話し方、やり取りの仕方、繰り返し出てくる話題、印象的な瞬間。",
-    heroNote:
-      "AIが見る前にデバイス上で匿名化 · 無料プレビュー、アカウント不要 · すべてデバイス上に残すこともできます",
-    chooseEyebrow: "ステップ2 · あなたのAIレポート",
+    heroSubtitle: "それぞれの書き方を知り、トークの名場面を振り返れます。",
+    heroNote: "端末内の無料AI · クラウドAIに届くのは匿名化された抜粋だけ",
+    chooseEyebrow: "あなたのAIレポート",
+    askedLabel: "あなたの質問",
+    askChange: "質問を変える・背景を加える",
     chooseTitle: "AIにチャットを読ませる",
     chooseText:
       "何かが送信される前に、ブラウザがチャットを匿名化します。クラウドAIはどのスマホでも動き、最も深い答えを出します。何も端末の外に出したくない場合は、下のプライベートモードを使ってください。",
@@ -1778,10 +2008,23 @@ export default {
       "今日の無料プレビューは使い切りました。完全なレポートを購読するか、明日もう一度お試しください。",
     fallbackLocal:
       "待つ必要はありません：代わりにこのデバイスで実行してください。無料で、何も端末の外に出ません。",
-    lockedTitle: "完全なレポートにはもっとあります",
+    lockedTitle: "Proなら",
+    lockedPro1: "チャット全体にわたる完全なリーディング",
+    lockedPro2: "その後のどんな質問にもコーチ",
+    lockedPro3: "返信ヘルプ：何と返すか",
+    lockedPro4: "リーディングのシェア画像",
+    lockedPro5: "チャットが続いたら、あとでもう一度読める",
+    previewPartial:
+      "プレビューはこのチャットの一部を読みます。完全なリーディングはすべてを読みます。",
+    previewPartialLong:
+      "プレビューはこのチャットの一部を読みます。完全なリーディングはその4倍を読みます。",
     lockedButton: "完全なレポートをロック解除",
     cloudConsent:
       "送信する前に、名前、電話番号、メールアドレス、リンクは置き換えられます。チャットは保存せず、プロバイダーはそれで学習しません。",
+    cloudConsentKnown:
+      "このチャットの以前の分析でわかったことも、同じように匿名化して一緒に送信されます。「あなたのチャット」でいつでも削除できます。",
+    builtOn: "以前の分析でわかった {n} 件をもとにしています",
+    coachSentKnown: "一緒に送信された、以前の分析でわかったこと:",
     previewToggle: "クラウドAIが受け取る内容を正確に見る",
     previewText:
       "これが送信されるすべてです。AIの答えが届くと、実際の名前はあなたのデバイス上で元に戻されます。",
@@ -1828,8 +2071,82 @@ export default {
     topicsTitle: "話している内容",
     highlightsTitle: "印象的な瞬間",
     reportDisclaimer:
-      "AIは文脈や皮肉を読み違えることがあります。これは楽しい視点の一つとして受け取ってください。判定ではありません。",
+      "AIが読み取るのは書かれた内容のパターンで、チャットの外で起きたことではありません。引用をタップして、ご自身で確かめてください。",
+    whyTitle: "そう考える理由",
+    nextStepsTitle: "これをどう活かすか",
+    stepTry: "試す",
+    stepAsk: "コーチに聞く",
+    stepWatch: "見守る",
+    remindButton: "4週間後にリマインド",
+    remindDone: "記録しました。リマインダーは近日公開です。",
+    badgeStarts: "会話を始める人",
+    badgeReply: "いつもの返信時間",
+    pace_week: "週あたりのメッセージ",
+    pace_month: "月あたりのメッセージ",
+    pace_quarter: "3か月あたりのメッセージ",
+    badgeEarlier: "以前",
+    badgeRecent: "直近3か月",
+    lockedQuotes: "{n}件のメッセージを引用",
+    lockedMoments: "あと{n}つの瞬間",
+    lockedWhy: "理由：{n}点",
+    lockedSteps: "試すこと1つ · コーチに聞くこと1つ · 見守ること1つ",
+    ratingQuestion: "しっくりきましたか？",
+    ratingUp: "はい、しっくりきた",
+    ratingDown: "いいえ、しっくりこない",
+    ratingThanks: "教えてくれてありがとう。",
+    ratingReason_generic: "ありきたり",
+    ratingReason_wrong: "間違っている",
+    ratingReason_nothing_new: "新しい発見がない",
+    ratingReason_too_short: "短すぎる",
     tryCloud: "クラウドAIと比べる",
+    // The reading's charts
+    storyTitle: "これまでのふたりの物語",
+    storyTap: "気になる場面をタップ",
+    moodTitle: "月ごとの雰囲気",
+    moodSub: "メッセージの言葉から集計",
+    moodLaughs: "笑い",
+    moodWarm: "あたたかい言葉",
+    moodSorrys: "ごめん",
+    changedTitle: "最近変わったこと",
+    changedSub: "直近3か月とそれ以前の比較",
+    changedSame: "変わらず",
+    changedReply: "{name}のいつもの返信時間",
+    changedLaughs: "月あたりの笑い",
+    changedStarts: "{name}から始まる会話",
+    scoreTitle: "おふたり",
+    scoreSub: "メッセージの書き方から見た相性",
+    scoreLabel: "相性：100点中{n}点",
+    scoreWarmth: "あたたかさ",
+    scoreWarmthWhy: "メッセージの{n}%にあたたかい言葉か笑い",
+    scoreRepair: "仲直り",
+    scoreRepairWhy:
+      "{total}回の「ごめん」のうち{n}回は、1日以内にあたたかい言葉か笑いが続きました",
+    scoreBalance: "バランス",
+    scalesTitle: "メッセージのスタイル",
+    scalesSub: "メッセージの書き方から",
+    scale_direct_from: "はっきり言う",
+    scale_direct_to: "ほのめかす",
+    scale_reply_from: "返信が早い",
+    scale_reply_to: "返信が遅い",
+    scale_planner_from: "計画派",
+    scale_planner_to: "その場派",
+    scale_emoji_from: "絵文字たっぷり",
+    scale_emoji_to: "文字だけ",
+    balanceTitle: "どちらが何を担っているか",
+    balance_starts: "会話を始める",
+    balance_messages: "メッセージ",
+    balance_questions: "質問する",
+    balance_sorry: "謝る",
+    balance_laughs: "笑う",
+    balanceNote: "直近3か月。黒い印はそれ以前です。",
+    balanceWhole: "最近は少ないためチャット全体で集計：{rows}。",
+    attachment_secure: "安定型",
+    attachment_anxious: "不安型",
+    attachment_avoidant: "回避型",
+    anotherTitle: "別のチャットも試す",
+    anotherText:
+      "親友、家族、いつもにぎやかなグループ。どのチャットにもそれぞれの物語があります。",
+    anotherButton: "別のチャットを選ぶ",
     coachTitle: "チャットに質問する",
     coachText:
       "このチャットについて何でも質問して、各回答がどのメッセージから来ているかを確認できます。または、これから送るメッセージを貼り付けて、より落ち着いた明確な版を受け取ることもできます。",
@@ -1919,6 +2236,13 @@ export default {
     coachSupportText:
       "ご自身や他の誰かが危険な状況にある場合は、今すぐお住まいの地域の緊急通報番号に連絡してください。無料で秘密厳守の、訓練を受けた人によるサポートは、findahelpline.com でお住まいの国の相談窓口を探せます。",
     coachWhoAmI: "あなたはどちらですか？",
+    coachReplyTo: "どのメッセージに返信しますか？",
+    coachPickHint: "返信するメッセージをタップしてください。",
+    coachYouAre: "あなたは",
+    coachYouArePick: "先にメッセージを選んでください",
+    coachNotInChat: "このチャットには参加していません",
+    coachYou: "あなた",
+    coachOlder: "前のメッセージを表示",
     coachPartOf: "私はこのチャットの一員です",
     coachGateHint:
       "これは、自分も参加したチャットのためのものです。どちらがあなたかがわかると、AIはあなたの側から答えられます。",
@@ -1977,6 +2301,20 @@ export default {
     ctaTitle: "AIの目を通して、自分のチャットを見てみませんか？",
     ctaButton: "チャットをアップロード",
     ctaNote: "設計段階からのプライバシー · AIがどこで動くかはあなたが選べます",
+    ask_newyear: "ふたりの関係のために新年の抱負を作ろう",
+    prompt_newyear:
+      "私たちのチャットに必要な新年の抱負は？確認：呼びかけに応えているか、良い知らせへの反応、誰から始めるか、実現しなかった計画、繰り返す摩擦、感謝と支え、最高の瞬間、話に出た目標。一人ひとりと二人一緒の抱負を。",
+    suggest_newyear_1: "今年計画したのに、やらなかったことは？",
+    suggest_newyear_2: "今年いちばん近くに感じたのはいつ？",
+    suggest_newyear_3: "今年で終わりにしたいことは？",
+    sampleSeasonal:
+      "この質問には自分のチャットが必要です。サンプルの読み取り結果は、ほかの質問のために作られています。",
+    proOnlyTag: "PRO限定 · 完全版",
+    proOnlyNote:
+      "新年の診断はProの機能です。この質問には無料プレビューはありません。",
+    proOnlyButton: "Proで利用する",
+    resolutionsTogether: "二人で",
+    error_pro_only: "この質問はProの機能です。",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1994,8 +2332,7 @@ export default {
     heroTitle: "最後にメッセージを送ったのは誰？無反応・空白期間トラッカー",
     heroSubtitle:
       "最後のメッセージの送信者を見つけ、途切れている期間を計算し、返信までの時間を測定して、過去の会話の空白期間を特定します。",
-    heroNote:
-      "100% クライアント側 · サーバーへのアップロードなし · 無料・オープンソース",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "チャットのライブ分析",
     reportTitle: "会話の無反応レポート",
     reportText:
@@ -2090,6 +2427,102 @@ export default {
     hookCard4Text:
       "チャットを、友達と共有できるインスタのストーリー風の振り返りに変換します。",
   },
+  situationNewYear: {
+    navLabel: "新年の抱負",
+    seoTitle: "トークから見つける{year}年の新年の抱負 | WhatsAnalyze",
+    seoDescription:
+      "AIがWhatsAppのチャットを読み、一人ひとりと二人一緒の新年の抱負をリストにします。個人の目標も、関係のための目標も。Proで利用でき、AIには匿名化して送信。",
+    ogTitle: "ふたりの関係のために新年の抱負を作ろう",
+    ogDescription:
+      "関係性の研究から生まれた7つの問いにチャットから答え、一人ひとりと二人一緒の抱負をリストにします。",
+    heroTitle: "ふたりの関係のために新年の抱負を作ろう",
+    heroSubtitle:
+      "AIは関係や友情を良く保つ7つのポイントでチャットを読み、一人ひとりと二人一緒の抱負をリストにします。話題から見える個人の目標と、お互いの接し方の目標です。",
+    heroNote:
+      "Proで利用 · 二人についての内容なので送れます · AIには匿名化した抜粋だけ",
+    continueButton: "私たちの抱負を見つける",
+    exportGuide: "WhatsApp のトークはどうやってエクスポートしますか？",
+    checksEyebrow: "AI が確かめること",
+    checksTitle: "7つの問いに、トークから答えます",
+    checksText:
+      "どれも人間関係の研究か、昔ながらの一年の振り返りから選んだもので、トークにはっきり表れることばかりです。AI はそれを探し、あなたが考えるための問いを一つ残します。",
+    asksYou: "そして、あなたに問いかけます",
+    check1Title: "呼びかけに応えている？",
+    check1Text:
+      "どちらかが何かを話したり、気にかけてほしいと示したりしたとき、もう一方は応えているでしょうか。こうした小さな呼びかけに向き合うカップルは、ずっと長続きしやすいことが分かっています（Gottman）。",
+    check1Ask: "今年、相手のどのメッセージを放ったままにしてしまった？",
+    check2Title: "良い知らせにどう応えている？",
+    check2Text:
+      "相手の良い知らせに心から関心を向けることは、つらいときの支えとは別に、親密さを育てます（Gable と Reis）。",
+    check2Ask: "相手が嬉しいことを話してくれたとき、もっと詳しく聞いた？",
+    check3Title: "どちらから話しかける？",
+    check3Text:
+      "会話を始めるのはどちらか、そしてそのバランスが一年の間に変わったかどうか。",
+    check3Ask: "もっと自分から先に連絡したほうがいい？",
+    check4Title: "実現しなかった計画",
+    check4Text:
+      "「今度こそ…しようね」：話題にしたのに実現しなかった旅行、電話、会う約束。",
+    check4Ask: "このうち、来年本当にやりたいのはどれ？",
+    check5Title: "何度も戻ってくること",
+    check5Text:
+      "何度も摩擦になる話題には、それだけで一つの抱負を立てる価値があります。",
+    check5Ask: "次にその話題になったら、何を変えてみる？",
+    check6Title: "感謝と支え",
+    check6Text:
+      "お互いにどれくらい感謝し、褒め合っているか。そしてつらいとき、誰がそばにいたか。",
+    check6Ask: "年が終わる前に、相手に何を感謝したい？",
+    check7Title: "最高の瞬間",
+    check7Text:
+      "いちばん笑って、いちばん近くに感じたのはいつか。うまくいっていることは、もっと増やす価値があります。",
+    check7Ask: "来年、こんな瞬間をもっと増やすには？",
+    exampleEyebrow: "例",
+    exampleTitle: "読み解きの結果はこんな感じです",
+    exampleText:
+      "架空のチャットを実際のレイアウトで：一人ひとりと二人一緒の抱負。どれもチャットに表れていることから。",
+    exampleAnswer:
+      "温かくて冗談の多いチャットですが、計画はいつも先送り。来年の抱負を4つ：どれから始めますか？",
+    exampleVibe: "笑いがいっぱい、先延ばしの計画も多め",
+    exampleSummary:
+      "お互いといるのを明らかに楽しんでいて、返信が速く、冗談も多い二人。でも同じ週末旅行の話を6回もしながら、一度も予約していません。",
+    exampleResolution1Title: "ハーフマラソンに申し込む",
+    exampleResolution1Text:
+      "Miaは4月、5月、9月に話題にしていました。申し込みは1月に始まります。",
+    exampleResolution2Title: "週に一晩は自分から送る",
+    exampleResolution2Text:
+      "秋はほとんどMiaから会話を始めていました。週に一晩はSamから。",
+    exampleResolution3Title: "湖の週末を予約する",
+    exampleResolution3Text:
+      "3月から10月までに6回話題に。1月に日にちを決めましょう。",
+    exampleBadge: "架空の例",
+    faqTitle: "新年チェックについての質問",
+    faq1Q: "AI はどうやってトークから抱負を見つけるのですか？",
+    faq1A:
+      "上の7つのポイントでチャットを読み、一人ひとりと二人一緒の抱負をリストにします。チャットに出てくる個人の目標と、お互いの接し方の目標です。どれもチャットに表れていることから。材料が足りなければ、推測せずにそう伝えます。",
+    faq2Q: "結果を相手に送ってもいいですか？",
+    faq2A:
+      "はい、二人のトークであれば。読み解きはどちらか一方に向けてではなく、二人の名前を挙げて書かれるので、そのまま WhatsApp で相手に送れます。",
+    faq3Q: "友達や家族とも使えますか？",
+    faq3A:
+      "はい。7つのチェックはどんなトークにも使えます。パートナー、親友、親、兄弟姉妹、そしてグループチャットも対象です。",
+    faq4Q: "トークはアップロードされますか？",
+    faq4A:
+      "チャットはあなたの端末に残ります。診断のためにクラウドAIへ送るのは匿名化した抜粋だけで（名前は置き換え、電話番号・メール・リンク・IBANは削除）、AIプロバイダーは学習に使いません。",
+    faq5Q: "無料ですか？",
+    faq5A:
+      "いいえ。新年の診断はPro（月額{price}）とUltraの機能です。チャットの統計は無料のまま、ほかのAI質問の無料プレビューも無料です。",
+    ctaTitle: "新しい年を、二人で振り返ることから始めましょう",
+    ctaButton: "私たちの抱負を見つける",
+    ctaNote: "Proで利用 · 二人について · AIには匿名化",
+    exampleResolution4Title: "もう一つ質問する",
+    exampleResolution4Text:
+      "良い知らせには「いいね！」だけのことが多め。もう一つ質問すれば会話になります。",
+    privacy2Title: "統計はここに残ります",
+    privacy2Text:
+      "グラフと数字はブラウザの中で計算されます。読み取った内容が端末の外に出ることはありません。",
+    privacy3Title: "AIには匿名化して",
+    privacy3Text:
+      "診断のためクラウドAIへ送るのは匿名化した抜粋だけ：名前は置き換え、電話番号・メール・リンク・IBANは削除。AIプロバイダーは学習に使いません。",
+  },
   situationSameFight: {
     navLabel: "同じケンカを繰り返す？",
     seoTitle: "いつも同じケンカになる？WhatsApp のトークを読み解く",
@@ -2102,8 +2535,7 @@ export default {
     heroTitle: "なぜ同じケンカを繰り返すのでしょう？",
     heroSubtitle:
       "WhatsApp のトークを入れると、AI は一つの問いに答えます。「どうすれば、もっと上手に話し合えるか」。自分たちのメッセージの場面を指し示し、二人で試せることを提案します。どちらが正しいかは判断しません。",
-    heroNote:
-      "端末上で無料 · アカウント不要 · クラウド AI が見るのは匿名化された抜粋だけ",
+    heroNote: "端末内の無料AI · クラウドAIに届くのは匿名化された抜粋だけ",
     continueButton: "このトークで続ける",
     exportGuide: "WhatsApp のトークはどうやってエクスポートしますか？",
     showEyebrow: "トークで分かること",
@@ -2212,18 +2644,16 @@ export default {
   },
   pageNameInactivity: "WhatsApp の無反応・最後のメッセージトラッカー",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp のメッセージ・行数カウンター – WhatsAnalyze",
+    seoTitle: "WhatsApp メッセージ数カウンターとトーク統計 – WhatsAnalyze",
     seoDescription:
-      "WhatsApp のトークの総メッセージ数、行数、文字数を数えます。発言の割合や最も盛り上がったチャット日を、ブラウザ内で100%非公開で確認できます。",
-    ogTitle: "WhatsApp のメッセージ・行数カウンター – WhatsAnalyze",
+      "無料のWhatsApp統計。1人ごとのメッセージ数と割合、1日あたりの件数、行数、最も盛り上がった日が分かります。ブラウザ内で集計し、アップロードはありません。",
+    ogTitle: "WhatsApp メッセージ数カウンターとトーク統計 – WhatsAnalyze",
     ogDescription:
-      "素早く、100% 非公開で WhatsApp のメッセージと行数を数えます。誰がよく送っているか、そして過去最も盛り上がったチャット日が分かります。",
+      "無料のWhatsApp統計。1人ごとのメッセージ数と割合、1日あたりの件数、行数、最も盛り上がった日が分かります。ブラウザ内で集計し、アップロードはありません。",
     heroEyebrow: "無料の WhatsApp ツール",
     heroTitle: "WhatsApp のメッセージ・行数カウンター",
-    heroSubtitle:
-      "メッセージの総量、行数、文字の分布を確認し、会話の中で誰が一番よく送っているかが分かります。",
-    heroNote:
-      "100% クライアント側 · サーバーへのアップロードなし · 無料・オープンソース",
+    heroSubtitle: "誰が一番多く、いつ送っているかが分かります。",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "チャットのライブ指標",
     reportTitle: "メッセージ量と行の分布",
     reportText:
@@ -2289,9 +2719,8 @@ export default {
       "いつも自分から送っていませんか？WhatsApp の会話を先に始めているのは誰か、そして二人それぞれの返信の速さを並べて確認できます。無料で、端末上で集計されます。",
     heroEyebrow: "会話を始めているのは誰か",
     heroTitle: "いつも自分から送っている？",
-    heroSubtitle:
-      "どの会話も自分から始まっているように感じるとき、トークを見れば実際の流れが分かります。誰が始めているか、そして二人それぞれの返信がどれくらい速いかを、並べて表示します。端末上で集計されます。",
-    heroNote: "無料 · アカウント不要 · 数字はあなたの端末から出ません",
+    heroSubtitle: "お互いの返信の速さを比べられます。",
+    heroNote: "無料 · アカウント不要",
     offerLabel: "{name} さんとのトークで、どちらがより努力しているかを尋ねる",
     resultsEyebrow: "トークを数字で見る",
     resultsTitle: "誰が会話を始めていて、二人それぞれの返信はどれくらい速いか",
@@ -2411,10 +2840,8 @@ export default {
       "WhatsAppのチャットの単語数、ユニークな語彙、最も頻繁に使われる単語を、データをアップロードせずに分析します。",
     heroEyebrow: "無料のWhatsAppツール",
     heroTitle: "WhatsAppの単語数・語彙カウンター",
-    heroSubtitle:
-      "総単語数、ユニークな語彙の豊かさ、最も長いメッセージ、そして会話を特徴づける決まった言葉を分析します。",
-    heroNote:
-      "100%ブラウザ内処理 · サーバーへのアップロードなし · 無料・オープンソース",
+    heroSubtitle: "使っている単語の種類と、よく出てくる言葉が分かります。",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "語彙の指標",
     reportTitle: "チャットの語彙と単語の分析",
     reportText:
@@ -2482,7 +2909,7 @@ export default {
     heroTitle: "興味を失っている？",
     heroSubtitle:
       "返信が遅い、メッセージが少ない、沈黙が長い。最悪を想像しやすいものです。チャットに残るタイムスタンプが、何がいつ変わったのかを示します。結論を出す前に、落ち着いて確認できます。",
-    heroNote: "無料 · アカウント不要 · 数値は端末上で計算されます",
+    heroNote: "無料 · アカウント不要",
     offerLabel: "{name}とのチャットについてAIに尋ねる",
     resultEyebrow: "あなたのチャット",
     resultTitle: "チャットが示していること",
@@ -2608,9 +3035,8 @@ export default {
     heroEyebrow: "無料のWhatsAppツール",
     heroTitle: "WhatsAppのピーク時間帯と24時間ヒートマップ",
     heroSubtitle:
-      "一日24時間のうち、会話がいつ活気づくかを確認します。昼と夜のメッセージのパターンを比較できます。",
-    heroNote:
-      "100%ブラウザ内処理 · サーバーへのアップロードなし · 無料・オープンソース",
+      "一番活発な時間帯と、夜にどれだけやり取りしているかが分かります。",
+    heroNote: "無料 · アカウント不要",
     reportEyebrow: "活動の指標",
     reportTitle: "24時間の活動とヒートマップのレポート",
     reportText:
@@ -2671,131 +3097,76 @@ export default {
       "WhatsAnalyzeは独立したオープンソースプロジェクトであり、WhatsAppやMetaと提携、承認、後援されてはいません。",
   },
   situationWhatToReply: {
+    exampleCtaButton: "チャット全体をアップロード",
+    exampleStart: "今すぐ返信を作る",
+    forLabel: "誰からのメッセージ？",
+    for_partner: "パートナー",
+    for_friend: "友だち",
+    for_family: "家族",
+    for_work: "仕事",
+    for_other: "その他",
+    exampleWholeChat: "チャット全体から",
+    againText:
+      "この返信が知っていたのはメッセージ1件だけ。チャット全体があれば、ふたりの間に何があったか、あなたがふだんどう書くかがわかります。",
+    wholeChat1: "より正確に：ふたりの間に何があったかを踏まえます",
+    wholeChat2: "あなたらしく：いつものあなたの書き方で書きます",
+    wholeChat3: "相手に合わせて：相手の反応の仕方を踏まえます",
+    upsellTitle: "代わりにチャット全体をアップロードしますか？",
+    upsellYes: "はい、アップロードする",
+    upsellNo: "いいえ、このメッセージだけ",
+    pastePro: "Proでもっと返信",
+    pasteAgain: "別の案",
+    pasteCopied: "コピーしました ✓",
+    pasteCopy: "コピー",
+    pasteDraftToggle: "下書きがある",
+    pasteMessageLabel: "届いたメッセージ（複数可）",
+    pasteMessagePlaceholder: "ここにメッセージを貼り付け",
+    pasteDraftLabel: "あなたの下書き（任意）",
+    pasteDraftPlaceholder: "だいたい伝えたいこと",
+    pasteButton: "返信を提案してもらう",
+    mode_paste: "メッセージを貼り付け",
+    mode_chat: "チャット全体",
+    chatMessages: "{n}件のメッセージ",
+    chatChange: "変更",
+    pasteThinking: "返信を作成中…",
+    pasteNote:
+      "送信者の名前、電話番号、メール、リンクは先に取り除かれます。1日に数回まで無料。",
     navLabel: "何と返信すればいい？",
     seoTitle:
-      "何と返信すればいい？ WhatsAppの返信をAIが手伝います – WhatsAnalyze",
+      "何と返信すればいい？メッセージを貼り付けて返信案をもらう – WhatsAnalyze",
     seoDescription:
-      "このメッセージにどう返せばいいか、何と送ればいいか分からない？ WhatsAppのチャットを読んだAIが、あなたの下書きを、あなたらしい言葉で、より落ち着いて分かりやすい返信に変えます。対応している端末では無料です。",
-    ogTitle: "何と返信すればいい？ WhatsAppの返信の手助け",
+      "届いたメッセージを貼り付けるだけで、チャットをエクスポートしなくてもすぐに返信案がもらえます。下書きを添えれば、AIがより落ち着いて分かりやすくします。WhatsAppのチャット全体を踏まえた返信には、チャットをドロップしてください。",
+    ogTitle: "何と返信すればいい？メッセージを貼り付けて返信案をもらう",
     ogDescription:
-      "WhatsAppのチャットをドロップすると、返信を手伝ってもらえます。チャットを読んだAIが、伝えたいことをより落ち着いて分かりやすい形にします。",
-    heroEyebrow: "返信の手助け",
+      "届いたメッセージを貼り付けるだけで、チャットをエクスポートしなくてもすぐに返信案がもらえます。下書きを添えれば、AIがより落ち着いて分かりやすくします。WhatsAppのチャット全体を踏まえた返信には、チャットをドロップしてください。",
     heroTitle: "何と返信すればいい？",
     heroSubtitle:
-      "メッセージが開いたままで、どう答えればいいか分からない。チャットをドロップすると、それを読んだAIが言葉探しを手伝います。伝えたいことを書くと、あなたの言葉で、理由の説明つきの、より落ち着いて分かりやすい形を得られます。",
-    heroNote: "端末上では無料 · クラウドでの返信は1日数回無料 · Proならさらに",
-    continueButton: "このチャットで返信の手助けを受ける",
+      "メッセージを貼り付けて、そのまま送れる返信をもらいましょう。",
     offerChat: "{name}への返信の手助けを受ける",
     offerGroup: "{name}での返信の手助けを受ける",
-    exampleEyebrow: "例",
-    exampleTitle: "手助けの例",
-    exampleText:
-      "Tomは静かな1週間の後、ようやく返信してきました。Miaの最初の下書きには、本心と、皮肉が含まれています。コーチは気持ちを残し、皮肉を取り除きます。",
-    exampleBadge: "例 · MiaとTomは架空の人物です",
-    exampleIncoming:
-      "今週は連絡せずにごめん、仕事がすごく忙しくて。土曜日はまだ大丈夫？",
-    exampleDraft: "あー、生きてたんだ。まあ、いいけど。",
-    exampleReply:
-      "連絡くれて嬉しい！ 正直、今週ずっと会えなくて寂しかったよ。土曜日でいい？ いつもの場所で？",
-    exampleWhy:
-      "理由：下書きには、仲間外れにされたように感じたことが書かれています。それは伝える価値があります。あなたのチャットでは、Tomは自分の気持ちを話すと心を開いてくれます。一方、皮肉の後は、たいてい静かな日が続いていました。この返信は、あなたの言いたいことを残しつつ、彼が答えやすい形にしています。",
-    showEyebrow: "チャットで分かること",
-    showTitle: "二人の話し方を知っている手助け",
-    showText:
-      "AIコーチはテンプレートではなく、あなたのチャットから動きます。匿名化された抜粋と、それを読んだAIの分析が、下に開きます。",
-    show1Title: "書き方のくせ",
-    show1Text:
-      "読み取りでは、チャットの口調と、それぞれの書き方を説明します。そのため、提案がチャットらしい言葉で届きます。",
-    show2Title: "あなたの下書きを、より落ち着いて分かりやすく",
-    show2Text:
-      "伝えたいことを書いてください。コーチは、あなたの意図を残したまま、あなたの言葉で、より落ち着いて分かりやすくして返します。",
-    show3Title: "なぜそうするかのメモ",
-    show3Text:
-      "どの提案にも、何がなぜ変わったかの短いメモが付き、チャットでいつもどう進むかを指し示します。",
-    show4Title: "メッセージについての質問",
-    show4Text:
-      "メッセージの意味が分からない？ 尋ねてください。コーチはチャットの中の場面を示し、チャットに答えがない場合はそう伝えるように作られています。",
-    stepsEyebrow: "たどり着くまで",
-    stepsTitle: "チャットから返信まで",
-    step1Title: "チャットをドロップ",
-    step1Text:
-      "返信したいメッセージが届いた後で、WhatsAppからチャットを「メディアなし」で書き出し、上にドロップしてください。ファイルはブラウザ内で読み込まれます。",
-    step2Title: "読み取りを受ける",
-    step2Text:
-      "コーチは、チャットのAIによる読み取りの下で開きます。ブラウザが対応していれば端末上で無料で、またはクラウドで実行できます。無料プレビューには、1日数回のコーチの返信が無料で付きます。Proならさらに増えます。",
-    step3Title: "質問する、または返信を下書きする",
-    step3Text:
-      "読み取りの下で「{reply}」を選び、言いたいことを書くと、より落ち着いて分かりやすい形が得られます。まずメッセージを一緒に考えたい場合は「{ask}」を選んでください。",
-    plansTitle: "無料の範囲と、Proが必要な範囲",
-    plan1Title: "端末上：無料",
-    plan1Text:
-      "読み取りとコーチは、一度だけモデルをダウンロードした後、ブラウザ内で動作します。何も端末の外に出ません。WebGPUが必要です。最近のパソコン、Chromeを使う新しめのAndroidスマホ、またはiOS 26以降のiPhoneが対象です。モデルは小さいため、回答はよりシンプルになります。",
-    plan2Title: "無料のクラウドプレビュー",
-    plan2Text:
-      "匿名化された抜粋から、より高性能なAIによる読み取りを少しだけ試せます。さらに、1日数回のコーチの返信が無料で付きます。",
-    plan3Title: "Pro：月額{price}",
-    plan3Text:
-      "クラウドでのフルの読み取りと、クラウド上のコーチを、どのスマホでも使えます。コーチへのメッセージは、その日のクラウド分析を1回ずつ使います。",
-    ownWordsEyebrow: "あなたの言葉",
-    ownWordsTitle: "あなたの言葉で送りましょう",
-    ownWordsText:
-      "提案は台本ではなく、出発点です。メッセージが送り主らしくないと人は気づくものですし、機械的に書かれたように読める返信は、違う響き方をします。役立つものは残し、そうでないものは変えて、いつもの言い方で送ってください。",
-    limitsEyebrow: "正直な限界",
-    limitsTitle: "できないこと",
-    limit1Title: "判断ではなく、パターン",
-    limit1Text:
-      "コーチは、チャットがいつもどう進むかを説明できます。相手が何を感じているか、次に何をするかは分かりません。",
-    limit2Title: "書かれたことだけ",
-    limit2Text:
-      "AIはチャット全体から抜粋を読み、常に最新のメッセージを含めます。ボイスメモ、写真、スタンプは読まれません。端末内モデルは、クラウド版よりも読める量が少なくなります。",
-    limit3Title: "短いチャットでは分かることが少ない",
-    limit3Text:
-      "メッセージが数件しかないと、判断材料が少なく、提案は一般的なアドバイスに近くなります。",
-    limit4Title: "AIは間違えることがあります",
-    limit4Text:
-      "皮肉、内輪のネタ、チャットの外で起きたことは見落とすかもしれません。あなたの状況を一番よく知っているのはあなたです。",
-    privacyEyebrow: "初期設定でプライベート",
-    privacyTitle: "チャットは、あなたのものであり続けます",
-    privacyText:
-      "書き出したチャットには相手のメッセージも含まれるため、慎重に扱われます。",
-    privacy1Title: "この端末にのみ保存",
-    privacy1Text:
-      "チャットは、あとで戻れるようにこのブラウザに保存されます。当社のサーバーには保存されません。保存したくない場合は、アップロード枠の下で「{dontKeep}」を選んでください。",
-    privacy2Title: "端末内AIは端末の中にとどまる",
-    privacy2Text:
-      "無料の端末内AIを使うと、チャット、その読み取り、コーチに書いた内容が、端末の外に出ることはありません。",
-    privacy3Title: "クラウド用に匿名化",
-    privacy3Text:
-      "クラウドAIが受け取るのは、匿名化された抜粋と、コーチに書いた内容だけです。チャットの名前は置き換えられ、電話番号、メール、リンク、IBANは削除されます。AIプロバイダーはそれを学習に使用しません。",
-    supportEyebrow: "深刻な場合",
-    supportTitle: "一部のメッセージには、良い返信以上のものが必要です",
-    supportText:
-      "チャットや質問が、虐待、脅迫、自傷を示している場合、コーチは返信を書きません。代わりに支援窓口を表示します。すべてを見抜けるわけではないので、安全を感じられない場合は、今すぐ連絡してください。",
-    supportDevice:
-      "共有の端末では、このブラウザにチャットが保存されないように、アップロード枠の下で「{dontKeep}」を選んでください。保存されたチャットは「{saved}」からいつでも削除できます。",
+    exampleBadge: "例 · 登場人物はすべて架空です",
+    exampleHeading: "返信の例",
+    exampleReplyLabel: "提案された返信",
     faqTitle: "返信の手助けに関する質問",
-    faq1Q: "AIは何と返信すべきか教えてくれますか？",
+    privacyLine:
+      "チャットはブラウザ内で読み込まれ、この端末にだけ保存されます。",
+    faq1Q: "このメッセージに何て返せばいい？AIに聞ける？",
     faq1A:
-      "そこにたどり着く手助けはできます。伝えたいことを大まかに書くと、コーチが、あなたの言葉とチャットでの普段の口調で、より落ち着いて分かりやすい形にし、何が変わったかを短く添えます。または、先にメッセージについて尋ねることもできます。返信を決めるのはあなたです。送る前に、あなたらしくない部分は変えてください。",
+      "はい。受け取ったメッセージを貼り付けると、そのまま送れる返信と短い理由が届きます。下書きを加えれば、より落ち着いてわかりやすい形で返ってきます。",
     faq2Q: "無料ですか？",
     faq2A:
-      "はい。端末上では、ブラウザがWebGPUに対応していれば、読み取りとコーチは無料で動作します。クラウドでは、無料プレビューが読み取りの一部を見せ、1日数回のコーチの返信が無料で付きます。どのスマホでも使えます。Pro（月額{price}）では、フルの読み取りと、1日により多くのコーチの返信が得られます。",
-    faq3Q: "AIは、いま届いたメッセージを見ていますか？",
+      "はい。貼り付けたメッセージへの返信は毎日いくつか無料、チャット全体からの返信もいくつか無料です。Pro（月額{price}）ならもっと使えます。",
+    faq3Q: "メッセージやチャットはアップロードされますか？",
     faq3A:
-      "書き出しに含まれている場合のみです。メッセージが届いた後にチャットを書き出してください。AIはチャット全体から抜粋を読み、常に最新のメッセージを含めます。メッセージが届く前にチャットを保存していた場合は、もう一度書き出してください。質問の中にメッセージを貼り付けることもできます。",
-    faq4Q: "チャットはアップロードされますか？",
+      "貼り付けの場合、送るのはメッセージと下書きだけで、送信者の名前、番号、メール、リンクは先に取り除きます。チャット全体はブラウザ内で読み込み、クラウドAIには匿名化した抜粋だけを送ります。提供元はそれを学習に使いません。この端末に残したくなければ、「{chat}」で「{dontKeep}」を選んでください。",
+    faq4Q: "深刻な内容のメッセージだったら？",
     faq4A:
-      "チャットはブラウザ内で読み込まれ、この端末にのみ保存されます。取り消すこともできます。端末内AIを使えば、何も端末の外に出ません。クラウドAIを使う場合は、匿名化された抜粋と、コーチに書いた内容だけが送られます。チャットの名前は置き換えられ、電話番号、メール、リンク、IBANは削除されます。AIプロバイダーはそれを学習に使用しません。",
-    faq5Q: "コーチは、私たちの会話を覚えていますか？",
+      "メッセージや下書きが虐待、脅し、自傷を示している場合、返信は書きません。{support}",
+    faq5Q: "チャットをエクスポートする必要はありますか？",
     faq5A:
-      "チャットがこの端末に保存されていれば、会話は、それに続いた読み取りとともに残るので、戻ってきたときにもそのままあります。チャットを削除すると、会話も一緒に消えます。",
-    faq6Q: "メッセージが深刻な内容だったらどうしますか？",
-    faq6A:
-      "チャットや質問が、虐待、脅迫、自傷を示している場合、コーチは返信を書かず、代わりに支援窓口を表示します。あなたや誰かが危険にさらされている場合は、今すぐ地域の緊急番号に連絡してください。",
+      "いいえ。メッセージを貼り付ければすぐに返信が届きます。あなたらしい書き方で、ふたりの間に何があったかを踏まえた返信が欲しいなら、チャット全体をアップロードしてください。",
     ctaTitle: "言葉を見つけて、それをあなたのものにしましょう",
-    ctaButton: "チャットをドロップ",
-    ctaNote:
-      "ブラウザ内で読み込み · 「保存しない」を選ばない限り、この端末にのみ保存",
+    ctaButton: "メッセージを貼り付ける",
     disclaimer:
       "WhatsAnalyzeは独立したプロジェクトで、WhatsAppやMetaとは提携していません。コーチの提案は内省のためのもので、専門的な助言ではありません。",
   },

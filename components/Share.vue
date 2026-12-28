@@ -4,6 +4,7 @@
       <slot></slot>
     </div>
     <button
+      v-if="!chartsToLookAt"
       type="button"
       :disabled="loading"
       :aria-label="canShare ? 'Share' : $t('downloadResults')"
@@ -54,6 +55,8 @@ import html2canvas from "html2canvas";
 import { analyticsChat } from "~/composables/useAnalytics";
 export default {
   name: "Share",
+  // The sample's charts on the home page (charts/Results `preview`).
+  inject: { chartsToLookAt: { default: false } },
   props: {
     title: {
       type: String,
@@ -226,6 +229,9 @@ export default {
               if (clonedDoc.body) {
                 clonedDoc.body.style.backgroundColor = "#ffffff";
               }
+              clonedDoc
+                .querySelectorAll(".only-visible-to-html2canvas")
+                .forEach((el) => (el.style.display = "block"));
             },
           });
           return this.createBrandedChartCanvas(

@@ -26,6 +26,14 @@ Seleziona **Messaggi vocali** durante l’esportazione. Comprimi tutta la cartel
 
 Nello [strumento PDF](/it/tools/whatsapp-to-pdf/) apri **Messaggi vocali come testo**. La trascrizione richiede Pro e avviene nel browser. Al primo utilizzo viene scaricato un modello di circa 77 MB. Il testo appare sotto ogni messaggio vocale nell’anteprima e nel PDF scaricato. Rimane disponibile dopo aver ricaricato la stessa scheda. Consulta la [guida alla trascrizione](/it/tools/voice-message-transcription/).
 
-## Salvare una chat di Telegram in PDF
+## [Salvare una chat di Telegram in PDF]{#pdf}
 
-Lo [strumento PDF](/it/tools/whatsapp-to-pdf/) include le foto disponibili. Se hai ottenuto `messages.html`, ripeti l’esportazione in JSON. Per gruppi e canali pubblici, l’esportazione può contenere solo i tuoi messaggi.
+Telegram Desktop esporta una chat in HTML o JSON, non in PDF. WhatsAnalyze crea il PDF dal JSON, con mittente, data e ora di ogni messaggio.
+
+1. Esporta la chat in JSON, con le foto se il PDF deve mostrarle, e comprimi tutta la cartella.
+2. Apri il file nello [strumento PDF](/it/tools/whatsapp-to-pdf/) e scegli la conversazione.
+3. Scegli uno stile, poi salva il PDF o stampalo.
+
+L’anteprima con i primi 100 messaggi è gratuita e il PDF completo è un acquisto una tantum. Viene creato nel tuo browser, quindi i tuoi messaggi non vengono caricati. Per un avvocato o un tribunale usa il [PDF come prova in tribunale](/it/tools/court-evidence/): righe numerate, orari esatti e un’impronta della tua esportazione.
+
+Se hai ottenuto `messages.html`, ripeti l’esportazione in JSON. Per gruppi e canali pubblici, l’esportazione può contenere solo i tuoi messaggi.

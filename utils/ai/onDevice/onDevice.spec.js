@@ -3,6 +3,7 @@ import { detectLanguage, isInLanguage, isInScript } from "./language";
 import { SLICE_LIMITS, pickSlices } from "./slices";
 import {
   checkNote,
+  splitSentences,
   checkSlice,
   echoesInstructions,
   misattributed,
@@ -365,6 +366,25 @@ describe("validate", () => {
     );
     expect(out.about).toBeNull();
     expect(out.issues).toContain("about:first_person");
+  });
+
+  it("splits sentences after . ! ? and keeps the punctuation", () => {
+    expect(splitSentences("Hi. Why?!  Ok…\nNo 3.5 x! ")).toEqual([
+      "Hi.",
+      "Why?!",
+      "Ok…\nNo 3.5 x!",
+      "",
+    ]);
+    expect(
+      checkNote(
+        { note: "A b c d. E f g h. I j k l." },
+        {
+          lang: "en",
+          source: "",
+          aliases: ALIASES,
+        },
+      ).issues,
+    ).toContain("sentences");
   });
 
   it("checks the note on a question", () => {

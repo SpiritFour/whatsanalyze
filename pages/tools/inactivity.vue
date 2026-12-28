@@ -1,9 +1,8 @@
 <template>
   <div class="landing-page">
     <!-- Hero with ToolDropzone Visual Slot -->
-    <LandingHero
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsInactivity.heroEyebrow')"
       :title="t('toolsInactivity.heroTitle')"
       :subtitle="t('toolsInactivity.heroSubtitle')"
       :note="t('toolsInactivity.heroNote')"
@@ -11,7 +10,7 @@
       <div id="dropzone-slot">
         <ToolDropzone @analyzed="onChatAnalyzed" @reset="onReset" />
       </div>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Results Section (Visible when chat is parsed) -->
     <LandingSection
@@ -155,7 +154,7 @@
             <tbody>
               <tr v-for="p in analysis.participants" :key="p.name">
                 <td class="font-bold name-cell">
-                  <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
+                  <span class="avatar-circle">{{ firstLetter(p.name) }}</span>
                   {{ p.name }}
                 </td>
                 <td class="mono-cell">{{ p.timeSinceLastFormatted }}</td>
@@ -278,6 +277,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import {
   type ChatInactivityAnalysis,
@@ -285,6 +285,7 @@ import {
   type ChatAttachment,
 } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { firstLetter } from "~/utils/initials";
 const { t } = useI18n();
 const localePath = useLocalePath();
 

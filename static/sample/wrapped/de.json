@@ -1,0 +1,66 @@
+{
+  "genre": "Eine Komödie mit Taube",
+  "typical": [
+    {
+      "alias": "Leo",
+      "text": "noch eine Folge?"
+    },
+    {
+      "alias": "Emma",
+      "text": "eine. ich hab Frühschicht"
+    },
+    {
+      "alias": "Leo",
+      "text": "klar. eine"
+    },
+    {
+      "alias": "Emma",
+      "text": "es ist 1:40. also, wer war's?"
+    }
+  ],
+  "dictionary": [
+    {
+      "word": "5 Min später",
+      "meaning": "Eine Zeiteinheit. Die Länge schwankt."
+    },
+    {
+      "word": "Moooorgen",
+      "meaning": "Guten Morgen. Je mehr o, desto früher die Schicht."
+    },
+    {
+      "word": "der Laden unten",
+      "meaning": "Da kommt das Essen her, wenn das Kochen schiefgeht."
+    }
+  ],
+  "chapters": [
+    {
+      "when": "Januar",
+      "title": "Der Schlüssel",
+      "text": "Leo überreicht einen Schlüssel. „Mach's nicht komisch.“ Es wird sehr komisch."
+    },
+    {
+      "when": "März",
+      "title": "Die Liste",
+      "text": "Die Flüge nach Lissabon sind gebucht, und es gibt eine Liste nur für Pastéis de Nata."
+    },
+    {
+      "when": "Mai",
+      "title": "Lissabon",
+      "text": "Die Tram fährt senkrecht, und Fotos werden an den Nebensitz geschickt."
+    }
+  ],
+  "powers": [
+    {
+      "alias": "Emma",
+      "emoji": "🌙",
+      "power": "Gute Laune in der Nachtschicht",
+      "weakness": "der Automat, der die Münzen frisst"
+    },
+    {
+      "alias": "Leo",
+      "emoji": "🧠",
+      "power": "Merkt sich alles, was du sagst",
+      "weakness": "die Uhrzeit"
+    }
+  ]
+}

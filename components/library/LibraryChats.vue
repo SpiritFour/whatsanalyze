@@ -158,7 +158,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const library = useLibrary();
 const { chats, ready, openPanel } = library;
-const { name, range, openedAgo } = useSavedChatLabels();
+const { name, range, openedAgo, initials } = useSavedChatLabels();
 const { allTools } = useToolsNav();
 const sharedChat = useSharedChat();
 
@@ -188,17 +188,6 @@ onBeforeUnmount(() => {
   document.removeEventListener("click", closeMenu);
   document.removeEventListener("keydown", closeOnEscape);
 });
-
-/** Up to two letters for a row: the first two people's, or the name's. */
-function initials(chat: SavedChat) {
-  const words = chat.participants.length
-    ? chat.participants.slice(0, 2)
-    : name(chat).split(/\s+/).slice(0, 2);
-  return words
-    .map((word) => [...word.trim()][0] ?? "")
-    .join("")
-    .toUpperCase();
-}
 
 /** Each shown chat's newest share card, looked up once per chat. */
 const pictures = ref<Record<string, string | null>>({});

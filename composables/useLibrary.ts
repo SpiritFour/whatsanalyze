@@ -11,7 +11,9 @@ import {
   analyticsLibrary,
   type LibraryNotKeptReason,
 } from "~/composables/useAnalytics";
+import { firstLetter, initials as nameInitials } from "~/utils/initials";
 import { isAiReport, type AiReport } from "~/utils/ai/report";
+import type { WrappedAiSlides } from "~/functions/src/ai/wrappedSlidesPrompt";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { clearChatSession, loadChatSession } from "~/utils/chatSession";
 import { clearUpload, loadUpload } from "~/utils/uploadStore";
@@ -98,6 +100,20 @@ export interface SavedReading {
   id: string;
   createdAt: number;
   report: AiReport;
+  /** The 👍/👎 given to it, once: then it is never asked again. */
+  rated?: "up" | "down";
+  /** The earlier findings that were sent along when it was made. */
+  builtOn?: string[];
+}
+
+/** One thing known about a saved chat (utils/library/known.js). */
+export interface KnownFact {
+  id: string;
+  text: string;
+  /** Found by a reading, or added by the reader themself. */
+  by: "reading" | "you";
+  readingId: string | null;
+  at: number;
 }
 
 /** A chat to keep: what the parser produced, and the name it was uploaded under. */
@@ -114,6 +130,44 @@ export interface LibrarySettings {
   autoForget: boolean;
 }
 
+/** One thing done with a saved chat, for the hub (utils/library/activity.js). */
+export interface ChatActivity {
+  id: string;
+  kind:
+    | "upload"
+    | "reading"
+    | "coach"
+    | "picture"
+    | "wrapped"
+    | "pdf"
+    | "court"
+    | "visa"
+    | "voice"
+    | "reply"
+    | "texting-first"
+    | "losing-interest";
+  /** When it happened; null where that wasn't kept (an old Wrapped year). */
+  at: number | null;
+  /** upload */
+  first?: boolean;
+  messages?: number;
+  /** upload, and the days a PDF covers */
+  firstDate?: number | null;
+  lastDate?: number | null;
+  /** reading, and the reading a conversation or picture goes with */
+  readingId?: string | null;
+  question?: string | null;
+  ranOn?: "local" | "cloud" | "preview";
+  /** coach: how many questions were asked in it */
+  questions?: number;
+  /** picture */
+  caption?: string | null;
+  /** wrapped */
+  year?: number | null;
+  /** pdf, court, visa: the whole document, not the free preview */
+  full?: boolean;
+}
+
 /** One turn of a coach conversation (components/ai/AiCoach.vue), kept as JSON. */
 export type CoachTurnRecord = Record<string, unknown>;
 
@@ -128,6 +182,8 @@ const READING = "ai-reading";
 const COACH = "coach";
 /** The share picture made of a reading, kept beside it (AiShareReading.vue). */
 const PICTURE = "share-picture";
+/** The AI's cards of a Wrapped, one record per story (utils/wrapped/aiSlides.ts). */
+const WRAPPED_CARDS = "wrapped-cards";
 const DAY = 86_400_000;
 /** The tab's active chat: which saved chat a reload in this tab reopens. */
 const ACTIVE_KEY = "whatsanalyze_library_active";
@@ -590,10 +646,48 @@ export function useLibrary() {
   const setLastTool = (id: string, path: string) =>
     update(id, { lastTool: path });
 
+  /**
+   * Note that a tool made something from a chat, for the hub: the tool and a
+   * few plain facts, never the result's content. Nothing for a chat that is
+   * not saved, which the sample never is.
+   */
+  async function recordActivity(
+    chat: string | ChatMessage[] | null | undefined,
+    tool: ChatActivity["kind"],
+    detail: Record<string, string | number | null> = {},
+  ) {
+    try {
+      const id = typeof chat === "string" ? chat : await savedIdFor(chat);
+      if (!id) return;
+      await (
+        await library()
+      ).recordActivity(id, tool, detail, { now: Date.now() });
+    } catch (error) {
+      console.warn("Could not note what was made:", error);
+    }
+  }
+
   async function markWrapped(id: string, year: number) {
+    void recordActivity(id, "wrapped", { year });
     const chat = chatById(id);
     if (!chat || chat.wrappedYears?.includes(year)) return;
     await update(id, { wrappedYears: [...(chat.wrappedYears ?? []), year] });
+  }
+
+  /**
+   * Everything done with a saved chat, newest first: its uploads, readings,
+   * coach conversations, share pictures and Wrapped years.
+   */
+  async function activity(id: string): Promise<ChatActivity[]> {
+    const chat = chatById(id);
+    if (!chat) return [];
+    try {
+      const lib = await library();
+      return lib.chatActivity(chat, await lib.listArtifacts(id));
+    } catch (error) {
+      console.warn("Could not read what the chat keeps:", error);
+      return [];
+    }
   }
 
   /** A saved chat's AI readings, newest first, each as it was shown. */
@@ -606,6 +700,8 @@ export function useLibrary() {
           id: artifact.id,
           createdAt: artifact.createdAt,
           report: artifact.data.report,
+          rated: artifact.data.rated,
+          builtOn: artifact.data.builtOn,
         }));
     } catch (error) {
       console.warn("Could not read the saved readings:", error);
@@ -616,6 +712,7 @@ export function useLibrary() {
   async function addReading(
     id: string,
     report: AiReport,
+    builtOn?: string[],
   ): Promise<SavedReading | null> {
     try {
       const artifact = await (
@@ -623,7 +720,7 @@ export function useLibrary() {
       ).addArtifact(
         id,
         READING,
-        { report: plain(report) },
+        { report: plain(report), ...(builtOn?.length ? { builtOn } : {}) },
         { now: Date.now() },
       );
       return artifact
@@ -631,11 +728,61 @@ export function useLibrary() {
             id: artifact.id,
             createdAt: artifact.createdAt,
             report: artifact.data.report,
+            builtOn: artifact.data.builtOn,
           }
         : null;
     } catch (error) {
       console.warn("Could not keep the reading:", error);
       return null;
+    }
+  }
+
+  /**
+   * What is known about a saved chat, newest first: what its readings found,
+   * minus what the reader removed. Readings not gone through yet are
+   * harvested here, so it is current whenever it is asked for.
+   */
+  async function known(id: string): Promise<KnownFact[]> {
+    try {
+      const lib = await library();
+      const [kept] = await lib.listArtifacts(id, lib.KNOWN);
+      const data = lib.mergeKnown(kept?.data, await readings(id));
+      if (data !== kept?.data && (kept || data.seen.length)) {
+        await lib.keepArtifact(id, lib.KNOWN, null, data, { now: Date.now() });
+      }
+      return data.facts;
+    } catch (error) {
+      console.warn("Could not read what is known about the chat:", error);
+      return [];
+    }
+  }
+
+  /** Reword a known fact, or remove it for good with `text` null. */
+  async function changeKnown(id: string, factId: string, text: string | null) {
+    try {
+      const lib = await library();
+      const [kept] = await lib.listArtifacts(id, lib.KNOWN);
+      if (!kept) return;
+      await lib.keepArtifact(
+        id,
+        lib.KNOWN,
+        null,
+        text === null
+          ? lib.withoutFact(kept.data, factId)
+          : lib.withFactText(kept.data, factId, text),
+        { now: Date.now() },
+      );
+    } catch (error) {
+      console.warn("Could not change what is known about the chat:", error);
+    }
+  }
+
+  /** Keep the vote on a saved reading, so it is never asked again. */
+  async function rateReading(readingId: string, rating: "up" | "down") {
+    try {
+      await (await library()).updateArtifactData(readingId, { rated: rating });
+    } catch (error) {
+      console.warn("Could not keep the rating:", error);
     }
   }
 
@@ -725,6 +872,42 @@ export function useLibrary() {
       });
     } catch (error) {
       console.warn("Could not keep the share picture:", error);
+    }
+  }
+
+  /** The AI's cards written before for this chat's Wrapped, or null. */
+  async function wrappedCards(
+    messages: ChatMessage[],
+    story: string,
+  ): Promise<WrappedAiSlides | null> {
+    const id = await savedIdFor(messages);
+    if (!id) return null;
+    try {
+      const found = (
+        await (await library()).listArtifacts(id, WRAPPED_CARDS)
+      ).find((artifact: any) => artifact.ref === story);
+      return found?.data ?? null;
+    } catch (error) {
+      console.warn("Could not read the Wrapped cards:", error);
+      return null;
+    }
+  }
+
+  async function keepWrappedCards(
+    messages: ChatMessage[],
+    story: string,
+    cards: WrappedAiSlides,
+  ) {
+    const id = await savedIdFor(messages);
+    if (!id) return;
+    try {
+      await (
+        await library()
+      ).keepArtifact(id, WRAPPED_CARDS, story, plain(cards), {
+        now: Date.now(),
+      });
+    } catch (error) {
+      console.warn("Could not keep the Wrapped cards:", error);
     }
   }
 
@@ -891,13 +1074,20 @@ export function useLibrary() {
     setMe,
     setLastTool,
     markWrapped,
+    recordActivity,
+    activity,
     readings,
     addReading,
+    known,
+    changeKnown,
+    rateReading,
     coachTurns,
     keepCoachTurns,
     sharePicture,
     keepSharePicture,
     latestSharePicture,
+    wrappedCards,
+    keepWrappedCards,
     dontKeep,
     forget,
     forgetEverything,
@@ -937,7 +1127,13 @@ export function useSavedChatLabels() {
 
   const name = (chat: SavedChat) => chat.title || people(chat, 2);
 
-  const range = (chat: SavedChat) => {
+  /** Up to two letters for an avatar: the first two people's, or the name's. */
+  const initials = (chat: SavedChat) =>
+    chat.participants.length
+      ? chat.participants.slice(0, 2).map(firstLetter).join("").toUpperCase()
+      : nameInitials(name(chat));
+
+  const range = (chat: Pick<SavedChat, "firstDate" | "lastDate">) => {
     if (!chat.firstDate || !chat.lastDate) return "";
     const format = new Intl.DateTimeFormat(locale.value, {
       month: "short",
@@ -950,19 +1146,21 @@ export function useSavedChatLabels() {
       : `${format.format(from)} – ${format.format(to)}`;
   };
 
-  const openedAgo = (chat: SavedChat, now = Date.now()) => {
-    const days = Math.max(0, Math.floor((now - chat.lastOpenedAt) / DAY));
+  /** "today", "3 days ago", "2 months ago". */
+  const ago = (time: number, now = Date.now()) => {
+    const days = Math.max(0, Math.floor((now - time) / DAY));
     const relative = new Intl.RelativeTimeFormat(locale.value, {
       numeric: "auto",
     });
-    const time =
-      days < 30
-        ? relative.format(-days, "day")
-        : days < 365
-          ? relative.format(-Math.floor(days / 30), "month")
-          : relative.format(-Math.floor(days / 365), "year");
-    return t("library.openedAgo", { time });
+    return days < 30
+      ? relative.format(-days, "day")
+      : days < 365
+        ? relative.format(-Math.floor(days / 30), "month")
+        : relative.format(-Math.floor(days / 365), "year");
   };
 
-  return { name, people, range, openedAgo };
+  const openedAgo = (chat: SavedChat, now = Date.now()) =>
+    t("library.openedAgo", { time: ago(chat.lastOpenedAt, now) });
+
+  return { name, people, range, ago, openedAgo, initials };
 }

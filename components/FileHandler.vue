@@ -3,18 +3,22 @@
        (components/ChatUploadBox.vue), read here into a chat for the page. -->
   <div class="file-handler">
     <ChatUploadBox
+      ref="box"
       input-id="uploadmytextfile"
       multiple
       :surface="source"
       library-source="home_list"
+      :exclude-chat-id="excludeChatId"
       :loading="processing || !!sampleRequest"
       :offer-sample="offerSample"
       :error="errorText"
       :error-html="wrongFile"
+      :problem="problem"
       :messenger="messengerId"
       @files="processFileList"
       @sample="loadSample"
       @open="openSaved"
+      @dismiss="$emit('flow_closed')"
     >
       <template #loading>
         <span v-if="sampleRequest">{{ $t("preparingAnalysis") }}</span>
@@ -28,6 +32,7 @@
 <script>
 import { analyticsChat, analyticsTools } from "~/composables/useAnalytics";
 import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
+import { useChatUpdate } from "~/composables/useChatUpdate";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
@@ -37,6 +42,13 @@ import {
   parseSharedFiles,
 } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import { participantMessages } from "~/utils/utils";
+import {
+  describeFileForAnalytics,
+  firstLineShape,
+  withRecognizedName,
+} from "~/utils/fileKind";
+import { wrongFileOf } from "~/utils/wrongFile";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import {
   chatMessenger,
@@ -48,6 +60,10 @@ import {
   saveUpload,
 } from "~/utils/uploadStore";
 
+// No files came with a share into the installed app. (Also the analytics
+// error code, as it has always been.)
+const SHARED_FILE_MISSING = "_undefined_shared_file";
+
 export default {
   name: "FileHandler",
   props: {
@@ -57,18 +73,26 @@ export default {
     // The app picked on the landing page (SUPPORTED_MESSENGERS), for the
     // export help. WhatsApp when not given.
     messenger: { type: Object, default: null },
+    // A saved chat to leave out of the box's list.
+    excludeChatId: { type: String, default: null },
   },
   // new_messages: an upload, read. open: a saved chat, opened. Both carry
   // `me`, the visitor's answer to "Which one is you?".
   // "me": the reader's answer to "Which one is you?", after the chat is up.
-  emits: ["new_messages", "hide_explanation", "open", "me"],
+  emits: ["new_messages", "hide_explanation", "open", "me", "flow_closed"],
   setup() {
-    return { library: useLibrary(), whoAreYou: useWhoAreYou() };
+    return {
+      library: useLibrary(),
+      whoAreYou: useWhoAreYou(),
+      chatUpdate: useChatUpdate(),
+    };
   },
   data() {
     return {
       wrongFile: false,
       fileErrorKey: "fileWrong",
+      // What was picked instead of a chat, where it shows (utils/wrongFile.js).
+      problem: null,
       processing: false,
       isSuccess: false,
       sampleRequest: null,
@@ -88,6 +112,10 @@ export default {
     this.sampleRequest?.abort();
   },
   methods: {
+    /** The upload flow, as "Analyze your chat now" opens it. */
+    chooseFile() {
+      this.$refs.box?.chooseFile();
+    },
     async loadSample() {
       const request = new AbortController();
       this.sampleRequest = request;
@@ -119,6 +147,20 @@ export default {
       }
     },
     /**
+     * A chat shared into the installed app (pages/pwa-results.vue): the box
+     * shows it is busy while the service worker hands the files over, so the
+     * visitor never sees an empty upload box in between.
+     */
+    async receiveShared(filesPromise) {
+      this.processing = true;
+      this.wrongFile = false;
+      this.problem = null;
+      const files = await filesPromise.catch(() => []);
+      // Why none came, if none did (utils/shareTarget.js), for analytics.
+      this.shareMissingReason = files.reason ?? null;
+      return this.processFileList(files, true);
+    },
+    /**
      * Parsing happens in composables/useChatTool, which is also what the
      * /tools pages use — one answer to what a WhatsApp export contains,
      * whichever box the file was dropped into.
@@ -128,6 +170,11 @@ export default {
     async processFileList(fileList, how = "picker") {
       const files = Array.from(fileList || []);
       const shared = how === true;
+      // Android often hands over an export without its name's ending or a
+      // type; named by its content, it counts and saves as what it is.
+      if (files.length === 1) files[0] = await withRecognizedName(files[0]);
+      this.pickedFile = files.length === 1 ? files[0] : null;
+      this.pickedHow = shared ? "share" : how;
 
       this.sampleRequest?.abort();
       this.sampleRequest = null;
@@ -135,9 +182,15 @@ export default {
       this.processing = true;
       this.isSuccess = false;
       this.wrongFile = false;
+      this.problem = null;
       this.fileErrorKey = "fileWrong";
 
-      if (!files.length) return this.showErrorMessage("_undefined_shared_file");
+      if (!files.length) {
+        return this.showErrorMessage(
+          SHARED_FILE_MISSING,
+          this.shareMissingReason ?? undefined,
+        );
+      }
 
       const multiple = shared || files.length > 1;
       if (!multiple) {
@@ -148,15 +201,21 @@ export default {
       }
 
       try {
-        const chatObject = multiple
+        const parsed = multiple
           ? await parseSharedFiles(files)
           : await parseChatFile(files[0]);
+        // Not a chat export: say so, instead of an empty analysis.
+        if (!participantMessages(parsed.messages).length) {
+          throw new Error("no_messages");
+        }
+        // A newer export of a saved chat: asked whether to add it to that
+        // chat, which is then the chat shown and kept.
+        const origin = shared ? "share_target" : this.source;
+        const chatObject = await this.chatUpdate.offer(parsed, origin);
         // Saved on this device by default. Started before the page is handed
         // the chat, so anything there that asks whether it is saved waits for
         // the answer instead of seeing an unsaved chat.
-        const saving = this.library.keep(chatObject, {
-          source: shared ? "share_target" : this.source,
-        });
+        const saving = this.library.keep(chatObject, { source: origin });
         // Keep the media available when the tab returns from checkout.
         if (chatObject.messenger && chatObject.messenger !== "whatsapp") {
           await saveSelectedMedia(
@@ -189,11 +248,13 @@ export default {
           return;
         }
         console.error("Chat parsing failed", error);
-        this.showErrorMessage(error?.message);
+        this.problem = await wrongFileOf(error, files);
+        this.showErrorMessage(error?.message, this.problem?.kind);
       }
     },
 
     updateMessages(chatObject) {
+      this.pickedFile = null;
       this.$emit("new_messages", chatObject);
       this.$emit("hide_explanation", true);
       this.processing = false;
@@ -222,18 +283,40 @@ export default {
       }
     },
 
-    showErrorMessage(text = undefined) {
+    // `reason`: what analytics gets to say why (what was picked, why a share
+    // brought nothing). A text file with no messages sends its first line's
+    // shape instead.
+    showErrorMessage(text = undefined, reason = undefined) {
       this.wrongFile = true;
       this.fileErrorKey =
-        text === META_JSON_REQUIRED
-          ? "metaJsonRequired"
-          : text === TELEGRAM_JSON_REQUIRED
-            ? "telegramJsonRequired"
-            : "fileWrong";
+        text === SHARED_FILE_MISSING
+          ? "shareTargetMissing"
+          : text === META_JSON_REQUIRED
+            ? "metaJsonRequired"
+            : text === TELEGRAM_JSON_REQUIRED
+              ? "telegramJsonRequired"
+              : "fileWrong";
       this.processing = false;
       this.isSuccess = false;
       const errorCode = text ? String(text).replace(/\s+/g, "_") : "unknown";
-      analyticsChat.parsedError(errorCode);
+      // What kind of file failed (never its name), to tell a format we can't
+      // read from a file that is no chat.
+      const picked = this.pickedFile;
+      const from = this.pickedHow ?? undefined;
+      this.pickedFile = null;
+      this.pickedHow = null;
+      // A text file with no messages: its first line's shape, never its
+      // words, to see which date format we don't read yet.
+      Promise.all([
+        describeFileForAnalytics(picked),
+        text === "no_messages" && picked && !isZipFile(picked)
+          ? firstLineShape(picked)
+          : reason,
+      ])
+        .catch(() => [undefined, reason])
+        .then(([fileType, why]) =>
+          analyticsChat.parsedError(errorCode, fileType, { from, reason: why }),
+        );
     },
   },
 };

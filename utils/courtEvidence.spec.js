@@ -164,6 +164,16 @@ describe("buildMonthlyCounts", () => {
   it("returns no months for a chat without participant messages", () => {
     expect(buildMonthlyCounts([], []).months).toEqual([]);
   });
+
+  it("counts a contact called constructor, also in a month without a message", () => {
+    const from = (month) => ({
+      author: "constructor",
+      message: "hi",
+      date: new Date(2026, month, 5, 10),
+    });
+    const { months } = buildMonthlyCounts([from(0), from(2)], ["constructor"]);
+    expect(months.map((m) => m.total)).toEqual([1, 0, 1]);
+  });
 });
 
 describe("buildRoster", () => {

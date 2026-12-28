@@ -91,6 +91,27 @@ the result. Changing a padding is a CSS edit, not an offset recalculation.
   measuring pass drops anything outside an `overflow: hidden` ancestor. That is
   how the court sender column stops at three lines.
 
+### Other scripts
+
+`scriptFonts.ts` loads fonts for the letters the default font lacks (built by
+`scripts/build-pdf-script-fonts.mjs` into `static/pdf-fonts/`), only for a chat
+that has such letters.
+
+- **Shaping.** Thai, Hindi and Arabic are shaped by HarfBuzz (`shaper.ts`) and
+  drawn glyph by glyph. A letter's joined forms map back to the letter, so the
+  text can be copied; what no single letter stands for carries an ActualText.
+- **Direction.** `bidi.js` runs the Unicode Bidirectional Algorithm (`bidi-js`,
+  loaded only for a chat with right-to-left letters) over each paragraph, and
+  `measure.ts` measures every stretch that runs one way on its own.
+- **Bold.** The default font's bold weight lacks Cyrillic, Greek, many Latin
+  letters and €. Those are drawn from the regular outlines with a stroke
+  (`BOLD_FALLBACK`, the list is `boldGap.ts`).
+- **Names.** A name no font can draw is printed in plain letters, without its
+  ornaments, or as "Person 2" (`printedNames.js`). The preview, the charts and
+  the court transcript use the same names, and the dialog lists them before
+  anyone pays. The court transcript's roster also gives the code points of the
+  name as exported.
+
 ### Emoji artwork
 
 Emoji are substituted with `<img>` elements *before* layout, so the line breaker
@@ -339,13 +360,25 @@ compressed.
   finds nothing. Emitting invisible text behind them was considered and dropped:
   the embedded font has no emoji glyphs, so the extracted characters would be
   wrong, and corrupt search results are worse than absent ones.
-- **Font coverage.** The bundled Helvetica does not cover every script. Where a
-  glyph is missing the browser falls back to another font for layout while
-  jsPDF draws its own, so a non-Latin *word* can render wrong. Because
-  positions are measured per word, the damage stays inside that word instead of
-  shifting the line. The old pipeline drew tofu for the same input.
+- **Font coverage.** Letters neither the default font nor the script fonts
+  have (Ethiopic, Tamil, Cherokee, …) can't be printed. `scriptGap.js` finds a
+  chat with too many of them, and the PDF isn't offered for it.
+- **Copying Arabic.** PDF readers put right-to-left text back in reading order
+  themselves, and not all of them do it well.
 - **Charts are raster.** They are snapshots of `<canvas>` elements, so they
   cannot be anything else.
+
+## Example pictures
+
+The pages of a PDF shown on the site (the landing pages, the tool, the PDF
+dialog, the export guide, the home page's PDF card and the tool's link
+preview) are printed by the site itself, from its sample chat. After changing
+the PDF's look, make them again:
+
+```bash
+pnpm build:e2e && pnpm serve:e2e        # in one terminal
+node scripts/pdf-example/generate.mjs   # needs pdftoppm (poppler)
+```
 
 ## Testing
 

@@ -46,7 +46,7 @@
         </p>
 
         <!-- The styled chat PDF has its live preview right above, so the
-             example of the chart-style PDF would only mislead there. -->
+             example pages would only distract there. -->
         <img
           v-if="!court && !chatView && !scriptGap"
           :src="pdfExampleImage"
@@ -125,6 +125,14 @@
             </dd>
           </template>
         </dl>
+        <!-- Before anyone pays: names with letters no PDF font has. -->
+        <p
+          v-if="printedNamesList"
+          class="m-0 mt-4 text-sm text-wa-ink-muted"
+          data-pdf-printed-names
+        >
+          {{ $t("pdfScript.names", { names: printedNamesList }) }}
+        </p>
         <!-- Before anyone pays: a chat exported without media gives a PDF
              that can list its photos but not show them. -->
         <p
@@ -789,7 +797,7 @@
 // renders this component on the server, which 500s the whole prerender.
 import { messageAttachments } from "~/utils/messageAttachments";
 import FileSaver from "file-saver";
-import { toRaw } from "vue";
+import { markRaw, toRaw } from "vue";
 import {
   analyticsChat,
   analyticsEcommerce,
@@ -822,13 +830,19 @@ import {
   printInFrame,
   removePrintFrame,
 } from "~/utils/pdf/printPdf";
-import { isPremiumDesign } from "~/utils/pdf/chatDesign";
-import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
+import { hasCustomCover, isPremiumDesign } from "~/utils/pdf/chatDesign";
+import { Chat } from "~/utils/transformChatData";
+import {
+  pdfPrintedNames,
+  pdfScriptGap,
+  withPrintedNames,
+} from "~/utils/pdf/pdfScriptGap";
 import { scriptNames } from "~/utils/pdf/scriptGap";
 import { chatMessenger, chatMessengerName } from "~/utils/messengers/supported";
 import { chatPdfLabels, chatTitleFor } from "~/utils/pdf/chatLabels";
 import { normalizeChatViewOptions } from "~/utils/pdf/chatStyles";
 import { filterChatMessages } from "~/utils/pdf/chatView";
+import { useLibrary } from "~/composables/useLibrary";
 import {
   chooseVoiceModel,
   countVoiceMessages,
@@ -884,6 +898,7 @@ export default {
       subscribeLink: useSubscribeLink(),
       localePath: useLocalePath(),
       sharedChat: useSharedChat(),
+      library: useLibrary(),
       baseUrl: useRuntimeConfig().public.baseUrl,
       pdfExampleImage,
       analyticsEcommerce,
@@ -1129,18 +1144,32 @@ export default {
         time: this.voiceDurationText(Math.max(10, this.voiceSeconds * pace)),
       });
     },
+    /** Where this section is, for analytics. */
+    pdfPlace() {
+      if (this.court) return "court";
+      return this.chatView ? "pdf_tool" : "analyzer";
+    },
     /** What a full download is reported as. */
     fullFileType() {
       if (this.chatView) return "pdf_full_chat";
       return this.court ? "pdf_full_court" : "pdf_full";
     },
     fileName() {
-      if (this.chatView) {
-        // a file name, not a path: no slashes from a group's name
-        const title = String(this.chatView.title).replace(/[\\/:*?"<>|]/g, "-");
-        return `${chatMessengerName(toRaw(this.chat))} Chat - ${title.trim()}.pdf`;
+      if (this.court) {
+        return `WhatsAnalyze Court Transcript - ${String(this.ego).trim()}.pdf`;
       }
-      return `${this.court ? "WhatsAnalyze Court Transcript" : "WhatsAnalyze"} - ${String(this.ego).trim()}.pdf`;
+      // Named after the chat, like its cover: the other person or the group.
+      const participants = Object.keys(toRaw(this.chat).personColorMap || {});
+      const title =
+        this.chatView?.title ??
+        chatTitleFor(participants, this.ego, this.printedNames);
+      // a file name, not a path: no slashes from a group's name
+      const safe = String(title)
+        .replace(/[\\/:*?"<>|]/g, "-")
+        .trim();
+      return this.chatView
+        ? `${chatMessengerName(toRaw(this.chat))} Chat - ${safe}.pdf`
+        : `WhatsAnalyze - ${safe}.pdf`;
     },
     /** Identifies the chat on screen, to tie a single payment to it. */
     currentChatFingerprint() {
@@ -1157,6 +1186,32 @@ export default {
      */
     scriptGap() {
       return pdfScriptGap(this.chat);
+    },
+    /** Names the PDF prints differently (utils/pdf/printedNames.js). */
+    printedNames() {
+      return pdfPrintedNames(
+        this.chat,
+        // the court transcript is in English
+        this.court ? "Person" : this.$t("person"),
+      );
+    },
+    /** The chat for the PDF's charts, with its people named as in the PDF. */
+    chartsChat() {
+      const chat = toRaw(this.chat);
+      const messages = withPrintedNames(chat.chatObject, this.printedNames);
+      return messages === chat.chatObject ? chat : markRaw(new Chat(messages));
+    },
+    /** The first few of them, "𝓢𝓪𝓻𝓪𝓱 → Sarah", said before anyone pays. */
+    printedNamesList() {
+      const changed = Object.entries(this.printedNames);
+      const shown = changed
+        .slice(0, 5)
+        // Isolated, so an Arabic name doesn't turn the arrow's sides around.
+        .map(
+          ([name, printed]) => `\u2068${name}\u2069 → \u2068${printed}\u2069`,
+        )
+        .join(", ");
+      return changed.length > 5 ? `${shown} +${changed.length - 5}` : shown;
     },
     /** "Japanese and Korean", in the reader's language; "" if unnamed. */
     scriptGapLanguages() {
@@ -1262,7 +1317,7 @@ export default {
         if (this.scriptGapTracked === fingerprint) return;
         this.scriptGapTracked = fingerprint;
         analyticsChat.pdfScriptUnsupported(
-          this.court ? "court" : this.chatView ? "pdf_tool" : "analyzer",
+          this.pdfPlace,
           gap.scripts,
           chatMessenger(toRaw(this.chat)),
         );
@@ -1427,7 +1482,8 @@ export default {
       // a second tap on iPhone hands over the PDF, it starts no new one
       const handOver = this.saveReady === "sample";
       this.downloadSample();
-      if (!handOver) analyticsChat.download("pdf_sample");
+      if (!handOver)
+        analyticsChat.download("pdf_sample", undefined, this.pdfPlace);
     },
     /**
      * The full PDF, from its buttons: a chat with voice messages that have
@@ -1518,6 +1574,12 @@ export default {
           onPlan: (ready) => (running = ready),
         });
         this.voiceSeconds = null;
+        if (this.voiceResult.transcribed) {
+          void this.library.recordActivity(
+            toRaw(this.chat).chatObject,
+            "voice",
+          );
+        }
         analyticsTools.voiceTranscribe("finished", {
           transcribed: this.voiceResult.transcribed,
           failed: this.voiceResult.failed,
@@ -1579,7 +1641,8 @@ export default {
     },
     /** Resolves to whether the PDF was made and handed to the browser. */
     downloadFull() {
-      if (this.saveReady !== "full") analyticsChat.download(this.fullFileType);
+      if (this.saveReady !== "full")
+        analyticsChat.download(this.fullFileType, undefined, this.pdfPlace);
       this.showDownloadPopup = false;
       return this.download(false);
     },
@@ -1647,6 +1710,7 @@ export default {
               attachments,
               options: { ...view.options },
               title: view.title,
+              names: view.names,
               labels: view.labels,
               locale: view.locale,
               assets: view.currentAssets
@@ -1668,6 +1732,7 @@ export default {
               onProgress,
               paper: this.courtPaper,
             });
+        if (blob) this.recordPdf(chat, view, isSample);
         return this.isUnmounted ? null : blob;
       } catch (error) {
         this.pdfErrorHandler(error);
@@ -1678,6 +1743,28 @@ export default {
         this.phase = null;
         this.progress = 0;
       }
+    },
+    /** For the hub: which document was made, and the days it covers. */
+    recordPdf(chat, view, isSample) {
+      const messages = chat.chatObject || [];
+      const printed = view
+        ? filterChatMessages(
+            messages,
+            view.options,
+            Object.keys(chat.personColorMap || {}),
+          )
+        : messages;
+      const day = (message) => (message ? +new Date(message.date) : null);
+      const tool = !this.court
+        ? "pdf"
+        : this.$route.path.includes("proof-of-relationship")
+          ? "visa"
+          : "court";
+      void this.library.recordActivity(messages, tool, {
+        version: isSample ? "preview" : "full",
+        firstDate: day(printed[0]),
+        lastDate: day(printed.at(-1)),
+      });
     },
     /**
      * Makes the PDF and saves it. `button` is the one tapped, "full" or
@@ -1692,13 +1779,16 @@ export default {
     async download(isSample = false, button = isSample ? "sample" : "full") {
       if (this.saveReady === button && this.saveBlob) {
         // Straight from the tap: anything awaited first loses it.
+        analyticsChat.pdfHandedOver(this.pdfFileType, this.pdfPlace);
         await openPreparedPdf(this.saveBlob, this.saveUrl, this.fileName);
         return true;
       }
       if (this.isLoading) return false;
       this.pdfFileType = isSample ? "pdf_sample" : this.fullFileType;
+      const startedAt = performance.now();
       const blob = await this.buildPdf(isSample, button);
       if (!blob) return false;
+      const durationMs = performance.now() - startedAt;
       if (isIOS()) {
         this.releaseSave();
         this.saveBlob = blob;
@@ -1708,17 +1798,27 @@ export default {
         FileSaver.saveAs(blob, this.fileName);
       }
       // file_download fires when the build starts; this proves it finished
+      const printed = this.chatView?.options;
       analyticsChat.pdfGenerated(
         this.pdfFileType,
-        this.chatView
+        printed
           ? {
-              style: this.chatView.options.style,
-              font: this.chatView.options.font,
-              paper: this.chatView.options.paper,
+              style: printed.style,
+              font: printed.font,
+              paper: printed.paper,
               // what was printed: Pro parts only with full access
-              pro: isPremiumDesign(this.chatView.options),
+              pro: isPremiumDesign(printed),
+              background:
+                printed.wallpaper.kind === "pattern"
+                  ? printed.wallpaper.pattern
+                  : printed.wallpaper.kind,
+              book: printed.book,
+              customCover: hasCustomCover(printed),
+              avatars: printed.avatars.length > 0,
+              analysis: printed.analysis,
             }
           : undefined,
+        { where: this.pdfPlace, durationMs },
       );
       return true;
     },
@@ -1729,7 +1829,7 @@ export default {
      */
     async printPdf() {
       if (this.printReady && this.printBlob) {
-        analyticsTools.pdfPrint(this.hasFullAccess);
+        analyticsTools.pdfPrint(this.hasFullAccess, this.pdfPlace);
         await openPreparedPdf(this.printBlob, this.printUrl, this.fileName);
         return;
       }
@@ -1742,7 +1842,7 @@ export default {
         this.printBlob = blob;
         this.printReady = true;
       } else {
-        analyticsTools.pdfPrint(this.hasFullAccess);
+        analyticsTools.pdfPrint(this.hasFullAccess, this.pdfPlace);
         printInFrame(this.printUrl);
       }
     },
@@ -1775,7 +1875,8 @@ export default {
       const participants = Object.keys(chat.personColorMap || {});
       const facts = {
         participants,
-        title: chatTitleFor(participants, this.ego),
+        names: this.printedNames,
+        title: chatTitleFor(participants, this.ego, this.printedNames),
         messages: filterChatMessages(chat.chatObject, options, participants),
         app: chatMessengerName(chat),
       };
@@ -1794,6 +1895,7 @@ export default {
       return {
         options,
         title: facts.title,
+        names: facts.names,
         locale,
         labels: (printed, total) =>
           chatPdfLabels(context, facts, options, printed, total),
@@ -1810,7 +1912,7 @@ export default {
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
           this.warmObserver.disconnect();
-          this.$refs.analyticsCapture?.warm(toRaw(this.chat));
+          this.$refs.analyticsCapture?.warm(this.chartsChat);
         },
         { rootMargin: "600px 0px" },
       );
@@ -1820,7 +1922,7 @@ export default {
     async captureAnalytics(options) {
       return (
         (await this.$refs.analyticsCapture?.capture({
-          chat: toRaw(this.chat),
+          chat: this.chartsChat,
           background: resolveStyle(options).page,
         })) ?? []
       );
@@ -1839,6 +1941,12 @@ export default {
     },
     pdfErrorHandler(error) {
       console.error("PDF generation failed", error);
+      analyticsChat.pdfFailed({
+        where: this.pdfPlace,
+        job: this.job,
+        step: this.phase,
+        reason: error?.name || "unknown",
+      });
       this.$sentry?.captureException(error);
     },
   },

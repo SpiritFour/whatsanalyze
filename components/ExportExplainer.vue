@@ -153,12 +153,15 @@ import { scrollTo } from "~/utils/scroll";
 let apple = () => false;
 
 if (import.meta.client) {
+  // The phone's own system first, by its user agent; a computer gets the
+  // iPhone steps on a Mac and the Android ones elsewhere.
   apple = () => {
-    return (
-      navigator.platform.toLowerCase().includes("ios") ||
-      navigator.platform.toLowerCase().includes("iphone") ||
-      navigator.platform.toLowerCase().includes("ipad") ||
-      navigator.platform.toLowerCase().includes("mac")
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("android")) return false;
+    if (/iphone|ipad|ipod/.test(ua)) return true;
+    const platform = navigator.platform.toLowerCase();
+    return ["ios", "iphone", "ipad", "mac"].some((name) =>
+      platform.includes(name),
     );
   };
 }

@@ -1,0 +1,66 @@
+{
+  "genre": "Una commedia con piccione",
+  "typical": [
+    {
+      "alias": "Leo",
+      "text": "un altro episodio?"
+    },
+    {
+      "alias": "Emma",
+      "text": "uno. attacco presto"
+    },
+    {
+      "alias": "Leo",
+      "text": "ovvio. uno"
+    },
+    {
+      "alias": "Emma",
+      "text": "è l'1:40. allora, chi è stato?"
+    }
+  ],
+  "dictionary": [
+    {
+      "word": "5 min di ritardo",
+      "meaning": "Un'unità di tempo. La durata varia."
+    },
+    {
+      "word": "buongiornooo",
+      "meaning": "Buongiorno. Più “o” ci sono, prima inizia il turno."
+    },
+    {
+      "word": "il posto qui sotto",
+      "meaning": "Da dove arriva la cena quando cucinare va male."
+    }
+  ],
+  "chapters": [
+    {
+      "when": "Gennaio",
+      "title": "La chiave",
+      "text": "Leo consegna una chiave. “Non farla strana.” Diventa molto strana."
+    },
+    {
+      "when": "Marzo",
+      "title": "La lista",
+      "text": "I voli per Lisbona sono prenotati, e c'è una lista solo per i pastéis de nata."
+    },
+    {
+      "when": "Maggio",
+      "title": "Lisbona",
+      "text": "Il tram sale in verticale, e le foto vengono mandate al posto accanto."
+    }
+  ],
+  "powers": [
+    {
+      "alias": "Emma",
+      "emoji": "🌙",
+      "power": "Buonumore nel turno di notte",
+      "weakness": "il distributore che mangia le monete"
+    },
+    {
+      "alias": "Leo",
+      "emoji": "🧠",
+      "power": "Ricorda tutto quello che dici",
+      "weakness": "che ore sono"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ export default {
     ],
     meta: [
       "Ouvrez l’Espace Comptes dans {messenger}, puis Vos informations et autorisations → Exporter vos informations.",
-      "Sélectionnez votre profil {messenger}, exportez sur votre appareil et choisissez Messages, les dates et le format JSON.",
+      "Sélectionnez votre profil {messenger}, exportez sur votre appareil et choisissez Messages, les dates et le format JSON, pas HTML.",
       "Ouvrez le ZIP téléchargé et choisissez une conversation. Conservez le ZIP et ses dossiers pour les photos et l’audio.",
     ],
     line: [

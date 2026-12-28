@@ -5,17 +5,20 @@
         <img
           alt="WhatsAnalyze logo"
           class="site-header__logo"
-          src="~/assets/whatsanalyze-logo-white.png"
+          src="/whatsanalyze.svg"
         />
         <span class="site-header__wordmark">WhatsAnalyze</span>
       </NuxtLink>
 
       <nav class="site-header__nav" aria-label="Products">
         <NuxtLink
-          v-for="product in otherProducts"
-          :key="product.to"
+          v-for="product in products"
+          :key="product.key"
           :to="product.to"
           class="site-header__link site-header__link--product"
+          :class="{ 'site-header__link--current': product.current }"
+          :aria-current="product.current ? 'page' : undefined"
+          :data-product="product.key"
         >
           <AppIcon :name="product.icon" size="16" />
           {{ product.label }}
@@ -36,9 +39,6 @@
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <!-- Chats saved on this device, and "Forget everything", one tap
-             away on every page (docs/saved-chats.md, "Safety"). Only for a
-             visitor who has some, so only ever in the browser. -->
         <ClientOnly>
           <!-- A subscriber sees at a glance, on every width, that Pro is on.
                The state lives in localStorage, so only in the browser. -->
@@ -47,29 +47,45 @@
             :to="localePath('/subscribe')"
             class="site-header__pro"
             data-testid="header-subscription-active"
-            :aria-label="$t('nav.subscriptionActive')"
-            :title="$t('nav.subscriptionActive')"
+            :aria-label="$t('nav.subscriptionActive', { plan })"
+            :title="$t('nav.subscriptionActive', { plan })"
           >
             <AppIcon name="mdi-check-decagram" size="18" />
             <span class="site-header__pro-label">{{
-              $t("nav.subscriptionActive")
+              $t("nav.subscriptionActive", { plan })
             }}</span>
           </NuxtLink>
-          <button
+          <!-- The hub (pages/chats.vue): every saved chat, what was done with
+               it, and how to forget it. Only for a visitor who has some, so
+               only ever in the browser. -->
+          <NuxtLink
             v-if="savedChats.length"
-            type="button"
-            class="site-header__library"
-            :aria-label="$t('library.headerButton')"
-            :title="$t('library.headerButton')"
-            @click="openPanel()"
+            :to="localePath('/chats')"
+            class="site-header__link site-header__link--chats"
+            data-testid="header-your-chats"
+            :aria-label="$t('library.yourChats')"
+            :title="$t('library.yourChats')"
           >
-            <AppIcon name="mdi-shield-lock-outline" size="20" />
-          </button>
+            <AppIcon name="mdi-message-text-outline" size="16" />
+            <span class="site-header__chats-label">{{
+              $t("library.yourChats")
+            }}</span>
+          </NuxtLink>
+          <!-- What is kept on this device, and "Forget everything". Opened
+               from "Your chats" and from every "Saved on this device" chip;
+               mounted here so there is one on every page. -->
           <LazyLibraryPanel v-if="libraryPanel.open" />
+          <!-- Loaded only when asked for, so it costs other pages nothing. -->
+          <LazyFeedbackDialog
+            v-if="feedbackOpen"
+            @close="feedbackOpen = false"
+          />
           <!-- "Which chat?" for an export holding several (Signal's). -->
           <ChatChooser />
           <!-- "Which one is you?" after an upload or a saved chat. -->
           <WhoAreYouDialog />
+          <!-- "Update this chat?" for a newer export of a saved chat. -->
+          <ChatUpdateDialog />
         </ClientOnly>
         <LanguageSwitcher />
         <button
@@ -86,10 +102,21 @@
 
     <nav v-if="menuOpen" class="site-header__mobile">
       <NuxtLink
-        v-for="product in otherProducts"
-        :key="product.to"
+        v-if="savedChats.length"
+        :to="localePath('/chats')"
+        class="site-header__mobile-link"
+      >
+        <AppIcon name="mdi-message-text-outline" size="18" />
+        {{ $t("library.yourChats") }}
+      </NuxtLink>
+      <NuxtLink
+        v-for="product in products"
+        :key="product.key"
         :to="product.to"
         class="site-header__mobile-link"
+        :class="{ 'site-header__mobile-link--current': product.current }"
+        :aria-current="product.current ? 'page' : undefined"
+        :data-product="product.key"
       >
         <AppIcon :name="product.icon" size="18" />
         {{ product.label }}
@@ -104,6 +131,13 @@
         <AppIcon v-if="link.icon" :name="link.icon" size="18" />
         {{ link.label }}
       </NuxtLink>
+      <button
+        type="button"
+        class="site-header__mobile-link site-header__mobile-link--support"
+        @click="writeUs"
+      >
+        {{ $t("writeUs") }}
+      </button>
     </nav>
   </header>
 </template>
@@ -114,6 +148,7 @@ import { storeToRefs } from "pinia";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
+import { useFeedback } from "~/composables/useFeedback";
 import { useLibrary } from "~/composables/useLibrary";
 import {
   getSupportedMessenger,
@@ -126,7 +161,8 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 const { activeMessenger, landingMessenger } = useAnalyzerMessenger();
-const { isSubscriptionValid } = storeToRefs(useSubscriptionStore());
+const { isSubscriptionValid, isUltra } = storeToRefs(useSubscriptionStore());
+const plan = computed(() => (isUltra.value ? "Ultra" : "Pro"));
 // Read after mount only: the persisted subscription is restored in the
 // browser, and rendering it on the server would mismatch on hydration.
 const mounted = ref(false);
@@ -136,14 +172,16 @@ onMounted(() => {
 const hasActiveSubscription = computed(
   () => mounted.value && isSubscriptionValid.value,
 );
-const {
-  chats: savedChats,
-  panel: libraryPanel,
-  openPanel,
-  closePanel,
-} = useLibrary();
+const { chats: savedChats, panel: libraryPanel, closePanel } = useLibrary();
 
 const menuOpen = ref(false);
+const { feedbackOpen, openFeedback } = useFeedback();
+
+/** From the phone's menu, which would stay open behind the dialog. */
+function writeUs() {
+  menuOpen.value = false;
+  openFeedback();
+}
 
 /** Which of the three products the reader is in right now. */
 const currentProduct = computed(() => {
@@ -178,9 +216,9 @@ const PRODUCT_ROOTS = {
 };
 
 /**
- * True only on the product's own landing page. One level deeper — a single
- * tool, the Wrapped story — the link back up is the way out of that page, not
- * noise, and it used to be missing: only the breadcrumb led back to /tools.
+ * True only on the product's own landing page. For the analyzer that is the
+ * only place it is "current": /subscribe, the imprint and the like fall under
+ * it in currentProduct but are not the analyzer.
  */
 const atProductRoot = computed(
   () =>
@@ -192,10 +230,11 @@ const atProductRoot = computed(
 const PRODUCT_ORDER = ["analyzer", "wrapped", "tools"];
 
 /**
- * The header leads with the products you are not using. The order is fixed, so
- * the bar does not reshuffle itself as you move around the site.
+ * The same three products on every page, in a fixed order, with the one you
+ * are in highlighted. The bar used to drop the current product, so it showed
+ * a different set on every page and readers could not tell where they were.
  */
-const otherProducts = computed(() => {
+const products = computed(() => {
   const products = {
     analyzer: {
       to: localePath(selectedMessenger.value.analyzer),
@@ -214,9 +253,13 @@ const otherProducts = computed(() => {
     },
   };
 
-  return PRODUCT_ORDER.filter(
-    (key) => key !== currentProduct.value || !atProductRoot.value,
-  ).map((key) => products[key]);
+  return PRODUCT_ORDER.map((key) => ({
+    key,
+    ...products[key],
+    current:
+      key === currentProduct.value &&
+      (key !== "analyzer" || atProductRoot.value),
+  }));
 });
 
 /**
@@ -235,18 +278,17 @@ const supportLinks = computed(() => {
       // its own that did nothing but redirect here.
       to: localePath("/subscribe"),
       label: hasActiveSubscription.value
-        ? t("nav.subscriptionActive")
+        ? t("nav.subscriptionActive", { plan: plan.value })
         : t("nav.subscription"),
-      icon: hasActiveSubscription.value
-        ? "mdi-check-decagram"
-        : "mdi-information-outline",
+      icon: hasActiveSubscription.value ? "mdi-check-decagram" : undefined,
       active: hasActiveSubscription.value,
     },
     {
-      // The main site keeps its privacy statement inside the imprint page.
+      // The main site keeps its privacy statement inside the imprint page,
+      // so jump straight to it rather than landing readers on the imprint.
       to: onWrapped
         ? localePath(wrappedLandingLocation(messenger, "#privacy"))
-        : localePath("/impressum"),
+        : localePath({ path: "/impressum", hash: "#datenschutz" }),
       label: t("nav.privacy"),
     },
     {
@@ -289,7 +331,10 @@ watch(
   min-height: var(--wa-header-height);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  // From 1200px the bar is as wide as the page shell and stops growing. These
+  // gaps and the link padding below leave room for every link in French,
+  // Portuguese and Japanese next to the saved-chats button (#219).
+  gap: 1.25rem;
 
   @media (max-width: 600px) {
     padding: 0.6rem 1rem;
@@ -333,7 +378,10 @@ watch(
   gap: 0.35rem;
   margin-right: auto;
 
-  @media (max-width: 1024px) {
+  // All three products are always in the bar, so German, Portuguese or
+  // Japanese labels no longer fit next to the support links at 1025px. Below
+  // 1200px the burger takes over (and the LanguageSwitcher drops its name).
+  @media (max-width: 1199px) {
     display: none;
   }
 }
@@ -348,7 +396,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.6rem;
   border-radius: $wa-radius-sm;
   font-size: 0.92rem;
   font-weight: 600;
@@ -371,6 +419,12 @@ watch(
   &--active,
   &--active:hover {
     color: $c-green-accent;
+  }
+
+  /* The product you are in: still a link, marked rather than hidden. */
+  &--current {
+    background: $wa-surface-dark-raised;
+    box-shadow: inset 0 -2px 0 $c-green-accent;
   }
 }
 
@@ -425,21 +479,29 @@ watch(
   display: none;
 }
 
-.site-header__library {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: $wa-radius-sm;
-  border: 1px solid $wa-border-invert;
+// On narrow screens it is in the menu, with the other links.
+.site-header__link--chats {
   color: $wa-ink-invert;
-  background: transparent;
-  cursor: pointer;
 
-  &:hover,
-  &:focus-visible {
-    border-color: $wa-accent;
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+// With every link in the bar there is no room for it and the language's name:
+// the flag stays, as on smaller screens.
+@media (min-width: 1200px) {
+  .site-header__actions:has(.site-header__link--chats)
+    :deep(.language-switcher__name) {
+    display: none;
+  }
+
+  .site-header__inner:has(.site-header__link--chats) {
+    gap: 0.9rem;
+
+    .site-header__link {
+      padding-inline: 0.5rem;
+    }
   }
 }
 
@@ -455,7 +517,7 @@ watch(
   background: transparent;
   cursor: pointer;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1199px) {
     display: inline-flex;
   }
 }
@@ -467,7 +529,7 @@ watch(
   padding: 0.5rem 1rem 1rem;
   border-top: 1px solid $wa-border-invert;
 
-  @media (min-width: 1025px) {
+  @media (min-width: 1200px) {
     display: none;
   }
 }
@@ -483,6 +545,15 @@ watch(
   color: $wa-ink-invert-muted;
   text-decoration: none;
 
+  // "Write us" opens a dialog, so it is a button.
+  &:is(button) {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
   &:hover {
     background: $wa-surface-dark-raised;
     color: $wa-ink-invert;
@@ -497,6 +568,68 @@ watch(
 
   &--active {
     color: $c-green-accent;
+  }
+
+  &--current {
+    background: $wa-surface-dark-raised;
+    color: $wa-ink-invert;
+    box-shadow: inset 2px 0 0 $c-green-accent;
+  }
+}
+
+// The narrowest phones, where the bar ran off the edge once a chat was saved.
+// Everything stays: first the gaps shrink, then the wordmark and the language
+// picker, and below 360px, next to a subscriber's badge, the buttons a little too.
+@mixin smaller-names($wordmark) {
+  .site-header__wordmark {
+    font-size: $wordmark;
+  }
+
+  :deep(.language-switcher__current) {
+    padding-left: 0.4rem;
+    padding-right: 1.4rem;
+  }
+
+  :deep(.language-switcher__chevron) {
+    right: 0.25rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .site-header__inner {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .site-header__brand,
+  .site-header__actions {
+    gap: 0.4rem;
+  }
+
+  .site-header__inner:has(.site-header__pro) {
+    @include smaller-names(0.95rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header__inner {
+    @include smaller-names(0.9rem);
+  }
+
+  .site-header__inner:has(.site-header__pro) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    gap: 0.25rem;
+    @include smaller-names(0.8rem);
+
+    .site-header__actions {
+      gap: 0.25rem;
+    }
+
+    .site-header__burger {
+      width: 36px;
+    }
   }
 }
 </style>

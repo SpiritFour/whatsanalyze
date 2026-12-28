@@ -1,3 +1,5 @@
+import { isSystemMessage } from "~/utils/courtEvidence";
+import { initials } from "~/utils/initials";
 import {
   messageAttachments,
   withoutAttachmentMarker,
@@ -19,6 +21,8 @@ import {
   waveform,
 } from "~/utils/pdf/voiceNote";
 import type { AttachmentSource } from "~/utils/attachments";
+import type { PrintedNames } from "~/utils/pdf/pdfScriptGap";
+import { withoutFancyLetters } from "~/utils/pdf/printedNames";
 
 /**
  * The chat, drawn like the conversation on a phone, as one piece of HTML that
@@ -84,6 +88,8 @@ export interface ChatViewDocument {
   locale: string;
   /** Profile pictures by participant (data URLs), where uploaded (Pro). */
   avatars?: Record<string, string>;
+  /** Names printed differently, for want of letters in the PDF's fonts. */
+  names?: PrintedNames;
   /** Messages per month in the whole document, for the compact book layout
    * (a part rendered alone cannot count the months it does not hold). */
   monthCounts?: Record<string, number>;
@@ -123,12 +129,15 @@ export async function prepareChatMessages(
     showMedia,
     transcripts = {},
     mediaLabels = {},
+    names = {},
   }: {
     showMedia: boolean;
     /** Voice message transcripts by file name, where made (Pro). */
     transcripts?: Record<string, string>;
     /** Placeholder → its words in the reader's language (chatMediaLabels). */
     mediaLabels?: Record<string, string>;
+    /** Names printed differently, for the lines that mention them. */
+    names?: PrintedNames;
   },
 ): Promise<ChatViewMessage[]> {
   const known = new Set(participants);
@@ -146,10 +155,7 @@ export async function prepareChatMessages(
       })),
   ]);
   for (const message of viewMessages) {
-    const isSystem =
-      !message.author ||
-      message.author.toLowerCase() === "system" ||
-      (known.size > 0 && !known.has(message.author));
+    const isSystem = isSystemMessage(message, known);
     let media: ChatViewMessage["media"] = null;
     let text: string = message.message || "";
     text = mediaLabels[text] ?? text;
@@ -195,6 +201,12 @@ export async function prepareChatMessages(
       }
     }
 
+    // As the names over the bubbles: "Anna added Person 3", "@Person 3".
+    for (const [name, printed] of Object.entries(names)) {
+      text = text.replaceAll(name, printed);
+    }
+    text = withoutFancyLetters(text);
+
     prepared.push({
       author: message.author,
       message: text,
@@ -234,15 +246,9 @@ function timeLabel(date: Date | string, locale: string): string {
   }
 }
 
-function initials(name: string): string {
-  const letters = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => Array.from(part)[0] || "")
-    .join("");
-  return letters.toUpperCase() || "?";
-}
+/** Two Arabic initials stay two letters, not a joined pair. */
+const circleInitials = (name: string) =>
+  initials(name, /\p{Script=Arabic}/u.test(name) ? "\u200c" : "");
 
 function nameColor(
   style: ChatStyle,
@@ -328,14 +334,7 @@ export function filterChatMessages<
   const { hideSystem, from, to } = options;
   if (!hideSystem && !from && !to) return messages;
   return messages.filter((message) => {
-    if (hideSystem) {
-      const author = message.author;
-      const system =
-        !author ||
-        author.toLowerCase() === "system" ||
-        (known.size > 0 && !known.has(author));
-      if (system) return false;
-    }
+    if (hideSystem && isSystemMessage(message, known)) return false;
     const day = isoDay(message.date);
     if (from && day < from) return false;
     if (to && day > to) return false;
@@ -375,7 +374,7 @@ function avatarsHtml(
  */
 function faceCircles(
   people: string[],
-  faces: Pick<ChatViewDocument, "colors" | "avatars">,
+  faces: Pick<ChatViewDocument, "colors" | "avatars" | "names">,
   style: ChatStyle,
   sprite: Map<string, string>,
   { max, className, more }: { max: number; className: string; more: string },
@@ -394,7 +393,7 @@ function faceCircles(
         : style.name;
     return `<div class="${className}" style="background:${color};color:${textOn(
       color,
-    )}">${emojiText(initials(name), sprite)}</div>`;
+    )}">${emojiText(circleInitials(faces.names?.[name] ?? name), sprite)}</div>`;
   });
   if (rest > 0) circles.push(`<div class="${more}">${words(`+${rest}`)}</div>`);
   return circles;
@@ -409,7 +408,7 @@ const MAX_COVER_FACES = 8;
  */
 export function coverFacesHtml(
   people: string[],
-  faces: Pick<ChatViewDocument, "colors" | "avatars">,
+  faces: Pick<ChatViewDocument, "colors" | "avatars" | "names">,
   options: ChatViewOptions,
   sprite: Map<string, string> = new Map(),
 ): string {
@@ -468,7 +467,7 @@ function voiceHtml(
       </div>
     </div>${
       voice.transcript
-        ? `<div class="cv-voice-transcript" style="border-color:${ink}">${wrapWords(
+        ? `<div class="cv-voice-transcript" dir="auto" style="border-color:${ink}">${wrapWords(
             messageToHtml(voice.transcript, sprite),
           )}</div>`
         : ""
@@ -571,7 +570,7 @@ export function chatViewHtml(
             style,
             doc.colors,
             message.author,
-          )}">${emojiText(message.author, sprite)}</div>`
+          )}">${emojiText(doc.names?.[message.author] ?? message.author, sprite)}</div>`
         : "";
     const media = message.media
       ? `<div class="cv-media"><img src="${message.media.dataUrl}" data-format="${message.media.format}" alt=""></div>`
@@ -643,7 +642,9 @@ export function chatViewCss(
   text-align: left;
   ${
     context === "screen"
-      ? `background: ${s.page}; padding: 16px 14px 20px; border-radius: 14px;`
+      ? `background: ${s.page}; padding: 16px 14px 20px; border-radius: 14px;
+  /* The font mirrors brackets in Hebrew and Arabic once more than browsers. */
+  font-feature-settings: "rtla" 0;`
       : "background: transparent;"
   }
 }
@@ -699,7 +700,8 @@ img.cv-avatar { display: block; }
 .is-out .cv-time { color: ${s.mutedOut ?? s.muted}; }
 
 .cv-name { font-weight: 700; font-size: ${small}px; padding-bottom: 2px; overflow-wrap: anywhere; }
-.cv-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* A right-to-left message (dir="auto") sits at the right of its bubble. */
+.cv-text { text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cv-media { padding: 2px 0 4px; }
 .cv-media img { display: block; max-width: 100%; max-height: 360px; border-radius: ${Math.max(
     4,
@@ -730,7 +732,7 @@ img.cv-voice-face { display: block; }
 .cv-voice-transcript {
   max-width: 100%; box-sizing: border-box;
   margin: 6px 0 2px 4px; padding: 0 0 0 9px;
-  border-left: 2px solid;
+  border-left: 2px solid; text-align: start;
   white-space: pre-wrap; overflow-wrap: anywhere;
 }
 

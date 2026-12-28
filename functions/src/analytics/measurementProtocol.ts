@@ -16,6 +16,19 @@ export const ITEM_PRO_SUBSCRIPTION = {
   id: "pro_subscription",
   name: "WhatsAnalyze Pro Subscription",
 };
+export const ITEM_ULTRA_SUBSCRIPTION = {
+  id: "ultra_subscription",
+  name: "WhatsAnalyze Ultra Subscription",
+};
+
+/** A year is its own item, as in the browser's events (useAnalytics.ts). */
+export const subscriptionItem = (plan: "pro" | "ultra", yearly: boolean) => {
+  const item =
+    plan === "ultra" ? ITEM_ULTRA_SUBSCRIPTION : ITEM_PRO_SUBSCRIPTION;
+  return yearly
+    ? { id: `${item.id}_yearly`, name: `${item.name} (yearly)` }
+    : item;
+};
 
 export interface PurchaseEvent {
   /** Stripe id of what was paid — the invoice or the checkout session. */
@@ -38,6 +51,9 @@ export interface PurchaseEvent {
   sourcePage?: string;
   /** The visitor's first_landing user property, kept from checkout. */
   firstLanding?: string;
+  /** The visitor's came_via_share user properties, kept from checkout. */
+  cameViaShare?: string;
+  cameViaShareId?: string;
   /** First subscription invoice, a renewal, or the one-time PDF. */
   billingReason: "new" | "renewal" | "one_time";
 }
@@ -78,11 +94,19 @@ export function purchasePayload(event: PurchaseEvent) {
   if (event.sourcePage) params.source_page = event.sourcePage;
   params.billing_reason = event.billingReason;
 
+  const userProperties: Record<string, { value: string }> = {};
+  if (event.firstLanding)
+    userProperties.first_landing = { value: event.firstLanding };
+  if (event.cameViaShare)
+    userProperties.came_via_share = { value: event.cameViaShare };
+  if (event.cameViaShareId)
+    userProperties.came_via_share_id = { value: event.cameViaShareId };
+
   return {
     client_id: event.clientId,
-    // A user property, as the browser sets it, so it fills the same dimension.
-    ...(event.firstLanding
-      ? { user_properties: { first_landing: { value: event.firstLanding } } }
+    // User properties, as the browser sets them, so they fill the same dimensions.
+    ...(Object.keys(userProperties).length
+      ? { user_properties: userProperties }
       : {}),
     events: [{ name: "purchase", params }],
   };

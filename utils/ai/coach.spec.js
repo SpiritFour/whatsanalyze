@@ -3,6 +3,7 @@ import {
   isSafetyReply,
   isUnchangedRewrite,
   needsSupport,
+  splitWhy,
 } from "./coach";
 
 describe("needsSupport", () => {
@@ -119,5 +120,24 @@ describe("buildCoachHistory", () => {
       { role: "assistant", content: "a0" },
       { role: "user", content: "q2" },
     ]);
+  });
+});
+
+describe("splitWhy", () => {
+  it("splits the rewrite from its explanation, in any language", () => {
+    expect(splitWhy("¡Claro! A las 8.\nPor qué: más claro.")).toEqual({
+      reply: "¡Claro! A las 8.",
+      why: "Por qué: más claro.",
+    });
+    expect(splitWhy("当然！\n理由：もっと明確。").why).toBe(
+      "理由：もっと明確。",
+    );
+  });
+
+  it("keeps the whole answer as the reply without one", () => {
+    expect(splitWhy("Sure, see you then!")).toEqual({
+      reply: "Sure, see you then!",
+      why: "",
+    });
   });
 });

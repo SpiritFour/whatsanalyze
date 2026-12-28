@@ -996,28 +996,42 @@
             <p>
               Die KI-Auswertung eines Chats und den KI-Coach können Sie auf
               Ihrem Gerät oder, wenn Sie es auswählen, in der Cloud ausführen.
-              Für die Cloud bereitet Ihr Browser den Chat zuerst auf Ihrem Gerät
-              auf: Er wählt Auszüge aus und kürzt lange Nachrichten, ersetzt die
-              Namen der Personen im Chat durch Platzhalter („Person A“, „Person
-              B“ …) und entfernt Telefonnummern, E-Mail-Adressen, Links und
-              IBANs. Vor dem Absenden können Sie sich genau ansehen, was
-              übertragen wird.
+              Für die Cloud bereitet Ihr Browser oder die App den Chat zuerst
+              auf Ihrem Gerät auf: Die Software wählt Auszüge aus und kürzt
+              lange Nachrichten, ersetzt die Namen der Personen im Chat durch
+              Platzhalter („Person A“, „Person B“ …) und entfernt
+              Telefonnummern, E-Mail-Adressen, Links und IBANs. Vor dem Absenden
+              können Sie sich genau ansehen, was übertragen wird.
             </p>
             <p>
               Übertragen werden diese anonymisierten Auszüge, die Zahl der
               Nachrichten je Platzhalter, Zeitraum und Gesamtzahl der
-              Nachrichten, die gewählte Sprache, Ihre Frage an die KI und, falls
-              Sie ihn angeben, Ihr Hintergrund zum Chat; Frage, Hintergrund und
-              Nachrichten an den KI-Coach werden auf dieselbe Weise
-              anonymisiert. Die Auszüge können trotzdem Angaben enthalten, die
-              Rückschlüsse auf Personen zulassen, etwa Namen weiterer Personen,
-              Orte oder Ereignisse, die im Chat erwähnt werden.
+              Nachrichten, auf Ihrem Gerät berechnete Kennzahlen des Chats (etwa
+              Antwortzeiten), die gewählte Sprache, Ihre Frage an die KI und,
+              falls Sie ihn angeben, Ihr Hintergrund zum Chat; Frage,
+              Hintergrund und Nachrichten an den KI-Coach werden auf dieselbe
+              Weise anonymisiert. Gibt es zu einem gespeicherten Chat schon
+              Auswertungen, werden auch kurze Erkenntnisse daraus mitgesendet,
+              ebenso anonymisiert; Sie können sie auf der Website unter „Deine
+              Chats“ und in der App im Menü des Chats entfernen. Die Auszüge
+              können trotzdem Angaben enthalten, die Rückschlüsse auf Personen
+              zulassen, etwa Namen weiterer Personen, Orte oder Ereignisse, die
+              im Chat erwähnt werden.
             </p>
             <p>
-              Die Daten gehen an unsere Cloud Function bei Google Cloud (siehe
-              unten), die sie an den KI-Anbieter weiterleitet und dessen Antwort
-              an Ihren Browser zurückgibt. Erst dort setzt Ihr Browser die
-              echten Namen wieder ein. Wir speichern weder die Auszüge noch die
+              In WhatsApp Wrapped können Sie zusätzlich ein Bild Ihres Chats
+              zeichnen lassen. Nur wenn Sie dem zustimmen, werden auf dieselbe
+              Weise anonymisierte Auszüge aus den Nachrichten des Jahres über
+              unsere Cloud Function an OpenAI gesendet, das daraus die Szene
+              beschreibt und das Bild zeichnet. Auch diese Auszüge und das Bild
+              speichern wir dabei nicht.
+            </p>
+            <p>
+              Die Daten gehen an unsere Cloud Function bei Google Cloud (Google
+              Ireland Limited, Rechenzentrum in den USA), die sie an den
+              KI-Anbieter weiterleitet und dessen Antwort an Ihren Browser oder
+              die App zurückgibt. Erst auf Ihrem Gerät werden die echten Namen
+              wieder eingesetzt. Wir speichern weder die Auszüge noch die
               Antworten. Damit wir die Nutzung begrenzen können, zählen wir die
               Auswertungen je Tag: bei Abonnenten unter ihrer Abo-Kennung, bei
               der kostenlosen Vorschau unter einem Hashwert aus IP-Adresse und
@@ -1229,8 +1243,9 @@
 
             <h3 id="ios-app">WhatsAnalyze-App für iOS</h3>
             <p>
-              Diese Datenschutzerklärung gilt auch für unsere iOS-App, soweit
-              sie unsere Server nutzt:
+              Diese Datenschutzerklärung gilt auch für unsere iOS-App. Ihre
+              Chats wertet die App auf Ihrem Gerät aus und speichert sie nur
+              dort. Daten verlassen Ihr Gerät in diesen Fällen:
             </p>
             <ul>
               <li>
@@ -1250,9 +1265,30 @@
                 erhält die App einen signierten Nachweis, der höchstens eine
                 Woche gilt und regelmäßig erneuert wird.
               </li>
-              <li>Die Cloud-KI der App funktioniert wie oben beschrieben.</li>
+              <li>
+                Die Cloud-KI der App funktioniert wie
+                <a href="#cloud-ki">oben beschrieben</a>. Sie startet nur, wenn
+                Sie sie antippen. Die KI-Auswertung auf dem iPhone nutzt das
+                Modell von Apple auf Ihrem Gerät und überträgt nichts.
+              </li>
+              <li>
+                Für die Nutzungsstatistik verwendet die App Google Analytics für
+                Firebase (Google Ireland Limited, Gordon House, Barrow Street,
+                Dublin 4, Irland). Erfasst werden eine zufällige Kennung der
+                App-Installation, geöffnete Bildschirme und genutzte Funktionen,
+                Anzahlen wie die der Nachrichten und Teilnehmer, Käufe sowie
+                Angaben zu Gerät, Betriebssystem, Sprache und ungefährem
+                Standort. Inhalte oder Namen aus Ihren Chats werden nicht
+                erfasst, und die App nutzt keine Werbe-ID. Die Daten können an
+                die Google LLC in den USA übermittelt werden. Sie können die
+                Statistik jederzeit in der App unter „Einstellungen“ mit dem
+                Schalter „Anonyme Nutzung teilen“ abschalten.
+              </li>
             </ul>
-            <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+            <p>
+              Rechtsgrundlage für Käufe, Freischaltung und Cloud-KI: Art. 6 Abs.
+              1 lit. b DSGVO.
+            </p>
 
             <h3>SSL-/TLS-Verschlüsselung</h3>
             <p>

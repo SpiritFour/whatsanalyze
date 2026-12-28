@@ -30,6 +30,16 @@ In Signal Desktop, apri **Impostazioni → Chat → Esporta cronologia chat**. S
 
 Scegli una conversazione dall’elenco. La scelta vale soltanto per l’analisi: l’originale contiene ancora le altre chat. Il browser legge il file sul dispositivo. Se scegli l’IA nel cloud, viene inviato un estratto anonimizzato della chat selezionata.
 
+## [Salvare una chat di Signal in PDF]{#pdf}
+
+L’esportazione di Signal è un file di dati con tutte le tue chat. Il PDF contiene solo la conversazione che scegli, quindi è anche il modo migliore per condividere una sola chat.
+
+1. Esporta da Signal, con i file multimediali se il PDF deve mostrare le foto. Poi comprimi tutta la cartella, oppure usa solo `main.jsonl` per il testo.
+2. Apri il file nello [strumento PDF](/it/tools/whatsapp-to-pdf/) e scegli la conversazione.
+3. Scegli uno stile, poi salva il PDF o stampalo.
+
+L’anteprima con i primi 100 messaggi è gratuita e il PDF completo è un acquisto una tantum. Viene creato nel tuo browser, quindi i tuoi messaggi non vengono caricati. Per un avvocato o un tribunale usa il [PDF come prova in tribunale](/it/tools/court-evidence/): righe numerate, orari esatti e un’impronta della tua esportazione.
+
 ## [Cosa puoi fare con la chat]{#next}
 
 Consulta le statistiche, fai una domanda all’IA o crea un [PDF della chat](/it/tools/whatsapp-to-pdf/) per conservare la conversazione separatamente. Con Pro puoi [trascrivere i messaggi vocali](/it/tools/voice-message-transcription/) se hai incluso l’audio. Il modello si scarica al primo utilizzo e la trascrizione avviene nel browser.

@@ -1,4 +1,11 @@
-const { EXAMPLE_CHAT, expect, stubCallable, test } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  expect,
+  expectAsked,
+  newYearSeason,
+  stubCallable,
+  test,
+} = require("./fixtures");
 
 /**
  * A link that picks the AI's question (?ask=, from the analyzer's "Ask AI"
@@ -21,9 +28,7 @@ test("a question picked by the link is chosen and sent", async ({ page }) => {
 
   await page.goto("/tools/ai-chat-analyzer/?ask=better");
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
-  await expect(
-    page.locator(".chip--on", { hasText: "How could we communicate better?" }),
-  ).toBeVisible();
+  await expectAsked(page, "How could we communicate better?");
 
   await page.getByRole("button", { name: "Get my free AI preview" }).click();
   await expect(page.locator(".report-answer")).toContainText(
@@ -51,7 +56,11 @@ test("Wrapped's year question is filled in and sent", async ({ page }) => {
 
   await page.goto("/tools/ai-chat-analyzer/?ask=year&source=wrapped");
   await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
-  // The question's own box; the background box below shares the class.
+  // The question's own box, behind "Change the question"; the background
+  // box below shares the class.
+  await page
+    .getByRole("button", { name: "Change the question or add context" })
+    .click();
   await expect(
     page.getByPlaceholder("e.g. Why do our conversations always die out?"),
   ).toHaveValue(/^How was our 20\d\d\?/);
@@ -60,4 +69,71 @@ test("Wrapped's year question is filled in and sent", async ({ page }) => {
   await expect(page.locator(".report-answer")).toContainText("mostly happened");
   const sent = JSON.parse(calls[0].postData()).data;
   expect(sent.ask.question).toMatch(/^How was our 20\d\d\?/);
+});
+
+// The present on the home page sends ?ask=present: the best present for the
+// other person, asked like Wrapped's year.
+test("the home page's present asks for a gift idea", async ({ page }) => {
+  test.skip(
+    newYearSeason(),
+    "the New Year's card replaces it until 15 January",
+  );
+  const calls = await stubCallable(page, "analyzeChatAi", {
+    insights: {
+      answer: "A weekend trip they keep planning.",
+      summary: "Two friends planning trips.",
+      vibe: "Travel buddies",
+      people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
+      dynamics: [],
+      topics: [],
+      highlights: [],
+    },
+    locked: { people: 1, dynamics: 0, topics: 0, highlights: 0 },
+  });
+
+  await page.goto("/");
+  // The present opens the home page's upload; the chat then goes to the
+  // analyzer with the question, no second upload.
+  await page.getByTestId("home-feature-ai").click();
+  await expect(page.getByTestId("upload-flow")).toBeVisible();
+  await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+  await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=present$/);
+  await page
+    .getByRole("button", { name: "Change the question or add context" })
+    .click();
+  await expect(
+    page.getByPlaceholder("e.g. Why do our conversations always die out?"),
+  ).toHaveValue("What would be the best present for your chat partner?");
+
+  await page.getByRole("button", { name: "Get my free AI preview" }).click();
+  await expect(page.locator(".report-answer")).toContainText("weekend trip");
+  const sent = JSON.parse(calls[0].postData()).data;
+  expect(sent.ask.question).toBe(
+    "What would be the best present for your chat partner?",
+  );
+});
+
+// From 20 December to 15 January the home page's AI card asks the New
+// Year's question (?ask=newyear), which is for Pro only: no free preview
+// goes out, the cloud card leads to Pro.
+test("the home page's New Year card asks for resolutions", async ({ page }) => {
+  test.skip(!newYearSeason(), "only from 20 December to 15 January");
+  const calls = await stubCallable(page, "analyzeChatAi", { insights: {} });
+
+  await page.goto("/");
+  await expect(page.getByTestId("home-feature-ai")).toHaveCount(0);
+  await page.getByTestId("home-feature-newyear").click();
+  await expect(page.getByTestId("upload-flow")).toBeVisible();
+  await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+  await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?ask=newyear$/);
+  await expectAsked(
+    page,
+    "Create New Year's resolutions for your relationship",
+  );
+
+  await expect(page.getByTestId("ai-pro-only")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Unlock with Pro" }),
+  ).toBeVisible();
+  expect(calls).toHaveLength(0);
 });

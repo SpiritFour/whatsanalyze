@@ -599,6 +599,7 @@ export function factsFor(preset, facts, slices, lang, described = {}) {
     gift: ["warm", "laugh"],
     effort: ["starts", "balance", "length", "reply"],
     better: ["reply", "starts", "heated", "length", "shift"],
+    newyear: ["reply", "starts", "warm", "laugh", "heated"],
   }[preset];
   const chosen = pick ? by(pick) : dyn.map((x) => x.description);
   return chosen.slice(0, 4);
@@ -613,6 +614,7 @@ export function sliceFor(preset, slices, question = "") {
     gift: "warm",
     effort: "recent",
     better: "heated",
+    newyear: "warm",
   }[preset];
   const byKind = slices.find((s) => s.kind === kind);
   if (byKind) return byKind;

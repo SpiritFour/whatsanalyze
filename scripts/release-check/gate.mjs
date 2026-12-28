@@ -6,7 +6,7 @@
 //   PR_LABELS='["…"]' node scripts/release-check/gate.mjs --base <sha> --head <sha>
 //
 // Fails when a GA4 event disappears: reports depend on them (CLAUDE.md). A
-// partner can merge anyway with the `release-override` label; the gate then
+// loot goblin can merge anyway with the `release-override` label; the gate then
 // passes and lists what it overrode.
 
 import { appendFileSync } from "node:fs";
@@ -22,6 +22,11 @@ export function decide({ facts }) {
   if (facts.ga4.removedEvents.length) {
     problems.push(
       `GA4 events disappear: ${facts.ga4.removedEvents.join(", ")}. Reports depend on them (CLAUDE.md): keep them, or agree the removal and use the ${OVERRIDE_LABEL} label.`,
+    );
+  }
+  if (facts.ga4.unreadableEvents?.length) {
+    problems.push(
+      `GA4 events this gate can't see: ${facts.ga4.unreadableEvents.join("; ")}. Name each event with a literal, trackEvent("name", …), so a PR that drops one fails here.`,
     );
   }
   if (facts.ga4.helpersNoLongerCalled.length) {

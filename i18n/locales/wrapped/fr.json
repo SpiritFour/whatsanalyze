@@ -27,7 +27,7 @@
   "nav": {
     "mainApp": "Accueil WhatsAnalyze",
     "subscription": "Abonnement Pro",
-    "subscriptionActive": "Pro actif",
+    "subscriptionActive": "{plan} actif",
     "privacy": "Confidentialité",
     "exportGuide": "Comment exporter",
     "appTitle": "WhatsApp Wrapped",
@@ -50,16 +50,8 @@
       "subtitle": "L’histoire de vos relations, racontée à partir de vos données de chat WhatsApp",
       "usedBy": "Utilisé par des milliers de personnes.",
       "english": {
-        "tagline": "WhatsApp Wrapped {year} est arrivé",
         "headline": "Votre chat, raconté comme une histoire",
-        "descriptionMobile": "Transformez un export WhatsApp en une story à faire défiler : qui écrit le plus, votre âge de texto, les rôles de la discussion et une carte pour votre statut. Vos messages ne quittent jamais le navigateur.",
-        "descriptionDesktop": "Transformez un export WhatsApp en une story à faire défiler, comme votre propre rétrospective privée de l'année. Devinez qui écrit le plus, découvrez votre âge de texto et qui est l'oiseau de nuit, puis publiez la carte dans votre statut. Tout est calculé sur votre appareil ; vos messages ne quittent jamais le navigateur.",
-        "highlights": [
-          "Confidentiel par conception",
-          "Cartes pour votre statut",
-          "Liens de partage chiffrés",
-          "Enregistré uniquement sur votre appareil"
-        ]
+        "descriptionDesktop": "Transformez un export WhatsApp en une story à faire défiler, comme votre propre rétrospective privée de l'année. Devinez qui écrit le plus, découvrez votre âge de texto et qui est l'oiseau de nuit, puis publiez la carte dans votre statut. Tout est calculé sur votre appareil ; vos messages ne quittent jamais le navigateur."
       }
     },
     "sections": {
@@ -293,7 +285,53 @@
         "title": "Cartes à partager",
         "description": "Enregistrez votre Wrapped en image au format d'un statut WhatsApp ou d'une story Instagram"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "{n} cartes IA pour ton WhatsApp Wrapped",
+      "intro": "Ton Wrapped est gratuit : âge d'écriture, rôles, records et plus encore. Avec Pro, une IA lit aussi votre année et écrit {n} cartes de plus, pour vous deux ou tout le groupe.",
+      "cards": {
+        "awards": "Un prix amusant pour chaque personne du chat, et pourquoi.",
+        "typical": "Un échange inventé qui pourrait sortir de votre chat.",
+        "emojis": "Un emoji pour chacun, avec la raison.",
+        "dictionary": "Les mots que vous seuls utilisez, enfin expliqués.",
+        "message": "Un vrai message du chat qui mérite un cadre.",
+        "chapters": "Les étapes de votre année, chacune avec son titre.",
+        "gag": "La blague qui revient toujours.",
+        "movie": "Le titre, l'accroche et qui joue qui.",
+        "powers": "Ce que chacun fait le mieux, et son point faible.",
+        "names": "Trois noms que votre chat aurait dû porter depuis longtemps.",
+        "forecast": "Ce que réserve l'année prochaine, au vu de celle-ci."
+      },
+      "howTitle": "Comment les obtenir",
+      "how": "Importe ton chat et parcours ton Wrapped gratuit. Le dernier écran propose les {n} cartes IA. Avec Pro, il suffit d'un appui pour qu'elles soient écrites et rejoignent ta story. Chaque fois compte comme une de tes analyses IA du jour.",
+      "privacyTitle": "Ce que voit l'IA",
+      "privacy": "Rien ne part vers l'IA avant ton appui. Ensuite, des extraits des messages de l'année sont envoyés à OpenAI. Les noms des personnes du chat deviennent « Person A », les numéros de téléphone et les liens sont supprimés. Les autres noms cités dans les messages restent. Nous ne les conservons pas.",
+      "cta": "Créer mon Wrapped gratuit",
+      "pro": "Voir tout ce que Pro contient",
+      "question": "Combien coûtent les cartes IA de mon Wrapped ?",
+      "answer": "Elles font partie de WhatsAnalyze Pro : {price}. Tu peux résilier à tout moment. Le Wrapped lui-même reste gratuit.",
+      "sample": {
+        "award1": "Réveil de l'année",
+        "reason1": "« Le soleil est levé, donc toi aussi », chaque matin.",
+        "award2": "Légende du « encore un peu »",
+        "reason2": "Dit non, puis demande encore cinq minutes.",
+        "emoji1": "Service du matin et « coucouuu », tous les jours.",
+        "emoji2": "Réserve les vols, puis ne rentre pas dans la valise.",
+        "quote": "« un truc sucré », c'est vaste",
+        "why": "Une ligne sur la liste de courses, un long débat.",
+        "film": "Encore cinq minutes",
+        "tagline": "Deux personnes, une liste de courses et beaucoup de « truc sucré ».",
+        "role1": "Est debout avant le soleil",
+        "role2": "Est réveillé. Presque.",
+        "gag": "Gerald, le pigeon. Juge le petit-déjeuner, s'assoit sur le vélo, renverse le basilic. Et n'est même pas désolé.",
+        "forecast": "Il y aura un nouveau basilic. Il ne verra pas le mois de mars.",
+        "name1": "Crêpes dimanche",
+        "name2": "Shakshuka ou soupe ?",
+        "name3": "Team Gerald"
+      },
+      "buy": "Obtenir mon Wrapped Pro",
+      "included": "Inclus dans ton abonnement"
+    }
   },
   "upload": {
     "dragDrop": "Cliquez pour téléverser ou glissez-déposez votre export WhatsApp.",
@@ -456,7 +494,7 @@
       "you": "toi",
       "picture": {
         "askTitle": "Une image de votre conversation pour la fin ?",
-        "askText": "Une IA lit ta conversation et la dessine en illustration à partager à la fin. Elle ne reçoit que des extraits anonymisés : les noms deviennent « Personne A », les numéros de téléphone et les liens sont retirés. Ils sont envoyés à OpenAI et ne sont pas conservés. Gratuit.",
+        "askText": "Une IA lit ta conversation et la dessine en illustration à partager à la fin. Elle ne reçoit que des extraits anonymisés : les noms deviennent « Personne A », les numéros de téléphone et les liens sont retirés. Ils sont envoyés à OpenAI. Gratuit.",
         "yes": "Oui, dessine-la",
         "no": "Non merci",
         "drawing": "Ton image est en train d'être dessinée…",
@@ -657,7 +695,10 @@
         "withLinkNote": "Toute personne qui voit la publication pourra ouvrir l'histoire, noms et messages compris.",
         "linkCopiedHint": "Sur iPhone, le lien est copié au partage : colle-le sous l'image.",
         "linkCopiedPaste": "Lien copié : colle-le sous l'image.",
+        "sendLink": "Envoyer le lien maintenant",
         "makeYours": "Créer mon propre Wrapped",
+        "yourTurn": "À toi : laquelle de tes discussions te surprendrait ?",
+        "phoneOnly": "WhatsApp n'exporte les discussions que depuis le téléphone. Ouvre ce lien sur le téléphone qui a la discussion.",
         "sampleNote": "C'était un chat d'exemple. Le tien n'est qu'à un export.",
         "shareText": "Notre WhatsApp Wrapped {year} 👀 Fais le tien :",
         "linkText": "J'ai fait le Wrapped de notre discussion 👀 Devine qui écrit le plus ?",
@@ -666,7 +707,12 @@
         "copyLink": "Copier le lien",
         "uploadFailed": "L'histoire n'a pas été envoyée, le lien ne s'ouvre donc pas encore.",
         "retry": "Réessayer",
-        "uploaded": "C'est fait. Le lien fonctionne."
+        "uploaded": "C'est fait. Le lien fonctionne.",
+        "goesOutLink": "Avec le lien vers notre histoire, noms compris",
+        "change": "Modifier",
+        "optionsTitle": "Que partagez-vous ?",
+        "newChat": "Autre chat",
+        "done": "Terminé"
       },
       "funniest": {
         "eyebrow": "Le plus gros fou rire",
@@ -736,6 +782,38 @@
         "edited": "{count} message modifié | {count} messages modifiés",
         "deletedOne": "{name} l'a supprimé.",
         "deletedAllBy": "Tous supprimés par {name}."
+      },
+      "ai": {
+        "title": "Et le prix revient à…",
+        "chapters": "{year} en chapitres",
+        "gag": "Votre blague récurrente",
+        "forecast": "Les prévisions pour {year}",
+        "retry": "Réessayer",
+        "consent": "Pour cela, des extraits de votre chat sont envoyés à OpenAI. Les noms de tous les membres du chat deviennent « Person A », les numéros et les liens sont retirés. Les autres noms cités dans vos messages restent. Nous ne conservons pas ces extraits.",
+        "working": "Le jury lit votre chat…",
+        "workingText": "Cela prend un instant.",
+        "failed": "Les cartes IA n'ont pas fonctionné cette fois. Veuillez réessayer.",
+        "limit": "Vous avez utilisé toutes vos analyses IA du jour. Revenez demain.",
+        "noChat": "Votre chat n'est plus dans ce navigateur. Importez-le à nouveau pour obtenir les cartes IA.",
+        "awards": "Vos prix",
+        "more": "Et ce n'est pas fini !",
+        "want": "Je veux {n} cartes de plus",
+        "reveal": "Voir mes {n} cartes IA",
+        "included": "Inclus dans votre Pro",
+        "whichAward": "Quel prix pour {name} ?",
+        "yourForecast": "Vos prévisions pour {year}",
+        "withPro": "Avec Pro :",
+        "typical": "Voilà comment vous parlez",
+        "typicalNote": "Inventé. Mais avouez que c’est vrai.",
+        "emojis": "Quel emoji es-tu ?",
+        "message": "Le message de l’année",
+        "dictionary": "Votre dictionnaire",
+        "movie": "Bientôt au cinéma",
+        "powers": "Vos superpouvoirs",
+        "weakness": "Point faible : {what}",
+        "names": "Le vrai nom de ce chat",
+        "namesAlso": "Aussi en lice",
+        "film": "Votre année en film"
       }
     }
   },
@@ -746,6 +824,9 @@
     "description": "Votre WhatsApp Wrapped {year}, gratuit : qui écrit le plus, âge de texto, rôles, séries et emojis préférés dans une story avec cartes à partager. Dans votre navigateur.",
     "resultsTitle": "Votre story WhatsApp Wrapped",
     "resultsDescription": "Découvrez votre rétrospective annuelle personnalisée WhatsApp Wrapped.",
+    "shareTitle": "Un WhatsApp Wrapped pour toi 👀",
+    "shareDescription": "Fais défiler l'année de votre discussion : qui écrit le plus, votre âge de texto, vos rôles. Crée le tien, gratuitement.",
+    "shareImageAlt": "WhatsApp Wrapped : l'année d'une discussion en story à faire défiler",
     "h1": "WhatsApp Wrapped {year}"
   },
   "wrappedFaq": {
@@ -773,7 +854,9 @@
     "eyebrow": "Votre année sur {messenger}",
     "title": "{messenger} Wrapped {year}",
     "text": "L'année de votre discussion en story à faire défiler : qui écrit le plus, votre âge de texto, les rôles dans la discussion et une carte pour votre statut. Gratuit, et tout se passe dans votre navigateur.",
-    "cta": "Créer mon {messenger} Wrapped {year}"
+    "cta": "Créer mon {messenger} Wrapped {year}",
+    "bannerTitle": "{messenger} Wrapped {year} est là",
+    "bannerCta": "Crée le tien"
   },
   "wrappedAi": {
     "button": "Lire notre année avec l'IA",

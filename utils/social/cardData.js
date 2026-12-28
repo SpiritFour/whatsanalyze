@@ -1,5 +1,6 @@
-import { onlyEmoji } from "emoji-aware";
 import moment from "moment";
+import { othersColor } from "~/utils/colors";
+import { rankEmojis } from "~/utils/emoji";
 import { Chat, isNoiseWord } from "~/utils/transformChatData";
 
 // WhatsApp exports reference voice notes either by attachment file name or by
@@ -7,33 +8,6 @@ import { Chat, isNoiseWord } from "~/utils/transformChatData";
 // honest across locales without parsing the attachment archive.
 const VOICE_NOTE_PATTERN =
   /\.(opus|m4a|mp3|aac|ogg)\b|\b(ptt|audio)\b[^\n]*\b(omitted|weggelassen|omesso|omitido|omis|ausgeschlossen)\b/i;
-
-const EMOJI_PRESENTATION = /\p{Emoji_Presentation}/u;
-
-/**
- * Counted off the word frequencies rather than the messages themselves.
- *
- * `onlyEmoji` costs around 4ms per call, so running it over 30,000 messages
- * took two minutes and froze the page; over the few thousand distinct words
- * behind them it is instant, and it is also how the emoji cloud counts, so the
- * two cannot disagree about who used what.
- */
-function countEmojis(freqDict) {
-  const counts = {};
-  Object.entries(freqDict).forEach(([word, freq]) => {
-    const emojis = onlyEmoji(word);
-    if (!Array.isArray(emojis)) return;
-    emojis.forEach((emoji) => {
-      // Skip text-presentation glyphs (©, ™, digits with keycaps) which read as
-      // noise on a share card.
-      if (!EMOJI_PRESENTATION.test(emoji)) return;
-      counts[emoji] = (counts[emoji] || 0) + freq;
-    });
-  });
-  return Object.entries(counts)
-    .sort((a, b) => b[1] - a[1])
-    .map(([emoji, count]) => ({ emoji, count }));
-}
 
 function countVoiceNotes(messages) {
   return messages.filter(({ message }) =>
@@ -56,6 +30,9 @@ function shareOfHours(hourly, from, to) {
   return inRange / total;
 }
 
+/** Flags belong on the emoji card, not among the words. */
+const FLAGS = /^(?:\p{Regional_Indicator}|\u{1F3F4}[\u{E0020}-\u{E007F}])/u;
+
 /**
  * Picks the words a person uses far more often than everybody else in the chat.
  * Score is the person's share of all uses of that word, weighted by how often
@@ -64,7 +41,8 @@ function shareOfHours(hourly, from, to) {
 function signatureWords(personFreq, overallFreq, limit) {
   return Object.entries(personFreq)
     .filter(
-      ([word, freq]) => freq >= 3 && word.length > 2 && !isNoiseWord(word),
+      ([word, freq]) =>
+        freq >= 3 && word.length > 2 && !isNoiseWord(word) && !FLAGS.test(word),
     )
     .map(([word, freq]) => ({
       word,
@@ -79,7 +57,8 @@ function freqDictOf(messages) {
   return Chat.createSortedFreqDict(messages).reduce((dict, [word, freq]) => {
     dict[word] = freq;
     return dict;
-  }, {});
+    // No prototype, as in createSortedFreqDict: "constructor" is a word too.
+  }, Object.create(null));
 }
 
 /**
@@ -117,23 +96,22 @@ export function collectSocialStats(chat) {
   const perPersonFreq = chat.messagesPerPerson.map((person) =>
     freqDictOf(person.messages),
   );
-  const overallFreq = {};
+  const overallFreq = Object.create(null);
   perPersonFreq.forEach((freqDict) => {
     Object.entries(freqDict).forEach(([word, freq]) => {
       overallFreq[word] = (overallFreq[word] || 0) + freq;
     });
   });
 
-  const enrichedPeople = chat.messagesPerPerson.map((person, index) => {
+  const enrich = (person, personFreq) => {
     const hourly = Chat.hourlyDataFromChat(person.messages);
-    const personFreq = perPersonFreq[index];
     return {
       name: person.name,
       color: person.color,
       messages: person.messages.length,
       words: Chat.getTotalNumberOfWords(person.messages),
       voiceNotes: countVoiceNotes(person.messages),
-      emojis: countEmojis(personFreq).slice(0, 5),
+      emojis: rankEmojis(Object.entries(personFreq)).slice(0, 5),
       hourly,
       peakHour: peakHourOf(hourly),
       // Late evening and the small hours both count as "up late", which a plain
@@ -142,18 +120,44 @@ export function collectSocialStats(chat) {
       earlyShare: shareOfHours(hourly, 5, 11),
       signatureWords: signatureWords(personFreq, overallFreq, 3),
     };
-  });
+  };
+  const enrichedPeople = chat.messagesPerPerson.map((person, index) =>
+    enrich(person, perPersonFreq[index]),
+  );
+
+  // Who "Others" are, one by one, for "Show all". In the grey of Others: the
+  // colours are taken.
+  const others = chat.messagesPerPerson.find(isOthers);
+  const rest = Object.entries(
+    Chat.getMessagesPerPerson(others ? others.messages : []),
+  )
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([name, theirs]) =>
+      enrich(
+        { name, color: othersColor, messages: theirs },
+        freqDictOf(theirs),
+      ),
+    );
+  const everyone = [...enrichedPeople.filter((p) => !isOthers(p)), ...rest];
 
   return {
     totalMessages: messages.length,
+    totalPeople: chat.numPersonsInChat,
     totalDays,
     activeDays: activeDays.size,
     averagePerDay: messages.length / totalDays,
     start,
     end,
     people: enrichedPeople,
+    rest,
+    // Numbers only: a share link has these, and not `rest` with its names.
+    peopleWithEmojis: everyone.filter(hasEmojis).length,
+    peopleWithWords: everyone.filter(hasWords).length,
   };
 }
+
+const hasEmojis = (person) => person.emojis.length > 0;
+const hasWords = (person) => person.signatureWords.length > 0;
 
 const STATS_BY_CHAT = new WeakMap();
 
@@ -183,6 +187,145 @@ function percentSplit(values) {
 }
 
 /**
+ * The entry Chat pools everyone past the eighth person in. Told by its colour
+ * too, so a contact saved as "Others" stays a person. Share links made before
+ * have nothing else to go by.
+ */
+function isOthers(person) {
+  return person.name === "Others" && person.color === othersColor;
+}
+
+/**
+ * Everyone in a group by messages, "Others" last and without a rank. Equal
+ * counts share a rank, and the next one skips: 1, 1, 3. `rest` is who
+ * "Others" are, for "Show all"; a share link doesn't have them.
+ */
+function rankPeople(stats, { t, formatNumber }) {
+  const others = stats.people.find(isOthers);
+  const named = stats.people
+    .filter((person) => person !== others)
+    .sort((a, b) => b.messages - a.messages);
+  const listed = others ? [...named, others] : named;
+  const rest = (others && stats.rest) || [];
+  const everyone = [...named, ...rest];
+  const total = listed.reduce((sum, person) => sum + person.messages, 0);
+  const most = Math.max(...named.map((person) => person.messages));
+  const withVoiceNotes = listed.some((person) => person.voiceNotes > 0);
+
+  const nameOf = (person) => {
+    if (person !== others) return person.name;
+    const label = t("pdfTool.analysis.others");
+    return stats.totalPeople
+      ? `${label} (${formatNumber(stats.totalPeople - named.length)})`
+      : label;
+  };
+  const percentOf = ({ messages }) => {
+    const percent = Math.round((messages / total) * 100);
+    // Someone who wrote is never at zero.
+    return messages && !percent ? "<1%" : `${percent}%`;
+  };
+
+  const row = (person) => ({
+    others: person === others,
+    rank:
+      person === others
+        ? ""
+        : String(
+            everyone.findIndex(({ messages }) => messages === person.messages) +
+              1,
+          ),
+    name: nameOf(person),
+    color: person.color,
+    percent: percentOf(person),
+    value: formatNumber(person.messages),
+    // The bars compare people with each other: in a big group everyone's
+    // share of the whole chat would be a sliver. "Others" isn't a person:
+    // their sum would dwarf everyone, and cut off at the top person's length
+    // it would lie, so they have no bar, only the numbers.
+    width: person === others ? null : (person.messages / most) * 100,
+    details: [
+      {
+        label: t("totalWords").replace(/\s*[:：]$/, ""),
+        value: formatNumber(person.words),
+      },
+      ...(withVoiceNotes
+        ? [
+            {
+              label: t("socialCardVoiceNotes"),
+              value: formatNumber(person.voiceNotes),
+            },
+          ]
+        : []),
+    ],
+  });
+
+  return {
+    ranking: { label: t("socialCardMessages"), people: listed.map(row) },
+    rest: rest.map(row),
+    showAll: rest.length
+      ? t("socialCardShowAll", { count: formatNumber(everyone.length) })
+      : "",
+  };
+}
+
+/** Up to this many people are all listed; of more, the first MAX_LISTED. */
+const MAX_WHOLE_GROUP = 9;
+const MAX_LISTED = 8;
+
+/**
+ * The people a card lists, most active first: the ones it shows, the `rest`
+ * behind "Show all", and `more`, the line that counts the rest where there is
+ * nothing to tap (an image, a share link). `total` is how many there are in
+ * all, for a share link, which doesn't have the rest. Links from before
+ * don't know it: they say "+ Others".
+ */
+function listPeople(stats, { t, formatNumber, has = () => true, total }) {
+  const everyone = [
+    ...stats.people.filter((person) => !isOthers(person)),
+    ...(stats.rest || []),
+  ].filter(has);
+  const shown =
+    everyone.length > MAX_WHOLE_GROUP
+      ? everyone.slice(0, MAX_LISTED)
+      : everyone;
+  const rest = everyone.slice(shown.length);
+
+  let more = "";
+  if (stats.rest || !stats.people.some(isOthers)) {
+    if (rest.length)
+      more = t("socialCardMore", { count: formatNumber(rest.length) });
+  } else if (total === undefined) {
+    more = `+ ${t("pdfTool.analysis.others")}`;
+  } else if (total > shown.length) {
+    more = t("socialCardMore", { count: formatNumber(total - shown.length) });
+  }
+
+  return {
+    shown,
+    rest,
+    more,
+    showAll: rest.length
+      ? t("socialCardShowAll", { count: formatNumber(everyone.length) })
+      : "",
+  };
+}
+
+/** Fewer messages than this say little about someone's hours. */
+const MIN_CLOCK_MESSAGES = 10;
+
+/**
+ * Who competes for "Night owl" and "Early bird". In a bigger group only
+ * people who write enough: one message at 3 am would take the title.
+ */
+function clockContenders(people) {
+  if (people.length <= 4) return people;
+  const regulars = people.filter(
+    ({ messages }) => messages >= MIN_CLOCK_MESSAGES,
+  );
+  return regulars.length > 1 ? regulars : people.slice(0, 4);
+}
+
+/**
  * Turns raw stats into the renderable card descriptors, applying the privacy
  * choices (name masking, hiding absolute counts) on the way. Cards without
  * enough data to be interesting are left out entirely.
@@ -204,6 +347,13 @@ export function buildSocialCards(stats, { t, locale }) {
   const formatHour = (hour) => `${String(hour).padStart(2, "0")}:00`;
   // The chart labels carry a trailing colon, which reads wrong as a card label.
   const label = (key) => t(key).replace(/\s*:$/, "");
+  // The rows of a card that lists people.
+  const listed = ({ shown, rest, more, showAll }, row) => ({
+    people: shown.map(row),
+    rest: rest.map(row),
+    more,
+    showAll,
+  });
   const cards = [];
 
   const overviewStats = [
@@ -227,7 +377,17 @@ export function buildSocialCards(stats, { t, locale }) {
     accent: first?.color,
   });
 
-  if (second) {
+  if (people.length > 2) {
+    // Still the "duel" card, so its image and its shares keep their name.
+    cards.push({
+      id: "duel",
+      type: "duel",
+      kicker: t("socialCardRankingKicker"),
+      title: t("socialCardRankingTitle"),
+      ...rankPeople(stats, { t, formatNumber }),
+      accent: first.color,
+    });
+  } else if (second) {
     const rows = [
       {
         label: t("socialCardMessages"),
@@ -256,15 +416,21 @@ export function buildSocialCards(stats, { t, locale }) {
     });
   }
 
-  const clockPeople = people.slice(0, 4);
+  const clock = listPeople(stats, {
+    t,
+    formatNumber,
+    total: stats.totalPeople,
+  });
+  const clockPeople = clock.shown;
   if (clockPeople.some((person) => person.messages > 0)) {
     // The card promises a contrast, so the badges are handed out by comparing
     // people against each other rather than against a fixed hour. The night owl
     // is settled first, so the same person cannot take both titles.
-    const nightOwl = clockPeople.reduce((owl, person) =>
+    const contenders = clockContenders(clockPeople);
+    const nightOwl = contenders.reduce((owl, person) =>
       person.lateShare > owl.lateShare ? person : owl,
     );
-    const earlyBird = clockPeople
+    const earlyBird = contenders
       .filter((person) => person !== nightOwl)
       .reduce(
         (bird, person) =>
@@ -277,7 +443,7 @@ export function buildSocialCards(stats, { t, locale }) {
       type: "clock",
       kicker: t("socialCardClockKicker"),
       title: t("socialCardClockTitle"),
-      people: clockPeople.map((person) => ({
+      ...listed(clock, (person) => ({
         name: person.name,
         color: person.color,
         hourly: person.hourly,
@@ -294,16 +460,20 @@ export function buildSocialCards(stats, { t, locale }) {
     });
   }
 
-  const emojiPeople = people
-    .filter((person) => person.emojis.length)
-    .slice(0, 3);
+  const emoji = listPeople(stats, {
+    t,
+    formatNumber,
+    has: hasEmojis,
+    total: stats.peopleWithEmojis,
+  });
+  const emojiPeople = emoji.shown;
   if (emojiPeople.length) {
     cards.push({
       id: "emoji",
       type: "emoji",
       kicker: t("socialCardEmojiKicker"),
       title: t("socialCardEmojiTitle"),
-      people: emojiPeople.map((person) => ({
+      ...listed(emoji, (person) => ({
         name: person.name,
         color: person.color,
         emojis: person.emojis.map((entry) => ({
@@ -315,16 +485,20 @@ export function buildSocialCards(stats, { t, locale }) {
     });
   }
 
-  const wordPeople = people
-    .filter((person) => person.signatureWords.length)
-    .slice(0, 3);
+  const words = listPeople(stats, {
+    t,
+    formatNumber,
+    has: hasWords,
+    total: stats.peopleWithWords,
+  });
+  const wordPeople = words.shown;
   if (wordPeople.length) {
     cards.push({
       id: "words",
       type: "words",
       kicker: t("socialCardWordsKicker"),
       title: t("socialCardWordsTitle"),
-      people: wordPeople.map((person) => ({
+      ...listed(words, (person) => ({
         name: person.name,
         color: person.color,
         words: person.signatureWords.map((entry) => ({

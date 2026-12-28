@@ -7,14 +7,109 @@
  *
  * The values mirror the design tokens in assets/_theme-variables.scss. They
  * are literals because Chart.js paints on a canvas and cannot read CSS custom
- * properties.
+ * properties. Ink and grid come in a light and a dark set (see adaptiveInk).
  */
-const INK = "#1d1d1f";
-const INK_MUTED = "rgba(29, 29, 31, 0.68)";
-const INK_FAINT = "rgba(29, 29, 31, 0.45)";
-const GRID = "rgba(29, 29, 31, 0.07)";
-const SURFACE = "#ffffff";
+const LIGHT_INK = {
+  dark: false,
+  ink: "#1d1d1f",
+  muted: "rgba(29, 29, 31, 0.68)",
+  faint: "rgba(29, 29, 31, 0.45)",
+  grid: "rgba(29, 29, 31, 0.07)",
+  surface: "#ffffff",
+};
+const DARK_INK = {
+  dark: true,
+  ink: "#f5f5f7",
+  muted: "rgba(245, 245, 247, 0.74)",
+  faint: "rgba(245, 245, 247, 0.52)",
+  grid: "rgba(245, 245, 247, 0.14)",
+  surface: "#1c1c1e",
+};
 const SURFACE_DARK = "#0d1418";
+
+/**
+ * The colour a chart is painted on, read from the page. The site itself is
+ * light, but dark-mode extensions in Safari (and other browsers) recolour
+ * the cards and leave the canvas alone, so the axis labels, legend and the
+ * total in the doughnut were dark grey on a dark card. Each chart looks at
+ * the first opaque background behind its canvas and picks its ink from it.
+ */
+function parseRgb(value) {
+  const m = /rgba?\(([^)]+)\)/.exec(value || "");
+  if (!m) return null;
+  const [r, g, b, a = 1] = m[1]
+    .split(/[\s,/]+/)
+    .filter(Boolean)
+    .map(Number);
+  return { r, g, b, a };
+}
+
+export function surfaceBehind(el) {
+  if (typeof window === "undefined" || !el) return null;
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+    const rgb = parseRgb(window.getComputedStyle(node).backgroundColor);
+    if (rgb && rgb.a >= 0.5) return rgb;
+  }
+  return null;
+}
+
+export function isDarkSurface(rgb) {
+  if (!rgb) return false;
+  // Relative luminance, sRGB.
+  const lin = (c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const l = 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
+  return l < 0.2;
+}
+
+export function inkFor(el) {
+  const rgb = surfaceBehind(el);
+  if (!isDarkSurface(rgb)) return LIGHT_INK;
+  return { ...DARK_INK, surface: `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` };
+}
+
+const inkOf = (chart) => (chart && chart.$waInk) || LIGHT_INK;
+// Scriptable colours: Chart.js calls these with a context that knows its chart.
+const INK_MUTED = (ctx) => inkOf(ctx && ctx.chart).muted;
+const INK_FAINT = (ctx) => inkOf(ctx && ctx.chart).faint;
+const GRID = (ctx) => inkOf(ctx && ctx.chart).grid;
+/** The card behind the chart, for hairlines that cut marks apart. */
+export const SURFACE = (ctx) => inkOf(ctx && ctx.chart).surface;
+
+/**
+ * Chart.js plugin: works out the ink before the first paint and again when
+ * the page changes under the chart (a dark-mode extension switching on with
+ * the system theme, or the chart moving into a light PDF capture).
+ */
+export const adaptiveInk = {
+  id: "adaptiveInk",
+  beforeInit(chart) {
+    chart.$waInk = inkFor(chart.canvas);
+  },
+  beforeUpdate(chart) {
+    chart.$waInk = inkFor(chart.canvas);
+  },
+  afterDraw(chart) {
+    if (chart.$waInkCheck) return;
+    // At most once a second, and never inside the draw itself.
+    chart.$waInkCheck = setTimeout(() => {
+      chart.$waInkCheck = null;
+      if (!chart.canvas || !chart.canvas.isConnected) return;
+      const next = inkFor(chart.canvas);
+      if (
+        next.dark !== inkOf(chart).dark ||
+        next.surface !== inkOf(chart).surface
+      ) {
+        chart.update("none");
+      }
+    }, 1000);
+  },
+  afterDestroy(chart) {
+    clearTimeout(chart.$waInkCheck);
+  },
+};
 
 export const chartFontFamily =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
@@ -231,10 +326,11 @@ export const doughnutCenterText = {
         chartArea.bottom - chartArea.top,
       ) / 2;
 
+    const ink = inkOf(chart);
     ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = INK;
+    ctx.fillStyle = ink.ink;
     ctx.font = `700 ${Math.max(16, radius * 0.3)}px ${chartFontFamily}`;
     ctx.fillText(
       String(options.value),
@@ -243,7 +339,7 @@ export const doughnutCenterText = {
     );
 
     if (options.label) {
-      ctx.fillStyle = INK_FAINT;
+      ctx.fillStyle = ink.faint;
       ctx.font = `600 ${Math.max(10, radius * 0.11)}px ${chartFontFamily}`;
       ctx.fillText(options.label, x, y + radius * 0.2);
     }

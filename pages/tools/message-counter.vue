@@ -1,8 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsMessageCounter.heroEyebrow')"
       :title="t('toolsMessageCounter.heroTitle')"
       :subtitle="t('toolsMessageCounter.heroSubtitle')"
       :note="t('toolsMessageCounter.heroNote')"
@@ -14,7 +13,7 @@
           @reset="onReset"
         />
       </div>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Results Section (Visible when chat is parsed) -->
     <LandingSection
@@ -128,7 +127,7 @@
             <tbody>
               <tr v-for="p in analysis.participants" :key="p.name">
                 <td class="font-bold name-cell">
-                  <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
+                  <span class="avatar-circle">{{ firstLetter(p.name) }}</span>
                   {{ p.name }}
                 </td>
                 <td class="mono-cell font-bold">
@@ -208,9 +207,11 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatMessage, ChatAttachment } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { firstLetter } from "~/utils/initials";
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();

@@ -121,7 +121,7 @@ for (const {
       buffer: Buffer.from("<!doctype html>"),
     });
     await expect(
-      page.getByText(/select JSON when requesting your export/),
+      page.getByText("This export is HTML, but we need JSON."),
     ).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`/${key}-chat-analyzer/$`));
 
@@ -134,7 +134,7 @@ for (const {
     await expect(
       page
         .getByRole("alert")
-        .filter({ hasText: /select JSON when requesting your export/ }),
+        .filter({ hasText: "Set the format to JSON, not HTML" }),
     ).toBeVisible();
   });
 

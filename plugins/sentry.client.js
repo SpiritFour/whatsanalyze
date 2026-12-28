@@ -1,5 +1,7 @@
 import { onNuxtReady } from "#imports";
+import { domConflictLog } from "~/utils/domConflict";
 import { captureException, setSentryLoader } from "~/utils/sentry";
+import { isInjectedScriptError, scrubEvent } from "~/utils/sentryEvent";
 import { ignoreChunkError } from "./chunk-error-reload.client";
 
 // Sentry loads once the page has painted (or at the first error before
@@ -7,15 +9,7 @@ import { ignoreChunkError } from "./chunk-error-reload.client";
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig();
 
-  // Current share links carry a key in the fragment, older ones in the query.
-  // Sentry copies the page URL into the request, breadcrumbs, spans and trace
-  // data. Rather than chase every field, redact it across the whole event.
-  const scrubEvent = (event) =>
-    JSON.parse(
-      JSON.stringify(event)
-        .replace(/\b(key|iv)=[^&#\s"]*/g, "$1=[redacted]")
-        .replace(/#[\w\-.=%]{20,}/g, "#[redacted]"),
-    );
+  const domConflicts = domConflictLog(nuxtApp);
 
   let sentry;
   const load = () =>
@@ -24,6 +18,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         Sentry.init({
           dsn: "https://48bdeb273a134a8095aef20174fdadcb@o824314.ingest.sentry.io/5810773",
           enabled: !config.public.local,
+          release: config.public.sentryRelease,
           integrations: [
             Sentry.browserTracingIntegration({
               router: nuxtApp.$router,
@@ -33,13 +28,13 @@ export default defineNuxtPlugin((nuxtApp) => {
           // 100% exhausted the monthly span quota by mid-month (Dec 2026).
           tracesSampleRate: 0.1,
           beforeSendTransaction: scrubEvent,
-          beforeSend(rawEvent) {
-            const event = scrubEvent(rawEvent);
-            if (!config.public.local && event.exception) {
-              Sentry.showReportDialog({ eventId: event.event_id });
-            }
-            return event;
-          },
+          beforeSend: (event, hint) =>
+            isInjectedScriptError(event, {
+              userAgent: navigator.userAgent,
+              host: location.host,
+            })
+              ? null
+              : scrubEvent(domConflicts.addTo(event, hint?.originalException)),
         });
         return Sentry;
       })
@@ -52,7 +47,10 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   // What @sentry/nuxt's own client plugin reported: Vue and Nuxt errors,
   // without the 3xx/4xx Nuxt errors (a missing page is not a bug).
-  nuxtApp.hook("vue:error", captureException);
+  nuxtApp.hook("vue:error", (error, instance, info) => {
+    domConflicts.note(error, instance, info);
+    captureException(error);
+  });
   nuxtApp.hook("app:error", (error) => {
     const status = error?.statusCode;
     if (status >= 300 && status < 500) return;

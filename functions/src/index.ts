@@ -18,6 +18,7 @@ export { getCheckoutSession } from "./stripe/getCheckoutSession";
 export { createCheckoutSession } from "./stripe/createCheckoutSession";
 export { createCustomerPortal } from "./stripe/createCustomerPortal";
 export { verifySubscription } from "./stripe/verifySubscription";
+export { resendSubscriptionId } from "./stripe/resendSubscriptionId";
 
 export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 
@@ -26,6 +27,7 @@ export { sendQueuedMail } from "./sendMail";
 
 export { analyzeChatAi, coachChatAi, getAiAllowance } from "./ai/analyzeChatAi";
 export { createShareImage } from "./ai/shareImage";
+export { createWrappedSlides } from "./ai/wrappedSlides";
 export {
   publishSharePicture,
   sharePicture,

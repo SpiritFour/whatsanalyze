@@ -1,8 +1,8 @@
 import { SYSTEM_AUTHOR } from "../systemMessages";
+import { META_HTML, META_JSON_REQUIRED } from "./names";
 
+export { META_HTML, META_JSON_REQUIRED };
 export const META_THREAD_FILE = /(?:^|\/)message_\d+\.json$/i;
-export const META_HTML = /(?:^|\/)message_\d+\.html$/i;
-export const META_JSON_REQUIRED = "meta_json_required";
 
 const text = (value) => (typeof value === "string" ? value : "");
 const array = (value) => (Array.isArray(value) ? value : []);

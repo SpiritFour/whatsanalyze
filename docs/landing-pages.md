@@ -14,7 +14,7 @@ product. Each page targets a specific search intent, converts to the analyzer
 | `/tools/same-fight-again` | The same argument again and again: understand the pattern | Drop box to the AI reading (`?ask=better`), example `AiReport` |
 | `/tools/always-texting-first` | Always the one who starts: who starts, who replies how fast | Drop box with the numbers on the page (`TextingFirstNumbers`) |
 | `/tools/losing-interest` | Slower replies, longer silences: what changed, calmly | Drop box with the numbers on the page (`LosingInterestResult`) |
-| `/tools/what-to-reply` | A message to answer: help from the AI coach | Drop box to the AI reading, example coach exchange (`ReplyExample`) |
+| `/tools/what-to-reply` | A message to answer: help from the AI coach | Paste box for one message, no export (`PasteReply`, free cloud coach turns), then the drop box to the AI reading, example coach exchange (`ReplyExample`) |
 
 The four situation pages (2026-11) sit in their own group at the top of the
 `/tools` hub (`situationTools` in `composables/useSiteNav.ts`). Each offers a

@@ -2,7 +2,10 @@
   <div class="wa-scope flex flex-col gap-6">
     <!-- The right gutter keeps the second name clear of the share button the
          card frame floats in this corner. -->
-    <div class="flex items-baseline justify-between gap-4 pr-11">
+    <div
+      class="flex items-baseline justify-between gap-4"
+      :class="{ 'pr-11': !chartsToLookAt }"
+    >
       <span class="text-base font-bold" :style="{ color: left.color }">
         {{ left.name }}
       </span>
@@ -37,6 +40,8 @@
 <script>
 export default {
   name: "HighlightsDuel",
+  // Room for the share button, where there is one (components/Share.vue).
+  inject: { chartsToLookAt: { default: false } },
   props: {
     card: { type: Object, required: true },
   },

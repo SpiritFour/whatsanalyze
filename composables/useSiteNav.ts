@@ -1,3 +1,4 @@
+import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
 import { computed } from "vue";
 
 export interface SiteNavLink {
@@ -95,7 +96,22 @@ export function useToolsNav() {
 
   // The situation pages: each starts from something a person is going through
   // and leads to the tool that answers it.
+  // The New Year's deep dive leads the list while it is in season; its page
+  // stays reachable all year.
+  const seasonal = useSeasonalQuestions();
   const situationTools = computed<SiteNavLink[]>(() => [
+    ...(seasonal.value.includes("newyear")
+      ? [
+          {
+            to: localePath("/tools/new-year-resolutions"),
+            title: t("situationNewYear.navLabel"),
+            text: t("toolsHub.toolNewYearText"),
+            icon: "mdi-party-popper",
+            color: "#facc15",
+            bg: "rgba(250, 204, 21, 0.15)",
+          },
+        ]
+      : []),
     {
       to: localePath("/tools/same-fight-again"),
       title: t("situationSameFight.navLabel"),

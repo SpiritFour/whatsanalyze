@@ -106,7 +106,7 @@ const onChange = (event) => {
 
   // The name only on a wide header. CSS rather than JS, so the prerendered
   // header already looks like the hydrated one and nothing jumps.
-  @media (max-width: 1024px) {
+  @media (max-width: 1199px) {
     display: none;
   }
 }

@@ -21,11 +21,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm ci-dev-build
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - uses: FirebaseExtended/action-hosting-deploy@v0
         id: firebase_deploy
         with:
@@ -61,12 +56,3 @@ jobs:
                 description: 'Deployed to Firebase Hosting preview channel'
               });
             }
-      - name: Sentry Release
-        uses: getsentry/action-release@v1.1.5
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
-        with:
-          environment: pr
-          sourcemaps: "./dist"

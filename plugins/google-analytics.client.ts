@@ -4,8 +4,10 @@ import { useConsent } from "~/composables/useConsent";
 import {
   contentGroupFor,
   GA_MEASUREMENT_ID,
+  setCameViaShare,
   setContentGroup,
   setFirstLanding,
+  setInternalTraffic,
 } from "~/composables/useAnalytics";
 import {
   CONSENT_DEFAULT,
@@ -58,6 +60,15 @@ export default defineNuxtPlugin((nuxtApp) => {
   // pages later still records where the visitor landed, and nothing is
   // stored on the device before that yes.
   const landingPath = window.location.pathname;
+  // The same for the share link that brought the visitor in, and for
+  // `?internal=1` (this device is ours for good) or `?internal=0` (undo it):
+  // their parameters are gone a few pages later.
+  const landing = {
+    pathname: window.location.pathname,
+    search: window.location.search,
+    hash: window.location.hash,
+  } as Location;
+  const internal = new URLSearchParams(window.location.search).get("internal");
 
   const bootstrap = () => {
     window.dataLayer = window.dataLayer || [];
@@ -68,7 +79,9 @@ export default defineNuxtPlugin((nuxtApp) => {
     window.gtag("consent", "default", CONSENT_DEFAULT);
     window.gtag("consent", "update", consentUpdate(GRANTED));
     window.gtag("js", new Date());
+    setInternalTraffic(internal === null ? undefined : internal === "1");
     setFirstLanding(landingPath);
+    setCameViaShare(landing);
     const initialPath = contentGroupFor(window.location.pathname);
     window.gtag("config", GA_MEASUREMENT_ID, {
       content_group: initialPath,
@@ -105,11 +118,13 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
     // Also for a returning visitor who said no: the _ga cookies of a visit
     // from before this banner existed would otherwise stay, and so would the
-    // first landing page setFirstLanding keeps for analytics.
+    // first landing page and the share that brought them in, which
+    // setFirstLanding and setCameViaShare keep for analytics.
     if (choice !== null || bootstrapped) {
       clearAnalyticsCookies();
       try {
         window.localStorage.removeItem("wa-first-landing");
+        window.localStorage.removeItem("wa-came-via-share");
       } catch {
         // Storage blocked: there is nothing kept to remove.
       }

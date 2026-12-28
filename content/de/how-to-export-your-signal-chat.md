@@ -46,6 +46,16 @@ Der Originalexport wird in deinem Browser gelesen und nicht hochgeladen. Für di
 
 Wenn Sprachnachrichten als Text im PDF erscheinen sollen, exportiere mit Medien und packe den gesamten Exportordner als ZIP. Wähle mit Pro im Chat-PDF-Tool **Sprachnachrichten als Text**. Beim ersten Mal lädt der Browser ein Modell von etwa 77 MB und transkribiert die Aufnahmen lokal. [Anleitung zur Transkription](/de/tools/voice-message-transcription/)
 
+## [Signal-Chat als PDF speichern]{#pdf}
+
+Der Export von Signal ist eine Datendatei mit allen deinen Chats. Im PDF steht nur die Unterhaltung, die du auswählst. So gibst du auch einen einzelnen Chat besser weiter.
+
+1. Exportiere aus Signal, mit Medien, wenn das PDF die Fotos zeigen soll. Zippe dann den ganzen Ordner oder nimm für den reinen Text nur `main.jsonl`.
+2. Öffne die Datei im [Chat-PDF-Tool](/de/tools/whatsapp-to-pdf/) und wähle die Unterhaltung aus.
+3. Such dir ein Design aus und speichere oder drucke das PDF.
+
+Die Vorschau mit den ersten 100 Nachrichten ist kostenlos, das vollständige PDF ein Einmalkauf. Es entsteht in deinem Browser, deine Nachrichten werden nicht hochgeladen. Für Anwälte und Gerichte gibt es das [Beweis-PDF](/de/tools/court-evidence/): nummerierte Zeilen, genaue Zeitstempel und ein Fingerabdruck deines Exports.
+
 ## Was im Export steckt
 
 - `main.jsonl`: die exportierten Chats mit Nachrichten, Absendern und Zeitstempeln. Nicht alle Inhalte werden exportiert; abgelaufene Nachrichten fehlen beispielsweise.

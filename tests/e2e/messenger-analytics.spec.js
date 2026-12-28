@@ -1,4 +1,10 @@
-const { test, expect, analyzeChat, gaEvents } = require("./fixtures");
+const {
+  EXAMPLE_CHAT,
+  test,
+  expect,
+  analyzeChat,
+  gaEvents,
+} = require("./fixtures");
 
 /** The params of every event of one name the page has sent so far. */
 const sent = async (page, name) =>
@@ -56,19 +62,33 @@ test("a Telegram upload is counted as Telegram", async ({ page }) => {
   ]);
 });
 
+test("a tool page tells an own chat read from the sample's", async ({
+  page,
+}) => {
+  await page.goto("/tools/losing-interest/");
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+  await expect(page.locator("#results")).toBeVisible();
+  await expect
+    .poll(() => sent(page, "tool_analyzed"))
+    .toEqual([expect.objectContaining({ origin: "own_upload" })]);
+
+  await page.goto("/tools/losing-interest/");
+  await page.getByTestId("upload-sample").first().click();
+  await expect(page.locator("#results")).toBeVisible();
+  await expect
+    .poll(() => sent(page, "tool_analyzed"))
+    .toEqual([expect.objectContaining({ origin: "sample" })]);
+});
+
 test("picking a messenger in the works-with row is counted", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Show 4 more apps" }).click();
   await page.getByRole("button", { name: "Signal", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Signal", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 
-  expect(await sent(page, "expand_messengers")).toEqual([
-    expect.objectContaining({ hidden_count: 4, source_page: "/" }),
-  ]);
   expect(await sent(page, "select_messenger")).toEqual([
     expect.objectContaining({ messenger: "signal", source_page: "/" }),
   ]);

@@ -29,6 +29,16 @@ Apri ogni download separatamente in WhatsAnalyze. Se Messenger offre la scelta d
 
 [Assistenza Messenger per scaricare le chat con crittografia](https://www.facebook.com/help/messenger-app/677912386869109)
 
+## [Salvare una chat di Messenger in PDF]{#pdf}
+
+Il download di Facebook contiene file JSON o HTML, non un PDF. WhatsAnalyze trasforma una conversazione in un PDF da leggere, conservare e stampare.
+
+1. Esporta i messaggi in JSON. Le chat con crittografia end-to-end arrivano in un download separato, quindi crea il loro PDF da quel file.
+2. Apri il file nello [strumento PDF](/it/tools/whatsapp-to-pdf/) e scegli la conversazione.
+3. Scegli uno stile, poi salva il PDF o stampalo.
+
+L’anteprima con i primi 100 messaggi è gratuita e il PDF completo è un acquisto una tantum. Viene creato nel tuo browser, quindi i tuoi messaggi non vengono caricati. Per un avvocato o un tribunale usa il [PDF come prova in tribunale](/it/tools/court-evidence/): righe numerate, orari esatti e un’impronta della tua esportazione.
+
 ## Ascoltare e trascrivere i messaggi vocali
 
 Apri lo ZIP con le cartelle multimediali originali. Il JSON contiene il testo e i riferimenti ai file audio. L’analizzatore riproduce i file supportati, anche quando Messenger conserva i vocali in formato `.mp4`.

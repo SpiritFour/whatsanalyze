@@ -46,6 +46,16 @@ The original export is read in your browser, not uploaded. To restore a PDF afte
 
 To include voice messages in the PDF as text, export with media and zip the complete Signal export folder. In the chat PDF tool, choose **Voice messages as text** with Pro. The first run downloads a model of about 77 MB, then your browser transcribes the audio locally. [Voice transcription guide](/tools/voice-message-transcription/)
 
+## [Save a Signal chat as a PDF]{#pdf}
+
+Signal's export is a data file with all your chats in it. A PDF holds only the conversation you choose, so it is also the better way to pass a single chat on.
+
+1. Export from Signal, with media if the PDF should show the photos. Then zip the whole folder, or use `main.jsonl` for the text alone.
+2. Open the file in the [chat PDF tool](/tools/whatsapp-to-pdf/) and choose the conversation.
+3. Pick a look, then save the PDF or print it.
+
+The preview with the first 100 messages is free, and the full PDF is a one-time purchase. It is made in your browser, so your messages aren't uploaded. For a lawyer or a court, use the [court evidence PDF](/tools/court-evidence/): numbered lines, exact timestamps and a fingerprint of your export.
+
 ## What's in the export
 
 - `main.jsonl`: the chats Signal exported, with messages, senders and timestamps. Some content, such as expired messages, is not included.

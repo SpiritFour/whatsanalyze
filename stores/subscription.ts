@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { setInternalTraffic } from "~/composables/useAnalytics";
 
 export interface SubscriptionData {
   email: string;
@@ -6,6 +7,8 @@ export interface SubscriptionData {
   customerName?: string;
   expiresAt: string;
   customerId?: string;
+  /** Older stored logins have none: Pro. */
+  plan?: "pro" | "ultra";
 }
 
 interface SubscriptionStoreState {
@@ -45,6 +48,9 @@ export const useSubscriptionStore = defineStore("subscription", {
     },
     getCustomerId(state: SubscriptionStoreState) {
       return state.subscription?.customerId;
+    },
+    isUltra(state: SubscriptionStoreState): boolean {
+      return state.subscription?.plan === "ultra";
     },
     isSubscriptionValid(state: SubscriptionStoreState): boolean {
       if (!state.subscription?.expiresAt) return false;
@@ -105,8 +111,12 @@ export const useSubscriptionStore = defineStore("subscription", {
           customerName?: string;
           expiresAt?: string;
           customerId?: string;
+          plan?: "pro" | "ultra";
+          internal?: boolean;
         };
 
+        // The demo account keeps its device out of the analytics from here on.
+        if (data.isValid && data.internal) setInternalTraffic(true);
         if (data.isValid && data.expiresAt) {
           this.setSubscription({
             email,
@@ -114,6 +124,7 @@ export const useSubscriptionStore = defineStore("subscription", {
             customerName: data.customerName,
             expiresAt: data.expiresAt,
             customerId: data.customerId,
+            plan: data.plan,
           });
         } else {
           this.clearSubscription();

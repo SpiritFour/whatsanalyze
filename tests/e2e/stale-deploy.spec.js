@@ -195,6 +195,59 @@ test.describe("a page from before a deploy", () => {
     await expect(page).toHaveURL(/\/impressum\/$/);
   });
 
+  test("keeps an analysed chat when a link's page script fails to prefetch @ios", async ({
+    page,
+  }) => {
+    let failing = false;
+    const documents = [];
+    await page.route("**/*", async (route) => {
+      const request = route.request();
+      if (request.resourceType() === "document") {
+        const url = new URL(request.url());
+        documents.push(url.pathname + url.search);
+        return route.fallback();
+      }
+      if (failing && new URL(request.url()).pathname.startsWith("/_nuxt/")) {
+        return route.fulfill({ status: 404, body: "" });
+      }
+      return route.fallback();
+    });
+
+    await page.goto("/");
+    // This test starts with a working analysis. Wait for the sample button's
+    // handler before simulating a deploy that breaks the later prefetch.
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+    await page
+      .locator("#dropzone-slot .file-handler")
+      .getByRole("button", { name: "See a sample chat" })
+      .click();
+    await expectAnalysis(page);
+    // A deploy replaced every script the page has not loaded yet, and a link
+    // scrolled into view prefetches its page, the way NuxtLink does. A page
+    // no link on / points to, so an idle prefetch can't have loaded it first.
+    failing = true;
+    const prefetchFailed = await page.evaluate(async () => {
+      const nuxtApp = window.useNuxtApp();
+      const path = "/wrapped/subscription/canceled/";
+      nuxtApp.callHook("link:prefetch", path);
+      const { matched } = nuxtApp.$router.resolve(path);
+      try {
+        await matched[0].components.default();
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    expect(prefetchFailed).toBe(true);
+    // Long enough for a reload to have started, were there one.
+    await page.waitForTimeout(3000);
+
+    expect(documents).toEqual(["/"]);
+    await expectAnalysis(page);
+  });
+
   test("loads itself again when its translations are gone, and shows texts, not keys @ios", async ({
     page,
   }) => {
@@ -226,14 +279,47 @@ test.describe("a page from before a deploy", () => {
 
     await page.goto("/");
     await expect.poll(() => documents.length).toBe(2);
-    // The second time it gives up and comes to life, keys and all, rather
-    // than reload in a loop.
-    await page.waitForFunction(
-      () => document.documentElement.dataset.hydrated === "true",
-    );
+    // Neither a loop of reloads nor a page of keys: the texts the page came
+    // with stay on screen.
     await page.waitForTimeout(3000);
 
     expect(documents).toHaveLength(2);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await expect(page.locator("footer")).not.toContainText(/footer\./);
+  });
+
+  test("waits out a connection that drops, without a reload or keys @ios", async ({
+    page,
+  }) => {
+    let online = false;
+    let asked = 0;
+    const documents = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "document") documents.push(request.url());
+    });
+    await page.route("**/_i18n/**", (route) => {
+      asked++;
+      return online ? route.fallback() : route.abort("connectionreset");
+    });
+
+    await page.goto("/");
+    // The app's own tries, and at least two of the recovery's.
+    await expect.poll(() => asked).toBeGreaterThan(3);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await expect(page.locator("footer")).not.toContainText(/footer\./);
+    expect(await isHydrated(page)).toBe(false);
+
+    online = true;
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "true",
+    );
+    expect(documents).toHaveLength(1);
+    await expect(page.locator("main")).not.toContainText(TRANSLATION_KEY);
+    await page
+      .locator("#dropzone-slot .file-handler")
+      .getByRole("button", { name: "See a sample chat" })
+      .click();
+    await expectAnalysis(page);
   });
 
   test("loads a page again whose new language's translations are gone", async ({

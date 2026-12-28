@@ -27,7 +27,7 @@
   "nav": {
     "mainApp": "WhatsAnalyze 首頁",
     "subscription": "Pro 訂閱",
-    "subscriptionActive": "Pro 使用中",
+    "subscriptionActive": "{plan} 使用中",
     "privacy": "隱私權",
     "exportGuide": "匯出教學",
     "appTitle": "WhatsApp Wrapped",
@@ -50,16 +50,8 @@
       "subtitle": "從你的 WhatsApp 聊天資料，講述你們關係的故事",
       "usedBy": "已有數千人使用。",
       "english": {
-        "tagline": "{year} 年 WhatsApp Wrapped 來了",
         "headline": "你的聊天，像故事一樣娓娓道來",
-        "descriptionMobile": "把 WhatsApp 匯出檔變成一則可以滑動翻閱的故事：誰傳得比較多、你的傳訊年齡、聊天室裡的角色，還有一張屬於你的狀態卡片。你的訊息永遠不會離開瀏覽器。",
-        "descriptionDesktop": "把 WhatsApp 匯出檔變成一則可以滑動翻閱的故事：你的聊天，像屬於自己的私人年度回顧。猜猜誰傳得比較多，看看你的傳訊年齡，找出誰是夜貓子，然後把卡片發到你的狀態。所有計算都在你的裝置上完成，你的訊息永遠不會離開瀏覽器。",
-        "highlights": [
-          "隱私設計",
-          "可分享到狀態的卡片",
-          "加密分享連結",
-          "只儲存在你的裝置上"
-        ]
+        "descriptionDesktop": "把 WhatsApp 匯出檔變成一則可以滑動翻閱的故事：你的聊天，像屬於自己的私人年度回顧。猜猜誰傳得比較多，看看你的傳訊年齡，找出誰是夜貓子，然後把卡片發到你的狀態。所有計算都在你的裝置上完成，你的訊息永遠不會離開瀏覽器。"
       }
     },
     "sections": {
@@ -293,7 +285,53 @@
         "title": "分享卡片",
         "description": "把你的 Wrapped 儲存成適合 WhatsApp 狀態或 Instagram 限時動態的圖片"
       }
-    ]
+    ],
+    "aiCards": {
+      "title": "為你的 WhatsApp Wrapped 加上 {n} 張 AI 卡片",
+      "intro": "Wrapped 免費：聊天年齡、角色、紀錄等等。有了 Pro，AI 還會讀你們這一年的對話，再寫 {n} 張卡片，兩人聊天或整個群組都可以。",
+      "cards": {
+        "awards": "聊天室裡每個人都有一個好笑的獎，附得獎理由。",
+        "typical": "一段虛構的對話，卻像直接出自你們的聊天。",
+        "emojis": "每人一個表情符號，還有理由。",
+        "dictionary": "只有你們會用的詞，終於有了解釋。",
+        "message": "一則值得裱框的真實訊息。",
+        "chapters": "把這一年分成幾章，每章都有標題。",
+        "gag": "那個一再出現的老哏。",
+        "movie": "片名、宣傳語，還有誰演誰。",
+        "powers": "每個人最拿手的事，和唯一的弱點。",
+        "names": "三個你們的聊天室早該取的名字。",
+        "forecast": "從今年看來，明年會怎樣。"
+      },
+      "howTitle": "如何取得",
+      "how": "上傳聊天，滑完免費的 Wrapped。最後一頁會出現 {n} 張 AI 卡片。有 Pro 的話，點一下就會寫好並加進你的故事。每次會用掉當天的一次 AI 分析。",
+      "privacyTitle": "AI 會看到什麼",
+      "privacy": "在你點下去之前，不會有任何內容送到 AI。之後，當年訊息的部分摘錄會送到 OpenAI。聊天成員的名字會變成「Person A」，電話號碼和連結會移除。訊息中提到的其他名字會保留。我們不會儲存。",
+      "cta": "免費製作我的 Wrapped",
+      "pro": "查看 Pro 的所有內容",
+      "question": "Wrapped 的 AI 卡片要多少錢？",
+      "answer": "包含在 WhatsAnalyze Pro 中：{price}。隨時可以取消。Wrapped 本身一直免費。",
+      "sample": {
+        "award1": "年度人體鬧鐘",
+        "reason1": "「太陽都起來了，你也該起來」，每天早上都說。",
+        "award2": "賴床傳奇",
+        "reason2": "先說不要，再拜託多睡五分鐘。",
+        "emoji1": "早班加上「早安安安」，天天如此。",
+        "emoji2": "機票訂好了，行李箱卻塞不下。",
+        "quote": "「甜的東西」這範圍也太大",
+        "why": "購物清單上的一行，引發一場長談。",
+        "film": "再五分鐘",
+        "tagline": "兩個人、一張購物清單，還有很多「甜的東西」。",
+        "role1": "比太陽還早起",
+        "role2": "醒了。差不多。",
+        "gag": "鴿子 Gerald。評鑑早餐、坐在腳踏車上、撞倒羅勒，而且一點也不抱歉。",
+        "forecast": "會有一盆新的羅勒。它撐不到三月。",
+        "name1": "星期天吃鬆餅",
+        "name2": "北非蛋還是湯？",
+        "name3": "Gerald 後援會"
+      },
+      "buy": "取得你的 Pro Wrapped",
+      "included": "已包含在你的訂閱中"
+    }
   },
   "upload": {
     "dragDrop": "點選即可上傳，或把你的 WhatsApp 匯出檔拖放到這裡。",
@@ -456,7 +494,7 @@
       "you": "你",
       "picture": {
         "askTitle": "最後來一張聊天插畫？",
-        "askText": "AI 會閱讀你們的聊天，畫成一張可在最後分享的插畫。它只會收到匿名化的片段：姓名會換成「Person A」，電話號碼和連結會被移除。這些片段會傳給 OpenAI，且不會被保存。免費。",
+        "askText": "AI 會閱讀你們的聊天，畫成一張可在最後分享的插畫。它只會收到匿名化的片段：姓名會換成「Person A」，電話號碼和連結會被移除。這些片段會傳給 OpenAI。免費。",
         "yes": "好，畫吧",
         "no": "不用了，謝謝",
         "drawing": "正在繪製你的插畫…",
@@ -657,7 +695,10 @@
         "withLinkNote": "看到貼文的人都能打開這個故事，包括名字和訊息。",
         "linkCopiedHint": "在 iPhone 上分享時會複製連結：請貼在圖片下方。",
         "linkCopiedPaste": "已複製連結：請貼在圖片下方。",
+        "sendLink": "接著傳送連結",
         "makeYours": "製作你自己的 Wrapped",
+        "yourTurn": "換你了：你的哪個聊天會讓你大吃一驚？",
+        "phoneOnly": "WhatsApp 只能從手機匯出聊天。請在有這個聊天的手機上打開這個連結。",
         "sampleNote": "這是範例聊天。匯出你自己的聊天，只差一步。",
         "shareText": "我們的 WhatsApp Wrapped {year} 👀 製作你的：",
         "linkText": "我幫我們的聊天做了 Wrapped 👀 猜猜誰傳得比較多？",
@@ -666,7 +707,12 @@
         "copyLink": "複製連結",
         "uploadFailed": "故事沒有上傳成功，所以連結還無法開啟。",
         "retry": "再試一次",
-        "uploaded": "完成。連結現在可以開啟了。"
+        "uploaded": "完成。連結現在可以開啟了。",
+        "goesOutLink": "附上故事連結，包含名字",
+        "change": "變更",
+        "optionsTitle": "要分享什麼？",
+        "newChat": "其他聊天",
+        "done": "完成"
       },
       "funniest": {
         "eyebrow": "最大的笑點",
@@ -736,6 +782,38 @@
         "edited": "{count} 則已編輯的訊息 | {count} 則已編輯的訊息",
         "deletedOne": "{name} 刪除了這則。",
         "deletedAllBy": "全部都是 {name} 刪的。"
+      },
+      "ai": {
+        "title": "得獎的是……",
+        "chapters": "{year} 年分章回顧",
+        "gag": "你們的老哏",
+        "forecast": "{year} 年預報",
+        "retry": "再試一次",
+        "consent": "為此，聊天的片段會傳送至 OpenAI。聊天室所有成員的姓名會變成「Person A」，電話號碼和連結會移除。訊息中提到的其他姓名會保留。我們不會儲存這些片段。",
+        "working": "評審正在讀你們的聊天……",
+        "workingText": "請稍候片刻。",
+        "failed": "這次沒能產生 AI 卡片，請再試一次。",
+        "limit": "你今天的 AI 分析次數已用完，明天再來吧。",
+        "noChat": "你的聊天已不在這個瀏覽器中。請重新上傳以取得 AI 卡片。",
+        "awards": "你們的獎項",
+        "more": "等等，還有更多！",
+        "want": "我要再看 {n} 張卡片",
+        "reveal": "顯示我的 {n} 張 AI 卡片",
+        "included": "已包含在你的 Pro 中",
+        "whichAward": "{name}會得到什麼獎？",
+        "yourForecast": "你們的 {year} 年預報",
+        "withPro": "使用 Pro：",
+        "typical": "你們聊天就像這樣",
+        "typicalNote": "純屬虛構，但你們心裡有數。",
+        "emojis": "你是哪個表情符號？",
+        "message": "年度訊息",
+        "dictionary": "你們的專屬辭典",
+        "movie": "即將上映",
+        "powers": "你們的超能力",
+        "weakness": "弱點：{what}",
+        "names": "這個聊天室該叫什麼",
+        "namesAlso": "其他候選",
+        "film": "把你們的一年拍成電影"
       }
     }
   },
@@ -746,6 +824,9 @@
     "description": "免費的 WhatsApp Wrapped {year}：可以滑動翻閱的聊天回顧。誰傳得比較多、你的傳訊年齡、角色、連續紀錄和最常用的表情符號，還附上可分享的卡片。在你的瀏覽器中執行。",
     "resultsTitle": "你的 WhatsApp Wrapped 故事",
     "resultsDescription": "查看你個人化的 WhatsApp Wrapped 年度回顧故事。",
+    "shareTitle": "給你的 WhatsApp Wrapped 👀",
+    "shareDescription": "點選瀏覽這個聊天的一年：誰傳得比較多、傳訊年齡、各自的角色。免費製作你自己的。",
+    "shareImageAlt": "WhatsApp Wrapped：點選瀏覽的聊天年度故事",
     "h1": "WhatsApp Wrapped {year}"
   },
   "wrappedFaq": {
@@ -773,7 +854,9 @@
     "eyebrow": "你在 {messenger} 上的一年",
     "title": "{messenger} Wrapped {year}",
     "text": "把你的聊天年度內容變成一則可以滑動翻閱的故事：誰傳得比較多、你的傳訊年齡、聊天室裡的角色，以及一張可放上狀態的卡片。免費，而且在你的瀏覽器中執行。",
-    "cta": "製作你的 {messenger} Wrapped {year}"
+    "cta": "製作你的 {messenger} Wrapped {year}",
+    "bannerTitle": "{messenger} Wrapped {year} 來了",
+    "bannerCta": "製作你的"
   },
   "wrappedAi": {
     "button": "用 AI 回顧我們的一年",

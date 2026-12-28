@@ -2,11 +2,15 @@
   <!-- Under every drop box, wherever a chat is open: whether it is kept on
        this device, with the way out one tap away (docs/saved-chats.md,
        "Safety"). Nothing until the answer is known, so it never flickers
-       from "Not kept" to "Saved" while a save is under way. -->
+       from "Not kept" to "Saved" while a save is under way. Its room is
+       kept meanwhile, so the line arriving doesn't push the page down. -->
   <p
-    v-if="state"
+    v-if="!sample"
     class="library-status"
-    :class="`library-status--${state}`"
+    :class="[
+      state && `library-status--${state}`,
+      { 'library-status--linked': !onResults },
+    ]"
     role="status"
   >
     <template v-if="state === 'saved'">
@@ -28,8 +32,18 @@
       >
         {{ t("library.dontKeep") }}
       </button>
+      <!-- From a tool back to the chat's results (pages/results.vue) -->
+      <NuxtLink
+        v-if="!onResults"
+        :to="localePath({ path: '/results', query: { chat: savedId } })"
+        class="library-status__results"
+        data-testid="to-results"
+      >
+        {{ t("library.toResults") }}
+        <AppIcon name="mdi-chevron-right" size="18" />
+      </NuxtLink>
     </template>
-    <template v-else>
+    <template v-else-if="state">
       <span class="library-status__chip library-status__chip--off">
         <AppIcon name="mdi-shield-alert-outline" size="16" />
         {{ t("library.notKept") }}
@@ -87,9 +101,12 @@ const props = withDefaults(
 );
 
 const { t } = useI18n();
+const localePath = useLocalePath();
 const library = useLibrary();
 const { ready, available, openPanel } = library;
 const busy = ref(false);
+/** Where the results are on the page already. */
+const onResults = computed(() => ["home", "results"].includes(props.surface));
 
 // A chat shown by id stays the chat this line is about after "Don't keep"
 // takes it out of the list.
@@ -157,10 +174,17 @@ async function keepAgain() {
   align-items: center;
   justify-content: center;
   gap: 0.35rem 0.5rem;
+  min-height: 2rem;
   margin: 0.9rem 0 0;
   font-size: 0.85rem;
   color: inherit;
   text-align: center;
+}
+
+// With the way to the results under it: its room is kept too.
+.library-status--linked {
+  min-height: 5rem;
+  align-content: start;
 }
 
 .library-status__chip {
@@ -209,6 +233,20 @@ async function keepAgain() {
     cursor: progress;
     opacity: 0.5;
   }
+}
+
+// A line of its own, so it stands apart from what is said about saving.
+.library-status__results {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-basis: 100%;
+  min-height: 2.75rem;
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .library-status__why {

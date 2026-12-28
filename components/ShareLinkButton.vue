@@ -111,11 +111,11 @@ export default {
             url,
           });
           this.messageKey = "shareLinkShared";
-          analyticsChat.share("native_share", this.source);
+          analyticsChat.share("native_share", this.source, url);
         } else {
           await this.copy(url);
           this.messageKey = "shareLinkCopied";
-          analyticsChat.share("clipboard", this.source);
+          analyticsChat.share("clipboard", this.source, url);
         }
       } catch (error) {
         if (error instanceof ChatTooLargeError) {

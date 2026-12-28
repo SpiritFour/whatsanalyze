@@ -116,3 +116,4 @@ Icon\r
 
 # generated at build time from @twemoji/svg (scripts/build-twemoji-sprite.mjs)
 /static/twemoji-sprite.json
+scripts/ios-sim/safari-taps/*.xcodeproj

@@ -28,6 +28,16 @@ analyzerDescription: "브라우저에서 Facebook Messenger JSON 또는 ZIP 내�
 
 [Messenger 도움말 센터의 암호화된 채팅 기록 내려받기 안내](https://www.facebook.com/help/messenger-app/677912386869109)
 
+## [Messenger 채팅을 PDF로 저장하기]{#pdf}
+
+Facebook에서 내려받는 것은 PDF가 아니라 JSON 또는 HTML 파일이에요. WhatsAnalyze는 그중 대화 하나를 읽고, 보관하고, 인쇄할 수 있는 PDF로 만들어요.
+
+1. 메시지를 JSON으로 내보내세요. 종단간 암호화된 채팅은 따로 내려받게 되니, 그 파일로 PDF를 만드세요.
+2. [채팅 PDF 도구](/ko/tools/whatsapp-to-pdf/)에서 파일을 열고 대화를 선택하세요.
+3. 디자인을 고른 다음 PDF를 저장하거나 인쇄하세요.
+
+처음 100개 메시지의 미리 보기는 무료이고, 전체 PDF는 한 번만 결제하면 돼요. 브라우저에서 만들어지기 때문에 메시지는 업로드되지 않아요. 변호사나 법원에 제출하려면 줄 번호, 정확한 타임스탬프, 내보내기 파일의 지문이 담긴 [법정 증거 PDF](/ko/tools/court-evidence/)를 사용하세요.
+
 ## Messenger 음성 포함 및 텍스트 변환
 
 미디어 폴더가 들어 있는 원본 ZIP을 올리세요. 압축을 풀었던 내보내기를 다시 압축한다면 파일 이름과 폴더 경로를 그대로 두세요. JSON 파일만 있으면 첨부 파일 참조와 텍스트만 담겨 있어요. 오디오 플레이어에는 오디오 파일이 필요하고, Messenger는 이를 오디오 전용 `.mp4` 파일로 저장하기도 해요.

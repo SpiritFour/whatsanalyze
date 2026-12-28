@@ -36,6 +36,10 @@ export async function analyzeInCloud(
   digest: ChatDigest,
   language: AiLanguage,
   ask?: AiAsk,
+  /** Counted over every message (utils/ai/readingFacts.js factsText). */
+  facts?: string,
+  /** The badges that changed noticeably (readingFacts.js notableBadges). */
+  notable?: string[],
 ): Promise<{
   insights: ChatInsights;
   allowance: CloudAllowance | null;
@@ -50,7 +54,14 @@ export async function analyzeInCloud(
       locked?: PreviewLocked;
     }
   >(await functions(), "analyzeChatAi", { timeout: 300_000 });
-  const { data } = await callable({ ...credentials, digest, language, ask });
+  const { data } = await callable({
+    ...credentials,
+    digest,
+    language,
+    ask,
+    facts: facts || undefined,
+    notable: notable?.length ? notable : undefined,
+  });
   return {
     insights: data.insights,
     allowance: data.locked

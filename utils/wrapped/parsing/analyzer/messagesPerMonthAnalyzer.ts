@@ -3,7 +3,8 @@ import type { Message, MessagesPerMonth } from "../types";
 export function getNumberOfMessagesPerMonth(
   messages: Message[],
 ): MessagesPerMonth {
-  const result: MessagesPerMonth = {};
+  // No prototype: a contact saved as "constructor" is a name like any other.
+  const result: MessagesPerMonth = Object.create(null);
   for (const message of messages) {
     const { author, date } = message;
     if (!author) continue;

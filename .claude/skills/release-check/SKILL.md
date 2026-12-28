@@ -91,12 +91,12 @@ the console for errors as you go.
 
 ```bash
 pnpm ios:web --device "iPhone 17 Pro"                     # scripted checks
-pnpm ios:web --checks none --stage-fixtures --open /       # then tap through
 ```
 
-Tap the file picker, the PDF download, print and share by hand, and take a
-screenshot of each step. Copy any extra fixture into the folder the script
-prints ("fixtures in Files > On My iPhone").
+The file picker, the PDF download, print and share are covered by the
+`taps` job in CI (`safari-taps.sh`). When it passes, they need no check by
+hand or by an agent. When it fails, read its screenshots in the
+`ios-safari-taps-*` artifact.
 
 **Real content through every paid output.** For each new kind of input the
 release adds (a messenger, a language, a script, a file format), take a
@@ -158,7 +158,7 @@ Step back from the diff. For each PR, then for the release as a whole:
 3. **Removals:** what did it remove or push down, on purpose or not?
    Compare what a visitor sees and can do before and after.
 4. **Decisions:** does it contradict anything in `decisions.md`? Then it's
-   a conversation among the four of you, not a release.
+   a conversation among the loot goblins, not a release.
 5. **Fit:** do the changes work together?
    - A new audience invited before the paid outputs work for them.
    - Two PRs reshaping the same page differently.

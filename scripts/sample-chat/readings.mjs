@@ -2,15 +2,17 @@
  * Makes the sample chat's AI readings, once: every ready-made question (from
  * both sides, where it asks who "I" am) and the coach's suggestions, in every
  * language. Each is asked exactly as a subscriber's full cloud report would
- * be: the site's own parser and anonymized digest, the functions' prompts,
- * and production's model and effort (functions/.env.whatsanalyze-80665).
+ * be: the site's own parser, anonymized digest and counted facts, the
+ * functions' prompts and check of the cited messages, and the dev project's
+ * model and effort (functions/.env.whatsanalyze-wrapped). Dev only, never
+ * production's key: direnv loads the dev AI_API_KEY.
  *
  * Writes static/sample/ai/<language>.json, which the AI page shows for the
  * sample chat instead of asking the cloud (utils/ai/sample.ts). The site
  * ships the hand-polished readings instead (polish.mjs, polished/): run
  * that afterwards, or these replace them.
  *
- * usage: AI_API_KEY=… node scripts/sample-chat/readings.mjs [language…]
+ * usage: node scripts/sample-chat/readings.mjs [language…]
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -21,7 +23,7 @@ import { SAMPLE_COACH } from "./coach.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const apiKey = process.env.AI_API_KEY;
 if (!apiKey) {
-  console.error("AI_API_KEY is not set: the provider key the functions use.");
+  console.error("AI_API_KEY (the dev project's) is not set.");
   process.exit(1);
 }
 
@@ -36,6 +38,9 @@ const jiti = nuxtRequire("jiti").createJiti(import.meta.url, {
 const site = (path) => jiti.import(join(ROOT, path));
 const { parseChatFile } = await site("composables/useChatTool.ts");
 const { buildDigest, restoreNames } = await site("utils/ai/digest.js");
+const { factsText, notableBadges, readingFacts } = await site(
+  "utils/ai/readingFacts.js",
+);
 const { AI_QUESTIONS } = await site("utils/ai/questions.js");
 const { messages: translations } = await site("utils/translations.js");
 const {
@@ -48,6 +53,8 @@ const {
   buildCoachPrompt,
   buildPrompt,
   insightsSchema,
+  keepSentCites,
+  sentMessageIds,
 } = await site("functions/src/ai/insights.ts");
 
 // And the functions' own AI SDK, the version production runs.
@@ -59,7 +66,7 @@ const { createOpenAI } = await sdk("@ai-sdk/openai");
 const { createAnthropic } = await sdk("@ai-sdk/anthropic");
 
 const env = Object.fromEntries(
-  readFileSync(join(ROOT, "functions/.env.whatsanalyze-80665"), "utf8")
+  readFileSync(join(ROOT, "functions/.env.whatsanalyze-wrapped"), "utf8")
     .split("\n")
     .filter((line) => /^[A-Z_]+=/.test(line))
     .map((line) => [
@@ -85,9 +92,16 @@ const providerOptions = {
 const { messages } = await parseChatFile(
   readFileSync(join(ROOT, "static/sample/chat.txt"), "utf8"),
 );
-const { digest, names, anonymize } = buildDigest(
-  messages,
-  CLOUD_TRANSCRIPT_CHARS,
+const {
+  digest,
+  names,
+  anonymize,
+  messages: anonymized,
+} = buildDigest(messages, CLOUD_TRANSCRIPT_CHARS, { ids: true });
+const sent = sentMessageIds(digest.transcript);
+const facts = readingFacts(
+  anonymized,
+  digest.participants.map((p) => p.alias),
 );
 const aliasOf = (person) =>
   Object.keys(names).find((alias) => names[alias] === person);
@@ -121,7 +135,14 @@ async function reading(language, question, me) {
     ? anonymize(label).slice(0, MAX_QUESTION_CHARS)
     : undefined;
   const ask = alias || asked ? { me: alias, question: asked } : undefined;
-  const { system, prompt } = buildPrompt(digest, language, undefined, ask);
+  const { system, prompt } = buildPrompt(
+    digest,
+    language,
+    undefined,
+    ask,
+    factsText(facts),
+    notableBadges(facts),
+  );
   const { output } = await generateText({
     model,
     system,
@@ -130,7 +151,7 @@ async function reading(language, question, me) {
     maxOutputTokens: 8_000,
     providerOptions,
   });
-  return restoreNames(output, names);
+  return restoreNames(keepSentCites(output, sent).insights, names);
 }
 
 async function coachReply(language, turn, summary) {

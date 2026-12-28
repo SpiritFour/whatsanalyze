@@ -13,7 +13,12 @@ import { z } from "zod";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
-import { appCredentialSecrets, resolveCaller } from "./credentials";
+import {
+  appCredentialSecrets,
+  INTERNAL_DAILY_LIMIT,
+  resolveCaller,
+} from "./credentials";
+import type { Plan } from "../stripe/common";
 import {
   AI_LANGUAGES,
   CLOUD_TRANSCRIPT_CHARS,
@@ -23,15 +28,24 @@ import {
   MAX_COACH_FACTS_CHARS,
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
+  coachTurnsFilled,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
+  REPLY_FOR,
   buildPrompt,
   checkCitations,
   coachOutcome,
+  AI_PRESETS,
   insightsSchema,
+  newYearInsightsSchema,
+  PRO_ONLY_PRESETS,
+  keepSentCites,
+  knownSchema,
+  placeMoments,
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
+import { nextUsage } from "./usage";
 
 /**
  * The cloud half of the AI chat analysis: the full report for subscribers,
@@ -66,6 +80,30 @@ const aiReasoningEffort = defineString("AI_REASONING_EFFORT", {
 export const aiApiKey = defineSecret("AI_API_KEY");
 /** Analyses per subscriber per UTC day. The cost ceiling, not a feature. */
 const aiDailyLimit = defineInt("AI_DAILY_LIMIT", { default: 10 });
+/** The same for Ultra subscribers. */
+const aiUltraDailyLimit = defineInt("AI_ULTRA_DAILY_LIMIT", { default: 100 });
+/**
+ * Ultra's reports run on this stronger model for the first
+ * AI_ULTRA_MODEL_PER_DAY of a subscriber's day, then on AI_MODEL. It costs
+ * about a dollar a report, so it has its own cap across everyone too.
+ */
+const aiUltraModel = defineString("AI_ULTRA_MODEL", {
+  default: "openai:gpt-6.3-astra",
+});
+const aiUltraModelPerDay = defineInt("AI_ULTRA_MODEL_PER_DAY", { default: 3 });
+const aiUltraModelDailyLimit = defineInt("AI_ULTRA_MODEL_DAILY_LIMIT", {
+  default: 100,
+});
+export const dailyLimit = ({
+  plan,
+  internal,
+}: {
+  plan: Plan;
+  internal?: boolean;
+}) =>
+  internal
+    ? INTERNAL_DAILY_LIMIT
+    : (plan === "ultra" ? aiUltraDailyLimit : aiDailyLimit).value();
 /**
  * Analyses per UTC day across everyone: the circuit breaker if subscriptions
  * themselves are abused (free test-mode ones on dev, or a leaked login
@@ -91,6 +129,15 @@ const aiPreviewDailyLimit = defineInt("AI_PREVIEW_DAILY_LIMIT", {
 const aiFreeCoachPerIp = defineInt("AI_FREE_COACH_PER_IP", { default: 3 });
 /** Free coach replies per UTC day across everyone, apart from the previews. */
 const aiFreeCoachDailyLimit = defineInt("AI_FREE_COACH_DAILY_LIMIT", {
+  default: 600,
+});
+/**
+ * Free replies to a pasted message (what-to-reply, no export) per visitor
+ * (by IP) and across everyone per UTC day: counted apart from the coach's,
+ * so someone who pastes first still has the coach's after uploading.
+ */
+const aiFreePastePerIp = defineInt("AI_FREE_PASTE_PER_IP", { default: 3 });
+const aiFreePasteDailyLimit = defineInt("AI_FREE_PASTE_DAILY_LIMIT", {
   default: 600,
 });
 /**
@@ -170,8 +217,17 @@ const requestSchema = z.object({
       me: optional(z.string().max(20)),
       // What the reader says the chat doesn't show, anonymized like it.
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+      // A preset the reading is shaped for (insights.ts AI_PRESETS).
+      preset: optional(z.enum(AI_PRESETS)),
+      // What earlier readings of this chat found, kept on the device.
+      known: optional(knownSchema),
     }),
   ),
+  // Counted on the device over every message (utils/ai/readingFacts.js).
+  facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
+  // The badges whose number changed noticeably, biggest first: what "watch"
+  // is based on.
+  notable: optional(z.array(z.enum(["starts", "reply", "weekly"])).max(3)),
 });
 
 export function languageModel(spec: string, apiKey: string): LanguageModel {
@@ -213,6 +269,8 @@ function warnNearCap(cap: string, count: number, limit: number) {
 
 async function takeFromAllowance(
   subscriptionId: string,
+  limit: number,
+  kind: "report" | "coach",
 ): Promise<number | null | "global"> {
   const ref = usageRef(subscriptionId);
   const globalRef = db.collection("aiUsageGlobal").doc("total");
@@ -220,16 +278,40 @@ async function takeFromAllowance(
     const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
     const used = usedToday(mine.data());
     const usedByAll = usedToday(all.data());
-    if (used >= aiDailyLimit.value()) return null;
+    if (used >= limit) return null;
     if (usedByAll >= aiGlobalDailyLimit.value()) return "global";
-    tx.set(ref, { day: today(), count: used + 1 });
+    tx.set(ref, nextUsage(mine.data(), kind, today()));
     tx.set(globalRef, { day: today(), count: usedByAll + 1 });
     warnNearCap(
       "AI_GLOBAL_DAILY_LIMIT",
       usedByAll + 1,
       aiGlobalDailyLimit.value(),
     );
-    return aiDailyLimit.value() - used - 1;
+    return limit - used - 1;
+  });
+}
+
+/**
+ * Whether this Ultra report may use AI_ULTRA_MODEL: counted per subscriber
+ * and across everyone per UTC day. False once either is used up.
+ */
+async function takeUltraModel(allowanceId: string): Promise<boolean> {
+  const ref = db.collection("aiUltraModelUsage").doc(allowanceId);
+  const globalRef = db.collection("aiUsageGlobal").doc("ultraModel");
+  return db.runTransaction(async (tx) => {
+    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
+    const used = usedToday(mine.data());
+    const usedByAll = usedToday(all.data());
+    if (used >= aiUltraModelPerDay.value()) return false;
+    if (usedByAll >= aiUltraModelDailyLimit.value()) return false;
+    tx.set(ref, { day: today(), count: used + 1 });
+    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
+    warnNearCap(
+      "AI_ULTRA_MODEL_DAILY_LIMIT",
+      usedByAll + 1,
+      aiUltraModelDailyLimit.value(),
+    );
+    return true;
   });
 }
 
@@ -246,6 +328,12 @@ const FREE_USES = {
     perIp: aiFreeCoachPerIp,
     daily: aiFreeCoachDailyLimit,
     cap: "AI_FREE_COACH_DAILY_LIMIT",
+  },
+  paste: {
+    collection: "aiFreePasteUsage",
+    perIp: aiFreePastePerIp,
+    daily: aiFreePasteDailyLimit,
+    cap: "AI_FREE_PASTE_DAILY_LIMIT",
   },
   appPreview: {
     collection: "aiAppPreviewUsage",
@@ -353,7 +441,7 @@ export const getAiAllowance = onCall(
       throw new HttpsError("permission-denied", "not_subscribed");
     }
     const used = usedToday((await usageRef(caller.allowanceId).get()).data());
-    const limit = aiDailyLimit.value();
+    const limit = dailyLimit(caller);
     return { remaining: Math.max(0, limit - used), limit };
   },
 );
@@ -362,8 +450,12 @@ export const getAiAllowance = onCall(
  * Take one from today's allowance or throw what the page shows for it.
  * Shared by the report and every coach turn: both cost a model call.
  */
-async function spendAllowance(allowanceId: string): Promise<number> {
-  const remaining = await takeFromAllowance(allowanceId);
+export async function spendAllowance(
+  allowanceId: string,
+  limit: number,
+  kind: "report" | "coach",
+): Promise<number> {
+  const remaining = await takeFromAllowance(allowanceId, limit, kind);
   if (remaining === null) {
     throw new HttpsError("resource-exhausted", "daily_limit");
   }
@@ -391,12 +483,17 @@ export const analyzeChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed analysis request");
     }
-    const { language, digest, ask, client } = parsed.data;
+    const { language, digest, ask, client, facts, notable } = parsed.data;
     const caller = await resolveCaller(parsed.data);
     const preview = caller.kind === "preview";
     // The page already sends this much; this holds for a client that doesn't.
     if (preview) {
       digest.transcript = digest.transcript.slice(-PREVIEW_TRANSCRIPT_CHARS);
+    }
+
+    // Before a free use is taken: the page offers these to subscribers only.
+    if (preview && ask?.preset && PRO_ONLY_PRESETS.includes(ask.preset)) {
+      throw new HttpsError("permission-denied", "pro_only");
     }
 
     let remaining: number | null = null;
@@ -422,17 +519,37 @@ export const analyzeChatAi = onCall(
         throw new HttpsError("resource-exhausted", "preview_used");
       }
     } else {
-      remaining = await spendAllowance(caller.allowanceId);
+      remaining = await spendAllowance(
+        caller.allowanceId,
+        dailyLimit(caller),
+        "report",
+      );
     }
+    const model =
+      caller.kind !== "preview" &&
+      caller.plan === "ultra" &&
+      (await takeUltraModel(caller.allowanceId))
+        ? aiUltraModel.value()
+        : aiModel.value();
 
     const startedAt = Date.now();
     try {
-      const { system, prompt } = buildPrompt(digest, language, undefined, ask);
+      const { system, prompt } = buildPrompt(
+        digest,
+        language,
+        undefined,
+        ask,
+        facts,
+        notable ?? [],
+      );
       const { output, usage } = await generateText({
-        model: languageModel(aiModel.value(), aiApiKey.value()),
+        model: languageModel(model, aiApiKey.value()),
         system,
         prompt,
-        output: Output.object({ schema: insightsSchema }),
+        output: Output.object({
+          schema:
+            ask?.preset === "newyear" ? newYearInsightsSchema : insightsSchema,
+        }),
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         providerOptions: {
           openai: {
@@ -445,25 +562,36 @@ export const analyzeChatAi = onCall(
           anthropic: { effort: aiReasoningEffort.value() },
         },
       });
+      // Only cited messages that were sent: counted, never the text, so how
+      // often the model makes up a source can be watched.
+      const checked = keepSentCites(output, sentMessageIds(digest.transcript));
       logger.info("AI analysis done", {
-        model: aiModel.value(),
+        model,
         preview,
         caller: caller.kind,
+        internal: caller.kind !== "preview" && caller.internal,
+        plan: caller.kind !== "preview" ? caller.plan : undefined,
         durationMs: Date.now() - startedAt,
         effort: aiReasoningEffort.value(),
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
+        facts: !!facts,
+        known: ask?.known?.length ?? 0,
+        cited: checked.cited,
+        droppedCitations: checked.dropped,
+        repeatedCitations: checked.repeated,
       });
-      if (preview) return { model: aiModel.value(), ...toPreview(output) };
+      const insights = placeMoments(checked.insights, digest.transcript);
+      if (preview) return { model, ...toPreview(insights) };
       return {
-        insights: output,
-        model: aiModel.value(),
+        insights,
+        model,
         remaining,
-        limit: aiDailyLimit.value(),
+        limit: dailyLimit(caller),
       };
     } catch (error: any) {
       logger.error("AI analysis failed", {
-        model: aiModel.value(),
+        model,
         error: error.message,
       });
       throw new HttpsError("internal", "analysis_failed");
@@ -477,10 +605,12 @@ const coachRequestSchema = z
     ...credentialFields,
     language: languageSchema,
     digest: digestSchema,
-    kind: z.enum(["ask", "reply"]),
+    kind: z.enum(["ask", "reply", "paste"]),
     me: optional(z.string().max(20)),
     context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
     background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+    // What earlier readings of this chat found, kept on the device.
+    known: optional(knownSchema),
     // Counted on the device over every message (utils/ai/ask).
     facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
     // Picked for this question by the on-device search: within the same
@@ -488,11 +618,19 @@ const coachRequestSchema = z
     excerpts: optional(z.string().max(CLOUD_TRANSCRIPT_CHARS)),
     // The lines carry message IDs, and the answer cites them.
     cite: optional(z.boolean()),
+    // Reply help: the chat line the reader answers, as the transcript has it.
+    replyTo: optional(z.string().max(MAX_COACH_CHARS)),
+    outsider: optional(z.boolean()),
+    // Who the message is from, as the reader picked (insights.ts REPLY_FOR).
+    for: optional(z.enum(REPLY_FOR)),
+    // "Another version": the replies already suggested, to differ from.
+    previous: optional(z.array(z.string().max(MAX_COACH_REPLY_CHARS)).max(3)),
     history: z
       .array(
         z.object({
           role: z.enum(["user", "assistant"]),
-          content: z.string().min(1).max(MAX_COACH_REPLY_CHARS),
+          // Empty only for a paste without a draft (refined below).
+          content: z.string().max(MAX_COACH_REPLY_CHARS),
         }),
       )
       .min(1)
@@ -506,7 +644,8 @@ const coachRequestSchema = z
     ({ digest, excerpts }) =>
       digest.transcript.length + (excerpts?.length ?? 0) <=
       CLOUD_TRANSCRIPT_CHARS,
-  );
+  )
+  .refine(coachTurnsFilled);
 
 /**
  * Follow-up questions and reply help after a report, one turn per call. The
@@ -525,8 +664,21 @@ export const coachChatAi = onCall(
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", "Malformed coach request");
     }
-    const { language, digest, kind, me, context, background, facts, cite } =
-      parsed.data;
+    const {
+      language,
+      digest,
+      kind,
+      me,
+      context,
+      background,
+      known,
+      facts,
+      cite,
+      replyTo,
+      outsider,
+      for: replyFor,
+      previous,
+    } = parsed.data;
     const { client } = parsed.data;
     let { excerpts } = parsed.data;
     const caller = await resolveCaller(parsed.data);
@@ -541,7 +693,8 @@ export const coachChatAi = onCall(
         PREVIEW_TRANSCRIPT_CHARS,
       ));
       const raw = request.rawRequest;
-      const kindOfUse = client === "ios" ? "appCoach" : "coach";
+      const kindOfUse =
+        kind === "paste" ? "paste" : client === "ios" ? "appCoach" : "coach";
       const { taken, left, visitor } = await takeFree(
         kindOfUse,
         clientIp(raw.headers["x-forwarded-for"], raw.ip),
@@ -560,8 +713,12 @@ export const coachChatAi = onCall(
       remaining = left;
       limit = FREE_USES[kindOfUse].perIp.value();
     } else {
-      remaining = await spendAllowance(caller.allowanceId);
-      limit = aiDailyLimit.value();
+      remaining = await spendAllowance(
+        caller.allowanceId,
+        dailyLimit(caller),
+        "coach",
+      );
+      limit = dailyLimit(caller);
     }
 
     const startedAt = Date.now();
@@ -571,7 +728,19 @@ export const coachChatAi = onCall(
         language,
         kind,
         parsed.data.history,
-        { me, context, background, facts, excerpts, cite },
+        {
+          me,
+          context,
+          background,
+          known,
+          facts,
+          excerpts,
+          cite,
+          replyTo,
+          outsider,
+          for: replyFor,
+          previous,
+        },
       );
       const { text, usage } = await generateText({
         model: languageModel(aiModel.value(), aiApiKey.value()),
@@ -606,6 +775,8 @@ export const coachChatAi = onCall(
         kind,
         free,
         caller: caller.kind,
+        internal: caller.kind !== "preview" && caller.internal,
+        plan: caller.kind !== "preview" ? caller.plan : undefined,
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,
         cachedInputTokens: usage.inputTokenDetails?.cacheReadTokens,
@@ -613,6 +784,7 @@ export const coachChatAi = onCall(
         outcome: outcome.kind,
         reason: outcome.kind === "answer" ? undefined : outcome.reason,
         excerpts: !!excerpts,
+        known: known?.length ?? 0,
         cited: checked.cited.length,
         droppedCitations: checked.dropped,
       });

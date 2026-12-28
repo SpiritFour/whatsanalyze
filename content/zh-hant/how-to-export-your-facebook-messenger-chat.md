@@ -28,6 +28,16 @@ analyzerDescription: "在瀏覽器中分析 Facebook Messenger 的 JSON 或 ZIP 
 
 [Messenger 說明中心：下載加密聊天紀錄的說明](https://www.facebook.com/help/messenger-app/677912386869109)
 
+## [將 Messenger 聊天存成 PDF]{#pdf}
+
+從 Facebook 下載的是 JSON 或 HTML 檔案，不是 PDF。WhatsAnalyze 會把其中一個對話轉成可以閱讀、保存和列印的 PDF。
+
+1. 將訊息匯出為 JSON。端對端加密的聊天需要另外下載，請用該檔案製作 PDF。
+2. 在[聊天 PDF 工具](/zh-hant/tools/whatsapp-to-pdf/)中開啟檔案，並選擇對話。
+3. 選擇樣式，然後儲存或列印 PDF。
+
+前 100 則訊息的預覽免費，完整 PDF 只需購買一次。PDF 在你的瀏覽器中製作，訊息不會上傳。若要交給律師或法院，請使用[法庭證據 PDF](/zh-hant/tools/court-evidence/)：包含行號、精確時間戳記和匯出檔的指紋。
+
 ## 加入並轉錄 Messenger 語音
 
 請上傳包含媒體資料夾的原始 ZIP。如果你重新壓縮了已解壓的匯出檔，請保留檔名和資料夾路徑。單獨的 JSON 檔只包含附件參照和文字。語音播放器需要音訊檔，而 Messenger 有時會把語音儲存為僅含音訊的 `.mp4` 檔。

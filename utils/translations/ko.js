@@ -11,13 +11,15 @@ export default {
     currentDenied: "현재: 거부함.",
   },
   seo: {
+    aboutDescription:
+      "WhatsAnalyze를 만든 사람들: 채팅을 기기 밖으로 보내지 않는 채팅 분석기를 만든 대학 친구들입니다.",
     homeTitle: "AI로 보는 WhatsApp 채팅 분석기 – 무료 통계 – WhatsAnalyze",
     homeDescription:
       "브라우저에서 만드는 무료 WhatsApp 채팅 통계예요. 누가 가장 많이 보내는지, 언제 대화하는지, 자주 쓰는 단어와 이모지를 확인해 보세요. 그다음 AI에게 물어보거나 PDF로 저장할 수 있어요.",
     exportGuideTitle: "WhatsApp 채팅 내보내기 방법: iPhone, Android, 웹 & PDF",
     exportGuideDescription:
       "iPhone, Android, WhatsApp Web, Windows, Mac에서 몇 번만 탭하면 어떤 WhatsApp 채팅이든 내보낼 수 있어요. 채팅 내보내기가 무엇을 하는지, 상대방에게 알림이 가는지, 채팅이 보이지 않을 때 어떻게 할지도 알려 드려요.",
-    pdfGuideTitle: "WhatsApp 채팅을 PDF로 내보내기 – 사진 포함, 무료 미리보기",
+    pdfGuideTitle: "WhatsApp 채팅을 PDF로 내보내기 – 저장과 인쇄, 사진 포함",
     pdfGuideDescription:
       "내보낸 WhatsApp 채팅을 모든 메시지, 사진, 채팅 통계와 함께 PDF로 만들어 보세요. 브라우저에서 만들어지며 아무것도 업로드되지 않아요. 무료 미리보기도 있어요.",
     signalTitle: "WhatsAnalyze - WhatsApp에서 Signal로 옮기는 방법",
@@ -117,8 +119,7 @@ export default {
   pdfPage: {
     navLabel: "WhatsApp 채팅을 PDF로",
     heroTitle: "WhatsApp 채팅을 PDF로 내보내기",
-    heroSubtitle:
-      "휴대폰에서 보이는 그대로의 채팅을 인쇄, 보관, 전송할 수 있는 PDF로 만들어 드려요. iPhone 또는 Android 스타일, 밝은 또는 어두운 테마, 잉크를 아끼는 스타일 중에서 고르세요. 브라우저에서 만들어지며 아무것도 업로드되지 않아요.",
+    heroSubtitle: "휴대폰에서 보던 채팅 그대로, PDF로.",
     heroCta: "내 PDF 만들기",
     heroNote: "무료 미리보기 · 전체 PDF {price}, 한 번만 · 계정 필요 없음",
     exampleAlt: "예시 WhatsApp 채팅으로 만든 PDF 페이지들",
@@ -168,6 +169,12 @@ export default {
     faq5Q: "그룹 채팅과 iPhone에서도 되나요?",
     faq5A:
       "네. 1:1 채팅이든 그룹 채팅이든 모두 돼요. iPhone, Android, WhatsApp 웹, Windows, Mac에서 내보낸 파일을 쓸 수 있어요.",
+    faq6Q: "WhatsApp 채팅은 어떻게 인쇄하나요?",
+    faq6A:
+      "채팅을 내보내고 여기에서 파일을 연 다음 인쇄를 선택하세요. PDF와 같은 페이지가 인쇄돼요. 처음 100개 메시지는 무료로 인쇄할 수 있고, 잉크 절약 스타일은 종이에 맞춰 만들었어요.",
+    faq7Q: "휴대폰에서 WhatsApp 채팅을 PDF로 저장하려면 어떻게 하나요?",
+    faq7A:
+      "WhatsApp에서 채팅을 열고 채팅 내보내기를 선택해 파일을 휴대폰에 저장하세요. 그런 다음 휴대폰 브라우저에서 이 페이지를 열고 파일을 선택해 PDF를 저장하세요. 앱은 필요 없어요.",
     ctaTitle: "내 채팅을 PDF로",
     ctaButton: "내 PDF 만들기",
     ctaNote: "무료 미리보기 · 브라우저에서 만들어져요",
@@ -388,6 +395,21 @@ export default {
     planTier: "Pro 이용권",
     firstMonth: "첫 달",
     followOn: "그다음부터 월 {price}",
+    billing: "결제 주기",
+    monthly: "월간",
+    yearly: "연간",
+    yearlySave: "최대 {percent}% 할인",
+    perYear: "/ 1년",
+    yearlyNote:
+      "한 달 {month}꼴로, 매달 결제할 때보다 {percent}% 저렴해요. 1년이 지나면 해지할 때까지 월 {price}이에요.",
+    planLabel: "플랜",
+    ultraTitle: "가장 뛰어난 AI",
+    ultraText:
+      "Pro의 모든 기능에 더해 하루 {n}회의 AI 분석과 코치 답변. 매일 처음 {strong}회의 분석은 가장 뛰어난 AI 모델이 작성합니다.",
+    ultraCta: "Ultra 시작하기",
+    upgradeTitle: "첫 달 {price}에 Ultra 사용해 보기",
+    upgradeText:
+      "Pro 구독자는 {off} 할인, 그다음부터 월 {price}. Pro는 이미 결제한 달이 끝나면 종료되며 갱신되지 않습니다.",
     fromAiTitle: "AI 분석 결과가 기다리고 있어요",
     fromAiText: "구독하시면 바로 돌아가서 전체 리포트를 곧바로 만들어 드려요.",
     fromPdfTitle: "PDF가 기다리고 있어요",
@@ -405,12 +427,17 @@ export default {
     wrappedTitle: "완전한 WhatsApp Wrapped 경험",
     wrappedText:
       "모든 Wrapped 슬라이드, 감정 분석, 자주 쓰는 표현, 공유용 이야기를 열어 보세요.",
+    wrappedAiTitle: "Wrapped용 AI 카드 {cards}장",
+    wrappedAiText:
+      "나를 이모지로 하면, 올해의 메시지, 영화가 된 우리의 한 해. AI가 내 채팅으로 써 드려요. 만드는 모든 Wrapped에 포함돼요.",
     privacyTitle: "설계부터 비공개예요",
     privacyText:
-      "채팅은 브라우저에서 읽혀요. AI에 보내기 전에 이름, 전화번호, 이메일, 링크를 먼저 바꿔요. 채팅은 저장하지 않으며, AI 제공업체는 이 데이터로 학습하지 않아요.",
+      "채팅은 브라우저에서 읽혀요. AI에 보내기 전에 채팅 참여자의 이름, 전화번호, 이메일, 링크를 먼저 바꿔요. 메시지 속 다른 이름은 그대로 남아요. 채팅은 저장하지 않으며, AI 제공업체는 이 데이터로 학습하지 않아요.",
     compareTitle: "무료 미리보기와 Pro 비교",
     compareFree: "무료 미리보기",
     comparePro: "Pro",
+    compareChartsFree: "차트",
+    compareTitlesFree: "제목",
     compare_people: "누가 누구인지",
     compare_dynamics: "서로 주고받는 방식",
     compare_topics: "나누는 이야기",
@@ -430,6 +457,12 @@ export default {
     emailFieldLabel: "이메일 주소",
     verifying: "확인하는 중...",
     verifyCta: "이용권 확인",
+    forgotIdLink: "구독 ID를 잊으셨나요? 이메일로 받기",
+    forgotIdNeedEmail:
+      "위에 이메일을 입력한 뒤 „구독 ID를 잊으셨나요?”를 다시 누르세요.",
+    forgotIdSent:
+      "이 이메일로 된 구독이 있으면 방금 ID와 로그인 링크를 보냈습니다. 스팸함도 확인해 주세요.",
+    forgotIdTooMany: "요청이 너무 많습니다. 한 시간 후에 다시 시도해 주세요.",
     verifySuccess: "구독이 확인되었어요!",
     errorMissingFields: "이메일과 구독 ID를 모두 입력해 주세요.",
     errorVerifyFailed: "구독을 확인할 수 없었어요.",
@@ -441,17 +474,21 @@ export default {
   courtEvidence: {
     mediaNotLoaded:
       "미디어 파일이 로드되지 않았어요. 이 채팅은 메시지만 저장하는 이 브라우저 세션에서 복원되었어요. 증거 색인에 미디어를 넣고 해시를 계산하려면 .zip 내보내기 파일을 다시 놓으세요.",
-    seoTitle:
-      "법정 증거로 쓰는 WhatsApp 채팅 – 깔끔한 PDF 내보내기 – WhatsAnalyze",
+    seoTitle: "WhatsApp 채팅을 법정 증거로: 번호가 붙은 PDF와 SHA-256",
     seoDescription:
-      "WhatsApp 채팅을 모든 메시지와 시간 기록이 담긴 깔끔한 시간순 PDF로 만들어 보세요. 100% 브라우저에서 처리되며, 업로드도 계정도 필요 없어요.",
+      "WhatsApp 채팅을 PDF 기록으로 만들어요. 줄 번호, 정확한 시간, SHA-256 지문이 담긴 표지, 증거 색인까지. 미리보기는 무료, 업로드는 없어요.",
     heroEyebrow: "법정 제출용 채팅 내보내기",
     heroTitle:
       '<span class="landing-hero__title-line">내 채팅.</span><span class="landing-hero__title-line">흑백으로.</span>',
     heroSubtitle:
-      "WhatsApp 내보내기 파일을 깔끔한 시간순 PDF로 바꿔 보세요. 모든 메시지, 모든 발신자, 모든 시간 기록이 담겨요. 전부 내 기기에서 만들어져요.",
+      "모든 메시지, 보낸 사람, 타임스탬프를 시간순으로 깔끔한 PDF 하나에.",
     heroCta: "PDF 만들기",
     heroNote: "무료 미리보기 · 계정 필요 없음 · 서버 업로드 없음",
+    heroFeature1: "줄 번호",
+    heroFeature2: "정확한 시간",
+    heroFeature3: "SHA-256 지문",
+    heroFeature4: "증거 색인",
+    heroFeature5: "표지",
     exampleBadge: "예시 문서 · Alex와 Sam은 가상의 인물이에요",
     uploadTitle: "내보낸 파일을 놓고 PDF를 받으세요.",
     pillar1Title: "기기 밖으로 나가지 않아요",
@@ -530,6 +567,9 @@ export default {
     faq4Q: "그룹 채팅도 내보낼 수 있나요?",
     faq4A:
       "네. 각 참여자가 따로 구분되고, 모든 메시지가 정확한 시간순으로 배치돼요.",
+    faq5Q: "법원 제출용으로 WhatsApp 메시지를 인쇄하려면 어떻게 하나요?",
+    faq5A:
+      "WhatsApp에서 채팅을 내보내고 여기에서 파일을 열어 PDF를 인쇄하거나, 저장해서 변호사에게 보내세요. 모든 줄에 번호가 있어 특정 메시지를 가리킬 수 있어요. 법원에 무엇을 제출해야 하는지는 변호사에게 확인하세요.",
     faqCostQ: "비용은 얼마인가요?",
     faqCostA:
       "채팅 분석과 PDF 미리보기는 무료예요. 전체 문서 다운로드는 {price}, 한 번만 결제하면 돼요. 구독도 계정도 필요 없어요.",
@@ -548,15 +588,15 @@ export default {
     exampleSummary:
       "Anna와 Ben은 하루 종일 서로의 소식을 주고받아요. 주말 계획과 반복되는 농담이 섞여 있어요. 분위기는 따뜻하고 장난스러우며, 작은 의견 차이 뒤에도 금방 화해해요.",
     navLabel: "What Brandon Thinks 대안",
-    seoTitle: "What Brandon Thinks는 안전한가요? 가격, 코드, 무료 대안",
+    seoTitle: "What Brandon Thinks는 안전한가요? 후기, 가격, 무료 대안",
     seoDescription:
-      "What Brandon Thinks는 안전한가요? 비용은 얼마이고, 무료 버전이나 프로모션 코드가 있나요? 공식 페이지의 답을 WhatsAnalyze의 무료 AI 채팅 분석과 나란히 보여 드려요.",
+      "프랑스 회사가 운영해요. 채팅은 그 회사 서버로 전송되고 마지막 리포트 후 7일 안에 삭제돼요. 후기와 가격, 무료 대안 WhatsAnalyze도 확인해 보세요.",
     heroTitle:
-      "Brandon은 채팅을 그의 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽어요.",
+      "What Brandon Thinks는 채팅을 자기 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽을 수 있어요.",
     heroSubtitle:
-      "WhatsApp 채팅을 AI로 읽어 보세요. 분위기, 각 사람의 역할, 누가 노력하는지, 반복되는 주제를 알려 드려요. 리포트마다 돈을 내지 않아도 되고, 채팅을 누군가의 서버에 올릴 필요도 없어요.",
+      "무료 대안: AI가 WhatsApp 채팅에서 분위기, 각 사람의 역할, 누가 더 노력하는지 읽어 드려요. 리포트마다 돈을 내지 않아도 돼요.",
     heroCta: "무료 AI 분석 해 보기",
-    heroNote: "무료 기기 내 AI · 계정 필요 없음 · 채팅은 기기를 떠나지 않아요",
+    heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     compareEyebrow: "한눈에 비교",
     compareTitle: "WhatsAnalyze와 What Brandon Thinks 비교",
     compareText:
@@ -663,6 +703,9 @@ export default {
     faq4Q: "어떤 채팅을 분석할 수 있나요?",
     faq4A:
       "iPhone 또는 Android에서 내보낸 WhatsApp 채팅이라면 1:1이든 그룹이든, 어떤 언어든 가능해요. 미디어를 제외하고 내보낸 뒤 .zip 또는 .txt 파일을 분석기에 놓으세요.",
+    faq5Q: "What Brandon Thinks 후기는 어떤가요?",
+    faq5A:
+      "공식 사이트에는 사용자가 보낸 스크린샷이 있어요. 저희가 읽은 페이지에서는 별점이나 독립적인 후기 사이트로 가는 링크를 찾지 못했어요. 결제하기 전에 다른 곳의 후기도 찾아보고, 리포트의 무료 앞부분을 읽어 보세요.",
     ctaTitle: "채팅을 비공개로, 무료로 분석하세요",
     ctaButton: "AI 분석 시작하기",
     ctaNote: "계정 필요 없음 · 기기 내 모드에서는 업로드 없음",
@@ -733,11 +776,14 @@ export default {
     heroEyebrow: "관계 증거",
     heroTitle:
       '<span class="landing-hero__title-line">수년간의 “좋은 아침 😘”.</span><span class="landing-hero__title-line">하나의 문서.</span>',
-    heroSubtitle:
-      "비자 신청과 이민 면접을 위해, 채팅 기록을 진짜이고 지속되고 있는 관계의 명확한 증거로 바꿔 드려요.",
+    heroSubtitle: "채팅 기록을 비자 신청이나 이민 인터뷰를 위한 명확한 증거로.",
     heroCta: "PDF 만들기",
     heroNote: "무료 미리보기 · 계정 필요 없음 · 서버 업로드 없음",
     uploadTitle: "내보낸 파일을 놓고 증거를 받으세요.",
+    lawyersTitle: "이민 전문 변호사를 위해",
+    lawyersText:
+      "법정 증거 PDF와 같은 문서예요. 줄 번호, 정확한 시간, SHA-256 지문, 증거 색인이 있어서 서류에서 특정 메시지를 가리킬 수 있어요.",
+    lawyersLink: "법정 증거 PDF 보기",
     statsEyebrow: "전체 그림",
     statsTitle: "꾸며낼 수 없는 꾸준함.",
     statsText:
@@ -795,6 +841,9 @@ export default {
     faq4Q: "우리 채팅이 어딘가에 업로드되나요?",
     faq4A:
       "아니요. 모든 것이 브라우저에서 기기 안에 실행돼요. 메시지는 기기를 떠나지 않아요. 프로젝트는 오픈소스예요.",
+    faq5Q: "비자 신청용으로 WhatsApp 메시지를 인쇄하려면 어떻게 하나요?",
+    faq5A:
+      "채팅을 내보내고 여기에서 파일을 열어 PDF를 인쇄하세요. 모든 메시지에 보낸 사람, 날짜, 시간이 표시돼요. 전체 채팅보다 일부만 요구하는 기관도 많으니 제출할 곳의 요건을 확인하세요.",
     faqCostQ: "비용은 얼마인가요?",
     faqCostA:
       "채팅 분석과 PDF 미리보기는 무료예요. 전체 문서 다운로드는 {price}, 한 번만 결제하면 돼요. 구독도 계정도 필요 없어요.",
@@ -805,7 +854,6 @@ export default {
       "WhatsAnalyze는 이민 상담 기관이나 법률 사무소가 아니에요. 요건은 나라와 사건마다 다르므로, 항상 변호사나 관련 당국에 확인하세요.",
   },
   wrappedAiTeaser: {
-    text: "질문을 고른 다음, 다음 페이지에서 같은 채팅 내보내기 파일을 추가하세요.",
     landingLead:
       "숫자 이상이 필요하신가요? AI가 같은 채팅을 읽고 누가 더 노력하는지, 분위기가 어떤지, 자꾸 나오는 이야기가 무엇인지 알려 드려요.",
     landingLink: "AI WhatsApp 채팅 분석기",
@@ -885,7 +933,7 @@ export default {
     "통찰력 있는 분석과 흥미로운 사실을 담은 아름다운 PDF로 채팅을 받아보세요. 가장 많이 쓴 이모티콘, 발언 비율 등 더 많은 내용이 있어요 ...",
   analyzeMyChat: "내 채팅 분석하기",
   analyzeYourOwnWhatsapp: "내 WhatsApp 데이터 분석하기",
-  analyzeInSeconds: "몇 초 만에 WhatsApp 채팅 분석하기",
+  analyzeInSeconds: "WhatsApp 채팅 분석하기",
   revealInsights:
     "<strong>즉각적인 인사이트:</strong> <b>누가 가장 많이</b> 메시지를 보내는지 찾고, 활동이 가장 활발한 시간을 확인하고, <b>친구와 나눈 대화 기록</b> 속 <b>숨은 패턴</b>을 발견해 보세요.",
   infoSec:
@@ -923,6 +971,8 @@ export default {
       "결과를 이미지로 저장하는 기능은 잘 작동해요. 위의 “{button}” 버튼을 사용해 주세요.",
     toolNote:
       "아래 미리보기는 제대로 보이지만, PDF에서는 메시지가 빈칸으로 나와요. 그래서 이 채팅은 아직 다운로드를 제공하지 않아요.",
+    names:
+      "이 이름들에는 PDF 글꼴에 없는 글자가 있어서 PDF에는 이렇게 표시돼요: {names}",
   },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
@@ -997,6 +1047,8 @@ export default {
     "현재로서는 운영체제 사이에서 채팅을 쉽게 옮길 방법이 없어요. 가장 쉬운 방법은 남기고 싶은 채팅을 PDF로 보관한 다음 새로 시작하는 거예요.",
   fileWrong:
     "<strong>잘못된 파일 형식이에요!</strong> <br />\n          채팅을 내보낼 때 받은 <strong>.txt</strong> 또는 <strong>.zip</strong> 파일을 업로드해 주세요!",
+  shareTargetMissing:
+    "<strong>공유한 채팅이 도착하지 않았어요.</strong> <br />WhatsApp에서 다시 공유하거나, 내보낸 <strong>.txt</strong> 또는 <strong>.zip</strong> 파일을 여기에 업로드해 주세요.",
   fileDrop: "지금 파일을 놓으세요!",
   fileDone: "<strong>완료!</strong> 아래에서 분석 결과를 확인하세요.",
   fileSuccess: "<strong>끌어다 놓거나</strong> <strong>선택하세요</strong>",
@@ -1044,6 +1096,12 @@ export default {
     title: "채팅 음성 메시지 텍스트 변환",
     description:
       "Pro로 WhatsApp, Signal, Telegram, Facebook Messenger, Instagram의 음성 메시지를 텍스트로 변환하세요. 채팅 미리 보기에서 변환문을 읽고 PDF에 저장할 수 있어요.",
+    heroSubtitle:
+      "채팅의 음성 메시지를 텍스트로 읽고 PDF에 저장하세요. Pro 기능이에요.",
+    example: {
+      first: "나 지금 역이야. 저녁거리 뭐 좀 사 갈까?",
+      second: "빵만 조금 부탁해. 파스타 거의 다 됐어!",
+    },
     pdfLink: "음성 메시지 텍스트 변환",
     cta: "채팅 PDF 도구 열기",
     stepsTitle: "음성 메시지를 텍스트로 변환하는 방법",
@@ -1171,6 +1229,8 @@ export default {
   socialCardPerDay: "하루 기준",
   socialCardDuelKicker: "대결",
   socialCardDuelTitle: "누가 더 많이 말할까요?",
+  socialCardRankingKicker: "순위",
+  socialCardRankingTitle: "누가 가장 많이 말할까요?",
   socialCardVoiceNotes: "음성 메시지",
   socialCardClockKicker: "하루 종일",
   socialCardClockTitle: "올빼미형 vs. 아침형",
@@ -1180,6 +1240,8 @@ export default {
   socialCardEmojiTitle: "가장 많이 쓴 이모지",
   socialCardWordsKicker: "시그니처 단어",
   socialCardWordsTitle: "오직 그들만 쓰는 단어",
+  socialCardShowAll: "모두 보기 ({count})",
+  socialCardMore: "외 {count}명",
   lookingFor: "찾는 것:",
   pdfDownload: "PDF 다운로드",
   loadingMedia:
@@ -1312,12 +1374,13 @@ export default {
       "답장 시간, 가장 긴 침묵, 그리고 현재 상황을 차분하게 정리해 보여 드려요.",
     toolWhatToReplyText:
       "초안을 더 차분하고 명확하면서도 여전히 나다운 답장으로 바꿔 보세요.",
+    toolNewYearText:
+      "채팅이 실제로 보여주는 것에서 나온, 각자와 두 사람 함께의 다짐 목록.",
   },
   homeLanding: {
-    heroTitle: "몇 초 만에 {messenger} 분석하기",
+    heroTitle: "{messenger} 분석하기",
     heroMessenger: "{messenger} 채팅",
     worksWith: "지원하는 서비스:",
-    moreMessengers: "앱 {count}개 더 보기",
     howToExport: "{messenger} 채팅을 내보내는 방법",
     wrappedButton: "나의 이야기 보기",
     wrappedNav: "Wrapped — 이야기로 보는 채팅",
@@ -1329,9 +1392,22 @@ export default {
     sampleResultsTitle: "채팅 분석 샘플",
     sampleOwnChat: "내 채팅으로 해 보기",
     previewEyebrow: "받을 수 있는 것",
-    previewTitle: "채팅의 이야기를 들려주는 차트",
+    previewTitle: "여러분의 이야기를 들려주는 차트",
+    previewFree: "무료, 내 기기에서 100% 비공개.",
     previewText:
-      "시간당 메시지 수, 발언 비율, 워드 클라우드와 재미있는 사실을 보여 드려요. 이것은 실제 채팅을 여러분의 채팅과 똑같은 방식으로 분석한 예시예요.",
+      "시간당 메시지 수, 발언 비율, 워드 클라우드, 재미있는 사실 등을 보여 드려요.",
+    statsHowTitle: "채팅을 업로드하지 않고 보는 채팅 통계",
+    statsHowText:
+      "브라우저가 파일을 읽고 모든 것을 계산해요. 채팅은 내 기기에 그대로 남아요.",
+    statsHow1Title: "기기에서 계산",
+    statsHow1Text:
+      "채팅은 브라우저에서 바로 열리고 계산돼요. 통계를 위해 서버나 AI가 채팅을 읽지 않아요.",
+    statsHow2Title: "모든 차트 무료",
+    statsHow2Text:
+      "누가 가장 많이 쓰는지, 언제 쓰는지, 자주 쓰는 단어와 이모지, 재미있는 사실 등을 볼 수 있어요. 계정은 필요 없어요.",
+    statsHow3Title: "어떤 채팅이든",
+    statsHow3Text:
+      "커플, 친한 친구, 가족, 그룹 채팅까지. WhatsApp, Instagram, Telegram 등 여러 메신저를 지원해요.",
     wrappedEyebrow: "올해의 새 기능",
     pdfEyebrow: "PDF 내보내기",
     pdfText:
@@ -1340,11 +1416,45 @@ export default {
     faqEyebrow: "알아두면 좋은 내용",
     aboutEyebrow: "우리는 누구인가요",
     ctaTitle: "나의 채팅을 보고 싶으신가요?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "이런 걸 받아요",
+      pdfTitle: "채팅을 PDF로",
+      pdfText: "모든 메시지를 인쇄하고 간직할 수 있게.",
+      aiEyebrow: "AI 선물 아이디어",
+      aiQuestion: "대화 상대에게 가장 좋은 선물은 뭘까요?",
+      aiCta: "AI에게 물어보기",
+      chartsTitle: "차트와 통계",
+      chartsText: "누가 가장 많이, 언제, 무엇에 대해 쓰는지.",
+      newYearEyebrow: "AI 새해 점검",
+      newYearQuestion: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
+      newYearCta: "AI에게 물어보기",
+    },
   },
   metaJsonRequired:
     "Facebook, Messenger 또는 Instagram에서 내보내기를 요청할 때 JSON을 선택한 다음, JSON 파일 또는 ZIP을 여세요.",
   telegramJsonRequired:
     "Telegram Desktop에서 기계 판독 가능 JSON(Machine-readable JSON)을 선택하고 result.json 또는 압축된 내보내기 폴더를 업로드하세요.",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "채팅 파일이 아니라 사진이나 스크린샷이에요.",
+    video: "채팅 파일이 아니라 동영상이에요.",
+    audio: "채팅 파일이 아니라 오디오 파일이에요.",
+    pdf: "채팅 파일이 아니라 PDF예요.",
+    metaHtml: "이 파일은 HTML 형식이에요. JSON 형식이 필요해요.",
+    metaHtmlNext:
+      "다시 요청해 주세요: 내 정보 내보내기 → 내보내기 만들기 → 기기로 내보내기. 시작하기 전에 형식을 HTML이 아닌 JSON으로 설정하세요.",
+    brokenZip: "이 ZIP 파일을 열 수 없어요. 파일이 완전하지 않을 수 있어요.",
+    brokenZipNext:
+      "채팅을 다시 내보내고, 파일이 끝까지 저장된 뒤 여기에서 선택하세요.",
+    noChatZip: "이 ZIP 파일에는 채팅이 없어요.",
+    nextWhatsapp:
+      "WhatsApp에서 채팅을 열고 채팅 내보내기를 선택해 파일을 저장한 뒤 여기에서 선택하세요.",
+    next: "{messenger}에서 채팅을 내보내 파일을 저장한 뒤 여기에서 선택하세요.",
+    showSteps: "내보내는 방법 보기",
+    pickAnother: "다른 파일 선택",
+  },
   toolDropzone: {
     localEngine: "로컬 클라이언트 엔진",
     zeroCloud: "클라우드 전송 제로",
@@ -1390,6 +1500,8 @@ export default {
         phone: "휴대폰에서",
         computer: "컴퓨터에서",
       },
+      jsonFormat:
+        "형식을 HTML이 아닌 JSON으로 설정하세요. HTML 파일은 열 수 없고, 다시 요청하면 며칠이 걸릴 수 있어요.",
       guides: {
         signal: {
           iphone: [
@@ -1421,9 +1533,9 @@ export default {
         facebook: {
           any: [
             "Facebook 설정에서 계정 센터를 열거나, 브라우저에서 accountscenter.facebook.com을 여세요.",
-            "회원님의 정보 및 권한 → 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
-            "Facebook 프로필을 고른 뒤 기기로 내보내기를 선택하세요.",
-            "메시지를 고르고 날짜 범위를 정한 뒤 형식을 JSON으로 설정하세요. 내보내기를 시작하세요.",
+            "내 정보 및 권한 → 내 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
+            "내보내기 만들기를 고르고 Facebook 프로필을 선택한 뒤 기기로 내보내기를 선택하세요.",
+            "메시지와 날짜 범위를 고르고 형식을 HTML이 아닌 JSON으로 설정하세요. 그다음 내보내기 시작을 누르세요.",
             "Facebook이 파일을 준비하고 준비되면 알려 줘요. 시간이 걸릴 수 있어요. 그다음 ZIP을 내려받으세요.",
             "이 페이지로 돌아와 ZIP을 고르고 대화를 고르세요.",
           ],
@@ -1431,9 +1543,9 @@ export default {
         instagram: {
           any: [
             "Instagram에서 프로필을 열고 ☰를 탭한 뒤 계정 센터를 열거나, 브라우저에서 accountscenter.instagram.com을 여세요.",
-            "회원님의 정보 및 권한 → 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
-            "Instagram 프로필을 고른 뒤 기기로 내보내기를 선택하세요.",
-            "메시지를 고르고 날짜 범위를 정한 뒤 형식을 JSON으로 설정하세요. 내보내기를 시작하세요.",
+            "내 정보 및 권한 → 내 정보 내보내기를 고르세요. 일부 계정에는 정보 다운로드로 표시돼요.",
+            "내보내기 만들기를 고르고 Instagram 프로필을 선택한 뒤 기기로 내보내기를 선택하세요.",
+            "메시지와 날짜 범위를 고르고 형식을 HTML이 아닌 JSON으로 설정하세요. 그다음 내보내기 시작을 누르세요.",
             "Instagram이 파일을 준비하고 준비되면 알려 줘요. 시간이 걸릴 수 있어요. 그다음 ZIP을 내려받으세요.",
             "이 페이지로 돌아와 ZIP을 고르고 대화를 고르세요.",
           ],
@@ -1468,29 +1580,44 @@ export default {
     messages: "메시지 {count}개",
   },
   uploadFlow: {
+    cloudPrivateLine: "클라우드 AI · 익명 처리",
     skip: "업로드로 건너뛰기",
-    reportTitle: "{messenger} 분석 리포트 받기",
+    reportTitle: "{messenger} 채팅 통계 보기",
     direct: "클릭해서 바로 업로드",
     showSample: "먼저 샘플 보기",
-    privateLine: "100% 비공개 – 데이터는 내 기기에",
+    optionalAiPrivateLine: "기기 안에서 비공개 · 클라우드 AI는 선택",
+    privateLine: "100% 비공개 – 아무것도 업로드되지 않아요",
+    aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
+      voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
       pdf: "{messenger} 채팅을 PDF로 만들기",
       court: "{messenger} 채팅을 증거용 PDF로 받기",
-      words: "{messenger} 단어 리포트 받기",
+      words: "{messenger} 채팅의 단어 세기",
       messages: "{messenger} 채팅 메시지 세기",
-      heatmap: "{messenger} 활동 히트맵 받기",
+      heatmap: "{messenger}에서 대화가 많은 시간대 보기",
       inactivity: "{messenger} 공백 기간 리포트 받기",
+      textingFirst: "{messenger} 채팅에서 누가 먼저 연락하는지 보기",
+      losingInterest: "{messenger} 답장 시간 비교하기",
+      whatToReply: "{messenger} 메시지에 보낼 답장 쓰기",
+      sameFight: "{messenger} 다툼의 패턴 찾기",
+      brandon: "{messenger}에서 서로의 말투 비교하기",
       wrapped: "나의 {messenger} Wrapped 받기",
+      newYear: "{messenger} 대화에서 새해 다짐 찾기",
     },
     ctas: {
+      beforeSwitch: "채팅을 PDF로 저장",
+      voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
       pdf: "PDF 만들기",
       court: "증거용 PDF 만들기",
       wrapped: "Wrapped 만들기",
     },
+    ctaAnother: "다른 채팅 사용하기",
     sample: "샘플 채팅 보기",
+    sampleWrapped: "샘플 Wrapped 보기",
     progress: "{step} / {total}",
     back: "뒤로",
     close: "닫기",
@@ -1508,9 +1635,87 @@ export default {
   whoAreYou: {
     title: "어느 쪽이 당신인가요?",
     text: "내 메시지를 내 것으로 보여줘요: 채팅, PDF, AI, Wrapped에서. 이 기기에만 저장돼요.",
+    textReply: "답장을 내 입장에서 쓰기 위해서예요. 이 기기에만 저장돼요.",
     skip: "건너뛰기",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "이 채팅은 이 기기에 저장되어 있지 않아요. 결과를 보려면 다시 업로드해 주세요.",
+    seoTitle: "나의 채팅",
+    lead: "이 기기에 저장된 채팅 {n}개",
+    leftOff: "지난번에 하던 곳",
+    continue: "계속하기",
+    messages: "메시지 {count}개",
+    chipReadings: "분석 {n}개",
+    chipQuestions: "질문 {n}개",
+    chipPictures: "이미지 {n}개",
+    chipPdfs: "PDF {n}개",
+    addTitle: "채팅 추가",
+    addText:
+      "채팅 내보내기 파일을 놓아 주세요. 다른 업로드와 마찬가지로 이 기기에 저장돼요.",
+    storage: "저장 공간 및 개인정보",
+    empty:
+      "아직 이 기기에 저장된 채팅이 없어요. 하나 업로드하면 여기에 표시돼요.",
+    youAre: "{name} 님으로 설정됨",
+    askTitle: "채팅에 물어보기",
+    askText: "질문하면 이 채팅의 AI 분석이 열려요.",
+    askLabel: "질문",
+    askPlaceholder: "우리는 언제…",
+    askButton: "질문하기",
+    tileReading: "AI 분석",
+    tileReadingLatest: "최근 분석: {date}",
+    tileReadingNone: "AI에게 이 채팅을 읽게 하기",
+    tileStats: "숫자",
+    tileStatsText: "차트와 통계",
+    tilePdf: "PDF",
+    tilePdfText: "채팅을 문서로",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "한 해를 스토리로",
+    everything: "지금까지의 모든 것",
+    everythingText: "무엇이든 다시 열 수 있어요.",
+    undated: "날짜 기록 없음",
+    itemFirstUpload: "첫 업로드",
+    itemUpload: "새 내보내기",
+    itemUploadTitle: "메시지 {count}개, {range}",
+    itemReading: "분석",
+    itemCoach: "질문",
+    itemCoachMore: "이 대화에 질문 {n}개 더 있음",
+    itemPicture: "공유용 이미지",
+    itemPictureTitle: "분석 결과 이미지",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} 만듦",
+    itemPdf: "PDF",
+    itemCourt: "법원 제출용 문서",
+    itemVisa: "비자용 문서",
+    itemPdfPreview: "무료 미리보기, {range}",
+    itemPdfFull: "전체 PDF, {range}",
+    itemVoice: "음성 메시지",
+    itemVoiceTitle: "텍스트로 옮김",
+    itemReplyTitle: "채팅 전체를 바탕으로 한 답장 도움",
+    known: "지금까지 알게 된 것",
+    knownText:
+      "이 채팅의 모든 클라우드 답변과 분석에 채팅처럼 익명화되어 사용돼요. 고치거나 지울 수 있어요.",
+    knownEmpty:
+      "아직 없어요. AI 분석이 이 채팅에서 찾아낸 내용이 여기에 표시돼요.",
+    knownManage: "관리",
+    knownDone: "완료",
+    knownFromReading: "{date} 분석에서",
+    knownByYou: "직접 추가함",
+    knownRemove: "삭제",
+    knownEdit: "이 내용 고치기",
+  },
+  chatUpdate: {
+    title: "{name} 님과의 채팅이네요",
+    text: "{date} 이후 새 메시지 {count}개. | {date} 이후 새 메시지 {count}개.",
+    kept: "분석, 대화, 이미지는 그대로 남아요.",
+    renamed:
+      "“{name}”은(는) 저장된 채팅의 “{saved}”와(과) 같은 사람이며, 그 이름을 유지해요.",
+    update: "{name} 업데이트",
+    separate: "별도의 채팅으로 저장",
+  },
   library: {
+    toResults: "전체 결과",
     saved: "이 기기에 저장됨",
     dontKeep: "저장하지 않기",
     notKept: "이 기기에 저장되지 않음",
@@ -1535,7 +1740,6 @@ export default {
     runOnChat: "{name}님과의 채팅에 이 기능 실행하기",
     runOnGroup: "{name}에서 이 기능 실행하기",
     offerNote: "이 기기에 저장됨 · 새로 업로드하지 않음",
-    headerButton: "이 기기의 나의 채팅",
     panelTitle: "이 기기에 저장됨",
     panelIntro:
       "채팅은 이 브라우저에 보관되어, 다시 업로드하지 않고도 언제든 돌아올 수 있어요. 채팅은 기기 밖으로 나가지 않으며 저희 서버에 저장되지도 않아요.",
@@ -1575,7 +1779,27 @@ export default {
     ranCloud: "클라우드",
     ranPreview: "클라우드 미리 보기",
   },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "나에게 호감이 있을까요? 채팅에 물어보세요",
+    text: "아래는 샘플 채팅이에요.",
+    where:
+      "AI 분석은 내 기기에서 무료로, 또는 더 강력한 클라우드 AI(Pro)로 할 수 있어요.",
+    pick: "질문 고르기",
+    asks: "{name}의 질문",
+    sample: "샘플 채팅",
+    open: "전체 분석 보기",
+    openCharts: "모든 차트 보기",
+    note: "클라우드 AI의 전체 Pro 분석이에요. Pro가 없어도 답변과 첫 차트가 담긴 무료 미리보기를 받거나, 기기의 AI로 더 간단하지만 전체적인 분석을 볼 수 있어요.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "내 결과",
+    statistics: "통계",
+    ai: "AI 분석",
+  },
   askAiCard: {
+    sent: "질문을 고르면 채팅이 기기에서 먼저 익명화된 뒤 AI(Anthropic 또는 OpenAI)로 전송돼요.",
     title: "이 채팅에 대해 AI에게 묻기",
     text: "숫자 너머를 살펴보세요. AI가 이 채팅을 읽고 질문에 답하게 하세요. 먼저 기기에서 익명화되며, 새로 업로드되지 않아요.",
   },
@@ -1584,11 +1808,8 @@ export default {
     text: "각 메시지가 보내진 시점을 기준으로 답하며, 계산은 기기에서 이루어져요.",
   },
   toolsAi: {
-    sendTitle: "이 분석 결과를 {name}님께 보내기",
-    sendTitleAnyone: "이 분석 결과를 상대방에게 보내기",
-    sendText:
-      "두 사람이 대화하는 방식에 관한 내용이라 한쪽만의 이야기가 아니므로 함께 공유해도 좋아요. 상대는 이 분석 결과를 그대로 보게 되며, 이후 자신의 분석 결과도 받을 수 있어요.",
-    sendWho: "나는 누구인가요?",
+    autoSend: "{n}초 후 AI로 전송",
+    autoSendCancel: "취소",
     sendButton: "{name}님께 보내기",
     sendButtonAnyone: "이 분석 결과 보내기",
     sendPreparing: "비공개 링크를 만드는 중이에요…",
@@ -1598,29 +1819,38 @@ export default {
     sendBack: "뒤로",
     sendDone:
       "WhatsApp이 열려요. 거기에서 {name}님과의 채팅을 선택해 보내세요.",
-    shareTitle: "이 분석 공유하기",
-    shareTextCard: "내 분석을 카드로, 전체 분석 링크와 함께.",
+    shareTitle: "이 분석을 전해 보세요",
     shareTextPlain: "전체 분석을 비공개 링크로 보내세요.",
     shareButton: "링크 공유",
     shareCopy: "링크 복사",
     shareCopiedCard:
       "링크를 복사했어요. 채팅에 붙여넣으면 카드가 미리보기로 보여요.",
     shareDrawing: "카드를 그리는 중…",
-    shareTryStyle: "다른 스타일 써보기",
     shareRetry: "다시 시도",
-    shareLastPicture: "오늘의 마지막 카드예요",
-    sharePicturesLeft: "오늘 {left}장 남았어요",
-    shareNoMore: "내일 더 만들 수 있어요",
-    shareCardFailed: "카드를 그리지 못했어요. 링크는 카드 없이도 작동해요.",
     shareCardRefused: "이 채팅은 그릴 수 없지만 링크는 작동해요.",
     sharePrivacyCard:
-      "카드는 OpenAI가 분석 결과의 역할, 분위기, 주제, 한 장면으로 그리고, 이름이나 대화 메시지는 사용하지 않아요. 공유하면 카드와 한 줄 문구가 링크 미리보기가 되어, 링크가 있는 사람은 누구나 30일 동안 볼 수 있어요. 분석 내용 자체는 계속 종단간 암호화돼요.",
+      "링크가 있는 사람은 누구나 30일 동안 그림과 한 줄 문구를 볼 수 있어요. 분석 결과 자체는 종단 간 암호화된 상태로 유지돼요.",
     sharePrivacyPlain:
       "링크는 종단간 암호화되어 있어요. 전체 링크를 가진 사람만 열 수 있어요.",
     shareMessage: "AI가 본 우리 채팅:",
     sharePreviewAbout:
       "AI가 우리 채팅을 읽었어요: 누가 어떤 역할인지, 어떻게 대화하는지, 무엇에 대해 이야기하는지. 탭해서 전체 분석 보기.",
     imageKicker: "AI가 본 우리 채팅",
+    coverDrawing: "그림을 그리는 중…",
+    coverReady: "그림이 완성됐어요",
+    coverWhole: "전체 보기",
+    coverLocked: "그림은 Pro에 포함돼요",
+    coverShare: "공유",
+    passOnText:
+      "{name}님께 보내면 이 분석을 그대로 보고 자신의 분석도 받을 수 있어요. 또는 링크를 누구와든 공유하세요.",
+    passOnTextAnyone:
+      "상대에게 보내면 이 분석을 그대로 보고 자신의 분석도 받을 수 있어요. 또는 링크를 누구와든 공유하세요.",
+    passOnLink: "링크를 누구와든 공유하세요. 이 분석을 그대로 볼 수 있어요.",
+    coverFailed: "그림을 그리지 못했어요.",
+    coverNoMore: "오늘의 그림을 모두 그렸어요. 내일 또 만나요.",
+    bubbleNow: "지금",
+    coverDrawnBy:
+      "OpenAI가 분석의 역할, 분위기, 주제, 한 장면으로 그리며, 이름이나 채팅 메시지는 절대 사용하지 않아요.",
     imageAlt: "채팅 일러스트: {vibe}",
     sendFineprint:
       "링크는 암호화되어 있어서 전체 링크를 가진 사람만 열 수 있어요. 채팅 자체가 아니라 이 분석 결과만 담고 있어요.",
@@ -1702,10 +1932,11 @@ export default {
     heroEyebrow: "AI 채팅 분석",
     heroTitle: "AI WhatsApp 채팅 분석기",
     heroSubtitle:
-      "내보낸 채팅을 업로드하면 AI가 대화를 설명해 드려요: 분위기, 각 사람의 역할과 말투, 대화 방식, 자주 나오는 주제와 가장 좋았던 순간까지요.",
-    heroNote:
-      "AI가 보기 전에 기기에서 익명화 · 무료 미리 보기, 계정 불필요 · 또는 모든 것을 기기에 보관",
-    chooseEyebrow: "2단계 · 나의 AI 보고서",
+      "서로 어떻게 쓰는지 보고, 채팅의 하이라이트를 다시 만나 보세요.",
+    heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
+    chooseEyebrow: "나의 AI 보고서",
+    askedLabel: "내 질문",
+    askChange: "질문 바꾸기 또는 배경 추가",
     chooseTitle: "AI에게 채팅을 읽게 하기",
     chooseText:
       "무엇이든 보내기 전에 브라우저가 채팅을 익명화해요. 클라우드 AI는 모든 휴대폰에서 작동하며 가장 깊이 있는 답변을 줘요. 아무것도 기기 밖으로 나가지 않기를 원하시나요? 아래의 비공개 모드를 사용하세요.",
@@ -1751,10 +1982,23 @@ export default {
       "오늘의 무료 미리 보기를 이미 사용했어요. 전체 보고서를 위해 구독하거나 내일 다시 시도하세요.",
     fallbackLocal:
       "기다릴 필요 없어요. 대신 이 기기에서 실행하세요. 무료이며, 아무것도 기기 밖으로 나가지 않아요.",
-    lockedTitle: "전체 보고서에는 더 많은 내용이 있어요",
+    lockedTitle: "Pro로",
+    lockedPro1: "채팅 전체에 걸친 전체 리딩",
+    lockedPro2: "그 후 모든 질문에 코치",
+    lockedPro3: "답장 도움: 뭐라고 답할지",
+    lockedPro4: "리딩 공유 이미지",
+    lockedPro5: "채팅이 이어지면 나중에 다시 읽기",
+    previewPartial:
+      "미리보기는 이 채팅의 일부를 읽어요. 전체 리딩은 전부 읽어요.",
+    previewPartialLong:
+      "미리보기는 이 채팅의 일부를 읽어요. 전체 리딩은 네 배를 읽어요.",
     lockedButton: "전체 보고서 잠금 해제",
     cloudConsent:
       "전송 전에 이름, 전화번호, 이메일, 링크가 바뀌어요. 저희는 채팅을 저장하지 않으며, 제공업체는 이를 학습에 사용하지 않아요.",
+    cloudConsentKnown:
+      "이 채팅의 이전 분석에서 찾아낸 내용도 같은 방식으로 익명화되어 함께 전송돼요. “내 채팅”에서 언제든 지울 수 있어요.",
+    builtOn: "이전 분석에서 찾아낸 {n}가지를 바탕으로 했어요",
+    coachSentKnown: "함께 전송된 이전 분석 내용:",
     previewToggle: "클라우드 AI가 받게 될 내용 자세히 보기",
     previewText:
       "이것은 전송되는 모든 내용이에요. 답변이 도착하면 실제 이름은 기기에서 다시 채워져요.",
@@ -1800,8 +2044,82 @@ export default {
     topicsTitle: "무엇에 대해 이야기하나요",
     highlightsTitle: "기억에 남는 순간",
     reportDisclaimer:
-      "AI는 맥락과 반어법을 잘못 읽을 수 있어요. 재미있는 관점으로 참고하시고, 판결로 받아들이지는 마세요.",
+      "AI는 쓴 내용에서 패턴을 볼 뿐, 오프라인에서 일어난 일은 알 수 없어요. 인용을 눌러 직접 확인해 보세요.",
+    whyTitle: "이렇게 보는 이유",
+    nextStepsTitle: "이걸로 할 수 있는 것",
+    stepTry: "해 보기",
+    stepAsk: "코치에게 묻기",
+    stepWatch: "지켜보기",
+    remindButton: "4주 후에 알려 주기",
+    remindDone: "기록했어요. 알림 기능은 곧 나와요.",
+    badgeStarts: "누가 먼저 시작하나",
+    badgeReply: "보통 답장 시간",
+    pace_week: "주당 메시지",
+    pace_month: "월별 메시지",
+    pace_quarter: "분기별 메시지",
+    badgeEarlier: "이전",
+    badgeRecent: "최근 3개월",
+    lockedQuotes: "메시지 {n}개 인용",
+    lockedMoments: "순간 {n}개 더",
+    lockedWhy: "이유: {n}가지",
+    lockedSteps: "해 볼 것 1 · 코치에게 물을 것 1 · 지켜볼 것 1",
+    ratingQuestion: "공감되셨나요?",
+    ratingUp: "네, 공감돼요",
+    ratingDown: "아니요, 공감 안 돼요",
+    ratingThanks: "알려 주셔서 감사해요.",
+    ratingReason_generic: "너무 일반적이에요",
+    ratingReason_wrong: "틀렸어요",
+    ratingReason_nothing_new: "새로운 게 없어요",
+    ratingReason_too_short: "너무 짧아요",
     tryCloud: "클라우드 AI와 비교하기",
+    // The reading's charts
+    storyTitle: "지금까지의 이야기",
+    storyTap: "순간을 눌러 보세요",
+    moodTitle: "달마다 어떤 분위기였나",
+    moodSub: "주고받은 말에서 집계",
+    moodLaughs: "웃음",
+    moodWarm: "다정한 말",
+    moodSorrys: "사과",
+    changedTitle: "최근 달라진 점",
+    changedSub: "최근 3개월과 그 이전 비교",
+    changedSame: "그대로",
+    changedReply: "{name}의 평소 답장 시간",
+    changedLaughs: "한 달 웃음 수",
+    changedStarts: "{name}이(가) 시작한 대화",
+    scoreTitle: "두 사람",
+    scoreSub: "메시지로 본 궁합",
+    scoreLabel: "궁합: 100점 중 {n}점",
+    scoreWarmth: "다정함",
+    scoreWarmthWhy: "메시지의 {n}%에 다정한 말이나 웃음",
+    scoreRepair: "화해",
+    scoreRepairWhy:
+      "사과 {total}번 중 {n}번은 하루 안에 다정한 말이나 웃음이 이어졌어요",
+    scoreBalance: "균형",
+    scalesTitle: "메시지 스타일",
+    scalesSub: "메시지 쓰는 방식에서",
+    scale_direct_from: "직설적으로",
+    scale_direct_to: "돌려서",
+    scale_reply_from: "빠른 답장",
+    scale_reply_to: "느린 답장",
+    scale_planner_from: "계획형",
+    scale_planner_to: "즉흥형",
+    scale_emoji_from: "이모지 가득",
+    scale_emoji_to: "글자만",
+    balanceTitle: "누가 무엇을 맡고 있나",
+    balance_starts: "대화 시작",
+    balance_messages: "메시지",
+    balance_questions: "질문하기",
+    balance_sorry: "사과하기",
+    balance_laughs: "웃기",
+    balanceNote: "최근 3개월 기준, 검은 표시는 그 이전입니다.",
+    balanceWhole: "최근에는 적어서 전체 대화 기준: {rows}.",
+    attachment_secure: "안정형",
+    attachment_anxious: "불안형",
+    attachment_avoidant: "회피형",
+    anotherTitle: "다른 대화도 해 보세요",
+    anotherText:
+      "절친, 가족, 잠들지 않는 단톡방까지, 대화마다 저마다의 이야기가 있어요.",
+    anotherButton: "다른 대화 선택",
     coachTitle: "채팅에게 묻기",
     coachText:
       "이 채팅에 대해 무엇이든 물어보고, 각 답변이 어떤 메시지에서 나왔는지 확인하세요. 또는 막 보내려는 메시지를 붙여 넣고 더 차분하고 명확한 버전을 받아보세요.",
@@ -1885,6 +2203,13 @@ export default {
     coachSupportText:
       "본인이나 다른 누군가가 위험에 처해 있다면 지금 바로 현지 응급 번호로 전화하세요. 전문 교육을 받은 사람에게 무료이고 비밀이 보장되는 도움을 받으려면, findahelpline.com에서 여러분의 나라에 맞는 상담 전화를 찾아보세요.",
     coachWhoAmI: "나는 누구인가요?",
+    coachReplyTo: "어떤 메시지에 답장하나요?",
+    coachPickHint: "답장할 메시지를 탭하세요.",
+    coachYouAre: "나는",
+    coachYouArePick: "먼저 메시지를 고르세요",
+    coachNotInChat: "이 채팅에 없어요",
+    coachYou: "나",
+    coachOlder: "이전 메시지 보기",
     coachPartOf: "저는 이 채팅의 일원이에요",
     coachGateHint:
       "이 기능은 직접 참여한 채팅을 위한 것이에요. 내가 누구인지 알려 주면 AI가 내 입장에서 답할 수 있어요.",
@@ -1942,6 +2267,20 @@ export default {
     ctaButton: "채팅 업로드하기",
     ctaNote:
       "비공개를 기본으로 설계되었어요 · AI를 어디에서 실행할지 직접 선택하세요",
+    ask_newyear: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
+    prompt_newyear:
+      "우리 채팅에 필요한 새해 다짐은? 확인할 것: 상대의 연락에 답하는지, 좋은 소식에 어떻게 반응하는지, 누가 먼저 시작하는지, 하지 못한 계획, 반복되는 갈등, 감사와 지지, 최고의 순간, 언급된 목표. 각자의 다짐과 함께하는 다짐을 제안해 줘.",
+    suggest_newyear_1: "올해 계획만 하고 못 한 건 뭘까요?",
+    suggest_newyear_2: "올해 우리가 가장 가까웠던 때는 언제일까요?",
+    suggest_newyear_3: "올해에 두고 가야 할 건 뭘까요?",
+    sampleSeasonal:
+      "이 질문에는 나만의 채팅이 필요해요. 샘플의 분석 결과는 다른 질문들을 위해 만들어졌어요.",
+    proOnlyTag: "PRO 전용 · 전체 분석",
+    proOnlyNote:
+      "새해 분석은 Pro에 포함됩니다. 이 질문에는 무료 미리보기가 없어요.",
+    proOnlyButton: "Pro로 잠금 해제",
+    resolutionsTogether: "함께",
+    error_pro_only: "이 질문은 Pro에 포함됩니다.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1959,7 +2298,7 @@ export default {
     heroTitle: "마지막으로 누가 메시지를 보냈을까? 비활동 및 공백 추적기",
     heroSubtitle:
       "마지막 메시지를 누가 보냈는지 알아보고, 흐른 침묵 시간을 계산하고, 답장 지연 시간을 측정하고, 과거 대화의 공백 구간을 찾아내요.",
-    heroNote: "100% 클라이언트 측 처리 · 서버 업로드 없음 · 무료 오픈 소스",
+    heroNote: "무료 · 계정 필요 없음",
     reportEyebrow: "실시간 대화 인사이트",
     reportTitle: "대화 비활동 리포트",
     reportText:
@@ -2054,6 +2393,100 @@ export default {
     hookCard4Text:
       "대화를 인스타그램 스토리 스타일의 회고로 만들어 친구들과 공유해 보세요.",
   },
+  situationNewYear: {
+    navLabel: "새해 다짐",
+    seoTitle: "대화에서 찾는 {year} 새해 다짐 | WhatsAnalyze",
+    seoDescription:
+      "AI가 WhatsApp 채팅을 읽고 각자와 두 사람 함께의 새해 다짐을 목록으로 정리합니다. 개인 목표와 관계를 위한 목표까지. Pro로 이용, AI에는 익명화해서 전송.",
+    ogTitle: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
+    ogDescription:
+      "관계 연구에서 나온 일곱 가지 질문에 채팅으로 답하고, 각자와 두 사람 함께의 다짐을 목록으로 보여줍니다.",
+    heroTitle: "두 사람의 관계를 위한 새해 다짐을 만들어 보세요",
+    heroSubtitle:
+      "AI가 관계나 우정을 좋게 지켜주는 일곱 가지를 기준으로 채팅을 읽고, 각자와 두 사람 함께의 다짐을 목록으로 정리합니다. 나누는 이야기에서 보이는 개인 목표와, 서로를 대하는 방식에 대한 목표예요.",
+    heroNote:
+      "Pro로 이용 · 두 사람에 관한 내용이라 보낼 수 있어요 · AI에는 익명화된 일부만 전송",
+    continueButton: "우리의 다짐 찾기",
+    exportGuide: "WhatsApp 대화는 어떻게 내보내나요?",
+    checksEyebrow: "AI가 살펴보는 것",
+    checksTitle: "일곱 가지 질문, 대화로 답해요",
+    checksText:
+      "모두 관계 연구나 고전적인 연말 회고에서 가져왔고, 대화에 실제로 드러나는 것들이에요. AI는 그것을 찾아본 뒤, 생각해 볼 질문을 하나 남겨요.",
+    asksYou: "그리고 이렇게 물어요",
+    check1Title: "말을 걸면 응답하나요?",
+    check1Text:
+      "한 사람이 무언가를 나누거나 관심을 바랄 때, 다른 사람이 반응하나요? 이런 작은 신호에 다가가는 커플이 훨씬 더 오래 함께해요(Gottman).",
+    check1Ask: "올해 내가 답하지 않고 넘긴 상대의 메시지는 무엇일까요?",
+    check2Title: "좋은 소식을 어떻게 맞이하나요?",
+    check2Text:
+      "상대의 좋은 소식에 진심으로 관심을 보이는 것은, 힘들 때의 응원과는 또 다르게 친밀감을 쌓아요(Gable과 Reis).",
+    check2Ask: "상대가 기쁜 일을 나눴을 때, 나는 더 물어봤나요?",
+    check3Title: "누가 먼저 시작하나요?",
+    check3Text: "누가 대화를 여는지, 그리고 그 균형이 한 해 동안 바뀌었는지.",
+    check3Ask: "내가 먼저 연락하는 일이 더 많아야 할까요?",
+    check4Title: "이루지 못한 계획",
+    check4Text: "“우리 꼭 한번…”: 이야기만 하고 하지 못한 여행, 통화, 만남.",
+    check4Ask: "이 중에서 내년에 정말 하고 싶은 건 뭘까요?",
+    check5Title: "자꾸 되풀이되는 것",
+    check5Text:
+      "몇 번이고 갈등으로 번지는 주제라면, 그것만으로도 다짐 하나를 세울 만해요.",
+    check5Ask: "다음에 그 이야기가 나오면 무엇을 다르게 해 볼까요?",
+    check6Title: "고마움과 응원",
+    check6Text:
+      "서로 얼마나 자주 고마워하고 칭찬하는지, 그리고 힘든 순간에 누가 곁에 있었는지.",
+    check6Ask: "올해가 가기 전에 상대에게 무엇을 고마워하고 싶나요?",
+    check7Title: "최고의 순간",
+    check7Text:
+      "가장 많이 웃고 가장 가깝게 느꼈던 때: 잘 되는 것은 더 많이 할 가치가 있어요.",
+    check7Ask: "내년에 이런 순간을 더 많이 만들려면 어떻게 해야 할까요?",
+    exampleEyebrow: "예시",
+    exampleTitle: "분석 결과는 이런 모습이에요",
+    exampleText:
+      "실제 레이아웃으로 본 가상의 채팅: 각자와 두 사람 함께의 다짐, 모두 채팅에 나온 것에서.",
+    exampleAnswer:
+      "따뜻하고 농담이 가득한 채팅이지만 계획은 계속 미뤄져요. 내년을 위한 다짐 네 가지: 무엇부터 시작할까요?",
+    exampleVibe: "웃음은 많고, 미뤄진 계획도 너무 많아요",
+    exampleSummary:
+      "서로를 분명히 즐거워하고, 답장이 빠르고, 농담을 많이 하는 두 사람. 그런데 같은 주말여행 이야기를 여섯 번이나 하고도 예약은 하지 않았어요.",
+    exampleResolution1Title: "하프 마라톤 신청하기",
+    exampleResolution1Text:
+      "Mia가 4월, 5월, 9월에 이야기했어요. 신청은 1월에 시작돼요.",
+    exampleResolution2Title: "일주일에 하루 저녁은 먼저 연락하기",
+    exampleResolution2Text:
+      "가을에는 대부분 Mia가 대화를 시작했어요. 일주일에 하루 저녁은 Sam이 먼저.",
+    exampleResolution3Title: "호숫가 주말 예약하기",
+    exampleResolution3Text:
+      "3월부터 10월까지 여섯 번 나왔어요. 1월에 날짜를 정하세요.",
+    exampleBadge: "가상의 예시",
+    faqTitle: "새해 점검에 대한 질문",
+    faq1Q: "AI는 대화에서 어떻게 다짐을 찾나요?",
+    faq1A:
+      "위의 일곱 가지 기준으로 채팅을 읽고 각자와 두 사람 함께의 다짐을 목록으로 정리합니다. 채팅에서 언급한 개인 목표와 서로를 대하는 방식에 대한 목표예요. 모두 채팅에 나온 것에서 나옵니다. 채팅에 근거가 부족하면 추측하지 않고 그렇게 말해요.",
+    faq2Q: "결과를 상대에게 보내도 되나요?",
+    faq2A:
+      "네, 두 사람의 대화라면요. 분석은 한쪽을 향해서가 아니라 두 사람의 이름을 들어 쓰이기 때문에, WhatsApp으로 상대에게 그대로 보낼 수 있어요.",
+    faq3Q: "친구나 가족과의 대화에도 쓸 수 있나요?",
+    faq3A:
+      "네. 일곱 가지 점검은 어떤 대화에도 통해요. 연인, 절친, 부모님, 형제자매와의 대화는 물론 그룹 대화도 괜찮아요.",
+    faq4Q: "대화가 업로드되나요?",
+    faq4A:
+      "채팅은 기기에 남아 있어요. 분석을 위해 클라우드 AI로는 익명화된 일부만 보내며(이름 대체, 전화번호·이메일·링크·IBAN 삭제), AI 제공업체는 이를 학습에 사용하지 않아요.",
+    faq5Q: "무료인가요?",
+    faq5A:
+      "아니요. 새해 분석은 Pro(월 {price})와 Ultra에 포함됩니다. 채팅 통계는 계속 무료이고, 다른 AI 질문의 무료 미리보기도 그대로예요.",
+    ctaTitle: "함께 돌아보며 새해를 시작해 보세요",
+    ctaButton: "우리의 다짐 찾기",
+    ctaNote: "Pro로 이용 · 두 사람에 대해 · AI에는 익명화",
+    exampleResolution4Title: "질문 하나 더 하기",
+    exampleResolution4Text:
+      '좋은 소식에 빠른 "좋다!"만 오고 끝날 때가 많았어요. 질문 하나만 더하면 대화가 돼요.',
+    privacy2Title: "통계는 여기에 남아요",
+    privacy2Text:
+      "차트와 숫자는 브라우저 안에서 계산돼요. 읽은 내용은 기기 밖으로 나가지 않아요.",
+    privacy3Title: "AI에는 익명화해서",
+    privacy3Text:
+      "분석을 위해 클라우드 AI로는 익명화된 일부만 보내요: 이름 대체, 전화번호·이메일·링크·IBAN 삭제. AI 제공업체는 이를 학습에 사용하지 않아요.",
+  },
   situationSameFight: {
     navLabel: "같은 싸움이 또 나요?",
     seoTitle: "같은 싸움이 계속 반복되나요? WhatsApp 대화를 이해해 보세요",
@@ -2066,8 +2499,7 @@ export default {
     heroTitle: "왜 우리는 계속 같은 싸움을 할까요?",
     heroSubtitle:
       "WhatsApp 대화를 올려 주세요. AI는 한 가지 질문에 답해요. 우리가 어떻게 더 잘 소통할 수 있을까요? 내 메시지에서 해당 순간을 짚고, 둘이 함께 시도해 볼 수 있는 방법을 제안하지만, 누가 옳은지는 판단하지 않아요.",
-    heroNote:
-      "기기에서 무료 · 계정 불필요 · 클라우드 AI는 익명화된 발췌문만 봐요",
+    heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     continueButton: "이 대화로 계속하기",
     exportGuide: "WhatsApp 대화는 어떻게 내보내나요?",
     showEyebrow: "대화로 알 수 있는 것",
@@ -2176,17 +2608,16 @@ export default {
   },
   pageNameInactivity: "WhatsApp 비활동 및 마지막 메시지 추적기",
   toolsMessageCounter: {
-    seoTitle: "WhatsApp 메시지 및 줄 수 세기 – WhatsAnalyze",
+    seoTitle: "WhatsApp 메시지 수 세기와 채팅 통계 – WhatsAnalyze",
     seoDescription:
-      "WhatsApp 대화의 전체 메시지 수, 줄 수, 글자 수를 세어 보세요. 발언 비율과 가장 바쁜 대화 날짜를 브라우저에서 100% 비공개로 확인할 수 있어요.",
-    ogTitle: "WhatsApp 메시지 및 줄 수 세기 – WhatsAnalyze",
+      "무료 WhatsApp 통계: 사람별 메시지 수와 비율, 하루 평균 메시지, 줄 수, 가장 활발했던 날. 브라우저에서 계산하고 아무것도 업로드하지 않아요.",
+    ogTitle: "WhatsApp 메시지 수 세기와 채팅 통계 – WhatsAnalyze",
     ogDescription:
-      "빠르고 100% 비공개인 WhatsApp 메시지 및 줄 수 계산기예요. 누가 더 많이 보내는지, 대화가 가장 활발했던 날은 언제인지 알아보세요.",
+      "무료 WhatsApp 통계: 사람별 메시지 수와 비율, 하루 평균 메시지, 줄 수, 가장 활발했던 날. 브라우저에서 계산하고 아무것도 업로드하지 않아요.",
     heroEyebrow: "무료 WhatsApp 도구",
     heroTitle: "WhatsApp 메시지 및 줄 수 세기",
-    heroSubtitle:
-      "전체 메시지 양, 줄 수, 글자 분포를 확인하고, 대화에서 누가 가장 많이 보내는지 알아보세요.",
-    heroNote: "100% 클라이언트 측 처리 · 서버 업로드 없음 · 무료 오픈 소스",
+    heroSubtitle: "누가 가장 많이, 언제 보내는지 확인해 보세요.",
+    heroNote: "무료 · 계정 필요 없음",
     reportEyebrow: "실시간 대화 지표",
     reportTitle: "메시지 양 및 줄 분포",
     reportText:
@@ -2252,9 +2683,8 @@ export default {
       "나만 늘 먼저 연락하는 것 같나요? 누가 WhatsApp 대화를 시작하는지, 그리고 각자 얼마나 빨리 답하는지 나란히 확인해 보세요. 무료이며, 내 기기에서 계산돼요.",
     heroEyebrow: "누가 대화를 시작하나요",
     heroTitle: "항상 내가 먼저 메시지를 보내나요?",
-    heroSubtitle:
-      "모든 대화가 나로부터 시작되는 것 같을 때, 실제로 어떻게 흘러가는지 대화가 보여 줄 수 있어요. 누가 먼저 시작하는지, 그리고 각자 얼마나 빨리 답하는지를 나란히 보여 드려요. 내 기기에서 계산해요.",
-    heroNote: "무료 · 계정 불필요 · 숫자는 기기 밖으로 나가지 않아요",
+    heroSubtitle: "서로 얼마나 빨리 답하는지 비교해 보세요.",
+    heroNote: "무료 · 계정 필요 없음",
     offerLabel: "{name} 님과의 대화에서 누가 더 노력하는지 물어보기",
     resultsEyebrow: "숫자로 보는 내 대화",
     resultsTitle: "누가 시작하고, 각자 얼마나 빨리 답하나요",
@@ -2376,8 +2806,8 @@ export default {
     heroEyebrow: "무료 WhatsApp 도구",
     heroTitle: "WhatsApp 단어 & 어휘 카운터",
     heroSubtitle:
-      "전체 단어 수, 고유 어휘의 풍부함, 가장 긴 메시지, 대화를 특징짓는 대표 단어를 분석해 보세요.",
-    heroNote: "100% 브라우저에서 처리 · 서버 업로드 없음 · 무료 & 오픈소스",
+      "서로 다른 단어를 몇 개나 쓰는지, 어떤 단어가 가장 자주 나오는지 확인해 보세요.",
+    heroNote: "무료 · 계정 필요 없음",
     reportEyebrow: "어휘 지표",
     reportTitle: "채팅 어휘 & 단어 분석",
     reportText: "브라우저의 로컬 메모리에서 대화 내용을 바로 계산했어요.",
@@ -2444,7 +2874,7 @@ export default {
     heroTitle: "관심이 식은 걸까요?",
     heroSubtitle:
       "답장이 느려지고, 메시지가 줄고, 침묵이 길어지면 최악을 떠올리기 쉬워요. 채팅의 시간 기록을 보면 무엇이 언제 실제로 바뀌었는지 알 수 있어서, 결론을 내리기 전에 차분하게 살펴볼 수 있어요.",
-    heroNote: "무료 · 계정 필요 없음 · 숫자는 기기에서 계산돼요",
+    heroNote: "무료 · 계정 필요 없음",
     offerLabel: "{name}님과의 채팅에 대해 AI에게 물어보기",
     resultEyebrow: "내 채팅",
     resultTitle: "채팅이 보여 주는 것",
@@ -2569,9 +2999,8 @@ export default {
       "데이터를 업로드하지 않고 WhatsApp 대화의 피크 시간과 낮·밤 메시지 분포를 알아보세요.",
     heroEyebrow: "무료 WhatsApp 도구",
     heroTitle: "WhatsApp 대화 피크 시간 & 24시간 히트맵",
-    heroSubtitle:
-      "하루 24시간 중 대화가 언제 살아나는지 알아보세요. 낮과 밤의 메시지 패턴을 비교할 수 있어요.",
-    heroNote: "100% 브라우저에서 처리 · 서버 업로드 없음 · 무료 & 오픈소스",
+    heroSubtitle: "가장 활발한 시간대와 밤에 얼마나 대화하는지 확인해 보세요.",
+    heroNote: "무료 · 계정 필요 없음",
     reportEyebrow: "활동 지표",
     reportTitle: "24시간 활동 & 히트맵 리포트",
     reportText:
@@ -2631,130 +3060,73 @@ export default {
       "WhatsAnalyze는 독립된 오픈소스 프로젝트이며, WhatsApp 또는 Meta와 제휴하거나 승인, 후원을 받지 않았어요.",
   },
   situationWhatToReply: {
+    exampleCtaButton: "채팅 전체 업로드하기",
+    exampleStart: "지금 답장 받기",
+    forLabel: "누구에게서 왔나요?",
+    for_partner: "연인",
+    for_friend: "친구",
+    for_family: "가족",
+    for_work: "직장",
+    for_other: "기타",
+    exampleWholeChat: "채팅 전체로",
+    againText:
+      "이 답장은 메시지 하나만 알았어요. 채팅 전체가 있으면 두 사람 사이에 무슨 일이 있었는지, 평소 어떻게 쓰는지 알 수 있어요.",
+    wholeChat1: "더 정확해요: 두 사람 사이에 있었던 일을 알아요",
+    wholeChat2: "내 말투로: 평소 내가 쓰는 대로 써요",
+    wholeChat3: "상대에게 더 잘 맞아요: 상대가 어떻게 반응하는지 알아요",
+    upsellTitle: "대신 채팅 전체를 업로드할까요?",
+    upsellYes: "네, 채팅 업로드하기",
+    upsellNo: "아니요, 이 메시지만",
+    pastePro: "Pro로 더 많은 답장",
+    pasteAgain: "다른 버전",
+    pasteCopied: "복사됨 ✓",
+    pasteCopy: "복사",
+    pasteDraftToggle: "이미 초안이 있어요",
+    pasteMessageLabel: "받은 메시지 (여러 개도 가능)",
+    pasteMessagePlaceholder: "여기에 메시지를 붙여넣으세요",
+    pasteDraftLabel: "내 초안 (선택)",
+    pasteDraftPlaceholder: "하고 싶은 말을 대략",
+    pasteButton: "답장 제안 받기",
+    mode_paste: "메시지 붙여넣기",
+    mode_chat: "채팅 전체",
+    chatMessages: "메시지 {n}개",
+    chatChange: "변경",
+    pasteThinking: "답장을 쓰는 중…",
+    pasteNote:
+      "보낸 사람 이름, 번호, 이메일, 링크는 먼저 지워져요. 하루 몇 번 무료예요.",
     navLabel: "뭐라고 답장하지?",
-    seoTitle: "뭐라고 답장하지? WhatsApp용 AI 답장 도우미 – WhatsAnalyze",
+    seoTitle: "뭐라고 답장하지? 메시지를 붙여넣고 답장 받기 – WhatsAnalyze",
     seoDescription:
-      "이 메시지에 어떻게 답해야 할지, 무슨 말을 보내야 할지 모르겠나요? WhatsApp 채팅을 읽은 AI가 거친 초안을 여러분의 말투로 더 차분하고 분명한 답장으로 바꿔 드려요. 지원되는 기기에서는 무료예요.",
-    ogTitle: "뭐라고 답장하지? WhatsApp 답장 도우미",
+      "받은 메시지를 붙여넣으면 채팅을 내보내지 않아도 바로 답장 제안을 받을 수 있어요. 초안을 함께 적으면 AI가 더 차분하고 분명하게 다듬어 드려요. WhatsApp 채팅 전체를 아는 답장을 원하면 채팅을 놓으세요.",
+    ogTitle: "뭐라고 답장하지? 메시지를 붙여넣고 답장 받기",
     ogDescription:
-      "WhatsApp 채팅을 놓으면 답장을 도와드려요. 채팅을 읽은 AI가 하고 싶은 말을 더 차분하고 분명하게 다듬어 드려요.",
-    heroEyebrow: "답장 도우미",
+      "받은 메시지를 붙여넣으면 채팅을 내보내지 않아도 바로 답장 제안을 받을 수 있어요. 초안을 함께 적으면 AI가 더 차분하고 분명하게 다듬어 드려요. WhatsApp 채팅 전체를 아는 답장을 원하면 채팅을 놓으세요.",
     heroTitle: "뭐라고 답장하지?",
-    heroSubtitle:
-      "메시지가 와 있는데 어떻게 답해야 할지 모르겠나요? 채팅을 놓으면, 채팅을 읽은 AI가 말을 찾도록 도와줘요. 하고 싶은 말을 적으면 여러분의 말투로 더 차분하고 분명한 버전을 이유와 함께 받을 수 있어요.",
-    heroNote:
-      "기기에서 무료 · 하루 몇 번의 클라우드 답장 무료 · Pro에서 더 많이",
-    continueButton: "이 채팅으로 답장 도움받기",
+    heroSubtitle: "메시지를 붙여넣고 바로 보낼 수 있는 답장을 받으세요.",
     offerChat: "{name}님에게 보낼 답장 도움받기",
     offerGroup: "{name}에서 할 답장 도움받기",
-    exampleEyebrow: "예시",
-    exampleTitle: "도움이 이런 모습이에요",
-    exampleText:
-      "Tom은 한 주의 침묵 끝에 마침내 답장을 보내요. Mia의 첫 초안은 감정을 드러내면서 살짝 비꼬아요. 코치는 감정은 살리고 비꼬는 말은 빼요.",
-    exampleBadge: "예시 · Mia와 Tom은 가상의 인물이에요",
-    exampleIncoming:
-      "이번 주에 연락이 뜸해서 미안해, 일이 많았어. 토요일 여전히 괜찮아?",
-    exampleDraft: "아, 살아 있긴 했구나. 그래, 뭐 그러든가.",
-    exampleReply:
-      "연락 줘서 반가워! 솔직히 이번 주에 네가 보고 싶었어. 토요일 좋아, 늘 가던 곳에서 볼까?",
-    exampleWhy:
-      "이유: 초안은 소외감을 느꼈다는 감정을 담고 있고, 그건 말할 가치가 있어요. 채팅에서 Tom은 감정을 솔직히 말하면 마음을 열었고, 비꼬는 말이 나오면 보통 조용한 날이 이어졌어요. 이 답장은 하고 싶은 말을 살리면서 상대가 답할 거리도 줘요.",
-    showEyebrow: "채팅이 보여 줄 수 있는 것",
-    showTitle: "두 사람이 대화하는 방식을 아는 도움",
-    showText:
-      "AI 코치는 템플릿이 아니라 여러분의 채팅을 바탕으로 작동해요. 익명화된 발췌문과, 그것을 읽은 AI의 분석이 아래에 함께 열려요.",
-    show1Title: "여러분이 쓰는 방식",
-    show1Text:
-      "분석은 채팅의 분위기와 두 사람이 각자 쓰는 방식을 설명해서, 제안이 여러분의 채팅과 비슷하게 들리도록 해요.",
-    show2Title: "초안을 더 차분하고 분명하게",
-    show2Text:
-      "하고 싶은 말을 적으세요. 코치는 의도를 살려서 여러분의 말투로 더 차분하고 분명하게 돌려줘요.",
-    show3Title: "이유에 대한 메모",
-    show3Text:
-      "모든 제안에는 무엇이 바뀌었고 왜 바뀌었는지에 대한 짧은 메모가 붙어요. 평소 채팅의 흐름과 연결해서 설명해요.",
-    show4Title: "메시지에 대한 질문",
-    show4Text:
-      "메시지의 뜻이 헷갈리나요? 물어보세요. 코치는 채팅 속 순간을 짚어 주고, 채팅에 없는 내용이면 그렇다고 말하도록 만들어졌어요.",
-    stepsEyebrow: "가는 방법",
-    stepsTitle: "채팅에서 답장까지",
-    step1Title: "채팅 놓기",
-    step1Text:
-      "답하고 싶은 메시지가 도착한 뒤에 WhatsApp에서 미디어를 제외하고 채팅을 내보내서, 위에 놓으세요. 파일은 브라우저에서 읽혀요.",
-    step2Title: "분석 받기",
-    step2Text:
-      "채팅의 AI 분석 아래에 코치가 열려요. 브라우저가 지원하면 기기에서 무료로 실행하고, 아니면 클라우드에서 실행하세요. 무료 미리보기에는 하루 몇 번의 코치 답변이 포함되고, Pro에서는 더 많이 쓸 수 있어요.",
-    step3Title: "질문하거나 답장 초안 쓰기",
-    step3Text:
-      "분석 아래에서 “{reply}”를 고르고, 하고 싶은 말을 적으면 더 차분하고 분명한 버전을 받을 수 있어요. 먼저 메시지를 함께 짚어 보고 싶다면 “{ask}”를 고르세요.",
-    plansTitle: "무료인 것과 Pro가 필요한 것",
-    plan1Title: "기기에서: 무료",
-    plan1Text:
-      "모델을 한 번 내려받은 뒤에는 분석과 코치가 브라우저에서 실행되고, 아무것도 기기를 떠나지 않아요. WebGPU가 필요해요. 최신 컴퓨터, Chrome을 쓰는 최신 Android 휴대폰 대부분, 또는 iOS 26 이상의 iPhone에서 가능해요. 모델이 작아서 답변이 더 단순할 수 있어요.",
-    plan2Title: "무료 클라우드 미리보기",
-    plan2Text:
-      "더 강력한 AI가 익명화된 발췌문으로 만든 분석을 맛볼 수 있고, 하루 몇 번의 코치 답변이 포함돼요.",
-    plan3Title: "Pro: 월 {price}",
-    plan3Text:
-      "어떤 휴대폰에서든 전체 클라우드 분석과 클라우드 코치를 이용할 수 있어요. 코치에게 보내는 메시지마다 그날의 클라우드 분석 한 번을 써요.",
-    ownWordsEyebrow: "여러분의 말",
-    ownWordsTitle: "여러분의 말로 보내세요",
-    ownWordsText:
-      "제안은 대본이 아니라 출발점이에요. 보낸 사람과 어울리지 않게 들리는 메시지는 사람들이 금방 알아채고, 기계가 쓴 것처럼 읽히는 답장은 다르게 전해질 수 있어요. 도움이 되는 부분은 살리고, 아닌 부분은 바꾸고, 평소 말하는 방식으로 보내세요.",
-    limitsEyebrow: "솔직한 한계",
-    limitsTitle: "할 수 없는 것",
-    limit1Title: "판단이 아니라 패턴이에요",
-    limit1Text:
-      "코치는 채팅이 보통 어떻게 흘러가는지 말해 줄 수 있어요. 상대가 무엇을 느끼는지, 다음에 무엇을 할지는 알 수 없어요.",
-    limit2Title: "쓰인 내용만 볼 수 있어요",
-    limit2Text:
-      "AI는 채팅 전체에서 발췌문을 읽고, 항상 최근 메시지를 포함해요. 음성 메시지, 사진, 스티커는 읽지 않으며, 기기 내 모델은 클라우드 모델보다 적게 읽어요.",
-    limit3Title: "짧은 채팅은 말해 주는 게 적어요",
-    limit3Text:
-      "메시지가 몇 개뿐이면 근거가 많지 않아서, 제안이 일반적인 조언에 가까워져요.",
-    limit4Title: "AI는 틀릴 수 있어요",
-    limit4Text:
-      "반어, 우리끼리만 아는 농담, 채팅 밖에서 일어난 일은 놓칠 수 있어요. 여러분의 상황은 여러분이 가장 잘 알아요.",
-    privacyEyebrow: "기본이 비공개예요",
-    privacyTitle: "채팅은 계속 여러분의 것이에요",
-    privacyText:
-      "내보낸 채팅에는 상대의 메시지도 들어 있어서, 조심스럽게 다뤄요.",
-    privacy1Title: "이 기기에만 저장돼요",
-    privacy1Text:
-      "나중에 다시 열 수 있도록 채팅은 이 브라우저에 저장되지만, 저희 서버에는 절대 저장되지 않아요. 원치 않으시면 업로드 상자 아래에서 “{dontKeep}”을 고르세요.",
-    privacy2Title: "기기 내 AI는 기기에 머물러요",
-    privacy2Text:
-      "무료 기기 내 AI를 쓰면 채팅, 분석, 코치에게 쓰는 내용 모두 기기를 떠나지 않아요.",
-    privacy3Title: "클라우드용으로 익명화",
-    privacy3Text:
-      "클라우드 AI는 익명화된 발췌문과 코치에게 쓴 내용만 받아요. 채팅의 이름은 바뀌고, 전화번호, 이메일, 링크, IBAN은 지워져요. AI 제공업체는 이 데이터로 학습하지 않아요.",
-    supportEyebrow: "심각한 상황이라면",
-    supportTitle: "어떤 메시지는 좋은 답장만으로는 부족해요",
-    supportText:
-      "채팅이나 질문이 폭력, 협박, 자해를 가리킨다면, 코치는 답장을 쓰지 않고 대신 도움을 받을 수 있는 자원을 보여 줘요. 모든 상황을 잡아낼 수는 없으니, 안전하지 않다고 느끼신다면 지금 도움을 요청하세요.",
-    supportDevice:
-      "여러 사람이 쓰는 기기라면, 업로드 상자 아래에서 “{dontKeep}”을 골라서 이 브라우저에 채팅이 남지 않게 하세요. 저장된 채팅은 “{saved}”에서 언제든 지울 수 있어요.",
+    exampleBadge: "예시 · 등장인물은 모두 가상이에요",
+    exampleHeading: "답장은 이렇게 될 수 있어요",
+    exampleReplyLabel: "추천 답장",
     faqTitle: "답장 도움에 관한 질문",
-    faq1Q: "AI가 뭐라고 답장할지 알려 줄 수 있나요?",
+    privacyLine: "채팅은 브라우저 안에서 읽고 이 기기에만 저장돼요.",
+    faq1Q: "이 메시지에 뭐라고 답장하지? AI가 알려 줄 수 있나요?",
     faq1A:
-      "답장을 찾는 데 도움을 드릴 수 있어요. 하고 싶은 말의 거친 버전을 적으면, 코치가 여러분의 말투와 채팅의 평소 분위기에 맞춰 더 차분하고 분명하게 돌려주고, 무엇이 바뀌었는지 짧은 메모도 붙여 줘요. 또는 먼저 메시지에 대해 물어볼 수도 있어요. 답장은 여전히 여러분의 것이에요. 보내기 전에 나답지 않은 부분은 바꾸세요.",
+      "네. 받은 메시지를 붙여넣으면 바로 보낼 수 있는 답장과 짧은 이유를 받아요. 초안을 더하면 더 차분하고 분명하게 다듬어 줘요.",
     faq2Q: "무료인가요?",
     faq2A:
-      "네. 기기에서는 WebGPU를 지원하면 분석과 코치가 브라우저에서 무료로 실행돼요. 클라우드에서는 무료 미리보기로 분석의 일부를 보여 주고, 어떤 휴대폰에서든 하루 몇 번의 코치 답변이 포함돼요. Pro({price}/월)에서는 전체 분석과 하루 더 많은 코치 답변을 받을 수 있어요.",
-    faq3Q: "AI가 방금 받은 메시지도 볼 수 있나요?",
+      "네. 붙여넣은 메시지에 대한 답장은 매일 몇 번 무료이고, 채팅 전체로 받는 답장도 몇 번 무료예요. Pro(월 {price})는 더 많이 쓸 수 있어요.",
+    faq3Q: "내 메시지나 채팅이 업로드되나요?",
     faq3A:
-      "내보내기 파일에 들어 있어야 볼 수 있어요. 그러니 메시지가 도착한 뒤에 채팅을 내보내세요. AI는 채팅 전체에서 발췌문을 읽고, 항상 가장 최근 메시지를 포함해요. 메시지가 오기 전에 채팅을 저장했다면 다시 내보내세요. 질문에 메시지를 붙여 넣을 수도 있어요.",
-    faq4Q: "내 채팅이 업로드되나요?",
+      "붙여넣으면 메시지와 초안만 보내고, 보낸 사람 이름, 번호, 이메일, 링크는 먼저 지워요. 채팅 전체는 브라우저 안에서 읽고, 클라우드 AI에는 익명화한 발췌만 보내요. 제공업체는 이것으로 학습하지 않아요. 이 기기에 남기지 않으려면 “{chat}”에서 “{dontKeep}”을 고르세요.",
+    faq4Q: "심각한 내용의 메시지라면요?",
     faq4A:
-      "채팅은 브라우저에서 읽히고, 이 기기에만 저장돼요. 이 저장은 취소할 수 있어요. 기기 내 AI를 쓰면 아무것도 기기를 떠나지 않아요. 클라우드 AI를 쓰면 익명화된 발췌문과 코치에게 쓴 내용만 보내져요. 채팅의 이름은 바뀌고, 전화번호, 이메일, 링크, IBAN은 지워져요. AI 제공업체는 이 데이터로 학습하지 않아요.",
-    faq5Q: "코치가 우리의 대화를 기억하나요?",
+      "메시지나 초안이 학대, 위협, 자해를 가리키면 답장을 쓰지 않아요. {support}",
+    faq5Q: "채팅을 내보내야 하나요?",
     faq5A:
-      "채팅이 이 기기에 저장되어 있다면, 대화는 따라간 분석과 함께 보관돼서 돌아왔을 때도 그대로 있어요. 채팅을 지우면 대화도 함께 사라져요.",
-    faq6Q: "메시지가 심각한 내용이라면 어떻게 하나요?",
-    faq6A:
-      "채팅이나 질문이 폭력, 협박, 자해를 가리킨다면, 코치는 답장을 쓰지 않고 대신 도움을 받을 수 있는 자원을 보여 줘요. 본인이나 다른 누군가가 위험에 처해 있다면, 지금 바로 현지 긴급 전화번호로 연락하세요.",
+      "아니요. 메시지를 붙여넣으면 바로 답장을 받아요. 내 말투로, 두 사람 사이에 있었던 일을 아는 답장을 원하면 채팅 전체를 올리세요.",
     ctaTitle: "말을 찾고, 그 말을 나의 것으로 만드세요",
-    ctaButton: "채팅 놓기",
-    ctaNote: "브라우저에서 읽기 · 거절하지 않는 한 이 기기에만 저장",
+    ctaButton: "메시지 붙여넣기",
     disclaimer:
       "WhatsAnalyze는 독립 프로젝트이며 WhatsApp 또는 Meta와 제휴하지 않았어요. 코치의 제안은 성찰을 위한 것이며 전문적인 조언이 아니에요.",
   },

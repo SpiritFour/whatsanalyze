@@ -3,8 +3,6 @@ title: "WhatsApp에서 Signal로 옮기기"
 description: "Signal로 옮기고 그룹 채팅도 함께 가져가세요. WhatsApp 기록은 PDF로 보관할 수 있어요."
 ---
 
-![](https://whatsanalyze.com/whatsapp-vs-signal.jpg)
-
 진짜 개인정보를 중시하는 메신저를 쓰고 싶으신가요? 그렇다면 Signal이 답이에요. [에드워드 스노든도 매일 사용해요](https://www.signal.org/)!
 
 #### Signal이 제공하는 것:

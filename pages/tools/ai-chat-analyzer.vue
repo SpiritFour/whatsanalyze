@@ -1,8 +1,18 @@
 <template>
-  <div class="landing-page">
-    <LandingHero
+  <div
+    ref="root"
+    class="landing-page"
+    :class="{
+      'landing-page--embedded': embedded,
+      'landing-page--inline': inline,
+    }"
+  >
+    <!-- In the AI flow over the results (components/ai/AiFlow.vue) the chat
+         comes with it: no hero, no upload box -->
+    <ChatHero
+      v-if="!embedded"
+      privacy="ai"
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsAi.heroEyebrow')"
       :title="
         isWhatsApp
           ? t('toolsAi.heroTitle')
@@ -21,332 +31,439 @@
           @reset="reset"
         />
       </div>
-    </LandingHero>
+    </ChatHero>
+
+    <!-- What a reading looks like, before there is a chat to read -->
+    <LandingSection
+      v-if="!embedded && !messages"
+      id="ai-examples"
+      theme="light"
+      :title="t('aiExamples.title')"
+    >
+      <template #text>
+        <u>{{ t("aiExamples.where") }}</u
+        ><br />
+        {{ t("aiExamples.text") }}
+      </template>
+      <LazyAiExamples
+        :hydrate-on-visible="{ rootMargin: '200px' }"
+        @own-chat="ownChatFor"
+      />
+    </LandingSection>
+
+    <!-- In the AI flow, a question picked on the results goes to the cloud
+         AI on its own after a countdown, which can be cancelled; then the
+         answer. Cancelled, or it couldn't run: the choices below. -->
+    <section
+      v-if="messages && !insights && autoSending"
+      id="ai-send"
+      class="ai-send"
+      role="status"
+    >
+      <p class="ai-send__asked">
+        <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
+        {{ askedQuestion }}
+      </p>
+      <template v-if="autoLeft !== null">
+        <AiSendCountdown :left="autoLeft" :seconds="AI_SEND_SECONDS" />
+        <button
+          type="button"
+          class="mode-card__btn mode-card__btn--secondary"
+          data-testid="ai-send-cancel"
+          @click="cancelAutoSend"
+        >
+          {{ t("toolsAi.autoSendCancel") }}
+        </button>
+      </template>
+      <template v-else>
+        <UiProgress />
+        <p>{{ progressText }}</p>
+        <p v-if="!sampleRunning" class="ai-progress__eta">
+          {{ t("toolsAi.progressKeepOpen") }}
+        </p>
+      </template>
+      <p class="mode-card__fineprint">{{ cloudConsent }}</p>
+    </section>
 
     <!-- Where to run it: the anonymized cloud AI first, the device as the
          alternative, with the trade-offs of both spelled out -->
     <LandingSection
-      v-if="messages && !insights"
+      v-if="messages && !insights && !autoSending"
       id="ai-choose"
       theme="light"
       :eyebrow="t('toolsAi.chooseEyebrow')"
       :title="t('toolsAi.chooseTitle')"
       :text="t('toolsAi.chooseText')"
     >
-      <!-- Optional: who the reader is and what they want to know -->
-      <div class="ask">
-        <h3 class="ask__title">{{ t("toolsAi.askTitle") }}</h3>
-        <div v-if="people.length > 1" class="ask__group">
-          <p class="ask__label">{{ t("toolsAi.askMeLabel") }}</p>
-          <div class="ask__chips">
-            <button
-              v-for="person in people"
-              :key="person"
-              type="button"
-              class="chip"
-              :class="{ 'chip--on': me === person }"
-              @click="me = me === person ? null : person"
-            >
-              {{ person }}
-            </button>
-          </div>
-        </div>
-        <div class="ask__group">
-          <p class="ask__label">{{ t("toolsAi.askLabel") }}</p>
-          <div class="ask__chips">
-            <button
-              v-for="preset in presets"
-              :key="preset.id"
-              type="button"
-              class="chip"
-              :class="{ 'chip--on': question === preset.id }"
-              @click="question = question === preset.id ? null : preset.id"
-            >
-              {{ preset.label }}
-            </button>
-          </div>
-          <textarea
-            v-if="question === 'custom'"
-            v-model="customQuestion"
-            class="ask__input"
-            rows="2"
-            :maxlength="MAX_QUESTION_CHARS"
-            :placeholder="t('toolsAi.askCustomPlaceholder')"
+      <!-- Arriving with a question picked (the analyzer's "Ask AI" chips):
+           that question and the button that answers it come first, and
+           the rest of "Make it personal" waits behind one toggle -->
+      <div class="choose" :class="{ 'choose--asked': askedFirst }">
+        <button
+          v-if="askedFirst && !askBlocked"
+          type="button"
+          class="ask-toggle"
+          :aria-expanded="askOpen"
+          aria-controls="ai-ask"
+          @click="askOpen = !askOpen"
+        >
+          {{ t("toolsAi.askChange") }}
+          <AppIcon
+            name="mdi-chevron-down"
+            size="20"
+            class="private-mode__chevron"
+            :class="{ 'private-mode__chevron--open': askOpen }"
           />
-          <p v-if="askBlocked" class="ask__hint">
-            {{ t("toolsAi.askNeedsMe") }}
-          </p>
-          <!-- Why it doesn't say "you": so it can go to the other person -->
-          <p v-if="aboutBothOf && !isSample" class="ask__note">
-            {{ t("toolsAi.askAboutBoth", { name: aboutBothOf }) }}
-          </p>
-          <p v-if="sampleNeedsOwnChat" class="ask__hint">
-            {{ t("toolsAi.sampleCustom") }}
-          </p>
-        </div>
-        <!-- What the chat doesn't show. Not for the sample: its readings
+        </button>
+        <!-- Optional: who the reader is and what they want to know -->
+        <div
+          v-show="!askedFirst || askOpen || askBlocked"
+          id="ai-ask"
+          class="ask"
+        >
+          <h3 class="ask__title">{{ t("toolsAi.askTitle") }}</h3>
+          <div v-if="people.length > 1" class="ask__group">
+            <p class="ask__label">{{ t("toolsAi.askMeLabel") }}</p>
+            <div class="ask__chips">
+              <button
+                v-for="person in people"
+                :key="person"
+                type="button"
+                class="chip"
+                :class="{ 'chip--on': me === person }"
+                @click="me = me === person ? null : person"
+              >
+                {{ person }}
+              </button>
+            </div>
+          </div>
+          <div class="ask__group">
+            <p class="ask__label">{{ t("toolsAi.askLabel") }}</p>
+            <div class="ask__chips">
+              <button
+                v-for="preset in presets"
+                :key="preset.id"
+                type="button"
+                class="chip"
+                :class="{ 'chip--on': question === preset.id }"
+                @click="question = question === preset.id ? null : preset.id"
+              >
+                {{ preset.label }}
+              </button>
+            </div>
+            <textarea
+              v-if="question === 'custom'"
+              v-model="customQuestion"
+              class="ask__input"
+              rows="2"
+              :maxlength="MAX_QUESTION_CHARS"
+              :placeholder="t('toolsAi.askCustomPlaceholder')"
+            />
+            <p v-if="askBlocked" class="ask__hint">
+              {{ t("toolsAi.askNeedsMe") }}
+            </p>
+            <!-- Why it doesn't say "you": so it can go to the other person -->
+            <p v-if="aboutBothOf && !isSample" class="ask__note">
+              {{ t("toolsAi.askAboutBoth", { name: aboutBothOf }) }}
+            </p>
+            <p v-if="sampleNeedsOwnChat" class="ask__hint">
+              {{
+                t(
+                  question === "custom"
+                    ? "toolsAi.sampleCustom"
+                    : "toolsAi.sampleSeasonal",
+                )
+              }}
+            </p>
+          </div>
+          <!-- What the chat doesn't show. Not for the sample: its readings
              were made in advance, without any. A phone keyboard's
              dictation covers saying it rather than typing it. -->
-        <div v-if="!isSample" class="ask__group">
-          <label class="ask__label" for="ai-background">
-            {{ t("toolsAi.askBackgroundLabel") }}
-          </label>
-          <textarea
-            id="ai-background"
-            v-model="background"
-            class="ask__input"
-            rows="2"
-            :maxlength="MAX_BACKGROUND_CHARS"
-            :placeholder="t('toolsAi.askBackgroundPlaceholder')"
-            aria-describedby="ai-background-note"
-          />
-          <p id="ai-background-note" class="ask__note">
-            {{ t("toolsAi.askBackgroundNote") }}
-          </p>
-        </div>
-      </div>
-
-      <div class="mode-grid">
-        <template v-for="mode in modes" :key="mode.id">
-          <!-- On-device is an opt-in: one line under the cloud card until
-             it is picked, running, or has something to say -->
-          <button
-            v-if="mode.id === 'local'"
-            type="button"
-            class="private-mode__toggle"
-            :aria-expanded="privateShown"
-            aria-controls="ai-private-mode"
-            @click="togglePrivate"
-          >
-            <AppIcon name="mdi-cellphone-lock" size="22" color="#21a68d" />
-            <span class="private-mode__label">
-              <strong>{{ t("toolsAi.privateTitle") }}</strong>
-              <span>{{ privateSummary }}</span>
-            </span>
-            <AppIcon
-              name="mdi-chevron-down"
-              size="22"
-              class="private-mode__chevron"
-              :class="{ 'private-mode__chevron--open': privateShown }"
+          <div v-if="!isSample" class="ask__group">
+            <label class="ask__label" for="ai-background">
+              {{ t("toolsAi.askBackgroundLabel") }}
+            </label>
+            <textarea
+              id="ai-background"
+              v-model="background"
+              class="ask__input"
+              rows="2"
+              :maxlength="MAX_BACKGROUND_CHARS"
+              :placeholder="t('toolsAi.askBackgroundPlaceholder')"
+              aria-describedby="ai-background-note"
             />
-          </button>
-          <div
-            v-show="mode.id !== 'local' || privateShown"
-            :id="mode.id === 'local' ? 'ai-private-mode' : undefined"
-            class="mode-card"
-            :class="
-              mode.id === 'cloud' ? 'mode-card--featured' : 'mode-card--alt'
-            "
-          >
-            <div class="mode-card__head">
-              <AppIcon :name="mode.icon" size="28" :color="mode.color" />
-              <div>
-                <h3 class="mode-card__title">{{ mode.title }}</h3>
-                <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
-              </div>
-            </div>
-            <ul class="mode-card__list">
-              <li v-for="pro in mode.pros" :key="pro">
-                <AppIcon
-                  name="mdi-check-circle-outline"
-                  size="18"
-                  color="#21a68d"
-                />
-                {{ pro }}
-              </li>
-              <li v-for="con in mode.cons" :key="con" class="mode-card__con">
-                <AppIcon
-                  name="mdi-minus-circle-outline"
-                  size="18"
-                  color="#a0aec0"
-                />
-                {{ con }}
-              </li>
-            </ul>
-
-            <p v-if="mode.unavailable" class="mode-card__note">
-              {{ mode.unavailable }}
-            </p>
-            <button
-              v-else
-              type="button"
-              class="mode-card__btn"
-              :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
-              :disabled="
-                running !== null ||
-                askBlocked ||
-                (mode.id === 'local' &&
-                  (!localModel ||
-                    (!!sampleLocalReadings && sampleNeedsOwnChat))) ||
-                (mode.id === 'cloud' &&
-                  (sampleReadings
-                    ? sampleNeedsOwnChat
-                    : allowance?.remaining === 0))
-              "
-              @click="mode.id === 'local' ? startLocal() : run(mode.id)"
-            >
-              {{ mode.button }}
-            </button>
-            <!-- The sample's readings were made in advance: free, and the
-               visitor's own free preview stays theirs -->
-            <p
-              v-if="mode.id === 'cloud' && sampleReadings"
-              class="mode-card__sample"
-            >
-              {{ t("toolsAi.sampleNote") }}
-            </p>
-            <!-- Private mode's readings of the sample were made the same way:
-               nothing to download to try it -->
-            <p
-              v-if="mode.id === 'local' && sampleLocalReadings"
-              class="mode-card__sample"
-            >
-              {{ t("toolsAi.sampleNoteLocal") }}
-            </p>
-            <!-- Not subscribed: the button above runs the free preview -->
-            <NuxtLink
-              v-if="
-                mode.id === 'cloud' && !isSubscriptionValid && !cloudFallback
-              "
-              :to="subscribeLink"
-              class="mode-card__link"
-              @click="analyticsTools.ctaClick('ai', 'subscribe')"
-            >
-              {{ t("toolsAi.cloudSubscribe") }}
-            </NuxtLink>
-            <!-- Right under the button that started it, not off-screen -->
-            <div v-if="running === mode.id" class="ai-progress" role="status">
-              <!-- On-device: which of its stages this is, so a download
-                 doesn't seem to start over when it is being prepared -->
-              <ol
-                v-if="mode.id === 'local' && !sampleRunning"
-                class="ai-stages mono-label"
-              >
-                <li
-                  v-for="stage in localStages"
-                  :key="stage.id"
-                  class="ai-stages__item"
-                  :class="`ai-stages__item--${stage.state}`"
-                  :aria-current="stage.state === 'now' ? 'step' : undefined"
-                >
-                  <AppIcon
-                    v-if="stage.state === 'done'"
-                    name="mdi-check"
-                    size="14"
-                  />
-                  {{ stage.label }}
-                </li>
-              </ol>
-              <UiProgress :value="barValue" />
-              <p>{{ progressText }}</p>
-              <!-- The sample's reading is already made: nothing to pause -->
-              <p v-if="!sampleRunning" class="ai-progress__eta">
-                {{ t("toolsAi.progressKeepOpen") }}
-              </p>
-              <p v-if="etaText" class="ai-progress__eta mono-label">
-                {{ etaText }}
-              </p>
-            </div>
-            <p
-              v-if="
-                errorKey &&
-                errorMode === mode.id &&
-                !(mode.id === 'cloud' && cloudFallback)
-              "
-              class="ai-error"
-              role="alert"
-            >
-              <AppIcon name="mdi-alert-circle-outline" size="18" />
-              {{ t(`toolsAi.error_${errorKey}`) }}
-            </p>
-            <!-- No cloud run right now: not a dead end, the device can still -->
-            <div
-              v-if="mode.id === 'cloud' && cloudFallback"
-              class="ai-fallback"
-              role="alert"
-            >
-              <p class="ai-fallback__text">
-                <AppIcon
-                  name="mdi-information-outline"
-                  size="18"
-                  color="#b45309"
-                />
-                {{ t(cloudFallback) }}
-              </p>
-              <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
-              <div class="ai-fallback__actions">
-                <button
-                  v-if="localModel"
-                  type="button"
-                  class="mode-card__btn"
-                  :disabled="running !== null || askBlocked"
-                  @click="startLocal"
-                >
-                  {{ t("toolsAi.localButton") }}
-                </button>
-                <NuxtLink
-                  v-if="!isSubscriptionValid"
-                  :to="subscribeLink"
-                  class="mode-card__link"
-                  @click="analyticsTools.ctaClick('ai', 'subscribe')"
-                >
-                  {{ t("toolsAi.cloudSubscribe") }}
-                </NuxtLink>
-              </div>
-            </div>
-            <p v-if="mode.crashed" class="ai-error" role="alert">
-              <AppIcon name="mdi-alert-circle-outline" size="18" />
-              {{ mode.crashed }}
-            </p>
-            <!-- On-device failed: the cloud is a click away, not a card away -->
-            <div v-if="mode.offerCloud" class="mode-card__fallback">
-              <button
-                type="button"
-                class="mode-card__btn"
-                :disabled="running !== null || askBlocked || cloudSpent"
-                @click="run('cloud', 'fallback')"
-              >
-                {{
-                  isSubscriptionValid
-                    ? t("toolsAi.fallbackCloud")
-                    : t("toolsAi.fallbackPreview")
-                }}
-              </button>
-              <p class="mode-card__fineprint">
-                {{ t("toolsAi.cloudConsent") }}
-              </p>
-            </div>
-            <!-- Required by the Llama 3.2 licence wherever it is offered -->
-            <p
-              v-if="mode.id === 'local' && localModel?.id.startsWith('Llama')"
-              class="mode-card__fineprint"
-            >
-              Built with Llama
-            </p>
-            <!-- Today's allowance, so the limit is no surprise; none left is
-               the fallback above -->
-            <p
-              v-if="
-                mode.id === 'cloud' &&
-                isSubscriptionValid &&
-                allowance?.remaining
-              "
-              class="mode-card__allowance"
-            >
-              {{ t("toolsAi.cloudAllowance", allowance) }}
-            </p>
-            <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
-              {{ t("toolsAi.cloudConsent") }}
+            <p id="ai-background-note" class="ask__note">
+              {{ t("toolsAi.askBackgroundNote") }}
             </p>
           </div>
-        </template>
-      </div>
+        </div>
 
-      <details class="sent-preview">
-        <summary>{{ t("toolsAi.previewToggle") }}</summary>
-        <p>{{ t("toolsAi.previewText") }}</p>
-        <pre>{{ cloudPreview }}</pre>
-      </details>
+        <div class="mode-grid">
+          <template v-for="mode in modes" :key="mode.id">
+            <!-- On-device is an opt-in: one line under the cloud card until
+             it is picked, running, or has something to say -->
+            <button
+              v-if="mode.id === 'local'"
+              type="button"
+              class="private-mode__toggle"
+              :aria-expanded="privateShown"
+              aria-controls="ai-private-mode"
+              @click="togglePrivate"
+            >
+              <AppIcon name="mdi-cellphone-lock" size="22" color="#21a68d" />
+              <span class="private-mode__label">
+                <strong>{{ t("toolsAi.privateTitle") }}</strong>
+                <span>{{ privateSummary }}</span>
+              </span>
+              <AppIcon
+                name="mdi-chevron-down"
+                size="22"
+                class="private-mode__chevron"
+                :class="{ 'private-mode__chevron--open': privateShown }"
+              />
+            </button>
+            <div
+              v-show="mode.id !== 'local' || privateShown"
+              :id="mode.id === 'local' ? 'ai-private-mode' : 'ai-cloud'"
+              class="mode-card"
+              :class="
+                mode.id === 'cloud' ? 'mode-card--featured' : 'mode-card--alt'
+              "
+            >
+              <p
+                v-if="mode.id === 'cloud' && askedQuestion"
+                class="mode-card__asked"
+              >
+                <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
+                {{ askedQuestion }}
+              </p>
+              <div class="mode-card__head">
+                <AppIcon :name="mode.icon" size="28" :color="mode.color" />
+                <div>
+                  <h3 class="mode-card__title">{{ mode.title }}</h3>
+                  <span class="mode-card__tag mono-label">{{ mode.tag }}</span>
+                </div>
+              </div>
+              <ul class="mode-card__list">
+                <li v-for="pro in mode.pros" :key="pro">
+                  <AppIcon
+                    name="mdi-check-circle-outline"
+                    size="18"
+                    color="#21a68d"
+                  />
+                  {{ pro }}
+                </li>
+                <li v-for="con in mode.cons" :key="con" class="mode-card__con">
+                  <AppIcon
+                    name="mdi-minus-circle-outline"
+                    size="18"
+                    color="#a0aec0"
+                  />
+                  {{ con }}
+                </li>
+              </ul>
+
+              <p v-if="mode.unavailable" class="mode-card__note">
+                {{ mode.unavailable }}
+              </p>
+              <button
+                v-else
+                type="button"
+                class="mode-card__btn"
+                :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
+                :disabled="
+                  running !== null ||
+                  askBlocked ||
+                  (mode.id === 'local' &&
+                    (!localModel ||
+                      (!!sampleLocalReadings && sampleNeedsOwnChat))) ||
+                  (mode.id === 'cloud' &&
+                    (sampleReadings
+                      ? sampleNeedsOwnChat
+                      : allowance?.remaining === 0))
+                "
+                @click="
+                  mode.id === 'local'
+                    ? startLocal()
+                    : proLocked
+                      ? unlockPro()
+                      : run(mode.id)
+                "
+              >
+                {{ mode.button }}
+              </button>
+              <!-- A Pro-only question: no free preview to run -->
+              <p
+                v-if="mode.id === 'cloud' && proLocked && !sampleReadings"
+                class="mode-card__sample"
+                data-testid="ai-pro-only"
+              >
+                {{ t("toolsAi.proOnlyNote") }}
+              </p>
+              <!-- The sample's readings were made in advance: free, and the
+               visitor's own free preview stays theirs -->
+              <p
+                v-if="mode.id === 'cloud' && sampleReadings"
+                class="mode-card__sample"
+              >
+                {{ t("toolsAi.sampleNote") }}
+              </p>
+              <!-- Private mode's readings of the sample were made the same way:
+               nothing to download to try it -->
+              <p
+                v-if="mode.id === 'local' && sampleLocalReadings"
+                class="mode-card__sample"
+              >
+                {{ t("toolsAi.sampleNoteLocal") }}
+              </p>
+              <!-- Not subscribed: the button above runs the free preview -->
+              <NuxtLink
+                v-if="
+                  mode.id === 'cloud' &&
+                  !isSubscriptionValid &&
+                  !cloudFallback &&
+                  !proLocked
+                "
+                :to="subscribeLink"
+                class="mode-card__link"
+                @click="analyticsTools.ctaClick('ai', 'subscribe')"
+              >
+                {{ t("toolsAi.cloudSubscribe") }}
+              </NuxtLink>
+              <!-- Right under the button that started it, not off-screen -->
+              <div v-if="running === mode.id" class="ai-progress" role="status">
+                <!-- On-device: which of its stages this is, so a download
+                 doesn't seem to start over when it is being prepared -->
+                <ol
+                  v-if="mode.id === 'local' && !sampleRunning"
+                  class="ai-stages mono-label"
+                >
+                  <li
+                    v-for="stage in localStages"
+                    :key="stage.id"
+                    class="ai-stages__item"
+                    :class="`ai-stages__item--${stage.state}`"
+                    :aria-current="stage.state === 'now' ? 'step' : undefined"
+                  >
+                    <AppIcon
+                      v-if="stage.state === 'done'"
+                      name="mdi-check"
+                      size="14"
+                    />
+                    {{ stage.label }}
+                  </li>
+                </ol>
+                <UiProgress :value="barValue" />
+                <p>{{ progressText }}</p>
+                <!-- The sample's reading is already made: nothing to pause -->
+                <p v-if="!sampleRunning" class="ai-progress__eta">
+                  {{ t("toolsAi.progressKeepOpen") }}
+                </p>
+                <p v-if="etaText" class="ai-progress__eta mono-label">
+                  {{ etaText }}
+                </p>
+              </div>
+              <p
+                v-if="
+                  errorKey &&
+                  errorMode === mode.id &&
+                  !(mode.id === 'cloud' && cloudFallback)
+                "
+                class="ai-error"
+                role="alert"
+              >
+                <AppIcon name="mdi-alert-circle-outline" size="18" />
+                {{ t(`toolsAi.error_${errorKey}`) }}
+              </p>
+              <!-- No cloud run right now: not a dead end, the device can still -->
+              <div
+                v-if="mode.id === 'cloud' && cloudFallback"
+                class="ai-fallback"
+                role="alert"
+              >
+                <p class="ai-fallback__text">
+                  <AppIcon
+                    name="mdi-information-outline"
+                    size="18"
+                    color="#b45309"
+                  />
+                  {{ t(cloudFallback) }}
+                </p>
+                <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
+                <div class="ai-fallback__actions">
+                  <button
+                    v-if="localModel"
+                    type="button"
+                    class="mode-card__btn"
+                    :disabled="running !== null || askBlocked"
+                    @click="startLocal"
+                  >
+                    {{ t("toolsAi.localButton") }}
+                  </button>
+                  <NuxtLink
+                    v-if="!isSubscriptionValid"
+                    :to="subscribeLink"
+                    class="mode-card__link"
+                    @click="analyticsTools.ctaClick('ai', 'subscribe')"
+                  >
+                    {{ t("toolsAi.cloudSubscribe") }}
+                  </NuxtLink>
+                </div>
+              </div>
+              <p v-if="mode.crashed" class="ai-error" role="alert">
+                <AppIcon name="mdi-alert-circle-outline" size="18" />
+                {{ mode.crashed }}
+              </p>
+              <!-- On-device failed: the cloud is a click away, not a card away -->
+              <div v-if="mode.offerCloud" class="mode-card__fallback">
+                <button
+                  type="button"
+                  class="mode-card__btn"
+                  :disabled="running !== null || askBlocked || cloudSpent"
+                  @click="run('cloud', 'fallback')"
+                >
+                  {{
+                    isSubscriptionValid
+                      ? t("toolsAi.fallbackCloud")
+                      : t("toolsAi.fallbackPreview")
+                  }}
+                </button>
+                <p class="mode-card__fineprint">
+                  {{ cloudConsent }}
+                </p>
+              </div>
+              <!-- Required by the Llama 3.2 licence wherever it is offered -->
+              <p
+                v-if="mode.id === 'local' && localModel?.id.startsWith('Llama')"
+                class="mode-card__fineprint"
+              >
+                Built with Llama
+              </p>
+              <!-- Today's allowance, so the limit is no surprise; none left is
+               the fallback above -->
+              <p
+                v-if="
+                  mode.id === 'cloud' &&
+                  isSubscriptionValid &&
+                  allowance?.remaining
+                "
+                class="mode-card__allowance"
+              >
+                {{ t("toolsAi.cloudAllowance", allowance) }}
+              </p>
+              <p v-if="mode.id === 'cloud'" class="mode-card__fineprint">
+                {{ cloudConsent }}
+              </p>
+            </div>
+          </template>
+        </div>
+
+        <details class="sent-preview">
+          <summary>{{ t("toolsAi.previewToggle") }}</summary>
+          <p>{{ t("toolsAi.previewText") }}</p>
+          <pre>{{ cloudPreview }}</pre>
+        </details>
+      </div>
     </LandingSection>
 
     <!-- A model download on a phone that may be on mobile data: ask first -->
@@ -388,7 +505,7 @@
             {{ t("toolsAi.dataUseCloud") }}
           </button>
         </div>
-        <p class="data-dialog__fineprint">{{ t("toolsAi.cloudConsent") }}</p>
+        <p class="data-dialog__fineprint">{{ cloudConsent }}</p>
       </div>
     </UiDialog>
 
@@ -419,7 +536,66 @@
             {{ t("toolsAi.sampleOwnChat") }}
           </button>
         </div>
-        <AiReport v-if="report" :report="report" />
+        <AiReport
+          v-if="report"
+          :report="report"
+          :live="!!coach"
+          :me="me"
+          :sample="isSample"
+          :arm="locked ? previewArm : null"
+          :picture="keptPicture?.image ?? samplePicture"
+          :cover="
+            locked
+              ? 'locked'
+              : pictureDrawing
+                ? 'drawing'
+                : (report.imageCard && isSubscriptionValid) || samplePicture
+                  ? 'still'
+                  : null
+          "
+          :shareable="!!keptPicture"
+          :failed="pictureFailed"
+          :built-on="savedReading?.builtOn"
+          @share="shareBlock?.share()"
+          @retry="shareBlock?.retry()"
+          @quote="coach?.openCitation($event, true)"
+          @ask="coach?.prefill($event)"
+        >
+          <template #coach>
+            <!-- Ask your chat: follow-up questions and reply help. After a free
+                 preview it runs in the cloud on a few free replies a day. -->
+            <AiCoach
+              v-if="messages && ranOn && (ranOn === 'cloud' || localModel)"
+              ref="coach"
+              :key="report?.insights.summary"
+              :chat="messages"
+              :mode="ranOn"
+              :language="language"
+              :local-model="localModel"
+              :me="me"
+              :summary="insights.summary"
+              :background="background"
+              :known="knownTexts"
+              :free="!!locked"
+              :sample="sampleShown?.coach ?? null"
+              :initial-kind="coachFirst ? 'reply' : 'ask'"
+              :preset="reportAsked?.preset"
+              :topics="locked?.teasers?.topics ?? insights.topics"
+              @allowance="allowance = $event"
+              @update:me="me = $event"
+              @own-chat="chooseOwnChat"
+            />
+          </template>
+        </AiReport>
+        <AiReadingRating
+          v-if="
+            report && !isSample && (fresh || (savedReading && !ratedBefore))
+          "
+          :key="report.insights.summary"
+          :report="report"
+          :reopened="!fresh"
+          @rated="keepRating"
+        />
 
         <!-- Share this analysis: right after the reading, where it is read
              to the end. For Pro, with a card drawn as soon as the reading
@@ -427,6 +603,7 @@
         <AiShareReading
           v-if="report && pictureLooked"
           :key="report.insights.summary"
+          ref="shareBlock"
           :report="report"
           :card="
             report.imageCard && isSubscriptionValid ? report.imageCard : null
@@ -434,39 +611,23 @@
           :credentials="cloudCredentials"
           :language="language"
           :kept="keptPicture"
+          :sending="canSend"
+          :send-to="sendTo"
           @created="keepPicture"
-        />
-
-        <!-- A reading about the two of them, not one side: offered to send
-             to the other person, who can then get their own -->
-        <AiSendReading
-          v-if="report && !isSample && canSendReading(report)"
-          :key="report.insights.summary"
-          :report="report"
-          :people="people"
-          :me="me"
-        />
-
-        <!-- Ask your chat: follow-up questions and reply help. After a free
-             preview it runs in the cloud on a few free replies a day. -->
-        <AiCoach
-          v-if="messages && ranOn && (ranOn === 'cloud' || localModel)"
-          :key="report?.insights.summary"
-          :chat="messages"
-          :mode="ranOn"
-          :language="language"
-          :local-model="localModel"
-          :me="me"
-          :summary="insights.summary"
-          :background="background"
-          :free="!!locked"
-          :sample="sampleShown?.coach ?? null"
-          :initial-kind="coachFirst ? 'reply' : 'ask'"
-          :preset="reportAsked?.preset"
-          :topics="insights.topics"
-          @allowance="allowance = $event"
-          @update:me="me = $event"
-        />
+          @drawing="pictureDrawing = $event"
+          @failed="pictureFailed = $event"
+        >
+          <!-- A reading about the two of them, not one side: offered to
+               send to the other person, who can then get their own -->
+          <AiSendReading
+            v-if="canSend"
+            :report="report"
+            :people="people"
+            :me="me"
+            @to="sendTo = $event"
+            @me="onMe"
+          />
+        </AiShareReading>
 
         <!-- After the sample: the visitor's own chat, one tap from here -->
         <div v-if="sampleShown" id="sample-yours" class="sample-yours">
@@ -484,6 +645,14 @@
           >
             {{ t("toolsAi.sampleYoursGuide") }} →
           </NuxtLink>
+        </div>
+        <!-- After their own: the next one -->
+        <div v-else class="sample-yours" data-testid="another-chat">
+          <h3 class="sample-yours__title">{{ t("toolsAi.anotherTitle") }}</h3>
+          <p>{{ t("toolsAi.anotherText") }}</p>
+          <button type="button" class="mode-card__btn" @click="chooseAnother">
+            {{ t("toolsAi.anotherButton") }}
+          </button>
         </div>
 
         <!-- A saved chat's earlier readings, with their dates -->
@@ -517,7 +686,20 @@
           >
             {{ t("toolsAi.compareLocal") }}
           </button>
+          <!-- Over the results, they are right behind it -->
+          <button
+            v-if="embedded"
+            type="button"
+            class="mode-card__btn"
+            @click="
+              analyticsTools.ctaClick('ai', 'full_analyzer');
+              emit('close');
+            "
+          >
+            {{ t("toolsAi.fullAnalyzer") }}
+          </button>
           <LandingButton
+            v-else
             :to="localePath({ path: messenger.analyzer, hash: '#results' })"
             @click="analyticsTools.ctaClick('ai', 'full_analyzer')"
           >
@@ -527,45 +709,40 @@
       </div>
     </LandingSection>
 
-    <LandingSection
-      theme="white"
-      :eyebrow="t('toolsAi.howEyebrow')"
-      :title="t('toolsAi.howTitle')"
-      :text="t('toolsAi.howText')"
-    >
-      <LandingCards :items="howCards" />
-    </LandingSection>
+    <template v-if="!embedded">
+      <AiHowItWorks />
 
-    <LandingSection
-      theme="light"
-      :eyebrow="t('toolsAi.stepsEyebrow')"
-      :title="t('homeLanding.howToExport', { messenger: messenger.name })"
-    >
-      <LandingSteps v-if="isWhatsApp" :steps="exportSteps" />
-      <MessengerExportSteps v-else :messenger="messenger" />
-      <p class="landing-page__guide-link">
-        <NuxtLink :to="guidePath">
-          {{
-            isWhatsApp
-              ? t("toolsAi.guideLink")
-              : t("messengerLanding.guideLink", { messenger: messenger.name })
-          }}
-          →
-        </NuxtLink>
-      </p>
-    </LandingSection>
+      <LandingSection
+        theme="light"
+        :eyebrow="t('toolsAi.stepsEyebrow')"
+        :title="t('homeLanding.howToExport', { messenger: messenger.name })"
+      >
+        <LandingSteps v-if="isWhatsApp" :steps="exportSteps" />
+        <MessengerExportSteps v-else :messenger="messenger" />
+        <p class="landing-page__guide-link">
+          <NuxtLink :to="guidePath">
+            {{
+              isWhatsApp
+                ? t("toolsAi.guideLink")
+                : t("messengerLanding.guideLink", { messenger: messenger.name })
+            }}
+            →
+          </NuxtLink>
+        </p>
+      </LandingSection>
 
-    <LandingSection theme="white" :title="t('toolsAi.faqTitle')">
-      <LandingFaq :items="faqItems" />
-    </LandingSection>
+      <LandingSection theme="white" :title="t('toolsAi.faqTitle')">
+        <LandingFaq :items="faqItems" />
+      </LandingSection>
 
-    <LandingCta
-      :title="t('toolsAi.ctaTitle')"
-      :cta-text="t('toolsAi.ctaButton')"
-      cta-to="#dropzone-slot"
-      :note="t('toolsAi.ctaNote')"
-      @click="scrollToDropzone"
-    />
+      <LandingCta
+        :title="t('toolsAi.ctaTitle')"
+        :cta-text="t('toolsAi.ctaButton')"
+        cta-to="#dropzone-slot"
+        :note="t('toolsAi.ctaNote')"
+        @click="scrollToDropzone"
+      />
+    </template>
   </div>
 </template>
 
@@ -575,22 +752,35 @@ import {
   nextTick,
   onBeforeUnmount,
   onMounted,
+  provide,
   ref,
   shallowRef,
   watch,
 } from "vue";
+import { SUBSCRIBE_FROM } from "~/composables/useSubscribeLink";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { storeToRefs } from "pinia";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import AiReport from "~/components/ai/AiReport.vue";
+import AiReadingRating from "~/components/ai/AiReadingRating.vue";
 import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";
+import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
-import { imageCardFor, imageCardFromNamed } from "~/utils/ai/shareImage";
-import type { ChatMessage, Messenger } from "~/composables/useChatTool";
+import {
+  captionShareImage,
+  imageCardFor,
+  imageCardFromNamed,
+} from "~/utils/ai/shareImage";
+import type {
+  ChatMessage,
+  Messenger,
+  SharedChatState,
+} from "~/composables/useChatTool";
 import {
   getSupportedMessenger,
   messengerGuideLocation,
@@ -600,12 +790,19 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import {
   buildDigest,
   countLines,
+  knownFacts,
   readerText,
   restoreNames,
   tidyInsights,
 } from "~/utils/ai/digest";
 import { participantMessages } from "~/utils/utils";
-import { AI_QUESTIONS } from "~/utils/ai/questions";
+import {
+  AI_QUESTIONS,
+  SEASONAL_QUESTIONS,
+  isProQuestion,
+  isSeasonalQuestion,
+} from "~/utils/ai/questions";
+import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import {
   canSendReading,
@@ -613,6 +810,7 @@ import {
   writeToReader,
 } from "~/utils/ai/sendReading";
 import {
+  SAMPLE_PICTURE_URL,
   SAMPLE_READING_MS,
   loadSampleReadings,
   matchesSample,
@@ -638,6 +836,19 @@ import {
   type LocalUnavailable,
 } from "~/utils/ai/localModel";
 import { onDeviceLanguage, sampleLanguage } from "~/utils/ai/languages";
+import {
+  momentMessages,
+  readingQuotes,
+  sentIds,
+} from "~/utils/ai/ask/citations";
+import {
+  factsText,
+  namedFacts,
+  notableBadges,
+  readingFacts,
+} from "~/utils/ai/readingFacts";
+import { PREVIEW_TEST, assignPreviewArm } from "~/utils/ai/previewTest";
+import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { rateWindow } from "~/utils/ai/loadProgress";
 import { callableErrorCode } from "~/utils/ai/cloudErrors";
@@ -651,13 +862,20 @@ import {
   CLOUD_TRANSCRIPT_CHARS,
   PREVIEW_TRANSCRIPT_CHARS,
   MAX_BACKGROUND_CHARS,
+  MAX_KNOWN_CHARS,
+  MAX_KNOWN_FACT_CHARS,
+  MAX_KNOWN_FACTS,
   MAX_QUESTION_CHARS,
   type AiAsk,
   type AiLanguage,
   type ChatInsights,
 } from "~/functions/src/ai/insights";
 import type { PreviewLocked } from "~/functions/src/ai/preview";
-import { useLibrary, type SavedReading } from "~/composables/useLibrary";
+import {
+  useLibrary,
+  type KnownFact,
+  type SavedReading,
+} from "~/composables/useLibrary";
 import {
   forgetLocalAiFailure,
   rememberLocalAiFailure,
@@ -665,22 +883,64 @@ import {
 
 type Mode = "local" | "cloud";
 
+const props = defineProps<{
+  /**
+   * Shown in the AI flow over the analyzer's results
+   * (components/ai/AiFlow.vue) rather than as a page of its own: with the
+   * chat on screen there and the question picked.
+   */
+  embedded?: boolean;
+  /**
+   * With `embedded`: the AI tab of the results (components/charts/Results.vue)
+   * rather than the flow over them. Nothing is sent on its own there, and
+   * the page stays where it is when the tab opens.
+   */
+  inline?: boolean;
+  ask?: string;
+  chat?: SharedChatState;
+  /** Who the reader is, if the analyzer asked already. */
+  reader?: string | null;
+}>();
+const emit = defineEmits<{
+  /** Back to the results, in the AI flow. */
+  close: [];
+  /** "Choose your chat" after the sample, in the AI flow. */
+  ownChat: [];
+  /** A reading is being made, or no longer: don't take the page away. */
+  busy: [boolean];
+}>();
+
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
-const subscribeLink = useSubscribeLink();
-const breadcrumbs = useToolBreadcrumbs("toolsHub.toolAiTitle");
+/**
+ * This analyzer's own markup: the results' AI tab and the flow over it can
+ * both be on the page, with the same ids.
+ */
+const root = ref<HTMLElement | null>(null);
+const find = (selector: string) =>
+  root.value?.querySelector<HTMLElement>(selector) ?? null;
+// In the AI flow the page it is on is the analyzer, but a new subscriber
+// comes back here, to the free preview they paid for (pages/subscribe.vue),
+// as from this page. The report's and the coach's links too.
+const aiPagePath = localePath("/tools/ai-chat-analyzer");
+if (props.embedded) provide(SUBSCRIBE_FROM, aiPagePath);
+const subscribeLink = useSubscribeLink(props.embedded ? aiPagePath : undefined);
+const breadcrumbs = props.embedded
+  ? []
+  : useToolBreadcrumbs("toolsHub.toolAiTitle");
 const { baseUrl } = useRuntimeConfig().public;
 
-useSeoMeta({
-  title: () => t("toolsAi.seoTitle"),
-  description: () => t("toolsAi.seoDescription"),
-  ogTitle: () => t("toolsAi.ogTitle"),
-  ogDescription: () => t("toolsAi.ogDescription"),
-  ogType: "website",
-  // The locale's own address, as the canonical has it: the English one
-  // without a slash sent every shared /de/ or /es/ link to the English page.
-  ogUrl: () => `${baseUrl}${localePath("/tools/ai-chat-analyzer")}`,
-});
+if (!props.embedded)
+  useSeoMeta({
+    title: () => t("toolsAi.seoTitle"),
+    description: () => t("toolsAi.seoDescription"),
+    ogTitle: () => t("toolsAi.ogTitle"),
+    ogDescription: () => t("toolsAi.ogDescription"),
+    ogType: "website",
+    // The locale's own address, as the canonical has it: the English one
+    // without a slash sent every shared /de/ or /es/ link to the English page.
+    ogUrl: () => `${baseUrl}${localePath("/tools/ai-chat-analyzer")}`,
+  });
 
 const subscriptionStore = useSubscriptionStore();
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
@@ -712,6 +972,14 @@ onMounted(() => void refreshAllowance());
 
 const messages = ref<ChatMessage[] | null>(null);
 const insights = ref<ChatInsights | null>(null);
+/**
+ * The reading just made here, not one reopened from the library: only it is
+ * tracked as seen and asked to be rated.
+ */
+const freshInsights = shallowRef<ChatInsights | null>(null);
+const fresh = computed(
+  () => !!insights.value && insights.value === freshInsights.value,
+);
 const ranOn = ref<Mode | null>(null);
 const running = ref<Mode | null>(null);
 const progress = ref<AiProgress | null>(null);
@@ -742,11 +1010,25 @@ const customQuestion = ref("");
  */
 const background = ref("");
 
-/** Ready-made questions; some only make sense once we know who "I" is. */
+/**
+ * Ready-made questions; some only make sense once we know who "I" is. A
+ * seasonal one leads while it is in season, or when a link asked it.
+ */
+const inSeason = useSeasonalQuestions();
+const linkedSeasonal = ref<string | null>(null);
 const presets = computed(() => [
+  ...SEASONAL_QUESTIONS.filter(
+    (q) => inSeason.value.includes(q.id) || q.id === linkedSeasonal.value,
+  ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
   ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
   { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
 ]);
+/** A seasonal question named by a link opens even out of season. */
+const offerLinked = (id: unknown) => {
+  if (typeof id === "string" && isSeasonalQuestion(id)) {
+    linkedSeasonal.value = id;
+  }
+};
 
 // Arriving from the analyzer's "Ask AI about this chat" card, or from a
 // landing page with its question picked. The page is prerendered and
@@ -774,6 +1056,24 @@ let source: AiSource = "tool";
 const coachFirst = ref(false);
 onMounted(() => {
   mounted.value = true;
+  if (props.embedded) {
+    source = props.inline ? "results_tab" : "results";
+    offerLinked(props.ask);
+    if (props.ask && presets.value.some((p) => p.id === props.ask)) {
+      question.value = props.ask;
+      linkAsked.value = true;
+      autoArmed = !props.inline;
+    }
+    if (props.chat?.messages?.length) {
+      void onChatLoaded({
+        analysis: { messages: props.chat.messages },
+        messenger: props.chat.messenger,
+        sample: props.chat.sample,
+        me: props.reader,
+      });
+    }
+    return;
+  }
   const {
     ask,
     source: from,
@@ -786,8 +1086,27 @@ onMounted(() => {
     source = from;
   }
   coachFirst.value = coach === "reply";
+  offerLinked(ask);
+  // Back from subscribing for a Pro question: it stays picked.
+  let proAsk: string | null = null;
+  try {
+    proAsk = sessionStorage.getItem(PRO_ASK_KEY);
+    sessionStorage.removeItem(PRO_ASK_KEY);
+  } catch {
+    // Storage blocked: nothing kept.
+  }
+  if (!ask && proAsk && isProQuestion(proAsk)) {
+    offerLinked(proAsk);
+    question.value = proAsk;
+    linkAsked.value = true;
+  }
+  // Typed into "Ask your chat" in the hub (pages/chats.vue), handed over in
+  // memory: a question of their own, and it leads rather than the chat's
+  // last reading.
+  if (hubQuestion.value) askAsReading(hubQuestion.value);
   if (!question.value && presets.value.some((p) => p.id === ask)) {
     question.value = ask as string;
+    linkAsked.value = true;
   }
   // ?ask=year, from Wrapped: their year, asked in their words they can
   // still change. A typed question rather than a preset, since the sample
@@ -795,10 +1114,34 @@ onMounted(() => {
   if (!question.value && ask === "year") {
     question.value = "custom";
     customQuestion.value = t("wrappedAi.question", { year: getTargetYear() });
+    linkAsked.value = true;
+  }
+  // ?ask=present, from the present on the home page: the best present for
+  // the other person, asked as a typed question like ?ask=year.
+  if (!question.value && ask === "present") {
+    question.value = "custom";
+    customQuestion.value = t("homeLanding.features.aiQuestion");
+    linkAsked.value = true;
   }
   // ?try=sample, from a sent reading's "Try the sample first"
   if (attempt === "sample") dropzone.value?.loadSample();
 });
+
+const hubQuestion = useState<string | null>("hub_question", () => null);
+/** A hub question for the coach of the reading on screen, until the coach is there. */
+const forCoach = ref<string | null>(null);
+
+/** A typed question that leads: the next reading answers it. */
+function askAsReading(asked: string) {
+  question.value = "custom";
+  customQuestion.value = asked;
+  linkAsked.value = true;
+}
+
+/** The question came with the link, so the page leads with answering it. */
+const linkAsked = ref(false);
+/** "Change the question or add context", opened. */
+const askOpen = ref(false);
 
 const askBlocked = computed(
   () =>
@@ -813,6 +1156,41 @@ const askedQuestion = computed(() =>
     ? customQuestion.value.trim()
     : (presets.value.find((p) => p.id === question.value)?.label ?? ""),
 );
+/**
+ * The question as the model gets it: a preset with a prompt of its own
+ * (utils/ai/questions.js) asks it, with what to check in the chat, in place
+ * of the short label the reader sees.
+ */
+const modelQuestion = computed(() =>
+  presets.value.find((p) => p.id === question.value && "prompt" in p)
+    ? t(`toolsAi.prompt_${question.value}`)
+    : askedQuestion.value,
+);
+/** The cloud card and its button first, the rest of the ask behind a toggle. */
+const askedFirst = computed(
+  () => linkAsked.value && !!askedQuestion.value && !sampleNeedsOwnChat.value,
+);
+/**
+ * A question for subscribers only (utils/ai/questions.js `pro`): no free
+ * preview and no on-device reading. `proLocked`: picked by someone who isn't
+ * subscribed, so the cloud button leads to Pro.
+ */
+const proQuestion = computed(() => isProQuestion(question.value));
+const proLocked = computed(
+  () => proQuestion.value && !isSubscriptionValid.value,
+);
+/** Kept across the trip to /subscribe, which only takes the bare path back. */
+const PRO_ASK_KEY = "ai-pro-ask";
+function unlockPro() {
+  try {
+    sessionStorage.setItem(PRO_ASK_KEY, question.value ?? "");
+  } catch {
+    // Storage blocked: they pick the question again when they're back.
+  }
+  analyticsTools.ctaClick("ai", "subscribe", null, question.value ?? undefined);
+  void router.push(subscribeLink.value);
+}
+
 /** What was asked, as a report keeps it: the preset's id, or null for none. */
 const askedPreset = computed(() =>
   askedQuestion.value ? question.value : null,
@@ -840,10 +1218,19 @@ function askFor(
     me: writeToReader(askedPreset.value, people.value)
       ? Object.keys(names).find((alias) => names[alias] === me.value)
       : undefined,
-    question: readerText(anonymize, askedQuestion.value, MAX_QUESTION_CHARS),
+    question: readerText(anonymize, modelQuestion.value, MAX_QUESTION_CHARS),
     background: readerText(anonymize, background.value, MAX_BACKGROUND_CHARS),
+    // A Pro question is one the function shapes the reading for by its id.
+    preset: proQuestion.value ? (question.value as AiAsk["preset"]) : undefined,
+    known: knownFacts(anonymize, knownTexts.value, {
+      count: MAX_KNOWN_FACTS,
+      chars: MAX_KNOWN_FACT_CHARS,
+      total: MAX_KNOWN_CHARS,
+    }),
   };
-  return ask.me || ask.question || ask.background ? ask : undefined;
+  return ask.me || ask.question || ask.background || ask.known
+    ? ask
+    : undefined;
 }
 /** What the report is based on, counted by us rather than said by the model. */
 const coverage = ref<{
@@ -862,6 +1249,39 @@ const reportAsked = ref<AiReportData["asked"]>(null);
 const reportLanguage = ref<AiLanguage | null>(null);
 /** Set when the report is the free cloud preview. */
 const locked = ref<PreviewLocked | null>(null);
+/** The messages the reading quotes, and the numbers its badges draw. */
+const quotes = shallowRef<AiReportData["quotes"]>(null);
+const facts = shallowRef<AiReportData["facts"]>(null);
+/** The messages around the story's moments. */
+const moments = shallowRef<AiReportData["moments"]>(null);
+/**
+ * The visitor's group in the preview test (utils/ai/previewTest.js), drawn
+ * when their first preview comes on screen, before it renders.
+ */
+const previewArm = ref<string | null>(null);
+watch(
+  locked,
+  (shown) => {
+    if (!shown || previewArm.value) return;
+    const { arm, assigned } = assignPreviewArm({
+      search: window.location.search,
+    });
+    previewArm.value = arm;
+    analyticsTools.aiPreviewTest(PREVIEW_TEST, arm, assigned);
+  },
+  { flush: "sync" },
+);
+/** The coach under the reading: where a quote opens and a question goes. */
+const coach = ref<{
+  openCitation: (_id: string, _fromReading?: boolean) => void;
+  prefill: (_text: string) => void;
+} | null>(null);
+// The hub's question goes into the coach's box once the coach is on screen.
+watch(coach, (shown) => {
+  if (!shown || !forCoach.value) return;
+  shown.prefill(forCoach.value);
+  forCoach.value = null;
+});
 /** What the share picture is drawn from, for the reading on screen. */
 const imageCard = shallowRef<ImageCard | null>(null);
 /** The share picture made of the reading on screen, kept with it. */
@@ -873,6 +1293,26 @@ const keptPicture = computed(() =>
     ? sharePicture.value.kept
     : null,
 );
+/** The Share block, whose link the cover's share icon shares. */
+const shareBlock = ref<{ share: () => void; retry: () => void } | null>(null);
+/** The share picture is being drawn: the reading's cover stands in. */
+const pictureDrawing = ref(false);
+/** Drawing it failed, and why: the cover says so. */
+const pictureFailed = ref<"retry" | "limit" | "refused" | null>(null);
+watch(insights, () => {
+  pictureDrawing.value = false;
+  pictureFailed.value = null;
+});
+/** The reading can go to the other person too, from the share card. */
+const canSend = computed(
+  () =>
+    !!report.value &&
+    !isSample.value &&
+    people.value.length === 2 &&
+    canSendReading(report.value),
+);
+/** Who that is, once the reader has said which side they are. */
+const sendTo = ref<string | null>(null);
 /** False while a saved reading's picture is looked up: not drawn twice. */
 const pictureLooked = ref(true);
 
@@ -908,9 +1348,77 @@ watch(
     if (!upgrade) return;
     // Back to the cards, where the progress and any error show.
     insights.value = null;
+    upgrading = true;
     void run("cloud");
   },
 );
+
+/** Set by the re-run after subscribing, for the reading it brings. */
+let upgrading = false;
+/**
+ * Whether the reading on screen is seen, and read to its end: once each per
+ * reading. Not for one reopened from the library.
+ */
+let reportObserver: IntersectionObserver | null = null;
+let endTimer: ReturnType<typeof setTimeout> | undefined;
+const READ_TO_END_MS = 1500;
+watch(
+  insights,
+  (shown) => {
+    reportObserver?.disconnect();
+    reportObserver = null;
+    clearTimeout(endTimer);
+    if (!shown || !fresh.value) return;
+    const section = find("#ai-report");
+    const end = section?.querySelector(".report-disclaimer");
+    if (!section || !end || !("IntersectionObserver" in window)) return;
+    const mode = sampleShown.value
+      ? ranOn.value === "cloud"
+        ? "sample"
+        : "sample_local"
+      : locked.value
+        ? "preview"
+        : (ranOn.value ?? "cloud");
+    const afterUpgrade = upgrading;
+    upgrading = false;
+    const { people, dynamics, topics, highlights } = locked.value ?? {};
+    const sectionsLocked =
+      (people ?? 0) + (dynamics ?? 0) + (topics ?? 0) + (highlights ?? 0);
+    const arm = locked.value ? previewArm.value : null;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === section) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(section);
+          analyticsTools.aiReportViewed(
+            mode,
+            afterUpgrade,
+            sectionsLocked,
+            arm,
+          );
+          continue;
+        }
+        // The end must stay on screen a moment: right after the reading
+        // renders it passes through view before the page scrolls to its top.
+        clearTimeout(endTimer);
+        if (!entry.isIntersecting) continue;
+        endTimer = setTimeout(() => {
+          observer.unobserve(end);
+          analyticsTools.aiReportReadToEnd(mode, afterUpgrade);
+        }, READ_TO_END_MS);
+      }
+    });
+    observer.observe(section);
+    observer.observe(end);
+    reportObserver = observer;
+  },
+  { flush: "post" },
+);
+onBeforeUnmount(() => {
+  reportObserver?.disconnect();
+  clearTimeout(endTimer);
+});
+
 const report = computed<AiReportData | null>(() =>
   insights.value
     ? {
@@ -924,6 +1432,9 @@ const report = computed<AiReportData | null>(() =>
         coverage: coverage.value,
         locked: locked.value,
         imageCard: imageCard.value,
+        quotes: quotes.value,
+        facts: facts.value,
+        moments: moments.value,
       }
     : null,
 );
@@ -1012,11 +1523,39 @@ const sampleShown = computed(() =>
       ? sampleLocalReadings.value
       : null,
 );
+/**
+ * The sample's cloud readings open with one picture made in advance (on the
+ * dev project, never production), captioned here with each reading's vibe.
+ */
+const samplePicture = ref<string | null>(null);
+watch(
+  () =>
+    (sampleShown.value && ranOn.value === "cloud" && insights.value) || null,
+  (shown) => {
+    samplePicture.value = null;
+    if (!shown) return;
+    captionShareImage(SAMPLE_PICTURE_URL, {
+      title: shown.vibe,
+      kicker: t("toolsAi.imageKicker"),
+      footer: "whatsanalyze.com",
+    }).then(
+      (picture) => {
+        if (insights.value === shown) samplePicture.value = picture;
+      },
+      // No picture is still a whole reading.
+      (error) => console.warn("Could not caption the sample picture", error),
+    );
+  },
+);
 /** A made-in-advance reading is "being read": no stages, nothing to keep open. */
 const sampleRunning = ref(false);
 /** A question of the visitor's own: the sample has no reading for it. */
+// The sample has readings for the ready-made questions only: a typed or a
+// seasonal one needs the reader's own chat.
 const sampleNeedsOwnChat = computed(
-  () => !!sampleReadings.value && question.value === "custom",
+  () =>
+    !!sampleReadings.value &&
+    (question.value === "custom" || isSeasonalQuestion(question.value ?? "")),
 );
 
 // A saved chat keeps every reading with it (composables/useLibrary.ts), so
@@ -1027,6 +1566,21 @@ const savedId = ref<string | null>(null);
 /** Its readings, newest first, and which of them is shown. */
 const readings = ref<SavedReading[]>([]);
 const readingId = ref<string | null>(null);
+/**
+ * What its earlier readings found, minus what the reader removed in the hub
+ * (utils/library/known.js): sent along with the next cloud request, so it
+ * builds on them.
+ */
+const known = ref<KnownFact[]>([]);
+const knownTexts = computed(() => known.value.map((fact) => fact.text));
+/** The earlier findings the reading being saved was sent with, names in. */
+let sentKnown: string[] = [];
+/** Before a cloud request: what is replaced, and what is sent along. */
+const cloudConsent = computed(() =>
+  knownTexts.value.length
+    ? `${t("toolsAi.cloudConsent")} ${t("toolsAi.cloudConsentKnown")}`
+    : t("toolsAi.cloudConsent"),
+);
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
@@ -1042,10 +1596,36 @@ function showReport(r: AiReportData) {
   ranOn.value = r.ranOn;
   coverage.value = r.coverage ?? null;
   locked.value = r.locked ?? null;
+  quotes.value = r.quotes ?? null;
+  facts.value = r.facts ?? null;
+  moments.value = r.moments ?? null;
+}
+
+/** The saved reading on screen, if any. */
+const savedReading = computed(
+  () => readings.value.find((r) => r.id === readingId.value) ?? null,
+);
+/**
+ * Rated before it was shown: no thumbs. Set when a reading is shown, so a
+ * vote given now keeps its thanks and reasons on screen.
+ */
+const ratedBefore = ref(false);
+/** A vote on a fresh reading the library hasn't kept yet. */
+let pendingRating: { summary: string; rating: "up" | "down" } | null = null;
+
+function keepRating(rating: "up" | "down") {
+  const kept = savedReading.value;
+  if (kept) {
+    kept.rated = rating;
+    void library.rateReading(kept.id, rating);
+  } else if (report.value) {
+    pendingRating = { summary: report.value.insights.summary, rating };
+  }
 }
 
 function showReading(reading: SavedReading) {
   readingId.value = reading.id;
+  ratedBefore.value = !!reading.rated;
   showReport(reading.report);
   const shown = insights.value;
   const chat = messages.value;
@@ -1082,6 +1662,7 @@ watch(
     savedId.value = null;
     readings.value = [];
     readingId.value = null;
+    known.value = [];
     if (insights.value) saveReport();
   },
 );
@@ -1093,8 +1674,18 @@ const REPORT_KEY = "ai-report";
 
 function saveReport() {
   if (savedId.value && report.value) {
-    void library.addReading(savedId.value, report.value).then((reading) => {
+    const id = savedId.value;
+    void library.addReading(id, report.value, sentKnown).then((reading) => {
       if (!reading) return;
+      // What this reading found is known from here on.
+      void library.known(id).then((facts) => {
+        if (savedId.value === id) known.value = facts;
+      });
+      if (pendingRating?.summary === reading.report.insights.summary) {
+        reading.rated = pendingRating.rating;
+        void library.rateReading(reading.id, pendingRating.rating);
+      }
+      pendingRating = null;
       readings.value = [reading, ...readings.value];
       readingId.value = reading.id;
     });
@@ -1117,13 +1708,29 @@ async function restoreReport() {
   const chat = messages.value;
   savedId.value = await library.savedIdFor(chat);
   if (messages.value !== chat) return;
+  const asked = hubQuestion.value;
+  hubQuestion.value = null;
   readings.value = [];
   readingId.value = null;
+  known.value = [];
   if (savedId.value) {
+    known.value = await library.known(savedId.value);
     const remembered = library.chatById(savedId.value)?.me;
     if (remembered && people.value.includes(remembered)) me.value = remembered;
     readings.value = await library.readings(savedId.value);
-    if (readings.value.length) showReading(readings.value[0]);
+    // ?reading=<id>, from the hub: that one rather than the newest.
+    const wanted = router.currentRoute.value.query.reading;
+    const reading =
+      readings.value.find((r) => r.id === wanted) ?? readings.value[0];
+    if (reading) showReading(reading);
+    // Asked in the hub about a chat that has a reading: the conversation goes
+    // on in its coach, rather than a second reading of the same chat.
+    if (reading && asked) {
+      forCoach.value = asked;
+      question.value = null;
+      customQuestion.value = "";
+      linkAsked.value = false;
+    }
     return;
   }
   try {
@@ -1151,13 +1758,26 @@ function showKeptPreview() {
 function onMe(name: string) {
   if (people.value.includes(name)) me.value = name;
 }
+// In the results' tab the question is asked over the results, with the tab
+// open already.
+watch(
+  () => props.reader,
+  (name) => {
+    if (props.inline && name && !me.value) onMe(name);
+  },
+);
+watch(running, (mode) => emit("busy", mode !== null));
 
 /** A reading is on screen: show it, or the coach for whoever came for it. */
 function showWhereNext() {
-  const target = coachFirst.value
-    ? document.querySelector(".coach")
-    : document.getElementById("ai-report");
-  (target ?? document.getElementById("ai-report"))?.scrollIntoView({
+  // ?coach=open, from a conversation in the hub: back to where it was held.
+  const target =
+    coachFirst.value ||
+    forCoach.value ||
+    router.currentRoute.value.query.coach === "open"
+      ? find(".coach")
+      : find("#ai-report");
+  (target ?? find("#ai-report"))?.scrollIntoView({
     behavior: "smooth",
     block: "start",
   });
@@ -1180,14 +1800,19 @@ async function onChatLoaded(payload: {
   await restoreReport();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
+  maybeAutoSend();
   // requestDevice can take a moment on some drivers: scroll first.
-  void nextTick(() =>
-    insights.value
-      ? showWhereNext()
-      : document
-          .getElementById("ai-choose")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
-  );
+  // The results' AI tab opens where the reader already is.
+  if (!props.inline) {
+    void nextTick(() =>
+      insights.value
+        ? showWhereNext()
+        : find(askedFirst.value ? "#ai-cloud" : "#ai-choose")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          }),
+    );
+  }
   // Before anyone clicks: a device that can't run it is pointed at the cloud
   // now, not after a download (utils/ai/localCheck.js).
   const check = await checkLocalModel();
@@ -1220,6 +1845,8 @@ function reset() {
   sampleLocalReadings.value = null;
   me.value = null;
   question.value = null;
+  linkAsked.value = false;
+  askOpen.value = false;
   customQuestion.value = "";
   background.value = "";
   insights.value = null;
@@ -1235,6 +1862,7 @@ const previewDigest = computed(() => {
       isSubscriptionValid.value
         ? CLOUD_TRANSCRIPT_CHARS
         : PREVIEW_TRANSCRIPT_CHARS,
+      { ids: true },
     );
   } catch {
     return null;
@@ -1246,9 +1874,24 @@ const previewDigest = computed(() => {
  */
 const cloudPreview = computed(() => {
   if (!previewDigest.value) return "";
-  const { digest, names, anonymize } = previewDigest.value;
+  const {
+    digest,
+    names,
+    anonymize,
+    messages: anonymized,
+  } = previewDigest.value;
+  const counted = readingFacts(
+    anonymized,
+    digest.participants.map((p) => p.alias),
+  );
   return JSON.stringify(
-    { ...digest, language: language.value, ask: askFor(names, anonymize) },
+    {
+      ...digest,
+      language: language.value,
+      ask: askFor(names, anonymize),
+      facts: factsText(counted),
+      notable: notableBadges(counted),
+    },
     null,
     2,
   );
@@ -1431,9 +2074,99 @@ onBeforeUnmount(() => {
   stopLocalModel();
 });
 
+/**
+ * In the AI flow over the results, a question picked there is sent to the
+ * cloud AI after a countdown that can be cancelled: the card the question
+ * was picked on says it is anonymized and sent (components/ai/AskAiCard.vue).
+ * Not a question of their own, which needs typing, nor one that needs to
+ * know who "I" is until they said so.
+ */
+/**
+ * A question came with the flow and nothing has been sent or cancelled, nor
+ * the question changed or context added.
+ */
+let autoArmed = false;
+/** The countdown's seconds left; null when it isn't counting. */
+const autoLeft = ref<number | null>(null);
+/** The countdown ran out and sent it: the answer comes here, not the choices. */
+const autoSent = ref(false);
+const autoSending = computed(
+  () =>
+    autoLeft.value !== null || (autoSent.value && running.value === "cloud"),
+);
+let autoTimer: ReturnType<typeof setInterval> | undefined;
+
+function canAutoSend() {
+  return !(
+    !messages.value ||
+    insights.value ||
+    running.value !== null ||
+    !askedQuestion.value ||
+    question.value === "custom" ||
+    askBlocked.value ||
+    sampleNeedsOwnChat.value ||
+    proLocked.value ||
+    cloudSpent.value
+  );
+}
+
+function maybeAutoSend() {
+  if (!autoArmed || !canAutoSend()) return;
+  autoArmed = false;
+  autoLeft.value = AI_SEND_SECONDS;
+  autoTimer = setInterval(() => {
+    autoLeft.value = (autoLeft.value ?? 1) - 1;
+    if (autoLeft.value > 0) return;
+    clearInterval(autoTimer);
+    autoLeft.value = null;
+    // A saved reading may have come up meanwhile: nothing to send then.
+    if (!canAutoSend()) return;
+    autoSent.value = true;
+    void run("cloud").finally(() => {
+      // Only this run: a retry or the fallback shows with the choices.
+      autoSent.value = false;
+    });
+  }, 1000);
+}
+// Who "I" is, picked: now the question can go.
+watch(me, maybeAutoSend);
+// A reading on screen, e.g. a saved one restored: no countdown over it.
+watch(insights, (shown) => {
+  if (shown && autoLeft.value !== null) {
+    clearInterval(autoTimer);
+    autoLeft.value = null;
+  }
+});
+// Another question, or context added: they're asking themselves now, with
+// the button. Synchronous, so setting the flow's own question doesn't count.
+watch(
+  [question, askOpen, background],
+  () => {
+    autoArmed = false;
+  },
+  { flush: "sync" },
+);
+
+function cancelAutoSend() {
+  analyticsTools.aiCancelled(
+    question.value ?? "none",
+    source,
+    autoLeft.value ?? 0,
+  );
+  clearInterval(autoTimer);
+  autoLeft.value = null;
+}
+onBeforeUnmount(() => clearInterval(autoTimer));
+
+const whoAreYou = useWhoAreYou();
+/** The chat "Which one are you?" was asked for on this page. */
+let meAskedFor: unknown = null;
+
 /** `via` "fallback": the cloud, offered when the on-device AI couldn't. */
 async function run(mode: Mode, via?: "fallback") {
   if (!messages.value) return;
+  // A Pro question has no free preview and no on-device reading.
+  if (proQuestion.value && (mode === "local" || proLocked.value)) return;
   if (mode === "cloud" && isSample.value) await sampleLookup;
   if (mode === "cloud" && sampleReadings.value) return showSampleReading(via);
   if (mode === "local" && isSample.value) await sampleLocalLookup;
@@ -1442,6 +2175,27 @@ async function run(mode: Mode, via?: "fallback") {
   }
   if (mode === "cloud" && !isSubscriptionValid.value && showKeptPreview()) {
     return;
+  }
+  // Still in the click: Firefox asks the visitor, and only then.
+  if (mode === "local") keepModelCached();
+  // "Which one are you?" before the reading, once per chat, so it talks to
+  // them and the next steps are theirs: unless the saved chat knows, or it
+  // was just asked after the upload.
+  if (
+    !me.value &&
+    !isSample.value &&
+    meAskedFor !== messages.value &&
+    !whoAreYou.asked(peopleOf(messages.value).people)
+  ) {
+    meAskedFor = messages.value;
+    const chat = messages.value;
+    const picked = await whoAreYou.ask({
+      ...peopleOf(chat),
+      chatId: savedId.value,
+      surface: "tool_ai",
+    });
+    if (messages.value !== chat) return;
+    if (picked) me.value = picked;
   }
   running.value = mode;
   // On-device starts with the download, or with preparing a model that is
@@ -1459,8 +2213,6 @@ async function run(mode: Mode, via?: "fallback") {
   errorKey.value = null;
   errorMode.value = null;
   localCrashed.value = false;
-  // Still in the click: Firefox asks the visitor, and only then.
-  if (mode === "local") keepModelCached();
   const preview = mode === "cloud" && !isSubscriptionValid.value;
   const trackedMode = preview ? "preview" : mode;
   const startedAt = performance.now();
@@ -1490,9 +2242,10 @@ async function run(mode: Mode, via?: "fallback") {
     .catch(() => null);
   // On a phone the button sits near the bottom edge; bring the progress up.
   nextTick(() =>
-    document
-      .querySelector(".ai-progress")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    find(".ai-progress")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    }),
   );
 
   try {
@@ -1501,6 +2254,7 @@ async function run(mode: Mode, via?: "fallback") {
       names,
       anonymize,
       messages: anonymized,
+      sources,
       counts,
     } = buildDigest(
       messages.value,
@@ -1509,8 +2263,21 @@ async function run(mode: Mode, via?: "fallback") {
         : mode === "cloud"
           ? CLOUD_TRANSCRIPT_CHARS
           : localTranscriptChars(localModel.value!),
+      // The cloud's reading cites messages by these IDs.
+      { ids: mode === "cloud" },
     );
+    const counted =
+      mode === "cloud"
+        ? readingFacts(
+            anonymized,
+            digest.participants.map((p) => p.alias),
+          )
+        : null;
     const ask = askFor(names, anonymize);
+    // shortcut: only the cloud builds on earlier findings; the on-device
+    // model's small context has no room for them. Upgrade with its budget.
+    const localAsk = ask && { ...ask, known: undefined };
+    sentKnown = mode === "cloud" ? restoreNames(ask?.known ?? [], names) : [];
     let result: ChatInsights;
     let read = countLines(digest.transcript);
     let parts = 1;
@@ -1521,10 +2288,13 @@ async function run(mode: Mode, via?: "fallback") {
         digest,
         language.value,
         ask,
+        factsText(counted),
+        notableBadges(counted),
       );
       result = cloud.insights;
       if (cloud.allowance) allowance.value = cloud.allowance;
-      locked.value = cloud.locked;
+      // Locked cards' titles name people too.
+      locked.value = cloud.locked && restoreNames(cloud.locked, names);
     } else {
       const local = await analyzeLocally(
         localModel.value!,
@@ -1532,7 +2302,7 @@ async function run(mode: Mode, via?: "fallback") {
         onDeviceLanguage(language.value) as AiLanguage,
         onLocalProgress,
         // The preset picks which counts and excerpt answer it.
-        ask && { ...ask, preset: askedPreset.value },
+        localAsk && { ...localAsk, preset: askedPreset.value },
         anonymized,
         // So the reading's numbers match the results page's.
         counts,
@@ -1557,7 +2327,18 @@ async function run(mode: Mode, via?: "fallback") {
       mode === "cloud"
         ? language.value
         : (onDeviceLanguage(language.value) as AiLanguage);
+    // The real messages behind the IDs that were sent; the rest is dropped.
+    quotes.value =
+      mode === "cloud"
+        ? readingQuotes(result, sentIds(digest.transcript), sources)
+        : null;
+    moments.value =
+      mode === "cloud"
+        ? momentMessages(result, sentIds(digest.transcript), sources)
+        : null;
+    facts.value = namedFacts(counted, names);
     insights.value = tidyInsights(restoreNames(result, names));
+    freshInsights.value = insights.value;
     // The share picture is drawn from the cloud's own words, before the
     // names went back in: kept beside the reading it belongs to.
     imageCard.value =
@@ -1581,6 +2362,7 @@ async function run(mode: Mode, via?: "fallback") {
     await nextTick();
     showWhereNext();
   } catch (err: any) {
+    upgrading = false;
     const message = String(err?.message ?? "unknown");
     // The page went mid-run and stopped the model: abandoned, not failed.
     if (unmounted || message === "stopped") return;
@@ -1667,15 +2449,21 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   const tracked = mode === "cloud" ? "sample" : "sample_local";
   analyticsTools.aiStarted(tracked, question.value ?? "none", from, false);
   nextTick(() =>
-    document
-      .querySelector(".ai-progress")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    find(".ai-progress")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    }),
   );
   await new Promise((resolve) => setTimeout(resolve, SAMPLE_READING_MS));
   running.value = null;
   sampleRunning.value = false;
   if (unmounted || messages.value !== chat) return;
-  const { digest } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS);
+  const {
+    digest,
+    names,
+    messages: anonymized,
+    sources,
+  } = buildDigest(chat, CLOUD_TRANSCRIPT_CHARS, { ids: mode === "cloud" });
   reportQuestion.value = askedQuestion.value;
   reportAsked.value = {
     preset: askedQuestion.value ? question.value : null,
@@ -1688,6 +2476,7 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
       : onDeviceLanguage(language.value)
   ) as AiLanguage;
   insights.value = tidyInsights(structuredClone(reading));
+  freshInsights.value = insights.value;
   imageCard.value = null;
   // What the on-device model read: its own few parts, not the cloud's sample
   const read = readings.coverage?.[key!];
@@ -1700,6 +2489,26 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
   };
   ranOn.value = mode;
   locked.value = null;
+  // As on a real run: the cloud's reading cites messages of this chat, and
+  // its badges draw this chat's numbers.
+  quotes.value =
+    mode === "cloud"
+      ? readingQuotes(reading, sentIds(digest.transcript), sources)
+      : null;
+  moments.value =
+    mode === "cloud"
+      ? momentMessages(reading, sentIds(digest.transcript), sources)
+      : null;
+  facts.value =
+    mode === "cloud"
+      ? namedFacts(
+          readingFacts(
+            anonymized,
+            digest.participants.map((p) => p.alias),
+          ),
+          names,
+        )
+      : null;
   saveReport();
   analyticsTools.aiFinished(tracked, performance.now() - startedAt, from);
   await nextTick();
@@ -1720,9 +2529,10 @@ function compareSample(mode: Mode) {
 /** From the top of the sample's reading to the "your turn" below it. */
 function tryOwnChat() {
   analyticsTools.ctaClick("ai_sample", "scroll_to_dropzone");
-  document
-    .getElementById("sample-yours")
-    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  find("#sample-yours")?.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
 }
 
 const dropzone = ref<{
@@ -1732,7 +2542,22 @@ const dropzone = ref<{
 /** The file picker straight away: the sample makes way for their chat. */
 function chooseOwnChat() {
   analyticsTools.ctaClick("ai_sample", "hero_dropzone");
+  if (props.embedded) emit("ownChat");
+  else dropzone.value?.chooseFile();
+}
+
+/** An example's question, for the chat they pick next. */
+function ownChatFor(id: string) {
+  question.value = id;
+  linkAsked.value = true;
   dropzone.value?.chooseFile();
+}
+
+/** Another chat, after a reading of their own. */
+function chooseAnother() {
+  analyticsTools.ctaClick("ai", "another_chat");
+  if (props.embedded) emit("ownChat");
+  else dropzone.value?.chooseFile();
 }
 
 /** What the local card says instead of its button, if this device can't. */
@@ -1801,35 +2626,54 @@ const privateSummary = computed(() =>
  * report, everyone else the free preview. On-device only runs when picked:
  * far fewer of its runs finish than the preview's.
  */
-const modes = computed(() => [
+const modes = computed(() =>
+  allModes.value.filter((mode) => !(proQuestion.value && mode.id === "local")),
+);
+const allModes = computed(() => [
   {
     id: "cloud" as Mode,
     icon: "mdi-cloud-outline",
     color: "#818cf8",
     title: t("toolsAi.cloudTitle"),
-    tag: isSubscriptionValid.value
-      ? t("toolsAi.cloudTag")
-      : t("toolsAi.cloudTagPreview"),
+    tag: proLocked.value
+      ? t("toolsAi.proOnlyTag")
+      : isSubscriptionValid.value
+        ? t("toolsAi.cloudTag")
+        : t("toolsAi.cloudTagPreview"),
     pros: [
       t("toolsAi.cloudPro1"),
       t("toolsAi.cloudPro2"),
       t("toolsAi.cloudPro3"),
       // The preview reads a quarter of what the full report does.
-      isSubscriptionValid.value
+      isSubscriptionValid.value || proLocked.value
         ? t("toolsAi.cloudPro4")
         : t("toolsAi.cloudPro4Preview"),
     ],
     cons: [
-      ...(isSubscriptionValid.value ? [] : [t("toolsAi.cloudCon2")]),
+      // A long chat: the preview reads a sample of it, the full reading more.
+      ...(!isSubscriptionValid.value &&
+      !proLocked.value &&
+      (previewDigest.value?.chars ?? 0) > PREVIEW_TRANSCRIPT_CHARS
+        ? [
+            previewDigest.value!.chars > CLOUD_TRANSCRIPT_CHARS
+              ? t("toolsAi.previewPartialLong")
+              : t("toolsAi.previewPartial"),
+          ]
+        : []),
+      ...(isSubscriptionValid.value || proLocked.value
+        ? []
+        : [t("toolsAi.cloudCon2")]),
       t("toolsAi.cloudCon1"),
     ],
     crashed: "",
     offerCloud: false,
     button: sampleReadings.value
       ? t("toolsAi.sampleButton")
-      : isSubscriptionValid.value
-        ? t("toolsAi.cloudButton")
-        : t("toolsAi.cloudPreviewButton"),
+      : proLocked.value
+        ? t("toolsAi.proOnlyButton")
+        : isSubscriptionValid.value
+          ? t("toolsAi.cloudButton")
+          : t("toolsAi.cloudPreviewButton"),
     unavailable: "",
   },
   {
@@ -1889,24 +2733,6 @@ const cloudFallback = computed<string | null>(() => {
   return null;
 });
 
-const howCards = computed(() => [
-  {
-    icon: "mdi-shield-lock-outline",
-    title: t("toolsAi.how1Title"),
-    text: t("toolsAi.how1Text"),
-  },
-  {
-    icon: "mdi-creation-outline",
-    title: t("toolsAi.how2Title"),
-    text: t("toolsAi.how2Text"),
-  },
-  {
-    icon: "mdi-account-multiple-outline",
-    title: t("toolsAi.how3Title"),
-    text: t("toolsAi.how3Text"),
-  },
-]);
-
 const exportSteps = computed(() => [
   { title: t("toolsAi.step1Title"), text: t("toolsAi.step1Text") },
   { title: t("toolsAi.step2Title"), text: t("toolsAi.step2Text") },
@@ -1930,7 +2756,74 @@ useToolSchema({
 </script>
 
 <style scoped lang="scss">
+// In the results' tab the results' own section has the padding already.
+.landing-page--inline :deep(.landing-section) {
+  padding: 1.5rem 0 2rem;
+}
+
 // One column: the cloud card is the way, the device card the alternative.
+.choose {
+  display: flex;
+  margin-top: 1.75rem;
+  flex-direction: column;
+
+  // Asked from a link: answer it first, change it after
+  &--asked {
+    .mode-grid {
+      order: 1;
+    }
+
+    // The question, then the button that answers it, on one phone screen;
+    // what the cloud does and doesn't comes after, not between them
+    .mode-card--featured {
+      scroll-margin-top: 5rem;
+
+      .mode-card__asked,
+      .mode-card__head {
+        order: -1;
+      }
+
+      .mode-card__list {
+        order: 1;
+      }
+    }
+
+    .ask-toggle {
+      order: 2;
+      margin-top: 1.25rem;
+    }
+
+    .ask {
+      order: 3;
+      margin: 1rem 0 0;
+    }
+
+    .sent-preview {
+      order: 4;
+    }
+  }
+}
+
+.ask-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: start;
+  background: #fff;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+  color: #1d1d1f;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    border-color: rgba(33, 166, 141, 0.5);
+  }
+}
+
 .mode-grid {
   display: grid;
   gap: 1.25rem;
@@ -1949,6 +2842,24 @@ useToolSchema({
 
   &--featured {
     border-color: rgba(129, 140, 248, 0.5);
+  }
+
+  // The question being answered, above the card that answers it
+  &__asked {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1d1d1f;
+
+    .mono-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #21a68d;
+    }
   }
 
   &--alt {
@@ -2067,6 +2978,25 @@ useToolSchema({
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+}
+
+.ai-send {
+  display: grid;
+  gap: 0.75rem;
+  width: min(560px, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(33, 166, 141, 0.35);
+  text-align: center;
+}
+
+.ai-send__asked {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  font-weight: 600;
 }
 
 .ai-progress {
@@ -2308,6 +3238,7 @@ useToolSchema({
 
 .report-wrap {
   text-align: start;
+  margin-top: 1.75rem;
   display: grid;
   gap: 1.5rem;
 }
@@ -2339,7 +3270,8 @@ useToolSchema({
 .sample-note {
   display: grid;
   gap: 0.8rem;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   padding: 1rem 1.1rem;
   border-radius: 14px;
   background: #ecfdf5;

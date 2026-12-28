@@ -28,71 +28,75 @@
       </div>
     </div>
 
-    <LandingHero
-      :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
-      :subtitle="
-        useLandingCopy ? landingDescription : $t('homeLanding.heroSubtitle')
-      "
-    >
-      <template #title>
-        <span v-if="useLandingCopy"
-          >{{ brandedTitle.before
-          }}<span :style="{ color: selectedMessenger.color }">{{
-            brandedTitle.name
-          }}</span
-          >{{ brandedTitle.after }}</span
-        >
-        <i18n-t
-          v-else
-          keypath="homeLanding.heroTitle"
-          tag="span"
-          scope="global"
-        >
-          <template #messenger>
-            <MessengerWord
-              :names="messengerNames"
-              :colors="messengerColors"
-              :index="activeMessengerIndex"
-            />
-          </template>
-        </i18n-t>
-      </template>
-      <template #after-title>
-        <MessengerLogos
-          v-model="pickedMessenger"
-          :page-messenger="landingMessenger?.id"
-        />
-      </template>
-      <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
-        <p class="home-upload__specs">
-          <AppIcon name="mdi-lock-outline" size="14" color="#25d366" />
-          <span class="mono-label">{{ $t("uploadFlow.privateLine") }}</span>
-        </p>
-        <FileHandler
-          :offer-sample="!isShowingChats"
-          :messenger="selectedMessenger"
-          @hide_explanation="isShowingChats = $event"
-          @new_messages="uploadedMessages"
-          @open="openSaved"
-          @me="setMe"
-        >
-        </FileHandler>
+    <!-- Before a chat is open, the hero and the features under it fill the
+         first screen. -->
+    <div class="home-intro" :class="{ 'home-intro--full': !isShowingChats }">
+      <ChatHero
+        :title="useLandingCopy ? landingTitle : $t('analyzeInSeconds')"
+        :subtitle="useLandingCopy ? landingDescription : ''"
+        privacy="optionalAi"
+      >
+        <template #title>
+          <span v-if="useLandingCopy"
+            >{{ brandedTitle.before
+            }}<span :style="{ color: selectedMessenger.color }">{{
+              brandedTitle.name
+            }}</span
+            >{{ brandedTitle.after }}</span
+          >
+          <!-- Keyed for the same reason as MessengerLabel.vue. -->
+          <i18n-t
+            v-else
+            :key="$i18n.locale"
+            keypath="homeLanding.heroTitle"
+            tag="span"
+            scope="global"
+          >
+            <template #messenger>
+              <MessengerWord
+                :names="messengerNames"
+                :colors="messengerColors"
+                :index="activeMessengerIndex"
+              />
+            </template>
+          </i18n-t>
+        </template>
+        <template #after-title>
+          <MessengerLogos v-model="pickedMessenger" />
+        </template>
+        <div id="dropzone-slot" ref="upload" class="home-upload" tabindex="-1">
+          <FileHandler
+            ref="fileHandler"
+            :offer-sample="!isShowingChats"
+            :messenger="selectedMessenger"
+            :exclude-chat-id="newChat ? library.idFor(messages) : null"
+            @hide_explanation="isShowingChats = $event && !leaving"
+            @new_messages="uploadedMessages"
+            @open="openSaved"
+            @me="setMe"
+            @flow_closed="flowClosed"
+          >
+          </FileHandler>
 
-        <LibraryStatus
-          v-if="isShowingChats && messages"
-          :messages="messages"
-          :source="source"
-          :sample="isSample"
-          surface="home"
-        />
+          <LibraryStatus
+            v-if="isShowingChats"
+            :messages="messages"
+            :source="source"
+            :sample="isSample"
+            surface="home"
+          />
 
-        <p v-if="isSubscriptionValid" class="home-upload__subscriber">
-          <AppIcon name="mdi-star-circle-outline" size="18" color="#60d8bd" />
-          Thanks for supporting us. You can download unlimited PDF's for free.
-          <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
-        </p>
+          <p v-if="isSubscriptionValid" class="home-upload__subscriber">
+            <AppIcon name="mdi-star-circle-outline" size="18" color="#60d8bd" />
+            Thanks for supporting us. You can download unlimited PDF's for free.
+            <NuxtLink :to="localePath('/subscribe')">More Info</NuxtLink>
+          </p>
+        </div>
+      </ChatHero>
+      <div v-if="!isShowingChats" class="home-intro__features">
+        <HomeFeatures @choose="uploadFor" />
       </div>
-    </LandingHero>
+    </div>
 
     <LandingSection
       v-if="isShowingChats"
@@ -101,27 +105,35 @@
       :reveal="false"
     >
       <!-- A long chat takes seconds to lay out after the box already says
-           "Done!", and this section used to sit white the whole time. -->
-      <div
-        v-if="preparing"
-        class="home-results-loading"
-        role="status"
-        data-testid="results-loading"
-      >
-        <span class="home-results-loading__spinner" aria-hidden="true"></span>
-        <span>{{ $t("preparingAnalysis") }}</span>
+           "Done!", and this section used to sit white the whole time. It
+           lies over the results rather than above them, so they don't jump
+           up when it goes. -->
+      <div class="home-results">
+        <div
+          v-if="preparing"
+          class="home-results-loading"
+          role="status"
+          data-testid="results-loading"
+        >
+          <span class="home-results-loading__spinner" aria-hidden="true"></span>
+          <span>{{ $t("preparingAnalysis") }}</span>
+        </div>
+        <LazyChartsResults
+          ref="results"
+          :class="{ invisible: preparing }"
+          :attachments="attachments"
+          :chat="chat"
+          :source="source"
+          :source-name="sourceName"
+          :messenger="chatMessenger"
+          :sample="isSample"
+          :is-valid-subscription="isSubscriptionValid"
+          :ask="ask"
+          @rendered="preparing = false"
+          @own-chat="clearSample"
+          @another-chat="$refs.fileHandler?.chooseFile()"
+        />
       </div>
-      <LazyChartsResults
-        ref="results"
-        :attachments="attachments"
-        :chat="chat"
-        :source="source"
-        :source-name="sourceName"
-        :messenger="chatMessenger"
-        :sample="isSample"
-        :is-valid-subscription="isSubscriptionValid"
-        @rendered="preparing = false"
-      />
     </LandingSection>
 
     <div v-if="useLandingCopy && $slots.article" id="detailed-guide">
@@ -129,14 +141,23 @@
     </div>
 
     <template v-if="!isShowingChats">
-      <LandingSection
-        v-if="!useLandingCopy"
-        theme="light"
-        :title="$t('homeLanding.previewTitle')"
-        :text="$t('homeLanding.previewText')"
-      >
-        <LazyChartsExampleGraphs class="home-preview" />
+      <LandingSection v-if="!useLandingCopy" id="ai-examples" theme="light">
+        <LazyLandingSampleResults
+          :hydrate-on-visible="{ rootMargin: '200px' }"
+          @own-chat="askOwnChat"
+          @tab="sampleTab = $event"
+          @picked="samplePicked = $event"
+        />
       </LandingSection>
+      <!-- For the tab open above, and its button starts what that one would -->
+      <AiHowItWorks
+        v-if="!useLandingCopy"
+        cta
+        :statistics="sampleTab === 'statistics'"
+        @own-chat="
+          askOwnChat(sampleTab === 'statistics' ? undefined : samplePicked)
+        "
+      />
 
       <!-- Wrapped season (WRAPPED_HOME_PROMO in config/wrapped.js) -->
       <LandingSection
@@ -188,9 +209,23 @@
         <img
           :src="pdfExampleImage"
           alt=""
+          width="2430"
+          height="1132"
           class="home-pdf__image"
           loading="lazy"
         />
+        <!-- A link rather than the upload: the PDF page shows what it makes
+             and has its own upload, and search engines can follow it. -->
+        <p class="home-pdf__action">
+          <LandingButton
+            :to="pdfToolLink"
+            data-testid="home-pdf-cta"
+            @click="trackPdfTool"
+          >
+            {{ $t("pdfPage.heroCta") }}
+          </LandingButton>
+        </p>
+        <p class="home-pdf__note">{{ $t("pdfPage.ctaNote") }}</p>
       </LandingSection>
 
       <LandingSection
@@ -275,7 +310,6 @@
 
 <script>
 import { markRaw, toRaw } from "vue";
-import { Chat } from "~/utils/transformChatData";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import MessengerLogos from "~/components/landing/MessengerLogos.vue";
 import MessengerWord from "~/components/landing/MessengerWord.vue";
@@ -285,6 +319,7 @@ import {
   chatMessenger,
   getSupportedMessenger,
   messengerGuideLocation,
+  messengerQuery,
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
@@ -304,11 +339,16 @@ import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
-import { parseChatFile, useSharedChat } from "~/composables/useChatTool";
-import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
-import pdfExampleImage from "~/assets/img/whatsapp export pdf.png";
+import { useSharedChat } from "~/composables/useChatTool";
+import { withKeptMedia } from "~/composables/useKeptMedia";
+import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
+import HomeFeatures from "~/components/landing/HomeFeatures.vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
+
+// The chart maths (and moment) load with the first chat, not with the page.
+let Chat;
 
 export default {
   components: {
@@ -317,6 +357,8 @@ export default {
     MessengerWord,
     MessengerExportSteps,
     MessengerLabel,
+    HomeFeatures,
+    ChatHero,
   },
   props: {
     landingTitle: { type: String, default: "" },
@@ -400,6 +442,13 @@ export default {
       wrappedYear: getTargetYear(),
       wrappedLink,
       trackWrappedPromo: () => analyticsTools.ctaClick("home", "wrapped"),
+      pdfToolLink: computed(() =>
+        localePath({
+          path: "/tools/whatsapp-to-pdf",
+          query: messengerQuery(selectedMessenger.value.id),
+        }),
+      ),
+      trackPdfTool: () => analyticsTools.ctaClick("home", "pdf_tool"),
       library: useLibrary(),
       sharedChat: useSharedChat(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
@@ -409,6 +458,18 @@ export default {
   data() {
     return {
       isShowingChats: false,
+      // Where a chat goes once uploaded, picked in the feature row: "pdf"
+      // and "ai" open that tool with it, "charts" these results.
+      nextStop: null,
+      // The AI example whose question the next chat is for, and the one the
+      // chat on screen was for: its results open on the AI tab with it.
+      nextAsk: undefined,
+      ask: undefined,
+      // What the sample above shows: its tab, and the AI example picked.
+      sampleTab: "ai",
+      samplePicked: "into",
+      // On the way to a tool: the results here are not built.
+      leaving: false,
       chat: undefined,
       // The chat as parsed, which the saved-chat line under the box needs.
       messages: undefined,
@@ -418,6 +479,10 @@ export default {
       sourceName: undefined,
       chatMessenger: undefined,
       loading: false,
+      // The open chat was just uploaded and saved for the first time. It is
+      // left out of the box's saved chats until the next visit: added there
+      // while the page scrolls to the results, it pushed them down.
+      newChat: false,
       // A chat is on its way to the results, which are not on screen yet.
       preparing: false,
       // The chat this tab had open is back on screen, or there was none.
@@ -497,7 +562,7 @@ export default {
         );
       await this.showChat(
         needsMedia && !sharedChat.sample
-          ? await this.withKeptMedia(sharedChat)
+          ? await withKeptMedia(sharedChat)
           : sharedChat,
         { scroll: this.$route.hash === "#results" },
       );
@@ -510,7 +575,7 @@ export default {
       if (savedSession && savedSession.messages?.length > 0) {
         try {
           await this.showChat(
-            await this.withKeptMedia({
+            await withKeptMedia({
               messages: savedSession.messages,
               attachments: savedSession.attachments || [],
               source: savedSession.source || null,
@@ -540,17 +605,59 @@ export default {
     this.restored = true;
   },
   methods: {
+    /** An AI example's question, for the visitor's own chat. */
+    askOwnChat(question) {
+      this.nextStop = null;
+      this.nextAsk = question;
+      this.$refs.fileHandler?.chooseFile();
+    },
+    /** Closed without a chat: the next one is for nothing in particular. */
+    flowClosed() {
+      this.nextStop = null;
+      this.nextAsk = undefined;
+    },
+    /** The upload, as "Analyze your chat now" opens it, for a feature. */
+    uploadFor(stop) {
+      this.nextAsk = undefined;
+      this.nextStop = stop;
+      this.$refs.fileHandler?.chooseFile();
+    },
+    /**
+     * The chat, uploaded for the PDF or the AI reading, straight to that
+     * tool. Handed over in memory, as from the results (ResultsLenses):
+     * sessionStorage drops large chats. It is saved on this device already.
+     */
+    openTool(stop, chatObject) {
+      this.leaving = true;
+      this.sharedChat = chatObject;
+      const messenger = messengerQuery(chatObject.messenger);
+      return navigateTo(
+        this.localePath(
+          stop === "pdf"
+            ? { path: "/tools/whatsapp-to-pdf", query: messenger }
+            : {
+                path: "/tools/ai-chat-analyzer",
+                // The present on the home page asks a typed question; in
+                // late December it asks the New Year's one instead.
+                query: {
+                  ask: stop === "newyear" ? "newyear" : "present",
+                  ...messenger,
+                },
+              },
+        ),
+      );
+    },
     /** The reader, answered after the chat went on screen. */
     setMe(name) {
       if (this.chat) this.chat.me = name;
     },
-    Chat,
     async clearSample() {
       if (!this.isSample) return;
 
       if (this.sharedChat?.sample) this.sharedChat = null;
       clearChatSession();
       this.isShowingChats = false;
+      this.ask = undefined;
       this.isSample = false;
       this.preparing = false;
       this.chat = undefined;
@@ -564,49 +671,12 @@ export default {
       this.$refs.upload?.focus({ preventScroll: true });
       scrollToSettled("#dropzone-slot", { offset: 80 });
     },
-    /**
-     * A chat restored after a full page load (a reload, the way back from
-     * Stripe) has its messages but not its photos and voice messages. The
-     * export kept for the tab (FileHandler) has them, if it is this chat's.
-     */
-    async withKeptMedia(restored) {
-      const kept = await loadUpload();
-      if (kept?.selection) {
-        const attachments = mediaForSelection(
-          kept.selection,
-          restored.messages,
-          restored.source,
-        );
-        return attachments
-          ? {
-              ...restored,
-              attachments,
-              messenger:
-                restored.messenger ?? kept.selection.messenger ?? "signal",
-            }
-          : restored;
-      }
-      const file = kept?.file;
-      if (!file) return restored;
-      const sources = restored.chat?.sources ?? [restored.source];
-      const same = sources.some(
-        (source) => source?.name === file.name && source?.size === file.size,
-      );
-      if (!same) return restored;
-      try {
-        const { attachments } = await parseChatFile(file);
-        return { ...restored, attachments };
-      } catch (err) {
-        console.warn("Could not read the kept export:", err);
-        return restored;
-      }
-    },
     /** The saved chat this tab had open, back on screen. */
     async restoreSaved() {
       const saved = await this.library.restoreActive();
       if (!saved) return false;
       try {
-        await this.showChat(await this.withKeptMedia(saved));
+        await this.showChat(await withKeptMedia(saved));
         return true;
       } catch (err) {
         console.error("Could not restore the saved chat:", err);
@@ -617,8 +687,10 @@ export default {
     },
     /** A saved chat opened from "Your chats": straight to its results. */
     async openSaved(saved) {
+      this.nextStop = null;
+      this.newChat = false;
       await this.showChat(saved, { scroll: true });
-      const restored = await this.withKeptMedia(saved);
+      const restored = await withKeptMedia(saved);
       // A different chat may have opened while the archive was being read.
       if (this.messages === toRaw(saved.messages)) {
         this.attachments = restored.attachments;
@@ -630,8 +702,17 @@ export default {
      * the post-payment return already scrolls, and this makes the two agree.
      */
     uploadedMessages(chatObject) {
+      const stop = this.nextStop;
+      this.nextStop = null;
+      if (stop === "pdf" || stop === "ai" || stop === "newyear")
+        return this.openTool(stop, chatObject);
       this.sharedChat = null;
-      void this.showChat(chatObject, { scroll: true });
+      this.newChat = !this.library.idFor(chatObject.messages);
+      // A script a deploy took away: back to the upload box, not a blank page.
+      this.showChat(chatObject, { scroll: true }).catch((error) => {
+        console.error("Could not show the chat:", error);
+        this.isShowingChats = false;
+      });
     },
     /**
      * Puts a chat on screen: the placeholder first, painted, then the work.
@@ -639,13 +720,19 @@ export default {
      * chat, and nothing painted before it is seen until it is done.
      */
     async showChat(chatObject, { scroll = false } = {}) {
+      this.ask = this.nextAsk;
+      this.nextAsk = undefined;
       this.isShowingChats = true;
+      // Now, not with the chat: the saved-chat line above the results keeps
+      // its room from the start, and a sample has none.
+      this.isSample = !!chatObject.sample;
       this.preparing = true;
       if (scroll) {
         this.$nextTick(() => scrollToSettled("#results", { offset: 80 }));
       }
       await nextPaint();
       try {
+        Chat ??= (await import("~/utils/transformChatData")).Chat;
         if (!this.newMessages(chatObject)) this.preparing = false;
       } catch (error) {
         this.preparing = false;
@@ -774,7 +861,16 @@ export default {
   }
 }
 
+// A screen tall, so the footer stays out of view until the results push it.
+.home-results {
+  position: relative;
+  min-height: 100vh;
+}
+
 .home-results-loading {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -804,20 +900,7 @@ export default {
 }
 
 .home-upload {
-  max-width: 640px;
-  margin: 0 auto;
   scroll-margin-top: 6rem;
-}
-
-.home-upload__specs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  color: $wa-ink-invert-faint;
 }
 
 .home-upload__subscriber {
@@ -830,6 +913,11 @@ export default {
   font-size: 0.9rem;
   color: $wa-ink-invert-muted;
 
+  // On a phone the header's "Pro active" says it.
+  @media (max-width: 599px) {
+    display: none;
+  }
+
   a {
     color: $wa-accent-light;
     font-weight: 600;
@@ -841,10 +929,6 @@ export default {
   }
 }
 
-.home-preview {
-  margin-top: clamp(2.2rem, 5vw, 3.6rem);
-}
-
 .home-wrapped__action {
   margin-top: 2rem;
   text-align: center;
@@ -853,6 +937,7 @@ export default {
 .home-pdf__image {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 720px;
   margin: clamp(2.2rem, 5vw, 3.6rem) auto 0;
   border-radius: $wa-radius-xl;
@@ -862,6 +947,12 @@ export default {
 
 .home-pdf__action {
   margin-top: 2.2rem;
+}
+
+.home-pdf__note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: $wa-ink-muted;
 }
 
 .home-press {
@@ -907,83 +998,38 @@ export default {
   }
 }
 
-// On a phone the upload and sample buttons sat below the first screen: on a
-// 375×812 screen "Select Chat File" ended at 814px, while iOS Safari shows
-// about 640px. The room comes from the padding, the subtitle (which moves
-// under the upload box), the privacy line and the box's icon; the "works
-// with" row keeps its size.
-@media (max-width: 599px) {
-  .home-landing {
-    :deep(.landing-hero) {
-      padding-top: 1.75rem;
-    }
-
-    :deep(.landing-hero__title) {
-      font-size: 1.9rem;
-    }
-
-    // The copy's children join the hero's own column, so the subtitle can
-    // follow the upload box while it stays first in the page's text.
-    :deep(.landing-hero__inner) {
-      display: flex;
-      flex-direction: column;
-    }
-
-    :deep(.landing-hero__copy) {
-      display: contents;
-    }
-
-    :deep(.landing-hero__visual) {
-      order: 1;
-      margin-top: 1.1rem;
-    }
-
-    :deep(.landing-hero__subtitle) {
-      order: 2;
-      margin-top: 1.25rem;
-      font-size: 1rem;
-    }
-
-    :deep(.chat-upload__bubble) {
-      width: 44px;
-      height: 44px;
-      margin-bottom: 0.6rem;
-    }
-
-    :deep(.chat-upload__actions) {
-      margin-top: 1.1rem;
-    }
-  }
-
-  .home-upload__specs {
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.72rem;
-    white-space: nowrap;
-  }
+// Before a chat is open the hero and its features fill the first screen, so
+// the first thing read is its title and the upload box, not the heading of the
+// section under it. svh is the screen with the browser's bars showing, so the
+// page does not jump when they hide; vh is for browsers without it. The
+// Wrapped banner's room is left out too. A hero with more in it than fits
+// just grows.
+.home-intro {
+  background: #0d1418;
 }
 
-// Tablets and small laptops: centred, with less room above the box, so the
-// whole box is on the first screen.
-@media (min-width: 600px) and (max-width: 1099px) {
-  .home-landing {
-    :deep(.landing-hero) {
-      padding-top: 2.5rem;
-    }
+.home-intro--full {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--wa-header-height) - var(--wa-banner-height));
+  min-height: calc(100svh - var(--wa-header-height) - var(--wa-banner-height));
+}
 
-    :deep(.landing-hero__title) {
-      font-size: clamp(2.4rem, 5vw, 3.2rem);
-    }
+// Room the hero leaves on a tall screen goes above and below the features,
+// rather than piling up under the upload box.
+.home-intro__features {
+  margin-block: auto;
+  padding: 0 1rem clamp(1.25rem, 4vh, 2.5rem);
+}
 
-    :deep(.landing-hero__subtitle) {
-      margin-top: 1rem;
-      font-size: 1.1rem;
-    }
+// On a phone the row has to fit under the upload box on the first screen.
+@media (max-width: 599px) {
+  .home-intro--full :deep(.landing-hero) {
+    padding-bottom: 1rem;
+  }
 
-    :deep(.landing-hero__visual) {
-      margin-top: 1.6rem;
-    }
+  .home-intro__features {
+    padding-bottom: 0.75rem;
   }
 }
 </style>

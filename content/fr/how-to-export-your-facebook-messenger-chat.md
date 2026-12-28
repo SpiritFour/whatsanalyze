@@ -29,6 +29,16 @@ Ouvre chaque téléchargement séparément dans WhatsAnalyze. Si Messenger propo
 
 [Aide Messenger pour télécharger tes discussions chiffrées](https://www.facebook.com/help/messenger-app/677912386869109)
 
+## [Enregistrer une discussion Messenger en PDF]{#pdf}
+
+Le téléchargement de Facebook contient des fichiers JSON ou HTML, pas de PDF. WhatsAnalyze transforme une conversation en un PDF à lire, à conserver et à imprimer.
+
+1. Exporte tes messages en JSON. Les discussions chiffrées de bout en bout arrivent dans un téléchargement séparé : crée leur PDF à partir de ce fichier.
+2. Ouvre le fichier dans [l’outil PDF](/fr/tools/whatsapp-to-pdf/) et choisis la conversation.
+3. Choisis un style, puis enregistre le PDF ou imprime-le.
+
+L’aperçu avec les 100 premiers messages est gratuit et le PDF complet est un achat unique. Il est créé dans ton navigateur : tes messages ne sont pas envoyés sur un serveur. Pour un avocat ou un tribunal, utilise le [PDF de preuve judiciaire](/fr/tools/court-evidence/) : lignes numérotées, horodatages exacts et empreinte de ton export.
+
 ## Écouter et transcrire les messages vocaux
 
 Ouvre le ZIP avec les dossiers de médias d’origine. Le fichier JSON contient le texte et les références aux fichiers audio. L’analyseur lit les fichiers compatibles, y compris les messages vocaux enregistrés en `.mp4`.

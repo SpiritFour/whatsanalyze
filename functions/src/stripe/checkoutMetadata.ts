@@ -15,6 +15,9 @@ export interface CheckoutAnalytics {
   sourcePage?: string;
   /** The visitor's first_landing user property: the page of their first visit. */
   firstLanding?: string;
+  /** The came_via_share user properties: the share that first brought them. */
+  cameViaShare?: string;
+  cameViaShareId?: string;
 }
 
 // The same lists as utils/checkoutDevice.js. Anything else is dropped: anyone
@@ -49,6 +52,8 @@ export const analyticsMetadata = (analytics?: CheckoutAnalytics | null) => {
     app,
     sourcePage,
     firstLanding,
+    cameViaShare,
+    cameViaShareId,
   } = analytics || {};
 
   if (typeof clientId === "string" && clientId) {
@@ -74,6 +79,12 @@ export const analyticsMetadata = (analytics?: CheckoutAnalytics | null) => {
   }
   if (typeof firstLanding === "string" && firstLanding) {
     metadata.first_landing = firstLanding.slice(0, 100);
+  }
+  if (typeof cameViaShare === "string" && cameViaShare) {
+    metadata.came_via_share = cameViaShare.slice(0, 20);
+  }
+  if (typeof cameViaShareId === "string" && cameViaShareId) {
+    metadata.came_via_share_id = cameViaShareId.slice(0, 20);
   }
 
   return metadata;

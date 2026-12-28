@@ -78,7 +78,7 @@ import {
   type ChatInactivityAnalysis,
 } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
-import { messengerQuery } from "~/utils/messengers/supported";
+import { useAiFlow } from "~/composables/useAiFlow";
 import type { SharedChatState } from "~/composables/useChatTool";
 
 const props = defineProps<{ chatData: SharedChatState }>();
@@ -102,7 +102,7 @@ const LENSES: { id: LensId; label: string; aiLabel: string; ask: string }[] = [
 ];
 
 const { t, locale } = useI18n();
-const localePath = useLocalePath();
+const aiFlow = useAiFlow();
 const sharedChat = useSharedChat();
 
 const open = ref<LensId | null>(null);
@@ -151,17 +151,9 @@ const people = computed<TextingFirstPerson[]>(() =>
     })),
 );
 
-// "results" is the source the AI page counts runs from the analyzer under.
-const aiPath = computed(() =>
-  localePath({
-    path: "/tools/ai-chat-analyzer",
-    query: {
-      ask: current.value.ask,
-      source: "results",
-      ...messengerQuery(props.chatData.messenger),
-    },
-  }),
-);
+// Opens over the results (components/ai/AiFlow.vue), where the AI page
+// counts its runs under the source "results".
+const aiPath = computed(() => aiFlow.to(current.value.ask));
 
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {

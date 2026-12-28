@@ -65,11 +65,11 @@ const MIN_REQUEST_MS = 1_500;
  * "a code was sent, this isn't it" take the same time.
  */
 const MIN_VERIFY_MS = 1_000;
-const HOUR_MS = 60 * 60 * 1000;
-const DAY_MS = 24 * HOUR_MS;
+export const HOUR_MS = 60 * 60 * 1000;
+export const DAY_MS = 24 * HOUR_MS;
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const emailSchema = z
+export const emailSchema = z
   .string()
   .trim()
   .max(254)
@@ -93,10 +93,11 @@ const verifySchema = z.object({
 });
 const refreshSchema = z.object({ token: z.string().min(1).max(2048) });
 
-const today = () => new Date().toISOString().slice(0, 10);
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+export const today = () => new Date().toISOString().slice(0, 10);
+export const sleep = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
 
-const ipOf = (request: CallableRequest) =>
+export const ipOf = (request: CallableRequest) =>
   clientIp(
     request.rawRequest.headers["x-forwarded-for"],
     request.rawRequest.ip,
@@ -129,12 +130,12 @@ async function takeOne(
 }
 
 /** The rate limits of one step: the first one that says no wins. */
-async function withinLimits(
+export async function withinLimits(
   limits: { name: string; id: string; limit: number; windowMs: number }[],
 ): Promise<boolean> {
   for (const { name, id, limit, windowMs } of limits) {
     if (!(await takeOne("appUnlockLimits", id, limit, windowMs))) {
-      logger.warn("App unlock rate limit reached", { limit: name });
+      logger.warn("Rate limit reached", { limit: name });
       return false;
     }
   }
