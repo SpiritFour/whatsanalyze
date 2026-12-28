@@ -136,7 +136,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, ref, shallowRef } from "vue";
+import {
+  computed,
+  defineAsyncComponent,
+  nextTick,
+  onMounted,
+  ref,
+  shallowRef,
+} from "vue";
 import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatMessage } from "~/composables/useChatTool";
@@ -178,6 +185,11 @@ useSeoMeta({
 const price = computed(() => formatPrice(SUBSCRIPTION_PRICE, locale.value));
 
 const mode = ref<(typeof MODES)[number]>("paste");
+// The hub opens a chat's reply help on its whole-chat side (useHub).
+const route = useRoute();
+onMounted(() => {
+  if (route.query.mode === "chat") mode.value = "chat";
+});
 const paste = ref<InstanceType<typeof PasteReply> | null>(null);
 const dropzone = ref<{ chooseFile: () => void } | null>(null);
 /** The visitor opened the upload steps (not a chat restored on load). */

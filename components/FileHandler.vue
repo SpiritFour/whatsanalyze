@@ -32,6 +32,7 @@
 <script>
 import { analyticsChat, analyticsTools } from "~/composables/useAnalytics";
 import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
+import { useChatUpdate } from "~/composables/useChatUpdate";
 import {
   isZipFile,
   NO_CHAT_CHOSEN,
@@ -80,7 +81,11 @@ export default {
   // "me": the reader's answer to "Which one is you?", after the chat is up.
   emits: ["new_messages", "hide_explanation", "open", "me", "flow_closed"],
   setup() {
-    return { library: useLibrary(), whoAreYou: useWhoAreYou() };
+    return {
+      library: useLibrary(),
+      whoAreYou: useWhoAreYou(),
+      chatUpdate: useChatUpdate(),
+    };
   },
   data() {
     return {
@@ -196,19 +201,21 @@ export default {
       }
 
       try {
-        const chatObject = multiple
+        const parsed = multiple
           ? await parseSharedFiles(files)
           : await parseChatFile(files[0]);
         // Not a chat export: say so, instead of an empty analysis.
-        if (!participantMessages(chatObject.messages).length) {
+        if (!participantMessages(parsed.messages).length) {
           throw new Error("no_messages");
         }
+        // A newer export of a saved chat: asked whether to add it to that
+        // chat, which is then the chat shown and kept.
+        const origin = shared ? "share_target" : this.source;
+        const chatObject = await this.chatUpdate.offer(parsed, origin);
         // Saved on this device by default. Started before the page is handed
         // the chat, so anything there that asks whether it is saved waits for
         // the answer instead of seeing an unsaved chat.
-        const saving = this.library.keep(chatObject, {
-          source: shared ? "share_target" : this.source,
-        });
+        const saving = this.library.keep(chatObject, { source: origin });
         // Keep the media available when the tab returns from checkout.
         if (chatObject.messenger && chatObject.messenger !== "whatsapp") {
           await saveSelectedMedia(
