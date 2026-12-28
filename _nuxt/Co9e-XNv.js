@@ -1,0 +1,1 @@
+import{F as e,P as t}from"./Daorz33T.js";var n=e(`stats`,{state:()=>({result:void 0,isLoading:!1,isSample:!1,me:null}),getters:{getResult(e){return e.result},getAuthors(e){return Object.keys(e.result?.getMostUsedEmojis.authors??{})}},persist:{storage:t.sessionStorage()}});export{n as t};
