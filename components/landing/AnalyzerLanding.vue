@@ -44,8 +44,10 @@
             }}</span
             >{{ brandedTitle.after }}</span
           >
+          <!-- Keyed for the same reason as MessengerLabel.vue. -->
           <i18n-t
             v-else
+            :key="$i18n.locale"
             keypath="homeLanding.heroTitle"
             tag="span"
             scope="global"
