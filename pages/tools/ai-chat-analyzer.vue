@@ -35,21 +35,7 @@
 
     <!-- Emma and Leo, whose chat the examples below are about. The voice and
          the words in the picture are English, so only that page has it. -->
-    <LandingSection
-      v-if="!embedded && !messages && locale === 'en'"
-      id="ai-video"
-      theme="white"
-      title="What would you ask your chat?"
-    >
-      <LazyLandingVideo
-        hydrate-on-visible
-        src="/video/ask-your-chat-en.mp4"
-        poster="/video/ask-your-chat-en.webp"
-        label="Emma can't ask Leo tonight what his message means, so she asks their chat"
-        note="AI-generated video. Emma and Leo are not real."
-        tool-name="ai"
-      />
-    </LandingSection>
+    <AiFilm v-if="!embedded && !messages && locale === 'en'" />
 
     <!-- What a reading looks like, before there is a chat to read -->
     <LandingSection

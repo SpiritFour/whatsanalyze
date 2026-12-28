@@ -31,10 +31,12 @@ const props = defineProps<{
   note: string;
   /** `tool_name` of its `tool_video` events */
   toolName: string;
+  /** The visitor's group, where the film is part of a test */
+  arm?: string | null;
 }>();
 
 const track = (step: "view" | "play" | "end") =>
-  analyticsTools.video(props.toolName, step);
+  analyticsTools.video(props.toolName, step, props.arm);
 
 const figure = ref<HTMLElement | null>(null);
 let seen: IntersectionObserver | undefined;
