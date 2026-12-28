@@ -2213,6 +2213,22 @@ export default {
     coach_reply: "Hilf mir beim Antworten",
     coachPlaceholder_ask: "z. B. Warum eskalieren unsere Streits immer?",
     coachPlaceholder_reply: "Füge die Nachricht ein, die du senden willst…",
+    coach_play: "Gespräch durchspielen",
+    coachPlaceholder_play:
+      "z. B. Ich will morgen sagen, dass ich mich nicht wichtig genug fühle.",
+    coachPlayIntro:
+      "Schreib, was du sagen willst. Die KI schaut, wie die andere Person in diesem Chat auf Ähnliches reagiert hat, und sagt dir, womit du rechnen kannst. Sicher wissen kann sie es nicht.",
+    coachPlayGateTitle: "Spiel ein Gespräch durch, bevor du es führst",
+    coachPlayGateText:
+      "Schreib, was du sagen willst. Unsere stärkste KI sagt dir, wie die andere Person reagieren könnte, ausgehend von ihren bisherigen Reaktionen in diesem Chat, und wie es besser ankommen könnte. Teil von Ultra.",
+    coachNotePlay:
+      "Läuft auf unserem stärksten KI-Modell, ein paar Mal am Tag.",
+    coachNotePlayLeft:
+      "Läuft auf unserem stärksten KI-Modell. Heute noch übrig: {n}.",
+    error_play_daily_limit:
+      "Du hast heute schon alle Gespräche durchgespielt, die pro Tag drin sind. Morgen geht es weiter, Fragen stellen kannst du auch heute noch.",
+    error_play_cap:
+      "Das Durchspielen ist für heute bei allen aufgebraucht. Bitte versuch es morgen wieder.",
     coachSend: "Senden",
     coachThinking: "Denke über euren Chat nach…",
     coachNoteLocal:

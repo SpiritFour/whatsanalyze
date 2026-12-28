@@ -75,7 +75,8 @@ export async function analyzeInCloud(
  * One coach turn in the cloud (coachChatAi), counted against the same daily
  * allowance as a report. Without credentials it is one of the few free
  * replies a visitor gets after a free preview, counted apart (`free`).
- * `history` is already in placeholders.
+ * `history` is already in placeholders. A play-through ("play") is for Ultra
+ * only and has its own few a day: `playsLeft`.
  */
 export async function coachInCloud(
   functions: () => Promise<any>,
@@ -92,6 +93,7 @@ export async function coachInCloud(
   cited: string[];
   allowance: CloudAllowance;
   free: boolean;
+  playsLeft?: number;
 }> {
   const callable = httpsCallable<
     unknown,
@@ -101,14 +103,19 @@ export async function coachInCloud(
       remaining: number;
       limit: number;
       free?: boolean;
+      playsLeft?: number;
     }
-  >(await functions(), "coachChatAi", { timeout: 120_000 });
+  >(await functions(), "coachChatAi", {
+    // The stronger model gets the time a report has.
+    timeout: request.kind === "play" ? 300_000 : 120_000,
+  });
   const { data } = await callable({ ...credentials, ...request });
   return {
     reply: data.reply,
     cited: data.cited ?? [],
     allowance: { remaining: data.remaining, limit: data.limit },
     free: !!data.free,
+    playsLeft: data.playsLeft,
   };
 }
 

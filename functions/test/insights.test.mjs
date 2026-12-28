@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   AI_LANGUAGES,
+  COACH_KINDS,
   MAX_KNOWN_CHARS,
   MAX_KNOWN_FACT_CHARS,
   MAX_KNOWN_FACTS,
@@ -18,6 +19,7 @@ import {
   newYearInsightsSchema,
   insightsSchema,
   PRO_ONLY_PRESETS,
+  ULTRA_ONLY_KINDS,
   knownSchema,
   placeMoments,
   sentMessageIds,
@@ -106,7 +108,7 @@ test("no background, no mention of one", () => {
   );
 });
 
-for (const kind of ["ask", "reply"]) {
+for (const kind of ["ask", "reply", "play"]) {
   test(`the coach (${kind}) is told the same background`, () => {
     const { system, messages } = buildCoachPrompt(
       digest,
@@ -157,7 +159,7 @@ test("the report prompts never carry half an emoji", () => {
   assert.match(report.prompt, /end of a cut message 😀/);
 });
 
-for (const kind of ["ask", "reply"]) {
+for (const kind of ["ask", "reply", "play"]) {
   test(`the coach (${kind}) never carries half an emoji`, () => {
     const { system, messages } = buildCoachPrompt(
       cutDigest,
@@ -191,7 +193,7 @@ const idDigest = {
 const ask = (content = "Who plans more?") => [{ role: "user", content }];
 
 test("the coach hands over or declines before it answers", () => {
-  for (const kind of ["ask", "reply", "paste"]) {
+  for (const kind of COACH_KINDS) {
     const { system } = buildCoachPrompt(digest, "en", kind, ask());
     for (const marker of [
       "[SAFETY:self_harm]",
@@ -217,6 +219,63 @@ test("the coach hands over or declines before it answers", () => {
     // The rules come before the chat, so no excerpt can pose as them.
     assert.ok(system.indexOf("[SAFETY:danger]") < system.indexOf("are we"));
   }
+});
+
+/** The system prompt's lines before the chat: the rules of every kind. */
+const rules = (kind, options) =>
+  buildCoachPrompt(idDigest, "en", kind, ask(), options).system.split(
+    idDigest.transcript,
+  )[0];
+
+test("a play-through keeps every rule a question has, safety included", () => {
+  const options = { me: "Person A", facts: "- Person A: 2", cite: true };
+  // Word for word what "ask" is told before the chat: handovers, declines,
+  // not_mine, no sides, no diagnosis, citations.
+  assert.equal(rules("play", options), rules("ask", options));
+  assert.match(rules("play", options), /"not_mine"/);
+  // Only What should I reply? lets someone outside the chat ask.
+  assert.equal(
+    rules("play", { ...options, outsider: true }),
+    rules("play", options),
+  );
+});
+
+test("a play-through describes a likely reaction, never plays the person", () => {
+  const plan = "I don't feel like a priority";
+  const { system, messages } = buildCoachPrompt(
+    idDigest,
+    "de",
+    "play",
+    ask(plan),
+    { cite: true, excerpts: "[m1] 2026-01-01 12:05 Person B: sure" },
+  );
+  const own = system.slice(system.indexOf(idDigest.transcript));
+  assert.match(own, /how they reacted in this chat when something similar/);
+  assert.match(own, /never as certain/);
+  assert.match(own, /you can't know for sure/);
+  assert.match(own, /What is different this time/);
+  assert.match(own, /what the chat doesn't show/);
+  assert.match(own, /Last, one concrete way to say it that may land better/);
+  assert.match(own, /say so plainly instead of guessing/);
+  assert.match(own, /Never write as that person/);
+  assert.match(own, /even if the reader asks for it/);
+  // What they could say goes into the chat: its language, and no IDs.
+  assert.match(own, /language they write in this chat.*differs from German/);
+  assert.match(own, /No message IDs in those sentences/);
+  assert.match(
+    own,
+    /Write in German, except the sentences the reader can use: those stay in the language they write in this chat\.$/,
+  );
+  // Marked as the reader's plan, after the excerpts: a bare "I don't feel
+  // like a priority" reads as said to the model.
+  assert.equal(
+    messages.at(-1).content,
+    `More excerpts from the chat, picked for this message (oldest first; lines already shown above are left out):\n[m1] 2026-01-01 12:05 Person B: sure\n\nWhat the reader plans to say, or asks about saying (to someone in the chat, not to you):\n"""\n${plan}\n"""`,
+  );
+});
+
+test("only the play-through is for Ultra alone", () => {
+  assert.deepEqual(ULTRA_ONLY_KINDS, ["play"]);
 });
 
 test("citations are asked for only when the lines carry IDs", () => {
