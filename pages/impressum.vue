@@ -1316,6 +1316,142 @@
               diesem Fall können Sie unsere Website jedoch ggfs. nicht oder nur
               eingeschränkt nutzen.
             </p>
+            <h3 id="cloud-ki">
+              KI-Auswertung in der Cloud (OpenAI oder Anthropic)
+            </h3>
+            <h4>Art und Zweck der Verarbeitung:</h4>
+            <p>
+              Die KI-Auswertung eines Chats und den KI-Coach können Sie auf
+              Ihrem Gerät oder, wenn Sie es auswählen, in der Cloud ausführen.
+              Für die Cloud bereitet Ihr Browser oder die App den Chat zuerst
+              auf Ihrem Gerät auf: Die Software wählt Auszüge aus und kürzt
+              lange Nachrichten, ersetzt die Namen der Personen im Chat durch
+              Platzhalter („Person A“, „Person B“ …) und entfernt
+              Telefonnummern, E-Mail-Adressen, Links und IBANs. Vor dem Absenden
+              können Sie sich genau ansehen, was übertragen wird.
+            </p>
+            <p>
+              Übertragen werden diese anonymisierten Auszüge, die Zahl der
+              Nachrichten je Platzhalter, Zeitraum und Gesamtzahl der
+              Nachrichten, auf Ihrem Gerät berechnete Kennzahlen des Chats (etwa
+              Antwortzeiten), die gewählte Sprache, Ihre Frage an die KI und,
+              falls Sie ihn angeben, Ihr Hintergrund zum Chat; Frage,
+              Hintergrund und Nachrichten an den KI-Coach werden auf dieselbe
+              Weise anonymisiert. Gibt es zu einem gespeicherten Chat schon
+              Auswertungen, werden auch kurze Erkenntnisse daraus mitgesendet,
+              ebenso anonymisiert; Sie können sie auf der Website unter „Deine
+              Chats“ und in der App im Menü des Chats entfernen. Die Auszüge
+              können trotzdem Angaben enthalten, die Rückschlüsse auf Personen
+              zulassen, etwa Namen weiterer Personen, Orte oder Ereignisse, die
+              im Chat erwähnt werden.
+            </p>
+            <p>
+              In WhatsApp Wrapped können Sie zusätzlich ein Bild Ihres Chats
+              zeichnen lassen. Nur wenn Sie dem zustimmen, werden auf dieselbe
+              Weise anonymisierte Auszüge aus den Nachrichten des Jahres über
+              unsere Cloud Function an OpenAI gesendet, das daraus die Szene
+              beschreibt und das Bild zeichnet. Auch diese Auszüge und das Bild
+              speichern wir dabei nicht.
+            </p>
+            <p>
+              Die Daten gehen an unsere Cloud Function bei Google Cloud (Google
+              Ireland Limited, Rechenzentrum in den USA), die sie an den
+              KI-Anbieter weiterleitet und dessen Antwort an Ihren Browser oder
+              die App zurückgibt. Erst auf Ihrem Gerät werden die echten Namen
+              wieder eingesetzt. Wir speichern weder die Auszüge noch die
+              Antworten. Damit wir die Nutzung begrenzen können, zählen wir die
+              Auswertungen je Tag: bei Abonnenten unter ihrer Abo-Kennung, bei
+              der kostenlosen Vorschau unter einem Hashwert aus IP-Adresse und
+              Datum, der nach zwei Tagen gelöscht wird. Bei Abonnenten prüft
+              unser Server dazu E-Mail-Adresse und Abo-Kennung (bzw. den
+              Kaufbeleg aus der App); diese Angaben erhält der KI-Anbieter
+              nicht.
+            </p>
+            <h4>Empfänger:</h4>
+            <p>
+              Welchen KI-Anbieter wir nutzen, legen wir in unserer Konfiguration
+              fest; derzeit ist das OpenAI. Empfänger ist entweder die OpenAI,
+              L.L.C., 1455 3rd Street, San Francisco, CA 94158, USA, oder die
+              Anthropic, PBC, 548 Market Street, PMB 90375, San Francisco, CA
+              94104, USA, jeweils als unser Auftragsverarbeiter. Bei OpenAI
+              haben wir das Speichern der Anfragen zum späteren Abruf
+              abgeschaltet. Die Anbieter können Anfragen nach ihren Bedingungen
+              für API-Kunden dennoch für einen begrenzten Zeitraum aufbewahren,
+              etwa um Missbrauch zu erkennen; nach diesen Bedingungen verwenden
+              sie die Daten nicht zum Training ihrer Modelle.
+            </p>
+            <h4>Rechtsgrundlage:</h4>
+            <p>
+              Art. 6 Abs. 1 lit. b DSGVO: die Durchführung der von Ihnen
+              angeforderten Auswertung, bei Abonnenten als Teil des Vertrags.
+              Soweit die Auszüge Angaben über andere Personen im Chat enthalten,
+              Art. 6 Abs. 1 lit. f DSGVO: Ihr und unser berechtigtes Interesse
+              an der gewünschten Auswertung. Deren Interessen schützen wir,
+              indem Namen und Kontaktdaten vor dem Absenden ersetzt werden und
+              wir nichts davon speichern.
+            </p>
+            <h4>Drittlandtransfer:</h4>
+            <p>
+              USA. Die Übermittlung an den KI-Anbieter stützen wir auf die
+              Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
+              DSGVO).
+            </p>
+            <h4>Bereitstellung vorgeschrieben oder erforderlich:</h4>
+            <p>
+              Die Cloud-KI ist freiwillig. Auf Geräten, die es unterstützen,
+              läuft die KI-Auswertung auch ganz auf Ihrem Gerät, ohne dass
+              Inhalte übertragen werden.
+            </p>
+
+            <h3 id="ios-app">WhatsAnalyze-App für iOS</h3>
+            <p>
+              Diese Datenschutzerklärung gilt auch für unsere iOS-App. Ihre
+              Chats wertet die App auf Ihrem Gerät aus und speichert sie nur
+              dort. Daten verlassen Ihr Gerät in diesen Fällen:
+            </p>
+            <ul>
+              <li>
+                Käufe im App Store wickelt Apple ab (Apple Distribution
+                International Ltd., Hollyhill Industrial Estate, Hollyhill,
+                Cork, Irland); Zahlungsdaten erhalten wir nicht. Für die
+                Cloud-KI sendet die App den von Apple signierten Kaufbeleg Ihres
+                Pro-Abos an unseren Server. Wir prüfen ihn und können bei Apple
+                den aktuellen Status des Abos abfragen. Die Auswertungen je Tag
+                zählen wir unter der ursprünglichen Transaktionsnummer.
+              </li>
+              <li>
+                Ein Abo von der Website schalten Sie in der App mit Ihrer
+                E-Mail-Adresse frei: Wir senden Ihnen einen sechsstelligen Code
+                per E-Mail. Den Code und die Zähler gegen Missbrauch speichern
+                wir nur als Hashwerte und mit Ablaufzeit. Nach Eingabe des Codes
+                erhält die App einen signierten Nachweis, der höchstens eine
+                Woche gilt und regelmäßig erneuert wird.
+              </li>
+              <li>
+                Die Cloud-KI der App funktioniert wie
+                <a href="#cloud-ki">oben beschrieben</a>. Sie startet nur, wenn
+                Sie sie antippen. Die KI-Auswertung auf dem iPhone nutzt das
+                Modell von Apple auf Ihrem Gerät und überträgt nichts.
+              </li>
+              <li>
+                Für die Nutzungsstatistik verwendet die App Google Analytics für
+                Firebase (Google Ireland Limited, Gordon House, Barrow Street,
+                Dublin 4, Irland). Erfasst werden eine zufällige Kennung der
+                App-Installation, geöffnete Bildschirme und genutzte Funktionen,
+                Anzahlen wie die der Nachrichten und Teilnehmer, Käufe sowie
+                Angaben zu Gerät, Betriebssystem, Sprache und ungefährem
+                Standort. Inhalte oder Namen aus Ihren Chats werden nicht
+                erfasst, und die App nutzt keine Werbe-ID. Die Daten können an
+                die Google LLC in den USA übermittelt werden. Sie können die
+                Statistik jederzeit in der App unter „Einstellungen“ mit dem
+                Schalter „Anonyme Nutzung teilen“ abschalten.
+              </li>
+            </ul>
+            <p>
+              Rechtsgrundlage für Käufe, Freischaltung und Cloud-KI: Art. 6 Abs.
+              1 lit. b DSGVO.
+            </p>
+
             <h3>SSL-Verschlüsselung</h3>
             <p>
               Um die Sicherheit Ihrer Daten bei der Übertragung zu schützen,
