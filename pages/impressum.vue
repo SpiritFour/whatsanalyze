@@ -1337,7 +1337,10 @@
               Antwortzeiten), die gewählte Sprache, Ihre Frage an die KI und,
               falls Sie ihn angeben, Ihr Hintergrund zum Chat; Frage,
               Hintergrund und Nachrichten an den KI-Coach werden auf dieselbe
-              Weise anonymisiert. Die Auszüge können trotzdem Angaben enthalten,
+              Weise anonymisiert. Hat die Website zu einem gespeicherten Chat
+              schon Auswertungen, werden auch kurze Erkenntnisse daraus
+              mitgesendet, ebenso anonymisiert; Sie können sie unter „Deine
+              Chats“ entfernen. Die Auszüge können trotzdem Angaben enthalten,
               die Rückschlüsse auf Personen zulassen, etwa Namen weiterer
               Personen, Orte oder Ereignisse, die im Chat erwähnt werden.
             </p>
