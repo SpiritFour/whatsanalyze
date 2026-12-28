@@ -992,6 +992,11 @@ export const analyticsTools = {
     });
   },
 
+  /** A page's video was started or watched to its end, once each per visit. */
+  video(toolName: string, step: "play" | "end") {
+    trackEvent("tool_video", { tool_name: toolName, step });
+  },
+
   ctaClick(
     toolName: string,
     ctaType:

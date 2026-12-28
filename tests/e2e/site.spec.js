@@ -536,6 +536,28 @@ test.describe("the analyzer", () => {
     });
   }
 
+  test("plays the court video on the English page only", async ({ page }) => {
+    await page.goto("/tools/court-evidence");
+    const video = page.locator(".court-video video");
+    await expect(video).toHaveAttribute("preload", "none");
+    const file = await page.request.get(await video.getAttribute("src"));
+    expect(file.headers()["content-type"]).toBe("video/mp4");
+
+    // Playing again after a pause is still one view.
+    await expect(async () => {
+      for (const event of ["play", "play", "ended"])
+        await video.dispatchEvent(event);
+      const steps = (await gaEvents(page))
+        .filter(({ name }) => name === "tool_video")
+        .map(({ params }) => params.step);
+      expect(steps).toEqual(["play", "end"]);
+    }).toPass();
+
+    await page.goto("/de/tools/court-evidence");
+    await expect(page.locator("#dropzone-slot")).toBeVisible();
+    await expect(video).toHaveCount(0);
+  });
+
   // The PDF can only show what the export contains: say so before anyone pays.
   test("tells a court buyer which media the export is missing", async ({
     page,
