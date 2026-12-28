@@ -590,7 +590,8 @@ export default {
       "運営はフランスの会社です。チャットは同社のサーバーに送られ、最新のレポートから7日以内に削除されます。口コミと料金、無料で使えるWhatsAnalyzeも紹介します。",
     heroTitle:
       "What Brandon Thinksはチャットを自社サーバーで読みます。私たちはあなたのスマホで、無料で読めます。",
-    heroSubtitle: "会話を続けているのは誰かが分かります。",
+    heroSubtitle:
+      "無料の代替手段：AIがWhatsAppのチャットから雰囲気、一人ひとりの役割、努力の偏りを読み取ります。レポートごとの料金はかかりません。",
     heroCta: "無料のAI分析を試す",
     heroNote: "端末内の無料AI · クラウドAIに届くのは匿名化された抜粋だけ",
     compareEyebrow: "比較",

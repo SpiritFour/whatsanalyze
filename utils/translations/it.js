@@ -2299,7 +2299,8 @@ export default {
       "Lo gestisce una società francese. La chat va sui suoi server e viene eliminata entro 7 giorni dall'ultimo report. Recensioni, prezzo e alternativa gratis.",
     heroTitle:
       "What Brandon Thinks legge la tua chat sui suoi server. Noi possiamo leggerla sul tuo telefono, gratis.",
-    heroSubtitle: "Scopri chi tiene viva la conversazione.",
+    heroSubtitle:
+      "Un'alternativa gratuita: l'IA legge nella tua chat WhatsApp l'atmosfera, il ruolo di ciascuno e chi si impegna di più, senza pagare a report.",
     heroCta: "Prova l'analisi IA gratuita",
     heroNote:
       "IA gratuita sul tuo dispositivo · L'IA nel cloud riceve solo estratti anonimizzati",

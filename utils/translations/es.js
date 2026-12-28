@@ -595,7 +595,8 @@ export default {
       "Lo gestiona una empresa francesa. Tu chat va a sus servidores y se borra en los 7 días tras tu último informe. Opiniones, precio y WhatsAnalyze, la alternativa gratis.",
     heroTitle:
       "What Brandon Thinks lee tu chat en sus servidores. Nosotros podemos leerlo en tu móvil, gratis.",
-    heroSubtitle: "Descubre quién mantiene viva la conversación.",
+    heroSubtitle:
+      "Una alternativa gratis: la IA lee en tu chat de WhatsApp el ambiente, el papel de cada persona y quién pone más esfuerzo, sin pagar por informe.",
     heroCta: "Probar el análisis con IA gratis",
     heroNote:
       "IA gratis en tu dispositivo · La IA en la nube solo recibe extractos anonimizados",

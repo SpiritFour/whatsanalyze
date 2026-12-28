@@ -598,7 +598,8 @@ export default {
       "Von einer französischen Firma. Dein Chat geht auf ihre Server und wird binnen 7 Tagen nach dem letzten Bericht gelöscht. Bewertungen, Preis, Gratis-Alternative.",
     heroTitle:
       "What Brandon Thinks liest deinen Chat auf seinen Servern. Wir können ihn auf deinem Handy lesen, kostenlos.",
-    heroSubtitle: "Sieh, wer das Gespräch am Laufen hält.",
+    heroSubtitle:
+      "Kostenlose Alternative: KI liest aus deinem WhatsApp-Chat Stimmung, Rollen und Einsatz, ohne Preis pro Bericht.",
     heroCta: "Kostenlose KI-Analyse starten",
     heroNote:
       "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",

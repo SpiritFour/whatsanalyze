@@ -2300,7 +2300,8 @@ export default {
       "Uma empresa francesa opera o site. A conversa vai para os servidores dela e é apagada até 7 dias após o último relatório. Avaliações, preço e alternativa grátis.",
     heroTitle:
       "O What Brandon Thinks lê sua conversa nos servidores dele. Nós podemos ler no seu celular, de graça.",
-    heroSubtitle: "Veja quem mantém a conversa viva.",
+    heroSubtitle:
+      "Alternativa grátis: a IA lê na sua conversa do WhatsApp o ambiente, os papéis e quem se esforça mais, sem pagar por relatório.",
     heroCta: "Experimentar a análise com IA grátis",
     heroNote:
       "IA grátis no seu dispositivo · A IA na nuvem só recebe trechos anonimizados",

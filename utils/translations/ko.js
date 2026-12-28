@@ -582,7 +582,8 @@ export default {
       "프랑스 회사가 운영해요. 채팅은 그 회사 서버로 전송되고 마지막 리포트 후 7일 안에 삭제돼요. 후기와 가격, 무료 대안 WhatsAnalyze도 확인해 보세요.",
     heroTitle:
       "What Brandon Thinks는 채팅을 자기 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽을 수 있어요.",
-    heroSubtitle: "누가 대화를 이어 가는지 확인해 보세요.",
+    heroSubtitle:
+      "무료 대안: AI가 WhatsApp 채팅에서 분위기, 각 사람의 역할, 누가 더 노력하는지 읽어 드려요. 리포트마다 돈을 내지 않아도 돼요.",
     heroCta: "무료 AI 분석 해 보기",
     heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     compareEyebrow: "한눈에 비교",

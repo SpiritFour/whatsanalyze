@@ -554,7 +554,8 @@ export default {
       "由一家法國公司經營。你的聊天會傳到它的伺服器，並在最新一份報告後 7 天內刪除。一次看懂評價、價格，以及免費替代方案 WhatsAnalyze。",
     heroTitle:
       "What Brandon Thinks 在自己的伺服器上讀取你的聊天。我們可以在你的手機上讀取，而且免費。",
-    heroSubtitle: "看看是誰讓對話一直延續。",
+    heroSubtitle:
+      "免費替代方案：AI 從你的 WhatsApp 聊天解讀整體氛圍、每個人的角色，以及誰比較用心，不需要按份付費。",
     heroCta: "試用免費 AI 分析",
     heroNote: "你裝置上的免費 AI · 雲端 AI 只會收到匿名化的摘錄",
     compareEyebrow: "並排比較",
