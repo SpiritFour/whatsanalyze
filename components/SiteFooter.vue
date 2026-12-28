@@ -25,7 +25,7 @@
             <img
               alt="WhatsAnalyze logo"
               class="site-footer__logo"
-              src="~/assets/whatsanalyze-logo-white.png"
+              src="/whatsanalyze.svg"
             />
             <span class="site-footer__wordmark">WhatsAnalyze</span>
           </NuxtLink>

@@ -196,8 +196,9 @@ export default defineNuxtConfig({
         { property: "og:image:height", content: "630" },
       ],
       link: [
-        { rel: "icon", href: "/favicon.ico" },
-        { rel: "apple-touch-icon", href: "/favicon.ico" },
+        { rel: "icon", href: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
         // Without it Chrome finds no manifest, offers no installation, and
         // WhatsAnalyze never appears in Android's share sheet
         // (manifest.share_target below).
@@ -370,31 +371,20 @@ export default defineNuxtConfig({
       lang: "en",
       // Chrome installs an app only with a 192 px and a 512 px PNG icon; with
       // the favicon alone there was no installation and so no share target.
-      icons: [
+      icons: [192, 512].flatMap((size) => [
         {
-          src: "/favicon.ico",
-          sizes: "any",
-          type: "image/x-icon",
-        },
-        {
-          src: "/icon-192.png",
-          sizes: "192x192",
+          src: `/icon-${size}.png?v=2`,
+          sizes: `${size}x${size}`,
           type: "image/png",
           purpose: "any",
         },
         {
-          src: "/icon-512.png",
-          sizes: "512x512",
-          type: "image/png",
-          purpose: "any",
-        },
-        {
-          src: "/icon-512.png",
-          sizes: "512x512",
+          src: `/icon-maskable-${size}.png`,
+          sizes: `${size}x${size}`,
           type: "image/png",
           purpose: "maskable",
         },
-      ],
+      ]),
       share_target: {
         action: "/pwa-results/?share-target=1",
         method: "POST",
@@ -427,6 +417,7 @@ export default defineNuxtConfig({
       // these; manifestTransforms keeps only the two pages' payloads.)
       globPatterns: [
         "_nuxt/**/*.{js,css}",
+        "whatsanalyze.svg",
         "index.html",
         "pwa-results/index.html",
       ],

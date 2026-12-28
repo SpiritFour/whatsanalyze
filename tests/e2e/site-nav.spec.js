@@ -81,3 +81,45 @@ test("the product bar is the same on every page, with the current one marked", a
     }
   }
 });
+
+test("the 30px header chart keeps all 18 squares sharp at 1x", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const logo = page.locator(".site-header__logo");
+  await expect(logo).toHaveCSS("height", "30px");
+  await expect(logo).toHaveCSS("width", "30px");
+
+  // Test the actual header raster. A correct SVG path can still leave
+  // half-painted pixels or different widths when scaled down to 30px.
+  const png = await logo.screenshot();
+  const rows = await page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + data;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    return Array.from({ length: image.height }, (_, y) => {
+      const row = ctx.getImageData(0, y, image.width, 1).data;
+      let pixels = "";
+      for (let x = 0; x < row.length; x += 4) {
+        pixels += row[x] === 255 ? "." : row[x] < 32 ? "#" : "?";
+      }
+      return pixels;
+    });
+  }, png.toString("base64"));
+
+  // Every dark run is three pixels wide. Each tier lasts three rows.
+  expect(rows.join("")).not.toContain("?");
+  const tiers = rows.filter((row) => row.includes("#"));
+  expect(tiers).toEqual(
+    ["..#..", "#.#.#", "#.###", "#####", "#####"].flatMap((tier) => {
+      const row = tier
+        .split("")
+        .map((pixel) => pixel.repeat(3))
+        .join(".");
+      return Array(3).fill("......" + row + ".....");
+    }),
+  );
+});

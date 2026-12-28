@@ -5,7 +5,7 @@
         <img
           alt="WhatsAnalyze logo"
           class="site-header__logo"
-          src="~/assets/whatsanalyze-logo-white.png"
+          src="/whatsanalyze.svg"
         />
         <span class="site-header__wordmark">WhatsAnalyze</span>
       </NuxtLink>
