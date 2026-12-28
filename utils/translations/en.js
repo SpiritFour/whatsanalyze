@@ -593,7 +593,8 @@ export default {
       "A French company runs it. Your chat goes to its servers and is deleted within 7 days of your last report. Reviews, price and WhatsAnalyze, a free alternative.",
     heroTitle:
       "What Brandon Thinks reads your chat on its servers. Ours can read it on your phone, for free.",
-    heroSubtitle: "See who keeps the conversation going.",
+    heroSubtitle:
+      "A free alternative: AI reads your WhatsApp chat for the vibe, each person's role and who puts in the effort, without paying per report.",
     heroCta: "Try the free AI analysis",
     heroNote: "Free on-device AI · Cloud AI only gets anonymized excerpts",
     compareEyebrow: "Side by side",

@@ -2332,7 +2332,8 @@ export default {
       "Une société française le gère. Votre conversation va sur ses serveurs et est supprimée dans les 7 jours après votre dernier rapport. Avis, prix et alternative gratuite.",
     heroTitle:
       "What Brandon Thinks lit votre conversation sur ses serveurs. Nous pouvons la lire sur votre téléphone, gratuitement.",
-    heroSubtitle: "Voyez qui fait vivre la conversation.",
+    heroSubtitle:
+      "Alternative gratuite : l'IA lit l'ambiance, le rôle de chacun et les efforts dans votre conversation WhatsApp, sans payer par rapport.",
     heroCta: "Essayer l'analyse IA gratuite",
     heroNote:
       "IA gratuite sur ton appareil · L'IA cloud ne reçoit que des extraits anonymisés",
