@@ -339,8 +339,8 @@ import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
-import { parseChatFile, useSharedChat } from "~/composables/useChatTool";
-import { loadUpload, mediaForSelection } from "~/utils/uploadStore";
+import { useSharedChat } from "~/composables/useChatTool";
+import { withKeptMedia } from "~/composables/useKeptMedia";
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
 import HomeFeatures from "~/components/landing/HomeFeatures.vue";
@@ -562,7 +562,7 @@ export default {
         );
       await this.showChat(
         needsMedia && !sharedChat.sample
-          ? await this.withKeptMedia(sharedChat)
+          ? await withKeptMedia(sharedChat)
           : sharedChat,
         { scroll: this.$route.hash === "#results" },
       );
@@ -575,7 +575,7 @@ export default {
       if (savedSession && savedSession.messages?.length > 0) {
         try {
           await this.showChat(
-            await this.withKeptMedia({
+            await withKeptMedia({
               messages: savedSession.messages,
               attachments: savedSession.attachments || [],
               source: savedSession.source || null,
@@ -671,49 +671,12 @@ export default {
       this.$refs.upload?.focus({ preventScroll: true });
       scrollToSettled("#dropzone-slot", { offset: 80 });
     },
-    /**
-     * A chat restored after a full page load (a reload, the way back from
-     * Stripe) has its messages but not its photos and voice messages. The
-     * export kept for the tab (FileHandler) has them, if it is this chat's.
-     */
-    async withKeptMedia(restored) {
-      const kept = await loadUpload();
-      if (kept?.selection) {
-        const attachments = mediaForSelection(
-          kept.selection,
-          restored.messages,
-          restored.source,
-        );
-        return attachments
-          ? {
-              ...restored,
-              attachments,
-              messenger:
-                restored.messenger ?? kept.selection.messenger ?? "signal",
-            }
-          : restored;
-      }
-      const file = kept?.file;
-      if (!file) return restored;
-      const sources = restored.chat?.sources ?? [restored.source];
-      const same = sources.some(
-        (source) => source?.name === file.name && source?.size === file.size,
-      );
-      if (!same) return restored;
-      try {
-        const { attachments } = await parseChatFile(file);
-        return { ...restored, attachments };
-      } catch (err) {
-        console.warn("Could not read the kept export:", err);
-        return restored;
-      }
-    },
     /** The saved chat this tab had open, back on screen. */
     async restoreSaved() {
       const saved = await this.library.restoreActive();
       if (!saved) return false;
       try {
-        await this.showChat(await this.withKeptMedia(saved));
+        await this.showChat(await withKeptMedia(saved));
         return true;
       } catch (err) {
         console.error("Could not restore the saved chat:", err);
@@ -727,7 +690,7 @@ export default {
       this.nextStop = null;
       this.newChat = false;
       await this.showChat(saved, { scroll: true });
-      const restored = await this.withKeptMedia(saved);
+      const restored = await withKeptMedia(saved);
       // A different chat may have opened while the archive was being read.
       if (this.messages === toRaw(saved.messages)) {
         this.attachments = restored.attachments;

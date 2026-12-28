@@ -598,7 +598,8 @@ export default {
       "Von einer französischen Firma. Dein Chat geht auf ihre Server und wird binnen 7 Tagen nach dem letzten Bericht gelöscht. Bewertungen, Preis, Gratis-Alternative.",
     heroTitle:
       "What Brandon Thinks liest deinen Chat auf seinen Servern. Wir können ihn auf deinem Handy lesen, kostenlos.",
-    heroSubtitle: "Sieh, wer das Gespräch am Laufen hält.",
+    heroSubtitle:
+      "Kostenlose Alternative: KI liest aus deinem WhatsApp-Chat Stimmung, Rollen und Einsatz, ohne Preis pro Bericht.",
     heroCta: "Kostenlose KI-Analyse starten",
     heroNote:
       "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
@@ -1676,7 +1677,85 @@ export default {
       "Damit die Antwort als deine geschrieben wird. Bleibt nur auf diesem Gerät.",
     skip: "Überspringen",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "Dieser Chat ist auf diesem Gerät nicht gespeichert. Lade ihn noch einmal hoch, um die Ergebnisse zu sehen.",
+    seoTitle: "Deine Chats",
+    lead: "1 Chat, auf diesem Gerät gespeichert | {n} Chats, auf diesem Gerät gespeichert",
+    leftOff: "Hier warst du zuletzt",
+    continue: "Weiter",
+    messages: "{count} Nachrichten",
+    chipReadings: "1 Auswertung | {n} Auswertungen",
+    chipQuestions: "1 Frage | {n} Fragen",
+    chipPictures: "1 Bild | {n} Bilder",
+    chipPdfs: "1 PDF | {n} PDFs",
+    addTitle: "Chat hinzufügen",
+    addText:
+      "Lege einen Chat-Export ab. Er wird wie jeder Upload auf diesem Gerät gespeichert.",
+    storage: "Speicher und Datenschutz",
+    empty:
+      "Auf diesem Gerät ist noch kein Chat gespeichert. Lade einen hoch, dann erscheint er hier.",
+    youAre: "Du bist {name}",
+    askTitle: "Frag deinen Chat",
+    askText: "Deine Frage öffnet die KI-Auswertung dieses Chats.",
+    askLabel: "Deine Frage",
+    askPlaceholder: "Wann haben wir …",
+    askButton: "Fragen",
+    tileReading: "KI-Auswertung",
+    tileReadingLatest: "Zuletzt am {date}",
+    tileReadingNone: "Lass die KI diesen Chat lesen",
+    tileStats: "Zahlen",
+    tileStatsText: "Diagramme und Statistiken",
+    tilePdf: "PDF",
+    tilePdfText: "Der Chat als Dokument",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "Dein Jahr als Story",
+    everything: "Alles bisher",
+    everythingText: "Öffne alles davon wieder.",
+    undated: "Ohne Datum",
+    itemFirstUpload: "Erster Upload",
+    itemUpload: "Neuer Export",
+    itemUploadTitle: "{count} Nachrichten, {range}",
+    itemReading: "Auswertung",
+    itemCoach: "Frage",
+    itemCoachMore:
+      "1 weitere Frage in diesem Gespräch | {n} weitere Fragen in diesem Gespräch",
+    itemPicture: "Bild zum Teilen",
+    itemPictureTitle: "Das Bild zu deiner Auswertung",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} erstellt",
+    itemPdf: "PDF",
+    itemCourt: "Gerichtsdokument",
+    itemVisa: "Visumsdokument",
+    itemPdfPreview: "Kostenlose Vorschau, {range}",
+    itemPdfFull: "Vollständiges PDF, {range}",
+    itemVoice: "Sprachnachrichten",
+    itemVoiceTitle: "Als Text ausgeschrieben",
+    itemReplyTitle: "Antworthilfe aus dem ganzen Chat",
+    known: "Was wir bisher wissen",
+    knownText:
+      "Wird bei jeder Cloud-Antwort und jeder Cloud-Analyse zu diesem Chat mitgeschickt, anonymisiert wie der Chat. Du kannst es korrigieren oder entfernen.",
+    knownEmpty:
+      "Noch nichts. Was eine KI-Analyse über diesen Chat herausfindet, steht dann hier.",
+    knownManage: "Verwalten",
+    knownDone: "Fertig",
+    knownFromReading: "Aus der Analyse vom {date}",
+    knownByYou: "Von dir hinzugefügt",
+    knownRemove: "Entfernen",
+    knownEdit: "Diese Erkenntnis korrigieren",
+  },
+  chatUpdate: {
+    title: "Das ist dein Chat mit {name}",
+    text: "{count} neue Nachricht seit dem {date}. | {count} neue Nachrichten seit dem {date}.",
+    kept: "Deine Auswertungen, Gespräche und Bilder bleiben.",
+    renamed:
+      "„{name}“ heißt im gespeicherten Chat „{saved}“: dieselbe Person, sie behält diesen Namen.",
+    update: "{name} aktualisieren",
+    separate: "Als eigenen Chat behalten",
+  },
   library: {
+    toResults: "Alle Ergebnisse",
     saved: "Auf diesem Gerät gespeichert",
     dontKeep: "Nicht behalten",
     notKept: "Nicht auf diesem Gerät gespeichert",
@@ -1701,7 +1780,6 @@ export default {
     runOnChat: "Für deinen Chat mit {name} ausprobieren",
     runOnGroup: "Für {name} ausprobieren",
     offerNote: "Auf diesem Gerät gespeichert · kein neuer Upload",
-    headerButton: "Deine Chats auf diesem Gerät",
     panelTitle: "Auf diesem Gerät gespeichert",
     panelIntro:
       "Deine Chats bleiben in diesem Browser, damit du ohne neuen Upload zu ihnen zurückkommen kannst. Sie verlassen dieses Gerät nie und werden nie auf unseren Servern gespeichert.",
@@ -1963,6 +2041,11 @@ export default {
     lockedButton: "Vollständigen Bericht freischalten",
     cloudConsent:
       "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
+    cloudConsentKnown:
+      "Was frühere Analysen dieses Chats ergeben haben, wird mitgeschickt, genauso anonymisiert. Unter „Deine Chats“ kannst du alles davon entfernen.",
+    builtOn:
+      "Baut auf 1 Erkenntnis aus früheren Analysen auf | Baut auf {n} Erkenntnissen aus früheren Analysen auf",
+    coachSentKnown: "Erkenntnisse aus früheren Analysen, mitgeschickt:",
     previewToggle: "Genau ansehen, was die Cloud-KI bekommen würde",
     previewText:
       "Das ist alles, was gesendet wird. Die echten Namen werden erst auf deinem Gerät wieder eingesetzt, wenn die Antwort da ist.",

@@ -53,6 +53,19 @@
       <p v-if="coverageText" class="report-coverage mono-label">
         {{ coverageText }}
       </p>
+      <!-- What it was told from earlier readings of the same chat -->
+      <details
+        v-if="builtOn?.length"
+        class="report-built"
+        data-testid="reading-built-on"
+      >
+        <summary class="mono-label">
+          {{ t("toolsAi.builtOn", builtOn.length) }}
+        </summary>
+        <ul>
+          <li v-for="fact in builtOn" :key="fact">{{ fact }}</li>
+        </ul>
+      </details>
     </div>
     <!-- Nothing was asked: asking comes after what the chat is about -->
     <slot v-if="!insights.answer" name="coach" :written="written" />
@@ -418,6 +431,8 @@ const props = defineProps<{
   failed?: "retry" | "limit" | "refused" | null;
   /** The cover's share icon shares the reading (emits share). */
   shareable?: boolean;
+  /** The earlier findings this reading was sent with, if any. */
+  builtOn?: string[];
 }>();
 const emit = defineEmits<{
   /** A quote tapped: open the chat at this message. */
@@ -673,6 +688,21 @@ const coverageText = computed(() => {
 .report-coverage {
   font-size: 0.78rem !important;
   color: rgba(29, 29, 31, 0.55);
+}
+.report-built {
+  font-size: 0.88rem;
+  color: rgba(29, 29, 31, 0.7);
+
+  summary {
+    font-size: 0.78rem !important;
+    cursor: pointer;
+  }
+
+  ul {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+  }
 }
 .report-summary p {
   font-size: 1.1rem;

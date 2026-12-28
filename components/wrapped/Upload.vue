@@ -45,7 +45,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, shallowRef, watch } from "vue";
+import { onMounted, ref, shallowRef, watch } from "vue";
 import {
   messengerQuery,
   type getSupportedMessenger,
@@ -262,6 +262,16 @@ const box = ref<{ chooseFile: () => void } | null>(null);
 // For the page: the cards next to the box open the sample too, and the
 // button further down opens the upload as the box's own does.
 defineExpose({ openSample, openUpload: () => box.value?.chooseFile() });
+
+// ?chat=<id>, from the hub (pages/chats.vue): that saved chat's Wrapped,
+// under the same rules as picking it in the box.
+const route = useRoute();
+onMounted(async () => {
+  const id = route.query.chat;
+  if (typeof id !== "string") return;
+  const opened = await library.open(id, { source: "hub" });
+  if (opened) await openSaved(opened);
+});
 
 /**
  * Saved on this device by default, like every upload. The story above came

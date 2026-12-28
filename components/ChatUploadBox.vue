@@ -215,6 +215,7 @@
     <!-- The chats saved on this device, to open without a new upload -->
     <ClientOnly v-if="!flowOnly">
       <LibraryChats
+        v-if="savedChats"
         in-box
         :source="librarySource || surface"
         :exclude="excludeChatId"
@@ -286,6 +287,8 @@ const props = withDefaults(
     flowStart?: 1 | 2 | 3;
     /** Why the flow opened, for analytics (upload_flow, export_help). */
     flowTrigger?: "make_yours";
+    /** Off where the page lists the saved chats itself (the hub). */
+    savedChats?: boolean;
   }>(),
   {
     inputId: "",
@@ -306,6 +309,7 @@ const props = withDefaults(
     flowOnly: false,
     flowStart: 1,
     flowTrigger: undefined,
+    savedChats: true,
   },
 );
 
