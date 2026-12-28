@@ -10,11 +10,23 @@ chart='M5 10h2v2H5z M5 13h2v2H5z M5 16h2v2H5z M5 19h2v2H5z
     M14 13h2v2H14z M14 16h2v2H14z M14 19h2v2H14z
     M17 10h2v2H17z M17 13h2v2H17z M17 16h2v2H17z M17 19h2v2H17z'
 
-# Keep the original site image's aspect ratio, six-pixel inset and 496px
-# white field. The cutouts show the page background through the chart.
+# Keep the original intrinsic ratio for layout. Snap the shared chart to
+# the pixel grid instead of shrinking the old 507 x 508 bitmap coordinates.
+# A 1440-unit canvas gives 60 units per pixel at 24px, 48 at 30px.
+# Offset the grid so all 18 cutouts round alike at common display scales.
 cat > static/whatsanalyze.svg <<EOF_MARK
-<svg xmlns="http://www.w3.org/2000/svg" width="507" height="508" viewBox="0 0 507 508">
-  <path fill="white" fill-rule="evenodd" transform="translate(6 6) scale(20.666667)" d="M0 0H24V24H0Z
+<svg xmlns="http://www.w3.org/2000/svg" width="507" height="508" viewBox="0 0 1440 1440" shape-rendering="crispEdges">
+  <style>
+    /* Four pixels between centers in the 28px footer and 30px header.
+       The SVG viewport is the image size, independent of page width. */
+    @media (min-width: 27px) {
+      path { transform: translate(-78px, -108px) scale(68.57); }
+    }
+    @media (min-width: 29px) {
+      path { transform: translate(-36px, -68px) scale(64); }
+    }
+  </style>
+  <path fill="white" fill-rule="evenodd" transform="translate(-18 -21) scale(62)" d="M0 0H24V24H0Z
     $chart"/>
 </svg>
 EOF_MARK
