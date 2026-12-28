@@ -1,0 +1,1 @@
+import{t as e}from"./HD3DLA_C.js";import{o as t}from"./sS11l61Q.js";var n=()=>e(`seasonal-questions`,()=>t());export{n as t};
