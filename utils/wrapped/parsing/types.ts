@@ -90,6 +90,7 @@ export type RoleId =
   | "machineGun"
   | "interrogator"
   | "comedian"
+  | "goodMorning"
   | "paparazzi";
 
 export type Chronotype =

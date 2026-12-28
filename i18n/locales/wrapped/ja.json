@@ -653,6 +653,10 @@
             "title": "笑いの効果音",
             "line": "メッセージの {value}% で笑っています。"
           },
+          "goodMorning": {
+            "title": "おはよう大臣",
+            "line": "「おはよう」を {value} 回。雨の日も晴れの日も。"
+          },
           "paparazzi": {
             "title": "パパラッチ",
             "line": "写真、動画、ボイスメッセージが {value}%。"

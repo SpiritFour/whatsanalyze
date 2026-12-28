@@ -653,6 +653,10 @@
             "title": "The Laugh Track",
             "line": "Laughs in {value}% of messages."
           },
+          "goodMorning": {
+            "title": "The Good Morning Minister",
+            "line": "{value} good mornings sent. Rain or shine."
+          },
           "paparazzi": {
             "title": "The Paparazzi",
             "line": "{value}% photos, videos and voice notes."

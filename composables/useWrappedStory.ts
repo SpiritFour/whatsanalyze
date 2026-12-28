@@ -42,6 +42,7 @@ export const ROLE_EMOJI: Record<RoleId, string> = {
   machineGun: "🔥",
   interrogator: "🕵️",
   comedian: "😂",
+  goodMorning: "🌅",
   paparazzi: "📸",
 };
 

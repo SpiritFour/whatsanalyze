@@ -118,6 +118,7 @@ const ROLE_WORDS: Record<RoleId, string> = {
   machineGun: "rapid-fire texter sending many tiny messages",
   interrogator: "curious one asking endless questions",
   comedian: "comedian who makes everyone laugh",
+  goodMorning: "cheerful one who greets everyone at sunrise",
   paparazzi: "photographer sharing every moment",
 };
 

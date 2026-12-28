@@ -653,6 +653,10 @@
             "title": "Der Lachflash",
             "line": "Lacht in {value} % der Nachrichten."
           },
+          "goodMorning": {
+            "title": "Der Guten-Morgen-Dienst",
+            "line": "{value}-mal „Guten Morgen“ geschickt. Bei jedem Wetter."
+          },
           "paparazzi": {
             "title": "Team Paparazzi",
             "line": "{value} % Fotos, Videos und Sprachnachrichten."
