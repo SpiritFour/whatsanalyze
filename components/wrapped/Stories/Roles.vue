@@ -6,7 +6,10 @@
   >
     <div
       class="role-list"
-      :class="{ 'role-list--compact': cast.length > 2 }"
+      :class="{
+        'role-list--compact': cast.length > 2,
+        'role-list--grid': cast.length > 4,
+      }"
       data-testid="roles"
     >
       <div
@@ -63,8 +66,10 @@ const isSample = computed(() => context?.isSample.value ?? false);
 const card = useWrappedCard("roles");
 
 const cast = computed(() =>
-  // The reader first, so they are never one of the people left off.
-  meFirst(people.value.filter((person) => person.role)).slice(0, 4),
+  // The reader first, so they are never one of the people left off. Everyone
+  // the story names gets theirs: in a group, the card is passed around by
+  // the people who are on it.
+  meFirst(people.value.filter((person) => person.role)),
 );
 </script>
 
@@ -133,5 +138,47 @@ const cast = computed(() =>
 
 .role-list--compact .role__line {
   font-size: 0.72rem;
+}
+
+/* Five to eight people: two columns of tiles, the emoji in the corner. */
+.role-list--grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  max-width: 21rem;
+}
+
+.role-list--grid .role {
+  position: relative;
+  align-items: flex-start;
+  padding: 0.5rem 0.65rem;
+}
+
+.role-list--grid .role__emoji {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  font-size: 1.25rem;
+}
+
+.role-list--grid .role__name {
+  padding-right: 1.6rem;
+  font-size: 0.62rem;
+}
+
+.role-list--grid .role__title {
+  padding-right: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.role-list--grid .role__line {
+  font-size: 0.64rem;
+}
+
+/* A short screen keeps the titles and lets the punchlines go. */
+@media (max-height: 700px) {
+  .role-list--grid .role__line {
+    display: none;
+  }
 }
 </style>
