@@ -536,26 +536,52 @@ test.describe("the analyzer", () => {
     });
   }
 
-  test("plays the court video on the English page only", async ({ page }) => {
-    await page.goto("/tools/court-evidence");
-    const video = page.locator(".court-video video");
-    await expect(video).toHaveAttribute("preload", "none");
-    const file = await page.request.get(await video.getAttribute("src"));
-    expect(file.headers()["content-type"]).toBe("video/mp4");
+  test("has the court video with captions in every language", async ({
+    page,
+  }) => {
+    // prettier-ignore
+    const locales = ["en", "de", "es", "fr", "he", "hi", "it", "ja", "ko", "pt", "zh-hant"];
+    for (const locale of locales) {
+      const path = locale === "en" ? "" : `/${locale}`;
+      const html = await page.request.get(`${path}/tools/court-evidence/`);
+      const file = `/video/court-evidence-${locale}`;
+      expect(await html.text()).toContain(`src="${file}.mp4"`);
+      for (const [end, type] of [
+        ["mp4", "video/mp4"],
+        ["webp", "image/webp"],
+      ]) {
+        const { "content-type": got } = (
+          await page.request.head(`${file}.${end}`)
+        ).headers();
+        expect(got, `${file}.${end}`).toBe(type);
+      }
+    }
+  });
 
-    // Playing again after a pause is still one view.
-    await expect(async () => {
-      for (const event of ["play", "play", "ended"])
-        await video.dispatchEvent(event);
-      const steps = (await gaEvents(page))
+  test("counts the court video once on screen, started and finished", async ({
+    page,
+  }) => {
+    const steps = async () =>
+      (await gaEvents(page))
         .filter(({ name }) => name === "tool_video")
         .map(({ params }) => params.step);
-      expect(steps).toEqual(["play", "end"]);
-    }).toPass();
-
     await page.goto("/de/tools/court-evidence");
     await expect(page.locator("#dropzone-slot")).toBeVisible();
-    await expect(video).toHaveCount(0);
+    const video = page.locator(".court-video video");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(page.locator(".court-video figcaption")).toContainText(
+      "KI-generiertes Video",
+    );
+    expect(await steps()).toEqual([]);
+
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(steps).toEqual(["view"]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await video.scrollIntoViewIfNeeded();
+    // Playing again after a pause is still one view.
+    for (const event of ["play", "play", "ended"])
+      await video.dispatchEvent(event);
+    await expect.poll(steps).toEqual(["view", "play", "end"]);
   });
 
   // The PDF can only show what the export contains: say so before anyone pays.

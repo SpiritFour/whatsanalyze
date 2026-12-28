@@ -471,6 +471,8 @@ export default {
     errorPortalFailed: "Failed to open customer portal.",
   },
   courtEvidence: {
+    videoLabel: "How a WhatsApp chat becomes a numbered PDF",
+    videoNote: "AI-generated video. The person is not real.",
     mediaNotLoaded:
       "Your media files are not loaded: the chat was restored from this browser session, which keeps only the messages. Drop the .zip export again so the exhibit index can include and hash them.",
     seoTitle: "WhatsApp Chat as Court Evidence: Numbered PDF with SHA-256",
