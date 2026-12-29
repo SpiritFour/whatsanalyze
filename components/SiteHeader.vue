@@ -312,6 +312,20 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+// One set of states for the bar and the phone's menu: a grey pill under the
+// pointer, a green one where you are, a green ring for the keyboard. Only
+// colours change, so nothing moves between them.
+$hover-fill: rgba($wa-ink-invert, 0.1);
+$current-fill: rgba($c-green-accent, 0.14);
+$current-fill-hover: rgba($c-green-accent, 0.22);
+
+@mixin focus-ring($offset) {
+  &:focus-visible {
+    outline: 2px solid $c-green-accent;
+    outline-offset: $offset;
+  }
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -397,7 +411,7 @@ watch(
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.6rem;
-  border-radius: $wa-radius-sm;
+  border-radius: $wa-radius-pill;
   font-size: 0.92rem;
   font-weight: 600;
   color: $wa-ink-invert-muted;
@@ -409,8 +423,10 @@ watch(
 
   &:hover {
     color: $wa-ink-invert;
-    background: $wa-surface-dark-raised;
+    background: $hover-fill;
   }
+
+  @include focus-ring(2px);
 
   &--product {
     color: $wa-ink-invert;
@@ -422,9 +438,14 @@ watch(
   }
 
   /* The product you are in: still a link, marked rather than hidden. */
-  &--current {
-    background: $wa-surface-dark-raised;
-    box-shadow: inset 0 -2px 0 $c-green-accent;
+  &--current,
+  &--current:hover {
+    color: $c-green-accent;
+    background: $current-fill;
+  }
+
+  &--current:hover {
+    background: $current-fill-hover;
   }
 }
 
@@ -555,9 +576,11 @@ watch(
   }
 
   &:hover {
-    background: $wa-surface-dark-raised;
+    background: $hover-fill;
     color: $wa-ink-invert;
   }
+
+  @include focus-ring(-2px);
 
   /* Secondary, so the two products stay the first thing in the panel. */
   &--support {
@@ -566,14 +589,19 @@ watch(
     color: $wa-ink-invert-faint;
   }
 
-  &--active {
+  &--active,
+  &--active:hover {
     color: $c-green-accent;
   }
 
-  &--current {
-    background: $wa-surface-dark-raised;
-    color: $wa-ink-invert;
-    box-shadow: inset 2px 0 0 $c-green-accent;
+  &--current,
+  &--current:hover {
+    background: $current-fill;
+    color: $c-green-accent;
+  }
+
+  &--current:hover {
+    background: $current-fill-hover;
   }
 }
 
