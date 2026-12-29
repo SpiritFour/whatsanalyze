@@ -322,8 +322,8 @@ async function askMe(
 }
 
 /**
- * A zip big with media is saved from its chat text alone: the library's
- * reader loads an archive whole, which a phone cannot do for gigabytes.
+ * A zip big with media is saved from its chat text alone: nobody should wait
+ * for gigabytes to be fingerprinted behind a story that needs none of it.
  */
 async function readableForLibrary(file: File): Promise<File | string> {
   if (!isZipFile(file) || file.size < WHOLE_ZIP_LIMIT) return file;

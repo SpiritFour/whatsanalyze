@@ -66,7 +66,8 @@ work on it.
 ## After the merge
 
 - "Build and Deploy" (`deployment-live.yml`) publishes the site, then
-  deploys the production functions when `functions/` changed.
+  deploys the production functions and Firestore rules. Every merge does,
+  so a run that failed is made good by the next one.
 - "Deploy to Firebase Hosting on merge" (`deployment-dev.yml`) does the
   same for the dev site and the dev project, so it mirrors production.
 - Check that both runs passed (`gh run list --branch main --limit 3`),

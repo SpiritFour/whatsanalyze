@@ -7,7 +7,6 @@ import {
   MAX_KNOWN_FACT_CHARS,
   MAX_KNOWN_FACTS,
   WHY_LABELS,
-  buildAnswerPrompt,
   buildCoachPrompt,
   buildNotesPrompt,
   buildPrompt,
@@ -86,13 +85,9 @@ test("the background goes with a question and who the reader is", () => {
   assert.match(system, /Write every field in German\./);
 });
 
-test("on device, the notes and the separate answer get it too", () => {
+test("on device, the notes get it too", () => {
   const ask = { question: "Why did it end?", background: BACKGROUND };
   assertBackground(buildNotesPrompt(digest, "part", 0, 2, ask).system);
-  assertBackground(
-    buildAnswerPrompt(digest, "en", ["note"], { ...ask, question: "Why?" })
-      .system,
-  );
 });
 
 test("no background, no mention of one", () => {
@@ -148,8 +143,7 @@ const cutAsk = {
 test("the report prompts never carry half an emoji", () => {
   const report = buildPrompt(cutDigest, "en", undefined, cutAsk);
   const notes = buildNotesPrompt(cutDigest, `part${HIGH}`, 0, 1, cutAsk);
-  const answer = buildAnswerPrompt(cutDigest, "en", [`note${LOW}`], cutAsk);
-  for (const { system, prompt } of [report, notes, answer]) {
+  for (const { system, prompt } of [report, notes]) {
     assert.ok(system.isWellFormed(), system);
     assert.ok(prompt.isWellFormed(), prompt);
   }
@@ -444,13 +438,6 @@ for (const [language, line] of Object.entries(NEW_LANGUAGES)) {
   test(`a reading in ${language} is asked for in that language`, () => {
     assert.ok(language in AI_LANGUAGES);
     assert.match(buildPrompt(digest, language).system, line);
-    const answer = buildAnswerPrompt(digest, language, undefined, {
-      question: "Who plans more?",
-    });
-    assert.match(
-      answer.system,
-      new RegExp(`Write the answer in ${escape(AI_LANGUAGES[language])}`),
-    );
     for (const kind of ["ask", "reply"]) {
       const { system } = buildCoachPrompt(digest, language, kind, [
         { role: "user", content: "Who plans more?" },
@@ -512,10 +499,6 @@ test("another version is asked to differ from the earlier ones, in the last mess
   );
   assert.match(paste.messages[0].content, /"""\nYes, happy to\.\n"""$/);
 });
-
-function escape(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
 
 test("every locale of the site is a language the AI writes in", async () => {
   const { readdir } = await import("node:fs/promises");

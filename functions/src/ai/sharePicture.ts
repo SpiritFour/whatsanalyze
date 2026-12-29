@@ -9,6 +9,7 @@ import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import { appCredentialSecrets, resolveCaller } from "./credentials";
 import { credentialFields } from "./analyzeChatAi";
+import { takeToday } from "./dailyCount";
 import {
   MAX_PICTURE_BYTES,
   PICTURE_DAYS,
@@ -48,7 +49,6 @@ const sharePicturesPerDay = defineInt("SHARE_PICTURES_PER_DAY", {
 });
 
 const pictures = () => db.collection("sharePictures");
-const today = () => new Date().toISOString().slice(0, 10);
 
 const allowedOrigins = () => [
   new URL(shareSiteUrl.value()).origin,
@@ -108,15 +108,13 @@ export const publishSharePicture = onCall(
     if (!target) throw new HttpsError("invalid-argument", "Malformed picture");
 
     // So the endpoint can't become free image hosting for a leaked login.
-    const usageRef = db.collection("sharePictureUsage").doc(caller.allowanceId);
-    const allowed = await db.runTransaction(async (tx) => {
-      const data = (await tx.get(usageRef)).data();
-      const used = data?.day === today() ? (data?.count ?? 0) : 0;
-      if (used >= sharePicturesPerDay.value()) return false;
-      tx.set(usageRef, { day: today(), count: used + 1 });
-      return true;
-    });
-    if (!allowed)
+    const { full } = await takeToday([
+      {
+        ref: db.collection("sharePictureUsage").doc(caller.allowanceId),
+        limit: sharePicturesPerDay.value(),
+      },
+    ]);
+    if (full !== -1)
       throw new HttpsError("resource-exhausted", "image_daily_limit");
 
     const id = parsed.data.id ?? randomBytes(16).toString("base64url");

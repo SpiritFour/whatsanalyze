@@ -4,7 +4,6 @@ import { HttpsError } from "firebase-functions/https";
 
 export const stripeSecretKey = defineSecret("STRIPE_SECRET_KEY");
 export const stripeWebhookSecret = defineSecret("STRIPE_WEBHOOK_SECRET");
-export const stripePublishableKey = defineString("STRIPE_PUBLISHABLE_KEY");
 export const proPriceId = defineString("PRO_PRICE_ID");
 export const oneTimePriceId = defineString("ONE_TIME_PRICE_ID");
 // Stripe coupon that turns the recurring PRO_PRICE_ID into the advertised

@@ -86,9 +86,6 @@ dependencies:
   date-fns:
     specifier: ^4.4.0
     version: 4.4.0
-  emoji-aware:
-    specifier: ^3.1.1
-    version: 3.1.1
   file-saver:
     specifier: ^2.0.5
     version: 2.0.5
@@ -137,9 +134,6 @@ dependencies:
   stopwords-en:
     specifier: ^0.3.0
     version: 0.3.0
-  uuid:
-    specifier: ^14.0.2
-    version: 14.0.2
   vue:
     specifier: 3.5.48
     version: 3.5.48(typescript@6.0.3)
@@ -188,7 +182,7 @@ devDependencies:
     specifier: ^6.2.7
     version: 6.2.7
   firebase-tools:
-    specifier: ^16.0.1
+    specifier: 16.0.1
     version: 16.0.1
   globals:
     specifier: ^17.12.0
@@ -9911,13 +9905,6 @@ packages:
     engines: {node: '>=12'}
     dev: true
 
-  /emoji-aware@3.1.1:
-    resolution: {integrity: sha512-smctATiFA/nxP3Anjj6yxsTCSo/mRaW2k92NCS4c9FhY7xlfQwXTiwxbmA5+M3aA6frALD5WyBF0kXVURfJ3jg==}
-    dependencies:
-      lodash.flattendeep: 4.4.0
-      parsimmon: 1.18.1
-    dev: false
-
   /emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
     dev: false
@@ -13409,10 +13396,6 @@ packages:
   /lodash.debounce@4.0.8:
     resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
 
-  /lodash.flattendeep@4.4.0:
-    resolution: {integrity: sha512-uHaJFihxmJcEX3kT4I23ABqKKalJ/zDrDg0lsFtc1h+3uw49SIJ5beyhx5ExVRti3AvKoOJngIj7xz3oylPdWQ==}
-    dev: false
-
   /lodash.includes@4.3.0:
     resolution: {integrity: sha512-W3Bx6mdkRTGtlJISOvVD/lbqjTlPPUDTMnlXZFnVwi9NKJ6tiAk6LVdlhZMm17VZisqhKcgzpO5Wz91PCt5b0w==}
     dev: true
@@ -15304,10 +15287,6 @@ packages:
   /parseurl@1.3.3:
     resolution: {integrity: sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==}
     engines: {node: '>= 0.8'}
-
-  /parsimmon@1.18.1:
-    resolution: {integrity: sha512-u7p959wLfGAhJpSDJVYXoyMCXWYwHia78HhRBWqk7AIbxdmlrfdp5wX0l3xv/iTSH5HvhN9K7o26hwwpgS5Nmw==}
-    dev: false
 
   /path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
@@ -18540,11 +18519,6 @@ packages:
     resolution: {integrity: sha512-1MLa5ouZiOmQzUbjbu9VmjLzn1QLXBhwpUa7kdLUQK+KQ5KA9I1vk5U4YHe/X2Ch7PYnJfWuWT+VbuxbGwljhw==}
     dependencies:
       base64-arraybuffer: 1.0.2
-    dev: false
-
-  /uuid@14.0.2:
-    resolution: {integrity: sha512-xZe/16rV4aa+HGSOCiY2YeLT1OybRLrrkL/Rqaq7p7GMVXjFh+6wN4oMYgjFmnSnhY8t6Xpdl2l9qmnHYuMHwQ==}
-    hasBin: true
     dev: false
 
   /v8-to-istanbul@9.3.0:

@@ -44,9 +44,7 @@ jobs:
       # for a week after a deploy replaces them
       # (scripts/keep-previous-assets.js). Read right
       # before the push, so two deploys only lose each other's files if they
-      # overlap here; a concurrency group would be worse: GitHub cancels a
-      # queued run when a third arrives, and deploy-functions would then skip
-      # that run's function changes.
+      # overlap here.
       - name: Keep earlier deploys' assets 🗃️
         run: |
           live="$RUNNER_TEMP/live-site"
@@ -70,7 +68,6 @@ jobs:
     uses: ./.github/workflows/deploy-functions.yml
     with:
       project: default
-      before: ${{ github.event.before }}
       wait_for_build_url: https://whatsanalyze.com/_nuxt/builds/latest.json
       build_id: ${{ needs.deploy-live.outputs.build_id }}
     secrets:

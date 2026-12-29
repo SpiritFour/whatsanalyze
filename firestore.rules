@@ -34,19 +34,11 @@ service cloud.firestore {
     }
 
     // "Email me when my free analysis is back" signups, mailed and deleted by
-    // the sendWrappedReminders function. Create-only, and notifyAt has to be
-    // within two days, so nobody can read the addresses back or park mail
-    // far in the future.
+    // the sendWrappedReminders function. Closed while the paywall that offers
+    // them is off (WRAPPED_PAYWALL_ENABLED, config/wrapped). Before opening it
+    // again, allow one signup per address, e.g. the address's hash as the id.
     match /wrappedReminders/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['email', 'locale', 'notifyAt'])
-                    && request.resource.data.email is string
-                    && request.resource.data.email.size() <= 254
-                    && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
-                    && request.resource.data.locale is string
-                    && request.resource.data.locale.size() <= 5
-                    && request.resource.data.notifyAt is timestamp
-                    && request.resource.data.notifyAt < request.time + duration.value(2, 'd');
-      allow read, update, delete: if false;
+      allow read, write: if false;
     }
 
     // Written by the Stripe webhook, read by verifySubscription. Both run in

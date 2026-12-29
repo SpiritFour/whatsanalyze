@@ -533,11 +533,7 @@ export default defineNuxtConfig({
 
   devServer: {
     host: "localhost",
-    https: local
-      ? {
-          key: fs.readFileSync(resolve("./localhost-key.pem")).toString(),
-          cert: fs.readFileSync(resolve("./localhost.pem")).toString(),
-        }
-      : false,
+    // Nuxt makes its own certificate for localhost.
+    https: local,
   },
 });

@@ -47,9 +47,6 @@ jobs:
 
   functions:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: functions
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,9 +54,18 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: functions/package-lock.json
-      - run: npm ci
-      - run: npm run build
-      - run: npm test
+      # The Firestore emulator needs Java 25.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm --prefix functions ci
+      - run: npm --prefix functions run build
+      # In the emulator: without it, the tests of refunds, the webhook, the
+      # daily limits and firestore.rules skip themselves.
+      - run: >-
+          npx -y firebase-tools@16.0.1 emulators:exec --project demo-refunds
+          --only firestore 'npm --prefix functions test'
 
   build:
     runs-on: ubuntu-latest
