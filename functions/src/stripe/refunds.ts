@@ -6,15 +6,20 @@ import { endWithPeriod } from "./yearThenMonthly";
 
 /** Whoever got their money back isn't charged again when the period ends. */
 async function stopRenewal(stripe: Stripe, id: string) {
-  const subscription = await stripe.subscriptions.retrieve(id);
-  if (
-    subscription.status === "canceled" ||
-    subscription.status === "incomplete_expired" ||
-    subscription.cancel_at_period_end ||
-    subscription.cancel_at
-  )
-    return;
-  await endWithPeriod(stripe, subscription);
+  const stop = async () => {
+    const subscription = await stripe.subscriptions.retrieve(id);
+    if (
+      subscription.status === "canceled" ||
+      subscription.status === "incomplete_expired" ||
+      subscription.cancel_at_period_end ||
+      subscription.cancel_at
+    )
+      return;
+    await endWithPeriod(stripe, subscription);
+  };
+  // Stripe sends refund.created and refund.updated together, and refuses to
+  // release a yearly plan's schedule twice. Whoever comes second looks again.
+  await stop().catch(stop);
 }
 
 /**

@@ -72,6 +72,29 @@ test("a full refund stops the renewal once, scheduled or not", async (t) => {
   }
 });
 
+test("two events at once both succeed on a yearly plan", async (t) => {
+  const f = managedSale();
+  const mirror = mirrorOf(t, f);
+  f.plan.schedule = "sub_sched_year";
+  const refund = refundSale(f);
+  // Both have read the schedule before either releases it.
+  const { retrieve } = f.stripe.subscriptions;
+  let reads = 0;
+  let bothRead;
+  const both = new Promise((done) => (bothRead = done));
+  f.stripe.subscriptions.retrieve = async (id) => {
+    const subscription = await retrieve(id);
+    if (++reads === 2) bothRead();
+    await both;
+    return subscription;
+  };
+  await Promise.all([receive(f, refund), receive(f, { ...refund })]);
+  assert.ok(reads > 2);
+  assert.equal(mirror.refunded, true);
+  assert.equal(f.plan.schedule, null);
+  assert.equal(f.plan.cancel_at_period_end, true);
+});
+
 test("a subscription that already ends is left alone", async (t) => {
   for (const change of [
     { status: "canceled" },
