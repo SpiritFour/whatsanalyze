@@ -4,14 +4,14 @@
   <LandingSection
     id="ai-video"
     theme="white"
-    title="What would you ask your chat?"
+    title="Understand them. And yourself."
   >
     <LazyLandingVideo
       hydrate-on-visible
-      src="/video/ask-your-chat-en.mp4"
-      poster="/video/ask-your-chat-en.webp"
-      label="Emma can't ask Leo tonight what his message means, so she asks their chat"
-      note="AI-generated video. Emma and Leo are not real."
+      src="/video/your-context-en.mp4"
+      poster="/video/your-context-en.webp"
+      label="How to really understand someone, and yourself, with your chats: AI reads Leo's chat with Emma"
+      note="AI-generated video. Emma and Leo are not real, and their chat is made up."
       tool-name="ai"
       :arm="arm"
     />
