@@ -27,6 +27,7 @@ import { paidUntil, periodEnd } from "./paidUntil";
 import { continueMonthly, endWithPeriod } from "./yearThenMonthly";
 import { handleWarning } from "../fraud/warnings";
 import { reconcileRefund } from "../fraud/outcomes";
+import { handleRefund, refundedBeforeDelivery } from "./refunds";
 import {
   ITEM_FULL_PDF,
   subscriptionItem,
@@ -86,8 +87,10 @@ export const stripeWebhook = onRequest(
         event.type === "refund.updated" ||
         event.type === "refund.failed"
       ) {
-        if (!event.account && !event.context)
+        if (!event.account && !event.context) {
           await reconcileRefund(stripe, event.data.object, event.livemode);
+          await handleRefund(stripe, event.data.object, event.livemode);
+        }
       }
     } catch {
       // Retry the event without logging Stripe errors or payment identifiers.
@@ -361,6 +364,9 @@ export async function handleInvoiceForSubscription(
   if (customer) {
     const plan = invoicePlan(invoice);
     if (!(await persistCustomer(customer, plan, invoice))) return;
+    // Refunded already: it replaces no other plan, doesn't go on by the month
+    // and there is no access to write about.
+    if (await refundedBeforeDelivery(getStripe(), invoice)) return;
     if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
       await endOtherSubscriptions(customer);
     }

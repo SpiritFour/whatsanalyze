@@ -29,7 +29,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | --- | --- |
 | `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md` |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | writes `subscriptions`, mails and reports purchases to GA4, and handles [early fraud warnings and refund outcomes](stripe-early-fraud-warnings.md) |
+| `stripeWebhook` | writes `subscriptions`, mails and reports purchases to GA4, and handles [refunds](#refunds) and [early fraud warnings](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
@@ -62,6 +62,31 @@ When a mail can't be sent, the Cloud Monitoring alert "✉️ App mail failed"
 emails within minutes, at most once an hour. `scripts/mail-failed-alert.sh`
 creates it. To resend a failed mail, add a new `mail` doc with the old one's
 fields minus `delivery`: `sendQueuedMail` only fires on create.
+
+## Refunds
+
+A full refund of the invoice a subscription is currently open on sets
+`refunded` on its `subscriptions` document, which ends the access. It doesn't
+matter who made it: we in the Dashboard, Link's support under
+[Managed Payments](stripe-managed-payments.md), or our
+[automatic fraud refund](stripe-early-fraud-warnings.md)
+(`functions/src/stripe/refunds.ts`, `functions/src/fraud/outcomes.ts`).
+
+- `stripeWebhook` needs `refund.created`, `refund.updated` and
+  `refund.failed`. For each it asks Stripe which refunds of that payment
+  succeeded, so repeated and late events change nothing.
+- Access ends once the succeeded refunds add up to the amount paid. A partial
+  refund, or one of an older invoice, changes nothing.
+- A refund that fails later gives the access back.
+- The full refund also stops the renewal: the subscription ends with its
+  period at Stripe. That happens once per refund, so a customer who resumes
+  stays resumed, and a refund that fails later doesn't start the renewal
+  again. Automatic fraud refunds never touch the subscription.
+- The login, the cloud AI and the iOS app's unlock read the document each
+  time. A browser that is already signed in keeps its local features until the
+  stored `expiresAt`.
+- A one-time PDF has no such document, so a refund by hand changes nothing
+  there.
 
 ## PayPal
 

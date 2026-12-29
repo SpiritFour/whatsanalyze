@@ -33,6 +33,8 @@ checklist and the date live in the private `whatsanalyze-internal` repo.
   - A yearly plan still gets its schedule (`yearThenMonthly.ts`): one year,
     then the monthly price. Stripe keeps the subscription in Managed
     Payments.
+  - A full refund ends the access and the renewal, whoever made it: us, or
+    Link's support.
   - [Early fraud warnings](stripe-early-fraud-warnings.md) never refund a
     Managed Payments sale automatically. They go to review, because Stripe
     handles fraud there.
@@ -56,12 +58,15 @@ The builder sets none of them, and a test guards that.
 
 | Value | Effect |
 | --- | --- |
-| `off` (default, also when unset) | direct sales, as before |
+| `off` (default) | direct sales, as before |
 | `on` or `true` | every new checkout goes through Managed Payments |
 | an ISO 8601 timestamp with seconds and a time zone, e.g. `2027-01-01T00:00:00+01:00` | direct until that instant, Managed Payments after |
 
 A typo or any other value means `off`. To roll back, set `off` and redeploy
 the functions.
+
+Keep the line in both files, also for `off`: the deploy runs without prompts
+and fails when a param has no value there.
 
 The switch affects only new checkouts. Stripe can't move an existing
 subscription into Managed Payments
@@ -95,7 +100,8 @@ From Stripe's docs
   the account's own receipt settings.
 - **Statement descriptor:** `LINK.COM* <descriptor>`.
 - **Refunds:** still possible in the Dashboard and the API. Stripe may also
-  refund eligible customer requests on its own.
+  refund eligible customer requests on its own. Either way a full refund
+  [ends the access it paid for and the renewal](firebase-and-payments.md#refunds).
 - **Disputes:** Stripe answers them.
 - **Subscriptions:** customers can manage them at link.com. The Customer
   Portal (`createCustomerPortal`) keeps working.
