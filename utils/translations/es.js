@@ -1102,7 +1102,45 @@ export default {
   says: "dice",
   about: "Sobre nosotras",
   impressumLanguageNote:
-    "El aviso legal y la política de privacidad que siguen son los originales alemanes jurídicamente vinculantes, tal y como exige la ley alemana. Las condiciones de uso están en inglés.",
+    "El aviso legal, las condiciones de compra y suscripción, la información sobre el desistimiento y la política de privacidad son los originales alemanes jurídicamente vinculantes. Tras el texto alemán de las condiciones de compra y del desistimiento hay una traducción al inglés. Las demás condiciones de uso están en inglés.",
+  withdrawal: {
+    button: "Desistir del contrato aquí",
+    title: "Desistir del contrato",
+    metaDescription:
+      "¿Has comprado Pro, Ultra o un PDF y has cambiado de idea? Desiste del contrato en línea en un plazo de 14 días. Recibirás un acuse de recibo por correo.",
+    intro:
+      "Tienes 14 días desde la compra para desistir, sin dar ningún motivo. Rellena el formulario y confírmalo. Recibirás enseguida un acuse de recibo por correo.",
+    nameLabel: "Tu nombre",
+    emailLabel: "Correo electrónico para el acuse de recibo",
+    emailHint: "Mejor el que usaste para pagar, así encontramos tu compra.",
+    purchaseLabel: "¿Qué compraste?",
+    pdf: "Exportación en PDF",
+    pdfNote:
+      "Si antes de pagar aceptaste que el PDF se entregara de inmediato, el derecho de desistimiento terminó con ello. Aun así puedes enviar el formulario: revisamos cada caso.",
+    referenceLabel: "ID de suscripción o fecha de compra (opcional)",
+    referenceHint:
+      "El ID empieza por «sub_» y está en tu correo de confirmación.",
+    next: "Continuar",
+    reviewTitle: "Revisa y confirma",
+    change: "Cambiar algo",
+    confirm: "Confirmar desistimiento",
+    sending: "Enviando…",
+    doneTitle: "Hemos recibido tu desistimiento",
+    doneText: "Recibido el {time}. Enviamos un acuse de recibo a {email}.",
+    doneNext:
+      "Revisaremos tu compra y te responderemos por correo. Si te corresponde un reembolso, lo recibirás en un plazo de 14 días por el mismo medio con el que pagaste.",
+    error:
+      "No ha funcionado. Inténtalo de nuevo o envía tu desistimiento por correo a {email}. Es igual de válido.",
+    cancelNote:
+      "¿Solo quieres evitar el próximo cobro? Entonces cancela tu suscripción. Conservas el acceso hasta el final del periodo pagado.",
+    cancelLink: "Ir a tu suscripción",
+    infoLink: "Leer la información sobre el desistimiento",
+  },
+  checkoutConsent: {
+    missing: "Marca esta casilla para continuar.",
+    withdrawalInfo: "Información sobre el desistimiento",
+    terms: "Condiciones de compra",
+  },
   aboutPoints:
     "Somos un grupo de <b>amigos de la universidad</b>. Como hace poco todos dejamos WhatsApp y queríamos analizar cómo evolucionaron los chats a lo largo de los años. <br /> <br /> Como <b>estudiantes de Informática</b> son paranoicos y piensan que pueden hacer todo mejor, naturalmente queríamos construir una solución nosotros mismos, donde <b>ningún dato personal</b> se comparta o se haga público.",
   pdfCustomizeTitle: "¿Quieres otro estilo?",

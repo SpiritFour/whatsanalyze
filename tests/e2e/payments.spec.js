@@ -16,6 +16,7 @@ const {
   stubCallable,
   stubStripeCheckout,
   test,
+  tickConsent,
 } = require("./fixtures");
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
 
@@ -25,6 +26,7 @@ const startOneTimeCheckout = async (page) => {
     .getByRole("button", { name: "Download full chat PDF" })
     .first()
     .click();
+  await tickConsent(page, "pdf");
   await page.getByRole("button", { name: "Buy Now" }).click();
   await page.waitForURL("https://checkout.stripe.test/**");
 };
@@ -86,6 +88,7 @@ test.describe("buying the full PDF once", () => {
       .first()
       .click();
     await expect(page.getByText("Unlock the full PDF")).toBeVisible();
+    await tickConsent(page, "pdf");
     await page.getByRole("button", { name: /Buy Now \(€7\.99\)/i }).click();
 
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
@@ -317,6 +320,7 @@ test.describe("starting a subscription", () => {
     const checkout = await stubStripeCheckout(page);
 
     await page.goto("/wrapped");
+    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
 
     await expect(page).toHaveURL(/^https:\/\/checkout\.stripe\.test\//);
@@ -336,6 +340,7 @@ test.describe("starting a subscription", () => {
     const checkout = await stubStripeCheckout(page);
 
     await page.goto("/wrapped");
+    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     await expect(page).toHaveURL(/^https:\/\/checkout\.stripe\.test\//);
 
@@ -390,9 +395,10 @@ test.describe("starting a subscription", () => {
     expect(viewed).toEqual(
       expect.arrayContaining(["full_chat_pdf", "pro_subscription"]),
     );
+    await tickConsent(page);
     await subscribe.click();
 
-    // One tap to Stripe, as for the one-time payment; /subscribe only
+    // Straight to Stripe, as for the one-time payment; /subscribe only
     // confirms it on the way back to this page.
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
     const payload = checkout[0].postDataJSON().data;
@@ -437,6 +443,7 @@ test.describe("starting a subscription", () => {
       .getByRole("button", { name: /Download full chat PDF/i })
       .first()
       .click();
+    await tickConsent(page);
     await page.locator("[data-pdf-subscribe]").click();
     await page.waitForURL(STRIPE_CHECKOUT);
 
@@ -472,6 +479,7 @@ test.describe("starting a subscription", () => {
     await analyzeChat(page);
     await page.getByRole("link", { name: "Subscribe Now" }).click();
     await expect(page.getByTestId("from-pdf")).toBeVisible();
+    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     await page.waitForURL(STRIPE_CHECKOUT);
 
@@ -503,6 +511,7 @@ test.describe("starting a subscription", () => {
     // Not from the PDF section: straight to the subscription page.
     await page.goto("/subscribe?from=%2F");
     await expect(page.getByTestId("from-pdf")).toHaveCount(0);
+    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     await page.waitForURL(STRIPE_CHECKOUT);
 
@@ -523,6 +532,7 @@ test.describe("starting a subscription", () => {
     const checkout = await stubStripeCheckout(page);
 
     await page.goto("/subscribe");
+    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
 
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
@@ -642,6 +652,7 @@ test.describe("the subscribe page sells the AI", () => {
 
     // Paying still takes them back to the reading afterwards.
     const checkout = await stubStripeCheckout(page);
+    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     await expect(page).toHaveURL(/^https:\/\/checkout\.stripe\.test\//);
     expect(checkout[0].postDataJSON().data.successUrl).toContain(

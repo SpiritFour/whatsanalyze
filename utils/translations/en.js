@@ -1092,7 +1092,45 @@ export default {
   says: "says",
   about: "About us",
   impressumLanguageNote:
-    "The imprint and the privacy policy below are the legally binding German originals, as German law requires. The terms of service are in English.",
+    "The imprint, the terms for purchases and subscriptions, the withdrawal information and the privacy policy are the legally binding German originals. English translations of the purchase terms and the withdrawal information follow the German text. The other terms of service are in English.",
+  withdrawal: {
+    button: "Withdraw from contract here",
+    title: "Withdraw from your contract",
+    metaDescription:
+      "Bought Pro, Ultra or a PDF and changed your mind? Withdraw from the contract online within 14 days. You get a receipt by email.",
+    intro:
+      "You have 14 days from the purchase to withdraw, without giving a reason. Fill in the form and confirm it. You get a receipt by email right away.",
+    nameLabel: "Your name",
+    emailLabel: "Email address for the receipt",
+    emailHint: "Best the one you paid with, so we find your purchase.",
+    purchaseLabel: "What did you buy?",
+    pdf: "PDF export",
+    pdfNote:
+      "If you agreed before paying that the PDF is provided right away, the right of withdrawal ended with that. You can still send the form: we check every case.",
+    referenceLabel: "Subscription ID or date of purchase (optional)",
+    referenceHint:
+      "The ID starts with “sub_” and is in your confirmation email.",
+    next: "Continue",
+    reviewTitle: "Check and confirm",
+    change: "Change something",
+    confirm: "Confirm withdrawal",
+    sending: "Sending…",
+    doneTitle: "We received your withdrawal",
+    doneText: "Received on {time}. We're sending a receipt to {email}.",
+    doneNext:
+      "We'll check your purchase and get back to you by email. If money is due back to you, you get it within 14 days, the way you paid.",
+    error:
+      "That didn't work. Try again, or send your withdrawal by email to {email}. That counts just the same.",
+    cancelNote:
+      "Only want to stop the next payment? Then cancel your subscription. You keep access until the end of the period you paid for.",
+    cancelLink: "Go to your subscription",
+    infoLink: "Read the withdrawal information",
+  },
+  checkoutConsent: {
+    missing: "Please tick this box to continue.",
+    withdrawalInfo: "Withdrawal information",
+    terms: "Purchase terms",
+  },
   aboutPoints:
     "We are a group of <b>university friends</b>. We recently all left WhatsApp and wanted to analyze how our chats had evolved over the years. <br /> <br /> As <b>Computer Science students</b> we are paranoid and think we can do everything better, so we naturally wanted to build a solution ourselves, where <b>no personal data</b> is shared or made public.",
   exampleGraphSubtitle1:

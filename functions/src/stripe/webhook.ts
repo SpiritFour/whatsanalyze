@@ -15,6 +15,7 @@ import {
 import {
   Customer,
   SubscriptionBilling,
+  sendPdfConfirmationEmail,
   sendSubscriptionConfirmationEmail,
 } from "../mail";
 import { db } from "../firebase";
@@ -130,6 +131,9 @@ export const stripeWebhook = onRequest(
             metadata: session.metadata,
             billingReason: "one_time",
           });
+          if (sendConfirmationEmail.value()) {
+            await sendPdfConfirmationEmail(session);
+          }
         }
       }
     }
@@ -177,16 +181,15 @@ async function reportPurchase({
 }
 
 /**
- * Renewals carry the GA identifiers on the subscription, not on the invoice,
- * because the checkout session they came from is long gone.
+ * What the checkout pinned to the subscription. Stripe only copies it onto the
+ * invoice for some billing reasons, so when the `wanted` key isn't there, ask
+ * the subscription itself.
  */
-async function reportInvoicePurchase(invoice: Stripe.Invoice) {
+async function subscriptionMetadata(invoice: Stripe.Invoice, wanted: string) {
   const subscriptionDetails = invoice.parent?.subscription_details;
-  let metadata = subscriptionDetails?.metadata;
+  const metadata = subscriptionDetails?.metadata;
 
-  // Stripe only copies the subscription's metadata onto the invoice for some
-  // billing reasons, so fall back to asking the subscription itself.
-  if (!metadata?.ga_client_id && subscriptionDetails?.subscription) {
+  if (!metadata?.[wanted] && subscriptionDetails?.subscription) {
     const subscriptionId =
       typeof subscriptionDetails.subscription === "string"
         ? subscriptionDetails.subscription
@@ -194,12 +197,19 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
     try {
       const subscription =
         await getStripe().subscriptions.retrieve(subscriptionId);
-      metadata = subscription.metadata;
+      return subscription.metadata;
     } catch (err) {
-      logger.warn("Could not read GA ids off the subscription", err);
+      logger.warn("Could not read the subscription's metadata", err);
     }
   }
+  return metadata;
+}
 
+/**
+ * Renewals carry the GA identifiers on the subscription, not on the invoice,
+ * because the checkout session they came from is long gone.
+ */
+async function reportInvoicePurchase(invoice: Stripe.Invoice) {
   await reportPurchase({
     transactionId: invoice.id ?? null,
     // What the customer actually paid, so the intro month reports as the
@@ -210,7 +220,7 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
       invoicePlan(invoice),
       isYearlyPrice(invoicePrice(invoice)),
     ),
-    metadata,
+    metadata: await subscriptionMetadata(invoice, "ga_client_id"),
     billingReason: invoiceBillingReason(invoice.billing_reason),
   });
 }
@@ -367,7 +377,12 @@ export async function handleInvoiceForSubscription(
     });
     if (sendSubscriptionConfirmationMail) {
       // Send subscription confirmation email
-      await sendSubscriptionConfirmationEmail(customer, billing);
+      await sendSubscriptionConfirmationEmail(
+        customer,
+        billing,
+        plan,
+        await subscriptionMetadata(invoice, "consent"),
+      );
     }
   } else {
     logger.warn("Was not able to extract customer from invoice.");

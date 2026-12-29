@@ -63,6 +63,12 @@
         </button>
       </template>
       <template v-else>
+        <CheckoutConsent
+          ref="consentBox"
+          kind="subscription"
+          source="wrapped_ai_cards"
+          class="ai-cards__consent"
+        />
         <button
           type="button"
           class="ai-cards__btn"
@@ -102,6 +108,7 @@
 
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import CheckoutConsent from "~/components/CheckoutConsent.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { proPriceLine } from "~/utils/pricing";
@@ -140,15 +147,19 @@ const create = () => {
 
 const isStarting = ref(false);
 const failed = ref(false);
+const consentBox = ref<InstanceType<typeof CheckoutConsent> | null>(null);
 /** Straight to Stripe's page; paid, Wrapped's own page welcomes them. */
 const buy = async () => {
   if (isStarting.value) return;
+  const consent = consentBox.value?.read();
+  if (!consent) return;
   isStarting.value = true;
   failed.value = false;
   try {
     await goToCheckout({
       checkoutType: "subscription",
       source: "wrapped_ai_cards",
+      consent,
       fetchUrl: fetchWrappedCheckoutUrl,
     });
   } catch (err) {
@@ -185,6 +196,10 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.75rem;
   text-align: center;
+}
+
+.ai-cards__consent {
+  max-width: 22rem;
 }
 
 .ai-cards__btn {

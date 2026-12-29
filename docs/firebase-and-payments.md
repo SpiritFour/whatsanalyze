@@ -27,11 +27,12 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 
 | Function | What it does |
 | --- | --- |
-| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time |
+| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time, and notes in its metadata what the buyer agreed to (see [Consent and withdrawal](#consent-and-withdrawal)) |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | writes `subscriptions`, mails and reports purchases to GA4, and handles [early fraud warnings and refund outcomes](stripe-early-fraud-warnings.md) |
+| `stripeWebhook` | writes `subscriptions`, mails the confirmation of a subscription or a PDF, reports purchases to GA4, and handles [early fraud warnings and refund outcomes](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
+| `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
 | `analyzeChatAi`, `coachChatAi`, `getAiAllowance` | the cloud AI, for the site and the iOS app (website login, App Store Pro, or the app's web entitlement token) |
 | `requestAppUnlockCode`, `verifyAppUnlockCode`, `refreshAppEntitlement` | the iOS app's "Already Pro on the web?": email code → entitlement token, see `docs/ios-app-pro.md` |
@@ -52,7 +53,8 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `fraudSettings/current` | an administrator | [early warning policy](stripe-early-fraud-warnings.md) for automatic refunds, absent for alerts only |
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
-| `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
+| `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived; no browser can read or write it |
+| `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
 | `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
@@ -62,6 +64,24 @@ When a mail can't be sent, the Cloud Monitoring alert "✉️ App mail failed"
 emails within minutes, at most once an hour. `scripts/mail-failed-alert.sh`
 creates it. To resend a failed mail, add a new `mail` doc with the old one's
 fields minus `delivery`: `sendQueuedMail` only fires on create.
+
+## Consent and withdrawal
+
+- **Before every checkout** the buyer ticks `components/CheckoutConsent.vue`.
+  `goToCheckout` (`utils/subscription.ts`) takes no checkout without what its
+  `read()` returned. The words are in `functions/src/legal/checkoutConsent.ts`,
+  in every language, and the site and the mails both use them from there.
+- **Stripe's metadata** keeps `consent`, `consent_at`, `consent_locale` and
+  `consent_version`. When you change the words, raise `CONSENT_VERSION`.
+- **The confirmation mail** repeats what was agreed to and has the withdrawal
+  information (`functions/src/legal/withdrawalInfo.ts`), the same text as
+  `/impressum/#widerruf`.
+- **`/withdrawal`** is linked from the footer of every page. A withdrawal is
+  answered by a person: find the purchase in Stripe, cancel or refund there,
+  and answer the note in the support mailbox, which goes to the customer.
+- `WITHDRAWALS_PER_IP`, `WITHDRAWALS_PER_EMAIL` and `WITHDRAWALS_DAILY_LIMIT`
+  limit the form. Above them, or when the function can't be reached, the page
+  offers a ready-made email to us instead.
 
 ## PayPal
 

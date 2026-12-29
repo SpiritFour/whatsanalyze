@@ -302,6 +302,13 @@ const stubStripeCheckout = async (page, url = STRIPE_CHECKOUT) => {
   return calls;
 };
 
+/**
+ * Tick the box above a buy button (components/CheckoutConsent.vue): no
+ * checkout starts without it. `scope` is the page or the card it is in.
+ */
+const tickConsent = (scope, kind = "subscription") =>
+  scope.locator(`[data-checkout-consent="${kind}"] input`).first().check();
+
 /** What Stripe reports for a checkout the buyer completed. */
 const paidSession = {
   mode: "payment",
@@ -514,4 +521,5 @@ module.exports = {
   stubShareStore,
   stubStripeCheckout,
   test,
+  tickConsent,
 };

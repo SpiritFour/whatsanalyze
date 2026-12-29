@@ -121,6 +121,12 @@
             </li>
           </ul>
 
+          <CheckoutConsent
+            ref="consentBox"
+            kind="subscription"
+            source="subscription_ad"
+            class="mb-4 text-gray-100"
+          />
           <button
             class="w-full inline-flex items-center justify-center rounded-xl bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-green-700 transition disabled:opacity-60 disabled:cursor-wait"
             type="button"
@@ -149,11 +155,13 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import CheckoutConsent from "~/components/CheckoutConsent.vue";
 import { fetchWrappedCheckoutUrl, goToCheckout } from "~/utils/subscription";
 import { INTRO_PRICE, SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 
 const isStarting = ref(false);
 const checkoutError = ref("");
+const consentBox = ref<InstanceType<typeof CheckoutConsent> | null>(null);
 const { t, tm, locale } = useI18n();
 
 const freePrice = computed(() => formatPrice(0, locale.value));
@@ -172,6 +180,8 @@ const proFeatures = computed(
 const startSubscription = async () => {
   if (isStarting.value) return;
   checkoutError.value = "";
+  const consent = consentBox.value?.read();
+  if (!consent) return;
 
   try {
     isStarting.value = true;
@@ -179,6 +189,7 @@ const startSubscription = async () => {
     await goToCheckout({
       checkoutType: "subscription",
       source: "subscription_ad",
+      consent,
       fetchUrl: fetchWrappedCheckoutUrl,
     });
   } catch (err: any) {

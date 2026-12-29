@@ -385,6 +385,31 @@ export const analyticsEcommerce = {
     trackEvent("begin_checkout", params, [item]);
   },
 
+  /**
+   * A buy button was tapped, with or without the box above it ticked
+   * (components/CheckoutConsent.vue). Only "given" goes on to begin_checkout;
+   * many "missing" means the box is overlooked.
+   */
+  checkoutConsent(options: {
+    checkoutType: "subscription" | "one_time";
+    source: string;
+    outcome: "given" | "missing";
+  }) {
+    trackEvent("checkout_consent", {
+      checkout_type: options.checkoutType,
+      origin: options.source,
+      outcome: options.outcome,
+    });
+  },
+
+  /**
+   * The withdrawal form (/withdrawal) past its first step: filled in, sent,
+   * or not sent and why. Never what was typed.
+   */
+  withdrawalForm(step: "review" | "sent" | "failed", reason?: string) {
+    trackEvent("withdrawal_form", { step, reason: reason?.slice(0, 60) });
+  },
+
   // No `purchase` here on purpose. It is sent from the Stripe webhook
   // (`functions/src/analytics/measurementProtocol.ts`), which sees every
   // paid cent plus the renewals no browser is around for. GA4 does not

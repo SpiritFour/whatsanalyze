@@ -4,6 +4,7 @@ import {
   getAnalyticsIds,
   type AnalyticsItem,
 } from "~/composables/useAnalytics";
+import type { CheckoutConsent } from "~/functions/src/legal/checkoutConsent";
 import { currentCheckoutDevice } from "~/utils/checkoutDevice";
 
 /**
@@ -67,6 +68,8 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   yearly?: boolean;
   email?: string;
   subscriptionId?: string;
+  /** What was ticked before paying; the confirmation mail repeats it. */
+  consent?: CheckoutConsent;
 }): Promise<string | undefined> => {
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
@@ -91,6 +94,7 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
     subscriptionId: options?.subscriptionId,
     successUrl: options?.successUrl,
     cancelUrl: options?.cancelUrl,
+    consent: options?.consent,
     // Sent along so the webhook can attribute the sale it reports. This is the
     // last moment the browser and the payment are in the same place.
     // The device category goes along too, so Stripe's own numbers can be
@@ -115,6 +119,7 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
  */
 export const fetchWrappedCheckoutUrl = async (
   sourcePage?: string,
+  consent?: CheckoutConsent,
 ): Promise<string | undefined> => {
   const localePath = useLocalePath();
   const { origin } = window.location;
@@ -125,6 +130,7 @@ export const fetchWrappedCheckoutUrl = async (
     )}?session_id={CHECKOUT_SESSION_ID}`,
     cancelUrl: `${origin}${localePath("/wrapped/subscription/canceled")}`,
     sourcePage,
+    consent,
   });
 };
 
@@ -135,12 +141,14 @@ export const fetchOneTimeCheckoutUrl = async (options?: {
   successUrl?: string;
   cancelUrl?: string;
   sourcePage?: string;
+  consent?: CheckoutConsent;
 }): Promise<string | undefined> => {
   return fetchSubscriptionCheckoutUrl({
     mode: "payment",
     successUrl: options?.successUrl,
     cancelUrl: options?.cancelUrl,
     sourcePage: options?.sourcePage,
+    consent: options?.consent,
   });
 };
 
@@ -149,19 +157,25 @@ export const fetchOneTimeCheckoutUrl = async (options?: {
  * Stripe page and goes there in this tab, recording how long that took or
  * why it failed. Throws when no page came back, for the caller to say so.
  * `sourcePage` defaults to the current page; `fetchUrl` gets it as a
- * canonical path, to hand on to the checkout session.
+ * canonical path, and the consent, to hand on to the checkout session.
+ * `consent` is what CheckoutConsent's `read()` gave: no checkout without it.
  */
 export const goToCheckout = async ({
   checkoutType,
   source,
   sourcePage,
+  consent,
   fetchUrl,
   item,
 }: {
   checkoutType: "subscription" | "one_time";
   source: string;
   sourcePage?: string;
-  fetchUrl: (_sourcePage: string) => Promise<string | undefined>;
+  consent: CheckoutConsent;
+  fetchUrl: (
+    _sourcePage: string,
+    _consent: CheckoutConsent,
+  ) => Promise<string | undefined>;
   /** What begin_checkout reports, when it isn't Pro or the PDF. */
   item?: AnalyticsItem;
 }): Promise<void> => {
@@ -175,7 +189,7 @@ export const goToCheckout = async ({
   const device = currentCheckoutDevice();
   const started = performance.now();
   try {
-    const url = await fetchUrl(page);
+    const url = await fetchUrl(page, consent);
     if (!url) throw new Error("no-url");
     analyticsEcommerce.checkoutRedirect({
       checkoutType,

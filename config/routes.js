@@ -60,6 +60,7 @@ export const localizedPages = [
   "tools/voice-message-transcription",
   "what-brandon-thinks-alternative",
   "what-brandon-thinks-promo-code",
+  "withdrawal",
   "wrapped",
   "wrapped/results",
   "wrapped/subscription/success",

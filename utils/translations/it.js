@@ -703,7 +703,45 @@ export default {
   says: "dice",
   about: "Chi siamo",
   impressumLanguageNote:
-    "L'informativa legale e la privacy policy qui sotto sono gli originali tedeschi giuridicamente vincolanti, come richiesto dalla legge tedesca. I termini di servizio sono in inglese.",
+    "Le note legali, le condizioni per acquisti e abbonamenti, le informazioni sul recesso e l'informativa sulla privacy sono gli originali tedeschi giuridicamente vincolanti. Dopo il testo tedesco delle condizioni di acquisto e del recesso c'è una traduzione in inglese. Gli altri termini di servizio sono in inglese.",
+  withdrawal: {
+    button: "Recedere dal contratto qui",
+    title: "Recedere dal contratto",
+    metaDescription:
+      "Hai acquistato Pro, Ultra o un PDF e hai cambiato idea? Recedi dal contratto online entro 14 giorni. Ricevi una conferma via email.",
+    intro:
+      "Hai 14 giorni dall'acquisto per recedere, senza indicare un motivo. Compila il modulo e confermalo. Ricevi subito una conferma di ricezione via email.",
+    nameLabel: "Il tuo nome",
+    emailLabel: "Indirizzo email per la conferma",
+    emailHint: "Meglio quello usato per pagare, così troviamo il tuo acquisto.",
+    purchaseLabel: "Che cosa hai acquistato?",
+    pdf: "Esportazione in PDF",
+    pdfNote:
+      "Se prima di pagare hai accettato che il PDF fosse fornito subito, il diritto di recesso è terminato in quel momento. Puoi comunque inviare il modulo: verifichiamo ogni caso.",
+    referenceLabel: "ID abbonamento o data di acquisto (facoltativo)",
+    referenceHint:
+      "L'ID inizia con “sub_” e si trova nella tua email di conferma.",
+    next: "Continua",
+    reviewTitle: "Controlla e conferma",
+    change: "Modifica qualcosa",
+    confirm: "Conferma recesso",
+    sending: "Invio in corso…",
+    doneTitle: "Abbiamo ricevuto il tuo recesso",
+    doneText: "Ricevuto il {time}. Stiamo inviando una conferma a {email}.",
+    doneNext:
+      "Controlliamo il tuo acquisto e ti rispondiamo via email. Se ti spetta un rimborso, lo ricevi entro 14 giorni con lo stesso metodo di pagamento che hai usato.",
+    error:
+      "Non ha funzionato. Riprova o invia il tuo recesso via email a {email}. Vale allo stesso modo.",
+    cancelNote:
+      "Vuoi solo evitare il prossimo pagamento? Allora disdici l'abbonamento. Mantieni l'accesso fino alla fine del periodo pagato.",
+    cancelLink: "Vai al tuo abbonamento",
+    infoLink: "Leggi le informazioni sul recesso",
+  },
+  checkoutConsent: {
+    missing: "Seleziona questa casella per continuare.",
+    withdrawalInfo: "Informazioni sul recesso",
+    terms: "Condizioni di acquisto",
+  },
   aboutPoints:
     "Siamo un gruppo di <b>amici universitari</b>. Di recente abbiamo tutti abbandonato WhatsApp e volevamo analizzare come si sono evolute le nostre chat nel corso degli anni. <br /> <br /> Essendo <b>studenti di Informatica</b> paranoici che pensano di poter fare tutto meglio, naturalmente abbiamo voluto costruire una soluzione noi stessi, dove <b>nessun dato personale</b> viene condiviso o reso pubblico.",
   exampleGraphSubtitle1:

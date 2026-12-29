@@ -18,6 +18,7 @@ const { stripeWebhook, persistCustomer } = require("../lib/stripe/webhook");
 const { fraudSettings } = require("../lib/fraud/policy");
 const { handleWarning } = require("../lib/fraud/warnings");
 const { SUPPORT } = require("../lib/mailMessages");
+const { consentMetadata } = require("../lib/legal/checkoutConsent");
 const {
   lookupSubscription,
   lookupActiveSubscriptionByEmail,
@@ -98,7 +99,7 @@ function signedWebhook(t, current) {
 }
 
 local(
-  "Clover purchase events still report paid purchases and send only the existing subscription confirmation",
+  "Clover purchase events report paid purchases and confirm each one once",
   async (t) => {
     const reporting = require("../lib/analytics/measurementProtocol");
     const reports = t.mock.method(
@@ -115,15 +116,34 @@ local(
       200,
     );
     assert.equal(reports.mock.callCount(), 0);
+    assert.deepEqual(await mailTo(f.email), [], "nothing for an unpaid PDF");
+    f.session.metadata = consentMetadata(
+      { kind: "pdf", locale: "de" },
+      "payment",
+    );
     assert.equal(await deliver(completed, f.session), 200);
     assert.equal(reports.mock.callCount(), 1);
-    assert.deepEqual(await mailTo(f.email), []);
+    // Stripe may deliver an event again: still one mail.
+    assert.equal(await deliver(completed, f.session), 200);
+    reports.mock.resetCalls();
+    const pdfMails = await mailTo(f.email);
+    assert.equal(pdfMails.length, 1);
+    assert.match(pdfMails[0].subject, /PDF export/);
+    assert.ok(pdfMails[0].text.includes(f.pi.id));
+    assert.ok(pdfMails[0].text.includes("mein Widerrufsrecht verliere"));
+    assert.ok(pdfMails[0].text.includes("Muster-Widerrufsformular"));
     for (const kind of ["subscription", "renewal"]) {
       f = warnedSale(kind);
       f.stripe.customers = {
         retrieve: async () => ({ email: f.email, name: "Sample" }),
       };
-      f.invoice.parent.subscription_details.metadata = { ga_client_id: "mock" };
+      f.invoice.parent.subscription_details.metadata = {
+        ga_client_id: "mock",
+        ...consentMetadata(
+          { kind: "subscription", locale: "en" },
+          "subscription",
+        ),
+      };
       f.invoice.subtotal = f.invoice.amount_paid;
       const periodEnd = f.invoice.created + 31 * 86_400;
       f.invoice.lines.data[0].period = { end: periodEnd };
@@ -132,7 +152,8 @@ local(
       assert.equal(emails.length, kind === "subscription" ? 1 : 0);
       if (emails.length) {
         assert.ok(emails[0].text.includes(f.subscription));
-        assert.doesNotMatch(emails[0].text, /refund/i);
+        assert.match(emails[0].subject, /WhatsAnalyze Pro$/);
+        assert.ok(emails[0].text.includes("I want the subscription to start"));
       }
       assert.equal(f.calls.length, 0);
       const found = await lookupSubscription(f.email, f.subscription);
@@ -140,7 +161,7 @@ local(
       // Open for the whole month paid for, not 30 days.
       assert.ok(Date.parse(found.expiresAt) > periodEnd * 1000);
     }
-    assert.equal(reports.mock.callCount(), 3);
+    assert.equal(reports.mock.callCount(), 2);
   },
 );
 

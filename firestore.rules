@@ -66,6 +66,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Withdrawals from /withdrawal, with name and email address. Written by
+    // submitWithdrawal through the Admin SDK, read by the team in the console.
+    match /withdrawals/{id} {
+      allow read, write: if false;
+    }
+
     // Left over from the Trigger Email extension; nothing reads them now.
     match /mailTemplates/{id} {
       allow read, write: if false;

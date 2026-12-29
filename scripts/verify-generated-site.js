@@ -39,6 +39,7 @@ const expectedFiles = [
   "line-chat-analyzer/index.html",
   "kakaotalk-chat-analyzer/index.html",
   "impressum/index.html",
+  "withdrawal/index.html",
   "tools/whatsapp-to-pdf/index.html",
   "tools/voice-message-transcription/index.html",
   // the old address, kept as a redirect stub
@@ -61,6 +62,7 @@ const expectedFiles = [
   "de/signal-chat-analyzer/index.html",
   "de/about/index.html",
   "de/impressum/index.html",
+  "de/withdrawal/index.html",
   "de/subscribe/index.html",
   "wrapped/index.html",
   "wrapped/results/index.html",

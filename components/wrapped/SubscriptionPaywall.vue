@@ -29,6 +29,13 @@
         {{ t("upload.paywall.description") }}
       </p>
 
+      <CheckoutConsent
+        ref="consentBox"
+        kind="subscription"
+        source="wrapped_paywall"
+        class="mb-4 text-gray-200"
+      />
+
       <div class="space-y-3">
         <button
           class="w-full inline-flex items-center justify-center rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow hover:bg-green-700 transition disabled:opacity-60 disabled:cursor-wait"
@@ -101,6 +108,7 @@
 <script lang="ts" setup>
 import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import CheckoutConsent from "~/components/CheckoutConsent.vue";
 import {
   fetchWrappedCheckoutUrl,
   goToCheckout,
@@ -133,6 +141,7 @@ const emit = defineEmits<{
 
 const isStarting = ref(false);
 const checkoutError = ref("");
+const consentBox = ref<InstanceType<typeof CheckoutConsent> | null>(null);
 const { t, locale } = useI18n();
 
 const reminderEmail = ref("");
@@ -164,12 +173,15 @@ const handleClose = () => {
 const startSubscription = async () => {
   if (isStarting.value) return;
   checkoutError.value = "";
+  const consent = consentBox.value?.read();
+  if (!consent) return;
 
   try {
     isStarting.value = true;
     await goToCheckout({
       checkoutType: "subscription",
       source: "wrapped_paywall",
+      consent,
       fetchUrl: fetchWrappedCheckoutUrl,
     });
   } catch (err: unknown) {
