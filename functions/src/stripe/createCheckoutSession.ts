@@ -3,6 +3,7 @@ import {
   ensureSameOrigin,
   getStripe,
   introCouponId,
+  managedPaymentsSetting,
   oneTimePriceId,
   proPriceId,
   proYearlyPriceId,
@@ -15,6 +16,10 @@ import {
 } from "./common";
 import { lookupSubscription } from "./verifySubscription";
 import * as logger from "firebase-functions/logger";
+import {
+  buildCheckoutSessionParams,
+  managedPaymentsActive,
+} from "./checkoutParams";
 import { analyticsMetadata, type CheckoutAnalytics } from "./checkoutMetadata";
 import {
   consentMetadata,
@@ -134,30 +139,31 @@ export const createCheckoutSession = onCall(
       ...analyticsMetadata(data.analytics),
       ...consentMetadata(data.consent, mode),
     };
+    const managedPayments = managedPaymentsActive(
+      managedPaymentsSetting.value(),
+    );
 
     try {
-      const session = await stripe.checkout.sessions.create({
-        mode,
-        customer,
-        line_items: [
-          {
-            price,
-            quantity: 1,
-          },
-        ],
-        discounts: introCoupon ? [{ coupon: introCoupon }] : undefined,
-        success_url,
-        cancel_url,
-        metadata,
-        // Renewals arrive as invoices months later, long after the checkout
-        // session is gone, so the subscription has to carry its own copy.
-        subscription_data: mode === "subscription" ? { metadata } : undefined,
-      });
+      const session = await stripe.checkout.sessions.create(
+        buildCheckoutSessionParams({
+          mode,
+          price,
+          customer,
+          introCoupon,
+          successUrl: success_url,
+          cancelUrl: cancel_url,
+          metadata,
+          managedPayments,
+        }),
+      );
 
       // ❗ onCall cannot redirect → return the URL.
       return { url: session.url };
     } catch (error: any) {
-      logger.error("Error creating checkout session:", error);
+      logger.error("Error creating checkout session:", {
+        managedPayments,
+        error,
+      });
       throw new HttpsError("internal", error.message);
     }
   },

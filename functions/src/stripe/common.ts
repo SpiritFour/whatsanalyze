@@ -48,6 +48,12 @@ export const isYearlyPrice = (priceId?: string | null): boolean =>
   !!priceId &&
   [proYearlyPriceId.value(), ultraYearlyPriceId.value()].includes(priceId);
 export const appName = defineString("APP_NAME");
+// "off" | "on" | an ISO 8601 time from which new checkouts go through Stripe
+// Managed Payments (Stripe as merchant of record). See checkoutParams.ts and
+// docs/stripe-managed-payments.md.
+export const managedPaymentsSetting = defineString("STRIPE_MANAGED_PAYMENTS", {
+  default: "off",
+});
 const allowedOrigins = defineString("ALLOWED_ORIGINS");
 
 export const getStripe = () =>

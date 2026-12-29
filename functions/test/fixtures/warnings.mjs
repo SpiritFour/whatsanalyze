@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
 
 const origin = "https://shop.example.test";
 export const emulator = /^127\.0\.0\.1:\d+$/.test(
@@ -111,6 +114,15 @@ function sale(kind = "pdf") {
   const source = pdf ? session.id : invoice.id;
   const refunds = [];
   const calls = [];
+  // The subscription at Stripe, with every change made to it.
+  const plan = {
+    id: subscription,
+    status: "active",
+    cancel_at_period_end: false,
+    cancel_at: null,
+    schedule: null,
+  };
+  const planChanges = [];
   const stripe = {
     checkout: {
       sessions: {
@@ -123,6 +135,24 @@ function sale(kind = "pdf") {
       list: async () => ({ data: [payment], has_more: false }),
     },
     paymentIntents: { retrieve: async () => pi },
+    subscriptions: {
+      retrieve: async (id) => {
+        assert.equal(id, subscription);
+        return { ...plan };
+      },
+      update: async (id, params) => {
+        assert.equal(id, subscription);
+        assert.equal(plan.schedule, null, "Stripe refuses while scheduled");
+        planChanges.push(params);
+        return Object.assign(plan, params);
+      },
+    },
+    subscriptionSchedules: {
+      release: async (id) => {
+        assert.equal(id, plan.schedule);
+        plan.schedule = null;
+      },
+    },
     refunds: {
       list: async () => ({ data: refunds, has_more: false }),
       retrieve: async (id) => refunds.find((r) => r.id === id),
@@ -154,6 +184,8 @@ function sale(kind = "pdf") {
     email,
     refunds,
     calls,
+    plan,
+    planChanges,
   };
 }
 
@@ -254,4 +286,80 @@ export function warnedSale(kind = "pdf", amount = 1000) {
     },
   };
   return { ...f, event, warning, card: charge.payment_method_details.card };
+}
+
+// A subscription payment Stripe sold as merchant of record.
+export function managedSale(kind = "subscription") {
+  const f = warnedSale(kind);
+  f.pi.managed_payments = f.session.managed_payments = { enabled: true };
+  f.invoice.issuer = { type: "stripe" };
+  f.invoice.parent.subscription_details.metadata = {
+    sales_model: "managed_payments",
+  };
+  return f;
+}
+
+// A refund made outside our fraud checks: by hand in the Dashboard, or by
+// Link's support. Neither carries metadata of ours.
+export function refundSale(f, change = {}) {
+  const refund = {
+    id: "re_" + randomUUID().replaceAll("-", ""),
+    object: "refund",
+    amount: f.charge.amount,
+    currency: f.charge.currency,
+    charge: f.charge.id,
+    payment_intent: f.pi.id,
+    status: "succeeded",
+    reason: null,
+    metadata: {},
+    ...change,
+  };
+  f.refunds.push(refund);
+  return refund;
+}
+
+// Delivers signed events to the real webhook handler, without a server.
+export function signedWebhook(t, current) {
+  const Stripe = require("stripe");
+  const { webhooks } = new Stripe("offline-tests-only");
+  const common = require("../../lib/stripe/common");
+  const { stripeWebhook } = require("../../lib/stripe/webhook");
+  t.mock.method(common, "getStripe", () => ({ ...current().stripe, webhooks }));
+  return async function deliver(
+    type,
+    object,
+    {
+      method = "POST",
+      secret = process.env.STRIPE_WEBHOOK_SECRET,
+      ...event
+    } = {},
+  ) {
+    const payload = JSON.stringify({
+      object: "event",
+      api_version: "2025-11-17.clover",
+      livemode: false,
+      ...event,
+      type,
+      data: { object },
+    });
+    const signature = webhooks.generateTestHeaderString({ payload, secret });
+    const req = {
+      method,
+      headers: { "stripe-signature": signature },
+      rawBody: Buffer.from(payload),
+    };
+    const res = {
+      on() {},
+      send() {},
+      status(code) {
+        this.code = code;
+        return this;
+      },
+      sendStatus(code) {
+        this.code = code;
+      },
+    };
+    await stripeWebhook(req, res);
+    return res.code;
+  };
 }

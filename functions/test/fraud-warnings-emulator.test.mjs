@@ -7,6 +7,7 @@ import {
   emulator,
   bothSettings,
   cardSettings,
+  signedWebhook,
   warnedLink,
   warnedSale,
 } from "./fixtures/warnings.mjs";
@@ -14,7 +15,7 @@ import {
 const require = createRequire(import.meta.url);
 const { db } = require("../lib/firebase");
 const { digest } = require("../lib/fraud/outcomes");
-const { stripeWebhook, persistCustomer } = require("../lib/stripe/webhook");
+const { persistCustomer } = require("../lib/stripe/webhook");
 const { fraudSettings } = require("../lib/fraud/policy");
 const { handleWarning } = require("../lib/fraud/warnings");
 const { SUPPORT } = require("../lib/mailMessages");
@@ -53,50 +54,6 @@ local(
     }
   },
 );
-
-function signedWebhook(t, current) {
-  const Stripe = require("stripe");
-  const { webhooks } = new Stripe("offline-tests-only");
-  const common = require("../lib/stripe/common");
-  t.mock.method(common, "getStripe", () => ({ ...current().stripe, webhooks }));
-  return async function deliver(
-    type,
-    object,
-    {
-      method = "POST",
-      secret = process.env.STRIPE_WEBHOOK_SECRET,
-      ...event
-    } = {},
-  ) {
-    const payload = JSON.stringify({
-      object: "event",
-      api_version: "2025-11-17.clover",
-      livemode: false,
-      ...event,
-      type,
-      data: { object },
-    });
-    const signature = webhooks.generateTestHeaderString({ payload, secret });
-    const req = {
-      method,
-      headers: { "stripe-signature": signature },
-      rawBody: Buffer.from(payload),
-    };
-    const res = {
-      on() {},
-      send() {},
-      status(code) {
-        this.code = code;
-        return this;
-      },
-      sendStatus(code) {
-        this.code = code;
-      },
-    };
-    await stripeWebhook(req, res);
-    return res.code;
-  };
-}
 
 local(
   "Clover purchase events report paid purchases and confirm each one once",

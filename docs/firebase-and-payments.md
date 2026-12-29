@@ -27,9 +27,9 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 
 | Function | What it does |
 | --- | --- |
-| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time, and notes in its metadata what the buyer agreed to (see [Consent and withdrawal](#consent-and-withdrawal)) |
+| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md`. Notes in its metadata what the buyer agreed to (see [Consent and withdrawal](#consent-and-withdrawal)) |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | writes `subscriptions`, mails the confirmation of a subscription or a PDF, reports purchases to GA4, and handles [early fraud warnings and refund outcomes](stripe-early-fraud-warnings.md) |
+| `stripeWebhook` | writes `subscriptions`, mails the confirmation of a subscription or a PDF, reports purchases to GA4, and handles [refunds](#refunds) and [early fraud warnings](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
@@ -65,6 +65,31 @@ emails within minutes, at most once an hour. `scripts/mail-failed-alert.sh`
 creates it. To resend a failed mail, add a new `mail` doc with the old one's
 fields minus `delivery`: `sendQueuedMail` only fires on create.
 
+## Refunds
+
+A full refund of the invoice a subscription is currently open on sets
+`refunded` on its `subscriptions` document, which ends the access. It doesn't
+matter who made it: we in the Dashboard, Link's support under
+[Managed Payments](stripe-managed-payments.md), or our
+[automatic fraud refund](stripe-early-fraud-warnings.md)
+(`functions/src/stripe/refunds.ts`, `functions/src/fraud/outcomes.ts`).
+
+- `stripeWebhook` needs `refund.created`, `refund.updated` and
+  `refund.failed`. For each it asks Stripe which refunds of that payment
+  succeeded, so repeated and late events change nothing.
+- Access ends once the succeeded refunds add up to the amount paid. A partial
+  refund, or one of an older invoice, changes nothing.
+- A refund that fails later gives the access back.
+- The full refund also stops the renewal: the subscription ends with its
+  period at Stripe. That happens once per refund, so a customer who resumes
+  stays resumed, and a refund that fails later doesn't start the renewal
+  again. Automatic fraud refunds never touch the subscription.
+- The login, the cloud AI and the iOS app's unlock read the document each
+  time. A browser that is already signed in keeps its local features until the
+  stored `expiresAt`.
+- A one-time PDF has no such document, so a refund by hand changes nothing
+  there.
+
 ## Consent and withdrawal
 
 - **Before every checkout** the buyer ticks `components/CheckoutConsent.vue`.
@@ -77,8 +102,9 @@ fields minus `delivery`: `sendQueuedMail` only fires on create.
   information (`functions/src/legal/withdrawalInfo.ts`), the same text as
   `/impressum/#widerruf`.
 - **`/withdrawal`** is linked from the footer of every page. A withdrawal is
-  answered by a person: find the purchase in Stripe, cancel or refund there,
-  and answer the note in the support mailbox, which goes to the customer.
+  answered by a person: find the purchase in Stripe, cancel and refund there,
+  and answer the note in the support mailbox, which goes to the customer. Only
+  a full refund ends a subscription by itself (see [Refunds](#refunds)).
 - `WITHDRAWALS_PER_IP`, `WITHDRAWALS_PER_EMAIL` and `WITHDRAWALS_DAILY_LIMIT`
   limit the form. Above them, or when the function can't be reached, the page
   offers a ready-made email to us instead.
