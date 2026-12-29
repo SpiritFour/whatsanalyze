@@ -232,4 +232,12 @@ test.describe("the terms for what is sold", () => {
       ).toBeVisible();
     }
   });
+
+  test("the privacy policy covers what the form asks for", async ({ page }) => {
+    await page.goto("/impressum/#widerrufsformular");
+    await expect(page.locator("#widerrufsformular")).toBeInViewport();
+    await expect(page.locator("#widerrufsformular + p")).toContainText(
+      "Wenn Sie einen Vertrag widerrufen, verarbeiten wir Ihren Namen",
+    );
+  });
 });

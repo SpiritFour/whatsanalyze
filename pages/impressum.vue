@@ -1149,6 +1149,13 @@
               Sie uns Ihren Namen, Ihre E-Mail-Adresse und den Grund der Anfrage
               mitteilen.
             </p>
+            <h3 id="widerrufsformular">Widerruf eines Vertrags</h3>
+            <p>
+              Wenn Sie einen Vertrag widerrufen, verarbeiten wir Ihren Namen,
+              Ihre E-Mail-Adresse, den betroffenen Kauf, freiwillige Angaben
+              dazu sowie Sprache und Zeitpunkt, um den Widerruf zu bestätigen
+              und zu bearbeiten (Art. 6 Abs. 1 lit. b und c DSGVO).
+            </p>
             <h3 id="e-mail">E-Mail-Postfach und E-Mail-Versand</h3>
             <p>
               Unser Postfach (z. B. support@whatsanalyze.com) und den Versand
