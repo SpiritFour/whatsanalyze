@@ -1,0 +1,90 @@
+import type Stripe from "stripe";
+import { db } from "../firebase";
+import { digest } from "../fraud/outcomes";
+import { idOf } from "../fraud/payments";
+
+/**
+ * Ends the access an invoice paid for once its payment went back in full, and
+ * reopens it if that refund fails later. True while it is refunded.
+ *
+ * Stripe's current refunds decide, not the event, so duplicates and late
+ * events settle on the same answer. They are read inside the transaction, and
+ * it always writes: when two deliveries overlap, one has to run again and ask
+ * Stripe again instead of saving an older answer.
+ */
+async function syncRefund(
+  stripe: Stripe,
+  invoice: Stripe.Invoice,
+  intent: string,
+): Promise<boolean> {
+  const customer = idOf(invoice.customer);
+  const subscription = idOf(invoice.parent?.subscription_details?.subscription);
+  if (!customer || !subscription || !(invoice.amount_paid > 0)) return false;
+
+  const mirror = db.collection("subscriptions").doc(customer);
+  return db.runTransaction(async (tx) => {
+    const data = (await tx.get(mirror)).data();
+    // An older invoice, or one an upgrade replaced, isn't what keeps the
+    // access open now.
+    if (
+      data?.invoiceId !== invoice.id ||
+      data?.subscriptionId !== subscription ||
+      data?.customerId !== customer
+    )
+      return false;
+    const refunds = await stripe.refunds.list({
+      payment_intent: intent,
+      limit: 100,
+    });
+    const returned = refunds.data
+      .filter(
+        (r) => r.status === "succeeded" && r.currency === invoice.currency,
+      )
+      .reduce((sum, r) => sum + r.amount, 0);
+    const refunded = returned >= invoice.amount_paid;
+    tx.update(mirror, { refunded });
+    return refunded;
+  });
+}
+
+/**
+ * A refund we made by hand in the Dashboard, or one Link's support made under
+ * Managed Payments. Automatic fraud refunds carry `wa_refund` and are settled
+ * with their own record and alerts (fraud/outcomes.ts).
+ */
+export async function handleRefund(
+  stripe: Stripe,
+  refund: Stripe.Refund,
+  live: boolean,
+) {
+  const intent = idOf(refund.payment_intent);
+  if (!intent || refund.metadata?.wa_refund === digest(intent)) return;
+  // A one-time PDF has no invoice.
+  const { data } = await stripe.invoicePayments.list({
+    payment: { type: "payment_intent", payment_intent: intent },
+    limit: 2,
+  });
+  const source = data.length === 1 ? idOf(data[0].invoice) : null;
+  if (!source) return;
+  const invoice = await stripe.invoices.retrieve(source);
+  if (invoice.livemode === live) await syncRefund(stripe, invoice, intent);
+}
+
+/**
+ * Was this invoice refunded before we heard it was paid? Its refund event
+ * found nothing to close then, and Stripe doesn't send it again.
+ */
+export async function refundedBeforeDelivery(
+  stripe: Stripe,
+  invoice: Stripe.Invoice,
+): Promise<boolean> {
+  if (!invoice.id) return false;
+  const { data } = await stripe.invoicePayments.list({
+    invoice: invoice.id,
+    status: "paid",
+    limit: 2,
+  });
+  const intent =
+    data.length === 1 ? idOf(data[0].payment.payment_intent) : null;
+  return intent ? syncRefund(stripe, invoice, intent) : false;
+}

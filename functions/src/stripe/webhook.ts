@@ -27,6 +27,7 @@ import { paidUntil, periodEnd } from "./paidUntil";
 import { continueMonthly, endWithPeriod } from "./yearThenMonthly";
 import { handleWarning } from "../fraud/warnings";
 import { reconcileRefund } from "../fraud/outcomes";
+import { handleRefund, refundedBeforeDelivery } from "./refunds";
 import {
   ITEM_FULL_PDF,
   subscriptionItem,
@@ -86,8 +87,10 @@ export const stripeWebhook = onRequest(
         event.type === "refund.updated" ||
         event.type === "refund.failed"
       ) {
-        if (!event.account && !event.context)
+        if (!event.account && !event.context) {
           await reconcileRefund(stripe, event.data.object, event.livemode);
+          await handleRefund(stripe, event.data.object, event.livemode);
+        }
       }
     } catch {
       // Retry the event without logging Stripe errors or payment identifiers.
@@ -361,7 +364,14 @@ export async function handleInvoiceForSubscription(
   if (customer) {
     const plan = invoicePlan(invoice);
     if (!(await persistCustomer(customer, plan, invoice))) return;
-    if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
+    // Refunded already: it replaces no other plan and there is no access to
+    // write about. The subscription itself goes on, so its schedule stays.
+    const refunded = await refundedBeforeDelivery(getStripe(), invoice);
+    if (
+      !refunded &&
+      plan === "ultra" &&
+      invoice.billing_reason === "subscription_create"
+    ) {
       await endOtherSubscriptions(customer);
     }
     const billing = summarizeBilling(invoice);
@@ -378,7 +388,7 @@ export async function handleInvoiceForSubscription(
       id: customer.id,
       email: customer.email,
     });
-    if (sendSubscriptionConfirmationMail) {
+    if (sendSubscriptionConfirmationMail && !refunded) {
       // Send subscription confirmation email
       await sendSubscriptionConfirmationEmail(customer, billing);
     }

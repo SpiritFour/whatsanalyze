@@ -33,6 +33,7 @@ checklist and the date live in the private `whatsanalyze-internal` repo.
   - A yearly plan still gets its schedule (`yearThenMonthly.ts`): one year,
     then the monthly price. Stripe keeps the subscription in Managed
     Payments.
+  - A full refund ends the access, whoever made it: us, or Link's support.
   - [Early fraud warnings](stripe-early-fraud-warnings.md) never refund a
     Managed Payments sale automatically. They go to review, because Stripe
     handles fraud there.
@@ -95,7 +96,8 @@ From Stripe's docs
   the account's own receipt settings.
 - **Statement descriptor:** `LINK.COM* <descriptor>`.
 - **Refunds:** still possible in the Dashboard and the API. Stripe may also
-  refund eligible customer requests on its own.
+  refund eligible customer requests on its own. Either way a full refund
+  [ends the access it paid for](firebase-and-payments.md#refunds).
 - **Disputes:** Stripe answers them.
 - **Subscriptions:** customers can manage them at link.com. The Customer
   Portal (`createCustomerPortal`) keeps working.
