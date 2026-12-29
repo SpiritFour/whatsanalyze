@@ -71,6 +71,64 @@ test("Wrapped's year question is filled in and sent", async ({ page }) => {
   expect(sent.ask.question).toMatch(/^How was our 20\d\d\?/);
 });
 
+const OWN_QUESTION = "e.g. Why do our conversations always die out?";
+
+// The panel used to fold away at the first letter: the typed question counted
+// as the link's, which leads with the button that answers it.
+test("a question of their own instead of the link's can be typed @mobile @ios", async ({
+  page,
+}) => {
+  const calls = await stubCallable(page, "analyzeChatAi", {
+    insights: {
+      answer: "Because you both wait for the other one.",
+      summary: "Two friends planning trips.",
+      vibe: "Travel buddies",
+      people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
+      dynamics: [],
+      topics: [],
+      highlights: [],
+    },
+    locked: { people: 1, dynamics: 0, topics: 0, highlights: 0 },
+  });
+
+  // It needs to know who "I" is, so the panel is open without the toggle.
+  await page.goto("/tools/ai-chat-analyzer/?ask=into");
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+  await page.getByRole("button", { name: "Ask your own question" }).click();
+
+  const own = page.getByPlaceholder(OWN_QUESTION);
+  await expect(own).toBeInViewport();
+  await expect(own).toBeFocused();
+  await page.keyboard.type("Why do we go quiet?", { delay: 20 });
+  await expect(own).toHaveValue("Why do we go quiet?");
+  await expect(own).toBeInViewport();
+
+  await page.getByRole("button", { name: "Get my free AI preview" }).click();
+  await expect(page.locator(".report-answer")).toContainText("wait for");
+  const sent = JSON.parse(calls[0].postData()).data;
+  expect(sent.ask.question).toBe("Why do we go quiet?");
+});
+
+test("the link's question can be emptied and written again @mobile @ios", async ({
+  page,
+}) => {
+  await page.goto("/tools/ai-chat-analyzer/?ask=year&source=wrapped");
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+  const toggle = page.getByRole("button", {
+    name: "Change the question or add context",
+  });
+  await toggle.click();
+
+  const own = page.getByPlaceholder(OWN_QUESTION);
+  await own.fill("");
+  // Still where it was, below the button that answers it.
+  await expect(toggle).toBeVisible();
+  await expect(own).toBeInViewport();
+  await own.pressSequentially("Who wrote more?", { delay: 20 });
+  await expect(own).toHaveValue("Who wrote more?");
+  await expect(own).toBeInViewport();
+});
+
 // The present on the home page sends ?ask=present: the best present for the
 // other person, asked like Wrapped's year.
 test("the home page's present asks for a gift idea", async ({ page }) => {
