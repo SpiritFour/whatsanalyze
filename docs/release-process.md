@@ -74,6 +74,15 @@ work on it.
   open the changed pages on https://whatsanalyze.com and try one key flow
   on a phone.
 
+### When returning visitors see it
+
+GitHub Pages sends every file with `max-age=600`, and we can't change that:
+a browser or a CDN edge may show the previous page for up to 10 minutes. The
+service worker revalidates pages on each load, and an open page from an
+earlier build updates itself when nothing on it could be lost
+(`plugins/fresh-build.client.js`). Your own tab with a chat open stays on the
+build it started with until you reload it.
+
 ## What GitHub enforces on `main`
 
 The ruleset is in `.github/rulesets/main.json`:

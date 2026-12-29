@@ -90,6 +90,8 @@ export default defineNuxtConfig({
     // `manual` leaves both to the plugin.
     emitRouteChunkError: "manual",
     // That hourly look for a new build only fed the reload above.
+    // plugins/fresh-build.client.js looks instead, and reloads only a page
+    // nobody has used.
     checkOutdatedBuildInterval: false,
     // Safari before 16.4 has no import maps, so chunks importing a bare "#entry" fail there.
     entryImportMap: false,
@@ -220,6 +222,8 @@ export default defineNuxtConfig({
     public: {
       local,
       baseUrl,
+      // Tells a later build from an earlier one (plugins/fresh-build.client.js).
+      builtAt: Date.now(),
       // The commit, which is also the release deployment-live.yml uploads the
       // source maps to: Sentry finds an event's source maps by this name.
       sentryRelease: process.env.GITHUB_SHA,
@@ -457,13 +461,18 @@ export default defineNuxtConfig({
           warnings: [],
         }),
       ],
+      // The two precached pages are for offline only. Matched to their
+      // addresses, they answered "/" before the network was asked: every
+      // returning visitor saw the previous deploy's home page once.
+      directoryIndex: null,
       // No SPA fallback: the default "/" answered each navigation that missed
       // the precache with the home page, and the router followed it there.
       navigateFallback: null,
       runtimeCaching: [
         {
           // Pages: from the network, so they are the live deploy's, and
-          // a page visited before still opens offline. Not kept longer than
+          // a page visited before still opens offline, as do the two
+          // precached ones. Not kept longer than
           // the deploy keeps the scripts they name (scripts/keep-previous-assets.js).
           urlPattern: ({ request, sameOrigin }) =>
             sameOrigin && request.mode === "navigate",
@@ -471,6 +480,19 @@ export default defineNuxtConfig({
           options: {
             cacheName: "pages",
             networkTimeoutSeconds: 5,
+            plugins: [
+              {
+                // Past the browser's own cache, which may keep a page for 10
+                // minutes. Unchanged, the server answers 304 without a body.
+                // (Workbox leaves `fetchOptions` out for page loads.)
+                requestWillFetch: async ({ request }) =>
+                  new Request(request, { cache: "no-cache" }),
+                handlerDidError: async ({ request }) =>
+                  caches.match(new URL("index.html", request.url).href, {
+                    ignoreSearch: true,
+                  }),
+              },
+            ],
             expiration: { maxEntries: 40, maxAgeSeconds: 7 * 24 * 60 * 60 },
           },
         },
