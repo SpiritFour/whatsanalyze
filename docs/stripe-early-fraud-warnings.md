@@ -148,7 +148,8 @@ privately. The team gets separate outcome updates, including a
 [late failure](https://docs.stripe.com/refunds#failed-refunds).
 
 Only a confirmed full warning refund blocks a fresh PDF checkout
-verification or closes the matching subscription period. A late failure
+verification. It also closes the matching subscription period, as
+[any other full refund](firebase-and-payments.md#refunds) does. A late failure
 restores that period without touching newer purchases. Billing portal
 access remains available. This backend does not invalidate cached browser
 sessions, downloaded PDFs or offline copies. Warning markers and terminal

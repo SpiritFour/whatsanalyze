@@ -13,6 +13,11 @@ import {
   type Plan,
 } from "./common";
 import {
+  invoiceRevenueMinorUnits,
+  sessionRevenueMinorUnits,
+  soldThroughManagedPayments,
+} from "./checkoutParams";
+import {
   Customer,
   SubscriptionBilling,
   sendSubscriptionConfirmationEmail,
@@ -22,6 +27,7 @@ import { paidUntil, periodEnd } from "./paidUntil";
 import { continueMonthly, endWithPeriod } from "./yearThenMonthly";
 import { handleWarning } from "../fraud/warnings";
 import { reconcileRefund } from "../fraud/outcomes";
+import { handleRefund, refundedBeforeDelivery } from "./refunds";
 import {
   ITEM_FULL_PDF,
   subscriptionItem,
@@ -81,8 +87,10 @@ export const stripeWebhook = onRequest(
         event.type === "refund.updated" ||
         event.type === "refund.failed"
       ) {
-        if (!event.account && !event.context)
+        if (!event.account && !event.context) {
           await reconcileRefund(stripe, event.data.object, event.livemode);
+          await handleRefund(stripe, event.data.object, event.livemode);
+        }
       }
     } catch {
       // Retry the event without logging Stripe errors or payment identifiers.
@@ -116,21 +124,28 @@ export const stripeWebhook = onRequest(
       }
     }
 
-    if (event.type === "checkout.session.completed") {
+    // A one-time purchase is reported once it is paid: at `completed` for a
+    // card, or at `async_payment_succeeded` for a method that settles later
+    // (`completed` fires for those too, unpaid). Managed Payments offers more
+    // local methods, so the second path matters more there.
+    if (
+      event.type === "checkout.session.completed" ||
+      event.type === "checkout.session.async_payment_succeeded"
+    ) {
       const session = event.data.object;
-      if (session.mode === "payment") {
-        logger.info("One time payment successfully!");
-        // `completed` fires for unpaid sessions too, e.g. a delayed bank debit.
-        if (session.payment_status === "paid") {
-          await reportPurchase({
-            transactionId: session.id,
-            amountMinorUnits: session.amount_total,
-            currency: session.currency,
-            item: ITEM_FULL_PDF,
-            metadata: session.metadata,
-            billingReason: "one_time",
-          });
-        }
+      if (session.mode === "payment" && session.payment_status === "paid") {
+        logger.info("One time payment successfully!", {
+          event: event.type,
+          managedPayments: soldThroughManagedPayments(session),
+        });
+        await reportPurchase({
+          transactionId: session.id,
+          amountMinorUnits: sessionRevenueMinorUnits(session),
+          currency: session.currency,
+          item: ITEM_FULL_PDF,
+          metadata: session.metadata,
+          billingReason: "one_time",
+        });
       }
     }
 
@@ -203,8 +218,9 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
   await reportPurchase({
     transactionId: invoice.id ?? null,
     // What the customer actually paid, so the intro month reports as the
-    // reduced price and the renewals as the full one.
-    amountMinorUnits: invoice.amount_paid,
+    // reduced price and the renewals as the full one, less any tax Stripe
+    // collected on it as merchant of record (Managed Payments).
+    amountMinorUnits: invoiceRevenueMinorUnits(invoice),
     currency: invoice.currency,
     item: subscriptionItem(
       invoicePlan(invoice),
@@ -348,6 +364,9 @@ export async function handleInvoiceForSubscription(
   if (customer) {
     const plan = invoicePlan(invoice);
     if (!(await persistCustomer(customer, plan, invoice))) return;
+    // Refunded already: it replaces no other plan, doesn't go on by the month
+    // and there is no access to write about.
+    if (await refundedBeforeDelivery(getStripe(), invoice)) return;
     if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
       await endOtherSubscriptions(customer);
     }
