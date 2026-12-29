@@ -78,8 +78,10 @@ matter who made it: we in the Dashboard, Link's support under
 - Access ends once the succeeded refunds add up to the amount paid. A partial
   refund, or one of an older invoice, changes nothing.
 - A refund that fails later gives the access back.
-- The next paid invoice opens the access again: a refund doesn't cancel the
-  subscription at Stripe.
+- The full refund also stops the renewal: the subscription ends with its
+  period at Stripe. That happens once per refund, so a customer who resumes
+  stays resumed, and a refund that fails later doesn't start the renewal
+  again. Automatic fraud refunds never touch the subscription.
 - The login, the cloud AI and the iOS app's unlock read the document each
   time. A browser that is already signed in keeps its local features until the
   stored `expiresAt`.

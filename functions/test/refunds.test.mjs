@@ -51,6 +51,58 @@ test("a full refund ends the access, from the Dashboard or under Managed Payment
   }
 });
 
+test("a full refund stops the renewal once, scheduled or not", async (t) => {
+  for (const schedule of [null, "sub_sched_year"]) {
+    const f = managedSale();
+    mirrorOf(t, f);
+    f.plan.schedule = schedule;
+    const refund = refundSale(f);
+    await receive(f, refund);
+    assert.deepEqual(f.planChanges, [{ cancel_at_period_end: true }]);
+    assert.equal(f.plan.schedule, null);
+    // The customer resumes, then Stripe adds the bank's reference number.
+    f.plan.cancel_at_period_end = false;
+    await receive(f, refund);
+    assert.equal(f.plan.cancel_at_period_end, false);
+    // A failed refund never starts charging again.
+    f.plan.cancel_at_period_end = true;
+    refund.status = "failed";
+    await receive(f, refund);
+    assert.equal(f.planChanges.length, 1);
+  }
+});
+
+test("a subscription that already ends is left alone", async (t) => {
+  for (const change of [
+    { status: "canceled" },
+    { cancel_at_period_end: true },
+    { cancel_at: 1 },
+  ]) {
+    const f = warnedSale("renewal");
+    const mirror = mirrorOf(t, f);
+    Object.assign(f.plan, change);
+    await receive(f, refundSale(f));
+    assert.equal(mirror.refunded, true);
+    assert.equal(f.planChanges.length, 0, JSON.stringify(change));
+  }
+});
+
+test("if the renewal can't be stopped, nothing is marked and the retry does both", async (t) => {
+  const f = warnedSale("subscription");
+  const mirror = mirrorOf(t, f);
+  const refund = refundSale(f);
+  const { update } = f.stripe.subscriptions;
+  f.stripe.subscriptions.update = async () => {
+    throw Error("offline");
+  };
+  await assert.rejects(receive(f, refund));
+  assert.equal(mirror.refunded, false);
+  f.stripe.subscriptions.update = update;
+  await receive(f, refund);
+  assert.equal(mirror.refunded, true);
+  assert.equal(f.plan.cancel_at_period_end, true);
+});
+
 test("a refund ends nothing before it succeeded, and a failed one gives access back", async (t) => {
   const f = warnedSale("renewal");
   const mirror = mirrorOf(t, f);
@@ -79,6 +131,7 @@ test("a partial refund keeps the access until the whole payment went back", asyn
   const mirror = mirrorOf(t, f);
   await receive(f, refundSale(f, { amount: 400 }));
   assert.equal(mirror.refunded, false);
+  assert.equal(f.planChanges.length, 0);
   const rest = refundSale(f, { amount: 599 });
   await receive(f, rest);
   assert.equal(mirror.refunded, false);
@@ -101,6 +154,7 @@ test("only the invoice, subscription and customer it paid for are closed", async
     const mirror = mirrorOf(t, f, change);
     await receive(f, refundSale(f));
     assert.equal(mirror.refunded, false, JSON.stringify(change));
+    assert.equal(f.planChanges.length, 0);
   }
   const f = warnedSale("renewal");
   const mirror = mirrorOf(t, f);
@@ -119,4 +173,5 @@ test("PDF refunds and our own fraud refunds don't reach the mirror here", async 
   const wa_refund = digest(fraud.pi.id);
   await receive(fraud, refundSale(fraud, { metadata: { wa_refund } }));
   assert.equal(db.runTransaction.mock.callCount(), 0);
+  assert.equal(fraud.planChanges.length, 0);
 });

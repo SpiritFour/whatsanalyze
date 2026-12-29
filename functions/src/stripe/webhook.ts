@@ -364,14 +364,10 @@ export async function handleInvoiceForSubscription(
   if (customer) {
     const plan = invoicePlan(invoice);
     if (!(await persistCustomer(customer, plan, invoice))) return;
-    // Refunded already: it replaces no other plan and there is no access to
-    // write about. The subscription itself goes on, so its schedule stays.
-    const refunded = await refundedBeforeDelivery(getStripe(), invoice);
-    if (
-      !refunded &&
-      plan === "ultra" &&
-      invoice.billing_reason === "subscription_create"
-    ) {
+    // Refunded already: it replaces no other plan, doesn't go on by the month
+    // and there is no access to write about.
+    if (await refundedBeforeDelivery(getStripe(), invoice)) return;
+    if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
       await endOtherSubscriptions(customer);
     }
     const billing = summarizeBilling(invoice);
@@ -388,7 +384,7 @@ export async function handleInvoiceForSubscription(
       id: customer.id,
       email: customer.email,
     });
-    if (sendSubscriptionConfirmationMail && !refunded) {
+    if (sendSubscriptionConfirmationMail) {
       // Send subscription confirmation email
       await sendSubscriptionConfirmationEmail(customer, billing);
     }

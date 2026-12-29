@@ -2,10 +2,26 @@ import type Stripe from "stripe";
 import { db } from "../firebase";
 import { digest } from "../fraud/outcomes";
 import { idOf } from "../fraud/payments";
+import { endWithPeriod } from "./yearThenMonthly";
+
+/** Whoever got their money back isn't charged again when the period ends. */
+async function stopRenewal(stripe: Stripe, id: string) {
+  const subscription = await stripe.subscriptions.retrieve(id);
+  if (
+    subscription.status === "canceled" ||
+    subscription.status === "incomplete_expired" ||
+    subscription.cancel_at_period_end ||
+    subscription.cancel_at
+  )
+    return;
+  await endWithPeriod(stripe, subscription);
+}
 
 /**
  * Ends the access an invoice paid for once its payment went back in full, and
- * reopens it if that refund fails later. True while it is refunded.
+ * stops the renewal. If that refund fails later the access reopens, but the
+ * renewal stays off: only the customer can want to be charged again. True
+ * while the invoice is refunded.
  *
  * Stripe's current refunds decide, not the event, so duplicates and late
  * events settle on the same answer. They are read inside the transaction, and
@@ -42,6 +58,9 @@ async function syncRefund(
       )
       .reduce((sum, r) => sum + r.amount, 0);
     const refunded = returned >= invoice.amount_paid;
+    // Before the mark, so a failure here leaves the event to be retried. Once
+    // per refund: Stripe updates it for days, and the customer may resume.
+    if (refunded && !data.refunded) await stopRenewal(stripe, subscription);
     tx.update(mirror, { refunded });
     return refunded;
   });

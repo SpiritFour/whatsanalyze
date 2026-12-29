@@ -114,6 +114,15 @@ function sale(kind = "pdf") {
   const source = pdf ? session.id : invoice.id;
   const refunds = [];
   const calls = [];
+  // The subscription at Stripe, with every change made to it.
+  const plan = {
+    id: subscription,
+    status: "active",
+    cancel_at_period_end: false,
+    cancel_at: null,
+    schedule: null,
+  };
+  const planChanges = [];
   const stripe = {
     checkout: {
       sessions: {
@@ -126,6 +135,24 @@ function sale(kind = "pdf") {
       list: async () => ({ data: [payment], has_more: false }),
     },
     paymentIntents: { retrieve: async () => pi },
+    subscriptions: {
+      retrieve: async (id) => {
+        assert.equal(id, subscription);
+        return { ...plan };
+      },
+      update: async (id, params) => {
+        assert.equal(id, subscription);
+        assert.equal(plan.schedule, null, "Stripe refuses while scheduled");
+        planChanges.push(params);
+        return Object.assign(plan, params);
+      },
+    },
+    subscriptionSchedules: {
+      release: async (id) => {
+        assert.equal(id, plan.schedule);
+        plan.schedule = null;
+      },
+    },
     refunds: {
       list: async () => ({ data: refunds, has_more: false }),
       retrieve: async (id) => refunds.find((r) => r.id === id),
@@ -157,6 +184,8 @@ function sale(kind = "pdf") {
     email,
     refunds,
     calls,
+    plan,
+    planChanges,
   };
 }
 

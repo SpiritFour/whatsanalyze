@@ -94,9 +94,12 @@ local(
         assert.equal(await hasAccess(f), false, type);
       }
 
+      assert.deepEqual(f.planChanges, [{ cancel_at_period_end: true }]);
+
       refund.status = "failed";
       assert.equal(await deliver("refund.failed", refund), 200);
       assert.equal(await hasAccess(f), true);
+      assert.equal(f.plan.cancel_at_period_end, true);
       assert.equal(f.calls.length, 0);
       assert.equal(await mails(f), 0);
     }
@@ -120,6 +123,7 @@ local(
     const rest = refundSale(f, { amount: f.invoice.amount_paid - 1 });
     assert.equal(await deliver("refund.created", rest), 200);
     assert.equal(await hasAccess(f), true);
+    assert.equal(f.planChanges.length, 0);
   },
 );
 
@@ -128,16 +132,20 @@ local(
   async (t) => {
     const { deliver, use } = shop(t);
     const f = use(managedSale());
+    // A plan paid for a year: it must not go on by the month either.
+    f.invoice.lines.data[0].pricing.price_details.price = "price_pro_year";
     const refund = refundSale(f);
     assert.equal(await deliver("refund.created", refund), 200);
     for (const again of [1, 2]) {
       assert.equal(await deliver(paid, f.invoice), 200);
       assert.equal(await hasAccess(f), false, `delivery ${again}`);
     }
+    assert.deepEqual(f.planChanges, [{ cancel_at_period_end: true }]);
     // No "you now have access" mail with a login that doesn't work.
     assert.equal(await mails(f), 0);
 
-    // The next month is a new payment.
+    // Resumed by the customer: the next month is a new payment.
+    f.invoice.lines.data[0].pricing.price_details.price = "price_pro";
     f.refunds.length = 0;
     const next = { ...f.invoice, id: "in_next" + f.invoice.id.slice(3) };
     next.created += 31 * 86400;
