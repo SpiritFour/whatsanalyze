@@ -438,7 +438,7 @@ test.describe("the Wrapped story", () => {
     const titles = await roles.locator(".role__title").allTextContents();
     expect(new Set(titles).size).toBe(6);
     // "Gud morning ji" and "सुप्रभात", every third day of the year.
-    expect(titles).toContain("The Good Morning Minister");
+    expect(titles).toContain("Good Morning Mantri");
 
     const download = page.waitForEvent("download");
     await page.getByText("Share this card").click();

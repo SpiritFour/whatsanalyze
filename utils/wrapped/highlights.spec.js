@@ -266,6 +266,21 @@ describe("getHighlights", () => {
       expect(uncle.role).toEqual({ id: "goodMorning", value: 30 });
     });
 
+    test("a chat in Hindi typed in Latin letters is Hinglish, an English one is not", () => {
+      const hinglish = getHighlights([
+        ...many(30, 1, "13:00", "Ana", "kal exam hai aur main yahan hoon"),
+        ...many(30, 2, "13:00", "Ben", "arre yaar kuch nahi hoga"),
+      ]);
+      expect(hinglish.hinglish).toBe(true);
+      const english = getHighlights([
+        ...many(30, 1, "13:00", "Ana", "lunch was good today, thanks"),
+        ...many(30, 2, "13:00", "Ben", "see you at the station"),
+        // A name or a borrowed word now and then does not make it one.
+        at(3, "13:00", "Ben", "bhai that was great yaar"),
+      ]);
+      expect(english.hinglish).toBe(false);
+    });
+
     test("a few good mornings are not a title", () => {
       const result = getHighlights([
         ...many(4, 1, "13:00", "Ana", "good morning"),
@@ -311,5 +326,19 @@ describe("getHighlights", () => {
     expect(result.peopleCount).toBe(11);
     expect(result.people).toHaveLength(8);
     expect(result.people[0].name).toBe("Person 10");
+  });
+});
+
+describe("Hinglish roles", () => {
+  test("every role has a Hinglish title and a line with its number", () => {
+    const { HINGLISH_ROLES } = require("~/utils/wrapped/hinglish");
+    const en = require("~/i18n/locales/wrapped/en.json");
+    expect(Object.keys(HINGLISH_ROLES).sort()).toEqual(
+      Object.keys(en.results.story.roles.list).sort(),
+    );
+    for (const role of Object.values(HINGLISH_ROLES)) {
+      expect(role.title).toBeTruthy();
+      expect(role.line).toContain("{value}");
+    }
   });
 });
