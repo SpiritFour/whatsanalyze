@@ -15,8 +15,10 @@ checklist and the date live in the private `whatsanalyze-internal` repo.
   both models. With Managed Payments on, it adds
   `managed_payments: { enabled: true }`. Every session and subscription gets
   a `metadata.sales_model` tag, `managed_payments` or `direct`.
-- `createCheckoutSession` uses it. Prices, the intro coupon, URLs and the GA
-  metadata stay as before.
+- `createCheckoutSession` uses it for everything the site sells: Pro and
+  Ultra by the month with their first-month coupons, both for a year, the
+  upgrade from Pro to Ultra, and the one-time PDF. It is the only place that
+  starts a sale. Prices, coupons, URLs and the GA metadata stay as before.
 - `stripeWebhook`:
   - Fulfilment is unchanged. Subscriptions unlock on
     `invoice.payment_succeeded` (`subscription_create` /
@@ -28,7 +30,15 @@ checklist and the date live in the private `whatsanalyze-internal` repo.
   - GA4 revenue leaves out any tax inside the charge
     (`total_details.amount_tax`, `total_taxes`). Without a tax line the
     numbers are as before.
-- Tests: `functions/test/checkout.test.mjs`.
+  - A yearly plan still gets its schedule (`yearThenMonthly.ts`): one year,
+    then the monthly price. Stripe keeps the subscription in Managed
+    Payments.
+  - [Early fraud warnings](stripe-early-fraud-warnings.md) never refund a
+    Managed Payments sale automatically. They go to review, because Stripe
+    handles fraud there.
+- Tests: `functions/test/checkout.test.mjs`,
+  `functions/test/managedPaymentsScript.test.mjs`, and the Managed Payments
+  cases in `functions/test/fraud-warnings.test.mjs`.
 
 The Stripe API version (`2026-08-26.dahlia`) is newer than the
 `2025-03-31.basil` Managed Payments needs. No preview header is required.
@@ -63,9 +73,12 @@ so a subscription keeps the model it was sold under.
 - Managed Payments activated on the account, and its terms accepted.
 - An [eligible tax code](https://docs.stripe.com/payments/managed-payments/eligibility)
   on every product sold, e.g. `txcd_10103000` (SaaS, personal use).
-- A tax behaviour on every price. Without one, Stripe adds tax on top of
-  the price. To keep the advertised prices final, set the prices to
-  inclusive.
+- `tax_behavior: inclusive` on every price, so the advertised prices stay
+  final. A price without one follows the account's default (Settings → Tax),
+  which can put tax on top. Each entry in a price's `currency_options` has
+  its own `tax_behavior` and needs the same setting.
+- `checkout.session.async_payment_succeeded` on the webhook endpoint, next
+  to the events it already gets.
 - An amount-off coupon needs the same currencies as the price in its
   `currency_options`. Otherwise Checkout falls back to the price's default
   currency.
@@ -90,20 +103,41 @@ From Stripe's docs
   currencies see a converted price.
 
 The webhook events stay the same: `checkout.session.*` and
-`invoice.payment_succeeded`.
+`invoice.payment_succeeded`. A customer who asks Link to delete their data
+loses the subscription at Stripe; the `subscriptions` document in Firestore
+stays until someone deletes it.
 
 ## Checking in test mode
 
 `functions/scripts/check-managed-payments.sh` uses the Stripe CLI's test
-login or a test key from `STRIPE_API_KEY`. It checks that both prices are
-in test mode before creating sessions. If it cannot find a valid intro
-coupon with duration `once`, pass the test coupon ID explicitly. It creates the
-Checkout Sessions that `createCheckoutSession` would create with the switch
-on. It prints what each would charge, or Stripe's error.
+login or a test key from `STRIPE_API_KEY`. It reads the dev project's price
+and coupon ids from `functions/.env.whatsanalyze-wrapped` and checks that
+they are in test mode, active and, for coupons, limited to the first
+invoice. It warns about a price that isn't tax-inclusive. Then it creates the
+six Checkout Sessions that `createCheckoutSession` would create with the
+switch on, and prints what each would charge, or Stripe's error.
 
 ```bash
-functions/scripts/check-managed-payments.sh [intro coupon id]
+functions/scripts/check-managed-payments.sh
 ```
+
+For another test account, pass its ids under the names in the `.env` file,
+e.g. `PRO_PRICE_ID=price_… functions/scripts/check-managed-payments.sh`.
+
+Results on 29.12.2026, test mode, with copies of today's products:
+
+- Stripe accepted all six sessions, each at the price the site shows.
+- **Yearly plan:** paid with a test card, then given the schedule. After the
+  year (test clock), Stripe billed the monthly price as a
+  `subscription_cycle`, tax included, issued by Link, still in Managed
+  Payments. Releasing the schedule and cancelling at period end works.
+- **Upgrade:** a customer with a direct Pro subscription bought Ultra
+  through Managed Payments. The old subscription could still be ended with
+  its paid month.
+- **Refund** through the API and opening the **Customer Portal** work.
+- **Customers outside the euro** see the price converted by Adaptive
+  Pricing, with the euro price one tap away. A price with its own USD entry
+  set to `exclusive` got tax on top.
 
 Results on 08.12.2026, test mode:
 

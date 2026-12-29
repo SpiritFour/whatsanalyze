@@ -104,6 +104,42 @@ test("a one-time purchase has no subscription data and no coupon", () => {
   assert.deepEqual(params.managed_payments, { enabled: true });
 });
 
+test("every plan goes through the switch: Ultra, a year, an upgrade", () => {
+  // What createCheckoutSession passes for each subscription it sells.
+  const sales = [
+    { price: "price_ultra", introCoupon: "coupon_ultra_intro" },
+    { price: "price_pro_yearly", introCoupon: "" },
+    { price: "price_ultra_yearly", introCoupon: "" },
+    {
+      price: "price_ultra",
+      introCoupon: "coupon_ultra_upgrade",
+      customer: "cus_pro",
+    },
+  ];
+  for (const sale of sales) {
+    const [direct, managed] = [false, true].map((managedPayments) =>
+      buildCheckoutSessionParams({
+        ...base,
+        ...sale,
+        mode: "subscription",
+        managedPayments,
+      }),
+    );
+    assert.equal(direct.managed_payments, undefined);
+    assert.deepEqual(managed.managed_payments, { enabled: true });
+    for (const params of [direct, managed]) {
+      assert.deepEqual(params.line_items, [{ price: sale.price, quantity: 1 }]);
+      // The upgrade keeps the Stripe customer; everyone else gets a new one.
+      assert.equal(params.customer, sale.customer);
+      // A year has no first-month coupon.
+      assert.deepEqual(
+        params.discounts,
+        sale.introCoupon ? [{ coupon: sale.introCoupon }] : undefined,
+      );
+    }
+  }
+});
+
 test("no parameter Managed Payments rejects is ever set", () => {
   // From docs.stripe.com/payments/managed-payments/update-checkout.
   const unsupported = [
@@ -123,6 +159,7 @@ test("no parameter Managed Payments rejects is ever set", () => {
     for (const managedPayments of [true, false]) {
       const params = buildCheckoutSessionParams({
         ...base,
+        customer: "cus_pro",
         mode,
         managedPayments,
       });
