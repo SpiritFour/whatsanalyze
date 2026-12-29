@@ -33,6 +33,10 @@
       </div>
     </ChatHero>
 
+    <!-- Emma and Leo, whose chat the examples below are about. The voice and
+         the words in the picture are English, so only that page has it. -->
+    <AiFilm v-if="!embedded && !messages && locale === 'en'" />
+
     <!-- What a reading looks like, before there is a chat to read -->
     <LandingSection
       v-if="!embedded && !messages"
