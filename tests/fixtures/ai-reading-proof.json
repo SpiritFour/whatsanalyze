@@ -176,14 +176,14 @@
         ],
         "moments": [
           {
-            "title": "The first date plan",
-            "cite": "",
-            "date": "2025-09-12",
+            "title": "A concert confession",
+            "cite": "m26",
+            "date": "2025-09-14",
             "tense": false
           },
           {
             "title": "A key of her own",
-            "cite": "",
+            "cite": "m950",
             "date": "2026-01-17",
             "tense": false
           },
@@ -200,7 +200,7 @@
             "tense": false
           },
           {
-            "title": "A question still open",
+            "title": "",
             "cite": "",
             "date": "2026-10-24",
             "tense": true
@@ -212,8 +212,21 @@
         "balance": ""
       },
       "people": [],
-      "dynamics": [],
-      "topics": [],
+      "dynamics": [
+        {
+          "title": "Contact has thinned",
+          "description": "Messages a week fell from 46 earlier to 19 in the last three months, while Person A still tends to reach out and ask about plans.",
+          "cites": ["m2071"],
+          "badge": "weekly"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Feeling overlooked",
+          "description": "Person A says repeated missed plans and work disruptions make them feel like they are not a priority, and asks for change rather than another apology.",
+          "cites": ["m2068"]
+        }
+      ],
       "highlights": [],
       "highlightCites": [],
       "nextSteps": {
@@ -225,8 +238,8 @@
     },
     "locked": {
       "people": 2,
-      "dynamics": 3,
-      "topics": 2,
+      "dynamics": 2,
+      "topics": 1,
       "highlights": 2,
       "teasers": {
         "people": [
@@ -245,23 +258,11 @@
         ],
         "dynamics": [
           {
-            "title": "Contact has thinned",
-            "quotes": 1
-          },
-          {
             "title": "Care and follow-through don’t always match",
             "quotes": 1
-          },
-          {
-            "title": "Reply times are the clearest early signal",
-            "quotes": 0
           }
         ],
         "topics": [
-          {
-            "title": "Feeling overlooked",
-            "quotes": 1
-          },
           {
             "title": "A shared future",
             "quotes": 1

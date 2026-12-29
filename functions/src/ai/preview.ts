@@ -2,9 +2,10 @@ import type { PlacedInsights } from "./insights";
 
 /**
  * The free cloud preview for visitors without a subscription: the verdict
- * (summary, vibe, the answer to their question), and what the charts need to
- * be drawn whole. The rest of the AI's words are cut here, on the server, so
- * they never reach the browser; only the cut cards' titles, how many messages
+ * (summary, vibe, the answer to their question), what the charts need to be
+ * drawn whole, and the first of the story's moments, the dynamics and the
+ * topics (`tiers`). The rest of the AI's words are cut here, on the server, so
+ * they never reach the browser; only some cut cards' titles, how many messages
  * they quote and when the story's moments happened go back.
  *
  * Kept free of Firebase imports so it can be tested on its own
@@ -15,6 +16,7 @@ import type { PlacedInsights } from "./insights";
 export interface PreviewTeasers {
   /** `direct` and `planner`: where they stand on the texting scales. */
   people: { name: string; role: string; direct?: number; planner?: number }[];
+  /** Fewer than are locked: the last ones don't even say their title. */
   dynamics: { title: string; quotes: number }[];
   topics: { title: string; quotes: number }[];
   highlights: number[];
@@ -40,6 +42,20 @@ const NO_STEPS: PlacedInsights["nextSteps"] = {
   watchBadge: "none",
 };
 
+/**
+ * How a list opens up: the first one or two whole, then titles only, the last
+ * one or two not even that. Two: one whole, one title. One: its title.
+ */
+function tiers<T>(list: T[]) {
+  const whole = Math.min(2, Math.floor(list.length / 2));
+  const hidden = Math.min(2, Math.floor(list.length / 3));
+  return {
+    whole: list.slice(0, whole),
+    titled: list.slice(whole, list.length - hidden),
+    hidden: list.slice(list.length - hidden),
+  };
+}
+
 export function toPreview(insights: PlacedInsights): {
   insights: PlacedInsights;
   locked: PreviewLocked;
@@ -48,6 +64,9 @@ export function toPreview(insights: PlacedInsights): {
     title: entry.title,
     quotes: entry.cites?.length ?? 0,
   });
+  const moments = tiers(insights.timeline.moments);
+  const dynamics = tiers(insights.dynamics);
+  const topics = tiers(insights.topics);
   const why = insights.answerWhy ?? [];
   const steps = insights.nextSteps;
   return {
@@ -60,21 +79,26 @@ export function toPreview(insights: PlacedInsights): {
       answerWhy: [],
       timeline: {
         periods: insights.timeline.periods.map((p) => ({ ...p, title: "" })),
-        // Without its ID: the page has the chat, and could show the message.
-        moments: insights.timeline.moments.map((m) => ({ ...m, cite: "" })),
+        // Cut ones without their ID: the page has the chat, and could show
+        // the message.
+        moments: [
+          ...moments.whole,
+          ...moments.titled.map((m) => ({ ...m, cite: "" })),
+          ...moments.hidden.map((m) => ({ ...m, cite: "", title: "" })),
+        ],
       },
       captions: { mood: "", balance: "" },
       people: [],
-      dynamics: [],
-      topics: [],
+      dynamics: dynamics.whole,
+      topics: topics.whole,
       highlights: [],
       highlightCites: [],
       nextSteps: NO_STEPS,
     },
     locked: {
       people: insights.people.length,
-      dynamics: insights.dynamics.length,
-      topics: insights.topics.length,
+      dynamics: dynamics.titled.length + dynamics.hidden.length,
+      topics: topics.titled.length + topics.hidden.length,
       highlights: insights.highlights.length,
       teasers: {
         people: insights.people.map(({ name, role, direct, planner }) => ({
@@ -83,8 +107,8 @@ export function toPreview(insights: PlacedInsights): {
           direct,
           planner,
         })),
-        dynamics: insights.dynamics.map(teaser),
-        topics: insights.topics.map(teaser),
+        dynamics: dynamics.titled.map(teaser),
+        topics: topics.titled.map(teaser),
         highlights: insights.highlights.map(
           (_, i) => insights.highlightCites?.[i]?.length ?? 0,
         ),

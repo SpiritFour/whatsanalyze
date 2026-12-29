@@ -510,7 +510,8 @@ export function tidyInsights(insights) {
           date: text(m.date),
           tense: !!m.tense,
         }))
-        .filter((m) => m.title && m.date),
+        // A free preview's last moments have no title (preview.ts).
+        .filter((m) => m.date),
     },
     captions: { mood: text(captions?.mood), balance: text(captions?.balance) },
     dynamics: items(insights.dynamics, 4, (i) => ({
