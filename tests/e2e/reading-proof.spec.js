@@ -199,17 +199,26 @@ test("the preview opens every chart and locks the AI's words @mobile", async ({
       report.locator(".chart-card", { hasText: chart }),
     ).toBeVisible();
   }
-  await expect(report.locator(".board")).toContainText("Asks questions");
+  // The balance chart opens in the same steps; what is cut is in no other
+  // place either.
+  const board = report.locator(".board");
+  await expect(board.locator(".board__row")).toHaveCount(5);
+  await expect(board.locator(".board__bar--cut")).toHaveCount(3);
+  await expect(board).toContainText("Asks questions");
+  await expect(board).not.toContainText("Says sorry");
+  await expect(board).not.toContainText("Laughs");
+  await expect(report).not.toContainText("73%");
   await expect(report.locator(".scales__dot")).toHaveCount(8);
 
-  // The first two moments open their messages, the next two say what
-  // happened, the last one not even that.
+  // The first two moments open their messages, the next one says what
+  // happened, the last two not even that.
   const story = report.locator(".chart-card", { hasText: "Your story so far" });
   await expect(story.getByRole("button")).toHaveCount(2);
   await expect(story.getByTestId("story-chat")).toHaveCount(1);
   await expect(story).toContainText("A missed dinner");
   await expect(story).not.toContainText("you could have texted");
   await expect(story.locator("ol > li")).toHaveCount(5);
+  await expect(story).not.toContainText("The trip to Lisbon");
   await expect(story).not.toContainText("A question still open");
 
   // The answer is whole; its reasons, the quotes and the steps are Pro's.

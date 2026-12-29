@@ -38,7 +38,7 @@
             <i :style="{ width: `${part.score}%` }" />
           </span>
           <b>{{ part.score }}</b>
-          <span class="score__why">{{ part.why }}</span>
+          <span v-if="part.why" class="score__why">{{ part.why }}</span>
         </div>
       </div>
     </div>
@@ -51,7 +51,12 @@ import type { ChartFacts } from "~/utils/ai/report";
 import ChartCard from "~/components/ai/charts/ChartCard.vue";
 
 /** How two people go together by how they text (chartFacts.js pairScore). */
-const props = defineProps<{ charts: ChartFacts; people: string[] }>();
+const props = defineProps<{
+  charts: ChartFacts;
+  people: string[];
+  /** A free preview: the balance row it names may be cut (BalanceBoard). */
+  locked?: boolean;
+}>();
 const { t } = useI18n();
 
 const R = 38;
@@ -77,9 +82,11 @@ const parts = computed(() => {
       row && {
         label: t("toolsAi.scoreBalance"),
         score: balance.score,
-        why: `${t(`toolsAi.balance_${row.key}`)}: ${
-          props.people[row.now >= 50 ? 0 : 1].split(/\s+/)[0]
-        } ${Math.max(row.now, 100 - row.now)}%`,
+        why: props.locked
+          ? ""
+          : `${t(`toolsAi.balance_${row.key}`)}: ${
+              props.people[row.now >= 50 ? 0 : 1].split(/\s+/)[0]
+            } ${Math.max(row.now, 100 - row.now)}%`,
       },
   ].filter((part) => !!part);
 });

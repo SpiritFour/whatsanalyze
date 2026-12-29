@@ -44,11 +44,12 @@ const NO_STEPS: PlacedInsights["nextSteps"] = {
 
 /**
  * How a list opens up: the first one or two whole, then titles only, the last
- * one or two not even that. Two: one whole, one title. One: its title.
+ * one or two not even that. The page locks the balance chart's rows with it.
+ * Two: one whole, one title. One: its title.
  */
-function tiers<T>(list: T[]) {
+export function tiers<T>(list: T[]) {
   const whole = Math.min(2, Math.floor(list.length / 2));
-  const hidden = Math.min(2, Math.floor(list.length / 3));
+  const hidden = Math.min(2, Math.floor(list.length / 2.5));
   return {
     whole: list.slice(0, whole),
     titled: list.slice(whole, list.length - hidden),

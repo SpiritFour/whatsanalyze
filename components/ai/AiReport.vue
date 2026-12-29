@@ -105,6 +105,7 @@
         v-if="charts?.score"
         :charts="charts"
         :people="report.facts!.people"
+        :locked="!!report.locked"
       />
       <div class="report-grid">
         <div

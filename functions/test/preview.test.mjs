@@ -128,7 +128,7 @@ test("toPreview names the locked cards: titles and how many messages they quote"
 
 test("toPreview opens a list up in steps: whole, title only, nothing", () => {
   // Per list length: w(hole), t(itle), h(idden).
-  const steps = ["", "t", "wt", "wth", "wwth", "wwtth", "wwtthh"];
+  const steps = ["", "t", "wt", "wth", "wwth", "wwthh", "wwtthh"];
   steps.forEach((expected, n) => {
     const moments = Array.from({ length: n }, (_, i) => ({
       title: `Moment ${i}`,
