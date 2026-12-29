@@ -41,7 +41,15 @@ const preparePage = async (page) => {
     if (!localStorage.getItem("whatsanalyze_wrapped_test")) {
       localStorage.setItem(
         "whatsanalyze_wrapped_test",
-        JSON.stringify({ test: "wrapped_picture_1", arm: "ai" }),
+        JSON.stringify({ test: "wrapped_picture_2", arm: "ai" }),
+      );
+    }
+    // The AI preview test (utils/ai/previewTest.js) the same way: it has
+    // ended, and everyone is in "named".
+    if (!localStorage.getItem("whatsanalyze_ai_preview_test")) {
+      localStorage.setItem(
+        "whatsanalyze_ai_preview_test",
+        JSON.stringify({ test: "ai_preview_charts_1", arm: "named" }),
       );
     }
   });
@@ -427,8 +435,66 @@ const savedMe = (page) =>
       }),
   );
 
+/**
+ * On the AI page after a link picked the question: the question on the cloud
+ * card, right above the button that answers it, and in view.
+ */
+const expectAsked = async (page, question) => {
+  const asked = page.locator("#ai-cloud .mode-card__asked");
+  await expect(asked).toContainText(question);
+  await expect(asked).toBeInViewport();
+  await expect(page.locator("#ai-cloud .mode-card__btn")).toBeInViewport();
+};
+
+/**
+ * In the AI flow over the results, a picked question counts down to being
+ * sent (pages/tools/ai-chat-analyzer.vue). `cancel` stops it, for the
+ * choices instead.
+ */
+const expectSending = async (page, question, { cancel = false } = {}) => {
+  const send = page.getByTestId("ai-flow").locator("#ai-send");
+  await expect(send).toContainText(question);
+  await expect(send).toContainText(/Sending to the AI in \d s/);
+  if (cancel) {
+    await send.getByRole("button", { name: "Cancel" }).click();
+    await expect(send).toHaveCount(0);
+  }
+};
+
+/**
+ * The site with `wrappedAi` off (nuxt.config.js), the way back: Wrapped's
+ * last slide with a button per way of sharing, and no AI slides. Goes with
+ * the switch, once that is removed.
+ */
+const withoutWrappedAi = (page) =>
+  page.route(/\/wrapped\//, async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = await response.text();
+    expect(body).toContain("wrappedAi:true");
+    return route.fulfill({
+      response,
+      body: body.replace("wrappedAi:true", "wrappedAi:false"),
+    });
+  });
+
+/**
+ * Whether the New Year's question is in season today (utils/ai/questions.js:
+ * 20 December to 15 January). The site decides when it is built, and the
+ * tests run against a build from the same day.
+ */
+const newYearSeason = (date = new Date()) => {
+  const day = (date.getMonth() + 1) * 100 + date.getDate();
+  return day >= 1220 || day <= 115;
+};
+
 module.exports = {
+  newYearSeason,
+  withoutWrappedAi,
+  preparePage,
   savedMe,
+  expectAsked,
+  expectSending,
   EXAMPLE_CHAT,
   isWarmup,
   passCoachGate,

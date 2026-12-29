@@ -26,43 +26,84 @@
       class="mb-4"
     />
 
-    <WrappedStoryCarousel v-if="result" :slides="slides" :duration="6500" />
+    <!-- Keyed by whose story it is: one made with "Make your own Wrapped"
+         over somebody else's starts afresh at its cover. -->
+    <WrappedStoryCarousel
+      v-if="result && !readingOwnChat"
+      :key="isSharedStory ? 'shared' : 'own'"
+      :slides="slides"
+      :duration="6500"
+      :start-at="startAt"
+    />
 
     <!-- Without an analysis the carousel used to play all eleven slides empty —
        an emoji card with two quote marks and nothing between them, a dangling
-       "from". Send people back to the upload instead. -->
+       "from". Say so, with the way to the upload, and show what it makes. -->
     <div
-      v-else-if="isEmpty"
-      class="mx-auto mt-16 mb-24 max-w-lg rounded-2xl border border-white/15 bg-white/5 px-6 py-10 text-center"
+      v-else-if="isEmpty && !makingOwn"
+      class="no-story"
+      data-testid="wrapped-empty"
     >
-      <p class="text-2xl font-bold text-white">
-        {{ t("results.status.emptyTitle") }}
-      </p>
-      <p class="mt-3 text-sm text-slate-300">
-        {{ t("results.status.emptyText") }}
-      </p>
-      <NuxtLink
-        :to="localePath(wrappedLandingLocation(route.query.messenger))"
-        class="mt-8 inline-block rounded-full bg-emerald-400 px-6 py-3 font-semibold text-black no-underline shadow-lg shadow-emerald-500/40 transition-colors hover:bg-emerald-300"
-      >
-        {{ t("results.status.emptyCta") }}
-      </NuxtLink>
+      <div class="no-story__copy">
+        <h1 class="no-story__title">{{ t("results.status.emptyTitle") }}</h1>
+        <p class="no-story__text">{{ t("results.status.emptyText") }}</p>
+        <LandingButton
+          :to="localePath(wrappedLandingLocation(route.query.messenger))"
+        >
+          {{ t("results.status.emptyCta") }}
+        </LandingButton>
+        <button
+          type="button"
+          class="no-story__sample"
+          :disabled="isLoading"
+          @click="openSample('button')"
+        >
+          <AppIcon name="mdi-play-circle-outline" size="18" />
+          {{ t("uploadFlow.sampleWrapped") }}
+        </button>
+        <p v-if="sampleFailed" class="no-story__error" role="alert">
+          {{ t("upload.sampleFailed") }}
+        </p>
+      </div>
+      <WrappedStoryPreview @open="openSample('cards', $event)" />
     </div>
+
+    <!-- "Make your own Wrapped" at the end of somebody else's story: the
+         upload flow over it, at the export steps. Their own story then
+         opens on this page, as from the Wrapped page. -->
+    <WrappedUpload
+      v-if="makingOwn"
+      in-place
+      :messenger="ownMessenger"
+      @dismiss="closeMakeYours"
+    />
   </ClientOnly>
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, provide, reactive, ref, watch } from "vue";
+import {
+  computed,
+  onMounted,
+  provide,
+  reactive,
+  ref,
+  shallowRef,
+  watch,
+} from "vue";
 import { storeToRefs } from "pinia";
-import { wrappedLandingLocation } from "~/utils/messengers/supported";
+import {
+  getSupportedMessenger,
+  wrappedLandingLocation,
+} from "~/utils/messengers/supported";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { useUserDataStore } from "~/stores/wrapped/userDataStore";
 import { hasShareInfo, parseShareInfo } from "~/utils/wrapped/sharing/param";
 import { useI18n } from "vue-i18n";
-import { analyticsWrapped } from "~/composables/useAnalytics";
 import { useLibrary } from "~/composables/useLibrary";
+import { useWrappedSample } from "~/composables/useWrappedSample";
 import { STORY_CONTEXT, type StorySlide } from "~/utils/wrapped/story";
 import {
+  answeredPictureBefore,
   readPictureConsent,
   rememberPictureConsent,
   startWrappedPicture,
@@ -74,6 +115,7 @@ import {
   assignPictureArm,
   getsPicture,
 } from "~/utils/wrapped/pictureTest";
+import { storyOrigin } from "~/utils/wrapped/storyOrigin";
 import Cover from "~/components/wrapped/Stories/Cover.vue";
 import FirstMessages from "~/components/wrapped/Stories/FirstMessages.vue";
 import Total from "~/components/wrapped/Stories/Total.vue";
@@ -90,7 +132,26 @@ import SoftSide from "~/components/wrapped/Stories/SoftSide.vue";
 import LeftOnRead from "~/components/wrapped/Stories/LeftOnRead.vue";
 import Chemistry from "~/components/wrapped/Stories/Chemistry.vue";
 import Stuff from "~/components/wrapped/Stories/Stuff.vue";
+import AiCard from "~/components/wrapped/Stories/AiCard.vue";
 import Finale from "~/components/wrapped/Stories/Finale.vue";
+import { useSubscriptionStore } from "~/stores/subscription";
+import { filledCards } from "~/utils/wrapped/aiCards";
+import {
+  aiSlides,
+  aiSlidesState,
+  backFromPro,
+  makeSlides,
+  openStorySlides,
+  prepareSample,
+  type SlidesOnDevice,
+} from "~/utils/wrapped/aiSlides";
+import {
+  loadSampleSlides,
+  mixIntoStory,
+  sampleSlides,
+  takeSampleStart,
+} from "~/utils/wrapped/aiSampleSlides";
+import { analyticsWrapped } from "~/composables/useAnalytics";
 
 definePageMeta({
   layout: "wrapped",
@@ -100,7 +161,8 @@ const route = useRoute();
 const router = useRouter();
 
 const statsStore = useStatsStore();
-const { result, isSample, me } = storeToRefs(statsStore);
+const { result, isLoading, isSample, me } = storeToRefs(statsStore);
+const { loadSample, sampleFailed } = useWrappedSample();
 const userDataStore = useUserDataStore();
 const library = useLibrary();
 const { activeId } = library;
@@ -108,9 +170,25 @@ const { activeId } = library;
 const { t } = useI18n();
 const localePath = useLocalePath();
 
+// The preview a chat app shows for a story link, from the prerendered page
+// of the link's language: its own title, text and picture rather than the
+// analyzer's. It can't name anyone, as the story is in the fragment, which
+// never reaches the server. The picture's emoji are Twemoji (CC-BY 4.0).
+const { baseUrl } = useRuntimeConfig().public;
+const previewImage = `${baseUrl}/wrapped-share-preview.jpg?v=1`;
 useSeoMeta({
   title: () => t("wrappedSeo.resultsTitle"),
   description: () => t("wrappedSeo.resultsDescription"),
+  ogTitle: () => t("wrappedSeo.shareTitle"),
+  ogDescription: () => t("wrappedSeo.shareDescription"),
+  ogSiteName: "WhatsAnalyze",
+  ogImage: previewImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t("wrappedSeo.shareImageAlt"),
+  twitterTitle: () => t("wrappedSeo.shareTitle"),
+  twitterDescription: () => t("wrappedSeo.shareDescription"),
+  twitterImage: previewImage,
   // Someone's own story, from their own upload: nothing for a search engine.
   // The sitemap leaves it out already (config/routes.js).
   robots: "noindex, follow",
@@ -120,6 +198,12 @@ const shareLoading = ref(false);
 const shareErrorKey = ref<string | null>(null);
 const shareErrorMessage = computed(() =>
   shareErrorKey.value ? t(shareErrorKey.value) : "",
+);
+
+// The switch for the AI slides (nuxt.config.js).
+const { wrappedAi } = useRuntimeConfig().public;
+const aiOffered = computed(
+  () => !!wrappedAi && !isSharedStory.value && !isSample.value,
 );
 
 // Nothing to tell a story about: no analysis in the store, and no share link
@@ -159,16 +243,52 @@ const moveLegacyKeyToHash = () => {
   return true;
 };
 
+/**
+ * "Make your own Wrapped" on somebody else's story: the upload flow opens
+ * over it (WrappedUpload, in place). The shared story is kept, so closing
+ * the flow, or a file that didn't open, leaves it as it was.
+ */
+const makingOwn = ref(false);
+const sharedResult = shallowRef<typeof result.value>(undefined);
+const ownMessenger = computed(() =>
+  getSupportedMessenger(route.query.messenger),
+);
+/**
+ * Their chat is being read, or read and on its way to its own page: the
+ * store no longer holds the shared story, and the new one is not shown
+ * under the shared link.
+ */
+const readingOwnChat = computed(
+  () =>
+    makingOwn.value && (isLoading.value || result.value !== sharedResult.value),
+);
+const openMakeYours = () => {
+  sharedResult.value = result.value;
+  makingOwn.value = true;
+};
+const closeMakeYours = () => {
+  makingOwn.value = false;
+  if (!result.value && sharedResult.value && isSharedStory.value) {
+    result.value = sharedResult.value;
+    isSample.value = false;
+    me.value = null;
+  }
+};
+
 provide(STORY_CONTEXT, {
   isShared: isSharedStory,
   isSample: computed(() => isSample.value),
   guesses: reactive({}),
+  makeYours: openMakeYours,
   // Declared below, with the picture it asks about; read once a slide mounts.
   get picture() {
     return picture;
   },
   get pictureArm() {
     return ownArm;
+  },
+  get ai() {
+    return aiOffered.value ? ai : undefined;
   },
   get me() {
     return reader;
@@ -256,8 +376,28 @@ const slides = computed<StorySlide[]>(() => {
   if (months.some((perMonth) => Object.keys(perMonth).length)) {
     add("Rhythm", Rhythm, { duration: 8000 });
   }
-  add("Finale", Finale);
-  return list;
+  // The AI's cards, once a subscriber had them written on the last slide.
+  // The sample's story has them too, to show what Pro adds.
+  const sample = !!wrappedAi && isSample.value && !isSharedStory.value;
+  const cards = sample
+    ? sampleSlides.value
+    : wrappedAi && isSharedStory.value
+      ? data.aiSlides
+      : aiOffered.value && aiSlidesState.value === "ready"
+        ? aiSlides.value
+        : null;
+  const aiCards = (highlights && cards ? filledCards(cards) : []).map(
+    ({ name, kind, duration }) => ({
+      kind,
+      slide: { name, component: AiCard, props: { kind, sample }, duration },
+    }),
+  );
+  // The sample's come one by one between the free slides, one's own at the
+  // end: they are written while the reader is on the last slide.
+  const story = sample
+    ? mixIntoStory(list, aiCards)
+    : [...list, ...aiCards.map(({ slide }) => slide)];
+  return [...story, { name: "Finale", component: Finale }];
 });
 
 const loadSharedStory = async () => {
@@ -319,11 +459,14 @@ const ownArm = computed(() => (ownStory.value ? pictureArm.value : null));
 // "Don't keep". The picture reads it only if it is this story's chat, and
 // is kept with it once drawn, so a reload shows it again instead of
 // drawing another.
-const onDevice: StoryOnDevice = {
+const onDevice: StoryOnDevice & SlidesOnDevice = {
   chat: async () => (await library.restoreActive())?.messages ?? null,
   picture: (messages, key) => library.sharePicture(messages, key),
   keep: (messages, key, picture) =>
     void library.keepSharePicture(messages, key, picture),
+  slides: (messages, key) => library.wrappedCards(messages, key),
+  keepSlides: (messages, key, slides) =>
+    void library.keepWrappedCards(messages, key, slides),
 };
 const drawPicture = () => {
   const highlights = result.value?.getHighlights;
@@ -332,15 +475,17 @@ const drawPicture = () => {
     void startWrappedPicture($functions, highlights, locale.value, onDevice);
   }
 };
+// Also when the reader's own story replaces somebody else's on this page
+// ("Make your own Wrapped"): the result came first, under the shared link.
 watch(
-  result,
+  [result, ownStory],
   () => {
     if (!import.meta.client || !ownStory.value) return;
     pictureConsent.value = readPictureConsent();
     // Drawn on the first own story; who answered the question before the
-    // test keeps the picture.
+    // test keeps the picture, also when the question changed since.
     const { arm, assigned } = assignPictureArm({
-      answeredBefore: pictureConsent.value !== null,
+      answeredBefore: answeredPictureBefore(),
     });
     pictureArm.value = arm;
     analyticsWrapped.pictureTest(PICTURE_TEST, arm, assigned);
@@ -362,11 +507,78 @@ const picture = {
   },
 };
 
+// The AI slides (utils/wrapped/aiSlides.ts), for Pro.
+const subscriptionStore = useSubscriptionStore();
+const { isSubscriptionValid } = storeToRefs(subscriptionStore);
+const highlightsNow = () => result.value?.getHighlights ?? null;
+const ai = {
+  subscribed: computed(() => isSubscriptionValid.value),
+  make: () => {
+    const highlights = highlightsNow();
+    const { getEmail: email, getSubscriptionId: subscriptionId } =
+      subscriptionStore;
+    if (!highlights || !email || !subscriptionId) return;
+    void makeSlides(
+      $functions,
+      highlights,
+      locale.value,
+      { email, subscriptionId },
+      onDevice,
+    );
+  },
+  prepare: async () => {
+    const highlights = highlightsNow();
+    return !!highlights && !!(await prepareSample(highlights, onDevice.chat));
+  },
+};
+// Back from the subscribe page: on to the last slide, where they left.
+const startAt = ref("");
+if (import.meta.client) {
+  watch(
+    result,
+    () => {
+      startAt.value = isSample.value ? takeSampleStart() : "";
+      const highlights = highlightsNow();
+      if (!highlights || !ownStory.value) return;
+      void openStorySlides(highlights, onDevice);
+      if (aiOffered.value && backFromPro()) startAt.value = "Finale";
+    },
+    { immediate: true },
+  );
+  // After a reload, or in another language: the sample's AI cards again.
+  watch(
+    [isSample, locale],
+    () => {
+      if (wrappedAi && isSample.value) void loadSampleSlides(locale.value, t);
+    },
+    { immediate: true },
+  );
+}
+
 // Who the reader is, as they answered "Which one is you?" in the upload box,
 // so the slides can mark them as "you". Never on a shared story or the
 // sample: the reader isn't anyone in those.
 const reader = {
   name: computed(() => (ownStory.value ? me.value : null)),
+};
+
+// Their own story, made over somebody else's, counts as viewed like one
+// opened from the Wrapped page, with its own group and no share ref.
+watch(ownStory, (own, was) => {
+  if (!own || was !== false || !makingOwn.value) return;
+  makingOwn.value = false;
+  analyticsWrapped.resultsViewed("own_upload", ownArm.value, arrivalRef());
+});
+
+/**
+ * The sample, opened from the page without a story: it stays on this page,
+ * so its view is counted here, as the sample's, once the story is in.
+ */
+const openSample = async (
+  from: "button" | "cards",
+  card?: Parameters<typeof loadSample>[1],
+) => {
+  if (await loadSample(from, card)) analyticsWrapped.resultsViewed("sample");
 };
 
 onMounted(() => {
@@ -375,9 +587,83 @@ onMounted(() => {
   // with a shared story: a new Wrapped is counted at its upload.
   // A legacy link may still be on its way from the query to the hash.
   analyticsWrapped.resultsViewed(
-    !!(buildSearchFromHash() || route.query.key),
+    storyOrigin({
+      isShared: !!(buildSearchFromHash() || route.query.key),
+      isSample: isSample.value,
+      // "No Wrapped yet": nobody saw a story, least of all their own.
+      isEmpty: !result.value,
+    }),
     ownArm.value,
     arrivalRef(),
   );
 });
 </script>
+
+<style scoped>
+.no-story {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+  text-align: center;
+}
+
+.no-story__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.no-story__title {
+  margin: 0;
+  color: #f5f5f7;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.no-story__text {
+  max-width: 28rem;
+  margin: 0.75rem 0 1.5rem;
+  color: rgba(245, 245, 247, 0.7);
+}
+
+.no-story__sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: none;
+  color: #60d8bd;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.no-story__sample:disabled {
+  opacity: 0.5;
+}
+
+.no-story__error {
+  color: #ffb4a8;
+}
+
+@media (min-width: 900px) {
+  .no-story {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 3rem 0 4rem;
+    text-align: start;
+  }
+
+  .no-story__copy {
+    align-items: flex-start;
+  }
+
+  .no-story__sample {
+    padding-inline-start: 0;
+  }
+}
+</style>

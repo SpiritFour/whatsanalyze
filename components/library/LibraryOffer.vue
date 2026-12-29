@@ -45,12 +45,12 @@
         :disabled="busy"
         @click="open"
       >
-        <v-icon size="20">mdi-message-text-outline</v-icon>
+        <AppIcon name="mdi-message-text-outline" size="20" />
         <span class="library-offer__text">
           <strong>{{ t(buttonKey, { name: name(chat) }) }}</strong>
           <span class="library-offer__note">{{ t("library.offerNote") }}</span>
         </span>
-        <v-icon size="20">mdi-arrow-right</v-icon>
+        <AppIcon name="mdi-arrow-right" size="20" />
       </button>
     </slot>
   </div>

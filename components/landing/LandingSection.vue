@@ -20,7 +20,9 @@
       <h2 v-if="title || $slots.title" class="landing-section__title">
         <slot name="title">{{ title }}</slot>
       </h2>
-      <p v-if="text" class="landing-section__text">{{ text }}</p>
+      <p v-if="text || $slots.text" class="landing-section__text">
+        <slot name="text">{{ text }}</slot>
+      </p>
       <slot />
     </div>
   </section>
@@ -169,6 +171,8 @@ export default {
   line-height: 1.1;
   letter-spacing: -0.015em;
   max-width: 24ch;
+  /* No single word left alone on the last line. */
+  text-wrap: balance;
   margin: 0 auto;
 }
 
@@ -178,5 +182,9 @@ export default {
   color: var(--landing-muted);
   max-width: 44rem;
   margin: 1.4rem auto 0;
+
+  :slotted(u) {
+    text-underline-offset: 0.2em;
+  }
 }
 </style>

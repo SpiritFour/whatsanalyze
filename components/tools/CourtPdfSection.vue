@@ -1,18 +1,12 @@
 <template>
-  <!-- Upload and download in one place: on the court and relationship pages
-       the court PDF is the product, so it is not buried under the analyzer's
-       charts. -->
-  <LandingSection theme="white" :title="title">
-    <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
-    <div id="dropzone-slot">
-      <ToolDropzone
-        tool-type="court"
-        @analyzed="onChatAnalyzed"
-        @reset="chat = null"
-      />
-    </div>
+  <!-- The court PDF right under the upload: on the court and relationship
+       pages it is the product, so it is not buried under the analyzer's
+       charts. The upload box is the page's, in its hero: it hands the chat
+       over through the functions exposed below. -->
+  <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
+  <LandingSection v-if="chat" theme="white" :title="title">
     <!-- #payButton: where PdfDownloadPopup scrolls a returning buyer -->
-    <div v-if="chat" id="payButton" class="court-pdf">
+    <div id="payButton" class="court-pdf">
       <p v-if="mediaNotLoaded" class="media-note">
         {{ $t("courtEvidence.mediaNotLoaded") }}
       </p>
@@ -61,7 +55,6 @@ import {
 } from "vue";
 import { defaultPaper } from "~/utils/pdf/paperDefault";
 import { storeToRefs } from "pinia";
-import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import PdfDownloadPopup from "~/components/ChatVisualization/PdfDownloadPopup.vue";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import { Chat } from "~/utils/transformChatData";
@@ -122,14 +115,11 @@ function onChatAnalyzed(payload) {
   source.value = payload.source || null;
   nextTick(() => scrollToSettled("#payButton", { offset: 80 }));
 }
+
+defineExpose({ onChatAnalyzed, reset: () => (chat.value = null) });
 </script>
 
 <style lang="scss" scoped>
-#dropzone-slot {
-  margin-top: 2.5rem;
-  scroll-margin-top: 6rem;
-}
-
 .media-note {
   margin: 0 0 1rem;
   padding: 0.9rem 1.1rem;

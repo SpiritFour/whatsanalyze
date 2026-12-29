@@ -14,8 +14,12 @@ test-checksubscriberstatus-email:
 test-helloworld:
 		$(base-post) --location $(base-url)/helloworld --data '{"data": {"client_id":"ARYQUp4C_oNjNUNkvSPzLeaiulItDmnHUU226OANt2haCKC2c70ZrKZTmRHCPldcu4SD22LmPEuonfec"}}' | yq
 
+# The emulator reads its secrets from functions/.secret.local (ignored by git):
+# the dev project's values from the shared secrets (direnv), the Stripe test
+# key, and the webhook secret `stripe listen` signs local events with.
 functions-local:
-	firebase emulators:start --only functions
+	@node scripts/emulator/write-secrets.mjs
+	firebase emulators:start --only functions --project dev
 
 deploy-functions:
 	firebase deploy --only functions
@@ -24,3 +28,9 @@ deploy-functions:
 # Build first (pnpm build:e2e), or ARGS="--serve dev".
 ios-web:
 	pnpm ios:web $(ARGS)
+
+# Edit the shared secrets in ../whatsanalyze-internal/secrets (its
+# ops/secrets.md). ENV=prod for the loot-goblins-only file.
+ENV ?= dev
+secrets:
+	cd "$$(dirname "$$(git rev-parse --path-format=absolute --git-common-dir)")/../whatsanalyze-internal" && GOOGLE_CLOUD_QUOTA_PROJECT=sheep-it-secrets sops edit secrets/whatsanalyze.$(ENV).env

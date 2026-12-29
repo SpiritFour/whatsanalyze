@@ -6,7 +6,14 @@
 const fs = require("fs");
 const path = require("path");
 const JSZip = require("jszip");
-const { expect, expectAnalysis, test } = require("./fixtures");
+const {
+  expect,
+  expectAnalysis,
+  expectAsked,
+  expectSending,
+  test,
+  withoutWrappedAi,
+} = require("./fixtures");
 
 // The export the importer suite checks (tests/fixtures/importers/signal).
 const EXPORT = path.join(
@@ -147,34 +154,33 @@ test.describe("a Signal export", () => {
           ? "Who puts more effort into this chat?"
           : "Ask who puts in more effort";
       await page.getByRole("link", { name: question }).click();
-      await expect(page).toHaveURL(/ai-chat-analyzer.*messenger=signal/);
+      // The AI flow opens over the results, with the same chat.
+      await expect(page).toHaveURL(/signal-chat-analyzer\/\?ai=effort$/);
+      const flow = page.getByTestId("ai-flow");
+      await expectSending(page, "Who puts more effort into this chat?", {
+        cancel: true,
+      });
+      await expectAsked(page, "Who puts more effort into this chat?");
+      await flow
+        .getByRole("button", { name: "Change the question or add context" })
+        .click();
       await expect(
-        page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
-      ).toBeVisible();
-      await expect(page.locator(".file-name")).toContainText(
-        /Emma Kessler|signal-export/,
-      );
-      await expect(
-        page
+        flow
           .locator("#ai-choose")
           .getByRole("button", { name: "Emma Kessler" }),
       ).toBeVisible();
-      await expect(
-        page.getByRole("button", {
-          name: "Who puts more effort into this chat?",
-        }),
-      ).toHaveClass(/chip--on/);
-      await expect(
-        page.getByRole("link", { name: /Detailed Signal export guide/ }),
-      ).toHaveAttribute("href", "/how-to-export-your-signal-chat/");
 
       if (entry === "Ask AI") {
         await page.reload();
+        await expectSending(page, "Who puts more effort into this chat?", {
+          cancel: true,
+        });
+        await expectAsked(page, "Who puts more effort into this chat?");
+        await flow
+          .getByRole("button", { name: "Change the question or add context" })
+          .click();
         await expect(
-          page.getByRole("heading", { name: "AI Signal Chat Analyzer" }),
-        ).toBeVisible();
-        await expect(
-          page
+          flow
             .locator("#ai-choose")
             .getByRole("button", { name: "Emma Kessler" }),
         ).toBeVisible();
@@ -205,6 +211,7 @@ test.describe("a Signal export", () => {
   test("opens Wrapped from main.jsonl alone and keeps the entry point", async ({
     page,
   }) => {
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/?messenger=signal");
     await page.locator("#dropzone-file").setInputFiles({
       name: "main.jsonl",

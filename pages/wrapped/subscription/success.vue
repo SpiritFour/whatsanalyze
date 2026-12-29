@@ -38,7 +38,7 @@
           {{ autoVerifying ? "Verifying..." : "View Subscription Details" }}
         </button>
         <NuxtLink
-          :to="localePath('/wrapped')"
+          :to="localePath(hasStory ? '/wrapped/results' : '/wrapped')"
           class="py-2 px-4 rounded-md text-sm bg-green-500 text-white hover:bg-green-600 text-center flex items-center"
         >
           Continue to Wrapped
@@ -96,9 +96,9 @@
 
 <script lang="ts" setup>
 import { computed, onMounted, ref } from "vue";
-import { httpsCallable } from "firebase/functions";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/vue/24/solid";
 import { useSubscriptionStore } from "~/stores/subscription";
+import { useStatsStore } from "~/stores/wrapped/stats";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
 
 definePageMeta({
@@ -126,6 +126,9 @@ const result = ref<CheckoutSessionResult | null>(null);
 const failed = ref(false);
 const autoVerifying = ref(false);
 const subscriptionStore = useSubscriptionStore();
+// Subscribed from their story: back to it, not to a new upload.
+const statsStore = useStatsStore();
+const hasStory = computed(() => !!statsStore.result && !statsStore.isSample);
 
 const sessionId = computed(() => (route.query.session_id as string) || "");
 
@@ -176,9 +179,9 @@ const getCheckoutSessionData = async (id: string) => {
   result.value = null;
   try {
     const nuxtApp = useNuxtApp();
-    const functions = nuxtApp.$functions as any;
-    const getCheckoutSession = httpsCallable(functions, "getCheckoutSession");
-    const res = await getCheckoutSession({ sessionId: id });
+    const res = await nuxtApp.$firebase.callFunction("getCheckoutSession", {
+      sessionId: id,
+    });
     const session = res.data as CheckoutSessionResult;
 
     // An unpaid session is not a successful payment, however far through

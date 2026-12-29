@@ -1,53 +1,56 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
+      privacy="ai"
       :breadcrumbs="breadcrumbs"
       :title="t('brandonAlt.heroTitle')"
       :subtitle="t('brandonAlt.heroSubtitle')"
-      :cta-text="t('brandonAlt.heroCta')"
-      cta-to="#dropzone-slot"
       :note="t('brandonAlt.heroNote')"
-      @click="onCtaClick"
     >
-      <!-- What the AI gives you, shown with the real report cards rather than
-           described: the competitor pages all lead with a picture of theirs. -->
-      <figure class="preview">
-        <div class="preview__back">
-          <LandingStatsMock
-            :days-label="t('days')"
-            :messages-label="t('messages')"
-            :people-label="t('people')"
-            :example-label="t('exampleDataLabel')"
-          />
-        </div>
-        <div class="preview__front">
-          <AiReport :report="exampleReport" />
-        </div>
-        <figcaption class="preview__caption mono-label">
-          {{ t("brandonAlt.exampleBadge") }}
-        </figcaption>
-      </figure>
-    </LandingHero>
-
-    <!-- Upload right here rather than on the next page. A chat restored from
-         earlier in this visit only offers the button, so coming back to this
-         page does not bounce anyone straight to the analyzer. -->
-    <LandingSection theme="white" :title="t('brandonAlt.ctaTitle')">
+      <!-- Upload right here rather than on the next page. A chat restored from
+           earlier in this visit only offers the button, so coming back to this
+           page does not bounce anyone straight to the analyzer. -->
       <div
         id="dropzone-slot"
         @change.capture="acted = true"
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="ai" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="ai"
+          title="uploadFlow.titles.brandon"
+          @analyzed="onAnalyzed"
+        />
       </div>
-      <div v-if="chatReady" class="upload__next">
-        <LandingButton :to="aiPath" @click="trackCta">
-          {{ t("brandonAlt.ctaButton") }}
-        </LandingButton>
-      </div>
-    </LandingSection>
+      <template #after-upload>
+        <div v-if="chatReady" class="upload__next">
+          <LandingButton :to="aiPath" @click="trackCta">
+            {{ t("brandonAlt.ctaButton") }}
+          </LandingButton>
+        </div>
+      </template>
+      <template #side>
+        <!-- What the AI gives you, shown with the real report cards rather
+             than described: the competitor pages all lead with a picture of
+             theirs. -->
+        <figure class="preview">
+          <div class="preview__back">
+            <LandingStatsMock
+              :days-label="t('days')"
+              :messages-label="t('messages')"
+              :people-label="t('people')"
+              :example-label="t('exampleDataLabel')"
+            />
+          </div>
+          <div class="preview__front">
+            <AiReport :report="exampleReport" />
+          </div>
+          <figcaption class="preview__caption mono-label">
+            {{ t("brandonAlt.exampleBadge") }}
+          </figcaption>
+        </figure>
+      </template>
+    </ChatHero>
 
     <LandingSection
       theme="light"
@@ -68,13 +71,15 @@
             <tr v-for="row in rows" :key="row.label">
               <th scope="row">{{ row.label }}</th>
               <td>
-                <v-icon size="18" class="compare__mark">
-                  mdi-check-circle-outline
-                </v-icon>
+                <AppIcon
+                  name="mdi-check-circle-outline"
+                  size="18"
+                  class="compare__mark"
+                />
                 {{ row.us }}
               </td>
               <td>
-                <v-icon size="18" class="compare__mark">mdi-close</v-icon>
+                <AppIcon name="mdi-close" size="18" class="compare__mark" />
                 {{ row.them }}
               </td>
             </tr>
@@ -179,6 +184,7 @@ import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import AiReport from "~/components/ai/AiReport.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import { scrollToDropzone } from "~/composables/useToolPage";
 import CompetitorSources from "~/components/landing/CompetitorSources.vue";
 
@@ -188,7 +194,7 @@ import {
 } from "~/config/competitors";
 
 export default {
-  components: { AiReport, ToolDropzone, CompetitorSources },
+  components: { AiReport, ChatHero, ToolDropzone, CompetitorSources },
   setup() {
     const { t, locale, localeProperties } = useI18n();
     const localePath = useLocalePath();
@@ -238,7 +244,8 @@ export default {
     );
 
     const faq = computed(() =>
-      [1, 2, 3, 4].map((i) => ({
+      // 5 is about reviews: second, next to "is it safe".
+      [1, 2, 5, 3, 4].map((i) => ({
         q: t(`brandonAlt.faq${i}Q`),
         a: t(`brandonAlt.faq${i}A`, {
           price: formatPrice(SUBSCRIPTION_PRICE, locale.value),
@@ -326,7 +333,7 @@ export default {
 .preview {
   position: relative;
   max-width: 560px;
-  margin: 2.5rem auto 0;
+  margin: 0 auto;
   padding-bottom: 2rem;
 }
 
@@ -361,10 +368,6 @@ export default {
 }
 
 @media (min-width: 1000px) {
-  .preview {
-    margin-top: 0;
-  }
-
   .preview__front {
     margin-left: -1rem;
   }
@@ -421,10 +424,6 @@ export default {
 .compare__mark {
   margin: -0.15em 0.35rem 0 0;
   opacity: 0.85;
-}
-
-#dropzone-slot {
-  margin-top: 2.5rem;
 }
 
 .upload__next {

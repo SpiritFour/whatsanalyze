@@ -9,9 +9,15 @@ const {
   EXAMPLE_CHAT,
   expect,
   expectAnalysis,
+  expectAsked,
+  expectSending,
+  gaEvents,
+  newYearSeason,
   stubCallable,
   stubCallableFailure,
+  stubStripeCheckout,
   test,
+  withoutWrappedAi,
   zipExport,
 } = require("./fixtures");
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
@@ -24,7 +30,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Analyze your WhatsApp Chat in Seconds",
+        name: "Analyze your WhatsApp Chat",
       }),
     ).toBeVisible();
     await expect(page.locator("#uploadmytextfile")).toBeAttached();
@@ -71,10 +77,74 @@ test.describe("the analyzer", () => {
       page.locator("#results").getByText("Sample chat analysis"),
     ).toBeVisible();
     await page.locator("#ask-ai").getByRole("link").first().click();
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/\?ask=/);
+    await expect(page).toHaveURL(/\/\?ai=into/);
     await expect(
-      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
+      page.getByTestId("ai-flow").locator("#ai-choose"),
     ).toBeVisible();
+  });
+
+  // #583: the upload button has to be on the first screen, laptops included,
+  // and the hero fills that screen, so the next section's heading is not the
+  // first thing read.
+  for (const [width, height] of [
+    [375, 667],
+    [360, 740],
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    test(`shows the upload button and only the hero at ${width}×${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const cta = page
+        .locator("#dropzone-slot")
+        .getByRole("button", { name: "Analyze your chat now" });
+      await expect(cta).toBeInViewport({ ratio: 1 });
+      const next = page.getByRole("heading", {
+        name: "Is this a crush? Ask your chat.",
+      });
+      await expect(next).toBeAttached();
+      await expect(next).not.toBeInViewport();
+    });
+  }
+
+  // Each feature opens the same upload as "Analyze your chat now"; the chat
+  // then goes to that feature: the PDF tool, the AI analyzer, these charts.
+  test("takes the PDF card's chat through the upload to the PDF tool", async ({
+    page,
+  }) => {
+    const flow = page.getByTestId("upload-flow");
+    await page.goto("/");
+    await page.getByTestId("home-feature-pdf").click();
+    await expect(flow).toBeVisible();
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await expect(page).toHaveURL(/\/tools\/whatsapp-to-pdf\/?$/);
+    // No second upload: the chat came along.
+    await expect(
+      page.locator(".chat-preview .cv-bubble").first(),
+    ).toBeVisible();
+  });
+
+  test("keeps the charts card's chat on this page", async ({ page }) => {
+    const flow = page.getByTestId("upload-flow");
+    await page.goto("/");
+    await page.getByTestId("home-feature-charts").click();
+    await expect(flow).toBeVisible();
+    await page.locator("#uploadmytextfile").setInputFiles(EXAMPLE_CHAT);
+    await expectAnalysis(page);
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+  });
+
+  test("forgets the feature when its upload is closed", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("home-feature-pdf").click();
+    await page.getByTestId("upload-flow-close").click();
+    await expect(page.getByTestId("upload-flow")).toBeHidden();
+    await analyzeChat(page);
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
   });
 
   test("keeps the sample reset fixed while scrolling and returns to the upload card @mobile @ios", async ({
@@ -88,12 +158,11 @@ test.describe("the analyzer", () => {
     await trySample.click();
     await expectAnalysis(page);
 
-    // The AI demo hands the sample back in memory when returning to the analyzer.
+    // The AI demo opens over the sample's results, and back closes it.
     await page.locator("#ask-ai").getByRole("link").first().click();
-    await expect(
-      page.getByText("Sample WhatsApp Chat (Emma & Leo)"),
-    ).toBeVisible();
-    await page.locator(".site-header__brand").click();
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId("ai-flow")).toHaveCount(0);
     await expect(page).toHaveURL(new URL("/", page.url()).href);
     await expectAnalysis(page);
 
@@ -160,20 +229,9 @@ test.describe("the analyzer", () => {
     await hongKong.context.close();
   });
 
-  test("shows the three biggest apps and the rest behind +N", async ({
-    page,
-  }) => {
+  test("shows every app as its logo alone", async ({ page }) => {
     await page.goto("/");
     const apps = page.getByRole("group", { name: "Works with" });
-    await expect(apps.locator(".messenger-logos__name")).toHaveText([
-      "WhatsApp",
-      "Instagram",
-      "Telegram",
-    ]);
-    const more = apps.getByRole("button", { name: "Show 4 more apps" });
-    await expect(more).toHaveText("+4");
-    await more.click();
-    await expect(more).toHaveCount(0);
     await expect(apps.locator(".messenger-logos__name")).toHaveText([
       "WhatsApp",
       "Instagram",
@@ -183,15 +241,32 @@ test.describe("the analyzer", () => {
       "Signal",
       "KakaoTalk",
     ]);
+    // The names are there for screen readers only: clipped to a pixel.
+    for (const name of await apps.locator(".messenger-logos__name").all()) {
+      expect((await name.boundingBox()).width).toBeLessThanOrEqual(1);
+    }
+    const signal = apps.getByRole("button", { name: "Signal", exact: true });
+    await expect(signal.locator("svg")).toBeVisible();
+    await expect(signal).toHaveAttribute("title", "Signal");
+    await expect(apps.getByRole("button", { name: /more apps/ })).toHaveCount(
+      0,
+    );
+    // The page's text is the hero title and the upload, no line under it.
+    await expect(page.locator(".landing-hero__subtitle")).toHaveCount(0);
 
-    // A messenger page always shows its own app, even one ranked lower.
     await page.goto("/signal-chat-analyzer/");
-    await expect(
-      apps.getByRole("button", { name: "Signal", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await expect(
-      apps.getByRole("button", { name: "Show 3 more apps" }),
-    ).toBeVisible();
+    await expect(signal).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("shows upload directly only while the box is hovered", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const card = page.locator("#dropzone-slot");
+    const direct = card.getByTestId("upload-direct");
+    await expect(direct).toHaveCSS("opacity", "0");
+    await card.getByTestId("upload-try-now").hover();
+    await expect(direct).not.toHaveCSS("opacity", "0");
   });
 
   test("switches the whole landing page only when a messenger is selected @mobile @ios", async ({
@@ -212,16 +287,12 @@ test.describe("the analyzer", () => {
     });
     await expect(instagram.locator("svg")).toBeVisible();
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
-    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
+    await expect(title).toHaveText("Analyze your WhatsApp Chat");
 
     // The previous homepage switched the highlighted brand every 3.2 seconds.
     await page.clock.runFor(3500);
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true");
-    await expect(title).toHaveText("Analyze your WhatsApp Chat in Seconds");
-
-    const more = apps.getByRole("button", { name: "Show 4 more apps" });
-    if (hasTouch) await more.tap();
-    else await more.click();
+    await expect(title).toHaveText("Analyze your WhatsApp Chat");
 
     for (const [app, id, instructions, color] of [
       ["Signal", "signal", /main\.jsonl for text/, "rgb(91, 141, 246)"],
@@ -246,13 +317,13 @@ test.describe("the analyzer", () => {
       else await button.click();
       await expect(button).toHaveAttribute("aria-pressed", "true");
       await expect(apps.locator('[aria-pressed="true"]')).toHaveCount(1);
-      await expect(title).toHaveText(`Analyze your ${app} Chat in Seconds`);
+      await expect(title).toHaveText(`Analyze your ${app} Chat`);
       await expect(title.locator(".messenger-word__current")).toHaveCSS(
         "color",
         color,
       );
       await expect(page.locator("#dropzone-slot")).toContainText(
-        `Get your ${app} analytics report`,
+        `See your ${app} chat stats`,
       );
       await expect(page.locator("#export-guide")).toContainText(instructions);
       await expect(
@@ -292,7 +363,6 @@ test.describe("the analyzer", () => {
       guide.getByRole("link", { name: /Detailed WhatsApp export guide/ }),
     ).toHaveAttribute("href", /\/how-to-export-your-whatsapp-chat\/?$/);
     const apps = page.getByRole("group", { name: "Works with" });
-    await apps.getByRole("button", { name: "Show 4 more apps" }).click();
     await apps.getByRole("button", { name: "Signal", exact: true }).click();
     await expect(
       guide.getByRole("link", { name: /Detailed Signal export guide/ }),
@@ -343,7 +413,7 @@ test.describe("the analyzer", () => {
     await expect(badge("Telegram")).toHaveAttribute("aria-pressed", "true");
     await expect(input).toHaveAttribute("data-same-input", "");
     await expect(page.locator("#dropzone-slot")).toContainText(
-      "Get your Telegram analytics report",
+      "See your Telegram chat stats",
     );
 
     await page.reload();
@@ -393,7 +463,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.locator("#results").getByText("Your Analysis", { exact: true }),
     ).toBeVisible();
-    await expect(card).toContainText("Get your WhatsApp analytics report");
+    await expect(card).toContainText("See your WhatsApp chat stats");
     await expect(selectFile).toBeVisible();
 
     const [chooser] = await Promise.all([
@@ -465,6 +535,54 @@ test.describe("the analyzer", () => {
       );
     });
   }
+
+  test("has the court video with captions in every language", async ({
+    page,
+  }) => {
+    // prettier-ignore
+    const locales = ["en", "de", "es", "fr", "he", "hi", "it", "ja", "ko", "pt", "zh-hant"];
+    for (const locale of locales) {
+      const path = locale === "en" ? "" : `/${locale}`;
+      const html = await page.request.get(`${path}/tools/court-evidence/`);
+      const file = `/video/court-evidence-${locale}`;
+      expect(await html.text()).toContain(`src="${file}.mp4"`);
+      for (const [end, type] of [
+        ["mp4", "video/mp4"],
+        ["webp", "image/webp"],
+      ]) {
+        const { "content-type": got } = (
+          await page.request.head(`${file}.${end}`)
+        ).headers();
+        expect(got, `${file}.${end}`).toBe(type);
+      }
+    }
+  });
+
+  test("counts the court video once on screen, started and finished", async ({
+    page,
+  }) => {
+    const steps = async () =>
+      (await gaEvents(page))
+        .filter(({ name }) => name === "tool_video")
+        .map(({ params }) => params.step);
+    await page.goto("/de/tools/court-evidence");
+    await expect(page.locator("#dropzone-slot")).toBeVisible();
+    const video = page.locator(".court-video video");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(page.locator(".court-video figcaption")).toContainText(
+      "KI-generiertes Video",
+    );
+    expect(await steps()).toEqual([]);
+
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(steps).toEqual(["view"]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await video.scrollIntoViewIfNeeded();
+    // Playing again after a pause is still one view.
+    for (const event of ["play", "play", "ended"])
+      await video.dispatchEvent(event);
+    await expect.poll(steps).toEqual(["view", "play", "end"]);
+  });
 
   // The PDF can only show what the export contains: say so before anyone pays.
   test("tells a court buyer which media the export is missing", async ({
@@ -622,14 +740,15 @@ test.describe("the analyzer", () => {
       .getByRole("link", { name: "Who puts more effort into this chat?" })
       .click();
 
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
-    // The chat is already there and the question already picked.
+    // Over the results, not on another page.
+    await expect(page).toHaveURL(/\/\?ai=effort$/);
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    // The chat is already there, the question on its way, unless cancelled.
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
     await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.getByRole("button", {
-        name: "Who puts more effort into this chat?",
-      }),
-    ).toHaveClass(/chip--on/);
+    await expectAsked(page, "Who puts more effort into this chat?");
   });
 
   test("opens a lens on the results and asks the AI from it", async ({
@@ -648,13 +767,12 @@ test.describe("the analyzer", () => {
     await page
       .getByRole("link", { name: "Ask who puts in more effort" })
       .click();
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
-    await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.getByRole("button", {
-        name: "Who puts more effort into this chat?",
-      }),
-    ).toHaveClass(/chip--on/);
+    await expect(page).toHaveURL(/\/\?ai=effort$/);
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
+    await expectAsked(page, "Who puts more effort into this chat?");
   });
 
   test("completes the full flow: upload chat, click follow-up question, and run AI analysis", async ({
@@ -732,30 +850,21 @@ test.describe("the analyzer", () => {
     await expect(questionLink).toBeVisible();
     await questionLink.click();
 
-    // 3. Confirm hand-off to AI chat analyzer with preset selected
-    await expect(page).toHaveURL(/\/tools\/ai-chat-analyzer\/?\?/);
-    await expect(page.locator("#ai-choose")).toBeVisible();
-    await expect(
-      page.getByRole("button", {
-        name: "Who puts more effort into this chat?",
-      }),
-    ).toHaveClass(/chip--on/);
-
-    // 4. Click "Get my AI report"
-    const runButton = page.getByRole("button", {
-      name: "Get my AI report",
-    });
-    await expect(runButton).toBeVisible();
-    await runButton.click();
+    // 3. Confirm hand-off to the AI flow with preset selected
+    await expect(page.getByTestId("ai-flow")).toBeVisible();
+    // 4. Sent on its own once the countdown runs out
+    await expectSending(page, "Who puts more effort into this chat?");
 
     // 5. Verify the report renders the answers, summary, vibe, and topics
-    await expect(page.locator("#ai-report")).toBeVisible();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 15000 });
     await expect(
       page.getByText(
         "Both participants communicate actively, with Alex initiating conversations slightly more often.",
       ),
     ).toBeVisible();
-    await expect(page.getByText("Warm and cheerful")).toBeVisible();
+    await expect(
+      page.locator(".vibe-pill", { hasText: "Warm and cheerful" }),
+    ).toBeVisible();
     await expect(
       page.getByText(
         "A close, friendly exchange discussing daily plans and shared interests.",
@@ -767,13 +876,15 @@ test.describe("the analyzer", () => {
       page.getByText("Weekend plans", { exact: true }),
     ).toBeVisible();
 
-    // One share block, one button: no separate link button below it.
-    const share = page.getByRole("region", { name: "Share this analysis" });
+    // One share block, one button: no separate link button below it. In
+    // the flow: the results behind it have share buttons of their own.
+    const flow = page.getByTestId("ai-flow");
+    const share = flow.getByRole("region", { name: "Pass this reading on" });
     await expect(
       share.getByRole("button", { name: "Copy link" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Create link and/ }),
+      flow.getByRole("button", { name: /Create link and/ }),
     ).toHaveCount(0);
 
     // Verify backend callable was sent the digest and the question
@@ -811,10 +922,10 @@ test.describe("the analyzer", () => {
     // The locked rest shows as blurred cards: 1 + 2 + 3, and one for moments.
     await expect(report.locator(".report-card--locked")).toHaveCount(7);
     expect(JSON.parse(aiCalls[0].postData()).data.email).toBeUndefined();
-    // Without Pro: the same share block, with the plain link and no card.
-    const share = page.getByRole("region", { name: "Share this analysis" });
+    // Without Pro: the same share card, with the plain link and no picture.
+    const share = page.getByRole("region", { name: "Pass this reading on" });
     await expect(
-      share.getByText("Send the full analysis as a private link."),
+      share.getByText(/Or share the link with anyone\.$/),
     ).toBeVisible();
     await expect(
       share.getByRole("button", { name: "Copy link" }),
@@ -915,7 +1026,7 @@ test.describe("the analyzer", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /^Analysiere deinen (WhatsApp|Signal)-Chat in Sekunden$/,
+        name: /^Analysiere deinen (WhatsApp|Signal)-Chat$/,
       }),
     ).toBeVisible();
   });
@@ -998,6 +1109,230 @@ test.describe("wrapped", () => {
     ).toBeVisible();
   });
 
+  test("starts with the upload on the first screen @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const height = page.viewportSize().height;
+    for (const id of ["upload-try-now", "upload-sample"]) {
+      const box = await page.getByTestId(id).first().boundingBox();
+      expect(box.y + box.height).toBeLessThan(height);
+    }
+  });
+
+  test("shows the sample's own story in the hero", async ({ page }) => {
+    await page.goto("/wrapped/");
+    const preview = page.getByTestId("wrapped-preview");
+    // In the order the story tells them.
+    const ids = [
+      "total",
+      "podium",
+      "age",
+      "soft",
+      "left",
+      "chemistry",
+      "roles",
+    ];
+    const cards = [];
+    for (const id of ids) {
+      const texts = await preview
+        .locator(`[data-card=${id}] .story-slide :is(p, span)`)
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((node) => !node.children.length)
+            .map((node) => node.textContent.trim())
+            .filter(Boolean),
+        );
+      expect(texts.length).toBeGreaterThan(3);
+      cards.push(texts);
+    }
+    // Next to them, what the AI adds with Pro.
+    const ai = preview.locator("[data-card^=ai-]");
+    await expect(ai).toHaveCount(ids.length);
+    for (const card of await ai.all()) await expect(card).toContainText("Pro");
+    await expect(preview.locator("[data-card]")).toHaveCount(ids.length * 2);
+    // One free, one of Pro's.
+    const order = await preview
+      .locator("[data-card]")
+      .evaluateAll((nodes) => nodes.map((node) => node.dataset.card));
+    expect(order.map((card) => card.startsWith("ai-"))).toEqual(
+      order.map((_, index) => index % 2 === 1),
+    );
+    // The message of the year is a real one, there as well.
+    const quote = await preview
+      .locator("[data-card=ai-message] .story-preview__quote")
+      .textContent();
+    const sample = await (await page.request.get("/sample/chat.txt")).text();
+    expect(sample).toContain(`Leo: ${quote.trim()}`);
+
+    await expect(page.getByTestId("upload-sample")).toHaveText(
+      "See an example Wrapped",
+    );
+    // A tap on the cards opens the whole story.
+    await page
+      .getByTestId("wrapped-preview")
+      .getByRole("button", { name: "See an example Wrapped" })
+      .click();
+    await page.waitForURL(/wrapped\/results/);
+    expect(
+      (await gaEvents(page))
+        .filter((event) => event.name === "wrapped_sample_opened")
+        .map((event) => event.params.from),
+    ).toEqual(["cards"]);
+
+    // And every text on a card is one the story's slide has.
+    for (const [eyebrow, ...texts] of cards) {
+      const slide = page.locator(".story-slide", { hasText: eyebrow });
+      for (let step = 0; step < 25 && !(await slide.count()); step++) {
+        await page.keyboard.press("ArrowRight");
+        await page.waitForTimeout(50);
+      }
+      for (const text of texts) await expect(slide).toContainText(text);
+    }
+  });
+
+  test("brings a new card to the front of the hero's deck", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    const front = page.locator(".story-preview__card--front");
+    await expect(front).toHaveAttribute("data-card", "age");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(front).toHaveAttribute("data-card", "chemistry");
+  });
+
+  test("switches the deck's cards with a click, and opens the example only from the play button", async ({
+    page,
+  }) => {
+    // Nothing moves on its own
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    const front = page.locator(".story-preview__card--front");
+    const box = await page.locator(".story-preview__fan").boundingBox();
+    const middle = box.x + box.width / 2;
+    const y = box.y + box.height * 0.4;
+    await page.mouse.click(middle, y);
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await page.waitForTimeout(700);
+    // The one behind on the left goes back
+    const left = await page.locator(".story-preview__card--left").boundingBox();
+    await page.mouse.click(left.x + 45, y);
+    await expect(front).toHaveAttribute("data-card", "age");
+    // A swipe is one step, not a step and a click
+    await page.mouse.move(middle + 50, y);
+    await page.mouse.down();
+    await page.mouse.move(middle - 50, y, { steps: 4 });
+    await page.mouse.up();
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(page).toHaveURL(/\/wrapped\/$/);
+
+    await page.getByTestId("wrapped-preview-open").click();
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
+  });
+
+  test("on a phone, a swipe switches the deck's cards and a scroll doesn't @mobile @ios @phone-only", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    const fan = page.locator(".story-preview__fan");
+    const front = page.locator(".story-preview__card--front");
+    await expect(fan).toHaveClass(/is-playing/);
+    const swipe = async (dx, end) => {
+      const touch = { pointerType: "touch", bubbles: true, clientY: 300 };
+      await fan.dispatchEvent("pointerdown", { ...touch, clientX: 200 });
+      await fan.dispatchEvent(end, { ...touch, clientX: 200 + dx });
+    };
+    await swipe(-80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await swipe(-80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "chemistry");
+    await swipe(80, "pointerup");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    // The browser takes an up-and-down move for scrolling
+    await swipe(-80, "pointercancel");
+    await expect(front).toHaveAttribute("data-card", "ai-emojis");
+    await expect(fan).toHaveCSS("touch-action", "pan-y");
+  });
+
+  test("says what the AI cards are, above the press quotes", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    // The AI is only for who asks for it, and the first screen says so.
+    await expect(page.locator(".chat-hero__privacy")).toHaveText(
+      "Private on device · Optional cloud AI",
+    );
+    const section = page.getByTestId("wrapped-ai-cards");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      "11 AI cards for your WhatsApp Wrapped",
+    );
+    await expect(section.getByRole("listitem")).toHaveCount(11);
+    await expect(section).toContainText("OpenAI");
+    await expect(section).toContainText("€4.99 first month · then €9.99");
+    await expect(
+      page.locator('[data-testid="wrapped-ai-cards"] + section'),
+    ).toContainText("Press & community love");
+
+    // Asked in the FAQ too, and there for search engines.
+    const faq = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(faq.join()).toContain("What do the AI cards for my Wrapped cost?");
+
+    // For free: the same upload window as the box opens.
+    await section.getByRole("button", { name: /Create my free/ }).click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
+    expect(
+      (await gaEvents(page))
+        .filter((event) => event.name === "tool_cta_click")
+        .map((event) => event.params.cta_type),
+    ).toEqual(["upload"]);
+  });
+
+  test("sells Pro next to the AI cards, straight at Stripe", async ({
+    page,
+  }) => {
+    const checkout = await stubStripeCheckout(page);
+    await page.goto("/wrapped/");
+    await page.getByTestId("wrapped-ai-cards-buy").click();
+    await page.waitForURL("https://checkout.stripe.test/**");
+    const { mode, successUrl } = checkout.at(-1).postDataJSON().data;
+    expect(mode).toBe("subscription");
+    expect(successUrl).toContain("/wrapped/subscription/success");
+  });
+
+  test("offers a subscriber no second subscription there", async ({ page }) => {
+    await page.addInitScript(
+      (subscription) =>
+        localStorage.setItem(
+          "subscription",
+          JSON.stringify({ subscription, isVerified: true }),
+        ),
+      activeSubscription(),
+    );
+    await page.goto("/wrapped/");
+    const actions = page.getByTestId("wrapped-ai-cards-actions");
+    await expect(actions).toContainText("Included in your subscription");
+    await expect(page.getByTestId("wrapped-ai-cards-buy")).toHaveCount(0);
+    await expect(actions).not.toContainText("€");
+    await actions.getByRole("button", { name: "Create my Wrapped" }).click();
+    await expect(page.getByTestId("upload-flow")).toBeVisible();
+  });
+
+  test("leaves the deck still for those who asked for less motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/wrapped/");
+    await page.waitForTimeout(6000);
+    await expect(page.locator(".story-preview__card--front")).toHaveAttribute(
+      "data-card",
+      "age",
+    );
+  });
+
   test("walks the export guide to the upload", async ({ page }) => {
     await page.goto("/wrapped/");
     const guide = page.locator("#guide");
@@ -1037,6 +1372,7 @@ test.describe("wrapped", () => {
   test("sends 'Analyze another chat' back to the Wrapped upload", async ({
     page,
   }) => {
+    await withoutWrappedAi(page);
     await page.goto("/wrapped/");
     await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
     await page.waitForURL(/wrapped\/results/);
@@ -1166,8 +1502,10 @@ test.describe("tools and navigation", () => {
 
     const groups = page.locator(".tools-group");
     await expect(groups).toHaveCount(3);
-    // The situation pages
-    await expect(groups.nth(0).locator(".tool-card")).toHaveCount(4);
+    // The situation pages, the New Year's one first while it is in season
+    await expect(groups.nth(0).locator(".tool-card")).toHaveCount(
+      newYearSeason() ? 5 : 4,
+    );
     // Chat Analytics, the AI analyzer included
     await expect(groups.nth(1).locator(".tool-card")).toHaveCount(5);
     // The PDF tools: WhatsApp to PDF, then the two court documents
@@ -1211,8 +1549,9 @@ test.describe("tools and navigation", () => {
     // The support links share the class, so the products are only the ones in
     // the bar that carries the label.
     const nav = page.locator(".site-header__nav[aria-label='Products']");
-    // The two products you are not in, as plain links rather than a dropdown.
-    await expect(nav.locator("a")).toHaveCount(2);
+    // All three products, as plain links rather than a dropdown, the same
+    // on every page (whatsanalyze-internal#170).
+    await expect(nav.locator("a")).toHaveCount(3);
     await expect(page.locator(".site-header__dropdown")).toHaveCount(0);
     // A "start the analyzer" button on the analyzer itself is not a call to
     // action — the homepage header has none.
@@ -1222,10 +1561,12 @@ test.describe("tools and navigation", () => {
     await page.waitForURL(/.*\/tools\/$/);
     await expect(page.locator(".tools-directory")).toBeVisible();
 
-    // The product you are in drops out of the bar and the analyzer takes its
-    // slot, so there are always two ways on to the other two.
-    await expect(nav.locator("a")).toHaveCount(2);
-    await expect(nav.locator("a[href='/tools/']")).toHaveCount(0);
+    // The product you are in stays in the bar, marked as the current page.
+    await expect(nav.locator("a")).toHaveCount(3);
+    await expect(nav.locator("a[href='/tools/']")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     await expect(nav.locator("a[href='/']")).toHaveCount(1);
 
     await nav.locator("a[href='/wrapped/']").click();
@@ -1238,7 +1579,7 @@ test("every upload box names what the page gives, without file types", async ({
   page,
 }) => {
   for (const [path, title] of [
-    ["/", "Get your WhatsApp analytics report"],
+    ["/", "See your WhatsApp chat stats"],
     ["/tools/whatsapp-to-pdf/", "Turn your WhatsApp chat into a PDF"],
     ["/wrapped/?messenger=signal", "Get your Signal Wrapped"],
   ]) {
@@ -1313,19 +1654,21 @@ test.describe("painting before hydration", () => {
     });
   }
 
-  test("reserves the space the example charts will fill", async ({
+  test("reserves the space the sample's results will fill", async ({
     browser,
   }, testInfo) => {
     const { context, page } = await withoutJavaScript(browser, testInfo, "/");
 
-    // The example charts fetch their data in the browser, so with scripting
-    // off they can never arrive. The block they will occupy is still the full
-    // height, which is what stops the page jumping when they do.
-    const preview = page.locator(".home-preview").first();
-    await expect(preview).toBeVisible();
-    const box = await preview.boundingBox();
-    expect(box.height).toBeGreaterThan(300);
-    await expect(preview.locator(".v-skeleton-loader").first()).toBeVisible();
+    // The sample's reading loads in the browser, so with scripting off it can
+    // never arrive. The block it will occupy is still the full height, which
+    // is what stops the page jumping when it does.
+    const example = page.getByTestId("ai-example");
+    await expect(example).toBeVisible();
+    expect((await example.boundingBox()).height).toBeGreaterThan(600);
+    // The other tab's words are in the page for search engines.
+    await expect(page.locator("#sample-panel-statistics")).toContainText(
+      "These Charts Tell Your Story",
+    );
 
     await context.close();
   });

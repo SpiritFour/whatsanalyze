@@ -1,19 +1,13 @@
 <template>
   <!-- WhatsApp to PDF: upload, pick a look, see it, print or download it.
        The preview, the browser printout and the PDF are one piece of HTML
-       (utils/pdf/chatView.ts), so they cannot drift apart. -->
-  <LandingSection theme="white" :title="title" :text="text">
-    <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
-    <div id="dropzone-slot">
-      <ToolDropzone
-        tool-type="pdf"
-        @analyzed="onChatAnalyzed"
-        @me="onMe"
-        @reset="chat = null"
-      />
-    </div>
-
-    <div v-if="chat" id="chat-pdf-tool" class="chat-pdf">
+       (utils/pdf/chatView.ts), so they cannot drift apart.
+       The upload box is the page's, in its hero: it hands the chat over
+       through the functions exposed below, and this section opens under the
+       hero once there is one. -->
+  <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
+  <LandingSection v-if="chat" theme="white" :title="title" :text="text">
+    <div id="chat-pdf-tool" class="chat-pdf">
       <p v-if="mediaNotLoaded" class="chat-pdf__note">
         {{ t("pdfTool.mediaNotLoaded") }}
       </p>
@@ -353,7 +347,7 @@
                   t("pdfTool.previewRange", {
                     start: previewStart + 1,
                     end: previewEnd,
-                    total: filteredMessages.length,
+                    total: writtenCount,
                   })
                 }}
               </p>
@@ -431,8 +425,8 @@
         />
       </div>
     </div>
-    <PdfAnalyticsCapture ref="analyticsCapture" />
   </LandingSection>
+  <PdfAnalyticsCapture ref="analyticsCapture" />
 </template>
 
 <script setup>
@@ -450,7 +444,6 @@ import {
   watch,
 } from "vue";
 import { storeToRefs } from "pinia";
-import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import ChatPreview from "~/components/tools/ChatPreview.vue";
 import ChatPdfDesign from "~/components/tools/ChatPdfDesign.vue";
 import CoverPreview from "~/components/tools/CoverPreview.vue";
@@ -483,6 +476,7 @@ import {
   filterChatMessages,
   prepareChatMessages,
 } from "~/utils/pdf/chatView";
+import { pageStarts, writtenMessages } from "~/utils/pdf/chatCount";
 import { CHAT_SAMPLE_COUNT, chatGeometry } from "~/utils/pdf/chatPdf";
 import {
   coverPhoto as prepareCoverPhoto,
@@ -508,7 +502,11 @@ import { transcriptsFor } from "~/utils/transcribe/voiceTranscripts";
 import logo from "~/assets/whatsanalyze-logo-green-PWA.png";
 import { pdfFontFaceCss } from "~/utils/pdf/fonts";
 import { charactersOf, fontsFor } from "~/utils/pdf/chatFonts";
-import { pdfScriptGap } from "~/utils/pdf/pdfScriptGap";
+import {
+  pdfPrintedNames,
+  pdfScriptGap,
+  withPrintedNames,
+} from "~/utils/pdf/pdfScriptGap";
 import { anyEmoji } from "~/utils/pdf/builder";
 import { defaultPaper } from "~/utils/pdf/paperDefault";
 import { analyticsTools } from "~/composables/useAnalytics";
@@ -576,7 +574,12 @@ const mediaNotLoaded = computed(
 );
 
 /** The other person in a one-on-one chat, or the group's members. */
-const chatTitle = computed(() => chatTitleFor(participants.value, options.me));
+const chatTitle = computed(() =>
+  chatTitleFor(participants.value, options.me, names.value),
+);
+
+/** Names the PDF prints differently: the preview shows them the same way. */
+const names = computed(() => pdfPrintedNames(chat.value, t("person")));
 
 /**
  * A link printed in the PDF: clickable with campaign parameters, so visits
@@ -600,6 +603,11 @@ const filteredMessages = computed(() =>
       participants.value,
     ),
   ),
+);
+
+/** How many of them somebody wrote: what every output says it shows. */
+const writtenCount = computed(
+  () => writtenMessages(filteredMessages.value, participants.value).length,
 );
 
 /** The chat's first and last day, as bounds for the date range. */
@@ -635,6 +643,9 @@ function pick(source, keys) {
 
 function resetDesign() {
   Object.assign(options, startingOptions());
+  analyticsTools.pdfDesignReset();
+  // One tap, not a change for every option it sets back.
+  trackDesignFromHere();
 }
 
 // ----- date shortcuts: the last month, three months or year of the chat
@@ -682,6 +693,7 @@ const labelContext = computed(() => ({
 }));
 const chatFacts = computed(() => ({
   participants: participants.value,
+  names: names.value,
   title: chatTitle.value,
   messages: filteredMessages.value,
   app: chatMessengerName(chat.value),
@@ -735,8 +747,12 @@ const printableAssets = computed(() =>
 const analyticsCapture = shallowRef(null);
 const analyticsSource = computed(() => {
   if (!chat.value) return null;
-  return options.hideSystem || options.from || options.to
-    ? markRaw(new Chat(toRaw(filteredMessages.value)))
+  const messages = withPrintedNames(toRaw(filteredMessages.value), names.value);
+  return options.hideSystem ||
+    options.from ||
+    options.to ||
+    messages !== toRaw(filteredMessages.value)
+    ? markRaw(new Chat(messages))
     : toRaw(chat.value);
 });
 async function captureAnalytics(design) {
@@ -766,6 +782,7 @@ const chatView = computed(() => ({
   captureAnalytics,
   title: chatTitle.value,
   labels,
+  names: names.value,
   locale: locale.value,
   assets: printableAssets.value,
   // the popup awaits this, so a pending background change is included
@@ -777,14 +794,13 @@ const previewPage = ref(0);
 const previewMessages = shallowRef([]);
 const previewStart = computed(() => previewPage.value * CHAT_SAMPLE_COUNT);
 const previewEnd = computed(() =>
-  Math.min(
-    previewStart.value + CHAT_SAMPLE_COUNT,
-    filteredMessages.value.length,
-  ),
+  Math.min(previewStart.value + CHAT_SAMPLE_COUNT, writtenCount.value),
 );
-const previewPages = computed(() =>
-  Math.ceil(filteredMessages.value.length / CHAT_SAMPLE_COUNT),
+// Where each page starts among the messages, notices included.
+const previewStarts = computed(() =>
+  pageStarts(filteredMessages.value, participants.value, CHAT_SAMPLE_COUNT),
 );
+const previewPages = computed(() => previewStarts.value.length);
 
 const firstMediaPage = computed(() => {
   if (previewPages.value < 2) return -1;
@@ -803,7 +819,7 @@ const firstMediaPage = computed(() => {
         (/\.(jpe?g|png)$/i.test(fileName) && photoNames.has(fileName)),
     ),
   );
-  return Math.floor(index / CHAT_SAMPLE_COUNT);
+  return previewStarts.value.findLastIndex((start) => start <= index);
 });
 
 watch(filteredMessages, () => {
@@ -841,13 +857,17 @@ watch(
       stale = true;
     });
     const messages = await prepareChatMessages(
-      filteredMessages.value.slice(previewStart.value, previewEnd.value),
+      filteredMessages.value.slice(
+        previewStarts.value[previewPage.value],
+        previewStarts.value[previewPage.value + 1],
+      ),
       toRaw(attachments.value),
       participants.value,
       {
         showMedia: options.showMedia,
         transcripts: voiceTranscripts.value,
         mediaLabels: chatMediaLabels(labelContext.value, chatFacts.value.app),
+        names: names.value,
       },
     );
     if (!stale) previewMessages.value = markRaw(messages);
@@ -855,7 +875,7 @@ watch(
 );
 
 function documentHtml(messages, design = options) {
-  const total = filteredMessages.value.length;
+  const total = writtenCount.value;
   return chatViewHtml(
     {
       title: chatTitle.value,
@@ -865,6 +885,7 @@ function documentHtml(messages, design = options) {
       },
       messages,
       colors: chat.value?.personColorMap || {},
+      names: names.value,
       locale: locale.value,
       // the preview shows the whole design; what prints is decided by
       // printableAssets
@@ -886,8 +907,16 @@ const previewTab = ref("chat");
 const controlTabs = ["look", "design", "content"];
 const controlTab = ref("look");
 const previewTabs = ["chat", "cover"];
-const setControlTab = (tab) => (controlTab.value = tab);
-const setPreviewTab = (tab) => (previewTab.value = tab);
+function setControlTab(tab) {
+  if (controlTab.value === tab) return;
+  controlTab.value = tab;
+  analyticsTools.pdfToolTab("settings", tab);
+}
+function setPreviewTab(tab) {
+  if (previewTab.value === tab) return;
+  previewTab.value = tab;
+  analyticsTools.pdfToolTab("preview", tab);
+}
 
 /**
  * Arrow keys, Home and End move between tabs, and focus follows, as in any
@@ -933,6 +962,11 @@ const designSignature = computed(() => ({
   hide_system: options.hideSystem,
   analysis: options.analysis,
   date_range: !!(options.from || options.to),
+  show_times: options.showTimes,
+  show_media: options.showMedia,
+  show_names: options.showNames,
+  // which participant is on the right, by position: never the name
+  point_of_view: participants.value.indexOf(options.me),
 }));
 const PRO_OPTIONS = new Set([
   "font",
@@ -944,6 +978,11 @@ const PRO_OPTIONS = new Set([
 ]);
 let trackedDesign = null;
 let designTimer = null;
+/** What the next change is compared with: the design as it is now. */
+function trackDesignFromHere() {
+  clearTimeout(designTimer);
+  trackedDesign = designSignature.value;
+}
 watch(designSignature, (signature) => {
   if (!chat.value) return;
   clearTimeout(designTimer);
@@ -981,6 +1020,16 @@ watch(
     if (!shown || proNoteTracked) return;
     proNoteTracked = true;
     analyticsTools.pdfProNote("download");
+  },
+);
+// The same note at the top of the design settings, once it is in sight.
+let panelNoteTracked = false;
+watch(
+  () => proNoteShown.value && controlTab.value === "design",
+  (shown) => {
+    if (!shown || panelNoteTracked) return;
+    panelNoteTracked = true;
+    analyticsTools.pdfProNote("panel");
   },
 );
 const wallpaperUrl = ref("");
@@ -1188,7 +1237,7 @@ provide("chatPdfDesign", {
 // where it is tried out).
 const coverPreviewHtml = computed(() => {
   if (!chat.value) return "";
-  const total = filteredMessages.value.length;
+  const total = writtenCount.value;
   const printed = hasFullAccess.value
     ? total
     : Math.min(total, CHAT_SAMPLE_COUNT);
@@ -1199,7 +1248,11 @@ const coverPreviewHtml = computed(() => {
     emojiSprite.value,
     coverFacesHtml(
       participants.value,
-      { colors: chat.value.personColorMap || {}, avatars: shownAvatars.value },
+      {
+        colors: chat.value.personColorMap || {},
+        avatars: shownAvatars.value,
+        names: names.value,
+      },
       options,
       emojiSprite.value,
     ),
@@ -1385,11 +1438,13 @@ watch(
 
 /** The reader, answered after the chat went on screen: the PDF's side. */
 function onMe(name) {
-  if (participants.value.includes(name)) options.me = name;
+  if (!participants.value.includes(name)) return;
+  options.me = name;
+  // The answer to "Which one is you?" is no change made here.
+  trackDesignFromHere();
 }
 
 function onChatAnalyzed(payload) {
-  trackedDesign = null;
   chat.value = markRaw(new Chat(payload.messages));
   // Which app it came from, for the PDF (utils/messengers chatMessenger).
   chat.value.messenger = payload.messenger;
@@ -1403,9 +1458,18 @@ function onChatAnalyzed(payload) {
     options.me = chat.value.messagesPerPerson[0]?.name || participants.value[0];
   }
   options.showNames = participants.value.length > 2;
+  // From here on, so that the first thing changed counts too.
+  trackDesignFromHere();
   void collectChatImages();
   nextTick(() => scrollToSettled("#chat-pdf-tool", { offset: 80 }));
 }
+
+// The page's upload box, in its hero, hands the chat over through these.
+defineExpose({
+  onChatAnalyzed,
+  onMe,
+  reset: () => (chat.value = null),
+});
 
 /** The design's photos from earlier in this tab (e.g. before checkout). */
 async function restoreDesignImages() {
@@ -1474,11 +1538,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-#dropzone-slot {
-  margin-top: 2.5rem;
-  scroll-margin-top: 6rem;
-}
-
 .chat-pdf {
   max-width: 1080px;
   margin: 3rem auto 0;

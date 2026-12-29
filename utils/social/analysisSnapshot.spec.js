@@ -162,3 +162,26 @@ describe("the stored document", () => {
     ]);
   });
 });
+
+describe("a link to a big group's results", () => {
+  it("names only the people the charts name", async () => {
+    const chat = new Chat(
+      Array.from({ length: 40 }, (_, i) =>
+        Array.from({ length: 41 - i }, (_, n) => ({
+          author: `Member${i + 1}`,
+          date: new Date(2025, 0, 1 + n, 10, i),
+          message: "hello 😂",
+        })),
+      ).flat(),
+    );
+    const stored = new TextDecoder().decode(
+      inflate(buildSharePayload(await captureAnalysis(chat))),
+    );
+    expect(stored).toContain('"Member8"');
+    expect(stored).not.toContain('"Member9"');
+    expect(JSON.parse(stored).socialStats).toMatchObject({
+      totalPeople: 40,
+      peopleWithEmojis: 40,
+    });
+  });
+});

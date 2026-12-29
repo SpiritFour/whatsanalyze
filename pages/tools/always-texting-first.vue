@@ -1,9 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('situationTextingFirst.heroEyebrow')"
       :title="t('situationTextingFirst.heroTitle')"
       :subtitle="t('situationTextingFirst.heroSubtitle')"
       :note="t('situationTextingFirst.heroNote')"
@@ -18,6 +16,7 @@
       >
         <ToolDropzone
           tool-type="inactivity"
+          title="uploadFlow.titles.textingFirst"
           @analyzed="onAnalyzed"
           @reset="onReset"
         />
@@ -33,7 +32,7 @@
           label="situationTextingFirst.offerLabel"
         />
       </ClientOnly>
-    </LandingHero>
+    </ChatHero>
 
     <LandingSection
       v-if="analysis"
@@ -45,7 +44,7 @@
       :text="t('situationTextingFirst.resultsText')"
     >
       <p v-if="fewConversations" class="results__few" role="status">
-        <v-icon size="18">mdi-information-outline</v-icon>
+        <AppIcon name="mdi-information-outline" size="18" />
         {{
           t("situationTextingFirst.resultsFew", {
             count:
@@ -62,7 +61,11 @@
       <p class="results__how">{{ t("situationTextingFirst.resultsHow") }}</p>
 
       <div class="next-step">
-        <v-icon size="28" class="next-step__icon">mdi-creation-outline</v-icon>
+        <AppIcon
+          name="mdi-creation-outline"
+          size="28"
+          class="next-step__icon"
+        />
         <h3 class="next-step__title">
           {{ t("situationTextingFirst.nextTitle") }}
         </h3>
@@ -124,7 +127,7 @@
     >
       <LandingCards :items="limitCards" />
       <aside class="support">
-        <v-icon size="22" class="support__icon">mdi-heart-outline</v-icon>
+        <AppIcon name="mdi-heart-outline" size="22" class="support__icon" />
         <div>
           <strong class="support__title">
             {{ t("situationTextingFirst.supportTitle") }}
@@ -175,8 +178,13 @@ import AiReport from "~/components/ai/AiReport.vue";
 import TextingFirstNumbers, {
   type TextingFirstPerson,
 } from "~/components/situations/always-texting-first/TextingFirstNumbers.vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
-import type { ChatInactivityAnalysis } from "~/composables/useChatTool";
+import type {
+  ChatInactivityAnalysis,
+  ChatMessage,
+} from "~/composables/useChatTool";
+import { useLibrary } from "~/composables/useLibrary";
 import { analyticsTools } from "~/composables/useAnalytics";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import { SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
@@ -222,6 +230,7 @@ useToolSchema({
 
 // -- the visitor's chat -------------------------------------------------------
 
+const library = useLibrary();
 const analysis = ref<ChatInactivityAnalysis | null>(null);
 /** Set by a pick or a drop, so a chat restored on arrival doesn't scroll. */
 const acted = ref(false);
@@ -252,8 +261,13 @@ const people = computed<TextingFirstPerson[]>(() =>
     })),
 );
 
-async function onAnalyzed(payload: { analysis: unknown }) {
+async function onAnalyzed(payload: {
+  analysis: unknown;
+  messages: ChatMessage[];
+}) {
   analysis.value = payload.analysis as ChatInactivityAnalysis;
+  // For the hub: this chat got its answer here.
+  void library.recordActivity(payload.messages, "texting-first");
   if (!acted.value) return;
   acted.value = false;
   await nextTick();

@@ -13,7 +13,7 @@
       <div class="deal" data-testid="promo-deal">
         <div class="deal__top">
           <span class="deal__label mono-label">
-            <v-icon size="16">mdi-ticket-percent-outline</v-icon>
+            <AppIcon name="mdi-ticket-percent-outline" size="16" />
             {{ t("brandonPromo.dealLabel") }}
           </span>
           <p class="deal__title">{{ t("brandonPromo.dealTitle") }}</p>
@@ -39,7 +39,7 @@
             @click.prevent="onFreeClick"
           >
             {{ t("brandonPromo.heroCta") }}
-            <v-icon size="16">mdi-arrow-right</v-icon>
+            <AppIcon name="mdi-arrow-right" size="16" />
           </a>
         </div>
       </div>
@@ -80,7 +80,7 @@
       <p class="compare-link">
         <NuxtLink :to="altPath">
           {{ t("brandonPromo.compareLink") }}
-          <v-icon size="16">mdi-arrow-right</v-icon>
+          <AppIcon name="mdi-arrow-right" size="16" />
         </NuxtLink>
       </p>
     </LandingSection>

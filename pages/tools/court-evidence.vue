@@ -1,25 +1,58 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('courtEvidence.heroEyebrow')"
       :title="t('courtEvidence.heroTitle')"
       :subtitle="t('courtEvidence.heroSubtitle')"
-      :cta-text="t('courtEvidence.heroCta')"
-      cta-to="#dropzone-slot"
       :note="t('courtEvidence.heroNote')"
-      @click="trackHeroCta"
     >
-      <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
-    </LandingHero>
+      <div id="dropzone-slot">
+        <ToolDropzone
+          tool-type="court"
+          @analyzed="courtPdf?.onChatAnalyzed($event)"
+          @reset="courtPdf?.reset()"
+        />
+      </div>
+      <template #side>
+        <ul class="court-features">
+          <li v-for="i in 5" :key="i">
+            <AppIcon
+              name="mdi-check-circle-outline"
+              size="18"
+              color="#25d366"
+            />
+            {{ t(`courtEvidence.heroFeature${i}`) }}
+          </li>
+        </ul>
+        <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
+      </template>
+    </ChatHero>
 
     <CourtPdfSection
+      ref="courtPdf"
       :title="t('courtEvidence.uploadTitle')"
       checkout-source="court_evidence_pdf"
     />
 
     <LandingSection theme="white">
+      <!-- One file per language: the captions are part of the picture, the
+           voice is English in all of them. -->
+      <figure ref="videoFigure" class="court-video">
+        <video
+          :key="locale"
+          controls
+          playsinline
+          preload="none"
+          width="720"
+          height="1280"
+          :poster="`/video/court-evidence-${locale}.webp`"
+          :src="`/video/court-evidence-${locale}.mp4`"
+          :aria-label="t('courtEvidence.videoLabel')"
+          @play.once="trackVideo('play')"
+          @ended.once="trackVideo('end')"
+        ></video>
+        <figcaption>{{ t("courtEvidence.videoNote") }}</figcaption>
+      </figure>
       <LandingCards :items="pillars" />
     </LandingSection>
 
@@ -89,24 +122,40 @@
 </template>
 
 <script>
+import { onBeforeUnmount } from "vue";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import CourtPdfSection from "~/components/tools/CourtPdfSection.vue";
+import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 
 export default {
-  components: { CourtPdfSection },
+  components: { ChatHero, CourtPdfSection, ToolDropzone },
   setup() {
     const { t, locale } = useI18n();
     const localePath = useLocalePath();
-
-    function trackHeroCta() {
-      analyticsTools.ctaClick("court_evidence", "hero_dropzone");
-    }
 
     function trackBottomCta() {
       scrollToDropzone();
       analyticsTools.ctaClick("court_evidence", "scroll_to_dropzone");
     }
+
+    const trackVideo = (step) => analyticsTools.video("court_evidence", step);
+    const videoFigure = ref(null);
+    let videoSeen;
+    onMounted(() => {
+      if (!("IntersectionObserver" in window)) return;
+      videoSeen = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          videoSeen.disconnect();
+          trackVideo("view");
+        },
+        { threshold: 0.5 },
+      );
+      videoSeen.observe(videoFigure.value);
+    });
+    onBeforeUnmount(() => videoSeen?.disconnect());
 
     useSeoMeta({
       title: () => t("courtEvidence.seoTitle"),
@@ -120,7 +169,7 @@ export default {
     // had no cost question at all, so a visa applicant could not find out
     // that the download is paid.
     const faq = computed(() => [
-      ...[1, 2, 3, 4].map((i) => ({
+      ...[1, 2, 3, 4, 5].map((i) => ({
         q: t(`courtEvidence.faq${i}Q`),
         a: t(`courtEvidence.faq${i}A`),
       })),
@@ -195,6 +244,7 @@ export default {
 
     return {
       t,
+      locale,
       transcriptionPath: localePath("/tools/voice-message-transcription"),
       breadcrumbs,
       exportGuidePath: computed(() =>
@@ -206,14 +256,60 @@ export default {
       steps,
       quotes,
       faq,
-      trackHeroCta,
+      courtPdf: ref(null),
       trackBottomCta,
+      trackVideo,
+      videoFigure,
     };
   },
 };
 </script>
 
 <style lang="scss" scoped>
+// What the PDF has that a screenshot doesn't, on the first screen.
+.court-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: $wa-ink-invert;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  @media (min-width: 1000px) {
+    margin-bottom: 1.75rem;
+  }
+}
+
+.court-video {
+  max-width: 320px;
+  margin: 0 auto 2.5rem;
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    background: #000;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--landing-muted);
+  }
+}
+
 .landing-page__guide-link {
   margin-top: 2rem;
 

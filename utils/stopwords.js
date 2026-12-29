@@ -160,9 +160,12 @@ export const COMMON_STOPWORDS = new Set([
  * recognised by their brackets — stripping them would turn a marker into the
  * word "medien". The variation selector and the zero-width joiner are left
  * alone for the same kind of reason: "❤️" ends in one, and an emoji stripped
- * of it stops counting as an emoji and drops out of the emoji podium.
+ * of it stops counting as an emoji and drops out of the emoji podium. Flags are
+ * made of letters and tags of their own (🇧🇷, 🏴󠁧󠁢󠁥󠁮󠁧󠁿), which are kept for it as well.
  */
-const KEPT = "\\p{L}\\p{N}\\p{Extended_Pictographic}\\uFE0F\\u200D<>_";
+const KEPT =
+  "\\p{L}\\p{N}\\p{Extended_Pictographic}\\uFE0F\\u200D<>_" +
+  "\\p{Regional_Indicator}\\u{E0020}-\\u{E007F}";
 // The joiner and the variation selector are in the class on purpose: the rule
 // below guards against tearing emoji apart, which is the very thing keeping
 // them here prevents.

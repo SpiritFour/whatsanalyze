@@ -23,7 +23,7 @@
       @error="clearSource"
     />
     <div v-else class="attachment-file text-white">
-      <v-icon size="20" aria-hidden="true">mdi-file</v-icon>
+      <AppIcon name="mdi-file" size="20" />
       <span>{{ fileName }}</span>
     </div>
   </div>

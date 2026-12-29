@@ -2,8 +2,9 @@
   <div class="tool-dropzone-wrapper">
     <!-- Technical Security Banner. The AI pages offer a cloud reading, so
          "zero cloud transmission" would be untrue there: they say what the
-         cloud gets instead. -->
-    <div class="tech-spec-bar">
+         cloud gets instead. Inside a ChatHero the hero says it once, above
+         the box. -->
+    <div v-if="!inChatHero" class="tech-spec-bar">
       <span class="pulse-dot"></span>
       <span class="mono-label">{{ t("toolDropzone.localEngine") }}</span>
       <span class="separator">•</span>
@@ -28,15 +29,19 @@
       :multiple="multiple"
       :loading="loading"
       :title="titleKey"
-      :cta="ctaKey"
+      :cta="cta || ctaKey"
+      :offer-sample="offerSample"
       :current="currentChat"
       :error="errorMessage ?? ''"
+      :error-html="fileFailed"
+      :problem="problem"
       :messenger="messenger"
       :exclude-chat-id="library.idFor(shownChat?.messages)"
       library-source="picker"
       @files="handleFiles"
       @sample="loadSampleChat"
       @open="openSaved"
+      @dismiss="emit('dismiss')"
     >
     </ChatUploadBox>
 
@@ -52,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue";
+import { computed, inject, ref, shallowRef } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import {
   chatPeople,
@@ -60,6 +65,7 @@ import {
   peopleOf,
   useWhoAreYou,
 } from "~/composables/useWhoAreYou";
+import { useChatUpdate } from "~/composables/useChatUpdate";
 
 const { t } = useI18n();
 import {
@@ -86,6 +92,7 @@ import {
   type ChatAttachment,
   type ChatSource,
 } from "~/composables/useChatTool";
+import { wrongFileOf, type WrongFile } from "~/utils/wrongFile";
 import { participantMessages } from "~/utils/utils";
 import { SAMPLE_CHAT_NAME, SAMPLE_CHAT_URL } from "~/utils/ai/sample";
 import { chatMessenger } from "~/utils/messengers/supported";
@@ -110,13 +117,27 @@ interface Props {
   multiple?: boolean;
   // The app whose export steps the help shows: a SUPPORTED_MESSENGERS id.
   messenger?: string;
+  // The box's title as a translation key, for a page that asks its own
+  // question of a tool (who texts first, with the inactivity numbers).
+  title?: string;
+  // The button's text as a translation key, likewise.
+  cta?: string;
+  // Off where the sample chat has nothing to show (it has no voice notes).
+  offerSample?: boolean;
+  // "Which one is you?" also offers "I'm not in this chat" (What should I
+  // reply? helps with chats the reader isn't in).
+  notInChat?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   toolType: "inactivity",
   multiple: false,
   messenger: "whatsapp",
+  notInChat: false,
+  offerSample: true,
 });
+
+const inChatHero = inject("chatHero", false);
 
 // `e` and `payload` below name the parameters of a TypeScript call signature.
 // They are types, not variables, and only the TypeScript-aware no-unused-vars
@@ -141,6 +162,8 @@ const emit = defineEmits<{
   (e: "reset"): void;
   /** The reader, answered after the chat went on screen. */
   (e: "me", name: string): void;
+  /** The upload flow closed by the visitor, with no chat. */
+  (e: "dismiss"): void;
 }>();
 /* eslint-enable no-unused-vars */
 
@@ -150,6 +173,9 @@ const hasLoadedFile = ref(false);
 const parsedMessageCount = ref(0);
 const parseDurationMs = ref(0);
 const errorMessage = ref<string | null>(null);
+/** The error is about a file, and what it was where that shows (utils/wrongFile.js). */
+const fileFailed = ref(false);
+const problem = shallowRef<WrongFile | null>(null);
 /** The chat on screen, for the saved-chat line under the box. */
 const shownChat = shallowRef<{
   messages: ChatMessage[];
@@ -161,6 +187,7 @@ const shownChat = shallowRef<{
 const sharedChat = useSharedChat();
 const library = useLibrary();
 const whoAreYou = useWhoAreYou();
+const chatUpdate = useChatUpdate();
 
 /** The reader as saved with this chat, for a chat that isn't asked again. */
 async function savedMe(messages: ParsedChat["messages"]) {
@@ -202,10 +229,12 @@ const currentChat = computed(() =>
 );
 
 /** The box's title and button, named after what this tool gives. */
-const titleKey = computed(() =>
-  props.toolType === "export_guide"
-    ? "uploadFlow.reportTitle"
-    : `uploadFlow.titles.${props.toolType}`,
+const titleKey = computed(
+  () =>
+    props.title ||
+    (props.toolType === "export_guide"
+      ? "uploadFlow.reportTitle"
+      : `uploadFlow.titles.${props.toolType}`),
 );
 const ctaKey = computed(() =>
   ["ai", "pdf", "court"].includes(props.toolType)
@@ -213,8 +242,14 @@ const ctaKey = computed(() =>
     : "uploadFlow.tryNow",
 );
 
-function triggerFileDialog() {
+function clearError() {
   errorMessage.value = null;
+  fileFailed.value = false;
+  problem.value = null;
+}
+
+function triggerFileDialog() {
+  clearError();
   box.value?.chooseFile();
 }
 // For the page: the AI page's "your turn" after the sample's reading, and
@@ -240,12 +275,15 @@ async function processInput(
 ) {
   if (track) visitorChose = true;
   loading.value = true;
-  errorMessage.value = null;
+  clearError();
 
   try {
-    const parsed = Array.isArray(fileOrText)
+    const upload = Array.isArray(fileOrText)
       ? await parseSharedFiles(fileOrText)
       : await parseChatFile(fileOrText);
+    // A newer export of a saved chat: asked whether to add it to that chat,
+    // which is then the chat shown and kept.
+    const parsed = sample ? upload : await chatUpdate.offer(upload, surface);
     if (keepsUpload) {
       if (parsed.messenger && parsed.messenger !== "whatsapp") {
         await saveSelectedMedia(
@@ -305,7 +343,12 @@ async function processInput(
     );
     if (track && !sample && !me) {
       whoAreYou.askBehind(
-        { ...who, chatId: knownId ?? kept, surface },
+        {
+          ...who,
+          chatId: knownId ?? kept,
+          surface,
+          outsider: props.notInChat,
+        },
         (name) => emit("me", name),
       );
     }
@@ -315,6 +358,7 @@ async function processInput(
       parsedMessageCount.value,
       parseDurationMs.value,
       chatMessenger(parsed),
+      sample ? "sample" : "own_upload",
     );
   } catch (err) {
     // Closing the "which chat?" dialog is no failure.
@@ -323,13 +367,19 @@ async function processInput(
       err instanceof Error
         ? err.message
         : "Failed to parse WhatsApp chat export.";
-    errorMessage.value =
+    const files = [fileOrText].flat().filter((f) => f instanceof File);
+    problem.value = await wrongFileOf(err, files);
+    fileFailed.value = true;
+    errorMessage.value = t(
       msg === META_JSON_REQUIRED
-        ? t("metaJsonRequired")
+        ? "metaJsonRequired"
         : msg === TELEGRAM_JSON_REQUIRED
-          ? t("telegramJsonRequired")
-          : msg;
-    analyticsTools.error(props.toolType, msg);
+          ? "telegramJsonRequired"
+          : sample
+            ? "toolDropzone.sampleFailed"
+            : "fileWrong",
+    );
+    analyticsTools.error(props.toolType, msg, problem.value?.kind);
   } finally {
     loading.value = false;
   }
@@ -509,7 +559,7 @@ onMounted(async () => {
 /** A saved chat picked in "Your chats", opened already by the box. */
 async function openSaved(opened: OpenedChat) {
   visitorChose = true;
-  errorMessage.value = null;
+  clearError();
   const who = peopleOf(opened.messages);
   const me = whoAreYou.saved(who.people, opened.chat.id);
   try {
@@ -527,8 +577,9 @@ async function openSaved(opened: OpenedChat) {
     saveChatSession(opened);
     void library.setLastTool(opened.chat.id, toolPath);
     if (!me) {
-      whoAreYou.askBehind({ ...who, chatId: opened.chat.id, surface }, (name) =>
-        emit("me", name),
+      whoAreYou.askBehind(
+        { ...who, chatId: opened.chat.id, surface, outsider: props.notInChat },
+        (name) => emit("me", name),
       );
     }
   } catch (err) {
@@ -546,7 +597,7 @@ async function handleFiles(files: File[], method: "picker" | "drop") {
 
 async function loadSampleChat() {
   loading.value = true;
-  errorMessage.value = null;
+  clearError();
   analyticsTools.sampleLoaded(props.toolType);
   try {
     const response = await fetch(SAMPLE_CHAT_URL);

@@ -1,5 +1,6 @@
 import { HttpsError, onCall } from "firebase-functions/https";
 import { getStripe, stripeSecretKey, validateOrigin } from "./common";
+import { digest } from "../fraud/outcomes";
 import * as logger from "firebase-functions/logger";
 
 // we use this in the FE to automatically login the user when they get redirected back from strip to us
@@ -18,14 +19,32 @@ export const getCheckoutSession = onCall(
     }
 
     try {
-      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      const session = await stripe.checkout.sessions.retrieve(sessionId, {
+        expand: ["payment_intent.latest_charge.refunds"],
+      });
+      // Only a completed full warning refund blocks a fresh PDF unlock.
+      // Checkout itself can still say "paid" after a refund.
+      const intent = session.payment_intent;
+      const charge = typeof intent === "object" ? intent?.latest_charge : null;
+      const refunded =
+        session.mode === "payment" &&
+        intent &&
+        typeof intent === "object" &&
+        typeof charge === "object" &&
+        charge?.refunded &&
+        charge.refunds?.data.some(
+          (r) =>
+            r.status === "succeeded" &&
+            r.amount === charge.amount &&
+            r.metadata?.wa_refund === digest(intent.id),
+        );
 
       // Only what the frontend needs to log the customer in and confirm the
       // payment. The session itself carries the billing address, phone number
       // and payment details, and anyone holding a session id can call this.
       return {
         mode: session.mode,
-        payment_status: session.payment_status,
+        payment_status: refunded ? "refunded" : session.payment_status,
         subscription:
           typeof session.subscription === "string"
             ? session.subscription
@@ -35,9 +54,9 @@ export const getCheckoutSession = onCall(
           name: session.customer_details?.name,
         },
       };
-    } catch (error: any) {
-      logger.error("Error retrieving checkout session:", error);
-      throw new HttpsError("internal", error.message);
+    } catch {
+      logger.error("Error retrieving checkout session");
+      throw new HttpsError("internal", "Checkout unavailable");
     }
   },
 );

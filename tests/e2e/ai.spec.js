@@ -503,6 +503,102 @@ test.describe("AI chat analyzer: getting to a report", () => {
     expect(aiCalls).toHaveLength(1);
   });
 
+  test("asks once whether the reading felt true, and why not @mobile", async ({
+    page,
+  }) => {
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await openWithChat(page);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+
+    await page.getByRole("button", { name: "No, it didn't" }).click();
+    // The 👎 counts before any reason is picked
+    await expect
+      .poll(async () =>
+        (await gaEvents(page)).filter((e) => e.name === "ai_reading_rated"),
+      )
+      .toHaveLength(1);
+    await page.getByRole("button", { name: "Too generic" }).click();
+    await expect(page.getByText("Thanks for telling us.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Too generic" })).toHaveCount(
+      0,
+    );
+
+    const rated = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_reading_rated",
+    );
+    expect(rated).toHaveLength(1);
+    expect(rated[0].params).toMatchObject({
+      rating: "down",
+      preview: true,
+      ran_on: "cloud",
+      reopened: false,
+    });
+    const reasons = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_reading_rated_reason",
+    );
+    expect(reasons).toHaveLength(1);
+    expect(reasons[0].params).toMatchObject({
+      reason: "generic",
+      preview: true,
+    });
+  });
+
+  test("asks about a saved reading until it is rated, also after a reload @mobile", async ({
+    page,
+  }, info) => {
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await openWithChat(page);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+    const up = page.getByRole("button", { name: "Yes, it felt true" });
+    await expect(up).toBeVisible();
+
+    // Not rated: the reopened reading still asks.
+    await page.reload();
+    await expect(
+      page.locator("#ai-report").getByText("Weekend plans", { exact: true }),
+    ).toBeVisible();
+    await expect(up).toBeVisible();
+    if (process.env.SHOTS)
+      await page.locator("#ai-report").screenshot({
+        path: `${process.env.SHOTS}/${info.project.name}-reopened-unrated.png`,
+      });
+    await up.click();
+    await expect(page.getByText("Thanks for telling us.")).toBeVisible();
+    const rated = (await gaEvents(page)).filter(
+      (e) => e.name === "ai_reading_rated",
+    );
+    expect(rated).toHaveLength(1);
+    expect(rated[0].params).toMatchObject({ rating: "up", reopened: true });
+
+    // Rated, reopened: no thumbs, never a second vote.
+    await page.reload();
+    await expect(
+      page.locator("#ai-report").getByText("Weekend plans", { exact: true }),
+    ).toBeVisible();
+    await expect(up).toHaveCount(0);
+    await expect(page.getByText("Did this feel true")).toHaveCount(0);
+  });
+
+  test("a reading rated fresh is not asked again after a reload @mobile", async ({
+    page,
+  }) => {
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await openWithChat(page);
+    await page.getByRole("button", { name: "Get my free AI preview" }).click();
+    await page.getByRole("button", { name: "No, it didn't" }).click();
+    await expect(
+      page.getByRole("button", { name: "Too generic" }),
+    ).toBeVisible();
+
+    // The vote is saved in the background; no one reloads within milliseconds.
+    await page.waitForTimeout(1000);
+    await page.reload();
+    await expect(
+      page.locator("#ai-report").getByText("Weekend plans", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText("Did this feel true")).toHaveCount(0);
+  });
+
   test("tells a visitor their free preview is used up, not that the cloud is down", async ({
     page,
   }) => {

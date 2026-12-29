@@ -25,6 +25,7 @@ const expectedFiles = [
   "tools/word-counter/index.html",
   "tools/chat-heatmap/index.html",
   "tools/same-fight-again/index.html",
+  "tools/new-year-resolutions/index.html",
   "tools/always-texting-first/index.html",
   "tools/losing-interest/index.html",
   "tools/what-to-reply/index.html",
@@ -50,6 +51,7 @@ const expectedFiles = [
   "de/tools/word-counter/index.html",
   "de/tools/chat-heatmap/index.html",
   "de/tools/same-fight-again/index.html",
+  "de/tools/new-year-resolutions/index.html",
   "de/tools/always-texting-first/index.html",
   "de/tools/losing-interest/index.html",
   "de/tools/what-to-reply/index.html",
@@ -291,7 +293,7 @@ for (const question of [
   );
 }
 const germanAi = readPage(`/de${aiPath}`);
-assert.match(titleOf(germanAi), /WhatsApp Chat Analyse mit KI/);
+assert.match(titleOf(germanAi), /KI WhatsApp Chat Analyse/);
 for (const [tag, attribute, marker] of [
   ["link", "href", 'rel="canonical"'],
   ["meta", "content", 'property="og:url"'],
@@ -328,6 +330,12 @@ verifyHeadings(wrappedPt, "/pt/wrapped/", [
   [/^Retrospectiva do WhatsApp 20\d\d$/, 1],
 ]);
 const home = readPage("/");
+if (process.env.GITHUB_SHA) {
+  assert(
+    home.includes(`sentryRelease:"${process.env.GITHUB_SHA}"`),
+    "Missing Sentry release: crash reports would not find their source maps",
+  );
+}
 assert.match(
   home,
   /<a\b(?=[^>]*data-testid="home-wrapped")(?=[^>]*href="\/wrapped\/")[^>]*>/,
@@ -518,6 +526,16 @@ for (const page of ["index.html", "200.html", "404.html", "de/index.html"]) {
     `Stale-asset recovery comes after the entry script in ${page}`,
   );
 }
+
+// Safari before 16.4 has no import maps: a chunk importing "#entry" fails to load there (#709).
+const entryImporter = generatedAssets.find(
+  (file) =>
+    file.endsWith(".js") &&
+    fs
+      .readFileSync(path.join(distDirectory, "_nuxt", file), "utf8")
+      .includes('"#entry"'),
+);
+assert(!entryImporter, `${entryImporter} imports "#entry" (import map)`);
 
 console.log(
   `Verified ${expectedFiles.length} generated files, ${SUPPORTED_MESSENGERS.length * localeCodes.length} localized analyzer pages and their sitemap entries, required PWA assets, and a ${precached.length}-file precache.`,

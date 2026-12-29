@@ -1,13 +1,12 @@
 ---
 name: release-check
-description: The deep manual check of a range of changes before they reach production (main), such as the last release of dev into main, a big or risky PR, or a stack of PRs. Validates every change on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether each change is sound, whether the changes fit together, and whether something else should come first. Use it when someone asks for a full release check, to merge dev into main, or to dig into a PR the local AI review held. For the review every PR needs, use pr-review.
+description: The deep manual check of a range of changes before they reach production (main), such as the last release of dev into main, a big or risky PR, or a stack of PRs. Validates every change on the web, in iOS Safari and with real content through the paid outputs. Then asks on a meta level whether each change is sound, whether the changes fit together, and whether something else should come first. Use it when someone asks for a full release check, to merge dev into main, or for a big or risky PR.
 ---
 
 # Release check: dev → main
 
 > **Workflow change.** `main` is becoming the only long-lived branch: PRs go
-> to `main` and each gets the local AI review (`pr-review` skill,
-> docs/release-process.md). This check stays the deep one. It is written for
+> to `main` (docs/release-process.md). This check stays the deep one. It is written for
 > the last release of `dev` into `main`. For a big PR or a stack, read
 > `origin/dev` below as the PR's head branch and skip the "release: …" PR
 > steps.
@@ -92,12 +91,12 @@ the console for errors as you go.
 
 ```bash
 pnpm ios:web --device "iPhone 17 Pro"                     # scripted checks
-pnpm ios:web --checks none --stage-fixtures --open /       # then tap through
 ```
 
-Tap the file picker, the PDF download, print and share by hand, and take a
-screenshot of each step. Copy any extra fixture into the folder the script
-prints ("fixtures in Files > On My iPhone").
+The file picker, the PDF download, print and share are covered by the
+`taps` job in CI (`safari-taps.sh`). When it passes, they need no check by
+hand or by an agent. When it fails, read its screenshots in the
+`ios-safari-taps-*` artifact.
 
 **Real content through every paid output.** For each new kind of input the
 release adds (a messenger, a language, a script, a file format), take a
@@ -159,7 +158,7 @@ Step back from the diff. For each PR, then for the release as a whole:
 3. **Removals:** what did it remove or push down, on purpose or not?
    Compare what a visitor sees and can do before and after.
 4. **Decisions:** does it contradict anything in `decisions.md`? Then it's
-   a conversation among the four of you, not a release.
+   a conversation among the loot goblins, not a release.
 5. **Fit:** do the changes work together?
    - A new audience invited before the paid outputs work for them.
    - Two PRs reshaping the same page differently.

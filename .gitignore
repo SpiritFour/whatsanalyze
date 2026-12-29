@@ -65,6 +65,7 @@ typings/
 
 # dotenv environment variables file
 .env
+.env.local
 
 # local Firebase emulator secrets (PAYPAL_PASSWORD_DEV etc.)
 .secret.local
@@ -115,3 +116,4 @@ Icon\r
 
 # generated at build time from @twemoji/svg (scripts/build-twemoji-sprite.mjs)
 /static/twemoji-sprite.json
+scripts/ios-sim/safari-taps/*.xcodeproj

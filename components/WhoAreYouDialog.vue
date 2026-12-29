@@ -1,7 +1,7 @@
 <template>
   <!-- "Which one is you?" after an upload or a saved chat was picked
        (composables/useWhoAreYou.ts). Mounted once by SiteHeader, a plain
-       overlay like ChatChooser, since /wrapped has no <v-app>. -->
+       overlay like ChatChooser. -->
   <Teleport to="body">
     <div
       v-if="question"
@@ -17,11 +17,15 @@
         <span class="who-are-you__grab" aria-hidden="true"></span>
         <!-- The chat is read already and its results build behind this -->
         <p v-if="question.total" class="who-are-you__read" role="status">
-          <v-icon size="18" color="#21a68d">mdi-check-circle-outline</v-icon>
+          <AppIcon name="mdi-check-circle-outline" size="18" color="#21a68d" />
           {{ t("uploadFlow.read", { count: question.total.toLocaleString() }) }}
         </p>
         <h2 id="who-are-you-title">{{ t("whoAreYou.title") }}</h2>
-        <p class="who-are-you__muted">{{ t("whoAreYou.text") }}</p>
+        <!-- "Not in this chat" is What should I reply?'s: there the name
+             is for the reply, not the chat view, PDF and Wrapped. -->
+        <p class="who-are-you__muted">
+          {{ t(question.outsider ? "whoAreYou.textReply" : "whoAreYou.text") }}
+        </p>
 
         <ul class="who-are-you__list">
           <li v-for="person in question.people" :key="person">
@@ -48,6 +52,20 @@
         </ul>
 
         <button
+          v-if="question.outsider"
+          type="button"
+          class="who-are-you__person who-are-you__outsider"
+          data-testid="who-are-you-outsider"
+          @click="answer(NOT_IN_CHAT)"
+        >
+          <span class="who-are-you__avatar" aria-hidden="true">
+            <AppIcon name="mdi-account-off-outline" size="20" />
+          </span>
+          <span class="who-are-you__name">{{
+            t("toolsAi.coachNotInChat")
+          }}</span>
+        </button>
+        <button
           type="button"
           class="who-are-you__skip"
           data-testid="who-are-you-skip"
@@ -62,7 +80,12 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { setWhoAreYouMounted, useWhoAreYou } from "~/composables/useWhoAreYou";
+import {
+  NOT_IN_CHAT,
+  setWhoAreYouMounted,
+  useWhoAreYou,
+} from "~/composables/useWhoAreYou";
+import { initials } from "~/utils/initials";
 
 const { t } = useI18n();
 const { question, answer } = useWhoAreYou();
@@ -70,13 +93,6 @@ const sheet = ref<HTMLElement | null>(null);
 
 // Exports mark names with invisible direction characters.
 const shown = (name: string) => name.replace(/‎/g, "").trim();
-const initials = (name: string) =>
-  shown(name)
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => [...word][0] ?? "")
-    .join("")
-    .toUpperCase();
 
 watch(sheet, (panel) => panel?.focus(), { flush: "post" });
 

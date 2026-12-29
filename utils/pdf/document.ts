@@ -55,7 +55,7 @@ html, body {
  * The offscreen surface the document is laid out on.
  *
  * It is an iframe rather than a hidden div so the export cannot be disturbed by
- * the host page: Vuetify, Tailwind preflight and any global stylesheet stop at
+ * the host page: Tailwind and any global stylesheet stop at
  * the frame boundary, and a chat exported today lays out the same way after the
  * next CSS change on the site.
  *

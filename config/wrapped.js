@@ -25,3 +25,12 @@ export const WRAPPED_PAYWALL_ENABLED = false;
  * /wrapped gets found in December. Turn off at the 2027-01-07 revisit.
  */
 export const WRAPPED_HOME_PROMO = true;
+
+/**
+ * The slim "{messenger} Wrapped {year} is here" strip under the header on
+ * every page of the main site (components/WrappedBanner.vue), so Wrapped is
+ * on the first screen wherever a visitor lands, not one screen down on the
+ * home page only. Not on /wrapped itself or /subscribe. Turn off with
+ * WRAPPED_HOME_PROMO at the 2027-01-07 revisit.
+ */
+export const WRAPPED_BANNER = true;

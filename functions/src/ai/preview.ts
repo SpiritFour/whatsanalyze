@@ -1,49 +1,101 @@
-import type { ChatInsights } from "./insights";
+import type { PlacedInsights } from "./insights";
 
 /**
  * The free cloud preview for visitors without a subscription: the verdict
- * (summary, vibe, the answer to their question) plus a taste of each section,
- * enough to feel real. The rest is cut here, on the server, so it never
- * reaches the browser; only how much was cut goes back, so the page can show
- * that many blurred cards.
+ * (summary, vibe, the answer to their question), and what the charts need to
+ * be drawn whole. The rest of the AI's words are cut here, on the server, so
+ * they never reach the browser; only the cut cards' titles, how many messages
+ * they quote and when the story's moments happened go back.
  *
  * Kept free of Firebase imports so it can be tested on its own
  * (preview.test.ts).
  */
 
-/** How many of each section the preview keeps. */
-export const PREVIEW_KEEP = {
-  people: 1,
-  dynamics: 2,
-  topics: 2,
-  highlights: 1,
-};
+/** What a locked card may say without its body. */
+export interface PreviewTeasers {
+  /** `direct` and `planner`: where they stand on the texting scales. */
+  people: { name: string; role: string; direct?: number; planner?: number }[];
+  dynamics: { title: string; quotes: number }[];
+  topics: { title: string; quotes: number }[];
+  highlights: number[];
+  /** The answer's reasons: how many, and how many messages they quote. */
+  why: { points: number; quotes: number } | null;
+  /** The reading has "What to do with this". */
+  steps: boolean;
+}
 
 export interface PreviewLocked {
   people: number;
   topics: number;
   dynamics: number;
   highlights: number;
+  /** Missing on previews from before they were sent. */
+  teasers?: PreviewTeasers;
 }
 
-export function toPreview(insights: ChatInsights): {
-  insights: ChatInsights;
+const NO_STEPS: PlacedInsights["nextSteps"] = {
+  try: "",
+  ask: "",
+  watch: "",
+  watchBadge: "none",
+};
+
+export function toPreview(insights: PlacedInsights): {
+  insights: PlacedInsights;
   locked: PreviewLocked;
 } {
-  const { people, dynamics, topics, highlights } = PREVIEW_KEEP;
+  const teaser = (entry: { title: string; cites?: string[] }) => ({
+    title: entry.title,
+    quotes: entry.cites?.length ?? 0,
+  });
+  const why = insights.answerWhy ?? [];
+  const steps = insights.nextSteps;
   return {
+    // Named one by one, so a field added to the reading is cut by default.
     insights: {
-      ...insights,
-      people: insights.people.slice(0, people),
-      dynamics: insights.dynamics.slice(0, dynamics),
-      topics: insights.topics.slice(0, topics),
-      highlights: insights.highlights.slice(0, highlights),
+      answer: insights.answer,
+      answerShort: insights.answerShort,
+      summary: insights.summary,
+      vibe: insights.vibe,
+      answerWhy: [],
+      timeline: {
+        periods: insights.timeline.periods.map((p) => ({ ...p, title: "" })),
+        // Without its ID: the page has the chat, and could show the message.
+        moments: insights.timeline.moments.map((m) => ({ ...m, cite: "" })),
+      },
+      captions: { mood: "", balance: "" },
+      people: [],
+      dynamics: [],
+      topics: [],
+      highlights: [],
+      highlightCites: [],
+      nextSteps: NO_STEPS,
     },
     locked: {
-      people: Math.max(0, insights.people.length - people),
-      dynamics: Math.max(0, insights.dynamics.length - dynamics),
-      topics: Math.max(0, insights.topics.length - topics),
-      highlights: Math.max(0, insights.highlights.length - highlights),
+      people: insights.people.length,
+      dynamics: insights.dynamics.length,
+      topics: insights.topics.length,
+      highlights: insights.highlights.length,
+      teasers: {
+        people: insights.people.map(({ name, role, direct, planner }) => ({
+          name,
+          role,
+          direct,
+          planner,
+        })),
+        dynamics: insights.dynamics.map(teaser),
+        topics: insights.topics.map(teaser),
+        highlights: insights.highlights.map(
+          (_, i) => insights.highlightCites?.[i]?.length ?? 0,
+        ),
+        why: why.length
+          ? {
+              points: why.length,
+              quotes: new Set(why.flatMap((w) => w.cites ?? [])).size,
+            }
+          : null,
+        steps: !!(steps?.try || steps?.ask || steps?.watch),
+      },
     },
   };
 }

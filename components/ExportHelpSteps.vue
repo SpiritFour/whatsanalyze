@@ -13,6 +13,17 @@
       }}
     </p>
 
+    <!-- Before the steps: Meta takes long to make an export, and an HTML one
+         has to be asked for again -->
+    <p
+      v-if="needsJson"
+      class="export-help__format"
+      data-testid="export-help-json"
+    >
+      <AppIcon name="mdi-alert-circle-outline" size="18" color="#b45309" />
+      <span>{{ $t("toolDropzone.exportHelp.jsonFormat") }}</span>
+    </p>
+
     <ExportExplainer v-if="isWhatsApp" hide-cta />
     <div v-else-if="guide" class="export-help__guide">
       <div v-if="platforms.length > 1" class="export-help__tabs" role="tablist">
@@ -59,7 +70,7 @@
     <MessengerExportSteps v-else :messenger="app" />
 
     <p class="export-help__remember">
-      <v-icon size="18" color="#21a68d">mdi-folder-marker-outline</v-icon>
+      <AppIcon name="mdi-folder-marker-outline" size="18" color="#21a68d" />
       <span>{{ $t("toolDropzone.exportHelp.remember") }}</span>
     </p>
 
@@ -109,6 +120,9 @@ export default {
     },
     guide() {
       return exportHelpGuide(this.app.id);
+    },
+    needsJson() {
+      return ["facebook", "instagram"].includes(this.guide);
     },
     platforms() {
       return this.guide ? Object.keys(EXPORT_HELP_GUIDES[this.guide]) : [];
@@ -225,6 +239,19 @@ export default {
   padding: 0.75rem 1rem;
   border-radius: $wa-radius-sm;
   background: $wa-accent-soft;
+  font-size: 0.95rem;
+}
+
+.export-help__format {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin: 0 auto 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: $wa-radius-sm;
+  background: #fff7ed;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 

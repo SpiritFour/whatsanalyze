@@ -347,3 +347,43 @@ test.describe("the header", () => {
     await expect(page.getByTestId("header-subscription-active")).toHaveCount(0);
   });
 });
+
+test.describe("a forgotten subscription ID", () => {
+  test("is mailed to the address typed in, with a neutral answer", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "resendSubscriptionId", {
+      sent: true,
+    });
+
+    await page.goto("/subscribe");
+    const forgot = page.locator("[data-sub-forgot-id]");
+    await forgot.click();
+    await expect(page.getByText(/enter your email above/i)).toBeVisible();
+    expect(calls).toHaveLength(0);
+
+    await page.locator("#sub-email").fill("lost@example.com");
+    await forgot.click();
+    await expect(
+      page.getByText(/if we find a subscription for this email/i),
+    ).toBeVisible();
+    expect(calls).toHaveLength(1);
+    expect(calls[0].postDataJSON()).toEqual({
+      data: { email: "lost@example.com" },
+    });
+  });
+
+  test("says so when asked too often", async ({ page }) => {
+    await stubCallableFailure(
+      page,
+      "resendSubscriptionId",
+      "too_many_requests",
+      { status: 429, code: "RESOURCE_EXHAUSTED" },
+    );
+
+    await page.goto("/subscribe");
+    await page.locator("#sub-email").fill("lost@example.com");
+    await page.locator("[data-sub-forgot-id]").click();
+    await expect(page.getByText(/too many requests/i)).toBeVisible();
+  });
+});

@@ -31,11 +31,15 @@ export interface CloudAllowance {
  * "analysis_failed".
  */
 export async function analyzeInCloud(
-  functions: unknown,
+  functions: () => Promise<any>,
   credentials: Credentials | null,
   digest: ChatDigest,
   language: AiLanguage,
   ask?: AiAsk,
+  /** Counted over every message (utils/ai/readingFacts.js factsText). */
+  facts?: string,
+  /** The badges that changed noticeably (readingFacts.js notableBadges). */
+  notable?: string[],
 ): Promise<{
   insights: ChatInsights;
   allowance: CloudAllowance | null;
@@ -49,8 +53,15 @@ export async function analyzeInCloud(
       limit?: number;
       locked?: PreviewLocked;
     }
-  >(functions as any, "analyzeChatAi", { timeout: 300_000 });
-  const { data } = await callable({ ...credentials, digest, language, ask });
+  >(await functions(), "analyzeChatAi", { timeout: 300_000 });
+  const { data } = await callable({
+    ...credentials,
+    digest,
+    language,
+    ask,
+    facts: facts || undefined,
+    notable: notable?.length ? notable : undefined,
+  });
   return {
     insights: data.insights,
     allowance: data.locked
@@ -67,7 +78,7 @@ export async function analyzeInCloud(
  * `history` is already in placeholders.
  */
 export async function coachInCloud(
-  functions: unknown,
+  functions: () => Promise<any>,
   credentials: Credentials | null,
   request: {
     digest: ChatDigest;
@@ -91,7 +102,7 @@ export async function coachInCloud(
       limit: number;
       free?: boolean;
     }
-  >(functions as any, "coachChatAi", { timeout: 120_000 });
+  >(await functions(), "coachChatAi", { timeout: 120_000 });
   const { data } = await callable({ ...credentials, ...request });
   return {
     reply: data.reply,
@@ -106,7 +117,7 @@ export async function coachInCloud(
  * preview (functions/src/ai/sharePicture.ts): its id.
  */
 export async function publishSharePictureInCloud(
-  functions: unknown,
+  functions: () => Promise<any>,
   credentials: Credentials,
   request: {
     /** Made here, so the link is known before the upload. */
@@ -120,7 +131,7 @@ export async function publishSharePictureInCloud(
   },
 ): Promise<string> {
   const callable = httpsCallable<unknown, { id: string }>(
-    functions as any,
+    await functions(),
     "publishSharePicture",
     { timeout: 60_000 },
   );
@@ -128,11 +139,11 @@ export async function publishSharePictureInCloud(
 }
 
 export async function getCloudAllowance(
-  functions: unknown,
+  functions: () => Promise<any>,
   credentials: Credentials,
 ): Promise<CloudAllowance> {
   const callable = httpsCallable<Credentials, CloudAllowance>(
-    functions as any,
+    await functions(),
     "getAiAllowance",
   );
   return (await callable(credentials)).data;
@@ -145,7 +156,7 @@ export async function getCloudAllowance(
  * or "image_failed".
  */
 export async function shareImageInCloud(
-  functions: unknown,
+  functions: () => Promise<any>,
   /** None for a free Wrapped picture. */
   credentials: Credentials | null,
   request: {
@@ -177,7 +188,7 @@ export async function shareImageInCloud(
       remaining: number;
       limit: number;
     }
-  >(functions as any, "createShareImage", { timeout: 180_000 });
+  >(await functions(), "createShareImage", { timeout: 180_000 });
   // Streamed: the function sends the rough versions as they are drawn.
   const { stream, data: result } = await callable.stream({
     ...credentials,

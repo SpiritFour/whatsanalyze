@@ -1,19 +1,28 @@
 <template>
   <!-- The upload box every page shares (components/ChatUploadBox.vue), with
        the chats saved on this device in it. Wrapped reads the file itself:
-       the story's worker, below. -->
+       the story's worker, below. `inPlace`: only its upload flow, over
+       somebody else's story, open at the export steps with no sample. -->
   <ChatUploadBox
+    ref="box"
     input-id="dropzone-file"
     surface="wrapped"
     title="uploadFlow.titles.wrapped"
     cta="uploadFlow.ctas.wrapped"
+    sample-label="uploadFlow.sampleWrapped"
     library-source="wrapped"
     :loading="isLoading"
     :error="openFailed || (sampleFailed ? t('upload.sampleFailed') : '')"
+    :problem="problem"
     :messenger="messenger.id"
+    :offer-sample="!inPlace"
+    :flow-only="inPlace"
+    :flow-start="inPlace ? 2 : 1"
+    :flow-trigger="inPlace ? 'make_yours' : undefined"
     @files="openFiles"
-    @sample="openSample"
+    @sample="openSample('button')"
     @open="openSaved"
+    @dismiss="emit('dismiss')"
   >
   </ChatUploadBox>
 
@@ -36,7 +45,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from "vue";
+import { onMounted, ref, shallowRef, watch } from "vue";
 import {
   messengerQuery,
   type getSupportedMessenger,
@@ -67,8 +76,16 @@ import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { getTargetYear } from "~/utils/wrapped/dateUtils";
 import { uploadErrorCode } from "~/utils/wrapped/uploadError";
+import {
+  asZipIfNamedAsText,
+  describeFileForAnalytics,
+  firstLineShape,
+  withRecognizedName,
+} from "~/utils/fileKind";
+import { wrongFileOf, type WrongFile } from "~/utils/wrongFile";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
-import { SAMPLE_CHAT_URL } from "~/utils/ai/sample";
+import { useWrappedSample } from "~/composables/useWrappedSample";
+import type { AiCardKind } from "~/utils/wrapped/aiCards";
 import { arrivalRef } from "~/utils/wrapped/pictureTest";
 import {
   expectWrappedChat,
@@ -77,6 +94,12 @@ import {
 const localePath = useLocalePath();
 const props = defineProps<{
   messenger: ReturnType<typeof getSupportedMessenger>;
+  /** Over somebody else's story: the upload flow alone (pages/wrapped/results.vue). */
+  inPlace?: boolean;
+}>();
+const emit = defineEmits<{
+  /** The upload flow closed with no chat. */
+  dismiss: [];
 }>();
 const { t } = useI18n();
 const WHOLE_ZIP_LIMIT = 200 * 1024 * 1024;
@@ -88,10 +111,12 @@ const statsStore = useStatsStore();
 const subscriptionStore = useSubscriptionStore();
 const uploadAccessStore = useUploadAccessStore();
 
-const { result, isLoading, isSample, me } = storeToRefs(statsStore);
-const sampleFailed = ref(false);
+const { result, isLoading, me } = storeToRefs(statsStore);
+const { loadSample, sampleFailed } = useWrappedSample();
 /** An upload or saved chat that didn't open: said, not just logged. */
 const openFailed = ref("");
+/** What was picked instead of a chat, where it shows (utils/wrongFile.js). */
+const problem = shallowRef<WrongFile | null>(null);
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
 const showPaywall = ref(false);
 
@@ -102,8 +127,31 @@ watch(isSubscriptionValid, (isValid) => {
 });
 
 async function openFiles(files: File[], method: "picker" | "drop") {
-  const file = files[0];
-  if (!file || isLoading.value) return;
+  if (!files[0] || isLoading.value) return;
+  // Android often hands over an export without its name's ending or a type:
+  // named by its content, it opens as what it is.
+  // A zip saved under a text name (".txt") opens as the zip it is.
+  const file =
+    files.length === 1
+      ? await asZipIfNamedAsText(await withRecognizedName(files[0]))
+      : files[0];
+  // Why it failed, with what kind of file it was (never its name), and for
+  // a text file that held no chat, its first line's shape; otherwise what
+  // was picked instead of a chat.
+  const reportFailure = (code: string, kind?: string) =>
+    Promise.all([
+      describeFileForAnalytics(files.length === 1 ? file : null),
+      code === "no_messages" && files.length === 1
+        ? firstLineShape(file)
+        : undefined,
+    ])
+      .catch(() => [undefined, undefined])
+      .then(([fileType, shape]) =>
+        analyticsChat.parsedError(code, fileType, {
+          from: method,
+          reason: shape ?? kind,
+        }),
+      );
   const isFreeUpload = !isSubscriptionValid.value;
   if (
     WRAPPED_PAYWALL_ENABLED &&
@@ -120,6 +168,7 @@ async function openFiles(files: File[], method: "picker" | "drop") {
 
   statsStore.$reset();
   openFailed.value = "";
+  problem.value = null;
   isLoading.value = true;
 
   // A new story: the last one's chat is not its picture's.
@@ -147,7 +196,12 @@ async function openFiles(files: File[], method: "picker" | "drop") {
       // A new Wrapped, counted for the shared link this visit came in on.
       analyticsWrapped.uploaded(arrivalRef());
     } else {
-      analyticsChat.parsedError("no_messages");
+      // Not a chat export: say so, and leave today's free analysis unused.
+      result.value = undefined;
+      void reportFailure("no_messages");
+      problem.value = await wrongFileOf(new Error("no_messages"), files);
+      openFailed.value = t("upload.openFailed");
+      return;
     }
 
     // Recorded with the gate off too, so switching it back on counts today.
@@ -172,7 +226,9 @@ async function openFiles(files: File[], method: "picker" | "drop") {
     // Closing the "which chat?" dialog is no failure.
     if ((err as Error)?.message === NO_CHAT_CHOSEN) return;
     console.error("Failed to process chat upload:", err);
-    analyticsChat.parsedError(uploadErrorCode(err));
+    const wrong = await wrongFileOf(err, files);
+    void reportFailure(uploadErrorCode(err), wrong?.kind);
+    problem.value = wrong;
     openFailed.value = t(
       (err as Error)?.message === META_JSON_REQUIRED
         ? "metaJsonRequired"
@@ -194,35 +250,28 @@ function openResults(messenger?: Messenger) {
   );
 }
 
-/**
- * The sample chat's story (Emma and Leo, made up from start to finish). It
- * is nobody's upload: it is not saved on the device, and it does not spend
- * the day's free analysis.
- */
-async function openSample() {
-  sampleFailed.value = false;
+async function openSample(from: "button" | "cards", card?: AiCardKind) {
+  if (isLoading.value) return;
   openFailed.value = "";
-  statsStore.$reset();
-  isLoading.value = true;
-  analyticsWrapped.sampleOpened();
-  rememberWrappedChat(null);
-  try {
-    const response = await fetch(SAMPLE_CHAT_URL);
-    if (!response.ok) throw new Error(`sample_http_${response.status}`);
-    const file = new File([await response.text()], "sample-chat.txt", {
-      type: "text/plain",
-    });
-    result.value = (await sendFile(file)) ?? undefined;
-    if (!result.value) throw new Error("sample_empty");
-    isSample.value = true;
-    openResults();
-  } catch (err) {
-    console.error("Failed to open the sample story:", err);
-    sampleFailed.value = true;
-  } finally {
-    isLoading.value = false;
-  }
+  problem.value = null;
+  if (await loadSample(from, card)) openResults();
 }
+
+const box = ref<{ chooseFile: () => void } | null>(null);
+
+// For the page: the cards next to the box open the sample too, and the
+// button further down opens the upload as the box's own does.
+defineExpose({ openSample, openUpload: () => box.value?.chooseFile() });
+
+// ?chat=<id>, from the hub (pages/chats.vue): that saved chat's Wrapped,
+// under the same rules as picking it in the box.
+const route = useRoute();
+onMounted(async () => {
+  const id = route.query.chat;
+  if (typeof id !== "string") return;
+  const opened = await library.open(id, { source: "hub" });
+  if (opened) await openSaved(opened);
+});
 
 /**
  * Saved on this device by default, like every upload. The story above came
@@ -305,6 +354,7 @@ async function openSaved(opened: OpenedChat) {
 
   statsStore.$reset();
   openFailed.value = "";
+  problem.value = null;
   isLoading.value = true;
   try {
     result.value = (await sendMessages(opened.messages)) ?? undefined;

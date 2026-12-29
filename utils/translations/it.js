@@ -2,13 +2,15 @@ export default {
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
+    aboutDescription:
+      "Chi c'è dietro WhatsAnalyze: un gruppo di amici dell'università che ha creato un'analisi chat che lascia la tua chat sul tuo dispositivo.",
     homeTitle: "WhatsAnalyze - L'analizzatore di chat WhatsApp",
     homeDescription:
       "L'analizzatore WhatsApp più popolare. Scopri le statistiche delle tue chat ed esporta la conversazione in PDF senza caricare i tuoi dati.",
     exportGuideTitle: "Esportare una chat WhatsApp: iPhone, Android, Web e PDF",
     exportGuideDescription:
       "Esporta una chat WhatsApp su iPhone, Android, WhatsApp Web, Windows o Mac: cosa fa «Esporta chat», se l'altra persona lo scopre e cosa fare se l'opzione manca.",
-    pdfGuideTitle: "Esportare una chat WhatsApp in PDF, con le foto",
+    pdfGuideTitle: "Esportare una chat WhatsApp in PDF: salvare e stampare",
     pdfGuideDescription:
       "Trasforma una chat WhatsApp esportata in un PDF con tutti i messaggi, le foto e le statistiche. Creato nel tuo browser, senza caricare nulla. Anteprima gratuita.",
     signalTitle: "WhatsAnalyze - Come passare da WhatsApp a Signal",
@@ -109,8 +111,7 @@ export default {
   pdfPage: {
     navLabel: "Chat WhatsApp in PDF",
     heroTitle: "Esportare una chat WhatsApp in PDF",
-    heroSubtitle:
-      "La tua chat come appare sul telefono, in un PDF da stampare, conservare o inviare. Scegli iPhone o Android, chiaro o scuro, o uno stile che risparmia inchiostro. Creato nel tuo browser, senza caricare nulla.",
+    heroSubtitle: "Come la tua chat sul telefono, ma in PDF.",
     heroCta: "Crea il mio PDF",
     heroNote:
       "Anteprima gratuita · PDF completo a {price} una tantum · Nessun account",
@@ -162,6 +163,12 @@ export default {
     faq5Q: "Funziona con le chat di gruppo e su iPhone?",
     faq5A:
       "Sì. Qualsiasi chat singola o di gruppo, esportata da iPhone, Android, WhatsApp Web, Windows o Mac.",
+    faq6Q: "Come stampo una chat WhatsApp?",
+    faq6A:
+      "Esporta la chat, apri qui il file e scegli Stampa: la stampante riceve le stesse pagine del PDF. I primi 100 messaggi si stampano gratis, e lo stile che risparmia inchiostro è pensato per la carta.",
+    faq7Q: "Come salvo una chat WhatsApp in PDF sul telefono?",
+    faq7A:
+      "In WhatsApp apri la chat, scegli Esporta chat e salva il file sul telefono. Poi apri questa pagina nel browser del telefono, scegli il file e salva il PDF. Non serve nessuna app.",
     ctaTitle: "La tua chat in PDF",
     ctaButton: "Crea il mio PDF",
     ctaNote: "Anteprima gratuita · Creato nel tuo browser",
@@ -389,6 +396,21 @@ export default {
     planTier: "Accesso Pro",
     firstMonth: "primo mese",
     followOn: "poi {price} / mese",
+    billing: "Fatturazione",
+    monthly: "Mensile",
+    yearly: "Annuale",
+    yearlySave: "risparmi fino al {percent}%",
+    perYear: "per un anno",
+    yearlyNote:
+      "{month} al mese, il {percent}% in meno rispetto al pagamento mensile. Dopo l'anno, {price} al mese finché non disdici.",
+    planLabel: "Piano",
+    ultraTitle: "La nostra IA più potente",
+    ultraText:
+      "Tutto ciò che offre Pro, con {n} analisi IA e risposte del coach al giorno. Le tue prime {strong} analisi di ogni giorno le scrive il nostro modello di IA più potente.",
+    ultraCta: "Passa a Ultra",
+    upgradeTitle: "Prova Ultra a {price} il primo mese",
+    upgradeText:
+      "Sono {off} di sconto per gli abbonati Pro, poi {price} / mese. Il tuo Pro termina con il mese già pagato e non si rinnova.",
     fromAiTitle: "La tua lettura ti aspetta",
     fromAiText:
       "Abbonati e torni subito lì: il report completo viene creato all'istante.",
@@ -407,12 +429,17 @@ export default {
     wrappedTitle: "L'esperienza completa di WhatsApp Wrapped",
     wrappedText:
       "Sblocca tutte le slide, l'analisi delle emozioni, le frasi più usate e le storie da condividere.",
+    wrappedAiTitle: "{cards} card IA per il tuo Wrapped",
+    wrappedAiText:
+      "Che emoji sei, il vostro messaggio dell’anno, il vostro anno come film: scritto dall’IA a partire dalla vostra chat, per ogni Wrapped che crei.",
     privacyTitle: "Privato per scelta",
     privacyText:
-      "La tua chat viene letta nel tuo browser. Per l'IA, nomi, numeri di telefono, email e link vengono sostituiti prima di qualsiasi invio. Non conserviamo la tua chat e il fornitore di IA non la usa per l'addestramento.",
+      "La tua chat viene letta nel tuo browser. Per l'IA, i nomi dei partecipanti alla chat, numeri di telefono, email e link vengono sostituiti prima di qualsiasi invio. Gli altri nomi nei messaggi restano. Non conserviamo la tua chat e il fornitore di IA non la usa per l'addestramento.",
     compareTitle: "Anteprima gratuita o Pro",
     compareFree: "Anteprima",
     comparePro: "Pro",
+    compareChartsFree: "Grafici",
+    compareTitlesFree: "Titoli",
     compare_people: "Chi è chi",
     compare_dynamics: "Come interagite",
     compare_topics: "Di cosa parlate",
@@ -432,6 +459,12 @@ export default {
     emailFieldLabel: "Indirizzo email",
     verifying: "Verifica in corso…",
     verifyCta: "Verifica accesso",
+    forgotIdLink: "Hai dimenticato l'ID dell'abbonamento? Inviamelo via email",
+    forgotIdNeedEmail:
+      "Inserisci la tua email qui sopra, poi tocca di nuovo «Hai dimenticato l'ID dell'abbonamento?».",
+    forgotIdSent:
+      "Se troviamo un abbonamento per questa email, ti abbiamo appena inviato lì l'ID e il link di accesso. Controlla anche lo spam.",
+    forgotIdTooMany: "Troppe richieste. Riprova tra un'ora.",
     verifySuccess: "Abbonamento verificato con successo!",
     errorMissingFields: "Inserisci email e ID abbonamento.",
     errorVerifyFailed: "Non è stato possibile verificare l'abbonamento.",
@@ -441,7 +474,6 @@ export default {
     errorPortalFailed: "Impossibile aprire il portale clienti.",
   },
   wrappedAiTeaser: {
-    text: "Scegli una domanda e carica la stessa esportazione della chat nella pagina successiva.",
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
       "Vuoi più dei numeri? L'IA legge la stessa chat e ti dice chi si impegna di più, che atmosfera c'è e cosa si ripete.",
@@ -518,7 +550,7 @@ export default {
     "Ottieni la tua chat in un bel PDF con intuizioni sorprendenti e fatti interessanti. Emoji più usati, percentuale di parole, e molto altro ...",
   analyzeMyChat: "Analizza la mia chat",
   analyzeYourOwnWhatsapp: "Analizza i tuoi dati WhatsApp",
-  analyzeInSeconds: "Analizza la tua chat WhatsApp in pochi secondi",
+  analyzeInSeconds: "Analizza la tua chat WhatsApp",
   revealInsights:
     "<strong>Intuizioni istantanee:</strong> Scopri <b>chi invia</b> il <b>maggior numero di messaggi</b>, vedi i momenti di maggiore attività, e <b>scopri modelli nascosti</b> nella <b>cronologia delle conversazioni dei tuoi amici</b>.",
   infoSec:
@@ -558,6 +590,8 @@ export default {
       "Salvare i tuoi risultati come immagine funziona: usa «{button}» qui sopra.",
     toolNote:
       "L'anteprima qui sotto appare corretta, ma il PDF stamperebbe i tuoi messaggi vuoti, quindi il download per questa chat non è ancora disponibile.",
+    names:
+      "Al carattere del PDF mancano alcune lettere di questi nomi, quindi nel PDF si legge: {names}",
   },
   pdfStyleCourtHint:
     "Trascrizione sobria in bianco e nero con hash di integrità, indice degli allegati e spazio per la firma: per tribunali e autorità.",
@@ -636,6 +670,8 @@ export default {
     "Attualmente non esiste un modo semplice per trasferire le chat tra i sistemi operativi, la soluzione più facile è archiviare le chat che desideri conservare come PDF e iniziare nuove chat.",
   fileWrong:
     "<strong>Formato file errato!</strong> <br />\nCarica il file <strong>.txt</strong> o <strong>.zip</strong>\nche ottieni quando esporti la tua chat!",
+  shareTargetMissing:
+    "<strong>La chat condivisa non è arrivata.</strong> <br />Condividila di nuovo da WhatsApp oppure carica qui il file <strong>.txt</strong> o <strong>.zip</strong> esportato.",
   fileDrop: "Trascina ora il file!",
   fileDone: "<strong>Fatto!</strong> Guarda l'analisi qui sotto.",
   fileSuccess: "<strong>Trascina</strong> o <strong>seleziona</strong>",
@@ -683,6 +719,12 @@ export default {
     title: "Trascrivi i messaggi vocali delle tue chat",
     description:
       "Trascrivi i messaggi vocali di WhatsApp, Signal, Telegram, Facebook Messenger e Instagram con Pro. Leggi le trascrizioni nell’anteprima e salvale nel PDF.",
+    heroSubtitle:
+      "Leggi i messaggi vocali della tua chat come testo e salvali nel PDF. Con Pro.",
+    example: {
+      first: "Sono in stazione. Porto qualcosa per cena?",
+      second: "Solo un po’ di pane, per favore. La pasta è quasi pronta!",
+    },
     pdfLink: "Trascrizione dei messaggi vocali",
     cta: "Apri lo strumento PDF",
     stepsTitle: "Come trascrivere i messaggi vocali",
@@ -811,6 +853,8 @@ export default {
   socialCardPerDay: "Al giorno",
   socialCardDuelKicker: "La sfida",
   socialCardDuelTitle: "Chi parla di più?",
+  socialCardRankingKicker: "La classifica",
+  socialCardRankingTitle: "Chi parla di più?",
   socialCardVoiceNotes: "Note vocali",
   socialCardClockKicker: "A tutte le ore",
   socialCardClockTitle: "Nottambulo vs. mattiniero",
@@ -820,6 +864,8 @@ export default {
   socialCardEmojiTitle: "Emoji più usate",
   socialCardWordsKicker: "Parole tipiche",
   socialCardWordsTitle: "Parole che usano solo loro",
+  socialCardShowAll: "Mostra tutti ({count})",
+  socialCardMore: "+{count} altri",
   lookingFor: "Cercando",
   pdfDownload: "Download PDF",
   loadingMedia:
@@ -955,15 +1001,16 @@ export default {
       "Tempi di risposta, i silenzi più lunghi e a che punto siete, con calma.",
     toolWhatToReplyText:
       "Trasforma la tua bozza in una risposta più calma e chiara, che suoni ancora come te.",
+    toolNewYearText:
+      "Un elenco di propositi per ciascuno di voi e per voi due insieme, da ciò che la vostra chat mostra davvero.",
   },
   homeLanding: {
     // The hero title; {messenger} is heroMessenger, a line of its own
     // that names each supported app in turn
     // (components/landing/MessengerWord.vue).
-    heroTitle: "Analizza la tua {messenger} in pochi secondi",
+    heroTitle: "Analizza la tua {messenger}",
     heroMessenger: "chat {messenger}",
     worksWith: "Funziona con",
-    moreMessengers: "Mostra altre {count} app",
     howToExport: "Come esportare una chat {messenger}",
     wrappedButton: "Guarda la tua storia",
     wrappedNav: "Wrapped — La chat come storia",
@@ -975,9 +1022,22 @@ export default {
     sampleResultsTitle: "Analisi della chat di esempio",
     sampleOwnChat: "Prova con la tua chat",
     previewEyebrow: "Cosa ottieni",
-    previewTitle: "Grafici che raccontano la storia della tua chat",
+    previewTitle: "Questi grafici raccontano la tua storia",
+    previewFree: "Gratis, 100% privato sul tuo dispositivo.",
     previewText:
-      "Messaggi per ora, quota di conversazione, nuvole di parole e curiosità. È una chat vera, analizzata esattamente come lo sarà la tua.",
+      "Messaggi per ora, quota di conversazione, nuvole di parole, curiosità e altro.",
+    statsHowTitle: "Le statistiche della tua chat senza caricarla",
+    statsHowText:
+      "Il tuo browser legge il file e fa tutti i calcoli. La tua chat resta sul tuo dispositivo.",
+    statsHow1Title: "Calcolato sul tuo dispositivo",
+    statsHow1Text:
+      "La tua chat viene aperta e analizzata direttamente nel browser. Per le statistiche non la legge nessun server e nessuna IA.",
+    statsHow2Title: "Tutti i grafici gratis",
+    statsHow2Text:
+      "Chi scrive di più, quando scrivete, le vostre parole ed emoji, curiosità e altro. Senza account.",
+    statsHow3Title: "Per ogni chat",
+    statsHow3Text:
+      "Coppie, migliori amici, famiglia o gruppi, da WhatsApp, Instagram, Telegram e altre app di messaggistica.",
     wrappedEyebrow: "Novità di quest'anno",
     pdfEyebrow: "Esportazione PDF",
     pdfText:
@@ -986,11 +1046,47 @@ export default {
     faqEyebrow: "Da sapere",
     aboutEyebrow: "Chi siamo",
     ctaTitle: "Pronto a vedere la tua chat?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "Cosa ottieni",
+      pdfTitle: "Chat in PDF",
+      pdfText: "Ogni messaggio, pronto da stampare e conservare.",
+      aiEyebrow: "Idea regalo dall'IA",
+      aiQuestion:
+        "Quale sarebbe il regalo perfetto per la persona con cui chatti?",
+      aiCta: "Chiedi all'IA",
+      chartsTitle: "Grafici e statistiche",
+      chartsText: "Chi scrive di più, quando e di cosa.",
+      newYearEyebrow: "Check di Capodanno con l'IA",
+      newYearQuestion: "Crea buoni propositi per la vostra relazione",
+      newYearCta: "Chiedi all'IA",
+    },
   },
   metaJsonRequired:
     "Scegli JSON quando richiedi l’esportazione da Facebook, Messenger o Instagram, poi apri il file JSON o ZIP.",
   telegramJsonRequired:
     "Scegli il formato JSON in Telegram Desktop e carica result.json o la cartella di esportazione in ZIP.",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "Questa è una foto o uno screenshot, non un file di chat.",
+    video: "Questo è un video, non un file di chat.",
+    audio: "Questo è un file audio, non un file di chat.",
+    pdf: "Questo è un PDF, non un file di chat.",
+    metaHtml: "Questa esportazione è in HTML, ma serve JSON.",
+    metaHtmlNext:
+      "Richiedila di nuovo: Esporta le tue informazioni → Crea esportazione → Esporta sul dispositivo. Imposta il formato su JSON, non HTML, prima di avviare l’esportazione.",
+    brokenZip:
+      "Impossibile aprire questo file ZIP. Potrebbe essere incompleto.",
+    brokenZipNext:
+      "Esporta di nuovo la chat, aspetta che il file sia salvato del tutto e sceglilo qui.",
+    noChatZip: "In questo file ZIP non c’è nessuna chat.",
+    nextWhatsapp:
+      "In WhatsApp, apri la chat, scegli Esporta chat, salva il file e sceglilo qui.",
+    next: "Esporta la chat da {messenger}, salva il file e sceglilo qui.",
+    showSteps: "Guarda come esportarla",
+    pickAnother: "Scegli un altro file",
+  },
   toolDropzone: {
     localEngine: "MOTORE LOCALE NEL BROWSER",
     zeroCloud: "NESSUN INVIO AL CLOUD",
@@ -1035,6 +1131,8 @@ export default {
         phone: "Sul telefono",
         computer: "Sul computer",
       },
+      jsonFormat:
+        "Imposta il formato su JSON, non HTML. Non possiamo aprire un’esportazione in HTML, e per una nuova possono volerci giorni.",
       guides: {
         signal: {
           iphone: [
@@ -1067,8 +1165,8 @@ export default {
           any: [
             "In Facebook, apri il Centro gestione account dalle impostazioni, oppure vai su accountscenter.facebook.com nel browser.",
             "Scegli Le tue informazioni e autorizzazioni → Esporta le tue informazioni. Alcuni account mostrano Scarica le tue informazioni.",
-            "Scegli il tuo profilo Facebook e l’esportazione sul dispositivo.",
-            "Seleziona Messaggi, l’intervallo di date e il formato JSON. Avvia l’esportazione.",
+            "Scegli Crea esportazione, il tuo profilo Facebook e poi Esporta sul dispositivo.",
+            "Seleziona Messaggi e l’intervallo di date, e imposta il formato su JSON, non HTML. Poi scegli Avvia esportazione.",
             "Facebook prepara il file e ti avvisa quando è pronto, il che può richiedere tempo. Poi scarica lo ZIP.",
             "Torna qui, scegli lo ZIP e poi la conversazione.",
           ],
@@ -1077,8 +1175,8 @@ export default {
           any: [
             "In Instagram, apri il profilo, tocca ☰ e apri il Centro gestione account, oppure vai su accountscenter.instagram.com nel browser.",
             "Scegli Le tue informazioni e autorizzazioni → Esporta le tue informazioni. Alcuni account mostrano Scarica le tue informazioni.",
-            "Scegli il tuo profilo Instagram e l’esportazione sul dispositivo.",
-            "Seleziona Messaggi, l’intervallo di date e il formato JSON. Avvia l’esportazione.",
+            "Scegli Crea esportazione, il tuo profilo Instagram e poi Esporta sul dispositivo.",
+            "Seleziona Messaggi e l’intervallo di date, e imposta il formato su JSON, non HTML. Poi scegli Avvia esportazione.",
             "Instagram prepara il file e ti avvisa quando è pronto, il che può richiedere tempo. Poi scarica lo ZIP.",
             "Torna qui, scegli lo ZIP e poi la conversazione.",
           ],
@@ -1113,29 +1211,44 @@ export default {
     messages: "{count} messaggi",
   },
   uploadFlow: {
+    cloudPrivateLine: "IA nel cloud · Anonimizzata",
     skip: "Vai al caricamento",
-    reportTitle: "Ottieni il tuo report di analisi {messenger}",
+    reportTitle: "Guarda le statistiche della tua chat {messenger}",
     direct: "Clicca per caricare direttamente",
     showSample: "Mostrami prima un esempio",
-    privateLine: "100% privato – dati sul tuo dispositivo",
+    optionalAiPrivateLine: "Privato sul dispositivo · IA cloud facoltativa",
+    privateLine: "100% privato – non si carica nulla",
+    aiPrivateLine: "IA gratuita sul tuo dispositivo · IA cloud facoltativa",
     tryNow: "Analizza la tua chat ora",
     titles: {
+      beforeSwitch: "Salva la tua chat {messenger} in PDF prima di cambiare",
+      voice: "Trasforma i tuoi vocali {messenger} in testo",
       ai: "Ottieni il tuo report IA di {messenger}",
       pdf: "Trasforma la tua chat {messenger} in PDF",
       court: "Ottieni la tua chat {messenger} come PDF di prova",
-      words: "Ottieni il tuo report parole di {messenger}",
+      words: "Conta le parole della tua chat {messenger}",
       messages: "Conta i messaggi della tua chat {messenger}",
-      heatmap: "Ottieni la tua mappa di attività {messenger}",
+      heatmap: "Guarda le ore di punta della tua chat {messenger}",
       inactivity: "Ottieni il tuo report di inattività {messenger}",
+      textingFirst: "Scopri chi scrive per primo nella tua chat {messenger}",
+      losingInterest: "Confronta i tempi di risposta su {messenger}",
+      whatToReply: "Scrivi una risposta a un messaggio {messenger}",
+      sameFight: "Riconosci gli schemi delle vostre litigate su {messenger}",
+      brandon: "Confronta i vostri stili di scrittura su {messenger}",
       wrapped: "Ottieni il tuo {messenger} Wrapped",
+      newYear: "Trova i buoni propositi nella tua chat {messenger}",
     },
     ctas: {
+      beforeSwitch: "Salva la chat in PDF",
+      voice: "Trascrivi i miei vocali",
       ai: "Analizza con l’IA",
       pdf: "Crea il mio PDF",
       court: "Crea il PDF di prova",
       wrapped: "Crea il mio Wrapped",
     },
+    ctaAnother: "Usa un'altra chat",
     sample: "Guarda una chat di esempio",
+    sampleWrapped: "Guarda un Wrapped di esempio",
     progress: "{step} di {total}",
     back: "Indietro",
     close: "Chiudi",
@@ -1153,9 +1266,89 @@ export default {
   whoAreYou: {
     title: "Chi sei tu?",
     text: "Così i tuoi messaggi appaiono come tuoi: nella chat, nel PDF, nell’IA e in Wrapped. Solo su questo dispositivo.",
+    textReply:
+      "Così la risposta viene scritta come tua. Solo su questo dispositivo.",
     skip: "Salta",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "Questa chat non è salvata su questo dispositivo. Caricala di nuovo per vedere i risultati.",
+    seoTitle: "Le tue chat",
+    lead: "1 chat, salvata su questo dispositivo | {n} chat, salvate su questo dispositivo",
+    leftOff: "Dove eri rimasto",
+    continue: "Continua",
+    messages: "{count} messaggi",
+    chipReadings: "1 analisi | {n} analisi",
+    chipQuestions: "1 domanda | {n} domande",
+    chipPictures: "1 immagine | {n} immagini",
+    chipPdfs: "1 PDF | {n} PDF",
+    addTitle: "Aggiungi una chat",
+    addText:
+      "Trascina qui una chat esportata. Viene salvata su questo dispositivo, come ogni caricamento.",
+    storage: "Spazio e privacy",
+    empty:
+      "Su questo dispositivo non c'è ancora nessuna chat salvata. Caricane una e comparirà qui.",
+    youAre: "Tu sei {name}",
+    askTitle: "Chiedi alla tua chat",
+    askText: "La tua domanda apre l'analisi IA di questa chat.",
+    askLabel: "La tua domanda",
+    askPlaceholder: "Quando abbiamo…",
+    askButton: "Chiedi",
+    tileReading: "Analisi IA",
+    tileReadingLatest: "L'ultima, del {date}",
+    tileReadingNone: "Fai leggere questa chat all'IA",
+    tileStats: "Numeri",
+    tileStatsText: "Grafici e statistiche",
+    tilePdf: "PDF",
+    tilePdfText: "La chat come documento",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "Il tuo anno come storia",
+    everything: "Tutto finora",
+    everythingText: "Riapri quello che vuoi.",
+    undated: "Data non salvata",
+    itemFirstUpload: "Primo caricamento",
+    itemUpload: "Nuova esportazione",
+    itemUploadTitle: "{count} messaggi, {range}",
+    itemReading: "Analisi",
+    itemCoach: "Domanda",
+    itemCoachMore:
+      "1 altra domanda in questa conversazione | {n} altre domande in questa conversazione",
+    itemPicture: "Immagine da condividere",
+    itemPictureTitle: "L'immagine della tua analisi",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} creato",
+    itemPdf: "PDF",
+    itemCourt: "Documento per il tribunale",
+    itemVisa: "Documento per il visto",
+    itemPdfPreview: "Anteprima gratuita, {range}",
+    itemPdfFull: "PDF completo, {range}",
+    itemVoice: "Messaggi vocali",
+    itemVoiceTitle: "Trascritti in testo",
+    itemReplyTitle: "Aiuto per rispondere da tutta la chat",
+    known: "Cosa sappiamo finora",
+    knownText:
+      "Usato per ogni risposta e lettura nel cloud di questa chat, anonimizzato come la chat. Puoi correggerlo o rimuoverlo.",
+    knownEmpty:
+      "Ancora niente. Quello che una lettura dell'IA scopre su questa chat comparirà qui.",
+    knownManage: "Gestisci",
+    knownDone: "Fatto",
+    knownFromReading: "Dalla lettura del {date}",
+    knownByYou: "Aggiunto da te",
+    knownRemove: "Rimuovi",
+    knownEdit: "Correggi questo risultato",
+  },
+  chatUpdate: {
+    title: "Questa è la tua chat con {name}",
+    text: "{count} nuovo messaggio dal {date}. | {count} nuovi messaggi dal {date}.",
+    kept: "Le tue analisi, conversazioni e immagini restano.",
+    renamed:
+      "«{name}» è «{saved}» nella chat salvata: la stessa persona, e mantiene quel nome.",
+    update: "Aggiorna {name}",
+    separate: "Tieni come chat separata",
+  },
   library: {
+    toResults: "Tutti i risultati",
     saved: "Salvata su questo dispositivo",
     dontKeep: "Non salvare",
     notKept: "Non salvata su questo dispositivo",
@@ -1180,7 +1373,6 @@ export default {
     runOnChat: "Provalo sulla tua chat con {name}",
     runOnGroup: "Provalo su {name}",
     offerNote: "Salvata su questo dispositivo · senza nuovo caricamento",
-    headerButton: "Le tue chat su questo dispositivo",
     panelTitle: "Salvate su questo dispositivo",
     panelIntro:
       "Le tue chat restano in questo browser, così puoi tornarci senza caricarle di nuovo. Non lasciano mai questo dispositivo e non vengono mai salvate sui nostri server.",
@@ -1220,7 +1412,27 @@ export default {
     ranCloud: "Cloud",
     ranPreview: "Anteprima cloud",
   },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "Piaci all'altra persona? Chiedilo alla tua chat.",
+    text: "Chat di esempio qui sotto.",
+    where:
+      "L'analisi IA avviene gratis sul tuo dispositivo o con l'IA cloud, più potente (Pro).",
+    pick: "Scegli una domanda",
+    asks: "{name} chiede",
+    sample: "Chat di esempio",
+    open: "Mostra l'analisi completa",
+    openCharts: "Mostra tutti i grafici",
+    note: "Questa è una lettura Pro completa dell'IA cloud. Senza Pro ricevi un'anteprima gratuita, con la risposta e i primi grafici, oppure una lettura completa ma più semplice con l'IA sul tuo dispositivo.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "I tuoi risultati",
+    statistics: "Statistiche",
+    ai: "Analisi IA",
+  },
   askAiCard: {
+    sent: "Scegliendo una domanda la chat viene inviata all'IA (Anthropic o OpenAI), prima anonimizzata sul tuo dispositivo.",
     title: "Chiedi all'IA di questa chat",
     text: "Oltre i numeri: lascia che l'IA legga questa chat e risponda alla tua domanda. Prima viene anonimizzata sul tuo dispositivo, senza un nuovo caricamento.",
   },
@@ -1230,12 +1442,9 @@ export default {
     text: "Calcolato dall'ora di invio di ogni messaggio, sul tuo dispositivo.",
   },
   toolsAi: {
+    autoSend: "Invio all'IA tra {n} s",
+    autoSendCancel: "Annulla",
     // A reading sent to the other person in the chat (AiSendReading.vue, AiSentReading.vue)
-    sendTitle: "Invia questa analisi a {name}",
-    sendTitleAnyone: "Invia questa analisi all'altra persona",
-    sendText:
-      "Parla di come vi parlate tutti e due, non di una sola parte, quindi puoi condividerla. L'altra persona vede esattamente questa analisi e poi può ottenere la sua.",
-    sendWho: "Chi di loro sei tu?",
     sendButton: "Invia a {name}",
     sendButtonAnyone: "Invia questa analisi",
     sendPreparing: "Creo il link privato…",
@@ -1245,32 +1454,40 @@ export default {
     sendBack: "Indietro",
     sendDone:
       "WhatsApp si sta aprendo: scegli lì la tua chat con {name} e invia.",
-    shareTitle: "Condividi questa analisi",
-    shareTextCard:
-      "La tua lettura come card, con un link all'analisi completa.",
+    shareTitle: "Passa questa analisi",
     shareTextPlain: "Invia l'analisi completa come link privato.",
     shareButton: "Condividi link",
     shareCopy: "Copia link",
     shareCopiedCard:
       "Link copiato. Incollalo in una chat e la card apparirà come anteprima.",
     shareDrawing: "Sto disegnando la tua card…",
-    shareTryStyle: "Prova un altro stile",
     shareRetry: "Riprova",
-    shareLastPicture: "Ultima card per oggi",
-    sharePicturesLeft: "Ancora {left} card oggi",
-    shareNoMore: "Altre card domani",
-    shareCardFailed:
-      "Non è stato possibile disegnare la card. Il tuo link funziona anche senza.",
     shareCardRefused:
       "Questa chat non può essere disegnata, ma il link funziona.",
     sharePrivacyCard:
-      "OpenAI disegna la card a partire dall'analisi: ruoli, atmosfera, argomenti e un momento, mai nomi o messaggi della chat. Quando condividi, la card e la sua frase diventano l'anteprima del link: chiunque abbia il link può vederle per 30 giorni. L'analisi resta crittografata end-to-end.",
+      "Chiunque abbia il link vede l'immagine e la sua frase per 30 giorni. L'analisi stessa resta crittografata end-to-end.",
     sharePrivacyPlain:
       "Il link è crittografato end-to-end: solo chi ha il link completo può aprirlo.",
     shareMessage: "Cosa vede un'IA nella nostra chat:",
     sharePreviewAbout:
       "Un'IA ha letto la nostra chat: chi è chi, come parliamo e di cosa. Tocca per l'analisi completa.",
     imageKicker: "La nostra chat, secondo l'IA",
+    coverDrawing: "La tua immagine sta arrivando…",
+    coverReady: "La tua immagine è pronta",
+    coverWhole: "Vedila intera",
+    coverLocked: "La tua immagine è inclusa in Pro",
+    coverShare: "Condividi",
+    passOnText:
+      "Inviala a {name}, che vedrà esattamente questa analisi e potrà ottenere la sua. Oppure condividi il link con chi vuoi.",
+    passOnTextAnyone:
+      "Inviala all'altra persona, che vedrà esattamente questa analisi e potrà ottenere la sua. Oppure condividi il link con chi vuoi.",
+    passOnLink:
+      "Condividi il link con chi vuoi: vedrà esattamente questa analisi.",
+    coverFailed: "Non è stato possibile disegnare l'immagine.",
+    coverNoMore: "Hai disegnato le immagini di oggi. Altre domani.",
+    bubbleNow: "ora",
+    coverDrawnBy:
+      "OpenAI la disegna dai ruoli, dall'atmosfera, dagli argomenti e da un momento dell'analisi, mai da nomi o messaggi della chat.",
     imageAlt: "Un'illustrazione della chat: {vibe}",
     sendFineprint:
       "Il link è cifrato: solo chi ha il link completo può aprirlo. Contiene questa analisi, non la chat stessa.",
@@ -1352,10 +1569,12 @@ export default {
     heroEyebrow: "Analisi chat con IA",
     heroTitle: "Analisi chat WhatsApp con IA",
     heroSubtitle:
-      "Carica la chat esportata e lascia che l'IA descriva la vostra conversazione: l'atmosfera, il ruolo e lo stile di ciascuno, come interagite, gli argomenti ricorrenti e i momenti migliori.",
+      "Guarda come scrive ciascuno e rivivi i momenti migliori della chat.",
     heroNote:
-      "Anonimizzata sul tuo dispositivo prima che un'IA la veda · Anteprima gratuita, senza account · Oppure tutto sul tuo dispositivo",
-    chooseEyebrow: "Passo 2 · Il tuo report IA",
+      "IA gratuita sul tuo dispositivo · L'IA nel cloud riceve solo estratti anonimizzati",
+    chooseEyebrow: "Il tuo report IA",
+    askedLabel: "La tua domanda",
+    askChange: "Cambia la domanda o aggiungi contesto",
     chooseTitle: "Lascia che l'IA legga la tua chat",
     chooseText:
       "Il tuo browser anonimizza la chat prima di inviare qualsiasi cosa. L'IA nel cloud funziona su qualsiasi smartphone e dà le risposte più profonde. Preferisci che nulla lasci il tuo dispositivo? Usa la modalità privata qui sotto.",
@@ -1403,10 +1622,24 @@ export default {
       "Hai già usato l'anteprima gratuita di oggi. Abbonati per il report completo o riprova domani.",
     fallbackLocal:
       "Non serve aspettare: avvia l'analisi su questo dispositivo. È gratis e nulla lascia il tuo dispositivo.",
-    lockedTitle: "Il report completo contiene di più",
+    lockedTitle: "Con Pro",
+    lockedPro1: "La lettura completa, su tutta la chat",
+    lockedPro2: "Il coach, per ogni domanda dopo",
+    lockedPro3: "Aiuto per rispondere: cosa scrivere",
+    lockedPro4: "L'immagine da condividere della tua lettura",
+    lockedPro5: "Rileggila più avanti, man mano che la chat continua",
+    previewPartial:
+      "L'anteprima legge una parte di questa chat. La lettura completa la legge tutta.",
+    previewPartialLong:
+      "L'anteprima legge una parte di questa chat. La lettura completa ne legge quattro volte tanto.",
     lockedButton: "Sblocca il report completo",
     cloudConsent:
       "Nomi, numeri di telefono, e-mail e link vengono sostituiti prima dell'invio. Non conserviamo la tua chat e il fornitore non la usa per l'addestramento.",
+    cloudConsentKnown:
+      "Viene inviato anche ciò che hanno trovato le letture precedenti di questa chat, anonimizzato allo stesso modo. Puoi rimuovere ogni elemento in «Le tue chat».",
+    builtOn:
+      "Si basa su 1 risultato di letture precedenti | Si basa su {n} risultati di letture precedenti",
+    coachSentKnown: "Risultati di letture precedenti, inviati insieme:",
     previewToggle: "Vedi esattamente cosa riceverebbe l'IA nel cloud",
     previewText:
       "Questo è tutto ciò che viene inviato. I nomi reali vengono rimessi sul tuo dispositivo quando arriva la risposta.",
@@ -1454,8 +1687,82 @@ export default {
     topicsTitle: "Di cosa parlate",
     highlightsTitle: "Momenti memorabili",
     reportDisclaimer:
-      "L'IA può fraintendere contesto e ironia. Prendila come una prospettiva divertente, non come un verdetto.",
+      "L'IA vede schemi in ciò che avete scritto, non in ciò che è successo offline. Tocca una citazione per verificarla tu stesso.",
+    whyTitle: "Perché lo pensiamo",
+    nextStepsTitle: "Cosa farne",
+    stepTry: "Prova",
+    stepAsk: "Chiedi al coach",
+    stepWatch: "Tieni d'occhio",
+    remindButton: "Ricordamelo tra 4 settimane",
+    remindDone: "Fatto. I promemoria arriveranno presto.",
+    badgeStarts: "Chi inizia",
+    badgeReply: "Risposta tipica",
+    pace_week: "Messaggi a settimana",
+    pace_month: "Messaggi al mese",
+    pace_quarter: "Messaggi a trimestre",
+    badgeEarlier: "Prima",
+    badgeRecent: "Ultimi 3 mesi",
+    lockedQuotes: "1 messaggio citato | {n} messaggi citati",
+    lockedMoments: "1 altro momento | altri {n} momenti",
+    lockedWhy: "Perché: {n} punti",
+    lockedSteps: "1 da provare · 1 da chiedere al coach · 1 da tenere d'occhio",
+    ratingQuestion: "Ti è sembrato vero?",
+    ratingUp: "Sì, mi è sembrato vero",
+    ratingDown: "No, non mi è sembrato",
+    ratingThanks: "Grazie per avercelo detto.",
+    ratingReason_generic: "Troppo generico",
+    ratingReason_wrong: "Sbagliato",
+    ratingReason_nothing_new: "Niente di nuovo",
+    ratingReason_too_short: "Troppo breve",
     tryCloud: "Confronta con l'IA nel cloud",
+    // The reading's charts
+    storyTitle: "La vostra storia finora",
+    storyTap: "tocca un momento",
+    moodTitle: "Come è andata, mese per mese",
+    moodSub: "contato da ciò che avete scritto",
+    moodLaughs: "risate",
+    moodWarm: "parole affettuose",
+    moodSorrys: "scuse",
+    changedTitle: "Cosa è cambiato di recente",
+    changedSub: "gli ultimi 3 mesi rispetto a prima",
+    changedSame: "uguale,",
+    changedReply: "Risposta tipica di {name}",
+    changedLaughs: "Risate al mese",
+    changedStarts: "Chat iniziate da {name}",
+    scoreTitle: "Voi due",
+    scoreSub: "compatibilità, da come vi scrivete",
+    scoreLabel: "Compatibilità: {n} su 100",
+    scoreWarmth: "Calore",
+    scoreWarmthWhy: "Parole affettuose o risate nel {n}% dei vostri messaggi",
+    scoreRepair: "Riconciliazione",
+    scoreRepairWhy:
+      "{n} scuse su {total} seguite da una parola affettuosa o da una risata entro un giorno",
+    scoreBalance: "Equilibrio",
+    scalesTitle: "Stili di scrittura",
+    scalesSub: "da come vi scrivete",
+    scale_direct_from: "Lo dice chiaro",
+    scale_direct_to: "Lo fa capire",
+    scale_reply_from: "Risponde subito",
+    scale_reply_to: "Risponde tardi",
+    scale_planner_from: "Pianifica",
+    scale_planner_to: "Improvvisa",
+    scale_emoji_from: "Tante emoji",
+    scale_emoji_to: "Solo testo",
+    balanceTitle: "Chi porta cosa",
+    balance_starts: "Inizia le chat",
+    balance_messages: "Messaggi",
+    balance_questions: "Fa domande",
+    balance_sorry: "Chiede scusa",
+    balance_laughs: "Ride",
+    balanceNote: "Ultimi 3 mesi; il segno nero è il periodo prima.",
+    balanceWhole: "Tutta la chat, troppo pochi di recente: {rows}.",
+    attachment_secure: "Sicuro",
+    attachment_anxious: "Ansioso",
+    attachment_avoidant: "Evitante",
+    anotherTitle: "Prova un’altra chat",
+    anotherText:
+      "Migliori amici, famiglia, il gruppo che non dorme mai: ogni chat ha la sua storia.",
+    anotherButton: "Scegli un’altra chat",
     coachTitle: "Chiedi alla tua chat",
     coachText:
       "Chiedi qualsiasi cosa su questa chat e guarda i messaggi su cui si basa ogni risposta. Oppure incolla un messaggio che stai per inviare e ottieni una versione più calma e chiara.",
@@ -1518,7 +1825,7 @@ export default {
     progressSample: "L'IA sta leggendo la chat di esempio…",
     sampleReport:
       "Questa è l'analisi completa della chat di esempio, preparata in anticipo.",
-    sampleOwnChat: "Prova con la mia chat",
+    sampleOwnChat: "Prova con la tua chat",
     sampleYoursTitle: "Tocca a te: cosa racconterebbe la tua chat?",
     sampleYoursText:
       "Esporta la tua chat da WhatsApp in pochi tocchi e scegli il file. La tua prima analisi è un'anteprima gratuita, pronta in circa 20 secondi, e la chat viene anonimizzata sul tuo dispositivo prima che un'IA la veda.",
@@ -1542,6 +1849,13 @@ export default {
     coachSupportText:
       "Se tu o qualcun altro siete in pericolo, chiama subito il numero di emergenza locale (112). Per un supporto gratuito e riservato, trova una linea d'ascolto nel tuo paese su findahelpline.com (in Italia: Telefono Amico 02 2327 2327).",
     coachWhoAmI: "Chi sei tu in questa chat?",
+    coachReplyTo: "A quali messaggi stai rispondendo?",
+    coachPickHint: "Tocca il messaggio a cui rispondi.",
+    coachYouAre: "Tu sei",
+    coachYouArePick: "prima scegli un messaggio",
+    coachNotInChat: "Non sono in questa chat",
+    coachYou: "tu",
+    coachOlder: "Mostra messaggi precedenti",
     coachPartOf: "Faccio parte di questa chat",
     coachGateHint:
       "È pensato per le chat a cui partecipi tu. Se l'IA sa chi sei, risponde dal tuo punto di vista.",
@@ -1598,6 +1912,21 @@ export default {
     ctaTitle: "Pronto a vedere la tua chat con gli occhi dell'IA?",
     ctaButton: "Carica la tua chat",
     ctaNote: "Privata per progettazione · Scegli tu dove gira l'IA",
+    ask_newyear: "Crea buoni propositi per la vostra relazione",
+    prompt_newyear:
+      "Quali buoni propositi servono alla nostra chat? Guarda: rispondiamo quando l'altro cerca contatto, come accogliamo le buone notizie, chi inizia, piani mai fatti, attriti ricorrenti, grazie e sostegno, momenti migliori, obiettivi citati. Propositi per ciascuno di noi e insieme.",
+    suggest_newyear_1:
+      "Cosa avevamo in programma quest'anno e non abbiamo mai fatto?",
+    suggest_newyear_2: "Quando ci siamo sentiti più vicini quest'anno?",
+    suggest_newyear_3: "Cosa dovremmo lasciarci alle spalle quest'anno?",
+    sampleSeasonal:
+      "Questa domanda richiede la tua chat: le analisi dell'esempio sono state preparate per le altre domande.",
+    proOnlyTag: "SOLO CON PRO · LETTURA COMPLETA",
+    proOnlyNote:
+      "La lettura di Capodanno fa parte di Pro. Per questa domanda non c'è un'anteprima gratuita.",
+    proOnlyButton: "Sblocca con Pro",
+    resolutionsTogether: "Insieme",
+    error_pro_only: "Questa domanda fa parte di Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1614,8 +1943,7 @@ export default {
     heroTitle: "Chi ha scritto per ultimo? Tracker di inattività e pause",
     heroSubtitle:
       "Scopri chi ha inviato l'ultimo messaggio, calcola il tempo trascorso, misura le risposte e trova le pause storiche.",
-    heroNote:
-      "100% nel browser · Nessun caricamento su server · Gratuito e open source",
+    heroNote: "Gratis · Senza account",
     reportEyebrow: "Risultati in tempo reale",
     reportTitle: "Report sull'inattività della conversazione",
     reportText:
@@ -1712,6 +2040,103 @@ export default {
     hookCard4Text:
       "Trasforma la tua chat in una retrospettiva interattiva in stile storia da condividere.",
   },
+  situationNewYear: {
+    navLabel: "Buoni propositi",
+    seoTitle: "Buoni propositi per il {year} dalla vostra chat | WhatsAnalyze",
+    seoDescription:
+      "Lascia che l'IA legga la tua chat di WhatsApp ed elenchi i buoni propositi per ciascuno di voi e per voi due insieme: obiettivi personali e obiettivi per la vostra relazione. Con Pro, anonimizzato per l'IA.",
+    ogTitle: "Crea buoni propositi per la vostra relazione",
+    ogDescription:
+      "Sette domande dalla ricerca sulle relazioni, con risposte dalla vostra chat e un elenco di propositi per ciascuno di voi e per voi due insieme.",
+    heroTitle: "Crea buoni propositi per la vostra relazione",
+    heroSubtitle:
+      "L'IA legge la vostra chat cercando sette cose che fanno stare bene una relazione o un'amicizia, poi elenca propositi per ciascuno di voi e per voi due insieme: obiettivi personali da ciò di cui parlate e obiettivi per come vi trattate.",
+    heroNote:
+      "Con Pro · Su entrambi, così puoi inviarlo · L'IA riceve solo estratti anonimizzati",
+    continueButton: "Trova i nostri propositi",
+    exportGuide: "Come si esporta una chat di WhatsApp?",
+    checksEyebrow: "Cosa controlla l'IA",
+    checksTitle: "Sette domande, con le risposte della vostra chat",
+    checksText:
+      "Ognuna viene dalla ricerca sulle relazioni o da un classico bilancio di fine anno, e ognuna è qualcosa che una chat mostra davvero. L'IA la cerca, poi ti lascia una domanda su cui riflettere.",
+    asksYou: "Poi ti chiede",
+    check1Title: "Chi cerca l'altro trova risposta?",
+    check1Text:
+      "Quando uno di voi condivide qualcosa o cerca attenzione, l'altro risponde? Le coppie che accolgono questi piccoli segnali restano insieme molto più spesso (Gottman).",
+    check1Ask: "Quali suoi messaggi ho lasciato cadere quest'anno?",
+    check2Title: "Come vengono accolte le belle notizie?",
+    check2Text:
+      "Accogliere le belle notizie dell'altro con vero interesse crea vicinanza, al di là del sostegno nei momenti difficili (Gable e Reis).",
+    check2Ask: "Quando mi ha raccontato qualcosa di bello, ho chiesto di più?",
+    check3Title: "Chi inizia?",
+    check3Text:
+      "Chi apre le conversazioni e se questo equilibrio è cambiato nel corso dell'anno.",
+    check3Ask: "Dovrei prendere io l'iniziativa più spesso?",
+    check4Title: "Piani mai realizzati",
+    check4Text:
+      "«Dovremmo proprio…»: i viaggi, le chiamate e gli incontri di cui avete parlato e che non avete mai fatto.",
+    check4Ask: "Quali di questi vogliamo fare davvero l'anno prossimo?",
+    check5Title: "Ciò che torna sempre",
+    check5Text:
+      "Un argomento che crea attriti ancora e ancora merita un proposito tutto suo.",
+    check5Ask: "Cosa faremmo di diverso la prossima volta che salta fuori?",
+    check6Title: "Grazie e sostegno",
+    check6Text:
+      "Quanto spesso vi ringraziate e vi fate complimenti, e chi c'era nei momenti difficili.",
+    check6Ask:
+      "Di cosa voglio ringraziare l'altra persona prima che finisca l'anno?",
+    check7Title: "I momenti migliori",
+    check7Text:
+      "Quando avete riso di più e vi siete sentiti più vicini: ciò che funziona merita di essere ripetuto.",
+    check7Ask: "Come facciamo ad avere più momenti così l'anno prossimo?",
+    exampleEyebrow: "Esempio",
+    exampleTitle: "Com'è un'analisi",
+    exampleText:
+      "Una chat inventata nel layout reale: propositi per ciascuno di voi e per voi due insieme, ognuno da qualcosa che la chat mostra.",
+    exampleAnswer:
+      "La vostra chat è calda e piena di battute, ma i piani continuano a slittare. Quattro propositi per il prossimo anno: da quale iniziate?",
+    exampleVibe: "Tante risate, troppi piani rimandati",
+    exampleSummary:
+      "Due persone che si vogliono chiaramente bene, rispondono in fretta e scherzano molto, e che hanno parlato sei volte dello stesso weekend fuori senza mai prenotarlo.",
+    exampleResolution1Title: "Iscriversi alla mezza maratona",
+    exampleResolution1Text:
+      "Mia ne ha parlato ad aprile, maggio e settembre. Le iscrizioni aprono a gennaio.",
+    exampleResolution2Title: "Scrivere per primo una sera a settimana",
+    exampleResolution2Text:
+      "In autunno è stata soprattutto Mia ad aprire le conversazioni. Una sera a settimana inizia Sam.",
+    exampleResolution3Title: "Prenotare il weekend al lago",
+    exampleResolution3Text:
+      "È saltato fuori sei volte tra marzo e ottobre. Scegliete una data a gennaio.",
+    exampleBadge: "Esempio inventato",
+    faqTitle: "Domande sul check di Capodanno",
+    faq1Q: "Come trova l'IA i buoni propositi in una chat?",
+    faq1A:
+      "Legge la vostra chat secondo i sette punti sopra ed elenca propositi per ciascuno di voi e per voi due insieme: obiettivi personali che citate nella chat e obiettivi per come vi trattate. Ognuno viene da qualcosa che la chat mostra. Se la chat non mostra abbastanza, lo dice invece di tirare a indovinare.",
+    faq2Q: "Posso inviare il risultato all'altra persona?",
+    faq2A:
+      "Sì, in una chat tra due persone. L'analisi parla di entrambi per nome invece di rivolgersi a una sola parte, così puoi inviarla all'altra persona su WhatsApp.",
+    faq3Q: "Funziona anche con amici e famiglia?",
+    faq3A:
+      "Sì. Le sette domande valgono per qualsiasi chat: partner, migliore amico, un genitore o un fratello, e anche le chat di gruppo.",
+    faq4Q: "La mia chat viene caricata?",
+    faq4A:
+      "La tua chat resta sul tuo dispositivo. Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati (nomi sostituiti; numeri di telefono, email, link e IBAN rimossi) e il nostro fornitore di IA non li usa per l'addestramento.",
+    faq5Q: "È gratis?",
+    faq5A:
+      "No: la lettura di Capodanno fa parte di Pro ({price}/mese) e di Ultra. Le statistiche della chat restano gratuite, come l'anteprima gratuita per le altre domande all'IA.",
+    ctaTitle: "Inizia l'anno nuovo guardando indietro, insieme",
+    ctaButton: "Trova i nostri propositi",
+    ctaNote: "Con Pro · Su entrambi · Anonimizzato per l'IA",
+    exampleResolution4Title: "Fare una domanda in più",
+    exampleResolution4Text:
+      "Le belle notizie spesso ricevevano solo un veloce «bello!». Una domanda in più le trasforma in una conversazione.",
+    privacy2Title: "Le statistiche restano qui",
+    privacy2Text:
+      "Grafici e numeri vengono calcolati nel tuo browser. Niente di ciò che leggono lascia il tuo dispositivo.",
+    privacy3Title: "Anonimizzato per l'IA",
+    privacy3Text:
+      "Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati: nomi sostituiti; numeri di telefono, email, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
+  },
   situationSameFight: {
     navLabel: "Sempre la stessa lite?",
     seoTitle:
@@ -1726,7 +2151,7 @@ export default {
     heroSubtitle:
       "Aggiungi la tua chat WhatsApp e l'IA risponde a una domanda: come potremmo comunicare meglio? Indica momenti dei vostri messaggi e suggerisce cosa potreste provare entrambi, senza decidere chi ha ragione.",
     heroNote:
-      "Gratis sul tuo dispositivo · Senza account · L'IA nel cloud vede solo estratti anonimizzati",
+      "IA gratuita sul tuo dispositivo · L'IA nel cloud riceve solo estratti anonimizzati",
     continueButton: "Continua con questa chat",
     exportGuide: "Come si esporta una chat WhatsApp?",
     showEyebrow: "Cosa può mostrare la tua chat",
@@ -1834,19 +2259,26 @@ export default {
       "WhatsAnalyze è indipendente e non è affiliato a WhatsApp o Meta. Un'analisi con IA è una prospettiva su cui riflettere, non terapia né consulenza professionale.",
   },
   courtEvidence: {
+    videoLabel: "Come una chat WhatsApp diventa un PDF numerato",
+    videoNote:
+      "Video generato con l'IA, in inglese con sottotitoli in italiano. La persona non è reale.",
     mediaNotLoaded:
       "I tuoi file multimediali non sono caricati: la chat è stata ripristinata da questa sessione del browser, che conserva solo i messaggi. Trascina di nuovo l'esportazione .zip perché l'indice degli allegati li includa e ne calcoli l'hash.",
-    seoTitle:
-      "Chat di WhatsApp come prova legale – Esportazione PDF pulita – WhatsAnalyze",
+    seoTitle: "Chat WhatsApp come prova in tribunale: PDF numerato, SHA-256",
     seoDescription:
-      "Trasforma una chat di WhatsApp in un PDF cronologico e chiaro con ogni messaggio e timestamp. 100% nel browser, nessun caricamento.",
+      "La tua chat WhatsApp in PDF: righe numerate, data e ora esatte, copertina con impronta SHA-256 e indice degli allegati. Anteprima gratis, senza caricamento.",
     heroEyebrow: "Esportazione chat per uso legale",
     heroTitle:
       '<span class="landing-hero__title-line">La tua chat.</span><span class="landing-hero__title-line">Nero su bianco.</span>',
     heroSubtitle:
-      "Trasforma la tua esportazione di WhatsApp in un PDF pulito e cronologico: ogni messaggio, ogni mittente, ogni orario. Creato interamente sul tuo dispositivo.",
+      "Ogni messaggio, mittente e orario, in ordine, in un PDF pulito.",
     heroCta: "Crea il tuo PDF",
     heroNote: "Anteprima gratuita · Nessun account · Nessun upload su server",
+    heroFeature1: "Righe numerate",
+    heroFeature2: "Data e ora esatte",
+    heroFeature3: "Impronta SHA-256",
+    heroFeature4: "Indice degli allegati",
+    heroFeature5: "Copertina",
     exampleBadge: "Documento di esempio · Alex e Sam sono di fantasia",
     uploadTitle: "Trascina l'esportazione. Scarica il PDF.",
     pillar1Title: "Nulla lascia il tuo dispositivo",
@@ -1920,6 +2352,9 @@ export default {
     faq4Q: "Posso esportare conversazioni di gruppo?",
     faq4A:
       "Sì, il nostro sistema riconosce tutti i membri del gruppo e dispone gli interventi in ordine temporale preciso.",
+    faq5Q: "Come stampo i messaggi WhatsApp per il tribunale?",
+    faq5A:
+      "Esporta la chat da WhatsApp, apri qui il file e stampa il PDF, oppure salvalo e invialo al tuo avvocato. Ogni riga è numerata, così puoi indicare un singolo messaggio. Chiedi al tuo avvocato che cosa deve ricevere il tribunale.",
     faqCostQ: "Quanto costa?",
     faqCostA:
       "Analizzare la chat e vedere l'anteprima del PDF è gratis. Scaricare il documento completo è un acquisto singolo da {price}: nessun abbonamento, nessun account.",
@@ -1944,16 +2379,16 @@ export default {
     exampleSummary:
       "Anna e Ben si aggiornano tutto il giorno, tra piani per il weekend e battute ricorrenti. Il tono è affettuoso e scherzoso, e i piccoli disaccordi si risolvono subito.",
     navLabel: "Alternativa a What Brandon Thinks",
-    seoTitle: "What Brandon Thinks è sicuro? Prezzo, codici e alternativa",
+    seoTitle: "What Brandon Thinks è sicuro? Recensioni, prezzo, alternativa",
     seoDescription:
-      "What Brandon Thinks è sicuro, quanto costa, c'è una versione gratis o un codice promo? Risposte dalle sue pagine, accanto all'analisi chat con IA di WhatsAnalyze.",
+      "Lo gestisce una società francese. La chat va sui suoi server e viene eliminata entro 7 giorni dall'ultimo report. Recensioni, prezzo e alternativa gratis.",
     heroTitle:
-      "Brandon legge la tua chat sui suoi server. Noi la leggiamo sul tuo telefono, gratis.",
+      "What Brandon Thinks legge la tua chat sui suoi server. Noi possiamo leggerla sul tuo telefono, gratis.",
     heroSubtitle:
-      "Ottieni una lettura della tua chat WhatsApp con l'IA (l'atmosfera, il ruolo di ciascuno, chi si impegna di più, gli argomenti ricorrenti) senza pagare a report e senza caricare la chat sul server di nessuno.",
+      "Un'alternativa gratuita: l'IA legge nella tua chat WhatsApp l'atmosfera, il ruolo di ciascuno e chi si impegna di più, senza pagare a report.",
     heroCta: "Prova l'analisi IA gratuita",
     heroNote:
-      "IA gratuita sul tuo dispositivo · Nessun account · La tua chat non lascia mai il dispositivo",
+      "IA gratuita sul tuo dispositivo · L'IA nel cloud riceve solo estratti anonimizzati",
     compareEyebrow: "A confronto",
     compareTitle: "WhatsAnalyze vs. What Brandon Thinks",
     compareText:
@@ -2062,6 +2497,9 @@ export default {
     faq4Q: "Quali chat posso analizzare?",
     faq4A:
       "Qualsiasi chat WhatsApp che esporti, da iPhone o Android, singola o di gruppo, in qualsiasi lingua. Esportala senza media e trascina il file .zip o .txt nell'analizzatore.",
+    faq5Q: "Cosa dicono le recensioni di What Brandon Thinks?",
+    faq5A:
+      "Il suo sito mostra screenshot inviati dagli utenti. Nelle pagine che abbiamo letto non abbiamo trovato una valutazione a stelle né un link a un sito di recensioni indipendente. Prima di pagare, cerca recensioni anche altrove e leggi l'inizio gratuito del tuo report.",
     ctaTitle: "Analizza la tua chat in privato, gratis",
     ctaButton: "Avvia l'analisi IA",
     ctaNote: "Nessun account · Nessun caricamento in modalità dispositivo",
@@ -2077,10 +2515,14 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">Anni di «buongiorno 😘».</span><span class="landing-hero__title-line">Un documento.</span>',
     heroSubtitle:
-      "Per domande di visto e colloqui di immigrazione: trasforma la tua chat in una prova inequivocabile di una relazione autentica e continua.",
+      "La cronologia della chat come prova chiara per un visto o un colloquio di immigrazione.",
     heroCta: "Crea il tuo PDF",
     heroNote: "Anteprima gratuita · Nessun account · Nessun upload su server",
     uploadTitle: "Trascina l'esportazione. Scarica la tua prova.",
+    lawyersTitle: "Per avvocati dell'immigrazione",
+    lawyersText:
+      "È lo stesso documento del nostro PDF per il tribunale: righe numerate, data e ora esatte, impronta SHA-256 e indice degli allegati, per citare un singolo messaggio in una pratica.",
+    lawyersLink: "Vedi il PDF per il tribunale",
     statsEyebrow: "Il quadro completo",
     statsTitle: "Una costanza che non si può fingere.",
     statsText:
@@ -2138,6 +2580,9 @@ export default {
     faq4Q: "Quanto tempo richiede la creazione?",
     faq4A:
       "Solo pochi secondi, anche per conversazioni comprendenti decine di migliaia di messaggi.",
+    faq5Q: "Come stampo i messaggi WhatsApp per una richiesta di visto?",
+    faq5A:
+      "Esporta la chat, apri qui il file e stampa il PDF. Ogni messaggio riporta mittente, data e ora. Molte autorità preferiscono una selezione all'intera chat, quindi verifica che cosa chiede la tua.",
     faqCostQ: "Quanto costa?",
     faqCostA:
       "Analizzare la chat e vedere l'anteprima del PDF è gratis. Scaricare il documento completo è un acquisto singolo da {price}: nessun abbonamento, nessun account.",
@@ -2155,18 +2600,16 @@ export default {
   pageNameRelationship: "Dimostra la tua relazione con le chat",
   pageNameInactivity: "Tracker di inattività e ultimo messaggio",
   toolsMessageCounter: {
-    seoTitle: "Contatore di messaggi e righe WhatsApp – WhatsAnalyze",
+    seoTitle: "Contatore di messaggi e statistiche WhatsApp – WhatsAnalyze",
     seoDescription:
-      "Conta messaggi, righe e caratteri della tua chat di WhatsApp. Scopri chi scrive di più e il giorno più attivo, 100% privato nel browser.",
-    ogTitle: "Contatore di messaggi e righe WhatsApp – WhatsAnalyze",
+      "Statistiche WhatsApp gratis: messaggi per persona, quota di ciascuno, messaggi al giorno, righe e il giorno più attivo. Nel browser, senza caricare nulla.",
+    ogTitle: "Contatore di messaggi e statistiche WhatsApp – WhatsAnalyze",
     ogDescription:
-      "Contatore rapido e privato per WhatsApp. Scopri chi invia più messaggi e i tuoi record di conversazione.",
+      "Statistiche WhatsApp gratis: messaggi per persona, quota di ciascuno, messaggi al giorno, righe e il giorno più attivo. Nel browser, senza caricare nulla.",
     heroEyebrow: "Strumento WhatsApp gratuito",
     heroTitle: "Contatore di messaggi e righe WhatsApp",
-    heroSubtitle:
-      "Scopri il volume totale di messaggi, il conteggio delle righe e chi partecipa di più nelle tue chat.",
-    heroNote:
-      "100% nel browser · Nessun caricamento su server · Gratuito e open source",
+    heroSubtitle: "Scopri chi scrive di più e quando.",
+    heroNote: "Gratis · Senza account",
     reportEyebrow: "Metriche in tempo reale",
     reportTitle: "Volume dei messaggi e distribuzione delle righe",
     reportText:
@@ -2232,10 +2675,8 @@ export default {
       "Scrivo sempre io per primo? Scopri chi inizia le conversazioni nella tua chat WhatsApp e quanto velocemente risponde ciascuno. Gratis, sul tuo dispositivo.",
     heroEyebrow: "Chi inizia la conversazione",
     heroTitle: "Scrivi sempre tu per primo?",
-    heroSubtitle:
-      "Se ti sembra che ogni conversazione parta da te, la chat può mostrare come stanno davvero le cose: chi inizia e quanto velocemente risponde ciascuno. Fianco a fianco, calcolato sul tuo dispositivo.",
-    heroNote:
-      "Gratis · Senza account · I numeri non lasciano il tuo dispositivo",
+    heroSubtitle: "Confronta quanto velocemente risponde ciascuno.",
+    heroNote: "Gratis · Senza account",
     offerLabel: "Chiedi chi si impegna di più nella tua chat con {name}",
     resultsEyebrow: "La tua chat in numeri",
     resultsTitle: "Chi inizia e quanto velocemente risponde ciascuno",
@@ -2357,9 +2798,8 @@ export default {
     heroEyebrow: "Strumento WhatsApp gratuito",
     heroTitle: "Contatore di parole e vocabolario WhatsApp",
     heroSubtitle:
-      "Analizza il volume totale delle parole, la ricchezza del vocabolario, i messaggi più lunghi e i termini distintivi delle tue chat.",
-    heroNote:
-      "100% nel browser · Nessun caricamento su server · Gratuito e open source",
+      "Scopri quante parole diverse usi e quali tornano più spesso.",
+    heroNote: "Gratis · Senza account",
     reportEyebrow: "Metriche lessicali",
     reportTitle: "Analisi delle parole e del vocabolario della chat",
     reportText:
@@ -2428,8 +2868,7 @@ export default {
     heroTitle: "Sta perdendo interesse?",
     heroSubtitle:
       "Risposte più lente, meno messaggi, silenzi più lunghi: è facile pensare al peggio. Gli orari dei messaggi della tua chat mostrano cosa è cambiato davvero, e quando, così puoi guardarlo con calma prima di trarre conclusioni.",
-    heroNote:
-      "Gratis · Nessun account · I numeri vengono calcolati sul tuo dispositivo",
+    heroNote: "Gratis · Senza account",
     offerLabel: "Chiedi all'IA della tua chat con {name}",
     resultEyebrow: "La tua chat",
     resultTitle: "Cosa mostra la tua chat",
@@ -2555,10 +2994,8 @@ export default {
       "Scopri le fasce orarie più attive e la distribuzione giorno/notte delle tue conversazioni senza caricare file.",
     heroEyebrow: "Strumento WhatsApp gratuito",
     heroTitle: "Orari di punta e mappa termica 24h WhatsApp",
-    heroSubtitle:
-      "Scopri in quali momenti della giornata la conversazione è più viva. Confronta le abitudini tra giorno e notte a colpo d'occhio.",
-    heroNote:
-      "100% nel browser · Nessun caricamento su server · Gratuito e open source",
+    heroSubtitle: "Trova le ore più attive e scopri quanto scrivete di notte.",
+    heroNote: "Gratis · Senza account",
     reportEyebrow: "Metriche di attività",
     reportTitle: "Rapporto attività nelle 24 ore e mappa termica",
     reportText:
@@ -2618,132 +3055,76 @@ export default {
       "WhatsAnalyze è un progetto open source indipendente e non è affiliato, approvato o sponsorizzato da WhatsApp o Meta.",
   },
   situationWhatToReply: {
+    exampleCtaButton: "Carica tutta la chat",
+    exampleStart: "Ottieni la tua risposta",
+    forLabel: "Da chi arriva?",
+    for_partner: "Partner",
+    for_friend: "Amicizia",
+    for_family: "Famiglia",
+    for_work: "Lavoro",
+    for_other: "Altro",
+    exampleWholeChat: "Con tutta la chat",
+    againText:
+      "Questa risposta conosceva un solo messaggio. Con tutta la chat sa cosa è successo tra voi e come scrivi di solito.",
+    wholeChat1: "Più precisa: sa cosa è successo tra voi",
+    wholeChat2: "Nel tuo stile: scrive come scrivi di solito",
+    wholeChat3: "Più adatta: sa come reagisce l'altra persona",
+    upsellTitle: "Vuoi caricare tutta la chat?",
+    upsellYes: "Sì, carica la chat",
+    upsellNo: "No, solo questo messaggio",
+    pastePro: "Più risposte con Pro",
+    pasteAgain: "Un'altra versione",
+    pasteCopied: "Copiato ✓",
+    pasteCopy: "Copia",
+    pasteDraftToggle: "Ho già una bozza",
+    pasteMessageLabel: "Il messaggio (o i messaggi) che hai ricevuto",
+    pasteMessagePlaceholder: "Incolla qui il messaggio",
+    pasteDraftLabel: "La tua bozza (facoltativa)",
+    pasteDraftPlaceholder: "Cosa vorresti dire, più o meno",
+    pasteButton: "Suggerisci una risposta",
+    mode_paste: "Incolla un messaggio",
+    mode_chat: "Tutta la chat",
+    chatMessages: "{n} messaggi",
+    chatChange: "Cambia",
+    pasteThinking: "Sto scrivendo una risposta…",
+    pasteNote:
+      "Nomi dei mittenti, numeri, email e link vengono tolti prima. Qualche risposta gratis al giorno.",
     navLabel: "Cosa rispondere?",
     seoTitle:
-      "Cosa rispondere? Aiuto per la tua risposta su WhatsApp – WhatsAnalyze",
+      "Cosa rispondere? Incolla il messaggio e ricevi una risposta – WhatsAnalyze",
     seoDescription:
-      "Non sai cosa rispondere a questo messaggio? Un'IA che ha letto la tua chat WhatsApp trasforma la tua bozza in una risposta più calma e chiara, con il tuo stile. Gratis sui dispositivi compatibili.",
-    ogTitle: "Cosa rispondere? Aiuto per la tua risposta su WhatsApp",
+      "Incolla il messaggio che hai ricevuto e ottieni subito una risposta suggerita, senza esportare la chat. Aggiungi la tua bozza e l'IA la rende più calma e chiara. Per una risposta che conosce tutta la tua chat WhatsApp, carica la chat.",
+    ogTitle: "Cosa rispondere? Incolla il messaggio e ricevi una risposta",
     ogDescription:
-      "Carica la tua chat WhatsApp e fatti aiutare con la risposta: una versione più calma e chiara di quello che vuoi dire, da un'IA che ha letto la chat.",
-    heroEyebrow: "Aiuto per rispondere",
+      "Incolla il messaggio che hai ricevuto e ottieni subito una risposta suggerita, senza esportare la chat. Aggiungi la tua bozza e l'IA la rende più calma e chiara. Per una risposta che conosce tutta la tua chat WhatsApp, carica la chat.",
     heroTitle: "Cosa rispondere?",
     heroSubtitle:
-      "Il messaggio è lì e non sai come rispondere. Carica la chat: un'IA che l'ha letta ti aiuta a trovare le parole. Scrivi quello che vuoi dire e ricevi una versione più calma e chiara, con il tuo stile e una nota sul perché.",
-    heroNote:
-      "Gratis sul tuo dispositivo, se il browser lo supporta · Qualche risposta gratuita nel cloud al giorno · Di più con Pro",
-    continueButton: "Fatti aiutare a rispondere con questa chat",
+      "Incolla il messaggio e ricevi una risposta pronta da inviare.",
     offerChat: "Aiuto per rispondere a {name}",
     offerGroup: "Aiuto per rispondere in {name}",
-    exampleEyebrow: "Un esempio",
-    exampleTitle: "Ecco com'è l'aiuto",
-    exampleText:
-      "Tom si rifà vivo dopo una settimana di silenzio. La prima bozza di Mia dice come si sente, con una frecciatina. Il coach tiene il sentimento e toglie la frecciatina.",
-    exampleBadge: "Esempio · Mia e Tom sono inventati",
-    exampleIncoming:
-      "Scusa se questa settimana sono sparito, il lavoro mi ha travolto. Sabato vale ancora?",
-    exampleDraft: "Ah, allora sei vivo. Sì, come ti pare.",
-    exampleReply:
-      "Che bello sentirti! A dire il vero questa settimana mi sei mancato. Sabato va bene, al solito posto?",
-    exampleWhy:
-      "Perché: la tua bozza dice che ti sei sentita messa da parte, e vale la pena dirlo. Nella vostra chat Tom si apre quando dici come ti senti, mentre dopo il sarcasmo di solito arrivava un giorno di silenzio. Così il tuo messaggio resta e lui ha qualcosa a cui rispondere.",
-    showEyebrow: "Cosa può mostrare la tua chat",
-    showTitle: "Un aiuto che sa come vi scrivete",
-    showText:
-      "Il coach IA lavora sulla tua chat, non su un modello preconfezionato: estratti anonimizzati e la lettura dell'IA sotto cui si apre.",
-    show1Title: "Come scrivete",
-    show1Text:
-      "La lettura descrive il tono della chat e come scrive ciascuno, così un suggerimento può suonare come la vostra chat.",
-    show2Title: "La tua bozza, più calma e chiara",
-    show2Text:
-      "Scrivi quello che vuoi dire. Il coach mantiene il senso e te lo restituisce più calmo e chiaro, con il tuo stile.",
-    show3Title: "Una nota sul perché",
-    show3Text:
-      "Ogni suggerimento arriva con una breve nota su cosa è cambiato e perché, guardando a come va di solito la vostra chat.",
-    show4Title: "Domande sul messaggio",
-    show4Text:
-      "Non sai cosa vuol dire un messaggio? Chiedi. Il coach rimanda a momenti della tua chat ed è pensato per dirtelo quando la chat non dà la risposta.",
-    stepsEyebrow: "Come arrivarci",
-    stepsTitle: "Dalla chat alla risposta",
-    step1Title: "Carica la chat",
-    step1Text:
-      "Esporta la chat da WhatsApp senza media, dopo che è arrivato il messaggio a cui vuoi rispondere, e trascinala qui sopra. Viene letta nel tuo browser.",
-    step2Title: "Ottieni una lettura",
-    step2Text:
-      "Il coach compare sotto un'analisi con IA della vostra chat. Usalo gratis sul tuo dispositivo, se il browser lo supporta, o nel cloud: l'anteprima gratuita include qualche risposta gratuita del coach al giorno, e con Pro ne hai di più.",
-    step3Title: "Chiedi o scrivi la bozza",
-    step3Text:
-      "Sotto la lettura, scegli «{reply}», scrivi quello che vorresti dire e ricevi una versione più calma e chiara. Oppure scegli «{ask}» per parlare prima del messaggio.",
-    plansTitle: "Cosa è gratis e cosa richiede Pro",
-    plan1Title: "Sul tuo dispositivo: gratis",
-    plan1Text:
-      "La lettura e il coach girano nel tuo browser dopo un download unico del modello, e nulla lascia il tuo dispositivo. Serve WebGPU: un computer recente, la maggior parte degli Android recenti con Chrome o un iPhone con iOS 26 o successivo. Il modello è piccolo, quindi le risposte sono più semplici.",
-    plan2Title: "Anteprima gratuita nel cloud",
-    plan2Text:
-      "Un assaggio dell'analisi di un'IA più potente, fatta con estratti anonimizzati, più qualche risposta gratuita del coach al giorno.",
-    plan3Title: "Pro: {price} al mese",
-    plan3Text:
-      "La lettura completa e il coach nel cloud, su qualsiasi telefono. Ogni messaggio al coach conta come una delle analisi cloud del giorno.",
-    ownWordsEyebrow: "Le tue parole",
-    ownWordsTitle: "Mandala con parole tue",
-    ownWordsText:
-      "Un suggerimento è un punto di partenza, non un copione. Le persone si accorgono quando un messaggio non sembra di chi lo manda, e una risposta che sembra scritta da una macchina può arrivare in modo diverso. Tieni quello che aiuta, cambia quello che non ti somiglia e mandala come la diresti tu.",
-    limitsEyebrow: "Limiti onesti",
-    limitsTitle: "Cosa non può fare",
-    limit1Title: "Tendenze, non verdetti",
-    limit1Text:
-      "Il coach può dire come va di solito la vostra chat. Non può sapere cosa prova l'altra persona né cosa farà dopo.",
-    limit2Title: "Solo ciò che è scritto",
-    limit2Text:
-      "L'IA legge estratti da tutta la chat, sempre con i messaggi più recenti. Non legge messaggi vocali, foto né sticker, e il modello sul dispositivo legge meno di quello nel cloud.",
-    limit3Title: "Una chat corta dice poco",
-    limit3Text:
-      "Con pochi messaggi c'è poco su cui basarsi, e i suggerimenti si avvicinano a consigli generici.",
-    limit4Title: "L'IA sbaglia",
-    limit4Text:
-      "Può non cogliere l'ironia, le battute tra voi o tutto ciò che è successo fuori dalla chat. La tua situazione la conosci meglio tu.",
-    privacyEyebrow: "Privato fin dall'inizio",
-    privacyTitle: "La tua chat resta tua",
-    privacyText:
-      "Una chat esportata contiene anche i messaggi dell'altra persona, quindi viene trattata con cura.",
-    privacy1Title: "Salvata solo su questo dispositivo",
-    privacy1Text:
-      "La tua chat viene salvata in questo browser per poterci tornare, mai sui nostri server. Non vuoi? Scegli «{dontKeep}» sotto il riquadro di caricamento.",
-    privacy2Title: "L'IA sul dispositivo resta sul dispositivo",
-    privacy2Text:
-      "Con l'IA gratuita sul tuo dispositivo, la chat, la sua lettura e quello che scrivi al coach non lasciano mai il tuo dispositivo.",
-    privacy3Title: "Anonimizzata per il cloud",
-    privacy3Text:
-      "L'IA nel cloud riceve solo estratti anonimizzati e quello che scrivi al coach: i nomi della chat vengono sostituiti, numeri di telefono, e-mail, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
-    supportEyebrow: "Quando è una cosa seria",
-    supportTitle: "Alcuni messaggi richiedono più di una buona risposta",
-    supportText:
-      "Se la tua chat o la tua domanda fanno pensare a violenza, minacce o autolesionismo, il coach non scrive una risposta: mostra risorse di supporto. Non riconosce tutto, quindi se non ti senti al sicuro, chiedi aiuto adesso.",
-    supportDevice:
-      "Su un dispositivo condiviso, scegli «{dontKeep}» sotto il riquadro di caricamento perché la chat non resti in questo browser. Una chat salvata si può dimenticare in qualsiasi momento da «{saved}».",
+    exampleBadge: "Esempi · tutte le persone sono inventate",
+    exampleHeading: "Ecco come può essere una risposta",
+    exampleReplyLabel: "Risposta suggerita",
     faqTitle: "Domande sull'aiuto per rispondere",
-    faq1Q: "Un'IA può dirmi cosa rispondere?",
+    privacyLine:
+      "La chat viene letta nel tuo browser e salvata solo su questo dispositivo.",
+    faq1Q: "Cosa posso rispondere a questo messaggio?",
     faq1A:
-      "Può aiutarti ad arrivarci. Scrivi una versione grezza di quello che vuoi dire e il coach te la restituisce più calma e chiara, con il tuo stile e il tono abituale della chat, insieme a una breve nota su cosa è cambiato. Oppure chiedigli prima del messaggio. La risposta resta tua: cambia quello che non ti somiglia prima di mandarla.",
+      "Incolla il messaggio che hai ricevuto e ottieni una risposta da inviare, con una breve spiegazione. Aggiungi la tua bozza e te la restituisce più calma e chiara.",
     faq2Q: "È gratis?",
     faq2A:
-      "Sì. Sul tuo dispositivo, l'analisi e il coach funzionano gratis nel browser, se supporta WebGPU. Nel cloud, l'anteprima gratuita mostra parte dell'analisi e include qualche risposta gratuita del coach al giorno, su qualsiasi telefono. Con Pro ({price} al mese) hai l'analisi completa e più risposte del coach ogni giorno.",
-    faq3Q: "L'IA vede il messaggio che ho appena ricevuto?",
+      "Sì: alcune risposte a un messaggio incollato sono gratis ogni giorno, e anche alcune da tutta la chat. Pro ({price} al mese) te ne dà di più.",
+    faq3Q: "Il mio messaggio o la mia chat vengono caricati?",
     faq3A:
-      "Solo se è nella tua esportazione, quindi esporta la chat dopo che il messaggio è arrivato. L'IA legge estratti da tutta la chat e include sempre i messaggi più recenti. Se hai salvato la chat prima che arrivasse il messaggio, esportala di nuovo. Puoi anche incollare il messaggio nella tua domanda.",
-    faq4Q: "La mia chat viene caricata da qualche parte?",
+      "Incollando, si inviano solo il messaggio e la tua bozza, prima tolti i nomi di chi scrive, numeri, email e link. Una chat intera viene letta nel tuo browser e all’IA nel cloud vanno solo estratti anonimizzati; il fornitore non ci si addestra. Per non tenerla su questo dispositivo, scegli «{dontKeep}» in «{chat}».",
+    faq4Q: "E se il messaggio riguarda qualcosa di serio?",
     faq4A:
-      "La chat viene letta nel tuo browser e salvata solo su questo dispositivo, e puoi annullarlo. Con l'IA sul dispositivo, nulla lo lascia. Con l'IA nel cloud vengono inviati solo estratti anonimizzati e quello che scrivi al coach: i nomi della chat vengono sostituiti, numeri di telefono, e-mail, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
-    faq5Q: "Il coach si ricorda la nostra conversazione?",
+      "Se un messaggio o la tua bozza fa pensare ad abusi, minacce o autolesionismo, non viene scritta nessuna risposta. {support}",
+    faq5Q: "Devo esportare la chat?",
     faq5A:
-      "Se la chat è salvata su questo dispositivo, la conversazione resta insieme alla lettura a cui seguiva, quindi la ritrovi quando torni. Se dimentichi la chat, se ne va anche la conversazione.",
-    faq6Q: "E se il messaggio riguarda qualcosa di serio?",
-    faq6A:
-      "Se la tua chat o la tua domanda fanno pensare a violenza, minacce o autolesionismo, il coach non scrive una risposta: mostra risorse di supporto. Se tu o qualcun altro siete in pericolo, chiama subito il numero di emergenza (112).",
+      "No. Incolla il messaggio e ricevi subito una risposta. Carica tutta la chat se vuoi risposte nel tuo stile che sanno cosa è successo tra voi.",
     ctaTitle: "Trova le parole, poi falle tue",
-    ctaButton: "Carica la chat",
-    ctaNote:
-      "Letta nel tuo browser · Salvata solo su questo dispositivo, se vuoi",
+    ctaButton: "Incolla un messaggio",
     disclaimer:
       "WhatsAnalyze è un progetto indipendente, non affiliato a WhatsApp o Meta. I suggerimenti del coach servono a riflettere e non sono una consulenza professionale.",
   },

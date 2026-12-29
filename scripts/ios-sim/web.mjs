@@ -28,6 +28,7 @@ import { parseArgs } from "node:util";
 import JSZip from "jszip";
 import {
   boot,
+  retryOnce,
   enableRemoteAutomation,
   openSafari,
   pickDevice,
@@ -169,11 +170,18 @@ async function openPage(safari, base, path) {
     if (localStorage.getItem("i18n_redirected") === "en") return false;
     localStorage.setItem("i18n_redirected", "en"); return true;`);
   if (reload) await safari.go(base + path);
+  // Safari can return from go() while the previous page is still hydrated.
+  // Every check starts with a file upload on the destination page.
   await waitFor(
     () =>
-      safari.run(`return document.documentElement.dataset.hydrated === "true"`),
+      safari.run(
+        `return location.pathname === arguments[0] &&
+          document.documentElement.dataset.hydrated === "true" &&
+          !!document.querySelector('input[type="file"]')`,
+        path,
+      ),
     60_000,
-    "the page to hydrate",
+    `the file input on ${path} after hydration`,
   );
   await safari.run(RECORDER);
 }
@@ -839,7 +847,12 @@ if (opts["stage-fixtures"]) {
   ]);
   log(`fixtures in Files > On My iPhone (${folder})`);
 }
-await simctl("openurl", device.udid, base + opts.open);
+await retryOnce(
+  "Opening Safari in the simulator",
+  () => simctl("openurl", device.udid, base + opts.open),
+  () =>
+    simctl("terminate", device.udid, "com.apple.mobilesafari").catch(() => {}),
+);
 await sleep(4000);
 await screenshot(device.udid, join(OUT, "00-opened.png"));
 log(`opened ${base + opts.open} → ${join(OUT, "00-opened.png")}`);
@@ -854,7 +867,9 @@ if (unknown.length)
 
 const results = [];
 if (wanted.length) {
-  const driver = await startSafaridriver();
+  const driver = await retryOnce("Starting safaridriver", () =>
+    startSafaridriver(),
+  );
   try {
     for (const [index, name] of wanted.entries()) {
       log(`check ${name}…`);

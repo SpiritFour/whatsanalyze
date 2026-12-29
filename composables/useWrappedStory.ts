@@ -13,6 +13,7 @@ import {
   copyInGesture,
   isIOS,
   shareImage,
+  type ShareOutcome,
 } from "~/utils/wrapped/shareCard";
 import {
   asEmoji,
@@ -25,6 +26,7 @@ import {
   useStoryControls,
 } from "~/utils/wrapped/story";
 import { refParam } from "~/utils/wrapped/pictureTest";
+import { storyOrigin } from "~/utils/wrapped/storyOrigin";
 import { wrappedPicture } from "~/utils/wrapped/picture";
 import { captionShareImage } from "~/utils/ai/shareImage";
 
@@ -220,6 +222,11 @@ export function useWrappedCard(kind: CardKind) {
   // (utils/wrapped/pictureTest.js): it goes on the shared link and the event.
   const context = useStoryContext();
   const pictureArm = () => context?.pictureArm?.value ?? null;
+  const cardOrigin = () =>
+    storyOrigin({
+      isShared: context?.isShared?.value,
+      isSample: context?.isSample?.value,
+    });
 
   const image = ref<Blob | null>(null);
   const previewUrl = ref("");
@@ -420,12 +427,14 @@ export function useWrappedCard(kind: CardKind) {
    * link is copied in the same tap, before the sheet opens, for the reader
    * to paste under the picture. Where there's no share sheet, the image is
    * saved and the link copied too. Called from a click as well, with the
-   * click's event: that is no option.
+   * click's event: that is no option. Resolves to how it went.
    */
-  const share = async (options?: ShareOptions | Event) => {
+  const share = async (
+    options?: ShareOptions | Event,
+  ): Promise<ShareOutcome | "failed"> => {
     if (!image.value) {
       status.value = "failed";
-      return;
+      return "failed";
     }
     const given =
       typeof Event !== "undefined" && options instanceof Event
@@ -442,7 +451,7 @@ export function useWrappedCard(kind: CardKind) {
     controls.pause("share");
     try {
       const outcome = await shareImage(image.value, fileName.value, text);
-      if (outcome === "cancelled") return;
+      if (outcome === "cancelled") return outcome;
       let linkCopied = copiedFirst;
       if (link && outcome === "saved" && !linkCopied) {
         linkCopied = await navigator.clipboard
@@ -457,10 +466,14 @@ export function useWrappedCard(kind: CardKind) {
         isPicture.value,
         !!link,
         pictureArm(),
+        cardOrigin(),
+        link,
       );
+      return outcome;
     } catch (error) {
       console.error("Could not share the card", error);
       status.value = "failed";
+      return "failed";
     } finally {
       busy.value = false;
       controls.resume("share");
@@ -480,7 +493,38 @@ export function useWrappedCard(kind: CardKind) {
       isPicture.value,
       false,
       pictureArm(),
+      cardOrigin(),
     );
+  };
+
+  /**
+   * The image alone to the phone's share screen: into the photos, a status,
+   * a chat. Saved as a file where there is none.
+   */
+  const shareAlone = async () => {
+    if (!image.value) {
+      status.value = "failed";
+      return;
+    }
+    busy.value = true;
+    status.value = "";
+    controls.pause("share");
+    try {
+      const outcome = await shareImage(image.value, fileName.value, "");
+      if (outcome === "cancelled") return;
+      status.value = outcome;
+      analyticsWrapped.cardShared(
+        kind,
+        outcome === "shared" ? "native" : "download",
+        isPicture.value,
+        false,
+        pictureArm(),
+        cardOrigin(),
+      );
+    } finally {
+      busy.value = false;
+      controls.resume("share");
+    }
   };
 
   const statusText = computed(() =>
@@ -499,6 +543,7 @@ export function useWrappedCard(kind: CardKind) {
     busy,
     isPicture,
     share,
+    shareAlone,
     save,
     statusText,
   };

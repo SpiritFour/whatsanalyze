@@ -24,10 +24,15 @@
             # Webhook endpoints, and forwarding them to the emulator locally.
             pkgs.stripe-cli
             # DNS records at Namecheap (whatsanalyze.com), e.g. a subdomain for
-            # Firebase Hosting. Credentials: ~/.config/namecheap.env.
+            # Firebase Hosting. Credentials: secrets/whatsanalyze.prod.env in
+            # whatsanalyze-internal (its ops/namecheap-dns.md).
             pkgs.python3Packages.dns-lexicon
             pkgs.python311
             pkgs.git
+            # Shared secrets in secrets.*.env (.sops.yaml).
+            pkgs.sops
+            # `make secrets` and friends; macOS has make, Linux hosts often not.
+            pkgs.gnumake
           ];
         };
 

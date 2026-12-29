@@ -1,5 +1,7 @@
 export default {
   seo: {
+    aboutDescription:
+      "מי עומד מאחורי WhatsAnalyze: קבוצת חברים מהאוניברסיטה שבנתה מנתח צ'אטים שמשאיר את הצ'אט שלכם במכשיר שלכם.",
     homeTitle:
       "מנתח צ'אטים של WhatsApp עם AI – סטטיסטיקות בחינם – WhatsAnalyze",
     homeDescription:
@@ -8,7 +10,7 @@ export default {
       "איך מייצאים צ'אט של WhatsApp: iPhone, Android, Web ו-PDF",
     exportGuideDescription:
       "מייצאים כל צ'אט של WhatsApp בכמה הקשות ב-iPhone, Android, WhatsApp Web, Windows או Mac. מה עושה “ייצוא צ'אט”, האם הצד השני מקבל הודעה, ומה לעשות אם הצ'אט חסר.",
-    pdfGuideTitle: "ייצוא צ'אט WhatsApp ל-PDF – עם תמונות, תצוגה מקדימה חינמית",
+    pdfGuideTitle: "ייצוא צ'אט WhatsApp ל-PDF – שמירה והדפסה, עם תמונות",
     pdfGuideDescription:
       "הופכים צ'אט WhatsApp מיוצא ל-PDF עם כל ההודעות, התמונות וסטטיסטיקות הצ'אט. נוצר בדפדפן שלכם, בלי העלאה. תצוגה מקדימה חינמית.",
     signalTitle: "WhatsAnalyze - איך עוברים מ-WhatsApp ל-Signal",
@@ -106,8 +108,7 @@ export default {
   pdfPage: {
     navLabel: "צ'אט WhatsApp ל-PDF",
     heroTitle: "ייצוא צ'אט WhatsApp ל-PDF",
-    heroSubtitle:
-      "הצ'אט שלכם כמו שהוא נראה בטלפון, כ-PDF להדפסה, לשמירה או לשליחה. בוחרים iPhone או Android, מצב בהיר או כהה, או סגנון שחוסך דיו. נוצר בדפדפן שלכם, בלי העלאה.",
+    heroSubtitle: "נראה כמו הצ'אט בטלפון שלכם, רק כ-PDF.",
     heroCta: "יצירת ה-PDF שלי",
     heroNote: "תצוגה מקדימה חינמית · PDF מלא ב-{price} פעם אחת · בלי חשבון",
     exampleAlt: "עמודים מתוך PDF שנוצר מצ'אט WhatsApp לדוגמה",
@@ -156,6 +157,12 @@ export default {
     faq5Q: "האם זה עובד לקבוצות ול-iPhone?",
     faq5A:
       "כן. כל צ'אט אישי או קבוצתי עובד, מיוצא מ-iPhone, Android, WhatsApp Web, Windows או Mac.",
+    faq6Q: "איך מדפיסים צ'אט של WhatsApp?",
+    faq6A:
+      "ייצאו את הצ'אט, פתחו כאן את הקובץ ובחרו בהדפסה: המדפסת מקבלת את אותם העמודים כמו ה-PDF. את 100 ההודעות הראשונות אפשר להדפיס בחינם, והסגנון שחוסך דיו נועד לנייר.",
+    faq7Q: "איך שומרים צ'אט של WhatsApp כ-PDF בטלפון?",
+    faq7A:
+      "ב-WhatsApp פתחו את הצ'אט, בחרו בייצוא צ'אט ושמרו את הקובץ בטלפון. אחר כך פתחו את העמוד הזה בדפדפן של הטלפון, בחרו את הקובץ ושמרו את ה-PDF. לא צריך אפליקציה.",
     ctaTitle: "הצ'אט שלכם, כ-PDF",
     ctaButton: "יצירת ה-PDF שלי",
     ctaNote: "תצוגה מקדימה חינמית · נוצר בדפדפן שלכם",
@@ -373,6 +380,21 @@ export default {
     planTier: "גישת Pro",
     firstMonth: "החודש הראשון",
     followOn: "ואז {price} לחודש",
+    billing: "חיוב",
+    monthly: "חודשי",
+    yearly: "שנתי",
+    yearlySave: "עד {percent}% חיסכון",
+    perYear: "לשנה אחת",
+    yearlyNote:
+      "{month} לחודש, {percent}% פחות מתשלום חודשי. אחרי השנה, {price} לחודש עד לביטול.",
+    planLabel: "תוכנית",
+    ultraTitle: "ה-AI החזק ביותר שלנו",
+    ultraText:
+      "כל מה שיש ב-Pro, עם {n} ניתוחי AI ותשובות מאמן ביום. {strong} הניתוחים הראשונים שלך בכל יום נכתבים על ידי מודל ה-AI החזק ביותר שלנו.",
+    ultraCta: "קבלו Ultra",
+    upgradeTitle: "נסו את Ultra ב-{price} בחודש הראשון",
+    upgradeText:
+      "זו הנחה של {off} למנויי Pro, ואז {price} לחודש. ה-Pro שלך מסתיים בסוף החודש שכבר שולם ולא מתחדש.",
     fromAiTitle: "הקריאה שלכם מחכה לכם",
     fromAiText: "הירשמו וחזרו ישר אליה, והדוח המלא ייכתב מיד.",
     fromPdfTitle: "ה-PDF שלכם מחכה לכם",
@@ -389,12 +411,17 @@ export default {
     wrappedTitle: "חוויית WhatsApp Wrapped מלאה",
     wrappedText:
       "פתיחה של כל שקפי ה-Wrapped, ניתוח רגשי, ביטויים מובילים וסיפורים לשיתוף.",
+    wrappedAiTitle: "{cards} כרטיסי AI ל־Wrapped שלכם",
+    wrappedAiText:
+      "איזה אימוג׳י אתם, הודעת השנה, השנה שלכם כסרט: ה־AI כותב מתוך הצ׳אט שלכם, בכל Wrapped שתיצרו.",
     privacyTitle: "פרטיות מובנית",
     privacyText:
-      "הצ'אט שלכם נקרא בדפדפן שלכם. עבור ה-AI, שמות, מספרי טלפון, אימיילים וקישורים מוחלפים לפני ששום דבר נשלח. אנחנו לא שומרים את הצ'אט שלכם, וספק ה-AI לא מאמן עליו.",
+      "הצ'אט שלכם נקרא בדפדפן שלכם. עבור ה-AI, שמות המשתתפים בצ'אט, מספרי טלפון, אימיילים וקישורים מוחלפים לפני ששום דבר נשלח. שמות אחרים שמופיעים בהודעות נשארים. אנחנו לא שומרים את הצ'אט שלכם, וספק ה-AI לא מאמן עליו.",
     compareTitle: "תצוגה מקדימה חינמית או Pro",
     compareFree: "תצוגה מקדימה חינמית",
     comparePro: "Pro",
+    compareChartsFree: "תרשימים",
+    compareTitlesFree: "כותרות",
     compare_people: "מי זה מי",
     compare_dynamics: "איך אתם מתקשרים",
     compare_topics: "על מה מדברים",
@@ -414,6 +441,12 @@ export default {
     emailFieldLabel: "כתובת אימייל",
     verifying: "מאמתים...",
     verifyCta: "אימות גישה",
+    forgotIdLink: "שכחת את מזהה המנוי? שלחו לי במייל",
+    forgotIdNeedEmail:
+      "הזינו את האימייל למעלה ולחצו שוב על „שכחת את מזהה המנוי?”.",
+    forgotIdSent:
+      "אם מצאנו מנוי לאימייל הזה, שלחנו אליו עכשיו את המזהה ואת קישור הכניסה. כדאי לבדוק גם בתיקיית הספאם.",
+    forgotIdTooMany: "יותר מדי בקשות. נסו שוב בעוד שעה.",
     verifySuccess: "המנוי אומת בהצלחה!",
     errorMissingFields: "נא להזין גם אימייל וגם מזהה מנוי.",
     errorVerifyFailed: "לא ניתן היה לאמת את המנוי.",
@@ -423,18 +456,25 @@ export default {
     errorPortalFailed: "לא ניתן לפתוח את פורטל הלקוח.",
   },
   courtEvidence: {
+    videoLabel: "כך צ'אט WhatsApp הופך ל-PDF ממוספר",
+    videoNote:
+      "סרטון שנוצר בבינה מלאכותית, באנגלית עם כתוביות בעברית. הדמות אינה אמיתית.",
     mediaNotLoaded:
       "קובצי המדיה שלכם לא נטענו: הצ'אט שוחזר מחלון הדפדפן הנוכחי, ששומר רק את ההודעות. גררו שוב את ייצוא ה-.zip כדי שאינדקס הנספחים יוכל לכלול את הקבצים ולחשב להם טביעת אצבע.",
-    seoTitle: "צ'אט WhatsApp כראיה לבית משפט – ייצוא PDF נקי – WhatsAnalyze",
+    seoTitle: "צ'אט WhatsApp כראיה לבית משפט: PDF ממוספר עם SHA-256",
     seoDescription:
-      "הופכים צ'אט WhatsApp ל-PDF נקי וכרונולוגי עם כל הודעה וחותמת זמן. מעובד ב-100% בדפדפן שלכם — בלי העלאה, בלי חשבון.",
+      "צ'אט WhatsApp כתמליל PDF: שורות ממוספרות, תאריך ושעה מדויקים, עמוד שער עם טביעת אצבע SHA-256 ואינדקס נספחים. תצוגה מקדימה חינם, בלי העלאה.",
     heroEyebrow: "ייצוא צ'אט מוכן לבית משפט",
     heroTitle:
       '<span class="landing-hero__title-line">הצ\'אט שלכם.</span><span class="landing-hero__title-line">בשחור-לבן.</span>',
-    heroSubtitle:
-      "הופכים ייצוא WhatsApp ל-PDF נקי וכרונולוגי — כל הודעה, כל שולח, כל חותמת זמן. נוצר כולו על המכשיר שלכם.",
+    heroSubtitle: "כל הודעה, כל שולח וכל חותמת זמן, לפי הסדר, ב-PDF נקי אחד.",
     heroCta: "יצירת ה-PDF שלכם",
     heroNote: "תצוגה מקדימה חינמית · בלי חשבון · בלי העלאה לשרת",
+    heroFeature1: "שורות ממוספרות",
+    heroFeature2: "תאריך ושעה מדויקים",
+    heroFeature3: "טביעת אצבע SHA-256",
+    heroFeature4: "אינדקס נספחים",
+    heroFeature5: "עמוד שער",
     exampleBadge: "מסמך לדוגמה · אלכס וסם הם דמויות בדויות",
     uploadTitle: "גררו את הייצוא שלכם. הורידו את ה-PDF.",
     pillar1Title: "שום דבר לא יוצא מהמכשיר שלכם",
@@ -508,6 +548,9 @@ export default {
       "לא. הניתוח וה-PDF נוצרים מקומית בדפדפן שלכם. ההודעות שלכם לעולם לא נוגעות בשרתים שלנו — הפרויקט פתוח, כך שכל אחד יכול לוודא זאת.",
     faq4Q: "האם אפשר לייצא צ'אט קבוצתי?",
     faq4A: "כן. כל משתתף מזוהה בנפרד וכל ההודעות מסודרות בסדר כרונולוגי מדויק.",
+    faq5Q: "איך מדפיסים הודעות WhatsApp לבית משפט?",
+    faq5A:
+      "ייצאו את הצ'אט מ-WhatsApp, פתחו כאן את הקובץ והדפיסו את ה-PDF, או שמרו אותו ושלחו לעורך הדין שלכם. כל שורה ממוספרת, כך שאפשר להפנות להודעה אחת. שאלו את עורך הדין מה בית המשפט צריך לקבל.",
     faqCostQ: "כמה זה עולה?",
     faqCostA:
       "ניתוח הצ'אט שלכם והצגה מקדימה של ה-PDF הם בחינם. הורדת המסמך המלא היא רכישה חד-פעמית של {price} — בלי מנוי, בלי חשבון.",
@@ -526,16 +569,15 @@ export default {
     exampleSummary:
       "אנה ובן מעדכנים זה את זה כל היום, ומשלבים תוכניות לסוף השבוע עם בדיחות חוזרות. הטון חם ומשועשע, עם השלמות מהירות אחרי אי-הסכמות קטנות.",
     navLabel: "חלופה ל-What Brandon Thinks",
-    seoTitle: "האם What Brandon Thinks בטוח? מחיר, קודים וחלופה חינמית",
+    seoTitle: "האם What Brandon Thinks בטוח? ביקורות, מחיר וחלופה חינמית",
     seoDescription:
-      "האם What Brandon Thinks בטוח, כמה הוא עולה, והאם יש גרסה חינמית או קוד קידום? תשובות מהדפים שלו, לצד הניתוח החינמי של צ'אטים עם AI של WhatsAnalyze.",
+      "חברה צרפתית מפעילה אותו. הצ'אט נשלח לשרתים שלה ונמחק תוך 7 ימים מהדוח האחרון. ביקורות, מחיר ו-WhatsAnalyze, חלופה חינמית.",
     heroTitle:
-      "Brandon קורא את הצ'אט שלכם בשרתים שלו. אנחנו קוראים אותו בטלפון שלכם, בחינם.",
+      "What Brandon Thinks קורא את הצ'אט שלכם בשרתים שלו. אנחנו יכולים לקרוא אותו בטלפון שלכם, בחינם.",
     heroSubtitle:
-      "קבלו קריאה של AI על צ'אט WhatsApp שלכם — האווירה, התפקיד של כל אדם, מי משקיע מאמץ, הנושאים החוזרים — בלי לשלם על כל דוח ובלי להעלות את הצ'אט שלכם לשרת של אף אחד.",
+      "חלופה חינמית: ה-AI קורא בצ'אט WhatsApp שלכם את האווירה, את התפקיד של כל אדם ומי משקיע מאמץ, בלי לשלם על כל דוח.",
     heroCta: "נסו את הניתוח החינמי עם AI",
-    heroNote:
-      "AI על המכשיר בחינם · בלי חשבון · הצ'אט שלכם לעולם לא יוצא מהמכשיר",
+    heroNote: "AI חינמי במכשיר שלכם · ה-AI בענן מקבל רק קטעים אנונימיים",
     compareEyebrow: "זה לצד זה",
     compareTitle: "WhatsAnalyze מול What Brandon Thinks",
     compareText:
@@ -638,6 +680,9 @@ export default {
     faq4Q: "אילו צ'אטים אפשר לנתח?",
     faq4A:
       "כל צ'אט WhatsApp שתייצאו, מ-iPhone או מ-Android, אישי או קבוצתי, בכל שפה. ייצאו אותו בלי מדיה וגררו את קובץ ה-.zip או ה-.txt למנתח.",
+    faq5Q: "מה אומרות הביקורות על What Brandon Thinks?",
+    faq5A:
+      "האתר שלו מציג צילומי מסך ששלחו משתמשים. בעמודים שקראנו שם לא מצאנו דירוג כוכבים ולא קישור לאתר ביקורות עצמאי. לפני שמשלמים, כדאי לחפש ביקורות גם במקומות אחרים ולקרוא את ההתחלה החינמית של הדוח.",
     ctaTitle: "נתחו את הצ'אט שלכם בפרטיות, בחינם",
     ctaButton: "התחילו את הניתוח עם AI",
     ctaNote: "בלי חשבון · בלי העלאה במצב המכשיר",
@@ -704,10 +749,14 @@ export default {
     heroTitle:
       '<span class="landing-hero__title-line">שנים של “בוקר טוב 😘”.</span><span class="landing-hero__title-line">מסמך אחד.</span>',
     heroSubtitle:
-      "לבקשות ויזה ולראיונות הגירה: הופכים את היסטוריית הצ'אט שלכם לראיה ברורה למערכת יחסים אמיתית ומתמשכת.",
+      "היסטוריית הצ'אט שלכם כראיה ברורה לבקשת ויזה או לראיון הגירה.",
     heroCta: "יצירת ה-PDF שלכם",
     heroNote: "תצוגה מקדימה חינמית · בלי חשבון · בלי העלאה לשרת",
     uploadTitle: "גררו את הייצוא שלכם. הורידו את הראיה שלכם.",
+    lawyersTitle: "לעורכי דין בתחום ההגירה",
+    lawyersText:
+      "זה אותו מסמך כמו ה-PDF שלנו לבית משפט: שורות ממוספרות, תאריך ושעה מדויקים, טביעת אצבע SHA-256 ואינדקס נספחים, כך שאפשר להפנות בבקשה להודעה מסוימת.",
+    lawyersLink: "ל-PDF לבית משפט",
     statsEyebrow: "התמונה המלאה",
     statsTitle: "עקביות שאי אפשר לזייף.",
     statsText:
@@ -763,6 +812,9 @@ export default {
     faq4Q: "האם הצ'אט שלנו מועלה לאיפשהו?",
     faq4A:
       "לא. הכול רץ מקומית בדפדפן שלכם — ההודעות שלכם לעולם לא יוצאות מהמכשיר. הפרויקט פתוח.",
+    faq5Q: "איך מדפיסים הודעות WhatsApp לבקשת ויזה?",
+    faq5A:
+      "ייצאו את הצ'אט, פתחו כאן את הקובץ והדפיסו את ה-PDF. בכל הודעה מופיעים השולח, התאריך והשעה. רשויות רבות מעדיפות מבחר הודעות ולא את הצ'אט כולו, אז בדקו מה הרשות שלכם מבקשת.",
     faqCostQ: "כמה זה עולה?",
     faqCostA:
       "ניתוח הצ'אט שלכם והצגה מקדימה של ה-PDF הם בחינם. הורדת המסמך המלא היא רכישה חד-פעמית של {price} — בלי מנוי, בלי חשבון.",
@@ -773,7 +825,6 @@ export default {
       "WhatsAnalyze אינו יועץ הגירה או משרד עורכי דין. הדרישות משתנות לפי מדינה ולפי מקרה — תמיד אשרו אותן עם עורך הדין שלכם או עם הרשות הרלוונטית.",
   },
   wrappedAiTeaser: {
-    text: "בחרו שאלה, ואז הוסיפו את אותו ייצוא צ'אט בעמוד הבא.",
     landingLead:
       "רוצים יותר ממספרים? ה-AI קורא את אותו צ'אט ומספר לכם מי משקיע יותר מאמץ, מה האווירה ומה חוזר על עצמו שוב ושוב.",
     landingLink: "מנתח צ'אטים של WhatsApp עם AI",
@@ -851,7 +902,7 @@ export default {
     "קבלו את הצ'אט שלכם כ-PDF יפה, עם תובנות מרתקות ועובדות מעניינות. האימוג׳ים הכי משומשים, חלוקת הדיבור ועוד הרבה...",
   analyzeMyChat: "נתחו את הצ'אט שלי",
   analyzeYourOwnWhatsapp: "נתחו את נתוני ה-WhatsApp שלכם",
-  analyzeInSeconds: "נתחו את צ'אט ה-WhatsApp שלכם בשניות",
+  analyzeInSeconds: "נתחו את צ'אט ה-WhatsApp שלכם",
   revealInsights:
     "<strong>תובנות מיידיות:</strong> גלו <b>מי כותב</b> הכי <b>הרבה</b> הודעות, ראו מתי הפעילות בשיא, ו<b>חשפו דפוסים נסתרים</b> ב<b>היסטוריית השיחות של החברים שלכם</b>.",
   infoSec:
@@ -888,6 +939,7 @@ export default {
     imageHint: 'שמירת התוצאות כתמונה עובדת: השתמשו בכפתור "{button}" למעלה.',
     toolNote:
       "התצוגה המקדימה למטה נראית תקינה, אבל ב-PDF ההודעות שלכם היו יוצאות ריקות, ולכן ההורדה עדיין לא זמינה לצ'אט הזה.",
+    names: "בגופן של ה-PDF חסרות אותיות מהשמות האלה, ולכן ב-PDF יופיע: {names}",
   },
   pdfStyleCourtHint:
     "תמליל שחור-לבן ומפוכח עם חתימת גיבוב לשלמות, אינדקס נספחים ועמוד חתימה — נוצר לבתי משפט ולרשויות.",
@@ -964,6 +1016,8 @@ export default {
     "כרגע אין דרך קלה להעביר צ'אטים בין מערכות ההפעלה. הדרך הפשוטה ביותר היא לארכב את הצ'אטים שרוצים לשמור כ-PDF ולהתחיל מחדש.",
   fileWrong:
     "<strong>פורמט קובץ שגוי!</strong> <br />\n          נא להעלות את קובץ ה-<strong>.txt</strong> או ה-<strong>.zip</strong> שאתם מקבלים\n          בעת ייצוא הצ'אט!",
+  shareTargetMissing:
+    "<strong>הצ'אט ששיתפתם לא הגיע.</strong> <br />שתפו אותו שוב מוואטסאפ, או העלו כאן את קובץ ה-<strong>.txt</strong> או ה-<strong>.zip</strong> שייצאתם.",
   fileDrop: "שחררו את הקובץ עכשיו!",
   fileDone: "<strong>סיימנו!</strong> הניתוח שלכם מופיע למטה.",
   fileSuccess: "<strong>גררו</strong> או <strong>בחרו</strong>",
@@ -1008,6 +1062,12 @@ export default {
     title: "תמלול הודעות קוליות בצ'אט",
     description:
       "תמללו הודעות קוליות מ-WhatsApp, Signal, Telegram, Facebook Messenger ו-Instagram עם Pro. קראו את התמלולים בתצוגה המקדימה של הצ'אט ושמרו אותם ב-PDF שלכם.",
+    heroSubtitle:
+      "קראו את ההודעות הקוליות מהצ'אט כטקסט ושמרו אותן ב-PDF. עם Pro.",
+    example: {
+      first: "אני בתחנה עכשיו. להביא משהו לארוחת הערב?",
+      second: "רק קצת לחם, בבקשה. הפסטה כמעט מוכנה!",
+    },
     pdfLink: "תמלול הודעות קוליות",
     cta: "פתחו את כלי ה-PDF של הצ'אט",
     stepsTitle: "איך מתמללים הודעות קוליות",
@@ -1131,6 +1191,8 @@ export default {
   socialCardPerDay: "ליום",
   socialCardDuelKicker: "הדו-קרב",
   socialCardDuelTitle: "מי מדבר יותר?",
+  socialCardRankingKicker: "הדירוג",
+  socialCardRankingTitle: "מי מדבר הכי הרבה?",
   socialCardVoiceNotes: "הודעות קוליות",
   socialCardClockKicker: "סביב השעון",
   socialCardClockTitle: "ינשוף לילה מול ציפור שחר",
@@ -1140,6 +1202,8 @@ export default {
   socialCardEmojiTitle: "האימוג׳ים הכי משומשים",
   socialCardWordsKicker: "מילות חתימה",
   socialCardWordsTitle: "מילים שרק הם משתמשים בהן",
+  socialCardShowAll: "הצגת הכול ({count})",
+  socialCardMore: "ועוד {count}",
   lookingFor: "מחפשים",
   pdfDownload: "הורדת PDF",
   loadingMedia:
@@ -1269,12 +1333,13 @@ export default {
       "זמני תגובה, השתיקות הארוכות ביותר והמצב הנוכחי, מוצגים בשקט ובבהירות.",
     toolWhatToReplyText:
       "הפכו את הטיוטה שלכם לתשובה רגועה וברורה יותר, שעדיין נשמעת כמוכם.",
+    toolNewYearText:
+      "רשימת החלטות לכל אחד מכם ולשניכם יחד, ממה שהצ'אט שלכם באמת מראה.",
   },
   homeLanding: {
-    heroTitle: "נתחו את ה-{messenger} שלכם בשניות",
+    heroTitle: "נתחו את ה-{messenger} שלכם",
     heroMessenger: "צ'אט {messenger}",
     worksWith: "עובד עם",
-    moreMessengers: "הצגת {count} אפליקציות נוספות",
     howToExport: "איך מייצאים את צ'אט ה-{messenger} שלכם",
     wrappedButton: "ראו את הסיפור שלכם",
     wrappedNav: "Wrapped — צ'אט כסיפור",
@@ -1286,9 +1351,22 @@ export default {
     sampleResultsTitle: "דוגמה לניתוח צ'אט",
     sampleOwnChat: "נסו עם הצ'אט שלכם",
     previewEyebrow: "מה תקבלו",
-    previewTitle: "גרפים שמספרים את הסיפור של הצ'אט שלכם",
+    previewTitle: "הגרפים האלה מספרים את הסיפור שלכם",
+    previewFree: "בחינם, 100% פרטי במכשיר שלכם.",
     previewText:
-      "הודעות לפי שעה, חלק בדיבור, ענני מילים ועובדות מעניינות. זהו צ'אט אמיתי, שנותח בדיוק בדרך שבה ינותח שלכם.",
+      "הודעות לפי שעה, חלק בדיבור, ענני מילים, עובדות מעניינות ועוד.",
+    statsHowTitle: "סטטיסטיקות של הצ'אט בלי להעלות אותו",
+    statsHowText:
+      "הדפדפן שלכם קורא את הקובץ ועושה את כל החישובים. הצ'אט נשאר במכשיר שלכם.",
+    statsHow1Title: "מחושב במכשיר שלכם",
+    statsHow1Text:
+      "הצ'אט נפתח ומנותח ישירות בדפדפן שלכם. לצורך הסטטיסטיקות, אף שרת ואף AI לא קוראים אותו.",
+    statsHow2Title: "כל הגרפים בחינם",
+    statsHow2Text:
+      "מי כותב הכי הרבה, מתי אתם כותבים, המילים והאימוג'ים שלכם, עובדות מעניינות ועוד. בלי צורך בחשבון.",
+    statsHow3Title: "לכל צ'אט",
+    statsHow3Text:
+      "זוגות, חברים טובים, משפחה או קבוצות, מ-WhatsApp, Instagram, Telegram ואפליקציות מסרים אחרות.",
     wrappedEyebrow: "חדש השנה",
     pdfEyebrow: "ייצוא ל-PDF",
     pdfText:
@@ -1297,11 +1375,45 @@ export default {
     faqEyebrow: "כדאי לדעת",
     aboutEyebrow: "מי אנחנו",
     ctaTitle: "מוכנים לראות את הצ'אט שלכם?",
+    // The feature row along the foot of the home page's first screen
+    // (components/landing/HomeFeatures.vue)
+    features: {
+      label: "מה מקבלים",
+      pdfTitle: "הצ'אט כ-PDF",
+      pdfText: "כל הודעה, מוכנה להדפסה ולשמירה.",
+      aiEyebrow: "רעיון למתנה מה-AI",
+      aiQuestion: "מה תהיה המתנה הכי טובה לבן או בת השיחה שלך?",
+      aiCta: "שאלו את ה-AI",
+      chartsTitle: "גרפים וסטטיסטיקות",
+      chartsText: "מי כותב הכי הרבה, מתי ועל מה.",
+      newYearEyebrow: "בדיקת השנה החדשה של ה-AI",
+      newYearQuestion: "צרו החלטות לשנה החדשה לקשר שלכם",
+      newYearCta: "שאלו את ה-AI",
+    },
   },
   metaJsonRequired:
     "ב-Facebook, Messenger או Instagram, בחרו JSON בעת בקשת הייצוא, ואז פתחו את קובץ ה-JSON או את ה-ZIP.",
   telegramJsonRequired:
     "בחרו JSON קריא למכונה ב-Telegram Desktop, והעלו את result.json או את תיקיית הייצוא הדחוסה.",
+  // components/ChatUploadBox.vue: something else than a chat was picked.
+  wrongFile: {
+    photo: "זו תמונה או צילום מסך, לא קובץ צ'אט.",
+    video: "זה סרטון, לא קובץ צ'אט.",
+    audio: "זה קובץ שמע, לא קובץ צ'אט.",
+    pdf: "זה קובץ PDF, לא קובץ צ'אט.",
+    metaHtml: "הייצוא הזה בפורמט HTML, אבל אנחנו צריכים JSON.",
+    metaHtmlNext:
+      "בקשו אותו שוב: יצוא המידע שלך ← יצירת יצוא ← יצוא למכשיר. לפני שמתחילים, קבעו את הפורמט ל-JSON ולא ל-HTML.",
+    brokenZip: "אי אפשר לפתוח את קובץ ה-ZIP הזה. ייתכן שהוא לא שלם.",
+    brokenZipNext:
+      "ייצאו את הצ'אט שוב, חכו שהקובץ יישמר עד הסוף ובחרו אותו כאן.",
+    noChatZip: "אין צ'אט בקובץ ה-ZIP הזה.",
+    nextWhatsapp:
+      "ב-WhatsApp, פתחו את הצ'אט, בחרו ייצוא צ'אט, שמרו את הקובץ ובחרו אותו כאן.",
+    next: "ייצאו את הצ'אט מ-{messenger}, שמרו את הקובץ ובחרו אותו כאן.",
+    showSteps: "כך מייצאים",
+    pickAnother: "בחירת קובץ אחר",
+  },
   toolDropzone: {
     localEngine: "מנוע לקוח מקומי",
     zeroCloud: "אפס שידור לענן",
@@ -1344,6 +1456,8 @@ export default {
         phone: "בטלפון",
         computer: "במחשב",
       },
+      jsonFormat:
+        "קבעו את הפורמט ל-JSON ולא ל-HTML. ייצוא HTML לא נפתח כאן, וייצוא חדש יכול לקחת ימים.",
       guides: {
         signal: {
           iphone: [
@@ -1376,8 +1490,8 @@ export default {
           any: [
             "ב-Facebook, פתחו את Accounts Center מההגדרות, או היכנסו ל-accountscenter.facebook.com בדפדפן.",
             "בחרו המידע וההרשאות שלך → ייצוא המידע שלך. בחלק מהחשבונות מופיע הורדת המידע שלך.",
-            "בחרו את פרופיל Facebook שלכם, ואז ייצוא למכשיר.",
-            "סמנו Messages, בחרו טווח תאריכים וקבעו את הפורמט ל-JSON. התחילו את הייצוא.",
+            "בחרו יצירת יצוא, את פרופיל Facebook שלכם ואז יצוא למכשיר.",
+            "סמנו Messages, בחרו טווח תאריכים וקבעו את הפורמט ל-JSON ולא ל-HTML. אחר כך בחרו התחלת יצוא.",
             "Facebook מכין את הקובץ ומודיע כשהוא מוכן, וזה יכול לקחת זמן. אחר כך הורידו את ה-ZIP.",
             "חזרו לכאן, בחרו את ה-ZIP ואז את השיחה.",
           ],
@@ -1386,8 +1500,8 @@ export default {
           any: [
             "ב-Instagram, פתחו את הפרופיל, הקישו על ☰ ופתחו את Accounts Center, או היכנסו ל-accountscenter.instagram.com בדפדפן.",
             "בחרו המידע וההרשאות שלך → ייצוא המידע שלך. בחלק מהחשבונות מופיע הורדת המידע שלך.",
-            "בחרו את פרופיל Instagram שלכם, ואז ייצוא למכשיר.",
-            "סמנו Messages, בחרו טווח תאריכים וקבעו את הפורמט ל-JSON. התחילו את הייצוא.",
+            "בחרו יצירת יצוא, את פרופיל Instagram שלכם ואז יצוא למכשיר.",
+            "סמנו Messages, בחרו טווח תאריכים וקבעו את הפורמט ל-JSON ולא ל-HTML. אחר כך בחרו התחלת יצוא.",
             "Instagram מכין את הקובץ ומודיע כשהוא מוכן, וזה יכול לקחת זמן. אחר כך הורידו את ה-ZIP.",
             "חזרו לכאן, בחרו את ה-ZIP ואז את השיחה.",
           ],
@@ -1422,29 +1536,44 @@ export default {
     messages: "{count} הודעות",
   },
   uploadFlow: {
+    cloudPrivateLine: "AI בענן · אנונימי",
     skip: "דלגו להעלאה",
-    reportTitle: "קבלו את דוח הניתוח של {messenger}",
+    reportTitle: "צפו בסטטיסטיקות של הצ'אט ב־{messenger}",
     direct: "לחצו להעלאה ישירה",
     showSample: "הראו לי קודם דוגמה",
-    privateLine: "100% פרטי – הנתונים במכשיר שלך",
+    optionalAiPrivateLine: "פרטי במכשיר · AI בענן, רק אם תרצו",
+    privateLine: "100% פרטי – שום דבר לא מועלה",
+    aiPrivateLine: "AI חינמי במכשיר שלכם · AI בענן לבחירה",
     tryNow: "נתחו את הצ׳אט עכשיו",
     titles: {
+      beforeSwitch: "שמרו את הצ׳אט ב־{messenger} כ־PDF לפני המעבר",
+      voice: "הפכו את ההודעות הקוליות ב־{messenger} לטקסט",
       ai: "קבלו דוח AI על הצ׳אט ב־{messenger}",
       pdf: "הפכו את הצ׳אט ב־{messenger} ל־PDF",
       court: "קבלו את הצ׳אט ב־{messenger} כ־PDF לראיה",
-      words: "קבלו דוח מילים מ־{messenger}",
+      words: "ספרו את המילים בצ'אט ב־{messenger}",
       messages: "ספרו את ההודעות בצ׳אט ב־{messenger}",
-      heatmap: "קבלו מפת חום של הפעילות ב־{messenger}",
+      heatmap: "ראו את שעות השיא שלכם ב־{messenger}",
       inactivity: "קבלו דוח שתיקות מ־{messenger}",
+      textingFirst: "גלו מי כותב ראשון בצ׳אט ה־{messenger} שלכם",
+      losingInterest: "השוו את זמני התגובה ב־{messenger}",
+      whatToReply: "נסחו תשובה להודעה ב־{messenger}",
+      sameFight: "זהו דפוסים בוויכוחים שלכם ב־{messenger}",
+      brandon: "השוו את סגנונות הכתיבה שלכם ב־{messenger}",
       wrapped: "קבלו את ה־{messenger} Wrapped שלכם",
+      newYear: "מצאו החלטות לשנה החדשה בצ'אט ה־{messenger} שלכם",
     },
     ctas: {
+      beforeSwitch: "שמירת הצ׳אט כ־PDF",
+      voice: "תמלול ההודעות הקוליות שלי",
       ai: "ניתוח הצ׳אט עם AI",
       pdf: "יצירת ה־PDF שלי",
       court: "יצירת PDF לראיה",
       wrapped: "יצירת ה־Wrapped שלי",
     },
+    ctaAnother: "להשתמש בצ'אט אחר",
     sample: "צפו בצ'אט לדוגמה",
+    sampleWrapped: "צפו ב־Wrapped לדוגמה",
     progress: "{step} מתוך {total}",
     back: "חזרה",
     close: "סגירה",
@@ -1462,9 +1591,83 @@ export default {
   whoAreYou: {
     title: "מי מהם זה את/ה?",
     text: "כדי שההודעות שלך יוצגו כשלך: בצ׳אט, ב־PDF, ב־AI וב־Wrapped. נשמר רק במכשיר הזה.",
+    textReply: "כדי שהתשובה תיכתב כשלך. נשמר רק במכשיר הזה.",
     skip: "דלג",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "הצ'אט הזה לא שמור במכשיר הזה. העלו אותו שוב כדי לראות את התוצאות.",
+    seoTitle: "הצ'אטים שלכם",
+    lead: "צ'אט אחד, נשמר במכשיר הזה | {n} צ'אטים, נשמרים במכשיר הזה",
+    leftOff: "איפה שעצרתם",
+    continue: "להמשיך",
+    messages: "{count} הודעות",
+    chipReadings: "קריאה אחת | {n} קריאות",
+    chipQuestions: "שאלה אחת | {n} שאלות",
+    chipPictures: "תמונה אחת | {n} תמונות",
+    chipPdfs: "PDF אחד | {n} קובצי PDF",
+    addTitle: "הוספת צ'אט",
+    addText: "גררו לכאן ייצוא של צ'אט. הוא נשמר במכשיר הזה, כמו כל העלאה.",
+    storage: "אחסון ופרטיות",
+    empty: "עדיין לא נשמרו צ'אטים במכשיר הזה. העלו אחד והוא יופיע כאן.",
+    youAre: "אתם {name}",
+    askTitle: "שאלו את הצ'אט שלכם",
+    askText: "השאלה שלכם פותחת את ניתוח ה-AI של הצ'אט הזה.",
+    askLabel: "השאלה שלכם",
+    askPlaceholder: "מתי אנחנו…",
+    askButton: "לשאול",
+    tileReading: "קריאת AI",
+    tileReadingLatest: "האחרונה מ-{date}",
+    tileReadingNone: "תנו ל-AI לקרוא את הצ'אט הזה",
+    tileStats: "מספרים",
+    tileStatsText: "תרשימים וסטטיסטיקות",
+    tilePdf: "PDF",
+    tilePdfText: "הצ'אט כמסמך",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "השנה שלכם כסיפור",
+    everything: "כל מה שהיה עד עכשיו",
+    everythingText: "אפשר לפתוח שוב כל דבר.",
+    undated: "התאריך לא נשמר",
+    itemFirstUpload: "העלאה ראשונה",
+    itemUpload: "ייצוא חדש",
+    itemUploadTitle: "{count} הודעות, {range}",
+    itemReading: "קריאה",
+    itemCoach: "שאלה",
+    itemCoachMore: "עוד שאלה אחת בשיחה הזאת | עוד {n} שאלות בשיחה הזאת",
+    itemPicture: "תמונה לשיתוף",
+    itemPictureTitle: "התמונה של הקריאה שלכם",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} נוצר",
+    itemPdf: "PDF",
+    itemCourt: "מסמך לבית המשפט",
+    itemVisa: "מסמך לוויזה",
+    itemPdfPreview: "תצוגה מקדימה חינמית, {range}",
+    itemPdfFull: "PDF מלא, {range}",
+    itemVoice: "הודעות קוליות",
+    itemVoiceTitle: "תומללו לטקסט",
+    itemReplyTitle: "עזרה בתשובה מתוך כל הצ'אט",
+    known: "מה שאנחנו יודעים עד עכשיו",
+    knownText:
+      "משמש בכל תשובה ובכל קריאה בענן של הצ'אט הזה, באנונימיות כמו הצ'אט. אפשר לתקן או להסיר.",
+    knownEmpty: "עדיין אין כלום. מה שקריאת AI תמצא על הצ'אט הזה יופיע כאן.",
+    knownManage: "ניהול",
+    knownDone: "סיום",
+    knownFromReading: "מהקריאה מ-{date}",
+    knownByYou: "נוסף על ידכם",
+    knownRemove: "הסרה",
+    knownEdit: "תיקון הממצא הזה",
+  },
+  chatUpdate: {
+    title: "זה הצ'אט שלך עם {name}",
+    text: "הודעה חדשה {count} מאז {date}. | {count} הודעות חדשות מאז {date}.",
+    kept: "הניתוחים, השיחות והתמונות שלך נשארים.",
+    renamed: "“{name}” הוא “{saved}” בצ'אט השמור: אותו אדם, והשם הזה נשמר.",
+    update: "עדכון {name}",
+    separate: "לשמור כצ'אט נפרד",
+  },
   library: {
+    toResults: "כל התוצאות",
     saved: "נשמר במכשיר הזה",
     dontKeep: "לא לשמור",
     notKept: "לא נשמר במכשיר הזה",
@@ -1489,7 +1692,6 @@ export default {
     runOnChat: "הריצו את זה על הצ'אט שלכם עם {name}",
     runOnGroup: "הריצו את זה על {name}",
     offerNote: "נשמר במכשיר הזה · בלי העלאה חדשה",
-    headerButton: "הצ'אטים שלכם במכשיר הזה",
     panelTitle: "נשמר במכשיר הזה",
     panelIntro:
       "הצ'אטים שלכם נשמרים בדפדפן הזה, כדי שתוכלו לחזור אליהם בלי להעלות שוב. הם לעולם לא עוזבים את המכשיר הזה ולעולם לא נשמרים בשרתים שלנו.",
@@ -1527,7 +1729,26 @@ export default {
     ranCloud: "ענן",
     ranPreview: "תצוגה מקדימה בענן",
   },
+  // The AI examples on the landing pages (components/ai/AiExamples.vue)
+  aiExamples: {
+    title: "מעוניינים בך? שאלו את הצ'אט שלכם",
+    text: "צ'אט לדוגמה למטה.",
+    where: "ניתוח ה-AI רץ בחינם במכשיר שלכם, או עם ה-AI החזק יותר בענן (Pro).",
+    pick: "בחרו שאלה",
+    asks: "השאלה של {name}",
+    sample: "צ'אט לדוגמה",
+    open: "הצגת הקריאה המלאה",
+    openCharts: "הצגת כל הגרפים",
+    note: "זהו ניתוח Pro מלא של ה-AI בענן. בלי Pro תקבלו תצוגה מקדימה בחינם, עם התשובה והגרפים הראשונים, או ניתוח מלא אך פשוט יותר עם AI במכשיר שלכם.",
+  },
+  // The two views of the results (components/charts/Results.vue)
+  resultsTabs: {
+    label: "התוצאות שלכם",
+    statistics: "סטטיסטיקות",
+    ai: "ניתוח AI",
+  },
   askAiCard: {
+    sent: "בחירת שאלה שולחת את הצ'אט ל-AI (Anthropic או OpenAI), אחרי שעבר אנונימיזציה במכשיר שלך.",
     title: "שאלו את ה-AI על הצ'אט הזה",
     text: "אפשר ללכת מעבר למספרים: תנו ל-AI לקרוא את הצ'אט הזה ולענות על השאלה שלכם. הוא עובר אנונימיזציה במכשיר שלכם קודם, בלי העלאה חדשה.",
   },
@@ -1536,11 +1757,8 @@ export default {
     text: "תשובות לפי הזמן שבו נשלחה כל הודעה, מחושבות במכשיר שלכם.",
   },
   toolsAi: {
-    sendTitle: "שלחו את הקריאה הזו ל-{name}",
-    sendTitleAnyone: "שלחו את הקריאה הזו לצד השני",
-    sendText:
-      "זה עניין של איך שניכם מדברים, ולא של צד אחד, ולכן זו קריאה שאפשר לשתף. הצד השני יראה בדיוק את הקריאה הזו, ואז יוכל לקבל קריאה משלו.",
-    sendWho: "מי מכם אתם?",
+    autoSend: "נשלח ל-AI בעוד {n} שניות",
+    autoSendCancel: "ביטול",
     sendButton: "שלחו את זה ל-{name}",
     sendButtonAnyone: "שלחו את הקריאה הזו",
     sendPreparing: "יוצרים את הקישור הפרטי…",
@@ -1549,29 +1767,38 @@ export default {
     sendWhatsApp: "שליחה ב-WhatsApp",
     sendBack: "חזרה",
     sendDone: "WhatsApp נפתח: בחרו שם את הצ'אט שלכם עם {name} ושלחו אותו.",
-    shareTitle: "לשתף את הניתוח",
-    shareTextCard: "הקריאה שלך ככרטיס, עם קישור לניתוח המלא.",
+    shareTitle: "העבירו את הקריאה הלאה",
     shareTextPlain: "אפשר לשלוח את הניתוח המלא בקישור פרטי.",
     shareButton: "שיתוף קישור",
     shareCopy: "העתקת קישור",
     shareCopiedCard:
       "הקישור הועתק. אחרי הדבקה בצ'אט, הכרטיס יופיע בתצוגה המקדימה.",
     shareDrawing: "הכרטיס שלך בציור…",
-    shareTryStyle: "לנסות סגנון אחר",
     shareRetry: "לנסות שוב",
-    shareLastPicture: "הכרטיס האחרון להיום",
-    sharePicturesLeft: "נשארו {left} כרטיסים להיום",
-    shareNoMore: "עוד כרטיסים מחר",
-    shareCardFailed: "לא הצלחנו לצייר את הכרטיס. הקישור עובד גם בלעדיו.",
     shareCardRefused: "את הצ'אט הזה אי אפשר לצייר, אבל הקישור עובד.",
     sharePrivacyCard:
-      "OpenAI מציירת את הכרטיס מתוך הניתוח: תפקידים, אווירה, נושאים ורגע אחד, אף פעם לא שמות או הודעות מהצ'אט. כשמשתפים, הכרטיס והשורה שלו הופכים לתצוגה המקדימה של הקישור: כל מי שיש לו את הקישור יכול לראות אותם במשך 30 יום. הניתוח עצמו נשאר מוצפן מקצה לקצה.",
+      "כל מי שיש לו את הקישור רואה את התמונה והשורה שלה במשך 30 יום. הקריאה עצמה נשארת מוצפנת מקצה לקצה.",
     sharePrivacyPlain:
       "הקישור מוצפן מקצה לקצה: רק מי שיש לו את הקישור המלא יכול לפתוח אותו.",
     shareMessage: "מה AI רואה בצ'אט שלנו:",
     sharePreviewAbout:
       "AI קרא את הצ'אט שלנו: מי זה מי, איך אנחנו מדברים ועל מה. הקשה תפתח את הניתוח המלא.",
     imageKicker: "הצ'אט שלנו, לפי ה-AI",
+    coverDrawing: "התמונה שלך בדרך…",
+    coverReady: "התמונה שלך מוכנה",
+    coverWhole: "לראות במלואה",
+    coverLocked: "התמונה שלך מגיעה עם Pro",
+    coverShare: "שיתוף",
+    passOnText:
+      "שלחו אותה ל-{name}, שיראה בדיוק את הקריאה הזו ויוכל לקבל קריאה משלו. או שתפו את הקישור עם כל מי שתרצו.",
+    passOnTextAnyone:
+      "שלחו אותה לצד השני, שיראה בדיוק את הקריאה הזו ויוכל לקבל קריאה משלו. או שתפו את הקישור עם כל מי שתרצו.",
+    passOnLink: "שתפו את הקישור עם כל מי שתרצו: יראו בדיוק את הקריאה הזו.",
+    coverFailed: "לא הצלחנו לצייר את התמונה.",
+    coverNoMore: "ציירתם את התמונות של היום. עוד מחר.",
+    bubbleNow: "עכשיו",
+    coverDrawnBy:
+      "OpenAI מציירת אותה מהתפקידים, האווירה, הנושאים ורגע אחד מהקריאה, אף פעם לא משמות או מהודעות הצ'אט.",
     imageAlt: "איור של הצ'אט: {vibe}",
     sendFineprint:
       "הקישור מוצפן, כך שרק מי שיש לו את הקישור המלא יכול לפתוח אותו. הוא מכיל את הקריאה הזו, לא את הצ'אט עצמו.",
@@ -1646,11 +1873,11 @@ export default {
       "תנו ל-AI לקרוא את צ'אט ה-WhatsApp שלכם ולספר לכם מי זה מי, איך אתם מתקשרים ועל מה מדברים — בפרטיות, במכשיר שלכם או בענן.",
     heroEyebrow: "ניתוח צ'אטים עם AI",
     heroTitle: "מנתח צ'אטים AI של WhatsApp",
-    heroSubtitle:
-      "העלו את הצ'אט המיוצא ותנו ל-AI לתאר את השיחה: האווירה, התפקיד והסגנון של כל אחד, איך אתם מתקשרים, הנושאים החוזרים והרגעים הטובים ביותר.",
-    heroNote:
-      "אנונימי במכשיר שלכם לפני שה-AI רואה אותו · תצוגה מקדימה חינמית, בלי חשבון · או שמרו הכול במכשיר שלכם",
-    chooseEyebrow: "שלב 2 · דוח ה-AI שלכם",
+    heroSubtitle: "ראו איך כל אחד מכם כותב, ותחוו מחדש את הרגעים הטובים בצ'אט.",
+    heroNote: "AI חינמי במכשיר שלכם · ה-AI בענן מקבל רק קטעים אנונימיים",
+    chooseEyebrow: "דוח ה-AI שלכם",
+    askedLabel: "השאלה שלכם",
+    askChange: "לשנות את השאלה או להוסיף הקשר",
     chooseTitle: "תנו ל-AI לקרוא את הצ'אט שלכם",
     chooseText:
       "הדפדפן שלכם מבצע אנונימיזציה לצ'אט לפני ששום דבר נשלח. ה-AI בענן עובד בכל טלפון ונותן את התשובות העמוקות ביותר. מעדיפים שלא יצא שום דבר מהמכשיר? השתמשו במצב פרטי למטה.",
@@ -1693,10 +1920,24 @@ export default {
       "ניצלתם את התצוגה המקדימה החינמית להיום. הירשמו לדוח המלא, או נסו שוב מחר.",
     fallbackLocal:
       "אין צורך לחכות: הריצו את זה במכשיר הזה במקום. זה חינם, ושום דבר לא יוצא מהמכשיר שלכם.",
-    lockedTitle: "לדוח המלא יש עוד",
+    lockedTitle: "עם Pro",
+    lockedPro1: "הקריאה המלאה, על פני כל הצ'אט",
+    lockedPro2: "המאמן, לכל שאלה אחר כך",
+    lockedPro3: "עזרה בתשובה: מה לכתוב בחזרה",
+    lockedPro4: "תמונת השיתוף של הקריאה שלך",
+    lockedPro5: "לקרוא שוב מאוחר יותר, כשהצ'אט ממשיך",
+    previewPartial:
+      "התצוגה המקדימה קוראת חלק מהצ'אט הזה. הקריאה המלאה קוראת את כולו.",
+    previewPartialLong:
+      "התצוגה המקדימה קוראת חלק מהצ'אט הזה. הקריאה המלאה קוראת פי ארבעה.",
     lockedButton: "פתיחת הדוח המלא",
     cloudConsent:
       "שמות, מספרי טלפון, דוא״ל וקישורים מוחלפים לפני השליחה. איננו שומרים את הצ'אט שלכם, וספק השירות לא מאמן עליו.",
+    cloudConsentKnown:
+      "מה שקריאות קודמות של הצ'אט הזה מצאו נשלח גם הוא, באותה אנונימיות. אפשר להסיר כל פריט תחת „הצ'אטים שלכם“.",
+    builtOn:
+      "מבוסס על ממצא אחד מקריאות קודמות | מבוסס על {n} ממצאים מקריאות קודמות",
+    coachSentKnown: "ממצאים מקריאות קודמות, שנשלחו גם הם:",
     previewToggle: "לראות בדיוק מה ה-AI בענן היה מקבל",
     previewText:
       "זה כל מה שנשלח. השמות האמיתיים מוחזרים על המסך שלכם בלבד, כשהתשובה מגיעה.",
@@ -1738,8 +1979,82 @@ export default {
     topicsTitle: "על מה מדברים",
     highlightsTitle: "רגעים בלתי נשכחים",
     reportDisclaimer:
-      "ה-AI יכול לטעות בהקשר ובאירוניה. קחו את זה כפרספקטיבה כיפית, לא כפסק דין.",
+      "ה-AI רואה דפוסים במה שכתבתם, לא במה שקרה מחוץ לצ'אט. הקישו על ציטוט כדי לבדוק בעצמכם.",
+    whyTitle: "למה אנחנו חושבים כך",
+    nextStepsTitle: "מה לעשות עם זה",
+    stepTry: "לנסות",
+    stepAsk: "לשאול את המאמן",
+    stepWatch: "לשים לב",
+    remindButton: "להזכיר לי בעוד 4 שבועות",
+    remindDone: "נרשם. תזכורות יגיעו בקרוב.",
+    badgeStarts: "מי מתחיל",
+    badgeReply: "זמן תגובה רגיל",
+    pace_week: "הודעות בשבוע",
+    pace_month: "הודעות בחודש",
+    pace_quarter: "הודעות ברבעון",
+    badgeEarlier: "קודם",
+    badgeRecent: "3 החודשים האחרונים",
+    lockedQuotes: "הודעה אחת מצוטטת | {n} הודעות מצוטטות",
+    lockedMoments: "עוד רגע אחד | עוד {n} רגעים",
+    lockedWhy: "למה: {n} נקודות",
+    lockedSteps: "1 לנסות · 1 לשאול את המאמן · 1 לשים לב",
+    ratingQuestion: "זה הרגיש נכון?",
+    ratingUp: "כן, זה הרגיש נכון",
+    ratingDown: "לא, זה לא הרגיש נכון",
+    ratingThanks: "תודה שסיפרתם לנו.",
+    ratingReason_generic: "כללי מדי",
+    ratingReason_wrong: "שגוי",
+    ratingReason_nothing_new: "שום דבר חדש",
+    ratingReason_too_short: "קצר מדי",
     tryCloud: "השוו עם ה-AI בענן",
+    // The reading's charts
+    storyTitle: "הסיפור שלכם עד עכשיו",
+    storyTap: "הקישו על רגע",
+    moodTitle: "איך זה הרגיש, חודש אחר חודש",
+    moodSub: "נספר מתוך מה שכתבתם",
+    moodLaughs: "צחוקים",
+    moodWarm: "מילים חמות",
+    moodSorrys: "סליחות",
+    changedTitle: "מה השתנה לאחרונה",
+    changedSub: "3 החודשים האחרונים לעומת הזמן שלפני",
+    changedSame: "אותו דבר,",
+    changedReply: "זמן התשובה הרגיל של {name}",
+    changedLaughs: "צחוקים בחודש",
+    changedStarts: "שיחות שנפתחו על ידי {name}",
+    scoreTitle: "שניכם",
+    scoreSub: "התאמה, לפי איך שאתם מתכתבים",
+    scoreLabel: "התאמה: {n} מתוך 100",
+    scoreWarmth: "חום",
+    scoreWarmthWhy: "מילים חמות או צחוק ב-{n}% מההודעות שלכם",
+    scoreRepair: "פיוס",
+    scoreRepairWhy:
+      "אחרי {n} מתוך {total} סליחות באו מילה חמה או צחוק בתוך יממה",
+    scoreBalance: "איזון",
+    scalesTitle: "סגנונות התכתבות",
+    scalesSub: "לפי איך שאתם מתכתבים",
+    scale_direct_from: "ישר ולעניין",
+    scale_direct_to: "ברמזים",
+    scale_reply_from: "תשובות מהירות",
+    scale_reply_to: "תשובות איטיות",
+    scale_planner_from: "תכנון מראש",
+    scale_planner_to: "ספונטניות",
+    scale_emoji_from: "הרבה אימוג׳ים",
+    scale_emoji_to: "רק טקסט",
+    balanceTitle: "מי תורם מה",
+    balance_starts: "פתיחת שיחות",
+    balance_messages: "הודעות",
+    balance_questions: "שאלות",
+    balance_sorry: "סליחות",
+    balance_laughs: "צחוקים",
+    balanceNote: "3 החודשים האחרונים; הסימן השחור הוא התקופה שלפני.",
+    balanceWhole: "מעט מדי לאחרונה, ולכן לפי כל הצ׳אט: {rows}.",
+    attachment_secure: "בטוח",
+    attachment_anxious: "חרד",
+    attachment_avoidant: "נמנע",
+    anotherTitle: "נסו צ׳אט אחר",
+    anotherText:
+      "חברים טובים, משפחה, הקבוצה שאף פעם לא ישנה: לכל צ׳אט יש סיפור משלו.",
+    anotherButton: "בחירת צ׳אט אחר",
     coachTitle: "שאלו את הצ'אט שלכם",
     coachText:
       "שאלו כל דבר על הצ'אט הזה וראו את ההודעות שכל תשובה מבוססת עליהן. או הדביקו הודעה שאתם עומדים לשלוח וקבלו גרסה רגועה וברורה יותר.",
@@ -1797,7 +2112,7 @@ export default {
       "שאלה משלכם דורשת את הצ'אט שלכם. עם הדוגמה, בחרו אחת מהשאלות שלמעלה.",
     progressSample: "ה-AI קורא את צ'אט הדוגמה…",
     sampleReport: "זו הקריאה המלאה של צ'אט הדוגמה, שהוכנה מראש.",
-    sampleOwnChat: "נסו עם הצ'אט שלי",
+    sampleOwnChat: "נסו עם הצ'אט שלכם",
     sampleYoursTitle: "תורכם: מה הצ'אט שלכם היה אומר?",
     sampleYoursText:
       "ייצאו את הצ'אט מ-WhatsApp בכמה הקשות ובחרו את הקובץ. הקריאה הראשונה שלכם היא תצוגה מקדימה חינמית, מוכנה תוך כ-20 שניות, והצ'אט עובר אנונימיזציה במכשיר שלכם לפני שה-AI רואה אותו.",
@@ -1821,6 +2136,13 @@ export default {
     coachSupportText:
       "אם אתם או מישהו אחר נמצאים בסכנה, התקשרו עכשיו למספר החירום המקומי שלכם. לתמיכה חינמית וחסויה מאדם מיומן, מצאו קו סיוע במדינה שלכם ב-findahelpline.com.",
     coachWhoAmI: "מי מכם אתם?",
+    coachReplyTo: "לאילו הודעות את/ה עונה?",
+    coachPickHint: "הקישו על ההודעה שאתם עונים עליה.",
+    coachYouAre: "את/ה",
+    coachYouArePick: "קודם לבחור הודעה",
+    coachNotInChat: "אני לא בצ'אט הזה",
+    coachYou: "את/ה",
+    coachOlder: "להציג הודעות ישנות יותר",
     coachPartOf: "אני חלק מהצ'אט הזה",
     coachGateHint:
       "זה לצ'אטים שבהם השתתפתם בעצמכם. כשיודעים מי אתם, ה-AI יכול לענות מהצד שלכם.",
@@ -1875,6 +2197,20 @@ export default {
     ctaTitle: "מוכנים לראות את הצ'אט שלכם דרך עיניו של ה-AI?",
     ctaButton: "העלו את הצ'אט שלכם",
     ctaNote: "פרטיות מובנית · אתם בוחרים איפה ה-AI רץ",
+    ask_newyear: "צרו החלטות לשנה החדשה לקשר שלכם",
+    prompt_newyear:
+      "אילו החלטות לשנה החדשה הצ'אט שלנו צריך? בדוק: האם עונים לפניות, איך מקבלים חדשות טובות, מי מתחיל, תוכניות שלא קרו, חיכוך שחוזר, תודה ותמיכה, הרגעים הכי טובים, מטרות שהוזכרו. הצע החלטות לכל אחד מאיתנו ולשנינו יחד.",
+    suggest_newyear_1: "מה תכננו השנה ואף פעם לא עשינו?",
+    suggest_newyear_2: "מתי הרגשנו הכי קרובים השנה?",
+    suggest_newyear_3: "מה כדאי שנשאיר מאחור השנה?",
+    sampleSeasonal:
+      "השאלה הזו דורשת את הצ'אט שלכם: הקריאות של הדוגמה הוכנו עבור השאלות האחרות.",
+    proOnlyTag: "רק עם PRO · קריאה מלאה",
+    proOnlyNote:
+      "הקריאה לשנה החדשה היא חלק מ-Pro. לשאלה הזו אין תצוגה מקדימה חינמית.",
+    proOnlyButton: "פתחו עם Pro",
+    resolutionsTogether: "יחד",
+    error_pro_only: "השאלה הזו היא חלק מ-Pro.",
   },
   toolsInactivity: {
     breadcrumbHome: "WhatsAnalyze",
@@ -1890,7 +2226,7 @@ export default {
     heroTitle: "מי כתב אחרון? מעקב אי-פעילות ופערים",
     heroSubtitle:
       "גלו מי שלח את ההודעה האחרונה, חשבו כמה זמן השיחה שקטה, מדדו זמני תגובה וזהו פערי שתיקה היסטוריים בשיחה.",
-    heroNote: "100% בצד הלקוח · בלי העלאה לשרת · חינמי וקוד פתוח",
+    heroNote: "חינם · בלי חשבון",
     reportEyebrow: "תובנות שיחה בזמן אמת",
     reportTitle: "דוח אי-פעילות בשיחה",
     reportText: "מחושב ישירות מחותמות הזמן שלכם, בזיכרון המקומי של הדפדפן.",
@@ -1982,6 +2318,99 @@ export default {
     hookCard4Text:
       "הפכו את הצ'אט שלכם לסקירה רטרוספקטיבית בסגנון סטוריז של Instagram, לשיתוף עם חברים.",
   },
+  situationNewYear: {
+    navLabel: "החלטות לשנה החדשה",
+    seoTitle: "החלטות לשנה החדשה {year} מתוך הצ'אט שלכם | WhatsAnalyze",
+    seoDescription:
+      "תנו ל-AI לקרוא את צ'אט הוואטסאפ שלכם ולרשום החלטות לשנה החדשה לכל אחד מכם ולשניכם יחד: מטרות אישיות ומטרות לקשר. עם Pro, אנונימי עבור ה-AI.",
+    ogTitle: "צרו החלטות לשנה החדשה לקשר שלכם",
+    ogDescription:
+      "שבע שאלות ממחקר על מערכות יחסים, עם תשובות מהצ'אט שלכם ורשימת החלטות לכל אחד מכם ולשניכם יחד.",
+    heroTitle: "צרו החלטות לשנה החדשה לקשר שלכם",
+    heroSubtitle:
+      "ה-AI קורא את הצ'אט שלכם לפי שבעה דברים ששומרים על קשר או חברות טובים, ואז רושם החלטות לכל אחד מכם ולשניכם יחד: מטרות אישיות ממה שאתם מדברים עליו, ומטרות לאופן שבו אתם מתייחסים זה לזה.",
+    heroNote:
+      "עם Pro · על שניכם, כדי שתוכלו לשלוח · ה-AI מקבל רק קטעים אנונימיים",
+    continueButton: "גלו את ההחלטות שלנו",
+    exportGuide: "איך מייצאים צ'אט מ-WhatsApp?",
+    checksEyebrow: "מה ה-AI בודק",
+    checksTitle: "שבע שאלות, עם תשובות מהצ'אט שלכם",
+    checksText:
+      "כל אחת מגיעה ממחקר על מערכות יחסים או מסיכום שנה קלאסי, וכל אחת היא משהו שצ'אט באמת מראה. ה-AI מחפש אותה, ואז משאיר לכם שאלה למחשבה.",
+    asksYou: "ואז הוא שואל אתכם",
+    check1Title: "האם עונים לפניות?",
+    check1Text:
+      "כשאחד מכם משתף משהו או מבקש תשומת לב, האם השני מגיב? זוגות שנענים לפניות הקטנות האלה נשארים יחד הרבה יותר (גוטמן).",
+    check1Ask: "אילו הודעות של הצד השני השארתי בלי מענה השנה?",
+    check2Title: "איך מקבלים חדשות טובות?",
+    check2Text:
+      "כשמקבלים את החדשות הטובות של השני בעניין אמיתי, זה בונה קרבה, מעבר לתמיכה בזמנים קשים (גייבל ורייס).",
+    check2Ask: "כשהצד השני שיתף משהו נהדר, שאלתי עוד על זה?",
+    check3Title: "מי פותח?",
+    check3Text: "מי פותח את השיחות, והאם האיזון הזה השתנה במהלך השנה.",
+    check3Ask: "האם כדאי שאפתח את השיחה בעצמי לעתים קרובות יותר?",
+    check4Title: "תוכניות שלא קרו",
+    check4Text:
+      "“אנחנו חייבים פעם…”: הטיולים, השיחות והמפגשים שדיברתם עליהם ולא עשיתם.",
+    check4Ask: "אילו מהם אנחנו באמת רוצים לעשות בשנה הבאה?",
+    check5Title: "מה שחוזר שוב ושוב",
+    check5Text: "נושא שהופך לחיכוך שוב ושוב שווה החלטה משלו.",
+    check5Ask: "מה נעשה אחרת בפעם הבאה שזה יעלה?",
+    check6Title: "תודה ותמיכה",
+    check6Text: "כמה פעמים אתם מודים ומחמיאים זה לזה, ומי היה שם ברגעים הקשים.",
+    check6Ask: "על מה אני רוצה להודות לצד השני לפני שהשנה נגמרת?",
+    check7Title: "הרגעים הכי טובים",
+    check7Text:
+      "מתי צחקתם הכי הרבה והרגשתם הכי קרובים: את מה שעובד שווה לעשות יותר.",
+    check7Ask: "איך נביא עוד רגעים כאלה בשנה הבאה?",
+    exampleEyebrow: "דוגמה",
+    exampleTitle: "איך נראית קריאה",
+    exampleText:
+      "צ'אט מומצא בעיצוב האמיתי: החלטות לכל אחד מכם ולשניכם יחד, כל אחת ממשהו שהצ'אט מראה.",
+    exampleAnswer:
+      "הצ'אט שלכם חם ומלא בדיחות, אבל תוכניות כל הזמן נדחות. ארבע החלטות לשנה הבאה: במה תתחילו?",
+    exampleVibe: "הרבה צחוק, יותר מדי תוכניות שנדחו",
+    exampleSummary:
+      "שני אנשים שברור שנהנים זה מזה, עונים מהר ומתבדחים הרבה, ושדיברו על אותו טיול סוף שבוע שש פעמים בלי להזמין אותו.",
+    exampleResolution1Title: "להירשם לחצי מרתון",
+    exampleResolution1Text:
+      "Mia הזכירה את זה באפריל, במאי ובספטמבר. ההרשמה נפתחת בינואר.",
+    exampleResolution2Title: "לכתוב ראשון ערב אחד בשבוע",
+    exampleResolution2Text:
+      "בסתיו בעיקר Mia פתחה את השיחות. ערב אחד בשבוע, Sam פותח.",
+    exampleResolution3Title: "להזמין את סוף השבוע באגם",
+    exampleResolution3Text:
+      "זה עלה שש פעמים בין מרץ לאוקטובר. בחרו תאריך בינואר.",
+    exampleBadge: "דוגמה בדויה",
+    faqTitle: "שאלות על בדיקת השנה החדשה",
+    faq1Q: "איך ה-AI מוצא החלטות בצ'אט?",
+    faq1A:
+      "הוא קורא את הצ'אט לפי שבע הנקודות שלמעלה ורושם החלטות לכל אחד מכם ולשניכם יחד: מטרות אישיות שאתם מזכירים בצ'אט, ומטרות לאופן שבו אתם מתייחסים זה לזה. כל אחת באה ממשהו שהצ'אט מראה. אם הצ'אט לא מראה מספיק, הוא אומר את זה במקום לנחש.",
+    faq2Q: "אפשר לשלוח את התוצאה לצד השני?",
+    faq2A:
+      "כן, בצ'אט בין שני אנשים. הקריאה כתובה על שניכם, בשמותיכם, ולא מכוונת לצד אחד, כך שאפשר לשלוח אותה לצד השני ב-WhatsApp.",
+    faq3Q: "זה עובד גם עם חברים ומשפחה?",
+    faq3A:
+      "כן. שבע הבדיקות מתאימות לכל צ'אט: בן או בת זוג, חבר או חברה הכי טובים, הורה או אח, וגם צ'אטים קבוצתיים.",
+    faq4Q: "האם הצ'אט שלי מועלה?",
+    faq4A:
+      "הצ'אט נשאר במכשיר שלכם. לצורך הקריאה נשלחים ל-AI בענן רק קטעים אנונימיים (שמות מוחלפים; מספרי טלפון, אימיילים, קישורים ו-IBAN מוסרים), וספק ה-AI שלנו לא מתאמן עליהם.",
+    faq5Q: "זה בחינם?",
+    faq5A:
+      "לא: הקריאה לשנה החדשה היא חלק מ-Pro ({price} לחודש) ומ-Ultra. הסטטיסטיקות של הצ'אט נשארות בחינם, וכך גם התצוגה המקדימה החינמית לשאר שאלות ה-AI.",
+    ctaTitle: "התחילו את השנה החדשה במבט לאחור, יחד",
+    ctaButton: "גלו את ההחלטות שלנו",
+    ctaNote: "עם Pro · על שניכם · אנונימי עבור ה-AI",
+    exampleResolution4Title: "לשאול עוד שאלה אחת",
+    exampleResolution4Text:
+      'חדשות טובות קיבלו לא פעם רק "יפה!" מהיר. שאלת המשך אחת הופכת את זה לשיחה.',
+    privacy2Title: "הסטטיסטיקות נשארות כאן",
+    privacy2Text:
+      "הגרפים והמספרים מחושבים בדפדפן שלכם. שום דבר ממה שהם קוראים לא יוצא מהמכשיר.",
+    privacy3Title: "אנונימי עבור ה-AI",
+    privacy3Text:
+      "לצורך הקריאה נשלחים ל-AI בענן רק קטעים אנונימיים: שמות מוחלפים; מספרי טלפון, אימיילים, קישורים ו-IBAN מוסרים. ספק ה-AI לא מתאמן עליהם.",
+  },
   situationSameFight: {
     navLabel: "אותו ריב שוב?",
     seoTitle: "אותו ריב שוב ושוב? הבינו את צ'אט ה-WhatsApp שלכם",
@@ -1994,7 +2423,7 @@ export default {
     heroTitle: "למה אנחנו ממשיכים לריב על אותו דבר?",
     heroSubtitle:
       "גררו לכאן את צ'אט ה-WhatsApp שלכם, וה-AI עונה על שאלה אחת: איך אפשר לתקשר טוב יותר? הוא מצביע על רגעים מההודעות שלכם ומציע מה שניכם יכולים לנסות, בלי להכריע מי צודק.",
-    heroNote: "חינם על המכשיר · בלי חשבון · ה-AI בענן רואה רק קטעים אנונימיים",
+    heroNote: "AI חינמי במכשיר שלכם · ה-AI בענן מקבל רק קטעים אנונימיים",
     continueButton: "המשך עם הצ'אט הזה",
     exportGuide: "איך מייצאים צ'אט מ-WhatsApp?",
     showEyebrow: "מה הצ'אט שלכם יכול להראות",
@@ -2103,17 +2532,16 @@ export default {
   },
   pageNameInactivity: "מעקב אי-פעילות וההודעה האחרונה ב-WhatsApp",
   toolsMessageCounter: {
-    seoTitle: "ספירת הודעות ושורות ב-WhatsApp – WhatsAnalyze",
+    seoTitle: "מונה הודעות וסטטיסטיקות צ'אט ל-WhatsApp – WhatsAnalyze",
     seoDescription:
-      "ספרו את סך ההודעות, השורות והתווים בצ'אט ה-WhatsApp שלכם. בדקו חלקי דיבור וימי שיא בשיחה, 100% בפרטיות בדפדפן שלכם.",
-    ogTitle: "ספירת הודעות ושורות ב-WhatsApp – WhatsAnalyze",
+      "סטטיסטיקות WhatsApp בחינם: הודעות לכל אדם, החלק של כל אחד, הודעות ביום, שורות והיום הפעיל ביותר. נספר בדפדפן, בלי להעלות דבר.",
+    ogTitle: "מונה הודעות וסטטיסטיקות צ'אט ל-WhatsApp – WhatsAnalyze",
     ogDescription:
-      "מונה הודעות ושורות מהיר ופרטי 100% ל-WhatsApp. גלו מי כותב יותר ואת ימי השיא בכל הזמנים בצ'אט שלכם.",
+      "סטטיסטיקות WhatsApp בחינם: הודעות לכל אדם, החלק של כל אחד, הודעות ביום, שורות והיום הפעיל ביותר. נספר בדפדפן, בלי להעלות דבר.",
     heroEyebrow: "כלי WhatsApp חינמי",
     heroTitle: "מונה הודעות ושורות ב-WhatsApp",
-    heroSubtitle:
-      "גלו את נפח ההודעות הכולל, מספר השורות, התפלגות התווים, וראו מי כותב הכי הרבה בשיחות שלכם.",
-    heroNote: "100% בצד הלקוח · בלי העלאה לשרת · חינמי וקוד פתוח",
+    heroSubtitle: "ראו מי כותב הכי הרבה ומתי.",
+    heroNote: "חינם · בלי חשבון",
     reportEyebrow: "מדדי צ'אט בזמן אמת",
     reportTitle: "נפח הודעות והתפלגות שורות",
     reportText:
@@ -2177,9 +2605,8 @@ export default {
       "האם תמיד אני זה שכותב ראשון? ראו מי פותח את שיחות ה-WhatsApp שלכם וכמה מהר כל אחד מכם עונה, זה לצד זה. חינם, ונספר במכשיר שלכם.",
     heroEyebrow: "מי פותח את השיחה",
     heroTitle: "תמיד זה שכותב ראשון?",
-    heroSubtitle:
-      "כשנדמה שכל שיחה מתחילה איתכם, הצ'אט יכול להראות איך זה באמת מתנהל: מי פותח, וכמה מהר כל אחד מכם עונה. זה לצד זה, נספר במכשיר שלכם.",
-    heroNote: "חינם · בלי חשבון · המספרים לעולם לא יוצאים מהמכשיר שלכם",
+    heroSubtitle: "השוו כמה מהר כל אחד מכם עונה.",
+    heroNote: "חינם · בלי חשבון",
     offerLabel: "שאלו מי משקיע יותר מאמץ בצ'אט שלכם עם {name}",
     resultsEyebrow: "הצ'אט שלכם במספרים",
     resultsTitle: "מי פותח, וכמה מהר כל אחד עונה",
@@ -2298,9 +2725,8 @@ export default {
       "נתחו מספר מילים, אוצר מילים ייחודי והמילים הנפוצות ביותר בצ'אטים שלכם ב-WhatsApp, בלי להעלות נתונים.",
     heroEyebrow: "כלי חינמי ל-WhatsApp",
     heroTitle: "מונה מילים ואוצר מילים ל-WhatsApp",
-    heroSubtitle:
-      "נתחו את סך המילים, עושר אוצר המילים הייחודי, ההודעות הארוכות ביותר והמילים האופייניות שמגדירות את השיחות שלכם.",
-    heroNote: "100% בצד הלקוח · בלי העלאה לשרת · חינמי וקוד פתוח",
+    heroSubtitle: "ראו כמה מילים שונות אתם משתמשים ואילו חוזרות הכי הרבה.",
+    heroNote: "חינם · בלי חשבון",
     reportEyebrow: "מדדי אוצר מילים",
     reportTitle: "ניתוח אוצר המילים והמילים בצ'אט",
     reportText: "מחושב ישירות מהשיחה שלכם, בזיכרון המקומי של הדפדפן.",
@@ -2368,7 +2794,7 @@ export default {
     heroTitle: "האם הם מאבדים עניין?",
     heroSubtitle:
       "תשובות איטיות יותר, פחות הודעות, שתיקות ארוכות יותר: קל לחשוש מהגרוע ביותר. חותמות הזמן של הצ'אט עצמו מראות מה השתנה בפועל, ומתי, כדי שתוכלו להסתכל על זה בשקט לפני שמסיקים מסקנות.",
-    heroNote: "חינמי · בלי חשבון · המספרים מחושבים במכשיר שלכם",
+    heroNote: "חינם · בלי חשבון",
     offerLabel: "שאלו את ה-AI על הצ'אט שלכם עם {name}",
     resultEyebrow: "הצ'אט שלכם",
     resultTitle: "מה הצ'אט שלכם מראה",
@@ -2492,9 +2918,8 @@ export default {
       "גלו את שעות השיא בשיחות שלכם ב-WhatsApp ואת חלוקת ההודעות בין יום ללילה, בלי להעלות נתונים.",
     heroEyebrow: "כלי חינמי ל-WhatsApp",
     heroTitle: "שעות השיא בצ'אטים של WhatsApp ומפת חום של 24 שעות",
-    heroSubtitle:
-      "גלו מתי השיחות שלכם מתעוררות לחיים לאורך 24 שעות ביום. השוו בין דפוסי ההודעות ביום לדפוסים בלילה.",
-    heroNote: "100% בצד הלקוח · בלי העלאה לשרת · חינמי וקוד פתוח",
+    heroSubtitle: "מצאו את השעות העמוסות שלכם וראו כמה אתם כותבים בלילה.",
+    heroNote: "חינם · בלי חשבון",
     reportEyebrow: "מדדי פעילות",
     reportTitle: "דוח פעילות של 24 שעות ומפת חום",
     reportText:
@@ -2554,129 +2979,73 @@ export default {
       "WhatsAnalyze הוא פרויקט עצמאי וקוד פתוח. הוא אינו קשור ל-WhatsApp או ל-Meta, ואינו מאושר או מיוזם על ידיהן.",
   },
   situationWhatToReply: {
+    exampleCtaButton: "להעלות את כל הצ'אט",
+    exampleStart: "לקבל תשובה עכשיו",
+    forLabel: "ממי ההודעה?",
+    for_partner: "בן/בת זוג",
+    for_friend: "חבר/ה",
+    for_family: "משפחה",
+    for_work: "עבודה",
+    for_other: "אחר",
+    exampleWholeChat: "עם כל הצ׳אט",
+    againText:
+      "התשובה הזו הכירה רק הודעה אחת. עם כל הצ׳אט היא יודעת מה קרה ביניכם ואיך את/ה כותב/ת בדרך כלל.",
+    wholeChat1: "מדויקת יותר: יודעת מה קרה ביניכם",
+    wholeChat2: "בסגנון שלכם: כותבת כמו שאתם כותבים בדרך כלל",
+    wholeChat3: "מתאימה יותר: יודעת איך הצד השני מגיב",
+    upsellTitle: "להעלות במקום זה את כל הצ'אט?",
+    upsellYes: "כן, להעלות את הצ'אט",
+    upsellNo: "לא, רק ההודעה הזו",
+    pastePro: "עוד תשובות עם Pro",
+    pasteAgain: "גרסה אחרת",
+    pasteCopied: "הועתק ✓",
+    pasteCopy: "העתקה",
+    pasteDraftToggle: "כבר יש לי טיוטה",
+    pasteMessageLabel: "ההודעה (או ההודעות) שקיבלתם",
+    pasteMessagePlaceholder: "הדביקו כאן את ההודעה",
+    pasteDraftLabel: "הטיוטה שלכם (לא חובה)",
+    pasteDraftPlaceholder: "מה שתרצו לומר, בערך",
+    pasteButton: "הציעו לי תשובה",
+    mode_paste: "להדביק הודעה",
+    mode_chat: "כל הצ׳אט",
+    chatMessages: "{n} הודעות",
+    chatChange: "לשנות",
+    pasteThinking: "כותבים תשובה…",
+    pasteNote:
+      "שמות השולחים, מספרים, מיילים וקישורים מוסרים קודם. כמה תשובות חינם ביום.",
     navLabel: "מה כדאי לענות?",
-    seoTitle: "מה כדאי לענות? עזרה בתשובה עם AI ל-WhatsApp – WhatsAnalyze",
+    seoTitle: "מה כדאי לענות? הדביקו את ההודעה וקבלו תשובה – WhatsAnalyze",
     seoDescription:
-      "לא בטוחים איך להגיב להודעה הזו, או מה לכתוב בחזרה? AI שקרא את צ'אט ה-WhatsApp שלכם הופך את הטיוטה הגסה שלכם לתשובה רגועה וברורה יותר, בקול שלכם. חינמי במכשירים נתמכים.",
-    ogTitle: "מה כדאי לענות? עזרה עם התשובה שלכם ב-WhatsApp",
+      "הדביקו את ההודעה שקיבלתם וקבלו מיד הצעה לתשובה, בלי לייצא את הצ'אט. הוסיפו טיוטה וה-AI יהפוך אותה לרגועה וברורה יותר. לתשובה שמכירה את כל צ'אט ה-WhatsApp שלכם, העלו את הצ'אט.",
+    ogTitle: "מה כדאי לענות? הדביקו את ההודעה וקבלו תשובה",
     ogDescription:
-      "גררו את הצ'אט שלכם ב-WhatsApp וקבלו עזרה עם התשובה: גרסה רגועה וברורה יותר של מה שאתם רוצים לומר, מ-AI שקרא את הצ'אט שלכם.",
-    heroEyebrow: "עזרה עם תשובה",
+      "הדביקו את ההודעה שקיבלתם וקבלו מיד הצעה לתשובה, בלי לייצא את הצ'אט. הוסיפו טיוטה וה-AI יהפוך אותה לרגועה וברורה יותר. לתשובה שמכירה את כל צ'אט ה-WhatsApp שלכם, העלו את הצ'אט.",
     heroTitle: "מה כדאי לענות?",
-    heroSubtitle:
-      "ההודעה פתוחה ואתם לא יודעים איך לענות. גררו את הצ'אט שלכם, ו-AI שקרא אותו יעזור לכם למצוא את המילים: כתבו מה אתם רוצים לומר וקבלו גרסה רגועה וברורה יותר בקולכם, עם הסבר למה.",
-    heroNote: "חינם על המכשיר שלכם · כמה תשובות ענן חינמיות ביום · יותר עם Pro",
-    continueButton: "קבלו עזרה בתשובה עם הצ'אט הזה",
+    heroSubtitle: "הדביקו את ההודעה וקבלו תשובה שאפשר לשלוח.",
     offerChat: "קבלו עזרה בתשובה ל-{name}",
     offerGroup: "קבלו עזרה בתשובה ב-{name}",
-    exampleEyebrow: "דוגמה",
-    exampleTitle: "איך נראית העזרה",
-    exampleText:
-      "טום סוף סוף כותב חזרה אחרי שבוע שקט. הטיוטה הראשונה של מיה מביעה את רגשותיה, עם דקירה. המאמן שומר על הרגש ומוריד את הדקירה.",
-    exampleBadge: "דוגמה · מיה וטום הם דמויות בדויות",
-    exampleIncoming:
-      "סליחה שנעלמתי השבוע, העבודה הייתה עמוסה. עדיין בסדר לשבת ביום שבת?",
-    exampleDraft: "אה, אז אתה עוד חי. בטח, מה שבא לך.",
-    exampleReply:
-      "כיף לשמוע ממך! באמת התגעגעתי אליך השבוע. יום שבת מתאים לי, באותו מקום כמו תמיד?",
-    exampleWhy:
-      "למה: הטיוטה שלכם אומרת שהרגשתם מחוץ לעניינים, וזה שווה לומר. בצ'אט שלכם, טום נפתח כשאתם מספרים איך אתם מרגישים, בעוד שציניות נוטה להיות מלווה ביום שקט. זה שומר על הטענה שלכם ונותן לו משהו להשיב עליו.",
-    showEyebrow: "מה הצ'אט שלכם יכול להראות",
-    showTitle: "עזרה שיודעת איך שניכם מדברים",
-    showText:
-      "מאמן ה-AI עובד מהצ'אט שלכם, לא מתבנית: קטעים מנוקים מזיהויים, וקריאת ה-AI של הצ'אט נפתחת מתחתיו.",
-    show1Title: "הדרך שבה אתם כותבים",
-    show1Text:
-      "הקריאה מתארת את הטון בצ'אט ואת הדרך שבה כל אחד מכם כותב, כך שהצעה יכולה להישמע כמו הצ'אט שלכם.",
-    show2Title: "הטיוטה שלכם, רגועה וברורה יותר",
-    show2Text:
-      "כתבו מה אתם רוצים לומר. המאמן שומר על מה שאתם מתכוונים ומחזיר אותו רגוע וברור יותר, בקולכם.",
-    show3Title: "הסבר על הסיבה",
-    show3Text:
-      "לכל הצעה מצורפת הערה קצרה על מה השתנה ולמה, עם הפניה לאופן שבו השיחה שלכם בדרך כלל מתנהלת.",
-    show4Title: "שאלות על ההודעה",
-    show4Text:
-      "לא בטוחים מה הודעה מסוימת אומרת? שאלו. המאמן מצביע על רגעים בצ'אט שלכם, והוא בנוי לומר זאת כשהצ'אט לא נותן תשובה.",
-    stepsEyebrow: "איך מגיעים לשם",
-    stepsTitle: "מהצ'אט שלכם לתשובה",
-    step1Title: "גררו את הצ'אט שלכם",
-    step1Text:
-      "ייצאו את הצ'אט מ-WhatsApp בלי מדיה, אחרי שההודעה שאתם רוצים לענות עליה הגיעה, וגררו אותו לכאן למעלה. הוא נקרא בדפדפן שלכם.",
-    step2Title: "קבלו קריאה",
-    step2Text:
-      "המאמן נפתח מתחת לקריאת AI של הצ'אט שלכם. הפעילו אותה בחינם על המכשיר אם הדפדפן מאפשר, או בענן: התצוגה המקדימה החינמית מגיעה עם כמה תשובות מאמן חינמיות ביום, ו-Pro נותן יותר.",
-    step3Title: "שאלו, או נסחו את התשובה שלכם",
-    step3Text:
-      "מתחת לקריאה, בחרו “{reply}”, כתבו מה תרצו לומר וקבלו גרסה רגועה וברורה יותר. או בחרו “{ask}” כדי לדבר על ההודעה קודם.",
-    plansTitle: "מה חינם, ומה דורש Pro",
-    plan1Title: "על המכשיר שלכם: חינם",
-    plan1Text:
-      "הקריאה והמאמן רצים בדפדפן שלכם אחרי הורדה חד-פעמית של המודל, ושום דבר לא יוצא מהמכשיר. נדרש WebGPU: מחשב עדכני, רוב טלפוני ה-Android העדכניים עם Chrome, או iPhone עם iOS 26 ומעלה. המודל קטן, ולכן התשובות שלו פשוטות יותר.",
-    plan2Title: "תצוגה מקדימה חינמית בענן",
-    plan2Text:
-      "טעימה מהקריאה של AI חזק יותר, שנעשית מקטעים מנוקים מזיהויים, בתוספת כמה תשובות מאמן חינמיות ביום.",
-    plan3Title: "Pro: {price} לחודש",
-    plan3Text:
-      "הקריאה המלאה בענן והמאמן בענן, בכל טלפון. כל הודעה למאמן משתמשת באחד הניתוחים בענן של היום.",
-    ownWordsEyebrow: "המילים שלכם",
-    ownWordsTitle: "שלחו בלשון שלכם",
-    ownWordsText:
-      "הצעה היא נקודת התחלה, לא תסריט. אנשים מרגישים כשהודעה לא נשמעת כמו האדם ששלח אותה, ותשובה שנשמעת ככתובה במכונה עלולה להתקבל אחרת. שמרו על מה שעוזר, שנו מה שלא, ושלחו כפי שהייתם אומרים את זה.",
-    limitsEyebrow: "מגבלות כנות",
-    limitsTitle: "מה הוא לא יכול לעשות",
-    limit1Title: "דפוסים, לא פסקי דין",
-    limit1Text:
-      "המאמן יכול לומר איך השיחה שלכם בדרך כלל מתנהלת. הוא לא יכול לדעת מה האדם השני מרגיש, או מה הוא יעשה הלאה.",
-    limit2Title: "רק מה שנכתב",
-    limit2Text:
-      "ה-AI קורא קטעים מכל רחבי הצ'אט, ותמיד כולל את ההודעות האחרונות. הודעות קוליות, תמונות וסטיקרים לא נקראים, והמודל שעל המכשיר קורא פחות ממודל הענן.",
-    limit3Title: "צ'אט קצר אומר מעט",
-    limit3Text:
-      "עם רק כמה הודעות אין הרבה על מה להסתמך, וההצעות מתקרבות יותר לעצות כלליות.",
-    limit4Title: "ה-AI טועה לפעמים",
-    limit4Text:
-      "הוא עשוי לפספס ציניות, בדיחות פנימיות או דברים שקרו מחוץ לצ'אט. אתם מכירים את המצב שלכם הכי טוב.",
-    privacyEyebrow: "פרטיות כברירת מחדל",
-    privacyTitle: "הצ'אט שלכם נשאר שלכם",
-    privacyText:
-      "ייצוא צ'אט מכיל גם את ההודעות של האדם השני, ולכן מטפלים בו בזהירות.",
-    privacy1Title: "נשמר רק במכשיר הזה",
-    privacy1Text:
-      "הצ'אט נשמר בדפדפן הזה כדי שתוכלו לחזור אליו, אף פעם לא בשרתים שלנו. לא רוצים את זה? בחרו “{dontKeep}” מתחת לתיבת ההעלאה.",
-    privacy2Title: "ה-AI שעל המכשיר נשאר על המכשיר",
-    privacy2Text:
-      "עם ה-AI החינמי שעל המכשיר, הצ'אט שלכם, הקריאה שלו וכל מה שאתם כותבים למאמן לעולם לא יוצאים מהמכשיר.",
-    privacy3Title: "מנוקה מזיהויים לענן",
-    privacy3Text:
-      "ה-AI בענן מקבל רק קטעים מנוקים מזיהויים וכל מה שאתם כותבים למאמן: השמות בצ'אט מוחלפים, ומספרי טלפון, אימיילים, קישורים ו-IBAN מוסרים. ספק ה-AI לא מאמן עליהם.",
-    supportEyebrow: "כשזה רציני",
-    supportTitle: "יש הודעות שדורשות יותר מתשובה טובה",
-    supportText:
-      "אם הצ'אט או השאלה שלכם מצביעים על התעללות, איומים או פגיעה עצמית, המאמן לא כותב תשובה. במקום זה הוא מציג משאבי תמיכה. הוא לא תופס הכול, ולכן אם אתם מרגישים לא בטוחים, פנו עכשיו.",
-    supportDevice:
-      "במכשיר משותף, בחרו “{dontKeep}” מתחת לתיבת ההעלאה כדי שהצ'אט לא יישמר בדפדפן הזה. אפשר לשכוח צ'אט שמור בכל רגע מ-“{saved}”.",
+    exampleBadge: "דוגמאות · כל האנשים בדויים",
+    exampleHeading: "כך יכולה להיראות תשובה",
+    exampleReplyLabel: "תשובה מוצעת",
     faqTitle: "שאלות על קבלת עזרה בתשובה",
-    faq1Q: "האם AI יכול לומר לי מה לענות?",
+    privacyLine: "הצ׳אט נקרא בדפדפן שלכם ונשמר רק במכשיר הזה.",
+    faq1Q: "מה לענות להודעה? AI יכול לעזור?",
     faq1A:
-      "הוא יכול לעזור להגיע לשם. כתבו גרסה גסה של מה שאתם רוצים לומר, והמאמן מחזיר אותה רגועה וברורה יותר, בקולכם ובטון הרגיל של הצ'אט, עם הערה קצרה על מה השתנה. או שאלו אותו קודם על ההודעה. התשובה נשארת שלכם: שנו כל מה שלא נשמע כמוכם לפני השליחה.",
-    faq2Q: "האם זה חינמי?",
+      "כן. הדביקו את ההודעה שקיבלתם וקבלו תשובה מוכנה לשליחה, עם הסבר קצר. הוסיפו טיוטה, והיא תחזור רגועה וברורה יותר.",
+    faq2Q: "זה בחינם?",
     faq2A:
-      "כן. על המכשיר שלכם, הקריאה והמאמן רצים בחינם בדפדפן, אם הוא תומך ב-WebGPU. בענן, התצוגה המקדימה החינמית מציגה חלק מקריאה ומגיעה עם כמה תשובות מאמן חינמיות ביום, בכל טלפון. עם Pro ({price} לחודש) מקבלים את הקריאה המלאה ועוד תשובות מאמן בכל יום.",
-    faq3Q: "האם ה-AI רואה את ההודעה שזה עתה הגיעה?",
+      "כן: כמה תשובות להודעה מודבקת בחינם בכל יום, וגם כמה תשובות מכל הצ׳אט. Pro‏ ({price} לחודש) נותן יותר.",
+    faq3Q: "ההודעה או הצ׳אט שלי מועלים?",
     faq3A:
-      "רק אם היא נמצאת בייצוא שלכם, לכן ייצאו את הצ'אט אחרי שההודעה הגיעה. ה-AI קורא קטעים מכל הצ'אט ותמיד כולל את ההודעות האחרונות ביותר. אם שמרתם את הצ'אט לפני שההודעה הגיעה, ייצאו אותו שוב. אפשר גם להדביק את ההודעה בשאלה שלכם.",
-    faq4Q: "האם הצ'אט שלי מועלה?",
+      "בהדבקה נשלחות רק ההודעה והטיוטה, ולפני כן מוסרים שמות השולחים, מספרים, אימיילים וקישורים. צ׳אט שלם נקרא בדפדפן, ול־AI בענן נשלחים רק קטעים מוסתרי זהות; הספק לא מתאמן עליהם. כדי לא לשמור אותו במכשיר, בחרו “{dontKeep}” ב“{chat}”.",
+    faq4Q: "ומה אם ההודעה על משהו רציני?",
     faq4A:
-      "הצ'אט נקרא בדפדפן שלכם ונשמר רק במכשיר הזה, וזה ניתן לביטול. עם ה-AI שעל המכשיר, שום דבר לא יוצא מהמכשיר. עם ה-AI בענן, נשלחים רק קטעים מנוקים מזיהויים וכל מה שכתבתם למאמן: השמות בצ'אט מוחלפים, ומספרי טלפון, אימיילים, קישורים ו-IBAN מוסרים. ספק ה-AI לא מאמן עליהם.",
-    faq5Q: "האם המאמן יזכור את השיחה שלנו?",
+      "אם הודעה או הטיוטה שלכם מצביעות על התעללות, איומים או פגיעה עצמית, לא נכתבת תשובה. {support}",
+    faq5Q: "צריך לייצא את הצ׳אט?",
     faq5A:
-      "אם הצ'אט שמור במכשיר הזה, השיחה נשמרת יחד עם הקריאה שאחריה, כך שהיא עדיין שם כשחוזרים. שכחו את הצ'אט, והשיחה נמחקת איתו.",
-    faq6Q: "מה אם ההודעה עוסקת במשהו רציני?",
-    faq6A:
-      "אם הצ'אט או השאלה שלכם מצביעים על התעללות, איומים או פגיעה עצמית, המאמן לא כותב תשובה; במקום זה הוא מציג משאבי תמיכה. אם אתם או מישהו אחר בסכנה, התקשרו עכשיו למספר החירום המקומי שלכם.",
+      "לא. הדביקו את ההודעה וקבלו תשובה מיד. העלו את כל הצ׳אט אם אתם רוצים תשובות בסגנון שלכם, שיודעות מה קרה ביניכם.",
     ctaTitle: "מצאו את המילים, ואז הפכו אותן לשלכם",
-    ctaButton: "גררו את הצ'אט שלכם",
-    ctaNote: "נקרא בדפדפן שלכם · נשמר רק במכשיר הזה, אלא אם תגידו לא",
+    ctaButton: "הדביקו הודעה",
     disclaimer:
       "WhatsAnalyze הוא פרויקט עצמאי, שאינו קשור ל-WhatsApp או ל-Meta. ההצעות של המאמן מיועדות להרהור, לא לייעוץ מקצועי.",
   },

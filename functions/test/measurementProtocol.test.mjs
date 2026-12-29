@@ -32,6 +32,17 @@ test("says where checkout started, and first_landing as a user property", () => 
   });
 });
 
+test("says which share first brought the buyer, as user properties", () => {
+  const body = purchase({
+    cameViaShare: "s_link",
+    cameViaShareId: "abcDEF123_-x",
+  });
+  assert.deepEqual(body.user_properties, {
+    came_via_share: { value: "s_link" },
+    came_via_share_id: { value: "abcDEF123_-x" },
+  });
+});
+
 test("leaves out what checkout did not know", () => {
   const body = purchase({});
   assert.equal("source_page" in body.events[0].params, false);

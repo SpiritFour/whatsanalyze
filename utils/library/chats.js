@@ -14,6 +14,7 @@ import {
   unpackMonths,
 } from "./months";
 import { chatTitle, summarize } from "./identity";
+import { mergeMessages } from "./merge";
 import { SYSTEM_AUTHOR } from "~/utils/systemMessages";
 
 export const DAY = 86_400_000;
@@ -243,6 +244,81 @@ export async function saveChat(
       };
 
   return { chat: await writeMessages(chat, stored), isNew: !existing };
+}
+
+/**
+ * The saved chat a newer export continues, and what it would add: for the
+ * question "Update …?" before anything is written. Null when it is a chat of
+ * its own, or one saved as it is (saveChat recognizes that).
+ *
+ * `merged: true` means this very export was added to the chat before: there
+ * is nothing to ask, the chat is shown as it is saved.
+ */
+export async function findUpdate(chats, messages, source = null) {
+  const stored = messages.map(toStored);
+  const summary = summarize(stored);
+  if (!summary.messages || matchSavedChat(chats, summary)) return null;
+
+  const before =
+    source?.sha256 &&
+    chats.find((chat) =>
+      (chat.sources ?? []).some((known) => known.sha256 === source.sha256),
+    );
+  if (before) return { chat: before, merged: true };
+
+  // shortcut: reads every saved chat that ends earlier and shares a person,
+  // which the visitor's own name does with all of them; narrow it by export
+  // name or keep a sample of each chat's messages if uploads get slow.
+  for (const chat of chats) {
+    if (!(summary.lastDate > chat.lastDate)) continue;
+    if (!summary.participants.some((name) => chat.participants.includes(name)))
+      continue;
+    const saved = await readStored(chat.id);
+    const result = saved && mergeMessages(saved.stored, stored);
+    if (result?.added) {
+      const { added, since, renamed } = result;
+      return { chat, added, since, renamed };
+    }
+  }
+  return null;
+}
+
+/**
+ * Add a newer export's messages to a saved chat. The chat keeps its id,
+ * title, "me" and everything kept with it (readings, coach conversations,
+ * pictures: they hang on the id and are not touched), and its saved messages
+ * stay as they are. Messages and record are written in one transaction
+ * (writeMessages). Resolves with the record, how many messages were added and
+ * the whole chat's messages; null when the chat is gone or the export adds
+ * nothing.
+ */
+export async function updateSavedChat(
+  id,
+  { messages, source = null },
+  { now = Date.now() } = {},
+) {
+  const found = await readStored(id);
+  if (!found) return null;
+  const incoming = messages.map(toStored);
+  const result = mergeMessages(found.stored, incoming);
+  if (!result?.added) return null;
+
+  const summary = summarize(result.merged);
+  const chat = await writeMessages(
+    {
+      ...found.chat,
+      ...described(summary, 0),
+      aliases: { ...found.chat.aliases, ...result.renamed },
+      updatedAt: now,
+      lastOpenedAt: now,
+      sources: [
+        ...(found.chat.sources ?? []),
+        ...(source ? [sourceEntry(source, summarize(incoming), now)] : []),
+      ],
+    },
+    result.merged,
+  );
+  return { chat, added: result.added, messages: revive(result.merged) };
 }
 
 /** A chat's messages as stored: dates as numbers, in the export's order. */

@@ -78,14 +78,13 @@ firebase --project $PROJECT functions:secrets:set GA_API_SECRET
 left over from before the move to Stripe. See `docs/firebase-and-payments.md`.
 You can use the `scripts/setup-stripe.sh` file for that. Make sure that there are no whitespaces in the secrets stored. You can access the secret with `firebase --project $PROJECT functions:secrets:access STRIPE_SECRET_KEY`.
 
-## Init mail templates
-Install the extension in the firebase console first:
-![firebase_email_extension.png](docs/firebase_email_extension.png)
+## Mail
+Everything written to the `mail` collection is sent by `sendQueuedMail`
+(`src/sendMail.ts`) as app@whatsanalyze.com through Purelymail, with replies
+going to support@whatsanalyze.com. It needs the mailbox password as a secret,
+once per project:
 ```bash
-firebase login
-# authenticate gcloud
-gcloud auth application-default login
-npm run init:templates:dev
+firebase --project dev functions:secrets:set SMTP_PASSWORD
 ```
 
 # Troubleshooting
@@ -102,10 +101,11 @@ Firebase Cloud Functions for handling Stripe checkout and subscriptions, transla
 ## Quick Start
 
 ### 1. Stripe Local testing
-- stripe login
+- From the repository root, `make functions-local` writes the shared dev
+  secrets and local Stripe webhook secret to `functions/.secret.local` and
+  starts the emulator on the dev project. If a value is missing or Stripe
+  fails, it stops and keeps the previous file.
 - stripe listen --forward-to http://127.0.0.1:5001/whatsanalyze-wrapped/us-central1/stripeWebhook
-  - add "Your webhook signing secret is `whsec_2f7....`" output to `.secret.local` file
-    - `STRIPE_WEBHOOK_SECRET=`whsec_2f7....``
 - stripe trigger checkout.session.completed
 
 ### 2. Stripe dev testing

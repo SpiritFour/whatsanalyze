@@ -1,6 +1,6 @@
 # Agent setup: tools, data and MCP
 
-So that every partner's agent can check its own work the same way and look
+So that every loot goblin's agent can check its own work the same way and look
 at the numbers before changing a money page, without anyone passing keys
 around. The rules for what agents may do with this access are under
 "Guardrails" in CLAUDE.md.
@@ -31,7 +31,7 @@ Firebase project (`whatsanalyze-wrapped`).
 
 There is no key file to share. The service account
 `ga4-reader@whatsanalyze-80665.iam.gserviceaccount.com` can read GA4 and
-Search Console, and each partner borrows a one-hour token from it through
+Search Console, and each loot goblin borrows a one-hour token from it through
 their own Google login. Adrian grants that once per person:
 
 ```bash
@@ -113,7 +113,7 @@ pricing texts, the PDF dialog or the AI analyzer:
    The repo is public, so the PR says in words what you expect, without the
    figures.
 3. On that date, check and add the result to that findings file. If it
-   calls for a decision, propose it to the partners; only they add it to
+   calls for a decision, propose it to the loot goblins; only they add it to
    `decisions/decisions.md`.
 
 Known limits of the numbers:

@@ -69,7 +69,6 @@ export async function bundle() {
     outdir: "/out",
     logLevel: "warning",
     plugins: [tildePlugin],
-    alias: { "@sentry/nuxt": join(HERE, "sentry-stub.js") },
     define: { "process.env.NODE_ENV": '"production"' },
   });
   const files = {};

@@ -1,6 +1,7 @@
 import { HttpsError, onCall } from "firebase-functions/https";
 import { db } from "../firebase";
 import * as logger from "firebase-functions/logger";
+import type { Plan } from "./common";
 
 export interface SubscriptionLookup {
   isValid: boolean;
@@ -8,6 +9,9 @@ export interface SubscriptionLookup {
   expiresAt?: string;
   customerName?: string;
   customerId?: string;
+  plan?: Plan;
+  /** Our own demo account: set by hand in Firestore, no Stripe behind it. */
+  internal?: boolean;
 }
 
 /**
@@ -32,6 +36,7 @@ export async function lookupSubscription(
   }
 
   const data = snapshot.docs[0].data();
+  if (data.refunded) return { isValid: false, message: "refunded" };
   const expiresAt = data.expiresAt?.toDate?.();
 
   // A document without an expiry is one the webhook has not finished
@@ -52,7 +57,18 @@ export async function lookupSubscription(
     expiresAt: expiresAt.toISOString(),
     customerName: data.customerName,
     customerId: data.customerId,
+    // Written by the webhook since Ultra; older documents are all Pro.
+    plan: data.plan === "ultra" ? "ultra" : "pro",
+    internal: data.internal === true,
   };
+}
+
+export interface ActiveSubscription {
+  subscriptionId: string;
+  /** As stored, which is what the login (lookupSubscription) matches. */
+  email: string;
+  expiresAt: Date;
+  plan: Plan;
 }
 
 /**
@@ -65,7 +81,7 @@ export async function lookupSubscription(
  */
 export async function lookupActiveSubscriptionByEmail(
   email: string,
-): Promise<{ subscriptionId: string; expiresAt: Date } | null> {
+): Promise<ActiveSubscription | null> {
   const trimmed = email.trim();
   const forms = [...new Set([trimmed, trimmed.toLowerCase()])];
   const subscriptions = db.collection("subscriptions");
@@ -77,13 +93,19 @@ export async function lookupActiveSubscriptionByEmail(
     subscriptions.where("email", "in", forms).limit(20).get(),
   ]);
   const now = new Date();
-  let best: { subscriptionId: string; expiresAt: Date } | null = null;
+  let best: ActiveSubscription | null = null;
   for (const doc of [...byLower.docs, ...byTyped.docs]) {
     const data = doc.data();
     const expiresAt: Date | undefined = data.expiresAt?.toDate?.();
-    if (!expiresAt || expiresAt <= now || !data.subscriptionId) continue;
+    if (data.refunded || !expiresAt || expiresAt <= now || !data.subscriptionId)
+      continue;
     if (!best || expiresAt > best.expiresAt) {
-      best = { subscriptionId: data.subscriptionId, expiresAt };
+      best = {
+        subscriptionId: data.subscriptionId,
+        email: data.email,
+        expiresAt,
+        plan: data.plan === "ultra" ? "ultra" : "pro",
+      };
     }
   }
   return best;

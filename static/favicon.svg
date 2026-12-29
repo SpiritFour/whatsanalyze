@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+  <style>
+    /* At 16px, align each square to one pixel with a one-pixel gap. */
+    @media (max-width: 16px) {
+      path { transform: translate(-.75px, -.75px); shape-rendering: crispEdges; }
+    }
+  </style>
+  <rect width="24" height="24" fill="white"/>
+  <rect x=".5" y=".5" width="23" height="23"/>
+  <path fill="white" d="M5 10h2v2H5z M5 13h2v2H5z M5 16h2v2H5z M5 19h2v2H5z
+    M8 16h2v2H8z M8 19h2v2H8z
+    M11 7h2v2H11z M11 10h2v2H11z M11 13h2v2H11z M11 16h2v2H11z M11 19h2v2H11z
+    M14 13h2v2H14z M14 16h2v2H14z M14 19h2v2H14z
+    M17 10h2v2H17z M17 13h2v2H17z M17 16h2v2H17z M17 19h2v2H17z"/>
+</svg>

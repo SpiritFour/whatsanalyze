@@ -92,12 +92,18 @@ const HEBREW_PREFIX = "[ובהכלמש]";
 const namePattern = (name) => {
   const chars = [...name];
   const single = chars.length === 1 && CJK.test(name);
-  const word = single ? WORD_CHAR : SPACED_WORD_CHAR;
   const open = (char) => !single && CJK.test(char);
-  let before = open(chars[0]) ? "" : `(?<!${word})`;
+  // The edge before the name is group 1, matched and put back with "$1"
+  // rather than a lookbehind, which Safari before 16.4 can't even parse.
+  // shortcut: a name that starts and ends with a symbol, written twice with
+  // nothing between ("🌸Ana🌸🌸Ana🌸"), keeps its second copy; fine unless seen.
+  let before = open(chars[0])
+    ? "()"
+    : `(^|[^\\p{L}\\p{N}]${single ? "" : `|[${CJK_CLASS}]`})`;
   if (HEBREW.test(chars[0])) {
-    before = `(?<=(?:^|[^\\p{L}\\p{N}])${HEBREW_PREFIX}{0,2})`;
+    before = `((?:^|[^\\p{L}\\p{N}])${HEBREW_PREFIX}{0,2})`;
   }
+  const word = single ? WORD_CHAR : SPACED_WORD_CHAR;
   const after = open(chars.at(-1)) ? "" : `(?!${word})`;
   return new RegExp(`${before}${name.replace(ESCAPE, "\\$&")}${after}`, "giu");
 };
@@ -145,6 +151,8 @@ const day = (d) => stamp(d).slice(0, 10);
 /**
  * @param {import("~/composables/useChatTool").ChatMessage[]} messages
  * @param {number} maxChars transcript budget
+ * @param {{ ids?: boolean }} [options] `ids`: each transcript line starts
+ *   with its message ID ("[m412] …"), for a reading that cites them
  * @returns {{ digest: import("~/functions/src/ai/insights").ChatDigest,
  *   names: Record<string, string>, anonymize: (text: string) => string,
  *   messages: { t: number, a: string, x: string }[] }}
@@ -157,7 +165,7 @@ const day = (d) => stamp(d).slice(0, 10);
  *   is who starts conversations and the average reply, as the results
  *   page counts them (see sharedCounts).
  */
-export function buildDigest(messages, maxChars) {
+export function buildDigest(messages, maxChars, { ids = false } = {}) {
   const spoken = participantMessages(messages);
   if (!spoken.length) throw new Error("no_messages");
 
@@ -175,7 +183,7 @@ export function buildDigest(messages, maxChars) {
     const a = alias(i);
     names[a] = author;
     aliasOf.set(author, a);
-    replacements.push([namePattern(author), a]);
+    replacements.push([namePattern(author), `$1${a}`]);
     const cjk = CJK.test(author);
     // The full name run together is a handle or a password, never a word:
     // match it anywhere ("janedoe92", "JaneDoeStreet"). In CJK script it is
@@ -187,7 +195,7 @@ export function buildDigest(messages, maxChars) {
     const parts = cjk ? cjkParts(author) : [author.split(/\s+/)[0]];
     for (const part of parts) {
       if (part !== author && usablePart(part)) {
-        firstNames.push([namePattern(part), a]);
+        firstNames.push([namePattern(part), `$1${a}`]);
       }
     }
   });
@@ -231,8 +239,13 @@ export function buildDigest(messages, maxChars) {
       .trim();
     if (!text || m.attachment || MEDIA_PLACEHOLDER.test(text)) continue;
     const x = scrub(text);
-    lines.push(`${stamp(m.date)} ${aliasOf.get(m.author)}: ${x}`);
-    anonymized.push({ t: m.date.getTime(), a: aliasOf.get(m.author), x });
+    const entry = { t: m.date.getTime(), a: aliasOf.get(m.author), x };
+    lines.push(
+      ids
+        ? idLine(entry, anonymized.length)
+        : `${stamp(m.date)} ${aliasOf.get(m.author)}: ${x}`,
+    );
+    anonymized.push(entry);
     sources.push(m);
   }
   if (!lines.length) throw new Error("no_messages");
@@ -254,6 +267,9 @@ export function buildDigest(messages, maxChars) {
     anonymize,
     messages: anonymized,
     sources,
+    // The whole transcript's length: more than a budget, and that budget
+    // reads only part of the chat.
+    chars: lines.join("\n").length,
     counts: sharedCounts(messages, aliasOf),
   };
 }
@@ -311,6 +327,31 @@ export function readerText(anonymize, text, maxChars) {
 }
 
 /**
+ * What earlier readings of this chat found (utils/library/known.js), as a
+ * later request may carry it: each fact through the chat's own `anonymize`
+ * like everything else the reader sends, then as many as fit the limits,
+ * in the order given. Undefined when there is nothing to send.
+ *
+ * @param {(text: string) => string} anonymize from buildDigest
+ * @param {string[] | null | undefined} facts
+ * @param {{ count: number, chars: number, total: number }} limits the
+ *   server's (MAX_KNOWN_* in functions/src/ai/insights.ts)
+ * @returns {string[] | undefined}
+ */
+export function knownFacts(anonymize, facts, { count, chars, total }) {
+  const out = [];
+  let used = 0;
+  for (const fact of facts ?? []) {
+    const line = readerText(anonymize, fact.replace(/\s+/g, " "), chars);
+    if (!line || used + line.length > total) continue;
+    out.push(line);
+    used += line.length;
+    if (out.length === count) break;
+  }
+  return out.length ? out : undefined;
+}
+
+/**
  * Whole conversations from across the chat rather than its first N lines:
  * evenly spaced windows of consecutive messages, the last one always ending
  * on the most recent message.
@@ -350,16 +391,17 @@ export function sample(lines, maxChars) {
 /**
  * Put the real names back wherever the model wrote a placeholder — including
  * where it translated "Person" into the language it was asked to answer in,
- * then with or without a space ("人物A", "사람 A", "אדם A").
+ * then with or without a space ("人物A", "사람 A", "אדם A"). German writes
+ * the possessive without an apostrophe ("Person Bs Entschuldigung"): the
+ * "s" stays, on the name.
  */
 const PLACEHOLDER =
-  /(?:\b(?:Person|Persona|Personne|Pessoa)\s+|(?:人物|パーソン|사람|인물|व्यक्ति|אדם) ?)([A-Z]{1,2})\b/g;
+  /(?:\b(?:Person|Persona|Personne|Pessoa)\s+|(?:人物|パーソン|사람|인물|व्यक्ति|אדם) ?)([A-Z]{1,2})(s?)\b/g;
 
 export function restoreNames(insights, names) {
   const restore = (text) =>
-    text.replace(
-      PLACEHOLDER,
-      (match, label) => names[`Person ${label}`] ?? match,
+    text.replace(PLACEHOLDER, (match, label, s) =>
+      names[`Person ${label}`] ? names[`Person ${label}`] + s : match,
     );
   return JSON.parse(JSON.stringify(insights), (_key, value) =>
     typeof value === "string" ? restore(value) : value,
@@ -409,19 +451,42 @@ export function tidyInsights(insights) {
       })
       .slice(0, max);
   };
-  const items = (list, max) =>
+  const ids = (list) =>
+    Array.isArray(list) ? list.filter((id) => typeof id === "string") : [];
+  const items = (list, max, extra = () => ({})) =>
     unique(
       (list ?? [])
         .map((i) => ({
           title: text(i.title),
           description: text(i.description),
+          cites: ids(i.cites),
+          ...extra(i),
         }))
         .filter((i) => i.description),
       (i) => i.description,
       max,
     );
+  // Highlights stay plain strings; their citations sit beside them.
+  const highlights = unique(
+    (insights.highlights ?? []).map((h, i) => ({
+      text: text(h),
+      cites: ids(insights.highlightCites?.[i]),
+    })),
+    (h) => h.text,
+    3,
+  );
+  const steps = insights.nextSteps;
+  // Fields a reading from before the charts lacks stay out of it.
+  const position = (value) =>
+    Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
+  const { timeline, captions } = insights;
   return {
     answer: text(insights.answer),
+    answerShort: text(insights.answerShort),
+    answerWhy: (insights.answerWhy ?? [])
+      .map((w) => ({ point: text(w?.point), cites: ids(w?.cites) }))
+      .filter((w) => w.point)
+      .slice(0, 4),
     summary: text(insights.summary),
     vibe: text(insights.vibe),
     topics: items(insights.topics, 5),
@@ -431,12 +496,58 @@ export function tidyInsights(insights) {
           name: text(p.name),
           role: text(p.role),
           style: text(p.style),
+          attachment: text(p.attachment) || "none",
+          attachmentLine: text(p.attachmentLine),
+          direct: position(p.direct),
+          planner: position(p.planner),
         }))
         .filter((p) => p.name),
       (p) => p.name,
       8,
     ),
-    dynamics: items(insights.dynamics, 4),
-    highlights: unique((insights.highlights ?? []).map(text), (h) => h, 3),
+    timeline: {
+      periods: (timeline?.periods ?? []).map((p) => ({
+        title: text(p.title),
+        from: text(p.from),
+        to: text(p.to),
+      })),
+      moments: (timeline?.moments ?? [])
+        .map((m) => ({
+          title: text(m.title),
+          cite: text(m.cite),
+          date: text(m.date),
+          tense: !!m.tense,
+        }))
+        .filter((m) => m.title && m.date),
+    },
+    captions: { mood: text(captions?.mood), balance: text(captions?.balance) },
+    dynamics: items(insights.dynamics, 4, (i) => ({
+      badge: typeof i.badge === "string" ? i.badge : "none",
+    })),
+    highlights: highlights.map((h) => h.text),
+    highlightCites: highlights.map((h) => h.cites),
+    nextSteps: {
+      try: text(steps?.try),
+      ask: text(steps?.ask),
+      watch: text(steps?.watch),
+      watchBadge:
+        typeof steps?.watchBadge === "string" ? steps.watchBadge : "none",
+    },
+    // Only the New Year's reading has a list of resolutions.
+    ...(Array.isArray(insights.resolutions)
+      ? {
+          resolutions: unique(
+            insights.resolutions
+              .map((r) => ({
+                who: text(r?.who),
+                title: text(r?.title),
+                description: text(r?.description),
+              }))
+              .filter((r) => r.title),
+            (r) => r.title,
+            8,
+          ),
+        }
+      : {}),
   };
 }

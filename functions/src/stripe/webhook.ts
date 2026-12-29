@@ -2,7 +2,16 @@ import { onRequest } from "firebase-functions/https";
 import { defineBoolean } from "firebase-functions/params";
 import Stripe from "stripe";
 import * as logger from "firebase-functions/logger";
-import { getStripe, stripeSecretKey, stripeWebhookSecret } from "./common";
+import {
+  getStripe,
+  isYearlyPrice,
+  planOfPrice,
+  proPriceId,
+  stripeSecretKey,
+  stripeWebhookSecret,
+  ultraPriceId,
+  type Plan,
+} from "./common";
 import {
   invoiceRevenueMinorUnits,
   sessionRevenueMinorUnits,
@@ -14,9 +23,13 @@ import {
   sendSubscriptionConfirmationEmail,
 } from "../mail";
 import { db } from "../firebase";
+import { paidUntil, periodEnd } from "./paidUntil";
+import { continueMonthly, endWithPeriod } from "./yearThenMonthly";
+import { handleWarning } from "../fraud/warnings";
+import { reconcileRefund } from "../fraud/outcomes";
 import {
   ITEM_FULL_PDF,
-  ITEM_PRO_SUBSCRIPTION,
+  subscriptionItem,
   gaApiSecret,
   invoiceBillingReason,
   sendPurchaseEvent,
@@ -59,9 +72,27 @@ export const stripeWebhook = onRequest(
         signature,
         stripeWebhookSecret.value(),
       );
-    } catch (err: any) {
-      logger.error("Webhook signature verification failed:", err.message);
-      res.status(400).send(`Webhook Error: ${err.message}`);
+    } catch {
+      logger.warn("Webhook signature verification failed");
+      res.status(400).send("Webhook signature verification failed");
+      return;
+    }
+
+    try {
+      if (event.type === "radar.early_fraud_warning.created") {
+        await handleWarning(stripe, event);
+      } else if (
+        event.type === "refund.created" ||
+        event.type === "refund.updated" ||
+        event.type === "refund.failed"
+      ) {
+        if (!event.account && !event.context)
+          await reconcileRefund(stripe, event.data.object, event.livemode);
+      }
+    } catch {
+      // Retry the event without logging Stripe errors or payment identifiers.
+      logger.warn("Could not process Stripe refund or warning");
+      res.status(500).send("Retry event");
       return;
     }
 
@@ -151,6 +182,8 @@ async function reportPurchase({
     contentGroup: metadata?.ga_content_group,
     sourcePage: metadata?.source_page,
     firstLanding: metadata?.first_landing,
+    cameViaShare: metadata?.came_via_share,
+    cameViaShareId: metadata?.came_via_share_id,
     billingReason,
   });
 }
@@ -186,16 +219,13 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
     // collected on it as merchant of record (Managed Payments).
     amountMinorUnits: invoiceRevenueMinorUnits(invoice),
     currency: invoice.currency,
-    item: ITEM_PRO_SUBSCRIPTION,
+    item: subscriptionItem(
+      invoicePlan(invoice),
+      isYearlyPrice(invoicePrice(invoice)),
+    ),
     metadata,
     billingReason: invoiceBillingReason(invoice.billing_reason),
   });
-}
-
-function calculateExpirationDate(): Date {
-  const date = new Date();
-  date.setDate(date.getDate() + 30);
-  return date;
 }
 
 async function getCustomer(
@@ -242,7 +272,8 @@ async function getCustomer(
  * `amount_paid` is the reduced first month while the line's unit amount is
  * what renews — the two are read off the same invoice so they cannot drift
  * apart. If Stripe sends an invoice without line detail we fall back to the
- * undiscounted total and the same 30 days the subscription is stored with.
+ * undiscounted total and the same 30 days the subscription is stored with
+ * (paidUntil.ts).
  */
 function summarizeBilling(invoice: Stripe.Invoice): SubscriptionBilling {
   const line = invoice.lines?.data?.[0];
@@ -253,25 +284,66 @@ function summarizeBilling(invoice: Stripe.Invoice): SubscriptionBilling {
     renewalAmountCents:
       recurringAmount != null ? Number(recurringAmount) : invoice.subtotal,
     currency: invoice.currency,
-    renewsAt:
-      line?.period?.end ??
-      Math.floor(calculateExpirationDate().getTime() / 1000),
+    renewsAt: Math.floor(periodEnd(invoice).getTime() / 1000),
   };
 }
 
-async function persistCustomer(customer: Customer) {
-  // can we do also just an update of fields? so existing fields are not overwritten?
-  await db.collection("subscriptions").doc(customer.id).set({
-    email: customer.email,
-    // For looking a subscriber up by the address however they type it (the
-    // iOS app's unlock, lookupActiveSubscriptionByEmail). Every renewal
-    // rewrites this document, so older ones get it within a month.
-    emailLower: customer.email.trim().toLowerCase(),
-    subscriptionId: customer.subscriptionId,
-    customerId: customer.id,
-    customerName: customer.name,
-    expiresAt: calculateExpirationDate(),
-    createdAt: new Date(),
+/** The price on an invoice's subscription line. */
+function invoicePrice(invoice: Stripe.Invoice): string | undefined {
+  const price = invoice.lines?.data?.[0]?.pricing?.price_details?.price;
+  return typeof price === "string" ? price : price?.id;
+}
+
+const invoicePlan = (invoice: Stripe.Invoice): Plan =>
+  planOfPrice(invoicePrice(invoice));
+
+/**
+ * A Pro subscriber who bought Ultra keeps Pro to the end of the month they
+ * paid for, but it doesn't renew: they'd be paying for both.
+ */
+async function endOtherSubscriptions(customer: Customer) {
+  const stripe = getStripe();
+  const { data } = await stripe.subscriptions.list({
+    customer: customer.id,
+    status: "active",
+  });
+  for (const subscription of data) {
+    if (subscription.id === customer.subscriptionId) continue;
+    if (subscription.cancel_at_period_end) continue;
+    await endWithPeriod(stripe, subscription);
+    logger.info("Ended the subscription Ultra replaces", {
+      customerId: customer.id,
+      subscriptionId: subscription.id,
+    });
+  }
+}
+
+export async function persistCustomer(
+  customer: Customer,
+  plan: Plan,
+  invoice: Stripe.Invoice,
+) {
+  const ref = db.collection("subscriptions").doc(customer.id);
+  return db.runTransaction(async (tx) => {
+    const current = (await tx.get(ref)).data();
+    // Never let an older invoice or a retry reopen a refunded period.
+    // A retry of the current paid invoice can still finish upgrade work.
+    if (current?.invoiceId === invoice.id) return !current?.refunded;
+    if (current && current.invoiceCreated >= invoice.created) return false;
+    tx.set(ref, {
+      invoiceId: invoice.id,
+      invoiceCreated: invoice.created,
+      refunded: false,
+      email: customer.email,
+      emailLower: customer.email.trim().toLowerCase(),
+      subscriptionId: customer.subscriptionId,
+      customerId: customer.id,
+      customerName: customer.name,
+      plan,
+      expiresAt: paidUntil(invoice),
+      createdAt: new Date(),
+    });
+    return true;
   });
 }
 
@@ -287,9 +359,20 @@ export async function handleInvoiceForSubscription(
   const customer = await getCustomer(invoice);
 
   if (customer) {
-    // Persist subscription to Firestore
-    // if the customer was already there, we just overwrite it with a new expriation date
-    await persistCustomer(customer);
+    const plan = invoicePlan(invoice);
+    if (!(await persistCustomer(customer, plan, invoice))) return;
+    if (plan === "ultra" && invoice.billing_reason === "subscription_create") {
+      await endOtherSubscriptions(customer);
+    }
+    const billing = summarizeBilling(invoice);
+    if (isYearlyPrice(invoicePrice(invoice))) {
+      const stripe = getStripe();
+      const monthly = (plan === "ultra" ? ultraPriceId : proPriceId).value();
+      await continueMonthly(stripe, customer.subscriptionId, monthly);
+      // The mail names what is charged next: the month after the year.
+      const { unit_amount } = await stripe.prices.retrieve(monthly);
+      billing.renewalAmountCents = unit_amount ?? billing.renewalAmountCents;
+    }
 
     logger.info("✅ Customer persisted to Firestore", {
       id: customer.id,
@@ -297,10 +380,7 @@ export async function handleInvoiceForSubscription(
     });
     if (sendSubscriptionConfirmationMail) {
       // Send subscription confirmation email
-      await sendSubscriptionConfirmationEmail(
-        customer,
-        summarizeBilling(invoice),
-      );
+      await sendSubscriptionConfirmationEmail(customer, billing);
     }
   } else {
     logger.warn("Was not able to extract customer from invoice.");

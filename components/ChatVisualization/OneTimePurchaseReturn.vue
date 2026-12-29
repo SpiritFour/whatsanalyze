@@ -1,14 +1,24 @@
 <template>
   <div>
     <div v-if="paymentError || showReuploadHint" class="purchase-notice">
-      <v-alert v-if="paymentError" density="compact" type="warning">
+      <p
+        v-if="paymentError"
+        role="alert"
+        class="flex items-start gap-3 rounded bg-[#ffc107] px-4 py-2 text-black/[0.87]"
+      >
+        <AppIcon name="mdi-alert-circle-outline" />
         We could not confirm your payment. If you were charged, please contact
         us and we will sort it out.
-      </v-alert>
-      <v-alert v-else density="compact" type="success">
+      </p>
+      <p
+        v-else
+        role="status"
+        class="flex items-start gap-3 rounded bg-[#00e676] px-4 py-2 text-black/[0.87]"
+      >
+        <AppIcon name="mdi-check-circle-outline" />
         Your full chat PDF is paid for. Upload the chat again to download it —
         it never left your device, so we cannot restore it for you.
-      </v-alert>
+      </p>
     </div>
 
     <!-- Fixed to the screen, not the page: the buyer lands wherever Stripe
@@ -82,7 +92,6 @@
 
 <script>
 import { toRaw } from "vue";
-import { httpsCallable } from "firebase/functions";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { scrollToSettled } from "~/utils/scroll";
@@ -207,11 +216,9 @@ export default {
       }
 
       try {
-        const getCheckoutSession = httpsCallable(
-          this.$functions,
-          "getCheckoutSession",
-        );
-        const res = await getCheckoutSession({ sessionId });
+        const res = await this.$firebase.callFunction("getCheckoutSession", {
+          sessionId,
+        });
         const session = res.data;
 
         if (session?.payment_status !== "paid") {

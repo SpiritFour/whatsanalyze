@@ -18,7 +18,11 @@ import {
   Tooltip,
 } from "chart.js";
 import "chartjs-adapter-date-fns";
-import { chartFontFamily, doughnutCenterText } from "~/utils/chartTheme";
+import {
+  adaptiveInk,
+  chartFontFamily,
+  doughnutCenterText,
+} from "~/utils/chartTheme";
 
 ChartJS.register(
   ArcElement,
@@ -34,6 +38,7 @@ ChartJS.register(
   Title,
   Tooltip,
   doughnutCenterText,
+  adaptiveInk,
 );
 
 // The site's type on the canvas too, so a chart does not fall back to the
@@ -42,3 +47,12 @@ ChartJS.defaults.font.family = chartFontFamily;
 ChartJS.defaults.font.size = 12;
 ChartJS.defaults.color = "rgba(29, 29, 31, 0.68)";
 ChartJS.defaults.borderColor = "rgba(29, 29, 31, 0.07)";
+
+// A dark-mode extension usually follows the system theme. When it flips,
+// repaint so each chart picks its ink again (adaptiveInk).
+if (typeof window !== "undefined" && window.matchMedia) {
+  const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const repaint = () =>
+    Object.values(ChartJS.instances).forEach((chart) => chart.update("none"));
+  if (scheme.addEventListener) scheme.addEventListener("change", repaint);
+}

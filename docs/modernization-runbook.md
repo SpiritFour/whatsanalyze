@@ -127,8 +127,14 @@ Localization is provided by `@nuxtjs/i18n`.
   precache manifest.
 - Analytics scripts are configured through Nuxt Scripts. Application events
   are pushed to `dataLayer` by `utils/gtagValues.js`.
-- Sentry uses `@sentry/nuxt`. Local builds without an auth token warn that no
-  release or source maps will be uploaded; this is expected.
+- Sentry uses `@sentry/nuxt`, started in `plugins/sentry.client.js`. The module
+  only uploads source maps when a `sentry.client.config` file exists, so the
+  "Sentry Release" step in `deployment-live.yml` does it. Events find them
+  through `release`, the commit (`sentryRelease` in `nuxt.config.js`).
+  `utils/sentryEvent.js` redacts share-link keys and drops the errors of
+  scripts that the Google apps on iOS run inside the page. When Vue
+  can't move or remove a node, `utils/domConflict.js` adds `dom.*` tags that
+  tell a translated page from an extension or a bug of ours.
 
 ### Firebase client
 
@@ -260,8 +266,7 @@ nix develop --command firebase deploy --only functions:checksubscriberstatus
 
 The repository declares Node 22 for Functions because Firebase stopped
 accepting Node 18 deployments on October 30, 2025. `checksubscriberstatus`,
-`helloworld`, and `paypalwebhook` all run on Node 22 in production; only the
-`ext-firestore-send-email` extension remains on Node 18.
+`helloworld`, and `paypalwebhook` all run on Node 22 in production.
 
 Deploy individual functions while validating changes:
 

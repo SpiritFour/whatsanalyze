@@ -162,6 +162,17 @@ describe("names in scripts that run words together", () => {
     ).toBe("Banana, Person A! bAna Anas Ana2 Leonardo Person B. Person A");
   });
 
+  test("the edge before a name stays: start, punctuation, repeats", () => {
+    const anonymize = chat("Ana Lima", "Leo");
+    expect(anonymize("Ana: (Leo) ¿Ana? Leo Leo,Leo\nAna-Ana Ana")).toBe(
+      "Person A: (Person B) ¿Person A? Person B Person B,Person B Person A-Person A Person A",
+    );
+    expect(anonymize("Ana Lima")).toBe("Person A");
+    expect(anonymize("xLeo Leox ÄLeo Leoé 2Leo")).toBe(
+      "xLeo Leox ÄLeo Leoé 2Leo",
+    );
+  });
+
   test("a Latin name touching Japanese is replaced, a longer word isn't", () => {
     const anonymize = chat("Ana Lima", "Leo");
     expect(anonymize("Anaさん、Leoの家に行く？Bananaさん")).toBe(
@@ -217,6 +228,20 @@ describe("names in scripts that run words together", () => {
     const anonymize = chat("נועה כהן", "יונתן לוי");
     expect(anonymize("ליונתן, וליונתן ושנועה.\nיונתן? לנועה כהן")).toBe(
       "לPerson B, ולPerson B ושPerson A. Person B? לPerson A",
+    );
+  });
+
+  test("Hebrew: at the start, after punctuation and next to CJK", () => {
+    const anonymize = chat("נועה כהן", "יונתן לוי");
+    expect(anonymize("יונתן,נועה (ליונתן) 健太ויונתן")).toBe(
+      "Person B,Person A (לPerson B) 健太ויונתן",
+    );
+  });
+
+  test("CJK names at the start, after punctuation, next to letters", () => {
+    const anonymize = chat("佐藤 美咲", "林家豪", "愛");
+    expect(anonymize("美咲、家豪!愛。Ken家豪 美咲x 愛x 可愛い")).toBe(
+      "Person A、Person B!Person C。KenPerson B Person Ax 愛x 可愛い",
     );
   });
 
@@ -352,6 +377,32 @@ describe("restoreNames", () => {
     });
   });
 
+  test("keeps a possessive on the name: German without an apostrophe, English with", () => {
+    const names = { "Person A": "Anna", "Person B": "Tom Weber" };
+    expect(
+      restoreNames(
+        {
+          why: "Das greift Person Bs Entschuldigung und Person As Frage auf.",
+          en: "It picks up Person B's apology.",
+        },
+        names,
+      ),
+    ).toEqual({
+      why: "Das greift Tom Webers Entschuldigung und Annas Frage auf.",
+      en: "It picks up Tom Weber's apology.",
+    });
+  });
+
+  test("leaves words that only start like a placeholder alone", () => {
+    const names = { "Person A": "Anna", "Person S": "Sam" };
+    expect(
+      restoreNames(
+        { text: "Person Sam, Person Also, Person Asked, Person Bs" },
+        names,
+      ),
+    ).toEqual({ text: "Person Sam, Person Also, Person Asked, Person Bs" });
+  });
+
   test("also undoes a placeholder the model translated", () => {
     expect(
       restoreNames(
@@ -408,6 +459,22 @@ describe("splitParts", () => {
 });
 
 describe("tidyInsights", () => {
+  it("keeps the New Year's resolutions, tidied, and adds none elsewhere", () => {
+    const tidy = tidyInsights({
+      resolutions: [
+        { who: "Mia", title: " Book the trip ", description: "Six times." },
+        { who: "Mia", title: "Book the trip", description: "Again." },
+        { who: "together", title: "", description: "No title" },
+        { who: "together", title: "Ask more", description: "" },
+      ],
+    });
+    expect(tidy.resolutions).toEqual([
+      { who: "Mia", title: "Book the trip", description: "Six times." },
+      { who: "together", title: "Ask more", description: "" },
+    ]);
+    expect("resolutions" in tidyInsights({})).toBe(false);
+  });
+
   test("drops blanks and repeats, and caps the lists", () => {
     const tidy = tidyInsights({
       answer: "  yes ",
@@ -423,9 +490,29 @@ describe("tidyInsights", () => {
       highlights: ["a", "", "a", "b", "c", "d"],
     });
     expect(tidy.answer).toBe("yes");
-    expect(tidy.topics).toEqual([{ title: "Trip", description: "Lisbon" }]);
+    expect(tidy.topics).toEqual([
+      { title: "Trip", description: "Lisbon", cites: [] },
+    ]);
     expect(tidy.people).toHaveLength(1);
     expect(tidy.dynamics).toEqual([]);
     expect(tidy.highlights).toEqual(["a", "b", "c"]);
+    // A reading from before reasons and steps: none to show.
+    expect(tidy.answerWhy).toEqual([]);
+    expect(tidy.nextSteps.try).toBe("");
+  });
+
+  it("keeps each highlight's citations beside it through the tidying", () => {
+    const tidy = tidyInsights({
+      highlights: ["a", "a", "b"],
+      highlightCites: [["m1"], ["m2"], ["m3", 4]],
+      dynamics: [
+        { title: "x", description: "y", cites: ["m5"], badge: "reply" },
+      ],
+      answerWhy: [{ point: "p", cites: ["m6"] }, { point: " " }],
+    });
+    expect(tidy.highlights).toEqual(["a", "b"]);
+    expect(tidy.highlightCites).toEqual([["m1"], ["m3"]]);
+    expect(tidy.dynamics[0]).toMatchObject({ cites: ["m5"], badge: "reply" });
+    expect(tidy.answerWhy).toEqual([{ point: "p", cites: ["m6"] }]);
   });
 });

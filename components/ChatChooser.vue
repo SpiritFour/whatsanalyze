@@ -1,7 +1,7 @@
 <template>
   <!-- Which chat to open from an export that holds several (Signal writes
        every chat on the phone into one). Mounted once by SiteHeader; a plain
-       overlay like LibraryPanel, since /wrapped has no <v-app>. -->
+       overlay like LibraryPanel. -->
   <Teleport to="body">
     <div
       v-if="chats"
@@ -21,7 +21,7 @@
             :aria-label="t('common.close')"
             @click="pick(null)"
           >
-            <v-icon size="22">mdi-close</v-icon>
+            <AppIcon name="mdi-close" size="22" />
           </button>
         </header>
         <p class="chat-chooser__muted">{{ t("chatChooser.intro") }}</p>
@@ -29,13 +29,15 @@
         <ul class="chat-chooser__list">
           <li v-for="chat in chats" :key="chat.id">
             <button type="button" class="chat-chooser__row" @click="pick(chat)">
-              <v-icon size="22" color="#21a68d">
-                {{
+              <AppIcon
+                :name="
                   chat.isGroup
-                    ? "mdi-account-multiple-outline"
-                    : "mdi-account-outline"
-                }}
-              </v-icon>
+                    ? 'mdi-account-multiple-outline'
+                    : 'mdi-account-outline'
+                "
+                size="22"
+                color="#21a68d"
+              />
               <span class="chat-chooser__name">{{ chat.title }}</span>
               <span class="chat-chooser__muted">
                 {{

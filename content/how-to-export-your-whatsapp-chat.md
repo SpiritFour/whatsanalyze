@@ -5,6 +5,8 @@ description: "Step by step on iPhone, Android, WhatsApp Web, Windows and Mac, fo
 
 WhatsApp can save any chat, one-on-one or group, as a file: a text copy of every message with its date, time and sender, plus the photos and other media if you want them. Here is how on each device, and what you can do with the file afterwards.
 
+Only want it on paper or as a document? Go straight to [exporting a WhatsApp chat to PDF](#pdf).
+
 ## [What does "Export chat" do?]{#what-is-export-chat}
 
 **Export chat** saves a copy of one chat as a file: a text file with every message, its date, time and sender, plus the photos and other media if you choose. The chat itself stays in WhatsApp exactly as it was: exporting deletes nothing. People use it to keep a copy, send a conversation to themselves or someone else, print it as a PDF or see its statistics.

@@ -40,6 +40,8 @@ export function managedPaymentsActive(
 export interface CheckoutParamsInput {
   mode: "payment" | "subscription";
   price: string;
+  /** An existing Stripe customer: a Pro subscriber moving up to Ultra. */
+  customer?: string;
   introCoupon: string;
   successUrl: string;
   cancelUrl: string;
@@ -67,6 +69,7 @@ export function buildCheckoutSessionParams(
 
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: input.mode,
+    customer: input.customer,
     line_items: [{ price: input.price, quantity: 1 }],
     discounts: input.introCoupon ? [{ coupon: input.introCoupon }] : undefined,
     success_url: input.successUrl,

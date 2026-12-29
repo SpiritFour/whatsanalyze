@@ -1,4 +1,4 @@
-import * as Sentry from "@sentry/nuxt";
+import * as Sentry from "~/utils/sentry";
 import { isContextOverflow, localErrorCause } from "~/utils/ai/localErrors";
 import { createWorkerRunner } from "~/utils/ai/localWorker";
 import { loadTracker } from "~/utils/ai/loadProgress";
@@ -583,7 +583,12 @@ export async function coachLocally(
   language: AiLanguage,
   kind: CoachKind,
   history: CoachTurn[],
-  options: { me?: string; context?: string; background?: string },
+  options: {
+    me?: string;
+    context?: string;
+    background?: string;
+    replyTo?: string;
+  },
   onProgress: (_progress: AiProgress) => void,
 ): Promise<string> {
   // shortcut: the last 5 turns at 600 chars each is what fits next to the

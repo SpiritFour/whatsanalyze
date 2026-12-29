@@ -2,8 +2,10 @@ import { useScript } from "#imports";
 import {
   contentGroupFor,
   GA_MEASUREMENT_ID,
+  setCameViaShare,
   setContentGroup,
   setFirstLanding,
+  setInternalTraffic,
 } from "~/composables/useAnalytics";
 
 /**
@@ -21,7 +23,11 @@ export default defineNuxtPlugin(() => {
     window.dataLayer?.push(arguments);
   };
   window.gtag("js", new Date());
+  // `?internal=1` marks this device as ours for good, `?internal=0` undoes it.
+  const internal = new URLSearchParams(window.location.search).get("internal");
+  setInternalTraffic(internal === null ? undefined : internal === "1");
   setFirstLanding(window.location.pathname);
+  setCameViaShare(window.location);
   const initialPath = contentGroupFor(window.location.pathname);
   window.gtag("config", GA_MEASUREMENT_ID, {
     content_group: initialPath,

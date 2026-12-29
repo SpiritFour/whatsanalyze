@@ -40,12 +40,40 @@
   // story's progress strip, which is drawn inside a full-screen card that
   // starts at the top of the viewport — offsets itself by this.
   --wa-header-height: 60px;
+
+  // The Wrapped banner under the header (components/WrappedBanner.vue), and
+  // the room it takes while it is on the page: the home hero, which fills
+  // the first screen, leaves that much out.
+  --wa-banner-size: 44px;
+  --wa-banner-height: 0px;
+}
+
+:root:has(.wrapped-banner) {
+  --wa-banner-height: var(--wa-banner-size);
 }
 
 @media (max-width: 600px) {
   :root {
     --wa-header-height: 52px;
+    --wa-banner-size: 40px;
   }
+}
+
+// Korean breaks between words; browsers break inside them unless told not to.
+// Not Chinese and Japanese, which have no spaces to break at. Set on <html>
+// so that it is only inherited, and a component's own `word-break` or
+// `overflow-wrap` wins. `anywhere` keeps long names, links and "ㅋㅋㅋ" inside
+// their boxes; with `break-word` they would widen a flex or grid item.
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+// The browser's own print of the chat PDF (components/tools/ChatPdfTool.vue)
+// breaks lines as the PDF does, which is laid out without the page's styles.
+#cv-print-root {
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .only-visible-to-html2canvas {

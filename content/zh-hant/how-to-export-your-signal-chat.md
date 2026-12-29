@@ -46,6 +46,16 @@ Signal 會建立一個名稱為 `signal-export-` 加上日期的資料夾。如�
 
 若要在 PDF 中以文字呈現語音訊息，請在匯出時包含媒體，並壓縮完整的 Signal 匯出資料夾。在聊天 PDF 工具中，使用 Pro 方案的 **語音訊息轉文字**。第一次執行會下載約 77 MB 的模型，之後你的瀏覽器會在本機轉錄音訊。[語音轉錄指南](/zh-hant/tools/voice-message-transcription/)
 
+## [將 Signal 聊天存成 PDF]{#pdf}
+
+Signal 的匯出檔是包含所有聊天的資料檔。PDF 只包含你選擇的對話，因此也更適合用來分享單一聊天。
+
+1. 從 Signal 匯出，如果 PDF 要顯示照片，請包含媒體。接著壓縮整個資料夾，或只用 `main.jsonl` 取得文字。
+2. 在[聊天 PDF 工具](/zh-hant/tools/whatsapp-to-pdf/)中開啟檔案，並選擇對話。
+3. 選擇樣式，然後儲存或列印 PDF。
+
+前 100 則訊息的預覽免費，完整 PDF 只需購買一次。PDF 在你的瀏覽器中製作，訊息不會上傳。若要交給律師或法院，請使用[法庭證據 PDF](/zh-hant/tools/court-evidence/)：包含行號、精確時間戳記和匯出檔的指紋。
+
 ## 匯出檔包含什麼
 
 - `main.jsonl`：Signal 匯出的聊天，包含訊息、傳送者和時間戳記。部分內容（例如已過期的訊息）不會包含在內。

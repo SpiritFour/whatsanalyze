@@ -17,6 +17,16 @@ analyzerDescription: "分析 Accounts Center 的 Instagram 私訊 JSON 或 ZIP �
 
 在 [Instagram 分析工具](#dropzone-slot) 中開啟 ZIP，然後選擇一個對話。若只需要文字，可以把該聊天的所有編號 JSON 檔一起選取，例如 `message_1.json` 和 `message_2.json`。
 
+## [將 Instagram 私訊存成 PDF]{#pdf}
+
+Instagram 沒有 PDF 匯出功能。下載的是包含所有對話的 JSON 或 HTML 檔案。WhatsAnalyze 會把其中一個對話轉成可以閱讀、保存和列印的 PDF。
+
+1. 依照上方步驟將訊息匯出為 JSON。如果 PDF 要顯示照片，請保留原始 ZIP。
+2. 在[聊天 PDF 工具](/zh-hant/tools/whatsapp-to-pdf/)中開啟檔案，並選擇對話。
+3. 選擇樣式，然後儲存或列印 PDF。
+
+前 100 則訊息的預覽免費，完整 PDF 只需購買一次。PDF 在你的瀏覽器中製作，訊息不會上傳。若要交給律師或法院，請使用[法庭證據 PDF](/zh-hant/tools/court-evidence/)：包含行號、精確時間戳記和匯出檔的指紋。
+
 ## 加入並轉錄 Instagram 語音訊息
 
 請保留原始 ZIP，讓分析工具能找到照片、影片和音訊檔。如果你重新壓縮了已解壓的匯出檔，請保留原始路徑和檔名。單獨的 JSON 檔只包含訊息文字和附件參照。語音播放器需要音訊檔。

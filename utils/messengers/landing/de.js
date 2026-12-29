@@ -28,7 +28,7 @@ export default {
     ],
     meta: [
       "Öffne die Kontenübersicht in {messenger} und wähle Deine Informationen und Berechtigungen → Deine Informationen exportieren.",
-      "Wähle dein {messenger}-Profil, den Export auf dein Gerät und Nachrichten. Lege den Zeitraum fest und wähle JSON.",
+      "Wähle dein {messenger}-Profil, den Export auf dein Gerät und Nachrichten. Lege den Zeitraum fest und wähle JSON, nicht HTML.",
       "Öffne die heruntergeladene ZIP und wähle einen Chat. Behalte die ZIP mit ihren Ordnern für Fotos und Audiodateien.",
     ],
     line: [

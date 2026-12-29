@@ -1,9 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
-      align="left"
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('situationLosingInterest.heroEyebrow')"
       :title="t('situationLosingInterest.heroTitle')"
       :subtitle="t('situationLosingInterest.heroSubtitle')"
       :note="t('situationLosingInterest.heroNote')"
@@ -16,7 +14,11 @@
         @drop.capture="acted = true"
         @click.capture="acted = true"
       >
-        <ToolDropzone tool-type="inactivity" @analyzed="onAnalyzed" />
+        <ToolDropzone
+          tool-type="inactivity"
+          title="uploadFlow.titles.losingInterest"
+          @analyzed="onAnalyzed"
+        />
       </div>
       <ClientOnly>
         <LibraryOffer
@@ -27,7 +29,7 @@
           label="situationLosingInterest.offerLabel"
         />
       </ClientOnly>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Not revealed on scroll: it is what the visitor dropped a chat for. -->
     <LandingSection
@@ -106,7 +108,7 @@
       <!-- The helpline line is the AI coach's, word for word, so the site
            points people to the same place wherever it comes up. -->
       <aside class="support">
-        <v-icon class="support__icon" size="24">mdi-heart-outline</v-icon>
+        <AppIcon name="mdi-heart-outline" class="support__icon" size="24" />
         <div>
           <h3 class="support__title">
             {{ t("situationLosingInterest.supportTitle") }}
@@ -150,10 +152,15 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import LibraryOffer from "~/components/library/LibraryOffer.vue";
 import LosingInterestResult from "~/components/situations/losing-interest/LosingInterestResult.vue";
-import type { ChatInactivityAnalysis } from "~/composables/useChatTool";
+import type {
+  ChatInactivityAnalysis,
+  ChatMessage,
+} from "~/composables/useChatTool";
+import { useLibrary } from "~/composables/useLibrary";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { scrollToDropzone } from "~/composables/useToolPage";
 
@@ -187,12 +194,18 @@ useToolSchema({
   },
 });
 
+const library = useLibrary();
 const analysis = ref<ChatInactivityAnalysis | null>(null);
 /** Whether the visitor dropped or picked a chat, rather than it being restored. */
 const acted = ref(false);
 
-async function onAnalyzed(payload: { analysis: unknown }) {
+async function onAnalyzed(payload: {
+  analysis: unknown;
+  messages: ChatMessage[];
+}) {
   analysis.value = payload.analysis as ChatInactivityAnalysis;
+  // For the hub: this chat got its answer here.
+  void library.recordActivity(payload.messages, "losing-interest");
   // A chat restored from earlier in this visit stays where it is; one the
   // visitor just added scrolls into view, since on a wide screen it lands
   // below the hero.

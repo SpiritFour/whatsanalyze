@@ -74,7 +74,7 @@
             aria-label="Previous step"
             @click="goToStep(activeStep - 1)"
           >
-            <v-icon size="18">mdi-chevron-left</v-icon>
+            <AppIcon name="mdi-chevron-left" size="18" />
           </button>
           <span class="export-explainer__dots">
             <button
@@ -94,7 +94,7 @@
             aria-label="Next step"
             @click="goToStep(activeStep + 1)"
           >
-            <v-icon size="18">mdi-chevron-right</v-icon>
+            <AppIcon name="mdi-chevron-right" size="18" />
           </button>
         </div>
       </div>
@@ -153,12 +153,15 @@ import { scrollTo } from "~/utils/scroll";
 let apple = () => false;
 
 if (import.meta.client) {
+  // The phone's own system first, by its user agent; a computer gets the
+  // iPhone steps on a Mac and the Android ones elsewhere.
   apple = () => {
-    return (
-      navigator.platform.toLowerCase().includes("ios") ||
-      navigator.platform.toLowerCase().includes("iphone") ||
-      navigator.platform.toLowerCase().includes("ipad") ||
-      navigator.platform.toLowerCase().includes("mac")
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("android")) return false;
+    if (/iphone|ipad|ipod/.test(ua)) return true;
+    const platform = navigator.platform.toLowerCase();
+    return ["ios", "iphone", "ipad", "mac"].some((name) =>
+      platform.includes(name),
     );
   };
 }

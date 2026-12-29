@@ -17,6 +17,8 @@ import { FONT_COVERAGE } from "~/utils/pdf/chatFontCoverage";
  */
 
 export const PDF_FONT_FAMILY = "WaPdf";
+/** Bold letters its bold weight lacks (utils/pdf/scriptFonts.ts). */
+export const BOLD_FALLBACK_FAMILY = "WaPdf-stroked";
 
 export interface PdfFont {
   /** The jsPDF family name, and the CSS one unless `cssFamily` says else. */
@@ -39,10 +41,15 @@ export interface PdfFont {
    */
   coverage?: Array<[number, number]>;
   /**
-   * Thai or Devanagari: text in it is drawn as the glyphs HarfBuzz picks,
+   * Thai, Devanagari or Arabic: text in it is drawn as the glyphs HarfBuzz picks,
    * each named by a private use character (utils/pdf/shaper.ts).
    */
   shaped?: boolean;
+  /**
+   * A bold face only, whose `bold` is a regular weight: the PDF thickens its
+   * letters with a stroke (utils/pdf/scriptFonts.ts, `BOLD_FALLBACK`).
+   */
+  stroked?: boolean;
 }
 
 export const DEFAULT_FONT: PdfFont = {
@@ -56,6 +63,9 @@ export function registerPdfFonts(doc: jsPDF, fonts: PdfFont[]): void {
   for (const font of fonts) {
     // Distinct VFS filenames per weight: writing both to one name leaves
     // jsPDF resolving "normal" to whichever was added last.
+    // Written into the file even if unused, so only once it is drawn
+    // (utils/pdf/emit.ts).
+    if (font.stroked) continue;
     doc.addFileToVFS(`${font.family}-normal.ttf`, font.normal);
     doc.addFont(`${font.family}-normal.ttf`, font.family, "normal");
     doc.addFileToVFS(`${font.family}-bold.ttf`, font.bold);
@@ -77,6 +87,7 @@ export function fontFaceCss(fonts: PdfFont[]): string {
         [400, font.normal],
         [700, font.bold],
       ]
+        .filter(([weight]) => weight === 700 || !font.stroked)
         .map(
           ([weight, data]) => `
 @font-face {

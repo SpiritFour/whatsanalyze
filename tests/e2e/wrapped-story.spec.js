@@ -5,13 +5,16 @@
  * The example chat is John Doe and Jane Doe, 2021: John sends more, John
  * answers faster, and both have enough messages for an age and a role.
  */
+const fs = require("fs");
 const path = require("path");
+const JSZip = require("jszip");
 const {
   EXAMPLE_CHAT,
   expect,
   gaEvents,
   stubShareStore,
   test,
+  withoutWrappedAi,
 } = require("./fixtures");
 
 /**
@@ -22,7 +25,7 @@ const {
 const GROUP_CHAT = path.resolve(__dirname, "../fixtures/wrapped_group_ios.txt");
 
 /** Steps on until `target` is on screen, as the arrow key does. */
-const stepTo = async (page, target, max = 30) => {
+const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
     await page.keyboard.press("ArrowRight");
     // Each slide fades out before the next one fades in.
@@ -32,6 +35,7 @@ const stepTo = async (page, target, max = 30) => {
 };
 
 const openOwnStory = async (page) => {
+  await withoutWrappedAi(page);
   await page.goto("/wrapped/");
   await page.locator("#dropzone-file").setInputFiles(EXAMPLE_CHAT);
   await page.waitForURL(/wrapped\/results/);
@@ -65,12 +69,100 @@ test.describe("the Wrapped upload's analytics", () => {
     expect(JSON.stringify(events)).not.toContain("Jane");
   });
 
+  test("opens a zip that Android hands over without its name's ending", async ({
+    page,
+  }) => {
+    const zip = new JSZip();
+    zip.file(
+      "WhatsApp Chat with Jane Doe.txt",
+      fs.readFileSync(EXAMPLE_CHAT, "utf8"),
+    );
+    await withoutWrappedAi(page);
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "WhatsApp Chat with Jane Doe",
+      mimeType: "application/octet-stream",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+  });
+
+  test("opens a zip saved under the chat file's .txt name", async ({
+    page,
+  }) => {
+    const zip = new JSZip();
+    zip.file(
+      "WhatsApp Chat with Jane Doe.txt",
+      fs.readFileSync(EXAMPLE_CHAT, "utf8"),
+    );
+    await withoutWrappedAi(page);
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "WhatsApp Chat with Jane Doe.txt",
+      mimeType: "text/plain",
+      buffer: await zip.generateAsync({ type: "nodebuffer" }),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toHaveText("John & Jane");
+  });
+
   test("does not count a file without messages as read", async ({ page }) => {
     const events = await upload(page, "notes.txt", "text/plain", "Buy milk");
     expect(events.map((e) => e.name)).not.toContain("file_parsed_success");
     expect(
       events.find((e) => e.name === "file_parsed_error").params,
-    ).toMatchObject({ error_code: "no_messages" });
+    ).toMatchObject({ error_code: "no_messages", reason: "a a" });
+    // Said in the box, and today's free analysis is still there to use.
+    await expect(page.locator(".chat-upload")).toContainText(
+      "This chat couldn't be opened.",
+    );
+    await expect(page).toHaveURL(/\/wrapped\/$/);
+    expect(
+      await page.evaluate(() => localStorage.getItem("uploadAccess") ?? ""),
+    ).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+  });
+
+  test("names the people of an iOS group, not the group or Meta AI", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    await page
+      .locator("#dropzone-file")
+      .setInputFiles(
+        path.resolve(
+          __dirname,
+          "../fixtures/importers/whatsapp/ios-en-group-without-media/export/_chat.txt",
+        ),
+      );
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            sessionStorage.getItem("stats") ?? "null",
+          )?.result?.getHighlights?.people.map((person) => person.name),
+        ),
+      )
+      .toEqual(["Mia Roth", "Noah Weber", "Leo Brandt"]);
+  });
+
+  test("tells the story of a chat with someone called constructor", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles({
+      name: "chat.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        [
+          "07/03/2026, 10:00 - constructor: Lunch? 🥗",
+          "07/03/2026, 10:01 - Mia Roth: Yes 😀",
+          "07/03/2026, 10:02 - constructor: See you there 🥗",
+        ].join("\n"),
+      ),
+    });
+    await page.waitForURL(/wrapped\/results/);
+    await expect(page.locator(".cover-names")).toContainText("constructor");
   });
 });
 
@@ -143,7 +235,7 @@ test.describe("the Wrapped story", () => {
     const storyUrl = message.match(/https?:\/\/\S+/)[0];
     // Tagged with the sharer's group in the picture test, and as a link
     // without an image
-    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp_ai_link#s=");
+    expect(storyUrl).toContain("utm_medium=whatsapp&ref=wp2_ai_link#s=");
     // The key travels in the fragment, short enough not to swamp the chat.
     expect(new URL(storyUrl).hash.length).toBeLessThan(110);
 
@@ -164,7 +256,10 @@ test.describe("the Wrapped story", () => {
     await stepTo(otherPerson, makeYours);
     await expect(otherPerson.getByTestId("whatsapp-link")).toHaveCount(0);
     await makeYours.click();
-    await expect(otherPerson).toHaveURL(/\/wrapped\/$/);
+    // Their own starts over the story, at the export steps
+    // (wrapped-recipient.spec.js)
+    await expect(otherPerson.getByTestId("upload-flow")).toBeVisible();
+    await expect(otherPerson).toHaveURL(/\/wrapped\/results\/?\?.*#s=/);
   });
 
   test("copies the link before the story is uploaded", async ({ page }) => {
@@ -385,7 +480,7 @@ test.describe("the Wrapped story", () => {
     for (let i = 0; i < 9; i += 1) await page.keyboard.press("ArrowRight");
     // The sample's tenth slide, and only it, once the fade is over.
     await expect(page.locator(".story-slide")).toHaveCount(1);
-    await expect(page.locator(".story-eyebrow")).toHaveText("Texting age");
+    await expect(page.getByTestId("ai-emojis")).toBeVisible();
   });
 
   test("steps one slide per tap, and holds while pressed", async ({ page }) => {

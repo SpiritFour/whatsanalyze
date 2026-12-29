@@ -1,15 +1,36 @@
-/* The parts of Vuetify 3's reset (ress.css) that v4 dropped and the site's
-   spacing is built on. Inside Vuetify's own reset layer, so every component
-   style still wins over it. */
-@layer vuetify-core.reset {
-  * {
-    padding: 0;
-    margin: 0;
+/* The site's base reset (Tailwind's preflight is off). In a layer, so every
+   component style and Tailwind utility wins over it. */
+@layer reset {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.87);
+    background-color: #ffffff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 
-  html {
-    overflow-y: scroll;
-    background-color: #ffffff;
+  *,
+  ::before,
+  ::after {
+    padding: 0;
+    margin: 0;
+    background-repeat: no-repeat;
+    box-sizing: inherit;
+  }
+
+  ::before,
+  ::after {
+    text-decoration: inherit;
+    vertical-align: inherit;
   }
 
   body {
@@ -18,8 +39,10 @@
 
   button,
   input,
+  optgroup,
   select,
   textarea {
+    font: inherit;
     background-color: transparent;
     border-style: none;
   }
@@ -27,5 +50,24 @@
   button,
   select {
     text-transform: none;
+  }
+
+  input {
+    border-radius: 0;
+  }
+
+  button,
+  [type="button"],
+  [type="reset"],
+  [type="submit"],
+  [role="button"],
+  [aria-controls] {
+    cursor: pointer;
+    color: inherit;
+  }
+
+  [disabled],
+  [aria-disabled="true"] {
+    cursor: default;
   }
 }

@@ -31,13 +31,6 @@ describe("the translation messages' URL hash", () => {
     expect(i18nMessagesHash(root)).not.toBe(before);
   });
 
-  it("changes with the extra input (Vuetify's version)", () => {
-    const root = fixture();
-    expect(i18nMessagesHash(root, "3.10.0")).not.toBe(
-      i18nMessagesHash(root, "3.10.1"),
-    );
-  });
-
   it("covers the folders the locale files import from", () => {
     const imports = fs
       .readdirSync("i18n/locales")

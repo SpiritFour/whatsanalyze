@@ -48,6 +48,13 @@ test("keeps the page checkout started on and the first landing page", () => {
     }),
     { source_page: "/tools/whatsapp-to-pdf/", first_landing: "/wrapped/" },
   );
+  assert.deepEqual(
+    analyticsMetadata({
+      cameViaShare: "wrapped",
+      cameViaShareId: "abcDEF123_-x",
+    }),
+    { came_via_share: "wrapped", came_via_share_id: "abcDEF123_-x" },
+  );
   const long = analyticsMetadata({ sourcePage: "/x".repeat(400) });
   // Stripe caps a metadata value at 500 characters.
   assert.equal(long.source_page.length, 100);

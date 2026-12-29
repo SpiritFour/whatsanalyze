@@ -29,9 +29,11 @@
         {{ optionLabel(l) }}
       </option>
     </select>
-    <v-icon size="16" class="language-switcher__chevron">
-      mdi-chevron-down
-    </v-icon>
+    <AppIcon
+      name="mdi-chevron-down"
+      size="16"
+      class="language-switcher__chevron"
+    />
   </div>
 </template>
 
@@ -104,7 +106,7 @@ const onChange = (event) => {
 
   // The name only on a wide header. CSS rather than JS, so the prerendered
   // header already looks like the hydrated one and nothing jumps.
-  @media (max-width: 1024px) {
+  @media (max-width: 1199px) {
     display: none;
   }
 }

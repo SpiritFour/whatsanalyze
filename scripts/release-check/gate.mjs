@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 // The release gate: the part of "may this PR go live?" that a script can
 // decide for certain from the diff. Runs in CI on every PR
-// (.github/workflows/release-gate.yml). The local AI review and the iOS check
-// do the rest; see docs/release-process.md.
+// (.github/workflows/release-gate.yml). The iOS check does the rest; see docs/release-process.md.
 //
 //   PR_LABELS='["…"]' node scripts/release-check/gate.mjs --base <sha> --head <sha>
 //
 // Fails when a GA4 event disappears: reports depend on them (CLAUDE.md). A
-// partner can merge anyway with the `release-override` label; the gate then
+// loot goblin can merge anyway with the `release-override` label; the gate then
 // passes and lists what it overrode.
 
 import { appendFileSync } from "node:fs";
@@ -23,6 +22,11 @@ export function decide({ facts }) {
   if (facts.ga4.removedEvents.length) {
     problems.push(
       `GA4 events disappear: ${facts.ga4.removedEvents.join(", ")}. Reports depend on them (CLAUDE.md): keep them, or agree the removal and use the ${OVERRIDE_LABEL} label.`,
+    );
+  }
+  if (facts.ga4.unreadableEvents?.length) {
+    problems.push(
+      `GA4 events this gate can't see: ${facts.ga4.unreadableEvents.join("; ")}. Name each event with a literal, trackEvent("name", …), so a PR that drops one fails here.`,
     );
   }
   if (facts.ga4.helpersNoLongerCalled.length) {
@@ -52,7 +56,7 @@ function main(argv) {
     "## Release gate",
     "",
     `Product areas: ${areas.length ? areas.join(", ") : "none"}`,
-    `iOS check: ${facts.needsIosCheck ? `needed (${facts.iosAreas.join(", ")}), the AI review states it` : "not needed"}`,
+    `iOS check: ${facts.needsIosCheck ? `needed (${facts.iosAreas.join(", ")}), state it in the PR` : "not needed"}`,
     `GA4 events added: ${facts.ga4.addedEvents.join(", ") || "none"}`,
     "",
     ...problems.map((p) => `- ${overridden ? "Overridden: " : "❌ "}${p}`),

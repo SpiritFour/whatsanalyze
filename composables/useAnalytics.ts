@@ -1,3 +1,4 @@
+import { tryUseNuxtApp } from "#imports";
 /**
  * Every analytics event the site sends.
  *
@@ -10,10 +11,25 @@
  * Analytics' event_category/event_label vocabulary that GA4 has no use for —
  * ten components fired both and every action was counted twice.
  */
-import { CURRENCY, INTRO_PRICE, ONE_TIME_PRICE } from "~/utils/pricing";
+import { storedPreviewArm } from "~/utils/ai/previewTest";
+import {
+  CURRENCY,
+  INTRO_PRICE,
+  ONE_TIME_PRICE,
+  ULTRA_INTRO_PRICE,
+  ULTRA_UPGRADE_PRICE,
+  ULTRA_YEARLY_PRICE,
+  YEARLY_PRICE,
+} from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
 
 export { cleanPath, contentGroupFor };
+import {
+  cameViaShare,
+  keptShare,
+  sentShareId,
+  shareIdOf,
+} from "~/utils/shareId";
 /* eslint-disable no-unused-vars -- ambient type declaration, not a real binding */
 declare global {
   interface Window {
@@ -24,11 +40,13 @@ declare global {
 /* eslint-enable no-unused-vars */
 
 /**
- * Where an AI analysis was asked for: the AI tool page, the analyzer's
- * results, the cloud offered after the on-device AI couldn't run, or a
- * reading someone sent (pages/s.vue), or the last slide of a Wrapped story.
+ * Where an AI analysis was asked for: the AI tool page, a question on the
+ * analyzer's results, the results' AI tab, the cloud offered after the
+ * on-device AI couldn't run, or a reading someone sent (pages/s.vue), or the
+ * last slide of a Wrapped story.
  */
-export type AiSource = "tool" | "results" | "fallback" | "shared" | "wrapped";
+export type AiSource =
+  "tool" | "results" | "results_tab" | "fallback" | "shared" | "wrapped";
 
 export interface EventParams {
   [key: string]: string | number | boolean | null | undefined;
@@ -144,6 +162,33 @@ export const ITEM_PRO_SUBSCRIPTION: AnalyticsItem = {
   quantity: 1,
 };
 
+// The same as Pro: priced at the first month checkout charges.
+export const ITEM_ULTRA_SUBSCRIPTION: AnalyticsItem = {
+  item_id: "ultra_subscription",
+  item_name: "WhatsAnalyze Ultra Subscription",
+  price: ULTRA_INTRO_PRICE,
+  quantity: 1,
+};
+
+/** Ultra for a Pro subscriber moving up, at the upgrade price. */
+export const ITEM_ULTRA_UPGRADE: AnalyticsItem = {
+  ...ITEM_ULTRA_SUBSCRIPTION,
+  price: ULTRA_UPGRADE_PRICE,
+};
+
+/** A plan paid once a year, as the webhook's `purchase` names it too. */
+const yearlyItem = (item: AnalyticsItem, price: number): AnalyticsItem => ({
+  ...item,
+  item_id: `${item.item_id}_yearly`,
+  item_name: `${item.item_name} (yearly)`,
+  price,
+});
+export const ITEM_PRO_YEARLY = yearlyItem(ITEM_PRO_SUBSCRIPTION, YEARLY_PRICE);
+export const ITEM_ULTRA_YEARLY = yearlyItem(
+  ITEM_ULTRA_SUBSCRIPTION,
+  ULTRA_YEARLY_PRICE,
+);
+
 export type ContentGroup = string;
 
 /**
@@ -189,6 +234,54 @@ export function setFirstLanding(path: string): void {
   window.gtag?.("set", "user_properties", { first_landing: first });
 }
 
+const INTERNAL_KEY = "wa-internal";
+
+/**
+ * Tags this device's events `traffic_type: internal`, which GA4's "Internal
+ * traffic" data filter drops: our own demo and interview devices. `on`
+ * true/false remembers the choice on the device, undefined reads it back.
+ * Call it before the `config` that sends the first page_view.
+ */
+export function setInternalTraffic(on?: boolean): void {
+  if (!ensureGtag()) return;
+  try {
+    if (on === undefined)
+      on = window.localStorage.getItem(INTERNAL_KEY) === "1";
+    else if (on) window.localStorage.setItem(INTERNAL_KEY, "1");
+    else window.localStorage.removeItem(INTERNAL_KEY);
+  } catch {
+    // Storage blocked: only this page load is tagged.
+  }
+  if (on) window.gtag?.("set", { traffic_type: "internal" });
+}
+
+/**
+ * Tags a visitor whose first share visit this is with the user properties
+ * `came_via_share` (s_link / wrapped / chart) and `came_via_share_id`
+ * (utils/shareId.js), kept on the device like first_landing, so their later
+ * visits, uploads, shares and purchases can be told apart. Call it before
+ * the `config` that sends the first page_view.
+ */
+export function setCameViaShare(location: Location): void {
+  if (!ensureGtag()) return;
+  const came = cameViaShare(location);
+  if (!came) return;
+  window.gtag?.("set", "user_properties", {
+    came_via_share: came.kind,
+    came_via_share_id: came.id,
+  });
+}
+
+/**
+ * This release, short: the commit it was built from (sentryRelease), or the
+ * Nuxt build id in a local build.
+ */
+function releaseId(): string | undefined {
+  const config = tryUseNuxtApp()?.$config;
+  const sha = config?.public?.sentryRelease as string | undefined;
+  return sha ? sha.slice(0, 7) : (config?.app?.buildId as string | undefined);
+}
+
 /**
  * Core event tracking function. `items` bypasses sanitizeParams, which would
  * stringify the array.
@@ -228,8 +321,14 @@ export const analyticsEcommerce = {
   /**
    * The price of something was put in front of the visitor: a paywall, the
    * pricing card, the subscribe page. First step of GA's Purchase journey.
+   * Several items when the page offers several plans.
    */
-  viewItem(source: string, item: AnalyticsItem, sourcePage?: string) {
+  viewItem(
+    source: string,
+    item: AnalyticsItem | AnalyticsItem[],
+    sourcePage?: string,
+  ) {
+    const items = [item].flat();
     trackEvent(
       "view_item",
       {
@@ -237,9 +336,9 @@ export const analyticsEcommerce = {
         // Where the visitor came to the price from, e.g. the AI analyzer.
         source_page: sourcePage ? cleanPath(sourcePage) : undefined,
         currency: CURRENCY,
-        value: item.price,
+        value: items.reduce((sum, i) => sum + i.price, 0),
       },
-      [item],
+      items,
     );
   },
 
@@ -259,16 +358,25 @@ export const analyticsEcommerce = {
     source: string;
     /** The page the visitor came to the price from, as for viewItem. */
     sourcePage?: string;
+    /** What is bought, when it isn't Pro or the PDF (Ultra). */
+    item?: AnalyticsItem;
   }) {
     const item =
-      options.checkoutType === "subscription"
+      options.item ??
+      (options.checkoutType === "subscription"
         ? ITEM_PRO_SUBSCRIPTION
-        : ITEM_FULL_PDF;
+        : ITEM_FULL_PDF);
+    const sourcePage = options.sourcePage
+      ? cleanPath(options.sourcePage)
+      : undefined;
     const params = {
       checkout_type: options.checkoutType,
       origin: options.source,
-      source_page: options.sourcePage
-        ? cleanPath(options.sourcePage)
+      source_page: sourcePage,
+      // The visitor's group in the AI preview test, for a checkout that
+      // came from the AI analyzer (utils/ai/previewTest.js).
+      arm: sourcePage?.includes("ai-chat-analyzer")
+        ? (storedPreviewArm() ?? undefined)
         : undefined,
       currency: CURRENCY,
       value: item.price,
@@ -369,6 +477,11 @@ export function countBucket(n: number, edges: number[]): string {
  */
 type AiMode = "local" | "cloud" | "preview" | "sample" | "sample_local";
 
+/** Where a PDF is made: the analysis, the WhatsApp-to-PDF tool or court. */
+type PdfPlace = "analyzer" | "pdf_tool" | "court";
+type PdfFileType =
+  "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat";
+
 /**
  * Standalone Tools (/tools/* and ToolDropzone)
  */
@@ -383,6 +496,17 @@ export const analyticsTools = {
       value: String(value),
       pro,
     });
+  },
+  /**
+   * A tab opened in the WhatsApp-to-PDF tool: one of the settings ("look",
+   * "design", "content") or of the preview ("chat", "cover").
+   */
+  pdfToolTab(mode: "settings" | "preview", step: string) {
+    trackEvent("pdf_tool_tab", { mode, step });
+  },
+  /** The design was set back to how it starts. */
+  pdfDesignReset() {
+    trackEvent("pdf_design_reset");
   },
   /** The "Pro design is in the full PDF" note was shown, and where. */
   pdfProNote(where: "panel" | "download") {
@@ -410,7 +534,7 @@ export const analyticsTools = {
       device?: string;
     } = {},
   ) {
-    trackEvent(`voice_transcribe_${outcome}`, {
+    const params = {
       voice_count: details.count,
       transcribed: details.transcribed,
       failed: details.failed,
@@ -424,11 +548,19 @@ export const analyticsTools = {
       reason: details.reason?.slice(0, 100),
       voice_model: details.model,
       voice_device: details.device,
-    });
+    };
+    // One literal name per outcome, so the release gate sees all four
+    // (scripts/release-check/pr-facts.mjs reads trackEvent("…") calls).
+    if (outcome === "started") trackEvent("voice_transcribe_started", params);
+    else if (outcome === "finished")
+      trackEvent("voice_transcribe_finished", params);
+    else if (outcome === "stopped")
+      trackEvent("voice_transcribe_stopped", params);
+    else trackEvent("voice_transcribe_failed", params);
   },
   /** The Print button printed the PDF, the free preview or the whole chat. */
-  pdfPrint(full: boolean) {
-    trackEvent("pdf_print", { full });
+  pdfPrint(full: boolean, where?: PdfPlace) {
+    trackEvent("pdf_print", { full, where });
   },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
@@ -461,17 +593,25 @@ export const analyticsTools = {
     trackEvent("tool_sample_loaded", { tool_name: toolName });
   },
 
+  /**
+   * A chat was read on a tool page: an upload or the sample (a saved chat
+   * opened again sends nothing). `origin` tells them apart since
+   * 2026-12-24, the values Wrapped uses: `file_parsed_success` on home never
+   * counts the sample, so "own chat read" on a tool is `origin` own_upload.
+   */
   analyzed(
     toolName: string,
     messageCount: number,
     durationMs?: number,
     messenger?: string,
+    origin: "own_upload" | "sample" = "own_upload",
   ) {
     trackEvent("tool_analyzed", {
       tool_name: toolName,
       message_count: messageCount,
       duration_ms: durationMs ? Math.round(durationMs) : undefined,
       messenger,
+      origin,
     });
   },
 
@@ -499,11 +639,118 @@ export const analyticsTools = {
     trackEvent("ai_data_warning", { reason });
   },
 
+  /**
+   * The countdown before a question picked on the results goes to the cloud
+   * AI, cancelled: nothing was sent. `secondsLeft` is how much of it was left.
+   */
+  aiCancelled(question: string, source: AiSource, secondsLeft: number) {
+    trackEvent("ai_analysis_cancelled", {
+      ai_question: question,
+      origin: source,
+      seconds_left: secondsLeft,
+    });
+  },
+
   aiFinished(mode: AiMode, durationMs: number, source: AiSource) {
     trackEvent("ai_analysis_finished", {
       ai_mode: mode,
       origin: source,
       duration_ms: Math.round(durationMs),
+    });
+  },
+
+  /**
+   * "Did this feel true?" under a reading: the thumb, once per reading, sent at
+   * once so a thumbs down counts even without a reason. Never the reading's text.
+   */
+  aiReadingRated(rating: {
+    rating: "up" | "down";
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+    reopened: boolean;
+  }) {
+    trackEvent("ai_reading_rated", {
+      rating: rating.rating,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+      reopened: rating.reopened,
+    });
+  },
+
+  /** Why a reading got a 👎, after ai_reading_rated was already sent. */
+  aiReadingRatedReason(rating: {
+    reason: string;
+    preview: boolean;
+    ranOn: "local" | "cloud";
+    question: string;
+    reopened: boolean;
+  }) {
+    trackEvent("ai_reading_rated_reason", {
+      reason: rating.reason,
+      preview: rating.preview,
+      ran_on: rating.ranOn,
+      ai_question: rating.question,
+      reopened: rating.reopened,
+    });
+  },
+
+  /**
+   * A reading came on screen: the free preview (with how many cards it left
+   * out) or the full one, and whether it is the re-run after subscribing.
+   */
+  aiReportViewed(
+    mode: AiMode,
+    afterUpgrade: boolean,
+    sectionsLocked: number,
+    arm?: string | null,
+  ) {
+    trackEvent("ai_report_viewed", {
+      ai_mode: mode,
+      preview: mode === "preview",
+      after_upgrade: afterUpgrade,
+      sections_locked: sectionsLocked,
+      // The preview test's group (utils/ai/previewTest.js), on a preview.
+      arm: arm ?? undefined,
+    });
+  },
+
+  /**
+   * The visitor's group in the AI preview test (utils/ai/previewTest.js):
+   * kept as the user property `ai_preview_test`, and sent as an event when
+   * it is first drawn.
+   */
+  aiPreviewTest(test: string, arm: string, assigned: boolean) {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_preview_test: arm });
+    if (assigned) trackEvent("ai_preview_test_assigned", { test, arm });
+  },
+
+  /**
+   * A message a reading quotes, opened in the chat. `section`: answer,
+   * dynamics, topics or highlights.
+   */
+  aiReadingQuoteOpen(section: string) {
+    trackEvent("ai_reading_quote_open", { section });
+  },
+
+  /** "Ask the coach" in a reading's next steps: the coach opens, asked. */
+  aiReadingCoachStep() {
+    trackEvent("ai_reading_coach_step", {});
+  },
+
+  /** "Remind me in 4 weeks" in a reading's next steps, with the number watched. */
+  aiReadingRemind(badge: string) {
+    trackEvent("ai_reading_remind", { badge });
+  },
+
+  /** The end of that reading scrolled into view. */
+  aiReportReadToEnd(mode: AiMode, afterUpgrade: boolean) {
+    trackEvent("ai_report_read_to_end", {
+      ai_mode: mode,
+      preview: mode === "preview",
+      after_upgrade: afterUpgrade,
     });
   },
 
@@ -586,6 +833,88 @@ export const analyticsTools = {
     trackEvent("ai_coach_suggestion_click", { ai_mode: mode, suggestion });
   },
 
+  /**
+   * /tools/what-to-reply without an export: the visitor started typing or
+   * pasting into the paste box, once per page view. Never the text.
+   */
+  replyPasteStart() {
+    trackEvent("reply_paste_start");
+  },
+
+  /**
+   * The paste box showed something: a reply, a decline or support
+   * resources. Whether there was a draft, never the text.
+   */
+  replyPasteShown(outcome: "answer" | "safety" | "decline", draft: boolean) {
+    trackEvent("reply_paste_shown", { outcome, has_draft: draft });
+  },
+
+  /**
+   * The "upload the whole chat instead?" question before a pasted reply,
+   * and where it led: `shown`; `no` or `closed` (the reply is made);
+   * `yes` (the upload flow opens); `upload_closed` (flow closed with no
+   * chat, so the reply is made); `chat_read` (a chat was read, on to the
+   * coach); `left` (the page was left with the question or flow open).
+   */
+  replyPasteUpsell(
+    action:
+      | "shown"
+      | "no"
+      | "closed"
+      | "yes"
+      | "upload_closed"
+      | "chat_read"
+      | "left"
+      // The upload offered again under a reply
+      | "again",
+    draft: boolean,
+  ) {
+    trackEvent("reply_paste_upsell", { action, has_draft: draft });
+  },
+
+  /** Who the message is from, picked under a reply. Never the text. */
+  replyFor(replyFor: string, mode: "paste" | "chat") {
+    trackEvent("reply_for", { for: replyFor, mode });
+  },
+
+  /** The suggested reply was copied. Whether there was a draft, never the text. */
+  replyPasteCopy(draft: boolean) {
+    trackEvent("reply_paste_copy", { has_draft: draft });
+  },
+
+  /** The reply was selected and copied by hand, not with the button. */
+  replyPasteCopyManual(draft: boolean) {
+    trackEvent("reply_paste_copy_manual", { has_draft: draft });
+  },
+
+  /** The Copy button was refused the clipboard; once per tap. */
+  replyPasteCopyFailed(draft: boolean) {
+    trackEvent("reply_paste_copy_failed", { has_draft: draft });
+  },
+
+  /**
+   * What should I reply? with the whole chat: the coach showed an answer,
+   * a decline or support resources. Like reply_paste_shown, never the text.
+   */
+  replyChatShown(outcome: "answer" | "safety" | "decline") {
+    trackEvent("reply_chat_shown", { outcome });
+  },
+
+  /** What should I reply? with the whole chat: the reply was copied. */
+  replyChatCopy() {
+    trackEvent("reply_chat_copy");
+  },
+
+  /** Like reply_paste_copy_manual, with the whole chat. */
+  replyChatCopyManual() {
+    trackEvent("reply_chat_copy_manual");
+  },
+
+  /** Like reply_paste_copy_failed, with the whole chat. */
+  replyChatCopyFailed() {
+    trackEvent("reply_chat_copy_failed");
+  },
+
   /** A cited message was opened in the chat view. */
   aiCoachCitationOpen(mode: "local" | "cloud") {
     trackEvent("ai_coach_citation_open", { ai_mode: mode });
@@ -625,8 +954,12 @@ export const analyticsTools = {
     trackEvent("ai_share_previewed", { ai_question: question });
   },
 
-  aiShareSent(question: string) {
-    trackEvent("ai_share_sent", { ai_question: question, method: "whatsapp" });
+  aiShareSent(question: string, link?: string | null) {
+    trackEvent("ai_share_sent", {
+      ai_question: question,
+      method: "whatsapp",
+      share_id: sentShareId(link),
+    });
   },
 
   /** A Pro share picture was made of a reading. */
@@ -638,8 +971,11 @@ export const analyticsTools = {
     trackEvent("ai_image_shared", { method });
   },
 
-  aiShareOpened(question: string) {
-    trackEvent("ai_share_opened", { ai_question: question });
+  aiShareOpened(question: string, fragment: string) {
+    trackEvent("ai_share_opened", {
+      ai_question: question,
+      share_id: shareIdOf(fragment),
+    });
   },
 
   /** Whoever opened a sent reading finished one of their own chat. */
@@ -647,11 +983,38 @@ export const analyticsTools = {
     trackEvent("ai_share_converted", { ai_mode: mode, ai_question: question });
   },
 
-  error(toolName: string, errorCode: string) {
+  /** `reason`: what was picked instead of a chat (utils/wrongFile.js). */
+  error(toolName: string, errorCode: string, reason?: string) {
     trackEvent("tool_error", {
       tool_name: toolName,
       error_code: errorCode,
+      reason,
     });
+  },
+
+  /**
+   * A page's video came half into view, was started, or watched to its end:
+   * once each per visit. `arm`: the visitor's group, where a test shows the
+   * video to some only (utils/ai/filmTest.js).
+   */
+  video(toolName: string, step: "view" | "play" | "end", arm?: string | null) {
+    trackEvent("tool_video", {
+      tool_name: toolName,
+      step,
+      arm: arm ?? undefined,
+    });
+  },
+
+  /**
+   * The visitor's group in the film test (utils/ai/filmTest.js), on each
+   * visit to the English AI page: kept as the user property `ai_film_test`.
+   * `reached`: the place right below the upload box came on screen, with the
+   * film there or not. Until then both groups saw the same page.
+   */
+  aiFilmTest(test: string, arm: string, step: "visit" | "reached") {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_film_test: arm });
+    trackEvent("ai_film_test", { test, arm, step });
   },
 
   ctaClick(
@@ -662,6 +1025,7 @@ export const analyticsTools = {
       | "subscribe"
       | "ai"
       | "scroll_to_dropzone"
+      | "upload"
       | "private_mode"
       | "hero_dropzone"
       | "sample"
@@ -670,11 +1034,35 @@ export const analyticsTools = {
       | "compare_cloud"
       | "pdf_tool"
       | "wrapped"
+      // The home page's feature row: to its charts section
+      | "charts"
+      // The home page's feature row in late December: New Year's resolutions
+      | "new_year"
+      // What should I reply?: its whole-chat mode, and the chat open from
+      // earlier offered in paste mode
+      | "whole_chat"
+      | "saved_chat"
+      // The analyzer's results (`results`) and the sample's on the home page
+      // (`ai_examples`): their two tabs
+      | "tab_ai"
+      | "tab_statistics"
+      // The landing pages' AI examples (`ai_examples`, `from`: the question):
+      // another question (`ask_…`: a follow-up), the whole reading, their own
+      // chat for it; "statistics": the same for the sample's charts
+      | "example"
+      | "example_open"
+      | "own_chat"
       | "other",
+    /** The AI preview test's group, for a subscribe from a preview. */
+    arm?: string | null,
+    /** What it was clicked from, e.g. "newyear": the Pro-only question's gate. */
+    from?: string,
   ) {
     trackEvent("tool_cta_click", {
       tool_name: toolName,
       cta_type: ctaType,
+      arm: arm ?? undefined,
+      from,
     });
   },
 };
@@ -730,9 +1118,28 @@ export const analyticsChat = {
     });
   },
 
-  parsedError(errorCode: string) {
+  /**
+   * `fileType`: the picked file without its name, as
+   * "<ending>|<type>|<zip, text, binary or empty>" (utils/fileKind).
+   */
+  /**
+   * An upload that didn't open. `from`: how it came (picker, drop, share);
+   * `reason`: for a text file with no messages, its first line's shape
+   * (utils/fileKind.js firstLineShape), or why a share brought no file.
+   * `build`: the release that sent it, to tell an old open tab from the
+   * current code.
+   */
+  parsedError(
+    errorCode: string,
+    fileType?: string,
+    { from, reason }: { from?: string; reason?: string } = {},
+  ) {
     trackEvent("file_parsed_error", {
       error_code: sanitizeEventName(errorCode),
+      file_type: fileType,
+      from,
+      reason,
+      build: releaseId(),
     });
   },
 
@@ -770,19 +1177,22 @@ export const analyticsChat = {
     trackEvent("select_participant", { action: "change_ego" });
   },
 
+  /** `link`: the share link that went out, for its share_id. */
   share(
     method: "native_share" | "clipboard" | "image_download",
     contentType: string,
+    link?: string | null,
   ) {
     trackEvent("share", {
       method,
       content_type: contentType,
+      share_id: sentShareId(link),
     });
   },
 
   /** Someone opened a highlights share link instead of analyzing a chat. */
-  sharedHighlightsOpened() {
-    trackEvent("shared_highlights_view");
+  sharedHighlightsOpened(fragment: string) {
+    trackEvent("shared_highlights_view", { share_id: shareIdOf(fragment) });
   },
 
   download(
@@ -793,10 +1203,12 @@ export const analyticsChat = {
       | "pdf_full_chat"
       | "chart_image",
     chartName?: string,
+    where?: PdfPlace,
   ) {
     trackEvent("file_download", {
       file_type: fileType,
       chart_name: chartName,
+      where,
     });
   },
 
@@ -806,11 +1218,7 @@ export const analyticsChat = {
    * the WhatsApp-to-PDF tool or the court transcript. `scripts`: the
    * languages or scripts the font lacks, "ja,ko" or "Deva", most used first.
    */
-  pdfScriptUnsupported(
-    where: "analyzer" | "pdf_tool" | "court",
-    scripts: string[],
-    messenger?: string,
-  ) {
+  pdfScriptUnsupported(where: PdfPlace, scripts: string[], messenger?: string) {
     trackEvent("pdf_script_unsupported", {
       where,
       pdf_scripts: scripts.join(",") || "unknown",
@@ -818,22 +1226,70 @@ export const analyticsChat = {
     });
   },
 
-  /** The PDF was built and handed to the browser to save. */
+  /**
+   * The PDF was built and handed to the browser to save. On iPhone it still
+   * takes a second tap: see pdfHandedOver.
+   */
   pdfGenerated(
-    fileType: "pdf_sample" | "pdf_full" | "pdf_full_court" | "pdf_full_chat",
+    fileType: PdfFileType,
     /** The chat tool's design, which shows what ends up in real PDFs. */
-    design?: { style: string; font: string; paper: string; pro: boolean },
+    design?: {
+      style: string;
+      font: string;
+      paper: string;
+      pro: boolean;
+      /** "none", "photo" or the pattern's name. */
+      background: string;
+      book: boolean;
+      customCover: boolean;
+      avatars: boolean;
+      analysis: boolean;
+    },
+    build: { where?: PdfPlace; durationMs?: number } = {},
   ) {
     trackEvent("pdf_generated", {
       file_type: fileType,
+      where: build.where,
+      duration_ms:
+        build.durationMs === undefined
+          ? undefined
+          : Math.round(build.durationMs),
       ...(design
         ? {
             pdf_style: design.style,
             pdf_font: design.font,
             pdf_paper: design.paper,
             pdf_pro_design: design.pro,
+            pdf_background: design.background,
+            pdf_book: design.book,
+            pdf_custom_cover: design.customCover,
+            pdf_avatars: design.avatars,
+            pdf_analysis: design.analysis,
           }
         : {}),
+    });
+  },
+
+  /** iPhone and iPad: the finished PDF was tapped a second time, to save it. */
+  pdfHandedOver(fileType: PdfFileType, where: PdfPlace) {
+    trackEvent("pdf_handed_over", { file_type: fileType, where });
+  },
+
+  /**
+   * The PDF could not be made. `step` is where: preparing, charts or pages.
+   * Only the error's type is sent; its message stays in Sentry.
+   */
+  pdfFailed(details: {
+    where: PdfPlace;
+    job: string | null;
+    step: string | null;
+    reason: string;
+  }) {
+    trackEvent("pdf_failed", {
+      where: details.where,
+      mode: details.job,
+      step: details.step,
+      reason: details.reason,
     });
   },
 };
@@ -861,8 +1317,18 @@ export const analyticsWrapped = {
    * `arm`: the sharer's group in the picture test (utils/wrapped/pictureTest.js),
    * on their own story.
    */
-  storyShared(method: "native" | "copy" | "whatsapp", arm?: string | null) {
-    trackEvent("story_shared", { method, picture_arm: arm });
+  storyShared(
+    // after_card: the story's link sent after the card, which an iPhone
+    // shares alone (Finale.vue's "Now send the link")
+    method: "native" | "copy" | "whatsapp" | "after_card",
+    arm?: string | null,
+    link?: string | null,
+  ) {
+    trackEvent("story_shared", {
+      method,
+      picture_arm: arm,
+      share_id: sentShareId(link),
+    });
   },
 
   /**
@@ -871,6 +1337,7 @@ export const analyticsWrapped = {
    * visits per share (utm_content picture/plain) can be told apart. `link`:
    * the story's own link went with it (the finale's box, on by default).
    * `arm`: the sharer's group in the picture test, on their own story.
+   * `origin`: whose story the card is of. `url`: the story link sent with it.
    */
   cardShared(
     card: "summary" | "age" | "roles" | "sync",
@@ -878,6 +1345,8 @@ export const analyticsWrapped = {
     picture = false,
     link = false,
     arm?: string | null,
+    origin: "own_upload" | "shared_link" | "sample" = "own_upload",
+    url?: string | null,
   ) {
     trackEvent("wrapped_card_shared", {
       card,
@@ -885,6 +1354,8 @@ export const analyticsWrapped = {
       picture,
       link,
       picture_arm: arm,
+      origin,
+      share_id: sentShareId(url),
     });
   },
 
@@ -900,10 +1371,11 @@ export const analyticsWrapped = {
   },
 
   /**
-   * "Make yours" at the end of someone else's story or the sample.
+   * "Make yours" at the end of someone else's story or the sample, and
+   * "Analyze another chat" after the visitor's own (`own`).
    * `shareRef`: the tag of the shared link the visit came in on.
    */
-  makeYours(from: "shared" | "sample", shareRef?: string | null) {
+  makeYours(from: "shared" | "sample" | "own", shareRef?: string | null) {
     trackEvent("wrapped_make_yours", { from, share_ref: shareRef });
   },
 
@@ -948,6 +1420,24 @@ export const analyticsWrapped = {
     });
   },
 
+  /**
+   * The AI slides (utils/wrapped/aiSlides.ts): the way to Pro for them was
+   * on screen, a subscriber started them or took it back during the
+   * countdown, and how that ended.
+   */
+  aiSlides(
+    step: "offered" | "cancelled" | "started" | "ready" | "failed",
+    reason?: string,
+    durationMs?: number,
+  ) {
+    trackEvent("wrapped_ai_slides", {
+      step,
+      reason,
+      duration_ms:
+        durationMs === undefined ? undefined : Math.round(durationMs),
+    });
+  },
+
   /** A guess before a reveal. Which question and whether it was right. */
   guessAnswered(
     question: "talker" | "emoji" | "replier" | "funny",
@@ -956,26 +1446,33 @@ export const analyticsWrapped = {
     trackEvent("wrapped_guess", { question, correct });
   },
 
-  /** The made-up chat's story, opened from the landing page. */
-  sampleOpened() {
-    trackEvent("wrapped_sample_opened");
+  /**
+   * The made-up chat's story, opened from the landing page: with the button
+   * in the upload box, or by tapping the story cards next to it.
+   */
+  sampleOpened(from: "button" | "cards") {
+    trackEvent("wrapped_sample_opened", { from });
   },
 
   /**
-   * A story opened. `arm`: the reader's group in the picture test, on their
-   * own story. `shareRef`: on a shared story, the tag of the link it came
-   * from. An own story's view never carries it: the sample or a saved chat
-   * opened again would count as new Wrappeds (`uploaded` counts those).
+   * A story opened. `origin`: whose story it is (utils/wrapped/storyOrigin.js):
+   * `sample` for the made-up chat's since 2026-12-24, which counted as
+   * `own_upload` before. `empty` for the page without a story ("No Wrapped
+   * yet") since 2026-12-27, which counted as `own_upload` before; the sample
+   * opened from there then sends its own view as `sample`. `arm`: the reader's group in the picture test, on
+   * their own story. `shareRef`: on a shared story, the tag of the link it
+   * came from. An own story's view never carries it: the sample or a saved
+   * chat opened again would count as new Wrappeds (`uploaded` counts those).
    */
   resultsViewed(
-    isShared: boolean,
+    origin: "own_upload" | "shared_link" | "sample" | "empty",
     arm?: string | null,
     shareRef?: string | null,
   ) {
     trackEvent("wrapped_results_viewed", {
-      origin: isShared ? "shared_link" : "own_upload",
+      origin,
       picture_arm: arm,
-      share_ref: isShared ? shareRef : undefined,
+      share_ref: origin === "shared_link" ? shareRef : undefined,
     });
   },
 };
@@ -1021,6 +1518,18 @@ export const analyticsLibrary = {
     });
   },
 
+  /**
+   * A newer export of a saved chat was offered as an update: added to the
+   * chat (with how many messages), or kept as a separate chat.
+   */
+  updated(source: string, outcome: "updated" | "separate", added: number) {
+    trackEvent("library_updated", {
+      origin: source,
+      outcome,
+      messages_added: added,
+    });
+  },
+
   /** One chat or everything forgotten by hand, or old chats after 90 days. */
   forgotten(scope: "chat" | "all" | "expired", count: number) {
     trackEvent("library_forgotten", { scope, chat_count: count });
@@ -1029,6 +1538,28 @@ export const analyticsLibrary = {
   /** A backup file was downloaded, or one was restored. */
   backup(action: "download" | "restore", count: number) {
     trackEvent("library_backup", { action, chat_count: count });
+  },
+
+  /** The hub (pages/chats.vue) came on screen, with how many chats are saved. */
+  hubOpened(savedChats: number) {
+    trackEvent("hub_opened", { saved_chats: savedChats });
+  },
+
+  /** One chat's page in the hub came on screen. */
+  hubChatOpened(isGroup: boolean) {
+    trackEvent("hub_chat_opened", { chat_type: isGroup ? "group" : "pair" });
+  },
+
+  /**
+   * Something was opened from the hub: `mode` is what (a reading, a coach
+   * conversation, a tool, a typed question; never its text), `origin` is
+   * where in the hub it was tapped.
+   */
+  hubItemOpened(
+    mode: string,
+    origin: "left_off" | "timeline" | "tile" | "ask",
+  ) {
+    trackEvent("hub_item_opened", { mode, origin });
   },
 };
 
@@ -1050,7 +1581,8 @@ export const analyticsSite = {
     action: "open" | "cant_find" | "pick",
     messenger: string,
     source: string,
-    trigger?: "link" | "error",
+    // make_yours: opened over a shared Wrapped by "Make your own Wrapped"
+    trigger?: "link" | "error" | "make_yours",
   ) {
     trackEvent("export_help", { action, messenger, origin: source, trigger });
   },
@@ -1079,10 +1611,12 @@ export const analyticsSite = {
       from_step?: number;
       /** Where the sample was opened: the box, the export steps or the upload step. */
       from?: "box" | "steps" | "upload";
-      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, or a drop on it. */
-      entry?: "flow" | "direct" | "box_icon" | "box_space" | "drop";
+      /** How the file came: the flow, the box's direct button, its icon or title, its empty space, "Pick another file" after a wrong one, or a drop on it. */
+      entry?: "flow" | "direct" | "box_icon" | "box_space" | "retry" | "drop";
       /** For "chosen": a file picker or a drop. */
       method?: "picker" | "drop";
+      /** For "open": opened over a shared Wrapped by "Make your own Wrapped". */
+      trigger?: "make_yours";
     },
   ) {
     trackEvent("upload_flow", { action, messenger, surface, ...detail });
@@ -1117,6 +1651,8 @@ export function getAnalyticsIds(): {
   sessionId?: string;
   contentGroup?: ContentGroup;
   firstLanding?: string;
+  cameViaShare?: string;
+  cameViaShareId?: string;
 } {
   const cookies = new Map<string, string>();
   if (typeof document !== "undefined") {
@@ -1149,6 +1685,8 @@ export function getAnalyticsIds(): {
     // Storage blocked: no first landing was kept either.
   }
 
+  const came = typeof window !== "undefined" ? keptShare() : null;
+
   // Only what was actually found: the callable SDK turns an undefined property
   // into a null on the wire, and a null id has no business reaching Stripe.
   return {
@@ -1158,6 +1696,8 @@ export function getAnalyticsIds(): {
       ? { contentGroup: contentGroupFor(window.location.pathname) }
       : {}),
     ...(firstLanding ? { firstLanding } : {}),
+    ...(came?.kind ? { cameViaShare: came.kind } : {}),
+    ...(came?.id ? { cameViaShareId: came.id } : {}),
   };
 }
 

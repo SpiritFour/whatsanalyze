@@ -1,9 +1,4 @@
-import {
-  SHOWN_MESSENGERS,
-  browserRegion,
-  messengersByUse,
-  shownMessengers,
-} from "./popularity";
+import { browserRegion, messengersByUse } from "./popularity";
 import { SUPPORTED_MESSENGERS } from "./supported";
 
 const ids = (locale, region) =>
@@ -31,50 +26,6 @@ describe("messengersByUse", () => {
     expect(ids("zh-hant", "zh-HK")[1]).toBe("instagram");
     expect(ids("en", "en-JP")[1]).toBe("line");
     expect(ids("de", "de-DE")).toEqual(ids("de"));
-  });
-});
-
-describe("shownMessengers", () => {
-  const shown = (locale, selected) =>
-    shownMessengers(messengersByUse(locale), selected).map((app) => app.id);
-
-  it("shows WhatsApp and the market's two biggest apps", () => {
-    expect(SHOWN_MESSENGERS).toBe(3);
-    expect(shown("en", "whatsapp")).toEqual([
-      "whatsapp",
-      "instagram",
-      "telegram",
-    ]);
-    expect(shown("ja", "whatsapp")).toEqual(["whatsapp", "line", "instagram"]);
-    expect(shown("ko", "whatsapp")).toEqual([
-      "whatsapp",
-      "kakaotalk",
-      "instagram",
-    ]);
-  });
-
-  it("always shows the selected app and the page's own, in their place", () => {
-    expect(
-      shownMessengers(messengersByUse("en"), ["telegram", "signal"]).map(
-        (app) => app.id,
-      ),
-    ).toEqual(["whatsapp", "instagram", "telegram", "signal"]);
-    expect(
-      shownMessengers(messengersByUse("en"), ["line", "signal"]).map(
-        (app) => app.id,
-      ),
-    ).toEqual(["whatsapp", "instagram", "telegram", "line", "signal"]);
-    expect(shown("en", "signal")).toEqual([
-      "whatsapp",
-      "instagram",
-      "telegram",
-      "signal",
-    ]);
-    expect(shown("en", "telegram")).toEqual([
-      "whatsapp",
-      "instagram",
-      "telegram",
-    ]);
   });
 });
 

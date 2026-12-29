@@ -14,7 +14,7 @@
         {{ t("library.yourChats") }}
       </h2>
       <button type="button" class="library-chats__chip" @click="openPanel()">
-        <v-icon size="14">mdi-lock-outline</v-icon>
+        <AppIcon name="mdi-lock-outline" size="14" />
         {{ t("library.saved") }}
       </button>
     </header>
@@ -64,7 +64,7 @@
               :aria-expanded="menuFor === chat.id"
               @click.stop="menuFor = menuFor === chat.id ? null : chat.id"
             >
-              <v-icon size="20">mdi-dots-horizontal</v-icon>
+              <AppIcon name="mdi-dots-horizontal" size="20" />
             </button>
             <div
               v-if="menuFor === chat.id"
@@ -158,7 +158,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const library = useLibrary();
 const { chats, ready, openPanel } = library;
-const { name, range, openedAgo } = useSavedChatLabels();
+const { name, range, openedAgo, initials } = useSavedChatLabels();
 const { allTools } = useToolsNav();
 const sharedChat = useSharedChat();
 
@@ -188,17 +188,6 @@ onBeforeUnmount(() => {
   document.removeEventListener("click", closeMenu);
   document.removeEventListener("keydown", closeOnEscape);
 });
-
-/** Up to two letters for a row: the first two people's, or the name's. */
-function initials(chat: SavedChat) {
-  const words = chat.participants.length
-    ? chat.participants.slice(0, 2)
-    : name(chat).split(/\s+/).slice(0, 2);
-  return words
-    .map((word) => [...word.trim()][0] ?? "")
-    .join("")
-    .toUpperCase();
-}
 
 /** Each shown chat's newest share card, looked up once per chat. */
 const pictures = ref<Record<string, string | null>>({});

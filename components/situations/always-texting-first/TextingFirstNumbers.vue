@@ -24,7 +24,7 @@
       >
         <div class="texting-first__head">
           <span class="texting-first__avatar" aria-hidden="true">
-            {{ person.name.charAt(0) }}
+            {{ firstLetter(person.name) }}
           </span>
           <strong class="texting-first__name">{{ person.name }}</strong>
         </div>
@@ -54,7 +54,7 @@
         <dl class="texting-first__facts">
           <div class="texting-first__fact">
             <dt>
-              <v-icon size="16">mdi-clock-fast</v-icon>
+              <AppIcon name="mdi-clock-fast" size="16" />
               {{ t("situationTextingFirst.numbersReply") }}
             </dt>
             <dd>
@@ -67,14 +67,14 @@
           </div>
           <div class="texting-first__fact">
             <dt>
-              <v-icon size="16">mdi-clock-time-four-outline</v-icon>
+              <AppIcon name="mdi-clock-time-four-outline" size="16" />
               {{ t("situationTextingFirst.numbersLast") }}
             </dt>
             <dd>{{ ago(person.sinceLastMs) }}</dd>
           </div>
           <div class="texting-first__fact">
             <dt>
-              <v-icon size="16">mdi-message-text-outline</v-icon>
+              <AppIcon name="mdi-message-text-outline" size="16" />
               {{ t("situationTextingFirst.numbersMessages") }}
             </dt>
             <dd>{{ number(person.messageCount) }}</dd>
@@ -94,6 +94,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { firstLetter } from "~/utils/initials";
 
 export interface TextingFirstPerson {
   name: string;

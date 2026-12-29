@@ -3,7 +3,7 @@
     <details v-for="item in items" :key="item.q" class="landing-faq__item">
       <summary class="landing-faq__question">
         {{ item.q }}
-        <v-icon class="landing-faq__chevron" size="20">mdi-plus</v-icon>
+        <AppIcon name="mdi-plus" class="landing-faq__chevron" size="20" />
       </summary>
       <p class="landing-faq__answer">{{ item.a }}</p>
     </details>
@@ -45,14 +45,6 @@ export default {
 
   &::-webkit-details-marker {
     display: none;
-  }
-
-  // The "Write Us!" tab is fixed to the right edge at bottom: 10vh, which on a
-  // phone lands right on top of whichever "+" happens to scroll past it. The
-  // row still toggles when you tap its text, but the "+" is what people aim
-  // at — so keep the chevron clear of the tab.
-  @media (max-width: 700px) {
-    padding-right: 2.75rem;
   }
 }
 

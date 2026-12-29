@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The facts about a PR that a script can establish for certain, so neither
-// the release gate, the AI review gate nor the reviewing agent has to guess
+// the release gate nor a reviewer has to guess
 // them: which product areas it touches, the user flows to walk for them,
 // whether it needs the iOS check, which GA4 events or tracking helpers it
 // removes, and whether it changes the backend.
@@ -9,17 +9,14 @@
 //        [--json facts.json] [--md facts.md]
 //
 // Compares head with its merge base with base, like a PR diff. Exits 0; the
-// release gate (gate.mjs) and the AI review gate (scripts/ai-review/gate.mjs)
-// decide what fails. The AI review gate runs main's copy of this file, so a
-// PR can't change which of its files need the iOS check.
+// release gate (gate.mjs) decides what fails.
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 // Product areas: the paid outputs and money pages, or what breaks in ways
-// only a browser shows. The local AI review walks `flows` for each area a PR
-// touches (.claude/skills/pr-review/SKILL.md). `ios: true` areas behave
+// only a browser shows. Walk `flows` for each area a PR touches. `ios: true` areas behave
 // differently in iOS Safari and also need the iOS check in the simulator.
 // Keep in step with docs/release-process.md.
 export const PRODUCT_AREAS = {
@@ -123,7 +120,6 @@ export const REVIEW_AREAS = {
     /^\.github\//,
     /^\.claude\/skills\//,
     /^scripts\/release-check\//,
-    /^scripts\/ai-review\//,
     /^docs\/release-process\.md$/,
     /^CLAUDE\.md$/,
     /^AGENTS\.md$/,
@@ -150,8 +146,34 @@ function gitLines(args) {
   }
 }
 
-/** GA4 event names passed to trackEvent("…") anywhere in the app at ref. */
-export function eventNames(ref) {
+const LITERAL_EVENT = /^\s*(["'`])([a-z][a-z0-9_]*)\1/;
+
+/**
+ * The trackEvent calls in one file's text: the event names given as a
+ * literal, and the calls whose name is not one (a variable, or a template
+ * literal like `voice_${outcome}`), which no diff can see disappear.
+ * trackEvent's own definition is no call, and neither is a comment line.
+ */
+export function eventCallsIn(text) {
+  const names = [];
+  const unreadable = [];
+  for (const m of text.matchAll(/(\bfunction\s+)?\btrackEvent\(/g)) {
+    if (m[1]) continue;
+    const lineStart = text.lastIndexOf("\n", m.index) + 1;
+    if (/^\s*(\/\/|\/?\*)/.test(text.slice(lineStart, m.index))) continue;
+    const rest = text.slice(m.index + m[0].length);
+    const literal = rest.match(LITERAL_EVENT);
+    if (literal) names.push(literal[2]);
+    else unreadable.push(`trackEvent(${rest.split(/[,)]/)[0].trim()}`);
+  }
+  return { names, unreadable };
+}
+
+/**
+ * Every trackEvent call in the app at ref: `names`, the GA4 event names
+ * given as a literal; `unreadable`, "file: call" for calls whose name isn't.
+ */
+export function eventCalls(ref) {
   const files = gitLines([
     "grep",
     "-l",
@@ -162,16 +184,19 @@ export function eventNames(ref) {
     ...NOT_TESTS,
   ]);
   const names = new Set();
+  const unreadable = [];
   for (const entry of files) {
     const path = entry.slice(ref.length + 1);
-    const text = git(["show", `${ref}:${path}`]);
-    for (const m of text.matchAll(
-      /trackEvent\(\s*["'`]([a-z][a-z0-9_]*)["'`]/g,
-    )) {
-      names.add(m[1]);
-    }
+    const found = eventCallsIn(git(["show", `${ref}:${path}`]));
+    found.names.forEach((name) => names.add(name));
+    unreadable.push(...found.unreadable.map((call) => `${path}: ${call}`));
   }
-  return names;
+  return { names, unreadable };
+}
+
+/** GA4 event names passed to trackEvent("…") anywhere in the app at ref. */
+export function eventNames(ref) {
+  return eventCalls(ref).names;
 }
 
 /** How often each tracking helper (analyticsX.method) is called at ref. */
@@ -233,7 +258,8 @@ export function prFacts({ base = "origin/main", head = "HEAD" } = {}) {
   const iosAreas = iosAreasOf(unique);
 
   const beforeEvents = eventNames(mergeBase);
-  const afterEvents = eventNames(headSha);
+  const { names: afterEvents, unreadable: unreadableEvents } =
+    eventCalls(headSha);
   const beforeCalls = helperCalls(mergeBase);
   const afterCalls = helperCalls(headSha);
 
@@ -260,6 +286,7 @@ export function prFacts({ base = "origin/main", head = "HEAD" } = {}) {
         .filter((e) => !afterEvents.has(e))
         .sort(),
       addedEvents: [...afterEvents].filter((e) => !beforeEvents.has(e)).sort(),
+      unreadableEvents,
       helpersNoLongerCalled: [...beforeCalls.keys()]
         .filter((c) => !afterCalls.has(c))
         .sort(),
@@ -295,6 +322,7 @@ export function factsMarkdown(f) {
     `- **GA4 events removed:** ${list(f.ga4.removedEvents)}`,
     `- **Tracking helpers no longer called anywhere:** ${list(f.ga4.helpersNoLongerCalled)}`,
     `- **GA4 events added:** ${list(f.ga4.addedEvents)}`,
+    `- **GA4 events whose name isn't a literal:** ${list(f.ga4.unreadableEvents)}`,
     `- **Backend (functions, rules) changed:** ${f.backendChanged ? "yes" : "no"}`,
     `- **Files deleted:** ${list(f.removedFiles)}`,
   );

@@ -60,6 +60,32 @@
               formatDate(subscriptionStore.getExpiresAt)
             }}</span>
           </div>
+          <div class="meta-item">
+            <span class="meta-label">{{ $t("subscribePage.planLabel") }}</span>
+            <span class="meta-value">{{
+              subscriptionStore.isUltra ? "Ultra" : "Pro"
+            }}</span>
+          </div>
+        </div>
+
+        <!-- A Stripe Pro subscriber can move up to Ultra at a lower first month. -->
+        <div v-if="canUpgrade" class="ultra-box" data-testid="ultra-upgrade">
+          <strong>{{
+            $t("subscribePage.upgradeTitle", { price: ultraUpgradePrice })
+          }}</strong>
+          <p>{{ $t("subscribePage.ultraText", ultraParams) }}</p>
+          <p>{{ $t("subscribePage.upgradeText", ultraParams) }}</p>
+          <button
+            class="primary-btn"
+            :disabled="isCheckoutLoading"
+            @click="startUltraCheckout(true)"
+          >
+            {{
+              isCheckoutLoading
+                ? $t("subscribePage.redirecting")
+                : $t("subscribePage.ultraCta")
+            }}
+          </button>
         </div>
 
         <p v-if="portalError" class="error-banner">{{ portalError }}</p>
@@ -110,7 +136,11 @@
         gone through, and the "activating" note sat below the fold.
       -->
       <div v-else-if="returningFromCheckout" class="apple-card activating-card">
-        <v-progress-circular indeterminate color="#21a68d" size="36" />
+        <span
+          role="progressbar"
+          :aria-label="$t('subscribePage.activating')"
+          class="inline-block h-9 w-9 animate-spin rounded-full border-4 border-solid border-[rgba(33,166,141,0.2)] border-t-[#21a68d]"
+        ></span>
         <p class="card-subtext">{{ $t("subscribePage.activating") }}</p>
       </div>
 
@@ -141,6 +171,32 @@
           <span>{{ $t("subscribePage.fromPdfText") }}</span>
         </div>
 
+        <!-- Monthly first: its cheap first month is the main offer. -->
+        <fieldset v-if="yearlyOffered" class="billing-switch">
+          <legend class="sr-only">{{ $t("subscribePage.billing") }}</legend>
+          <label :class="{ 'is-selected': !yearly }">
+            <input
+              v-model="yearly"
+              type="radio"
+              :value="false"
+              class="sr-only"
+            />
+            {{ $t("subscribePage.monthly") }}
+          </label>
+          <label :class="{ 'is-selected': yearly }">
+            <input
+              v-model="yearly"
+              type="radio"
+              :value="true"
+              class="sr-only"
+            />
+            {{ $t("subscribePage.yearly") }}
+            <span class="billing-switch__save">{{
+              $t("subscribePage.yearlySave", { percent: proOffer.saving })
+            }}</span>
+          </label>
+        </fieldset>
+
         <!-- Pricing / Plan Tier Card -->
         <div class="apple-card highlight-card">
           <div class="plan-header">
@@ -149,11 +205,9 @@
               <h2 class="plan-name">WhatsAnalyze All-Access</h2>
             </div>
             <div class="plan-price">
-              <span class="amount">{{ introPrice }}</span>
-              <span class="interval">{{ $t("subscribePage.firstMonth") }}</span>
-              <div class="follow-on">
-                {{ $t("subscribePage.followOn", { price: subscriptionPrice }) }}
-              </div>
+              <span class="amount">{{ proOffer.amount }}</span>
+              <span class="interval">{{ proOffer.interval }}</span>
+              <div class="follow-on">{{ proOffer.followOn }}</div>
             </div>
           </div>
 
@@ -161,7 +215,9 @@
             <div v-for="key in features" :key="key" class="feature-item">
               <div class="check-icon">✓</div>
               <div>
-                <strong>{{ $t(`subscribePage.${key}Title`) }}</strong>
+                <strong>{{
+                  $t(`subscribePage.${key}Title`, featureParams)
+                }}</strong>
                 <p>{{ $t(`subscribePage.${key}Text`, featureParams) }}</p>
               </div>
             </div>
@@ -180,6 +236,37 @@
               }}
             </button>
             <p class="secure-tag mt-2">{{ $t("subscribePage.secureTag") }}</p>
+          </div>
+        </div>
+
+        <!-- Ultra, below Pro so Pro's first month stays the first offer. -->
+        <div v-if="ultraOffered" class="apple-card" data-testid="ultra-card">
+          <div class="plan-header">
+            <div>
+              <span class="plan-tier">Ultra</span>
+              <h2 class="plan-name">{{ $t("subscribePage.ultraTitle") }}</h2>
+            </div>
+            <div class="plan-price">
+              <span class="amount">{{ ultraOffer.amount }}</span>
+              <span class="interval">{{ ultraOffer.interval }}</span>
+              <div class="follow-on">{{ ultraOffer.followOn }}</div>
+            </div>
+          </div>
+          <p class="card-subtext">
+            {{ $t("subscribePage.ultraText", ultraParams) }}
+          </p>
+          <div class="checkout-action text-center mt-6">
+            <button
+              class="secondary-btn checkout-btn"
+              :disabled="isCheckoutLoading"
+              @click="startUltraCheckout(false)"
+            >
+              {{
+                isCheckoutLoading
+                  ? $t("subscribePage.redirecting")
+                  : $t("subscribePage.ultraCta")
+              }}
+            </button>
           </div>
         </div>
 
@@ -262,6 +349,15 @@
                   : $t("subscribePage.verifyCta")
               }}
             </button>
+            <button
+              type="button"
+              class="forgot-id-link"
+              :disabled="loading"
+              data-sub-forgot-id
+              @click="mailSubscriptionId"
+            >
+              {{ $t("subscribePage.forgotIdLink") }}
+            </button>
           </form>
         </div>
       </div>
@@ -270,7 +366,6 @@
 </template>
 
 <script>
-import { httpsCallable } from "firebase/functions";
 import { useSubscriptionStore } from "~/stores/subscription";
 import {
   getSubscriptionParams,
@@ -283,13 +378,23 @@ import {
   INTRO_PRICE,
   ONE_TIME_PRICE,
   SUBSCRIPTION_PRICE,
+  ULTRA_INTRO_PRICE,
+  ULTRA_PRICE,
+  ULTRA_UPGRADE_PRICE,
+  ULTRA_YEARLY_PRICE,
+  YEARLY_PRICE,
   formatPrice,
+  yearlySavingPercent,
 } from "~/utils/pricing";
-import { PREVIEW_KEEP } from "~/functions/src/ai/preview";
 import { WRAPPED_PAYWALL_ENABLED } from "~/config/wrapped";
+import { AI_CARD_COUNT } from "~/utils/wrapped/aiCards";
 import {
   analyticsEcommerce,
   ITEM_PRO_SUBSCRIPTION,
+  ITEM_PRO_YEARLY,
+  ITEM_ULTRA_SUBSCRIPTION,
+  ITEM_ULTRA_UPGRADE,
+  ITEM_ULTRA_YEARLY,
 } from "~/composables/useAnalytics";
 const ORIGIN_KEY = "whatsanalyze_subscribe_from";
 
@@ -299,6 +404,10 @@ const ORIGIN_KEY = "whatsanalyze_subscribe_from";
  * a coach that stops answering is no surprise.
  */
 const AI_PER_DAY = 10;
+/** The same for Ultra (AI_ULTRA_DAILY_LIMIT), and its reports a day on the
+ * stronger model (AI_ULTRA_MODEL_PER_DAY). */
+const ULTRA_AI_PER_DAY = 100;
+const ULTRA_STRONG_PER_DAY = 3;
 
 /** The AI analyzer, in any language: where the free preview is. */
 const isAiPage = (path) => /\/tools\/ai-chat-analyzer\/?$/.test(path || "");
@@ -346,6 +455,15 @@ function forgetOrigin() {
 export default {
   name: "Subscriptions",
   setup() {
+    const { t } = useI18n();
+    // Own title, so / alone ranks for "whatsapp chat analyzer" (#710).
+    const title = () => `${t("subscribePage.title")} – WhatsAnalyze`;
+    useSeoMeta({
+      title,
+      description: () => t("subscribePage.subtitle"),
+      ogTitle: title,
+      ogDescription: () => t("subscribePage.subtitle"),
+    });
     // The page is reachable under every locale prefix, so every link out of it
     // — and the reload after logging out — has to keep the reader's language.
     return { localePath: useLocalePath() };
@@ -356,6 +474,8 @@ export default {
       subscriptionId: "",
       loading: false,
       isCheckoutLoading: false,
+      /** Billed once a year instead of monthly. */
+      yearly: false,
       error: "",
       /** Why a link from an email or a checkout return did not let them in. */
       linkError: "",
@@ -377,11 +497,54 @@ export default {
     subscriptionStore() {
       return useSubscriptionStore();
     },
-    introPrice() {
-      return formatPrice(INTRO_PRICE, this.$i18n.locale);
+    /** Both plans or neither, so the switch means the same on each card. */
+    yearlyOffered() {
+      const { stripeYearlyPriceId, stripeUltraYearlyPriceId } =
+        this.$config.public;
+      return Boolean(
+        stripeYearlyPriceId && (stripeUltraYearlyPriceId || !this.ultraOffered),
+      );
     },
-    subscriptionPrice() {
-      return formatPrice(SUBSCRIPTION_PRICE, this.$i18n.locale);
+    proOffer() {
+      return this.offer(INTRO_PRICE, SUBSCRIPTION_PRICE, YEARLY_PRICE);
+    },
+    ultraOffer() {
+      return this.offer(ULTRA_INTRO_PRICE, ULTRA_PRICE, ULTRA_YEARLY_PRICE);
+    },
+    ultraOffered() {
+      return Boolean(useRuntimeConfig().public.stripeUltraPriceId);
+    },
+    ultraPrice() {
+      return formatPrice(ULTRA_PRICE, this.$i18n.locale);
+    },
+    ultraUpgradePrice() {
+      return formatPrice(ULTRA_UPGRADE_PRICE, this.$i18n.locale);
+    },
+    ultraParams() {
+      return {
+        n: ULTRA_AI_PER_DAY,
+        strong: ULTRA_STRONG_PER_DAY,
+        price: this.ultraPrice,
+        off: formatPrice(
+          ULTRA_INTRO_PRICE - ULTRA_UPGRADE_PRICE,
+          this.$i18n.locale,
+        ),
+      };
+    },
+    /** Only Stripe's Pro: the upgrade ends it, which PayPal's can't be here. */
+    ultraItem() {
+      return this.canUpgrade ? ITEM_ULTRA_UPGRADE : ITEM_ULTRA_SUBSCRIPTION;
+    },
+    canUpgrade() {
+      // Not for a year paid ahead: the Ultra month would replace it, and the
+      // rest of the year would be lost (one subscription per customer).
+      const paidUntil = new Date(this.subscriptionStore.getExpiresAt || 0);
+      if (paidUntil - Date.now() > 40 * 86400000) return false;
+      return (
+        this.ultraOffered &&
+        !this.subscriptionStore.isUltra &&
+        /^sub_/.test(this.subscriptionStore.getSubscriptionId || "")
+      );
     },
     fromAi() {
       return isAiPage(this.origin);
@@ -397,20 +560,28 @@ export default {
         "aiCoach",
         "pdf",
         ...(WRAPPED_PAYWALL_ENABLED ? ["wrapped"] : []),
+        // What Pro adds to the free Wrapped, once it is on (nuxt.config.js).
+        ...(this.$config.public.wrappedAi ? ["wrappedAi"] : []),
         "privacy",
       ];
     },
     featureParams() {
-      return { n: AI_PER_DAY };
+      return { n: AI_PER_DAY, cards: AI_CARD_COUNT };
     },
     compareRows() {
       const all = this.$t("subscribePage.compareAll");
       return [
-        ...["people", "dynamics", "topics", "highlights"].map((key) => ({
+        // What the free preview leaves readable (functions/src/ai/preview.ts)
+        ...[
+          ["people", "compareChartsFree"],
+          ["dynamics", "compareChartsFree"],
+          ["topics", "compareTitlesFree"],
+        ].map(([key, free]) => ({
           key,
-          free: String(PREVIEW_KEEP[key]),
+          free: this.$t(`subscribePage.${free}`),
           pro: all,
         })),
+        { key: "highlights", free: "–", pro: all },
         {
           key: "coach",
           free: this.$t("subscribePage.compareCoachFree"),
@@ -474,9 +645,12 @@ export default {
     // Automatically verify on arrival if parameters are present in URL.
     // Only those — an id the visitor is halfway through typing arrives the
     // same way since beforeMount picks it up, and must not fire a lookup.
+    // Back from a checkout always verifies: a Pro subscriber who just
+    // bought Ultra is still logged in with Pro.
     if (
       fromParams &&
-      !this.subscriptionStore.isSubscriptionValid &&
+      (!this.subscriptionStore.isSubscriptionValid ||
+        this.$route.query.session_id) &&
       this.subscriptionId
     ) {
       await this.autoVerifyFromParams();
@@ -487,9 +661,12 @@ export default {
     if (this.$route.query.canceled) {
       analyticsEcommerce.checkoutCancelled("subscribe_page");
     } else if (!arrivedWithLink) {
+      // Every plan the page offers, so a view of Ultra counts as one.
       analyticsEcommerce.viewItem(
         "subscribe_page",
-        ITEM_PRO_SUBSCRIPTION,
+        this.ultraOffered
+          ? [ITEM_PRO_SUBSCRIPTION, this.ultraItem]
+          : ITEM_PRO_SUBSCRIPTION,
         this.origin,
       );
     }
@@ -499,6 +676,30 @@ export default {
     this.stopBackListener?.();
   },
   methods: {
+    /** How a plan's card quotes its price, for the billing chosen. */
+    offer(intro, monthly, yearly) {
+      const price = (amount) => formatPrice(amount, this.$i18n.locale);
+      const saving = yearlySavingPercent(yearly, monthly, intro);
+      return this.yearly
+        ? {
+            saving,
+            amount: price(yearly),
+            interval: this.$t("subscribePage.perYear"),
+            followOn: this.$t("subscribePage.yearlyNote", {
+              month: price(yearly / 12),
+              percent: saving,
+              price: price(monthly),
+            }),
+          }
+        : {
+            saving,
+            amount: price(intro),
+            interval: this.$t("subscribePage.firstMonth"),
+            followOn: this.$t("subscribePage.followOn", {
+              price: price(monthly),
+            }),
+          };
+    },
     formatDate(dateString) {
       if (!dateString) return "";
       return new Date(dateString).toLocaleDateString(this.$i18n.locale, {
@@ -523,10 +724,51 @@ export default {
           checkoutType: "subscription",
           source: "subscribe_page",
           sourcePage: this.origin,
+          item: this.yearly ? ITEM_PRO_YEARLY : ITEM_PRO_SUBSCRIPTION,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
+              yearly: this.yearly,
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
               cancelUrl: `${returnPath}?canceled=true${from}`,
+              sourcePage,
+            }),
+        });
+      } catch (err) {
+        console.error("Error starting checkout:", err);
+        alert(this.$t("subscribePage.errorCheckout"));
+        this.isCheckoutLoading = false;
+      }
+    },
+    async startUltraCheckout(upgrade) {
+      if (this.isCheckoutLoading) return;
+      this.isCheckoutLoading = true;
+      try {
+        const returnPath = `${window.location.origin}${this.localePath(
+          "/subscribe",
+        )}`;
+        // The Pro login gets the upgrade price; back from Stripe, the page
+        // verifies the new Ultra subscription over it (mounted).
+        const login = upgrade
+          ? {
+              email: this.subscriptionStore.getEmail,
+              subscriptionId: this.subscriptionStore.getSubscriptionId,
+            }
+          : {};
+        // The upgrade box only offers the monthly price.
+        const yearly = this.yearly && !upgrade;
+        const item = yearly ? ITEM_ULTRA_YEARLY : ITEM_ULTRA_SUBSCRIPTION;
+        await goToCheckout({
+          checkoutType: "subscription",
+          source: upgrade ? "ultra_upgrade" : "subscribe_page_ultra",
+          sourcePage: this.origin,
+          item: upgrade ? ITEM_ULTRA_UPGRADE : item,
+          fetchUrl: (sourcePage) =>
+            fetchSubscriptionCheckoutUrl({
+              plan: "ultra",
+              yearly,
+              ...login,
+              successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}`,
+              cancelUrl: `${returnPath}?canceled=true`,
               sourcePage,
             }),
         });
@@ -554,12 +796,9 @@ export default {
       if (sessionId && !this.email) {
         try {
           this.loading = true;
-          const functions = this.$functions;
-          const getCheckoutSession = httpsCallable(
-            functions,
-            "getCheckoutSession",
-          );
-          const res = await getCheckoutSession({ sessionId });
+          const res = await this.$firebase.callFunction("getCheckoutSession", {
+            sessionId,
+          });
           const session = res.data;
           if (session?.subscription) {
             this.subscriptionId = session.subscription;
@@ -654,6 +893,33 @@ export default {
      * one from a link they clicked goes to the top of the page, where they are
      * looking, instead of below the pricing they never asked to see.
      */
+    /** "Forgot your subscription ID?": mails it to the email field's address. */
+    async mailSubscriptionId() {
+      this.error = "";
+      this.successMessage = "";
+      if (!this.email) {
+        this.error = this.$t("subscribePage.forgotIdNeedEmail");
+        return;
+      }
+      this.loading = true;
+      try {
+        await useNuxtApp().$firebase.callFunction("resendSubscriptionId", {
+          email: this.email,
+        });
+        // The same whether or not there is a subscription: no enumeration.
+        this.successMessage = this.$t("subscribePage.forgotIdSent");
+      } catch (err) {
+        this.error = this.$t(
+          err?.code === "functions/resource-exhausted"
+            ? "subscribePage.forgotIdTooMany"
+            : err?.code === "functions/invalid-argument"
+              ? "subscribePage.forgotIdNeedEmail"
+              : "subscribePage.errorUnexpected",
+        );
+      } finally {
+        this.loading = false;
+      }
+    },
     reportFailure(message, fromLink) {
       if (fromLink) this.linkError = message;
       else this.error = message;
@@ -672,13 +938,7 @@ export default {
       this.isPortalLoading = true;
 
       try {
-        const functions = this.$functions;
-        const createCustomerPortal = httpsCallable(
-          functions,
-          "createCustomerPortal",
-        );
-
-        const res = await createCustomerPortal({
+        const res = await this.$firebase.callFunction("createCustomerPortal", {
           email: activeEmail,
           subscriptionId: activeSubscriptionId,
         });
@@ -823,6 +1083,46 @@ export default {
   padding: 12px 16px;
   font-size: 0.95rem;
   text-align: center;
+}
+
+.billing-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 1.25rem;
+  border: 0;
+  border-radius: 14px;
+  background: #e5e7eb;
+}
+
+.billing-switch label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: 11px;
+  text-align: center;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.billing-switch label.is-selected {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.billing-switch label:focus-within {
+  outline: 2px solid #21a68d;
+}
+
+.billing-switch__save {
+  display: block;
+  font-size: 0.82rem;
+  color: #1b8a73;
 }
 
 .plan-price .follow-on {
@@ -1076,6 +1376,20 @@ export default {
   text-align: center;
 }
 
+.ultra-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-block: 1.25rem;
+  border-radius: 16px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  line-height: 1.45;
+}
+
 .from-ai {
   display: flex;
   flex-direction: column;
@@ -1156,6 +1470,17 @@ export default {
   }
 }
 
+.forgot-id-link {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.75;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9em;
+}
 .success-banner {
   padding: 0.75rem 1rem;
   border-radius: 10px;

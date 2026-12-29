@@ -1,15 +1,22 @@
-import { DEFAULT_FONT, PDF_FONT_FAMILY } from "~/utils/pdf/fonts";
+import {
+  BOLD_FALLBACK_FAMILY,
+  DEFAULT_FONT,
+  PDF_FONT_FAMILY,
+} from "~/utils/pdf/fonts";
 import type { PdfFont } from "~/utils/pdf/fonts";
+import { BOLD_GAP } from "~/utils/pdf/boldGap";
 import { base64Of, charactersOf } from "~/utils/pdf/chatFonts";
-import { hasRtl, visualOrder } from "~/utils/pdf/bidi";
+import { hasRtl, loadBidi, reversed, visualParts } from "~/utils/pdf/bidi";
 import { drawGlyphs } from "~/utils/pdf/glyphs";
+import type { GlyphLetters } from "~/utils/pdf/glyphs";
 import type { FurnitureDoc } from "~/utils/pdf/furniture";
 import type { MeasuredBlock, TextRun } from "~/utils/pdf/measure";
 import type { Shaper } from "~/utils/pdf/shaper";
 
 /**
  * Fonts for the scripts the default PDF font has no letters for: Japanese,
- * Korean, Chinese, Hebrew, Thai and Devanagari (Noto Sans, built by
+ * Korean, Chinese, Hebrew, Arabic, Thai and Devanagari, and the Latin and
+ * Cyrillic letters it lacks (Noto Sans, built by
  * scripts/build-pdf-script-fonts.mjs into static/pdf-fonts/).
  *
  * The big ones come in slices: a chat downloads only the slices its letters
@@ -21,7 +28,7 @@ import type { Shaper } from "~/utils/pdf/shaper";
  * browser did (`FontPicker`), and the writer draws the runs one after the
  * other. Both sides use the same bytes, so the widths agree.
  *
- * Thai and Devanagari runs are shaped as well, by HarfBuzz from the same
+ * Thai, Devanagari and Arabic runs are shaped as well, by HarfBuzz from the same
  * bytes (utils/pdf/shaper.ts, loaded only for them), and the writer draws the
  * glyphs it picks where the browser's own shaping put them.
  */
@@ -38,10 +45,14 @@ let manifest: Promise<Manifest> | null = null;
 
 function loadManifest(): Promise<Manifest> {
   if (!manifest) {
-    manifest = fetch(`${BASE}manifest.json`).then((response) => {
-      if (!response.ok) throw new Error(`PDF fonts: ${response.status}`);
-      return response.json();
-    });
+    // Asked for afresh: a copy from before a release may lack a new font,
+    // whose letters would then print blank.
+    manifest = fetch(`${BASE}manifest.json`, { cache: "no-cache" }).then(
+      (response) => {
+        if (!response.ok) throw new Error(`PDF fonts: ${response.status}`);
+        return response.json();
+      },
+    );
     // A failed download may be retried with the next export.
     manifest.catch(() => (manifest = null));
   }
@@ -68,7 +79,7 @@ type Shaping = {
 
 let shaping: Promise<Shaping> | null = null;
 
-/** HarfBuzz, for the first chat in Thai or Hindi: nobody else downloads it. */
+/** HarfBuzz, for the first chat in Thai, Hindi or Arabic: nobody else downloads it. */
 function loadShaping(): Promise<Shaping> {
   if (!shaping) {
     shaping = import("~/utils/pdf/shaper").then(async (module) => ({
@@ -95,10 +106,11 @@ function shaperFor(
   file: string,
   base64: string,
   puaBase: number,
+  arabic: boolean,
 ): Shaper {
   let shaper = openShapers.get(file);
   if (!shaper) {
-    shaper = module.openShaper(hb, bytesOf(base64), puaBase);
+    shaper = module.openShaper(hb, bytesOf(base64), puaBase, arabic);
     openShapers.set(file, shaper);
   }
   return shaper;
@@ -148,11 +160,28 @@ function unicodeRange(ranges: Ranges): string {
     .join(", ");
 }
 
+/**
+ * The default font's bold weight lacks many letters its regular one has: all
+ * of Cyrillic and Greek, Polish, Czech and Turkish ones, €. In a name or a
+ * title they would be blank. So they are drawn from the regular outlines,
+ * with a stroke that makes them bold: the same typeface, and no download.
+ */
+const BOLD_FALLBACK: PdfFont = {
+  family: BOLD_FALLBACK_FAMILY,
+  normal: DEFAULT_FONT.normal,
+  bold: DEFAULT_FONT.normal,
+  cssFamily: PDF_FONT_FAMILY,
+  unicodeRange: unicodeRange(BOLD_GAP),
+  coverage: BOLD_GAP,
+  stroked: true,
+};
+
 const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const HANGUL = /\p{Script=Hangul}/u;
 const HAN = /\p{Script=Han}/u;
 const THAI = /\p{Script=Thai}/u;
 const DEVANAGARI = /\p{Script=Devanagari}/u;
+const ARABIC = /\p{Script=Arabic}/u;
 
 /** The font a reader's language prefers, where a character is in several. */
 const LOCALE_FONTS: Record<string, string> = {
@@ -164,6 +193,9 @@ const LOCALE_FONTS: Record<string, string> = {
   hi: "deva",
   mr: "deva",
   ne: "deva",
+  ar: "arab",
+  fa: "arab",
+  ur: "arab",
 };
 
 /**
@@ -177,6 +209,7 @@ export function fontOrder(characters: Iterable<number>, locale: string) {
   let han = false;
   let thai = false;
   let devanagari = false;
+  let arabic = false;
   for (const point of characters) {
     const character = String.fromCodePoint(point);
     kana ||= KANA.test(character);
@@ -184,6 +217,7 @@ export function fontOrder(characters: Iterable<number>, locale: string) {
     han ||= HAN.test(character);
     thai ||= THAI.test(character);
     devanagari ||= DEVANAGARI.test(character);
+    arabic ||= ARABIC.test(character);
   }
   const order: string[] = [];
   if (kana) order.push("ja");
@@ -191,9 +225,10 @@ export function fontOrder(characters: Iterable<number>, locale: string) {
   if (han) order.push("zh");
   if (thai) order.push("th");
   if (devanagari) order.push("deva");
+  if (arabic) order.push("arab");
   const language = locale.toLowerCase().split("-")[0];
   if (LOCALE_FONTS[language]) order.push(LOCALE_FONTS[language]);
-  order.push("zh", "ja", "ko", "he", "th", "deva");
+  order.push("zh", "ja", "ko", "he", "th", "deva", "arab", "latn");
   return [...new Set(order)];
 }
 
@@ -201,17 +236,26 @@ export function fontOrder(characters: Iterable<number>, locale: string) {
  * The script fonts these texts need, loaded, least preferred first: the
  * browser takes the face declared last where two cover a character, and the
  * writer does the same (`FontPicker`). Empty when the default font draws
- * every letter, which is most chats.
+ * every letter, which is most chats. With the bold letters it lacks
+ * (`BOLD_FALLBACK`) where the texts have any of them.
  */
 export async function loadScriptFonts(
   texts: Iterable<string | null | undefined>,
   locale: string,
 ): Promise<PdfFont[]> {
   const defaultRanges = DEFAULT_FONT.coverage as Ranges;
-  const needed = [...charactersOf(texts)].filter(
+  const characters = [...charactersOf(texts)];
+  const needed = characters.filter(
     (point) => point <= 0xffff && !covers(defaultRanges, point),
   );
-  if (!needed.length) return [];
+  const fallback = characters.some((point) => covers(BOLD_GAP, point))
+    ? [BOLD_FALLBACK]
+    : [];
+  if (!needed.length) return fallback;
+  // Before anything is measured: which way each character runs.
+  if (needed.some((point) => hasRtl(String.fromCodePoint(point)))) {
+    await loadBidi();
+  }
 
   const { fonts, puaBase } = await loadManifest();
   const order = fontOrder(needed, locale).filter((id) => fonts[id]);
@@ -235,7 +279,7 @@ export async function loadScriptFonts(
     (a, b) => order.indexOf(b.id) - order.indexOf(a.id) || b.n - a.n,
   );
   const shaper = list.some(({ id }) => fonts[id].shaped) ? loadShaping() : null;
-  return await Promise.all(
+  const loaded = await Promise.all(
     list.map(async ({ id, n }) => {
       const [normal, bold] = await Promise.all([
         loadSlice(`${id}-${n}-400.ttf`),
@@ -254,13 +298,26 @@ export async function loadScriptFonts(
         const ready = await shaper;
         font.shaped = true;
         shapers.set(font, {
-          normal: shaperFor(ready, `${id}-${n}-400`, normal, puaBase),
-          bold: shaperFor(ready, `${id}-${n}-700`, bold, puaBase),
+          normal: shaperFor(
+            ready,
+            `${id}-${n}-400`,
+            normal,
+            puaBase,
+            id === "arab",
+          ),
+          bold: shaperFor(
+            ready,
+            `${id}-${n}-700`,
+            bold,
+            puaBase,
+            id === "arab",
+          ),
         });
       }
       return font;
     }),
   );
+  return [...loaded, ...fallback];
 }
 
 /**
@@ -293,14 +350,17 @@ export function localeSamples(locale: string): string[] {
 
 /** Combining marks and joiners stay in the run of the letter before them. */
 const ATTACHED = /[\p{M}\p{Cf}]/u;
+/** Say which way text runs, and draw nothing; jsPDF gives some a width. */
+const DIRECTION_MARK = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
 /** Text the default font draws whole, as almost every line is. */
 const PLAIN = /^[ -\u017f\u2000-\u2027]*$/;
+const PLAIN_BOLD = /^[ -~]*$/;
 
 /**
  * Splits text into runs by the font each character is drawn in, as the
  * browser picked it in the layout: the element's own font where it has the
  * character, else "WaPdf", whose script faces are tried last declared first.
- * Right-to-left text comes out in visual order.
+ * Runs come left to right, as they are drawn.
  */
 export class FontPicker {
   private coverage = new Map<string, Ranges | undefined>();
@@ -321,7 +381,7 @@ export class FontPicker {
     return this.faces.length > 0;
   }
 
-  private pick(point: number, family: string): string {
+  private pick(point: number, family: string, bold: boolean): string {
     // The element's own font (a chat font choice), where it has the letter
     // or where nothing is known about it.
     if (family !== PDF_FONT_FAMILY) {
@@ -329,17 +389,21 @@ export class FontPicker {
       if (!own || covers(own, point)) return family;
     }
     const base = this.coverage.get(PDF_FONT_FAMILY);
-    if (!base || covers(base, point)) return PDF_FONT_FAMILY;
+    if (!base || (covers(base, point) && !(bold && covers(BOLD_GAP, point))))
+      return PDF_FONT_FAMILY;
     for (let i = this.faces.length - 1; i >= 0; i--) {
       const face = this.faces[i];
+      if (face.stroked && !bold) continue;
       if (face.coverage && covers(face.coverage, point)) return face.family;
     }
     return family;
   }
 
   /**
-   * The runs, or null where the text is one run in its own font. Runs in a
-   * shaped font come with their glyphs, in the weight they are drawn in.
+   * The runs, left to right, or null where the text is one run in its own
+   * font. All of `text` runs one way, right to left if `rtl`. Runs in a shaped
+   * font come with their glyphs, in the weight they are drawn in; their text
+   * stays in reading order, for the reader who copies it.
    */
   runs(
     text: string,
@@ -347,37 +411,64 @@ export class FontPicker {
     rtl = false,
     bold = false,
   ): TextRun[] | null {
-    if (!this.active || PLAIN.test(text)) return null;
-    const visual = hasRtl(text) ? visualOrder(text, rtl) : text;
+    const plain = bold ? PLAIN_BOLD : PLAIN;
+    if (!rtl && (!this.active || plain.test(text))) return null;
     const runs: TextRun[] = [];
-    for (const character of visual) {
+    for (const character of text) {
+      if (DIRECTION_MARK.test(character)) continue;
       const last = runs[runs.length - 1];
-      const font =
-        last && ATTACHED.test(character)
-          ? last.family
-          : this.pick(character.codePointAt(0) as number, family);
+      const point = character.codePointAt(0) as number;
+      const attached =
+        last &&
+        ATTACHED.test(character) &&
+        // A mark the bold letter's own font lacks is drawn over it.
+        !(bold && last.family === PDF_FONT_FAMILY && covers(BOLD_GAP, point));
+      const font = attached ? last.family : this.pick(point, family, bold);
       if (last && last.family === font) last.text += character;
       else runs.push({ family: font, text: character });
     }
-    if (visual === text && runs.length === 1 && runs[0].family === family) {
-      return null;
-    }
+    if (!rtl && runs.length === 1 && runs[0].family === family) return null;
+    if (rtl) runs.reverse();
     for (const run of runs) {
       const shaper = this.shapers.get(run.family);
-      if (!shaper) continue;
-      const shaped = shaper[bold ? "bold" : "normal"].shape(run.text);
-      run.glyphs = shaped.pieces;
+      if (!shaper) {
+        if (rtl) run.text = reversed(run.text);
+        continue;
+      }
+      const shaped = shaper[bold ? "bold" : "normal"].shape(run.text, rtl);
+      run.glyphs = shaped.spans;
       run.advance = shaped.width;
     }
     return runs;
   }
 
+  /** Which letters the glyphs of the runs so far stand for (Arabic). */
+  glyphLetters(): GlyphLetters {
+    const known: GlyphLetters = {};
+    for (const [family, { normal, bold }] of this.shapers) {
+      if (!normal.letters || !bold.letters) continue;
+      known[family] = { normal: normal.letters, bold: bold.letters };
+    }
+    return known;
+  }
+
+  /** The runs of a line that may run both ways (`visualParts`). */
+  lineRuns(text: string, family: string, bold: boolean): TextRun[] | null {
+    if (!hasRtl(text)) return this.runs(text, family, false, bold);
+    return visualParts(text).flatMap(
+      (part) =>
+        this.runs(part.text, family, part.rtl, bold) ?? [
+          { family, text: part.text },
+        ],
+    );
+  }
+
   /** Marks the measured text that needs more than one font, or reordering. */
   apply(blocks: MeasuredBlock[]): void {
-    if (!this.active) return;
     for (const block of blocks) {
       for (const item of [...block.items, ...block.continuationItems]) {
         if (item.kind !== "text") continue;
+        if (!this.active && !item.rtl) continue;
         const runs = this.runs(item.text, item.fontFamily, item.rtl, item.bold);
         if (runs) item.runs = runs;
       }
@@ -416,7 +507,7 @@ export function withScriptRuns(
     text(text: unknown, x: number, y: number, options: any = {}) {
       const runs =
         typeof text === "string"
-          ? picker.runs(text, family, false, style === "bold")
+          ? picker.lineRuns(text, family, style === "bold")
           : null;
       if (!runs) return doc.text(text, x, y, options);
       const em = doc.getFontSize() * MM_PER_PT;

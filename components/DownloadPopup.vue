@@ -17,20 +17,23 @@
         {{ $t("shareWithFriends") }}
       </p>
 
-      <v-dialog v-model="dialog" width="600">
-        <template #activator="{ props: activatorProps }">
-          <UiButton
-            :loading="loading"
-            size="lg"
-            v-bind="activatorProps"
-            @click="download"
-          >
-            <IconDownload v-if="!loading" />
-            {{ $t("downloadResults") }}
-          </UiButton>
-        </template>
+      <UiButton
+        :loading="loading"
+        size="lg"
+        aria-haspopup="dialog"
+        @click="
+          dialog = true;
+          download();
+        "
+      >
+        <IconDownload v-if="!loading" />
+        {{ $t("downloadResults") }}
+      </UiButton>
 
-        <v-card class="wa-scope relative rounded-token-lg">
+      <UiDialog v-model="dialog" width="600">
+        <div
+          class="wa-scope relative overflow-hidden rounded-token-lg bg-white shadow-raised"
+        >
           <button
             type="button"
             class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-lg text-wa-ink-faint hover:bg-[rgba(29,29,31,0.06)] hover:text-wa-ink"
@@ -106,8 +109,8 @@
               </form>
             </div>
           </div>
-        </v-card>
-      </v-dialog>
+        </div>
+      </UiDialog>
 
       <!-- The other way of sharing results. It sits here rather than in a card
            of its own: both answers to "how do I show someone this" belong in

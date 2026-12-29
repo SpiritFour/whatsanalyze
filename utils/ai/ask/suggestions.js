@@ -8,10 +8,10 @@
  * Each one is answerable from a chat: when, who, what changed, what was
  * said. None asks to list someone's messages.
  */
-import { AI_QUESTIONS } from "../questions.js";
+import { ALL_QUESTIONS } from "../questions.js";
 
 /** Suggestions per preset; "none" for a reading without one or with a question of the reader's own. */
-export const SUGGESTION_PRESETS = [...AI_QUESTIONS.map((q) => q.id), "none"];
+export const SUGGESTION_PRESETS = [...ALL_QUESTIONS.map((q) => q.id), "none"];
 export const SUGGESTIONS_PER_PRESET = 3;
 
 /** A topic's title as a suggestion can hold it: short, one line. */

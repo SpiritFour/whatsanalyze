@@ -3,8 +3,6 @@ title: WhatsApp से Signal पर जाएँ
 description: Signal पर जाएँ, अपने ग्रुप चैट अपने साथ ले जाएँ, और अपनी WhatsApp हिस्ट्री को PDF के रूप में रखें।
 ---
 
-![](https://whatsanalyze.com/whatsapp-vs-signal.jpg)
-
 क्या आप सचमुच प्राइवेसी पर केंद्रित मैसेंजर इस्तेमाल करना चाहते हैं? Signal ही सही रास्ता है। यहाँ तक कि [Edward Snowden रोज़ इसका इस्तेमाल करते हैं](https://www.signal.org/)!
 
 #### Signal क्या देता है:

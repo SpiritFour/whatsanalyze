@@ -1,5 +1,3 @@
-import type { Firestore } from "firebase/firestore";
-import { addDoc, collection, Timestamp } from "firebase/firestore";
 import { nextFreeUploadAt } from "~/stores/wrapped/uploadAccessStore";
 
 /**
@@ -11,10 +9,9 @@ export async function requestFreeUploadReminder(
   email: string,
   locale: string,
 ): Promise<void> {
-  const firestore = useNuxtApp().$firestore as Firestore;
-  await addDoc(collection(firestore, "wrappedReminders"), {
+  await useNuxtApp().$firebase.addDoc("wrappedReminders", {
     email,
     locale,
-    notifyAt: Timestamp.fromDate(nextFreeUploadAt()),
+    notifyAt: nextFreeUploadAt(),
   });
 }

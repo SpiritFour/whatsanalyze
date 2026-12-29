@@ -4,6 +4,8 @@ import type { ChatViewLabels } from "~/utils/pdf/chatView";
 import type { ChatAnalysisLabels } from "~/utils/pdf/chatAnalysis";
 import type { ChatViewOptions } from "~/utils/pdf/chatStyles";
 import { chatDurationInDays } from "~/utils/utils";
+import { writtenMessages } from "~/utils/pdf/chatCount";
+import type { PrintedNames } from "~/utils/pdf/pdfScriptGap";
 import { DELETED, MEDIA_MARKERS } from "~/utils/messengers/textExport";
 
 /**
@@ -23,18 +25,29 @@ export interface PdfLabelContext {
 
 export interface PdfChatFacts {
   participants: string[];
+  /** Names the PDF prints differently (utils/pdf/printedNames.js). */
+  names?: PrintedNames;
   /** The chat's title: the other person, or the group's members. */
   title: string;
   /** The messages after the content filters: what the document shows. */
-  messages: Array<{ date: Date | string }>;
+  messages: Array<{ author?: string; date: Date | string }>;
   /** The app the export came from, "LINE"; WhatsApp when left out. */
   app?: string;
 }
 
-/** The other person in a one-on-one chat, or the group's members. */
-export function chatTitleFor(participants: string[], me: string): string {
-  const others = participants.filter((name) => name !== me);
-  if (others.length === 0) return me || "WhatsApp";
+/**
+ * The other person in a one-on-one chat, or the group's members, by the names
+ * the PDF prints.
+ */
+export function chatTitleFor(
+  participants: string[],
+  me: string,
+  names: PrintedNames = {},
+): string {
+  const others = participants
+    .filter((name) => name !== me)
+    .map((name) => names[name] ?? name);
+  if (others.length === 0) return names[me] ?? (me || "WhatsApp");
   if (others.length === 1) return others[0];
   const shown = others.slice(0, 3).join(", ");
   return others.length > 3 ? `${shown} +${others.length - 3}` : shown;
@@ -54,6 +67,13 @@ export function formatDay(locale: string, date: Date | string | undefined) {
 const counter = (locale: string) => (value: number) =>
   Number(value).toLocaleString(locale);
 
+/** The first and last day somebody wrote, as on the site. */
+function periodOf({ messages, participants }: PdfChatFacts) {
+  const written = writtenMessages(messages, participants);
+  const dated = written.length ? written : messages;
+  return { first: dated[0]?.date, last: dated.at(-1)?.date };
+}
+
 export function chatCoverContent(
   ctx: PdfLabelContext,
   chat: PdfChatFacts,
@@ -63,9 +83,8 @@ export function chatCoverContent(
 ): ChatCoverContent {
   const { t, locale } = ctx;
   const count = counter(locale);
-  const first = chat.messages[0]?.date;
-  const last = chat.messages.at(-1)?.date;
-  const people = chat.participants;
+  const { first, last } = periodOf(chat);
+  const people = chat.participants.map((name) => chat.names?.[name] ?? name);
   const members =
     people.length > 12
       ? `${people.slice(0, 12).join(", ")} +${people.length - 12}`
@@ -162,11 +181,12 @@ export function chatPdfLabels(
 ): ChatViewLabels {
   const { t, locale } = ctx;
   const count = counter(locale);
+  const { first, last } = periodOf(chat);
   return {
     subtitle: t("pdfTool.subtitle", {
       count: count(total),
-      from: formatDay(locale, chat.messages[0]?.date),
-      to: formatDay(locale, chat.messages.at(-1)?.date),
+      from: formatDay(locale, first),
+      to: formatDay(locale, last),
     }),
     notice:
       printed < total

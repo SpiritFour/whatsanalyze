@@ -2,6 +2,12 @@
 
 <!-- One or two sentences. Link the preview once it is deployed. -->
 
+## Screenshots
+
+<!-- Before (live site) and after (this branch), phone and desktop, for each
+     screen that changed. Made-up chats only. How to host them: CLAUDE.md,
+     "Screenshots of what changed". -->
+
 ## Removed or replaced
 
 <!-- Anything a user could see or use before and can't now: buttons,
@@ -20,7 +26,3 @@
 - [ ] Phone-size screen, and iOS Safari for print, download, share or import
 - [ ] Preview link clicked through
 - [ ] Goes against no decision in whatsanalyze-internal, or the PR says so
-
-<!-- Before merging: the local AI review
-     (.claude/skills/pr-review/SKILL.md, then `pnpm ai-review <PR> OK <notes>`).
-     The `ai-review` check turns green from its comment. -->

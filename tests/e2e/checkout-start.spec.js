@@ -22,6 +22,29 @@ const comeBackFromCache = (page) =>
     ),
   );
 
+/**
+ * Every GA4 event, handed over the moment gtag queues it: the page is on its
+ * way out once it heads for Stripe, and its dataLayer goes with it.
+ */
+const recordEvents = async (page) => {
+  const events = [];
+  await page.exposeFunction("__gaEvent", (name, params) =>
+    events.push({ name, params }),
+  );
+  await page.addInitScript(() => {
+    const queue = (window.dataLayer = window.dataLayer || []);
+    const push = queue.push.bind(queue);
+    queue.push = (...calls) => {
+      for (const call of calls) {
+        const [command, name, params] = Array.from(call);
+        if (command === "event") window.__gaEvent(name, params);
+      }
+      return push(...calls);
+    };
+  });
+  return events;
+};
+
 test.describe("starting a checkout", () => {
   test("wakes the checkout up while the price is read, then goes to Stripe @mobile", async ({
     page,
@@ -55,23 +78,7 @@ test.describe("starting a checkout", () => {
 
   test("records how long the way to Stripe took", async ({ page }) => {
     await stubStripeCheckout(page);
-    // The page is on its way out once it heads for Stripe, so every event is
-    // handed over the moment gtag queues it.
-    const events = [];
-    await page.exposeFunction("__gaEvent", (name, params) =>
-      events.push({ name, params }),
-    );
-    await page.addInitScript(() => {
-      const queue = (window.dataLayer = window.dataLayer || []);
-      const push = queue.push.bind(queue);
-      queue.push = (...calls) => {
-        for (const call of calls) {
-          const [command, name, params] = Array.from(call);
-          if (command === "event") window.__gaEvent(name, params);
-        }
-        return push(...calls);
-      };
-    });
+    const events = await recordEvents(page);
 
     await page.goto("/subscribe");
     await page.getByRole("button", { name: "Subscribe Now" }).click();
@@ -92,6 +99,77 @@ test.describe("starting a checkout", () => {
       checkout_device: "desktop",
     });
     expect(redirect.params.wait_ms).toBeGreaterThanOrEqual(0);
+  });
+
+  test("reports Ultra as Ultra, from the price seen to the checkout", async ({
+    page,
+  }) => {
+    await stubStripeCheckout(page);
+    const events = await recordEvents(page);
+    await page.goto("/subscribe");
+    await expect.poll(() => events.map((e) => e.name)).toContain("view_item");
+    const viewed = events.find((e) => e.name === "view_item");
+    expect(viewed.params.items.map((i) => i.item_id)).toEqual([
+      "pro_subscription",
+      "ultra_subscription",
+    ]);
+
+    await page.getByRole("button", { name: "Get Ultra" }).click();
+    await expect(page).toHaveURL(STRIPE_CHECKOUT);
+    await expect
+      .poll(() => events.map((e) => e.name))
+      .toContain("begin_checkout");
+    const started = events.find((e) => e.name === "begin_checkout");
+    expect(started.params.origin).toBe("subscribe_page_ultra");
+    expect(started.params.items.map((i) => i.item_id)).toEqual([
+      "ultra_subscription",
+    ]);
+  });
+
+  test.describe("with yearly prices set up", () => {
+    // Offered only with Stripe's price ids, so the test brings its own.
+    test.beforeEach(({ page }) =>
+      page.route(/\/subscribe\/?$/, async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text())
+          .replace(/stripeYearlyPriceId:"\w*"/, 'stripeYearlyPriceId:"p_y"')
+          .replace(
+            /stripeUltraYearlyPriceId:"\w*"/,
+            'stripeUltraYearlyPriceId:"u_y"',
+          );
+        await route.fulfill({ response, body });
+      }),
+    );
+
+    for (const [button, plan, priceId, item, value] of [
+      ["Subscribe Now", null, "p_y", "pro_subscription_yearly", 39.99],
+      ["Get Ultra", "ultra", "u_y", "ultra_subscription_yearly", 149.99],
+    ]) {
+      test(`sells a year from "${button}" @mobile`, async ({ page }) => {
+        const checkout = await stubStripeCheckout(page);
+        const events = await recordEvents(page);
+        await page.goto("/subscribe/");
+        const price = page.locator(".highlight-card .plan-price");
+        // Monthly stays the first offer.
+        await expect(price).toContainText("€4.99");
+        await page.getByText("Yearly", { exact: false }).first().click();
+        await expect(price.locator(".amount")).toHaveText("€39.99");
+        await expect(price).toContainText("€3.33 a month");
+        await expect(price).toContainText("After the year, €9.99 a month");
+
+        await page.getByRole("button", { name: button }).click();
+        await expect(page).toHaveURL(STRIPE_CHECKOUT);
+        const { data } = checkout[0].postDataJSON();
+        expect(data).toMatchObject({ priceId, yearly: true });
+        expect(data.plan).toBe(plan);
+        await expect
+          .poll(() => events.map((e) => e.name))
+          .toContain("begin_checkout");
+        const { params } = events.find((e) => e.name === "begin_checkout");
+        expect(params.items[0].item_id).toBe(item);
+        expect(params.value).toBe(value);
+      });
+    }
   });
 
   test("can be started again after coming back from Stripe with the back gesture @mobile", async ({
@@ -123,7 +201,7 @@ test.describe("starting a checkout", () => {
     });
 
     await page.goto("/subscribe");
-    const subscribe = page.locator(".checkout-btn");
+    const subscribe = page.locator(".checkout-btn").first();
     await subscribe.click();
     await expect(subscribe).toBeDisabled();
     await expect(subscribe).toHaveText("Redirecting to Stripe...");
@@ -139,13 +217,16 @@ test.describe("starting a checkout", () => {
     await stubCallableFailure(page, "createCheckoutSession", "Stripe is down");
     await page.goto("/subscribe");
 
-    const alerted = page.waitForEvent("dialog");
-    await page.getByRole("button", { name: "Subscribe Now" }).click();
-    const dialog = await alerted;
-    expect(dialog.message()).toBe(
-      "Unable to start checkout. Please try again.",
+    // Closed the moment it opens: the alert holds the page, and with it a
+    // click that has not returned yet.
+    const alerted = new Promise((resolve) =>
+      page.once("dialog", async (dialog) => {
+        await dialog.dismiss();
+        resolve(dialog.message());
+      }),
     );
-    await dialog.dismiss();
+    await page.getByRole("button", { name: "Subscribe Now" }).click();
+    expect(await alerted).toBe("Unable to start checkout. Please try again.");
 
     await expect(
       page.getByRole("button", { name: "Subscribe Now" }),

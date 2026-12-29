@@ -1,8 +1,7 @@
 <template>
   <div class="landing-page">
-    <LandingHero
+    <ChatHero
       :breadcrumbs="breadcrumbs"
-      :eyebrow="t('toolsWordCounter.heroEyebrow')"
       :title="t('toolsWordCounter.heroTitle')"
       :subtitle="t('toolsWordCounter.heroSubtitle')"
       :note="t('toolsWordCounter.heroNote')"
@@ -14,7 +13,7 @@
           @reset="onReset"
         />
       </div>
-    </LandingHero>
+    </ChatHero>
 
     <!-- Results Section (Visible when chat is parsed) -->
     <LandingSection
@@ -28,7 +27,7 @@
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#a855f7">mdi-format-letter-case</v-icon>
+            <AppIcon name="mdi-format-letter-case" color="#a855f7" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -45,7 +44,10 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#21a68d">mdi-book-open-page-variant-outline</v-icon>
+            <AppIcon
+              name="mdi-book-open-page-variant-outline"
+              color="#21a68d"
+            />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -66,7 +68,7 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#38bdf8">mdi-text-box-search-outline</v-icon>
+            <AppIcon name="mdi-text-box-search-outline" color="#38bdf8" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -81,7 +83,7 @@
 
         <div class="metric-card">
           <div class="metric-icon">
-            <v-icon color="#f59e0b">mdi-star-shooting-outline</v-icon>
+            <AppIcon name="mdi-star-shooting-outline" color="#f59e0b" />
           </div>
           <div class="metric-meta">
             <span class="metric-label mono-label">{{
@@ -154,11 +156,11 @@
             </thead>
             <tbody>
               <tr v-for="p in analysis.participants" :key="p.name">
-                <td class="font-weight-bold name-cell">
-                  <span class="avatar-circle">{{ p.name.charAt(0) }}</span>
+                <td class="font-bold name-cell">
+                  <span class="avatar-circle">{{ firstLetter(p.name) }}</span>
                   {{ p.name }}
                 </td>
-                <td class="mono-cell font-weight-bold">
+                <td class="mono-cell font-bold">
                   {{ p.wordCount.toLocaleString() }}
                 </td>
                 <td class="mono-cell">
@@ -237,9 +239,11 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+import ChatHero from "~/components/landing/ChatHero.vue";
 import ToolDropzone from "~/components/tools/ToolDropzone.vue";
 import type { ChatMessage, ChatAttachment } from "~/composables/useChatTool";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { firstLetter } from "~/utils/initials";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
