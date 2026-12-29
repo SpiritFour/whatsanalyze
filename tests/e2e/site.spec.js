@@ -545,7 +545,12 @@ test.describe("the analyzer", () => {
       const path = locale === "en" ? "" : `/${locale}`;
       const html = await page.request.get(`${path}/tools/court-evidence/`);
       const file = `/video/court-evidence-${locale}`;
-      expect(await html.text()).toContain(`src="${file}.mp4"`);
+      const text = await html.text();
+      expect(text).toContain(`src="${file}.mp4"`);
+      // The poster is the first screen's largest picture on a desktop.
+      expect(text).toMatch(
+        new RegExp(`<link rel="preload"[^>]*href="${file}.webp"`),
+      );
       for (const [end, type] of [
         ["mp4", "video/mp4"],
         ["webp", "image/webp"],
@@ -565,6 +570,8 @@ test.describe("the analyzer", () => {
       (await gaEvents(page))
         .filter(({ name }) => name === "tool_video")
         .map(({ params }) => params.step);
+    // A phone, where the video starts below the first screen.
+    await page.setViewportSize({ width: 390, height: 660 });
     await page.goto("/de/tools/court-evidence");
     await expect(page.locator("#dropzone-slot")).toBeVisible();
     const video = page.locator(".court-video video");
