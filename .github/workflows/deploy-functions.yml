@@ -3,6 +3,11 @@
 # GA4 purchases got double-counted once. PR previews share the dev project, so
 # they are not deployed from here — deploy those by hand when testing a
 # backend change on a preview.
+#
+# Every merge deploys, also one that didn't touch the backend: when two merges
+# land close together, the first one's run can fail (its build never shows, or
+# its site deploy lost the race), and the next one then brings its functions
+# along. The Firebase CLI skips functions that haven't changed.
 
 name: Deploy functions
 
@@ -13,11 +18,6 @@ on:
         description: Firebase project alias from .firebaserc
         required: true
         type: string
-      before:
-        description: Commit the push started from. Empty deploys unconditionally.
-        required: false
-        type: string
-        default: ""
       wait_for_build_url:
         description: URL of the frontend's builds/latest.json to wait on
         required: false
@@ -35,24 +35,15 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # One at a time per project, so an older run can't finish over a newer one.
+    concurrency:
+      group: deploy-functions-${{ inputs.project }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Anything to deploy?
-        id: changes
-        run: |
-          before="${{ inputs.before }}"
-          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null \
-            || ! git diff --quiet "$before" HEAD -- functions firestore.rules; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No changes under functions/ or firestore.rules."
-          fi
 
       - name: Wait for the frontend to go live
-        if: steps.changes.outputs.deploy && inputs.wait_for_build_url != ''
+        if: inputs.wait_for_build_url != ''
         run: |
           for _ in $(seq 60); do
             live=$(curl -sf "${{ inputs.wait_for_build_url }}" | jq -r .id || true)
@@ -63,31 +54,29 @@ jobs:
           exit 1
 
       - uses: actions/setup-node@v4
-        if: steps.changes.outputs.deploy
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: functions/package-lock.json
 
       - uses: google-github-actions/auth@v2
-        if: steps.changes.outputs.deploy
         with:
           credentials_json: ${{ secrets.credentials }}
 
       - name: Deploy
-        if: steps.changes.outputs.deploy
         run: |
           npm --prefix functions ci
           npm --prefix functions run build
           # --force: answers the prompts a terminal would get (the container
           # image cleanup policy, deleting a function removed from the source).
-          npx -y firebase-tools@latest deploy \
+          # Pinned: it runs with production access. Same as in package.json.
+          npx -y firebase-tools@16.0.1 deploy \
             --only functions,firestore:rules \
             --project "${{ inputs.project }}" \
             --non-interactive --force
           # The share picture pages (share.whatsanalyze.com), a Hosting site
           # of their own that hands /p/** to sharePicture: after the function.
-          npx -y firebase-tools@latest deploy --config firebase.share.json \
+          npx -y firebase-tools@16.0.1 deploy --config firebase.share.json \
             --only hosting:share \
             --project "${{ inputs.project }}" \
             --non-interactive

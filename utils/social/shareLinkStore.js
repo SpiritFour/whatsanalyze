@@ -9,7 +9,6 @@ import {
   bytesToBase64Url,
   decodeShareToken,
   encodeShareToken,
-  parseSharePayload,
   parseSharedJson,
 } from "~/utils/social/shareLink";
 
@@ -105,10 +104,6 @@ async function loadSharedBytes(fragment) {
   const stored = await getDoc(doc(firestore(), "data", documentIdFor(id)));
   if (!stored.exists()) throw new Error("No such share link");
   return decryptBytes(stored.data().data, { iv, key });
-}
-
-export async function loadSharedAnalysis(fragment) {
-  return parseSharePayload(await loadSharedBytes(fragment));
 }
 
 /**
