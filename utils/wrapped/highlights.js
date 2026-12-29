@@ -2,6 +2,7 @@ import { isStopword, normalizeWord } from "~/utils/stopwords";
 import { getChemistry, getMoments } from "~/utils/wrapped/moments";
 import {
   LAUGH,
+  PHRASES,
   isDeleted,
   isMedia,
   withoutEditMark,
@@ -148,6 +149,7 @@ function newPerson(name) {
     oldEmoji: 0,
     night: 0,
     morning: 0,
+    greetings: 0,
     questions: 0,
     laughs: 0,
     periodEnds: 0,
@@ -190,6 +192,7 @@ function readMessage(person, message, hour) {
   if (SAME_EMOJI_RUN.test(text)) person.emojiRuns += 1;
 
   if (text.includes("?")) person.questions += 1;
+  if (PHRASES.morning.test(text)) person.greetings += 1;
   if (LAUGH.test(text)) person.laughs += 1;
   if (ELLIPSIS.test(text)) person.ellipses += 1;
   else if (/[^.]\.$/.test(text)) person.periodEnds += 1;
@@ -296,6 +299,14 @@ function roleScores(person, groupSize) {
       id: "nightOwl",
       score: share(person.night) / 0.22,
       value: round(share(person.night) * 100),
+    },
+    {
+      id: "goodMorning",
+      // Before the early bird, so it wins a tie: the greeting is the better
+      // story about the same mornings.
+      // A handful first: one "good morning" a year is manners, not a title.
+      score: person.greetings >= 5 ? person.greetings / written / 0.12 : 0,
+      value: person.greetings,
     },
     {
       id: "earlyBird",

@@ -653,6 +653,10 @@
             "title": "Les rires enregistrés",
             "line": "Rit dans {value} % des messages."
           },
+          "goodMorning": {
+            "title": "Le ministre du bonjour",
+            "line": "{value} « bonjour » envoyés. Qu’il pleuve ou qu’il vente."
+          },
           "paparazzi": {
             "title": "Le paparazzi",
             "line": "{value} % de photos, vidéos et vocaux."

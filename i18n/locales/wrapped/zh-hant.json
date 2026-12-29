@@ -653,6 +653,10 @@
             "title": "笑聲製造機",
             "line": "{value}% 的訊息都帶著笑意。"
           },
+          "goodMorning": {
+            "title": "早安部長",
+            "line": "發了 {value} 則早安訊息，風雨無阻。"
+          },
           "paparazzi": {
             "title": "狗仔隊",
             "line": "{value}% 是照片、影片和語音訊息。"

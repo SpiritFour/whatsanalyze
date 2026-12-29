@@ -56,4 +56,15 @@ describe("isStopword", () => {
     expect(isStopword("Yes!")).toBe(true);
     expect(isStopword("pizza!")).toBe(false);
   });
+
+  it("keeps the vowel sign a Hindi word ends in", () => {
+    expect(normalizeWord("है।")).toBe("है");
+    expect(normalizeWord("पार्टी!")).toBe("पार्टी");
+  });
+
+  it("knows Hindi filler words in both scripts", () => {
+    expect(isStopword("nahi")).toBe(true);
+    expect(isStopword("नहीं")).toBe(true);
+    expect(isStopword("yaar")).toBe(false);
+  });
 });
