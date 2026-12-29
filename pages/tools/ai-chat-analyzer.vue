@@ -150,13 +150,14 @@
                 type="button"
                 class="chip"
                 :class="{ 'chip--on': question === preset.id }"
-                @click="question = question === preset.id ? null : preset.id"
+                @click="pickQuestion(preset.id)"
               >
                 {{ preset.label }}
               </button>
             </div>
             <textarea
               v-if="question === 'custom'"
+              ref="ownQuestion"
               v-model="customQuestion"
               class="ask__input"
               rows="2"
@@ -1170,10 +1171,34 @@ const modelQuestion = computed(() =>
     ? t(`toolsAi.prompt_${question.value}`)
     : askedQuestion.value,
 );
-/** The cloud card and its button first, the rest of the ask behind a toggle. */
+/**
+ * The cloud card and its button first, the rest of the ask behind a toggle.
+ * Still so while the ask is open and its question emptied to write another:
+ * the box being typed in stays where it is.
+ */
 const askedFirst = computed(
-  () => linkAsked.value && !!askedQuestion.value && !sampleNeedsOwnChat.value,
+  () =>
+    linkAsked.value &&
+    (!!askedQuestion.value || askOpen.value) &&
+    !sampleNeedsOwnChat.value,
 );
+
+const ownQuestion = ref<HTMLTextAreaElement | null>(null);
+/**
+ * A question's chip. "Ask your own question" replaces the link's, so the page
+ * goes back to its usual order, the ask on top: with the link's still leading,
+ * the ask folded away at the first letter. That moves the box, so go with it.
+ */
+function pickQuestion(id: string) {
+  question.value = question.value === id ? null : id;
+  if (question.value !== "custom" || !linkAsked.value) return;
+  linkAsked.value = false;
+  askOpen.value = false;
+  void nextTick(() => {
+    ownQuestion.value?.scrollIntoView({ block: "center" });
+    ownQuestion.value?.focus({ preventScroll: true });
+  });
+}
 /**
  * A question for subscribers only (utils/ai/questions.js `pro`): no free
  * preview and no on-device reading. `proLocked`: picked by someone who isn't
