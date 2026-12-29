@@ -134,7 +134,8 @@ Results on 29.12.2026, test mode, with copies of today's products:
 - **Upgrade:** a customer with a direct Pro subscription bought Ultra
   through Managed Payments. The old subscription could still be ended with
   its paid month.
-- **Refund** through the API and opening the **Customer Portal** work.
+- **Refund** through the API, opening the **Customer Portal** and redeeming a
+  coupon offer in its cancel flow work.
 - **Customers outside the euro** see the price converted by Adaptive
   Pricing, with the euro price one tap away. A price with its own USD entry
   set to `exclusive` got tax on top.
