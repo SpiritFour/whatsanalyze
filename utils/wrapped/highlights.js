@@ -1,4 +1,5 @@
 import { isStopword, normalizeWord } from "~/utils/stopwords";
+import { isHinglish, isHinglishWord } from "~/utils/wrapped/hinglish";
 import { getChemistry, getMoments } from "~/utils/wrapped/moments";
 import {
   LAUGH,
@@ -159,6 +160,7 @@ function newPerson(name) {
     casedStarts: 0,
     lowercaseStarts: 0,
     slang: 0,
+    hinglish: 0,
     starts: 0,
     bursts: 0,
     replyMinutes: [],
@@ -213,6 +215,7 @@ function readMessage(person, message, hour) {
     const word = normalizeWord(raw);
     if (!word) continue;
     if (YOUNG_SLANG.has(word)) slangHit = true;
+    if (isHinglishWord(word)) person.hinglish += 1;
     if (word.length > 2 && !isStopword(word)) {
       person.wordCounts.set(word, (person.wordCounts.get(word) || 0) + 1);
     }
@@ -569,6 +572,10 @@ export function getHighlights(messages) {
     version: HIGHLIGHTS_VERSION,
     year: last.getFullYear(),
     isGroup: everyone.length > 2,
+    hinglish: isHinglish(
+      everyone.reduce((sum, person) => sum + person.hinglish, 0),
+      words,
+    ),
     peopleCount: everyone.length,
     totals: {
       messages: total,

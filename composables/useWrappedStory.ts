@@ -27,6 +27,7 @@ import {
 } from "~/utils/wrapped/story";
 import { refParam } from "~/utils/wrapped/pictureTest";
 import { storyOrigin } from "~/utils/wrapped/storyOrigin";
+import { HINGLISH_ROLES } from "~/utils/wrapped/hinglish";
 import { wrappedPicture } from "~/utils/wrapped/picture";
 import { captionShareImage } from "~/utils/ai/shareImage";
 
@@ -177,13 +178,23 @@ export function useWrappedStory() {
       )
       .join(" · ");
 
-  const roleTitle = (id: RoleId) => t(`results.story.roles.list.${id}.title`);
+  // A Hinglish chat read in English gets its roles in Hinglish: that is how
+  // the group talks, and the card goes back into the group.
+  const hinglish = computed(
+    () => locale.value === "en" && highlights.value?.hinglish === true,
+  );
+  const roleTitle = (id: RoleId) =>
+    hinglish.value
+      ? HINGLISH_ROLES[id].title
+      : t(`results.story.roles.list.${id}.title`);
   // The two roles about reply time quote it as a time ("6 min", "2 h").
-  const roleLine = (id: RoleId, value: number) =>
-    t(`results.story.roles.list.${id}.line`, {
-      value:
-        id === "speedster" || id === "ghost" ? duration(value) : fmt(value),
-    });
+  const roleLine = (id: RoleId, value: number) => {
+    const shown =
+      id === "speedster" || id === "ghost" ? duration(value) : fmt(value);
+    return hinglish.value
+      ? HINGLISH_ROLES[id].line.replace("{value}", shown)
+      : t(`results.story.roles.list.${id}.line`, { value: shown });
+  };
 
   return {
     result,

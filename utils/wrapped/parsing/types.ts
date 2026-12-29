@@ -158,6 +158,8 @@ export interface Highlights {
   version: number;
   year: number;
   isGroup: boolean;
+  /** Hindi in Latin letters (utils/wrapped/hinglish.js). Absent in stories shared before it. */
+  hinglish?: boolean;
   peopleCount: number;
   totals: {
     messages: number;
