@@ -106,6 +106,24 @@ describe("buildDigest", () => {
     );
   });
 
+  test("a damaged export's endless name doesn't fail the analysis", () => {
+    for (const filler of ["\0", "💘"]) {
+      const { digest, anonymize } = buildDigest(
+        [
+          msg("Tom", "hi Olivia", 1),
+          msg(`Olivia${filler.repeat(60_000)}`, "hi Tom", 2),
+          msg("\0\0", "x", 3),
+        ],
+        10_000,
+      );
+      expect(digest.participants).toHaveLength(3);
+      expect(anonymize("Tom says no")).toBe("Person A says no");
+      if (filler === "\0") {
+        expect(digest.transcript).toContain("Person A: hi Person B");
+      }
+    }
+  });
+
   test("throws when nobody said anything", () => {
     expect(() => buildDigest([msg("System", "x")], 100)).toThrow("no_messages");
   });

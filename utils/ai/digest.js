@@ -24,6 +24,9 @@ const MAX_MESSAGE_CHARS = 280;
  */
 const MAX_PARTICIPANTS = 50;
 
+/** Far above any real name; a longer one is a damaged line of the export. */
+const MAX_NAME_CHARS = 200;
+
 /** WhatsApp's stand-ins for media, in the languages it exports. */
 const MEDIA_PLACEHOLDER =
   /^<.*(omitted|omitido|omis|weggelassen|ausgeschlossen|omessi|ocultad|non inclus|nicht einbezogen)>$|^(image|video|audio|sticker|GIF|document) omitted$/i;
@@ -141,6 +144,14 @@ const usablePart = (part) =>
     ? [...part].length >= 2
     : part.length >= 3 && !/^\+?\d/.test(part);
 
+/**
+ * A name as it can be looked for in a text. A damaged export can give one tens
+ * of thousands of characters, mostly empty bytes: too large for a pattern,
+ * which failed the whole analysis.
+ */
+const searchable = (author) =>
+  head(author.replace(/\p{Cc}+/gu, " ").trim(), MAX_NAME_CHARS).trim();
+
 const pad = (n) => String(n).padStart(2, "0");
 const stamp = (d) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(
@@ -185,20 +196,22 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
     const a = alias(i);
     names[a] = author;
     aliasOf.set(author, a);
-    replacements.push([namePattern(author), `$1${a}`]);
-    written.push(author);
-    const cjk = CJK.test(author);
+    const name = searchable(author);
+    if (!name) return;
+    replacements.push([namePattern(name), `$1${a}`]);
+    written.push(name);
+    const cjk = CJK.test(name);
     // The full name run together is a handle or a password, never a word:
     // match it anywhere ("janedoe92", "JaneDoeStreet"). In CJK script it is
     // simply how the name is written ("佐藤美咲" for "佐藤 美咲").
-    const joined = author.replace(/\s+/g, "");
-    if (joined !== author && (joined.length >= 6 || cjk)) {
+    const joined = name.replace(/\s+/g, "");
+    if (joined !== name && (joined.length >= 6 || cjk)) {
       replacements.push([new RegExp(joined.replace(ESCAPE, "\\$&"), "gi"), a]);
       written.push(joined);
     }
-    const parts = cjk ? cjkParts(author) : [author.split(/\s+/)[0]];
+    const parts = cjk ? cjkParts(name) : [name.split(/\s+/)[0]];
     for (const part of parts) {
-      if (part !== author && usablePart(part)) {
+      if (part !== name && usablePart(part)) {
         firstNames.push([namePattern(part), `$1${a}`]);
         written.push(part);
       }
