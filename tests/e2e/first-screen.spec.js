@@ -79,14 +79,21 @@ test("the Signal page keeps the WhatsApp chat as a PDF", async ({ page }) => {
   await expect(page).toHaveURL(/switch-from-whatsapp-to-signal/);
 });
 
-test("the Signal page speaks the reader's language where it is translated", async ({
-  page,
-}) => {
-  await page.goto("/ja/switch-from-whatsapp-to-signal/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "WhatsApp から Signal へ乗り換える",
-  );
-});
+for (const [locale, title] of [
+  ["ja", "WhatsApp から Signal へ乗り換える"],
+  ["de", "Von WhatsApp zu Signal wechseln"],
+  ["es", "Cómo pasar de WhatsApp a Signal"],
+  ["fr", "Passer de WhatsApp à Signal"],
+  ["it", "Passare da WhatsApp a Signal"],
+  ["pt", "Como mudar do WhatsApp para o Signal"],
+]) {
+  test(`the Signal page speaks the reader's language: ${locale}`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/switch-from-whatsapp-to-signal/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  });
+}
 
 test("the voice page takes the voice notes along to the PDF tool", async ({
   page,
