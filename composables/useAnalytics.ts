@@ -22,6 +22,7 @@ import {
   YEARLY_PRICE,
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
+import { withoutPatternSource } from "~/utils/withoutPatternSource";
 
 export { cleanPath, contentGroupFor };
 import {
@@ -131,7 +132,7 @@ export function sanitizeParams(
     } else if (typeof val === "boolean") {
       clean[cleanKey] = val;
     } else {
-      const strVal = String(val).trim().slice(0, 100);
+      const strVal = withoutPatternSource(String(val)).trim().slice(0, 100);
       clean[cleanKey] = strVal;
     }
   }
