@@ -426,7 +426,7 @@ import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchas
 import { Chat } from "~/utils/transformChatData";
 import PdfAnalyticsCapture from "~/components/pdf/AnalyticsCapture.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
-import { chatDays as daysOf } from "~/utils/chatDays";
+import { isoDay } from "~/utils/chatDays";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import {
   chatCoverContent,
@@ -586,7 +586,13 @@ const writtenCount = computed(
 );
 
 /** The chat's first and last day, as bounds for the date range. */
-const chatDays = computed(() => daysOf(chat.value?.chatObject));
+const chatDays = computed(() => {
+  const messages = chat.value?.chatObject || [];
+  return {
+    first: isoDay(messages[0]?.date),
+    last: isoDay(messages.at(-1)?.date),
+  };
+});
 
 // ----- reset: everything back to how a new chat starts, the point of view
 // kept. Photos chosen earlier stay stored, unused, until picked again.
