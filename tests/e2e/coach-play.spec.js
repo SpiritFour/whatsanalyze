@@ -1,8 +1,8 @@
 /**
  * "Play it through" in the AI coach: how someone in the chat is likely to
  * react to what the reader plans to say. For Ultra only, in the cloud only,
- * and off until nuxt.config.js turns `coachPlay` on. Every callable is
- * stubbed, so no answer here says anything about the prompt.
+ * and behind `coachPlay` in nuxt.config.js. Every callable is stubbed, so no
+ * answer here says anything about the prompt.
  */
 const {
   EXAMPLE_CHAT,
