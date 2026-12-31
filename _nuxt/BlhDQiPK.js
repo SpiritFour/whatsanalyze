@@ -1,0 +1,1 @@
+import{W as e,p as t}from"./CfdpfdXy.js";import{t as n}from"./C8Rl7Frd.js";var r={__name:`facebook-messenger-chat-analyzer`,setup(r){return(r,i)=>(e(),t(n,{messenger:`facebook-messenger`,"fallback-title":`Facebook Messenger Chat Analyzer`}))}};export{r as default};
