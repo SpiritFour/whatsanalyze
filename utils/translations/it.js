@@ -1021,6 +1021,8 @@ export default {
     toolViewerTitle: "Lettore e ricerca nelle chat",
     toolViewerText:
       "Apri una chat esportata e leggila come nell'app. Cerca, filtra per persona o data e vai a qualsiasi giorno.",
+    previousTool: "Strumento precedente ({group})",
+    nextTool: "Strumento successivo ({group})",
     openTool: "Apri strumento",
     comingSoon: "In arrivo",
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",

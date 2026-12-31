@@ -1041,6 +1041,8 @@ export default {
     toolViewerTitle: "Lecteur de discussions et recherche",
     toolViewerText:
       "Ouvrez une discussion exportée et lisez-la comme dans l'appli. Cherchez, filtrez par personne ou par date et allez à n'importe quel jour.",
+    previousTool: "Outil précédent ({group})",
+    nextTool: "Outil suivant ({group})",
     openTool: "Ouvrir l'outil",
     comingSoon: "Bientôt disponible",
     sectionPillarsEyebrow: "Confidentialité dès la conception",

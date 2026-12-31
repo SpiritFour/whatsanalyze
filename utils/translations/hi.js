@@ -1405,6 +1405,8 @@ export default {
     toolViewerTitle: "चैट व्यूअर और खोज",
     toolViewerText:
       "एक्सपोर्ट की हुई चैट खोलें और ऐप की तरह पढ़ें। उसमें खोजें, व्यक्ति या तारीख से फ़िल्टर करें और किसी भी दिन पर जाएँ।",
+    previousTool: "पिछला टूल ({group})",
+    nextTool: "अगला टूल ({group})",
     openTool: "टूल खोलें",
     comingSoon: "जल्द आ रहा है",
     sectionPillarsEyebrow: "डिज़ाइन से निजी",

@@ -1316,6 +1316,8 @@ export default {
     toolViewerTitle: "聊天檢視器與搜尋",
     toolViewerText:
       "開啟匯出的聊天，像在 App 裡一樣閱讀。可以搜尋、依人物或日期篩選，並跳到任何一天。",
+    previousTool: "上一個工具 ({group})",
+    nextTool: "下一個工具 ({group})",
     openTool: "開啟工具",
     comingSoon: "即將推出",
     sectionPillarsEyebrow: "隱私優先的設計",

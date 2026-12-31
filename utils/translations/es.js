@@ -1417,6 +1417,8 @@ export default {
     toolViewerTitle: "Visor y buscador de chats",
     toolViewerText:
       "Abre un chat exportado y léelo como en la app. Busca, filtra por persona o fecha y salta a cualquier día.",
+    previousTool: "Herramienta anterior ({group})",
+    nextTool: "Herramienta siguiente ({group})",
     openTool: "Abrir herramienta",
     comingSoon: "Próximamente",
     sectionPillarsEyebrow: "Privacidad por diseño",

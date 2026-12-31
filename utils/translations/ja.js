@@ -1409,6 +1409,8 @@ export default {
     toolViewerTitle: "チャットビューアー＆検索",
     toolViewerText:
       "エクスポートしたトークを開いて、アプリと同じように読めます。検索、人や日付での絞り込み、好きな日への移動もできます。",
+    previousTool: "前のツール ({group})",
+    nextTool: "次のツール ({group})",
     openTool: "ツールを開く",
     comingSoon: "近日公開",
     sectionPillarsEyebrow: "設計段階からのプライバシー",
