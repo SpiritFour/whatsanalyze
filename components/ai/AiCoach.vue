@@ -14,7 +14,7 @@
         class="chip"
         :class="{ 'chip--on': kind === option }"
         :aria-checked="kind === option"
-        @click="kind = option"
+        @click="pickKind(option)"
       >
         {{ t(`toolsAi.coach_${option}`) }}
       </button>
@@ -85,6 +85,10 @@
             <p class="mono-label">{{ t("toolsAi.coachSentExcerpts") }}</p>
             <pre>{{ sentFor.get(i)?.excerpts }}</pre>
           </template>
+          <template v-if="sentFor.get(i)?.known?.length">
+            <p class="mono-label">{{ t("toolsAi.coachSentKnown") }}</p>
+            <pre>{{ sentFor.get(i)?.known?.join("\n") }}</pre>
+          </template>
           <p class="mono-label">{{ t("toolsAi.coachSentSample") }}</p>
           <pre class="coach__sent-sample">{{ sentFor.get(i)?.sample }}</pre>
         </div>
@@ -117,9 +121,33 @@
       {{ t(`toolsAi.error_${errorKey}`) }}
     </p>
 
+    <!-- "Play it through" without Ultra: what it is and where to get it,
+         in place of the box -->
+    <div
+      v-if="playLocked"
+      class="coach__bubble coach__nudge"
+      data-testid="coach-play-gate"
+    >
+      <strong>{{ t("toolsAi.coachPlayGateTitle") }}</strong>
+      <p>{{ t("toolsAi.coachPlayGateText") }}</p>
+      <NuxtLink
+        :to="subscribeLink"
+        class="coach__send coach__nudge-cta"
+        @click="analyticsTools.ctaClick('ai', 'subscribe', null, 'coach_play')"
+      >
+        {{ t("subscribePage.ultraCta") }}
+      </NuxtLink>
+    </div>
+    <p v-else-if="kind === 'play'" class="coach__text">
+      {{ t("toolsAi.coachPlayIntro") }}
+    </p>
+
     <!-- Before the first question: who the reader is, and that the chat
          is theirs. Not for the sample: its answers were made in advance. -->
-    <div v-if="!sample && !confirmed && !replyOnly" class="coach__gate">
+    <div
+      v-if="!sample && !confirmed && !replyOnly && !playLocked"
+      class="coach__gate"
+    >
       <!-- Reply help between two people: the message picked below says it. -->
       <template v-if="needsMe && !(kind === 'reply' && people.length === 2)">
         <p class="coach__label">{{ t("toolsAi.coachWhoAmI") }}</p>
@@ -273,7 +301,7 @@
         </template>
       </div>
     </div>
-    <form class="coach__form" @submit.prevent="send()">
+    <form v-if="!playLocked" class="coach__form" @submit.prevent="send()">
       <button
         v-if="replyOnly && !draftOpen"
         type="button"
@@ -349,7 +377,7 @@
         @copy-failed="analyticsTools.replyChatCopyFailed()"
       />
     </div>
-    <p class="coach__note mono-label">
+    <p v-if="!playLocked" class="coach__note mono-label">
       {{ note }}
     </p>
 
@@ -399,6 +427,7 @@ import { guessReplyTo } from "~/utils/ai/pasteReply";
 import { useReplyFor } from "~/composables/useReplyFor";
 import {
   buildDigest,
+  knownFacts,
   idLines,
   readerText,
   restoreNames,
@@ -406,6 +435,7 @@ import {
 } from "~/utils/ai/digest";
 import {
   buildCoachHistory,
+  coachKinds,
   isUnchangedRewrite,
   needsSupport,
   splitWhy,
@@ -439,6 +469,9 @@ import { callableErrorCode } from "~/utils/ai/cloudErrors";
 import {
   CLOUD_TRANSCRIPT_CHARS,
   MAX_BACKGROUND_CHARS,
+  MAX_KNOWN_CHARS,
+  MAX_KNOWN_FACT_CHARS,
+  MAX_KNOWN_FACTS,
   MAX_COACH_CHARS,
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
@@ -470,6 +503,11 @@ const props = defineProps<{
    * the coach is told the same, anonymized the same way.
    */
   background?: string;
+  /**
+   * What earlier readings of this saved chat found, with real names: sent
+   * along with a cloud question, anonymized the same way.
+   */
+  known?: string[];
   /**
    * After a free cloud preview: no subscription, so each cloud reply is one
    * of the few free ones a visitor gets a day.
@@ -686,17 +724,60 @@ const supportKey = (key: string, reason?: SafetyReason | null) =>
 
 /** Free replies left today, once the first free reply has said. */
 const freeLeft = ref<number | null>(null);
+/** Play-throughs left today, once the first one has said. */
+const playsLeft = ref<number | null>(null);
 const note = computed(() => {
   if (props.sample) return t("toolsAi.coachNoteSample");
   if (props.mode !== "cloud") return t("toolsAi.coachNoteLocal");
-  if (!props.free) return t("toolsAi.coachNoteCloud");
-  return freeLeft.value === null
-    ? t("toolsAi.coachNoteFree")
-    : t("toolsAi.coachNoteFreeLeft", { n: freeLeft.value });
+  let cloud = !props.free
+    ? t("toolsAi.coachNoteCloud")
+    : freeLeft.value === null
+      ? t("toolsAi.coachNoteFree")
+      : t("toolsAi.coachNoteFreeLeft", { n: freeLeft.value });
+  if (kind.value === "play") {
+    cloud =
+      playsLeft.value === null
+        ? t("toolsAi.coachNotePlay")
+        : t("toolsAi.coachNotePlayLeft", { n: playsLeft.value });
+  }
+  // Said before a question goes: earlier findings are sent along with it.
+  return props.known?.length
+    ? `${cloud} ${t("toolsAi.cloudConsentKnown")}`
+    : cloud;
 });
 
-const kinds: CoachKind[] = ["ask", "reply"];
+const { coachPlay } = useRuntimeConfig().public;
+const kinds = computed(
+  () =>
+    coachKinds({
+      coachPlay,
+      mode: props.mode,
+      sample: !!props.sample,
+    }) as CoachKind[],
+);
 const kind = ref<CoachKind>(props.initialKind ?? "ask");
+/**
+ * The function said the subscription isn't Ultra. The browser only has the
+ * plan from the last login, and the function looks it up each time.
+ */
+const notUltra = ref(false);
+/** "Play it through" is picked by someone who doesn't have Ultra. */
+const playLocked = computed(
+  () =>
+    kind.value === "play" &&
+    (notUltra.value ||
+      !subscriptionStore.isSubscriptionValid ||
+      !subscriptionStore.isUltra),
+);
+let playOpened = false;
+function pickKind(option: CoachKind) {
+  // A play-through's errors are about its own limits: gone with it.
+  if (kind.value === "play") errorKey.value = null;
+  kind.value = option;
+  if (option !== "play" || playOpened) return;
+  playOpened = true;
+  analyticsTools.aiCoachPlayOpen(playLocked.value ? "gate" : "open");
+}
 const draft = ref("");
 /** What should I reply?: the draft box opens on "I already have a draft". */
 const draftOpen = ref(false);
@@ -831,7 +912,7 @@ onBeforeUnmount(() => search?.dispose());
  * only ever added), for "see what was sent". Not kept with the chat.
  */
 const sentFor = shallowReactive(
-  new Map<number, { sample: string; excerpts: string }>(),
+  new Map<number, { sample: string; excerpts: string; known?: string[] }>(),
 );
 const showing = ref<number | null>(null);
 
@@ -852,9 +933,16 @@ function suggest(suggestion: { id: string; text: string }) {
   if (confirmed.value) void send();
 }
 
-/** The free questions are used up for today: the AI says so, with Pro. */
+/**
+ * The free questions are used up for today: the AI says so, with Pro. Not
+ * under a play-through, which is never one of them.
+ */
 const nudge = computed(
-  () => props.mode === "cloud" && !!props.free && freeLeft.value === 0,
+  () =>
+    props.mode === "cloud" &&
+    !!props.free &&
+    freeLeft.value === 0 &&
+    kind.value !== "play",
 );
 
 /**
@@ -945,7 +1033,7 @@ const draftBox = ref<HTMLTextAreaElement | null>(null);
  * The sample has no box: its question is one answered in advance.
  */
 function prefill(text: string) {
-  kind.value = "ask";
+  pickKind("ask");
   if (props.sample) {
     const turn = props.sample.find((t) => t.prompt === text);
     if (turn && !asked.value.has(turn.id)) void askSample(turn);
@@ -1000,12 +1088,15 @@ function replyLines(messages: unknown[], picked: number[]) {
 
 async function send() {
   const text = draft.value.trim();
+  // As picked now: another can be picked while this one is on its way.
+  const sentKind = kind.value;
   const picked = pickedReply.value;
   if (
     (!text && !picked.length) ||
     thinking.value ||
     (!props.sample && !confirmed.value) ||
-    nudge.value
+    nudge.value ||
+    playLocked.value
   )
     return;
   errorKey.value = null;
@@ -1015,7 +1106,7 @@ async function send() {
   }
   analyticsTools.aiCoachMessage(
     props.sample ? "sample" : props.mode,
-    kind.value,
+    sentKind as Exclude<CoachKind, "paste">,
     !!props.background?.trim(),
   );
 
@@ -1065,7 +1156,8 @@ async function send() {
 
   thinking.value = true;
   let found: AskResult | null = null;
-  let sentNow: { sample: string; excerpts: string } | null = null;
+  let sentNow: { sample: string; excerpts: string; known?: string[] } | null =
+    null;
   try {
     let reply: string;
     let sent = new Set<string>();
@@ -1080,9 +1172,18 @@ async function send() {
       const excerpts = found.excerpts || undefined;
       sent = sentIds(transcript, excerpts);
       turn.read = found.read;
+      // shortcut: cloud only, like the reading (the on-device model's
+      // context has no room for them).
+      const known = knownFacts(anonymize, props.known, {
+        count: MAX_KNOWN_FACTS,
+        chars: MAX_KNOWN_FACT_CHARS,
+        total: MAX_KNOWN_CHARS,
+      });
       const cloud = await coachInCloud(
         useNuxtApp().$functions,
-        props.free
+        // An Ultra subscriber looking back at a free preview: a play-through
+        // is theirs there too.
+        props.free && sentKind !== "play"
           ? null
           : {
               email: subscriptionStore.getEmail!,
@@ -1091,24 +1192,26 @@ async function send() {
         {
           digest: { ...digest, transcript },
           language: props.language,
-          kind: kind.value,
+          kind: sentKind,
           history,
           cite: true,
           facts: facts.value,
           excerpts,
+          known,
           ...options,
         },
       );
       reply = cloud.reply;
-      sentNow = { sample: transcript, excerpts: excerpts ?? "" };
+      sentNow = { sample: transcript, excerpts: excerpts ?? "", known };
       if (cloud.free) freeLeft.value = cloud.allowance.remaining;
       else emit("allowance", cloud.allowance);
+      if (cloud.playsLeft !== undefined) playsLeft.value = cloud.playsLeft;
     } else {
       reply = await coachLocally(
         props.localModel!,
         digest,
         onDeviceLanguage(props.language) as AiLanguage,
-        kind.value,
+        sentKind,
         history,
         options,
         () => {},
@@ -1116,7 +1219,7 @@ async function send() {
       // The small model can hand the draft back word for word and explain a
       // change it never made: say so, and keep the draft to try again.
       if (
-        kind.value === "reply" &&
+        sentKind === "reply" &&
         coachOutcome(reply).kind === "answer" &&
         isUnchangedRewrite(reply, turn.sent)
       ) {
@@ -1147,7 +1250,13 @@ async function send() {
       );
       if (outcome.kind === "decline") turn.declined = outcome.reason ?? "other";
     }
-    if (props.replyOnly) analyticsTools.replyChatShown(outcome.kind);
+    if (props.replyOnly) {
+      analyticsTools.replyChatShown(outcome.kind);
+      // For the hub: that reply help was given, not what it said.
+      if (!turn.support && !turn.declined) {
+        void library.recordActivity(props.chat, "reply");
+      }
+    }
     analyticsTools.aiCoachAnswer({
       mode: props.mode,
       outcome: outcome.kind,
@@ -1175,10 +1284,15 @@ async function send() {
       "daily_limit",
       "coach_free_used",
       "preview_cap",
+      "play_daily_limit",
+      "play_cap",
     ];
     const code = callableErrorCode(message);
-    errorKey.value = known.includes(code) ? code : props.mode;
+    // The box makes way for what Ultra is; what they wrote stays in it.
+    if (code === "ultra_only") notUltra.value = true;
+    else errorKey.value = known.includes(code) ? code : props.mode;
     if (code === "coach_free_used") freeLeft.value = 0;
+    if (code === "play_daily_limit") playsLeft.value = 0;
     analyticsTools.error("ai", `coach_${props.mode}:${message}`);
     if (props.mode === "local") {
       reportLocalFailure(message, props.localModel?.id, "coach");

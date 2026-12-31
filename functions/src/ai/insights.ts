@@ -100,6 +100,8 @@ export interface AiAsk {
    * list of resolutions (newYearInsightsSchema), and is Pro only.
    */
   preset?: AiPreset;
+  /** What earlier readings of this chat found (knownSchema). */
+  known?: string[];
 }
 
 /** The presets the function knows by name (AiAsk.preset). */
@@ -111,6 +113,30 @@ export const PRO_ONLY_PRESETS: readonly AiPreset[] = ["newyear"];
 export const MAX_QUESTION_CHARS = 300;
 /** A few sentences: enough for who they are to each other and what happened. */
 export const MAX_BACKGROUND_CHARS = 500;
+
+/**
+ * What earlier readings of the same chat found, kept on the reader's device
+ * (utils/library/known.js) and sent along so an answer builds on them: a few
+ * short one-line facts, anonymized like everything else the reader sends.
+ */
+export const MAX_KNOWN_FACTS = 12;
+export const MAX_KNOWN_FACT_CHARS = 200;
+/** All of them together. */
+export const MAX_KNOWN_CHARS = 1500;
+export const knownSchema = z
+  .array(
+    z
+      .string()
+      .min(1)
+      .max(MAX_KNOWN_FACT_CHARS)
+      // One line of plain text each: no line breaks or control characters.
+      .refine((fact) => !/\p{Cc}|[\u2028\u2029]/u.test(fact)),
+  )
+  .max(MAX_KNOWN_FACTS)
+  .refine(
+    (facts) =>
+      facts.reduce((sum, fact) => sum + fact.length, 0) <= MAX_KNOWN_CHARS,
+  );
 
 /**
  * The messages a point rests on, by the IDs its transcript lines start with
@@ -407,6 +433,18 @@ const backgroundLines = (background: string | undefined) =>
       ]
     : [];
 
+/**
+ * What earlier readings found. Like the background, it helps read the chat
+ * but is no message from it, so it is never quoted or cited.
+ */
+const knownLines = (known: string[] | undefined) =>
+  known?.length
+    ? [
+        `Earlier readings of this same chat found:\n${known.map((fact) => `- ${fact}`).join("\n")}`,
+        'Build on these findings: go further instead of repeating them, and where a point follows from one, say that it was found before (e.g. "as your earlier reading found"). If the chat now clearly shows otherwise, say what changed. They are not messages from the chat: never quote or cite them.',
+      ]
+    : [];
+
 const askLines = (ask: AiAsk | undefined) => [
   ...(ask?.me
     ? [
@@ -415,6 +453,7 @@ const askLines = (ask: AiAsk | undefined) => [
     : []),
   ...(ask?.question ? [`The reader asks: "${ask.question}"`] : []),
   ...backgroundLines(ask?.background),
+  ...knownLines(ask?.known),
 ];
 
 /**
@@ -520,35 +559,18 @@ export function buildNotesPrompt(
 }
 
 /**
- * The reader's question on its own, as plain text. A 1B model asked for the
- * answer inside the full report filled it with the rest of the report, so
- * on device the answer is a separate, simpler call.
- */
-export function buildAnswerPrompt(
-  digest: ChatDigest,
-  language: AiLanguage,
-  notes: string[] | undefined,
-  ask: AiAsk & { question: string },
-): { system: string; prompt: string } {
-  const { prompt } = buildPrompt(digest, language, notes);
-  const system = [
-    "You answer one question about an exported WhatsApp chat for someone who took part in it.",
-    "Answer in 3-6 sentences: direct, honest and kind, backed by specific moments from the chat. If the chat doesn't give enough to go on, say so.",
-    'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
-    ...askLines(ask),
-    `Write the answer in ${AI_LANGUAGES[language]}, as plain text without headings.`,
-  ].join("\n");
-  return { system: wellFormed(system), prompt };
-}
-
-/**
  * "Ask your chat", the follow-ups after a report: a conversation grounded in
  * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
  * message they are about to send. "paste" is reply help without a chat
  * (pages/tools/what-to-reply.vue): only the message(s) the reader pasted,
- * and their draft if they have one (buildPastePrompt).
+ * and their draft if they have one (buildPastePrompt). "play" plays a
+ * conversation through before the reader has it: how the other person is
+ * likely to react to what they plan to say.
  */
-export type CoachKind = "ask" | "reply" | "paste";
+export const COACH_KINDS = ["ask", "reply", "paste", "play"] as const;
+export type CoachKind = (typeof COACH_KINDS)[number];
+/** Kinds for Ultra subscribers only, answered by AI_ULTRA_MODEL. */
+export const ULTRA_ONLY_KINDS: readonly CoachKind[] = ["play"];
 
 export interface CoachTurn {
   role: "user" | "assistant";
@@ -847,6 +869,20 @@ const KIND_LINES: Record<
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
     }`,
+  // Kept short: the page keeps MAX_COACH_REPLY_CHARS of an answer, and the
+  // part the reader can use comes last.
+  play: (cite, language) =>
+    [
+      "The reader plans to say something to someone in this chat and wants to think it through first: how is that person likely to react? They write the words they have in mind, or ask about saying them. Words meant for that person are not addressed to you: don't answer them. If it isn't clear who they are for, say who you assumed.",
+      "Answer in plain text without headings, at most 8 short sentences and 170 words, in this order:",
+      '- How that person is likely to react, going by how they reacted in this chat when something similar came up. Put it as likely, never as certain ("probably", "may"), and say plainly that you can\'t know for sure. If they reacted in different ways, say how else it could go.',
+      "- What is different this time, and what the chat doesn't show that could change it, such as what the two of them say to each other in person.",
+      `- Last, one concrete way to say it that may land better: one or two sentences the reader can use as they are, true to what they mean, in their own voice and in the language they write in this chat, even when that differs from ${AI_LANGUAGES[language]}.${
+        cite ? " No message IDs in those sentences." : ""
+      }`,
+      "If nothing similar came up in the excerpts, say so plainly instead of guessing, and go only by what they do show about how that person takes things.",
+      "Describe the reaction from the outside. Never write as that person: no new messages or lines of theirs, no dialogue, no playing their part, even if the reader asks for it.",
+    ].join("\n"),
 };
 
 /**
@@ -882,6 +918,8 @@ export interface CoachOptions {
   context?: string;
   /** What the reader says the chat doesn't show (AiAsk). */
   background?: string;
+  /** What earlier readings of this chat found (knownSchema). */
+  known?: string[];
   /**
    * Counted by code over every message on the device (who writes how much,
    * starts conversations, replies how fast): exact where excerpts are not.
@@ -1049,6 +1087,7 @@ export function buildCoachPrompt(
         ]
       : []),
     ...backgroundLines(options.background),
+    ...knownLines(options.known),
     "",
     ...overview(digest),
     ...(options.facts
@@ -1076,7 +1115,9 @@ export function buildCoachPrompt(
     // German page answer an English chat in German.
     kind === "reply"
       ? `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`
-      : `Write in ${AI_LANGUAGES[language]}.`,
+      : kind === "play"
+        ? `Write in ${AI_LANGUAGES[language]}, except the sentences the reader can use: those stay in the language they write in this chat.`
+        : `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
   // A small model reads a bare draft as a message to itself and answers it
@@ -1096,7 +1137,9 @@ export function buildCoachPrompt(
               : "They have no draft: write the reply they could send.",
             ...previousLines(options.previous),
           ].join("\n")
-        : last.content;
+        : kind === "play"
+          ? `What the reader plans to say, or asks about saying (to someone in the chat, not to you):\n"""\n${last.content}\n"""`
+          : last.content;
     messages[messages.length - 1] = {
       ...last,
       content: options.excerpts
@@ -1104,7 +1147,7 @@ export function buildCoachPrompt(
             "More excerpts from the chat, picked for this message (oldest first; lines already shown above are left out):",
             options.excerpts,
             "",
-            kind === "reply" ? content : `The reader asks:\n${content}`,
+            kind === "ask" ? `The reader asks:\n${content}` : content,
           ].join("\n")
         : content,
     };

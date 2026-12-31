@@ -10,7 +10,7 @@ import { generateText, Output, type LanguageModel } from "ai";
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
-import type { DocumentData } from "firebase-admin/firestore";
+import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import {
@@ -29,6 +29,7 @@ import {
   MAX_COACH_REPLY_CHARS,
   MAX_COACH_TURNS,
   coachTurnsFilled,
+  COACH_KINDS,
   MAX_QUESTION_CHARS,
   buildCoachPrompt,
   REPLY_FOR,
@@ -39,11 +40,14 @@ import {
   insightsSchema,
   newYearInsightsSchema,
   PRO_ONLY_PRESETS,
+  ULTRA_ONLY_KINDS,
   keepSentCites,
+  knownSchema,
   placeMoments,
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
+import { returnToday, takeToday, today, usedToday } from "./dailyCount";
 import { nextUsage } from "./usage";
 
 /**
@@ -92,6 +96,16 @@ const aiUltraModel = defineString("AI_ULTRA_MODEL", {
 const aiUltraModelPerDay = defineInt("AI_ULTRA_MODEL_PER_DAY", { default: 3 });
 const aiUltraModelDailyLimit = defineInt("AI_ULTRA_MODEL_DAILY_LIMIT", {
   default: 100,
+});
+/**
+ * The coach's "Play it through", for Ultra only: always AI_ULTRA_MODEL, which
+ * is what the page promises, so once a cap is reached the reader is told
+ * instead of getting AI_MODEL. Its own caps, apart from the reports': per
+ * subscriber and across everyone, per UTC day. 0 across everyone turns it off.
+ */
+const aiUltraPlayPerDay = defineInt("AI_ULTRA_PLAY_PER_DAY", { default: 3 });
+const aiUltraPlayDailyLimit = defineInt("AI_ULTRA_PLAY_DAILY_LIMIT", {
+  default: 30,
 });
 export const dailyLimit = ({
   plan,
@@ -218,6 +232,8 @@ const requestSchema = z.object({
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
       // A preset the reading is shaped for (insights.ts AI_PRESETS).
       preset: optional(z.enum(AI_PRESETS)),
+      // What earlier readings of this chat found, kept on the device.
+      known: optional(knownSchema),
     }),
   ),
   // Counted on the device over every message (utils/ai/readingFacts.js).
@@ -241,76 +257,82 @@ export function languageModel(spec: string, apiKey: string): LanguageModel {
   }
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
 /** A Pro caller's daily count: their subscription's, or `appstore_<id>`. */
 const usageRef = (allowanceId: string) =>
   db.collection("aiUsage").doc(allowanceId);
-const usedToday = (data: DocumentData | undefined) =>
-  data?.day === today() ? (data?.count ?? 0) : 0;
+/** Everyone's count for the day, by what is counted. */
+const globalRef = (name: string) => db.collection("aiUsageGlobal").doc(name);
+
+/** What runs on AI_ULTRA_MODEL, each counted on its own. */
+const ULTRA_USES = {
+  report: {
+    collection: "aiUltraModelUsage",
+    everyone: "ultraModel",
+    perDay: aiUltraModelPerDay,
+    daily: aiUltraModelDailyLimit,
+    cap: "AI_ULTRA_MODEL_DAILY_LIMIT",
+  },
+  play: {
+    collection: "aiUltraPlayUsage",
+    everyone: "ultraPlay",
+    perDay: aiUltraPlayPerDay,
+    daily: aiUltraPlayDailyLimit,
+    cap: "AI_ULTRA_PLAY_DAILY_LIMIT",
+  },
+};
+const ultraUseRef = (kind: keyof typeof ULTRA_USES, allowanceId: string) =>
+  db.collection(ULTRA_USES[kind].collection).doc(allowanceId);
 
 /**
- * Count this analysis against today's allowance, the subscriber's and
- * everyone's. Returns what the subscriber has left after it, null once their
- * allowance is used up, or "global" when the day's overall cap is reached.
+ * Whether this Ultra subscriber may use AI_ULTRA_MODEL for this: counted per
+ * subscriber and across everyone per UTC day, unless either is used up. `left`
+ * is what the subscriber has after it.
  */
+async function takeUltraModel(
+  kind: keyof typeof ULTRA_USES,
+  allowanceId: string,
+): Promise<{ taken: "ok" | "used" | "global"; left: number }> {
+  const use = ULTRA_USES[kind];
+  const { full, left } = await takeToday([
+    { ref: ultraUseRef(kind, allowanceId), limit: use.perDay.value() },
+    {
+      ref: globalRef(use.everyone),
+      limit: use.daily.value(),
+      cap: use.cap,
+    },
+  ]);
+  return { taken: full === -1 ? "ok" : full === 0 ? "used" : "global", left };
+}
+
 /**
- * Logs once per day when a global cap is 80% used, so a Cloud Monitoring
- * alert on "AI cap nearly reached" can say "raise it" before anyone is
- * turned away.
+ * Take one of today's play-throughs, or throw what the page shows for it.
+ * Taken before the day's allowance, so one turned away here costs nothing;
+ * an allowance used up after it starts again at the same midnight (UTC).
  */
-function warnNearCap(cap: string, count: number, limit: number) {
-  if (count === Math.ceil(limit * 0.8)) {
-    logger.warn("AI cap nearly reached", { cap, count, limit });
+async function spendPlay(allowanceId: string): Promise<number> {
+  const { taken, left } = await takeUltraModel("play", allowanceId);
+  if (taken === "used") {
+    throw new HttpsError("resource-exhausted", "play_daily_limit");
   }
-}
-
-async function takeFromAllowance(
-  subscriptionId: string,
-  limit: number,
-  kind: "report" | "coach",
-): Promise<number | null | "global"> {
-  const ref = usageRef(subscriptionId);
-  const globalRef = db.collection("aiUsageGlobal").doc("total");
-  return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = usedToday(mine.data());
-    const usedByAll = usedToday(all.data());
-    if (used >= limit) return null;
-    if (usedByAll >= aiGlobalDailyLimit.value()) return "global";
-    tx.set(ref, nextUsage(mine.data(), kind, today()));
-    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
-    warnNearCap(
-      "AI_GLOBAL_DAILY_LIMIT",
-      usedByAll + 1,
-      aiGlobalDailyLimit.value(),
-    );
-    return limit - used - 1;
-  });
+  if (taken === "global") {
+    logger.error("AI play-through daily limit reached", {
+      limit: aiUltraPlayDailyLimit.value(),
+    });
+    throw new HttpsError("resource-exhausted", "play_cap");
+  }
+  return left;
 }
 
 /**
- * Whether this Ultra report may use AI_ULTRA_MODEL: counted per subscriber
- * and across everyone per UTC day. False once either is used up.
+ * Give a play-through back when the model call failed, to the subscriber and
+ * to everyone's count: there are only a few a day, and the page says to try
+ * again.
  */
-async function takeUltraModel(allowanceId: string): Promise<boolean> {
-  const ref = db.collection("aiUltraModelUsage").doc(allowanceId);
-  const globalRef = db.collection("aiUsageGlobal").doc("ultraModel");
-  return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = usedToday(mine.data());
-    const usedByAll = usedToday(all.data());
-    if (used >= aiUltraModelPerDay.value()) return false;
-    if (usedByAll >= aiUltraModelDailyLimit.value()) return false;
-    tx.set(ref, { day: today(), count: used + 1 });
-    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
-    warnNearCap(
-      "AI_ULTRA_MODEL_DAILY_LIMIT",
-      usedByAll + 1,
-      aiUltraModelDailyLimit.value(),
-    );
-    return true;
-  });
-}
+const returnPlay = (allowanceId: string) =>
+  returnToday([
+    { ref: ultraUseRef("play", allowanceId) },
+    { ref: globalRef(ULTRA_USES.play.everyone) },
+  ]);
 
 /** The free uses there are, each counted on its own. */
 const FREE_USES = {
@@ -356,6 +378,9 @@ const FREE_USES = {
 const freeId = (day: string, ip: string) =>
   createHash("sha256").update(`${day}:${ip}`).digest("hex");
 
+const freeRef = (kind: keyof typeof FREE_USES, ip: string) =>
+  db.collection(FREE_USES[kind].collection).doc(freeId(today(), ip));
+
 /**
  * Count a free use against the visitor's and everyone's daily allowance, and
  * say how many the visitor has left. The IP is hashed with the day, so
@@ -370,55 +395,37 @@ export async function takeFree(
   visitor: string;
 }> {
   const use = FREE_USES[kind];
-  const day = today();
-  const id = freeId(day, ip);
-  // Enough to tell visitors apart in the logs, only within the same day.
-  const visitor = id.slice(0, 12);
-  const ref = db.collection(use.collection).doc(id);
-  const globalRef = db.collection("aiUsageGlobal").doc(kind);
-  return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = mine.data()?.count ?? 0;
-    const usedByAll = usedToday(all.data());
-    const perIp = use.perIp.value();
-    if (used >= perIp) return { taken: "used", left: 0, visitor };
-    if (usedByAll >= use.daily.value()) {
-      return { taken: "global", left: perIp - used, visitor };
-    }
-    // For a Firestore TTL policy on expireAt: a day's counts are worthless
-    // the day after.
-    const expireAt = new Date(`${day}T00:00:00Z`);
-    expireAt.setUTCDate(expireAt.getUTCDate() + 2);
-    tx.set(ref, { count: used + 1, expireAt });
-    tx.set(globalRef, { day, count: usedByAll + 1 });
-    warnNearCap(use.cap, usedByAll + 1, use.daily.value());
-    return { taken: "ok", left: perIp - used - 1, visitor };
-  });
+  const ref = freeRef(kind, ip);
+  // For a Firestore TTL policy on expireAt: a day's counts are worthless
+  // the day after.
+  const expireAt = new Date(`${today()}T00:00:00Z`);
+  expireAt.setUTCDate(expireAt.getUTCDate() + 2);
+  const { full, left } = await takeToday([
+    { ref, limit: use.perIp.value(), fields: () => ({ expireAt }) },
+    { ref: globalRef(kind), limit: use.daily.value(), cap: use.cap },
+  ]);
+  return {
+    taken: full === -1 ? "ok" : full === 0 ? "used" : "global",
+    left,
+    // Enough to tell visitors apart in the logs, only within the same day.
+    visitor: ref.id.slice(0, 12),
+  };
 }
 
 /**
- * Give a free use back when nothing came of it (the model drew no picture),
- * to the visitor and to everyone's count for the day.
+ * Give a visitor's free use back when nothing came of it. Everyone's count
+ * stays unless `everyone` is set: it caps the cost, and a call that failed
+ * may still have been billed.
  */
-export async function returnFree(kind: keyof typeof FREE_USES, ip: string) {
-  const day = today();
-  const ref = db.collection(FREE_USES[kind].collection).doc(freeId(day, ip));
-  const globalRef = db.collection("aiUsageGlobal").doc(kind);
-  await db
-    .runTransaction(async (tx) => {
-      const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-      const used = mine.data()?.count ?? 0;
-      const usedByAll = usedToday(all.data());
-      if (used > 0) tx.set(ref, { count: used - 1 }, { merge: true });
-      if (usedByAll > 0) tx.set(globalRef, { day, count: usedByAll - 1 });
-    })
-    .catch((error) =>
-      logger.warn("Could not return a free use", {
-        kind,
-        error: error?.message,
-      }),
-    );
-}
+export const returnFree = (
+  kind: keyof typeof FREE_USES,
+  ip: string,
+  everyone = false,
+) =>
+  returnToday([
+    { ref: freeRef(kind, ip) },
+    ...(everyone ? [{ ref: globalRef(kind) }] : []),
+  ]);
 
 const credentialsSchema = z.object(credentialFields);
 
@@ -452,18 +459,42 @@ export async function spendAllowance(
   limit: number,
   kind: "report" | "coach",
 ): Promise<number> {
-  const remaining = await takeFromAllowance(allowanceId, limit, kind);
-  if (remaining === null) {
-    throw new HttpsError("resource-exhausted", "daily_limit");
-  }
-  if (remaining === "global") {
+  const { full, left } = await takeToday([
+    {
+      ref: usageRef(allowanceId),
+      limit,
+      fields: (previous) => nextUsage(previous, kind, today()),
+    },
+    {
+      ref: globalRef("total"),
+      limit: aiGlobalDailyLimit.value(),
+      cap: "AI_GLOBAL_DAILY_LIMIT",
+    },
+  ]);
+  if (full === 0) throw new HttpsError("resource-exhausted", "daily_limit");
+  if (full === 1) {
     logger.error("Global AI daily limit reached", {
       limit: aiGlobalDailyLimit.value(),
     });
     throw new HttpsError("unavailable", "analysis_failed");
   }
-  return remaining;
+  return left;
 }
+
+/** Give it back when the call failed. Everyone's count stays, as in returnFree. */
+export const returnAllowance = (
+  allowanceId: string,
+  kind: "report" | "coach",
+) =>
+  returnToday([
+    {
+      ref: usageRef(allowanceId),
+      fields: {
+        [kind === "report" ? "reports" : "coachTurns"]:
+          FieldValue.increment(-1),
+      },
+    },
+  ]);
 
 export const analyzeChatAi = onCall(
   {
@@ -494,12 +525,13 @@ export const analyzeChatAi = onCall(
     }
 
     let remaining: number | null = null;
+    let giveBack: () => Promise<void>;
     if (caller.kind === "preview") {
       const raw = request.rawRequest;
-      const { taken, visitor } = await takeFree(
-        client === "ios" ? "appPreview" : "preview",
-        clientIp(raw.headers["x-forwarded-for"], raw.ip),
-      );
+      const use = client === "ios" ? "appPreview" : "preview";
+      const ip = clientIp(raw.headers["x-forwarded-for"], raw.ip);
+      const { taken, visitor } = await takeFree(use, ip);
+      giveBack = () => returnFree(use, ip);
       if (taken === "global") {
         logger.error("AI preview daily limit reached", {
           limit: (client === "ios"
@@ -521,13 +553,21 @@ export const analyzeChatAi = onCall(
         dailyLimit(caller),
         "report",
       );
+      giveBack = () => returnAllowance(caller.allowanceId, "report");
     }
-    const model =
+    let model = aiModel.value();
+    if (
       caller.kind !== "preview" &&
       caller.plan === "ultra" &&
-      (await takeUltraModel(caller.allowanceId))
-        ? aiUltraModel.value()
-        : aiModel.value();
+      (await takeUltraModel("report", caller.allowanceId)).taken === "ok"
+    ) {
+      model = aiUltraModel.value();
+      const giveBackReport = giveBack;
+      giveBack = async () => {
+        await giveBackReport();
+        await returnToday([{ ref: ultraUseRef("report", caller.allowanceId) }]);
+      };
+    }
 
     const startedAt = Date.now();
     try {
@@ -573,6 +613,7 @@ export const analyzeChatAi = onCall(
         inputTokens: usage.inputTokens,
         outputTokens: usage.outputTokens,
         facts: !!facts,
+        known: ask?.known?.length ?? 0,
         cited: checked.cited,
         droppedCitations: checked.dropped,
         repeatedCitations: checked.repeated,
@@ -586,6 +627,7 @@ export const analyzeChatAi = onCall(
         limit: dailyLimit(caller),
       };
     } catch (error: any) {
+      await giveBack();
       logger.error("AI analysis failed", {
         model,
         error: error.message,
@@ -601,10 +643,12 @@ const coachRequestSchema = z
     ...credentialFields,
     language: languageSchema,
     digest: digestSchema,
-    kind: z.enum(["ask", "reply", "paste"]),
+    kind: z.enum(COACH_KINDS),
     me: optional(z.string().max(20)),
     context: optional(z.string().max(MAX_COACH_REPLY_CHARS)),
     background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
+    // What earlier readings of this chat found, kept on the device.
+    known: optional(knownSchema),
     // Counted on the device over every message (utils/ai/ask).
     facts: optional(z.string().max(MAX_COACH_FACTS_CHARS)),
     // Picked for this question by the on-device search: within the same
@@ -650,7 +694,9 @@ export const coachChatAi = onCall(
   {
     cors: true,
     secrets: [aiApiKey, paypalSecret, ...appCredentialSecrets],
-    timeoutSeconds: 120,
+    // As long as a report's: "play" has the stronger model read as much. The
+    // page gives up on the other kinds after 120 s (cloudModel.ts).
+    timeoutSeconds: 300,
     maxInstances: 3,
   },
   async (request) => {
@@ -665,6 +711,7 @@ export const coachChatAi = onCall(
       me,
       context,
       background,
+      known,
       facts,
       cite,
       replyTo,
@@ -677,8 +724,19 @@ export const coachChatAi = onCall(
     const caller = await resolveCaller(parsed.data);
     const free = caller.kind === "preview";
 
+    // Before anything is counted: the page offers these to Ultra only.
+    if (
+      ULTRA_ONLY_KINDS.includes(kind) &&
+      (caller.kind === "preview" || caller.plan !== "ultra")
+    ) {
+      throw new HttpsError("permission-denied", "ultra_only");
+    }
+
     let remaining: number;
     let limit: number;
+    let giveBack: () => Promise<void>;
+    /** Play-throughs the subscriber has left today, for that kind only. */
+    let playsLeft: number | undefined;
     if (caller.kind === "preview") {
       ({ transcript: digest.transcript, excerpts } = capToPreview(
         digest.transcript,
@@ -688,10 +746,9 @@ export const coachChatAi = onCall(
       const raw = request.rawRequest;
       const kindOfUse =
         kind === "paste" ? "paste" : client === "ios" ? "appCoach" : "coach";
-      const { taken, left, visitor } = await takeFree(
-        kindOfUse,
-        clientIp(raw.headers["x-forwarded-for"], raw.ip),
-      );
+      const ip = clientIp(raw.headers["x-forwarded-for"], raw.ip);
+      const { taken, left, visitor } = await takeFree(kindOfUse, ip);
+      giveBack = () => returnFree(kindOfUse, ip);
       if (taken === "global") {
         logger.error("AI free coach daily limit reached", {
           limit: FREE_USES[kindOfUse].daily.value(),
@@ -706,15 +763,20 @@ export const coachChatAi = onCall(
       remaining = left;
       limit = FREE_USES[kindOfUse].perIp.value();
     } else {
+      if (kind === "play") playsLeft = await spendPlay(caller.allowanceId);
       remaining = await spendAllowance(
         caller.allowanceId,
         dailyLimit(caller),
         "coach",
       );
+      giveBack = () => returnAllowance(caller.allowanceId, "coach");
       limit = dailyLimit(caller);
     }
+    const model = (kind === "play" ? aiUltraModel : aiModel).value();
 
     const startedAt = Date.now();
+    /** The model answered, if only with reasoning: that one is used. */
+    let answered = false;
     try {
       const { system, messages } = buildCoachPrompt(
         digest,
@@ -725,6 +787,7 @@ export const coachChatAi = onCall(
           me,
           context,
           background,
+          known,
           facts,
           excerpts,
           cite,
@@ -735,11 +798,12 @@ export const coachChatAi = onCall(
         },
       );
       const { text, usage } = await generateText({
-        model: languageModel(aiModel.value(), aiApiKey.value()),
+        model: languageModel(model, aiApiKey.value()),
         system,
         messages,
-        // A few paragraphs at most; the rest is reasoning headroom.
-        maxOutputTokens: 4_000,
+        // A few paragraphs at most; the rest is reasoning headroom, more of
+        // it for the stronger model.
+        maxOutputTokens: kind === "play" ? MAX_OUTPUT_TOKENS : 4_000,
         providerOptions: {
           openai: {
             reasoningEffort: aiReasoningEffort.value(),
@@ -755,6 +819,10 @@ export const coachChatAi = onCall(
           anthropic: { effort: aiReasoningEffort.value() },
         },
       });
+      answered = true;
+      // Nothing but reasoning: the page says it failed, rather than showing
+      // an empty answer.
+      if (kind === "play" && !text.trim()) throw new Error("Empty answer");
       // What kind of answer it was, and how many cited IDs were never sent:
       // counted, never the text, so how often the coach hands over or makes
       // up a source can be watched.
@@ -763,7 +831,7 @@ export const coachChatAi = onCall(
         ? checkCitations(text, sentMessageIds(digest.transcript, excerpts))
         : { text, cited: [] as string[], dropped: 0 };
       logger.info("AI coach turn done", {
-        model: aiModel.value(),
+        model,
         kind,
         free,
         caller: caller.kind,
@@ -776,6 +844,7 @@ export const coachChatAi = onCall(
         outcome: outcome.kind,
         reason: outcome.kind === "answer" ? undefined : outcome.reason,
         excerpts: !!excerpts,
+        known: known?.length ?? 0,
         cited: checked.cited.length,
         droppedCitations: checked.dropped,
       });
@@ -785,10 +854,16 @@ export const coachChatAi = onCall(
         remaining,
         limit,
         free,
+        ...(playsLeft === undefined ? {} : { playsLeft }),
       };
     } catch (error: any) {
+      await giveBack();
+      if (kind === "play" && !answered && caller.kind !== "preview") {
+        await returnPlay(caller.allowanceId);
+      }
       logger.error("AI coach turn failed", {
-        model: aiModel.value(),
+        model,
+        kind,
         error: error.message,
       });
       throw new HttpsError("internal", "analysis_failed");

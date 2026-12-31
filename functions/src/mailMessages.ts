@@ -16,7 +16,11 @@ export const escapeHtml = (value: unknown): string =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
+const planName = (plan: "pro" | "ultra") =>
+  plan === "ultra" ? "WhatsAnalyze Ultra" : "WhatsAnalyze Pro";
+
 export type SubscriptionConfirmation = {
+  plan: "pro" | "ultra";
   customerName: string;
   loginUrl: string;
   subscriptionId: string;
@@ -25,7 +29,7 @@ export type SubscriptionConfirmation = {
   renewalDate: string;
 };
 
-// The plan is sold as "WhatsAnalyze Pro" on /subscribe, and the restore form
+// The plans are sold as "WhatsAnalyze Pro" and "Ultra" on /subscribe, and the restore form
 // there labels the id "Subscription ID", so the mail names both the same way.
 // The billing block states what a recurring EU charge has to state: the
 // amount, the renewal, and the way out.
@@ -35,12 +39,13 @@ export function subscriptionConfirmationMessage(
   const e = Object.fromEntries(
     Object.entries(d).map(([k, v]) => [k, escapeHtml(v)]),
   ) as SubscriptionConfirmation;
+  const name = planName(d.plan);
   return {
-    subject: "Subscription Confirmation - WhatsAnalyze Pro",
+    subject: `Subscription Confirmation - ${name}`,
     html: `<html><body>
       <h2>Welcome, ${e.customerName}!</h2>
       <p>Your subscription has been successfully created.</p>
-      <p>Thank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.</p>
+      <p>Thank you for joining ${name}. You now have access to all premium features, including WhatsApp Wrapped.</p>
       <p><a href="${e.loginUrl}">Open your account</a></p>
       <p><small>If the link doesn't work, copy and paste this URL into your browser:<br/>${e.loginUrl}</small></p>
       <h3>Your billing details</h3>
@@ -53,19 +58,20 @@ export function subscriptionConfirmationMessage(
       <p>If you have any questions, just reply to this email.</p>
       <p>Best regards,<br/>WhatsAnalyze Team</p>
     </body></html>`,
-    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining WhatsAnalyze Pro. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team`,
+    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining ${name}. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel or pause anytime: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team`,
   };
 }
 
 /** "Forgot your subscription ID?" on /subscribe: the ID and the login link again. */
 export function subscriptionIdMessage(d: {
+  plan: "pro" | "ultra";
   loginUrl: string;
   subscriptionId: string;
 }): MailMessage {
   const url = escapeHtml(d.loginUrl);
   const id = escapeHtml(d.subscriptionId);
   return {
-    subject: "Your Subscription ID - WhatsAnalyze Pro",
+    subject: `Your Subscription ID - ${planName(d.plan)}`,
     html: `<html><body>
       <p>Here is your WhatsAnalyze subscription, as asked for on our website.</p>
       <p><a href="${url}">Open your account</a></p>

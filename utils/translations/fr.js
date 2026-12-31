@@ -477,6 +477,11 @@ export default {
     errorPortalMissing: "E-mail ou ID d'abonnement manquant.",
     errorPortalFailed: "Impossible d'ouvrir le portail client.",
   },
+  wrappedVideo: {
+    label:
+      "Les Awards du groupe familial : Ben présente et Mamie gagne avec leur WhatsApp Wrapped",
+    note: "Vidéo générée par IA, en anglais sous-titrée en français. Mamie et Ben n'existent pas, et leur discussion est inventée.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
@@ -598,8 +603,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Transcription sobre en noir et blanc avec empreinte d'intégrité, index des pièces et bloc de signature : pour les tribunaux et les administrations.",
-  pdfStyleCourtFeature1:
-    "Lignes numérotées avec horodatage exact (AAAA-MM-JJ HH:mm:ss)",
+  pdfStyleCourtFeature1: "Lignes numérotées avec horodatage exact",
   pdfStyleCourtFeature2:
     "Empreinte SHA-256 de votre fichier d'export sur la page de garde",
   pdfStyleCourtFeature3:
@@ -969,6 +973,9 @@ export default {
     toolHeatmapTitle: "Heures de pointe et carte thermique",
     toolHeatmapText:
       "Analysez les moments les plus actifs sur 24 heures et comparez les habitudes de jour et de nuit.",
+    toolViewerTitle: "Lecteur de discussions et recherche",
+    toolViewerText:
+      "Ouvrez une discussion exportée et lisez-la comme dans l'appli. Cherchez, filtrez par personne ou par date et allez à n'importe quel jour.",
     previousTool: "Outil précédent ({group})",
     nextTool: "Outil suivant ({group})",
     openTool: "Ouvrir l'outil",
@@ -1243,6 +1250,7 @@ export default {
     aiPrivateLine: "IA gratuite sur ton appareil · IA cloud en option",
     tryNow: "Analyse ton chat",
     titles: {
+      viewer: "Ouvre et lis ta discussion {messenger}",
       beforeSwitch:
         "Enregistre ta conversation {messenger} en PDF avant de changer",
       voice: "Transforme tes messages vocaux {messenger} en texte",
@@ -1262,6 +1270,7 @@ export default {
       newYear: "Trouve tes bonnes résolutions dans ton chat {messenger}",
     },
     ctas: {
+      viewer: "Ouvrir ma discussion",
       beforeSwitch: "Enregistrer en PDF",
       voice: "Transcrire mes vocaux",
       ai: "Analyser avec l’IA",
@@ -1293,7 +1302,85 @@ export default {
       "Pour que la réponse soit écrite comme la tienne. Seulement sur cet appareil.",
     skip: "Passer",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "Cette discussion n'est pas enregistrée sur cet appareil. Importez-la à nouveau pour voir ses résultats.",
+    seoTitle: "Vos conversations",
+    lead: "1 conversation, enregistrée sur cet appareil | {n} conversations, enregistrées sur cet appareil",
+    leftOff: "Là où vous vous êtes arrêté",
+    continue: "Continuer",
+    messages: "{count} messages",
+    chipReadings: "1 analyse | {n} analyses",
+    chipQuestions: "1 question | {n} questions",
+    chipPictures: "1 image | {n} images",
+    chipPdfs: "1 PDF | {n} PDF",
+    addTitle: "Ajouter une conversation",
+    addText:
+      "Déposez un export de conversation. Il est enregistré sur cet appareil, comme chaque import.",
+    storage: "Stockage et confidentialité",
+    empty:
+      "Aucune conversation n'est encore enregistrée sur cet appareil. Importez-en une et elle apparaîtra ici.",
+    youAre: "Vous êtes {name}",
+    askTitle: "Interrogez votre conversation",
+    askText: "Votre question ouvre l'analyse IA de cette conversation.",
+    askLabel: "Votre question",
+    askPlaceholder: "Quand avons-nous…",
+    askButton: "Demander",
+    tileReading: "Analyse IA",
+    tileReadingLatest: "La dernière, du {date}",
+    tileReadingNone: "Laissez l'IA lire cette conversation",
+    tileStats: "Chiffres",
+    tileStatsText: "Graphiques et statistiques",
+    tilePdf: "PDF",
+    tilePdfText: "La conversation en document",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "Votre année en récit",
+    everything: "Tout jusqu'ici",
+    everythingText: "Rouvrez n'importe quel élément.",
+    undated: "Date non conservée",
+    itemFirstUpload: "Premier import",
+    itemUpload: "Nouvel export",
+    itemUploadTitle: "{count} messages, {range}",
+    itemReading: "Analyse",
+    itemCoach: "Question",
+    itemCoachMore:
+      "1 autre question dans cet échange | {n} autres questions dans cet échange",
+    itemPicture: "Image à partager",
+    itemPictureTitle: "L'image de votre analyse",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} créé",
+    itemPdf: "PDF",
+    itemCourt: "Document pour le tribunal",
+    itemVisa: "Document pour le visa",
+    itemPdfPreview: "Aperçu gratuit, {range}",
+    itemPdfFull: "PDF complet, {range}",
+    itemVoice: "Messages vocaux",
+    itemVoiceTitle: "Transcrits en texte",
+    itemReplyTitle: "Aide à la réponse avec toute la conversation",
+    known: "Ce que nous savons jusqu'ici",
+    knownText:
+      "Utilisé pour chaque réponse et chaque lecture dans le cloud de cette conversation, anonymisé comme elle. Vous pouvez le corriger ou le retirer.",
+    knownEmpty:
+      "Rien pour l'instant. Ce qu'une lecture par l'IA découvre sur cette conversation apparaîtra ici.",
+    knownManage: "Gérer",
+    knownDone: "Terminé",
+    knownFromReading: "De la lecture du {date}",
+    knownByYou: "Ajouté par vous",
+    knownRemove: "Retirer",
+    knownEdit: "Corriger ce constat",
+  },
+  chatUpdate: {
+    title: "C'est ta discussion avec {name}",
+    text: "{count} nouveau message depuis le {date}. | {count} nouveaux messages depuis le {date}.",
+    kept: "Tes analyses, conversations et images restent.",
+    renamed:
+      "« {name} » s'appelle « {saved} » dans la discussion enregistrée : la même personne, qui garde ce nom.",
+    update: "Mettre à jour {name}",
+    separate: "Garder comme discussion séparée",
+  },
   library: {
+    toResults: "Tous les résultats",
     saved: "Enregistré sur cet appareil",
     dontKeep: "Ne pas garder",
     notKept: "Non enregistré sur cet appareil",
@@ -1318,7 +1405,6 @@ export default {
     runOnChat: "Essayez avec votre conversation avec {name}",
     runOnGroup: "Essayez avec {name}",
     offerNote: "Enregistrée sur cet appareil · sans nouvel import",
-    headerButton: "Vos conversations sur cet appareil",
     panelTitle: "Enregistré sur cet appareil",
     panelIntro:
       "Vos conversations restent dans ce navigateur pour que vous puissiez y revenir sans les importer à nouveau. Elles ne quittent jamais cet appareil et ne sont jamais stockées sur nos serveurs.",
@@ -1584,6 +1670,11 @@ export default {
     lockedButton: "Débloquer le rapport complet",
     cloudConsent:
       "Les noms, numéros de téléphone, e-mails et liens sont remplacés avant l'envoi. Nous ne conservons pas votre conversation et le fournisseur ne s'en sert pas pour l'entraînement.",
+    cloudConsentKnown:
+      "Ce que les lectures précédentes de cette conversation ont trouvé est envoyé avec, anonymisé de la même façon. Vous pouvez en retirer chaque élément dans « Vos conversations ».",
+    builtOn:
+      "S'appuie sur 1 constat de lectures précédentes | S'appuie sur {n} constats de lectures précédentes",
+    coachSentKnown: "Constats de lectures précédentes, envoyés avec :",
     previewToggle: "Voir exactement ce que recevrait l'IA dans le cloud",
     previewText:
       "Voici tout ce qui est envoyé. Les vrais noms sont remis en place sur votre appareil à l'arrivée de la réponse.",
@@ -1756,6 +1847,22 @@ export default {
     coachPlaceholder_ask:
       "ex. Pourquoi nos disputes dégénèrent-elles toujours ?",
     coachPlaceholder_reply: "Colle le message que tu veux envoyer…",
+    coach_play: "Préparer une conversation",
+    coachPlaceholder_play:
+      "ex. Demain, je veux dire que je n'ai pas l'impression d'être une priorité.",
+    coachPlayIntro:
+      "Écris ce que tu comptes dire. L'IA regarde comment l'autre personne a réagi à des choses semblables dans ce chat et te dit à quoi t'attendre. Elle ne peut pas en être sûre.",
+    coachPlayGateTitle: "Prépare une conversation avant de l'avoir",
+    coachPlayGateText:
+      "Écris ce que tu comptes dire : notre IA la plus puissante te dit comment l'autre personne pourrait réagir, d'après ses réactions passées dans ce chat, et comment le dire pour que ça passe mieux. Inclus dans Ultra.",
+    coachNotePlay:
+      "Utilise notre modèle d'IA le plus puissant, quelques fois par jour.",
+    coachNotePlayLeft:
+      "Utilise notre modèle d'IA le plus puissant. Encore possible aujourd'hui : {n}.",
+    error_play_daily_limit:
+      "Tu as préparé toutes les conversations possibles pour aujourd'hui. Tu pourras recommencer demain ; d'ici là, tu peux continuer à poser des questions.",
+    error_play_cap:
+      "La limite du jour pour préparer des conversations est atteinte pour tout le monde. Réessaie demain.",
     coachSend: "Envoyer",
     coachThinking: "Je réfléchis à votre conversation…",
     coachNoteLocal:
@@ -2211,6 +2318,9 @@ export default {
       "WhatsAnalyze est indépendant et n'est pas affilié à WhatsApp ni à Meta. Une analyse par IA est un point de vue pour prendre du recul, pas une thérapie ni un conseil professionnel.",
   },
   courtEvidence: {
+    videoLabel: "Comment une discussion WhatsApp devient un PDF numéroté",
+    videoNote:
+      "Vidéo générée par IA, en anglais sous-titrée en français. La personne n'est pas réelle.",
     mediaNotLoaded:
       "Vos fichiers multimédias ne sont pas chargés : la discussion a été restaurée depuis cette session du navigateur, qui ne conserve que les messages. Déposez à nouveau l'export .zip pour que l'index des pièces les inclue et calcule leur empreinte.",
     seoTitle: "Conversation WhatsApp comme preuve en justice : PDF numéroté",
@@ -2248,7 +2358,7 @@ export default {
       "Les messages apparaissent exactement dans leur ordre d'envoi, du premier au dernier jour.",
     docCard2Title: "Expéditeur et heure sur chaque message",
     docCard2Text:
-      "Chaque intervention est numérotée et mentionne l'expéditeur ainsi que la date et l'heure à la seconde près.",
+      "Chaque intervention est numérotée et mentionne l'expéditeur ainsi que la date et l'heure, exactement comme dans votre export.",
     docCard3Title: "Présentation sobre et lisible",
     docCard3Text:
       "Pas de bulles de discussion encombrantes : une mise en page d'acte prête à être imprimée.",
@@ -2334,7 +2444,8 @@ export default {
       "Une société française le gère. Votre conversation va sur ses serveurs et est supprimée dans les 7 jours après votre dernier rapport. Avis, prix et alternative gratuite.",
     heroTitle:
       "What Brandon Thinks lit votre conversation sur ses serveurs. Nous pouvons la lire sur votre téléphone, gratuitement.",
-    heroSubtitle: "Voyez qui fait vivre la conversation.",
+    heroSubtitle:
+      "Alternative gratuite : l'IA lit l'ambiance, le rôle de chacun et les efforts dans votre conversation WhatsApp, sans payer par rapport.",
     heroCta: "Essayer l'analyse IA gratuite",
     heroNote:
       "IA gratuite sur ton appareil · L'IA cloud ne reçoit que des extraits anonymisés",
@@ -3148,4 +3259,75 @@ export default {
   cardText:
     "Vous avez un retour pour nous ? Quelque chose n'a pas fonctionné ? Vous avez des idées d'amélioration ? Dites-le-nous !",
   writeUs: "Écrivez-nous !",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "Lecteur de discussion WhatsApp : ouvrir, lire, rechercher",
+    seoDescription:
+      "Ouvrez une discussion WhatsApp exportée (.txt ou .zip) et lisez-la comme dans l'appli. Recherche dans tous les messages, filtres par personne ou date. Gratuit.",
+    heroTitle: "Ouvrir et lire une discussion WhatsApp exportée",
+    heroSubtitle:
+      "Déposez le .txt ou le .zip. Lisez la discussion comme dans l'appli, cherchez dedans et allez à n'importe quel jour.",
+    chatLabel: "Messages de cette discussion",
+    search: "Rechercher dans la discussion",
+    clearSearch: "Effacer la recherche",
+    searching: "Recherche…",
+    hits: "{current} sur {total}",
+    noHits: "Aucun résultat",
+    next: "Résultat suivant",
+    previous: "Résultat précédent",
+    showList: "Voir la liste",
+    hideList: "Masquer la liste",
+    results: "Résultats de la recherche",
+    filter: "Filtrer",
+    person: "Personne",
+    everyone: "Tout le monde",
+    from: "Du",
+    to: "Au",
+    media: "Photos et vidéos",
+    links: "Liens",
+    voice: "Messages vocaux",
+    documents: "Documents",
+    show: "Voir les messages",
+    clearFilters: "Effacer les filtres",
+    jump: "Aller à une date",
+    count: "{count} messages",
+    countFiltered: "{count} messages sur {total}",
+    wholeChat: "Toute la discussion en",
+    pdf: "PDF",
+    court: "Pour la justice",
+    nothing: "Aucun message avec « {query} »",
+    nothingFiltered: "Aucun message ne correspond à ces filtres",
+    filtersOn: "Seuls les messages filtrés ont été parcourus.",
+    voiceNotSearched:
+      "1 message vocal n'a pas été parcouru : la recherche ne trouve que du texte. | {n} messages vocaux n'ont pas été parcourus : la recherche ne trouve que du texte.",
+    featuresTitle: "Ce que vous pouvez faire",
+    feature1Title: "Lire comme dans l'appli",
+    feature1Text:
+      "Les messages en bulles, avec le jour au-dessus. Les photos et messages vocaux y sont aussi si vous avez exporté la discussion avec les médias.",
+    feature2Title: "Retrouver ce message précis",
+    feature2Text:
+      "Chaque résultat est surligné et listé avec son auteur et sa date. Touchez-le pour y aller.",
+    feature3Title: "Affiner",
+    feature3Text:
+      "Affichez une personne, une période, ou seulement les photos, liens, messages vocaux ou documents.",
+    faqTitle: "Questions sur l'ouverture d'une discussion",
+    faq1Q: "Comment ouvrir le fichier .txt d'une discussion WhatsApp ?",
+    faq1A:
+      "Choisissez ci-dessus le fichier .txt, ou le .zip tel que WhatsApp l'a enregistré. Inutile de le décompresser.",
+    faq2Q: "Puis-je voir les photos et les messages vocaux ?",
+    faq2A:
+      "Oui, si vous avez exporté la discussion avec les médias. Choisissez alors le .zip : il contient les photos et les messages vocaux. Un export sans médias ne contient que le texte.",
+    faq3Q: "Ma discussion est-elle envoyée quelque part ?",
+    faq3A:
+      "Non. Le fichier est lu dans votre navigateur. La discussion est enregistrée uniquement sur cet appareil, pour que vous puissiez la rouvrir, et vous pouvez la supprimer à tout moment.",
+    faq4Q: "Est-ce réservé aux discussions WhatsApp ?",
+    faq4A:
+      "Non. Les exports de Signal, Telegram, Messenger, Instagram, LINE et KakaoTalk s'ouvrent aussi.",
+    guideLink: "Comment exporter une discussion WhatsApp",
+    ctaTitle: "Retrouvez le message que vous cherchez",
+    ctaButton: "Ouvrir ma discussion",
+    ctaNote: "100 % privé · Aucun envoi sur serveur · Sans inscription",
+    disclaimer:
+      "WhatsAnalyze est un projet open source indépendant sans affiliation, approbation ou parrainage par WhatsApp ou Meta.",
+  },
 };

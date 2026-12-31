@@ -3,8 +3,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   AI_LANGUAGES,
+  COACH_KINDS,
+  MAX_KNOWN_CHARS,
+  MAX_KNOWN_FACT_CHARS,
+  MAX_KNOWN_FACTS,
   WHY_LABELS,
-  buildAnswerPrompt,
   buildCoachPrompt,
   buildNotesPrompt,
   buildPrompt,
@@ -15,6 +18,8 @@ import {
   newYearInsightsSchema,
   insightsSchema,
   PRO_ONLY_PRESETS,
+  ULTRA_ONLY_KINDS,
+  knownSchema,
   placeMoments,
   sentMessageIds,
   withoutCitations,
@@ -82,13 +87,9 @@ test("the background goes with a question and who the reader is", () => {
   assert.match(system, /Write every field in German\./);
 });
 
-test("on device, the notes and the separate answer get it too", () => {
+test("on device, the notes get it too", () => {
   const ask = { question: "Why did it end?", background: BACKGROUND };
   assertBackground(buildNotesPrompt(digest, "part", 0, 2, ask).system);
-  assertBackground(
-    buildAnswerPrompt(digest, "en", ["note"], { ...ask, question: "Why?" })
-      .system,
-  );
 });
 
 test("no background, no mention of one", () => {
@@ -102,7 +103,7 @@ test("no background, no mention of one", () => {
   );
 });
 
-for (const kind of ["ask", "reply"]) {
+for (const kind of ["ask", "reply", "play"]) {
   test(`the coach (${kind}) is told the same background`, () => {
     const { system, messages } = buildCoachPrompt(
       digest,
@@ -144,8 +145,7 @@ const cutAsk = {
 test("the report prompts never carry half an emoji", () => {
   const report = buildPrompt(cutDigest, "en", undefined, cutAsk);
   const notes = buildNotesPrompt(cutDigest, `part${HIGH}`, 0, 1, cutAsk);
-  const answer = buildAnswerPrompt(cutDigest, "en", [`note${LOW}`], cutAsk);
-  for (const { system, prompt } of [report, notes, answer]) {
+  for (const { system, prompt } of [report, notes]) {
     assert.ok(system.isWellFormed(), system);
     assert.ok(prompt.isWellFormed(), prompt);
   }
@@ -153,7 +153,7 @@ test("the report prompts never carry half an emoji", () => {
   assert.match(report.prompt, /end of a cut message 😀/);
 });
 
-for (const kind of ["ask", "reply"]) {
+for (const kind of ["ask", "reply", "play"]) {
   test(`the coach (${kind}) never carries half an emoji`, () => {
     const { system, messages } = buildCoachPrompt(
       cutDigest,
@@ -187,7 +187,7 @@ const idDigest = {
 const ask = (content = "Who plans more?") => [{ role: "user", content }];
 
 test("the coach hands over or declines before it answers", () => {
-  for (const kind of ["ask", "reply", "paste"]) {
+  for (const kind of COACH_KINDS) {
     const { system } = buildCoachPrompt(digest, "en", kind, ask());
     for (const marker of [
       "[SAFETY:self_harm]",
@@ -213,6 +213,63 @@ test("the coach hands over or declines before it answers", () => {
     // The rules come before the chat, so no excerpt can pose as them.
     assert.ok(system.indexOf("[SAFETY:danger]") < system.indexOf("are we"));
   }
+});
+
+/** The system prompt's lines before the chat: the rules of every kind. */
+const rules = (kind, options) =>
+  buildCoachPrompt(idDigest, "en", kind, ask(), options).system.split(
+    idDigest.transcript,
+  )[0];
+
+test("a play-through keeps every rule a question has, safety included", () => {
+  const options = { me: "Person A", facts: "- Person A: 2", cite: true };
+  // Word for word what "ask" is told before the chat: handovers, declines,
+  // not_mine, no sides, no diagnosis, citations.
+  assert.equal(rules("play", options), rules("ask", options));
+  assert.match(rules("play", options), /"not_mine"/);
+  // Only What should I reply? lets someone outside the chat ask.
+  assert.equal(
+    rules("play", { ...options, outsider: true }),
+    rules("play", options),
+  );
+});
+
+test("a play-through describes a likely reaction, never plays the person", () => {
+  const plan = "I don't feel like a priority";
+  const { system, messages } = buildCoachPrompt(
+    idDigest,
+    "de",
+    "play",
+    ask(plan),
+    { cite: true, excerpts: "[m1] 2026-01-01 12:05 Person B: sure" },
+  );
+  const own = system.slice(system.indexOf(idDigest.transcript));
+  assert.match(own, /how they reacted in this chat when something similar/);
+  assert.match(own, /never as certain/);
+  assert.match(own, /you can't know for sure/);
+  assert.match(own, /What is different this time/);
+  assert.match(own, /what the chat doesn't show/);
+  assert.match(own, /Last, one concrete way to say it that may land better/);
+  assert.match(own, /say so plainly instead of guessing/);
+  assert.match(own, /Never write as that person/);
+  assert.match(own, /even if the reader asks for it/);
+  // What they could say goes into the chat: its language, and no IDs.
+  assert.match(own, /language they write in this chat.*differs from German/);
+  assert.match(own, /No message IDs in those sentences/);
+  assert.match(
+    own,
+    /Write in German, except the sentences the reader can use: those stay in the language they write in this chat\.$/,
+  );
+  // Marked as the reader's plan, after the excerpts: a bare "I don't feel
+  // like a priority" reads as said to the model.
+  assert.equal(
+    messages.at(-1).content,
+    `More excerpts from the chat, picked for this message (oldest first; lines already shown above are left out):\n[m1] 2026-01-01 12:05 Person B: sure\n\nWhat the reader plans to say, or asks about saying (to someone in the chat, not to you):\n"""\n${plan}\n"""`,
+  );
+});
+
+test("only the play-through is for Ultra alone", () => {
+  assert.deepEqual(ULTRA_ONLY_KINDS, ["play"]);
 });
 
 test("citations are asked for only when the lines carry IDs", () => {
@@ -440,13 +497,6 @@ for (const [language, line] of Object.entries(NEW_LANGUAGES)) {
   test(`a reading in ${language} is asked for in that language`, () => {
     assert.ok(language in AI_LANGUAGES);
     assert.match(buildPrompt(digest, language).system, line);
-    const answer = buildAnswerPrompt(digest, language, undefined, {
-      question: "Who plans more?",
-    });
-    assert.match(
-      answer.system,
-      new RegExp(`Write the answer in ${escape(AI_LANGUAGES[language])}`),
-    );
     for (const kind of ["ask", "reply"]) {
       const { system } = buildCoachPrompt(digest, language, kind, [
         { role: "user", content: "Who plans more?" },
@@ -508,10 +558,6 @@ test("another version is asked to differ from the earlier ones, in the last mess
   );
   assert.match(paste.messages[0].content, /"""\nYes, happy to\.\n"""$/);
 });
-
-function escape(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
 
 test("every locale of the site is a language the AI writes in", async () => {
   const { readdir } = await import("node:fs/promises");
@@ -765,4 +811,92 @@ test("only the New Year's schema has resolutions, and it is Pro only", () => {
     item,
   ]);
   assert.ok(PRO_ONLY_PRESETS.includes("newyear"));
+});
+
+/**
+ * What earlier readings of the same chat found travels with a later request
+ * (knownSchema): a few short one-line facts, checked like every other field.
+ */
+const KNOWN = [
+  "Person A suggests most of the plans.",
+  "The trip to Lisbon in May.",
+];
+
+test("earlier findings: a few short lines of plain text are accepted", () => {
+  assert.ok(knownSchema.safeParse(KNOWN).success);
+  assert.ok(knownSchema.safeParse([]).success);
+  assert.ok(
+    knownSchema.safeParse(
+      Array.from({ length: MAX_KNOWN_FACTS }, (_, i) => `Fact ${i}`),
+    ).success,
+  );
+});
+
+test("earlier findings: too many, too long or malformed is rejected", () => {
+  const rejected = (value) => !knownSchema.safeParse(value).success;
+  // Too many.
+  assert.ok(
+    rejected(
+      Array.from({ length: MAX_KNOWN_FACTS + 1 }, (_, i) => `Fact ${i}`),
+    ),
+  );
+  // One too long.
+  assert.ok(rejected(["x".repeat(MAX_KNOWN_FACT_CHARS + 1)]));
+  // Each within its length, but too much together.
+  const full = Array.from({ length: MAX_KNOWN_FACTS }, () =>
+    "x".repeat(MAX_KNOWN_FACT_CHARS),
+  );
+  assert.ok(full.join("").length > MAX_KNOWN_CHARS);
+  assert.ok(rejected(full));
+  // Not plain one-line text.
+  assert.ok(rejected(["two\nlines"]));
+  assert.ok(rejected(["a\u0000b"]));
+  assert.ok(rejected(["a\u2028b"]));
+  assert.ok(rejected([""]));
+  // Not a list of strings.
+  assert.ok(rejected("Person A plans"));
+  assert.ok(rejected([{ text: "Person A plans" }]));
+  assert.ok(rejected([42]));
+});
+
+test("earlier findings reach the reading and the coach, never as chat", () => {
+  const reading = buildPrompt(digest, "en", undefined, { known: KNOWN });
+  const coach = buildCoachPrompt(
+    digest,
+    "en",
+    "ask",
+    [{ role: "user", content: "What changed?" }],
+    { known: KNOWN },
+  );
+  for (const system of [reading.system, coach.system]) {
+    for (const fact of KNOWN) assert.ok(system.includes(`- ${fact}`));
+    assert.match(system, /Earlier readings of this same chat found/);
+    assert.match(system, /never quote or cite them/);
+  }
+  // A reading says what it built on.
+  assert.match(reading.system, /say that it was found before/);
+  // In the instructions, not among the messages.
+  assert.ok(!reading.prompt.includes(KNOWN[0]));
+  assert.ok(coach.messages.every((m) => !m.content.includes(KNOWN[0])));
+});
+
+test("without earlier findings nothing about them is said", () => {
+  for (const known of [undefined, []]) {
+    assert.doesNotMatch(
+      buildPrompt(digest, "en", undefined, { known }).system,
+      /Earlier readings/,
+    );
+    assert.doesNotMatch(
+      buildCoachPrompt(
+        digest,
+        "en",
+        "ask",
+        [{ role: "user", content: "Hi?" }],
+        {
+          known,
+        },
+      ).system,
+      /Earlier readings/,
+    );
+  }
 });

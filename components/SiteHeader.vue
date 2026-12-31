@@ -5,7 +5,7 @@
         <img
           alt="WhatsAnalyze logo"
           class="site-header__logo"
-          src="~/assets/whatsanalyze-logo-white.png"
+          src="/whatsanalyze.svg"
         />
         <span class="site-header__wordmark">WhatsAnalyze</span>
       </NuxtLink>
@@ -39,9 +39,6 @@
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <!-- Chats saved on this device, and "Forget everything", one tap
-             away on every page (docs/saved-chats.md, "Safety"). Only for a
-             visitor who has some, so only ever in the browser. -->
         <ClientOnly>
           <!-- A subscriber sees at a glance, on every width, that Pro is on.
                The state lives in localStorage, so only in the browser. -->
@@ -58,16 +55,25 @@
               $t("nav.subscriptionActive", { plan })
             }}</span>
           </NuxtLink>
-          <button
+          <!-- The hub (pages/chats.vue): every saved chat, what was done with
+               it, and how to forget it. Only for a visitor who has some, so
+               only ever in the browser. -->
+          <NuxtLink
             v-if="savedChats.length"
-            type="button"
-            class="site-header__library"
-            :aria-label="$t('library.headerButton')"
-            :title="$t('library.headerButton')"
-            @click="openPanel()"
+            :to="localePath('/chats')"
+            class="site-header__link site-header__link--chats"
+            data-testid="header-your-chats"
+            :aria-label="$t('library.yourChats')"
+            :title="$t('library.yourChats')"
           >
-            <AppIcon name="mdi-shield-lock-outline" size="20" />
-          </button>
+            <AppIcon name="mdi-message-text-outline" size="16" />
+            <span class="site-header__chats-label">{{
+              $t("library.yourChats")
+            }}</span>
+          </NuxtLink>
+          <!-- What is kept on this device, and "Forget everything". Opened
+               from "Your chats" and from every "Saved on this device" chip;
+               mounted here so there is one on every page. -->
           <LazyLibraryPanel v-if="libraryPanel.open" />
           <!-- Loaded only when asked for, so it costs other pages nothing. -->
           <LazyFeedbackDialog
@@ -78,6 +84,8 @@
           <ChatChooser />
           <!-- "Which one is you?" after an upload or a saved chat. -->
           <WhoAreYouDialog />
+          <!-- "Update this chat?" for a newer export of a saved chat. -->
+          <ChatUpdateDialog />
         </ClientOnly>
         <LanguageSwitcher />
         <button
@@ -93,6 +101,14 @@
     </div>
 
     <nav v-if="menuOpen" class="site-header__mobile">
+      <NuxtLink
+        v-if="savedChats.length"
+        :to="localePath('/chats')"
+        class="site-header__mobile-link"
+      >
+        <AppIcon name="mdi-message-text-outline" size="18" />
+        {{ $t("library.yourChats") }}
+      </NuxtLink>
       <NuxtLink
         v-for="product in products"
         :key="product.key"
@@ -156,12 +172,7 @@ onMounted(() => {
 const hasActiveSubscription = computed(
   () => mounted.value && isSubscriptionValid.value,
 );
-const {
-  chats: savedChats,
-  panel: libraryPanel,
-  openPanel,
-  closePanel,
-} = useLibrary();
+const { chats: savedChats, panel: libraryPanel, closePanel } = useLibrary();
 
 const menuOpen = ref(false);
 const { feedbackOpen, openFeedback } = useFeedback();
@@ -269,9 +280,7 @@ const supportLinks = computed(() => {
       label: hasActiveSubscription.value
         ? t("nav.subscriptionActive", { plan: plan.value })
         : t("nav.subscription"),
-      icon: hasActiveSubscription.value
-        ? "mdi-check-decagram"
-        : "mdi-information-outline",
+      icon: hasActiveSubscription.value ? "mdi-check-decagram" : undefined,
       active: hasActiveSubscription.value,
     },
     {
@@ -303,6 +312,20 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+// One set of states for the bar and the phone's menu: a grey pill under the
+// pointer, a green one where you are, a green ring for the keyboard. Only
+// colours change, so nothing moves between them.
+$hover-fill: rgba($wa-ink-invert, 0.1);
+$current-fill: rgba($c-green-accent, 0.14);
+$current-fill-hover: rgba($c-green-accent, 0.22);
+
+@mixin focus-ring($offset) {
+  &:focus-visible {
+    outline: 2px solid $c-green-accent;
+    outline-offset: $offset;
+  }
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -388,7 +411,7 @@ watch(
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.6rem;
-  border-radius: $wa-radius-sm;
+  border-radius: $wa-radius-pill;
   font-size: 0.92rem;
   font-weight: 600;
   color: $wa-ink-invert-muted;
@@ -400,8 +423,10 @@ watch(
 
   &:hover {
     color: $wa-ink-invert;
-    background: $wa-surface-dark-raised;
+    background: $hover-fill;
   }
+
+  @include focus-ring(2px);
 
   &--product {
     color: $wa-ink-invert;
@@ -413,9 +438,14 @@ watch(
   }
 
   /* The product you are in: still a link, marked rather than hidden. */
-  &--current {
-    background: $wa-surface-dark-raised;
-    box-shadow: inset 0 -2px 0 $c-green-accent;
+  &--current,
+  &--current:hover {
+    color: $c-green-accent;
+    background: $current-fill;
+  }
+
+  &--current:hover {
+    background: $current-fill-hover;
   }
 }
 
@@ -470,21 +500,29 @@ watch(
   display: none;
 }
 
-.site-header__library {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: $wa-radius-sm;
-  border: 1px solid $wa-border-invert;
+// On narrow screens it is in the menu, with the other links.
+.site-header__link--chats {
   color: $wa-ink-invert;
-  background: transparent;
-  cursor: pointer;
 
-  &:hover,
-  &:focus-visible {
-    border-color: $wa-accent;
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+// With every link in the bar there is no room for it and the language's name:
+// the flag stays, as on smaller screens.
+@media (min-width: 1200px) {
+  .site-header__actions:has(.site-header__link--chats)
+    :deep(.language-switcher__name) {
+    display: none;
+  }
+
+  .site-header__inner:has(.site-header__link--chats) {
+    gap: 0.9rem;
+
+    .site-header__link {
+      padding-inline: 0.5rem;
+    }
   }
 }
 
@@ -538,9 +576,11 @@ watch(
   }
 
   &:hover {
-    background: $wa-surface-dark-raised;
+    background: $hover-fill;
     color: $wa-ink-invert;
   }
+
+  @include focus-ring(-2px);
 
   /* Secondary, so the two products stay the first thing in the panel. */
   &--support {
@@ -549,14 +589,75 @@ watch(
     color: $wa-ink-invert-faint;
   }
 
-  &--active {
+  &--active,
+  &--active:hover {
     color: $c-green-accent;
   }
 
-  &--current {
-    background: $wa-surface-dark-raised;
-    color: $wa-ink-invert;
-    box-shadow: inset 2px 0 0 $c-green-accent;
+  &--current,
+  &--current:hover {
+    background: $current-fill;
+    color: $c-green-accent;
+  }
+
+  &--current:hover {
+    background: $current-fill-hover;
+  }
+}
+
+// The narrowest phones, where the bar ran off the edge once a chat was saved.
+// Everything stays: first the gaps shrink, then the wordmark and the language
+// picker, and below 360px, next to a subscriber's badge, the buttons a little too.
+@mixin smaller-names($wordmark) {
+  .site-header__wordmark {
+    font-size: $wordmark;
+  }
+
+  :deep(.language-switcher__current) {
+    padding-left: 0.4rem;
+    padding-right: 1.4rem;
+  }
+
+  :deep(.language-switcher__chevron) {
+    right: 0.25rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .site-header__inner {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .site-header__brand,
+  .site-header__actions {
+    gap: 0.4rem;
+  }
+
+  .site-header__inner:has(.site-header__pro) {
+    @include smaller-names(0.95rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header__inner {
+    @include smaller-names(0.9rem);
+  }
+
+  .site-header__inner:has(.site-header__pro) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    gap: 0.25rem;
+    @include smaller-names(0.8rem);
+
+    .site-header__actions {
+      gap: 0.25rem;
+    }
+
+    .site-header__burger {
+      width: 36px;
+    }
   }
 }
 </style>

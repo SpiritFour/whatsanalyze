@@ -4,7 +4,6 @@ import { HttpsError } from "firebase-functions/https";
 
 export const stripeSecretKey = defineSecret("STRIPE_SECRET_KEY");
 export const stripeWebhookSecret = defineSecret("STRIPE_WEBHOOK_SECRET");
-export const stripePublishableKey = defineString("STRIPE_PUBLISHABLE_KEY");
 export const proPriceId = defineString("PRO_PRICE_ID");
 export const oneTimePriceId = defineString("ONE_TIME_PRICE_ID");
 // Stripe coupon that turns the recurring PRO_PRICE_ID into the advertised
@@ -48,6 +47,12 @@ export const isYearlyPrice = (priceId?: string | null): boolean =>
   !!priceId &&
   [proYearlyPriceId.value(), ultraYearlyPriceId.value()].includes(priceId);
 export const appName = defineString("APP_NAME");
+// "off" | "on" | an ISO 8601 time from which new checkouts go through Stripe
+// Managed Payments (Stripe as merchant of record). See checkoutParams.ts and
+// docs/stripe-managed-payments.md.
+export const managedPaymentsSetting = defineString("STRIPE_MANAGED_PAYMENTS", {
+  default: "off",
+});
 const allowedOrigins = defineString("ALLOWED_ORIGINS");
 
 export const getStripe = () =>

@@ -45,7 +45,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, shallowRef, watch } from "vue";
+import { onMounted, ref, shallowRef, watch } from "vue";
 import {
   messengerQuery,
   type getSupportedMessenger,
@@ -263,6 +263,16 @@ const box = ref<{ chooseFile: () => void } | null>(null);
 // button further down opens the upload as the box's own does.
 defineExpose({ openSample, openUpload: () => box.value?.chooseFile() });
 
+// ?chat=<id>, from the hub (pages/chats.vue): that saved chat's Wrapped,
+// under the same rules as picking it in the box.
+const route = useRoute();
+onMounted(async () => {
+  const id = route.query.chat;
+  if (typeof id !== "string") return;
+  const opened = await library.open(id, { source: "hub" });
+  if (opened) await openSaved(opened);
+});
+
 /**
  * Saved on this device by default, like every upload. The story above came
  * from Wrapped's own parser; what is saved is the chat as every other page
@@ -312,8 +322,8 @@ async function askMe(
 }
 
 /**
- * A zip big with media is saved from its chat text alone: the library's
- * reader loads an archive whole, which a phone cannot do for gigabytes.
+ * A zip big with media is saved from its chat text alone: nobody should wait
+ * for gigabytes to be fingerprinted behind a story that needs none of it.
  */
 async function readableForLibrary(file: File): Promise<File | string> {
   if (!isZipFile(file) || file.size < WHOLE_ZIP_LIMIT) return file;

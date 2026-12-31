@@ -1,4 +1,3 @@
-import type JSZip from "jszip";
 import {
   META_HTML,
   META_JSON_REQUIRED,
@@ -30,6 +29,11 @@ export interface ChatMessage {
     fileName: string;
   };
   additionalAttachments?: { fileName: string; label?: string }[];
+  /**
+   * Whether the export has this time to the second. Unknown (undefined) for
+   * a chat saved before the importers said so.
+   */
+  hasSeconds?: boolean;
   /** Position in the export, so grouping can be undone. */
   absolute_id?: number;
 }
@@ -150,56 +154,77 @@ export interface ChatSource {
   sha256: string | null;
 }
 
+/** Hashed in one go up to here; anything bigger piece by piece. */
+const WHOLE_HASH_LIMIT = 64 * 1024 * 1024;
+
+async function sha256Of(file: File): Promise<string> {
+  if (file.size <= WHOLE_HASH_LIMIT) {
+    const { sha256Hex } = await import("~/utils/courtEvidence");
+    return sha256Hex(new Uint8Array(await file.arrayBuffer()));
+  }
+  const { sha256 } = await import("@noble/hashes/sha2.js");
+  const hash = sha256.create();
+  const chunks = file.stream().getReader();
+  for (;;) {
+    const { value, done } = await chunks.read();
+    if (done) break;
+    hash.update(value);
+  }
+  return Array.from(hash.digest(), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
 /**
  * SHA-256 over the bytes the user handed us, so the court evidence PDF can
  * state a fingerprint the recipient reproduces with `shasum -a 256`.
  */
-async function fingerprint(
-  file: File,
-  bytes?: ArrayBuffer,
-): Promise<ChatSource> {
+async function fingerprint(file: File): Promise<ChatSource> {
+  const source = { name: file.name, size: file.size };
   try {
-    return {
-      name: file.name,
-      size: file.size,
-      sha256: await (
-        await import("~/utils/courtEvidence")
-      ).sha256Hex(new Uint8Array(bytes || (await file.arrayBuffer()))),
-    };
+    return { ...source, sha256: await sha256Of(file) };
   } catch (err) {
     // Losing the fingerprint only costs the court PDF its strongest hash;
     // it must never stop someone from analysing their chat.
     console.warn("Could not fingerprint the uploaded file:", err);
-    return { name: file.name, size: file.size, sha256: null };
+    return { ...source, sha256: null };
   }
 }
 
-/** Hash the original archive incrementally for large Meta exports. */
-async function fingerprintArchive(file: File): Promise<ChatSource> {
-  const source = { name: file.name, size: file.size, sha256: null };
-  try {
-    const { sha256 } = await import("@noble/hashes/sha2.js");
-    const hash = sha256.create();
-    const chunks = file.stream().getReader();
-    try {
-      for (;;) {
-        const { value, done } = await chunks.read();
-        if (done) break;
-        hash.update(value);
-      }
-    } finally {
-      chunks.releaseLock();
-    }
-    return {
-      ...source,
-      sha256: Array.from(hash.digest(), (byte) =>
-        byte.toString(16).padStart(2, "0"),
-      ).join(""),
-    };
-  } catch (error) {
-    console.warn("Could not fingerprint the exported archive:", error);
-    return source;
+/** The part of JSZip's entry the importer and the attachments use. */
+interface ZipEntry {
+  name: string;
+  dir: boolean;
+  async: (_format: string) => Promise<any>;
+}
+
+/**
+ * A zip as the importer reads it (JSZip's `files` and `file`), each entry read
+ * from the file only when asked for: an export with its media runs to
+ * gigabytes, more than a phone can hold. JSZip, which needs the whole archive
+ * in memory, only opens what our own reader can't.
+ */
+async function openZip(file: File) {
+  const { openZipEntries } = await zipReader();
+  const entries = await openZipEntries(file).catch(() => null);
+  if (entries) {
+    const files: Record<string, ZipEntry> = Object.fromEntries(
+      entries.map(({ name, read, text }) => [
+        name,
+        {
+          name,
+          dir: name.endsWith("/"),
+          async: (format: string) => (format === "string" ? text() : read()),
+        },
+      ]),
+    );
+    return { files, file: (name: string) => files[name] };
   }
+  // An empty or unreadable file blows up deep inside JSZip with "Can't read
+  // the data of 'the loaded zip file'" — fail with something sayable instead.
+  if (!file.size) throw new Error("empty_zip");
+  const { default: JSZip } = await import("jszip");
+  return JSZip.loadAsync(await file.arrayBuffer());
 }
 
 /**
@@ -292,8 +317,7 @@ export async function parseChatFile(
     durationMs: Math.round(performance.now() - startTime),
   });
 
-  const { importChatText, importMetaArchive, importZip, mightBeMetaArchive } =
-    await importer();
+  const { importChatText, importZip } = await importer();
   if (typeof fileOrText === "string") {
     const imported = await importChatText(fileOrText, importOptions);
     return { ...done(imported.messages), ...fromImport(imported) };
@@ -330,44 +354,13 @@ export async function parseChatFile(
     };
   }
 
-  const { openZipEntries } = await zipReader();
-  const entries = await openZipEntries(fileOrText).catch(() => null);
-  if (entries && mightBeMetaArchive(entries.map(({ name }) => name))) {
-    const imported = await importMetaArchive(entries, importOptions);
-    if (imported) {
-      const attachments: ChatAttachment[] = imported.selectedMedia.map(
-        ({ file, name }) => ({
-          name,
-          zipEntry: { async: file.read },
-        }),
-      );
-      return {
-        ...done(
-          imported.messages,
-          attachments,
-          await fingerprintArchive(fileOrText),
-        ),
-        ...fromImport(imported),
-      };
-    }
-  }
-
-  const arrayBuffer = await fileOrText.arrayBuffer();
-  // An empty or unreadable file blows up deep inside JSZip with "Can't read
-  // the data of 'the loaded zip file'" — fail with something sayable instead.
-  if (!arrayBuffer.byteLength) {
-    throw new Error("empty_zip");
-  }
-
-  const { default: JSZip } = await import("jszip");
-  const zip = await JSZip.loadAsync(arrayBuffer);
-  const imported = await importZip(zip, importOptions);
+  const imported = await importZip(await openZip(fileOrText), importOptions);
   const prefix =
     imported.messenger === "telegram"
       ? imported.chatFile.lastIndexOf("/") + 1
       : 0;
   const attachments: ChatAttachment[] = imported.media.map(
-    (file: JSZip.JSZipObject) => ({
+    (file: ZipEntry) => ({
       name:
         imported.selectedMedia?.find(({ file: media }) => media.entry === file)
           ?.name ?? file.name.slice(prefix),
@@ -376,11 +369,7 @@ export async function parseChatFile(
   );
 
   return {
-    ...done(
-      imported.messages,
-      attachments,
-      await fingerprint(fileOrText, arrayBuffer),
-    ),
+    ...done(imported.messages, attachments, await fingerprint(fileOrText)),
     ...fromImport(imported),
   };
 }

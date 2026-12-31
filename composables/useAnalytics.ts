@@ -22,6 +22,7 @@ import {
   YEARLY_PRICE,
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
+import { withoutPatternSource } from "~/utils/withoutPatternSource";
 
 export { cleanPath, contentGroupFor };
 import {
@@ -131,7 +132,7 @@ export function sanitizeParams(
     } else if (typeof val === "boolean") {
       clean[cleanKey] = val;
     } else {
-      const strVal = String(val).trim().slice(0, 100);
+      const strVal = withoutPatternSource(String(val)).trim().slice(0, 100);
       clean[cleanKey] = strVal;
     }
   }
@@ -562,6 +563,21 @@ export const analyticsTools = {
   pdfPrint(full: boolean, where?: PdfPlace) {
     trackEvent("pdf_print", { full, where });
   },
+  /**
+   * The chat viewer: a search that has settled, and whether it found
+   * anything. Never what was searched for, nor how often it was found.
+   */
+  viewerSearch(found: boolean) {
+    trackEvent("chat_viewer_search", { outcome: found ? "found" : "nothing" });
+  },
+  /** A filter used: person, date, media, links, voice or documents. */
+  viewerFilter(mode: string) {
+    trackEvent("chat_viewer_filter", { mode });
+  },
+  /** A jump in the chat, and from what: next, previous, result, date, year. */
+  viewerJump(from: string) {
+    trackEvent("chat_viewer_jump", { from });
+  },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
   },
@@ -802,7 +818,7 @@ export const analyticsTools = {
    */
   aiCoachMessage(
     mode: "local" | "cloud" | "sample" | "sample_local",
-    kind: "ask" | "reply",
+    kind: "ask" | "reply" | "play",
     background: boolean,
   ) {
     trackEvent("ai_coach_message", {
@@ -810,6 +826,15 @@ export const analyticsTools = {
       coach_kind: kind,
       ai_background: background,
     });
+  },
+
+  /**
+   * "Play it through" was picked in the coach, once per reading. `outcome`:
+   * what they saw, the box to write in ("open") or, without Ultra, what it is
+   * and where to get it ("gate").
+   */
+  aiCoachPlayOpen(outcome: "open" | "gate") {
+    trackEvent("ai_coach_play_open", { outcome });
   },
 
   /**
@@ -992,6 +1017,31 @@ export const analyticsTools = {
     });
   },
 
+  /**
+   * A page's video came half into view, was started, or watched to its end:
+   * once each per visit. `arm`: the visitor's group, where a test shows the
+   * video to some only (utils/ai/filmTest.js).
+   */
+  video(toolName: string, step: "view" | "play" | "end", arm?: string | null) {
+    trackEvent("tool_video", {
+      tool_name: toolName,
+      step,
+      arm: arm ?? undefined,
+    });
+  },
+
+  /**
+   * The visitor's group in the film test (utils/ai/filmTest.js), on each
+   * visit to the English AI page: kept as the user property `ai_film_test`.
+   * `reached`: the place right below the upload box came on screen, with the
+   * film there or not. Until then both groups saw the same page.
+   */
+  aiFilmTest(test: string, arm: string, step: "visit" | "reached") {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_film_test: arm });
+    trackEvent("ai_film_test", { test, arm, step });
+  },
+
   ctaClick(
     toolName: string,
     ctaType:
@@ -1030,7 +1080,10 @@ export const analyticsTools = {
       | "other",
     /** The AI preview test's group, for a subscribe from a preview. */
     arm?: string | null,
-    /** What it was clicked from, e.g. "newyear": the Pro-only question's gate. */
+    /**
+     * What it was clicked from, e.g. "newyear": the Pro-only question's gate;
+     * "coach_play": the coach's play-through, for Ultra only.
+     */
     from?: string,
   ) {
     trackEvent("tool_cta_click", {
@@ -1493,6 +1546,18 @@ export const analyticsLibrary = {
     });
   },
 
+  /**
+   * A newer export of a saved chat was offered as an update: added to the
+   * chat (with how many messages), or kept as a separate chat.
+   */
+  updated(source: string, outcome: "updated" | "separate", added: number) {
+    trackEvent("library_updated", {
+      origin: source,
+      outcome,
+      messages_added: added,
+    });
+  },
+
   /** One chat or everything forgotten by hand, or old chats after 90 days. */
   forgotten(scope: "chat" | "all" | "expired", count: number) {
     trackEvent("library_forgotten", { scope, chat_count: count });
@@ -1501,6 +1566,28 @@ export const analyticsLibrary = {
   /** A backup file was downloaded, or one was restored. */
   backup(action: "download" | "restore", count: number) {
     trackEvent("library_backup", { action, chat_count: count });
+  },
+
+  /** The hub (pages/chats.vue) came on screen, with how many chats are saved. */
+  hubOpened(savedChats: number) {
+    trackEvent("hub_opened", { saved_chats: savedChats });
+  },
+
+  /** One chat's page in the hub came on screen. */
+  hubChatOpened(isGroup: boolean) {
+    trackEvent("hub_chat_opened", { chat_type: isGroup ? "group" : "pair" });
+  },
+
+  /**
+   * Something was opened from the hub: `mode` is what (a reading, a coach
+   * conversation, a tool, a typed question; never its text), `origin` is
+   * where in the hub it was tapped.
+   */
+  hubItemOpened(
+    mode: string,
+    origin: "left_off" | "timeline" | "tile" | "ask",
+  ) {
+    trackEvent("hub_item_opened", { mode, origin });
   },
 };
 

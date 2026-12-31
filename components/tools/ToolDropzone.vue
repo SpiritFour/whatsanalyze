@@ -65,6 +65,7 @@ import {
   peopleOf,
   useWhoAreYou,
 } from "~/composables/useWhoAreYou";
+import { useChatUpdate } from "~/composables/useChatUpdate";
 
 const { t } = useI18n();
 import {
@@ -110,7 +111,8 @@ interface Props {
     | "ai"
     | "court"
     | "export_guide"
-    | "pdf";
+    | "pdf"
+    | "viewer";
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
   multiple?: boolean;
@@ -186,6 +188,7 @@ const shownChat = shallowRef<{
 const sharedChat = useSharedChat();
 const library = useLibrary();
 const whoAreYou = useWhoAreYou();
+const chatUpdate = useChatUpdate();
 
 /** The reader as saved with this chat, for a chat that isn't asked again. */
 async function savedMe(messages: ParsedChat["messages"]) {
@@ -198,8 +201,8 @@ async function savedMe(messages: ParsedChat["messages"]) {
 // This tool, as a saved chat remembers it ("/tools/inactivity/").
 const toolPath = cleanPath(useRoute().path);
 const surface = `tool_${props.toolType}`;
-/** Pages whose PDF needs the export's media after a reload or checkout. */
-const keepsUpload = props.toolType === "court" || props.toolType === "pdf";
+/** Pages that need the export's media after a reload or checkout. */
+const keepsUpload = ["court", "pdf", "viewer"].includes(props.toolType);
 
 /** A saved chat on screen here: remember this tool as the last one used. */
 function noteShown(messages: ChatMessage[]) {
@@ -235,7 +238,7 @@ const titleKey = computed(
       : `uploadFlow.titles.${props.toolType}`),
 );
 const ctaKey = computed(() =>
-  ["ai", "pdf", "court"].includes(props.toolType)
+  ["ai", "pdf", "court", "viewer"].includes(props.toolType)
     ? `uploadFlow.ctas.${props.toolType}`
     : "uploadFlow.tryNow",
 );
@@ -276,9 +279,12 @@ async function processInput(
   clearError();
 
   try {
-    const parsed = Array.isArray(fileOrText)
+    const upload = Array.isArray(fileOrText)
       ? await parseSharedFiles(fileOrText)
       : await parseChatFile(fileOrText);
+    // A newer export of a saved chat: asked whether to add it to that chat,
+    // which is then the chat shown and kept.
+    const parsed = sample ? upload : await chatUpdate.offer(upload, surface);
     if (keepsUpload) {
       if (parsed.messenger && parsed.messenger !== "whatsapp") {
         await saveSelectedMedia(
@@ -405,11 +411,13 @@ function showChat(
     props.toolType === "ai" ||
     props.toolType === "court" ||
     props.toolType === "export_guide" ||
-    props.toolType === "pdf"
+    props.toolType === "pdf" ||
+    props.toolType === "viewer"
   ) {
     // These pages analyze on demand: the AI once the visitor has picked
     // where, the court PDF once it is downloaded. The export guide and the
-    // PDF page only hand the chat on to the page that does the work.
+    // PDF page only hand the chat on to the page that does the work, and the
+    // viewer shows the chat itself.
     analysis = { messages };
   } else if (props.toolType === "messages") {
     analysis = analyzeMessages(messages, durationMs);

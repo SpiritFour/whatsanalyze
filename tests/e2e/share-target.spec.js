@@ -147,20 +147,45 @@ test("links the manifest that makes the app installable", async ({
   expect(href).toBe("/manifest.webmanifest");
 
   const manifest = await (await request.get(href)).json();
+  expect(manifest).toMatchObject({
+    id: "/",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+  });
   expect(manifest.share_target).toMatchObject({
     action: "/pwa-results/?share-target=1",
     method: "POST",
     enctype: "multipart/form-data",
   });
   expect(manifest.share_target.params.files[0].name).toBe("file");
-  // Chrome installs only with a 192 px and a 512 px PNG.
-  for (const size of ["192x192", "512x512"]) {
-    const icon = manifest.icons.find(
-      (icon) => icon.sizes === size && icon.type === "image/png",
-    );
-    expect(icon, size).toBeTruthy();
-    const response = await request.get(icon.src);
+  // Check what the server actually returns, not just the declared sizes.
+  const checkPng = async (src, size) => {
+    const response = await request.get(src);
     expect(response.ok()).toBe(true);
     expect(response.headers()["content-type"]).toContain("image/png");
+    const dimensions = await page.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }, src);
+    expect(dimensions, src).toEqual([size, size]);
+  };
+
+  const apple = page.locator('link[rel="apple-touch-icon"]');
+  await expect(apple).toHaveAttribute("sizes", "180x180");
+  await checkPng(await apple.getAttribute("href"), 180);
+  for (const size of [192, 512]) {
+    const icons = manifest.icons.filter(
+      (icon) => icon.sizes === `${size}x${size}` && icon.type === "image/png",
+    );
+    const regular = icons.find((icon) => icon.purpose === "any");
+    const maskable = icons.find((icon) => icon.purpose === "maskable");
+    expect(regular).toBeDefined();
+    expect(maskable).toBeDefined();
+    expect(maskable.src).not.toBe(regular.src);
+    await checkPng(regular.src, size);
+    await checkPng(maskable.src, size);
   }
 });

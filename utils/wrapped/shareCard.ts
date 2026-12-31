@@ -271,7 +271,10 @@ export function drawCard(canvas: HTMLCanvasElement, spec: CardSpec) {
   }
 
   if (spec.rows?.length) {
-    const gap = 32;
+    // More than five rows (a group's roles) only fit packed: one line of
+    // note, everything a size smaller.
+    const dense = spec.rows.length > 5;
+    const gap = dense ? 20 : 32;
     const rowHeight = Math.min(
       340,
       (footerTop - y - gap * (spec.rows.length - 1)) / spec.rows.length,
@@ -291,12 +294,12 @@ export function drawCard(canvas: HTMLCanvasElement, spec: CardSpec) {
       const middle = top + rowHeight / 2;
 
       if (row.emoji) {
-        const emojiSize = compact ? 84 : 110;
+        const emojiSize = dense ? 60 : compact ? 84 : 110;
         ctx.textAlign = "left";
         ctx.font = font(400, emojiSize);
         ctx.fillStyle = theme.fg;
         ctx.fillText(row.emoji, left, middle + emojiSize * 0.36);
-        left += emojiSize + 36;
+        left += emojiSize + (dense ? 28 : 36);
       }
 
       if (row.value) {
@@ -311,12 +314,19 @@ export function drawCard(canvas: HTMLCanvasElement, spec: CardSpec) {
       const textWidth = right - left;
       ctx.textAlign = "left";
       ctx.fillStyle = theme.fg;
-      const titleMax = compact ? 50 : 62;
-      const rowTitleSize = fit(ctx, row.title, 900, titleMax, 36, textWidth);
-      const noteSize = compact ? 30 : 34;
+      const titleMax = dense ? 40 : compact ? 50 : 62;
+      const rowTitleSize = fit(
+        ctx,
+        row.title,
+        900,
+        titleMax,
+        dense ? 30 : 36,
+        textWidth,
+      );
+      const noteSize = dense ? 26 : compact ? 30 : 34;
       ctx.font = font(500, noteSize);
       const noteLines = row.note
-        ? wrap(ctx, row.note, textWidth, compact ? 2 : 3)
+        ? wrap(ctx, row.note, textWidth, dense ? 1 : compact ? 2 : 3)
         : [];
       const blockHeight =
         rowTitleSize +

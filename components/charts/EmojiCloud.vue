@@ -12,7 +12,6 @@
 </template>
 
 <script>
-import { onlyEmoji } from "emoji-aware";
 import CloudCanvas from "~/components/charts/CloudCanvas.vue";
 import { Chat } from "~/utils/transformChatData";
 
@@ -21,11 +20,6 @@ import { Chat } from "~/utils/transformChatData";
  * the word cloud on purpose: most chats use a couple of dozen emoji at
  * most, and small they sat as a huddle in the middle of an empty card.
  */
-
-// Currency amounts ("24,95€") and bare currency signs both come back from
-// onlyEmoji as if they were emoji. They are not.
-const CURRENCY =
-  /^(?:€|\$|R\$|₹)$|(?:€|\$|R\$|₹)?\d+[,.]?\d*(?:€|\$|R\$|₹)?|[!?]|^\.$/;
 
 export default {
   name: "EmojiCloud",
@@ -49,11 +43,7 @@ export default {
       const chat = this.chartdata;
       const words = await chat.getEmojiCloudData();
       if (chat !== this.chartdata) return;
-      this.words = words
-        .filter(
-          ({ word }) => !CURRENCY.test(word) && onlyEmoji(word).length > 0,
-        )
-        .map(({ word, freq }) => ({ text: word, value: freq }));
+      this.words = words.map(({ word, freq }) => ({ text: word, value: freq }));
     },
   },
 };

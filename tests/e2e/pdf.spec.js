@@ -883,6 +883,11 @@ test.describe("the court evidence PDF", () => {
       4,
     );
 
+    // Times as precise as the export: this one has no seconds.
+    const text = pdfText(pdf).replace(/\s+/g, "");
+    expect(text).toContain("Precisionoftimes");
+    expect(text).toContain("hoursandminutes,noseconds.");
+
     // Emoji in the transcript are artwork here too, instead of tofu.
     expect(raw.match(/\/Subtype \/Image/g)?.length ?? 0).toBeGreaterThan(10);
   });

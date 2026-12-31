@@ -475,6 +475,11 @@ export default {
     errorPortalFailed: "Não foi possível abrir o portal do cliente.",
   },
   analyzeYourChat: "Começar",
+  wrappedVideo: {
+    label:
+      "O Prêmio do Grupo da Família: Ben apresenta e a vovó ganha com a Retrospectiva do WhatsApp dos dois",
+    note: "Vídeo gerado por IA, em inglês com legendas em português. A vovó e o Ben não são reais, e a conversa deles é inventada.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
@@ -588,8 +593,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Transcrição sóbria a preto e branco com hash de integridade, índice de anexos e campo de assinatura: para tribunais e autoridades.",
-  pdfStyleCourtFeature1:
-    "Linhas numeradas com data e hora exatas (AAAA-MM-DD HH:mm:ss)",
+  pdfStyleCourtFeature1: "Linhas numeradas com data e hora exatas",
   pdfStyleCourtFeature2:
     "Impressão SHA-256 do seu ficheiro de exportação na capa",
   pdfStyleCourtFeature3: "Índice de anexos com o hash de cada ficheiro",
@@ -956,6 +960,9 @@ export default {
     toolHeatmapTitle: "Horários de pico e mapa de calor",
     toolHeatmapText:
       "Analise em quais horários a conversa tem mais picos nas 24 horas do dia.",
+    toolViewerTitle: "Leitor e pesquisa de conversas",
+    toolViewerText:
+      "Abra uma conversa exportada e leia como no app. Pesquise, filtre por pessoa ou data e vá para qualquer dia.",
     previousTool: "Ferramenta anterior ({group})",
     nextTool: "Próxima ferramenta ({group})",
     openTool: "Abrir ferramenta",
@@ -1227,6 +1234,7 @@ export default {
     aiPrivateLine: "IA grátis no seu dispositivo · IA na nuvem opcional",
     tryNow: "Analise seu chat agora",
     titles: {
+      viewer: "Abra e leia sua conversa do {messenger}",
       beforeSwitch:
         "Guarda a tua conversa do {messenger} em PDF antes de mudares",
       voice: "Transforma as tuas mensagens de voz do {messenger} em texto",
@@ -1247,6 +1255,7 @@ export default {
       newYear: "Encontre resoluções de Ano Novo no seu chat do {messenger}",
     },
     ctas: {
+      viewer: "Abrir minha conversa",
       beforeSwitch: "Guardar a conversa em PDF",
       voice: "Transcrever as minhas mensagens",
       ai: "Analisar com IA",
@@ -1277,7 +1286,85 @@ export default {
     textReply: "Para a resposta ser escrita como sua. Só neste dispositivo.",
     skip: "Pular",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "Esta conversa não está guardada neste dispositivo. Carregue-a novamente para ver os resultados.",
+    seoTitle: "As suas conversas",
+    lead: "1 conversa, guardada neste dispositivo | {n} conversas, guardadas neste dispositivo",
+    leftOff: "Onde ficou",
+    continue: "Continuar",
+    messages: "{count} mensagens",
+    chipReadings: "1 análise | {n} análises",
+    chipQuestions: "1 pergunta | {n} perguntas",
+    chipPictures: "1 imagem | {n} imagens",
+    chipPdfs: "1 PDF | {n} PDFs",
+    addTitle: "Adicionar uma conversa",
+    addText:
+      "Largue aqui uma conversa exportada. Fica guardada neste dispositivo, como todos os carregamentos.",
+    storage: "Armazenamento e privacidade",
+    empty:
+      "Ainda não há conversas guardadas neste dispositivo. Carregue uma e ela aparece aqui.",
+    youAre: "Você é {name}",
+    askTitle: "Pergunte à sua conversa",
+    askText: "A sua pergunta abre a análise com IA desta conversa.",
+    askLabel: "A sua pergunta",
+    askPlaceholder: "Quando é que nós…",
+    askButton: "Perguntar",
+    tileReading: "Análise com IA",
+    tileReadingLatest: "A mais recente, de {date}",
+    tileReadingNone: "Deixe a IA ler esta conversa",
+    tileStats: "Números",
+    tileStatsText: "Gráficos e estatísticas",
+    tilePdf: "PDF",
+    tilePdfText: "A conversa como documento",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "O seu ano em história",
+    everything: "Tudo até agora",
+    everythingText: "Volte a abrir qualquer coisa.",
+    undated: "Sem data guardada",
+    itemFirstUpload: "Primeiro carregamento",
+    itemUpload: "Nova exportação",
+    itemUploadTitle: "{count} mensagens, {range}",
+    itemReading: "Análise",
+    itemCoach: "Pergunta",
+    itemCoachMore:
+      "Mais 1 pergunta nesta conversa | Mais {n} perguntas nesta conversa",
+    itemPicture: "Imagem para partilhar",
+    itemPictureTitle: "A imagem da sua análise",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} criado",
+    itemPdf: "PDF",
+    itemCourt: "Documento para o tribunal",
+    itemVisa: "Documento para o visto",
+    itemPdfPreview: "Prévia grátis, {range}",
+    itemPdfFull: "PDF completo, {range}",
+    itemVoice: "Mensagens de voz",
+    itemVoiceTitle: "Transcritas em texto",
+    itemReplyTitle: "Ajuda para responder com a conversa toda",
+    known: "O que sabemos até agora",
+    knownText:
+      "Usado em cada resposta e leitura na nuvem desta conversa, anonimizado como a conversa. Pode corrigir ou remover.",
+    knownEmpty:
+      "Ainda nada. O que uma leitura da IA descobrir sobre esta conversa aparece aqui.",
+    knownManage: "Gerir",
+    knownDone: "Concluído",
+    knownFromReading: "Da leitura de {date}",
+    knownByYou: "Adicionado por si",
+    knownRemove: "Remover",
+    knownEdit: "Corrigir esta conclusão",
+  },
+  chatUpdate: {
+    title: "Esta é a tua conversa com {name}",
+    text: "{count} mensagem nova desde {date}. | {count} mensagens novas desde {date}.",
+    kept: "As tuas análises, conversas e imagens ficam.",
+    renamed:
+      "“{name}” é “{saved}” na conversa guardada: a mesma pessoa, e mantém esse nome.",
+    update: "Atualizar {name}",
+    separate: "Manter como conversa separada",
+  },
   library: {
+    toResults: "Todos os resultados",
     saved: "Guardado neste dispositivo",
     dontKeep: "Não guardar",
     notKept: "Não guardado neste dispositivo",
@@ -1302,7 +1389,6 @@ export default {
     runOnChat: "Experimente com a sua conversa com {name}",
     runOnGroup: "Experimente com {name}",
     offerNote: "Guardada neste dispositivo · sem novo carregamento",
-    headerButton: "As suas conversas neste dispositivo",
     panelTitle: "Guardado neste dispositivo",
     panelIntro:
       "As suas conversas ficam guardadas neste navegador para que possa voltar a elas sem as carregar de novo. Nunca saem deste dispositivo e nunca são guardadas nos nossos servidores.",
@@ -1560,6 +1646,11 @@ export default {
     lockedButton: "Desbloquear o relatório completo",
     cloudConsent:
       "Nomes, números de telefone, e-mails e links são substituídos antes do envio. Não guardamos a sua conversa e o fornecedor não a usa para treino.",
+    cloudConsentKnown:
+      "O que as leituras anteriores desta conversa encontraram também é enviado, anonimizado da mesma forma. Pode remover qualquer parte em «As suas conversas».",
+    builtOn:
+      "Baseia-se em 1 conclusão de leituras anteriores | Baseia-se em {n} conclusões de leituras anteriores",
+    coachSentKnown: "Conclusões de leituras anteriores, enviadas também:",
     previewToggle: "Ver exatamente o que a IA na nuvem receberia",
     previewText:
       "Isto é tudo o que é enviado. Os nomes reais são repostos no seu dispositivo quando chega a resposta.",
@@ -1728,6 +1819,22 @@ export default {
     coach_reply: "Ajude-me a responder",
     coachPlaceholder_ask: "ex.: Por que nossas discussões sempre pioram?",
     coachPlaceholder_reply: "Cole a mensagem que você quer enviar…",
+    coach_play: "Ensaiar uma conversa",
+    coachPlaceholder_play:
+      "ex.: Amanhã quero dizer que não me sinto uma prioridade.",
+    coachPlayIntro:
+      "Escreva o que você pretende dizer. A IA vê como a outra pessoa reagiu a coisas parecidas nesta conversa e diz o que esperar. Ela não tem como saber com certeza.",
+    coachPlayGateTitle: "Ensaie uma conversa antes de ela acontecer",
+    coachPlayGateText:
+      "Escreva o que você pretende dizer, e a nossa IA mais poderosa diz como a outra pessoa pode reagir, com base em como já reagiu nesta conversa, e como dizer isso para ser mais bem recebido. Faz parte do Ultra.",
+    coachNotePlay:
+      "Usa o nosso modelo de IA mais poderoso, algumas vezes por dia.",
+    coachNotePlayLeft:
+      "Usa o nosso modelo de IA mais poderoso. Restam hoje: {n}.",
+    error_play_daily_limit:
+      "Você já usou todos os ensaios de conversa de hoje. Amanhã tem mais; até lá, pode continuar fazendo perguntas.",
+    error_play_cap:
+      "Os ensaios de conversa de hoje se esgotaram para todos. Tente novamente amanhã.",
     coachSend: "Enviar",
     coachThinking: "Pensando na sua conversa…",
     coachNoteLocal: "Roda no seu dispositivo e lembra as últimas mensagens.",
@@ -2178,6 +2285,9 @@ export default {
       "O WhatsAnalyze é independente e não está associado ao WhatsApp nem à Meta. Uma análise com IA é uma perspetiva para refletir, não terapia nem aconselhamento profissional.",
   },
   courtEvidence: {
+    videoLabel: "Como uma conversa do WhatsApp vira um PDF numerado",
+    videoNote:
+      "Vídeo gerado por IA, em inglês com legendas em português. A pessoa não é real.",
     mediaNotLoaded:
       "Seus arquivos de mídia não estão carregados: a conversa foi restaurada desta sessão do navegador, que guarda apenas as mensagens. Solte a exportação .zip novamente para que o índice de anexos os inclua e calcule o hash.",
     seoTitle: "Conversa do WhatsApp como prova judicial: PDF numerado",
@@ -2216,7 +2326,7 @@ export default {
       "As mensagens aparecem exatamente como ocorreram, do primeiro ao último dia.",
     docCard2Title: "Remetente e horário em cada mensagem",
     docCard2Text:
-      "Cada entrada é numerada, com remetente e data e hora exatas ao segundo.",
+      "Cada entrada é numerada, com o remetente e a data e hora exatamente como na sua exportação.",
     docCard3Title: "Estrutura limpa e legível",
     docCard3Text:
       "Sem balões de conversa confusos — um relatório profissional pronto para impressão.",
@@ -2302,7 +2412,8 @@ export default {
       "Uma empresa francesa opera o site. A conversa vai para os servidores dela e é apagada até 7 dias após o último relatório. Avaliações, preço e alternativa grátis.",
     heroTitle:
       "O What Brandon Thinks lê sua conversa nos servidores dele. Nós podemos ler no seu celular, de graça.",
-    heroSubtitle: "Veja quem mantém a conversa viva.",
+    heroSubtitle:
+      "Alternativa grátis: a IA lê na sua conversa do WhatsApp o ambiente, os papéis e quem se esforça mais, sem pagar por relatório.",
     heroCta: "Experimentar a análise com IA grátis",
     heroNote:
       "IA grátis no seu dispositivo · A IA na nuvem só recebe trechos anonimizados",
@@ -3117,4 +3228,75 @@ export default {
   cardText:
     "Tem algum feedback para nós? Algo não funcionou? Tem sugestões de melhoria? Conte para nós!",
   writeUs: "Escreva-nos!",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "Leitor de conversa do WhatsApp: abrir, ler e pesquisar",
+    seoDescription:
+      "Abra uma conversa exportada do WhatsApp (.txt ou .zip) e leia como no app. Pesquise em todas as mensagens e filtre por pessoa ou data. Grátis, no seu aparelho.",
+    heroTitle: "Abra e leia uma conversa exportada do WhatsApp",
+    heroSubtitle:
+      "Solte o .txt ou o .zip. Leia como no app, pesquise e vá para qualquer dia.",
+    chatLabel: "Mensagens desta conversa",
+    search: "Pesquisar nesta conversa",
+    clearSearch: "Limpar pesquisa",
+    searching: "Pesquisando…",
+    hits: "{current} de {total}",
+    noHits: "Nenhum resultado",
+    next: "Próximo resultado",
+    previous: "Resultado anterior",
+    showList: "Ver lista",
+    hideList: "Ocultar lista",
+    results: "Resultados da pesquisa",
+    filter: "Filtrar",
+    person: "Pessoa",
+    everyone: "Todos",
+    from: "De",
+    to: "Até",
+    media: "Fotos e vídeos",
+    links: "Links",
+    voice: "Mensagens de voz",
+    documents: "Documentos",
+    show: "Ver mensagens",
+    clearFilters: "Limpar filtros",
+    jump: "Ir para uma data",
+    count: "{count} mensagens",
+    countFiltered: "{count} de {total} mensagens",
+    wholeChat: "A conversa inteira em",
+    pdf: "PDF",
+    court: "Para a justiça",
+    nothing: "Nenhuma mensagem com “{query}”",
+    nothingFiltered: "Nenhuma mensagem corresponde a estes filtros",
+    filtersOn: "A pesquisa só incluiu as mensagens filtradas.",
+    voiceNotSearched:
+      "1 mensagem de voz ficou fora da pesquisa: ela só encontra texto. | {n} mensagens de voz ficaram fora da pesquisa: ela só encontra texto.",
+    featuresTitle: "O que você pode fazer",
+    feature1Title: "Ler como no app",
+    feature1Text:
+      "As mensagens em balões, com o dia acima. Fotos e mensagens de voz também aparecem, se você exportou a conversa com mídia.",
+    feature2Title: "Encontrar aquela mensagem",
+    feature2Text:
+      "Cada resultado fica marcado e aparece numa lista com autor e data. Toque para ir até ele.",
+    feature3Title: "Refinar",
+    feature3Text:
+      "Mostre uma pessoa, um período ou só fotos, links, mensagens de voz ou documentos.",
+    faqTitle: "Perguntas sobre abrir uma conversa",
+    faq1Q: "Como abro o arquivo .txt de uma conversa do WhatsApp?",
+    faq1A:
+      "Escolha acima o arquivo .txt, ou o .zip como o WhatsApp salvou. Não é preciso descompactar.",
+    faq2Q: "Posso ver as fotos e as mensagens de voz?",
+    faq2A:
+      "Sim, se você exportou a conversa com mídia. Nesse caso, escolha o .zip: ele contém as fotos e as mensagens de voz. Uma exportação sem mídia só tem o texto.",
+    faq3Q: "Minha conversa é enviada para algum lugar?",
+    faq3A:
+      "Não. O arquivo é lido no seu navegador. A conversa fica salva só neste aparelho, para você abrir de novo, e você pode apagá-la quando quiser.",
+    faq4Q: "Só abre conversas do WhatsApp?",
+    faq4A:
+      "Não. Também abre exportações do Signal, Telegram, Messenger, Instagram, LINE e KakaoTalk.",
+    guideLink: "Como exportar uma conversa do WhatsApp",
+    ctaTitle: "Encontre a mensagem que você procura",
+    ctaButton: "Abrir minha conversa",
+    ctaNote: "100% privado · Zero upload para servidor · Sem cadastro",
+    disclaimer:
+      "O WhatsAnalyze é um projeto de código aberto independente e não tem vínculo com o WhatsApp ou a Meta.",
+  },
 };

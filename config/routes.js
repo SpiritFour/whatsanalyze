@@ -26,6 +26,7 @@ export const localeCodes = [
 export const localizedPages = [
   "",
   "about",
+  "chats",
   "how-to-export-your-telegram-chat",
   "how-to-export-your-facebook-messenger-chat",
   "how-to-export-your-instagram-chat",
@@ -33,6 +34,7 @@ export const localizedPages = [
   "how-to-export-your-whatsapp-chat",
   "impressum",
   "pwa-results",
+  "results",
   "signal-chat-analyzer",
   "telegram-chat-analyzer",
   "facebook-messenger-chat-analyzer",
@@ -53,6 +55,7 @@ export const localizedPages = [
   "tools/losing-interest",
   "tools/word-counter",
   "tools/chat-heatmap",
+  "tools/chat-viewer",
   "tools/what-to-reply",
   "tools/whatsapp-to-pdf",
   "tools/voice-message-transcription",
@@ -71,7 +74,9 @@ export const localizedPages = [
  * either: Search Console reports that as an error.
  */
 const notIndexable = new Set([
+  "chats",
   "pwa-results",
+  "results",
   "wrapped/results",
   "wrapped/subscription/success",
   "wrapped/subscription/canceled",

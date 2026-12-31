@@ -24,6 +24,9 @@ const MAX_MESSAGE_CHARS = 280;
  */
 const MAX_PARTICIPANTS = 50;
 
+/** Far above any real name; a longer one is a damaged line of the export. */
+const MAX_NAME_CHARS = 200;
+
 /** WhatsApp's stand-ins for media, in the languages it exports. */
 const MEDIA_PLACEHOLDER =
   /^<.*(omitted|omitido|omis|weggelassen|ausgeschlossen|omessi|ocultad|non inclus|nicht einbezogen)>$|^(image|video|audio|sticker|GIF|document) omitted$/i;
@@ -141,6 +144,14 @@ const usablePart = (part) =>
     ? [...part].length >= 2
     : part.length >= 3 && !/^\+?\d/.test(part);
 
+/**
+ * A name as it can be looked for in a text. A damaged export can give one tens
+ * of thousands of characters, mostly empty bytes: too large for a pattern,
+ * which failed the whole analysis.
+ */
+const searchable = (author) =>
+  head(author.replace(/\p{Cc}+/gu, " ").trim(), MAX_NAME_CHARS).trim();
+
 const pad = (n) => String(n).padStart(2, "0");
 const stamp = (d) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(
@@ -179,27 +190,40 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
   // before "Anna" gets a chance to leave "Person A Schmidt" behind.
   const replacements = [];
   const firstNames = [];
+  // Every name and part of one as it stands in a text, for `anyName`.
+  const written = [];
   authors.forEach(([author], i) => {
     const a = alias(i);
     names[a] = author;
     aliasOf.set(author, a);
-    replacements.push([namePattern(author), `$1${a}`]);
-    const cjk = CJK.test(author);
+    const name = searchable(author);
+    if (!name) return;
+    replacements.push([namePattern(name), `$1${a}`]);
+    written.push(name);
+    const cjk = CJK.test(name);
     // The full name run together is a handle or a password, never a word:
     // match it anywhere ("janedoe92", "JaneDoeStreet"). In CJK script it is
     // simply how the name is written ("佐藤美咲" for "佐藤 美咲").
-    const joined = author.replace(/\s+/g, "");
-    if (joined !== author && (joined.length >= 6 || cjk)) {
+    const joined = name.replace(/\s+/g, "");
+    if (joined !== name && (joined.length >= 6 || cjk)) {
       replacements.push([new RegExp(joined.replace(ESCAPE, "\\$&"), "gi"), a]);
+      written.push(joined);
     }
-    const parts = cjk ? cjkParts(author) : [author.split(/\s+/)[0]];
+    const parts = cjk ? cjkParts(name) : [name.split(/\s+/)[0]];
     for (const part of parts) {
-      if (part !== author && usablePart(part)) {
+      if (part !== name && usablePart(part)) {
         firstNames.push([namePattern(part), `$1${a}`]);
+        written.push(part);
       }
     }
   });
   replacements.push(...firstNames);
+  // Most messages name nobody. One look for any name first: trying a group's
+  // hundreds of patterns on every message froze the page for seconds.
+  const anyName = new RegExp(
+    written.map((name) => name.replace(ESCAPE, "\\$&")).join("|"),
+    "iu",
+  );
 
   // Also used on the reader's own question, which can name people too.
   const anonymize = (text) => {
@@ -216,7 +240,9 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
       .replace(/\+?\d[\d\s\-/().]{6,}\d/g, (m) =>
         m.replace(/\D/g, "").length >= 9 ? "[phone]" : m,
       );
-    for (const [pattern, a] of replacements) out = out.replace(pattern, a);
+    if (anyName.test(out)) {
+      for (const [pattern, a] of replacements) out = out.replace(pattern, a);
+    }
     return out.replace(/\s+/g, " ").trim();
   };
   const scrub = (text) => {
@@ -327,6 +353,31 @@ export function readerText(anonymize, text, maxChars) {
 }
 
 /**
+ * What earlier readings of this chat found (utils/library/known.js), as a
+ * later request may carry it: each fact through the chat's own `anonymize`
+ * like everything else the reader sends, then as many as fit the limits,
+ * in the order given. Undefined when there is nothing to send.
+ *
+ * @param {(text: string) => string} anonymize from buildDigest
+ * @param {string[] | null | undefined} facts
+ * @param {{ count: number, chars: number, total: number }} limits the
+ *   server's (MAX_KNOWN_* in functions/src/ai/insights.ts)
+ * @returns {string[] | undefined}
+ */
+export function knownFacts(anonymize, facts, { count, chars, total }) {
+  const out = [];
+  let used = 0;
+  for (const fact of facts ?? []) {
+    const line = readerText(anonymize, fact.replace(/\s+/g, " "), chars);
+    if (!line || used + line.length > total) continue;
+    out.push(line);
+    used += line.length;
+    if (out.length === count) break;
+  }
+  return out.length ? out : undefined;
+}
+
+/**
  * Whole conversations from across the chat rather than its first N lines:
  * evenly spaced windows of consecutive messages, the last one always ending
  * on the most recent message.
@@ -381,27 +432,6 @@ export function restoreNames(insights, names) {
   return JSON.parse(JSON.stringify(insights), (_key, value) =>
     typeof value === "string" ? restore(value) : value,
   );
-}
-
-/**
- * Cut a transcript into consecutive parts of at most `maxChars`, on line
- * boundaries, for a model that cannot read it in one go.
- */
-export function splitParts(transcript, maxChars) {
-  const parts = [];
-  let current = [];
-  let size = 0;
-  for (const line of transcript.split("\n")) {
-    if (size + line.length + 1 > maxChars && current.length) {
-      parts.push(current.join("\n"));
-      current = [];
-      size = 0;
-    }
-    current.push(line);
-    size += line.length + 1;
-  }
-  if (current.length) parts.push(current.join("\n"));
-  return parts;
 }
 
 /** Messages in a transcript (or part), not counting the "…" between excerpts. */

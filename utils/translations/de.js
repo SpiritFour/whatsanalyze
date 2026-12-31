@@ -476,6 +476,9 @@ export default {
     errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
   },
   courtEvidence: {
+    videoLabel: "So wird aus einem WhatsApp-Chat ein nummeriertes PDF",
+    videoNote:
+      "KI-generiertes Video auf Englisch mit deutschen Untertiteln. Die Person ist nicht echt.",
     mediaNotLoaded:
       "Deine Mediendateien sind nicht geladen: Der Chat wurde aus dieser Browser-Sitzung wiederhergestellt, die nur die Nachrichten behält. Zieh den .zip-Export noch einmal hinein, damit das Beweismittelverzeichnis sie aufnehmen und prüfen kann.",
     seoTitle: "WhatsApp-Chat als Beweis vor Gericht: nummeriertes PDF",
@@ -513,7 +516,7 @@ export default {
       "Nachrichten erscheinen genau so, wie sie passiert sind – vom ersten bis zum letzten Tag.",
     docCard2Title: "Absender und Uhrzeit an jeder Nachricht",
     docCard2Text:
-      "Jeder Eintrag ist nummeriert, zugeordnet und sekundengenau mit Zeitstempel versehen.",
+      "Jeder Eintrag ist nummeriert und zugeordnet, mit Datum und Uhrzeit genau wie in deinem Export.",
     docCard3Title: "Druckfertige A4-Seiten",
     docCard3Text:
       "Ein paginiertes PDF, das sich leicht drucken, abheften und in einer Verhandlung zitieren lässt.",
@@ -598,7 +601,8 @@ export default {
       "Von einer französischen Firma. Dein Chat geht auf ihre Server und wird binnen 7 Tagen nach dem letzten Bericht gelöscht. Bewertungen, Preis, Gratis-Alternative.",
     heroTitle:
       "What Brandon Thinks liest deinen Chat auf seinen Servern. Wir können ihn auf deinem Handy lesen, kostenlos.",
-    heroSubtitle: "Sieh, wer das Gespräch am Laufen hält.",
+    heroSubtitle:
+      "Kostenlose Alternative: KI liest aus deinem WhatsApp-Chat Stimmung, Rollen und Einsatz, ohne Preis pro Bericht.",
     heroCta: "Kostenlose KI-Analyse starten",
     heroNote:
       "Kostenlose KI auf deinem Gerät · Die Cloud-KI bekommt nur anonymisierte Auszüge",
@@ -868,6 +872,11 @@ export default {
     disclaimer:
       "WhatsAnalyze ist keine Migrationsberatung und keine Kanzlei. Die Anforderungen unterscheiden sich je nach Land und Fall – klärt sie immer mit eurer Anwältin, eurem Anwalt oder der zuständigen Behörde.",
   },
+  wrappedVideo: {
+    label:
+      "Die Familienchat-Awards: Ben moderiert, und Oma gewinnt mit ihrem gemeinsamen WhatsApp Wrapped",
+    note: "KI-generiertes Video auf Englisch mit deutschen Untertiteln. Oma und Ben sind nicht echt, ihr Chat ist erfunden.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
@@ -992,8 +1001,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
-  pdfStyleCourtFeature1:
-    "Nummerierte Zeilen mit exakten Zeitstempeln (JJJJ-MM-TT HH:mm:ss)",
+  pdfStyleCourtFeature1: "Nummerierte Zeilen mit exakten Zeitstempeln",
   pdfStyleCourtFeature2:
     "SHA-256-Prüfsumme deiner Exportdatei auf dem Deckblatt",
   pdfStyleCourtFeature3:
@@ -1357,6 +1365,9 @@ export default {
     toolHeatmapTitle: "Aktivitätszeiten & Heatmap",
     toolHeatmapText:
       "Analysiere, wann die Aktivität im 24-Stunden-Verlauf am höchsten ist. Vergleiche Tag- und Nachtmuster.",
+    toolViewerTitle: "Chat-Viewer & Suche",
+    toolViewerText:
+      "Öffne einen exportierten Chat und lies ihn wie in der App. Durchsuche ihn, filtere nach Person oder Datum und springe zu jedem Tag.",
     previousTool: "Vorheriges Tool ({group})",
     nextTool: "Nächstes Tool ({group})",
     openTool: "Tool öffnen",
@@ -1628,6 +1639,7 @@ export default {
     aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
     titles: {
+      viewer: "Öffne und lies deinen {messenger}-Chat",
       beforeSwitch:
         "Sichere deinen {messenger}-Chat als PDF, bevor du wechselst",
       voice: "Mach deine {messenger}-Sprachnachrichten zu Text",
@@ -1647,6 +1659,7 @@ export default {
       newYear: "Finde gute Vorsätze in deinem {messenger}-Chat",
     },
     ctas: {
+      viewer: "Meinen Chat öffnen",
       beforeSwitch: "Chat als PDF sichern",
       voice: "Sprachnachrichten transkribieren",
       ai: "Chat mit KI analysieren",
@@ -1678,7 +1691,85 @@ export default {
       "Damit die Antwort als deine geschrieben wird. Bleibt nur auf diesem Gerät.",
     skip: "Überspringen",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "Dieser Chat ist auf diesem Gerät nicht gespeichert. Lade ihn noch einmal hoch, um die Ergebnisse zu sehen.",
+    seoTitle: "Deine Chats",
+    lead: "1 Chat, auf diesem Gerät gespeichert | {n} Chats, auf diesem Gerät gespeichert",
+    leftOff: "Hier warst du zuletzt",
+    continue: "Weiter",
+    messages: "{count} Nachrichten",
+    chipReadings: "1 Auswertung | {n} Auswertungen",
+    chipQuestions: "1 Frage | {n} Fragen",
+    chipPictures: "1 Bild | {n} Bilder",
+    chipPdfs: "1 PDF | {n} PDFs",
+    addTitle: "Chat hinzufügen",
+    addText:
+      "Lege einen Chat-Export ab. Er wird wie jeder Upload auf diesem Gerät gespeichert.",
+    storage: "Speicher und Datenschutz",
+    empty:
+      "Auf diesem Gerät ist noch kein Chat gespeichert. Lade einen hoch, dann erscheint er hier.",
+    youAre: "Du bist {name}",
+    askTitle: "Frag deinen Chat",
+    askText: "Deine Frage öffnet die KI-Auswertung dieses Chats.",
+    askLabel: "Deine Frage",
+    askPlaceholder: "Wann haben wir …",
+    askButton: "Fragen",
+    tileReading: "KI-Auswertung",
+    tileReadingLatest: "Zuletzt am {date}",
+    tileReadingNone: "Lass die KI diesen Chat lesen",
+    tileStats: "Zahlen",
+    tileStatsText: "Diagramme und Statistiken",
+    tilePdf: "PDF",
+    tilePdfText: "Der Chat als Dokument",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "Dein Jahr als Story",
+    everything: "Alles bisher",
+    everythingText: "Öffne alles davon wieder.",
+    undated: "Ohne Datum",
+    itemFirstUpload: "Erster Upload",
+    itemUpload: "Neuer Export",
+    itemUploadTitle: "{count} Nachrichten, {range}",
+    itemReading: "Auswertung",
+    itemCoach: "Frage",
+    itemCoachMore:
+      "1 weitere Frage in diesem Gespräch | {n} weitere Fragen in diesem Gespräch",
+    itemPicture: "Bild zum Teilen",
+    itemPictureTitle: "Das Bild zu deiner Auswertung",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} erstellt",
+    itemPdf: "PDF",
+    itemCourt: "Gerichtsdokument",
+    itemVisa: "Visumsdokument",
+    itemPdfPreview: "Kostenlose Vorschau, {range}",
+    itemPdfFull: "Vollständiges PDF, {range}",
+    itemVoice: "Sprachnachrichten",
+    itemVoiceTitle: "Als Text ausgeschrieben",
+    itemReplyTitle: "Antworthilfe aus dem ganzen Chat",
+    known: "Was wir bisher wissen",
+    knownText:
+      "Wird bei jeder Cloud-Antwort und jeder Cloud-Analyse zu diesem Chat mitgeschickt, anonymisiert wie der Chat. Du kannst es korrigieren oder entfernen.",
+    knownEmpty:
+      "Noch nichts. Was eine KI-Analyse über diesen Chat herausfindet, steht dann hier.",
+    knownManage: "Verwalten",
+    knownDone: "Fertig",
+    knownFromReading: "Aus der Analyse vom {date}",
+    knownByYou: "Von dir hinzugefügt",
+    knownRemove: "Entfernen",
+    knownEdit: "Diese Erkenntnis korrigieren",
+  },
+  chatUpdate: {
+    title: "Das ist dein Chat mit {name}",
+    text: "{count} neue Nachricht seit dem {date}. | {count} neue Nachrichten seit dem {date}.",
+    kept: "Deine Auswertungen, Gespräche und Bilder bleiben.",
+    renamed:
+      "„{name}“ heißt im gespeicherten Chat „{saved}“: dieselbe Person, sie behält diesen Namen.",
+    update: "{name} aktualisieren",
+    separate: "Als eigenen Chat behalten",
+  },
   library: {
+    toResults: "Alle Ergebnisse",
     saved: "Auf diesem Gerät gespeichert",
     dontKeep: "Nicht behalten",
     notKept: "Nicht auf diesem Gerät gespeichert",
@@ -1703,7 +1794,6 @@ export default {
     runOnChat: "Für deinen Chat mit {name} ausprobieren",
     runOnGroup: "Für {name} ausprobieren",
     offerNote: "Auf diesem Gerät gespeichert · kein neuer Upload",
-    headerButton: "Deine Chats auf diesem Gerät",
     panelTitle: "Auf diesem Gerät gespeichert",
     panelIntro:
       "Deine Chats bleiben in diesem Browser, damit du ohne neuen Upload zu ihnen zurückkommen kannst. Sie verlassen dieses Gerät nie und werden nie auf unseren Servern gespeichert.",
@@ -1965,6 +2055,11 @@ export default {
     lockedButton: "Vollständigen Bericht freischalten",
     cloudConsent:
       "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
+    cloudConsentKnown:
+      "Was frühere Analysen dieses Chats ergeben haben, wird mitgeschickt, genauso anonymisiert. Unter „Deine Chats“ kannst du alles davon entfernen.",
+    builtOn:
+      "Baut auf 1 Erkenntnis aus früheren Analysen auf | Baut auf {n} Erkenntnissen aus früheren Analysen auf",
+    coachSentKnown: "Erkenntnisse aus früheren Analysen, mitgeschickt:",
     previewToggle: "Genau ansehen, was die Cloud-KI bekommen würde",
     previewText:
       "Das ist alles, was gesendet wird. Die echten Namen werden erst auf deinem Gerät wieder eingesetzt, wenn die Antwort da ist.",
@@ -2132,6 +2227,22 @@ export default {
     coach_reply: "Hilf mir beim Antworten",
     coachPlaceholder_ask: "z. B. Warum eskalieren unsere Streits immer?",
     coachPlaceholder_reply: "Füge die Nachricht ein, die du senden willst…",
+    coach_play: "Gespräch durchspielen",
+    coachPlaceholder_play:
+      "z. B. Ich will morgen sagen, dass ich mich nicht wichtig genug fühle.",
+    coachPlayIntro:
+      "Schreib, was du sagen willst. Die KI schaut, wie die andere Person in diesem Chat auf Ähnliches reagiert hat, und sagt dir, womit du rechnen kannst. Sicher wissen kann sie es nicht.",
+    coachPlayGateTitle: "Spiel ein Gespräch durch, bevor du es führst",
+    coachPlayGateText:
+      "Schreib, was du sagen willst. Unsere stärkste KI sagt dir, wie die andere Person reagieren könnte, ausgehend von ihren bisherigen Reaktionen in diesem Chat, und wie es besser ankommen könnte. Teil von Ultra.",
+    coachNotePlay:
+      "Läuft auf unserem stärksten KI-Modell, ein paar Mal am Tag.",
+    coachNotePlayLeft:
+      "Läuft auf unserem stärksten KI-Modell. Heute noch übrig: {n}.",
+    error_play_daily_limit:
+      "Du hast heute schon alle Gespräche durchgespielt, die pro Tag drin sind. Morgen geht es weiter, Fragen stellen kannst du auch heute noch.",
+    error_play_cap:
+      "Das Durchspielen ist für heute bei allen aufgebraucht. Bitte versuch es morgen wieder.",
     coachSend: "Senden",
     coachThinking: "Denke über euren Chat nach…",
     coachNoteLocal:
@@ -3122,4 +3233,76 @@ export default {
   pageNameMessages: "WhatsApp Nachrichten- & Zeilenzähler",
   pageNameWords: "WhatsApp Wort- & Wortschatzzähler",
   pageNameHeatmap: "WhatsApp Aktivitätszeiten & 24h-Heatmap",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp Chat Viewer: Chat-Export öffnen, lesen, durchsuchen",
+    seoDescription:
+      "Öffne einen exportierten WhatsApp-Chat (.txt oder .zip) und lies ihn wie in der App. Alles durchsuchen, nach Person oder Datum filtern. Kostenlos, auf deinem Gerät.",
+    heroTitle: "Exportierten WhatsApp-Chat öffnen und lesen",
+    heroSubtitle:
+      "Leg die .txt- oder .zip-Datei hier ab. Lies den Chat wie in der App, durchsuche ihn und springe zu jedem Tag.",
+    chatLabel: "Nachrichten in diesem Chat",
+    search: "Chat durchsuchen",
+    clearSearch: "Suche leeren",
+    searching: "Suche läuft…",
+    hits: "{current} von {total}",
+    noHits: "Keine Treffer",
+    next: "Nächster Treffer",
+    previous: "Vorheriger Treffer",
+    showList: "Liste zeigen",
+    hideList: "Liste ausblenden",
+    results: "Suchergebnisse",
+    filter: "Filter",
+    person: "Person",
+    everyone: "Alle",
+    from: "Von",
+    to: "Bis",
+    media: "Fotos und Videos",
+    links: "Links",
+    voice: "Sprachnachrichten",
+    documents: "Dokumente",
+    show: "Nachrichten zeigen",
+    clearFilters: "Filter löschen",
+    jump: "Zu einem Datum springen",
+    count: "{count} Nachrichten",
+    countFiltered: "{count} von {total} Nachrichten",
+    wholeChat: "Den ganzen Chat als",
+    pdf: "PDF",
+    court: "Fürs Gericht",
+    nothing: "Keine Nachricht mit „{query}“",
+    nothingFiltered: "Keine Nachricht passt zu diesen Filtern",
+    filtersOn: "Nur die gefilterten Nachrichten wurden durchsucht.",
+    voiceNotSearched:
+      "1 Sprachnachricht wurde nicht durchsucht: Die Suche findet nur Text. | {n} Sprachnachrichten wurden nicht durchsucht: Die Suche findet nur Text.",
+    featuresTitle: "Das kannst du damit machen",
+    feature1Title: "Lesen wie in der App",
+    feature1Text:
+      "Nachrichten als Sprechblasen, darüber der Tag. Fotos und Sprachnachrichten sind dabei, wenn du den Chat mit Medien exportiert hast.",
+    feature2Title: "Die eine Nachricht finden",
+    feature2Text:
+      "Jeder Treffer ist markiert und steht mit Absender und Datum in einer Liste. Tippe darauf und du bist dort.",
+    feature3Title: "Eingrenzen",
+    feature3Text:
+      "Zeig nur eine Person, einen Zeitraum oder nur Fotos, Links, Sprachnachrichten oder Dokumente.",
+    faqTitle: "Fragen zum Öffnen eines Chats",
+    faq1Q: "Wie öffne ich eine WhatsApp-Chat-Datei (.txt)?",
+    faq1A:
+      "Wähle oben die .txt-Datei aus oder die .zip-Datei, so wie WhatsApp sie gespeichert hat. Entpacken musst du sie nicht.",
+    faq2Q: "Sehe ich auch die Fotos und Sprachnachrichten?",
+    faq2A:
+      "Ja, wenn du den Chat mit Medien exportiert hast. Wähle dann die .zip-Datei: Darin sind die Fotos und Sprachnachrichten. Ein Export ohne Medien enthält nur den Text.",
+    faq3Q: "Wird mein Chat hochgeladen?",
+    faq3A:
+      "Nein. Die Datei wird in deinem Browser gelesen. Der Chat wird nur auf diesem Gerät gespeichert, damit du ihn wieder öffnen kannst, und du kannst ihn jederzeit löschen.",
+    faq4Q: "Geht das nur mit WhatsApp-Chats?",
+    faq4A:
+      "Nein. Auch Exporte aus Signal, Telegram, Messenger, Instagram, LINE und KakaoTalk lassen sich öffnen.",
+    guideLink: "So exportierst du einen WhatsApp-Chat",
+    ctaTitle: "Finde die Nachricht, die du suchst",
+    ctaButton: "Meinen Chat öffnen",
+    ctaNote:
+      "100 % privat · Kein Server-Upload · Keine Registrierung erforderlich",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+  },
 };

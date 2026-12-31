@@ -461,6 +461,9 @@ export default {
     errorPortalFailed: "고객 포털을 열지 못했어요.",
   },
   courtEvidence: {
+    videoLabel: "WhatsApp 채팅이 줄 번호가 있는 PDF가 되는 과정",
+    videoNote:
+      "AI로 만든 영상이에요(영어 음성, 한국어 자막). 등장인물은 실존 인물이 아니에요.",
     mediaNotLoaded:
       "미디어 파일이 로드되지 않았어요. 이 채팅은 메시지만 저장하는 이 브라우저 세션에서 복원되었어요. 증거 색인에 미디어를 넣고 해시를 계산하려면 .zip 내보내기 파일을 다시 놓으세요.",
     seoTitle: "WhatsApp 채팅을 법정 증거로: 번호가 붙은 PDF와 SHA-256",
@@ -498,7 +501,7 @@ export default {
       "메시지가 첫날부터 마지막 날까지 실제로 일어난 순서대로 나와요.",
     docCard2Title: "모든 메시지의 발신자와 시간",
     docCard2Text:
-      "각 항목에 번호가 붙고, 발신자가 표시되며, 초 단위까지 시간이 기록돼요.",
+      "각 항목에 번호가 붙고, 발신자가 표시되며, 날짜와 시간은 내보낸 파일에 있는 그대로 기록돼요.",
     docCard3Title: "인쇄용 A4 페이지",
     docCard3Text:
       "쪽 번호가 매겨진 PDF라서 인쇄, 보관, 심리에서 참조하기 쉬워요.",
@@ -582,7 +585,8 @@ export default {
       "프랑스 회사가 운영해요. 채팅은 그 회사 서버로 전송되고 마지막 리포트 후 7일 안에 삭제돼요. 후기와 가격, 무료 대안 WhatsAnalyze도 확인해 보세요.",
     heroTitle:
       "What Brandon Thinks는 채팅을 자기 서버에서 읽어요. 우리는 여러분의 휴대폰에서, 무료로 읽을 수 있어요.",
-    heroSubtitle: "누가 대화를 이어 가는지 확인해 보세요.",
+    heroSubtitle:
+      "무료 대안: AI가 WhatsApp 채팅에서 분위기, 각 사람의 역할, 누가 더 노력하는지 읽어 드려요. 리포트마다 돈을 내지 않아도 돼요.",
     heroCta: "무료 AI 분석 해 보기",
     heroNote: "내 기기의 무료 AI · 클라우드 AI는 익명화된 발췌문만 받아요",
     compareEyebrow: "한눈에 비교",
@@ -841,6 +845,11 @@ export default {
     disclaimer:
       "WhatsAnalyze는 이민 상담 기관이나 법률 사무소가 아니에요. 요건은 나라와 사건마다 다르므로, 항상 변호사나 관련 당국에 확인하세요.",
   },
+  wrappedVideo: {
+    label:
+      "가족 단톡방 시상식: 벤이 진행하고 할머니가 둘의 WhatsApp Wrapped로 상을 받아요",
+    note: "AI로 만든 영상이에요(영어 음성, 한국어 자막). 할머니와 벤은 실존 인물이 아니고, 채팅도 지어낸 거예요.",
+  },
   wrappedAiTeaser: {
     landingLead:
       "숫자 이상이 필요하신가요? AI가 같은 채팅을 읽고 누가 더 노력하는지, 분위기가 어떤지, 자꾸 나오는 이야기가 무엇인지 알려 드려요.",
@@ -964,8 +973,7 @@ export default {
   },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
-  pdfStyleCourtFeature1:
-    "정확한 타임스탬프(YYYY-MM-DD HH:mm:ss)가 있는 번호 매긴 줄",
+  pdfStyleCourtFeature1: "정확한 타임스탬프가 있는 번호 매긴 줄",
   pdfStyleCourtFeature2: "표지에 있는 내보내기 파일의 SHA-256 지문",
   pdfStyleCourtFeature3: "각 첨부 파일과 해당 해시를 나열한 증거 목록",
   pdfStyleCourtFeature4: "제본 여백, “Page X of Y” 및 서명란",
@@ -1314,6 +1322,9 @@ export default {
     toolHeatmapTitle: "채팅 피크 시간 및 히트맵",
     toolHeatmapText:
       "24시간 동안 대화가 언제 가장 활발한지 분석하세요. 낮과 밤의 대화 패턴을 비교해 보세요.",
+    toolViewerTitle: "채팅 뷰어 및 검색",
+    toolViewerText:
+      "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
     previousTool: "이전 도구 ({group})",
     nextTool: "다음 도구 ({group})",
     openTool: "도구 열기",
@@ -1580,6 +1591,7 @@ export default {
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      viewer: "{messenger} 채팅 열어서 읽기",
       beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
       voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
@@ -1598,6 +1610,7 @@ export default {
       newYear: "{messenger} 대화에서 새해 다짐 찾기",
     },
     ctas: {
+      viewer: "내 채팅 열기",
       beforeSwitch: "채팅을 PDF로 저장",
       voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
@@ -1628,7 +1641,84 @@ export default {
     textReply: "답장을 내 입장에서 쓰기 위해서예요. 이 기기에만 저장돼요.",
     skip: "건너뛰기",
   },
+  // The hub (pages/chats.vue): every saved chat and what was done with it
+  hub: {
+    resultsMissing:
+      "이 채팅은 이 기기에 저장되어 있지 않아요. 결과를 보려면 다시 업로드해 주세요.",
+    seoTitle: "나의 채팅",
+    lead: "이 기기에 저장된 채팅 {n}개",
+    leftOff: "지난번에 하던 곳",
+    continue: "계속하기",
+    messages: "메시지 {count}개",
+    chipReadings: "분석 {n}개",
+    chipQuestions: "질문 {n}개",
+    chipPictures: "이미지 {n}개",
+    chipPdfs: "PDF {n}개",
+    addTitle: "채팅 추가",
+    addText:
+      "채팅 내보내기 파일을 놓아 주세요. 다른 업로드와 마찬가지로 이 기기에 저장돼요.",
+    storage: "저장 공간 및 개인정보",
+    empty:
+      "아직 이 기기에 저장된 채팅이 없어요. 하나 업로드하면 여기에 표시돼요.",
+    youAre: "{name} 님으로 설정됨",
+    askTitle: "채팅에 물어보기",
+    askText: "질문하면 이 채팅의 AI 분석이 열려요.",
+    askLabel: "질문",
+    askPlaceholder: "우리는 언제…",
+    askButton: "질문하기",
+    tileReading: "AI 분석",
+    tileReadingLatest: "최근 분석: {date}",
+    tileReadingNone: "AI에게 이 채팅을 읽게 하기",
+    tileStats: "숫자",
+    tileStatsText: "차트와 통계",
+    tilePdf: "PDF",
+    tilePdfText: "채팅을 문서로",
+    tileWrapped: "Wrapped",
+    tileWrappedText: "한 해를 스토리로",
+    everything: "지금까지의 모든 것",
+    everythingText: "무엇이든 다시 열 수 있어요.",
+    undated: "날짜 기록 없음",
+    itemFirstUpload: "첫 업로드",
+    itemUpload: "새 내보내기",
+    itemUploadTitle: "메시지 {count}개, {range}",
+    itemReading: "분석",
+    itemCoach: "질문",
+    itemCoachMore: "이 대화에 질문 {n}개 더 있음",
+    itemPicture: "공유용 이미지",
+    itemPictureTitle: "분석 결과 이미지",
+    itemWrapped: "Wrapped",
+    itemWrappedTitle: "Wrapped {year} 만듦",
+    itemPdf: "PDF",
+    itemCourt: "법원 제출용 문서",
+    itemVisa: "비자용 문서",
+    itemPdfPreview: "무료 미리보기, {range}",
+    itemPdfFull: "전체 PDF, {range}",
+    itemVoice: "음성 메시지",
+    itemVoiceTitle: "텍스트로 옮김",
+    itemReplyTitle: "채팅 전체를 바탕으로 한 답장 도움",
+    known: "지금까지 알게 된 것",
+    knownText:
+      "이 채팅의 모든 클라우드 답변과 분석에 채팅처럼 익명화되어 사용돼요. 고치거나 지울 수 있어요.",
+    knownEmpty:
+      "아직 없어요. AI 분석이 이 채팅에서 찾아낸 내용이 여기에 표시돼요.",
+    knownManage: "관리",
+    knownDone: "완료",
+    knownFromReading: "{date} 분석에서",
+    knownByYou: "직접 추가함",
+    knownRemove: "삭제",
+    knownEdit: "이 내용 고치기",
+  },
+  chatUpdate: {
+    title: "{name} 님과의 채팅이네요",
+    text: "{date} 이후 새 메시지 {count}개. | {date} 이후 새 메시지 {count}개.",
+    kept: "분석, 대화, 이미지는 그대로 남아요.",
+    renamed:
+      "“{name}”은(는) 저장된 채팅의 “{saved}”와(과) 같은 사람이며, 그 이름을 유지해요.",
+    update: "{name} 업데이트",
+    separate: "별도의 채팅으로 저장",
+  },
   library: {
+    toResults: "전체 결과",
     saved: "이 기기에 저장됨",
     dontKeep: "저장하지 않기",
     notKept: "이 기기에 저장되지 않음",
@@ -1653,7 +1743,6 @@ export default {
     runOnChat: "{name}님과의 채팅에 이 기능 실행하기",
     runOnGroup: "{name}에서 이 기능 실행하기",
     offerNote: "이 기기에 저장됨 · 새로 업로드하지 않음",
-    headerButton: "이 기기의 나의 채팅",
     panelTitle: "이 기기에 저장됨",
     panelIntro:
       "채팅은 이 브라우저에 보관되어, 다시 업로드하지 않고도 언제든 돌아올 수 있어요. 채팅은 기기 밖으로 나가지 않으며 저희 서버에 저장되지도 않아요.",
@@ -1909,6 +1998,10 @@ export default {
     lockedButton: "전체 보고서 잠금 해제",
     cloudConsent:
       "전송 전에 이름, 전화번호, 이메일, 링크가 바뀌어요. 저희는 채팅을 저장하지 않으며, 제공업체는 이를 학습에 사용하지 않아요.",
+    cloudConsentKnown:
+      "이 채팅의 이전 분석에서 찾아낸 내용도 같은 방식으로 익명화되어 함께 전송돼요. “내 채팅”에서 언제든 지울 수 있어요.",
+    builtOn: "이전 분석에서 찾아낸 {n}가지를 바탕으로 했어요",
+    coachSentKnown: "함께 전송된 이전 분석 내용:",
     previewToggle: "클라우드 AI가 받게 될 내용 자세히 보기",
     previewText:
       "이것은 전송되는 모든 내용이에요. 답변이 도착하면 실제 이름은 기기에서 다시 채워져요.",
@@ -2074,6 +2167,20 @@ export default {
     coach_reply: "답장 도와주기",
     coachPlaceholder_ask: "예: 우리 말다툼은 왜 항상 격해질까요?",
     coachPlaceholder_reply: "보내고 싶은 메시지를 붙여 넣으세요…",
+    coach_play: "대화 미리 해보기",
+    coachPlaceholder_play:
+      "예: 내일 내가 우선순위가 아닌 것 같다고 말하고 싶어요.",
+    coachPlayIntro:
+      "하려는 말을 적어 주세요. AI가 이 채팅에서 상대가 비슷한 말에 어떻게 반응했는지 보고, 어떤 반응이 나올 수 있는지 알려 드려요. 확실히 알 수는 없어요.",
+    coachPlayGateTitle: "대화하기 전에 미리 해보세요",
+    coachPlayGateText:
+      "하려는 말을 적으면 가장 뛰어난 AI가 이 채팅에서 상대가 보인 반응을 바탕으로 어떻게 반응할 수 있는지, 어떻게 말하면 더 잘 전해질지 알려 드려요. Ultra에 포함됩니다.",
+    coachNotePlay: "가장 뛰어난 AI 모델을 사용해요. 하루에 몇 번 쓸 수 있어요.",
+    coachNotePlayLeft: "가장 뛰어난 AI 모델을 사용해요. 오늘 남은 횟수: {n}회.",
+    error_play_daily_limit:
+      "오늘의 대화 미리 해보기를 모두 사용했어요. 내일 다시 쓸 수 있고, 그동안 질문은 계속할 수 있어요.",
+    error_play_cap:
+      "오늘은 대화 미리 해보기가 모두 소진됐어요. 내일 다시 시도해 주세요.",
     coachSend: "보내기",
     coachThinking: "채팅 내용을 생각하는 중이에요…",
     coachNoteLocal: "기기에서 실행되며 최근 몇 개의 메시지를 기억해요.",
@@ -2250,8 +2357,8 @@ export default {
     methodologyEyebrow: "분석 방법과 정밀도",
     methodologyTitle: "비활동과 주고받기는 이렇게 측정해요",
     methodologyText:
-      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 밀리초 단위까지 정확한 대화 이력이 담겨 있어요.",
-    methodCard1Title: "밀리초 단위의 정확한 침묵 측정",
+      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 분 단위까지 정확한 대화 이력이 담겨 있어요.",
+    methodCard1Title: "분 단위의 정확한 침묵 측정",
     methodCard1Text:
       "마지막 메시지의 시간을 기준으로 분 단위까지 경과 시간을 계산해서, 활발한 주고받기와 과거의 휴면 구간을 구분해요.",
     methodCard2Title: "주고받기 응답 지연 시간",
@@ -3043,4 +3150,75 @@ export default {
   pageNameMessages: "WhatsApp 메시지 & 줄 수 카운터",
   pageNameWords: "WhatsApp 단어 & 어휘 카운터",
   pageNameHeatmap: "WhatsApp 대화 피크 시간 & 24시간 히트맵",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp 채팅 뷰어: 내보낸 채팅 열기, 읽기, 검색",
+    seoDescription:
+      "내보낸 WhatsApp 채팅(.txt 또는 .zip)을 열어 앱에서처럼 읽어 보세요. 모든 메시지를 검색하고 사람이나 날짜로 필터링할 수 있어요. 무료이며 기기에서 처리돼요.",
+    heroTitle: "내보낸 WhatsApp 채팅 열어서 읽기",
+    heroSubtitle:
+      ".txt 또는 .zip 파일을 놓으세요. 앱에서처럼 읽고, 검색하고, 원하는 날짜로 이동할 수 있어요.",
+    chatLabel: "이 채팅의 메시지",
+    search: "채팅 검색",
+    clearSearch: "검색어 지우기",
+    searching: "검색 중…",
+    hits: "{total}개 중 {current}번째",
+    noHits: "결과 없음",
+    next: "다음 결과",
+    previous: "이전 결과",
+    showList: "목록 보기",
+    hideList: "목록 닫기",
+    results: "검색 결과",
+    filter: "필터",
+    person: "사람",
+    everyone: "모두",
+    from: "시작일",
+    to: "종료일",
+    media: "사진 및 동영상",
+    links: "링크",
+    voice: "음성 메시지",
+    documents: "문서",
+    show: "메시지 보기",
+    clearFilters: "필터 지우기",
+    jump: "날짜로 이동",
+    count: "메시지 {count}개",
+    countFiltered: "메시지 {total}개 중 {count}개",
+    wholeChat: "전체 채팅을",
+    pdf: "PDF로",
+    court: "법원 제출용으로",
+    nothing: "“{query}”이(가) 포함된 메시지가 없어요",
+    nothingFiltered: "이 필터에 맞는 메시지가 없어요",
+    filtersOn: "필터링된 메시지만 검색했어요.",
+    voiceNotSearched:
+      "음성 메시지 1개는 검색하지 않았어요. 텍스트만 검색할 수 있어요. | 음성 메시지 {n}개는 검색하지 않았어요. 텍스트만 검색할 수 있어요.",
+    featuresTitle: "할 수 있는 일",
+    feature1Title: "앱에서처럼 읽기",
+    feature1Text:
+      "메시지가 말풍선으로, 날짜별로 표시돼요. 미디어를 포함해 내보냈다면 사진과 음성 메시지도 볼 수 있어요.",
+    feature2Title: "찾던 메시지 찾기",
+    feature2Text:
+      "일치하는 부분이 표시되고, 보낸 사람과 날짜가 있는 목록에 나와요. 누르면 그 위치로 이동해요.",
+    feature3Title: "범위 좁히기",
+    feature3Text:
+      "한 사람, 특정 기간, 또는 사진, 링크, 음성 메시지, 문서만 볼 수 있어요.",
+    faqTitle: "채팅 열기에 대한 질문",
+    faq1Q: "WhatsApp 채팅 .txt 파일은 어떻게 여나요?",
+    faq1A:
+      "위에서 .txt 파일이나 WhatsApp이 저장한 .zip 파일을 그대로 선택하세요. 압축을 풀 필요가 없어요.",
+    faq2Q: "사진과 음성 메시지도 볼 수 있나요?",
+    faq2A:
+      "네, 미디어를 포함해 내보냈다면 볼 수 있어요. 사진과 음성 메시지가 들어 있는 .zip 파일을 선택하세요. 미디어 없이 내보낸 파일에는 텍스트만 있어요.",
+    faq3Q: "제 채팅이 업로드되나요?",
+    faq3A:
+      "아니요. 파일은 브라우저에서 읽어요. 다시 열 수 있도록 채팅은 이 기기에만 저장되고, 언제든지 삭제할 수 있어요.",
+    faq4Q: "WhatsApp 채팅만 열 수 있나요?",
+    faq4A:
+      "아니요. Signal, Telegram, Messenger, Instagram, LINE, KakaoTalk에서 내보낸 파일도 열 수 있어요.",
+    guideLink: "WhatsApp 채팅 내보내는 방법",
+    ctaTitle: "찾고 있는 메시지를 찾아보세요",
+    ctaButton: "내 채팅 열기",
+    ctaNote: "100% 비공개 · 서버 업로드 없음 · 회원 가입 불필요",
+    disclaimer:
+      "WhatsAnalyze는 독립적인 오픈 소스 프로젝트예요. WhatsApp 또는 Meta와 제휴하거나 이들의 승인·후원을 받지 않았어요.",
+  },
 };

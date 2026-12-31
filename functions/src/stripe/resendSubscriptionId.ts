@@ -68,6 +68,7 @@ export const resendSubscriptionId = onCall(
           await db.collection("mail").add({
             to: parsed.data.email,
             message: subscriptionIdMessage({
+              plan: active.plan,
               loginUrl: buildSubscriptionLoginUrl(active),
               subscriptionId: active.subscriptionId,
             }),

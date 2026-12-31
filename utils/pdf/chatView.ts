@@ -1,4 +1,5 @@
 import { isSystemMessage } from "~/utils/courtEvidence";
+import { initials } from "~/utils/initials";
 import {
   messageAttachments,
   withoutAttachmentMarker,
@@ -245,16 +246,9 @@ function timeLabel(date: Date | string, locale: string): string {
   }
 }
 
-function initials(name: string): string {
-  const letters = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => Array.from(part)[0] || "")
-    // Two Arabic initials stay two letters, not a joined pair.
-    .join(/\p{Script=Arabic}/u.test(name) ? "\u200c" : "");
-  return letters.toUpperCase() || "?";
-}
+/** Two Arabic initials stay two letters, not a joined pair. */
+const circleInitials = (name: string) =>
+  initials(name, /\p{Script=Arabic}/u.test(name) ? "\u200c" : "");
 
 function nameColor(
   style: ChatStyle,
@@ -399,7 +393,7 @@ function faceCircles(
         : style.name;
     return `<div class="${className}" style="background:${color};color:${textOn(
       color,
-    )}">${emojiText(initials(faces.names?.[name] ?? name), sprite)}</div>`;
+    )}">${emojiText(circleInitials(faces.names?.[name] ?? name), sprite)}</div>`;
   });
   if (rest > 0) circles.push(`<div class="${more}">${words(`+${rest}`)}</div>`);
   return circles;
