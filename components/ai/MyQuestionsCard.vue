@@ -55,7 +55,7 @@
     >
       Get my answer now with Pro
     </NuxtLink>
-    <p v-if="canOpen(first)" class="my-question__sent">
+    <p v-if="sends" class="my-question__sent">
       {{
         chatData.sample
           ? t("toolsAi.sampleNote")
@@ -77,9 +77,7 @@
           </NuxtLink>
           <NuxtLink v-else :to="subscribeLink" @click="toPro(question)">
             <span>{{ question.shown }}</span>
-            <strong>{{
-              free === "pro" ? "With Pro" : "Free tomorrow, now with Pro"
-            }}</strong>
+            <strong>{{ free === "pro" ? "With Pro" : "Free tomorrow" }}</strong>
           </NuxtLink>
         </li>
       </ul>
@@ -90,6 +88,7 @@
       data-testid="my-question-free"
     >
       {{ questionFirst.freeNote.value }}
+      <template v-if="free === 'tomorrow'">With Pro you can ask now.</template>
     </p>
   </section>
 </template>
@@ -199,6 +198,10 @@ const limited = computed(
 );
 const canOpen = (question: ShownQuestion) =>
   question.answered || !limited.value || free.value === "free";
+/** Some question here goes to the AI when tapped; an answered one just opens. */
+const sends = computed(() =>
+  props.questions.some((q) => !q.answered && canOpen(q)),
+);
 const showsFree = computed(
   () => limited.value && props.questions.some((q) => !q.answered),
 );

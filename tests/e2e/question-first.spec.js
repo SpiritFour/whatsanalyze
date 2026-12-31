@@ -192,12 +192,14 @@ test.describe("question first", () => {
     };
     await ask(page, page.getByTestId("my-question-ask"));
     await expect(row(page, "Is Leo losing interest?")).toContainText(
-      "Free tomorrow, now with Pro",
+      "Free tomorrow",
     );
     const note = (tab) => tab.getByTestId("my-question-free");
     await expect(note(page)).toHaveText(
-      "Your next free question is tomorrow. You have 2 left.",
+      "Your next free question is tomorrow. You have 2 left. With Pro you can ask now.",
     );
+    // The answered one only opens, and no other can be sent.
+    await expect(card(page)).not.toContainText("Tapping sends the chat");
     await row(page, "Is Leo losing interest?").click();
     const mine = page.getByTestId("my-questions");
     await expect(mine.locator("li")).toHaveText([
@@ -290,7 +292,7 @@ test.describe("question first", () => {
     await page.getByTestId("ai-flow-close").click();
     await expect(page.getByTestId("my-question-pro")).toBeVisible();
     await expect(page.getByTestId("my-question-free")).toHaveText(
-      "Your next free question is tomorrow. You have 3 left.",
+      "Your next free question is tomorrow. You have 3 left. With Pro you can ask now.",
     );
   });
 
