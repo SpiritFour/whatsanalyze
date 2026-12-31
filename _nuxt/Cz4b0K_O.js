@@ -1,0 +1,1 @@
+import{t as e}from"./DoCNU00o.js";import{J as t,W as n,p as r,rt as i}from"./CfdpfdXy.js";var a={__name:`ProseA`,props:{href:{type:String,default:``},target:{type:String,default:void 0,required:!1}},setup(a){let o=a;return(a,s)=>{let c=e;return n(),r(c,{href:o.href,target:o.target},{default:i(()=>[t(a.$slots,`default`)]),_:3},8,[`href`,`target`])}}};export{a as default};

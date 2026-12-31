@@ -1,0 +1,1 @@
+import{L as e}from"./DsqRVMg9.js";import{d as t}from"./7GKEC9qB.js";import{M as n,d as r}from"./CfdpfdXy.js";var i=Symbol(`subscribeFrom`);function a(a){let o=e(),s=t(),c=a??n(i,void 0);return r(()=>o({path:`/subscribe`,query:{from:c??s.path}}))}export{a as n,i as t};

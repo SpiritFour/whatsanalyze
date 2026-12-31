@@ -1,0 +1,1 @@
+import{t as e}from"./lKidKa4_.js";import{s as t}from"./G4v5iGqc.js";var n=()=>e(`seasonal-questions`,()=>t());export{n as t};

@@ -1,0 +1,1 @@
+import{F as e,z as t}from"./DsqRVMg9.js";var n=t(`stats`,{state:()=>({result:void 0,isLoading:!1,isSample:!1,me:null}),getters:{getResult(e){return e.result},getAuthors(e){return Object.keys(e.result?.getMostUsedEmojis.authors??{})}},persist:{storage:e.sessionStorage()}});export{n as t};
