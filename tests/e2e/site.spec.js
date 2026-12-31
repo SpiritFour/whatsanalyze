@@ -1145,13 +1145,6 @@ test.describe("wrapped", () => {
     expect(box.height / box.width).toBeCloseTo(16 / 9, 1);
     const hero = await page.locator(".wrapped-hero").boundingBox();
     expect(box.y).toBeGreaterThanOrEqual(hero.y + hero.height);
-    for (const [name, type] of [
-      ["src", "video/mp4"],
-      ["poster", "image/webp"],
-    ]) {
-      const file = await page.request.head(await video.getAttribute(name));
-      expect(file.headers()["content-type"]).toBe(type);
-    }
     const steps = async () =>
       (await gaEvents(page))
         .filter(({ name }) => name === "tool_video")
@@ -1164,6 +1157,28 @@ test.describe("wrapped", () => {
 
     await page.goto("/wrapped/?messenger=signal");
     await expect(section).toHaveCount(0);
+  });
+
+  test("has the Wrapped video with captions in every language", async ({
+    page,
+  }) => {
+    // prettier-ignore
+    const locales = ["en", "de", "es", "fr", "he", "hi", "it", "ja", "ko", "pt", "zh-hant"];
+    for (const locale of locales) {
+      const path = locale === "en" ? "" : `/${locale}`;
+      const html = await page.request.get(`${path}/wrapped/`);
+      const file = `/video/group-chat-awards-${locale}`;
+      expect(await html.text()).toContain(`src="${file}.mp4"`);
+      for (const [end, type] of [
+        ["mp4", "video/mp4"],
+        ["webp", "image/webp"],
+      ]) {
+        const { "content-type": got } = (
+          await page.request.head(`${file}.${end}`)
+        ).headers();
+        expect(got, `${file}.${end}`).toBe(type);
+      }
+    }
   });
 
   test("shows the sample's own story in the hero", async ({ page }) => {

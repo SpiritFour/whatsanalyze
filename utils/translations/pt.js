@@ -475,6 +475,11 @@ export default {
     errorPortalFailed: "Não foi possível abrir o portal do cliente.",
   },
   analyzeYourChat: "Começar",
+  wrappedVideo: {
+    label:
+      "O Prêmio do Grupo da Família: Ben apresenta e a vovó ganha com a Retrospectiva do WhatsApp dos dois",
+    note: "Vídeo gerado por IA, em inglês com legendas em português. A vovó e o Ben não são reais, e a conversa deles é inventada.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
