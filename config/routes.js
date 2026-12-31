@@ -26,6 +26,7 @@ export const localeCodes = [
 export const localizedPages = [
   "",
   "about",
+  "cancel",
   "chats",
   "trial",
   "how-to-export-your-telegram-chat",

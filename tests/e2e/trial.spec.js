@@ -111,3 +111,13 @@ test("a refused code is cleared and grants nothing", async ({ page }) => {
   await expect(page.getByLabel("One-time code")).toHaveValue("");
   await expect(page.locator("article textarea")).toHaveCount(0);
 });
+
+test("a trial stays off the cancellation form", async ({ page }) => {
+  await stubCallable(page, "webTrial", { trial: grant() });
+  await enter(page);
+  await expect(page.getByText(/Pro trial until/).first()).toBeVisible();
+  await page.getByRole("link", { name: "Cancel contracts here" }).click();
+  await expect(page.locator("[data-cancel-form]")).toBeVisible();
+  await expect(page.getByText(/Pro trial until/)).toHaveCount(0);
+  await expect(page.locator('input[name="contract"]:checked')).toHaveCount(0);
+});

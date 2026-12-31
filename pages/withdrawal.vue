@@ -140,8 +140,8 @@
 
         <p v-if="step !== 'done'" class="withdrawal__note">
           {{ $t("withdrawal.cancelNote") }}
-          <NuxtLink :to="localePath('/subscribe')">{{
-            $t("withdrawal.cancelLink")
+          <NuxtLink :to="localePath('/cancel')">{{
+            $t("cancellation.button")
           }}</NuxtLink>
         </p>
         <p class="withdrawal__note">

@@ -206,7 +206,9 @@
               <h3>Kündigung</h3>
               <p>
                 Sie können jederzeit zum Ende des bezahlten Zeitraums kündigen:
-                auf whatsanalyze.com unter
+                auf whatsanalyze.com ohne Anmeldung über
+                <NuxtLink to="/de/cancel/">„Verträge hier kündigen“</NuxtLink>
+                (unten auf jeder Seite), mit Anmeldung unter
                 <NuxtLink to="/de/subscribe/">„Abo verwalten“</NuxtLink> oder
                 per E-Mail an
                 <a :href="`mailto:${SELLER_EMAIL}`">{{ SELLER_EMAIL }}</a
@@ -269,7 +271,9 @@
               <h3>Cancellation</h3>
               <p>
                 You can cancel at any time to the end of the period you paid
-                for: on whatsanalyze.com under
+                for: on whatsanalyze.com without logging in through
+                <NuxtLink to="/cancel/">“Cancel contracts here”</NuxtLink> (at
+                the bottom of every page), logged in under
                 <NuxtLink to="/subscribe/">“Manage Subscription”</NuxtLink> or
                 by email to
                 <a :href="`mailto:${SELLER_EMAIL}`">{{ SELLER_EMAIL }}</a
@@ -1162,16 +1166,34 @@
               danach. In unserer Datenbank geschieht das automatisch, die
               E-Mails dazu in unserem Postfach löschen wir selbst.
             </p>
+            <h3 id="kuendigungsformular">Kündigung eines Vertrags</h3>
+            <p>
+              Wenn Sie einen Vertrag über unser Formular kündigen, verarbeiten
+              wir Ihren Namen, Ihre E-Mail-Adresse, den Vertrag, die Art der
+              Kündigung, das gewünschte Vertragsende, bei einer
+              außerordentlichen Kündigung den Grund, eine freiwillig angegebene
+              Abo-ID sowie Sprache und Zeitpunkt. Damit ordnen wir die Kündigung
+              Ihrem Vertrag zu, beenden ihn bei unserem Zahlungsdienstleister
+              Stripe und bestätigen Ihnen die Kündigung (Art. 6 Abs. 1 lit. b
+              und c DSGVO).
+            </p>
+            <p>
+              Wir speichern die Kündigung sechs Jahre ab dem Ende des
+              Kalenderjahres, in dem sie bei uns eingegangen ist, und löschen
+              sie danach. In unserer Datenbank geschieht das automatisch, die
+              E-Mails dazu in unserem Postfach löschen wir selbst.
+            </p>
             <h3 id="e-mail">E-Mail-Postfach und E-Mail-Versand</h3>
             <p>
               Unser Postfach (z. B. support@whatsanalyze.com) und den Versand
               unserer E-Mails (Abo-Bestätigung, Bestätigung eines PDF-Kaufs,
               Eingangsbestätigung eines Widerrufs, Mitteilung über den Widerruf
-              an unser Postfach, Code für die App-Freischaltung, Erinnerung an
-              die Wrapped-Analyse, Nachrichten aus dem Kontaktformular) betreibt
-              für uns der E-Mail-Anbieter Purelymail. Dabei werden Ihre
-              E-Mail-Adresse und der Inhalt der E-Mails auf Servern von
-              Purelymail in den USA verarbeitet und gespeichert.
+              an unser Postfach, Bestätigung einer Kündigung, Mitteilung über
+              die Kündigung an unser Postfach, Code für die App-Freischaltung,
+              Erinnerung an die Wrapped-Analyse, Nachrichten aus dem
+              Kontaktformular) betreibt für uns der E-Mail-Anbieter Purelymail.
+              Dabei werden Ihre E-Mail-Adresse und der Inhalt der E-Mails auf
+              Servern von Purelymail in den USA verarbeitet und gespeichert.
             </p>
             <h3>Verwendung von Google Analytics</h3>
             <p>

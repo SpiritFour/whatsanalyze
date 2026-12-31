@@ -739,8 +739,33 @@ export default {
       "Não deu certo. Tente de novo ou envie sua retratação por e-mail para {email}. Ela vale do mesmo jeito.",
     cancelNote:
       "Só quer evitar a próxima cobrança? Então cancele sua assinatura. Você mantém o acesso até o fim do período pago.",
-    cancelLink: "Ir para sua assinatura",
     infoLink: "Ler as informações sobre a retratação",
+  },
+  cancellation: {
+    button: "Cancelar contratos aqui",
+    title: "Cancelar seu contrato",
+    metaDescription:
+      "Cancele o WhatsAnalyze Pro ou Ultra on-line, sem fazer login. A confirmação chega na hora por e-mail.",
+    contractLabel: "Qual contrato você quer cancelar?",
+    referenceLabel: "ID da assinatura (opcional)",
+    emailLabel: "E-mail",
+    emailHint:
+      "De preferência o que você usou para pagar. A confirmação também vai para ele.",
+    kindLabel: "Tipo de cancelamento",
+    ordinary: "Cancelamento comum",
+    goodCause: "Cancelamento extraordinário por justa causa",
+    reasonLabel: "Motivo do cancelamento",
+    endLabel: "Quando o contrato deve terminar?",
+    earliest: "O mais cedo possível",
+    onDate: "Em uma data específica",
+    dateLabel: "Data",
+    confirm: "cancelar agora",
+    doneTitle: "Recebemos seu cancelamento",
+    doneText:
+      "Recebido em {time}. Estamos enviando a confirmação com a data de término para {email}.",
+    save: "Salvar cancelamento",
+    error:
+      "Não deu certo. Tente de novo ou envie seu cancelamento por e-mail para {email}. Ele vale do mesmo jeito.",
   },
   checkoutConsent: {
     missing: "Marque esta caixa para continuar.",
