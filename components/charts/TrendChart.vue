@@ -30,10 +30,22 @@ const data = computed(() => ({
     borderColor: props.colors[name],
     backgroundColor: props.colors[name],
     fill: false,
+    // Smooth, but never above or below what was counted.
+    cubicInterpolationMode: "monotone" as const,
     // A month without a reply is no reply time, not a gap in the line.
     spanGaps: true,
   })),
 }));
+
+const MINUTE = 60_000;
+/** Lines at round times: 5 minutes, 1 hour, not 1h 23m. */
+const timeStep = computed(() => {
+  const most = Math.max(
+    ...props.trend.people.flatMap((p) => p.values.map((v) => v ?? 0)),
+  );
+  const steps = [1, 5, 15, 30, 60, 120, 180, 360].map((m) => m * MINUTE);
+  return steps.find((step) => most / step <= 5) ?? steps[steps.length - 1];
+});
 
 const options = computed(() => {
   const base = lineOptions();
@@ -54,8 +66,9 @@ const options = computed(() => {
     scales: {
       x: {
         ...base.scales.x,
+        ticks: { ...base.scales.x.ticks, maxTicksLimit: 4 },
         time: {
-          minUnit: props.trend.unit,
+          unit: props.trend.unit,
           tooltipFormat: props.trend.unit === "month" ? "MMM yyyy" : "PP",
         },
       },
@@ -63,7 +76,8 @@ const options = computed(() => {
         ...base.scales.y,
         ticks: {
           ...base.scales.y.ticks,
-          maxTicksLimit: 5,
+          maxTicksLimit: 6,
+          ...(props.duration ? { stepSize: timeStep.value } : {}),
           callback: (value: number | string) => label(Number(value)),
         },
       },
