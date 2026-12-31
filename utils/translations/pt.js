@@ -1751,6 +1751,12 @@ export default {
       "O controlador gráfico não conseguiu arrancar a IA local. Reiniciar o navegador pode ajudar; a IA na nuvem funciona de imediato.",
     localUnsupportedStorage:
       "A IA local precisa de cerca de {gb} GB de espaço livre, que este dispositivo não tem neste momento. Liberte espaço ou use a IA na nuvem.",
+    fallbackSends:
+      "A IA local não enviou nada da sua conversa. Se tocar neste botão, mensagens da sua conversa saem do seu dispositivo e vão para a nossa IA na nuvem (Anthropic ou OpenAI).",
+    localRetry: "Tentar novamente neste dispositivo",
+    computerText:
+      "Prefere manter tudo privado? Experimente num portátil ou computador. Terá de abrir aí o WhatsAnalyze e carregar a conversa novamente. Precisa de uma versão recente do Chrome, Edge ou Safari, cerca de 1,5 GB livres e um bom chip gráfico, por isso não funciona em todos os computadores.",
+    computerLink: "Enviar o link para o meu computador",
     fallbackPreview: "Experimentar a pré-visualização grátis na nuvem",
     fallbackCloud: "Analisar na nuvem em alternativa",
     dataUseCloud: "Usar a IA na nuvem em alternativa",

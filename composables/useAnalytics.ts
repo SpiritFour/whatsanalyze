@@ -1090,6 +1090,8 @@ export const analyticsTools = {
       | "scroll_to_dropzone"
       | "upload"
       | "private_mode"
+      // On-device failed on a phone: the page's link, for a computer
+      | "computer_link"
       | "hero_dropzone"
       | "sample"
       // The sample's reading in the other mode, from the one on screen

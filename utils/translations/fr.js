@@ -1775,6 +1775,12 @@ export default {
       "Le pilote graphique n'a pas pu démarrer l'IA locale. Redémarrer le navigateur peut aider ; l'IA dans le cloud fonctionne tout de suite.",
     localUnsupportedStorage:
       "L'IA locale a besoin d'environ {gb} Go d'espace libre, et cet appareil ne les a pas pour le moment. Libérez de l'espace, ou utilisez l'IA dans le cloud.",
+    fallbackSends:
+      "L'IA locale n'a rien envoyé de votre conversation. Si vous touchez ce bouton, des messages de votre conversation quittent votre appareil et vont à notre IA dans le cloud (Anthropic ou OpenAI).",
+    localRetry: "Réessayer sur cet appareil",
+    computerText:
+      "Vous préférez que cela reste privé ? Essayez sur un ordinateur. Il faudra y ouvrir WhatsAnalyze et charger à nouveau votre conversation. Il faut une version récente de Chrome, Edge ou Safari, environ 1,5 Go d'espace libre et une puce graphique assez puissante : cela ne marche donc pas sur tous les ordinateurs.",
+    computerLink: "Envoyer le lien à mon ordinateur",
     fallbackPreview: "Essayer plutôt l'aperçu gratuit dans le cloud",
     fallbackCloud: "Analyser plutôt dans le cloud",
     dataUseCloud: "Utiliser plutôt l'IA dans le cloud",
