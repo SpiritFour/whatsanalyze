@@ -16,6 +16,7 @@ const {
   WITHDRAWAL_LANGUAGES,
   formatReceived,
   withdrawalDeclaration,
+  withdrawalExpiry,
   withdrawalNotice,
   withdrawalReceipt,
 } = require("../lib/withdrawal/withdrawalMail");
@@ -83,6 +84,31 @@ test("the team hears by when the money is due, in its own language", () => {
   assert.ok(!pdf.text.includes("subscription;"));
 });
 
+test("a withdrawal is kept for six years after the German year it arrived in", () => {
+  for (const [arrived, kept] of [
+    ["2027-03-10T12:00:00+01:00", 2033],
+    ["2027-07-01T00:30:00+02:00", 2033],
+    ["2027-01-01T00:00:00+01:00", 2033],
+    // New Year's Eve: UTC is an hour behind, so its year ends later than ours.
+    ["2027-12-31T12:00:00+01:00", 2033],
+    ["2027-12-31T23:59:59+01:00", 2033],
+    ["2028-01-01T00:00:00+01:00", 2034],
+    ["2028-01-01T00:10:00+01:00", 2034],
+    ["2028-01-01T01:00:00+01:00", 2034],
+  ]) {
+    const expiry = withdrawalExpiry(new Date(arrived));
+    // Deleted once that year is over in Germany, not a second earlier.
+    const over = new Date(`${kept + 1}-01-01T00:00:00+01:00`);
+    assert.equal(expiry.toISOString(), over.toISOString(), arrived);
+    assert.match(formatReceived(expiry, "en"), /^January 1, .*12:00/);
+    const m = withdrawalNotice({
+      ...withdrawal,
+      receivedAt: new Date(arrived),
+    });
+    assert.ok(m.text.includes(`until 31 December ${kept}, then delete`));
+  }
+});
+
 test(
   "a withdrawal is stored, confirmed and passed on, and never lost silently",
   { skip: !emulator },
@@ -123,8 +149,13 @@ test(
     ).docs;
     assert.equal(stored.data().name, "Mia Muster");
     assert.equal(stored.data().receivedAt.toDate().toISOString(), receivedAt);
+    assert.equal(
+      stored.data().expireAt.toDate().toISOString(),
+      withdrawalExpiry(new Date(receivedAt)).toISOString(),
+    );
     const mail = (id) => db.collection("mail").doc(`withdrawal_${id}`).get();
     const receipt = (await mail(stored.id)).data();
+    assert.equal(receipt.withdrawal, stored.id);
     assert.equal(receipt.to, email);
     assert.ok(receipt.message.text.includes("l'export PDF"));
     assert.ok(
@@ -132,6 +163,7 @@ test(
     );
     const notice = (await mail(`${stored.id}_team`)).data();
     assert.equal(notice.to, SUPPORT);
+    assert.equal(notice.withdrawal, stored.id);
     assert.equal(notice.replyTo, email);
 
     // Too many: an error the page can show, not a quiet drop.
@@ -142,6 +174,47 @@ test(
       .where("email", "==", email)
       .get();
     assert.equal(all.size, 2);
+  },
+);
+
+test(
+  "an expired withdrawal goes with its mails, and nothing else does",
+  { skip: !emulator },
+  async () => {
+    const { db } = require("../lib/firebase");
+    const { deleteExpiredWithdrawals } = require("../lib/withdrawal/retention");
+    const run = `ret${Date.now()}`;
+    const past = new Date(Date.now() - 60_000);
+    const later = new Date(Date.now() + 3_600_000);
+    const [withdrawals, mail] = ["withdrawals", "mail"].map((c) =>
+      db.collection(c),
+    );
+    await withdrawals.doc(`${run}_old`).set({ expireAt: past });
+    await withdrawals.doc(`${run}_kept`).set({ expireAt: later });
+    for (const [id, data] of [
+      ["receipt_old", { withdrawal: `${run}_old` }],
+      ["team_old", { withdrawal: `${run}_old` }],
+      ["resent_old", { withdrawal: `${run}_old` }],
+      ["receipt_kept", { withdrawal: `${run}_kept` }],
+      // Another feature's mail with a date of its own.
+      ["other", { expireAt: past }],
+    ]) {
+      // Already sent, so no worker picks them up.
+      await mail
+        .doc(`${run}_${id}`)
+        .set({ ...data, delivery: { state: "SUCCESS" } });
+    }
+    await deleteExpiredWithdrawals.run({});
+    // Again: nothing left to do, and nothing breaks.
+    await deleteExpiredWithdrawals.run({});
+    const left = async (collection) =>
+      (await collection.get()).docs
+        .map((d) => d.id)
+        .filter((id) => id.startsWith(run))
+        .map((id) => id.slice(run.length + 1))
+        .sort();
+    assert.deepEqual(await left(withdrawals), ["kept"]);
+    assert.deepEqual(await left(mail), ["other", "receipt_kept"]);
   },
 );
 

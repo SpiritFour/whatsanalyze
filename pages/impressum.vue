@@ -1156,6 +1156,12 @@
               dazu sowie Sprache und Zeitpunkt, um den Widerruf zu bestätigen
               und zu bearbeiten (Art. 6 Abs. 1 lit. b und c DSGVO).
             </p>
+            <p>
+              Wir speichern den Widerruf sechs Jahre ab dem Ende des
+              Kalenderjahres, in dem er bei uns eingegangen ist, und löschen ihn
+              danach. In unserer Datenbank geschieht das automatisch, die
+              E-Mails dazu in unserem Postfach löschen wir selbst.
+            </p>
             <h3 id="e-mail">E-Mail-Postfach und E-Mail-Versand</h3>
             <p>
               Unser Postfach (z. B. support@whatsanalyze.com) und den Versand

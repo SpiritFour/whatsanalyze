@@ -311,17 +311,43 @@ export function withdrawalReceipt(w: Withdrawal): MailMessage {
   };
 }
 
+/** Full calendar years a withdrawal is kept, as the privacy policy says. */
+const YEARS_KEPT = 6;
+
+/**
+ * When a withdrawal is deleted: YEARS_KEPT years after the end of the year it
+ * arrived in. That year is the German one, and it ends an hour before UTC's.
+ */
+export function withdrawalExpiry(receivedAt: Date): Date {
+  const year = Number(
+    new Intl.DateTimeFormat("en", {
+      year: "numeric",
+      timeZone: "Europe/Berlin",
+    }).format(receivedAt),
+  );
+  return new Date(`${year + YEARS_KEPT + 1}-01-01T00:00:00+01:00`);
+}
+
 /** Days we have to pay back what is due, from the day the withdrawal arrived. */
 const REFUND_DAYS = 14;
 
-/** Note to the support inbox. Replying to it writes to the customer. */
-export function withdrawalNotice(w: Withdrawal): MailMessage {
-  const deadline = new Date(
-    w.receivedAt.getTime() + REFUND_DAYS * 24 * 60 * 60 * 1000,
-  ).toLocaleDateString("en-GB", {
+const longDate = (at: Date) =>
+  at.toLocaleDateString("en-GB", {
     dateStyle: "long",
     timeZone: "Europe/Berlin",
   });
+
+/**
+ * Note to the support inbox. Replying to it writes to the customer. Our code
+ * can't delete it there, so it says itself when it has to go.
+ */
+export function withdrawalNotice(w: Withdrawal): MailMessage {
+  const deadline = longDate(
+    new Date(w.receivedAt.getTime() + REFUND_DAYS * 24 * 60 * 60 * 1000),
+  );
+  const lastDay = longDate(
+    new Date(withdrawalExpiry(w.receivedAt).getTime() - 1),
+  );
   const lines = [
     `Withdrawal: ${withdrawalDeclaration(w.purchase, "en")}`,
     `Name: ${w.name}`,
@@ -337,9 +363,10 @@ export function withdrawalNotice(w: Withdrawal): MailMessage {
   const todo =
     `Nothing was cancelled or refunded automatically. ${refund} and answer the customer (reply to this mail). ` +
     "The address isn't verified: check that it belongs to the purchase before refunding.";
+  const keep = `Keep this mail and your answers to the customer until ${lastDay}, then delete them from the mailbox: that doesn't happen automatically.`;
   return {
     subject: `Withdrawal (Widerruf): ${COPY.en.product[w.purchase]}`,
-    text: `${lines.join("\n")}\n\n${todo}`,
-    html: `<ul>${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul><p>${escapeHtml(todo)}</p>`,
+    text: `${lines.join("\n")}\n\n${todo}\n\n${keep}`,
+    html: `<ul>${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul><p>${escapeHtml(todo)}</p><p>${escapeHtml(keep)}</p>`,
   };
 }

@@ -21,6 +21,7 @@ export { verifySubscription } from "./stripe/verifySubscription";
 export { resendSubscriptionId } from "./stripe/resendSubscriptionId";
 
 export { submitWithdrawal } from "./withdrawal/submitWithdrawal";
+export { deleteExpiredWithdrawals } from "./withdrawal/retention";
 
 export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 

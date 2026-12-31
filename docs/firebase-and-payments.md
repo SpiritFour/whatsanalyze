@@ -33,6 +33,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
+| `deleteExpiredWithdrawals` | every night, deletes the withdrawals whose `expireAt` is over, with their mails |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
 | `analyzeChatAi`, `coachChatAi`, `getAiAllowance` | the cloud AI, for the site and the iOS app (website login, App Store Pro, or the app's web entitlement token) |
 | `requestAppUnlockCode`, `verifyAppUnlockCode`, `refreshAppEntitlement` | the iOS app's "Already Pro on the web?": email code → entitlement token, see `docs/ios-app-pro.md` |
@@ -53,7 +54,7 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `fraudSettings/current` | an administrator | [early warning policy](stripe-early-fraud-warnings.md) for automatic refunds, absent for alerts only |
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
-| `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived; no browser can read or write it |
+| `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
 | `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
@@ -111,6 +112,20 @@ matter who made it: we in the Dashboard, Link's support under
     by itself (see [Refunds](#refunds)).
   - For a PDF, `consent` in the checkout's metadata says whether the buyer
     agreed that the right to withdraw ends with the download.
+- **A withdrawal is kept for six years** from the end of the calendar year it
+  arrived in, German time: one from March 2027 goes after 31 December 2033. The
+  privacy policy says the same (`/impressum/#widerrufsformular`), so change both
+  together.
+  - `submitWithdrawal` stores the date as `expireAt`, and
+    `deleteExpiredWithdrawals` (`functions/src/withdrawal/retention.ts`) deletes
+    by it every night. It is a scheduled function, so there is no TTL policy to
+    set up.
+  - Its two `mail` documents hold the same data and go with it, found by their
+    `withdrawal` field. Keep that field when you resend one, and delete them
+    too when you delete a withdrawal by hand.
+  - The mails in the support mailbox (the note, the answers to the customer)
+    are out of our code's reach. The note says until when to keep them; someone
+    has to delete them there.
 - `WITHDRAWALS_PER_IP`, `WITHDRAWALS_PER_EMAIL` and `WITHDRAWALS_DAILY_LIMIT`
   limit the form. Above them, or when the function can't be reached, the page
   offers a ready-made email to us instead.

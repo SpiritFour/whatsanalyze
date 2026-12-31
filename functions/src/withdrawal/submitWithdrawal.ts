@@ -17,6 +17,7 @@ import { SUPPORT } from "../mailMessages";
 import {
   PURCHASES,
   WITHDRAWAL_LANGUAGES,
+  withdrawalExpiry,
   withdrawalNotice,
   withdrawalReceipt,
   type Withdrawal,
@@ -109,12 +110,17 @@ export const submitWithdrawal = onCall(
     // All three or none: no receipt for a withdrawal nobody was told about.
     const batch = db.batch();
     const ref = db.collection("withdrawals").doc();
-    batch.create(ref, withdrawal);
+    batch.create(ref, {
+      ...withdrawal,
+      expireAt: withdrawalExpiry(receivedAt),
+    });
     batch.create(db.collection("mail").doc(`withdrawal_${ref.id}`), {
+      withdrawal: ref.id, // deleted with it (retention.ts)
       to: withdrawal.email,
       message: withdrawalReceipt(withdrawal),
     });
     batch.create(db.collection("mail").doc(`withdrawal_${ref.id}_team`), {
+      withdrawal: ref.id,
       to: SUPPORT,
       replyTo: withdrawal.email,
       message: withdrawalNotice(withdrawal),

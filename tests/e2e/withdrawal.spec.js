@@ -258,5 +258,9 @@ test.describe("the terms for what is sold", () => {
     await expect(page.locator("#widerrufsformular + p")).toContainText(
       "Wenn Sie einen Vertrag widerrufen, verarbeiten wir Ihren Namen",
     );
+    // As long as withdrawalExpiry (functions/src/withdrawal) keeps them.
+    await expect(page.locator("#widerrufsformular + p + p")).toContainText(
+      "sechs Jahre ab dem Ende des Kalenderjahres",
+    );
   });
 });
