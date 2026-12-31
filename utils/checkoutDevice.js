@@ -17,7 +17,6 @@ const IN_APP_BROWSERS = [
   ["whatsapp", /WhatsApp\//],
 ];
 
-export const CHECKOUT_DEVICES = ["phone", "tablet", "desktop"];
 export const CHECKOUT_APPS = [
   ...IN_APP_BROWSERS.map(([app]) => app),
   // some other app's browser: Android marks its web views with "; wv)"

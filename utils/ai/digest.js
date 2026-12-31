@@ -179,11 +179,14 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
   // before "Anna" gets a chance to leave "Person A Schmidt" behind.
   const replacements = [];
   const firstNames = [];
+  // Every name and part of one as it stands in a text, for `anyName`.
+  const written = [];
   authors.forEach(([author], i) => {
     const a = alias(i);
     names[a] = author;
     aliasOf.set(author, a);
     replacements.push([namePattern(author), `$1${a}`]);
+    written.push(author);
     const cjk = CJK.test(author);
     // The full name run together is a handle or a password, never a word:
     // match it anywhere ("janedoe92", "JaneDoeStreet"). In CJK script it is
@@ -191,15 +194,23 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
     const joined = author.replace(/\s+/g, "");
     if (joined !== author && (joined.length >= 6 || cjk)) {
       replacements.push([new RegExp(joined.replace(ESCAPE, "\\$&"), "gi"), a]);
+      written.push(joined);
     }
     const parts = cjk ? cjkParts(author) : [author.split(/\s+/)[0]];
     for (const part of parts) {
       if (part !== author && usablePart(part)) {
         firstNames.push([namePattern(part), `$1${a}`]);
+        written.push(part);
       }
     }
   });
   replacements.push(...firstNames);
+  // Most messages name nobody. One look for any name first: trying a group's
+  // hundreds of patterns on every message froze the page for seconds.
+  const anyName = new RegExp(
+    written.map((name) => name.replace(ESCAPE, "\\$&")).join("|"),
+    "iu",
+  );
 
   // Also used on the reader's own question, which can name people too.
   const anonymize = (text) => {
@@ -216,7 +227,9 @@ export function buildDigest(messages, maxChars, { ids = false } = {}) {
       .replace(/\+?\d[\d\s\-/().]{6,}\d/g, (m) =>
         m.replace(/\D/g, "").length >= 9 ? "[phone]" : m,
       );
-    for (const [pattern, a] of replacements) out = out.replace(pattern, a);
+    if (anyName.test(out)) {
+      for (const [pattern, a] of replacements) out = out.replace(pattern, a);
+    }
     return out.replace(/\s+/g, " ").trim();
   };
   const scrub = (text) => {
@@ -406,27 +419,6 @@ export function restoreNames(insights, names) {
   return JSON.parse(JSON.stringify(insights), (_key, value) =>
     typeof value === "string" ? restore(value) : value,
   );
-}
-
-/**
- * Cut a transcript into consecutive parts of at most `maxChars`, on line
- * boundaries, for a model that cannot read it in one go.
- */
-export function splitParts(transcript, maxChars) {
-  const parts = [];
-  let current = [];
-  let size = 0;
-  for (const line of transcript.split("\n")) {
-    if (size + line.length + 1 > maxChars && current.length) {
-      parts.push(current.join("\n"));
-      current = [];
-      size = 0;
-    }
-    current.push(line);
-    size += line.length + 1;
-  }
-  if (current.length) parts.push(current.join("\n"));
-  return parts;
 }
 
 /** Messages in a transcript (or part), not counting the "…" between excerpts. */

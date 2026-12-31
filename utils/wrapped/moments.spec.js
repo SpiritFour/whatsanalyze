@@ -71,6 +71,7 @@ describe("patterns", () => {
     expect(laughStrength("hahahahahaha")).toBe(3);
     expect(laughStrength("😂😂😂")).toBe(3);
     expect(laughStrength("ok")).toBe(0);
+    expect(laughStrength("हाहाहा")).toBeGreaterThan(0);
   });
 
   test.each([
@@ -89,6 +90,11 @@ describe("patterns", () => {
     ["morning", "Morning ☀️"],
     ["morning", "guten morgen"],
     ["morning", "bom dia!"],
+    ["morning", "Gud morning ji 🙏"],
+    ["morning", "सुप्रभात"],
+    ["night", "shubh ratri"],
+    ["sorry", "माफ़ी चाहता हूँ"],
+    ["miss", "teri yaad aa rahi hai"],
   ])("counts %p in %p", (kind, text) => {
     expect(PHRASES[kind].test(text)).toBe(true);
   });
@@ -97,6 +103,7 @@ describe("patterns", () => {
     ["sorry", "sorrynotsorry"],
     ["love", "I love pizza"],
     ["morning", "this morning was rough"],
+    ["morning", "suprabhatam"],
     ["night", "last night was fun"],
   ])("does not count %p in %p", (kind, text) => {
     expect(PHRASES[kind].test(text)).toBe(false);

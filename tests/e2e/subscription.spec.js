@@ -340,11 +340,41 @@ test.describe("the header", () => {
     await expect(page.getByTestId("header-subscription-active")).toHaveCount(0);
   });
 
-  test("shows nothing once it has expired", async ({ page }) => {
+  test("asks again once the paid month is over, and finds it renewed", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(
+      page,
+      "verifySubscription",
+      activeSubscription(),
+    );
     await page.addInitScript(persist(), -1);
     await page.goto("/");
-    await expect(page.locator(".site-header")).toBeVisible();
+
+    await expect(page.getByTestId("header-subscription-active")).toBeVisible();
+    expect(calls).toHaveLength(1);
+  });
+
+  test("shows nothing once it has ended, and keeps the login for a late renewal", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "verifySubscription", {
+      isValid: false,
+      message: "Subscription has expired",
+    });
+    await page.addInitScript(persist(), -1);
+    await page.goto("/");
+
+    await expect.poll(() => calls.length).toBe(1);
     await expect(page.getByTestId("header-subscription-active")).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page.evaluate(() => JSON.parse(localStorage.getItem("subscription"))),
+      )
+      .toMatchObject({
+        subscription: { subscriptionId: "sub_test_subscriber" },
+        isVerified: false,
+      });
   });
 });
 

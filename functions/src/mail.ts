@@ -8,6 +8,7 @@ import {
   subscriptionConfirmationMessage,
   type ConfirmedConsent,
 } from "./mailMessages";
+import type { Plan } from "./stripe/common";
 export const emailBaseUrl = defineString("EMAIL_BASE_URL");
 
 export type Customer = {
@@ -78,7 +79,7 @@ export function buildSubscriptionLoginUrl(
 export async function sendSubscriptionConfirmationEmail(
   customer: Customer,
   billing: SubscriptionBilling,
-  plan: "pro" | "ultra",
+  plan: Plan,
   /** The subscription's metadata, which carries the checkout's consent. */
   metadata?: Stripe.Metadata | null,
 ): Promise<void> {
@@ -88,7 +89,7 @@ export async function sendSubscriptionConfirmationEmail(
     await db.collection("mail").add({
       to: email,
       message: subscriptionConfirmationMessage({
-        planName: plan === "ultra" ? "WhatsAnalyze Ultra" : "WhatsAnalyze Pro",
+        plan,
         customerName: name || "Subscriber",
         loginUrl,
         subscriptionId: customer.subscriptionId,
@@ -104,12 +105,11 @@ export async function sendSubscriptionConfirmationEmail(
     });
 
     logger.info("✉️ Subscription confirmation email queued", {
-      email,
-      name,
+      customerId: customer.id,
     });
   } catch (error: any) {
     logger.error("Error queuing subscription confirmation email", {
-      email,
+      customerId: customer.id,
       error: error.message,
     });
     // Don't throw - we want to continue even if email fails

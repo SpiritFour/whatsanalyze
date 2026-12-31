@@ -42,6 +42,7 @@ export const ROLE_EMOJI: Record<RoleId, string> = {
   machineGun: "🔥",
   interrogator: "🕵️",
   comedian: "😂",
+  goodMorning: "🌅",
   paparazzi: "📸",
 };
 
@@ -280,7 +281,7 @@ export function useWrappedCard(kind: CardKind) {
         ...base,
         theme: "violet",
         eyebrow: `${t("results.story.roles.eyebrow")} · Wrapped ${year.value}`,
-        rows: cast.slice(0, 4).map((person) => ({
+        rows: cast.map((person) => ({
           emoji: ROLE_EMOJI[person.role!.id],
           title: story.roleTitle(person.role!.id),
           note: `${shown(person)} · ${story.roleLine(person.role!.id, person.role!.value)}`,

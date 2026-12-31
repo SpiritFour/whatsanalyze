@@ -250,6 +250,32 @@ describe("getHighlights", () => {
       );
     });
 
+    test("someone who greets the group every morning is the good-morning minister", () => {
+      const result = getHighlights([
+        ...Array.from({ length: 30 }, (_, i) =>
+          at(
+            1 + (i % 28),
+            "07:30",
+            "Uncle",
+            i % 2 ? "Gud morning ji 🙏" : "सुप्रभात",
+          ),
+        ),
+        ...many(30, 2, "13:00", "Ben", "lunch was good today, thanks"),
+      ]);
+      const uncle = result.people.find((p) => p.name === "Uncle");
+      expect(uncle.role).toEqual({ id: "goodMorning", value: 30 });
+    });
+
+    test("a few good mornings are not a title", () => {
+      const result = getHighlights([
+        ...many(4, 1, "13:00", "Ana", "good morning"),
+        ...many(30, 2, "13:00", "Ana", "lunch was good today, thanks"),
+        ...many(30, 3, "13:00", "Ben", "ok"),
+      ]);
+      const roles = result.people.map((p) => p.role.id);
+      expect(roles).not.toContain("goodMorning");
+    });
+
     test("two people do not share a role when another fits nearly as well", () => {
       const result = getHighlights([
         ...many(30, 1, "23:20", "Ana", "are you awake"),

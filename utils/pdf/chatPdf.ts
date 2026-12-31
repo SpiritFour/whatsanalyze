@@ -6,7 +6,7 @@ import {
   paintFrame,
 } from "~/utils/pdf/builder";
 import { parseColor } from "~/utils/pdf/emit";
-import { A4, contentHeightPx, contentWidthPx, mm } from "~/utils/pdf/page";
+import { contentHeightPx, contentWidthPx, mm } from "~/utils/pdf/page";
 import type { PageGeometry } from "~/utils/pdf/page";
 import { PAPER_SIZES } from "~/utils/pdf/chatStyles";
 import type { ChatViewOptions, PaperId } from "~/utils/pdf/chatStyles";
@@ -46,12 +46,6 @@ import type { PrintedNames } from "~/utils/pdf/pdfScriptGap";
  * picked on the page. It prints the exact markup the page previews
  * (utils/pdf/chatView.ts) through the shared HTML-to-PDF pipeline.
  */
-
-/** 12 mm all round, plus a strip at the bottom for the page number. */
-export const CHAT_GEOMETRY: PageGeometry = {
-  ...A4,
-  margin: { top: 12, right: 12, bottom: 12 + mm(18), left: 12 },
-};
 
 /** The sheet for a paper size; A5 gets slimmer margins for its small page. */
 export function chatGeometry(paper: PaperId = "a4"): PageGeometry {

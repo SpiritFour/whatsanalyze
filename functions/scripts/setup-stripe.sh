@@ -51,7 +51,6 @@ echo "✅ Secrets configured successfully!"
 echo ""
 
 echo "ℹ️  Non-sensitive config lives in $ENV_FILE (committed):"
-echo "   - STRIPE_PUBLISHABLE_KEY"
 echo "   - PRO_PRICE_ID"
 echo "   - ALLOWED_ORIGINS"
 echo "   - EMAIL_BASE_URL"

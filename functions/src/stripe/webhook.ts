@@ -259,14 +259,14 @@ async function getCustomer(
   if (!customerEmail) {
     logger.error(
       "We need a customer email, otherwise we can not contact them",
-      customer,
+      { customerId },
     );
     return;
   }
   if (!subscriptionId) {
     logger.error(
       "This invoice seems to have been triggered not by a subscription?",
-      invoice,
+      { invoiceId: invoice.id },
     );
     return;
   }
@@ -392,7 +392,6 @@ export async function handleInvoiceForSubscription(
 
     logger.info("✅ Customer persisted to Firestore", {
       id: customer.id,
-      email: customer.email,
     });
     if (sendSubscriptionConfirmationMail) {
       // Send subscription confirmation email

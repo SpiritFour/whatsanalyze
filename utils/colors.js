@@ -54,28 +54,3 @@ export function hexToRgbA(hex, alpha = 0.1) {
 export function updateAlpha(rgba, alpha = 0.1) {
   return rgba.split(",").slice(0, -1).join(",") + "," + alpha + ")";
 }
-
-/**
- * Repaint chart data that was serialised with an older palette.
- *
- * The example graphs on the homepage come from a JSON file with the colours
- * baked in, so without this they would keep showing whatever palette was
- * current the day the file was generated.
- */
-export function recolorChartData(data) {
-  if (!data || !Array.isArray(data.datasets)) return data;
-  return {
-    ...data,
-    datasets: data.datasets.map((dataset, idx) => {
-      // Per-point colours (the doughnut): one entry per slice.
-      if (Array.isArray(dataset.backgroundColor)) {
-        const colors = dataset.backgroundColor.map(
-          (_, i) => chatColors[i % chatColors.length],
-        );
-        return { ...dataset, backgroundColor: colors, borderColor: colors };
-      }
-      const color = chatColors[idx % chatColors.length];
-      return { ...dataset, backgroundColor: color, borderColor: color };
-    }),
-  };
-}

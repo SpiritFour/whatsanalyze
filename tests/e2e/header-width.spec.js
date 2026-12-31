@@ -118,3 +118,43 @@ for (const locale of LOCALES) {
     await check([...parts, "pro"], [320, 340, 359, 360, 374, 375]);
   });
 }
+
+test("the products keep their size and place in every state", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", "/wrapped/", "/he/wrapped/"]) {
+    await page.goto(path);
+    const products = page.locator(".site-header__nav[aria-label='Products']");
+    const links = products.locator("a");
+    const boxes = () =>
+      links.evaluateAll((all) =>
+        all.map((a) => JSON.stringify(a.getBoundingClientRect())),
+      );
+    const background = (link) =>
+      link.evaluate((a) => getComputedStyle(a).backgroundColor);
+
+    const current = products.locator("a[aria-current='page']");
+    const tools = products.locator("[data-product='tools']");
+    const atRest = await boxes();
+    const rest = await background(tools);
+    const marked = await background(current);
+    expect(marked).not.toBe(rest);
+
+    await tools.hover();
+    await expect.poll(() => background(tools)).not.toBe(rest);
+    expect(await background(tools)).not.toBe(marked);
+    expect(await boxes()).toEqual(atRest);
+
+    await current.hover();
+    await expect.poll(() => background(current)).not.toBe(marked);
+    expect(await boxes()).toEqual(atRest);
+
+    await page.mouse.move(600, 600);
+    await page.locator(".site-header__brand").focus();
+    await page.keyboard.press("Tab");
+    await expect(links.first()).toBeFocused();
+    await expect(links.first()).toHaveCSS("outline-style", "solid");
+    expect(await boxes()).toEqual(atRest);
+  }
+});

@@ -27,7 +27,7 @@ test("feedback from the site can't inject HTML or headers", () => {
 });
 
 const subscription = {
-  planName: "WhatsAnalyze Pro",
+  plan: "pro",
   customerName: "<b>Bob</b>",
   loginUrl: "https://whatsanalyze.com/subscribe?token=sub_1&email=a%40b.c",
   subscriptionId: "sub_1",
@@ -38,8 +38,12 @@ const subscription = {
 };
 
 test("the subscription mail escapes the customer's name and keeps the facts", () => {
-  const m = subscriptionConfirmationMessage(subscription);
+  const m = subscriptionConfirmationMessage({ ...subscription, plan: "ultra" });
   assert.ok(m.html.includes("&lt;b&gt;Bob"));
+  for (const part of [m.subject, m.text, m.html]) {
+    assert.ok(part.includes("WhatsAnalyze Ultra"), part);
+    assert.ok(!part.includes("WhatsAnalyze Pro"), part);
+  }
   assert.ok(m.text.includes("<b>Bob</b>"), "plain text stays plain");
   for (const fact of ["€4.99", "€9.99", "January 13, 2027", "sub_1"]) {
     assert.ok(m.text.includes(fact) && m.html.includes(fact), fact);
@@ -61,6 +65,7 @@ test("replyAddress keeps a plain address and drops anything that could add recip
 
 test("the forgotten-ID mail carries the ID and the escaped login link", () => {
   const m = subscriptionIdMessage({
+    plan: "pro",
     loginUrl: "https://whatsanalyze.com/subscribe?token=sub_1&email=a%40b.c",
     subscriptionId: "sub_1",
   });
@@ -70,8 +75,10 @@ test("the forgotten-ID mail carries the ID and the escaped login link", () => {
 });
 
 test("the subscription mail names the plan that was bought and promises no pause", () => {
-  for (const planName of ["WhatsAnalyze Pro", "WhatsAnalyze Ultra"]) {
-    const m = subscriptionConfirmationMessage({ ...subscription, planName });
+  for (const plan of ["pro", "ultra"]) {
+    const planName =
+      plan === "ultra" ? "WhatsAnalyze Ultra" : "WhatsAnalyze Pro";
+    const m = subscriptionConfirmationMessage({ ...subscription, plan });
     assert.equal(m.subject, `Subscription Confirmation - ${planName}`);
     const other = planName.endsWith("Ultra") ? "Pro" : "Ultra";
     for (const body of [m.text, m.html]) {
