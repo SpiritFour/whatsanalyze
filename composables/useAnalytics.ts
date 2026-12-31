@@ -1310,7 +1310,12 @@ export const analyticsChat = {
       avatars: boolean;
       analysis: boolean;
     },
-    build: { where?: PdfPlace; durationMs?: number } = {},
+    build: {
+      where?: PdfPlace;
+      durationMs?: number;
+      /** Court: "whole_en", "excerpt_de": how much, in which language. */
+      mode?: string;
+    } = {},
   ) {
     trackEvent("pdf_generated", {
       file_type: fileType,
@@ -1319,6 +1324,7 @@ export const analyticsChat = {
         build.durationMs === undefined
           ? undefined
           : Math.round(build.durationMs),
+      ...(build.mode ? { mode: build.mode } : {}),
       ...(design
         ? {
             pdf_style: design.style,

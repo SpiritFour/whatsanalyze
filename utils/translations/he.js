@@ -455,6 +455,23 @@ export default {
     errorPortalMissing: "חסר אימייל או מזהה מנוי.",
     errorPortalFailed: "לא ניתן לפתוח את פורטל הלקוח.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "איזה חלק דרוש לך?",
+    whole: "כל הצ'אט",
+    period: "תקופה מסוימת",
+    tip: "כדאי לכלול כמה ימים לפני ואחרי. כך רואים את ההקשר.",
+    count: "{count} הודעות",
+    countOne: "הודעה אחת",
+    pages: "{messages}, כ-{pages} עמודים",
+    reversed: "היום הראשון מאוחר מהיום האחרון.",
+    empty: "אין הודעות בתקופה הזו. הצ'אט נמשך מ-{from} עד {to}.",
+    all: "התקופה הזו כוללת את כל הצ'אט.",
+    excerptNote:
+      "במסמך כתוב שהוא קטע מתוך הצ'אט. מספרי ההודעות הם אלה של הצ'אט המלא.",
+    language: "שפת המסמך",
+    languageHint: "ההודעות נשארות בשפת המקור.",
+  },
   courtEvidence: {
     videoLabel: "כך צ'אט WhatsApp הופך ל-PDF ממוספר",
     videoNote:
@@ -1275,6 +1292,7 @@ export default {
     "טוענים את ה<span>תמונות</span>, <span>הסרטונים</span> וה<span>מסמכים</span> שלכם",
   downloadFreePreviewPDF: "הורידו <b>תצוגה מקדימה חינמית</b> של PDF",
   downloadFullChatPDF: "הורידו את <b>הצ'אט המלא</b> כ-PDF",
+  downloadExcerptPDF: "הורידו את <b>הקטע</b> כ-PDF",
   popupTitle: "פתחו את ה-PDF המלא",
   popupSubtitle: "הירשמו לכל צ'אט, או שלמו פעם אחת עבור הצ'אט הזה.",
   popupInfo: "תשלום מאובטח דרך Stripe. ה-PDF יורד ברגע שהתשלום מאושר.",

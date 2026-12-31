@@ -460,6 +460,24 @@ export default {
     errorPortalMissing: "이메일 또는 구독 ID가 없어요.",
     errorPortalFailed: "고객 포털을 열지 못했어요.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "어느 부분이 필요한가요?",
+    whole: "대화 전체",
+    period: "기간 선택",
+    tip: "앞뒤로 며칠을 더 포함하세요. 맥락이 드러납니다.",
+    count: "메시지 {count}개",
+    countOne: "메시지 1개",
+    pages: "{messages}, 약 {pages}페이지",
+    reversed: "시작일이 종료일보다 늦습니다.",
+    empty:
+      "이 기간에는 메시지가 없습니다. 대화 기간은 {from}부터 {to}까지입니다.",
+    all: "이 기간은 대화 전체를 포함합니다.",
+    excerptNote:
+      "문서에 발췌본이라고 표시됩니다. 메시지 번호는 전체 대화의 번호 그대로입니다.",
+    language: "문서 언어",
+    languageHint: "메시지는 원래 언어 그대로 유지됩니다.",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp 채팅이 줄 번호가 있는 PDF가 되는 과정",
     videoNote:
@@ -1306,6 +1324,7 @@ export default {
     "<span>이미지</span>, <span>동영상</span>, <span>문서</span>를 불러오는 중이에요",
   downloadFreePreviewPDF: "<b>무료 미리 보기</b> PDF 다운로드",
   downloadFullChatPDF: "<b>전체 채팅</b> PDF 다운로드",
+  downloadExcerptPDF: "<b>발췌본</b> PDF 다운로드",
   popupTitle: "전체 PDF 잠금 해제",
   popupSubtitle: "모든 채팅을 위해 구독하거나, 이 채팅만 한 번 결제하세요.",
   popupInfo:

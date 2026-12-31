@@ -470,6 +470,23 @@ export default {
     errorPortalMissing: "Missing email or subscription ID.",
     errorPortalFailed: "Failed to open customer portal.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Which part do you need?",
+    whole: "The whole chat",
+    period: "A period",
+    tip: "Include a few days before and after. It shows the context.",
+    count: "{count} messages",
+    countOne: "1 message",
+    pages: "{messages}, about {pages} pages",
+    reversed: "The first day is after the last one.",
+    empty: "No messages in this period. The chat runs from {from} to {to}.",
+    all: "This period covers the whole chat.",
+    excerptNote:
+      "The document says that it is an excerpt. Its message numbers are those of the whole chat.",
+    language: "Language of the document",
+    languageHint: "The messages stay in their original language.",
+  },
   courtEvidence: {
     videoLabel: "How a WhatsApp chat becomes a numbered PDF",
     videoNote: "AI-generated video. The person is not real.",
@@ -1324,6 +1341,7 @@ export default {
     "Loading your <span>images</span>, <span>videos</span> and <span>documents</span>",
   downloadFreePreviewPDF: "Download <b>free preview</b> PDF",
   downloadFullChatPDF: "Download <b>full chat</b> PDF",
+  downloadExcerptPDF: "Download <b>excerpt</b> as PDF",
   popupTitle: "Unlock the full PDF",
   popupSubtitle: "Subscribe for every chat, or pay once for this one.",
   popupInfo:

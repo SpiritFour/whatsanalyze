@@ -943,6 +943,7 @@ export default {
     "Carregando suas <span>imagens</span>, <span>vídeos</span> e <span>documentos</span>",
   downloadFreePreviewPDF: "Baixar <b>prévia gratuita</b> do PDF",
   downloadFullChatPDF: "Baixar <b>PDF completo</b> do chat",
+  downloadExcerptPDF: "Baixar <b>trecho</b> em PDF",
   popupTitle: "Desbloqueie o PDF completo",
   popupSubtitle: "Assine para todas as conversas, ou pague uma vez por esta.",
   popupInfo:
@@ -2348,6 +2349,23 @@ export default {
     ctaNote: "Grátis no seu dispositivo · Sem conta · Sem veredictos",
     disclaimer:
       "O WhatsAnalyze é independente e não está associado ao WhatsApp nem à Meta. Uma análise com IA é uma perspetiva para refletir, não terapia nem aconselhamento profissional.",
+  },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "De que parte você precisa?",
+    whole: "A conversa inteira",
+    period: "Um período",
+    tip: "Inclua alguns dias antes e depois. Isso mostra o contexto.",
+    count: "{count} mensagens",
+    countOne: "1 mensagem",
+    pages: "{messages}, cerca de {pages} páginas",
+    reversed: "O primeiro dia é depois do último.",
+    empty: "Nenhuma mensagem neste período. A conversa vai de {from} a {to}.",
+    all: "Este período abrange a conversa inteira.",
+    excerptNote:
+      "O documento diz que é um trecho. Os números das mensagens são os da conversa completa.",
+    language: "Idioma do documento",
+    languageHint: "As mensagens ficam no idioma original.",
   },
   courtEvidence: {
     videoLabel: "Como uma conversa do WhatsApp vira um PDF numerado",

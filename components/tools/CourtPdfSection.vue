@@ -5,40 +5,42 @@
        over through the functions exposed below. -->
   <OneTimePurchaseReturn :chat="chat" :checkout-source="checkoutSource" />
   <LandingSection v-if="chat" theme="white" :title="title">
-    <!-- #payButton: where PdfDownloadPopup scrolls a returning buyer -->
-    <div id="payButton" class="court-pdf">
+    <div id="court-document" class="court-pdf">
       <p v-if="mediaNotLoaded" class="media-note">
         {{ $t("courtEvidence.mediaNotLoaded") }}
       </p>
-      <!-- US courts and lawyers file on Letter; the rest of the world on A4. -->
-      <div class="court-paper" role="radiogroup" aria-labelledby="court-paper">
-        <span id="court-paper">{{ $t("pdfTool.paper") }}</span>
-        <div class="court-paper__options">
-          <label
-            v-for="size in ['a4', 'letter']"
-            :key="size"
-            :class="{ 'is-selected': paper === size }"
-          >
-            <input
-              v-model="paper"
-              type="radio"
-              name="court-paper"
-              :value="size"
-              class="visually-hidden"
-            />
-            {{ $t(`pdfTool.paperSize.${size}`) }}
-          </label>
-        </div>
-      </div>
-      <PdfDownloadPopup
-        :chat="chat"
+      <CourtDocumentOptions
+        v-model:is-period="isPeriod"
+        v-model:from="from"
+        v-model:to="to"
+        v-model:paper="paper"
+        :language="language"
+        :messages="chat.chatObject"
         :attachments="attachments"
-        :ego="ego"
-        :source="source"
-        :is-valid-subscription="isSubscriptionValid"
-        :court-paper="paper"
-        court
+        :selection="selection"
+        :disabled="building"
+        @update:language="chooseLanguage"
       />
+      <!-- #payButton: where PdfDownloadPopup scrolls a returning buyer. A
+           period without messages has nothing to download or to buy. -->
+      <div
+        id="payButton"
+        :class="{ 'is-unavailable': !selection.count }"
+        :inert="!selection.count"
+      >
+        <PdfDownloadPopup
+          :chat="chat"
+          :attachments="attachments"
+          :ego="ego"
+          :source="source"
+          :is-valid-subscription="isSubscriptionValid"
+          :court-paper="paper"
+          :court-language="language"
+          :court-period="selection.status === 'excerpt' ? selection : null"
+          court
+          @building="building = $event"
+        />
+      </div>
     </div>
   </LandingSection>
 </template>
@@ -56,10 +58,14 @@ import {
 import { defaultPaper } from "~/utils/pdf/paperDefault";
 import { storeToRefs } from "pinia";
 import PdfDownloadPopup from "~/components/ChatVisualization/PdfDownloadPopup.vue";
+import CourtDocumentOptions from "~/components/tools/CourtDocumentOptions.vue";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import { Chat } from "~/utils/transformChatData";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { scrollToSettled } from "~/utils/scroll";
+import { chatFingerprint } from "~/utils/chatFingerprint";
+import { COURT_TEXTS, courtLanguageFor } from "~/utils/courtDocument";
+import { selectPeriod } from "~/utils/courtPeriod";
 
 defineProps({
   title: { type: String, required: true },
@@ -107,13 +113,87 @@ watch(paper, (value) => {
   }
 });
 
+// ----- how much of the chat, and the document's language. Kept for the tab:
+// paying is a full page load, and the PDF made on the way back has to be the
+// one that was chosen. The period only for the chat it was chosen for.
+const LANGUAGE_KEY = "wa-court-language";
+const PERIOD_KEY = "wa-court-period";
+const { locale } = useI18n();
+const language = ref(courtLanguageFor(locale.value));
+const isPeriod = ref(false);
+const from = ref("");
+const to = ref("");
+const building = ref(false);
+
+const selection = computed(() =>
+  selectPeriod(
+    chat.value?.chatObject || [],
+    isPeriod.value ? { from: from.value, to: to.value } : {},
+  ),
+);
+
+function stored(key) {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function store(key, value) {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch {
+    // the choice lasts for this page only
+  }
+}
+
+onMounted(() => {
+  const chosen = stored(LANGUAGE_KEY);
+  if (chosen && Object.hasOwn(COURT_TEXTS, chosen)) language.value = chosen;
+});
+// By hand only: the preset follows the page's language.
+function chooseLanguage(code) {
+  language.value = code;
+  store(LANGUAGE_KEY, code);
+}
+watch([isPeriod, from, to], () => {
+  if (!chat.value) return;
+  store(
+    PERIOD_KEY,
+    JSON.stringify({
+      chat: chatFingerprint(chat.value),
+      isPeriod: isPeriod.value,
+      from: from.value,
+      to: to.value,
+    }),
+  );
+});
+
+/** The period chosen for this chat earlier in the tab, else the whole chat. */
+function restorePeriod() {
+  let saved = null;
+  try {
+    saved = JSON.parse(stored(PERIOD_KEY));
+  } catch {
+    // not ours, or cut off: the whole chat
+  }
+  const mine = saved && saved.chat === chatFingerprint(chat.value);
+  isPeriod.value = !!mine && saved.isPeriod === true;
+  from.value = (mine && saved.from) || "";
+  to.value = (mine && saved.to) || "";
+}
+
 function onChatAnalyzed(payload) {
-  chat.value = markRaw(new Chat(payload.messages));
-  // Which app it came from, for the PDF (utils/messengers chatMessenger).
-  chat.value.messenger = payload.messenger;
+  const analyzed = markRaw(new Chat(payload.messages));
+  // Which app it came from, for the PDF (utils/messengers chatMessenger) and
+  // the chat's fingerprint, by which the period is found again.
+  analyzed.messenger = payload.messenger;
+  chat.value = analyzed;
+  // Before the download section sees the chat: it may make a paid PDF at once.
+  restorePeriod();
   attachments.value = payload.attachments || [];
   source.value = payload.source || null;
-  nextTick(() => scrollToSettled("#payButton", { offset: 80 }));
+  nextTick(() => scrollToSettled("#court-document", { offset: 80 }));
 }
 
 defineExpose({ onChatAnalyzed, reset: () => (chat.value = null) });
@@ -130,53 +210,17 @@ defineExpose({ onChatAnalyzed, reset: () => (chat.value = null) });
   line-height: 1.5;
 }
 
-.court-paper {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin: 0 0 1rem;
-  font-size: 0.9rem;
-  color: $wa-ink-muted;
-}
-
-.court-paper__options {
-  display: inline-flex;
-  border: 1px solid $wa-border;
-  border-radius: $wa-radius-md;
-  overflow: hidden;
-
-  label {
-    position: relative;
-    padding: 0.35rem 0.9rem;
-    color: $wa-ink;
-    cursor: pointer;
-
-    &.is-selected {
-      background: $wa-accent;
-      color: #ffffff;
-    }
-
-    &:focus-within {
-      outline: 2px solid $wa-accent;
-      outline-offset: -2px;
-    }
-  }
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .court-pdf {
   max-width: 960px;
   margin: 3rem auto 0;
   scroll-margin-top: 6rem;
+}
+
+#payButton {
+  scroll-margin-top: 6rem;
+
+  &.is-unavailable {
+    opacity: 0.4;
+  }
 }
 </style>

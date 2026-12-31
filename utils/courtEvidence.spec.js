@@ -233,6 +233,19 @@ describe("buildMonthlyCounts", () => {
     ]);
   });
 
+  it("lists the months of an excerpt's period, also those without a message", () => {
+    const { months } = buildMonthlyCounts(
+      [message("Alice", "Hi", "2023-02-05T10:00:00")],
+      ["Alice"],
+      { from: "2023-01-15", to: "2023-03-31" },
+    );
+    expect(months.map(({ month, total }) => [month, total])).toEqual([
+      ["2023-01", 0],
+      ["2023-02", 1],
+      ["2023-03", 0],
+    ]);
+  });
+
   it("returns no months for a chat without participant messages", () => {
     expect(buildMonthlyCounts([], []).months).toEqual([]);
   });

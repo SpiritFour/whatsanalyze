@@ -24,6 +24,9 @@ import {
   formatHash,
   sha256Hex,
 } from "~/utils/courtEvidence";
+import { courtLanguage } from "~/utils/courtDocument";
+import { selectPeriod } from "~/utils/courtPeriod";
+import { chatMessenger } from "~/utils/messengers/supported";
 
 /**
  * The court evidence export: a sober, high-contrast transcript for courts and
@@ -53,6 +56,10 @@ export interface RenderCourtPdfOptions {
   onProgress?: (_percent: number) => void;
   /** A4 (default) or US Letter, which US courts and lawyers file on. */
   paper?: "a4" | "letter";
+  /** The language of the document's own words: "en" (default) or "de". */
+  language?: string;
+  /** Only these days (YYYY-MM-DD, both included); the whole chat without. */
+  period?: { from: string; to: string } | null;
 }
 
 /** Wide left margin: room for two/four-hole punching, binding and stamps. */
@@ -67,23 +74,6 @@ const LETTER = { widthMm: 215.9, heightMm: 279.4 };
 export function courtGeometry(paper: "a4" | "letter" = "a4"): PageGeometry {
   return paper === "letter" ? { ...COURT_GEOMETRY, ...LETTER } : COURT_GEOMETRY;
 }
-
-/** What the document says about how precise its times are (timePrecision). */
-const TIME_PRECISION: Record<string, { cover: string; integrity: string }> = {
-  seconds: {
-    cover: "Seconds (as in the source file)",
-    integrity: "This file has hours, minutes and seconds.",
-  },
-  minutes: {
-    cover: "Minutes (as in the source file)",
-    integrity: "This file has hours and minutes, no seconds.",
-  },
-  mixed: {
-    cover: "Seconds where the source file has them, otherwise minutes",
-    integrity:
-      "Some times in this file have seconds, others only hours and minutes.",
-  },
-};
 
 const SAMPLE_MESSAGE_COUNT = 100;
 const ROWS_PER_BATCH = 150;
@@ -103,6 +93,7 @@ const COURT_CSS = `
 /* ---------- cover ---------- */
 .c-title { font-size: 20pt; font-weight: 700; line-height: 8mm; }
 .c-subtitle { font-size: 10.5pt; line-height: 5mm; padding-top: 0.5mm; }
+.c-range { font-size: 12pt; font-weight: 700; line-height: 6mm; padding-top: 1mm; }
 .c-note {
   font-size: 8.5pt; line-height: 4mm; color: ${GRAY.muted};
   padding-bottom: 1.5mm; border-bottom: 0.6mm solid #000; margin-bottom: 7mm;
@@ -147,11 +138,18 @@ const COURT_CSS = `
 .c-sender { font-weight: 700; max-height: 12.6mm; overflow: hidden; overflow-wrap: anywhere; }
 .c-message { overflow-wrap: anywhere; white-space: pre-wrap; }
 .c-exhibit-ref { white-space: normal; }
+/* What an excerpt leaves out, before its first and after its last message. */
+.c-omitted { font-weight: 700; padding: 1mm 0 2.2mm; margin-bottom: 1.2mm; border-bottom: 0.3mm solid #000; }
 .c-cont { position: absolute; left: 0; top: 0; font-size: 8pt; color: ${GRAY.muted}; }
 
 .c-roster { grid-template-columns: 64mm 18mm 38mm 1fr; }
 .c-index { grid-template-columns: 16mm 8mm 30mm 26mm 1fr; }
 .c-index-detail { grid-column: 2 / -1; font-size: 7pt; color: ${GRAY.muted}; overflow-wrap: anywhere; }
+
+/* Dates with the month as a word are wider than ISO ones. */
+.is-long-dates.c-transcript { grid-template-columns: 7mm 33mm 29mm 1fr; }
+.is-long-dates.c-roster { grid-template-columns: 58mm 20mm 38mm 1fr; }
+.is-long-dates.c-index { grid-template-columns: 16mm 8mm 33mm 26mm 1fr; }
 
 .c-months { grid-template-columns: 28mm 10mm repeat(4, 24mm); }
 .c-months .is-empty { color: ${GRAY.faint}; }
@@ -261,17 +259,56 @@ export async function renderCourtPdf(
     source = null,
     onProgress,
     paper = "a4",
+    language = "en",
+    period = null,
   } = options;
 
+  const doc = courtLanguage(language);
+  const { t } = doc;
+
   const participants = Object.keys(chat.personColorMap || {});
-  const messages = isSample
-    ? chat.chatObject.slice(0, SAMPLE_MESSAGE_COUNT)
+  // The period as chosen on the page. One that covers every message leaves
+  // nothing out, and is the whole chat; one without messages has no document.
+  const selection = period ? selectPeriod(chat.chatObject, period) : null;
+  if (selection && selection.count === 0) {
+    throw new Error(`No messages to print: ${selection.status} period`);
+  }
+  const excerpt = selection?.status === "excerpt" ? selection : null;
+  const chosen = excerpt
+    ? chat.chatObject.slice(excerpt.first, excerpt.last + 1)
     : chat.chatObject;
-  const { rows, exhibits, stats } = buildTranscript(messages, participants);
-  const roster = buildRoster(messages, participants);
+  const messages = isSample ? chosen.slice(0, SAMPLE_MESSAGE_COUNT) : chosen;
+  // An excerpt's times and numbers are those of the complete chat.
+  const context = {
+    ...(excerpt ? { chat: chat.chatObject, offset: excerpt.first } : {}),
+    language: {
+      time: doc.time,
+      // In a WhatsApp chat these words are the export's own.
+      placeholders:
+        chatMessenger(chat) === "whatsapp" ? undefined : doc.placeholders,
+    },
+  };
+  const { rows, exhibits, stats } = buildTranscript(
+    messages,
+    participants,
+    context,
+  );
+  const roster = buildRoster(messages, participants, context);
+  // Whole English documents print bare numbers, as they always have.
+  const count = (value: number) =>
+    excerpt || doc.code !== "en" ? doc.number(value) : String(value);
+  /** What an excerpt is, for every text that says so. */
+  const extent = excerpt && {
+    first: doc.number(excerpt.first + 1),
+    last: doc.number(excerpt.last + 1),
+    total: doc.number(excerpt.total),
+    omitted: doc.number(excerpt.total - excerpt.count),
+    from: doc.day(excerpt.from),
+    to: doc.day(excerpt.to),
+  };
   // Names with letters no PDF font has: printed as said in the roster, which
   // gives those letters by number, so the record stays complete.
-  const names = pdfPrintedNames(chat, "Person");
+  const names = pdfPrintedNames(chat, t("person"));
   const printed = (name: string) => names[name] ?? name;
 
   // The source file is the better fingerprint, but it is gone once the chat
@@ -310,99 +347,136 @@ export async function renderCourtPdf(
       ...participants,
       ...exhibits.map((exhibit: any) => exhibit.fileName),
     ],
-    "en",
+    doc.code,
   );
   const builder = await PdfBuilder.create({
     geometry: courtGeometry(paper),
     css: COURT_CSS,
     background: { value: null },
     fonts,
+    language: doc.code,
     needsEmoji: anyEmoji([
       ...rows.map((row: any) => row.text),
       ...participants,
     ]),
   });
 
+  const table = (className: string) =>
+    doc.code === "en" ? className : `${className} is-long-dates`;
+
   try {
     //   ----- COVER PAGE
     let html = courtBlock(
-      `<div class="c-title">${words("WHATSAPP CHAT TRANSCRIPT")}</div>
-       <div class="c-subtitle">${words("Evidence copy — verbatim transcript of a WhatsApp chat export")}</div>
-       <div class="c-note">${words("Produced in the browser with whatsanalyze.com. The chat was never uploaded to a server.")}</div>`,
+      `<div class="c-title">${words(t(excerpt ? "titleExcerpt" : "title"))}</div>
+       ${extent ? `<div class="c-range">${words(t("rangeLine", extent))}</div>` : ""}
+       <div class="c-subtitle">${words(t(excerpt ? "subtitleExcerpt" : "subtitle"))}</div>
+       <div class="c-note">${words(t("note"))}</div>`,
       { breakBefore: true },
     );
 
     if (isSample) {
       html += noticeBox(
-        "PREVIEW COPY — NOT FOR SUBMISSION",
-        "This preview contains the first 100 messages only and is therefore not a complete record. " +
-          "Download the full transcript before filing it with a court or authority.",
+        t("previewTitle"),
+        t(excerpt ? "previewTextExcerpt" : "previewText"),
       );
     }
 
-    html += heading("1. Document integrity & audit record");
-    html += keyValue(
-      "Source file",
-      source?.name || "not recorded (chat restored from this browser session)",
-    );
+    html += heading(t("recordHeading"));
+    if (extent) {
+      html += keyValue(t("period"), t("periodValue", extent));
+      html += keyValue(t("messageRange"), t("messageRangeValue", extent));
+    }
+    html += keyValue(t("sourceFile"), source?.name || t("sourceFileMissing"));
     if (source?.size)
-      html += keyValue("Source file size", formatFileSize(source.size));
+      html += keyValue(
+        t("sourceFileSize"),
+        doc.size(formatFileSize(source.size)),
+      );
     html += keyValue(
-      sourceHash ? "SHA-256 (source file)" : "SHA-256 (transcript)",
+      sourceHash
+        ? t(excerpt ? "hashExport" : "hashSource")
+        : t(excerpt ? "hashExcerpt" : "hashTranscript"),
       formatHash(documentHash),
     );
     html += keyValue(
-      "Verification",
+      t("verification"),
       sourceHash
-        ? `Recompute with: shasum -a 256 "${source?.name || "export file"}"`
-        : "Recompute over the transcript text: line number, timestamp, sender and message " +
-            "of every row, separated by tabs, rows separated by newlines.",
+        ? t("verifySource", { file: source?.name || t("verifySourceFile") })
+        : t("verifyTranscript"),
     );
-    html += keyValue("Extracted (client-side)", formatExtractionTimestamp());
+    const madeAt = new Date();
     html += keyValue(
-      "Transcript period",
-      stats.start && stats.end ? `${stats.start}  to  ${stats.end}` : "—",
+      t("extracted"),
+      doc.madeAt(formatExtractionTimestamp(madeAt), madeAt),
     );
-    const precision = TIME_PRECISION[stats.timePrecision];
-    html += keyValue("Precision of times", precision.cover);
     html += keyValue(
-      "Messages in transcript",
-      `${stats.total} (including ${stats.system} system ${
-        stats.system === 1 ? "notice" : "notices"
-      })`,
+      t(excerpt ? "transcriptPeriodExcerpt" : "transcriptPeriod"),
+      stats.start && stats.end
+        ? t("timeRange", { from: stats.start, to: stats.end })
+        : "—",
     );
-    html += keyValue("Media files referenced", String(stats.media));
-    html += keyValue("Deleted messages", String(stats.deleted));
-    html += keyValue("Participants", String(roster.length));
+    const precision = {
+      seconds: { cover: "precisionSeconds", integrity: "integritySeconds" },
+      minutes: { cover: "precisionMinutes", integrity: "integrityMinutes" },
+      mixed: { cover: "precisionMixed", integrity: "integrityMixed" },
+    }[stats.timePrecision as "seconds" | "minutes" | "mixed"];
+    html += keyValue(t("precision"), t(precision.cover));
+    html += keyValue(
+      t(
+        !excerpt
+          ? "messageCount"
+          : isSample
+            ? "messageCountPreview"
+            : "messageCountExcerpt",
+      ),
+      t(stats.system === 1 ? "messageCountValue_one" : "messageCountValue", {
+        count: count(stats.total),
+        system: count(stats.system),
+      }),
+    );
+    html += keyValue(t("mediaCount"), count(stats.media));
+    html += keyValue(t("deletedCount"), count(stats.deleted));
+    html += keyValue(t("participantCount"), count(roster.length));
+    if (excerpt) {
+      html += courtBlock(
+        `<div class="c-caption">${words(t(isSample ? "scopePreview" : "scopeExcerpt"))}</div>`,
+      );
+    }
     html += courtBlock('<div class="c-space"></div>');
 
-    html += heading("2. Participant roster");
+    html += heading(t("rosterHeading"));
+    const rosterCaption = [
+      t(Object.keys(names).length ? "rosterCaptionNames" : "rosterCaption"),
+    ];
+    if (excerpt) {
+      rosterCaption.push(t(isSample ? "rosterPreview" : "rosterExcerpt"));
+      const others =
+        buildRoster(chat.chatObject, participants).length - roster.length;
+      if (others && !isSample)
+        rosterCaption.push(t("rosterOthers", { count: others }));
+    }
     html += courtBlock(
-      `<div class="c-caption">${words(
-        Object.keys(names).length
-          ? "Names and numbers as contained in the WhatsApp export. A name with characters this document's font cannot print is followed by its exact Unicode code points."
-          : "Names and numbers exactly as contained in the WhatsApp export.",
-      )}</div>`,
+      `<div class="c-caption">${words(rosterCaption.join(" "))}</div>`,
       { keepWithNext: true },
     );
-    html += tableHeader("roster", "c-roster", [
-      { label: "Name / number as exported" },
-      { label: "Messages", className: "c-right" },
-      { label: "First message" },
-      { label: "Last message" },
+    html += tableHeader("roster", table("c-roster"), [
+      { label: t("rosterName") },
+      { label: t("rosterMessages"), className: "c-right" },
+      { label: t("rosterFirst") },
+      { label: t("rosterLast") },
     ]);
     for (const person of roster) {
       html += courtBlock(
-        `<div class="c-row c-rule c-roster">${cells([
+        `<div class="c-row c-rule ${table("c-roster")}">${cells([
           {
             html:
               emojiText(printed(person.name), builder.sprite) +
               (names[person.name]
-                ? `<div>${words(`exported as ${codePoints(person.name)}`)}</div>`
+                ? `<div>${words(t("exportedAs", { codes: codePoints(person.name) }))}</div>`
                 : ""),
             className: "c-wrap",
           },
-          { html: words(String(person.messages)), className: "c-meta c-right" },
+          { html: words(count(person.messages)), className: "c-meta c-right" },
           { html: words(person.first), className: "c-meta c-nowrap" },
           { html: words(person.last), className: "c-meta c-nowrap" },
         ])}</div>`,
@@ -411,37 +485,45 @@ export async function renderCourtPdf(
     }
     html += courtBlock('<div class="c-space"></div>');
 
-    html += heading("3. Integrity declaration");
+    html += heading(t("integrityHeading"));
     html += paragraph(
-      "This document was generated directly from the WhatsApp chat export identified above, " +
-        "inside the browser of the person who exported it. Messages are reproduced in full, " +
-        "unabridged and in their original order, including system notices and notices about " +
-        "deleted messages. No message was added, removed, shortened or reworded, and no content " +
-        "was translated or corrected. Times are printed in the time zone stated above, exactly as " +
-        `precise as the source file has them. ${precision.integrity} ` +
-        "The SHA-256 values in this document identify the source " +
-        "file and every attachment; recomputing them over the same files reproduces the same values.",
+      extent
+        ? t("integrityExcerpt", {
+            ...extent,
+            precision: t(precision.integrity),
+            hash: [
+              t(sourceHash ? "integrityHashExport" : "integrityHashExcerpt"),
+              ...(exhibits.length ? [t("integrityHashFiles")] : []),
+            ].join(" "),
+          })
+        : t("integrity", { precision: t(precision.integrity) }),
     );
     await builder.add(html);
 
     //   ----- TRANSCRIPT
-    html = heading("4. Transcript", { breakBefore: true });
-    html += tableHeader("transcript", "c-transcript", [
-      { label: "No." },
-      { label: "Date & time" },
-      { label: "Sender" },
-      { label: "Message" },
+    html = heading(t("transcriptHeading"), { breakBefore: true });
+    html += tableHeader("transcript", table("c-transcript"), [
+      { label: t("columnNumber") },
+      { label: t("columnTime") },
+      { label: t("columnSender") },
+      { label: t("columnMessage") },
     ]);
+
+    const omitted = (text: string) =>
+      courtBlock(`<div class="c-omitted">${words(text)}</div>`, {
+        table: "transcript",
+      });
+    if (excerpt) html += omitted(t("before", { count: excerpt.first }));
 
     for (let start = 0; start < rows.length; start += ROWS_PER_BATCH) {
       const batch = rows.slice(start, start + ROWS_PER_BATCH);
       for (const row of batch) {
         // The exhibit reference has to stay with the message it belongs to.
         const exhibitRef = row.exhibit
-          ? `<div class="c-exhibit-ref">${words(`[Exhibit ${row.exhibit} — see annex A]`)}</div>`
+          ? `<div class="c-exhibit-ref">${words(t("exhibitReference", { label: row.exhibit }))}</div>`
           : "";
         html += courtBlock(
-          `<div class="c-row c-rule c-transcript">${cells([
+          `<div class="c-row c-rule ${table("c-transcript")}">${cells([
             {
               html: words(pad(row.lineNumber)),
               className: "c-meta c-no c-nowrap",
@@ -454,13 +536,13 @@ export async function renderCourtPdf(
             {
               html:
                 // Its own direction: a Hebrew or Arabic message runs from the
-                // right, the reference below it stays English.
+                // right, the reference below it that of the document.
                 `<div dir="auto">${wrapWords(messageToHtml(row.text, builder.sprite))}</div>` +
                 exhibitRef,
               className: "c-message",
             },
           ])}</div>
-           <div class="c-cont" data-continuation>${words("cont.")}</div>`,
+           <div class="c-cont" data-continuation>${words(t("continued"))}</div>`,
           { table: "transcript", splittable: true },
         );
       }
@@ -471,41 +553,43 @@ export async function renderCourtPdf(
       );
       await nextFrame();
     }
-    if (!rows.length) await builder.add(html);
+    if (excerpt) {
+      const rest = excerpt.count - rows.length;
+      if (rest) html += omitted(t("previewRest", { count: rest }));
+      html += omitted(t("after", { count: excerpt.total - excerpt.last - 1 }));
+    }
+    if (html) await builder.add(html);
 
     //   ----- ANNEX A: MEDIA EXHIBITS
     if (exhibits.length) {
-      html = heading("Annex A — index of media exhibits", {
+      html = heading(t("exhibitsHeading"), {
         breakBefore: true,
       });
       html += paragraph(
-        "Every file referenced in the transcript, in the order of its first appearance. " +
-          "Hashes are computed over the file as it is contained in the export. " +
-          '"not contained in the export" means the chat text refers to a file that ' +
-          "the export did not include — most often because it was exported without media. " +
-          '"not loaded" means the export contains the file, but it was not available when ' +
-          "this document was generated, so it could not be hashed. JPEG and PNG images are " +
-          "reproduced after the index; other media is listed only.",
+        [
+          t("exhibitsText"),
+          ...(excerpt ? [t("exhibitsTextExcerpt")] : []),
+        ].join(" "),
         true,
       );
-      html += tableHeader("exhibits", "c-index", [
-        { label: "Exhibit" },
-        { label: "Line" },
-        { label: "Date & time" },
-        { label: "Sender" },
-        { label: "File" },
+      html += tableHeader("exhibits", table("c-index"), [
+        { label: t("columnExhibit") },
+        { label: t("columnLine") },
+        { label: t("columnTime") },
+        { label: t("columnSender") },
+        { label: t("columnFile") },
       ]);
 
       for (const exhibit of exhibits) {
         const detail =
-          `${exhibit.fileType || "unknown type"} · ` +
+          `${exhibit.fileType || t("unknownType")} · ` +
           (exhibit.sha256
-            ? `${formatFileSize(exhibit.size ?? NaN)} · SHA-256 ${exhibit.sha256}`
+            ? `${doc.size(formatFileSize(exhibit.size ?? NaN))} · SHA-256 ${exhibit.sha256}`
             : exhibit.notLoaded
-              ? "contained in the export, not loaded · SHA-256 —"
-              : "not contained in the export · SHA-256 —");
+              ? t("notLoaded")
+              : t("notContained"));
         html += courtBlock(
-          `<div class="c-row c-rule c-index c-meta">${cells([
+          `<div class="c-row c-rule ${table("c-index")} c-meta">${cells([
             { html: words(exhibit.label), className: "c-nowrap" },
             { html: words(pad(exhibit.lineNumber)), className: "c-nowrap" },
             { html: words(exhibit.timestamp), className: "c-nowrap" },
@@ -538,7 +622,12 @@ export async function renderCourtPdf(
                <div class="c-figure-caption">
                  <div class="c-figure-label">${words(exhibit.label)}</div>
                  <div class="c-figure-text">${words(
-                   `line ${pad(exhibit.lineNumber)} · ${exhibit.timestamp} · ${printed(exhibit.sender)} · ${exhibit.fileName}`,
+                   t("exhibitImageCaption", {
+                     line: pad(exhibit.lineNumber),
+                     time: exhibit.timestamp,
+                     sender: printed(exhibit.sender),
+                     file: exhibit.fileName,
+                   }),
                  )}</div>
                </div>
                <img src="${dataUrl}" data-format="${isPng ? "PNG" : "JPEG"}" alt="">
@@ -548,31 +637,36 @@ export async function renderCourtPdf(
       }
       if (figures.length) {
         await builder.add(
-          heading("Annex A — exhibit images", { breakBefore: true }) +
+          heading(t("exhibitImagesHeading"), { breakBefore: true }) +
             figures.join(""),
         );
       }
     }
 
     //   ----- ANNEX B: MESSAGES PER MONTH
-    const { people, months } = buildMonthlyCounts(messages, participants);
+    const { people, months } = buildMonthlyCounts(
+      messages,
+      participants,
+      // A preview stops short of the period's end.
+      excerpt && !isSample ? excerpt : undefined,
+    );
     if (months.length) {
       // per-person columns stop at four people, group chats get the total
       // only; a wider table would need landscape pages
       const perPerson = people.length <= 4;
-      html = heading("Annex B — messages per month", { breakBefore: true });
+      html = heading(t("monthsHeading"), { breakBefore: true });
       html += paragraph(
-        "Messages sent per calendar month, counted from the transcript above. " +
-          "System notices are not counted. Months without any message are listed with 0." +
-          (perPerson
-            ? ""
-            : " Per-person totals are in the participant roster."),
+        [
+          t("monthsText"),
+          ...(excerpt ? [t("monthsTextExcerpt")] : []),
+          ...(perPerson ? [] : [t("monthsPerPerson")]),
+        ].join(" "),
         true,
       );
       html += courtBlock(
         `<div class="c-row c-head c-months">${cells([
-          { html: words("Month") },
-          { html: words("Total"), className: "c-right" },
+          { html: words(t("columnMonth")) },
+          { html: words(t("columnTotal")), className: "c-right" },
           ...(perPerson ? people : []).map((person: string) => ({
             html: words(printed(person)),
             className: "c-right c-month-name",
@@ -585,10 +679,10 @@ export async function renderCourtPdf(
         const empty = row.total ? "" : " is-empty";
         html += courtBlock(
           `<div class="c-row c-months c-meta">${cells([
-            { html: words(row.month), className: empty },
-            { html: words(String(row.total)), className: `c-right${empty}` },
-            ...(perPerson ? row.perPerson : []).map((count: number) => ({
-              html: words(String(count)),
+            { html: words(doc.month(row.month)), className: empty },
+            { html: words(count(row.total)), className: `c-right${empty}` },
+            ...(perPerson ? row.perPerson : []).map((sent: number) => ({
+              html: words(count(sent)),
               className: `c-right${empty}`,
             })),
           ])}</div>`,
@@ -599,23 +693,28 @@ export async function renderCourtPdf(
     }
 
     //   ----- DECLARATION / SIGNATURE PAGE
-    html = heading("Annex C — declaration of authenticity", {
+    html = heading(t("declarationHeading"), {
       breakBefore: true,
     });
     html += paragraph(
-      "I declare that the transcript in this document was produced by me from the WhatsApp chat " +
-        "export identified on the cover page, using whatsanalyze.com in my own web browser. " +
-        "The export file was not altered before, during or after the conversion, and the transcript " +
-        "reproduces the chat completely and unchanged. I am aware that a false declaration may have " +
-        "legal consequences.",
+      extent ? t("declarationExcerpt", extent) : t("declaration"),
     );
     html += courtBlock('<div class="c-space" style="height:6mm"></div>');
-    html += keyValue("Document fingerprint", formatHash(documentHash));
+    html += keyValue(
+      t(
+        !excerpt
+          ? "fingerprint"
+          : sourceHash
+            ? "fingerprintExport"
+            : "fingerprintExcerpt",
+      ),
+      formatHash(documentHash),
+    );
     html += courtBlock(
       `<div class="c-signature">${[
-        "Place, date",
-        "Signature",
-        "Name in block letters",
+        t("signaturePlace"),
+        t("signature"),
+        t("signatureName"),
       ]
         .map((label) => `<div class="c-signature-line">${words(label)}</div>`)
         .join("")}</div>`,
@@ -623,12 +722,11 @@ export async function renderCourtPdf(
 
     if (isSample) {
       html += courtBlock(
-        `<div class="c-preview-title">${words("This is a preview copy")}</div>`,
+        `<div class="c-preview-title">${words(t("previewEndTitle"))}</div>`,
         { breakBefore: true },
       );
       html += paragraph(
-        "Only the first 100 messages are included. Get the complete court transcript, " +
-          "with every message, the full exhibit index and the signature page, at whatsanalyze.com.",
+        t(excerpt ? "previewEndTextExcerpt" : "previewEndText"),
       );
     }
     await builder.add(html);
@@ -640,47 +738,60 @@ export async function renderCourtPdf(
     const senders = roster.map((person) => printed(person.name));
     const participantsLabel =
       senders.length > 3
-        ? `${senders.slice(0, 3).join(", ")} and ${senders.length - 3} more`
-        : senders.join(", ") || "WhatsApp chat";
+        ? t("moreParticipants", {
+            names: senders.slice(0, 3).join(", "),
+            count: senders.length - 3,
+          })
+        : senders.join(", ") || t("noParticipants");
     const hashSnippet = documentHash
-      ? `SHA-256 ${documentHash.slice(0, 16)}…`
+      ? t(
+          !excerpt
+            ? "headerHash"
+            : sourceHash
+              ? "headerHashExport"
+              : "headerHashExcerpt",
+          { hash: documentHash.slice(0, 16) },
+        )
       : "";
-    const title = `WhatsApp chat transcript — ${participantsLabel}`;
-
-    return await builder.finish(title, ({ doc, page, total, geometry }) => {
-      const left = geometry.margin.left;
-      const right = geometry.widthMm - geometry.margin.right;
-      const contentWidth = right - left;
-
-      const rule = (y: number) => {
-        doc.setDrawColor(170, 170, 170);
-        doc.setLineWidth(0.1);
-        doc.line(left, y, right, y);
-      };
-
-      doc.setFontSize(7.5);
-      doc.setTextColor(90, 90, 90);
-      const hashWidth = hashSnippet ? doc.getTextWidth(hashSnippet) : 0;
-      doc.text(
-        doc.splitTextToSize(title, contentWidth - hashWidth - 6)[0],
-        left,
-        12,
-      );
-      if (hashSnippet) doc.text(hashSnippet, right, 12, { align: "right" });
-      rule(14.5);
-
-      rule(geometry.heightMm - 16);
-      doc.text(
-        isSample
-          ? "PREVIEW COPY — NOT FOR SUBMISSION · whatsanalyze.com"
-          : "Generated client-side with whatsanalyze.com",
-        left,
-        geometry.heightMm - 11,
-      );
-      doc.text(`Page ${page} of ${total}`, right, geometry.heightMm - 11, {
-        align: "right",
-      });
+    const title = t(excerpt ? "documentTitleExcerpt" : "documentTitle", {
+      participants: participantsLabel,
     });
+
+    return await builder.finish(
+      title,
+      ({ doc: sheet, page, total, geometry }) => {
+        const left = geometry.margin.left;
+        const right = geometry.widthMm - geometry.margin.right;
+        const contentWidth = right - left;
+
+        const rule = (y: number) => {
+          sheet.setDrawColor(170, 170, 170);
+          sheet.setLineWidth(0.1);
+          sheet.line(left, y, right, y);
+        };
+
+        sheet.setFontSize(7.5);
+        sheet.setTextColor(90, 90, 90);
+        const hashWidth = hashSnippet ? sheet.getTextWidth(hashSnippet) : 0;
+        sheet.text(
+          sheet.splitTextToSize(title, contentWidth - hashWidth - 6)[0],
+          left,
+          12,
+        );
+        if (hashSnippet) sheet.text(hashSnippet, right, 12, { align: "right" });
+        rule(14.5);
+
+        rule(geometry.heightMm - 16);
+        sheet.text(
+          t(isSample ? "footerPreview" : "footer"),
+          left,
+          geometry.heightMm - 11,
+        );
+        sheet.text(t("page", { page, total }), right, geometry.heightMm - 11, {
+          align: "right",
+        });
+      },
+    );
   } finally {
     builder.destroy();
   }
