@@ -109,6 +109,34 @@ test("a question of their own instead of the link's can be typed @mobile @ios", 
   expect(sent.ask.question).toBe("Why do we go quiet?");
 });
 
+// The button used to be grey with the reason far below it.
+test('says at the grey button that it needs to know who "you" is @mobile @ios', async ({
+  page,
+}) => {
+  const calls = await stubCallable(page, "analyzeChatAi", {});
+  await page.goto("/tools/ai-chat-analyzer/?ask=into");
+  await page.locator("input.hidden-file-input").setInputFiles(EXAMPLE_CHAT);
+
+  const cloud = page.locator("#ai-cloud");
+  const start = cloud.getByRole("button", { name: "Get my free AI preview" });
+  const needsMe = cloud.getByTestId("ai-needs-me");
+  await expect(start).toBeDisabled();
+  await expect(needsMe).toContainText("Pick which one is you first");
+  // Measured in one go: the page still scrolls to the card.
+  const gap = await start.evaluate(
+    (button) =>
+      button.getBoundingClientRect().top -
+      button.previousElementSibling.getBoundingClientRect().bottom,
+  );
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThan(40);
+
+  await needsMe.getByRole("button").first().click();
+  await expect(needsMe).toBeHidden();
+  await expect(start).toBeEnabled();
+  expect(calls).toHaveLength(0);
+});
+
 test("the link's question can be emptied and written again @mobile @ios", async ({
   page,
 }) => {

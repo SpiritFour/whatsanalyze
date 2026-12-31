@@ -35,7 +35,7 @@
   },
   "footer": {
     "privacyFirst": "Datenschutz zuerst",
-    "privacyFirstDescription": "Alles läuft lokal in deinem Browser - für garantierte Privatsphäre. Wenn du einen Teil-Link erstellst, werden nur verschlüsselte Daten gespeichert.",
+    "privacyFirstDescription": "Dein Chat wird lokal in deinem Browser gelesen. Nur wenn du die Cloud-KI fragst, werden Auszüge gesendet. Wenn du einen Teil-Link erstellst, werden nur verschlüsselte Daten gespeichert.",
     "openSource": "Open Source",
     "openSourceDescription": "Dieses Projekt ist Open Source, der gesamte Code ist öffentlich auf GitHub. Du kannst es lokal ausführen und nachvollziehen, wie es funktioniert.",
     "checkOnGithub": "Code auf GitHub ansehen.",
@@ -51,7 +51,7 @@
       "usedBy": "Bereits von Tausenden genutzt.",
       "english": {
         "headline": "Dein Chat, erzählt wie eine Geschichte",
-        "descriptionDesktop": "Mach aus einem WhatsApp-Export eine Story zum Durchtippen, wie dein eigener privater Jahresrückblick. Rate, wer mehr schreibt, finde euer Texting-Alter heraus und wer die Nachteule ist, und poste die Karte in deinem Status. Alles wird auf deinem Gerät berechnet; deine Nachrichten verlassen nie den Browser."
+        "descriptionDesktop": "Mach aus einem WhatsApp-Export eine Story zum Durchtippen, wie dein eigener privater Jahresrückblick. Rate, wer mehr schreibt, finde euer Texting-Alter heraus und wer die Nachteule ist, und poste die Karte in deinem Status. Alles wird auf deinem Gerät berechnet; deine Nachrichten bleiben dort, außer du fragst die Cloud-KI oder teilst deine Story."
       }
     },
     "sections": {
@@ -60,7 +60,7 @@
       "privacyFirst": "Datenschutz zuerst",
       "whatIsSubheading": "Ein tieferer Blick in deine Beziehungen.",
       "whatToExpectSubheading": "Eine ganze Menge.",
-      "privacyFirstSubheading": "Deine Chats verlassen nie dein Gerät."
+      "privacyFirstSubheading": "Dein Chat bleibt auf deinem Gerät, außer du fragst die Cloud-KI oder teilst ihn."
     },
     "press": {
       "eyebrow": "Bekannt aus",
@@ -494,7 +494,7 @@
       "you": "du",
       "picture": {
         "askTitle": "Ein Bild von eurem Chat zum Schluss?",
-        "askText": "Eine KI liest euren Chat und zeichnet ihn als Illustration, die du am Ende teilen kannst. Sie bekommt nur anonymisierte Auszüge: Namen werden zu „Person A“, Telefonnummern und Links fallen weg. Sie werden an OpenAI gesendet. Kostenlos.",
+        "askText": "Eine KI liest euren Chat und zeichnet ihn als Illustration, die du am Ende teilen kannst. Sie bekommt nur anonymisierte Auszüge: Die Namen aller im Chat werden zu „Person A“, Telefonnummern und Links fallen weg. Sie werden an OpenAI gesendet. Kostenlos.",
         "yes": "Ja, zeichnen",
         "no": "Nein, danke",
         "drawing": "Dein Bild wird gezeichnet…",
@@ -850,7 +850,7 @@
       },
       {
         "q": "Ist das sicher? Wer kann meinen Chat lesen?",
-        "a": "Dein Chat wird in deinem Browser gelesen und nie hochgeladen. Nur wenn du jemandem einen Story-Link schickst, wird die Story verschlüsselt gespeichert. Der Schlüssel steckt im Link selbst, also kann sie nur öffnen, wer den Link hat."
+        "a": "Dein Chat wird in deinem Browser gelesen. Auszüge daraus werden nur gesendet, wenn du die Cloud-KI fragst, für ihr Bild oder ihre Karten. Nur wenn du jemandem einen Story-Link schickst, wird die Story verschlüsselt gespeichert. Der Schlüssel steckt im Link selbst, also kann sie nur öffnen, wer den Link hat."
       }
     ]
   },

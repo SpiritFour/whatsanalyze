@@ -122,7 +122,7 @@ useHead({
     {
       property: "og:description",
       content:
-        "Open the link to see the charts. Want the same for your own chat? It takes one file and never leaves your browser.",
+        "Open the link to see the charts. Want the same for your own chat? It takes one file, read in your browser.",
     },
   ],
 });

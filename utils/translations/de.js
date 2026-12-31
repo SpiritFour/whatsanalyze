@@ -3,7 +3,7 @@ export default {
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
     aboutDescription:
-      "Wer hinter WhatsAnalyze steht: eine Gruppe Studienfreunde, die eine Chat-Analyse gebaut haben, bei der dein Chat auf deinem Gerät bleibt.",
+      "Wer hinter WhatsAnalyze steht: eine Gruppe Studienfreunde, die eine Chat-Analyse gebaut haben, die deinen Chat auf deinem Gerät liest.",
     homeTitle: "WhatsApp Chat Analyse mit KI – Statistik gratis – WhatsAnalyze",
     homeDescription:
       "Kostenlose WhatsApp-Statistik direkt im Browser: wer am meisten schreibt, wann ihr schreibt, eure Wörter und Emojis. Dann die KI fragen oder als PDF speichern.",
@@ -90,7 +90,7 @@ export default {
     nextEyebrow: "Nächster Schritt",
     nextTitle: "Öffne deinen Export direkt hier",
     nextText:
-      "Zieh die .zip- oder .txt-Datei hierher. Sie wird in deinem Browser gelesen, nicht hochgeladen. Dann wähle, was du sehen willst.",
+      "Zieh die .zip- oder .txt-Datei hierher. Sie wird in deinem Browser gelesen und bleibt auf deinem Gerät, außer du fragst die Cloud-KI oder teilst den Chat. Dann wähle, was du sehen willst.",
     cardOpen: "Öffnen",
     cardContinue: "Mit diesem Chat weiter",
     cardStatsTitle: "Chat-Statistiken",
@@ -235,7 +235,7 @@ export default {
       people: "Personen",
       badge: "Kostenlose Vorschau · erste {count} Nachrichten",
       footer:
-        "Mit WhatsAnalyze in deinem Browser erstellt. Dein Chat wurde nie hochgeladen.",
+        "Mit WhatsAnalyze in deinem Browser erstellt. Dein Chat wurde dafür nicht hochgeladen.",
     },
     outro: {
       title: "Das war die Vorschau",
@@ -258,7 +258,7 @@ export default {
       wrappedText:
         "Dein Chat-Jahr als Story zum Teilen mit den Menschen darin.",
       privacy:
-        "Bei WhatsAnalyze läuft alles in deinem Browser. Deine Chats werden nie hochgeladen.",
+        "Dieses PDF wurde in deinem Browser erstellt. Dein Chat wurde dafür nicht hochgeladen.",
     },
     design: {
       pro: "Pro",
@@ -649,7 +649,7 @@ export default {
     row5Them: "Anmeldung per E-Mail mit 6-stelligem Code",
     row6Label: "Anonymisiert, bevor die KI liest",
     row6Us:
-      "Ja: Namen, Nummern, E-Mails und Links werden auf deinem Gerät ersetzt",
+      "Ja: Die Namen aller im Chat, Nummern, E-Mails und Links werden auf deinem Gerät ersetzt",
     row6Them: "In der Datenschutzerklärung nicht erwähnt",
     sourceLead:
       "Von den eigenen Seiten von What Brandon Thinks, gelesen am {date}:",
@@ -674,7 +674,7 @@ export default {
     safeUs1:
       "Dein Chat wird in deinem Browser gelesen. Die Statistiken und die KI auf deinem Gerät schicken nichts weg.",
     safeUs2:
-      "Für die Cloud-KI macht dein Browser vorher aus Namen „Person A“ und „Person B“ und entfernt Telefonnummern, E-Mails, Links und IBANs. Du siehst vor dem Start genau, was gesendet wird.",
+      "Für die Cloud-KI macht dein Browser vorher aus den Namen aller im Chat „Person A“ und „Person B“ und entfernt Telefonnummern, E-Mails, Links und IBANs. Du siehst vor dem Start genau, was gesendet wird.",
     safeUs3:
       "Wir speichern deinen Chat nicht, und unser KI-Anbieter (Anthropic oder OpenAI) trainiert nicht damit.",
     safeUs4:
@@ -716,7 +716,7 @@ export default {
       "Das kostenlose KI-Modell wird einmal geladen und läuft in deinem Browser. Dein Chat wird im Speicher gelesen, nichts wird hochgeladen.",
     pillar2Title: "Anonymisiert für die Cloud",
     pillar2Text:
-      "Wählst du die Cloud-KI, werden Namen zu „Person A“ und „Person B“, Telefonnummern, E-Mails und Links werden vorher entfernt. Die Namen werden nur auf deinem Gerät wieder eingesetzt.",
+      "Wählst du die Cloud-KI, werden die Namen aller im Chat zu „Person A“ und „Person B“, Telefonnummern, E-Mails und Links werden vorher entfernt. Die Namen werden nur auf deinem Gerät wieder eingesetzt.",
     pillar3Title: "Nur auf deinem Gerät",
     pillar3Text:
       "Dein Chat wird in deinem Browser gespeichert, damit du zu ihm zurückkommen kannst, nie auf unseren Servern, und wir trainieren keine Modelle damit. Vergiss ihn mit einem Tipp, wann immer du willst.",
@@ -1062,7 +1062,7 @@ export default {
   faqWhatsapp: "FAQs zu WhatsApp-Chats",
   privacyFAQTitle: "Sind meine Chat-Daten wirklich privat?",
   privacyFAQContent:
-    "Ja. Die Statistiken werden in Ihrem Browser berechnet, und Ihr Chat wird nur auf diesem Gerät gespeichert, damit Sie zu ihm zurückkehren können. Auf unseren Servern wird er nie gespeichert. Nur zwei Dinge verlassen Ihr Gerät, und nur wenn Sie sie wählen: Die Cloud-KI erhält einen anonymisierten Auszug (Namen ersetzt, Telefonnummern, E-Mail-Adressen und Links entfernt), und ein Teilen-Link speichert eine verschlüsselte Kopie der Ergebnisse, nie den Chat selbst. Gespeicherte Chats können Sie jederzeit vergessen, und den Open-Source-Code können Sie auf GitHub einsehen.",
+    "Ja. Die Statistiken werden in Ihrem Browser berechnet, und Ihr Chat wird nur auf diesem Gerät gespeichert, damit Sie zu ihm zurückkehren können. Auf unseren Servern wird er nie gespeichert. Nur zwei Dinge verlassen Ihr Gerät, und nur wenn Sie sie wählen: Die Cloud-KI erhält einen anonymisierten Auszug (Namen aller im Chat ersetzt, Telefonnummern, E-Mail-Adressen und Links entfernt), und ein Teilen-Link speichert eine verschlüsselte Kopie der Ergebnisse, nie den Chat selbst. Gespeicherte Chats können Sie jederzeit vergessen, und den Open-Source-Code können Sie auf GitHub einsehen.",
   howToExport: "Wie man seinen WhatsApp-Chat exportiert",
   howToExportOn: "Exportiere deinen Chat",
   howToExportLong:
@@ -1333,14 +1333,14 @@ export default {
   shareLinkTooLarge:
     "Diese Auswertung ist zu groß für einen Link. Du kannst die Grafiken weiterhin als Bilder teilen.",
   shareLinkInviteText:
-    "Schau mal, wie unser Chat aussieht! Analysiere Deinen auch – er verlässt Dein Handy nie.",
+    "Schau mal, wie unser Chat aussieht! Analysiere Deinen auch – er wird direkt auf Deinem Handy gelesen.",
   sharedHighlightsLoading: "Geteilte Auswertung wird geöffnet…",
   sharedHighlightsMissing: "Diese Auswertung ist nicht verfügbar",
   sharedHighlightsErrorText:
     "Der Link ist vielleicht unvollständig oder die Auswertung wurde entfernt.",
   sharedHighlightsCtaTitle: "Neugierig auf Deinen eigenen Chat?",
   sharedHighlightsCtaText:
-    "Analysiere ihn direkt im Browser. Deine Nachrichten werden nie hochgeladen.",
+    "Analysiere ihn direkt im Browser. Deine Nachrichten bleiben auf deinem Gerät, außer du fragst die Cloud-KI oder teilst sie.",
   sharedHighlightsCtaButton: "Meinen Chat analysieren",
   socialCardOverviewKicker: "Unser Chat",
   socialCardOverviewTitle: "Die ganze Geschichte in Zahlen",
@@ -1406,16 +1406,17 @@ export default {
     headerTools: "Tools",
     seoTitle: "WhatsApp Tools & Dienstprogramme – WhatsAnalyze",
     seoDescription:
-      "Entdecke einzelne, schnelle und 100 % private WhatsApp-Chat-Tools. Von Inaktivitäts-Tracking und Nachrichtenzählung bis zu Antwortzeiten – komplett im Browser berechnet.",
+      "Entdecke einzelne, schnelle WhatsApp-Chat-Tools. Von Inaktivitäts-Tracking und Nachrichtenzählung bis zu Antwortzeiten – im Browser gelesen, Cloud-KI optional.",
     ogTitle: "WhatsApp Tools & Dienstprogramme – WhatsAnalyze",
     ogDescription:
       "Fokussierte WhatsApp-Tools. Prüfe, wer zuletzt geschrieben hat, zähle Nachrichten und analysiere Funkstille ohne Datenupload.",
     heroEyebrow: "WhatsApp Tools & Dienstprogramme",
     heroTitle: "Fokussierte Tools für deine WhatsApp-Chats",
     heroSubtitle:
-      "Schnelle, spezialisierte Tools direkt im Browser. Beantworte konkrete Fragen zu deinen Chats – ohne Server-Upload und mit vollständiger Privatsphäre.",
+      "Schnelle, spezialisierte Tools, die deinen Chat im Browser lesen. Beantworte konkrete Fragen zu deinen Chats. Nur die Cloud-KI bekommt Auszüge, wenn du sie fragst.",
     heroCta: "Inaktivitäts-Tracker öffnen",
-    heroNote: "100 % im Browser · Kein Server-Upload · Kostenlos & Open Source",
+    heroNote:
+      "Statistiken im Browser · Cloud-KI optional · Kostenlos & Open Source",
     heroCardBadge: "Live-Tool",
     heroCardTitle: "Wer hat zuletzt geschrieben?",
     heroCardDesc:
@@ -1459,10 +1460,10 @@ export default {
     sectionPillarsEyebrow: "Privatsphäre an erster Stelle",
     sectionPillarsTitle: "Warum rein lokale Chat-Tools wichtig sind",
     sectionPillarsText:
-      "Deine privaten Chats sind vertraulich. Deshalb übertragen wir niemals Daten über externe Netzwerke.",
+      "Deine privaten Chats sind vertraulich. Deshalb bleibt dein Chat auf deinem Gerät, außer du fragst die Cloud-KI oder teilst ihn.",
     pillar1Title: "100 % im Browser geschützt",
     pillar1Text:
-      "Keine Chattexte, Zeitstempel oder Mediendateien werden jemals an einen Server übertragen. Alles wird lokal verarbeitet.",
+      "Statistiken und PDFs entstehen lokal auf deinem Gerät. Nur wenn du die Cloud-KI fragst, werden Auszüge aus dem Chat gesendet.",
     pillar2Title: "Sofortige Ergebnisse ohne Setup",
     pillar2Text:
       "Keine Registrierung, keine App-Installation. Datei ablegen und Auswertung in Millisekunden sehen.",
@@ -1517,7 +1518,7 @@ export default {
     wrappedNav: "Wrapped — Chat als Story",
     heroEyebrow: "WhatsApp Chat-Analyse",
     heroSubtitle:
-      "Sieh, wer am meisten schreibt, wann und worüber. Dein Chat wird im Browser gelesen und nie hochgeladen.",
+      "Sieh, wer am meisten schreibt, wann und worüber. Dein Chat wird im Browser gelesen und bleibt auf deinem Gerät, außer du fragst die Cloud-KI oder teilst ihn.",
     resultsEyebrow: "Dein Chat",
     resultsTitle: "Deine Analyse",
     sampleResultsTitle: "Analyse des Beispiel-Chats",
@@ -1764,7 +1765,8 @@ export default {
     pickTitle: "Wähle deine Chatdatei",
     pickText: "Die Datei, die du gerade gespeichert hast.",
     stepsAgain: "Schritte noch mal zeigen",
-    privacy: "Wird in deinem Browser gelesen. Nichts wird hochgeladen.",
+    privacy:
+      "Wird in deinem Browser gelesen. Dein Chat bleibt auf deinem Gerät, außer du fragst die Cloud-KI oder teilst ihn.",
     reading: "{count} Nachrichten werden gelesen …",
     read: "{count} Nachrichten gelesen",
   },
@@ -1880,7 +1882,7 @@ export default {
     offerNote: "Auf diesem Gerät gespeichert · kein neuer Upload",
     panelTitle: "Auf diesem Gerät gespeichert",
     panelIntro:
-      "Deine Chats bleiben in diesem Browser, damit du ohne neuen Upload zu ihnen zurückkommen kannst. Sie verlassen dieses Gerät nie und werden nie auf unseren Servern gespeichert.",
+      "Deine Chats bleiben in diesem Browser, damit du ohne neuen Upload zu ihnen zurückkommen kannst. Sie bleiben auf diesem Gerät, außer du fragst die Cloud-KI oder teilst sie, und werden nie auf unseren Servern gespeichert.",
     panelShared:
       "Jeder, der diesen Browser benutzt, kann sie öffnen. Auf einem geteilten Gerät vergiss sie, wenn du fertig bist.",
     forgetThis: "Diesen Chat vergessen",
@@ -2018,7 +2020,7 @@ export default {
       "Die heutigen Cloud-Analysen sind aufgebraucht – morgen gibt's neue.",
     faq6Q: "Sollte ich vor der Cloud-KI etwas aus dem Chat entfernen?",
     faq6A:
-      "Namen, Telefonnummern, E-Mails, Links und Kontonummern (IBANs) werden vor dem Senden automatisch ersetzt. Passwörter, PINs und andere Geheimnisse, die im Chat stehen, lassen sich aber nicht zuverlässig erkennen. Wenn dein Chat so etwas enthält, nutze die KI auf dem Gerät – oder öffne vorher „Genau ansehen, was die Cloud-KI bekommen würde“ und prüfe es.",
+      "Die Namen aller im Chat, Telefonnummern, E-Mails, Links und Kontonummern (IBANs) werden vor dem Senden automatisch ersetzt. Andere Namen in Nachrichten bleiben stehen. Passwörter, PINs und andere Geheimnisse, die im Chat stehen, lassen sich aber nicht zuverlässig erkennen. Wenn dein Chat so etwas enthält, nutze die KI auf dem Gerät – oder öffne vorher „Genau ansehen, was die Cloud-KI bekommen würde“ und prüfe es.",
     askTitle: "Persönlicher machen (optional)",
     askMeLabel: "Wer davon bist du?",
     askLabel: "Was willst du wissen?",
@@ -2037,7 +2039,7 @@ export default {
     askBackgroundPlaceholder:
       "z. B. Wir haben uns im Juli getrennt, schreiben aber noch jeden Tag.",
     askBackgroundNote:
-      "Alles, was der Chat nicht zeigt, etwa was ihr füreinander seid oder was außerhalb passiert ist. Namen, Nummern und Links werden entfernt, wie im Chat.",
+      "Alles, was der Chat nicht zeigt, etwa was ihr füreinander seid oder was außerhalb passiert ist. Die Namen aller im Chat, Nummern und Links werden entfernt, wie im Chat.",
     progressKeepOpen:
       "Lass diese Seite offen – beim App-Wechsel pausiert die KI.",
     reportCoverage:
@@ -2138,7 +2140,7 @@ export default {
       "Die Vorschau liest einen Teil dieses Chats. Die ganze Auswertung liest viermal so viel.",
     lockedButton: "Vollständigen Bericht freischalten",
     cloudConsent:
-      "Namen, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
+      "Die Namen aller im Chat, Telefonnummern, E-Mails und Links werden vor dem Senden ersetzt. Andere Namen in Nachrichten bleiben stehen. Wir speichern deinen Chat nicht, und der Anbieter trainiert nicht damit.",
     cloudConsentKnown:
       "Was frühere Analysen dieses Chats ergeben haben, wird mitgeschickt, genauso anonymisiert. Unter „Deine Chats“ kannst du alles davon entfernen.",
     builtOn:
@@ -2273,7 +2275,7 @@ export default {
     coachRead: "{messages} Nachrichten aus {conversations} Gesprächen gelesen",
     coachSeeSent: "sieh, was gesendet wurde",
     coachSentNote:
-      "Deine Frage und diese Ausschnitte gingen an OpenAI, um sie zu beantworten. Namen wurden vorher auf deinem Gerät ersetzt; dabei können Spitznamen oder anders geschriebene Namen durchrutschen.",
+      "Deine Frage und diese Ausschnitte gingen an OpenAI, um sie zu beantworten. Die Namen aller im Chat wurden vorher auf deinem Gerät ersetzt. Andere Namen bleiben stehen, und beim Ersetzen können Spitznamen oder anders geschriebene Namen durchrutschen.",
     coachSentQuestion: "Deine Frage, wie sie gesendet wurde:",
     coachSentExcerpts: "Für diese Frage ausgewählte Ausschnitte:",
     coachSentSample: "Die Stichprobe, die mit jeder Frage gesendet wird:",
@@ -2390,7 +2392,7 @@ export default {
       "Dein Chat wird in deinem Browser gelesen. Eine KI sieht immer nur einen kurzen, anonymisierten Auszug.",
     how1Title: "Auf deinem Gerät anonymisiert",
     how1Text:
-      "Bevor eine KI deinen Chat sieht, werden Namen zu „Person A“, „Person B“, und Telefonnummern, E-Mails und Links werden entfernt. Die echten Namen erscheinen nur auf deinem Bildschirm wieder.",
+      "Bevor eine KI deinen Chat sieht, werden die Namen aller im Chat zu „Person A“, „Person B“, und Telefonnummern, E-Mails und Links werden entfernt. Die echten Namen erscheinen nur auf deinem Bildschirm wieder.",
     how2Title: "Du wählst die KI",
     how2Text:
       "Lass ein kompaktes offenes Modell komplett in deinem Browser laufen oder ein führendes Cloud-Modell für die scharfsinnigste Analyse.",
@@ -2415,7 +2417,7 @@ export default {
       "Ja. Die Cloud-KI gibt dir eine kostenlose Vorschau ohne Konto: die Zusammenfassung, die Antwort auf deine Frage und einen ersten Blick auf jeden Abschnitt. Der vollständige Cloud-Bericht ist Teil des WhatsAnalyze-Abos. Der Modus auf deinem Gerät ist komplett kostenlos und braucht kein Konto: Ein kleines KI-Modell wird einmal in deinen Browser geladen und analysiert den Chat lokal, auf Geräten, die das schaffen.",
     faq2Q: "Wird mein Chat hochgeladen, wenn ich die KI nutze?",
     faq2A:
-      "Mit der KI auf deinem Gerät wird gar nichts hochgeladen. Mit der Cloud-KI werden nur anonymisierte Auszüge gesendet: Dein Browser ersetzt vorher Namen durch Platzhalter und entfernt Telefonnummern, E-Mails und Links, und du kannst vor dem Start genau sehen, was gesendet wird. Wir speichern nichts davon, und unser KI-Anbieter nutzt es nicht zum Training.",
+      "Mit der KI auf deinem Gerät wird gar nichts hochgeladen. Mit der Cloud-KI werden nur anonymisierte Auszüge gesendet: Dein Browser ersetzt vorher die Namen aller im Chat durch Platzhalter und entfernt Telefonnummern, E-Mails und Links, und du kannst vor dem Start genau sehen, was gesendet wird. Wir speichern nichts davon, und unser KI-Anbieter nutzt es nicht zum Training.",
     faq3Q: "Welche KI-Modelle nutzt ihr?",
     faq3A:
       "Auf deinem Gerät: ein kleines offenes Modell, das per WebGPU in deinem Browser läuft – Qwen 3.5 (2B) auf Computern, Llama 3.2 (1B) auf Handys. In der Cloud: ein aktuelles Modell von Anthropic (Claude) oder OpenAI (GPT), je nachdem, welches gerade die besten Ergebnisse liefert.",
@@ -2427,7 +2429,7 @@ export default {
       "Sie braucht WebGPU und etwa 1 GB freien Speicher für das KI-Modell. Aktuelle iPhones (ab iOS 26) und die meisten neueren Android-Handys mit Chrome schaffen das, ältere Geräte nicht; andere Apps zu schließen hilft. Die Cloud-KI funktioniert überall.",
     faq7Q: "Kann ich einen WhatsApp-Chat mit ChatGPT analysieren?",
     faq7A:
-      "Du kannst einen exportierten Chat in ChatGPT oder einen anderen Chatbot kopieren oder hochladen. Der bekommt den Chat dann so, wie er ist: mit echten Namen, Telefonnummern und allem anderen. WhatsAnalyze ist genau für diese Aufgabe gemacht. Dein Browser ersetzt Namen, Telefonnummern, E-Mails und Links, bevor eine KI den Chat sieht, die Cloud-KI liest bis zu etwa 10.000 Nachrichten auf einmal, und die Antwort kommt als Bericht über die Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht und was immer wieder Thema ist. Oder alles bleibt auf deinem Gerät, mit der KI, die direkt dort läuft.",
+      "Du kannst einen exportierten Chat in ChatGPT oder einen anderen Chatbot kopieren oder hochladen. Der bekommt den Chat dann so, wie er ist: mit echten Namen, Telefonnummern und allem anderen. WhatsAnalyze ist genau für diese Aufgabe gemacht. Dein Browser ersetzt die Namen aller im Chat, Telefonnummern, E-Mails und Links, bevor eine KI den Chat sieht, die Cloud-KI liest bis zu etwa 10.000 Nachrichten auf einmal, und die Antwort kommt als Bericht über die Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht und was immer wieder Thema ist. Oder alles bleibt auf deinem Gerät, mit der KI, die direkt dort läuft.",
     faq8Q: "Wie funktioniert die KI-Chat-Analyse?",
     faq8A:
       "Exportiere den Chat in WhatsApp („Ohne Medien“ reicht) und zieh die .zip- oder .txt-Datei hierher. Dein Browser liest die Datei und anonymisiert sie. Wähle eine Frage, zum Beispiel ob die Person auf dich steht oder wer sich mehr Mühe gibt, und wo die KI läuft: anonymisiert in der Cloud, fertig in etwa 30 Sekunden, oder auf deinem eigenen Gerät. Die KI liest dann den Chat und schreibt einen Bericht: Zusammenfassung, Stimmung, die Rolle jeder Person, wie ihr miteinander umgeht, eure wiederkehrenden Themen und die Antwort auf deine Frage.",
@@ -2641,7 +2643,7 @@ export default {
       "Ja. Die sieben Checks passen zu jedem Chat: Partner, beste Freundin, Eltern oder Geschwister, und auch zu Gruppenchats.",
     faq4Q: "Wird mein Chat hochgeladen?",
     faq4A:
-      "Dein Chat bleibt auf deinem Gerät. Für die Auswertung gehen nur anonymisierte Auszüge an die Cloud-KI (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit.",
+      "Dein Chat bleibt auf deinem Gerät. Für die Auswertung gehen nur anonymisierte Auszüge an die Cloud-KI (Namen aller im Chat ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit.",
     faq5Q: "Ist es kostenlos?",
     faq5A:
       "Nein: Die Neujahrs-Auswertung gehört zu Pro ({price}/Monat) und Ultra. Die Chat-Statistiken bleiben kostenlos, ebenso die kostenlose Vorschau für die anderen KI-Fragen.",
@@ -2656,7 +2658,7 @@ export default {
       "Diagramme und Zahlen werden in deinem Browser berechnet. Nichts davon verlässt dein Gerät.",
     privacy3Title: "Anonymisiert für die KI",
     privacy3Text:
-      "Für die Auswertung gehen nur anonymisierte Auszüge an die Cloud-KI: Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+      "Für die Auswertung gehen nur anonymisierte Auszüge an die Cloud-KI: Namen aller im Chat ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
   },
   situationSameFight: {
     navLabel: "Immer der gleiche Streit?",
@@ -2745,7 +2747,7 @@ export default {
       "Die Statistiken und die KI auf dem Gerät laufen in deinem Browser. Nichts, was sie lesen, verlässt dein Gerät.",
     privacy3Title: "Anonymisiert für die Cloud",
     privacy3Text:
-      "Wenn du die Cloud-KI wählst, auch die kostenlose Vorschau, werden nur anonymisierte Auszüge gesendet: Namen ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
+      "Wenn du die Cloud-KI wählst, auch die kostenlose Vorschau, werden nur anonymisierte Auszüge gesendet: Namen aller im Chat ersetzt, Telefonnummern, E-Mails, Links und IBANs entfernt. Der KI-Anbieter trainiert nicht damit.",
     supportEyebrow: "Wenn es mehr ist als Streit",
     supportTitle: "Wenn dir Streit Angst macht",
     supportText:
@@ -2766,7 +2768,7 @@ export default {
       "Die Statistiken und die KI-Auswertung auf dem Gerät sind kostenlos und ohne Konto, ebenso die Rückfragen nach einer Auswertung auf dem Gerät. Ohne Abo kannst du außerdem eine kurze kostenlose Cloud-Vorschau ausprobieren, mit ein paar kostenlosen Coach-Antworten pro Tag. Die vollständige Cloud-Auswertung und mehr Cloud-Antworten pro Tag gehören zu Pro ({price}/Monat).",
     faq5Q: "Wird mein Chat hochgeladen?",
     faq5A:
-      "Nicht für die Statistiken und die KI auf dem Gerät: Sie laufen in deinem Browser, und nichts, was sie lesen, verlässt dein Gerät. Standardmäßig wird der Chat in diesem Browser gespeichert, damit du zurückkommen kannst; du kannst dich dagegen entscheiden oder ihn jederzeit vergessen. Wenn du die Cloud-KI wählst, werden nur anonymisierte Auszüge gesendet (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit. Bevor du startest, kannst du genau sehen, was gesendet würde.",
+      "Nicht für die Statistiken und die KI auf dem Gerät: Sie laufen in deinem Browser, und nichts, was sie lesen, verlässt dein Gerät. Standardmäßig wird der Chat in diesem Browser gespeichert, damit du zurückkommen kannst; du kannst dich dagegen entscheiden oder ihn jederzeit vergessen. Wenn du die Cloud-KI wählst, werden nur anonymisierte Auszüge gesendet (Namen aller im Chat ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und unser KI-Anbieter trainiert nicht damit. Bevor du startest, kannst du genau sehen, was gesendet würde.",
     faq6Q: "Funktioniert das auch bei Streit mit Freunden oder Familie?",
     faq6A:
       "Ja. Jeder WhatsApp-Chat, den du exportierst, funktioniert: mit Partner oder Partnerin, Freunden, Eltern oder Geschwistern, auch Gruppenchats. Die KI beschreibt, wie die Leute darin miteinander reden, wer auch immer sie sind.",
@@ -2933,7 +2935,7 @@ export default {
       "Standardmäßig wird dein Chat nur auf diesem Gerät gespeichert, damit du ohne neuen Upload zurückkommen kannst. Mit „Nicht behalten“ machst du das rückgängig, und vergessen kannst du ihn jederzeit.",
     privacy3Title: "KI zu deinen Bedingungen",
     privacy3Text:
-      "Mit der KI auf deinem Gerät verlässt dein Chat das Gerät nicht. Die kostenlose Cloud-Vorschau sendet nur anonymisierte Auszüge (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und der KI-Anbieter trainiert nicht damit.",
+      "Mit der KI auf deinem Gerät verlässt dein Chat das Gerät nicht. Die kostenlose Cloud-Vorschau sendet nur anonymisierte Auszüge (Namen aller im Chat ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt), und der KI-Anbieter trainiert nicht damit.",
     stepsTitle: "So prüfst du deinen Chat",
     step1Title: "Chat exportieren",
     step1Text:
@@ -2957,7 +2959,7 @@ export default {
       "Die erste Nachricht des Chats und jede Nachricht nach mindestens sechs Stunden ohne Nachrichten. Die Antwortzeit ist der Durchschnitt, wie lange jemand braucht, um jemand anderem zu antworten. Gezählt werden Antworten innerhalb eines Tages.",
     faq4Q: "Wird mein Chat hochgeladen?",
     faq4A:
-      "Nicht für die Zahlen: Die werden in deinem Browser gezählt. Dein Chat wird standardmäßig nur auf diesem Gerät gespeichert, und das kannst du rückgängig machen. Wenn du die KI fragst, bleibt mit der KI auf deinem Gerät alles auf deinem Gerät, und die kostenlose Cloud-Vorschau sendet nur anonymisierte Auszüge (Namen ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt). Der KI-Anbieter trainiert nicht damit.",
+      "Nicht für die Zahlen: Die werden in deinem Browser gezählt. Dein Chat wird standardmäßig nur auf diesem Gerät gespeichert, und das kannst du rückgängig machen. Wenn du die KI fragst, bleibt mit der KI auf deinem Gerät alles auf deinem Gerät, und die kostenlose Cloud-Vorschau sendet nur anonymisierte Auszüge (Namen aller im Chat ersetzt; Telefonnummern, E-Mails, Links und IBANs entfernt). Der KI-Anbieter trainiert nicht damit.",
     faq5Q: "Funktioniert das auch mit Freunden, Familie und Gruppenchats?",
     faq5A:
       "Ja, mit jedem WhatsApp-Chat, den du exportieren kannst. In einer Gruppe bekommt jede Person ihren eigenen Anteil an begonnenen Gesprächen und ihre eigene Antwortzeit.",
@@ -3138,7 +3140,7 @@ export default {
       "Die KI auf dem Gerät läuft in deinem Browser. Dein Chat verlässt dein Gerät nicht.",
     aiCard2Title: "Oder eine kostenlose Cloud-Vorschau",
     aiCard2Text:
-      "Gesendet werden nur anonymisierte Auszüge: Namen werden ersetzt, Telefonnummern, E-Mail-Adressen, Links und Kontonummern (IBAN) entfernt. Der KI-Anbieter trainiert nicht damit.",
+      "Gesendet werden nur anonymisierte Auszüge: Die Namen aller im Chat werden ersetzt, Telefonnummern, E-Mail-Adressen, Links und Kontonummern (IBAN) entfernt. Der KI-Anbieter trainiert nicht damit.",
     aiCard3Title: "Da, wenn du wiederkommst",
     aiCard3Text:
       "Dein Chat wird auf diesem Gerät gespeichert, damit du ihn später ohne neuen Upload wieder öffnen kannst. Wähle „Nicht behalten“, wenn du das nicht möchtest.",
@@ -3156,7 +3158,7 @@ export default {
       "Diese Seite zeigt Durchschnitte für den ganzen Chat und wann die längsten Funkstillen waren. Wie sich die Zahl der Nachrichten über die Zeit verändert hat, zeigt die vollständige Analyse: Ihr Zeitstrahl zeigt deine Nachrichten Tag für Tag, von der ersten bis zur letzten.",
     faq4Q: "Wird mein Chat irgendwo hochgeladen?",
     faq4A:
-      "Nein. Die Zahlen auf dieser Seite werden in deinem Browser berechnet, auf deinem Gerät. Der Chat wird auf diesem Gerät gespeichert, damit du ihn später wieder öffnen kannst. Du kannst jederzeit festlegen, dass er nicht behalten wird, oder ihn vergessen. Nur wenn du die Cloud-KI wählst, auch ihre kostenlose Vorschau, werden anonymisierte Auszüge gesendet: Namen ersetzt, Telefonnummern, E-Mail-Adressen, Links und Kontonummern (IBAN) entfernt. Der KI-Anbieter trainiert nicht damit.",
+      "Nein. Die Zahlen auf dieser Seite werden in deinem Browser berechnet, auf deinem Gerät. Der Chat wird auf diesem Gerät gespeichert, damit du ihn später wieder öffnen kannst. Du kannst jederzeit festlegen, dass er nicht behalten wird, oder ihn vergessen. Nur wenn du die Cloud-KI wählst, auch ihre kostenlose Vorschau, werden anonymisierte Auszüge gesendet: Namen aller im Chat ersetzt, Telefonnummern, E-Mail-Adressen, Links und Kontonummern (IBAN) entfernt. Der KI-Anbieter trainiert nicht damit.",
     faq5Q: "Soll ich der Person die Zahlen zeigen?",
     faq5A:
       "Wir würden eher damit anfangen, wie es dir geht. Statistiken klingen schnell nach Vorwurf, ein einfaches „Ich vermisse unsere Gespräche, ist alles okay?“ lädt dagegen zu einer ehrlichen Antwort ein.",

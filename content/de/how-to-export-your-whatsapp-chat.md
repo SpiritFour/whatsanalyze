@@ -67,7 +67,7 @@ Die Mac-App funktioniert wie das iPhone: Klicke auf den Namen des Kontakts oder 
 
 ## [Den Chat mit KI analysieren]{#ai}
 
-Du willst wissen, was der Chat über euch beide sagt, nicht nur, was drinsteht? Die [WhatsApp Chat Analyse mit KI](/de/tools/ai-chat-analyzer/) liest den Export und beantwortet Fragen wie: Wer gibt sich mehr Mühe? Steht die Person auf dich? Dein Browser anonymisiert den Chat, bevor eine KI ihn sieht: Aus Namen werden „Person A“ und „Person B“, Telefonnummern, E-Mails und Links werden entfernt. Die Vorschau ist kostenlos.
+Du willst wissen, was der Chat über euch beide sagt, nicht nur, was drinsteht? Die [WhatsApp Chat Analyse mit KI](/de/tools/ai-chat-analyzer/) liest den Export und beantwortet Fragen wie: Wer gibt sich mehr Mühe? Steht die Person auf dich? Dein Browser anonymisiert den Chat, bevor eine KI ihn sieht: Aus den Namen aller im Chat werden „Person A“ und „Person B“, Telefonnummern, E-Mails und Links werden entfernt. Die Vorschau ist kostenlos.
 
 ## [WhatsApp-Chat als PDF exportieren]{#pdf}
 

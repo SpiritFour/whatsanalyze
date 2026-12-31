@@ -3,7 +3,7 @@ export default {
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
     aboutDescription:
-      "Qui fait WhatsAnalyze : un groupe d'amis d'université qui a créé un analyseur de conversations qui garde votre chat sur votre appareil.",
+      "Qui fait WhatsAnalyze : un groupe d'amis d'université qui a créé un analyseur de conversations qui lit votre chat sur votre appareil.",
     homeTitle: "WhatsAnalyze - L'analyseur de conversations WhatsApp",
     homeDescription:
       "L'analyseur WhatsApp le plus populaire. Découvrez les statistiques de vos conversations et exportez votre chat en PDF sans envoyer vos données.",
@@ -91,7 +91,7 @@ export default {
     nextEyebrow: "Étape suivante",
     nextTitle: "Ouvrez votre export ici même",
     nextText:
-      "Déposez ci-dessous le fichier .zip ou .txt. Il est lu dans votre navigateur, pas envoyé. Choisissez ensuite ce que vous voulez voir.",
+      "Déposez ci-dessous le fichier .zip ou .txt. Il est lu dans votre navigateur et reste sur votre appareil, sauf si vous interrogez l'IA dans le cloud ou partagez la conversation. Choisissez ensuite ce que vous voulez voir.",
     cardOpen: "Ouvrir",
     cardContinue: "Continuer avec cette discussion",
     cardStatsTitle: "Statistiques de la discussion",
@@ -239,7 +239,7 @@ export default {
       people: "personnes",
       badge: "Aperçu gratuit · {count} premiers messages",
       footer:
-        "Créé dans votre navigateur avec WhatsAnalyze. Votre discussion n'a jamais été envoyée.",
+        "Créé dans votre navigateur avec WhatsAnalyze. Votre discussion n'a pas été envoyée pour cela.",
     },
     outro: {
       title: "C'était l'aperçu",
@@ -262,7 +262,7 @@ export default {
       wrappedText:
         "Votre année en discussion, en story à partager avec ceux qui y étaient.",
       privacy:
-        "Chez WhatsAnalyze, tout fonctionne dans votre navigateur. Vos discussions ne sont jamais envoyées.",
+        "Ce PDF a été créé dans votre navigateur. Votre discussion n'a pas été envoyée pour cela.",
     },
     design: {
       pro: "Pro",
@@ -648,7 +648,7 @@ export default {
   faqWhatsapp: "FAQ sur les chats WhatsApp",
   privacyFAQTitle: "Mes données de chat sont-elles vraiment privées ?",
   privacyFAQContent:
-    "Oui. Les statistiques sont calculées dans votre navigateur, et votre conversation est enregistrée uniquement sur cet appareil pour que vous puissiez y revenir. Elle n’est jamais stockée sur nos serveurs. Seules deux choses quittent votre appareil, et seulement si vous le choisissez : l’IA dans le cloud reçoit un extrait anonymisé (noms remplacés, numéros de téléphone, e-mails et liens retirés), et un lien de partage conserve une copie chiffrée des résultats, jamais la conversation elle-même. Vous pouvez oublier les conversations enregistrées à tout moment et inspecter le code source ouvert sur GitHub.",
+    "Oui. Les statistiques sont calculées dans votre navigateur, et votre conversation est enregistrée uniquement sur cet appareil pour que vous puissiez y revenir. Elle n’est jamais stockée sur nos serveurs. Seules deux choses quittent votre appareil, et seulement si vous le choisissez : l’IA dans le cloud reçoit un extrait anonymisé (noms des participants remplacés, numéros de téléphone, e-mails et liens retirés), et un lien de partage conserve une copie chiffrée des résultats, jamais la conversation elle-même. Vous pouvez oublier les conversations enregistrées à tout moment et inspecter le code source ouvert sur GitHub.",
   howToExport: "Comment exporter votre chat WhatsApp",
   howToExportLong:
     "          Tout le monde peut facilement exporter son chat WhatsApp ou son chat de groupe. Ouvrir\n          WhatsApp sur l'appareil avec lequel vous êtes actuellement connecté > Cliquee sur le\n          chat > Allez dans les paramètres des chats > Faites défiler vers le bas et appuyez sur Exporter le chat. >\n          Choisir d'exporter avec ou sans support.",
@@ -921,14 +921,14 @@ export default {
   shareLinkTooLarge:
     "Cette analyse est trop grande pour être partagée par lien. Vous pouvez toujours partager les graphiques en images.",
   shareLinkInviteText:
-    "Regarde à quoi ressemble notre conversation ! Analyse la tienne aussi — elle ne quitte jamais ton téléphone.",
+    "Regarde à quoi ressemble notre conversation ! Analyse la tienne aussi — elle est lue directement sur ton téléphone.",
   sharedHighlightsLoading: "Ouverture de l'analyse partagée…",
   sharedHighlightsMissing: "Cette analyse n'est pas disponible",
   sharedHighlightsErrorText:
     "Le lien est peut-être incomplet ou l'analyse a été supprimée.",
   sharedHighlightsCtaTitle: "Curieux de votre propre conversation ?",
   sharedHighlightsCtaText:
-    "Analysez-la directement dans votre navigateur. Vos messages ne sont jamais envoyés.",
+    "Analysez-la directement dans votre navigateur. Vos messages restent sur votre appareil, sauf si vous interrogez l'IA dans le cloud ou les partagez.",
   sharedHighlightsCtaButton: "Analyser ma conversation",
   socialCardOverviewKicker: "Notre conversation",
   socialCardOverviewTitle: "Toute l'histoire en chiffres",
@@ -995,17 +995,17 @@ export default {
     headerTools: "Outils",
     seoTitle: "Outils et utilitaires WhatsApp – WhatsAnalyze",
     seoDescription:
-      "Découvrez des outils WhatsApp individuels, rapides et 100 % confidentiels. Du suivi de l'inactivité au comptage des messages et temps de réponse, directement dans votre navigateur.",
+      "Découvrez des outils WhatsApp individuels et rapides. Du suivi de l'inactivité au comptage des messages et temps de réponse : dans votre navigateur, IA dans le cloud en option.",
     ogTitle: "Outils et utilitaires WhatsApp – WhatsAnalyze",
     ogDescription:
       "Outils dédiés pour WhatsApp. Découvrez qui a envoyé le dernier message et analysez les temps de pause sans téléversement.",
     heroEyebrow: "Outils et utilitaires WhatsApp",
     heroTitle: "Des outils ciblés pour vos conversations WhatsApp",
     heroSubtitle:
-      "Des utilitaires rapides et ciblés exécutés dans votre navigateur. Obtenez des réponses précises sur vos échanges sans aucun envoi vers un serveur et en toute confidentialité.",
+      "Des outils rapides et ciblés qui lisent votre conversation dans votre navigateur. Obtenez des réponses précises sur vos échanges. Seule l'IA dans le cloud, si vous l'interrogez, reçoit des extraits.",
     heroCta: "Ouvrir le suivi d'inactivité",
     heroNote:
-      "100 % dans le navigateur · Aucun envoi sur serveur · Gratuit et open source",
+      "Statistiques dans le navigateur · IA dans le cloud en option · Gratuit et open source",
     heroCardBadge: "Outil disponible",
     heroCardTitle: "Qui a envoyé le dernier message ?",
     heroCardDesc:
@@ -1050,10 +1050,10 @@ export default {
     sectionPillarsTitle:
       "Pourquoi les outils locaux sans serveur sont essentiels",
     sectionPillarsText:
-      "Vos échanges personnels sont intimes. C'est pourquoi nous ne transmettons aucune donnée sur des réseaux externes.",
+      "Vos échanges personnels sont intimes. C'est pourquoi votre conversation reste sur votre appareil, sauf si vous interrogez l'IA dans le cloud ou la partagez.",
     pillar1Title: "100 % privé dans le navigateur",
     pillar1Text:
-      "Aucun texte de message, horodatage ou fichier média n'est envoyé vers un serveur. Tout est calculé sur votre appareil.",
+      "Les statistiques et les PDF sont créés sur votre appareil. Des extraits de la conversation ne sont envoyés que si vous interrogez l'IA dans le cloud.",
     pillar2Title: "Zéro configuration, résultats instantanés",
     pillar2Text:
       "Aucun compte requis, aucune application à installer. Déposez simplement votre fichier exporté.",
@@ -1108,7 +1108,7 @@ export default {
     wrappedNav: "Wrapped — Le chat en story",
     heroEyebrow: "Analyseur de chat WhatsApp",
     heroSubtitle:
-      "Voyez qui écrit le plus, quand et à quel sujet. Votre conversation est lue dans votre navigateur, jamais envoyée.",
+      "Voyez qui écrit le plus, quand et à quel sujet. Votre conversation est lue dans votre navigateur et reste sur votre appareil, sauf si vous interrogez l'IA dans le cloud ou la partagez.",
     resultsEyebrow: "Votre conversation",
     resultsTitle: "Votre analyse",
     sampleResultsTitle: "Analyse de la conversation d’exemple",
@@ -1357,7 +1357,8 @@ export default {
     pickTitle: "Choisissez le fichier de la conversation",
     pickText: "Le fichier que vous venez d’enregistrer.",
     stepsAgain: "Revoir les étapes",
-    privacy: "Lu dans votre navigateur. Rien n’est envoyé.",
+    privacy:
+      "Lu dans votre navigateur. Votre conversation reste sur votre appareil, sauf si vous interrogez l'IA dans le cloud ou la partagez.",
     reading: "Lecture de {count} messages…",
     read: "{count} messages lus",
   },
@@ -1473,7 +1474,7 @@ export default {
     offerNote: "Enregistrée sur cet appareil · sans nouvel import",
     panelTitle: "Enregistré sur cet appareil",
     panelIntro:
-      "Vos conversations restent dans ce navigateur pour que vous puissiez y revenir sans les importer à nouveau. Elles ne quittent jamais cet appareil et ne sont jamais stockées sur nos serveurs.",
+      "Vos conversations restent dans ce navigateur pour que vous puissiez y revenir sans les importer à nouveau. Elles restent sur cet appareil, sauf si vous interrogez l'IA dans le cloud ou les partagez, et ne sont jamais stockées sur nos serveurs.",
     panelShared:
       "Toute personne qui utilise ce navigateur peut les ouvrir. Sur un appareil partagé, oubliez-les quand vous avez terminé.",
     forgetThis: "Oublier cette conversation",
@@ -1612,7 +1613,7 @@ export default {
     faq6Q:
       "Dois-je retirer quelque chose avant d'utiliser l'IA dans le cloud ?",
     faq6A:
-      "Les noms, numéros de téléphone, e-mails, liens et numéros de compte (IBAN) sont remplacés automatiquement avant tout envoi. En revanche, les mots de passe, codes PIN et autres secrets écrits dans une conversation ne peuvent pas être détectés de façon fiable. Si votre conversation en contient, utilisez l'IA sur l'appareil, ou ouvrez d'abord « Voir exactement ce que recevrait l'IA dans le cloud » pour vérifier.",
+      "Les noms des participants, numéros de téléphone, e-mails, liens et numéros de compte (IBAN) sont remplacés automatiquement avant tout envoi. Les autres noms cités dans les messages restent. En revanche, les mots de passe, codes PIN et autres secrets écrits dans une conversation ne peuvent pas être détectés de façon fiable. Si votre conversation en contient, utilisez l'IA sur l'appareil, ou ouvrez d'abord « Voir exactement ce que recevrait l'IA dans le cloud » pour vérifier.",
     askTitle: "Personnalisez (facultatif)",
     askMeLabel: "Lequel est vous ?",
     askLabel: "Que voulez-vous savoir ?",
@@ -1633,7 +1634,7 @@ export default {
     askBackgroundPlaceholder:
       "p. ex. On s'est séparés en juillet, mais on se parle encore tous les jours.",
     askBackgroundNote:
-      "Ce que la conversation ne montre pas : ce que vous êtes l'un pour l'autre, ce qui s'est passé en dehors. Les noms, numéros et liens sont retirés, comme dans la conversation.",
+      "Ce que la conversation ne montre pas : ce que vous êtes l'un pour l'autre, ce qui s'est passé en dehors. Les noms des participants, numéros et liens sont retirés, comme dans la conversation.",
     progressKeepOpen:
       "Gardez cette page ouverte : changer d'app met l'IA en pause.",
     reportCoverage: "{total} messages, {from} – {to} · l'IA en a lu {read}",
@@ -1735,7 +1736,7 @@ export default {
       "L'aperçu lit une partie de cette discussion. La lecture complète en lit quatre fois plus.",
     lockedButton: "Débloquer le rapport complet",
     cloudConsent:
-      "Les noms, numéros de téléphone, e-mails et liens sont remplacés avant l'envoi. Nous ne conservons pas votre conversation et le fournisseur ne s'en sert pas pour l'entraînement.",
+      "Les noms des participants, numéros de téléphone, e-mails et liens sont remplacés avant l'envoi. Les autres noms cités dans les messages restent. Nous ne conservons pas votre conversation et le fournisseur ne s'en sert pas pour l'entraînement.",
     cloudConsentKnown:
       "Ce que les lectures précédentes de cette conversation ont trouvé est envoyé avec, anonymisé de la même façon. Vous pouvez en retirer chaque élément dans « Vos conversations ».",
     builtOn:
@@ -1871,7 +1872,7 @@ export default {
     coachRead: "{messages} messages lus dans {conversations} conversations",
     coachSeeSent: "voir ce qui a été envoyé",
     coachSentNote:
-      "Ta question et ces extraits ont été envoyés à OpenAI pour y répondre. Les noms ont d'abord été remplacés sur ton appareil ; le remplacement peut manquer des surnoms ou des noms écrits autrement.",
+      "Ta question et ces extraits ont été envoyés à OpenAI pour y répondre. Les noms des participants ont d'abord été remplacés sur ton appareil. Les autres noms restent, et le remplacement peut manquer des surnoms ou des noms écrits autrement.",
     coachSentQuestion: "Ta question, telle qu'elle a été envoyée :",
     coachSentExcerpts: "Extraits choisis pour cette question :",
     coachSentSample: "L'échantillon envoyé avec chaque question :",
@@ -1990,7 +1991,7 @@ export default {
       "Votre conversation est lue dans votre navigateur. Une IA ne voit jamais qu'un court résumé anonymisé.",
     how1Title: "Anonymisé sur votre appareil",
     how1Text:
-      "Avant qu'une IA ne voie votre conversation, les noms deviennent « Person A », « Person B », et les numéros de téléphone, e-mails et liens sont supprimés. Les vrais noms ne réapparaissent que sur votre écran.",
+      "Avant qu'une IA ne voie votre conversation, les noms des participants deviennent « Person A », « Person B », et les numéros de téléphone, e-mails et liens sont supprimés. Les vrais noms ne réapparaissent que sur votre écran.",
     how2Title: "Vous choisissez l'IA",
     how2Text:
       "Faites tourner un modèle ouvert compact directement dans votre navigateur, ou un modèle cloud de premier plan pour l'analyse la plus fine.",
@@ -2015,7 +2016,7 @@ export default {
       "Oui. L'IA dans le cloud vous offre un aperçu gratuit sans compte : le résumé, la réponse à votre question et un premier aperçu de chaque section. Le rapport complet dans le cloud fait partie de l'abonnement WhatsAnalyze. Le mode sur votre appareil est entièrement gratuit et sans compte : un petit modèle d'IA se télécharge une fois dans votre navigateur et analyse la conversation localement, sur les appareils capables de le faire tourner.",
     faq2Q: "Ma conversation est-elle envoyée quand j'utilise l'IA ?",
     faq2A:
-      "Avec l'IA sur votre appareil, rien n'est envoyé. Avec l'IA dans le cloud, seuls des extraits anonymisés le sont : votre navigateur remplace d'abord les noms par des repères et supprime numéros, e-mails et liens, et vous pouvez voir exactement ce qui est envoyé avant de commencer. Nous ne le conservons pas et notre fournisseur d'IA ne s'en sert pas pour l'entraînement.",
+      "Avec l'IA sur votre appareil, rien n'est envoyé. Avec l'IA dans le cloud, seuls des extraits anonymisés le sont : votre navigateur remplace d'abord les noms des participants par des repères et supprime numéros, e-mails et liens, et vous pouvez voir exactement ce qui est envoyé avant de commencer. Nous ne le conservons pas et notre fournisseur d'IA ne s'en sert pas pour l'entraînement.",
     faq3Q: "Quels modèles d'IA utilisez-vous ?",
     faq3A:
       "Sur votre appareil : un petit modèle ouvert qui tourne dans votre navigateur via WebGPU — Qwen 3.5 (2B) sur ordinateur, Llama 3.2 (1B) sur téléphone. Dans le cloud : un modèle récent d'Anthropic (Claude) ou d'OpenAI (GPT), celui qui donne les meilleurs résultats du moment.",
@@ -2027,7 +2028,7 @@ export default {
       "Elle a besoin de WebGPU et d'environ 1 Go de mémoire libre pour le modèle d'IA. Les iPhone récents (iOS 26 ou plus) et la plupart des téléphones Android récents avec Chrome en sont capables, les appareils plus anciens non ; fermer d'autres applications aide. L'IA dans le cloud fonctionne partout.",
     faq7Q: "Puis-je analyser une conversation WhatsApp avec ChatGPT ?",
     faq7A:
-      "Vous pouvez coller ou importer une conversation exportée dans ChatGPT ou un autre chatbot, mais il la reçoit alors telle quelle : avec les vrais noms, les numéros de téléphone et tout le reste. WhatsAnalyze est fait pour exactement cela. Votre navigateur remplace noms, numéros, e-mails et liens avant qu'une IA ne voie la conversation, l'IA dans le cloud lit jusqu'à environ 10 000 messages d'un coup, et la réponse arrive sous forme de rapport sur l'ambiance, le rôle de chacun, votre façon d'échanger et ce qui revient. Ou gardez tout sur votre appareil avec l'IA locale.",
+      "Vous pouvez coller ou importer une conversation exportée dans ChatGPT ou un autre chatbot, mais il la reçoit alors telle quelle : avec les vrais noms, les numéros de téléphone et tout le reste. WhatsAnalyze est fait pour exactement cela. Votre navigateur remplace les noms des participants, numéros, e-mails et liens avant qu'une IA ne voie la conversation, l'IA dans le cloud lit jusqu'à environ 10 000 messages d'un coup, et la réponse arrive sous forme de rapport sur l'ambiance, le rôle de chacun, votre façon d'échanger et ce qui revient. Ou gardez tout sur votre appareil avec l'IA locale.",
     faq8Q: "Comment fonctionne l'analyse de conversation par IA ?",
     faq8A:
       "Exportez la conversation dans WhatsApp (« Sans médias » suffit) et déposez ici le fichier .zip ou .txt. Votre navigateur le lit et l'anonymise. Choisissez une question, par exemple si vous lui plaisez ou qui fait le plus d'efforts, et où l'IA tourne : anonymisée dans le cloud, prête en 30 secondes environ, ou sur votre propre appareil. L'IA lit alors la conversation et rédige un rapport : un résumé, l'ambiance, le rôle de chacun, votre façon d'échanger, vos sujets récurrents et la réponse à votre question.",
@@ -2244,7 +2245,7 @@ export default {
       "Oui. Les sept questions conviennent à toute conversation : un partenaire, un meilleur ami, un parent, un frère ou une sœur, et aussi les groupes.",
     faq4Q: "Ma conversation est-elle envoyée en ligne ?",
     faq4A:
-      "Ton chat reste sur ton appareil. Pour la lecture, seuls des extraits anonymisés sont envoyés à l'IA dans le cloud (noms remplacés ; numéros, e-mails, liens et IBAN supprimés), et notre fournisseur d'IA ne s'en sert pas pour l'entraînement.",
+      "Ton chat reste sur ton appareil. Pour la lecture, seuls des extraits anonymisés sont envoyés à l'IA dans le cloud (noms des participants remplacés ; numéros, e-mails, liens et IBAN supprimés), et notre fournisseur d'IA ne s'en sert pas pour l'entraînement.",
     faq5Q: "Est-ce gratuit ?",
     faq5A:
       "Non : la lecture du Nouvel An fait partie de Pro ({price}/mois) et d'Ultra. Les statistiques du chat restent gratuites, tout comme l'aperçu gratuit pour les autres questions à l'IA.",
@@ -2259,7 +2260,7 @@ export default {
       "Les graphiques et les chiffres sont calculés dans ton navigateur. Rien de ce qu'ils lisent ne quitte ton appareil.",
     privacy3Title: "Anonymisé pour l'IA",
     privacy3Text:
-      "Pour la lecture, seuls des extraits anonymisés partent vers l'IA dans le cloud : noms remplacés ; numéros, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
+      "Pour la lecture, seuls des extraits anonymisés partent vers l'IA dans le cloud : noms des participants remplacés ; numéros, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
   },
   situationSameFight: {
     navLabel: "Toujours la même dispute ?",
@@ -2349,7 +2350,7 @@ export default {
       "Les statistiques et l'IA sur l'appareil fonctionnent dans votre navigateur. Rien de ce qu'elles lisent ne quitte votre appareil.",
     privacy3Title: "Anonymisée pour le cloud",
     privacy3Text:
-      "Si vous choisissez l'IA dans le cloud, aperçu gratuit compris, seuls des extraits anonymisés sont envoyés : noms remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
+      "Si vous choisissez l'IA dans le cloud, aperçu gratuit compris, seuls des extraits anonymisés sont envoyés : noms des participants remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés. Le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
     supportEyebrow: "Quand c'est plus qu'une dispute",
     supportTitle: "Si les disputes vous font peur",
     supportText:
@@ -2370,7 +2371,7 @@ export default {
       "Les statistiques et l'analyse IA sur l'appareil sont gratuites et sans compte, tout comme les questions de suivi après une analyse sur l'appareil. Sans abonnement, vous pouvez aussi essayer un court aperçu gratuit dans le cloud, avec quelques réponses gratuites du coach par jour. L'analyse complète dans le cloud et plus de réponses dans le cloud chaque jour font partie de Pro ({price}/mois).",
     faq5Q: "Ma conversation est-elle envoyée ?",
     faq5A:
-      "Pas pour les statistiques ni pour l'IA sur l'appareil : elles fonctionnent dans votre navigateur et rien de ce qu'elles lisent ne quitte votre appareil. Par défaut, la conversation est conservée dans ce navigateur pour que vous puissiez y revenir ; vous pouvez choisir de ne pas la garder, ou l'oublier à tout moment. Si vous choisissez l'IA dans le cloud, seuls des extraits anonymisés sont envoyés (noms remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés), et notre fournisseur d'IA ne s'en sert pas pour l'entraînement. Avant de commencer, vous pouvez voir exactement ce qui serait envoyé.",
+      "Pas pour les statistiques ni pour l'IA sur l'appareil : elles fonctionnent dans votre navigateur et rien de ce qu'elles lisent ne quitte votre appareil. Par défaut, la conversation est conservée dans ce navigateur pour que vous puissiez y revenir ; vous pouvez choisir de ne pas la garder, ou l'oublier à tout moment. Si vous choisissez l'IA dans le cloud, seuls des extraits anonymisés sont envoyés (noms des participants remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés), et notre fournisseur d'IA ne s'en sert pas pour l'entraînement. Avant de commencer, vous pouvez voir exactement ce qui serait envoyé.",
     faq6Q: "Ça marche aussi pour les disputes entre amis ou en famille ?",
     faq6A:
       "Oui. N'importe quelle conversation WhatsApp exportée fonctionne, avec votre partenaire, un ami, vos parents ou vos frères et sœurs, et aussi les groupes. L'IA décrit comment les personnes qui y participent se parlent, quelles qu'elles soient.",
@@ -2558,7 +2559,7 @@ export default {
     row5Them: "Connexion par e-mail avec un code à 6 chiffres",
     row6Label: "Anonymisée avant l'IA",
     row6Us:
-      "Oui : noms, numéros, e-mails et liens sont remplacés sur votre appareil",
+      "Oui : les noms des participants, numéros, e-mails et liens sont remplacés sur votre appareil",
     row6Them: "Non mentionné dans sa politique de confidentialité",
     sourceLead:
       "D'après les propres pages de What Brandon Thinks, lues le {date} :",
@@ -2583,7 +2584,7 @@ export default {
     safeUs1:
       "Votre conversation est lue dans votre navigateur. Les statistiques et l'IA sur l'appareil n'envoient rien nulle part.",
     safeUs2:
-      "Pour l'IA dans le cloud, votre navigateur transforme d'abord les noms en « Person A » et « Person B » et retire numéros, e-mails, liens et IBAN. Vous voyez exactement ce qui est envoyé avant de commencer.",
+      "Pour l'IA dans le cloud, votre navigateur transforme d'abord les noms des participants en « Person A » et « Person B » et retire numéros, e-mails, liens et IBAN. Vous voyez exactement ce qui est envoyé avant de commencer.",
     safeUs3:
       "Nous ne conservons pas votre conversation, et notre fournisseur d'IA (Anthropic ou OpenAI) ne s'en sert pas pour l'entraînement.",
     safeUs4:
@@ -2627,7 +2628,7 @@ export default {
       "Le modèle d'IA gratuit se télécharge une fois et tourne dans votre navigateur. Votre conversation est lue en mémoire et rien n'est envoyé.",
     pillar2Title: "Anonymisée pour le cloud",
     pillar2Text:
-      "Si vous choisissez l'IA cloud, les noms deviennent « Personne A » et « Personne B » et les numéros, e-mails et liens sont retirés d'abord. Les noms ne sont rétablis que sur votre appareil.",
+      "Si vous choisissez l'IA cloud, les noms des participants deviennent « Personne A » et « Personne B » et les numéros, e-mails et liens sont retirés d'abord. Les noms ne sont rétablis que sur votre appareil.",
     pillar3Title: "Seulement sur votre appareil",
     pillar3Text:
       "Votre conversation est enregistrée dans votre navigateur pour que vous puissiez y revenir, jamais sur nos serveurs, et nous n'entraînons aucun modèle avec. Oubliez-la d'un geste quand vous voulez.",
@@ -2899,7 +2900,7 @@ export default {
       "Par défaut, votre discussion est enregistrée uniquement sur cet appareil, pour que vous puissiez y revenir sans nouvel import. Touchez « Ne pas garder » pour annuler, ou oubliez-la quand vous voulez.",
     privacy3Title: "L'IA, selon vos choix",
     privacy3Text:
-      "Avec l'IA sur l'appareil, votre discussion ne quitte jamais votre appareil. L'aperçu cloud gratuit n'envoie que des extraits anonymisés (noms remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés), et le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
+      "Avec l'IA sur l'appareil, votre discussion ne quitte jamais votre appareil. L'aperçu cloud gratuit n'envoie que des extraits anonymisés (noms des participants remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés), et le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
     stepsTitle: "Comment vérifier votre discussion",
     step1Title: "Exportez la discussion",
     step1Text:
@@ -2924,7 +2925,7 @@ export default {
       "Le premier message de la discussion, et chaque message envoyé après au moins six heures sans aucun message. Le temps de réponse est la moyenne du temps que met chaque personne à répondre à quelqu'un d'autre, en comptant les réponses arrivées en moins de 24 heures.",
     faq4Q: "Ma discussion est-elle envoyée quelque part ?",
     faq4A:
-      "Pas pour les chiffres : ils sont calculés dans votre navigateur. Par défaut, votre discussion est enregistrée uniquement sur cet appareil, et vous pouvez annuler cela. Si vous interrogez l'IA, avec l'IA sur l'appareil tout reste sur votre appareil, et l'aperçu cloud gratuit n'envoie que des extraits anonymisés (noms remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés). Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
+      "Pas pour les chiffres : ils sont calculés dans votre navigateur. Par défaut, votre discussion est enregistrée uniquement sur cet appareil, et vous pouvez annuler cela. Si vous interrogez l'IA, avec l'IA sur l'appareil tout reste sur votre appareil, et l'aperçu cloud gratuit n'envoie que des extraits anonymisés (noms des participants remplacés ; numéros de téléphone, e-mails, liens et IBAN supprimés). Le fournisseur d'IA ne s'en sert pas pour l'entraînement.",
     faq5Q: "Ça marche avec les amis, la famille et les groupes ?",
     faq5A:
       "Oui, avec toute discussion WhatsApp que vous pouvez exporter. Dans un groupe, chaque personne a sa propre part de conversations lancées et son propre temps de réponse.",
@@ -3103,7 +3104,7 @@ export default {
       "L'IA sur l'appareil fonctionne dans votre navigateur. Votre conversation ne quitte pas votre appareil.",
     aiCard2Title: "Ou un aperçu gratuit dans le cloud",
     aiCard2Text:
-      "Seuls des extraits anonymisés sont envoyés : les noms sont remplacés, et les numéros de téléphone, e-mails, liens et numéros de compte (IBAN) sont supprimés. Le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
+      "Seuls des extraits anonymisés sont envoyés : les noms des participants sont remplacés, et les numéros de téléphone, e-mails, liens et numéros de compte (IBAN) sont supprimés. Le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
     aiCard3Title: "Là quand vous revenez",
     aiCard3Text:
       "Votre conversation est enregistrée sur cet appareil, pour que vous puissiez la rouvrir plus tard sans nouvel import. Choisissez « Ne pas garder » si vous préférez.",
@@ -3120,7 +3121,7 @@ export default {
       "Cette page montre les moyennes sur toute la conversation, et quand ont eu lieu les plus longs silences. Pour voir comment le nombre de messages a évolué, ouvrez l'analyse complète : sa chronologie montre vos messages jour après jour, du premier au dernier.",
     faq4Q: "Ma conversation est-elle envoyée quelque part ?",
     faq4A:
-      "Non. Les chiffres de cette page sont calculés dans votre navigateur, sur votre appareil. La conversation est enregistrée sur cet appareil pour que vous puissiez la rouvrir plus tard, et vous pouvez choisir de ne pas la garder, ou l'oublier, à tout moment. Ce n'est que si vous choisissez l'IA dans le cloud, aperçu gratuit compris, que des extraits anonymisés sont envoyés : noms remplacés, numéros de téléphone, e-mails, liens et numéros de compte (IBAN) supprimés. Le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
+      "Non. Les chiffres de cette page sont calculés dans votre navigateur, sur votre appareil. La conversation est enregistrée sur cet appareil pour que vous puissiez la rouvrir plus tard, et vous pouvez choisir de ne pas la garder, ou l'oublier, à tout moment. Ce n'est que si vous choisissez l'IA dans le cloud, aperçu gratuit compris, que des extraits anonymisés sont envoyés : noms des participants remplacés, numéros de téléphone, e-mails, liens et numéros de compte (IBAN) supprimés. Le fournisseur d'IA ne s'en sert pas pour entraîner ses modèles.",
     faq5Q: "Dois-je montrer ces chiffres à l'autre personne ?",
     faq5A:
       "Nous vous suggérons plutôt de commencer par ce que vous ressentez. Les statistiques peuvent sonner comme un reproche, alors qu'un simple « Nos discussions me manquent, tout va bien ? » invite à une réponse sincère.",
