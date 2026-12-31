@@ -38,6 +38,30 @@ export async function findSubscription(
 }
 
 /**
+ * A login set up by hand to run `daysFromFirstUse` days: its end date is set
+ * the first time it is used, once. Stripe's documents never have the field.
+ */
+async function startOnFirstUse({
+  subscriptionId,
+  daysFromFirstUse: days,
+}: DocumentData): Promise<Date | undefined> {
+  if (!(days > 0)) return undefined;
+  const login = db
+    .collection("subscriptions")
+    .where("subscriptionId", "==", subscriptionId)
+    .limit(1);
+  return db.runTransaction(async (tx) => {
+    const doc = (await tx.get(login)).docs[0];
+    // Another request may have started it since.
+    const started = doc.get("expiresAt")?.toDate?.();
+    if (started) return started;
+    const expiresAt = new Date(Date.now() + days * 86_400_000);
+    tx.update(doc.ref, { expiresAt });
+    return expiresAt;
+  });
+}
+
+/**
  * Is this Stripe subscription paid up? Read from the Firestore mirror the
  * webhook keeps. Shared by the login below and every paid feature, so "is a
  * subscriber" means the same thing everywhere.
@@ -54,7 +78,7 @@ export async function lookupSubscription(
   }
 
   if (data.refunded) return { isValid: false, message: "refunded" };
-  const expiresAt = data.expiresAt?.toDate?.();
+  const expiresAt = data.expiresAt?.toDate?.() ?? (await startOnFirstUse(data));
 
   // A document without an expiry is one the webhook has not finished
   // writing. Reading through it threw, and the caller — a customer who just
