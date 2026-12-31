@@ -152,6 +152,7 @@ test("links the manifest that makes the app installable", async ({
     start_url: "/",
     scope: "/",
     display: "standalone",
+    background_color: "#f5f5f7",
   });
   expect(manifest.share_target).toMatchObject({
     action: "/pwa-results/?share-target=1",

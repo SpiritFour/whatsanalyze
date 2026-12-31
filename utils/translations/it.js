@@ -749,8 +749,32 @@ export default {
       "Non ha funzionato. Riprova o invia il tuo recesso via email a {email}. Vale allo stesso modo.",
     cancelNote:
       "Vuoi solo evitare il prossimo pagamento? Allora disdici l'abbonamento. Mantieni l'accesso fino alla fine del periodo pagato.",
-    cancelLink: "Vai al tuo abbonamento",
     infoLink: "Leggi le informazioni sul recesso",
+  },
+  cancellation: {
+    button: "Disdire i contratti qui",
+    title: "Disdire il contratto",
+    metaDescription:
+      "Disdici WhatsAnalyze Pro o Ultra online, senza accedere. Ricevi subito una conferma via email.",
+    contractLabel: "Quale contratto vuoi disdire?",
+    referenceLabel: "ID abbonamento (facoltativo)",
+    emailLabel: "Indirizzo email",
+    emailHint: "Meglio quello usato per pagare. Anche la conferma arriva lì.",
+    kindLabel: "Tipo di disdetta",
+    ordinary: "Disdetta ordinaria",
+    goodCause: "Disdetta straordinaria per giusta causa",
+    reasonLabel: "Motivo della disdetta",
+    endLabel: "Quando deve terminare il contratto?",
+    earliest: "Appena possibile",
+    onDate: "In una data precisa",
+    dateLabel: "Data",
+    confirm: "disdici ora",
+    doneTitle: "Abbiamo ricevuto la tua disdetta",
+    doneText:
+      "Ricevuta il {time}. Stiamo inviando la conferma con la data di fine a {email}.",
+    save: "Salva la disdetta",
+    error:
+      "Non ha funzionato. Riprova o invia la tua disdetta via email a {email}. Vale allo stesso modo.",
   },
   checkoutConsent: {
     missing: "Seleziona questa casella per continuare.",
@@ -1008,6 +1032,8 @@ export default {
     toolViewerTitle: "Lettore e ricerca nelle chat",
     toolViewerText:
       "Apri una chat esportata e leggila come nell'app. Cerca, filtra per persona o data e vai a qualsiasi giorno.",
+    previousTool: "Strumento precedente ({group})",
+    nextTool: "Strumento successivo ({group})",
     openTool: "Apri strumento",
     comingSoon: "In arrivo",
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",

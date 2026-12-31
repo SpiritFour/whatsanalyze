@@ -1118,8 +1118,33 @@ export default {
       "전송하지 못했어요. 다시 시도하거나 {email} 주소로 철회 의사를 메일로 보내주세요. 효력은 같아요.",
     cancelNote:
       "다음 결제만 막고 싶나요? 그렇다면 구독을 해지하세요. 결제한 기간이 끝날 때까지 이용할 수 있어요.",
-    cancelLink: "내 구독으로 이동",
     infoLink: "철회 안내 읽기",
+  },
+  cancellation: {
+    button: "여기서 계약 해지",
+    title: "계약 해지",
+    metaDescription:
+      "WhatsAnalyze Pro 또는 Ultra를 로그인 없이 온라인으로 해지하세요. 확인 메일을 바로 보내드려요.",
+    contractLabel: "어떤 계약을 해지할까요?",
+    referenceLabel: "구독 ID(선택)",
+    emailLabel: "이메일 주소",
+    emailHint:
+      "결제할 때 쓴 주소가 가장 좋아요. 확인 메일도 그 주소로 보내드려요.",
+    kindLabel: "해지 유형",
+    ordinary: "일반 해지",
+    goodCause: "중대한 사유로 인한 특별 해지",
+    reasonLabel: "해지 사유",
+    endLabel: "계약을 언제 끝낼까요?",
+    earliest: "가능한 한 빨리",
+    onDate: "날짜 지정",
+    dateLabel: "날짜",
+    confirm: "지금 해지하기",
+    doneTitle: "계약 해지가 접수되었어요",
+    doneText:
+      "접수 시각: {time}. 계약 종료일이 담긴 확인 메일을 {email} 주소로 보내드려요.",
+    save: "해지 내용 저장",
+    error:
+      "전송하지 못했어요. 다시 시도하거나 {email} 주소로 해지 의사를 메일로 보내주세요. 효력은 같아요.",
   },
   checkoutConsent: {
     missing: "계속하려면 이 칸에 체크해 주세요.",
@@ -1373,6 +1398,8 @@ export default {
     toolViewerTitle: "채팅 뷰어 및 검색",
     toolViewerText:
       "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
+    previousTool: "이전 도구 ({group})",
+    nextTool: "다음 도구 ({group})",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",

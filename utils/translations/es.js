@@ -1149,8 +1149,33 @@ export default {
       "No ha funcionado. Inténtalo de nuevo o envía tu desistimiento por correo a {email}. Es igual de válido.",
     cancelNote:
       "¿Solo quieres evitar el próximo cobro? Entonces cancela tu suscripción. Conservas el acceso hasta el final del periodo pagado.",
-    cancelLink: "Ir a tu suscripción",
     infoLink: "Leer la información sobre el desistimiento",
+  },
+  cancellation: {
+    button: "Cancelar contratos aquí",
+    title: "Cancelar tu contrato",
+    metaDescription:
+      "Cancela WhatsAnalyze Pro o Ultra en línea, sin iniciar sesión. Recibirás enseguida una confirmación por correo.",
+    contractLabel: "¿Qué contrato quieres cancelar?",
+    referenceLabel: "ID de suscripción (opcional)",
+    emailLabel: "Correo electrónico",
+    emailHint:
+      "Mejor el que usaste para pagar. La confirmación también se envía ahí.",
+    kindLabel: "Tipo de cancelación",
+    ordinary: "Cancelación ordinaria",
+    goodCause: "Cancelación extraordinaria por causa justificada",
+    reasonLabel: "Motivo de la cancelación",
+    endLabel: "¿Cuándo debe terminar el contrato?",
+    earliest: "Lo antes posible",
+    onDate: "En una fecha concreta",
+    dateLabel: "Fecha",
+    confirm: "cancelar ahora",
+    doneTitle: "Hemos recibido tu cancelación",
+    doneText:
+      "Recibida el {time}. Enviamos la confirmación con la fecha de fin a {email}.",
+    save: "Guardar cancelación",
+    error:
+      "No ha funcionado. Inténtalo de nuevo o envía tu cancelación por correo a {email}. Es igual de válida.",
   },
   checkoutConsent: {
     missing: "Marca esta casilla para continuar.",
@@ -1403,6 +1428,8 @@ export default {
     toolViewerTitle: "Visor y buscador de chats",
     toolViewerText:
       "Abre un chat exportado y léelo como en la app. Busca, filtra por persona o fecha y salta a cualquier día.",
+    previousTool: "Herramienta anterior ({group})",
+    nextTool: "Herramienta siguiente ({group})",
     openTool: "Abrir herramienta",
     comingSoon: "Próximamente",
     sectionPillarsEyebrow: "Privacidad por diseño",

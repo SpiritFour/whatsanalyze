@@ -118,6 +118,7 @@ export function subscriptionConfirmationMessage({
   ) as typeof d;
   const name = planName(d.plan);
   const terms = purchaseTerms(site);
+  const cancelUrl = `${site}/cancel/`;
   return {
     subject: `Subscription Confirmation - ${name}`,
     html: `<html><body>
@@ -133,13 +134,13 @@ export function subscriptionConfirmationMessage({
         <li>Renews on ${e.renewalDate} for ${e.renewalAmount} per month</li>
         <li>Subscription ID: ${e.subscriptionId}</li>
       </ul>
-      <p>You can cancel anytime, to the end of the period you paid for: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.</p>
+      <p>You can cancel anytime, to the end of the period you paid for: on <a href="${cancelUrl}">${cancelUrl}</a> without logging in, or in your account under "Manage Subscription".</p>
       <p>If you have any questions, just reply to this email.</p>
       <p>Best regards,<br/>WhatsAnalyze Team</p>
       <h3>Your contract</h3>
       ${terms.html}
     </body></html>`,
-    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining ${name}. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Plan: ${name}\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel anytime, to the end of the period you paid for: open your account and choose "Manage Subscription" to reach the Stripe Customer Portal.\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team\n\nYour contract\n\n${terms.text}`,
+    text: `Welcome, ${d.customerName}!\n\nYour subscription has been successfully created.\n\nThank you for joining ${name}. You now have access to all premium features, including WhatsApp Wrapped.\n\nOpen your account: ${d.loginUrl}\n\nYour billing details:\n- Plan: ${name}\n- Charged today: ${d.amountPaid}\n- Renews on ${d.renewalDate} for ${d.renewalAmount} per month\n- Subscription ID: ${d.subscriptionId}\n\nYou can cancel anytime, to the end of the period you paid for: on ${cancelUrl} without logging in, or in your account under "Manage Subscription".\n\nIf you have any questions, just reply to this email.\n\nBest regards,\nWhatsAnalyze Team\n\nYour contract\n\n${terms.text}`,
   };
 }
 

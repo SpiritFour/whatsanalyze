@@ -6,145 +6,25 @@
       :subtitle="t('toolsHub.heroSubtitle')"
     >
       <div class="tools-directory">
-        <!-- Group 0: situations, each leading to the tool that answers it -->
-        <div class="tools-group">
-          <div class="tools-group__header">
-            <span class="tools-group__tag">
-              <AppIcon
-                name="mdi-chat-processing-outline"
-                size="14"
-                class="mr-1"
-                color="#fb923c"
-              />
-              {{ t("toolsHub.situationsGroupTitle") }}
-            </span>
-          </div>
-
-          <div class="tools-showcase-grid tools-showcase-grid--4cols">
-            <NuxtLink
-              v-for="tool in situationTools"
-              :key="tool.title"
-              :to="tool.to"
-              class="tool-card"
-              @click="trackToolClick(tool.title)"
-            >
-              <div class="tool-card__header">
-                <div
-                  class="tool-card__icon-wrap"
-                  :style="{ background: tool.bg }"
-                >
-                  <AppIcon :name="tool.icon" :color="tool.color" size="22" />
-                </div>
-              </div>
-
-              <h3 class="tool-card__title">{{ tool.title }}</h3>
-              <p class="tool-card__desc">{{ tool.text }}</p>
-
-              <div class="tool-card__footer">
-                <span class="tool-card__action">
-                  {{ openTool }}
-                  <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
-                </span>
-              </div>
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Group 1: Chat Analytics & Metrics -->
-        <div class="tools-group">
-          <div class="tools-group__header">
-            <span class="tools-group__tag">
-              <AppIcon
-                name="mdi-chart-box-outline"
-                size="14"
-                class="mr-1"
-                color="#21a68d"
-              />
-              {{ t("toolsHub.analyticsGroupTitle") }}
-            </span>
-          </div>
-
-          <div class="tools-showcase-grid tools-showcase-grid--4cols">
-            <NuxtLink
-              v-for="tool in analyticsTools"
-              :key="tool.title"
-              :to="tool.to"
-              class="tool-card"
-              @click="trackToolClick(tool.title)"
-            >
-              <div class="tool-card__header">
-                <div
-                  class="tool-card__icon-wrap"
-                  :style="{ background: tool.bg }"
-                >
-                  <AppIcon :name="tool.icon" :color="tool.color" size="22" />
-                </div>
-              </div>
-
-              <h3 class="tool-card__title">{{ tool.title }}</h3>
-              <p class="tool-card__desc">{{ tool.text }}</p>
-
-              <div class="tool-card__footer">
-                <span class="tool-card__action">
-                  {{ openTool }}
-                  <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
-                </span>
-              </div>
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Group 2: Official Documentation & Legal Evidence (Separated) -->
-        <div class="tools-group tools-group--court">
-          <div class="tools-group__header">
-            <span class="tools-group__tag tools-group__tag--court">
-              <AppIcon
-                name="mdi-shield-check-outline"
-                size="14"
-                class="mr-1"
-                color="#818cf8"
-              />
-              {{ t("toolsHub.courtGroupTitle") }}
-            </span>
-          </div>
-
-          <div class="tools-showcase-grid tools-showcase-grid--3cols">
-            <NuxtLink
-              v-for="tool in courtTools"
-              :key="tool.title"
-              :to="tool.to"
-              class="tool-card tool-card--court"
-              @click="trackToolClick(tool.title)"
-            >
-              <div class="tool-card__header">
-                <div
-                  class="tool-card__icon-wrap"
-                  :style="{ background: tool.bg }"
-                >
-                  <AppIcon :name="tool.icon" :color="tool.color" size="24" />
-                </div>
-                <span class="tool-card__court-badge">
-                  <AppIcon
-                    name="mdi-file-certificate-outline"
-                    size="12"
-                    class="mr-1"
-                  />
-                  PDF
-                </span>
-              </div>
-
-              <h3 class="tool-card__title">{{ tool.title }}</h3>
-              <p class="tool-card__desc">{{ tool.text }}</p>
-
-              <div class="tool-card__footer">
-                <span class="tool-card__action tool-card__action--court">
-                  {{ openTool }}
-                  <AppIcon name="mdi-arrow-right" size="14" class="ml-1" />
-                </span>
-              </div>
-            </NuxtLink>
-          </div>
-        </div>
+        <ToolRow
+          :title="t('toolsHub.situationsGroupTitle')"
+          icon="mdi-chat-processing-outline"
+          color="#fb923c"
+          :tools="situationTools"
+        />
+        <ToolRow
+          :title="t('toolsHub.analyticsGroupTitle')"
+          icon="mdi-chart-box-outline"
+          color="#21a68d"
+          :tools="analyticsTools"
+        />
+        <ToolRow
+          :title="t('toolsHub.courtGroupTitle')"
+          icon="mdi-shield-check-outline"
+          color="#818cf8"
+          :tools="courtTools"
+          court
+        />
       </div>
     </LandingHero>
 
@@ -186,14 +66,11 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import ToolRow from "~/components/tools/ToolRow.vue";
 import { analyticsTools as tracker } from "~/composables/useAnalytics";
 
 const { t } = useI18n();
 const localePath = useLocalePath();
-
-function trackToolClick(toolName: string) {
-  tracker.hubClick(toolName);
-}
 
 function trackBottomCta() {
   tracker.ctaClick("tools_hub", "full_analyzer");
@@ -287,7 +164,6 @@ useHead(() => ({
 
 // Same catalogue as the header dropdown and the footer.
 const { situationTools, analyticsTools, courtTools } = useToolsNav();
-const openTool = computed(() => t("toolsHub.openTool"));
 
 const pillars = computed(() => [
   {
@@ -356,176 +232,21 @@ const steps = computed(() => [
   width: 100%;
 }
 
-.tools-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  text-align: left;
-
-  &--court {
-    padding-top: 0.8rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+@media (max-width: 700px) {
+  :deep(.landing-hero) {
+    padding-block: 1rem 1.5rem;
   }
-}
-
-.tools-group__header {
-  display: flex;
-  align-items: center;
-}
-
-.tools-group__tag {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(245, 245, 247, 0.7);
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 4px 12px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  &--court {
-    color: #c7d2fe;
-    background: rgba(129, 140, 248, 0.1);
-    border-color: rgba(129, 140, 248, 0.25);
+  :deep(.landing-hero__eyebrow) {
+    margin-bottom: 0.3rem;
   }
-}
-
-.tools-showcase-grid {
-  display: grid;
-  gap: 1rem;
-  text-align: left;
-
-  &--4cols {
-    grid-template-columns: repeat(4, 1fr);
-
-    @media (max-width: 1080px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
+  :deep(.landing-hero__subtitle) {
+    margin-top: 0.4rem;
   }
-
-  &--3cols {
-    grid-template-columns: repeat(3, 1fr);
-
-    @media (max-width: 1080px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    @media (max-width: 700px) {
-      grid-template-columns: 1fr;
-    }
+  :deep(.landing-hero__visual) {
+    margin-top: 1rem;
   }
-}
-
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-
-  &:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
-
-    .tool-card__action {
-      color: #ffffff;
-      .app-icon {
-        transform: translateX(3px);
-      }
-    }
-  }
-
-  &--court {
-    background: linear-gradient(
-      180deg,
-      rgba(129, 140, 248, 0.07) 0%,
-      rgba(255, 255, 255, 0.03) 100%
-    );
-    border: 1px solid rgba(129, 140, 248, 0.2);
-
-    &:hover {
-      border-color: rgba(129, 140, 248, 0.4);
-      box-shadow: 0 16px 36px rgba(99, 102, 241, 0.2);
-    }
-  }
-}
-
-.tool-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.8rem;
-}
-
-.tool-card__icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tool-card__court-badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #c7d2fe;
-  background: rgba(129, 140, 248, 0.15);
-  border: 1px solid rgba(129, 140, 248, 0.3);
-  padding: 3px 8px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.tool-card__title {
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.4rem;
-  line-height: 1.3;
-}
-
-.tool-card__desc {
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: rgba(245, 245, 247, 0.68);
-  margin-bottom: 1rem;
-  flex-grow: 1;
-}
-
-.tool-card__footer {
-  margin-top: auto;
-}
-
-.tool-card__action {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: $c-blue-accent-light;
-  display: inline-flex;
-  align-items: center;
-  transition: all 0.2s ease;
-
-  .app-icon {
-    transition: transform 0.2s ease;
-  }
-
-  &--court {
-    color: #a5b4fc;
+  .tools-directory {
+    gap: 1.25rem;
   }
 }
 

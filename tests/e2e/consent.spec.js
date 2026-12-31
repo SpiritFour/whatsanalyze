@@ -309,6 +309,16 @@ test.describe("cookie settings in the footer", () => {
     await page.getByTestId("consent-settings-policy").click();
     await expect(banner(page)).toContainText("Currently: accepted.");
   });
+
+  test("are on a page with only the legal links too", async ({ page }) => {
+    await page.goto("/cancel/");
+    await page.getByTestId("consent-reject").click();
+    await expect(page.locator(".site-footer__top")).toHaveCount(0);
+
+    await page.getByTestId("consent-settings").click();
+    await expect(banner(page)).toBeFocused();
+    await expect(banner(page)).toContainText("Currently: rejected.");
+  });
 });
 
 test.describe("on a phone", () => {

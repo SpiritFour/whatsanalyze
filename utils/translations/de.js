@@ -1158,8 +1158,33 @@ export default {
       "Das hat nicht geklappt. Versuch es noch einmal oder schick deinen Widerruf per E-Mail an {email}. Das gilt genauso.",
     cancelNote:
       "Willst du nur die nächste Zahlung stoppen? Dann kündige dein Abo. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
-    cancelLink: "Zu deinem Abo",
     infoLink: "Widerrufsbelehrung lesen",
+  },
+  cancellation: {
+    button: "Verträge hier kündigen",
+    title: "Vertrag kündigen",
+    metaDescription:
+      "WhatsAnalyze Pro oder Ultra online kündigen, ohne Anmeldung. Die Bestätigung kommt sofort per E-Mail.",
+    contractLabel: "Welchen Vertrag möchtest du kündigen?",
+    referenceLabel: "Abo-ID (freiwillig)",
+    emailLabel: "E-Mail-Adresse",
+    emailHint:
+      "Am besten die, mit der du bezahlt hast. Dorthin geht auch die Bestätigung.",
+    kindLabel: "Art der Kündigung",
+    ordinary: "Ordentliche Kündigung",
+    goodCause: "Außerordentliche Kündigung aus wichtigem Grund",
+    reasonLabel: "Kündigungsgrund",
+    endLabel: "Wann soll der Vertrag enden?",
+    earliest: "Zum nächstmöglichen Zeitpunkt",
+    onDate: "An einem bestimmten Datum",
+    dateLabel: "Datum",
+    confirm: "jetzt kündigen",
+    doneTitle: "Deine Kündigung ist eingegangen",
+    doneText:
+      "Eingegangen am {time}. Wir schicken die Bestätigung mit dem Vertragsende an {email}.",
+    save: "Kündigung speichern",
+    error:
+      "Das hat nicht geklappt. Versuch es noch einmal oder schick deine Kündigung per E-Mail an {email}. Das gilt genauso.",
   },
   checkoutConsent: {
     missing: "Bitte setz hier das Häkchen, um fortzufahren.",
@@ -1419,6 +1444,8 @@ export default {
     toolViewerTitle: "Chat-Viewer & Suche",
     toolViewerText:
       "Öffne einen exportierten Chat und lies ihn wie in der App. Durchsuche ihn, filtere nach Person oder Datum und springe zu jedem Tag.",
+    previousTool: "Vorheriges Tool ({group})",
+    nextTool: "Nächstes Tool ({group})",
     openTool: "Tool öffnen",
     comingSoon: "In Kürze verfügbar",
     sectionPillarsEyebrow: "Privatsphäre an erster Stelle",
