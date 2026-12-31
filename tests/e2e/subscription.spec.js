@@ -12,6 +12,73 @@ const {
   test,
 } = require("./fixtures");
 
+/** Per page_view and event so far: is it left out of GA4 (setInternalTraffic)? */
+const leftOut = (page) =>
+  page.evaluate(() => {
+    let internal = false;
+    const calls = [];
+    for (const [command, name] of window.dataLayer ?? []) {
+      if (command === "set" && name?.traffic_type === "internal")
+        internal = true;
+      if (command === "config" || command === "event")
+        calls.push({ command, name, internal });
+    }
+    return calls;
+  });
+
+/** The test build sends no page views; from here on, this page's do. */
+const withPageViews = (page) =>
+  page.route("**/subscribe**", async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const html = await response.text();
+    const body = html.replace(/\blocal:true/, "local:false");
+    expect(body).not.toBe(html);
+    await route.fulfill({ response, body });
+  });
+
+test.describe("leaving tester logins out of the analytics", () => {
+  const active = (page) =>
+    expect(
+      page.getByRole("heading", { name: /your subscription is active/i }),
+    ).toBeVisible();
+
+  test("from the login on, and from the first page view after it", async ({
+    page,
+  }) => {
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    // No `internal=1`, as in a browser that never saw the tester's link.
+    await page.goto("/subscribe?email=t@example.com&token=tester-made-up");
+    await active(page);
+    await page.evaluate(() => window.gtag("event", "after_login"));
+    expect((await leftOut(page)).at(-1)).toMatchObject({
+      name: "after_login",
+      internal: true,
+    });
+
+    // By the stored login alone: a browser logged in before this existed.
+    await page.evaluate(() => localStorage.removeItem("wa-internal"));
+    await withPageViews(page);
+    await page.goto("/subscribe?internal=0");
+    await active(page);
+    const calls = await leftOut(page);
+    expect(calls.map(({ command }) => command)).toContain("config");
+    expect(calls.every(({ internal }) => internal)).toBe(true);
+  });
+
+  test("but no customer", async ({ page }) => {
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    await page.goto("/subscribe?email=c@example.com&token=sub_made_up");
+    await active(page);
+    await withPageViews(page);
+    await page.reload();
+    await active(page);
+    const calls = await leftOut(page);
+    expect(calls.map(({ command }) => command)).toContain("config");
+    expect(calls.some(({ internal }) => internal)).toBe(false);
+  });
+});
+
 test.describe("verifying a Stripe subscription", () => {
   test("activates it from the link in the email", async ({ page }) => {
     await stubCallable(page, "verifySubscription", activeSubscription());
