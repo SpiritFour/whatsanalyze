@@ -250,7 +250,7 @@ const COPY: Record<string, Copy> = {
 
 export const WITHDRAWAL_LANGUAGES = Object.keys(COPY);
 
-const copyFor = (locale: string): Copy =>
+export const copyFor = (locale: string): Copy =>
   COPY[WITHDRAWAL_LANGUAGES.find((l) => l === locale) ?? "en"];
 
 /**
@@ -337,6 +337,10 @@ const longDate = (at: Date) =>
     timeZone: "Europe/Berlin",
   });
 
+/** The last day a note to the team stays in the support mailbox. */
+export const lastDayKept = (receivedAt: Date) =>
+  longDate(new Date(withdrawalExpiry(receivedAt).getTime() - 1));
+
 /**
  * Note to the support inbox. Replying to it writes to the customer. Our code
  * can't delete it there, so it says itself when it has to go.
@@ -344,9 +348,6 @@ const longDate = (at: Date) =>
 export function withdrawalNotice(w: Withdrawal): MailMessage {
   const deadline = longDate(
     new Date(w.receivedAt.getTime() + REFUND_DAYS * 24 * 60 * 60 * 1000),
-  );
-  const lastDay = longDate(
-    new Date(withdrawalExpiry(w.receivedAt).getTime() - 1),
   );
   const lines = [
     `Withdrawal: ${withdrawalDeclaration(w.purchase, "en")}`,
@@ -363,7 +364,7 @@ export function withdrawalNotice(w: Withdrawal): MailMessage {
   const todo =
     `Nothing was cancelled or refunded automatically. ${refund} and answer the customer (reply to this mail). ` +
     "The address isn't verified: check that it belongs to the purchase before refunding.";
-  const keep = `Keep this mail and your answers to the customer until ${lastDay}, then delete them from the mailbox: that doesn't happen automatically.`;
+  const keep = `Keep this mail and your answers to the customer until ${lastDayKept(w.receivedAt)}, then delete them from the mailbox: that doesn't happen automatically.`;
   return {
     subject: `Withdrawal (Widerruf): ${COPY.en.product[w.purchase]}`,
     text: `${lines.join("\n")}\n\n${todo}\n\n${keep}`,

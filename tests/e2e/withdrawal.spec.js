@@ -60,7 +60,8 @@ test.describe("withdrawing from a contract", () => {
     expect(await link.evaluate(color)).not.toBe(await plain.evaluate(color));
     expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
 
-    await page.locator(".site-footer__link").last().focus();
+    // Cancelling comes first (cancel.spec.js).
+    await page.locator("[data-cancel-link]").focus();
     await page.keyboard.press("Tab");
     await expect(link).toBeFocused();
     await expect(link).toHaveCSS("outline-style", "solid");
@@ -165,6 +166,16 @@ test.describe("withdrawing from a contract", () => {
     await stubCallable(page, "submitWithdrawal", { receivedAt: RECEIVED });
     await confirm.click();
     await expect(page.locator("[data-withdrawal-done]")).toBeVisible();
+  });
+
+  test("leads to cancelling for whoever only wants to stop paying", async ({
+    page,
+  }) => {
+    await page.goto("/de/withdrawal/");
+    const note = page.locator(".withdrawal__note").first();
+    await expect(note).toContainText("nur die nächste Zahlung stoppen");
+    await note.getByRole("link", { name: "Verträge hier kündigen" }).click();
+    await expect(page).toHaveURL(/\/de\/cancel\/$/);
   });
 
   test("knows a subscriber's email, plan and ID", async ({ page }) => {

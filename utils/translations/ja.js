@@ -1120,8 +1120,33 @@ export default {
       "送信できませんでした。もう一度お試しいただくか、{email} 宛てにメールで撤回をお知らせください。メールでも同じように有効です。",
     cancelNote:
       "次回の支払いを止めたいだけですか？その場合はサブスクリプションを解約してください。支払い済みの期間が終わるまで利用できます。",
-    cancelLink: "サブスクリプションを見る",
     infoLink: "契約撤回に関する説明を読む",
+  },
+  cancellation: {
+    button: "契約の解約はこちら",
+    title: "契約の解約",
+    metaDescription:
+      "WhatsAnalyze ProまたはUltraを、ログインなしでオンライン解約できます。確認メールがすぐに届きます。",
+    contractLabel: "どの契約を解約しますか？",
+    referenceLabel: "サブスクリプションID（任意）",
+    emailLabel: "メールアドレス",
+    emailHint:
+      "お支払いに使ったアドレスをおすすめします。確認メールもこちらに届きます。",
+    kindLabel: "解約の種類",
+    ordinary: "通常の解約",
+    goodCause: "やむを得ない事由による特別解約",
+    reasonLabel: "解約の理由",
+    endLabel: "契約をいつ終了しますか？",
+    earliest: "できるだけ早く",
+    onDate: "日付を指定する",
+    dateLabel: "日付",
+    confirm: "今すぐ解約する",
+    doneTitle: "解約を受け付けました",
+    doneText:
+      "受付日時：{time}。契約終了日を記載した確認メールを {email} にお送りします。",
+    save: "解約の内容を保存",
+    error:
+      "送信できませんでした。もう一度お試しいただくか、{email} 宛てにメールで解約をお知らせください。メールでも同じように有効です。",
   },
   checkoutConsent: {
     missing: "続けるにはチェックを入れてください。",

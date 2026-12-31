@@ -38,7 +38,8 @@ const perEmail = defineInt("WITHDRAWALS_PER_EMAIL", { default: 5 });
 const daily = defineInt("WITHDRAWALS_DAILY_LIMIT", { default: 300 });
 
 const LINK = /:\/\/|www\.|[<>]/i;
-const line = (max: number) =>
+/** One line of text without a web address in it. Cancellations use it too. */
+export const line = (max: number) =>
   z
     .string()
     .transform((value) => value.replace(/\s+/g, " ").trim())

@@ -33,7 +33,8 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
-| `deleteExpiredWithdrawals` | every night, deletes the withdrawals whose `expireAt` is over, with their mails |
+| `submitCancellation` | takes the form on `/cancel`, mails a confirmation, and ends the subscription with its paid period if email and subscription id name one; otherwise it leaves Stripe alone and mails the team (see [Cancelling](#cancelling)) |
+| `deleteExpiredWithdrawals` | every night, deletes the withdrawals and cancellations whose `expireAt` is over, with their mails |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
 | `analyzeChatAi`, `coachChatAi`, `getAiAllowance` | the cloud AI, for the site and the iOS app (website login, App Store Pro, or the app's web entitlement token) |
 | `requestAppUnlockCode`, `verifyAppUnlockCode`, `refreshAppEntitlement` | the iOS app's "Already Pro on the web?": email code → entitlement token, see `docs/ios-app-pro.md` |
@@ -55,7 +56,8 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
 | `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
-| `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
+| `cancellations` | `submitCancellation`, `functions/src/cancellation/` | what was cancelled, by whom, when it arrived, when the contract ends (`endsAt`, null when that is left to a person) and when the document is deleted (`expireAt`); no browser can read or write it |
+| `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `submitCancellation`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
 | `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
@@ -129,6 +131,37 @@ matter who made it: we in the Dashboard, Link's support under
 - `WITHDRAWALS_PER_IP`, `WITHDRAWALS_PER_EMAIL` and `WITHDRAWALS_DAILY_LIMIT`
   limit the form. Above them, or when the function can't be reached, the page
   offers a ready-made email to us instead.
+
+## Cancelling
+
+There are two ways, and both end the subscription with the period already paid
+for: the Stripe portal behind the login (`createCustomerPortal`), and `/cancel`,
+linked from the footer of every page, which needs no login.
+
+- **`/cancel` is one page** from the link to the button "cancel now". It has the
+  fields § 312k BGB names and nothing else. Don't add a second step, a login, an
+  offer to stay, a survey or a link to the portal. Its `plain: true` leaves
+  out the site's menus and banners (`layouts/default.vue`).
+- **Stripe changes only when it is clear what to end:** the email and the
+  subscription id name one document in `subscriptions`, the plan is the chosen
+  one, the subscription is active, and the date asked for isn't after the paid
+  period. A yearly plan's schedule is released first (`endWithPeriod`).
+- **Everything else goes to the support mailbox** and a person ends it: no id, an
+  id that doesn't fit, a later date, an old PayPal subscription, one from the iOS
+  app, or Stripe not answering. The note says why, and which subscription the
+  address has. An answer to it goes to the customer.
+- **For good cause** the renewal is stopped the same way, and the team gets the
+  reason to check whether the contract ends sooner.
+- **The page never says what was found.** The answer is the same for every
+  address. Only the mail to it has the end date, or says how payments through
+  Apple and PayPal end.
+- **A cancellation is kept like a withdrawal,** six years from the end of the
+  calendar year, and deleted with its mails by the same nightly job. They are
+  found by their `cancellation` field. The privacy policy says the same
+  (`/impressum/#kuendigungsformular`).
+- `CANCELLATIONS_PER_IP`, `CANCELLATIONS_PER_EMAIL` and
+  `CANCELLATIONS_DAILY_LIMIT` limit the form. Above them, or when the function
+  can't be reached, the page offers a ready-made email to us instead.
 
 ## PayPal
 

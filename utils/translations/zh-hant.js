@@ -1049,8 +1049,32 @@ export default {
       "傳送失敗。請再試一次，或將撤銷通知以電子郵件寄到 {email}，效力相同。",
     cancelNote:
       "只想停止下一次扣款嗎？那就取消訂閱。在已付費的期間結束前，你仍可繼續使用。",
-    cancelLink: "前往你的訂閱",
     infoLink: "閱讀撤銷權說明",
+  },
+  cancellation: {
+    button: "在此終止合約",
+    title: "終止合約",
+    metaDescription:
+      "不需要登入，就能在線上終止 WhatsAnalyze Pro 或 Ultra。確認信會立即寄到你的信箱。",
+    contractLabel: "你想終止哪一份合約？",
+    referenceLabel: "訂閱編號（選填）",
+    emailLabel: "電子郵件",
+    emailHint: "最好是付款時使用的地址，確認信也會寄到這裡。",
+    kindLabel: "終止類型",
+    ordinary: "一般終止",
+    goodCause: "基於重大事由的特別終止",
+    reasonLabel: "終止原因",
+    endLabel: "合約應該何時結束？",
+    earliest: "盡快",
+    onDate: "指定日期",
+    dateLabel: "日期",
+    confirm: "立即終止",
+    doneTitle: "我們已收到你的終止通知",
+    doneText:
+      "收到時間：{time}。我們會將載有合約結束日期的確認信寄到 {email}。",
+    save: "儲存終止通知",
+    error:
+      "傳送失敗。請再試一次，或將終止通知以電子郵件寄到 {email}，效力相同。",
   },
   checkoutConsent: {
     missing: "請勾選此方塊以繼續。",

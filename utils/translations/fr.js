@@ -753,8 +753,33 @@ export default {
       "Cela n'a pas fonctionné. Réessayez ou envoyez votre rétractation par e-mail à {email}. Elle est tout aussi valable.",
     cancelNote:
       "Vous voulez seulement éviter le prochain paiement ? Résiliez alors votre abonnement. Vous gardez l'accès jusqu'à la fin de la période payée.",
-    cancelLink: "Voir votre abonnement",
     infoLink: "Lire les informations sur la rétractation",
+  },
+  cancellation: {
+    button: "Résilier vos contrats ici",
+    title: "Résilier votre contrat",
+    metaDescription:
+      "Résiliez WhatsAnalyze Pro ou Ultra en ligne, sans vous connecter. Vous recevez aussitôt une confirmation par e-mail.",
+    contractLabel: "Quel contrat voulez-vous résilier ?",
+    referenceLabel: "ID d'abonnement (facultatif)",
+    emailLabel: "Adresse e-mail",
+    emailHint:
+      "De préférence celle utilisée pour payer. La confirmation y est aussi envoyée.",
+    kindLabel: "Type de résiliation",
+    ordinary: "Résiliation ordinaire",
+    goodCause: "Résiliation extraordinaire pour motif grave",
+    reasonLabel: "Motif de la résiliation",
+    endLabel: "Quand le contrat doit-il prendre fin ?",
+    earliest: "Dès que possible",
+    onDate: "À une date précise",
+    dateLabel: "Date",
+    confirm: "résilier maintenant",
+    doneTitle: "Nous avons reçu votre résiliation",
+    doneText:
+      "Reçue le {time}. Nous envoyons la confirmation avec la date de fin à {email}.",
+    save: "Enregistrer la résiliation",
+    error:
+      "Cela n'a pas fonctionné. Réessayez ou envoyez votre résiliation par e-mail à {email}. Elle est tout aussi valable.",
   },
   checkoutConsent: {
     missing: "Veuillez cocher cette case pour continuer.",
