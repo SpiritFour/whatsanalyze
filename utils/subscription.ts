@@ -32,16 +32,48 @@ export const warmCheckout = () => {
   createCheckoutSession({ warmup: true }).catch(() => {});
 };
 
+interface LinkLogin {
+  email?: string;
+  token?: string;
+  subscription_id?: string;
+  session_id?: string;
+}
+
+/* eslint-disable no-unused-vars -- ambient type declaration, not a real binding */
+declare global {
+  interface Window {
+    __waLinkLogin?: LinkLogin;
+  }
+}
+/* eslint-enable no-unused-vars */
+
+/**
+ * What a login link or the way back from Stripe carried in its address. The
+ * page's first script takes it out of there (config/stale-asset-reload.js),
+ * so it can't reach analytics. Kept in the history entry, so a reload or
+ * "back" still has it, as it would in the address.
+ */
+export const linkLogin = (): LinkLogin => {
+  if (window.__waLinkLogin) {
+    history.replaceState(
+      { ...history.state, linkLogin: window.__waLinkLogin },
+      "",
+    );
+    delete window.__waLinkLogin;
+  }
+  return history.state?.linkLogin ?? {};
+};
+
+/** The session id is the proof of payment: a reload must not replay it. */
+export const dropCheckoutSession = () => {
+  const login = { ...linkLogin() };
+  delete login.session_id;
+  history.replaceState({ ...history.state, linkLogin: login }, "");
+};
+
+/** The login as the site stored it before the subscription store. */
 export const getSubscriptionParams = () => {
   if (typeof window === "undefined") return { id: null, email: null };
-  // query
-  const queryParams = new URLSearchParams(window.location.search);
-  const id =
-    queryParams.get("token") ||
-    queryParams.get("subscription_id") ||
-    queryParams.get("session_id");
-
-  if (id) return { id, email: queryParams.get("email") };
   try {
     const data = localStorage.getItem("subscription");
     if (!data) return { id: null, email: null };

@@ -485,8 +485,9 @@ export const analyticsEcommerce = {
   },
 
   customerPortalOpened(subscriptionId?: string) {
+    // Whether there is one, never the id itself: with the email it logs in.
     trackEvent("customer_portal_opened", {
-      subscription_id: subscriptionId || "unknown",
+      subscription_id: subscriptionId ? "known" : "unknown",
     });
   },
 

@@ -19,15 +19,28 @@
  * plugins/chunk-error-reload.client.js calls for a script that fails later,
  * and plugins/i18n-messages-reload.client.js for translations that did not
  * load. It returns whether it is reloading.
+ *
+ * Being the first script of every page, it also takes what logs a customer in
+ * out of the address: GA4 and Sentry read the page's URL, in many places and
+ * long after it loaded. utils/subscription.ts (linkLogin) hands it to the page
+ * that logs in.
  */
 export const RELOAD_PARAM = "_reload";
+const LOGIN_PARAMS = ["email", "token", "subscription_id", "session_id"];
 
-function installStaleAssetReload(param, windowMs) {
+function installStaleAssetReload(param, windowMs, loginParams) {
   var key = "wa:stale-reload";
   var reloadedAt = 0;
   try {
     var url = new URL(location.href);
-    if (url.searchParams.has(param)) {
+    var login = {};
+    loginParams.forEach(function (name) {
+      if (!url.searchParams.has(name)) return;
+      login[name] = url.searchParams.get(name);
+      url.searchParams.delete(name);
+      window.__waLinkLogin = login;
+    });
+    if (window.__waLinkLogin || url.searchParams.has(param)) {
       reloadedAt = Number(url.searchParams.get(param)) || 0;
       // Out of the address bar before the router, analytics or a bookmark
       // can pick it up.
@@ -58,6 +71,10 @@ function installStaleAssetReload(param, windowMs) {
     }
     var target = new URL(path || location.href, location.href);
     target.searchParams.set(param, String(now));
+    // The new page has to log in with it, and hides it again.
+    var login =
+      window.__waLinkLogin || (history.state && history.state.linkLogin);
+    for (var name in login) target.searchParams.set(name, login[name]);
     location.replace(target.href);
     return true;
   }
@@ -90,4 +107,4 @@ const source = String(installStaleAssetReload)
   .replace(/^\s*\/\/.*\n/gm, "")
   .replace(/\n\s*/g, "\n");
 
-export const staleAssetReloadScript = `(${source})(${JSON.stringify(RELOAD_PARAM)},30000)`;
+export const staleAssetReloadScript = `(${source})(${JSON.stringify(RELOAD_PARAM)},30000,${JSON.stringify(LOGIN_PARAMS)})`;
