@@ -24,17 +24,19 @@
       </template>
     </ChatHero>
   </div>
-  <!-- English only so far: its captions are part of the picture. -->
+  <!-- One file per language: the captions are part of the picture, the voice
+       is English in all of them. -->
   <section
-    v-if="locale === 'en' && isWhatsApp"
+    v-if="isWhatsApp"
     class="container pb-8 text-center"
     data-testid="wrapped-video"
   >
     <LandingVideo
-      src="/video/group-chat-awards-en.mp4"
-      poster="/video/group-chat-awards-en.webp"
-      label="The Family Group Chat Awards: Ben hosts, and Grandma wins with their WhatsApp Wrapped"
-      note="AI-generated video. Grandma and Ben are not real, and their chat is made up."
+      :key="locale"
+      :src="`/video/group-chat-awards-${locale}.mp4`"
+      :poster="`/video/group-chat-awards-${locale}.webp`"
+      :label="t('wrappedVideo.label')"
+      :note="t('wrappedVideo.note')"
       tool-name="wrapped"
     />
   </section>

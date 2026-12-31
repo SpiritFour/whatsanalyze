@@ -800,6 +800,10 @@ export default {
     disclaimer:
       "WhatsAnalyze 並非移民顧問或律師事務所。各國和個案的要求不同 — 請務必與你的律師或相關機關確認。",
   },
+  wrappedVideo: {
+    label: "家庭群組聊天大獎：Ben 主持，奶奶憑兩人的 WhatsApp Wrapped 得獎",
+    note: "AI 生成影片（英語配音、中文字幕）。奶奶和 Ben 並非真人，他們的聊天也是虛構的。",
+  },
   wrappedAiTeaser: {
     landingLead:
       "想要的不只是數字嗎？AI 會讀取同一段聊天，告訴你誰比較用心、整體氛圍如何，以及哪些話題一再出現。",
