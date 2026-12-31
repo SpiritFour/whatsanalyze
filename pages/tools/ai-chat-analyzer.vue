@@ -66,7 +66,7 @@
     >
       <p class="ai-send__asked">
         <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
-        {{ askedQuestion }}
+        {{ shownQuestion }}
       </p>
       <template v-if="autoLeft !== null">
         <AiSendCountdown :left="autoLeft" :seconds="AI_SEND_SECONDS" />
@@ -240,7 +240,7 @@
                 class="mode-card__asked"
               >
                 <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
-                {{ askedQuestion }}
+                {{ shownQuestion }}
               </p>
               <div class="mode-card__head">
                 <AppIcon :name="mode.icon" size="28" :color="mode.color" />
@@ -285,7 +285,7 @@
                   (mode.id === 'cloud' &&
                     (sampleReadings
                       ? sampleNeedsOwnChat
-                      : allowance?.remaining === 0))
+                      : allowance?.remaining === 0 || freeBlocked))
                 "
                 @click="
                   mode.id === 'local'
@@ -392,7 +392,7 @@
                     size="18"
                     color="#b45309"
                   />
-                  {{ t(cloudFallback) }}
+                  {{ cloudFallback }}
                 </p>
                 <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
                 <div class="ai-fallback__actions">
@@ -543,7 +543,7 @@
         </div>
         <AiReport
           v-if="report"
-          :report="report"
+          :report="shownReport!"
           :live="!!coach"
           :me="me"
           :sample="isSample"
@@ -776,7 +776,7 @@ import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
 import { useAiFlow } from "~/composables/useAiFlow";
 import {
   useQuestionFirst,
-  type AskedQuestion,
+  type ShownQuestion,
 } from "~/composables/useQuestionFirst";
 import { questionTarget } from "~/utils/questionFirst";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
@@ -1067,7 +1067,7 @@ let source: AiSource = "tool";
  */
 const questionFirst = useQuestionFirst();
 const aiFlow = useAiFlow();
-const mine = shallowRef<AskedQuestion | null>(null);
+const mine = shallowRef<ShownQuestion | null>(null);
 /**
  * ?coach=reply, from "What should I reply?": the reader came for reply help,
  * so once there's a reading the page goes to the coach, set to reply.
@@ -1187,6 +1187,13 @@ const askedQuestion = computed(() =>
     ? customQuestion.value.trim()
     : (presets.value.find((p) => p.id === question.value)?.label ?? ""),
 );
+/**
+ * The same with the other person's name (utils/questionFirst.js), only on the
+ * screen: what is sent, kept and shared says "they".
+ */
+const withName = (asked: string) =>
+  mine.value?.text === asked ? mine.value.shown : asked;
+const shownQuestion = computed(() => withName(askedQuestion.value));
 /**
  * The question as the model gets it: a preset with a prompt of its own
  * (utils/ai/questions.js) asks it, with what to check in the chat, in place
@@ -1493,6 +1500,13 @@ const report = computed<AiReportData | null>(() =>
       }
     : null,
 );
+const shownReport = computed(
+  () =>
+    report.value && {
+      ...report.value,
+      question: withName(report.value.question),
+    },
+);
 /** Why this device can't run the on-device AI, once checked; null if it can. */
 const localUnavailable = ref<LocalUnavailable | null>(null);
 /** The model it would have run there: how big a download it can't take. */
@@ -1500,7 +1514,18 @@ const unavailableModel = ref<LocalModel | null>(null);
 const modelDownloaded = ref(false);
 /** Today's cloud analyses are used up: nothing to fall back to. */
 const cloudSpent = computed(
-  () => isSubscriptionValid.value && allowance.value?.remaining === 0,
+  () =>
+    freeBlocked.value ||
+    (isSubscriptionValid.value && allowance.value?.remaining === 0),
+);
+/** "Question first": no free question now, only tomorrow or with Pro. */
+const freeBlocked = computed(
+  () =>
+    questionFirst.on.value &&
+    !isSubscriptionValid.value &&
+    !isSample.value &&
+    !proLocked.value &&
+    questionFirst.free.value !== "free",
 );
 const dataWarning = ref(false);
 const meteredReason = ref<"cellular" | "unknown" | null>(null);
@@ -1836,7 +1861,7 @@ function markMineAnswered() {
   const typed = question.value === "custom";
   if (typed && askedQuestion.value !== mine.value.text) return;
   if (props.embedded && question.value !== props.ask) return;
-  questionFirst.answered(mine.value.id);
+  questionFirst.answered(mine.value.id, messages.value);
 }
 
 /** The reader, answered after the chat went on screen. */
@@ -2276,6 +2301,7 @@ async function run(mode: Mode, via?: "fallback") {
   if (mode === "cloud" && !isSubscriptionValid.value && showKeptPreview()) {
     return;
   }
+  if (mode === "cloud" && freeBlocked.value) return;
   // Still in the click: Firefox asks the visitor, and only then.
   if (mode === "local") keepModelCached();
   // "Which one are you?" before the reading, once per chat, so it talks to
@@ -2452,6 +2478,7 @@ async function run(mode: Mode, via?: "fallback") {
     };
     ranOn.value = mode;
     markMineAnswered();
+    if (preview) questionFirst.countFree();
     saveReport();
     // Already counted as abandoned; the report is kept for coming back.
     if (unmounted) return;
@@ -2509,6 +2536,10 @@ async function run(mode: Mode, via?: "fallback") {
           modelDownloaded.value = cached;
         });
       }
+    }
+    // The function has no free one left today, whatever this device counted.
+    if (code === "preview_used" || code === "preview_cap") {
+      questionFirst.countFree(0);
     }
     if (code === "daily_limit") {
       allowance.value = { remaining: 0, limit: allowance.value?.limit ?? 10 };
@@ -2819,7 +2850,7 @@ const CLOUD_LIMITS = [
 ];
 
 /**
- * Why the cloud won't run this one now, as a translation key: this visitor's
+ * Why the cloud won't run this one now, in words: this visitor's
  * free previews used up, everyone's, today's analyses used up, or the
  * subscription not verified. Shown with the on-device AI as the way on, not
  * as a dead end.
@@ -2829,9 +2860,14 @@ const cloudFallback = computed<string | null>(() => {
     errorMode.value === "cloud" &&
     CLOUD_LIMITS.includes(errorKey.value ?? "")
   ) {
-    return `toolsAi.error_${errorKey.value}`;
+    return t(`toolsAi.error_${errorKey.value}`);
   }
-  if (cloudSpent.value) return "toolsAi.cloudAllowanceOut";
+  if (freeBlocked.value) {
+    return questionFirst.free.value === "pro"
+      ? questionFirst.freeNote.value
+      : t("toolsAi.error_preview_used");
+  }
+  if (cloudSpent.value) return t("toolsAi.cloudAllowanceOut");
   return null;
 });
 

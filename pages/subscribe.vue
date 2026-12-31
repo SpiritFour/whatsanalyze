@@ -173,7 +173,7 @@
           <h2 class="card-heading">Your questions</h2>
           <ul>
             <li v-for="question in myQuestions" :key="question.id">
-              <span>{{ question.text }}</span>
+              <span>{{ question.shown }}</span>
               <span
                 class="my-questions__state"
                 :class="{ 'is-answered': question.answered }"
@@ -181,7 +181,16 @@
               >
             </li>
           </ul>
-          <p class="card-subtext">Pro answers all of them.</p>
+          <p class="card-subtext">
+            <template
+              v-if="
+                !subscriptionStore.isSubscriptionValid &&
+                myQuestions.some((q) => !q.answered)
+              "
+              >{{ freeNote }}
+            </template>
+            Pro answers all of them right away.
+          </p>
         </section>
 
         <!--
@@ -497,7 +506,8 @@ export default {
     });
     // The page is reachable under every locale prefix, so every link out of it
     // — and the reload after logging out — has to keep the reader's language.
-    return { localePath: useLocalePath(), myQuestions: useQuestionFirst().all };
+    const { all: myQuestions, freeNote } = useQuestionFirst();
+    return { localePath: useLocalePath(), myQuestions, freeNote };
   },
   data() {
     return {

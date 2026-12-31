@@ -1,14 +1,21 @@
 import {
+  FREE_TOTAL,
   OWN,
   QUESTIONS,
   RELATIONSHIPS,
+  callName,
   chartFor,
+  freeNote,
+  freeState,
+  freeUsed,
+  keepFreeUsed,
   questionFirstArm,
   questionTarget,
   questionText,
   rememberQuestionFirst,
   showsQuestionFirst,
   togglePick,
+  utcDay,
 } from "./questionFirst";
 import { AI_QUESTIONS } from "./ai/questions";
 
@@ -39,6 +46,43 @@ describe("the switch", () => {
     expect(shown()).toBe(false);
   });
 
+  it("shows a state of the free questions by link, and starts over", () => {
+    for (const state of ["free", "tomorrow", "pro"]) {
+      rememberQuestionFirst(`?question_first=${state}`);
+      expect(shown()).toBe(true);
+      expect(freeState(freeUsed())).toBe(state);
+    }
+    rememberQuestionFirst("?question_first=new");
+    expect(freeState(freeUsed())).toBe("pro");
+    rememberQuestionFirst("?question_first=control");
+    expect(freeUsed().total).toBe(0);
+  });
+
+  it("gives one free question a day, three in total", () => {
+    const states = [];
+    for (const day of ["2026-12-30", "2026-12-31", "2027-01-05"]) {
+      const { total } = freeUsed();
+      states.push(freeState(freeUsed(), day));
+      keepFreeUsed({ total: total + 1, day });
+      states.push(freeState(freeUsed(), day));
+    }
+    states.push(freeState(freeUsed(), "2027-01-06"));
+    expect(states).toEqual([
+      "free",
+      "tomorrow",
+      "free",
+      "tomorrow",
+      "free",
+      "pro",
+      "pro",
+    ]);
+  });
+
+  it("starts at none for unreadable storage", () => {
+    window.localStorage.setItem("whatsanalyze_free_questions", "{");
+    expect(freeUsed()).toEqual({ total: 0, day: "" });
+  });
+
   it("is off where storage is blocked", () => {
     global.window = {
       get localStorage() {
@@ -47,6 +91,77 @@ describe("the switch", () => {
     };
     rememberQuestionFirst("?question_first=new");
     expect(shown()).toBe(false);
+  });
+});
+
+describe("what is free, in words", () => {
+  const today = utcDay();
+  it.each([
+    [0, "", "One question a day is free, 3 in total."],
+    [1, "", "One question a day is free. You have 2 left."],
+    [2, today, "Your next free question is tomorrow. You have 1 left."],
+    // Turned away by the function: someone else on this connection asked.
+    [0, today, "Your next free question is tomorrow. You have 3 left."],
+    [
+      FREE_TOTAL,
+      "",
+      "You've used your 3 free questions, the next one needs Pro.",
+    ],
+  ])("%i used, last on %j", (total, day, text) => {
+    expect(freeNote({ total, day }, today)).toBe(text);
+  });
+});
+
+describe("the other person's name", () => {
+  it.each([
+    ["Leo", "Leo"],
+    ["Leo Baumann 🌻", "Leo"],
+    ["~\u202fLeo", "Leo"],
+    ["\u200e❤️Zoë❤️", "Zoë"],
+    ["Dr. Anna Weber", "Dr. Anna Weber"],
+    ["My Love ❤️", "My Love"],
+    ["Jean-Luc O'Neill", "Jean-Luc"],
+    ["佐藤美咲", "佐藤美咲"],
+    ["+49 170 1234567", ""],
+    ["🌻", ""],
+    ["Instagram User", ""],
+    ["", ""],
+  ])("%j is called %j", (saved, called) => {
+    expect(callName(saved)).toBe(called);
+  });
+
+  it("goes into each question that speaks of them", () => {
+    const named = Object.fromEntries(
+      Object.keys(QUESTIONS).map((id) => [
+        id,
+        questionText(id, { topic: "us", name: "Leo" }),
+      ]),
+    );
+    expect(named).toEqual({
+      1: "Which of my messages made Leo happiest?",
+      2: "Is Leo into me?",
+      4: "Is Leo losing interest?",
+      6: "How can I surprise Leo?",
+      7: "How can Leo and I talk better?",
+      8: "What do Leo and I keep fighting about, and how do we stop?",
+      11: "What can I learn from this, and do differently?",
+      12: "How do I get Leo back?",
+      13: "Should I text Leo again?",
+      14: "When did it start going wrong?",
+      15: "What makes my friendship with Leo special?",
+      16: "Is my friendship with Leo one-sided?",
+      17: "Is Leo annoyed with me?",
+      18: "How can I get closer to Leo?",
+      19: "Where do Leo and I misunderstand each other?",
+      20: "What does Leo think about us?",
+      21: "What does Leo really think of me?",
+      22: "Is there anything I should be worried about?",
+      23: "What would be a nice present for Leo?",
+      25: "How can I communicate better?",
+    });
+    expect(questionText(OWN, { own: "Are they ok?", name: "Leo" })).toBe(
+      "Are they ok?",
+    );
   });
 });
 

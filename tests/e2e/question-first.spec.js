@@ -11,7 +11,9 @@ const {
   expect,
   expectSending,
   gaEvents,
+  preparePage,
   stubCallable,
+  stubCallableFailure,
   test,
 } = require("./fixtures");
 
@@ -147,6 +149,174 @@ test.describe("question first", () => {
       /Does the pigeon matter\?\s*Open/,
       /Are they losing interest\?\s*Open/,
     ]);
+    await expect(mine).toContainText(
+      "Your next free question is tomorrow. You have 2 left.",
+    );
+  });
+
+  test("one question a day is free, also on coming back, by the other's name @mobile", async ({
+    page,
+    context,
+  }) => {
+    test.slow();
+    await page.keepWhoAreYou();
+    await page.clock.setFixedTime(new Date("2027-01-10T12:00:00Z"));
+    const sent = [];
+    const answer = async (tab) =>
+      sent.push(await stubCallable(tab, "analyzeChatAi", PREVIEW));
+    await answer(page);
+    await page.goto(ON);
+    await upload(page, "My crush", [
+      "Are they into me?",
+      "Are they losing interest?",
+      "How can I communicate better?",
+    ]);
+    // Neutral until we know which of the two the reader is.
+    await expect(card(page)).toContainText("Are they into me?");
+    await page
+      .getByTestId("who-are-you")
+      .getByRole("button", { name: "Emma" })
+      .click();
+    await expect(card(page)).toContainText("Is Leo into me?");
+    const row = (tab, name) => card(tab).getByRole("link", { name });
+    await expect(row(page, "Is Leo losing interest?")).toContainText(
+      "Ask for free",
+    );
+
+    const ask = async (tab, link) => {
+      await link.click();
+      await expect(tab.getByTestId("ai-flow")).toContainText(
+        "Yes, though it shows less.",
+      );
+      await tab.getByTestId("ai-flow-close").click();
+    };
+    await ask(page, page.getByTestId("my-question-ask"));
+    await expect(row(page, "Is Leo losing interest?")).toContainText(
+      "Free tomorrow, now with Pro",
+    );
+    const note = (tab) => tab.getByTestId("my-question-free");
+    await expect(note(page)).toHaveText(
+      "Your next free question is tomorrow. You have 2 left.",
+    );
+    await row(page, "Is Leo losing interest?").click();
+    const mine = page.getByTestId("my-questions");
+    await expect(mine.locator("li")).toHaveText([
+      /Is Leo into me\?\s*✓ Answered/,
+      /Is Leo losing interest\?\s*Open/,
+      /How can I communicate better\?\s*Open/,
+    ]);
+    const events = JSON.stringify(await gaEvents(page));
+    expect(events).not.toMatch(/Leo|losing interest/);
+    await page.close();
+
+    // Another day, another tab: the questions are kept with the saved chat.
+    const second = await context.newPage();
+    await preparePage(second);
+    await second.clock.setFixedTime(new Date("2027-01-11T12:00:00Z"));
+    await answer(second);
+    await second.goto("/");
+    await second
+      .locator(".library-chats")
+      .getByRole("button", { name: "Open" })
+      .click();
+    await expect(card(second)).toContainText("Is Leo into me?");
+    await expect(second.getByTestId("my-question-ask")).toHaveText(
+      "See my answer",
+    );
+    await expect(note(second)).toHaveText(
+      "One question a day is free. You have 2 left.",
+    );
+    await ask(second, row(second, "Is Leo losing interest?"));
+    await expect(row(second, "Is Leo losing interest?")).toContainText(
+      "See answer",
+    );
+    await expect(row(second, "How can I communicate better?")).toContainText(
+      "Free tomorrow",
+    );
+    expect(sent.map((calls) => calls.map(asked))).toEqual([
+      ["Are they into me?"],
+      ["Are they losing interest?"],
+    ]);
+    for (const call of sent.flat())
+      expect(call.postData()).not.toMatch(/\bLeo\b/);
+  });
+
+  test("after three free questions the next one needs Pro @mobile", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto("/?question_first=pro");
+    await upload(page, "A friend", [
+      "Are they annoyed with me?",
+      "Is this friendship one-sided?",
+    ]);
+    await expect(page.getByTestId("my-question-ask")).toHaveCount(0);
+    await expect(page.getByTestId("my-question-free")).toHaveText(
+      "You've used your 3 free questions, the next one needs Pro.",
+    );
+    await expect(card(page).getByRole("listitem")).toContainText("With Pro");
+    // Nor by another way to the AI, on the saved chat.
+    await expect(page.getByText("Saved on this device").first()).toBeVisible();
+    await page.evaluate(() => {
+      const url = new URL(location.href);
+      url.searchParams.set("ai", "effort");
+      location.href = url;
+    });
+    await expect(page.locator("#ai-cloud")).toContainText(
+      "You've used your 3 free questions",
+    );
+    await expect(
+      page.locator("#ai-cloud").getByRole("button").first(),
+    ).toBeDisabled();
+    expect(calls).toHaveLength(0);
+    await page.getByTestId("ai-flow-close").click();
+    await page.getByTestId("my-question-pro").click();
+    await expect(page.getByTestId("my-questions")).toContainText(
+      "You've used your 3 free questions, the next one needs Pro.",
+    );
+  });
+
+  test("turned away by the function, it says tomorrow", async ({ page }) => {
+    await stubCallableFailure(page, "analyzeChatAi", "preview_used", {
+      status: 429,
+      code: "RESOURCE_EXHAUSTED",
+    });
+    await page.goto(ON);
+    await upload(page, "My ex", ["Should I text them again?"]);
+    await page.getByTestId("my-question-ask").click();
+    await expect(page.locator("#ai-cloud")).toContainText(
+      "You've used today's free preview.",
+    );
+    await page.getByTestId("ai-flow-close").click();
+    await expect(page.getByTestId("my-question-pro")).toBeVisible();
+    await expect(page.getByTestId("my-question-free")).toHaveText(
+      "Your next free question is tomorrow. You have 3 left.",
+    );
+  });
+
+  test("forgetting the chat forgets its questions", async ({ page }) => {
+    await page.goto(ON);
+    await upload(page, "My ex", ["Should I text them again?"]);
+    await expect(card(page)).toBeVisible();
+    await expect(page.getByText("Saved on this device").first()).toBeVisible();
+    await page.goto("/");
+    await page
+      .locator(".library-chats")
+      .locator(".library-chats__dots")
+      .click();
+    await page.locator(".library-chats__menu-forget").click();
+    await page.locator(".library-chats__forget").click();
+    await expect(page.locator(".library-chats li")).toHaveCount(0);
+    // Forgetting the open chat reloads the page.
+    await expect(async () =>
+      expect(
+        await page.evaluate(() =>
+          sessionStorage.getItem("whatsanalyze_questions"),
+        ),
+      ).toBeNull(),
+    ).toPass();
+    await page.goto("/subscribe");
+    await expect(page.getByTestId("my-questions")).toHaveCount(0);
   });
 
   test("tells analytics how many were picked, not which", async ({ page }) => {

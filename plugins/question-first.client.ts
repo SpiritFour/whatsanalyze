@@ -15,6 +15,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (!showsQuestionFirst(questionFirstArm())) return;
   const questionFirst = useQuestionFirst();
   questionFirst.restore();
+  questionFirst.readFree();
+  // A tab left open overnight, or a question asked in another one.
+  document.addEventListener("visibilitychange", questionFirst.readFree);
   nuxtApp.hook("app:mounted", () => {
     questionFirst.on.value = true;
   });

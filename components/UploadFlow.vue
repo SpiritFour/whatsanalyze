@@ -81,8 +81,8 @@
           What do you want to know?
         </h2>
         <p class="upload-flow__text">
-          Pick up to {{ MAX_PICKS }}. Your first answer is free, Pro answers all
-          of them.
+          Pick up to {{ MAX_PICKS }}. {{ questionFirst.freeNote.value }} Pro
+          answers all of them right away.
         </p>
         <ul class="upload-flow__apps">
           <li v-for="id in [...who.questions, OWN]" :key="id">
@@ -341,6 +341,7 @@ const questions = computed(() =>
   picked.value.map((id) => ({
     id,
     text: questionText(id, { own: own.value, topic: topic.value }),
+    ...(QUESTIONS[id]?.topic && { topic: topic.value }),
   })),
 );
 /** The steps of this visit; a group chat has no questions. */

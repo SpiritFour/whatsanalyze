@@ -13,6 +13,7 @@ import {
 } from "~/composables/useAnalytics";
 import { firstLetter, initials as nameInitials } from "~/utils/initials";
 import { isAiReport, type AiReport } from "~/utils/ai/report";
+import type { AskedQuestion } from "~/composables/useQuestionFirst";
 import type { WrappedAiSlides } from "~/functions/src/ai/wrappedSlidesPrompt";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { clearChatSession, loadChatSession } from "~/utils/chatSession";
@@ -81,6 +82,8 @@ export interface SavedChat {
   sources: SavedSource[];
   /** Wrapped years already unwrapped, which don't cost a free analysis again. */
   wrappedYears: number[];
+  /** What the visitor asked before uploading it (utils/questionFirst.js). */
+  questions?: AskedQuestion[];
 }
 
 /** A saved chat opened for a page: the record, and the chat as the parser left it. */
@@ -322,6 +325,7 @@ export function useLibrary() {
 
   /** Copies of these chats outside the library: this tab's, for "Forget". */
   function forgetTabCopies(forgotten: SavedChat[]) {
+    dropQuestions();
     const gone = new Set(forgotten.map((chat) => chat.streamKey));
     const session = loadChatSession();
     if (session?.messages?.length && gone.has(keyOf(session.messages))) {
@@ -353,6 +357,7 @@ export function useLibrary() {
 
   /** Everything any page keeps about a chat for the tab: "Forget everything". */
   function forgetAllTabCopies() {
+    dropQuestions();
     clearChatSession();
     void clearUpload();
     sharedChat.value = null;
@@ -362,6 +367,19 @@ export function useLibrary() {
       // (stores/wrapped/stats.ts, persisted under its store id).
       sessionStorage.removeItem("ai-report");
       sessionStorage.removeItem("stats");
+    } catch {
+      // Storage blocked: there is nothing in it either.
+    }
+  }
+
+  /**
+   * The tab's copy of what was asked about a chat (useQuestionFirst.ts), with
+   * the other person's name. Another saved chat's come back from its record.
+   */
+  function dropQuestions() {
+    useState("question_first_asked").value = null;
+    try {
+      sessionStorage.removeItem("whatsanalyze_questions");
     } catch {
       // Storage blocked: there is nothing in it either.
     }
@@ -641,6 +659,10 @@ export function useLibrary() {
 
   /** Which participant is the visitor, so the AI never asks twice. */
   const setMe = (id: string, me: string | null) => update(id, { me });
+
+  /** What the visitor asked about the chat, for when they come back. */
+  const setQuestions = (id: string, questions: AskedQuestion[]) =>
+    update(id, { questions: plain(questions) });
 
   /** The tool the chat was last used in, as a cleaned-up path ("/tools/inactivity/"). */
   const setLastTool = (id: string, path: string) =>
@@ -1072,6 +1094,7 @@ export function useLibrary() {
     setActive,
     clearActive,
     setMe,
+    setQuestions,
     setLastTool,
     markWrapped,
     recordActivity,

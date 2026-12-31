@@ -6,7 +6,7 @@
 <template>
   <section class="my-question" data-testid="my-question">
     <p class="my-question__label">Your question</p>
-    <h3 class="my-question__title">{{ first.text }}</h3>
+    <h3 class="my-question__title">{{ first.shown }}</h3>
 
     <figure
       v-if="chart"
@@ -38,6 +38,7 @@
       }}
     </p>
     <NuxtLink
+      v-if="canOpen(first)"
       :to="aiFlow.to(target(first))"
       class="my-question__button"
       data-testid="my-question-ask"
@@ -45,7 +46,16 @@
     >
       {{ buttonText }}
     </NuxtLink>
-    <p class="my-question__sent">
+    <NuxtLink
+      v-else
+      :to="subscribeLink"
+      class="my-question__button"
+      data-testid="my-question-pro"
+      @click="toPro(first)"
+    >
+      Get my answer now with Pro
+    </NuxtLink>
+    <p v-if="canOpen(first)" class="my-question__sent">
       {{
         chatData.sample
           ? t("toolsAi.sampleNote")
@@ -58,44 +68,51 @@
       <ul>
         <li v-for="question in others" :key="question.id">
           <NuxtLink
-            v-if="isSubscriptionValid"
+            v-if="canOpen(question)"
             :to="aiFlow.to(target(question))"
             @click="ask(question)"
           >
-            <span>{{ question.text }}</span>
-            <strong>{{ question.answered ? "See answer" : "Ask" }}</strong>
+            <span>{{ question.shown }}</span>
+            <strong>{{ openText(question) }}</strong>
           </NuxtLink>
-          <NuxtLink
-            v-else
-            :to="subscribeLink"
-            @click="analyticsTools.ctaClick('results', 'subscribe')"
-          >
-            <span>{{ question.text }}</span>
-            <strong>With Pro</strong>
+          <NuxtLink v-else :to="subscribeLink" @click="toPro(question)">
+            <span>{{ question.shown }}</span>
+            <strong>{{
+              free === "pro" ? "With Pro" : "Free tomorrow, now with Pro"
+            }}</strong>
           </NuxtLink>
         </li>
       </ul>
     </div>
+    <p
+      v-if="showsFree"
+      class="my-question__free"
+      data-testid="my-question-free"
+    >
+      {{ questionFirst.freeNote.value }}
+    </p>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import { storeToRefs } from "pinia";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
 import type { SharedChatState } from "~/composables/useChatTool";
+import { chatPeople, findPerson } from "~/composables/useWhoAreYou";
 import {
   useQuestionFirst,
-  type AskedQuestion,
+  type ShownQuestion,
 } from "~/composables/useQuestionFirst";
 import { useSubscriptionStore } from "~/stores/subscription";
+import { SAMPLE_READER } from "~/utils/ai/sample";
 import { chatTrend } from "~/utils/chatTrends";
 import { formatDuration } from "~/utils/inactivity";
-import { chartFor, questionTarget } from "~/utils/questionFirst";
+import { callName, chartFor, questionTarget } from "~/utils/questionFirst";
 
 const props = defineProps<{
-  questions: AskedQuestion[];
+  questions: ShownQuestion[];
   /** The chart maths' own class (utils/transformChatData.js), untyped. */
   chat: any;
   chatData: SharedChatState;
@@ -161,15 +178,53 @@ const buttonText = computed(() => {
   return isSubscriptionValid.value ? "Get my answer" : "Get my free answer";
 });
 
-const target = (question: AskedQuestion) =>
+/** The other person's name, once we know which of the two the reader is. */
+const other = computed(() => {
+  const people = chatPeople(props.chatData.messages);
+  const me = props.chatData.sample ? SAMPLE_READER : props.chat.me;
+  const reader = findPerson(people, me);
+  if (!reader || people.length !== 2) return "";
+  return callName(people.find((person) => person !== reader));
+});
+watch(
+  [other, () => props.chatData.messages],
+  () => questionFirst.show(props.chatData.messages, other.value),
+  { immediate: true },
+);
+
+const free = questionFirst.free;
+/** The sample's readings are made already, and cost no free question. */
+const limited = computed(
+  () => !isSubscriptionValid.value && !props.chatData.sample,
+);
+const canOpen = (question: ShownQuestion) =>
+  question.answered || !limited.value || free.value === "free";
+const showsFree = computed(
+  () => limited.value && props.questions.some((q) => !q.answered),
+);
+function openText(question: ShownQuestion) {
+  if (question.answered) return "See answer";
+  if (props.chatData.sample && target(question) === "custom")
+    return "For your own chat";
+  return isSubscriptionValid.value ? "Ask" : "Ask for free";
+}
+
+const target = (question: ShownQuestion) =>
   questionTarget(question.id, props.chatData.sample);
 
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
-function ask(question: AskedQuestion) {
+function ask(question: ShownQuestion) {
   questionFirst.ask(question.id);
   sharedChat.value = props.chatData;
   aiFlow.tapped.value = true;
   analyticsTools.ctaClick("results", "ai");
+}
+
+/** After subscribing, the AI page answers this one, about this chat. */
+function toPro(question: ShownQuestion) {
+  questionFirst.ask(question.id);
+  sharedChat.value = props.chatData;
+  analyticsTools.ctaClick("results", "subscribe");
 }
 </script>
 
@@ -184,6 +239,7 @@ function ask(question: AskedQuestion) {
 
   &__label,
   &__note,
+  &__free,
   &__sent {
     margin: 0;
     font-size: 0.85rem;
@@ -237,6 +293,7 @@ function ask(question: AskedQuestion) {
     }
   }
 
+  &__free,
   &__sent {
     margin-top: 0.7rem;
   }
