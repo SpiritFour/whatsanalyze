@@ -105,8 +105,8 @@
       </div>
 
       <div class="site-footer__legal">
-        <!-- On every page, as a button of its own rather than one more link
-             in the columns: it has to be easy to find. -->
+        <!-- On every page, on a row of its own, bold and underlined rather
+             than one more link in the columns: it has to be easy to find. -->
         <NuxtLink
           :to="localePath('/withdrawal')"
           class="site-footer__withdraw"
@@ -381,19 +381,24 @@ const company = computed(() => [
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0.5rem 1.4rem;
-  border: 1px solid $wa-ink-invert-muted;
-  border-radius: $wa-radius-pill;
-  font-size: 0.92rem;
-  font-weight: 600;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
   color: $wa-ink-invert;
   text-align: center;
-  text-decoration: none;
-  transition: border-color 0.2s ease;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
 
-  &:hover,
+  &:hover {
+    color: $wa-accent-light;
+  }
+
   &:focus-visible {
-    border-color: $wa-accent-light;
+    outline: 2px solid $wa-accent-light;
+    outline-offset: 2px;
   }
 }
 

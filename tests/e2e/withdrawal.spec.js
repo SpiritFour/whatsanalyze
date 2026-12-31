@@ -1,5 +1,5 @@
 /**
- * Withdrawing from a contract: the button on every page, the form behind it
+ * Withdrawing from a contract: the link on every page, the form behind it
  * with its second step, and the texts it belongs to.
  */
 const {
@@ -21,7 +21,7 @@ const fillIn = async (page, { purchase = "ultra" } = {}) => {
 };
 
 test.describe("withdrawing from a contract", () => {
-  test("is one button away on every page @mobile", async ({ page }) => {
+  test("is one link away on every page @mobile", async ({ page }) => {
     for (const [path, label, target] of [
       ["/", "Withdraw from contract here", "/withdrawal/"],
       ["/subscribe/", "Withdraw from contract here", "/withdrawal/"],
@@ -35,16 +35,35 @@ test.describe("withdrawing from a contract", () => {
       ["/de/", "Vertrag widerrufen", "/de/withdrawal/"],
     ]) {
       await page.goto(path);
-      const button = page.locator("[data-withdraw-link]");
-      await expect(button).toHaveText(label);
-      await expect(button).toBeVisible();
-      await expect(button).toHaveAttribute("href", target);
+      const link = page.locator("[data-withdraw-link]");
+      await expect(link).toHaveText(label);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", target);
     }
     await page.locator("[data-withdraw-link]").click();
     await expect(page).toHaveURL(/\/de\/withdrawal\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Vertrag widerrufen",
     );
+  });
+
+  test("stands out from the other footer links and is easy to tap @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const link = page.locator("[data-withdraw-link]");
+    await expect(link).toHaveCSS("font-weight", "700");
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+    const plain = page.locator(".site-footer__link").first();
+    await expect(plain).toHaveCSS("text-decoration-line", "none");
+    const color = (el) => getComputedStyle(el).color;
+    expect(await link.evaluate(color)).not.toBe(await plain.evaluate(color));
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+
+    await page.locator(".site-footer__link").last().focus();
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    await expect(link).toHaveCSS("outline-style", "solid");
   });
 
   test("sends it on the second step only, and shows when it arrived @mobile", async ({
