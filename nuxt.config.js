@@ -370,7 +370,7 @@ export default defineNuxtConfig({
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#21a68d",
+      background_color: "#f5f5f7",
       theme_color: "#000000",
       lang: "en",
       // Chrome installs an app only with a 192 px and a 512 px PNG icon; with
