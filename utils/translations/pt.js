@@ -706,7 +706,72 @@ export default {
   says: "diz",
   about: "Sobre nós",
   impressumLanguageNote:
-    "O aviso legal e a política de privacidade abaixo são os originais alemães juridicamente vinculativos, conforme exige a lei alemã. Os termos de utilização estão em inglês.",
+    "O aviso legal, as condições de compra e assinatura, as informações sobre a retratação e a política de privacidade são os originais alemães juridicamente vinculativos. Após o texto alemão das condições de compra e da retratação há uma tradução em inglês. Os demais termos de utilização estão em inglês.",
+  withdrawal: {
+    button: "Retrate-se do contrato aqui",
+    title: "Retratar-se do contrato",
+    metaDescription:
+      "Comprou o Pro, o Ultra ou um PDF e mudou de ideia? Retrate-se do contrato on-line em até 14 dias. Você recebe um comprovante por e-mail.",
+    intro:
+      "Você tem 14 dias após a compra para se retratar, sem precisar dar um motivo. Preencha o formulário e confirme. O comprovante chega na hora por e-mail.",
+    nameLabel: "Seu nome",
+    emailLabel: "E-mail para o comprovante",
+    emailHint:
+      "De preferência o que você usou para pagar, para encontrarmos sua compra.",
+    purchaseLabel: "O que você comprou?",
+    pdf: "Exportação em PDF",
+    pdfNote:
+      "Se antes de pagar você concordou que o PDF fosse fornecido imediatamente, o direito de retratação terminou aí. Mesmo assim, você pode enviar o formulário: analisamos cada caso.",
+    referenceLabel: "ID da assinatura ou data da compra (opcional)",
+    referenceHint:
+      "O ID começa com “sub_” e está no seu e-mail de confirmação.",
+    next: "Continuar",
+    reviewTitle: "Confira e confirme",
+    change: "Alterar algo",
+    confirm: "Confirmar retratação",
+    sending: "Enviando…",
+    doneTitle: "Recebemos sua retratação",
+    doneText:
+      "Recebida em {time}. Estamos enviando um comprovante para {email}.",
+    doneNext:
+      "Vamos verificar sua compra e responder por e-mail. Se houver valor a devolver, você o recebe em até 14 dias, pelo mesmo meio de pagamento que usou.",
+    error:
+      "Não deu certo. Tente de novo ou envie sua retratação por e-mail para {email}. Ela vale do mesmo jeito.",
+    cancelNote:
+      "Só quer evitar a próxima cobrança? Então cancele sua assinatura. Você mantém o acesso até o fim do período pago.",
+    infoLink: "Ler as informações sobre a retratação",
+  },
+  cancellation: {
+    button: "Cancelar contratos aqui",
+    title: "Cancelar seu contrato",
+    metaDescription:
+      "Cancele o WhatsAnalyze Pro ou Ultra on-line, sem fazer login. A confirmação chega na hora por e-mail.",
+    contractLabel: "Qual contrato você quer cancelar?",
+    referenceLabel: "ID da assinatura (opcional)",
+    emailLabel: "E-mail",
+    emailHint:
+      "De preferência o que você usou para pagar. A confirmação também vai para ele.",
+    kindLabel: "Tipo de cancelamento",
+    ordinary: "Cancelamento comum",
+    goodCause: "Cancelamento extraordinário por justa causa",
+    reasonLabel: "Motivo do cancelamento",
+    endLabel: "Quando o contrato deve terminar?",
+    earliest: "O mais cedo possível",
+    onDate: "Em uma data específica",
+    dateLabel: "Data",
+    confirm: "cancelar agora",
+    doneTitle: "Recebemos seu cancelamento",
+    doneText:
+      "Recebido em {time}. Estamos enviando a confirmação com a data de término para {email}.",
+    save: "Salvar cancelamento",
+    error:
+      "Não deu certo. Tente de novo ou envie seu cancelamento por e-mail para {email}. Ele vale do mesmo jeito.",
+  },
+  checkoutConsent: {
+    missing: "Marque esta caixa para continuar.",
+    withdrawalInfo: "Informações sobre a retratação",
+    terms: "Condições de compra",
+  },
   aboutPoints:
     "Somos um grupo de <b>amigos da universidade</b>. Como recentemente todos deixamos o WhatsApp e queríamos analisar como nossos chats evoluíram ao longo dos anos. <br /> <br /> Como <b>estudantes de Ciência da Computação</b> somos paranóicos e achamos que podemos fazer tudo melhor, naturalmente queríamos construir uma solução própria, onde <b>nenhum dado pessoal</b> é compartilhado ou tornado público.",
   exampleGraphSubtitle1:
@@ -964,6 +1029,8 @@ export default {
     toolViewerTitle: "Leitor e pesquisa de conversas",
     toolViewerText:
       "Abra uma conversa exportada e leia como no app. Pesquise, filtre por pessoa ou data e vá para qualquer dia.",
+    previousTool: "Ferramenta anterior ({group})",
+    nextTool: "Próxima ferramenta ({group})",
     openTool: "Abrir ferramenta",
     comingSoon: "Em breve",
     sectionPillarsEyebrow: "Privacidade por padrão",
@@ -1818,6 +1885,22 @@ export default {
     coach_reply: "Ajude-me a responder",
     coachPlaceholder_ask: "ex.: Por que nossas discussões sempre pioram?",
     coachPlaceholder_reply: "Cole a mensagem que você quer enviar…",
+    coach_play: "Ensaiar uma conversa",
+    coachPlaceholder_play:
+      "ex.: Amanhã quero dizer que não me sinto uma prioridade.",
+    coachPlayIntro:
+      "Escreva o que você pretende dizer. A IA vê como a outra pessoa reagiu a coisas parecidas nesta conversa e diz o que esperar. Ela não tem como saber com certeza.",
+    coachPlayGateTitle: "Ensaie uma conversa antes de ela acontecer",
+    coachPlayGateText:
+      "Escreva o que você pretende dizer, e a nossa IA mais poderosa diz como a outra pessoa pode reagir, com base em como já reagiu nesta conversa, e como dizer isso para ser mais bem recebido. Faz parte do Ultra.",
+    coachNotePlay:
+      "Usa o nosso modelo de IA mais poderoso, algumas vezes por dia.",
+    coachNotePlayLeft:
+      "Usa o nosso modelo de IA mais poderoso. Restam hoje: {n}.",
+    error_play_daily_limit:
+      "Você já usou todos os ensaios de conversa de hoje. Amanhã tem mais; até lá, pode continuar fazendo perguntas.",
+    error_play_cap:
+      "Os ensaios de conversa de hoje se esgotaram para todos. Tente novamente amanhã.",
     coachSend: "Enviar",
     coachThinking: "Pensando na sua conversa…",
     coachNoteLocal: "Roda no seu dispositivo e lembra as últimas mensagens.",

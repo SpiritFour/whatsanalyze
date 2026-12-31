@@ -77,6 +77,7 @@
           }}
         </button>
         <p class="text-sm text-gray-400">{{ proPriceLine(t, locale) }}</p>
+        <PurchaseLinks class="justify-center text-gray-300" />
         <p v-if="failed" class="text-sm text-red-300" role="alert">
           {{ t("home.subscriptionAd.errors.general") }}
         </p>
@@ -102,6 +103,7 @@
 
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import PurchaseLinks from "~/components/PurchaseLinks.vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { proPriceLine } from "~/utils/pricing";

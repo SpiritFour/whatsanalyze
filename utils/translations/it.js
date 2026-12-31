@@ -707,7 +707,69 @@ export default {
   says: "dice",
   about: "Chi siamo",
   impressumLanguageNote:
-    "L'informativa legale e la privacy policy qui sotto sono gli originali tedeschi giuridicamente vincolanti, come richiesto dalla legge tedesca. I termini di servizio sono in inglese.",
+    "Le note legali, le condizioni per acquisti e abbonamenti, le informazioni sul recesso e l'informativa sulla privacy sono gli originali tedeschi giuridicamente vincolanti. Dopo il testo tedesco delle condizioni di acquisto e del recesso c'è una traduzione in inglese. Gli altri termini di servizio sono in inglese.",
+  withdrawal: {
+    button: "Recedere dal contratto qui",
+    title: "Recedere dal contratto",
+    metaDescription:
+      "Hai acquistato Pro, Ultra o un PDF e hai cambiato idea? Recedi dal contratto online entro 14 giorni. Ricevi una conferma via email.",
+    intro:
+      "Hai 14 giorni dall'acquisto per recedere, senza indicare un motivo. Compila il modulo e confermalo. Ricevi subito una conferma di ricezione via email.",
+    nameLabel: "Il tuo nome",
+    emailLabel: "Indirizzo email per la conferma",
+    emailHint: "Meglio quello usato per pagare, così troviamo il tuo acquisto.",
+    purchaseLabel: "Che cosa hai acquistato?",
+    pdf: "Esportazione in PDF",
+    pdfNote:
+      "Se prima di pagare hai accettato che il PDF fosse fornito subito, il diritto di recesso è terminato in quel momento. Puoi comunque inviare il modulo: verifichiamo ogni caso.",
+    referenceLabel: "ID abbonamento o data di acquisto (facoltativo)",
+    referenceHint:
+      "L'ID inizia con “sub_” e si trova nella tua email di conferma.",
+    next: "Continua",
+    reviewTitle: "Controlla e conferma",
+    change: "Modifica qualcosa",
+    confirm: "Conferma recesso",
+    sending: "Invio in corso…",
+    doneTitle: "Abbiamo ricevuto il tuo recesso",
+    doneText: "Ricevuto il {time}. Stiamo inviando una conferma a {email}.",
+    doneNext:
+      "Controlliamo il tuo acquisto e ti rispondiamo via email. Se ti spetta un rimborso, lo ricevi entro 14 giorni con lo stesso metodo di pagamento che hai usato.",
+    error:
+      "Non ha funzionato. Riprova o invia il tuo recesso via email a {email}. Vale allo stesso modo.",
+    cancelNote:
+      "Vuoi solo evitare il prossimo pagamento? Allora disdici l'abbonamento. Mantieni l'accesso fino alla fine del periodo pagato.",
+    infoLink: "Leggi le informazioni sul recesso",
+  },
+  cancellation: {
+    button: "Disdire i contratti qui",
+    title: "Disdire il contratto",
+    metaDescription:
+      "Disdici WhatsAnalyze Pro o Ultra online, senza accedere. Ricevi subito una conferma via email.",
+    contractLabel: "Quale contratto vuoi disdire?",
+    referenceLabel: "ID abbonamento (facoltativo)",
+    emailLabel: "Indirizzo email",
+    emailHint: "Meglio quello usato per pagare. Anche la conferma arriva lì.",
+    kindLabel: "Tipo di disdetta",
+    ordinary: "Disdetta ordinaria",
+    goodCause: "Disdetta straordinaria per giusta causa",
+    reasonLabel: "Motivo della disdetta",
+    endLabel: "Quando deve terminare il contratto?",
+    earliest: "Appena possibile",
+    onDate: "In una data precisa",
+    dateLabel: "Data",
+    confirm: "disdici ora",
+    doneTitle: "Abbiamo ricevuto la tua disdetta",
+    doneText:
+      "Ricevuta il {time}. Stiamo inviando la conferma con la data di fine a {email}.",
+    save: "Salva la disdetta",
+    error:
+      "Non ha funzionato. Riprova o invia la tua disdetta via email a {email}. Vale allo stesso modo.",
+  },
+  checkoutConsent: {
+    missing: "Seleziona questa casella per continuare.",
+    withdrawalInfo: "Informazioni sul recesso",
+    terms: "Condizioni di acquisto",
+  },
   aboutPoints:
     "Siamo un gruppo di <b>amici universitari</b>. Di recente abbiamo tutti abbandonato WhatsApp e volevamo analizzare come si sono evolute le nostre chat nel corso degli anni. <br /> <br /> Essendo <b>studenti di Informatica</b> paranoici che pensano di poter fare tutto meglio, naturalmente abbiamo voluto costruire una soluzione noi stessi, dove <b>nessun dato personale</b> viene condiviso o reso pubblico.",
   exampleGraphSubtitle1:
@@ -960,6 +1022,8 @@ export default {
     toolViewerTitle: "Lettore e ricerca nelle chat",
     toolViewerText:
       "Apri una chat esportata e leggila come nell'app. Cerca, filtra per persona o data e vai a qualsiasi giorno.",
+    previousTool: "Strumento precedente ({group})",
+    nextTool: "Strumento successivo ({group})",
     openTool: "Apri strumento",
     comingSoon: "In arrivo",
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",
@@ -1818,6 +1882,22 @@ export default {
     coach_reply: "Aiutami a rispondere",
     coachPlaceholder_ask: "es. Perché le nostre discussioni degenerano sempre?",
     coachPlaceholder_reply: "Incolla il messaggio che vuoi inviare…",
+    coach_play: "Prova una conversazione",
+    coachPlaceholder_play:
+      "es. Domani voglio dire che non mi sento una priorità.",
+    coachPlayIntro:
+      "Scrivi cosa hai intenzione di dire. L'IA guarda come l'altra persona ha reagito a cose simili in questa chat e ti dice cosa aspettarti. Non può saperlo con certezza.",
+    coachPlayGateTitle: "Prova una conversazione prima di affrontarla",
+    coachPlayGateText:
+      "Scrivi cosa hai intenzione di dire: la nostra IA più potente ti dice come potrebbe reagire l'altra persona, in base a come ha reagito finora in questa chat, e come dirlo perché venga accolto meglio. Incluso in Ultra.",
+    coachNotePlay:
+      "Usa il nostro modello di IA più potente, qualche volta al giorno.",
+    coachNotePlayLeft:
+      "Usa il nostro modello di IA più potente. Ancora disponibili oggi: {n}.",
+    error_play_daily_limit:
+      "Per oggi hai usato tutte le prove di conversazione. Domani ne avrai altre; intanto puoi continuare a fare domande.",
+    error_play_cap:
+      "Le prove di conversazione di oggi sono esaurite per tutti. Riprova domani.",
     coachSend: "Invia",
     coachThinking: "Sto pensando alla vostra chat…",
     coachNoteLocal:

@@ -3,7 +3,7 @@
     <div class="site-footer__inner">
       <!-- The one place on every page to write to us; on phones the menu has
            it too. -->
-      <section class="site-footer__feedback">
+      <section v-if="!plain" class="site-footer__feedback">
         <AppIcon
           name="mdi-message-text-outline"
           size="28"
@@ -19,7 +19,7 @@
         </button>
       </section>
 
-      <div class="site-footer__top">
+      <div v-if="!plain" class="site-footer__top">
         <div class="site-footer__brand">
           <NuxtLink :to="localePath('/')" class="site-footer__brand-link">
             <img
@@ -82,7 +82,7 @@
         </nav>
       </div>
 
-      <div class="site-footer__notes">
+      <div v-if="!plain" class="site-footer__notes">
         <section class="site-footer__note">
           <h3 class="site-footer__note-title">
             <AppIcon name="mdi-shield-lock-outline" size="18" color="#21a68d" />
@@ -104,9 +104,42 @@
         </section>
       </div>
 
-      <p class="site-footer__legal">
-        &copy; {{ new Date().getFullYear() }} WhatsAnalyze
-      </p>
+      <div class="site-footer__legal">
+        <!-- On every page, on a row of their own, bold and underlined rather
+             than two more links in the columns: they have to be easy to find.
+             Far enough apart that nobody taps one for the other: cancelling
+             ends a subscription, withdrawing undoes the purchase. -->
+        <div class="site-footer__contracts">
+          <div>
+            <NuxtLink
+              :to="localePath('/cancel')"
+              class="site-footer__contract-link"
+              data-cancel-link
+            >
+              {{ $t("cancellation.button") }}
+            </NuxtLink>
+          </div>
+          <div>
+            <NuxtLink
+              :to="localePath('/withdrawal')"
+              class="site-footer__contract-link"
+              data-withdraw-link
+            >
+              {{ $t("withdrawal.button") }}
+            </NuxtLink>
+          </div>
+        </div>
+        <NuxtLink
+          v-if="plain"
+          :to="localePath('/impressum')"
+          class="site-footer__link"
+        >
+          Imprint
+        </NuxtLink>
+        <p class="site-footer__copyright">
+          &copy; {{ new Date().getFullYear() }} WhatsAnalyze
+        </p>
+      </div>
     </div>
   </footer>
 </template>
@@ -114,6 +147,11 @@
 <script setup>
 import { computed } from "vue";
 import { useFeedback } from "~/composables/useFeedback";
+
+defineProps({
+  /** Only the legal links (layouts/default.vue). */
+  plain: { type: Boolean, default: false },
+});
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -357,11 +395,72 @@ const company = computed(() => [
 }
 
 .site-footer__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   margin: clamp(2rem, 5vw, 3rem) 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid $wa-border-invert;
+
+  /* On a plain page it is all there is. */
+  &:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.site-footer__contracts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  text-align: center;
+
+  > div + div {
+    border-inline-start: 1px solid $wa-border-invert;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+
+    > div + div {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-inline-start: 0;
+      border-top: 1px solid $wa-border-invert;
+    }
+  }
+}
+
+.site-footer__contract-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $wa-ink-invert;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $wa-accent-light;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $wa-accent-light;
+    outline-offset: 2px;
+  }
+}
+
+.site-footer__copyright {
+  margin: 0;
   font-size: 0.8rem;
   color: $wa-ink-invert-faint;
-  text-align: center;
 }
 </style>

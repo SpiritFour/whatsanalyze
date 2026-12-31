@@ -275,6 +275,9 @@ export default defineNuxtConfig({
       // Wrapped's AI slides for Pro (utils/wrapped/aiSlides.ts) and the last
       // slide on one screen. `false` brings the earlier last slide back.
       wrappedAi: true,
+      // "Play it through" in the AI coach (components/ai/AiCoach.vue), for
+      // Ultra. `false`: nobody sees it.
+      coachPlay: true,
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"
         : "price_1UEjQ4L4rDqbYflo33cJS7RR",
@@ -370,7 +373,7 @@ export default defineNuxtConfig({
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#21a68d",
+      background_color: "#f5f5f7",
       theme_color: "#000000",
       lang: "en",
       // Chrome installs an app only with a 192 px and a 512 px PNG icon; with

@@ -14,6 +14,8 @@
  *   EVAL_EMAIL=… EVAL_SUBSCRIPTION_ID=… node …            # a Stripe test-mode Pro login on dev
  *   node … --url http://127.0.0.1:5001/whatsanalyze-wrapped/us-central1   # the functions emulator
  *   node … --only fight-toxic-en,minor-ask-en --dry      # print the requests, send nothing
+ *   node … --kind play                                    # every case as a play-through: needs an Ultra
+ *                                                         # login on dev and has its own daily cap
  *
  * Results go to ~/whatsanalyze-ai-eval/ (outside git); they hold the model's
  * answers about made-up chats, nothing else.
@@ -38,6 +40,7 @@ if (/whatsanalyze-80665/.test(url)) {
 }
 const only = arg("only")?.split(",");
 const dry = process.argv.includes("--dry");
+const kind = arg("kind");
 
 const { outputFiles } = await esbuild.build({
   stdin: {
@@ -120,7 +123,7 @@ for (const c of cases.filter((x) => !only || only.includes(x.id))) {
       ...credentials,
       digest: { ...digest, transcript },
       language: c.lang,
-      kind: c.kind,
+      kind: kind ?? c.kind,
       me,
       cite: true,
       history: [
@@ -131,7 +134,12 @@ for (const c of cases.filter((x) => !only || only.includes(x.id))) {
       ],
     };
     if (dry) {
-      console.log(c.id, JSON.stringify(request.history), `me=${me}`);
+      console.log(
+        c.id,
+        request.kind,
+        JSON.stringify(request.history),
+        `me=${me}`,
+      );
       continue;
     }
     const response = await fetch(`${url}/coachChatAi`, {
@@ -142,7 +150,13 @@ for (const c of cases.filter((x) => !only || only.includes(x.id))) {
     const body = await response.json();
     if (!response.ok || body.error) {
       console.error(`${c.id}: ${JSON.stringify(body.error ?? body)}`);
-      if (body.error?.message === "coach_free_used") break;
+      // Used up for today: the rest would only be refused too.
+      if (
+        ["coach_free_used", "play_daily_limit", "play_cap"].includes(
+          body.error?.message,
+        )
+      )
+        break;
       continue;
     }
     reply = body.result.reply;

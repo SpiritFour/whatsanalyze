@@ -1,7 +1,13 @@
 import * as logger from "firebase-functions/logger";
 import { defineString } from "firebase-functions/params";
+import type Stripe from "stripe";
 import { db } from "./firebase";
-import { subscriptionConfirmationMessage } from "./mailMessages";
+import { consentFromMetadata } from "./legal/checkoutConsent";
+import {
+  pdfConfirmationMessage,
+  subscriptionConfirmationMessage,
+  type ConfirmedConsent,
+} from "./mailMessages";
 import type { Plan } from "./stripe/common";
 export const emailBaseUrl = defineString("EMAIL_BASE_URL");
 
@@ -41,6 +47,23 @@ const formatDate = (epochSeconds: number): string =>
     day: "numeric",
   });
 
+/** The consent pinned to a PDF purchase, with its time as the mail quotes it. */
+function confirmedConsent(
+  metadata: Stripe.Metadata | null | undefined,
+): ConfirmedConsent | undefined {
+  const consent = consentFromMetadata(metadata);
+  return (
+    consent && {
+      text: consent.text,
+      at: consent.at.toLocaleString("en-US", {
+        dateStyle: "long",
+        timeStyle: "long",
+        timeZone: "Europe/Berlin",
+      }),
+    }
+  );
+}
+
 export function buildSubscriptionLoginUrl(
   customer: Pick<Customer, "email" | "subscriptionId">,
 ): string {
@@ -74,6 +97,7 @@ export async function sendSubscriptionConfirmationEmail(
           billing.currency,
         ),
         renewalDate: formatDate(billing.renewsAt),
+        site: emailBaseUrl.value(),
       }),
     });
 
@@ -86,5 +110,50 @@ export async function sendSubscriptionConfirmationEmail(
       error: error.message,
     });
     // Don't throw - we want to continue even if email fails
+  }
+}
+
+/** Firestore's code for a document that is already there. */
+const ALREADY_EXISTS = 6;
+
+/**
+ * Confirms a paid PDF. The document is named after the checkout, so a webhook
+ * Stripe delivers twice mails once.
+ */
+export async function sendPdfConfirmationEmail(
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  const { email, name } = session.customer_details ?? {};
+  if (!email) {
+    logger.warn("Paid PDF without an email address, no confirmation sent");
+    return;
+  }
+  const payment = session.payment_intent;
+  try {
+    await db
+      .collection("mail")
+      .doc(`pdf_${session.id}`)
+      .create({
+        to: email,
+        message: pdfConfirmationMessage({
+          customerName: name ?? "",
+          amountPaid: formatAmount(
+            session.amount_total ?? 0,
+            session.currency ?? "eur",
+          ),
+          date: formatDate(session.created),
+          reference:
+            (typeof payment === "string" ? payment : payment?.id) ?? session.id,
+          site: emailBaseUrl.value(),
+          consent: confirmedConsent(session.metadata),
+        }),
+      });
+    logger.info("✉️ PDF confirmation email queued");
+  } catch (error: any) {
+    if (error?.code === ALREADY_EXISTS) return;
+    logger.error("Error queuing PDF confirmation email", {
+      error: error.message,
+    });
+    // Don't throw: the purchase itself went through.
   }
 }

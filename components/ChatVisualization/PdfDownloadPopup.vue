@@ -486,6 +486,9 @@
                     >
                       {{ $t("chooseSubscription") }}
                     </UiButton>
+                    <PurchaseLinks
+                      class="mt-3 justify-center text-wa-ink-muted"
+                    />
                     <!-- What Pro is, the AI first, for whoever wants to read
                          before paying. The PDF is still made when they are
                          back subscribed. -->
@@ -516,9 +519,14 @@
                     <p class="m-0 mt-2 text-sm text-wa-ink-muted">
                       {{ $t("popupOneTimePerk") }}
                     </p>
+                    <CheckoutConsent
+                      ref="oneTimeConsent"
+                      source="pdf_download_popup"
+                      class="mt-3 text-wa-ink"
+                    />
                     <UiButton
                       variant="secondary"
-                      class="mt-4"
+                      class="mt-3"
                       block
                       :loading="isOneTimeLoading"
                       @click="payOneTimeStripe"
@@ -1679,6 +1687,8 @@ export default {
     },
     async payOneTimeStripe() {
       if (this.isOneTimeLoading) return;
+      const consent = this.$refs.oneTimeConsent.read();
+      if (!consent) return;
       this.isOneTimeLoading = true;
       try {
         rememberOneTimeCheckoutChat(this.currentChatFingerprint);
@@ -1692,6 +1702,7 @@ export default {
               successUrl: `${window.location.origin}${this.$route.path}?session_id={CHECKOUT_SESSION_ID}&payment_success=true`,
               cancelUrl: window.location.href,
               sourcePage,
+              consent,
             }),
         });
       } catch (err) {

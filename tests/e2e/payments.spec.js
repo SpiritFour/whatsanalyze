@@ -16,6 +16,7 @@ const {
   stubCallable,
   stubStripeCheckout,
   test,
+  tickConsent,
 } = require("./fixtures");
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
 
@@ -25,6 +26,7 @@ const startOneTimeCheckout = async (
   button = "Download full chat PDF",
 ) => {
   await page.getByRole("button", { name: button }).first().click();
+  await tickConsent(page);
   await page.getByRole("button", { name: "Buy Now" }).click();
   await page.waitForURL("https://checkout.stripe.test/**");
 };
@@ -86,6 +88,7 @@ test.describe("buying the full PDF once", () => {
       .first()
       .click();
     await expect(page.getByText("Unlock the full PDF")).toBeVisible();
+    await tickConsent(page);
     await page.getByRole("button", { name: /Buy Now \(€7\.99\)/i }).click();
 
     await expect(page).toHaveURL(STRIPE_CHECKOUT);

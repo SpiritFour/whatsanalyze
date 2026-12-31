@@ -18,6 +18,7 @@ const {
   stubStripeCheckout,
   stubCallable,
   test,
+  tickConsent,
 } = require("./fixtures");
 
 const TONE = fs.readFileSync(path.join(__dirname, "../fixtures/tone.opus"));
@@ -658,6 +659,7 @@ test.describe("voice messages as text", () => {
       await page.locator("#uploadmytextfile").setInputFiles(await voiceChat());
       await expectAnalysis(page);
       await page.locator("[data-voice-unlock]").click();
+      await tickConsent(page);
       await page.getByRole("button", { name: "Buy Now" }).click();
       await page.waitForURL(STRIPE_CHECKOUT);
 
@@ -692,6 +694,7 @@ test.describe("voice messages as text", () => {
 
       await openTool(page);
       await page.locator("[data-voice-unlock]").click();
+      await tickConsent(page);
       await page.getByRole("button", { name: "Buy Now" }).click();
       await page.waitForURL(STRIPE_CHECKOUT);
       await page.goto("/");

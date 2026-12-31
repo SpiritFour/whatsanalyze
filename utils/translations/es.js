@@ -1124,7 +1124,70 @@ export default {
   says: "dice",
   about: "Sobre nosotras",
   impressumLanguageNote:
-    "El aviso legal y la política de privacidad que siguen son los originales alemanes jurídicamente vinculantes, tal y como exige la ley alemana. Las condiciones de uso están en inglés.",
+    "El aviso legal, las condiciones de compra y suscripción, la información sobre el desistimiento y la política de privacidad son los originales alemanes jurídicamente vinculantes. Tras el texto alemán de las condiciones de compra y del desistimiento hay una traducción al inglés. Las demás condiciones de uso están en inglés.",
+  withdrawal: {
+    button: "Desistir del contrato aquí",
+    title: "Desistir del contrato",
+    metaDescription:
+      "¿Has comprado Pro, Ultra o un PDF y has cambiado de idea? Desiste del contrato en línea en un plazo de 14 días. Recibirás un acuse de recibo por correo.",
+    intro:
+      "Tienes 14 días desde la compra para desistir, sin dar ningún motivo. Rellena el formulario y confírmalo. Recibirás enseguida un acuse de recibo por correo.",
+    nameLabel: "Tu nombre",
+    emailLabel: "Correo electrónico para el acuse de recibo",
+    emailHint: "Mejor el que usaste para pagar, así encontramos tu compra.",
+    purchaseLabel: "¿Qué compraste?",
+    pdf: "Exportación en PDF",
+    pdfNote:
+      "Si antes de pagar aceptaste que el PDF se entregara de inmediato, el derecho de desistimiento terminó con ello. Aun así puedes enviar el formulario: revisamos cada caso.",
+    referenceLabel: "ID de suscripción o fecha de compra (opcional)",
+    referenceHint:
+      "El ID empieza por «sub_» y está en tu correo de confirmación.",
+    next: "Continuar",
+    reviewTitle: "Revisa y confirma",
+    change: "Cambiar algo",
+    confirm: "Confirmar desistimiento",
+    sending: "Enviando…",
+    doneTitle: "Hemos recibido tu desistimiento",
+    doneText: "Recibido el {time}. Enviamos un acuse de recibo a {email}.",
+    doneNext:
+      "Revisaremos tu compra y te responderemos por correo. Si te corresponde un reembolso, lo recibirás en un plazo de 14 días por el mismo medio con el que pagaste.",
+    error:
+      "No ha funcionado. Inténtalo de nuevo o envía tu desistimiento por correo a {email}. Es igual de válido.",
+    cancelNote:
+      "¿Solo quieres evitar el próximo cobro? Entonces cancela tu suscripción. Conservas el acceso hasta el final del periodo pagado.",
+    infoLink: "Leer la información sobre el desistimiento",
+  },
+  cancellation: {
+    button: "Cancelar contratos aquí",
+    title: "Cancelar tu contrato",
+    metaDescription:
+      "Cancela WhatsAnalyze Pro o Ultra en línea, sin iniciar sesión. Recibirás enseguida una confirmación por correo.",
+    contractLabel: "¿Qué contrato quieres cancelar?",
+    referenceLabel: "ID de suscripción (opcional)",
+    emailLabel: "Correo electrónico",
+    emailHint:
+      "Mejor el que usaste para pagar. La confirmación también se envía ahí.",
+    kindLabel: "Tipo de cancelación",
+    ordinary: "Cancelación ordinaria",
+    goodCause: "Cancelación extraordinaria por causa justificada",
+    reasonLabel: "Motivo de la cancelación",
+    endLabel: "¿Cuándo debe terminar el contrato?",
+    earliest: "Lo antes posible",
+    onDate: "En una fecha concreta",
+    dateLabel: "Fecha",
+    confirm: "cancelar ahora",
+    doneTitle: "Hemos recibido tu cancelación",
+    doneText:
+      "Recibida el {time}. Enviamos la confirmación con la fecha de fin a {email}.",
+    save: "Guardar cancelación",
+    error:
+      "No ha funcionado. Inténtalo de nuevo o envía tu cancelación por correo a {email}. Es igual de válida.",
+  },
+  checkoutConsent: {
+    missing: "Marca esta casilla para continuar.",
+    withdrawalInfo: "Información sobre el desistimiento",
+    terms: "Condiciones de compra",
+  },
   aboutPoints:
     "Somos un grupo de <b>amigos de la universidad</b>. Como hace poco todos dejamos WhatsApp y queríamos analizar cómo evolucionaron los chats a lo largo de los años. <br /> <br /> Como <b>estudiantes de Informática</b> son paranoicos y piensan que pueden hacer todo mejor, naturalmente queríamos construir una solución nosotros mismos, donde <b>ningún dato personal</b> se comparta o se haga público.",
   pdfCustomizeTitle: "¿Quieres otro estilo?",
@@ -1372,6 +1435,8 @@ export default {
     toolViewerTitle: "Visor y buscador de chats",
     toolViewerText:
       "Abre un chat exportado y léelo como en la app. Busca, filtra por persona o fecha y salta a cualquier día.",
+    previousTool: "Herramienta anterior ({group})",
+    nextTool: "Herramienta siguiente ({group})",
     openTool: "Abrir herramienta",
     comingSoon: "Próximamente",
     sectionPillarsEyebrow: "Privacidad por diseño",
@@ -2227,6 +2292,22 @@ export default {
     coachPlaceholder_ask:
       "p. ej. ¿Por qué nuestras discusiones siempre van a más?",
     coachPlaceholder_reply: "Pega el mensaje que quieres enviar…",
+    coach_play: "Ensayar una conversación",
+    coachPlaceholder_play:
+      "p. ej. Mañana quiero decir que no me siento una prioridad.",
+    coachPlayIntro:
+      "Escribe lo que piensas decir. La IA mira cómo reaccionó la otra persona a cosas parecidas en este chat y te dice qué puedes esperar. No puede saberlo con certeza.",
+    coachPlayGateTitle: "Ensaya una conversación antes de tenerla",
+    coachPlayGateText:
+      "Escribe lo que piensas decir y nuestra IA más potente te dice cómo puede reaccionar la otra persona, según cómo ha reaccionado antes en este chat, y cómo decirlo para que llegue mejor. Incluido en Ultra.",
+    coachNotePlay:
+      "Usa nuestro modelo de IA más potente, unas pocas veces al día.",
+    coachNotePlayLeft:
+      "Usa nuestro modelo de IA más potente. Te quedan hoy: {n}.",
+    error_play_daily_limit:
+      "Ya has usado todos los ensayos de conversación de hoy. Mañana tendrás más; mientras tanto, puedes seguir haciendo preguntas.",
+    error_play_cap:
+      "Los ensayos de conversación de hoy se han agotado para todos. Vuelve a intentarlo mañana.",
     coachSend: "Enviar",
     coachThinking: "Pensando en vuestro chat…",
     coachNoteLocal:

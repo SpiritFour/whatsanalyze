@@ -1095,7 +1095,69 @@ export default {
   says: "말했어요",
   about: "소개",
   impressumLanguageNote:
-    "아래의 법적 고지와 개인정보 처리방침은 독일 법에 따라 법적 효력을 가진 독일어 원문이에요. 이용 약관은 영어로 제공돼요.",
+    "법적 고지, 구매 및 구독 조건, 철회 안내, 개인정보 처리방침은 법적 효력을 가진 독일어 원문이에요. 구매 조건과 철회 안내는 독일어 뒤에 영어 번역이 있어요. 그 밖의 이용 약관은 영어로 제공돼요.",
+  withdrawal: {
+    button: "계약 철회하기",
+    title: "계약 철회",
+    metaDescription:
+      "Pro, Ultra 또는 PDF를 구매한 뒤 마음이 바뀌었나요? 14일 이내에 온라인으로 계약을 철회하세요. 접수 확인 메일을 보내드려요.",
+    intro:
+      "구매 후 14일 이내에는 이유를 밝히지 않고 철회할 수 있어요. 양식을 작성하고 확정하세요. 접수 확인 메일을 바로 보내드려요.",
+    nameLabel: "이름",
+    emailLabel: "접수 확인을 받을 이메일 주소",
+    emailHint: "결제할 때 쓴 주소면 구매 내역을 바로 찾을 수 있어요.",
+    purchaseLabel: "무엇을 구매했나요?",
+    pdf: "PDF 내보내기",
+    pdfNote:
+      "결제 전에 PDF가 바로 제공되는 데 동의했다면 철회권은 그때 사라졌어요. 그래도 양식은 보낼 수 있어요. 한 건씩 확인할게요.",
+    referenceLabel: "구독 ID 또는 구매일(선택)",
+    referenceHint: "ID는 “sub_”로 시작하고 확인 메일에 있어요.",
+    next: "계속",
+    reviewTitle: "확인하고 확정하기",
+    change: "수정하기",
+    confirm: "철회 확정하기",
+    sending: "보내는 중...",
+    doneTitle: "계약 철회가 접수되었어요",
+    doneText: "접수 시각: {time}. {email} 주소로 접수 확인 메일을 보내드려요.",
+    doneNext:
+      "구매 내역을 확인한 뒤 이메일로 답변드릴게요. 환불 금액이 있으면 결제하신 수단으로 14일 이내에 돌려드려요.",
+    error:
+      "전송하지 못했어요. 다시 시도하거나 {email} 주소로 철회 의사를 메일로 보내주세요. 효력은 같아요.",
+    cancelNote:
+      "다음 결제만 막고 싶나요? 그렇다면 구독을 해지하세요. 결제한 기간이 끝날 때까지 이용할 수 있어요.",
+    infoLink: "철회 안내 읽기",
+  },
+  cancellation: {
+    button: "여기서 계약 해지",
+    title: "계약 해지",
+    metaDescription:
+      "WhatsAnalyze Pro 또는 Ultra를 로그인 없이 온라인으로 해지하세요. 확인 메일을 바로 보내드려요.",
+    contractLabel: "어떤 계약을 해지할까요?",
+    referenceLabel: "구독 ID(선택)",
+    emailLabel: "이메일 주소",
+    emailHint:
+      "결제할 때 쓴 주소가 가장 좋아요. 확인 메일도 그 주소로 보내드려요.",
+    kindLabel: "해지 유형",
+    ordinary: "일반 해지",
+    goodCause: "중대한 사유로 인한 특별 해지",
+    reasonLabel: "해지 사유",
+    endLabel: "계약을 언제 끝낼까요?",
+    earliest: "가능한 한 빨리",
+    onDate: "날짜 지정",
+    dateLabel: "날짜",
+    confirm: "지금 해지하기",
+    doneTitle: "계약 해지가 접수되었어요",
+    doneText:
+      "접수 시각: {time}. 계약 종료일이 담긴 확인 메일을 {email} 주소로 보내드려요.",
+    save: "해지 내용 저장",
+    error:
+      "전송하지 못했어요. 다시 시도하거나 {email} 주소로 해지 의사를 메일로 보내주세요. 효력은 같아요.",
+  },
+  checkoutConsent: {
+    missing: "계속하려면 이 칸에 체크해 주세요.",
+    withdrawalInfo: "철회 안내",
+    terms: "구매 조건",
+  },
   aboutPoints:
     "저희는 <b>대학 친구들</b>로 이루어진 팀이에요. 최근에 모두 WhatsApp을 떠났고, 그동안 우리 대화가 어떻게 변해 왔는지 분석하고 싶었어요. <br /> <br /> <b>컴퓨터공학 전공자</b>로서 저희는 늘 조심스럽고, 무엇이든 더 잘 만들 수 있다고 생각하는 편이에요. 그래서 자연스럽게 직접 해결책을 만들고 싶었어요. 여기서는 <b>개인 데이터</b>가 공유되거나 공개되지 않아요.",
   exampleGraphSubtitle1:
@@ -1344,6 +1406,8 @@ export default {
     toolViewerTitle: "채팅 뷰어 및 검색",
     toolViewerText:
       "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
+    previousTool: "이전 도구 ({group})",
+    nextTool: "다음 도구 ({group})",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",
@@ -2184,6 +2248,20 @@ export default {
     coach_reply: "답장 도와주기",
     coachPlaceholder_ask: "예: 우리 말다툼은 왜 항상 격해질까요?",
     coachPlaceholder_reply: "보내고 싶은 메시지를 붙여 넣으세요…",
+    coach_play: "대화 미리 해보기",
+    coachPlaceholder_play:
+      "예: 내일 내가 우선순위가 아닌 것 같다고 말하고 싶어요.",
+    coachPlayIntro:
+      "하려는 말을 적어 주세요. AI가 이 채팅에서 상대가 비슷한 말에 어떻게 반응했는지 보고, 어떤 반응이 나올 수 있는지 알려 드려요. 확실히 알 수는 없어요.",
+    coachPlayGateTitle: "대화하기 전에 미리 해보세요",
+    coachPlayGateText:
+      "하려는 말을 적으면 가장 뛰어난 AI가 이 채팅에서 상대가 보인 반응을 바탕으로 어떻게 반응할 수 있는지, 어떻게 말하면 더 잘 전해질지 알려 드려요. Ultra에 포함됩니다.",
+    coachNotePlay: "가장 뛰어난 AI 모델을 사용해요. 하루에 몇 번 쓸 수 있어요.",
+    coachNotePlayLeft: "가장 뛰어난 AI 모델을 사용해요. 오늘 남은 횟수: {n}회.",
+    error_play_daily_limit:
+      "오늘의 대화 미리 해보기를 모두 사용했어요. 내일 다시 쓸 수 있고, 그동안 질문은 계속할 수 있어요.",
+    error_play_cap:
+      "오늘은 대화 미리 해보기가 모두 소진됐어요. 내일 다시 시도해 주세요.",
     coachSend: "보내기",
     coachThinking: "채팅 내용을 생각하는 중이에요…",
     coachNoteLocal: "기기에서 실행되며 최근 몇 개의 메시지를 기억해요.",

@@ -26,6 +26,7 @@ export const localeCodes = [
 export const localizedPages = [
   "",
   "about",
+  "cancel",
   "chats",
   "how-to-export-your-telegram-chat",
   "how-to-export-your-facebook-messenger-chat",
@@ -61,6 +62,7 @@ export const localizedPages = [
   "tools/voice-message-transcription",
   "what-brandon-thinks-alternative",
   "what-brandon-thinks-promo-code",
+  "withdrawal",
   "wrapped",
   "wrapped/results",
   "wrapped/subscription/success",

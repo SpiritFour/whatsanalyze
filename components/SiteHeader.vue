@@ -10,7 +10,7 @@
         <span class="site-header__wordmark">WhatsAnalyze</span>
       </NuxtLink>
 
-      <nav class="site-header__nav" aria-label="Products">
+      <nav v-if="!plain" class="site-header__nav" aria-label="Products">
         <NuxtLink
           v-for="product in products"
           :key="product.key"
@@ -26,7 +26,7 @@
       </nav>
 
       <div class="site-header__actions">
-        <nav class="site-header__nav site-header__nav--support">
+        <nav v-if="!plain" class="site-header__nav site-header__nav--support">
           <!-- An active subscription has its own pill below. -->
           <NuxtLink
             v-for="link in supportLinks.filter((l) => !l.active)"
@@ -43,7 +43,7 @@
           <!-- A subscriber sees at a glance, on every width, that Pro is on.
                The state lives in localStorage, so only in the browser. -->
           <NuxtLink
-            v-if="hasActiveSubscription"
+            v-if="hasActiveSubscription && !plain"
             :to="localePath('/subscribe')"
             class="site-header__pro"
             data-testid="header-subscription-active"
@@ -59,7 +59,7 @@
                it, and how to forget it. Only for a visitor who has some, so
                only ever in the browser. -->
           <NuxtLink
-            v-if="savedChats.length"
+            v-if="savedChats.length && !plain"
             :to="localePath('/chats')"
             class="site-header__link site-header__link--chats"
             data-testid="header-your-chats"
@@ -89,6 +89,7 @@
         </ClientOnly>
         <LanguageSwitcher />
         <button
+          v-if="!plain"
           type="button"
           class="site-header__burger"
           :aria-expanded="menuOpen"
@@ -156,6 +157,11 @@ import {
   SUPPORTED_MESSENGERS,
   wrappedLandingLocation,
 } from "~/utils/messengers/supported";
+
+defineProps({
+  /** Only the logo and the languages (layouts/default.vue). */
+  plain: { type: Boolean, default: false },
+});
 
 const { t } = useI18n();
 const localePath = useLocalePath();

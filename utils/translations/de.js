@@ -1132,7 +1132,72 @@ export default {
   says: "sagt",
   about: "Über die Macher",
   impressumLanguageNote:
-    "Impressum und Datenschutzerklärung sind die rechtlich verbindlichen deutschen Originale. Die Nutzungsbedingungen sind auf Englisch.",
+    "Impressum, die Bedingungen für Käufe und Abos, die Widerrufsbelehrung und die Datenschutzerklärung sind die rechtlich verbindlichen deutschen Originale. Die übrigen Nutzungsbedingungen sind auf Englisch.",
+  withdrawal: {
+    button: "Vertrag widerrufen",
+    title: "Vertrag widerrufen",
+    metaDescription:
+      "Pro, Ultra oder ein PDF gekauft und es dir anders überlegt? Widerrufe den Vertrag innerhalb von 14 Tagen online. Die Bestätigung kommt per E-Mail.",
+    intro:
+      "Du kannst innerhalb von 14 Tagen nach dem Kauf widerrufen, ohne einen Grund zu nennen. Füll das Formular aus und bestätige es. Die Eingangsbestätigung bekommst du sofort per E-Mail.",
+    nameLabel: "Dein Name",
+    emailLabel: "E-Mail-Adresse für die Bestätigung",
+    emailHint:
+      "Am besten die, mit der du bezahlt hast. So finden wir deinen Kauf.",
+    purchaseLabel: "Was hast du gekauft?",
+    pdf: "PDF-Export",
+    pdfNote:
+      "Hast du vor dem Bezahlen zugestimmt, dass das PDF sofort bereitgestellt wird, ist das Widerrufsrecht damit erloschen. Du kannst das Formular trotzdem senden: Wir prüfen jeden Fall.",
+    referenceLabel: "Abo-ID oder Kaufdatum (freiwillig)",
+    referenceHint:
+      "Die ID beginnt mit „sub_“ und steht in deiner Bestätigungsmail.",
+    next: "Weiter",
+    reviewTitle: "Prüfen und bestätigen",
+    change: "Etwas ändern",
+    confirm: "Widerruf bestätigen",
+    sending: "Wird gesendet …",
+    doneTitle: "Dein Widerruf ist eingegangen",
+    doneText:
+      "Eingegangen am {time}. Wir schicken eine Eingangsbestätigung an {email}.",
+    doneNext:
+      "Wir prüfen deinen Kauf und melden uns per E-Mail. Steht dir Geld zu, bekommst du es innerhalb von 14 Tagen auf demselben Weg zurück, auf dem du bezahlt hast.",
+    error:
+      "Das hat nicht geklappt. Versuch es noch einmal oder schick deinen Widerruf per E-Mail an {email}. Das gilt genauso.",
+    cancelNote:
+      "Willst du nur die nächste Zahlung stoppen? Dann kündige dein Abo. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
+    infoLink: "Widerrufsbelehrung lesen",
+  },
+  cancellation: {
+    button: "Verträge hier kündigen",
+    title: "Vertrag kündigen",
+    metaDescription:
+      "WhatsAnalyze Pro oder Ultra online kündigen, ohne Anmeldung. Die Bestätigung kommt sofort per E-Mail.",
+    contractLabel: "Welchen Vertrag möchtest du kündigen?",
+    referenceLabel: "Abo-ID (freiwillig)",
+    emailLabel: "E-Mail-Adresse",
+    emailHint:
+      "Am besten die, mit der du bezahlt hast. Dorthin geht auch die Bestätigung.",
+    kindLabel: "Art der Kündigung",
+    ordinary: "Ordentliche Kündigung",
+    goodCause: "Außerordentliche Kündigung aus wichtigem Grund",
+    reasonLabel: "Kündigungsgrund",
+    endLabel: "Wann soll der Vertrag enden?",
+    earliest: "Zum nächstmöglichen Zeitpunkt",
+    onDate: "An einem bestimmten Datum",
+    dateLabel: "Datum",
+    confirm: "jetzt kündigen",
+    doneTitle: "Deine Kündigung ist eingegangen",
+    doneText:
+      "Eingegangen am {time}. Wir schicken die Bestätigung mit dem Vertragsende an {email}.",
+    save: "Kündigung speichern",
+    error:
+      "Das hat nicht geklappt. Versuch es noch einmal oder schick deine Kündigung per E-Mail an {email}. Das gilt genauso.",
+  },
+  checkoutConsent: {
+    missing: "Bitte setz hier das Häkchen, um fortzufahren.",
+    withdrawalInfo: "Widerrufsbelehrung",
+    terms: "Kaufbedingungen",
+  },
   aboutPoints:
     "Wir sind eine Gruppe von <b>Universitätsfreunden</b>. Da wir vor kurzem alle WhatsApp verlassen haben, wollten wir analysieren, wie sich unsere Chats über die Jahre entwickelt haben. <br /> <br />Da <b>Informatikstudenten</b> paranoid sind und denken, dass sie alles besser können, wollten wir natürlich selbst eine Lösung bauen, bei der <b>keine persönlichen Daten</b> geteilt oder öffentlich gemacht werden.",
   exampleGraphSubtitle1:
@@ -1387,6 +1452,8 @@ export default {
     toolViewerTitle: "Chat-Viewer & Suche",
     toolViewerText:
       "Öffne einen exportierten Chat und lies ihn wie in der App. Durchsuche ihn, filtere nach Person oder Datum und springe zu jedem Tag.",
+    previousTool: "Vorheriges Tool ({group})",
+    nextTool: "Nächstes Tool ({group})",
     openTool: "Tool öffnen",
     comingSoon: "In Kürze verfügbar",
     sectionPillarsEyebrow: "Privatsphäre an erster Stelle",
@@ -2244,6 +2311,22 @@ export default {
     coach_reply: "Hilf mir beim Antworten",
     coachPlaceholder_ask: "z. B. Warum eskalieren unsere Streits immer?",
     coachPlaceholder_reply: "Füge die Nachricht ein, die du senden willst…",
+    coach_play: "Gespräch durchspielen",
+    coachPlaceholder_play:
+      "z. B. Ich will morgen sagen, dass ich mich nicht wichtig genug fühle.",
+    coachPlayIntro:
+      "Schreib, was du sagen willst. Die KI schaut, wie die andere Person in diesem Chat auf Ähnliches reagiert hat, und sagt dir, womit du rechnen kannst. Sicher wissen kann sie es nicht.",
+    coachPlayGateTitle: "Spiel ein Gespräch durch, bevor du es führst",
+    coachPlayGateText:
+      "Schreib, was du sagen willst. Unsere stärkste KI sagt dir, wie die andere Person reagieren könnte, ausgehend von ihren bisherigen Reaktionen in diesem Chat, und wie es besser ankommen könnte. Teil von Ultra.",
+    coachNotePlay:
+      "Läuft auf unserem stärksten KI-Modell, ein paar Mal am Tag.",
+    coachNotePlayLeft:
+      "Läuft auf unserem stärksten KI-Modell. Heute noch übrig: {n}.",
+    error_play_daily_limit:
+      "Du hast heute schon alle Gespräche durchgespielt, die pro Tag drin sind. Morgen geht es weiter, Fragen stellen kannst du auch heute noch.",
+    error_play_cap:
+      "Das Durchspielen ist für heute bei allen aufgebraucht. Bitte versuch es morgen wieder.",
     coachSend: "Senden",
     coachThinking: "Denke über euren Chat nach…",
     coachNoteLocal:

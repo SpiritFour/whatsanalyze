@@ -11,14 +11,17 @@
     <section class="impressum-surface">
       <div class="impressum-surface__inner">
         <article class="impressum">
-          <!-- The imprint and the privacy policy are the legally binding
-               German originals (§ 5 DDG, DSGVO); only the terms of service
-               are in English. Say so, rather than leaving an English reader
+          <!-- The imprint, the purchase terms, the withdrawal information and
+               the privacy policy are the legally binding German originals
+               (§ 5 DDG, BGB, DSGVO); the other terms of service are in
+               English. Say so, rather than leaving an English reader
                wondering why the page switched language. -->
           <p class="impressum__lang-note">{{ $t("impressumLanguageNote") }}</p>
           <nav class="impressum__toc" aria-label="Inhalt">
             <a href="#anbieter">Impressum</a>
             <a href="#haftungsausschluss">Haftungsausschluss</a>
+            <a href="#kaeufe">Käufe und Abos</a>
+            <a href="#widerruf">Widerrufsbelehrung</a>
             <a href="#terms">Terms and Conditions</a>
             <a href="#datenschutz">Datenschutzerklärung</a>
           </nav>
@@ -163,6 +166,179 @@
               einverstanden.
             </p>
           </section>
+          <!-- The terms for what is sold here, and the withdrawal information:
+               German is binding, the English below each is a translation. -->
+          <section id="kaeufe" class="impressum__section">
+            <div lang="de" dir="ltr">
+              <h2>Käufe und Abos</h2>
+              <h3>Vertragspartner</h3>
+              <p>
+                Verkäufer und Anbieter von WhatsAnalyze Pro, WhatsAnalyze Ultra
+                und dem PDF-Export ist die WhatsAnalyze GbR (siehe
+                <a href="#anbieter">Impressum</a>).
+              </p>
+              <h3>Bezahlung</h3>
+              <p>Die Zahlung wickelt Stripe für uns ab.</p>
+              <h3>Preise</h3>
+              <p>
+                Es gilt der Preis, der vor dem Kauf angezeigt wird. Er ist ein
+                Endpreis. Als Kleinunternehmer nach §&nbsp;19 UStG weisen wir
+                keine Umsatzsteuer aus.
+              </p>
+              <h3>Vertragsschluss</h3>
+              <p>
+                Der Vertrag kommt zustande, wenn Sie auf der Bezahlseite den
+                Kauf abschließen und die Zahlung bestätigt ist. Danach schalten
+                wir die Leistung sofort frei.
+              </p>
+              <h3>Monatsabo</h3>
+              <p>
+                Das Abo verlängert sich jeweils um einen Monat, bis Sie
+                kündigen. Ein reduzierter erster Monat gilt nur für die erste
+                Zahlung, danach gilt der reguläre Monatspreis.
+              </p>
+              <h3>Jahresabo</h3>
+              <p>
+                Sie zahlen ein Jahr im Voraus. Danach läuft der Vertrag zum dann
+                angezeigten Monatspreis monatlich weiter und ist jederzeit zum
+                Ende des laufenden Monats kündbar.
+              </p>
+              <h3>Kündigung</h3>
+              <p>
+                Sie können jederzeit zum Ende des bezahlten Zeitraums kündigen:
+                auf whatsanalyze.com ohne Anmeldung über
+                <NuxtLink to="/de/cancel/">„Verträge hier kündigen“</NuxtLink>
+                (unten auf jeder Seite), mit Anmeldung unter
+                <NuxtLink to="/de/subscribe/">„Abo verwalten“</NuxtLink> oder
+                per E-Mail an
+                <a :href="`mailto:${SELLER_EMAIL}`">{{ SELLER_EMAIL }}</a
+                >.
+              </p>
+              <h3>Wechsel von Pro zu Ultra</h3>
+              <p>
+                Das Pro-Abo endet mit dem bereits bezahlten Monat und verlängert
+                sich nicht.
+              </p>
+              <h3>Gesetzliche Rechte</h3>
+              <p>
+                Ihr Widerrufsrecht und die gesetzlichen Rechte bei Mängeln
+                digitaler Produkte (§§ 327 ff. BGB) bleiben unberührt.
+              </p>
+              <h3>Recht</h3>
+              <p>
+                Es gilt deutsches Recht. Zwingende Verbraucherrechte des Landes,
+                in dem Sie leben, bleiben bestehen.
+              </p>
+            </div>
+
+            <div lang="en" dir="ltr" class="impressum__translation">
+              <h2>Purchases and subscriptions</h2>
+              <p class="impressum__translation-note">
+                Translation. The German text above is binding.
+              </p>
+              <h3>Contracting party</h3>
+              <p>
+                WhatsAnalyze GbR is the seller and provider of WhatsAnalyze Pro,
+                WhatsAnalyze Ultra and the PDF export (see the
+                <a href="#anbieter">imprint</a>).
+              </p>
+              <h3>Payment</h3>
+              <p>Stripe processes the payment for us.</p>
+              <h3>Prices</h3>
+              <p>
+                The price shown before the purchase applies. It is the final
+                price. As a small business under §&nbsp;19 UStG (German VAT
+                Act), we don't show VAT.
+              </p>
+              <h3>Conclusion of the contract</h3>
+              <p>
+                The contract is concluded when you complete the purchase on the
+                payment page and the payment is confirmed. We then unlock what
+                you bought right away.
+              </p>
+              <h3>Monthly subscription</h3>
+              <p>
+                The subscription renews by one month at a time until you cancel.
+                A reduced first month applies to the first payment only; after
+                that, the regular monthly price applies.
+              </p>
+              <h3>Yearly subscription</h3>
+              <p>
+                You pay one year in advance. After that, the contract continues
+                monthly at the monthly price shown at that time and can be
+                cancelled at any time to the end of the current month.
+              </p>
+              <h3>Cancellation</h3>
+              <p>
+                You can cancel at any time to the end of the period you paid
+                for: on whatsanalyze.com without logging in through
+                <NuxtLink to="/cancel/">“Cancel contracts here”</NuxtLink> (at
+                the bottom of every page), logged in under
+                <NuxtLink to="/subscribe/">“Manage Subscription”</NuxtLink> or
+                by email to
+                <a :href="`mailto:${SELLER_EMAIL}`">{{ SELLER_EMAIL }}</a
+                >.
+              </p>
+              <h3>Moving from Pro to Ultra</h3>
+              <p>
+                The Pro subscription ends with the month already paid for and
+                does not renew.
+              </p>
+              <h3>Statutory rights</h3>
+              <p>
+                Your right of withdrawal and your statutory rights in case of
+                defects in digital products (§§ 327 ff. BGB, German Civil Code)
+                remain unaffected.
+              </p>
+              <h3>Law</h3>
+              <p>
+                German law applies. Mandatory consumer rights of the country in
+                which you live remain in place.
+              </p>
+            </div>
+          </section>
+          <section id="widerruf" class="impressum__section">
+            <div
+              v-for="info in withdrawalInfos"
+              :key="info.lang"
+              :lang="info.lang"
+              dir="ltr"
+              :class="{ impressum__translation: info.lang === 'en' }"
+            >
+              <h2>{{ info.title }}</h2>
+              <p v-if="info.lang === 'en'" class="impressum__translation-note">
+                Translation. The German text above is binding.
+              </p>
+              <template
+                v-for="{ heading, paragraphs } in info.sections"
+                :key="heading"
+              >
+                <h3>{{ heading }}</h3>
+                <p v-for="paragraph in paragraphs" :key="paragraph">
+                  <!-- The one address in the text, as a link. -->
+                  <template
+                    v-for="(part, i) in paragraph.split(info.url)"
+                    :key="i"
+                    ><NuxtLink v-if="i" :to="info.path">{{ info.url }}</NuxtLink
+                    >{{ part }}</template
+                  >
+                </p>
+              </template>
+              <p>
+                <NuxtLink :to="info.path" class="impressum__withdraw">{{
+                  info.lang === "de"
+                    ? "Vertrag widerrufen"
+                    : "Withdraw from contract here"
+                }}</NuxtLink>
+              </p>
+              <h3>{{ info.form.title }}</h3>
+              <p>{{ info.form.hint }}</p>
+              <ul>
+                <li v-for="line in info.form.lines" :key="line">{{ line }}</li>
+              </ul>
+              <p>{{ info.form.footnote }}</p>
+            </div>
+          </section>
           <section id="terms" class="impressum__section" lang="en">
             <h2>Terms and Conditions</h2>
 
@@ -191,10 +367,11 @@
               assistance to the Client in the most appropriate manner for the
               express purpose of meeting the Client’s needs in respect of
               provision of the Company’s stated services, in accordance with and
-              subject to, prevailing law of Netherlands. Any use of the above
-              terminology or other words in the singular, plural, capitalization
-              and/or he/she or they, are taken as interchangeable and therefore
-              as referring to same.
+              subject to German law. Mandatory consumer rights of the country in
+              which you live remain in place. Any use of the above terminology
+              or other words in the singular, plural, capitalization and/or
+              he/she or they, are taken as interchangeable and therefore as
+              referring to same.
             </p>
 
             <h3>Cookies</h3>
@@ -976,10 +1153,43 @@
               Sie uns Ihren Namen, Ihre E-Mail-Adresse und den Grund der Anfrage
               mitteilen.
             </p>
+            <h3 id="widerrufsformular">Widerruf eines Vertrags</h3>
+            <p>
+              Wenn Sie einen Vertrag widerrufen, verarbeiten wir Ihren Namen,
+              Ihre E-Mail-Adresse, den betroffenen Kauf, freiwillige Angaben
+              dazu sowie Sprache und Zeitpunkt, um den Widerruf zu bestätigen
+              und zu bearbeiten (Art. 6 Abs. 1 lit. b und c DSGVO).
+            </p>
+            <p>
+              Wir speichern den Widerruf sechs Jahre ab dem Ende des
+              Kalenderjahres, in dem er bei uns eingegangen ist, und löschen ihn
+              danach. In unserer Datenbank geschieht das automatisch, die
+              E-Mails dazu in unserem Postfach löschen wir selbst.
+            </p>
+            <h3 id="kuendigungsformular">Kündigung eines Vertrags</h3>
+            <p>
+              Wenn Sie einen Vertrag über unser Formular kündigen, verarbeiten
+              wir Ihren Namen, Ihre E-Mail-Adresse, den Vertrag, die Art der
+              Kündigung, das gewünschte Vertragsende, bei einer
+              außerordentlichen Kündigung den Grund, eine freiwillig angegebene
+              Abo-ID sowie Sprache und Zeitpunkt. Damit ordnen wir die Kündigung
+              Ihrem Vertrag zu, beenden ihn bei unserem Zahlungsdienstleister
+              Stripe und bestätigen Ihnen die Kündigung (Art. 6 Abs. 1 lit. b
+              und c DSGVO).
+            </p>
+            <p>
+              Wir speichern die Kündigung sechs Jahre ab dem Ende des
+              Kalenderjahres, in dem sie bei uns eingegangen ist, und löschen
+              sie danach. In unserer Datenbank geschieht das automatisch, die
+              E-Mails dazu in unserem Postfach löschen wir selbst.
+            </p>
             <h3 id="e-mail">E-Mail-Postfach und E-Mail-Versand</h3>
             <p>
               Unser Postfach (z. B. support@whatsanalyze.com) und den Versand
-              unserer E-Mails (Abo-Bestätigung, Code für die App-Freischaltung,
+              unserer E-Mails (Abo-Bestätigung, Bestätigung eines PDF-Kaufs,
+              Eingangsbestätigung eines Widerrufs, Mitteilung über den Widerruf
+              an unser Postfach, Bestätigung einer Kündigung, Mitteilung über
+              die Kündigung an unser Postfach, Code für die App-Freischaltung,
               Erinnerung an die Wrapped-Analyse, Nachrichten aus dem
               Kontaktformular) betreibt für uns der E-Mail-Anbieter Purelymail.
               Dabei werden Ihre E-Mail-Adresse und der Inhalt der E-Mails auf
@@ -1505,10 +1715,23 @@
 </template>
 
 <script>
+import {
+  SELLER_EMAIL,
+  withdrawalInfo,
+  withdrawalUrl,
+} from "~/functions/src/legal/withdrawalInfo";
+
 export default {
   name: "Impressum",
   setup() {
-    return { localePath: useLocalePath() };
+    // The same text the purchase mails carry, German first.
+    const withdrawalInfos = ["de", "en"].map((lang) => ({
+      lang,
+      url: withdrawalUrl(lang),
+      path: withdrawalUrl(lang, ""),
+      ...withdrawalInfo(lang),
+    }));
+    return { localePath: useLocalePath(), SELLER_EMAIL, withdrawalInfos };
   },
   data() {
     return { contactDialog: false };
@@ -1705,6 +1928,25 @@ export default {
       margin-top: 0.75rem;
     }
   }
+}
+
+.impressum__translation {
+  margin-top: 2.5rem;
+}
+
+.impressum__translation-note {
+  font-style: italic;
+}
+
+.impressum .impressum__withdraw {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 1.4rem;
+  border: 1px solid $wa-accent-dark;
+  border-radius: $wa-radius-pill;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .impressum__contact-link {

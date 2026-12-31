@@ -1,18 +1,23 @@
 <template>
   <div class="flex min-h-screen flex-col">
-    <SiteHeader />
-    <WrappedBanner />
+    <SiteHeader :plain="plain" />
+    <WrappedBanner v-if="!plain" />
 
     <main class="flex-[1_0_auto] overflow-x-hidden">
       <slot />
     </main>
 
-    <SiteFooter />
+    <SiteFooter :plain="plain" />
   </div>
 </template>
 
 <script setup>
 import { useLocaleHead } from "#i18n";
+
+// A page that is about one thing only (definePageMeta) gets the logo, the
+// languages and the legal links around it, and nothing that leads away.
+const route = useRoute();
+const plain = computed(() => route.meta.plain === true);
 
 // nuxt.config hardcodes lang="en", so /de/ and /fr/ told every crawler they
 // were English pages, and no route ever pointed at its translations. This is

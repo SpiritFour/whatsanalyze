@@ -4,6 +4,7 @@ import {
   getAnalyticsIds,
   type AnalyticsItem,
 } from "~/composables/useAnalytics";
+import type { CheckoutConsent } from "~/functions/src/legal/checkoutConsent";
 import { currentCheckoutDevice } from "~/utils/checkoutDevice";
 
 /**
@@ -67,6 +68,8 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
   yearly?: boolean;
   email?: string;
   subscriptionId?: string;
+  /** Ticked before paying for a PDF; the confirmation mail repeats it. */
+  consent?: CheckoutConsent;
 }): Promise<string | undefined> => {
   const config = useRuntimeConfig();
   const isOneTime = options?.mode === "payment";
@@ -91,6 +94,7 @@ export const fetchSubscriptionCheckoutUrl = async (options?: {
     subscriptionId: options?.subscriptionId,
     successUrl: options?.successUrl,
     cancelUrl: options?.cancelUrl,
+    consent: options?.consent,
     // Sent along so the webhook can attribute the sale it reports. This is the
     // last moment the browser and the payment are in the same place.
     // The device category goes along too, so Stripe's own numbers can be
@@ -129,18 +133,21 @@ export const fetchWrappedCheckoutUrl = async (
 };
 
 /**
- * One-time checkout helper.
+ * One-time checkout helper. `consent` is what CheckoutConsent's `read()` gave:
+ * no PDF is sold without it.
  */
-export const fetchOneTimeCheckoutUrl = async (options?: {
+export const fetchOneTimeCheckoutUrl = async (options: {
   successUrl?: string;
   cancelUrl?: string;
   sourcePage?: string;
+  consent: CheckoutConsent;
 }): Promise<string | undefined> => {
   return fetchSubscriptionCheckoutUrl({
     mode: "payment",
-    successUrl: options?.successUrl,
-    cancelUrl: options?.cancelUrl,
-    sourcePage: options?.sourcePage,
+    successUrl: options.successUrl,
+    cancelUrl: options.cancelUrl,
+    sourcePage: options.sourcePage,
+    consent: options.consent,
   });
 };
 

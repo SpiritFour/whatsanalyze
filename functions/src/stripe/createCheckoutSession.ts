@@ -21,6 +21,10 @@ import {
   managedPaymentsActive,
 } from "./checkoutParams";
 import { analyticsMetadata, type CheckoutAnalytics } from "./checkoutMetadata";
+import {
+  consentMetadata,
+  type CheckoutConsent,
+} from "../legal/checkoutConsent";
 
 interface CreateCheckoutSessionRequest {
   priceId?: string;
@@ -39,6 +43,8 @@ interface CreateCheckoutSessionRequest {
   cancelUrl?: string;
   /** GA identifiers and device category of the browser starting this checkout. */
   analytics?: CheckoutAnalytics;
+  /** What the buyer of a PDF ticked before, for the confirmation mail. */
+  consent?: CheckoutConsent;
   /** Sent while the price is on screen, to start an instance before the tap. */
   warmup?: boolean;
 }
@@ -129,7 +135,10 @@ export const createCheckoutSession = onCall(
     const cancel_url =
       ensureSameOrigin(data.cancelUrl, origin, "cancelUrl") || defaultCancelUrl;
 
-    const metadata = analyticsMetadata(data.analytics);
+    const metadata = {
+      ...analyticsMetadata(data.analytics),
+      ...consentMetadata(data.consent, mode),
+    };
     const managedPayments = managedPaymentsActive(
       managedPaymentsSetting.value(),
     );
