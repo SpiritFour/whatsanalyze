@@ -1,5 +1,10 @@
 import { chatDurationInDays, participantMessages } from "~/utils/utils";
 
+/** This long without a message, and the next one starts a conversation. */
+export const CONVERSATION_GAP_MS = 6 * 60 * 60 * 1000;
+/** An answer later than this is no reply any more. */
+export const REPLY_LIMIT_MS = 24 * 60 * 60 * 1000;
+
 export function formatTimeAgo(date, referenceDate = new Date()) {
   const diffMs = Math.max(0, referenceDate.getTime() - date.getTime());
   const diffSec = Math.floor(diffMs / 1000);
@@ -86,7 +91,6 @@ export function analyzeInactivity(messages, parseDurationMs = 0) {
 
   const participantMap = new Map();
   const allGaps = [];
-  const GAP_BREAK_THRESHOLD_MS = 6 * 60 * 60 * 1000;
 
   for (let i = 0; i < sorted.length; i++) {
     const current = sorted[i];
@@ -117,14 +121,14 @@ export function analyzeInactivity(messages, parseDurationMs = 0) {
         });
       }
 
-      if (deltaMs >= GAP_BREAK_THRESHOLD_MS) {
+      if (deltaMs >= CONVERSATION_GAP_MS) {
         pData.initiations += 1;
       }
 
       if (
         current.author !== prev.author &&
         deltaMs > 0 &&
-        deltaMs <= 24 * 60 * 60 * 1000
+        deltaMs <= REPLY_LIMIT_MS
       ) {
         pData.responseTimesMs.push(deltaMs);
       }

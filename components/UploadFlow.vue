@@ -17,22 +17,22 @@
         type="button"
         class="upload-flow__icon"
         :aria-label="t('uploadFlow.back')"
-        :disabled="step === 1"
-        @click="step -= 1"
+        :disabled="position === 1"
+        @click="step = order[position - 2]"
       >
         <AppIcon name="mdi-arrow-left" size="22" />
       </button>
       <div
         class="upload-flow__progress"
         role="progressbar"
-        :aria-valuenow="step"
+        :aria-valuenow="position"
         aria-valuemin="1"
-        :aria-valuemax="STEPS"
+        :aria-valuemax="order.length"
       >
-        <span :style="{ width: `${(step / STEPS) * 100}%` }"></span>
+        <span :style="{ width: `${(position / order.length) * 100}%` }"></span>
       </div>
       <span class="upload-flow__count">{{
-        t("uploadFlow.progress", { step, total: STEPS })
+        t("uploadFlow.progress", { step: position, total: order.length })
       }}</span>
       <button
         v-if="step < STEPS"
@@ -56,8 +56,89 @@
       <span>{{ error }}</span>
     </p>
 
+    <!-- Question first (utils/questionFirst.js): who the chat is with -->
+    <div v-if="step === WHO" class="upload-flow__body" data-testid="ask-who">
+      <h2 :id="titleId" class="upload-flow__title">Who is this chat with?</h2>
+      <p class="upload-flow__text">Then pick what you want to know.</p>
+      <ul class="upload-flow__apps">
+        <li v-for="one in RELATIONSHIPS" :key="one.id">
+          <button type="button" class="upload-flow__app" @click="pickWho(one)">
+            <span class="upload-flow__app-name">{{ one.label }}</span>
+            <AppIcon
+              name="mdi-chevron-right"
+              size="22"
+              class="upload-flow__chevron"
+            />
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- …and what they want to know, up to three -->
+    <template v-else-if="step === WHAT">
+      <div class="upload-flow__body" data-testid="ask-what">
+        <h2 :id="titleId" class="upload-flow__title">
+          What do you want to know?
+        </h2>
+        <p class="upload-flow__text">
+          Pick up to {{ MAX_PICKS }}. Your first answer is free, Pro answers all
+          of them.
+        </p>
+        <ul class="upload-flow__apps">
+          <li v-for="id in [...who.questions, OWN]" :key="id">
+            <button
+              type="button"
+              class="upload-flow__app"
+              :aria-pressed="picked.includes(id)"
+              :disabled="!picked.includes(id) && picked.length >= MAX_PICKS"
+              @click="picked = togglePick(picked, id)"
+            >
+              <span class="upload-flow__app-name">{{
+                id === OWN ? OWN_LABEL : QUESTIONS[id].text
+              }}</span>
+              <span
+                class="upload-flow__pick"
+                :class="{ 'is-on': picked.includes(id) }"
+                >{{ picked.indexOf(id) + 1 || "" }}</span
+              >
+            </button>
+            <input
+              v-if="QUESTIONS[id]?.topic && picked.includes(id)"
+              v-model="topic"
+              type="text"
+              class="upload-flow__typed"
+              maxlength="200"
+              aria-label="What do they think about?"
+              placeholder="e.g. moving in together"
+            />
+            <textarea
+              v-if="id === OWN && picked.includes(id)"
+              v-model="own"
+              class="upload-flow__typed"
+              rows="2"
+              maxlength="300"
+              :aria-label="OWN_LABEL"
+              :placeholder="t('toolsAi.askCustomPlaceholder')"
+            />
+          </li>
+        </ul>
+      </div>
+      <footer class="upload-flow__foot">
+        <button
+          type="button"
+          class="upload-flow__primary"
+          data-testid="ask-continue"
+          :disabled="!questions.length || questions.some((q) => !q.text)"
+          @click="toApps"
+        >
+          Continue
+          <AppIcon name="mdi-arrow-right" size="20" />
+        </button>
+      </footer>
+    </template>
+
     <!-- 1 · Which app -->
-    <div v-if="step === 1" class="upload-flow__body">
+    <div v-else-if="step === 1" class="upload-flow__body">
       <h2 :id="titleId" class="upload-flow__title">
         {{ t("uploadFlow.appTitle") }}
       </h2>
@@ -190,10 +271,23 @@ import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
+import {
+  MAX_PICKS,
+  OWN,
+  OWN_LABEL,
+  QUESTIONS,
+  RELATIONSHIPS,
+  questionText,
+  togglePick,
+} from "~/utils/questionFirst";
 
 type Messenger = ReturnType<typeof getSupportedMessenger>;
 
 const STEPS = 3;
+/** The two steps before them, with `askFirst`. */
+const WHO = -1;
+const WHAT = 0;
 
 const props = withDefaults(
   defineProps<{
@@ -210,6 +304,8 @@ const props = withDefaults(
     trigger?: "make_yours";
     /** What went wrong with the last file, shown above the step. */
     error?: string;
+    /** Start with who the chat is with and what they want to know. */
+    askFirst?: boolean;
   }>(),
   {
     messenger: "whatsapp",
@@ -217,6 +313,7 @@ const props = withDefaults(
     startAt: 1,
     trigger: undefined,
     error: "",
+    askFirst: false,
   },
 );
 
@@ -230,7 +327,50 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const titleId = useId();
 const panel = ref<{ focus: () => void } | null>(null);
-const step = ref<number>(props.startAt);
+const step = ref<number>(
+  props.askFirst && props.startAt === 1 ? WHO : props.startAt,
+);
+
+const questionFirst = useQuestionFirst();
+type Relationship = (typeof RELATIONSHIPS)[number];
+const who = ref<Relationship>(RELATIONSHIPS[0]);
+const picked = ref<string[]>([]);
+const topic = ref("");
+const own = ref("");
+const questions = computed(() =>
+  picked.value.map((id) => ({
+    id,
+    text: questionText(id, { own: own.value, topic: topic.value }),
+  })),
+);
+/** The steps of this visit; a group chat has no questions. */
+const order = computed(() => {
+  if (!props.askFirst) return [1, 2, STEPS];
+  return who.value.questions.length
+    ? [WHO, WHAT, 1, 2, STEPS]
+    : [WHO, 1, 2, STEPS];
+});
+const position = computed(() => order.value.indexOf(step.value) + 1);
+
+function pickWho(one: Relationship) {
+  if (who.value.id !== one.id) picked.value = [];
+  who.value = one;
+  if (one.questions.length) {
+    step.value = WHAT;
+    return;
+  }
+  questionFirst.choose([]);
+  step.value = 1;
+}
+
+/** Counted without saying which: what they ask tells who it is about. */
+function toApps() {
+  questionFirst.choose(questions.value);
+  analyticsSite.uploadFlow("questions", chosen.value.id, props.surface, {
+    count: questions.value.length,
+  });
+  step.value = 1;
+}
 const dragging = ref(false);
 
 const preselected = computed(() => getSupportedMessenger(props.messenger));
@@ -263,6 +403,8 @@ function skipToUpload() {
   analyticsSite.uploadFlow("skip", chosen.value.id, props.surface, {
     from_step: step.value,
   });
+  // Skipped before the questions were done: none, not the last visit's.
+  if (step.value < 1) questionFirst.choose([]);
   step.value = 3;
 }
 
@@ -458,6 +600,44 @@ onMounted(() => {
 
 .upload-flow__chevron {
   color: #b5bbbd;
+}
+
+.upload-flow__app[aria-pressed="true"] {
+  border-color: $wa-accent;
+}
+
+.upload-flow__app:disabled,
+.upload-flow__primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.upload-flow__pick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid rgba(29, 29, 31, 0.3);
+  border-radius: 50%;
+  font-size: 0.85rem;
+
+  &.is-on {
+    border-color: $wa-accent-dark;
+    background: $wa-accent-dark;
+    color: #ffffff;
+  }
+}
+
+.upload-flow__typed {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid #cfd6d6;
+  border-radius: 12px;
+  background: #ffffff;
+  // Below 16px iOS Safari zooms in on focus.
+  font-size: 1rem;
 }
 
 .upload-flow__body :deep(.export-help) {

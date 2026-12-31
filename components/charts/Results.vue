@@ -78,8 +78,16 @@
         <!-- Right under the title: this card is the way to the AI from here,
            and under every chart it was easy to miss. -->
         <!-- Not lazy: arriving a moment after the charts, it pushed them down. -->
+        <AiMyQuestionsCard
+          v-if="myQuestions"
+          :questions="myQuestions"
+          :chat="chat"
+          :chat-data="chatData"
+          data-html2canvas-ignore
+          remove-height-in-html2-canvas
+        />
         <AiAskAiCard
-          v-if="!shared && chat?.chatObject"
+          v-else-if="!shared && chat?.chatObject"
           :chat-data="chatData"
           data-html2canvas-ignore
           remove-height-in-html2-canvas
@@ -250,6 +258,7 @@
 import { defineAsyncComponent } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import { nextPaint } from "~/utils/nextPaint";
 import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
 
@@ -292,7 +301,7 @@ export default {
    */
   emits: ["rendered", "own-chat", "another-chat"],
   setup() {
-    return { aiFlow: useAiFlow() };
+    return { aiFlow: useAiFlow(), questionFirst: useQuestionFirst() };
   },
   data() {
     return {
@@ -318,6 +327,15 @@ export default {
       return (
         this.hasAi && this.aiOpened && (!this.aiFlow.ask.value || this.aiBusy)
       );
+    },
+    /**
+     * What the reader asked before uploading this chat, in place of the
+     * ready-made questions. They are about one other person: a chat of more
+     * keeps today's card.
+     */
+    myQuestions() {
+      if (!this.hasAi || this.chat.numPersonsInChat !== 2) return null;
+      return this.questionFirst.forChat(this.chat.chatObject);
     },
     chatData() {
       return {

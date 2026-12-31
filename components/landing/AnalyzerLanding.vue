@@ -69,6 +69,8 @@
             ref="fileHandler"
             :offer-sample="!isShowingChats"
             :messenger="selectedMessenger"
+            :heading="questionFirst.on.value ? QUESTION_FIRST_HEADING : ''"
+            :ask-first="questionFirst.on.value && !nextStop && !nextAsk"
             :exclude-chat-id="newChat ? library.idFor(messages) : null"
             @hide_explanation="isShowingChats = $event && !leaving"
             @new_messages="uploadedMessages"
@@ -339,6 +341,8 @@ import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
+import { HEADING as QUESTION_FIRST_HEADING } from "~/utils/questionFirst";
 import { useSharedChat } from "~/composables/useChatTool";
 import { withKeptMedia } from "~/composables/useKeptMedia";
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
@@ -450,6 +454,8 @@ export default {
       ),
       trackPdfTool: () => analyticsTools.ctaClick("home", "pdf_tool"),
       library: useLibrary(),
+      questionFirst: useQuestionFirst(),
+      QUESTION_FIRST_HEADING,
       sharedChat: useSharedChat(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
         .isSubscriptionValid,
@@ -708,6 +714,7 @@ export default {
         return this.openTool(stop, chatObject);
       this.sharedChat = null;
       this.newChat = !this.library.idFor(chatObject.messages);
+      this.questionFirst.bind(chatObject.messages, !!chatObject.sample);
       // A script a deploy took away: back to the upload box, not a blank page.
       this.showChat(chatObject, { scroll: true }).catch((error) => {
         console.error("Could not show the chat:", error);

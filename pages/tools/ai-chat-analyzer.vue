@@ -773,6 +773,12 @@ import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";
 import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
+import { useAiFlow } from "~/composables/useAiFlow";
+import {
+  useQuestionFirst,
+  type AskedQuestion,
+} from "~/composables/useQuestionFirst";
+import { questionTarget } from "~/utils/questionFirst";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
@@ -816,6 +822,7 @@ import {
 } from "~/utils/ai/sendReading";
 import {
   SAMPLE_PICTURE_URL,
+  SAMPLE_READER,
   SAMPLE_READING_MS,
   loadSampleReadings,
   matchesSample,
@@ -1055,6 +1062,13 @@ const guidePath = computed(() =>
 );
 let source: AiSource = "tool";
 /**
+ * The question asked before the upload that this reading is for
+ * (utils/questionFirst.js), from its card on the results.
+ */
+const questionFirst = useQuestionFirst();
+const aiFlow = useAiFlow();
+const mine = shallowRef<AskedQuestion | null>(null);
+/**
  * ?coach=reply, from "What should I reply?": the reader came for reply help,
  * so once there's a reading the page goes to the coach, set to reply.
  */
@@ -1068,6 +1082,18 @@ onMounted(() => {
       question.value = props.ask;
       linkAsked.value = true;
       autoArmed = !props.inline;
+    }
+    if (questionFirst.on.value && !props.inline) {
+      const asked = questionFirst.asking(props.chat?.messages);
+      // Not when a ready-made question was tapped instead.
+      if (asked && props.ask === questionTarget(asked.id, props.chat?.sample)) {
+        mine.value = asked;
+        if (props.ask === "custom") customQuestion.value = mine.value.text;
+        // The sample's readings are from one side, and nobody says which.
+        if (props.chat?.sample) me.value = SAMPLE_READER;
+      }
+      autoArmed = autoArmed && aiFlow.tapped.value;
+      aiFlow.tapped.value = false;
     }
     if (props.chat?.messages?.length) {
       void onChatLoaded({
@@ -1778,9 +1804,39 @@ async function restoreReport() {
  * spending another, e.g. after picking an earlier on-device reading.
  */
 function showKeptPreview() {
-  const preview = readings.value.find((r) => r.report.locked);
+  const preview = readings.value.find(
+    (r) =>
+      r.report.locked &&
+      (!mine.value || r.report.question === askedQuestion.value),
+  );
   if (preview) showReading(preview);
   return !!preview;
+}
+
+/**
+ * One of several questions of their own was tapped: its reading if it has
+ * one, not the chat's last one, which answers another.
+ */
+function showOnlyMine() {
+  const asked = askedQuestion.value;
+  if (!insights.value || reportQuestion.value === asked) return;
+  const kept = readings.value.find((r) => r.report.question === asked);
+  if (kept) {
+    showReading(kept);
+    return;
+  }
+  insights.value = null;
+  locked.value = null;
+  readingId.value = null;
+}
+
+/** The reading on screen answers the question picked before the upload. */
+function markMineAnswered() {
+  if (!mine.value) return;
+  const typed = question.value === "custom";
+  if (typed && askedQuestion.value !== mine.value.text) return;
+  if (props.embedded && question.value !== props.ask) return;
+  questionFirst.answered(mine.value.id);
 }
 
 /** The reader, answered after the chat went on screen. */
@@ -1826,7 +1882,13 @@ async function onChatLoaded(payload: {
   background.value = "";
   isSample.value = !!payload.sample;
   findSampleReadings();
+  // Back from subscribing: the full reading answers what they had asked.
+  if (!props.embedded && isSubscriptionValid.value && !question.value) {
+    mine.value = questionFirst.asking(messages.value);
+    if (mine.value) askAsReading(mine.value.text);
+  }
   await restoreReport();
+  if (props.embedded && mine.value) showOnlyMine();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
   maybeAutoSend();
@@ -2131,7 +2193,7 @@ function canAutoSend() {
     insights.value ||
     running.value !== null ||
     !askedQuestion.value ||
-    question.value === "custom" ||
+    (question.value === "custom" && !mine.value) ||
     askBlocked.value ||
     sampleNeedsOwnChat.value ||
     proLocked.value ||
@@ -2142,6 +2204,12 @@ function canAutoSend() {
 function maybeAutoSend() {
   if (!autoArmed || !canAutoSend()) return;
   autoArmed = false;
+  if (questionFirst.on.value) {
+    // No countdown there: the button said what is sent, and was tapped.
+    autoSent.value = true;
+    void run("cloud").finally(() => (autoSent.value = false));
+    return;
+  }
   autoLeft.value = AI_SEND_SECONDS;
   autoTimer = setInterval(() => {
     autoLeft.value = (autoLeft.value ?? 1) - 1;
@@ -2158,7 +2226,10 @@ function maybeAutoSend() {
   }, 1000);
 }
 // Who "I" is, picked: now the question can go.
-watch(me, maybeAutoSend);
+watch(me, () => {
+  // "Question first" sends what was tapped, once its readings are looked up.
+  if (!questionFirst.on.value) maybeAutoSend();
+});
 // A reading on screen, e.g. a saved one restored: no countdown over it.
 watch(insights, (shown) => {
   if (shown && autoLeft.value !== null) {
@@ -2380,6 +2451,7 @@ async function run(mode: Mode, via?: "fallback") {
       parts,
     };
     ranOn.value = mode;
+    markMineAnswered();
     saveReport();
     // Already counted as abandoned; the report is kept for coming back.
     if (unmounted) return;
@@ -2538,6 +2610,7 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
           names,
         )
       : null;
+  markMineAnswered();
   saveReport();
   analyticsTools.aiFinished(tracked, performance.now() - startedAt, from);
   await nextTick();

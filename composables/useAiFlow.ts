@@ -26,5 +26,12 @@ export function useAiFlow() {
     hash: route.hash,
   });
 
-  return { ask, to };
+  /**
+   * A question was just tapped, for "question first" (utils/questionFirst.js):
+   * there the tap itself sends it. Not so for a reload or the browser's
+   * forward button, which open the same address.
+   */
+  const tapped = useState("ai_flow_tapped", () => false);
+
+  return { ask, to, tapped };
 }

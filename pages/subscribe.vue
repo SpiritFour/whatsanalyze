@@ -164,6 +164,26 @@
           <span>{{ $t("subscribePage.linkErrorHint") }}</span>
         </div>
 
+        <!-- What they asked before uploading (utils/questionFirst.js) -->
+        <section
+          v-if="myQuestions.length"
+          class="apple-card my-questions"
+          data-testid="my-questions"
+        >
+          <h2 class="card-heading">Your questions</h2>
+          <ul>
+            <li v-for="question in myQuestions" :key="question.id">
+              <span>{{ question.text }}</span>
+              <span
+                class="my-questions__state"
+                :class="{ 'is-answered': question.answered }"
+                >{{ question.answered ? "✓ Answered" : "Open" }}</span
+              >
+            </li>
+          </ul>
+          <p class="card-subtext">Pro answers all of them.</p>
+        </section>
+
         <!--
           Here from the free preview of a reading: it stays on that page, and
           coming back subscribed makes the full one straight away
@@ -377,6 +397,7 @@
 
 <script>
 import { useSubscriptionStore } from "~/stores/subscription";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import {
   getSubscriptionParams,
   fetchSubscriptionCheckoutUrl,
@@ -476,7 +497,7 @@ export default {
     });
     // The page is reachable under every locale prefix, so every link out of it
     // — and the reload after logging out — has to keep the reader's language.
-    return { localePath: useLocalePath() };
+    return { localePath: useLocalePath(), myQuestions: useQuestionFirst().all };
   },
   data() {
     return {
@@ -1416,6 +1437,33 @@ export default {
 
 .from-ai strong {
   font-size: 1rem;
+}
+
+.my-questions ul {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-questions li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid #f3f4f6;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.my-questions__state {
+  flex: none;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.my-questions__state.is-answered {
+  color: #147a67;
 }
 
 .compare {

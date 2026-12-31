@@ -1,0 +1,279 @@
+/**
+ * "Question first" (utils/questionFirst.js), a preview behind
+ * ?question_first=new: who the chat is with and what to find out before the
+ * export steps, one graphic and the AI button after the upload, and the
+ * questions on the price page. Off, everything is as today.
+ */
+const path = require("path");
+const {
+  activeSubscription,
+  analyzeChat,
+  expect,
+  expectSending,
+  gaEvents,
+  stubCallable,
+  test,
+} = require("./fixtures");
+
+// Emma and Leo, made up, a year of messages: uploaded as anyone's own chat.
+const CHAT = path.resolve(__dirname, "../../static/sample/chat.txt");
+const GROUP = path.resolve(__dirname, "../fixtures/wrapped_group_ios.txt");
+const ON = "/?question_first=new";
+
+const box = (page) => page.locator("#dropzone-slot .chat-upload");
+const flow = (page) => page.getByTestId("upload-flow");
+const card = (page) => page.getByTestId("my-question");
+const option = (page, name) => flow(page).getByRole("button", { name });
+
+/** From the box to the upload step's file, with these picks on the way. */
+const upload = async (page, who, questions, file = CHAT) => {
+  await box(page).getByTestId("upload-try-now").click();
+  await option(page, who).click();
+  for (const question of questions) await option(page, question).click();
+  if (questions.length) await flow(page).getByTestId("ask-continue").click();
+  await flow(page)
+    .locator('.upload-flow__app[data-messenger="whatsapp"]')
+    .click();
+  await flow(page).getByTestId("upload-flow-have-file").click();
+  await analyzeChat(page, file);
+};
+
+const PREVIEW = {
+  insights: {
+    answer: "Yes, though it shows less.",
+    summary: "Two people, a year in.",
+    vibe: "Warm",
+    people: [{ name: "Person A", role: "Planner", style: "Long messages" }],
+    dynamics: [{ title: "Quick replies", description: "Often." }],
+    topics: [{ title: "Weekend plans", description: "Always." }],
+    highlights: ["Lisbon"],
+  },
+  locked: { people: 1, dynamics: 2, topics: 3, highlights: 2 },
+};
+const asked = (call) => JSON.parse(call.postData()).data.ask.question;
+
+test.describe("question first", () => {
+  test("is off without its link, and ?question_first=control turns it off", async ({
+    page,
+  }) => {
+    for (const url of ["/", ON, "/?question_first=control"]) {
+      await page.goto(url);
+      await expect(box(page)).toContainText(
+        url === ON
+          ? "Want to understand someone better?"
+          : "See your WhatsApp chat stats",
+      );
+    }
+    await box(page).getByTestId("upload-try-now").click();
+    await expect(flow(page)).toContainText("Where is your chat from?");
+    await expect(flow(page)).toContainText("1 of 3");
+    await page.getByTestId("upload-flow-close").click();
+
+    // The results and their countdown, as today.
+    await analyzeChat(page, CHAT);
+    await expect(card(page)).toHaveCount(0);
+    await page
+      .getByRole("link", { name: "Who puts more effort into this chat?" })
+      .click();
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
+    await page.goto("/subscribe");
+    await expect(page.getByTestId("my-questions")).toHaveCount(0);
+  });
+
+  test("asks who and what, then sends the first question on a tap @mobile", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto(ON);
+    await box(page).getByTestId("upload-try-now").click();
+    await expect(flow(page)).toContainText("Who is this chat with?");
+    await expect(flow(page)).toContainText("1 of 5");
+    await option(page, "My crush").click();
+
+    // Up to three, and an own one only once it is typed.
+    const next = flow(page).getByTestId("ask-continue");
+    await expect(next).toBeDisabled();
+    await option(page, "Are they into me?").click();
+    await option(page, "Ask your own question").click();
+    await expect(next).toBeDisabled();
+    await flow(page).locator("textarea").fill("Does the pigeon matter?");
+    await option(page, "Are they losing interest?").click();
+    await expect(option(page, "How can I communicate better?")).toBeDisabled();
+    await next.click();
+    await expect(flow(page)).toContainText("Where is your chat from?");
+    await expect(flow(page)).toContainText("3 of 5");
+
+    await flow(page)
+      .locator('.upload-flow__app[data-messenger="whatsapp"]')
+      .click();
+    await flow(page).getByTestId("upload-flow-have-file").click();
+    await analyzeChat(page, CHAT);
+
+    // One graphic, for the first question; nothing sent yet.
+    await expect(card(page)).toContainText("Are they into me?");
+    await expect(page.getByTestId("my-question-chart")).toHaveAttribute(
+      "data-chart",
+      "starts",
+    );
+    await expect(card(page).locator("canvas")).toHaveCount(1);
+    await expect(page.locator("#ask-ai")).toHaveCount(0);
+    expect(calls).toHaveLength(0);
+
+    await page.getByTestId("my-question-ask").click();
+    const ai = page.getByTestId("ai-flow");
+    await expect(ai).toContainText("Yes, though it shows less.");
+    expect(calls).toHaveLength(1);
+    expect(asked(calls[0])).toBe("Are they into me?");
+
+    // Back on the results it is answered, and opening it again sends nothing.
+    await page.getByTestId("ai-flow-close").click();
+    await expect(page.getByTestId("my-question-ask")).toHaveText(
+      "See my answer",
+    );
+    await page.getByTestId("my-question-ask").click();
+    await expect(ai).toContainText("Yes, though it shows less.");
+    expect(calls).toHaveLength(1);
+    await page.getByTestId("ai-flow-close").click();
+
+    // The price page: one answered, two open.
+    await card(page)
+      .getByRole("link", { name: "Does the pigeon matter?" })
+      .click();
+    const mine = page.getByTestId("my-questions");
+    await expect(mine.locator("li")).toHaveText([
+      /Are they into me\?\s*✓ Answered/,
+      /Does the pigeon matter\?\s*Open/,
+      /Are they losing interest\?\s*Open/,
+    ]);
+  });
+
+  test("tells analytics how many were picked, not which", async ({ page }) => {
+    await page.goto(ON);
+    await upload(page, "My ex", ["When did it start going wrong?"]);
+    await expect(card(page)).toContainText("When did it start going wrong?");
+    const events = await gaEvents(page);
+    expect(
+      events
+        .filter((e) => e.params?.action === "questions")
+        .map((e) => e.params),
+    ).toEqual(
+      [
+        {
+          action: "questions",
+          messenger: "whatsapp",
+          surface: "home",
+          count: 1,
+        },
+      ].map((params) => expect.objectContaining(params)),
+    );
+    expect(JSON.stringify(events)).not.toMatch(/my ex|going wrong/i);
+  });
+
+  test("doesn't send again on a reload", async ({ page }) => {
+    // An answer that never comes: the reload is in the middle of it.
+    let calls = 0;
+    await page.route("**/analyzeChatAi", (route) => {
+      if (route.request().method() === "POST") calls += 1;
+      else return route.abort();
+    });
+    await page.goto(ON);
+    await upload(page, "My ex", ["Should I text them again?"]);
+    await page.getByTestId("my-question-ask").click();
+    await expect(page.locator("#ai-send")).toContainText(
+      "Should I text them again?",
+    );
+    await page.reload();
+    await expect(page.locator("#ai-cloud .mode-card__asked")).toContainText(
+      "Should I text them again?",
+    );
+    await expect(page.locator("#ai-send")).toHaveCount(0);
+    expect(calls).toBeLessThanOrEqual(1);
+  });
+
+  for (const [who, question, chart] of [
+    ["My ex", "How do I get them back?", "messages"],
+    ["A friend", "Are they annoyed with me?", "replies"],
+    ["My partner", "How can I surprise them?", null],
+  ]) {
+    test(`shows ${chart ?? "no"} graphic for "${question}"`, async ({
+      page,
+    }) => {
+      await page.goto(ON);
+      await upload(page, who, [question]);
+      await expect(card(page)).toContainText(question);
+      const shown = page.getByTestId("my-question-chart");
+      if (chart) await expect(shown).toHaveAttribute("data-chart", chart);
+      else await expect(shown).toHaveCount(0);
+      await expect(page.getByTestId("my-question-ask")).toBeVisible();
+    });
+  }
+
+  test("a group chat skips the questions, and its AI has no countdown", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto(ON);
+    await upload(page, "A group chat", [], GROUP);
+    await expect(card(page)).toHaveCount(0);
+    await page
+      .getByRole("link", { name: "Who puts more effort into this chat?" })
+      .click();
+    await expect(page.getByTestId("ai-flow")).toContainText(
+      "Yes, though it shows less.",
+    );
+    expect(calls).toHaveLength(1);
+  });
+
+  test("the sample answers the question it has a reading for", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto(ON);
+    await box(page).getByTestId("upload-try-now").click();
+    await option(page, "My crush").click();
+    await option(page, "Are they into me?").click();
+    await flow(page).getByTestId("ask-continue").click();
+    await flow(page).getByTestId("upload-flow-skip").click();
+    await flow(page).getByTestId("upload-sample").click();
+    await page.getByTestId("my-question-ask").click();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 20000 });
+    expect(calls).toHaveLength(0);
+  });
+
+  test("Pro asks the next question from the same card", async ({ page }) => {
+    await page.addInitScript(
+      (subscription) =>
+        localStorage.setItem("subscription", JSON.stringify(subscription)),
+      {
+        email: "alex@example.com",
+        subscriptionId: "sub_test",
+        isSubscriptionValid: true,
+        lastVerified: Date.now(),
+        ...activeSubscription(),
+      },
+    );
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    const calls = await stubCallable(page, "analyzeChatAi", {
+      insights: PREVIEW.insights,
+    });
+    await page.goto(ON);
+    await upload(page, "Family", [
+      "Where do we misunderstand each other?",
+      "How can I get closer to them?",
+    ]);
+    await page.getByTestId("my-question-ask").click();
+    const report = page.locator("#ai-report");
+    await expect(report).toContainText("Yes, though it shows less.");
+    await page.getByTestId("ai-flow-close").click();
+    await card(page)
+      .getByRole("link", { name: "How can I get closer to them?" })
+      .click();
+    await expect.poll(() => calls.length).toBe(2);
+    expect(calls.map(asked)).toEqual([
+      "Where do we misunderstand each other?",
+      "How can I get closer to them?",
+    ]);
+  });
+});

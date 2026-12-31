@@ -158,6 +158,7 @@ const aiPath = computed(() => aiFlow.to(current.value.ask));
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {
   sharedChat.value = props.chatData;
+  aiFlow.tapped.value = true;
   analyticsTools.ctaClick(`lens_${current.value.id}`, "ai");
 }
 </script>
