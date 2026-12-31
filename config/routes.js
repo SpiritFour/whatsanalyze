@@ -27,6 +27,7 @@ export const localizedPages = [
   "",
   "about",
   "chats",
+  "trial",
   "how-to-export-your-telegram-chat",
   "how-to-export-your-facebook-messenger-chat",
   "how-to-export-your-instagram-chat",
@@ -76,6 +77,7 @@ export const localizedPages = [
  */
 const notIndexable = new Set([
   "chats",
+  "trial",
   "pwa-results",
   "results",
   "wrapped/results",

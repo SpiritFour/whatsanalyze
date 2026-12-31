@@ -1,3 +1,4 @@
+import { trialAllowance } from "../trial/access";
 import { HttpsError } from "firebase-functions/https";
 import {
   defineBoolean,
@@ -216,6 +217,12 @@ export async function resolveCaller(
     credentials;
   if (appStoreTransaction) return appStoreCaller(appStoreTransaction);
   if (appEntitlement) return entitlementCaller(appEntitlement);
+  if (subscriptionId?.startsWith("trial_")) {
+    const allowanceId = email && (await trialAllowance(email, subscriptionId));
+    if (!allowanceId)
+      throw new HttpsError("permission-denied", "not_subscribed");
+    return { kind: "web", allowanceId, plan: "pro" };
+  }
   if (!email || !subscriptionId) return { kind: "preview" };
   const result = PAYPAL_SUBSCRIPTION_ID.test(subscriptionId)
     ? await lookupPaypalSubscription(subscriptionId)

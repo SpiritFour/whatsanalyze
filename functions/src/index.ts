@@ -43,3 +43,5 @@ export {
   verifyAppUnlockCode,
   refreshAppEntitlement,
 } from "./app/unlock";
+
+export { webTrial } from "./trial/webTrial";

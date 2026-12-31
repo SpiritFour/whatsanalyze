@@ -1185,10 +1185,7 @@ async function send() {
         // is theirs there too.
         props.free && sentKind !== "play"
           ? null
-          : {
-              email: subscriptionStore.getEmail!,
-              subscriptionId: subscriptionStore.getSubscriptionId!,
-            },
+          : (subscriptionStore.aiLogin ?? null),
         {
           digest: { ...digest, transcript },
           language: props.language,

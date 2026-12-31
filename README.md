@@ -35,6 +35,8 @@ or PayPal integrations. It records the current architecture, migration
 decisions, deployment procedure, verification commands, and known follow-up
 work.
 
+For private, temporary website Pro access and the optional survey, see [web trials](docs/web-trials.md).
+
 ## Encountered an issue?
 
 Tell us with the feedback form on [whatsanalyze.com](https://whatsanalyze.com)

@@ -206,7 +206,7 @@ onMounted(() => {
   // typed before the page was live stays.
   const store = useSubscriptionStore();
   const fields = form.value?.elements as any;
-  if (fields && store.isSubscriptionValid) {
+  if (fields && store.isPaid) {
     fields.email.value ||= store.getEmail ?? "";
     fields.reference.value ||= store.getSubscriptionId ?? "";
     fields.purchase.value ||= store.isUltra ? "ultra" : "pro";

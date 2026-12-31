@@ -515,8 +515,7 @@ const ai = {
   subscribed: computed(() => isSubscriptionValid.value),
   make: () => {
     const highlights = highlightsNow();
-    const { getEmail: email, getSubscriptionId: subscriptionId } =
-      subscriptionStore;
+    const { email, subscriptionId } = subscriptionStore.aiLogin ?? {};
     if (!highlights || !email || !subscriptionId) return;
     void makeSlides(
       $functions,

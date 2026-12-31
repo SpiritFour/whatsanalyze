@@ -1,6 +1,7 @@
 <template>
   <div class="flex min-h-screen flex-col">
     <SiteHeader />
+    <ClientOnly><TrialBanner /></ClientOnly>
     <WrappedBanner />
 
     <main class="flex-[1_0_auto] overflow-x-hidden">

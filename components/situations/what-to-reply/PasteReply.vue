@@ -302,13 +302,11 @@ async function send() {
   const language = (
     locale.value in AI_LANGUAGES ? locale.value : "en"
   ) as AiLanguage;
-  const email = subscriptionStore.getEmail;
-  const subscriptionId = subscriptionStore.getSubscriptionId;
   thinking.value = true;
   try {
     const { reply } = await coachInCloud(
       useNuxtApp().$functions,
-      email && subscriptionId ? { email, subscriptionId } : null,
+      subscriptionStore.aiLogin ?? null,
       {
         digest: request.digest,
         language,

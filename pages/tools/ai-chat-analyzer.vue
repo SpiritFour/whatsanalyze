@@ -950,10 +950,7 @@ if (!props.embedded)
 const subscriptionStore = useSubscriptionStore();
 const { isSubscriptionValid } = storeToRefs(subscriptionStore);
 
-const cloudCredentials = () => ({
-  email: subscriptionStore.getEmail!,
-  subscriptionId: subscriptionStore.getSubscriptionId!,
-});
+const cloudCredentials = () => subscriptionStore.aiLogin!;
 
 /** Cloud analyses left today; shown on the cloud card for subscribers. */
 const allowance = ref<CloudAllowance | null>(null);

@@ -1,3 +1,4 @@
+import { useTrialStore } from "./trial";
 import { defineStore } from "pinia";
 import { setInternalTraffic } from "~/composables/useAnalytics";
 
@@ -50,9 +51,22 @@ export const useSubscriptionStore = defineStore("subscription", {
       return state.subscription?.customerId;
     },
     isUltra(state: SubscriptionStoreState): boolean {
-      return state.subscription?.plan === "ultra";
+      return (
+        state.subscription?.plan === "ultra" &&
+        new Date(state.subscription.expiresAt) > new Date()
+      );
     },
-    isSubscriptionValid(state: SubscriptionStoreState): boolean {
+    isSubscriptionValid(): boolean {
+      return this.isPaid || useTrialStore().active;
+    },
+    aiLogin(): { email: string; subscriptionId: string } | undefined {
+      const trial = useTrialStore();
+      if (!this.isPaid && trial.active) return trial.login;
+      if (!this.subscription) return undefined;
+      const { email, subscriptionId } = this.subscription;
+      return { email, subscriptionId };
+    },
+    isPaid(state: SubscriptionStoreState): boolean {
       if (!state.subscription?.expiresAt) return false;
       return (
         state.isVerified && new Date(state.subscription.expiresAt) > new Date()

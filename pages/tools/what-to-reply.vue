@@ -203,9 +203,7 @@ const me = ref<string | null>(null);
 const library = useLibrary();
 const { name: savedName } = useSavedChatLabels();
 const subscriptionStore = useSubscriptionStore();
-const subscribed = computed(
-  () => !!(subscriptionStore.getEmail && subscriptionStore.getSubscriptionId),
-);
+const subscribed = computed(() => !!subscriptionStore.aiLogin);
 const aiLanguage = computed<AiLanguage>(() =>
   locale.value in AI_LANGUAGES ? (locale.value as AiLanguage) : "en",
 );

@@ -9,10 +9,7 @@
       </div>
 
       <!-- State: Active Verified Subscription -->
-      <div
-        v-if="subscriptionStore.isSubscriptionValid"
-        class="apple-card active-card"
-      >
+      <div v-if="subscriptionStore.isPaid" class="apple-card active-card">
         <div class="active-card__hero">
           <div class="active-badge-icon">
             <svg
@@ -659,8 +656,7 @@ export default {
     // bought Ultra is still logged in with Pro.
     if (
       fromParams &&
-      (!this.subscriptionStore.isSubscriptionValid ||
-        this.$route.query.session_id) &&
+      (!this.subscriptionStore.isPaid || this.$route.query.session_id) &&
       this.subscriptionId
     ) {
       await this.autoVerifyFromParams();
@@ -680,7 +676,7 @@ export default {
         this.origin,
       );
     }
-    if (!this.subscriptionStore.isSubscriptionValid) warmCheckout();
+    if (!this.subscriptionStore.isPaid) warmCheckout();
   },
   beforeUnmount() {
     this.stopBackListener?.();

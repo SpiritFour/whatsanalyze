@@ -1,6 +1,7 @@
 <template>
   <div class="bg-surface-dark w-full h-full min-h-screen text-gray-300">
     <SiteHeader />
+    <ClientOnly><TrialBanner /></ClientOnly>
 
     <!-- Keep Wrapped's font and reset out of the shared navigation. -->
     <div class="wrapped-scope">
