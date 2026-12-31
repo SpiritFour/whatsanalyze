@@ -3,7 +3,7 @@ export default {
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
     aboutDescription:
-      "Who makes WhatsAnalyze: a group of university friends who built a chat analyzer that keeps your chat on your device.",
+      "Who makes WhatsAnalyze: a group of university friends who built a chat analyzer that reads your chat on your device.",
     homeTitle: "WhatsApp Chat Analyzer with AI – Free Stats – WhatsAnalyze",
     homeDescription:
       "Free WhatsApp chat statistics, made in your browser: who writes most, when you talk, your words and emojis. Then ask the AI about it or save it as a PDF.",
@@ -92,7 +92,7 @@ export default {
     nextEyebrow: "Next step",
     nextTitle: "Open your export right here",
     nextText:
-      "Drop the .zip or .txt file below. It is read in your browser, not uploaded. Then pick what you want to see.",
+      "Drop the .zip or .txt file below. It is read in your browser and stays on your device unless you ask the cloud AI or share it. Then pick what you want to see.",
     cardOpen: "Open",
     cardContinue: "Continue with this chat",
     cardStatsTitle: "Chat statistics",
@@ -236,7 +236,7 @@ export default {
       people: "people",
       badge: "Free preview · first {count} messages",
       footer:
-        "Made in your browser with WhatsAnalyze. Your chat was never uploaded.",
+        "Made in your browser with WhatsAnalyze. Your chat was not uploaded for it.",
     },
     outro: {
       title: "That was the preview",
@@ -259,7 +259,7 @@ export default {
       wrappedText:
         "Your year in chat as a story to share with the people in it.",
       privacy:
-        "Everything at WhatsAnalyze runs in your browser. Your chats are never uploaded.",
+        "This PDF was made in your browser. Your chat was not uploaded for it.",
     },
     design: {
       pro: "Pro",
@@ -639,7 +639,8 @@ export default {
     row5Us: "Not needed",
     row5Them: "Email sign-in with a 6-digit code",
     row6Label: "Anonymized before the AI",
-    row6Us: "Yes: names, numbers, emails and links are replaced on your device",
+    row6Us:
+      "Yes: the names of everyone in the chat, numbers, emails and links are replaced on your device",
     row6Them: "Not stated in its privacy policy",
     sourceLead: "From What Brandon Thinks' own pages, read on {date}:",
     safeEyebrow: "Safety",
@@ -662,7 +663,7 @@ export default {
     safeUs1:
       "Your chat is read in your browser. The statistics and the on-device AI send nothing anywhere.",
     safeUs2:
-      "For the cloud AI, your browser first turns names into “Person A” and “Person B” and removes phone numbers, emails, links and IBANs. You can see exactly what is sent before you start.",
+      "For the cloud AI, your browser first turns the names of everyone in the chat into “Person A” and “Person B” and removes phone numbers, emails, links and IBANs. You can see exactly what is sent before you start.",
     safeUs3:
       "We don't store your chat, and our AI provider (Anthropic or OpenAI) doesn't train on it.",
     safeUs4:
@@ -702,7 +703,7 @@ export default {
       "The free AI model downloads once and runs in your browser. Your chat is read in memory and nothing is uploaded.",
     pillar2Title: "Anonymized for the cloud",
     pillar2Text:
-      'If you pick the cloud AI, names become "Person A" and "Person B" and phone numbers, emails and links are removed first. Names are restored only on your device.',
+      'If you pick the cloud AI, the names of everyone in the chat become "Person A" and "Person B" and phone numbers, emails and links are removed first. Names are restored only on your device.',
     pillar3Title: "Kept on your device only",
     pillar3Text:
       "Your chat is saved in your browser so you can come back to it, never on our servers, and we don't train models on it. Forget it with one tap whenever you like.",
@@ -1048,7 +1049,7 @@ export default {
   faqWhatsapp: "FAQs about WhatsApp chats",
   privacyFAQTitle: "Is My Chat Data Really Private?",
   privacyFAQContent:
-    "Yes. The statistics are worked out in your browser, and your chat is saved on this device only, so you can come back to it. It is never stored on our servers. Only two things ever leave your device, and only when you choose them: the cloud AI receives an anonymized excerpt (names replaced, phone numbers, emails and links removed), and a share link stores an encrypted copy of the results, never the chat itself. You can forget saved chats at any time, and inspect the open-source code on GitHub.",
+    "Yes. The statistics are worked out in your browser, and your chat is saved on this device only, so you can come back to it. It is never stored on our servers. Only two things ever leave your device, and only when you choose them: the cloud AI receives an anonymized excerpt (names of everyone in the chat replaced, phone numbers, emails and links removed), and a share link stores an encrypted copy of the results, never the chat itself. You can forget saved chats at any time, and inspect the open-source code on GitHub.",
   howToExport: "How to export your WhatsApp chat",
   howToExportLong:
     "          Everyone can easily export his WhatsApp chat or group chat. Open\n          WhatsApp on the device you are currently logged in with > Tap on the\n          chat > Go to the chats settings > Scroll down and tap on Export chat >\n          Choose to export with or without media.",
@@ -1305,14 +1306,14 @@ export default {
   shareLinkTooLarge:
     "These results are too large to share as a link. You can still share the charts as images.",
   shareLinkInviteText:
-    "Look what our chat looks like! Analyze yours too — it never leaves your phone.",
+    "Look what our chat looks like! Analyze yours too — it's read right on your phone.",
   sharedHighlightsLoading: "Opening the shared results…",
   sharedHighlightsMissing: "These results are not available",
   sharedHighlightsErrorText:
     "The link may be incomplete or the results may have been removed.",
   sharedHighlightsCtaTitle: "Curious about your own chat?",
   sharedHighlightsCtaText:
-    "Analyze it right in your browser. Your messages are never uploaded.",
+    "Analyze it right in your browser. Your messages stay on your device unless you ask the cloud AI or share them.",
   sharedHighlightsCtaButton: "Analyze my chat",
   socialCardOverviewKicker: "Our chat",
   socialCardOverviewTitle: "The whole story in numbers",
@@ -1378,16 +1379,17 @@ export default {
     headerTools: "Tools",
     seoTitle: "WhatsApp Tools & Utilities Suite – WhatsAnalyze",
     seoDescription:
-      "Explore individual, fast, and 100% private WhatsApp chat tools. From inactivity tracking and message counting to response latencies — processed entirely in your browser.",
+      "Explore individual, fast WhatsApp chat tools. From inactivity tracking and message counting to response latencies: read in your browser, cloud AI optional.",
     ogTitle: "WhatsApp Tools & Utilities Suite – WhatsAnalyze",
     ogDescription:
       "Single-purpose, fast WhatsApp tools. Check who texted last, count messages, and inspect silence gaps without uploading data.",
     heroEyebrow: "WhatsApp Tools & Utilities",
     heroTitle: "Single-Purpose Tools for Your WhatsApp Chats",
     heroSubtitle:
-      "Fast, focused, client-side utilities. Answer specific questions about your conversations with zero server upload and complete privacy.",
+      "Fast, focused tools that read your chat in your browser. Answer specific questions about your conversations. Only the cloud AI, if you ask it, gets excerpts.",
     heroCta: "Open Inactivity Tracker",
-    heroNote: "100% client-side · Zero server upload · Free & open source",
+    heroNote:
+      "Statistics in your browser · Cloud AI optional · Free & open source",
     heroCardBadge: "Live Micro-Tool",
     heroCardTitle: "Who Texted Last?",
     heroCardDesc:
@@ -1431,10 +1433,10 @@ export default {
     sectionPillarsEyebrow: "Private By Design",
     sectionPillarsTitle: "Why Local-Only Chat Tools Matter",
     sectionPillarsText:
-      "Your personal conversations are sensitive. That's why we never transmit your data across external networks.",
+      "Your personal conversations are sensitive. That's why your chat stays on your device unless you ask the cloud AI or share it.",
     pillar1Title: "100% In-Browser Privacy",
     pillar1Text:
-      "No chat text, timestamps, or media files are ever transmitted to a server. All computation happens locally in your device's memory.",
+      "The statistics and PDFs are made locally in your device's memory. Only if you ask the cloud AI are excerpts of the chat sent.",
     pillar2Title: "Zero Setup, Instant Results",
     pillar2Text:
       "No account registration, no app installation. Just drop your WhatsApp export file and view metrics in milliseconds.",
@@ -1489,7 +1491,7 @@ export default {
     wrappedNav: "Wrapped — Chat as a Story",
     heroEyebrow: "WhatsApp Chat Analyzer",
     heroSubtitle:
-      "See who writes most, when, and about what. Your chat is read in your browser and never uploaded.",
+      "See who writes most, when, and about what. Your chat is read in your browser and stays on your device unless you ask the cloud AI or share it.",
     resultsEyebrow: "Your Chat",
     resultsTitle: "Your Analysis",
     sampleResultsTitle: "Sample chat analysis",
@@ -1735,7 +1737,8 @@ export default {
     pickTitle: "Pick your chat file",
     pickText: "The file you just saved.",
     stepsAgain: "Show the steps again",
-    privacy: "Read in your browser. Nothing is uploaded.",
+    privacy:
+      "Read in your browser. Your chat stays on your device unless you ask the cloud AI or share it.",
     reading: "Reading {count} messages…",
     read: "{count} messages read",
   },
@@ -1850,7 +1853,7 @@ export default {
     offerNote: "Saved on this device · no new upload",
     panelTitle: "Saved on this device",
     panelIntro:
-      "Your chats are kept in this browser so you can come back to them without uploading again. They never leave this device and are never stored on our servers.",
+      "Your chats are kept in this browser so you can come back to them without uploading again. They stay on this device unless you ask the cloud AI or share them, and are never stored on our servers.",
     panelShared:
       "Anyone who uses this browser can open them. On a shared device, forget them when you're done.",
     forgetThis: "Forget this chat",
@@ -1985,7 +1988,7 @@ export default {
       "You've used today's cloud analyses — new ones tomorrow.",
     faq6Q: "Should I remove anything before using the cloud AI?",
     faq6A:
-      'Names, phone numbers, emails, links and bank account numbers (IBANs) are replaced automatically before anything is sent. Passwords, PINs and other secrets typed into a chat can\'t be recognised reliably, though. If your chat contains any, use the on-device AI, or open "See exactly what the cloud AI would receive" and check first.',
+      'The names of everyone in the chat, phone numbers, emails, links and bank account numbers (IBANs) are replaced automatically before anything is sent. Other names in messages stay in. Passwords, PINs and other secrets typed into a chat can\'t be recognised reliably, though. If your chat contains any, use the on-device AI, or open "See exactly what the cloud AI would receive" and check first.',
     askTitle: "Make it personal (optional)",
     askMeLabel: "Which one is you?",
     askLabel: "What do you want to know?",
@@ -2004,7 +2007,7 @@ export default {
     askBackgroundPlaceholder:
       "e.g. We broke up in July but still talk every day.",
     askBackgroundNote:
-      "Anything the chat doesn't show, like who you are to each other or what happened outside it. Names, numbers and links are removed, as in the chat.",
+      "Anything the chat doesn't show, like who you are to each other or what happened outside it. The names of everyone in the chat, numbers and links are removed, as in the chat.",
     progressKeepOpen: "Keep this page open — switching apps pauses the AI.",
     reportCoverage:
       "{total} messages, {from} – {to} · the AI read {read} of them",
@@ -2103,7 +2106,7 @@ export default {
       "The preview reads part of this chat. The full reading reads four times as much.",
     lockedButton: "Unlock the full report",
     cloudConsent:
-      "Names, phone numbers, emails and links are replaced before sending. We don't store your chat, and the provider doesn't train on it.",
+      "The names of everyone in the chat, phone numbers, emails and links are replaced before sending. Other names in messages stay in. We don't store your chat, and the provider doesn't train on it.",
     cloudConsentKnown:
       "What earlier readings of this chat found is sent along, anonymized the same way. You can remove any of it under “Your chats”.",
     builtOn:
@@ -2244,7 +2247,7 @@ export default {
     coachRead: "Read {messages} messages from {conversations} conversations",
     coachSeeSent: "see what was sent",
     coachSentNote:
-      "Your question and these excerpts went to OpenAI to answer it. Names were replaced on your device first; renaming can miss nicknames or names written differently.",
+      "Your question and these excerpts went to OpenAI to answer it. The names of everyone in the chat were replaced on your device first. Other names stay in, and renaming can miss nicknames or names written differently.",
     coachSentQuestion: "Your question, as sent:",
     coachSentExcerpts: "Excerpts picked for this question:",
     coachSentSample: "The sample sent with every question:",
@@ -2355,7 +2358,7 @@ export default {
       "Your chat is read in your browser. An AI only ever sees a short, anonymized digest.",
     how1Title: "Anonymized on your device",
     how1Text:
-      "Before any AI sees your chat, names become “Person A”, “Person B”, and phone numbers, emails and links are removed. Real names are restored only on your screen.",
+      "Before any AI sees your chat, the names of everyone in the chat become “Person A”, “Person B”, and phone numbers, emails and links are removed. Real names are restored only on your screen.",
     how2Title: "Your choice of AI",
     how2Text:
       "Run a compact open model entirely in your browser, or a leading cloud model for the most perceptive analysis.",
@@ -2379,7 +2382,7 @@ export default {
       "Yes. The cloud AI gives you a free preview without an account: the summary, the answer to your question and a first look at each section. The full cloud report is part of the WhatsAnalyze subscription. The on-device mode is free in full and needs no account: a small AI model downloads once into your browser and analyzes the chat locally, on devices that can run it.",
     faq2Q: "Is my chat uploaded when I use AI?",
     faq2A:
-      "With on-device AI, nothing is uploaded at all. With cloud AI, only anonymized excerpts are sent: your browser replaces names with placeholders and removes phone numbers, emails and links first, and you can see exactly what is sent before you start. We don't store it, and our AI provider doesn't use it for training.",
+      "With on-device AI, nothing is uploaded at all. With cloud AI, only anonymized excerpts are sent: your browser replaces the names of everyone in the chat with placeholders and removes phone numbers, emails and links first, and you can see exactly what is sent before you start. We don't store it, and our AI provider doesn't use it for training.",
     faq3Q: "Which AI models do you use?",
     faq3A:
       "On your device: a small open model that runs in your browser through WebGPU — Qwen 3.5 (2B) on computers, Llama 3.2 (1B) on phones. In the cloud: a current model from Anthropic (Claude) or OpenAI (GPT), whichever gives the best results at the time.",
@@ -2391,7 +2394,7 @@ export default {
       "It needs WebGPU and roughly 1 GB of free memory for the AI model. Recent iPhones (iOS 26 or later) and most recent Android phones with Chrome can run it; older devices can't, and closing other apps helps. The cloud AI works everywhere.",
     faq7Q: "Can I analyze a WhatsApp chat with ChatGPT?",
     faq7A:
-      "You can paste or upload an exported chat into ChatGPT or another chatbot, but it then receives the chat as it is: real names, phone numbers and all. WhatsAnalyze is made for this one job. Your browser replaces names, phone numbers, emails and links before any AI sees the chat, the cloud AI reads up to about 10,000 messages in one go, and the answer comes as a report on the vibe, each person's role, how you interact and what keeps coming up. Or keep it all on your device with the on-device AI.",
+      "You can paste or upload an exported chat into ChatGPT or another chatbot, but it then receives the chat as it is: real names, phone numbers and all. WhatsAnalyze is made for this one job. Your browser replaces the names of everyone in the chat, phone numbers, emails and links before any AI sees the chat, the cloud AI reads up to about 10,000 messages in one go, and the answer comes as a report on the vibe, each person's role, how you interact and what keeps coming up. Or keep it all on your device with the on-device AI.",
     faq8Q: "How does AI chat analysis work?",
     faq8A:
       "Export the chat in WhatsApp (“Without media” is enough) and drop the .zip or .txt file here. Your browser reads the file and anonymizes it. Pick a question, such as whether they're into you or who puts in more effort, and choose where the AI runs: anonymized in the cloud, ready in about 30 seconds, or on your own device. The AI then reads the chat and writes a report: a summary, the vibe, each person's role, how you interact, your recurring topics and the answer to your question.",
@@ -2602,7 +2605,7 @@ export default {
       "Yes. The seven checks work for any chat: a partner, a best friend, a parent or a sibling, and group chats too.",
     faq4Q: "Is my chat uploaded?",
     faq4A:
-      "Your chat stays on your device. For the reading, only anonymized excerpts are sent to the cloud AI (names replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them.",
+      "Your chat stays on your device. For the reading, only anonymized excerpts are sent to the cloud AI (names of everyone in the chat replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them.",
     faq5Q: "Is it free?",
     faq5A:
       "No: the New Year's reading is part of Pro ({price}/month) and Ultra. The chat statistics stay free, and so does the free preview for the other AI questions.",
@@ -2617,7 +2620,7 @@ export default {
       "The charts and numbers are counted in your browser. Nothing they read leaves your device.",
     privacy3Title: "Anonymized for the AI",
     privacy3Text:
-      "For the reading, only anonymized excerpts go to the cloud AI: names replaced; phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
+      "For the reading, only anonymized excerpts go to the cloud AI: names of everyone in the chat replaced; phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
   },
   situationSameFight: {
     navLabel: "Same fight again?",
@@ -2704,7 +2707,7 @@ export default {
       "The statistics and the on-device AI run in your browser. Nothing they read leaves your device.",
     privacy3Title: "Anonymized for the cloud",
     privacy3Text:
-      "If you choose the cloud AI, the free preview included, only anonymized excerpts are sent: names replaced; phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
+      "If you choose the cloud AI, the free preview included, only anonymized excerpts are sent: names of everyone in the chat replaced; phone numbers, emails, links and IBANs removed. The AI provider doesn't train on them.",
     supportEyebrow: "When it's more than an argument",
     supportTitle: "If arguments leave you afraid",
     supportText:
@@ -2725,7 +2728,7 @@ export default {
       "The statistics and the on-device AI reading are free, with no account, and so are the follow-up questions after an on-device reading. Without a subscription you can also try a short free cloud preview, with a few free coach replies a day. The full cloud reading and more cloud replies each day are part of Pro ({price}/month).",
     faq5Q: "Is my chat uploaded?",
     faq5A:
-      "Not for the statistics or the on-device AI: they run in your browser, and nothing they read leaves your device. By default the chat is saved in this browser so you can come back to it; you can choose not to keep it, or forget it at any time. If you choose the cloud AI, only anonymized excerpts are sent (names replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them. You can see exactly what would be sent before you start.",
+      "Not for the statistics or the on-device AI: they run in your browser, and nothing they read leaves your device. By default the chat is saved in this browser so you can come back to it; you can choose not to keep it, or forget it at any time. If you choose the cloud AI, only anonymized excerpts are sent (names of everyone in the chat replaced; phone numbers, emails, links and IBANs removed), and our AI provider doesn't train on them. You can see exactly what would be sent before you start.",
     faq6Q: "Does it work for fights with friends or family too?",
     faq6A:
       "Yes. Any WhatsApp chat you export works, whether it's with a partner, a friend, a parent or a sibling, and group chats too. The AI describes how the people in it talk to each other, whoever they are.",
@@ -2890,7 +2893,7 @@ export default {
       "By default your chat is saved only on this device, so you can come back without a new upload. Tap “Don't keep” to undo that, or forget it whenever you like.",
     privacy3Title: "AI on your terms",
     privacy3Text:
-      "With the on-device AI, your chat never leaves your device. The free cloud preview sends only anonymized excerpts (names replaced; phone numbers, emails, links and IBANs removed), and the AI provider doesn't train on them.",
+      "With the on-device AI, your chat never leaves your device. The free cloud preview sends only anonymized excerpts (names of everyone in the chat replaced; phone numbers, emails, links and IBANs removed), and the AI provider doesn't train on them.",
     stepsTitle: "How to check your chat",
     step1Title: "Export the chat",
     step1Text:
@@ -2914,7 +2917,7 @@ export default {
       "The first message of the chat, and every message sent after at least six hours without any messages. Reply time is the average time each person takes to answer someone else, counting answers within a day.",
     faq4Q: "Is my chat uploaded?",
     faq4A:
-      "Not for the numbers: they're counted in your browser. Your chat is saved only on this device by default, and you can undo that. If you ask the AI, the on-device AI keeps everything on your device, and the free cloud preview sends only anonymized excerpts (names replaced; phone numbers, emails, links and IBANs removed). The AI provider doesn't train on them.",
+      "Not for the numbers: they're counted in your browser. Your chat is saved only on this device by default, and you can undo that. If you ask the AI, the on-device AI keeps everything on your device, and the free cloud preview sends only anonymized excerpts (names of everyone in the chat replaced; phone numbers, emails, links and IBANs removed). The AI provider doesn't train on them.",
     faq5Q: "Does it work with friends, family and group chats?",
     faq5A:
       "Yes, with any WhatsApp chat you can export. In a group, everyone gets their own share of conversations started and their own reply time.",
@@ -3092,7 +3095,7 @@ export default {
       "The on-device AI runs in your browser. Your chat doesn't leave your device.",
     aiCard2Title: "Or a free cloud preview",
     aiCard2Text:
-      "Only anonymized excerpts are sent: names are replaced, and phone numbers, emails, links and bank account numbers (IBANs) are removed. The AI provider doesn't train on them.",
+      "Only anonymized excerpts are sent: the names of everyone in the chat are replaced, and phone numbers, emails, links and bank account numbers (IBANs) are removed. The AI provider doesn't train on them.",
     aiCard3Title: "There when you come back",
     aiCard3Text:
       "Your chat is saved on this device, so you can open it again later without a new upload. Choose “Don't keep” if you'd rather it wasn't.",
@@ -3109,7 +3112,7 @@ export default {
       "This page shows averages for the whole chat, plus when the longest silences were. To see how the number of messages changed over time, open the full analyzer: its timeline shows your messages day by day, from the first to the last.",
     faq4Q: "Is my chat uploaded anywhere?",
     faq4A:
-      "No. The numbers on this page are worked out in your browser, on your device. The chat is saved on this device so you can open it again later, and you can choose not to keep it, or forget it, at any time. Only if you choose the cloud AI, its free preview included, are anonymized excerpts sent: names replaced, and phone numbers, emails, links and bank account numbers (IBANs) removed. The AI provider doesn't train on them.",
+      "No. The numbers on this page are worked out in your browser, on your device. The chat is saved on this device so you can open it again later, and you can choose not to keep it, or forget it, at any time. Only if you choose the cloud AI, its free preview included, are anonymized excerpts sent: names of everyone in the chat replaced, and phone numbers, emails, links and bank account numbers (IBANs) removed. The AI provider doesn't train on them.",
     faq5Q: "Should I show them these numbers?",
     faq5A:
       "We'd suggest starting with how you feel instead. Statistics can sound like an accusation, while a simple “I've missed talking to you, is everything OK?” invites an honest answer.",

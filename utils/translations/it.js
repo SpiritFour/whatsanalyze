@@ -3,7 +3,7 @@ export default {
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
     aboutDescription:
-      "Chi c'è dietro WhatsAnalyze: un gruppo di amici dell'università che ha creato un'analisi chat che lascia la tua chat sul tuo dispositivo.",
+      "Chi c'è dietro WhatsAnalyze: un gruppo di amici dell'università che ha creato un'analisi chat che legge la tua chat sul tuo dispositivo.",
     homeTitle: "WhatsAnalyze - L'analizzatore di chat WhatsApp",
     homeDescription:
       "L'analizzatore WhatsApp più popolare. Scopri le statistiche delle tue chat ed esporta la conversazione in PDF senza caricare i tuoi dati.",
@@ -89,7 +89,7 @@ export default {
     nextEyebrow: "Passo successivo",
     nextTitle: "Apri qui la tua esportazione",
     nextText:
-      "Trascina qui il file .zip o .txt. Viene letto nel tuo browser, non caricato. Poi scegli cosa vuoi vedere.",
+      "Trascina qui il file .zip o .txt. Viene letto nel tuo browser e resta sul tuo dispositivo, a meno che tu non chieda all'IA nel cloud o condivida la chat. Poi scegli cosa vuoi vedere.",
     cardOpen: "Apri",
     cardContinue: "Continua con questa chat",
     cardStatsTitle: "Statistiche della chat",
@@ -236,7 +236,7 @@ export default {
       people: "persone",
       badge: "Anteprima gratuita · primi {count} messaggi",
       footer:
-        "Creato nel tuo browser con WhatsAnalyze. La tua chat non è mai stata caricata.",
+        "Creato nel tuo browser con WhatsAnalyze. La tua chat non è stata caricata per farlo.",
     },
     outro: {
       title: "Questa era l'anteprima",
@@ -259,7 +259,7 @@ export default {
       wrappedText:
         "Il tuo anno in chat come una storia da condividere con chi c'era.",
       privacy:
-        "Su WhatsAnalyze tutto funziona nel tuo browser. Le tue chat non vengono mai caricate.",
+        "Questo PDF è stato creato nel tuo browser. La tua chat non è stata caricata per farlo.",
     },
     design: {
       pro: "Pro",
@@ -642,7 +642,7 @@ export default {
   faqWhatsapp: "FAQ sulle chat WhatsApp",
   privacyFAQTitle: "I miei dati chat sono davvero privati?",
   privacyFAQContent:
-    "Sì. Le statistiche vengono calcolate nel tuo browser e la tua chat viene salvata solo su questo dispositivo, così puoi tornarci. Non viene mai salvata sui nostri server. Solo due cose lasciano il tuo dispositivo, e solo se lo scegli tu: l’IA nel cloud riceve un estratto anonimizzato (nomi sostituiti, numeri di telefono, email e link rimossi) e un link di condivisione conserva una copia cifrata dei risultati, mai la chat. Puoi dimenticare le chat salvate in qualsiasi momento e controllare il codice open-source su GitHub.",
+    "Sì. Le statistiche vengono calcolate nel tuo browser e la tua chat viene salvata solo su questo dispositivo, così puoi tornarci. Non viene mai salvata sui nostri server. Solo due cose lasciano il tuo dispositivo, e solo se lo scegli tu: l’IA nel cloud riceve un estratto anonimizzato (nomi dei partecipanti sostituiti, numeri di telefono, email e link rimossi) e un link di condivisione conserva una copia cifrata dei risultati, mai la chat. Puoi dimenticare le chat salvate in qualsiasi momento e controllare il codice open-source su GitHub.",
   howToExport: "Come esportare la tua chat WhatsApp",
   howToExportLong:
     "Chiunque può facilmente esportare la propria chat WhatsApp o chat di gruppo. Apri\nWhatsApp sul dispositivo con cui sei attualmente connesso > Tocca sulla\nchat > Vai alle impostazioni della chat > Scorri verso il basso e tocca su Esporta chat >\nScegli di esportare con o senza media.",
@@ -902,14 +902,14 @@ export default {
   shareLinkTooLarge:
     "Questa analisi è troppo grande per essere condivisa con un link. Puoi comunque condividere i grafici come immagini.",
   shareLinkInviteText:
-    "Guarda com'è la nostra chat! Analizza anche la tua — non lascia mai il tuo telefono.",
+    "Guarda com'è la nostra chat! Analizza anche la tua — viene letta direttamente sul tuo telefono.",
   sharedHighlightsLoading: "Apertura dell'analisi condivisa…",
   sharedHighlightsMissing: "Questa analisi non è disponibile",
   sharedHighlightsErrorText:
     "Il link potrebbe essere incompleto o l'analisi potrebbe essere stata rimossa.",
   sharedHighlightsCtaTitle: "Curioso della tua chat?",
   sharedHighlightsCtaText:
-    "Analizzala direttamente nel browser. I tuoi messaggi non vengono mai caricati.",
+    "Analizzala direttamente nel browser. I tuoi messaggi restano sul tuo dispositivo, a meno che tu non chieda all'IA nel cloud o li condivida.",
   sharedHighlightsCtaButton: "Analizza la mia chat",
   socialCardOverviewKicker: "La nostra chat",
   socialCardOverviewTitle: "Tutta la storia in numeri",
@@ -975,17 +975,17 @@ export default {
     headerTools: "Strumenti",
     seoTitle: "Strumenti e utilità per WhatsApp – WhatsAnalyze",
     seoDescription:
-      "Scopri singoli strumenti veloci e al 100% privati per WhatsApp. Dal monitoraggio dell'inattività al conteggio dei messaggi e tempi di risposta, tutto nel browser.",
+      "Scopri singoli strumenti veloci per WhatsApp. Dal monitoraggio dell'inattività al conteggio dei messaggi e tempi di risposta: nel browser, con IA nel cloud opzionale.",
     ogTitle: "Strumenti e utilità per WhatsApp – WhatsAnalyze",
     ogDescription:
       "Strumenti dedicati per WhatsApp. Scopri chi ha inviato l'ultimo messaggio e analizza le pause senza inviare dati.",
     heroEyebrow: "Strumenti e utilità per WhatsApp",
     heroTitle: "Strumenti dedicati per le tue chat di WhatsApp",
     heroSubtitle:
-      "Utilità rapide e mirate eseguite direttamente nel browser. Rispondi a domande specifiche sulle tue conversazioni senza caricare dati su server e nella massima privacy.",
+      "Strumenti rapidi e mirati che leggono la tua chat nel browser. Rispondi a domande specifiche sulle tue conversazioni. Solo l'IA nel cloud, se la interroghi, riceve estratti.",
     heroCta: "Apri il tracker di inattività",
     heroNote:
-      "100% nel browser · Nessun caricamento su server · Gratuito e open source",
+      "Statistiche nel browser · IA nel cloud opzionale · Gratuito e open source",
     heroCardBadge: "Strumento attivo",
     heroCardTitle: "Chi ha scritto per ultimo?",
     heroCardDesc:
@@ -1029,10 +1029,10 @@ export default {
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",
     sectionPillarsTitle: "Perché gli strumenti solo locali fanno la differenza",
     sectionPillarsText:
-      "Le tue conversazioni personali sono riservate. Per questo non trasmettiamo mai i tuoi dati su reti esterne.",
+      "Le tue conversazioni personali sono riservate. Per questo la tua chat resta sul tuo dispositivo, a meno che tu non chieda all'IA nel cloud o la condivida.",
     pillar1Title: "100% privacy nel browser",
     pillar1Text:
-      "Nessun testo, data o file multimediale viene mai inviato a un server. Tutto viene elaborato sul tuo dispositivo.",
+      "Le statistiche e i PDF vengono creati sul tuo dispositivo. Solo se chiedi all'IA nel cloud vengono inviati estratti della chat.",
     pillar2Title: "Nessuna configurazione, risultati istantanei",
     pillar2Text:
       "Nessuna registrazione, nessuna app da installare. Rilascia il file esportato e visualizza le metriche subito.",
@@ -1088,7 +1088,7 @@ export default {
     wrappedNav: "Wrapped — La chat come storia",
     heroEyebrow: "Analizzatore di chat WhatsApp",
     heroSubtitle:
-      "Scopri chi scrive di più, quando e di cosa. La tua chat viene letta nel browser e mai caricata.",
+      "Scopri chi scrive di più, quando e di cosa. La tua chat viene letta nel browser e resta sul tuo dispositivo, a meno che tu non chieda all'IA nel cloud o la condivida.",
     resultsEyebrow: "La tua chat",
     resultsTitle: "La tua analisi",
     sampleResultsTitle: "Analisi della chat di esempio",
@@ -1333,7 +1333,8 @@ export default {
     pickTitle: "Scegli il file della chat",
     pickText: "Il file che hai appena salvato.",
     stepsAgain: "Mostra di nuovo i passaggi",
-    privacy: "Letta nel tuo browser. Non viene caricato nulla.",
+    privacy:
+      "Letta nel tuo browser. La tua chat resta sul tuo dispositivo, a meno che tu non chieda all'IA nel cloud o la condivida.",
     reading: "Lettura di {count} messaggi…",
     read: "{count} messaggi letti",
   },
@@ -1449,7 +1450,7 @@ export default {
     offerNote: "Salvata su questo dispositivo · senza nuovo caricamento",
     panelTitle: "Salvate su questo dispositivo",
     panelIntro:
-      "Le tue chat restano in questo browser, così puoi tornarci senza caricarle di nuovo. Non lasciano mai questo dispositivo e non vengono mai salvate sui nostri server.",
+      "Le tue chat restano in questo browser, così puoi tornarci senza caricarle di nuovo. Restano su questo dispositivo, a meno che tu non chieda all'IA nel cloud o le condivida, e non vengono mai salvate sui nostri server.",
     panelShared:
       "Chiunque usi questo browser può aprirle. Su un dispositivo condiviso, dimenticale quando hai finito.",
     forgetThis: "Dimentica questa chat",
@@ -1587,7 +1588,7 @@ export default {
       "Hai usato le analisi nel cloud di oggi: domani ne avrai di nuove.",
     faq6Q: "Devo rimuovere qualcosa prima di usare l'IA nel cloud?",
     faq6A:
-      "Nomi, numeri di telefono, e-mail, link e numeri di conto (IBAN) vengono sostituiti automaticamente prima di qualsiasi invio. Password, PIN e altri dati segreti scritti in una chat però non si possono riconoscere in modo affidabile. Se la tua chat ne contiene, usa l'IA sul dispositivo, oppure apri prima «Vedi esattamente cosa riceverebbe l'IA nel cloud» e controlla.",
+      "I nomi dei partecipanti alla chat, numeri di telefono, e-mail, link e numeri di conto (IBAN) vengono sostituiti automaticamente prima di qualsiasi invio. Gli altri nomi nei messaggi restano. Password, PIN e altri dati segreti scritti in una chat però non si possono riconoscere in modo affidabile. Se la tua chat ne contiene, usa l'IA sul dispositivo, oppure apri prima «Vedi esattamente cosa riceverebbe l'IA nel cloud» e controlla.",
     askTitle: "Rendila personale (facoltativo)",
     askMeLabel: "Chi di loro sei tu?",
     askLabel: "Cosa vuoi sapere?",
@@ -1607,7 +1608,7 @@ export default {
     askBackgroundPlaceholder:
       "es. Ci siamo lasciati a luglio, ma ci sentiamo ancora ogni giorno.",
     askBackgroundNote:
-      "Ciò che la chat non mostra, come chi siete l'uno per l'altro o cosa è successo fuori dalla chat. Nomi, numeri e link vengono rimossi, come nella chat.",
+      "Ciò che la chat non mostra, come chi siete l'uno per l'altro o cosa è successo fuori dalla chat. I nomi dei partecipanti alla chat, numeri e link vengono rimossi, come nella chat.",
     progressKeepOpen:
       "Tieni aperta questa pagina: cambiando app l'IA si mette in pausa.",
     reportCoverage: "{total} messaggi, {from} – {to} · l'IA ne ha letti {read}",
@@ -1708,7 +1709,7 @@ export default {
       "L'anteprima legge una parte di questa chat. La lettura completa ne legge quattro volte tanto.",
     lockedButton: "Sblocca il report completo",
     cloudConsent:
-      "Nomi, numeri di telefono, e-mail e link vengono sostituiti prima dell'invio. Non conserviamo la tua chat e il fornitore non la usa per l'addestramento.",
+      "I nomi dei partecipanti alla chat, numeri di telefono, e-mail e link vengono sostituiti prima dell'invio. Gli altri nomi nei messaggi restano. Non conserviamo la tua chat e il fornitore non la usa per l'addestramento.",
     cloudConsentKnown:
       "Viene inviato anche ciò che hanno trovato le letture precedenti di questa chat, anonimizzato allo stesso modo. Puoi rimuovere ogni elemento in «Le tue chat».",
     builtOn:
@@ -1850,7 +1851,7 @@ export default {
     coachRead: "Letti {messages} messaggi da {conversations} conversazioni",
     coachSeeSent: "vedi cosa è stato inviato",
     coachSentNote:
-      "La tua domanda e questi estratti sono stati inviati a OpenAI per rispondere. Prima i nomi sono stati sostituiti sul tuo dispositivo; la sostituzione può non cogliere soprannomi o nomi scritti in altro modo.",
+      "La tua domanda e questi estratti sono stati inviati a OpenAI per rispondere. Prima i nomi dei partecipanti alla chat sono stati sostituiti sul tuo dispositivo. Gli altri nomi restano, e la sostituzione può non cogliere soprannomi o nomi scritti in altro modo.",
     coachSentQuestion: "La tua domanda, così come è stata inviata:",
     coachSentExcerpts: "Estratti scelti per questa domanda:",
     coachSentSample: "Il campione inviato con ogni domanda:",
@@ -1965,7 +1966,7 @@ export default {
       "La tua chat viene letta nel tuo browser. Un'IA vede sempre e solo un breve riassunto anonimizzato.",
     how1Title: "Anonimizzata sul tuo dispositivo",
     how1Text:
-      "Prima che un'IA veda la tua chat, i nomi diventano «Person A», «Person B», e numeri di telefono, e-mail e link vengono rimossi. I nomi reali ricompaiono solo sul tuo schermo.",
+      "Prima che un'IA veda la tua chat, i nomi dei partecipanti alla chat diventano «Person A», «Person B», e numeri di telefono, e-mail e link vengono rimossi. I nomi reali ricompaiono solo sul tuo schermo.",
     how2Title: "Scegli tu l'IA",
     how2Text:
       "Esegui un modello aperto compatto interamente nel browser, oppure un modello cloud di punta per l'analisi più acuta.",
@@ -1989,7 +1990,7 @@ export default {
       "Sì. L'IA nel cloud ti offre un'anteprima gratuita senza account: il riassunto, la risposta alla tua domanda e un primo sguardo a ogni sezione. Il report completo nel cloud è incluso nell'abbonamento WhatsAnalyze. La modalità sul dispositivo è completamente gratuita e senza account: un piccolo modello di IA viene scaricato una volta nel browser e analizza la chat in locale, sui dispositivi in grado di eseguirlo.",
     faq2Q: "La mia chat viene caricata quando uso l'IA?",
     faq2A:
-      "Con l'IA sul dispositivo non viene caricato nulla. Con l'IA nel cloud vengono inviati solo estratti anonimizzati: il browser sostituisce prima i nomi con dei segnaposto e rimuove numeri, e-mail e link, e puoi vedere esattamente cosa viene inviato prima di iniziare. Non lo conserviamo e il nostro fornitore di IA non lo usa per l'addestramento.",
+      "Con l'IA sul dispositivo non viene caricato nulla. Con l'IA nel cloud vengono inviati solo estratti anonimizzati: il browser sostituisce prima i nomi dei partecipanti alla chat con dei segnaposto e rimuove numeri, e-mail e link, e puoi vedere esattamente cosa viene inviato prima di iniziare. Non lo conserviamo e il nostro fornitore di IA non lo usa per l'addestramento.",
     faq3Q: "Quali modelli di IA usate?",
     faq3A:
       "Sul dispositivo: un piccolo modello aperto che gira nel browser tramite WebGPU — Qwen 3.5 (2B) sui computer, Llama 3.2 (1B) sugli smartphone. Nel cloud: un modello recente di Anthropic (Claude) o OpenAI (GPT), quello che dà i risultati migliori in quel momento.",
@@ -2001,7 +2002,7 @@ export default {
       "Richiede WebGPU e circa 1 GB di memoria libera per il modello di IA. Gli iPhone recenti (iOS 26 o successivo) e la maggior parte degli Android recenti con Chrome ce la fanno, i dispositivi più vecchi no; chiudere altre app aiuta. L'IA nel cloud funziona ovunque.",
     faq7Q: "Posso analizzare una chat WhatsApp con ChatGPT?",
     faq7A:
-      "Puoi incollare o caricare una chat esportata in ChatGPT o in un altro chatbot, ma la riceve così com'è: con nomi veri, numeri di telefono e tutto il resto. WhatsAnalyze è fatto proprio per questo. Il browser sostituisce nomi, numeri, e-mail e link prima che un'IA veda la chat, l'IA nel cloud legge fino a circa 10.000 messaggi in una volta e la risposta arriva come un report sull'atmosfera, il ruolo di ciascuno, come interagite e cosa si ripete. Oppure tieni tutto sul dispositivo con l'IA locale.",
+      "Puoi incollare o caricare una chat esportata in ChatGPT o in un altro chatbot, ma la riceve così com'è: con nomi veri, numeri di telefono e tutto il resto. WhatsAnalyze è fatto proprio per questo. Il browser sostituisce i nomi dei partecipanti alla chat, numeri, e-mail e link prima che un'IA veda la chat, l'IA nel cloud legge fino a circa 10.000 messaggi in una volta e la risposta arriva come un report sull'atmosfera, il ruolo di ciascuno, come interagite e cosa si ripete. Oppure tieni tutto sul dispositivo con l'IA locale.",
     faq8Q: "Come funziona l'analisi delle chat con l'IA?",
     faq8A:
       "Esporta la chat in WhatsApp («Senza media» basta) e trascina qui il file .zip o .txt. Il browser lo legge e lo anonimizza. Scegli una domanda, per esempio se gli piaci o chi si impegna di più, e dove gira l'IA: anonimizzata nel cloud, pronta in circa 30 secondi, oppure sul tuo dispositivo. L'IA legge poi la chat e scrive un report: un riassunto, l'atmosfera, il ruolo di ciascuno, come interagite, gli argomenti ricorrenti e la risposta alla tua domanda.",
@@ -2216,7 +2217,7 @@ export default {
       "Sì. Le sette domande valgono per qualsiasi chat: partner, migliore amico, un genitore o un fratello, e anche le chat di gruppo.",
     faq4Q: "La mia chat viene caricata?",
     faq4A:
-      "La tua chat resta sul tuo dispositivo. Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati (nomi sostituiti; numeri di telefono, email, link e IBAN rimossi) e il nostro fornitore di IA non li usa per l'addestramento.",
+      "La tua chat resta sul tuo dispositivo. Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati (nomi dei partecipanti sostituiti; numeri di telefono, email, link e IBAN rimossi) e il nostro fornitore di IA non li usa per l'addestramento.",
     faq5Q: "È gratis?",
     faq5A:
       "No: la lettura di Capodanno fa parte di Pro ({price}/mese) e di Ultra. Le statistiche della chat restano gratuite, come l'anteprima gratuita per le altre domande all'IA.",
@@ -2231,7 +2232,7 @@ export default {
       "Grafici e numeri vengono calcolati nel tuo browser. Niente di ciò che leggono lascia il tuo dispositivo.",
     privacy3Title: "Anonimizzato per l'IA",
     privacy3Text:
-      "Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati: nomi sostituiti; numeri di telefono, email, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
+      "Per la lettura, all'IA nel cloud vanno solo estratti anonimizzati: nomi dei partecipanti sostituiti; numeri di telefono, email, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
   },
   situationSameFight: {
     navLabel: "Sempre la stessa lite?",
@@ -2320,7 +2321,7 @@ export default {
       "Le statistiche e l'IA sul dispositivo funzionano nel tuo browser. Niente di ciò che leggono lascia il tuo dispositivo.",
     privacy3Title: "Anonimizzata per il cloud",
     privacy3Text:
-      "Se scegli l'IA nel cloud, anteprima gratuita compresa, vengono inviati solo estratti anonimizzati: nomi sostituiti; numeri di telefono, e-mail, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
+      "Se scegli l'IA nel cloud, anteprima gratuita compresa, vengono inviati solo estratti anonimizzati: nomi dei partecipanti sostituiti; numeri di telefono, e-mail, link e IBAN rimossi. Il fornitore di IA non li usa per l'addestramento.",
     supportEyebrow: "Quando è più di una lite",
     supportTitle: "Se i litigi ti fanno paura",
     supportText:
@@ -2341,7 +2342,7 @@ export default {
       "Le statistiche e l'analisi con IA sul dispositivo sono gratuite e senza account, così come le domande di approfondimento dopo un'analisi sul dispositivo. Senza abbonamento puoi anche provare una breve anteprima gratuita nel cloud, con qualche risposta gratuita del coach al giorno. L'analisi completa nel cloud e più risposte nel cloud ogni giorno fanno parte di Pro ({price}/mese).",
     faq5Q: "La mia chat viene caricata?",
     faq5A:
-      "Non per le statistiche né per l'IA sul dispositivo: funzionano nel tuo browser e niente di ciò che leggono lascia il tuo dispositivo. Per impostazione predefinita la chat viene conservata in questo browser così puoi tornarci; puoi scegliere di non salvarla, o dimenticarla in qualsiasi momento. Se scegli l'IA nel cloud, vengono inviati solo estratti anonimizzati (nomi sostituiti; numeri di telefono, e-mail, link e IBAN rimossi), e il nostro fornitore di IA non li usa per l'addestramento. Prima di iniziare puoi vedere esattamente cosa verrebbe inviato.",
+      "Non per le statistiche né per l'IA sul dispositivo: funzionano nel tuo browser e niente di ciò che leggono lascia il tuo dispositivo. Per impostazione predefinita la chat viene conservata in questo browser così puoi tornarci; puoi scegliere di non salvarla, o dimenticarla in qualsiasi momento. Se scegli l'IA nel cloud, vengono inviati solo estratti anonimizzati (nomi dei partecipanti sostituiti; numeri di telefono, e-mail, link e IBAN rimossi), e il nostro fornitore di IA non li usa per l'addestramento. Prima di iniziare puoi vedere esattamente cosa verrebbe inviato.",
     faq6Q: "Funziona anche per i litigi con amici o familiari?",
     faq6A:
       "Sì. Va bene qualsiasi chat WhatsApp che esporti, con il partner, un amico, i tuoi genitori o i tuoi fratelli, e anche le chat di gruppo. L'IA descrive come si parlano le persone che ne fanno parte, chiunque siano.",
@@ -2527,7 +2528,7 @@ export default {
     row5Them: "Accesso via e-mail con un codice di 6 cifre",
     row6Label: "Anonimizzata prima dell'IA",
     row6Us:
-      "Sì: nomi, numeri, e-mail e link vengono sostituiti sul tuo dispositivo",
+      "Sì: i nomi dei partecipanti alla chat, numeri, e-mail e link vengono sostituiti sul tuo dispositivo",
     row6Them: "Non indicato nell'informativa sulla privacy",
     sourceLead: "Dalle pagine di What Brandon Thinks, lette il {date}:",
     safeEyebrow: "Sicurezza",
@@ -2551,7 +2552,7 @@ export default {
     safeUs1:
       "La tua chat viene letta nel tuo browser. Le statistiche e l'IA sul dispositivo non inviano nulla da nessuna parte.",
     safeUs2:
-      "Per l'IA nel cloud, il browser trasforma prima i nomi in «Person A» e «Person B» e rimuove numeri, e-mail, link e IBAN. Vedi esattamente cosa viene inviato prima di iniziare.",
+      "Per l'IA nel cloud, il browser trasforma prima i nomi dei partecipanti alla chat in «Person A» e «Person B» e rimuove numeri, e-mail, link e IBAN. Vedi esattamente cosa viene inviato prima di iniziare.",
     safeUs3:
       "Non conserviamo la tua chat, e il nostro fornitore di IA (Anthropic o OpenAI) non la usa per l'addestramento.",
     safeUs4:
@@ -2593,7 +2594,7 @@ export default {
       "Il modello di IA gratuito si scarica una volta e gira nel browser. La chat viene letta in memoria e non viene caricato nulla.",
     pillar2Title: "Anonimizzata per il cloud",
     pillar2Text:
-      "Se scegli l'IA nel cloud, i nomi diventano «Persona A» e «Persona B» e numeri di telefono, email e link vengono rimossi prima. I nomi vengono ripristinati solo sul tuo dispositivo.",
+      "Se scegli l'IA nel cloud, i nomi dei partecipanti alla chat diventano «Persona A» e «Persona B» e numeri di telefono, email e link vengono rimossi prima. I nomi vengono ripristinati solo sul tuo dispositivo.",
     pillar3Title: "Solo sul tuo dispositivo",
     pillar3Text:
       "La tua chat viene salvata nel tuo browser per poterci tornare, mai sui nostri server, e non addestriamo modelli con essa. Dimenticala con un tocco quando vuoi.",
@@ -2864,7 +2865,7 @@ export default {
       "Di base la tua chat viene salvata solo su questo dispositivo, così puoi tornarci senza caricarla di nuovo. Tocca «Non salvare» per annullare, oppure dimenticala quando vuoi.",
     privacy3Title: "L'IA alle tue condizioni",
     privacy3Text:
-      "Con l'IA sul dispositivo, la tua chat non lascia mai il tuo dispositivo. L'anteprima cloud gratuita invia solo estratti anonimizzati (nomi sostituiti; numeri di telefono, email, link e IBAN rimossi), e il fornitore di IA non li usa per l'addestramento.",
+      "Con l'IA sul dispositivo, la tua chat non lascia mai il tuo dispositivo. L'anteprima cloud gratuita invia solo estratti anonimizzati (nomi dei partecipanti sostituiti; numeri di telefono, email, link e IBAN rimossi), e il fornitore di IA non li usa per l'addestramento.",
     stepsTitle: "Come controllare la tua chat",
     step1Title: "Esporta la chat",
     step1Text:
@@ -2888,7 +2889,7 @@ export default {
       "Il primo messaggio della chat e ogni messaggio inviato dopo almeno sei ore senza messaggi. Il tempo di risposta è la media di quanto ciascuno impiega a rispondere a qualcun altro, contando le risposte entro un giorno.",
     faq4Q: "La mia chat viene caricata?",
     faq4A:
-      "Non per i numeri: vengono contati nel tuo browser. Di base la tua chat viene salvata solo su questo dispositivo, e puoi annullarlo. Se chiedi all'IA, con l'IA sul dispositivo tutto resta sul tuo dispositivo, e l'anteprima cloud gratuita invia solo estratti anonimizzati (nomi sostituiti; numeri di telefono, email, link e IBAN rimossi). Il fornitore di IA non li usa per l'addestramento.",
+      "Non per i numeri: vengono contati nel tuo browser. Di base la tua chat viene salvata solo su questo dispositivo, e puoi annullarlo. Se chiedi all'IA, con l'IA sul dispositivo tutto resta sul tuo dispositivo, e l'anteprima cloud gratuita invia solo estratti anonimizzati (nomi dei partecipanti sostituiti; numeri di telefono, email, link e IBAN rimossi). Il fornitore di IA non li usa per l'addestramento.",
     faq5Q: "Funziona con amici, famiglia e gruppi?",
     faq5A:
       "Sì, con qualsiasi chat WhatsApp che puoi esportare. In un gruppo, ogni persona ha la sua quota di conversazioni iniziate e il suo tempo di risposta.",
@@ -3068,7 +3069,7 @@ export default {
       "L'IA sul dispositivo funziona nel tuo browser. La tua chat non lascia il tuo dispositivo.",
     aiCard2Title: "Oppure un'anteprima gratuita nel cloud",
     aiCard2Text:
-      "Vengono inviati solo estratti anonimizzati: i nomi vengono sostituiti e numeri di telefono, email, link e numeri di conto (IBAN) vengono rimossi. Il fornitore dell'IA non li usa per l'addestramento.",
+      "Vengono inviati solo estratti anonimizzati: i nomi dei partecipanti alla chat vengono sostituiti e numeri di telefono, email, link e numeri di conto (IBAN) vengono rimossi. Il fornitore dell'IA non li usa per l'addestramento.",
     aiCard3Title: "Lì quando torni",
     aiCard3Text:
       "La tua chat viene salvata su questo dispositivo, così puoi riaprirla più tardi senza caricarla di nuovo. Scegli «Non salvare» se preferisci di no.",
@@ -3085,7 +3086,7 @@ export default {
       "Questa pagina mostra le medie dell'intera chat e quando ci sono stati i silenzi più lunghi. Per vedere come è cambiato il numero di messaggi nel tempo, apri l'analisi completa: la sua cronologia mostra i tuoi messaggi giorno per giorno, dal primo all'ultimo.",
     faq4Q: "La mia chat viene caricata da qualche parte?",
     faq4A:
-      "No. I numeri di questa pagina vengono calcolati nel tuo browser, sul tuo dispositivo. La chat viene salvata su questo dispositivo per poterla riaprire in seguito, e puoi scegliere di non salvarla, o di dimenticarla, in qualsiasi momento. Solo se scegli l'IA nel cloud, compresa l'anteprima gratuita, vengono inviati estratti anonimizzati: nomi sostituiti, numeri di telefono, email, link e numeri di conto (IBAN) rimossi. Il fornitore dell'IA non li usa per l'addestramento.",
+      "No. I numeri di questa pagina vengono calcolati nel tuo browser, sul tuo dispositivo. La chat viene salvata su questo dispositivo per poterla riaprire in seguito, e puoi scegliere di non salvarla, o di dimenticarla, in qualsiasi momento. Solo se scegli l'IA nel cloud, compresa l'anteprima gratuita, vengono inviati estratti anonimizzati: nomi dei partecipanti sostituiti, numeri di telefono, email, link e numeri di conto (IBAN) rimossi. Il fornitore dell'IA non li usa per l'addestramento.",
     faq5Q: "Dovrei mostrare questi numeri all'altra persona?",
     faq5A:
       "Ti suggeriamo di partire da come ti senti. Le statistiche possono sembrare un'accusa, mentre un semplice «Mi mancano le nostre chiacchierate, va tutto bene?» invita a una risposta sincera.",

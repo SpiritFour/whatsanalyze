@@ -35,7 +35,7 @@
   },
   "footer": {
     "privacyFirst": "Privacy First",
-    "privacyFirstDescription": "Everything runs locally in your browser for guaranteed privacy. If you create a share-link, only encrypted data is saved.",
+    "privacyFirstDescription": "Your chat is read locally in your browser. Only if you ask the cloud AI are excerpts of it sent. If you create a share-link, only encrypted data is saved.",
     "openSource": "Open Source",
     "openSourceDescription": "This project is open-source and all code is public on github. Feel free to run it locally and see how it is working.",
     "checkOnGithub": "Check code on GitHub.",
@@ -51,7 +51,7 @@
       "usedBy": "Used by 1000s of people.",
       "english": {
         "headline": "Your Chat, Told Like a Story",
-        "descriptionDesktop": "Turn a WhatsApp export into a story you tap through: your chat, wrapped, like your own private year in review. Guess who texts more, find out your texting age and who the night owl is, then post the card to your status. Everything is worked out on your device; your messages never leave your browser."
+        "descriptionDesktop": "Turn a WhatsApp export into a story you tap through: your chat, wrapped, like your own private year in review. Guess who texts more, find out your texting age and who the night owl is, then post the card to your status. Everything is worked out on your device; your messages stay there unless you ask the cloud AI or share your story."
       }
     },
     "sections": {
@@ -60,7 +60,7 @@
       "privacyFirst": "Privacy first",
       "whatIsSubheading": "A deeper look into your relationships.",
       "whatToExpectSubheading": "A lot.",
-      "privacyFirstSubheading": "Your chat does not leave your device."
+      "privacyFirstSubheading": "Your chat stays on your device unless you ask the cloud AI or share it."
     },
     "press": {
       "eyebrow": "Known from",
@@ -494,7 +494,7 @@
       "you": "you",
       "picture": {
         "askTitle": "A picture of your chat for the end?",
-        "askText": "An AI reads your chat and draws it as an illustration you can share at the end. It only gets anonymized excerpts: names become “Person A”, phone numbers and links are removed. They are sent to OpenAI. Free.",
+        "askText": "An AI reads your chat and draws it as an illustration you can share at the end. It only gets anonymized excerpts: the names of everyone in the chat become “Person A”, phone numbers and links are removed. They are sent to OpenAI. Free.",
         "yes": "Yes, draw it",
         "no": "No thanks",
         "drawing": "Drawing your picture…",
@@ -850,7 +850,7 @@
       },
       {
         "q": "Is it safe? Who can read my chat?",
-        "a": "Your chat is read in your browser and never uploaded. Only if you send someone a story link is the story stored, encrypted, and the key travels in the link itself, so only people with the link can open it."
+        "a": "Your chat is read in your browser. Excerpts of it are sent only if you ask the cloud AI, for its picture or its cards. Only if you send someone a story link is the story stored, encrypted, and the key travels in the link itself, so only people with the link can open it."
       }
     ]
   },

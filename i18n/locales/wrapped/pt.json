@@ -35,7 +35,7 @@
   },
   "footer": {
     "privacyFirst": "Privacidade em primeiro lugar",
-    "privacyFirstDescription": "Tudo é executado localmente no teu navegador para garantir a privacidade. Se criares um link de partilha, apenas dados encriptados são guardados.",
+    "privacyFirstDescription": "A tua conversa é lida localmente no teu navegador. Só se perguntares à IA na nuvem são enviados excertos. Se criares um link de partilha, apenas dados encriptados são guardados.",
     "openSource": "Código aberto",
     "openSourceDescription": "Este projeto é open-source e todo o código é público no GitHub. Sente-te à vontade para o executar localmente e ver como funciona.",
     "checkOnGithub": "Ver código no GitHub.",
@@ -51,7 +51,7 @@
       "usedBy": "Utilizado por milhares de pessoas.",
       "english": {
         "headline": "Seu chat, contado como uma história",
-        "descriptionDesktop": "Transforme uma exportação do WhatsApp em stories para ir passando, como a sua própria retrospectiva do ano, só que privada. Adivinhe quem manda mais mensagem, descubra a idade de vocês no chat e quem é a coruja da noite, e poste o card no seu status. É o Zap Wrapped de vocês, de graça: tudo é calculado no seu aparelho e suas mensagens nunca saem do navegador."
+        "descriptionDesktop": "Transforme uma exportação do WhatsApp em stories para ir passando, como a sua própria retrospectiva do ano, só que privada. Adivinhe quem manda mais mensagem, descubra a idade de vocês no chat e quem é a coruja da noite, e poste o card no seu status. É o Zap Wrapped de vocês, de graça: tudo é calculado no seu aparelho e suas mensagens ficam nele, a menos que você pergunte à IA na nuvem ou compartilhe sua história."
       }
     },
     "sections": {
@@ -60,7 +60,7 @@
       "privacyFirst": "Privacidade primeiro",
       "whatIsSubheading": "Um olhar mais profundo sobre as tuas relações.",
       "whatToExpectSubheading": "Muita coisa.",
-      "privacyFirstSubheading": "Os teus chats nunca saem do teu dispositivo."
+      "privacyFirstSubheading": "O teu chat fica no teu dispositivo, a menos que perguntes à IA na nuvem ou o partilhes."
     },
     "press": {
       "eyebrow": "Conhecido de",
@@ -494,7 +494,7 @@
       "you": "você",
       "picture": {
         "askTitle": "Uma imagem da vossa conversa para o fim?",
-        "askText": "Uma IA lê a tua conversa e desenha-a como uma ilustração que podes partilhar no fim. Só recebe excertos anonimizados: os nomes passam a “Pessoa A” e os números de telefone e links são removidos. São enviados para a OpenAI. Grátis.",
+        "askText": "Uma IA lê a tua conversa e desenha-a como uma ilustração que podes partilhar no fim. Só recebe excertos anonimizados: os nomes de quem está na conversa passam a “Pessoa A” e os números de telefone e links são removidos. São enviados para a OpenAI. Grátis.",
         "yes": "Sim, desenha",
         "no": "Não, obrigado",
         "drawing": "A desenhar a tua imagem…",
@@ -850,7 +850,7 @@
       },
       {
         "q": "É seguro? Quem pode ler a minha conversa?",
-        "a": "Sua conversa é lida no seu navegador e nunca é enviada. Só se você mandar para alguém o link da sua história, ela fica guardada, criptografada, e a chave vai no próprio link: só quem tem o link consegue abrir."
+        "a": "Sua conversa é lida no seu navegador. Trechos dela só são enviados se você pedir à IA na nuvem a imagem ou os cards dela. Só se você mandar para alguém o link da sua história, ela fica guardada, criptografada, e a chave vai no próprio link: só quem tem o link consegue abrir."
       }
     ]
   },

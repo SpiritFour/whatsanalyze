@@ -67,7 +67,7 @@ L'app per Mac funziona come su iPhone: clicca sul nome del contatto o del gruppo
 
 ## [Analizzare la chat con l'IA]{#ai}
 
-Vuoi sapere cosa dice la chat di voi due, non solo cosa contiene? L'[analisi chat WhatsApp con IA](/it/tools/ai-chat-analyzer/) legge l'esportazione e risponde a domande come chi si impegna di più o se gli piaci. Il browser anonimizza la chat prima che un'IA la veda: i nomi diventano «Person A» e «Person B», e numeri, e-mail e link vengono rimossi. L'anteprima è gratuita.
+Vuoi sapere cosa dice la chat di voi due, non solo cosa contiene? L'[analisi chat WhatsApp con IA](/it/tools/ai-chat-analyzer/) legge l'esportazione e risponde a domande come chi si impegna di più o se gli piaci. Il browser anonimizza la chat prima che un'IA la veda: i nomi dei partecipanti alla chat diventano «Person A» e «Person B», e numeri, e-mail e link vengono rimossi. L'anteprima è gratuita.
 
 ## [Esportare una chat WhatsApp in PDF]{#pdf}
 

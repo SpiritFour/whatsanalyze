@@ -67,7 +67,7 @@ O app para Mac funciona como o iPhone: clique no nome do contato ou do grupo, de
 
 ## [Analisar a conversa com IA]{#ai}
 
-Quer saber o que a conversa diz sobre vocês dois, e não só o que tem nela? A [análise de conversas do WhatsApp com IA](/pt/tools/ai-chat-analyzer/) lê a exportação e responde a perguntas como quem se esforça mais ou se a outra pessoa gosta de você. Seu navegador anonimiza a conversa antes de qualquer IA ver: os nomes viram “Person A” e “Person B”, e números, e-mails e links são removidos. A prévia é grátis.
+Quer saber o que a conversa diz sobre vocês dois, e não só o que tem nela? A [análise de conversas do WhatsApp com IA](/pt/tools/ai-chat-analyzer/) lê a exportação e responde a perguntas como quem se esforça mais ou se a outra pessoa gosta de você. Seu navegador anonimiza a conversa antes de qualquer IA ver: os nomes de quem está na conversa viram “Person A” e “Person B”, e números, e-mails e links são removidos. A prévia é grátis.
 
 ## [Exportar uma conversa do WhatsApp para PDF]{#pdf}
 

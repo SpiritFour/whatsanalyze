@@ -165,9 +165,6 @@
               :maxlength="MAX_QUESTION_CHARS"
               :placeholder="t('toolsAi.askCustomPlaceholder')"
             />
-            <p v-if="askBlocked" class="ask__hint">
-              {{ t("toolsAi.askNeedsMe") }}
-            </p>
             <!-- Why it doesn't say "you": so it can go to the other person -->
             <p v-if="aboutBothOf && !isSample" class="ask__note">
               {{ t("toolsAi.askAboutBoth", { name: aboutBothOf }) }}
@@ -272,8 +269,27 @@
               <p v-if="mode.unavailable" class="mode-card__note">
                 {{ mode.unavailable }}
               </p>
+              <!-- What the grey button waits for, right above it -->
+              <div
+                v-if="askBlocked && !mode.unavailable"
+                class="ask__group"
+                data-testid="ai-needs-me"
+              >
+                <p class="ask__hint">{{ t("toolsAi.askNeedsMe") }}</p>
+                <div class="ask__chips">
+                  <button
+                    v-for="person in people"
+                    :key="person"
+                    type="button"
+                    class="chip"
+                    @click="me = person"
+                  >
+                    {{ person }}
+                  </button>
+                </div>
+              </div>
               <button
-                v-else
+                v-if="!mode.unavailable"
                 type="button"
                 class="mode-card__btn"
                 :class="{ 'mode-card__btn--secondary': mode.id === 'local' }"
