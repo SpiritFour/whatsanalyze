@@ -473,6 +473,11 @@ export default {
     errorPortalMissing: "Email o ID abbonamento mancante.",
     errorPortalFailed: "Impossibile aprire il portale clienti.",
   },
+  wrappedVideo: {
+    label:
+      "I premi della chat di famiglia: Ben presenta e la nonna vince con il loro WhatsApp Wrapped",
+    note: "Video generato con l'IA, in inglese con sottotitoli in italiano. La nonna e Ben non sono reali e la loro chat è inventata.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:

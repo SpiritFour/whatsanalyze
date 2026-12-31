@@ -890,6 +890,11 @@ export default {
     disclaimer:
       "WhatsAnalyze ist keine Migrationsberatung und keine Kanzlei. Die Anforderungen unterscheiden sich je nach Land und Fall – klärt sie immer mit eurer Anwältin, eurem Anwalt oder der zuständigen Behörde.",
   },
+  wrappedVideo: {
+    label:
+      "Die Familienchat-Awards: Ben moderiert, und Oma gewinnt mit ihrem gemeinsamen WhatsApp Wrapped",
+    note: "KI-generiertes Video auf Englisch mit deutschen Untertiteln. Oma und Ben sind nicht echt, ihr Chat ist erfunden.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:

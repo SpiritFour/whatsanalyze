@@ -477,6 +477,11 @@ export default {
     errorPortalMissing: "E-mail ou ID d'abonnement manquant.",
     errorPortalFailed: "Impossible d'ouvrir le portail client.",
   },
+  wrappedVideo: {
+    label:
+      "Les Awards du groupe familial : Ben présente et Mamie gagne avec leur WhatsApp Wrapped",
+    note: "Vidéo générée par IA, en anglais sous-titrée en français. Mamie et Ben n'existent pas, et leur discussion est inventée.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:

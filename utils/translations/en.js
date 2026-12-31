@@ -876,6 +876,12 @@ export default {
       "WhatsAnalyze is not an immigration adviser or law firm. Requirements vary by country and case — always confirm them with your lawyer or the relevant authority.",
   },
   // Wrapped's pointers to the AI analyzer.
+  wrappedVideo: {
+    // The video on /wrapped/. The voice is English, the captions are in the file.
+    label:
+      "The Family Group Chat Awards: Ben hosts, and Grandma wins with their WhatsApp Wrapped",
+    note: "AI-generated video. Grandma and Ben are not real, and their chat is made up.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:

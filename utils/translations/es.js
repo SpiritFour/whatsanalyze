@@ -888,6 +888,11 @@ export default {
     disclaimer:
       "WhatsAnalyze no es un asesor de inmigración ni un despacho de abogados. Los requisitos varían según el país y el caso: confírmalos siempre con tu abogado o la autoridad correspondiente.",
   },
+  wrappedVideo: {
+    label:
+      "Los premios del chat familiar: Ben presenta y la abuela gana con su WhatsApp Wrapped",
+    note: "Vídeo generado con IA, en inglés con subtítulos en español. La abuela y Ben no son reales, y su chat es inventado.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:

@@ -863,6 +863,11 @@ export default {
     disclaimer:
       "WhatsAnalyze는 이민 상담 기관이나 법률 사무소가 아니에요. 요건은 나라와 사건마다 다르므로, 항상 변호사나 관련 당국에 확인하세요.",
   },
+  wrappedVideo: {
+    label:
+      "가족 단톡방 시상식: 벤이 진행하고 할머니가 둘의 WhatsApp Wrapped로 상을 받아요",
+    note: "AI로 만든 영상이에요(영어 음성, 한국어 자막). 할머니와 벤은 실존 인물이 아니고, 채팅도 지어낸 거예요.",
+  },
   wrappedAiTeaser: {
     landingLead:
       "숫자 이상이 필요하신가요? AI가 같은 채팅을 읽고 누가 더 노력하는지, 분위기가 어떤지, 자꾸 나오는 이야기가 무엇인지 알려 드려요.",
