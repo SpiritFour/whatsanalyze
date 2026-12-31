@@ -1,1 +1,0 @@
-var e=new URL(`whatsapp export pdf.Bx5Lsa_h.png`,import.meta.url).href;export{e as t};

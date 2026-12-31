@@ -1,1 +1,0 @@
-import{U as e,p as t}from"./DQMvVTeJ.js";import{t as n}from"./D5BYvhWW.js";var r={__name:`how-to-export-your-facebook-messenger-chat`,setup(r){return(r,i)=>(e(),t(n,{messenger:`facebook-messenger`}))}};export{r as default};
