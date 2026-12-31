@@ -2227,6 +2227,20 @@ export default {
     coach_reply: "답장 도와주기",
     coachPlaceholder_ask: "예: 우리 말다툼은 왜 항상 격해질까요?",
     coachPlaceholder_reply: "보내고 싶은 메시지를 붙여 넣으세요…",
+    coach_play: "대화 미리 해보기",
+    coachPlaceholder_play:
+      "예: 내일 내가 우선순위가 아닌 것 같다고 말하고 싶어요.",
+    coachPlayIntro:
+      "하려는 말을 적어 주세요. AI가 이 채팅에서 상대가 비슷한 말에 어떻게 반응했는지 보고, 어떤 반응이 나올 수 있는지 알려 드려요. 확실히 알 수는 없어요.",
+    coachPlayGateTitle: "대화하기 전에 미리 해보세요",
+    coachPlayGateText:
+      "하려는 말을 적으면 가장 뛰어난 AI가 이 채팅에서 상대가 보인 반응을 바탕으로 어떻게 반응할 수 있는지, 어떻게 말하면 더 잘 전해질지 알려 드려요. Ultra에 포함됩니다.",
+    coachNotePlay: "가장 뛰어난 AI 모델을 사용해요. 하루에 몇 번 쓸 수 있어요.",
+    coachNotePlayLeft: "가장 뛰어난 AI 모델을 사용해요. 오늘 남은 횟수: {n}회.",
+    error_play_daily_limit:
+      "오늘의 대화 미리 해보기를 모두 사용했어요. 내일 다시 쓸 수 있고, 그동안 질문은 계속할 수 있어요.",
+    error_play_cap:
+      "오늘은 대화 미리 해보기가 모두 소진됐어요. 내일 다시 시도해 주세요.",
     coachSend: "보내기",
     coachThinking: "채팅 내용을 생각하는 중이에요…",
     coachNoteLocal: "기기에서 실행되며 최근 몇 개의 메시지를 기억해요.",

@@ -58,7 +58,7 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
 | `cancellations` | `submitCancellation`, `functions/src/cancellation/` | what was cancelled, by whom, when it arrived, when the contract ends (`endsAt`, null when that is left to a person) and when the document is deleted (`expireAt`); no browser can read or write it |
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `submitCancellation`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
-| `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
+| `aiUsage`, `aiUsageGlobal`, `aiUltraModelUsage`, `aiUltraPlayUsage`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>`. `aiUltraPlayUsage` counts the coach's "Play it through" (Ultra only) |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
 No composite indexes, no field overrides, no Auth users.

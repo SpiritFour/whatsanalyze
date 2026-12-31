@@ -2111,6 +2111,18 @@ export default {
     coach_reply: "幫我回覆",
     coachPlaceholder_ask: "例如：為什麼我們的爭吵總是越來越激烈？",
     coachPlaceholder_reply: "貼上你想傳送的訊息……",
+    coach_play: "預演對話",
+    coachPlaceholder_play: "例如：我明天想說，我覺得自己不被重視。",
+    coachPlayIntro:
+      "寫下你打算說的話。AI 會看對方在這段聊天中對類似的事有什麼反應，告訴你可能會發生什麼。它無法完全確定。",
+    coachPlayGateTitle: "開口之前，先預演一次對話",
+    coachPlayGateText:
+      "寫下你打算說的話，我們最強大的 AI 會根據對方在這段聊天中過去的反應，告訴你對方可能怎麼回應，以及怎麼說比較容易被接受。這是 Ultra 的功能。",
+    coachNotePlay: "使用我們最強大的 AI 模型，每天可用幾次。",
+    coachNotePlayLeft: "使用我們最強大的 AI 模型。今天還剩 {n} 次。",
+    error_play_daily_limit:
+      "你今天的預演對話次數已用完。明天可以再用，在那之前仍可繼續提問。",
+    error_play_cap: "今天的預演對話次數已被大家用完。請明天再試。",
     coachSend: "傳送",
     coachThinking: "正在思考你的聊天內容……",
     coachNoteLocal: "在你的裝置上執行，並會記住最近幾則訊息。",

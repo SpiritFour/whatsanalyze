@@ -1879,6 +1879,22 @@ export default {
     coach_reply: "Aiutami a rispondere",
     coachPlaceholder_ask: "es. Perché le nostre discussioni degenerano sempre?",
     coachPlaceholder_reply: "Incolla il messaggio che vuoi inviare…",
+    coach_play: "Prova una conversazione",
+    coachPlaceholder_play:
+      "es. Domani voglio dire che non mi sento una priorità.",
+    coachPlayIntro:
+      "Scrivi cosa hai intenzione di dire. L'IA guarda come l'altra persona ha reagito a cose simili in questa chat e ti dice cosa aspettarti. Non può saperlo con certezza.",
+    coachPlayGateTitle: "Prova una conversazione prima di affrontarla",
+    coachPlayGateText:
+      "Scrivi cosa hai intenzione di dire: la nostra IA più potente ti dice come potrebbe reagire l'altra persona, in base a come ha reagito finora in questa chat, e come dirlo perché venga accolto meglio. Incluso in Ultra.",
+    coachNotePlay:
+      "Usa il nostro modello di IA più potente, qualche volta al giorno.",
+    coachNotePlayLeft:
+      "Usa il nostro modello di IA più potente. Ancora disponibili oggi: {n}.",
+    error_play_daily_limit:
+      "Per oggi hai usato tutte le prove di conversazione. Domani ne avrai altre; intanto puoi continuare a fare domande.",
+    error_play_cap:
+      "Le prove di conversazione di oggi sono esaurite per tutti. Riprova domani.",
     coachSend: "Invia",
     coachThinking: "Sto pensando alla vostra chat…",
     coachNoteLocal:

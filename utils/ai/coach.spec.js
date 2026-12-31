@@ -1,5 +1,6 @@
 import {
   buildCoachHistory,
+  coachKinds,
   isSafetyReply,
   isUnchangedRewrite,
   needsSupport,
@@ -139,5 +140,23 @@ describe("splitWhy", () => {
       reply: "Sure, see you then!",
       why: "",
     });
+  });
+});
+
+describe("coachKinds", () => {
+  const cloud = { coachPlay: true, mode: "cloud", sample: false };
+
+  it("offers the play-through once it is on, under a cloud reading", () => {
+    expect(coachKinds(cloud)).toEqual(["ask", "reply", "play"]);
+  });
+
+  it("offers what it did before otherwise", () => {
+    for (const without of [
+      { coachPlay: false },
+      { mode: "local" },
+      { sample: true },
+    ]) {
+      expect(coachKinds({ ...cloud, ...without })).toEqual(["ask", "reply"]);
+    }
   });
 });
