@@ -818,7 +818,7 @@ export const analyticsTools = {
    */
   aiCoachMessage(
     mode: "local" | "cloud" | "sample" | "sample_local",
-    kind: "ask" | "reply",
+    kind: "ask" | "reply" | "play",
     background: boolean,
   ) {
     trackEvent("ai_coach_message", {
@@ -826,6 +826,15 @@ export const analyticsTools = {
       coach_kind: kind,
       ai_background: background,
     });
+  },
+
+  /**
+   * "Play it through" was picked in the coach, once per reading. `outcome`:
+   * what they saw, the box to write in ("open") or, without Ultra, what it is
+   * and where to get it ("gate").
+   */
+  aiCoachPlayOpen(outcome: "open" | "gate") {
+    trackEvent("ai_coach_play_open", { outcome });
   },
 
   /**
@@ -1071,7 +1080,10 @@ export const analyticsTools = {
       | "other",
     /** The AI preview test's group, for a subscribe from a preview. */
     arm?: string | null,
-    /** What it was clicked from, e.g. "newyear": the Pro-only question's gate. */
+    /**
+     * What it was clicked from, e.g. "newyear": the Pro-only question's gate;
+     * "coach_play": the coach's play-through, for Ultra only.
+     */
     from?: string,
   ) {
     trackEvent("tool_cta_click", {

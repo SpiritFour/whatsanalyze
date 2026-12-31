@@ -1817,6 +1817,22 @@ export default {
     coach_reply: "Ajude-me a responder",
     coachPlaceholder_ask: "ex.: Por que nossas discussões sempre pioram?",
     coachPlaceholder_reply: "Cole a mensagem que você quer enviar…",
+    coach_play: "Ensaiar uma conversa",
+    coachPlaceholder_play:
+      "ex.: Amanhã quero dizer que não me sinto uma prioridade.",
+    coachPlayIntro:
+      "Escreva o que você pretende dizer. A IA vê como a outra pessoa reagiu a coisas parecidas nesta conversa e diz o que esperar. Ela não tem como saber com certeza.",
+    coachPlayGateTitle: "Ensaie uma conversa antes de ela acontecer",
+    coachPlayGateText:
+      "Escreva o que você pretende dizer, e a nossa IA mais poderosa diz como a outra pessoa pode reagir, com base em como já reagiu nesta conversa, e como dizer isso para ser mais bem recebido. Faz parte do Ultra.",
+    coachNotePlay:
+      "Usa o nosso modelo de IA mais poderoso, algumas vezes por dia.",
+    coachNotePlayLeft:
+      "Usa o nosso modelo de IA mais poderoso. Restam hoje: {n}.",
+    error_play_daily_limit:
+      "Você já usou todos os ensaios de conversa de hoje. Amanhã tem mais; até lá, pode continuar fazendo perguntas.",
+    error_play_cap:
+      "Os ensaios de conversa de hoje se esgotaram para todos. Tente novamente amanhã.",
     coachSend: "Enviar",
     coachThinking: "Pensando na sua conversa…",
     coachNoteLocal: "Roda no seu dispositivo e lembra as últimas mensagens.",

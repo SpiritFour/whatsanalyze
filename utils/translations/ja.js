@@ -2195,6 +2195,19 @@ export default {
     coachPlaceholder_ask:
       "例：なぜ私たちの口論はいつもエスカレートするのでしょう？",
     coachPlaceholder_reply: "送りたいメッセージを貼り付けてください…",
+    coach_play: "会話をリハーサルする",
+    coachPlaceholder_play: "例：明日、大切にされていない気がすると伝えたい。",
+    coachPlayIntro:
+      "伝えたいことを書いてください。このチャットで相手が似たことにどう反応したかをAIが調べ、どんな反応がありそうかをお伝えします。確実にわかるわけではありません。",
+    coachPlayGateTitle: "話す前に、会話をリハーサル",
+    coachPlayGateText:
+      "伝えたいことを書くと、最も高性能なAIが、このチャットでのこれまでの反応をもとに、相手がどう反応しそうか、どう言えば伝わりやすいかをお伝えします。Ultraの機能です。",
+    coachNotePlay: "最も高性能なAIモデルを使います。1日に数回使えます。",
+    coachNotePlayLeft: "最も高性能なAIモデルを使います。今日の残り：{n}回。",
+    error_play_daily_limit:
+      "今日の会話のリハーサルはすべて使いました。明日また使えます。それまでは質問を続けられます。",
+    error_play_cap:
+      "今日の会話のリハーサルは、全員分の上限に達しました。明日もう一度お試しください。",
     coachSend: "送信",
     coachThinking: "あなたのチャットについて考えています…",
     coachNoteLocal:

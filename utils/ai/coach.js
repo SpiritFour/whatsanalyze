@@ -122,3 +122,14 @@ export const buildCoachHistory = (turns, nextSent, maxTurns) => {
   ];
   return maxTurns ? history.slice(-maxTurns) : history;
 };
+
+/**
+ * What the coach offers under a reading. "play" ("Play it through") once it
+ * is switched on (nuxt.config.js `coachPlay`), and in the cloud only: it
+ * needs the stronger model there, the sample has no answer made for it, and
+ * whoever read their chat on the device meant it to stay there.
+ */
+export const coachKinds = ({ coachPlay, mode, sample }) =>
+  coachPlay && mode === "cloud" && !sample
+    ? ["ask", "reply", "play"]
+    : ["ask", "reply"];

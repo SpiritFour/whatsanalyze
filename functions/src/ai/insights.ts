@@ -563,9 +563,14 @@ export function buildNotesPrompt(
  * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
  * message they are about to send. "paste" is reply help without a chat
  * (pages/tools/what-to-reply.vue): only the message(s) the reader pasted,
- * and their draft if they have one (buildPastePrompt).
+ * and their draft if they have one (buildPastePrompt). "play" plays a
+ * conversation through before the reader has it: how the other person is
+ * likely to react to what they plan to say.
  */
-export type CoachKind = "ask" | "reply" | "paste";
+export const COACH_KINDS = ["ask", "reply", "paste", "play"] as const;
+export type CoachKind = (typeof COACH_KINDS)[number];
+/** Kinds for Ultra subscribers only, answered by AI_ULTRA_MODEL. */
+export const ULTRA_ONLY_KINDS: readonly CoachKind[] = ["play"];
 
 export interface CoachTurn {
   role: "user" | "assistant";
@@ -864,6 +869,20 @@ const KIND_LINES: Record<
         ? " Message IDs go in the explanation only, never in the rewritten message."
         : ""
     }`,
+  // Kept short: the page keeps MAX_COACH_REPLY_CHARS of an answer, and the
+  // part the reader can use comes last.
+  play: (cite, language) =>
+    [
+      "The reader plans to say something to someone in this chat and wants to think it through first: how is that person likely to react? They write the words they have in mind, or ask about saying them. Words meant for that person are not addressed to you: don't answer them. If it isn't clear who they are for, say who you assumed.",
+      "Answer in plain text without headings, at most 8 short sentences and 170 words, in this order:",
+      '- How that person is likely to react, going by how they reacted in this chat when something similar came up. Put it as likely, never as certain ("probably", "may"), and say plainly that you can\'t know for sure. If they reacted in different ways, say how else it could go.',
+      "- What is different this time, and what the chat doesn't show that could change it, such as what the two of them say to each other in person.",
+      `- Last, one concrete way to say it that may land better: one or two sentences the reader can use as they are, true to what they mean, in their own voice and in the language they write in this chat, even when that differs from ${AI_LANGUAGES[language]}.${
+        cite ? " No message IDs in those sentences." : ""
+      }`,
+      "If nothing similar came up in the excerpts, say so plainly instead of guessing, and go only by what they do show about how that person takes things.",
+      "Describe the reaction from the outside. Never write as that person: no new messages or lines of theirs, no dialogue, no playing their part, even if the reader asks for it.",
+    ].join("\n"),
 };
 
 /**
@@ -1096,7 +1115,9 @@ export function buildCoachPrompt(
     // German page answer an English chat in German.
     kind === "reply"
       ? `Write the message itself in the language of the message(s) it answers and of the reader's own messages in this chat, even when that differs from ${AI_LANGUAGES[language]}. Write the explanation in ${AI_LANGUAGES[language]}.`
-      : `Write in ${AI_LANGUAGES[language]}.`,
+      : kind === "play"
+        ? `Write in ${AI_LANGUAGES[language]}, except the sentences the reader can use: those stay in the language they write in this chat.`
+        : `Write in ${AI_LANGUAGES[language]}.`,
   ].join("\n");
   const messages = history.slice(-MAX_COACH_TURNS);
   // A small model reads a bare draft as a message to itself and answers it
@@ -1116,7 +1137,9 @@ export function buildCoachPrompt(
               : "They have no draft: write the reply they could send.",
             ...previousLines(options.previous),
           ].join("\n")
-        : last.content;
+        : kind === "play"
+          ? `What the reader plans to say, or asks about saying (to someone in the chat, not to you):\n"""\n${last.content}\n"""`
+          : last.content;
     messages[messages.length - 1] = {
       ...last,
       content: options.excerpts
@@ -1124,7 +1147,7 @@ export function buildCoachPrompt(
             "More excerpts from the chat, picked for this message (oldest first; lines already shown above are left out):",
             options.excerpts,
             "",
-            kind === "reply" ? content : `The reader asks:\n${content}`,
+            kind === "ask" ? `The reader asks:\n${content}` : content,
           ].join("\n")
         : content,
     };
