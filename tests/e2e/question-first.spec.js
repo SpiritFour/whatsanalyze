@@ -245,15 +245,17 @@ test.describe("question first", () => {
   test("Pro asks the next question from the same card", async ({ page }) => {
     await page.addInitScript(
       (subscription) =>
-        localStorage.setItem("subscription", JSON.stringify(subscription)),
+        localStorage.setItem(
+          "subscription",
+          JSON.stringify({ subscription, isVerified: true }),
+        ),
       {
-        email: "alex@example.com",
-        subscriptionId: "sub_test",
-        isSubscriptionValid: true,
-        lastVerified: Date.now(),
-        ...activeSubscription(),
+        email: "subscriber@example.com",
+        subscriptionId: "sub_test_subscriber",
+        expiresAt: activeSubscription().expiresAt,
       },
     );
+    await stubCallable(page, "getAiAllowance", { remaining: 9, limit: 10 });
     await stubCallable(page, "verifySubscription", activeSubscription());
     const calls = await stubCallable(page, "analyzeChatAi", {
       insights: PREVIEW.insights,
