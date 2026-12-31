@@ -199,7 +199,7 @@ test.describe("question first", () => {
       "Your next free question is tomorrow. You have 2 left. With Pro you can ask now.",
     );
     // The answered one only opens, and no other can be sent.
-    await expect(card(page)).not.toContainText("Tapping sends the chat");
+    await expect(card(page)).not.toContainText("Asking sends the chat");
     await row(page, "Is Leo losing interest?").click();
     const mine = page.getByTestId("my-questions");
     await expect(mine.locator("li")).toHaveText([

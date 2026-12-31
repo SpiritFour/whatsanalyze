@@ -59,7 +59,7 @@
       {{
         chatData.sample
           ? t("toolsAi.sampleNote")
-          : `Tapping sends the chat to the AI (Anthropic or OpenAI). ${t("toolsAi.cloudConsent")}`
+          : `Asking sends the chat to the AI (Anthropic or OpenAI). ${t("toolsAi.cloudConsent")}`
       }}
     </p>
 
