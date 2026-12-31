@@ -330,8 +330,12 @@ export function withdrawalNotice(w: Withdrawal): MailMessage {
     `Received: ${formatReceived(w.receivedAt, "en")}`,
     `Language: ${w.locale}`,
   ];
+  const refund =
+    w.purchase === "pdf"
+      ? `Find the purchase in Stripe, refund what is due by ${deadline}`
+      : `Find the purchase in Stripe, refund it in full by ${deadline} (that also ends the subscription; keep nothing for the days used)`;
   const todo =
-    `Nothing was cancelled or refunded automatically. Find the purchase in Stripe, end the subscription, refund what is due by ${deadline} and answer the customer (reply to this mail). ` +
+    `Nothing was cancelled or refunded automatically. ${refund} and answer the customer (reply to this mail). ` +
     "The address isn't verified: check that it belongs to the purchase before refunding.";
   return {
     subject: `Withdrawal (Widerruf): ${COPY.en.product[w.purchase]}`,

@@ -474,17 +474,11 @@
                         })
                       }}
                     </p>
-                    <CheckoutConsent
-                      ref="subscriptionConsent"
-                      kind="subscription"
-                      source="pdf_download_popup"
-                      class="mt-3 text-wa-ink"
-                    />
-                    <!-- Straight to Stripe, like the one-time payment: no
-                         detour through /subscribe. -->
+                    <!-- Straight to Stripe, like the one-time payment: one tap,
+                         not a detour through /subscribe. -->
                     <UiButton
                       size="lg"
-                      class="mt-3"
+                      class="mt-4"
                       block
                       data-pdf-subscribe
                       :loading="isSubscriptionLoading"
@@ -492,6 +486,9 @@
                     >
                       {{ $t("chooseSubscription") }}
                     </UiButton>
+                    <PurchaseLinks
+                      class="mt-3 justify-center text-wa-ink-muted"
+                    />
                     <!-- What Pro is, the AI first, for whoever wants to read
                          before paying. The PDF is still made when they are
                          back subscribed. -->
@@ -524,7 +521,6 @@
                     </p>
                     <CheckoutConsent
                       ref="oneTimeConsent"
-                      kind="pdf"
                       source="pdf_download_popup"
                       class="mt-3 text-wa-ink"
                     />
@@ -1457,11 +1453,7 @@ export default {
      */
     async paySubscriptionStripe() {
       if (this.isSubscriptionLoading) return;
-      // A click is a click, ticked or not; the rest is for those who go on.
-      analyticsEcommerce.pricingCtaClick("pdf_popup");
-      const consent = this.$refs.subscriptionConsent.read();
-      if (!consent) return;
-      this.subscribeForPdf();
+      this.subscribeForPdf("pdf_popup");
       this.isSubscriptionLoading = true;
       try {
         const returnPath = `${window.location.origin}${this.localePath(
@@ -1472,13 +1464,11 @@ export default {
           checkoutType: "subscription",
           source: "pdf_download_popup",
           sourcePage: this.$route.path,
-          consent,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}&from=${from}`,
               cancelUrl: window.location.href,
               sourcePage,
-              consent,
             }),
         });
       } catch (err) {
@@ -1675,7 +1665,6 @@ export default {
           checkoutType: "one_time",
           source: "pdf_download_popup",
           sourcePage: this.$route.path,
-          consent,
           fetchUrl: (sourcePage) =>
             fetchOneTimeCheckoutUrl({
               // back to this page, where OneTimePurchaseReturn confirms it

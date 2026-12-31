@@ -11,24 +11,33 @@ import {
 const now = new Date("2027-01-02T03:04:05.000Z");
 
 test("the consent survives the way through Stripe's metadata", () => {
-  for (const [mode, kind] of [
-    ["payment", "pdf"],
-    ["subscription", "subscription"],
-  ]) {
-    for (const locale of Object.keys(CONSENT_COPY)) {
-      const metadata = consentMetadata({ kind, locale }, mode, now);
-      assert.equal(metadata.consent_version, CONSENT_VERSION);
-      // Stripe takes strings of up to 500 characters.
-      for (const value of Object.values(metadata)) {
-        assert.equal(typeof value, "string");
-        assert.ok(value.length < 500);
-      }
-      assert.deepEqual(consentFromMetadata(metadata), {
-        text: CONSENT_COPY[locale][kind],
-        at: now,
-      });
+  for (const locale of Object.keys(CONSENT_COPY)) {
+    const metadata = consentMetadata({ kind: "pdf", locale }, "payment", now);
+    assert.equal(metadata.consent_version, CONSENT_VERSION);
+    // Stripe takes strings of up to 500 characters.
+    for (const value of Object.values(metadata)) {
+      assert.equal(typeof value, "string");
+      assert.ok(value.length < 500);
     }
+    assert.deepEqual(consentFromMetadata(metadata), {
+      text: CONSENT_COPY[locale],
+      at: now,
+    });
   }
+});
+
+test("a subscription never carries a consent", () => {
+  for (const kind of ["pdf", "subscription"]) {
+    const consent = { kind, locale: "en" };
+    assert.deepEqual(consentMetadata(consent, "subscription", now), {});
+  }
+  assert.equal(
+    consentFromMetadata({
+      consent: "subscription",
+      consent_at: now.toISOString(),
+    }),
+    undefined,
+  );
 });
 
 test("no consent, the wrong one or a made-up one is never claimed", () => {

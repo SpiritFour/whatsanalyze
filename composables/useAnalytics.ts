@@ -387,17 +387,13 @@ export const analyticsEcommerce = {
   },
 
   /**
-   * A buy button was tapped, with or without the box above it ticked
+   * The PDF's buy button was tapped, with or without the box above it ticked
    * (components/CheckoutConsent.vue). Only "given" goes on to begin_checkout;
-   * many "missing" means the box is overlooked.
+   * many "missing" means the box is overlooked. Subscriptions have no box.
    */
-  checkoutConsent(options: {
-    checkoutType: "subscription" | "one_time";
-    source: string;
-    outcome: "given" | "missing";
-  }) {
+  checkoutConsent(options: { source: string; outcome: "given" | "missing" }) {
     trackEvent("checkout_consent", {
-      checkout_type: options.checkoutType,
+      checkout_type: "one_time",
       origin: options.source,
       outcome: options.outcome,
     });

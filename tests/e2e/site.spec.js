@@ -17,7 +17,6 @@ const {
   stubCallableFailure,
   stubStripeCheckout,
   test,
-  tickConsent,
   withoutWrappedAi,
   zipExport,
 } = require("./fixtures");
@@ -1358,7 +1357,6 @@ test.describe("wrapped", () => {
   }) => {
     const checkout = await stubStripeCheckout(page);
     await page.goto("/wrapped/");
-    await tickConsent(page.getByTestId("wrapped-ai-cards"));
     await page.getByTestId("wrapped-ai-cards-buy").click();
     await page.waitForURL("https://checkout.stripe.test/**");
     const { mode, successUrl } = checkout.at(-1).postDataJSON().data;

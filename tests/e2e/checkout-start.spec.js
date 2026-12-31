@@ -6,10 +6,12 @@
  */
 const {
   STRIPE_CHECKOUT,
+  activeSubscription,
   analyzeChat,
   expect,
   gaEvents,
   isWarmup,
+  stubCallable,
   stubCallableFailure,
   stubStripeCheckout,
   test,
@@ -68,7 +70,6 @@ test.describe("starting a checkout", () => {
     await expect.poll(() => warmups.length).toBe(1);
     expect(checkout).toHaveLength(0);
 
-    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
 
@@ -84,7 +85,6 @@ test.describe("starting a checkout", () => {
     const events = await recordEvents(page);
 
     await page.goto("/subscribe");
-    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
     await expect
@@ -118,7 +118,6 @@ test.describe("starting a checkout", () => {
       "ultra_subscription",
     ]);
 
-    await tickConsent(page.getByTestId("ultra-card"));
     await page.getByRole("button", { name: "Get Ultra" }).click();
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
     await expect
@@ -162,11 +161,6 @@ test.describe("starting a checkout", () => {
         await expect(price).toContainText("€3.33 a month");
         await expect(price).toContainText("After the year, €9.99 a month");
 
-        await tickConsent(
-          plan
-            ? page.getByTestId("ultra-card")
-            : page.locator(".highlight-card"),
-        );
         await page.getByRole("button", { name: button }).click();
         await expect(page).toHaveURL(STRIPE_CHECKOUT);
         const { data } = checkout[0].postDataJSON();
@@ -212,7 +206,6 @@ test.describe("starting a checkout", () => {
 
     await page.goto("/subscribe");
     const subscribe = page.locator(".checkout-btn").first();
-    await tickConsent(page);
     await subscribe.click();
     await expect(subscribe).toBeDisabled();
     await expect(subscribe).toHaveText("Redirecting to Stripe...");
@@ -236,7 +229,6 @@ test.describe("starting a checkout", () => {
         resolve(dialog.message());
       }),
     );
-    await tickConsent(page);
     await page.getByRole("button", { name: "Subscribe Now" }).click();
     expect(await alerted).toBe("Unable to start checkout. Please try again.");
 
@@ -254,7 +246,7 @@ test.describe("starting a checkout", () => {
   });
 });
 
-test.describe("agreeing before a checkout", () => {
+test.describe("what a buyer can read and agree to before a checkout", () => {
   const consentEvents = (events) =>
     events
       .filter((e) => e.name === "checkout_consent")
@@ -264,48 +256,120 @@ test.describe("agreeing before a checkout", () => {
         params.outcome,
       ]);
 
-  test("starts no subscription without the tick, and says what is missing @mobile", async ({
+  /** Both links next to a buy button, in a tab of their own. */
+  const expectLinks = async (scope, prefix = "") => {
+    const links = scope.locator("[data-purchase-links] a");
+    await expect(links).toHaveCount(2);
+    for (const [i, hash] of ["widerruf", "kaeufe"].entries()) {
+      await expect(links.nth(i)).toBeVisible();
+      await expect(links.nth(i)).toHaveAttribute("target", "_blank");
+      await expect(links.nth(i)).toHaveAttribute(
+        "href",
+        new RegExp(`^${prefix}/impressum/?#${hash}$`),
+      );
+    }
+  };
+
+  test("a subscription is one tap, with the terms next to the button @mobile", async ({
     page,
   }) => {
     const checkout = await stubStripeCheckout(page);
     const events = await recordEvents(page);
-    await page.goto("/subscribe");
-    const boxes = page.locator("[data-checkout-consent] input");
-    await expect(boxes).toHaveCount(2);
-    // Never ticked for them.
-    for (const box of await boxes.all()) await expect(box).not.toBeChecked();
+    await page.goto("/de/subscribe");
+    await expectLinks(page.locator(".highlight-card"), "/de");
+    await expectLinks(page.getByTestId("ultra-card"), "/de");
+    await expect(page.locator("[data-checkout-consent]")).toHaveCount(0);
 
-    const card = page.locator(".highlight-card");
-    const subscribe = card.getByRole("button", { name: "Subscribe Now" });
-    await subscribe.click();
-    await expect(card.getByRole("alert")).toHaveText(
+    await page.locator(".highlight-card .checkout-btn").click();
+    await expect(page).toHaveURL(STRIPE_CHECKOUT);
+    expect(checkout).toHaveLength(1);
+    expect(checkout[0].postDataJSON().data.consent ?? null).toBeNull();
+    expect(events.filter((e) => e.name === "begin_checkout")).toHaveLength(1);
+    expect(consentEvents(events)).toEqual([]);
+  });
+
+  test("moving up to Ultra is one tap too, with the terms next to it", async ({
+    page,
+  }) => {
+    const checkout = await stubStripeCheckout(page);
+    await stubCallable(page, "getCheckoutSession", {
+      mode: "subscription",
+      payment_status: "paid",
+      status: "complete",
+      customer_details: { email: "buyer@example.com" },
+      subscription: "sub_pro",
+    });
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    await page.goto("/subscribe?session_id=cs_test_pro");
+    const upgrade = page.getByTestId("ultra-upgrade");
+    await expectLinks(upgrade);
+    await expect(upgrade.getByRole("checkbox")).toHaveCount(0);
+    await upgrade.getByRole("button").click();
+    await expect(page).toHaveURL(STRIPE_CHECKOUT);
+    const { plan, consent } = checkout[0].postDataJSON().data;
+    expect([plan, consent ?? null]).toEqual(["ultra", null]);
+  });
+
+  test("Wrapped's offers show the terms and ask for no tick @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/wrapped/");
+    await expectLinks(page.getByTestId("wrapped-ai-cards"));
+    const offers = await page
+      .getByRole("button", { name: "Subscribe Now" })
+      .count();
+    await expect(page.locator("[data-purchase-links]")).toHaveCount(1 + offers);
+    await expect(page.locator("[data-checkout-consent]")).toHaveCount(0);
+  });
+
+  test("only the PDF asks for a tick, and says when it is missing @mobile", async ({
+    page,
+  }) => {
+    const checkout = await stubStripeCheckout(page);
+    const events = await recordEvents(page);
+    await page.goto("/");
+    await analyzeChat(page);
+    await page
+      .getByRole("button", { name: "Download full chat PDF" })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog");
+    await expectLinks(dialog.locator(".plan-option--featured"));
+    const consent = dialog.locator("[data-checkout-consent]");
+    await expect(consent).toHaveCount(1);
+    await expectLinks(consent);
+    // Never ticked for them.
+    const box = consent.getByRole("checkbox");
+    await expect(box).not.toBeChecked();
+
+    const buy = dialog.getByRole("button", { name: /Buy Now/ });
+    await buy.click();
+    await expect(dialog.getByRole("alert")).toHaveText(
       "Please tick this box to continue.",
     );
-    const box = card.getByRole("checkbox");
     await expect(box).toBeFocused();
     await expect(box).toBeInViewport();
-    await expect(subscribe).toBeEnabled();
+    await expect(buy).toBeEnabled();
     expect(checkout).toHaveLength(0);
     expect(events.map((e) => e.name)).not.toContain("begin_checkout");
 
     // The words are part of the tap target.
-    await card.getByText("I want the subscription to start").click();
-    await expect(card.getByRole("alert")).toHaveCount(0);
-    await subscribe.click();
+    await consent.getByText("I know that I lose my right").click();
+    await expect(dialog.getByRole("alert")).toHaveCount(0);
+    await buy.click();
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
-    expect(checkout).toHaveLength(1);
     expect(checkout[0].postDataJSON().data.consent).toEqual({
-      kind: "subscription",
+      kind: "pdf",
       locale: "en",
     });
     expect(consentEvents(events)).toEqual([
-      ["subscription", "subscribe_page", "missing"],
-      ["subscription", "subscribe_page", "given"],
+      ["one_time", "pdf_download_popup", "missing"],
+      ["one_time", "pdf_download_popup", "given"],
     ]);
     expect(events.filter((e) => e.name === "begin_checkout")).toHaveLength(1);
   });
 
-  test("asks for each product of the PDF dialog on its own @mobile", async ({
+  test("the subscribe button in the PDF dialog goes straight to Stripe", async ({
     page,
   }) => {
     const checkout = await stubStripeCheckout(page);
@@ -315,29 +379,9 @@ test.describe("agreeing before a checkout", () => {
       .getByRole("button", { name: "Download full chat PDF" })
       .first()
       .click();
-    const dialog = page.getByRole("dialog");
-    // A tap without the tick is still a tap on the button, but no checkout.
-    await dialog.locator("[data-pdf-subscribe]").click();
-    await expect(dialog.getByRole("alert")).toHaveCount(1);
-    const names = (await gaEvents(page)).map((e) => e.name);
-    expect(names).toContain("pricing_cta_click");
-    expect(names).not.toContain("begin_checkout");
-    // The subscription's tick says nothing about the PDF.
-    await tickConsent(dialog, "subscription");
-    const buy = dialog.getByRole("button", { name: /Buy Now/ });
-    await buy.click();
-    await expect(dialog.getByRole("alert")).toHaveCount(1);
-    expect(checkout).toHaveLength(0);
-
-    await expect(dialog.locator('[data-checkout-consent="pdf"]')).toContainText(
-      "I know that I lose my right of withdrawal",
-    );
-    await tickConsent(dialog, "pdf");
-    await buy.click();
+    await page.locator("[data-pdf-subscribe]").click();
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
-    expect(checkout[0].postDataJSON().data.consent).toEqual({
-      kind: "pdf",
-      locale: "en",
-    });
+    const { mode, consent } = checkout[0].postDataJSON().data;
+    expect([mode, consent ?? null]).toEqual(["subscription", null]);
   });
 });

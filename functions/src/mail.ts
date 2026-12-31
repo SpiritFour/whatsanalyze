@@ -47,7 +47,7 @@ const formatDate = (epochSeconds: number): string =>
     day: "numeric",
   });
 
-/** The consent pinned to a purchase, with its time as the mail quotes it. */
+/** The consent pinned to a PDF purchase, with its time as the mail quotes it. */
 function confirmedConsent(
   metadata: Stripe.Metadata | null | undefined,
 ): ConfirmedConsent | undefined {
@@ -80,8 +80,6 @@ export async function sendSubscriptionConfirmationEmail(
   customer: Customer,
   billing: SubscriptionBilling,
   plan: Plan,
-  /** The subscription's metadata, which carries the checkout's consent. */
-  metadata?: Stripe.Metadata | null,
 ): Promise<void> {
   const { email, name } = customer;
   try {
@@ -100,7 +98,6 @@ export async function sendSubscriptionConfirmationEmail(
         ),
         renewalDate: formatDate(billing.renewsAt),
         site: emailBaseUrl.value(),
-        consent: confirmedConsent(metadata),
       }),
     });
 

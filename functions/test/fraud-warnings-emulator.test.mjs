@@ -94,13 +94,7 @@ local(
       f.stripe.customers = {
         retrieve: async () => ({ email: f.email, name: "Sample" }),
       };
-      f.invoice.parent.subscription_details.metadata = {
-        ga_client_id: "mock",
-        ...consentMetadata(
-          { kind: "subscription", locale: "en" },
-          "subscription",
-        ),
-      };
+      f.invoice.parent.subscription_details.metadata = { ga_client_id: "mock" };
       f.invoice.subtotal = f.invoice.amount_paid;
       const periodEnd = f.invoice.created + 31 * 86_400;
       f.invoice.lines.data[0].period = { end: periodEnd };
@@ -110,7 +104,8 @@ local(
       if (emails.length) {
         assert.ok(emails[0].text.includes(f.subscription));
         assert.match(emails[0].subject, /WhatsAnalyze Pro$/);
-        assert.ok(emails[0].text.includes("I want the subscription to start"));
+        assert.ok(emails[0].text.includes("Muster-Widerrufsformular"));
+        assert.doesNotMatch(emails[0].text, /You agreed/);
       }
       assert.equal(f.calls.length, 0);
       const found = await lookupSubscription(f.email, f.subscription);

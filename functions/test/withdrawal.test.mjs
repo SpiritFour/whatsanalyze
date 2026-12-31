@@ -76,6 +76,11 @@ test("the team hears by when the money is due, in its own language", () => {
   assert.ok(m.text.includes("16 January 2027"));
   assert.ok(m.text.includes("Nothing was cancelled or refunded"));
   assert.ok(m.html.includes("&lt;b&gt;Muster"));
+  // A subscription goes back in full; for a PDF it depends on the consent.
+  assert.ok(m.text.includes("refund it in full"));
+  const pdf = withdrawalNotice({ ...withdrawal, purchase: "pdf" });
+  assert.ok(pdf.text.includes("refund what is due by 16 January 2027"));
+  assert.ok(!pdf.text.includes("subscription;"));
 });
 
 test(

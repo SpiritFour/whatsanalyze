@@ -43,7 +43,7 @@ interface CreateCheckoutSessionRequest {
   cancelUrl?: string;
   /** GA identifiers and device category of the browser starting this checkout. */
   analytics?: CheckoutAnalytics;
-  /** What the buyer ticked before this checkout, for the confirmation mail. */
+  /** What the buyer of a PDF ticked before, for the confirmation mail. */
   consent?: CheckoutConsent;
   /** Sent while the price is on screen, to start an instance before the tap. */
   warmup?: boolean;

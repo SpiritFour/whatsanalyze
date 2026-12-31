@@ -196,15 +196,16 @@ async function reportPurchase({
 }
 
 /**
- * What the checkout pinned to the subscription. Stripe only copies it onto the
- * invoice for some billing reasons, so when the `wanted` key isn't there, ask
- * the subscription itself.
+ * Renewals carry the GA identifiers on the subscription, not on the invoice,
+ * because the checkout session they came from is long gone.
  */
-async function subscriptionMetadata(invoice: Stripe.Invoice, wanted: string) {
+async function reportInvoicePurchase(invoice: Stripe.Invoice) {
   const subscriptionDetails = invoice.parent?.subscription_details;
-  const metadata = subscriptionDetails?.metadata;
+  let metadata = subscriptionDetails?.metadata;
 
-  if (!metadata?.[wanted] && subscriptionDetails?.subscription) {
+  // Stripe only copies the subscription's metadata onto the invoice for some
+  // billing reasons, so fall back to asking the subscription itself.
+  if (!metadata?.ga_client_id && subscriptionDetails?.subscription) {
     const subscriptionId =
       typeof subscriptionDetails.subscription === "string"
         ? subscriptionDetails.subscription
@@ -212,19 +213,12 @@ async function subscriptionMetadata(invoice: Stripe.Invoice, wanted: string) {
     try {
       const subscription =
         await getStripe().subscriptions.retrieve(subscriptionId);
-      return subscription.metadata;
+      metadata = subscription.metadata;
     } catch (err) {
-      logger.warn("Could not read the subscription's metadata", err);
+      logger.warn("Could not read GA ids off the subscription", err);
     }
   }
-  return metadata;
-}
 
-/**
- * Renewals carry the GA identifiers on the subscription, not on the invoice,
- * because the checkout session they came from is long gone.
- */
-async function reportInvoicePurchase(invoice: Stripe.Invoice) {
   await reportPurchase({
     transactionId: invoice.id ?? null,
     // What the customer actually paid, so the intro month reports as the
@@ -236,7 +230,7 @@ async function reportInvoicePurchase(invoice: Stripe.Invoice) {
       invoicePlan(invoice),
       isYearlyPrice(invoicePrice(invoice)),
     ),
-    metadata: await subscriptionMetadata(invoice, "ga_client_id"),
+    metadata,
     billingReason: invoiceBillingReason(invoice.billing_reason),
   });
 }
@@ -395,12 +389,7 @@ export async function handleInvoiceForSubscription(
     });
     if (sendSubscriptionConfirmationMail) {
       // Send subscription confirmation email
-      await sendSubscriptionConfirmationEmail(
-        customer,
-        billing,
-        plan,
-        await subscriptionMetadata(invoice, "consent"),
-      );
+      await sendSubscriptionConfirmationEmail(customer, billing, plan);
     }
   } else {
     logger.warn("Was not able to extract customer from invoice.");

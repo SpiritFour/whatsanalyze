@@ -90,8 +90,7 @@ test("the subscription mail names the plan that was bought and promises no pause
   }
 });
 
-test("both purchase mails repeat the consent and carry the withdrawal information", () => {
-  const consent = { text: "Ich <stimme> zu.", at: "December 29, 2026" };
+test("both purchase mails carry the withdrawal information, the PDF's also the consent", () => {
   const pdf = {
     customerName: "",
     amountPaid: "€6.99",
@@ -103,9 +102,7 @@ test("both purchase mails repeat the consent and carry the withdrawal informatio
     [subscriptionConfirmationMessage, subscription],
     [pdfConfirmationMessage, pdf],
   ]) {
-    const m = message({ ...data, consent });
-    assert.ok(m.text.includes('(December 29, 2026): "Ich <stimme> zu."'));
-    assert.ok(m.html.includes("Ich &lt;stimme&gt; zu."));
+    const m = message(data);
     for (const body of [m.text, m.html]) {
       for (const part of [
         "WhatsAnalyze GbR",
@@ -119,9 +116,13 @@ test("both purchase mails repeat the consent and carry the withdrawal informatio
         assert.ok(body.includes(part), part);
       }
     }
-    // From a page cached before the box existed: no consent is claimed.
-    assert.ok(!message(data).text.includes("You agreed"));
+    // None given, as for every subscription: none is claimed.
+    assert.ok(!m.text.includes("You agreed"));
   }
+  const consent = { text: "Ich <stimme> zu.", at: "December 29, 2026" };
+  const agreed = pdfConfirmationMessage({ ...pdf, consent });
+  assert.ok(agreed.text.includes('(December 29, 2026): "Ich <stimme> zu."'));
+  assert.ok(agreed.html.includes("Ich &lt;stimme&gt; zu."));
   const m = pdfConfirmationMessage(pdf);
   assert.ok(m.text.startsWith("Thank you!"));
   assert.ok(m.text.includes("€6.99") && m.text.includes("pi_1"));

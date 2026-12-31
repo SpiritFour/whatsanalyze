@@ -75,12 +75,6 @@
           }}</strong>
           <p>{{ $t("subscribePage.ultraText", ultraParams) }}</p>
           <p>{{ $t("subscribePage.upgradeText", ultraParams) }}</p>
-          <CheckoutConsent
-            ref="upgradeConsent"
-            kind="subscription"
-            source="ultra_upgrade"
-            class="mb-3"
-          />
           <button
             class="primary-btn"
             :disabled="isCheckoutLoading"
@@ -92,6 +86,7 @@
                 : $t("subscribePage.ultraCta")
             }}
           </button>
+          <PurchaseLinks class="mt-3" />
         </div>
 
         <p v-if="portalError" class="error-banner">{{ portalError }}</p>
@@ -237,12 +232,6 @@
           </div>
 
           <div class="checkout-action text-center mt-6">
-            <CheckoutConsent
-              ref="proConsent"
-              kind="subscription"
-              source="subscribe_page"
-              class="mb-4"
-            />
             <button
               class="primary-btn checkout-btn"
               :disabled="isCheckoutLoading"
@@ -255,6 +244,7 @@
               }}
             </button>
             <p class="secure-tag mt-2">{{ $t("subscribePage.secureTag") }}</p>
+            <PurchaseLinks class="mt-3 justify-center" />
           </div>
         </div>
 
@@ -275,12 +265,6 @@
             {{ $t("subscribePage.ultraText", ultraParams) }}
           </p>
           <div class="checkout-action text-center mt-6">
-            <CheckoutConsent
-              ref="ultraConsent"
-              kind="subscription"
-              source="subscribe_page_ultra"
-              class="mb-4"
-            />
             <button
               class="secondary-btn checkout-btn"
               :disabled="isCheckoutLoading"
@@ -292,6 +276,7 @@
                   : $t("subscribePage.ultraCta")
               }}
             </button>
+            <PurchaseLinks class="mt-3 justify-center" />
           </div>
         </div>
 
@@ -735,8 +720,6 @@ export default {
     },
     async startSubscriptionCheckout() {
       if (this.isCheckoutLoading) return;
-      const consent = this.$refs.proConsent.read();
-      if (!consent) return;
       this.isCheckoutLoading = true;
       try {
         const returnPath = `${window.location.origin}${this.localePath(
@@ -752,14 +735,12 @@ export default {
           source: "subscribe_page",
           sourcePage: this.origin,
           item: this.yearly ? ITEM_PRO_YEARLY : ITEM_PRO_SUBSCRIPTION,
-          consent,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               yearly: this.yearly,
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}${from}`,
               cancelUrl: `${returnPath}?canceled=true${from}`,
               sourcePage,
-              consent,
             }),
         });
       } catch (err) {
@@ -770,9 +751,6 @@ export default {
     },
     async startUltraCheckout(upgrade) {
       if (this.isCheckoutLoading) return;
-      const box = upgrade ? this.$refs.upgradeConsent : this.$refs.ultraConsent;
-      const consent = box.read();
-      if (!consent) return;
       this.isCheckoutLoading = true;
       try {
         const returnPath = `${window.location.origin}${this.localePath(
@@ -794,7 +772,6 @@ export default {
           source: upgrade ? "ultra_upgrade" : "subscribe_page_ultra",
           sourcePage: this.origin,
           item: upgrade ? ITEM_ULTRA_UPGRADE : item,
-          consent,
           fetchUrl: (sourcePage) =>
             fetchSubscriptionCheckoutUrl({
               plan: "ultra",
@@ -803,7 +780,6 @@ export default {
               successUrl: `${returnPath}?session_id={CHECKOUT_SESSION_ID}`,
               cancelUrl: `${returnPath}?canceled=true`,
               sourcePage,
-              consent,
             }),
         });
       } catch (err) {

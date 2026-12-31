@@ -1,14 +1,14 @@
 <template>
   <!--
-    The box a buyer ticks before a checkout starts; one above every buy
-    button. Never ticked for them. The button stays clickable without it: a
-    greyed-out button doesn't say what is missing, this does (`read`).
-    Text colors come from around it: it's on white cards and on Wrapped's dark.
+    The box a buyer ticks before paying for a PDF. Never ticked for them. The
+    button stays clickable without it: a greyed-out button doesn't say what is
+    missing, this does (`read`). Subscriptions have no box, only the links
+    (PurchaseLinks).
   -->
   <div
     class="consent"
     :class="{ 'consent--missing': missing }"
-    :data-checkout-consent="kind"
+    data-checkout-consent="pdf"
   >
     <label class="consent__label">
       <!-- Not bound to state: this is prerendered, and hydrating a bound
@@ -26,16 +26,7 @@
     <p v-if="missing" :id="errorId" class="consent__error" role="alert">
       {{ $t("checkoutConsent.missing") }}
     </p>
-    <!-- A new tab: the chat loaded on this page would be gone otherwise. -->
-    <p class="consent__links">
-      <NuxtLink
-        v-for="{ hash, label } in links"
-        :key="hash"
-        :to="localePath({ path: '/impressum', hash })"
-        target="_blank"
-        >{{ $t(`checkoutConsent.${label}`) }}</NuxtLink
-      >
-    </p>
+    <PurchaseLinks class="consent__links" />
   </div>
 </template>
 
@@ -45,29 +36,21 @@ import { analyticsEcommerce } from "~/composables/useAnalytics";
 import {
   consentText,
   type CheckoutConsent,
-  type ConsentKind,
 } from "~/functions/src/legal/checkoutConsent";
 
 const props = defineProps<{
-  kind: ConsentKind;
   /** The checkout's `source`, so a missing tick can be told apart by button. */
   source: string;
 }>();
 
 const { locale } = useI18n();
-const localePath = useLocalePath();
 
 const box = ref<HTMLInputElement | null>(null);
 const missing = ref(false);
 const errorId = useId();
 
 // The words the confirmation mail repeats, from the one place both read.
-const text = computed(() => consentText(props.kind, locale.value));
-
-const links = [
-  { hash: "#widerruf", label: "withdrawalInfo" },
-  { hash: "#kaeufe", label: "terms" },
-];
+const text = computed(() => consentText(locale.value));
 
 /**
  * For the buy button: what was agreed to, to send along with the checkout,
@@ -77,11 +60,10 @@ const read = (): CheckoutConsent | null => {
   const given = Boolean(box.value?.checked);
   missing.value = !given;
   analyticsEcommerce.checkoutConsent({
-    checkoutType: props.kind === "pdf" ? "one_time" : "subscription",
     source: props.source,
     outcome: given ? "given" : "missing",
   });
-  if (given) return { kind: props.kind, locale: locale.value };
+  if (given) return { kind: "pdf", locale: locale.value };
   box.value?.focus();
   return null;
 };
@@ -111,8 +93,6 @@ defineExpose({ read });
   height: 1.25rem;
   margin: 0;
   accent-color: $wa-accent;
-  // White on Wrapped's dark page too: dark gray on black is easily missed.
-  color-scheme: light;
   cursor: pointer;
 }
 
@@ -130,18 +110,6 @@ defineExpose({ read });
 }
 
 .consent__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
   padding-inline-start: 1.85rem;
-  font-size: 0.72rem;
-
-  a {
-    color: inherit;
-    opacity: 0.8;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
 }
 </style>

@@ -23,12 +23,12 @@ export const escapeHtml = (value: unknown): string =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-/** What the buyer ticked before paying, ready to quote. */
+/** What the buyer of a PDF ticked before paying, ready to quote. */
 export type ConfirmedConsent = { text: string; at: string };
 
 /**
- * The end of every purchase confirmation: what the buyer agreed to before
- * paying, who sells, and the withdrawal information. German is the binding
+ * The end of every purchase confirmation: what the buyer of a PDF agreed to
+ * before paying, who sells, and the withdrawal information. German is the binding
  * version, English is there for everyone else.
  */
 function purchaseTerms(
@@ -103,7 +103,6 @@ export type SubscriptionConfirmation = {
   renewalDate: string;
   /** Where the site runs, for the links in the terms. */
   site: string;
-  consent?: ConfirmedConsent;
 };
 
 // The plans are sold as "WhatsAnalyze Pro" and "Ultra" on /subscribe, and the restore form
@@ -112,14 +111,13 @@ export type SubscriptionConfirmation = {
 // amount, the renewal, and the way out.
 export function subscriptionConfirmationMessage({
   site,
-  consent,
   ...d
 }: SubscriptionConfirmation): MailMessage {
   const e = Object.fromEntries(
     Object.entries(d).map(([k, v]) => [k, escapeHtml(v)]),
   ) as typeof d;
   const name = planName(d.plan);
-  const terms = purchaseTerms(site, consent);
+  const terms = purchaseTerms(site);
   return {
     subject: `Subscription Confirmation - ${name}`,
     html: `<html><body>

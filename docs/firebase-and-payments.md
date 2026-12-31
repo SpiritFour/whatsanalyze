@@ -27,7 +27,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 
 | Function | What it does |
 | --- | --- |
-| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md`. Notes in its metadata what the buyer agreed to (see [Consent and withdrawal](#consent-and-withdrawal)) |
+| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md`. Notes in its metadata what the buyer of a PDF agreed to (see [Consent and withdrawal](#consent-and-withdrawal)) |
 | `getCheckoutSession` | reads back a session the browser just returned from |
 | `stripeWebhook` | writes `subscriptions`, mails the confirmation of a subscription or a PDF, reports purchases to GA4, and handles [refunds](#refunds) and [early fraud warnings](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
@@ -92,19 +92,25 @@ matter who made it: we in the Dashboard, Link's support under
 
 ## Consent and withdrawal
 
-- **Before every checkout** the buyer ticks `components/CheckoutConsent.vue`.
-  `goToCheckout` (`utils/subscription.ts`) takes no checkout without what its
-  `read()` returned. The words are in `functions/src/legal/checkoutConsent.ts`,
-  in every language, and the site and the mails both use them from there.
-- **Stripe's metadata** keeps `consent`, `consent_at`, `consent_locale` and
-  `consent_version`. When you change the words, raise `CONSENT_VERSION`.
-- **The confirmation mail** repeats what was agreed to and has the withdrawal
-  information (`functions/src/legal/withdrawalInfo.ts`), the same text as
-  `/impressum/#widerruf`.
+- **Before paying for a PDF** the buyer ticks `components/CheckoutConsent.vue`.
+  `fetchOneTimeCheckoutUrl` (`utils/subscription.ts`) needs what its `read()`
+  returned. The words are in `functions/src/legal/checkoutConsent.ts`, in every
+  language, and the site and the mail both use them from there.
+- **Subscriptions have no box.** `components/PurchaseLinks.vue` puts the
+  withdrawal information and the purchase terms next to every buy button.
+- **Stripe's metadata** of a PDF checkout keeps `consent`, `consent_at`,
+  `consent_locale` and `consent_version`. When you change the words, raise
+  `CONSENT_VERSION`.
+- **The confirmation mails** have the withdrawal information
+  (`functions/src/legal/withdrawalInfo.ts`), the same text as
+  `/impressum/#widerruf`. The PDF's mail also repeats what was agreed to.
 - **`/withdrawal`** is linked from the footer of every page. A withdrawal is
-  answered by a person: find the purchase in Stripe, cancel and refund there,
-  and answer the note in the support mailbox, which goes to the customer. Only
-  a full refund ends a subscription by itself (see [Refunds](#refunds)).
+  answered by a person: find the purchase in Stripe, refund it there, and
+  answer the note in the support mailbox, which goes to the customer.
+  - A subscription is refunded in full, whatever was used. That also ends it
+    by itself (see [Refunds](#refunds)).
+  - For a PDF, `consent` in the checkout's metadata says whether the buyer
+    agreed that the right to withdraw ends with the download.
 - `WITHDRAWALS_PER_IP`, `WITHDRAWALS_PER_EMAIL` and `WITHDRAWALS_DAILY_LIMIT`
   limit the form. Above them, or when the function can't be reached, the page
   offers a ready-made email to us instead.
