@@ -509,7 +509,7 @@ export default {
       "最初の日から最後の日まで、メッセージが実際に送られた順番どおりに並びます。",
     docCard2Title: "すべてのメッセージに送信者と時刻",
     docCard2Text:
-      "各項目に番号が付き、送信者が示され、秒単位のタイムスタンプが付きます。",
+      "各項目に番号が付き、送信者が示され、日時は書き出したファイルのとおりに記載されます。",
     docCard3Title: "印刷に対応したA4ページ",
     docCard3Text:
       "ページ分けされたPDFなので、印刷、ファイリング、審理での参照が簡単です。",
@@ -851,6 +851,11 @@ export default {
     disclaimer:
       "WhatsAnalyzeは移民のアドバイザーでも法律事務所でもありません。要件は国や案件によって異なるため、必ず弁護士または関係当局に確認してください。",
   },
+  wrappedVideo: {
+    label:
+      "家族グループチャット大賞：ベンが司会を務め、おばあちゃんが2人のWhatsApp Wrappedで受賞",
+    note: "AIで生成した動画です（音声は英語、日本語字幕付き）。おばあちゃんとベンは実在せず、チャットも架空のものです。",
+  },
   wrappedAiTeaser: {
     landingLead:
       "数字だけでは物足りませんか？AIが同じチャットを読んで、誰がより多く努力しているか、全体の雰囲気、よく出てくる話題を教えてくれます。",
@@ -976,8 +981,7 @@ export default {
   },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
-  pdfStyleCourtFeature1:
-    "正確なタイムスタンプ付きの行番号（YYYY-MM-DD HH:mm:ss）",
+  pdfStyleCourtFeature1: "正確なタイムスタンプ付きの行番号",
   pdfStyleCourtFeature2:
     "表紙に、エクスポートファイルのSHA-256フィンガープリントを記載",
   pdfStyleCourtFeature3:
@@ -1377,6 +1381,9 @@ export default {
     toolHeatmapTitle: "チャットのピーク時間＆ヒートマップ",
     toolHeatmapText:
       "24時間のうち、やり取りがいつ最も活発になるかを分析します。昼と夜のやり取りのパターンを比べられます。",
+    toolViewerTitle: "チャットビューアー＆検索",
+    toolViewerText:
+      "エクスポートしたトークを開いて、アプリと同じように読めます。検索、人や日付での絞り込み、好きな日への移動もできます。",
     openTool: "ツールを開く",
     comingSoon: "近日公開",
     sectionPillarsEyebrow: "設計段階からのプライバシー",
@@ -1643,6 +1650,7 @@ export default {
     aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
     titles: {
+      viewer: "{messenger}のトークを開いて読む",
       beforeSwitch: "乗り換える前に{messenger}のチャットをPDFで保存",
       voice: "{messenger}のボイスメッセージを文字に",
       ai: "{messenger}チャットのAIレポートを見る",
@@ -1661,6 +1669,7 @@ export default {
       newYear: "{messenger}のトークから新年の抱負を見つける",
     },
     ctas: {
+      viewer: "トークを開く",
       beforeSwitch: "チャットをPDFで保存",
       voice: "ボイスメッセージを文字起こし",
       ai: "AIでチャットを分析",
@@ -2403,8 +2412,8 @@ export default {
     methodologyEyebrow: "方法と精度",
     methodologyTitle: "無反応とターンテイキングの測定方法",
     methodologyText:
-      "WhatsApp の基本的なオンライン状態とは異なり、エクスポートしたトーク履歴にはミリ秒単位の正確なタイムスタンプが残っています。",
-    methodCard1Title: "ミリ秒単位の正確な無反応時間",
+      "WhatsApp の基本的なオンライン状態とは異なり、エクスポートしたトーク履歴には分単位の正確なタイムスタンプが残っています。",
+    methodCard1Title: "分単位の正確な無反応時間",
     methodCard1Text:
       "最後のメッセージのタイムスタンプから分単位で経過時間を計算し、活発なやり取りと過去の休眠期間を区別します。",
     methodCard2Title: "ターンテイキングの返信時間",
@@ -3202,4 +3211,75 @@ export default {
   pageNameMessages: "WhatsAppメッセージ・行数カウンター",
   pageNameWords: "WhatsAppの単語数・語彙カウンター",
   pageNameHeatmap: "WhatsAppのピーク時間帯と24時間ヒートマップ",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsAppチャットビューアー：エクスポートしたトークを開いて検索",
+    seoDescription:
+      "エクスポートしたWhatsAppのトーク（.txtまたは.zip）を開いて、アプリのように読めます。全メッセージの検索、人や日付での絞り込みも無料。端末内で処理します。",
+    heroTitle: "エクスポートしたWhatsAppのトークを開いて読む",
+    heroSubtitle:
+      ".txtまたは.zipファイルをドロップしてください。アプリのように読み、検索し、好きな日に移動できます。",
+    chatLabel: "このトークのメッセージ",
+    search: "トーク内を検索",
+    clearSearch: "検索をクリア",
+    searching: "検索中…",
+    hits: "{total}件中{current}件目",
+    noHits: "一致なし",
+    next: "次の一致",
+    previous: "前の一致",
+    showList: "一覧を表示",
+    hideList: "一覧を閉じる",
+    results: "検索結果",
+    filter: "絞り込み",
+    person: "人",
+    everyone: "全員",
+    from: "開始日",
+    to: "終了日",
+    media: "写真と動画",
+    links: "リンク",
+    voice: "ボイスメッセージ",
+    documents: "ドキュメント",
+    show: "メッセージを表示",
+    clearFilters: "絞り込みを解除",
+    jump: "日付に移動",
+    count: "{count}件のメッセージ",
+    countFiltered: "{total}件中{count}件のメッセージ",
+    wholeChat: "トーク全体を",
+    pdf: "PDFにする",
+    court: "裁判用にする",
+    nothing: "「{query}」を含むメッセージはありません",
+    nothingFiltered: "この条件に合うメッセージはありません",
+    filtersOn: "絞り込んだメッセージだけを検索しました。",
+    voiceNotSearched:
+      "ボイスメッセージ1件は検索していません。検索できるのは文字だけです。 | ボイスメッセージ{n}件は検索していません。検索できるのは文字だけです。",
+    featuresTitle: "できること",
+    feature1Title: "アプリのように読む",
+    feature1Text:
+      "メッセージは吹き出しで、日付ごとに表示されます。メディア付きでエクスポートしていれば、写真やボイスメッセージも見られます。",
+    feature2Title: "あのメッセージを見つける",
+    feature2Text:
+      "一致した部分に印が付き、送信者と日付の一覧に並びます。タップするとその場所に移動します。",
+    feature3Title: "絞り込む",
+    feature3Text:
+      "特定の人、期間、または写真、リンク、ボイスメッセージ、ドキュメントだけを表示できます。",
+    faqTitle: "トークを開くことについての質問",
+    faq1Q: "WhatsAppのトークの.txtファイルはどう開きますか？",
+    faq1A:
+      "上で.txtファイル、またはWhatsAppが保存した.zipファイルをそのまま選んでください。解凍は不要です。",
+    faq2Q: "写真やボイスメッセージも見られますか？",
+    faq2A:
+      "はい、メディア付きでエクスポートした場合は見られます。写真とボイスメッセージが入っている.zipファイルを選んでください。メディアなしのエクスポートには文字しか入っていません。",
+    faq3Q: "トークはアップロードされますか？",
+    faq3A:
+      "いいえ。ファイルはブラウザの中で読み込まれます。もう一度開けるように、トークはこの端末にだけ保存され、いつでも削除できます。",
+    faq4Q: "開けるのはWhatsAppのトークだけですか？",
+    faq4A:
+      "いいえ。Signal、Telegram、Messenger、Instagram、LINE、KakaoTalkのエクスポートも開けます。",
+    guideLink: "WhatsAppのトークをエクスポートする方法",
+    ctaTitle: "探しているメッセージを見つけましょう",
+    ctaButton: "トークを開く",
+    ctaNote: "100% 非公開 · サーバーへのアップロードなし · 登録不要",
+    disclaimer:
+      "WhatsAnalyze は独立したオープンソースプロジェクトであり、WhatsApp または Meta との提携、推奨、後援はありません。",
+  },
 };

@@ -1128,6 +1128,60 @@ test.describe("wrapped", () => {
     }
   });
 
+  test("shows the video below the upload, on the WhatsApp page only @mobile", async ({
+    page,
+  }) => {
+    const films = [];
+    page.on("request", (request) => {
+      if (request.url().endsWith(".mp4")) films.push(request.url());
+    });
+    await page.goto("/wrapped/");
+    const section = page.getByTestId("wrapped-video");
+    const video = section.locator("video");
+    await expect(section.locator("figcaption")).toContainText(
+      "AI-generated video",
+    );
+    await video.scrollIntoViewIfNeeded();
+    const box = await video.boundingBox();
+    expect(box.height / box.width).toBeCloseTo(16 / 9, 1);
+    const hero = await page.locator(".wrapped-hero").boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(hero.y + hero.height);
+    const steps = async () =>
+      (await gaEvents(page))
+        .filter(({ name }) => name === "tool_video")
+        .map(({ params }) => [params.tool_name, params.step]);
+    await expect.poll(steps).toEqual([["wrapped", "view"]]);
+    // The film itself loads on play only.
+    expect(films).toEqual([]);
+    await video.dispatchEvent("play");
+    await expect.poll(steps).toContainEqual(["wrapped", "play"]);
+
+    await page.goto("/wrapped/?messenger=signal");
+    await expect(section).toHaveCount(0);
+  });
+
+  test("has the Wrapped video with captions in every language", async ({
+    page,
+  }) => {
+    // prettier-ignore
+    const locales = ["en", "de", "es", "fr", "he", "hi", "it", "ja", "ko", "pt", "zh-hant"];
+    for (const locale of locales) {
+      const path = locale === "en" ? "" : `/${locale}`;
+      const html = await page.request.get(`${path}/wrapped/`);
+      const file = `/video/group-chat-awards-${locale}`;
+      expect(await html.text()).toContain(`src="${file}.mp4"`);
+      for (const [end, type] of [
+        ["mp4", "video/mp4"],
+        ["webp", "image/webp"],
+      ]) {
+        const { "content-type": got } = (
+          await page.request.head(`${file}.${end}`)
+        ).headers();
+        expect(got, `${file}.${end}`).toBe(type);
+      }
+    }
+  });
+
   test("shows the sample's own story in the hero", async ({ page }) => {
     await page.goto("/wrapped/");
     const preview = page.getByTestId("wrapped-preview");
@@ -1503,7 +1557,7 @@ test.describe("wrapped", () => {
 });
 
 test.describe("tools and navigation", () => {
-  test("shows three separated groups and all 12 tools in the directory", async ({
+  test("shows three separated groups and all 13 tools in the directory", async ({
     page,
   }) => {
     await page.goto("/tools");
@@ -1515,8 +1569,8 @@ test.describe("tools and navigation", () => {
     await expect(groups.nth(0).locator(".tool-card")).toHaveCount(
       newYearSeason() ? 5 : 4,
     );
-    // Chat Analytics, the AI analyzer included
-    await expect(groups.nth(1).locator(".tool-card")).toHaveCount(5);
+    // Chat Analytics, the AI analyzer and the chat viewer included
+    await expect(groups.nth(1).locator(".tool-card")).toHaveCount(6);
     // The PDF tools: WhatsApp to PDF, then the two court documents
     const pdfCards = groups.nth(2).locator(".tool-card");
     await expect(pdfCards).toHaveCount(3);

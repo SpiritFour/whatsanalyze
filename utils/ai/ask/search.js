@@ -451,8 +451,9 @@ export function pickExcerpts(
     for (const [from, to] of range) {
       for (let i = from; i < to; i++) {
         if (sent.has(i) || chosen.has(i) || add.includes(i)) continue;
+        // A new run of lines may need a "…" line before it, below.
+        size += idLine(messages[i], i).length + (add.at(-1) === i - 1 ? 1 : 3);
         add.push(i);
-        size += idLine(messages[i], i).length + 1;
       }
     }
     if (!add.length) {

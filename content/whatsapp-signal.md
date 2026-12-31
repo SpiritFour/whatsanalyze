@@ -3,7 +3,7 @@ title: Switch from WhatsApp to Signal
 description: Move to Signal, take your group chats with you, and keep your WhatsApp history as a PDF.
 ---
 
-Ready to use a real privacy-focused messenger? Signal is the way to go. Even [Edward Snowden uses it every day](https://www.signal.org/)!
+Ready to use a real privacy-focused messenger? Signal is the way to go.
 
 #### What Signal Offers:
 
@@ -18,9 +18,11 @@ Ready to use a real privacy-focused messenger? Signal is the way to go. Even [Ed
 
 ## Why switch from WhatsApp to Signal
 
-WhatsApp is owned by Facebook. We all know about Facebook having a _really_ bad track record of respecting the privacy of their users. Even though Facebook can't read your WhatsApp messages, they do track you and analyze what you do. They use the data to sell it to third parties to improve their ads business and that is actually the only part they care about. I certainly do not want that. So that's why I switched to Signal. Here is how you can switch to Signal from WhatsApp too.
+WhatsApp is owned by Meta, the company behind Facebook and Instagram. It has a _really_ bad track record of respecting the privacy of its users: in 2019, Facebook agreed to [pay $5 billion](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook) to settle US charges that it had deceived users about how much control they have over their personal information.
 
-This is also why they recently updated their Terms of Service and privacy policy informing all users about their changes. They want to partner your data from WhatsApp with their other products like Instagram and Facebook in order to generate even more tracking and detail footprints about their users. For me this was also the point to switch to another solution especially it is so easy and convenient to do. 
+Your WhatsApp messages are end-to-end encrypted, so Meta can't read them. But according to its [privacy policy](https://www.whatsapp.com/legal/privacy-policy), WhatsApp collects how, how often and for how long you use it, along with details about your device, and shares information with other Meta companies. What they may use it for depends on where you live. WhatsApp can also show you ads in Status and Channels.
+
+I certainly do not want that. So that's why I switched to Signal. Here is how you can switch to Signal from WhatsApp too.
 
 ### Download Signal from their Website
 
@@ -29,21 +31,18 @@ Go to -> https://www.signal.org/ download the application.
 Now you can start using it right away! There also is a Tablet, Mac, and Windows application for it.
 
 ### How you can transfer your WhatsApp group to Signal
-Signal has recently tweeted a tutorial it is actually super easy and works in 4 simple steps in less than a minute. 
 
-> A lot of people have been asking how to move their group chats from other apps to Signal, and Signal group links are a great way to get started. Drop a group link into your former chat app of choice like you're dropping the mic on the way out.
->
-> — [Signal (@signalapp), 7 January 2021](https://twitter.com/signalapp/status/1347309781564813312) 
+The easiest way is a Signal group link: you share it in your old group, and everyone joins by themselves. It takes 4 simple steps.
 
-**Step 1:** Open the **Signal App** > tap on the **three dots** in the **top right corner** > **create** a **group** (use the same name from your WhatsApp group)
+**Step 1:** Open the **Signal App** > tap on the **three dots** (Android) or the **pencil** (iPhone) in the **top right corner** > **New group** (use the same name from your WhatsApp group)
 
 **Step 2:** Now in the just created group > open it and press at the top again to **open** its **group settings** > scroll to **Group link**
 
 **Step 3:** Tap on the toggle to turn it on and **press** on **Share**
 
-**Step 4:** Now open WhatsApp and **Paste it** in your **former WhatsApp group** to let your **friends join** 
+**Step 4:** Now open WhatsApp and **Paste it** in your **former WhatsApp group** to let your **friends join**
 
-Signal offers no functionality to import any data. You need to start with a blank state and can not have your old WhatsApp chats in Signal.
+Signal can't import chats from WhatsApp. You need to start with a blank state and can not have your old WhatsApp chats in Signal.
 
 If you, however, want to back up your data you [export your WhatsApp data](https://whatsanalyze.com/how-to-export-your-whatsapp-chat/) and then run it through our tool and save it as a PDF!
 

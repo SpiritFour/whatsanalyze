@@ -3,7 +3,7 @@ title: "從 WhatsApp 切換到 Signal"
 description: "改用 Signal，帶走你的群組聊天，並把你的 WhatsApp 聊天紀錄保存為 PDF。"
 ---
 
-準備好改用真正重視隱私的通訊軟體了嗎？Signal 就是最好的選擇。連[愛德華·史諾登每天都在用](https://www.signal.org/)！
+準備好改用真正重視隱私的通訊軟體了嗎？Signal 就是最好的選擇。
 
 #### Signal 提供的功能：
 
@@ -18,9 +18,11 @@ description: "改用 Signal，帶走你的群組聊天，並把你的 WhatsApp �
 
 ## 為什麼要從 WhatsApp 換到 Signal
 
-WhatsApp 隸屬於 Facebook。大家都知道 Facebook 在尊重使用者隱私方面的紀錄非常糟糕。即使 Facebook 無法讀取你的 WhatsApp 訊息，它仍然會追蹤你、分析你的行為。它利用這些資料販售給第三方，以改善其廣告業務，而這才是它真正在意的部分。我當然不想要這樣。所以我改用了 Signal。以下就是你也可以從 WhatsApp 切換到 Signal 的方法。
+WhatsApp 隸屬於 Meta，也就是 Facebook 和 Instagram 的母公司。Meta 在尊重使用者隱私方面的紀錄非常糟糕：2019 年，美國主管機關指控 Facebook 在使用者能如何掌控個人資料一事上欺騙使用者，Facebook 同意[支付 50 億美元](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook)和解。
 
-這也是他們最近更新服務條款和隱私權政策，並通知所有使用者變更內容的原因。他們想把你在 WhatsApp 上的資料與 Instagram 和 Facebook 等其他產品串聯，以便產生更多追蹤和更詳細的使用者足跡。對我來說，這正是改用其他方案的關鍵，而且切換起來非常簡單方便。
+你的 WhatsApp 訊息經過端對端加密，所以 Meta 無法讀取。但根據[隱私權政策](https://www.whatsapp.com/legal/privacy-policy)，WhatsApp 會收集你的使用方式、頻率和時間長短，以及裝置的詳細資料，並與其他 Meta 公司分享資訊。這些資訊能用在哪些用途，取決於你居住的地區。WhatsApp 也可能在「動態」和「頻道」中顯示廣告。
+
+我當然不想要這樣。所以我改用了 Signal。以下就是你也可以從 WhatsApp 切換到 Signal 的方法。
 
 ### 從官網下載 Signal
 
@@ -30,13 +32,9 @@ WhatsApp 隸屬於 Facebook。大家都知道 Facebook 在尊重使用者隱私�
 
 ### 如何把你的 WhatsApp 群組轉到 Signal
 
-Signal 最近發布了一則教學推文，操作非常簡單，只要四個步驟，不到一分鐘就能完成。
+最簡單的方法是使用 Signal 群組連結：把連結分享到原本的群組，大家就能自行加入。只要四個簡單步驟。
 
-> 很多人一直在問，如何把群組聊天從其他 App 搬到 Signal。Signal 群組連結是很好的起點。把群組連結貼到你原本的聊天 App 裡，就像在離開時丟下麥克風一樣。
->
-> — [Signal (@signalapp)，2021 年 1 月 7 日](https://twitter.com/signalapp/status/1347309781564813312)
-
-**步驟 1：** 開啟 **Signal App** > 點選右上角的 **三個點** > **建立** **群組**（使用與你的 WhatsApp 群組相同的名稱）
+**步驟 1：** 開啟 **Signal App** > 點選右上角的 **三個點**（Android）或 **鉛筆圖示**（iPhone）> **新增群組**（使用與你的 WhatsApp 群組相同的名稱）
 
 **步驟 2：** 在剛建立的群組中，點選頂端開啟 **群組設定** > 捲動到 **群組連結**
 
@@ -44,7 +42,7 @@ Signal 最近發布了一則教學推文，操作非常簡單，只要四個步�
 
 **步驟 4：** 現在開啟 WhatsApp，把連結 **貼上** 到你原本的 **WhatsApp 群組**，讓你的 **朋友加入**
 
-Signal 不提供匯入任何資料的功能。你必須從空白開始，無法把舊的 WhatsApp 聊天帶進 Signal。
+Signal 無法匯入 WhatsApp 的聊天。你必須從空白開始，無法把舊的 WhatsApp 聊天帶進 Signal。
 
 如果你想備份資料，可以[匯出你的 WhatsApp 資料](https://whatsanalyze.com/how-to-export-your-whatsapp-chat/)，再透過我們的工具處理，並另存為 PDF！
 

@@ -22,6 +22,7 @@ import {
   YEARLY_PRICE,
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
+import { withoutPatternSource } from "~/utils/withoutPatternSource";
 
 export { cleanPath, contentGroupFor };
 import {
@@ -131,7 +132,7 @@ export function sanitizeParams(
     } else if (typeof val === "boolean") {
       clean[cleanKey] = val;
     } else {
-      const strVal = String(val).trim().slice(0, 100);
+      const strVal = withoutPatternSource(String(val)).trim().slice(0, 100);
       clean[cleanKey] = strVal;
     }
   }
@@ -586,6 +587,21 @@ export const analyticsTools = {
   /** The Print button printed the PDF, the free preview or the whole chat. */
   pdfPrint(full: boolean, where?: PdfPlace) {
     trackEvent("pdf_print", { full, where });
+  },
+  /**
+   * The chat viewer: a search that has settled, and whether it found
+   * anything. Never what was searched for, nor how often it was found.
+   */
+  viewerSearch(found: boolean) {
+    trackEvent("chat_viewer_search", { outcome: found ? "found" : "nothing" });
+  },
+  /** A filter used: person, date, media, links, voice or documents. */
+  viewerFilter(mode: string) {
+    trackEvent("chat_viewer_filter", { mode });
+  },
+  /** A jump in the chat, and from what: next, previous, result, date, year. */
+  viewerJump(from: string) {
+    trackEvent("chat_viewer_jump", { from });
   },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
