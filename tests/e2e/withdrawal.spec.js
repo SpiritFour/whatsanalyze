@@ -262,5 +262,14 @@ test.describe("the terms for what is sold", () => {
     await expect(page.locator("#widerrufsformular + p + p")).toContainText(
       "sechs Jahre ab dem Ende des Kalenderjahres",
     );
+    // The purchase confirmations and both mails of a withdrawal are named.
+    for (const mail of [
+      "Abo-Bestätigung",
+      "Bestätigung eines PDF-Kaufs",
+      "Eingangsbestätigung eines Widerrufs",
+      "Mitteilung über den Widerruf an unser Postfach",
+    ]) {
+      await expect(page.locator("#e-mail + p")).toContainText(mail);
+    }
   });
 });

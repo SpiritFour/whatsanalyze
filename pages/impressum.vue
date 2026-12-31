@@ -1165,11 +1165,13 @@
             <h3 id="e-mail">E-Mail-Postfach und E-Mail-Versand</h3>
             <p>
               Unser Postfach (z. B. support@whatsanalyze.com) und den Versand
-              unserer E-Mails (Abo-Bestätigung, Code für die App-Freischaltung,
-              Erinnerung an die Wrapped-Analyse, Nachrichten aus dem
-              Kontaktformular) betreibt für uns der E-Mail-Anbieter Purelymail.
-              Dabei werden Ihre E-Mail-Adresse und der Inhalt der E-Mails auf
-              Servern von Purelymail in den USA verarbeitet und gespeichert.
+              unserer E-Mails (Abo-Bestätigung, Bestätigung eines PDF-Kaufs,
+              Eingangsbestätigung eines Widerrufs, Mitteilung über den Widerruf
+              an unser Postfach, Code für die App-Freischaltung, Erinnerung an
+              die Wrapped-Analyse, Nachrichten aus dem Kontaktformular) betreibt
+              für uns der E-Mail-Anbieter Purelymail. Dabei werden Ihre
+              E-Mail-Adresse und der Inhalt der E-Mails auf Servern von
+              Purelymail in den USA verarbeitet und gespeichert.
             </p>
             <h3>Verwendung von Google Analytics</h3>
             <p>
