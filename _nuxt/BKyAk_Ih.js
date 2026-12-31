@@ -1,0 +1,1 @@
+import{J as e,W as t,h as n}from"./CfdpfdXy.js";import{t as r}from"./CEk4rDSq.js";var i={};function a(r,i){return t(),n(`strong`,null,[e(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseStrong`});export{o as default};

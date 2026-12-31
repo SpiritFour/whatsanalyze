@@ -1,0 +1,1 @@
+import{W as e,p as t}from"./CfdpfdXy.js";import{t as n}from"./BeCdMDDC.js";var r={__name:`kakaotalk-chat-analyzer`,setup(r){return(r,i)=>(e(),t(n,{messenger:`kakaotalk`,"fallback-title":`KakaoTalk Chat Analyzer`}))}};export{r as default};
