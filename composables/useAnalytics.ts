@@ -239,7 +239,7 @@ const INTERNAL_KEY = "wa-internal";
 
 /**
  * Tags this device's events `traffic_type: internal`, which GA4's "Internal
- * traffic" data filter drops: our own demo and interview devices. `on`
+ * traffic" data filter drops: our own demo, interview and tester devices. `on`
  * true/false remembers the choice on the device, undefined reads it back.
  * Call it before the `config` that sends the first page_view.
  */

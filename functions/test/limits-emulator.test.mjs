@@ -8,6 +8,7 @@ import { emulator } from "./fixtures/warnings.mjs";
 
 // Firebase fills these from functions/.env.*; unset, a limit is 0.
 Object.assign(process.env, {
+  AI_DAILY_LIMIT: "10",
   AI_GLOBAL_DAILY_LIMIT: "500",
   AI_PREVIEW_PER_IP: "2",
   AI_PREVIEW_DAILY_LIMIT: "600",
@@ -17,11 +18,13 @@ const require = createRequire(import.meta.url);
 const { db } = require("../lib/firebase");
 const { takeToday, returnToday, today } = require("../lib/ai/dailyCount");
 const {
+  dailyLimit,
   spendAllowance,
   returnAllowance,
   takeFree,
   returnFree,
 } = require("../lib/ai/analyzeChatAi");
+const { notCounted, resolveCaller } = require("../lib/ai/credentials");
 const { lookupSubscription } = require("../lib/stripe/verifySubscription");
 
 const local = (name, fn) => test(name, { skip: !emulator }, fn);
@@ -133,6 +136,34 @@ local(
     }
   },
 );
+
+local("testers and the demo account aren't counted as customers", async () => {
+  const email = "login@example.com";
+  for (const [prefix, fields, counted, limit] of [
+    ["sub_", {}, true, 10],
+    ["demo-", { internal: true }, false, 1000],
+    // By the id alone, so a new login can't miss a field for it.
+    ["tester-", {}, false, 10],
+    ["tester-", { tester: true, daysFromFirstUse: 14 }, false, 10],
+  ]) {
+    const subscriptionId = prefix + randomUUID();
+    await db
+      .collection("subscriptions")
+      .doc(randomUUID())
+      .set({
+        email,
+        subscriptionId,
+        ...(fields.daysFromFirstUse
+          ? {}
+          : { expiresAt: new Date(Date.now() + 86_400_000) }),
+        ...fields,
+      });
+    const caller = await resolveCaller({ email, subscriptionId });
+    assert.equal(notCounted(caller), !counted, prefix);
+    assert.equal(dailyLimit(caller), limit, prefix);
+  }
+  assert.equal(notCounted({ kind: "preview" }), false);
+});
 
 local("nobody can queue reminder mails from outside", async () => {
   const res = await fetch(
