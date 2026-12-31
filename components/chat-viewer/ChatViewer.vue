@@ -710,6 +710,9 @@ onBeforeUnmount(() => {
 }
 
 .chat-viewer__panel {
+  /* On a short phone it scrolls rather than push the rest out. */
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -802,6 +805,7 @@ onBeforeUnmount(() => {
 }
 
 .chat-viewer__done {
+  flex: none;
   align-self: flex-start;
   min-height: 42px;
   padding: 0 1.1rem;
