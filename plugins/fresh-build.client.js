@@ -48,7 +48,14 @@ export default defineNuxtPlugin((nuxtApp) => {
   });
 
   const hasWork = () => {
-    if (used || sharedChat.value || document.querySelector("dialog[open]")) {
+    if (
+      used ||
+      sharedChat.value ||
+      // Taken out of the address by linkLogin (utils/subscription.ts).
+      window.__waLinkLogin ||
+      history.state?.linkLogin ||
+      document.querySelector("dialog[open]")
+    ) {
       return true;
     }
     try {

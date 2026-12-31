@@ -6,6 +6,7 @@
 const {
   activeSubscription,
   expect,
+  gaEvents,
   stubCallable,
   stubCallableFailure,
   test,
@@ -123,6 +124,82 @@ test.describe("verifying a Stripe subscription", () => {
     );
 
     await expect(page.getByText(/subscription has expired/i)).toBeInViewport();
+  });
+
+  // GA4 and Sentry read the page's address, so what logs a customer in must
+  // be gone from it before either of them, or the router, sees it.
+  test("takes the login out of the address, and logs in with it @ios", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(
+      page,
+      "verifySubscription",
+      activeSubscription(),
+    );
+    // Every address the page itself ever sets.
+    await page.addInitScript(() => {
+      window.addresses = [];
+      for (const method of ["pushState", "replaceState"]) {
+        const original = history[method];
+        history[method] = function (...args) {
+          original.apply(this, args);
+          window.addresses.push(location.href);
+        };
+      }
+    });
+
+    await page.goto(
+      "/subscribe?utm_source=mail&gclid=g1&token=sub_test123&email=a%2Bb@example.com",
+    );
+    await expect(
+      page.getByRole("heading", { name: /your subscription is active/i }),
+    ).toBeVisible();
+    expect(calls[0].postDataJSON().data).toMatchObject({
+      email: "a+b@example.com",
+      subscriptionId: "sub_test123",
+    });
+    const addresses = await page.evaluate(() => window.addresses);
+    expect(addresses.length).toBeGreaterThan(0);
+    for (const address of [...addresses, page.url()]) {
+      expect(address).not.toMatch(/token|email|sub_test123|example\.com/);
+    }
+    expect(page.url()).toContain("utm_source=mail&gclid=g1");
+
+    // The next page's referrer is this address.
+    await page.evaluate(() => location.assign("/about/"));
+    await page.waitForURL(/about/);
+    expect(await page.evaluate(() => document.referrer)).not.toMatch(
+      /token|email/,
+    );
+  });
+
+  test("tries a login link again after a reload", async ({ page }) => {
+    const calls = await stubCallable(page, "verifySubscription", {
+      isValid: false,
+      message: "Subscription has expired",
+    });
+    await page.goto("/subscribe?email=a@example.com&token=sub_expired123");
+    await expect(page.getByText(/subscription has expired/i)).toBeVisible();
+
+    await page.reload();
+    await expect.poll(() => calls.length).toBe(2);
+    expect(calls[1].postDataJSON()).toEqual(calls[0].postDataJSON());
+  });
+
+  test("does not send the subscription id with the portal's event", async ({
+    page,
+  }) => {
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    // On the page itself, so its events can still be read.
+    await stubCallable(page, "createCustomerPortal", { url: "#portal" });
+    await page.goto("/subscribe?email=a@example.com&token=sub_test123");
+    await page.getByRole("button", { name: /manage/i }).click();
+    await page.waitForURL(/#portal/);
+    const events = await gaEvents(page);
+    expect(
+      events.find(({ name }) => name === "customer_portal_opened").params,
+    ).toMatchObject({ subscription_id: "known" });
+    expect(JSON.stringify(events)).not.toMatch(/sub_test123|example\.com/);
   });
 
   // The session id is the proof of payment: a reload or a shared link would
