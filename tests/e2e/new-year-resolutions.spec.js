@@ -159,16 +159,47 @@ test.describe("New Year's resolutions", () => {
     ).toBeVisible();
   });
 
-  test("leads the results' AI questions for the reader's own chat", async ({
+  test("closes the results' AI questions, marked Pro, for the reader's own chat @mobile", async ({
     page,
   }) => {
     test.skip(!newYearSeason(), "only from 20 December to 15 January");
     await page.goto("/");
+    await expect(
+      page.getByTestId("home-feature-newyear").getByTestId("pro-badge"),
+    ).toBeVisible();
     await analyzeChat(page);
-    const first = page.locator("#ask-ai").getByRole("link").first();
-    await expect(first).toHaveText(QUESTION);
-    await first.click();
+    const questions = page.locator("#ask-ai").getByRole("link");
+    // The only one that needs Pro, after the free ones; read out with it.
+    await expect(questions.getByTestId("pro-badge")).toHaveCount(1);
+    await expect(questions.last()).toHaveAccessibleName(`${QUESTION} Pro`);
+    await questions.last().click();
     await expect(page).toHaveURL(/\?ai=newyear/);
+  });
+
+  test("a subscriber sees no Pro badge", async ({ page }) => {
+    test.skip(!newYearSeason(), "only from 20 December to 15 January");
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "subscription",
+        JSON.stringify({
+          subscription: {
+            email: "test@example.com",
+            subscriptionId: "sub_test123",
+            expiresAt: "2099-01-01T00:00:00.000Z",
+          },
+          isVerified: true,
+        }),
+      ),
+    );
+    await page.goto("/");
+    await expect(page.getByTestId("header-subscription-active")).toBeVisible();
+    await expect(page.getByTestId("home-feature-newyear")).toBeVisible();
+    await expect(page.getByTestId("pro-badge")).toHaveCount(0);
+    await analyzeChat(page);
+    await expect(page.locator("#ask-ai").getByRole("link").last()).toHaveText(
+      QUESTION,
+    );
+    await expect(page.getByTestId("pro-badge")).toHaveCount(0);
   });
 
   test("leads the AI page's questions while it is in season", async ({
