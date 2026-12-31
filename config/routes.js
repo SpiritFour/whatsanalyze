@@ -55,6 +55,7 @@ export const localizedPages = [
   "tools/losing-interest",
   "tools/word-counter",
   "tools/chat-heatmap",
+  "tools/chat-viewer",
   "tools/what-to-reply",
   "tools/whatsapp-to-pdf",
   "tools/voice-message-transcription",
