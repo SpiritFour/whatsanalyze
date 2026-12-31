@@ -276,10 +276,8 @@ export default defineNuxtConfig({
       // slide on one screen. `false` brings the earlier last slide back.
       wrappedAi: true,
       // "Play it through" in the AI coach (components/ai/AiCoach.vue), for
-      // Ultra. `false`: nobody sees it. A merge puts the site live before the
-      // functions, so turn it on in a PR of its own, once the functions that
-      // know it are deployed (coachChatAi's kind "play").
-      coachPlay: false,
+      // Ultra. `false`: nobody sees it.
+      coachPlay: true,
       stripeOneTimePriceId: local
         ? "price_1UEjOz74KJ57kF2wXRhOyf05"
         : "price_1UEjQ4L4rDqbYflo33cJS7RR",
