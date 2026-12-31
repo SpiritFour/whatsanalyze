@@ -490,7 +490,8 @@ export default {
     docCard1Title: "依時間順序",
     docCard1Text: "訊息會完全依照發生的先後順序排列，從第一天到最後一天。",
     docCard2Title: "每則訊息都有發送者與時間",
-    docCard2Text: "每一筆都有編號、標明發送者，並精確到秒的時間戳記。",
+    docCard2Text:
+      "每一筆都有編號並標明發送者，日期和時間與你的匯出檔完全一致。",
     docCard3Title: "適合列印的 A4 頁面",
     docCard3Text: "分頁的 PDF，方便列印、歸檔，並在聆訊時引用。",
     docCard4Title: "可用 SHA-256 驗證",
@@ -811,6 +812,10 @@ export default {
     disclaimer:
       "WhatsAnalyze 並非移民顧問或律師事務所。各國和個案的要求不同 — 請務必與你的律師或相關機關確認。",
   },
+  wrappedVideo: {
+    label: "家庭群組聊天大獎：Ben 主持，奶奶憑兩人的 WhatsApp Wrapped 得獎",
+    note: "AI 生成影片（英語配音、中文字幕）。奶奶和 Ben 並非真人，他們的聊天也是虛構的。",
+  },
   wrappedAiTeaser: {
     landingLead:
       "想要的不只是數字嗎？AI 會讀取同一段聊天，告訴你誰比較用心、整體氛圍如何，以及哪些話題一再出現。",
@@ -922,7 +927,7 @@ export default {
   },
   pdfStyleCourtHint:
     "樸素的黑白逐字稿，附帶完整性雜湊、附件索引與簽名頁，專為法院與主管機關設計。",
-  pdfStyleCourtFeature1: "附有精確時間戳記的編號行（YYYY-MM-DD HH:mm:ss）",
+  pdfStyleCourtFeature1: "附有精確時間戳記的編號行",
   pdfStyleCourtFeature2: "封面頁上附有匯出檔的 SHA-256 指紋",
   pdfStyleCourtFeature3: "附件索引列出每個附件及其各自的雜湊值",
   pdfStyleCourtFeature4: "裝訂邊、「第 X 頁，共 Y 頁」頁碼與簽名區塊",
@@ -1025,7 +1030,44 @@ export default {
   says: "說",
   about: "關於我們",
   impressumLanguageNote:
-    "依德國法律規定，以下的版權聲明與隱私權政策以德文具有法律效力的原文為準。服務條款則為英文。",
+    "法律聲明、購買與訂閱條款、撤銷權說明與隱私權政策，均以具有法律效力的德文原文為準。購買條款與撤銷權說明的德文之後附有英文翻譯。其餘服務條款為英文。",
+  withdrawal: {
+    button: "在此撤銷合約",
+    title: "撤銷合約",
+    metaDescription:
+      "買了 Pro、Ultra 或 PDF 後改變主意了嗎？14 天內可以在線上撤銷合約，我們會以電子郵件寄出收件確認。",
+    intro:
+      "購買後 14 天內可以撤銷，不需要說明理由。填寫表單並確認後，你會立即收到電子郵件的收件確認。",
+    nameLabel: "你的姓名",
+    emailLabel: "接收確認信的電子郵件",
+    emailHint: "最好是付款時使用的地址，方便我們找到你的購買紀錄。",
+    purchaseLabel: "你購買了什麼？",
+    pdf: "PDF 匯出",
+    pdfNote:
+      "如果你在付款前同意立即提供 PDF，撤銷權就在當時終止了。你仍然可以送出表單：每一件我們都會確認。",
+    referenceLabel: "訂閱編號或購買日期（選填）",
+    referenceHint: "編號以「sub_」開頭，可在確認信中找到。",
+    next: "繼續",
+    reviewTitle: "檢查並確認",
+    change: "修改內容",
+    confirm: "確認撤銷",
+    sending: "傳送中…",
+    doneTitle: "我們已收到你的撤銷通知",
+    doneText: "收到時間：{time}。我們會將收件確認寄到 {email}。",
+    doneNext:
+      "我們會確認你的購買紀錄，並以電子郵件回覆。如有應退款項，會在 14 天內退回你原本的付款方式。",
+    error:
+      "傳送失敗。請再試一次，或將撤銷通知以電子郵件寄到 {email}，效力相同。",
+    cancelNote:
+      "只想停止下一次扣款嗎？那就取消訂閱。在已付費的期間結束前，你仍可繼續使用。",
+    cancelLink: "前往你的訂閱",
+    infoLink: "閱讀撤銷權說明",
+  },
+  checkoutConsent: {
+    missing: "請勾選此方塊以繼續。",
+    withdrawalInfo: "撤銷權說明",
+    terms: "購買條款",
+  },
   aboutPoints:
     "我們是一群<b>大學朋友</b>。我們最近都離開了 WhatsApp，想分析我們的聊天這些年來是如何變化的。<br /> <br /> 身為<b>資訊工程系學生</b>，我們有點偏執，總覺得自己能把每件事做得更好，因此我們自然想自己打造解決方案，讓<b>任何個人資料</b>都不會被分享或公開。",
   exampleGraphSubtitle1: "John 和 Jane 可能在下午傳最多訊息……",
@@ -1258,6 +1300,9 @@ export default {
     toolHeatmapTitle: "聊天高峰時段與熱度圖",
     toolHeatmapText:
       "分析 24 小時內聊天活動的高峰時段，比較白天與夜間的對話模式。",
+    toolViewerTitle: "聊天檢視器與搜尋",
+    toolViewerText:
+      "開啟匯出的聊天，像在 App 裡一樣閱讀。可以搜尋、依人物或日期篩選，並跳到任何一天。",
     openTool: "開啟工具",
     comingSoon: "即將推出",
     sectionPillarsEyebrow: "隱私優先的設計",
@@ -1510,6 +1555,7 @@ export default {
     aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
+      viewer: "開啟並閱讀你的 {messenger} 聊天",
       beforeSwitch: "換到 Signal 之前，先把 {messenger} 聊天存成 PDF",
       voice: "把你的 {messenger} 語音訊息轉成文字",
       ai: "取得你的 {messenger} AI 聊天報告",
@@ -1528,6 +1574,7 @@ export default {
       newYear: "在你的 {messenger} 聊天中找出新年新希望",
     },
     ctas: {
+      viewer: "開啟我的聊天",
       beforeSwitch: "將聊天存成 PDF",
       voice: "轉錄我的語音訊息",
       ai: "用 AI 分析聊天",
@@ -2051,6 +2098,18 @@ export default {
     coach_reply: "幫我回覆",
     coachPlaceholder_ask: "例如：為什麼我們的爭吵總是越來越激烈？",
     coachPlaceholder_reply: "貼上你想傳送的訊息……",
+    coach_play: "預演對話",
+    coachPlaceholder_play: "例如：我明天想說，我覺得自己不被重視。",
+    coachPlayIntro:
+      "寫下你打算說的話。AI 會看對方在這段聊天中對類似的事有什麼反應，告訴你可能會發生什麼。它無法完全確定。",
+    coachPlayGateTitle: "開口之前，先預演一次對話",
+    coachPlayGateText:
+      "寫下你打算說的話，我們最強大的 AI 會根據對方在這段聊天中過去的反應，告訴你對方可能怎麼回應，以及怎麼說比較容易被接受。這是 Ultra 的功能。",
+    coachNotePlay: "使用我們最強大的 AI 模型，每天可用幾次。",
+    coachNotePlayLeft: "使用我們最強大的 AI 模型。今天還剩 {n} 次。",
+    error_play_daily_limit:
+      "你今天的預演對話次數已用完。明天可以再用，在那之前仍可繼續提問。",
+    error_play_cap: "今天的預演對話次數已被大家用完。請明天再試。",
     coachSend: "傳送",
     coachThinking: "正在思考你的聊天內容……",
     coachNoteLocal: "在你的裝置上執行，並會記住最近幾則訊息。",
@@ -2216,8 +2275,8 @@ export default {
     methodologyEyebrow: "方法與精確度",
     methodologyTitle: "沉寂與輪流發言如何計算",
     methodologyText:
-      "與 WhatsApp 基本的上線狀態不同，匯出的聊天紀錄能提供精確到毫秒的對話歷史。",
-    methodCard1Title: "精確到毫秒的沉默計算",
+      "與 WhatsApp 基本的上線狀態不同，匯出的聊天紀錄能提供精確到分鐘的對話歷史。",
+    methodCard1Title: "精確到分鐘的沉默計算",
     methodCard1Text:
       "沉默時間從最後一則訊息的時間戳記開始，精確計算到分鐘，藉此區分正在進行的互動與歷史上的沉寂。",
     methodCard2Title: "輪流發言的回覆延遲",
@@ -2981,4 +3040,74 @@ export default {
   pageNameMessages: "WhatsApp 訊息與行數統計",
   pageNameWords: "WhatsApp 字數與詞彙統計",
   pageNameHeatmap: "WhatsApp 聊天高峰時段與 24 小時熱度圖",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp 聊天檢視器：開啟、閱讀並搜尋匯出的聊天",
+    seoDescription:
+      "開啟匯出的 WhatsApp 聊天（.txt 或 .zip），像在 App 裡一樣閱讀。搜尋所有訊息，依人物或日期篩選。免費，全在你的裝置上處理。",
+    heroTitle: "開啟並閱讀匯出的 WhatsApp 聊天",
+    heroSubtitle:
+      "放上 .txt 或 .zip 檔案。像在 App 裡一樣閱讀、搜尋，並跳到任何一天。",
+    chatLabel: "這個聊天的訊息",
+    search: "搜尋這個聊天",
+    clearSearch: "清除搜尋",
+    searching: "搜尋中…",
+    hits: "第 {current} 個，共 {total} 個",
+    noHits: "沒有符合的結果",
+    next: "下一個結果",
+    previous: "上一個結果",
+    showList: "顯示清單",
+    hideList: "隱藏清單",
+    results: "搜尋結果",
+    filter: "篩選",
+    person: "人物",
+    everyone: "所有人",
+    from: "從",
+    to: "到",
+    media: "照片和影片",
+    links: "連結",
+    voice: "語音訊息",
+    documents: "文件",
+    show: "顯示訊息",
+    clearFilters: "清除篩選",
+    jump: "跳到日期",
+    count: "{count} 則訊息",
+    countFiltered: "{total} 則訊息中的 {count} 則",
+    wholeChat: "整個聊天匯出為",
+    pdf: "PDF",
+    court: "法庭用",
+    nothing: "沒有包含「{query}」的訊息",
+    nothingFiltered: "沒有符合這些篩選條件的訊息",
+    filtersOn: "只搜尋了篩選後的訊息。",
+    voiceNotSearched:
+      "有 1 則語音訊息沒有搜尋：只能搜尋文字。 | 有 {n} 則語音訊息沒有搜尋：只能搜尋文字。",
+    featuresTitle: "你可以做什麼",
+    feature1Title: "像在 App 裡一樣閱讀",
+    feature1Text:
+      "訊息以對話泡泡顯示，並標出日期。如果匯出時包含媒體，也能看到照片和語音訊息。",
+    feature2Title: "找到那則訊息",
+    feature2Text:
+      "每個結果都會標示出來，並連同傳送者和日期列在清單中。點一下就能跳過去。",
+    feature3Title: "縮小範圍",
+    feature3Text:
+      "只顯示某個人、某段時間，或只顯示照片、連結、語音訊息或文件。",
+    faqTitle: "關於開啟聊天的問題",
+    faq1Q: "如何開啟 WhatsApp 聊天的 .txt 檔案？",
+    faq1A: "在上方選擇 .txt 檔案，或 WhatsApp 儲存的 .zip 檔案。不需要解壓縮。",
+    faq2Q: "可以看到照片和語音訊息嗎？",
+    faq2A:
+      "可以，只要匯出聊天時包含媒體。請選擇 .zip 檔案，照片和語音訊息都在裡面。不含媒體的匯出檔只有文字。",
+    faq3Q: "我的聊天會上傳嗎？",
+    faq3A:
+      "不會。檔案在你的瀏覽器中讀取。聊天只儲存在這部裝置上，方便你再次開啟，你也可以隨時刪除。",
+    faq4Q: "只能開啟 WhatsApp 聊天嗎？",
+    faq4A:
+      "不是。也能開啟從 Signal、Telegram、Messenger、Instagram、LINE 和 KakaoTalk 匯出的檔案。",
+    guideLink: "如何匯出 WhatsApp 聊天",
+    ctaTitle: "找到你要找的訊息",
+    ctaButton: "開啟我的聊天",
+    ctaNote: "100% 私密 · 零伺服器上傳 · 無須註冊",
+    disclaimer:
+      "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關聯，也未獲其認可或贊助。",
+  },
 };

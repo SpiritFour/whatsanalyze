@@ -16,6 +16,7 @@ const {
   stubCallable,
   stubStripeCheckout,
   test,
+  tickConsent,
 } = require("./fixtures");
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
 
@@ -25,6 +26,7 @@ const startOneTimeCheckout = async (page) => {
     .getByRole("button", { name: "Download full chat PDF" })
     .first()
     .click();
+  await tickConsent(page);
   await page.getByRole("button", { name: "Buy Now" }).click();
   await page.waitForURL("https://checkout.stripe.test/**");
 };
@@ -86,6 +88,7 @@ test.describe("buying the full PDF once", () => {
       .first()
       .click();
     await expect(page.getByText("Unlock the full PDF")).toBeVisible();
+    await tickConsent(page);
     await page.getByRole("button", { name: /Buy Now \(€7\.99\)/i }).click();
 
     await expect(page).toHaveURL(STRIPE_CHECKOUT);
@@ -203,6 +206,40 @@ test.describe("buying the full PDF once", () => {
       /^WhatsAnalyze Court Transcript.*\.pdf$/,
     );
     await expect(page).toHaveURL(/\/tools\/court-evidence\/?$/);
+  });
+
+  test.describe("a KakaoTalk chat bought before its seconds were read", () => {
+    // Fingerprints hold local times.
+    test.use({ timezoneId: "Europe/Berlin" });
+
+    const upload = (page, lastTime) =>
+      page.locator("#dropzone-slot input[type=file]").setInputFiles({
+        name: "KakaoTalk_Chat.csv",
+        mimeType: "text/csv",
+        buffer: Buffer.from(
+          `Date,User,Message\n2026-03-14 06:49:07,"Alice","hi"\n2026-03-14 ${lastTime},"Bob","hey"`,
+        ),
+      });
+
+    test("is still unlocked, and no other one is", async ({ page }) => {
+      await page.addInitScript(() =>
+        sessionStorage.setItem(
+          "whatsanalyze_one_time_purchase",
+          // As in utils/chatFingerprint.spec.js
+          JSON.stringify({ sessionId: "cs_test", chatFingerprint: "tf4k0g" }),
+        ),
+      );
+      await page.goto("/tools/court-evidence");
+      await upload(page, "06:50:41");
+      await expect(page.locator("#payButton")).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /^Download now$/i }),
+      ).toBeVisible();
+
+      await page.goto("/tools/court-evidence");
+      await upload(page, "06:55:41");
+      await expectPaywall(page);
+    });
   });
 
   test("hands the GA identifiers to checkout, so the sale can be attributed", async ({

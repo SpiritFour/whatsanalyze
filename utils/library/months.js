@@ -39,6 +39,8 @@ export function toStored(message, index) {
     message: message.message,
     absolute_id: message.absolute_id ?? index,
   };
+  if (typeof message.hasSeconds === "boolean")
+    stored.hasSeconds = message.hasSeconds;
   const [first, ...rest] = messageAttachments(message);
   if (first) stored.attachment = { fileName: first.fileName };
   if (rest.length)

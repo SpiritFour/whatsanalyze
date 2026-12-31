@@ -159,6 +159,9 @@ const onlyChat = async (chats) => (chats.length === 1 ? chats[0] : null);
  *   quote, label and file name built from it;
  * - system messages are marked, so the encryption notice is not read as the
  *   first thing a participant said;
+ * - `hasSeconds` says whether the export has the message's time to the second
+ *   (Signal, Telegram and Meta always do). A date alone can't: ":00" is also
+ *   what a missing second is filled in with;
  * - `absolute_id` records the original order, which transformChatData sorts
  *   back to after grouping.
  *
@@ -219,6 +222,7 @@ export async function importChatText(text, options = {}) {
     ...(title ? { title } : {}),
     ...(isGroup !== undefined ? { isGroup } : {}),
     messages: messages.map((message, index) => ({
+      ...(textExport || messenger === "whatsapp" ? {} : { hasSeconds: true }),
       ...message,
       // The export's last line break is no part of its last message.
       message:
@@ -251,6 +255,7 @@ export async function importMetaArchive(files, options = {}) {
     ...details,
     messages: messages.map((message, absolute_id) => ({
       ...message,
+      hasSeconds: true,
       absolute_id,
     })),
   };

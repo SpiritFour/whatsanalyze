@@ -42,6 +42,7 @@
               : t("chooseSubscription")
           }}
         </button>
+        <PurchaseLinks class="justify-center text-gray-300" />
         <button
           class="w-full inline-flex items-center justify-center rounded-xl border border-gray-700 px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 transition"
           type="button"
@@ -101,6 +102,7 @@
 <script lang="ts" setup>
 import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import PurchaseLinks from "~/components/PurchaseLinks.vue";
 import {
   fetchWrappedCheckoutUrl,
   goToCheckout,

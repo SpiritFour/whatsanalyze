@@ -512,7 +512,7 @@ export default {
       "메시지가 첫날부터 마지막 날까지 실제로 일어난 순서대로 나와요.",
     docCard2Title: "모든 메시지의 발신자와 시간",
     docCard2Text:
-      "각 항목에 번호가 붙고, 발신자가 표시되며, 초 단위까지 시간이 기록돼요.",
+      "각 항목에 번호가 붙고, 발신자가 표시되며, 날짜와 시간은 내보낸 파일에 있는 그대로 기록돼요.",
     docCard3Title: "인쇄용 A4 페이지",
     docCard3Text:
       "쪽 번호가 매겨진 PDF라서 인쇄, 보관, 심리에서 참조하기 쉬워요.",
@@ -856,6 +856,11 @@ export default {
     disclaimer:
       "WhatsAnalyze는 이민 상담 기관이나 법률 사무소가 아니에요. 요건은 나라와 사건마다 다르므로, 항상 변호사나 관련 당국에 확인하세요.",
   },
+  wrappedVideo: {
+    label:
+      "가족 단톡방 시상식: 벤이 진행하고 할머니가 둘의 WhatsApp Wrapped로 상을 받아요",
+    note: "AI로 만든 영상이에요(영어 음성, 한국어 자막). 할머니와 벤은 실존 인물이 아니고, 채팅도 지어낸 거예요.",
+  },
   wrappedAiTeaser: {
     landingLead:
       "숫자 이상이 필요하신가요? AI가 같은 채팅을 읽고 누가 더 노력하는지, 분위기가 어떤지, 자꾸 나오는 이야기가 무엇인지 알려 드려요.",
@@ -979,8 +984,7 @@ export default {
   },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
-  pdfStyleCourtFeature1:
-    "정확한 타임스탬프(YYYY-MM-DD HH:mm:ss)가 있는 번호 매긴 줄",
+  pdfStyleCourtFeature1: "정확한 타임스탬프가 있는 번호 매긴 줄",
   pdfStyleCourtFeature2: "표지에 있는 내보내기 파일의 SHA-256 지문",
   pdfStyleCourtFeature3: "각 첨부 파일과 해당 해시를 나열한 증거 목록",
   pdfStyleCourtFeature4: "제본 여백, “Page X of Y” 및 서명란",
@@ -1084,7 +1088,44 @@ export default {
   says: "말했어요",
   about: "소개",
   impressumLanguageNote:
-    "아래의 법적 고지와 개인정보 처리방침은 독일 법에 따라 법적 효력을 가진 독일어 원문이에요. 이용 약관은 영어로 제공돼요.",
+    "법적 고지, 구매 및 구독 조건, 철회 안내, 개인정보 처리방침은 법적 효력을 가진 독일어 원문이에요. 구매 조건과 철회 안내는 독일어 뒤에 영어 번역이 있어요. 그 밖의 이용 약관은 영어로 제공돼요.",
+  withdrawal: {
+    button: "계약 철회하기",
+    title: "계약 철회",
+    metaDescription:
+      "Pro, Ultra 또는 PDF를 구매한 뒤 마음이 바뀌었나요? 14일 이내에 온라인으로 계약을 철회하세요. 접수 확인 메일을 보내드려요.",
+    intro:
+      "구매 후 14일 이내에는 이유를 밝히지 않고 철회할 수 있어요. 양식을 작성하고 확정하세요. 접수 확인 메일을 바로 보내드려요.",
+    nameLabel: "이름",
+    emailLabel: "접수 확인을 받을 이메일 주소",
+    emailHint: "결제할 때 쓴 주소면 구매 내역을 바로 찾을 수 있어요.",
+    purchaseLabel: "무엇을 구매했나요?",
+    pdf: "PDF 내보내기",
+    pdfNote:
+      "결제 전에 PDF가 바로 제공되는 데 동의했다면 철회권은 그때 사라졌어요. 그래도 양식은 보낼 수 있어요. 한 건씩 확인할게요.",
+    referenceLabel: "구독 ID 또는 구매일(선택)",
+    referenceHint: "ID는 “sub_”로 시작하고 확인 메일에 있어요.",
+    next: "계속",
+    reviewTitle: "확인하고 확정하기",
+    change: "수정하기",
+    confirm: "철회 확정하기",
+    sending: "보내는 중...",
+    doneTitle: "계약 철회가 접수되었어요",
+    doneText: "접수 시각: {time}. {email} 주소로 접수 확인 메일을 보내드려요.",
+    doneNext:
+      "구매 내역을 확인한 뒤 이메일로 답변드릴게요. 환불 금액이 있으면 결제하신 수단으로 14일 이내에 돌려드려요.",
+    error:
+      "전송하지 못했어요. 다시 시도하거나 {email} 주소로 철회 의사를 메일로 보내주세요. 효력은 같아요.",
+    cancelNote:
+      "다음 결제만 막고 싶나요? 그렇다면 구독을 해지하세요. 결제한 기간이 끝날 때까지 이용할 수 있어요.",
+    cancelLink: "내 구독으로 이동",
+    infoLink: "철회 안내 읽기",
+  },
+  checkoutConsent: {
+    missing: "계속하려면 이 칸에 체크해 주세요.",
+    withdrawalInfo: "철회 안내",
+    terms: "구매 조건",
+  },
   aboutPoints:
     "저희는 <b>대학 친구들</b>로 이루어진 팀이에요. 최근에 모두 WhatsApp을 떠났고, 그동안 우리 대화가 어떻게 변해 왔는지 분석하고 싶었어요. <br /> <br /> <b>컴퓨터공학 전공자</b>로서 저희는 늘 조심스럽고, 무엇이든 더 잘 만들 수 있다고 생각하는 편이에요. 그래서 자연스럽게 직접 해결책을 만들고 싶었어요. 여기서는 <b>개인 데이터</b>가 공유되거나 공개되지 않아요.",
   exampleGraphSubtitle1:
@@ -1329,6 +1370,9 @@ export default {
     toolHeatmapTitle: "채팅 피크 시간 및 히트맵",
     toolHeatmapText:
       "24시간 동안 대화가 언제 가장 활발한지 분석하세요. 낮과 밤의 대화 패턴을 비교해 보세요.",
+    toolViewerTitle: "채팅 뷰어 및 검색",
+    toolViewerText:
+      "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",
@@ -1593,6 +1637,7 @@ export default {
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      viewer: "{messenger} 채팅 열어서 읽기",
       beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
       voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
@@ -1611,6 +1656,7 @@ export default {
       newYear: "{messenger} 대화에서 새해 다짐 찾기",
     },
     ctas: {
+      viewer: "내 채팅 열기",
       beforeSwitch: "채팅을 PDF로 저장",
       voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
@@ -2167,6 +2213,20 @@ export default {
     coach_reply: "답장 도와주기",
     coachPlaceholder_ask: "예: 우리 말다툼은 왜 항상 격해질까요?",
     coachPlaceholder_reply: "보내고 싶은 메시지를 붙여 넣으세요…",
+    coach_play: "대화 미리 해보기",
+    coachPlaceholder_play:
+      "예: 내일 내가 우선순위가 아닌 것 같다고 말하고 싶어요.",
+    coachPlayIntro:
+      "하려는 말을 적어 주세요. AI가 이 채팅에서 상대가 비슷한 말에 어떻게 반응했는지 보고, 어떤 반응이 나올 수 있는지 알려 드려요. 확실히 알 수는 없어요.",
+    coachPlayGateTitle: "대화하기 전에 미리 해보세요",
+    coachPlayGateText:
+      "하려는 말을 적으면 가장 뛰어난 AI가 이 채팅에서 상대가 보인 반응을 바탕으로 어떻게 반응할 수 있는지, 어떻게 말하면 더 잘 전해질지 알려 드려요. Ultra에 포함됩니다.",
+    coachNotePlay: "가장 뛰어난 AI 모델을 사용해요. 하루에 몇 번 쓸 수 있어요.",
+    coachNotePlayLeft: "가장 뛰어난 AI 모델을 사용해요. 오늘 남은 횟수: {n}회.",
+    error_play_daily_limit:
+      "오늘의 대화 미리 해보기를 모두 사용했어요. 내일 다시 쓸 수 있고, 그동안 질문은 계속할 수 있어요.",
+    error_play_cap:
+      "오늘은 대화 미리 해보기가 모두 소진됐어요. 내일 다시 시도해 주세요.",
     coachSend: "보내기",
     coachThinking: "채팅 내용을 생각하는 중이에요…",
     coachNoteLocal: "기기에서 실행되며 최근 몇 개의 메시지를 기억해요.",
@@ -2343,8 +2403,8 @@ export default {
     methodologyEyebrow: "분석 방법과 정밀도",
     methodologyTitle: "비활동과 주고받기는 이렇게 측정해요",
     methodologyText:
-      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 밀리초 단위까지 정확한 대화 이력이 담겨 있어요.",
-    methodCard1Title: "밀리초 단위의 정확한 침묵 측정",
+      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 분 단위까지 정확한 대화 이력이 담겨 있어요.",
+    methodCard1Title: "분 단위의 정확한 침묵 측정",
     methodCard1Text:
       "마지막 메시지의 시간을 기준으로 분 단위까지 경과 시간을 계산해서, 활발한 주고받기와 과거의 휴면 구간을 구분해요.",
     methodCard2Title: "주고받기 응답 지연 시간",
@@ -3136,4 +3196,75 @@ export default {
   pageNameMessages: "WhatsApp 메시지 & 줄 수 카운터",
   pageNameWords: "WhatsApp 단어 & 어휘 카운터",
   pageNameHeatmap: "WhatsApp 대화 피크 시간 & 24시간 히트맵",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp 채팅 뷰어: 내보낸 채팅 열기, 읽기, 검색",
+    seoDescription:
+      "내보낸 WhatsApp 채팅(.txt 또는 .zip)을 열어 앱에서처럼 읽어 보세요. 모든 메시지를 검색하고 사람이나 날짜로 필터링할 수 있어요. 무료이며 기기에서 처리돼요.",
+    heroTitle: "내보낸 WhatsApp 채팅 열어서 읽기",
+    heroSubtitle:
+      ".txt 또는 .zip 파일을 놓으세요. 앱에서처럼 읽고, 검색하고, 원하는 날짜로 이동할 수 있어요.",
+    chatLabel: "이 채팅의 메시지",
+    search: "채팅 검색",
+    clearSearch: "검색어 지우기",
+    searching: "검색 중…",
+    hits: "{total}개 중 {current}번째",
+    noHits: "결과 없음",
+    next: "다음 결과",
+    previous: "이전 결과",
+    showList: "목록 보기",
+    hideList: "목록 닫기",
+    results: "검색 결과",
+    filter: "필터",
+    person: "사람",
+    everyone: "모두",
+    from: "시작일",
+    to: "종료일",
+    media: "사진 및 동영상",
+    links: "링크",
+    voice: "음성 메시지",
+    documents: "문서",
+    show: "메시지 보기",
+    clearFilters: "필터 지우기",
+    jump: "날짜로 이동",
+    count: "메시지 {count}개",
+    countFiltered: "메시지 {total}개 중 {count}개",
+    wholeChat: "전체 채팅을",
+    pdf: "PDF로",
+    court: "법원 제출용으로",
+    nothing: "“{query}”이(가) 포함된 메시지가 없어요",
+    nothingFiltered: "이 필터에 맞는 메시지가 없어요",
+    filtersOn: "필터링된 메시지만 검색했어요.",
+    voiceNotSearched:
+      "음성 메시지 1개는 검색하지 않았어요. 텍스트만 검색할 수 있어요. | 음성 메시지 {n}개는 검색하지 않았어요. 텍스트만 검색할 수 있어요.",
+    featuresTitle: "할 수 있는 일",
+    feature1Title: "앱에서처럼 읽기",
+    feature1Text:
+      "메시지가 말풍선으로, 날짜별로 표시돼요. 미디어를 포함해 내보냈다면 사진과 음성 메시지도 볼 수 있어요.",
+    feature2Title: "찾던 메시지 찾기",
+    feature2Text:
+      "일치하는 부분이 표시되고, 보낸 사람과 날짜가 있는 목록에 나와요. 누르면 그 위치로 이동해요.",
+    feature3Title: "범위 좁히기",
+    feature3Text:
+      "한 사람, 특정 기간, 또는 사진, 링크, 음성 메시지, 문서만 볼 수 있어요.",
+    faqTitle: "채팅 열기에 대한 질문",
+    faq1Q: "WhatsApp 채팅 .txt 파일은 어떻게 여나요?",
+    faq1A:
+      "위에서 .txt 파일이나 WhatsApp이 저장한 .zip 파일을 그대로 선택하세요. 압축을 풀 필요가 없어요.",
+    faq2Q: "사진과 음성 메시지도 볼 수 있나요?",
+    faq2A:
+      "네, 미디어를 포함해 내보냈다면 볼 수 있어요. 사진과 음성 메시지가 들어 있는 .zip 파일을 선택하세요. 미디어 없이 내보낸 파일에는 텍스트만 있어요.",
+    faq3Q: "제 채팅이 업로드되나요?",
+    faq3A:
+      "아니요. 파일은 브라우저에서 읽어요. 다시 열 수 있도록 채팅은 이 기기에만 저장되고, 언제든지 삭제할 수 있어요.",
+    faq4Q: "WhatsApp 채팅만 열 수 있나요?",
+    faq4A:
+      "아니요. Signal, Telegram, Messenger, Instagram, LINE, KakaoTalk에서 내보낸 파일도 열 수 있어요.",
+    guideLink: "WhatsApp 채팅 내보내는 방법",
+    ctaTitle: "찾고 있는 메시지를 찾아보세요",
+    ctaButton: "내 채팅 열기",
+    ctaNote: "100% 비공개 · 서버 업로드 없음 · 회원 가입 불필요",
+    disclaimer:
+      "WhatsAnalyze는 독립적인 오픈 소스 프로젝트예요. WhatsApp 또는 Meta와 제휴하거나 이들의 승인·후원을 받지 않았어요.",
+  },
 };

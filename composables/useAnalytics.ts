@@ -392,6 +392,27 @@ export const analyticsEcommerce = {
     trackEvent("begin_checkout", params, [item]);
   },
 
+  /**
+   * The PDF's buy button was tapped, with or without the box above it ticked
+   * (components/CheckoutConsent.vue). Only "given" goes on to begin_checkout;
+   * many "missing" means the box is overlooked. Subscriptions have no box.
+   */
+  checkoutConsent(options: { source: string; outcome: "given" | "missing" }) {
+    trackEvent("checkout_consent", {
+      checkout_type: "one_time",
+      origin: options.source,
+      outcome: options.outcome,
+    });
+  },
+
+  /**
+   * The withdrawal form (/withdrawal) past its first step: filled in, sent,
+   * or not sent and why. Never what was typed.
+   */
+  withdrawalForm(step: "review" | "sent" | "failed", reason?: string) {
+    trackEvent("withdrawal_form", { step, reason: reason?.slice(0, 60) });
+  },
+
   // No `purchase` here on purpose. It is sent from the Stripe webhook
   // (`functions/src/analytics/measurementProtocol.ts`), which sees every
   // paid cent plus the renewals no browser is around for. GA4 does not
@@ -568,6 +589,21 @@ export const analyticsTools = {
   /** The Print button printed the PDF, the free preview or the whole chat. */
   pdfPrint(full: boolean, where?: PdfPlace) {
     trackEvent("pdf_print", { full, where });
+  },
+  /**
+   * The chat viewer: a search that has settled, and whether it found
+   * anything. Never what was searched for, nor how often it was found.
+   */
+  viewerSearch(found: boolean) {
+    trackEvent("chat_viewer_search", { outcome: found ? "found" : "nothing" });
+  },
+  /** A filter used: person, date, media, links, voice or documents. */
+  viewerFilter(mode: string) {
+    trackEvent("chat_viewer_filter", { mode });
+  },
+  /** A jump in the chat, and from what: next, previous, result, date, year. */
+  viewerJump(from: string) {
+    trackEvent("chat_viewer_jump", { from });
   },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
@@ -809,7 +845,7 @@ export const analyticsTools = {
    */
   aiCoachMessage(
     mode: "local" | "cloud" | "sample" | "sample_local",
-    kind: "ask" | "reply",
+    kind: "ask" | "reply" | "play",
     background: boolean,
   ) {
     trackEvent("ai_coach_message", {
@@ -817,6 +853,15 @@ export const analyticsTools = {
       coach_kind: kind,
       ai_background: background,
     });
+  },
+
+  /**
+   * "Play it through" was picked in the coach, once per reading. `outcome`:
+   * what they saw, the box to write in ("open") or, without Ultra, what it is
+   * and where to get it ("gate").
+   */
+  aiCoachPlayOpen(outcome: "open" | "gate") {
+    trackEvent("ai_coach_play_open", { outcome });
   },
 
   /**
@@ -1062,7 +1107,10 @@ export const analyticsTools = {
       | "other",
     /** The AI preview test's group, for a subscribe from a preview. */
     arm?: string | null,
-    /** What it was clicked from, e.g. "newyear": the Pro-only question's gate. */
+    /**
+     * What it was clicked from, e.g. "newyear": the Pro-only question's gate;
+     * "coach_play": the coach's play-through, for Ultra only.
+     */
     from?: string,
   ) {
     trackEvent("tool_cta_click", {

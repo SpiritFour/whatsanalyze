@@ -24,6 +24,22 @@
       </template>
     </ChatHero>
   </div>
+  <!-- One file per language: the captions are part of the picture, the voice
+       is English in all of them. -->
+  <section
+    v-if="isWhatsApp"
+    class="container pb-8 text-center"
+    data-testid="wrapped-video"
+  >
+    <LandingVideo
+      :key="locale"
+      :src="`/video/group-chat-awards-${locale}.mp4`"
+      :poster="`/video/group-chat-awards-${locale}.webp`"
+      :label="t('wrappedVideo.label')"
+      :note="t('wrappedVideo.note')"
+      tool-name="wrapped"
+    />
+  </section>
   <WrappedAiCards v-if="aiCards" @create="upload?.openUpload()" />
   <section v-if="pressQuotes.length" class="container card py-8">
     <div class="text-center mb-8">

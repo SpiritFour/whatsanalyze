@@ -40,7 +40,12 @@ function outgoing(mail: DocumentData): Outgoing | undefined {
   }
   // Only our own functions write `to`; Firestore rules refuse it from clients.
   if (typeof mail.to === "string" && mail.message?.subject) {
-    return { ...mail.message, to: mail.to, replyTo: SUPPORT };
+    return {
+      ...mail.message,
+      to: mail.to,
+      // A note to the team is answered to the customer it is about.
+      replyTo: replyAddress(mail.replyTo) ?? SUPPORT,
+    };
   }
   return undefined;
 }

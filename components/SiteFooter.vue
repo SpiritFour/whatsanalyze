@@ -114,9 +114,20 @@
         </section>
       </div>
 
-      <p class="site-footer__legal">
-        &copy; {{ new Date().getFullYear() }} WhatsAnalyze
-      </p>
+      <div class="site-footer__legal">
+        <!-- On every page, on a row of its own, bold and underlined rather
+             than one more link in the columns: it has to be easy to find. -->
+        <NuxtLink
+          :to="localePath('/withdrawal')"
+          class="site-footer__withdraw"
+          data-withdraw-link
+        >
+          {{ $t("withdrawal.button") }}
+        </NuxtLink>
+        <p class="site-footer__copyright">
+          &copy; {{ new Date().getFullYear() }} WhatsAnalyze
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -385,11 +396,43 @@ const company = computed(() => [
 }
 
 .site-footer__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   margin: clamp(2rem, 5vw, 3rem) 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid $wa-border-invert;
+}
+
+.site-footer__withdraw {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $wa-ink-invert;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $wa-accent-light;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $wa-accent-light;
+    outline-offset: 2px;
+  }
+}
+
+.site-footer__copyright {
+  margin: 0;
   font-size: 0.8rem;
   color: $wa-ink-invert-faint;
-  text-align: center;
 }
 </style>

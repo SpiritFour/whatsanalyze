@@ -484,6 +484,11 @@ export default {
     errorPortalMissing: "Email o ID abbonamento mancante.",
     errorPortalFailed: "Impossibile aprire il portale clienti.",
   },
+  wrappedVideo: {
+    label:
+      "I premi della chat di famiglia: Ben presenta e la nonna vince con il loro WhatsApp Wrapped",
+    note: "Video generato con l'IA, in inglese con sottotitoli in italiano. La nonna e Ben non sono reali e la loro chat è inventata.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
@@ -606,8 +611,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Trascrizione sobria in bianco e nero con hash di integrità, indice degli allegati e spazio per la firma: per tribunali e autorità.",
-  pdfStyleCourtFeature1:
-    "Righe numerate con marche temporali esatte (AAAA-MM-GG HH:mm:ss)",
+  pdfStyleCourtFeature1: "Righe numerate con marche temporali esatte",
   pdfStyleCourtFeature2: "Impronta SHA-256 del file esportato sulla copertina",
   pdfStyleCourtFeature3: "Indice degli allegati con l'hash di ogni file",
   pdfStyleCourtFeature4:
@@ -714,7 +718,45 @@ export default {
   says: "dice",
   about: "Chi siamo",
   impressumLanguageNote:
-    "L'informativa legale e la privacy policy qui sotto sono gli originali tedeschi giuridicamente vincolanti, come richiesto dalla legge tedesca. I termini di servizio sono in inglese.",
+    "Le note legali, le condizioni per acquisti e abbonamenti, le informazioni sul recesso e l'informativa sulla privacy sono gli originali tedeschi giuridicamente vincolanti. Dopo il testo tedesco delle condizioni di acquisto e del recesso c'è una traduzione in inglese. Gli altri termini di servizio sono in inglese.",
+  withdrawal: {
+    button: "Recedere dal contratto qui",
+    title: "Recedere dal contratto",
+    metaDescription:
+      "Hai acquistato Pro, Ultra o un PDF e hai cambiato idea? Recedi dal contratto online entro 14 giorni. Ricevi una conferma via email.",
+    intro:
+      "Hai 14 giorni dall'acquisto per recedere, senza indicare un motivo. Compila il modulo e confermalo. Ricevi subito una conferma di ricezione via email.",
+    nameLabel: "Il tuo nome",
+    emailLabel: "Indirizzo email per la conferma",
+    emailHint: "Meglio quello usato per pagare, così troviamo il tuo acquisto.",
+    purchaseLabel: "Che cosa hai acquistato?",
+    pdf: "Esportazione in PDF",
+    pdfNote:
+      "Se prima di pagare hai accettato che il PDF fosse fornito subito, il diritto di recesso è terminato in quel momento. Puoi comunque inviare il modulo: verifichiamo ogni caso.",
+    referenceLabel: "ID abbonamento o data di acquisto (facoltativo)",
+    referenceHint:
+      "L'ID inizia con “sub_” e si trova nella tua email di conferma.",
+    next: "Continua",
+    reviewTitle: "Controlla e conferma",
+    change: "Modifica qualcosa",
+    confirm: "Conferma recesso",
+    sending: "Invio in corso…",
+    doneTitle: "Abbiamo ricevuto il tuo recesso",
+    doneText: "Ricevuto il {time}. Stiamo inviando una conferma a {email}.",
+    doneNext:
+      "Controlliamo il tuo acquisto e ti rispondiamo via email. Se ti spetta un rimborso, lo ricevi entro 14 giorni con lo stesso metodo di pagamento che hai usato.",
+    error:
+      "Non ha funzionato. Riprova o invia il tuo recesso via email a {email}. Vale allo stesso modo.",
+    cancelNote:
+      "Vuoi solo evitare il prossimo pagamento? Allora disdici l'abbonamento. Mantieni l'accesso fino alla fine del periodo pagato.",
+    cancelLink: "Vai al tuo abbonamento",
+    infoLink: "Leggi le informazioni sul recesso",
+  },
+  checkoutConsent: {
+    missing: "Seleziona questa casella per continuare.",
+    withdrawalInfo: "Informazioni sul recesso",
+    terms: "Condizioni di acquisto",
+  },
   aboutPoints:
     "Siamo un gruppo di <b>amici universitari</b>. Di recente abbiamo tutti abbandonato WhatsApp e volevamo analizzare come si sono evolute le nostre chat nel corso degli anni. <br /> <br /> Essendo <b>studenti di Informatica</b> paranoici che pensano di poter fare tutto meglio, naturalmente abbiamo voluto costruire una soluzione noi stessi, dove <b>nessun dato personale</b> viene condiviso o reso pubblico.",
   exampleGraphSubtitle1:
@@ -963,6 +1005,9 @@ export default {
     toolHeatmapTitle: "Orari di punta e mappa termica",
     toolHeatmapText:
       "Analizza quando l'attività raggiunge il picco nell'arco delle 24 ore e confronta i ritmi giorno/notte.",
+    toolViewerTitle: "Lettore e ricerca nelle chat",
+    toolViewerText:
+      "Apri una chat esportata e leggila come nell'app. Cerca, filtra per persona o data e vai a qualsiasi giorno.",
     openTool: "Apri strumento",
     comingSoon: "In arrivo",
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",
@@ -1232,6 +1277,7 @@ export default {
     aiPrivateLine: "IA gratuita sul tuo dispositivo · IA cloud facoltativa",
     tryNow: "Analizza la tua chat ora",
     titles: {
+      viewer: "Apri e leggi la tua chat {messenger}",
       beforeSwitch: "Salva la tua chat {messenger} in PDF prima di cambiare",
       voice: "Trasforma i tuoi vocali {messenger} in testo",
       ai: "Ottieni il tuo report IA di {messenger}",
@@ -1250,6 +1296,7 @@ export default {
       newYear: "Trova i buoni propositi nella tua chat {messenger}",
     },
     ctas: {
+      viewer: "Apri la mia chat",
       beforeSwitch: "Salva la chat in PDF",
       voice: "Trascrivi i miei vocali",
       ai: "Analizza con l’IA",
@@ -1819,6 +1866,22 @@ export default {
     coach_reply: "Aiutami a rispondere",
     coachPlaceholder_ask: "es. Perché le nostre discussioni degenerano sempre?",
     coachPlaceholder_reply: "Incolla il messaggio che vuoi inviare…",
+    coach_play: "Prova una conversazione",
+    coachPlaceholder_play:
+      "es. Domani voglio dire che non mi sento una priorità.",
+    coachPlayIntro:
+      "Scrivi cosa hai intenzione di dire. L'IA guarda come l'altra persona ha reagito a cose simili in questa chat e ti dice cosa aspettarti. Non può saperlo con certezza.",
+    coachPlayGateTitle: "Prova una conversazione prima di affrontarla",
+    coachPlayGateText:
+      "Scrivi cosa hai intenzione di dire: la nostra IA più potente ti dice come potrebbe reagire l'altra persona, in base a come ha reagito finora in questa chat, e come dirlo perché venga accolto meglio. Incluso in Ultra.",
+    coachNotePlay:
+      "Usa il nostro modello di IA più potente, qualche volta al giorno.",
+    coachNotePlayLeft:
+      "Usa il nostro modello di IA più potente. Ancora disponibili oggi: {n}.",
+    error_play_daily_limit:
+      "Per oggi hai usato tutte le prove di conversazione. Domani ne avrai altre; intanto puoi continuare a fare domande.",
+    error_play_cap:
+      "Le prove di conversazione di oggi sono esaurite per tutti. Riprova domani.",
     coachSend: "Invia",
     coachThinking: "Sto pensando alla vostra chat…",
     coachNoteLocal:
@@ -2310,7 +2373,7 @@ export default {
       "I messaggi compaiono esattamente come sono stati inviati, dal primo all'ultimo giorno.",
     docCard2Title: "Mittente e data/ora su ogni messaggio",
     docCard2Text:
-      "Ogni voce è numerata, attribuita e con orario preciso al secondo.",
+      "Ogni voce è numerata e attribuita, con data e ora esattamente come nella tua esportazione.",
     docCard3Title: "Struttura sobria e leggibile",
     docCard3Text:
       "Senza fumetti caotici: un'impaginazione professionale pronta per la stampa o la produzione in giudizio.",
@@ -3206,4 +3269,76 @@ export default {
   cardText:
     "Hai un feedback per noi? Qualcosa non ha funzionato? Hai suggerimenti per migliorare? Faccelo sapere!",
   writeUs: "Scrivici!",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "Lettore di chat WhatsApp: apri, leggi e cerca nella chat",
+    seoDescription:
+      "Apri una chat WhatsApp esportata (.txt o .zip) e leggila come nell'app. Cerca in tutti i messaggi, filtra per persona o data. Gratis, sul tuo dispositivo.",
+    heroTitle: "Apri e leggi una chat WhatsApp esportata",
+    heroSubtitle:
+      "Trascina qui il file .txt o .zip. Leggi la chat come nell'app, cerca e vai a qualsiasi giorno.",
+    chatLabel: "Messaggi di questa chat",
+    search: "Cerca nella chat",
+    clearSearch: "Cancella la ricerca",
+    searching: "Ricerca in corso…",
+    hits: "{current} di {total}",
+    noHits: "Nessun risultato",
+    next: "Risultato successivo",
+    previous: "Risultato precedente",
+    showList: "Mostra elenco",
+    hideList: "Nascondi elenco",
+    results: "Risultati della ricerca",
+    filter: "Filtra",
+    person: "Persona",
+    everyone: "Tutti",
+    from: "Dal",
+    to: "Al",
+    media: "Foto e video",
+    links: "Link",
+    voice: "Messaggi vocali",
+    documents: "Documenti",
+    show: "Mostra i messaggi",
+    clearFilters: "Togli i filtri",
+    jump: "Vai a una data",
+    count: "{count} messaggi",
+    countFiltered: "{count} di {total} messaggi",
+    wholeChat: "Tutta la chat in",
+    pdf: "PDF",
+    court: "Per il tribunale",
+    nothing: "Nessun messaggio con “{query}”",
+    nothingFiltered: "Nessun messaggio corrisponde a questi filtri",
+    filtersOn: "La ricerca ha incluso solo i messaggi filtrati.",
+    voiceNotSearched:
+      "1 messaggio vocale è rimasto fuori: la ricerca trova solo testo. | {n} messaggi vocali sono rimasti fuori: la ricerca trova solo testo.",
+    featuresTitle: "Che cosa puoi fare",
+    feature1Title: "Leggere come nell'app",
+    feature1Text:
+      "I messaggi nelle nuvolette, con il giorno sopra. Ci sono anche foto e messaggi vocali, se hai esportato la chat con i media.",
+    feature2Title: "Trovare proprio quel messaggio",
+    feature2Text:
+      "Ogni risultato è evidenziato ed elencato con autore e data. Toccalo per andarci.",
+    feature3Title: "Restringere",
+    feature3Text:
+      "Mostra una persona, un periodo o solo foto, link, messaggi vocali o documenti.",
+    faqTitle: "Domande su come aprire una chat",
+    faq1Q: "Come apro il file .txt di una chat WhatsApp?",
+    faq1A:
+      "Scegli qui sopra il file .txt, oppure lo .zip così come l'ha salvato WhatsApp. Non serve estrarlo.",
+    faq2Q: "Posso vedere le foto e i messaggi vocali?",
+    faq2A:
+      "Sì, se hai esportato la chat con i media. In quel caso scegli lo .zip: contiene le foto e i messaggi vocali. Un'esportazione senza media ha solo il testo.",
+    faq3Q: "La mia chat viene caricata online?",
+    faq3A:
+      "No. Il file viene letto nel tuo browser. La chat è salvata solo su questo dispositivo, così puoi riaprirla, e puoi eliminarla quando vuoi.",
+    faq4Q: "Apre solo chat WhatsApp?",
+    faq4A:
+      "No. Apre anche le esportazioni di Signal, Telegram, Messenger, Instagram, LINE e KakaoTalk.",
+    guideLink: "Come esportare una chat WhatsApp",
+    ctaTitle: "Trova il messaggio che cerchi",
+    ctaButton: "Apri la mia chat",
+    ctaNote:
+      "100% privato · Nessun caricamento su server · Nessuna registrazione",
+    disclaimer:
+      "WhatsAnalyze è un progetto open source indipendente e non è affiliato, approvato o sponsorizzato da WhatsApp o Meta.",
+  },
 };

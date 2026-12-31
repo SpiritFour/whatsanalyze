@@ -520,7 +520,7 @@ export default {
       "最初の日から最後の日まで、メッセージが実際に送られた順番どおりに並びます。",
     docCard2Title: "すべてのメッセージに送信者と時刻",
     docCard2Text:
-      "各項目に番号が付き、送信者が示され、秒単位のタイムスタンプが付きます。",
+      "各項目に番号が付き、送信者が示され、日時は書き出したファイルのとおりに記載されます。",
     docCard3Title: "印刷に対応したA4ページ",
     docCard3Text:
       "ページ分けされたPDFなので、印刷、ファイリング、審理での参照が簡単です。",
@@ -862,6 +862,11 @@ export default {
     disclaimer:
       "WhatsAnalyzeは移民のアドバイザーでも法律事務所でもありません。要件は国や案件によって異なるため、必ず弁護士または関係当局に確認してください。",
   },
+  wrappedVideo: {
+    label:
+      "家族グループチャット大賞：ベンが司会を務め、おばあちゃんが2人のWhatsApp Wrappedで受賞",
+    note: "AIで生成した動画です（音声は英語、日本語字幕付き）。おばあちゃんとベンは実在せず、チャットも架空のものです。",
+  },
   wrappedAiTeaser: {
     landingLead:
       "数字だけでは物足りませんか？AIが同じチャットを読んで、誰がより多く努力しているか、全体の雰囲気、よく出てくる話題を教えてくれます。",
@@ -987,8 +992,7 @@ export default {
   },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
-  pdfStyleCourtFeature1:
-    "正確なタイムスタンプ付きの行番号（YYYY-MM-DD HH:mm:ss）",
+  pdfStyleCourtFeature1: "正確なタイムスタンプ付きの行番号",
   pdfStyleCourtFeature2:
     "表紙に、エクスポートファイルのSHA-256フィンガープリントを記載",
   pdfStyleCourtFeature3:
@@ -1097,7 +1101,44 @@ export default {
   says: "のコメント",
   about: "私たちについて",
   impressumLanguageNote:
-    "ドイツの法律で求められているため、以下の法的表示とプライバシーポリシーは、法的拘束力のあるドイツ語の原文です。利用規約は英語です。",
+    "法的表示、購入とサブスクリプションの条件、契約撤回に関する説明、プライバシーポリシーは、法的拘束力のあるドイツ語の原文です。購入条件と契約撤回の説明には、ドイツ語の後に英訳があります。その他の利用規約は英語です。",
+  withdrawal: {
+    button: "契約を撤回する",
+    title: "契約の撤回",
+    metaDescription:
+      "Pro、Ultra、PDFを購入した後に気が変わりましたか？14日以内ならオンラインで契約を撤回できます。受付確認をメールでお送りします。",
+    intro:
+      "購入から14日以内であれば、理由を示さずに契約を撤回できます。フォームに入力して確定してください。受付確認がすぐにメールで届きます。",
+    nameLabel: "お名前",
+    emailLabel: "受付確認を受け取るメールアドレス",
+    emailHint: "お支払いに使ったアドレスだと、ご購入をすぐに確認できます。",
+    purchaseLabel: "何を購入しましたか？",
+    pdf: "PDFエクスポート",
+    pdfNote:
+      "お支払い前にPDFがただちに提供されることに同意した場合、撤回権はその時点で失われています。それでもフォームは送信できます。1件ずつ確認します。",
+    referenceLabel: "サブスクリプションIDまたは購入日（任意）",
+    referenceHint: "IDは「sub_」で始まり、確認メールに記載されています。",
+    next: "次へ",
+    reviewTitle: "内容を確認して確定",
+    change: "変更する",
+    confirm: "撤回を確定する",
+    sending: "送信中…",
+    doneTitle: "契約の撤回を受け付けました",
+    doneText: "受付日時：{time}。{email} に受付確認をお送りします。",
+    doneNext:
+      "ご購入内容を確認し、メールでご連絡します。返金がある場合は、お支払いに使われた方法で14日以内に返金します。",
+    error:
+      "送信できませんでした。もう一度お試しいただくか、{email} 宛てにメールで撤回をお知らせください。メールでも同じように有効です。",
+    cancelNote:
+      "次回の支払いを止めたいだけですか？その場合はサブスクリプションを解約してください。支払い済みの期間が終わるまで利用できます。",
+    cancelLink: "サブスクリプションを見る",
+    infoLink: "契約撤回に関する説明を読む",
+  },
+  checkoutConsent: {
+    missing: "続けるにはチェックを入れてください。",
+    withdrawalInfo: "契約撤回に関する説明",
+    terms: "購入条件",
+  },
   aboutPoints:
     "私たちは<b>大学の友人同士</b>のグループです。最近、全員がWhatsAppをやめ、長年の間にチャットがどう変わってきたかを分析したいと思いました。<br /> <br /> <b>コンピューターサイエンスの学生</b>として、私たちは慎重な性格で、何でも自分たちならもっとうまくできると考えがちです。そのため、<b>個人データ</b>を共有したり公開したりしない解決策を、自分たちで作りたいと自然に思いました。",
   exampleGraphSubtitle1:
@@ -1351,6 +1392,9 @@ export default {
     toolHeatmapTitle: "チャットのピーク時間＆ヒートマップ",
     toolHeatmapText:
       "24時間のうち、やり取りがいつ最も活発になるかを分析します。昼と夜のやり取りのパターンを比べられます。",
+    toolViewerTitle: "チャットビューアー＆検索",
+    toolViewerText:
+      "エクスポートしたトークを開いて、アプリと同じように読めます。検索、人や日付での絞り込み、好きな日への移動もできます。",
     openTool: "ツールを開く",
     comingSoon: "近日公開",
     sectionPillarsEyebrow: "設計段階からのプライバシー",
@@ -1617,6 +1661,7 @@ export default {
     aiPrivateLine: "端末内の無料AI · クラウドAIは任意",
     tryNow: "今すぐチャットを分析",
     titles: {
+      viewer: "{messenger}のトークを開いて読む",
       beforeSwitch: "乗り換える前に{messenger}のチャットをPDFで保存",
       voice: "{messenger}のボイスメッセージを文字に",
       ai: "{messenger}チャットのAIレポートを見る",
@@ -1635,6 +1680,7 @@ export default {
       newYear: "{messenger}のトークから新年の抱負を見つける",
     },
     ctas: {
+      viewer: "トークを開く",
       beforeSwitch: "チャットをPDFで保存",
       voice: "ボイスメッセージを文字起こし",
       ai: "AIでチャットを分析",
@@ -2197,6 +2243,19 @@ export default {
     coachPlaceholder_ask:
       "例：なぜ私たちの口論はいつもエスカレートするのでしょう？",
     coachPlaceholder_reply: "送りたいメッセージを貼り付けてください…",
+    coach_play: "会話をリハーサルする",
+    coachPlaceholder_play: "例：明日、大切にされていない気がすると伝えたい。",
+    coachPlayIntro:
+      "伝えたいことを書いてください。このチャットで相手が似たことにどう反応したかをAIが調べ、どんな反応がありそうかをお伝えします。確実にわかるわけではありません。",
+    coachPlayGateTitle: "話す前に、会話をリハーサル",
+    coachPlayGateText:
+      "伝えたいことを書くと、最も高性能なAIが、このチャットでのこれまでの反応をもとに、相手がどう反応しそうか、どう言えば伝わりやすいかをお伝えします。Ultraの機能です。",
+    coachNotePlay: "最も高性能なAIモデルを使います。1日に数回使えます。",
+    coachNotePlayLeft: "最も高性能なAIモデルを使います。今日の残り：{n}回。",
+    error_play_daily_limit:
+      "今日の会話のリハーサルはすべて使いました。明日また使えます。それまでは質問を続けられます。",
+    error_play_cap:
+      "今日の会話のリハーサルは、全員分の上限に達しました。明日もう一度お試しください。",
     coachSend: "送信",
     coachThinking: "あなたのチャットについて考えています…",
     coachNoteLocal:
@@ -2377,8 +2436,8 @@ export default {
     methodologyEyebrow: "方法と精度",
     methodologyTitle: "無反応とターンテイキングの測定方法",
     methodologyText:
-      "WhatsApp の基本的なオンライン状態とは異なり、エクスポートしたトーク履歴にはミリ秒単位の正確なタイムスタンプが残っています。",
-    methodCard1Title: "ミリ秒単位の正確な無反応時間",
+      "WhatsApp の基本的なオンライン状態とは異なり、エクスポートしたトーク履歴には分単位の正確なタイムスタンプが残っています。",
+    methodCard1Title: "分単位の正確な無反応時間",
     methodCard1Text:
       "最後のメッセージのタイムスタンプから分単位で経過時間を計算し、活発なやり取りと過去の休眠期間を区別します。",
     methodCard2Title: "ターンテイキングの返信時間",
@@ -3176,4 +3235,75 @@ export default {
   pageNameMessages: "WhatsAppメッセージ・行数カウンター",
   pageNameWords: "WhatsAppの単語数・語彙カウンター",
   pageNameHeatmap: "WhatsAppのピーク時間帯と24時間ヒートマップ",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsAppチャットビューアー：エクスポートしたトークを開いて検索",
+    seoDescription:
+      "エクスポートしたWhatsAppのトーク（.txtまたは.zip）を開いて、アプリのように読めます。全メッセージの検索、人や日付での絞り込みも無料。端末内で処理します。",
+    heroTitle: "エクスポートしたWhatsAppのトークを開いて読む",
+    heroSubtitle:
+      ".txtまたは.zipファイルをドロップしてください。アプリのように読み、検索し、好きな日に移動できます。",
+    chatLabel: "このトークのメッセージ",
+    search: "トーク内を検索",
+    clearSearch: "検索をクリア",
+    searching: "検索中…",
+    hits: "{total}件中{current}件目",
+    noHits: "一致なし",
+    next: "次の一致",
+    previous: "前の一致",
+    showList: "一覧を表示",
+    hideList: "一覧を閉じる",
+    results: "検索結果",
+    filter: "絞り込み",
+    person: "人",
+    everyone: "全員",
+    from: "開始日",
+    to: "終了日",
+    media: "写真と動画",
+    links: "リンク",
+    voice: "ボイスメッセージ",
+    documents: "ドキュメント",
+    show: "メッセージを表示",
+    clearFilters: "絞り込みを解除",
+    jump: "日付に移動",
+    count: "{count}件のメッセージ",
+    countFiltered: "{total}件中{count}件のメッセージ",
+    wholeChat: "トーク全体を",
+    pdf: "PDFにする",
+    court: "裁判用にする",
+    nothing: "「{query}」を含むメッセージはありません",
+    nothingFiltered: "この条件に合うメッセージはありません",
+    filtersOn: "絞り込んだメッセージだけを検索しました。",
+    voiceNotSearched:
+      "ボイスメッセージ1件は検索していません。検索できるのは文字だけです。 | ボイスメッセージ{n}件は検索していません。検索できるのは文字だけです。",
+    featuresTitle: "できること",
+    feature1Title: "アプリのように読む",
+    feature1Text:
+      "メッセージは吹き出しで、日付ごとに表示されます。メディア付きでエクスポートしていれば、写真やボイスメッセージも見られます。",
+    feature2Title: "あのメッセージを見つける",
+    feature2Text:
+      "一致した部分に印が付き、送信者と日付の一覧に並びます。タップするとその場所に移動します。",
+    feature3Title: "絞り込む",
+    feature3Text:
+      "特定の人、期間、または写真、リンク、ボイスメッセージ、ドキュメントだけを表示できます。",
+    faqTitle: "トークを開くことについての質問",
+    faq1Q: "WhatsAppのトークの.txtファイルはどう開きますか？",
+    faq1A:
+      "上で.txtファイル、またはWhatsAppが保存した.zipファイルをそのまま選んでください。解凍は不要です。",
+    faq2Q: "写真やボイスメッセージも見られますか？",
+    faq2A:
+      "はい、メディア付きでエクスポートした場合は見られます。写真とボイスメッセージが入っている.zipファイルを選んでください。メディアなしのエクスポートには文字しか入っていません。",
+    faq3Q: "トークはアップロードされますか？",
+    faq3A:
+      "いいえ。ファイルはブラウザの中で読み込まれます。もう一度開けるように、トークはこの端末にだけ保存され、いつでも削除できます。",
+    faq4Q: "開けるのはWhatsAppのトークだけですか？",
+    faq4A:
+      "いいえ。Signal、Telegram、Messenger、Instagram、LINE、KakaoTalkのエクスポートも開けます。",
+    guideLink: "WhatsAppのトークをエクスポートする方法",
+    ctaTitle: "探しているメッセージを見つけましょう",
+    ctaButton: "トークを開く",
+    ctaNote: "100% 非公開 · サーバーへのアップロードなし · 登録不要",
+    disclaimer:
+      "WhatsAnalyze は独立したオープンソースプロジェクトであり、WhatsApp または Meta との提携、推奨、後援はありません。",
+  },
 };

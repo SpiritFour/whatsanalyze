@@ -27,11 +27,13 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 
 | Function | What it does |
 | --- | --- |
-| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md` |
+| `createCheckoutSession` | starts a Stripe Checkout, subscription or one-time; direct or Managed Payments, see `docs/stripe-managed-payments.md`. Notes in its metadata what the buyer of a PDF agreed to (see [Consent and withdrawal](#consent-and-withdrawal)) |
 | `getCheckoutSession` | reads back a session the browser just returned from |
-| `stripeWebhook` | writes `subscriptions`, mails and reports purchases to GA4, and handles [refunds](#refunds) and [early fraud warnings](stripe-early-fraud-warnings.md) |
+| `stripeWebhook` | writes `subscriptions`, mails the confirmation of a subscription or a PDF, reports purchases to GA4, and handles [refunds](#refunds) and [early fraud warnings](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
+| `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
+| `deleteExpiredWithdrawals` | every night, deletes the withdrawals whose `expireAt` is over, with their mails |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
 | `analyzeChatAi`, `coachChatAi`, `getAiAllowance` | the cloud AI, for the site and the iOS app (website login, App Store Pro, or the app's web entitlement token) |
 | `requestAppUnlockCode`, `verifyAppUnlockCode`, `refreshAppEntitlement` | the iOS app's "Already Pro on the web?": email code → entitlement token, see `docs/ios-app-pro.md` |
@@ -52,8 +54,9 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `fraudSettings/current` | an administrator | [early warning policy](stripe-early-fraud-warnings.md) for automatic refunds, absent for alerts only |
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
-| `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
-| `aiUsage`, `aiUsageGlobal`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>` |
+| `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
+| `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
+| `aiUsage`, `aiUsageGlobal`, `aiUltraModelUsage`, `aiUltraPlayUsage`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>`. `aiUltraPlayUsage` counts the coach's "Play it through" (Ultra only) |
 | `appUnlockCodes`, `appUnlockLimits` | `functions/src/app/unlock.ts` | the app's pending email codes (hashed) and the unlock's rate limits, keyed-hashed ids, `expireAt` for a TTL policy |
 
 No composite indexes, no field overrides, no Auth users.
@@ -87,6 +90,45 @@ matter who made it: we in the Dashboard, Link's support under
   stored `expiresAt`.
 - A one-time PDF has no such document, so a refund by hand changes nothing
   there.
+
+## Consent and withdrawal
+
+- **Before paying for a PDF** the buyer ticks `components/CheckoutConsent.vue`.
+  `fetchOneTimeCheckoutUrl` (`utils/subscription.ts`) needs what its `read()`
+  returned. The words are in `functions/src/legal/checkoutConsent.ts`, in every
+  language, and the site and the mail both use them from there.
+- **Subscriptions have no box.** `components/PurchaseLinks.vue` puts the
+  withdrawal information and the purchase terms next to every buy button.
+- **Stripe's metadata** of a PDF checkout keeps `consent`, `consent_at`,
+  `consent_locale` and `consent_version`. When you change the words, raise
+  `CONSENT_VERSION`.
+- **The confirmation mails** have the withdrawal information
+  (`functions/src/legal/withdrawalInfo.ts`), the same text as
+  `/impressum/#widerruf`. The PDF's mail also repeats what was agreed to.
+- **`/withdrawal`** is linked from the footer of every page. A withdrawal is
+  answered by a person: find the purchase in Stripe, refund it there, and
+  answer the note in the support mailbox, which goes to the customer.
+  - A subscription is refunded in full, whatever was used. That also ends it
+    by itself (see [Refunds](#refunds)).
+  - For a PDF, `consent` in the checkout's metadata says whether the buyer
+    agreed that the right to withdraw ends with the download.
+- **A withdrawal is kept for six years** from the end of the calendar year it
+  arrived in, German time: one from March 2027 goes after 31 December 2033. The
+  privacy policy says the same (`/impressum/#widerrufsformular`), so change both
+  together.
+  - `submitWithdrawal` stores the date as `expireAt`, and
+    `deleteExpiredWithdrawals` (`functions/src/withdrawal/retention.ts`) deletes
+    by it every night. It is a scheduled function, so there is no TTL policy to
+    set up.
+  - Its two `mail` documents hold the same data and go with it, found by their
+    `withdrawal` field. Keep that field when you resend one, and delete them
+    too when you delete a withdrawal by hand.
+  - The mails in the support mailbox (the note, the answers to the customer)
+    are out of our code's reach. The note says until when to keep them; someone
+    has to delete them there.
+- `WITHDRAWALS_PER_IP`, `WITHDRAWALS_PER_EMAIL` and `WITHDRAWALS_DAILY_LIMIT`
+  limit the form. Above them, or when the function can't be reached, the page
+  offers a ready-made email to us instead.
 
 ## PayPal
 

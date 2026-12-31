@@ -133,6 +133,7 @@
                 : t("chooseSubscription")
             }}
           </button>
+          <PurchaseLinks class="mt-3 justify-center text-gray-300" />
         </div>
       </div>
 
@@ -149,6 +150,7 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import PurchaseLinks from "~/components/PurchaseLinks.vue";
 import { fetchWrappedCheckoutUrl, goToCheckout } from "~/utils/subscription";
 import { INTRO_PRICE, SUBSCRIPTION_PRICE, formatPrice } from "~/utils/pricing";
 
