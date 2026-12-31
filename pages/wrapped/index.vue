@@ -24,6 +24,20 @@
       </template>
     </ChatHero>
   </div>
+  <!-- English only so far: its captions are part of the picture. -->
+  <section
+    v-if="locale === 'en' && isWhatsApp"
+    class="container pb-8 text-center"
+    data-testid="wrapped-video"
+  >
+    <LandingVideo
+      src="/video/group-chat-awards-en.mp4"
+      poster="/video/group-chat-awards-en.webp"
+      label="The Family Group Chat Awards: Ben hosts, and Grandma wins with their WhatsApp Wrapped"
+      note="AI-generated video. Grandma and Ben are not real, and their chat is made up."
+      tool-name="wrapped"
+    />
+  </section>
   <WrappedAiCards v-if="aiCards" @create="upload?.openUpload()" />
   <section v-if="pressQuotes.length" class="container card py-8">
     <div class="text-center mb-8">
